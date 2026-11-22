@@ -1360,6 +1360,13 @@ Defragged's rolls. Defragged-specific parts to map: the Hacking Pool, the Securi
 Overwatch +1 — `SR3EHostSheet`'s track), System Rating as TN, and node prompts as the challenge.
 Depends on [#119](TODO-DONE.md#119) for which rules are right.
 
+**Maintainer rulings, 2026-11-22** (on `audit/hacking-module-assessment.md`):
+1. **Built-in only** — no fork and no HoloSuite wrapper. A turn-based host run in the system (one Matrix
+   action per Initiative pass, on the two-corner cards and the ⏳ open-steps panel), after [#128](#128).
+2. Minigame results, if one is ever used: **cosmetic only** — the GM clicks the real result.
+3. **Defragged first**; Orthodox keeps today's flow until its own pass.
+4. **No dependency** on `holosuite-core`, not even an optional one.
+
 <a id="121"></a>
 
 ## 128. Overwatch's crash trigger, Suppression, and the Security Sheaf's Trigger Steps
