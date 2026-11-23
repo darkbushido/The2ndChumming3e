@@ -72,7 +72,12 @@ sustaining + drugs is what "all tests" sites add — see drugs.)
   *+ Sustain a spell* on the Magic tab — **never automatic**. Stop: ✕.
 - **Taking damage** (`preUpdateActor` on the changing client): a card with 🎲 **Keep** per
   concentration-held spell, Sorcery vs Force + injury modifiers via `rollPool`. Nothing drops by itself.
-- Not modelled: Exclusive actions forcing a drop; Permanent spells' base time.
+- **Durations in plain words** (0.9.2, played 2026-11-22 — a Heal read as a one-shot, dropped early, healed nothing):
+  `SpellDuration.durationExplain` (`data/sustaining.mjs`) on the cast card under 🔒 Sustain and on the spell sheet.
+  Permanent = held for the base time by Drain Level, L 5 / M 10 / S 15 / D 20 turns, ÷ successes on time, Treat halved
+  (SR3 p.178, p.194); dropped early, the effect is gone. `(DL)` codes (Heal, Treat) name the wound-level table instead.
+  Guide: `guides/magic/spellcasting.md#permanent-spells`. Mutant `permanent-spell-reads-as-one-shot`.
+- Not modelled: Exclusive actions forcing a drop; **counting** a Permanent spell's turns (explained, not tracked).
 
 ### Spell Pool  · *SR3 p.43*
 ⌊(INT + WIL + MAG) / 3⌋ (effective Magic); `spellPoolSpent`, manual `spellPoolMod`; null/hidden when Magic = 0.

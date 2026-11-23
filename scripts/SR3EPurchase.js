@@ -563,6 +563,7 @@ export const SR3EPurchase = {
       return;
     }
 
+    const advance = Purchasing.advanceDue(lines, siOf);
     const order = Orders.payMode(game.sr3e.SR3EOrders.mode(), { store: false }) === 'order';
     const payload = JSON.stringify({ ...ctx, price: ask.total, successes: res?.successes ?? 0, order })
       .replace(/'/g, '&#39;');
@@ -578,6 +579,8 @@ export const SR3EPurchase = {
         <div class="sr-roll-meta">Asking <strong>¥${ask.total.toLocaleString('en-US')}</strong>
           (${priced}${
             ask.surcharge ? `, +${Math.round(ask.surchargeRate * 100)}% ${esc(actor.system?.metatype)}` : ''})</div>
+        ${advance.due ? `<div class="sr-roll-meta" style="color:var(--sr-amber)">💳 <strong>¥${advance.due.toLocaleString('en-US')}</strong> is paid up front, before the work starts —
+          ${advance.items.map(i => `half of the ${esc(i.name)} (${i.page})`).join('; ')}. The rest at delivery.</div>` : ''}
         <div class="sr-soak-action">
           <button class="sr-buy-negotiate-btn" data-payload='${payload}'>🤝 Negotiate the price</button>
           ${SR3EPurchase.moneyButton(payload, ask.total, order)}
