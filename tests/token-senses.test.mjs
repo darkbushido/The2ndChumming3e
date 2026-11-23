@@ -181,7 +181,7 @@ export async function run(t) {
   const init = main.slice(main.indexOf("Hooks.once('init'"), main.indexOf("Hooks.once('ready'"));
   t.ok('registered inside the init hook', /SR3ESenses\.register\(\)/.test(init));
   for (const id of Object.values(TS.VISION).filter(v => v !== 'basic')) t.ok(`vision mode ${id} registered`, src.includes(`[VISION.${Object.keys(TS.VISION).find(k => TS.VISION[k] === id)}]`));
-  t.ok('sonar vision limits sight to the ultrasound range', /visionMode === VISION\.ultrasound\) update\['sight\.range'\] = range/.test(src));
+  t.ok('sonar vision limits sight to the ultrasound range', /sightRangeUpdate\(visionMode,[\s\S]{0,300}?, range\)\)/.test(src));
   t.ok('sonar vision ignores lighting', /\[VISION\.ultrasound\]: new VM\([\s\S]{0,400}background: \{ visibility: V\.DISABLED \}/.test(src));
   t.ok('sonar never shows colour and fades with distance (lidar)', /\[VISION\.ultrasound\]: new VM\([\s\S]{0,700}saturation: -1, brightness: 1[\s\S]{0,5}/.test(src) && /attenuation: 0\.8, contrast: 0\.3, saturation: -1/.test(src) && !/\[VISION\.ultrasound\][\s\S]{0,500}tint/.test(src));
   t.ok('detection modes registered on CONFIG.Canvas.detectionModes', /Object\.assign\(CONFIG\.Canvas\.detectionModes/.test(src));
@@ -203,4 +203,15 @@ export async function run(t) {
   t.ok('dialogs wait, never render(true)', !/\.render\(true\)/.test(src));
   const lang = JSON.parse(readFileSync(new URL('../lang/en.json', import.meta.url), 'utf8'));
   for (const k of new Set(src.match(/SR3E\.Senses\.\w+/g))) t.ok(`lang has ${k}`, k in lang);
+  /* ── Dual nature greys the map, never blacks it (played 2026-11-22) ─────────── */
+  const F = `flags.${TS.FLAG_SCOPE}.mundaneSight`;
+  const fresh = { range: 0, enabled: false };   // a new token: range 0, sight off
+  const into = TS.sightRangeUpdate(TS.VISION.astral, fresh, null);
+  t.eq('astral sight on a range-0 token sees the whole map (null = unlimited) and is switched on', [into['sight.range'], into['sight.enabled']], [null, true]);
+  t.eq('…and keeps its own sight to put back', into[F], { range: 0, enabled: false });
+  t.is('already astral: the kept sight is not overwritten', F in TS.sightRangeUpdate(TS.VISION.astral, { range: null, enabled: true }, { range: 0, enabled: false }), false);
+  t.eq('leaving astral restores the range and on/off, and clears the keep', TS.sightRangeUpdate('basic', { range: null, enabled: true }, { range: 30, enabled: true }), { 'sight.range': 30, 'sight.enabled': true, [F]: null });
+  t.eq('sonar reaches its range', TS.sightRangeUpdate(TS.VISION.ultrasound, { range: 10, enabled: true }, null, 50)['sight.range'], 50);
+  t.eq('a mundane mode with nothing kept changes nothing', TS.sightRangeUpdate('basic', { range: 10, enabled: true }, null), {});
+  t.ok('SR3ESenses.plan applies it', /sightRangeUpdate\(visionMode,/.test(src));
 }

@@ -53,6 +53,33 @@ export function finiteRange(r) {
   return r !== null && r !== '' && Number.isFinite(n) && n >= 0 ? n : UNLIMITED;
 }
 
+/**
+ * The sight range (and on/off) a vision mode needs, and the token's own settings kept so they come back.
+ *
+ * Played 2026-11-22: going dual-natured turned the whole map BLACK. Astral sight switches scene lighting off (the
+ * astral is lit by auras, SR3 p.173), so a token sees only inside its own sight range — and a new token's range is
+ * 0 (`common/documents/token.mjs`, `sight.range` initial 0; `sight.enabled` initial "range > 0"). Astral sight
+ * now sees as far as normal sight would (range null = unlimited, the field is nullable), grey.
+ * Sonar reaches its ultrasound range (M&M p.20). Leaving either puts the token's own range and on/off back.
+ *
+ * @param {string} visionMode   the mode being applied
+ * @param {{range:number|null, enabled:boolean}} current  the token's sight now
+ * @param {{range:number|null, enabled:boolean}|null} saved  the flag `mundaneSight` (null = nothing kept)
+ * @param {number} ultrasoundRange
+ * @returns {object} an update: `sight.range`, `sight.enabled`, `flags.<scope>.mundaneSight` — empty when nothing changes
+ */
+export function sightRangeUpdate(visionMode, current = {}, saved = null, ultrasoundRange = ULTRASOUND_RANGE) {
+  const flag = `flags.${FLAG_SCOPE}.mundaneSight`;
+  const want = visionMode === VISION.astral ? null : visionMode === VISION.ultrasound ? ultrasoundRange : undefined;
+  if (want !== undefined) {
+    const out = { 'sight.range': want, 'sight.enabled': true };
+    if (!saved) out[flag] = { range: current.range ?? null, enabled: !!current.enabled };
+    return out;
+  }
+  if (!saved) return {};
+  return { 'sight.range': saved.range ?? 0, 'sight.enabled': !!saved.enabled, [flag]: null };
+}
+
 /** The system's flag scope on walls and actors. */
 export const FLAG_SCOPE = 'The2ndChumming3e';
 
@@ -317,7 +344,7 @@ export function auraKind({ type = '', magic = 0, dualNatured = false, statuses =
 }
 
 export const TokenSenses = {
-  VISION, DETECTION, ULTRASOUND_RANGE, FLAG_SCOPE, UNLIMITED, finiteRange,
+  VISION, DETECTION, ULTRASOUND_RANGE, FLAG_SCOPE, UNLIMITED, finiteRange, sightRangeUpdate,
   isVisionGear, isWornGear, mundaneSenses, astralState, visionModeFor, detectionModesFor, detectionUpdate,
   polygonSense, wallBlocks, wardForce, isAstralOnly, auraKind, dualTicked, dualTickUpdate, astralModeFromStatus, tileAura, astralAccess, paletteEntries, paletteClick,
 };

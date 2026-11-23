@@ -113,6 +113,20 @@ const CONCEAL = { module: '../scripts/data/concealment.mjs', klass: 'Concealment
 
 export const MUTANTS = [
   {
+    id:     'permanent-spell-reads-as-one-shot',
+    suite:  'spell-duration',
+    module: '../scripts/data/sustaining.mjs', klass: 'SpellDuration', method: 'durationExplain',
+    was:    'played 2026-11-22: a Heal read as a one-shot, dropped early, healed nothing (SR3 p.178) — nothing told the player it had to be held',
+    impl:   () => '',
+  },
+  {
+    id:     'astral-sight-keeps-range-zero',
+    suite:  'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'sightRangeUpdate',
+    was:    'played 2026-11-22: dual-natured turned the map BLACK — astral sight switches lighting off and a new token sees 0 m, so nothing was visible',
+    impl:   () => ({}),
+  },
+  {
     id:     'disabled-book-still-offered',
     suite:  'source-books',
     module: '../scripts/SR3ESourceBooks.js', klass: 'SR3ESourceBooks', method: 'packAllowed',
@@ -2398,6 +2412,13 @@ export const MUTANTS = [
         baseTime: Math.max(0, (Number(avail?.time) || 0) - capped * 2),
       };
     },
+  },
+  {
+    id:     'credstick-advance-ignored',
+    suite:  'purchasing',
+    ...BUY, method: 'advanceDue',
+    was:    'SR3 p.239 — half the cost of a forged credstick is paid to the fixer in advance; the source-found card never said so (played 2026-11-22)',
+    impl:   () => ({ due: 0, items: [] }),
   },
   {
     id:     'haggle-reads-successes-off-the-dice',
