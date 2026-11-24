@@ -103,6 +103,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         rollContested:     SR3EActorSheet._onRollContested,
         rollSuccessTest:   SR3EActorSheet._onRollSuccessTest,
         concealment:       SR3EActorSheet._onConcealment,
+        scanThreats:       SR3EActorSheet._onScanThreats,
         unlinkVehicle:     SR3EActorSheet._onUnlinkVehicle,
         rollResistDamage:  SR3EActorSheet._onRollResistDamage,
         clearVCR:          SR3EActorSheet._onClearVCR,
@@ -738,6 +739,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
               ? `<span class="sr3e-pr-badge" title="Professional Rating — how capable this archetype is">
                    PR ${sys.professionalRating}</span>`
               : ''}
+            ${['character', 'npc'].includes(actor.type) ? game.sr3e.SR3EVisibleThreat.badgeHtml(actor) : ''}
             <div class="sr3e-template-controls">
               ${isTemplate === true
                 ? `<span class="sr3e-template-badge">TEMPLATE</span>
@@ -5438,6 +5440,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     }
 
     await vActor.update({ 'system.controlMode': mode });
+  }
+
+  /** 👁 Scan for threats (TODO 321) — one Perception Test against each scene token's most visible weapon. */
+  static async _onScanThreats(_ev, _target) {
+    return game.sr3e.SR3EVisibleThreat.scan(this.actor);
   }
 
   /** 👁 Concealment (TODO 195) — the GM's list of what this character carries that can be seen. */

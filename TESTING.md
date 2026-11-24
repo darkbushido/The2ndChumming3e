@@ -4046,3 +4046,19 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] Summon a fire elemental, a forest spirit and a city spirit: each new actor's sheet and token show **its own** portrait (flame being, antlered woodland guardian, scrap-and-neon figure), on a transparent background with no white fringe on the dark sheet.
 - [ ] A spirit summoned under 0.9.1 (neon icon) takes its type's portrait on the next world load; a spirit whose art a GM changed keeps it.
 - [ ] All eighteen types (four elementals; forest, river, wind, field, city, desert, mountain, swamp, hearth, prairie, mist, storm, lake, sea) show a portrait, none the neon fallback.
+
+## 99. 👁 How visibly armed — header badge and the Perception scan (TODO 321, SR3 p.45, p.231-232, p.112)
+
+**Prerequisites:** two NPCs and a PC on one scene: one with a stowed Katana (Concealability 3) and a Knife (8), one with a
+weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (new class, follow-up kind, hooks).
+
+- [ ] Every character/NPC sheet header shows a badge: the lowest-Concealability carried weapon ("Katana — Concealability 3"); a
+      readied weapon wins over any number ("— drawn, plain sight"); nothing carried reads "No weapon carried". Armour, fists and
+      stashed weapons do not count. Toggling the weapon's ready state or storing it changes the badge on re-render.
+- [ ] As Player2 (owner) the badge is on their own sheet; an observer-only sheet shows none.
+- [ ] **Scan** (beside the badge) opens a dialog: dice = Intelligence (+Enhanced Perception), a modifiers box, the token count.
+      Roll: after any explosion a whispered card lists each noticed token with its successes against its own TN; the drawn-weapon
+      token is "in plain sight"; the unarmed token is never listed.
+- [ ] A red ring appears on the noticed tokens for the observer's owners and the GM, not for a non-owner player (check with
+      Player3 when not the owner). **Clear rings** removes it on that client; so does a new scan and a scene change.
+- [ ] Nothing is written to any item, token or actor.
