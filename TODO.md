@@ -1367,6 +1367,19 @@ Depends on [#119](TODO-DONE.md#119) for which rules are right.
 3. **Defragged first**; Orthodox keeps today's flow until its own pass.
 4. **No dependency** on `holosuite-core`, not even an optional one.
 
+**Design, grilled with the maintainer 2026-11-24** (branch `claude/defragged-host-run-f1c54a`):
+- **Run mode** — a `hostRun` flag on the current Combat (hostId), started/ended by the GM from the host sheet
+  (▶ Start host run / ■ End run). On each Matrix icon's turn (a decker logged on to that host, **any** user mode;
+  a deployed IC) a run card opens. The GM still advances; a second or out-of-turn action warns ⚠, never refuses.
+- **Decker actions:** node prompts + Hacking (Threshold → Overwatch), cybercombat, **Move** to an adjacent node
+  (Complex, no test — MDF gives none, p.8; ⚠ when unmarked, Access Node p.16), **Log On / Log Off** as the book's
+  tests (Logon to System, Computer vs System Rating, p.15/17; Terminate Session, Computer vs 4, or Willpower vs 10 if
+  Link-Locked, p.17) — success offers Enter/Leave, a failed log off offers Dumpshock (p.27).
+- **IC actions:** ⚔ Attack (two-corner cybercombat), each listed ability posted for the GM, Move.
+- Hacking Pool shown on the card; refresh unchanged. Overwatch and Sheaf activation become ⏳ GM steps.
+- TODO 128's remainder closes here: the triggered-IC offset on the Sheaf card, stocking summary on the host sheet.
+- Defragged only; Orthodox unchanged.
+
 <a id="121"></a>
 
 ## 128. Overwatch's crash trigger, Suppression, and the Security Sheaf's Trigger Steps
