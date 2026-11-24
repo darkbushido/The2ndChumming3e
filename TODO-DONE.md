@@ -8271,3 +8271,129 @@ Found while TODO 300's weapon art was checked against the Cannon Companion. In `
 `scripts/data/weapon-category-fixes.mjs` (pure), the 0.9.0 migration for owned copies (guarded by the shipped
 value), `tests/weapon-category-fixes.test.mjs`, mutants `street-sweeper-filed-as-taser` /
 `ballista-filed-as-blowgun`, TESTING §71.
+
+## 319. 🛒 Forged Credstick [4] asked ¥1,000 — the level's price was not taken ✅ — fixed 80108bdc (Buy from an owned rated item took the base row's price; `GearSearch.openingFields`)
+
+The card read *"Asking ¥1,000 (Forged Credstick [4] ¥1,000 × Street Index 1)"*; SR3 p.239 (Creating A Credstick Table)
+prices Rating 4 at Rating × Rating × 1,000¥ = **¥16,000**. The level table already has it (`gear|Forged Credstick`,
+1-13), and every dialog path read in code applies a level's row (search and drop through `GearSearch.atLevel`, the
+Level dropdown's change handler) — a node simulation of search → Level 4 gives ¥16,000. So the stale price comes from
+a click order not yet found. Next: reproduce in the test world (search, ➕ cart, level change in different orders) and
+pin it with a Playwright step. Fixed alongside in 0.9.2: the card now says **half is paid up front** (SR3 p.239,
+`Purchasing.advanceDue`). Also seen: the pack entry's Legality is "Legal" — a forgery; see [#317](TODO.md#317).
+
+## Open questions carried from the combat audit
+
+`audit/combat-audit.md` — all five dimensions done, every defect fixed and merged. Three
+things it explicitly did not resolve:
+
+- Whether Full Defense is *complete* against the rules (`:311`) — "worth its own pass"
+- `tempMagicLoss` — the one `endCombat` reset whose correct lifetime was never established (`:352`)
+- Delayed actions and mid-round joins (`:371`) — no delay mechanism; an actor added mid-round
+  gets no slot until the next round. Called a design question, not a rules defect.
+
+### ✅ RESOLVED — the TN floor of 2 *is* enforced everywhere. No bug.
+
+**Audited 2026-08-05: all 20 `_rollWave` call sites (the only function that rolls dice) and all 34
+`rollPool` calls. Every roll path clamps.** The concern below was unfounded.
+
+`rollPool` `SR3EActor.js:1826-1828` · cybercombat `:472-473` · melee `:3598-3599` · astral
+`:5436-5437` · contested `:6157-6158` · drain `:4729` · spell resist `:5628` ·
+soak `:3942/:1368/:1408` · hacking `:910` · node `:1028` · orthodox silent resolver `:6293` ·
+`SR3EWard._resolveRoll:280` · `SR3EMIJI._resolveRoll:47` · dodge is a fixed TN 4.
+
+Both open questions answered:
+
+1. **Ranged path** — yes. `rollWeapon` returns through `actor.rollPool(...)` at five sites, and
+   `rollPool` clamps unconditionally.
+2. **TN reducers** — yes. Melee bakes reach, defaulting *and* called shot into a single clamp at
+   `SR3EItem.js:249`. The VCR's `−2 × rating` is a dropdown feeding a field clamped on read.
+
+**One real consequence, carried into socket Stage 3.** On card-based rolls the clamp is applied at
+**read** time, so an input can hold a sub-2 value while the roll uses 2. Nothing displays that way
+today (melee also clamps on write), but the GM TN window sums checkboxes into a live field and the
+MVP set reaches −4 against a base of 4 — it would render "TN 0" and roll at 2. Recorded as a Stage 3
+requirement in [audit/socket-combat-plan.md](audit/socket-combat-plan.md) → "The GM window MUST clamp
+its DISPLAYED target number at 2".
+
+<details><summary>Original question, as opened</summary>
+
+**"No target number can ever be less than 2" is a CORE rule**, not a Quick Start simplification.
+It appears twice in the core rulebook — once in the general mechanics section and again in the
+ranged-combat modifiers text — plus a third "treat a result less than 2 as 2" in the
+recoil/movement compensation rules.
+
+The codebase clearly knows this: there are ~15 `Math.max(2, …)` clamps in `SR3EActor.js` (cybercombat
+attack/defence TNs `:472-473`, hacking `:910`, node `:1028`, soak `:1368/:1408/:3942`, `rollPool`
+`:1827-1828`, melee boxing `:3598-3599`, drain `:4009`, spell resist `:4542`). **But they are applied
+per-site, not centrally.**
+
+What I had not yet checked when we stopped:
+
+1. Does the **ranged** attack path clamp? `rollWeapon` bakes range, recoil, called shot and the
+   defaulting modifier into `tn` — no clamp observed at the point the TN is finalised.
+2. Do the **TN reducers** clamp? Melee is `4 − reach`, the VCR is `−2 × rating` on driving tests,
+   and aimed shot is `−1 per Simple Action`. Each can independently push below 2.
+
+**Why it matters for socket Stage 3:** the GM window's checkboxes make stacking negatives trivial —
+Target stationary −1, Aimed shot −1, Smartlink −2 is four points off, taking a base TN of 4 to **0**.
+Whatever the answer, the GM window must clamp its computed TN at 2, and if the floor turns out to be
+missing centrally it is a live rules bug independent of the socket work.
+
+Resume by finishing the grep for TN-reducing sites and checking `rollWeapon`'s final `tn`.
+
+</details>
+
+## Other known drift
+
+- CLAUDE.md "What is NOT yet implemented" (`:1016`) is stale: Full Defense is largely wired
+  and now clears at the turn boundary (`30bab18`); vehicle sheets exist.
+- `sr3e-odm-cyberdecks` / `sr3e-odm-programs` are undeclared and their directories are gone.
+  Blocks all Orthodox Matrix work. Populate macros survive.
+- Code TODOs: `SR3EICSheetOrthodox.js:70` (drag-drop host link),
+  `SR3EHostSheetOrthodox.js` — notes enrichment and IC-assignment drag-drop, now at the top of
+  the **surviving** `_onRender` (was `:83`, in the dead twin deleted by [#25](#25)). ⚠ Add that
+  work **above** the `if (!table) return;` guard, or it will not run on a host with no trigger
+  table.
+- The Matrix sourcebook (`mat`) is deliberately unregistered because nothing existed to carry
+  it — but the generator has **112 `mat` gear entries**, so that condition is now met.
+  Not yet a task.
+
+## Parked for a longer discussion: ODM-* and MDF-*
+
+Flagged 2026-08-04 as needing a proper design conversation, not a task yet. State as
+established this session, so the discussion starts warm:
+
+**Three distinct Matrix things — conflating them is the easy mistake.**
+
+| | What | Source |
+|---|---|---|
+| `sr3` | Core rulebook Ch. 8 — "Orthodox" | `rawdata/ODM-*` |
+| `mat` | The Matrix sourcebook | **unregistered**; 112 gear entries exist in the generator |
+| `matrix-defragged` | Community ruleset | `rawdata/MDF-*` |
+
+**Mutually exclusive at runtime** via the `matrixRuleset` world setting (`'defragged'`
+default / `'orthodox'`), which needs a full restart. It swaps sheet classes —
+`SR3EHostSheet`/`SR3EICSheet` vs `SR3EHostSheetOrthodox`/`SR3EICSheetOrthodox` — and changes
+how the character sheet's Matrix tab renders. `SR3EAgentSheet` is MDF-only.
+
+**Asymmetry is the thing to discuss:**
+
+- **MDF ships and works.** 5 packs (`sr3e-mdf-{agents,cyberdecks,hosts,ic,programs}`), book
+  code `matrix-defragged`, enabled by default.
+- **ODM is unshippable.** `sr3e-odm-cyberdecks` / `sr3e-odm-programs` are undeclared and
+  their directories are gone. Every Orthodox picker has nothing to read. Its populate macros
+  survive and read **local `rawdata/`**, so they are self-contained and would work the moment
+  the packs are re-declared — unlike the v2 macros, they need no network and no book routing.
+- `rawdata/MDF-*` (5 files) have **0** references from `scripts/`; `ODM-Cyberdeck.json` and
+  `ODM-Programs.json` have 1 each (their populate macros).
+
+**Questions worth settling:** is Orthodox actually wanted, or is MDF the only supported path?
+If wanted, does it become a book-flagged pack pair like everything else, or stay a
+ruleset-switched special case? And does `mat` get registered now that content exists to carry
+it (CLAUDE.md documents the decision not to, on the grounds nothing existed — that condition
+no longer holds).
+
+---
+
+<a id="56"></a>

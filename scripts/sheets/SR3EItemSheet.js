@@ -16,6 +16,7 @@ import { ModFor } from '../data/mod-for.mjs';
 import { ModMarkings } from '../data/mod-markings.mjs';
 import { LEGALITY_TYPES } from '../data/legality.mjs';
 import { BookPage } from '../data/book-page.mjs';
+import { SpellDuration } from '../data/sustaining.mjs';
 import { AmmoStock, GUN_CLASSES } from '../data/ammo-stock.mjs';
 import { MiniGrenade } from '../data/mini-grenade.mjs';
 import { ItemMods, TARGETS } from '../data/item-mods.mjs';
@@ -1229,6 +1230,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
             { value: 'Stun',     label: 'Stun' },
           ])}
         </div>
+        ${SpellDuration.durationExplain(s.duration, { drain: s.drain, name: this.item.name }) ? `<p class="sr-spell-duration-note" style="font-size:11px;color:var(--sr-muted);margin:4px 0">${SpellDuration.durationExplain(s.duration, { drain: s.drain, name: this.item.name })}</p>` : ''}
         <div class="notes-field">
           <label class="bio-label">Description</label>
           <textarea name="system.description" class="bio-text">${s.description ?? ''}</textarea>

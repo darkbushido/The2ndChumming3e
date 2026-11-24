@@ -302,6 +302,39 @@ While sustaining:
 A **sustaining focus** holds a spell for you, and the +2 doesn't apply to
 you. *(SR3 p.191)*
 
+### Permanent spells are not one-shots  *(SR3 p.178)*
+{: #permanent-spells }
+
+A Permanent spell works only while you hold it. It **stays** only once you
+have held it long enough. The base time comes from the spell's **Drain
+Level**:
+
+| Drain Level | Turns to hold it |
+| :--- | :---: |
+| Light | 5 |
+| Moderate | 10 |
+| Serious | 15 |
+| Deadly | 20 |
+
+- Any Sorcery successes you put on **time** divide the base time. Those
+  successes don't count toward the effect.
+- **Stop sustaining early and the whole effect vanishes**, as with any
+  sustained spell. Nothing is kept part-way.
+- After the time is up, drop it. The effect is now permanent, and the +2
+  goes away.
+
+**Heal and Treat** *(SR3 p.193–194)* are Permanent:
+
+- Their Drain Level is the patient's **wound level**, so healing a Serious
+  wound means holding the spell for 15 turns.
+- **Treat** must be cast within an hour of the injury, but needs only half
+  the time.
+- A caster who lets go early has healed **nothing**.
+- A character can be healed by magic only **once per set of injuries**.
+
+In Foundry, the cast card spells this out under the 🔒 Sustain button, and so
+does the spell's own sheet.
+
 ---
 
 ## Worked example: Manabolt

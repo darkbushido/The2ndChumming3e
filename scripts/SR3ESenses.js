@@ -19,7 +19,7 @@
  */
 import {
   VISION, DETECTION, FLAG_SCOPE, ULTRASOUND_RANGE,
-  mundaneSenses, astralState, visionModeFor, detectionModesFor, detectionUpdate,
+  mundaneSenses, astralState, visionModeFor, detectionModesFor, detectionUpdate, sightRangeUpdate,
   polygonSense, wallBlocks, wardForce, isAstralOnly, auraKind, dualTicked, astralModeFromStatus, tileAura, paletteEntries, paletteClick,
 } from './data/token-senses.mjs';
 import { SR3E } from './config.js';
@@ -271,8 +271,10 @@ export class SR3ESenses {
     const defaults = CONFIG.Canvas.visionModes[visionMode]?.vision?.defaults ?? {};
     const update = { 'sight.visionMode': visionMode };
     for (const [k, v] of Object.entries(defaults)) if (v !== undefined && v !== null) update[`sight.${k}`] = v;
-    // Sonar reaches as far as the ultrasound range and no further.
-    if (visionMode === VISION.ultrasound) update['sight.range'] = range;
+    // Astral sight sees the whole grey map; sonar reaches its range; leaving either restores the token's own (sightRangeUpdate).
+    Object.assign(update, sightRangeUpdate(visionMode,
+      { range: tokenDoc?._source?.sight?.range ?? tokenDoc?.sight?.range ?? 0, enabled: tokenDoc?._source?.sight?.enabled ?? tokenDoc?.sight?.enabled },
+      tokenDoc?.getFlag?.(SYS, 'mundaneSight') ?? null, range));
     for (const [id, m] of Object.entries(detection)) update[`detectionModes.${id}`] = m;
     // Technological sight sees through plain Invisibility (SR3 p.195) — read at detection time.
     const vision = detectVision(actor);

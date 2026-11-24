@@ -4137,6 +4137,9 @@ _prepareCharacter(sys, attr) {
           postRollHtml += SR3EActor.sustainButton(sc.attackerActorId, {
             name: sc.spellName, force: sc.force, spellItemId: sc.spellId, target: sc.targetNames ?? '',
           });
+          // What holding it means, in plain words — Permanent is NOT a one-shot (played 2026-11-22, SR3 p.178).
+          const why = Sustaining.SpellDuration.durationExplain(sc.duration, { drain: sc.drainStr, name: sc.spellName });
+          if (why) postRollHtml += `<div class="sr-roll-meta sr-spell-duration-note" style="font-size:11px;color:var(--sr-amber)">${why}</div>`;
         }
 
       } else if (state.isDispelRoll && state.dispelContext) {
