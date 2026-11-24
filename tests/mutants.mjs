@@ -2952,6 +2952,13 @@ export const MUTANTS = [
     impl:   function (entries) { return [...entries].filter(e => !e.hostile).sort((a, b) => this.tier(a) - this.tier(b)); },
   },
   {
+    id:     'buy-row-opens-at-base-price',
+    suite:  'gear-search',
+    ...GSEARCH, method: 'openingFields',
+    was:    'Buy from a Forged Credstick [4] row opened on Level 4 at the base row price, ¥1,000 (TODO 319, game session 2026-11-23)',
+    impl:   (item) => ({ avail: { tn: 4, time: 1, unit: 'day' }, index: Number(item?.system?.streetIndex) || 1, cost: Number(item?.system?.cost) || 0 }),
+  },
+  {
     id:     'gear-search-any-word',
     suite:  'gear-search',
     ...GSEARCH, method: 'matches',
