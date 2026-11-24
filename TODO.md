@@ -1380,6 +1380,12 @@ Depends on [#119](TODO-DONE.md#119) for which rules are right.
 - TODO 128's remainder closes here: the triggered-IC offset on the Sheaf card, stocking summary on the host sheet.
 - Defragged only; Orthodox unchanged.
 
+**Scope added 2026-11-24 (maintainer, via the coordinator)** — same branch, each item in its own commits citing its number,
+built in this order: **TODO 275** (close — merged in `f12ae543`), **TODO 292** (every MDF IC's damage and notes, one IC at a
+time with the maintainer), the **host run** with TODO 128's remainder **including the Orthodox Black IC type**, then
+**TODO 307** phase 1 (Defragged host map). **TODO 231** (rigger drones from a deck) also goes in 0.10.0, in its own session
+and branch. TODO 268 stays out.
+
 <a id="121"></a>
 
 ## 128. Overwatch's crash trigger, Suppression, and the Security Sheaf's Trigger Steps
