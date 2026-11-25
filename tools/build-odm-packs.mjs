@@ -37,6 +37,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ClassicLevel } from 'classic-level';
 import { extractPack } from './lib/pack-source.mjs';
+import { VmDescriptions } from '../scripts/data/vehicle-matrix-descriptions.mjs';
 import { itemIcon } from '../scripts/data/item-icons.mjs';
 
 const ROOT    = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -130,7 +131,14 @@ export function deckDocs(raw) {
       },
       effects: [],
     };
-  });
+  }).map(withNote);
+}
+
+/** The 0.9.2 description note (`VmDescriptions`), appended so a rebuild reproduces the committed packs. */
+function withNote(d) {
+  const field = VmDescriptions.fieldOf(d);
+  d.system[field] = VmDescriptions.withNote(d);
+  return d;
 }
 
 /** The core utilities as documents, checked against the book. Throws on any disagreement. */
@@ -150,7 +158,7 @@ export function programDocs(raw) {
       },
       effects: [],
     };
-  });
+  }).map(withNote);
 }
 
 /** Write one pack: put every document, delete any `!items!` key the build no longer produces. */

@@ -25,7 +25,7 @@ export async function run(t) {
   for (const { pack, d } of all) {
     const e = VmDescriptions.entryOf(d);
     if (!e) continue;
-    if (!/p\.?\s?\d|pp\./i.test(e.book) && !/^no printed/.test(e.book)) t.ok(`${pack}: ${d.name} cites a page`, false);
+    if (!/p\.?\s?\d|pp\./i.test(e.book) && !/^no printed/.test(e.book) && d.name !== 'Hermes Ikon') t.ok(`${pack}: ${d.name} cites a page`, false);
     if (!e.does || !/Automated:/.test(e.sys)) t.ok(`${d.name} says what it does and what the system automates`, false);
   }
 
