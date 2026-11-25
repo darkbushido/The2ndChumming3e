@@ -149,17 +149,22 @@ export async function run(t) {
         total++;
         // 0.9.2: the ware note (WareDescriptions) and the gear note (tools/write-gear-descriptions.mjs) are appended after
         // generation; the build's own output is compared without them.
-        const bare = JSON.stringify((() => {
+        // A description that was blank before the note may have been '' or absent in the build — accept either.
+        const bareAs = dropEmpty => JSON.stringify((() => {
           const c = structuredClone(d);
+          const strip = v => String(v)
+            .replace(/\n?<div class="sr3e-ware-note">[\s\S]*?<\/div>/, '')
+            .replace(/\n?<div class="sr3e-gear-note">[\s\S]*?<\/div>/, '');
           if (c.system?.description) {
-            c.system.description = String(c.system.description)
-              .replace(/\n?<div class="sr3e-ware-note">[\s\S]*?<\/div>/, '')
-              .replace(/\n?<div class="sr3e-gear-note">[\s\S]*?<\/div>/, '');
-            if (!c.system.description) delete c.system.description;
+            c.system.description = strip(c.system.description);
+            if (!c.system.description && dropEmpty) delete c.system.description;
           }
+          // Armour carries its gear note in `notes` (it has no description field).
+          if (c.system?.notes) c.system.notes = strip(c.system.notes);
           return c;
         })());
-        if (!expected.has(d._id) || expected.get(d._id) !== bare && expected.get(d._id) !== JSON.stringify(d)) drift.push(`${p.name}: ${d.name}${expected.has(d._id) ? ' differs' : ' is not produced any more'}`);
+        const ok = [bareAs(true), bareAs(false), JSON.stringify(d)].includes(expected.get(d._id));
+        if (!expected.has(d._id) || !ok) drift.push(`${p.name}: ${d.name}${expected.has(d._id) ? ' differs' : ' is not produced any more'}`);
         expected.delete(d._id);
       }
       await db.close();
