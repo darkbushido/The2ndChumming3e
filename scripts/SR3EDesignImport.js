@@ -31,6 +31,8 @@ export const SR3EDesignImport = {
   /** The parsed, recomputed design for `text`: `{ design, result, warnings }`. Throws when `text` is not a design. */
   async prepare(text) {
     const { design, warnings } = await GearDesign.parse(text);
+    // 💻 / 📀 A deck or program (TODO 322 / 323): nothing to look up — it opens the Foundry window, which recomputes everything.
+    if (design.kind === 'deck' || design.kind === 'program') return { design, result: {}, warnings };
     const result = design.kind === 'armor' ? await GearDesign.assembleArmor(design, SR3EDesignImport.lookup, { newId: () => foundry.utils.randomID() })
       : design.kind === 'vehicle' && design.base ? await GearDesign.assembleBookVehicle(design, SR3EDesignImport.lookup)
       : design.kind === 'vehicle'
@@ -65,6 +67,12 @@ export const SR3EDesignImport = {
           if (mine !== seq) return;
           prepared = p;
           el.querySelector('.sr3e-design-target-row').hidden = p.design.kind === 'vehicle';
+          if (p.design.kind === 'deck' || p.design.kind === 'program') {
+            out.innerHTML = `<p><strong>${esc(p.design.name || (p.design.kind === 'deck' ? 'Cyberdeck' : p.design.program.utility))}</strong></p>`
+              + `<p class="sr-muted">Import opens the ${p.design.kind === 'deck' ? '💻 Deck Designer' : '📀 Programming Calculator'} with these choices, for the character picked below.</p>`
+              + p.warnings.map(w => `<p style="color:var(--sr-amber)">⚠ ${esc(w)}</p>`).join('');
+            return;
+          }
           if (p.design.kind === 'vehicle' && p.design.base) {
             const { vehicle, mods, totals } = p.result;
             out.innerHTML = `<p><strong>${esc(p.design.name || vehicle?.name || 'No vehicle')}</strong>${vehicle ? ` — ${esc(vehicle.name)}, ${yen(totals.cost)} recomputed` : ''}</p>`
@@ -121,6 +129,12 @@ export const SR3EDesignImport = {
     if (prepared?.design.kind === 'vehicle') {
       if (!prepared.result.designer.chassis) { ui.notifications.warn('Nothing to import — the design has no chassis.'); return null; }
       return game.sr3e.SR3EVehicleDesigner.open(null, { design: prepared.result.designer });
+    }
+    if (prepared?.design.kind === 'deck' || prepared?.design.kind === 'program') {
+      const who = chosen ? actorFrom(chosen) : null;
+      return prepared.design.kind === 'deck'
+        ? game.sr3e.SR3EDeckDesigner.openDeck(who, { name: prepared.design.name, ...prepared.design.deck })
+        : game.sr3e.SR3EDeckDesigner.openProgram(who, prepared.design.program);
     }
     if (!targets.length) { ui.notifications.warn('You own no character to import onto.'); return null; }
     if (prepared?.design.kind === 'armor') {
