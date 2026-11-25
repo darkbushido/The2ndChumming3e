@@ -14,7 +14,7 @@
       "cfCost": "0",
       "load": "",
       "bookPage": "r3.127",
-      "description": "",
+      "description": "<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.127): Raises a drone's Pilot above 1 (to 5 at most).</p><p><strong>In this system:</strong> Automated: on a vehicle, the vehicle uses the higher of its own Pilot and the mod's rating. The stock figure stays the one you typed.</p></div>",
       "rating": 2,
       "modFor": "vehicle",
       "legality": "Legal",

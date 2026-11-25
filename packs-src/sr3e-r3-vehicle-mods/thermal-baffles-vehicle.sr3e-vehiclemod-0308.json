@@ -14,7 +14,7 @@
       "cfCost": "3",
       "load": "Body*50kg",
       "bookPage": "r3.135",
-      "description": "Combustion engines. Signature +1 a level, at most +2 (or what the Load allows); the same as a + to thermographic Perception Tests against the vehicle. 3 CF and Body × 50 kg a level. Parts a level: Body × 5,000¥ ground vehicles, 6,000¥ motorcycles, 7,500¥ trucks and fixed-wing, 10,000¥ tractors and helicopters, 3,750¥ hovercraft, 2,500¥ watercraft and zeppelins. R3R p.135.",
+      "description": "Combustion engines. Signature +1 a level, at most +2 (or what the Load allows); the same as a + to thermographic Perception Tests against the vehicle. 3 CF and Body × 50 kg a level. Parts a level: Body × 5,000¥ ground vehicles, 6,000¥ motorcycles, 7,500¥ trucks and fixed-wing, 10,000¥ tractors and helicopters, 3,750¥ hovercraft, 2,500¥ watercraft and zeppelins. R3R p.135.\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.135): Combustion engines: Signature +1 a level (to +2), and harder to see thermographically.</p><p><strong>In this system:</strong> Automated: on a vehicle, Signature rises by its level; priced from the vehicle type. By hand: the thermographic Perception modifier.</p></div>",
       "rating": 1,
       "modFor": "vehicle",
       "legality": "Legal",

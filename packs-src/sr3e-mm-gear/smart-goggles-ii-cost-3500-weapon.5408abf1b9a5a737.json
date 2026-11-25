@@ -23,7 +23,7 @@
       "availability": "4/36hrs",
       "streetIndex": "2",
       "bookPage": "mm.32",
-      "description": "",
+      "description": "<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (M&amp;M p.32): Smart goggles for Smartlink-2 guns. A partial (non-cyber) receiver drops the bonus to −1.</p><p><strong>In this system:</strong> Automated: none — it is the receiving end of a smartgun. By hand: the GM confirms the shooter wears it before allowing the gun's Smartgun tick. A partial receiver is −1, not −2.</p></div>",
       "modFor": "weapon",
       "legality": "4P-N"
     }

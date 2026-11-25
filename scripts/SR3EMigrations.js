@@ -54,6 +54,7 @@ import { OrthodoxMode } from './data/orthodox-mode.mjs';
 import { ExampleCharacterArt } from './data/example-character-art.mjs';
 import { SpiritArt } from './data/spirit-art.mjs';
 import { CharacterPackMerge } from './data/character-pack-merge.mjs';
+import { ModDescriptions } from './data/mod-descriptions.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -820,6 +821,18 @@ const MIGRATIONS = [
      * which accepts either pack name. World actors and unlinked tokens. Idempotent.
      */
     fixActor: actor => CharacterPackMerge.fixActor(actor),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Weapon accessories and vehicle mods explain what they do at the table and in this system (TODO 320)',
+    /**
+     * The packs' descriptions gained an "At the table / In this system" note (`MOD_DESCRIPTIONS`,
+     * `scripts/data/mod-descriptions.mjs`, pure, tested); an owned copy is its own document, so it gets the same note here.
+     * APPENDS only: the existing text is kept, and an item that already carries a note (even one a GM edited) is left alone.
+     * World items and every actor's items. Idempotent.
+     */
+    fixItem: item => ModDescriptions.fillDelta(item),
   },
 
 ];
