@@ -15,7 +15,7 @@
       "memoryUsed": 0,
       "overwatchCurrent": 0,
       "alertCount": 0,
-      "notes": "<p>Classified Aztechnology research subnet for black-site programme TENOCHTITLAN. IC patrols continuously; the CPU uses triple-redundant encryption on all datafiles. Two Gemini IC instances operate in the DS.</p><p><strong>Notable data:</strong> Project specs for an unidentified bioweapon delivery mechanism, personnel files, encrypted payments to unregistered contractors. The highest-value paydata in this region of the Seattle Matrix.</p>",
+      "notes": "<p>Classified Aztechnology research subnet for black-site programme TENOCHTITLAN. IC patrols continuously; the CPU uses triple-redundant encryption on all datafiles. Two Gemini IC instances operate in the DS.</p><p><strong>Notable data:</strong> Project specs for an unidentified bioweapon delivery mechanism, personnel files, encrypted payments to unregistered contractors. The highest-value paydata in this region of the Seattle Matrix.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged pp.22-24): A sample Red-tier host, System Rating 9, Memory 8000 Mp (Rating × 500, MDF p.24), 5 nodes, 8 stocked IC and 9 Trigger Steps. It is an example host for the GM, not a printed stat block.</p><p><strong>In this system:</strong> Automated: the host sheet runs Overwatch (a crash trigger and Convergence are offered, never applied), stocked IC against its Memory, and the tier's Security Threshold. By hand: running the host — the GM decides what IC does and what the data is.</p></div>",
       "nodes": [
         {
           "id": "h07-san",

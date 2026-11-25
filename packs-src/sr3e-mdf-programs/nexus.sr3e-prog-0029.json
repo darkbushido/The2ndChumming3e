@@ -13,7 +13,7 @@
       "sizeMp": 0,
       "multiplier": 4,
       "degradable": false,
-      "description": "<p>Grants priority access to Denver Data Haven. Decreases TN by rating while conducting Matrix legwork or using Etiquette: Matrix.</p><p><strong>Function:</strong> Legwork</p><p><strong>Skill:</strong> Etiquette: Matrix</p>",
+      "description": "<p>Grants priority access to Denver Data Haven. Decreases TN by rating while conducting Matrix legwork or using Etiquette: Matrix.</p><p><strong>Function:</strong> Legwork</p><p><strong>Skill:</strong> Etiquette: Matrix</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.29): A Matrix Defragged program — effect: TN Reduction, multiplier 4. The text above says what it does.</p><p><strong>In this system:</strong> Automated: Matrix Defragged only. Its size in Mp is Rating² × its multiplier (Program Size Table, MDF p.33). By hand: applying its effect to the prompt it names — the GM and decker add the TN change, soak or other result.</p></div>",
       "associatedPrompt": "",
       "effect": "TN Reduction",
       "bookPage": "matrix-defragged.29"

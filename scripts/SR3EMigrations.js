@@ -59,6 +59,7 @@ import { SpellDescriptions } from './data/spell-descriptions.mjs';
 import { WeaponDescriptions } from './data/weapon-descriptions.mjs';
 import { WareDescriptions } from './data/ware-descriptions.mjs';
 import { GearDescriptions } from './data/gear-descriptions.mjs';
+import { VmDescriptions } from './data/vehicle-matrix-descriptions.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -900,6 +901,18 @@ const MIGRATIONS = [
      * and unlinked tokens; idempotent.
      */
     fixItem: item => GearDescriptions.fillDelta(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Vehicles, drones, cyberdecks, programs, agents, IC and hosts explain what they are at the table and in this system (TODO NNN)',
+    /**
+     * Rule in `VmDescriptions` (`scripts/data/vehicle-matrix-descriptions.mjs`, pure, tested). APPENDS only: the existing
+     * `notes` (programs: `description`) stay, and a document that already carries a note (even a GM-edited one) is left alone.
+     * Vehicles, agents, IC and hosts are actors (`fixActor`); cyberdecks and programs are items (`fixItem`). Idempotent.
+     */
+    fixItem: item => VmDescriptions.fillDelta(item),
+    fixActor: actor => VmDescriptions.fillDelta(actor),
   },
 
 ];

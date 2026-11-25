@@ -12,7 +12,7 @@
       "availability": "13/13days",
       "bookPage": "r3.164",
       "seating": 8,
-      "notes": "APPS, Concealed Armor, Roll Bars, Gas Enviroseal, Electronics Port w/Sat Uplink",
+      "notes": "APPS, Concealed Armor, Roll Bars, Gas Enviroseal, Electronics Port w/Sat Uplink\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.164): A wheeled road vehicle (car, truck or van). As printed: Handling 4 (off-road 8), Speed 120, Accel 8, Body 4, Armor 2, Signature 2, Autonav 4, Sensor 1, Cargo 10, Load 60. Seats 8. Cost 171,200¥, availability 13/13days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

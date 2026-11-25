@@ -11,7 +11,7 @@
       "multiplier": 3,
       "rating": 0,
       "bookPage": "sr3.221",
-      "description": "<p><strong>Operational utility</strong> · Multiplier 3 — size in Mp = Rating² × 3 (Program Size Table). See SR3 p.221 for what it does.</p>"
+      "description": "<p><strong>Operational utility</strong> · Multiplier 3 — size in Mp = Rating² × 3 (Program Size Table). See SR3 p.221 for what it does.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SR3 p.221, Orthodox ruleset): Special utility: it joins the deck's Masking to improve Detection Factor — (Masking + Sleaze) ÷ 2, rounded up. Multiplier 3.</p><p><strong>In this system:</strong> Automated: add it from the Matrix tab's Program picker (Orthodox ruleset); its size in Mp is Rating² × its multiplier (Program Size Table, SR3 p.223) and counts against Active Memory in Loaded Programs. By hand: the GM works the Detection Factor into the host's security tally.</p></div>"
     },
     "effects": []
   },

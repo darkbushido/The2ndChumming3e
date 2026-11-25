@@ -12,7 +12,7 @@
       "availability": "-",
       "bookPage": "r3.189",
       "seating": 0,
-      "notes": "Water and Engine EnviroSeal, Oxygen Generator, 4 Torpedo Tubes, 4 Heavy Launch Control Systems, 24 Torpedoes, 85 Basic Living Amenities | Alt-mode Speed/Accel: (45(30)/20(17))/3(2) | Alt-mode Sig/Autonav: (6(4)/8(8))/3 | Alt-mode Cargo/Load: 823[6600 PS]/41985[127500 PS] | Alt-mode Pilot/Sensor: -/4(4)",
+      "notes": "Water and Engine EnviroSeal, Oxygen Generator, 4 Torpedo Tubes, 4 Heavy Launch Control Systems, 24 Torpedoes, 85 Basic Living Amenities | Alt-mode Speed/Accel: (45(30)/20(17))/3(2) | Alt-mode Sig/Autonav: (6(4)/8(8))/3 | Alt-mode Cargo/Load: 823[6600 PS]/41985[127500 PS] | Alt-mode Pilot/Sensor: -/4(4)\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.189): A submersible. As printed: Handling 3, Speed 0, Accel 20, Body 4, Armor 9, Signature 0, Autonav 8, Sensor 4, Cargo 823, Load 41985. Cost 210,000,000¥, availability -.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

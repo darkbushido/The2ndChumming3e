@@ -15,7 +15,7 @@
       "memoryUsed": 0,
       "overwatchCurrent": 0,
       "alertCount": 0,
-      "notes": "<p>Internal Matrix host for Renraku Arcology Residential Block B — housing, environmental controls, and personal communications for 40,000 residents. The SN controls HVAC, door locks, and elevator systems for six towers.</p><p><strong>Notable data:</strong> Resident communications (monitored), physical access logs for all doors, environmental override codes. Renraku treats any intrusion as a threat against the Arcology itself.</p>",
+      "notes": "<p>Internal Matrix host for Renraku Arcology Residential Block B — housing, environmental controls, and personal communications for 40,000 residents. The SN controls HVAC, door locks, and elevator systems for six towers.</p><p><strong>Notable data:</strong> Resident communications (monitored), physical access logs for all doors, environmental override codes. Renraku treats any intrusion as a threat against the Arcology itself.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged pp.22-24): A sample Red-tier host, System Rating 8, Memory 7000 Mp (Rating × 500, MDF p.24), 7 nodes, 7 stocked IC and 9 Trigger Steps. It is an example host for the GM, not a printed stat block.</p><p><strong>In this system:</strong> Automated: the host sheet runs Overwatch (a crash trigger and Convergence are offered, never applied), stocked IC against its Memory, and the tier's Security Threshold. By hand: running the host — the GM decides what IC does and what the data is.</p></div>",
       "nodes": [
         {
           "id": "h06-san",
