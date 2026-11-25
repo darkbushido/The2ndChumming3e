@@ -400,7 +400,8 @@
         "streetIndex": "4",
         "bookPage": "sr3.304",
         "notes": "",
-        "legality": "Legal"
+        "legality": "Legal",
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A slap patch that holds a dying character at the brink of death for a short time, giving time to reach a medic. <em>(SR3 p.304)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked; the 🩹 Healing flow offers it where the book uses it (SR3 pp.125-129, 304-305) and rolls the medic's Biotech test against the First Aid Table — nothing applies until the buttons are clicked. By hand: everything else it does at the table — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -647,7 +648,7 @@
         "bookPage": "sr3.300",
         "grade": "Alpha",
         "rating": null,
-        "description": "Eliminate glare modifiers — Retinal Mod",
+        "description": "Eliminate glare modifiers\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div> — Retinal Mod",
         "srcgName": "Eyes, Flare Comp"
       },
       "effects": [],
@@ -728,7 +729,7 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": 3,
-        "description": "Undetectable, see pages SR3-110 and SR3-280 for effects — Retinal Mod",
+        "description": "Undetectable, see pages SR3-110 and SR3-280 for effects\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div> — Retinal Mod",
         "srcgName": "Eyes, Vis Mag Ele[1]",
         "modifiers": [
           {
@@ -1091,7 +1092,7 @@
         "bookPage": "sr3.302",
         "grade": "Alpha",
         "rating": null,
-        "description": "-2 to TNs for firing a Smartlinked weapon"
+        "description": "-2 to TNs for firing a Smartlinked weapon\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An internal smartgun link: with a smartgun, −2 to Firearms target numbers (a Smartlink-2 does a little more). It works only with a compatible gun. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1440,7 +1441,7 @@
         "bookPage": "sr3.302",
         "grade": "Alpha",
         "rating": null,
-        "description": "Unarmed = (STR+4)M Stun, +2BOD, +1IMP, +1BAL",
+        "description": "Unarmed = (STR+4)M Stun, +2BOD, +1IMP, +1BAL\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Armour or reinforcement worn inside the body. Its ballistic/impact rating stacks with worn armour in the normal layering, and bone lacing also adds to unarmed damage. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 2.25 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); it adds +2 Body to the character automatically while installed (the sheet's attribute totals show it); impact armour +1, ballistic armour +1 is kept on the item but has no field of its own — by hand; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "bonusBod": 2
       },
       "effects": [],

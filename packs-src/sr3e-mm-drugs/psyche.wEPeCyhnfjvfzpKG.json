@@ -17,7 +17,8 @@
       "notes": "",
       "edge": "10/20",
       "fixFactor": "1 wk",
-      "legality": "Legal"
+      "legality": "Legal",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A thinking drug: +1 Intelligence for hours; helps Awakened users focus. <em>(M&amp;M p.121)</em></p><p><strong>In this system:</strong> Automated: Addiction 4M, Tolerance 2: the 💊 Dose button rolls the addiction and tolerance tests and keeps the record on the Gear tab; it applies +1 Intelligence to the character automatically while the dose lasts (M&M p.121); its other effects are noted on the dose card: Awakened users gain Focused Concentration: +1 per sustained spell instead of +2 — apply by hand.. By hand: any effect the book states in words that no field carries.</p></div>"
     },
     "_id": "wEPeCyhnfjvfzpKG",
     "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",

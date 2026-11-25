@@ -5284,4 +5284,12 @@ export const MUTANTS = [
     impl:   item => ({ 'system.description': '<p>overwritten</p>' }),
   },
 
+  {
+    id:     'ware-note-overwrites-text',
+    suite:  'ware-descriptions',
+    module: '../scripts/data/ware-descriptions.mjs', klass: 'WareDescriptions', method: 'withNote',
+    was:    "the ware note REPLACED the description instead of being appended - the curator's stat line (and a GM's own text) was lost",
+    impl:   () => '<div class="sr3e-ware-note"><p>note</p></div>',
+  },
+
 ];

@@ -375,7 +375,7 @@
         "bookPage": "sr3.298",
         "grade": "Alpha",
         "rating": null,
-        "description": "Access headware/datajack knowsofts"
+        "description": "Access headware/datajack knowsofts\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Implants in the skull — data links, memory, locks and chip sockets. They cost Essence and are the usual way a body talks to a machine. <em>(SR3 p.298)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -620,7 +620,7 @@
         "bookPage": "sr3.300",
         "grade": "Alpha",
         "rating": null,
-        "description": "Displays time/date, stopwatch, and countdown"
+        "description": "Displays time/date, stopwatch, and countdown\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -658,7 +658,7 @@
         "bookPage": "sr3.302",
         "grade": "Standard",
         "rating": null,
-        "description": "Necessary for other voice packages"
+        "description": "Necessary for other voice packages\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A built-in radio, phone or relay, so the character needs no handset. It costs Essence and works within the range of its band. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -919,7 +919,7 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": 5,
-        "description": "",
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "srcgName": "Eyes, Ret Dup. [1]"
       },
       "effects": [],
@@ -994,7 +994,7 @@
         "bookPage": "sr3.302",
         "grade": "Standard",
         "rating": null,
-        "description": "Play recordings",
+        "description": "Play recordings\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A built-in radio, phone or relay, so the character needs no handset. It costs Essence and works within the range of its band. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "srcgName": "V Mod Playback"
       },
       "effects": [],
@@ -1198,7 +1198,7 @@
         "bookPage": "sr3.299",
         "grade": "Alpha",
         "rating": null,
-        "description": "Record what is heard"
+        "description": "Record what is heard\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An ear implant that changes or protects hearing — dampening loud noise, amplifying or shifting frequencies, or recording what is heard. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.3 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1271,7 +1271,7 @@
         "bookPage": "sr3.300",
         "grade": "Alpha",
         "rating": null,
-        "description": "Display text in field of vision"
+        "description": "Display text in field of vision\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1309,7 +1309,7 @@
         "bookPage": "sr3.298",
         "grade": "Alpha",
         "rating": null,
-        "description": ""
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> The brain's socket for chips and data: a datajack links to computers and decks by cable; a chipjack seats skill and knowsoft chips; memory stores data in the head (rated in megapulses); a data lock is the code that protects it. <em>(SR3 p.298)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); flag DJK is recorded for the GM; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1421,7 +1421,7 @@
         "bookPage": "sr3.298",
         "grade": "Alpha",
         "rating": 150,
-        "description": "Headware Memory, 150 Mp"
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> The brain's socket for chips and data: a datajack links to computers and decks by cable; a chipjack seats skill and knowsoft chips; memory stores data in the head (rated in megapulses); a data lock is the code that protects it. <em>(SR3 p.298)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div> — Headware Memory, 150 Mp"
       },
       "effects": [],
       "folder": null,
@@ -1459,7 +1459,7 @@
         "bookPage": "sr3.302",
         "grade": "Standard",
         "rating": 6,
-        "description": "Second voice pattern",
+        "description": "Second voice pattern\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A built-in radio, phone or relay, so the character needs no handset. It costs Essence and works within the range of its band. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "srcgName": "V Mod Second Pattern [1]"
       },
       "effects": [],
