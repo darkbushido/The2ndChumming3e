@@ -28,7 +28,8 @@
       "streetIndex": "2",
       "bookPage": "cc.37",
       "notes": "<p>Capsule rounds — a type this system does not model; its rules are the GM's (cc.37).</p>",
-      "legality": "As compound"
+      "legality": "As compound",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC pp.36, 38): Gel-round rules without the extra knockdown, carrying a liquid payload. A vulnerable target takes +1 Damage Level; a Moderate or Severe allergy adds +2 Power, and Severe also does a Physical box. This pack entry: 35 rounds per clip.</p><p><strong>In this system:</strong> By hand: the capsule's payload and the target's allergy. Its special effect is not a type this system models, so the GM applies it by hand. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

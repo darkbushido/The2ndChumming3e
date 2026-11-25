@@ -23,7 +23,8 @@
       "hands": 2,
       "smartgun": false,
       "laserSight": false,
-      "legality": "2-K"
+      "legality": "2-K",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC pp.29-30): Needs a Turn to warm up and a Turn to don; Spray Weapons skill at shotgun ranges. Only Impact armour reduces it, it sets things alight, and its fuel tanks explode. A flamethrower: a stream of burning fuel. Damage 8M; fires single-shot; holds 10. Two hands.</p><p><strong>In this system:</strong> By hand: the burning and the tank. Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Firearms). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

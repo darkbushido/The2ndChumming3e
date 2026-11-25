@@ -23,7 +23,8 @@
       "hands": 2,
       "smartgun": false,
       "laserSight": false,
-      "legality": "2-K"
+      "legality": "2-K",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SotA2064 pp.34-35): A non-lethal sound beam: Stun resisted with Willpower, armour ignored. Earplugs help (3), cyberear dampers more (4), Silence by Force. Stun fades a box a turn; shotgun spread with choke. A laser weapon: energy damage, no recoil. Damage 10S stun; fires single-shot; holds 15; Concealability 3. Two hands.</p><p><strong>In this system:</strong> By hand: the hearing protection and the fading Stun. Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Firearms). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

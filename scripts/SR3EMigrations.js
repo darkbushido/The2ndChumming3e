@@ -56,6 +56,7 @@ import { SpiritArt } from './data/spirit-art.mjs';
 import { CharacterPackMerge } from './data/character-pack-merge.mjs';
 import { ModDescriptions } from './data/mod-descriptions.mjs';
 import { SpellDescriptions } from './data/spell-descriptions.mjs';
+import { WeaponDescriptions } from './data/weapon-descriptions.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -861,6 +862,18 @@ const MIGRATIONS = [
      * World items, actors' spells and unlinked tokens; idempotent (the new text is neither blank nor a shipped note).
      */
     fixItem: item => SpellDescriptions.fixItem(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Every pack weapon, melee weapon, grenade, bow, round and vehicle weapon says what it does at the table and what the system automates',
+    /**
+     * The maintainer, 2026-11-24: descriptions on all gear. Rule in `WeaponDescriptions` (`scripts/data/weapon-descriptions.mjs`,
+     * pure, tested) — the same builder `tools/write-weapon-descriptions.mjs` ran over the packs.
+     * FILLS ONLY: a blank description on an item the pack table knows (its book page names a source book). A GM's own text is
+     * never touched. World items, actors' items and unlinked tokens; idempotent (the new text is not blank).
+     */
+    fixItem: item => WeaponDescriptions.fixItem(item),
   },
 
 ];

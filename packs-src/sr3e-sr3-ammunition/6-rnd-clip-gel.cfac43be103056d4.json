@@ -28,7 +28,8 @@
       "streetIndex": "1",
       "bookPage": "sr3.281",
       "notes": "",
-      "legality": "As Weapon"
+      "legality": "As Weapon",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. Knockdown is easier: Body Test against the attack's Power. This pack entry: 6 rounds per clip.</p><p><strong>In this system:</strong> Automated: the −2 Power and Stun are applied when this type is the loaded round. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

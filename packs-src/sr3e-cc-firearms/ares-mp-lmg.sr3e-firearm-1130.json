@@ -108,7 +108,8 @@
         }
       ],
       "recoilMod": 2,
-      "recoilModIntegral": 3
+      "recoilModIntegral": 3,
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.26): A light machine gun: sustained burst and full-auto fire. Damage 7S; fires burst fire, full-auto; holds 50(c)/Belt. Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Gunnery). It carries a laser sight (−1). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "flags": {

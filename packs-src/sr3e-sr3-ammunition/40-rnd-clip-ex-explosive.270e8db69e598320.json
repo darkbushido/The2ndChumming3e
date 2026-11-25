@@ -28,7 +28,8 @@
       "streetIndex": "1.5",
       "bookPage": "sr3.281",
       "notes": "",
-      "legality": "As Weapon"
+      "legality": "As Weapon",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. This pack entry: 40 rounds per clip.</p><p><strong>In this system:</strong> Automated: the +2 Power is applied when this type is the loaded round. By hand: the misfire. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

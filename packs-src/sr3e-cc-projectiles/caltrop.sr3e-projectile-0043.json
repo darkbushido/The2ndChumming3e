@@ -19,7 +19,8 @@
       "bookPage": "cc.14",
       "notes": "",
       "hands": 1,
-      "legality": "8-A"
+      "legality": "8-A",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.14): Scattered on the ground: a Quickness Test against the number of caltrops (+4 if unaware). Thrown directly it does only (STR−1)L. Caltrops scattered on the ground. Damage (Body)L; Concealability 8.</p><p><strong>In this system:</strong> By hand: the Quickness Test. Roll it from the sheet (Throwing Weapons): the target-number window adds range and visibility. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/thrown-caltrops.svg"
