@@ -56,6 +56,7 @@ import { SpiritArt } from './data/spirit-art.mjs';
 import { CharacterPackMerge } from './data/character-pack-merge.mjs';
 import { ModDescriptions } from './data/mod-descriptions.mjs';
 import { SpellDescriptions } from './data/spell-descriptions.mjs';
+import { WareDescriptions } from './data/ware-descriptions.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -861,6 +862,17 @@ const MIGRATIONS = [
      * World items, actors' spells and unlinked tokens; idempotent (the new text is neither blank nor a shipped note).
      */
     fixItem: item => SpellDescriptions.fixItem(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Cyberware, bioware, drugs and medical gear say what they do at the table and in this system',
+    /**
+     * `WareDescriptions` (`scripts/data/ware-descriptions.mjs`, pure, tested): one note APPENDED after the existing text —
+     * what the item does (book and printed page) and what the system automates, generated from its own fields. An item that
+     * already carries a note, even one a GM edited, is left alone. World items and every actor's items; idempotent.
+     */
+    fixItem: item => WareDescriptions.fillDelta(item),
   },
 
 ];

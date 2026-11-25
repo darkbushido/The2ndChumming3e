@@ -26,7 +26,8 @@
       "streetIndex": ".5",
       "bookPage": "sr3.250",
       "notes": "",
-      "legality": "3-X"
+      "legality": "3-X",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A poison. It is delivered by contact, injection or ingestion (its Vector); the Body Test against its Power and damage code decides how badly it hurts, after its Speed. <em>(SR3 p.250)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; a dose is rolled as damage 6D by Injection/Ingestion, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
     }
   },
   "embedded": {}

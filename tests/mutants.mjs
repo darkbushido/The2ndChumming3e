@@ -5276,4 +5276,12 @@ export const MUTANTS = [
     impl:   source => /sr3e-example-characters/.test(String(source ?? '')) ? String(source).replace('sr3e-example-characters', 'sr3e-sr3-archetypes') : null,
   },
 
+  {
+    id:     'ware-note-overwrites-text',
+    suite:  'ware-descriptions',
+    module: '../scripts/data/ware-descriptions.mjs', klass: 'WareDescriptions', method: 'withNote',
+    was:    "the ware note REPLACED the description instead of being appended - the curator's stat line (and a GM's own text) was lost",
+    impl:   () => '<div class="sr3e-ware-note"><p>note</p></div>',
+  },
+
 ];

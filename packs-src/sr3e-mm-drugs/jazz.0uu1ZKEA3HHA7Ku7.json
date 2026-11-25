@@ -17,7 +17,8 @@
       "notes": "",
       "edge": "2/8",
       "fixFactor": "3 days",
-      "legality": "4P-X"
+      "legality": "4P-X",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A street stimulant: +2 Quickness and an extra Initiative die for a short time; the crash is a Stun wound and −1 Quickness. <em>(M&amp;M p.119)</em></p><p><strong>In this system:</strong> Automated: Addiction 4M/5P, Tolerance 2: the 💊 Dose button rolls the addiction and tolerance tests and keeps the record on the Gear tab; it applies +2 Quickness, +1 Initiative dice to the character automatically while the dose lasts (M&M p.119); and the crash is offered on the dose card when it wears off. By hand: any effect the book states in words that no field carries.</p></div>"
     },
     "_id": "0uu1ZKEA3HHA7Ku7",
     "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",
