@@ -2403,6 +2403,15 @@ async function _sr3eQuickAttack(actor) {
   if (item) _sr3eFireWeapon(item);
 }
 
+// Token HUD: core's enter/exit combat toggle moves to the LEFT column (maintainer, 2026-11-24) — away from
+// Target and Attack, which stay together on the right. Moved, not copied: core's own click handler goes with it.
+Hooks.on('renderTokenHUD', (_hud, html) => {
+  const el = html instanceof HTMLElement ? html : html?.[0];
+  const toggle = el?.querySelector('.col.right [data-action="combat"]');
+  const left = el?.querySelector('.col.left');
+  if (toggle && left) left.appendChild(toggle);
+});
+
 // Token HUD: add an Attack button on owned character/npc tokens.
 Hooks.on('renderTokenHUD', (hud, html) => {
   const actor = hud.object?.actor;
@@ -2417,7 +2426,9 @@ Hooks.on('renderTokenHUD', (hud, html) => {
   btn.dataset.tooltip = 'Attack with a weapon';
   btn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); _sr3eQuickAttack(actor); });
 
-  const col = el.querySelector('.col.left') ?? el.querySelector('.col.right') ?? el;
+  // Attack sits in the RIGHT column with core's Target — the opposite side from the enter/exit combat
+  // toggle (moved left above), so the two are never mis-clicked for each other (maintainer, 2026-11-24).
+  const col = el.querySelector('.col.right') ?? el.querySelector('.col.left') ?? el;
   col.appendChild(btn);
 
   // Riggers (have Small Unit Tactics / Vehicle Tactics) get an IVIS Test button.

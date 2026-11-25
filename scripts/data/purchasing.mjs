@@ -64,6 +64,15 @@ export const SOURCE_AFFINITY = {
   mechanic:     { good: ['vehicle', 'vehiclemod'], note: 'vehicles and mods' },
 };
 
+/**
+ * Goods the book says are paid for partly IN ADVANCE — the share due before the work starts.
+ * SR3 p.239, Forging Credsticks: *"half the cost of creating the credstick must be paid to the fixer in
+ * advance"* (paraphrased). Keyed by the plain item name (a trailing level " [4]" is ignored).
+ */
+export const PAID_IN_ADVANCE = {
+  'Forged Credstick': { share: 0.5, page: 'SR3 p.239' },
+};
+
 const num = n => (Number.isFinite(Number(n)) ? Number(n) : 0);
 /** Nuyen is whole; a fraction of a nuyen is not a thing anyone hands over. */
 const money = n => Math.round(num(n));
@@ -71,7 +80,24 @@ const money = n => Math.round(num(n));
 const si = n => Math.round(num(n) * 10) / 10;
 
 export const Purchasing = {
-  PAGE, REDUCTION, NEGOTIATION_STEP, RACIAL_SURCHARGE, SOURCE_AFFINITY,
+  PAGE, REDUCTION, NEGOTIATION_STEP, RACIAL_SURCHARGE, SOURCE_AFFINITY, PAID_IN_ADVANCE,
+
+  /**
+   * The part of an order due up front (`PAID_IN_ADVANCE`). `lines` are cart lines ({ name, cost, quantity });
+   * `streetIndex(line)` gives each line's Street Index (default its `index`, else 1).
+   * @returns {{due:number, items:{name:string, due:number, page:string}[]}} due 0 when nothing is owed in advance
+   */
+  advanceDue(lines, streetIndex = l => num(l?.index) || 1) {
+    const items = [];
+    for (const l of lines ?? []) {
+      const plain = String(l?.name ?? '').replace(/\s*\[\d+\]\s*$/, '').trim();
+      const rule = PAID_IN_ADVANCE[plain];
+      if (!rule) continue;
+      const qty = Math.max(1, Math.floor(num(l.quantity)) || 1);
+      items.push({ name: plain, due: money(num(l.cost) * qty * streetIndex(l) * rule.share), page: rule.page });
+    }
+    return { due: items.reduce((a, i) => a + i.due, 0), items };
+  },
 
   /**
    * Parse an Availability code · p.272 — `"24/14 days"`, `"8/14 days"`, `"2/36 hrs"`, `"Always"`.

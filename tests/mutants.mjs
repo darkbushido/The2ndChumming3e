@@ -85,6 +85,7 @@ const ORDERS = { module: '../scripts/data/orders.mjs',     klass: 'Orders' };
 const RIG    = { module: '../scripts/data/rigging.mjs',    klass: 'Rigging' };
 const PORDER = { module: '../scripts/data/patient-order.mjs', klass: 'PatientOrder' };
 const MACROREF = { module: '../scripts/data/macro-refresh.mjs', klass: 'MacroRefresh' };
+const PBADGE = { module: '../scripts/data/pool-badge.mjs', klass: 'PoolBadge' };
 const GSEARCH = { module: '../scripts/data/gear-search.mjs', klass: 'GearSearch' };
 const READY  = { module: '../scripts/data/ready-weapon.mjs', klass: 'ReadyWeapon' };
 const SKILLRULES = { module: '../scripts/data/skill-rules.mjs', klass: 'SkillRules' };
@@ -112,6 +113,20 @@ const COLLISIONS = { module: '../scripts/data/collisions.mjs', klass: 'Collision
 const CONCEAL = { module: '../scripts/data/concealment.mjs', klass: 'Concealment' };
 
 export const MUTANTS = [
+  {
+    id:     'permanent-spell-reads-as-one-shot',
+    suite:  'spell-duration',
+    module: '../scripts/data/sustaining.mjs', klass: 'SpellDuration', method: 'durationExplain',
+    was:    'played 2026-11-22: a Heal read as a one-shot, dropped early, healed nothing (SR3 p.178) — nothing told the player it had to be held',
+    impl:   () => '',
+  },
+  {
+    id:     'astral-sight-keeps-range-zero',
+    suite:  'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'sightRangeUpdate',
+    was:    'played 2026-11-22: dual-natured turned the map BLACK — astral sight switches lighting off and a new token sees 0 m, so nothing was visible',
+    impl:   () => ({}),
+  },
   {
     id:     'disabled-book-still-offered',
     suite:  'source-books',
@@ -2400,6 +2415,13 @@ export const MUTANTS = [
     },
   },
   {
+    id:     'credstick-advance-ignored',
+    suite:  'purchasing',
+    ...BUY, method: 'advanceDue',
+    was:    'SR3 p.239 — half the cost of a forged credstick is paid to the fixer in advance; the source-found card never said so (played 2026-11-22)',
+    impl:   () => ({ due: 0, items: [] }),
+  },
+  {
     id:     'haggle-reads-successes-off-the-dice',
     suite:  'purchasing',
     ...BUY, method: 'hits',
@@ -2929,6 +2951,27 @@ export const MUTANTS = [
     ...PORDER, method: 'order',
     was:    'hostile NPCs were filtered out of the list instead of listed last — "every actor stays in the list" (TODO 208)',
     impl:   function (entries) { return [...entries].filter(e => !e.hostile).sort((a, b) => this.tier(a) - this.tier(b)); },
+  },
+  {
+    id:     'pool-badge-plain-text',
+    suite:  'pool-badge',
+    ...PBADGE, method: 'html',
+    was:    'the Combat Pool left was small muted text, easy to miss in play (reported 2026-11-24)',
+    impl:   (n) => `${Math.max(0, Math.floor(Number(n) || 0))} available`,
+  },
+  {
+    id:     'gm-window-tn-leaves-out-range',
+    suite:  'range-bands',
+    ...RANGEB, method: 'gmWindowBase',
+    was:    'the GM TN window opened without the range band, so the GM saw TN 10 and the player rolled 11 (Ares Thunderer, 14 m, 2026-11-24)',
+    impl:   (extraTNMod) => ({ baseTN: 4 + (Number(extraTNMod) || 0), rangeMod: 0, note: null }),
+  },
+  {
+    id:     'buy-row-opens-at-base-price',
+    suite:  'gear-search',
+    ...GSEARCH, method: 'openingFields',
+    was:    'Buy from a Forged Credstick [4] row opened on Level 4 at the base row price, ¥1,000 (TODO 319, game session 2026-11-23)',
+    impl:   (item) => ({ avail: { tn: 4, time: 1, unit: 'day' }, index: Number(item?.system?.streetIndex) || 1, cost: Number(item?.system?.cost) || 0 }),
   },
   {
     id:     'gear-search-any-word',

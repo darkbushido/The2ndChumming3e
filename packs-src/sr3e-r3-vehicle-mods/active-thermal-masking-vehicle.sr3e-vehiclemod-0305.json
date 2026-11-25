@@ -14,7 +14,7 @@
       "cfCost": "3",
       "load": "100kg",
       "bookPage": "r3.134",
-      "description": "A coolant system for customized combustion engines (not motorcycles): one level per level of engine customization, at most +2. While it runs, Signature +1 and Speed −15 m/turn a level, for 60 − 5 × level minutes; then Signature 2 for 10 minutes. Parts: the engine customization's cost × 2, +0.25 for each further level. R3R p.134.",
+      "description": "A coolant system for customized combustion engines (not motorcycles): one level per level of engine customization, at most +2. While it runs, Signature +1 and Speed −15 m/turn a level, for 60 − 5 × level minutes; then Signature 2 for 10 minutes. Parts: the engine customization's cost × 2, +0.25 for each further level. R3R p.134.\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.134): A coolant system: Signature +1 a level, only while it runs.</p><p><strong>In this system:</strong> Automated: the bonus is shown on the vehicle, not applied. By hand: the GM adds it while it runs.</p></div>",
       "rating": 1,
       "modFor": "vehicle",
       "legality": "Legal"

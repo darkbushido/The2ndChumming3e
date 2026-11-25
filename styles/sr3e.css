@@ -4131,3 +4131,15 @@ button.vd-card:hover, .vd-card.vd-mod:hover { border-color: var(--sr-border-hi);
 #token-hud .sr3e-vision-palette .sr3e-ineligible { opacity: 0.45; font-style: italic; }
 #token-hud .sr3e-vision-palette .sr3e-us-range { display: flex; gap: 4px; align-items: center; font-size: 11px; padding: 2px 6px; }
 #token-hud .sr3e-vision-palette .sr3e-us-range input { width: 52px; }
+
+/* ── Pool dice left — one bold badge in every roll dialog (PoolBadge, scripts/data/pool-badge.mjs) ── */
+.sr-pool-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; margin: 0 4px;
+  border: 1px solid var(--sr-gold); border-radius: 999px;
+  background: color-mix(in srgb, var(--sr-gold) 18%, transparent);
+  color: var(--sr-text); font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.sr-pool-badge b { color: var(--sr-gold); font-size: 16px; font-weight: 800; }
+.sr-pool-badge.sr-pool-empty { border-color: var(--sr-amber); background: var(--sr-amber-bg); }
+.sr-pool-badge.sr-pool-empty b { color: var(--sr-amber); }

@@ -101,4 +101,12 @@ export async function run(t) {
   t.is('a level row that prints its own Street Index wins over the entry own', G.atLevel({ ...shaped, levels: { 3: { streetIndex: 3 } } }, 3).index, 3);
   t.is('an entry with no Street Index at all is 1', G.atLevel({ name: 'x', levels: { 1: {} } }, 1).index, 1);
   t.is('the asking price uses the kept Street Index (800 x 2)', Purchasing.askingPrice(G.atLevel({ ...shaped, levels: { 4: { cost: 800 } } }, 4).cost, G.atLevel({ ...shaped, levels: { 4: { cost: 800 } } }, 4).index).total, 1600);
+
+  // TODO 319 — bought from its row, a rated item opens at its starting level's price, not the base row's.
+  const stick = { system: { availability: '1/24hrs', cost: 1000, streetIndex: 1, rating: 4 } };
+  const stickEntry = { ...G.fields(stick), rating: 4, levels: { 1: { availability: '1/24hrs', cost: 1000 }, 4: { availability: '4/24hrs', cost: 16000 } } };
+  const open4 = G.openingFields(stick, stickEntry, G.startLevel(stickEntry));
+  t.is('a Forged Credstick [4] from its row opens at the Level 4 price, ¥16,000', open4.cost, 16000);
+  t.is('…and the Level 4 availability', open4.avail.tn, 4);
+  t.is('an item with no level table opens at its own cost', G.openingFields(stick, null, null).cost, 1000);
 }

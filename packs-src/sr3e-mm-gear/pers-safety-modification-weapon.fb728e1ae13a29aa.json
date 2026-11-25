@@ -23,7 +23,7 @@
       "availability": "3/36hrs",
       "streetIndex": "1.5",
       "bookPage": "mm.33",
-      "description": "<p><strong>Notes:</strong> Legal</p>",
+      "description": "<p><strong>Notes:</strong> Legal</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (M&amp;M p.32): The safety stays on unless the gun touches a smartlink with a matching serial (Encryption 8).</p><p><strong>In this system:</strong> Automated: price, availability and Legality only. By hand: everything it does at the table — the GM applies it.</p></div>",
       "modFor": "weapon",
       "legality": "Legal"
     }

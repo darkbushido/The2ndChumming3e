@@ -14,7 +14,7 @@
       "cfCost": "0",
       "load": "",
       "bookPage": "r3.129",
-      "description": "Wheeled ground vehicles. Off-road Handling −1 and on-road Handling +1 a level (at most 2), Speed −15 however many levels, and lower Economy. Parts per level: cars × 0.35, bikes × 0.2, medium/heavy transports and tractors × 0.5 of the original cost. R3R pp.129-130.",
+      "description": "Wheeled ground vehicles. Off-road Handling −1 and on-road Handling +1 a level (at most 2), Speed −15 however many levels, and lower Economy. Parts per level: cars × 0.35, bikes × 0.2, medium/heavy transports and tractors × 0.5 of the original cost. R3R pp.129-130.\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R pp.129-130): Off-road Handling −1 and on-road +1 a level (to 2); Speed −15 once.</p><p><strong>In this system:</strong> Automated: on a vehicle, both Handlings and Speed change; priced from the vehicle when installed.</p></div>",
       "rating": 1,
       "modFor": "vehicle",
       "legality": "Legal",

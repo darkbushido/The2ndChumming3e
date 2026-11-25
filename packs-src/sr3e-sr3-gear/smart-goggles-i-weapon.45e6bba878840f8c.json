@@ -23,7 +23,7 @@
       "availability": "3/36hrs",
       "streetIndex": "1",
       "bookPage": "sr3.282",
-      "description": "",
+      "description": "<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (SR3 p.281): Goggles that receive a smartgun's link and show the crosshairs and ammo count — the non-cyber way to use a smartgun.</p><p><strong>In this system:</strong> Automated: none — it is the receiving end of a smartgun. By hand: the GM confirms the shooter wears it before allowing the gun's Smartgun tick.</p></div>",
       "modFor": "weapon",
       "legality": "4P-N"
     }

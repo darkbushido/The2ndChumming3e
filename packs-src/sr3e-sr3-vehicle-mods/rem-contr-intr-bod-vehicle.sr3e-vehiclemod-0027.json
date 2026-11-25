@@ -14,7 +14,7 @@
       "cfCost": "0",
       "load": "",
       "bookPage": "sr3.306,r3.130",
-      "description": "",
+      "description": "<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.130; SR3 p.306): Remote-control interface: a rigger can run the vehicle over a network; gives it Pilot 1 (needs Sensors 1+).</p><p><strong>In this system:</strong> Automated: price, availability, CF, Load and design points (vehicle designer). By hand: everything it does at the table — the GM applies it.</p></div>",
       "rating": 1,
       "modFor": "vehicle",
       "legality": "Legal",

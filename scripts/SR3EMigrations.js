@@ -54,6 +54,8 @@ import { OrthodoxMode } from './data/orthodox-mode.mjs';
 import { ExampleCharacterArt } from './data/example-character-art.mjs';
 import { SpiritArt } from './data/spirit-art.mjs';
 import { CharacterPackMerge } from './data/character-pack-merge.mjs';
+import { ModDescriptions } from './data/mod-descriptions.mjs';
+import { SpellDescriptions } from './data/spell-descriptions.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -820,6 +822,45 @@ const MIGRATIONS = [
      * which accepts either pack name. World actors and unlinked tokens. Idempotent.
      */
     fixActor: actor => CharacterPackMerge.fixActor(actor),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Weapon accessories and vehicle mods explain what they do at the table and in this system (TODO 320)',
+    /**
+     * The packs' descriptions gained an "At the table / In this system" note (`MOD_DESCRIPTIONS`,
+     * `scripts/data/mod-descriptions.mjs`, pure, tested); an owned copy is its own document, so it gets the same note here.
+     * APPENDS only: the existing text is kept, and an item that already carries a note (even one a GM edited) is left alone.
+     * World items and every actor's items. Idempotent.
+     */
+    fixItem: item => ModDescriptions.fillDelta(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Fashion drains +1(L) and Personal Thermostat has LOS range again, as the books print them',
+    /**
+     * The 0.9.0 spell audit moved both off the printed entry (MitS p.147, TWL p.119); the maintainer, 2026-11-24:
+     * "as printed". Rule in `SpellBookFixes.fixItem092` (`scripts/data/spell-book-fixes.mjs`, pure, tested).
+     * ⚠ **This OVERWRITES, and argues for it:** a field changes only while it still holds EXACTLY the value 0.9.0
+     * wrote, gated on the book page, so a GM's own value is kept. Runs BEFORE the description entry below, which
+     * builds its text from these fields. World items, actors' spells and unlinked tokens; idempotent.
+     */
+    fixItem: item => SpellBookFixes.fixItem092(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Every pack spell explains itself: what it does, how it resolves, its duration (Permanent spells held for the base time), Drain, and what the system automates',
+    /**
+     * Players read Heal as a one-shot and healed nothing (game session, 0.9.1). Rule in `SpellDescriptions`
+     * (`scripts/data/spell-descriptions.mjs`, pure, tested) — the same builder `tools/write-spell-descriptions.mjs` ran over the packs.
+     *
+     * ⚠ **This OVERWRITES, and argues for it:** only a spell whose description is still blank or EXACTLY one of the curator notes
+     * the old packs shipped (kept in the new text), and only one the table knows by name and book. A GM's own text is never touched.
+     * World items, actors' spells and unlinked tokens; idempotent (the new text is neither blank nor a shipped note).
+     */
+    fixItem: item => SpellDescriptions.fixItem(item),
   },
 
 ];

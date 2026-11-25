@@ -25,6 +25,7 @@ import { restockImage, TYPE_ART } from '../scripts/data/item-icons.mjs';
 import { parseSpecialisations } from '../scripts/data/skill-rules.mjs';
 import { CORE_ARCHETYPES } from './data/core-archetypes.mjs';
 import { IntegralMods } from '../scripts/data/integral-mods.mjs';
+import { ModDescriptions } from '../scripts/data/mod-descriptions.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const PACK = 'sr3e-sr3-archetypes';
@@ -347,6 +348,8 @@ export function buildActor(a) {
       else if (it.d && it.t !== 'ge') b.system.notes = b.system.notes ? b.system.notes : `<p>${html(it.d)}</p>`;
       if (it.d && it.t === 'ge' && !b.generic) b.system.description = `<p>${html(it.d)}</p>`;
       if (it.n2) b.name = it.n2;
+      // A weapon accessory says what it does at the table and in this system (TODO 320).
+      if (b.system && 'description' in b.system) b.system.description = ModDescriptions.withNote(b);
       if (it.t === 'am' && it.rounds && b.system && 'rounds' in b.system) { b.system.rounds = it.rounds; b.system.countedIn = 'rounds'; }
       if (it.t === 'pr' && /bow/i.test(b.name) && b.system && 'loadedRounds' in b.system) { b.system.loadedRounds = 1; b.system.loadedAmmoType = 'regular'; }
       if (it.r != null && it.t === 'ge' && !b.generic) b.system.rating = it.r;

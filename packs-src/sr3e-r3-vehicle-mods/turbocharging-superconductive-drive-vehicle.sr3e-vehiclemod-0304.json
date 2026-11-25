@@ -14,7 +14,7 @@
       "cfCost": "0",
       "load": "",
       "bookPage": "r3.126",
-      "description": "Methane, gasoline or diesel engines (superconductive drive: electric). Speed +15, Acceleration +1 and Signature −1 a level; Economy −5% a level. Aircraft cannot be turbocharged unless electric. The new maximum Speed is 1.5 × the vehicle's (one level always allowed). Parts: 10% of the vehicle's list cost a level. R3R p.126.",
+      "description": "Methane, gasoline or diesel engines (superconductive drive: electric). Speed +15, Acceleration +1 and Signature −1 a level; Economy −5% a level. Aircraft cannot be turbocharged unless electric. The new maximum Speed is 1.5 × the vehicle's (one level always allowed). Parts: 10% of the vehicle's list cost a level. R3R p.126.\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.126): Speed +15, Acceleration +1 and Signature −1 a level. Not on (non-electric) aircraft.</p><p><strong>In this system:</strong> Automated: on a vehicle, Speed, Acceleration and Signature change by its level; priced from the vehicle when installed. By hand: the Economy change.</p></div>",
       "rating": 1,
       "modFor": "vehicle",
       "legality": "Legal",
