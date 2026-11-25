@@ -838,6 +838,19 @@ const MIGRATIONS = [
 
   {
     version: '0.9.2',
+    label: 'Fashion drains +1(L) and Personal Thermostat has LOS range again, as the books print them',
+    /**
+     * The 0.9.0 spell audit moved both off the printed entry (MitS p.147, TWL p.119); the maintainer, 2026-11-24:
+     * "as printed". Rule in `SpellBookFixes.fixItem092` (`scripts/data/spell-book-fixes.mjs`, pure, tested).
+     * ⚠ **This OVERWRITES, and argues for it:** a field changes only while it still holds EXACTLY the value 0.9.0
+     * wrote, gated on the book page, so a GM's own value is kept. Runs BEFORE the description entry below, which
+     * builds its text from these fields. World items, actors' spells and unlinked tokens; idempotent.
+     */
+    fixItem: item => SpellBookFixes.fixItem092(item),
+  },
+
+  {
+    version: '0.9.2',
     label: 'Every pack spell explains itself: what it does, how it resolves, its duration (Permanent spells held for the base time), Drain, and what the system automates',
     /**
      * Players read Heal as a one-shot and healed nothing (game session, 0.9.1). Rule in `SpellDescriptions`
