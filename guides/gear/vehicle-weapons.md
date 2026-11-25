@@ -13,24 +13,24 @@ Vehicle Weapons in the system's compendium packs. 21 entries, generated from the
 
 | Name | Type | Mode | Damage | Ammo | Weight | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| ANDREWS | LASER | SA/BF | 9LN | 50 | 1200 | GM | 600,000¥ | R3 p.88 |  |
-| Ares Firelance Vehicle Laser | LASER | SA | 15S | 40 | 48 | GM | 300,000¥ | R3 p.88 |  |
-| Ares Vanquisher Minigun | HMG | FA | 10S | Belt | 45 | 18/28days | 75,000¥ | R3 p.89 |  |
-| Ares Vaporizer Heavy Railgun | Railgun | SS | 15MN | Belt | 1540 | GM | 1,000,000¥ | R3 p.89 |  |
-| Ares Vengeance Minigun | MMG | FA | 9S | Belt | 30 | 18/28days | 50,000¥ | R3 p.89 |  |
+| ANDREWS | LASER | SA/BF | 9LN | 50 | 1200 | GM | 600,000¥ | R3 p.88 | An anti-missile particle beam: −2 Power per range band beyond Short, anti-vehicle, recharges in 10 minutes. |
+| Ares Firelance Vehicle Laser | LASER | SA | 15S | 40 | 48 | GM | 300,000¥ | R3 p.88 | A vehicle laser: −2 Power per range band, Impact armour halved, Ballistic useless, not anti-vehicle, weakened by smoke. |
+| Ares Vanquisher Minigun | HMG | FA | 10S | Belt | 45 | 18/28days | 75,000¥ | R3 p.89 | Needs a Turn to spin up; fires a fixed 15 rounds per Complex Action; the hardpoint cancels the heavy-weapon double recoil; counts as an HMG; vehicle mounts only. |
+| Ares Vaporizer Heavy Railgun | Railgun | SS | 15MN | Belt | 1540 | GM | 1,000,000¥ | R3 p.89 | Fires once every other Turn from 20 shots; recharges from an alternator and never draws vehicle battery power. |
+| Ares Vengeance Minigun | MMG | FA | 9S | Belt | 30 | 18/28days | 50,000¥ | R3 p.89 | Needs a Turn to spin up; fires a fixed 15 rounds per Complex Action; the hardpoint cancels the heavy-weapon double recoil; counts as an MMG; vehicle mounts only. |
 | Ares Vermicide Autocannon | Autocannon | SA | 12D | 10(c) | 45 | GM | 12,000¥ | SR3 p.312 |  |
-| Ares Victory Autocannon | Autocannon | SS/FA | 20D | Belt | 105 | 20/45days | 125,000¥ | R3 p.91 |  |
-| Ares Vigilant Autocannon | Autocannon | SS/FA | 18D | Belt | 90 | 20/45days | 90,000¥ | R3 p.91 |  |
-| Aztech Relampago Med. Railgun | Railgun | SS | 8MN | Belt | 770 | GM | 620,000¥ | R3 p.89 |  |
-| Aztech Xicohtencatl L. Railgun | Railgun | SS | 6LN | Belt | 135 | GM | 135,000¥ | R3 p.91 |  |
+| Ares Victory Autocannon | Autocannon | SS/FA | 20D | Belt | 105 | 20/45days | 125,000¥ | R3 p.91 | Single-shot or full-auto (bursts of 6-12 per phase); fixed hardpoint or turret only; anti-vehicle only with AV rounds. |
+| Ares Vigilant Autocannon | Autocannon | SS/FA | 18D | Belt | 90 | 20/45days | 90,000¥ | R3 p.91 | Single-shot or full-auto (bursts of 6-12 per phase); fixed hardpoint or turret only; anti-vehicle only with AV rounds. |
+| Aztech Relampago Med. Railgun | Railgun | SS | 8MN | Belt | 770 | GM | 620,000¥ | R3 p.89 | Fires once every other Turn from 20 shots; recharges from an alternator and never draws vehicle battery power. |
+| Aztech Xicohtencatl L. Railgun | Railgun | SS | 6LN | Belt | 135 | GM | 135,000¥ | R3 p.91 | Fires once every other Turn from 20 shots; recharges from an alternator and never draws vehicle battery power. |
 | EXOCET Omega (Missile) | Missile | SS | 19F | 1(m) | 0 | GM | 950,000¥ | France p.141 |  |
-| Harpoon Gun | Ship | SS | (Harpoon) | 1 | 20 | 3/24hrs | 6,500¥ | R3 p.88 |  |
-| Hydrostatic Pulse Bafflers | Hydrostatic Pulse Bafflers | SS | 22D(AV) | 200 | 500 | NA | 15,000¥ | Target: Wastelands p.130 |  |
-| Light Naval Gun | Light Naval Gun | SA | 8LN | 500 | 250 | GM | 225,000¥ | R3 p.88 |  |
+| Harpoon Gun | Ship | SS | (Harpoon) | 1 | 20 | 3/24hrs | 6,500¥ | R3 p.88 | Range limited to the tether; not anti-vehicle; attaching or detaching the tether is a Complex Action. |
+| Hydrostatic Pulse Bafflers | Hydrostatic Pulse Bafflers | SS | 22D(AV) | 200 | 500 | NA | 15,000¥ | Target: Wastelands p.130 | An explosive-compression pulse, armour-piercing against vehicles, Power −1 per metre; four range bands out to 70 m. |
+| Light Naval Gun | Light Naval Gun | SA | 8LN | 500 | 250 | GM | 225,000¥ | R3 p.88 | A remote autoloader firing high-explosive shells with naval damage (the N in its code); 7 weapon slots; 1 CF holds 25 shells. |
 | Lure Launcher AM-56 | Lure Launcher | SS | - | 2 | 1 | 9/12 days | 20,000¥ | France p.141 |  |
-| Medium Naval Gun | Medium Naval Gun | SA | 11LN | 500 | 600 | GM | 475,000¥ | R3 p.88 |  |
-| Piranha Launcher | Piranha Launcher | SS | As rocket/missle | 8 | 120 | 16/21days | 15,000¥ | R3 p.88 |  |
-| Snake-Spine Blade Arm | Mechanical Tentacle | SA | 10M | NA | 25 | NA | 2,000¥ | Target: Wastelands p.131 |  |
-| Snake-Spine Hull Cutters | Mechanical Tentacle | SA | 6MN | NA | 50 | NA | 5,000¥ | Target: Wastelands p.131 |  |
-| Snake-Spine Whips (per arm) | Mechanical Tentacle | SA | 8M | NA | 20 | NA | 1,500¥ | Target: Wastelands p.131 |  |
+| Medium Naval Gun | Medium Naval Gun | SA | 11LN | 500 | 600 | GM | 475,000¥ | R3 p.88 | A remote autoloader firing high-explosive shells with naval damage (the N in its code); 10 weapon slots; 1 CF holds 5 shells. |
+| Piranha Launcher | Piranha Launcher | SS | As rocket/missle | 8 | 120 | 16/21days | 15,000¥ | R3 p.88 | Underwater only; hydrostatic shock on HE and AP; an ink cloud 25 m wide (+4 visibility); not anti-vehicle; needs a medium launch control and an internal mount bought separately. |
+| Snake-Spine Blade Arm | Mechanical Tentacle | SA | 10M | NA | 25 | NA | 2,000¥ | Target: Wastelands p.131 | A 2 m segmented arm on a rigged system, run with Mechanical Tentacle Operations; one arm attacks at a time, grapple then strike; Strength 8. |
+| Snake-Spine Hull Cutters | Mechanical Tentacle | SA | 6MN | NA | 50 | NA | 5,000¥ | Target: Wastelands p.131 | A 2 m segmented arm on a rigged system, run with Mechanical Tentacle Operations; one arm attacks at a time, grapple then strike; Strength 8. |
+| Snake-Spine Whips (per arm) | Mechanical Tentacle | SA | 8M | NA | 20 | NA | 1,500¥ | Target: Wastelands p.131 | A 2 m segmented arm on a rigged system, run with Mechanical Tentacle Operations; one arm attacks at a time, grapple then strike; Strength 8. |
 | Water Cannon | Shotgun | SA | 6M Stun | 20 | 12 | GM | 20,000¥ | SR3 p.312 |  |

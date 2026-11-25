@@ -13,25 +13,25 @@ Programs (Orthodox Matrix) in the system's compendium packs. 22 entries, generat
 
 | Name | Category | Multiplier | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- |
-| Analyze | utility | 3 | SR3 p.220 |  |
-| Armor | defense | 3 | SR3 p.222 |  |
-| Attack (Deadly) | attack | 5 | SR3 p.221 |  |
-| Attack (Light) | attack | 2 | SR3 p.221 |  |
-| Attack (Moderate) | attack | 3 | SR3 p.221 |  |
-| Attack (Serious) | attack | 4 | SR3 p.221 |  |
-| Black Hammer | attack | 20 | SR3 p.221 |  |
-| Browse | utility | 1 | SR3 p.220 |  |
-| Cloak | defense | 3 | SR3 p.222 |  |
-| Commlink | utility | 1 | SR3 p.220 |  |
-| Deception | utility | 2 | SR3 p.220 |  |
-| Decrypt | utility | 1 | SR3 p.220 |  |
-| Killjoy | attack | 10 | SR3 p.221 |  |
-| Lock-On | defense | 3 | SR3 p.222 |  |
-| Medic | defense | 4 | SR3 p.222 |  |
-| Read/Write | utility | 2 | SR3 p.220 |  |
-| Relocate | utility | 2 | SR3 p.220 |  |
-| Scanner | utility | 3 | SR3 p.220 |  |
-| Sleaze | utility | 3 | SR3 p.221 |  |
-| Slow | attack | 4 | SR3 p.222 |  |
-| Spoof | utility | 3 | SR3 p.220 |  |
-| Track | utility | 8 | SR3 p.221 |  |
+| Analyze | utility | 3 | SR3 p.220 | Operational utility: its Rating lowers the target number of System Tests that identify IC, programs and other resources or events on a host (Analyze, Locate IC). |
+| Armor | defense | 3 | SR3 p.222 | Defensive utility: it lowers the Power of damage done to the decker's icon by its Rating, and loses 1 Rating each time it fails to absorb a hit completely. |
+| Attack (Deadly) | attack | 5 | SR3 p.221 | Offensive utility that inflicts Deadly damage on a persona or IC icon's Condition Monitor. |
+| Attack (Light) | attack | 2 | SR3 p.221 | Offensive utility that inflicts Light damage on a persona or IC icon's Condition Monitor. |
+| Attack (Moderate) | attack | 3 | SR3 p.221 | Offensive utility that inflicts Moderate damage on a persona or IC icon's Condition Monitor. |
+| Attack (Serious) | attack | 4 | SR3 p.221 | Offensive utility that inflicts Serious damage on a persona or IC icon's Condition Monitor. |
+| Black Hammer | attack | 20 | SR3 p.221 | Offensive utility: a black IC program aimed at the decker rather than the deck — it can kill the decker without knocking the cyberdeck off-line, so the jackpoint stays traceable. |
+| Browse | utility | 1 | SR3 p.220 | Operational utility: its Rating lowers the target number of Index Tests that locate data values or system addresses (Locate Access Node, File, Slave). |
+| Cloak | defense | 3 | SR3 p.222 | Defensive utility: its Rating lowers the target numbers for Evasion Tests made during combat manoeuvres. |
+| Commlink | utility | 1 | SR3 p.220 | Operational utility: its Rating lowers the target numbers of tests that affect the decker's communications link (Make and Tap Comcall). |
+| Deception | utility | 2 | SR3 p.220 | Operational utility: its Rating lowers the target number of Access Tests, and helps with Logon, Graceful Logoff and Null Operation. |
+| Decrypt | utility | 1 | SR3 p.220 | Operational utility: its Rating lowers the target numbers of System Tests made to defeat scramble IC (Decrypt Access, File, Slave). |
+| Killjoy | attack | 10 | SR3 p.221 | Offensive utility: black Black Hammer's non-lethal twin — it inflicts Stun damage to the decker's meatbody and is otherwise identical to Black Hammer. |
+| Lock-On | defense | 3 | SR3 p.222 | Defensive utility: its Rating lowers the target numbers for opposed Sensor Tests made during combat manoeuvres. |
+| Medic | defense | 4 | SR3 p.222 | Defensive utility: a Complex Action; roll its Rating in dice against a TN set by the icon's wound level (Light 4, Moderate 5, Serious 6) — each success repairs one wound on the icon's Condition Monitor, and it loses 1 Rating every use. |
+| Read/Write | utility | 2 | SR3 p.220 | Operational utility: its Rating lowers the System Test target number for moving, editing or creating data (Download Data, Edit File, Upload Data). |
+| Relocate | utility | 2 | SR3 p.220 | Special utility, the counter to Track: the relocating decker makes a Computer Test (TN = the tracker's Sensor − Relocate Rating) against the tracker's MPCP Test; if the relocator wins, the track fails and the attacker must land a fresh attack before tracking again. |
+| Scanner | utility | 3 | SR3 p.220 | Operational utility: its Rating lowers the target numbers of System Tests that search for other deckers (Locate Decker). |
+| Sleaze | utility | 3 | SR3 p.221 | Special utility: it joins the deck's Masking to improve Detection Factor — (Masking + Sleaze) ÷ 2, rounded up. |
+| Slow | attack | 4 | SR3 p.222 | Offensive utility against proactive IC: an opposed test (Security Value against the Slow Rating); each 2 net successes costs the IC one action, and IC with none left hangs. |
+| Spoof | utility | 3 | SR3 p.220 | Operational utility: its Rating lowers the target numbers of System Tests that act on system and subsystem slaves (Control, Edit and Monitor Slave). |
+| Track | utility | 8 | SR3 p.221 | Special utility, a trace program: after each successful attack the target rolls Evasion (Track Rating); if it fails to match the attacker's successes, the location cycle starts — 10 ÷ the attacker's net successes, in full Combat Turns, to find the jackpoint. |

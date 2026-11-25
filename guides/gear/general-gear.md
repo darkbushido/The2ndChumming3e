@@ -13,24 +13,24 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 
 | Name | Category | Rating | Conceal | Weight | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| ActiveSoft Gen. | Chips | 1 |  | 0 | 6/4days | 300¥ | SR3 p.296 |  |
-| ActiveSoft Spec. | Chips | 1 |  | 0 | 6/4days | 200¥ | SR3 p.296 |  |
-| Ascent (Cost 250¥) | Surveillance and Security |  | 3 | 2 | always | 250¥ | SR3 p.295 · Fields of Fire p.56 |  |
-| Ascent (Cost 75¥) | Surveillance and Security |  | 3 | 0.25 | always | 75¥ | SR3 p.295 · Fields of Fire p.56 |  |
+| ActiveSoft Gen. | Chips | 1 |  | 0 | 6/4days | 300¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| ActiveSoft Spec. | Chips | 1 |  | 0 | 6/4days | 200¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| Ascent (Cost 250¥) | Surveillance and Security |  | 3 | 2 | always | 250¥ | SR3 p.295 · Fields of Fire p.56 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Ascent (Cost 75¥) | Surveillance and Security |  | 3 | 0.25 | always | 75¥ | SR3 p.295 · Fields of Fire p.56 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Audio Speakers | Miscellaneous Components |  |  | 0 | Always | 25¥ | Matrix p.169 |  |
-| Autonav Chip | Chips | 1 |  | 0 | Always | 25¥ | SR3 p.296 |  |
-| Average Baseline ACT Recording | Lifestyle Extras |  | 10 | 0 | always | 3¥ | SR3 p.285 |  |
-| Average Baseline Dir-X Rec. | Lifestyle Extras |  | 10 | 0 | always | 90¥ | SR3 p.285 |  |
-| Average Full-X ACT Recording | Lifestyle Extras |  | 10 | 0 | always | 6¥ | SR3 p.285 |  |
-| Average Full-X Dir-X Recording | Lifestyle Extras |  | 10 | 0 | always | 270¥ | SR3 p.285 |  |
-| BTL Direct Input Chip | Chips | 1 |  | 0 | 3/12hrs | 250¥ | SR3 p.296 |  |
-| BTL DreamDeck Chip | Chips | 1 |  | 0 | 3/12hrs | 100¥ | SR3 p.296 |  |
-| BTL-modified simdeck | Chips | 1 |  | 0 | 3/12hrs | 250¥ | SR3 p.296 |  |
-| Basic Pocket Secretary | Lifestyle Extras |  | 8 | 0.5 | Always | 2,000¥ | SR3 p.287 |  |
+| Autonav Chip | Chips | 1 |  | 0 | Always | 25¥ | SR3 p.296 | A navigation chip for a datajack or vehicle interface; it gives the wearer or the vehicle map and bearing data. |
+| Average Baseline ACT Recording | Lifestyle Extras |  | 10 | 0 | always | 3¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Average Baseline Dir-X Rec. | Lifestyle Extras |  | 10 | 0 | always | 90¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Average Full-X ACT Recording | Lifestyle Extras |  | 10 | 0 | always | 6¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Average Full-X Dir-X Recording | Lifestyle Extras |  | 10 | 0 | always | 270¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| BTL Direct Input Chip | Chips | 1 |  | 0 | 3/12hrs | 250¥ | SR3 p.296 | Simsense gear. |
+| BTL DreamDeck Chip | Chips | 1 |  | 0 | 3/12hrs | 100¥ | SR3 p.296 | Simsense gear. |
+| BTL-modified simdeck | Chips | 1 |  | 0 | 3/12hrs | 250¥ | SR3 p.296 | Simsense gear. |
+| Basic Pocket Secretary | Lifestyle Extras |  | 8 | 0.5 | Always | 2,000¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
 | Battery Pack | Miscellaneous Components |  |  | 0 | Always | 25¥ | Matrix p.169 |  |
-| Binoculars | S+S Vision Enhancers |  | 5 | 1 | Always | 100¥ | SR3 p.290 |  |
-| Binoculars - Low Light | S+S Vision Enhancers |  | 5 | 1 | 4/48hrs | 300¥ | SR3 p.290 |  |
-| Binoculars - Thermographic | S+S Vision Enhancers |  | 5 | 1 | 4/48hrs | 350¥ | SR3 p.290 |  |
+| Binoculars | S+S Vision Enhancers |  | 5 | 1 | Always | 100¥ | SR3 p.290 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Binoculars - Low Light | S+S Vision Enhancers |  | 5 | 1 | 4/48hrs | 300¥ | SR3 p.290 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Binoculars - Thermographic | S+S Vision Enhancers |  | 5 | 1 | 4/48hrs | 350¥ | SR3 p.290 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Biofiber 1 per m | Magical Equipment |  |  | 0 | 1/1wk | 100¥ | MitS p.169 |  |
 | Biofiber 2 per m | Magical Equipment |  |  | 0 | 2/1wk | 200¥ | MitS p.169 |  |
 | Biofiber 3 per m | Magical Equipment |  |  | 0 | 3/1wk | 300¥ | MitS p.169 |  |
@@ -39,270 +39,270 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Biofiber 6 per m | Magical Equipment |  |  | 0 | 6/1wk | 600¥ | MitS p.169 |  |
 | Biofiber 7 per m | Magical Equipment |  |  | 0 | 7/1wk | 700¥ | MitS p.169 |  |
 | Biofiber Nutrient Solution per meter | Magical Equipment |  |  | 0 | 6/1wk | 5¥ | MitS p.170 |  |
-| Breathing Regulator | Surveillance and Security |  | 7 | 2.5 | 4/12hrs | 720¥ | CC p.57 |  |
-| Broadcast Decryption | Stuff With Ratings | 1 | - | 0 | 1 | 2,000¥ | SR3 p.290 |  |
-| Broadcast Encryption | Stuff With Ratings | 1 | - | 0 | - | 1,000¥ | SR3 p.290 |  |
-| Bug Scanner | Stuff With Ratings | 1 | 3 | 1 | 1/48hrs | 500¥ | SR3 p.292 |  |
+| Breathing Regulator | Surveillance and Security |  | 7 | 2.5 | 4/12hrs | 720¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Broadcast Decryption | Stuff With Ratings | 1 | - | 0 | 1 | 2,000¥ | SR3 p.290 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Broadcast Encryption | Stuff With Ratings | 1 | - | 0 | - | 1,000¥ | SR3 p.290 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Bug Scanner | Stuff With Ratings | 1 | 3 | 1 | 1/48hrs | 500¥ | SR3 p.292 | A detector or locator. |
 | Camera — Trideo | Miscellaneous Components |  |  | 0 | Always | 200¥ | Matrix p.169 |  |
 | Camera — Video | Miscellaneous Components |  |  | 0 | Always | 100¥ | Matrix p.169 |  |
 | Casing (Higher Barrier rating) | Miscellaneous Components |  |  | 0 | Rating/(12×rating) hrs | 500¥ | Matrix p.169 |  |
 | Casing (Rating 3) | Miscellaneous Components | 3 |  | 0 | 2/12 hrs | 100¥ | Matrix p.169 |  |
-| Cert. Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 |  |
-| Cheap Baseline ACT Recording | Lifestyle Extras |  | 10 | 0 | always | 1¥ | SR3 p.285 |  |
-| Cheap Full-X ACT Recording | Lifestyle Extras |  | 10 | 0 | always | 3¥ | SR3 p.285 |  |
-| Chem Sniffer - Doorway | Stuff With Ratings | 1 | 4 | 0 | 1/2wks | 20,000¥ | SR3 p.294 |  |
-| Chem Sniffer - Hand-held | Stuff With Ratings | 1 | 6 | 1 | 1/72hrs | 10,000¥ | SR3 p.294 |  |
-| Chem Sniffer Hand-held | Stuff With Ratings | 3 | 6 | 1 | 3/72hrs | 30,000¥ | SR3 p.294 |  |
-| Chemical Seal (Armor) | Stuff With Ratings | 1 | - | 0 | +1/+12hrs | 250¥ | CC p.53 |  |
-| Chemsuit | Stuff With Ratings | 1 | - | 1 | 1/1days | 200¥ | SR3 p.295 |  |
+| Cert. Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| Cheap Baseline ACT Recording | Lifestyle Extras |  | 10 | 0 | always | 1¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Cheap Full-X ACT Recording | Lifestyle Extras |  | 10 | 0 | always | 3¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Chem Sniffer - Doorway | Stuff With Ratings | 1 | 4 | 0 | 1/2wks | 20,000¥ | SR3 p.294 | A detector or locator. |
+| Chem Sniffer - Hand-held | Stuff With Ratings | 1 | 6 | 1 | 1/72hrs | 10,000¥ | SR3 p.294 | A detector or locator. |
+| Chem Sniffer Hand-held | Stuff With Ratings | 3 | 6 | 1 | 3/72hrs | 30,000¥ | SR3 p.294 | A detector or locator. |
+| Chemical Seal (Armor) | Stuff With Ratings | 1 | - | 0 | +1/+12hrs | 250¥ | CC p.53 | Seals the armour against contact chemicals and gas. |
+| Chemsuit | Stuff With Ratings | 1 | - | 1 | 1/1days | 200¥ | SR3 p.295 | A sealed suit rated against chemical and biological agents: its Rating is the dice added to resist, or the Power it reduces. |
 | Chip Reader | Miscellaneous Components |  |  | 0 | Always | 200¥ | Matrix p.169 |  |
-| Commercial Explosive B | Explosives | 3 | 6 | 1 | 6/48hrs | 60¥ | SR3 p.283 |  |
-| Comp.Soft.Decrypt | Stuff With Ratings | 1 | - | 0 | - | 100¥ | SR3 p.293 |  |
-| Comp.Soft.Encrypt | Stuff With Ratings | 1 | - | 0 | - | 50¥ | SR3 p.293 |  |
-| Compensator and Belt | Surveillance and Security |  | - | 12 | 4/12hrs | 475¥ | CC p.57 |  |
-| Computer Facility | Surveillance and Security |  | - | 0 | 14/7days | 300,000¥ | SR3 p.288 |  |
-| Computer Printer | Lifestyle Extras |  | 4 | 2 | Always | 100¥ | SR3 p.287 |  |
-| Computer Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 15,000¥ | SR3 p.288 |  |
-| Computer ToolKit | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,500¥ | SR3 p.288 |  |
-| ComputerMemory(non-cyber)(1MP) | Lifestyle Extras |  | NA | 0 | Always | 20¥ | SR3 p.287 |  |
-| Containment Manacles | Surveillance and Security |  | 5 | 0 | 8/1week | 2,500¥ | SR3 p.294 |  |
+| Commercial Explosive B | Explosives | 3 | 6 | 1 | 6/48hrs | 60¥ | SR3 p.283 | Explosives and their triggers: the Power of a charge is its rating, and its demolition effect depends on how it is placed. |
+| Comp.Soft.Decrypt | Stuff With Ratings | 1 | - | 0 | - | 100¥ | SR3 p.293 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Comp.Soft.Encrypt | Stuff With Ratings | 1 | - | 0 | - | 50¥ | SR3 p.293 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Compensator and Belt | Surveillance and Security |  | - | 12 | 4/12hrs | 475¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Computer Facility | Surveillance and Security |  | - | 0 | 14/7days | 300,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| Computer Printer | Lifestyle Extras |  | 4 | 2 | Always | 100¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
+| Computer Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 15,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| Computer ToolKit | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,500¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| ComputerMemory(non-cyber)(1MP) | Lifestyle Extras |  | NA | 0 | Always | 20¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
+| Containment Manacles | Surveillance and Security |  | 5 | 0 | 8/1week | 2,500¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
 | Credstick Reader | Miscellaneous Components | 1 |  | 0 | Always | 12,000¥ | Matrix p.169 |  |
 | Credstick Reader Rating 2-3 | Miscellaneous Components |  |  | 0 | Always | 60,000¥ | Matrix p.169 |  |
 | Credstick Reader Rating 4-5 | Miscellaneous Components |  |  | 0 | Always | 100,000¥ | Matrix p.169 |  |
 | Credstick Reader Rating 6+ | Miscellaneous Components | 6 |  | 0 | Restricted | 0¥ | Matrix p.169 |  |
 | Credstick Slot | Miscellaneous Components |  |  | 0 | Always | 50¥ | Matrix p.169 |  |
-| Current Hit Baseline ACT Rec. | Lifestyle Extras |  | 10 | 0 | always | 3¥ | SR3 p.285 |  |
-| Current Hit Baseline Dir-X Rec | Lifestyle Extras |  | 10 | 0 | always | 150¥ | SR3 p.285 |  |
-| Current Hit Full-X ACT Rec. | Lifestyle Extras |  | 10 | 0 | always | 9¥ | SR3 p.285 |  |
-| Current Hit Full-X Dir-X Rec | Lifestyle Extras |  | 10 | 0 | always | 450¥ | SR3 p.285 |  |
-| Cyberware Facility | Surveillance and Security |  | - | 0 | 14/7days | 300,000¥ | SR3 p.288 |  |
-| Cyberware Scanner - Doorway | Stuff With Ratings | 1 | 8 | 0 | 1/2wks | 4,000¥ | SR3 p.294 |  |
-| Cyberware Scanner - Hand-held | Stuff With Ratings | 1 | 6 | 1 | 1/72hrs | 2,000¥ | SR3 p.294 |  |
-| Cyberware Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 15,000¥ | SR3 p.288 |  |
-| Cyberware ToolKit | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,500¥ | SR3 p.288 |  |
-| Data - Heads-Up Display | Lifestyle Extras |  | - | 0.5 | 6/7days | 40,000¥ | SR3 p.287 |  |
-| Data - Headset | Lifestyle Extras |  | 4 | 0.5 | Always | 20,000¥ | SR3 p.287 |  |
-| Data Codebreaker | Stuff With Ratings | 1 | 2 | 5 | 1/10days | 10,000¥ | SR3 p.292 |  |
-| Data Display Unit | Lifestyle Extras | 1000 | 6 | 1 | Always | 20,000¥ | SR3 p.287 |  |
-| Data Encryption System | Stuff With Ratings | 1 | 2 | 6 | 1/14days | 1,000¥ | SR3 p.292 |  |
-| DataSoft Gen. | Chips | 1 |  | 0 | 4/4days | 300¥ | SR3 p.296 |  |
-| DataSoft Spec. | Chips | 1 |  | 0 | 4/4days | 200¥ | SR3 p.296 |  |
-| Dataline Scanner | Stuff With Ratings | 1 | 2 | 6 | 1/14days | 100¥ | SR3 p.292 |  |
-| Dataline Tap | Stuff With Ratings | 1 | 12 | 0 | 1/8days | 1,000¥ | SR3 p.292 |  |
-| Dataline XMT Tap | Stuff With Ratings | 1 | 12 | 0 | 1/8days | 1,500¥ | SR3 p.292 |  |
+| Current Hit Baseline ACT Rec. | Lifestyle Extras |  | 10 | 0 | always | 3¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Current Hit Baseline Dir-X Rec | Lifestyle Extras |  | 10 | 0 | always | 150¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Current Hit Full-X ACT Rec. | Lifestyle Extras |  | 10 | 0 | always | 9¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Current Hit Full-X Dir-X Rec | Lifestyle Extras |  | 10 | 0 | always | 450¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Cyberware Facility | Surveillance and Security |  | - | 0 | 14/7days | 300,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| Cyberware Scanner - Doorway | Stuff With Ratings | 1 | 8 | 0 | 1/2wks | 4,000¥ | SR3 p.294 | A detector or locator. |
+| Cyberware Scanner - Hand-held | Stuff With Ratings | 1 | 6 | 1 | 1/72hrs | 2,000¥ | SR3 p.294 | A detector or locator. |
+| Cyberware Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 15,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| Cyberware ToolKit | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,500¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| Data - Heads-Up Display | Lifestyle Extras |  | - | 0.5 | 6/7days | 40,000¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
+| Data - Headset | Lifestyle Extras |  | 4 | 0.5 | Always | 20,000¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
+| Data Codebreaker | Stuff With Ratings | 1 | 2 | 5 | 1/10days | 10,000¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Data Display Unit | Lifestyle Extras | 1000 | 6 | 1 | Always | 20,000¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
+| Data Encryption System | Stuff With Ratings | 1 | 2 | 6 | 1/14days | 1,000¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| DataSoft Gen. | Chips | 1 |  | 0 | 4/4days | 300¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| DataSoft Spec. | Chips | 1 |  | 0 | 4/4days | 200¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| Dataline Scanner | Stuff With Ratings | 1 | 2 | 6 | 1/14days | 100¥ | SR3 p.292 | A detector or locator. |
+| Dataline Tap | Stuff With Ratings | 1 | 12 | 0 | 1/8days | 1,000¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Dataline XMT Tap | Stuff With Ratings | 1 | 12 | 0 | 1/8days | 1,500¥ | SR3 p.292 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Disk Drive | Miscellaneous Components |  |  | 0 | Always | 200¥ | Matrix p.169 |  |
 | Display Screen | Miscellaneous Components |  |  | 0 | 2/24 hrs | 100¥ | Matrix p.169 |  |
-| Dry Suit | Surveillance and Security |  | - | 3.5 | 4/36hrs | 1,500¥ | CC p.57 |  |
-| Dual Tank Assembly | Surveillance and Security |  | - | 0.1 | 4/18hrs | 200¥ | CC p.57 |  |
-| ECCM | Stuff With Ratings | 2 | - | 0 | +1 | 1,000¥ | SR3 p.290 |  |
-| ECCM \[1\] (base, free) | Stuff With Ratings | 1 | - | 0 | +1per | 0¥ | SR3 p.290 |  |
-| Earplug Cell Phone | Lifestyle Extras |  | 12 | 0 | Always | 100¥ | SR3 p.287 |  |
-| Ebony Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 |  |
-| Electronic Facility | Surveillance and Security |  | - | 0 | 14/7days | 300,000¥ | SR3 p.288 |  |
-| Electronic Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 15,000¥ | SR3 p.288 |  |
-| Electronic ToolKit | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,500¥ | SR3 p.288 |  |
-| Elemental Conjuring Materials | Magical Equipment | 1 |  | 0 | 1/24hrs | 1,000¥ | SR3 p.305 |  |
-| Enclosed Helmet | Surveillance and Security |  | - | 1 | 5/96hrs | 960¥ | CC p.57 |  |
-| External Simlink | Stuff With Ratings | 1 | 8 | 0.5 | 8/2weeks | 30,000¥ | SR3 p.290 |  |
+| Dry Suit | Surveillance and Security |  | - | 3.5 | 4/36hrs | 1,500¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Dual Tank Assembly | Surveillance and Security |  | - | 0.1 | 4/18hrs | 200¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| ECCM | Stuff With Ratings | 2 | - | 0 | +1 | 1,000¥ | SR3 p.290 | Electronic countermeasures: a jammer or white-noise unit fouls radio or audio nearby; ECCM is the counter that cuts through it. |
+| ECCM \[1\] (base, free) | Stuff With Ratings | 1 | - | 0 | +1per | 0¥ | SR3 p.290 | Electronic countermeasures: a jammer or white-noise unit fouls radio or audio nearby; ECCM is the counter that cuts through it. |
+| Earplug Cell Phone | Lifestyle Extras |  | 12 | 0 | Always | 100¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
+| Ebony Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| Electronic Facility | Surveillance and Security |  | - | 0 | 14/7days | 300,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| Electronic Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 15,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| Electronic ToolKit | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,500¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| Elemental Conjuring Materials | Magical Equipment | 1 |  | 0 | 1/24hrs | 1,000¥ | SR3 p.305 | Magical equipment: a library, lodge or conjuring materials give the Force or Rating of support for conjuring, sorcery or enchanting. |
+| Enclosed Helmet | Surveillance and Security |  | - | 1 | 5/96hrs | 960¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| External Simlink | Stuff With Ratings | 1 | 8 | 0.5 | 8/2weeks | 30,000¥ | SR3 p.290 | Radio, link or sensor gear. |
 | FAB Strain-I 50 m3 aerosol | Magical Equipment |  |  | 0 | 6/1wk | 5,000¥ | MitS p.170 |  |
 | FAB Strain-I 500 m3 aerosol | Magical Equipment |  |  | 0 | 8/2wk | 45,000¥ | MitS p.170 |  |
-| Face Mask and Snorkel | Surveillance and Security |  | - | 0 | 4/12hrs | 120¥ | CC p.57 |  |
+| Face Mask and Snorkel | Surveillance and Security |  | - | 0 | 4/12hrs | 120¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Fiberoptic Cable (per meter) | Miscellaneous Components |  |  | 0 | Always | 1¥ | Matrix p.169 |  |
-| Fins | Surveillance and Security |  | - | 0.7 | 4/12hrs | 90¥ | CC p.57 |  |
-| Fire Resistance (Armor) | Stuff With Ratings | 1 | - | 0 | +1/+12hrs | 100¥ | CC p.53 |  |
-| Flashlight - Large | S+S Vision Enhancers |  | 7 | 2 | Always | 25¥ | SR3 p.290 |  |
-| Flashlight - Pocket | S+S Vision Enhancers |  | 12 | 0 | Always | 10¥ | SR3 p.290 |  |
-| Forged Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 |  |
-| Full Face Mask | Surveillance and Security |  | - | 0 | 4/24hrs | 360¥ | CC p.57 |  |
-| Gas Detection System | Stuff With Ratings | 1 | 5 | 1 | 3/7days | 1,000¥ | SR3 p.294 |  |
-| Gel Packs (See Rules) (Armor) | Stuff With Ratings |  | (See Rules) | 25 | x2/x4 | 5¥ | CC p.53 |  |
-| General Facility | Surveillance and Security |  | - | 0 | 14/7days | 100,000¥ | SR3 p.288 |  |
-| General Kit | Surveillance and Security |  | 3 | 5 | 5/48hrs | 500¥ | SR3 p.288 |  |
-| General Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 5,000¥ | SR3 p.288 |  |
-| Goggles | S+S Vision Enhancers |  | 6 | 0 | 4/48hrs | 1,500¥ | SR3 p.290 |  |
-| Goggles - Low Light | S+S Vision Enhancers |  | 6 | 0 | 6/48hrs | 2,000¥ | SR3 p.290 |  |
-| Goggles - Low Light + Thermographic | S+S Vision Enhancers |  | 6 | 0 | 6/48hrs | 2,700¥ | SR3 p.290 |  |
-| Goggles - Thermographic | S+S Vision Enhancers |  | 6 | 0 | 6/48hrs | 2,200¥ | SR3 p.290 |  |
-| Gold Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 |  |
-| Grapple Gun | Surveillance and Security |  | 7 | 2.25 | 4/36hrs | 450¥ | SR3 p.295 |  |
-| Grapple Line (100 meters) | Surveillance and Security |  | - | 2 | 4/36hrs | 50¥ | SR3 p.295 |  |
-| Gunsmith Facility | Surveillance and Security |  | - | 0 | 14/7days | 200,000¥ | SR3 p.288 · CC p.72 |  |
-| Gunsmith Kit (AR) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 |  |
-| Gunsmith Kit (LMG) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 |  |
-| Gunsmith Kit (Pistol) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 |  |
-| Gunsmith Kit (SMG) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 |  |
-| Gunsmith Kit (Shotgun) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 |  |
-| Gunsmith Kit (Sniper) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 |  |
-| Gunsmith Kit (________) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 |  |
-| Gunsmith Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 10,000¥ | SR3 p.288 · CC p.72 |  |
-| HALO Parachute | Surveillance and Security |  | - | 40 | 10/2wks | 1,000¥ | CC p.56 |  |
-| Handset Cell Phone | Lifestyle Extras |  | 10 | 0 | Always | 50¥ | SR3 p.287 |  |
-| Headjammer | Stuff With Ratings | 1 | 3 | 1 | 1/72hrs | 1,200¥ | SR3 p.294 |  |
-| Hermetic Library (Conjuring) | Magical Equipment | 1 |  | 0 | 1/7days | 1,000¥ | SR3 p.305 |  |
-| Hermetic Library (Enchanting) | Magical Equipment | 1 |  | 0 | 1/7days | 1,000¥ | SR3 p.305 |  |
-| Hermetic Library (Sorcery) | Magical Equipment | 1 |  | 0 | 1/7days | 1,000¥ | SR3 p.305 |  |
-| High-Quality Baseline ACT Rec. | Lifestyle Extras |  | 10 | 0 | always | 3¥ | SR3 p.285 |  |
-| High-Quality Full-X ACT Rec. | Lifestyle Extras |  | 10 | 0 | always | 8¥ | SR3 p.285 |  |
-| HighQuality Baseline Dir-X Rec | Lifestyle Extras |  | 10 | 0 | always | 100¥ | SR3 p.285 |  |
-| HighQuality Full-X Dir-X Rec | Lifestyle Extras |  | 10 | 0 | always | 300¥ | SR3 p.285 |  |
+| Fins | Surveillance and Security |  | - | 0.7 | 4/12hrs | 90¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Fire Resistance (Armor) | Stuff With Ratings | 1 | - | 0 | +1/+12hrs | 100¥ | CC p.53 | Reduces the Power of fire attacks on the wearer by its Rating. |
+| Flashlight - Large | S+S Vision Enhancers |  | 7 | 2 | Always | 25¥ | SR3 p.290 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Flashlight - Pocket | S+S Vision Enhancers |  | 12 | 0 | Always | 10¥ | SR3 p.290 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Forged Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| Full Face Mask | Surveillance and Security |  | - | 0 | 4/24hrs | 360¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Gas Detection System | Stuff With Ratings | 1 | 5 | 1 | 3/7days | 1,000¥ | SR3 p.294 | A detector or locator. |
+| Gel Packs (See Rules) (Armor) | Stuff With Ratings |  | (See Rules) | 25 | x2/x4 | 5¥ | CC p.53 | A gel-pack layer makes the armour hardened (it deflects an attack of low enough Power) and raises its Combat Pool dice, at the price of cost, weight, Concealability and a tougher Knockdown test. |
+| General Facility | Surveillance and Security |  | - | 0 | 14/7days | 100,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| General Kit | Surveillance and Security |  | 3 | 5 | 5/48hrs | 500¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| General Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 5,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| Goggles | S+S Vision Enhancers |  | 6 | 0 | 4/48hrs | 1,500¥ | SR3 p.290 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Goggles - Low Light | S+S Vision Enhancers |  | 6 | 0 | 6/48hrs | 2,000¥ | SR3 p.290 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Goggles - Low Light + Thermographic | S+S Vision Enhancers |  | 6 | 0 | 6/48hrs | 2,700¥ | SR3 p.290 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Goggles - Thermographic | S+S Vision Enhancers |  | 6 | 0 | 6/48hrs | 2,200¥ | SR3 p.290 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Gold Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| Grapple Gun | Surveillance and Security |  | 7 | 2.25 | 4/36hrs | 450¥ | SR3 p.295 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Grapple Line (100 meters) | Surveillance and Security |  | - | 2 | 4/36hrs | 50¥ | SR3 p.295 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Gunsmith Facility | Surveillance and Security |  | - | 0 | 14/7days | 200,000¥ | SR3 p.288 · CC p.72 | Tools for a Build/Repair skill. |
+| Gunsmith Kit (AR) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 | Tools for a Build/Repair skill. |
+| Gunsmith Kit (LMG) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 | Tools for a Build/Repair skill. |
+| Gunsmith Kit (Pistol) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 | Tools for a Build/Repair skill. |
+| Gunsmith Kit (SMG) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 | Tools for a Build/Repair skill. |
+| Gunsmith Kit (Shotgun) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 | Tools for a Build/Repair skill. |
+| Gunsmith Kit (Sniper) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 | Tools for a Build/Repair skill. |
+| Gunsmith Kit (________) | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 · CC p.72 | Tools for a Build/Repair skill. |
+| Gunsmith Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 10,000¥ | SR3 p.288 · CC p.72 | Tools for a Build/Repair skill. |
+| HALO Parachute | Surveillance and Security |  | - | 40 | 10/2wks | 1,000¥ | CC p.56 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Handset Cell Phone | Lifestyle Extras |  | 10 | 0 | Always | 50¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
+| Headjammer | Stuff With Ratings | 1 | 3 | 1 | 1/72hrs | 1,200¥ | SR3 p.294 | Electronic countermeasures: a jammer or white-noise unit fouls radio or audio nearby; ECCM is the counter that cuts through it. |
+| Hermetic Library (Conjuring) | Magical Equipment | 1 |  | 0 | 1/7days | 1,000¥ | SR3 p.305 | Magical equipment: a library, lodge or conjuring materials give the Force or Rating of support for conjuring, sorcery or enchanting. |
+| Hermetic Library (Enchanting) | Magical Equipment | 1 |  | 0 | 1/7days | 1,000¥ | SR3 p.305 | Magical equipment: a library, lodge or conjuring materials give the Force or Rating of support for conjuring, sorcery or enchanting. |
+| Hermetic Library (Sorcery) | Magical Equipment | 1 |  | 0 | 1/7days | 1,000¥ | SR3 p.305 | Magical equipment: a library, lodge or conjuring materials give the Force or Rating of support for conjuring, sorcery or enchanting. |
+| High-Quality Baseline ACT Rec. | Lifestyle Extras |  | 10 | 0 | always | 3¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| High-Quality Full-X ACT Rec. | Lifestyle Extras |  | 10 | 0 | always | 8¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| HighQuality Baseline Dir-X Rec | Lifestyle Extras |  | 10 | 0 | always | 100¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| HighQuality Full-X Dir-X Rec | Lifestyle Extras |  | 10 | 0 | always | 300¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
 | Hitcher Jack | Miscellaneous Components |  |  | 0 | 2/48 hrs | 250¥ | Matrix p.169 |  |
-| ID Scanner - Palmprint | Stuff With Ratings | 1 | - | 0 | 2/72hrs | 300¥ | SR3 p.294 |  |
-| ID Scanner - Retinal | Stuff With Ratings | 1 | - | 0 | 3/72hrs | 1,000¥ | SR3 p.294 |  |
-| ID Scanner - Thumbprint | Stuff With Ratings | 1 | - | 0 | 1/72hrs | 200¥ | SR3 p.294 |  |
-| Insulation (Armor) | Stuff With Ratings | 1 | - | 0.5 | +1/+12hrs | 150¥ | CC p.53 |  |
-| JIM Suit (STR 7) | Surveillance and Security |  | - | 300 | 6/2wks | 25,000¥ | CC p.57 |  |
-| JIM Suit STR Enhancement (Cost 10000¥) | Surveillance and Security |  | - | 50 | 6/2wks | 10,000¥ | CC p.57 |  |
-| JIM Suit STR Enhancement (Cost 15000¥) | Surveillance and Security |  | - | 75 | 6/2wks | 15,000¥ | CC p.57 |  |
-| JIM Suit STR Enhancement (Cost 5000¥) | Surveillance and Security |  | - | 25 | 6/2wks | 5,000¥ | CC p.57 |  |
-| Jackstopper | Surveillance and Security |  | 10 | 0 | 4/48hrs | 100¥ | SR3 p.294 |  |
-| Jammer | Stuff With Ratings | 1 | 2 | 5 | 1/72hrs | 1,000¥ | SR3 p.292 |  |
+| ID Scanner - Palmprint | Stuff With Ratings | 1 | - | 0 | 2/72hrs | 300¥ | SR3 p.294 | A detector or locator. |
+| ID Scanner - Retinal | Stuff With Ratings | 1 | - | 0 | 3/72hrs | 1,000¥ | SR3 p.294 | A detector or locator. |
+| ID Scanner - Thumbprint | Stuff With Ratings | 1 | - | 0 | 1/72hrs | 200¥ | SR3 p.294 | A detector or locator. |
+| Insulation (Armor) | Stuff With Ratings | 1 | - | 0.5 | +1/+12hrs | 150¥ | CC p.53 | Reduces the Power of cold damage by its Rating; it also bulks the armour up. |
+| JIM Suit (STR 7) | Surveillance and Security |  | - | 300 | 6/2wks | 25,000¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| JIM Suit STR Enhancement (Cost 10000¥) | Surveillance and Security |  | - | 50 | 6/2wks | 10,000¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| JIM Suit STR Enhancement (Cost 15000¥) | Surveillance and Security |  | - | 75 | 6/2wks | 15,000¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| JIM Suit STR Enhancement (Cost 5000¥) | Surveillance and Security |  | - | 25 | 6/2wks | 5,000¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Jackstopper | Surveillance and Security |  | 10 | 0 | 4/48hrs | 100¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
+| Jammer | Stuff With Ratings | 1 | 2 | 5 | 1/72hrs | 1,000¥ | SR3 p.292 | Electronic countermeasures: a jammer or white-noise unit fouls radio or audio nearby; ECCM is the counter that cuts through it. |
 | Keyboard | Miscellaneous Components |  |  | 0 | Always | 50¥ | Matrix p.169 |  |
-| Keypad Sequencer | Stuff With Ratings | 1 | 8 | 2 | 2/2wks | 500¥ | SR3 p.294 |  |
-| KnowSoft Gen. | Chips | 1 |  | 0 | 4/4days | 300¥ | SR3 p.296 |  |
-| KnowSoft Spec. | Chips | 1 |  | 0 | 4/4days | 200¥ | SR3 p.296 |  |
-| Laser Link | Surveillance and Security |  | 4 | 1 | 10/2wks | 3,000¥ | CC p.55 |  |
-| Laser Microphone | Stuff With Ratings | 1 | 5 | 1 | 1/48hrs | 1,500¥ | SR3 p.292 |  |
-| LinguaSoft Gen. | Chips | 1 |  | 0 | 6/36hrs | 150¥ | SR3 p.296 |  |
-| LinguaSoft Spec | Chips | 1 |  | 0 | 6/36hrs | 100¥ | SR3 p.296 |  |
-| Liquid Breathing Apparatus | Surveillance and Security |  | - | 25 | 8/3wks | 50,000¥ | CC p.57 |  |
-| Low-altitude Parachute | Surveillance and Security |  | - | 30 | 8/1wk | 750¥ | CC p.56 |  |
+| Keypad Sequencer | Stuff With Ratings | 1 | 8 | 2 | 2/2wks | 500¥ | SR3 p.294 | Cracks keypad locks: a Rating-N sequencer works through a code of that strength, and a lock of higher Rating stands against it. |
+| KnowSoft Gen. | Chips | 1 |  | 0 | 4/4days | 300¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| KnowSoft Spec. | Chips | 1 |  | 0 | 4/4days | 200¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| Laser Link | Surveillance and Security |  | 4 | 1 | 10/2wks | 3,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Laser Microphone | Stuff With Ratings | 1 | 5 | 1 | 1/48hrs | 1,500¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| LinguaSoft Gen. | Chips | 1 |  | 0 | 6/36hrs | 150¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| LinguaSoft Spec | Chips | 1 |  | 0 | 6/36hrs | 100¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| Liquid Breathing Apparatus | Surveillance and Security |  | - | 25 | 8/3wks | 50,000¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Low-altitude Parachute | Surveillance and Security |  | - | 30 | 8/1wk | 750¥ | CC p.56 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Magemask | Magical Equipment |  |  | 0 | 4/48hrs | 200¥ | MitS p.170 |  |
-| Maglock Passkey | Stuff With Ratings | 1 | 9 | 1 | 2/10days | 10,000¥ | SR3 p.294 |  |
-| Magnetic Anomaly Detector - Doorway | Stuff With Ratings | 1 | 8 | 0 | 1/2wks | 5,000¥ | SR3 p.294 |  |
-| Magnetic Anomaly Detector - Hand-held | Stuff With Ratings | 1 | 6 | 1 | 1/36hrs | 2,500¥ | SR3 p.294 |  |
-| Master Component | Surveillance and Security |  | 3 | 2.5 | 1/1mth | 30,000¥ | CC p.55 |  |
-| Master Unit | Stuff With Ratings | 1 | - | 60 | 12/2wks | 4,000¥ | CC p.55 |  |
-| Micro-Camcorder | Surveillance and Security |  | 8 | 0 | 6/48hrs | 2,500¥ | SR3 p.292 |  |
-| Micro-Recorder | Stuff With Ratings | 1 | 9 | 0 | 6/48hrs | 500¥ | SR3 p.292 |  |
-| Micro-Transceiver | Stuff With Ratings | 1 | 10 | 0 | 1/48hrs | 1,000¥ | SR3 p.290 |  |
+| Maglock Passkey | Stuff With Ratings | 1 | 9 | 1 | 2/10days | 10,000¥ | SR3 p.294 | A magnetic lock: the type sets its Rating (I = 1 up to IV = 10, with biometric versions of III and IV). |
+| Magnetic Anomaly Detector - Doorway | Stuff With Ratings | 1 | 8 | 0 | 1/2wks | 5,000¥ | SR3 p.294 | A detector or locator. |
+| Magnetic Anomaly Detector - Hand-held | Stuff With Ratings | 1 | 6 | 1 | 1/36hrs | 2,500¥ | SR3 p.294 | A detector or locator. |
+| Master Component | Surveillance and Security |  | 3 | 2.5 | 1/1mth | 30,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Master Unit | Stuff With Ratings | 1 | - | 60 | 12/2wks | 4,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Micro-Camcorder | Surveillance and Security |  | 8 | 0 | 6/48hrs | 2,500¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Micro-Recorder | Stuff With Ratings | 1 | 9 | 0 | 6/48hrs | 500¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Micro-Transceiver | Stuff With Ratings | 1 | 10 | 0 | 1/48hrs | 1,000¥ | SR3 p.290 | Radio, link or sensor gear. |
 | Microphone (basic) | Miscellaneous Components |  |  | 0 | Always | 50¥ | Matrix p.169 |  |
 | Microwave Dish — Fixed Base | Miscellaneous Components |  |  | 0 | 8/1 mo | 2,500¥ | Matrix p.169 |  |
 | Microwave Dish — Large Portable | Miscellaneous Components |  |  | 0 | 8/2 wks | 10,000¥ | Matrix p.169 |  |
 | Microwave Dish — Standard Portable | Miscellaneous Components |  |  | 0 | 6/1 wk | 5,000¥ | Matrix p.169 |  |
-| Microwave Link | Surveillance and Security |  | 3 | 1 | 14/2wks | 5,000¥ | CC p.55 |  |
+| Microwave Link | Surveillance and Security |  | 3 | 1 | 14/2wks | 5,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Monitor | Miscellaneous Components |  |  | 0 | 2/12 hrs | 100¥ | Matrix p.169 |  |
-| Monowire (per meter) | Surveillance and Security |  | 8 | 0 | 24/14days | 2,000¥ | M&M p.95 |  |
-| Music - Disk/Chip | Lifestyle Extras |  | 12 | 0 | Always | 20¥ | SR3 p.285 |  |
-| Music - Playback Unit | Lifestyle Extras |  | 9 | 0.5 | Always | 200¥ | SR3 p.285 |  |
-| Music - Quad Speakers | Lifestyle Extras |  | - | 5 | Always | 100¥ | SR3 p.285 |  |
-| Nanoscanner | Stuff With Ratings | 1 | 6 | 1 | 1/1wk | 5,000¥ | M&M p.95 |  |
-| Nav-Dat GPS | Surveillance and Security |  | 8 | 0.5 | 6/48hrs | 700¥ | SR3 p.295 · CC p.122 |  |
-| Nonconductive (Armor) | Stuff With Ratings | 1 | - | 0 | +2/+24hrs | 200¥ | CC p.53 |  |
-| Novatech Sandman Sim Deck | Lifestyle Extras |  | 6 | 1 | Always | 2,500¥ | SR3 p.285 |  |
-| OXSYS Artificial Gill | Surveillance and Security |  | - | 0.5 | 4/12hrs | 3,250¥ | CC p.57 |  |
+| Monowire (per meter) | Surveillance and Security |  | 8 | 0 | 24/14days | 2,000¥ | M&M p.95 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Music - Disk/Chip | Lifestyle Extras |  | 12 | 0 | Always | 20¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Music - Playback Unit | Lifestyle Extras |  | 9 | 0.5 | Always | 200¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Music - Quad Speakers | Lifestyle Extras |  | - | 5 | Always | 100¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Nanoscanner | Stuff With Ratings | 1 | 6 | 1 | 1/1wk | 5,000¥ | M&M p.95 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Nav-Dat GPS | Surveillance and Security |  | 8 | 0.5 | 6/48hrs | 700¥ | SR3 p.295 · CC p.122 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Nonconductive (Armor) | Stuff With Ratings | 1 | - | 0 | +2/+24hrs | 200¥ | CC p.53 | Reduces the Power of electrical attacks by its Rating. |
+| Novatech Sandman Sim Deck | Lifestyle Extras |  | 6 | 1 | Always | 2,500¥ | SR3 p.285 | Simsense gear. |
+| OXSYS Artificial Gill | Surveillance and Security |  | - | 0.5 | 4/12hrs | 3,250¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Off-Line Storage (per Mp) | Miscellaneous Components |  |  | 0 | 2/24 hrs | 50¥ | Matrix p.169 |  |
-| Optical Memory Chip | Chips | 50 |  | 0 | Always | 250¥ | SR3 p.296 |  |
-| PANICBUTTON Hook-Up | Surveillance and Security |  | - | 0 | Call Lone Star | 1,000¥ | SR3 p.294 |  |
-| Pager | Lifestyle Extras |  | 10 | 0 | Always | 10¥ | SR3 p.287 |  |
+| Optical Memory Chip | Chips | 50 |  | 0 | Always | 250¥ | SR3 p.296 | Optical storage: its size in Mp is its Rating. |
+| PANICBUTTON Hook-Up | Surveillance and Security |  | - | 0 | Call Lone Star | 1,000¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
+| Pager | Lifestyle Extras |  | 10 | 0 | Always | 10¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
 | Passkey Reader (Blank) | Miscellaneous Components |  |  | 0 | 2/24 hrs | 250¥ | Matrix p.169 |  |
-| Personal Comm Unit | Stuff With Ratings | 1 | 9 | 0.5 | 8/2wks | 1,500¥ | CC p.55 |  |
-| Plastic Compound IV | Explosives | 6 | 6 | 1 | 8/48hrs | 80¥ | SR3 p.283 |  |
-| Plastic Compound XII | Explosives | 12 | 6 | 1 | 10/48hrs | 200¥ | SR3 p.283 |  |
-| Platinum Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 |  |
-| Pocket Computer | Lifestyle Extras | 10 | 8 | 1 | Always | 1,000¥ | SR3 p.287 |  |
-| Portable Master Unit | Stuff With Ratings | 1 | - | 20 | 14/3wks | 8,000¥ | CC p.55 |  |
+| Personal Comm Unit | Stuff With Ratings | 1 | 9 | 0.5 | 8/2wks | 1,500¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Plastic Compound IV | Explosives | 6 | 6 | 1 | 8/48hrs | 80¥ | SR3 p.283 | Explosives and their triggers: the Power of a charge is its rating, and its demolition effect depends on how it is placed. |
+| Plastic Compound XII | Explosives | 12 | 6 | 1 | 10/48hrs | 200¥ | SR3 p.283 | Explosives and their triggers: the Power of a charge is its rating, and its demolition effect depends on how it is placed. |
+| Platinum Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| Pocket Computer | Lifestyle Extras | 10 | 8 | 1 | Always | 1,000¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
+| Portable Master Unit | Stuff With Ratings | 1 | - | 20 | 14/3wks | 8,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Power Cord | Miscellaneous Components |  |  | 0 | 4/48 hrs | 15¥ | Matrix p.169 |  |
-| Pressure Reg. for Respirator | Surveillance and Security |  | - | 0.5 | 6/48hrs | 250¥ | SR3 p.295 |  |
+| Pressure Reg. for Respirator | Surveillance and Security |  | - | 0.5 | 6/48hrs | 250¥ | SR3 p.295 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Printer | Miscellaneous Components |  |  | 0 | Always | 100¥ | Matrix p.169 |  |
-| Radio Detonator | Explosives |  | 8 | 0.25 | 4/48hrs | 250¥ | SR3 p.283 |  |
-| Rappelling Gloves | Surveillance and Security |  | 9 | 0 | always | 70¥ | SR3 p.295 · Fields of Fire p.56 |  |
-| Ration Bars (10 Days) | Surveillance and Security |  | - | 1 | 2/48hrs | 30¥ | SR3 p.295 |  |
-| Receiver Component | Surveillance and Security |  | 4 | 1 | 12/3wks | 10,000¥ | CC p.55 |  |
-| Remote Control Deck | Stuff With Ratings | 1 | 3 | 4 | 4/72hrs | 5,000¥ | SR3 p.306 |  |
+| Radio Detonator | Explosives |  | 8 | 0.25 | 4/48hrs | 250¥ | SR3 p.283 | Explosives and their triggers: the Power of a charge is its rating, and its demolition effect depends on how it is placed. |
+| Rappelling Gloves | Surveillance and Security |  | 9 | 0 | always | 70¥ | SR3 p.295 · Fields of Fire p.56 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Ration Bars (10 Days) | Surveillance and Security |  | - | 1 | 2/48hrs | 30¥ | SR3 p.295 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Receiver Component | Surveillance and Security |  | 4 | 1 | 12/3wks | 10,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Remote Control Deck | Stuff With Ratings | 1 | 3 | 4 | 4/72hrs | 5,000¥ | SR3 p.306 | Radio, link or sensor gear. |
 | Remote Trigger System (Weapon) | Surveillance and Security |  | -2 | 1 | 12/1mth | 2,500¥ | CC p.55 | A BattleTac member fires a stationary gun remotely, indirectly, in the direction it faces. |
-| Restraints (Cost 20¥) | Surveillance and Security |  | 3 | 0.5 | 4/48hrs | 20¥ | SR3 p.294 |  |
-| Restraints (Cost 50¥) | Surveillance and Security |  | 3 | 0 | 4/48hrs | 50¥ | SR3 p.294 |  |
+| Restraints (Cost 20¥) | Surveillance and Security |  | 3 | 0.5 | 4/48hrs | 20¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
+| Restraints (Cost 50¥) | Surveillance and Security |  | 3 | 0 | 4/48hrs | 50¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
 | Ritual Sorcery Materials - Combat | Ritual Sorcery Materials | 1 |  | 0 | 3/24hrs | 1,000¥ | MitS p.170 |  |
-| Rope (50 meters) | Surveillance and Security |  | 3 | 1 | always | 125¥ | SR3 p.295 · Fields of Fire p.56 |  |
-| SIN CredStick Checker | Stuff With Ratings | 1 | - | 1 | Always | 12,000¥ | SR3 p.287 |  |
-| SIN CredStick Checker Rating 2-3 | Stuff With Ratings |  | - | 1 | Always | 45,000¥ | SR3 p.287 |  |
-| SIN CredStick Checker Rating 4-5 | Stuff With Ratings |  | - | 1 | Always | 100,000¥ | SR3 p.287 |  |
-| SIN CredStick Checker Rating 6-7 | Stuff With Ratings |  | - | 1 | Restricted | 0¥ | SR3 p.287 |  |
-| SIN CredStick Checker Rating 8-9 | Stuff With Ratings |  | - | 1 | Restricted | 0¥ | SR3 p.287 |  |
-| Satellite Dish - Fixed Base | Surveillance and Security |  | - | 60 | 5/1wk | 900¥ | CC p.55 |  |
-| Satellite Dish - Lge. Portable | Surveillance and Security |  | - | 8 | 6/48hrs | 1,200¥ | CC p.55 |  |
-| Satellite Dish - Std. Portable | Surveillance and Security |  | - | 5 | 5/48hrs | 800¥ | CC p.55 |  |
-| Satellite Dish - Temporary | Surveillance and Security |  | 4 | 3 | 4/24hrs | 1,000¥ | CC p.55 |  |
-| Satellite Link | Stuff With Ratings | 1 | - | 2 | 10/2wks | 1,000¥ | CC p.55 |  |
-| Savior Adv. Medkit | Stuff With Ratings | 6 | - | 4 | 6/1wk | 1,500¥ | M&M p.95 |  |
-| Scanner | Stuff With Ratings | 1 | 8 | 1 | 1/24hrs | 100¥ | SR3 p.290 |  |
+| Rope (50 meters) | Surveillance and Security |  | 3 | 1 | always | 125¥ | SR3 p.295 · Fields of Fire p.56 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| SIN CredStick Checker | Stuff With Ratings | 1 | - | 1 | Always | 12,000¥ | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| SIN CredStick Checker Rating 2-3 | Stuff With Ratings |  | - | 1 | Always | 45,000¥ | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| SIN CredStick Checker Rating 4-5 | Stuff With Ratings |  | - | 1 | Always | 100,000¥ | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| SIN CredStick Checker Rating 6-7 | Stuff With Ratings |  | - | 1 | Restricted | 0¥ | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| SIN CredStick Checker Rating 8-9 | Stuff With Ratings |  | - | 1 | Restricted | 0¥ | SR3 p.287 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| Satellite Dish - Fixed Base | Surveillance and Security |  | - | 60 | 5/1wk | 900¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Satellite Dish - Lge. Portable | Surveillance and Security |  | - | 8 | 6/48hrs | 1,200¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Satellite Dish - Std. Portable | Surveillance and Security |  | - | 5 | 5/48hrs | 800¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Satellite Dish - Temporary | Surveillance and Security |  | 4 | 3 | 4/24hrs | 1,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Satellite Link | Stuff With Ratings | 1 | - | 2 | 10/2wks | 1,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Savior Adv. Medkit | Stuff With Ratings | 6 | - | 4 | 6/1wk | 1,500¥ | M&M p.95 | Tools for a Build/Repair skill. |
+| Scanner | Stuff With Ratings | 1 | 8 | 1 | 1/24hrs | 100¥ | SR3 p.290 | A detector or locator. |
 | Scanner — Finger/Thumbprint (per Rating) | Miscellaneous Components |  |  | 0 | Rating/72 hrs | 0¥ | Matrix p.169 |  |
 | Scanner — Palmprint (per Rating) | Miscellaneous Components |  |  | 0 | (Rating+1)/72 hrs | 0¥ | Matrix p.169 |  |
 | Scanner — Retinal (per Rating) | Miscellaneous Components |  |  | 0 | (Rating+1)/72 hrs | 0¥ | Matrix p.169 |  |
 | Scanner — Text/Picture | Miscellaneous Components |  |  | 0 | Always | 100¥ | Matrix p.169 |  |
-| Scuba Tank | Surveillance and Security |  | - | 18 | 4/12hrs | 3,000¥ | CC p.57 |  |
-| Shaman Lodge | Magical Equipment | 1 |  | 0 | 1/24hrs | 500¥ | SR3 p.305 |  |
-| Shotgun Microphone | Stuff With Ratings | 1 | 5 | 1 | 1/36hrs | 1,000¥ | SR3 p.292 |  |
-| Signal Amp | Stuff With Ratings | 1 | 3 | 1 | 1/12hrs | 250¥ | SR3 p.290 |  |
-| Signal Locator | Stuff With Ratings | 1 | 3 | 2 | 1/48hrs | 200¥ | SR3 p.292 |  |
-| Signal Locator (AOD) | Stuff With Ratings | 1 | 3 | 2 | 1/48hrs | 500¥ | SR3 p.292 |  |
+| Scuba Tank | Surveillance and Security |  | - | 18 | 4/12hrs | 3,000¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Shaman Lodge | Magical Equipment | 1 |  | 0 | 1/24hrs | 500¥ | SR3 p.305 | Magical equipment: a library, lodge or conjuring materials give the Force or Rating of support for conjuring, sorcery or enchanting. |
+| Shotgun Microphone | Stuff With Ratings | 1 | 5 | 1 | 1/36hrs | 1,000¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Signal Amp | Stuff With Ratings | 1 | 3 | 1 | 1/12hrs | 250¥ | SR3 p.290 | Radio, link or sensor gear. |
+| Signal Locator | Stuff With Ratings | 1 | 3 | 2 | 1/48hrs | 200¥ | SR3 p.292 | A detector or locator. |
+| Signal Locator (AOD) | Stuff With Ratings | 1 | 3 | 2 | 1/48hrs | 500¥ | SR3 p.292 | A detector or locator. |
 | Signal Locator — Simlink (per Rating) | Miscellaneous Components |  |  | 0 | 8/2 wks | 0¥ | Matrix p.169 |  |
-| Signal Repeater | Stuff With Ratings | 1 | 3 | 2 | 2/48hrs | 1,000¥ | SR3 p.290 |  |
-| Silver Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 |  |
-| Simrig | Surveillance and Security |  | 10 | 0.5 | 8/2weeks | 50,000¥ | SR3 p.290 |  |
-| SkillSoft Jukebox 108MP | Chips | 2 |  | 0 | 3/72hrs | 4,320¥ | SR3 p.296 |  |
-| SkillSoft Jukebox 12MP | Chips | 2 |  | 0 | 3/72hrs | 480¥ | SR3 p.296 |  |
-| SkillSoft Jukebox 147MP | Chips | 2 |  | 0 | 3/72hrs | 5,880¥ | SR3 p.296 |  |
-| SkillSoft Jukebox 192MP | Chips | 2 |  | 0 | 3/72hrs | 7,680¥ | SR3 p.296 |  |
-| SkillSoft Jukebox 243MP | Chips | 2 |  | 0 | 3/72hrs | 9,720¥ | SR3 p.296 |  |
-| SkillSoft Jukebox 27MP | Chips | 2 |  | 0 | 3/72hrs | 1,080¥ | SR3 p.296 |  |
-| SkillSoft Jukebox 300MP | Chips | 2 |  | 0 | 3/72hrs | 12,000¥ | SR3 p.296 |  |
-| SkillSoft Jukebox 3MP | Chips | 2 |  | 0 | 3/72hrs | 120¥ | SR3 p.296 |  |
-| SkillSoft Jukebox 48MP | Chips | 2 |  | 0 | 3/72hrs | 1,920¥ | SR3 p.296 |  |
-| SkillSoft Jukebox 75MP | Chips | 2 |  | 0 | 3/72hrs | 3,000¥ | SR3 p.296 |  |
-| Skilltwitchers | Surveillance and Security |  | 9 | 0 | 6/72hrs | 200¥ | SR3 p.294 |  |
-| Smart Corrosives | Stuff With Ratings |  | - | 0 | 12/1mo | 7,000¥ | M&M p.96 |  |
-| Sony Beautiful Dreamer Sim Dec | Lifestyle Extras |  | 8 | 0.5 | always | 200¥ | SR3 p.285 |  |
-| Sony CB500 Cybercam | Surveillance and Security |  | - | 5.5 | 5/72hrs | 2,700¥ | SR3 p.292 |  |
-| Sony HB500 Portacam | Surveillance and Security |  | - | 3.5 | 4/72hrs | 2,200¥ | SR3 p.292 |  |
-| Spare Clip | Ammunition |  | - | 0 | .75 | 5¥ | SR3 p.282 |  |
-| Squealer | Surveillance and Security |  | 4 | 0 | 6/72hrs | 100¥ | SR3 p.294 |  |
-| Standard Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 |  |
-| Standard Parachute | Surveillance and Security |  | - | 20 | 6/1wk | 500¥ | CC p.56 |  |
-| Stealth Grapple Line (100m) | Surveillance and Security |  | 3 | 3 | 6/72hrs | 85¥ | SR3 p.295 |  |
-| Stealth Line Catalyst Stick | Surveillance and Security |  | 9 | 0 | 6/72 | 120¥ | SR3 p.295 |  |
-| Subvocal Microphone | Surveillance and Security |  | 12 | 0 | 3/48hrs | 500¥ | SR3 p.290 |  |
-| Supplies 21 | Stuff With Ratings | 6 | 8 | 0 | 6/1wk | 300¥ | M&M p.96 |  |
-| Survival Kit | Surveillance and Security |  | - | 2 | 2/48hrs | 100¥ | SR3 p.295 |  |
-| Table Top PC | Lifestyle Extras | 50 | 4 | 3 | Always | 1,000¥ | SR3 p.287 |  |
-| Telecom | Lifestyle Extras | 100 | - | 5 | Always | 3,000¥ | SR3 p.286 |  |
+| Signal Repeater | Stuff With Ratings | 1 | 3 | 2 | 2/48hrs | 1,000¥ | SR3 p.290 | Radio, link or sensor gear. |
+| Silver Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| Simrig | Surveillance and Security |  | 10 | 0.5 | 8/2weeks | 50,000¥ | SR3 p.290 | Simsense gear. |
+| SkillSoft Jukebox 108MP | Chips | 2 |  | 0 | 3/72hrs | 4,320¥ | SR3 p.296 | A rack that holds several skillsofts at once; the number is its capacity in Mp. |
+| SkillSoft Jukebox 12MP | Chips | 2 |  | 0 | 3/72hrs | 480¥ | SR3 p.296 | A rack that holds several skillsofts at once; the number is its capacity in Mp. |
+| SkillSoft Jukebox 147MP | Chips | 2 |  | 0 | 3/72hrs | 5,880¥ | SR3 p.296 | A rack that holds several skillsofts at once; the number is its capacity in Mp. |
+| SkillSoft Jukebox 192MP | Chips | 2 |  | 0 | 3/72hrs | 7,680¥ | SR3 p.296 | A rack that holds several skillsofts at once; the number is its capacity in Mp. |
+| SkillSoft Jukebox 243MP | Chips | 2 |  | 0 | 3/72hrs | 9,720¥ | SR3 p.296 | A rack that holds several skillsofts at once; the number is its capacity in Mp. |
+| SkillSoft Jukebox 27MP | Chips | 2 |  | 0 | 3/72hrs | 1,080¥ | SR3 p.296 | A rack that holds several skillsofts at once; the number is its capacity in Mp. |
+| SkillSoft Jukebox 300MP | Chips | 2 |  | 0 | 3/72hrs | 12,000¥ | SR3 p.296 | A rack that holds several skillsofts at once; the number is its capacity in Mp. |
+| SkillSoft Jukebox 3MP | Chips | 2 |  | 0 | 3/72hrs | 120¥ | SR3 p.296 | A rack that holds several skillsofts at once; the number is its capacity in Mp. |
+| SkillSoft Jukebox 48MP | Chips | 2 |  | 0 | 3/72hrs | 1,920¥ | SR3 p.296 | A rack that holds several skillsofts at once; the number is its capacity in Mp. |
+| SkillSoft Jukebox 75MP | Chips | 2 |  | 0 | 3/72hrs | 3,000¥ | SR3 p.296 | A rack that holds several skillsofts at once; the number is its capacity in Mp. |
+| Skilltwitchers | Surveillance and Security |  | 9 | 0 | 6/72hrs | 200¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
+| Smart Corrosives | Stuff With Ratings |  | - | 0 | 12/1mo | 7,000¥ | M&M p.96 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Sony Beautiful Dreamer Sim Dec | Lifestyle Extras |  | 8 | 0.5 | always | 200¥ | SR3 p.285 | Simsense gear. |
+| Sony CB500 Cybercam | Surveillance and Security |  | - | 5.5 | 5/72hrs | 2,700¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Sony HB500 Portacam | Surveillance and Security |  | - | 3.5 | 4/72hrs | 2,200¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Spare Clip | Ammunition |  | - | 0 | .75 | 5¥ | SR3 p.282 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Squealer | Surveillance and Security |  | 4 | 0 | 6/72hrs | 100¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
+| Standard Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
+| Standard Parachute | Surveillance and Security |  | - | 20 | 6/1wk | 500¥ | CC p.56 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Stealth Grapple Line (100m) | Surveillance and Security |  | 3 | 3 | 6/72hrs | 85¥ | SR3 p.295 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Stealth Line Catalyst Stick | Surveillance and Security |  | 9 | 0 | 6/72 | 120¥ | SR3 p.295 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Subvocal Microphone | Surveillance and Security |  | 12 | 0 | 3/48hrs | 500¥ | SR3 p.290 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Supplies 21 | Stuff With Ratings | 6 | 8 | 0 | 6/1wk | 300¥ | M&M p.96 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Survival Kit | Surveillance and Security |  | - | 2 | 2/48hrs | 100¥ | SR3 p.295 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Table Top PC | Lifestyle Extras | 50 | 4 | 3 | Always | 1,000¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
+| Telecom | Lifestyle Extras | 100 | - | 5 | Always | 3,000¥ | SR3 p.286 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
 | Temp. Satellite Dish — Electronics | Miscellaneous Components |  |  | 0 | 4/24 hrs | 1,000¥ | Matrix p.169 |  |
 | Temp. Satellite Dish — Plastic Webbing | Miscellaneous Components |  |  | 0 | 4/24 hrs | 5¥ | Matrix p.169 |  |
 | Temp. Satellite Dish — Spray Polymer (1 use) | Miscellaneous Components |  |  | 0 | 4/24 hrs | 1¥ | Matrix p.169 |  |
-| Thermal Dampening (Armor) | Stuff With Ratings | 1 | - | 0 | x2/x4 | 1,500¥ | CC p.53 |  |
-| Timer | Explosives |  | 6 | 0.5 | 4/48hrs | 100¥ | SR3 p.283 |  |
+| Thermal Dampening (Armor) | Stuff With Ratings | 1 | - | 0 | x2/x4 | 1,500¥ | CC p.53 | Dampens the wearer's heat signature: raises the target number of thermographic sight against them by its Rating (a maximum of +8). |
+| Timer | Explosives |  | 6 | 0.5 | 4/48hrs | 100¥ | SR3 p.283 | Explosives and their triggers: the Power of a charge is its rating, and its demolition effect depends on how it is placed. |
 | Touchpad | Miscellaneous Components |  |  | 0 | Always | 50¥ | Matrix p.169 |  |
 | Touchpad w/Mouse Adapter | Miscellaneous Components |  |  | 0 | Always | 60¥ | Matrix p.169 |  |
 | Touchpad w/Trackball Adapter | Miscellaneous Components |  |  | 0 | Always | 60¥ | Matrix p.169 |  |
-| Tracking Signal | Stuff With Ratings | 1 | 9 | 0 | 1/72hrs | 500¥ | SR3 p.292 |  |
-| Tracking Signal (AOD) | Stuff With Ratings | 1 | 9 | 0 | 1/72hrs | 600¥ | SR3 p.292 |  |
-| Transceiver | Stuff With Ratings | 1 | 8 | 1 | 1/48hrs | 500¥ | SR3 p.290 |  |
-| Tridlink Adapter | Surveillance and Security |  | 6 | 1 | 2/72hrs | 700¥ | SR3 p.292 |  |
+| Tracking Signal | Stuff With Ratings | 1 | 9 | 0 | 1/72hrs | 500¥ | SR3 p.292 | A detector or locator. |
+| Tracking Signal (AOD) | Stuff With Ratings | 1 | 9 | 0 | 1/72hrs | 600¥ | SR3 p.292 | A detector or locator. |
+| Transceiver | Stuff With Ratings | 1 | 8 | 1 | 1/48hrs | 500¥ | SR3 p.290 | Radio, link or sensor gear. |
+| Tridlink Adapter | Surveillance and Security |  | 6 | 1 | 2/72hrs | 700¥ | SR3 p.292 | Radio, link or sensor gear. |
 | Trode Jack | Miscellaneous Components |  |  | 0 | Always | 500¥ | Matrix p.169 |  |
-| Type I Maglock | Stuff With Ratings | 1 | - | 0 | 1/2days | 75¥ | SR3 p.294 |  |
-| Type II Maglock | Stuff With Ratings | 4 | - | 0 | 4/3days | 400¥ | SR3 p.294 |  |
-| Type III Biometric Maglock | Stuff With Ratings | 7 | - | 0 | 7/5days | 2,450¥ | SR3 p.294 |  |
-| Type III Maglock | Stuff With Ratings | 7 | - | 0 | 7/3.5days | 1,050¥ | SR3 p.294 |  |
-| Type IV Biometric Maglock | Stuff With Ratings | 10 | - | 0 | 10/5days | 3,500¥ | SR3 p.294 |  |
-| Type IV Maglock | Stuff With Ratings | 10 | - | 0 | 10/4days | 2,500¥ | SR3 p.294 |  |
-| Ultrasound Detector | Surveillance and Security |  | 10 | 0 | 6/72hrs | 40¥ | SR3 p.294 |  |
-| Ultrasound Emtr | Stuff With Ratings | 1 | 8 | 0.5 | 2/72hrs | 400¥ | SR3 p.294 |  |
+| Type I Maglock | Stuff With Ratings | 1 | - | 0 | 1/2days | 75¥ | SR3 p.294 | A magnetic lock: the type sets its Rating (I = 1 up to IV = 10, with biometric versions of III and IV). |
+| Type II Maglock | Stuff With Ratings | 4 | - | 0 | 4/3days | 400¥ | SR3 p.294 | A magnetic lock: the type sets its Rating (I = 1 up to IV = 10, with biometric versions of III and IV). |
+| Type III Biometric Maglock | Stuff With Ratings | 7 | - | 0 | 7/5days | 2,450¥ | SR3 p.294 | A magnetic lock: the type sets its Rating (I = 1 up to IV = 10, with biometric versions of III and IV). |
+| Type III Maglock | Stuff With Ratings | 7 | - | 0 | 7/3.5days | 1,050¥ | SR3 p.294 | A magnetic lock: the type sets its Rating (I = 1 up to IV = 10, with biometric versions of III and IV). |
+| Type IV Biometric Maglock | Stuff With Ratings | 10 | - | 0 | 10/5days | 3,500¥ | SR3 p.294 | A magnetic lock: the type sets its Rating (I = 1 up to IV = 10, with biometric versions of III and IV). |
+| Type IV Maglock | Stuff With Ratings | 10 | - | 0 | 10/4days | 2,500¥ | SR3 p.294 | A magnetic lock: the type sets its Rating (I = 1 up to IV = 10, with biometric versions of III and IV). |
+| Ultrasound Detector | Surveillance and Security |  | 10 | 0 | 6/72hrs | 40¥ | SR3 p.294 | A detector or locator. |
+| Ultrasound Emtr | Stuff With Ratings | 1 | 8 | 0.5 | 2/72hrs | 400¥ | SR3 p.294 | Radio, link or sensor gear. |
 | VR Kit | Miscellaneous Components |  |  | 0 | Always | 250¥ | Matrix p.169 |  |
-| Vehicle Facility | Surveillance and Security |  | - | 0 | 14/7days | 200,000¥ | SR3 p.288 |  |
-| Vehicle Kit | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 |  |
-| Vehicle Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 10,000¥ | SR3 p.288 |  |
+| Vehicle Facility | Surveillance and Security |  | - | 0 | 14/7days | 200,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| Vehicle Kit | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
+| Vehicle Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 10,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
 | Vid-link Transmitter (per Rating) | Miscellaneous Components |  |  | 0 | 4/1 wk | 0¥ | Matrix p.169 |  |
-| Video Disk | Lifestyle Extras |  | 12 | 0 | always | 20¥ | SR3 p.285 |  |
-| Video Playback Unit | Lifestyle Extras |  | 8 | 0.5 | Always | 400¥ | SR3 p.285 |  |
-| Video Screen | Lifestyle Extras |  | - | 3 | always | 150¥ | SR3 p.285 |  |
-| Vidlink Transmitter | Stuff With Ratings | 1 | 9 | 1 | 4/1week | 2,000¥ | SR3 p.290 |  |
-| Virt Instr Gen. | Chips | 1 |  | 0 | 2/72hrs | 600¥ | SR3 p.296 |  |
-| Virt Instr Spec | Chips | 1 |  | 0 | 2/72hrs | 500¥ | SR3 p.296 |  |
-| Voice Identifier | Stuff With Ratings | 1 | 2 | 5 | 1/72hrs | 2,000¥ | SR3 p.292 |  |
-| Voice Mask | Stuff With Ratings | 1 | 6 | 0 | 1/72hrs | 3,000¥ | SR3 p.292 |  |
-| Wet Suit | Surveillance and Security |  | - | 1.2 | 4/12hrs | 290¥ | CC p.57 |  |
-| White Noise Generator | Stuff With Ratings | 1 | 3 | 1 | 1/72hrs | 1,500¥ | SR3 p.292 |  |
-| Wire Cutters | Surveillance and Security |  | 12 | 1 | Always | 25¥ | SR3 p.294 |  |
-| Wrist Computer | Lifestyle Extras | 5 | 6 | 0 | Always | 2,000¥ | SR3 p.287 |  |
-| Wrist Phone | Lifestyle Extras |  | 8 | 0 | Always | 100¥ | SR3 p.287 |  |
-| Wrist Phone w | Lifestyle Extras |  | 8 | 0 | Always | 150¥ | SR3 p.287 |  |
+| Video Disk | Lifestyle Extras |  | 12 | 0 | always | 20¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Video Playback Unit | Lifestyle Extras |  | 8 | 0.5 | Always | 400¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Video Screen | Lifestyle Extras |  | - | 3 | always | 150¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Vidlink Transmitter | Stuff With Ratings | 1 | 9 | 1 | 4/1week | 2,000¥ | SR3 p.290 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Virt Instr Gen. | Chips | 1 |  | 0 | 2/72hrs | 600¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| Virt Instr Spec | Chips | 1 |  | 0 | 2/72hrs | 500¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| Voice Identifier | Stuff With Ratings | 1 | 2 | 5 | 1/72hrs | 2,000¥ | SR3 p.292 | A detector or locator. |
+| Voice Mask | Stuff With Ratings | 1 | 6 | 0 | 1/72hrs | 3,000¥ | SR3 p.292 | Alters the voice to mimic another. |
+| Wet Suit | Surveillance and Security |  | - | 1.2 | 4/12hrs | 290¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| White Noise Generator | Stuff With Ratings | 1 | 3 | 1 | 1/72hrs | 1,500¥ | SR3 p.292 | Electronic countermeasures: a jammer or white-noise unit fouls radio or audio nearby; ECCM is the counter that cuts through it. |
+| Wire Cutters | Surveillance and Security |  | 12 | 1 | Always | 25¥ | SR3 p.294 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Wrist Computer | Lifestyle Extras | 5 | 6 | 0 | Always | 2,000¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
+| Wrist Phone | Lifestyle Extras |  | 8 | 0 | Always | 100¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
+| Wrist Phone w | Lifestyle Extras |  | 8 | 0 | Always | 150¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |

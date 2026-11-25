@@ -13,167 +13,167 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 
 | Name | Class | Conceal | Ammo | Mode | Damage | Weight | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 9mm Flechette SMG | SMG | 6 | 30(c) | SA/BF | 6M(f) | 3 | 6/4days | 2,000¥ | TSS p.7 |  |
-| AK-47 | AsRf | 4 | 30(c) | SA/BF/FA | 9M | 6 | 24/14days | 900¥ | TSS p.3 |  |
-| AK-97 | AsRf | 3 | 38(c) | SA/BF/FA | 8M | 4.5 | 3/36hrs | 700¥ | SR3 p.278 |  |
-| AK-97 SMG/Carbine | SMG | 4 | 30(c) | SA/BF | 6M | 4 | 5/3days | 800¥ | SR3 p.278 |  |
-| AK-98 | AsRf | 2 | 38(c) | SA/BF/FA | 8M | 6 | 8/4days | 2,500¥ | SR3 p.278 |  |
-| Arbelast II MAW | MisLn | - | 1 | SS | (As Arbelast II MAW Rocket) | 2.75 | 8/48hrs | 1,200¥ | CC p.28 |  |
-| Ares Alpha | AsRf | 2 | 42(c) | SA/BF/FA | 8M | 5.25 | 8/48hrs | 2,000¥ | CC p.22 |  |
-| Ares Antioch | GrLn | 6(-3) | 6(m) | SS | (Grenade) | +2 | 8/4days | 1,700¥ | SR3 p.279 |  |
-| Ares Black Knight | HPist | 4 | 15(c) | SA/BF | 10M | 5 | 7/48hrs | 2,500¥ | TSS p.16 |  |
-| Ares Crusader | MaPist | 6 | 40(c) | SA/BF | 6L | 3.25 | 5/36hrs | 950¥ | CC p.18 |  |
-| Ares Exec. Protector | SMG | 10/3 | 35(c) | SA/BF/FA | 6M | 5/3 | 6/3days | 2,000¥ | CC p.31 |  |
-| Ares HV MP-LMG | LMG | - | 80(c)/Belt | SA/BF/FA | 6S | 8 | 20/14days | 4,500¥ | CC p.26 |  |
-| Ares HVAR | AsRf | 2 | 50(c) | SA/BF/FA | 6M | 5 | 14/7days | 3,200¥ | CC p.22 |  |
-| Ares Heavy Laser Plus | Snip | - | 50 | SA | 18M | 30 | 27/1month | 300,000¥ | CC p.30 |  |
-| Ares Light Fire 70 | LPist | 5 | 16(c) | SA | 6L | .5 | 3/12hrs | 475¥ | CC p.18 |  |
-| Ares MP Laser III | SptR | - | 20 | SA | 15M | 20 | 24/3wks | 120,000¥ | CC p.30 |  |
-| Ares MP-LMG | LMG | - | 50(c)/Belt | BF/FA | 7S | 7.5 | 6/5days | 2,200¥ | CC p.26 |  |
-| Ares Predator | HPist | 5 | 15(c) | SA | 9M | 2.25 | 3/24hrs | 450¥ | SR3 p.278 |  |
-| Ares Predator II | HPist | 4 | 15(c) | SA | 9M | 2.5 | 4/24hrs | 550¥ | CC p.19 |  |
-| Ares Predator III | HPist | 4 | 15(c) | SA | 9M | 2.25 | 5/24hrs | 650¥ | CC p.19 |  |
-| Ares Redline | HPist | 3 | 10 | SA | 12M | 5 | 18/3wks | 75,000¥ | CC p.30 |  |
-| Ares Sonic Beam Rifle | Las | 3 | 15 | SS | 10S stun | 6 | 24/3 wks | 120,000¥ | SOTA 2064 p.35 |  |
+| 9mm Flechette SMG | SMG | 6 | 30(c) | SA/BF | 6M(f) | 3 | 6/4days | 2,000¥ | TSS p.7 | A submachine gun: a burst-fire weapon for close quarters. |
+| AK-47 | AsRf | 4 | 30(c) | SA/BF/FA | 9M | 6 | 24/14days | 900¥ | TSS p.3 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| AK-97 | AsRf | 3 | 38(c) | SA/BF/FA | 8M | 4.5 | 3/36hrs | 700¥ | SR3 p.278 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| AK-97 SMG/Carbine | SMG | 4 | 30(c) | SA/BF | 6M | 4 | 5/3days | 800¥ | SR3 p.278 | The SMG/carbine AK-97: a folding stock gives RC 1. |
+| AK-98 | AsRf | 2 | 38(c) | SA/BF/FA | 8M | 6 | 8/4days | 2,500¥ | SR3 p.278 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| Arbelast II MAW | MisLn | - | 1 | SS | (As Arbelast II MAW Rocket) | 2.75 | 8/48hrs | 1,200¥ | CC p.28 | A missile launcher: fires a missile that blasts an area. |
+| Ares Alpha | AsRf | 2 | 42(c) | SA/BF/FA | 8M | 5.25 | 8/48hrs | 2,000¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| Ares Antioch | GrLn | 6(-3) | 6(m) | SS | (Grenade) | +2 | 8/4days | 1,700¥ | SR3 p.279 | A mini-grenade launcher, standalone or permanently under another barrel (Concealability −3 in that case). |
+| Ares Black Knight | HPist | 4 | 15(c) | SA/BF | 10M | 5 | 7/48hrs | 2,500¥ | TSS p.16 | A heavy pistol: hard-hitting, harder to hide. |
+| Ares Crusader | MaPist | 6 | 40(c) | SA/BF | 6L | 3.25 | 5/36hrs | 950¥ | CC p.18 | A machine pistol: a light-pistol frame that can fire bursts. |
+| Ares Exec. Protector | SMG | 10/3 | 35(c) | SA/BF/FA | 6M | 5/3 | 6/3days | 2,000¥ | CC p.31 | A submachine gun: a burst-fire weapon for close quarters. |
+| Ares HV MP-LMG | LMG | - | 80(c)/Belt | SA/BF/FA | 6S | 8 | 20/14days | 4,500¥ | CC p.26 | Fires light-pistol rounds at high velocity; internal Smartlink-2, 3 points of compensation, no barrel accessories. |
+| Ares HVAR | AsRf | 2 | 50(c) | SA/BF/FA | 6M | 5 | 14/7days | 3,200¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| Ares Heavy Laser Plus | Snip | - | 50 | SA | 18M | 30 | 27/1month | 300,000¥ | CC p.30 | A laser: no recoil, Ballistic armour useless, Impact halved, −2 Power per range band, not anti-vehicle. |
+| Ares Light Fire 70 | LPist | 5 | 16(c) | SA | 6L | .5 | 3/12hrs | 475¥ | CC p.18 | A light pistol: concealable, light Power. |
+| Ares MP Laser III | SptR | - | 20 | SA | 15M | 20 | 24/3wks | 120,000¥ | CC p.30 | A laser: no recoil, Ballistic armour useless, Impact halved, −2 Power per range band, not anti-vehicle. |
+| Ares MP-LMG | LMG | - | 50(c)/Belt | BF/FA | 7S | 7.5 | 6/5days | 2,200¥ | CC p.26 | A light machine gun: sustained burst and full-auto fire. |
+| Ares Predator | HPist | 5 | 15(c) | SA | 9M | 2.25 | 3/24hrs | 450¥ | SR3 p.278 | A heavy pistol: hard-hitting, harder to hide. |
+| Ares Predator II | HPist | 4 | 15(c) | SA | 9M | 2.5 | 4/24hrs | 550¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| Ares Predator III | HPist | 4 | 15(c) | SA | 9M | 2.25 | 5/24hrs | 650¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| Ares Redline | HPist | 3 | 10 | SA | 12M | 5 | 18/3wks | 75,000¥ | CC p.30 | A heavy pistol: hard-hitting, harder to hide. |
+| Ares Sonic Beam Rifle | Las | 3 | 15 | SS | 10S stun | 6 | 24/3 wks | 120,000¥ | SOTA 2064 p.35 | A non-lethal sound beam: Stun resisted with Willpower, armour ignored. |
 | Ares SuperSquirt II | LPist | 7 | 20 | SA | (Special)Gel Weapon use DMSO ammo | 2 | 9/14days | 800¥ | M&M p.115 |  |
-| Ares Thunderer | ShtG | 0 | 10(c)/10(c) | SA/BF | 10S | 6.1 | 8/1month | 2,925¥ | CC p.78 |  |
-| Ares Tommy Gun | SMG | 2 | 60(c) | BF/FA | 7M | 5.5 | 10/60days | 2,900¥ | TSS p.16 |  |
-| Ares Tommy Gun Heavy | SMG | - | 160(c) | BF/FA | 7M | 6.4 | 10/60days | 2,900¥ | TSS p.16 |  |
-| Ares Tommy Gun Lite | SMG | 2 | 15(c) | BF/FA | 7M | 4.6 | 10/60days | 2,900¥ | TSS p.16 |  |
-| Ares Viper Slivergun | HPist | 6 | 30(c) | SA | 9S(f) | 2 | 3/48hrs | 600¥ | SR3 p.278 |  |
-| ArmTech MGL-12 | GrLn | 3 | 12(c) | SA | (Grenade) | 5 | 6/36hrs | 2,200¥ | CC p.26 |  |
-| ArmTech MGL-6 | GrLn | 6 | 6(c) | SA | (Grenade) | 2.5 | 6/36hrs | 1,600¥ | CC p.26 |  |
-| Aztechnology Lasher | MisLn | 4/- | 1(b) | SS | (As Rocket/Missle) | 3 | 12/2wks | 4,000¥ | CC p.27 |  |
-| Ballista Mis. Launcher | MisLn | - | 4(m) | SS | (As Ballista Missile) | 6.5 | 18/30days | 10,500¥ | CC p.28 |  |
-| Baretta Model 70 | SMG | 3 | 35(c) | BF/FA | 6M | 3.75 | 5/72hrs | 900¥ | CC p.21 |  |
-| Barret Model 121 | Snip | - | 14(c) | SA | 14D | 10 | 14/30days | 4,800¥ | CC p.21 |  |
-| Beretta Model 101T | LPist | 5 | 12(c) | SA | 6L | 1 | 3/12hrs | 350¥ | SR3 p.278 |  |
-| Beretta Model 200ST | LPist | 4 | 26(c) | SA/BF | 6L | 2 | 5/24hrs | 750¥ | CC p.18 |  |
-| Blowgun | BG | 7 | 1(b) | SS | - | .25 | 4/12hrs | 10¥ | CC p.31 |  |
-| Bracer | HOPist | 7 | 1(b) | SS | 6L | .3 | 12/7days | 1,300¥ | CC p.31 |  |
-| Briefcase Rocket | MisLn | 6 | 1 | SS | (As Briefcase Rocket) | 2.5 | 8/96hrs | 1,400¥ | SOTA 2064 p.35 |  |
-| Browning Max-Power | HPist | 6 | 10(c) | SA | 9M | 2 | 3/24hrs | 450¥ | SR3 p.278 |  |
-| Browning Ultra-Power | HPist | 6 | 10(c) | SA | 9M | 2.25 | 4/24hrs | 525¥ | CC p.19 |  |
-| Cavalier Deputy | HPist | 4 | 7(cy) | SA | 9M | 2.25 | 3/24hrs | 300¥ | CC p.19 |  |
-| Cavalier Scout | HOPist | 9 | 7(c) | SA | 4L | .25 | 10/72hrs | 600¥ | CC p.16 |  |
-| Ceska Black Scorpion | MaPist | 5 | 35(c) | SA/BF | 6L | 3 | 5/36hrs | 850¥ | SR3 p.278 |  |
-| Ceska vz/120 | LPist | 7 | 18(c) | SA | 6L | 1 | 3/12hrs | 500¥ | CC p.18 |  |
-| Colt 1911 | HPist | 6 | 7(c) | SS | 10M | 3.2 | 4/8days | 780¥ | TSS p.3 |  |
-| Colt American L36 | LPist | 6 | 11(c) | SA | 6L | 1 | 3/12hrs | 350¥ | SR3 p.278 |  |
-| Colt Asp | LPist | 5 | 6(cy) | SA | 6L | 1 | 3/12hrs | 200¥ | CC p.18 |  |
-| Colt Cobra TZ-110 | SMG | 4 | 32(c) | SA/BF/FA | 6M | 3 | 6/36hrs | 800¥ | CC p.21 |  |
-| Colt Cobra TZ-115 | SMG | 4 | 32(c) | SA/BF/FA | 6M | 3 | 6/36hrs | 750¥ | CC p.21 |  |
-| Colt Cobra TZ-118 | SMG | 5 | 32(c) | SA/BF/FA | 6M | 3 | 6/36hrs | 850¥ | CC p.21 |  |
-| Colt M-23 | AsRf | 3 | 40(c) | SA/BF/FA | 8M | 4.5 | 6/36hrs | 950¥ | CC p.22 |  |
-| Colt M22A2 | AsRf | 3 | 40(c) | SA/BF/FA | 8M | 4.75 | 4/3days | 1,600¥ | CC p.22 |  |
-| Colt M24A3 Water Carbine | SMG | 5 | 30(c) | SA/BF | 6M | 3.5 | 5/48hrs | 1,000¥ | CC p.21 |  |
-| Colt Manhunter | HPist | 5 | 16(c) | SA | 9M | 2.5 | 4/24hrs | 425¥ | CC p.19 |  |
-| DB45-A Double Barrel | SMG | 4 | 50(c) | SA/BF | 7M | 3.5 | 5/72hrs | 1,500¥ | TSS p.7 |  |
-| Defiance Super Shock | Tasr | 4 | 4(m) | SS | 10S Stun | 2 | 5/24hrs | 1,000¥ | SR3 p.278 |  |
-| Defiance T-250 | ShtG | 4 | 5(m) | SA | 10S | 3 | 3/24hrs | 500¥ | SR3 p.278 |  |
-| Eichiro Hatamoto II | HPist | 6 | 1(m) | SS | 8S | 2.5 | 12/7days | 1,200¥ | CC p.19 |  |
-| Enfield AS7 | ShtG | 3 | 10(c) | SA/BF | 8S | 4 | 8/8days | 1,000¥ | SR3 p.278 |  |
-| Executive Action | LPist | 6 | 24(c) | SA/BF | 6L | 1.5 | 14/7days | 1,150¥ | CC p.18 |  |
-| FA-SB5 | AsRf | 2 | 30(c) | SA/BF | 10S | 6.2 | 14/7days | 3,000¥ | TSS p.7 |  |
+| Ares Thunderer | ShtG | 0 | 10(c)/10(c) | SA/BF | 10S | 6.1 | 8/1month | 2,925¥ | CC p.78 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Ares Tommy Gun | SMG | 2 | 60(c) | BF/FA | 7M | 5.5 | 10/60days | 2,900¥ | TSS p.16 | A submachine gun: a burst-fire weapon for close quarters. |
+| Ares Tommy Gun Heavy | SMG | - | 160(c) | BF/FA | 7M | 6.4 | 10/60days | 2,900¥ | TSS p.16 | A submachine gun: a burst-fire weapon for close quarters. |
+| Ares Tommy Gun Lite | SMG | 2 | 15(c) | BF/FA | 7M | 4.6 | 10/60days | 2,900¥ | TSS p.16 | A submachine gun: a burst-fire weapon for close quarters. |
+| Ares Viper Slivergun | HPist | 6 | 30(c) | SA | 9S(f) | 2 | 3/48hrs | 600¥ | SR3 p.278 | A flechette pistol at heavy-pistol range with a built-in silencer. |
+| ArmTech MGL-12 | GrLn | 3 | 12(c) | SA | (Grenade) | 5 | 6/36hrs | 2,200¥ | CC p.26 | A grenade launcher: fires a grenade, which scatters and blasts an area. |
+| ArmTech MGL-6 | GrLn | 6 | 6(c) | SA | (Grenade) | 2.5 | 6/36hrs | 1,600¥ | CC p.26 | A grenade launcher: fires a grenade, which scatters and blasts an area. |
+| Aztechnology Lasher | MisLn | 4/- | 1(b) | SS | (As Rocket/Missle) | 3 | 12/2wks | 4,000¥ | CC p.27 | A missile launcher: fires a missile that blasts an area. |
+| Ballista Mis. Launcher | MisLn | - | 4(m) | SS | (As Ballista Missile) | 6.5 | 18/30days | 10,500¥ | CC p.28 | A missile launcher: fires a missile that blasts an area. |
+| Baretta Model 70 | SMG | 3 | 35(c) | BF/FA | 6M | 3.75 | 5/72hrs | 900¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
+| Barret Model 121 | Snip | - | 14(c) | SA | 14D | 10 | 14/30days | 4,800¥ | CC p.21 | A sniper rifle that takes only its own ammunition (which works like APDS), with +2 recoil on every shot including the first; the bipod gives 2 points of compensation. |
+| Beretta Model 101T | LPist | 5 | 12(c) | SA | 6L | 1 | 3/12hrs | 350¥ | SR3 p.278 | A light pistol: concealable, light Power. |
+| Beretta Model 200ST | LPist | 4 | 26(c) | SA/BF | 6L | 2 | 5/24hrs | 750¥ | CC p.18 | A light pistol: concealable, light Power. |
+| Blowgun | BG | 7 | 1(b) | SS | - | .25 | 4/12hrs | 10¥ | CC p.31 | Silent; Impact armour counts double against its darts, which mostly carry drugs. |
+| Bracer | HOPist | 7 | 1(b) | SS | 6L | .3 | 12/7days | 1,300¥ | CC p.31 | A hold-out pistol: tiny, easy to hide, low Power. |
+| Briefcase Rocket | MisLn | 6 | 1 | SS | (As Briefcase Rocket) | 2.5 | 8/96hrs | 1,400¥ | SOTA 2064 p.35 | A briefcase holding one HE rocket, armed by twisting the handle and fired from the nameplate, on M79B1 LAW stats at half range. |
+| Browning Max-Power | HPist | 6 | 10(c) | SA | 9M | 2 | 3/24hrs | 450¥ | SR3 p.278 | A heavy pistol: hard-hitting, harder to hide. |
+| Browning Ultra-Power | HPist | 6 | 10(c) | SA | 9M | 2.25 | 4/24hrs | 525¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| Cavalier Deputy | HPist | 4 | 7(cy) | SA | 9M | 2.25 | 3/24hrs | 300¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| Cavalier Scout | HOPist | 9 | 7(c) | SA | 4L | .25 | 10/72hrs | 600¥ | CC p.16 | A hold-out pistol: tiny, easy to hide, low Power. |
+| Ceska Black Scorpion | MaPist | 5 | 35(c) | SA/BF | 6L | 3 | 5/36hrs | 850¥ | SR3 p.278 | A machine pistol: a light-pistol frame that can fire bursts. |
+| Ceska vz/120 | LPist | 7 | 18(c) | SA | 6L | 1 | 3/12hrs | 500¥ | CC p.18 | A light pistol: concealable, light Power. |
+| Colt 1911 | HPist | 6 | 7(c) | SS | 10M | 3.2 | 4/8days | 780¥ | TSS p.3 | A heavy pistol: hard-hitting, harder to hide. |
+| Colt American L36 | LPist | 6 | 11(c) | SA | 6L | 1 | 3/12hrs | 350¥ | SR3 p.278 | A light pistol: concealable, light Power. |
+| Colt Asp | LPist | 5 | 6(cy) | SA | 6L | 1 | 3/12hrs | 200¥ | CC p.18 | A light pistol: concealable, light Power. |
+| Colt Cobra TZ-110 | SMG | 4 | 32(c) | SA/BF/FA | 6M | 3 | 6/36hrs | 800¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
+| Colt Cobra TZ-115 | SMG | 4 | 32(c) | SA/BF/FA | 6M | 3 | 6/36hrs | 750¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
+| Colt Cobra TZ-118 | SMG | 5 | 32(c) | SA/BF/FA | 6M | 3 | 6/36hrs | 850¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
+| Colt M-23 | AsRf | 3 | 40(c) | SA/BF/FA | 8M | 4.5 | 6/36hrs | 950¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| Colt M22A2 | AsRf | 3 | 40(c) | SA/BF/FA | 8M | 4.75 | 4/3days | 1,600¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| Colt M24A3 Water Carbine | SMG | 5 | 30(c) | SA/BF | 6M | 3.5 | 5/48hrs | 1,000¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
+| Colt Manhunter | HPist | 5 | 16(c) | SA | 9M | 2.5 | 4/24hrs | 425¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| DB45-A Double Barrel | SMG | 4 | 50(c) | SA/BF | 7M | 3.5 | 5/72hrs | 1,500¥ | TSS p.7 | A submachine gun: a burst-fire weapon for close quarters. |
+| Defiance Super Shock | Tasr | 4 | 4(m) | SS | 10S Stun | 2 | 5/24hrs | 1,000¥ | SR3 p.278 | A police taser with side-by-side heavy darts and an integral low-light scope; a dart on a 15 m wire, one top-mount accessory. |
+| Defiance T-250 | ShtG | 4 | 5(m) | SA | 10S | 3 | 3/24hrs | 500¥ | SR3 p.278 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Eichiro Hatamoto II | HPist | 6 | 1(m) | SS | 8S | 2.5 | 12/7days | 1,200¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| Enfield AS7 | ShtG | 3 | 10(c) | SA/BF | 8S | 4 | 8/8days | 1,000¥ | SR3 p.278 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Executive Action | LPist | 6 | 24(c) | SA/BF | 6L | 1.5 | 14/7days | 1,150¥ | CC p.18 | A light pistol: concealable, light Power. |
+| FA-SB5 | AsRf | 2 | 30(c) | SA/BF | 10S | 6.2 | 14/7days | 3,000¥ | TSS p.7 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
 | FAM 95 | MaPist | 2 | 40(c) | SA/BF/FA | 8M | 3 | 9/7 days | 5,000¥ | France p.141 |  |
-| FN 5-7 \[TSS version\] | HPist | 5 | 20(c) | SS | 8M | 2.5 | 2/3weeks | 800¥ | TSS p.2 |  |
-| FN 5-7C | HPist | 5 | 20(c) | SA/BF | 6L | 2.5 | 9/48hrs | 700¥ | CC p.19 |  |
-| FN HAR | AsRf | 2 | 35(c) | SA/BF/FA | 8M | 4.5 | 4/48hrs | 1,200¥ | SR3 p.278 |  |
-| FN MAG-5 MMG | MMG | - | 50(box)/Belt | FA | 9S | 9.5 | 18/14days | 3,200¥ | CC p.26 |  |
-| FN-AAL Gyrojet Pistol | GJPist | 5 | 10(c) | SA | 12M | 2 | 4/48hrs | 1,000¥ | CC p.31 |  |
-| Fichetti Security 500 | LPist | 7 | 12(c) | SA | 6L | 1 | 3/12hrs | 400¥ | SR3 p.278 |  |
-| Fichetti Security 500a | LPist | 6 | 25(c) | SA | 6L | 1.25 | 3/12hrs | 550¥ | SR3 p.278 |  |
-| Flame Thrower | Flthr | - | 10 | SS | 8M | 21 | 10/1wk | 1,000¥ | CC p.30 |  |
-| Franchi SPAS-22 | ShtG | 2(4) | 10(m) | SA/BF | 10S | 4 | 8/8days | 1,000¥ | CC p.23 |  |
-| Great Dragon ATGM | GATGM | - | 1 | SS | (As Great Dragon AGTM Missile) | 2.75 | 8/48hrs | 1,200¥ | CC p.28 |  |
-| Gun Cane | HOPist | 2/9 | 1(b) | SS | 6L | 1 | 10/7days | 500¥ | CC p.31 |  |
-| HK G38 Assault | AsRf | 2 | 30(c) | SA/BF/FA | 8M | 3.25 | 12/1wk | 4,000¥ | CC p.22 |  |
-| HK G38 Carbine | SptR | 2 | 32(c) | SA/BF | 7S | 3 | 12/1wk | 0¥ | CC p.22 |  |
-| HK G38 LMG | LMG | 2 | 32(c) | BF/FA | 8M | 4 | 12/1wk | 0¥ | CC p.22 |  |
-| Hammerli Model 610S | HPist | 4 | 6(c) | SA | 6L | 2.5 | 8/24hrs | 1,300¥ | CC p.18 |  |
-| Heckler & Koch G12A3z | AsRf | 2 | 32(c) | SA/BF/FA | 8M | 5.25 | 8/4days | 2,200¥ | CC p.22 |  |
-| Heckler & Koch HK227 | SMG | 4 | 28(c) | SA/BF | 7M | 4 | 4/24hrs | 1,500¥ | SR3 p.278 |  |
-| Heckler & Koch HK227-S | SMG | 5 | 28(c) | SA/BF | 7M | 3 | 10/7days | 1,200¥ | SR3 p.278 |  |
-| Heckler & Koch MP-5 TX | SMG | 5 | 20(c) | SA/BF/FA | 6M | 3.25 | 5/36hrs | 850¥ | CC p.21 |  |
-| IWS Multi-Launcher | MisLn | - | 4(b) | SS | (Missile) | 8 | 12/14days | 8,000¥ | SR3 p.279 |  |
-| Ingram Smartgun Mod. 20t | SMG | 5 | 32(c) | SA/BF | 7M | 3 | 4/24hrs | 950¥ | SR3 p.278 |  |
-| Ingram SuperMach 100 Ext | SMG | 4 | 60(c) | SA/BF/FA | 6L | 3.25 | 9/48hrs | 875¥ | CC p.21 |  |
-| Ingram SuperMach 100 Std | SMG | 5 | 40(c) | SA/BF/FA | 6L | 3 | 9/48hrs | 850¥ | CC p.21 |  |
-| Ingram Valiant | LMG | - | belt/50(c) | FA | 7S | 9 | 6/5days | 1,500¥ | SR3 p.279 |  |
-| Ingram Warrior-10 | SMG | 4 | 30(c) | SA/BF | 7M | 3 | 3/24hrs | 650¥ | CC p.21 |  |
-| Jupiter Taser Club | Tasr | 4 | -/1 | -/SS | 10S stun/8S stun | 3 | 12/14days | 1,800¥ | SOTA 2064 p.98 |  |
-| Jupiter Taser Club | Tasr | 4 | -/1 | -/SS | 10S stun/8S stun | 3 | 12/14days | 1,800¥ | SOTA 2064 p.98 |  |
-| LeMat Revolver | HPist | 3 | 8(cy)\[1(BR)\] | SA\[SS\] | 9M\[9S\] | 3.5 | 18/14days | 1,500¥ | TSS p.7 |  |
-| M-12 Portable Mortar | MrTr | - | 1 | SS | (As Mortar) | 30 | 12/14days | 3,000¥ | CC p.26 |  |
-| M-16A1 | AsRf | 3 | 20(c) | SA/BF/FA | 9M | 4 | 8/4days | 1,500¥ | TSS p.3 |  |
-| M-16B | AsRf | 4/5 | 20(c) | SA/BF | 9M | 3.8 | 8/4days | 1,625¥ | TSS p.3 |  |
-| M79B1 LAW | MisLn | 4/- | 1 | SS | (As M79B1 LAW Rocket) | 2.5 | 6/36hrs | 700¥ | CC p.28 |  |
-| Morrissey Alta | HPist | 6 | 12(c) | SA | 9M | 1 | 8/48hrs | 1,200¥ | CC p.19 |  |
-| Morrissey Elan | HOPist | 8 | 5(c) | SA | 5L | .5 | 8/7days | 500¥ | CC p.16 |  |
-| Morrissey Elite | LPist | 7 | 5(c) | SA | 9M | 1 | 6/48hrs | 550¥ | CC p.19 |  |
-| Mossberg CMDT | ShtG | 2 | 8(c) | SA/BF | 9S | 4.25 | 8/8days | 1,000¥ | CC p.23 |  |
-| Mossberg CMDT | ShtG | 4 | 8(c) | SA/BF | 8S | 4.25 | 8/8days | 1,000¥ | CC p.23 |  |
-| Mossberg SM-CMDT | ShtG | 2 | 8(c) | SA/BF | 9S | 4.5 | 12/8days | 1,500¥ | CC p.23 |  |
-| Mossberg SM-CMDT | ShtG | 4 | 8(c) | SA/BF | 8S | 4.5 | 12/8days | 1,500¥ | CC p.23 |  |
-| Neostead Combat | ShtG | 8 | 12(c) | SS | 12S | 3.5 | 8/10days | 1,450¥ | TSS p.2 |  |
-| Neostead Home Defense | ShtG | 8 | 6(c) | SS | 11S(f) | 3.25 | 3/6days | 850¥ | TSS p.2 |  |
-| Nostal. Ind. Gentleman | LPist | 7 | 8(c) | SS | 6L | 2.5 | 8/48hrs | 250¥ | TSS p.2 |  |
-| Nostal. Ind. Long Gun | SptR | - | 5(c) | SS | 10M | 5 | 6/24hrs | 400¥ | TSS p.2 |  |
-| Nostal. Ind. Police PM5 | ShtG | 1 | 7(c) | SA | 9S(f) | 5 | 5/72hrs | 650¥ | TSS p.2 |  |
-| Nostal. Ind. Scattergun | ShtG | - | 3(c) | SS | 10S(f) | 5 | 8/48hrs | 280¥ | TSS p.2 |  |
-| Nostal. Ind. Southerner | LPist | 5 | 10(c) | SS | 3M | 3.5 | 9/50hrs | 300¥ | TSS p.2 |  |
-| Nostal. Ind. Yankee | LPist | 4 | 13(c) | SS | 7M | 4 | 8/48hrs | 375¥ | TSS p.2 |  |
-| Nostalgia Ind. Big Bore | SMG | - | 20(c) | SS/BF | 8M | 4.5 | 4/24hrs | 500¥ | TSS p.2 |  |
-| Nova Inf. Telcom Taser | Tasr | 8/12 | 1 | SS | 6S Stun | .75 | 12/7days | 750¥ | TSS p.5 |  |
-| Nova Infranat. OneShot | HOPist | 9/14 | 1 | SS | 5M | .25 | 10/7days | 80¥ | TSS p.5 |  |
-| Panther Assault Cannon \[Bipod\] | ACan | - | 22(c)/Belt | SS | 18D | 18 | 16/14days | 7,200¥ | CC p.26 |  |
-| Panther Assault Cannon \[Shoulder Strap Hip-Brace\] | ACan | - | 22(c)/Belt | SS | 18D | 18 | 16/14days | 7,200¥ | CC p.26 |  |
-| RPK HMG | HMG | - | 40(c)/Belt | FA | 10S | 15 | 18/18days | 4,000¥ | SR3 p.279 |  |
-| Raecor Sting | HOPist | 9 | 5(c) | SS | 4M(f) | .25 | 10/7days | 375¥ | CC p.16 |  |
-| Ranger Arms SM-3 | Snip | - | 6(m) | SA | 14S | 4 | 12/7days | 4,000¥ | SR3 p.278 |  |
-| Remington 750 | SptR | 3 | 5(m) | SA | 7S | 3 | 3/24hrs | 600¥ | SR3 p.278 |  |
-| Remington 950 | SptR | 2 | 5(m) | SA | 9S | 4 | 3/24hrs | 800¥ | SR3 p.278 |  |
-| Remington 990 | ShtG | 2 | 8(m) | SA | 8S/10D(f) | 4 | 3/48hrs | 650¥ | CC p.23 |  |
-| Rmngton Roomsweeper ShG | HPist | 6 | 8(m) | SA | 9S(f) | 2.5 | 3/24hrs | 300¥ | SR3 p.278 |  |
-| Ruger 100 | SptR | 2 | 5(m) | SA | 7S | 3.75 | 3/24hrs | 1,300¥ | CC p.21 |  |
-| Ruger Super Warhawk | HPist | 4 | 6(cy) | SS | 10M | 2.5 | 3/24hrs | 300¥ | SR3 p.278 |  |
-| Ruger Thunderbolt/Laser | HPist | 4 | 12(c) | BF | 12S | 2.75 | 14/12days | 1,250¥ | CC p.19 |  |
-| Ruger Thunderbolt/Smart | HPist | 4 | 12(c) | BF | 12S | 2.75 | 14/12days | 1,400¥ | CC p.19 |  |
-| SA Puzzler | LPist | 6 | 12(c) | SA | 6L | .75 | 9/1wk | 900¥ | CC p.18 |  |
-| SCK Model 100 | SMG | 4 | 30(c) | SA/BF | 7M | 4.5 | 5/36hrs | 1,000¥ | CC p.21 |  |
-| Sandler TMP | SMG | 4 | 20(c) | BF/FA | 6M | 3.25 | 5/36hrs | 500¥ | CC p.21 |  |
-| Savage Model 77E | ShtG | 4 | 5(m) | SA | 12S | 4.5 | 8/12days | 1,100¥ | TSS p.3 |  |
-| Savalette Guardian | HPist | 5 | 12(c) | SA/BF | 9M | 3.25 | 6/36hrs | 900¥ | CC p.19 |  |
-| Savalette Guardian SL2 | HPist | 5 | 12(c) | SA/BF | 9M | 3.25 | 6/36hrs | 2,250¥ | CC p.19 |  |
-| Seco LD-120 | LPist | 5 | 12(c) | SA | 6L | 1 | 3/12hrs | 400¥ | CC p.18 |  |
-| Semopal vz/88V | AsRf | 2 | 35(c) | SA/BF/FA | 8M | 5.5 | 5/36hrs | 1,800¥ | CC p.22 |  |
-| Shadow Arms Bullpup AR | AsRf | 4 | 40(c) | SA/BF/FA | 8M | 3.5 | 8/7days | 3,700¥ | TSS p.7 |  |
-| Shiawase Blazer | SMG | 4 | 4 | SS | 6M | 6 | 12/2wks | 750¥ | CC p.30 |  |
-| Spear Gun | SpGn | - | - | SS | 6M | 2 | 3/24hrs | 800¥ | CC p.31 |  |
-| Spike | MisLn | - | 1(b) | SS | (As Rocket/Missle) | 1 | 10/1wk | 800¥ | CC p.27 |  |
-| Steyr AUG-CSL Assault | AsRf | 2 | 40(c) | SA/BF/FA | 8M | 4 | 10/4days | 4,500¥ | CC p.22 |  |
-| Steyr AUG-CSL Carbine | SptR | 2 | 32(c) | SA/BF | 7S | 3.75 | 10/4days | 0¥ | CC p.22 |  |
-| Steyr AUG-CSL LMG | LMG | 2 | 32(c) | SA/BF/FA | 8M | 5.5 | 10/4days | 0¥ | CC p.22 |  |
-| Steyr AUG-CSL SMG | SMG | 2 | 32(c) | SA/BF | 6M | 3.5 | 10/4days | 0¥ | CC p.22 |  |
-| Steyr TMP | MaPist | 6 | 30(c) | SA/BF/FA | 6L | 2 | 8/48hrs | 900¥ | CC p.18 |  |
-| Street Sweeper ShtG | ShtG | - | 1(b) | SS | 10S(f) | 3 | 5/24hrs | 200¥ | CC p.23 |  |
-| Streetline Special | HOPist | 8 | 6(c) | SS | 4L | .5 | 2/12hrs | 100¥ | SR3 p.278 |  |
-| Taurus Multi-6 | LPist | 6 | 6(cy) | SA/SS | 6L/7M | 1 | 5/24hrs | 500¥ | CC p.18 |  |
-| Tiffani Needler | HOPist | 8 | 4(c) | SA | 5M(f) | .5 | 7/48hrs | 650¥ | CC p.16 |  |
-| Tiffani Self-Defender | HOPist | 8 | 4(c) | SS | 4L | .5 | 2/12hrs | 450¥ | CC p.16 |  |
-| US M79 | GrLn | 4 | 1 | SS | (Grenade) | 3.4 | 48/72hrs | 1,250¥ | TSS p.3 |  |
-| Ultimax MMG | MMG | - | 40(c)/Belt | FA | 9S | 12 | 14/14days | 2,500¥ | SR3 p.279 |  |
-| Uzi III | SMG | 5 | 24(c) | SA/BF | 6M | 2 | 4/24hrs | 600¥ | SR3 p.278 |  |
-| VC Boxlock Hammerless | ShtG | 6 | 2(b) | SS | 12S | 3.6 | 24/48hrs | 700¥ | TSS p.3 |  |
-| Vehement A-V Full Auto | AsRf | 2 | 8(c) | SA/BF/FA | 8S | 6 | 12/7days | 8,500¥ | TSS p.6 |  |
-| Vehement A-V Standard | AsRf | 2 | 8(c) | SA/BF | 8S | 6 | 12/7days | 8,000¥ | TSS p.6 |  |
-| Vigorous Assault Cannon | ACan | - | 20(c)/Belt | SS | 18D | 20 | 16/14days | 6,500¥ | SR3 p.279 |  |
-| Vindicator Minigun | MinG | - | 50(c)/Belt | FA | 7S | 15 | 24/14days | 2,500¥ | CC p.26 |  |
-| Vogeljager Man Portable | VJMP | - | 1 | SS | (As Vogeljager Missle) | 8 | 18/28days | 12,500¥ | CC p.27 |  |
-| WW Infiltrator | HPist | 5 | 15(c) | SA | 9M | 2 | 9/1wk | 1,200¥ | CC p.19 |  |
-| Walther MA-2100 | Snip | - | 10(m) | SA | 14S | 4.5 | 12/7days | 6,500¥ | CC p.21 |  |
-| Walther PB-120 | LPist | 8(6) | 10(15)(c) | SA | 6L | .75 | 6/36hrs | 700¥ | CC p.18 |  |
-| Walther Palm Pistol | HOPist | 9 | 2(b) | SS | 4L | .25 | 3/12hrs | 200¥ | SR3 p.278 |  |
-| Win. 1300 Defender PG | ShtG | 2 | 6(m) | SA | 11S | 4 | 4/24hrs | 870¥ | TSS p.3 |  |
-| Win. 1300 Defender SS | ShtG | 4 | 6(m) | SA | 11S | 3.6 | 4/24hrs | 950¥ | TSS p.3 |  |
-| Yamaha Pulsar | Tasr | 5 | 4(m) | SA | 8D Stun | 2 | 12/7days | 1,350¥ | CC p.19 |  |
+| FN 5-7 \[TSS version\] | HPist | 5 | 20(c) | SS | 8M | 2.5 | 2/3weeks | 800¥ | TSS p.2 | A heavy pistol: hard-hitting, harder to hide. |
+| FN 5-7C | HPist | 5 | 20(c) | SA/BF | 6L | 2.5 | 9/48hrs | 700¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| FN HAR | AsRf | 2 | 35(c) | SA/BF/FA | 8M | 4.5 | 4/48hrs | 1,200¥ | SR3 p.278 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| FN MAG-5 MMG | MMG | - | 50(box)/Belt | FA | 9S | 9.5 | 18/14days | 3,200¥ | CC p.26 | A medium machine gun: belt-fed sustained fire. |
+| FN-AAL Gyrojet Pistol | GJPist | 5 | 10(c) | SA | 12M | 2 | 4/48hrs | 1,000¥ | CC p.31 | Fires 6 mm self-propelled rockets: shotgun ranges on land, heavy-pistol ranges underwater, where its Damage Level rises by 1. |
+| Fichetti Security 500 | LPist | 7 | 12(c) | SA | 6L | 1 | 3/12hrs | 400¥ | SR3 p.278 | A light pistol: concealable, light Power. |
+| Fichetti Security 500a | LPist | 6 | 25(c) | SA | 6L | 1.25 | 3/12hrs | 550¥ | SR3 p.278 | A light pistol: concealable, light Power. |
+| Flame Thrower | Flthr | - | 10 | SS | 8M | 21 | 10/1wk | 1,000¥ | CC p.30 | Needs a Turn to warm up and a Turn to don; Spray Weapons skill at shotgun ranges. |
+| Franchi SPAS-22 | ShtG | 2(4) | 10(m) | SA/BF | 10S | 4 | 8/8days | 1,000¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Great Dragon ATGM | GATGM | - | 1 | SS | (As Great Dragon AGTM Missile) | 2.75 | 8/48hrs | 1,200¥ | CC p.28 | A firearm. |
+| Gun Cane | HOPist | 2/9 | 1(b) | SS | 6L | 1 | 10/7days | 500¥ | CC p.31 | A hold-out pistol: tiny, easy to hide, low Power. |
+| HK G38 Assault | AsRf | 2 | 30(c) | SA/BF/FA | 8M | 3.25 | 12/1wk | 4,000¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| HK G38 Carbine | SptR | 2 | 32(c) | SA/BF | 7S | 3 | 12/1wk | 0¥ | CC p.22 | A sporting rifle: a long-range semi-automatic hunting weapon. |
+| HK G38 LMG | LMG | 2 | 32(c) | BF/FA | 8M | 4 | 12/1wk | 0¥ | CC p.22 | A light machine gun: sustained burst and full-auto fire. |
+| Hammerli Model 610S | HPist | 4 | 6(c) | SA | 6L | 2.5 | 8/24hrs | 1,300¥ | CC p.18 | A heavy pistol: hard-hitting, harder to hide. |
+| Heckler & Koch G12A3z | AsRf | 2 | 32(c) | SA/BF/FA | 8M | 5.25 | 8/4days | 2,200¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| Heckler & Koch HK227 | SMG | 4 | 28(c) | SA/BF | 7M | 4 | 4/24hrs | 1,500¥ | SR3 p.278 | A submachine gun: a burst-fire weapon for close quarters. |
+| Heckler & Koch HK227-S | SMG | 5 | 28(c) | SA/BF | 7M | 3 | 10/7days | 1,200¥ | SR3 p.278 | A submachine gun: a burst-fire weapon for close quarters. |
+| Heckler & Koch MP-5 TX | SMG | 5 | 20(c) | SA/BF/FA | 6M | 3.25 | 5/36hrs | 850¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
+| IWS Multi-Launcher | MisLn | - | 4(b) | SS | (Missile) | 8 | 12/14days | 8,000¥ | SR3 p.279 | A break-open reusable launcher holding 4 missiles; collapsible, with no backblast. |
+| Ingram Smartgun Mod. 20t | SMG | 5 | 32(c) | SA/BF | 7M | 3 | 4/24hrs | 950¥ | SR3 p.278 | Has an integral smartlink, a folding stock (1) and a gas vent 2. |
+| Ingram SuperMach 100 Ext | SMG | 4 | 60(c) | SA/BF/FA | 6L | 3.25 | 9/48hrs | 875¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
+| Ingram SuperMach 100 Std | SMG | 5 | 40(c) | SA/BF/FA | 6L | 3 | 9/48hrs | 850¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
+| Ingram Valiant | LMG | - | belt/50(c) | FA | 7S | 9 | 6/5days | 1,500¥ | SR3 p.279 | An LMG whose hip brace (1) and gas vent 2 give RC 3. |
+| Ingram Warrior-10 | SMG | 4 | 30(c) | SA/BF | 7M | 3 | 3/24hrs | 650¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
+| Jupiter Taser Club | Tasr | 4 | -/1 | -/SS | 10S stun/8S stun | 3 | 12/14days | 1,800¥ | SOTA 2064 p.98 | A stun baton with a built-in one-shot taser for a ranged zap. |
+| Jupiter Taser Club | Tasr | 4 | -/1 | -/SS | 10S stun/8S stun | 3 | 12/14days | 1,800¥ | SOTA 2064 p.98 | A stun baton with a built-in one-shot taser for a ranged zap. |
+| LeMat Revolver | HPist | 3 | 8(cy)\[1(BR)\] | SA\[SS\] | 9M\[9S\] | 3.5 | 18/14days | 1,500¥ | TSS p.7 | A heavy pistol: hard-hitting, harder to hide. |
+| M-12 Portable Mortar | MrTr | - | 1 | SS | (As Mortar) | 30 | 12/14days | 3,000¥ | CC p.26 | Needs about 3 minutes to set up and fires at most 2 rounds per Turn; no accessories. |
+| M-16A1 | AsRf | 3 | 20(c) | SA/BF/FA | 9M | 4 | 8/4days | 1,500¥ | TSS p.3 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| M-16B | AsRf | 4/5 | 20(c) | SA/BF | 9M | 3.8 | 8/4days | 1,625¥ | TSS p.3 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| M79B1 LAW | MisLn | 4/- | 1 | SS | (As M79B1 LAW Rocket) | 2.5 | 6/36hrs | 700¥ | CC p.28 | A missile launcher: fires a missile that blasts an area. |
+| Morrissey Alta | HPist | 6 | 12(c) | SA | 9M | 1 | 8/48hrs | 1,200¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| Morrissey Elan | HOPist | 8 | 5(c) | SA | 5L | .5 | 8/7days | 500¥ | CC p.16 | A hold-out pistol: tiny, easy to hide, low Power. |
+| Morrissey Elite | LPist | 7 | 5(c) | SA | 9M | 1 | 6/48hrs | 550¥ | CC p.19 | A light pistol: concealable, light Power. |
+| Mossberg CMDT | ShtG | 2 | 8(c) | SA/BF | 9S | 4.25 | 8/8days | 1,000¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Mossberg CMDT | ShtG | 4 | 8(c) | SA/BF | 8S | 4.25 | 8/8days | 1,000¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Mossberg SM-CMDT | ShtG | 2 | 8(c) | SA/BF | 9S | 4.5 | 12/8days | 1,500¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Mossberg SM-CMDT | ShtG | 4 | 8(c) | SA/BF | 8S | 4.5 | 12/8days | 1,500¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Neostead Combat | ShtG | 8 | 12(c) | SS | 12S | 3.5 | 8/10days | 1,450¥ | TSS p.2 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Neostead Home Defense | ShtG | 8 | 6(c) | SS | 11S(f) | 3.25 | 3/6days | 850¥ | TSS p.2 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Nostal. Ind. Gentleman | LPist | 7 | 8(c) | SS | 6L | 2.5 | 8/48hrs | 250¥ | TSS p.2 | A light pistol: concealable, light Power. |
+| Nostal. Ind. Long Gun | SptR | - | 5(c) | SS | 10M | 5 | 6/24hrs | 400¥ | TSS p.2 | A sporting rifle: a long-range semi-automatic hunting weapon. |
+| Nostal. Ind. Police PM5 | ShtG | 1 | 7(c) | SA | 9S(f) | 5 | 5/72hrs | 650¥ | TSS p.2 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Nostal. Ind. Scattergun | ShtG | - | 3(c) | SS | 10S(f) | 5 | 8/48hrs | 280¥ | TSS p.2 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Nostal. Ind. Southerner | LPist | 5 | 10(c) | SS | 3M | 3.5 | 9/50hrs | 300¥ | TSS p.2 | A light pistol: concealable, light Power. |
+| Nostal. Ind. Yankee | LPist | 4 | 13(c) | SS | 7M | 4 | 8/48hrs | 375¥ | TSS p.2 | A light pistol: concealable, light Power. |
+| Nostalgia Ind. Big Bore | SMG | - | 20(c) | SS/BF | 8M | 4.5 | 4/24hrs | 500¥ | TSS p.2 | A submachine gun: a burst-fire weapon for close quarters. |
+| Nova Inf. Telcom Taser | Tasr | 8/12 | 1 | SS | 6S Stun | .75 | 12/7days | 750¥ | TSS p.5 | A taser: a Stun weapon; a hit also stuns the target for a number of Combat Turns. |
+| Nova Infranat. OneShot | HOPist | 9/14 | 1 | SS | 5M | .25 | 10/7days | 80¥ | TSS p.5 | A hold-out pistol: tiny, easy to hide, low Power. |
+| Panther Assault Cannon \[Bipod\] | ACan | - | 22(c)/Belt | SS | 18D | 18 | 16/14days | 7,200¥ | CC p.26 | An assault cannon: a heavy single-shot weapon that does Deadly damage. |
+| Panther Assault Cannon \[Shoulder Strap Hip-Brace\] | ACan | - | 22(c)/Belt | SS | 18D | 18 | 16/14days | 7,200¥ | CC p.26 | An assault cannon: a heavy single-shot weapon that does Deadly damage. |
+| RPK HMG | HMG | - | 40(c)/Belt | FA | 10S | 15 | 18/18days | 4,000¥ | SR3 p.279 | A belt-fed Russian HMG on a fold-out tripod, RC 6 once set up. |
+| Raecor Sting | HOPist | 9 | 5(c) | SS | 4M(f) | .25 | 10/7days | 375¥ | CC p.16 | A hold-out pistol: tiny, easy to hide, low Power. |
+| Ranger Arms SM-3 | Snip | - | 6(m) | SA | 14S | 4 | 12/7days | 4,000¥ | SR3 p.278 | A sniper rifle: a long-range, high-Power semi-automatic. |
+| Remington 750 | SptR | 3 | 5(m) | SA | 7S | 3 | 3/24hrs | 600¥ | SR3 p.278 | A sporting rifle: a long-range semi-automatic hunting weapon. |
+| Remington 950 | SptR | 2 | 5(m) | SA | 9S | 4 | 3/24hrs | 800¥ | SR3 p.278 | A sporting rifle: a long-range semi-automatic hunting weapon. |
+| Remington 990 | ShtG | 2 | 8(m) | SA | 8S/10D(f) | 4 | 3/48hrs | 650¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Rmngton Roomsweeper ShG | HPist | 6 | 8(m) | SA | 9S(f) | 2.5 | 3/24hrs | 300¥ | SR3 p.278 | A heavy shotgun on heavy-pistol ranges; with regular shot it does 9M. |
+| Ruger 100 | SptR | 2 | 5(m) | SA | 7S | 3.75 | 3/24hrs | 1,300¥ | CC p.21 | A sporting rifle: a long-range semi-automatic hunting weapon. |
+| Ruger Super Warhawk | HPist | 4 | 6(cy) | SS | 10M | 2.5 | 3/24hrs | 300¥ | SR3 p.278 | A heavy revolver that takes every accessory except a silencer. |
+| Ruger Thunderbolt/Laser | HPist | 4 | 12(c) | BF | 12S | 2.75 | 14/12days | 1,250¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| Ruger Thunderbolt/Smart | HPist | 4 | 12(c) | BF | 12S | 2.75 | 14/12days | 1,400¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| SA Puzzler | LPist | 6 | 12(c) | SA | 6L | .75 | 9/1wk | 900¥ | CC p.18 | A light pistol: concealable, light Power. |
+| SCK Model 100 | SMG | 4 | 30(c) | SA/BF | 7M | 4.5 | 5/36hrs | 1,000¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
+| Sandler TMP | SMG | 4 | 20(c) | BF/FA | 6M | 3.25 | 5/36hrs | 500¥ | CC p.21 | A submachine gun: a burst-fire weapon for close quarters. |
+| Savage Model 77E | ShtG | 4 | 5(m) | SA | 12S | 4.5 | 8/12days | 1,100¥ | TSS p.3 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Savalette Guardian | HPist | 5 | 12(c) | SA/BF | 9M | 3.25 | 6/36hrs | 900¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| Savalette Guardian SL2 | HPist | 5 | 12(c) | SA/BF | 9M | 3.25 | 6/36hrs | 2,250¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| Seco LD-120 | LPist | 5 | 12(c) | SA | 6L | 1 | 3/12hrs | 400¥ | CC p.18 | A light pistol: concealable, light Power. |
+| Semopal vz/88V | AsRf | 2 | 35(c) | SA/BF/FA | 8M | 5.5 | 5/36hrs | 1,800¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| Shadow Arms Bullpup AR | AsRf | 4 | 40(c) | SA/BF/FA | 8M | 3.5 | 8/7days | 3,700¥ | TSS p.7 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| Shiawase Blazer | SMG | 4 | 4 | SS | 6M | 6 | 12/2wks | 750¥ | CC p.30 | A submachine gun: a burst-fire weapon for close quarters. |
+| Spear Gun | SpGn | - | - | SS | 6M | 2 | 3/24hrs | 800¥ | CC p.31 | A firearm. |
+| Spike | MisLn | - | 1(b) | SS | (As Rocket/Missle) | 1 | 10/1wk | 800¥ | CC p.27 | A missile launcher: fires a missile that blasts an area. |
+| Steyr AUG-CSL Assault | AsRf | 2 | 40(c) | SA/BF/FA | 8M | 4 | 10/4days | 4,500¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| Steyr AUG-CSL Carbine | SptR | 2 | 32(c) | SA/BF | 7S | 3.75 | 10/4days | 0¥ | CC p.22 | A sporting rifle: a long-range semi-automatic hunting weapon. |
+| Steyr AUG-CSL LMG | LMG | 2 | 32(c) | SA/BF/FA | 8M | 5.5 | 10/4days | 0¥ | CC p.22 | A light machine gun: sustained burst and full-auto fire. |
+| Steyr AUG-CSL SMG | SMG | 2 | 32(c) | SA/BF | 6M | 3.5 | 10/4days | 0¥ | CC p.22 | A submachine gun: a burst-fire weapon for close quarters. |
+| Steyr TMP | MaPist | 6 | 30(c) | SA/BF/FA | 6L | 2 | 8/48hrs | 900¥ | CC p.18 | A machine pistol: a light-pistol frame that can fire bursts. |
+| Street Sweeper ShtG | ShtG | - | 1(b) | SS | 10S(f) | 3 | 5/24hrs | 200¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Streetline Special | HOPist | 8 | 6(c) | SS | 4L | .5 | 2/12hrs | 100¥ | SR3 p.278 | A hold-out pistol made of composites, light and easy to hide. |
+| Taurus Multi-6 | LPist | 6 | 6(cy) | SA/SS | 6L/7M | 1 | 5/24hrs | 500¥ | CC p.18 | A light pistol: concealable, light Power. |
+| Tiffani Needler | HOPist | 8 | 4(c) | SA | 5M(f) | .5 | 7/48hrs | 650¥ | CC p.16 | A hold-out pistol: tiny, easy to hide, low Power. |
+| Tiffani Self-Defender | HOPist | 8 | 4(c) | SS | 4L | .5 | 2/12hrs | 450¥ | CC p.16 | A hold-out pistol: tiny, easy to hide, low Power. |
+| US M79 | GrLn | 4 | 1 | SS | (Grenade) | 3.4 | 48/72hrs | 1,250¥ | TSS p.3 | A grenade launcher: fires a grenade, which scatters and blasts an area. |
+| Ultimax MMG | MMG | - | 40(c)/Belt | FA | 9S | 12 | 14/14days | 2,500¥ | SR3 p.279 | A belt-fed Singaporean MMG on a tripod or gyro mount, RC 6 once set up. |
+| Uzi III | SMG | 5 | 24(c) | SA/BF | 6M | 2 | 4/24hrs | 600¥ | SR3 p.278 | A submachine gun: a burst-fire weapon for close quarters. |
+| VC Boxlock Hammerless | ShtG | 6 | 2(b) | SS | 12S | 3.6 | 24/48hrs | 700¥ | TSS p.3 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Vehement A-V Full Auto | AsRf | 2 | 8(c) | SA/BF/FA | 8S | 6 | 12/7days | 8,500¥ | TSS p.6 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| Vehement A-V Standard | AsRf | 2 | 8(c) | SA/BF | 8S | 6 | 12/7days | 8,000¥ | TSS p.6 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
+| Vigorous Assault Cannon | ACan | - | 20(c)/Belt | SS | 18D | 20 | 16/14days | 6,500¥ | SR3 p.279 | Fires shells like explosive bullets; belt capable. |
+| Vindicator Minigun | MinG | - | 50(c)/Belt | FA | 7S | 15 | 24/14days | 2,500¥ | CC p.26 | A minigun with a Turn of spin-up and a fixed 15 rounds per Complex Action; its battery lasts 10 minutes and it takes no barrel accessories. |
+| Vogeljager Man Portable | VJMP | - | 1 | SS | (As Vogeljager Missle) | 8 | 18/28days | 12,500¥ | CC p.27 | A backpack missile system (10 Turns to don, Level 2 sensor): 14D(AV) against air targets, 8D(AV) and +4 to the number against ground targets. |
+| WW Infiltrator | HPist | 5 | 15(c) | SA | 9M | 2 | 9/1wk | 1,200¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
+| Walther MA-2100 | Snip | - | 10(m) | SA | 14S | 4.5 | 12/7days | 6,500¥ | CC p.21 | A sniper rifle: a long-range, high-Power semi-automatic. |
+| Walther PB-120 | LPist | 8(6) | 10(15)(c) | SA | 6L | .75 | 6/36hrs | 700¥ | CC p.18 | A light pistol: concealable, light Power. |
+| Walther Palm Pistol | HOPist | 9 | 2(b) | SS | 4L | .25 | 3/12hrs | 200¥ | SR3 p.278 | Over-under barrels with a switch that fires both as a short burst. |
+| Win. 1300 Defender PG | ShtG | 2 | 6(m) | SA | 11S | 4 | 4/24hrs | 870¥ | TSS p.3 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Win. 1300 Defender SS | ShtG | 4 | 6(m) | SA | 11S | 3.6 | 4/24hrs | 950¥ | TSS p.3 | A shotgun: shot loads that spread and lose Power with range (choke). |
+| Yamaha Pulsar | Tasr | 5 | 4(m) | SA | 8D Stun | 2 | 12/7days | 1,350¥ | CC p.19 | A taser firing wireless capacitor darts; one top accessory; Pistols skill. |

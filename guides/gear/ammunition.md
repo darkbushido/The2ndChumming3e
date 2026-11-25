@@ -13,415 +13,415 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 
 | Name | Damage | Conceal | Per | Weight | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 10 Bolts | (As crossbow) | 4 | rounds | 0.05 | 5/36hrs | 50¥ | SR3 p.276 |  |
-| 10 Pistol Bolts | (As pistol crossbow) | 6 | rounds | 0.04 | 4/36hrs | 30¥ | CC p.13 |  |
-| 10-Rnd Clip (APDS) | - | 8 | reloads | 1 | 14/14days | 75¥ | SR3 p.281 |  |
-| 10-Rnd Clip (AV) | - | 8 | reloads | 1.75 | 16/14days | 205¥ | CC p.37 |  |
-| 10-Rnd Clip (Big D | - | 8 | reloads | 1.75 | 16/14days | 205¥ | CC p.39 |  |
-| 10-Rnd Clip (Bola) | - | 8 | reloads | 1.75 | 5/72hrs | 105¥ | CC p.39 |  |
-| 10-Rnd Clip (Capsule) | - | 8 | reloads | 1 | 4/48hrs | 15¥ | CC p.37 |  |
-| 10-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.5 | 6/72hrs | 105¥ | SR3 p.281 |  |
-| 10-Rnd Clip (Explosive) | - | 8 | reloads | 1.5 | 3/36hrs | 55¥ | SR3 p.281 |  |
-| 10-Rnd Clip (Flare) | - | 8 | reloads | 1.75 | 4/48hrs | 30¥ | CC p.39 |  |
-| 10-Rnd Clip (Flechette) | - | 8 | reloads | 1.25 | 3/36hrs | 105¥ | SR3 p.281 |  |
-| 10-Rnd Clip (Gel) | - | 8 | reloads | 1 | 4/48hrs | 35¥ | SR3 p.281 |  |
-| 10-Rnd Clip (Glazer) | - | 8 | reloads | 1.25 | 10/1wk | 80¥ | CC p.38 |  |
-| 10-Rnd Clip (Hi-C) | - | 8 | reloads | 1 | 6/1wk | 155¥ | SR3 p.281 |  |
-| 10-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.25 | 5/48hrs | 55¥ | CC p.38 |  |
-| 10-Rnd Clip (Incendiary) | - | 8 | reloads | 1.5 | 10/1wk | 155¥ | CC p.38 |  |
-| 10-Rnd Clip (Mercury) | - | 8 | reloads | 1.5 | 6/48hrs | 55¥ | CC p.38 |  |
-| 10-Rnd Clip (Regular) | - | 8 | reloads | 1.25 | 2/24hrs | 25¥ | SR3 p.281 |  |
-| 10-Rnd Clip (Shock Lock) | 1/2 Door Barrier | 8 | reloads | 1.5 | 5/48hrs | 75¥ | CC p.39 |  |
-| 10-Rnd Clip (Stun Shells) | - | 8 | reloads | 1.25 | 3/12hrs | 30¥ | CC p.39 |  |
-| 11-Rnd Clip (APDS) | - | 8 | reloads | 1.025 | 14/14days | 82¥ | SR3 p.281 |  |
-| 11-Rnd Clip (AV) | - | 8 | reloads | 1.85 | 16/14days | 225¥ | CC p.37 |  |
-| 11-Rnd Clip (Capsule) | - | 8 | reloads | 1.025 | 4/48hrs | 16¥ | CC p.37 |  |
-| 11-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.575 | 6/72hrs | 115¥ | SR3 p.281 |  |
-| 11-Rnd Clip (Explosive) | - | 8 | reloads | 1.575 | 3/36hrs | 60¥ | SR3 p.281 |  |
-| 11-Rnd Clip (Flechette) | - | 8 | reloads | 1.3 | 3/36hrs | 115¥ | SR3 p.281 |  |
-| 11-Rnd Clip (Gel) | - | 8 | reloads | 1.025 | 4/48hrs | 38¥ | SR3 p.281 |  |
-| 11-Rnd Clip (Glazer) | - | 8 | reloads | 1.3 | 10/1wk | 88¥ | CC p.38 |  |
-| 11-Rnd Clip (Hi-C) | - | 8 | reloads | 1.025 | 6/1wk | 170¥ | SR3 p.281 |  |
-| 11-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.3 | 5/48hrs | 60¥ | CC p.38 |  |
-| 11-Rnd Clip (Incendiary) | - | 8 | reloads | 1.575 | 10/1wk | 170¥ | CC p.38 |  |
-| 11-Rnd Clip (Mercury) | - | 8 | reloads | 1.575 | 6/48hrs | 60¥ | CC p.38 |  |
-| 11-Rnd Clip (Regular) | - | 8 | reloads | 1.3 | 2/24hrs | 27¥ | SR3 p.281 |  |
-| 12-Rnd Clip (APDS) | - | 8 | reloads | 1.05 | 14/14days | 89¥ | SR3 p.281 |  |
-| 12-Rnd Clip (AV) | - | 8 | reloads | 1.95 | 16/14days | 245¥ | CC p.37 |  |
-| 12-Rnd Clip (Capsule) | - | 8 | reloads | 1.05 | 4/48hrs | 17¥ | CC p.37 |  |
-| 12-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.65 | 6/72hrs | 125¥ | SR3 p.281 |  |
-| 12-Rnd Clip (Explosive) | - | 8 | reloads | 1.65 | 3/36hrs | 65¥ | SR3 p.281 |  |
-| 12-Rnd Clip (Flechette) | - | 8 | reloads | 1.35 | 3/36hrs | 125¥ | SR3 p.281 |  |
-| 12-Rnd Clip (Gel) | - | 8 | reloads | 1.05 | 4/48hrs | 41¥ | SR3 p.281 |  |
-| 12-Rnd Clip (Glazer) | - | 8 | reloads | 1.35 | 10/1wk | 95¥ | CC p.38 |  |
-| 12-Rnd Clip (Hi-C) | - | 8 | reloads | 1.05 | 6/1wk | 185¥ | SR3 p.281 |  |
-| 12-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.35 | 5/48hrs | 65¥ | CC p.38 |  |
-| 12-Rnd Clip (Incendiary) | - | 8 | reloads | 1.65 | 10/1wk | 185¥ | CC p.38 |  |
-| 12-Rnd Clip (Mercury) | - | 8 | reloads | 1.65 | 6/48hrs | 65¥ | CC p.38 |  |
-| 12-Rnd Clip (Regular) | - | 8 | reloads | 1.35 | 2/24hrs | 29¥ | SR3 p.281 |  |
-| 14-Rnd Clip (APDS) | - | 8 | reloads | 1.1 | 14/14days | 103¥ | SR3 p.281 |  |
-| 14-Rnd Clip (AV) | - | 8 | reloads | 2.15 | 16/14days | 285¥ | CC p.37 |  |
-| 14-Rnd Clip (Capsule) | - | 8 | reloads | 1.1 | 4/48hrs | 19¥ | CC p.37 |  |
-| 14-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.8 | 6/72hrs | 145¥ | SR3 p.281 |  |
-| 14-Rnd Clip (Explosive) | - | 8 | reloads | 1.8 | 3/36hrs | 75¥ | SR3 p.281 |  |
-| 14-Rnd Clip (Flechette) | - | 8 | reloads | 1.45 | 3/36hrs | 145¥ | SR3 p.281 |  |
-| 14-Rnd Clip (Gel) | - | 8 | reloads | 1.1 | 4/48hrs | 47¥ | SR3 p.281 |  |
-| 14-Rnd Clip (Glazer) | - | 8 | reloads | 1.45 | 10/1wk | 110¥ | CC p.38 |  |
-| 14-Rnd Clip (Hi-C) | - | 8 | reloads | 1.1 | 6/1wk | 215¥ | SR3 p.281 |  |
-| 14-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.45 | 5/48hrs | 75¥ | CC p.38 |  |
-| 14-Rnd Clip (Incendiary) | - | 8 | reloads | 1.8 | 10/1wk | 215¥ | CC p.38 |  |
-| 14-Rnd Clip (Mercury) | - | 8 | reloads | 1.8 | 6/48hrs | 75¥ | CC p.38 |  |
-| 14-Rnd Clip (Regular) | - | 8 | reloads | 1.45 | 2/24hrs | 33¥ | SR3 p.281 |  |
-| 15-Rnd Clip (APDS) | - | 8 | reloads | 1.125 | 14/14days | 110¥ | SR3 p.281 |  |
-| 15-Rnd Clip (AV) | - | 8 | reloads | 2.25 | 16/14days | 305¥ | CC p.37 |  |
-| 15-Rnd Clip (Capsule) | - | 8 | reloads | 1.125 | 4/48hrs | 20¥ | CC p.37 |  |
-| 15-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.875 | 6/72hrs | 155¥ | SR3 p.281 |  |
-| 15-Rnd Clip (Explosive) | - | 8 | reloads | 1.875 | 3/36hrs | 80¥ | SR3 p.281 |  |
-| 15-Rnd Clip (Flechette) | - | 8 | reloads | 1.5 | 3/36hrs | 155¥ | SR3 p.281 |  |
-| 15-Rnd Clip (Gel) | - | 8 | reloads | 1.125 | 4/48hrs | 50¥ | SR3 p.281 |  |
-| 15-Rnd Clip (Glazer) | - | 8 | reloads | 1.5 | 10/1wk | 118¥ | CC p.38 |  |
-| 15-Rnd Clip (Hi-C) | - | 8 | reloads | 1.125 | 6/1wk | 230¥ | SR3 p.281 |  |
-| 15-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.5 | 5/48hrs | 80¥ | CC p.38 |  |
-| 15-Rnd Clip (Incendiary) | - | 8 | reloads | 1.875 | 10/1wk | 230¥ | CC p.38 |  |
-| 15-Rnd Clip (Mercury) | - | 8 | reloads | 1.875 | 6/48hrs | 80¥ | CC p.38 |  |
-| 15-Rnd Clip (Regular) | - | 8 | reloads | 1.5 | 2/24hrs | 35¥ | SR3 p.281 |  |
-| 16-Rnd Clip (APDS) | - | 8 | reloads | 1.15 | 14/14days | 117¥ | SR3 p.281 |  |
-| 16-Rnd Clip (AV) | - | 8 | reloads | 2.35 | 16/14days | 325¥ | CC p.37 |  |
-| 16-Rnd Clip (Capsule) | - | 8 | reloads | 1.15 | 4/48hrs | 21¥ | CC p.37 |  |
-| 16-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.95 | 6/72hrs | 165¥ | SR3 p.281 |  |
-| 16-Rnd Clip (Explosive) | - | 8 | reloads | 1.95 | 3/36hrs | 85¥ | SR3 p.281 |  |
-| 16-Rnd Clip (Flechette) | - | 8 | reloads | 1.55 | 3/36hrs | 165¥ | SR3 p.281 |  |
-| 16-Rnd Clip (Gel) | - | 8 | reloads | 1.15 | 4/48hrs | 53¥ | SR3 p.281 |  |
-| 16-Rnd Clip (Glazer) | - | 8 | reloads | 1.55 | 10/1wk | 125¥ | CC p.38 |  |
-| 16-Rnd Clip (Hi-C) | - | 8 | reloads | 1.15 | 6/1wk | 245¥ | SR3 p.281 |  |
-| 16-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.55 | 5/48hrs | 85¥ | CC p.38 |  |
-| 16-Rnd Clip (Incendiary) | - | 8 | reloads | 1.95 | 10/1wk | 245¥ | CC p.38 |  |
-| 16-Rnd Clip (Mercury) | - | 8 | reloads | 1.95 | 6/48hrs | 85¥ | CC p.38 |  |
-| 16-Rnd Clip (Regular) | - | 8 | reloads | 1.55 | 2/24hrs | 37¥ | SR3 p.281 |  |
-| 18-Rnd Clip (APDS) | - | 8 | reloads | 1.2 | 14/14days | 131¥ | SR3 p.281 |  |
-| 18-Rnd Clip (AV) | - | 8 | reloads | 2.55 | 16/14days | 365¥ | CC p.37 |  |
-| 18-Rnd Clip (Capsule) | - | 8 | reloads | 1.2 | 4/48hrs | 23¥ | CC p.37 |  |
-| 18-Rnd Clip (EX Explosive) | - | 8 | reloads | 2.1 | 6/72hrs | 185¥ | SR3 p.281 |  |
-| 18-Rnd Clip (Explosive) | - | 8 | reloads | 2.1 | 3/36hrs | 95¥ | SR3 p.281 |  |
-| 18-Rnd Clip (Flechette) | - | 8 | reloads | 1.65 | 3/36hrs | 185¥ | SR3 p.281 |  |
-| 18-Rnd Clip (Gel) | - | 8 | reloads | 1.2 | 4/48hrs | 59¥ | SR3 p.281 |  |
-| 18-Rnd Clip (Glazer) | - | 8 | reloads | 1.65 | 10/1wk | 140¥ | CC p.38 |  |
-| 18-Rnd Clip (Hi-C) | - | 8 | reloads | 1.2 | 6/1wk | 275¥ | SR3 p.281 |  |
-| 18-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.65 | 5/48hrs | 95¥ | CC p.38 |  |
-| 18-Rnd Clip (Incendiary) | - | 8 | reloads | 2.1 | 10/1wk | 275¥ | CC p.38 |  |
-| 18-Rnd Clip (Mercury) | - | 8 | reloads | 2.1 | 6/48hrs | 95¥ | CC p.38 |  |
-| 18-Rnd Clip (Regular) | - | 8 | reloads | 1.65 | 2/24hrs | 41¥ | SR3 p.281 |  |
-| 20-Rnd Clip (APDS) | - | 8 | reloads | 1.25 | 14/14days | 145¥ | SR3 p.281 |  |
-| 20-Rnd Clip (AV) | - | 8 | reloads | 2.75 | 16/14days | 405¥ | CC p.37 |  |
-| 20-Rnd Clip (Capsule) | - | 8 | reloads | 1.25 | 4/48hrs | 25¥ | CC p.37 |  |
-| 20-Rnd Clip (EX Explosive) | - | 8 | reloads | 2.25 | 6/72hrs | 205¥ | SR3 p.281 |  |
-| 20-Rnd Clip (Explosive) | - | 8 | reloads | 2.25 | 3/36hrs | 105¥ | SR3 p.281 |  |
-| 20-Rnd Clip (Flechette) | - | 8 | reloads | 1.75 | 3/36hrs | 205¥ | SR3 p.281 |  |
-| 20-Rnd Clip (Gel) | - | 8 | reloads | 1.25 | 4/48hrs | 65¥ | SR3 p.281 |  |
-| 20-Rnd Clip (Glazer) | - | 8 | reloads | 1.75 | 10/1wk | 155¥ | CC p.38 |  |
-| 20-Rnd Clip (Hi-C) | - | 8 | reloads | 1.25 | 6/1wk | 305¥ | SR3 p.281 |  |
-| 20-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.75 | 5/48hrs | 105¥ | CC p.38 |  |
-| 20-Rnd Clip (Incendiary) | - | 8 | reloads | 2.25 | 10/1wk | 305¥ | CC p.38 |  |
-| 20-Rnd Clip (Mercury) | - | 8 | reloads | 2.25 | 6/48hrs | 105¥ | CC p.38 |  |
-| 20-Rnd Clip (Regular) | - | 8 | reloads | 1.75 | 2/24hrs | 45¥ | SR3 p.281 |  |
-| 24-Rnd Clip (APDS) | - | 8 | reloads | 1.35 | 14/14days | 173¥ | SR3 p.281 |  |
-| 24-Rnd Clip (AV) | - | 8 | reloads | 3.15 | 16/14days | 485¥ | CC p.37 |  |
-| 24-Rnd Clip (Capsule) | - | 8 | reloads | 1.35 | 4/48hrs | 29¥ | CC p.37 |  |
-| 24-Rnd Clip (EX Explosive) | - | 8 | reloads | 2.55 | 6/72hrs | 245¥ | SR3 p.281 |  |
-| 24-Rnd Clip (Explosive) | - | 8 | reloads | 2.55 | 3/36hrs | 125¥ | SR3 p.281 |  |
-| 24-Rnd Clip (Flechette) | - | 8 | reloads | 1.95 | 3/36hrs | 245¥ | SR3 p.281 |  |
-| 24-Rnd Clip (Gel) | - | 8 | reloads | 1.35 | 4/48hrs | 77¥ | SR3 p.281 |  |
-| 24-Rnd Clip (Glazer) | - | 8 | reloads | 1.95 | 10/1wk | 185¥ | CC p.38 |  |
-| 24-Rnd Clip (Hi-C) | - | 8 | reloads | 1.35 | 6/1wk | 365¥ | SR3 p.281 |  |
-| 24-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.95 | 5/48hrs | 125¥ | CC p.38 |  |
-| 24-Rnd Clip (Incendiary) | - | 8 | reloads | 2.55 | 10/1wk | 365¥ | CC p.38 |  |
-| 24-Rnd Clip (Mercury) | - | 8 | reloads | 2.55 | 6/48hrs | 125¥ | CC p.38 |  |
-| 24-Rnd Clip (Regular) | - | 8 | reloads | 1.95 | 2/24hrs | 53¥ | SR3 p.281 |  |
-| 25-Rnd Clip (APDS) | - | 8 | reloads | 1.375 | 14/14days | 180¥ | SR3 p.281 |  |
-| 25-Rnd Clip (AV) | - | 8 | reloads | 3.25 | 16/14days | 505¥ | CC p.37 |  |
-| 25-Rnd Clip (Capsule) | - | 8 | reloads | 1.375 | 4/48hrs | 30¥ | CC p.37 |  |
-| 25-Rnd Clip (EX Explosive) | - | 8 | reloads | 2.625 | 6/72hrs | 255¥ | SR3 p.281 |  |
-| 25-Rnd Clip (Explosive) | - | 8 | reloads | 2.625 | 3/36hrs | 130¥ | SR3 p.281 |  |
-| 25-Rnd Clip (Flechette) | - | 8 | reloads | 2 | 3/36hrs | 255¥ | SR3 p.281 |  |
-| 25-Rnd Clip (Gel) | - | 8 | reloads | 1.375 | 4/48hrs | 80¥ | SR3 p.281 |  |
-| 25-Rnd Clip (Glazer) | - | 8 | reloads | 2 | 10/1wk | 193¥ | CC p.38 |  |
-| 25-Rnd Clip (Hi-C) | - | 8 | reloads | 1.375 | 6/1wk | 380¥ | SR3 p.281 |  |
-| 25-Rnd Clip (Hollow Point) | - | 8 | reloads | 2 | 5/48hrs | 130¥ | CC p.38 |  |
-| 25-Rnd Clip (Incendiary) | - | 8 | reloads | 2.625 | 10/1wk | 380¥ | CC p.38 |  |
-| 25-Rnd Clip (Mercury) | - | 8 | reloads | 2.625 | 6/48hrs | 130¥ | CC p.38 |  |
-| 25-Rnd Clip (Regular) | - | 8 | reloads | 2 | 2/24hrs | 55¥ | SR3 p.281 |  |
-| 28-Rnd Clip (APDS) | - | 8 | reloads | 1.45 | 14/14days | 201¥ | SR3 p.281 |  |
-| 28-Rnd Clip (AV) | - | 8 | reloads | 3.55 | 16/14days | 565¥ | CC p.37 |  |
-| 28-Rnd Clip (Capsule) | - | 8 | reloads | 1.45 | 4/48hrs | 33¥ | CC p.37 |  |
-| 28-Rnd Clip (EX Explosive) | - | 8 | reloads | 2.85 | 6/72hrs | 285¥ | SR3 p.281 |  |
-| 28-Rnd Clip (Explosive) | - | 8 | reloads | 2.85 | 3/36hrs | 145¥ | SR3 p.281 |  |
-| 28-Rnd Clip (Flechette) | - | 8 | reloads | 2.15 | 3/36hrs | 285¥ | SR3 p.281 |  |
-| 28-Rnd Clip (Gel) | - | 8 | reloads | 1.45 | 4/48hrs | 89¥ | SR3 p.281 |  |
-| 28-Rnd Clip (Glazer) | - | 8 | reloads | 2.15 | 10/1wk | 215¥ | CC p.38 |  |
-| 28-Rnd Clip (Hi-C) | - | 8 | reloads | 1.45 | 6/1wk | 425¥ | SR3 p.281 |  |
-| 28-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.15 | 5/48hrs | 145¥ | CC p.38 |  |
-| 28-Rnd Clip (Incendiary) | - | 8 | reloads | 2.85 | 10/1wk | 425¥ | CC p.38 |  |
-| 28-Rnd Clip (Mercury) | - | 8 | reloads | 2.85 | 6/48hrs | 145¥ | CC p.38 |  |
-| 28-Rnd Clip (Regular) | - | 8 | reloads | 2.15 | 2/24hrs | 61¥ | SR3 p.281 |  |
-| 30-Rnd Clip (APDS) | - | 8 | reloads | 1.5 | 14/14days | 215¥ | SR3 p.281 |  |
-| 30-Rnd Clip (AV) | - | 8 | reloads | 3.75 | 16/14days | 605¥ | CC p.37 |  |
-| 30-Rnd Clip (Capsule) | - | 8 | reloads | 1.5 | 4/48hrs | 35¥ | CC p.37 |  |
-| 30-Rnd Clip (EX Explosive) | - | 8 | reloads | 3 | 6/72hrs | 305¥ | SR3 p.281 |  |
-| 30-Rnd Clip (Explosive) | - | 8 | reloads | 3 | 3/36hrs | 155¥ | SR3 p.281 |  |
-| 30-Rnd Clip (Flechette) | - | 8 | reloads | 2.25 | 3/36hrs | 305¥ | SR3 p.281 |  |
-| 30-Rnd Clip (Gel) | - | 8 | reloads | 1.5 | 4/48hrs | 95¥ | SR3 p.281 |  |
-| 30-Rnd Clip (Glazer) | - | 8 | reloads | 2.25 | 10/1wk | 230¥ | CC p.38 |  |
-| 30-Rnd Clip (Hi-C) | - | 8 | reloads | 1.5 | 6/1wk | 455¥ | SR3 p.281 |  |
-| 30-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.25 | 5/48hrs | 155¥ | CC p.38 |  |
-| 30-Rnd Clip (Incendiary) | - | 8 | reloads | 3 | 10/1wk | 455¥ | CC p.38 |  |
-| 30-Rnd Clip (Mercury) | - | 8 | reloads | 3 | 6/48hrs | 155¥ | CC p.38 |  |
-| 30-Rnd Clip (Regular) | - | 8 | reloads | 2.25 | 2/24hrs | 65¥ | SR3 p.281 |  |
-| 32-Rnd Clip (APDS) | - | 8 | reloads | 1.55 | 14/14days | 229¥ | SR3 p.281 |  |
-| 32-Rnd Clip (AV) | - | 8 | reloads | 3.95 | 16/14days | 625¥ | CC p.37 |  |
-| 32-Rnd Clip (Capsule) | - | 8 | reloads | 1.55 | 4/48hrs | 37¥ | CC p.37 |  |
-| 32-Rnd Clip (EX Explosive) | - | 8 | reloads | 3.15 | 6/72hrs | 325¥ | SR3 p.281 |  |
-| 32-Rnd Clip (Explosive) | - | 8 | reloads | 3.15 | 3/36hrs | 165¥ | SR3 p.281 |  |
-| 32-Rnd Clip (Flechette) | - | 8 | reloads | 2.35 | 3/36hrs | 325¥ | SR3 p.281 |  |
-| 32-Rnd Clip (Gel) | - | 8 | reloads | 1.55 | 4/48hrs | 101¥ | SR3 p.281 |  |
-| 32-Rnd Clip (Glazer) | - | 8 | reloads | 2.35 | 10/1wk | 245¥ | CC p.38 |  |
-| 32-Rnd Clip (Hi-C) | - | 8 | reloads | 1.55 | 6/1wk | 485¥ | SR3 p.281 |  |
-| 32-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.35 | 5/48hrs | 165¥ | CC p.38 |  |
-| 32-Rnd Clip (Incendiary) | - | 8 | reloads | 3.15 | 10/1wk | 485¥ | CC p.38 |  |
-| 32-Rnd Clip (Mercury) | - | 8 | reloads | 3.15 | 6/48hrs | 165¥ | CC p.38 |  |
-| 32-Rnd Clip (Regular) | - | 8 | reloads | 2.35 | 2/24hrs | 69¥ | SR3 p.281 |  |
-| 35-Rnd Clip (APDS) | - | 8 | reloads | 1.625 | 14/14days | 250¥ | SR3 p.281 |  |
-| 35-Rnd Clip (AV) | - | 8 | reloads | 4.25 | 16/14days | 685¥ | CC p.37 |  |
-| 35-Rnd Clip (Capsule) | - | 8 | reloads | 1.625 | 4/48hrs | 40¥ | CC p.37 |  |
-| 35-Rnd Clip (EX Explosive) | - | 8 | reloads | 3.375 | 6/72hrs | 355¥ | SR3 p.281 |  |
-| 35-Rnd Clip (Explosive) | - | 8 | reloads | 3.375 | 3/36hrs | 180¥ | SR3 p.281 |  |
-| 35-Rnd Clip (Flechette) | - | 8 | reloads | 2.5 | 3/36hrs | 355¥ | SR3 p.281 |  |
-| 35-Rnd Clip (Gel) | - | 8 | reloads | 1.625 | 4/48hrs | 110¥ | SR3 p.281 |  |
-| 35-Rnd Clip (Glazer) | - | 8 | reloads | 2.5 | 10/1wk | 268¥ | CC p.38 |  |
-| 35-Rnd Clip (Hi-C) | - | 8 | reloads | 1.625 | 6/1wk | 530¥ | SR3 p.281 |  |
-| 35-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.5 | 5/48hrs | 180¥ | CC p.38 |  |
-| 35-Rnd Clip (Incendiary) | - | 8 | reloads | 3.375 | 10/1wk | 530¥ | CC p.38 |  |
-| 35-Rnd Clip (Mercury) | - | 8 | reloads | 3.375 | 6/48hrs | 180¥ | CC p.38 |  |
-| 35-Rnd Clip (Regular) | - | 8 | reloads | 2.5 | 2/24hrs | 75¥ | SR3 p.281 |  |
-| 38-Rnd Clip (APDS) | - | 8 | reloads | 1.7 | 14/14days | 271¥ | SR3 p.281 |  |
-| 38-Rnd Clip (AV) | - | 8 | reloads | 4.55 | 16/14days | 745¥ | CC p.37 |  |
-| 38-Rnd Clip (Capsule) | - | 8 | reloads | 1.7 | 4/48hrs | 43¥ | CC p.37 |  |
-| 38-Rnd Clip (EX Explosive) | - | 8 | reloads | 3.6 | 6/72hrs | 385¥ | SR3 p.281 |  |
-| 38-Rnd Clip (Explosive) | - | 8 | reloads | 3.6 | 3/36hrs | 195¥ | SR3 p.281 |  |
-| 38-Rnd Clip (Flechette) | - | 8 | reloads | 2.65 | 3/36hrs | 385¥ | SR3 p.281 |  |
-| 38-Rnd Clip (Gel) | - | 8 | reloads | 1.7 | 4/48hrs | 119¥ | SR3 p.281 |  |
-| 38-Rnd Clip (Glazer) | - | 8 | reloads | 2.65 | 10/1wk | 290¥ | CC p.38 |  |
-| 38-Rnd Clip (Hi-C) | - | 8 | reloads | 1.7 | 6/1wk | 575¥ | SR3 p.281 |  |
-| 38-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.65 | 5/48hrs | 195¥ | CC p.38 |  |
-| 38-Rnd Clip (Incendiary) | - | 8 | reloads | 3.6 | 10/1wk | 575¥ | CC p.38 |  |
-| 38-Rnd Clip (Mercury) | - | 8 | reloads | 3.6 | 6/48hrs | 195¥ | CC p.38 |  |
-| 38-Rnd Clip (Regular) | - | 8 | reloads | 2.65 | 2/24hrs | 81¥ | SR3 p.281 |  |
-| 4-Rnd Clip (APDS) | - | 8 | reloads | 0.85 | 14/14days | 33¥ | SR3 p.281 |  |
-| 4-Rnd Clip (AV) | - | 8 | reloads | 1.15 | 16/14days | 85¥ | CC p.37 |  |
-| 4-Rnd Clip (Capsule) | - | 8 | reloads | 0.85 | 4/48hrs | 9¥ | CC p.37 |  |
-| 4-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.05 | 6/72hrs | 45¥ | SR3 p.281 |  |
-| 4-Rnd Clip (Explosive) | - | 8 | reloads | 1.05 | 3/36hrs | 25¥ | SR3 p.281 |  |
-| 4-Rnd Clip (Flechette) | - | 8 | reloads | 0.95 | 3/36hrs | 45¥ | SR3 p.281 |  |
-| 4-Rnd Clip (Gel) | - | 8 | reloads | 0.85 | 4/48hrs | 17¥ | SR3 p.281 |  |
-| 4-Rnd Clip (Glazer) | - | 8 | reloads | 0.95 | 10/1wk | 35¥ | CC p.38 |  |
-| 4-Rnd Clip (Hi-C) | - | 8 | reloads | 0.85 | 6/1wk | 65¥ | SR3 p.281 |  |
-| 4-Rnd Clip (Hollow Point) | - | 8 | reloads | 0.95 | 5/48hrs | 25¥ | CC p.38 |  |
-| 4-Rnd Clip (Incendiary) | - | 8 | reloads | 1.05 | 10/1wk | 65¥ | CC p.38 |  |
-| 4-Rnd Clip (Mercury) | - | 8 | reloads | 1.05 | 6/48hrs | 25¥ | CC p.38 |  |
-| 4-Rnd Clip (Regular) | - | 8 | reloads | 0.95 | 2/24hrs | 13¥ | SR3 p.281 |  |
-| 40-Rnd Clip (APDS) | - | 8 | reloads | 1.75 | 14/14days | 285¥ | SR3 p.281 |  |
-| 40-Rnd Clip (AV) | - | 8 | reloads | 4.75 | 16/14days | 785¥ | CC p.37 |  |
-| 40-Rnd Clip (Capsule) | - | 8 | reloads | 1.75 | 4/48hrs | 45¥ | CC p.37 |  |
-| 40-Rnd Clip (EX Explosive) | - | 8 | reloads | 3.75 | 6/72hrs | 405¥ | SR3 p.281 |  |
-| 40-Rnd Clip (Explosive) | - | 8 | reloads | 3.75 | 3/36hrs | 205¥ | SR3 p.281 |  |
-| 40-Rnd Clip (Flechette) | - | 8 | reloads | 2.75 | 3/36hrs | 405¥ | SR3 p.281 |  |
-| 40-Rnd Clip (Gel) | - | 8 | reloads | 1.75 | 4/48hrs | 125¥ | SR3 p.281 |  |
-| 40-Rnd Clip (Glazer) | - | 8 | reloads | 2.75 | 10/1wk | 305¥ | CC p.38 |  |
-| 40-Rnd Clip (Hi-C) | - | 8 | reloads | 1.75 | 6/1wk | 605¥ | SR3 p.281 |  |
-| 40-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.75 | 5/48hrs | 205¥ | CC p.38 |  |
-| 40-Rnd Clip (Incendiary) | - | 8 | reloads | 3.75 | 10/1wk | 605¥ | CC p.38 |  |
-| 40-Rnd Clip (Mercury) | - | 8 | reloads | 3.75 | 6/48hrs | 205¥ | CC p.38 |  |
-| 40-Rnd Clip (Regular) | - | 8 | reloads | 2.75 | 2/24hrs | 85¥ | SR3 p.281 |  |
-| 42-Rnd Clip (APDS) | - | 8 | reloads | 1.8 | 14/14days | 299¥ | SR3 p.281 |  |
-| 42-Rnd Clip (AV) | - | 8 | reloads | 4.95 | 16/14days | 825¥ | CC p.37 |  |
-| 42-Rnd Clip (Capsule) | - | 8 | reloads | 1.8 | 4/48hrs | 47¥ | CC p.37 |  |
-| 42-Rnd Clip (EX Explosive) | - | 8 | reloads | 3.9 | 6/72hrs | 425¥ | SR3 p.281 |  |
-| 42-Rnd Clip (Explosive) | - | 8 | reloads | 3.9 | 3/36hrs | 215¥ | SR3 p.281 |  |
-| 42-Rnd Clip (Flechette) | - | 8 | reloads | 2.85 | 3/36hrs | 425¥ | SR3 p.281 |  |
-| 42-Rnd Clip (Gel) | - | 8 | reloads | 1.8 | 4/48hrs | 131¥ | SR3 p.281 |  |
-| 42-Rnd Clip (Glazer) | - | 8 | reloads | 2.85 | 10/1wk | 320¥ | CC p.38 |  |
-| 42-Rnd Clip (Hi-C) | - | 8 | reloads | 1.8 | 6/1wk | 635¥ | SR3 p.281 |  |
-| 42-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.85 | 5/48hrs | 215¥ | CC p.38 |  |
-| 42-Rnd Clip (Incendiary) | - | 8 | reloads | 3.9 | 10/1wk | 635¥ | CC p.38 |  |
-| 42-Rnd Clip (Mercury) | - | 8 | reloads | 3.9 | 6/48hrs | 215¥ | CC p.38 |  |
-| 42-Rnd Clip (Regular) | - | 8 | reloads | 2.85 | 2/24hrs | 89¥ | SR3 p.281 |  |
-| 5-Rnd Clip (APDS) | - | 8 | reloads | 0.875 | 14/14days | 40¥ | SR3 p.281 |  |
-| 5-Rnd Clip (AV) | - | 8 | reloads | 1.25 | 16/14days | 105¥ | CC p.37 |  |
-| 5-Rnd Clip (Capsule) | - | 8 | reloads | 0.875 | 4/48hrs | 10¥ | CC p.37 |  |
-| 5-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.125 | 6/72hrs | 55¥ | SR3 p.281 |  |
-| 5-Rnd Clip (Explosive) | - | 8 | reloads | 1.125 | 3/36hrs | 30¥ | SR3 p.281 |  |
-| 5-Rnd Clip (Flechette) | - | 8 | reloads | 1 | 3/36hrs | 55¥ | SR3 p.281 |  |
-| 5-Rnd Clip (Gel) | - | 8 | reloads | 0.875 | 4/48hrs | 20¥ | SR3 p.281 |  |
-| 5-Rnd Clip (Glazer) | - | 8 | reloads | 1 | 10/1wk | 43¥ | CC p.38 |  |
-| 5-Rnd Clip (Hi-C) | - | 8 | reloads | 0.875 | 6/1wk | 80¥ | SR3 p.281 |  |
-| 5-Rnd Clip (Hollow Point) | - | 8 | reloads | 1 | 5/48hrs | 30¥ | CC p.38 |  |
-| 5-Rnd Clip (Incendiary) | - | 8 | reloads | 1.125 | 10/1wk | 80¥ | CC p.38 |  |
-| 5-Rnd Clip (Mercury) | - | 8 | reloads | 1.125 | 6/48hrs | 30¥ | CC p.38 |  |
-| 5-Rnd Clip (Regular) | - | 8 | reloads | 1 | 2/24hrs | 15¥ | SR3 p.281 |  |
-| 50-Rnd Clip (APDS) | - | 8 | reloads | 2 | 14/14days | 355¥ | SR3 p.281 |  |
-| 50-Rnd Clip (AV) | - | 8 | reloads | 5.75 | 16/14days | 985¥ | CC p.37 |  |
-| 50-Rnd Clip (Big D | - | 8 | reloads | 5.75 | 16/14days | 1,005¥ | CC p.39 |  |
-| 50-Rnd Clip (Bola) | - | 8 | reloads | 5.75 | 5/72hrs | 505¥ | CC p.39 |  |
-| 50-Rnd Clip (Capsule) | - | 8 | reloads | 2 | 4/48hrs | 55¥ | CC p.37 |  |
-| 50-Rnd Clip (EX Explosive) | - | 8 | reloads | 4.5 | 6/72hrs | 505¥ | SR3 p.281 |  |
-| 50-Rnd Clip (Explosive) | - | 8 | reloads | 4.5 | 3/36hrs | 255¥ | SR3 p.281 |  |
-| 50-Rnd Clip (Flare) | - | 8 | reloads | 5.75 | 4/48hrs | 130¥ | CC p.39 |  |
-| 50-Rnd Clip (Flechette) | - | 8 | reloads | 3.25 | 3/36hrs | 505¥ | SR3 p.281 |  |
-| 50-Rnd Clip (Gel) | - | 8 | reloads | 2 | 4/48hrs | 155¥ | SR3 p.281 |  |
-| 50-Rnd Clip (Glazer) | - | 8 | reloads | 3.25 | 10/1wk | 380¥ | CC p.38 |  |
-| 50-Rnd Clip (Hi-C) | - | 8 | reloads | 2 | 6/1wk | 755¥ | SR3 p.281 |  |
-| 50-Rnd Clip (Hollow Point) | - | 8 | reloads | 3.25 | 5/48hrs | 255¥ | CC p.38 |  |
-| 50-Rnd Clip (Incendiary) | - | 8 | reloads | 4.5 | 10/1wk | 755¥ | CC p.38 |  |
-| 50-Rnd Clip (Mercury) | - | 8 | reloads | 4.5 | 6/48hrs | 255¥ | CC p.38 |  |
-| 50-Rnd Clip (Regular) | - | 8 | reloads | 3.25 | 2/24hrs | 105¥ | SR3 p.281 |  |
-| 50-Rnd Clip (Shock Lock) | 1/2 Door Barrier | 8 | reloads | 4.5 | 5/48hrs | 355¥ | CC p.39 |  |
-| 50-Rnd Clip (Stun Shells) | - | 8 | reloads | 3.25 | 3/12hrs | 130¥ | CC p.39 |  |
-| 6-Rnd Clip (APDS) | - | 8 | reloads | 0.9 | 14/14days | 47¥ | SR3 p.281 |  |
-| 6-Rnd Clip (AV) | - | 8 | reloads | 1.35 | 16/14days | 125¥ | CC p.37 |  |
-| 6-Rnd Clip (Capsule) | - | 8 | reloads | 0.9 | 4/48hrs | 11¥ | CC p.37 |  |
-| 6-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.2 | 6/72hrs | 65¥ | SR3 p.281 |  |
-| 6-Rnd Clip (Explosive) | - | 8 | reloads | 1.2 | 3/36hrs | 35¥ | SR3 p.281 |  |
-| 6-Rnd Clip (Flechette) | - | 8 | reloads | 1.05 | 3/36hrs | 65¥ | SR3 p.281 |  |
-| 6-Rnd Clip (Gel) | - | 8 | reloads | 0.9 | 4/48hrs | 23¥ | SR3 p.281 |  |
-| 6-Rnd Clip (Glazer) | - | 8 | reloads | 1.05 | 10/1wk | 50¥ | CC p.38 |  |
-| 6-Rnd Clip (Hi-C) | - | 8 | reloads | 0.9 | 6/1wk | 95¥ | SR3 p.281 |  |
-| 6-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.05 | 5/48hrs | 35¥ | CC p.38 |  |
-| 6-Rnd Clip (Incendiary) | - | 8 | reloads | 1.2 | 10/1wk | 95¥ | CC p.38 |  |
-| 6-Rnd Clip (Mercury) | - | 8 | reloads | 1.2 | 6/48hrs | 35¥ | CC p.38 |  |
-| 6-Rnd Clip (Regular) | - | 8 | reloads | 1.05 | 2/24hrs | 17¥ | SR3 p.281 |  |
-| 60-Rnd Clip (APDS) | - | 8 | reloads | 2.25 | 14/14days | 425¥ | SR3 p.281 |  |
-| 60-Rnd Clip (AV) | - | 8 | reloads | 6.75 | 16/14days | 1,085¥ | CC p.37 |  |
-| 60-Rnd Clip (Capsule) | - | 8 | reloads | 2.25 | 4/48hrs | 65¥ | CC p.37 |  |
-| 60-Rnd Clip (EX Explosive) | - | 8 | reloads | 5.25 | 6/72hrs | 605¥ | SR3 p.281 |  |
-| 60-Rnd Clip (Explosive) | - | 8 | reloads | 5.25 | 3/36hrs | 305¥ | SR3 p.281 |  |
-| 60-Rnd Clip (Flechette) | - | 8 | reloads | 3.75 | 3/36hrs | 605¥ | SR3 p.281 |  |
-| 60-Rnd Clip (Gel) | - | 8 | reloads | 2.25 | 4/48hrs | 185¥ | SR3 p.281 |  |
-| 60-Rnd Clip (Glazer) | - | 8 | reloads | 3.75 | 10/1wk | 455¥ | CC p.38 |  |
-| 60-Rnd Clip (Hi-C) | - | 8 | reloads | 2.25 | 6/1wk | 905¥ | SR3 p.281 |  |
-| 60-Rnd Clip (Hollow Point) | - | 8 | reloads | 3.75 | 5/48hrs | 305¥ | CC p.38 |  |
-| 60-Rnd Clip (Incendiary) | - | 8 | reloads | 5.25 | 10/1wk | 905¥ | CC p.38 |  |
-| 60-Rnd Clip (Mercury) | - | 8 | reloads | 5.25 | 6/48hrs | 305¥ | CC p.38 |  |
-| 60-Rnd Clip (Regular) | - | 8 | reloads | 3.75 | 2/24hrs | 125¥ | SR3 p.281 |  |
-| 7-Rnd Clip (APDS) | - | 8 | reloads | 0.925 | 14/14days | 54¥ | SR3 p.281 |  |
-| 7-Rnd Clip (AV) | - | 8 | reloads | 1.45 | 16/14days | 145¥ | CC p.37 |  |
-| 7-Rnd Clip (Capsule) | - | 8 | reloads | 0.925 | 4/48hrs | 12¥ | CC p.37 |  |
-| 7-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.275 | 6/72hrs | 75¥ | SR3 p.281 |  |
-| 7-Rnd Clip (Explosive) | - | 8 | reloads | 1.275 | 3/36hrs | 40¥ | SR3 p.281 |  |
-| 7-Rnd Clip (Flechette) | - | 8 | reloads | 1.1 | 3/36hrs | 75¥ | SR3 p.281 |  |
-| 7-Rnd Clip (Gel) | - | 8 | reloads | 0.925 | 4/48hrs | 26¥ | SR3 p.281 |  |
-| 7-Rnd Clip (Glazer) | - | 8 | reloads | 1.1 | 10/1wk | 58¥ | CC p.38 |  |
-| 7-Rnd Clip (Hi-C) | - | 8 | reloads | 0.925 | 6/1wk | 110¥ | SR3 p.281 |  |
-| 7-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.1 | 5/48hrs | 40¥ | CC p.38 |  |
-| 7-Rnd Clip (Incendiary) | - | 8 | reloads | 1.275 | 10/1wk | 110¥ | CC p.38 |  |
-| 7-Rnd Clip (Mercury) | - | 8 | reloads | 1.275 | 6/48hrs | 40¥ | CC p.38 |  |
-| 7-Rnd Clip (Regular) | - | 8 | reloads | 1.1 | 2/24hrs | 19¥ | SR3 p.281 |  |
-| 8-Rnd Clip (APDS) | - | 8 | reloads | 0.95 | 14/14days | 61¥ | SR3 p.281 |  |
-| 8-Rnd Clip (AV) | - | 8 | reloads | 1.55 | 16/14days | 165¥ | CC p.37 |  |
-| 8-Rnd Clip (Big D | - | 8 | reloads | 1.55 | 16/14days | 165¥ | CC p.39 |  |
-| 8-Rnd Clip (Bola) | - | 8 | reloads | 1.55 | 5/72hrs | 85¥ | CC p.39 |  |
-| 8-Rnd Clip (Capsule) | - | 8 | reloads | 0.95 | 4/48hrs | 13¥ | CC p.37 |  |
-| 8-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.35 | 6/72hrs | 85¥ | SR3 p.281 |  |
-| 8-Rnd Clip (Explosive) | - | 8 | reloads | 1.35 | 3/36hrs | 45¥ | SR3 p.281 |  |
-| 8-Rnd Clip (Flare) | - | 8 | reloads | 1.55 | 4/48hrs | 25¥ | CC p.39 |  |
-| 8-Rnd Clip (Flechette) | - | 8 | reloads | 1.15 | 3/36hrs | 85¥ | SR3 p.281 |  |
-| 8-Rnd Clip (Gel) | - | 8 | reloads | 0.95 | 4/48hrs | 29¥ | SR3 p.281 |  |
-| 8-Rnd Clip (Glazer) | - | 8 | reloads | 1.15 | 10/1wk | 65¥ | CC p.38 |  |
-| 8-Rnd Clip (Hi-C) | - | 8 | reloads | 0.95 | 6/1wk | 125¥ | SR3 p.281 |  |
-| 8-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.15 | 5/48hrs | 45¥ | CC p.38 |  |
-| 8-Rnd Clip (Incendiary) | - | 8 | reloads | 1.35 | 10/1wk | 125¥ | CC p.38 |  |
-| 8-Rnd Clip (Mercury) | - | 8 | reloads | 1.35 | 6/48hrs | 45¥ | CC p.38 |  |
-| 8-Rnd Clip (Regular) | - | 8 | reloads | 1.15 | 2/24hrs | 21¥ | SR3 p.281 |  |
-| 8-Rnd Clip (Shock Lock) | 1/2 Door Barrier | 8 | reloads | 1.35 | 5/48hrs | 61¥ | CC p.39 |  |
-| 8-Rnd Clip (Stun Shells) | - | 8 | reloads | 1.15 | 3/12hrs | 25¥ | CC p.39 |  |
-| AP Mortar Round B | 18D(f) | 3 | rounds | 4 | 18/2wks | 250¥ | CC p.43 |  |
-| APDS Rnds | 1/2 Ballistic | 8 | rounds | 0.025 | 14/14days | 70¥ | SR3 p.281 |  |
-| AV Assault Cannon Belt (100) | (As Weapon) | - | rounds | 0.15 | 16/2wks | 9,500¥ | CC p.40 |  |
-| AV Assault Cannon Rnds | (As Weapon) | 3 | rounds | 0.15 | 16/2wks | 1,000¥ | CC p.40 |  |
-| AV Mortar Round B | 16D | 3 | rounds | 4 | 18/3wks | 250¥ | CC p.43 |  |
-| AV Rnds | (See Rules) | 8 | rounds | 0.1 | 16/2wks | 200¥ | CC p.38 |  |
-| Anti-Personnel Mine | As grenade | 8 | rounds | 2 | As grenade | 10¥ | CC p.42 |  |
-| Anti-Vehicle Mine | 12D | 6 | rounds | 5 | 10/1wk | 500¥ | CC p.42 |  |
-| Arrows | (As bow) | 3 | rounds | 0.1 | 3/36hrs | 10¥ | SR3 p.276 |  |
-| Assault Cannon Belt (100) | - | - | rounds | 0.125 | 6/3days | 4,250¥ | SR3 p.281 |  |
-| Assault Cannon Rnds | - | 3 | rounds | 0.125 | 5/3days | 450¥ | SR3 p.281 |  |
-| Barret Model 121 Rnds | 1/2 Ballistic and Barrier Ratings | 6 | rounds | 0.075 | 14/30days | 200¥ | CC p.21 |  |
-| Big D (Cost 200¥) | (See Rules) | 8 | rounds | 1 | 16/14days | 200¥ | CC p.39 |  |
-| Big D (Cost 20¥) | (See Rules) | 8 | rounds | 0.1 | 16/14days | 20¥ | CC p.39 |  |
-| Blowgun Needles (20) | (See Rules) | 8 | rounds | 0.0125 | 2/24hrs | 5¥ | CC p.31 |  |
-| Bola Rnds (1) | (See Rules) | 8 | rounds | 0.1 | 5/72hrs | 10¥ | CC p.39 |  |
-| Bola Rnds (10) | (See Rules) | 8 | rounds | 0.1 | 5/72hrs | 100¥ | CC p.39 |  |
-| Bolts | (As crossbow) | 4 | rounds | 0.05 | 5/36hrs | 5¥ | SR3 p.276 |  |
-| Capsule Rnds | (See Rules) | 8 | rounds | 0.025 | 4/48hrs | 10¥ | CC p.38 |  |
-| Concussion Mini-grenade | 12M Stun | 8 | rounds | 0.1 | 7/4 days | 60¥ | SR3 p.283 |  |
-| Dart, Atropine | 6D | 8 | rounds | 0.01 | 5/48hrs | 620¥ | M&M p.116 |  |
-| Dart, Cyanide | 7D | 8 | rounds | 0.01 | 4/48hrs | 380¥ | M&M p.116 |  |
-| Dart, Empty | as toxin | 8 | rounds | 0.01 | 4/48hrs | 20¥ | M&M p.116 |  |
-| Dart, Fugu 5 | 3D | 8 | rounds | 0.01 | 4/72hrs | 10,020¥ | SR3 p.250 |  |
-| Dart, Fugu 6 | 6D | 8 | rounds | 0.01 | 5/1week | 20,020¥ | SR3 p.250 |  |
-| Dart, Fugu 8 | 8D | 8 | rounds | 0.01 | 8/2weeks | 30,020¥ | SR3 p.250 |  |
-| Dart, Gamma-Scopolamine | 10D stun | 8 | rounds | 0.01 | 8/2weeks | 320¥ | SR3 p.250 |  |
-| Dart, Hyper | 6S stun | 8 | rounds | 0.01 | 4/48hrs | 200¥ | M&M p.119 |  |
-| Dart, Insecticide | Special | 8 | rounds | 0.01 | 4/48hrs | 25¥ | M&M p.113 |  |
-| Dart, MAO | Special | 8 | rounds | 0.01 | 5/48hrs | 300¥ | M&M p.119 |  |
-| Dart, Narcoject | 6D stun | 8 | rounds | 0.01 | 4/48hrs | 170¥ | SR3 p.250 |  |
-| Defensive AP Mini-grenade | 10S | 8 | rounds | 0.1 | 6/4 days | 60¥ | SR3 p.283 |  |
-| Defensive HE Mini-grenade | 10S | 8 | rounds | 0.1 | 6/4 days | 60¥ | SR3 p.283 |  |
-| Duel Charge Round B | (Special) | 3 | rounds | 5 | 18/3wks | 500¥ | CC p.43 |  |
-| EX Explosive Rnds | (see rules) | 8 | rounds | 0.075 | 6/72hrs | 100¥ | SR3 p.281 · Fields of Fire p.51 |  |
-| Explosive Rnds | (see rules) | 8 | rounds | 0.075 | 3/36hrs | 50¥ | SR3 p.281 |  |
-| Flare Rnds (1) | (See Rules) | 8 | rounds | 0.1 | 4/48hrs | 3¥ | CC p.39 |  |
-| Flare Rnds (10) | (See Rules) | 8 | rounds | 0.1 | 4/48hrs | 25¥ | CC p.39 |  |
-| Flash-Pak (A) | (Special) | 12 | rounds | 0.2 | 3/36hrs | 250¥ | SR3 p.283 |  |
-| Flash-Pak (N) | (Special) | 12 | rounds | 0.2 | 3/36hrs | 250¥ | SR3 p.283 |  |
-| Flechette Rnds | (see rules) | 8 | rounds | 0.05 | 3/36hrs | 100¥ | SR3 p.281 |  |
-| Gas Mini-grenade (Neuro-Stun VIII) | Special | 8 | rounds | 0.1 | 10/4 days | 120¥ | SR3 p.283 |  |
-| Gel Rnds | (see rules) | 8 | rounds | 0.025 | 4/48hrs | 30¥ | SR3 p.281 |  |
-| Glazer Rnds (1) | (See Rules) | 8 | rounds | 0.05 | 10/1wk | 8¥ | CC p.38 |  |
-| Glazer Rnds (10) | (See Rules) | 8 | rounds | 0.05 | 10/1wk | 75¥ | CC p.38 |  |
-| Gyrojet Rockets (Plus) (10) | (See Rules) | 8 | rounds | 0.2 | 14/3wks | 120¥ | CC p.40 |  |
-| Gyrojet Rockets (Stand.)(10) | (As Weapon) | 8 | rounds | 0.175 | 4/48hrs | 80¥ | CC p.40 |  |
-| Gyrojet Seeker Heads Plus.(10) | (As Rocket) | 7 | rounds | 0.025 | 15/4.5wks | 240¥ | CC p.40 |  |
-| Gyrojet Seeker Heads Stand(10) | (As Rocket) | 7 | rounds | 0.025 | 5/72hrs | 160¥ | CC p.40 |  |
-| HE Mortar Round B | 18D | 3 | rounds | 4 | 18/2wks | 200¥ | CC p.43 |  |
-| Hi-C Plastic Rnds | (See Rules) | 9 | rounds | 0.025 | 6/1wk | 150¥ | CC p.38 |  |
-| Hollow Point Rnds | (See Rules) | 8 | rounds | 0.05 | 5/48hrs | 50¥ | CC p.38 |  |
-| Incendiary Rnds | (See Rules) | 8 | rounds | 0.075 | 10/1wk | 150¥ | CC p.38 |  |
-| Incendiary Round B | (Special) | 3 | rounds | 4 | 18/2wks | 150¥ | CC p.43 |  |
-| Mercury Rnds | (See Rules) | 8 | rounds | 0.075 | 6/48hrs | 50¥ | CC p.38 |  |
-| Micro Flares | 6M | 10 | rounds | 0 | Always | 75¥ | SR3 p.295 |  |
-| Net Rnds (Large) | (See Rules) | 5 | rounds | 7.5 | 4/48hrs | 3,000¥ | CC p.40 |  |
-| Net Rnds (Normal) | (See Rules) | 7 | rounds | 5 | 4/48hrs | 1,500¥ | CC p.40 |  |
-| Offensive AP Mini-grenade | 10S | 8 | rounds | 0.1 | 6/4 days | 60¥ | SR3 p.283 |  |
-| Offensive HE Mini-grenade | 10S | 8 | rounds | 0.1 | 6/4 days | 60¥ | SR3 p.283 |  |
-| Pistol Bolts | (As pistol crossbow) | 6 | rounds | 0.04 | 4/36hrs | 3¥ | CC p.13 |  |
-| Ranger-X Arrows | As bow | 4 | rounds | 0.08 | 4/36hrs | 18¥ | CC p.13 |  |
-| Regular Rnds | - | 8 | rounds | 0.05 | 2/24hrs | 20¥ | SR3 p.281 |  |
-| Seeker Round B | (As Round) | - | rounds | 0.5 | +2/+1wk | 1,000¥ | CC p.43 |  |
-| Shock Lock Rnds (1) | (See Rules) | 8 | rounds | 0.075 | 5/48hrs | 7¥ | CC p.39 |  |
-| Shock Lock Rnds (10) | (See Rules) | 8 | rounds | 0.075 | 5/48hrs | 70¥ | CC p.39 |  |
-| Smoke (IR) Mini-grenade | -- | 8 | rounds | 0.1 | 6/48 hrs | 80¥ | SR3 p.283 |  |
-| Smoke (IR) Mortar Round | - | 3 | rounds | 3.5 | 18/3wks | 200¥ | CC p.43 |  |
-| Smoke Mini-grenade | -- | 8 | rounds | 0.1 | 5/24 hrs | 60¥ | SR3 p.283 |  |
-| Smoke Mortar Round | - | 3 | rounds | 3.5 | 18/2wks | 175¥ | CC p.43 |  |
-| Solar Mortar Round B | (Special) | 3 | rounds | 3.5 | 18/2wks | 200¥ | CC p.43 |  |
-| Speargun Spears | (As Weapon) | 8 | rounds | 10 | 2/24hrs | 500¥ | CC p.40 |  |
-| Splash Mortar Round B | (Special) | 3 | rounds | 5 | 18/1wk | 300¥ | CC p.43 |  |
-| Stun Rnds (1) | (As Weapon)Stun | 8 | rounds | 0.05 | 3/12hrs | 3¥ | CC p.39 |  |
-| Stun Rnds (10) | (As Weapon)Stun | 8 | rounds | 0.05 | 3/12hrs | 25¥ | CC p.39 |  |
-| Taser Darts | special | 3 | rounds | 0.05 | 6/36hrs | 5¥ | SR3 p.281 |  |
-| Tracer Rnds (10) | (see rules) | 8 | rounds | 0.05 | 3/24hrs | 75¥ | SR3 p.281 |  |
-| Tracker AOD | (See Rules) | 8 | rounds | 0.1 | 1/1wk | 200¥ | CC p.38 |  |
-| Tracker Rnds (AOD) | (See Rules) | 8 | rounds | 0.1 | Rating/1wk | 0¥ | CC p.38 |  |
-| Tracker Rnds (Standard) | (See Rules) | 8 | rounds | 0.1 | Rating/1wk | 0¥ | CC p.38 |  |
-| Tracker Standard | (See Rules) | 8 | rounds | 0.1 | 1/1wk | 300¥ | CC p.38 |  |
-| Trapdoor Smart Mine | 14D | 8 | rounds | 15 | 14/21days | 10,000¥ | CC p.42 |  |
-| White Phosphorus Round B | 15S/12L | 3 | rounds | 4 | 18/2wks | 350¥ | CC p.43 |  |
+| 10 Bolts | (As crossbow) | 4 | rounds | 0.05 | 5/36hrs | 50¥ | SR3 p.276 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 10 Pistol Bolts | (As pistol crossbow) | 6 | rounds | 0.04 | 4/36hrs | 30¥ | CC p.13 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 10-Rnd Clip (APDS) | - | 8 | reloads | 1 | 14/14days | 75¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 10-Rnd Clip (AV) | - | 8 | reloads | 1.75 | 16/14days | 205¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 10-Rnd Clip (Big D | - | 8 | reloads | 1.75 | 16/14days | 205¥ | CC p.39 | A fireball shotgun shell: +2 Power at taser ranges with spread and choke, and it can set the target alight. |
+| 10-Rnd Clip (Bola) | - | 8 | reloads | 1.75 | 5/72hrs | 105¥ | CC p.39 | Two slugs joined by a line: +1 Power at heavy-pistol range, and it can knock the target down (resisted against full Power). |
+| 10-Rnd Clip (Capsule) | - | 8 | reloads | 1 | 4/48hrs | 15¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 10-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.5 | 6/72hrs | 105¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 10-Rnd Clip (Explosive) | - | 8 | reloads | 1.5 | 3/36hrs | 55¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 10-Rnd Clip (Flare) | - | 8 | reloads | 1.75 | 4/48hrs | 30¥ | CC p.39 | Fired like a bullet, it bursts into sparks at the 60 m extreme range as a signal; as an attack it does 4M and may ignite the target. |
+| 10-Rnd Clip (Flechette) | - | 8 | reloads | 1.25 | 3/36hrs | 105¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 10-Rnd Clip (Gel) | - | 8 | reloads | 1 | 4/48hrs | 35¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 10-Rnd Clip (Glazer) | - | 8 | reloads | 1.25 | 10/1wk | 80¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 10-Rnd Clip (Hi-C) | - | 8 | reloads | 1 | 6/1wk | 155¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 10-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.25 | 5/48hrs | 55¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 10-Rnd Clip (Incendiary) | - | 8 | reloads | 1.5 | 10/1wk | 155¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 10-Rnd Clip (Mercury) | - | 8 | reloads | 1.5 | 6/48hrs | 55¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 10-Rnd Clip (Regular) | - | 8 | reloads | 1.25 | 2/24hrs | 25¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 10-Rnd Clip (Shock Lock) | 1/2 Door Barrier | 8 | reloads | 1.5 | 5/48hrs | 75¥ | CC p.39 | Slugs that shatter locks and hinges: they halve a barrier's rating; against anything else they count as standard explosive rounds. |
+| 10-Rnd Clip (Stun Shells) | - | 8 | reloads | 1.25 | 3/12hrs | 30¥ | CC p.39 | Rubber-ball shells doing Stun damage; only double Impact armour reduces their Power. |
+| 11-Rnd Clip (APDS) | - | 8 | reloads | 1.025 | 14/14days | 82¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 11-Rnd Clip (AV) | - | 8 | reloads | 1.85 | 16/14days | 225¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 11-Rnd Clip (Capsule) | - | 8 | reloads | 1.025 | 4/48hrs | 16¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 11-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.575 | 6/72hrs | 115¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 11-Rnd Clip (Explosive) | - | 8 | reloads | 1.575 | 3/36hrs | 60¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 11-Rnd Clip (Flechette) | - | 8 | reloads | 1.3 | 3/36hrs | 115¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 11-Rnd Clip (Gel) | - | 8 | reloads | 1.025 | 4/48hrs | 38¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 11-Rnd Clip (Glazer) | - | 8 | reloads | 1.3 | 10/1wk | 88¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 11-Rnd Clip (Hi-C) | - | 8 | reloads | 1.025 | 6/1wk | 170¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 11-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.3 | 5/48hrs | 60¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 11-Rnd Clip (Incendiary) | - | 8 | reloads | 1.575 | 10/1wk | 170¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 11-Rnd Clip (Mercury) | - | 8 | reloads | 1.575 | 6/48hrs | 60¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 11-Rnd Clip (Regular) | - | 8 | reloads | 1.3 | 2/24hrs | 27¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 12-Rnd Clip (APDS) | - | 8 | reloads | 1.05 | 14/14days | 89¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 12-Rnd Clip (AV) | - | 8 | reloads | 1.95 | 16/14days | 245¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 12-Rnd Clip (Capsule) | - | 8 | reloads | 1.05 | 4/48hrs | 17¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 12-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.65 | 6/72hrs | 125¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 12-Rnd Clip (Explosive) | - | 8 | reloads | 1.65 | 3/36hrs | 65¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 12-Rnd Clip (Flechette) | - | 8 | reloads | 1.35 | 3/36hrs | 125¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 12-Rnd Clip (Gel) | - | 8 | reloads | 1.05 | 4/48hrs | 41¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 12-Rnd Clip (Glazer) | - | 8 | reloads | 1.35 | 10/1wk | 95¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 12-Rnd Clip (Hi-C) | - | 8 | reloads | 1.05 | 6/1wk | 185¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 12-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.35 | 5/48hrs | 65¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 12-Rnd Clip (Incendiary) | - | 8 | reloads | 1.65 | 10/1wk | 185¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 12-Rnd Clip (Mercury) | - | 8 | reloads | 1.65 | 6/48hrs | 65¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 12-Rnd Clip (Regular) | - | 8 | reloads | 1.35 | 2/24hrs | 29¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 14-Rnd Clip (APDS) | - | 8 | reloads | 1.1 | 14/14days | 103¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 14-Rnd Clip (AV) | - | 8 | reloads | 2.15 | 16/14days | 285¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 14-Rnd Clip (Capsule) | - | 8 | reloads | 1.1 | 4/48hrs | 19¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 14-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.8 | 6/72hrs | 145¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 14-Rnd Clip (Explosive) | - | 8 | reloads | 1.8 | 3/36hrs | 75¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 14-Rnd Clip (Flechette) | - | 8 | reloads | 1.45 | 3/36hrs | 145¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 14-Rnd Clip (Gel) | - | 8 | reloads | 1.1 | 4/48hrs | 47¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 14-Rnd Clip (Glazer) | - | 8 | reloads | 1.45 | 10/1wk | 110¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 14-Rnd Clip (Hi-C) | - | 8 | reloads | 1.1 | 6/1wk | 215¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 14-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.45 | 5/48hrs | 75¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 14-Rnd Clip (Incendiary) | - | 8 | reloads | 1.8 | 10/1wk | 215¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 14-Rnd Clip (Mercury) | - | 8 | reloads | 1.8 | 6/48hrs | 75¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 14-Rnd Clip (Regular) | - | 8 | reloads | 1.45 | 2/24hrs | 33¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 15-Rnd Clip (APDS) | - | 8 | reloads | 1.125 | 14/14days | 110¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 15-Rnd Clip (AV) | - | 8 | reloads | 2.25 | 16/14days | 305¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 15-Rnd Clip (Capsule) | - | 8 | reloads | 1.125 | 4/48hrs | 20¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 15-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.875 | 6/72hrs | 155¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 15-Rnd Clip (Explosive) | - | 8 | reloads | 1.875 | 3/36hrs | 80¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 15-Rnd Clip (Flechette) | - | 8 | reloads | 1.5 | 3/36hrs | 155¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 15-Rnd Clip (Gel) | - | 8 | reloads | 1.125 | 4/48hrs | 50¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 15-Rnd Clip (Glazer) | - | 8 | reloads | 1.5 | 10/1wk | 118¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 15-Rnd Clip (Hi-C) | - | 8 | reloads | 1.125 | 6/1wk | 230¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 15-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.5 | 5/48hrs | 80¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 15-Rnd Clip (Incendiary) | - | 8 | reloads | 1.875 | 10/1wk | 230¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 15-Rnd Clip (Mercury) | - | 8 | reloads | 1.875 | 6/48hrs | 80¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 15-Rnd Clip (Regular) | - | 8 | reloads | 1.5 | 2/24hrs | 35¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 16-Rnd Clip (APDS) | - | 8 | reloads | 1.15 | 14/14days | 117¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 16-Rnd Clip (AV) | - | 8 | reloads | 2.35 | 16/14days | 325¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 16-Rnd Clip (Capsule) | - | 8 | reloads | 1.15 | 4/48hrs | 21¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 16-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.95 | 6/72hrs | 165¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 16-Rnd Clip (Explosive) | - | 8 | reloads | 1.95 | 3/36hrs | 85¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 16-Rnd Clip (Flechette) | - | 8 | reloads | 1.55 | 3/36hrs | 165¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 16-Rnd Clip (Gel) | - | 8 | reloads | 1.15 | 4/48hrs | 53¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 16-Rnd Clip (Glazer) | - | 8 | reloads | 1.55 | 10/1wk | 125¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 16-Rnd Clip (Hi-C) | - | 8 | reloads | 1.15 | 6/1wk | 245¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 16-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.55 | 5/48hrs | 85¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 16-Rnd Clip (Incendiary) | - | 8 | reloads | 1.95 | 10/1wk | 245¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 16-Rnd Clip (Mercury) | - | 8 | reloads | 1.95 | 6/48hrs | 85¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 16-Rnd Clip (Regular) | - | 8 | reloads | 1.55 | 2/24hrs | 37¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 18-Rnd Clip (APDS) | - | 8 | reloads | 1.2 | 14/14days | 131¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 18-Rnd Clip (AV) | - | 8 | reloads | 2.55 | 16/14days | 365¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 18-Rnd Clip (Capsule) | - | 8 | reloads | 1.2 | 4/48hrs | 23¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 18-Rnd Clip (EX Explosive) | - | 8 | reloads | 2.1 | 6/72hrs | 185¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 18-Rnd Clip (Explosive) | - | 8 | reloads | 2.1 | 3/36hrs | 95¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 18-Rnd Clip (Flechette) | - | 8 | reloads | 1.65 | 3/36hrs | 185¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 18-Rnd Clip (Gel) | - | 8 | reloads | 1.2 | 4/48hrs | 59¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 18-Rnd Clip (Glazer) | - | 8 | reloads | 1.65 | 10/1wk | 140¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 18-Rnd Clip (Hi-C) | - | 8 | reloads | 1.2 | 6/1wk | 275¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 18-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.65 | 5/48hrs | 95¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 18-Rnd Clip (Incendiary) | - | 8 | reloads | 2.1 | 10/1wk | 275¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 18-Rnd Clip (Mercury) | - | 8 | reloads | 2.1 | 6/48hrs | 95¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 18-Rnd Clip (Regular) | - | 8 | reloads | 1.65 | 2/24hrs | 41¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 20-Rnd Clip (APDS) | - | 8 | reloads | 1.25 | 14/14days | 145¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 20-Rnd Clip (AV) | - | 8 | reloads | 2.75 | 16/14days | 405¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 20-Rnd Clip (Capsule) | - | 8 | reloads | 1.25 | 4/48hrs | 25¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 20-Rnd Clip (EX Explosive) | - | 8 | reloads | 2.25 | 6/72hrs | 205¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 20-Rnd Clip (Explosive) | - | 8 | reloads | 2.25 | 3/36hrs | 105¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 20-Rnd Clip (Flechette) | - | 8 | reloads | 1.75 | 3/36hrs | 205¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 20-Rnd Clip (Gel) | - | 8 | reloads | 1.25 | 4/48hrs | 65¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 20-Rnd Clip (Glazer) | - | 8 | reloads | 1.75 | 10/1wk | 155¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 20-Rnd Clip (Hi-C) | - | 8 | reloads | 1.25 | 6/1wk | 305¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 20-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.75 | 5/48hrs | 105¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 20-Rnd Clip (Incendiary) | - | 8 | reloads | 2.25 | 10/1wk | 305¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 20-Rnd Clip (Mercury) | - | 8 | reloads | 2.25 | 6/48hrs | 105¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 20-Rnd Clip (Regular) | - | 8 | reloads | 1.75 | 2/24hrs | 45¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 24-Rnd Clip (APDS) | - | 8 | reloads | 1.35 | 14/14days | 173¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 24-Rnd Clip (AV) | - | 8 | reloads | 3.15 | 16/14days | 485¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 24-Rnd Clip (Capsule) | - | 8 | reloads | 1.35 | 4/48hrs | 29¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 24-Rnd Clip (EX Explosive) | - | 8 | reloads | 2.55 | 6/72hrs | 245¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 24-Rnd Clip (Explosive) | - | 8 | reloads | 2.55 | 3/36hrs | 125¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 24-Rnd Clip (Flechette) | - | 8 | reloads | 1.95 | 3/36hrs | 245¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 24-Rnd Clip (Gel) | - | 8 | reloads | 1.35 | 4/48hrs | 77¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 24-Rnd Clip (Glazer) | - | 8 | reloads | 1.95 | 10/1wk | 185¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 24-Rnd Clip (Hi-C) | - | 8 | reloads | 1.35 | 6/1wk | 365¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 24-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.95 | 5/48hrs | 125¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 24-Rnd Clip (Incendiary) | - | 8 | reloads | 2.55 | 10/1wk | 365¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 24-Rnd Clip (Mercury) | - | 8 | reloads | 2.55 | 6/48hrs | 125¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 24-Rnd Clip (Regular) | - | 8 | reloads | 1.95 | 2/24hrs | 53¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 25-Rnd Clip (APDS) | - | 8 | reloads | 1.375 | 14/14days | 180¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 25-Rnd Clip (AV) | - | 8 | reloads | 3.25 | 16/14days | 505¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 25-Rnd Clip (Capsule) | - | 8 | reloads | 1.375 | 4/48hrs | 30¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 25-Rnd Clip (EX Explosive) | - | 8 | reloads | 2.625 | 6/72hrs | 255¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 25-Rnd Clip (Explosive) | - | 8 | reloads | 2.625 | 3/36hrs | 130¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 25-Rnd Clip (Flechette) | - | 8 | reloads | 2 | 3/36hrs | 255¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 25-Rnd Clip (Gel) | - | 8 | reloads | 1.375 | 4/48hrs | 80¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 25-Rnd Clip (Glazer) | - | 8 | reloads | 2 | 10/1wk | 193¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 25-Rnd Clip (Hi-C) | - | 8 | reloads | 1.375 | 6/1wk | 380¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 25-Rnd Clip (Hollow Point) | - | 8 | reloads | 2 | 5/48hrs | 130¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 25-Rnd Clip (Incendiary) | - | 8 | reloads | 2.625 | 10/1wk | 380¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 25-Rnd Clip (Mercury) | - | 8 | reloads | 2.625 | 6/48hrs | 130¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 25-Rnd Clip (Regular) | - | 8 | reloads | 2 | 2/24hrs | 55¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 28-Rnd Clip (APDS) | - | 8 | reloads | 1.45 | 14/14days | 201¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 28-Rnd Clip (AV) | - | 8 | reloads | 3.55 | 16/14days | 565¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 28-Rnd Clip (Capsule) | - | 8 | reloads | 1.45 | 4/48hrs | 33¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 28-Rnd Clip (EX Explosive) | - | 8 | reloads | 2.85 | 6/72hrs | 285¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 28-Rnd Clip (Explosive) | - | 8 | reloads | 2.85 | 3/36hrs | 145¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 28-Rnd Clip (Flechette) | - | 8 | reloads | 2.15 | 3/36hrs | 285¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 28-Rnd Clip (Gel) | - | 8 | reloads | 1.45 | 4/48hrs | 89¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 28-Rnd Clip (Glazer) | - | 8 | reloads | 2.15 | 10/1wk | 215¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 28-Rnd Clip (Hi-C) | - | 8 | reloads | 1.45 | 6/1wk | 425¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 28-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.15 | 5/48hrs | 145¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 28-Rnd Clip (Incendiary) | - | 8 | reloads | 2.85 | 10/1wk | 425¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 28-Rnd Clip (Mercury) | - | 8 | reloads | 2.85 | 6/48hrs | 145¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 28-Rnd Clip (Regular) | - | 8 | reloads | 2.15 | 2/24hrs | 61¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 30-Rnd Clip (APDS) | - | 8 | reloads | 1.5 | 14/14days | 215¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 30-Rnd Clip (AV) | - | 8 | reloads | 3.75 | 16/14days | 605¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 30-Rnd Clip (Capsule) | - | 8 | reloads | 1.5 | 4/48hrs | 35¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 30-Rnd Clip (EX Explosive) | - | 8 | reloads | 3 | 6/72hrs | 305¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 30-Rnd Clip (Explosive) | - | 8 | reloads | 3 | 3/36hrs | 155¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 30-Rnd Clip (Flechette) | - | 8 | reloads | 2.25 | 3/36hrs | 305¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 30-Rnd Clip (Gel) | - | 8 | reloads | 1.5 | 4/48hrs | 95¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 30-Rnd Clip (Glazer) | - | 8 | reloads | 2.25 | 10/1wk | 230¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 30-Rnd Clip (Hi-C) | - | 8 | reloads | 1.5 | 6/1wk | 455¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 30-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.25 | 5/48hrs | 155¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 30-Rnd Clip (Incendiary) | - | 8 | reloads | 3 | 10/1wk | 455¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 30-Rnd Clip (Mercury) | - | 8 | reloads | 3 | 6/48hrs | 155¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 30-Rnd Clip (Regular) | - | 8 | reloads | 2.25 | 2/24hrs | 65¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 32-Rnd Clip (APDS) | - | 8 | reloads | 1.55 | 14/14days | 229¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 32-Rnd Clip (AV) | - | 8 | reloads | 3.95 | 16/14days | 625¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 32-Rnd Clip (Capsule) | - | 8 | reloads | 1.55 | 4/48hrs | 37¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 32-Rnd Clip (EX Explosive) | - | 8 | reloads | 3.15 | 6/72hrs | 325¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 32-Rnd Clip (Explosive) | - | 8 | reloads | 3.15 | 3/36hrs | 165¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 32-Rnd Clip (Flechette) | - | 8 | reloads | 2.35 | 3/36hrs | 325¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 32-Rnd Clip (Gel) | - | 8 | reloads | 1.55 | 4/48hrs | 101¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 32-Rnd Clip (Glazer) | - | 8 | reloads | 2.35 | 10/1wk | 245¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 32-Rnd Clip (Hi-C) | - | 8 | reloads | 1.55 | 6/1wk | 485¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 32-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.35 | 5/48hrs | 165¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 32-Rnd Clip (Incendiary) | - | 8 | reloads | 3.15 | 10/1wk | 485¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 32-Rnd Clip (Mercury) | - | 8 | reloads | 3.15 | 6/48hrs | 165¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 32-Rnd Clip (Regular) | - | 8 | reloads | 2.35 | 2/24hrs | 69¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 35-Rnd Clip (APDS) | - | 8 | reloads | 1.625 | 14/14days | 250¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 35-Rnd Clip (AV) | - | 8 | reloads | 4.25 | 16/14days | 685¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 35-Rnd Clip (Capsule) | - | 8 | reloads | 1.625 | 4/48hrs | 40¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 35-Rnd Clip (EX Explosive) | - | 8 | reloads | 3.375 | 6/72hrs | 355¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 35-Rnd Clip (Explosive) | - | 8 | reloads | 3.375 | 3/36hrs | 180¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 35-Rnd Clip (Flechette) | - | 8 | reloads | 2.5 | 3/36hrs | 355¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 35-Rnd Clip (Gel) | - | 8 | reloads | 1.625 | 4/48hrs | 110¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 35-Rnd Clip (Glazer) | - | 8 | reloads | 2.5 | 10/1wk | 268¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 35-Rnd Clip (Hi-C) | - | 8 | reloads | 1.625 | 6/1wk | 530¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 35-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.5 | 5/48hrs | 180¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 35-Rnd Clip (Incendiary) | - | 8 | reloads | 3.375 | 10/1wk | 530¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 35-Rnd Clip (Mercury) | - | 8 | reloads | 3.375 | 6/48hrs | 180¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 35-Rnd Clip (Regular) | - | 8 | reloads | 2.5 | 2/24hrs | 75¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 38-Rnd Clip (APDS) | - | 8 | reloads | 1.7 | 14/14days | 271¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 38-Rnd Clip (AV) | - | 8 | reloads | 4.55 | 16/14days | 745¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 38-Rnd Clip (Capsule) | - | 8 | reloads | 1.7 | 4/48hrs | 43¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 38-Rnd Clip (EX Explosive) | - | 8 | reloads | 3.6 | 6/72hrs | 385¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 38-Rnd Clip (Explosive) | - | 8 | reloads | 3.6 | 3/36hrs | 195¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 38-Rnd Clip (Flechette) | - | 8 | reloads | 2.65 | 3/36hrs | 385¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 38-Rnd Clip (Gel) | - | 8 | reloads | 1.7 | 4/48hrs | 119¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 38-Rnd Clip (Glazer) | - | 8 | reloads | 2.65 | 10/1wk | 290¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 38-Rnd Clip (Hi-C) | - | 8 | reloads | 1.7 | 6/1wk | 575¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 38-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.65 | 5/48hrs | 195¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 38-Rnd Clip (Incendiary) | - | 8 | reloads | 3.6 | 10/1wk | 575¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 38-Rnd Clip (Mercury) | - | 8 | reloads | 3.6 | 6/48hrs | 195¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 38-Rnd Clip (Regular) | - | 8 | reloads | 2.65 | 2/24hrs | 81¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 4-Rnd Clip (APDS) | - | 8 | reloads | 0.85 | 14/14days | 33¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 4-Rnd Clip (AV) | - | 8 | reloads | 1.15 | 16/14days | 85¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 4-Rnd Clip (Capsule) | - | 8 | reloads | 0.85 | 4/48hrs | 9¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 4-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.05 | 6/72hrs | 45¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 4-Rnd Clip (Explosive) | - | 8 | reloads | 1.05 | 3/36hrs | 25¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 4-Rnd Clip (Flechette) | - | 8 | reloads | 0.95 | 3/36hrs | 45¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 4-Rnd Clip (Gel) | - | 8 | reloads | 0.85 | 4/48hrs | 17¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 4-Rnd Clip (Glazer) | - | 8 | reloads | 0.95 | 10/1wk | 35¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 4-Rnd Clip (Hi-C) | - | 8 | reloads | 0.85 | 6/1wk | 65¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 4-Rnd Clip (Hollow Point) | - | 8 | reloads | 0.95 | 5/48hrs | 25¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 4-Rnd Clip (Incendiary) | - | 8 | reloads | 1.05 | 10/1wk | 65¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 4-Rnd Clip (Mercury) | - | 8 | reloads | 1.05 | 6/48hrs | 25¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 4-Rnd Clip (Regular) | - | 8 | reloads | 0.95 | 2/24hrs | 13¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 40-Rnd Clip (APDS) | - | 8 | reloads | 1.75 | 14/14days | 285¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 40-Rnd Clip (AV) | - | 8 | reloads | 4.75 | 16/14days | 785¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 40-Rnd Clip (Capsule) | - | 8 | reloads | 1.75 | 4/48hrs | 45¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 40-Rnd Clip (EX Explosive) | - | 8 | reloads | 3.75 | 6/72hrs | 405¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 40-Rnd Clip (Explosive) | - | 8 | reloads | 3.75 | 3/36hrs | 205¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 40-Rnd Clip (Flechette) | - | 8 | reloads | 2.75 | 3/36hrs | 405¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 40-Rnd Clip (Gel) | - | 8 | reloads | 1.75 | 4/48hrs | 125¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 40-Rnd Clip (Glazer) | - | 8 | reloads | 2.75 | 10/1wk | 305¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 40-Rnd Clip (Hi-C) | - | 8 | reloads | 1.75 | 6/1wk | 605¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 40-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.75 | 5/48hrs | 205¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 40-Rnd Clip (Incendiary) | - | 8 | reloads | 3.75 | 10/1wk | 605¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 40-Rnd Clip (Mercury) | - | 8 | reloads | 3.75 | 6/48hrs | 205¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 40-Rnd Clip (Regular) | - | 8 | reloads | 2.75 | 2/24hrs | 85¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 42-Rnd Clip (APDS) | - | 8 | reloads | 1.8 | 14/14days | 299¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 42-Rnd Clip (AV) | - | 8 | reloads | 4.95 | 16/14days | 825¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 42-Rnd Clip (Capsule) | - | 8 | reloads | 1.8 | 4/48hrs | 47¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 42-Rnd Clip (EX Explosive) | - | 8 | reloads | 3.9 | 6/72hrs | 425¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 42-Rnd Clip (Explosive) | - | 8 | reloads | 3.9 | 3/36hrs | 215¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 42-Rnd Clip (Flechette) | - | 8 | reloads | 2.85 | 3/36hrs | 425¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 42-Rnd Clip (Gel) | - | 8 | reloads | 1.8 | 4/48hrs | 131¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 42-Rnd Clip (Glazer) | - | 8 | reloads | 2.85 | 10/1wk | 320¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 42-Rnd Clip (Hi-C) | - | 8 | reloads | 1.8 | 6/1wk | 635¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 42-Rnd Clip (Hollow Point) | - | 8 | reloads | 2.85 | 5/48hrs | 215¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 42-Rnd Clip (Incendiary) | - | 8 | reloads | 3.9 | 10/1wk | 635¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 42-Rnd Clip (Mercury) | - | 8 | reloads | 3.9 | 6/48hrs | 215¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 42-Rnd Clip (Regular) | - | 8 | reloads | 2.85 | 2/24hrs | 89¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 5-Rnd Clip (APDS) | - | 8 | reloads | 0.875 | 14/14days | 40¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 5-Rnd Clip (AV) | - | 8 | reloads | 1.25 | 16/14days | 105¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 5-Rnd Clip (Capsule) | - | 8 | reloads | 0.875 | 4/48hrs | 10¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 5-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.125 | 6/72hrs | 55¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 5-Rnd Clip (Explosive) | - | 8 | reloads | 1.125 | 3/36hrs | 30¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 5-Rnd Clip (Flechette) | - | 8 | reloads | 1 | 3/36hrs | 55¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 5-Rnd Clip (Gel) | - | 8 | reloads | 0.875 | 4/48hrs | 20¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 5-Rnd Clip (Glazer) | - | 8 | reloads | 1 | 10/1wk | 43¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 5-Rnd Clip (Hi-C) | - | 8 | reloads | 0.875 | 6/1wk | 80¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 5-Rnd Clip (Hollow Point) | - | 8 | reloads | 1 | 5/48hrs | 30¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 5-Rnd Clip (Incendiary) | - | 8 | reloads | 1.125 | 10/1wk | 80¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 5-Rnd Clip (Mercury) | - | 8 | reloads | 1.125 | 6/48hrs | 30¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 5-Rnd Clip (Regular) | - | 8 | reloads | 1 | 2/24hrs | 15¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 50-Rnd Clip (APDS) | - | 8 | reloads | 2 | 14/14days | 355¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 50-Rnd Clip (AV) | - | 8 | reloads | 5.75 | 16/14days | 985¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 50-Rnd Clip (Big D | - | 8 | reloads | 5.75 | 16/14days | 1,005¥ | CC p.39 | A fireball shotgun shell: +2 Power at taser ranges with spread and choke, and it can set the target alight. |
+| 50-Rnd Clip (Bola) | - | 8 | reloads | 5.75 | 5/72hrs | 505¥ | CC p.39 | Two slugs joined by a line: +1 Power at heavy-pistol range, and it can knock the target down (resisted against full Power). |
+| 50-Rnd Clip (Capsule) | - | 8 | reloads | 2 | 4/48hrs | 55¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 50-Rnd Clip (EX Explosive) | - | 8 | reloads | 4.5 | 6/72hrs | 505¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 50-Rnd Clip (Explosive) | - | 8 | reloads | 4.5 | 3/36hrs | 255¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 50-Rnd Clip (Flare) | - | 8 | reloads | 5.75 | 4/48hrs | 130¥ | CC p.39 | Fired like a bullet, it bursts into sparks at the 60 m extreme range as a signal; as an attack it does 4M and may ignite the target. |
+| 50-Rnd Clip (Flechette) | - | 8 | reloads | 3.25 | 3/36hrs | 505¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 50-Rnd Clip (Gel) | - | 8 | reloads | 2 | 4/48hrs | 155¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 50-Rnd Clip (Glazer) | - | 8 | reloads | 3.25 | 10/1wk | 380¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 50-Rnd Clip (Hi-C) | - | 8 | reloads | 2 | 6/1wk | 755¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 50-Rnd Clip (Hollow Point) | - | 8 | reloads | 3.25 | 5/48hrs | 255¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 50-Rnd Clip (Incendiary) | - | 8 | reloads | 4.5 | 10/1wk | 755¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 50-Rnd Clip (Mercury) | - | 8 | reloads | 4.5 | 6/48hrs | 255¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 50-Rnd Clip (Regular) | - | 8 | reloads | 3.25 | 2/24hrs | 105¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 50-Rnd Clip (Shock Lock) | 1/2 Door Barrier | 8 | reloads | 4.5 | 5/48hrs | 355¥ | CC p.39 | Slugs that shatter locks and hinges: they halve a barrier's rating; against anything else they count as standard explosive rounds. |
+| 50-Rnd Clip (Stun Shells) | - | 8 | reloads | 3.25 | 3/12hrs | 130¥ | CC p.39 | Rubber-ball shells doing Stun damage; only double Impact armour reduces their Power. |
+| 6-Rnd Clip (APDS) | - | 8 | reloads | 0.9 | 14/14days | 47¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 6-Rnd Clip (AV) | - | 8 | reloads | 1.35 | 16/14days | 125¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 6-Rnd Clip (Capsule) | - | 8 | reloads | 0.9 | 4/48hrs | 11¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 6-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.2 | 6/72hrs | 65¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 6-Rnd Clip (Explosive) | - | 8 | reloads | 1.2 | 3/36hrs | 35¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 6-Rnd Clip (Flechette) | - | 8 | reloads | 1.05 | 3/36hrs | 65¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 6-Rnd Clip (Gel) | - | 8 | reloads | 0.9 | 4/48hrs | 23¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 6-Rnd Clip (Glazer) | - | 8 | reloads | 1.05 | 10/1wk | 50¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 6-Rnd Clip (Hi-C) | - | 8 | reloads | 0.9 | 6/1wk | 95¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 6-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.05 | 5/48hrs | 35¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 6-Rnd Clip (Incendiary) | - | 8 | reloads | 1.2 | 10/1wk | 95¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 6-Rnd Clip (Mercury) | - | 8 | reloads | 1.2 | 6/48hrs | 35¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 6-Rnd Clip (Regular) | - | 8 | reloads | 1.05 | 2/24hrs | 17¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 60-Rnd Clip (APDS) | - | 8 | reloads | 2.25 | 14/14days | 425¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 60-Rnd Clip (AV) | - | 8 | reloads | 6.75 | 16/14days | 1,085¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 60-Rnd Clip (Capsule) | - | 8 | reloads | 2.25 | 4/48hrs | 65¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 60-Rnd Clip (EX Explosive) | - | 8 | reloads | 5.25 | 6/72hrs | 605¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 60-Rnd Clip (Explosive) | - | 8 | reloads | 5.25 | 3/36hrs | 305¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 60-Rnd Clip (Flechette) | - | 8 | reloads | 3.75 | 3/36hrs | 605¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 60-Rnd Clip (Gel) | - | 8 | reloads | 2.25 | 4/48hrs | 185¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 60-Rnd Clip (Glazer) | - | 8 | reloads | 3.75 | 10/1wk | 455¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 60-Rnd Clip (Hi-C) | - | 8 | reloads | 2.25 | 6/1wk | 905¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 60-Rnd Clip (Hollow Point) | - | 8 | reloads | 3.75 | 5/48hrs | 305¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 60-Rnd Clip (Incendiary) | - | 8 | reloads | 5.25 | 10/1wk | 905¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 60-Rnd Clip (Mercury) | - | 8 | reloads | 5.25 | 6/48hrs | 305¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 60-Rnd Clip (Regular) | - | 8 | reloads | 3.75 | 2/24hrs | 125¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 7-Rnd Clip (APDS) | - | 8 | reloads | 0.925 | 14/14days | 54¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 7-Rnd Clip (AV) | - | 8 | reloads | 1.45 | 16/14days | 145¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 7-Rnd Clip (Capsule) | - | 8 | reloads | 0.925 | 4/48hrs | 12¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 7-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.275 | 6/72hrs | 75¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 7-Rnd Clip (Explosive) | - | 8 | reloads | 1.275 | 3/36hrs | 40¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 7-Rnd Clip (Flechette) | - | 8 | reloads | 1.1 | 3/36hrs | 75¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 7-Rnd Clip (Gel) | - | 8 | reloads | 0.925 | 4/48hrs | 26¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 7-Rnd Clip (Glazer) | - | 8 | reloads | 1.1 | 10/1wk | 58¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 7-Rnd Clip (Hi-C) | - | 8 | reloads | 0.925 | 6/1wk | 110¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 7-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.1 | 5/48hrs | 40¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 7-Rnd Clip (Incendiary) | - | 8 | reloads | 1.275 | 10/1wk | 110¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 7-Rnd Clip (Mercury) | - | 8 | reloads | 1.275 | 6/48hrs | 40¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 7-Rnd Clip (Regular) | - | 8 | reloads | 1.1 | 2/24hrs | 19¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 8-Rnd Clip (APDS) | - | 8 | reloads | 0.95 | 14/14days | 61¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| 8-Rnd Clip (AV) | - | 8 | reloads | 1.55 | 16/14days | 165¥ | CC p.37 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 8-Rnd Clip (Big D | - | 8 | reloads | 1.55 | 16/14days | 165¥ | CC p.39 | A fireball shotgun shell: +2 Power at taser ranges with spread and choke, and it can set the target alight. |
+| 8-Rnd Clip (Bola) | - | 8 | reloads | 1.55 | 5/72hrs | 85¥ | CC p.39 | Two slugs joined by a line: +1 Power at heavy-pistol range, and it can knock the target down (resisted against full Power). |
+| 8-Rnd Clip (Capsule) | - | 8 | reloads | 0.95 | 4/48hrs | 13¥ | CC p.37 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| 8-Rnd Clip (EX Explosive) | - | 8 | reloads | 1.35 | 6/72hrs | 85¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| 8-Rnd Clip (Explosive) | - | 8 | reloads | 1.35 | 3/36hrs | 45¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| 8-Rnd Clip (Flare) | - | 8 | reloads | 1.55 | 4/48hrs | 25¥ | CC p.39 | Fired like a bullet, it bursts into sparks at the 60 m extreme range as a signal; as an attack it does 4M and may ignite the target. |
+| 8-Rnd Clip (Flechette) | - | 8 | reloads | 1.15 | 3/36hrs | 85¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| 8-Rnd Clip (Gel) | - | 8 | reloads | 0.95 | 4/48hrs | 29¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| 8-Rnd Clip (Glazer) | - | 8 | reloads | 1.15 | 10/1wk | 65¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| 8-Rnd Clip (Hi-C) | - | 8 | reloads | 0.95 | 6/1wk | 125¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 8-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.15 | 5/48hrs | 45¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| 8-Rnd Clip (Incendiary) | - | 8 | reloads | 1.35 | 10/1wk | 125¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| 8-Rnd Clip (Mercury) | - | 8 | reloads | 1.35 | 6/48hrs | 45¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| 8-Rnd Clip (Regular) | - | 8 | reloads | 1.15 | 2/24hrs | 21¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| 8-Rnd Clip (Shock Lock) | 1/2 Door Barrier | 8 | reloads | 1.35 | 5/48hrs | 61¥ | CC p.39 | Slugs that shatter locks and hinges: they halve a barrier's rating; against anything else they count as standard explosive rounds. |
+| 8-Rnd Clip (Stun Shells) | - | 8 | reloads | 1.15 | 3/12hrs | 25¥ | CC p.39 | Rubber-ball shells doing Stun damage; only double Impact armour reduces their Power. |
+| AP Mortar Round B | 18D(f) | 3 | rounds | 4 | 18/2wks | 250¥ | CC p.43 | A fragmentation mortar round using the flechette rules. |
+| APDS Rnds | 1/2 Ballistic | 8 | rounds | 0.025 | 14/14days | 70¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
+| AV Assault Cannon Belt (100) | (As Weapon) | - | rounds | 0.15 | 16/2wks | 9,500¥ | CC p.40 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| AV Assault Cannon Rnds | (As Weapon) | 3 | rounds | 0.15 | 16/2wks | 1,000¥ | CC p.40 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| AV Mortar Round B | 16D | 3 | rounds | 4 | 18/3wks | 250¥ | CC p.43 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| AV Rnds | (See Rules) | 8 | rounds | 0.1 | 16/2wks | 200¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| Anti-Personnel Mine | As grenade | 8 | rounds | 2 | As grenade | 10¥ | CC p.42 | A mine whose charge equals any grenade type. |
+| Anti-Vehicle Mine | 12D | 6 | rounds | 5 | 10/1wk | 500¥ | CC p.42 | A mine using the anti-vehicle ammunition rules. |
+| Arrows | (As bow) | 3 | rounds | 0.1 | 3/36hrs | 10¥ | SR3 p.276 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| Assault Cannon Belt (100) | - | - | rounds | 0.125 | 6/3days | 4,250¥ | SR3 p.281 | This pack entry: 100 loose round(s). |
+| Assault Cannon Rnds | - | 3 | rounds | 0.125 | 5/3days | 450¥ | SR3 p.281 | This pack entry: 10 loose round(s). |
+| Barret Model 121 Rnds | 1/2 Ballistic and Barrier Ratings | 6 | rounds | 0.075 | 14/30days | 200¥ | CC p.21 | Custom Barret rounds that work like APDS: half Ballistic armour and barrier rating. |
+| Big D (Cost 200¥) | (See Rules) | 8 | rounds | 1 | 16/14days | 200¥ | CC p.39 | A fireball shotgun shell: +2 Power at taser ranges with spread and choke, and it can set the target alight. |
+| Big D (Cost 20¥) | (See Rules) | 8 | rounds | 0.1 | 16/14days | 20¥ | CC p.39 | A fireball shotgun shell: +2 Power at taser ranges with spread and choke, and it can set the target alight. |
+| Blowgun Needles (20) | (See Rules) | 8 | rounds | 0.0125 | 2/24hrs | 5¥ | CC p.31 | A pinprick used to deliver toxins; Impact armour counts double against it. |
+| Bola Rnds (1) | (See Rules) | 8 | rounds | 0.1 | 5/72hrs | 10¥ | CC p.39 | Two slugs joined by a line: +1 Power at heavy-pistol range, and it can knock the target down (resisted against full Power). |
+| Bola Rnds (10) | (See Rules) | 8 | rounds | 0.1 | 5/72hrs | 100¥ | CC p.39 | Two slugs joined by a line: +1 Power at heavy-pistol range, and it can knock the target down (resisted against full Power). |
+| Bolts | (As crossbow) | 4 | rounds | 0.05 | 5/36hrs | 5¥ | SR3 p.276 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| Capsule Rnds | (See Rules) | 8 | rounds | 0.025 | 4/48hrs | 10¥ | CC p.38 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
+| Concussion Mini-grenade | 12M Stun | 8 | rounds | 0.1 | 7/4 days | 60¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
+| Dart, Atropine | 6D | 8 | rounds | 0.01 | 5/48hrs | 620¥ | M&M p.116 | A dart loaded with atropine, a lethal toxin. |
+| Dart, Cyanide | 7D | 8 | rounds | 0.01 | 4/48hrs | 380¥ | M&M p.116 | A dart loaded with cyanide, a lethal toxin. |
+| Dart, Empty | as toxin | 8 | rounds | 0.01 | 4/48hrs | 20¥ | M&M p.116 | A bare dart, to be filled with any toxin. |
+| Dart, Fugu 5 | 3D | 8 | rounds | 0.01 | 4/72hrs | 10,020¥ | SR3 p.250 | A drug dart (see the drug's entry in the core book). |
+| Dart, Fugu 6 | 6D | 8 | rounds | 0.01 | 5/1week | 20,020¥ | SR3 p.250 | A drug dart (see the drug's entry in the core book). |
+| Dart, Fugu 8 | 8D | 8 | rounds | 0.01 | 8/2weeks | 30,020¥ | SR3 p.250 | A drug dart (see the drug's entry in the core book). |
+| Dart, Gamma-Scopolamine | 10D stun | 8 | rounds | 0.01 | 8/2weeks | 320¥ | SR3 p.250 | A drug dart (see the drug's entry in the core book). |
+| Dart, Hyper | 6S stun | 8 | rounds | 0.01 | 4/48hrs | 200¥ | M&M p.119 | No damage: raises the target numbers of the victim (+4 for concentration tasks) and adds Stun if hurt. |
+| Dart, Insecticide | Special | 8 | rounds | 0.01 | 4/48hrs | 25¥ | M&M p.113 | A dart of insecticide: hurts creatures with Vulnerability (Insecticides), and is toxic to metahumans in a high dose. |
+| Dart, MAO | Special | 8 | rounds | 0.01 | 5/48hrs | 300¥ | M&M p.119 | A dart of MAO inhibitor: lowers the victim's Reaction for 10 turns less its successes. |
+| Dart, Narcoject | 6D stun | 8 | rounds | 0.01 | 4/48hrs | 170¥ | SR3 p.250 | A drug dart (see the drug's entry in the core book). |
+| Defensive AP Mini-grenade | 10S | 8 | rounds | 0.1 | 6/4 days | 60¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
+| Defensive HE Mini-grenade | 10S | 8 | rounds | 0.1 | 6/4 days | 60¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
+| Duel Charge Round B | (Special) | 3 | rounds | 5 | 18/3wks | 500¥ | CC p.43 | The "Dual-Charge" round: two grenade types in one, any two except solar. |
+| EX Explosive Rnds | (see rules) | 8 | rounds | 0.075 | 6/72hrs | 100¥ | SR3 p.281 · Fields of Fire p.51 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
+| Explosive Rnds | (see rules) | 8 | rounds | 0.075 | 3/36hrs | 50¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
+| Flare Rnds (1) | (See Rules) | 8 | rounds | 0.1 | 4/48hrs | 3¥ | CC p.39 | Fired like a bullet, it bursts into sparks at the 60 m extreme range as a signal; as an attack it does 4M and may ignite the target. |
+| Flare Rnds (10) | (See Rules) | 8 | rounds | 0.1 | 4/48hrs | 25¥ | CC p.39 | Fired like a bullet, it bursts into sparks at the 60 m extreme range as a signal; as an attack it does 4M and may ignite the target. |
+| Flash-Pak (A) | (Special) | 12 | rounds | 0.2 | 3/36hrs | 250¥ | SR3 p.283 | A blinding flash round: +4 to the target numbers of anyone facing it (+2 with flare compensation). |
+| Flash-Pak (N) | (Special) | 12 | rounds | 0.2 | 3/36hrs | 250¥ | SR3 p.283 | A blinding flash round: +4 to the target numbers of anyone facing it (+2 with flare compensation). |
+| Flechette Rnds | (see rules) | 8 | rounds | 0.05 | 3/36hrs | 100¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
+| Gas Mini-grenade (Neuro-Stun VIII) | Special | 8 | rounds | 0.1 | 10/4 days | 120¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
+| Gel Rnds | (see rules) | 8 | rounds | 0.025 | 4/48hrs | 30¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
+| Glazer Rnds (1) | (See Rules) | 8 | rounds | 0.05 | 10/1wk | 8¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| Glazer Rnds (10) | (See Rules) | 8 | rounds | 0.05 | 10/1wk | 75¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| Gyrojet Rockets (Plus) (10) | (See Rules) | 8 | rounds | 0.2 | 14/3wks | 120¥ | CC p.40 | 6 mm rockets for a gyrojet pistol, exploding on impact with the pistol's Damage Code. |
+| Gyrojet Rockets (Stand.)(10) | (As Weapon) | 8 | rounds | 0.175 | 4/48hrs | 80¥ | CC p.40 | 6 mm rockets for a gyrojet pistol, exploding on impact with the pistol's Damage Code. |
+| Gyrojet Seeker Heads Plus.(10) | (As Rocket) | 7 | rounds | 0.025 | 15/4.5wks | 240¥ | CC p.40 | Gyrojet heads that home on a laser, microwave or radar designator (chosen when bought), fired indirectly with 2D6 scatter. |
+| Gyrojet Seeker Heads Stand(10) | (As Rocket) | 7 | rounds | 0.025 | 5/72hrs | 160¥ | CC p.40 | Gyrojet heads that home on a laser, microwave or radar designator (chosen when bought), fired indirectly with 2D6 scatter. |
+| HE Mortar Round B | 18D | 3 | rounds | 4 | 18/2wks | 200¥ | CC p.43 | A standard high-explosive mortar blast. |
+| Hi-C Plastic Rnds | (See Rules) | 9 | rounds | 0.025 | 6/1wk | 150¥ | CC p.38 | Plastic rounds no metal detector sees. |
+| Hollow Point Rnds | (See Rules) | 8 | rounds | 0.05 | 5/48hrs | 50¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
+| Incendiary Rnds | (See Rules) | 8 | rounds | 0.075 | 10/1wk | 150¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
+| Incendiary Round B | (Special) | 3 | rounds | 4 | 18/2wks | 150¥ | CC p.43 | A mortar round using the incendiary grenade rules, with a 20 m radius. |
+| Mercury Rnds | (See Rules) | 8 | rounds | 0.075 | 6/48hrs | 50¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
+| Micro Flares | 6M | 10 | rounds | 0 | Always | 75¥ | SR3 p.295 | Fired like a bullet, it bursts into sparks at the 60 m extreme range as a signal; as an attack it does 4M and may ignite the target. |
+| Net Rnds (Large) | (See Rules) | 5 | rounds | 7.5 | 4/48hrs | 3,000¥ | CC p.40 | Ammunition for a net gun; the normal size fits both sizes of gun, the large only the large gun. |
+| Net Rnds (Normal) | (See Rules) | 7 | rounds | 5 | 4/48hrs | 1,500¥ | CC p.40 | Ammunition for a net gun; the normal size fits both sizes of gun, the large only the large gun. |
+| Offensive AP Mini-grenade | 10S | 8 | rounds | 0.1 | 6/4 days | 60¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
+| Offensive HE Mini-grenade | 10S | 8 | rounds | 0.1 | 6/4 days | 60¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
+| Pistol Bolts | (As pistol crossbow) | 6 | rounds | 0.04 | 4/36hrs | 3¥ | CC p.13 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| Ranger-X Arrows | As bow | 4 | rounds | 0.08 | 4/36hrs | 18¥ | CC p.13 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| Regular Rnds | - | 8 | rounds | 0.05 | 2/24hrs | 20¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| Seeker Round B | (As Round) | - | rounds | 0.5 | +2/+1wk | 1,000¥ | CC p.43 | A mortar round that homes on a designator and allows indirect fire; any round can be bought as a seeker. |
+| Shock Lock Rnds (1) | (See Rules) | 8 | rounds | 0.075 | 5/48hrs | 7¥ | CC p.39 | Slugs that shatter locks and hinges: they halve a barrier's rating; against anything else they count as standard explosive rounds. |
+| Shock Lock Rnds (10) | (See Rules) | 8 | rounds | 0.075 | 5/48hrs | 70¥ | CC p.39 | Slugs that shatter locks and hinges: they halve a barrier's rating; against anything else they count as standard explosive rounds. |
+| Smoke (IR) Mini-grenade | -- | 8 | rounds | 0.1 | 6/48 hrs | 80¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
+| Smoke (IR) Mortar Round | - | 3 | rounds | 3.5 | 18/3wks | 200¥ | CC p.43 | A smoke mortar round whose hot particles also blot out thermographic vision. |
+| Smoke Mini-grenade | -- | 8 | rounds | 0.1 | 5/24 hrs | 60¥ | SR3 p.283 | A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). |
+| Smoke Mortar Round | - | 3 | rounds | 3.5 | 18/2wks | 175¥ | CC p.43 | A mortar round that lays a 15 m smoke cloud for about 4 minutes. |
+| Solar Mortar Round B | (Special) | 3 | rounds | 3.5 | 18/2wks | 200¥ | CC p.43 | A mortar flare: +8 to vision target numbers at impact (−1 per 5 m), and it cancels darkness modifiers to 40 m for about 5 minutes. |
+| Speargun Spears | (As Weapon) | 8 | rounds | 10 | 2/24hrs | 500¥ | CC p.40 | Metal javelins with a line ring for retrieval; also good against Awakened sea creatures. |
+| Splash Mortar Round B | (Special) | 3 | rounds | 5 | 18/1wk | 300¥ | CC p.43 | A mortar round that sprays 3 L of chemical (30 doses) over 10 m; the chemical is bought separately. |
+| Stun Rnds (1) | (As Weapon)Stun | 8 | rounds | 0.05 | 3/12hrs | 3¥ | CC p.39 | Rubber-ball shells doing Stun damage; only double Impact armour reduces their Power. |
+| Stun Rnds (10) | (As Weapon)Stun | 8 | rounds | 0.05 | 3/12hrs | 25¥ | CC p.39 | Rubber-ball shells doing Stun damage; only double Impact armour reduces their Power. |
+| Taser Darts | special | 3 | rounds | 0.05 | 6/36hrs | 5¥ | SR3 p.281 | Replacement darts for a taser (a dart on a 15 m wire). |
+| Tracer Rnds (10) | (see rules) | 8 | rounds | 0.05 | 3/24hrs | 75¥ | SR3 p.281 | Tracer rounds go one in three in a full-auto-only weapon's clip. |
+| Tracker AOD | (See Rules) | 8 | rounds | 0.1 | 1/1wk | 200¥ | CC p.38 | Lodges a transponder in the target so it can be followed. |
+| Tracker Rnds (AOD) | (See Rules) | 8 | rounds | 0.1 | Rating/1wk | 0¥ | CC p.38 | Lodges a transponder in the target so it can be followed. |
+| Tracker Rnds (Standard) | (See Rules) | 8 | rounds | 0.1 | Rating/1wk | 0¥ | CC p.38 | Lodges a transponder in the target so it can be followed. |
+| Tracker Standard | (See Rules) | 8 | rounds | 0.1 | 1/1wk | 300¥ | CC p.38 | Lodges a transponder in the target so it can be followed. |
+| Trapdoor Smart Mine | 14D | 8 | rounds | 15 | 14/21days | 10,000¥ | CC p.42 | A smart mine (Sensor 4, Pilot 2, 500 m scan) that fires one anti-vehicle submunition up to 100 m, Pilot standing in for Gunnery. |
+| White Phosphorus Round B | 15S/12L | 3 | rounds | 4 | 18/2wks | 350¥ | CC p.43 | Works like the white phosphorus grenade with higher damage codes: a blast, then burning chemical keeps hurting. |

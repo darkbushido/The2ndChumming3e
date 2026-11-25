@@ -13,33 +13,33 @@ Programs (Matrix Defragged) in the system's compendium packs. 30 entries, genera
 
 | Name | Category | Type | Rating | Size (Mp) | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Analyze | Offensive | Program | 0 | 0 | Matrix Defragged p.30 |  |
-| Armor | Operational | Program | 0 | 0 | Matrix Defragged p.30 |  |
-| Attack | Combat | Program | 0 | 0 | Matrix Defragged p.30 |  |
-| Baby Monitor | Operational | Program | 0 | 0 | Matrix Defragged p.30 |  |
-| Biofeedback Filtering | Operational | Program | 0 | 0 | Matrix Defragged p.30 |  |
-| Browse | Offensive | Program | 0 | 0 | Matrix Defragged p.30 |  |
-| Decrypt | Offensive | Program | 0 | 0 | Matrix Defragged p.30 |  |
-| Dewormer |  | Protocol | 0 | 0 | Matrix Defragged p.29 |  |
-| Encrypt | Operational | Program | 0 | 0 | Matrix Defragged p.30 |  |
-| Evasion | Operational | Program | 0 | 0 | Matrix Defragged p.31 |  |
-| Exploit | Offensive | Program | 0 | 0 | Matrix Defragged p.29 |  |
-| Jackpot | Offensive | Program | 0 | 0 | Matrix Defragged p.31 |  |
-| Jamboree | Offensive | Program | 0 | 0 | Matrix Defragged p.31 |  |
-| Kill Switch | Offensive | Program | 0 | 0 | Matrix Defragged p.31 |  |
-| Lock-On | Offensive | Program | 0 | 0 | Matrix Defragged p.31 |  |
-| Medic | Offensive | Program | 0 | 0 | Matrix Defragged p.31 |  |
-| Mirrors | Defensive | Program | 0 | 0 | Matrix Defragged p.31 |  |
-| Nexus |  | Protocol | 0 | 0 | Matrix Defragged p.29 |  |
-| Passcode |  | Passcode | 1 | 0 | Matrix Defragged p.28 |  |
-| Read/Write | Offensive | Program | 0 | 0 | Matrix Defragged p.31 |  |
-| Redirect | Defensive | Program | 0 | 0 | Matrix Defragged p.29 |  |
-| Saboteur | Operational | Program | 0 | 0 | Matrix Defragged p.32 |  |
-| Shadownet |  | Protocol | 0 | 0 | Matrix Defragged p.29 |  |
-| Shield | Operational | Program | 0 | 0 | Matrix Defragged p.32 |  |
-| Signal Booster | Offensive | Program | 0 | 0 | Matrix Defragged p.32 |  |
-| Sleaze | Operational | Program | 0 | 0 | Matrix Defragged p.32 |  |
-| Slow | Combat | Program | 0 | 0 | Matrix Defragged p.32 |  |
-| Smoke Screen | Defensive | Program | 0 | 0 | Matrix Defragged p.32 |  |
-| Snoop | Offensive | Program | 0 | 0 | Matrix Defragged p.32 |  |
-| Suppression | Operational | Program | 0 | 0 | Matrix Defragged p.32 |  |
+| Analyze | Offensive | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Search and Render" prompt, multiplier 3. |
+| Armor | Operational | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Operational program, effect: Damage Soak, used with the "Attack an Icon (Defense)" prompt, multiplier 3, degradable. |
+| Attack | Combat | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Combat program, effect: Damage, used with the "Attack an Icon" prompt, multiplier 0. |
+| Baby Monitor | Operational | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Operational program, effect: Information, used with the "Scrub Datastream" prompt, multiplier 3, degradable. |
+| Biofeedback Filtering | Operational | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Operational program, effect: Damage Soak, used with the "Attack an Icon (Defense)" prompt, multiplier 3, degradable. |
+| Browse | Offensive | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Index Data Store, Index Subscribed Devices, Index Users and Scheduling" prompt, multiplier 1. |
+| Decrypt | Offensive | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Crack Protections (Encryption)" prompt, multiplier 4. |
+| Dewormer |  | Protocol | 0 | 0 | Matrix Defragged p.29 | A Matrix Defragged program — effect: Purge IC, multiplier 3. |
+| Encrypt | Operational | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Operational program, effect: Apply Protection, used with the "Configure Protections" prompt, multiplier 3. |
+| Evasion | Operational | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Operational program, effect: Stealth, used with the "Toggle Visibility" prompt, multiplier 4, degradable. |
+| Exploit | Offensive | Program | 0 | 0 | Matrix Defragged p.29 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Access Node" prompt, multiplier 5, degradable. |
+| Jackpot | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Siphon Paydata" prompt, multiplier 5, degradable. |
+| Jamboree | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Jam Signal" prompt, multiplier 1. |
+| Kill Switch | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Crack Protections (Databomb)" prompt, multiplier 5. |
+| Lock-On | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction + Link-Lock, used with the "Trace Signal" prompt, multiplier 6. |
+| Medic | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Repair an Icon" prompt, multiplier 4, degradable. |
+| Mirrors | Defensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Defensive program, effect: TN Reduction, used with the "Defense vs System Sweep / Authenticate" prompt, multiplier 4, degradable. |
+| Nexus |  | Protocol | 0 | 0 | Matrix Defragged p.29 | A Matrix Defragged program — effect: TN Reduction, multiplier 4. |
+| Passcode |  | Passcode | 1 | 0 | Matrix Defragged p.28 | A Matrix Defragged program — multiplier 1. |
+| Read/Write | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Access Datafile, Duplicate/Download Datafile, Edit/Upload Datafile" prompt, multiplier 2. |
+| Redirect | Defensive | Program | 0 | 0 | Matrix Defragged p.29 | A Matrix Defragged program — Defensive program, effect: TN Increase (Enemy), used with the "Defense vs Trace Signal" prompt, multiplier 5, degradable. |
+| Saboteur | Operational | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Operational program, effect: Apply Protection, used with the "Configure Protections" prompt, multiplier 4. |
+| Shadownet |  | Protocol | 0 | 0 | Matrix Defragged p.29 | A Matrix Defragged program — effect: Delay Convergence, multiplier 5. |
+| Shield | Operational | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Operational program, effect: Hardware Protection, used with the "Defense vs IC Special Abilities" prompt, multiplier 3, degradable. |
+| Signal Booster | Offensive | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Send Transmission" prompt, multiplier 1. |
+| Sleaze | Operational | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Operational program, effect: Barrier Bypass, used with the "Movement" prompt, multiplier 4, degradable. |
+| Slow | Combat | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Combat program, effect: Initiative Reduction, used with the "Attack an Icon" prompt, multiplier 4. |
+| Smoke Screen | Defensive | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Defensive program, effect: TN Increase (Enemy), used with the "Defense vs Search and Render" prompt, multiplier 4, degradable. |
+| Snoop | Offensive | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Tap Datastream, Spoof Datastream" prompt, multiplier 3. |
+| Suppression | Operational | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Operational program, effect: Overwatch Prevention, used with the "Attack an Icon (On Crash)" prompt, multiplier 5, degradable. |
