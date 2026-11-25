@@ -54,6 +54,7 @@ import { OrthodoxMode } from './data/orthodox-mode.mjs';
 import { ExampleCharacterArt } from './data/example-character-art.mjs';
 import { SpiritArt } from './data/spirit-art.mjs';
 import { CharacterPackMerge } from './data/character-pack-merge.mjs';
+import { SpellDescriptions } from './data/spell-descriptions.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -820,6 +821,20 @@ const MIGRATIONS = [
      * which accepts either pack name. World actors and unlinked tokens. Idempotent.
      */
     fixActor: actor => CharacterPackMerge.fixActor(actor),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Every pack spell explains itself: what it does, how it resolves, its duration (Permanent spells held for the base time), Drain, and what the system automates',
+    /**
+     * Players read Heal as a one-shot and healed nothing (game session, 0.9.1). Rule in `SpellDescriptions`
+     * (`scripts/data/spell-descriptions.mjs`, pure, tested) — the same builder `tools/write-spell-descriptions.mjs` ran over the packs.
+     *
+     * ⚠ **This OVERWRITES, and argues for it:** only a spell whose description is still blank or EXACTLY one of the curator notes
+     * the old packs shipped (kept in the new text), and only one the table knows by name and book. A GM's own text is never touched.
+     * World items, actors' spells and unlinked tokens; idempotent (the new text is neither blank nor a shipped note).
+     */
+    fixItem: item => SpellDescriptions.fixItem(item),
   },
 
 ];
