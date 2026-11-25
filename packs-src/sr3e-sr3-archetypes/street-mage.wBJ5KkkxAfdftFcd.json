@@ -361,7 +361,7 @@
         "availability": "6/7days",
         "streetIndex": "1",
         "bookPage": "sr3.305",
-        "description": "<p><strong>KarmaCost:</strong> 0</p>",
+        "description": "<p><strong>KarmaCost:</strong> 0</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.305): Magical equipment: a library, lodge or conjuring materials give the Force or Rating of support for conjuring, sorcery or enchanting. The rating limits the spirit Force or spell it can help with.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -846,7 +846,7 @@
         "availability": "Always",
         "streetIndex": ".8",
         "bookPage": "sr3.290",
-        "description": "<p><strong>Mag:</strong> 50x</p>",
+        "description": "<p><strong>Mag:</strong> 50x</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.290): Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. The printed entry gives any numbers (Strength rating, depth, duration, Power).</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1081,7 +1081,7 @@
         "availability": "6/48hrs",
         "streetIndex": "2",
         "bookPage": "sr3.290",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.290): Radio, link or sensor gear. The Rating is its range, power or signal strength; it joins the user to a device or extends a signal, and is opposed by the Rating of any jamming.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "8P-U"
       },
       "effects": [],
@@ -1269,7 +1269,7 @@
         "availability": "6/7days",
         "streetIndex": "1",
         "bookPage": "sr3.305",
-        "description": "<p><strong>KarmaCost:</strong> 0</p>",
+        "description": "<p><strong>KarmaCost:</strong> 0</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.305): Magical equipment: a library, lodge or conjuring materials give the Force or Rating of support for conjuring, sorcery or enchanting. The rating limits the spirit Force or spell it can help with.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1305,7 +1305,7 @@
         "availability": "Always",
         "streetIndex": "1",
         "bookPage": "sr3.287",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.287): Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. Ratings for computers and memory are in Mp.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1479,7 +1479,7 @@
         "cost": 650,
         "streetIndex": ".9",
         "bookPage": "sr3.284",
-        "notes": "",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Body armour: Ballistic 4 / Impact 2. Concealability 10. Ballistic counts against bullets and shrapnel, Impact against blows and falls.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
         "legality": "Legal"
       },
       "effects": [],

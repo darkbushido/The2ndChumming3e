@@ -147,7 +147,10 @@ export async function run(t) {
       for await (const [k, d] of db.iterator()) {
         if (!/^!items!/.test(k) || d?.flags?.The2ndChumming3e?.generatedBy !== GENERATOR) continue;
         total++;
-        if (expected.get(d._id) !== JSON.stringify(d)) drift.push(`${p.name}: ${d.name}${expected.has(d._id) ? ' differs' : ' is not produced any more'}`);
+        // The 0.9.2 gear note is appended after generation (tools/write-gear-descriptions.mjs); compare without it.
+        const bare = JSON.parse(JSON.stringify(d), (_k, v) => typeof v === 'string' ? v.replace(/
+?<div class="sr3e-gear-note">[\s\S]*?<\/div>/, '') : v);
+        if (expected.get(d._id) !== JSON.stringify(bare)) drift.push(`${p.name}: ${d.name}${expected.has(d._id) ? ' differs' : ' is not produced any more'}`);
         expected.delete(d._id);
       }
       await db.close();

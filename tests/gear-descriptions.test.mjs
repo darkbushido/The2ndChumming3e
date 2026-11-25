@@ -9,8 +9,9 @@ export const name = 'gear-descriptions';
 
 const PACKS = new URL('../packs-src/', import.meta.url);
 const COVERED = ['sr3e-sr3-armor', 'sr3e-cc-armor', 'sr3e-sr3-gear', 'sr3e-cc-gear', 'sr3e-mm-gear'];
-const items = pack => readdirSync(new URL(`${pack}/`, PACKS)).filter(f => f.endsWith('.json') && f.startsWith('!items!'))
-  .map(f => JSON.parse(readFileSync(new URL(`${pack}/${f}`, PACKS), 'utf8')).doc);
+const items = pack => readdirSync(new URL(`${pack}/`, PACKS)).filter(f => f.endsWith('.json'))
+  .map(f => JSON.parse(readFileSync(new URL(`${pack}/${f}`, PACKS), 'utf8')))
+  .filter(j => /^!items!/.test(j._key)).map(j => j.doc);
 
 export async function run(t) {
   for (const pack of COVERED) {

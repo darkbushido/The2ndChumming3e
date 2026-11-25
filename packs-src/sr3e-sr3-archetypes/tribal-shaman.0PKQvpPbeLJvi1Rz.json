@@ -431,7 +431,7 @@
         "availability": "2/48hrs",
         "streetIndex": "1",
         "bookPage": "sr3.295",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.295): Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. The printed entry gives any numbers (Strength rating, depth, duration, Power).</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1283,7 +1283,7 @@
         "availability": "5/24hrs",
         "streetIndex": "1",
         "bookPage": "sr3.305",
-        "description": "<p><strong>KarmaCost:</strong> 0</p>",
+        "description": "<p><strong>KarmaCost:</strong> 0</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.305): Magical equipment: a library, lodge or conjuring materials give the Force or Rating of support for conjuring, sorcery or enchanting. The rating limits the spirit Force or spell it can help with.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
