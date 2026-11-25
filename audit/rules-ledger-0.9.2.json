@@ -7318,7 +7318,8 @@
       ],
       "hash": "b1cbbfeb04",
       "text": "| **Characters** | [Sample Characters](sample-characters/) — every book archetype's stat block, by book |",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Navigation row linking the Sample Characters page."
     },
     {
       "id": "index.md#16",
@@ -19267,7 +19268,22 @@
       ],
       "hash": "8ae34e2fa8",
       "text": "### Permanent spells are not one-shots  *(SR3 p.178)*\n{: #permanent-spells }",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 180,
+          "printedPage": 178,
+          "quote": "Permanent spells must be maintained for a specified period"
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 85,
+          "snippet": "export const PERMANENT_BASE_TURNS = Object.freeze({ L: 5, M: 10, S: 15, D: 20 });"
+        }
+      ]
     },
     {
       "id": "magic/spellcasting.md#132",
@@ -19278,7 +19294,28 @@
       ],
       "hash": "d3fd902816",
       "text": "A Permanent spell works only while you hold it. It **stays** only once you\nhave held it long enough. The base time comes from the spell's **Drain\nLevel**:",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 180,
+          "printedPage": 178,
+          "quote": "Drain Level, as shown on the Permanent Spell Base Time table."
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 180,
+          "printedPage": 178,
+          "quote": "Permanent spells must be maintained for a specified period"
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 85,
+          "snippet": "export const PERMANENT_BASE_TURNS = Object.freeze({ L: 5, M: 10, S: 15, D: 20 });"
+        }
+      ]
     },
     {
       "id": "magic/spellcasting.md#133",
@@ -19289,7 +19326,8 @@
       ],
       "hash": "1b2e98119c",
       "text": "| Drain Level | Turns to hold it |",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Table header row."
     },
     {
       "id": "magic/spellcasting.md#134",
@@ -19300,7 +19338,22 @@
       ],
       "hash": "412f0007aa",
       "text": "| Light | 5 |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 180,
+          "printedPage": 178,
+          "quote": "Light                5 Turns"
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 85,
+          "snippet": "export const PERMANENT_BASE_TURNS = Object.freeze({ L: 5, M: 10, S: 15, D: 20 });"
+        }
+      ]
     },
     {
       "id": "magic/spellcasting.md#135",
@@ -19311,7 +19364,22 @@
       ],
       "hash": "8bda4e30f4",
       "text": "| Moderate | 10 |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 180,
+          "printedPage": 178,
+          "quote": "Moderate             10 Turns"
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 85,
+          "snippet": "export const PERMANENT_BASE_TURNS = Object.freeze({ L: 5, M: 10, S: 15, D: 20 });"
+        }
+      ]
     },
     {
       "id": "magic/spellcasting.md#136",
@@ -19322,7 +19390,22 @@
       ],
       "hash": "cec6a655dc",
       "text": "| Serious | 15 |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 180,
+          "printedPage": 178,
+          "quote": "Serious              15 Turns"
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 85,
+          "snippet": "export const PERMANENT_BASE_TURNS = Object.freeze({ L: 5, M: 10, S: 15, D: 20 });"
+        }
+      ]
     },
     {
       "id": "magic/spellcasting.md#137",
@@ -19333,7 +19416,22 @@
       ],
       "hash": "bca73b133d",
       "text": "| Deadly | 20 |",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 180,
+          "printedPage": 178,
+          "quote": "Deadly               20 Turns"
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 85,
+          "snippet": "export const PERMANENT_BASE_TURNS = Object.freeze({ L: 5, M: 10, S: 15, D: 20 });"
+        }
+      ]
     },
     {
       "id": "magic/spellcasting.md#138",
@@ -19344,7 +19442,28 @@
       ],
       "hash": "551b97bf15",
       "text": "- Any Sorcery successes you put on **time** divide the base time. Those\n  successes don't count toward the effect.",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 180,
+          "printedPage": 178,
+          "quote": "the base time by the number of successes allocated to determine"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 180,
+          "printedPage": 178,
+          "quote": "the base time do not count toward the spell's effect."
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 98,
+          "snippet": "const t = Math.max(1, Math.floor(base / Math.max(1, Number(successesOnTime) || 1)));"
+        }
+      ]
     },
     {
       "id": "magic/spellcasting.md#139",
@@ -19355,7 +19474,22 @@
       ],
       "hash": "3a37f845a1",
       "text": "- **Stop sustaining early and the whole effect vanishes**, as with any\n  sustained spell. Nothing is kept part-way.",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 180,
+          "printedPage": 178,
+          "quote": "before the required time has passed, its effects disappear, the"
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 127,
+          "snippet": "+ `Drop it sooner and the effect vanishes completely"
+        }
+      ]
     },
     {
       "id": "magic/spellcasting.md#140",
@@ -19366,7 +19500,33 @@
       ],
       "hash": "9e1e60bc3a",
       "text": "- After the time is up, drop it. The effect is now permanent, and the +2\n  goes away.",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 180,
+          "printedPage": 178,
+          "quote": "of time, then their effects become permanent."
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 180,
+          "printedPage": 178,
+          "quote": "Characters sustaining spells have a +2 target modifier per"
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 127,
+          "snippet": "Once the time is up, drop it: the effect stays for good"
+        },
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 27,
+          "snippet": "/** The TN modifier for sustaining — +2 per spell the character concentrates on. */"
+        }
+      ]
     },
     {
       "id": "magic/spellcasting.md#141",
@@ -19377,7 +19537,28 @@
       ],
       "hash": "0208550006",
       "text": "**Heal and Treat** *(SR3 p.193–194)* are Permanent:",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 195,
+          "printedPage": 193,
+          "quote": "Type: M � Target: 10 - Essence � Duration: P � Drain: (Wound"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 195,
+          "printedPage": 193,
+          "quote": "Type: M � Target: 10 - Essence � Duration: P � Drain: -1(Wound"
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 79,
+          "snippet": " * exactly as a sustained spell's. Heal and Treat are Permanent (SR3 p.193-194)"
+        }
+      ]
     },
     {
       "id": "magic/spellcasting.md#142",
@@ -19388,7 +19569,23 @@
       ],
       "hash": "f8dab1e48b",
       "text": "- Their Drain Level is the patient's **wound level**, so healing a Serious\n  wound means holding the spell for 15 turns.",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 196,
+          "printedPage": 194,
+          "quote": "of the spell is equal to the subject's Wound Level when the"
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 96,
+          "snippet": "const base = PERMANENT_BASE_TURNS[String(level ?? '').toUpperCase()];"
+        }
+      ],
+      "note": "Heal's Drain is (Wound Level); Treat's is -1(Wound Level) — the letter, which sets the base time, is the wound level for both."
     },
     {
       "id": "magic/spellcasting.md#143",
@@ -19399,7 +19596,33 @@
       ],
       "hash": "e20fc6389e",
       "text": "- **Treat** must be cast within an hour of the injury, but needs only half\n  the time.",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 196,
+          "printedPage": 194,
+          "quote": "Treat must be applied within one hour of injury, but it takes"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 196,
+          "printedPage": 194,
+          "quote": "only half the normal time (round down) to become permanent."
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 99,
+          "snippet": "return treat ? Math.max(1, Math.floor(t / 2)) : t;"
+        },
+        {
+          "file": "scripts/SR3EHealing.js",
+          "line": 690,
+          "snippet": "${chk('withinHour', 'Within one hour of the injury', true, 'Treat has no effect after that')}"
+        }
+      ]
     },
     {
       "id": "magic/spellcasting.md#144",
@@ -19410,7 +19633,22 @@
       ],
       "hash": "69080102d8",
       "text": "- A caster who lets go early has healed **nothing**.",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 180,
+          "printedPage": 178,
+          "quote": "before the required time has passed, its effects disappear, the"
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/data/sustaining.mjs",
+          "line": 127,
+          "snippet": "Drop it sooner and the effect vanishes completely${healing ? ' — the patient heals nothing' : ''}"
+        }
+      ]
     },
     {
       "id": "magic/spellcasting.md#145",
@@ -19421,7 +19659,22 @@
       ],
       "hash": "ea84b1eaaa",
       "text": "- A character can be healed by magic only **once per set of injuries**.",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 196,
+          "printedPage": 194,
+          "quote": "cally healed once for any single set of injuries."
+        }
+      ],
+      "code": [
+        {
+          "file": "scripts/SR3EHealing.js",
+          "line": 535,
+          "snippet": "only once per set of injuries (p.194)' : 'Treat within 1 hour; Heal any time; once only'"
+        }
+      ]
     },
     {
       "id": "magic/spellcasting.md#146",
@@ -19432,7 +19685,8 @@
       ],
       "hash": "b082f2a443",
       "text": "In Foundry, the cast card spells this out under the 🔒 Sustain button, and so\ndoes the spell's own sheet.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Describes where the Foundry UI shows the note (cast card and spell sheet) — no book rule; verified live 2026-11-24."
     },
     {
       "id": "magic/spellcasting.md#147",
@@ -70468,7 +70722,8 @@
       ],
       "hash": "5c7d924377",
       "text": "| **QSR** | *Shadowrun Quick Start Rules* |",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Book-code list entry (QSR = Quick Start Rules); names a source, states no rule."
     },
     {
       "id": "sources.md#15",
