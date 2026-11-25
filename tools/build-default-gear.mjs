@@ -49,6 +49,7 @@ import { ModFor } from '../scripts/data/mod-for.mjs';
 import { replaceFamilies } from './lib/collapsed-mods.mjs';
 import { fillLegality } from './lib/legality-fill.mjs';
 import { ModEffects } from '../scripts/data/mod-effects.mjs';
+import { ModDescriptions } from '../scripts/data/mod-descriptions.mjs';
 
 /**
  * Rated families whose levels two books print, so upstream files them in two packs — collapsed into ONE document in
@@ -533,6 +534,8 @@ export async function plan(manifest, shippedNames) {
   for (const [, g] of byPack) for (const d of g.docs) {
     const delta = ModEffects.fillDelta(d);
     if (delta) for (const [path, value] of Object.entries(delta)) setPath(d, path, value);
+    // What each weapon accessory does at the table and in this system (TODO 320).
+    if (d.system && 'description' in d.system) d.system.description = ModDescriptions.withNote(d);
   }
   report.written = {};
   for (const [, g] of byPack) for (const d of g.docs) bump(report.written, `${g.book} ${d.type}`);
