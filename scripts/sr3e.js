@@ -2357,6 +2357,15 @@ async function _sr3eQuickAttack(actor) {
   if (item) _sr3eFireWeapon(item);
 }
 
+// Token HUD: core's enter/exit combat toggle moves to the LEFT column (maintainer, 2026-11-24) — beside the
+// Attack button, where it is reached for. Moved, not copied: core's own click handler goes with it.
+Hooks.on('renderTokenHUD', (_hud, html) => {
+  const el = html instanceof HTMLElement ? html : html?.[0];
+  const toggle = el?.querySelector('.col.right [data-action="combat"]');
+  const left = el?.querySelector('.col.left');
+  if (toggle && left) left.appendChild(toggle);
+});
+
 // Token HUD: add an Attack button on owned character/npc tokens.
 Hooks.on('renderTokenHUD', (hud, html) => {
   const actor = hud.object?.actor;
