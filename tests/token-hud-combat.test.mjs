@@ -9,5 +9,7 @@ export async function run(t) {
     src.includes(`querySelector('.col.right [data-action="combat"]')`));
   t.ok('…and MOVES it into the left column (appendChild keeps core\'s action wiring)',
     /const left = el\?\.querySelector\('\.col\.left'\);\s*if \(toggle && left\) left\.appendChild\(toggle\);/.test(src));
+  t.ok('the Attack button goes to the RIGHT column, with Target, opposite the combat toggle',
+    /sr3e-attack-hud[\s\S]{0,600}?const col = el\.querySelector\('\.col\.right'\)/.test(src));
   t.ok('it is never cloned (a copy would lose core\'s click handling)', !/data-action="combat"[^\n]*cloneNode/.test(src));
 }
