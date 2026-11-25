@@ -23,7 +23,7 @@
       "availability": "4/4days",
       "streetIndex": "1.25",
       "bookPage": "sr3.296",
-      "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 3</p>",
+      "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 3</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.296): A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. A general chip costs more than a specialised one.</p><p><strong>In this system:</strong> Automated: a chip is gear — price, weight (carried), Availability and Legality; its Rating is stored. By hand: whether the chip is slotted, and what its skill or knowledge lets the character do — the GM applies it.</p></div>",
       "legality": "Legal"
     }
   },

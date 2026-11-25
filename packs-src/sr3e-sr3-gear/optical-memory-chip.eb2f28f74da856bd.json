@@ -23,7 +23,7 @@
       "availability": "Always",
       "streetIndex": "1",
       "bookPage": "sr3.296",
-      "description": "<p><strong>Type:</strong> Mem<br><strong>Memory:</strong> 50</p>",
+      "description": "<p><strong>Type:</strong> Mem<br><strong>Memory:</strong> 50</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.296): Optical storage: its size in Mp is its Rating.</p><p><strong>In this system:</strong> Automated: its size in Mp is stored as the item's Rating; price, weight and Legality are tracked. By hand: what is stored on it.</p></div>",
       "legality": "Legal"
     }
   },
