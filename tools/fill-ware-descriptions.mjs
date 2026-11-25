@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 /**
-/**
  * Append what each cyberware, bioware, drug and medical item does — at the table and in this system — to its description in
  * `packs-src/` · TODO NNN. The rules are `WareDescriptions` in `scripts/data/ware-descriptions.mjs`; owned copies get the same
- * note from the 0.9.2 migration. The ten ware Item packs below, plus items embedded in any Actor pack (archetypes, contacts).
+ * note from the 0.9.2 migration. The ten ware Item packs below, only. Embedded copies (archetypes — builder output — and contacts) get the note from the migration, not here.
  *
  *   node tools/fill-ware-descriptions.mjs           edit packs-src, then `npm run packs:build`
  *   node tools/fill-ware-descriptions.mjs --check   report only, exit 1 if any note is missing or stale — changes nothing
@@ -27,7 +26,7 @@ for (const pack of readdirSync(join(ROOT, 'packs-src'))) {
   const entries = readSourceDir(dir);
   let changed = 0;
   for (const [key, doc] of entries) {
-    if (!(key.startsWith('!actors.items!') || (key.startsWith('!items!') && WARE_PACKS.includes(pack)))) continue;
+    if (!(key.startsWith('!items!') && WARE_PACKS.includes(pack))) continue;
     const before = String(doc?.system?.description ?? '');
     const after = WareDescriptions.withNote(doc, before);
     if (after === before) continue;
