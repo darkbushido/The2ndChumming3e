@@ -14,7 +14,7 @@
       "cost": 300,
       "streetIndex": ".5",
       "bookPage": "cc.49",
-      "notes": "Impact +1 (additive modifier)",
+      "notes": "Impact +1 (additive modifier)\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (CC p.49): A helmet: Ballistic 0 / Impact 1. It adds to body armour in full and does not count as layering.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
       "legality": "Legal"
     },
     "effects": []

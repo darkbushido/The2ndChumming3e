@@ -386,7 +386,7 @@
         "availability": "5/48hrs",
         "streetIndex": "2",
         "bookPage": "sr3.288",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.288): Tools for a Build/Repair skill. A kit lets a character work on the job, a shop works faster with a smaller target-number penalty, and a facility is the full setup. Each step up cuts the penalty and the time.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -456,7 +456,7 @@
         "availability": "Always",
         "streetIndex": "1",
         "bookPage": "sr3.287",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.287): Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. Ratings for computers and memory are in Mp.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -628,7 +628,7 @@
         "availability": "8/72hrs",
         "streetIndex": "3",
         "bookPage": "sr3.288",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.288): Tools for a Build/Repair skill. A kit lets a character work on the job, a shop works faster with a smaller target-number penalty, and a facility is the full setup. Each step up cuts the penalty and the time.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -698,7 +698,7 @@
         "availability": "5/48hrs",
         "streetIndex": "2",
         "bookPage": "sr3.288",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.288): Tools for a Build/Repair skill. A kit lets a character work on the job, a shop works faster with a smaller target-number penalty, and a facility is the full setup. Each step up cuts the penalty and the time.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -768,7 +768,7 @@
         "availability": "6/8days",
         "streetIndex": "1.5",
         "bookPage": "sr3.292",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "6P-V"
       },
       "effects": [],
@@ -1126,7 +1126,7 @@
         "availability": "Always",
         "streetIndex": ".75",
         "bookPage": "sr3.287",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.287): Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. Ratings for computers and memory are in Mp.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1162,7 +1162,7 @@
         "availability": "Always",
         "streetIndex": "1",
         "bookPage": "sr3.287",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.287): Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. Ratings for computers and memory are in Mp.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1198,7 +1198,7 @@
         "availability": "6/24hrs",
         "streetIndex": "2",
         "bookPage": "sr3.290",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.290): A detector or locator. The Rating is rolled against the thing it looks for (a chemical, a metal mass, a cyberware signature, a bug, a print): more successes give a clearer reading, and a better-hidden target needs a higher Rating.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1234,7 +1234,7 @@
         "availability": "8/72hrs",
         "streetIndex": "3",
         "bookPage": "sr3.288",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.288): Tools for a Build/Repair skill. A kit lets a character work on the job, a shop works faster with a smaller target-number penalty, and a facility is the full setup. Each step up cuts the penalty and the time.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1338,7 +1338,7 @@
         "availability": "8/10days",
         "streetIndex": "3",
         "bookPage": "sr3.294",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.294): A magnetic lock: the type sets its Rating (I = 1 up to IV = 10, with biometric versions of III and IV). A Rating-N lock is opened by an electronics test against that Rating or by a passkey of at least that Rating; biometric versions also need a matching print.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "4P-V"
       },
       "effects": [],
@@ -1580,7 +1580,7 @@
         "availability": "8/2wks",
         "streetIndex": "3",
         "bookPage": "sr3.294",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.294): Cracks keypad locks: a Rating-N sequencer works through a code of that strength, and a lock of higher Rating stands against it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "4P-V"
       },
       "effects": [],
@@ -1752,7 +1752,7 @@
         "availability": "5/48hrs",
         "streetIndex": "2",
         "bookPage": "sr3.290",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.290): Radio, link or sensor gear. The Rating is its range, power or signal strength; it joins the user to a device or extends a signal, and is opposed by the Rating of any jamming.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "8P-U"
       },
       "effects": [],
@@ -1825,7 +1825,7 @@
         "cost": 900,
         "streetIndex": ".75",
         "bookPage": "sr3.284",
-        "notes": "<p>dwarf-modified</p>",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Body armour: Ballistic 5 / Impact 3. Concealability 6. Ballistic counts against bullets and shrapnel, Impact against blows and falls.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
         "legality": "Legal"
       },
       "effects": [],

@@ -581,7 +581,7 @@
         "cost": 750,
         "streetIndex": ".75",
         "bookPage": "sr3.284",
-        "notes": "",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Body armour: Ballistic 0 / Impact 2. Ballistic counts against bullets and shrapnel, Impact against blows and falls.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -693,7 +693,7 @@
         "availability": "6/14days",
         "streetIndex": "2",
         "bookPage": "sr3.292",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): A detector or locator. The Rating is rolled against the thing it looks for (a chemical, a metal mass, a cyberware signature, a bug, a print): more successes give a clearer reading, and a better-hidden target needs a higher Rating.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "4P-U"
       },
       "effects": [],
@@ -771,7 +771,7 @@
         "availability": "5/48hrs",
         "streetIndex": "2",
         "bookPage": "sr3.290",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.290): Radio, link or sensor gear. The Rating is its range, power or signal strength; it joins the user to a device or extends a signal, and is opposed by the Rating of any jamming.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "8P-U"
       },
       "effects": [],
@@ -955,7 +955,7 @@
         "availability": "4/1week",
         "streetIndex": "2",
         "bookPage": "sr3.290",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.290): Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "8P-U"
       },
       "effects": [],
@@ -1382,7 +1382,7 @@
         "cost": 650,
         "streetIndex": ".9",
         "bookPage": "sr3.284",
-        "notes": "",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Body armour: Ballistic 4 / Impact 2. Concealability 10. Ballistic counts against bullets and shrapnel, Impact against blows and falls.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1638,7 +1638,7 @@
         "cost": 1000,
         "streetIndex": "1",
         "bookPage": "sr3.284",
-        "notes": "",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Everyday clothing with no real protection (Ballistic 0 / Impact 0) — style or a status item. It can be worn under armour; armour mods on it are held to the low clothing limit.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1712,7 +1712,7 @@
         "availability": "6/48hrs",
         "streetIndex": "2",
         "bookPage": "sr3.292",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "8P-U"
       },
       "effects": [],
@@ -1782,7 +1782,7 @@
         "availability": "5/72hrs",
         "streetIndex": "1.5",
         "bookPage": "sr3.292",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): Electronic countermeasures: a jammer or white-noise unit fouls radio or audio nearby; ECCM is the counter that cuts through it. The two are opposed by Rating.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "8P-U"
       },
       "effects": [],
@@ -1954,7 +1954,7 @@
         "availability": "6/48hrs",
         "streetIndex": "1.5",
         "bookPage": "sr3.292",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): A detector or locator. The Rating is rolled against the thing it looks for (a chemical, a metal mass, a cyberware signature, a bug, a print): more successes give a clearer reading, and a better-hidden target needs a higher Rating.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "5P-V"
       },
       "effects": [],
@@ -1990,7 +1990,7 @@
         "availability": "Always",
         "streetIndex": "1",
         "bookPage": "sr3.287",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.287): Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. Ratings for computers and memory are in Mp.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],

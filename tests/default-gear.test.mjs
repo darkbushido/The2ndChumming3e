@@ -147,11 +147,14 @@ export async function run(t) {
       for await (const [k, d] of db.iterator()) {
         if (!/^!items!/.test(k) || d?.flags?.The2ndChumming3e?.generatedBy !== GENERATOR) continue;
         total++;
-        // 0.9.2: a ware description note (WareDescriptions) is appended after the build; the build's own output is compared without it.
+        // 0.9.2: the ware note (WareDescriptions) and the gear note (tools/write-gear-descriptions.mjs) are appended after
+        // generation; the build's own output is compared without them.
         const bare = JSON.stringify((() => {
           const c = structuredClone(d);
           if (c.system?.description) {
-            c.system.description = String(c.system.description).replace(/\n?<div class="sr3e-ware-note">[\s\S]*?<\/div>/, '');
+            c.system.description = String(c.system.description)
+              .replace(/\n?<div class="sr3e-ware-note">[\s\S]*?<\/div>/, '')
+              .replace(/\n?<div class="sr3e-gear-note">[\s\S]*?<\/div>/, '');
             if (!c.system.description) delete c.system.description;
           }
           return c;

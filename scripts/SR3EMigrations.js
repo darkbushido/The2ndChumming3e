@@ -58,6 +58,7 @@ import { ModDescriptions } from './data/mod-descriptions.mjs';
 import { SpellDescriptions } from './data/spell-descriptions.mjs';
 import { WeaponDescriptions } from './data/weapon-descriptions.mjs';
 import { WareDescriptions } from './data/ware-descriptions.mjs';
+import { GearDescriptions } from './data/gear-descriptions.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -886,6 +887,19 @@ const MIGRATIONS = [
      * already carries a note, even one a GM edited, is left alone. World items and every actor's items; idempotent.
      */
     fixItem: item => WareDescriptions.fillDelta(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'General gear and armour explain what they do at the table and in this system (TODO NNN)',
+    /**
+     * Every item in the core, Cannon Companion and M&M gear and armour packs gained an "At the table / In this system" note
+     * (`GearDescriptions`, `scripts/data/gear-descriptions.mjs`, pure, tested); an owned copy is its own document, so it gets it here.
+     * APPENDS only — gear to `description`, armour to `notes` — so a GM's text stays above it; an item that already carries a note,
+     * a weapon accessory, a Matrix/MitS item and anything with no book page (a GM's own) is left alone. World items, actors' items
+     * and unlinked tokens; idempotent.
+     */
+    fixItem: item => GearDescriptions.fillDelta(item),
   },
 
 ];

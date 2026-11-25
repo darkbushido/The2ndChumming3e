@@ -23,7 +23,7 @@
       "availability": "Always",
       "streetIndex": ".75",
       "bookPage": "sr3.287",
-      "description": "",
+      "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.287): Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. Ratings for computers and memory are in Mp.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
       "legality": "Legal"
     }
   },

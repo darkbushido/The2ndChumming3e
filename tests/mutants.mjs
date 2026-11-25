@@ -26,6 +26,7 @@
 
 const { LEGALITY: LEGALITY_TABLE } = await import('../scripts/data/legality-table.mjs');
 const { SPELL_CORRECTIONS: SPELL_FIXES_FOR_MUTANT } = await import('../scripts/data/spell-book-fixes.mjs');
+const GEAR_DESC_FOR_MUTANT = await import('../scripts/data/gear-descriptions.mjs');
 const OWCRASH = { module: '../scripts/data/overwatch-crash.mjs', klass: 'OverwatchCrash' };
 const SHEAFRULES = { module: '../scripts/data/sheaf-rules.mjs', klass: 'SheafRules' };
 const DUMPSHOCK = { module: '../scripts/data/dump-shock.mjs', klass: 'DumpShock' };
@@ -5290,6 +5291,14 @@ export const MUTANTS = [
     module: '../scripts/data/ware-descriptions.mjs', klass: 'WareDescriptions', method: 'withNote',
     was:    "the ware note REPLACED the description instead of being appended - the curator's stat line (and a GM's own text) was lost",
     impl:   () => '<div class="sr3e-ware-note"><p>note</p></div>',
+  },
+
+  {
+    id:     'gear-description-overwrites-gm-text',
+    suite:  'gear-descriptions',
+    module: '../scripts/data/gear-descriptions.mjs', klass: 'GearDescriptions', method: 'fillDelta',
+    was:    'the 0.9.2 gear migration replaced the description (or armour notes) outright instead of appending the note after a GM own text',
+    impl:   item => { const en = GEAR_DESC_FOR_MUTANT.entryOf(item); return en ? { [`system.${en.field}`]: GEAR_DESC_FOR_MUTANT.GearDescriptions.withNote(item, '') } : null; },
   },
 
 ];

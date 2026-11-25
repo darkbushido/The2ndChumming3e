@@ -23,7 +23,7 @@
       "availability": "x2/x4",
       "streetIndex": "+2",
       "bookPage": "cc.53",
-      "description": "",
+      "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (CC p.53): Dampens the wearer's heat signature: raises the target number of thermographic sight against them by its Rating (a maximum of +8).</p><p><strong>In this system:</strong> Automated: installed on armour (🔧 list) it changes the armour's Concealability, weight, cost and Availability by its own figures, and a protection against fire, cold, electricity or chemicals is a note for the GM on the soak card. By hand: the protective effect itself.</p></div>",
       "modFor": "armor",
       "legality": "Legal",
       "modifiers": [
