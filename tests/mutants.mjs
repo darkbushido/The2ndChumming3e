@@ -5276,4 +5276,19 @@ export const MUTANTS = [
     impl:   source => /sr3e-example-characters/.test(String(source ?? '')) ? String(source).replace('sr3e-example-characters', 'sr3e-sr3-archetypes') : null,
   },
 
+  {
+    id:     'vm-description-overwrites-gm-note',
+    suite:  'vehicle-matrix-descriptions',
+    module: '../scripts/data/vehicle-matrix-descriptions.mjs', klass: 'VmDescriptions', method: 'fillDelta',
+    was:    'the migration refilled a document that already carried a note, replacing a GM-edited one',
+    impl:   d => (d?.system?.notes !== undefined || d?.system?.description !== undefined ? { 'system.notes': 'x' } : null),
+  },
+  {
+    id:     'vm-description-mixes-rulesets',
+    suite:  'vehicle-matrix-descriptions',
+    module: '../scripts/data/vehicle-matrix-descriptions.mjs', klass: 'VmDescriptions', method: 'entryOf',
+    was:    'a Defragged deck or program was described with the Orthodox formulas (SR3 p.207 Hacking Pool, SR3 p.223 sizes)',
+    impl:   d => ({ book: 'SR3 p.207', does: 'Hacking Pool (SR3 p.207); size (SR3 p.223).', sys: 'Automated: x' }),
+  },
+
 ];

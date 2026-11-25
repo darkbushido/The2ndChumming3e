@@ -13,7 +13,7 @@
       "sizeMp": 0,
       "multiplier": 0,
       "degradable": false,
-      "description": "<p>Operational combat program designed to inflict damage upon other icons.</p><p><strong>Variants:</strong></p><ul><li>Light Overload (×2)</li><li>Moderate Overload (×3)</li><li>Severe Overload (×4)</li><li>Deadly Overload (×5)</li><li>Nosebleed — Light Biofeedback (×5)</li><li>Blackout — Moderate Biofeedback (×10)</li><li>Killjoy — Severe Biofeedback (×15)</li><li>Black Hammer — Deadly Biofeedback (×20)</li></ul>",
+      "description": "<p>Operational combat program designed to inflict damage upon other icons.</p><p><strong>Variants:</strong></p><ul><li>Light Overload (×2)</li><li>Moderate Overload (×3)</li><li>Severe Overload (×4)</li><li>Deadly Overload (×5)</li><li>Nosebleed — Light Biofeedback (×5)</li><li>Blackout — Moderate Biofeedback (×10)</li><li>Killjoy — Severe Biofeedback (×15)</li><li>Black Hammer — Deadly Biofeedback (×20)</li></ul>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.30): A Matrix Defragged program — Combat program, effect: Damage, used with the \"Attack an Icon\" prompt, multiplier 0. The text above says what it does.</p><p><strong>In this system:</strong> Automated: Matrix Defragged only. Its size in Mp is Rating² × its multiplier (Program Size Table, MDF p.33). By hand: applying its effect to the prompt it names — the GM and decker add the TN change, soak or other result.</p></div>",
       "associatedPrompt": "Attack an Icon",
       "effect": "Damage",
       "bookPage": "matrix-defragged.30"

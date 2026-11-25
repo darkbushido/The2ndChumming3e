@@ -56,6 +56,7 @@ import { SpiritArt } from './data/spirit-art.mjs';
 import { CharacterPackMerge } from './data/character-pack-merge.mjs';
 import { ModDescriptions } from './data/mod-descriptions.mjs';
 import { SpellDescriptions } from './data/spell-descriptions.mjs';
+import { VmDescriptions } from './data/vehicle-matrix-descriptions.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -861,6 +862,18 @@ const MIGRATIONS = [
      * World items, actors' spells and unlinked tokens; idempotent (the new text is neither blank nor a shipped note).
      */
     fixItem: item => SpellDescriptions.fixItem(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Vehicles, drones, cyberdecks, programs, agents, IC and hosts explain what they are at the table and in this system (TODO NNN)',
+    /**
+     * Rule in `VmDescriptions` (`scripts/data/vehicle-matrix-descriptions.mjs`, pure, tested). APPENDS only: the existing
+     * `notes` (programs: `description`) stay, and a document that already carries a note (even a GM-edited one) is left alone.
+     * Vehicles, agents, IC and hosts are actors (`fixActor`); cyberdecks and programs are items (`fixItem`). Idempotent.
+     */
+    fixItem: item => VmDescriptions.fillDelta(item),
+    fixActor: actor => VmDescriptions.fillDelta(actor),
   },
 
 ];

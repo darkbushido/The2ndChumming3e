@@ -12,7 +12,7 @@
       "availability": "8/8 Days",
       "bookPage": "r3.189",
       "seating": 2,
-      "notes": "6 handholds, 1 External Fixed Firmpoint (1 CF ammo bin) | Alt-mode Sig/Autonav: 9(9)/1 | Alt-mode Pilot/Sensor: 1/1(1)",
+      "notes": "6 handholds, 1 External Fixed Firmpoint (1 CF ammo bin) | Alt-mode Sig/Autonav: 9(9)/1 | Alt-mode Pilot/Sensor: 1/1(1)\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.189): A submersible. As printed: Handling 3, Speed 35, Accel 4, Body 2, Armor 0, Signature 9, Autonav 1, Pilot 1, Sensor 1, Cargo 0.5, Load 440. Seats 2. Cost 15,000¥, availability 8/8 Days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

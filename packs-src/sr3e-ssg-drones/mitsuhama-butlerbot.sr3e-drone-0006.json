@@ -12,7 +12,7 @@
       "availability": "2/24hrs",
       "seating": 0,
       "bookPage": "ssg.122",
-      "notes": "Remote-Control Interface, Rigger Adaptation, Robotic Pilot, Adaptation Pool 2, Fuzzy Logic Augmentation, Mechanical Arm (Strength 4), Special Machinery (cleaning items), Special Storage Area (beverage/water/cleaning tanks/5l total)",
+      "notes": "Remote-Control Interface, Rigger Adaptation, Robotic Pilot, Adaptation Pool 2, Fuzzy Logic Augmentation, Mechanical Arm (Strength 4), Special Machinery (cleaning items), Special Storage Area (beverage/water/cleaning tanks/5l total)\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SSG p.122): A drone — a remote-controlled or autonomous vehicle. As printed: Handling 4, Speed 10, Accel 2, Body 2, Armor 0, Signature 7, Pilot 2, Sensor 2, Cargo 5, Load 50. Cost 25,000¥, availability 2/24hrs.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of a Driving Test (SR3 p.134), Body and Armor resist damage, Signature and Sensor feed the sensor tests, installed mods (Mods tab) raise the stats. By hand: who is controlling it (a rigger on the remote-control deck, or its own Pilot rating) and the damage track — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },
