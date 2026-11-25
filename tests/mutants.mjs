@@ -2960,6 +2960,13 @@ export const MUTANTS = [
     impl:   (n) => `${Math.max(0, Math.floor(Number(n) || 0))} available`,
   },
   {
+    id:     'gm-window-tn-leaves-out-range',
+    suite:  'range-bands',
+    ...RANGEB, method: 'gmWindowBase',
+    was:    'the GM TN window opened without the range band, so the GM saw TN 10 and the player rolled 11 (Ares Thunderer, 14 m, 2026-11-24)',
+    impl:   (extraTNMod) => ({ baseTN: 4 + (Number(extraTNMod) || 0), rangeMod: 0, note: null }),
+  },
+  {
     id:     'buy-row-opens-at-base-price',
     suite:  'gear-search',
     ...GSEARCH, method: 'openingFields',

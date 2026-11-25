@@ -56,4 +56,19 @@ export async function run(t) {
     /RangeBands\.minimumRangeWarning\(/.test(src) && /tnBreakdownParts\.push\(`⚠ \$\{minRangeWarning\}`\)/.test(src));
   t.ok("_getRangeBands reads the weapon's Strength Minimum via RangeBands.rangeStrength",
     /RangeBands\.rangeStrength\(cat, this\.system\.strMin/.test(src));
+
+  // GM window TN carries range (reported 2026-11-24: Ares Thunderer at 14 m, partial cover — GM saw 10, player rolled 11).
+  const gw = RangeBands.gmWindowBase(4, 1);
+  t.is('the GM window opens on 4 + modifiers + the Medium band', gw.baseTN, 9);
+  t.is('…and names the range on its note', gw.note, 'Range: Medium +1');
+  t.is('Short adds nothing', RangeBands.gmWindowBase(0, 0).baseTN, 4);
+  t.is('Extreme adds +5', RangeBands.gmWindowBase(0, 3).baseTN, 9);
+  t.is('no measured range leaves range out (the attacker picks it)', RangeBands.gmWindowBase(2, -1).baseTN, 6);
+  t.is('…with no note', RangeBands.gmWindowBase(2, -1).note, null);
+  // The two TNs agree: the player's dialog is 4 + mods + (GM TN − window base) + range.
+  const gmTN = gw.baseTN + 4;   // the GM ticks partial cover (+4)
+  t.is('the TN the player rolls is the TN the GM set', 4 + 4 + (gmTN - gw.baseTN) + 1, gmTN);
+  const item = readFileSync(new URL('../scripts/documents/SR3EItem.js', import.meta.url), 'utf8');
+  t.ok('the ranged attack opens the GM window through gmWindowBase with the measured band',
+    /RangeBands\.gmWindowBase\(extraTNMod, rangeInfo\?\.bandIdx/.test(item));
 }

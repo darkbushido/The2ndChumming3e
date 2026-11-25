@@ -21,6 +21,20 @@ export const MINIMUM_RANGE = { GrLn: 5, MisLn: 20 };
 export const HEAVY_CATEGORIES = new Set(['LMG', 'MMG', 'HMG', 'MinG', 'ACan']);
 
 export const RangeBands = {
+  /**
+   * The TN the GM's modifier window opens on: 4 + the pre-applied modifiers + the MEASURED range band's
+   * modifier. ⚠ It must carry range: the attacker's dialog adds range to the GM's result (it backs the
+   * window's base out as a delta), so a window opened without it showed the GM TN 10 while the player
+   * rolled at 11 — an Ares Thunderer at 14 m, Medium +1 (reported 2026-11-24). `rangeTN` = [S, M, L, X].
+   */
+  gmWindowBase(extraTNMod, bandIdx, rangeTN = [0, 1, 2, 5]) {
+    const LABELS = ['Short', 'Medium', 'Long', 'Extreme'];
+    const i = Number.isInteger(bandIdx) && bandIdx >= 0 ? bandIdx : -1;
+    const range = i >= 0 ? (Number(rangeTN[i]) || 0) : 0;
+    return { baseTN: 4 + (Number(extraTNMod) || 0) + range, rangeMod: range,
+      note: i >= 0 ? `Range: ${LABELS[i] ?? '?'} ${range >= 0 ? '+' : ''}${range}` : null };
+  },
+
   isHeavyWeapon: category => HEAVY_CATEGORIES.has(category ?? ''),
 
   /**
