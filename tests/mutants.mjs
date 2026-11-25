@@ -85,6 +85,7 @@ const ORDERS = { module: '../scripts/data/orders.mjs',     klass: 'Orders' };
 const RIG    = { module: '../scripts/data/rigging.mjs',    klass: 'Rigging' };
 const PORDER = { module: '../scripts/data/patient-order.mjs', klass: 'PatientOrder' };
 const MACROREF = { module: '../scripts/data/macro-refresh.mjs', klass: 'MacroRefresh' };
+const PBADGE = { module: '../scripts/data/pool-badge.mjs', klass: 'PoolBadge' };
 const GSEARCH = { module: '../scripts/data/gear-search.mjs', klass: 'GearSearch' };
 const READY  = { module: '../scripts/data/ready-weapon.mjs', klass: 'ReadyWeapon' };
 const SKILLRULES = { module: '../scripts/data/skill-rules.mjs', klass: 'SkillRules' };
@@ -2950,6 +2951,13 @@ export const MUTANTS = [
     ...PORDER, method: 'order',
     was:    'hostile NPCs were filtered out of the list instead of listed last — "every actor stays in the list" (TODO 208)',
     impl:   function (entries) { return [...entries].filter(e => !e.hostile).sort((a, b) => this.tier(a) - this.tier(b)); },
+  },
+  {
+    id:     'pool-badge-plain-text',
+    suite:  'pool-badge',
+    ...PBADGE, method: 'html',
+    was:    'the Combat Pool left was small muted text, easy to miss in play (reported 2026-11-24)',
+    impl:   (n) => `${Math.max(0, Math.floor(Number(n) || 0))} available`,
   },
   {
     id:     'buy-row-opens-at-base-price',
