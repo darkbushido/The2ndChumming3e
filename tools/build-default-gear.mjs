@@ -49,6 +49,7 @@ import { ModFor } from '../scripts/data/mod-for.mjs';
 import { replaceFamilies } from './lib/collapsed-mods.mjs';
 import { fillLegality } from './lib/legality-fill.mjs';
 import { ModEffects } from '../scripts/data/mod-effects.mjs';
+import { WeaponDescriptions } from '../scripts/data/weapon-descriptions.mjs';
 import { ModDescriptions } from '../scripts/data/mod-descriptions.mjs';
 
 /**
@@ -536,6 +537,9 @@ export async function plan(manifest, shippedNames) {
     if (delta) for (const [path, value] of Object.entries(delta)) setPath(d, path, value);
     // What each weapon accessory does at the table and in this system (TODO 320).
     if (d.system && 'description' in d.system) d.system.description = ModDescriptions.withNote(d);
+    // What each weapon, round and grenade is and does (0.9.2): fills a blank description only.
+    const w = WeaponDescriptions.fixItem(d);
+    if (w) d.system.description = w['system.description'];
   }
   report.written = {};
   for (const [, g] of byPack) for (const d of g.docs) bump(report.written, `${g.book} ${d.type}`);

@@ -27,7 +27,7 @@ export async function run(t) {
   for (const { d } of all) {
     const e = WeaponDescriptions.entryOf(d);
     if (!/(SR3|CC|TSS|SotA2063|SotA2064|M&M|R3R|TWL) pp?\.\d/.test(e.book)) t.ok(`${d.name} cites a book and printed page`, false);
-    if (!/Automated:|By hand:|GM/.test(e.sys)) t.ok(`${d.name} says what the system does`, false);
+    if (!/Automated:|By hand:|GM|Counted as a stock item/.test(e.sys)) t.ok(`${d.name} says what the system does`, false);
   }
   t.eq('every effect table key names a real pack item',
     Object.keys(WEAPON_EFFECTS).filter(k => !all.some(({ d }) => `${d.type}|${d.name}` === k)), []);

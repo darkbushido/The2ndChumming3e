@@ -712,7 +712,8 @@
         "bookPage": "cc.10",
         "notes": "<p>8L, +1 Reach</p>",
         "hands": 1,
-        "legality": "8-C"
+        "legality": "8-C",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.10): Damage is treated like flechette: against armour it is (STR+1)M Stun, resisted with Ballistic or double Impact. A club: blunt, usually Stun damage. Damage (STR+1)M Stun; Reach 1; Concealability 5. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Clubs. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1293,7 +1294,8 @@
         "bookPage": "sr3.275",
         "notes": "SR3 p.275 prints the damage as \"(STR - 1)M Stun +7S Stun\": the glove's fist damage is (STR - 1)M Stun (the Damage field) and the gloves deliver an extra +7S Stun (the Extra Damage field), which the melee result resists separately, with Impact armour at half (SR3 p.124). Eight discharges, then a 1-hour recharge (p.276) - not tracked.",
         "hands": 0,
-        "legality": "5-B"
+        "legality": "5-B",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 pp.275-276, p.124): The fist drops to (STR−1)M Stun and each hit adds an extra 7S Stun; 8 discharges, then an hour to recharge. Halves Impact armour against the shock. An unarmed-combat aid worn on the hand. Damage (STR-1)M Stun; Concealability 9. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Automated: the extra 7S Stun posts its own Resist button, and a hit stuns the target. By hand: counting discharges. Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1336,7 +1338,8 @@
         "isAoE": true,
         "blast": "",
         "areaEffect": "Anyone facing it takes +4 to target numbers (+2 with flare compensation); it negates poor or no lighting modifiers but adds its own +2 from the strobing.",
-        "hands": 1
+        "hands": 1,
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): A blinding flash: +4 to the target numbers of anyone facing it (+2 with flare compensation); it also cancels bad-light modifiers while adding its own +2. A thrown grenade: it scatters if it misses, then blasts an area. Damage Special; Concealability 12.</p><p><strong>In this system:</strong> By hand: the blinding modifiers. Throw it from the sheet: a miss scatters first, then everyone inside the blast defends and resists; a grenade with no Damage Code (smoke, gas, flash) leaves a Region on the map. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
