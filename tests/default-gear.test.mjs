@@ -148,9 +148,14 @@ export async function run(t) {
         if (!/^!items!/.test(k) || d?.flags?.The2ndChumming3e?.generatedBy !== GENERATOR) continue;
         total++;
         // 0.9.2: a ware description note (WareDescriptions) is appended after the build; the build's own output is compared without it.
-        const bare = JSON.stringify((() => { const c = structuredClone(d); if (c.system?.description) { c.system.description = String(c.system.description).replace(/
-?<div class="sr3e-ware-note">[sS]*?</div>/, ''); if (!c.system.description) delete c.system.description; } return c; })());
-?<div class="sr3e-ware-note">[sS]*?</div>/, '') } } : d);
+        const bare = JSON.stringify((() => {
+          const c = structuredClone(d);
+          if (c.system?.description) {
+            c.system.description = String(c.system.description).replace(/\n?<div class="sr3e-ware-note">[\s\S]*?<\/div>/, '');
+            if (!c.system.description) delete c.system.description;
+          }
+          return c;
+        })());
         if (!expected.has(d._id) || expected.get(d._id) !== bare && expected.get(d._id) !== JSON.stringify(d)) drift.push(`${p.name}: ${d.name}${expected.has(d._id) ? ' differs' : ' is not produced any more'}`);
         expected.delete(d._id);
       }
