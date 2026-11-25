@@ -74,7 +74,8 @@
             }
           }
         }
-      ]
+      ],
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.278): A sniper rifle: a long-range, high-Power semi-automatic. Damage 14S; fires semi-automatic; holds 6(m). Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Rifles). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "flags": {

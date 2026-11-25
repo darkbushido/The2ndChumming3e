@@ -822,6 +822,7 @@
         "smartgun": false,
         "laserSight": false,
         "legality": "6P-E",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.277): A heavy shotgun on heavy-pistol ranges; with regular shot it does 9M. A heavy pistol: hard-hitting, harder to hide. Damage 9S(f); fires semi-automatic; holds 8(m); Concealability 6. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Shotguns). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 8,

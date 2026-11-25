@@ -514,6 +514,7 @@
             }
           }
         ],
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.277): Has an integral smartlink, a folding stock (1) and a gas vent 2. A submachine gun: a burst-fire weapon for close quarters. Damage 7M; fires semi-automatic, burst fire; holds 32(c); Concealability 5. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (SMG). It carries a smartgun system (−2 to the target number once linked). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 32
@@ -809,7 +810,8 @@
         "bookPage": "sr3.275",
         "notes": "",
         "hands": 1,
-        "legality": "5-B"
+        "legality": "5-B",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.275): An edged weapon: cuts for Physical damage. Damage (STR+3)M; Reach 1; Concealability 3.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Edged Weapons. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -883,7 +885,8 @@
         "streetIndex": "1",
         "bookPage": "sr3.276",
         "notes": "",
-        "legality": "10-D"
+        "legality": "10-D",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 10 loose round(s).</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a bolt swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1117,7 +1120,8 @@
         "notes": "<p>The book prints the Damage Code as \"12M (Stun)\".</p><p>SR3 p.283 — Legality 3-J. Blast –1/m.</p>",
         "isAoE": true,
         "blast": "-1/m",
-        "hands": 1
+        "hands": 1,
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): A 12M Stun grenade with little fragmentation: it relies on its blast (−1 Power per metre) to stun or injure. A thrown grenade: it scatters if it misses, then blasts an area. Damage 12M Stun; blast -1/m; Concealability 6.</p><p><strong>In this system:</strong> Throw it from the sheet: a miss scatters first, then everyone inside the blast defends and resists; a grenade with no Damage Code (smoke, gas, flash) leaves a Region on the map. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1310,6 +1314,7 @@
         "bookPage": "sr3.281",
         "notes": "",
         "legality": "As Weapon",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 25 rounds per clip.</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>",
         "gunClass": "LPist"
       },
       "effects": [],
@@ -1497,7 +1502,8 @@
         "bookPage": "sr3.276",
         "notes": "<p>6S</p>",
         "hands": 2,
-        "legality": "5-D"
+        "legality": "5-D",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.276): Needs Strength 5; geared. A heavy crossbow. Damage 6S; Concealability -.</p><p><strong>In this system:</strong> Roll it from the sheet (Projectile Weapons): the target-number window adds range and visibility. With ammunition tracking on, one arrow or bolt is nocked at a time (↻ Reload) and firing spends it. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1608,7 +1614,8 @@
         "bookPage": "sr3.275",
         "notes": "",
         "hands": 1,
-        "legality": "6-A"
+        "legality": "6-A",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.275): An edged weapon: cuts for Physical damage. Damage (STR+2)L; Concealability 6.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Edged Weapons. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1836,6 +1843,7 @@
         "smartgun": true,
         "laserSight": false,
         "legality": "2-G",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.278): An assault rifle: the standard burst/full-auto military and corporate long arm. Damage 8M; fires semi-automatic, burst fire, full-auto; holds 38(c); Concealability 3. Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Rifles). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 38,
@@ -2036,6 +2044,7 @@
             }
           }
         ],
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.278): A light pistol: concealable, light Power. Damage 6L; fires semi-automatic; holds 25(c); Concealability 6. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Pistols). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 25
@@ -2154,6 +2163,7 @@
         "smartgun": true,
         "laserSight": false,
         "legality": "6P-E",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.277): A heavy revolver that takes every accessory except a silencer. A heavy pistol: hard-hitting, harder to hide. Damage 10M; fires single-shot; holds 6(cy); Concealability 4. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Pistols). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 6,
@@ -2292,6 +2302,7 @@
             }
           }
         ],
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.279): An LMG whose hip brace (1) and gas vent 2 give RC 3. A light machine gun: sustained burst and full-auto fire. Damage 7S; fires full-auto; holds belt/50(c). Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Gunnery). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 50
@@ -2334,7 +2345,8 @@
         "bookPage": "sr3.276",
         "notes": "",
         "hands": 1,
-        "legality": "6-D"
+        "legality": "6-D",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.276): Throwing stars: (STR)L, thrown with Throwing Weapons. A sling or shuriken-style thrown or slung weapon. Damage (STR)L; Concealability 8.</p><p><strong>In this system:</strong> Roll it from the sheet (Throwing Weapons): the target-number window adds range and visibility. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -2376,7 +2388,8 @@
         "notes": "<p>Also comes as a mini-grenade for a grenade launcher (SR3 p.283): same effects, weight .1, and it does not arm until it has travelled five metres. The mini-grenade ships in the ammunition pack.</p><p>SR3 p.283 — Legality 3-J. Blast –1/m.</p>",
         "isAoE": true,
         "blast": "-1/m",
-        "hands": 1
+        "hands": 1,
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): A high-explosive grenade with a wide blast: −1 Power per metre. A thrown grenade: it scatters if it misses, then blasts an area. Damage 10S; blast -1/m; Concealability 6.</p><p><strong>In this system:</strong> Throw it from the sheet: a miss scatters first, then everyone inside the blast defends and resists; a grenade with no Damage Code (smoke, gas, flash) leaves a Region on the map. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -2420,6 +2433,7 @@
         "smartgun": true,
         "laserSight": false,
         "legality": "6P-E",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.278): A heavy pistol: hard-hitting, harder to hide. Damage 9M; fires semi-automatic; holds 15(c); Concealability 5. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Pistols). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 15,
@@ -2467,7 +2481,8 @@
         "blast": "",
         "areaRadius": 10,
         "areaEffect": "An infra-red smoke cloud 20 m across for 2 Combat Turns: hot particles obscure thermographic vision as well as normal sight.",
-        "hands": 1
+        "hands": 1,
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): Smoke that also blocks thermographic vision; a cloud about 20 m across for 2 turns. A thrown grenade: it scatters if it misses, then blasts an area. Damage --; Concealability 6.</p><p><strong>In this system:</strong> Throw it from the sheet: a miss scatters first, then everyone inside the blast defends and resists; a grenade with no Damage Code (smoke, gas, flash) leaves a Region on the map. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -2750,6 +2765,7 @@
         "bookPage": "sr3.281",
         "notes": "",
         "legality": "As Weapon",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 50 rounds per clip.</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>",
         "gunClass": "LMG"
       },
       "effects": [],

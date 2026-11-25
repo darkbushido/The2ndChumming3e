@@ -28,7 +28,8 @@
       "streetIndex": "2",
       "bookPage": "cc.39",
       "notes": "<p>Bola rounds — a type this system does not model; its rules are the GM's (cc.39).</p>",
-      "legality": "As Weapon"
+      "legality": "As Weapon",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.39): Two slugs joined by a line: +1 Power at heavy-pistol range, and it can knock the target down (resisted against full Power). This pack entry: 50 rounds per clip.</p><p><strong>In this system:</strong> Its special effect is not a type this system models, so the GM applies it by hand. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

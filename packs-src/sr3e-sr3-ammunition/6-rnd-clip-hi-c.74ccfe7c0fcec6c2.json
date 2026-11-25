@@ -28,7 +28,8 @@
       "streetIndex": "3",
       "bookPage": "sr3.281",
       "notes": "<p>Hi-C rounds — a type this system does not model; its rules are the GM's (sr3.281).</p>",
-      "legality": "Legal"
+      "legality": "Legal",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.38): Plastic rounds no metal detector sees. Physical damage, double the recoil per bullet, −1 Power at long and extreme range; the best armour rating applies. This pack entry: 6 rounds per clip.</p><p><strong>In this system:</strong> Its special effect is not a type this system models, so the GM applies it by hand. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

@@ -534,6 +534,7 @@
             }
           }
         ],
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.277): A police taser with side-by-side heavy darts and an integral low-light scope; a dart on a 15 m wire, one top-mount accessory. A taser: a Stun weapon; a hit also stuns the target for a number of Combat Turns. Damage 10S Stun; fires single-shot; holds 4(m); Concealability 4. One hand.</p><p><strong>In this system:</strong> Automated: a hit stuns the target for Power Combat Turns. Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Tasers). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 4
@@ -1572,6 +1573,7 @@
         "smartgun": true,
         "laserSight": false,
         "legality": "10P-E",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.277): Over-under barrels with a switch that fires both as a short burst. A hold-out pistol: tiny, easy to hide, low Power. Damage 4L; fires single-shot; holds 2(b); Concealability 9. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Pistols). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 2,
@@ -1729,7 +1731,8 @@
         "bookPage": "sr3.275",
         "notes": "",
         "hands": 1,
-        "legality": "5-C"
+        "legality": "5-C",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 pp.275-276, p.124): A riot stick doing 6S Stun; a hit also stuns the target for turns equal to Power less half Impact armour and Body/Will successes, with +2 to its target numbers while stunned. A club: blunt, usually Stun damage. Damage 6S Stun; Reach 1; Concealability 4. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Automated: the stun on a hit. Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Clubs. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -2316,7 +2319,8 @@
         "isAoE": true,
         "blast": "",
         "areaEffect": "Anyone facing it takes +4 to target numbers (+2 with flare compensation); it negates poor or no lighting modifiers but adds its own +2 from the strobing.",
-        "hands": 1
+        "hands": 1,
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): A blinding flash: +4 to the target numbers of anyone facing it (+2 with flare compensation); it also cancels bad-light modifiers while adding its own +2. A thrown grenade: it scatters if it misses, then blasts an area. Damage Special; Concealability 12.</p><p><strong>In this system:</strong> By hand: the blinding modifiers. Throw it from the sheet: a miss scatters first, then everyone inside the blast defends and resists; a grenade with no Damage Code (smoke, gas, flash) leaves a Region on the map. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,

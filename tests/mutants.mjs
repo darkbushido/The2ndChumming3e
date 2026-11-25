@@ -5276,4 +5276,12 @@ export const MUTANTS = [
     impl:   source => /sr3e-example-characters/.test(String(source ?? '')) ? String(source).replace('sr3e-example-characters', 'sr3e-sr3-archetypes') : null,
   },
 
+  {
+    id:     'weapon-description-overwrites-gm-text',
+    suite:  'weapon-descriptions',
+    module: '../scripts/data/weapon-descriptions.mjs', klass: 'WeaponDescriptions', method: 'fixItem',
+    was:    'the 0.9.2 weapon-description migration filled every known weapon, round and grenade, replacing a description the GM had already written',
+    impl:   item => ({ 'system.description': '<p>overwritten</p>' }),
+  },
+
 ];

@@ -24,7 +24,8 @@
       "smartgun": false,
       "laserSight": false,
       "legality": "4-G",
-      "recoilMod": 3
+      "recoilMod": 3,
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.21): A submachine gun: a burst-fire weapon for close quarters. Damage 6L; fires semi-automatic, burst fire, full-auto; holds 60(c); Concealability 4. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (SMG). It carries built-in recoil compensation 3. Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

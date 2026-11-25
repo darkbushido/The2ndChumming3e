@@ -15,7 +15,8 @@
       "availability": "GM",
       "streetIndex": "GM",
       "bookPage": "r3.89",
-      "notes": ""
+      "notes": "",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (R3R pp.89, 91): Fires once every other Turn from 20 shots; recharges from an alternator and never draws vehicle battery power. A vehicle-mounted railgun: Damage 8MN; mode SS; Belt rounds/charges; 770 kg. Damage Codes with a D or (AV) are scaled for vehicles and structures.</p><p><strong>In this system:</strong> Fit it to a vehicle on its mount (the weapon links to the mount's recoil handling); the gunner or rigger rolls from the vehicle sheet. It keeps its own AV box in the vehicle damage dialog and has no clip/reload — the GM tracks ammunition. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

@@ -28,7 +28,8 @@
       "streetIndex": "2",
       "bookPage": "cc.39",
       "notes": "<p>Shock Lock rounds — a type this system does not model; its rules are the GM's (cc.39).</p>",
-      "legality": "As Weapon"
+      "legality": "As Weapon",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.39): Slugs that shatter locks and hinges: they halve a barrier's rating; against anything else they count as standard explosive rounds. This pack entry: 10 rounds per clip.</p><p><strong>In this system:</strong> Its special effect is not a type this system models, so the GM applies it by hand. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

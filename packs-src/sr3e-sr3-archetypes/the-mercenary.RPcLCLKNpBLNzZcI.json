@@ -689,6 +689,7 @@
         "bookPage": "sr3.281",
         "notes": "",
         "legality": "As Weapon",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. This pack entry: 50 rounds per clip.</p><p><strong>In this system:</strong> Automated: the +2 Power is applied when this type is the loaded round. By hand: the misfire. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>",
         "gunClass": "LMG"
       },
       "effects": [],
@@ -1015,6 +1016,7 @@
             }
           }
         ],
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.278): An assault rifle: the standard burst/full-auto military and corporate long arm. Damage 8M; fires semi-automatic, burst fire, full-auto; holds 35(c); Concealability 2. Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Rifles). It carries a laser sight (−1). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 35
@@ -1202,6 +1204,7 @@
         "smartgun": true,
         "laserSight": false,
         "legality": "1-K",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.279): A mini-grenade launcher, standalone or permanently under another barrel (Concealability −3 in that case). A grenade launcher: fires a grenade, which scatters and blasts an area. Damage (Grenade); fires single-shot; holds 6(m); Concealability 6(-3). Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Grenade Launchers). It is an area attack: the blast scatters first, then everyone in the circle defends. Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 6,
@@ -1324,6 +1327,7 @@
         "bookPage": "sr3.281",
         "notes": "",
         "legality": "As Weapon",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 50 rounds per clip.</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>",
         "gunClass": "LMG"
       },
       "effects": [],
@@ -1593,6 +1597,7 @@
             }
           }
         ],
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.279): An LMG whose hip brace (1) and gas vent 2 give RC 3. A light machine gun: sustained burst and full-auto fire. Damage 7S; fires full-auto; holds belt/50(c). Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Gunnery). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 50
@@ -1671,7 +1676,8 @@
         "legality": "3-J",
         "bookPage": "sr3.283",
         "notes": "<p>A mini-grenade for a grenade launcher (SR3 p.283): the Offensive HE Grenade's effects, fired rather than thrown. It does not arm until it has travelled about five metres (SR3 p.118).</p><p>SR3 p.283, the Mini-grenade row applied to the Offensive HE Grenade row: Conceal 8, Weight .1, Availability 4/4 days +2, Cost 30¥ ×2, Street Index 2 +1. Legality 3-J. Blast –1/m.</p>",
-        "blast": "-1/m"
+        "blast": "-1/m",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a magazine swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1715,6 +1721,7 @@
         "smartgun": true,
         "laserSight": false,
         "legality": "8P-E",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.278): A light pistol: concealable, light Power. Damage 6L; fires semi-automatic; holds 12(c); Concealability 5. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Pistols). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 12,

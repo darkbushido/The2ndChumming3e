@@ -28,7 +28,8 @@
       "streetIndex": "2",
       "bookPage": "cc.38",
       "notes": "<p>Incendiary rounds — a type this system does not model; its rules are the GM's (cc.38).</p>",
-      "legality": "3-M"
+      "legality": "3-M",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.38): Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. Too many 1s on the attack roll burst the gun in the shooter's hands. This pack entry: 7 rounds per clip.</p><p><strong>In this system:</strong> By hand: the burning and the burst gun. Its special effect is not a type this system models, so the GM applies it by hand. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}
