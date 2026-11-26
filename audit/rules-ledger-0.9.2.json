@@ -95338,7 +95338,8 @@
       ],
       "hash": "3e27e05218",
       "text": "# Sample Characters\n{: .no_toc }",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Page title."
     },
     {
       "id": "sample-characters.md#2",
@@ -95349,7 +95350,8 @@
       ],
       "hash": "57de6c025b",
       "text": "Every ready-made character with a full stat block in the Shadowrun Third Edition books in the\nmaintainer's library, by book, with the book and printed page for each. Stat blocks are\ntranscribed from the book. The one-line descriptions are ours. For the art, background and\nquotes, read the page cited.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Page introduction: says the stat blocks are transcribed and the one-line descriptions are ours; states no rule."
     },
     {
       "id": "sample-characters.md#3",
@@ -95360,7 +95362,8 @@
       ],
       "hash": "1dd6ad0a8a",
       "text": "1. TOC\n{:toc}",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Table-of-contents marker."
     },
     {
       "id": "sample-characters.md#4",
@@ -95371,7 +95374,8 @@
       ],
       "hash": "ea5daf9bfe",
       "text": "{: .note }\n> **What was searched.** All of the SR3 books in the library, scans included: SR3, the Quick\n> Start Rules, the GM Screen, MitS, M&M, Matrix, Rigger 3 Revised, Cannon Companion,\n> Critters, Otaku, State of the Art 2063 and 2064, MJLBB, New Seattle, Shadowrun Companion, Brainscan,\n> Corporate Download, Renraku Arcology: Shutdown, System Failure, Shadows of Asia, Shadows of\n> Europe, Shadows of North America, Target: Matrix, Target: Awakened Lands, Target:\n> Wastelands, Target: Smuggler Havens, Threats 2, Year of the Comet, Sprawl Survival Guide,\n> Dragons of the Sixth World, California Free State and the Character Dossier. **Only the core\n> book prints player sample characters.** The sourcebooks print opposition and contacts,\n> listed further down. Mr. Johnson's Little Black Book's sixty or so contacts are\n> left out; that book is their reference.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Editorial note on which books were searched for sample characters; a statement about the page's scope, not a game rule."
     },
     {
       "id": "sample-characters.md#5",
@@ -95382,7 +95386,8 @@
       ],
       "hash": "265eb38f23",
       "text": "## Core Rules archetypes",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Section heading."
     },
     {
       "id": "sample-characters.md#6",
@@ -95404,7 +95409,8 @@
       ],
       "hash": "39ba7aac7a",
       "text": "### Adept",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Character heading."
     },
     {
       "id": "sample-characters.md#8",
@@ -95415,7 +95421,23 @@
       ],
       "hash": "5d05bc8fd8",
       "text": "*Human (Race E) physical adept; shadowrunner and bodyguard · (SR3 p.65; record sheet p.326)*",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 67,
+          "printedPage": 65,
+          "quote": "THE ADEPT RACE (E): Human ATTRIBUTES (A)",
+          "ocrPrinted": "(order #24266) 6"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 46,
+          "snippet": "key: 'adept', name: 'The Adept', page: 65, sheet: 326, race: 'human',"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#9",
@@ -95426,7 +95448,8 @@
       ],
       "hash": "c3c1e907ce",
       "text": "A martial-arts-trained human whose magic goes into his own body, making him a stealthy, fast unarmed and stick fighter with a philosophical bent.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Our own one-line character description (the page says these are ours); no number or rule."
     },
     {
       "id": "sample-characters.md#10",
@@ -95437,7 +95460,35 @@
       ],
       "hash": "5c2e40219f",
       "text": "- **Attributes:** B 5, Q 6, S 6 (7), C 3, I 6, W 4, E 6, M 6, R 6 (8) [Attributes priority A; Race E; Active Skills C; Resources D 20,000¥]. Initiative: 6 (8) + 1D6 (2D6). Combat Pool: 8. Karma Pool: 1.",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 67,
+          "printedPage": 65,
+          "quote": "BQ S C I W E M R 5 6 6 (7) 3 6 4 6 6 6 (8)",
+          "ocrPrinted": "(order #24266) 6"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Initiative: 6 (8) + 1D6 (2D6)"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 48,
+          "snippet": "attrs: { b: 5, q: 6, s: 6, c: 3, i: 6, w: 4, e: 6, m: 6 },"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 47,
+          "snippet": "priorities: { race: 'E', attributes: 'A', skills: 'C', resources: 'D', magic: 'B' },"
+        }
+      ],
+      "note": "Attributes, priorities and Resources are data; Initiative and the pools are derived by the system from those attributes and the Increased Reflexes power."
     },
     {
       "id": "sample-characters.md#11",
@@ -95448,7 +95499,29 @@
       ],
       "hash": "042aa61117",
       "text": "- **Skills (active):** Athletics 6; Clubs (Rattan Sticks) 5 (7); Etiquette 3; Stealth 6; Throwing Weapons 6; Unarmed Combat 6 (7)",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 67,
+          "printedPage": 65,
+          "quote": "Clubs (Rattan Sticks) 5 (7) Etiquette 3 Stealth 6 Throwing Weapons 6 Unarmed Combat 6 (7)",
+          "ocrPrinted": "(order #24266) 6"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 54,
+          "snippet": "act('Athletics', 6), act('Clubs', 5, 'Rattan Sticks 7'), act('Etiquette', 3), act('Stealth', 6),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 55,
+          "snippet": "act('Throwing Weapons', 6), act('Unarmed Combat', 6),"
+        }
+      ],
+      "note": "Unarmed Combat is entered at the natural 6; the (7) comes from the Improved Unarmed Combat (1) power."
     },
     {
       "id": "sample-characters.md#12",
@@ -95459,7 +95532,28 @@
       ],
       "hash": "9031683f46",
       "text": "- **Knowledge skills:** Chinese 4 (Read/Write 2); English 5 (Read/Write 2); Filipino 4 (Read/Write 2); Legendary Martial Artists 3; Magic Background 4; Medicine 4; Meditation 4; Philosophy 4; Professional Bodyguarding 4; Sculpture 3",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 67,
+          "printedPage": 65,
+          "quote": "Legendary Martial Artists 3 Magic Background 4 Medicine 4 Meditation 4 Philosophy 4 Professional Bodyguarding 4 Sculpture 3",
+          "ocrPrinted": "(order #24266) 6"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 56,
+          "snippet": "lan('Chinese', 4, 2), lan('English', 5, 2), lan('Filipino', 4, 2),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 58,
+          "snippet": "knw('Philosophy', 4), knw('Professional Bodyguarding', 4), knw('Sculpture', 3),"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#13",
@@ -95470,7 +95564,28 @@
       ],
       "hash": "2eac402395",
       "text": "- **Adept powers:** Improved Strength (1); Improved Unarmed Combat (1); Increased Reflexes (1); Killing Hands (M); Pain Resistance (3)",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 67,
+          "printedPage": 65,
+          "quote": "Improved Strength (1) Improved Unarmed Combat (1) Increased Reflexes (1) Killing Hands (M) Pain Resistance (3)",
+          "ocrPrinted": "(order #24266) 6"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 61,
+          "snippet": "ap('Imp. Physical Attr.(STR)*', { level: 1, label: 'Improved Strength (1)' }),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 65,
+          "snippet": "ap('Pain Resistance*', { level: 3, label: 'Pain Resistance (3)' }),"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#14",
@@ -95481,7 +95596,24 @@
       ],
       "hash": "6103c5528e",
       "text": "- **Cyberware:** none",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 67,
+          "printedPage": 65,
+          "quote": "ADEPT POWERS Improved Strength (1)",
+          "ocrPrinted": "(order #24266) 6"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 69,
+          "snippet": "ar('Armor Jacket'),"
+        }
+      ],
+      "note": "The page and record sheet list no cyberware; the data's items list holds none."
     },
     {
       "id": "sample-characters.md#15",
@@ -95492,7 +95624,27 @@
       ],
       "hash": "95ec061ba1",
       "text": "- **Gear (record sheet):** Climbing Gear (harness, kit, gloves, 50m rope), Flash-Pak, Jammer (Rating 5), Low-light Goggles, Micro-Transceiver (Rating 5), Pocket Secretary, 5 Stim Patches (Rating 4), 3 Tranq Patches (Rating 5)",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Secretary, 5 Stim Patches (Rating 4), 3 Tranq Patches (Rating 5)"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 70,
+          "snippet": "ge('Climbing Gear'), ge('Flash-Pak'), ge('Jammer', { r: 5 }), ge('Low-light Goggles'),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 71,
+          "snippet": "ge('Micro-Transceiver', { r: 5 }), ge('Pocket Secretary'), ge('Stim Patch', { r: 4, q: 5 }),"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#16",
@@ -95503,7 +95655,28 @@
       ],
       "hash": "fc8abe4f7f",
       "text": "- **Weapons / armor:** 5 Cue Balls [7L Stun]; Killing Hands [7M]; Rattan Sticks [+1 Reach, 8L]; Shock Gloves [7S, Stun]; Armor Jacket [5/3]",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Rattan Sticks [+1 Reach, 8L]"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 66,
+          "snippet": "th('Cue Ball', { q: 5, dmg: '7L Stun', cat: 'THR', skill: 'Throwing Weapons' }),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 67,
+          "snippet": "ml('Rattan Stick', { d: '8L, +1 Reach' }),"
+        }
+      ],
+      "note": "Killing Hands [7M] is the power's damage at the augmented Strength 7; it is the power item, not a weapon in the data."
     },
     {
       "id": "sample-characters.md#17",
@@ -95514,7 +95687,22 @@
       ],
       "hash": "68040f1171",
       "text": "- **Lifestyle:** Low Lifestyle (5 months). Nuyen: 248¥ + (3D6 x 100¥)",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Low Lifestyle (5 months) Fixer (Level 1)"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 50,
+          "snippet": "nuyen: 248, lifestyle: 'Low Lifestyle (5 months)',"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#18",
@@ -95525,7 +95713,22 @@
       ],
       "hash": "9195dfc3e4",
       "text": "- **Contacts:** Fixer (Level 1); Professional Bodyguard (Level 1)",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Professional Bodyguard (Level 1)"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 51,
+          "snippet": "contacts: ['Fixer (Level 1)', 'Professional Bodyguard (Level 1)'],"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#19",
