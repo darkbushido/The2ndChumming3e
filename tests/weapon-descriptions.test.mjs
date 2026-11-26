@@ -47,4 +47,18 @@ export async function run(t) {
   t.ok('EX explosive: +2 Power', /Power by 2\b/.test(ammo('exExplosive').does));
   t.ok('gel: −2 Power and Stun', /2 off the Power/.test(ammo('gel').does) && /Stun/.test(ammo('gel').does));
   t.ok('APDS halves Ballistic', /halve/.test(ammo('apds').does));
+
+  // The field must EXIST on the data model, or Foundry drops it on import and on every migration write — the 0.9.2
+  // migration then re-wrote the same 14 owned weapons on every run (e2e migrations.spec "a second run is a no-op").
+  const models = readFileSync(new URL('../scripts/data/ItemDataModels.js', import.meta.url), 'utf8');
+  const sheet = readFileSync(new URL('../scripts/sheets/SR3EItemSheet.js', import.meta.url), 'utf8');
+  const CLASS = { firearm: 'FirearmData', melee: 'MeleeData', projectile: 'ProjectileData', ammunition: 'AmmunitionData',
+    vehicleweapon: 'VehicleWeaponData' };
+  t.eq('every described type is mapped to its model', Object.keys(CLASS).sort(), [...WeaponDescriptions.TYPES].sort());
+  for (const [type, cls] of Object.entries(CLASS)) {
+    const body = models.slice(models.indexOf(`class ${cls} `)).split(/\n}\n/)[0];
+    t.ok(`${cls} declares system.description`, /\n\s*description:\s*new HTMLField/.test(body));
+    const c = sheet.slice(sheet.indexOf(`case '${type}'`)).split(/\n\s*case '/)[0];
+    t.ok(`the ${type} sheet shows the description`, c.includes('this._description(s.description)'));
+  }
 }
