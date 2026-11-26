@@ -2,6 +2,36 @@
 
 What changed, for the people running games with it. Newest first.
 
+## 0.9.2 — 2026-11-26
+
+Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explains itself: spells, weapons, ware, drugs, gear, armour, vehicles, drones and Matrix gear each say what they do, how they resolve, and what the system does for you. The guides gain a page per spell category and per gear category, and a Sample Characters page.
+
+### Before you upgrade
+
+- **Fully restart Foundry** after updating — the compendium packs changed.
+- **A world migration runs once on the GM's client.** It adds the new descriptions to items characters already own, **adding a note below the existing text** — a GM's own text is kept, and a spell's description is replaced only if it is still the text we shipped — and corrects two spells (below).
+
+### Rules that changed
+
+- ⚠ **Fashion drains +1(L)**, as printed (MitS p.147), not +1(M). Owned copies are corrected by the migration.
+- ⚠ **Personal Thermostat has range LOS**, as printed (TWL p.119), not Personal. Owned copies are corrected by the migration.
+- **A Forged Credstick is paid half up front** (SR3 p.239): the Source-found card says so.
+
+### At the table
+
+- **Dual nature and astral sight no longer black out the map.** The astral view sees at unlimited range, and the token's own sight comes back when it leaves astral (sonar too).
+- **Spell durations in plain words** on the cast card and the spell sheet: a Permanent spell must be held 5/10/15/20 turns by Drain Level (SR3 p.178), or it fades — a Heal dropped early heals nothing (SR3 pp.193-194).
+- **Combat Pool dice left** are a bold badge in every roll dialog.
+- **The GM's ranged TN window includes the range band.**
+- **Token HUD**: enter/exit combat moved to the left column; the Attack button sits by Target on the right.
+- **Buying more of an owned rated item** opens at its rating's price (it asked ¥1,000 for a credstick [4]).
+- **Weapon accessories and vehicle mods** say what they do.
+
+### Guides
+
+- **Grimoire**: one page per spell category. **Gear**: one page per category (firearms, ammunition, armour, ware, drugs, vehicles, drones, decks, programs and more), generated from the compendiums.
+- **Sample Characters**: every SR3 book's stat-blocked characters.
+
 ## 0.9.1 — 2026-11-21
 
 Bug fixes from the first 0.9.0 sessions, plus everything a conjurer needs: every spirit the core book lists now summons with the book's numbers, and insect spirits and blood spirits join them. A knocked-back character can be moved without turning their token, and the two sample-character compendiums are one.
