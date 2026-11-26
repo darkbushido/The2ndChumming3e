@@ -95398,7 +95398,30 @@
       ],
       "hash": "1df0d48631",
       "text": "The sixteen archetypes are on SR3 pp.65–80. Each one's Initiative, pools, weapons, armour,\ngear, lifestyle, contacts and starting nuyen are on the **Sample Character Record Sheets**,\npp.326–329, and are merged into its entry here. Numbers in parentheses are the augmented\nvalues as printed. The letters after an attribute line are the priorities the book used.\nThe archetypes are also in the system's *Characters* compendium.",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 66,
+          "printedPage": 64,
+          "ocrPrinted": "Gavin Lowry (order #24266)",
+          "quote": "teen pre-generated Sample Characters"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Sample Character Record Sheets"
+        }
+      ],
+      "code": [
+        {
+          "file": "tests/core-archetypes.test.mjs",
+          "line": 78,
+          "snippet": "t.is('sixteen characters — the book prints sixteen (SR3 p.64)', docs.length, 16);"
+        }
+      ],
+      "note": "The book's intro says the record sheets begin on 'p. 356' — a misprint; they are on pp.326-329 (pdf 328-331), as the guide says."
     },
     {
       "id": "sample-characters.md#7",
@@ -95739,7 +95762,8 @@
       ],
       "hash": "49d74078ca",
       "text": "### Combat Decker",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Character heading."
     },
     {
       "id": "sample-characters.md#20",
@@ -95750,7 +95774,23 @@
       ],
       "hash": "444a9f2db6",
       "text": "*Ork (Race D) street-fighting decker · (SR3 p.66; record sheet p.326)*",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 68,
+          "printedPage": 66,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "COMBAT DECKER RACE (D): Ork"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 77,
+          "snippet": "key: 'combat-decker', name: 'Combat Decker', page: 66, sheet: 326, race: 'ork',"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#21",
@@ -95761,7 +95801,8 @@
       ],
       "hash": "c5aaf1922c",
       "text": "A chromed ork decker who prefers to go on-site, mixing fast Matrix work with cyberlimb melee and pistol skills.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Our own one-line character description; no number or rule."
     },
     {
       "id": "sample-characters.md#22",
@@ -95772,7 +95813,41 @@
       ],
       "hash": "2b7ec9594c",
       "text": "- **Attributes:** B 6, Q 4, S 5 (7), C 2, I 5, W 5, E 1.54, M 0, R 4 (6) [Attributes C; Active Skills B; Resources A 1,000,000¥]. Initiative: 4 (6) + 1D6 (2D6). Matrix Initiative: 6 + 2D6. Combat Pool 7. Hacking Pool 4. Karma Pool 1.",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 68,
+          "printedPage": 66,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "ATTRIBUTES (C) WE M R BQ S C I 5 1.54 0 4 (6)"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Initiative: 4 (6) + 1D6 (2D6)"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Matrix Initiative: 6 + 2D6"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 79,
+          "snippet": "attrs: { b: 6, q: 4, s: 5, c: 2, i: 5, w: 5, e: 1.54, m: 0 },"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 82,
+          "snippet": "resources: 1000000,"
+        }
+      ],
+      "note": "The OCR layout splits the attribute row (B Q S C I / W E M R) and the record sheet's pool column runs values above their labels (7, 4, 1 for Combat, Hacking, Karma); read in order they give the guide's numbers. Initiative and pools are derived by the system."
     },
     {
       "id": "sample-characters.md#23",
@@ -95783,7 +95858,28 @@
       ],
       "hash": "e074d86f38",
       "text": "- **Skills (active):** Bike 4; Computer 6; Computer B/R 4; Cyber-Implant Combat (Spur) 4 (6); Electronics B/R 4; Etiquette (Matrix) 1 (3); Pistols 5; Stealth 4; Unarmed Combat 4",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 68,
+          "printedPage": 66,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "Cyber-Implant Combat (Spur) 4 (6) Electronics B/R 4 Etiquette (Matrix) 1 (3) Pistols 5 Stealth 4 Unarmed Combat 4"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 84,
+          "snippet": "act('Bike', 4), act('Computer', 6), act('Computer B/R', 4), act('Cyber Implant Combat', 4, 'Spur 6'),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 85,
+          "snippet": "act('Electronics B/R', 4), act('Etiquette', 1, 'Matrix 3'), act('Pistols', 5), act('Stealth', 4), act('Unarmed Combat', 4),"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#24",
@@ -95794,7 +95890,29 @@
       ],
       "hash": "89e34f58d4",
       "text": "- **Knowledge skills:** Data Havens 5; English (Decker Lingo) 3 (5), Read/Write 2 (NA); Jackpoint Locations 4; Japanese 3, Read/Write 1; Matrix Gangs 4; Seattle Corporate Hosts 4; Seedy Ork Bars 4; 20th Century Comic Books 4",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 68,
+          "printedPage": 66,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "Seattle Corporate Hosts 4 Seedy Ork Bars 20th Century Comic Books"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 86,
+          "snippet": "lan('English', 3, 2, 'Decker Lingo 5'), lan('Japanese', 3, 1),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 87,
+          "snippet": "knw('Data Havens', 5), knw('Jackpoint Locations', 4), knw('Matrix Gangs', 4), knw('Seattle Corporate Hosts', 4),"
+        }
+      ],
+      "note": "The OCR misaligns this column's values against its names; read in the book's order they are Data Havens 5, English (Decker Lingo) 3 (5), R/W 2 (NA), Jackpoint 4, Japanese 3, R/W 1, then 4s."
     },
     {
       "id": "sample-characters.md#25",
@@ -95805,7 +95923,24 @@
       ],
       "hash": "66e5fa1b03",
       "text": "- **Cyberware:** 2 Datajacks (Alphaware); Headware Memory (Alphaware) [200 MP]; Headware Radio (Alphaware, Rating 5); Obvious Cyberlimb [with built-in Smartlink, Strength Enhancement (Rating 2) and Retractable Spur]; Wired Reflexes (Alphaware, Rating 1) [with Reflex Trigger]",
-      "verdict": null
+      "verdict": "guide-differs",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 68,
+          "printedPage": 66,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "Obvious Cyberlimb [with built-in Smartgun Link, Strength Enhancement (Rating 2) and Retractable Spur]"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 93,
+          "snippet": "cy('Smartlink (Cyberlimb)'), cy('Strength Enhancement', { r: 2 }), cy('Spur, Retractable (Cyberlimb)'),"
+        }
+      ],
+      "note": "The book prints 'built-in Smartgun Link'; the guide says 'built-in Smartlink'. Same item (the data uses the pack's 'Smartlink (Cyberlimb)'); a wording difference in a page that says it transcribes."
     },
     {
       "id": "sample-characters.md#26",
@@ -95816,7 +95951,33 @@
       ],
       "hash": "85ad3ff72f",
       "text": "- **Cyberdeck & programs:** CMT Avatar Cyberdeck [MPCP 7, Response Increase 1] with Analyze 4, Armor 6, Attack 6D, Browse 6, Cloak 4, Commlink 5, Deception 6, Decrypt 6, Killjoy 5, Medic 6, Read/Write 5, Relocate 5, Scanner 4, Sleaze 6, Spoof 4",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "CMT Avatar Cyberdeck [MPCP 7, Response Increase 1]"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Read/Write 5, Relocate 5, Scanner 4, Sleaze 6, Spoof 4"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 97,
+          "snippet": "ge('CMT Avatar', { d: 'MPCP 7, Response Increase 1' }),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 101,
+          "snippet": "'Killjoy 5', 'Medic 6', 'Read/Write 5', 'Relocate 5', 'Scanner 4', 'Sleaze 6', 'Spoof 4'],"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#27",
@@ -95827,7 +95988,27 @@
       ],
       "hash": "7528be3950",
       "text": "- **Weapons / armor:** Ceska Black Scorpion [SA/BF, 6L] (smartlinked) with 50 rounds and 20 explosive rounds [7L], Range 0-5, 6-15, 16-30, 31-50; Retractable Spur [7M]; Armor Jacket [5/3]",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Ceska Black Scorpion [SA/BF, 6L] (smartlinked) with 50 rounds and 20"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 95,
+          "snippet": "fw('Ceska Black Scorpion', { rounds: 50, sl: true, extra: [{ rounds: 20, type: 'explosive' }] }),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 96,
+          "snippet": "ar('Armor Jacket'),"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#28",
@@ -95838,7 +96019,22 @@
       ],
       "hash": "609a88322e",
       "text": "- **Gear:** Computer Tools Shop; Yamaha Rapier with datajack port",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Computer Tools Shop, Yamaha Rapier with datajack port"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 98,
+          "snippet": "ge('Computer Shop'), ge('Yamaha Rapier', { d: 'with datajack port' }),"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#29",
@@ -95849,7 +96045,22 @@
       ],
       "hash": "611ebbd386",
       "text": "- **Lifestyle:** Low Lifestyle (2 months); Middle Lifestyles (2 months). Nuyen: 250¥ + (3D6 x 100¥)",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Middle Lifestyles (2 months)"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 80,
+          "snippet": "nuyen: 250, lifestyle: 'Low Lifestyle (2 months), Middle Lifestyles (2 months)',"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#30",
@@ -95860,7 +96071,22 @@
       ],
       "hash": "641f09ed2a",
       "text": "- **Contacts:** Bartender (Level 1); Fixer (Level 1); Mercenary (Level 1); Renraku Corporate Decker (Level 2); Technician (Level 2)",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Renraku Corporate Decker (Level 2)"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 81,
+          "snippet": "contacts: ['Bartender (Level 1)', 'Fixer (Level 1)', 'Mercenary (Level 1)', 'Renraku Corporate Decker (Level 2)', 'Technician (Level 2)'],"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#31",
@@ -95871,7 +96097,8 @@
       ],
       "hash": "78c1992a70",
       "text": "### Combat Mage",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Character heading."
     },
     {
       "id": "sample-characters.md#32",
@@ -95882,7 +96109,23 @@
       ],
       "hash": "8f39abbb3c",
       "text": "*Troll (Race C) combat magician · (SR3 p.67; record sheet p.326)*",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 69,
+          "printedPage": 67,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "COMBAT MAGE RACE (C): Troll"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 105,
+          "snippet": "key: 'combat-mage', name: 'Combat Mage', page: 67, sheet: 326, race: 'troll',"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#33",
@@ -95893,7 +96136,8 @@
       ],
       "hash": "029018425a",
       "text": "A big, intimidating troll mage who deals damage with exclusive area spells and bolts and can also heal teammates, backed by a sword and an SMG.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Our own one-line character description; no number or rule."
     },
     {
       "id": "sample-characters.md#34",
@@ -95904,7 +96148,35 @@
       ],
       "hash": "31d4a34c41",
       "text": "- **Attributes:** B 6 (7), Q 5, S 6, C 4, I 4, W 6, E 6, M 6, R 4 [Attributes B; Active Skills E; Resources D 20,000¥]. Initiative: 4 + 1D6. Astral Initiative: 24 + 1D6. Astral Combat Pool 7. Combat Pool 7. Karma Pool 1. Spell Pool 5.",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 69,
+          "printedPage": 67,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "B QS C I W E M R 6 (7) 5 6 4 4 6 6 6 4"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Astral Initiative: 24 + 1D6"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 107,
+          "snippet": "attrs: { b: 6, q: 5, s: 6, c: 4, i: 4, w: 6, e: 6, m: 6 },"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 106,
+          "snippet": "priorities: { race: 'C', attributes: 'B', skills: 'E', resources: 'D', magic: 'A' },"
+        }
+      ],
+      "note": "The record sheet's pool column runs values above their labels (7, 7, 1, 5 for Astral Combat, Combat, Karma, Spell). Initiative and pools are derived by the system."
     },
     {
       "id": "sample-characters.md#35",
@@ -95915,7 +96187,28 @@
       ],
       "hash": "17169ed93e",
       "text": "- **Skills (active):** Conjuring 6; Etiquette (Street) 2 (4); Intimidation 4; Edged Weapons (Sword) 4 (6); Sorcery (Spellcasting) 5 (7); Submachine Gun 3",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 69,
+          "printedPage": 67,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "Edged Weapons (Sword) 4 (6) Sorcery (Spellcasting) 5 (7) Submachine Gun 3"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 112,
+          "snippet": "act('Conjuring', 6), act('Etiquette', 2, 'Street 4'), act('Intimidation', 4), act('Edged Weapons', 4, 'Sword 6'),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 113,
+          "snippet": "act('Sorcery', 5, 'Spellcasting 7'), act('Submachine Guns', 3),"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#36",
@@ -95926,7 +96219,29 @@
       ],
       "hash": "653277e0a4",
       "text": "- **Knowledge skills:** Chinese (Triad) 1 (3); English (Cityspeak) 3 (5), Read/Write 1 (NA); Gang Identification 4; Magic Background 4; Paranormal Animals (Urban) 1 (3); Redmond Barrens 4; Seattle Ork Underground 4; Triad Politics 2",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 69,
+          "printedPage": 67,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "Paranormal Animals (Urban) 4 Redmond Barrens 4 Seattle Ork Underground 2 Triad Politics"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 114,
+          "snippet": "lan('Chinese', 1, 0, 'Triad 3'), lan('English', 3, 1, 'Cityspeak 5'),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 116,
+          "snippet": "knw('Redmond Barrens', 4), knw('Seattle Ork Underground', 4), knw('Triad Politics', 2),"
+        }
+      ],
+      "note": "OCR misaligns values one row; read in order: Chinese (Triad) 1 (3), English (Cityspeak) 3 (5), R/W 1 (NA), Gang ID 4, Magic Background 4, Paranormal Animals (Urban) 1 (3), Redmond 4, Ork Underground 4, Triad Politics 2."
     },
     {
       "id": "sample-characters.md#37",
@@ -95937,7 +96252,28 @@
       ],
       "hash": "21714f9a4e",
       "text": "- **Spells:** Heal 4; Increase Reaction 3; Lightning Bolt 4; Manaball (E) 5; Mana Bolt 4; Powerball (E) 5; Stunbolt 4",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 69,
+          "printedPage": 67,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "Manaball (E) 5 Mana Bolt 4 Powerball (E) 5 Stunbolt 4"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 119,
+          "snippet": "sp('Heal', 4), sp('Increase Reaction', 3), sp('Lightning Bolt', 4), sp('Manaball', 5, 'Exclusive'),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 120,
+          "snippet": "sp('Manabolt', 4), sp('Powerball', 5, 'Exclusive'), sp('Stunbolt', 4),"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#38",
@@ -95948,7 +96284,24 @@
       ],
       "hash": "6103c5528e",
       "text": "- **Cyberware:** none",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 69,
+          "printedPage": 67,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "Stunbolt 4 RESOURCES (D): 20,000"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 123,
+          "snippet": "ar('Secure Ultra-Vest'),"
+        }
+      ],
+      "note": "No cyberware on the page or the sheet; the data's items list holds none."
     },
     {
       "id": "sample-characters.md#39",
@@ -95959,7 +96312,27 @@
       ],
       "hash": "05e4e18f3d",
       "text": "- **Gear:** Conjuring Materials (Force 5), 2 Expendable Spell Foci (Combat, Force 2)",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Conjuring Materials (Force 5), 2 Expendable Spell Foci (Combat, Force 2)"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 124,
+          "snippet": "ge('Conjuring Materials', { r: 5, d: 'Force 5' }),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 125,
+          "snippet": "ge('Expendable Spell Focus (Combat)', { q: 2, d: 'Force 2' }),"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#40",
@@ -95970,7 +96343,33 @@
       ],
       "hash": "c7d1482a77",
       "text": "- **Weapons / armor:** Uzi III [BF, 6M] (troll-customized) with 50 rounds, Range 0-10, 11-40, 41-80, 81-150; Sword [8M, +1 Reach]; Secure Ultra-Vest [3/2]",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Uzi III [BF, 6M] (troll-customized) with 50 rounds"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Armor Armor Secure Ultra-Vest [3/2]"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 121,
+          "snippet": "fw('Uzi III', { rounds: 50, d: 'troll-customized' }),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 122,
+          "snippet": "ml('Sword', { d: '8M, +1 Reach' }),"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#41",
@@ -95981,7 +96380,22 @@
       ],
       "hash": "26ba8d4196",
       "text": "- **Lifestyle:** Low Lifestyle (1 month). Nuyen: 25¥ (3D6 x 100¥) (as printed, \"25¥ (3D6 x 100¥)\")",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Low Lifestyle (1 month) Talismonger (Level 1)"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 109,
+          "snippet": "nuyen: 25, lifestyle: 'Low Lifestyle (1 month)', contacts: ['Talismonger (Level 1)', 'Triad Enforcer (Level 1)'],"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#42",
@@ -95992,7 +96406,22 @@
       ],
       "hash": "5d614cf46b",
       "text": "- **Contacts:** Talismonger (Level 1); Triad Enforcer (Level 1)",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Triad Enforcer (Level 1) Electronics Tools Kit"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 109,
+          "snippet": "contacts: ['Talismonger (Level 1)', 'Triad Enforcer (Level 1)'],"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#43",
@@ -96003,7 +96432,8 @@
       ],
       "hash": "c9bf1c15a2",
       "text": "Also printed, simplified (Action Pool, no knowledge skills, contacts or nuyen), on the Quick Start Rules sample sheets after p.56.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "A pointer to another book, not a rule. Confirmed: Quick Start Rules pdf page 58 is printed p.56, and the Combat Mage sheet (Action Pool 6) is on the next page, pdf 59."
     },
     {
       "id": "sample-characters.md#44",
@@ -96014,7 +96444,8 @@
       ],
       "hash": "28d72abd75",
       "text": "### Covert Ops Specialist",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Character heading."
     },
     {
       "id": "sample-characters.md#45",
@@ -96025,7 +96456,23 @@
       ],
       "hash": "d404d312d6",
       "text": "*Elf (Race C) infiltrator / information gatherer · (SR3 p.68; record sheet p.326)*",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 70,
+          "printedPage": 68,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "COVERT OPS SPECIALIST RACE (C): Elf"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 130,
+          "snippet": "key: 'covert-ops-specialist', name: 'Covert Ops Specialist', page: 68, sheet: 326, race: 'elf',"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#46",
@@ -96036,7 +96483,8 @@
       ],
       "hash": "7027b24b7b",
       "text": "A cybered elf infiltrator who uses electronics, athletics and social skills to bypass security and gather intel.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "Our own one-line character description; no number or rule."
     },
     {
       "id": "sample-characters.md#47",
@@ -96047,7 +96495,35 @@
       ],
       "hash": "32c23f9eec",
       "text": "- **Attributes:** B 3, Q 5, S 3, C 6, I 4, W 3, E 3.22, M 0, R 4 [Attributes D; Active Skills A; Resources B 400,000¥]. Initiative: 4 + 1D6 (2D6). Combat Pool 6. Karma Pool 1.",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 70,
+          "printedPage": 68,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "BQ S C I W E M R 3 5 3 6 4 3 3.22 0 4"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Initiative: 4 + 1D6 (2D6)"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 132,
+          "snippet": "attrs: { b: 3, q: 5, s: 3, c: 6, i: 4, w: 3, e: 3.22, m: 0 },"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 131,
+          "snippet": "priorities: { race: 'C', attributes: 'D', skills: 'A', resources: 'B' },"
+        }
+      ],
+      "note": "Initiative and pools are derived by the system."
     },
     {
       "id": "sample-characters.md#48",
@@ -96058,7 +96534,29 @@
       ],
       "hash": "39bcc1e05c",
       "text": "- **Skills (active):** Athletics 6; Clubs (Stun Baton) 3 (5); Computers 4; Electronics (Maglock Systems) 3 (5); Etiquette (Corporate) 5 (7); Negotiations (Fast Talking) 5 (7); Pistols 4; Stealth 6; Unarmed Combat (Kick Attacks) 3 (5)",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 70,
+          "printedPage": 68,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "Negotiations (Fast Talking) 5 (7) Pistols 4 Stealth 6 Unarmed Combat (Kick Attacks) 3 (5)"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 137,
+          "snippet": "act('Athletics', 6), act('Clubs', 3, 'Stun Baton 5'), act('Computer', 4), act('Electronics', 3, 'Maglock Systems 5'),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 138,
+          "snippet": "act('Etiquette', 5, 'Corporate 7'), act('Negotiation', 5, 'Fast Talking 7'), act('Pistols', 4), act('Stealth', 6),"
+        }
+      ],
+      "note": "The book prints 'Computers' and 'Negotiations'; the data uses the system's skill names Computer and Negotiation — the same skills."
     },
     {
       "id": "sample-characters.md#49",
@@ -96069,7 +96567,28 @@
       ],
       "hash": "79be0605a2",
       "text": "- **Knowledge skills:** Corporate Finances 4; Corporate Politics 4; Elven Wines 1; English 4, Read/Write 2; Japanese Culture 4; Japanese 4, Read/Write 2; Modern Jazz 1; Psychology 4",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 70,
+          "printedPage": 68,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "Japanese Culture 4 Japanese 4 Read/Write 2 Modern Jazz 1 Psychology 4"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 140,
+          "snippet": "lan('English', 4, 2), lan('Japanese', 4, 2),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 141,
+          "snippet": "knw('Corporate Finances', 4), knw('Corporate Politics', 4), knw('Elven Wines', 1), knw('Japanese Culture', 4),"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#50",
@@ -96080,7 +96599,24 @@
       ],
       "hash": "b64d306949",
       "text": "- **Cyberware:** Boosted Reflexes (Rating 1); Cyberears (Alphaware) [with Dampener, Hearing Amplification, Recorder]; Cybereyes (Alphaware) [with Camera, Flare Compensation, Low-light, Retinal Duplication (Rating 3) and Thermographic Vision]; Datajack (Alphaware); Headware Memory (Alphaware) [150 MP]; Headware Radio (Alphaware, Rating 6); Smartlink (Alphaware)",
-      "verdict": null
+      "verdict": "guide-differs",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 70,
+          "printedPage": 68,
+          "ocrPrinted": "(order #24266) 6",
+          "quote": "Headware Radio (Alphaware, Rating 6) Smartgun Link (Alphaware)"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 150,
+          "snippet": "al('Datajack'), al('Memory', { r: 150, d: 'Headware Memory, 150 Mp' }), al('Radio', { r: 6 }), al('Smartlink'),"
+        }
+      ],
+      "note": "The book prints 'Smartgun Link (Alphaware)'; the guide says 'Smartlink (Alphaware)'. Same item (the data uses the pack's 'Smartlink'); a wording difference in a page that says it transcribes."
     },
     {
       "id": "sample-characters.md#51",
@@ -96091,7 +96627,27 @@
       ],
       "hash": "94a321cc1f",
       "text": "- **Gear:** Climbing Gear (harness, kit, gloves, 50m rope), Dataline Tap (Rating 6), Electronics Tools Kit, Flash-Pak, Magnifying Goggles, Grapple Gun, Large Flashlight, Pocket Secretary, Respirator with Pressure Regulator, Scanner (Rating 6), Sequencer (Rating 4), Stealth Grapple Line (100m) and Catalyst Stick, Tabletop Computer (200 MP), 5 Tranq Patches (Rating 5), Tres Chic Clothing, Tracking Signal and Signal Locator (AOD, Rating 6), Wristphone with Flip-up Screen",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Clothing, Tracking Signal and Signal Locator (AOD, Rating 6), Wristphone with"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 155,
+          "snippet": "ge('Climbing Gear'), ge('Dataline Tap', { r: 6 }), ge('Electronics Tools Kit'), ge('Flash-Pak'), ge('Magnifying Goggles'),"
+        },
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 159,
+          "snippet": "ge('Tracking Signal (AOD)', { r: 6 }), ge('Signal Locator (AOD)', { r: 6 }), ge('Wristphone', { d: 'with Flip-up Screen' }),"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#52",
@@ -96102,7 +96658,34 @@
       ],
       "hash": "3cee07fa6a",
       "text": "- **Weapons / armor:** Defiance Super Shock [SA, 10S] (smartlinked) and 40 taser darts, Ranges 0-5, 6-10, 11-12, 13-15; Walther Palm Pistol [SS, 4L] (smartlinked) with 15 EX explosive rounds [6L], Ranges 0-5, 6-15, 16-30, 31-50; Stun Baton [6S Stun]; Secure Armored Clothing [3/0]",
-      "verdict": null
+      "verdict": "diverges",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "with 15 EX explosive rounds [6L]"
+        },
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Defiance Super Shock [SA, 10S] (smartlinked) and 40 taser darts"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 152,
+          "snippet": "fw('Walther Palm Pistol', { rounds: 15, sl: true, extra: [{ rounds: 15, type: 'exExplosive' }] }),"
+        },
+        {
+          "file": "tools/build-core-archetypes.mjs",
+          "line": 250,
+          "snippet": "const spare = [{ type: 'regular', rounds: Math.max(0, total - w.system.loadedRounds) }, ...(it.extra ?? []).map(e => ({ type: e.type ?? 'regular', rounds: e.rounds }))]"
+        }
+      ],
+      "note": "The guide matches the book. The data gives the Walther Palm Pistol { rounds: 15, extra: [{ rounds: 15, type: 'exExplosive' }] }; build-core-archetypes.mjs reads `rounds` as the total of the loaded (regular) type and adds each extra, so the character carries 15 regular AND 15 EX explosive rounds. The book prints only 'with 15 EX explosive rounds'. (The Ceska's '50 rounds and 20 explosive rounds' is modelled the same way and is right.)"
     },
     {
       "id": "sample-characters.md#53",
@@ -96113,7 +96696,22 @@
       ],
       "hash": "e0591095ce",
       "text": "- **Lifestyle:** High Lifestyle (2 months); 2 Middle Lifestyles (2 months each). Nuyen: (3D6 x 100¥)",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "High Lifestyle (2 months)"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 133,
+          "snippet": "nuyen: 0, lifestyle: 'High Lifestyle (2 months), 2 Middle Lifestyles (2 months each)',"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#54",
@@ -96124,7 +96722,22 @@
       ],
       "hash": "e5cdfc639c",
       "text": "- **Contacts:** Fixer (Level 1); Lone Star Cop (Level 1); Novatech Suit (Level 1); Yamatetsu Business Manager (Level 1)",
-      "verdict": null
+      "verdict": "match",
+      "pdf": [
+        {
+          "file": "Shadowrun 3e - Core Rules {FAN25000}.pdf",
+          "pdfPage": 328,
+          "printedPage": 326,
+          "quote": "Yamatetsu Business Manager"
+        }
+      ],
+      "code": [
+        {
+          "file": "tools/data/core-archetypes.mjs",
+          "line": 134,
+          "snippet": "contacts: ['Fixer (Level 1)', 'Lone Star Cop (Level 1)', 'Novatech Suit (Level 1)', 'Yamatetsu Business Manager (Level 1)'],"
+        }
+      ]
     },
     {
       "id": "sample-characters.md#55",
@@ -96135,7 +96748,8 @@
       ],
       "hash": "c9bf1c15a2",
       "text": "Also printed, simplified (Action Pool, no knowledge skills, contacts or nuyen), on the Quick Start Rules sample sheets after p.56.",
-      "verdict": null
+      "verdict": "no-rule-claim",
+      "reason": "A pointer to another book, not a rule. Confirmed: Quick Start Rules pdf page 58 is printed p.56, and the Covert Ops sheet (Action Pool) is on pdf page 60."
     },
     {
       "id": "sample-characters.md#56",
