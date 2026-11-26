@@ -27,7 +27,8 @@
  *           PDFs; SR3_BOOK_SOURCE=pdf reads the PDFs first (SR3_PDF_DIR / SR3_OCR_DIR override the paths). Copy quotes from the layout text, one column at
  *           a time: they then verify against either source.
  *   code:   { file, line, snippet }                 `snippet` must appear within 5 lines of `line`
- *   search: { pattern, path? }                      a regex; must have zero matches under `path` (default scripts/)
+ *   search: { pattern, path?, except? }             a regex; must have zero matches under `path` (default scripts/);
+ *                                                   `except` skips files whose path matches it — generated prose only
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -172,7 +173,12 @@ function faults(e, current) {
     if (!(e.search?.length)) f.push('needs search[] proving the code has no such behaviour');
     for (const s of e.search ?? []) {
       const re = new RegExp(s.pattern, 'i');
-      const hits = allScripts(path.join(ROOT, s.path ?? 'scripts')).filter(p => re.test(readFileSync(p, 'utf8')));
+      // `except`: a file-path regex the search skips — only for generated prose (the 0.9.2 `*-descriptions.mjs` item notes
+      // name features in words, "By hand: the GM resolves it"). The report prints it, so the exclusion is never hidden.
+      const skip = s.except ? new RegExp(s.except) : null;
+      const hits = allScripts(path.join(ROOT, s.path ?? 'scripts'))
+        .filter(p => !(skip && skip.test(path.relative(ROOT, p).replace(/\\/g, '/'))))
+        .filter(p => re.test(readFileSync(p, 'utf8')));
       if (hits.length) f.push(`search /${s.pattern}/ FOUND in ${hits.map(h => path.relative(ROOT, h)).join(', ')} — so it is not "not implemented"`);
     }
   }
@@ -237,7 +243,7 @@ function report(v) {
   const c = e => (e.code ?? []).map(x => `\`${x.file}:${x.line}\``).join(', ');
   sect('Code diverges from the book', by('diverges'), e => `### ${e.id}\n\nGuide: ${e.text.split('\n')[0]}\n\n${q(e)}\n\nCode: ${c(e)}\n\n${e.note}\n`);
   sect('The guide differs from the book', by('guide-differs'), e => `### ${e.id}\n\nGuide: ${e.text.split('\n')[0]}\n\n${q(e)}\n\n${e.note}\n`);
-  sect('Real rules the code does not implement', by('not-implemented'), e => `### ${e.id}\n\nGuide: ${e.text.split('\n')[0]}\n\n${q(e)}\n\nSearched: ${(e.search ?? []).map(s => '`/' + s.pattern + '/`').join(', ')} — no matches.\n${e.note ? '\n' + e.note + '\n' : ''}`);
+  sect('Real rules the code does not implement', by('not-implemented'), e => `### ${e.id}\n\nGuide: ${e.text.split('\n')[0]}\n\n${q(e)}\n\nSearched: ${(e.search ?? []).map(s => '`/' + s.pattern + '/`' + (s.except ? ' (skipping files matching `' + s.except + '`)' : '')).join(', ')} — no matches.\n${e.note ? '\n' + e.note + '\n' : ''}`);
   sect('Could not be verified', by('unverifiable'), e => `- **${e.id}** — ${e.reason}`);
   out.push(`## Matches (${by('match').length})`, '', 'Each carries its quote and code location in the ledger; not repeated here.', '');
   const un = l.entries.filter(e => !e.verdict);
