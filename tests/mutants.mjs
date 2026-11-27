@@ -5315,5 +5315,19 @@ export const MUTANTS = [
     was:    'a Defragged deck or program was described with the Orthodox formulas (SR3 p.207 Hacking Pool, SR3 p.223 sizes)',
     impl:   d => ({ book: 'SR3 p.207', does: 'Hacking Pool (SR3 p.207); size (SR3 p.223).', sys: 'Automated: x' }),
   },
+  {
+    id:     'clip-ignores-per-10-footnote',
+    suite:  'clip-conceal',
+    module: '../scripts/data/clip-conceal.mjs', klass: 'ClipConceal', method: 'clipConceal',
+    was:    '0.9.2 rules check: every N-Rnd Clip shipped the per-10 Concealability, ignoring SR3 p.281 "-1 per extra 10 rounds"',
+    impl:   per10 => String(per10 ?? ''),
+  },
+  {
+    id:     'clip-migration-corrects-twice',
+    suite:  'clip-conceal',
+    module: '../scripts/data/clip-conceal.mjs', klass: 'ClipConceal', method: 'fixItem',
+    was:    'a migration that ignores its own flag would take the footnote off an already-corrected clip on every force()',
+    impl:   item => (/^\d+-Rnd Clip/.test(item?.name ?? '') ? { 'system.concealability': '0', 'flags.The2ndChumming3e.clipConceal': true } : null),
+  },
 
 ];

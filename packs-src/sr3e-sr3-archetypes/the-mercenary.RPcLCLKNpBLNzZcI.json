@@ -675,7 +675,7 @@
       "type": "ammunition",
       "img": "systems/The2ndChumming3e/styles/icons/ammo-mag-rifle-exExplosive.svg",
       "system": {
-        "concealability": "8",
+        "concealability": "4",
         "damage": "-",
         "ammoType": "exExplosive",
         "loadMechanism": "c",
@@ -1313,7 +1313,7 @@
       "type": "ammunition",
       "img": "systems/The2ndChumming3e/styles/icons/ammo-mag-rifle.svg",
       "system": {
-        "concealability": "8",
+        "concealability": "4",
         "damage": "-",
         "ammoType": "regular",
         "loadMechanism": "c",

@@ -38,6 +38,8 @@ import { dirname, join } from 'node:path';
 import { copyPacks } from './lib/pack-copy.mjs';
 import { readSourceDir, writeSourceDir, rebuildPack } from './lib/pack-source.mjs';
 import { AmmoStock } from '../scripts/data/ammo-stock.mjs';
+// A prepacked clip's Concealability takes SR3 p.281's footnote (the maintainer's 0.9.2 ruling).
+import { clipConceal, penalty as clipPenalty } from '../scripts/data/clip-conceal.mjs';
 import { PLAYABLE_EDITIONS, SOURCE_BOOKS } from '../scripts/config.js';
 // The system's own rating reader — the name, then GEAR_RATINGS — so a generated item agrees with
 // `itemRating`, migration 0.5.2 and `tools/patch-name-ratings.mjs`, which would otherwise fill it later.
@@ -249,7 +251,10 @@ function rowDoc(row, category, edition) {
   if (clip) {
     const ammoType = AmmoStock.typeFromLabel(clip[2]);
     const note = ammoType ? '' : `<p>${clip[2].trim()} rounds — a type this system does not model; its rules are the GM's (${bookPage}).</p>`;
-    return { ...base, book, system: { concealability: String(row.Concealability ?? ''), damage, ammoType: ammoType ?? 'regular',
+    // The `clipConceal` flag tells the 0.9.2 migration this copy is already corrected (scripts/data/clip-conceal.mjs).
+    const flagged = clipPenalty(clip[1]) > 0
+      ? { flags: { The2ndChumming3e: { ...base.flags.The2ndChumming3e, clipConceal: true } } } : {};
+    return { ...base, ...flagged, book, system: { concealability: clipConceal(row.Concealability, Number(clip[1])), damage, ammoType: ammoType ?? 'regular',
       loadMechanism: 'c', countedIn: 'reloads', reloads: 1, roundsPerReload: Number(clip[1]), rounds: 0,
       weight: cellNumber(row.Weight), cost, ...common, notes: note } };
   }

@@ -10,11 +10,12 @@
     "flags": {
       "The2ndChumming3e": {
         "generatedBy": "build-default-gear",
-        "upstreamCategory": "Ammunition"
+        "upstreamCategory": "Ammunition",
+        "clipConceal": true
       }
     },
     "system": {
-      "concealability": "8",
+      "concealability": "4",
       "damage": "-",
       "ammoType": "exExplosive",
       "loadMechanism": "c",

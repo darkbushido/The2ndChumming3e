@@ -720,7 +720,7 @@
       "type": "ammunition",
       "img": "systems/The2ndChumming3e/styles/icons/ammo-mag-pistol.svg",
       "system": {
-        "concealability": "8",
+        "concealability": "7",
         "damage": "-",
         "ammoType": "regular",
         "loadMechanism": "c",

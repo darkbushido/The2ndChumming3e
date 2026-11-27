@@ -60,6 +60,7 @@ import { WeaponDescriptions } from './data/weapon-descriptions.mjs';
 import { WareDescriptions } from './data/ware-descriptions.mjs';
 import { GearDescriptions } from './data/gear-descriptions.mjs';
 import { VmDescriptions } from './data/vehicle-matrix-descriptions.mjs';
+import { ClipConceal } from './data/clip-conceal.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -913,6 +914,19 @@ const MIGRATIONS = [
      */
     fixItem: item => VmDescriptions.fillDelta(item),
     fixActor: actor => VmDescriptions.fillDelta(actor),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Prepacked clips of 20 rounds or more lose 1 Concealability per extra 10 rounds (SR3 p.281)',
+    /**
+     * The maintainer ruled in the 0.9.2 rules check that the Ammunition table's footnote ("-1 Concealability per extra
+     * 10 rounds of ammo", SR3 p.281) applies to every generated "N-Rnd Clip": the packs were corrected, and an owned copy is
+     * its own document. ⚠ **OVERWRITES** — the case is argued in `ClipConceal.fixItem` (`scripts/data/clip-conceal.mjs`):
+     * only builder-made clips without the 0.9.2 `clipConceal` flag, which the update sets. World items, actors' items and
+     * unlinked tokens; idempotent.
+     */
+    fixItem: item => ClipConceal.fixItem(item),
   },
 
 ];
