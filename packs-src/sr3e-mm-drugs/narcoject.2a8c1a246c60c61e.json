@@ -19,7 +19,7 @@
       "tolerance": "",
       "edge": "",
       "damage": "6D stun",
-      "speed": "Immediate",
+      "speed": "End of that Combat Turn",
       "vector": "Injection",
       "cost": 150,
       "availability": "3/48hrs",

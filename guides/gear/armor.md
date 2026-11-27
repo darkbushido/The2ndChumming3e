@@ -32,16 +32,16 @@ Armour in the system's compendium packs. 128 entries, generated from the packs; 
 | Armor Jacket | 5 | 3 | 6 | 2 | 3/36hrs | 900¥ | SR3 p.284 |  |
 | Armor Vest | 2 | 1 | 12 | 1 | 2/36hrs | 200¥ | SR3 p.284 |  |
 | Armor Vest with Plates | 4 | 3 | 10 | 2 | 3/36hrs | 600¥ | SR3 p.284 |  |
-| Camo Full Suit (Desert) | 5 | 3 | - | 2 | 5/36hrs | 1,200¥ | SR3 p.284 |  |
-| Camo Full Suit (Snow) | 5 | 3 | - | 2 | 5/36hrs | 1,200¥ | SR3 p.284 |  |
-| Camo Full Suit (Urban) | 5 | 3 | - | 2 | 5/36hrs | 1,200¥ | SR3 p.284 |  |
-| Camo Full Suit (Winter Woods) | 5 | 3 | - | 2 | 5/36hrs | 1,200¥ | SR3 p.284 |  |
-| Camo Full Suit (Woods) | 5 | 3 | - | 2 | 5/36hrs | 1,200¥ | SR3 p.284 |  |
-| Camo Jacket (Desert) | 3 | 1 | - | 1.5 | 4/36hrs | 800¥ | SR3 p.284 |  |
-| Camo Jacket (Snow) | 3 | 1 | - | 1.5 | 4/36hrs | 800¥ | SR3 p.284 |  |
-| Camo Jacket (Urban) | 3 | 1 | - | 1.5 | 4/36hrs | 800¥ | SR3 p.284 |  |
-| Camo Jacket (Winter Woods) | 3 | 1 | - | 1.5 | 4/36hrs | 800¥ | SR3 p.284 |  |
-| Camo Jacket (Woods) | 3 | 1 | - | 1.5 | 4/36hrs | 800¥ | SR3 p.284 |  |
+| Camo Full Suit (Desert) | 3 | 1 | - | 1.5 | 4/36hrs | 800¥ | SR3 p.284 |  |
+| Camo Full Suit (Snow) | 3 | 1 | - | 1.5 | 4/36hrs | 800¥ | SR3 p.284 |  |
+| Camo Full Suit (Urban) | 3 | 1 | - | 1.5 | 4/36hrs | 800¥ | SR3 p.284 |  |
+| Camo Full Suit (Winter Woods) | 3 | 1 | - | 1.5 | 4/36hrs | 800¥ | SR3 p.284 |  |
+| Camo Full Suit (Woods) | 3 | 1 | - | 1.5 | 4/36hrs | 800¥ | SR3 p.284 |  |
+| Camo Jacket (Desert) | 5 | 3 | - | 2 | 5/36hrs | 1,200¥ | SR3 p.284 |  |
+| Camo Jacket (Snow) | 5 | 3 | - | 2 | 5/36hrs | 1,200¥ | SR3 p.284 |  |
+| Camo Jacket (Urban) | 5 | 3 | - | 2 | 5/36hrs | 1,200¥ | SR3 p.284 |  |
+| Camo Jacket (Winter Woods) | 5 | 3 | - | 2 | 5/36hrs | 1,200¥ | SR3 p.284 |  |
+| Camo Jacket (Woods) | 5 | 3 | - | 2 | 5/36hrs | 1,200¥ | SR3 p.284 |  |
 | Chemseal (Armor) | 0 | 0 | - | 0 | - | 12,000¥ | CC p.51 |  |
 | Chemseal (Armor) | 0 | 0 | - | 0 | - | 12,000¥ | SR3 p.284 |  |
 | Diving Armor | 4 | 2 | - | 2 | 5/48hrs | 1,750¥ | CC p.51 |  |
@@ -84,7 +84,7 @@ Armour in the system's compendium packs. 128 entries, generated from the packs; 
 | Riot Shield, Ballistic | 3 | 1 | - | 2 | 8/14days | 1,500¥ | SR3 p.284 |  |
 | Riot Shield, Electro (large) | 2 | 3 | 2 | 3 | 12/14days | 2,200¥ | SOTA 2064 p.98 |  |
 | Riot Shield, Large | 2 | 3 | - | 2 | 8/14days | 1,500¥ | SR3 p.284 |  |
-| Riot Shield, Small | 1 | 2 | - | 2 | 8/14hrs | 1,500¥ | SR3 p.284 |  |
+| Riot Shield, Small | 1 | 2 | - | 2 | 8/14days | 1,500¥ | SR3 p.284 |  |
 | Secure Clothing | 3 | 0 | 12 | 1.5 | 3/36hrs | 450¥ | SR3 p.284 |  |
 | Secure Jacket | 5 | 3 | 9 | 3 | 4/36hrs | 850¥ | SR3 p.284 |  |
 | Secure Long Coat | 4 | 2 | 10 | 2 | 3/24hrs | 650¥ | SR3 p.284 |  |

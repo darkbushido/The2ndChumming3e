@@ -19,10 +19,10 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Ascent (Cost 75¥) | Surveillance and Security |  | 3 | 0.25 | always | 75¥ | SR3 p.295 · Fields of Fire p.56 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Audio Speakers | Miscellaneous Components |  |  | 0 | Always | 25¥ | Matrix p.169 |  |
 | Autonav Chip | Chips | 1 |  | 0 | Always | 25¥ | SR3 p.296 | A navigation chip for a datajack or vehicle interface; it gives the wearer or the vehicle map and bearing data. |
-| Average Baseline ACT Recording | Lifestyle Extras |  | 10 | 0 | always | 3¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
-| Average Baseline Dir-X Rec. | Lifestyle Extras |  | 10 | 0 | always | 90¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
-| Average Full-X ACT Recording | Lifestyle Extras |  | 10 | 0 | always | 6¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
-| Average Full-X Dir-X Recording | Lifestyle Extras |  | 10 | 0 | always | 270¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Average Baseline ACT Recording | Lifestyle Extras |  | 10 | 0 | always | 2¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
+| Average Baseline Dir-X Rec. | Lifestyle Extras |  | 10 | 0 | always | 90¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
+| Average Full-X ACT Recording | Lifestyle Extras |  | 10 | 0 | always | 6¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
+| Average Full-X Dir-X Recording | Lifestyle Extras |  | 10 | 0 | always | 270¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
 | BTL Direct Input Chip | Chips | 1 |  | 0 | 3/12hrs | 250¥ | SR3 p.296 | Simsense gear. |
 | BTL DreamDeck Chip | Chips | 1 |  | 0 | 3/12hrs | 100¥ | SR3 p.296 | Simsense gear. |
 | BTL-modified simdeck | Chips | 1 |  | 0 | 3/12hrs | 250¥ | SR3 p.296 | Simsense gear. |
@@ -65,7 +65,7 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Computer Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 15,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
 | Computer ToolKit | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,500¥ | SR3 p.288 | Tools for a Build/Repair skill. |
 | ComputerMemory(non-cyber)(1MP) | Lifestyle Extras |  | NA | 0 | Always | 20¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
-| Containment Manacles | Surveillance and Security |  | 5 | 0 | 8/1week | 2,500¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
+| Containment Manacles | Surveillance and Security |  | - | 5 | 8/1week | 2,500¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
 | Credstick Reader | Miscellaneous Components | 1 |  | 0 | Always | 12,000¥ | Matrix p.169 |  |
 | Credstick Reader Rating 2-3 | Miscellaneous Components |  |  | 0 | Always | 60,000¥ | Matrix p.169 |  |
 | Credstick Reader Rating 4-5 | Miscellaneous Components |  |  | 0 | Always | 100,000¥ | Matrix p.169 |  |
@@ -84,10 +84,10 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Data - Headset | Lifestyle Extras |  | 4 | 0.5 | Always | 20,000¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
 | Data Codebreaker | Stuff With Ratings | 1 | 2 | 5 | 1/10days | 10,000¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
 | Data Display Unit | Lifestyle Extras | 1000 | 6 | 1 | Always | 20,000¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
-| Data Encryption System | Stuff With Ratings | 1 | 2 | 6 | 1/14days | 1,000¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Data Encryption System | Stuff With Ratings | 1 | 2 | 1 | 1/14days | 1,000¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
 | DataSoft Gen. | Chips | 1 |  | 0 | 4/4days | 300¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
 | DataSoft Spec. | Chips | 1 |  | 0 | 4/4days | 200¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
-| Dataline Scanner | Stuff With Ratings | 1 | 2 | 6 | 1/14days | 100¥ | SR3 p.292 | A detector or locator. |
+| Dataline Scanner | Stuff With Ratings | 1 | 2 | 1 | 1/14days | 100¥ | SR3 p.292 | A detector or locator. |
 | Dataline Tap | Stuff With Ratings | 1 | 12 | 0 | 1/8days | 1,000¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
 | Dataline XMT Tap | Stuff With Ratings | 1 | 12 | 0 | 1/8days | 1,500¥ | SR3 p.292 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Disk Drive | Miscellaneous Components |  |  | 0 | Always | 200¥ | Matrix p.169 |  |
@@ -158,8 +158,8 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Jammer | Stuff With Ratings | 1 | 2 | 5 | 1/72hrs | 1,000¥ | SR3 p.292 | Electronic countermeasures: a jammer or white-noise unit fouls radio or audio nearby; ECCM is the counter that cuts through it. |
 | Keyboard | Miscellaneous Components |  |  | 0 | Always | 50¥ | Matrix p.169 |  |
 | Keypad Sequencer | Stuff With Ratings | 1 | 8 | 2 | 2/2wks | 500¥ | SR3 p.294 | Cracks keypad locks: a Rating-N sequencer works through a code of that strength, and a lock of higher Rating stands against it. |
-| KnowSoft Gen. | Chips | 1 |  | 0 | 4/4days | 300¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
-| KnowSoft Spec. | Chips | 1 |  | 0 | 4/4days | 200¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| KnowSoft Gen. | Chips | 1 |  | 0 | 5/4days | 450¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| KnowSoft Spec. | Chips | 1 |  | 0 | 5/4days | 300¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
 | Laser Link | Surveillance and Security |  | 4 | 1 | 10/2wks | 3,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Laser Microphone | Stuff With Ratings | 1 | 5 | 1 | 1/48hrs | 1,500¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
 | LinguaSoft Gen. | Chips | 1 |  | 0 | 6/36hrs | 150¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
@@ -182,17 +182,17 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Microwave Link | Surveillance and Security |  | 3 | 1 | 14/2wks | 5,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Monitor | Miscellaneous Components |  |  | 0 | 2/12 hrs | 100¥ | Matrix p.169 |  |
 | Monowire (per meter) | Surveillance and Security |  | 8 | 0 | 24/14days | 2,000¥ | M&M p.95 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
-| Music - Disk/Chip | Lifestyle Extras |  | 12 | 0 | Always | 20¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
-| Music - Playback Unit | Lifestyle Extras |  | 9 | 0.5 | Always | 200¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
-| Music - Quad Speakers | Lifestyle Extras |  | - | 5 | Always | 100¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
+| Music - Disk/Chip | Lifestyle Extras |  | 12 | 0 | Always | 20¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
+| Music - Playback Unit | Lifestyle Extras |  | 9 | 0.5 | Always | 200¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
+| Music - Quad Speakers | Lifestyle Extras |  | - | 5 | Always | 100¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
 | Nanoscanner | Stuff With Ratings | 1 | 6 | 1 | 1/1wk | 5,000¥ | M&M p.95 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Nav-Dat GPS | Surveillance and Security |  | 8 | 0.5 | 6/48hrs | 700¥ | SR3 p.295 · CC p.122 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Nonconductive (Armor) | Stuff With Ratings | 1 | - | 0 | +2/+24hrs | 200¥ | CC p.53 | Reduces the Power of electrical attacks by its Rating. |
-| Novatech Sandman Sim Deck | Lifestyle Extras |  | 6 | 1 | Always | 2,500¥ | SR3 p.285 | Simsense gear. |
+| Novatech Sandman Sim Deck | Lifestyle Extras |  | 6 | 1 | Always | 2,500¥ | SR3 p.286 | Simsense gear. |
 | OXSYS Artificial Gill | Surveillance and Security |  | - | 0.5 | 4/12hrs | 3,250¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Off-Line Storage (per Mp) | Miscellaneous Components |  |  | 0 | 2/24 hrs | 50¥ | Matrix p.169 |  |
-| Optical Memory Chip | Chips | 50 |  | 0 | Always | 250¥ | SR3 p.296 | Optical storage: its size in Mp is its Rating. |
-| PANICBUTTON Hook-Up | Surveillance and Security |  | - | 0 | Call Lone Star | 1,000¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
+| Optical Memory Chip | Chips | 50 |  | 0 | Always | 25¥ | SR3 p.296 | Optical storage: its size in Mp is its Rating. |
+| PANICBUTTON Hook-Up | Surveillance and Security |  | 10 | 0 | Always | 1,000¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
 | Pager | Lifestyle Extras |  | 10 | 0 | Always | 10¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
 | Passkey Reader (Blank) | Miscellaneous Components |  |  | 0 | 2/24 hrs | 250¥ | Matrix p.169 |  |
 | Personal Comm Unit | Stuff With Ratings | 1 | 9 | 0.5 | 8/2wks | 1,500¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
@@ -208,7 +208,7 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Rappelling Gloves | Surveillance and Security |  | 9 | 0 | always | 70¥ | SR3 p.295 · Fields of Fire p.56 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Ration Bars (10 Days) | Surveillance and Security |  | - | 1 | 2/48hrs | 30¥ | SR3 p.295 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Receiver Component | Surveillance and Security |  | 4 | 1 | 12/3wks | 10,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
-| Remote Control Deck | Stuff With Ratings | 1 | 3 | 4 | 4/72hrs | 5,000¥ | SR3 p.306 | Radio, link or sensor gear. |
+| Remote Control Deck | Stuff With Ratings | 1 | - | 3 | 4/72hrs | 5,000¥ | SR3 p.306 | Radio, link or sensor gear. |
 | Remote Trigger System (Weapon) | Surveillance and Security |  | -2 | 1 | 12/1mth | 2,500¥ | CC p.55 | A BattleTac member fires a stationary gun remotely, indirectly, in the direction it faces. |
 | Restraints (Cost 20¥) | Surveillance and Security |  | 3 | 0.5 | 4/48hrs | 20¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
 | Restraints (Cost 50¥) | Surveillance and Security |  | 3 | 0 | 4/48hrs | 50¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
@@ -237,7 +237,7 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Signal Locator | Stuff With Ratings | 1 | 3 | 2 | 1/48hrs | 200¥ | SR3 p.292 | A detector or locator. |
 | Signal Locator (AOD) | Stuff With Ratings | 1 | 3 | 2 | 1/48hrs | 500¥ | SR3 p.292 | A detector or locator. |
 | Signal Locator — Simlink (per Rating) | Miscellaneous Components |  |  | 0 | 8/2 wks | 0¥ | Matrix p.169 |  |
-| Signal Repeater | Stuff With Ratings | 1 | 3 | 2 | 2/48hrs | 1,000¥ | SR3 p.290 | Radio, link or sensor gear. |
+| Signal Repeater | Stuff With Ratings | 1 | - | 2 | 2/48hrs | 1,000¥ | SR3 p.290 | Radio, link or sensor gear. |
 | Silver Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
 | Simrig | Surveillance and Security |  | 10 | 0.5 | 8/2weeks | 50,000¥ | SR3 p.290 | Simsense gear. |
 | SkillSoft Jukebox 108MP | Chips | 2 |  | 0 | 3/72hrs | 4,320¥ | SR3 p.296 | A rack that holds several skillsofts at once; the number is its capacity in Mp. |
@@ -252,10 +252,10 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | SkillSoft Jukebox 75MP | Chips | 2 |  | 0 | 3/72hrs | 3,000¥ | SR3 p.296 | A rack that holds several skillsofts at once; the number is its capacity in Mp. |
 | Skilltwitchers | Surveillance and Security |  | 9 | 0 | 6/72hrs | 200¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
 | Smart Corrosives | Stuff With Ratings |  | - | 0 | 12/1mo | 7,000¥ | M&M p.96 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
-| Sony Beautiful Dreamer Sim Dec | Lifestyle Extras |  | 8 | 0.5 | always | 200¥ | SR3 p.285 | Simsense gear. |
-| Sony CB500 Cybercam | Surveillance and Security |  | - | 5.5 | 5/72hrs | 2,700¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Sony Beautiful Dreamer Sim Dec | Lifestyle Extras |  | 8 | 0.5 | always | 200¥ | SR3 p.286 | Simsense gear. |
+| Sony CB5000 Cybercam | Surveillance and Security |  | - | 5.5 | 5/72hrs | 2,700¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
 | Sony HB500 Portacam | Surveillance and Security |  | - | 3.5 | 4/72hrs | 2,200¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
-| Spare Clip | Ammunition |  | - | 0 | .75 | 5¥ | SR3 p.282 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
+| Spare Clip | Ammunition |  | - | 0.75 | 2/24hrs | 5¥ | SR3 p.282 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Squealer | Surveillance and Security |  | 4 | 0 | 6/72hrs | 100¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
 | Standard Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
 | Standard Parachute | Surveillance and Security |  | - | 20 | 6/1wk | 500¥ | CC p.56 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
@@ -264,8 +264,8 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Subvocal Microphone | Surveillance and Security |  | 12 | 0 | 3/48hrs | 500¥ | SR3 p.290 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
 | Supplies 21 | Stuff With Ratings | 6 | 8 | 0 | 6/1wk | 300¥ | M&M p.96 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Survival Kit | Surveillance and Security |  | - | 2 | 2/48hrs | 100¥ | SR3 p.295 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
-| Table Top PC | Lifestyle Extras | 50 | 4 | 3 | Always | 1,000¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
-| Telecom | Lifestyle Extras | 100 | - | 5 | Always | 3,000¥ | SR3 p.286 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
+| Table Top PC | Lifestyle Extras | 50 | 3 | 3 | Always | 1,000¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
+| Telecom | Lifestyle Extras | 100 | - | 5 | Always | 3,000¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
 | Temp. Satellite Dish — Electronics | Miscellaneous Components |  |  | 0 | 4/24 hrs | 1,000¥ | Matrix p.169 |  |
 | Temp. Satellite Dish — Plastic Webbing | Miscellaneous Components |  |  | 0 | 4/24 hrs | 5¥ | Matrix p.169 |  |
 | Temp. Satellite Dish — Spray Polymer (1 use) | Miscellaneous Components |  |  | 0 | 4/24 hrs | 1¥ | Matrix p.169 |  |
@@ -292,10 +292,10 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Vehicle Kit | Surveillance and Security |  | 3 | 5 | 5/48hrs | 1,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
 | Vehicle Shop | Surveillance and Security |  | - | 0 | 8/72hrs | 10,000¥ | SR3 p.288 | Tools for a Build/Repair skill. |
 | Vid-link Transmitter (per Rating) | Miscellaneous Components |  |  | 0 | 4/1 wk | 0¥ | Matrix p.169 |  |
-| Video Disk | Lifestyle Extras |  | 12 | 0 | always | 20¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
-| Video Playback Unit | Lifestyle Extras |  | 8 | 0.5 | Always | 400¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
-| Video Screen | Lifestyle Extras |  | - | 3 | always | 150¥ | SR3 p.285 | A simsense or entertainment recording, or its player. |
-| Vidlink Transmitter | Stuff With Ratings | 1 | 9 | 1 | 4/1week | 2,000¥ | SR3 p.290 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
+| Video Disk | Lifestyle Extras |  | 12 | 0 | always | 20¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
+| Video Playback Unit | Lifestyle Extras |  | 8 | 0.5 | Always | 400¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
+| Video Screen | Lifestyle Extras |  | - | 3 | always | 150¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
+| Vidlink Transmitter | Stuff With Ratings | 1 | 9 | 0.5 | 4/1week | 2,000¥ | SR3 p.290 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
 | Virt Instr Gen. | Chips | 1 |  | 0 | 2/72hrs | 600¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
 | Virt Instr Spec | Chips | 1 |  | 0 | 2/72hrs | 500¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
 | Voice Identifier | Stuff With Ratings | 1 | 2 | 5 | 1/72hrs | 2,000¥ | SR3 p.292 | A detector or locator. |

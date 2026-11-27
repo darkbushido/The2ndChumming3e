@@ -15,7 +15,7 @@
     },
     "system": {
       "concealability": "10",
-      "damage": "6M",
+      "damage": "4M",
       "ammoType": "regular",
       "loadMechanism": "c",
       "countedIn": "rounds",

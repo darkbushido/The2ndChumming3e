@@ -438,7 +438,7 @@
         "concealability": "9",
         "rating": 2,
         "cost": 4000,
-        "weight": 1,
+        "weight": 0.5,
         "availability": "4/1week",
         "streetIndex": "2",
         "bookPage": "sr3.290",

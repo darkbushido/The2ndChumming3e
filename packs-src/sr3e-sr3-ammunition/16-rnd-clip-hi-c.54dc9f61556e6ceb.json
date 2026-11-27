@@ -14,7 +14,7 @@
       }
     },
     "system": {
-      "concealability": "8",
+      "concealability": "9",
       "damage": "-",
       "ammoType": "regular",
       "loadMechanism": "c",

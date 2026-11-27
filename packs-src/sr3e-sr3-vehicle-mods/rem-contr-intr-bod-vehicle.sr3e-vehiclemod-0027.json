@@ -7,7 +7,7 @@
     "img": "systems/The2ndChumming3e/styles/textures/vehicles-default.webp",
     "system": {
       "cost": 2500,
-      "availability": "4/72hrs",
+      "availability": "4/7days",
       "streetIndex": "2",
       "installEquipment": "Vehicle Facility",
       "installTime": "16 hrs/Vehicle B/R(4), Electronics B/R(4)",

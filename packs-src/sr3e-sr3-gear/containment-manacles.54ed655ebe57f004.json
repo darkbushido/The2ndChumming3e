@@ -16,10 +16,10 @@
     "system": {
       "quantity": 1,
       "category": "Surveillance and Security",
-      "concealability": "5",
+      "concealability": "-",
       "rating": null,
       "cost": 2500,
-      "weight": 0,
+      "weight": 5,
       "availability": "8/1week",
       "streetIndex": "2",
       "bookPage": "sr3.294",

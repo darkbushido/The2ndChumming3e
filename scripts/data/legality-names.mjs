@@ -1037,7 +1037,7 @@ export const LEGALITY_BY_NAME = {
   "gear|Smartlink level I (Weapon)": "4P-N",
   "gear|Smartlink level II (Weapon)": "4P-N",
   "gear|Sony Beautiful Dreamer Sim Dec": "Legal",
-  "gear|Sony CB500 Cybercam": "Legal",
+  "gear|Sony CB5000 Cybercam": "Legal",
   "gear|Sony HB500 Portacam": "Legal",
   "gear|Sound Suppresser (Weapon)": "As Weapon",
   "gear|Spare Clip": "Legal",

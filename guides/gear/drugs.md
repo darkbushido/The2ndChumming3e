@@ -45,7 +45,7 @@ Drugs & Toxins in the system's compendium packs. 46 entries, generated from the 
 | Little Smoke | Magical Compounds | Inhalation | Immediate |  |  |  | 0¥ | M&M p.123 |  |
 | Long Haul | Stimulants | Injection | 10 min | 2M | 2 | 6/6 days | 500¥ | M&M p.120 |  |
 | MAO | Pharmaceutical Compounds | Injection | Immediate |  |  | 5/36 hrs | 280¥ | M&M p.120 |  |
-| Narcoject | Toxins | Injection | Immediate |  |  | 3/48hrs | 150¥ | M&M p.119 |  |
+| Narcoject | Toxins | Injection | End of that Combat Turn |  |  | 3/48hrs | 150¥ | M&M p.119 |  |
 | Nausea Gas | Pharmaceutical Compounds | Inhalation | 5 Combat Turns |  |  | 4/48 hrs | 10¥ | M&M p.121 |  |
 | Neuro-stun IX | Pharmaceutical Compounds | Contact or Inhalation | 1 Combat Turn |  |  | 6/36 hrs | 20¥ | M&M p.121 |  |
 | Neuro-stun X | Pharmaceutical Compounds | Contact or Inhalation | 1 Combat Turn |  |  | 8/48 hrs | 30¥ | M&M p.121 |  |

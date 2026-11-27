@@ -29,7 +29,7 @@ Melee Weapons in the system's compendium packs. 66 entries, generated from the p
 | Extendable Baton | CLB | 9/5 | 1 | (STR+1)M Stun | 1 | 3/24hrs | 25¥ | CC p.10 | A baton that is Concealability 5 when extended and tucks away when not. |
 | Fangs | CYB | 5 | -1 | (STR+1)L |  |  | 0¥ | M&M p.43 | Implanted fangs for biting; −1 Reach, and an extendable version hides better. |
 | Fangs | other | 9 | -1 | (STR+1)L |  |  | 0¥ | M&M p.43 | Implanted fangs for biting; −1 Reach, and an extendable version hides better. |
-| Forearm Snap Blades | EDG | 7 | - | (STR)M | 1.5 | 4/48hrs | 850¥ | SR3 p.275 | A three-blade cyberspur in a forearm sheath, extended and retracted at will. |
+| Forearm Snap Blades | EDG | 7 | 0 | (STR)M | 1.5 | 4/48hrs | 850¥ | SR3 p.275 | A three-blade cyberspur in a forearm sheath, extended and retracted at will. |
 | H.Razor | other |  | 0 | (STR)L |  |  | 0¥ | SR3 p.302 | A melee weapon. |
 | Hand Blade | other |  | 0 | (STR+3)L |  |  | 0¥ | SR3 p.302 | A blade implanted in the side of the hand; retractable versions are common. |
 | Hand Blade | other |  | 0 | (STR+3)L |  |  | 0¥ | SR3 p.302 | A blade implanted in the side of the hand; retractable versions are common. |
@@ -62,7 +62,7 @@ Melee Weapons in the system's compendium packs. 66 entries, generated from the p
 | Retract. Climbing Claws | CYB |  | 0 | (STR-1)L |  |  | 0¥ | M&M p.31 | Retractable claws: −2 to Climbing and Clinging tests, and a (STR−1)L attack. |
 | Sai | CLB | 6 | - | (STR+2)L Stun | 1 | 4/48hrs | 100¥ | CC p.10 | A forked parrying weapon: +2 dice to disarm a firearm or a Reach 1-or-less weapon. |
 | Sap | CLB | 8 | - | (STR+2)M Stun | 0 | 2/6hrs | 10¥ | SR3 p.275 | A small springy, concealable club. |
-| Shock Glove | UNA | 9 | - | (STR-1)M Stun | .5 | 5/48hrs | 950¥ | SR3 p.275 | The fist drops to (STR−1)M Stun and each hit adds an extra 7S Stun; 8 discharges, then an hour to recharge. |
+| Shock Glove | UNA | 9 | 0 | (STR-1)M Stun | .5 | 5/48hrs | 950¥ | SR3 p.275 | The fist drops to (STR−1)M Stun and each hit adds an extra 7S Stun; 8 discharges, then an hour to recharge. |
 | Shock Hand | CYB | 5 | 0 | 8S Stun |  |  | 0¥ | M&M p.43 | Palm or knuckle pads doing 8S Stun; they recharge after 12 uses. |
 | Spear | POL | 2 | 2 | (STR+4)L | 2 | 4/48hrs | 200¥ | CC p.10 | A pole arm or staff: long Reach, so it is harder to get inside. |
 | Spiked Mace | CLB | 3 | 1 | (STR+1)M | 2 | 5/48hrs | 150¥ | CC p.10 | A club: blunt, usually Stun damage. |
@@ -70,7 +70,7 @@ Melee Weapons in the system's compendium packs. 66 entries, generated from the p
 | Spur | other |  | 0 | (STR)M |  |  | 0¥ | SR3 p.302 | A bone-anchored blade, or three small ones on the back of the hand. |
 | Staff | POL | 2 | 2 | (STR+2)M Stun | 2 | 3/24hrs | 50¥ | SR3 p.275 | A big stick: (STR+2)M Stun, Reach 2. |
 | Stun Baton | CLB | 4 | 1 | 6S Stun | 1 | 3/36hrs | 750¥ | SR3 p.275 | A riot stick doing 6S Stun; a hit also stuns the target for turns equal to Power less half Impact armour and Body/Will successes, with +2 to its target numbers while stunned. |
-| Survival Knife | EDG | 6 | - | (STR+2)L | .75 | 3/6hrs | 450¥ | SR3 p.275 | An edged weapon: cuts for Physical damage. |
+| Survival Knife | EDG | 6 | 0 | (STR+2)L | .75 | 3/6hrs | 450¥ | SR3 p.275 | An edged weapon: cuts for Physical damage. |
 | Sword | EDG | 4 | 1 | (STR+2)M | 1 | 3/24hrs | 500¥ | SR3 p.275 | An edged weapon: cuts for Physical damage. |
 | Telescoping Staff | POL | 5/2 | 2 | (STR+2)M Stun | 3 | 4/48hrs | 100¥ | CC p.10 | Collapses to club size and extends to triple the length. |
 | Three-section Staff | WHP | 4 | 2 | (STR+2)M Stun | 2 | 5/72hrs | 200¥ | CC p.11 | A whip or flail: flexible, with reach and awkward to parry. |
@@ -78,4 +78,4 @@ Melee Weapons in the system's compendium packs. 66 entries, generated from the p
 | Venom Sack | CYB |  | 0 | (STR)M |  |  | 0¥ | M&M p.42 | A 2-dose reservoir that coats a cyber blade or dart; one dose a hit, refilled with Biotech (6). |
 | Vibro Knife | EDG | 7 | - | (STR)M | 1 | 5/72hrs | 1,000¥ | CC p.8 | A vibrating blade that hums audibly, so no stealth attacks; a two-hour battery, an hour to recharge. |
 | Vibro Sword | EDG | 3 | 1 | (STR)S | 2 | 5/72hrs | 2,000¥ | CC p.8 | A vibrating blade that hums audibly, so no stealth attacks; a two-hour battery, an hour to recharge. |
-| Whip | WHP | 5 | 2 | (STR)L | .5 | 5/24hrs | 300¥ | SR3 p.275 | A whip or flail: flexible, with reach and awkward to parry. |
+| Whip | WHP | 5 | 2 | (STR)L | 1 | 4/48hrs | 300¥ | SR3 p.275 | A whip or flail: flexible, with reach and awkward to parry. |

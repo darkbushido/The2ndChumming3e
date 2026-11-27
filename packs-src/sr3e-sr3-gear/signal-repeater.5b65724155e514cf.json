@@ -16,7 +16,7 @@
     "system": {
       "quantity": 1,
       "category": "Stuff With Ratings",
-      "concealability": "3",
+      "concealability": "-",
       "rating": 1,
       "cost": 1000,
       "weight": 2,

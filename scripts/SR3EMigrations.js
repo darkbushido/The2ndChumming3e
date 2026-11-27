@@ -61,6 +61,7 @@ import { WareDescriptions } from './data/ware-descriptions.mjs';
 import { GearDescriptions } from './data/gear-descriptions.mjs';
 import { VmDescriptions } from './data/vehicle-matrix-descriptions.mjs';
 import { ClipConceal } from './data/clip-conceal.mjs';
+import { BookCorrections092 } from './data/book-corrections-092.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -927,6 +928,21 @@ const MIGRATIONS = [
      * unlinked tokens; idempotent.
      */
     fixItem: item => ClipConceal.fixItem(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Core-book corrections to shipped gear: stats, pages, fire modes, names (0.9.2 rules check)',
+    /**
+     * The rules check found shipped figures that differ from the core rulebook; the packs were corrected and an owned copy
+     * is its own document. `BookCorrections092` (`scripts/data/book-corrections-092.mjs`, pure, tested) is a table of
+     * `{ name, type, field, from, to }`. ⚠ **OVERWRITES**, and argues the case there: a row fires only when the copy still
+     * holds EXACTLY the figure this system shipped, so a GM's own number is left, and a second run finds nothing.
+     * Runs AFTER the clip-Concealability migration above (the Hi-C rows start from its result). Vehicles and drones are
+     * actors, hence `fixActor`. World items, actors' items and unlinked tokens; idempotent.
+     */
+    fixItem: item => BookCorrections092.fixItem(item),
+    fixActor: actor => BookCorrections092.fixItem(actor),
   },
 
 ];

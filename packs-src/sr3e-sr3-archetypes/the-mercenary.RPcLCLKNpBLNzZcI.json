@@ -1318,7 +1318,7 @@
         "ammoType": "regular",
         "loadMechanism": "c",
         "countedIn": "reloads",
-        "reloads": 5,
+        "reloads": 3,
         "roundsPerReload": 50,
         "rounds": 0,
         "weight": 3.25,

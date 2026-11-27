@@ -27,6 +27,7 @@
 const { LEGALITY: LEGALITY_TABLE } = await import('../scripts/data/legality-table.mjs');
 const { SPELL_CORRECTIONS: SPELL_FIXES_FOR_MUTANT } = await import('../scripts/data/spell-book-fixes.mjs');
 const GEAR_DESC_FOR_MUTANT = await import('../scripts/data/gear-descriptions.mjs');
+const BOOKFIX_FOR_MUTANT = await import('../scripts/data/book-corrections-092.mjs');
 const OWCRASH = { module: '../scripts/data/overwatch-crash.mjs', klass: 'OverwatchCrash' };
 const SHEAFRULES = { module: '../scripts/data/sheaf-rules.mjs', klass: 'SheafRules' };
 const DUMPSHOCK = { module: '../scripts/data/dump-shock.mjs', klass: 'DumpShock' };
@@ -5328,6 +5329,30 @@ export const MUTANTS = [
     module: '../scripts/data/clip-conceal.mjs', klass: 'ClipConceal', method: 'fixItem',
     was:    'a migration that ignores its own flag would take the footnote off an already-corrected clip on every force()',
     impl:   item => (/^\d+-Rnd Clip/.test(item?.name ?? '') ? { 'system.concealability': '0', 'flags.The2ndChumming3e.clipConceal': true } : null),
+  },
+
+
+  {
+    id:     'book-correction-overwrites-gm-edit',
+    suite:  'book-corrections-092',
+    module: '../scripts/data/book-corrections-092.mjs', klass: 'BookCorrections092', method: 'fixItem',
+    was:    '0.9.2 core-book migration: a row fired whatever the copy held, so a GM-typed figure was replaced by the book\'s (and a second run changed it again)',
+    impl:   doc => (doc?.name === 'Camo Jacket (Desert)' && doc.type === 'armor'
+      ? { 'system.ballistic': 5, 'system.impact': 3, 'system.weight': 2, 'system.availability': '5/36hrs', 'system.cost': 1200 } : null),
+  },
+  {
+    id:     'book-correction-ignores-type',
+    suite:  'book-corrections-092',
+    module: '../scripts/data/book-corrections-092.mjs', klass: 'BookCorrections092', method: 'fixItem',
+    was:    '0.9.2 core-book migration: matched on the name alone, so any document sharing a shipped name (a GM\'s own melee weapon called "Whip") was rewritten whatever its type',
+    impl:   doc => {
+      const out = {};
+      for (const r of BOOKFIX_FOR_MUTANT.ROWS.filter(x => x.name === doc?.name)) {   // the real rule, minus the `r.type !== doc.type` guard
+        const cur = BOOKFIX_FOR_MUTANT.valueAt(doc, r.field);
+        if (cur !== undefined && cur !== null && String(cur) === String(r.from)) out[r.field === 'name' ? 'name' : `system.${r.field}`] = r.to;
+      }
+      return Object.keys(out).length ? out : null;
+    },
   },
 
 ];

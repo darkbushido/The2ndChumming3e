@@ -25,17 +25,17 @@ Drones in the system's compendium packs. 52 entries, generated from the packs; t
 | Aztech Liebre RPV | drone | 3 | 1620 | 75 | 3 | 4 | 5 | 0 | 4 | 4 | 0 | 16/16days | 195,000¥ | R3 p.175 |  |
 | CAS Wandjina RPV | drone | 5 | 500 | 40 | 3 | 6 | 5 | 0 | 4 | 3 | 0 | 12/12days | 119,000¥ | R3 p.175 |  |
 | Citroen Brouillard Smoke Gen. | drone | 4 | 50 | 5 | 2 | 0 | 4 | 0 | 1 | 1 | 0 | 2/24hrs | 10,000¥ | R3 p.172 |  |
-| Cyberspace Designs Dalmatian | drone | 3 | 105 | 8 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 2/24hrs | 16,000¥ | SR3 p.312 · R3 p.177 |  |
+| Cyberspace Designs Dalmatian | drone | 3 | 105 | 8 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 2/24hrs | 16,000¥ | SR3 p.312 · R3 p.178 |  |
 | Cyberspace Designs Wolfhound | drone | 3 | 210 | 12 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 3/72hrs | 60,000¥ | R3 p.177 |  |
 | Eireann-Tir Prospero | drone | 3 | 70 | 9 | 1 | 0 | 5 | 0 | 2 | 1 | 0 | 2/24hrs | 8,125¥ | R3 p.176 |  |
 | FMC TADS Salamander | drone | 4 | 60 | 6 | 2 | 0 | 4 | 0 | 2 | 3 | 0 | 2/48 hrs | 24,500¥ | R3 p.172 |  |
 | FMC-Stonebrooke TADS Firebird | drone | 4 | 105 | 30 | 2 | 0 | 6 | 0 | 2 | 3 | 0 | 9/9 days | 52,000¥ | R3 p.175 |  |
 | Ferret RPD-VI Perimeter Drone | drone | 3 | 30 | 2 | 1 | 0 | 8 | 0 | 3 | 4 | 0 | 9/9 days | 18,500¥ | R3 p.172 |  |
 | GM Mr Fix-It | drone | 4 | 10 | 2 | 1 | 0 | 8 | 0 | 3 | 1 | 0 | 2/24hrs | 27,000¥ | SSG p.122 |  |
-| GM-Nissan Doberman | drone | 3 | 70 | 8 | 2 | 6 | 2 | 0 | 2 | 1 | 0 | 8/8 days | 25,000¥ | SR3 p.311 · R3 p.173 |  |
+| GM-Nissan Doberman | drone | 3 | 70 | 8 | 2 | 6 | 2 | 0 | 2 | 1 | 0 | 8/8 days | 25,000¥ | SR3 p.311 · R3 p.174 |  |
 | GM-Nissan Spotter | drone | 3 | 200 | 35 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 3/72hrs | 45,250¥ | R3 p.175 |  |
 | GTE-Ford Retrans Unit | drone | 4 | 105 | 30 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 2/48hrs | 40,300¥ | R3 p.175 |  |
-| Gaz-Niki GNRD-71 BIS Snooper | drone | 4 | 75 | 3 | 1 | 0 | 8 | 0 | 1 | 1 | 0 | 2/24hrs | 8,500¥ | SR3 p.312 · R3 p.172 |  |
+| Gaz-Niki GNRD-71 BIS Snooper | drone | 4 | 75 | 3 | 1 | 0 | 8 | 0 | 1 | 1 | 0 | 2/24hrs | 8,500¥ | SR3 p.312 · R3 p.174 |  |
 | Generic Surv. Drone VTOL | drone | 3 | 70 | 9 | 1 | 0 | 5 | 0 | 2 | 1 | 0 | 2/24hrs | 8,125¥ | SR3 p.312 |  |
 | IFMU Mr. Bright (household) | drone | 4 | 2 | 0 | 1 | 0 | 8 | 0 | 1 | 1 | 0 | 2/24hrs | 6,000¥ | SSG p.122 |  |
 | IFMU Mr. Bright 3000 | drone | 4 | 2 | 0 | 1 | 0 | 8 | 0 | 1 | 1 | 0 | 2/24hrs | 6,500¥ | SSG p.122 |  |
@@ -48,7 +48,7 @@ Drones in the system's compendium packs. 52 entries, generated from the packs; t
 | Lone Star Strato-9 Surv. Drone | drone | 3 | 100 | 9 | 2 | 0 | 4 | 0 | 2 | 5 | 0 | 8/8 days | 34,500¥ | R3 p.176 |  |
 | MCT Hachiman | drone | 3 | 10 | 2 | 2 | 5 | 7 | 0 | 3 | 5 | 0 | NA | 70,000¥ | R3 p.173 |  |
 | MCT Indrahar O-5P Surv. Drone | drone | 4 | 300 | 20 | 3 | 0 | 6 | 0 | 3 | 6 | 0 | 6/6 days | 108,825¥ | SOTA 2064 p.39 |  |
-| MCT-Nissan Roto-Drone | drone | 4 | 70 | 6 | 2 | 0 | 4 | 0 | 1 | 1 | 0 | 2/24hrs | 10,500¥ | SR3 p.312 · R3 p.176 |  |
+| MCT-Nissan Roto-Drone | drone | 4 | 70 | 6 | 2 | 0 | 4 | 0 | 1 | 1 | 0 | 2/24hrs | 10,500¥ | SR3 p.312 · R3 p.177 |  |
 | Mazda Dust Devil | drone | 4 | 10 | 2 | 1 | 0 | 8 | 0 | 1 | 1 | 0 | 2/24hrs | 1,500¥ | SSG p.122 |  |
 | Mesametric Kodiak | drone | 5 | 20 | 2 | 4 | 12 | 3 | 0 | 2 | 3 | 0 | 4/4days | 75,500¥ | R3 p.163 |  |
 | Mitsuhama Butlerbot | drone | 4 | 10 | 2 | 2 | 0 | 7 | 0 | 2 | 2 | 0 | 2/24hrs | 25,000¥ | SSG p.122 |  |

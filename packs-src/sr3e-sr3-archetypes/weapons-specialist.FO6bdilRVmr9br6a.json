@@ -281,9 +281,9 @@
       "IJbbHry77dxn35mH",
       "NkNXVjukDzic4DQn",
       "vGkKF9sR0DKjvMR1",
-      "hbKULO2ptOEHjbZ3",
-      "5TeGpmTQzNHzLx7I",
-      "lHhYk7CDGpxyLfEp",
+      "MthfXK8vTkFXdYCu",
+      "9wx5OcZ7B9twdt7f",
+      "VRsWV3mCOAm3eaR9",
       "4DCOyRI4LK0b4Z0v",
       "UOe67ndK2ngf5Xx1",
       "qSuRlHeMtpTh8J0T",
@@ -645,42 +645,6 @@
         "lastModifiedBy": null
       }
     },
-    "!actors.items!FO6bdilRVmr9br6a.5TeGpmTQzNHzLx7I": {
-      "_id": "5TeGpmTQzNHzLx7I",
-      "name": "Regular rounds (AK-97)",
-      "type": "ammunition",
-      "img": "systems/The2ndChumming3e/styles/icons/ammo-rounds-rifle.svg",
-      "system": {
-        "ammoType": "regular",
-        "loadMechanism": "c",
-        "countedIn": "rounds",
-        "rounds": 12,
-        "gunClass": "AsRf",
-        "reloads": 0,
-        "roundsPerReload": 0,
-        "cost": 0,
-        "weight": 0,
-        "bookPage": "sr3.329",
-        "notes": ""
-      },
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0
-      },
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "coreVersion": "14",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": null,
-        "createdTime": 1788537621572,
-        "modifiedTime": 1788537621572,
-        "lastModifiedBy": null
-      }
-    },
     "!actors.items!FO6bdilRVmr9br6a.5hLCc7zZ00UNR5mp": {
       "_id": "5hLCc7zZ00UNR5mp",
       "name": "Micro-Transceiver",
@@ -724,7 +688,7 @@
       "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
       "system": {
         "skillName": "Gambling Card Games",
-        "rating": 5,
+        "rating": 4,
         "linkedAttribute": "intelligence",
         "category": "Interests",
         "skillType": "knowledge",
@@ -940,6 +904,42 @@
         "lastModifiedBy": null
       }
     },
+    "!actors.items!FO6bdilRVmr9br6a.9wx5OcZ7B9twdt7f": {
+      "_id": "9wx5OcZ7B9twdt7f",
+      "name": "Regular rounds (AK-97 SMG/Carbine)",
+      "type": "ammunition",
+      "img": "systems/The2ndChumming3e/styles/icons/ammo-rounds-smg.svg",
+      "system": {
+        "ammoType": "regular",
+        "loadMechanism": "c",
+        "countedIn": "rounds",
+        "rounds": 20,
+        "gunClass": "SMG",
+        "reloads": 0,
+        "roundsPerReload": 0,
+        "cost": 0,
+        "weight": 0,
+        "bookPage": "sr3.329",
+        "notes": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
     "!actors.items!FO6bdilRVmr9br6a.DE1YxlkuxqYK1r6H": {
       "_id": "DE1YxlkuxqYK1r6H",
       "name": "Riot Shield, Ballistic",
@@ -1132,6 +1132,103 @@
       "flags": {},
       "_stats": {
         "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-projectiles.Item.b0d2fa28209cadec",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!FO6bdilRVmr9br6a.MthfXK8vTkFXdYCu": {
+      "_id": "MthfXK8vTkFXdYCu",
+      "name": "AK-97 SMG/Carbine",
+      "type": "firearm",
+      "img": "systems/The2ndChumming3e/styles/icons/firearm-smg.svg",
+      "system": {
+        "category": "SMG",
+        "skill": "SMG",
+        "attribute": "quickness",
+        "concealability": "4",
+        "ammunition": "30(c)",
+        "mode": "SA/BF",
+        "damage": "6M",
+        "weight": "4",
+        "availability": "5/3days",
+        "cost": 800,
+        "streetIndex": "1",
+        "accessories": "Fold. Stock(1RC), Sound Suppresser",
+        "recoilModIntegral": 1,
+        "bookPage": "sr3.278",
+        "notes": "",
+        "hands": 1,
+        "smartgun": true,
+        "laserSight": false,
+        "legality": "4-G",
+        "installed": [
+          {
+            "_id": "integral00000001",
+            "type": "gear",
+            "name": "Folding Stock",
+            "system": {
+              "category": "Firearms Accessories",
+              "modFor": "weapon",
+              "quantity": 1,
+              "rating": 1,
+              "cost": 0,
+              "bookPage": "cc.35",
+              "description": "<p><strong>Integral</strong> — built into the gun as printed (\"Fold. Stock(1RC)\"). The gun's own RC and flags already include it, so its change is shown, never added again (TODO 276).</p>",
+              "modifiers": [
+                {
+                  "target": "rc",
+                  "value": 1,
+                  "perRating": true
+                }
+              ]
+            },
+            "flags": {
+              "The2ndChumming3e": {
+                "integral": true
+              }
+            }
+          },
+          {
+            "_id": "integral00000002",
+            "type": "gear",
+            "name": "Sound Suppresser (Weapon)",
+            "system": {
+              "category": "Firearms Accessories",
+              "modFor": "weapon",
+              "quantity": 1,
+              "rating": null,
+              "cost": 0,
+              "bookPage": "sr3.282",
+              "description": "<p><strong>Integral</strong> — built into the gun as printed (\"Sound Suppresser\"). The gun's own RC and flags already include it, so its change is shown, never added again (TODO 276).</p><p><strong>Mount:</strong> Barrel</p>",
+              "modifiers": []
+            },
+            "flags": {
+              "The2ndChumming3e": {
+                "integral": true,
+                "integralSource": "Compendium.The2ndChumming3e.sr3e-sr3-gear.Item.88b73237ab2bcc2d"
+              }
+            }
+          }
+        ],
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.278): The SMG/carbine AK-97: a folding stock gives RC 1. A submachine gun: a burst-fire weapon for close quarters. Damage 6M; fires semi-automatic, burst fire; holds 30(c); Concealability 4. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (SMG). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
+        "ready": true,
+        "loadedAmmoType": "regular",
+        "loadedRounds": 30
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-firearms.Item.sr3e-firearm-0656",
         "duplicateSource": null,
         "coreVersion": "14",
         "systemId": "The2ndChumming3e",
@@ -1443,6 +1540,42 @@
         "lastModifiedBy": null
       }
     },
+    "!actors.items!FO6bdilRVmr9br6a.VRsWV3mCOAm3eaR9": {
+      "_id": "VRsWV3mCOAm3eaR9",
+      "name": "Gel rounds (AK-97 SMG/Carbine)",
+      "type": "ammunition",
+      "img": "systems/The2ndChumming3e/styles/icons/ammo-rounds-smg-gel.svg",
+      "system": {
+        "ammoType": "gel",
+        "loadMechanism": "c",
+        "countedIn": "rounds",
+        "rounds": 50,
+        "gunClass": "SMG",
+        "reloads": 0,
+        "roundsPerReload": 0,
+        "cost": 0,
+        "weight": 0,
+        "bookPage": "sr3.329",
+        "notes": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621572,
+        "modifiedTime": 1788537621572,
+        "lastModifiedBy": null
+      }
+    },
     "!actors.items!FO6bdilRVmr9br6a.WqDNgoBBCUDw2VlW": {
       "_id": "WqDNgoBBCUDw2VlW",
       "name": "Stealth",
@@ -1604,7 +1737,7 @@
         "skill": "Edged Weapons",
         "attribute": "strength",
         "concealability": "6",
-        "reach": "-",
+        "reach": "0",
         "damage": "(STR+2)L",
         "weight": ".75",
         "availability": "3/6hrs",
@@ -1615,7 +1748,7 @@
         "notes": "",
         "hands": 1,
         "legality": "6-A",
-        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.275): An edged weapon: cuts for Physical damage. Damage (STR+2)L; Concealability 6.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Edged Weapons. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.275): An edged weapon: cuts for Physical damage. Damage (STR+2)L; Reach 0; Concealability 6.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Edged Weapons. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1819,76 +1952,6 @@
         "lastModifiedBy": null
       }
     },
-    "!actors.items!FO6bdilRVmr9br6a.hbKULO2ptOEHjbZ3": {
-      "_id": "hbKULO2ptOEHjbZ3",
-      "name": "AK-97",
-      "type": "firearm",
-      "img": "systems/The2ndChumming3e/styles/icons/firearm-assault-rifle.svg",
-      "system": {
-        "category": "AsRf",
-        "skill": "Rifles",
-        "attribute": "quickness",
-        "concealability": "3",
-        "ammunition": "38(c)",
-        "mode": "SA/BF/FA",
-        "damage": "8M",
-        "weight": "4.5",
-        "availability": "3/36hrs",
-        "cost": 700,
-        "streetIndex": "2",
-        "accessories": "Sound Suppresser",
-        "bookPage": "sr3.278",
-        "notes": "",
-        "hands": 2,
-        "smartgun": true,
-        "laserSight": false,
-        "legality": "2-G",
-        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.278): An assault rifle: the standard burst/full-auto military and corporate long arm. Damage 8M; fires semi-automatic, burst fire, full-auto; holds 38(c); Concealability 3. Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Rifles). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
-        "ready": true,
-        "loadedAmmoType": "regular",
-        "loadedRounds": 38,
-        "installed": [
-          {
-            "_id": "integral00000001",
-            "type": "gear",
-            "name": "Sound Suppresser (Weapon)",
-            "system": {
-              "category": "Firearms Accessories",
-              "modFor": "weapon",
-              "quantity": 1,
-              "rating": null,
-              "cost": 0,
-              "bookPage": "sr3.282",
-              "description": "<p><strong>Integral</strong> — built into the gun as printed (\"Sound Suppresser\"). The gun's own RC and flags already include it, so its change is shown, never added again (TODO 276).</p><p><strong>Mount:</strong> Barrel</p>",
-              "modifiers": []
-            },
-            "flags": {
-              "The2ndChumming3e": {
-                "integral": true,
-                "integralSource": "Compendium.The2ndChumming3e.sr3e-sr3-gear.Item.88b73237ab2bcc2d"
-              }
-            }
-          }
-        ]
-      },
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0
-      },
-      "flags": {},
-      "_stats": {
-        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-firearms.Item.sr3e-firearm-0761",
-        "duplicateSource": null,
-        "coreVersion": "14",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": null,
-        "createdTime": 1788537621572,
-        "modifiedTime": 1788537621572,
-        "lastModifiedBy": null
-      }
-    },
     "!actors.items!FO6bdilRVmr9br6a.hxqafO5lBZYoIHq7": {
       "_id": "hxqafO5lBZYoIHq7",
       "name": "Camouflage Suit",
@@ -2058,42 +2121,6 @@
       "flags": {},
       "_stats": {
         "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-firearms.Item.sr3e-firearm-0033",
-        "duplicateSource": null,
-        "coreVersion": "14",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": null,
-        "createdTime": 1788537621572,
-        "modifiedTime": 1788537621572,
-        "lastModifiedBy": null
-      }
-    },
-    "!actors.items!FO6bdilRVmr9br6a.lHhYk7CDGpxyLfEp": {
-      "_id": "lHhYk7CDGpxyLfEp",
-      "name": "Gel rounds (AK-97)",
-      "type": "ammunition",
-      "img": "systems/The2ndChumming3e/styles/icons/ammo-rounds-rifle-gel.svg",
-      "system": {
-        "ammoType": "gel",
-        "loadMechanism": "c",
-        "countedIn": "rounds",
-        "rounds": 50,
-        "gunClass": "AsRf",
-        "reloads": 0,
-        "roundsPerReload": 0,
-        "cost": 0,
-        "weight": 0,
-        "bookPage": "sr3.329",
-        "notes": ""
-      },
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0
-      },
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
         "duplicateSource": null,
         "coreVersion": "14",
         "systemId": "The2ndChumming3e",

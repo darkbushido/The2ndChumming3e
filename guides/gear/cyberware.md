@@ -117,7 +117,7 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Data Compactor | Headware | 1 | 0.1 | Legal | 6/60 hours | 9,000¥ | M&M p.22 |  |
 | Data Filter | Headware |  | 0.3 | 2P-R | 6/36 hours | 5,000¥ | M&M p.21 |  |
 | Data Lock | Headware |  | 0.2 | AsEnc | 6/36 hours | 1,000¥ | SR3 p.298 |  |
-| Datajack | Headware |  | 0.2 | Legal | 0/0 | 1,000¥ | SR3 p.298 |  |
+| Datajack | Headware |  | 0.2 | Legal | Always | 1,000¥ | SR3 p.298 |  |
 | Dermal Plating | Bodyware | 1 | 0.5 | 6P-N | 4/12 days | 6,000¥ | SR3 p.302 |  |
 | Dermal Sheath | Bodyware | 1 | 0.7 | 6P-N | 6/14 days | 24,000¥ | M&M p.28 |  |
 | Dermal Sheath Ruthenium | Bodyware | 1 | 0.7 | 4P-N | 8/18 days | 174,000¥ | M&M p.28 |  |
@@ -175,8 +175,8 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Filter: Blood | Bodyware | 1 | 0.2 | Legal | 6/4 days | 10,000¥ | SR3 p.302 |  |
 | Filter: Ingested Toxin | Bodyware | 1 | 0.2 | Legal | 6/4 days | 10,000¥ | SR3 p.302 |  |
 | Fingertip Compartment | Cyberlimbs |  | 0 | Legal | 3/24 hrs | 3,000¥ | SR3 p.302 |  |
-| Fingertip Compartment | Hands |  | 0.1 | Legal | 3/24 hours | 3,000¥ | SR3 p.303 |  |
-| Fingertip Compartment (Cyberlimb) | Cyberlimb Mods |  | 0 | Legal | 3/24 hours | 3,000¥ | SR3 p.301 |  |
+| Fingertip Compartment | Hands |  | 0.1 | Legal | 3/24 hours | 3,000¥ | SR3 p.302 |  |
+| Fingertip Compartment (Cyberlimb) | Cyberlimb Mods |  | 0 | Legal | 3/24 hours | 3,000¥ | SR3 p.302 |  |
 | Flex Hands | Hands |  | 0.4 | 7P-N | 6/72 hours | 0¥ | M&M p.28 |  |
 | Foot, Anchor | Feet |  | 0.4 | Legal | 6/7 days | 14,000¥ | M&M p.29 |  |
 | Foot, Anchor (Cyberlimb) | Cyberlimb Mods |  | 0 | Legal | 6/7 days | 14,000¥ | M&M p.29 |  |
@@ -321,8 +321,8 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Skillwires \[6\] MP 108 | Bodyware | 6 | 1.2 | Legal | 6/10 days | 324,000¥ | SR3 p.302 |  |
 | Skillwires \[6\] MP 216 | Bodyware | 6 | 1.2 | Legal | 6/10 days | 648,000¥ | SR3 p.302 |  |
 | Skillwires \[7\] MP -&gt; | Bodyware | 7 | 1.4 | Legal | 7/10 days | 0¥ | SR3 p.302 |  |
-| Skillwires \[7\] MP 147 | Bodyware | 7 | 1.4 | Legal | 7/10 days | 700,000¥ | SR3 p.302 |  |
-| Skillwires \[7\] MP 294 | Bodyware | 7 | 1.4 | Legal | 7/10 days | 1,400,000¥ | SR3 p.302 |  |
+| Skillwires \[7\] MP 147 | Bodyware | 7 | 1.4 | Legal | 7/10 days | 514,500¥ | SR3 p.302 |  |
+| Skillwires \[7\] MP 294 | Bodyware | 7 | 1.4 | Legal | 7/10 days | 1,029,000¥ | SR3 p.302 |  |
 | Skillwires \[8\] MP -&gt; | Bodyware | 8 | 1.6 | Legal | 8/10 days | 0¥ | SR3 p.302 |  |
 | Skillwires \[8\] MP 192 | Bodyware | 8 | 1.6 | Legal | 8/10 days | 768,000¥ | SR3 p.302 |  |
 | Skillwires \[8\] MP 384 | Bodyware | 8 | 1.6 | Legal | 8/10 days | 1,536,000¥ | SR3 p.302 |  |
@@ -330,8 +330,8 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Skillwires \[9\] MP 243 | Bodyware | 9 | 1.8 | Legal | 9/10 days | 1,093,500¥ | SR3 p.302 |  |
 | Skillwires \[9\] MP 486 | Bodyware | 9 | 1.8 | Legal | 9/10 days | 2,187,000¥ | SR3 p.302 |  |
 | Smartlink | Bodyware |  | 0.5 | 5P-N | 3/36 hours | 2,500¥ | SR3 p.302 |  |
-| Smartlink (Cyberlimb) | Cyberlimb Mods |  | 0.25 | 5P-N | 6/4 days | 2,500¥ | SR3 p.302 |  |
-| Smartlink (Internal) | Cyberlimbs |  | 0.25 | 5P-N | 6/4 days | 2,500¥ | SR3 p.302 |  |
+| Smartlink (Cyberlimb) | Cyberlimb Mods |  | 0.25 | 5P-N | 6/4 days | 2,500¥ | SR3 p.303 |  |
+| Smartlink (Internal) | Cyberlimbs |  | 0.25 | 5P-N | 6/4 days | 2,500¥ | SR3 p.303 |  |
 | Smartlink II | Bodyware |  | 0.5 | 5P-N | 6/48 hours | 3,500¥ | M&M p.31 |  |
 | Smartlink II (Cyberlimb) | Cyberlimb Mods |  | 0.25 | 5P-N | 6/48 hours | 3,500¥ | M&M p.31 |  |
 | Smartlink II (Internal) | Cyberlimbs |  | 0.25 | 5P-N | 6/48 hours | 3,500¥ | M&M p.31 |  |
@@ -369,8 +369,8 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Tactical Sense Program (Cyberlimb) | Cyberlimb Mods |  | 0 | 2P-R | 8/1 month | 5,000¥ | M&M p.22 |  |
 | Telephone | Communications |  | 0.5 | Legal | 3/24 hours | 3,700¥ | SR3 p.298 |  |
 | Telescoping Cyberlimb (Cyberlimb) | Cyberlimb Mods |  | 0 | Legal | 6/72 hours | 10,000¥ | M&M p.40 |  |
-| Tooth Compartment (breakable) | Headware |  | 0 | 10P-Q | 3/48 hours | 700¥ | SR3 p.301 |  |
-| Tooth Compartment (storage) | Headware |  | 0 | 10P-Q | 2/48 hours | 1,500¥ | SR3 p.301 |  |
+| Tooth Compartment (breakable) | Headware |  | 0 | 10P-Q | 3/48 hours | 700¥ | SR3 p.298 |  |
+| Tooth Compartment (storage) | Headware |  | 0 | Legal | 2/48 hours | 1,500¥ | SR3 p.298 |  |
 | Transducer | Communications |  | 0.1 | Legal | 4/1 week | 2,000¥ | M&M p.19 |  |
 | Transducer (external) | Communications |  | 0 | Legal | 3/72 hours | 1,000¥ | M&M p.19 |  |
 | Vehicle Control Rig | Rigger | 1 | 2 | 6P-N | 6/48 hours | 12,000¥ | SR3 p.302 |  |
@@ -379,7 +379,7 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Voice Modulator | Communications |  | 0.2 | Legal | 2/24 hours | 45,000¥ | SR3 p.302 |  |
 | Voice Modulator, Increased Volume | Communications |  | 0 | Legal | 2/24 hours | 10,000¥ | SR3 p.302 |  |
 | Voice Modulator, Playback | Communications |  | 0.2 | Legal | 4/48 hours | 40,000¥ | SR3 p.302 |  |
-| Voice Modulator, Second Pattern | Communications | 1 | 0 | Legal | 6/7 days | 50,000¥ | SR3 p.302 |  |
+| Voice Modulator, Second Pattern | Communications | 1 | 0 | 3-Q | 6/7 days | 50,000¥ | SR3 p.302 |  |
 | Voice Modulator, Tonal Shift | Communications |  | 0 | Legal | 2/24 hours | 25,000¥ | SR3 p.302 |  |
 | Wired Reflexes | Bodyware | 1 | 2 | 5P-Q | 4/8 days | 55,000¥ | SR3 p.302 |  |
 | Wired Reflexes \[2\](step) | Bodyware | 2 | 3.2 | 4P-Q | 4/8 days | 206,250¥ | SR3 p.302 |  |

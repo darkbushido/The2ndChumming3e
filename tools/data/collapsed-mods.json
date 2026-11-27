@@ -5957,43 +5957,43 @@
       "keep": "71e329148417045a",
       "levels": {
         "1": {
-          "cost": 300,
+          "cost": 450,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 3</p>"
         },
         "2": {
-          "cost": 1200,
+          "cost": 1800,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 12</p>"
         },
         "3": {
-          "cost": 2700,
+          "cost": 4050,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 27</p>"
         },
         "4": {
-          "cost": 4800,
+          "cost": 7200,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 48</p>"
         },
         "5": {
-          "cost": 7500,
+          "cost": 11250,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 75</p>"
         },
         "6": {
-          "cost": 10800,
+          "cost": 16200,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 108</p>"
         },
         "7": {
-          "cost": 14700,
+          "cost": 22050,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 147</p>"
         },
         "8": {
-          "cost": 19200,
+          "cost": 28800,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 192</p>"
         },
         "9": {
-          "cost": 24300,
+          "cost": 36450,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 243</p>"
         },
         "10": {
-          "cost": 30000,
+          "cost": 45000,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 300</p>"
         }
       },
@@ -6015,43 +6015,43 @@
       "keep": "c0356077743de0d1",
       "levels": {
         "1": {
-          "cost": 200,
+          "cost": 300,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 2</p>"
         },
         "2": {
-          "cost": 800,
+          "cost": 1200,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 8</p>"
         },
         "3": {
-          "cost": 1800,
+          "cost": 2700,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 18</p>"
         },
         "4": {
-          "cost": 3200,
+          "cost": 4800,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 32</p>"
         },
         "5": {
-          "cost": 5000,
+          "cost": 7500,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 50</p>"
         },
         "6": {
-          "cost": 7200,
+          "cost": 10800,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 72</p>"
         },
         "7": {
-          "cost": 9800,
+          "cost": 14700,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 98</p>"
         },
         "8": {
-          "cost": 12800,
+          "cost": 19200,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 128</p>"
         },
         "9": {
-          "cost": 16200,
+          "cost": 24300,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 162</p>"
         },
         "10": {
-          "cost": 20000,
+          "cost": 30000,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 200</p>"
         }
       },
@@ -6681,11 +6681,11 @@
       "keep": "eb2f28f74da856bd",
       "levels": {
         "50": {
-          "cost": 250,
+          "cost": 25,
           "description": "<p><strong>Type:</strong> Mem<br><strong>Memory:</strong> 50</p>"
         },
         "100": {
-          "cost": 500,
+          "cost": 50,
           "description": "<p><strong>Type:</strong> Mem<br><strong>Memory:</strong> 100</p>"
         }
       },

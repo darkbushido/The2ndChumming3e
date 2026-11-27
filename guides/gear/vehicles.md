@@ -20,7 +20,7 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Agusta-Clerva Plutocrat (S) | helicopter | 4 | 290 | 17 | 4 | 2 | 3 | 4 | 0 | 1 | 3 | - | 517,000¥ | R3 p.184 |  |
 | Airbus A1570 HSCT | fixedwing | 6 | 3000 | 80 | 10 | 0 | 2 | 4 | 0 | 4 | 124 | NA | 8,040,000¥ | R3 p.178 |  |
 | Airship Industries Skyswimmer | airship | 3 | 100 | 2 | 8 | 1 | 5 | 2 | 0 | 1 | 3 | 12/12 days | 240,000¥ | R3 p.191 |  |
-| Ares Citymaster | military | 5 | 120 | 3 | 5 | 10 | 1 | 3 | 0 | 0 | 7 | 13/13days | 136,300¥ | SR3 p.310 · R3 p.169 |  |
+| Ares Citymaster | military | 5 | 120 | 3 | 5 | 10 | 1 | 3 | 0 | 0 | 7 | 13/13days | 136,300¥ | SR3 p.310 · R3 p.170 |  |
 | Ares Dragon | helicopter | 5 | 260 | 10 | 7 | 0 | 3 | 3 | 0 | 1 | 3 | 30/1Month | 590,000¥ | SR3 p.310 · R3 p.184 |  |
 | Ares Mobmaster | military | 6 | 120 | 3 | 5 | 14 | 1 | 4 | 0 | 0 | 7 | 19/19days | 173,000¥ | R3 p.169 |  |
 | Ares Roadmaster | military | 4 | 90 | 3 | 5 | 0 | 2 | 2 | 0 | 0 | 3 | 3/3days | 45,000¥ | SR3 p.309 · R3 p.169 |  |
@@ -172,7 +172,7 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Nissan-Holden Brumby | car | 4 | 100 | 7 | 4 | 0 | 2 | 2 | 0 | 0 | 3 | 2/48hrs | 19,000¥ | R3 p.166 |  |
 | Nizhinyi BMV-2 | military | 3 | 250 | 40 | 6 | 9 | 3 | 2 | 0 | 4 | 7 | NA | 1,844,750¥ | SOTA 2063 p.78 |  |
 | Northrup Mosquito PRC-51F | helicopter | 2 | 120 | 18 | 2 | 3 | 5 | 2 | 0 | 4 | 1 | 4/4Days | 250,000¥ | TSS p.6 |  |
-| Northrup Wasp PRC-42B | helicopter | 3 | 130 | 15 | 3 | 0 | 3 | 0 | 0 | 2 | 1 | 9/9 days | 54,000¥ | SR3 p.311 · R3 p.183 |  |
+| Northrup Wasp PRC-42B | helicopter | 3 | 130 | 15 | 3 | 0 | 3 | 0 | 0 | 2 | 1 | 9/9 days | 54,000¥ | SR3 p.311 · R3 p.184 |  |
 | Northrup Wasp PRC-42F | helicopter | 3 | 130 | 15 | 3 | 2 | 4 | 0 | 0 | 2 | 1 | 10/10 Days | 72,000¥ | R3 p.183 |  |
 | Northrup YellowJacket PRC44B | helicopter | 4 | 130 | 15 | 3 | 0 | 3 | 0 | 0 | 2 | 1 | 9/9 days | 52,000¥ | R3 p.183 |  |
 | Northrup YellowJacket PRC44F | helicopter | 4 | 130 | 15 | 3 | 2 | 4 | 0 | 0 | 2 | 1 | 10/10 Days | 76,000¥ | R3 p.183 |  |

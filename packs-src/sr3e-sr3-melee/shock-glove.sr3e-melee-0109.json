@@ -9,7 +9,7 @@
       "skill": "Unarmed Combat",
       "attribute": "strength",
       "concealability": "9",
-      "reach": "-",
+      "reach": "0",
       "damage": "(STR-1)M Stun",
       "extraDamage": "7S Stun",
       "shock": true,
@@ -22,7 +22,7 @@
       "notes": "SR3 p.275 prints the damage as \"(STR - 1)M Stun +7S Stun\": the glove's fist damage is (STR - 1)M Stun (the Damage field) and the gloves deliver an extra +7S Stun (the Extra Damage field), which the melee result resists separately, with Impact armour at half (SR3 p.124). Eight discharges, then a 1-hour recharge (p.276) - not tracked.",
       "hands": 0,
       "legality": "5-B",
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 pp.275-276, p.124): The fist drops to (STR−1)M Stun and each hit adds an extra 7S Stun; 8 discharges, then an hour to recharge. Halves Impact armour against the shock. An unarmed-combat aid worn on the hand. Damage (STR-1)M Stun; Concealability 9. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Automated: the extra 7S Stun posts its own Resist button, and a hit stuns the target. By hand: counting discharges. Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 pp.275-276, p.124): The fist drops to (STR−1)M Stun and each hit adds an extra 7S Stun; 8 discharges, then an hour to recharge. Halves Impact armour against the shock. An unarmed-combat aid worn on the hand. Damage (STR-1)M Stun; Reach 0; Concealability 9. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Automated: the extra 7S Stun posts its own Resist button, and a hit stuns the target. By hand: counting discharges. Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/melee-unarmed.svg"
