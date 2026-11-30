@@ -158,8 +158,8 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Jammer | Stuff With Ratings | 1 | 2 | 5 | 1/72hrs | 1,000¥ | SR3 p.292 | Electronic countermeasures: a jammer or white-noise unit fouls radio or audio nearby; ECCM is the counter that cuts through it. |
 | Keyboard | Miscellaneous Components |  |  | 0 | Always | 50¥ | Matrix p.169 |  |
 | Keypad Sequencer | Stuff With Ratings | 1 | 8 | 2 | 2/2wks | 500¥ | SR3 p.294 | Cracks keypad locks: a Rating-N sequencer works through a code of that strength, and a lock of higher Rating stands against it. |
-| KnowSoft Gen. | Chips | 1 |  | 0 | 5/4days | 450¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
-| KnowSoft Spec. | Chips | 1 |  | 0 | 5/4days | 300¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| KnowSoft Gen. | Chips | 1 | 12 | 0 | 5/4days | 450¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| KnowSoft Spec. | Chips | 1 | 12 | 0 | 5/4days | 300¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
 | Laser Link | Surveillance and Security |  | 4 | 1 | 10/2wks | 3,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Laser Microphone | Stuff With Ratings | 1 | 5 | 1 | 1/48hrs | 1,500¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
 | LinguaSoft Gen. | Chips | 1 |  | 0 | 6/36hrs | 150¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
@@ -191,7 +191,7 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Novatech Sandman Sim Deck | Lifestyle Extras |  | 6 | 1 | Always | 2,500¥ | SR3 p.286 | Simsense gear. |
 | OXSYS Artificial Gill | Surveillance and Security |  | - | 0.5 | 4/12hrs | 3,250¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Off-Line Storage (per Mp) | Miscellaneous Components |  |  | 0 | 2/24 hrs | 50¥ | Matrix p.169 |  |
-| Optical Memory Chip | Chips | 50 |  | 0 | Always | 25¥ | SR3 p.296 | Optical storage: its size in Mp is its Rating. |
+| Optical Memory Chip | Chips | 50 | 12 | 0 | Always | 25¥ | SR3 p.296 | Optical storage: its size in Mp is its Rating. |
 | PANICBUTTON Hook-Up | Surveillance and Security |  | 10 | 0 | Always | 1,000¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
 | Pager | Lifestyle Extras |  | 10 | 0 | Always | 10¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
 | Passkey Reader (Blank) | Miscellaneous Components |  |  | 0 | 2/24 hrs | 250¥ | Matrix p.169 |  |

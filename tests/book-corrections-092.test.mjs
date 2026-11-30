@@ -3,7 +3,7 @@
  * owned copy that still holds the old shipped one — leaving a GM's own number, and idempotent.
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { BookCorrections092, LEVEL_ROWS } from '../scripts/data/book-corrections-092.mjs';
+import { BookCorrections092, LEVEL_ROWS, avClipCost } from '../scripts/data/book-corrections-092.mjs';
 import { penalty } from '../scripts/data/clip-conceal.mjs';
 
 export const name = 'book-corrections-092';
@@ -93,9 +93,47 @@ export async function run(t) {
   t.eq('a 10-round Hi-C clip goes 8 → 9', BookCorrections092.fixItem({ name: '10-Rnd Clip (Hi-C)', type: 'ammunition', system: { concealability: '8' } }), { 'system.concealability': '9' });
   t.eq('a vehicle/drone actor copy is corrected the same way (Rigger 3 page)', BookCorrections092.fixItem(
     { name: 'Northrup Wasp PRC-42B', type: 'vehicle', system: { bookPage: 'sr3.311,r3.183', attributes: { load: { value: 68, base: 68 } } } }),
-    { 'system.bookPage': 'sr3.311,r3.184' });
+    { 'system.bookPage': 'sr3.311,r3.184', 'system.attributes.load.base': 72, 'system.attributes.load.value': 72 });
   t.eq('a rated copy at another level is corrected (KnowSoft Gen. 3: 2,700 → 4,050)', BookCorrections092.fixItem(
     { name: 'KnowSoft Gen.', type: 'gear', system: { cost: 2700, availability: '4/4days' } }), { 'system.availability': '5/4days', 'system.cost': 4050 });
+
+  // ── The maintainer's four rulings.
+  // 1. Hi-C clips are Cannon Companion p.38's: in the CC pack, none left in the core one.
+  const hiCNames = d => d.type === 'ammunition' && /^\d+-Rnd Clip \(Hi-C\)$/.test(d.name);
+  const inPack = pack => readdirSync(new URL(`${pack}/`, PACKS)).map(f => JSON.parse(readFileSync(new URL(`${pack}/${f}`, PACKS), 'utf8')).doc).filter(hiCNames);
+  t.eq('no Hi-C clip is left in the core ammunition pack', inPack('sr3e-sr3-ammunition').length, 0);
+  t.eq('24 Hi-C clips are in the CC pack, cited cc.38', inPack('sr3e-cc-ammunition').filter(d => d.system.bookPage === 'cc.38').length, 24);
+  const hicOld = { name: '20-Rnd Clip (Hi-C)', type: 'ammunition', system: { concealability: '7', bookPage: 'sr3.281',
+    notes: "<p>Hi-C rounds — a type this system does not model; its rules are the GM's (sr3.281).</p>" } };
+  const hicFix = BookCorrections092.fixItem(hicOld);
+  t.eq('an owned Hi-C clip takes the CC page and note', [hicFix?.['system.bookPage'], hicFix?.['system.notes']],
+    ['cc.38', "<p>Hi-C rounds — a type this system does not model; its rules are the GM's (cc.38).</p>"]);
+  t.eq('a Hi-C clip a GM re-paged is left on its page', BookCorrections092.fixItem({ ...hicOld, system: { ...hicOld.system, bookPage: 'my.1' } })?.['system.bookPage'], undefined);
+  t.eq('an already-moved Hi-C clip is left alone (idempotent)', BookCorrections092.fixItem({ ...hicOld, system: { concealability: '8', bookPage: 'cc.38', notes: '' } }), null);
+
+  // 2. AV clips of 32+ rounds follow SR3 p.281: 20 a round + 5.
+  t.eq('the formula: 10 rounds 205, 60 rounds 1,205', [avClipCost(10), avClipCost(60)], [205, 1205]);
+  const avPacks = readdirSync(new URL('sr3e-cc-ammunition/', PACKS)).map(f => JSON.parse(readFileSync(new URL(`sr3e-cc-ammunition/${f}`, PACKS), 'utf8')).doc).filter(d => /^\d+-Rnd Clip \(AV\)$/.test(d.name));
+  t.eq('every AV clip in the pack is priced by the formula', avPacks.filter(d => d.system.cost !== avClipCost(/^\d+/.exec(d.name)[0])).map(d => d.name), []);
+  t.eq('an owned 60-round AV clip at the shipped price is repriced', BookCorrections092.fixItem({ name: '60-Rnd Clip (AV)', type: 'ammunition', system: { cost: 1085, bookPage: 'cc.38' } }), { 'system.cost': 1205 });
+  t.eq('a GM-priced AV clip is left alone', BookCorrections092.fixItem({ name: '60-Rnd Clip (AV)', type: 'ammunition', system: { cost: 999, bookPage: 'cc.38' } }), null);
+  t.eq('a 30-round AV clip (already on the formula) is not touched', BookCorrections092.fixItem({ name: '30-Rnd Clip (AV)', type: 'ammunition', system: { cost: 605, bookPage: 'cc.38' } }), null);
+
+  // 3. Knowsoft and the Optical Memory Chip: Concealability 12 (SR3 p.296), filling only a blank.
+  for (const n of ['KnowSoft Gen.', 'KnowSoft Spec.', 'Optical Memory Chip']) {
+    const pk = docs.find(d => d.name === n && d.type === 'gear');
+    t.eq(`${n} is Concealability 12 in the pack`, pk?.system.concealability, '12');
+    t.eq(`a blank ${n} is filled with 12`, BookCorrections092.fixItem({ name: n, type: 'gear', system: { concealability: '' } })?.['system.concealability'], '12');
+    t.eq(`a ${n} with a GM's figure is left`, BookCorrections092.fixItem({ name: n, type: 'gear', system: { concealability: '6' } }), null);
+  }
+
+  // 4. Northrup Wasp Load 72 (Rigger 3 p.184, the maintainer's ruling over SR3 p.311's 68).
+  const wasp = JSON.parse(readFileSync(new URL('sr3e-sr3-vehicles/northrup-wasp-prc-42b.sr3e-vehicle-0156.json', PACKS), 'utf8')).doc;
+  t.eq('the Wasp pack document carries Load 72', wasp.system.attributes.load, { value: 72, base: 72 });
+  const w68 = { name: 'Northrup Wasp PRC-42B', type: 'vehicle', system: { bookPage: 'sr3.311,r3.184', attributes: { load: { value: 68, base: 68 } } } };
+  t.eq('an owned Wasp at 68 goes to 72', BookCorrections092.fixItem(w68), { 'system.attributes.load.base': 72, 'system.attributes.load.value': 72 });
+  t.eq('an owned Wasp a GM set to 80 is left', BookCorrections092.fixItem({ ...w68, system: { ...w68.system, attributes: { load: { value: 80, base: 80 } } } }), null);
+  t.eq('a Wasp already at 72 is left (idempotent)', BookCorrections092.fixItem({ ...w68, system: { ...w68.system, attributes: { load: { value: 72, base: 72 } } } }), null);
 
   const mig = readFileSync(new URL('../scripts/SR3EMigrations.js', import.meta.url), 'utf8');
   t.ok('the 0.9.2 migration runs BookCorrections092 on items and actors',

@@ -40,6 +40,7 @@ import { readSourceDir, writeSourceDir, rebuildPack } from './lib/pack-source.mj
 import { AmmoStock } from '../scripts/data/ammo-stock.mjs';
 // A prepacked clip's Concealability takes SR3 p.281's footnote (the maintainer's 0.9.2 ruling).
 import { clipConceal, penalty as clipPenalty } from '../scripts/data/clip-conceal.mjs';
+import { avClipCost } from '../scripts/data/book-corrections-092.mjs';
 import { PLAYABLE_EDITIONS, SOURCE_BOOKS } from '../scripts/config.js';
 // The system's own rating reader — the name, then GEAR_RATINGS — so a generated item agrees with
 // `itemRating`, migration 0.5.2 and `tools/patch-name-ratings.mjs`, which would otherwise fill it later.
@@ -369,10 +370,19 @@ export function fixAccessories(rows) {
  */
 export const BOOK_FIXES = [
   // CC p.38 holds the ammunition table (p.36 the rules text, p.37 a full-page illustration): the AV and Capsule rows (ammunition.md).
-  { name: /^\d+-Rnd Clip \((?:AV|Capsule)\)$/, page: 'cc.37', set: { BookPage: 'cc.38' } },
-  // Hi-C Plastic Rounds are Concealability 9 per 10 (Cannon Companion p.38); upstream had 8. Clips of 20+ rounds then take
-  // SR3 p.281's footnote through clipConceal() (scripts/data/clip-conceal.mjs).
-  { name: /^\d+-Rnd Clip \(Hi-C\)$/, page: 'sr3.281', set: { Concealability: '9' } },
+  { name: /^\d+-Rnd Clip \(Capsule\)$/, page: 'cc.37', set: { BookPage: 'cc.38' } },
+  // SR3 p.281's rule for AV rounds is 200 per 10 plus 5 for the clip: 20 a round + 5 (the 10-round clip is 205). Upstream
+  // priced the clips of 32 rounds and up below it (a 60-round clip 1,085 where the rule gives 1,205). The maintainer's
+  // ruling (0.9.2 rules check): reprice from the formula. Smaller clips already agree with it and keep upstream's figure.
+  { name: /^\d+-Rnd Clip \(AV\)$/, page: 'cc.37', set: row => {
+    const n = Number(/^\d+/.exec(row.Name)[0]);
+    return n >= 32 ? { BookPage: 'cc.38', Cost: String(avClipCost(n)) } : { BookPage: 'cc.38' };
+  } },
+  // Hi-C Plastic Rounds are Cannon Companion p.38's, not SR3 p.281's (upstream filed the clips under the core book): the
+  // maintainer's ruling moves them to the CC ammunition pack (the derived id includes the book, so the ids change) and gives
+  // them Concealability 9 per 10 (upstream had 8). Clips of 20+ rounds then take SR3 p.281's footnote through clipConceal()
+  // (scripts/data/clip-conceal.mjs).
+  { name: /^\d+-Rnd Clip \(Hi-C\)$/, page: 'sr3.281', set: { Concealability: '9', BookPage: 'cc.38' } },
   // SR3 p.294 text: a micro flare does 4M (the Survival Gear table, p.295, gives the price).
   { name: 'Micro Flares', page: 'sr3.295', set: { Damage: '4M' } },
   // Entertainment table, SR3 p.286 (p.285 has the prose only); the baseline ACT recording is 2 a minute (Full-X is 3 x that).
@@ -387,10 +397,11 @@ export const BOOK_FIXES = [
   // SR3 p.292 Surveillance Countermeasures: both weigh 1.
   { name: /^Data Encryption System Lv \[\d+\]$/, page: 'sr3.292', set: { Weight: '1' } },
   { name: /^Dataline Scanner Lv \[\d+\]$/, page: 'sr3.292', set: { Weight: '1' } },
+  // SR3 p.296 prints Concealability 12 on the Knowsoft and Optical Memory Chip rows (upstream left it blank).
   // SR3 p.296: Knowsoft is 5/4 days and Mp x 150 (upstream had the Datasoft figures); a 3 Mp chip is 450, a 2 Mp one 300.
-  { name: /^KnowSoft (?:Gen|Spec)\.\[\d+\]->$/, page: 'sr3.296', set: row => ({ Availability: '5/4days', Cost: String(Number(row.Memory) * 150) }) },
+  { name: /^KnowSoft (?:Gen|Spec)\.\[\d+\]->$/, page: 'sr3.296', set: row => ({ Availability: '5/4days', Cost: String(Number(row.Memory) * 150), Concealability: '12' }) },
   // SR3 p.296: Optical Memory Chip is Mp x .5, so the 50 Mp chip is 25.
-  { name: /^Optical Memory Chip \d+MP$/, page: 'sr3.296', set: row => ({ Cost: String(Number(row.Memory) * 0.5) }) },
+  { name: /^Optical Memory Chip \d+MP$/, page: 'sr3.296', set: row => ({ Cost: String(Number(row.Memory) * 0.5), Concealability: '12' }) },
   // SR3 p.294: PANICBUTTON Hook-Up is Concealability 10, Always.
   { name: 'PANICBUTTON Hook-Up', page: 'sr3.294', set: { Concealability: '10', Availability: 'Always' } },
   // SR3 p.306: the Remote Control Deck weighs 3 and has no Concealability.

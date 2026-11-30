@@ -73,7 +73,7 @@ The full rules for each are summarized on
 | GMC Banshee | 6 | 250/1,000 | 50 | 6 | 18 | 5 | 2 | 7 | 29 | 805 | 2,560,000¥ |
 | GMC Beachcraft Patroller | 4 | 165 | 9 | 4 | 6 | 1 | 2 | 0 | 65 | 510 | 176,000¥ |
 | DocWagon Osprey II | 5 | 380 | 10 | 5 | 3 | 2 | 3 | 1 | 12 | 300 | 331,000¥ |
-| Northrup Wasp (PRC-42B variant) | 3 | 130 | 15 | 3 | 0 | 3 | 0 | 2 | 2 | 68 | 54,000¥ |
+| Northrup Wasp (PRC-42B variant) | 3 | 130 | 15 | 3 | 0 | 3 | 0 | 2 | 2 | 72 | 54,000¥ |
 
 None of these has a Pilot Rating; the drones are on [Drones](../drones/).
 *Rigger 3* and *State of the Art* add many more, and the system ships them

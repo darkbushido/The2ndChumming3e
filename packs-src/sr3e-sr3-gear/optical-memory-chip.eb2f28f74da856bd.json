@@ -16,7 +16,7 @@
     "system": {
       "quantity": 1,
       "category": "Chips",
-      "concealability": "",
+      "concealability": "12",
       "rating": 50,
       "cost": 25,
       "weight": 0,

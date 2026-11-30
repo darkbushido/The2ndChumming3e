@@ -26,7 +26,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 10-Rnd Clip (Flechette) | - | 8 | reloads | 1.25 | 3/36hrs | 105¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 10-Rnd Clip (Gel) | - | 8 | reloads | 1 | 4/48hrs | 35¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 10-Rnd Clip (Glazer) | - | 8 | reloads | 1.25 | 10/1wk | 80¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 10-Rnd Clip (Hi-C) | - | 9 | reloads | 1 | 6/1wk | 155¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 10-Rnd Clip (Hi-C) | - | 9 | reloads | 1 | 6/1wk | 155¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 10-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.25 | 5/48hrs | 55¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 10-Rnd Clip (Incendiary) | - | 8 | reloads | 1.5 | 10/1wk | 155¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 10-Rnd Clip (Mercury) | - | 8 | reloads | 1.5 | 6/48hrs | 55¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -41,7 +41,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 11-Rnd Clip (Flechette) | - | 8 | reloads | 1.3 | 3/36hrs | 115¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 11-Rnd Clip (Gel) | - | 8 | reloads | 1.025 | 4/48hrs | 38¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 11-Rnd Clip (Glazer) | - | 8 | reloads | 1.3 | 10/1wk | 88¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 11-Rnd Clip (Hi-C) | - | 9 | reloads | 1.025 | 6/1wk | 170¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 11-Rnd Clip (Hi-C) | - | 9 | reloads | 1.025 | 6/1wk | 170¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 11-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.3 | 5/48hrs | 60¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 11-Rnd Clip (Incendiary) | - | 8 | reloads | 1.575 | 10/1wk | 170¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 11-Rnd Clip (Mercury) | - | 8 | reloads | 1.575 | 6/48hrs | 60¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -54,7 +54,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 12-Rnd Clip (Flechette) | - | 8 | reloads | 1.35 | 3/36hrs | 125¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 12-Rnd Clip (Gel) | - | 8 | reloads | 1.05 | 4/48hrs | 41¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 12-Rnd Clip (Glazer) | - | 8 | reloads | 1.35 | 10/1wk | 95¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 12-Rnd Clip (Hi-C) | - | 9 | reloads | 1.05 | 6/1wk | 185¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 12-Rnd Clip (Hi-C) | - | 9 | reloads | 1.05 | 6/1wk | 185¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 12-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.35 | 5/48hrs | 65¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 12-Rnd Clip (Incendiary) | - | 8 | reloads | 1.65 | 10/1wk | 185¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 12-Rnd Clip (Mercury) | - | 8 | reloads | 1.65 | 6/48hrs | 65¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -67,7 +67,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 14-Rnd Clip (Flechette) | - | 8 | reloads | 1.45 | 3/36hrs | 145¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 14-Rnd Clip (Gel) | - | 8 | reloads | 1.1 | 4/48hrs | 47¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 14-Rnd Clip (Glazer) | - | 8 | reloads | 1.45 | 10/1wk | 110¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 14-Rnd Clip (Hi-C) | - | 9 | reloads | 1.1 | 6/1wk | 215¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 14-Rnd Clip (Hi-C) | - | 9 | reloads | 1.1 | 6/1wk | 215¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 14-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.45 | 5/48hrs | 75¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 14-Rnd Clip (Incendiary) | - | 8 | reloads | 1.8 | 10/1wk | 215¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 14-Rnd Clip (Mercury) | - | 8 | reloads | 1.8 | 6/48hrs | 75¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -80,7 +80,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 15-Rnd Clip (Flechette) | - | 8 | reloads | 1.5 | 3/36hrs | 155¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 15-Rnd Clip (Gel) | - | 8 | reloads | 1.125 | 4/48hrs | 50¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 15-Rnd Clip (Glazer) | - | 8 | reloads | 1.5 | 10/1wk | 118¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 15-Rnd Clip (Hi-C) | - | 9 | reloads | 1.125 | 6/1wk | 230¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 15-Rnd Clip (Hi-C) | - | 9 | reloads | 1.125 | 6/1wk | 230¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 15-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.5 | 5/48hrs | 80¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 15-Rnd Clip (Incendiary) | - | 8 | reloads | 1.875 | 10/1wk | 230¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 15-Rnd Clip (Mercury) | - | 8 | reloads | 1.875 | 6/48hrs | 80¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -93,7 +93,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 16-Rnd Clip (Flechette) | - | 8 | reloads | 1.55 | 3/36hrs | 165¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 16-Rnd Clip (Gel) | - | 8 | reloads | 1.15 | 4/48hrs | 53¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 16-Rnd Clip (Glazer) | - | 8 | reloads | 1.55 | 10/1wk | 125¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 16-Rnd Clip (Hi-C) | - | 9 | reloads | 1.15 | 6/1wk | 245¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 16-Rnd Clip (Hi-C) | - | 9 | reloads | 1.15 | 6/1wk | 245¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 16-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.55 | 5/48hrs | 85¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 16-Rnd Clip (Incendiary) | - | 8 | reloads | 1.95 | 10/1wk | 245¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 16-Rnd Clip (Mercury) | - | 8 | reloads | 1.95 | 6/48hrs | 85¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -106,7 +106,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 18-Rnd Clip (Flechette) | - | 8 | reloads | 1.65 | 3/36hrs | 185¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 18-Rnd Clip (Gel) | - | 8 | reloads | 1.2 | 4/48hrs | 59¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 18-Rnd Clip (Glazer) | - | 8 | reloads | 1.65 | 10/1wk | 140¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 18-Rnd Clip (Hi-C) | - | 9 | reloads | 1.2 | 6/1wk | 275¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 18-Rnd Clip (Hi-C) | - | 9 | reloads | 1.2 | 6/1wk | 275¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 18-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.65 | 5/48hrs | 95¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 18-Rnd Clip (Incendiary) | - | 8 | reloads | 2.1 | 10/1wk | 275¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 18-Rnd Clip (Mercury) | - | 8 | reloads | 2.1 | 6/48hrs | 95¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -119,7 +119,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 20-Rnd Clip (Flechette) | - | 7 | reloads | 1.75 | 3/36hrs | 205¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 20-Rnd Clip (Gel) | - | 7 | reloads | 1.25 | 4/48hrs | 65¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 20-Rnd Clip (Glazer) | - | 7 | reloads | 1.75 | 10/1wk | 155¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 20-Rnd Clip (Hi-C) | - | 8 | reloads | 1.25 | 6/1wk | 305¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 20-Rnd Clip (Hi-C) | - | 8 | reloads | 1.25 | 6/1wk | 305¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 20-Rnd Clip (Hollow Point) | - | 7 | reloads | 1.75 | 5/48hrs | 105¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 20-Rnd Clip (Incendiary) | - | 7 | reloads | 2.25 | 10/1wk | 305¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 20-Rnd Clip (Mercury) | - | 7 | reloads | 2.25 | 6/48hrs | 105¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -132,7 +132,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 24-Rnd Clip (Flechette) | - | 7 | reloads | 1.95 | 3/36hrs | 245¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 24-Rnd Clip (Gel) | - | 7 | reloads | 1.35 | 4/48hrs | 77¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 24-Rnd Clip (Glazer) | - | 7 | reloads | 1.95 | 10/1wk | 185¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 24-Rnd Clip (Hi-C) | - | 8 | reloads | 1.35 | 6/1wk | 365¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 24-Rnd Clip (Hi-C) | - | 8 | reloads | 1.35 | 6/1wk | 365¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 24-Rnd Clip (Hollow Point) | - | 7 | reloads | 1.95 | 5/48hrs | 125¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 24-Rnd Clip (Incendiary) | - | 7 | reloads | 2.55 | 10/1wk | 365¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 24-Rnd Clip (Mercury) | - | 7 | reloads | 2.55 | 6/48hrs | 125¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -145,7 +145,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 25-Rnd Clip (Flechette) | - | 7 | reloads | 2 | 3/36hrs | 255¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 25-Rnd Clip (Gel) | - | 7 | reloads | 1.375 | 4/48hrs | 80¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 25-Rnd Clip (Glazer) | - | 7 | reloads | 2 | 10/1wk | 193¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 25-Rnd Clip (Hi-C) | - | 8 | reloads | 1.375 | 6/1wk | 380¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 25-Rnd Clip (Hi-C) | - | 8 | reloads | 1.375 | 6/1wk | 380¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 25-Rnd Clip (Hollow Point) | - | 7 | reloads | 2 | 5/48hrs | 130¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 25-Rnd Clip (Incendiary) | - | 7 | reloads | 2.625 | 10/1wk | 380¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 25-Rnd Clip (Mercury) | - | 7 | reloads | 2.625 | 6/48hrs | 130¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -158,7 +158,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 28-Rnd Clip (Flechette) | - | 7 | reloads | 2.15 | 3/36hrs | 285¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 28-Rnd Clip (Gel) | - | 7 | reloads | 1.45 | 4/48hrs | 89¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 28-Rnd Clip (Glazer) | - | 7 | reloads | 2.15 | 10/1wk | 215¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 28-Rnd Clip (Hi-C) | - | 8 | reloads | 1.45 | 6/1wk | 425¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 28-Rnd Clip (Hi-C) | - | 8 | reloads | 1.45 | 6/1wk | 425¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 28-Rnd Clip (Hollow Point) | - | 7 | reloads | 2.15 | 5/48hrs | 145¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 28-Rnd Clip (Incendiary) | - | 7 | reloads | 2.85 | 10/1wk | 425¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 28-Rnd Clip (Mercury) | - | 7 | reloads | 2.85 | 6/48hrs | 145¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -171,46 +171,46 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 30-Rnd Clip (Flechette) | - | 6 | reloads | 2.25 | 3/36hrs | 305¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 30-Rnd Clip (Gel) | - | 6 | reloads | 1.5 | 4/48hrs | 95¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 30-Rnd Clip (Glazer) | - | 6 | reloads | 2.25 | 10/1wk | 230¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 30-Rnd Clip (Hi-C) | - | 7 | reloads | 1.5 | 6/1wk | 455¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 30-Rnd Clip (Hi-C) | - | 7 | reloads | 1.5 | 6/1wk | 455¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 30-Rnd Clip (Hollow Point) | - | 6 | reloads | 2.25 | 5/48hrs | 155¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 30-Rnd Clip (Incendiary) | - | 6 | reloads | 3 | 10/1wk | 455¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 30-Rnd Clip (Mercury) | - | 6 | reloads | 3 | 6/48hrs | 155¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
 | 30-Rnd Clip (Regular) | - | 6 | reloads | 2.25 | 2/24hrs | 65¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | 32-Rnd Clip (APDS) | - | 6 | reloads | 1.55 | 14/14days | 229¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
-| 32-Rnd Clip (AV) | - | 6 | reloads | 3.95 | 16/14days | 625¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 32-Rnd Clip (AV) | - | 6 | reloads | 3.95 | 16/14days | 645¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | 32-Rnd Clip (Capsule) | - | 6 | reloads | 1.55 | 4/48hrs | 37¥ | CC p.38 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
 | 32-Rnd Clip (EX Explosive) | - | 6 | reloads | 3.15 | 6/72hrs | 325¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
 | 32-Rnd Clip (Explosive) | - | 6 | reloads | 3.15 | 3/36hrs | 165¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
 | 32-Rnd Clip (Flechette) | - | 6 | reloads | 2.35 | 3/36hrs | 325¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 32-Rnd Clip (Gel) | - | 6 | reloads | 1.55 | 4/48hrs | 101¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 32-Rnd Clip (Glazer) | - | 6 | reloads | 2.35 | 10/1wk | 245¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 32-Rnd Clip (Hi-C) | - | 7 | reloads | 1.55 | 6/1wk | 485¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 32-Rnd Clip (Hi-C) | - | 7 | reloads | 1.55 | 6/1wk | 485¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 32-Rnd Clip (Hollow Point) | - | 6 | reloads | 2.35 | 5/48hrs | 165¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 32-Rnd Clip (Incendiary) | - | 6 | reloads | 3.15 | 10/1wk | 485¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 32-Rnd Clip (Mercury) | - | 6 | reloads | 3.15 | 6/48hrs | 165¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
 | 32-Rnd Clip (Regular) | - | 6 | reloads | 2.35 | 2/24hrs | 69¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | 35-Rnd Clip (APDS) | - | 6 | reloads | 1.625 | 14/14days | 250¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
-| 35-Rnd Clip (AV) | - | 6 | reloads | 4.25 | 16/14days | 685¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 35-Rnd Clip (AV) | - | 6 | reloads | 4.25 | 16/14days | 705¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | 35-Rnd Clip (Capsule) | - | 6 | reloads | 1.625 | 4/48hrs | 40¥ | CC p.38 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
 | 35-Rnd Clip (EX Explosive) | - | 6 | reloads | 3.375 | 6/72hrs | 355¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
 | 35-Rnd Clip (Explosive) | - | 6 | reloads | 3.375 | 3/36hrs | 180¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
 | 35-Rnd Clip (Flechette) | - | 6 | reloads | 2.5 | 3/36hrs | 355¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 35-Rnd Clip (Gel) | - | 6 | reloads | 1.625 | 4/48hrs | 110¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 35-Rnd Clip (Glazer) | - | 6 | reloads | 2.5 | 10/1wk | 268¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 35-Rnd Clip (Hi-C) | - | 7 | reloads | 1.625 | 6/1wk | 530¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 35-Rnd Clip (Hi-C) | - | 7 | reloads | 1.625 | 6/1wk | 530¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 35-Rnd Clip (Hollow Point) | - | 6 | reloads | 2.5 | 5/48hrs | 180¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 35-Rnd Clip (Incendiary) | - | 6 | reloads | 3.375 | 10/1wk | 530¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 35-Rnd Clip (Mercury) | - | 6 | reloads | 3.375 | 6/48hrs | 180¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
 | 35-Rnd Clip (Regular) | - | 6 | reloads | 2.5 | 2/24hrs | 75¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | 38-Rnd Clip (APDS) | - | 6 | reloads | 1.7 | 14/14days | 271¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
-| 38-Rnd Clip (AV) | - | 6 | reloads | 4.55 | 16/14days | 745¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 38-Rnd Clip (AV) | - | 6 | reloads | 4.55 | 16/14days | 765¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | 38-Rnd Clip (Capsule) | - | 6 | reloads | 1.7 | 4/48hrs | 43¥ | CC p.38 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
 | 38-Rnd Clip (EX Explosive) | - | 6 | reloads | 3.6 | 6/72hrs | 385¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
 | 38-Rnd Clip (Explosive) | - | 6 | reloads | 3.6 | 3/36hrs | 195¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
 | 38-Rnd Clip (Flechette) | - | 6 | reloads | 2.65 | 3/36hrs | 385¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 38-Rnd Clip (Gel) | - | 6 | reloads | 1.7 | 4/48hrs | 119¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 38-Rnd Clip (Glazer) | - | 6 | reloads | 2.65 | 10/1wk | 290¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 38-Rnd Clip (Hi-C) | - | 7 | reloads | 1.7 | 6/1wk | 575¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 38-Rnd Clip (Hi-C) | - | 7 | reloads | 1.7 | 6/1wk | 575¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 38-Rnd Clip (Hollow Point) | - | 6 | reloads | 2.65 | 5/48hrs | 195¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 38-Rnd Clip (Incendiary) | - | 6 | reloads | 3.6 | 10/1wk | 575¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 38-Rnd Clip (Mercury) | - | 6 | reloads | 3.6 | 6/48hrs | 195¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -223,33 +223,33 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 4-Rnd Clip (Flechette) | - | 8 | reloads | 0.95 | 3/36hrs | 45¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 4-Rnd Clip (Gel) | - | 8 | reloads | 0.85 | 4/48hrs | 17¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 4-Rnd Clip (Glazer) | - | 8 | reloads | 0.95 | 10/1wk | 35¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 4-Rnd Clip (Hi-C) | - | 9 | reloads | 0.85 | 6/1wk | 65¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 4-Rnd Clip (Hi-C) | - | 9 | reloads | 0.85 | 6/1wk | 65¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 4-Rnd Clip (Hollow Point) | - | 8 | reloads | 0.95 | 5/48hrs | 25¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 4-Rnd Clip (Incendiary) | - | 8 | reloads | 1.05 | 10/1wk | 65¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 4-Rnd Clip (Mercury) | - | 8 | reloads | 1.05 | 6/48hrs | 25¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
 | 4-Rnd Clip (Regular) | - | 8 | reloads | 0.95 | 2/24hrs | 13¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | 40-Rnd Clip (APDS) | - | 5 | reloads | 1.75 | 14/14days | 285¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
-| 40-Rnd Clip (AV) | - | 5 | reloads | 4.75 | 16/14days | 785¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 40-Rnd Clip (AV) | - | 5 | reloads | 4.75 | 16/14days | 805¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | 40-Rnd Clip (Capsule) | - | 5 | reloads | 1.75 | 4/48hrs | 45¥ | CC p.38 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
 | 40-Rnd Clip (EX Explosive) | - | 5 | reloads | 3.75 | 6/72hrs | 405¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
 | 40-Rnd Clip (Explosive) | - | 5 | reloads | 3.75 | 3/36hrs | 205¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
 | 40-Rnd Clip (Flechette) | - | 5 | reloads | 2.75 | 3/36hrs | 405¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 40-Rnd Clip (Gel) | - | 5 | reloads | 1.75 | 4/48hrs | 125¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 40-Rnd Clip (Glazer) | - | 5 | reloads | 2.75 | 10/1wk | 305¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 40-Rnd Clip (Hi-C) | - | 6 | reloads | 1.75 | 6/1wk | 605¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 40-Rnd Clip (Hi-C) | - | 6 | reloads | 1.75 | 6/1wk | 605¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 40-Rnd Clip (Hollow Point) | - | 5 | reloads | 2.75 | 5/48hrs | 205¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 40-Rnd Clip (Incendiary) | - | 5 | reloads | 3.75 | 10/1wk | 605¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 40-Rnd Clip (Mercury) | - | 5 | reloads | 3.75 | 6/48hrs | 205¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
 | 40-Rnd Clip (Regular) | - | 5 | reloads | 2.75 | 2/24hrs | 85¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | 42-Rnd Clip (APDS) | - | 5 | reloads | 1.8 | 14/14days | 299¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
-| 42-Rnd Clip (AV) | - | 5 | reloads | 4.95 | 16/14days | 825¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 42-Rnd Clip (AV) | - | 5 | reloads | 4.95 | 16/14days | 845¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | 42-Rnd Clip (Capsule) | - | 5 | reloads | 1.8 | 4/48hrs | 47¥ | CC p.38 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
 | 42-Rnd Clip (EX Explosive) | - | 5 | reloads | 3.9 | 6/72hrs | 425¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
 | 42-Rnd Clip (Explosive) | - | 5 | reloads | 3.9 | 3/36hrs | 215¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
 | 42-Rnd Clip (Flechette) | - | 5 | reloads | 2.85 | 3/36hrs | 425¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 42-Rnd Clip (Gel) | - | 5 | reloads | 1.8 | 4/48hrs | 131¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 42-Rnd Clip (Glazer) | - | 5 | reloads | 2.85 | 10/1wk | 320¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 42-Rnd Clip (Hi-C) | - | 6 | reloads | 1.8 | 6/1wk | 635¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 42-Rnd Clip (Hi-C) | - | 6 | reloads | 1.8 | 6/1wk | 635¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 42-Rnd Clip (Hollow Point) | - | 5 | reloads | 2.85 | 5/48hrs | 215¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 42-Rnd Clip (Incendiary) | - | 5 | reloads | 3.9 | 10/1wk | 635¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 42-Rnd Clip (Mercury) | - | 5 | reloads | 3.9 | 6/48hrs | 215¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -262,13 +262,13 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 5-Rnd Clip (Flechette) | - | 8 | reloads | 1 | 3/36hrs | 55¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 5-Rnd Clip (Gel) | - | 8 | reloads | 0.875 | 4/48hrs | 20¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 5-Rnd Clip (Glazer) | - | 8 | reloads | 1 | 10/1wk | 43¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 5-Rnd Clip (Hi-C) | - | 9 | reloads | 0.875 | 6/1wk | 80¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 5-Rnd Clip (Hi-C) | - | 9 | reloads | 0.875 | 6/1wk | 80¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 5-Rnd Clip (Hollow Point) | - | 8 | reloads | 1 | 5/48hrs | 30¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 5-Rnd Clip (Incendiary) | - | 8 | reloads | 1.125 | 10/1wk | 80¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 5-Rnd Clip (Mercury) | - | 8 | reloads | 1.125 | 6/48hrs | 30¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
 | 5-Rnd Clip (Regular) | - | 8 | reloads | 1 | 2/24hrs | 15¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | 50-Rnd Clip (APDS) | - | 4 | reloads | 2 | 14/14days | 355¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
-| 50-Rnd Clip (AV) | - | 4 | reloads | 5.75 | 16/14days | 985¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 50-Rnd Clip (AV) | - | 4 | reloads | 5.75 | 16/14days | 1,005¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | 50-Rnd Clip (Big D | - | 4 | reloads | 5.75 | 16/14days | 1,005¥ | CC p.39 | A fireball shotgun shell: +2 Power at taser ranges with spread and choke, and it can set the target alight. |
 | 50-Rnd Clip (Bola) | - | 4 | reloads | 5.75 | 5/72hrs | 505¥ | CC p.39 | Two slugs joined by a line: +1 Power at heavy-pistol range, and it can knock the target down (resisted against full Power). |
 | 50-Rnd Clip (Capsule) | - | 4 | reloads | 2 | 4/48hrs | 55¥ | CC p.38 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
@@ -278,7 +278,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 50-Rnd Clip (Flechette) | - | 4 | reloads | 3.25 | 3/36hrs | 505¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 50-Rnd Clip (Gel) | - | 4 | reloads | 2 | 4/48hrs | 155¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 50-Rnd Clip (Glazer) | - | 4 | reloads | 3.25 | 10/1wk | 380¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 50-Rnd Clip (Hi-C) | - | 5 | reloads | 2 | 6/1wk | 755¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 50-Rnd Clip (Hi-C) | - | 5 | reloads | 2 | 6/1wk | 755¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 50-Rnd Clip (Hollow Point) | - | 4 | reloads | 3.25 | 5/48hrs | 255¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 50-Rnd Clip (Incendiary) | - | 4 | reloads | 4.5 | 10/1wk | 755¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 50-Rnd Clip (Mercury) | - | 4 | reloads | 4.5 | 6/48hrs | 255¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -293,20 +293,20 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 6-Rnd Clip (Flechette) | - | 8 | reloads | 1.05 | 3/36hrs | 65¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 6-Rnd Clip (Gel) | - | 8 | reloads | 0.9 | 4/48hrs | 23¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 6-Rnd Clip (Glazer) | - | 8 | reloads | 1.05 | 10/1wk | 50¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 6-Rnd Clip (Hi-C) | - | 9 | reloads | 0.9 | 6/1wk | 95¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 6-Rnd Clip (Hi-C) | - | 9 | reloads | 0.9 | 6/1wk | 95¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 6-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.05 | 5/48hrs | 35¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 6-Rnd Clip (Incendiary) | - | 8 | reloads | 1.2 | 10/1wk | 95¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 6-Rnd Clip (Mercury) | - | 8 | reloads | 1.2 | 6/48hrs | 35¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
 | 6-Rnd Clip (Regular) | - | 8 | reloads | 1.05 | 2/24hrs | 17¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | 60-Rnd Clip (APDS) | - | 3 | reloads | 2.25 | 14/14days | 425¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
-| 60-Rnd Clip (AV) | - | 3 | reloads | 6.75 | 16/14days | 1,085¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| 60-Rnd Clip (AV) | - | 3 | reloads | 6.75 | 16/14days | 1,205¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | 60-Rnd Clip (Capsule) | - | 3 | reloads | 2.25 | 4/48hrs | 65¥ | CC p.38 | Gel-round rules without the extra knockdown, carrying a liquid payload. |
 | 60-Rnd Clip (EX Explosive) | - | 3 | reloads | 5.25 | 6/72hrs | 605¥ | SR3 p.281 | EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. |
 | 60-Rnd Clip (Explosive) | - | 3 | reloads | 5.25 | 3/36hrs | 305¥ | SR3 p.281 | Explosive rounds raise the attack's Power by 1. |
 | 60-Rnd Clip (Flechette) | - | 3 | reloads | 3.75 | 3/36hrs | 605¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 60-Rnd Clip (Gel) | - | 3 | reloads | 2.25 | 4/48hrs | 185¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 60-Rnd Clip (Glazer) | - | 3 | reloads | 3.75 | 10/1wk | 455¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 60-Rnd Clip (Hi-C) | - | 4 | reloads | 2.25 | 6/1wk | 905¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 60-Rnd Clip (Hi-C) | - | 4 | reloads | 2.25 | 6/1wk | 905¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 60-Rnd Clip (Hollow Point) | - | 3 | reloads | 3.75 | 5/48hrs | 305¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 60-Rnd Clip (Incendiary) | - | 3 | reloads | 5.25 | 10/1wk | 905¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 60-Rnd Clip (Mercury) | - | 3 | reloads | 5.25 | 6/48hrs | 305¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -319,7 +319,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 7-Rnd Clip (Flechette) | - | 8 | reloads | 1.1 | 3/36hrs | 75¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 7-Rnd Clip (Gel) | - | 8 | reloads | 0.925 | 4/48hrs | 26¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 7-Rnd Clip (Glazer) | - | 8 | reloads | 1.1 | 10/1wk | 58¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 7-Rnd Clip (Hi-C) | - | 9 | reloads | 0.925 | 6/1wk | 110¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 7-Rnd Clip (Hi-C) | - | 9 | reloads | 0.925 | 6/1wk | 110¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 7-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.1 | 5/48hrs | 40¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 7-Rnd Clip (Incendiary) | - | 8 | reloads | 1.275 | 10/1wk | 110¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 7-Rnd Clip (Mercury) | - | 8 | reloads | 1.275 | 6/48hrs | 40¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
@@ -335,7 +335,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 8-Rnd Clip (Flechette) | - | 8 | reloads | 1.15 | 3/36hrs | 85¥ | SR3 p.281 | Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. |
 | 8-Rnd Clip (Gel) | - | 8 | reloads | 0.95 | 4/48hrs | 29¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | 8-Rnd Clip (Glazer) | - | 8 | reloads | 1.15 | 10/1wk | 65¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
-| 8-Rnd Clip (Hi-C) | - | 9 | reloads | 0.95 | 6/1wk | 125¥ | SR3 p.281 | Plastic rounds no metal detector sees. |
+| 8-Rnd Clip (Hi-C) | - | 9 | reloads | 0.95 | 6/1wk | 125¥ | CC p.38 | Plastic rounds no metal detector sees. |
 | 8-Rnd Clip (Hollow Point) | - | 8 | reloads | 1.15 | 5/48hrs | 45¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | 8-Rnd Clip (Incendiary) | - | 8 | reloads | 1.35 | 10/1wk | 125¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | 8-Rnd Clip (Mercury) | - | 8 | reloads | 1.35 | 6/48hrs | 45¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |

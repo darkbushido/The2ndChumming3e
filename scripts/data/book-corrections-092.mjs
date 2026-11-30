@@ -16,6 +16,12 @@
  */
 import { penalty } from './clip-conceal.mjs';
 
+/**
+ * An AV clip's price by SR3 p.281's rule: 200 per 10 rounds (20 a round) plus 5 for the clip. The clips of 32 rounds and up
+ * were priced below it (the 60-round clip 1,085, 120 low); the maintainer ruled they follow the formula (0.9.2 rules check).
+ */
+export const avClipCost = rounds => Number(rounds) * 20 + 5;
+
 /** The rows the pack diff of this release produced, written out. */
 const FIELD_ROWS = [
   { name: 'Narcoject', type: 'drug', field: 'speed', from: 'Immediate', to: 'End of that Combat Turn' },
@@ -130,9 +136,18 @@ const FIELD_ROWS = [
   { name: 'Rem-Contr. Intr. Bod (Vehicle)', type: 'vehiclemod', field: 'availability', from: '4/72hrs', to: '4/7days' },
   { name: 'Ares Citymaster', type: 'vehicle', field: 'bookPage', from: 'sr3.310,r3.169', to: 'sr3.310,r3.170' },
   { name: 'Northrup Wasp PRC-42B', type: 'vehicle', field: 'bookPage', from: 'sr3.311,r3.183', to: 'sr3.311,r3.184' },
+  // The Wasp's Load: SR3 p.311 prints 68, Rigger 3 p.184 prints 72. The maintainer chose Rigger 3's 72 over the core book's
+  // (0.9.2 rules check; the 0.7.0 pack corrections had gone the other way). The stat is stored as value and base.
+  { name: 'Northrup Wasp PRC-42B', type: 'vehicle', field: 'attributes.load.base', from: 68, to: 72 },
+  { name: 'Northrup Wasp PRC-42B', type: 'vehicle', field: 'attributes.load.value', from: 68, to: 72 },
+  // SR3 p.296 prints Concealability 12 for Knowsoft and the Optical Memory Chip (blank before); a rated family is one document.
+  { name: 'KnowSoft Gen.', type: 'gear', field: 'concealability', from: '', to: '12' },
+  { name: 'KnowSoft Spec.', type: 'gear', field: 'concealability', from: '', to: '12' },
+  { name: 'Optical Memory Chip', type: 'gear', field: 'concealability', from: '', to: '12' },
 ];
 
 const CLIP_SIZES = [4, 5, 6, 7, 8, 10, 11, 12, 14, 15, 16, 18, 20, 24, 25, 28, 30, 32, 35, 38, 40, 42, 50, 60];
+const HIC_NOTE = page => `<p>Hi-C rounds — a type this system does not model; its rules are the GM's (${page}).</p>`;
 const CAPSULE_NOTE = page => `<p>Capsule rounds — a type this system does not model; its rules are the GM's (${page}).</p>`;
 
 /**
@@ -140,7 +155,11 @@ const CAPSULE_NOTE = page => `<p>Capsule rounds — a type this system does not 
  * are Concealability 9 per 10 (CC p.38), not 8: a clip of n rounds is 9 less SR3 p.281's footnote (`ClipConceal.penalty`) — the
  * "from" is 8 less it, which is what the 0.9.2 clip migration (earlier in the list) leaves on an owned copy.
  */
+const AV_REPRICED = [[32, 625], [35, 685], [38, 745], [40, 785], [42, 825], [50, 985], [60, 1085]];
 const CLIP_ROWS = CLIP_SIZES.flatMap(n => [
+  // Hi-C Plastic Rounds are Cannon Companion p.38's, so the clips moved from the core ammunition pack to the CC one.
+  { name: `${n}-Rnd Clip (Hi-C)`, type: 'ammunition', field: 'bookPage', from: 'sr3.281', to: 'cc.38' },
+  { name: `${n}-Rnd Clip (Hi-C)`, type: 'ammunition', field: 'notes', from: HIC_NOTE('sr3.281'), to: HIC_NOTE('cc.38') },
   { name: `${n}-Rnd Clip (AV)`, type: 'ammunition', field: 'bookPage', from: 'cc.37', to: 'cc.38' },
   { name: `${n}-Rnd Clip (Capsule)`, type: 'ammunition', field: 'bookPage', from: 'cc.37', to: 'cc.38' },
   { name: `${n}-Rnd Clip (Capsule)`, type: 'ammunition', field: 'notes', from: CAPSULE_NOTE('cc.37'), to: CAPSULE_NOTE('cc.38') },
@@ -152,6 +171,9 @@ const CLIP_ROWS = CLIP_SIZES.flatMap(n => [
  * the pack had Mp x 100 (Gen. Mp = 3 x rating squared, Spec. 2 x): level 1 is in FIELD_ROWS, the rest here. The Optical
  * Memory Chip is Mp x .5: the 100 Mp level (the 50 Mp one is in FIELD_ROWS).
  */
+/** AV clips of 32+ rounds: the shipped price → the formula's (`avClipCost`). */
+const AV_ROWS = AV_REPRICED.map(([n, from]) => ({ name: `${n}-Rnd Clip (AV)`, type: 'ammunition', field: 'cost', from, to: avClipCost(n) }));
+
 export const LEVEL_ROWS = [
   ...[2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap(r => [
     { name: 'KnowSoft Gen.', type: 'gear', field: 'cost', from: 300 * r * r, to: 450 * r * r },
@@ -163,7 +185,7 @@ export const LEVEL_ROWS = [
 /** Sony's Cybercam is the CB5000 (SR3 p.292); the id is unchanged, so the copy's link to the pack entry survives. */
 const RENAME_ROWS = [{ name: 'Sony CB500 Cybercam', type: 'gear', field: 'name', from: 'Sony CB500 Cybercam', to: 'Sony CB5000 Cybercam' }];
 
-export const ROWS = [...FIELD_ROWS, ...CLIP_ROWS, ...LEVEL_ROWS, ...RENAME_ROWS];
+export const ROWS = [...FIELD_ROWS, ...CLIP_ROWS, ...AV_ROWS, ...LEVEL_ROWS, ...RENAME_ROWS];
 
 const BY_NAME = new Map();
 for (const r of ROWS) (BY_NAME.get(r.name) ?? BY_NAME.set(r.name, []).get(r.name)).push(r);

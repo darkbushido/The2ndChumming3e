@@ -5354,5 +5354,19 @@ export const MUTANTS = [
       return Object.keys(out).length ? out : null;
     },
   },
+  {
+    id:     'book-correction-overwrites-edited-value',
+    suite:  'book-corrections-092',
+    module: '../scripts/data/book-corrections-092.mjs', klass: 'BookCorrections092', method: 'fixItem',
+    was:    '0.9.2 core-book migration (AV clip prices, Wasp Load, Hi-C pages): fired whatever the copy held, so a GM\'s own price or Load was overwritten — the rule is "only a value still at the shipped figure"',
+    impl:   doc => {
+      const out = {};
+      for (const r of BOOKFIX_FOR_MUTANT.ROWS.filter(x => x.name === doc?.name && x.type === doc?.type)) {   // the real rule, minus the `from` comparison
+        const cur = BOOKFIX_FOR_MUTANT.valueAt(doc, r.field);
+        if (cur !== undefined && cur !== null) out[r.field === 'name' ? 'name' : `system.${r.field}`] = r.to;
+      }
+      return Object.keys(out).length ? out : null;
+    },
+  },
 
 ];
