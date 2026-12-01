@@ -4085,3 +4085,16 @@ deploy one IC from the host sheet. Reload the active GM's tab first.
 - [ ] A lethal black IC hits a decker with Hardening 1: the result card adds "☠ Lethal black IC: (Power − 1)<level> Physical" and
   **🛡 Resist the black IC (Body)** (no armour; the note says no Hacking Pool), the jack-out rule (Willpower vs Rating), and the usual
   Matrix CM assign for the icon. Non-lethal → Willpower and Stun (Mental).
+
+## 103. 🗺 The visual host map, Defragged phase (TODO 307, branch `claude/defragged-host-run-f1c54a`; Defragged world)
+- [ ] Host sheet header (GM): **🗺 Map** opens one window per host (clicking again focuses it): the host's nodes on the same layout as the
+  sheet's map, pathways (a blocked one dashed red), "Name · Sys/Sec" in the tier colour, the alert state, and "Overwatch n/10" with ten
+  boxes (green → amber → red, the tenth gold-edged: Convergence).
+- [ ] Deployed IC sit as red diamonds beside their node (two on one node don't overlap); stocked IC appear only in the IC list as
+  "stocked"; a logged-on decker is a blue dot with name and mode on hover and in the list. A deployed IC with no node is named under
+  "⚠ Not on a node".
+- [ ] Live: with the map open, Move a decker (host run), deploy an IC, fail a hack (+1 Overwatch), log a decker off — each redraws
+  the map without reopening it.
+- [ ] Click an IC (diamond or list name) → its sheet opens. GM: ⚔ beside a deployed IC → that IC's own attack dialog; nothing rolls
+  until it is confirmed. The map itself never posts a chat card or changes a document.
+- [ ] **📢 Show map** posts a card; a player (Player2) clicks 🗺 Open the host map and sees the same map (no ⚔ buttons).

@@ -72,6 +72,7 @@ import { SR3ESourceBooks } from './SR3ESourceBooks.js';
 import { SR3EStatusEffects } from './SR3EStatusEffects.js';
 import { SR3EOpenSteps } from './SR3EOpenSteps.js';
 import { SR3EHostRun } from './SR3EHostRun.js';   // TODO 120 — the Defragged host run
+import { SR3EHostMap } from './SR3EHostMap.js';   // TODO 307 — the visual host map
 import { OpenSteps } from './data/open-steps.mjs';
 import { CyberWeapons } from './data/cyber-weapons.mjs';
 import { RiggerShock } from './data/rigger-shock.mjs';
@@ -153,6 +154,7 @@ Hooks.once('init', () => {
 
   game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EOrders, SR3ESenses, TokenSenses };
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
+  game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
 
   // TODO 260: name an actor on a card by actorRef (a token actor's uuid, else its id) and read it back with
   // actorFrom (a plain id resolves exactly as game.actors.get did). An unlinked token's actor shares its sidebar
@@ -2159,6 +2161,9 @@ Hooks.on('updateCombat', async (combat, changed) => {
     whisper: game.users.filter(u => u.isGM).map(u => u.id),
   });
 });
+
+/* 🗺 The host map redraws live when the host, its IC or a decker on it changes (TODO 307). */
+Hooks.on('updateActor', (actor, changed) => SR3EHostMap.onActorUpdate(actor, changed));
 
 /* 💻 The host run (TODO 120): on a Matrix icon's turn in a run, the active GM posts its run card. */
 Hooks.on('updateCombat', async (combat, changed) => {
@@ -4293,6 +4298,15 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'hostrun', i)) return;
       await SR3EHostRun.act(btn);
+    });
+  });
+  // 🗺 "Open the host map", posted by the GM to the table (TODO 307). Read-only, so anyone may open it, any number of times.
+  html.querySelectorAll('.sr-hostmap-open-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'hostmapopen', i)) return;
+    btn.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      SR3EHostMap.open(_payload(btn)?.hostId);
     });
   });
   // …and what a Logon / Terminate Session result offers: Enter, Leave, or the Dumpshock card.

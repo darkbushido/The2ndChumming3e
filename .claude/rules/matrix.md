@@ -186,6 +186,13 @@ action, cybercombat, the IC's attack), plus the run's own:
   button reads (TODO 128); the host sheet's Memory section shows the **stocking summary** (Mp used vs Memory, Gray/Black without
   Mainframe Support — reported, never enforced, MDF p.24).
 
+### The visual host map · TODO 307 (phase 1, Defragged)
+🗺 **Map** on the host sheet header (and 📢 **Show map**, a chat card anyone can open): `scripts/SR3EHostMap.js`, one ApplicationV2
+window per host, drawn as SVG from `HostMap.build` (`data/host-map.mjs`, pure) — nodes and pathways at the host sheet's coordinates,
+deployed IC on their node, stocked IC listed, deckers with their mode, the Overwatch track (box 10 Convergence), the alert state. It
+**shows and offers, never resolves**: IC → its sheet; GM ⚔ → that IC's own attack dialog. Redraws on `updateActor` (host, IC, deckers —
+and a decker whose `activeHostId` just changed). Not a minigame (TODO 120 ruling 2). Phase 2 (Orthodox) is still open.
+
 ### Orthodox Black IC · SR3 p.230 (TODO 128)
 `Black IC (Lethal)` / `Black IC (Non-lethal)` on the Orthodox IC sheet (`data/orthodox-black-ic.mjs`). It attacks as killer IC (the IC
 damage table); a hit adds the decker's OWN Resistance Test — Body and Physical (lethal) or Willpower and Stun/Mental (non-lethal), Power

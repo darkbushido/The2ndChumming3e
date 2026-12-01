@@ -1584,6 +1584,10 @@ the IC each step deploys. ⚠ The generated Orthodox decker's `activeHostId` is 
 **Later, separate item if wanted:** a node-by-node system map (Orthodox `currentMatrixNode` is a bare
 field) is new rules work — a data model, migration and PDF check — not part of this.
 
+> **Phase 1 built (2026-11-30, branch `claude/defragged-host-run-f1c54a`, with TODO 120):** `data/host-map.mjs` (pure, 25 tests,
+> 2 mutants) and `scripts/SR3EHostMap.js`; 🗺 Map / 📢 Show map on the host sheet; clicks open an IC's sheet or (GM) its attack
+> dialog; live on `updateActor`. TESTING §103. Not yet walked live. **Phase 2 (Orthodox) is still open.**
+
 **Tests:** the layout as a pure module under `scripts/data/` (host + IC + deckers → drawable model),
 unit-tested and mutated; a source check that the window hooks re-render and never calls a roll; a
 TESTING.md section per phase, checked live.

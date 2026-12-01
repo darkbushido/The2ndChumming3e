@@ -210,6 +210,8 @@ export class SR3EHostSheet extends foundry.applications.sheets.ActorSheetV2 {
       markAsLive:         SR3EHostSheet._onMarkAsLive,
       startHostRun:       SR3EHostSheet._onStartHostRun,   // TODO 120
       endHostRun:         SR3EHostSheet._onEndHostRun,
+      openHostMap:        SR3EHostSheet._onOpenHostMap,    // TODO 307
+      showHostMap:        SR3EHostSheet._onShowHostMap,
     },
   };
 
@@ -317,11 +319,25 @@ export class SR3EHostSheet extends foundry.applications.sheets.ActorSheetV2 {
     if (!game.user.isGM) return '';
     const run = HostRun.of(game.combat?.flags?.The2ndChumming3e);
     const here = run?.hostId === actor.id;
-    return `<div class="sr3e-hostrun-controls" style="margin-top:4px">
+    const map = `<button type="button" class="sr3e-template-btn" data-action="openHostMap" title="The visual host map: nodes, IC, deckers, Overwatch">🗺 Map</button>
+      <button type="button" class="sr3e-template-btn" data-action="showHostMap" title="Post a chat card that opens this host's map for the table">📢 Show map</button>`;
+    return `<div class="sr3e-hostrun-controls" style="margin-top:4px">${map}
       ${here
         ? '<span class="host-mainframe-badge" style="background:var(--sr-accent)">HOST RUN</span> <button type="button" class="sr3e-template-btn" data-action="endHostRun" title="Clear the run flag. Nobody leaves the combat or logs off.">■ End run</button>'
         : `<button type="button" class="sr3e-template-btn" data-action="startHostRun" title="Add this host's deckers and deployed IC to the combat; each gets its actions on its turn (MDF p.8)">▶ Start host run</button>${run ? ' <span style="font-size:10px;color:var(--sr-amber)">⚠ another host is running</span>' : ''}`}
     </div>`;
+  }
+
+  static _onOpenHostMap() { game.sr3e.SR3EHostMap.open(this.actor.id); }
+
+  /** Offer the map to the table: a chat card with an Open button (TODO 307 — "offerable to players"). */
+  static async _onShowHostMap() {
+    const payload = JSON.stringify({ hostId: this.actor.id }).replace(/'/g, '&#39;');
+    await ChatMessage.create({
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">🗺 ${foundry.utils.escapeHTML(this.actor.name)}</div>
+        <button type="button" class="sr-hostmap-open-btn" data-payload='${payload}'>🗺 Open the host map</button></div>`,
+      style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+    });
   }
 
   static async _onStartHostRun() { await game.sr3e.SR3EHostRun.start(this.actor); this.render(); }

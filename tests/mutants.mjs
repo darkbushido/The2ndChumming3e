@@ -35,6 +35,7 @@ const ICDAMAGE = { module: '../scripts/data/ic-damage.mjs', klass: 'IcDamage' };
 const HOSTRUN = { module: '../scripts/data/host-run.mjs', klass: 'HostRun' };
 const BLACKIC = { module: '../scripts/data/orthodox-black-ic.mjs', klass: 'OrthodoxBlackIC' };
 const OPENSTEPS_M = { module: '../scripts/data/open-steps.mjs', klass: 'OpenSteps' };
+const HOSTMAP = { module: '../scripts/data/host-map.mjs', klass: 'HostMap' };
 const SHEAFRULES = { module: '../scripts/data/sheaf-rules.mjs', klass: 'SheafRules' };
 const DUMPSHOCK = { module: '../scripts/data/dump-shock.mjs', klass: 'DumpShock' };
 const SHEAFSTEPS = { module: '../scripts/data/sheaf-steps.mjs', klass: 'SheafSteps' };
@@ -5488,5 +5489,21 @@ export const MUTANTS = [
     was:    'SR3 p.230: non-lethal black IC deals Mental damage, resisted with Willpower — not Body and Physical as lethal',
     impl:   (_kind, staged, hardening = 0) => ({ resistAttr: 'body', isStun: false,
       power: Math.max(0, (Number(staged?.power) || 0) - (Number(hardening) || 0)), level: staged?.level ?? 'M', noHackingPool: true }),
+  },
+
+  // ── The visual host map (TODO 307) ──
+  {
+    id:     'host-map-no-convergence-box',
+    suite:  'host-map',
+    ...HOSTMAP, method: 'track',
+    was:    'MDF p.23-24: the sheaf has ten boxes and the tenth is Convergence — a 9-row track (or an unmarked 10th) hid it',
+    impl:   current => Array.from({ length: 10 }, (_, i) => ({ n: i + 1, filled: i < Math.min(10, Number(current) || 0), convergence: false })),
+  },
+  {
+    id:     'host-map-watches-only-host',
+    suite:  'host-map',
+    ...HOSTMAP, method: 'watches',
+    was:    'TODO 307: the map is live — redrawing only on the host itself left a decker move or an IC deployment stale',
+    impl:   (hostId, actor) => !!actor && actor.id === hostId,
   },
 ];
