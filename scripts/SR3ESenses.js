@@ -95,17 +95,17 @@ export class SR3ESenses {
       // TODO 325 (the maintainer, 2026-11-30): these senses must not hide the map. Scene lighting stays off (heat,
       // sonar and auras need no light) but the map shows at normal brightness under a pale wash — the token's
       // sight.color, SENSE_TINT — out to the range sightRangeUpdate gives (unlimited; sonar its 50 m).
-      // Heat, not light: the map as the eyes see it with a faint warm cast; warm bodies glow (senseGlow, _tokenGlow).
+      // Heat, not light: the map mostly grey (the maintainer, 2026-12-01) with a faint warm cast; warm bodies glow (senseGlow, _tokenGlow).
       [VISION.thermo]: new VM({
         id: VISION.thermo,
         label: 'SR3E.Senses.Thermographic',
         canvas: {
           shader: S.ColorAdjustmentsSamplerShader,
-          uniforms: { contrast: 0, saturation: -0.1, exposure: 0 },
+          uniforms: { contrast: 0, saturation: -0.8, exposure: 0 },
         },
         vision: {
           darkness: { adaptive: false },
-          defaults: { attenuation: 0, contrast: 0, saturation: -0.1, brightness: 0 },
+          defaults: { attenuation: 0, contrast: 0, saturation: -0.8, brightness: 0 },
         },
       }),
       // M&M p.20, sonar/lidar: shapes and distance out to the ultrasound range, light or dark, NEVER colour — grey, fading a little.

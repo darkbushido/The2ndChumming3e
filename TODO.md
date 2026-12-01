@@ -3883,7 +3883,7 @@ adding in thermo for instance."* Follows [#299](#299) (map senses) and TODO 36 (
 the maintainer (grilling, 2026-11-30/12-01):
 
 - **Map look**: thermographic, ultrasound and astral never brighten the map (brightness 0). Thermo keeps the scene's own
-  lighting with a faint warm cast; ultrasound and astral are grey, readable. Fixed values, no setting.
+  lighting, mostly grey (saturation −0.8) with a faint warm cast; ultrasound and astral are grey, readable. Fixed values, no setting.
 - **The effect is on the bodies** (the maintainer, 2026-12-01: *"instead of making things brighter … exaggerate the effect
   aura"*): the system draws its own glow (`senseGlow`, `_tokenGlow`) — thermo: a strong orange-red heat glow on characters
   and NPCs (no vehicles, drones, IC or astral-only beings); astral: a gold Awakened / pale-blue mundane aura; ultrasound: a
