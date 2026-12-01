@@ -56,9 +56,9 @@ export class SR3EHostMap extends foundry.applications.api.ApplicationV2 {
     const host = actorFrom(this.hostId);
     if (!host) return null;
     const stockedIds = new Set((host.system.stockedIC ?? []).map(r => r.actorId).filter(Boolean));
-    const ic = game.actors.contents.filter(a => (a.type === 'ic' || a.type === 'agent')
+    const ic = game.actors.contents.filter(a => game.sr3e.isLiveActor(a) && (a.type === 'ic' || a.type === 'agent')
       && (a.system?.activeHostId === host.id || stockedIds.has(a.id)));
-    const users = game.actors.contents.filter(a => (a.type === 'character' || a.type === 'npc') && a.system?.activeHostId === host.id);
+    const users = game.actors.contents.filter(a => game.sr3e.isLiveActor(a) && (a.type === 'character' || a.type === 'npc') && a.system?.activeHostId === host.id);
     return HostMap.build(host, ic, users);
   }
 
