@@ -3705,6 +3705,25 @@ rules in `scripts/data/token-senses.mjs`, Foundry side `scripts/SR3ESenses.js`, 
 - [ ] Dual Natured stays in step three ways — the sheet button, the 👁 tick and the Token HUD status — and switching it off throws nothing.
 - [ ] Tile Config → SR3 Astral → Magical aura: "Visible to all" glows only for an astral viewer; "Astral only" is hidden from Player2's mundane token, seen glowing by an astral viewer; the GM sees both glowing.
 
+## 325. Vision that doesn't hide the map, and attacks that read the token's eyes — **requested 2026-11-30, provisional number**
+
+The maintainer: *"the other view modes darken the rest of the scene to much. its very difficult to see the map when your
+adding in thermo for instance."* Follows [#299](#299) (map senses) and TODO 36 (vision pre-selection on attacks). Decided with
+the maintainer (grilling, 2026-11-30/12-01):
+
+- **Map look**: thermographic, ultrasound and astral keep the map at normal brightness with a light wash (thermo orange,
+  ultrasound and astral grey). Today they switch the scene's lighting off (`background: DISABLED`, `SR3ESenses.js`) and paint
+  a dim, desaturated copy. Thermo shows the map, tinted, even in total darkness. Fixed values, no setting.
+- **Vision pre-selection follows the map**: the attack windows' vision dropdown (ranged, and both fighters in melee) takes
+  the token's active 299 mode. Low-light and thermo take the natural column when the character has a natural source,
+  else cyber (SR3 p.111). Ultrasound and astral have no p.112 column: Normal, plus a 👁 note "GM's call". With no token,
+  today's best-for-condition (`bestVisionKey`) stays.
+- **Condition pre-filled from light** on the **target's** square: unlit → Full Darkness, dim → Partial Light, bright → not
+  impaired (SR3 p.112). When smoke (TODO 164) also applies, the pre-fill is whichever gives the larger modifier for the
+  pre-selected eyes.
+- Everything stays an editable default; nothing is applied.
+- Rules in `scripts/data/` (pure, tested, mutated); a TESTING.md checklist for the canvas look and the dialogs.
+
 ## 302. 🖨 Print a character sheet — **requested 2026-11-17**
 
 The maintainer: *"we may want the ability to export character sheets."* Settled in a grilling session

@@ -91,41 +91,41 @@ export class SR3ESenses {
           defaults: { attenuation: 0, contrast: 0, saturation: 0, brightness: 0 },
         },
       }),
-      // Heat, not light: lighting off, a warm tint over a desaturated map.
+      // TODO 325 (the maintainer, 2026-11-30): these senses must not hide the map. Scene lighting stays off (heat,
+      // sonar and auras need no light) but the map shows at normal brightness under a pale wash — the token's
+      // sight.color, SENSE_TINT — out to the range sightRangeUpdate gives (unlimited; sonar its 50 m).
+      // Heat, not light: the map, lightly desaturated, warm.
       [VISION.thermo]: new VM({
         id: VISION.thermo,
         label: 'SR3E.Senses.Thermographic',
         canvas: {
-          shader: S.AmplificationSamplerShader,
-          uniforms: { saturation: -0.6, tint: [1.0, 0.45, 0.2] },
+          shader: S.ColorAdjustmentsSamplerShader,
+          uniforms: { contrast: 0, saturation: -0.3, exposure: 0 },
         },
         lighting: {
-          background: { visibility: V.DISABLED },
           illumination: { visibility: V.DISABLED },
           coloration: { visibility: V.DISABLED },
         },
         vision: {
           darkness: { adaptive: false },
-          defaults: { attenuation: 0, contrast: 0.1, saturation: -0.6, brightness: 1 },
-          background: { shader: S.AmplificationBackgroundVisionShader },
+          defaults: { attenuation: 0, contrast: 0, saturation: -0.3, brightness: 0.4 },
         },
       }),
-      // M&M p.20, sonar/lidar: shapes and distance out to the ultrasound range, light or dark, NEVER colour — pure grey, fading with distance.
+      // M&M p.20, sonar/lidar: shapes and distance out to the ultrasound range, light or dark, NEVER colour — grey, fading a little.
       [VISION.ultrasound]: new VM({
         id: VISION.ultrasound,
         label: 'SR3E.Senses.Ultrasound',
         canvas: {
           shader: S.ColorAdjustmentsSamplerShader,
-          uniforms: { contrast: 0.3, saturation: -1.0, brightness: 0 },
+          uniforms: { contrast: 0.1, saturation: -1.0, exposure: 0 },
         },
         lighting: {
-          background: { visibility: V.DISABLED },
           illumination: { visibility: V.DISABLED },
           coloration: { visibility: V.DISABLED },
         },
         vision: {
           darkness: { adaptive: false },
-          defaults: { attenuation: 0.8, contrast: 0.3, saturation: -1, brightness: 1 },
+          defaults: { attenuation: 0.3, contrast: 0.1, saturation: -1, brightness: 0.4 },
         },
       }),
       // SR3 p.173: the astral is lit by auras, so light does not matter; mundane things are grey.
@@ -134,17 +134,16 @@ export class SR3ESenses {
         label: 'SR3E.Senses.Astral',
         canvas: {
           shader: S.ColorAdjustmentsSamplerShader,
-          uniforms: { contrast: 0, saturation: -1.0, brightness: 0 },
+          uniforms: { contrast: 0, saturation: -1.0, exposure: 0 },
         },
         lighting: {
-          background: { visibility: V.DISABLED },
           illumination: { visibility: V.DISABLED },
           coloration: { visibility: V.DISABLED },
           darkness: { visibility: V.DISABLED },
         },
         vision: {
           darkness: { adaptive: false },
-          defaults: { attenuation: 0, contrast: 0, saturation: -1, brightness: 1 },
+          defaults: { attenuation: 0, contrast: 0, saturation: -1, brightness: 0.4 },
         },
       }),
     });
@@ -273,7 +272,8 @@ export class SR3ESenses {
     for (const [k, v] of Object.entries(defaults)) if (v !== undefined && v !== null) update[`sight.${k}`] = v;
     // Astral sight sees the whole grey map; sonar reaches its range; leaving either restores the token's own (sightRangeUpdate).
     Object.assign(update, sightRangeUpdate(visionMode,
-      { range: tokenDoc?._source?.sight?.range ?? tokenDoc?.sight?.range ?? 0, enabled: tokenDoc?._source?.sight?.enabled ?? tokenDoc?.sight?.enabled },
+      { range: tokenDoc?._source?.sight?.range ?? tokenDoc?.sight?.range ?? 0, enabled: tokenDoc?._source?.sight?.enabled ?? tokenDoc?.sight?.enabled,
+        color: tokenDoc?._source?.sight?.color ?? null },
       tokenDoc?.getFlag?.(SYS, 'mundaneSight') ?? null, range));
     for (const [id, m] of Object.entries(detection)) update[`detectionModes.${id}`] = m;
     // Technological sight sees through plain Invisibility (SR3 p.195) — read at detection time.

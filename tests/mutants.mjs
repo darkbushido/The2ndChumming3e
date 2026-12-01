@@ -131,6 +131,17 @@ export const MUTANTS = [
     impl:   () => ({}),
   },
   {
+    id:     'thermo-sight-keeps-range-zero',
+    suite:  'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'sightRangeUpdate',
+    was:    'played 2026-11-30 (TODO 325): thermographic showed a black map — lighting off and a new token sees 0 m',
+    impl:   (mode, cur = {}, saved = null, r = 50) => {  // the pre-325 rule: only astral and sonar change the range
+      const want = mode === 'sr3eAstral' ? null : mode === 'sr3eUltrasoundVision' ? r : undefined;
+      if (want !== undefined) return { 'sight.range': want, 'sight.enabled': true };
+      return saved ? { 'sight.range': saved.range ?? 0, 'sight.enabled': !!saved.enabled } : {};
+    },
+  },
+  {
     id:     'disabled-book-still-offered',
     suite:  'source-books',
     module: '../scripts/SR3ESourceBooks.js', klass: 'SR3ESourceBooks', method: 'packAllowed',

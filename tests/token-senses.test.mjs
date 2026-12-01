@@ -182,8 +182,8 @@ export async function run(t) {
   t.ok('registered inside the init hook', /SR3ESenses\.register\(\)/.test(init));
   for (const id of Object.values(TS.VISION).filter(v => v !== 'basic')) t.ok(`vision mode ${id} registered`, src.includes(`[VISION.${Object.keys(TS.VISION).find(k => TS.VISION[k] === id)}]`));
   t.ok('sonar vision limits sight to the ultrasound range', /sightRangeUpdate\(visionMode,[\s\S]{0,300}?, range\)\)/.test(src));
-  t.ok('sonar vision ignores lighting', /\[VISION\.ultrasound\]: new VM\([\s\S]{0,400}background: \{ visibility: V\.DISABLED \}/.test(src));
-  t.ok('sonar never shows colour and fades with distance (lidar)', /\[VISION\.ultrasound\]: new VM\([\s\S]{0,700}saturation: -1, brightness: 1[\s\S]{0,5}/.test(src) && /attenuation: 0\.8, contrast: 0\.3, saturation: -1/.test(src) && !/\[VISION\.ultrasound\][\s\S]{0,500}tint/.test(src));
+  t.ok('sonar vision ignores lighting', /\[VISION\.ultrasound\]: new VM\([\s\S]{0,400}illumination: \{ visibility: V\.DISABLED \}/.test(src));
+  t.ok('sonar never shows colour and fades with distance (lidar)', /\[VISION\.ultrasound\]: new VM\([\s\S]{0,700}attenuation: 0\.3, contrast: 0\.1, saturation: -1/.test(src) && TS.SENSE_TINT[TS.VISION.ultrasound] === '#d9d9d9');
   t.ok('detection modes registered on CONFIG.Canvas.detectionModes', /Object\.assign\(CONFIG\.Canvas\.detectionModes/.test(src));
   t.ok('ultrasound tests the SOUND polygon (type is only a label)', /_testCollision\(visionSource, test, \{ type: 'sound'/.test(src));
   t.ok('low-light remaps DIM to BRIGHT and requires light', /levels: \{ \[L\.DIM\]: L\.BRIGHT \}[\s\S]{0,80}V\.REQUIRED/.test(src));
@@ -208,10 +208,22 @@ export async function run(t) {
   const fresh = { range: 0, enabled: false };   // a new token: range 0, sight off
   const into = TS.sightRangeUpdate(TS.VISION.astral, fresh, null);
   t.eq('astral sight on a range-0 token sees the whole map (null = unlimited) and is switched on', [into['sight.range'], into['sight.enabled']], [null, true]);
-  t.eq('…and keeps its own sight to put back', into[F], { range: 0, enabled: false });
+  t.eq('…and keeps its own sight to put back', into[F], { range: 0, enabled: false, color: null });
   t.is('already astral: the kept sight is not overwritten', F in TS.sightRangeUpdate(TS.VISION.astral, { range: null, enabled: true }, { range: 0, enabled: false }), false);
-  t.eq('leaving astral restores the range and on/off, and clears the keep', TS.sightRangeUpdate('basic', { range: null, enabled: true }, { range: 30, enabled: true }), { 'sight.range': 30, 'sight.enabled': true, [F]: null });
+  t.eq('leaving astral restores the range and on/off, and clears the keep', TS.sightRangeUpdate('basic', { range: null, enabled: true }, { range: 30, enabled: true }), { 'sight.range': 30, 'sight.enabled': true, 'sight.color': null, [F]: null });
   t.eq('sonar reaches its range', TS.sightRangeUpdate(TS.VISION.ultrasound, { range: 10, enabled: true }, null, 50)['sight.range'], 50);
+  /* ── TODO 325: thermo no longer blacks the map; each sense takes a pale wash and gives it back ── */
+  const th = TS.sightRangeUpdate(TS.VISION.thermo, { range: 0, enabled: false, color: '#123456' }, null);
+  t.eq('thermo sees unlimited (heat needs no light)', th['sight.range'], null);
+  t.eq('thermo takes its pale warm tint', th['sight.color'], TS.SENSE_TINT[TS.VISION.thermo]);
+  t.eq('thermo keeps the token own colour', th[F]?.color, '#123456');
+  t.eq('leaving thermo restores the colour', TS.sightRangeUpdate('basic', {}, { range: 0, enabled: false, color: '#123456' })['sight.color'], '#123456');
+  t.ok('every light-blind sense has a pale tint (each channel ≥ 0x90)', [TS.VISION.thermo, TS.VISION.ultrasound, TS.VISION.astral]
+    .every(m => /^#[0-9a-f]{6}$/i.test(TS.SENSE_TINT[m] ?? '') && TS.SENSE_TINT[m].slice(1).match(/../g).every(h => parseInt(h, 16) >= 0x90)));
+  t.ok('ultrasound and astral tints are grey-ish, not coloured', [TS.VISION.ultrasound, TS.VISION.astral].every(m => {
+    const c = TS.SENSE_TINT[m].slice(1).match(/../g).map(h => parseInt(h, 16)); return Math.max(...c) - Math.min(...c) <= 0x20; }));
+  t.ok('no SR3 sense hides the map background (TODO 325)', !/background:s*{s*visibility:s*V.DISABLED/.test(src));
+  t.ok('the plan passes the token sight colour', /color: tokenDoc\?\._source\?\.sight\?\.color/.test(src));
   t.eq('a mundane mode with nothing kept changes nothing', TS.sightRangeUpdate('basic', { range: 10, enabled: true }, null), {});
   t.ok('SR3ESenses.plan applies it', /sightRangeUpdate\(visionMode,/.test(src));
 }

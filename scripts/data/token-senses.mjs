@@ -54,30 +54,42 @@ export function finiteRange(r) {
 }
 
 /**
- * The sight range (and on/off) a vision mode needs, and the token's own settings kept so they come back.
+ * The pale wash each light-blind sense lays over the map (TODO 325). Foundry tints a vision mode with the token's
+ * `sight.color`; a pale colour keeps the map readable (the maintainer, 2026-11-30: thermo "darkens the scene too much").
+ */
+export const SENSE_TINT = Object.freeze({
+  [VISION.thermo]: '#ffc89a',      // warm
+  [VISION.ultrasound]: '#d9d9d9',  // grey, never colour (M&M p.20)
+  [VISION.astral]: '#d6d6e6',      // grey (SR3 p.173)
+});
+
+/**
+ * The sight range, on/off and tint a vision mode needs, and the token's own settings kept so they come back.
  *
  * Played 2026-11-22: going dual-natured turned the whole map BLACK. Astral sight switches scene lighting off (the
  * astral is lit by auras, SR3 p.173), so a token sees only inside its own sight range — and a new token's range is
  * 0 (`common/documents/token.mjs`, `sight.range` initial 0; `sight.enabled` initial "range > 0"). Astral sight
  * now sees as far as normal sight would (range null = unlimited, the field is nullable), grey.
- * Sonar reaches its ultrasound range (M&M p.20). Leaving either puts the token's own range and on/off back.
+ * TODO 325 (2026-11-30): thermographic had the same black map — heat needs no light, so it too sees unlimited.
+ * Sonar reaches its ultrasound range (M&M p.20). Each takes its pale SENSE_TINT. Leaving puts the token's own back.
  *
  * @param {string} visionMode   the mode being applied
- * @param {{range:number|null, enabled:boolean}} current  the token's sight now
- * @param {{range:number|null, enabled:boolean}|null} saved  the flag `mundaneSight` (null = nothing kept)
+ * @param {{range:number|null, enabled:boolean, color?:string|null}} current  the token's sight now
+ * @param {{range:number|null, enabled:boolean, color?:string|null}|null} saved  the flag `mundaneSight` (null = nothing kept)
  * @param {number} ultrasoundRange
- * @returns {object} an update: `sight.range`, `sight.enabled`, `flags.<scope>.mundaneSight` — empty when nothing changes
+ * @returns {object} an update: `sight.range`, `sight.enabled`, `sight.color`, `flags.<scope>.mundaneSight` — empty when nothing changes
  */
 export function sightRangeUpdate(visionMode, current = {}, saved = null, ultrasoundRange = ULTRASOUND_RANGE) {
   const flag = `flags.${FLAG_SCOPE}.mundaneSight`;
-  const want = visionMode === VISION.astral ? null : visionMode === VISION.ultrasound ? ultrasoundRange : undefined;
+  const want = visionMode === VISION.astral || visionMode === VISION.thermo ? null
+    : visionMode === VISION.ultrasound ? ultrasoundRange : undefined;
   if (want !== undefined) {
-    const out = { 'sight.range': want, 'sight.enabled': true };
-    if (!saved) out[flag] = { range: current.range ?? null, enabled: !!current.enabled };
+    const out = { 'sight.range': want, 'sight.enabled': true, 'sight.color': SENSE_TINT[visionMode] };
+    if (!saved) out[flag] = { range: current.range ?? null, enabled: !!current.enabled, color: current.color ?? null };
     return out;
   }
   if (!saved) return {};
-  return { 'sight.range': saved.range ?? 0, 'sight.enabled': !!saved.enabled, [flag]: null };
+  return { 'sight.range': saved.range ?? 0, 'sight.enabled': !!saved.enabled, 'sight.color': saved.color ?? null, [flag]: null };
 }
 
 /** The system's flag scope on walls and actors. */
@@ -344,7 +356,7 @@ export function auraKind({ type = '', magic = 0, dualNatured = false, statuses =
 }
 
 export const TokenSenses = {
-  VISION, DETECTION, ULTRASOUND_RANGE, FLAG_SCOPE, UNLIMITED, finiteRange, sightRangeUpdate,
+  VISION, DETECTION, ULTRASOUND_RANGE, FLAG_SCOPE, UNLIMITED, finiteRange, sightRangeUpdate, SENSE_TINT,
   isVisionGear, isWornGear, mundaneSenses, astralState, visionModeFor, detectionModesFor, detectionUpdate,
   polygonSense, wallBlocks, wardForce, isAstralOnly, auraKind, dualTicked, dualTickUpdate, astralModeFromStatus, tileAura, astralAccess, paletteEntries, paletteClick,
 };

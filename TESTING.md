@@ -4081,3 +4081,11 @@ weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (ne
 - [ ] A red ring appears on the noticed tokens for the observer's owners and the GM, not for a non-owner player (check with
       Player3 when not the owner). **Clear rings** removes it on that client; so does a new scan and a scene change.
 - [ ] Nothing is written to any item, token or actor.
+
+## 100. 👁 Senses that don't hide the map (TODO 325)
+
+Scene with Darkness 1 and a map image; a token with thermographic eyes (troll or Eyes, Thermographic), one with Eyes, Ultrasound, a mage.
+- [ ] Thermo token: the whole map shows, readable, under a pale warm wash — no black screen, even with no light sources. Walls still block.
+- [ ] Ultrasound token: grey map out to 50 m, fading slightly at the edge; nothing past it.
+- [ ] Mage set to Dual or Astral: grey map, readable, not darkened.
+- [ ] Switch each back to normal (👁 palette): the token's own sight range and colour return (Token Config → Vision).
