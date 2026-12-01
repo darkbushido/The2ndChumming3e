@@ -226,9 +226,11 @@ const RULING_ROWS = [
   ...CYBERLIMB_LEGAL.map(([name, from, to]) => ({ name, type: 'cyberware', field: 'legalCode', from, to })),
   { name: 'Pocket Secretary (Basic) (Cyberlimb)', type: 'cyberware', field: 'cost', from: 3000, to: 2000 },
   { name: 'Pair Kid Stealth Legs', type: 'cyberware', field: 'bookPage', from: 'sr3.303', to: 'mm.155' },
+  { name: 'Pair Kid Stealth Legs', type: 'cyberware', field: 'streetIndex', from: 1, to: 2 },
   { name: 'Nano Bioware Regenerator->', type: 'bioware', field: 'availability', from: '8/2 weeks', to: '10/2 weeks' },
   // Retinal scanner: (Rating + 2)/72 hrs (Matrix p.169).
   { name: 'Scanner — Retinal (per Rating)', type: 'gear', field: 'availability', from: '(Rating+1)/72 hrs', to: '(Rating+2)/72 hrs' },
+  { name: 'Scanner — Retinal (per Rating)', type: 'gear', field: 'streetIndex', from: 2, to: 3 },
   // Formula / Restricted placeholders: the book's formula in the description (own words, with the page).
   ...Object.entries(FORMULA_NOTES).map(([name, add]) => OLD_COST_NOTES[name]
     ? { name, type: 'gear', field: 'description', op: 'replace', find: OLD_COST_NOTES[name], with: add }
@@ -237,14 +239,16 @@ const RULING_ROWS = [
   ...CYBER_MELEE.map(name => ({ name, type: 'melee', field: 'description', op: 'append', add: CYBER_MELEE_NOTE })),
   // Turrets (R3 p.139-141): customization CF; the remote extra-large turret's Load is 35,000 kg; "Extra-larget" is a typo.
   ...TURRET_CF.map(([name, from, to]) => ({ name, type: 'vehiclemod', field: 'cfCost', from, to })),
+  // The Large and Extra-large turret figures are on R3 p.141, not p.139.
+  ...['Large Turret (Vehicle)', 'Large Turret(Anti-Air) (Vehicle)', 'Extra-larget Turret (Vehicle)', 'Extra-large Turret(Anti-Air) (Vehicle)']
+    .map(name => ({ name, type: 'vehiclemod', field: 'bookPage', from: 'r3.139', to: 'r3.141' })),
   { name: 'Remote Ex-Large Turret (Vehicle)', type: 'vehiclemod', field: 'load', from: '75000kg', to: '35000kg' },
   { name: 'Extra-larget Turret (Vehicle)', type: 'vehiclemod', field: 'name', from: 'Extra-larget Turret (Vehicle)', to: 'Extra-large Turret (Vehicle)' },
   // Vehicle weapon customization kits (R3 p.136): a 12-hour base time with an appropriate Weapon B/R (4) test.
   ...KITS.map(name => ({ name, type: 'vehiclemod', field: 'installTime', from: '24 hrs/Vehicle B/R(4)', to: '12 hrs/Weapon B/R(4)' })),
   ...['MMG Customization Kit', 'HMG Customization Kit', 'Assault Cannon Cust. Kit'].map(n => ({ name: `${n} (Vehicle)`, type: 'vehiclemod', field: 'availability', from: '6/42hrs', to: '16/14days' })),
-  // Ranger-X Bow (CC p.13): Concealability 2, 4/36 hrs; the STR Min 3 bow was stored as STR Min 2 (and Concealability 3).
+  // Ranger-X Bow (CC p.13): Concealability 2 (Availability stays 5/36 hrs, the book's figure; 4/36 is the arrows row); the STR Min 3 bow was stored as STR Min 2 (and Concealability 3).
   { name: 'Ranger-X Bow', type: 'projectile', field: 'concealability', from: '3', to: '2' },
-  { name: 'Ranger-X Bow', type: 'projectile', field: 'availability', from: '5/36hrs', to: '4/36hrs' },
   { name: 'Ranger-X Bow', type: 'projectile', field: 'strMin', gate: { damage: '7M', cost: 360 }, from: 2, to: 3 },
   { name: 'Ranger-X Bow', type: 'projectile', field: 'description', op: 'replace', gate: { damage: '7M' }, find: 'Damage 7M; Concealability 3.', with: 'Damage 7M; Concealability 2.' },
   { name: 'Ranger-X Bow', type: 'projectile', field: 'description', op: 'append', add: RANGER_NOTE },

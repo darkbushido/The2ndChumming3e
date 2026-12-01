@@ -419,8 +419,8 @@ export const BOOK_FIXES = [
   // SR3 p.250: Narcoject takes effect at the End of that Combat Turn. Its price row is M&M p.158 and its rules M&M p.119
   // (the maintainer cites both: the price page first).
   { name: 'Narcoject', page: 'mm.119', set: { Speed: 'End of that Combat Turn', BookPage: 'mm.158,mm.119' } },
-  // Matrix p.169: a retinal scanner is (Rating + 2)/72 hrs (upstream had + 1).
-  { name: 'Scanner — Retinal (per Rating)', page: 'sr3.302', set: { Availability: '(Rating+2)/72 hrs' } },
+  // Matrix p.169: a retinal scanner is (Rating + 2)/72 hrs (upstream had + 1), Street Index 3.
+  { name: 'Scanner — Retinal (per Rating)', page: 'sr3.302', set: { Availability: '(Rating+2)/72 hrs', 'Street Index': '3' } },
   // The Dataline XMT Tap is not in SR3 (p.292 has only the Dataline Tap); it is a Shadowrun 2nd Edition item, parked in
   // archive/sr2/ (the maintainer's 0.9.2 ruling) — so the builder must not write it again.
   { name: /^Dataline XMT Tap Lv \[\d+\]$/, page: 'sr3.292', drop: true },

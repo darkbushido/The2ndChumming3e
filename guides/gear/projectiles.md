@@ -32,17 +32,17 @@ Projectile & Thrown Weapons in the system's compendium packs. 61 entries, genera
 | Offensive AP Grenade | GR | 6 | 0 | 10S | .25 | 4/4 days | 30¥ | SR3 p.283 | A fragmentation grenade with a wide (−1 per metre) blast, flechette-style and aimed at the unarmoured. |
 | Offensive HE Grenade | GR | 6 | 0 | 10S | .25 | 4/4 days | 30¥ | SR3 p.283 | A high-explosive grenade with a wide blast: −1 Power per metre. |
 | Pistol Crossbow | LCB | 5 | 2 | 4L | 1 | 3/36hrs | 200¥ | CC p.13 | A one-handed, silent crossbow with low damage. |
-| Ranger-X Bow | Bow | 2 | 2 | 6M | 1.5 | 4/36hrs | 240¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
-| Ranger-X Bow | Bow | 2 | 3 | 7M | 1.5 | 4/36hrs | 360¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
-| Ranger-X Bow | Bow | 2 | 4 | 8M | 1.5 | 4/36hrs | 480¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
-| Ranger-X Bow | Bow | 2 | 5 | 9M | 1.5 | 4/36hrs | 600¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
-| Ranger-X Bow | Bow | 2 | 6 | 10M | 1.5 | 4/36hrs | 720¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
-| Ranger-X Bow | Bow | 2 | 7 | 11M | 1.5 | 4/36hrs | 840¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
-| Ranger-X Bow | Bow | 2 | 8 | 12M | 1.5 | 4/36hrs | 960¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
-| Ranger-X Bow | Bow | 2 | 9 | 13M | 1.5 | 4/36hrs | 1,080¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
-| Ranger-X Bow | Bow | 2 | 10 | 14M | 1.5 | 4/36hrs | 1,200¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
-| Ranger-X Bow | Bow | 2 | 11 | 15M | 1.5 | 4/36hrs | 1,320¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
-| Ranger-X Bow | Bow | 2 | 12 | 16M | 1.5 | 4/36hrs | 1,440¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
+| Ranger-X Bow | Bow | 2 | 2 | 6M | 1.5 | 5/36hrs | 240¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
+| Ranger-X Bow | Bow | 2 | 3 | 7M | 1.5 | 5/36hrs | 360¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
+| Ranger-X Bow | Bow | 2 | 4 | 8M | 1.5 | 5/36hrs | 480¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
+| Ranger-X Bow | Bow | 2 | 5 | 9M | 1.5 | 5/36hrs | 600¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
+| Ranger-X Bow | Bow | 2 | 6 | 10M | 1.5 | 5/36hrs | 720¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
+| Ranger-X Bow | Bow | 2 | 7 | 11M | 1.5 | 5/36hrs | 840¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
+| Ranger-X Bow | Bow | 2 | 8 | 12M | 1.5 | 5/36hrs | 960¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
+| Ranger-X Bow | Bow | 2 | 9 | 13M | 1.5 | 5/36hrs | 1,080¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
+| Ranger-X Bow | Bow | 2 | 10 | 14M | 1.5 | 5/36hrs | 1,200¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
+| Ranger-X Bow | Bow | 2 | 11 | 15M | 1.5 | 5/36hrs | 1,320¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
+| Ranger-X Bow | Bow | 2 | 12 | 16M | 1.5 | 5/36hrs | 1,440¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |
 | Repeater Crossbow | MCB | 2 | 4 | 6M | 4 | 8/48hrs | 800¥ | CC p.13 | A five-bolt magazine that cocks itself; only the first shot needs a Ready Weapon action. |
 | Shuriken | SH | 8 | 0 | (STR)L | .25 | 2/24hrs | 30¥ | SR3 p.276 | Throwing stars: (STR)L, thrown with Throwing Weapons. |
 | Sling Launcher | SL | - | 5 | Per object | 7 | 1/14hrs | 40¥ | CC p.13 | A large sling needing two anchors and a third person to draw it; it throws objects under 1 kg at aerodynamic-grenade range, with scatter. |

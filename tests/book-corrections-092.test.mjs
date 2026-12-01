@@ -197,7 +197,15 @@ export async function run(t) {
   t.eq('an owned kit at the shipped 24 hrs is corrected', BookCorrections092.fixItem({ name: 'LMG Customization Kit (Vehicle)', type: 'vehiclemod', system: { installTime: '24 hrs/Vehicle B/R(4)' } }), { 'system.installTime': '12 hrs/Weapon B/R(4)' });
   // Ranger-X Bow (CC p.13): one document per STR Min, each the book's row worked out.
   const rx = sys('projectile', 'Ranger-X Bow');
-  t.eq('Ranger-X: every STR Min document is Concealability 2, 4/36hrs, SI 2, 5P-D', rx.filter(x => x.concealability !== '2' || x.availability !== '4/36hrs' || String(x.streetIndex) !== '2' || x.legality !== '5P-D').length, 0);
+  t.eq('Ranger-X: every STR Min document is Concealability 2, 5/36hrs, SI 2, 5P-D', rx.filter(x => x.concealability !== '2' || x.availability !== '5/36hrs' || String(x.streetIndex) !== '2' || x.legality !== '5P-D').length, 0);
+  t.eq('Pair Kid Stealth Legs: SI 2; an owned copy at 1 is corrected', [sys('cyberware', 'Pair Kid Stealth Legs')[0].streetIndex,
+    BookCorrections092.fixItem({ name: 'Pair Kid Stealth Legs', type: 'cyberware', system: { streetIndex: 1, bookPage: 'mm.155' } })], [2, { 'system.streetIndex': 2 }]);
+  t.eq('Retinal scanner: SI 3; an owned copy at 2 is corrected', [String(sys('gear', 'Scanner — Retinal (per Rating)')[0].streetIndex),
+    BookCorrections092.fixItem({ name: 'Scanner — Retinal (per Rating)', type: 'gear', system: { streetIndex: '2', availability: '(Rating+2)/72 hrs' } })], ['3', { 'system.streetIndex': 3 }]);
+  t.eq('the Large and Extra-large turrets cite R3 p.141; an owned copy at p.139 is corrected',
+    [['Large Turret (Vehicle)', 'Large Turret(Anti-Air) (Vehicle)', 'Extra-large Turret (Vehicle)', 'Extra-large Turret(Anti-Air) (Vehicle)'].map(n => sys('vehiclemod', n)[0].bookPage),
+      BookCorrections092.fixItem({ name: 'Large Turret (Vehicle)', type: 'vehiclemod', system: { bookPage: 'r3.139' } })],
+    [Array(4).fill('r3.141'), { 'system.bookPage': 'r3.141' }]);
   t.eq('Ranger-X: damage is STR Min + 4 and the price 120 x STR Min', rx.filter(x => x.damage !== `${x.strMin + 4}M` || x.cost !== 120 * x.strMin).length, 0);
   t.eq('Ranger-X: STR Min 2 to 12, one each', rx.map(x => x.strMin).sort((a, b) => a - b), [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   t.ok('Ranger-X: each carries the book-row note', rx.every(x => x.description.includes(RANGER_NOTE)));
