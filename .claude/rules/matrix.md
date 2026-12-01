@@ -155,7 +155,7 @@ The character sheet's Matrix tab already lists the current node's prompts with a
   `(Rating)L Overload` except Crippler M and Killer S (MDF pp.40-44). Overload goes on the Matrix Condition Monitor (p.26) — the
   cybercombat card labels it **Overload**, never Stun/Physical. **Ripper** (Nosebleed L) and **Sparky** (Killjoy S) also carry
   `biofeedbackDamage`: the IC's attack dialog offers it; a hit lands on the user's own track by mode (VR-Hot Physical, VR-Cold Stun,
-  Tortoise/AR immune, p.26-27), resisted with **Willpower, no armour** (the maintainer, 2026-11-30; the book names no roll).
+  Tortoise/AR immune, MDF p.26-27), resisted with **Willpower, no armour** (the maintainer, 2026-11-30; the book names no roll).
   Biofeedback Filtering is named, never applied. The pack once carried "6S Stun"-style codes; the **0.10.0 migration** fixes a copy
   only while it still holds the exact shipped string. ⚠ The maintainer: **always match the MDF book**.
 - ⚠ **IC Memory = Rating² × Final Multiplier** (PROGRAM SIZE TABLE, MDF p.33; "the Final Multiplier … can be used to
