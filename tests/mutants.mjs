@@ -5447,7 +5447,7 @@ export const MUTANTS = [
     id:     'condition-monitor-cumulative-marks',
     suite:  'condition-monitor',
     module: '../scripts/data/condition-monitor.mjs', klass: 'ConditionMonitor', method: 'mark',
-    was:    'TODO 324 draft: printed a running modifier in every box (+1 at 1-2, +2 at 3-5, +3 at 6-9) instead of the record sheet's marks in boxes 1, 3 and 6 only',
+    was:    'TODO 324 draft: printed a running modifier in every box (+1 at 1-2, +2 at 3-5, +3 at 6-9) instead of the record sheet marks in boxes 1, 3 and 6 only',
     impl:   (kind, n) => {
       if (n === 10) return kind === 'vehicle' ? null : { end: kind === 'stun' ? ['Unc.'] : ['Unc.', 'Maybe', 'Dead'] };
       if (kind === 'vehicle') return null;
