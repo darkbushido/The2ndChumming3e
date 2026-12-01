@@ -8076,6 +8076,18 @@ the `smartgun` / `laserSight` flags are switched on by an installed mod; the fre
 2026-10-27) and its clear matches are `integral` mods, shown and never counted. Cannon Companion's Firearm Customization (CC p.78
 onward) is [#279](TODO.md#279); the remainders are #276's open list.
 
+## 275. ✅ The derived Hacking Pool follows the world's Matrix ruleset — **DONE, merged in `f12ae543`**
+
+Live check 2026-10-26: `system.derived.hackingPool` always used Defragged's INT + ⌊MPCP÷3⌋ (MDF p.11) for an equipped deck,
+and SR3 core's ⌊(INT+MPCP)÷3⌋ (**SR3 p.207**) only through the `orthodoxDeck` fields — so the Combat Decker sample showed
+**7** where the core book gives **4**. The maintainer's decision: follow the world's Matrix ruleset setting.
+**Built on branch `claude/jolly-allen-bb4fcd`** (a feature; not yet merged): `scripts/data/hacking-pool.mjs`
+(`HackingPool.core / forRuleset / mpcpFor / figure`); the actor derives one pool; `orthodoxHackingPool` is gone and every
+consumer reads `availableHackingPool`; tests `hacking-pool`, 3 mutants; TESTING §76 and §75 corrected.
+
+> **Closed 2026-11-30** (branch `claude/defragged-host-run-f1c54a`, TODO 120 scope): merged to main in `f12ae543`; no
+> `orthodoxHackingPool` remains in `scripts/`, and `tests/hacking-pool.test.mjs` guards it.
+
 ## 277. ✅ Gas vents can't simply be taken off — **requested 2026-10-27** · built `f955968c`
 
 The maintainer, while testing TODO 276: *"Gas vents shouldn't be removeable or if removed should have a cost associated with it.
