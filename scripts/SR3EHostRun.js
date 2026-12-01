@@ -59,6 +59,7 @@ export class SR3EHostRun {
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
     });
     if (game.combat?.combatant) await SR3EHostRun.postTurnCard(game.combat);
+    if (host.sheet?.rendered) host.sheet.render();   // the header's ▶/■ reads the Combat, which the host's own updates don't redraw
   }
 
   /** ■ End run: clears the flag only. Nobody leaves the combat, nobody logs off. */
@@ -70,6 +71,7 @@ export class SR3EHostRun {
       content: `<div class="sr-roll-card"><div class="sr-roll-result">💻 Host run on ${esc(host?.name ?? 'the host')} ended.</div></div>`,
       style: CONST.CHAT_MESSAGE_STYLES.OTHER, whisper: gmIds(),
     });
+    if (host?.sheet?.rendered) host.sheet.render();   // back to ▶ Start host run
   }
 
   /* ── The turn card ─────────────────────────────────────────────────────────────────────────── */
@@ -142,7 +144,10 @@ export class SR3EHostRun {
     const combat = game.combats.get(p.combatId) ?? game.combat;
     // Warn, never refuse (MDF p.8: one Complex Matrix action per pass; the ledger warns on a second).
     const onTurn = combat?.combatant?.actor === actor || combat?.combatant?.actor?.id === actor.id;
-    for (const w of HostRun.actionWarnings({ onTurn })) ui.notifications.warn(`${actor.name}: ${w}.`);
+    // Matrix actions already charged to this icon this pass (the action ledger), so a second button warns before it opens.
+    const cbt = onTurn ? combat.combatant : null;
+    const actedThisPass = cbt ? (game.sr3e.SR3EActionLedger?.ledgerOf(cbt)?.log ?? []).filter(e => e.action === 'matrixAction').length : 0;
+    for (const w of HostRun.actionWarnings({ onTurn, actedThisPass })) ui.notifications.warn(`${actor.name}: ${w}.`);
 
     const [kind, arg] = String(p.key).split(':');
     if (kind === 'prompt') {
@@ -192,7 +197,10 @@ export class SR3EHostRun {
 
   /** Logon to System / Terminate Session — rolled here, the outcome offered by `testRolled`. */
   static async rollTest(actor, host, which) {
-    const test = which === 'logon' ? HostRun.logOnTest(host.system?.systemRating) : HostRun.logOffTest(!!actor.system?.linkLocked);
+    // Link-Locked is ticked on the decker's Matrix tab OR the host sheet's 🔒 beside them in Active Users — either counts.
+    const userRow = (host.system?.activeUsers ?? []).find(u => u.actorId === actor.id || u.actorId === actor.uuid);
+    const test = which === 'logon' ? HostRun.logOnTest(host.system?.systemRating)
+      : HostRun.logOffTest(!!(actor.system?.linkLocked || userRow?.linkLocked));
     let pool;
     if (test.kind === 'attribute') {
       const a = actor.system.attributes?.[test.key];

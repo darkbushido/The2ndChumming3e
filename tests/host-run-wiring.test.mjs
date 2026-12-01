@@ -54,5 +54,12 @@ export async function run(t) {
   t.ok('the Sheaf card offers the IC Initiative offset in an editable field', actor.includes('class="sheaf-ic-offset" value="${_pen}"'));
   t.ok('activating reads that field', sr.includes(".querySelector('.sheaf-ic-offset')") && sr.includes('rollTriggeredICInitiative(game.combat, created, offsetInput'));
   t.ok('a given offset skips the dialog', /offsetFromCard !== null[\s\S]{0,200}_rollICInitiativeWith\(combat, combatants, Number\(offsetFromCard\)\)/.test(actor));
+  // Found in the live walk (2026-12-01).
+  t.ok('start and end redraw an open host sheet (its ▶/■ reads the Combat)',
+    (hr.match(/host\??\.sheet\?\.rendered\) host\.sheet\.render\(\)/g) ?? []).length === 2);
+  t.ok('a second card button warns from the action ledger', /actedThisPass = cbt \?[\s\S]{0,140}ledgerOf\(cbt\)[\s\S]{0,120}matrixAction/.test(hr)
+    && hr.includes('HostRun.actionWarnings({ onTurn, actedThisPass })'));
+  t.ok("Terminate Session honours the host sheet's 🔒 as well as the decker's own Link-Locked",
+    /logOffTest\(!!\(actor\.system\?\.linkLocked \|\| userRow\?\.linkLocked\)\)/.test(hr));
   t.ok('the host sheet shows the stocking summary', host.includes('${this._stockingSummary(sys)}') && host.includes('SheafRules.stockingReport('));
 }

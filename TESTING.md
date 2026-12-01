@@ -4097,13 +4097,13 @@ deploy one IC from the host sheet. Reload the active GM's tab first.
 - [ ] Begin combat. On the VR-Hot decker's turn a **run card** appears for that player and the GM only: their node, Hacking Pool
   (available / total), user mode, and buttons — the node's prompts, ⌨ Hacking action, ⚔ Cybercombat, ➜ Move to … (one per
   adjacent node), ⏏ Terminate Session. Hovering a button shows its test. The AR decker gets the same card on their own turn.
-- [ ] As the player: ▶ a prompt → the existing node-prompt dialog; ⌨ → the Hacking action dialog; ⚔ → the cybercombat dialog. A second
-  button the same pass warns "already took its Matrix action" and still works; clicking the AR decker's card on the VR-Hot decker's
+- [ ] As the player: ▶ a prompt → the existing node-prompt dialog; ⌨ → the Hacking action dialog; ⚔ → the cybercombat dialog. Once one action
+  is taken (a Move, or a roll confirmed), a second button the same pass warns "already took its Matrix action" and still works; clicking the AR decker's card on the VR-Hot decker's
   turn warns "not this icon's turn". The other player's card buttons are greyed ("Not your icon").
 - [ ] ➜ Move to an unmarked node: the node changes on the Matrix tab, a "moves to" card shows ⚠ no mark (Access Node, MDF p.16).
   Block a pathway on the host sheet: its Move button shows ⚠ blocked, and still moves.
 - [ ] ⏏ Terminate Session: Computer vs 4 rolls; success → **⏏ Leave** button; clicking it clears the host on the Matrix tab and drops the
-  decker from Active Users. Tick Link-Locked first → Willpower vs 10. A failure offers **⚡ Dumpshock** → the existing Dumpshock card.
+  decker from Active Users. Tick Link-Locked first (the decker's Matrix tab, or 🔒 beside them in the host's Active Users) → Willpower vs 10. A failure offers **⚡ Dumpshock** → the existing Dumpshock card.
 - [ ] Set a decker's mode with no host (in the Matrix, nowhere): on their turn the card offers only **🔌 Logon to System**
   (Computer vs System Rating); success → **🔌 Enter** puts them on the host at the I/O node and in Active Users.
 - [ ] The IC's turn: a GM-only run card — ⚔ Attack (Sparky: also ⚔ Attack: Killjoy), its special ability (Looper: ✦ Instance, with
