@@ -1420,6 +1420,7 @@ background-color: var(--sr-surface) !important;
   align-items: center;
   flex-wrap: wrap;
 }
+.wound-tracks:has(> .sr-cm) { flex-wrap: nowrap; align-items: flex-start; }
 
 /* TODO 304 follow-up (maintainer, 0.9.1): Stun and Physical side by side on one line; Healing, Perception, Stim
    and Carry as one unbreakable group on a line of their own below (flex-basis 100%). */
@@ -1428,7 +1429,7 @@ background-color: var(--sr-surface) !important;
 .sr-cm {
   --cm-box: 34px; --cm-label: 66px;
   border: 1px solid var(--sr-border); border-radius: var(--r); padding: 0 6px 4px;
-  display: flex; flex-direction: column; gap: 1px; flex-basis: 100%;
+  display: flex; flex-direction: column; gap: 1px; flex: 0 0 auto; width: max-content;   /* as wide as its strips (maintainer, 2026-12-01) */
 }
 .sr-cm-hdr {
   margin: 0 -6px 2px; padding: 1px 6px; background: var(--sr-card); border-bottom: 1px solid var(--sr-border);
@@ -1482,7 +1483,10 @@ background-color: var(--sr-surface) !important;
   border-radius: var(--r); color: var(--sr-text); padding: 1px 4px; font-size: 13px;
 }
 .sr-cm-dead .sr-cm-body, .sr-cm-dead input { color: var(--sr-red); border-color: var(--sr-red); }
-.wound-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; white-space: nowrap; flex-basis: 100%; }
+.wound-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; white-space: nowrap; }
+/* TODO 324 (maintainer, 2026-12-01): Healing, Perception, Stim and Carry stacked to the RIGHT of the Condition Monitor. */
+.sr-cm + .wound-actions { flex-direction: column; align-items: stretch; align-self: center; gap: 6px; }
+.sr-cm + .wound-actions > .btn-sm { text-align: left; }
 
 .wound-track {
   display: flex;
