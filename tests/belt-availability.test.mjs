@@ -38,5 +38,5 @@ export async function run(t) {
   t.eq('a different type is left alone', BeltAvailability.fixItem({ ...owned('16/2wks'), type: 'gear' }), null);
 
   const mig = readFileSync(new URL('../scripts/SR3EMigrations.js', import.meta.url), 'utf8');
-  t.ok('the 0.9.2 migration runs BeltAvailability.fixItem', /version: '0\.9\.2'[\s\S]{0,900}fixItem: item => BeltAvailability\.fixItem\(item\)/.test(mig));
+  t.ok('the 0.10.0 migration runs BeltAvailability.fixItem', /version: '0\.10\.0'[\s\S]{0,900}fixItem: item => BeltAvailability\.fixItem\(item\)/.test(mig));
 }
