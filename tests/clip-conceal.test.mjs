@@ -45,5 +45,5 @@ export async function run(t) {
   t.eq('a non-numeric figure is left', fixItem({ ...old, system: { concealability: '' } }), null);
 
   const mig = readFileSync(new URL('../scripts/SR3EMigrations.js', import.meta.url), 'utf8');
-  t.ok('the 0.9.2 migration runs ClipConceal.fixItem', /version: '0\.9\.2'[\s\S]{0,900}fixItem: item => ClipConceal\.fixItem\(item\)/.test(mig));
+  t.ok('the 0.10.0 migration runs ClipConceal.fixItem', /version: '0\.10\.0'[\s\S]{0,900}fixItem: item => ClipConceal\.fixItem\(item\)/.test(mig));
 }

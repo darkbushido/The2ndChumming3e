@@ -833,7 +833,7 @@ const MIGRATIONS = [
   },
 
   {
-    version: '0.9.2',
+    version: '0.10.0',
     label: 'Weapon accessories and vehicle mods explain what they do at the table and in this system (TODO 320)',
     /**
      * The packs' descriptions gained an "At the table / In this system" note (`MOD_DESCRIPTIONS`,
@@ -845,7 +845,7 @@ const MIGRATIONS = [
   },
 
   {
-    version: '0.9.2',
+    version: '0.10.0',
     label: 'Fashion drains +1(L) and Personal Thermostat has LOS range again, as the books print them',
     /**
      * The 0.9.0 spell audit moved both off the printed entry (MitS p.147, TWL p.119); the maintainer, 2026-11-24:
@@ -858,7 +858,7 @@ const MIGRATIONS = [
   },
 
   {
-    version: '0.9.2',
+    version: '0.10.0',
     label: 'Every pack spell explains itself: what it does, how it resolves, its duration (Permanent spells held for the base time), Drain, and what the system automates',
     /**
      * Players read Heal as a one-shot and healed nothing (game session, 0.9.1). Rule in `SpellDescriptions`
@@ -872,7 +872,7 @@ const MIGRATIONS = [
   },
 
   {
-    version: '0.9.2',
+    version: '0.10.0',
     label: 'Every pack weapon, melee weapon, grenade, bow, round and vehicle weapon says what it does at the table and what the system automates',
     /**
      * The maintainer, 2026-11-24: descriptions on all gear. Rule in `WeaponDescriptions` (`scripts/data/weapon-descriptions.mjs`,
@@ -884,7 +884,7 @@ const MIGRATIONS = [
   },
 
   {
-    version: '0.9.2',
+    version: '0.10.0',
     label: 'Cyberware, bioware, drugs and medical gear say what they do at the table and in this system',
     /**
      * `WareDescriptions` (`scripts/data/ware-descriptions.mjs`, pure, tested): one note APPENDED after the existing text —
@@ -895,7 +895,7 @@ const MIGRATIONS = [
   },
 
   {
-    version: '0.9.2',
+    version: '0.10.0',
     label: 'General gear and armour explain what they do at the table and in this system (TODO NNN)',
     /**
      * Every item in the core, Cannon Companion and M&M gear and armour packs gained an "At the table / In this system" note
@@ -908,7 +908,7 @@ const MIGRATIONS = [
   },
 
   {
-    version: '0.9.2',
+    version: '0.10.0',
     label: 'Vehicles, drones, cyberdecks, programs, agents, IC and hosts explain what they are at the table and in this system (TODO NNN)',
     /**
      * Rule in `VmDescriptions` (`scripts/data/vehicle-matrix-descriptions.mjs`, pure, tested). APPENDS only: the existing
@@ -920,7 +920,7 @@ const MIGRATIONS = [
   },
 
   {
-    version: '0.9.2',
+    version: '0.10.0',
     label: 'Prepacked clips of 20 rounds or more lose 1 Concealability per extra 10 rounds (SR3 p.281)',
     /**
      * The maintainer ruled in the 0.9.2 rules check that the Ammunition table's footnote ("-1 Concealability per extra
@@ -933,7 +933,7 @@ const MIGRATIONS = [
   },
 
   {
-    version: '0.9.2',
+    version: '0.10.0',
     label: 'Belted ammunition adds rounds/100 to its Availability (SR3 p.281)',
     /**
      * The maintainer ruled in the 0.9.2 rules check that the Ammunition table's footnote ("Belted ammo: add rounds/100 to
@@ -945,7 +945,7 @@ const MIGRATIONS = [
   },
 
   {
-    version: '0.9.2',
+    version: '0.10.0',
     label: 'Core-book corrections to shipped gear: stats, pages, fire modes, names (0.9.2 rules check)',
     /**
      * The rules check found shipped figures that differ from the core rulebook; the packs were corrected and an owned copy
