@@ -485,6 +485,42 @@ export class SR3ESenses {
     mesh.filters = glow ? [...others, SR3ESenses._tileGlow] : (others.length ? others : null);
   }
 
+  /**
+   * The light on a point of the canvas: 'bright', 'dim' or 'dark' (TODO 325) — the strongest band of any active,
+   * visible light source whose lit shape holds the point (the scene's global light counts). '' with no canvas.
+   */
+  static lightAt(point) {
+    if (!canvas?.ready || !point) return '';
+    let best = 0;
+    const sources = [...(canvas.effects?.lightSources ?? [])];
+    const global = canvas.environment?.globalLightSource;
+    if (global && !sources.includes(global)) sources.push(global);
+    for (const src of sources) {
+      if (!src?.active || src.object?.document?.hidden) continue;
+      if (src === global || src.constructor?.sourceType === 'GlobalLight' || src.sourceId === 'globalLight') { best = 2; break; }
+      if (src.shape && !src.shape.contains(point.x, point.y)) continue;
+      const d = Math.hypot(point.x - src.x, point.y - src.y);
+      if (d <= (Number(src.data?.bright) || 0)) { best = 2; break; }
+      if (d <= (Number(src.data?.dim) || 0)) best = 1;
+    }
+    return ['dark', 'dim', 'bright'][best];
+  }
+
+  /**
+   * What the attack windows pre-select from the map (TODO 325): each fighter's active vision mode and the light on the
+   * target's square. Plain strings, so it travels to the GM's window. Nothing on a scene → empty strings (the window
+   * then keeps the best-eyes pre-selection and no light condition).
+   */
+  static attackSight(attacker, target) {
+    const tok = a => a?.getActiveTokens?.()[0] ?? null;
+    const at = tok(attacker), tt = tok(target);
+    return {
+      atkMode: at?.document?.sight?.visionMode ?? '',
+      defMode: tt?.document?.sight?.visionMode ?? '',
+      light:   tt ? SR3ESenses.lightAt(tt.center) : '',
+    };
+  }
+
   /** Glow one token for this client's viewer (TokenSenses.senseGlow, TODO 325). */
   static _tokenGlow(token) {
     const mesh = token?.mesh;

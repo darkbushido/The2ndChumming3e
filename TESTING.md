@@ -4090,3 +4090,13 @@ Scene with Darkness 1 and a map image; a token with thermographic eyes (troll or
 - [ ] Ultrasound token: grey map out to 50 m; tokens inside it wear a pale edge echo, ones past it none.
 - [ ] Mage set to Astral (astralMode): grey, readable map; an Awakened token glows gold, a mundane one pale blue, a drone not at all.
 - [x] Switch each back to normal (👁 palette): the token's own sight range and colour return (Token Config → Vision). (Walked 2026-12-01.)
+
+### 100b. Attack windows read the map (TODO 325)
+- [ ] Troll on thermo shoots a target standing in an unlit corner (Darkness 1, no lamp): the GM window offers **Full Darkness** with "💡 No light on the target…" and **Thermographic (natural)** pre-selected (+2).
+- [ ] Switch the troll to normal vision (👁 palette) and shoot again: **Normal** is pre-selected (+8), not his thermo.
+- [ ] Target under a lamp's dim ring: **Partial Light** offered; in the bright ring or daylight: not impaired.
+- [ ] Human with cybereyes thermo: **Thermographic (cybernetic)**. Goggles on low-light: **Low-Light (cybernetic)**.
+- [ ] Ultrasound or astral attacker: **Normal** with the amber "no column … GM's call" note.
+- [ ] Smoke grenade in a dark room, normal eyes: Full Darkness is offered (the worse); with natural thermo in Thermal Smoke under dim light: Thermal Smoke.
+- [ ] Melee in the dark: the condition starts at Full Darkness; each fighter's "sees with" follows their own map mode.
+- [ ] Every pre-selection is editable; changing the condition still moves an untouched vision dropdown.

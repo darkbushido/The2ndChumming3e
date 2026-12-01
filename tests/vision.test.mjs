@@ -13,7 +13,7 @@
  * No Foundry stubs: this module is pure data and pure functions.
  */
 const { detectVision, visionReminder, escapeHTML, SR3E_RACIAL_VISION,
-        visionOptions, bestVisionKey } =
+        visionOptions, bestVisionKey, modeVisionKey, modeVisionNote, preVisionKey, lightCondition, preCondition } =
   await import('../scripts/SR3ECombatModifiers.js');
 
 export const name = 'vision';
@@ -145,4 +145,25 @@ export async function run(t) {
   t.eq('…worn, it is CYBERNETIC/ELECTRONIC vision (the maintainer, 2026-10-27, SR3 p.111) — never natural',
     [worn.cyber, worn.natural.filter(n => n.column === 'thermo')], [[{ column: 'thermo', source: 'Helmet (Thermo Vision (Armor))' }], []]);
   t.is('…and worn goggles do not replace the eyes (racial vision stays)', detectVision({ system: { metatype: 'elf' }, items: [{ ...helmet, flags: { The2ndChumming3e: { worn: true } } }] }).replacedBy, null);
+
+  /* ── TODO 325: the token's map mode and the light on the target ── */
+  const trollV = detectVision(actor('troll'));
+  const humanV = detectVision(actor('human'));
+  const cyberV = detectVision(actor('human', ['cyberware', 'Cybereyes'], ['cyberware', 'Eyes, Thermographic']));
+  t.is('troll on normal sight: Normal, not his thermo', preVisionKey(trollV, 'Full Darkness', 'basic'), 'normal');
+  t.is('troll on thermo: natural thermographic', modeVisionKey('sr3eThermographic', trollV), 'thermoNat');
+  t.is('cybereyes on thermo: the cybernetic column (p.111)', modeVisionKey('sr3eThermographic', cyberV), 'thermoCyb');
+  t.is('goggles (no natural source) on low-light: cybernetic', modeVisionKey('sr3eLowLight', humanV), 'lowLightCyb');
+  t.is('ultrasound: Normal', modeVisionKey('sr3eUltrasoundVision', humanV), 'normal');
+  t.ok('…with a note that it is the GM call', /GM's call/.test(modeVisionNote('sr3eUltrasoundVision')) && /GM's call/.test(modeVisionNote('sr3eAstral')));
+  t.is('normal sight: no note', modeVisionNote('basic'), '');
+  t.is('no token: the best eyes, as before', preVisionKey(trollV, 'Full Darkness', ''), bestVisionKey(trollV, 'Full Darkness'));
+  t.is('no light → Full Darkness', lightCondition('dark'), 'Full Darkness');
+  t.is('dim → Partial Light', lightCondition('dim'), 'Partial Light');
+  t.is('bright → not impaired', lightCondition('bright'), '');
+  t.is('smoke and darkness, normal eyes: the darkness (+8 vs +6)', preCondition('Full Darkness', 'Heavy Smoke/Fog/Rain', 'normal'), 'Full Darkness');
+  t.is('smoke and darkness, natural thermo: the darkness (+2 vs 0)', preCondition('Full Darkness', 'Heavy Smoke/Fog/Rain', 'thermoNat'), 'Full Darkness');
+  t.is('thermal smoke and dim, natural thermo: the smoke (+6 vs +1)', preCondition('Partial Light', 'Thermal Smoke', 'thermoNat'), 'Thermal Smoke');
+  t.is('a tie keeps the smoke', preCondition('Partial Light', 'Mist', 'normal'), 'Mist');
+  t.is('light only', preCondition('Partial Light', '', 'normal'), 'Partial Light');
 }

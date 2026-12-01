@@ -149,6 +149,20 @@ export const MUTANTS = [
     impl:   (mode, tg = {}) => (tg.isViewer ? null : mode === 'sr3eThermographic' ? 'heat' : null),
   },
   {
+    id:     'map-mode-ignored-on-attack',
+    suite:  'vision',
+    module: '../scripts/SR3ECombatModifiers.js', klass: 'MapSight', method: 'modeVisionKey',
+    was:    'TODO 325 (2026-12-01): the attack window read the best eyes the character HAS, not the mode the token is using on the map',
+    impl:   () => null,
+  },
+  {
+    id:     'smoke-always-beats-darkness',
+    suite:  'vision',
+    module: '../scripts/SR3ECombatModifiers.js', klass: 'MapSight', method: 'preCondition',
+    was:    'TODO 325: smoke in a pitch-dark room offered the smoke row (+6) though darkness is worse (+8) for normal eyes',
+    impl:   (l = '', s = '') => s || l,
+  },
+  {
     id:     'disabled-book-still-offered',
     suite:  'source-books',
     module: '../scripts/SR3ESourceBooks.js', klass: 'SR3ESourceBooks', method: 'packAllowed',
