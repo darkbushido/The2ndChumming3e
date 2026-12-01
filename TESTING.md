@@ -4086,8 +4086,8 @@ weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (ne
 
 **Prerequisites:** a PC (Body 5), an NPC and a vehicle. Log in as mcp-api (GM); F5 (CSS and markup only).
 
-- [ ] The header shows a bordered **Condition Monitor** panel: "Light Stun … Deadly Stun" over the Stun strip, the Physical strip
-      under it, "Light Wound … Deadly Wound" below, a bracket on the right joining the two strips' ends.
+- [ ] The header shows a bordered **Condition Monitor** panel: "Light … Deadly" over the Stun strip, the Physical strip
+      under it, the same below, a bracket on the right joining the two strips' ends.
 - [ ] Boxes 1, 3 and 6 of both strips read "+1 TN −1 Init", "+2 TN −2 Init", "+3 TN −3 Init"; box 10 reads "Unc." (Stun) and
       "Unc. Maybe Dead" (Physical). The text stays readable when the box fills red.
 - [ ] Clicking box 4 of Physical fills 1-4 (`system.wounds.physical.value` = 4); clicking it again clears to 3. L/M/S/D/− beside
@@ -4095,7 +4095,7 @@ weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (ne
 - [ ] "Physical Damage Overflow [0] / Body 5": typing 6 shows ☠ DEAD and turns the box red; 5 does not.
 - [ ] The NPC sheet shows the same panel. With the Pain Editor setting on and a Pain Editor engaged, Player2 sees grey boxes
       (marks still printed), no buttons, and cannot click a box.
-- [ ] The vehicle sheet's monitor reads "Light Damage, Moderate Damage, Serious Damage, Destroyed" over one strip, with the
+- [ ] The vehicle sheet's monitor reads "Light, Moderate, Serious, Destroyed" over one strip, with the
       L, M, S and D buttons directly over boxes 1, 3, 6 and 10 and − beside the strip. Boxes and buttons write
       `system.damage.value` as before (L adds 1, M 3, S 6, D 10); ⚠ DESTROYED at 10.
 - [ ] The visible-threat badge (TODO 321) is where it was.

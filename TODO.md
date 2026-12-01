@@ -3879,10 +3879,10 @@ job's 2D6 lost days is stated, not rolled; Task Pool not added.
 ## 324. 🩸 Condition Monitor laid out like the record sheet (SR3 p.125-126) — **requested 2026-11-30, feature → 0.10.0, provisional**
 
 The maintainer: arrange the damage boxes to match the book's sheet, mainly the Condition Monitor. Ruled in the grilling
-(2026-11-30): the record sheet's panel — Stun strip over Physical, level names over Stun and under Physical, +1/+2/+3 TN and
+(2026-11-30): the record sheet's panel — Stun strip over Physical, level names (Light … Deadly, no suffix) over Stun and under Physical, +1/+2/+3 TN and
 −1/−2/−3 Init printed in boxes 1/3/6, "Unc." / "Unc. Maybe Dead" in box 10, a bracket for Stun overflowing into Physical, and
-"Physical Damage Overflow" with "/ Body N" (red past Body). L/M/S/D/− stay beside each strip; NPCs share the sheet; the vehicle
-sheet gets the book's one-strip vehicle monitor (Light/Moderate/Serious Damage, Destroyed); the visible-threat badge (TODO 321)
+"Physical Damage Overflow" with "/ Body N" (red past Body). L/M/S/D sit over the box each reaches (Stun's above, Physical's below, the vehicle's above), − beside each strip, and a wrap line shows Stun past Deadly carrying into Physical's first box; NPCs share the sheet; the vehicle
+sheet gets the book's one-strip vehicle monitor (Light/Moderate/Serious, Destroyed); the visible-threat badge (TODO 321)
 stays where it is. Display only — same fields, same clicks, token bars unchanged. Marks in `scripts/data/condition-monitor.mjs`.
 
 ### 📌 Notes & parked

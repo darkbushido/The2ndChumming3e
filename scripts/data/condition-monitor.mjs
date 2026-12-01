@@ -22,7 +22,6 @@ const LEVEL_BOXES = [
 ];
 
 const END = { stun: ['Unc.'], physical: ['Unc.', 'Maybe', 'Dead'], vehicle: [] };
-const SUFFIX = { stun: 'Stun', physical: 'Wound', vehicle: 'Damage' };
 
 export class ConditionMonitor {
   /**
@@ -45,7 +44,7 @@ export class ConditionMonitor {
   static levels(kind) {
     return LEVEL_BOXES.map(l => ({
       box: l.box, key: l.key,
-      label: kind === 'vehicle' && l.key === 'D' ? 'Destroyed' : `${l.name} ${SUFFIX[kind] ?? ''}`.trim(),
+      label: kind === 'vehicle' && l.key === 'D' ? 'Destroyed' : l.name,   // no "Stun"/"Wound" suffix: the row says which (maintainer, 2026-12-01)
     }));
   }
 

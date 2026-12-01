@@ -1426,7 +1426,7 @@ background-color: var(--sr-surface) !important;
 /* ── Condition Monitor · TODO 324 — the record sheet's panel (SR3 p.125-126): Stun over Physical, level names
    over and under, the modifiers printed in boxes 1/3/6, a bracket for Stun overflowing into Physical. */
 .sr-cm {
-  --cm-box: 34px; --cm-label: 54px;
+  --cm-box: 34px; --cm-label: 66px;
   border: 1px solid var(--sr-border); border-radius: var(--r); padding: 0 6px 4px;
   display: flex; flex-direction: column; gap: 1px; flex-basis: 100%;
 }
@@ -1447,13 +1447,27 @@ background-color: var(--sr-surface) !important;
   pointer-events: none; white-space: nowrap;
 }
 .sr-cm .wound-box.filled .sr-cm-mark { color: var(--sr-bg); }
-.sr-cm-strips { position: relative; display: flex; flex-direction: column; gap: 3px; align-self: flex-start; }
-/* The bracket: from the end of Stun down into Physical — Stun past 10 carries into Physical (p.126). */
-.sr-cm-strips::after {
-  content: ''; position: absolute; top: 10px; bottom: 10px;
-  left: calc(var(--cm-label) + 6px + 10 * var(--cm-box) + 9 * 2px + 1px); width: 5px;
-  border: 2px solid var(--sr-border-hi); border-left: none; border-radius: 0 3px 3px 0; pointer-events: none;
+.sr-cm-strips {
+  position: relative; display: flex; flex-direction: column; gap: 8px; align-self: flex-start;
+  --cm-box0: calc(var(--cm-label) + 6px);                              /* left edge of box 1 */
+  --cm-box10: calc(var(--cm-box0) + 10 * var(--cm-box) + 9 * 2px);    /* right edge of box 10 */
 }
+/* The wrap, drawn as the record sheet draws it: out of Stun's box 10, back along the gap and into Physical's box 1 —
+   Stun past Deadly carries on as Physical damage from Light (SR3 p.126). Two halves: */
+.sr-cm-strips::after {        /* Stun box 10 → down into the gap */
+  content: ''; position: absolute; top: 12px; height: 16px; left: calc(var(--cm-box10) - 2px); width: 8px;
+  border: 2px solid var(--sr-amber); border-left: none; border-bottom: none; border-radius: 0 3px 0 0; pointer-events: none;
+}
+.sr-cm-strips::before {       /* along the gap ← and down into Physical box 1 */
+  content: ''; position: absolute; top: 28px; height: 16px; left: calc(var(--cm-box0) - 8px);
+  width: calc(var(--cm-box10) - var(--cm-box0) + 14px);
+  border: 2px solid var(--sr-amber); border-right: none; border-bottom: none; border-radius: 3px 0 0 0; pointer-events: none;
+}
+.sr-cm-strips .sr-cm-physical .wound-box[data-box="1"]::before {   /* arrowhead into box 1 */
+  content: ''; position: absolute; left: -7px; top: 50%; margin-top: -4px;
+  border: 4px solid transparent; border-left-color: var(--sr-amber); pointer-events: none;
+}
+.sr-cm-strips .sr-cm-physical .wound-box[data-box="1"] { overflow: visible; }
 .sr-cm-levels { display: flex; gap: 6px; }
 .sr-cm-levels > span:first-child { min-width: var(--cm-label); }
 .sr-cm-level-grid {

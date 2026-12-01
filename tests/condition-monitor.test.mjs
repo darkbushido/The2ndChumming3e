@@ -26,12 +26,12 @@ export async function run(t) {
   t.is('…and nothing in box 10 (its label says Destroyed)', M.mark('vehicle', 10), null);
 
   /* ── The level names, at boxes 1, 3, 6, 10 ── */
-  t.eq('Stun: Light/Moderate/Serious/Deadly Stun', M.levels('stun').map(l => `${l.box}:${l.label}`),
-    ['1:Light Stun', '3:Moderate Stun', '6:Serious Stun', '10:Deadly Stun']);
-  t.eq('Physical: … Wound', M.levels('physical').map(l => l.label),
-    ['Light Wound', 'Moderate Wound', 'Serious Wound', 'Deadly Wound']);
-  t.eq('vehicle: … Damage, then Destroyed', M.levels('vehicle').map(l => l.label),
-    ['Light Damage', 'Moderate Damage', 'Serious Damage', 'Destroyed']);
+  t.eq('Stun: Light/Moderate/Serious/Deadly, no suffix (maintainer, 2026-12-01)', M.levels('stun').map(l => `${l.box}:${l.label}`),
+    ['1:Light', '3:Moderate', '6:Serious', '10:Deadly']);
+  t.eq('Physical: the same', M.levels('physical').map(l => l.label),
+    ['Light', 'Moderate', 'Serious', 'Deadly']);
+  t.eq('vehicle: Destroyed at 10', M.levels('vehicle').map(l => l.label),
+    ['Light', 'Moderate', 'Serious', 'Destroyed']);
   t.eq('the boxes the level names sit at are the L/M/S/D buttons\' amounts', M.levels('stun').map(l => l.box), [1, 3, 6, 10]);
 
   /* ── Source level: the sheet ── */
@@ -55,6 +55,7 @@ export async function run(t) {
     /sr-cm-level-btns[\s\S]{0,200}class="damage-btn" style="grid-column:\$\{l\.box\}" data-action="applyDamage"\s+data-amount="\$\{l\.box\}"/.test(veh));
   t.ok('…and − (repair) stays beside the strip', /<div class="wound-boxes">\$\{boxes\}<\/div>\s*<button[^>]*damage-btn-heal" data-action="healDamage"/.test(veh));
   const css = read('styles/sr3e.css');
-  t.ok('the bracket joins the strips', /\.sr-cm-strips::after\s*\{/.test(css));
+  t.ok('the wrap leaves Stun box 10 …', /\.sr-cm-strips::after\s*\{/.test(css));
+  t.ok('… and runs back into Physical box 1 (Stun past Deadly is Physical from Light, p.126)', /\.sr-cm-strips::before\s*\{/.test(css) && /\.sr-cm-physical \.wound-box\[data-box="1"\]::before/.test(css));
   t.ok('a mark never eats the click', /\.sr-cm-mark\s*\{[^}]*pointer-events:\s*none/.test(css));
 }
