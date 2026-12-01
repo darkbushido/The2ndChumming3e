@@ -151,6 +151,13 @@ The character sheet's Matrix tab already lists the current node's prompts with a
   Crippler ×4, Gemini ×6, Looper ×10, Mr. Medkit ×6, Scrambler ×5, Tracker ×11), **Gray** (Blaster ×7, Dataworm ×10,
   Hydra ×12, Killer ×8, Tar Baby ×9), **Black** (Ripper ×6, Sparky ×26). ⚠ This list used to put Crippler, Gemini and
   Tracker in Gray, Killer in Black and Sparky in Gray — wrong against the book; fixed in the pack 2026-11.
+- ⚠ **IC damage = the stat block's Attack utility, as Overload** (TODO 292, `scripts/data/ic-damage.mjs`, `IcDamage`): every agent is
+  `(Rating)L Overload` except Crippler M and Killer S (MDF pp.40-44). Overload goes on the Matrix Condition Monitor (p.26) — the
+  cybercombat card labels it **Overload**, never Stun/Physical. **Ripper** (Nosebleed L) and **Sparky** (Killjoy S) also carry
+  `biofeedbackDamage`: the IC's attack dialog offers it; a hit lands on the user's own track by mode (VR-Hot Physical, VR-Cold Stun,
+  Tortoise/AR immune, MDF p.26-27), resisted with **Willpower, no armour** (the maintainer, 2026-11-30; the book names no roll).
+  Biofeedback Filtering is named, never applied. The pack once carried "6S Stun"-style codes; the **0.10.0 migration** fixes a copy
+  only while it still holds the exact shipped string. ⚠ The maintainer: **always match the MDF book**.
 - ⚠ **IC Memory = Rating² × Final Multiplier** (PROGRAM SIZE TABLE, MDF p.33; "the Final Multiplier … can be used to
   determine the agent's Mp Size", MDF p.40). Rating 6 Blaster = 36 × 7 = 252 Mp. Passive IC (MDF p.25): Alert and System Sweep a
   flat 100 Mp (max 2 each), Barrier/Encryption ×3, Databomb ×4. One table in `scripts/data/ic-memory.mjs`
@@ -160,6 +167,37 @@ The character sheet's Matrix tab already lists the current node's prompts with a
   (`scripts/data/ic-book-fixes.mjs`, `IcBookFixes`) corrects an IC's Mp and grading, and a host's stocked rows and
   `memoryUsed`, only while they still equal the exact old shipped value — an edited one is kept.
 - IC act on their own initiative (`ic` actors in the tracker).
+
+### The host run · TODO 120 (Defragged only)
+The GM's **▶ Start host run** (host sheet header) sets `flags.The2ndChumming3e.hostRun = { hostId }` on the current combat and adds
+the host's deckers (`activeHostId`, **any** user mode) and deployed IC; **■ End run** clears the flag only. Rules: `data/host-run.mjs`
+(pure, `HostRun`); Foundry side: `scripts/SR3EHostRun.js`. On each Matrix icon's turn the active GM posts a **run card** (deckers: to
+their owners and the GM; IC: GM-only, replacing the plain "IC acts" card) — clicks start the existing flows (node prompt, Hacking
+action, cybercombat, the IC's attack), plus the run's own:
+- **Move** to an ADJACENT node (pathways, either way): Complex, no test — the book gives none (MDF p.8), the maintainer's ruling;
+  ⚠ when unmarked (Access Node, MDF p.16) or the pathway is blocked. Warned, never refused.
+- **Logon to System** (Computer vs System Rating) / **Terminate Session** (Computer vs 4, Willpower vs 10 if Link-Locked) — MDF p.15,
+  p.17, via `rollThen` → `hostRunTest`. Success OFFERS Enter (to the I/O node) / Leave; a failed log off OFFERS Dumpshock (MDF p.27).
+- An IC's stat-block abilities (`IcDamage.BOOK`) post their name and test for the GM to resolve.
+- A second action in a pass or one out of turn warns (`HostRun.actionWarnings`, plus the ledger's Complex charge, MDF p.8).
+- ⚠ The Sheaf card's three buttons are one ⏳ step owed by the GM (`oneOf` in `open-steps.mjs`). A failed Hacking test still adds
+  Overwatch at the roll, as before (the hack dialog's checkbox) — not a separate step.
+- The Sheaf card **offers the triggered IC's Initiative offset** (−10 × phases past, MDF p.23) in an editable field the activate
+  button reads (TODO 128); the host sheet's Memory section shows the **stocking summary** (Mp used vs Memory, Gray/Black without
+  Mainframe Support — reported, never enforced, MDF p.24).
+
+### The visual host map · TODO 307 (phase 1, Defragged)
+🗺 **Map** on the host sheet header (and 📢 **Show map**, a chat card anyone can open): `scripts/SR3EHostMap.js`, one ApplicationV2
+window per host, drawn as SVG from `HostMap.build` (`data/host-map.mjs`, pure) — nodes and pathways at the host sheet's coordinates,
+deployed IC on their node, stocked IC listed, deckers with their mode, the Overwatch track (box 10 Convergence), the alert state. It
+**shows and offers, never resolves**: IC → its sheet; GM ⚔ → that IC's own attack dialog. Redraws on `updateActor` (host, IC, deckers —
+and a decker whose `activeHostId` just changed). Not a minigame (TODO 120 ruling 2). Phase 2 (Orthodox) is still open.
+
+### Orthodox Black IC · SR3 p.230 (TODO 128)
+`Black IC (Lethal)` / `Black IC (Non-lethal)` on the Orthodox IC sheet (`data/orthodox-black-ic.mjs`). It attacks as killer IC (the IC
+damage table); a hit adds the decker's OWN Resistance Test — Body and Physical (lethal) or Willpower and Stun/Mental (non-lethal), Power
+less **Hardening**, no Hacking Pool — beside the icon's Matrix CM assign. The card states the jack-out rule: Complex Action, Willpower
+(IC Rating) Test, one more IC attack first; +2 Rating with the icon down. Offered, never applied.
 
 ### Matrix generator · TODO 128
 Two GM buttons in the Actors directory — **🎲 Generate Host** and **🎲 Test Scenario** (`scripts/SR3EMatrixGenerator.js`,

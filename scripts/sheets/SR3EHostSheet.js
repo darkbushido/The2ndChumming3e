@@ -1,5 +1,7 @@
 import { actorFrom } from '../data/actor-ref.mjs';
 import { defaultSteps, isConvergence } from '../data/sheaf-steps.mjs';
+import { SheafRules } from '../data/sheaf-rules.mjs';
+import { HostRun } from '../data/host-run.mjs';
 const SEC_TIERS = ['Ivory','Blue','Green','Orange','Red','Black','Ultraviolet'];
 
 const TIER_DATA = {
@@ -206,6 +208,10 @@ export class SR3EHostSheet extends foundry.applications.sheets.ActorSheetV2 {
       toggleTemplate:     SR3EHostSheet._onToggleTemplate,
       deployTemplate:     SR3EHostSheet._onDeployTemplate,
       markAsLive:         SR3EHostSheet._onMarkAsLive,
+      startHostRun:       SR3EHostSheet._onStartHostRun,   // TODO 120
+      endHostRun:         SR3EHostSheet._onEndHostRun,
+      openHostMap:        SR3EHostSheet._onOpenHostMap,    // TODO 307
+      showHostMap:        SR3EHostSheet._onShowHostMap,
     },
   };
 
@@ -275,6 +281,7 @@ export class SR3EHostSheet extends foundry.applications.sheets.ActorSheetV2 {
             <span class="host-syssec-badge">${sysSec}</span>
             ${sys.mainframeSupport ? '<span class="host-mainframe-badge">MAINFRAME</span>' : ''}
           </div>
+          ${this._hostRunControls(actor)}
           <div class="sr3e-template-controls">
             ${isTemplate === true
               ? `<span class="sr3e-template-badge">TEMPLATE</span>
@@ -307,6 +314,55 @@ export class SR3EHostSheet extends foundry.applications.sheets.ActorSheetV2 {
 
   /* ================================================================== */
   /*  Tab: Overview                                                      */
+  /** ▶ Start host run / ■ End run — GM only (TODO 120). The run is a flag on the current combat. */
+  _hostRunControls(actor) {
+    if (!game.user.isGM) return '';
+    const run = HostRun.of(game.combat?.flags?.The2ndChumming3e);
+    const here = run?.hostId === actor.id;
+    const map = `<button type="button" class="sr3e-template-btn" data-action="openHostMap" title="The visual host map: nodes, IC, deckers, Overwatch">🗺 Map</button>
+      <button type="button" class="sr3e-template-btn" data-action="showHostMap" title="Post a chat card that opens this host's map for the table">📢 Show map</button>`;
+    return `<div class="sr3e-hostrun-controls" style="margin-top:4px">${map}
+      ${here
+        ? '<span class="host-mainframe-badge" style="background:var(--sr-accent)">HOST RUN</span> <button type="button" class="sr3e-template-btn" data-action="endHostRun" title="Clear the run flag. Nobody leaves the combat or logs off.">■ End run</button>'
+        : `<button type="button" class="sr3e-template-btn" data-action="startHostRun" title="Add this host's deckers and deployed IC to the combat; each gets its actions on its turn (MDF p.8)">▶ Start host run</button>${run ? ' <span style="font-size:10px;color:var(--sr-amber)">⚠ another host is running</span>' : ''}`}
+    </div>`;
+  }
+
+  static _onOpenHostMap() { game.sr3e.SR3EHostMap.open(this.actor.id); }
+
+  /** Offer the map to the table: a chat card with an Open button (TODO 307 — "offerable to players"). */
+  static async _onShowHostMap() {
+    const payload = JSON.stringify({ hostId: this.actor.id }).replace(/'/g, '&#39;');
+    await ChatMessage.create({
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">🗺 ${foundry.utils.escapeHTML(this.actor.name)}</div>
+        <button type="button" class="sr-hostmap-open-btn" data-payload='${payload}'>🗺 Open the host map</button></div>`,
+      style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+    });
+  }
+
+  static async _onStartHostRun() { await game.sr3e.SR3EHostRun.start(this.actor); this.render(); }
+  static async _onEndHostRun()   { await game.sr3e.SR3EHostRun.end(this.actor); this.render(); }
+
+  /**
+   * The stocked IC against the host's Memory, and Gray/Black IC without Mainframe Support (MDF p.24, TODO 128):
+   * reported, never enforced.
+   */
+  _stockingSummary(sys) {
+    const ic = (sys.stockedIC ?? []).map(r => {
+      const a = r.actorId ? actorFrom(r.actorId) : null;
+      return { name: r.name ?? a?.name ?? 'IC', grading: a?.system?.grading ?? r.grading ?? '', memoryRequired: r.memoryRequired ?? a?.system?.memoryRequired ?? 0 };
+    });
+    if (!ic.length) return '<div class="host-stocking-summary" style="font-size:11px;color:var(--sr-muted)">No IC stocked.</div>';
+    const rep = SheafRules.stockingReport({ memoryTotal: sys.memoryTotal, mainframeSupport: sys.mainframeSupport, ic });
+    const notes = [];
+    if (rep.over) notes.push(`⚠ ${rep.over} Mp over the host's Memory (MDF p.24)`);
+    if (rep.graded.length) notes.push(`⚠ ${rep.graded.join(', ')}: Gray/Black IC need Mainframe Support (MDF p.24)`);
+    return `<div class="host-stocking-summary" style="font-size:11px;margin-top:4px">
+      Stocked IC: <strong>${ic.length}</strong>, ${rep.used} Mp of ${rep.total} Mp${sys.mainframeSupport ? ' (Mainframe Support: no limit)' : ''}
+      ${notes.map(n => `<div style="color:var(--sr-amber)">${n}</div>`).join('')}
+    </div>`;
+  }
+
   /* ================================================================== */
 
   _tabOverview(sys) {
@@ -363,6 +419,7 @@ export class SR3EHostSheet extends foundry.applications.sheets.ActorSheetV2 {
             <div class="host-mem-bar">
               <div class="host-mem-fill" style="width:${memPct}%"></div>
             </div>
+            ${this._stockingSummary(sys)}
           </section>
 
           <section class="host-section">

@@ -47,6 +47,7 @@ import { IntegralMods } from './data/integral-mods.mjs';
 import { PrintedRC } from './data/printed-rc.mjs';
 import { DesignCosts } from './data/design-costs.mjs';
 import { IcBookFixes } from './data/ic-book-fixes.mjs';
+import { IcDamage } from './data/ic-damage.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
 import { WeaponCategoryFixes } from './data/weapon-category-fixes.mjs';
 import { convergenceDelta } from './data/sheaf-steps.mjs';
@@ -956,6 +957,21 @@ const MIGRATIONS = [
      */
     fixItem: item => BookCorrections092.fixItem(item),
     fixActor: actor => BookCorrections092.fixItem(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'IC damage follows the stat blocks: (Rating)<level> Overload, plus the Ripper and Sparky Biofeedback attacks (TODO 292, MDF pp.40-44, p.26)',
+    /**
+     * The `sr3e-mdf-ic` pack carried "6L Stun"-style codes authored from the old gradings; it now has each Attack utility's
+     * level as Overload and a `biofeedbackDamage` for Nosebleed (Ripper) and Killjoy (Sparky). Rule in `IcDamage.fixActor`
+     * (`scripts/data/ic-damage.mjs`, pure, tested).
+     *
+     * ⚠ **This OVERWRITES, and argues for it:** `damage` is rewritten ONLY while it still equals the exact string the pack
+     * shipped for that IC type — an edited code is kept. `biofeedbackDamage` is filled only while empty. World actors and
+     * unlinked tokens; idempotent. The notes text is not touched (a GM may have written in it).
+     */
+    fixActor: actor => IcDamage.fixActor(actor),
   },
 
 ];

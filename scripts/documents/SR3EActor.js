@@ -35,6 +35,8 @@ import { ShockStun, STUN_TN, STUN_STATUS, STUN_PAGE } from '../data/shock-stun.m
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { NpcCorner } from '../data/npc-corner.mjs';
 import { DumpShock } from '../data/dump-shock.mjs';
+import { IcDamage } from '../data/ic-damage.mjs';
+import { OrthodoxBlackIC } from '../data/orthodox-black-ic.mjs';
 
 export class SR3EActor extends Actor {
 
@@ -628,6 +630,34 @@ export class SR3EActor extends Actor {
     if (!opposed) await SR3EActor._postCCResult(ccCtx, atkDice, defDice);
   }
 
+  /**
+   * A Biofeedback hit on a decker (MDF p.26, TODO 292): Stun or Physical by user mode (p.27 — Tortoise and AR immune),
+   * resisted with **Willpower, no armour** (the maintainer, 2026-11-30, as dumpshock, TODO 201). Biofeedback Filtering
+   * mitigates it (p.26) — named for the GM, never applied. Offered, never applied: the standard soak card.
+   */
+  static _biofeedbackSoakHtml(loser, winner, staged, track, rawDamage) {
+    if (track === 'immune') {
+      return `<div class="sr-staging-result">🛡 ${loser?.name ?? 'The user'} is in ${loser?.system?.matrixUserMode || 'a meat-world mode'}: immune to Biofeedback (MDF p.27).</div>`;
+    }
+    const soakCtx = JSON.stringify({
+      attackerActorId: actorRef(winner) ?? null,
+      targetActorId:   actorRef(loser),
+      isMelee:         false,
+      stagedPower:     staged.power,
+      stagedLevel:     staged.level,
+      isStun:          track === 'stun',
+      rawDamage,
+      resistAttr:      'willpower',
+      noArmor:         true,
+      noArmorNote:     'Biofeedback: no armour applies (MDF p.26); Biofeedback Filtering mitigates it',
+      noKnockdown:     true,
+    }).replace(/'/g, '&#39;');
+    return `
+      <div class="sr-soak-action">
+        <button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${loser.name}: Resist Biofeedback (Willpower)</button>
+      </div>`;
+  }
+
   static async _postCCResult(ctx, atkDice, defDice) {
     const atkHits = atkDice.filter(d => d.success).length;
     const defHits = defDice.filter(d => d.success).length;
@@ -656,18 +686,25 @@ export class SR3EActor extends Actor {
       const staged     = SR3EItem.stageDamage(winnerDmgBase, net);
       const isVRHot    = (loser?.system?.matrixUserMode ?? '') === 'VR-Hot';
       const isStun     = staged.isStun && !isVRHot;
-      const trackLabel = isStun ? 'Stun' : 'Physical';
+      // Cybercombat's Attack deals Overload (MDF p.26) — the Matrix Condition Monitor, not Stun or Physical. Only a
+      // Biofeedback attack (Ripper, Sparky) reaches the user's own track, by user mode (TODO 292).
+      const isBio      = atkWins && !!ctx.atkBiofeedback;
+      const bioTrack   = isBio ? IcDamage.biofeedbackTrack(loser?.system?.matrixUserMode) : null;
+      const trackLabel = isBio ? (bioTrack === 'physical' ? 'Physical Biofeedback' : bioTrack === 'stun' ? 'Stun Biofeedback' : 'Biofeedback')
+        : 'Overload';
 
       const stagingHtml = `
         <div class="sr-staging-result">
           💻 ${atkWins ? '⚔ Attacker' : '🛡 Defender'} wins! ${atkHits} vs ${defHits} (net ${net}):
           ${winnerDmgCode} → <strong>${staged.power}${staged.level} ${trackLabel}</strong>
-          ${isVRHot ? '<span style="color:var(--sr-red);font-size:11px"> (VR-Hot: Physical)</span>' : ''}
+          ${isBio && isVRHot ? '<span style="color:var(--sr-red);font-size:11px"> (VR-Hot: Physical)</span>' : ''}
         </div>`;
 
       const loserIsIC = loser?.type === 'ic' || loser?.type === 'agent';
       let soakBtn;
-      if (loserIsIC) {
+      if (isBio && !loserIsIC) {
+        soakBtn = SR3EActor._biofeedbackSoakHtml(loser, winner, staged, bioTrack, winnerDmgCode);
+      } else if (loserIsIC) {
         const resistCtx = JSON.stringify({
           icActorId:      actorRef(loser),
           stagedPower:    staged.power,
@@ -1594,6 +1631,10 @@ export class SR3EActor extends Actor {
           ${noteHtml}
           ${desc}
           <div style="font-size:11px;color:var(--sr-text);margin:3px 0">IC: <strong>${icList}</strong></div>
+          <label style="display:block;font-size:11px;margin-top:4px" title="MDF p.23: -10 from the IC's Initiative for each phase already past. Offered; edit it before activating.">
+            Initiative offset for the triggered IC:
+            <input type="number" class="sheaf-ic-offset" value="${_pen}" step="1" style="width:60px;margin-left:4px"/>
+          </label>
           <div style="display:flex;gap:6px;margin-top:8px">
             <button class="sheaf-activate-btn" data-choice="public"
                     data-host-id="${hostActor.id}" data-step-index="${stepIdx}">📢 Public</button>
@@ -1696,18 +1737,27 @@ export class SR3EActor extends Actor {
 
     let targetId  = null;
     let confirmed = false;
+    // A second, Biofeedback attack — Ripper's Nosebleed, Sparky's Killjoy (MDF pp.43-44, TODO 292).
+    const bioCode = (this.system.biofeedbackDamage ?? '').trim();
+    const bioName = IcDamage.forType(this.system.icType, this.system.rating)?.bioName || 'Biofeedback';
+    let useBio = false;
 
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${this.name}: Attack` },
       content: `
         <div style="padding:8px 0">
           <p style="margin:0 0 8px;font-size:12px;color:var(--color-text-dark-secondary)">
-            ${atk.label}: <strong>${atk.skillName}</strong> &nbsp;|&nbsp; Damage: <strong>${atk.damageCode}</strong>
+            ${atk.label}: <strong>${atk.skillName}</strong> &nbsp;|&nbsp; Damage: <strong>${atk.damageCode} Overload</strong>
           </p>
           <label style="display:block">
             Target:
             <select id="ic-target" style="width:100%;margin-top:4px">${targetOptions}</select>
           </label>
+          ${bioCode ? `<label style="display:block;margin-top:8px">Attack (MDF p.26):
+            <select id="ic-attack-kind" style="width:100%;margin-top:4px">
+              <option value="overload">Attack — ${atk.damageCode} Overload (Matrix Condition Monitor)</option>
+              <option value="bio">Attack: ${bioName} — ${bioCode} Biofeedback (the user's own track)</option>
+            </select></label>` : ''}
         </div>`,
       buttons: [
         {
@@ -1716,6 +1766,7 @@ export class SR3EActor extends Actor {
           default: true,
           callback: (_e, _b, dlg) => {
             targetId  = dlg.element.querySelector('#ic-target')?.value ?? null;
+            useBio    = !!bioCode && dlg.element.querySelector('#ic-attack-kind')?.value === 'bio';
             confirmed = true;
           },
         },
@@ -1739,8 +1790,9 @@ export class SR3EActor extends Actor {
       atkSkillDice:     atk.skillDice,
       atkHackPoolAvail: atk.hackPoolAvail,
       atkTN:            atk.tn,
-      atkDamageCode:    atk.damageCode,
-      atkDamageBase:    atk.damageBase,
+      atkDamageCode:    useBio ? bioCode : atk.damageCode,
+      atkDamageBase:    useBio ? SR3EItem.parseDamageCode(bioCode) : atk.damageBase,
+      atkBiofeedback:   useBio,   // TODO 292 — the hit lands on the user's own track, resisted with Willpower
       atkFirewall:      atk.firewall,
       atkSoakPool:      atk.soakPool,
       atkUserMode:      atk.userMode,
@@ -1900,8 +1952,12 @@ export class SR3EActor extends Actor {
    * per-phase figure editable). The GM confirms or edits the figure; nothing happens on Cancel but the IC
    * still joins the tracker unrolled.
    */
-  static async rollTriggeredICInitiative(combat, combatants) {
+  static async rollTriggeredICInitiative(combat, combatants, offsetFromCard = null) {
     if (!combat || !combatants?.length) return;
+    // TODO 128: the Sheaf card offers the offset (−10 × phases past, MDF p.23) in an editable field — use it as given.
+    if (offsetFromCard !== null && !Number.isNaN(Number(offsetFromCard))) {
+      return SR3EActor._rollICInitiativeWith(combat, combatants, Number(offsetFromCard));
+    }
     const { SheafRules } = await import('./../data/sheaf-rules.mjs');
     const flags = combat.flags?.The2ndChumming3e ?? {};
     const pass = flags.queue?.[flags.queueIndex ?? 0]?.pass ?? 1;
@@ -1918,7 +1974,11 @@ export class SR3EActor extends Actor {
       ],
     });
     if (perPhase == null || Number.isNaN(perPhase)) return;
-    const offset = perPhase * elapsed;
+    return SR3EActor._rollICInitiativeWith(combat, combatants, perPhase * elapsed);
+  }
+
+  /** Roll each triggered IC's Initiative, add `offset` (never below 1), and rebuild the queue. */
+  static async _rollICInitiativeWith(combat, combatants, offset) {
     for (const c of combatants) {
       if (!c.actor) continue;
       const rolled = await c.actor.rollInitiative();
@@ -5587,6 +5647,7 @@ _prepareCharacter(sys, attr) {
     training:          ['SR3ETraining', 'rolled'],                // TODO 309 — Train first, SR3 p.245 / Shadowrun Companion p.49
     modRemoval:        ['SR3EItemMods', 'removalRolled'],
     programWritten:    ['SR3EDeckDesigner', 'programWritten'],   // TODO 323 — Programming vs rating, MDF p.37 / Matrix p.79        // TODO 277 — a gunsmith takes a gas vent off, CC p.79-81
+    hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
   };
 
   static _registryFn([cls, fn] = [], what) {
@@ -14190,6 +14251,8 @@ _prepareCharacter(sys, attr) {
       defDice:       totalDefDice,
       defTN,
       baseCode,
+      icType:        sys.orthodoxIcType ?? '',   // SR3 p.230 — a black IC hit adds the decker's own Resistance Test
+      icRating:      rating,
     };
     const payload = JSON.stringify(ctx).replace(/'/g, '&#39;');
 
@@ -14262,6 +14325,37 @@ _prepareCharacter(sys, attr) {
       { actor: deckerActor, pool: defDice + defHpSpent, tn: defTN, label: `⚔ ${ctx.deckerName} defends` });
   }
 
+  /**
+   * Black IC's second Resistance Test, on the decker's own track (SR3 p.230): Body (lethal, Physical) or Willpower
+   * (non-lethal, Stun); Hardening off the Power; no Hacking Pool. Plus the jack-out rule. Offered, never applied.
+   * The icon's own test is the Matrix CM assign below, as against killer IC. Empty for any other IC.
+   */
+  static _orthoBlackICHtml(ctx, staged) {
+    const kind = OrthodoxBlackIC.kind(ctx.icType);
+    if (!kind) return '';
+    const decker = actorFrom(ctx.deckerActorId);
+    const r = OrthodoxBlackIC.deckerResist(kind, staged, decker?.system?.orthodoxDeck?.hardening ?? 0);
+    const soakCtx = JSON.stringify({
+      attackerActorId: ctx.icActorId,
+      targetActorId:   ctx.deckerActorId,
+      isMelee:         false,
+      stagedPower:     r.power,
+      stagedLevel:     r.level,
+      isStun:          r.isStun,
+      rawDamage:       `${r.power}${r.level}`,
+      resistAttr:      r.resistAttr,
+      noArmor:         true,
+      noArmorNote:     `Black IC: Hardening already taken off the Power; no Hacking Pool (Karma Pool allowed) — ${OrthodoxBlackIC.PAGE}`,
+      noKnockdown:     true,
+    }).replace(/'/g, '&#39;');
+    const attr = r.resistAttr === 'body' ? 'Body' : 'Willpower';
+    return `<div class="sr-staging-result" style="color:var(--sr-red)">☠ ${kind === 'lethal' ? 'Lethal' : 'Non-lethal'} black IC:
+        <strong>${r.power}${r.level} ${r.isStun ? 'Stun (Mental)' : 'Physical'}</strong> to ${ctx.deckerName} as well as the icon (${OrthodoxBlackIC.PAGE})</div>
+      <div class="sr-roll-meta" style="font-size:11px">Jacking out now takes a Complex Action and a Willpower (${OrthodoxBlackIC.jackOutTN(ctx.icRating)}) Test,
+        and the IC gets one more attack first; with the icon down its Rating counts +2.</div>
+      <div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${ctx.deckerName}: Resist the black IC (${attr})</button></div>`;
+  }
+
   static async _postOrthoICAttackResult(ctx, icDice, deckerDice) {
     const aRes = SR3EActor.diceResult(icDice);
     const dRes = SR3EActor.diceResult(deckerDice);
@@ -14291,7 +14385,7 @@ _prepareCharacter(sys, attr) {
         boxes,
       }).replace(/'/g, '&#39;');
 
-      outcome = `<div class="sr-staging-result" style="color:var(--sr-red)">
+      outcome = SR3EActor._orthoBlackICHtml(ctx, staged) + `<div class="sr-staging-result" style="color:var(--sr-red)">
         ✗ Hit! Net ${net} → ${Math.floor(net / 2)} stage${Math.floor(net / 2) !== 1 ? 's' : ''} up
         → <strong>${finalCode}</strong> (${boxes} box${boxes !== 1 ? 'es' : ''}) on ${ctx.deckerName}
       </div>

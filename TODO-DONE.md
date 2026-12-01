@@ -6529,7 +6529,7 @@ needs `node tools/patch-name-ratings.mjs --install` with Foundry closed**); `dis
 >   CLAUDE.md. **For the maintainer:** one look at p.12 settles it.
 > - `tests/matrix-defragged.test.mjs` pins the verified figures with their pages, and deliberately does
 >   NOT assert the Condition Monitor thresholds.
-> - **Remainders raised as [#128](TODO.md#128):** Overwatch's second trigger (crashing an icon without
+> - **Remainders raised as [#128](#128):** Overwatch's second trigger (crashing an icon without
 >   Suppressing it), the Suppression utility, and the Security Sheaf's Trigger Steps. The 28 MDF
 >   documents still missing a book page belong to [#117](TODO.md#117).
 
@@ -6676,6 +6676,77 @@ Raised 2026-09-15 as the remainder of [#55](#55).
   - A weight on ammunition, per box or reload.
   - A carried total on the Gear tab, excluding storage (TODO 113).
   - Whatever the book's encumbrance rule is, shown and never enforced.
+
+## 128. ✅ Overwatch's crash trigger, Suppression, and the Security Sheaf's Trigger Steps — **DONE 2026-11-30**
+
+Raised 2026-09-16 as the remainder of [#119](#119), all three from *The Matrix Defragged v2*.
+
+**1. Overwatch has two triggers; we implement one** (MDF p.22):
+
+> "Overwatch is tracked on the Security Sheaf of the grid or host system in which a decker prompts an
+> action leading to any of the following conditions: **Failing a test using the Hacking skill** ·
+> **Crashing an icon without Suppressing it**."
+
+`SR3EActor._incrementOverwatch` is called from the two failed-test paths and nowhere else, so crashing
+an icon in cybercombat is currently free.
+
+**2. The Suppression utility is the way out of it** (MDF p.26):
+
+> "Deckers who crash an icon while running Suppression in an active utility slot, may degrade 1 point
+> of the utility's rating, to avoid accruing Overwatch when their actions result in the crash of an
+> enemy icon."
+
+It is in the book's program list and in the MDF program pack; no code reads it. Note the cost — the
+utility **degrades by a point**, so this is a choice, not a free pass.
+
+**3. The Security Sheaf is more than a 10-box track** (MDF p.22-23): ten **Trigger Steps**, each able
+to hold IC that the host deploys when Overwatch reaches it — *"Triggered IC activate (rolling into
+initiative) at the top of the next Combat Phase (-10 from an IC's Initiative for each phase that has
+already transpired)"*. The book prints a worked sheaf (System Sweep, Authenticator-(4), Alert,
+Barrier-(6) + Tracker-(4), Killer-(6), Data Worm-(6), Convergence). The host sheet has the track and
+the Convergence box, and nothing to stock.
+
+⚠ **Stocking is bounded by memory** — *"so long as the total Mp size of the assigned resources are
+less than the host's available Memory (generally System Rating x500Mp)"*, and Gray/Black IC need the
+Mainframe Support module. Any implementation should report that, not enforce it.
+
+> **Progress (2026-11-07, branch `claude/hacking-module-assessment-628159`):** parts 1 and 2 are built — the IC
+> wound card offers a GM-only **💥 crashed** button; its dialog names the host and decker and applies +1 Overwatch,
+> or degrades Suppression by 1 instead (`scripts/data/overwatch-crash.mjs`). Part 3: the sheaf's stocking, activation and combatants already existed (host sheet, `sheaf-activate-btn`); the
+> prompt now also reports the −10-per-elapsed-phase Initiative offset and the Memory / Gray-Black limits
+> (`scripts/data/sheaf-rules.mjs`, MDF p.23-24). Still open: applying the offset to the combatant's initiative
+> (waits on the maintainer's ruling), a tenth step row for Convergence, stocking summary on the host sheet.
+> Decided with [the hacking-module assessment](audit/hacking-module-assessment.md): the Matrix turn flow is built natively.
+
+> **IC Memory (2026-11-08):** the sheaf's Mp limit reads `memoryRequired` from IC, and the `sr3e-mdf-ic` agents carried 10–30 Mp
+> (and five wrong gradings). The book's rule is **Rating² × Final Multiplier** (MDF p.33, pp.40-44); the pack and `matrix.md`
+> are corrected, `tests/ic-memory.test.mjs` pins them, and migration 0.9.0 (`ic-book-fixes.mjs`) fixes IC and hosts already
+> in worlds — table in [the audit](audit/matrix-defragged-audit.md). The Killer / Sparky / Ripper damage and notes are
+> [#292](#292).
+>
+> **Matrix generator (2026-11-08, built, not yet run live):** the Actors-directory buttons and dialog are in. **Live check**
+> (mcp-api, Defragged then Orthodox world): (1) click 🎲 Generate Host — the dialog shows rolled numbers; changing the rating
+> moves the tier and IC count; Re-roll changes them; Cancel creates nothing. (2) Create — a host appears with the default
+> map, the right tier colour, Memory = rating × 500, and stocked IC whose Mp sum is `memoryUsed`. (3) 🎲 Test Scenario — a
+> host, IC in Trigger Steps 1…n, and a decker in VR-Hot listed in the host's Active Users with a Hacking Pool. (4) Orthodox
+> world: the dialog shows code/difficulty/SV/subsystems; Create writes them; the scenario adds a Probe and a logged-in
+> decker. (5) Delete the generated actors (flag `generated`). The active GM's tab must be reloaded first. **Open:** Orthodox
+> IC proposals, and the 10-row sheaf with Convergence.
+>
+> **The three gaps (2026-11-19, branch `claude/matrix-gaps-0-9-0`):** built — Orthodox play hosts get IC and Trigger Steps
+> (`orthodox-sheaf.mjs`, SR3 p.211-212; the maintainer chose the ramped rating, the alert ladder and rolling the steps); the Defragged
+> sheaf has ten rows with Convergence as the tenth (`sheaf-steps.mjs`, MDF p.23-24, migration 0.9.0); a crash offers Dumpshock on both
+> rulesets (`dump-shock.mjs`, MDF p.26-27), and Tortoise/AR users are now immune as the book says. 18 mutants (crash, sheaf, Dumpshock,
+> Orthodox sheaf); live steps in TESTING.md §18. **Still open:** Black IC (the Orthodox IC sheet has no Black type), a stocking summary on
+> the host sheet, and applying the sheaf's −10/phase offset automatically (the maintainer chose "offer on the card").
+
+> **Closed 2026-11-30** (branch `claude/defragged-host-run-f1c54a`, with the host run, TODO 120): the Sheaf card offers the triggered
+> IC's Initiative offset in an editable field the activate button reads; the host sheet shows a stocking summary (MDF p.24); Orthodox
+> **Black IC** (lethal / non-lethal, SR3 p.230 — the decker's own Resistance Test, Hardening off the Power, the jack-out rule) in
+> `data/orthodox-black-ic.mjs`. Tests `orthodox-black-ic`, `host-run-wiring`; 2 mutants; TESTING §102-103.
+
+**Shape:** the crash trigger and Suppression are small and self-contained — do them first. The sheaf
+is a host-sheet feature (a list of steps, each with IC and a rating) and is worth its own pass.
 
 ## 129. ✅ Cybersystem damage — Essence slots and the Wound Effect Table (M&M pp.126-128)
 
@@ -8076,6 +8147,18 @@ the `smartgun` / `laserSight` flags are switched on by an installed mod; the fre
 2026-10-27) and its clear matches are `integral` mods, shown and never counted. Cannon Companion's Firearm Customization (CC p.78
 onward) is [#279](TODO.md#279); the remainders are #276's open list.
 
+## 275. ✅ The derived Hacking Pool follows the world's Matrix ruleset — **DONE, merged in `f12ae543`**
+
+Live check 2026-10-26: `system.derived.hackingPool` always used Defragged's INT + ⌊MPCP÷3⌋ (MDF p.11) for an equipped deck,
+and SR3 core's ⌊(INT+MPCP)÷3⌋ (**SR3 p.207**) only through the `orthodoxDeck` fields — so the Combat Decker sample showed
+**7** where the core book gives **4**. The maintainer's decision: follow the world's Matrix ruleset setting.
+**Built on branch `claude/jolly-allen-bb4fcd`** (a feature; not yet merged): `scripts/data/hacking-pool.mjs`
+(`HackingPool.core / forRuleset / mpcpFor / figure`); the actor derives one pool; `orthodoxHackingPool` is gone and every
+consumer reads `availableHackingPool`; tests `hacking-pool`, 3 mutants; TESTING §76 and §75 corrected.
+
+> **Closed 2026-11-30** (branch `claude/defragged-host-run-f1c54a`, TODO 120 scope): merged to main in `f12ae543`; no
+> `orthodoxHackingPool` remains in `scripts/`, and `tests/hacking-pool.test.mjs` guards it.
+
 ## 277. ✅ Gas vents can't simply be taken off — **requested 2026-10-27** · built `f955968c`
 
 The maintainer, while testing TODO 276: *"Gas vents shouldn't be removeable or if removed should have a cost associated with it.
@@ -8220,6 +8303,28 @@ rules files are `release-and-process.md` (preflight, releases, manifest URLs, th
 `packs-and-migrations.md`, `chat-cards.md` (open steps, two-corner cards) and `data-model.md` (fields, item types,
 weapon codes, key methods). The digest indexes all four. `tests/claude-md-slim.test.mjs` fails if a moved heading
 goes missing, comes back to `CLAUDE.md`, or a summary is dropped.
+
+## 292. ✅ The Killer, Sparky and Ripper IC: damage and notes follow the old gradings — **DONE 2026-11-30**
+
+Found 2026-11-08 matching `sr3e-mdf-ic` against MDF pp.40-44 (see [#128](#128)). The grading and Mp are corrected; the
+**damage and notes text were authored from the old gradings** and were left alone, because the damage model is the
+maintainer's to settle:
+
+- **Killer** — the pack says Black, "lethal biofeedback… physical damage in hot-sim VR", `6S`. The stat block (p.42) is **Gray**,
+  Final Multiplier ×8, with Utilities `Armor-(Rating), Attack [(Rating)S Overload]` and no Biofeedback.
+- **Sparky** — the pack says Gray, `6S Stun`. The stat block (p.44) is **Black**, ×26, with `Attack-[(Rating)L Overload],
+  Attack:Killjoy-[(Rating)S Biofeedback], Lock-On-(Rating)`.
+- **Ripper** — Black as the pack has it (p.43, ×6), but `6D` does not follow from `Attack-[(Rating)L Overload],
+  Attack:Nosebleed-[(Rating)L Biofeedback]`.
+
+Every IC's `damage` should be re-read from its own stat block the same way (the Overload / Biofeedback split and which
+track each hits, MDF p.26), with the notes text rewritten to match. Take it to the maintainer one IC at a time, with the page.
+
+> **Done 2026-11-30** (branch `claude/defragged-host-run-f1c54a`): the maintainer settled Killer, Ripper, Sparky, ARis, Authenticator,
+> Blaster and Crippler one at a time, then ruled **"we should always be matching the MDF book"** for the rest. Every agent's `damage`
+> is its Attack utility as Overload; Ripper and Sparky gain `biofeedbackDamage` (new field), offered by the IC attack dialog and
+> resisted with Willpower, no armour (ruling — the book names no roll). Notes lead with the stat block. `scripts/data/ic-damage.mjs`,
+> `tests/ic-damage.test.mjs`, 3 mutants, migration 0.10.0, TESTING §101.
 
 ## 296. ✅ Audit every 3e book's text layer against OCR, base books first — **requested 2026-11-08** · done 2c1a370e
 
