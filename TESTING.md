@@ -4066,6 +4066,22 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] A spirit summoned under 0.9.1 (neon icon) takes its type's portrait on the next world load; a spirit whose art a GM changed keeps it.
 - [ ] All eighteen types (four elementals; forest, river, wind, field, city, desert, mountain, swamp, hearth, prairie, mist, storm, lake, sea) show a portrait, none the neon fallback.
 
+## 99. 👁 How visibly armed — header badge and the Perception scan (TODO 321, SR3 p.45, p.231-232, p.112)
+
+**Prerequisites:** two NPCs and a PC on one scene: one with a stowed Katana (Concealability 3) and a Knife (8), one with a
+weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (new class, follow-up kind, hooks).
+
+- [ ] Every character/NPC sheet header shows a badge: the lowest-Concealability carried weapon ("Katana — Concealability 3"); a
+      readied weapon wins over any number ("— drawn, plain sight"); nothing carried reads "No weapon carried". Armour, fists and
+      stashed weapons do not count. Toggling the weapon's ready state or storing it changes the badge on re-render.
+- [ ] As Player2 (owner) the badge is on their own sheet; an observer-only sheet shows none.
+- [ ] **Scan** (beside the badge) opens a dialog: dice = Intelligence (+Enhanced Perception), a modifiers box, the token count.
+      Roll: after any explosion a whispered card lists each noticed token with its successes against its own TN; the drawn-weapon
+      token is "in plain sight"; the unarmed token is never listed.
+- [ ] A red ring appears on the noticed tokens for the observer's owners and the GM, not for a non-owner player (check with
+      Player3 when not the owner). **Clear rings** removes it on that client; so does a new scan and a scene change.
+- [ ] Nothing is written to any item, token or actor.
+
 ## 100. 💻 IC damage from the stat blocks (TODO 292, branch `claude/defragged-host-run-f1c54a` — MDF pp.40-44, p.26; Defragged world; FULL restart: a data-model field)
 - [ ] Open a Killer, a Ripper and a Sparky from **sr3e-mdf-ic**: Damage Code reads 6S / 6L / 6L; the new **Biofeedback** field reads — / 6L / 6S; the notes' first line is the stat block (utilities, specials, page).
 - [ ] An IC copied into the world before 0.10.0 still holding "6S Stun" (Blaster) shows **6L** after the migration; one a GM edited (e.g. 7S) is untouched.
@@ -4117,18 +4133,3 @@ deploy one IC from the host sheet. Reload the active GM's tab first.
 - [ ] Click an IC (diamond or list name) → its sheet opens. GM: ⚔ beside a deployed IC → that IC's own attack dialog; nothing rolls
   until it is confirmed. The map itself never posts a chat card or changes a document.
 - [ ] **📢 Show map** posts a card; a player (Player2) clicks 🗺 Open the host map and sees the same map (no ⚔ buttons).
-## 99. 👁 How visibly armed — header badge and the Perception scan (TODO 321, SR3 p.45, p.231-232, p.112)
-
-**Prerequisites:** two NPCs and a PC on one scene: one with a stowed Katana (Concealability 3) and a Knife (8), one with a
-weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (new class, follow-up kind, hooks).
-
-- [ ] Every character/NPC sheet header shows a badge: the lowest-Concealability carried weapon ("Katana — Concealability 3"); a
-      readied weapon wins over any number ("— drawn, plain sight"); nothing carried reads "No weapon carried". Armour, fists and
-      stashed weapons do not count. Toggling the weapon's ready state or storing it changes the badge on re-render.
-- [ ] As Player2 (owner) the badge is on their own sheet; an observer-only sheet shows none.
-- [ ] **Scan** (beside the badge) opens a dialog: dice = Intelligence (+Enhanced Perception), a modifiers box, the token count.
-      Roll: after any explosion a whispered card lists each noticed token with its successes against its own TN; the drawn-weapon
-      token is "in plain sight"; the unarmed token is never listed.
-- [ ] A red ring appears on the noticed tokens for the observer's owners and the GM, not for a non-owner player (check with
-      Player3 when not the owner). **Clear rings** removes it on that client; so does a new scan and a scene change.
-- [ ] Nothing is written to any item, token or actor.
