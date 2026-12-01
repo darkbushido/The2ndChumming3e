@@ -13,7 +13,7 @@
       "sizeMp": 0,
       "multiplier": 3,
       "degradable": false,
-      "description": "<p>Purges a cyberdeck or Matrix enabled device of an Infiltrating IC Agent. Takes hours equal to rating of infiltrator. Can only purge infiltrators up to its rating.</p><p><strong>Function:</strong> Anti-Infiltration</p>",
+      "description": "<p>Purges a cyberdeck or Matrix enabled device of an Infiltrating IC Agent. Takes hours equal to rating of infiltrator. Can only purge infiltrators up to its rating.</p><p><strong>Function:</strong> Anti-Infiltration</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.29): A Matrix Defragged program — effect: Purge IC, multiplier 3. The text above says what it does.</p><p><strong>In this system:</strong> Automated: Matrix Defragged only. Its size in Mp is Rating² × its multiplier (Program Size Table, MDF p.33). By hand: applying its effect to the prompt it names — the GM and decker add the TN change, soak or other result.</p></div>",
       "associatedPrompt": "",
       "effect": "Purge IC",
       "bookPage": "matrix-defragged.29"

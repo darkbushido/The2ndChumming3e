@@ -497,7 +497,7 @@
         "availability": "Always",
         "streetIndex": "1",
         "bookPage": "sr3.287",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.287): Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. Ratings for computers and memory are in Mp.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -533,7 +533,7 @@
         "availability": "5/72hrs",
         "streetIndex": "1.5",
         "bookPage": "sr3.292",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): Electronic countermeasures: a jammer or white-noise unit fouls radio or audio nearby; ECCM is the counter that cuts through it. The two are opposed by Rating.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "3P-U"
       },
       "effects": [],
@@ -569,7 +569,7 @@
         "availability": "5/48hrs",
         "streetIndex": "2",
         "bookPage": "sr3.290",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.290): Radio, link or sensor gear. The Rating is its range, power or signal strength; it joins the user to a device or extends a signal, and is opposed by the Rating of any jamming.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "8P-U"
       },
       "effects": [],
@@ -604,7 +604,8 @@
         "streetIndex": "1",
         "bookPage": "sr3.304",
         "notes": "",
-        "legality": "Legal"
+        "legality": "Legal",
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A slap patch — a drug applied through the skin by pressing it on. Its effect is on its entry, and it acts the turn it is applied. <em>(SR3 p.304)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked; the 🩹 Healing flow offers it where the book uses it (SR3 pp.125-129, 304-305) and rolls the medic's Biotech test against the First Aid Table — nothing applies until the buttons are clicked. By hand: everything else it does at the table — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -712,7 +713,8 @@
         "bookPage": "cc.10",
         "notes": "<p>8L, +1 Reach</p>",
         "hands": 1,
-        "legality": "8-C"
+        "legality": "8-C",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.10): Damage is treated like flechette: against armour it is (STR+1)M Stun, resisted with Ballistic or double Impact. A club: blunt, usually Stun damage. Damage (STR+1)M Stun; Reach 1; Concealability 5. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Clubs. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -845,7 +847,8 @@
         "streetIndex": "2",
         "bookPage": "sr3.304",
         "notes": "",
-        "legality": "Legal"
+        "legality": "Legal",
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A slap patch — a drug applied through the skin by pressing it on. Its effect is on its entry, and it acts the turn it is applied. <em>(SR3 p.304)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked; the 🩹 Healing flow offers it where the book uses it (SR3 pp.125-129, 304-305) and rolls the medic's Biotech test against the First Aid Table — nothing applies until the buttons are clicked. By hand: everything else it does at the table — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1010,7 +1013,7 @@
         "cost": 900,
         "streetIndex": ".75",
         "bookPage": "sr3.284",
-        "notes": "",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Body armour: Ballistic 5 / Impact 3. Concealability 6. Ballistic counts against bullets and shrapnel, Impact against blows and falls.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1182,7 +1185,7 @@
         "availability": "6/48hrs",
         "streetIndex": "2",
         "bookPage": "sr3.290",
-        "description": "<p><strong>Mag:</strong> 20x</p>",
+        "description": "<p><strong>Mag:</strong> 20x</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.290): Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. The printed entry gives any numbers (Strength rating, depth, duration, Power).</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1281,7 +1284,7 @@
         "skill": "Unarmed Combat",
         "attribute": "strength",
         "concealability": "9",
-        "reach": "-",
+        "reach": "0",
         "damage": "(STR-1)M Stun",
         "extraDamage": "7S Stun",
         "shock": true,
@@ -1293,7 +1296,8 @@
         "bookPage": "sr3.275",
         "notes": "SR3 p.275 prints the damage as \"(STR - 1)M Stun +7S Stun\": the glove's fist damage is (STR - 1)M Stun (the Damage field) and the gloves deliver an extra +7S Stun (the Extra Damage field), which the melee result resists separately, with Impact armour at half (SR3 p.124). Eight discharges, then a 1-hour recharge (p.276) - not tracked.",
         "hands": 0,
-        "legality": "5-B"
+        "legality": "5-B",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 pp.275-276, p.124): The fist drops to (STR−1)M Stun and each hit adds an extra 7S Stun; 8 discharges, then an hour to recharge. Halves Impact armour against the shock. An unarmed-combat aid worn on the hand. Damage (STR-1)M Stun; Reach 0; Concealability 9. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Automated: the extra 7S Stun posts its own Resist button, and a hit stuns the target. By hand: counting discharges. Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1336,7 +1340,8 @@
         "isAoE": true,
         "blast": "",
         "areaEffect": "Anyone facing it takes +4 to target numbers (+2 with flare compensation); it negates poor or no lighting modifiers but adds its own +2 from the strobing.",
-        "hands": 1
+        "hands": 1,
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): A blinding flash: +4 to the target numbers of anyone facing it (+2 with flare compensation); it also cancels bad-light modifiers while adding its own +2. A thrown grenade: it scatters if it misses, then blasts an area. Damage Special; Concealability 12.</p><p><strong>In this system:</strong> By hand: the blinding modifiers. Throw it from the sheet: a miss scatters first, then everyone inside the blast defends and resists; a grenade with no Damage Code (smoke, gas, flash) leaves a Region on the map. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,

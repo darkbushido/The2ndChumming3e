@@ -19,7 +19,8 @@
       "bookPage": "cc.13",
       "notes": "",
       "hands": 2,
-      "legality": "5P-D"
+      "legality": "5P-D",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.13): A bow: its rating is the Strength needed to draw it; the arrow does the damage. Damage 10M; Concealability 2.</p><p><strong>In this system:</strong> Roll it from the sheet (Projectile Weapons): the target-number window adds range and visibility. With ammunition tracking on, one arrow or bolt is nocked at a time (↻ Reload) and firing spends it. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div><p><strong>Book row</strong> (CC p.13): STR Min 2+, damage (STR Min + 4)M, price 120¥ × STR Min. This document is the bow at the STR Min shown; its damage and price are that formula worked out.</p>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/projectile-bow.svg"

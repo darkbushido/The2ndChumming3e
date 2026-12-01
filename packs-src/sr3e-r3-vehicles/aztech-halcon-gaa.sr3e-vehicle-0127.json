@@ -13,7 +13,7 @@
       "bookPage": "r3.179",
       "seating": 1,
       "stallSpeed": 150,
-      "notes": "Gas Enviroseal, 2 External Fixed Hardpoints, 7 External Missile Mounts, Thermal Baffles 4 (factored in), ECM 9, ECCM 9, 3 Medium Launch Control Systems | Alt-mode Speed/Accel: 150(1800)/80 | Seating: 1e",
+      "notes": "Gas Enviroseal, 2 External Fixed Hardpoints, 7 External Missile Mounts, Thermal Baffles 4 (factored in), ECM 9, ECCM 9, 3 Medium Launch Control Systems | Alt-mode Speed/Accel: 150(1800)/80 | Seating: 1e\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.179): A fixed-wing aircraft. As printed: Handling 5, Speed 1800, Accel 80, Body 7, Armor 12, Signature 6, Autonav 4, Sensor 9, Cargo 3, Load 2600. Seats 1. Cost 4,500,000¥, availability NA.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

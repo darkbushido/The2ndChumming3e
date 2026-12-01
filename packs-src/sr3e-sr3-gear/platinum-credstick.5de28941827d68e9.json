@@ -23,7 +23,7 @@
       "availability": "1/24hrs",
       "streetIndex": "1",
       "bookPage": "sr3.239",
-      "description": "",
+      "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.239): A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. A forged stick works until someone checks it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality. Nuyen are tracked on the character sheet, not on the stick — a stick is a prop. By hand: the balance, the lock and any forged identity.</p></div>",
       "legality": "Legal"
     }
   },

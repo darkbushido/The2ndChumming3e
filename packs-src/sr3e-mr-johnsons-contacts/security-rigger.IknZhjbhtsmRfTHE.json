@@ -406,7 +406,7 @@
         "bookPage": "sr3.298",
         "grade": "Standard",
         "rating": null,
-        "description": ""
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> The brain's socket for chips and data: a datajack links to computers and decks by cable; a chipjack seats skill and knowsoft chips; memory stores data in the head (rated in megapulses); a data lock is the code that protects it. <em>(SR3 p.298)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); flag DJK is recorded for the GM; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -515,7 +515,7 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": null,
-        "description": "Low-light vision"
+        "description": "Low-light vision\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -962,7 +962,7 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": null,
-        "description": "Holds .5 Essence of eye mods free of Essence cost"
+        "description": "Holds .5 Essence of eye mods free of Essence cost\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); capacity 0.5; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1103,7 +1103,7 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": null,
-        "description": "Eliminate glare modifiers",
+        "description": "Eliminate glare modifiers\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "srcgName": "Eyes, Flare Comp"
       },
       "effects": [],
@@ -1143,7 +1143,7 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": null,
-        "description": "Thermographic vision"
+        "description": "Thermographic vision\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1214,7 +1214,7 @@
         "bookPage": "sr3.302",
         "grade": "Standard",
         "rating": 3,
-        "description": "Mods only apply when rigging",
+        "description": "Mods only apply when rigging\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Part of the rigger's remote-control setup: it lets the user control a drone or vehicle, relay its commands, or fuse tactical data into the link. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); vehicle control reaction +6, vehicle initiative +3, VCR level +3 is kept on the item but has no field of its own — by hand; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "srcgName": "Vehicle Ctrl Rig [3]"
       },
       "effects": [],

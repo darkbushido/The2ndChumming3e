@@ -194,7 +194,7 @@ const VEHICLE = {
 };
 // Turret family — every size, anti-air, pop-up and remote kind shares one description.
 for (const n of ['Medium Turret', 'Medium Turret(Anti-Air)', 'Medium Turret(Pop-Up)', 'Mini-Turret(Anti-Air)', 'Mini-Turret(Pop-Up)',
-  'Small Turret(Anti-Air)', 'Small Turret(Pop-Up)', 'Large Turret', 'Large Turret(Anti-Air)', 'Extra-larget Turret', 'Extra-large Turret(Anti-Air)']) {
+  'Small Turret(Anti-Air)', 'Small Turret(Pop-Up)', 'Large Turret', 'Large Turret(Anti-Air)', 'Extra-large Turret', 'Extra-large Turret(Anti-Air)']) {
   VEHICLE[n] = e('R3R pp.140-141', turret, V_MOUNT);
 }
 for (const n of ['Remote Micro Turret', 'Remote Mini Turret', 'Remote Small Turret', 'Remote Medium Turret', 'Remote Large Turret', 'Remote Ex-Large Turret']) {

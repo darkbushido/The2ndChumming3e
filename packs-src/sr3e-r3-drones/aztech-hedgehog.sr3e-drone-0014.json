@@ -12,7 +12,7 @@
       "availability": "16/16 days",
       "seating": 0,
       "bookPage": "r3.172",
-      "notes": "Remote-control interface, Rigger Adaption, 2 Electronics Ports (Rigger Decryption 4 Rigger Protocol Emulation 4 0.2 CF total), Autosoft Interpretation System, Autosoft: Electronic Warfare 5",
+      "notes": "Remote-control interface, Rigger Adaption, 2 Electronics Ports (Rigger Decryption 4 Rigger Protocol Emulation 4 0.2 CF total), Autosoft Interpretation System, Autosoft: Electronic Warfare 5\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.172): A drone — a remote-controlled or autonomous vehicle. As printed: Handling 4, Speed 15, Accel 3, Body 1, Armor 0, Signature 8, Pilot 5, Sensor 4, Cargo 1, Load 16. Cost 200,000¥, availability 16/16 days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of a Driving Test (SR3 p.134), Body and Armor resist damage, Signature and Sensor feed the sensor tests, installed mods (Mods tab) raise the stats. By hand: who is controlling it (a rigger on the remote-control deck, or its own Pilot rating) and the damage track — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

@@ -23,7 +23,8 @@
       "isAoE": true,
       "hands": 2,
       "smartgun": false,
-      "laserSight": false
+      "laserSight": false,
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SotA2064 pp.34-35): A briefcase holding one HE rocket, armed by twisting the handle and fired from the nameplate, on M79B1 LAW stats at half range. A missile launcher: fires a missile that blasts an area. Damage (As Briefcase Rocket); fires single-shot; holds 1; Concealability 6. Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Gunnery). It is an area attack: the blast scatters first, then everyone in the circle defends. Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

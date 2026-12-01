@@ -1,0 +1,31 @@
+{
+  "_key": "!items!59a2bfd785ecd9cf",
+  "doc": {
+    "_id": "59a2bfd785ecd9cf",
+    "name": "Sony CB5000 Cybercam",
+    "type": "gear",
+    "img": "systems/The2ndChumming3e/styles/icons/gear-camera.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-default-gear",
+        "upstreamCategory": "Surveillance and Security"
+      }
+    },
+    "system": {
+      "quantity": 1,
+      "category": "Surveillance and Security",
+      "concealability": "-",
+      "rating": null,
+      "cost": 2700,
+      "weight": 5.5,
+      "availability": "5/72hrs",
+      "streetIndex": "2",
+      "bookPage": "sr3.292",
+      "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
+      "legality": "Legal"
+    }
+  },
+  "embedded": {}
+}

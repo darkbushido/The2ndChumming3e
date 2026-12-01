@@ -38,6 +38,11 @@ import { dirname, join } from 'node:path';
 import { copyPacks } from './lib/pack-copy.mjs';
 import { readSourceDir, writeSourceDir, rebuildPack } from './lib/pack-source.mjs';
 import { AmmoStock } from '../scripts/data/ammo-stock.mjs';
+// A prepacked clip's Concealability takes SR3 p.281's footnote (the maintainer's 0.9.2 ruling).
+import { clipConceal, penalty as clipPenalty } from '../scripts/data/clip-conceal.mjs';
+import { avClipCost, FORMULA_NOTES } from '../scripts/data/book-corrections-092.mjs';
+// Belted ammunition adds rounds/100 to the Availability — SR3 p.281's second footnote (the maintainer's 0.9.2 ruling).
+import { beltAvailability, beltRounds, looseName } from '../scripts/data/belt-availability.mjs';
 import { PLAYABLE_EDITIONS, SOURCE_BOOKS } from '../scripts/config.js';
 // The system's own rating reader — the name, then GEAR_RATINGS — so a generated item agrees with
 // `itemRating`, migration 0.5.2 and `tools/patch-name-ratings.mjs`, which would otherwise fill it later.
@@ -49,6 +54,7 @@ import { ModFor } from '../scripts/data/mod-for.mjs';
 import { replaceFamilies } from './lib/collapsed-mods.mjs';
 import { fillLegality } from './lib/legality-fill.mjs';
 import { ModEffects } from '../scripts/data/mod-effects.mjs';
+import { WeaponDescriptions } from '../scripts/data/weapon-descriptions.mjs';
 import { ModDescriptions } from '../scripts/data/mod-descriptions.mjs';
 
 /**
@@ -189,7 +195,7 @@ function rowDoc(row, category, edition) {
   if (!EDITION_BOOKS[edition].includes(book)) return null;
   const type = type0 === 'ammunition' && /^spare clip/i.test(name) ? 'gear' : type0;
   const base = {
-    _id: idFor(`${GENERATOR}|${book}|${type}|${normName(name)}`), name, type, img: null,
+    _id: idFor(`${GENERATOR}|${book}|${type}|${normName(name)}`), name: BOOK_RENAMES[name] ?? name, type, img: null,
     effects: [], folder: null, flags: { The2ndChumming3e: { generatedBy: GENERATOR, upstreamCategory: category } },
   };
   // `cost` is an INTEGER field on every item type — a fractional book price (".5") would fail
@@ -216,7 +222,7 @@ function rowDoc(row, category, edition) {
     const rating = named ?? (ratingCol && ratingCol > 0 ? ratingCol : null) ?? knownRating(name);
     const more = extras(row, ['Concealability', 'Rating', 'Weight', 'Availability', 'Cost', 'Street Index']);
     return { ...base, book, system: { quantity: 1, category, concealability: String(row.Concealability ?? ''), rating: rating ?? null,
-      cost, weight: cellNumber(row.Weight), ...common, description: `${costNote}${more ? `<p>${more}</p>` : ''}${book === 'sr3' ? (BOOK_TEXT[name] ?? '') : ''}` } };
+      cost, weight: cellNumber(row.Weight), ...common, description: `${FORMULA_NOTES[name] ?? costNote}${more ? `<p>${more}</p>` : ''}${book === 'sr3' ? (BOOK_TEXT[name] ?? '') : ''}` } };
   }
   if (type === 'medical') {
     const rating = String(row.Rating ?? '').trim();
@@ -248,7 +254,10 @@ function rowDoc(row, category, edition) {
   if (clip) {
     const ammoType = AmmoStock.typeFromLabel(clip[2]);
     const note = ammoType ? '' : `<p>${clip[2].trim()} rounds — a type this system does not model; its rules are the GM's (${bookPage}).</p>`;
-    return { ...base, book, system: { concealability: String(row.Concealability ?? ''), damage, ammoType: ammoType ?? 'regular',
+    // The `clipConceal` flag tells the 0.9.2 migration this copy is already corrected (scripts/data/clip-conceal.mjs).
+    const flagged = clipPenalty(clip[1]) > 0
+      ? { flags: { The2ndChumming3e: { ...base.flags.The2ndChumming3e, clipConceal: true } } } : {};
+    return { ...base, ...flagged, book, system: { concealability: clipConceal(row.Concealability, Number(clip[1])), damage, ammoType: ammoType ?? 'regular',
       loadMechanism: 'c', countedIn: 'reloads', reloads: 1, roundsPerReload: Number(clip[1]), rounds: 0,
       weight: cellNumber(row.Weight), cost, ...common, notes: note } };
   }
@@ -356,6 +365,83 @@ export function fixAccessories(rows) {
 }
 
 /**
+ * Upstream rows that differ from the CORE BOOK's printed figures, each read against the PDF (0.9.2 rules check,
+ * `audit/rules-check-0.9.2.md`; the ledger section is in each comment). Matched on the upstream `Name` (a string, or a
+ * RegExp over the whole name — a rated family is one row per level) and `BookPage`; `set` replaces cells (or is a function of the row). The world migration that corrects owned copies is
+ * `scripts/data/book-corrections-092.mjs` — keep the two in step (`tests/book-corrections-092.test.mjs`).
+ */
+export const BOOK_FIXES = [
+  // CC p.38 holds the ammunition table (p.36 the rules text, p.37 a full-page illustration): the AV and Capsule rows (ammunition.md).
+  { name: /^\d+-Rnd Clip \(Capsule\)$/, page: 'cc.37', set: { BookPage: 'cc.38' } },
+  // SR3 p.281's rule for AV rounds is 200 per 10 plus 5 for the clip: 20 a round + 5 (the 10-round clip is 205). Upstream
+  // priced the clips of 32 rounds and up below it (a 60-round clip 1,085 where the rule gives 1,205). The maintainer's
+  // ruling (0.9.2 rules check): reprice from the formula. Smaller clips already agree with it and keep upstream's figure.
+  { name: /^\d+-Rnd Clip \(AV\)$/, page: 'cc.37', set: row => {
+    const n = Number(/^\d+/.exec(row.Name)[0]);
+    return n >= 32 ? { BookPage: 'cc.38', Cost: String(avClipCost(n)) } : { BookPage: 'cc.38' };
+  } },
+  // Hi-C Plastic Rounds are Cannon Companion p.38's, not SR3 p.281's (upstream filed the clips under the core book): the
+  // maintainer's ruling moves them to the CC ammunition pack (the derived id includes the book, so the ids change) and gives
+  // them Concealability 9 per 10 (upstream had 8). Clips of 20+ rounds then take SR3 p.281's footnote through clipConceal()
+  // (scripts/data/clip-conceal.mjs).
+  { name: /^\d+-Rnd Clip \(Hi-C\)$/, page: 'sr3.281', set: { Concealability: '9', BookPage: 'cc.38' } },
+  // SR3 p.294 text: a micro flare does 4M (the Survival Gear table, p.295, gives the price).
+  { name: 'Micro Flares', page: 'sr3.295', set: { Damage: '4M' } },
+  // Entertainment table, SR3 p.286 (p.285 has the prose only); the baseline ACT recording is 2 a minute (Full-X is 3 x that).
+  { name: 'Average Baseline ACT Recording', page: 'sr3.285', set: { Cost: '2', BookPage: 'sr3.286' } },
+  ...['Average Baseline Dir-X Rec.', 'Average Full-X ACT Recording', 'Average Full-X Dir-X Recording', 'Music - Disk/Chip',
+    'Music - Playback Unit', 'Music - Quad Speakers', 'Novatech Sandman Sim Deck', 'Sony Beautiful Dreamer Sim Dec', 'Video Disk',
+    'Video Playback Unit', 'Video Screen'].map(name => ({ name, page: 'sr3.285', set: { BookPage: 'sr3.286' } })),
+  // Telecom's row is on SR3 p.287, beside the Table Top (p.286 holds the entertainment table).
+  { name: /^Telecom \(\d+Mp\)$/, page: 'sr3.286', set: { BookPage: 'sr3.287' } },
+  // SR3 p.294: Containment Manacles are Concealability -, weight 5 (upstream crossed the two columns).
+  { name: 'Containment Manacles', page: 'sr3.294', set: { Concealability: '-', Weight: '5' } },
+  // SR3 p.292 Surveillance Countermeasures: both weigh 1.
+  { name: /^Data Encryption System Lv \[\d+\]$/, page: 'sr3.292', set: { Weight: '1' } },
+  { name: /^Dataline Scanner Lv \[\d+\]$/, page: 'sr3.292', set: { Weight: '1' } },
+  // SR3 p.296 prints Concealability 12 on the Knowsoft and Optical Memory Chip rows (upstream left it blank).
+  // SR3 p.296: Knowsoft is 5/4 days and Mp x 150 (upstream had the Datasoft figures); a 3 Mp chip is 450, a 2 Mp one 300.
+  { name: /^KnowSoft (?:Gen|Spec)\.\[\d+\]->$/, page: 'sr3.296', set: row => ({ Availability: '5/4days', Cost: String(Number(row.Memory) * 150), Concealability: '12' }) },
+  // SR3 p.296: Optical Memory Chip is Mp x .5, so the 50 Mp chip is 25.
+  { name: /^Optical Memory Chip \d+MP$/, page: 'sr3.296', set: row => ({ Cost: String(Number(row.Memory) * 0.5), Concealability: '12' }) },
+  // SR3 p.294: PANICBUTTON Hook-Up is Concealability 10, Always.
+  { name: 'PANICBUTTON Hook-Up', page: 'sr3.294', set: { Concealability: '10', Availability: 'Always' } },
+  // SR3 p.306: the Remote Control Deck weighs 3 and has no Concealability.
+  { name: /^Remote Control Deck Rating \[\d+\]$/, page: 'sr3.306', set: { Weight: '3', Concealability: '-' } },
+  // SR3 p.290: the Signal Repeater has no Concealability.
+  { name: /^Signal Repeater \[\d+\]$/, page: 'sr3.290', set: { Concealability: '-' } },
+  // SR3 p.282: Spare Clips weigh .75 and are 2/24 hrs (upstream put the Street Index in Availability).
+  { name: 'Spare Clip', page: 'sr3.282', set: { Weight: '.75', Availability: '2/24hrs' } },
+  // SR3 p.287: the Table Top is Concealability 3.
+  { name: /^Table Top PC \(\d+Mp\)$/, page: 'sr3.287', set: { Concealability: '3' } },
+  // SR3 p.290: the Vidlink Transmitter weighs .5.
+  { name: /^Vidlink Transmitter\[\d+\]$/, page: 'sr3.290', set: { Weight: '.5' } },
+  // SR3 p.250: Narcoject takes effect at the End of that Combat Turn. Its price row is M&M p.158 and its rules M&M p.119
+  // (the maintainer cites both: the price page first).
+  { name: 'Narcoject', page: 'mm.119', set: { Speed: 'End of that Combat Turn', BookPage: 'mm.158,mm.119' } },
+  // Matrix p.169: a retinal scanner is (Rating + 2)/72 hrs (upstream had + 1), Street Index 3.
+  { name: 'Scanner — Retinal (per Rating)', page: 'sr3.302', set: { Availability: '(Rating+2)/72 hrs', 'Street Index': '3' } },
+  // The Dataline XMT Tap is not in SR3 (p.292 has only the Dataline Tap); it is a Shadowrun 2nd Edition item, parked in
+  // archive/sr2/ (the maintainer's 0.9.2 ruling) — so the builder must not write it again.
+  { name: /^Dataline XMT Tap Lv \[\d+\]$/, page: 'sr3.292', drop: true },
+];
+
+/** Apply BOOK_FIXES to the upstream rows. Pure. */
+export function fixBookRows(rows) {
+  return rows.flatMap(({ row, category }) => {
+    const fix = BOOK_FIXES.find(f => row.BookPage === f.page && (typeof f.name === 'string' ? f.name === row.Name : f.name.test(row.Name)));
+    if (fix?.drop) return [];
+    return fix ? [{ row: { ...row, ...(typeof fix.set === 'function' ? fix.set(row) : fix.set) }, category }] : [{ row, category }];
+  });
+}
+
+/**
+ * The book's NAME where upstream misprints it and the id must stay: the id is derived from the upstream name, so an
+ * owned copy keeps its link. SR3 p.292 prints "Sony CB5000 Cybercam" (0.9.2 rules check, general-gear.md #245).
+ */
+export const BOOK_RENAMES = { 'Sony CB500 Cybercam': 'Sony CB5000 Cybercam' };
+
+/**
  * The Matrix book's Miscellaneous Component Table (Matrix p.169), filed upstream under core `sr3.302` (the bodyware page).
  * The maintainer's ruling (2026-10-27): the Matrix book is a default book, and Matrix Defragged points to this table (pp.167-169).
  * The cyberware rows that share the bogus page (hand blade, razors, spur) are not Matrix gear. Pure.
@@ -374,7 +460,7 @@ function rowsByCategory(file) {
       for (const x of Object.values(o)) if (x && typeof x === 'object') walk(x); } };
     walk(v);
   }
-  return retagMatrixComponents(dropArmorRows(fixAccessories(splitImagingScopes(out))));
+  return retagMatrixComponents(dropArmorRows(fixBookRows(fixAccessories(splitImagingScopes(out)))));
 }
 
 const VARIANT_FIELDS = ['Rating', 'Cost', 'Weight', 'Concealability', 'Damage', 'Ballistic', 'Impact', 'Availability'];
@@ -528,6 +614,16 @@ export async function plan(manifest, shippedNames) {
       g.docs = [...entries.values()];
     }
   }
+  // Belted ammunition: the loose rounds' Availability plus rounds/100 (SR3 p.281's footnote, the maintainer's 0.9.2 ruling).
+  // The base is the sibling "… Rnds" document of the same pack; the `beltAvail` flag tells the migration the copy is done.
+  for (const [, g] of byPack) for (const d of g.docs) {
+    const loose = looseName(d.name);
+    if (d.type !== 'ammunition' || !loose) continue;
+    const base = g.docs.find(x => x.type === 'ammunition' && x.name === loose)?.system.availability;
+    if (!base) continue;
+    d.system.availability = beltAvailability(base, beltRounds(d.name));
+    d.flags = { ...d.flags, The2ndChumming3e: { ...d.flags.The2ndChumming3e, beltAvail: true } };
+  }
   // The books' Legality Codes (2026-10-25, `scripts/data/legality-table.mjs`) — here, so a regeneration keeps them.
   for (const [pack, g] of byPack) for (const d of g.docs) fillLegality(pack, d);
   // What the mods change (TODO 276, `scripts/data/mod-effects.mjs`) — here too, for the same reason. Fills blanks.
@@ -536,6 +632,9 @@ export async function plan(manifest, shippedNames) {
     if (delta) for (const [path, value] of Object.entries(delta)) setPath(d, path, value);
     // What each weapon accessory does at the table and in this system (TODO 320).
     if (d.system && 'description' in d.system) d.system.description = ModDescriptions.withNote(d);
+    // What each weapon, round and grenade is and does (0.9.2): fills a blank description only.
+    const w = WeaponDescriptions.fixItem(d);
+    if (w) d.system.description = w['system.description'];
   }
   report.written = {};
   for (const [, g] of byPack) for (const d of g.docs) bump(report.written, `${g.book} ${d.type}`);

@@ -23,7 +23,7 @@
       "availability": "Restricted",
       "streetIndex": "NA",
       "bookPage": "sr3.287",
-      "description": "",
+      "description": "<p><strong>Price:</strong> the book prints Restricted for both the cost and the Availability (SR3 p.287), so there is no figure to store; Cost is left at 0 and the GM sets the price.</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.287): A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. A forged stick works until someone checks it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality. Nuyen are tracked on the character sheet, not on the stick — a stick is a prop. By hand: the balance, the lock and any forged identity.</p></div>",
       "legality": "Legal"
     }
   },

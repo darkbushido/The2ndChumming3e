@@ -15,7 +15,8 @@
       "availability": "NA",
       "streetIndex": "0,00",
       "bookPage": "twl.131",
-      "notes": ""
+      "notes": "",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (TWL pp.131-132): A 2 m segmented arm on a rigged system, run with Mechanical Tentacle Operations; one arm attacks at a time, grapple then strike; Strength 8. A vehicle-mounted mechanical tentacle: Damage 8M; mode SA; NA rounds/charges; 20 kg. Damage Codes with a D or (AV) are scaled for vehicles and structures.</p><p><strong>In this system:</strong> By hand: the grapple and the arm's own Body 3, Armour 1. Fit it to a vehicle on its mount (the weapon links to the mount's recoil handling); the gunner or rigger rolls from the vehicle sheet. It keeps its own AV box in the vehicle damage dialog and has no clip/reload — the GM tracks ammunition. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

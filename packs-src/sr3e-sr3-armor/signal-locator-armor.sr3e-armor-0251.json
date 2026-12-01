@@ -14,7 +14,7 @@
       "cost": 1000,
       "streetIndex": "2",
       "bookPage": "sr3.284",
-      "notes": "",
+      "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): A locator beacon or radio link built into the armour: other equipment can find the wearer, or the wearer can call out, within its Rating's range.</p><p><strong>In this system:</strong> Automated: installed on armour (🔧 list) it changes the armour's Concealability, weight, cost and Availability by its own figures, and a protection against fire, cold, electricity or chemicals is a note for the GM on the soak card. By hand: the protective effect itself.</p></div>",
       "modFor": "armor",
       "rating": 1,
       "legality": "Legal"

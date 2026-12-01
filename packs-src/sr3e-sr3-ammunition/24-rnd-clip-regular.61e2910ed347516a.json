@@ -10,11 +10,12 @@
     "flags": {
       "The2ndChumming3e": {
         "generatedBy": "build-default-gear",
-        "upstreamCategory": "Ammunition"
+        "upstreamCategory": "Ammunition",
+        "clipConceal": true
       }
     },
     "system": {
-      "concealability": "8",
+      "concealability": "7",
       "damage": "-",
       "ammoType": "regular",
       "loadMechanism": "c",
@@ -28,7 +29,8 @@
       "streetIndex": ".75",
       "bookPage": "sr3.281",
       "notes": "",
-      "legality": "As Weapon"
+      "legality": "As Weapon",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 24 rounds per clip.</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

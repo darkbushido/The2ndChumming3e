@@ -7,10 +7,10 @@
     "img": "systems/The2ndChumming3e/styles/textures/vehicles-default.webp",
     "system": {
       "cost": 1000,
-      "availability": "6/42hrs",
+      "availability": "16/14days",
       "streetIndex": "2.5",
       "installEquipment": "Weapon Kit",
-      "installTime": "24 hrs/Vehicle B/R(4)",
+      "installTime": "12 hrs/Weapon B/R(4)",
       "cfCost": "0",
       "load": "1",
       "bookPage": "r3.136",

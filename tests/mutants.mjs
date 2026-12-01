@@ -26,6 +26,8 @@
 
 const { LEGALITY: LEGALITY_TABLE } = await import('../scripts/data/legality-table.mjs');
 const { SPELL_CORRECTIONS: SPELL_FIXES_FOR_MUTANT } = await import('../scripts/data/spell-book-fixes.mjs');
+const GEAR_DESC_FOR_MUTANT = await import('../scripts/data/gear-descriptions.mjs');
+const BOOKFIX_FOR_MUTANT = await import('../scripts/data/book-corrections-092.mjs');
 const OWCRASH = { module: '../scripts/data/overwatch-crash.mjs', klass: 'OverwatchCrash' };
 const SHEAFRULES = { module: '../scripts/data/sheaf-rules.mjs', klass: 'SheafRules' };
 const DUMPSHOCK = { module: '../scripts/data/dump-shock.mjs', klass: 'DumpShock' };
@@ -5304,6 +5306,118 @@ export const MUTANTS = [
     module: '../scripts/data/deck-design.mjs', klass: 'ProgramDesign', method: 'agentMultiplier',
     was:    'an agent\'s skillsofts added nothing to its multiplier (MDF p.37: +1 each)',
     impl:   ({ utilities = [] } = {}) => 1 + utilities.reduce((s, u) => s + u.multiplier, 0),
+  },
+  {
+    id:     'weapon-description-overwrites-gm-text',
+    suite:  'weapon-descriptions',
+    module: '../scripts/data/weapon-descriptions.mjs', klass: 'WeaponDescriptions', method: 'fixItem',
+    was:    'the 0.9.2 weapon-description migration filled every known weapon, round and grenade, replacing a description the GM had already written',
+    impl:   item => ({ 'system.description': '<p>overwritten</p>' }),
+  },
+
+  {
+    id:     'ware-note-overwrites-text',
+    suite:  'ware-descriptions',
+    module: '../scripts/data/ware-descriptions.mjs', klass: 'WareDescriptions', method: 'withNote',
+    was:    "the ware note REPLACED the description instead of being appended - the curator's stat line (and a GM's own text) was lost",
+    impl:   () => '<div class="sr3e-ware-note"><p>note</p></div>',
+  },
+
+  {
+    id:     'gear-description-overwrites-gm-text',
+    suite:  'gear-descriptions',
+    module: '../scripts/data/gear-descriptions.mjs', klass: 'GearDescriptions', method: 'fillDelta',
+    was:    'the 0.9.2 gear migration replaced the description (or armour notes) outright instead of appending the note after a GM own text',
+    impl:   item => { const en = GEAR_DESC_FOR_MUTANT.entryOf(item); return en ? { [`system.${en.field}`]: GEAR_DESC_FOR_MUTANT.GearDescriptions.withNote(item, '') } : null; },
+  },
+
+  {
+    id:     'vm-description-overwrites-gm-note',
+    suite:  'vehicle-matrix-descriptions',
+    module: '../scripts/data/vehicle-matrix-descriptions.mjs', klass: 'VmDescriptions', method: 'fillDelta',
+    was:    'the migration refilled a document that already carried a note, replacing a GM-edited one',
+    impl:   d => (d?.system?.notes !== undefined || d?.system?.description !== undefined ? { 'system.notes': 'x' } : null),
+  },
+  {
+    id:     'vm-description-mixes-rulesets',
+    suite:  'vehicle-matrix-descriptions',
+    module: '../scripts/data/vehicle-matrix-descriptions.mjs', klass: 'VmDescriptions', method: 'entryOf',
+    was:    'a Defragged deck or program was described with the Orthodox formulas (SR3 p.207 Hacking Pool, SR3 p.223 sizes)',
+    impl:   d => ({ book: 'SR3 p.207', does: 'Hacking Pool (SR3 p.207); size (SR3 p.223).', sys: 'Automated: x' }),
+  },
+  {
+    id:     'clip-ignores-per-10-footnote',
+    suite:  'clip-conceal',
+    module: '../scripts/data/clip-conceal.mjs', klass: 'ClipConceal', method: 'clipConceal',
+    was:    '0.9.2 rules check: every N-Rnd Clip shipped the per-10 Concealability, ignoring SR3 p.281 "-1 per extra 10 rounds"',
+    impl:   per10 => String(per10 ?? ''),
+  },
+  {
+    id:     'clip-migration-corrects-twice',
+    suite:  'clip-conceal',
+    module: '../scripts/data/clip-conceal.mjs', klass: 'ClipConceal', method: 'fixItem',
+    was:    'a migration that ignores its own flag would take the footnote off an already-corrected clip on every force()',
+    impl:   item => (/^\d+-Rnd Clip/.test(item?.name ?? '') ? { 'system.concealability': '0', 'flags.The2ndChumming3e.clipConceal': true } : null),
+  },
+
+  {
+    id:     'belt-footnote-not-applied',
+    suite:  'belt-availability',
+    module: '../scripts/data/belt-availability.mjs', klass: 'BeltAvailability', method: 'beltAvailability',
+    was:    '0.9.2 rules check: belted ammunition shipped the loose rounds Availability, ignoring SR3 p.281 "add rounds/100"',
+    impl:   base => String(base ?? ''),
+  },
+  {
+    id:     'belt-migration-corrects-twice',
+    suite:  'belt-availability',
+    module: '../scripts/data/belt-availability.mjs', klass: 'BeltAvailability', method: 'fixItem',
+    was:    'a belt migration that ignores its own flag and the GM figure would add the footnote again on every force()',
+    impl:   item => (/Belt (d+)$/.test(item?.name ?? '') ? { 'system.availability': '99/1day', 'flags.The2ndChumming3e.beltAvail': true } : null),
+  },
+  {
+    id:     'book-correction-note-duplicates',
+    suite:  'book-corrections-092',
+    module: '../scripts/data/book-corrections-092.mjs', klass: 'BookCorrections092', method: 'fixItem',
+    was:    '0.9.2 formula-note rows appended their paragraph on every run (the migration is not idempotent) or replaced a GM description outright',
+    impl:   doc => (doc?.type === 'melee' && doc.name === 'Spur' ? { 'system.description': `${doc.system?.description ?? ''}<p>again</p>` } : null),
+  },
+
+
+  {
+    id:     'book-correction-overwrites-gm-edit',
+    suite:  'book-corrections-092',
+    module: '../scripts/data/book-corrections-092.mjs', klass: 'BookCorrections092', method: 'fixItem',
+    was:    '0.9.2 core-book migration: a row fired whatever the copy held, so a GM-typed figure was replaced by the book\'s (and a second run changed it again)',
+    impl:   doc => (doc?.name === 'Camo Jacket (Desert)' && doc.type === 'armor'
+      ? { 'system.ballistic': 5, 'system.impact': 3, 'system.weight': 2, 'system.availability': '5/36hrs', 'system.cost': 1200 } : null),
+  },
+  {
+    id:     'book-correction-ignores-type',
+    suite:  'book-corrections-092',
+    module: '../scripts/data/book-corrections-092.mjs', klass: 'BookCorrections092', method: 'fixItem',
+    was:    '0.9.2 core-book migration: matched on the name alone, so any document sharing a shipped name (a GM\'s own melee weapon called "Whip") was rewritten whatever its type',
+    impl:   doc => {
+      const out = {};
+      for (const r of BOOKFIX_FOR_MUTANT.ROWS.filter(x => x.name === doc?.name)) {   // the real rule, minus the `r.type !== doc.type` guard
+        const cur = BOOKFIX_FOR_MUTANT.valueAt(doc, r.field);
+        if (cur !== undefined && cur !== null && String(cur) === String(r.from)) out[r.field === 'name' ? 'name' : `system.${r.field}`] = r.to;
+      }
+      return Object.keys(out).length ? out : null;
+    },
+  },
+  {
+    id:     'book-correction-overwrites-edited-value',
+    suite:  'book-corrections-092',
+    module: '../scripts/data/book-corrections-092.mjs', klass: 'BookCorrections092', method: 'fixItem',
+    was:    '0.9.2 core-book migration (AV clip prices, Wasp Load, Hi-C pages): fired whatever the copy held, so a GM\'s own price or Load was overwritten — the rule is "only a value still at the shipped figure"',
+    impl:   doc => {
+      const out = {};
+      for (const r of BOOKFIX_FOR_MUTANT.ROWS.filter(x => x.name === doc?.name && x.type === doc?.type)) {   // the real rule, minus the `from` comparison
+        const cur = BOOKFIX_FOR_MUTANT.valueAt(doc, r.field);
+        if (cur !== undefined && cur !== null) out[r.field === 'name' ? 'name' : `system.${r.field}`] = r.to;
+      }
+      return Object.keys(out).length ? out : null;
+    },
   },
 
 ];

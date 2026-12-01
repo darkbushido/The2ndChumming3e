@@ -56,6 +56,13 @@ import { SpiritArt } from './data/spirit-art.mjs';
 import { CharacterPackMerge } from './data/character-pack-merge.mjs';
 import { ModDescriptions } from './data/mod-descriptions.mjs';
 import { SpellDescriptions } from './data/spell-descriptions.mjs';
+import { WeaponDescriptions } from './data/weapon-descriptions.mjs';
+import { WareDescriptions } from './data/ware-descriptions.mjs';
+import { GearDescriptions } from './data/gear-descriptions.mjs';
+import { VmDescriptions } from './data/vehicle-matrix-descriptions.mjs';
+import { ClipConceal } from './data/clip-conceal.mjs';
+import { BookCorrections092 } from './data/book-corrections-092.mjs';
+import { BeltAvailability } from './data/belt-availability.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -861,6 +868,94 @@ const MIGRATIONS = [
      * World items, actors' spells and unlinked tokens; idempotent (the new text is neither blank nor a shipped note).
      */
     fixItem: item => SpellDescriptions.fixItem(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Every pack weapon, melee weapon, grenade, bow, round and vehicle weapon says what it does at the table and what the system automates',
+    /**
+     * The maintainer, 2026-11-24: descriptions on all gear. Rule in `WeaponDescriptions` (`scripts/data/weapon-descriptions.mjs`,
+     * pure, tested) — the same builder `tools/write-weapon-descriptions.mjs` ran over the packs.
+     * FILLS ONLY: a blank description on an item the pack table knows (its book page names a source book). A GM's own text is
+     * never touched. World items, actors' items and unlinked tokens; idempotent (the new text is not blank).
+     */
+    fixItem: item => WeaponDescriptions.fixItem(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Cyberware, bioware, drugs and medical gear say what they do at the table and in this system',
+    /**
+     * `WareDescriptions` (`scripts/data/ware-descriptions.mjs`, pure, tested): one note APPENDED after the existing text —
+     * what the item does (book and printed page) and what the system automates, generated from its own fields. An item that
+     * already carries a note, even one a GM edited, is left alone. World items and every actor's items; idempotent.
+     */
+    fixItem: item => WareDescriptions.fillDelta(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'General gear and armour explain what they do at the table and in this system (TODO NNN)',
+    /**
+     * Every item in the core, Cannon Companion and M&M gear and armour packs gained an "At the table / In this system" note
+     * (`GearDescriptions`, `scripts/data/gear-descriptions.mjs`, pure, tested); an owned copy is its own document, so it gets it here.
+     * APPENDS only — gear to `description`, armour to `notes` — so a GM's text stays above it; an item that already carries a note,
+     * a weapon accessory, a Matrix/MitS item and anything with no book page (a GM's own) is left alone. World items, actors' items
+     * and unlinked tokens; idempotent.
+     */
+    fixItem: item => GearDescriptions.fillDelta(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Vehicles, drones, cyberdecks, programs, agents, IC and hosts explain what they are at the table and in this system (TODO NNN)',
+    /**
+     * Rule in `VmDescriptions` (`scripts/data/vehicle-matrix-descriptions.mjs`, pure, tested). APPENDS only: the existing
+     * `notes` (programs: `description`) stay, and a document that already carries a note (even a GM-edited one) is left alone.
+     * Vehicles, agents, IC and hosts are actors (`fixActor`); cyberdecks and programs are items (`fixItem`). Idempotent.
+     */
+    fixItem: item => VmDescriptions.fillDelta(item),
+    fixActor: actor => VmDescriptions.fillDelta(actor),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Prepacked clips of 20 rounds or more lose 1 Concealability per extra 10 rounds (SR3 p.281)',
+    /**
+     * The maintainer ruled in the 0.9.2 rules check that the Ammunition table's footnote ("-1 Concealability per extra
+     * 10 rounds of ammo", SR3 p.281) applies to every generated "N-Rnd Clip": the packs were corrected, and an owned copy is
+     * its own document. ⚠ **OVERWRITES** — the case is argued in `ClipConceal.fixItem` (`scripts/data/clip-conceal.mjs`):
+     * only builder-made clips without the 0.9.2 `clipConceal` flag, which the update sets. World items, actors' items and
+     * unlinked tokens; idempotent.
+     */
+    fixItem: item => ClipConceal.fixItem(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Belted ammunition adds rounds/100 to its Availability (SR3 p.281)',
+    /**
+     * The maintainer ruled in the 0.9.2 rules check that the Ammunition table's footnote ("Belted ammo: add rounds/100 to
+     * Availability", SR3 p.281) applies to the generated belts. ⚠ **OVERWRITES**, argued in `BeltAvailability.fixItem`
+     * (`scripts/data/belt-availability.mjs`): only a builder-made belt without the `beltAvail` flag whose Availability is
+     * still the loose rounds' shipped figure; the update stamps the flag. World items, actors' items and unlinked tokens; idempotent.
+     */
+    fixItem: item => BeltAvailability.fixItem(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Core-book corrections to shipped gear: stats, pages, fire modes, names (0.9.2 rules check)',
+    /**
+     * The rules check found shipped figures that differ from the core rulebook; the packs were corrected and an owned copy
+     * is its own document. `BookCorrections092` (`scripts/data/book-corrections-092.mjs`, pure, tested) is a table of
+     * `{ name, type, field, from, to }`. ⚠ **OVERWRITES**, and argues the case there: a row fires only when the copy still
+     * holds EXACTLY the figure this system shipped, so a GM's own number is left, and a second run finds nothing.
+     * Runs AFTER the clip-Concealability migration above (the Hi-C rows start from its result). Vehicles and drones are
+     * actors, hence `fixActor`. World items, actors' items and unlinked tokens; idempotent.
+     */
+    fixItem: item => BookCorrections092.fixItem(item),
+    fixActor: actor => BookCorrections092.fixItem(actor),
   },
 
 ];

@@ -23,7 +23,8 @@
       "hands": 2,
       "smartgun": false,
       "laserSight": false,
-      "legality": "1-K"
+      "legality": "1-K",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.26): A minigun with a Turn of spin-up and a fixed 15 rounds per Complex Action; its battery lasts 10 minutes and it takes no barrel accessories. A firearm. Damage 7S; fires full-auto; holds 50(c)/Belt. Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Gunnery). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

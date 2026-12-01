@@ -28,7 +28,8 @@
       "streetIndex": "3",
       "bookPage": "sr3.250",
       "notes": "<p>Not one of the types this system models, or a combination of them — its rules are the GM's.</p><p>Loading mechanism set to clip (c); change it for a cylinder, tube or belt.</p>",
-      "legality": "3-X"
+      "legality": "3-X",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.250): A drug dart (see the drug's entry in the core book). This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> By hand: the toxin. Its special effect is not a type this system models, so the GM applies it by hand. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}
