@@ -223,7 +223,7 @@ export async function run(t) {
     && existsSync(new URL('../archive/sr2/packs-src/sr3e-sr2-gear/dataline-xmt-tap.448861690a69f91d.json', import.meta.url)));
 
   const mig = readFileSync(new URL('../scripts/SR3EMigrations.js', import.meta.url), 'utf8');
-  t.ok('the 0.9.2 migration runs BookCorrections092 on items and actors',
-    /version: '0\.9\.2'[\s\S]{0,1800}fixItem: item => BookCorrections092\.fixItem\(item\),\s*fixActor: actor => BookCorrections092\.fixItem\(actor\)/.test(mig));
+  t.ok('the 0.10.0 migration runs BookCorrections092 on items and actors',
+    /version: '0\.10\.0'[\s\S]{0,1800}fixItem: item => BookCorrections092\.fixItem\(item\),\s*fixActor: actor => BookCorrections092\.fixItem\(actor\)/.test(mig));
   t.ok('it comes after the clip migration', mig.indexOf('ClipConceal.fixItem(item)') < mig.indexOf('BookCorrections092.fixItem(item)'));
 }
