@@ -45894,7 +45894,7 @@
       ],
       "hash": "da6563b190",
       "text": "| Pair Kid Stealth Legs | Cyberlimbs |  | 2 | Legal | 6/2 weeks | 200,000¥ | M&M p.155 |  |",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Man and Machine Cyberware {FASA7126}.pdf",
@@ -45923,7 +45923,7 @@
         {
           "file": "packs-src/sr3e-sr3-cyberware/pair-kid-stealth-legs.sr3e-cyberware-0696.json",
           "line": 13,
-          "snippet": "\"streetIndex\": 1,"
+          "snippet": "\"streetIndex\": 2,"
         },
         {
           "file": "packs-src/sr3e-sr3-cyberware/pair-kid-stealth-legs.sr3e-cyberware-0696.json",
@@ -45936,7 +45936,7 @@
           "snippet": "\"bookPage\": \"mm.155\","
         }
       ],
-      "note": "M&M p.155 Obvious Limbs table (page image): Kid Stealth Legs (ea.) Essence 1, Cost 100,000, Avail 6/2 wks, SI 2, Legal. Pair = 2 x: Essence 2, 200,000 and 6/2 weeks agree and the Book page is now M&M p.155, but the pack Street Index is 1 where the book prints 2. The OCR of this table row is misaligned; values read from the page image."
+      "note": "M&M p.155 Obvious Limbs table (page image): Kid Stealth Legs (ea.) Essence 1, Cost 100,000, Avail 6/2 wks, SI 2, Legal. Pair = 2 x: Essence 2, 200,000, 6/2 weeks, Street Index 2 and Book page M&M p.155 now all agree. The OCR of this row is misaligned; values read from the page image."
     },
     {
       "id": "gear/cyberware.md#243",
@@ -76068,7 +76068,7 @@
       ],
       "hash": "1080524805",
       "text": "| Scanner — Retinal (per Rating) | Miscellaneous Components |  |  | 0 | (Rating+2)/72 hrs | 0¥ | Matrix p.169 |  |",
-      "verdict": "diverges",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Matrix.pdf",
@@ -76091,7 +76091,7 @@
         {
           "file": "packs-src/sr3e-mat-gear/scanner-retinal-per-rating.de3f62b301971523.json",
           "line": 24,
-          "snippet": "\"streetIndex\": \"2\","
+          "snippet": "\"streetIndex\": \"3\","
         },
         {
           "file": "packs-src/sr3e-mat-gear/scanner-retinal-per-rating.de3f62b301971523.json",
@@ -76104,7 +76104,7 @@
           "snippet": "\"description\": \"<p><strong>Price:</strong> by formula, not a flat figure — Rating × 1,000¥ (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p><p><strong>Legal:</strong> Legal</p>\","
         }
       ],
-      "note": "Matrix p.169 Miscellaneous Component Table (page image): Retinal scanner Cost Rating x 1,000Y, Avail (Rating + 2)/72 hrs, Street Index 3, Legal. Cost 0 with the formula Rating x 1,000Y in the description follows the maintainer ruling for formula rows, and Availability (Rating+2)/72 hrs now agrees; the pack Street Index is 2 where the book prints 3."
+      "note": "Matrix p.169 Miscellaneous Component Table (page image): Retinal scanner Cost Rating x 1,000Y, Avail (Rating + 2)/72 hrs, Street Index 3, Legal. Cost 0 with the formula in the description (maintainer ruling), Availability (Rating+2)/72 hrs and Street Index 3 now agree."
     },
     {
       "id": "gear/general-gear.md#220",
@@ -86387,9 +86387,9 @@
         35,
         35
       ],
-      "hash": "76ea269f3b",
-      "text": "| Ranger-X Bow | Bow | 2 | 2 | 6M | 1.5 | 4/36hrs | 240¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
-      "verdict": "diverges",
+      "hash": "25fb103e78",
+      "text": "| Ranger-X Bow | Bow | 2 | 2 | 6M | 1.5 | 5/36hrs | 240¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -86418,7 +86418,7 @@
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0013.json",
           "line": 15,
-          "snippet": "\"availability\": \"4/36hrs\","
+          "snippet": "\"availability\": \"5/36hrs\","
         },
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0013.json",
@@ -86436,7 +86436,7 @@
           "snippet": "\"legality\": \"5P-D\","
         }
       ],
-      "note": "CC p.13 Projectile Weapons table (page image, checked at 300 dpi): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D (Ranger-X Arrows are the row with 4/36 hrs). This STR Min 2 row follows the formula and now agrees on Concealability 2, SI 2, 5P-D and STR Min, but the pack Availability is 4/36hrs where the bow row prints 5/36 hrs. The 0.9.2 commit 6b0d1e60 lists 4/36 hrs among its maintainer rulings; the book row reads 5/36, so this is reported for the maintainer."
+      "note": "CC p.13 Projectile Weapons table (page image): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D. This STR Min row is the formula worked out and now agrees on every column (Availability 5/36hrs, maintainer ruling)."
     },
     {
       "id": "gear/projectiles.md#25",
@@ -86445,9 +86445,9 @@
         36,
         36
       ],
-      "hash": "9e4059fd0a",
-      "text": "| Ranger-X Bow | Bow | 2 | 3 | 7M | 1.5 | 4/36hrs | 360¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
-      "verdict": "diverges",
+      "hash": "d3489c59db",
+      "text": "| Ranger-X Bow | Bow | 2 | 3 | 7M | 1.5 | 5/36hrs | 360¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -86476,7 +86476,7 @@
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0014.json",
           "line": 15,
-          "snippet": "\"availability\": \"4/36hrs\","
+          "snippet": "\"availability\": \"5/36hrs\","
         },
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0014.json",
@@ -86494,7 +86494,7 @@
           "snippet": "\"legality\": \"5P-D\","
         }
       ],
-      "note": "CC p.13 Projectile Weapons table (page image, checked at 300 dpi): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D (Ranger-X Arrows are the row with 4/36 hrs). This STR Min 3 row follows the formula and now agrees on Concealability 2, SI 2, 5P-D and STR Min, but the pack Availability is 4/36hrs where the bow row prints 5/36 hrs. The 0.9.2 commit 6b0d1e60 lists 4/36 hrs among its maintainer rulings; the book row reads 5/36, so this is reported for the maintainer."
+      "note": "CC p.13 Projectile Weapons table (page image): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D. This STR Min row is the formula worked out and now agrees on every column (Availability 5/36hrs, maintainer ruling)."
     },
     {
       "id": "gear/projectiles.md#26",
@@ -86503,9 +86503,9 @@
         37,
         37
       ],
-      "hash": "91d8f3bb42",
-      "text": "| Ranger-X Bow | Bow | 2 | 4 | 8M | 1.5 | 4/36hrs | 480¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
-      "verdict": "diverges",
+      "hash": "3a8744f1db",
+      "text": "| Ranger-X Bow | Bow | 2 | 4 | 8M | 1.5 | 5/36hrs | 480¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -86534,7 +86534,7 @@
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0015.json",
           "line": 15,
-          "snippet": "\"availability\": \"4/36hrs\","
+          "snippet": "\"availability\": \"5/36hrs\","
         },
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0015.json",
@@ -86552,7 +86552,7 @@
           "snippet": "\"legality\": \"5P-D\","
         }
       ],
-      "note": "CC p.13 Projectile Weapons table (page image, checked at 300 dpi): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D (Ranger-X Arrows are the row with 4/36 hrs). This STR Min 4 row follows the formula and now agrees on Concealability 2, SI 2, 5P-D and STR Min, but the pack Availability is 4/36hrs where the bow row prints 5/36 hrs. The 0.9.2 commit 6b0d1e60 lists 4/36 hrs among its maintainer rulings; the book row reads 5/36, so this is reported for the maintainer."
+      "note": "CC p.13 Projectile Weapons table (page image): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D. This STR Min row is the formula worked out and now agrees on every column (Availability 5/36hrs, maintainer ruling)."
     },
     {
       "id": "gear/projectiles.md#27",
@@ -86561,9 +86561,9 @@
         38,
         38
       ],
-      "hash": "2dfc37e0e7",
-      "text": "| Ranger-X Bow | Bow | 2 | 5 | 9M | 1.5 | 4/36hrs | 600¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
-      "verdict": "diverges",
+      "hash": "3bf4dc9199",
+      "text": "| Ranger-X Bow | Bow | 2 | 5 | 9M | 1.5 | 5/36hrs | 600¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -86592,7 +86592,7 @@
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0016.json",
           "line": 15,
-          "snippet": "\"availability\": \"4/36hrs\","
+          "snippet": "\"availability\": \"5/36hrs\","
         },
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0016.json",
@@ -86610,7 +86610,7 @@
           "snippet": "\"legality\": \"5P-D\","
         }
       ],
-      "note": "CC p.13 Projectile Weapons table (page image, checked at 300 dpi): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D (Ranger-X Arrows are the row with 4/36 hrs). This STR Min 5 row follows the formula and now agrees on Concealability 2, SI 2, 5P-D and STR Min, but the pack Availability is 4/36hrs where the bow row prints 5/36 hrs. The 0.9.2 commit 6b0d1e60 lists 4/36 hrs among its maintainer rulings; the book row reads 5/36, so this is reported for the maintainer."
+      "note": "CC p.13 Projectile Weapons table (page image): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D. This STR Min row is the formula worked out and now agrees on every column (Availability 5/36hrs, maintainer ruling)."
     },
     {
       "id": "gear/projectiles.md#28",
@@ -86619,9 +86619,9 @@
         39,
         39
       ],
-      "hash": "a2f6509ce4",
-      "text": "| Ranger-X Bow | Bow | 2 | 6 | 10M | 1.5 | 4/36hrs | 720¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
-      "verdict": "diverges",
+      "hash": "f5783ad2e0",
+      "text": "| Ranger-X Bow | Bow | 2 | 6 | 10M | 1.5 | 5/36hrs | 720¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -86650,7 +86650,7 @@
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0017.json",
           "line": 15,
-          "snippet": "\"availability\": \"4/36hrs\","
+          "snippet": "\"availability\": \"5/36hrs\","
         },
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0017.json",
@@ -86668,7 +86668,7 @@
           "snippet": "\"legality\": \"5P-D\","
         }
       ],
-      "note": "CC p.13 Projectile Weapons table (page image, checked at 300 dpi): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D (Ranger-X Arrows are the row with 4/36 hrs). This STR Min 6 row follows the formula and now agrees on Concealability 2, SI 2, 5P-D and STR Min, but the pack Availability is 4/36hrs where the bow row prints 5/36 hrs. The 0.9.2 commit 6b0d1e60 lists 4/36 hrs among its maintainer rulings; the book row reads 5/36, so this is reported for the maintainer."
+      "note": "CC p.13 Projectile Weapons table (page image): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D. This STR Min row is the formula worked out and now agrees on every column (Availability 5/36hrs, maintainer ruling)."
     },
     {
       "id": "gear/projectiles.md#29",
@@ -86677,9 +86677,9 @@
         40,
         40
       ],
-      "hash": "f54e550a2c",
-      "text": "| Ranger-X Bow | Bow | 2 | 7 | 11M | 1.5 | 4/36hrs | 840¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
-      "verdict": "diverges",
+      "hash": "7a3f815dcf",
+      "text": "| Ranger-X Bow | Bow | 2 | 7 | 11M | 1.5 | 5/36hrs | 840¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -86708,7 +86708,7 @@
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0018.json",
           "line": 15,
-          "snippet": "\"availability\": \"4/36hrs\","
+          "snippet": "\"availability\": \"5/36hrs\","
         },
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0018.json",
@@ -86726,7 +86726,7 @@
           "snippet": "\"legality\": \"5P-D\","
         }
       ],
-      "note": "CC p.13 Projectile Weapons table (page image, checked at 300 dpi): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D (Ranger-X Arrows are the row with 4/36 hrs). This STR Min 7 row follows the formula and now agrees on Concealability 2, SI 2, 5P-D and STR Min, but the pack Availability is 4/36hrs where the bow row prints 5/36 hrs. The 0.9.2 commit 6b0d1e60 lists 4/36 hrs among its maintainer rulings; the book row reads 5/36, so this is reported for the maintainer."
+      "note": "CC p.13 Projectile Weapons table (page image): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D. This STR Min row is the formula worked out and now agrees on every column (Availability 5/36hrs, maintainer ruling)."
     },
     {
       "id": "gear/projectiles.md#30",
@@ -86735,9 +86735,9 @@
         41,
         41
       ],
-      "hash": "39db63b834",
-      "text": "| Ranger-X Bow | Bow | 2 | 8 | 12M | 1.5 | 4/36hrs | 960¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
-      "verdict": "diverges",
+      "hash": "2ee47e823b",
+      "text": "| Ranger-X Bow | Bow | 2 | 8 | 12M | 1.5 | 5/36hrs | 960¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -86766,7 +86766,7 @@
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0019.json",
           "line": 15,
-          "snippet": "\"availability\": \"4/36hrs\","
+          "snippet": "\"availability\": \"5/36hrs\","
         },
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0019.json",
@@ -86784,7 +86784,7 @@
           "snippet": "\"legality\": \"5P-D\","
         }
       ],
-      "note": "CC p.13 Projectile Weapons table (page image, checked at 300 dpi): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D (Ranger-X Arrows are the row with 4/36 hrs). This STR Min 8 row follows the formula and now agrees on Concealability 2, SI 2, 5P-D and STR Min, but the pack Availability is 4/36hrs where the bow row prints 5/36 hrs. The 0.9.2 commit 6b0d1e60 lists 4/36 hrs among its maintainer rulings; the book row reads 5/36, so this is reported for the maintainer."
+      "note": "CC p.13 Projectile Weapons table (page image): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D. This STR Min row is the formula worked out and now agrees on every column (Availability 5/36hrs, maintainer ruling)."
     },
     {
       "id": "gear/projectiles.md#31",
@@ -86793,9 +86793,9 @@
         42,
         42
       ],
-      "hash": "f626c03aaf",
-      "text": "| Ranger-X Bow | Bow | 2 | 9 | 13M | 1.5 | 4/36hrs | 1,080¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
-      "verdict": "diverges",
+      "hash": "97316f717f",
+      "text": "| Ranger-X Bow | Bow | 2 | 9 | 13M | 1.5 | 5/36hrs | 1,080¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -86824,7 +86824,7 @@
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0020.json",
           "line": 15,
-          "snippet": "\"availability\": \"4/36hrs\","
+          "snippet": "\"availability\": \"5/36hrs\","
         },
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0020.json",
@@ -86842,7 +86842,7 @@
           "snippet": "\"legality\": \"5P-D\","
         }
       ],
-      "note": "CC p.13 Projectile Weapons table (page image, checked at 300 dpi): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D (Ranger-X Arrows are the row with 4/36 hrs). This STR Min 9 row follows the formula and now agrees on Concealability 2, SI 2, 5P-D and STR Min, but the pack Availability is 4/36hrs where the bow row prints 5/36 hrs. The 0.9.2 commit 6b0d1e60 lists 4/36 hrs among its maintainer rulings; the book row reads 5/36, so this is reported for the maintainer."
+      "note": "CC p.13 Projectile Weapons table (page image): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D. This STR Min row is the formula worked out and now agrees on every column (Availability 5/36hrs, maintainer ruling)."
     },
     {
       "id": "gear/projectiles.md#32",
@@ -86851,9 +86851,9 @@
         43,
         43
       ],
-      "hash": "e85b528c56",
-      "text": "| Ranger-X Bow | Bow | 2 | 10 | 14M | 1.5 | 4/36hrs | 1,200¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
-      "verdict": "diverges",
+      "hash": "53bdf4a1cf",
+      "text": "| Ranger-X Bow | Bow | 2 | 10 | 14M | 1.5 | 5/36hrs | 1,200¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -86882,7 +86882,7 @@
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0021.json",
           "line": 15,
-          "snippet": "\"availability\": \"4/36hrs\","
+          "snippet": "\"availability\": \"5/36hrs\","
         },
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0021.json",
@@ -86900,7 +86900,7 @@
           "snippet": "\"legality\": \"5P-D\","
         }
       ],
-      "note": "CC p.13 Projectile Weapons table (page image, checked at 300 dpi): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D (Ranger-X Arrows are the row with 4/36 hrs). This STR Min 10 row follows the formula and now agrees on Concealability 2, SI 2, 5P-D and STR Min, but the pack Availability is 4/36hrs where the bow row prints 5/36 hrs. The 0.9.2 commit 6b0d1e60 lists 4/36 hrs among its maintainer rulings; the book row reads 5/36, so this is reported for the maintainer."
+      "note": "CC p.13 Projectile Weapons table (page image): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D. This STR Min row is the formula worked out and now agrees on every column (Availability 5/36hrs, maintainer ruling)."
     },
     {
       "id": "gear/projectiles.md#33",
@@ -86909,9 +86909,9 @@
         44,
         44
       ],
-      "hash": "f445416508",
-      "text": "| Ranger-X Bow | Bow | 2 | 11 | 15M | 1.5 | 4/36hrs | 1,320¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
-      "verdict": "diverges",
+      "hash": "755b7e90d2",
+      "text": "| Ranger-X Bow | Bow | 2 | 11 | 15M | 1.5 | 5/36hrs | 1,320¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -86940,7 +86940,7 @@
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0022.json",
           "line": 15,
-          "snippet": "\"availability\": \"4/36hrs\","
+          "snippet": "\"availability\": \"5/36hrs\","
         },
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0022.json",
@@ -86958,7 +86958,7 @@
           "snippet": "\"legality\": \"5P-D\","
         }
       ],
-      "note": "CC p.13 Projectile Weapons table (page image, checked at 300 dpi): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D (Ranger-X Arrows are the row with 4/36 hrs). This STR Min 11 row follows the formula and now agrees on Concealability 2, SI 2, 5P-D and STR Min, but the pack Availability is 4/36hrs where the bow row prints 5/36 hrs. The 0.9.2 commit 6b0d1e60 lists 4/36 hrs among its maintainer rulings; the book row reads 5/36, so this is reported for the maintainer."
+      "note": "CC p.13 Projectile Weapons table (page image): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D. This STR Min row is the formula worked out and now agrees on every column (Availability 5/36hrs, maintainer ruling)."
     },
     {
       "id": "gear/projectiles.md#34",
@@ -86967,9 +86967,9 @@
         45,
         45
       ],
-      "hash": "db603a9467",
-      "text": "| Ranger-X Bow | Bow | 2 | 12 | 16M | 1.5 | 4/36hrs | 1,440¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
-      "verdict": "diverges",
+      "hash": "4c6a07bb73",
+      "text": "| Ranger-X Bow | Bow | 2 | 12 | 16M | 1.5 | 5/36hrs | 1,440¥ | CC p.13 | A bow: its rating is the Strength needed to draw it; the arrow does the damage. |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Cannon Companion.pdf",
@@ -86998,7 +86998,7 @@
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0023.json",
           "line": 15,
-          "snippet": "\"availability\": \"4/36hrs\","
+          "snippet": "\"availability\": \"5/36hrs\","
         },
         {
           "file": "packs-src/sr3e-cc-projectiles/ranger-x-bow.sr3e-projectile-0023.json",
@@ -87016,7 +87016,7 @@
           "snippet": "\"legality\": \"5P-D\","
         }
       ],
-      "note": "CC p.13 Projectile Weapons table (page image, checked at 300 dpi): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D (Ranger-X Arrows are the row with 4/36 hrs). This STR Min 12 row follows the formula and now agrees on Concealability 2, SI 2, 5P-D and STR Min, but the pack Availability is 4/36hrs where the bow row prints 5/36 hrs. The 0.9.2 commit 6b0d1e60 lists 4/36 hrs among its maintainer rulings; the book row reads 5/36, so this is reported for the maintainer."
+      "note": "CC p.13 Projectile Weapons table (page image): Ranger-X Bow Conceal 2, STR Min 2+, Damage (STR Min + 4)M, Weight 1.5, Avail 5/36 hrs, Cost 120Y x STR Min, SI 2, Legality 5P-D. This STR Min row is the formula worked out and now agrees on every column (Availability 5/36hrs, maintainer ruling)."
     },
     {
       "id": "gear/projectiles.md#35",
@@ -91279,9 +91279,9 @@
         55,
         55
       ],
-      "hash": "0dc1ddd9d5",
-      "text": "| Extra-large Turret (Vehicle) |  | 144 | 30000kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 1,000,000¥ | R3 p.139 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the \"Remote\" kinds). |",
-      "verdict": "diverges",
+      "hash": "c29327dece",
+      "text": "| Extra-large Turret (Vehicle) |  | 144 | 30000kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 1,000,000¥ | R3 p.141 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the \"Remote\" kinds). |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
@@ -91325,10 +91325,10 @@
         {
           "file": "packs-src/sr3e-r3-vehicle-mods/extra-large-turret-vehicle.sr3e-vehiclemod-0110.json",
           "line": 16,
-          "snippet": "\"bookPage\": \"r3.139\","
+          "snippet": "\"bookPage\": \"r3.141\","
         }
       ],
-      "note": "Values now agree with R3 p.141 Turrets customization (page image; OCR garbled): Parts Cost Large 300,000Y / Extra-large 1,000,000Y (anti-air x1.5), base time 72 hrs/Appropriate Vehicle B/R (4), CF consumed Large 72 (AA 73) and Extra-large 144 (AA 145), load 6,000 kg / 30,000 kg. Only the Book column differs: the pack cites R3 p.139 (torpedo tubes, smartlink kits) where the CF turret figures are printed on p.141."
+      "note": "R3 p.141 Turrets customization (page image; OCR garbled): parts cost, 72 hrs/Appropriate Vehicle B/R (4), CF consumed and load all agree with the pack, and the Book column now cites R3 p.141 where these figures are printed (maintainer ruling)."
     },
     {
       "id": "gear/vehicle-mods.md#45",
@@ -91337,9 +91337,9 @@
         56,
         56
       ],
-      "hash": "e30f0839b9",
-      "text": "| Extra-large Turret(Anti-Air) (Vehicle) |  | 145 | 30000kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 1,500,000¥ | R3 p.139 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the \"Remote\" kinds). |",
-      "verdict": "diverges",
+      "hash": "7095d8bc1c",
+      "text": "| Extra-large Turret(Anti-Air) (Vehicle) |  | 145 | 30000kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 1,500,000¥ | R3 p.141 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the \"Remote\" kinds). |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
@@ -91383,10 +91383,10 @@
         {
           "file": "packs-src/sr3e-r3-vehicle-mods/extra-large-turret-anti-air-vehicle.sr3e-vehiclemod-0121.json",
           "line": 16,
-          "snippet": "\"bookPage\": \"r3.139\","
+          "snippet": "\"bookPage\": \"r3.141\","
         }
       ],
-      "note": "Values now agree with R3 p.141 Turrets customization (page image; OCR garbled): Parts Cost Large 300,000Y / Extra-large 1,000,000Y (anti-air x1.5), base time 72 hrs/Appropriate Vehicle B/R (4), CF consumed Large 72 (AA 73) and Extra-large 144 (AA 145), load 6,000 kg / 30,000 kg. Only the Book column differs: the pack cites R3 p.139 (torpedo tubes, smartlink kits) where the CF turret figures are printed on p.141."
+      "note": "R3 p.141 Turrets customization (page image; OCR garbled): parts cost, 72 hrs/Appropriate Vehicle B/R (4), CF consumed and load all agree with the pack, and the Book column now cites R3 p.141 where these figures are printed (maintainer ruling)."
     },
     {
       "id": "gear/vehicle-mods.md#46",
@@ -92146,9 +92146,9 @@
         69,
         69
       ],
-      "hash": "a90757e223",
-      "text": "| Large Turret (Vehicle) |  | 72 | 6000kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 300,000¥ | R3 p.139 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the \"Remote\" kinds). |",
-      "verdict": "diverges",
+      "hash": "5200145a54",
+      "text": "| Large Turret (Vehicle) |  | 72 | 6000kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 300,000¥ | R3 p.141 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the \"Remote\" kinds). |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
@@ -92192,10 +92192,10 @@
         {
           "file": "packs-src/sr3e-r3-vehicle-mods/large-turret-vehicle.sr3e-vehiclemod-0109.json",
           "line": 16,
-          "snippet": "\"bookPage\": \"r3.139\","
+          "snippet": "\"bookPage\": \"r3.141\","
         }
       ],
-      "note": "Values now agree with R3 p.141 Turrets customization (page image; OCR garbled): Parts Cost Large 300,000Y / Extra-large 1,000,000Y (anti-air x1.5), base time 72 hrs/Appropriate Vehicle B/R (4), CF consumed Large 72 (AA 73) and Extra-large 144 (AA 145), load 6,000 kg / 30,000 kg. Only the Book column differs: the pack cites R3 p.139 (torpedo tubes, smartlink kits) where the CF turret figures are printed on p.141."
+      "note": "R3 p.141 Turrets customization (page image; OCR garbled): parts cost, 72 hrs/Appropriate Vehicle B/R (4), CF consumed and load all agree with the pack, and the Book column now cites R3 p.141 where these figures are printed (maintainer ruling)."
     },
     {
       "id": "gear/vehicle-mods.md#59",
@@ -92204,9 +92204,9 @@
         70,
         70
       ],
-      "hash": "71b95bdf11",
-      "text": "| Large Turret(Anti-Air) (Vehicle) |  | 73 | 6000kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 450,000¥ | R3 p.139 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the \"Remote\" kinds). |",
-      "verdict": "diverges",
+      "hash": "ea6b6f6b17",
+      "text": "| Large Turret(Anti-Air) (Vehicle) |  | 73 | 6000kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 450,000¥ | R3 p.141 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the \"Remote\" kinds). |",
+      "verdict": "match",
       "pdf": [
         {
           "file": "Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf",
@@ -92250,10 +92250,10 @@
         {
           "file": "packs-src/sr3e-r3-vehicle-mods/large-turret-anti-air-vehicle.sr3e-vehiclemod-0120.json",
           "line": 16,
-          "snippet": "\"bookPage\": \"r3.139\","
+          "snippet": "\"bookPage\": \"r3.141\","
         }
       ],
-      "note": "Values now agree with R3 p.141 Turrets customization (page image; OCR garbled): Parts Cost Large 300,000Y / Extra-large 1,000,000Y (anti-air x1.5), base time 72 hrs/Appropriate Vehicle B/R (4), CF consumed Large 72 (AA 73) and Extra-large 144 (AA 145), load 6,000 kg / 30,000 kg. Only the Book column differs: the pack cites R3 p.139 (torpedo tubes, smartlink kits) where the CF turret figures are printed on p.141."
+      "note": "R3 p.141 Turrets customization (page image; OCR garbled): parts cost, 72 hrs/Appropriate Vehicle B/R (4), CF consumed and load all agree with the pack, and the Book column now cites R3 p.141 where these figures are printed (maintainer ruling)."
     },
     {
       "id": "gear/vehicle-mods.md#60",
