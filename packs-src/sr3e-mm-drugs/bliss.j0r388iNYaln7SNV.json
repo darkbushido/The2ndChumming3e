@@ -17,7 +17,8 @@
       "notes": "",
       "edge": "2/30",
       "fixFactor": "2 days",
-      "legality": "5-X"
+      "legality": "5-X",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A narcotic that dulls pain and slows reactions for hours. <em>(M&amp;M p.121)</em></p><p><strong>In this system:</strong> Automated: Addiction 5M/5P, Tolerance 2: the 💊 Dose button rolls the addiction and tolerance tests and keeps the record on the Gear tab; it applies -1 Reaction, +1 target numbers, +3 pain resistance to the character automatically while the dose lasts (M&M p.122). By hand: any effect the book states in words that no field carries.</p></div>"
     },
     "_id": "j0r388iNYaln7SNV",
     "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",

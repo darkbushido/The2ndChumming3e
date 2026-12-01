@@ -115,6 +115,20 @@ export const GearSearch = {
     return { ...GearSearch.fields(e), level: row ? Number(level) : null };
   },
 
+  /**
+   * What the Buy dialog opens with for an item from its row: at `level` when it has a level table (TODO 319 —
+   * the base row's price under a Level 4 picker), else the item's own availability, Street Index and cost.
+   */
+  openingFields(item, levelEntry, level) {
+    if (levelEntry && level != null) {
+      const f = GearSearch.atLevel(levelEntry, level);
+      return { avail: { ...Purchasing.parseAvailability(item?.system?.availability ?? ''), tn: f.tn, time: f.time, unit: f.unit },
+        index: f.index, cost: f.cost };
+    }
+    return { avail: Purchasing.parseAvailability(item?.system?.availability ?? ''),
+      index: Number(item?.system?.streetIndex) || 1, cost: Number(item?.system?.cost) || 0 };
+  },
+
   /** The level a freshly picked entry starts at: its own if the table prints it, else the lowest. */
   startLevel(entry) {
     const keys = Object.keys(entry?.levels ?? {}).map(Number).sort((a, b) => a - b);

@@ -14,7 +14,7 @@
       "cfCost": "3*Armor",
       "load": "Body*50kg",
       "bookPage": "r3.133",
-      "description": "Replacement: Body*500Y",
+      "description": "Replacement: Body*500Y\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.133): Each hit may be staged down one more level (2D6 against TN 3, +1 a hit already taken).</p><p><strong>In this system:</strong> Automated: price, availability, CF, Load and design points (vehicle designer). By hand: everything it does at the table — the GM applies it.</p></div>",
       "rating": null,
       "modFor": "vehicle",
       "legality": "Legal",

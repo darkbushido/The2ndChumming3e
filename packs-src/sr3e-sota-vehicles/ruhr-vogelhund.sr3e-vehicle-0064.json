@@ -12,7 +12,7 @@
       "availability": "13/13days",
       "bookPage": "sota.78",
       "seating": 3,
-      "notes": "ECCM 4, ECD 3, Small Turret(2 medium launch control systems 8 internal missile mounts), Radar Abosorbent Materials 1(factored in), Electronics Port (w Radio Rating 3), Thermal Baffles 1(factored in) | Seating: 2+1",
+      "notes": "ECCM 4, ECD 3, Small Turret(2 medium launch control systems 8 internal missile mounts), Radar Abosorbent Materials 1(factored in), Electronics Port (w Radio Rating 3), Thermal Baffles 1(factored in) | Seating: 2+1\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SOTA 2063 p.78): A wheeled road vehicle (car, truck or van). As printed: Handling 4 (off-road 3), Speed 120, Accel 9, Body 4, Armor 3, Signature 2, Autonav 2, Sensor 8, Cargo 7.5, Load 253. Seats 3. Cost 257,000¥, availability 13/13days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

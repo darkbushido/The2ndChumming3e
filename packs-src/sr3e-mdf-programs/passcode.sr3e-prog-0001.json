@@ -13,7 +13,7 @@
       "sizeMp": 0,
       "multiplier": 1,
       "degradable": false,
-      "description": "<p>Legitimate access credentials. Allows automatic marking of specified nodes without Hacking roll or Overwatch accrual.</p><p><em>Rating indicates breadth/restrictiveness of access. Can be as narrow as a single datafile or as broad as an entire host.</em></p><p><strong>Function:</strong> Access</p>",
+      "description": "<p>Legitimate access credentials. Allows automatic marking of specified nodes without Hacking roll or Overwatch accrual.</p><p><em>Rating indicates breadth/restrictiveness of access. Can be as narrow as a single datafile or as broad as an entire host.</em></p><p><strong>Function:</strong> Access</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.28): A Matrix Defragged program — multiplier 1. The text above says what it does.</p><p><strong>In this system:</strong> Automated: Matrix Defragged only. Its size in Mp is Rating² × its multiplier (Program Size Table, MDF p.33). By hand: applying its effect to the prompt it names — the GM and decker add the TN change, soak or other result.</p></div>",
       "associatedPrompt": "",
       "effect": "",
       "bookPage": "matrix-defragged.28"

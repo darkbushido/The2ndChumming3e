@@ -23,7 +23,7 @@
       "availability": "",
       "streetIndex": "",
       "bookPage": "cc.82",
-      "description": "<p><strong>Mount:</strong> Top/Under<br><strong>Source:</strong> A Cannon Companion customisation: Design Points +100 × 8 (p.80, p.82). No Street Index (p.80).</p>",
+      "description": "<p><strong>Mount:</strong> Top/Under<br><strong>Source:</strong> A Cannon Companion customisation: Design Points +100 × 8 (p.80, p.82). No Street Index (p.80).</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.82): A gunsmith's low-power laser sight: the same −1, not with a smartlink.</p><p><strong>In this system:</strong> Automated: installed on a gun, it switches the gun's laser sight on, pre-ticked in the GM's target-number window (−1); never together with Smartgun. By hand: whether the dot can be seen (range, smoke, rain).</p></div>",
       "modFor": "weapon",
       "legality": "Legal",
       "modifiers": [

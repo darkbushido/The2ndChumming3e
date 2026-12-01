@@ -12,7 +12,7 @@
       "availability": "10/10 days",
       "bookPage": "tss.6",
       "seating": 0,
-      "notes": "medium turret (weapon n/i), provisions for 2 drone racks or 4CF AA missiles",
+      "notes": "medium turret (weapon n/i), provisions for 2 drone racks or 4CF AA missiles\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (TSS p.6): A wheeled road vehicle (car, truck or van). As printed: Handling 4, Speed 120, Accel 5, Body 4, Armor 12, Signature 3, Autonav 4, Cargo 21, Load 400. Cost 750,000¥, availability 10/10 days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

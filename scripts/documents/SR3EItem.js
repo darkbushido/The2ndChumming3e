@@ -1,3 +1,4 @@
+import { PoolBadge } from '../data/pool-badge.mjs';
 import { vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Rigging } from '../data/rigging.mjs';
@@ -1514,7 +1515,10 @@ export class SR3EItem extends Item {
     i.type === 'skill' && (i.name === _aimSkillName || i.name.includes(_aimSkillName)));
   const _maxAim = Math.max(0, Math.floor((_aimSkill?.system?.skillRating ?? 0) / 2));
 
-  const _baseTNForGM = 4 + extraTNMod;
+  // ⚠ The window opens on the TN INCLUDING the measured range band — the attacker's dialog adds range back on top
+  // of the GM's delta, so leaving it out here showed the GM a TN one band lower than the player rolled.
+  const _gmBase = RangeBands.gmWindowBase(extraTNMod, rangeInfo?.bandIdx ?? -1, game.sr3e.SR3E.rangeTN ?? [0, 1, 2, 5]);
+  const _baseTNForGM = _gmBase.baseTN;
   const negotiation = await game.sr3e.SR3EQuery.asGM('sr3e.attack.negotiate', {
     attackerUuid: actor.uuid,
     defenderUuid: targetActor.uuid,
@@ -1523,7 +1527,7 @@ export class SR3EItem extends Item {
     targetName:   targetActor.name,
     weaponName:   this.name,
     baseTN:       _baseTNForGM,
-    baseNote:     tnBreakdownParts.length ? tnBreakdownParts.join(' | ') : null,
+    baseNote:     [...tnBreakdownParts, ...(_gmBase.note ? [_gmBase.note] : [])].join(' | ') || null,
     gyroLeft:     gyro.left,   // TODO 18 — offsets the Attacker movement rows (p.113)
     gyroRating:   game.sr3e.SR3EActor.gyroRating(actor),
     gyroUsed:     gyro.used,
@@ -2821,10 +2825,10 @@ export class SR3EItem extends Item {
             <label>🎲 Combat Pool dice:
               <input type="number" id="sr-pool" value="0" min="0" max="${availPool}"
                      style="width:55px;margin-left:8px" ${availPool === 0 ? 'disabled' : ''}/>
-            </label>
+            </label> ${PoolBadge.html(availPool)}
             <div style="font-size:10px;color:var(--sr-muted);margin-top:2px">
               ${availPool > 0
-                ? `${availPool} available. Dice spent here are unavailable to resist damage.`
+                ? `Dice spent here are unavailable to resist damage.`
                 : 'No Combat Pool available.'}
             </div>
           </div>
@@ -3356,7 +3360,7 @@ export class SR3EItem extends Item {
       <hr style="margin:10px 0;border-color:var(--sr-border)"/>
       <div style="font-size:12px;margin-bottom:4px">
         <strong>${opts.dodge.defenderName}</strong> is yours to defend
-        — available Combat Pool <strong>${opts.dodge.availPool}</strong>
+        — ${PoolBadge.html(opts.dodge.availPool)}
       </div>
       <label style="display:flex;align-items:center;gap:8px">
         🎯 Dodge with
@@ -3590,7 +3594,7 @@ export class SR3EItem extends Item {
             : ''}
         </p>
         <p style="margin-bottom:12px;font-size:11px;color:var(--sr-muted)">
-          Your available Combat Pool: <strong>${availPool}</strong> dice
+          ${PoolBadge.html(availPool)}
         </p>
         <div style="display:flex;flex-direction:column;gap:10px">
           <label style="display:flex;align-items:center;gap:8px">

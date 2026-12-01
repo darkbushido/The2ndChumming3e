@@ -1,3 +1,4 @@
+import { PoolBadge } from '../data/pool-badge.mjs';
 import { SR3EItem } from './SR3EItem.js';
 import { parseMods } from '../SR3EMods.js';
 import { itemRating, vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
@@ -6732,7 +6733,7 @@ _prepareCharacter(sys, attr) {
             <span>Pool:</span>
             <div style="display:flex;align-items:center;gap:4px">
               <input type="number" class="${poolClass}" value="0" min="0" max="${availPool}" style="width:40px"/>
-              <span>/ ${availPool}</span>
+              ${PoolBadge.html(availPool)}
             </div>
           </div>
           ${reachChoice}
@@ -7169,7 +7170,7 @@ _prepareCharacter(sys, attr) {
         <p style="margin-bottom:8px;font-size:11px;color:var(--sr-amber)">
           Only Combat Pool dice may be used (p.124). Every dodge success cancels one of the
           attacker's net successes before damage is staged.</p>
-        <label style="display:block">Combat Pool dice (available ${avail}):
+        <label style="display:block">Combat Pool dice ${PoolBadge.html(avail)}:
           <input type="number" id="fd-dodge" value="0" min="0" max="${avail}" style="width:60px;margin-left:6px"/>
         </label>`,
       buttons: [
@@ -10060,7 +10061,7 @@ _prepareCharacter(sys, attr) {
                  </div>`
               : availPool > 0
               ? `<label class="sr-soak-label">
-                   Combat Pool (<strong>${availPool}</strong> left):
+                   Soak with ${PoolBadge.html(availPool)}:
                    <input type="number" class="sr-soak-cp" value="0" min="0" max="${availPool}" style="width:55px"/>
                  </label>`
               : `<div class="sr-roll-meta" style="font-size:11px;color:var(--sr-amber)">
@@ -12544,7 +12545,7 @@ _prepareCharacter(sys, attr) {
           <strong class="sr-astral-field-value">${skillDice}</strong>
         </div>
         <div class="sr-astral-field-row">
-          <label class="sr-astral-field-label">+ ${poolKind === 'combat' ? 'Combat Pool' : 'Astral Combat Pool'} (avail. ${astralPool})</label>
+          <label class="sr-astral-field-label">+ ${poolKind === 'combat' ? 'Combat Pool' : 'Astral Combat Pool'} </label> ${PoolBadge.html(astralPool, poolKind === 'combat' ? 'Combat Pool' : 'Astral Combat Pool')}
           <input type="number" class="${poolClass} sr-astral-input" value="0" min="0" max="${astralPool}"/>
         </div>
         ${initiatePool > 0 ? `
@@ -12899,7 +12900,7 @@ _prepareCharacter(sys, attr) {
               <input type="number" class="sr-astral-soak-pool" value="${resist.value}" min="1" max="30" style="width:55px"/>
             </label>
             ${availPool > 0 ? `<label class="sr-soak-label" title="SR3 p.174: dual beings use their Combat Pool in astral combat">
-              Combat Pool (<strong>${availPool}</strong> left):
+              Soak with ${PoolBadge.html(availPool)}:
               <input type="number" class="sr-astral-soak-cp" value="0" min="0" max="${availPool}" style="width:55px"/>
             </label>` : ''}
           ${mysticArmor > 0 ? `<div class="sr-roll-meta" style="color:var(--sr-gold);font-size:11px">

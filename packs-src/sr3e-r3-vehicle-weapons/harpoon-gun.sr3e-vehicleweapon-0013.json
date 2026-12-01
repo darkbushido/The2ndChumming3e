@@ -15,7 +15,8 @@
       "availability": "3/24hrs",
       "streetIndex": "2",
       "bookPage": "r3.88",
-      "notes": ""
+      "notes": "",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (R3R p.88): Range limited to the tether; not anti-vehicle; attaching or detaching the tether is a Complex Action. A vehicle-mounted ship: Damage (Harpoon); mode SS; 1 rounds/charges; 20 kg. Damage Codes with a D or (AV) are scaled for vehicles and structures.</p><p><strong>In this system:</strong> Fit it to a vehicle on its mount (the weapon links to the mount's recoil handling); the gunner or rigger rolls from the vehicle sheet. It keeps its own AV box in the vehicle damage dialog and has no clip/reload — the GM tracks ammunition. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

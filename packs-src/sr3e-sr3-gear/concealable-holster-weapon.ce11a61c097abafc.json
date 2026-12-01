@@ -23,7 +23,7 @@
       "availability": "2/24hrs",
       "streetIndex": ".75",
       "bookPage": "sr3.282",
-      "description": "",
+      "description": "<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (SR3 p.280): A hidden pistol holster: +2 to the pistol's Concealability. A proper holster for Quick Draw.</p><p><strong>In this system:</strong> Automated: the Quick Draw dialog asks whether the pistol is in a proper holster (+2 if not). By hand: the +2 Concealability.</p></div>",
       "modFor": "weapon",
       "legality": "Legal"
     }

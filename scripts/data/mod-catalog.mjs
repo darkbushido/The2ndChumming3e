@@ -109,7 +109,6 @@ export const MODS = {
   'Small Turret':              { shelf: 'weapons', blurb: 'A crewed turret for one heavier weapon.' },
   'Medium Turret':             { shelf: 'weapons', blurb: 'A crewed turret for heavy or twin weapons.' },
   'Large Turret':              { shelf: 'weapons', blurb: 'A light-tank-class turret (four hardpoints).' },
-  'Extra-larget Turret':       { shelf: 'weapons', blurb: 'The biggest turret, for warships and heavy armour.' },
   'Extra-large Turret':        { shelf: 'weapons', blurb: 'The biggest turret, for warships and heavy armour.' },   // the anti-air pack entry spells it right
   'Remote Micro Turret':       { shelf: 'weapons', blurb: 'A tiny weapons-only turret fired from inside by sensors.' },
   'Remote Mini Turret':        { shelf: 'weapons', blurb: 'A weapons-only turret fired from inside by sensors.' },

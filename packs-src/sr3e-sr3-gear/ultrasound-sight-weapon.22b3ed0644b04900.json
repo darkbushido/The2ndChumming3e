@@ -23,7 +23,7 @@
       "availability": "8/4days",
       "streetIndex": ".8",
       "bookPage": "sr3.282",
-      "description": "<p><strong>Mount:</strong> Top/Under</p>",
+      "description": "<p><strong>Mount:</strong> Top/Under</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (SR3 p.282): Halves (round up) the lighting and invisibility modifiers for the shooter. Top or under mount, Concealability −2.</p><p><strong>In this system:</strong> Automated: takes its mount. By hand: the GM halves the visibility modifiers in the target-number window.</p></div>",
       "modFor": "weapon",
       "legality": "Legal"
     }

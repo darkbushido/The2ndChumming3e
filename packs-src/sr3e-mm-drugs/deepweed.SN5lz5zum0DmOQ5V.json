@@ -17,7 +17,8 @@
       "notes": "",
       "edge": "5/20",
       "fixFactor": "1 wk",
-      "legality": "8P-X"
+      "legality": "8P-X",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A magical herb that makes any Awakened user perceive astrally whether they want to or not. <em>(M&amp;M p.123)</em></p><p><strong>In this system:</strong> Automated: Addiction 7P, Tolerance 2: the 💊 Dose button rolls the addiction and tolerance tests and keeps the record on the Gear tab; it applies +1 Willpower to the character automatically while the dose lasts (M&M p.123); and the crash is offered on the dose card when it wears off; its other effects are noted on the dose card: Forces any magically active user to astrally perceive, even an adept without astral access.. By hand: any effect the book states in words that no field carries.</p></div>"
     },
     "_id": "SN5lz5zum0DmOQ5V",
     "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",

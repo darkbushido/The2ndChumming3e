@@ -29,6 +29,7 @@
  * Pure — no Foundry.
  */
 import { MOD_RATING_TABLE, COLLAPSED_SOURCES } from './mod-rating-table.mjs';
+import { ModDescriptions } from './mod-descriptions.mjs';
 import { BookPage } from './book-page.mjs';
 
 /**
@@ -400,6 +401,8 @@ export const ModRatings = {
     const delta = { [`system.${ModRatings.levelField(item)}`]: Number(rating) };
     const row = ModRatings.levelsOf(item, table)?.[Number(rating)];
     for (const [field, value] of Object.entries(row ?? {})) delta[`system.${field}`] = value;
+    // A level that replaces the description keeps the "At the table / In this system" note (TODO 320).
+    if ('system.description' in delta) delta['system.description'] = ModDescriptions.keepNote(item?.system?.description, delta['system.description']);
     return delta;
   },
 

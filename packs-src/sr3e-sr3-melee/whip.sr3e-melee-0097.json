@@ -11,15 +11,16 @@
       "concealability": "5",
       "reach": "2",
       "damage": "(STR)L",
-      "weight": ".5",
-      "availability": "5/24hrs",
+      "weight": "1",
+      "availability": "4/48hrs",
       "cost": 300,
       "streetIndex": "2",
       "legal": true,
       "bookPage": "sr3.275",
       "notes": "",
       "hands": 1,
-      "legality": "10-C"
+      "legality": "10-C",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.275): A whip or flail: flexible, with reach and awkward to parry. Damage (STR)L; Reach 2; Concealability 5.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Whips/Flails. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/melee-whip.svg"

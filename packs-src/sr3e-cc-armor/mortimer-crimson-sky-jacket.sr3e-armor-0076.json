@@ -14,7 +14,7 @@
       "cost": 1500,
       "streetIndex": ".75",
       "bookPage": "cc.48",
-      "notes": "",
+      "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (CC p.48): Body armour: Ballistic 2 / Impact 2. Concealability 12. Ballistic counts against bullets and shrapnel, Impact against blows and falls.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
       "legality": "Legal"
     },
     "effects": []

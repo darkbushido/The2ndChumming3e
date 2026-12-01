@@ -10,11 +10,11 @@
       "type": "Physical",
       "duration": "Permanent",
       "range": "T",
-      "drain": "+1(M)",
+      "drain": "+1(L)",
       "target": "6",
       "bookPage": "mits.147",
       "damage": "",
-      "description": ""
+      "description": "<p><strong>What it does.</strong> Instantly retailors clothing into any style the caster wants; cannot change protective value or area covered. Successes measure style quality. Cannot alter clothing whose total Armor Rating exceeds Force (+1 per 2 successes). <em>· MitS p.147</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Touch — you must touch the subject (an unwilling one takes an Unarmed Combat Test first, SR3 p.178). Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against a flat 6. A living, unwilling target may resist; an object uses the Object Resistance Table, and the Force must be at least half that rating (SR3 p.182). Some entries set a threshold (SR3 p.196).</p>\n<p><strong>Duration.</strong> Permanent — NOT a one-shot. 🔒 Sustain it for 5 turns (Drain Level L); successes put on time divide that. Drop it sooner and the effect vanishes completely. Once the time is up, drop it: the effect stays for good (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +1(L): resist with Willpower against TN ⌊Force ÷ 2⌋ + 1; the Drain is Light. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it. The system does not count the hold time — watch the turns and drop it when they are up.</p>"
     },
     "effects": []
   },

@@ -47,7 +47,8 @@
             }
           }
         }
-      ]
+      ],
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.277): A police taser with side-by-side heavy darts and an integral low-light scope; a dart on a 15 m wire, one top-mount accessory. A taser: a Stun weapon; a hit also stuns the target for a number of Combat Turns. Damage 10S Stun; fires single-shot; holds 4(m); Concealability 4. One hand.</p><p><strong>In this system:</strong> Automated: a hit stuns the target for Power Combat Turns. Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Tasers). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "flags": {
