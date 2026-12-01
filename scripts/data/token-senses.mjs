@@ -58,7 +58,7 @@ export function finiteRange(r) {
  * `sight.color`; a pale colour keeps the map readable (the maintainer, 2026-11-30: thermo "darkens the scene too much").
  */
 export const SENSE_TINT = Object.freeze({
-  [VISION.thermo]: '#ffc89a',      // warm
+  [VISION.thermo]: '#ffe9d8',      // a faint warm cast — the heat shows on the bodies (senseGlow)
   [VISION.ultrasound]: '#d9d9d9',  // grey, never colour (M&M p.20)
   [VISION.astral]: '#d6d6e6',      // grey (SR3 p.173)
 });
@@ -355,7 +355,45 @@ export function auraKind({ type = '', magic = 0, dualNatured = false, statuses =
   return 'mundane';
 }
 
+/** The glow colours senseGlow names, RGBA 0-1 (TODO 325). */
+export const GLOW_COLORS = Object.freeze({
+  heat: [1, 0.35, 0.05, 1],      // a warm body under thermographic sight
+  awakened: [1, 0.8, 0.2, 1],    // an Awakened aura (SR3 p.172)
+  mundane: [0.7, 0.85, 1, 1],    // a living, mundane aura
+  echo: [0.92, 0.92, 0.92, 1],   // a sonar return (M&M p.20)
+});
+
+/**
+ * Which glow a token wears for a viewer looking through one of the SR3 senses (TODO 325, the maintainer 2026-12-01:
+ * "instead of making things brighter … exaggerate the effect"). Drawn by this system, not by Foundry's detection
+ * filter, because that filter only shows on a token no other sense sees — and an unlimited-range viewer sees all.
+ * The viewer's own token wears nothing.
+ *
+ * @param {string} viewerMode  the viewer's vision mode id
+ * @param {{type?:string, magic?:number, dualNatured?:boolean, statuses?:Iterable<string>, astralMode?:string,
+ *          isViewer?:boolean, distance?:number}} target   distance in scene units
+ * @param {number} ultrasoundRange
+ * @returns {'heat'|'awakened'|'mundane'|'echo'|null}
+ */
+export function senseGlow(viewerMode, target = {}, ultrasoundRange = ULTRASOUND_RANGE) {
+  if (target.isViewer) return null;
+  if (viewerMode === VISION.astral) {
+    const kind = auraKind(target);
+    return kind === 'none' ? null : kind;
+  }
+  if (viewerMode === VISION.thermo) {
+    if (!['character', 'npc'].includes(target.type ?? '')) return null;   // vehicles, drones, IC, wards: no body heat
+    return isAstralOnly(target) ? null : 'heat';
+  }
+  if (viewerMode === VISION.ultrasound) {
+    if (isAstralOnly(target)) return null;
+    return (Number(target.distance) || 0) <= ultrasoundRange ? 'echo' : null;
+  }
+  return null;
+}
+
 export const TokenSenses = {
+  senseGlow, GLOW_COLORS,
   VISION, DETECTION, ULTRASOUND_RANGE, FLAG_SCOPE, UNLIMITED, finiteRange, sightRangeUpdate, SENSE_TINT,
   isVisionGear, isWornGear, mundaneSenses, astralState, visionModeFor, detectionModesFor, detectionUpdate,
   polygonSense, wallBlocks, wardForce, isAstralOnly, auraKind, dualTicked, dualTickUpdate, astralModeFromStatus, tileAura, astralAccess, paletteEntries, paletteClick,

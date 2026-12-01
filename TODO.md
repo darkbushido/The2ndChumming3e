@@ -3882,9 +3882,13 @@ The maintainer: *"the other view modes darken the rest of the scene to much. its
 adding in thermo for instance."* Follows [#299](#299) (map senses) and TODO 36 (vision pre-selection on attacks). Decided with
 the maintainer (grilling, 2026-11-30/12-01):
 
-- **Map look**: thermographic, ultrasound and astral keep the map at normal brightness with a light wash (thermo orange,
-  ultrasound and astral grey). Today they switch the scene's lighting off (`background: DISABLED`, `SR3ESenses.js`) and paint
-  a dim, desaturated copy. Thermo shows the map, tinted, even in total darkness. Fixed values, no setting.
+- **Map look**: thermographic, ultrasound and astral never brighten the map (brightness 0). Thermo keeps the scene's own
+  lighting with a faint warm cast; ultrasound and astral are grey, readable. Fixed values, no setting.
+- **The effect is on the bodies** (the maintainer, 2026-12-01: *"instead of making things brighter … exaggerate the effect
+  aura"*): the system draws its own glow (`senseGlow`, `_tokenGlow`) — thermo: a strong orange-red heat glow on characters
+  and NPCs (no vehicles, drones, IC or astral-only beings); astral: a gold Awakened / pale-blue mundane aura; ultrasound: a
+  pale edge echo on anything inside its range. Foundry's own detection filter can't do it: it shows only on a token no
+  other sense sees, and an unlimited-range viewer's ordinary sight sees everything.
 - **Vision pre-selection follows the map**: the attack windows' vision dropdown (ranged, and both fighters in melee) takes
   the token's active 299 mode. Low-light and thermo take the natural column when the character has a natural source,
   else cyber (SR3 p.111). Ultrasound and astral have no p.112 column: Normal, plus a 👁 note "GM's call". With no token,

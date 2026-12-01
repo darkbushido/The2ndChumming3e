@@ -226,4 +226,22 @@ export async function run(t) {
   t.ok('the plan passes the token sight colour', /color: tokenDoc\?\._source\?\.sight\?\.color/.test(src));
   t.eq('a mundane mode with nothing kept changes nothing', TS.sightRangeUpdate('basic', { range: 10, enabled: true }, null), {});
   t.ok('SR3ESenses.plan applies it', /sightRangeUpdate\(visionMode,/.test(src));
+  /* ── TODO 325: the effect lives on the bodies, not on a brighter map ── */
+  const V = TS.VISION;
+  t.is('thermo: a character glows with heat', TS.senseGlow(V.thermo, { type: 'character' }), 'heat');
+  t.is('thermo: an NPC glows with heat', TS.senseGlow(V.thermo, { type: 'npc' }), 'heat');
+  t.is('thermo: a vehicle or drone does not', TS.senseGlow(V.thermo, { type: 'vehicle' }), null);
+  t.is('thermo: a projecting mage (astral-only) does not', TS.senseGlow(V.thermo, { type: 'character', astralMode: 'astral' }), null);
+  t.is('the viewer never glows', TS.senseGlow(V.thermo, { type: 'character', isViewer: true }), null);
+  t.is('astral: an Awakened aura', TS.senseGlow(V.astral, { type: 'character', magic: 4 }), 'awakened');
+  t.is('astral: a mundane aura', TS.senseGlow(V.astral, { type: 'npc' }), 'mundane');
+  t.is('astral: a drone has no aura', TS.senseGlow(V.astral, { type: 'vehicle' }), null);
+  t.is('ultrasound: a drone inside the range echoes', TS.senseGlow(V.ultrasound, { type: 'vehicle', distance: 30 }, 50), 'echo');
+  t.is('ultrasound: nothing past the range', TS.senseGlow(V.ultrasound, { type: 'npc', distance: 51 }, 50), null);
+  t.is('normal sight: no glow', TS.senseGlow('basic', { type: 'npc' }), null);
+  t.ok('every glow kind has a colour', ['heat', 'awakened', 'mundane', 'echo'].every(k => TS.GLOW_COLORS[k]?.length === 4));
+  t.ok('tokens get their glow on refresh, sight and control', /Hooks\.on\('refreshToken', token => SR3ESenses\._tokenGlow\(token\)\)/.test(src)
+    && /sightRefresh[^\n]*_tokenGlow/.test(src) && /controlToken[^\n]*_tokenGlow/.test(src));
+  t.ok('thermo keeps the scene lighting (no brightened map)', !/\[VISION\.thermo\]: new VM\(\{[\s\S]{0,300}lighting:/.test(src));
+  t.ok('no SR3 sense brightens the map (brightness 0)', !/defaults: \{[^}]*brightness: (0\.[1-9]|1)/.test(src));
 }

@@ -142,6 +142,13 @@ export const MUTANTS = [
     },
   },
   {
+    id:     'thermo-glow-on-machines',
+    suite:  'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'senseGlow',
+    was:    'TODO 325 (2026-12-01): a heat glow on everything — drones and cars read as warm bodies under thermographic sight',
+    impl:   (mode, tg = {}) => (tg.isViewer ? null : mode === 'sr3eThermographic' ? 'heat' : null),
+  },
+  {
     id:     'disabled-book-still-offered',
     suite:  'source-books',
     module: '../scripts/SR3ESourceBooks.js', klass: 'SR3ESourceBooks', method: 'packAllowed',

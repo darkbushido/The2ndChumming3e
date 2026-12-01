@@ -4085,7 +4085,8 @@ weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (ne
 ## 100. 👁 Senses that don't hide the map (TODO 325)
 
 Scene with Darkness 1 and a map image; a token with thermographic eyes (troll or Eyes, Thermographic), one with Eyes, Ultrasound, a mage.
-- [ ] Thermo token: the whole map shows, readable, under a pale warm wash — no black screen, even with no light sources. Walls still block.
-- [ ] Ultrasound token: grey map out to 50 m, fading slightly at the edge; nothing past it.
-- [ ] Mage set to Dual or Astral: grey map, readable, not darkened.
-- [ ] Switch each back to normal (👁 palette): the token's own sight range and colour return (Token Config → Vision).
+- [ ] Thermo token on a scene with art: the map looks as in normal vision with a faint warm cast — not brighter; in a dark corner the floor still shows.
+- [ ] Thermo: every character and NPC wears a strong orange-red glow; a drone or car does not; the viewer's own token does not.
+- [ ] Ultrasound token: grey map out to 50 m; tokens inside it wear a pale edge echo, ones past it none.
+- [ ] Mage set to Astral (astralMode): grey, readable map; an Awakened token glows gold, a mundane one pale blue, a drone not at all.
+- [x] Switch each back to normal (👁 palette): the token's own sight range and colour return (Token Config → Vision). (Walked 2026-12-01.)
