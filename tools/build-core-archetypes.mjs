@@ -234,7 +234,7 @@ function weaponItems(a, it, base) {
     const type = it.type ?? 'regular';
     const total = it.rounds ?? 0;
     const size = mag?.size ?? 0;
-    w.system.loadedAmmoType = 'regular';
+    w.system.loadedAmmoType = it.loadedType ?? 'regular';
     w.system.loadedRounds = Math.min(size, total);
     if (it.acc) w.system.accessories = [w.system.accessories && w.system.accessories !== 'None' ? w.system.accessories : '', it.acc].filter(Boolean).join(', ');
     // The printed accessories as integral mods (TODO 276) — from the FINAL text, so the book's extra accessory is one too.
@@ -247,7 +247,7 @@ function weaponItems(a, it, base) {
       w.flags = { ...(w.flags ?? {}), The2ndChumming3e: { ...(w.flags?.The2ndChumming3e ?? {}), integralDone: true } };
     }
     // Spare rounds of the loaded type, then each extra type.
-    const spare = [{ type: 'regular', rounds: Math.max(0, total - w.system.loadedRounds) }, ...(it.extra ?? []).map(e => ({ type: e.type ?? 'regular', rounds: e.rounds }))]
+    const spare = [{ type: it.loadedType ?? 'regular', rounds: Math.max(0, total - w.system.loadedRounds) }, ...(it.extra ?? []).map(e => ({ type: e.type ?? 'regular', rounds: e.rounds }))]
       .filter(s => s.rounds > 0);
     void type;
     for (const s of spare) out.push({ kind: 'ammo', gun: w, mag, ...s });

@@ -5331,6 +5331,28 @@ export const MUTANTS = [
     impl:   item => (/^\d+-Rnd Clip/.test(item?.name ?? '') ? { 'system.concealability': '0', 'flags.The2ndChumming3e.clipConceal': true } : null),
   },
 
+  {
+    id:     'belt-footnote-not-applied',
+    suite:  'belt-availability',
+    module: '../scripts/data/belt-availability.mjs', klass: 'BeltAvailability', method: 'beltAvailability',
+    was:    '0.9.2 rules check: belted ammunition shipped the loose rounds Availability, ignoring SR3 p.281 "add rounds/100"',
+    impl:   base => String(base ?? ''),
+  },
+  {
+    id:     'belt-migration-corrects-twice',
+    suite:  'belt-availability',
+    module: '../scripts/data/belt-availability.mjs', klass: 'BeltAvailability', method: 'fixItem',
+    was:    'a belt migration that ignores its own flag and the GM figure would add the footnote again on every force()',
+    impl:   item => (/Belt (d+)$/.test(item?.name ?? '') ? { 'system.availability': '99/1day', 'flags.The2ndChumming3e.beltAvail': true } : null),
+  },
+  {
+    id:     'book-correction-note-duplicates',
+    suite:  'book-corrections-092',
+    module: '../scripts/data/book-corrections-092.mjs', klass: 'BookCorrections092', method: 'fixItem',
+    was:    '0.9.2 formula-note rows appended their paragraph on every run (the migration is not idempotent) or replaced a GM description outright',
+    impl:   doc => (doc?.type === 'melee' && doc.name === 'Spur' ? { 'system.description': `${doc.system?.description ?? ''}<p>again</p>` } : null),
+  },
+
 
   {
     id:     'book-correction-overwrites-gm-edit',

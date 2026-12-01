@@ -344,7 +344,7 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | 8-Rnd Clip (Stun Shells) | - | 8 | reloads | 1.15 | 3/12hrs | 25¥ | CC p.39 | Rubber-ball shells doing Stun damage; only double Impact armour reduces their Power. |
 | AP Mortar Round B | 18D(f) | 3 | rounds | 4 | 18/2wks | 250¥ | CC p.43 | A fragmentation mortar round using the flechette rules. |
 | APDS Rnds | 1/2 Ballistic | 8 | rounds | 0.025 | 14/14days | 70¥ | SR3 p.281 | APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. |
-| AV Assault Cannon Belt (100) | (As Weapon) | - | rounds | 0.15 | 16/2wks | 9,500¥ | CC p.40 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
+| AV Assault Cannon Belt (100) | (As Weapon) | - | rounds | 0.15 | 17/2wks | 9,500¥ | CC p.40 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | AV Assault Cannon Rnds | (As Weapon) | 3 | rounds | 0.15 | 16/2wks | 1,000¥ | CC p.40 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | AV Mortar Round B | 16D | 3 | rounds | 4 | 18/3wks | 250¥ | CC p.43 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | AV Rnds | (See Rules) | 8 | rounds | 0.1 | 16/2wks | 200¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |

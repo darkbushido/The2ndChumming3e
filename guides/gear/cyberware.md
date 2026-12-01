@@ -15,7 +15,7 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | +Built in Program | Senseware | 1 | 0 | Legal | 4/6 days | 600¥ | M&M p.13 |  |
 | +DS Scanner | Bodyware |  | 0.05 | 4P-N | 1/1 hours | 8,000¥ | M&M p.28 |  |
-| +External Clip Port(CYB) | Cyberweapons |  | 0.1 | As Gu | 8/7 days | 100¥ | M&M p.41 |  |
+| +External Clip Port(CYB) | Cyberweapons |  | 0.1 | As gun | 8/7 days | 100¥ | M&M p.41 |  |
 | +External Program | Senseware | 1 | 0 | Legal | 5/4 days | 450¥ | M&M p.13 |  |
 | +High Frequency Modification | Communications |  | 0 | Legal | 6/48 hours | 8,000¥ | M&M p.18 |  |
 | +Improved Razors(CYB) | Cyberweapons |  | 0 | 3-N | 6/72 hours | 8,500¥ | SR3 p.302 |  |
@@ -134,7 +134,7 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Ears Cyber Replacement | Earware |  | 0.3 | Legal | 2/24 hours | 4,000¥ | SR3 p.299 |  |
 | Encephalon | Headware | 1 | 0.75 | Legal | 6/12 days | 40,000¥ | M&M p.20 |  |
 | Expert Chipjack Dvr | Headware | 1 | 0.1 | Legal | 4/48 hours | 5,000¥ | M&M p.19 |  |
-| External Clip Port (Cyberlimb) | Cyberlimb Mods |  | 0 | As Gu | 8/7 days | 100¥ | M&M p.41 |  |
+| External Clip Port (Cyberlimb) | Cyberlimb Mods |  | 0 | As gun | 8/7 days | 100¥ | M&M p.41 |  |
 | Eye Display | Bodyware |  | 0.1 | Legal | 4/48 hours | 300¥ | M&M p.31 |  |
 | Eye Laser (High Power) | Eyeware |  | 0.5 | 5P-N | 8/2 weeks | 8,000¥ | M&M p.14 |  |
 | Eye Laser (Low Power) | Eyeware |  | 0.2 | 5P-N | 8/72 hours | 3,000¥ | M&M p.14 |  |
@@ -250,17 +250,17 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | PMP Bone Lacing | Bodyware | 1 | 0.5 | 5P-CA | 7/13 days | 35,000¥ | TSS p.5 |  |
 | PMP Musculature Lacing | Bodyware | 1 | 0.8 | 5P-CA | 6/12 days | 45,000¥ | TSS p.5 |  |
 | PMP SPU | Bodyware | 1 | 0.1 | 5P-CA | 7/13 days | 9,000¥ | TSS p.5 |  |
-| Pair Kid Stealth Legs | Cyberlimbs |  | 2 | Legal | 6/2 weeks | 200,000¥ | SR3 p.303 |  |
+| Pair Kid Stealth Legs | Cyberlimbs |  | 2 | Legal | 6/2 weeks | 200,000¥ | M&M p.155 |  |
 | Pair Obvious Cyberarms | Cyberlimbs |  | 2 | Legal | 4/4 days | 150,000¥ | SR3 p.303 |  |
 | Pair Obvious Cyberlegs | Cyberlimbs |  | 2 | Legal | 4/4 days | 150,000¥ | SR3 p.303 |  |
 | Pair Synthetic Cyberarms | Cyberlimbs |  | 2 | Legal | 4/4 days | 200,000¥ | SR3 p.303 |  |
 | Pair Synthetic Cyberlegs | Cyberlimbs |  | 2 | Legal | 4/4 days | 200,000¥ | SR3 p.303 |  |
 | Peg Leg (hip) | Cyberlimbs |  | 0.4 | Legal | 1/6 hours | 120¥ | M&M p.39 |  |
 | Peg Leg (knee) | Cyberlimbs |  | 0.2 | Legal | 1/6 hours | 50¥ | M&M p.39 |  |
-| Personal Comm Unit (Cyberlimb) | Cyberlimb Mods | 1 | 0 | Legal | 8/2wks | 1,500¥ | CC p.55 |  |
+| Personal Comm Unit (Cyberlimb) | Cyberlimb Mods | 1 | 0 | 8-W | 8/2wks | 1,500¥ | CC p.55 |  |
 | Personal Smartlink Safety | Bodyware |  | 0 | Legal | 4/48 hours | 200¥ | M&M p.31 |  |
 | Personal Smartlink Safety(SmrtLnk) 1 | Bodyware |  | 0 | Legal | 4/48 hours | 200¥ | M&M p.31 |  |
-| Pocket Secretary (Basic) (Cyberlimb) | Cyberlimb Mods |  | 0 | Legal | Always | 3,000¥ | SR3 p.287 |  |
+| Pocket Secretary (Basic) (Cyberlimb) | Cyberlimb Mods |  | 0 | Legal | Always | 2,000¥ | SR3 p.287 |  |
 | Protocol Emulation Module | Rigger | 1 | 0.2 | Legal | 3/1 day | 5,000¥ | M&M p.23 |  |
 | Protocol Emulation Module (Cyberlimb) | Cyberlimb Mods | 1 | 0 | Legal | 3/1 day | 5,000¥ | M&M p.23 |  |
 | Quickness | Cyberlimbs | 1 | 0 | 6P-Q | 8/4 days | 30,000¥ | M&M p.40 |  |
@@ -286,8 +286,8 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Remote Control Deck (Cyberlimb) | Cyberlimb Mods | 1 | 0 | Legal | 4/72 hours | 25,000¥ | M&M p.23 |  |
 | Remote Control ECCM | Rigger | 1 | 0.2 | Legal | 4/7 days | 15,000¥ | M&M p.23 |  |
 | Remote Control ECCM (Cyberlimb) | Cyberlimb Mods | 1 | 0 | Legal | 4/7 days | 15,000¥ | M&M p.23 |  |
-| Retractable Climbing Claws (Cyberlimb) | Cyberlimb Mods |  | 0 | 3-N | 5/72 hours | 10,000¥ | M&M p.31 |  |
-| Retractable Climbing Claws(CYB) 1 | Cyberweapons |  | 0.3 | Legal | 5/72 hours | 10,000¥ | M&M p.31 |  |
+| Retractable Climbing Claws (Cyberlimb) | Cyberlimb Mods |  | 0 | 6P-N | 5/72 hours | 10,000¥ | M&M p.31 |  |
+| Retractable Climbing Claws(CYB) 1 | Cyberweapons |  | 0.3 | 6P-N | 5/72 hours | 10,000¥ | M&M p.31 |  |
 | Rigger Decryption Module | Rigger | 1 | 0.2 | 8P-W | 3/1 day | 17,500¥ | M&M p.23 |  |
 | Rigger Decryption Module (Cyberlimb) | Cyberlimb Mods | 1 | 0 | 8P-W | 3/1 day | 17,500¥ | M&M p.23 |  |
 | Router | Headware |  | 0.1 | Legal | 0/0 | 1,000¥ | M&M p.22 |  |
@@ -365,8 +365,8 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Synthetic Cybertorso | Cyberlimbs |  | 1.5 | Legal | 6/4 days | 120,000¥ | M&M p.28 |  |
 | Tactical Computer | Headware |  | 1.5 | 2P-R | 12/60 days | 400,000¥ | M&M p.22 |  |
 | Tactical Computer (Cyberlimb) | Cyberlimb Mods |  | 0.5 | 2P-R | 12/60 days | 400,000¥ | M&M p.22 |  |
-| Tactical Sense Program | Headware |  | 0 | 2P-R | 8/1 month | 5,000¥ | M&M p.22 |  |
-| Tactical Sense Program (Cyberlimb) | Cyberlimb Mods |  | 0 | 2P-R | 8/1 month | 5,000¥ | M&M p.22 |  |
+| Tactical Sense Program | Headware |  | 0 | 6P-R | 8/1 month | 5,000¥ | M&M p.22 |  |
+| Tactical Sense Program (Cyberlimb) | Cyberlimb Mods |  | 0 | 6P-R | 8/1 month | 5,000¥ | M&M p.22 |  |
 | Telephone | Communications |  | 0.5 | Legal | 3/24 hours | 3,700¥ | SR3 p.298 |  |
 | Telescoping Cyberlimb (Cyberlimb) | Cyberlimb Mods |  | 0 | Legal | 6/72 hours | 10,000¥ | M&M p.40 |  |
 | Tooth Compartment (breakable) | Headware |  | 0 | 10P-Q | 3/48 hours | 700¥ | SR3 p.298 |  |
@@ -374,8 +374,8 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Transducer | Communications |  | 0.1 | Legal | 4/1 week | 2,000¥ | M&M p.19 |  |
 | Transducer (external) | Communications |  | 0 | Legal | 3/72 hours | 1,000¥ | M&M p.19 |  |
 | Vehicle Control Rig | Rigger | 1 | 2 | 6P-N | 6/48 hours | 12,000¥ | SR3 p.302 |  |
-| Venom Sack (Cyberlimb) | Cyberlimb Mods |  | 0 | 3-N | 4/48 hours | 500¥ | M&M p.42 |  |
-| Venom Sack(CYB) | Cyberweapons |  | 0.05 | 3-N | 4/48 hours | 500¥ | M&M p.42 |  |
+| Venom Sack (Cyberlimb) | Cyberlimb Mods |  | 0 | 4P-Q | 4/48 hours | 500¥ | M&M p.42 |  |
+| Venom Sack(CYB) | Cyberweapons |  | 0.05 | 4P-Q | 4/48 hours | 500¥ | M&M p.42 |  |
 | Voice Modulator | Communications |  | 0.2 | Legal | 2/24 hours | 45,000¥ | SR3 p.302 |  |
 | Voice Modulator, Increased Volume | Communications |  | 0 | Legal | 2/24 hours | 10,000¥ | SR3 p.302 |  |
 | Voice Modulator, Playback | Communications |  | 0.2 | Legal | 4/48 hours | 40,000¥ | SR3 p.302 |  |

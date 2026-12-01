@@ -288,7 +288,6 @@
       "bzdGEI8cxFXI6ZXI",
       "VxAelDz8Lim3mQ2b",
       "AJPZX1owi3oul1HB",
-      "o4guV6P87VswxhXV",
       "cl7qPVngHj9QD96q",
       "ejjKc1BtGIz6mqgZ",
       "6AWXtKYvg1llSnkl",
@@ -810,11 +809,11 @@
     },
     "!actors.items!GyAG1uJ9OlPsZpbw.AJPZX1owi3oul1HB": {
       "_id": "AJPZX1owi3oul1HB",
-      "name": "Regular rounds (Walther Palm Pistol)",
+      "name": "EX Explosive rounds (Walther Palm Pistol)",
       "type": "ammunition",
-      "img": "systems/The2ndChumming3e/styles/icons/ammo-rounds-pistol.svg",
+      "img": "systems/The2ndChumming3e/styles/icons/ammo-rounds-pistol-exExplosive.svg",
       "system": {
-        "ammoType": "regular",
+        "ammoType": "exExplosive",
         "loadMechanism": "b",
         "countedIn": "rounds",
         "rounds": 13,
@@ -1575,7 +1574,7 @@
         "legality": "10P-E",
         "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.277): Over-under barrels with a switch that fires both as a short burst. A hold-out pistol: tiny, easy to hide, low Power. Damage 4L; fires single-shot; holds 2(b); Concealability 9. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Pistols). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
-        "loadedAmmoType": "regular",
+        "loadedAmmoType": "exExplosive",
         "loadedRounds": 2,
         "installed": []
       },
@@ -2098,42 +2097,6 @@
         "description": "<p>200 MP</p>",
         "rating": null,
         "bookPage": "sr3.326"
-      },
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0
-      },
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "coreVersion": "14",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": null,
-        "createdTime": 1788537621572,
-        "modifiedTime": 1788537621572,
-        "lastModifiedBy": null
-      }
-    },
-    "!actors.items!GyAG1uJ9OlPsZpbw.o4guV6P87VswxhXV": {
-      "_id": "o4guV6P87VswxhXV",
-      "name": "EX Explosive rounds (Walther Palm Pistol)",
-      "type": "ammunition",
-      "img": "systems/The2ndChumming3e/styles/icons/ammo-rounds-pistol-exExplosive.svg",
-      "system": {
-        "ammoType": "exExplosive",
-        "loadMechanism": "b",
-        "countedIn": "rounds",
-        "rounds": 15,
-        "gunClass": "HOPist",
-        "reloads": 0,
-        "roundsPerReload": 0,
-        "cost": 0,
-        "weight": 0,
-        "bookPage": "sr3.326",
-        "notes": ""
       },
       "effects": [],
       "folder": null,

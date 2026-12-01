@@ -10,7 +10,8 @@
     "flags": {
       "The2ndChumming3e": {
         "generatedBy": "build-default-gear",
-        "upstreamCategory": "Ammunition"
+        "upstreamCategory": "Ammunition",
+        "beltAvail": true
       }
     },
     "system": {
@@ -24,7 +25,7 @@
       "roundsPerReload": 0,
       "weight": 0.15,
       "cost": 9500,
-      "availability": "16/2wks",
+      "availability": "17/2wks",
       "streetIndex": "4",
       "bookPage": "cc.40",
       "notes": "<p>Loading mechanism set to clip (c); change it for a cylinder, tube or belt.</p>",

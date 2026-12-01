@@ -62,6 +62,7 @@ import { GearDescriptions } from './data/gear-descriptions.mjs';
 import { VmDescriptions } from './data/vehicle-matrix-descriptions.mjs';
 import { ClipConceal } from './data/clip-conceal.mjs';
 import { BookCorrections092 } from './data/book-corrections-092.mjs';
+import { BeltAvailability } from './data/belt-availability.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -928,6 +929,18 @@ const MIGRATIONS = [
      * unlinked tokens; idempotent.
      */
     fixItem: item => ClipConceal.fixItem(item),
+  },
+
+  {
+    version: '0.9.2',
+    label: 'Belted ammunition adds rounds/100 to its Availability (SR3 p.281)',
+    /**
+     * The maintainer ruled in the 0.9.2 rules check that the Ammunition table's footnote ("Belted ammo: add rounds/100 to
+     * Availability", SR3 p.281) applies to the generated belts. ⚠ **OVERWRITES**, argued in `BeltAvailability.fixItem`
+     * (`scripts/data/belt-availability.mjs`): only a builder-made belt without the `beltAvail` flag whose Availability is
+     * still the loose rounds' shipped figure; the update stamps the flag. World items, actors' items and unlinked tokens; idempotent.
+     */
+    fixItem: item => BeltAvailability.fixItem(item),
   },
 
   {

@@ -40,7 +40,9 @@ import { readSourceDir, writeSourceDir, rebuildPack } from './lib/pack-source.mj
 import { AmmoStock } from '../scripts/data/ammo-stock.mjs';
 // A prepacked clip's Concealability takes SR3 p.281's footnote (the maintainer's 0.9.2 ruling).
 import { clipConceal, penalty as clipPenalty } from '../scripts/data/clip-conceal.mjs';
-import { avClipCost } from '../scripts/data/book-corrections-092.mjs';
+import { avClipCost, FORMULA_NOTES } from '../scripts/data/book-corrections-092.mjs';
+// Belted ammunition adds rounds/100 to the Availability — SR3 p.281's second footnote (the maintainer's 0.9.2 ruling).
+import { beltAvailability, beltRounds, looseName } from '../scripts/data/belt-availability.mjs';
 import { PLAYABLE_EDITIONS, SOURCE_BOOKS } from '../scripts/config.js';
 // The system's own rating reader — the name, then GEAR_RATINGS — so a generated item agrees with
 // `itemRating`, migration 0.5.2 and `tools/patch-name-ratings.mjs`, which would otherwise fill it later.
@@ -220,7 +222,7 @@ function rowDoc(row, category, edition) {
     const rating = named ?? (ratingCol && ratingCol > 0 ? ratingCol : null) ?? knownRating(name);
     const more = extras(row, ['Concealability', 'Rating', 'Weight', 'Availability', 'Cost', 'Street Index']);
     return { ...base, book, system: { quantity: 1, category, concealability: String(row.Concealability ?? ''), rating: rating ?? null,
-      cost, weight: cellNumber(row.Weight), ...common, description: `${costNote}${more ? `<p>${more}</p>` : ''}${book === 'sr3' ? (BOOK_TEXT[name] ?? '') : ''}` } };
+      cost, weight: cellNumber(row.Weight), ...common, description: `${FORMULA_NOTES[name] ?? costNote}${more ? `<p>${more}</p>` : ''}${book === 'sr3' ? (BOOK_TEXT[name] ?? '') : ''}` } };
   }
   if (type === 'medical') {
     const rating = String(row.Rating ?? '').trim();
@@ -414,15 +416,22 @@ export const BOOK_FIXES = [
   { name: /^Table Top PC \(\d+Mp\)$/, page: 'sr3.287', set: { Concealability: '3' } },
   // SR3 p.290: the Vidlink Transmitter weighs .5.
   { name: /^Vidlink Transmitter\[\d+\]$/, page: 'sr3.290', set: { Weight: '.5' } },
-  // SR3 p.250: Narcoject takes effect at the End of that Combat Turn.
-  { name: 'Narcoject', page: 'mm.119', set: { Speed: 'End of that Combat Turn' } },
+  // SR3 p.250: Narcoject takes effect at the End of that Combat Turn. Its price row is M&M p.158 and its rules M&M p.119
+  // (the maintainer cites both: the price page first).
+  { name: 'Narcoject', page: 'mm.119', set: { Speed: 'End of that Combat Turn', BookPage: 'mm.158,mm.119' } },
+  // Matrix p.169: a retinal scanner is (Rating + 2)/72 hrs (upstream had + 1).
+  { name: 'Scanner — Retinal (per Rating)', page: 'sr3.302', set: { Availability: '(Rating+2)/72 hrs' } },
+  // The Dataline XMT Tap is not in SR3 (p.292 has only the Dataline Tap); it is a Shadowrun 2nd Edition item, parked in
+  // archive/sr2/ (the maintainer's 0.9.2 ruling) — so the builder must not write it again.
+  { name: /^Dataline XMT Tap Lv \[\d+\]$/, page: 'sr3.292', drop: true },
 ];
 
 /** Apply BOOK_FIXES to the upstream rows. Pure. */
 export function fixBookRows(rows) {
-  return rows.map(({ row, category }) => {
+  return rows.flatMap(({ row, category }) => {
     const fix = BOOK_FIXES.find(f => row.BookPage === f.page && (typeof f.name === 'string' ? f.name === row.Name : f.name.test(row.Name)));
-    return fix ? { row: { ...row, ...(typeof fix.set === 'function' ? fix.set(row) : fix.set) }, category } : { row, category };
+    if (fix?.drop) return [];
+    return fix ? [{ row: { ...row, ...(typeof fix.set === 'function' ? fix.set(row) : fix.set) }, category }] : [{ row, category }];
   });
 }
 
@@ -604,6 +613,16 @@ export async function plan(manifest, shippedNames) {
       report.collapsed[pack] = before - entries.size;
       g.docs = [...entries.values()];
     }
+  }
+  // Belted ammunition: the loose rounds' Availability plus rounds/100 (SR3 p.281's footnote, the maintainer's 0.9.2 ruling).
+  // The base is the sibling "… Rnds" document of the same pack; the `beltAvail` flag tells the migration the copy is done.
+  for (const [, g] of byPack) for (const d of g.docs) {
+    const loose = looseName(d.name);
+    if (d.type !== 'ammunition' || !loose) continue;
+    const base = g.docs.find(x => x.type === 'ammunition' && x.name === loose)?.system.availability;
+    if (!base) continue;
+    d.system.availability = beltAvailability(base, beltRounds(d.name));
+    d.flags = { ...d.flags, The2ndChumming3e: { ...d.flags.The2ndChumming3e, beltAvail: true } };
   }
   // The books' Legality Codes (2026-10-25, `scripts/data/legality-table.mjs`) — here, so a regeneration keeps them.
   for (const [pack, g] of byPack) for (const d of g.docs) fillLegality(pack, d);

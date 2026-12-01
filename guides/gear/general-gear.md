@@ -9,7 +9,7 @@ nav_order: 11
 # General Gear
 {: .no_toc }
 
-General Gear in the system's compendium packs. 293 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
+General Gear in the system's compendium packs. 292 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
 
 | Name | Category | Rating | Conceal | Weight | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -89,7 +89,6 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | DataSoft Spec. | Chips | 1 |  | 0 | 4/4days | 200¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
 | Dataline Scanner | Stuff With Ratings | 1 | 2 | 1 | 1/14days | 100¥ | SR3 p.292 | A detector or locator. |
 | Dataline Tap | Stuff With Ratings | 1 | 12 | 0 | 1/8days | 1,000¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
-| Dataline XMT Tap | Stuff With Ratings | 1 | 12 | 0 | 1/8days | 1,500¥ | SR3 p.292 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Disk Drive | Miscellaneous Components |  |  | 0 | Always | 200¥ | Matrix p.169 |  |
 | Display Screen | Miscellaneous Components |  |  | 0 | 2/24 hrs | 100¥ | Matrix p.169 |  |
 | Dry Suit | Surveillance and Security |  | - | 3.5 | 4/36hrs | 1,500¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
@@ -228,7 +227,7 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Scanner | Stuff With Ratings | 1 | 8 | 1 | 1/24hrs | 100¥ | SR3 p.290 | A detector or locator. |
 | Scanner — Finger/Thumbprint (per Rating) | Miscellaneous Components |  |  | 0 | Rating/72 hrs | 0¥ | Matrix p.169 |  |
 | Scanner — Palmprint (per Rating) | Miscellaneous Components |  |  | 0 | (Rating+1)/72 hrs | 0¥ | Matrix p.169 |  |
-| Scanner — Retinal (per Rating) | Miscellaneous Components |  |  | 0 | (Rating+1)/72 hrs | 0¥ | Matrix p.169 |  |
+| Scanner — Retinal (per Rating) | Miscellaneous Components |  |  | 0 | (Rating+2)/72 hrs | 0¥ | Matrix p.169 |  |
 | Scanner — Text/Picture | Miscellaneous Components |  |  | 0 | Always | 100¥ | Matrix p.169 |  |
 | Scuba Tank | Surveillance and Security |  | - | 18 | 4/12hrs | 3,000¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Shaman Lodge | Magical Equipment | 1 |  | 0 | 1/24hrs | 500¥ | SR3 p.305 | Magical equipment: a library, lodge or conjuring materials give the Force or Rating of support for conjuring, sorcery or enchanting. |

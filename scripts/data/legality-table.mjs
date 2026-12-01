@@ -1197,7 +1197,6 @@ export const LEGALITY = {
     "3acb9727efaf8eab": ["10P-U","sr3.290"],
     "4110f0726a9a1d30": ["Legal","sr3.290"],
     "42d485bd69a12cdf": ["Legal","sr3.296"],
-    "448861690a69f91d": ["6P-V","sr3.292"],
     "4545c9699af371c7": ["Legal","sr3.295"],
     "45e6bba878840f8c": ["4P-N","sr3.282"],
     "46027b5d07a14a51": ["6P-U","sr3.292"],

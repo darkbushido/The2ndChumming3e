@@ -64,7 +64,7 @@ export const DESIGN_COSTS = [
   ["Small Turret (Vehicle)","sr3.312,r3.139",null,"250","7","100kg"],
   ["Medium Turret (Vehicle)","r3.139",null,"500","16","1000kg"],
   ["Large Turret (Vehicle)","r3.139",null,"1500","60","6000kg"],
-  ["Extra-larget Turret (Vehicle)","r3.139",null,"3000","120","30000kg"],
+  ["Extra-large Turret (Vehicle)","r3.139",null,"3000","120","30000kg"],
   ["Remote Micro Turret (Vehicle)","r3.141",null,"100","0","10kg"],
   ["Remote Mini Turret (Vehicle)","r3.141",null,"175","3","25kg"],
   ["Remote Small Turret (Vehicle)","r3.141",null,"350","4","100kg"],

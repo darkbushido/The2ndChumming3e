@@ -20,7 +20,7 @@
       "notes": "",
       "hands": 0,
       "legality": "3-N",
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.301): A bone-anchored blade, or three small ones on the back of the hand. A cyber-implant weapon: part of the body, cannot be dropped or disarmed. Damage (STR)M; Reach 0.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.301): A bone-anchored blade, or three small ones on the back of the hand. A cyber-implant weapon: part of the body, cannot be dropped or disarmed. Damage (STR)M; Reach 0.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div><p><strong>Price:</strong> not charged on this weapon — its cost is on the matching cyberware item (SR3 p.302), so do not pay for it twice.</p>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/melee-cyber.svg"

@@ -15,6 +15,8 @@
  */
 import { WEAPON_EFFECTS, AMMO_FAMILIES } from './weapon-effects.mjs';
 
+import { CYBER_MELEE, CYBER_MELEE_NOTE, RANGER_NOTE } from './book-corrections-092.mjs';
+
 export const NOTE_CLASS = 'sr3e-weapon-note';
 export const TYPES = Object.freeze(['firearm', 'melee', 'projectile', 'ammunition', 'vehicleweapon']);
 const BOOKS = { sr3: 'SR3', cc: 'CC', tss: 'TSS', sta2: 'SotA2063', sota2: 'SotA2063', mm: 'M&M', r3: 'R3R', twl: 'TWL' };
@@ -159,6 +161,16 @@ function vehicleWeaponText(it) {
 /* ── Assembly ──────────────────────────────────────────────────────────────────────────────────────────────────── */
 const BUILDERS = { firearm: firearmText, melee: meleeText, projectile: projectileText, ammunition: ammoText, vehicleweapon: vehicleWeaponText };
 
+/**
+ * A paragraph after the note, by `type|name` (0.9.2 rules-check rulings): the cyber-melee weapons are priced on their
+ * cyberware item (SR3 p.302), and the Ranger-X Bow's documents are the book row (CC p.13) worked out per STR Min.
+ * `noteFor` appends it, so the pack text, the blank-fill migration and the staleness test all agree on it.
+ */
+export const WEAPON_EXTRA = {
+  ...Object.fromEntries(CYBER_MELEE.map(n => [`melee|${n}`, CYBER_MELEE_NOTE])),
+  'projectile|Ranger-X Bow': RANGER_NOTE,
+};
+
 export const WeaponDescriptions = {
   NOTE_CLASS, TYPES, WEAPON_EFFECTS, AMMO_FAMILIES,
 
@@ -178,12 +190,12 @@ export const WeaponDescriptions = {
     const book = eff?.book ?? gen.page ?? citation(item.system.bookPage);
     const does = eff?.does ? `${eff.does} ${gen.does}` : gen.does;
     const sys = eff?.sys ? `${eff.sys} ${gen.sys}` : gen.sys;
-    return { book: book || citation(item.system.bookPage), does, sys };
+    return { book: book || citation(item.system.bookPage), does, sys, extra: WEAPON_EXTRA[WeaponDescriptions.key(item)] ?? '' };
   },
 
   noteFor(entry) {
     return `<div class="${NOTE_CLASS}"><p><strong>At the table</strong> (${esc(entry.book)}): ${esc(entry.does)}</p>`
-      + `<p><strong>In this system:</strong> ${esc(entry.sys)}</p></div>`;
+      + `<p><strong>In this system:</strong> ${esc(entry.sys)}</p></div>${entry.extra ?? ''}`;
   },
 
   hasNote: desc => desc != null && String(desc).includes(`class="${NOTE_CLASS}"`),

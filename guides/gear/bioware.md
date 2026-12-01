@@ -52,7 +52,7 @@ Bioware in the system's compendium packs. 70 entries, generated from the packs; 
 | Mnemonic Enhancer | Cultured | 1 | 0.2 | Legal | 6/7 days | 15,000¥ | M&M p.72 |  |
 | Muscle Augmentation | Standard | 1 | 0.4 | 4P-Q | 6/6 days | 20,000¥ | M&M p.67 |  |
 | Muscle Toner | Standard | 1 | 0.4 | 4P-Q | 6/6 days | 25,000¥ | M&M p.67 |  |
-| Nano Bioware Regenerator-&gt; | Nanoware |  | 0 | Legal | 8/2 weeks | 0¥ | M&M p.92 |  |
+| Nano Bioware Regenerator-&gt; | Nanoware |  | 0 | Legal | 10/2 weeks | 0¥ | M&M p.92 |  |
 | Nephritic Screen | Standard |  | 0.4 | Legal | 4/4 days | 20,000¥ | M&M p.67 |  |
 | Nictitating Membranes | Standard |  | 0.1 | Legal | 4/6 days | 8,000¥ | M&M p.67 |  |
 | Orthoskin | Standard | 1 | 0.5 | 5P-N | 8/8 days | 25,000¥ | M&M p.68 |  |

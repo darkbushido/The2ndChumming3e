@@ -3,7 +3,7 @@
  * owned copy that still holds the old shipped one — leaving a GM's own number, and idempotent.
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { BookCorrections092, LEVEL_ROWS, avClipCost } from '../scripts/data/book-corrections-092.mjs';
+import { BookCorrections092, LEVEL_ROWS, avClipCost, FORMULA_NOTES, WARE_FORMULA_NOTES, CYBER_MELEE, CYBER_MELEE_NOTE, RANGER_NOTE, ATTACK_NOTE } from '../scripts/data/book-corrections-092.mjs';
 import { penalty } from '../scripts/data/clip-conceal.mjs';
 
 export const name = 'book-corrections-092';
@@ -37,18 +37,19 @@ function oldCopy(rows) {
 export async function run(t) {
   const { ROWS, valueAt } = BookCorrections092;
   t.ok('the table is not empty', ROWS.length > 200);
-  t.eq('no row changes nothing', ROWS.filter(r => String(r.from) === String(r.to)).map(r => `${r.name}.${r.field}`), []);
+  t.eq('no row changes nothing', ROWS.filter(r => !r.op && String(r.from) === String(r.to)).map(r => `${r.name}.${r.field}`), []);
 
   // ── The packs: every row's document now carries the book's figure, and none still carries the old one.
   const docs = allDocs();
   const missing = [], stale = [];
+  const renamed = new Map(ROWS.filter(r => r.field === 'name').map(r => [r.from, r.to]));   // a row on the old name is read on the new one
   // A rated family is ONE pack document (its lowest level); the other levels live in the level table the builder writes.
   const levels = JSON.parse(readFileSync(new URL('../tools/data/collapsed-mods.json', import.meta.url), 'utf8')).families;
   const table = n => Object.values(Object.entries(levels).find(([k]) => k === `gear|${n}`)?.[1]?.levels ?? {});
   t.eq('every other level of a rated family is corrected in the level table',
     LEVEL_ROWS.filter(r => !table(r.name).some(l => l.cost === r.to)).map(r => `${r.name} → ${r.to}`), []);
-  for (const r of ROWS.filter(x => !LEVEL_ROWS.includes(x))) {
-    const named = docs.filter(d => d.type === r.type && d.name === (r.field === 'name' ? r.to : r.name));
+  for (const r of ROWS.filter(x => !LEVEL_ROWS.includes(x) && !x.op && !x.gate)) {
+    const named = docs.filter(d => d.type === r.type && d.name === (r.field === 'name' ? r.to : (renamed.get(r.name) ?? r.name)));
     if (!named.some(d => String(valueAt(d, r.field)) === String(r.to))) missing.push(`${r.name}.${r.field} → ${r.to}`);
     if (r.field !== 'name' && named.some(d => String(valueAt(d, r.field)) === String(r.from))) stale.push(`${r.name}.${r.field} still ${r.from}`);
   }
@@ -134,6 +135,84 @@ export async function run(t) {
   t.eq('an owned Wasp at 68 goes to 72', BookCorrections092.fixItem(w68), { 'system.attributes.load.base': 72, 'system.attributes.load.value': 72 });
   t.eq('an owned Wasp a GM set to 80 is left', BookCorrections092.fixItem({ ...w68, system: { ...w68.system, attributes: { load: { value: 80, base: 80 } } } }), null);
   t.eq('a Wasp already at 72 is left (idempotent)', BookCorrections092.fixItem({ ...w68, system: { ...w68.system, attributes: { load: { value: 72, base: 72 } } } }), null);
+
+  // ── The second pass of rulings: formula rows, cyberlimb mods, turrets, kits, Ranger-X, MDF, TAL, Narcoject.
+  const find = (type, n) => docs.filter(d => d.type === type && d.name === n);
+  const sys = (type, n) => find(type, n).map(d => d.system);
+  t.eq('Narcoject cites the price row and the rules page', sys('drug', 'Narcoject')[0].bookPage, 'mm.158,mm.119');
+  t.eq('Narcoject: an owned copy takes both pages', BookCorrections092.fixItem({ name: 'Narcoject', type: 'drug', system: { bookPage: 'mm.119' } }), { 'system.bookPage': 'mm.158,mm.119' });
+  // Formula / Restricted rows: Cost stays 0, the formula is in the description (own words, with the page).
+  for (const [n, note] of Object.entries(FORMULA_NOTES)) {
+    const d = find('gear', n);
+    t.ok(`${n}: pack has Cost 0 and the formula note`, d.length > 0 && d.every(x => x.system.cost === 0 && x.system.description.includes(note)));
+  }
+  for (const [n, note] of Object.entries(WARE_FORMULA_NOTES)) {
+    const d = find('cyberware', n);
+    t.ok(`${n}: pack has Cost 0 and the formula note`, d.length > 0 && d.every(x => x.system.cost === 0 && x.system.description.includes(note)));
+  }
+  t.eq('the retinal scanner is (Rating+2)/72 hrs', sys('gear', 'Scanner — Retinal (per Rating)')[0].availability, '(Rating+2)/72 hrs');
+  t.eq('an owned retinal scanner at the shipped (Rating+1)/72 hrs is corrected',
+    BookCorrections092.fixItem({ name: 'Scanner — Retinal (per Rating)', type: 'gear', system: { availability: '(Rating+1)/72 hrs' } }), { 'system.availability': '(Rating+2)/72 hrs' });
+  const oldScan = '<p>Cost Rating×200¥ — by rating; set the cost for the rating bought.</p><p><strong>Legal:</strong> Legal</p>';
+  const scanName = 'Scanner — Finger/Thumbprint (per Rating)';
+  const newScan = BookCorrections092.fixItem({ name: scanName, type: 'gear', system: { description: oldScan } })?.['system.description'];
+  t.ok('an owned scanner\'s generic cost note is replaced by the formula note, the rest kept', newScan?.includes(FORMULA_NOTES[scanName]) && newScan.endsWith('<p><strong>Legal:</strong> Legal</p>'));
+  t.eq('…and a second run changes nothing', BookCorrections092.fixItem({ name: scanName, type: 'gear', system: { description: newScan } }), null);
+  const gm = BookCorrections092.fixItem({ name: 'Builtin Device', type: 'cyberware', system: { description: 'my own text' } });
+  t.eq('a note is appended after a GM\'s own text, never replacing it', gm?.['system.description'], `my own text${WARE_FORMULA_NOTES['Builtin Device']}`);
+  t.eq('a note already there is not added again (idempotent)', BookCorrections092.fixItem({ name: 'Builtin Device', type: 'cyberware', system: { description: gm?.['system.description'] ?? '' } }), null);
+  // Cyber-melee weapons: cost stays 0, the note says the price is on the cyberware item.
+  for (const n of CYBER_MELEE) {
+    const d = find('melee', n);
+    t.ok(`${n}: Cost 0 and the "priced on the cyberware item" note`, d.length > 0 && d.every(x => x.system.cost === 0 && x.system.description.includes(CYBER_MELEE_NOTE)));
+  }
+  // Cyberlimb mods to the M&M table.
+  const want = [['CyGun Dartgun(CYB)', 'streetIndex', 2], ['CyGun Dartgun(CYB) (Cyberlimb)', 'streetIndex', 2], ['CyGun Taser(Tasr)(CYB) (Cyberlimb)', 'streetIndex', 1.5],
+    ['Orientation System', 'streetIndex', 1.5], ['Orientation System (Cyberlimb)', 'streetIndex', 1.5], ['Integrity enhancement', 'streetIndex', 1.5],
+    ['Retractable Climbing Claws (Cyberlimb)', 'legalCode', '6P-N'], ['Retractable Climbing Claws(CYB) 1', 'legalCode', '6P-N'],
+    ['Tactical Sense Program', 'legalCode', '6P-R'], ['Tactical Sense Program (Cyberlimb)', 'legalCode', '6P-R'],
+    ['Venom Sack(CYB)', 'legalCode', '4P-Q'], ['Venom Sack (Cyberlimb)', 'legalCode', '4P-Q'], ['Personal Comm Unit (Cyberlimb)', 'legalCode', '8-W'],
+    ['+External Clip Port(CYB)', 'legalCode', 'As gun'], ['External Clip Port (Cyberlimb)', 'legalCode', 'As gun'],
+    ['Pocket Secretary (Basic) (Cyberlimb)', 'cost', 2000], ['Pair Kid Stealth Legs', 'bookPage', 'mm.155']];
+  t.eq('the cyberlimb mods carry the book\'s figures', want.filter(([n, f, v]) => !sys('cyberware', n).length || sys('cyberware', n).some(x => x[f] !== v)).map(r => r[0]), []);
+  t.eq('an owned limb mod at the shipped figure is corrected; a GM figure is left',
+    [BookCorrections092.fixItem({ name: 'Tactical Sense Program', type: 'cyberware', system: { legalCode: '2P-R' } }), BookCorrections092.fixItem({ name: 'Tactical Sense Program', type: 'cyberware', system: { legalCode: '3-R' } })],
+    [{ 'system.legalCode': '6P-R' }, null]);
+  const nano = sys('bioware', 'Nano Bioware Regenerator->')[0];
+  t.eq('Nano Bioware Regenerator is 10/2 weeks, SI 2', [nano.availability, nano.streetIndex], ['10/2 weeks', 2]);
+  // Turrets and kits (R3 pp.136-141).
+  const cf = n => sys('vehiclemod', n)[0]?.cfCost;
+  t.eq('turret CF: Large 72 (AA 73), Extra-large 144 (AA 145), Remote Large 36 (AA 37), Remote Extra-large 72',
+    [cf('Large Turret (Vehicle)'), cf('Large Turret(Anti-Air) (Vehicle)'), cf('Extra-large Turret (Vehicle)'), cf('Extra-large Turret(Anti-Air) (Vehicle)'),
+      cf('Remote Large Turret (Vehicle)'), cf('Remote Large Turret(Anti-Air) (Vehicle)'), cf('Remote Ex-Large Turret (Vehicle)')], ['72', '73', '144', '145', '36', '37', '72']);
+  t.eq('Remote Extra-large Load 35,000 kg', sys('vehiclemod', 'Remote Ex-Large Turret (Vehicle)')[0].load, '35000kg');
+  t.eq('Mini and Small turrets keep R3 p.141\'s 7/8', [cf('Mini-Turret (Vehicle)'), cf('Small Turret (Vehicle)')], ['7', '8']);
+  t.ok('the Extra-larget typo is gone from the packs', !docs.some(d => /Extra-larget/.test(d.name)));
+  t.eq('an owned misspelt turret is renamed and re-CF\'d', BookCorrections092.fixItem({ name: 'Extra-larget Turret (Vehicle)', type: 'vehiclemod', system: { cfCost: '72' } }),
+    { 'system.cfCost': '144', name: 'Extra-large Turret (Vehicle)' });
+  const kits = docs.filter(d => d.type === 'vehiclemod' && /(Customization Kit|Cust\. ?Kit) \(Vehicle\)$/.test(d.name));
+  t.eq('nine kits', kits.length, 9);
+  t.eq('every kit is 12 hrs/Weapon B/R(4)', kits.filter(k => k.system.installTime !== '12 hrs/Weapon B/R(4)').map(k => k.name), []);
+  t.eq('MMG/HMG/Assault Cannon kits are 16/14days, SI 2.5', kits.filter(k => /^(MMG|HMG|Assault)/.test(k.name)).filter(k => k.system.availability !== '16/14days' || String(k.system.streetIndex) !== '2.5').map(k => k.name), []);
+  t.eq('an owned kit at the shipped 24 hrs is corrected', BookCorrections092.fixItem({ name: 'LMG Customization Kit (Vehicle)', type: 'vehiclemod', system: { installTime: '24 hrs/Vehicle B/R(4)' } }), { 'system.installTime': '12 hrs/Weapon B/R(4)' });
+  // Ranger-X Bow (CC p.13): one document per STR Min, each the book's row worked out.
+  const rx = sys('projectile', 'Ranger-X Bow');
+  t.eq('Ranger-X: every STR Min document is Concealability 2, 4/36hrs, SI 2, 5P-D', rx.filter(x => x.concealability !== '2' || x.availability !== '4/36hrs' || String(x.streetIndex) !== '2' || x.legality !== '5P-D').length, 0);
+  t.eq('Ranger-X: damage is STR Min + 4 and the price 120 x STR Min', rx.filter(x => x.damage !== `${x.strMin + 4}M` || x.cost !== 120 * x.strMin).length, 0);
+  t.eq('Ranger-X: STR Min 2 to 12, one each', rx.map(x => x.strMin).sort((a, b) => a - b), [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  t.ok('Ranger-X: each carries the book-row note', rx.every(x => x.description.includes(RANGER_NOTE)));
+  t.eq('Ranger-X: the STR Min 3 bow (7M, 360) shipped as STR Min 2 and is fixed; the STR Min 2 bow is not',
+    [BookCorrections092.fixItem({ name: 'Ranger-X Bow', type: 'projectile', system: { strMin: 2, damage: '7M', cost: 360, concealability: '3', availability: '5/36hrs', description: '' } })?.['system.strMin'],
+      BookCorrections092.fixItem({ name: 'Ranger-X Bow', type: 'projectile', system: { strMin: 2, damage: '6M', cost: 240, concealability: '2', availability: '5/36hrs', description: '' } })?.['system.strMin']], [3, undefined]);
+  // Matrix Defragged programs and Target: Awakened Lands compounds.
+  t.eq('MDF Encrypt, Exploit, Redirect are on p.31', ['Encrypt', 'Exploit', 'Redirect'].map(n => sys('program', n).find(x => /^matrix-defragged/.test(x.bookPage))?.bookPage), Array(3).fill('matrix-defragged.31'));
+  t.ok('MDF Attack says its multiplier varies', sys('program', 'Attack').find(x => x.bookPage === 'matrix-defragged.30').description.includes(ATTACK_NOTE));
+  t.eq('an Orthodox program of the same name is left alone', BookCorrections092.fixItem({ name: 'Attack', type: 'program', system: { bookPage: 'sr3.220', description: '<p>x</p>' } }), null);
+  t.eq('TAL vectors', ['Altyerre', 'Kuman-Nhepa', "Wudu'aku"].map(n => sys('drug', n)[0].vector), ['Contact', 'Ingestion', 'Ingestion']);
+  t.eq('a blank TAL vector is filled; a GM\'s is left', [BookCorrections092.fixItem({ name: 'Altyerre', type: 'drug', system: { vector: '' } }), BookCorrections092.fixItem({ name: 'Altyerre', type: 'drug', system: { vector: 'Injection' } })],
+    [{ 'system.vector': 'Contact' }, null]);
+  t.ok('the Dataline XMT Tap is out of the shipping packs and parked under archive/sr2', !docs.some(d => d.name === 'Dataline XMT Tap')
+    && existsSync(new URL('../archive/sr2/packs-src/sr3e-sr2-gear/dataline-xmt-tap.448861690a69f91d.json', import.meta.url)));
 
   const mig = readFileSync(new URL('../scripts/SR3EMigrations.js', import.meta.url), 'utf8');
   t.ok('the 0.9.2 migration runs BookCorrections092 on items and actors',

@@ -34,8 +34,8 @@ export async function run(t) {
     [k('Pintle Mount (Vehicle)'), k('Ring Mount(Door Mount) (Vehicle)')].map(x => [x.kind, x.points, x.rc, x.halve]), [['pintle', 1, 2, false], ['ring', 2, 6, false]]);
   t.eq('turrets: the Weapon Values Table (p.140)', Object.entries(TURRETS).map(([s, x]) => [s, x.points, x.weaponValue]),
     [['micro', 1, 1], ['mini', 2, 2], ['small', 4, 3], ['medium', 6, 6], ['large', 8, 8], ['xl', 10, 10]]);
-  t.eq('…read from the pack names, the misspelt "Extra-larget" and "Ex-Large" included',
-    ['Mini-Turret (Vehicle)', 'Remote Small Turret(Anti-Air) (Vehicle)', 'Extra-larget Turret (Vehicle)', 'Remote Ex-Large Turret (Vehicle)'].map(n => [k(n).size, k(n).remote]),
+  t.eq('…read from the pack names, the "Ex-Large" spelling included',
+    ['Mini-Turret (Vehicle)', 'Remote Small Turret(Anti-Air) (Vehicle)', 'Extra-large Turret (Vehicle)', 'Remote Ex-Large Turret (Vehicle)'].map(n => [k(n).size, k(n).remote]),
     [['mini', false], ['small', true], ['xl', false], ['xl', true]]);
   t.eq('a pop-up turret is 1 Weapon Value lower; a pop-up micro-turret stays 1 (p.141)',
     [k('Medium Turret(Pop-Up) (Vehicle)').weaponValue, k('Remote Micro Turret(Pop-Up) (Vehicle)').weaponValue], [5, 1]);

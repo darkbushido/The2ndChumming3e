@@ -21,9 +21,9 @@ Programs (Matrix Defragged) in the system's compendium packs. 30 entries, genera
 | Browse | Offensive | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Index Data Store, Index Subscribed Devices, Index Users and Scheduling" prompt, multiplier 1. |
 | Decrypt | Offensive | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Crack Protections (Encryption)" prompt, multiplier 4. |
 | Dewormer |  | Protocol | 0 | 0 | Matrix Defragged p.29 | A Matrix Defragged program — effect: Purge IC, multiplier 3. |
-| Encrypt | Operational | Program | 0 | 0 | Matrix Defragged p.30 | A Matrix Defragged program — Operational program, effect: Apply Protection, used with the "Configure Protections" prompt, multiplier 3. |
+| Encrypt | Operational | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Operational program, effect: Apply Protection, used with the "Configure Protections" prompt, multiplier 3. |
 | Evasion | Operational | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Operational program, effect: Stealth, used with the "Toggle Visibility" prompt, multiplier 4, degradable. |
-| Exploit | Offensive | Program | 0 | 0 | Matrix Defragged p.29 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Access Node" prompt, multiplier 5, degradable. |
+| Exploit | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Access Node" prompt, multiplier 5, degradable. |
 | Jackpot | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Siphon Paydata" prompt, multiplier 5, degradable. |
 | Jamboree | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Jam Signal" prompt, multiplier 1. |
 | Kill Switch | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Crack Protections (Databomb)" prompt, multiplier 5. |
@@ -33,7 +33,7 @@ Programs (Matrix Defragged) in the system's compendium packs. 30 entries, genera
 | Nexus |  | Protocol | 0 | 0 | Matrix Defragged p.29 | A Matrix Defragged program — effect: TN Reduction, multiplier 4. |
 | Passcode |  | Passcode | 1 | 0 | Matrix Defragged p.28 | A Matrix Defragged program — multiplier 1. |
 | Read/Write | Offensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Offensive program, effect: TN Reduction, used with the "Access Datafile, Duplicate/Download Datafile, Edit/Upload Datafile" prompt, multiplier 2. |
-| Redirect | Defensive | Program | 0 | 0 | Matrix Defragged p.29 | A Matrix Defragged program — Defensive program, effect: TN Increase (Enemy), used with the "Defense vs Trace Signal" prompt, multiplier 5, degradable. |
+| Redirect | Defensive | Program | 0 | 0 | Matrix Defragged p.31 | A Matrix Defragged program — Defensive program, effect: TN Increase (Enemy), used with the "Defense vs Trace Signal" prompt, multiplier 5, degradable. |
 | Saboteur | Operational | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Operational program, effect: Apply Protection, used with the "Configure Protections" prompt, multiplier 4. |
 | Shadownet |  | Protocol | 0 | 0 | Matrix Defragged p.29 | A Matrix Defragged program — effect: Delay Convergence, multiplier 5. |
 | Shield | Operational | Program | 0 | 0 | Matrix Defragged p.32 | A Matrix Defragged program — Operational program, effect: Hardware Protection, used with the "Defense vs IC Special Abilities" prompt, multiplier 3, degradable. |

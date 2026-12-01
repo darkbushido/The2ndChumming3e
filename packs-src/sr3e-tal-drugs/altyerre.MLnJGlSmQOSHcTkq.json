@@ -9,13 +9,13 @@
       "tolerance": "",
       "effect": "",
       "speed": "",
-      "vector": "",
+      "vector": "Contact",
       "availability": "",
       "cost": 0,
       "streetIndex": "",
       "bookPage": "tal.109",
       "notes": "",
-      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A substance made from magical ingredients. It mainly matters to Awakened users, and its effects are narrated by the GM. <em>(Target: Awakened Lands p.109)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab. By hand: any effect the book states in words that no field carries.</p></div>"
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A substance made from magical ingredients. It mainly matters to Awakened users, and its effects are narrated by the GM. <em>(Target: Awakened Lands p.109)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; a dose is rolled as damage — by Contact, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
     },
     "_id": "MLnJGlSmQOSHcTkq",
     "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",

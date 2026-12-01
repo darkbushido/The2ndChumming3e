@@ -13,6 +13,11 @@
  * idempotent: `to` is never `from`, so a second run finds nothing. The accepted cost: a GM who deliberately typed the
  * very figure we shipped (say a Whip's weight .5) has it corrected to the book's. Vehicles and drones are actors; the same
  * table serves them through the migration's `fixActor`.
+ *
+ * Three optional keys widen a row: `gate` (`{ field: value }` under `system` — every entry must still hold, for a row that
+ * tells apart documents of one name, such as the Ranger-X Bow's STR Min levels); and, for TEXT fields, `op: 'append'`
+ * (`add`: the paragraph is added once — skipped when the text already holds it) and `op: 'replace'` (`find` → `with`,
+ * skipped when `find` is absent). A text op only ADDS or substitutes inside what is there, so a GM's own words survive.
  */
 import { penalty } from './clip-conceal.mjs';
 
@@ -146,6 +151,117 @@ const FIELD_ROWS = [
   { name: 'Optical Memory Chip', type: 'gear', field: 'concealability', from: '', to: '12' },
 ];
 
+/**
+ * Formula and placeholder rows (the maintainer's ruling, 0.9.2 rules check): the book prints a PRICE BY FORMULA, or
+ * "Restricted", where a number field can hold only a figure — so Cost stays 0 and the formula goes into the description, in
+ * our own words, with the page. The generator's gear rows read this table (`docFor`), so a regeneration keeps it.
+ */
+export const FORMULA_NOTES = {
+  'Scanner — Finger/Thumbprint (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — Rating × 200¥ (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p>',
+  'Scanner — Palmprint (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — Rating × 300¥ (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p>',
+  'Scanner — Retinal (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — Rating × 1,000¥ (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p>',
+  'Signal Locator — Simlink (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — 25,000¥ plus 5,000¥ for each point of Rating (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p>',
+  'Vid-link Transmitter (per Rating)': '<p><strong>Price:</strong> by formula, not a flat figure — Rating × 2,000¥ (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p>',
+  'Credstick Reader Rating 6+': '<p><strong>Price:</strong> the book prints Restricted for both the cost and the Availability (Matrix p.169), so there is no figure to store; Cost is left at 0 and the GM sets the price.</p>',
+  'SIN CredStick Checker Rating 6-7': '<p><strong>Price:</strong> the book prints Restricted for both the cost and the Availability (SR3 p.287), so there is no figure to store; Cost is left at 0 and the GM sets the price.</p>',
+  'SIN CredStick Checker Rating 8-9': '<p><strong>Price:</strong> the book prints Restricted for both the cost and the Availability (SR3 p.287), so there is no figure to store; Cost is left at 0 and the GM sets the price.</p>',
+};
+
+/** The cost note the builder wrote before this ruling, for the rows that had one — what an owned copy holds to be replaced. */
+const OLD_COST_NOTES = {
+  'Scanner — Finger/Thumbprint (per Rating)': '<p>Cost Rating×200¥ — by rating; set the cost for the rating bought.</p>',
+  'Scanner — Palmprint (per Rating)': '<p>Cost Rating×300¥ — by rating; set the cost for the rating bought.</p>',
+  'Scanner — Retinal (per Rating)': '<p>Cost Rating×1000¥ — by rating; set the cost for the rating bought.</p>',
+  'Signal Locator — Simlink (per Rating)': '<p>Cost 25000+(Rating×5000)¥ — by rating; set the cost for the rating bought.</p>',
+  'Vid-link Transmitter (per Rating)': '<p>Cost Rating×2000¥ — by rating; set the cost for the rating bought.</p>',
+};
+
+/** Hand-kept cyberware whose price is a formula (the pack stores 0). Name → the note. */
+export const WARE_FORMULA_NOTES = {
+  ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9].map(r => [`Skillwires [${r}] MP ->`,
+    '<p><strong>Price:</strong> by formula, not a flat figure — the largest total MP of the skill chips the wires will run × the highest chip Rating × 500¥ (SR3 p.302). Cost is left at 0; work it out for the wires you buy.</p>'])),
+  'Memory (Varies)': '<p><strong>Price and Essence:</strong> by formula, not flat figures — Essence is the Mp ÷ 300 and the price is Mp × 150¥ (SR3 p.298). Both are left at 0; work them out for the memory you buy.</p>',
+  'Builtin Device': '<p><strong>Price:</strong> by formula — four times the normal price of the device built in (SR3 p.303). Availability, Street Index and Legality are the device\'s and vary. Cost is left at 0.</p>',
+};
+
+/** The cyber-melee weapons priced on the matching cyberware item (SR3 p.302), so a purchase is not charged twice. */
+export const CYBER_MELEE_NOTE = '<p><strong>Price:</strong> not charged on this weapon — its cost is on the matching cyberware item (SR3 p.302), so do not pay for it twice.</p>';
+export const CYBER_MELEE = ['H.Razor', 'Hand Razors', 'Razors(CYB)  1', 'Hand Blade', 'Spur'];
+
+/** The Ranger-X Bow's book row (Cannon Companion p.13): the per-STR documents are that formula worked out at each STR Min. */
+export const RANGER_NOTE = '<p><strong>Book row</strong> (CC p.13): STR Min 2+, damage (STR Min + 4)M, price 120¥ × STR Min. This document is the bow at the STR Min shown; its damage and price are that formula worked out.</p>';
+
+/** The Matrix Defragged Attack program's multiplier is not a single number (MDF p.30). */
+export const ATTACK_NOTE = '<p><strong>Multiplier:</strong> it varies with the overload — ×2 Light, ×3 Moderate, ×4 Severe, ×5 Deadly (Matrix Defragged p.30); the 0 stored here is a placeholder.</p>';
+
+const CYBERLIMB_LEGAL = [
+  ['Retractable Climbing Claws (Cyberlimb)', '3-N', '6P-N'], ['Retractable Climbing Claws(CYB) 1', 'Legal', '6P-N'],
+  ['Tactical Sense Program', '2P-R', '6P-R'], ['Tactical Sense Program (Cyberlimb)', '2P-R', '6P-R'],
+  ['Venom Sack(CYB)', '3-N', '4P-Q'], ['Venom Sack (Cyberlimb)', '3-N', '4P-Q'],
+  ['Personal Comm Unit (Cyberlimb)', 'Legal', '8-W'],
+  // The upstream cell was cut to "As Gu"; the book prints "As gun" (M&M p.155).
+  ['+External Clip Port(CYB)', 'As Gu', 'As gun'], ['External Clip Port (Cyberlimb)', 'As Gu', 'As gun'],
+];
+const TURRET_CF = [
+  ['Large Turret (Vehicle)', '36', '72'], ['Large Turret(Anti-Air) (Vehicle)', '37', '73'],
+  ['Extra-larget Turret (Vehicle)', '72', '144'], ['Extra-large Turret(Anti-Air) (Vehicle)', '73', '145'],
+  ['Remote Large Turret (Vehicle)', '60', '36'], ['Remote Large Turret(Anti-Air) (Vehicle)', '61', '37'],
+  ['Remote Ex-Large Turret (Vehicle)', '120', '72'],
+];
+const KITS = ['Pistol Customization Kit', 'Submachinegun Cust. Kit', 'Rifle Customization Kit', 'Shotgun Customization Kit',
+  'Grenade Launcher Cust.Kit', 'LMG Customization Kit', 'MMG Customization Kit', 'HMG Customization Kit', 'Assault Cannon Cust. Kit'].map(n => `${n} (Vehicle)`);
+
+/** The 0.9.2 rulings after the first pack diff: Narcoject's pages, cyberlimb mods, turrets, kits, Ranger-X, notes (see each). */
+const RULING_ROWS = [
+  // Narcoject: the price row is M&M p.158, the rules text M&M p.119 (the maintainer cites both).
+  { name: 'Narcoject', type: 'drug', field: 'bookPage', from: 'mm.119', to: 'mm.158,mm.119' },
+  // Cyberlimb mods to the M&M table (pp.152-156): Street Index and legality.
+  { name: 'CyGun Dartgun(CYB)', type: 'cyberware', field: 'streetIndex', from: 1.5, to: 2 },
+  { name: 'CyGun Dartgun(CYB) (Cyberlimb)', type: 'cyberware', field: 'streetIndex', from: 1.5, to: 2 },
+  { name: 'CyGun Taser(Tasr)(CYB) (Cyberlimb)', type: 'cyberware', field: 'streetIndex', from: 2, to: 1.5 },
+  { name: 'Orientation System', type: 'cyberware', field: 'streetIndex', from: 2.5, to: 1.5 },
+  { name: 'Orientation System (Cyberlimb)', type: 'cyberware', field: 'streetIndex', from: 2.5, to: 1.5 },
+  { name: 'Integrity enhancement', type: 'cyberware', field: 'streetIndex', from: 1, to: 1.5 },
+  { name: 'Retractable Climbing Claws(CYB) 1', type: 'cyberware', field: 'streetIndex', from: 1, to: 1.5 },
+  ...CYBERLIMB_LEGAL.map(([name, from, to]) => ({ name, type: 'cyberware', field: 'legalCode', from, to })),
+  { name: 'Pocket Secretary (Basic) (Cyberlimb)', type: 'cyberware', field: 'cost', from: 3000, to: 2000 },
+  { name: 'Pair Kid Stealth Legs', type: 'cyberware', field: 'bookPage', from: 'sr3.303', to: 'mm.155' },
+  { name: 'Nano Bioware Regenerator->', type: 'bioware', field: 'availability', from: '8/2 weeks', to: '10/2 weeks' },
+  // Retinal scanner: (Rating + 2)/72 hrs (Matrix p.169).
+  { name: 'Scanner — Retinal (per Rating)', type: 'gear', field: 'availability', from: '(Rating+1)/72 hrs', to: '(Rating+2)/72 hrs' },
+  // Formula / Restricted placeholders: the book's formula in the description (own words, with the page).
+  ...Object.entries(FORMULA_NOTES).map(([name, add]) => OLD_COST_NOTES[name]
+    ? { name, type: 'gear', field: 'description', op: 'replace', find: OLD_COST_NOTES[name], with: add }
+    : { name, type: 'gear', field: 'description', op: 'append', add }),
+  ...Object.entries(WARE_FORMULA_NOTES).map(([name, add]) => ({ name, type: 'cyberware', field: 'description', op: 'append', add })),
+  ...CYBER_MELEE.map(name => ({ name, type: 'melee', field: 'description', op: 'append', add: CYBER_MELEE_NOTE })),
+  // Turrets (R3 p.139-141): customization CF; the remote extra-large turret's Load is 35,000 kg; "Extra-larget" is a typo.
+  ...TURRET_CF.map(([name, from, to]) => ({ name, type: 'vehiclemod', field: 'cfCost', from, to })),
+  { name: 'Remote Ex-Large Turret (Vehicle)', type: 'vehiclemod', field: 'load', from: '75000kg', to: '35000kg' },
+  { name: 'Extra-larget Turret (Vehicle)', type: 'vehiclemod', field: 'name', from: 'Extra-larget Turret (Vehicle)', to: 'Extra-large Turret (Vehicle)' },
+  // Vehicle weapon customization kits (R3 p.136): a 12-hour base time with an appropriate Weapon B/R (4) test.
+  ...KITS.map(name => ({ name, type: 'vehiclemod', field: 'installTime', from: '24 hrs/Vehicle B/R(4)', to: '12 hrs/Weapon B/R(4)' })),
+  ...['MMG Customization Kit', 'HMG Customization Kit', 'Assault Cannon Cust. Kit'].map(n => ({ name: `${n} (Vehicle)`, type: 'vehiclemod', field: 'availability', from: '6/42hrs', to: '16/14days' })),
+  // Ranger-X Bow (CC p.13): Concealability 2, 4/36 hrs; the STR Min 3 bow was stored as STR Min 2 (and Concealability 3).
+  { name: 'Ranger-X Bow', type: 'projectile', field: 'concealability', from: '3', to: '2' },
+  { name: 'Ranger-X Bow', type: 'projectile', field: 'availability', from: '5/36hrs', to: '4/36hrs' },
+  { name: 'Ranger-X Bow', type: 'projectile', field: 'strMin', gate: { damage: '7M', cost: 360 }, from: 2, to: 3 },
+  { name: 'Ranger-X Bow', type: 'projectile', field: 'description', op: 'replace', gate: { damage: '7M' }, find: 'Damage 7M; Concealability 3.', with: 'Damage 7M; Concealability 2.' },
+  { name: 'Ranger-X Bow', type: 'projectile', field: 'description', op: 'append', add: RANGER_NOTE },
+  // Matrix Defragged: Encrypt, Exploit and Redirect are on p.31; Attack's multiplier varies (p.30).
+  { name: 'Encrypt', type: 'program', field: 'bookPage', from: 'matrix-defragged.30', to: 'matrix-defragged.31' },
+  { name: 'Exploit', type: 'program', field: 'bookPage', from: 'matrix-defragged.29', to: 'matrix-defragged.31' },
+  { name: 'Redirect', type: 'program', field: 'bookPage', from: 'matrix-defragged.29', to: 'matrix-defragged.31' },
+  { name: 'Encrypt', type: 'program', field: 'description', op: 'replace', find: '(Matrix Defragged p.30)', with: '(Matrix Defragged p.31)' },
+  { name: 'Exploit', type: 'program', field: 'description', op: 'replace', find: '(Matrix Defragged p.29)', with: '(Matrix Defragged p.31)' },
+  { name: 'Redirect', type: 'program', field: 'description', op: 'replace', find: '(Matrix Defragged p.29)', with: '(Matrix Defragged p.31)' },
+  { name: 'Attack', type: 'program', field: 'description', op: 'append', bookPage: 'matrix-defragged.30', add: ATTACK_NOTE },
+  // Target: Awakened Lands p.109 gives each compound its Vector (blank before; a blank is filled, a GM's entry is left).
+  { name: 'Altyerre', type: 'drug', field: 'vector', from: '', to: 'Contact' },
+  { name: 'Kuman-Nhepa', type: 'drug', field: 'vector', from: '', to: 'Ingestion' },
+  { name: "Wudu'aku", type: 'drug', field: 'vector', from: '', to: 'Ingestion' },
+];
+
 const CLIP_SIZES = [4, 5, 6, 7, 8, 10, 11, 12, 14, 15, 16, 18, 20, 24, 25, 28, 30, 32, 35, 38, 40, 42, 50, 60];
 const HIC_NOTE = page => `<p>Hi-C rounds — a type this system does not model; its rules are the GM's (${page}).</p>`;
 const CAPSULE_NOTE = page => `<p>Capsule rounds — a type this system does not model; its rules are the GM's (${page}).</p>`;
@@ -185,7 +301,7 @@ export const LEVEL_ROWS = [
 /** Sony's Cybercam is the CB5000 (SR3 p.292); the id is unchanged, so the copy's link to the pack entry survives. */
 const RENAME_ROWS = [{ name: 'Sony CB500 Cybercam', type: 'gear', field: 'name', from: 'Sony CB500 Cybercam', to: 'Sony CB5000 Cybercam' }];
 
-export const ROWS = [...FIELD_ROWS, ...CLIP_ROWS, ...AV_ROWS, ...LEVEL_ROWS, ...RENAME_ROWS];
+export const ROWS = [...FIELD_ROWS, ...RULING_ROWS, ...CLIP_ROWS, ...AV_ROWS, ...LEVEL_ROWS, ...RENAME_ROWS];
 
 const BY_NAME = new Map();
 for (const r of ROWS) (BY_NAME.get(r.name) ?? BY_NAME.set(r.name, []).get(r.name)).push(r);
@@ -204,9 +320,19 @@ export function fixItem(doc) {
   for (const r of rows) {
     if (r.type !== doc.type) continue;
     if (r.bookPage && String(doc.system?.bookPage ?? '') !== r.bookPage) continue;
+    if (r.gate && Object.entries(r.gate).some(([k, v]) => String(valueAt(doc, k)) !== String(v))) continue;
+    const key = r.field === 'name' ? 'name' : `system.${r.field}`;
     const cur = valueAt(doc, r.field);
+    if (r.op) {
+      // A text op works on what is there now (a row earlier in the table may already have changed it this pass).
+      const text = out[key] ?? cur;
+      if (typeof text !== 'string') continue;
+      if (r.op === 'append' && !text.includes(r.add)) out[key] = text + r.add;
+      else if (r.op === 'replace' && text.includes(r.find) && !text.includes(r.with)) out[key] = text.replace(r.find, r.with);
+      continue;
+    }
     if (cur === undefined || cur === null || String(cur) !== String(r.from)) continue;
-    out[r.field === 'name' ? 'name' : `system.${r.field}`] = r.to;
+    out[key] = r.to;
   }
   return Object.keys(out).length ? out : null;
 }

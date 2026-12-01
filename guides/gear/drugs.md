@@ -14,7 +14,7 @@ Drugs & Toxins in the system's compendium packs. 46 entries, generated from the 
 | Name | Category | Vector | Speed | Addiction | Tolerance | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | ACTH | Pharmaceutical Compounds | Inhalation | Instant |  | 3 | 5/12 hrs | 100¥ | M&M p.118 |  |
-| Altyerre | Magical Compounds |  |  |  |  |  | 0¥ | Target: Awakened Lands p.109 |  |
+| Altyerre | Magical Compounds | Contact |  |  |  |  | 0¥ | Target: Awakened Lands p.109 |  |
 | Anabolic Steroids | Stimulants | Ingestion, Injection | - | 3P |  | 4/12hrs | 40¥ | M&M p.117 |  |
 | Animal Tongue | Magical Compounds | Ingestion | Immediate |  |  |  | 0¥ | M&M p.123 |  |
 | Arsenic | Pharmaceutical Compounds | Ingestion | 1D6 hrs |  | 1 | 4/12 hrs | 40¥ | M&M p.118 |  |
@@ -40,12 +40,12 @@ Drugs & Toxins in the system's compendium packs. 46 entries, generated from the 
 | Immortal Flower | Magical Compounds | Ingestion | Immediate |  |  |  | 0¥ | M&M p.123 |  |
 | Jazz | Stimulants | Inhalation | Immediate | 4M/5P | 2 | 8/4days | 40¥ | M&M p.119 |  |
 | Kamikaze | Stimulants | Inhalation | Immediate | 5P | 2 | 5/4days | 50¥ | M&M p.120 |  |
-| Kuman-Nhepa | Magical Compounds |  |  |  |  |  | 0¥ | Target: Awakened Lands p.109 |  |
+| Kuman-Nhepa | Magical Compounds | Ingestion |  |  |  |  | 0¥ | Target: Awakened Lands p.109 |  |
 | Laes | Pharmaceutical Compounds | Injection | Immediate |  |  | 21/21 days | 1,000¥ | M&M p.120 |  |
 | Little Smoke | Magical Compounds | Inhalation | Immediate |  |  |  | 0¥ | M&M p.123 |  |
 | Long Haul | Stimulants | Injection | 10 min | 2M | 2 | 6/6 days | 500¥ | M&M p.120 |  |
 | MAO | Pharmaceutical Compounds | Injection | Immediate |  |  | 5/36 hrs | 280¥ | M&M p.120 |  |
-| Narcoject | Toxins | Injection | End of that Combat Turn |  |  | 3/48hrs | 150¥ | M&M p.119 |  |
+| Narcoject | Toxins | Injection | End of that Combat Turn |  |  | 3/48hrs | 150¥ | M&M p.158 · M&M p.119 |  |
 | Nausea Gas | Pharmaceutical Compounds | Inhalation | 5 Combat Turns |  |  | 4/48 hrs | 10¥ | M&M p.121 |  |
 | Neuro-stun IX | Pharmaceutical Compounds | Contact or Inhalation | 1 Combat Turn |  |  | 6/36 hrs | 20¥ | M&M p.121 |  |
 | Neuro-stun X | Pharmaceutical Compounds | Contact or Inhalation | 1 Combat Turn |  |  | 8/48 hrs | 30¥ | M&M p.121 |  |
@@ -57,5 +57,5 @@ Drugs & Toxins in the system's compendium packs. 46 entries, generated from the 
 | Seven-7 | Pharmaceutical Compounds | Contact or Inhalation | 1 Combat Turn |  |  | 20/2 wks | 1,000¥ | M&M p.121 |  |
 | Spirit Strength | Magical Compounds | Ingestion | Immediate |  |  |  | 0¥ | M&M p.123 |  |
 | Witch's Moss | Magical Compounds | Ingestion | Immediate |  |  |  | 0¥ | M&M p.123 |  |
-| Wudu'aku | Magical Compounds |  |  |  |  |  | 0¥ | Target: Awakened Lands p.109 |  |
+| Wudu'aku | Magical Compounds | Ingestion |  |  |  |  | 0¥ | Target: Awakened Lands p.109 |  |
 | Zen | Hallucinogens | Inhalation | 5 x D6 min | 3M | 2 | 3/6 hrs | 5¥ | M&M p.121 |  |

@@ -15,7 +15,7 @@
  * Item DSL (`tools/build-core-archetypes.mjs` resolves each against the shipped packs):
  *   cy  cyberware      { n, r:rating, g:'Alpha', q:count, d:note }
  *   bw  bioware        sp  spell { n, f:Force, x:'Exclusive'|'Fetish' }       ap  adept power
- *   fw  firearm        { n, rounds:total carried, type:ammo type, extra:[{n,type}], sl:smartlinked, acc:'…' }
+ *   fw  firearm        { n, rounds:total carried, type:ammo type, loadedType:the type the carried rounds ARE (default regular), extra:[{n,type}], sl:smartlinked, acc:'…' }
  *   ml  melee / pr  projectile / th  thrown / ar  armor / am  ammunition / ge  gear { n, q }
  */
 
@@ -149,7 +149,7 @@ export const CORE_ARCHETYPES = [
       inn('Eyes, Retinal Duplication', { r: 3, g: 'Alpha' }), inn('Eyes, Thermographic', { g: 'Alpha' }),
       al('Datajack'), al('Memory', { r: 150, d: 'Headware Memory, 150 Mp' }), al('Radio', { r: 6 }), al('Smartlink'),
       fw('Defiance Super Shock', { rounds: 40, type: 'regular', sl: true, d: 'with 40 taser darts' }),
-      fw('Walther Palm Pistol', { rounds: 15, sl: true, extra: [{ rounds: 15, type: 'exExplosive' }] }),
+      fw('Walther Palm Pistol', { rounds: 15, loadedType: 'exExplosive', sl: true }),
       ml('Stun Baton'),
       ar('Armor Clothing', { d: 'Secure Armored Clothing', b: 3, i: 0 }),
       ge('Climbing Gear'), ge('Dataline Tap', { r: 6 }), ge('Electronics Tools Kit'), ge('Flash-Pak'), ge('Magnifying Goggles'),

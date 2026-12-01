@@ -18,7 +18,7 @@
       "bookPage": "sr3.302",
       "grade": "Standard",
       "rating": 8,
-      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Skillwires let the user run active skill software: skill chips plugged into a chipjack work up to the wires' rating. The MP figure in the name is the memory it can use at that rating. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 1.6 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Skillwires let the user run active skill software: skill chips plugged into a chipjack work up to the wires' rating. The MP figure in the name is the memory it can use at that rating. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 1.6 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div><p><strong>Price:</strong> by formula, not a flat figure — the largest total MP of the skill chips the wires will run × the highest chip Rating × 500¥ (SR3 p.302). Cost is left at 0; work it out for the wires you buy.</p>"
     },
     "effects": []
   },
