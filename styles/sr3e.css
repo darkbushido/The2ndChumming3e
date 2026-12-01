@@ -4195,3 +4195,7 @@ button.vd-card:hover, .vd-card.vd-mod:hover { border-color: var(--sr-border-hi);
 .sr-pool-badge b { color: var(--sr-gold); font-size: 16px; font-weight: 800; }
 .sr-pool-badge.sr-pool-empty { border-color: var(--sr-amber); background: var(--sr-amber-bg); }
 .sr-pool-badge.sr-pool-empty b { color: var(--sr-amber); }
+
+/* TODO 324 (maintainer, 2026-12-01): the vehicle's L/M/S/D buttons sit over the box each one reaches. */
+.sr-cm-level-btns .sr-cm-level-grid > .damage-btn { justify-self: center; width: 28px; height: 18px; margin-bottom: 2px; }
+.sr-cm-vehicle .sr-cm-row > .damage-btn-heal { margin-left: 8px; }

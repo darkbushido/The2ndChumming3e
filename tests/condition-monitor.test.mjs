@@ -49,6 +49,9 @@ export async function run(t) {
   const veh = read('scripts/sheets/SR3EVehicleSheet.js');
   t.ok('the vehicle sheet has the panel too', /class="sr-cm sr-cm-vehicle"/.test(veh) && /ConditionMonitor\.levels\('vehicle'\)/.test(veh));
   t.ok('…and its boxes still write system.damage', /data-action="damageBox" data-box="\$\{n\}"/.test(veh));
+  t.ok('the vehicle L/M/S/D buttons sit over boxes 1/3/6/10, each adding that many',
+    /sr-cm-level-btns[\s\S]{0,200}class="damage-btn" style="grid-column:\$\{l\.box\}" data-action="applyDamage"\s+data-amount="\$\{l\.box\}"/.test(veh));
+  t.ok('…and − (repair) stays beside the strip', /<div class="wound-boxes">\$\{boxes\}<\/div>\s*<button[^>]*damage-btn-heal" data-action="healDamage"/.test(veh));
   const css = read('styles/sr3e.css');
   t.ok('the bracket joins the strips', /\.sr-cm-strips::after\s*\{/.test(css));
   t.ok('a mark never eats the click', /\.sr-cm-mark\s*\{[^}]*pointer-events:\s*none/.test(css));

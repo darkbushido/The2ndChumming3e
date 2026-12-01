@@ -4095,6 +4095,7 @@ weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (ne
 - [ ] "Physical Damage Overflow [0] / Body 5": typing 6 shows ☠ DEAD and turns the box red; 5 does not.
 - [ ] The NPC sheet shows the same panel. With the Pain Editor setting on and a Pain Editor engaged, Player2 sees grey boxes
       (marks still printed), no buttons, and cannot click a box.
-- [ ] The vehicle sheet's monitor reads "Light Damage, Moderate Damage, Serious Damage, Destroyed" over one strip; boxes and
-      buttons write `system.damage.value` as before; ⚠ DESTROYED at 10.
+- [ ] The vehicle sheet's monitor reads "Light Damage, Moderate Damage, Serious Damage, Destroyed" over one strip, with the
+      L, M, S and D buttons directly over boxes 1, 3, 6 and 10 and − beside the strip. Boxes and buttons write
+      `system.damage.value` as before (L adds 1, M 3, S 6, D 10); ⚠ DESTROYED at 10.
 - [ ] The visible-threat badge (TODO 321) is where it was.

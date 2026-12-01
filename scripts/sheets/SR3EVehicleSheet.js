@@ -259,16 +259,14 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
               <div class="sr-cm-hdr">Condition Monitor</div>
               <div class="sr-cm-levels sr-cm-levels-vehicle"><span></span><div class="sr-cm-level-grid">${ConditionMonitor.levels('vehicle')
                 .map(l => `<span style="grid-column:${l.box}">${l.label}</span>`).join('')}</div></div>
+              ${/* The L/M/S/D buttons sit over the box each one fills to (maintainer, 2026-12-01). */ ''}
+              <div class="sr-cm-levels sr-cm-level-btns"><span></span><div class="sr-cm-level-grid">${ConditionMonitor.levels('vehicle')
+                .map(l => `<button type="button" class="damage-btn" style="grid-column:${l.box}" data-action="applyDamage"
+                  data-amount="${l.box}" title="${l.label} (${l.key}) — adds ${l.box} box${l.box > 1 ? 'es' : ''}">${l.key}</button>`).join('')}</div></div>
               <div class="wound-track sr-cm-row">
                 <span class="wound-track-label">Damage</span>
                 <div class="wound-boxes">${boxes}</div>
-                <div class="damage-buttons">
-                <button type="button" class="damage-btn" data-action="applyDamage" data-amount="1"  title="Light (L)">L</button>
-                <button type="button" class="damage-btn" data-action="applyDamage" data-amount="3"  title="Moderate (M)">M</button>
-                <button type="button" class="damage-btn" data-action="applyDamage" data-amount="6"  title="Serious (S)">S</button>
-                <button type="button" class="damage-btn" data-action="applyDamage" data-amount="10" title="Deadly (D)">D</button>
-                <button type="button" class="damage-btn damage-btn-heal" data-action="healDamage"   title="Repair 1 box">−</button>
-                </div>
+                <button type="button" class="damage-btn damage-btn-heal" data-action="healDamage" title="Repair 1 box">−</button>
                 ${statusBadge}
               </div>
             </div>
