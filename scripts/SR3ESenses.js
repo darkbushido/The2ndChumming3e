@@ -77,6 +77,10 @@ export class SR3ESenses {
     const V = VM.LIGHTING_VISIBILITY;
     const GlowOverlayFilter = foundry.canvas.rendering.filters.GlowOverlayFilter;
 
+    // TODO 325 (the maintainer, 2026-12-01: "thermo in light still washes everything out"): the vision source's coloration
+    // layer ADDS sight.color over everything in range, so a pale tint bleached a lit scene. Zero it here; the tint still
+    // multiplies the background (background-vision colorTint), so the map keeps its cast without being brightened.
+    const NO_ADDED_COLOUR = { colorEffect: [0, 0, 0] };
     // ── Vision modes ────────────────────────────────────────────────────────────────────────────
     Object.assign(CONFIG.Canvas.visionModes, {
       // SR3 p.112: low-light needs some light. Dim reads as bright, colour kept, darkness stays dark.
@@ -106,6 +110,7 @@ export class SR3ESenses {
         vision: {
           darkness: { adaptive: false },
           defaults: { attenuation: 0, contrast: 0, saturation: -0.8, brightness: 0 },
+          coloration: { uniforms: NO_ADDED_COLOUR },
         },
       }),
       // M&M p.20, sonar/lidar: shapes and distance out to the ultrasound range, light or dark, NEVER colour — grey, fading a little.
@@ -123,6 +128,7 @@ export class SR3ESenses {
         vision: {
           darkness: { adaptive: false },
           defaults: { attenuation: 0.3, contrast: 0.1, saturation: -1, brightness: 0 },
+          coloration: { uniforms: NO_ADDED_COLOUR },
         },
       }),
       // SR3 p.173: the astral is lit by auras, so light does not matter; mundane things are grey.
@@ -141,6 +147,7 @@ export class SR3ESenses {
         vision: {
           darkness: { adaptive: false },
           defaults: { attenuation: 0, contrast: 0, saturation: -1, brightness: 0 },
+          coloration: { uniforms: NO_ADDED_COLOUR },
         },
       }),
     });

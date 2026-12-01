@@ -245,5 +245,7 @@ export async function run(t) {
   t.ok('the active GM re-applies senses on scene load (stale sight from an older build)',
     /Hooks\.on\('canvasReady'[\s\S]{0,200}activeGM\?\.isSelf[\s\S]{0,300}SR3ESenses\.apply\(a\)/.test(src));
   t.ok('thermo keeps the scene lighting (no brightened map)', !/\[VISION\.thermo\]: new VM\(\{[\s\S]{0,300}lighting:/.test(src));
+  t.ok('thermo, ultrasound and astral add no colour over the map — the tint only multiplies (washed out in light, 2026-12-01)',
+    /NO_ADDED_COLOUR = \{ colorEffect: \[0, 0, 0\] \}/.test(src) && (src.match(/coloration: \{ uniforms: NO_ADDED_COLOUR \}/g) ?? []).length === 3);
   t.ok('no SR3 sense brightens the map (brightness 0)', !/defaults: \{[^}]*brightness: (0\.[1-9]|1)/.test(src));
 }
