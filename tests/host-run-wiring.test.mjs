@@ -48,6 +48,10 @@ export async function run(t) {
   t.ok('the Sheaf activate button is a step', OpenSteps.isStep('sheaf-activate-btn'));
   t.ok('…one decision across its three buttons', STEP_BUTTONS['sheaf-activate-btn'].oneOf === true);
   t.eq('Public taken → Silent and No are done too', [0, 1, 2].map(i => OpenSteps.isDone('sheaf-activate-btn', i, { 'step:sheaf-activate-btn:0': {} })), [true, true, true]);
+  const sheafBtns = [0, 1, 2].map(() => ({ cls: 'sheaf-activate-btn', payload: '{}' }));
+  t.eq('the Sheaf card is listed as ONE open step, not three (live walk 2026-12-01)', OpenSteps.open(OpenSteps.stepsOf(sheafBtns, {})).length, 1);
+  t.eq('…and none once any of its buttons is clicked', OpenSteps.open(OpenSteps.stepsOf(sheafBtns, { 'step:sheaf-activate-btn:2': {} })).length, 0);
+  t.eq('two soak buttons stay two steps', OpenSteps.stepsOf([{ cls: 'sr-soak-btn', payload: '{}' }, { cls: 'sr-soak-btn', payload: '{}' }], {}).length, 2);
   t.eq('a normal step is still per button', OpenSteps.isDone('sr-soak-btn', 1, { 'step:sr-soak-btn:0': {} }), false);
 
   // TODO 128: the offset offered on the Sheaf card, the stocking summary on the host sheet.

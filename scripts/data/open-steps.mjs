@@ -143,6 +143,7 @@ export const OpenSteps = {
       if (!OpenSteps.isStep(b?.cls)) continue;
       const index = seen[b.cls] = (seen[b.cls] ?? -1) + 1;
       const def   = STEP_BUTTONS[b.cls];
+      if (def.oneOf && index > 0) continue;   // one decision across its buttons: listed once (the Sheaf card's three)
       out.push({ cls: b.cls, index, key: OpenSteps.key(b.cls, index), icon: def.icon, label: def.label,
         ownerId: OpenSteps.ownerId(b.payload), done: OpenSteps.isDone(b.cls, index, acted) });
     }

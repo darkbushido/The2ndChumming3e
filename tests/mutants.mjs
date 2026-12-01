@@ -5525,6 +5525,19 @@ export const MUTANTS = [
     was:    'the Sheaf card is ONE GM decision (Public / Silent / No); counted per button, it stayed "waiting on the GM" after a choice',
     impl:   (cls, index, acted = {}) => !!(acted ?? {})[`step:${cls}:${index}`],
   },
+  {
+    id:     'open-steps-sheaf-listed-thrice',
+    suite:  'host-run-wiring',
+    ...OPENSTEPS_M, method: 'stepsOf',
+    was:    'live walk 2026-12-01: the ⏳ panel listed the Sheaf card three times (one per button) until a choice was made',
+    impl:   function (buttons = [], acted = {}) {
+      const seen = {};
+      return buttons.filter(b => this.isStep(b?.cls)).map(b => {
+        const index = seen[b.cls] = (seen[b.cls] ?? -1) + 1;
+        return { cls: b.cls, index, key: this.key(b.cls, index), done: this.isDone(b.cls, index, acted), ownerId: null };
+      });
+    },
+  },
   // ── Orthodox Black IC (SR3 p.230, TODO 128) ──
   {
     id:     'black-ic-no-hardening',
