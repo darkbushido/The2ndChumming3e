@@ -44,7 +44,8 @@ export class SR3EHostRun {
     for (const a of icons) {
       if (already.has(a.uuid) || already.has(a.id)) continue;
       const tok = (canvas.tokens?.placeables ?? []).find(t => t.actor === a || t.actor?.id === a.id);
-      toAdd.push(tok ? { tokenId: tok.id, actorId: a.id, sceneId: canvas.scene?.id } : { actorId: a.id });
+      const actorId = a.id;   // the Combatant document's own field (an unlinked token's actor shares its base id)
+      toAdd.push(tok ? { tokenId: tok.id, actorId, sceneId: canvas.scene?.id } : { actorId });
     }
     let created = [];
     if (toAdd.length) created = await combat.createEmbeddedDocuments('Combatant', toAdd);
