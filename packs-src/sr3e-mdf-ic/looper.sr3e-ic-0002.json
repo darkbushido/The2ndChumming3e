@@ -11,11 +11,12 @@
       "rating": 6,
       "systemRating": 6,
       "memoryRequired": 360,
-      "damage": "6M Stun",
+      "damage": "6L",
       "hostSecurityTier": "Green",
-      "notes": "<p>Traps decker icons in recursive data loops, disorienting navigation. Ability: Infiltration.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.43): White-grade IC: Looper IC, Rating 6. Its Mp size is Rating² × its Final Multiplier = 360 Mp (MDF p.33).</p><p><strong>In this system:</strong> Automated: an IC actor with its own initiative by security tier (Ivory: Rating + 0d6, Blue +1d6, Green +2d6, Orange +3d6, Red and Black +4d6); its Firewall is the host's Security Threshold; stock it on a host sheet. Gray and Black IC raise a Mainframe Support warning on a host that lacks it. By hand: the attack and what it does to the intruder.</p></div>",
+      "notes": "<p>Attack 6L Overload · Utilities Analyze-6, Smoke Screen-6 · Special Instance (Complex · Hacking vs Sys/Sec) — MDF p.43</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.43): White-grade IC: Looper IC, Rating 6. Its Mp size is Rating² × its Final Multiplier = 360 Mp (MDF p.33).</p><p><strong>In this system:</strong> Automated: an IC actor with its own initiative by security tier (Ivory: Rating + 0d6, Blue +1d6, Green +2d6, Orange +3d6, Red and Black +4d6); its Firewall is the host's Security Threshold; stock it on a host sheet. Gray and Black IC raise a Mainframe Support warning on a host that lacks it. By hand: the attack and what it does to the intruder.</p></div>",
       "woundValue": 0,
-      "bookPage": "matrix-defragged.43"
+      "bookPage": "matrix-defragged.43",
+      "biofeedbackDamage": ""
     },
     "items": [],
     "effects": []

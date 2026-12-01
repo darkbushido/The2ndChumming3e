@@ -28,7 +28,14 @@ const { LEGALITY: LEGALITY_TABLE } = await import('../scripts/data/legality-tabl
 const { SPELL_CORRECTIONS: SPELL_FIXES_FOR_MUTANT } = await import('../scripts/data/spell-book-fixes.mjs');
 const GEAR_DESC_FOR_MUTANT = await import('../scripts/data/gear-descriptions.mjs');
 const BOOKFIX_FOR_MUTANT = await import('../scripts/data/book-corrections-092.mjs');
+const ICDAMAGE_BOOK = await import('../scripts/data/ic-damage.mjs');
+const ICDAMAGE_KEY = t => ICDAMAGE_BOOK.IcDamage.keyOf(t);
 const OWCRASH = { module: '../scripts/data/overwatch-crash.mjs', klass: 'OverwatchCrash' };
+const ICDAMAGE = { module: '../scripts/data/ic-damage.mjs', klass: 'IcDamage' };
+const HOSTRUN = { module: '../scripts/data/host-run.mjs', klass: 'HostRun' };
+const BLACKIC = { module: '../scripts/data/orthodox-black-ic.mjs', klass: 'OrthodoxBlackIC' };
+const OPENSTEPS_M = { module: '../scripts/data/open-steps.mjs', klass: 'OpenSteps' };
+const HOSTMAP = { module: '../scripts/data/host-map.mjs', klass: 'HostMap' };
 const SHEAFRULES = { module: '../scripts/data/sheaf-rules.mjs', klass: 'SheafRules' };
 const DUMPSHOCK = { module: '../scripts/data/dump-shock.mjs', klass: 'DumpShock' };
 const SHEAFSTEPS = { module: '../scripts/data/sheaf-steps.mjs', klass: 'SheafSteps' };
@@ -5475,6 +5482,127 @@ export const MUTANTS = [
     },
   },
 
+
+  // ── IC damage from the stat blocks (TODO 292, MDF pp.40-44, p.26) ──
+  {
+    id:     'ic-damage-old-pack-codes',
+    suite:  'ic-damage',
+    ...ICDAMAGE, method: 'forType',
+    was:    'sr3e-mdf-ic shipped "6S Stun", "6M Stun", "6D" — codes authored from the old gradings, fixed at Rating 6, with a Stun the book never prints (Overload is the Matrix CM, p.26)',
+    impl:   type => {
+      const OLD = { Killer: '6S', Ripper: '6D', Sparky: '6S Stun', Blaster: '6S Stun', Crippler: '6M Stun' };
+      return OLD[type] ? { damage: OLD[type], biofeedbackDamage: '', bioName: '', page: 0 } : { damage: '6L Stun', biofeedbackDamage: '', bioName: '', page: 0 };
+    },
+  },
+  {
+    id:     'ic-damage-biofeedback-everyone-stun',
+    suite:  'ic-damage',
+    ...ICDAMAGE, method: 'biofeedbackTrack',
+    was:    'MDF p.27: Tortoise and AR users are immune to Biofeedback — the dumpshock card offered every non-VR-Hot user Stun before 2026-11, the same mistake here',
+    impl:   mode => (mode === 'VR-Hot' ? 'physical' : 'stun'),
+  },
+  {
+    id:     'ic-damage-migration-overwrites-edit',
+    suite:  'ic-damage',
+    ...ICDAMAGE, method: 'fixActor',
+    was:    'a pack-fix migration that rewrote every IC damage code, so the GM houserule code was lost — the rule is "only while it still equals the shipped string"',
+    impl:   actor => {
+      if (actor?.type !== 'ic') return null;
+      const k = ICDAMAGE_KEY(actor.system?.icType);
+      if (!k) return null;
+      const r = Math.max(1, Math.floor(Number(actor.system.rating) || 1));
+      return { 'system.damage': `${r}${ICDAMAGE_BOOK.BOOK[k].level}` };
+    },
+  },
+
+  // ── The Defragged host run (TODO 120) ──
+  {
+    id:     'host-run-vr-hot-only',
+    suite:  'host-run',
+    ...HOSTRUN, method: 'roleOf',
+    was:    'the maintainer ruled every decker on the host gets run cards in ANY user mode (AR, VR-Cold, Tortoise act on their meat turn); a VR-Hot-only reading left them out',
+    impl:   (actor, hostId) => {
+      const s = actor?.system ?? {};
+      if (!actor || !hostId || s.activeHostId !== hostId) return null;
+      if (actor.type === 'character' || actor.type === 'npc') return s.matrixUserMode === 'VR-Hot' ? 'decker' : null;
+      if (actor.type === 'ic') return s.deployed === false ? null : 'ic';
+      return actor.type === 'agent' ? 'ic' : null;
+    },
+  },
+  {
+    id:     'host-run-move-anywhere',
+    suite:  'host-run',
+    ...HOSTRUN, method: 'adjacent',
+    was:    'the maintainer ruled Move goes to an ADJACENT node along the pathways; offering every node made the map meaningless',
+    impl:   (nodes = [], _pathways = [], nodeId = '') => (nodeId ? nodes.filter(n => n.id !== nodeId).map(n => ({ id: n.id, name: n.abbreviation, blocked: false })) : []),
+  },
+  {
+    id:     'host-run-logoff-ignores-link-lock',
+    suite:  'host-run',
+    ...HOSTRUN, method: 'logOffTest',
+    was:    'MDF p.17: a Link-Locked icon terminates with Willpower vs 10, not Computer vs 4',
+    impl:   () => ({ kind: 'skill', key: 'computer', tn: 4, label: 'Terminate Session', page: 'MDF p.17' }),
+  },
+  {
+    id:     'host-run-failed-logoff-no-dumpshock',
+    suite:  'host-run',
+    ...HOSTRUN, method: 'afterTest',
+    was:    'MDF p.17/p.27: failing Terminate Session means Dumpshock — offering a plain retry let the decker off free',
+    impl:   (which, successes) => ((Number(successes) || 0) >= 1 ? (which === 'logon' ? 'enter' : 'leave') : 'retry'),
+  },
+  {
+    id:     'open-steps-sheaf-each-button',
+    suite:  'host-run-wiring',
+    ...OPENSTEPS_M, method: 'isDone',
+    was:    'the Sheaf card is ONE GM decision (Public / Silent / No); counted per button, it stayed "waiting on the GM" after a choice',
+    impl:   (cls, index, acted = {}) => !!(acted ?? {})[`step:${cls}:${index}`],
+  },
+  {
+    id:     'open-steps-sheaf-listed-thrice',
+    suite:  'host-run-wiring',
+    ...OPENSTEPS_M, method: 'stepsOf',
+    was:    'live walk 2026-12-01: the ⏳ panel listed the Sheaf card three times (one per button) until a choice was made',
+    impl:   function (buttons = [], acted = {}) {
+      const seen = {};
+      return buttons.filter(b => this.isStep(b?.cls)).map(b => {
+        const index = seen[b.cls] = (seen[b.cls] ?? -1) + 1;
+        return { cls: b.cls, index, key: this.key(b.cls, index), done: this.isDone(b.cls, index, acted), ownerId: null };
+      });
+    },
+  },
+  // ── Orthodox Black IC (SR3 p.230, TODO 128) ──
+  {
+    id:     'black-ic-no-hardening',
+    suite:  'orthodox-black-ic',
+    ...BLACKIC, method: 'deckerResist',
+    was:    'SR3 p.230: Hardening reduces the Power of black IC damage (Cybersushi: 10D → 9D)',
+    impl:   (kind, staged) => ({ resistAttr: kind === 'nonlethal' ? 'willpower' : 'body', isStun: kind === 'nonlethal',
+      power: Math.max(0, Math.floor(Number(staged?.power) || 0)), level: staged?.level ?? 'M', noHackingPool: true }),
+  },
+  {
+    id:     'black-ic-nonlethal-body',
+    suite:  'orthodox-black-ic',
+    ...BLACKIC, method: 'deckerResist',
+    was:    'SR3 p.230: non-lethal black IC deals Mental damage, resisted with Willpower — not Body and Physical as lethal',
+    impl:   (_kind, staged, hardening = 0) => ({ resistAttr: 'body', isStun: false,
+      power: Math.max(0, (Number(staged?.power) || 0) - (Number(hardening) || 0)), level: staged?.level ?? 'M', noHackingPool: true }),
+  },
+
+  // ── The visual host map (TODO 307) ──
+  {
+    id:     'host-map-no-convergence-box',
+    suite:  'host-map',
+    ...HOSTMAP, method: 'track',
+    was:    'MDF p.23-24: the sheaf has ten boxes and the tenth is Convergence — a 9-row track (or an unmarked 10th) hid it',
+    impl:   current => Array.from({ length: 10 }, (_, i) => ({ n: i + 1, filled: i < Math.min(10, Number(current) || 0), convergence: false })),
+  },
+  {
+    id:     'host-map-watches-only-host',
+    suite:  'host-map',
+    ...HOSTMAP, method: 'watches',
+    was:    'TODO 307: the map is live — redrawing only on the host itself left a decker move or an IC deployment stale',
+    impl:   (hostId, actor) => !!actor && actor.id === hostId,
+  },
   {
     id:     'condition-monitor-cumulative-marks',
     suite:  'condition-monitor',

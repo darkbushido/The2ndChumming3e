@@ -11,11 +11,12 @@
       "rating": 6,
       "systemRating": 6,
       "memoryRequired": 216,
-      "damage": "6D",
+      "damage": "6L",
       "hostSecurityTier": "Red",
-      "notes": "<p>The most dangerous IC in existence. Tears through neural wetware as easily as code. Treat as kill-on-sight. Deals physical damage in hot-sim VR.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.43): Black-grade IC: Ripper IC, Rating 6. Its Mp size is Rating² × its Final Multiplier = 216 Mp (MDF p.33).</p><p><strong>In this system:</strong> Automated: an IC actor with its own initiative by security tier (Ivory: Rating + 0d6, Blue +1d6, Green +2d6, Orange +3d6, Red and Black +4d6); its Firewall is the host's Security Threshold; stock it on a host sheet. Gray and Black IC raise a Mainframe Support warning on a host that lacks it. By hand: the attack and what it does to the intruder.</p></div>",
+      "notes": "<p>Attack 6L Overload · Attack: Nosebleed 6L Biofeedback — MDF p.43</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.43): Black-grade IC: Ripper IC, Rating 6. Its Mp size is Rating² × its Final Multiplier = 216 Mp (MDF p.33).</p><p><strong>In this system:</strong> Automated: an IC actor with its own initiative by security tier (Ivory: Rating + 0d6, Blue +1d6, Green +2d6, Orange +3d6, Red and Black +4d6); its Firewall is the host's Security Threshold; stock it on a host sheet. Gray and Black IC raise a Mainframe Support warning on a host that lacks it. By hand: the attack and what it does to the intruder.</p></div>",
       "woundValue": 0,
-      "bookPage": "matrix-defragged.43"
+      "bookPage": "matrix-defragged.43",
+      "biofeedbackDamage": "6L"
     },
     "items": [],
     "effects": []
