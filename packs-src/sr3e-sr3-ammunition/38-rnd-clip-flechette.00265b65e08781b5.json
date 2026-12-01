@@ -10,11 +10,12 @@
     "flags": {
       "The2ndChumming3e": {
         "generatedBy": "build-default-gear",
-        "upstreamCategory": "Ammunition"
+        "upstreamCategory": "Ammunition",
+        "clipConceal": true
       }
     },
     "system": {
-      "concealability": "8",
+      "concealability": "6",
       "damage": "-",
       "ammoType": "flechette",
       "loadMechanism": "c",
@@ -28,7 +29,8 @@
       "streetIndex": ".8",
       "bookPage": "sr3.281",
       "notes": "",
-      "legality": "As Weapon"
+      "legality": "As Weapon",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): Flechette rounds raise the Damage Level one step against an unarmoured target, but against armour count the higher of double Impact or normal Ballistic. Dermal armour cancels the Level rise. A gun built for them marks its code with (f). This pack entry: 38 rounds per clip.</p><p><strong>In this system:</strong> Automated: applied from the loaded round type (gold note on the card). A gun marked (f) accepts only flechette. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

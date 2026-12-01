@@ -18,7 +18,7 @@
       ],
       "specialAbilities": [],
       "woundValue": 0,
-      "notes": "<p>Icon repair agent. Medic reduces the TN for Repair an Icon. Multiplier 5, 80 Mp.</p><p>Keep one running in the background during hot operations. A repaired Condition Monitor can mean the difference between a clean exit and dumpshock.</p>"
+      "notes": "<p>Icon repair agent. Medic reduces the TN for Repair an Icon. Multiplier 5, 80 Mp.</p><p>Keep one running in the background during hot operations. A repaired Condition Monitor can mean the difference between a clean exit and dumpshock.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.40): An autonomous Matrix Defragged agent at Rating 4, sample tier Green; utilities: Medic. Its Mp size is Rating² × its Final Multiplier (MDF p.40).</p><p><strong>In this system:</strong> Automated: a Matrix Defragged agent actor — it takes part in the Matrix tracker, and cybercombat and Matrix actions use its Rating. By hand: choosing what it does each turn and any special ability.</p></div>"
     },
     "items": [],
     "effects": []

@@ -14,7 +14,7 @@
       "cost": 700,
       "streetIndex": "2",
       "bookPage": "cc.51",
-      "notes": "",
+      "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (CC p.51): Vision gear built into the armour (thermographic, low-light or ultrasound): the wearer sees in the dark or through smoke, as the matching goggles would.</p><p><strong>In this system:</strong> Automated: installed on armour (🔧 list) it changes the armour's Concealability, weight, cost and Availability by its own figures, and a protection against fire, cold, electricity or chemicals is a note for the GM on the soak card. By hand: the protective effect itself.</p></div>",
       "modFor": "armor",
       "legality": "Legal",
       "modifiers": [

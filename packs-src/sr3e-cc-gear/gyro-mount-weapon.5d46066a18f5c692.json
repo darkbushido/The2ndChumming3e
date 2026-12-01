@@ -23,7 +23,7 @@
       "availability": "6/48hrs",
       "streetIndex": "1",
       "bookPage": "cc.35",
-      "description": "<p><strong>Mount:</strong> Under<br><strong>Notes:</strong> RC:7,+1IMP,+1BAL, (Melee:TN+4,1/2CP)</p>",
+      "description": "<p><strong>Mount:</strong> Under<br><strong>Notes:</strong> RC:7,+1IMP,+1BAL, (Melee:TN+4,1/2CP)</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (SR3 p.280; CC p.34 (Max-Gyro, RC 7)): A worn harness that cancels recoil and movement modifiers up to its rating (5 standard, 6 deluxe, 7 Max-Gyro). Wearer gets +1 Ballistic and Impact, +4 to melee target numbers and only half the Combat Pool. Getting in takes 5 minutes; quick release is a Complex Action.</p><p><strong>In this system:</strong> Automated: while carried (not in Storage) it halves the Combat Pool, adds +4 to the wearer's melee target numbers, and the GM's window offsets recoil and movement by its rating. By hand: the +1 armour and the time to strap in.</p></div>",
       "modFor": "weapon",
       "legality": "Legal"
     }

@@ -15,7 +15,8 @@
       "streetIndex": "",
       "bookPage": "mm.123",
       "notes": "",
-      "legality": "8P-X"
+      "legality": "8P-X",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A substance made from magical ingredients. It mainly matters to Awakened users, and its effects are narrated by the GM. <em>(M&amp;M p.123)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; a dose is rolled as damage — by Ingestion, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
     },
     "_id": "k3Ge7CB42lYdRFDs",
     "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",

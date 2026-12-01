@@ -14,7 +14,7 @@
       "cfCost": "0",
       "load": "",
       "bookPage": "r3.129",
-      "description": "Watercraft. Handling −1 an increment, at most −2. Not with drive-by-wire. Parts: the vehicle's original cost × 0.15 an increment. R3R p.129.",
+      "description": "Watercraft. Handling −1 an increment, at most −2. Not with drive-by-wire. Parts: the vehicle's original cost × 0.15 an increment. R3R p.129.\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.129): Watercraft: Handling −1 a level (to −2). Not with drive-by-wire.</p><p><strong>In this system:</strong> Automated: on a vehicle, Handling improves by its level; priced from the vehicle when installed.</p></div>",
       "rating": 1,
       "modFor": "vehicle",
       "legality": "Legal",

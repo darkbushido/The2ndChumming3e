@@ -23,7 +23,8 @@
       "blast": "",
       "areaRadius": 10,
       "areaEffect": "A cloud of stun gas: everything within 10 m is exposed, for 2 Combat Turns (less in windy areas, at the gamemaster's discretion).",
-      "hands": 1
+      "hands": 1,
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): No blast: a gas cloud of 10 m radius that lasts 2 Combat Turns (less in wind). A thrown grenade: it scatters if it misses, then blasts an area. Damage Special; Concealability 5.</p><p><strong>In this system:</strong> By hand: the toxin's effect. Throw it from the sheet: a miss scatters first, then everyone inside the blast defends and resists; a grenade with no Damage Code (smoke, gas, flash) leaves a Region on the map. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "flags": {

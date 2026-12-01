@@ -23,7 +23,7 @@
       "availability": "2/24hrs",
       "streetIndex": "1",
       "bookPage": "cc.35",
-      "description": "<p><strong>Mount:</strong> Top/Under</p>",
+      "description": "<p><strong>Mount:</strong> Top/Under</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.35): A red flashlight for low-light vision users. Top or under, Concealability −1.</p><p><strong>In this system:</strong> Automated: takes its weapon mount on the gun's 🔧 list (warned if the mount is already used); price, availability and Legality are tracked. By hand: everything it does at the table — the GM applies it.</p></div>",
       "modFor": "weapon",
       "legality": "Legal"
     }

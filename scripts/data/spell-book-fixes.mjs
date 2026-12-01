@@ -36,13 +36,13 @@ const cat = (names, book, from, to, page) =>
 export const SPELL_CORRECTIONS = [
   /* ── Field values against the printed entry ─────────────────────────────────────────────── */
   { name: 'Mass Blindness', book: 'mits.', page: 'MitS p.143', fixes: [{ field: 'type', from: 'Mana', to: 'Physical' }] },
-  { name: 'Fashion',        book: 'mits.', page: 'MitS p.147', fixes: [{ field: 'drain', from: '+1(L)', to: '+1(M)' }] },
+  // Fashion +1(L)→+1(M) and Personal Thermostat LOS→P were here in 0.9.0 and were WRONG against the book — the
+  // maintainer, 2026-11-24: "as printed". Removed so a pre-0.9.0 world is not changed; SPELL_CORRECTIONS_092 undoes them.
   { name: 'Diagnose',       book: 'mits.', page: 'MitS p.141', fixes: [{ field: 'duration', from: 'Sustained', to: 'Instant' }] },
   // "Ram works just like Wreck, except the caster must touch the target."
   { name: 'Ram->',          book: 'mits.', page: 'MitS p.140', fixes: [{ field: 'range', from: 'LOS', to: 'T' }] },
   { name: 'Splash',         book: 'twl.',  page: 'TWL p.124',  fixes: [{ field: 'range', from: 'LOS', to: 'LOS(A)' }] },
   { name: 'Radiation Barrier', book: 'twl.', page: 'TWL p.111', fixes: [{ field: 'range', from: 'LOS', to: 'LOS(A)' }] },
-  { name: 'Personal Thermostat', book: 'twl.', page: 'TWL p.119', fixes: [{ field: 'range', from: 'LOS', to: 'P' }] },
   { name: 'Alter Pressure', book: 'twl.',  page: 'TWL p.130',  fixes: [{ field: 'bookPage', from: 'twl.131', to: 'twl.130' }] },
 
   /* ── Stun damage the name does not say (SpellDealsStun reads a blank track from the name) ───── */
@@ -68,9 +68,22 @@ export const SPELL_CORRECTIONS = [
   { name: 'Spirit Barrior', book: 'mits.', page: 'MitS p.148', fixes: [], rename: 'Spirit Barrier' },
 ];
 
+/**
+ * 0.9.2: the two 0.9.0 corrections the book contradicts, undone (the maintainer, 2026-11-24: "as printed").
+ * MitS p.147 prints "Drain: +1(L)" for Fashion; TWL p.119 prints "Range: LOS" for Personal Thermostat, a
+ * "personal (not area effect)" version of Alter Temperature — one subject, not the caster only.
+ */
+export const SPELL_CORRECTIONS_092 = [
+  { name: 'Fashion', book: 'mits.', page: 'MitS p.147', fixes: [{ field: 'drain', from: '+1(M)', to: '+1(L)' }] },
+  { name: 'Personal Thermostat', book: 'twl.', page: 'TWL p.119', fixes: [{ field: 'range', from: 'P', to: 'LOS' }] },
+];
+
 export const SpellBookFixes = {
+  /** The 0.9.2 delta (`SPELL_CORRECTIONS_092`) for one spell item, or null. */
+  fixItem092(item) { return SpellBookFixes.fixItem(item, SPELL_CORRECTIONS_092); },
+
   /** Update delta for one spell item (`{ 'system.x': v, name? }`), or null. */
-  fixItem(item) {
+  fixItem(item, table = SPELL_CORRECTIONS) {
     if (item?.type !== 'spell') return null;
     const sys = item.system ?? {};
     const page = String(sys.bookPage ?? '');
@@ -79,7 +92,7 @@ export const SpellBookFixes = {
     const m = String(item.name ?? '').match(/^(.*?)(\s*\(F\d+\))?$/);
     const base = m[1], suffix = m[2] ?? '';
     const delta = {};
-    for (const c of SPELL_CORRECTIONS) {
+    for (const c of table) {
       if (c.name !== base || !page.startsWith(c.book)) continue;
       for (const f of c.fixes) {
         if (same(sys[f.field], f.from) && !same(sys[f.field], f.to)) delta[`system.${f.field}`] = f.to;

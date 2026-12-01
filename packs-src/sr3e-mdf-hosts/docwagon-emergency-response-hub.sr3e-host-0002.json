@@ -15,7 +15,7 @@
       "memoryUsed": 0,
       "overwatchCurrent": 0,
       "alertCount": 0,
-      "notes": "<p>DocWagon client medical records and contract management. Tier-3 contract holders have full medical history, trauma protocol, and extraction team assignments stored here. The DS is partition-locked on Platinum-tier client data.</p><p><strong>Notable data:</strong> Medical files, extraction contract tiers, billing records, pharmaceutical orders. Particularly valuable for tracking a high-profile target's extraction schedule.</p>",
+      "notes": "<p>DocWagon client medical records and contract management. Tier-3 contract holders have full medical history, trauma protocol, and extraction team assignments stored here. The DS is partition-locked on Platinum-tier client data.</p><p><strong>Notable data:</strong> Medical files, extraction contract tiers, billing records, pharmaceutical orders. Particularly valuable for tracking a high-profile target's extraction schedule.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged pp.22-24): A sample Green-tier host, System Rating 5, Memory 3000 Mp (Rating × 500, MDF p.24), 7 nodes, 5 stocked IC and 9 Trigger Steps. It is an example host for the GM, not a printed stat block.</p><p><strong>In this system:</strong> Automated: the host sheet runs Overwatch (a crash trigger and Convergence are offered, never applied), stocked IC against its Memory, and the tier's Security Threshold. By hand: running the host — the GM decides what IC does and what the data is.</p></div>",
       "nodes": [
         {
           "id": "h02-san",

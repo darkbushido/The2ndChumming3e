@@ -124,8 +124,9 @@ export async function run(t) {
   const att = (pack, id) => load(pack, id).doc.system.attributes;
   t.is('Hughes WK-2 Stallion: Cargo 72 (SR3 p.310)', att('sr3e-sr3-vehicles', 'sr3e-vehicle-0178').cargo.value, 72);
   t.is('…base too', att('sr3e-sr3-vehicles', 'sr3e-vehicle-0178').cargo.base, 72);
-  t.is('Northrup Wasp: Load 68 (SR3 p.311)', att('sr3e-sr3-vehicles', 'sr3e-vehicle-0156').load.value, 68);
-  t.is('…base too', att('sr3e-sr3-vehicles', 'sr3e-vehicle-0156').load.base, 68);
+  // 0.9.2: the maintainer chose Rigger 3 p.184's 72 over SR3 p.311's 68 (the 0.7.0 migration still takes 72 to 68; the 0.9.2 one takes 68 back to 72).
+  t.is('Northrup Wasp: Load 72 (R3 p.184, by the maintainer ruling over SR3 p.311)', att('sr3e-sr3-vehicles', 'sr3e-vehicle-0156').load.value, 72);
+  t.is('…base too', att('sr3e-sr3-vehicles', 'sr3e-vehicle-0156').load.base, 72);
 
   const pass = load('sr3e-sr3-vehicles', 'sr3e-vehicle-0300');
   const cargo = load('sr3e-sr3-vehicles', 'sr3e-vehicle-0143');

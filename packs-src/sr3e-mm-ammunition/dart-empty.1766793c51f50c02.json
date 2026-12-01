@@ -28,7 +28,8 @@
       "streetIndex": "2",
       "bookPage": "mm.116",
       "notes": "<p>Not one of the types this system models, or a combination of them — its rules are the GM's.</p><p>Loading mechanism set to clip (c); change it for a cylinder, tube or belt.</p>",
-      "legality": "Legal"
+      "legality": "Legal",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (M&amp;M p.116): A bare dart, to be filled with any toxin. This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> Its special effect is not a type this system models, so the GM applies it by hand. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

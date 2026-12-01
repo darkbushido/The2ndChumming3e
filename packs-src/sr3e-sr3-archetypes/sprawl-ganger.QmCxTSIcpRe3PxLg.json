@@ -385,7 +385,7 @@
         "cost": 200,
         "streetIndex": ".8",
         "bookPage": "sr3.284",
-        "notes": "",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Body armour: Ballistic 2 / Impact 1. Concealability 12. Ballistic counts against bullets and shrapnel, Impact against blows and falls.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -524,7 +524,8 @@
         "cost": 0,
         "bookPage": "sr3.328",
         "notes": "",
-        "legal": true
+        "legal": true,
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.328): A whip or flail: flexible, with reach and awkward to parry. Damage 10L Stun; Reach 2. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Whips/Flails. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -780,7 +781,7 @@
         "availability": "3/12hrs",
         "streetIndex": "1",
         "bookPage": "sr3.296",
-        "description": "<p><strong>Type:</strong> BTL<br><strong>Memory:</strong> ?</p>",
+        "description": "<p><strong>Type:</strong> BTL<br><strong>Memory:</strong> ?</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.296): Simsense gear. A BTL (\"better than life\") chip is a recording that drives a user into addiction; a simdeck plays or records simsense, and a rig records it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "3-Y"
       },
       "effects": [],
@@ -819,7 +820,7 @@
         "bookPage": "sr3.302",
         "grade": "Standard",
         "rating": null,
-        "description": "(STR+3)L"
+        "description": "(STR+3)L\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A weapon that extends from the hand or forearm, or sits fixed in place. It cannot be disarmed and is hard to spot until it is drawn. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0.25 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -927,7 +928,8 @@
         "bookPage": "sr3.328",
         "notes": "",
         "hands": 1,
-        "legality": "6-C"
+        "legality": "6-C",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.328): A melee weapon. Damage (STR+1)M Stun; Reach 1; Concealability 5. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Armed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1146,6 +1148,7 @@
         "smartgun": false,
         "laserSight": false,
         "legality": "6P-E",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.277): A heavy revolver that takes every accessory except a silencer. A heavy pistol: hard-hitting, harder to hide. Damage 10M; fires single-shot; holds 6(cy); Concealability 4. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Pistols). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 6,

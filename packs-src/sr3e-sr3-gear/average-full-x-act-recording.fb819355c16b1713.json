@@ -22,8 +22,8 @@
       "weight": 0,
       "availability": "always",
       "streetIndex": ".75",
-      "bookPage": "sr3.285",
-      "description": "",
+      "bookPage": "sr3.286",
+      "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.286): A simsense or entertainment recording, or its player. Quality (cheap, average, current hit, high-quality) is flavour and price; it has no game rule beyond Availability.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
       "legality": "Legal"
     }
   },

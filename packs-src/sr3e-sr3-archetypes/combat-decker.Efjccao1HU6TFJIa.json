@@ -406,7 +406,7 @@
         "availability": "8/72hrs",
         "streetIndex": "3",
         "bookPage": "sr3.288",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.288): Tools for a Build/Repair skill. A kit lets a character work on the job, a shop works faster with a smaller target-number penalty, and a facility is the full setup. Each step up cuts the penalty and the time.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -559,6 +559,7 @@
             }
           }
         ],
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.278): A machine pistol: a light-pistol frame that can fire bursts. Damage 6L; fires semi-automatic, burst fire; holds 35(c); Concealability 5. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (SMG). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 35
@@ -703,7 +704,7 @@
         "bookPage": "sr3.298",
         "grade": "Alpha",
         "rating": 200,
-        "description": "Headware Memory, 200 Mp"
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> The brain's socket for chips and data: a datajack links to computers and decks by cable; a chipjack seats skill and knowsoft chips; memory stores data in the head (rated in megapulses); a data lock is the code that protects it. <em>(SR3 p.298)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div> — Headware Memory, 200 Mp"
       },
       "effects": [],
       "folder": null,
@@ -741,7 +742,7 @@
         "bookPage": "sr3.302",
         "grade": "Standard",
         "rating": null,
-        "description": "(STR)M",
+        "description": "(STR)M\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A weapon that extends from the hand or forearm, or sits fixed in place. It cannot be disarmed and is hard to spot until it is drawn. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "srcgName": "Spur, Retract",
         "modFor": "cyberlimb"
       },
@@ -876,7 +877,7 @@
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,
         "cost": 1000,
-        "availability": "0/0",
+        "availability": "Always",
         "streetIndex": 0.9,
         "legalCode": "Legal",
         "mods": "+1DJK",
@@ -885,7 +886,7 @@
         "bookPage": "sr3.298",
         "grade": "Alpha",
         "rating": null,
-        "description": ""
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> The brain's socket for chips and data: a datajack links to computers and decks by cable; a chipjack seats skill and knowsoft chips; memory stores data in the head (rated in megapulses); a data lock is the code that protects it. <em>(SR3 p.298)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); flag DJK is recorded for the GM; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -953,7 +954,7 @@
         "cost": 900,
         "streetIndex": ".75",
         "bookPage": "sr3.284",
-        "notes": "",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Body armour: Ballistic 5 / Impact 3. Concealability 6. Ballistic counts against bullets and shrapnel, Impact against blows and falls.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1231,10 +1232,10 @@
         "mods": "",
         "capacity": 0,
         "isReplacement": false,
-        "bookPage": "sr3.302",
+        "bookPage": "sr3.303",
         "grade": "Standard",
         "rating": null,
-        "description": "-2 to TNs for firing a Smartlinked weapon",
+        "description": "-2 to TNs for firing a Smartlinked weapon\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An internal smartgun link: with a smartgun, −2 to Firearms target numbers (a Smartlink-2 does a little more). It works only with a compatible gun. <em>(SR3 p.303)</em></p><p><strong>In this system:</strong> Automated: Essence 0.25 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "modFor": "cyberlimb"
       },
       "effects": [],
@@ -1372,7 +1373,7 @@
         "bookPage": "sr3.302",
         "grade": "Alpha",
         "rating": 1,
-        "description": "",
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Implanted hardware in the torso or limbs that improves the body — armour, reflexes, filters, muscle or built-in tools. It costs Essence permanently (the grade scales that). <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "srcgName": "Reflex Trig [1]"
       },
       "effects": [],
@@ -1450,7 +1451,7 @@
         "bookPage": "sr3.303",
         "grade": "Standard",
         "rating": null,
-        "description": "Obvious Cyberlimb",
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A whole replacement arm or leg (or part of one). \"Obvious\" ones are chrome and cheap; \"synthetic\" ones pass for flesh and cost more Essence-equivalent in nuyen. The limb has its own Strength, Quickness and Body and a capacity for built-in gear. <em>(SR3 p.303)</em></p><p><strong>In this system:</strong> Automated: Essence 1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div> — Obvious Cyberlimb",
         "srcgName": "Obv. CyberArm"
       },
       "effects": [],
@@ -1514,7 +1515,7 @@
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,
         "cost": 1000,
-        "availability": "0/0",
+        "availability": "Always",
         "streetIndex": 0.9,
         "legalCode": "Legal",
         "mods": "+1DJK",
@@ -1523,7 +1524,7 @@
         "bookPage": "sr3.298",
         "grade": "Alpha",
         "rating": null,
-        "description": ""
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> The brain's socket for chips and data: a datajack links to computers and decks by cable; a chipjack seats skill and knowsoft chips; memory stores data in the head (rated in megapulses); a data lock is the code that protects it. <em>(SR3 p.298)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); flag DJK is recorded for the GM; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1553,7 +1554,7 @@
         "availability": "6/7days",
         "streetIndex": 1,
         "bookPage": "sr3.207,sr3.304",
-        "notes": "<p>Stock cyberdeck — SR3 p.207 (stats), p.304 (availability, cost). MPCP 7, Hardening 4, Active Memory 700 Mp, Storage 1400 Mp, I/O 300 Mp/turn, Response Increase 1.</p><p>Orthodox Matrix: load it from the Matrix tab's cyberdeck picker.</p>",
+        "notes": "<p>Stock cyberdeck — SR3 p.207 (stats), p.304 (availability, cost). MPCP 7, Hardening 4, Active Memory 700 Mp, Storage 1400 Mp, I/O 300 Mp/turn, Response Increase 1.</p><p>Orthodox Matrix: load it from the Matrix tab's cyberdeck picker.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SR3 p.207 · SR3 p.304, Orthodox ruleset): A stock Orthodox cyberdeck: MPCP 7, Hardening 4, Active Memory 700 Mp, Storage 1400 Mp, I/O 300 Mp per turn, Response Increase 1. Cost 250,000¥, availability 6/7days. Its MPCP sets the decker's Hacking Pool: ⌊(Intelligence + MPCP) ÷ 3⌋ (SR3 p.207).</p><p><strong>In this system:</strong> Automated: Orthodox ruleset only — load it from the Matrix tab's cyberdeck picker; the sheet derives the Hacking Pool from its MPCP, tracks Loaded Programs against Active Memory and a 10-box Matrix Condition Monitor. By hand: Response Increase and I/O in play.</p></div>",
         "modules": [
           {
             "_odmType": "orthodox",

@@ -23,7 +23,7 @@
       "availability": "x2/x4",
       "streetIndex": "+2",
       "bookPage": "cc.53",
-      "description": "",
+      "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (CC p.53): A gel-pack layer makes the armour hardened (it deflects an attack of low enough Power) and raises its Combat Pool dice, at the price of cost, weight, Concealability and a tougher Knockdown test.</p><p><strong>In this system:</strong> Automated: the armour reads hardened; Concealability is halved, weight is +25%, cost is ×5 the armour's own price, and for the Combat Pool only its ratings count 50% higher. +2 to the wearer's Knockdown TN. By hand: the deflection itself — the soak card announces it, the GM applies it.</p></div>",
       "modFor": "armor",
       "legality": "4-L",
       "modifiers": [

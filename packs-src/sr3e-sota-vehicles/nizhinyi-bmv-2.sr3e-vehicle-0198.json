@@ -12,7 +12,7 @@
       "availability": "NA",
       "bookPage": "sota.78",
       "seating": 7,
-      "notes": "Small Turret (10 CF Ammo Bin), Medium Launch System, 4 Internal Missle Mounts | Alt-mode Speed/Accel: 250(750)/40 | Seating: 1e+2e+2b+2b",
+      "notes": "Small Turret (10 CF Ammo Bin), Medium Launch System, 4 Internal Missle Mounts | Alt-mode Speed/Accel: 250(750)/40 | Seating: 1e+2e+2b+2b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SOTA 2063 p.78): A military or heavy armoured vehicle. As printed: Handling 3, Speed 250, Accel 40, Body 6, Armor 9, Signature 3, Autonav 2, Sensor 4, Cargo 27.5, Load 2375. Seats 7. Cost 1,844,750¥, availability NA.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

@@ -10,11 +10,12 @@
     "flags": {
       "The2ndChumming3e": {
         "generatedBy": "build-default-gear",
-        "upstreamCategory": "Ammunition"
+        "upstreamCategory": "Ammunition",
+        "clipConceal": true
       }
     },
     "system": {
-      "concealability": "8",
+      "concealability": "6",
       "damage": "-",
       "ammoType": "antiVehicle",
       "loadMechanism": "c",
@@ -23,12 +24,13 @@
       "roundsPerReload": 32,
       "rounds": 0,
       "weight": 3.95,
-      "cost": 625,
+      "cost": 645,
       "availability": "16/14days",
       "streetIndex": "4",
-      "bookPage": "cc.37",
+      "bookPage": "cc.38",
       "notes": "",
-      "legality": "3-M"
+      "legality": "3-M",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.36, p.39): Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. This pack entry: 32 rounds per clip.</p><p><strong>In this system:</strong> Automated: it bypasses the vehicle Power/2 reduction when this type is the loaded round. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

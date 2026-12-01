@@ -12,7 +12,7 @@
       "availability": "2/24hrs",
       "bookPage": "twl.133",
       "seating": 1,
-      "notes": "Amphibious Operation 1, Electronics Port w/Personal Com Unit (Rationg 4, 1.2 CF), Environmental Adaptation (Artic), Externeal Fixed Firmpoint (1 CF Ammo Bin), Turbocharging 2 (factored in) | Seating: 1m",
+      "notes": "Amphibious Operation 1, Electronics Port w/Personal Com Unit (Rationg 4, 1.2 CF), Environmental Adaptation (Artic), Externeal Fixed Firmpoint (1 CF Ammo Bin), Turbocharging 2 (factored in) | Seating: 1m\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Target: Wastelands p.133): A motorcycle or other two-wheeler. As printed: Handling 0 (off-road 3), Speed 90, Accel 6, Body 2, Armor 4, Signature 1, Cargo 0.3, Load 34. Seats 1. Cost 12,600¥, availability 2/24hrs.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

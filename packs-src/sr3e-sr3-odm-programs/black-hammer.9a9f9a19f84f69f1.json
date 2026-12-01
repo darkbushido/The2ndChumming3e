@@ -11,7 +11,7 @@
       "multiplier": 20,
       "rating": 0,
       "bookPage": "sr3.221",
-      "description": "<p><strong>Offensive utility</strong> · Multiplier 20 — size in Mp = Rating² × 20 (Program Size Table). See SR3 p.221 for what it does.</p>"
+      "description": "<p><strong>Offensive utility</strong> · Multiplier 20 — size in Mp = Rating² × 20 (Program Size Table). See SR3 p.221 for what it does.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SR3 p.221, Orthodox ruleset): Offensive utility: a black IC program aimed at the decker rather than the deck — it can kill the decker without knocking the cyberdeck off-line, so the jackpoint stays traceable. Effects as lethal black IC. Multiplier 20.</p><p><strong>In this system:</strong> Automated: add it from the Matrix tab's Program picker (Orthodox ruleset); its size in Mp is Rating² × its multiplier (Program Size Table, SR3 p.223) and counts against Active Memory in Loaded Programs. By hand: the GM resolves it as black IC against the target decker.</p></div>"
     },
     "effects": []
   },
