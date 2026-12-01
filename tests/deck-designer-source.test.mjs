@@ -31,5 +31,6 @@ export async function run(t) {
     /openDeckDesigner: function \(\) \{ return game\.sr3e\.SR3EDeckDesigner\.openDeck\(this\.actor\)/.test(sheet)
     && /openProgramCalc:  function \(\) \{ return game\.sr3e\.SR3EDeckDesigner\.openProgram\(this\.actor\)/.test(sheet)
     && /\$\{designBtns\}/.test(sheet));
+  t.ok('the program card shows the dice (rollThen posts no wave card when nothing explodes)', /res\.dice \?\? \[\]\)\.map\(d =>/.test(win));
   t.ok('pickers skip templates', /game\.sr3e\.isLiveActor\(a\)/.test(win));
 }

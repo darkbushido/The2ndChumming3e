@@ -231,7 +231,10 @@ export const SR3EDeckDesigner = {
     let outcome = '';
     if (res) {
       const days = ProgramDesign.days(ctx.baseDays, s);
-      outcome = days
+      // The dice themselves (`diceResult`): with nothing to explode `rollThen` posts no wave card, so this card is the roll.
+      const faces = (res.dice ?? []).map(d => `<span style="color:${d.success ? 'var(--sr-green)' : d.isOne ? 'var(--sr-red)' : 'var(--sr-muted)'}">${d.total ?? (d.faces ?? []).reduce((x, y) => x + y, 0)}</span>`).join(' ');
+      if (faces) outcome += `<div class="sr-roll-meta">🎲 ${faces} vs TN ${ctx.tn}</div>`;
+      outcome += days
         ? `<div class="sr-roll-result" style="color:var(--sr-green)">✅ ${s} success${s === 1 ? '' : 'es'} — written in <strong>${days} days</strong> (${ctx.baseDays} ÷ ${s}).</div>`
         : `<div class="sr-roll-result" style="color:var(--sr-red)">❌ No successes — the job fails. The Matrix sourcebook (p.79) has the GM roll 2D6 and divide the base time by it for the days lost; MDF says nothing. The GM decides.</div>`;
     }
