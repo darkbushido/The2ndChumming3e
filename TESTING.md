@@ -4082,7 +4082,7 @@ weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (ne
       Player3 when not the owner). **Clear rings** removes it on that client; so does a new scan and a scene change.
 - [ ] Nothing is written to any item, token or actor.
 
-## 100. 👁 Senses that don't hide the map (TODO 325)
+## 101. 👁 Senses that don't hide the map (TODO 325)
 
 Scene with Darkness 1 and a map image; a token with thermographic eyes (troll or Eyes, Thermographic), one with Eyes, Ultrasound, a mage.
 - [ ] Thermo token on a scene with art: the map is mostly grey with a faint warm cast — not brighter; in a dark corner the floor still shows.
@@ -4091,7 +4091,7 @@ Scene with Darkness 1 and a map image; a token with thermographic eyes (troll or
 - [ ] Mage set to Astral (astralMode): grey, readable map; an Awakened token glows gold, a mundane one pale blue, a drone not at all.
 - [x] Switch each back to normal (👁 palette): the token's own sight range and colour return (Token Config → Vision). (Walked 2026-12-01.)
 
-### 100b. Attack windows read the map (TODO 325)
+### 101b. Attack windows read the map (TODO 325)
 - [ ] Troll on thermo shoots a target standing in an unlit corner (Darkness 1, no lamp): the GM window offers **Full Darkness** with "💡 No light on the target…" and **Thermographic (natural)** pre-selected (+2).
 - [ ] Switch the troll to normal vision (👁 palette) and shoot again: **Normal** is pre-selected (+8), not his thermo.
 - [ ] Target under a lamp's dim ring: **Partial Light** offered; in the bright ring or daylight: not impaired.
@@ -4100,3 +4100,21 @@ Scene with Darkness 1 and a map image; a token with thermographic eyes (troll or
 - [ ] Smoke grenade in a dark room, normal eyes: Full Darkness is offered (the worse); with natural thermo in Thermal Smoke under dim light: Thermal Smoke.
 - [ ] Melee in the dark: the condition starts at Full Darkness; each fighter's "sees with" follows their own map mode.
 - [ ] Every pre-selection is editable; changing the condition still moves an untouched vision dropdown.
+
+## 100. 🩸 Condition Monitor like the record sheet (TODO 324, SR3 p.125-126)
+
+**Prerequisites:** a PC (Body 5), an NPC and a vehicle. Log in as mcp-api (GM); F5 (CSS and markup only).
+
+- [ ] The header shows a bordered **Condition Monitor** panel: "Light … Deadly" over the Stun strip, the Physical strip
+      under it, the same below, a bracket on the right joining the two strips' ends.
+- [ ] Boxes 1, 3 and 6 of both strips read "+1 TN −1 Init", "+2 TN −2 Init", "+3 TN −3 Init"; box 10 reads "Unc." (Stun) and
+      "Unc. Maybe Dead" (Physical). The text stays readable when the box fills red.
+- [ ] Clicking box 4 of Physical fills 1-4 (`system.wounds.physical.value` = 4); clicking it again clears to 3. L/M/S/D/− beside
+      each strip work as before; the token's bars follow.
+- [ ] "Physical Damage Overflow [0] / Body 5": typing 6 shows ☠ DEAD and turns the box red; 5 does not.
+- [ ] The NPC sheet shows the same panel. With the Pain Editor setting on and a Pain Editor engaged, Player2 sees grey boxes
+      (marks still printed), no buttons, and cannot click a box.
+- [ ] The vehicle sheet's monitor reads "Light, Moderate, Serious, Destroyed" over one strip, with the
+      L, M, S and D buttons directly over boxes 1, 3, 6 and 10 and − beside the strip. Boxes and buttons write
+      `system.damage.value` as before (L adds 1, M 3, S 6, D 10); ⚠ DESTROYED at 10.
+- [ ] The visible-threat badge (TODO 321) is where it was.
