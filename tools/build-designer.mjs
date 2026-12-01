@@ -159,7 +159,7 @@ export async function build(out) {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(join(out, 'lib'), { recursive: true });
   for (const f of readdirSync(join(ROOT, 'designer'))) copyFileSync(join(ROOT, 'designer', f), join(out, f));
-  const mods = [...new Set([...moduleClosure(), ...moduleClosure('vehicle-designer-view.mjs'), ...moduleClosure('weapon-designer-view.mjs'), ...moduleClosure('book-vehicle-view.mjs'), ...moduleClosure('armor-designer-view.mjs')])];
+  const mods = [...new Set([...moduleClosure(), ...moduleClosure('vehicle-designer-view.mjs'), ...moduleClosure('weapon-designer-view.mjs'), ...moduleClosure('book-vehicle-view.mjs'), ...moduleClosure('armor-designer-view.mjs'), ...moduleClosure('deck-designer-view.mjs')])];
   for (const f of mods) {
     if (f === 'mod-rating-table.mjs') writeFileSync(join(out, 'lib', f), ratingTableSource());
     else copyFileSync(join(ROOT, 'scripts', 'data', f), join(out, 'lib', f));

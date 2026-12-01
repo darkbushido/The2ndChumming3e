@@ -195,3 +195,13 @@ IC Rating ramps from Security Value − 2 up to the Security Value (the maintain
 - Overwatch track: 10 boxes (green→amber→red→gold), box 10 = Convergence (gold border).
 - Default topology: SAN (top) → SPU (centre) → SN (left) / DS (right) / CPU (bottom); I/O (upper right) off SAN.
 - Shapes: SAN rectangle, SPU hexagon, DS square, **SN circle**, CPU doubleHexagon, I/O triangle.
+
+### 💻 Deck designer and 📀 programming calculator · TODO 322 / 323 — *MDF p.13, p.33, p.37; Matrix pp.78-79*
+Rules `scripts/data/deck-design.mjs` (`DeckDesign`, `ProgramDesign`), window `scripts/SR3EDeckDesigner.js`, web tabs
+`scripts/data/deck-designer-view.mjs`. Defragged only so far (the maintainer, 2026-11-24).
+- ⚠ **MDF has no build-from-parts rules** — the designer PRICES a deck: MPCP (R²×8 Mp) × 300¥ + Firewall (R²×8 Mp) × 200¥ +
+  Response L1 12,000 / L2 60,000 / L3 300,000¥ (MDF p.33). Reproduces the Fuchi CDT-1000's 35,200¥. Limits (MDF p.13) warn only.
+  Memory above MPCP × 500 has no book price — the GM types one. The card's ✅ / 🎁 are the GM's; nothing is written before.
+- **Agents** (MDF p.37): multiplier 1 + 1 per skillsoft + each utility's multiplier; TN = rating; 30 days ÷ successes.
+- ⚠ **Utilities borrow the Matrix sourcebook's test** (MDF gives none): TN = rating, Mp days ÷ successes, plan −1/success, no
+  plan +2, double memory −2, mainframe Blue −1 … Red −4, floor 2 — flagged on every card. Rolled through `rollThen`.
