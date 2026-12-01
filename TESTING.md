@@ -413,6 +413,25 @@ On the active combatant's card: **Complex** (full width) + two **Simple** button
 - [ ] **Flesh-form:** pick **Ant Spirit — Soldier**: an *Insect form* picker appears. Choose Flesh-form, a **Host body** (say Body 5 / Quickness 4 / Strength 3, Willpower 3), Force 4, Summon, Confirm. The chat card shows the host's Willpower roll vs TN 4 against the spirit's Force roll vs TN 3, the net successes, the Transformation Table line (MitS p.128), incubation 4 weeks and "does not survive". The NPC is **Ant Spirit — Soldier (flesh) F4**: Body 9 Quickness 8 Strength 7, mental 4, Reaction 6, Karma Pool 1, powers without Materialization, weakness Reduced Senses only. A net of 0 gives the **true-form** instead. A **Worker** reads host − 1 each (4/3/2). The host actor is untouched. With a Queen/Mother ticked, the host's TN is 6.
 - [ ] As GM with a **Bear** shaman: the insect group shows; picking one shows the amber "not an insect shaman" warning and still lets you Summon. As a **Player** with a Bear shaman the group is absent.
 
+## Deck designer and programming calculator — TODO 322 / 323 (branch `claude/deck-designer-0d0995`) — needs a live pass
+
+World on **Matrix Defragged**. Automated: `tests/deck-design.test.mjs` (prices, limits, TN, time, agents, the web link),
+`tests/deck-designer-source.test.mjs` (dialog wiring, GM gating, entry points); four `deck-*`/`program-*`/`agent-*` mutants.
+
+1. **Actors directory** shows 💻 Design a deck and 📀 Write a program (once each after re-renders).
+2. 💻 → MPCP 3, Firewall 1, Response 1 → the table totals **¥35,200** (the Fuchi CDT-1000). Firewall 2 → an amber
+   "over ⌊MPCP ÷ 2⌋" line, the price still shown. MPCP 4 moves Memory to 2000 unless you typed your own.
+3. Pick a character in **For**, Post to chat → the card shows ✅ Charge & create and 🎁 Create free. As a **player** both
+   are dimmed ("The GM approves this."). As **GM** ✅ → nuyen drops by the total, the 📒 ledger reads "Built …", a cyberdeck
+   item with MPCP/Firewall/Response/Memory appears; the other button is now dead. Reload — still dead.
+4. Matrix tab → 💻 Design a deck… / 📀 Write a program… open with that character picked.
+5. 📀 Utility Attack S (×4), rating 6 → 144 Mp, TN 6, 144 days. Tick No plan → TN 8. 🎲 Roll → a dice card (6s
+   explode only by 💥 click at TN ≥ 7), then a 📀 card with "written in N days" and 📀 Create … (GM only) → a program
+   item, 144 Mp, rating 6. 0 successes → the ❌ line and no Create button.
+6. Agent, rating 4, Hacking + Gunnery + Analyze → ×6, 96 Mp, TN 4, 30 days.
+7. **Web designer** (`npm run designer:build && npm run designer:serve`, http://localhost:5178): 💻 Deck and 📀 Program tabs,
+   same numbers; 🔗 Copy link → Items sidebar 📥 Import design → paste → Import opens the Foundry window with those choices.
+
 ## Blood spirits — TODO 315 (branch `claude/blood-spirits-247240`) — needs a live pass
 - [ ] Any conjurer, Summon → the dialog lists *Blood Spirits*. Pick **Blood Spirit**, Force 4: a 🩸 line states the 4-hour ritual, the sacrifice killed at its end and the Force caps (MitS p.134). As a **Player** whose conjurer has no item or note naming *Sacrificing*, an amber warning shows and Summon still works; add an item named "Metamagic: Sacrificing" and the warning is gone. As GM: no warning.
 - [ ] Summon, Confirm → NPC **Blood Spirit F4**: Body 5, Quickness 6, Strength 2, Cha/Int/Wil/Ess/Mag 4, **Reaction 5** (not (Q+I)/2); powers Essence Drain, Fear, Guard, Materialization, Noxious Breath + Weakness: Essence Loss; image the red neon blood-drop icon. The ✅ card repeats the cost and the leash (400 m) and upkeep. Nothing is done to any other actor.

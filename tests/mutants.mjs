@@ -5301,6 +5301,35 @@ export const MUTANTS = [
     impl:   source => /sr3e-example-characters/.test(String(source ?? '')) ? String(source).replace('sr3e-example-characters', 'sr3e-sr3-archetypes') : null,
   },
 
+  // ── TODO 322 / 323 — the deck designer and programming calculator (MDF p.13, p.33, p.37) ──
+  {
+    id:     'deck-response-cap-no-minimum',
+    suite:  'deck-design',
+    module: '../scripts/data/deck-design.mjs', klass: 'DeckDesign', method: 'maxResponse',
+    was:    'Response capped at ⌊MPCP ÷ 3⌋ without MDF p.13\'s minimum of 1 — every MPCP 1-2 deck warned on Response 1',
+    impl:   mpcp => Math.floor(mpcp / 3),
+  },
+  {
+    id:     'program-price-flat',
+    suite:  'deck-design',
+    module: '../scripts/data/deck-design.mjs', klass: 'ProgramDesign', method: 'price',
+    was:    'every program priced at Mp × 100¥, ignoring MDF p.33\'s rating bands (200 / 500 / 1,000¥)',
+    impl:   (_rating, sizeMp) => ({ cost: sizeMp * 100, availability: '2/7 days', streetIndex: 1 }),
+  },
+  {
+    id:     'program-days-rounded-down',
+    suite:  'deck-design',
+    module: '../scripts/data/deck-design.mjs', klass: 'ProgramDesign', method: 'days',
+    was:    'the task period rounded down — 144 days ÷ 5 successes gave 28, not 29',
+    impl:   (base, s) => (s >= 1 ? Math.floor(base / s) : null),
+  },
+  {
+    id:     'agent-multiplier-skips-skillsofts',
+    suite:  'deck-design',
+    module: '../scripts/data/deck-design.mjs', klass: 'ProgramDesign', method: 'agentMultiplier',
+    was:    'an agent\'s skillsofts added nothing to its multiplier (MDF p.37: +1 each)',
+    impl:   ({ utilities = [] } = {}) => 1 + utilities.reduce((s, u) => s + u.multiplier, 0),
+  },
   {
     id:     'weapon-description-overwrites-gm-text',
     suite:  'weapon-descriptions',
