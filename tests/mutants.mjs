@@ -119,6 +119,7 @@ const ADEPTLEVELS = { module: '../scripts/data/adept-levels.mjs', klass: 'AdeptL
 const INITASTRAL = { module: '../scripts/data/initiate-astral.mjs', klass: 'InitiateAstral' };
 const MISFIRE = { module: '../scripts/data/misfire.mjs', klass: 'Misfire' };
 const COLLISIONS = { module: '../scripts/data/collisions.mjs', klass: 'Collisions' };
+const VTHREAT = { module: '../scripts/data/visible-threat.mjs', klass: 'VisibleThreat' };
 const CONCEAL = { module: '../scripts/data/concealment.mjs', klass: 'Concealment' };
 
 export const MUTANTS = [
@@ -2100,6 +2101,28 @@ export const MUTANTS = [
     },
   },
 
+  /* ── Visible threat scan · TODO 321 (SR3 p.45, p.231-232, p.112) ─────────── */
+  {
+    id:     'threat-successes-below-tn',
+    suite:  'visible-threat',
+    ...VTHREAT, method: 'successes',
+    was:    'p.231 - a die succeeds when its total MEETS the target number; counting dice strictly above it misses the exact hit',
+    impl:   (totals = [], tn) => totals.filter(x => Number(x) > Math.max(2, Math.trunc(Number(tn)) || 2)).length,
+  },
+  {
+    id:     'threat-drawn-needs-test',
+    suite:  'visible-threat',
+    ...VTHREAT, method: 'scan',
+    was:    'a weapon in hand is plain sight (no test); requiring a success for it hides the most obvious threat on a bad roll',
+    impl:   (targets = [], totals = []) => targets.map(({ id, top }) => ({ id, noticed: !!top && totals.length > 0, successes: 0, tn: null, name: null })),
+  },
+  {
+    id:     'threat-highest-conceal-wins',
+    suite:  'visible-threat',
+    ...VTHREAT, method: 'mostVisible',
+    was:    'the LOWEST Concealability is the most visible (it is the target number to notice); picking the highest shows the best-hidden weapon',
+    impl:   (rows = []) => { const w = rows.filter(r => r.kind === 'weapon' && Number.isFinite(r.conceal)).sort((a, b) => b.conceal - a.conceal)[0]; return w ? { id: w.id, name: w.name, state: w.state, conceal: w.conceal, auto: false, rated: true } : null; },
+  },
   /* ── The Concealment view · TODO 195 (SR3 p.45, p.231, p.236, p.237, p.270, p.301-303) ─────────── */
   {
     id:     'conceal-search-halved',
@@ -5285,6 +5308,35 @@ export const MUTANTS = [
     impl:   source => /sr3e-example-characters/.test(String(source ?? '')) ? String(source).replace('sr3e-example-characters', 'sr3e-sr3-archetypes') : null,
   },
 
+  // ── TODO 322 / 323 — the deck designer and programming calculator (MDF p.13, p.33, p.37) ──
+  {
+    id:     'deck-response-cap-no-minimum',
+    suite:  'deck-design',
+    module: '../scripts/data/deck-design.mjs', klass: 'DeckDesign', method: 'maxResponse',
+    was:    'Response capped at ⌊MPCP ÷ 3⌋ without MDF p.13\'s minimum of 1 — every MPCP 1-2 deck warned on Response 1',
+    impl:   mpcp => Math.floor(mpcp / 3),
+  },
+  {
+    id:     'program-price-flat',
+    suite:  'deck-design',
+    module: '../scripts/data/deck-design.mjs', klass: 'ProgramDesign', method: 'price',
+    was:    'every program priced at Mp × 100¥, ignoring MDF p.33\'s rating bands (200 / 500 / 1,000¥)',
+    impl:   (_rating, sizeMp) => ({ cost: sizeMp * 100, availability: '2/7 days', streetIndex: 1 }),
+  },
+  {
+    id:     'program-days-rounded-down',
+    suite:  'deck-design',
+    module: '../scripts/data/deck-design.mjs', klass: 'ProgramDesign', method: 'days',
+    was:    'the task period rounded down — 144 days ÷ 5 successes gave 28, not 29',
+    impl:   (base, s) => (s >= 1 ? Math.floor(base / s) : null),
+  },
+  {
+    id:     'agent-multiplier-skips-skillsofts',
+    suite:  'deck-design',
+    module: '../scripts/data/deck-design.mjs', klass: 'ProgramDesign', method: 'agentMultiplier',
+    was:    'an agent\'s skillsofts added nothing to its multiplier (MDF p.37: +1 each)',
+    impl:   ({ utilities = [] } = {}) => 1 + utilities.reduce((s, u) => s + u.multiplier, 0),
+  },
   {
     id:     'weapon-description-overwrites-gm-text',
     suite:  'weapon-descriptions',

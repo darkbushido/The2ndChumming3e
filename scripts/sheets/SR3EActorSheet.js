@@ -50,6 +50,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     },
     actions: {
       switchTab:      SR3EActorSheet._onSwitchTab,
+      openDeckDesigner: function () { return game.sr3e.SR3EDeckDesigner.openDeck(this.actor); },   // TODO 322
+      openProgramCalc:  function () { return game.sr3e.SR3EDeckDesigner.openProgram(this.actor); }, // TODO 323
       rollAttr:       SR3EActorSheet._onRollAttr,
       rollSkill:      SR3EActorSheet._onRollSkill,
       rollWeapon:     SR3EActorSheet._onRollWeapon,
@@ -103,6 +105,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         rollContested:     SR3EActorSheet._onRollContested,
         rollSuccessTest:   SR3EActorSheet._onRollSuccessTest,
         concealment:       SR3EActorSheet._onConcealment,
+        scanThreats:       SR3EActorSheet._onScanThreats,
         unlinkVehicle:     SR3EActorSheet._onUnlinkVehicle,
         rollResistDamage:  SR3EActorSheet._onRollResistDamage,
         clearVCR:          SR3EActorSheet._onClearVCR,
@@ -738,6 +741,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
               ? `<span class="sr3e-pr-badge" title="Professional Rating — how capable this archetype is">
                    PR ${sys.professionalRating}</span>`
               : ''}
+            ${['character', 'npc'].includes(actor.type) ? game.sr3e.SR3EVisibleThreat.badgeHtml(actor) : ''}
             <div class="sr3e-template-controls">
               ${isTemplate === true
                 ? `<span class="sr3e-template-badge">TEMPLATE</span>
@@ -2226,6 +2230,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const deckListHtml = decks.length
       ? `<div class="list-header"><span>Name</span><span>MPCP</span><span>FW</span><span>Resp</span><span></span></div>${deckRows}`
       : '<p class="empty-list">No cyberdecks.</p>';
+    // 💻 / 📀 TODO 322 / 323 — the deck designer and programming calculator, prefilled from this decker.
+    const designBtns = `<div class="sr3e-deck-design-btns" style="display:flex;gap:6px;margin:6px 0">
+      <button type="button" class="btn-roll" data-action="openDeckDesigner" title="Price a cyberdeck from its parts (MDF p.13, p.33)">💻 Design a deck…</button>
+      <button type="button" class="btn-roll" data-action="openProgramCalc" title="Size, price, TN and time for a utility or agent (MDF p.33, p.37)">📀 Write a program…</button></div>`;
 
     const inMatrix = vrActive || currentMode === 'TRM' || currentMode === 'AR';
     const hackSpent = sys.hackingPoolSpent ?? 0;
@@ -2343,6 +2351,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       ${cybercombatBtn}
       <h3 class="section-hdr" style="margin-top:0.8rem">Cyberdecks</h3>
       ${deckListHtml}
+      ${designBtns}
       ${deck ? deckStats : ''}
       ${utilitySlotSection}
       <h3 class="section-hdr" style="margin-top:1rem">Programs</h3>
@@ -5438,6 +5447,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     }
 
     await vActor.update({ 'system.controlMode': mode });
+  }
+
+  /** 👁 Scan for threats (TODO 321) — one Perception Test against each scene token's most visible weapon. */
+  static async _onScanThreats(_ev, _target) {
+    return game.sr3e.SR3EVisibleThreat.scan(this.actor);
   }
 
   /** 👁 Concealment (TODO 195) — the GM's list of what this character carries that can be seen. */

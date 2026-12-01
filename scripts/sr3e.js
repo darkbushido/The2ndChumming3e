@@ -44,12 +44,14 @@ import { SR3EWard } from './documents/SR3EWard.js';
 import { SR3EVehicleChase } from './SR3EVehicleChase.js';
 import { SR3ECollision } from './SR3ECollision.js';
 import { SR3EConcealment } from './SR3EConcealment.js';
+import { SR3EVisibleThreat, THREAT_FLAG } from './SR3EVisibleThreat.js';
 import { SR3EItemMods } from './SR3EItemMods.js';
 import { SR3EDesignImport } from './SR3EDesignImport.js';
 import { SR3ELegwork } from './SR3ELegwork.js';
 import { SR3EMIJI } from './SR3EMIJI.js';
 import { SR3EClocks } from './SR3EClocks.js';
 import { SR3EVehicleDesigner } from './SR3EVehicleDesigner.js';
+import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
 import { SR3EOrders } from './SR3EOrders.js';
 import { SR3EMeetContact } from './SR3EMeetContact.js';
 import { SR3EGenericNpc } from './SR3EGenericNpc.js';
@@ -152,7 +154,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EOrders, SR3ESenses, TokenSenses };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ESenses, TokenSenses, SR3EVisibleThreat };
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
 
@@ -469,6 +471,11 @@ Hooks.once('ready', async () => {
       name: 'SR3E Vehicle Designer',               // TODO 287
       path: 'scripts/macros/vehicle-designer.js',
       img:  'icons/svg/wing.svg',
+    },
+    {
+      name: 'SR3E Deck Designer',                 // TODO 322 / 323
+      path: 'scripts/macros/deck-designer.js',
+      img:  'icons/svg/circuit.svg',
     },
     {
       name: 'SR3E Import Gear Design',            // TODO 298
@@ -2186,6 +2193,46 @@ Hooks.on('renderActorDirectory', (_app, html) => {
   else el.prepend(b);
 });
 
+// 💻 Design a deck / 📀 Write a program — the Actors directory header, for everyone (TODO 322 / 323; the maintainer, 2026-11-24).
+Hooks.on('renderActorDirectory', (_app, html) => {
+  const el = html instanceof HTMLElement ? html : html?.[0];
+  if (!el || el.querySelector('.sr3e-design-deck-btn')) return;
+  const header = el.querySelector('.directory-header .header-actions') ?? el.querySelector('.directory-header');
+  for (const [cls, label, fn] of [['sr3e-design-deck-btn', '💻 Design a deck', 'openDeck'], ['sr3e-program-calc-btn', '📀 Write a program', 'openProgram']]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = cls;
+    b.textContent = label;
+    b.addEventListener('click', () => SR3EDeckDesigner[fn]());
+    if (header) header.appendChild(b);
+    else el.prepend(b);
+  }
+});
+
+// 💻 ✅ Charge & create / 🎁 Create free, and 📀 Create program — the GM's (TODO 322 / 323: the GM approves).
+Hooks.on('renderChatMessageHTML', (message, html) => {
+  const mid = message.id;
+  for (const [sel, key, run] of [
+    ['.sr3e-deck-create-btn', 'deckcreate', (pl, btn) => SR3EDeckDesigner.createDeck(pl, { charge: btn.dataset.charge === '1' })],
+    ['.sr3e-program-create-btn', 'progcreate', pl => SR3EDeckDesigner.createProgram(pl)],
+  ]) {
+    html.querySelectorAll(sel).forEach(btn => {
+      if (!_checkBtn(btn, mid, key, 0)) return;   // one deck per card: ✅ and 🎁 share index 0
+      const pl = _payload(btn);
+      if (!pl) return;
+      if (!game.user.isGM) return _denyBtn(btn, 'The GM approves this.');
+      btn.addEventListener('click', async event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!_claimBtn(btn, mid, key, 0)) return;
+        html.querySelectorAll(sel).forEach(b => { b.disabled = true; });
+        const ok = await run(pl, btn);
+        if (ok === false) { _usedButtons.delete(`${mid}|${key}|0`); html.querySelectorAll(sel).forEach(b => { b.disabled = false; }); }
+      });
+    });
+  }
+});
+
 // 📥 Import a design from the web gear designer — the Items directory header, for everyone (TODO 298).
 Hooks.on('renderItemDirectory', (_app, html) => {
   const el = html instanceof HTMLElement ? html : html?.[0];
@@ -3067,6 +3114,16 @@ Hooks.on('renderSettingsConfig', (_app, html) => {
 // ⚠ No "[N]" in a compendium window (TODO 261): a rated item is ONE document there, its level picked on the
 // item sheet or when bought, so the stored level of a collapsed document means nothing in a list. (A
 // `renderCompendium` hook used to append it; it is gone on purpose — tests/mod-ratings.test.mjs.)
+
+// 👁 Scan for threats (TODO 321): the whispered scan card draws its rings on THIS client (owners + GM only receive it).
+Hooks.on('createChatMessage', message => {
+  const scan = message.getFlag('The2ndChumming3e', THREAT_FLAG);
+  if (scan) SR3EVisibleThreat.draw(scan);
+});
+Hooks.on('canvasTearDown', () => SR3EVisibleThreat.clear());
+Hooks.on('renderChatMessageHTML', (message, html, _data) => {
+  html.querySelectorAll('.sr-threat-clear-btn').forEach(btn => btn.addEventListener('click', () => SR3EVisibleThreat.clear()));
+});
 
 Hooks.on('renderChatMessageHTML', (message, html, _data) => {
   const mid = message.id;
