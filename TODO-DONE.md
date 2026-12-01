@@ -8233,6 +8233,28 @@ rules files are `release-and-process.md` (preflight, releases, manifest URLs, th
 weapon codes, key methods). The digest indexes all four. `tests/claude-md-slim.test.mjs` fails if a moved heading
 goes missing, comes back to `CLAUDE.md`, or a summary is dropped.
 
+## 292. ✅ The Killer, Sparky and Ripper IC: damage and notes follow the old gradings — **DONE 2026-11-30**
+
+Found 2026-11-08 matching `sr3e-mdf-ic` against MDF pp.40-44 (see [#128](TODO.md#128)). The grading and Mp are corrected; the
+**damage and notes text were authored from the old gradings** and were left alone, because the damage model is the
+maintainer's to settle:
+
+- **Killer** — the pack says Black, "lethal biofeedback… physical damage in hot-sim VR", `6S`. The stat block (p.42) is **Gray**,
+  Final Multiplier ×8, with Utilities `Armor-(Rating), Attack [(Rating)S Overload]` and no Biofeedback.
+- **Sparky** — the pack says Gray, `6S Stun`. The stat block (p.44) is **Black**, ×26, with `Attack-[(Rating)L Overload],
+  Attack:Killjoy-[(Rating)S Biofeedback], Lock-On-(Rating)`.
+- **Ripper** — Black as the pack has it (p.43, ×6), but `6D` does not follow from `Attack-[(Rating)L Overload],
+  Attack:Nosebleed-[(Rating)L Biofeedback]`.
+
+Every IC's `damage` should be re-read from its own stat block the same way (the Overload / Biofeedback split and which
+track each hits, MDF p.26), with the notes text rewritten to match. Take it to the maintainer one IC at a time, with the page.
+
+> **Done 2026-11-30** (branch `claude/defragged-host-run-f1c54a`): the maintainer settled Killer, Ripper, Sparky, ARis, Authenticator,
+> Blaster and Crippler one at a time, then ruled **"we should always be matching the MDF book"** for the rest. Every agent's `damage`
+> is its Attack utility as Overload; Ripper and Sparky gain `biofeedbackDamage` (new field), offered by the IC attack dialog and
+> resisted with Willpower, no armour (ruling — the book names no roll). Notes lead with the stat block. `scripts/data/ic-damage.mjs`,
+> `tests/ic-damage.test.mjs`, 3 mutants, migration 0.10.0, TESTING §100.
+
 ## 296. ✅ Audit every 3e book's text layer against OCR, base books first — **requested 2026-11-08** · done 2c1a370e
 
 The maintainer asked for this after [#293](TODO.md#293) found R3R's text layer garbled. Order: Core Rules (SR3), then Magic in the

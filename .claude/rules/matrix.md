@@ -151,6 +151,13 @@ The character sheet's Matrix tab already lists the current node's prompts with a
   Crippler ×4, Gemini ×6, Looper ×10, Mr. Medkit ×6, Scrambler ×5, Tracker ×11), **Gray** (Blaster ×7, Dataworm ×10,
   Hydra ×12, Killer ×8, Tar Baby ×9), **Black** (Ripper ×6, Sparky ×26). ⚠ This list used to put Crippler, Gemini and
   Tracker in Gray, Killer in Black and Sparky in Gray — wrong against the book; fixed in the pack 2026-11.
+- ⚠ **IC damage = the stat block's Attack utility, as Overload** (TODO 292, `scripts/data/ic-damage.mjs`, `IcDamage`): every agent is
+  `(Rating)L Overload` except Crippler M and Killer S (MDF pp.40-44). Overload goes on the Matrix Condition Monitor (p.26) — the
+  cybercombat card labels it **Overload**, never Stun/Physical. **Ripper** (Nosebleed L) and **Sparky** (Killjoy S) also carry
+  `biofeedbackDamage`: the IC's attack dialog offers it; a hit lands on the user's own track by mode (VR-Hot Physical, VR-Cold Stun,
+  Tortoise/AR immune, p.26-27), resisted with **Willpower, no armour** (the maintainer, 2026-11-30; the book names no roll).
+  Biofeedback Filtering is named, never applied. The pack once carried "6S Stun"-style codes; the **0.10.0 migration** fixes a copy
+  only while it still holds the exact shipped string. ⚠ The maintainer: **always match the MDF book**.
 - ⚠ **IC Memory = Rating² × Final Multiplier** (PROGRAM SIZE TABLE, MDF p.33; "the Final Multiplier … can be used to
   determine the agent's Mp Size", MDF p.40). Rating 6 Blaster = 36 × 7 = 252 Mp. Passive IC (MDF p.25): Alert and System Sweep a
   flat 100 Mp (max 2 each), Barrier/Encryption ×3, Databomb ×4. One table in `scripts/data/ic-memory.mjs`

@@ -28,7 +28,10 @@ const { LEGALITY: LEGALITY_TABLE } = await import('../scripts/data/legality-tabl
 const { SPELL_CORRECTIONS: SPELL_FIXES_FOR_MUTANT } = await import('../scripts/data/spell-book-fixes.mjs');
 const GEAR_DESC_FOR_MUTANT = await import('../scripts/data/gear-descriptions.mjs');
 const BOOKFIX_FOR_MUTANT = await import('../scripts/data/book-corrections-092.mjs');
+const ICDAMAGE_BOOK = await import('../scripts/data/ic-damage.mjs');
+const ICDAMAGE_KEY = t => ICDAMAGE_BOOK.IcDamage.keyOf(t);
 const OWCRASH = { module: '../scripts/data/overwatch-crash.mjs', klass: 'OverwatchCrash' };
+const ICDAMAGE = { module: '../scripts/data/ic-damage.mjs', klass: 'IcDamage' };
 const SHEAFRULES = { module: '../scripts/data/sheaf-rules.mjs', klass: 'SheafRules' };
 const DUMPSHOCK = { module: '../scripts/data/dump-shock.mjs', klass: 'DumpShock' };
 const SHEAFSTEPS = { module: '../scripts/data/sheaf-steps.mjs', klass: 'SheafSteps' };
@@ -5391,4 +5394,36 @@ export const MUTANTS = [
     },
   },
 
+
+  // ── IC damage from the stat blocks (TODO 292, MDF pp.40-44, p.26) ──
+  {
+    id:     'ic-damage-old-pack-codes',
+    suite:  'ic-damage',
+    ...ICDAMAGE, method: 'forType',
+    was:    'sr3e-mdf-ic shipped "6S Stun", "6M Stun", "6D" — codes authored from the old gradings, fixed at Rating 6, with a Stun the book never prints (Overload is the Matrix CM, p.26)',
+    impl:   type => {
+      const OLD = { Killer: '6S', Ripper: '6D', Sparky: '6S Stun', Blaster: '6S Stun', Crippler: '6M Stun' };
+      return OLD[type] ? { damage: OLD[type], biofeedbackDamage: '', bioName: '', page: 0 } : { damage: '6L Stun', biofeedbackDamage: '', bioName: '', page: 0 };
+    },
+  },
+  {
+    id:     'ic-damage-biofeedback-everyone-stun',
+    suite:  'ic-damage',
+    ...ICDAMAGE, method: 'biofeedbackTrack',
+    was:    'MDF p.27: Tortoise and AR users are immune to Biofeedback — the dumpshock card offered every non-VR-Hot user Stun before 2026-11, the same mistake here',
+    impl:   mode => (mode === 'VR-Hot' ? 'physical' : 'stun'),
+  },
+  {
+    id:     'ic-damage-migration-overwrites-edit',
+    suite:  'ic-damage',
+    ...ICDAMAGE, method: 'fixActor',
+    was:    'a pack-fix migration that rewrote every IC damage code, so the GM houserule code was lost — the rule is "only while it still equals the shipped string"',
+    impl:   actor => {
+      if (actor?.type !== 'ic') return null;
+      const k = ICDAMAGE_KEY(actor.system?.icType);
+      if (!k) return null;
+      const r = Math.max(1, Math.floor(Number(actor.system.rating) || 1));
+      return { 'system.damage': `${r}${ICDAMAGE_BOOK.BOOK[k].level}` };
+    },
+  },
 ];

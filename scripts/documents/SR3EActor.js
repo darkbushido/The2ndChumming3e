@@ -35,6 +35,7 @@ import { ShockStun, STUN_TN, STUN_STATUS, STUN_PAGE } from '../data/shock-stun.m
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { NpcCorner } from '../data/npc-corner.mjs';
 import { DumpShock } from '../data/dump-shock.mjs';
+import { IcDamage } from '../data/ic-damage.mjs';
 
 export class SR3EActor extends Actor {
 
@@ -628,6 +629,34 @@ export class SR3EActor extends Actor {
     if (!opposed) await SR3EActor._postCCResult(ccCtx, atkDice, defDice);
   }
 
+  /**
+   * A Biofeedback hit on a decker (MDF p.26, TODO 292): Stun or Physical by user mode (p.27 — Tortoise and AR immune),
+   * resisted with **Willpower, no armour** (the maintainer, 2026-11-30, as dumpshock, TODO 201). Biofeedback Filtering
+   * mitigates it (p.26) — named for the GM, never applied. Offered, never applied: the standard soak card.
+   */
+  static _biofeedbackSoakHtml(loser, winner, staged, track, rawDamage) {
+    if (track === 'immune') {
+      return `<div class="sr-staging-result">🛡 ${loser?.name ?? 'The user'} is in ${loser?.system?.matrixUserMode || 'a meat-world mode'}: immune to Biofeedback (MDF p.27).</div>`;
+    }
+    const soakCtx = JSON.stringify({
+      attackerActorId: actorRef(winner) ?? null,
+      targetActorId:   actorRef(loser),
+      isMelee:         false,
+      stagedPower:     staged.power,
+      stagedLevel:     staged.level,
+      isStun:          track === 'stun',
+      rawDamage,
+      resistAttr:      'willpower',
+      noArmor:         true,
+      noArmorNote:     'Biofeedback: no armour applies (MDF p.26); Biofeedback Filtering mitigates it',
+      noKnockdown:     true,
+    }).replace(/'/g, '&#39;');
+    return `
+      <div class="sr-soak-action">
+        <button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${loser.name}: Resist Biofeedback (Willpower)</button>
+      </div>`;
+  }
+
   static async _postCCResult(ctx, atkDice, defDice) {
     const atkHits = atkDice.filter(d => d.success).length;
     const defHits = defDice.filter(d => d.success).length;
@@ -656,18 +685,25 @@ export class SR3EActor extends Actor {
       const staged     = SR3EItem.stageDamage(winnerDmgBase, net);
       const isVRHot    = (loser?.system?.matrixUserMode ?? '') === 'VR-Hot';
       const isStun     = staged.isStun && !isVRHot;
-      const trackLabel = isStun ? 'Stun' : 'Physical';
+      // Cybercombat's Attack deals Overload (MDF p.26) — the Matrix Condition Monitor, not Stun or Physical. Only a
+      // Biofeedback attack (Ripper, Sparky) reaches the user's own track, by user mode (TODO 292).
+      const isBio      = atkWins && !!ctx.atkBiofeedback;
+      const bioTrack   = isBio ? IcDamage.biofeedbackTrack(loser?.system?.matrixUserMode) : null;
+      const trackLabel = isBio ? (bioTrack === 'physical' ? 'Physical Biofeedback' : bioTrack === 'stun' ? 'Stun Biofeedback' : 'Biofeedback')
+        : 'Overload';
 
       const stagingHtml = `
         <div class="sr-staging-result">
           💻 ${atkWins ? '⚔ Attacker' : '🛡 Defender'} wins! ${atkHits} vs ${defHits} (net ${net}):
           ${winnerDmgCode} → <strong>${staged.power}${staged.level} ${trackLabel}</strong>
-          ${isVRHot ? '<span style="color:var(--sr-red);font-size:11px"> (VR-Hot: Physical)</span>' : ''}
+          ${isBio && isVRHot ? '<span style="color:var(--sr-red);font-size:11px"> (VR-Hot: Physical)</span>' : ''}
         </div>`;
 
       const loserIsIC = loser?.type === 'ic' || loser?.type === 'agent';
       let soakBtn;
-      if (loserIsIC) {
+      if (isBio && !loserIsIC) {
+        soakBtn = SR3EActor._biofeedbackSoakHtml(loser, winner, staged, bioTrack, winnerDmgCode);
+      } else if (loserIsIC) {
         const resistCtx = JSON.stringify({
           icActorId:      actorRef(loser),
           stagedPower:    staged.power,
@@ -1696,18 +1732,27 @@ export class SR3EActor extends Actor {
 
     let targetId  = null;
     let confirmed = false;
+    // A second, Biofeedback attack — Ripper's Nosebleed, Sparky's Killjoy (MDF pp.43-44, TODO 292).
+    const bioCode = (this.system.biofeedbackDamage ?? '').trim();
+    const bioName = IcDamage.forType(this.system.icType, this.system.rating)?.bioName || 'Biofeedback';
+    let useBio = false;
 
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${this.name}: Attack` },
       content: `
         <div style="padding:8px 0">
           <p style="margin:0 0 8px;font-size:12px;color:var(--color-text-dark-secondary)">
-            ${atk.label}: <strong>${atk.skillName}</strong> &nbsp;|&nbsp; Damage: <strong>${atk.damageCode}</strong>
+            ${atk.label}: <strong>${atk.skillName}</strong> &nbsp;|&nbsp; Damage: <strong>${atk.damageCode} Overload</strong>
           </p>
           <label style="display:block">
             Target:
             <select id="ic-target" style="width:100%;margin-top:4px">${targetOptions}</select>
           </label>
+          ${bioCode ? `<label style="display:block;margin-top:8px">Attack (MDF p.26):
+            <select id="ic-attack-kind" style="width:100%;margin-top:4px">
+              <option value="overload">Attack — ${atk.damageCode} Overload (Matrix Condition Monitor)</option>
+              <option value="bio">Attack: ${bioName} — ${bioCode} Biofeedback (the user's own track)</option>
+            </select></label>` : ''}
         </div>`,
       buttons: [
         {
@@ -1716,6 +1761,7 @@ export class SR3EActor extends Actor {
           default: true,
           callback: (_e, _b, dlg) => {
             targetId  = dlg.element.querySelector('#ic-target')?.value ?? null;
+            useBio    = !!bioCode && dlg.element.querySelector('#ic-attack-kind')?.value === 'bio';
             confirmed = true;
           },
         },
@@ -1739,8 +1785,9 @@ export class SR3EActor extends Actor {
       atkSkillDice:     atk.skillDice,
       atkHackPoolAvail: atk.hackPoolAvail,
       atkTN:            atk.tn,
-      atkDamageCode:    atk.damageCode,
-      atkDamageBase:    atk.damageBase,
+      atkDamageCode:    useBio ? bioCode : atk.damageCode,
+      atkDamageBase:    useBio ? SR3EItem.parseDamageCode(bioCode) : atk.damageBase,
+      atkBiofeedback:   useBio,   // TODO 292 — the hit lands on the user's own track, resisted with Willpower
       atkFirewall:      atk.firewall,
       atkSoakPool:      atk.soakPool,
       atkUserMode:      atk.userMode,
