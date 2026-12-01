@@ -36,6 +36,7 @@ import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { NpcCorner } from '../data/npc-corner.mjs';
 import { DumpShock } from '../data/dump-shock.mjs';
 import { IcDamage } from '../data/ic-damage.mjs';
+import { OrthodoxBlackIC } from '../data/orthodox-black-ic.mjs';
 
 export class SR3EActor extends Actor {
 
@@ -1630,6 +1631,10 @@ export class SR3EActor extends Actor {
           ${noteHtml}
           ${desc}
           <div style="font-size:11px;color:var(--sr-text);margin:3px 0">IC: <strong>${icList}</strong></div>
+          <label style="display:block;font-size:11px;margin-top:4px" title="MDF p.23: -10 from the IC's Initiative for each phase already past. Offered; edit it before activating.">
+            Initiative offset for the triggered IC:
+            <input type="number" class="sheaf-ic-offset" value="${_pen}" step="1" style="width:60px;margin-left:4px"/>
+          </label>
           <div style="display:flex;gap:6px;margin-top:8px">
             <button class="sheaf-activate-btn" data-choice="public"
                     data-host-id="${hostActor.id}" data-step-index="${stepIdx}">📢 Public</button>
@@ -1947,8 +1952,12 @@ export class SR3EActor extends Actor {
    * per-phase figure editable). The GM confirms or edits the figure; nothing happens on Cancel but the IC
    * still joins the tracker unrolled.
    */
-  static async rollTriggeredICInitiative(combat, combatants) {
+  static async rollTriggeredICInitiative(combat, combatants, offsetFromCard = null) {
     if (!combat || !combatants?.length) return;
+    // TODO 128: the Sheaf card offers the offset (−10 × phases past, MDF p.23) in an editable field — use it as given.
+    if (offsetFromCard !== null && !Number.isNaN(Number(offsetFromCard))) {
+      return SR3EActor._rollICInitiativeWith(combat, combatants, Number(offsetFromCard));
+    }
     const { SheafRules } = await import('./../data/sheaf-rules.mjs');
     const flags = combat.flags?.The2ndChumming3e ?? {};
     const pass = flags.queue?.[flags.queueIndex ?? 0]?.pass ?? 1;
@@ -1965,7 +1974,11 @@ export class SR3EActor extends Actor {
       ],
     });
     if (perPhase == null || Number.isNaN(perPhase)) return;
-    const offset = perPhase * elapsed;
+    return SR3EActor._rollICInitiativeWith(combat, combatants, perPhase * elapsed);
+  }
+
+  /** Roll each triggered IC's Initiative, add `offset` (never below 1), and rebuild the queue. */
+  static async _rollICInitiativeWith(combat, combatants, offset) {
     for (const c of combatants) {
       if (!c.actor) continue;
       const rolled = await c.actor.rollInitiative();
@@ -5632,6 +5645,7 @@ _prepareCharacter(sys, attr) {
     legwork:           ['SR3ELegwork', 'rolled'],                 // TODO 268 — Etiquette for legwork, p.253-254
     training:          ['SR3ETraining', 'rolled'],                // TODO 309 — Train first, SR3 p.245 / Shadowrun Companion p.49
     modRemoval:        ['SR3EItemMods', 'removalRolled'],        // TODO 277 — a gunsmith takes a gas vent off, CC p.79-81
+    hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
   };
 
   static _registryFn([cls, fn] = [], what) {
@@ -14235,6 +14249,8 @@ _prepareCharacter(sys, attr) {
       defDice:       totalDefDice,
       defTN,
       baseCode,
+      icType:        sys.orthodoxIcType ?? '',   // SR3 p.230 — a black IC hit adds the decker's own Resistance Test
+      icRating:      rating,
     };
     const payload = JSON.stringify(ctx).replace(/'/g, '&#39;');
 
@@ -14307,6 +14323,37 @@ _prepareCharacter(sys, attr) {
       { actor: deckerActor, pool: defDice + defHpSpent, tn: defTN, label: `⚔ ${ctx.deckerName} defends` });
   }
 
+  /**
+   * Black IC's second Resistance Test, on the decker's own track (SR3 p.230): Body (lethal, Physical) or Willpower
+   * (non-lethal, Stun); Hardening off the Power; no Hacking Pool. Plus the jack-out rule. Offered, never applied.
+   * The icon's own test is the Matrix CM assign below, as against killer IC. Empty for any other IC.
+   */
+  static _orthoBlackICHtml(ctx, staged) {
+    const kind = OrthodoxBlackIC.kind(ctx.icType);
+    if (!kind) return '';
+    const decker = actorFrom(ctx.deckerActorId);
+    const r = OrthodoxBlackIC.deckerResist(kind, staged, decker?.system?.orthodoxDeck?.hardening ?? 0);
+    const soakCtx = JSON.stringify({
+      attackerActorId: ctx.icActorId,
+      targetActorId:   ctx.deckerActorId,
+      isMelee:         false,
+      stagedPower:     r.power,
+      stagedLevel:     r.level,
+      isStun:          r.isStun,
+      rawDamage:       `${r.power}${r.level}`,
+      resistAttr:      r.resistAttr,
+      noArmor:         true,
+      noArmorNote:     `Black IC: Hardening already taken off the Power; no Hacking Pool (Karma Pool allowed) — ${OrthodoxBlackIC.PAGE}`,
+      noKnockdown:     true,
+    }).replace(/'/g, '&#39;');
+    const attr = r.resistAttr === 'body' ? 'Body' : 'Willpower';
+    return `<div class="sr-staging-result" style="color:var(--sr-red)">☠ ${kind === 'lethal' ? 'Lethal' : 'Non-lethal'} black IC:
+        <strong>${r.power}${r.level} ${r.isStun ? 'Stun (Mental)' : 'Physical'}</strong> to ${ctx.deckerName} as well as the icon (${OrthodoxBlackIC.PAGE})</div>
+      <div class="sr-roll-meta" style="font-size:11px">Jacking out now takes a Complex Action and a Willpower (${OrthodoxBlackIC.jackOutTN(ctx.icRating)}) Test,
+        and the IC gets one more attack first; with the icon down its Rating counts +2.</div>
+      <div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${ctx.deckerName}: Resist the black IC (${attr})</button></div>`;
+  }
+
   static async _postOrthoICAttackResult(ctx, icDice, deckerDice) {
     const aRes = SR3EActor.diceResult(icDice);
     const dRes = SR3EActor.diceResult(deckerDice);
@@ -14336,7 +14383,7 @@ _prepareCharacter(sys, attr) {
         boxes,
       }).replace(/'/g, '&#39;');
 
-      outcome = `<div class="sr-staging-result" style="color:var(--sr-red)">
+      outcome = SR3EActor._orthoBlackICHtml(ctx, staged) + `<div class="sr-staging-result" style="color:var(--sr-red)">
         ✗ Hit! Net ${net} → ${Math.floor(net / 2)} stage${Math.floor(net / 2) !== 1 ? 's' : ''} up
         → <strong>${finalCode}</strong> (${boxes} box${boxes !== 1 ? 'es' : ''}) on ${ctx.deckerName}
       </div>

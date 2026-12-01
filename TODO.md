@@ -34,14 +34,14 @@ table below is regenerated — do not edit the table by hand. Grouping is by *ki
 
 ## Contents
 
-**107 open.** 213 done — see [TODO-DONE.md](TODO-DONE.md).
+**106 open.** 214 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 🔵 In progress | [93](#93) 🧪 Test in Foundry — everything on branch `fix/racial-mods` |
 | 📕 Rules not implemented | [47](#47) Ready Weapon is unmodelled — you can attack with a weapon you never drew<br>[48](#48) The GM hand-charges every action — most of them are knowable<br>[49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[231](#231) Drones from a deck: actions, subscriber lists, range, sensors<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[237](#237) One primary drone, and firing only from it<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[265](#265) Mods that attach to vehicles and drones<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil<br>[287](#287) Vehicle and drone design — a chassis and Design Points (R3R) |
 | 🪄 Spells & drugs | [124](#124) Drug rules — addiction, tolerance and effects<br>[297](#297) The Vehicle Designer as a shop — a wizard with cards, art and a mod shelf<br>[311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137) |
-| 🖥 Matrix | [120](#120) A Matrix Defragged adapter for HoloSuite Hacking (fork)<br>[128](#128) Overwatch's crash trigger, Suppression, and the Security Sheaf's Trigger Steps<br>[130](#130) Store implant names plainly, with the rating only in the field<br>[178](#178) Ammunition: tip colour by ammo type, and magazine art by weapon class<br>[179](#179) Armour: a drawn icon per garment — and armour mods look wrong<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[182](#182) Melee, projectile, thrown and vehicle weapons: icons by weapon kind<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[185](#185) Bioware and cyberware: an icon that shows what the implant is<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[188](#188) Rated equipment: rethink "each item × the number of ratings"<br>[257](#257) Top-down token art for every vehicle and drone<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
+| 🖥 Matrix | [120](#120) A Matrix Defragged adapter for HoloSuite Hacking (fork)<br>[130](#130) Store implant names plainly, with the rating only in the field<br>[178](#178) Ammunition: tip colour by ammo type, and magazine art by weapon class<br>[179](#179) Armour: a drawn icon per garment — and armour mods look wrong<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[182](#182) Melee, projectile, thrown and vehicle weapons: icons by weapon kind<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[185](#185) Bioware and cyberware: an icon that shows what the implant is<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[188](#188) Rated equipment: rethink "each item × the number of ratings"<br>[257](#257) Top-down token art for every vehicle and drone<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[11](#11) Restore the sr3e-macros pack (and the character importer's delivery)<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[86](#86) The Little Black Book contacts' cyberware does nothing<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[104](#104) Art for the vehicles<br>[117](#117) Every shipped document must carry a book and page<br>[125](#125) Evaluate shadowrun2e.com as a source for 2nd-edition gear |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[293](#293) Find text-layer misreads in the PDFs whose text layer is OCR — re-read formulas and figures from the page image<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[298](#298) Web gear designer on GitHub Pages — weapons first, imports into Foundry<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
@@ -1362,7 +1362,7 @@ Depends on [#119](TODO-DONE.md#119) for which rules are right.
 
 **Maintainer rulings, 2026-11-22** (on `audit/hacking-module-assessment.md`):
 1. **Built-in only** — no fork and no HoloSuite wrapper. A turn-based host run in the system (one Matrix
-   action per Initiative pass, on the two-corner cards and the ⏳ open-steps panel), after [#128](#128).
+   action per Initiative pass, on the two-corner cards and the ⏳ open-steps panel), after [#128](TODO-DONE.md#128).
 2. Minigame results, if one is ever used: **cosmetic only** — the GM clicks the real result.
 3. **Defragged first**; Orthodox keeps today's flow until its own pass.
 4. **No dependency** on `holosuite-core`, not even an optional one.
@@ -1386,73 +1386,12 @@ time with the maintainer), the **host run** with TODO 128's remainder **includin
 **TODO 307** phase 1 (Defragged host map). **TODO 231** (rigger drones from a deck) also goes in 0.10.0, in its own session
 and branch. TODO 268 stays out.
 
+> **Host run built (2026-11-30):** `data/host-run.mjs` (pure, 39 tests, 5 mutants) and `scripts/SR3EHostRun.js` — ▶ Start / ■ End on
+> the host sheet, run cards on each Matrix icon's turn, Move, Logon / Terminate Session with offered outcomes, IC abilities, the
+> Sheaf card as one ⏳ GM step; `tests/host-run-wiring.test.mjs`; TESTING §101. Not yet walked live. **Still open here:** TODO 307
+> phase 1 (the visual host map).
+
 <a id="121"></a>
-
-## 128. Overwatch's crash trigger, Suppression, and the Security Sheaf's Trigger Steps
-
-Raised 2026-09-16 as the remainder of [#119](TODO-DONE.md#119), all three from *The Matrix Defragged v2*.
-
-**1. Overwatch has two triggers; we implement one** (MDF p.22):
-
-> "Overwatch is tracked on the Security Sheaf of the grid or host system in which a decker prompts an
-> action leading to any of the following conditions: **Failing a test using the Hacking skill** ·
-> **Crashing an icon without Suppressing it**."
-
-`SR3EActor._incrementOverwatch` is called from the two failed-test paths and nowhere else, so crashing
-an icon in cybercombat is currently free.
-
-**2. The Suppression utility is the way out of it** (MDF p.26):
-
-> "Deckers who crash an icon while running Suppression in an active utility slot, may degrade 1 point
-> of the utility's rating, to avoid accruing Overwatch when their actions result in the crash of an
-> enemy icon."
-
-It is in the book's program list and in the MDF program pack; no code reads it. Note the cost — the
-utility **degrades by a point**, so this is a choice, not a free pass.
-
-**3. The Security Sheaf is more than a 10-box track** (MDF p.22-23): ten **Trigger Steps**, each able
-to hold IC that the host deploys when Overwatch reaches it — *"Triggered IC activate (rolling into
-initiative) at the top of the next Combat Phase (-10 from an IC's Initiative for each phase that has
-already transpired)"*. The book prints a worked sheaf (System Sweep, Authenticator-(4), Alert,
-Barrier-(6) + Tracker-(4), Killer-(6), Data Worm-(6), Convergence). The host sheet has the track and
-the Convergence box, and nothing to stock.
-
-⚠ **Stocking is bounded by memory** — *"so long as the total Mp size of the assigned resources are
-less than the host's available Memory (generally System Rating x500Mp)"*, and Gray/Black IC need the
-Mainframe Support module. Any implementation should report that, not enforce it.
-
-> **Progress (2026-11-07, branch `claude/hacking-module-assessment-628159`):** parts 1 and 2 are built — the IC
-> wound card offers a GM-only **💥 crashed** button; its dialog names the host and decker and applies +1 Overwatch,
-> or degrades Suppression by 1 instead (`scripts/data/overwatch-crash.mjs`). Part 3: the sheaf's stocking, activation and combatants already existed (host sheet, `sheaf-activate-btn`); the
-> prompt now also reports the −10-per-elapsed-phase Initiative offset and the Memory / Gray-Black limits
-> (`scripts/data/sheaf-rules.mjs`, MDF p.23-24). Still open: applying the offset to the combatant's initiative
-> (waits on the maintainer's ruling), a tenth step row for Convergence, stocking summary on the host sheet.
-> Decided with [the hacking-module assessment](audit/hacking-module-assessment.md): the Matrix turn flow is built natively.
-
-> **IC Memory (2026-11-08):** the sheaf's Mp limit reads `memoryRequired` from IC, and the `sr3e-mdf-ic` agents carried 10–30 Mp
-> (and five wrong gradings). The book's rule is **Rating² × Final Multiplier** (MDF p.33, pp.40-44); the pack and `matrix.md`
-> are corrected, `tests/ic-memory.test.mjs` pins them, and migration 0.9.0 (`ic-book-fixes.mjs`) fixes IC and hosts already
-> in worlds — table in [the audit](audit/matrix-defragged-audit.md). The Killer / Sparky / Ripper damage and notes are
-> [#292](TODO-DONE.md#292).
->
-> **Matrix generator (2026-11-08, built, not yet run live):** the Actors-directory buttons and dialog are in. **Live check**
-> (mcp-api, Defragged then Orthodox world): (1) click 🎲 Generate Host — the dialog shows rolled numbers; changing the rating
-> moves the tier and IC count; Re-roll changes them; Cancel creates nothing. (2) Create — a host appears with the default
-> map, the right tier colour, Memory = rating × 500, and stocked IC whose Mp sum is `memoryUsed`. (3) 🎲 Test Scenario — a
-> host, IC in Trigger Steps 1…n, and a decker in VR-Hot listed in the host's Active Users with a Hacking Pool. (4) Orthodox
-> world: the dialog shows code/difficulty/SV/subsystems; Create writes them; the scenario adds a Probe and a logged-in
-> decker. (5) Delete the generated actors (flag `generated`). The active GM's tab must be reloaded first. **Open:** Orthodox
-> IC proposals, and the 10-row sheaf with Convergence.
->
-> **The three gaps (2026-11-19, branch `claude/matrix-gaps-0-9-0`):** built — Orthodox play hosts get IC and Trigger Steps
-> (`orthodox-sheaf.mjs`, SR3 p.211-212; the maintainer chose the ramped rating, the alert ladder and rolling the steps); the Defragged
-> sheaf has ten rows with Convergence as the tenth (`sheaf-steps.mjs`, MDF p.23-24, migration 0.9.0); a crash offers Dumpshock on both
-> rulesets (`dump-shock.mjs`, MDF p.26-27), and Tortoise/AR users are now immune as the book says. 18 mutants (crash, sheaf, Dumpshock,
-> Orthodox sheaf); live steps in TESTING.md §18. **Still open:** Black IC (the Orthodox IC sheet has no Black type), a stocking summary on
-> the host sheet, and applying the sheaf's −10/phase offset automatically (the maintainer chose "offer on the card").
-
-**Shape:** the crash trigger and Suppression are small and self-contained — do them first. The sheaf
-is a host-sheet feature (a list of steps, each with IC and a rating) and is worth its own pass.
 
 ## 130. Store implant names plainly, with the rating only in the field
 

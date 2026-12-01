@@ -32,6 +32,9 @@ const ICDAMAGE_BOOK = await import('../scripts/data/ic-damage.mjs');
 const ICDAMAGE_KEY = t => ICDAMAGE_BOOK.IcDamage.keyOf(t);
 const OWCRASH = { module: '../scripts/data/overwatch-crash.mjs', klass: 'OverwatchCrash' };
 const ICDAMAGE = { module: '../scripts/data/ic-damage.mjs', klass: 'IcDamage' };
+const HOSTRUN = { module: '../scripts/data/host-run.mjs', klass: 'HostRun' };
+const BLACKIC = { module: '../scripts/data/orthodox-black-ic.mjs', klass: 'OrthodoxBlackIC' };
+const OPENSTEPS_M = { module: '../scripts/data/open-steps.mjs', klass: 'OpenSteps' };
 const SHEAFRULES = { module: '../scripts/data/sheaf-rules.mjs', klass: 'SheafRules' };
 const DUMPSHOCK = { module: '../scripts/data/dump-shock.mjs', klass: 'DumpShock' };
 const SHEAFSTEPS = { module: '../scripts/data/sheaf-steps.mjs', klass: 'SheafSteps' };
@@ -5425,5 +5428,65 @@ export const MUTANTS = [
       const r = Math.max(1, Math.floor(Number(actor.system.rating) || 1));
       return { 'system.damage': `${r}${ICDAMAGE_BOOK.BOOK[k].level}` };
     },
+  },
+
+  // ── The Defragged host run (TODO 120) ──
+  {
+    id:     'host-run-vr-hot-only',
+    suite:  'host-run',
+    ...HOSTRUN, method: 'roleOf',
+    was:    'the maintainer ruled every decker on the host gets run cards in ANY user mode (AR, VR-Cold, Tortoise act on their meat turn); a VR-Hot-only reading left them out',
+    impl:   (actor, hostId) => {
+      const s = actor?.system ?? {};
+      if (!actor || !hostId || s.activeHostId !== hostId) return null;
+      if (actor.type === 'character' || actor.type === 'npc') return s.matrixUserMode === 'VR-Hot' ? 'decker' : null;
+      if (actor.type === 'ic') return s.deployed === false ? null : 'ic';
+      return actor.type === 'agent' ? 'ic' : null;
+    },
+  },
+  {
+    id:     'host-run-move-anywhere',
+    suite:  'host-run',
+    ...HOSTRUN, method: 'adjacent',
+    was:    'the maintainer ruled Move goes to an ADJACENT node along the pathways; offering every node made the map meaningless',
+    impl:   (nodes = [], _pathways = [], nodeId = '') => (nodeId ? nodes.filter(n => n.id !== nodeId).map(n => ({ id: n.id, name: n.abbreviation, blocked: false })) : []),
+  },
+  {
+    id:     'host-run-logoff-ignores-link-lock',
+    suite:  'host-run',
+    ...HOSTRUN, method: 'logOffTest',
+    was:    'MDF p.17: a Link-Locked icon terminates with Willpower vs 10, not Computer vs 4',
+    impl:   () => ({ kind: 'skill', key: 'computer', tn: 4, label: 'Terminate Session', page: 'MDF p.17' }),
+  },
+  {
+    id:     'host-run-failed-logoff-no-dumpshock',
+    suite:  'host-run',
+    ...HOSTRUN, method: 'afterTest',
+    was:    'MDF p.17/p.27: failing Terminate Session means Dumpshock — offering a plain retry let the decker off free',
+    impl:   (which, successes) => ((Number(successes) || 0) >= 1 ? (which === 'logon' ? 'enter' : 'leave') : 'retry'),
+  },
+  {
+    id:     'open-steps-sheaf-each-button',
+    suite:  'host-run-wiring',
+    ...OPENSTEPS_M, method: 'isDone',
+    was:    'the Sheaf card is ONE GM decision (Public / Silent / No); counted per button, it stayed "waiting on the GM" after a choice',
+    impl:   (cls, index, acted = {}) => !!(acted ?? {})[`step:${cls}:${index}`],
+  },
+  // ── Orthodox Black IC (SR3 p.230, TODO 128) ──
+  {
+    id:     'black-ic-no-hardening',
+    suite:  'orthodox-black-ic',
+    ...BLACKIC, method: 'deckerResist',
+    was:    'SR3 p.230: Hardening reduces the Power of black IC damage (Cybersushi: 10D → 9D)',
+    impl:   (kind, staged) => ({ resistAttr: kind === 'nonlethal' ? 'willpower' : 'body', isStun: kind === 'nonlethal',
+      power: Math.max(0, Math.floor(Number(staged?.power) || 0)), level: staged?.level ?? 'M', noHackingPool: true }),
+  },
+  {
+    id:     'black-ic-nonlethal-body',
+    suite:  'orthodox-black-ic',
+    ...BLACKIC, method: 'deckerResist',
+    was:    'SR3 p.230: non-lethal black IC deals Mental damage, resisted with Willpower — not Body and Physical as lethal',
+    impl:   (_kind, staged, hardening = 0) => ({ resistAttr: 'body', isStun: false,
+      power: Math.max(0, (Number(staged?.power) || 0) - (Number(hardening) || 0)), level: staged?.level ?? 'M', noHackingPool: true }),
   },
 ];

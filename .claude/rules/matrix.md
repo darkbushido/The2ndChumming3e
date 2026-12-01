@@ -168,6 +168,30 @@ The character sheet's Matrix tab already lists the current node's prompts with a
   `memoryUsed`, only while they still equal the exact old shipped value — an edited one is kept.
 - IC act on their own initiative (`ic` actors in the tracker).
 
+### The host run · TODO 120 (Defragged only)
+The GM's **▶ Start host run** (host sheet header) sets `flags.The2ndChumming3e.hostRun = { hostId }` on the current combat and adds
+the host's deckers (`activeHostId`, **any** user mode) and deployed IC; **■ End run** clears the flag only. Rules: `data/host-run.mjs`
+(pure, `HostRun`); Foundry side: `scripts/SR3EHostRun.js`. On each Matrix icon's turn the active GM posts a **run card** (deckers: to
+their owners and the GM; IC: GM-only, replacing the plain "IC acts" card) — clicks start the existing flows (node prompt, Hacking
+action, cybercombat, the IC's attack), plus the run's own:
+- **Move** to an ADJACENT node (pathways, either way): Complex, no test — the book gives none (MDF p.8), the maintainer's ruling;
+  ⚠ when unmarked (Access Node, MDF p.16) or the pathway is blocked. Warned, never refused.
+- **Logon to System** (Computer vs System Rating) / **Terminate Session** (Computer vs 4, Willpower vs 10 if Link-Locked) — MDF p.15,
+  p.17, via `rollThen` → `hostRunTest`. Success OFFERS Enter (to the I/O node) / Leave; a failed log off OFFERS Dumpshock (MDF p.27).
+- An IC's stat-block abilities (`IcDamage.BOOK`) post their name and test for the GM to resolve.
+- A second action in a pass or one out of turn warns (`HostRun.actionWarnings`, plus the ledger's Complex charge, MDF p.8).
+- ⚠ The Sheaf card's three buttons are one ⏳ step owed by the GM (`oneOf` in `open-steps.mjs`). A failed Hacking test still adds
+  Overwatch at the roll, as before (the hack dialog's checkbox) — not a separate step.
+- The Sheaf card **offers the triggered IC's Initiative offset** (−10 × phases past, MDF p.23) in an editable field the activate
+  button reads (TODO 128); the host sheet's Memory section shows the **stocking summary** (Mp used vs Memory, Gray/Black without
+  Mainframe Support — reported, never enforced, MDF p.24).
+
+### Orthodox Black IC · SR3 p.230 (TODO 128)
+`Black IC (Lethal)` / `Black IC (Non-lethal)` on the Orthodox IC sheet (`data/orthodox-black-ic.mjs`). It attacks as killer IC (the IC
+damage table); a hit adds the decker's OWN Resistance Test — Body and Physical (lethal) or Willpower and Stun/Mental (non-lethal), Power
+less **Hardening**, no Hacking Pool — beside the icon's Matrix CM assign. The card states the jack-out rule: Complex Action, Willpower
+(IC Rating) Test, one more IC attack first; +2 Rating with the icon down. Offered, never applied.
+
 ### Matrix generator · TODO 128
 Two GM buttons in the Actors directory — **🎲 Generate Host** and **🎲 Test Scenario** (`scripts/SR3EMatrixGenerator.js`,
 rules in `scripts/data/matrix-generator.mjs`, `tests/matrix-generator*.test.mjs`). A dialog shows rolled, editable numbers with

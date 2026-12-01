@@ -71,6 +71,7 @@ import { Hands } from './data/hands.mjs';
 import { SR3ESourceBooks } from './SR3ESourceBooks.js';
 import { SR3EStatusEffects } from './SR3EStatusEffects.js';
 import { SR3EOpenSteps } from './SR3EOpenSteps.js';
+import { SR3EHostRun } from './SR3EHostRun.js';   // TODO 120 — the Defragged host run
 import { OpenSteps } from './data/open-steps.mjs';
 import { CyberWeapons } from './data/cyber-weapons.mjs';
 import { RiggerShock } from './data/rigger-shock.mjs';
@@ -151,6 +152,7 @@ Hooks.once('init', () => {
   }
 
   game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EOrders, SR3ESenses, TokenSenses };
+  game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
 
   // TODO 260: name an actor on a card by actorRef (a token actor's uuid, else its id) and read it back with
   // actorFrom (a plain id resolves exactly as game.actors.get did). An unlinked token's actor shares its sidebar
@@ -2143,6 +2145,7 @@ Hooks.on('updateCombat', async (combat, changed) => {
   if (!('turn' in changed) && !('round' in changed) && !(f && 'queueIndex' in f)) return;
   const actor = combat.combatant?.actor;
   if (!actor || (actor.type !== 'ic' && actor.type !== 'agent')) return;
+  if (SR3EHostRun.current(combat)) return;   // a host run posts its own, fuller IC card (TODO 120)
   const key = `${combat.id}|${combat.round}|${combat.flags?.The2ndChumming3e?.queueIndex ?? combat.turn}|${combat.combatant.id}`;
   if (key === _lastICPrompt) return;
   _lastICPrompt = key;
@@ -2155,6 +2158,13 @@ Hooks.on('updateCombat', async (combat, changed) => {
     style: CONST.CHAT_MESSAGE_STYLES.OTHER,
     whisper: game.users.filter(u => u.isGM).map(u => u.id),
   });
+});
+
+/* 💻 The host run (TODO 120): on a Matrix icon's turn in a run, the active GM posts its run card. */
+Hooks.on('updateCombat', async (combat, changed) => {
+  const f = changed.flags?.The2ndChumming3e;
+  if (!('turn' in changed) && !('round' in changed) && !(f && ('queueIndex' in f || 'hostRun' in f))) return;
+  await SR3EHostRun.postTurnCard(combat);
 });
 
 // 🛠 Design a vehicle — the Actors directory header, for everyone (TODO 287; the maintainer, 2026-11-07).
@@ -4271,6 +4281,32 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     });
   });
 
+  // 💻 The host run's cards (TODO 120). An icon's action ROLLS, so exactly one user: the decker's decider; IC → the GM.
+  html.querySelectorAll('.sr-hostrun-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'hostrun', i)) return;
+    const p = _payload(btn);
+    const icon = actorFrom(p?.actorId);
+    const isIC = icon?.type === 'ic' || icon?.type === 'agent';
+    if (isIC ? !game.user.isGM : !_isDecider(p)) return _denyBtn(btn, isIC ? 'Only the GM acts for IC.' : 'Not your icon.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'hostrun', i)) return;
+      await SR3EHostRun.act(btn);
+    });
+  });
+  // …and what a Logon / Terminate Session result offers: Enter, Leave, or the Dumpshock card.
+  html.querySelectorAll('.sr-hostrun-after-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'hostrunafter', i)) return;
+    if (!_mine(_payload(btn))) return _denyBtn(btn, 'Not your icon.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'hostrunafter', i)) return;
+      await SR3EHostRun.after(btn);
+    });
+  });
+
   // Matrix combat — the GM marks an icon crashed → Overwatch / Suppression (TODO 128)
   html.querySelectorAll('.sr-icon-crash-btn').forEach((btn, i) => {
     if (!_checkBtn(btn, mid, 'iconcrash', i)) return;
@@ -4383,7 +4419,9 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
 
       if (toCreate.length && game.combat) {
         const created = await game.combat.createEmbeddedDocuments('Combatant', toCreate);
-        await SR3EActor.rollTriggeredICInitiative(game.combat, created);
+        // The card's offset field (TODO 128) — the GM may have edited it.
+        const offsetInput = btn.closest('.sr-roll-card')?.querySelector('.sheaf-ic-offset');
+        await SR3EActor.rollTriggeredICInitiative(game.combat, created, offsetInput ? offsetInput.value : null);
       }
       if (newAlert !== null) {
         await host.update({ 'system.alertCount': newAlert });

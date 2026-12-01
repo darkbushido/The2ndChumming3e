@@ -4053,3 +4053,35 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] A deployed Blaster attacks a VR-Cold decker: the dialog says **6L Overload**, has no attack choice; the result card stages to "… **Overload**" (not Stun/Physical) and offers the MPCP resist as before.
 - [ ] A deployed Sparky attacks: the dialog offers **Attack — 6L Overload** or **Attack: Killjoy — 6S Biofeedback**. Pick Killjoy and win:
   VR-Hot target → "… Physical Biofeedback" and **🛡 Resist Biofeedback (Willpower)**, no armour; VR-Cold → Stun Biofeedback; AR → "immune to Biofeedback (MDF p.27)", no button.
+
+## 101. 💻 The Defragged host run (TODO 120, branch `claude/defragged-host-run-f1c54a` — MDF p.8, pp.15-17, p.23-24, p.26-27; Defragged world)
+Setup: 🎲 Test Scenario (a host, IC in Trigger Steps, a VR-Hot decker logged on); a second decker in **AR** logged on to the same host;
+deploy one IC from the host sheet. Reload the active GM's tab first.
+- [ ] Host sheet header (GM): **▶ Start host run**. Both deckers and the deployed IC join the combat (one is created if none) and roll
+  Initiative; a "💻 Host run" card names who joined; the header now shows **HOST RUN ■ End run**. A player never sees the buttons.
+- [ ] Begin combat. On the VR-Hot decker's turn a **run card** appears for that player and the GM only: their node, Hacking Pool
+  (available / total), user mode, and buttons — the node's prompts, ⌨ Hacking action, ⚔ Cybercombat, ➜ Move to … (one per
+  adjacent node), ⏏ Terminate Session. Hovering a button shows its test. The AR decker gets the same card on their own turn.
+- [ ] As the player: ▶ a prompt → the existing node-prompt dialog; ⌨ → the Hacking action dialog; ⚔ → the cybercombat dialog. A second
+  button the same pass warns "already took its Matrix action" and still works; clicking the AR decker's card on the VR-Hot decker's
+  turn warns "not this icon's turn". The other player's card buttons are greyed ("Not your icon").
+- [ ] ➜ Move to an unmarked node: the node changes on the Matrix tab, a "moves to" card shows ⚠ no mark (Access Node, MDF p.16).
+  Block a pathway on the host sheet: its Move button shows ⚠ blocked, and still moves.
+- [ ] ⏏ Terminate Session: Computer vs 4 rolls; success → **⏏ Leave** button; clicking it clears the host on the Matrix tab and drops the
+  decker from Active Users. Tick Link-Locked first → Willpower vs 10. A failure offers **⚡ Dumpshock** → the existing Dumpshock card.
+- [ ] Set a decker's mode with no host (in the Matrix, nowhere): on their turn the card offers only **🔌 Logon to System**
+  (Computer vs System Rating); success → **🔌 Enter** puts them on the host at the I/O node and in Active Users.
+- [ ] The IC's turn: a GM-only run card — ⚔ Attack (Sparky: also ⚔ Attack: Killjoy), its special ability (Looper: ✦ Instance, with
+  its test), ➜ Move. The plain "IC acts" card does NOT also appear. ✦ posts the ability for the GM; ⚔ opens the IC attack dialog.
+- [ ] Fail a Hacking test: Overwatch +1 as before; the **Security Sheaf** card shows "Initiative offset for the triggered IC" prefilled
+  with −10 × phases past (0 in pass 1); change it to −5 and 📢 Public → the IC join with rolled Initiative − 5, no extra dialog.
+  The ⏳ panel lists the Sheaf card as one GM step until any of its three buttons is clicked, then none.
+- [ ] Host sheet Overview → Memory: "Stocked IC: n, X Mp of Y Mp"; untick Mainframe Support with a Gray IC stocked → the Gray/Black ⚠ line.
+- [ ] **■ End run**: the header goes back to ▶; the next turns post no run cards; nobody left the combat or logged off.
+- [ ] Orthodox world: ▶ Start host run warns "Matrix Defragged only" (the Orthodox host sheet has no button).
+
+## 102. ☠ Orthodox Black IC (TODO 128, SR3 p.230; Orthodox world)
+- [ ] An Orthodox IC's type list offers **Black IC (Lethal)** and **Black IC (Non-lethal)**.
+- [ ] A lethal black IC hits a decker with Hardening 1: the result card adds "☠ Lethal black IC: (Power − 1)<level> Physical" and
+  **🛡 Resist the black IC (Body)** (no armour; the note says no Hacking Pool), the jack-out rule (Willpower vs Rating), and the usual
+  Matrix CM assign for the icon. Non-lethal → Willpower and Stun (Mental).
