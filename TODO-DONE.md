@@ -6743,7 +6743,7 @@ Mainframe Support module. Any implementation should report that, not enforce it.
 > **Closed 2026-11-30** (branch `claude/defragged-host-run-f1c54a`, with the host run, TODO 120): the Sheaf card offers the triggered
 > IC's Initiative offset in an editable field the activate button reads; the host sheet shows a stocking summary (MDF p.24); Orthodox
 > **Black IC** (lethal / non-lethal, SR3 p.230 — the decker's own Resistance Test, Hardening off the Power, the jack-out rule) in
-> `data/orthodox-black-ic.mjs`. Tests `orthodox-black-ic`, `host-run-wiring`; 2 mutants; TESTING §101-102.
+> `data/orthodox-black-ic.mjs`. Tests `orthodox-black-ic`, `host-run-wiring`; 2 mutants; TESTING §102-103.
 
 **Shape:** the crash trigger and Suppression are small and self-contained — do them first. The sheaf
 is a host-sheet feature (a list of steps, each with IC and a rating) and is worth its own pass.
@@ -8324,7 +8324,7 @@ track each hits, MDF p.26), with the notes text rewritten to match. Take it to t
 > Blaster and Crippler one at a time, then ruled **"we should always be matching the MDF book"** for the rest. Every agent's `damage`
 > is its Attack utility as Overload; Ripper and Sparky gain `biofeedbackDamage` (new field), offered by the IC attack dialog and
 > resisted with Willpower, no armour (ruling — the book names no roll). Notes lead with the stat block. `scripts/data/ic-damage.mjs`,
-> `tests/ic-damage.test.mjs`, 3 mutants, migration 0.10.0, TESTING §100.
+> `tests/ic-damage.test.mjs`, 3 mutants, migration 0.10.0, TESTING §101.
 
 ## 296. ✅ Audit every 3e book's text layer against OCR, base books first — **requested 2026-11-08** · done 2c1a370e
 

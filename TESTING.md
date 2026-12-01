@@ -4082,14 +4082,31 @@ weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (ne
       Player3 when not the owner). **Clear rings** removes it on that client; so does a new scan and a scene change.
 - [ ] Nothing is written to any item, token or actor.
 
-## 100. 💻 IC damage from the stat blocks (TODO 292, branch `claude/defragged-host-run-f1c54a` — MDF pp.40-44, p.26; Defragged world; FULL restart: a data-model field)
+## 100. 🩸 Condition Monitor like the record sheet (TODO 324, SR3 p.125-126)
+
+**Prerequisites:** a PC (Body 5), an NPC and a vehicle. Log in as mcp-api (GM); F5 (CSS and markup only).
+
+- [ ] The header shows a bordered **Condition Monitor** panel: "Light … Deadly" over the Stun strip, the Physical strip
+      under it, the same below, a bracket on the right joining the two strips' ends.
+- [ ] Boxes 1, 3 and 6 of both strips read "+1 TN −1 Init", "+2 TN −2 Init", "+3 TN −3 Init"; box 10 reads "Unc." (Stun) and
+      "Unc. Maybe Dead" (Physical). The text stays readable when the box fills red.
+- [ ] Clicking box 4 of Physical fills 1-4 (`system.wounds.physical.value` = 4); clicking it again clears to 3. L/M/S/D/− beside
+      each strip work as before; the token's bars follow.
+- [ ] "Physical Damage Overflow [0] / Body 5": typing 6 shows ☠ DEAD and turns the box red; 5 does not.
+- [ ] The NPC sheet shows the same panel. With the Pain Editor setting on and a Pain Editor engaged, Player2 sees grey boxes
+      (marks still printed), no buttons, and cannot click a box.
+- [ ] The vehicle sheet's monitor reads "Light, Moderate, Serious, Destroyed" over one strip, with the
+      L, M, S and D buttons directly over boxes 1, 3, 6 and 10 and − beside the strip. Boxes and buttons write
+      `system.damage.value` as before (L adds 1, M 3, S 6, D 10); ⚠ DESTROYED at 10.
+- [ ] The visible-threat badge (TODO 321) is where it was.
+## 101. 💻 IC damage from the stat blocks (TODO 292, branch `claude/defragged-host-run-f1c54a` — MDF pp.40-44, p.26; Defragged world; FULL restart: a data-model field)
 - [ ] Open a Killer, a Ripper and a Sparky from **sr3e-mdf-ic**: Damage Code reads 6S / 6L / 6L; the new **Biofeedback** field reads — / 6L / 6S; the notes' first line is the stat block (utilities, specials, page).
 - [ ] An IC copied into the world before 0.10.0 still holding "6S Stun" (Blaster) shows **6L** after the migration; one a GM edited (e.g. 7S) is untouched.
 - [ ] A deployed Blaster attacks a VR-Cold decker: the dialog says **6L Overload**, has no attack choice; the result card stages to "… **Overload**" (not Stun/Physical) and offers the MPCP resist as before.
 - [ ] A deployed Sparky attacks: the dialog offers **Attack — 6L Overload** or **Attack: Killjoy — 6S Biofeedback**. Pick Killjoy and win:
   VR-Hot target → "… Physical Biofeedback" and **🛡 Resist Biofeedback (Willpower)**, no armour; VR-Cold → Stun Biofeedback; AR → "immune to Biofeedback (MDF p.27)", no button.
 
-## 101. 💻 The Defragged host run (TODO 120, branch `claude/defragged-host-run-f1c54a` — MDF p.8, pp.15-17, p.23-24, p.26-27; Defragged world)
+## 102. 💻 The Defragged host run (TODO 120, branch `claude/defragged-host-run-f1c54a` — MDF p.8, pp.15-17, p.23-24, p.26-27; Defragged world)
 Setup: 🎲 Test Scenario (a host, IC in Trigger Steps, a VR-Hot decker logged on); a second decker in **AR** logged on to the same host;
 deploy one IC from the host sheet. Reload the active GM's tab first.
 - [ ] Host sheet header (GM): **▶ Start host run**. Both deckers and the deployed IC join the combat (one is created if none) and roll
@@ -4115,13 +4132,13 @@ deploy one IC from the host sheet. Reload the active GM's tab first.
 - [ ] **■ End run**: the header goes back to ▶; the next turns post no run cards; nobody left the combat or logged off.
 - [ ] Orthodox world: ▶ Start host run warns "Matrix Defragged only" (the Orthodox host sheet has no button).
 
-## 102. ☠ Orthodox Black IC (TODO 128, SR3 p.230; Orthodox world)
+## 103. ☠ Orthodox Black IC (TODO 128, SR3 p.230; Orthodox world)
 - [ ] An Orthodox IC's type list offers **Black IC (Lethal)** and **Black IC (Non-lethal)**.
 - [ ] A lethal black IC hits a decker with Hardening 1: the result card adds "☠ Lethal black IC: (Power − 1)<level> Physical" and
   **🛡 Resist the black IC (Body)** (no armour; the note says no Hacking Pool), the jack-out rule (Willpower vs Rating), and the usual
   Matrix CM assign for the icon. Non-lethal → Willpower and Stun (Mental).
 
-## 103. 🗺 The visual host map, Defragged phase (TODO 307, branch `claude/defragged-host-run-f1c54a`; Defragged world)
+## 104. 🗺 The visual host map, Defragged phase (TODO 307, branch `claude/defragged-host-run-f1c54a`; Defragged world)
 - [ ] Host sheet header (GM): **🗺 Map** opens one window per host (clicking again focuses it): the host's nodes on the same layout as the
   sheet's map, pathways (a blocked one dashed red), "Name · Sys/Sec" in the tier colour, the alert state, and "Overwatch n/10" with ten
   boxes (green → amber → red, the tenth gold-edged: Convergence).
