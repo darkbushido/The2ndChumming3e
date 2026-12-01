@@ -34,7 +34,7 @@ table below is regenerated — do not edit the table by hand. Grouping is by *ki
 
 ## Contents
 
-**112 open.** 211 done — see [TODO-DONE.md](TODO-DONE.md).
+**113 open.** 211 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
@@ -45,7 +45,7 @@ table below is regenerated — do not edit the table by hand. Grouping is by *ki
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[11](#11) Restore the sr3e-macros pack (and the character importer's delivery)<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[86](#86) The Little Black Book contacts' cyberware does nothing<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[104](#104) Art for the vehicles<br>[117](#117) Every shipped document must carry a book and page<br>[125](#125) Evaluate shadowrun2e.com as a source for 2nd-edition gear |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[293](#293) Find text-layer misreads in the PDFs whose text layer is OCR — re-read formulas and figures from the page image<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[298](#298) Web gear designer on GitHub Pages — weapons first, imports into Foundry<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
-| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[212](#212) GM undo for a Karma spend<br>[216](#216) Adding Karma Pool to a roll didn't add any dice<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[220](#220) 🧪 Test in Foundry — everything on branch `feature/karma-uses`<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[260](#260) Unlinked NPC tokens share wounds and statuses through their sidebar actor<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[267](#267) Karma for NPCs, the Pool in Resources, undoing an award, the Hand of God<br>[268](#268) Legwork — a GM tool for asking contacts and searching the Matrix<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[270](#270) NPCs start with loaded guns and 3–6 reloads when ammunition is tracked<br>[271](#271) 🛒 Buy ammo from the gun<br>[272](#272) Metatype Shift — Meet the contact restates the stats for the chosen race<br>[273](#273) Race-agnostic generic NPCs<br>[274](#274) The core rulebook's sample characters as an Actor pack<br>[275](#275) The derived Hacking Pool follows the world's Matrix ruleset<br>[289](#289) A rules digest and lookup — load the rules in fewer tokens<br>[299](#299) Token senses — low-light, thermographic, ultrasound, astral sight<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[304](#304) 👁 Perception Test button on the character sheet<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[316](#316) Guide page: sample characters from every SR3 book<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[322](#322) 💻 Deck designer — price a Matrix Defragged cyberdeck from its parts (MDF p.13, p.33)<br>[323](#323) 📀 Programming calculator — utilities and agents (MDF p.33, p.37; Matrix pp.78-79) |
+| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[212](#212) GM undo for a Karma spend<br>[216](#216) Adding Karma Pool to a roll didn't add any dice<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[220](#220) 🧪 Test in Foundry — everything on branch `feature/karma-uses`<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[260](#260) Unlinked NPC tokens share wounds and statuses through their sidebar actor<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[267](#267) Karma for NPCs, the Pool in Resources, undoing an award, the Hand of God<br>[268](#268) Legwork — a GM tool for asking contacts and searching the Matrix<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[270](#270) NPCs start with loaded guns and 3–6 reloads when ammunition is tracked<br>[271](#271) 🛒 Buy ammo from the gun<br>[272](#272) Metatype Shift — Meet the contact restates the stats for the chosen race<br>[273](#273) Race-agnostic generic NPCs<br>[274](#274) The core rulebook's sample characters as an Actor pack<br>[275](#275) The derived Hacking Pool follows the world's Matrix ruleset<br>[289](#289) A rules digest and lookup — load the rules in fewer tokens<br>[299](#299) Token senses — low-light, thermographic, ultrasound, astral sight<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[304](#304) 👁 Perception Test button on the character sheet<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[316](#316) Guide page: sample characters from every SR3 book<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[322](#322) 💻 Deck designer — price a Matrix Defragged cyberdeck from its parts (MDF p.13, p.33)<br>[323](#323) 📀 Programming calculator — utilities and agents (MDF p.33, p.37; Matrix pp.78-79)<br>[325](#325) Vision that doesn't hide the map, and attacks that read the token's eyes |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 🔵 In progress
@@ -3705,25 +3705,6 @@ rules in `scripts/data/token-senses.mjs`, Foundry side `scripts/SR3ESenses.js`, 
 - [ ] Dual Natured stays in step three ways — the sheet button, the 👁 tick and the Token HUD status — and switching it off throws nothing.
 - [ ] Tile Config → SR3 Astral → Magical aura: "Visible to all" glows only for an astral viewer; "Astral only" is hidden from Player2's mundane token, seen glowing by an astral viewer; the GM sees both glowing.
 
-## 325. Vision that doesn't hide the map, and attacks that read the token's eyes — **requested 2026-11-30, provisional number**
-
-The maintainer: *"the other view modes darken the rest of the scene to much. its very difficult to see the map when your
-adding in thermo for instance."* Follows [#299](#299) (map senses) and TODO 36 (vision pre-selection on attacks). Decided with
-the maintainer (grilling, 2026-11-30/12-01):
-
-- **Map look**: thermographic, ultrasound and astral keep the map at normal brightness with a light wash (thermo orange,
-  ultrasound and astral grey). Today they switch the scene's lighting off (`background: DISABLED`, `SR3ESenses.js`) and paint
-  a dim, desaturated copy. Thermo shows the map, tinted, even in total darkness. Fixed values, no setting.
-- **Vision pre-selection follows the map**: the attack windows' vision dropdown (ranged, and both fighters in melee) takes
-  the token's active 299 mode. Low-light and thermo take the natural column when the character has a natural source,
-  else cyber (SR3 p.111). Ultrasound and astral have no p.112 column: Normal, plus a 👁 note "GM's call". With no token,
-  today's best-for-condition (`bestVisionKey`) stays.
-- **Condition pre-filled from light** on the **target's** square: unlit → Full Darkness, dim → Partial Light, bright → not
-  impaired (SR3 p.112). When smoke (TODO 164) also applies, the pre-fill is whichever gives the larger modifier for the
-  pre-selected eyes.
-- Everything stays an editable default; nothing is applied.
-- Rules in `scripts/data/` (pure, tested, mutated); a TESTING.md checklist for the canvas look and the dialogs.
-
 ## 302. 🖨 Print a character sheet — **requested 2026-11-17**
 
 The maintainer: *"we may want the ability to export character sheets."* Settled in a grilling session
@@ -3894,6 +3875,25 @@ successes; plan successes −1 each, no plan +2, twice the memory −2, mainfram
 `rollThen` (`FOLLOW_UPS.programWritten`); the card's 📀 Create program is the GM's. Rules `ProgramDesign` in
 `scripts/data/deck-design.mjs`. Left: program options, plan test, teams, upgrading and bugs (Matrix pp.78-85); a failed
 job's 2D6 lost days is stated, not rolled; Task Pool not added.
+
+## 325. Vision that doesn't hide the map, and attacks that read the token's eyes — **requested 2026-11-30, provisional number**
+
+The maintainer: *"the other view modes darken the rest of the scene to much. its very difficult to see the map when your
+adding in thermo for instance."* Follows [#299](#299) (map senses) and TODO 36 (vision pre-selection on attacks). Decided with
+the maintainer (grilling, 2026-11-30/12-01):
+
+- **Map look**: thermographic, ultrasound and astral keep the map at normal brightness with a light wash (thermo orange,
+  ultrasound and astral grey). Today they switch the scene's lighting off (`background: DISABLED`, `SR3ESenses.js`) and paint
+  a dim, desaturated copy. Thermo shows the map, tinted, even in total darkness. Fixed values, no setting.
+- **Vision pre-selection follows the map**: the attack windows' vision dropdown (ranged, and both fighters in melee) takes
+  the token's active 299 mode. Low-light and thermo take the natural column when the character has a natural source,
+  else cyber (SR3 p.111). Ultrasound and astral have no p.112 column: Normal, plus a 👁 note "GM's call". With no token,
+  today's best-for-condition (`bestVisionKey`) stays.
+- **Condition pre-filled from light** on the **target's** square: unlit → Full Darkness, dim → Partial Light, bright → not
+  impaired (SR3 p.112). When smoke (TODO 164) also applies, the pre-fill is whichever gives the larger modifier for the
+  pre-selected eyes.
+- Everything stays an editable default; nothing is applied.
+- Rules in `scripts/data/` (pure, tested, mutated); a TESTING.md checklist for the canvas look and the dialogs.
 
 ### 📌 Notes & parked
 
