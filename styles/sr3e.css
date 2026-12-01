@@ -241,6 +241,7 @@ background-color: var(--sr-surface) !important;
 .sr-collision-resolve-btn,
 .sr-collision-barrier-btn,
 .sr-conceal-test-btn,
+.sr-threat-clear-btn,
 .sr-ram-passenger-resist-btn,
 .sr-summon-confirm-btn,
 .sr-matrix-ic-resist-btn,
@@ -297,6 +298,7 @@ background-color: var(--sr-surface) !important;
 .sr-collision-resolve-btn,
 .sr-collision-barrier-btn,
 .sr-conceal-test-btn,
+.sr-threat-clear-btn,
 .sr-ram-passenger-resist-btn,
 .sr-knockdown-btn,
 .sr-stress-roll-btn,
@@ -4131,6 +4133,12 @@ button.vd-card:hover, .vd-card.vd-mod:hover { border-color: var(--sr-border-hi);
 #token-hud .sr3e-vision-palette .sr3e-ineligible { opacity: 0.45; font-style: italic; }
 #token-hud .sr3e-vision-palette .sr3e-us-range { display: flex; gap: 4px; align-items: center; font-size: 11px; padding: 2px 6px; }
 #token-hud .sr3e-vision-palette .sr3e-us-range input { width: 52px; }
+
+/* 👁 How visibly armed — header badge · TODO 321 */
+.sr3e-threat-badge { font-size: 11px; padding: 1px 6px; border-radius: var(--r); border: 1px solid var(--sr-border); color: var(--sr-muted); white-space: nowrap; }
+.sr3e-threat-drawn { color: var(--sr-red); border-color: var(--sr-red); background: var(--sr-red-bg); }
+.sr3e-threat-hidden { color: var(--sr-amber); border-color: var(--sr-amber); background: var(--sr-amber-bg); }
+.sr3e-threat-scan { font-size: 11px; padding: 1px 6px; cursor: pointer; }
 
 /* ── Pool dice left — one bold badge in every roll dialog (PoolBadge, scripts/data/pool-badge.mjs) ── */
 .sr-pool-badge {
