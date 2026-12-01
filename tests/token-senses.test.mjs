@@ -242,6 +242,8 @@ export async function run(t) {
   t.ok('every glow kind has a colour', ['heat', 'awakened', 'mundane', 'echo'].every(k => TS.GLOW_COLORS[k]?.length === 4));
   t.ok('tokens get their glow on refresh, sight and control', /Hooks\.on\('refreshToken', token => SR3ESenses\._tokenGlow\(token\)\)/.test(src)
     && /sightRefresh[^\n]*_tokenGlow/.test(src) && /controlToken[^\n]*_tokenGlow/.test(src));
+  t.ok('the active GM re-applies senses on scene load (stale sight from an older build)',
+    /Hooks\.on\('canvasReady'[\s\S]{0,200}activeGM\?\.isSelf[\s\S]{0,300}SR3ESenses\.apply\(a\)/.test(src));
   t.ok('thermo keeps the scene lighting (no brightened map)', !/\[VISION\.thermo\]: new VM\(\{[\s\S]{0,300}lighting:/.test(src));
   t.ok('no SR3 sense brightens the map (brightness 0)', !/defaults: \{[^}]*brightness: (0\.[1-9]|1)/.test(src));
 }

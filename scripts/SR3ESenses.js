@@ -379,6 +379,14 @@ export class SR3ESenses {
       (footer?.parentElement ?? el.querySelector('.window-content') ?? el).insertBefore(box, footer ?? null);
     });
     Hooks.on('refreshTile', tile => SR3ESenses._tileAura(tile));
+    // TODO 325 (played 2026-12-01): a token keeps the sight numbers it was given, so one set up by an older build
+    // stayed washed out after the look changed. On each scene load the active GM re-applies the senses (a no-op
+    // when nothing differs — apply() compares first).
+    Hooks.on('canvasReady', async () => {
+      if (!game.users.activeGM?.isSelf) return;
+      const actors = new Set((canvas.tokens?.placeables ?? []).map(t => t.actor).filter(Boolean));
+      for (const a of actors) await SR3ESenses.apply(a).catch(err => console.warn('SR3E | senses re-apply', err));
+    });
     // TODO 325: warm bodies, auras and sonar returns glow for a viewer in that sense.
     Hooks.on('refreshToken', token => SR3ESenses._tokenGlow(token));
     Hooks.on('sightRefresh', () => { for (const t of canvas.tokens?.placeables ?? []) SR3ESenses._tokenGlow(t); });
