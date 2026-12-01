@@ -37,7 +37,7 @@ export async function run(t) {
   /* ── Source level: the sheet ── */
   const sheet = read('scripts/sheets/SR3EActorSheet.js');
   t.ok('Stun strip above Physical strip, inside the panel',
-    /<div class="sr-cm">[\s\S]{0,300}_cmLevels\('stun'\)[\s\S]{0,200}_woundTrack\('stun'[\s\S]{0,200}_woundTrack\('physical'[\s\S]{0,120}_cmLevels\('physical'\)/.test(sheet));
+    /<div class="sr-cm">[\s\S]{0,300}_cmLevels\('stun'\)\}\s*\$\{this\._cmButtons\('stun'\)\}[\s\S]{0,200}_woundTrack\('stun'[\s\S]{0,200}_woundTrack\('physical'[\s\S]{0,120}_cmButtons\('physical'\)\}\s*\$\{this\._cmLevels\('physical'\)/.test(sheet));
   t.ok('a box still writes the same fields (data-action woundBox, data-track, data-box)',
     /data-action="woundBox" data-track="\$\{track\}" data-box="\$\{n\}"/.test(sheet));
   t.ok('the overflow input keeps its field name', /<div class="sr-cm-overflow[\s\S]{0,200}name="system\.wounds\.overflow\.value"/.test(sheet));
@@ -45,7 +45,9 @@ export async function run(t) {
   t.ok('a concealed box is still not clickable', /wound-box wound-box-hidden"[^`]*`/.test(sheet)
     && !/wound-box-hidden"[^`]*data-action/.test(sheet));
   t.ok('the marks come from ConditionMonitor.mark', /_cmMark\(kind, n\) \{\s*const m = ConditionMonitor\.mark\(kind, n\)/.test(sheet));
-  t.ok('L/M/S/D/− still sit with each strip', /data-track="\$\{track\}" data-amount="10"/.test(sheet));
+  t.ok('L/M/S/D sit over the box each reaches, per track', /style="grid-column:\$\{l\.box\}" data-action="applyDamage" data-track="\$\{track\}"\s+data-amount="\$\{l\.box\}"/.test(sheet));
+  t.ok('…none while concealed', /_cmButtons\(track\) \{\s*if \(this\._woundsConcealed\(\)\) return '';/.test(sheet));
+  t.ok('− (heal) stays beside each strip', /damage-btn-heal" data-action="healDamage" data-track="\$\{track\}"/.test(sheet));
   const veh = read('scripts/sheets/SR3EVehicleSheet.js');
   t.ok('the vehicle sheet has the panel too', /class="sr-cm sr-cm-vehicle"/.test(veh) && /ConditionMonitor\.levels\('vehicle'\)/.test(veh));
   t.ok('…and its boxes still write system.damage', /data-action="damageBox" data-box="\$\{n\}"/.test(veh));

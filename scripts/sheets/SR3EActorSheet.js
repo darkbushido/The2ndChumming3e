@@ -774,10 +774,12 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             <div class="sr-cm">
               <div class="sr-cm-hdr">Condition Monitor</div>
               ${this._cmLevels('stun')}
+              ${this._cmButtons('stun')}
               <div class="sr-cm-strips">
               ${this._woundTrack('stun', 'Stun', w.stun?.value ?? 0, 10)}
               ${this._woundTrack('physical', 'Physical', w.physical?.value ?? 0, 10)}
               </div>
+              ${this._cmButtons('physical')}
               ${this._cmLevels('physical')}
               <div class="sr-cm-overflow${isDead ? ' sr-cm-dead' : ''}">
                 <span>Physical Damage Overflow</span>
@@ -907,13 +909,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   return `<div class="wound-track sr-cm-row sr-cm-${track}">
       <span class="wound-track-label">${label}</span>
       <div class="wound-boxes">${boxes}</div>
-      ${conceal ? `<span class="wound-concealed-note" title="Pain Editor engaged or Damage Compensators installed — M&amp;M p.71. A Perception (6) or Biotech (4) Test can reveal it.">?</span>` : `<div class="damage-buttons">
-      <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="1" title="Light (L)">L</button>
-      <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="3" title="Moderate (M)">M</button>
-      <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="6" title="Serious (S)">S</button>
-      <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="10" title="Deadly (D)">D</button>
-      <button type="button" class="damage-btn damage-btn-heal" data-action="healDamage" data-track="${track}" title="Heal 1 box">−</button>
-    </div>`}
+      ${conceal ? `<span class="wound-concealed-note" title="Pain Editor engaged or Damage Compensators installed — M&amp;M p.71. A Perception (6) or Biotech (4) Test can reveal it.">?</span>`
+        : `<button type="button" class="damage-btn damage-btn-heal" data-action="healDamage" data-track="${track}" title="Heal 1 box">−</button>`}
   </div>`;
 }
 
@@ -923,6 +920,18 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
    if (!m) return '';
    if (m.end) return `<span class="sr-cm-mark sr-cm-end">${m.end.join('<br>')}</span>`;
    return `<span class="sr-cm-mark">+${m.tn} TN<br>${m.init} Init</span>`;
+ }
+
+ /**
+  * L/M/S/D over the box each one reaches — over the Stun strip, under the Physical strip (maintainer, 2026-12-01).
+  * None while the track is concealed (a button would let a player probe it).
+  */
+ _cmButtons(track) {
+   if (this._woundsConcealed()) return '';
+   const btns = ConditionMonitor.levels(track).map(l =>
+     `<button type="button" class="damage-btn" style="grid-column:${l.box}" data-action="applyDamage" data-track="${track}"
+       data-amount="${l.box}" title="${l.label} (${l.key}) — adds ${l.box} box${l.box > 1 ? 'es' : ''}">${l.key}</button>`).join('');
+   return `<div class="sr-cm-levels sr-cm-level-btns"><span></span><div class="sr-cm-level-grid">${btns}</div></div>`;
  }
 
  /** The level names over (Stun) or under (Physical) a strip, each at its box (TODO 324). */
