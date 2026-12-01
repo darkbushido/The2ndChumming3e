@@ -6,6 +6,7 @@ import { VehicleMods, vehicleStat } from '../data/vehicle-mods.mjs';
 import { Rigging } from '../data/rigging.mjs';
 import { StallSpeed } from '../data/stall-speed.mjs';
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
+import { ConditionMonitor } from '../data/condition-monitor.mjs';
 
 /** The stats `vehicle-mods.mjs` changes, as the Mods tab names them. */
 const LABELS = { armor: 'Armor', handling: 'Handling', handlingOffRoad: 'Off-road Handling', speed: 'Speed', accel: 'Acceleration',
@@ -162,7 +163,8 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     const boxes = Array.from({ length: dmgMax }, (_, i) => {
       const n   = i + 1;
       const cls = n <= dmgVal ? 'wound-box filled' : 'wound-box';
-      return `<div class="${cls}" data-action="damageBox" data-box="${n}"></div>`;
+      const end = ConditionMonitor.mark('vehicle', n)?.end;
+      return `<div class="${cls}" data-action="damageBox" data-box="${n}">${end ? `<span class="sr-cm-mark sr-cm-end">${end.join('<br>')}</span>` : ''}</div>`;
     }).join('');
 
     const statusBadge = dmgVal >= dmgMax
@@ -251,18 +253,23 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
             })()}
           </div>
           <div class="wound-tracks">
-            <div class="wound-track-container">
-              <div class="wound-track">
+            ${/* TODO 324: the record sheet's vehicle Condition Monitor — one strip, Light/Moderate/Serious
+                * Damage and Destroyed at boxes 1/3/6/10 (core book, Character Record Sheet p.2). */ ''}
+            <div class="sr-cm sr-cm-vehicle">
+              <div class="sr-cm-hdr">Condition Monitor</div>
+              <div class="sr-cm-levels sr-cm-levels-vehicle"><span></span><div class="sr-cm-level-grid">${ConditionMonitor.levels('vehicle')
+                .map(l => `<span style="grid-column:${l.box}">${l.label}</span>`).join('')}</div></div>
+              <div class="wound-track sr-cm-row">
                 <span class="wound-track-label">Damage</span>
                 <div class="wound-boxes">${boxes}</div>
-                ${statusBadge}
-              </div>
-              <div class="damage-buttons">
+                <div class="damage-buttons">
                 <button type="button" class="damage-btn" data-action="applyDamage" data-amount="1"  title="Light (L)">L</button>
                 <button type="button" class="damage-btn" data-action="applyDamage" data-amount="3"  title="Moderate (M)">M</button>
                 <button type="button" class="damage-btn" data-action="applyDamage" data-amount="6"  title="Serious (S)">S</button>
                 <button type="button" class="damage-btn" data-action="applyDamage" data-amount="10" title="Deadly (D)">D</button>
                 <button type="button" class="damage-btn damage-btn-heal" data-action="healDamage"   title="Repair 1 box">−</button>
+                </div>
+                ${statusBadge}
               </div>
             </div>
           </div>

@@ -20,6 +20,7 @@ import { SR3EItemMods } from '../SR3EItemMods.js';
 import { ModRemoval } from '../data/mod-removal.mjs';
 import { ModMarkings } from '../data/mod-markings.mjs';
 import { PrintSheet } from '../data/print-sheet.mjs';
+import { ConditionMonitor } from '../data/condition-monitor.mjs';
 
 /**
  * SR3EActorSheet — V2 Application framework (Foundry v13+).
@@ -767,16 +768,22 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
               return engaged ? `<div class="wound-gm-note">👁 Pain Editor engaged — the player
                 sees "?" here. You are keeping track (M&amp;M p.71).</div>` : '';
             })()}
-            <div class="wound-track-stack">
-            ${this._woundTrack('stun', 'Stun', w.stun?.value ?? 0, 10)}
-            ${this._woundTrack('physical', 'Physical', w.physical?.value ?? 0, 10)}
-            </div>
-            <div class="overflow-track">
-              <span class="wound-track-label" style="color:var(--sr-amber);font-size:11px;">↑ Overflow</span>
-              <div style="display:flex;align-items:center;gap:6px;">
+            ${/* TODO 324: the record sheet's Condition Monitor (SR3 p.125-126) — Stun over Physical, the level
+                * names over and under, the modifiers in boxes 1/3/6, a bracket for Stun's overflow into Physical,
+                * and the Physical Damage Overflow box. Same fields, same clicks. */ ''}
+            <div class="sr-cm">
+              <div class="sr-cm-hdr">Condition Monitor</div>
+              ${this._cmLevels('stun')}
+              <div class="sr-cm-strips">
+              ${this._woundTrack('stun', 'Stun', w.stun?.value ?? 0, 10)}
+              ${this._woundTrack('physical', 'Physical', w.physical?.value ?? 0, 10)}
+              </div>
+              ${this._cmLevels('physical')}
+              <div class="sr-cm-overflow${isDead ? ' sr-cm-dead' : ''}">
+                <span>Physical Damage Overflow</span>
                 <input type="number" name="system.wounds.overflow.value" value="${overflowVal}" min="0"
-                  style="width:38px;text-align:center;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r);color:var(--sr-text);padding:2px 4px;font-size:13px;"
-                  title="Dead if this exceeds Body (${body})"/>
+                  title="Dead if this exceeds Body (${body}) — SR3 p.126"/>
+                <span class="sr-cm-body">/ Body ${body}</span>
               </div>
             </div>
             <div class="wound-actions">
@@ -888,21 +895,19 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   const conceal = this._woundsConcealed();
   const boxes = Array.from({ length: max }, (_, i) => {
     const n = i + 1;
+    const marks = this._cmMark(track, n);
     // ⚠ A concealed box carries NO data-action, so it cannot be clicked. A blank but still
     // clickable box would let a player probe the real value one click at a time — a worse
     // leak than simply showing them.
-    if (conceal) return `<div class="wound-box wound-box-hidden" title="Concealed — Pain Editor or Damage Compensators (M&amp;M p.71)"></div>`;
+    if (conceal) return `<div class="wound-box wound-box-hidden" title="Concealed — Pain Editor or Damage Compensators (M&amp;M p.71)">${marks}</div>`;
     const cls = n <= value ? 'wound-box filled' : 'wound-box';
-    return `<div class="${cls}" data-action="woundBox" data-track="${track}" data-box="${n}"></div>`;
+    return `<div class="${cls}" data-action="woundBox" data-track="${track}" data-box="${n}">${marks}</div>`;
   }).join('');
-  
-  return `<div class="wound-track-container">
-    <div class="wound-track">
+
+  return `<div class="wound-track sr-cm-row sr-cm-${track}">
       <span class="wound-track-label">${label}</span>
       <div class="wound-boxes">${boxes}</div>
-      ${conceal ? `<span class="wound-concealed-note" title="Pain Editor engaged or Damage Compensators installed — M&amp;M p.71. A Perception (6) or Biotech (4) Test can reveal it.">?</span>` : ''}
-    </div>
-    ${conceal ? '' : `<div class="damage-buttons">
+      ${conceal ? `<span class="wound-concealed-note" title="Pain Editor engaged or Damage Compensators installed — M&amp;M p.71. A Perception (6) or Biotech (4) Test can reveal it.">?</span>` : `<div class="damage-buttons">
       <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="1" title="Light (L)">L</button>
       <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="3" title="Moderate (M)">M</button>
       <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="6" title="Serious (S)">S</button>
@@ -911,6 +916,21 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     </div>`}
   </div>`;
 }
+
+ /** The small print inside one Condition Monitor box (TODO 324) — `ConditionMonitor.mark`. */
+ _cmMark(kind, n) {
+   const m = ConditionMonitor.mark(kind, n);
+   if (!m) return '';
+   if (m.end) return `<span class="sr-cm-mark sr-cm-end">${m.end.join('<br>')}</span>`;
+   return `<span class="sr-cm-mark">+${m.tn} TN<br>${m.init} Init</span>`;
+ }
+
+ /** The level names over (Stun) or under (Physical) a strip, each at its box (TODO 324). */
+ _cmLevels(kind) {
+   const cells = ConditionMonitor.levels(kind)
+     .map(l => `<span style="grid-column:${l.box}">${l.label}</span>`).join('');
+   return `<div class="sr-cm-levels sr-cm-levels-${kind}"><span></span><div class="sr-cm-level-grid">${cells}</div></div>`;
+ }
 
  /**
   * Should this viewer see `?` instead of the wound track?
