@@ -138,6 +138,38 @@ export const MUTANTS = [
     impl:   () => ({}),
   },
   {
+    id:     'thermo-sight-keeps-range-zero',
+    suite:  'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'sightRangeUpdate',
+    was:    'played 2026-11-30 (TODO 325): thermographic showed a black map — lighting off and a new token sees 0 m',
+    impl:   (mode, cur = {}, saved = null, r = 50) => {  // the pre-325 rule: only astral and sonar change the range
+      const want = mode === 'sr3eAstral' ? null : mode === 'sr3eUltrasoundVision' ? r : undefined;
+      if (want !== undefined) return { 'sight.range': want, 'sight.enabled': true };
+      return saved ? { 'sight.range': saved.range ?? 0, 'sight.enabled': !!saved.enabled } : {};
+    },
+  },
+  {
+    id:     'thermo-glow-on-machines',
+    suite:  'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'senseGlow',
+    was:    'TODO 325 (2026-12-01): a heat glow on everything — drones and cars read as warm bodies under thermographic sight',
+    impl:   (mode, tg = {}) => (tg.isViewer ? null : mode === 'sr3eThermographic' ? 'heat' : null),
+  },
+  {
+    id:     'map-mode-ignored-on-attack',
+    suite:  'vision',
+    module: '../scripts/SR3ECombatModifiers.js', klass: 'MapSight', method: 'modeVisionKey',
+    was:    'TODO 325 (2026-12-01): the attack window read the best eyes the character HAS, not the mode the token is using on the map',
+    impl:   () => null,
+  },
+  {
+    id:     'smoke-always-beats-darkness',
+    suite:  'vision',
+    module: '../scripts/SR3ECombatModifiers.js', klass: 'MapSight', method: 'preCondition',
+    was:    'TODO 325: smoke in a pitch-dark room offered the smoke row (+6) though darkness is worse (+8) for normal eyes',
+    impl:   (l = '', s = '') => s || l,
+  },
+  {
     id:     'disabled-book-still-offered',
     suite:  'source-books',
     module: '../scripts/SR3ESourceBooks.js', klass: 'SR3ESourceBooks', method: 'packAllowed',

@@ -4150,3 +4150,23 @@ deploy one IC from the host sheet. Reload the active GM's tab first.
 - [ ] Click an IC (diamond or list name) → its sheet opens. GM: ⚔ beside a deployed IC → that IC's own attack dialog; nothing rolls
   until it is confirmed. The map itself never posts a chat card or changes a document.
 - [ ] **📢 Show map** posts a card; a player (Player2) clicks 🗺 Open the host map and sees the same map (no ⚔ buttons).
+
+## 105. 👁 Senses that don't hide the map (TODO 325)
+
+Scene with Darkness 1 and a map image; a token with thermographic eyes (troll or Eyes, Thermographic), one with Eyes, Ultrasound, a mage.
+- [ ] Thermo token on a scene with art: the map is mostly grey with a faint warm cast — not brighter; in a dark corner the floor still shows.
+- [ ] Thermo: every character and NPC wears a strong orange-red glow; a drone or car does not; the viewer's own token does not.
+- [ ] Ultrasound token: grey map out to 50 m; tokens inside it wear a pale edge echo, ones past it none.
+- [ ] Mage set to Astral (astralMode): grey, readable map; an Awakened token glows gold, a mundane one pale blue, a drone not at all.
+- [x] Switch each back to normal (👁 palette): the token's own sight range and colour return (Token Config → Vision). (Walked 2026-12-01.)
+
+### 105b. Attack windows read the map (TODO 325)
+Walked 2026-12-01 on abb92c86 as mcp-api (Vision test scene, Test Map): all ticked steps PASS. Cyber/goggles and smoke covered by unit tests only.
+- [x] Troll on thermo shoots a target standing in an unlit corner (Darkness 1, no lamp): the GM window offers **Full Darkness** with "💡 No light on the target…" and **Thermographic (natural)** pre-selected (+2).
+- [x] Switch the troll to normal vision (👁 palette) and shoot again: **Normal** is pre-selected (+8), not his thermo.
+- [x] Target under a lamp's dim ring: **Partial Light** offered; in the bright ring or daylight: not impaired.
+- [ ] Human with cybereyes thermo: **Thermographic (cybernetic)**. Goggles on low-light: **Low-Light (cybernetic)**.
+- [x] Ultrasound or astral attacker: **Normal** with the amber "no column … GM's call" note.
+- [ ] Smoke grenade in a dark room, normal eyes: Full Darkness is offered (the worse); with natural thermo in Thermal Smoke under dim light: Thermal Smoke.
+- [x] Melee in the dark: the condition starts at Full Darkness; each fighter's "sees with" follows their own map mode.
+- [x] Every pre-selection is editable. A fighter on a map mode keeps that row when the condition changes (seen: Thermal Smoke left the troll on Thermographic); with no token an untouched dropdown still follows the condition (TODO 36, not re-walked).
