@@ -247,5 +247,7 @@ export async function run(t) {
   t.ok('thermo keeps the scene lighting (no brightened map)', !/\[VISION\.thermo\]: new VM\(\{[\s\S]{0,300}lighting:/.test(src));
   t.ok('thermo, ultrasound and astral add no colour over the map — the tint only multiplies (washed out in light, 2026-12-01)',
     /NO_ADDED_COLOUR = \{ colorEffect: \[0, 0, 0\] \}/.test(src) && (src.match(/coloration: \{ uniforms: NO_ADDED_COLOUR \}/g) ?? []).length === 3);
+  t.ok('sense glows shine harder than core detection glows (brighter auras, 2026-12-01)',
+    /GLOW_STRENGTH = \{ outer: ([4-9]|\d\d), inner: ([4-9]|\d\d) \}/.test(src) && /outerStrength: GLOW_STRENGTH\.outer, innerStrength: GLOW_STRENGTH\.inner/.test(src));
   t.ok('no SR3 sense brightens the map (brightness 0)', !/defaults: \{[^}]*brightness: (0\.[1-9]|1)/.test(src));
 }

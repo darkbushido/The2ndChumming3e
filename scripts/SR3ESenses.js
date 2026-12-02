@@ -29,6 +29,8 @@ import { InvisibilityRules } from './data/invisibility.mjs';
 import { TokenSenses } from './data/token-senses.mjs';
 
 const SYS = FLAG_SCOPE;
+/** How hard a sense glow shines (TODO 325) — core's detection glow is 3 for both; the maintainer asked for brighter auras, 2026-12-01. */
+const GLOW_STRENGTH = { outer: 6, inner: 4 };
 
 /** Read the facts the pure rules need off a Foundry token placeable. */
 function tokenFacts(token) {
@@ -542,7 +544,10 @@ export class SR3ESenses {
     const mine = Object.values(SR3ESenses._glows);
     const others = (mesh.filters ?? []).filter(f => !mine.includes(f));
     if (!kind) { mesh.filters = others.length ? others : null; return; }
-    const glow = SR3ESenses._glows[kind] ??= GlowOverlayFilter.create({ glowColor: GLOW_COLORS[kind], distance: 24, alpha: 1, knockout: false });
+    // Brighter than core's detection glow (strength 3/3): the maintainer, 2026-12-01, "put the aura colors brighter".
+    const glow = SR3ESenses._glows[kind] ??= Object.assign(
+      GlowOverlayFilter.create({ glowColor: GLOW_COLORS[kind], distance: 32, alpha: 1, knockout: false }),
+      { outerStrength: GLOW_STRENGTH.outer, innerStrength: GLOW_STRENGTH.inner });
     mesh.filters = [...others, glow];
   }
 
