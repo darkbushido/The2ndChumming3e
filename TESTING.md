@@ -4172,3 +4172,17 @@ Walked 2026-12-01 on abb92c86 as mcp-api (Vision test scene, Test Map): all tick
 - [ ] Smoke grenade in a dark room, normal eyes: Full Darkness is offered (the worse); with natural thermo in Thermal Smoke under dim light: Thermal Smoke.
 - [x] Melee in the dark: the condition starts at Full Darkness; each fighter's "sees with" follows their own map mode.
 - [x] Every pre-selection is editable. A fighter on a map mode keeps that row when the condition changes (seen: Thermal Smoke left the troll on Thermographic); with no token an untouched dropdown still follows the condition (TODO 36, not re-walked).
+## 109. 📡 Drones from a deck — subscriber list, deck actions, range, sensors (TODO 231 — SR3 p.92, pp.136-137, pp.154-157, p.306; needs a FULL Foundry restart: data model changed) — ✅ walked live 2026-12-03 on 36c239d9 + primary-drone 5815af5a (coordinator, mcp-api GM; all 9 steps)
+
+> Note (not blocking): the panel's arm select does not refresh when a drone gains a vehicle weapon until the rigger's sheet re-renders.
+
+Rigger with an RC deck (Matrix tab → Rigger, Deck Rating 4), two drones linked in RCD, both tokens on the scene, a combat started with the rigger.
+1. Vehicles tab: the **Remote-control network** panel shows `Deck 4 · listed 0/8 · affiliated 0/4` and `Flux 2 → 2 km`.
+2. Tick High elevation + Encryption, ECCM 3 → `Flux 4 → 6 km` (2+4−0.5−1.5). Tick Electrical storm and Humid air: humid adds nothing.
+3. **List** both, **Affiliate** one in the rigger's phase → the ledger shows a Simple Action; affiliate five drones on deck 4 → ⚠ over the deck's 4.
+4. Fire the just-affiliated drone's weapon → ⚠ "affiliated this Combat Turn". Next round: no warning. Fire the unaffiliated one → ⚠ not affiliated.
+5. Arm a weapon in the select (Free Action charged); fire a different weapon on that drone → ⚠ not the armed weapon system.
+6. **Status** whispers a status card (Free). **Passive** rolls Pilot, **Active** rolls Sensor; the difficulty picker sets the TN (Challenging → 5), TN stays editable.
+7. **Command**: type an order, Average → TN 4, rolls Pilot; Complex Action charged. Put the other drone in VCR → the dialog says +2 and starts at TN 6.
+8. Drag a drone's token beyond the range → ⚠ out of range on its row.
+9. A car linked in RCD: ⚠ not adapted; tick **Rigger Adapted** on its Stats tab → gone.

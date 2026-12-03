@@ -36,7 +36,7 @@ const ALLOW = [
   [/Deployed IC bypass the template filter/, 'matrix targets on a host: its own template check, deployed IC by design'],
   [/spellDefensePool \?\? 0\) > 0/,     'who declared Spell Defense — only a live combatant can have'],
   [/tickAugmentations|tickAttributeBoosts/, 'per-round timers on every actor'],
-  [/driverActorId === (?:actor|this\.actor)\.id/, 'the vehicles a character drives'],
+  [/driverActorId === (?:actor|this\.actor|rigger)\.id/, 'the vehicles a character drives'],
   [/vcrActive|vcrVehicle|const veh = /, 'the vehicle a rigger is jumped into'],
   [/icTargets|deployedIC/,               'IC deployed on this host (deployment is the GM\'s act)'],
   [/infiltration\?\.turnsRemaining/,    'per-round infiltration timer'],

@@ -22,7 +22,7 @@ Every piece of gear in the system's compendium packs, one page per family — it
 | [Bioware](bioware/) | 70 |
 | [Drugs & Toxins](drugs/) | 46 |
 | [Medical Gear](medical/) | 23 |
-| [General Gear](general-gear/) | 292 |
+| [General Gear](general-gear/) | 293 |
 | [Vehicles](vehicles/) | 211 |
 | [Drones](drones/) | 52 |
 | [Vehicle Weapons](vehicle-weapons/) | 21 |

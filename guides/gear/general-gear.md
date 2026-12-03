@@ -9,7 +9,7 @@ nav_order: 11
 # General Gear
 {: .no_toc }
 
-General Gear in the system's compendium packs. 292 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
+General Gear in the system's compendium packs. 293 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
 
 | Name | Category | Rating | Conceal | Weight | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -208,6 +208,7 @@ General Gear in the system's compendium packs. 292 entries, generated from the p
 | Ration Bars (10 Days) | Surveillance and Security |  | - | 1 | 2/48hrs | 30¥ | SR3 p.295 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Receiver Component | Surveillance and Security |  | 4 | 1 | 12/3wks | 10,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Remote Control Deck | Stuff With Ratings | 1 | - | 3 | 4/72hrs | 5,000¥ | SR3 p.306 | Radio, link or sensor gear. |
+| Remote Control ECCM | Stuff With Ratings | 1 |  | 1.5 | 4/7 days | 7,500¥ | SR3 p.306 | Electronic countermeasures: a jammer or white-noise unit fouls radio or audio nearby; ECCM is the counter that cuts through it. |
 | Remote Trigger System (Weapon) | Surveillance and Security |  | -2 | 1 | 12/1mth | 2,500¥ | CC p.55 | A BattleTac member fires a stationary gun remotely, indirectly, in the direction it faces. |
 | Restraints (Cost 20¥) | Surveillance and Security |  | 3 | 0.5 | 4/48hrs | 20¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
 | Restraints (Cost 50¥) | Surveillance and Security |  | 3 | 0 | 4/48hrs | 50¥ | SR3 p.294 | Security and restraint gear: restraints and manacles bind a captive (breaking them is a Strength or Escape-type test the GM sets); a squealer, jackstopper or PANICBUTTON hook-up is an alarm or lock-out that signals or traps an intruder. |
