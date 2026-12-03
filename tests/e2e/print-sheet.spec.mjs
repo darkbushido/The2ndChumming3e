@@ -5,11 +5,9 @@
  * augmented attributes as "value (base)", fills wound boxes to the damage, shows Karma totals only (no
  * ledger, notes or biography) and a stat block for the linked vehicle with its weapon; a blocked popup
  * downloads the .html instead.
- * Look: the printed page itself (the footer's date masked).
  */
 import { test, expect } from './fixtures.mjs';
 import { createTestActor, deleteActors, sweepTestActors } from './foundry.mjs';
-import { SHOT } from './visual.mjs';
 
 const PC = '__TEST Print PC';
 const NPC = '__TEST Print NPC';
@@ -101,7 +99,7 @@ test.describe('🖨 print a character sheet (TODO 302)', () => {
     const filled = await popup.evaluate(() => [...document.querySelectorAll('.track')]
       .map(t => t.querySelectorAll('.box.on').length));
     expect(filled).toEqual([2, 3]);
-    await expect(popup).toHaveScreenshot('print-sheet.png', { ...SHOT, fullPage: true, mask: [popup.locator('footer')] });
+    // No screenshot: the print layout is being reworked to look like the book's record sheet (coordinator, 2026-12-03).
     await popup.close();
   });
 
