@@ -457,7 +457,7 @@ Needs a **full Foundry restart** (new `contact.npcUuid` field). With a portrait 
 - [ ] Create a brand-new actor (any type) from the sidebar: its prototype token has vision on.
 - [ ] 0.9.0 migration (after the bump; or `game.sr3e.SR3EMigrations.force()`): a world character/NPC whose prototype token was blind now sees; a token already placed on a scene with vision off stays off; vehicles unchanged.
 
-## Legwork — TODO 268 (`feature/legwork`) — needs a live pass
+## 108. 🔎 Legwork — TODO 268 (SR3 p.253-256) — needs a live pass
 
 New pack `sr3e-legwork-tables` and a `system.json` change: with Foundry **closed**, `npm run packs:install` and copy
 `system.json` into the install (or `npm run sync:install`), then a **full restart**. Rules and the card are unit-tested

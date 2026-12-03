@@ -3411,7 +3411,8 @@ ceil(Intelligence ÷ 2) at once, Level 2/3 contacts +1/+2 dice.
   lives in its description. Built by `tools/build-legwork-tables.mjs`. ⚠ **Not yet `packs:install`ed** (Foundry
   must be closed, and the live install follows the main checkout).
 - Guide: `guides/street/contacts.md`, *Legwork in The 2nd Chumming*.
-- Live check: TESTING.md, *Legwork*.
+- Live check: TESTING.md §108, *Legwork*. Still open: the live pass, then ✅.
+- **Rules re-verified against the PDF 2026-12-02** (SR3 p.253 test, TN 4, cumulative tiers; p.254 fee — optional, GM may set it —, ear to the ground +2 TN / 2D6 h, rushed meet +2 TN on the info test, Matrix: Etiquette (Matrix), no Hacking Pool, 2D6 h, ceil(Int ÷ 2) searches; p.256 Level 2/3 +1/+2 dice). All match the code. The book lets a decker trade successes for search time at no stated rate — GM call, the card shows base time.
 
 ## 269. Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection — **requested 2026-10-25**
 
