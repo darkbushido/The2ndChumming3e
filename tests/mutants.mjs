@@ -42,6 +42,7 @@ const SHEAFSTEPS = { module: '../scripts/data/sheaf-steps.mjs', klass: 'SheafSte
 const ORTHOSHEAF = { module: '../scripts/data/orthodox-sheaf.mjs', klass: 'OrthodoxSheaf' };
 const NATURESPIRITS = { module: '../scripts/data/nature-spirits.mjs', klass: 'NatureSpirits' };
 const INSECTSPIRITS = { module: '../scripts/data/insect-spirits.mjs', klass: 'InsectSpirits' };
+const RECSHEET = { module: '../scripts/data/record-sheet.mjs', klass: 'RecordSheet' };
 const BLOODSPIRITS = { module: '../scripts/data/blood-spirits.mjs', klass: 'BloodSpirits' };
 const SPIRITART = { module: '../scripts/data/spirit-art.mjs', klass: 'SpiritArt' };
 const ORTHOMODE = { module: '../scripts/data/orthodox-mode.mjs', klass: 'OrthodoxMode' };
@@ -5671,6 +5672,39 @@ export const MUTANTS = [
       if (kind === 'vehicle') return null;
       const lvl = n >= 6 ? 3 : n >= 3 ? 2 : 1;
       return { tn: lvl, init: -lvl };
+    },
+  },
+  /* 🖨 Character Record Sheet PDF · TODO 331 — guards for the new mapping (no shipped bug yet). */
+  {
+    id:     'record-sheet-overflow-dropped',
+    suite:  'record-sheet',
+    ...RECSHEET, method: 'fit',
+    was:    'a list longer than the sheet rows was cut off silently, with no "+N more" row',
+    impl:   (rows, n) => rows.slice(0, n),
+  },
+  {
+    id:     'record-sheet-bands-overlap',
+    suite:  'record-sheet',
+    ...RECSHEET, method: 'bands',
+    was:    'each range band started at the previous band maximum (0-5, 5-20 …) instead of one past it (SR3 p.111 table)',
+    impl:   (category, ranges = {}) => {
+      const b = ranges?.[category];
+      return Array.isArray(b) ? b.map((max, i) => `${i === 0 ? 0 : b[i - 1]}-${max}`) : ['', '', '', ''];
+    },
+  },
+  {
+    id:     'record-sheet-wound-off-by-one',
+    suite:  'record-sheet',
+    ...RECSHEET, method: 'fields', needsOriginal: '_fieldsOriginal',
+    was:    'the condition monitor ticked one box fewer than the damage taken',
+    impl:   function (...args) {
+      const f = this._fieldsOriginal(...args);
+      for (const t of ['stun', 'physical']) {
+        let last = 0;
+        for (let i = 1; f[`${t}.${i}`] !== undefined; i++) if (f[`${t}.${i}`]) last = i;
+        if (last) f[`${t}.${last}`] = false;
+      }
+      return f;
     },
   },
 ];

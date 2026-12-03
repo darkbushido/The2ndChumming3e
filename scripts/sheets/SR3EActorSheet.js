@@ -20,7 +20,6 @@ import { ModFor } from '../data/mod-for.mjs';
 import { SR3EItemMods } from '../SR3EItemMods.js';
 import { ModRemoval } from '../data/mod-removal.mjs';
 import { ModMarkings } from '../data/mod-markings.mjs';
-import { PrintSheet } from '../data/print-sheet.mjs';
 import { ConditionMonitor } from '../data/condition-monitor.mjs';
 
 /**
@@ -158,36 +157,46 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         useNodePrompt:           SR3EActorSheet._onUseNodePrompt,
         removeMatrixMark:        SR3EActorSheet._onRemoveMatrixMark,
         addMatrixMark:           SR3EActorSheet._onAddMatrixMark,
-        printSheet:              SR3EActorSheet._onPrintSheet,     // TODO 302
+        recordSheet:             SR3EActorSheet._onRecordSheet,    // TODO 302 / 331
     }
   };
 
-  /** 🖨 Print sheet in the window header · TODO 302. Owners only (players their PCs, the GM everything). */
+  /** 🖨 Print sheet in the window header · TODO 302 / 331. Owners only (players their PCs, the GM everything). */
   _getHeaderControls() {
     const controls = super._getHeaderControls();
     if (this.actor.isOwner && ['character', 'npc'].includes(this.actor.type)) {
-      controls.push({ icon: 'fa-solid fa-print', label: 'Print sheet', action: 'printSheet' });
+      controls.push({ icon: 'fa-solid fa-print', label: 'Print sheet', action: 'recordSheet' });
     }
     return controls;
   }
 
   /**
-   * Open the printable sheet in a new window with the print dialog · TODO 302. Rules and layout live
-   * in scripts/data/print-sheet.mjs. Linked vehicles show only when this user can see them.
+   * The Character Record Sheet as a filled, still-editable PDF · TODO 331 (reworks TODO 302). Layout and the
+   * field mapping live in scripts/data/record-sheet.mjs; the PDF in scripts/data/record-sheet-pdf.mjs with the
+   * vendored pdf-lib, loaded only when asked for. Opens in a new tab (the browser's viewer prints it); a
+   * blocked popup downloads it. Linked vehicles show only when this user can see them.
    */
-  static _onPrintSheet() {
+  static async _onRecordSheet() {
     const actor = this.actor;
     if (!actor.isOwner) return;
     const vehicles = game.actors.filter(a => a.type === 'vehicle' && a.system?.driverActorId === actor.id
       && a.testUserPermission(game.user, 'OBSERVER'));
-    const snap = PrintSheet.snapshot(actor, vehicles);
-    const generated = `Printed from Foundry VTT (SR3E) — ${new Date().toLocaleDateString()}`;
-    const url = URL.createObjectURL(new Blob([PrintSheet.render(snap, { generated })], { type: 'text/html' }));
+    const root = `systems/${game.system.id}/scripts`;
+    const [PDFLib, { RecordSheet }, { build }] = await Promise.all([
+      import(`/${root}/lib/pdf-lib/pdf-lib.min.mjs`),
+      import('../data/record-sheet.mjs'),
+      import('../data/record-sheet-pdf.mjs'),
+    ]);
+    const values = RecordSheet.fields(actor, vehicles, { ranges: game.sr3e.SR3E?.weaponRanges ?? {} });
+    const bytes = await build(PDFLib, values, { footer: `Printed from Foundry VTT (SR3E) — ${new Date().toLocaleDateString()}` });
+    const blob = new Blob([bytes], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
     const win = window.open(url, '_blank');
     if (!win) {
-      // Popup blocked: hand the file over instead — it opens and prints in any browser.
-      foundry.utils.saveDataToFile(PrintSheet.render(snap, { generated, autoPrint: false }), 'text/html',
-        `${actor.name.replace(/[^\w-]+/g, '_')}-sheet.html`);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${actor.name.replace(/[^\w-]+/g, '_')}-record-sheet.pdf`;
+      a.click();
       ui.notifications.info('The print window was blocked, so the sheet was downloaded instead.');
     }
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
