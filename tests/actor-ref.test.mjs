@@ -6,12 +6,11 @@
  * sidebar NPC, Goon A AND Goon B at 3. An unlinked token's actor has the SAME id as its sidebar actor; cards carried
  * that id and buttons looked it up in `game.actors`.
  */
-import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { ActorRef, tokenRows, actorFrom } from '../scripts/data/actor-ref.mjs';
+import { readSource as read } from './helpers/source.mjs';
 
 export const name = 'actor-ref';
-const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 
 export async function run(t) {
   const R = ActorRef;
@@ -66,6 +65,24 @@ export async function run(t) {
   const stray = hits.filter(h => !ALLOWED[h.split(':')[0]] || !/driverActorId|casterActorId|creatorActorId|'Combatant'/.test(h));
   t.eq('no card payload names an actor by bare id (use actorRef) — only the stored links above', stray, []);
   t.ok('…and those are few: 7 lines', hits.length <= 7);
+  // The same bug as an assignment — `options.targetActorId = targetActor.id` in rollWeapon put every unlinked
+  // goon's ranged wound on the sidebar NPC and its copies (found by tests/e2e/unlinked-goons.spec.mjs).
+  const ASSIGN_OK = [
+    [/SR3EActor\.js:\d+:\s*let hostActorId\s*=\s*primaryHost/, 'a Matrix host — a world actor, never a token'],
+    [/SR3EActorSheet\.js:\d+:\s*const actorId = vActor\.id/,   'a local loop variable over world vehicles'],
+    [/SR3EHostRun\.js:\d+:\s*const actorId = a\.id/,           'the Combatant document\'s own actorId field'],
+  ];
+  const assigns = execSync('git grep -nE "[A-Za-z]*[aA]ctorId\\s*=\\s*[A-Za-z_$][A-Za-z0-9_$.?]*\\?*\\.id\\b" -- scripts', {
+    cwd: new URL('..', import.meta.url), encoding: 'utf8' }).split('\n').filter(Boolean)
+    .filter(h => !/[!=]==?\s*[A-Za-z_$][A-Za-z0-9_$.?]*\.id\b/.test(h));   // comparisons are not writes
+  t.eq('no `…ActorId = x.id` assignment either (use actorRef) — only the world-actor lines named here',
+    assigns.filter(h => !ASSIGN_OK.some(([re]) => re.test(h))), []);
+  const rw = read('scripts/documents/SR3EItem.js');
+  t.eq('rollWeapon names its target and attacker by actorRef (TODO 260)',
+    [(rw.match(/options\.targetActorId\s*=\s*actorRef\(targetActor\)/g) ?? []).length,
+     (rw.match(/options\.actorId\s*=\s*actorRef\(actor\)/g) ?? []).length], [2, 3]);
+  t.ok('the soak payload falls back to this actor\'s ref, not its bare id',
+    /targetActorId:\s*payload\.targetActorId \?\? actorRef\(this\)/.test(read('scripts/documents/SR3EActor.js')));
   t.ok('no module looks an actor up with game.actors.get any more (actorFrom) — only SR3EQuery.resolve, which is id-then-uuid itself',
     execSync('git grep -n "game\\.actors?\\?\\.get(" -- scripts', { cwd: new URL('..', import.meta.url), encoding: 'utf8' })
       .split('\n').filter(Boolean).every(l => /^scripts\/SR3EQuery\.js:/.test(l) || /^[^:]+:\d+:\s*(\/\/|\*)/.test(l)));

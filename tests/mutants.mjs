@@ -3889,6 +3889,14 @@ export const MUTANTS = [
     impl:   actor => actor?.id ?? null,
   },
   {
+    id:     'actor-ref-rollweapon-bare-target',
+    suite:  'actor-ref',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   'options.targetActorId      = actorRef(targetActor);',
+              from: 'options.targetActorId      = targetActor.id;' },
+    was:    'rollWeapon carried its target as a bare id, so a shot at one unlinked goon wounded the sidebar NPC and every copy of it (TODO 260 — found live by tests/e2e/unlinked-goons.spec.mjs, 2026-12-03)',
+  },
+  {
     id:     'actor-ref-token-same-as-sidebar',
     suite:  'actor-ref',
     module: '../scripts/data/actor-ref.mjs', klass: 'ActorRef', method: 'same',

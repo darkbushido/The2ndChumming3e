@@ -1261,7 +1261,7 @@ export class SR3EItem extends Item {
     tn    = tn + defTnMod;   // bake defaulting TN modifier
 
     options.weaponItemId     = this.id;
-    options.actorId          = actor.id;
+    options.actorId          = actorRef(actor);   // an unlinked attacker's own token (TODO 260)
     options.rawDamage        = effectiveRawDamage;
     options.damageBase       = damageBase;
     options.isWeaponRoll     = true;
@@ -1689,8 +1689,8 @@ export class SR3EItem extends Item {
 
   // Store full context
   options.weaponItemId       = this.id;
-  options.actorId            = actor.id;
-  options.targetActorId      = targetActor.id;
+  options.actorId            = actorRef(actor);   // an unlinked attacker's own token (TODO 260)
+  options.targetActorId      = actorRef(targetActor);   // a token actor's uuid (TODO 260)
   options.rawDamage          = effectiveRawDamage;
   options.damageBase         = damageBase;
   options.isWeaponRoll       = true;
@@ -1913,8 +1913,8 @@ export class SR3EItem extends Item {
     if (weaponOpts.avMunition) options.ammoType = 'antiVehicle';
 
     options.weaponItemId       = this.id;
-    options.actorId            = actor.id;
-    options.targetActorId      = targetActor.id;
+    options.actorId            = actorRef(actor);   // an unlinked attacker's own token (TODO 260)
+    options.targetActorId      = actorRef(targetActor);   // a token actor's uuid (TODO 260)
     options.rawDamage          = effectiveRawDamage;
     options.damageBase         = damageBase;
     options.isWeaponRoll       = true;

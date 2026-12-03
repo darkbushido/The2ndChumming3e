@@ -2057,6 +2057,9 @@ than no spec.
 ## 18. Structured gear data for weapon-accessory TN modifiers
 
 **Audit 2026-12-02:** Merged to main (f6f2f536, 90929c13). Live check left: TESTING §40. "Not modelled" list below still stands.
+**Live 2026-12-03** (`tests/e2e/accessories.spec.mjs`, branch `claude/e2e-combat-ba6c1b`): the stored pack flags, the
+smartlink pair, the designator, goggles vs smartlink, the second gun, and the gyro (half pool, +1/+1, the GM window's
+offset, storage) all pass. **Still to walk:** the gyro's line in the recoil breakdown, and `packs:install` after merge.
 
 > **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged).
 > - **Weapon side:** `smartgun` / `laserSight` on `FirearmData` (nullable; blank reads the text). The
@@ -2601,6 +2604,11 @@ inherits. Affects at least: Assign the wound (soak result), Mark prone (Knockdow
 **Fixed in 216fe433 (2026-10-24), not yet walked live** (Foundry was down): `actorRef`/`actorFrom`
 (`scripts/data/actor-ref.mjs`), 94 payload writers, every `game.actors.get` read, token-per-row target dialogs,
 spell AoE dedupe, the auto-defeated hook. Tests `actor-ref` (ratchet), `targeting`; 2 mutants.
+**Live 2026-12-03, ranged path** (`tests/e2e/unlinked-goons.spec.mjs`): a shot at one unlinked goon wounded the
+sidebar NPC and its other copy, because `rollWeapon` still carried `targetActorId` and its own `actorId` as bare
+ids. Fixed on `claude/e2e-combat-ba6c1b` (9073f421; the `…ActorId = x.id` assignment form is now ratcheted, mutant
+`actor-ref-rollweapon-bare-target`). After the fix the wound, Mark prone and Mark stunned land on that goon only,
+and the PC is unchanged. Melee, grenade and spell were not driven.
 **Still to do before closing:** (1) the live check — two unlinked goons; ranged, melee, grenade and spell damage plus
 Mark prone / Mark stunned land on one goon only; a PC is unchanged; (2) the maintainer's call on a one-off GM tool to
 clear wounds and statuses that sidebar NPCs already collected this way (built in 66efba26, `SR3ENpcReset.js`).
