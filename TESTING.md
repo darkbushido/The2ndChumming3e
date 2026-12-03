@@ -4186,3 +4186,10 @@ Rigger with an RC deck (Matrix tab → Rigger, Deck Rating 4), two drones linked
 7. **Command**: type an order, Average → TN 4, rolls Pilot; Complex Action charged. Put the other drone in VCR → the dialog says +2 and starts at TN 6.
 8. Drag a drone's token beyond the range → ⚠ out of range on its row.
 9. A car linked in RCD: ⚠ not adapted; tick **Rigger Adapted** on its Stats tab → gone.
+## 113. ★ One primary drone, and firing only from it (TODO 237, branch `claude/primary-drone-68f6f5` — SR3 p.154, p.157) — ✅ walked live 2026-12-03 on 5815af5a + drones-deck 36c239d9 (coordinator, all 4 steps)
+
+Rigger X with two drones (A, B) linked as driver.
+1. On **A's vehicle sheet** click **VCR** → A shows **★ Primary**. On **B's sheet** click **VCR** → a toast says A drops to RCD; A now reads **Primary: B**, B reads **★ Primary**.
+2. Rigger X's actor sheet vehicle list: B's button reads **★ VCR**. Combat tracker: B's tag reads **★ Primary · VCR: Rigger X**.
+3. Fire A's weapon (A on RCD, X jumped into B): a warning toast, and the attack card label ends **⚠ A is not the primary drone … (SR3 p.157)**. The roll still goes ahead on A's Pilot Rating.
+4. Set both drones to **RCD** (captain's chair) and fire A: **no** warning.

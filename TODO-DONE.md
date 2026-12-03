@@ -8517,6 +8517,13 @@ filled as `integral` mods in the packs and by the 0.9.0 migration, the text left
 smartgun's price (p.282) and combo imaging scopes' (p.280), imaging scope with a smartlink (p.280), and the printed bracketed RC
 (folding stock, integral tripod), which is still the fire dialog's tick.
 
+## 237. ✅ One primary drone, and firing only from it (f50c5cd3) — **found in the 0.7.0 rules check, 2026-10-19**
+
+**SR3 p.154:** a rigger operates only one drone in primary mode; **p.157:** *"Riggers operating through a cybernetic
+link can use their Combat Pool dice only with the primary drone"*, and only the primary fires its weapons. VCR is
+exclusive on the actor sheet's path, but the vehicle sheet's VCR button doesn't enforce it, and a secondary drone's
+weapon roll isn't flagged (rules check `rules/drones.md#12`, `#66`). Warn, never refuse.
+
 ## 241. ✅ A player can't end their own turn — **reported in play, 2026-10-23** — fixed in 7732baf9
 
 Observed: a player moved their character and clicked End Turn; Foundry said they did not have permission.

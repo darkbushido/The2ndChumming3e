@@ -3303,7 +3303,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           <div class="sr-veh-stats">${statsHtml}</div>
           <div class="sr-veh-modes">
             <button type="button" class="sr-veh-mode-btn${vcrActive ? ' sr-veh-vcr-active' : ''}"
-                    data-action="toggleVehicleMode" data-actor-id="${actorId}" data-mode="vcr">VCR</button>
+                    data-action="toggleVehicleMode" data-actor-id="${actorId}" data-mode="vcr"
+                    title="${vcrActive ? 'Jumped in — the primary drone (SR3 p.154)' : 'Jump in: make this the primary drone'}">${vcrActive ? '★ VCR' : 'VCR'}</button>
             <button type="button" class="sr-veh-mode-btn${rcdActive ? ' sr-veh-rcd-active' : ''}"
                     data-action="toggleVehicleMode" data-actor-id="${actorId}" data-mode="rcd">RCD</button>
             <button type="button" class="sr-veh-mode-btn${autoActive ? ' sr-veh-auto-active' : ''}"
