@@ -2,7 +2,9 @@
 
 What changed, for the people running games with it. Newest first.
 
-## 0.9.2 — 2026-11-26
+## 0.10.0 — DRAFT (not yet dated)
+
+_0.9.2 was never released; its changes ship here._
 
 Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explains itself: spells, weapons, ware, drugs, gear, armour, vehicles, drones and Matrix gear each say what they do, how they resolve, and what the system does for you. The guides gain a page per spell category and per gear category, and a Sample Characters page.
 
