@@ -8560,6 +8560,22 @@ no longer holds).
 
 <a id="56"></a>
 
+## 321. ✅ How visibly armed — a header badge and a Perception scan of the scene — **DONE, merged in `e491f1f8`**
+
+The maintainer: *"at the top of the character sheet it should show the lowest concealment the player has on them … how
+visibly a threat someone is … then a perception test could also highlight other tokens with who's a threat based on their
+roll."* Rules (SR3 p.45, p.231-232, p.112): a weapon's Concealability is the target number to notice it, so the lowest is the
+most visible; a drawn weapon is plain sight. Built on TODO 195's `Concealment.rows` (`scripts/data/visible-threat.mjs`,
+`scripts/SR3EVisibleThreat.js`). Decided with the maintainer (grilling, 2026-11-24):
+
+- **Badge** (character and NPC headers; owner sees own, GM sees all): the most visible *carried weapon* — drawn beats any
+  number, else lowest Concealability, unrated only if nothing is rated. Armour, implants, fists and stashed gear do not count.
+- **👁 Scan** (any owner): ONE Perception Test by the observer, rolled at the highest target number so every die's total is
+  final, read per scene token against that token's own number; ≥1 success rings it red. Drawn weapons ring without a roll.
+- The card is whispered to the observer's owners and the GM; each client draws its own rings, cleared by a button, the next
+  scan or a scene change. A token without a ring is **not** confirmed unarmed. Nothing is applied.
+- Not done: line of sight, graded rings by successes, rings for non-weapon visible gear.
+
 ## 322. ✅ 💻 Deck designer — price a Matrix Defragged cyberdeck from its parts (MDF p.13, p.33) — **DONE, merged in `086e99fc`**
 
 The maintainer, 2026-11-24: *"for the matrix work. we should also do a deck designer and programming calculator"*. Rulings:
@@ -8583,3 +8599,35 @@ successes; plan successes −1 each, no plan +2, twice the memory −2, mainfram
 `rollThen` (`FOLLOW_UPS.programWritten`); the card's 📀 Create program is the GM's. Rules `ProgramDesign` in
 `scripts/data/deck-design.mjs`. Left: program options, plan test, teams, upgrading and bugs (Matrix pp.78-85); a failed
 job's 2D6 lost days is stated, not rolled; Task Pool not added.
+
+## 324. ✅ 🩸 Condition Monitor laid out like the record sheet (SR3 p.125-126) — **DONE, merged in `ad80c4cd`**
+
+The maintainer: arrange the damage boxes to match the book's sheet, mainly the Condition Monitor. Ruled in the grilling
+(2026-11-30): the record sheet's panel — Stun strip over Physical, level names (Light … Deadly, no suffix) over Stun and under Physical, +1/+2/+3 TN and
+−1/−2/−3 Init printed in boxes 1/3/6, "Unc." / "Unc. Maybe Dead" in box 10, a bracket for Stun overflowing into Physical, and
+"Physical Damage Overflow" with "/ Body N" (red past Body). L/M/S/D sit over the box each reaches (Stun's above, Physical's below, the vehicle's above), − beside each strip, and a wrap line shows Stun past Deadly carrying into Physical's first box; NPCs share the sheet; the vehicle
+sheet gets the book's one-strip vehicle monitor (Light/Moderate/Serious, Destroyed); the visible-threat badge (TODO 321)
+stays where it is. Display only — same fields, same clicks, token bars unchanged. Marks in `scripts/data/condition-monitor.mjs`.
+
+## 325. ✅ Vision that doesn't hide the map, and attacks that read the token's eyes — **DONE, merged in `966ef6b9`**
+
+The maintainer: *"the other view modes darken the rest of the scene to much. its very difficult to see the map when your
+adding in thermo for instance."* Follows [#299](TODO.md#299) (map senses) and TODO 36 (vision pre-selection on attacks). Decided with
+the maintainer (grilling, 2026-11-30/12-01):
+
+- **Map look**: thermographic, ultrasound and astral never brighten the map (brightness 0). Thermo keeps the scene's own
+  lighting, mostly grey (saturation −0.8) with a faint warm cast; ultrasound and astral are grey, readable. Fixed values, no setting.
+- **The effect is on the bodies** (the maintainer, 2026-12-01: *"instead of making things brighter … exaggerate the effect
+  aura"*): the system draws its own glow (`senseGlow`, `_tokenGlow`) — thermo: a strong orange-red heat glow on characters
+  and NPCs (no vehicles, drones, IC or astral-only beings); astral: a gold Awakened / pale-blue mundane aura; ultrasound: a
+  pale edge echo on anything inside its range. Foundry's own detection filter can't do it: it shows only on a token no
+  other sense sees, and an unlimited-range viewer's ordinary sight sees everything.
+- **Vision pre-selection follows the map**: the attack windows' vision dropdown (ranged, and both fighters in melee) takes
+  the token's active 299 mode. Low-light and thermo take the natural column when the character has a natural source,
+  else cyber (SR3 p.111). Ultrasound and astral have no p.112 column: Normal, plus a 👁 note "GM's call". With no token,
+  today's best-for-condition (`bestVisionKey`) stays.
+- **Condition pre-filled from light** on the **target's** square: unlit → Full Darkness, dim → Partial Light, bright → not
+  impaired (SR3 p.112). When smoke (TODO 164) also applies, the pre-fill is whichever gives the larger modifier for the
+  pre-selected eyes.
+- Everything stays an editable default; nothing is applied.
+- Rules in `scripts/data/` (pure, tested, mutated); a TESTING.md checklist for the canvas look and the dialogs.
