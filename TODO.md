@@ -34,7 +34,7 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**95 open.** 241 done — see [TODO-DONE.md](TODO-DONE.md).
+**91 open.** 245 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
@@ -44,7 +44,7 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[298](#298) Web gear designer on GitHub Pages — weapons first, imports into Foundry<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
-| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[212](#212) GM undo for a Karma spend<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[220](#220) 🧪 Test in Foundry — everything on branch `feature/karma-uses`<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[260](#260) Unlinked NPC tokens share wounds and statuses through their sidebar actor<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[270](#270) NPCs start with loaded guns and 3–6 reloads when ammunition is tracked<br>[271](#271) 🛒 Buy ammo from the gun<br>[272](#272) Metatype Shift — Meet the contact restates the stats for the chosen race<br>[273](#273) Race-agnostic generic NPCs<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[329](#329) The sample Combat Decker ships with no deck equipped<br>[330](#330) The Combat Mage's Manaball and Powerball carry no Exclusive limit<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount, and the owned-copy steps — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[335](#335) Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)<br>[336](#336) Perception: the dice and wound steps — remainder of [#304](TODO-DONE.md#304) |
+| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[260](#260) Unlinked NPC tokens share wounds and statuses through their sidebar actor<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[272](#272) Metatype Shift — Meet the contact restates the stats for the chosen race<br>[273](#273) Race-agnostic generic NPCs<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[329](#329) The sample Combat Decker ships with no deck equipped<br>[330](#330) The Combat Mage's Manaball and Powerball carry no Exclusive limit<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount, and the owned-copy steps — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[335](#335) Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)<br>[336](#336) Perception: the dice and wound steps — remainder of [#304](TODO-DONE.md#304) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
@@ -2497,17 +2497,6 @@ ammunition rules apply (SR3 p.116): **APDS** halves the Barrier Rating; **explos
 attack TN twice the Barrier Rating and the barrier takes damage as at half its rating; **flechette** doubles
 the Barrier Rating.
 
-## 212. GM undo for a Karma spend — **requested in play, 2026-10-11**
-
-**Audit 2026-12-02:** Built (33032a90, `ledgerRevert`). Live check left: undo "Learned <new skill>" (#220).
-
-Observed: a GM has no way to undo a character spending Karma (raising a skill or attribute, etc.).
-Today the GM fixes it by hand: put the Karma back and lower the stat on the sheet. Wanted: a GM ↺ on
-a Karma spend in the 📒 Ledger ([#79](TODO-DONE.md#79)) that puts back the Karma **and** reverts what
-it bought, recorded in the ledger as a reversal (not deleted). It should follow the action tracker's
-↺ pattern (`SR3EActionLedger.openUndo`): list what will change, every row untickable. Not
-investigated beyond confirming there's no undo today. This is a feature, so it goes on a branch.
-
 ## 217. Ploder's Karma Pool is 9 after only 34 Karma — **reported on prod, 2026-10-11**
 
 Observed: Ploder shows **Karma Pool 9** having been awarded **34 Karma** in total. Expected (SR3 p.244:
@@ -2525,7 +2514,7 @@ the system recreates it with the fix.
 
 ## 219. Magic in the Shadows: the Good Karma uses — **requested 2026-10-11, from the Karma audit**
 
-The audit of 2026-10-11 (branch `feature/karma-uses`, [#220](#220)) built the core book's Good Karma
+The audit of 2026-10-11 (branch `feature/karma-uses`, [#220](TODO-DONE.md#220)) built the core book's Good Karma
 uses: Power Points (p.168), learning spells (p.180), bonding foci (p.190). Magic in the Shadows adds
 many more, none of them modelled. Each needs its rule checked in the MitS PDF and cited by printed
 page (the page numbers below are PDF pages, found by a text search, not yet verified):
@@ -2541,58 +2530,8 @@ page (the page numbers below are PDF pages, found by a text search, not yet veri
   spirits (PDF ~115-121).
 
 They belong in the Spend Karma calculator's **Magic** section beside the core ones, with
-`ledgerRevert` so the GM's ↺ ([#212](#212)) can undo them. Pure costs go in
+`ledgerRevert` so the GM's ↺ ([#212](TODO-DONE.md#212)) can undo them. Pure costs go in
 `scripts/data/karma-uses.mjs` (`GoodKarma`). This is a feature, so it goes on a branch.
-
-## 220. 🧪 Test in Foundry — everything on branch `feature/karma-uses`
-
-**Audit 2026-12-02:** Steps still to walk are listed in the status above; unchanged.
-
-The Karma audit, built 2026-10-11: [#216](TODO-DONE.md#216) (Karma Pool on rolls), [#212](#212) (GM undo for a
-Karma spend), and the core book's missing Good Karma uses. Unit tests and mutants cover the rules
-(`tests/karma-uses.test.mjs`); these are the parts only a live client can show.
-
-**Status 2026-10-11 — merged to `main`; walked by the agent in the test world (mcp-api) and by
-`tests/e2e/karma.spec.mjs` (Player2 rolls, Player3 watches, a GM undoes) — 3/3 passed.**
-✅ walked: 1, 2, 3 (attribute dialog; the firearm cap is source-tested only), 4 (re-roll ×2, buy, Done on
-a plain roll and on a weapon roll → the dodge card), 5, 6 (greyed for another player, spent after a
-reload), 7, 8, 9, 10, 11 (weapon focus), 13 (Power Point and focus undo). Found and fixed on the way:
-a weapon focus was never offered (no rating → no Force; now asked), and the undo rows read
-"system → {…}" (Foundry expands dotted keys in update options; now flattened).
-**Still to walk:** a re-rolled 6 at TN 7+ going through 💥 and back; a held grenade drawing ONE marker;
-the ⏳ panel row; a gear "Power Focus (Rating 2)"; the amber "over N"; undoing "Learned <new skill>".
-
-**Before testing**
-1. Reload every client (F5) — the two new character fields, `karmaPoolSpent` and `powerPointsBought`,
-   saved after a reload in the test world.
-
-**Karma Pool (SR3 p.246-248)**
-1. Attributes tab: Karma Pool shows **left / size**. Typing in "left" spends; typing in "size" sets the size.
-2. ↺ Reset All Pools does **not** touch Karma Pool. As GM, **🍀 Refresh** on the sheet gives back what was
-   spent; **🍀 Refresh Karma Pools** (GM tools) does it for ticked PCs, nobody ticked to start.
-3. Any roll dialog (attribute, skill, firearm, grenade): the 🍀 row shows. **Buy 2 extra dice**: the card
-   rolls 2 more dice, the label says (+2 🍀), and 3 is spent. On a firearm with Combat Pool, the cap
-   ignores the Combat Pool dice.
-4. **Hold the roll for Karma**: the roll stops on a 🍀 card. **Re-roll** re-rolls only the failures
-   (1 spent); a second re-roll costs 2. A re-rolled 6 at TN 7+ needs its 💥 first, then comes back to the
-   🍀 card. **Buy successes** adds 🍀 dice and burns (the size drops). **✔ Done** then resolves as
-   normal: a firearm attack goes on to its dodge; a grenade scatters and draws ONE blast marker.
-5. A Rule of One roll held for Karma offers only **Avoid the disaster**, and then resolves as a failure.
-6. The 🍀 buttons are greyed for everyone but the roller (and the GM); after one click the card's
-   buttons are spent on every client and after a reload. The ⏳ panel lists a held roll until decided.
-7. **Hooper-Nelson**: at TN 14, burning 4 rolls at TN 10; at TN 9, burning 3 warns and rolls at TN 8.
-8. The 📒 Ledger shows "Pool spent" for spends and "Karma Pool" for burns.
-
-**Good Karma (Spend Karma…)**
-9. An adept sees **Power Point** (20). After buying, the Adept Powers header shows "(1 bought)" and the
-   total rises.
-10. A magician sees each spell: choose a Force and a limit; Karma = Force − limit; the spell's Force is set.
-11. A gear "Power Focus (Rating 2)" offers **Bond** at 10; a melee weapon flagged Focus? offers
-    "Force ? — asked next", and at Reach 2, Force 2 costs (3 + 2) × 2 = 10. A bonded focus is not offered again.
-12. A specialisation over twice its base shows an amber "over N".
-13. As GM, each purchase's ledger line has a **↺**. It lists the refund and every change, each
-    untickable; undoing refunds as a new "↺ Undid: …" line, marks the old one "(undone)", and puts the
-    stat back. Undo "Learned <new skill>": the skill item is removed. Players see no ↺.
 
 ## 256. Show which cyberware goes inside a cyberlimb — **requested 2026-10-23**
 
@@ -2715,36 +2654,6 @@ anywhere. To settle with the maintainer:
 
 ⚠ **The stopgap until then:** the Legwork dialog lets the GM pick the Level (1/2/3), defaulted from Loyalty capped at
 3 (`Legwork.levelFromLoyalty`, `scripts/data/legwork.mjs`) — the maintainer's call, 2026-10-25.
-
-## 270. NPCs start with loaded guns and 3–6 reloads when ammunition is tracked — **requested in play, 2026-10-25**
-
-**Audit 2026-12-02:** Built (d447a8bb, `npc-ammo.mjs`). Live check left: TESTING "NPC loaded guns".
-
-The maintainer: *"if track ammo is on, NPCs should start with loaded weapons and 3-6 reloads"*. Mr. Johnson's
-Little Black Book stat blocks carry guns (19 in 16 actors) and no ammunition, so with `trackAmmo` on every contact met
-in play had an empty gun. Built on `feature/npc-loaded-guns`: `NpcAmmo.plan` (`scripts/data/npc-ammo.mjs`, pure,
-`tests/npc-ammo.test.mjs`, three mutants) and a `createActor` hook in `sr3e.js` — on the creating client, once, when a
-character/NPC becomes a world actor: each empty firearm loaded with regular rounds, plus 3–6 reloads stamped with the
-gun's class. An actor already carrying ammunition, a grenade launcher and a gun with no magazine size are left alone.
-Close when merged and checked live (TESTING.md, *NPC loaded guns*).
-- Not covered: NPCs already in a world, and actors made while `trackAmmo` was off — a GM tool, if wanted, is a new item.
-
-## 271. 🛒 Buy ammo from the gun — **requested 2026-10-25**
-
-**Audit 2026-12-02:** Built (af5bd497, `ammo-shop.mjs`). Live check left: TESTING §73.
-
-The maintainer: *"its difficult to buy the right ammo, there should be a way on the guns description to buy its
-specific ammo"* — and the box bought that way stamped with the gun's class (*"yes stamp it"*). The SR3 ammunition pack
-alone is 197 documents, one per clip size and type, so a search for a pistol's ammo drowned.
-
-**Built (branch `feature/buy-ammo-from-gun`):**
-- `scripts/data/ammo-shop.mjs` (pure): `AmmoShop.fits` — `reload()`'s own rule plus the magazine size for a clip, and
-  `WEAPON_SPECIFIC` for the munitions the packs file as classless rounds; `stamp` (fill blanks); `describe`.
-- 🛒 Buy ammo on the firearm / nocking-bow sheet → `SR3EPurchase.open(actor, null, { forWeapon })`: the list shows at
-  once, typing narrows it; the class rides to 💴 on both the store and the contact path.
-- `tests/ammo-shop.test.mjs`, mutants `ammo-shop-*`; live check TESTING.md §73.
-- Not done: the packs still carry no class on the weapon-specific munitions — stating one per box would let
-  `reload()` refuse them for the wrong gun too.
 
 ## 272. Metatype Shift — Meet the contact restates the stats for the chosen race — **requested 2026-10-25**
 

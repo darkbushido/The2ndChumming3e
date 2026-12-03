@@ -440,17 +440,17 @@ World on **Matrix Defragged**. Automated: `tests/deck-design.test.mjs` (prices, 
 ## Meet the contact — TODO 262 (`feature/meet-the-contact`)
 
 Needs a **full Foundry restart** (new `contact.npcUuid` field). With a portrait module active and without one:
-- [ ] GM: a contact linked to a Little Black Book archetype shows 🎲 on the Contacts tab; a player does not see it.
+- [x] GM: a contact linked to a Little Black Book archetype shows 🎲 on the Contacts tab; a player does not see it. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
 - [ ] 🎲 opens the dialog: the book's metatype preselected, a face grid best match first, a name that fits the face.
 - [ ] Changing the metatype shows the amber "stats stay the book's …" line; 🎲 Seattle mix mostly rolls human.
 - [ ] Clicking a face rerolls the name (until the name is typed over); 🎲 beside the name rerolls it alone.
-- [ ] Cancel / Esc writes nothing. Create NPC makes a world actor with that name, picture, token art, metatype, gender.
+- [x] Cancel / Esc writes nothing. Create NPC makes a world actor with that name, picture, token art, metatype, gender. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs (Cancel, the name, metatype, live actor; picture/token art need a portrait module)`
 - [ ] The contact shows the face and new name to its player; clicking the face opens the NPC only for those who may see it.
 - [ ] A contact whose picture someone chose keeps it (the name still changes only if "Show on the contact" is ticked).
 - [ ] No portrait module active: no grid, the note says so, names still work, the NPC keeps the archetype's picture.
 
 **Fixes from play, 2026-10-25** (`claude/fix-meet-the-contact-1bc711`; packs need `npm run packs:install`, Foundry closed):
-- [ ] Create NPC from a pack archetype (e.g. Dock Worker): the world actor AND its prototype token carry the rolled name, not "Dock Worker".
+- [x] Create NPC from a pack archetype (e.g. Dock Worker): the world actor AND its prototype token carry the rolled name, not "Dock Worker". — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
 - [ ] Pick a metatype with few portraits (e.g. dwarf): the grid shows only that metatype (and its variants) — never another race.
 - [ ] Contacts tab → Link Archetype: the list shows ~16 rows (360px tall), not one collapsed row.
 - [ ] Drag a Mr. Johnson's contact onto a scene: the token has vision on and wears the dynamic ring.
@@ -486,12 +486,12 @@ New pack `sr3e-legwork-tables` and a `system.json` change: with Foundry **closed
 ## NPC loaded guns — TODO 270 (`feature/npc-loaded-guns`)
 
 With `trackAmmo` ON:
-- [ ] Meet the contact (or drag) a Little Black Book archetype with a gun (SWAT Team Member, Mercenary): every gun shows a full magazine of Regular, and one ammunition item per gun with 3–6 reloads (a shotgun/sniper rifle: loose rounds), named for the gun.
-- [ ] ↻ Reload on that gun offers its own stock; a rifle's stock is not offered to the pistol.
-- [ ] The NPC can fire straight away (no "out of ammo").
-- [ ] Deploying a copy of that actor gives it nothing extra (it already carries ammunition).
-- [ ] The example characters pack (already has ammunition) is unchanged on import.
-With `trackAmmo` OFF: the same NPC is created with no ammunition and its guns unchanged.
+- [x] Meet the contact (or drag) a Little Black Book archetype with a gun (SWAT Team Member, Mercenary): every gun shows a full magazine of Regular, and one ammunition item per gun with 3–6 reloads (a shotgun/sniper rifle: loose rounds), named for the gun. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
+- [x] ↻ Reload on that gun offers its own stock; a rifle's stock is not offered to the pistol. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
+- [x] The NPC can fire straight away (no "out of ammo"). — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs (loaded to a full magazine; no shot fired)`
+- [x] Deploying a copy of that actor gives it nothing extra (it already carries ammunition). — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
+- [x] The example characters pack (already has ammunition) is unchanged on import. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
+✅ 2026-12-03, `tests/e2e/npcs.spec.mjs` — With `trackAmmo` OFF: the same NPC is created with no ammunition and its guns unchanged.
 
 ## Open combat steps — TODO 147 (`feature/open-steps`)
 
@@ -3332,25 +3332,25 @@ need `npm run packs:install` (Foundry closed) and a restart.
 **Prerequisites:** a character owned by Player2 with an Ares Predator (15(c)), a grenade launcher, a bow, and ¥5,000.
 JS only — no restart.
 
-- [ ] The Predator's item sheet has **🛒 Buy ammo** in its header; a melee weapon's and an unowned compendium gun's do not.
-- [ ] Click it: Buy gear opens titled "…ammunition for Ares Predator", a line "🔫 Ammunition for Ares Predator — 15-round
+- [x] The Predator's item sheet has **🛒 Buy ammo** in its header; a melee weapon's and an unowned compendium gun's do not. — ✅ 2026-12-03, `tests/e2e/buy-ammo.spec.mjs`
+- [x] Click it: Buy gear opens titled "…ammunition for Ares Predator", a line "🔫 Ammunition for Ares Predator — 15-round — ✅ 2026-12-03, `tests/e2e/buy-ammo.spec.mjs`
       (c), HPist class", and the list fills at once: 15-Rnd Clips (Regular, APDS, Gel…) and loose rounds — no 10-Rnd
       clips, no arrows, no mini-grenades, no Assault Cannon rounds, no darts. Typing "gel" narrows it.
-- [ ] Buy "Gel Rnds" (at the store or through a contact) and pay: the new box on the sheet has Gun class **HPist**.
-- [ ] The grenade launcher's 🛒 Buy ammo lists only mini-grenades; the bow's only arrows.
-- [ ] ↻ Reload the Predator: the bought box is offered, as before.
+- [x] Buy "Gel Rnds" (at the store or through a contact) and pay: the new box on the sheet has Gun class **HPist**. — ✅ 2026-12-03, `tests/e2e/buy-ammo.spec.mjs`
+- [x] The grenade launcher's 🛒 Buy ammo lists only mini-grenades; the bow's only arrows. — ✅ 2026-12-03, `tests/e2e/buy-ammo.spec.mjs`
+- [x] ↻ Reload the Predator: the bought box is offered, as before. — ✅ 2026-12-03, `tests/e2e/buy-ammo.spec.mjs`
 
 ## 74. Metatype Shift and Generic NPCs (TODO 272, 273 — SR3 p.56, p.245)
 
 Needs Foundry running with a Little Black Book archetype in an Actor compendium; a portrait module is optional (walk it once with, once without).
 
-- [ ] **Meet the contact shifts the stats.** Open Meet the contact on an ork archetype (e.g. Dock Worker if a troll). Pick **Human**: the amber line reads "Stats are adjusted from the book's ork to human (SR3 p.56): Body 9 → 6, …". Create NPC: the sheet shows those numbers, metatype Human, Essence and skills unchanged, and a notification repeats the changes. Picking the book's own metatype shows no amber line and changes nothing.
+- [x] **Meet the contact shifts the stats.** Open Meet the contact on an ork archetype (e.g. Dock Worker if a troll). Pick **Human**: the amber line reads "Stats are adjusted from the book's ork to human (SR3 p.56): Body 9 → 6, …". Create NPC: the sheet shows those numbers, metatype Human, Essence and skills unchanged, and a notification repeats the changes. Picking the book's own metatype shows no amber line and changes nothing. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs (SWAT ork → human; the notification not asserted)`
 - [ ] **Caps and floor.** Make a human Face-type NPC an ork or troll and check no attribute exceeds round(limit × 1.5) from the Racial Attribute Limit Table (p.245) and none is below 1.
 - [ ] **Traits follow the metatype.** On a troll made from a human archetype: Body shows the dermal-armour +1 (derived), melee Reach has +1, and the vision line says thermographic. Switch the same actor to human by hand: all three go.
-- [ ] **Make a Generic NPC.** GM: Actors tab → right-click an NPC → **Make Generic NPC…** (also `game.sr3e.SR3EGenericNpc.create({ archetypeUuid })` for a compendium archetype). Dialog: Seattle mix is preselected; typing in a race box switches to Custom. Confirm: the actor's prototype token is **unlinked**, numbered, ring and vision on; `actor.getFlag('The2ndChumming3e','genericNpc')` holds the mix; the actor is **not** a template (it appears in target lists).
+- [x] **Make a Generic NPC.** GM: Actors tab → right-click an NPC → **Make Generic NPC…** (also `game.sr3e.SR3EGenericNpc.create({ archetypeUuid })` for a compendium archetype). Dialog: Seattle mix is preselected; typing in a race box switches to Custom. Confirm: the actor's prototype token is **unlinked**, numbered, ring and vision on; `actor.getFlag('The2ndChumming3e','genericNpc')` holds the mix; the actor is **not** a template (it appears in target lists). — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs (through `SR3EGenericNpc.create`; the context-menu entry not clicked)`
 - [ ] **Each token is a person.** Drag 10+ tokens onto a scene (GM client, the active GM). Open several: their metatypes differ (roughly 2 in 3 human with the Seattle mix), stats are the book's shifted for that race, and with a portrait module each has a face of its race whose job matches the archetype. With no portrait module the stats still vary and the token keeps the prototype art.
-- [ ] **The sidebar actor is untouched** (still the book's race and numbers), and wounding one token does not wound the others or the sidebar actor (TODO 260).
-- [ ] **A custom mix** of `troll 1` makes every token a troll; a linked copy of the actor is not rolled.
+- [x] **The sidebar actor is untouched** (still the book's race and numbers), and wounding one token does not wound the others or the sidebar actor (TODO 260). — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
+- [x] **A custom mix** of `troll 1` makes every token a troll; a linked copy of the actor is not rolled. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
 - [ ] Reload the GM tab after pulling this branch (a stale GM client will not roll — the hook runs on the client that creates the token).
 ## 75. The core rulebook's sample characters (TODO 274, SR3 pp.65-80 and record sheets pp.326-329)
 
