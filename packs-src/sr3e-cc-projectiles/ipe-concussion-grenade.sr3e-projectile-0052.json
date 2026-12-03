@@ -20,7 +20,8 @@
       "notes": "",
       "isAoE": true,
       "hands": 1,
-      "legality": "3-J"
+      "legality": "3-J",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.41): An Ares version of the core grenade with a bigger blast. A thrown grenade: it scatters if it misses, then blasts an area. Damage 16M Stun; Concealability 6.</p><p><strong>In this system:</strong> Throw it from the sheet: a miss scatters first, then everyone inside the blast defends and resists; a grenade with no Damage Code (smoke, gas, flash) leaves a Region on the map. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/thrown-grenade.svg"

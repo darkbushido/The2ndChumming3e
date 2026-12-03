@@ -14,7 +14,7 @@
       "cfCost": "0",
       "load": "",
       "bookPage": "r3.129",
-      "description": "Wheeled ground vehicles. On-road Handling −1 a level (a motorcycle's off-road too), at most −2. Not with drive-by-wire. Parts: the vehicle's original cost × 0.1 a level. R3R p.129.",
+      "description": "Wheeled ground vehicles. On-road Handling −1 a level (a motorcycle's off-road too), at most −2. Not with drive-by-wire. Parts: the vehicle's original cost × 0.1 a level. R3R p.129.\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.129): Wheeled vehicles: on-road Handling −1 a level (to −2; a motorcycle's off-road too). Not with drive-by-wire.</p><p><strong>In this system:</strong> Automated: on a vehicle, Handling improves by its level; priced from the vehicle when installed.</p></div>",
       "rating": 1,
       "modFor": "vehicle",
       "legality": "Legal",

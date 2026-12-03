@@ -26,6 +26,8 @@ const TN_VS_INTRUDER = { Blue: 6, Green: 5, Orange: 4, Red: 3 };
 const ORTH_IC_TYPES = [
   'Probe', 'Trace', 'Blaster', 'Crippler', 'Tar Baby',
   'Scramble', 'Killer', 'Ripper', 'Marker', 'Sparky',
+  // SR3 p.230 — the decker resists a hit twice, Hardening off the Power (data/orthodox-black-ic.mjs, TODO 128).
+  'Black IC (Lethal)', 'Black IC (Non-lethal)',
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────

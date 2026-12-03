@@ -15,7 +15,7 @@
       "memoryUsed": 0,
       "overwatchCurrent": 0,
       "alertCount": 0,
-      "notes": "<p>Lone Star Law Enforcement Matrix Division operational host for Sector 4. Handles dispatch logs, warrant databases, and active patrol coordination. Sysops are human officers with backup from automated IC.</p><p><strong>Notable data:</strong> Outstanding warrants (including your clients'), active patrol routes, CI reports, booking records. Most runners have personal reasons to visit this one.</p>",
+      "notes": "<p>Lone Star Law Enforcement Matrix Division operational host for Sector 4. Handles dispatch logs, warrant databases, and active patrol coordination. Sysops are human officers with backup from automated IC.</p><p><strong>Notable data:</strong> Outstanding warrants (including your clients'), active patrol routes, CI reports, booking records. Most runners have personal reasons to visit this one.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged pp.22-24): A sample Orange-tier host, System Rating 6, Memory 4000 Mp (Rating × 500, MDF p.24), 6 nodes, 5 stocked IC and 9 Trigger Steps. It is an example host for the GM, not a printed stat block.</p><p><strong>In this system:</strong> Automated: the host sheet runs Overwatch (a crash trigger and Convergence are offered, never applied), stocked IC against its Memory, and the tier's Security Threshold. By hand: running the host — the GM decides what IC does and what the data is.</p></div>",
       "nodes": [
         {
           "id": "h03-san",

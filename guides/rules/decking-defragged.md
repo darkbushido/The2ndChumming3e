@@ -450,6 +450,142 @@ everyone connected there.
 > Overwatch) or, with Suppression running, its degrade instead. As the tally passes each Trigger
 > Step, the sheaf posts that step for the GM to act on. Nothing is applied without the GM's click.
 
+### Running a host, turn by turn
+
+The **host run** puts a whole Matrix run on the combat tracker: every decker on the host and every
+deployed IC takes its turn in Initiative order, and each turn brings a card with that icon's
+choices on it. The system offers the buttons and rolls the dice; the GM and players decide what
+happens. Nothing here applies damage or moves anyone on its own.
+
+**Starting and ending the run.** On the host sheet's header the GM has **▶ Start host run**. It
+adds every decker logged on to the host and every deployed IC to the current combat (creating a
+combat if there is none), rolls their Initiative, and posts a "💻 Host run" card naming who
+joined. The header then reads **HOST RUN ■ End run**. Begin the combat as usual; the GM advances
+the tracker. **■ End run** stops the run cards. Nobody is removed from the combat and nobody is
+logged off; the tracker carries on as an ordinary combat. Players never see these buttons.
+
+**One Matrix action per pass.** All Matrix actions are Complex, so each icon gets one per
+Initiative Pass *(MDF p.8)*. On a decker's turn a run card appears for that decker's player and
+the GM. It shows the node they're in, their Hacking Pool (available / total) and user mode, then
+a button for each thing they can do:
+
+- **▶ (a prompt)** for each prompt on their node: opens the usual node-prompt roll.
+- **⌨ Hacking action** and **⚔ Cybercombat**: the same dialogs as on the Matrix tab.
+- **➜ Move to …**, one per adjacent node: moves the icon with no roll (a Complex action). A move
+  onto a node where they hold no mark, or along a blocked pathway, carries a ⚠ on the button and
+  on the card. It still moves. You'll need a mark to use that node *(Access Node, MDF p.16)*.
+- **⏏ Terminate Session**, covered below.
+
+Hover a button to see the test it calls for. Take a second action in the same pass and the system
+warns "already took its Matrix action this Initiative Pass". It still lets you; the GM decides.
+Clicking a card when it isn't that icon's turn warns "not this icon's turn" in the same way. A
+player's buttons on someone else's card are greyed.
+
+![A host run card for the decker Wiretap: the node, Hacking Pool 7/7, VR-Hot, and buttons for
+Access Node, Hacking action, Cybercombat, Move to SAN and Terminate Session; two buttons are greyed
+after use]({{ '/assets/images/matrix/host-run-card.jpg' | relative_url }})
+
+A decker in the Matrix but not on any host gets only **🔌 Logon to System**: a Computer Test
+against the host's System Rating *(MDF p.15, p.17)*. On a success the card offers **🔌 Enter**,
+which puts them on the host at its I/O node and adds them to its Active Users.
+
+**The IC's turn.** Deployed IC get a GM-only run card. It has **⚔ Attack** (and, for IC with a
+second attack such as Sparky's Killjoy, a second ⚔ button), the IC's special ability (for
+example Looper's **✦ Instance**, with its test), and **➜ Move**. ✦ posts the ability for the GM
+to resolve; ⚔ opens the IC's attack dialog. During a run the plain "IC acts" prompt stands aside,
+so the GM sees one card, not two.
+
+**The ⏳ Waiting-on panel.** Every card that is waiting on someone (a resist roll, a Sheaf step,
+an IC's attack) appears in the ⏳ panel at the top of the combat tracker, with whose click it is
+waiting on. Click a row to jump to the card. The Security Sheaf card counts as one step, whichever
+of its three buttons the GM picks.
+
+![The Waiting-on panel showing one open step: "Activate the Security Sheaf step", waiting on
+you]({{ '/assets/images/matrix/open-steps-panel.jpg' | relative_url }})
+
+**Security Threshold, Overwatch and the Trigger Steps.** A hacking test that falls short of the
+host's Security Threshold raises Overwatch by 1 *(MDF p.23)*. When the tally reaches a Trigger
+Step, a **Security Sheaf** card posts for the GM with that step's IC. It also offers an
+**Initiative offset for the triggered IC**, prefilled with −10 for each Initiative Pass already
+past this turn (0 in the first pass). Change it if you like, then pick **📢 Public** (the deckers
+see the IC arrive), **🔇 Silent**, or **✗ No**. The IC join the combat with their rolled
+Initiative plus that offset; there is no second dialog.
+
+![The Security Sheaf card for Level 1: Scrambler IC, the Initiative offset field set to 0, and the
+Public, Silent and No buttons]({{ '/assets/images/matrix/sheaf-offset-card.jpg' | relative_url }})
+
+**IC damage: Overload and Biofeedback.** IC deal **Overload**, which fills the persona's Matrix
+condition track *(MDF p.26)*; the result card offers the usual MPCP resist. Some IC also carry a
+**Biofeedback** attack: Ripper's Nosebleed and Sparky's Killjoy *(MDF p.43–44)*. The IC's attack
+dialog offers either attack. Biofeedback hurts the decker's own body: Physical in VR-Hot, Stun in
+VR-Cold, and nothing at all in AR or on a Tortoise *(MDF p.27)*. It is resisted with
+**Willpower, and armour doesn't help**. The IC sheet's **Biofeedback** field holds that second
+damage code; the IC compendium fills it in from the book's stat blocks.
+
+![A cybercombat result: Sparky beats Wiretap 6 to 2, Killjoy stages 6S to 6D Physical
+Biofeedback because Wiretap is in VR-Hot, with a button to resist with Willpower]({{ '/assets/images/matrix/ic-damage-card.jpg' | relative_url }})
+
+**Crash, Suppression and Dumpshock.** Ten boxes of Overload crash an icon *(MDF p.26)*. When a
+decker crashes an IC, the GM's **💥 crashed** button on the IC's wound card offers +1 Overwatch,
+or, if the decker is running Suppression, degrading Suppression by 1 instead. When a decker's
+own icon crashes, the system offers **⚡ Dumpshock**: Physical in VR-Hot, Stun in VR-Cold, none
+in AR, and +2 to all target numbers for the next 10 minutes either way *(MDF p.27)*.
+
+**Terminate Session and Link-Locked.** **⏏ Terminate Session** is a Computer Test against TN 4
+*(MDF p.17)*. If the decker is **Link-Locked**, it's a Willpower Test against TN 10 instead. Tick
+Link-Locked on the decker's Matrix tab or with the 🔒 beside them in the host's Active Users;
+either counts. A success offers **⏏ Leave**, which logs them off the host and drops them from its
+Active Users. A failure offers **⚡ Dumpshock** *(MDF p.27)*.
+
+**What the host has stocked.** The host sheet's Overview shows, under Memory, how many IC the host
+has stocked and how much memory they take: "Stocked IC: n, X Mp of Y Mp". Without the
+**Mainframe Support** module a host can't run Gray or Black IC *(MDF p.24)*; if any are stocked
+anyway, a ⚠ line names them. It's a warning, so the GM decides.
+
+![A host sheet's Overview: System Rating 6, Orange tier, memory 828 of 3000 Mp, "Stocked IC: 4"
+and a warning that Tar Baby needs Mainframe Support]({{ '/assets/images/matrix/host-sheet-stocking.jpg' | relative_url }})
+
+### The host map
+
+**🗺 Map** on the host sheet's header opens a live map of the host: its nodes and pathways (a
+blocked pathway is dashed red), the host's name and rating in its security tier's colour, its
+alert state, and the Overwatch track as ten boxes (the tenth, gold-edged, is Convergence). Deployed
+IC sit beside their node as red diamonds; deckers are blue dots, with their name and user mode on
+hover. Below the map, lists name every decker and every IC, stocked or deployed. An IC that is
+deployed but on no node is named under "⚠ Not on a node".
+
+The map redraws by itself as the run goes on: a decker moves, an IC deploys, Overwatch rises,
+someone logs off. Click an IC (on the map or in the list) to open its sheet; the GM also gets a
+⚔ beside each deployed IC that opens its attack dialog. The map itself never rolls or changes
+anything. **📢 Show map** posts a card with **🗺 Open the host map**, so players can open the same
+map, without the GM's ⚔ buttons.
+
+![The host map of Renraku Arcology Annex: six nodes joined by pathways, Overwatch 1 of 10, a blue
+decker dot at SAN, a red IC diamond at I/O, and the decker and IC lists below]({{ '/assets/images/matrix/host-map.jpg' | relative_url }})
+
+### Building a deck and writing programs
+
+**💻 Deck designer.** Open it from the decker's Matrix tab (it fills in that decker), from the
+Actors directory header, or with the "SR3E Deck Designer" macro. Set the deck's MPCP, Firewall,
+Response and memory; the designer prices it from its parts *(MDF p.33)* and warns when a part is
+over the limits *(MDF p.13)*. It doesn't stop you. Pick who the deck is for and it posts a card
+with the price. On that card the GM chooses **✅ Charge & create**, which takes the price from the
+character's nuyen (recorded in their ledger) and puts the deck in their inventory, or
+**🎁 Create free**. Nothing changes until the GM clicks.
+
+![The deck designer: name, owner, MPCP 7, Firewall, Response, memory and the price and limit
+summary]({{ '/assets/images/matrix/deck-designer.jpg' | relative_url }})
+
+**📀 Programming calculator.** Open it from the same places. Choose a utility or an agent and its
+rating; it shows the memory size, the TN and the base time *(MDF p.33, p.37)*, with the program
+plan, the memory option and mainframe help as modifiers. **🎲 Roll Programming** rolls the
+programmer's dice (Programming, or Computer if they lack it, *MDF p.11*) and posts a card. The
+card shows the successes and the time it takes to write, and offers the GM **📀 Create program**
+once that time has passed. **Post numbers** posts the figures without rolling.
+
+![A programming card: Passcode 4 for Wiretap, 16 Mp, TN 4, base 16 days; 2 successes, written in 8
+days, with the GM's Create program button]({{ '/assets/images/matrix/program-card.jpg' | relative_url }})
+
 ---
 
 ## Worked example

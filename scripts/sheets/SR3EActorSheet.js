@@ -20,6 +20,7 @@ import { SR3EItemMods } from '../SR3EItemMods.js';
 import { ModRemoval } from '../data/mod-removal.mjs';
 import { ModMarkings } from '../data/mod-markings.mjs';
 import { PrintSheet } from '../data/print-sheet.mjs';
+import { ConditionMonitor } from '../data/condition-monitor.mjs';
 
 /**
  * SR3EActorSheet — V2 Application framework (Foundry v13+).
@@ -50,6 +51,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     },
     actions: {
       switchTab:      SR3EActorSheet._onSwitchTab,
+      openDeckDesigner: function () { return game.sr3e.SR3EDeckDesigner.openDeck(this.actor); },   // TODO 322
+      openProgramCalc:  function () { return game.sr3e.SR3EDeckDesigner.openProgram(this.actor); }, // TODO 323
       rollAttr:       SR3EActorSheet._onRollAttr,
       rollSkill:      SR3EActorSheet._onRollSkill,
       rollWeapon:     SR3EActorSheet._onRollWeapon,
@@ -103,6 +106,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         rollContested:     SR3EActorSheet._onRollContested,
         rollSuccessTest:   SR3EActorSheet._onRollSuccessTest,
         concealment:       SR3EActorSheet._onConcealment,
+        scanThreats:       SR3EActorSheet._onScanThreats,
         unlinkVehicle:     SR3EActorSheet._onUnlinkVehicle,
         rollResistDamage:  SR3EActorSheet._onRollResistDamage,
         clearVCR:          SR3EActorSheet._onClearVCR,
@@ -738,6 +742,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
               ? `<span class="sr3e-pr-badge" title="Professional Rating — how capable this archetype is">
                    PR ${sys.professionalRating}</span>`
               : ''}
+            ${['character', 'npc'].includes(actor.type) ? game.sr3e.SR3EVisibleThreat.badgeHtml(actor) : ''}
             <div class="sr3e-template-controls">
               ${isTemplate === true
                 ? `<span class="sr3e-template-badge">TEMPLATE</span>
@@ -763,16 +768,24 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
               return engaged ? `<div class="wound-gm-note">👁 Pain Editor engaged — the player
                 sees "?" here. You are keeping track (M&amp;M p.71).</div>` : '';
             })()}
-            <div class="wound-track-stack">
-            ${this._woundTrack('stun', 'Stun', w.stun?.value ?? 0, 10)}
-            ${this._woundTrack('physical', 'Physical', w.physical?.value ?? 0, 10)}
-            </div>
-            <div class="overflow-track">
-              <span class="wound-track-label" style="color:var(--sr-amber);font-size:11px;">↑ Overflow</span>
-              <div style="display:flex;align-items:center;gap:6px;">
+            ${/* TODO 324: the record sheet's Condition Monitor (SR3 p.125-126) — Stun over Physical, the level
+                * names over and under, the modifiers in boxes 1/3/6, a bracket for Stun's overflow into Physical,
+                * and the Physical Damage Overflow box. Same fields, same clicks. */ ''}
+            <div class="sr-cm">
+              <div class="sr-cm-hdr">Condition Monitor</div>
+              ${this._cmLevels('stun')}
+              ${this._cmButtons('stun')}
+              <div class="sr-cm-strips">
+              ${this._woundTrack('stun', 'Stun', w.stun?.value ?? 0, 10)}
+              ${this._woundTrack('physical', 'Physical', w.physical?.value ?? 0, 10)}
+              </div>
+              ${this._cmButtons('physical')}
+              ${this._cmLevels('physical')}
+              <div class="sr-cm-overflow${isDead ? ' sr-cm-dead' : ''}">
+                <span>Physical Damage Overflow</span>
                 <input type="number" name="system.wounds.overflow.value" value="${overflowVal}" min="0"
-                  style="width:38px;text-align:center;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r);color:var(--sr-text);padding:2px 4px;font-size:13px;"
-                  title="Dead if this exceeds Body (${body})"/>
+                  title="Dead if this exceeds Body (${body}) — SR3 p.126"/>
+                <span class="sr-cm-body">/ Body ${body}</span>
               </div>
             </div>
             <div class="wound-actions">
@@ -884,29 +897,49 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   const conceal = this._woundsConcealed();
   const boxes = Array.from({ length: max }, (_, i) => {
     const n = i + 1;
+    const marks = this._cmMark(track, n);
     // ⚠ A concealed box carries NO data-action, so it cannot be clicked. A blank but still
     // clickable box would let a player probe the real value one click at a time — a worse
     // leak than simply showing them.
-    if (conceal) return `<div class="wound-box wound-box-hidden" title="Concealed — Pain Editor or Damage Compensators (M&amp;M p.71)"></div>`;
+    if (conceal) return `<div class="wound-box wound-box-hidden" title="Concealed — Pain Editor or Damage Compensators (M&amp;M p.71)">${marks}</div>`;
     const cls = n <= value ? 'wound-box filled' : 'wound-box';
-    return `<div class="${cls}" data-action="woundBox" data-track="${track}" data-box="${n}"></div>`;
+    return `<div class="${cls}" data-action="woundBox" data-track="${track}" data-box="${n}">${marks}</div>`;
   }).join('');
-  
-  return `<div class="wound-track-container">
-    <div class="wound-track">
+
+  return `<div class="wound-track sr-cm-row sr-cm-${track}">
       <span class="wound-track-label">${label}</span>
       <div class="wound-boxes">${boxes}</div>
-      ${conceal ? `<span class="wound-concealed-note" title="Pain Editor engaged or Damage Compensators installed — M&amp;M p.71. A Perception (6) or Biotech (4) Test can reveal it.">?</span>` : ''}
-    </div>
-    ${conceal ? '' : `<div class="damage-buttons">
-      <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="1" title="Light (L)">L</button>
-      <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="3" title="Moderate (M)">M</button>
-      <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="6" title="Serious (S)">S</button>
-      <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="10" title="Deadly (D)">D</button>
-      <button type="button" class="damage-btn damage-btn-heal" data-action="healDamage" data-track="${track}" title="Heal 1 box">−</button>
-    </div>`}
+      ${conceal ? `<span class="wound-concealed-note" title="Pain Editor engaged or Damage Compensators installed — M&amp;M p.71. A Perception (6) or Biotech (4) Test can reveal it.">?</span>`
+        : `<button type="button" class="damage-btn damage-btn-heal" data-action="healDamage" data-track="${track}" title="Heal 1 box">−</button>`}
   </div>`;
 }
+
+ /** The small print inside one Condition Monitor box (TODO 324) — `ConditionMonitor.mark`. */
+ _cmMark(kind, n) {
+   const m = ConditionMonitor.mark(kind, n);
+   if (!m) return '';
+   if (m.end) return `<span class="sr-cm-mark sr-cm-end">${m.end.join('<br>')}</span>`;
+   return `<span class="sr-cm-mark">+${m.tn} TN<br>${m.init} Init</span>`;
+ }
+
+ /**
+  * L/M/S/D over the box each one reaches — over the Stun strip, under the Physical strip (maintainer, 2026-12-01).
+  * None while the track is concealed (a button would let a player probe it).
+  */
+ _cmButtons(track) {
+   if (this._woundsConcealed()) return '';
+   const btns = ConditionMonitor.levels(track).map(l =>
+     `<button type="button" class="damage-btn" style="grid-column:${l.box}" data-action="applyDamage" data-track="${track}"
+       data-amount="${l.box}" title="${l.label} (${l.key}) — adds ${l.box} box${l.box > 1 ? 'es' : ''}">${l.key}</button>`).join('');
+   return `<div class="sr-cm-levels sr-cm-level-btns"><span></span><div class="sr-cm-level-grid">${btns}</div></div>`;
+ }
+
+ /** The level names over (Stun) or under (Physical) a strip, each at its box (TODO 324). */
+ _cmLevels(kind) {
+   const cells = ConditionMonitor.levels(kind)
+     .map(l => `<span style="grid-column:${l.box}">${l.label}</span>`).join('');
+   return `<div class="sr-cm-levels sr-cm-levels-${kind}"><span></span><div class="sr-cm-level-grid">${cells}</div></div>`;
+ }
 
  /**
   * Should this viewer see `?` instead of the wound track?
@@ -2226,6 +2259,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const deckListHtml = decks.length
       ? `<div class="list-header"><span>Name</span><span>MPCP</span><span>FW</span><span>Resp</span><span></span></div>${deckRows}`
       : '<p class="empty-list">No cyberdecks.</p>';
+    // 💻 / 📀 TODO 322 / 323 — the deck designer and programming calculator, prefilled from this decker.
+    const designBtns = `<div class="sr3e-deck-design-btns" style="display:flex;gap:6px;margin:6px 0">
+      <button type="button" class="btn-roll" data-action="openDeckDesigner" title="Price a cyberdeck from its parts (MDF p.13, p.33)">💻 Design a deck…</button>
+      <button type="button" class="btn-roll" data-action="openProgramCalc" title="Size, price, TN and time for a utility or agent (MDF p.33, p.37)">📀 Write a program…</button></div>`;
 
     const inMatrix = vrActive || currentMode === 'TRM' || currentMode === 'AR';
     const hackSpent = sys.hackingPoolSpent ?? 0;
@@ -2343,6 +2380,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       ${cybercombatBtn}
       <h3 class="section-hdr" style="margin-top:0.8rem">Cyberdecks</h3>
       ${deckListHtml}
+      ${designBtns}
       ${deck ? deckStats : ''}
       ${utilitySlotSection}
       <h3 class="section-hdr" style="margin-top:1rem">Programs</h3>
@@ -5439,6 +5477,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     }
 
     await vActor.update({ 'system.controlMode': mode });
+  }
+
+  /** 👁 Scan for threats (TODO 321) — one Perception Test against each scene token's most visible weapon. */
+  static async _onScanThreats(_ev, _target) {
+    return game.sr3e.SR3EVisibleThreat.scan(this.actor);
   }
 
   /** 👁 Concealment (TODO 195) — the GM's list of what this character carries that can be seen. */

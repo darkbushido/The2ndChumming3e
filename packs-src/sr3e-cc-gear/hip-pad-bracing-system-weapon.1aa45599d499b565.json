@@ -23,7 +23,7 @@
       "availability": "4/48hrs",
       "streetIndex": "1",
       "bookPage": "cc.35",
-      "description": "<p><strong>Notes:</strong> for Heavy Weapons</p>",
+      "description": "<p><strong>Notes:</strong> for Heavy Weapons</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.34, p.83): Lets a troll or other large shooter brace a heavy weapon on the hip; RC 1. Concealability −4.</p><p><strong>In this system:</strong> Automated: installed on a gun (🔧 list), its RC is added to the gun's recoil compensation in the fire dialog. By hand: the Concealability change (edit the gun).</p></div>",
       "modFor": "weapon",
       "legality": "Legal",
       "modifiers": [

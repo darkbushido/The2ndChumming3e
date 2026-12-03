@@ -71,3 +71,61 @@ export function sustainingNote(entries) {
   const n = concentrating(entries).length;
   return n ? `Sustaining ${n} spell${n !== 1 ? 's' : ''} +${sustainingTN(entries)}` : '';
 }
+
+/**
+ * Permanent spells — SR3 p.178, *Duration* and the Permanent Spell Base Time table: a Permanent spell must be SUSTAINED
+ * for a base time set by its Drain LEVEL — Light 5 turns, Moderate 10, Serious 15, Deadly 20 — before its effect stays.
+ * Sorcery successes put on time divide it (and then do not count toward the effect). Stop sooner and the effect is GONE,
+ * exactly as a sustained spell's. Heal and Treat are Permanent (SR3 p.193-194), their Drain Level the patient's wound
+ * level; Treat needs half the time (round down).
+ *
+ * Played 2026-11-22: the players read a Heal as a D&D one-shot, dropped it early, and the patient healed nothing — and
+ * neither the cast card nor the guides said why. These are the words the cards and the spell sheet use.
+ */
+export const PERMANENT_BASE_TURNS = Object.freeze({ L: 5, M: 10, S: 15, D: 20 });
+
+/** The Drain Level a drain code names — "(F/2)M", "+1(S)", "(Wound Level)" → 'M', 'S', null. */
+export function drainLetter(drain) {
+  // A lone letter — "(DL)" (Damage Level, chosen at the cast) is not one.
+  const m = /(?<![A-Za-z])([LMSD])\s*\)?\s*$/.exec(String(drain ?? '').trim());
+  return m ? m[1] : null;
+}
+
+/** Turns a Permanent spell must be held: base by Drain Level ÷ successes put on time (min 1), halved for Treat. Null if the level is unknown. */
+export function permanentTurns(level, { successesOnTime = 0, treat = false } = {}) {
+  const base = PERMANENT_BASE_TURNS[String(level ?? '').toUpperCase()];
+  if (!base) return null;
+  const t = Math.max(1, Math.floor(base / Math.max(1, Number(successesOnTime) || 1)));
+  return treat ? Math.max(1, Math.floor(t / 2)) : t;
+}
+
+/** 'instant' | 'sustained' | 'permanent' | '' from a duration field ("Instant", "S", "Permanent"…). */
+export function durationKind(duration) {
+  const d = String(duration ?? '').trim().toLowerCase();
+  if (d === 'i' || d.startsWith('instant')) return 'instant';
+  if (d === 's' || d.startsWith('sustain')) return 'sustained';
+  if (d === 'p' || d.startsWith('perm')) return 'permanent';
+  return '';
+}
+
+/**
+ * The plain-words explanation of a spell's duration, for a player who has never read p.178. `drain` is the drain code
+ * (its letter gives a Permanent spell's hold time); `name` spots Heal/Treat. Plain text, '' for an unknown duration.
+ */
+export function durationExplain(duration, { drain = '', name = '' } = {}) {
+  const kind = durationKind(duration);
+  const healing = /\b(heal|treat)\b/i.test(String(name));
+  if (kind === 'instant') return 'Instant — it happens this action and is over; what it did (damage, a knockdown) stays. Nothing to hold (SR3 p.178).';
+  if (kind === 'sustained') return 'Sustained — it lasts only while the caster holds it: 🔒 Sustain it, and every test the caster makes is +2 TN per spell held (up to Sorcery spells at once). Drop it and the effect ends at once (SR3 p.178).';
+  if (kind !== 'permanent') return '';
+  const lvl = drainLetter(drain);
+  const turns = permanentTurns(lvl, { treat: /\btreat\b/i.test(String(name)) });
+  const how = turns
+    ? `${turns} turns (Drain Level ${lvl})`
+    : healing ? 'Light wound 5 turns, Moderate 10, Serious 15, Deadly 20 — the patient\'s wound level' : 'Light 5 turns, Moderate 10, Serious 15, Deadly 20 by Drain Level';
+  return `Permanent — NOT a one-shot. 🔒 Sustain it for ${how}${/\btreat\b/i.test(String(name)) && turns ? '' : /\btreat\b/i.test(String(name)) ? ', halved for Treat' : ''}; successes put on time divide that. `
+    + `Drop it sooner and the effect vanishes completely${healing ? ' — the patient heals nothing' : ''}. Once the time is up, drop it: the effect stays for good (SR3 p.178${healing ? ', p.194' : ''}).`;
+}
+
+/** One object, so callers (and the mutation suite) go through a patchable method. */
+export const SpellDuration = { PERMANENT_BASE_TURNS, drainLetter, permanentTurns, durationKind, durationExplain };

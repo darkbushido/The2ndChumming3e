@@ -23,7 +23,7 @@
       "availability": "1/24hrs",
       "streetIndex": "1",
       "bookPage": "cc.82",
-      "description": "<p><strong>Notes:</strong> 1 RC for one user only, Available at GM option</p>",
+      "description": "<p><strong>Notes:</strong> 1 RC for one user only, Available at GM option</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.82): A grip fitted to one person: −1 recoil for them, nothing for anyone else.</p><p><strong>In this system:</strong> Automated: none. By hand: the GM gives the fitted owner 1 extra RC (or −1 recoil) in the target-number window.</p></div>",
       "modFor": "weapon",
       "legality": "Legal"
     }

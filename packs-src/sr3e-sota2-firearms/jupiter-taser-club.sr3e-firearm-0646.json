@@ -24,7 +24,8 @@
       "hands": 1,
       "smartgun": false,
       "laserSight": false,
-      "legality": "4-V"
+      "legality": "4-V",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SotA2064 p.98): A stun baton with a built-in one-shot taser for a ranged zap. A taser: a Stun weapon; a hit also stuns the target for a number of Combat Turns. Damage 10S stun/8S stun; fires single-shot; holds -/1; Concealability 4. One hand.</p><p><strong>In this system:</strong> Automated: a hit stuns the target. Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Tasers). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

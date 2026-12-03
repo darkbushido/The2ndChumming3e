@@ -23,7 +23,7 @@
       "availability": "2/24hrs",
       "streetIndex": ".75",
       "bookPage": "cc.35",
-      "description": "<p><strong>Notes:</strong> for SMG or smaller weapons</p>",
+      "description": "<p><strong>Notes:</strong> for SMG or smaller weapons</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.34): RC 1 for SMG-sized and smaller guns. Concealability −1.</p><p><strong>In this system:</strong> Automated: installed on a gun (🔧 list), its RC is added to the gun's recoil compensation in the fire dialog. By hand: the Concealability change (edit the gun).</p></div>",
       "modFor": "weapon",
       "legality": "Legal",
       "modifiers": [

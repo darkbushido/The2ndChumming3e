@@ -20,10 +20,10 @@
       "rating": null,
       "cost": 0,
       "weight": 0,
-      "availability": "(Rating+1)/72 hrs",
-      "streetIndex": "2",
+      "availability": "(Rating+2)/72 hrs",
+      "streetIndex": "3",
       "bookPage": "mat.169",
-      "description": "<p>Cost Rating×1000¥ — by rating; set the cost for the rating bought.</p><p><strong>Legal:</strong> Legal</p>",
+      "description": "<p><strong>Price:</strong> by formula, not a flat figure — Rating × 1,000¥ (Matrix p.169). Cost is left at 0; work it out for the Rating you buy.</p><p><strong>Legal:</strong> Legal</p>",
       "legality": "Legal"
     }
   },

@@ -13,7 +13,7 @@
       "seating": 0,
       "stallSpeed": 60,
       "bookPage": "r3.175",
-      "notes": "Remote-Control Interface, Rigger Adaptation, External Fixed Hardpoint, Vindicator Minigun | Alt-mode Speed/Accel: 60(1620)/75",
+      "notes": "Remote-Control Interface, Rigger Adaptation, External Fixed Hardpoint, Vindicator Minigun | Alt-mode Speed/Accel: 60(1620)/75\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.175): A drone — a remote-controlled or autonomous vehicle. As printed: Handling 3, Speed 1620, Accel 75, Body 3, Armor 4, Signature 5, Pilot 4, Sensor 4, Cargo 5, Load 25. Cost 195,000¥, availability 16/16days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of a Driving Test (SR3 p.134), Body and Armor resist damage, Signature and Sensor feed the sensor tests, installed mods (Mods tab) raise the stats. By hand: who is controlling it (a rigger on the remote-control deck, or its own Pilot rating) and the damage track — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

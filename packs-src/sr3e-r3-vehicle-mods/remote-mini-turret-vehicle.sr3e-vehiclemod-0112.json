@@ -14,7 +14,7 @@
       "cfCost": "4",
       "load": "25kg",
       "bookPage": "r3.141",
-      "description": "",
+      "description": "<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R pp.141-142): A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the \"Remote\" kinds). Recoil is halved, with no heavy-weapon double; Signature −1. Its size sets its hardpoints and Weapon Value. Anti-air turrets elevate to 75°; pop-up ones stay hidden until raised (a Complex Action) at one less Weapon Value.</p><p><strong>In this system:</strong> Automated: a weapon on the vehicle links to its mount (the weapon's Mount field); a firearm on it gets the mount's recoil handling in the fire dialog; external fixed mounts and turrets take −1 off the vehicle's Signature. By hand: an internal mount's or pop-up turret's −1 while deployed, and vehicle-weapon recoil (TODO 282).</p></div>",
       "rating": null,
       "modFor": "vehicle",
       "legality": "Legal",

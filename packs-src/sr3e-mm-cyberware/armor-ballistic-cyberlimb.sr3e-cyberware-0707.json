@@ -18,7 +18,7 @@
       "bookPage": "mm.36",
       "grade": "Standard",
       "rating": 1,
-      "description": "+1 BAL, ECU: 0.5, Conceal: -0.5",
+      "description": "+1 BAL, ECU: 0.5, Conceal: -0.5\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Armour or reinforcement worn inside the body. Its ballistic/impact rating stacks with worn armour in the normal layering, and bone lacing also adds to unarmed damage. <em>(M&amp;M p.36)</em></p><p><strong>In this system:</strong> Automated: Essence 0 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
       "modFor": "cyberlimb"
     },
     "effects": []

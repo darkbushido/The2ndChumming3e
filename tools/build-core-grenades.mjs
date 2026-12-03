@@ -35,6 +35,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, unlinkSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { WeaponDescriptions } from '../scripts/data/weapon-descriptions.mjs';
 import { MiniGrenade } from '../scripts/data/mini-grenade.mjs';
 import { defaultImage } from '../scripts/data/item-icons.mjs';
 
@@ -175,14 +176,19 @@ function buildDoc(row) {
   };
 }
 
+const fillWeapon = doc => { const d = WeaponDescriptions.fixItem(doc); if (d) doc.system.description = d['system.description']; return doc; };
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const fileNameFor = doc => `${slug(doc.doc.name)}.${doc.doc._id}.json`;
 
 /** The pieces, on an object so a test (and a mutant) can reach them. */
-export const CoreGrenades = { ROWS, buildDoc, buildMiniDoc, hasMini, fileNameFor };
+export const CoreGrenades = {
+  ROWS, hasMini, fileNameFor,
+  buildDoc: (...a) => { const d = buildDoc(...a); fillWeapon(d.doc); return d; },
+  buildMiniDoc: (...a) => { const d = buildMiniDoc(...a); fillWeapon(d.doc); return d; },
+};
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const files = docs => new Map(docs.map(d => [CoreGrenades.fileNameFor(d), JSON.stringify(d, null, 2) + '\n']));
+  const files = docs => new Map(docs.map(d => [CoreGrenades.fileNameFor(d), JSON.stringify((fillWeapon(d.doc), d), null, 2) + '\n']));
   const packs = [
     [DIR,      files(CoreGrenades.ROWS.map(CoreGrenades.buildDoc))],
     [AMMO_DIR, files(CoreGrenades.ROWS.filter(CoreGrenades.hasMini).map(CoreGrenades.buildMiniDoc))],

@@ -10,11 +10,12 @@
     "flags": {
       "The2ndChumming3e": {
         "generatedBy": "build-default-gear",
-        "upstreamCategory": "Ammunition"
+        "upstreamCategory": "Ammunition",
+        "clipConceal": true
       }
     },
     "system": {
-      "concealability": "8",
+      "concealability": "3",
       "damage": "-",
       "ammoType": "regular",
       "loadMechanism": "c",
@@ -28,7 +29,8 @@
       "streetIndex": "3",
       "bookPage": "cc.38",
       "notes": "<p>Glazer rounds — a type this system does not model; its rules are the GM's (cc.38).</p>",
-      "legality": "3-M"
+      "legality": "3-M",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.38): +2 Power, and +1 Damage Level against the unarmoured. Against armour its Power is cut by double the best armour rating. Barrier and vehicle ratings are doubled. This pack entry: 60 rounds per clip.</p><p><strong>In this system:</strong> Its special effect is not a type this system models, so the GM applies it by hand. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

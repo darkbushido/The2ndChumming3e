@@ -19,7 +19,8 @@
       "bookPage": "cc.14",
       "notes": "",
       "hands": 1,
-      "legality": "Legal"
+      "legality": "Legal",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.14): A thrown net: a Throwing Test against Dodge; the target is trapped if successes reach half Quickness; Barrier 6 to cut free. A projectile or thrown weapon. Damage None; Concealability 2.</p><p><strong>In this system:</strong> By hand: the entanglement. Roll it from the sheet (Projectile Weapons): the target-number window adds range and visibility. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/thrown-net.svg"

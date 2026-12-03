@@ -14,7 +14,7 @@
       "target": "W(R)",
       "bookPage": "mits.140",
       "damage": "",
-      "description": ""
+      "description": "<p><strong>What it does.</strong> Single-target Deadly Physical damage against one specific race or species (e.g. Slay Ork). Standard damage staging. A separate spell per race/species. Resistance: Standard (Willpower). <em>· MitS p.140</em></p>\n<p><strong>How it resolves.</strong> <strong>Mana spell</strong> — affects living and magical beings only, never objects or machines. <strong>Range</strong>: Line of sight — anyone you can see. Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against the target's Willpower. Pick the Damage Level as you cast. The target resists with Willpower against TN = Force — no armour, no Combat Pool. Each 2 net successes stage the damage up one level; 0 net, no effect (SR3 p.191).</p>\n<p><strong>Duration.</strong> Instant — it happens this action and is over; what it did (damage, a knockdown) stays. Nothing to hold (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code -1(D): resist with Willpower against TN ⌊Force ÷ 2⌋ − 1; the Drain is Deadly. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Each target gets a Resist Spell button; the card stages the damage and offers Assign Damage — the GM still ticks the boxes. Nothing is applied by itself.</p>"
     },
     "effects": []
   },

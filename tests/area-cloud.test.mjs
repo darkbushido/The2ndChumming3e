@@ -138,7 +138,7 @@ export async function run(t) {
   t.ok('wind moves the end round and deletes a cloud with none left', /AreaEffect\.shiftExpiry\(region\.getFlag\(NS, 'expiresRound'\)/.test(actor) && /if \(res\.ended\) \{\s*await region\.delete\(\)/.test(actor));
   t.ok('the ranged TN window is offered the smoke row', /smoke:\s+await game\.sr3e\.SR3EActor\.smokeOffer\(actor, \[targetActor\]\)/.test(item));
   t.ok('…and a spell cast too', /smoke:\s+await game\.sr3e\.SR3EActor\.smokeOffer\(actor, isAoE \? \[\] : targetActors\)/.test(item));
-  t.ok('…as a PRESELECTED, editable option — never forced', /c === smokeCond \? ' selected'/.test(item));
+  t.ok('…as a PRESELECTED, editable option — never forced', /c === startCond \? ' selected'/.test(item) && /preCondition\(lightCond, smokeCond,/.test(item));   // smoke reaches startCond via preCondition (TODO 325)
   t.ok('smoke is read from the token against the Region\'s own shapes', /AreaShape\.contains\(c\.shapes, p\)/.test(actor));
   t.ok('each token in a gas cloud gets its own card', /for \(const h of hits\) afterCard\.push\(\(\) => SR3EActor\.postGasExposureCard\(h\.actor, toxin/.test(actor));
   t.ok('…whose button opens the toxin soak: Body, no armour, Power 6S', /noArmor: true, noArmorNote: `\$\{p\.toxin\}/.test(actor));

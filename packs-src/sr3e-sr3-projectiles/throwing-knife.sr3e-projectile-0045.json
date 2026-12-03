@@ -19,7 +19,8 @@
       "bookPage": "sr3.276",
       "notes": "",
       "hands": 1,
-      "legality": "8-D"
+      "legality": "8-D",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.276): A balanced knife thrown with Throwing Weapons: (STR)L, Concealability 9. Throwing knives, thrown with Throwing Weapons. Damage (STR)L; Concealability 9.</p><p><strong>In this system:</strong> Roll it from the sheet (Throwing Weapons): the target-number window adds range and visibility. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/thrown-knife.svg"

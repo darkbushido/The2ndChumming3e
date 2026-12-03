@@ -44,12 +44,14 @@ import { SR3EWard } from './documents/SR3EWard.js';
 import { SR3EVehicleChase } from './SR3EVehicleChase.js';
 import { SR3ECollision } from './SR3ECollision.js';
 import { SR3EConcealment } from './SR3EConcealment.js';
+import { SR3EVisibleThreat, THREAT_FLAG } from './SR3EVisibleThreat.js';
 import { SR3EItemMods } from './SR3EItemMods.js';
 import { SR3EDesignImport } from './SR3EDesignImport.js';
 import { SR3ELegwork } from './SR3ELegwork.js';
 import { SR3EMIJI } from './SR3EMIJI.js';
 import { SR3EClocks } from './SR3EClocks.js';
 import { SR3EVehicleDesigner } from './SR3EVehicleDesigner.js';
+import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
 import { SR3EOrders } from './SR3EOrders.js';
 import { SR3EMeetContact } from './SR3EMeetContact.js';
 import { SR3EGenericNpc } from './SR3EGenericNpc.js';
@@ -71,6 +73,8 @@ import { Hands } from './data/hands.mjs';
 import { SR3ESourceBooks } from './SR3ESourceBooks.js';
 import { SR3EStatusEffects } from './SR3EStatusEffects.js';
 import { SR3EOpenSteps } from './SR3EOpenSteps.js';
+import { SR3EHostRun } from './SR3EHostRun.js';   // TODO 120 — the Defragged host run
+import { SR3EHostMap } from './SR3EHostMap.js';   // TODO 307 — the visual host map
 import { OpenSteps } from './data/open-steps.mjs';
 import { CyberWeapons } from './data/cyber-weapons.mjs';
 import { RiggerShock } from './data/rigger-shock.mjs';
@@ -150,7 +154,9 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EOrders, SR3ESenses, TokenSenses };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ESenses, TokenSenses, SR3EVisibleThreat };
+  game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
+  game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
 
   // TODO 260: name an actor on a card by actorRef (a token actor's uuid, else its id) and read it back with
   // actorFrom (a plain id resolves exactly as game.actors.get did). An unlinked token's actor shares its sidebar
@@ -465,6 +471,11 @@ Hooks.once('ready', async () => {
       name: 'SR3E Vehicle Designer',               // TODO 287
       path: 'scripts/macros/vehicle-designer.js',
       img:  'icons/svg/wing.svg',
+    },
+    {
+      name: 'SR3E Deck Designer',                 // TODO 322 / 323
+      path: 'scripts/macros/deck-designer.js',
+      img:  'icons/svg/circuit.svg',
     },
     {
       name: 'SR3E Import Gear Design',            // TODO 298
@@ -2144,6 +2155,7 @@ Hooks.on('updateCombat', async (combat, changed) => {
   if (!('turn' in changed) && !('round' in changed) && !(f && 'queueIndex' in f)) return;
   const actor = combat.combatant?.actor;
   if (!actor || (actor.type !== 'ic' && actor.type !== 'agent')) return;
+  if (SR3EHostRun.current(combat)) return;   // a host run posts its own, fuller IC card (TODO 120)
   const key = `${combat.id}|${combat.round}|${combat.flags?.The2ndChumming3e?.queueIndex ?? combat.turn}|${combat.combatant.id}`;
   if (key === _lastICPrompt) return;
   _lastICPrompt = key;
@@ -2158,6 +2170,16 @@ Hooks.on('updateCombat', async (combat, changed) => {
   });
 });
 
+/* 🗺 The host map redraws live when the host, its IC or a decker on it changes (TODO 307). */
+Hooks.on('updateActor', (actor, changed) => SR3EHostMap.onActorUpdate(actor, changed));
+
+/* 💻 The host run (TODO 120): on a Matrix icon's turn in a run, the active GM posts its run card. */
+Hooks.on('updateCombat', async (combat, changed) => {
+  const f = changed.flags?.The2ndChumming3e;
+  if (!('turn' in changed) && !('round' in changed) && !(f && ('queueIndex' in f || 'hostRun' in f))) return;
+  await SR3EHostRun.postTurnCard(combat);
+});
+
 // 🛠 Design a vehicle — the Actors directory header, for everyone (TODO 287; the maintainer, 2026-11-07).
 Hooks.on('renderActorDirectory', (_app, html) => {
   const el = html instanceof HTMLElement ? html : html?.[0];
@@ -2170,6 +2192,46 @@ Hooks.on('renderActorDirectory', (_app, html) => {
   const header = el.querySelector('.directory-header .header-actions') ?? el.querySelector('.directory-header');
   if (header) header.appendChild(b);
   else el.prepend(b);
+});
+
+// 💻 Design a deck / 📀 Write a program — the Actors directory header, for everyone (TODO 322 / 323; the maintainer, 2026-11-24).
+Hooks.on('renderActorDirectory', (_app, html) => {
+  const el = html instanceof HTMLElement ? html : html?.[0];
+  if (!el || el.querySelector('.sr3e-design-deck-btn')) return;
+  const header = el.querySelector('.directory-header .header-actions') ?? el.querySelector('.directory-header');
+  for (const [cls, label, fn] of [['sr3e-design-deck-btn', '💻 Design a deck', 'openDeck'], ['sr3e-program-calc-btn', '📀 Write a program', 'openProgram']]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = cls;
+    b.textContent = label;
+    b.addEventListener('click', () => SR3EDeckDesigner[fn]());
+    if (header) header.appendChild(b);
+    else el.prepend(b);
+  }
+});
+
+// 💻 ✅ Charge & create / 🎁 Create free, and 📀 Create program — the GM's (TODO 322 / 323: the GM approves).
+Hooks.on('renderChatMessageHTML', (message, html) => {
+  const mid = message.id;
+  for (const [sel, key, run] of [
+    ['.sr3e-deck-create-btn', 'deckcreate', (pl, btn) => SR3EDeckDesigner.createDeck(pl, { charge: btn.dataset.charge === '1' })],
+    ['.sr3e-program-create-btn', 'progcreate', pl => SR3EDeckDesigner.createProgram(pl)],
+  ]) {
+    html.querySelectorAll(sel).forEach(btn => {
+      if (!_checkBtn(btn, mid, key, 0)) return;   // one deck per card: ✅ and 🎁 share index 0
+      const pl = _payload(btn);
+      if (!pl) return;
+      if (!game.user.isGM) return _denyBtn(btn, 'The GM approves this.');
+      btn.addEventListener('click', async event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!_claimBtn(btn, mid, key, 0)) return;
+        html.querySelectorAll(sel).forEach(b => { b.disabled = true; });
+        const ok = await run(pl, btn);
+        if (ok === false) { _usedButtons.delete(`${mid}|${key}|0`); html.querySelectorAll(sel).forEach(b => { b.disabled = false; }); }
+      });
+    });
+  }
 });
 
 // 📥 Import a design from the web gear designer — the Items directory header, for everyone (TODO 298).
@@ -2358,6 +2420,15 @@ async function _sr3eQuickAttack(actor) {
   if (item) _sr3eFireWeapon(item);
 }
 
+// Token HUD: core's enter/exit combat toggle moves to the LEFT column (maintainer, 2026-11-24) — away from
+// Target and Attack, which stay together on the right. Moved, not copied: core's own click handler goes with it.
+Hooks.on('renderTokenHUD', (_hud, html) => {
+  const el = html instanceof HTMLElement ? html : html?.[0];
+  const toggle = el?.querySelector('.col.right [data-action="combat"]');
+  const left = el?.querySelector('.col.left');
+  if (toggle && left) left.appendChild(toggle);
+});
+
 // Token HUD: add an Attack button on owned character/npc tokens.
 Hooks.on('renderTokenHUD', (hud, html) => {
   const actor = hud.object?.actor;
@@ -2372,7 +2443,9 @@ Hooks.on('renderTokenHUD', (hud, html) => {
   btn.dataset.tooltip = 'Attack with a weapon';
   btn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); _sr3eQuickAttack(actor); });
 
-  const col = el.querySelector('.col.left') ?? el.querySelector('.col.right') ?? el;
+  // Attack sits in the RIGHT column with core's Target — the opposite side from the enter/exit combat
+  // toggle (moved left above), so the two are never mis-clicked for each other (maintainer, 2026-11-24).
+  const col = el.querySelector('.col.right') ?? el.querySelector('.col.left') ?? el;
   col.appendChild(btn);
 
   // Riggers (have Small Unit Tactics / Vehicle Tactics) get an IVIS Test button.
@@ -3042,6 +3115,16 @@ Hooks.on('renderSettingsConfig', (_app, html) => {
 // ⚠ No "[N]" in a compendium window (TODO 261): a rated item is ONE document there, its level picked on the
 // item sheet or when bought, so the stored level of a collapsed document means nothing in a list. (A
 // `renderCompendium` hook used to append it; it is gone on purpose — tests/mod-ratings.test.mjs.)
+
+// 👁 Scan for threats (TODO 321): the whispered scan card draws its rings on THIS client (owners + GM only receive it).
+Hooks.on('createChatMessage', message => {
+  const scan = message.getFlag('The2ndChumming3e', THREAT_FLAG);
+  if (scan) SR3EVisibleThreat.draw(scan);
+});
+Hooks.on('canvasTearDown', () => SR3EVisibleThreat.clear());
+Hooks.on('renderChatMessageHTML', (message, html, _data) => {
+  html.querySelectorAll('.sr-threat-clear-btn').forEach(btn => btn.addEventListener('click', () => SR3EVisibleThreat.clear()));
+});
 
 Hooks.on('renderChatMessageHTML', (message, html, _data) => {
   const mid = message.id;
@@ -4261,6 +4344,41 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     });
   });
 
+  // 💻 The host run's cards (TODO 120). An icon's action ROLLS, so exactly one user: the decker's decider; IC → the GM.
+  html.querySelectorAll('.sr-hostrun-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'hostrun', i)) return;
+    const p = _payload(btn);
+    const icon = actorFrom(p?.actorId);
+    const isIC = icon?.type === 'ic' || icon?.type === 'agent';
+    if (isIC ? !game.user.isGM : !_isDecider(p)) return _denyBtn(btn, isIC ? 'Only the GM acts for IC.' : 'Not your icon.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'hostrun', i)) return;
+      await SR3EHostRun.act(btn);
+    });
+  });
+  // 🗺 "Open the host map", posted by the GM to the table (TODO 307). Read-only, so anyone may open it, any number of times.
+  html.querySelectorAll('.sr-hostmap-open-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'hostmapopen', i)) return;
+    btn.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      SR3EHostMap.open(_payload(btn)?.hostId);
+    });
+  });
+  // …and what a Logon / Terminate Session result offers: Enter, Leave, or the Dumpshock card.
+  html.querySelectorAll('.sr-hostrun-after-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'hostrunafter', i)) return;
+    if (!_mine(_payload(btn))) return _denyBtn(btn, 'Not your icon.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'hostrunafter', i)) return;
+      await SR3EHostRun.after(btn);
+    });
+  });
+
   // Matrix combat — the GM marks an icon crashed → Overwatch / Suppression (TODO 128)
   html.querySelectorAll('.sr-icon-crash-btn').forEach((btn, i) => {
     if (!_checkBtn(btn, mid, 'iconcrash', i)) return;
@@ -4373,7 +4491,9 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
 
       if (toCreate.length && game.combat) {
         const created = await game.combat.createEmbeddedDocuments('Combatant', toCreate);
-        await SR3EActor.rollTriggeredICInitiative(game.combat, created);
+        // The card's offset field (TODO 128) — the GM may have edited it.
+        const offsetInput = btn.closest('.sr-roll-card')?.querySelector('.sheaf-ic-offset');
+        await SR3EActor.rollTriggeredICInitiative(game.combat, created, offsetInput ? offsetInput.value : null);
       }
       if (newAlert !== null) {
         await host.update({ 'system.alertCount': newAlert });

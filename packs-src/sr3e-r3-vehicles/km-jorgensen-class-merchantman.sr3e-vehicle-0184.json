@@ -12,7 +12,7 @@
       "availability": "-",
       "bookPage": "r3.186",
       "seating": 0,
-      "notes": "Crane (5000 kg), 25 Basic Living Amenities | Alt-mode Speed/Accel: 25(10)/1 | Alt-mode Sig/Autonav: 2(2)/3 | Alt-mode Cargo/Load: 300000[3000 PS]/1999440[37500 PS] | Alt-mode Pilot/Sensor: -/1(1)",
+      "notes": "Crane (5000 kg), 25 Basic Living Amenities | Alt-mode Speed/Accel: 25(10)/1 | Alt-mode Sig/Autonav: 2(2)/3 | Alt-mode Cargo/Load: 300000[3000 PS]/1999440[37500 PS] | Alt-mode Pilot/Sensor: -/1(1)\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.186): A ship. As printed: Handling 5, Speed 25, Accel 1, Body 7, Armor 0, Signature 2, Autonav 3, Sensor 1, Cargo 300000, Load 1999440. Cost 140,000,000¥, availability -.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

@@ -14,7 +14,7 @@
       "cfCost": "0",
       "load": "Body^2*5kg",
       "bookPage": "r3.131",
-      "description": "",
+      "description": "<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.131): +1 Armor a level; every 6 points added worsen Handling by 1. Not on a Body 0 vehicle.</p><p><strong>In this system:</strong> Automated: on a vehicle, it raises the vehicle's effective Armor (and Handling +1 per 6 points added); the stock figure stays the one you typed.</p></div>",
       "rating": 1,
       "modFor": "vehicle",
       "legality": "Legal",

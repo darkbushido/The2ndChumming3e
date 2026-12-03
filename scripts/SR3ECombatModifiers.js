@@ -328,6 +328,62 @@ export function bestVisionKey(v, condition = '') {
     .sort((a, b) => a.mod - b.mod || a.r - b.r)[0]?.k ?? 'normal';
 }
 
+/** The map vision modes (TODO 299, `data/token-senses.mjs` VISION) that have a Visibility Table column. */
+const MODE_COLUMN = { sr3eLowLight: 'lowLight', sr3eThermographic: 'thermo' };
+const NO_COLUMN   = { sr3eUltrasoundVision: 'Ultrasound', sr3eAstral: 'Astral sight' };
+
+/**
+ * The vision row the token's ACTIVE map mode means · TODO 325 (the maintainer, 2026-12-01: the map and the dice agree).
+ * Low-light / thermo take the natural column when the character has a natural source, else the cybernetic one —
+ * worn goggles are electronic (SR3 p.111). Ultrasound and astral have no p.112 column: Normal, and `modeVisionNote`
+ * says it is the GM's call. No mode (no token on a scene) → null, and the caller keeps `bestVisionKey`.
+ *
+ * @param {string} mode  the token's `sight.visionMode`
+ * @param {object} v     `detectVision(actor)`
+ * @returns {string|null} a key of SR3E_VISION_TYPES
+ */
+function _modeVisionKey(mode, v) {
+  if (!mode) return null;
+  const column = MODE_COLUMN[mode];
+  if (!column) return 'normal';
+  const natural = (v?.natural ?? []).some(n => n.column === column);
+  return SR3E_VISION_TYPES.find(t => t.column === column && t.natural === natural)?.key ?? 'normal';
+}
+
+/** The 👁 note for a mode with no Visibility Table column (TODO 325), else ''. */
+export function modeVisionNote(mode) {
+  return NO_COLUMN[mode] ? `${NO_COLUMN[mode]} on the map — the Visibility Table (p.112) has no column for it; GM's call.` : '';
+}
+
+/** The pre-selected vision row: the token's map mode when there is one, else the best eyes for the condition. */
+export function preVisionKey(v, condition = '', mode = '') {
+  return MapSight.modeVisionKey(mode, v) ?? (v ? bestVisionKey(v, condition) : 'normal');
+}
+
+/**
+ * The Visibility condition the light on the TARGET's square suggests · TODO 325 (SR3 p.112): no light → Full Darkness,
+ * dim → Partial Light, bright → not impaired ('').
+ * @param {'dark'|'dim'|'bright'|''} light
+ */
+export function lightCondition(light) {
+  return light === 'dark' ? 'Full Darkness' : light === 'dim' ? 'Partial Light' : '';
+}
+
+/**
+ * The condition to pre-select when smoke (TODO 164) and the light both offer one: whichever is WORSE for the
+ * pre-selected eyes (the maintainer, 2026-12-01); a tie keeps the smoke, whose note explains it.
+ */
+function _preCondition(lightCond = '', smokeCond = '', visionKey = 'normal') {
+  if (!lightCond) return smokeCond;
+  if (!smokeCond) return lightCond;
+  return visibilityModifier(lightCond, visionKey) > visibilityModifier(smokeCond, visionKey) ? lightCond : smokeCond;
+}
+
+/** TODO 325's rules on one object, so a mutant can replace them (tests/mutants.mjs). */
+export const MapSight = { modeVisionKey: _modeVisionKey, preCondition: _preCondition };
+export const modeVisionKey = (mode, v) => MapSight.modeVisionKey(mode, v);
+export const preCondition  = (l, s, k) => MapSight.preCondition(l, s, k);
+
 /** Escape text for interpolation into window markup — actor and item names are free text. */
 export function escapeHTML(s) {
   return String(s ?? '').replace(/[&<>"']/g,

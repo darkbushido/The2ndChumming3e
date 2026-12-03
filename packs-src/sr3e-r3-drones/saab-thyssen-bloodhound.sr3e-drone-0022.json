@@ -12,7 +12,7 @@
       "availability": "2/48hrs",
       "seating": 0,
       "bookPage": "r3.173",
-      "notes": "Remote-Control Interface, Rigger Adaptation, Amphibious Operation 1, Mechanical Arm(STR 6 Cybersquirt Implant), Special Storage Area(Liquid Tank 10 liters 1 CF), Special Machinery(HAZMAT Sensors)",
+      "notes": "Remote-Control Interface, Rigger Adaptation, Amphibious Operation 1, Mechanical Arm(STR 6 Cybersquirt Implant), Special Storage Area(Liquid Tank 10 liters 1 CF), Special Machinery(HAZMAT Sensors)\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.173): A drone — a remote-controlled or autonomous vehicle. As printed: Handling 3, Speed 90, Accel 6, Body 2, Armor 0, Signature 4, Pilot 2, Sensor 4, Cargo 2, Load 5. Cost 23,500¥, availability 2/48hrs.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of a Driving Test (SR3 p.134), Body and Armor resist damage, Signature and Sensor feed the sensor tests, installed mods (Mods tab) raise the stats. By hand: who is controlling it (a rigger on the remote-control deck, or its own Pilot rating) and the damage track — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

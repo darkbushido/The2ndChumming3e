@@ -10,11 +10,12 @@
     "flags": {
       "The2ndChumming3e": {
         "generatedBy": "build-default-gear",
-        "upstreamCategory": "Ammunition"
+        "upstreamCategory": "Ammunition",
+        "clipConceal": true
       }
     },
     "system": {
-      "concealability": "8",
+      "concealability": "6",
       "damage": "-",
       "ammoType": "apds",
       "loadMechanism": "c",
@@ -28,7 +29,8 @@
       "streetIndex": "4",
       "bookPage": "sr3.281",
       "notes": "",
-      "legality": "3-M"
+      "legality": "3-M",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. This pack entry: 32 rounds per clip.</p><p><strong>In this system:</strong> Automated: halves the target's Ballistic on the soak when this type is the loaded round. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

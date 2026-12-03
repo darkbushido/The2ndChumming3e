@@ -12,7 +12,7 @@
       "availability": "27/27 days",
       "bookPage": "r3.188",
       "seating": 4,
-      "notes": "Water & Engine EnviroSeal, Life Support (100 man-hours), 8 Basic Living Amenities | Alt-mode Speed/Accel: 50(30)/3(4) | Alt-mode Sig/Autonav: (8(8)/6(4))/2 | Alt-mode Cargo/Load: 26[198 PS]/575[1200 PS] | Alt-mode Pilot/Sensor: -/1(1)",
+      "notes": "Water & Engine EnviroSeal, Life Support (100 man-hours), 8 Basic Living Amenities | Alt-mode Speed/Accel: 50(30)/3(4) | Alt-mode Sig/Autonav: (8(8)/6(4))/2 | Alt-mode Cargo/Load: 26[198 PS]/575[1200 PS] | Alt-mode Pilot/Sensor: -/1(1)\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.188): A powered boat. As printed: Handling 4, Speed 50, Accel 3, Body 6, Armor 2, Signature 0, Autonav 6, Sensor 1, Cargo 26, Load 575. Seats 4. Cost 546,000¥, availability 27/27 days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

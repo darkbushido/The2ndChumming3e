@@ -23,7 +23,7 @@
       "availability": "3/72hrs",
       "streetIndex": "1",
       "bookPage": "sr3.296",
-      "description": "<p><strong>Type:</strong> Juk<br><strong>Memory:</strong> 12</p>",
+      "description": "<p><strong>Type:</strong> Juk<br><strong>Memory:</strong> 12</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.296): A rack that holds several skillsofts at once; the number is its capacity in Mp. Each chip must be slotted before the wearer can use it.</p><p><strong>In this system:</strong> Automated: a chip is gear — price, weight (carried), Availability and Legality; its Rating is stored. By hand: whether the chip is slotted, and what its skill or knowledge lets the character do — the GM applies it.</p></div>",
       "legality": "Legal"
     }
   },

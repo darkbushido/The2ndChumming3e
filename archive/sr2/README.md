@@ -46,3 +46,11 @@ stored edition that is not in it, and the setting offers only playable editions.
    edition difference, not necessarily an error.
 6. Update the tests that pin counts (`pack-sources`, `hands`, `gyro`, `fan-content`, `default-gear`) — each
    carries a comment naming the SR3-only figure and the SR2-inclusive one it replaced.
+
+## Parked later
+
+- **Dataline XMT Tap** (2026-11-30, the 0.9.2 rules check): not on SR3 p.292 (only the Dataline Tap is) and in no 3rd-edition
+  book of the library, so it is a 2nd-edition item. The document is in `packs-src/sr3e-sr2-gear/` here and its rated-family
+  level table (levels 1-10) in `dataline-xmt-tap.levels.json`; `tools/build-default-gear.mjs` drops the upstream rows
+  (`BOOK_FIXES`, `drop: true`) so it is not regenerated. No migration — worlds keep their copies. To restore, move the file
+  back, put the record back under `gear|Dataline XMT Tap` in `tools/data/collapsed-mods.json`, and remove the drop row.
