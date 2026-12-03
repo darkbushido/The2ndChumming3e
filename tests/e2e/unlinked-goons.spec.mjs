@@ -98,16 +98,15 @@ test.describe('unlinked goons keep their own wounds and statuses (TODO 260)', ()
     await decl.locator('input[name="dodge-choice"][value="none"]').check();
     await decl.getByRole('button', { name: /^confirm$/i }).click();
 
-    await player3.page.locator(`${CHAT_LOG} .sr-soak-btn`).last().waitFor({ timeout: 30_000 });
+    // No dodge → the Resist Damage roll card comes straight up (no 🛡 Resist step first).
+    await player3.page.locator(`${CHAT_LOG} .sr-soak-roll-btn`).last().waitFor({ timeout: 30_000 });
     // The resistance card names the TOKEN — the payload is Alpha's uuid, not the shared actor id.
     const ref = await player3.page.evaluate(() => {
-      const b = [...document.querySelectorAll('#chat .sr-soak-btn')].at(-1);
+      const b = [...document.querySelectorAll('#chat .sr-soak-roll-btn')].at(-1);
       const p = JSON.parse(b.dataset.payload ?? '{}');
-      return p.targetActorId ?? p.actorId ?? '';
+      return p.actorId ?? '';   // what _payloadActorId resolves first
     });
-    expect(ref, 'the card must carry the token actor\'s uuid').toMatch(/Token\./);
-    await clickNewestChatButton(player3.page, '.sr-soak-btn');
-    await player3.page.locator(`${CHAT_LOG} .sr-soak-roll-btn`).last().waitFor({ timeout: 30_000 });
+    expect(ref, 'the card must carry the token actor’s uuid').toMatch(/Token\./);
     await setNewestChatField(player3.page, 'sr-soak-body', 1);
     await setNewestChatField(player3.page, 'sr-soak-cp', 0);
     await clickNewestChatButton(player3.page, '.sr-soak-roll-btn');

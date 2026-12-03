@@ -326,11 +326,11 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
       const a = game.actors.getName('__TEST Ledger Shooter');
       await a.updateEmbeddedDocuments('Item', a.items.filter(i => ['firearm', 'melee'].includes(i.type))
         .map(i => ({ _id: i.id, 'system.ready': false })));
-      await a.sheet.render(true);
+      a.sheet.render(true);   // not awaited: a render promise outlives the evaluate and gets GC'd
     });
-    const sheet = player2.page.locator('.application.sheet', { hasText: SHOOTER }).first();
+    const sheet = player2.page.locator('.application.sheet.actor, .application.sheet:has([data-tab="weapons"])').filter({ hasText: SHOOTER }).first();
     await sheet.waitFor({ state: 'visible', timeout: 20_000 });
-    await player2.page.evaluate(async () => { const s = game.actors.getName('__TEST Ledger Shooter').sheet; s._activeTab = 'weapons'; await s.render(true); });
+    await player2.page.evaluate(async () => { const s = game.actors.getName('__TEST Ledger Shooter').sheet; s._activeTab = 'weapons'; s.render(true); });
     const logBefore = (await ledger(janitor.page, combatId)).log.length;
     const toggle = async name => {
       const id = await player2.page.evaluate(n => game.actors.getName('__TEST Ledger Shooter').items.getName(n).id, name);
