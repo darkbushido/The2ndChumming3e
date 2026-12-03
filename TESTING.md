@@ -3407,6 +3407,12 @@ copy is fine. Note the world's current `matrixRuleset` and restore it afterwards
 `modifiers`. A character with an Ares Predator (or any firearm) and Cybereyes; a Gas Vent II and a Smartgun, external from
 the gear compendium; a second user (Player2) owning the character.
 
+- [x] **Automated — `tests/e2e/mods-installed.spec.mjs`** (2026-12-03, as Player2): Gas Vent from the compendium on Barrel
+      (RC 1; Level 3 → RC 3, the gun's own RC unchanged); a Smartlink moved from the inventory (gone from it, smartgun flag on);
+      a Silencer warned about the full barrel mount and installed (`wants: Barrel`); Chemical Seal warned "a mod for armour";
+      ⏏ back to the inventory; 🗑 through the confirm; the gun copied to another actor keeps its mods; a GM-only world item's
+      mod not owned and its sheet not editable by Player2, whose install returns false. **Still by hand:** the 🔧 chip and
+      tooltips, the fire dialog, Vision climbs, the world-item / unlinked-token copies, dragging a gun over a gun.
 - [ ] **Install from the compendium:** open the Predator's sheet; **Installed mods** says "Nothing installed". Drag Gas Vent II
       from the compendium onto that section → it is listed (mount **Barrel**), the inventory does NOT gain a Gas Vent.
 - [ ] **Changes:** ✎ the Gas Vent → its sheet says "🔧 Installed in Ares Predator". **+ Add a change** → Recoil Compensation 2.
@@ -3526,6 +3532,7 @@ GM approves target numbers (`gmApprovesTN` on).
 **Full restart** (cyberware gained `ecu`). A character with an Obvious Cyberarm, Eyes, Cyber Replacement and a few Cyberlimb Mods
 and eye options (loose).
 
+- [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: the eyes hold .5 (Standard) / .25 (Delta); two options use .4 / .2.
 - [ ] **The arm's sheet:** "Holds (ECU)" blank with placeholder 10; Installed mods empty, "Holds 0 / 10 ECU". A Synthetic arm → 5;
       a Pair of arms → 20.
 - [ ] **Install** a Smartlink (Internal) (Cyberlimb) from the inventory into the arm → "Holds .5 / 10 ECU"; its sheet's "Takes (ECU)"
@@ -3548,6 +3555,8 @@ and eye options (loose).
 A character with an Obvious Cyberarm (and a Cyberskull for the VCR line). Each bullet: what a loose implant did before still
 works, and the same implant **built in** now does it too.
 
+- [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: a Spur built into an Obvious Cyberarm gets a melee CYB entry; ⏏ leaves
+      at most one. The other bullets are still by hand.
 - [ ] **Spur built in:** install a Spur (Cyberlimb Mods) into the arm → the Weapons tab gains "Spur" (melee, CYB) with no ⚔ offer
       row. ⏏ it out → the entry from inside the arm goes, the loose spur's own entry comes back. Delete the arm with the spur in it
       → its spur entry goes. Store the arm → the entry stays (storage is not removal).
@@ -3605,6 +3614,8 @@ works, and the same implant **built in** now does it too.
 
 JS only — F5 is enough.
 
+- [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: a Laser Sight on a Predator II warns "can't be used together (SR3
+      p.281)"; a Bipod on a Remington 750 warns no underbarrel. The TN-window ticks are still by hand.
 - [ ] **Install:** drop a Laser Sight onto a smartgun (an Ares Predator II) → a warning "…can't be used together (SR3 p.281) — only
       the smartlink's −2 counts"; it installs anyway. Drop a Smartgun, external onto a gun with a laser sight → the same warning.
 - [ ] **The GM's TN window:** a smartlinked shooter fires that Predator → Gear has **Smartlink** ticked, **Laser sight** not. Tick
@@ -3617,6 +3628,9 @@ JS only — F5 is enough.
 
 JS only — F5 is enough. Every one of these installs; only the shotgun stock is refused.
 
+- [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: hold-out, revolver, SMG/shotgun silencer vs suppresser, scope on the
+      Ingram 20T; the Enfield stock refused (CC p.83) — a real install returns false, one red notice, nothing added; internal
+      smartgun 450¥, Smartlink-2 675¥. Not covered: fore grip, "Cost typed first", the second scope going Under.
 - [ ] **Hold-out:** drop a Laser Sight onto a Streetline Special → warned "Hold-out pistols cannot mount any accessories (SR3 p.276)".
 - [ ] **Pistol:** a Bipod onto an Ares Predator → warned "…no underbarrel". A Laser Sight onto it → no warning (goes on top).
 - [ ] **Revolver:** a Silencer onto a Ruger Super Warhawk → warned "Revolvers cannot use silencers or sound suppressers".
@@ -3643,6 +3657,7 @@ JS only — F5 is enough.
 
 JS only — F5 is enough. A character with an obvious full cyberarm (10 ECU at standard grade).
 
+- [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: arm capacity 10 / 9 / 8 / 7.5 by grade; the Delta eye (§77g line).
 - [ ] **Grade:** set the arm's Grade to Alpha → its capacity reads 9; Beta → 8; Delta → 7.5. Back to Standard → 10.
 - [ ] **A mod's size is not graded:** with the arm at Delta, install a smartgun link → it still takes its printed ECU.
 - [ ] **Eyes keep the old ruling:** a Delta cybereye → its options still fit as many as a Standard eye's.
@@ -3663,6 +3678,10 @@ JS only — F5 is enough. A character with an obvious full cyberarm (10 ECU at s
 
 JS / CSS only (no restart needed beyond a reload). A vehicle from the packs, e.g. an Ares Roadmaster (Body 5, Cargo 80, Load 2000).
 
+- [x] **Automated — `tests/e2e/vehicle-mods.spec.mjs`** (2026-12-03, as Player2, `VehicleBudget.summary`): CF 0/80, Load 0/2000;
+      ECM + Crash Cages → CF 3, Load 30; Vehicle Armor 3 → 375 kg; Concealed Armor 2 → 6 CF; Cargo 2 / Load 20 → both warnings
+      (passenger room up to 3 CF), nothing blocked; Internal Missile Mount unread; External Hardpoint 10 kg + the mount
+      reminder; seating 0 → no scrape offer. **Still by hand:** chip colours, tooltips, the amber "?".
 - [ ] **Mods tab:** the header reads "CF 0 / 80" and "Load 0 / 2000 kg". Drag in ECM (Vehicle) and Crash Cages (Vehicle) →
       "CF 3 / 80", "Load 30 / 2000 kg"; each row shows its "CF / Load", and the printed text in the tooltip.
 - [ ] **Per point:** Vehicle Armor at rating 3 → Load 375 kg (Body² × 5 a point, R3R p.131); Concealed Armor 2 → 6 CF, 250 kg.
@@ -3751,6 +3770,10 @@ JS only — no restart.
 
 Full restart first (a new `vehiclemod` field), and the packs installed (`npm run packs:install`, Foundry closed).
 
+- [x] **Automated — `tests/e2e/vehicle-design.spec.mjs`** (2026-12-03): the macro and the Actors button exist; Steffi's design —
+      points 0/10/10/1, Nitrous 6 → 330 points, CF 1.5, Load 15; Create as Player2 from step 5 → owned, not a template, the stats
+      of `VehicleDesignActor.values`; the re-save dialog offers Speed ticked, unticked → Speed stays 999. **Still by hand:** the
+      vehicle sheet's 🛠 Design button, the amber over-limit warning, the 0.9.0 Design Cost migration.
 - [ ] **Three ways in:** the Actors directory header shows **🛠 Design a vehicle** (as a player too); the world macro
       **SR3E Vehicle Designer** opens the same window; a vehicle sheet's **🛠 Design** button opens it titled with the vehicle.
 - [ ] **Steffi's Light Strike Vehicle** (pp.109-113): chassis Sand Buggy, plant Gasoline; Off-road Handling − 1, Acceleration + 2,
@@ -3790,6 +3813,9 @@ GM seat plus one player. Full Foundry restart first (two new world settings).
 
 Hot reload is enough (no new fields). §80's two steps not yet walked live (Create as Player2, the re-save offer) fold in here.
 
+- [x] **Automated — `tests/e2e/vehicle-design.spec.mjs`**: Create as Player2 carries Ring Mount ×2 and Nitrous at rating 6; the
+      re-save after deleting a Ring Mount and adding a mod by hand offers the missing one, restores it, keeps the hand-added
+      mod. Catalogue, overrides, permanent effects and the migration are still by hand.
 - [ ] **The catalogue:** the Design options picker lists Functional / Enhancement / Facility / Robot options, each with its page.
       Pick **Ballast Tanks** on a Sand Buggy (Body 2) → 40 points, 8 CF, 100 kg, its ⓘ note (EnviroSeal) on hover.
 - [ ] **Inputs and overrides:** add **Special Machinery** → CF 4 and Load 100 shown greyed (computed); type Points 40 → the total
@@ -3840,6 +3866,9 @@ Needs `npm run packs:install` (Foundry closed) first.
 
 Hot reload is enough (no new fields). Open **🛠 Design a vehicle** in the Actors sidebar.
 
+- [x] **Automated — `tests/e2e/vehicle-design.spec.mjs`** (data only): Airlock and Ballast misfit a bike, Flight Deck fits;
+      Ballast misfits a boat ("submarine, boat or ship"); the bike gyro fits a bike, not a car; Autonav max 4, Nitrous 6;
+      Turbocharging once per vehicle, a turret stacks; Morphing License Plate aftermarket. Everything visual is by hand.
 - [ ] **Result bar on top:** the stats chips (Handling … Cost) and the name stay pinned while every step scrolls under them.
 - [ ] **Step 1, Chassis:** type chips with silhouettes; **Drones** switches the chips to drone types (the art gets an antenna).
       Click a **Bike** card → step 2 opens; the step tab shows the chassis name.
