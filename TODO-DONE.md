@@ -5052,7 +5052,7 @@ Report `audit/johnson-gear-audit.txt`; TESTING §85. Remainders: [#294](TODO.md#
 
 <a id="85"></a>
 
-## 86. ✅ The Little Black Book contacts' cyberware does nothing — **DONE 2026-12-02**; the 12 compound stubs left are [#332](TODO.md#332)
+## 86. ✅ The Little Black Book contacts' cyberware does nothing — **DONE 2026-12-02**; the 12 compound stubs left are [#326](TODO.md#326)
 
 **Found 2026-09-01, going through [#84](#84) record by record.** Every implant a contact owns is
 consolidated into **one item that is a name and an Essence cost**, with every bonus field at
@@ -5891,7 +5891,7 @@ only reports an extra where it judged the book's list closed, which it can misju
 
 <a id="91"></a>
 
-## 93. ✅ 🧪 Test in Foundry — everything on branch `fix/racial-mods` — **DONE 2026-12-02**; the real-export check left is [#346](TODO.md#346)
+## 93. ✅ 🧪 Test in Foundry — everything on branch `fix/racial-mods` — **DONE 2026-12-02**; the real-export check left is [#327](TODO.md#327)
 
 **Status 2026-09-13:** first pass done by the maintainer; most of the second pass walked by the
 agent in the Browser pane and Playwright (see each line). Still open: a real non-troll export,
@@ -5976,7 +5976,7 @@ cannot reach. If time is short, do these.
 
 ### Second pass
 
-- [ ] → [#346](TODO.md#346) Import an elf, dwarf or ork and compare with the generator's own sheet; import a human →
+- [ ] → [#327](TODO.md#327) Import an elf, dwarf or ork and compare with the generator's own sheet; import a human →
       no racial notification. *Covered by unit tests since 2026-09-13* (`importer.test.mjs` runs
       the real macro: the troll allocation re-imported as Dwarf/Elf/Ork/Troll with `raceBonuses`
       stripped matches the p.56 table; Human gets no notification; an unknown race warns). Still
