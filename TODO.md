@@ -25,7 +25,7 @@ programming calculator ([#322](TODO-DONE.md#322), [#323](TODO-DONE.md#323)), vis
 ([#321](TODO-DONE.md#321)), the record-sheet Condition Monitor ([#324](TODO-DONE.md#324)), token vision
 ([#325](TODO-DONE.md#325)), and the hacking guide.
 
-**In flight, each on its own branch:** drones from a deck ([#231](TODO-DONE.md#231)), Legwork ([#268](TODO-DONE.md#268)), one primary
+**Merged since the audit:** drones from a deck ([#231](TODO-DONE.md#231)), Legwork ([#268](TODO-DONE.md#268)), one primary
 drone ([#237](TODO-DONE.md#237)). **Before the release:** the 0.10.0 rules check (TODO 121), release notes for the new
 features, TODO 316's ✅, and the live checks left in [#93](TODO-DONE.md#93).
 
