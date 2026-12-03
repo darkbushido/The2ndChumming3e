@@ -4172,7 +4172,9 @@ Walked 2026-12-01 on abb92c86 as mcp-api (Vision test scene, Test Map): all tick
 - [ ] Smoke grenade in a dark room, normal eyes: Full Darkness is offered (the worse); with natural thermo in Thermal Smoke under dim light: Thermal Smoke.
 - [x] Melee in the dark: the condition starts at Full Darkness; each fighter's "sees with" follows their own map mode.
 - [x] Every pre-selection is editable. A fighter on a map mode keeps that row when the condition changes (seen: Thermal Smoke left the troll on Thermographic); with no token an untouched dropdown still follows the condition (TODO 36, not re-walked).
-## 109. 📡 Drones from a deck — subscriber list, deck actions, range, sensors (TODO 231 — SR3 p.92, pp.136-137, pp.154-157, p.306; needs a FULL Foundry restart: data model changed)
+## 109. 📡 Drones from a deck — subscriber list, deck actions, range, sensors (TODO 231 — SR3 p.92, pp.136-137, pp.154-157, p.306; needs a FULL Foundry restart: data model changed) — ✅ walked live 2026-12-03 on 36c239d9 + primary-drone 5815af5a (coordinator, mcp-api GM; all 9 steps)
+
+> Note (not blocking): the panel's arm select does not refresh when a drone gains a vehicle weapon until the rigger's sheet re-renders.
 
 Rigger with an RC deck (Matrix tab → Rigger, Deck Rating 4), two drones linked in RCD, both tokens on the scene, a combat started with the rigger.
 1. Vehicles tab: the **Remote-control network** panel shows `Deck 4 · listed 0/8 · affiliated 0/4` and `Flux 2 → 2 km`.
