@@ -604,6 +604,9 @@ BARE trailing number), and every mod names what it attaches to — the truth [#2
 8. The Cannon Companion armour compendium shows ONE "Thermo Vision (Armor)" (700¥) and no "Therm Vision"; an owned "+Therm Vision" / "Therm Vision (Armor)" is renamed to it.
 9. The Cannon Companion gear compendium shows "Extended Clip (Weapon)" (cc.81, 16¥); an owned "Extended Clip ( (Weapon)" is renamed to it.
 
+**Automated 2026-12-03 — `tests/e2e/mod-for.spec.mjs`:** steps 1, 2, 4, 5, 7, 8, 9, and the character-copy renames of 3 and 6–9
+(`ModFor.migrateDelta` on the old data). **Left by hand:** 3's world item and unlinked token, 6's dead-link repoint.
+
 ## 276. Mods installed inside the item they modify — weapons first — **requested 2026-10-27**
 
 **Audit 2026-12-02:** Built (a58977d7); §77, §77b–§77g walked (55b451a0). Live check left: §77h–§77o, the APDS half, the Delta eye, Player2 read-only. Part 6 still open.
@@ -2373,6 +2376,9 @@ and the sheet's stats match the page's (Armor, Speed…).
 🧪 **Still to check in a live Foundry (weapons):** paste a designer link → preview shows the weapon, its mods and warnings → Import
 onto a character puts the gun (mods inside, ✎ opens them) and one ammo stockpile on the sheet; a GM's world-item import;
 a player with no character sees the warning.
+**Automated 2026-12-03 — `tests/e2e/vehicle-design.spec.mjs`:** all three blocks through `SR3EDesignImport.prepare` / `createVehicle`
+/ `create` as Player2 (owned, not a template, mods at their prices, stats = `result.effective`; gun + silencer + one clip),
+and a GM's targets include the world. **Left by hand:** the paste dialog itself, the no-character warning.
 
 ## 300. Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)
 
