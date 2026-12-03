@@ -97,6 +97,16 @@ function _ew() {
     deckRating:     new NumberField({ integer: true, initial: 0, min: 0 }), // remote-control deck rating
     fluxRating:     new NumberField({ integer: true, initial: 0, min: 0 }), // deck Flux
     protocolModule: new NumberField({ integer: true, initial: 0, min: 0 }), // protocol-emulation module
+    // Remote-control network range (TODO 231, SR3 p.136-137): the GM's ticks for the Situational Range
+    // Modifiers and the ECCM rating in use (0 = read an owned Remote Control ECCM item).
+    range: new SchemaField({
+      elevation:  new BooleanField({ initial: false }),
+      storm:      new BooleanField({ initial: false }),
+      encryption: new BooleanField({ initial: false }),
+      humid:      new BooleanField({ initial: false }),
+      urban:      new BooleanField({ initial: false }),
+      eccm:       new NumberField({ integer: true, initial: 0, min: 0 }),
+    }),
     // BattleTac IVIS Pool — shared by a drone group; refreshes each Combat Turn (max), expires on task end.
     ivisPool: new SchemaField({
       value: new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -511,6 +521,17 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
        * `seating` is for display only; nothing caps this list. */
       passengerActorIds: new ArrayField(new StringField()),
       controlMode:   new StringField({ initial: '' }),
+      /* Drones from a deck (TODO 231, SR3 p.156, p.306). `riggerAdapted` null = by type (drones are adapted).
+       * `affiliatedAt` = "combatId|round" of the Combat Turn it was affiliated in ('' outside combat). */
+      riggerAdapted: new BooleanField({ initial: null, nullable: true }),
+      network: new SchemaField({
+        subscribed:    new BooleanField({ initial: false }),
+        affiliated:    new BooleanField({ initial: false }),
+        affiliatedAt:  new StringField({ initial: '' }),
+        sensorsOn:     new BooleanField({ initial: true }),
+        ecmOn:         new BooleanField({ initial: false }),
+        armedWeaponId: new StringField({ initial: '' }),
+      }),
       seating:      new NumberField({ integer: true, initial: 4, min: 0 }),
       /* An aircraft's stall speed, m/turn — SR3 p.132: fixed-wing aircraft have two Speed Ratings, "the higher
        * number is its maximum safe speed [`attributes.speed`]; the lower represents the aircraft's stall speed".

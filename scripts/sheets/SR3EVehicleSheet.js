@@ -1,4 +1,5 @@
 import { vcrLevel, displayName } from '../data/item-rating.mjs';
+import { DroneNetwork } from '../data/drone-network.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { VehicleBudget } from '../data/vehicle-budget.mjs';
 import { VehicleMounts } from '../data/vehicle-mounts.mjs';
@@ -313,6 +314,10 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
           <div class="attr-row">
             <input class="attr-input" type="number" min="0" name="system.stallSpeed" value="${StallSpeed.of(sys)}"/>
           </div>
+        </div>
+        <div class="attr-block" title="SR3 p.306: a drone must be adapted for rigger control. Drones usually come adapted; a passenger vehicle needs a remote-control interface (2,500¥ × Body, Pilot 1, Sensor 1+). Unadapted vehicles get a ⚠ when run from a deck, never a refusal.">
+          <span class="attr-label">Rigger Adapted</span>
+          <div class="attr-row"><input type="checkbox" name="system.riggerAdapted" ${DroneNetwork.isAdapted(sys) ? 'checked' : ''}/></div>
         </div>
         ${_stat('accel',    'Accel')}
         ${_stat('body',     'Body')}

@@ -4046,3 +4046,16 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] Summon a fire elemental, a forest spirit and a city spirit: each new actor's sheet and token show **its own** portrait (flame being, antlered woodland guardian, scrap-and-neon figure), on a transparent background with no white fringe on the dark sheet.
 - [ ] A spirit summoned under 0.9.1 (neon icon) takes its type's portrait on the next world load; a spirit whose art a GM changed keeps it.
 - [ ] All eighteen types (four elementals; forest, river, wind, field, city, desert, mountain, swamp, hearth, prairie, mist, storm, lake, sea) show a portrait, none the neon fallback.
+
+## 108. 📡 Drones from a deck — subscriber list, deck actions, range, sensors (TODO 231 — SR3 p.92, pp.136-137, pp.154-157, p.306; needs a FULL Foundry restart: data model changed)
+
+Rigger with an RC deck (Matrix tab → Rigger, Deck Rating 4), two drones linked in RCD, both tokens on the scene, a combat started with the rigger.
+1. Vehicles tab: the **Remote-control network** panel shows `Deck 4 · listed 0/8 · affiliated 0/4` and `Flux 2 → 2 km`.
+2. Tick High elevation + Encryption, ECCM 3 → `Flux 4 → 6 km` (2+4−0.5−1.5). Tick Electrical storm and Humid air: humid adds nothing.
+3. **List** both, **Affiliate** one in the rigger's phase → the ledger shows a Simple Action; affiliate five drones on deck 4 → ⚠ over the deck's 4.
+4. Fire the just-affiliated drone's weapon → ⚠ "affiliated this Combat Turn". Next round: no warning. Fire the unaffiliated one → ⚠ not affiliated.
+5. Arm a weapon in the select (Free Action charged); fire a different weapon on that drone → ⚠ not the armed weapon system.
+6. **Status** whispers a status card (Free). **Passive** rolls Pilot, **Active** rolls Sensor; the difficulty picker sets the TN (Challenging → 5), TN stays editable.
+7. **Command**: type an order, Average → TN 4, rolls Pilot; Complex Action charged. Put the other drone in VCR → the dialog says +2 and starts at TN 6.
+8. Drag a drone's token beyond the range → ⚠ out of range on its row.
+9. A car linked in RCD: ⚠ not adapted; tick **Rigger Adapted** on its Stats tab → gone.

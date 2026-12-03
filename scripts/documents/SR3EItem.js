@@ -1760,6 +1760,7 @@ export class SR3EItem extends Item {
     const actor = this.actor;
     game.sr3e.SR3EActionLedger?.begin(actor);   // snapshot for the GM's undo (TODO 48)
     if (!actor) { ui.notifications.warn('No actor for this weapon.'); return null; }
+    game.sr3e.SR3EDroneNetwork?.warnIfOffNetwork(actor, this);   // TODO 231 — ⚠ only (SR3 p.156)
 
     const rawDamage = this.system.damage || '';
 

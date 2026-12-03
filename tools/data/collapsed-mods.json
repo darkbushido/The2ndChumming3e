@@ -7006,6 +7006,84 @@
         "9361f01d9e58ef83"
       ]
     },
+    "gear|Remote Control ECCM": {
+      "pack": "sr3e-sr3-gear",
+      "by": "hand (TODO 231, SR3 p.306)",
+      "keep": "a231eccm0f5e3060",
+      "levels": {
+        "1": {
+          "availability": "4/7 days",
+          "cost": 7500,
+          "legality": "Legal",
+          "streetIndex": "2",
+          "weight": 1.5
+        },
+        "2": {
+          "availability": "4/7 days",
+          "cost": 15000,
+          "legality": "Legal",
+          "streetIndex": "2",
+          "weight": 1.5
+        },
+        "3": {
+          "availability": "4/7 days",
+          "cost": 22500,
+          "legality": "Legal",
+          "streetIndex": "2",
+          "weight": 1.5
+        },
+        "4": {
+          "availability": "6/14 days",
+          "cost": 60000,
+          "legality": "6P-V",
+          "streetIndex": "3",
+          "weight": 2
+        },
+        "5": {
+          "availability": "6/14 days",
+          "cost": 75000,
+          "legality": "6P-V",
+          "streetIndex": "3",
+          "weight": 2
+        },
+        "6": {
+          "availability": "6/14 days",
+          "cost": 90000,
+          "legality": "6P-V",
+          "streetIndex": "3",
+          "weight": 2
+        },
+        "7": {
+          "availability": "12/28 days",
+          "cost": 245000,
+          "legality": "5P-W",
+          "streetIndex": "4",
+          "weight": 2.5
+        },
+        "8": {
+          "availability": "12/28 days",
+          "cost": 280000,
+          "legality": "5P-W",
+          "streetIndex": "4",
+          "weight": 2.5
+        },
+        "9": {
+          "availability": "12/28 days",
+          "cost": 315000,
+          "legality": "5P-W",
+          "streetIndex": "4",
+          "weight": 2.5
+        },
+        "10": {
+          "availability": "18/45 days",
+          "cost": 500000,
+          "legality": "4P-W",
+          "streetIndex": "0",
+          "weight": 2.5
+        }
+      },
+      "deleted": []
+    },
     "gear|Ritual Sorcery Materials - Combat": {
       "pack": "sr3e-mits-gear",
       "by": "build-default-gear",

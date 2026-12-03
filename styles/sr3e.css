@@ -4131,3 +4131,16 @@ button.vd-card:hover, .vd-card.vd-mod:hover { border-color: var(--sr-border-hi);
 #token-hud .sr3e-vision-palette .sr3e-ineligible { opacity: 0.45; font-style: italic; }
 #token-hud .sr3e-vision-palette .sr3e-us-range { display: flex; gap: 4px; align-items: center; font-size: 11px; padding: 2px 6px; }
 #token-hud .sr3e-vision-palette .sr3e-us-range input { width: 52px; }
+
+/* Remote-control network panel — TODO 231 (SR3EDroneNetwork.js) */
+.sr-dn-panel { margin-top: 10px; padding: 6px 8px; border: 1px solid var(--sr-border); border-radius: var(--r); background: var(--sr-surface); }
+.sr-dn-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.sr-dn-mods { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--sr-muted); margin-bottom: 6px; }
+.sr-dn-mod { display: inline-flex; align-items: center; gap: 3px; }
+.sr-dn-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 3px 0; border-top: 1px solid var(--sr-border); }
+.sr-dn-name { flex: 1 1 140px; }
+.sr-dn-dist { width: 5em; color: var(--sr-muted); font-size: 11px; }
+.sr-dn-btn { flex: 0 0 auto; width: auto; padding: 1px 6px; font-size: 11px; line-height: 18px; }
+.sr-dn-btn.sr-dn-on { border-color: var(--sr-accent); color: var(--sr-accent); }
+.sr-dn-arm { width: auto; font-size: 11px; height: 20px; }
+.sr-dn-warn { color: var(--sr-amber); font-size: 11px; }

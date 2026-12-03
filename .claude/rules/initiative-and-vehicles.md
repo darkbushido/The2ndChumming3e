@@ -64,7 +64,14 @@ Both end the round and prompt the GM to re-roll.
 **RCD = secondary drone / captain's chair: the drone rolls its own Pilot Rating, no pools** — vehicle gunnery
 (`rollVehicleWeapon`) and the Driving/Crash Test (`runDrivingTest`, rolled on the vehicle, Pilot standing in
 for Reaction on the speed row). A hand-picked driver (the GM tool) still drives. ⚠ RCD rolled the rigger's
-Gunnery and vehicle skill until 2026-10-12. Not modelled: subscriber lists, affiliation.
+Gunnery and vehicle skill until 2026-10-12.
+- **The network** (TODO 231, `data/drone-network.mjs` + `SR3EDroneNetwork.js`, panel on the rigger's Vehicles tab):
+  subscriber list **2 × deck**, affiliated **≤ deck** (SR3 p.156), on `vehicle.system.network.{subscribed,affiliated,
+  affiliatedAt}`; a drone affiliated this Combat Turn, unaffiliated, unadapted (`riggerAdapted`, SR3 p.306) or firing a
+  weapon other than `armedWeaponId` gets a ⚠ notification — never a refusal. Deck actions charge the ledger at their SR3
+  pp.156-157 cost. Range: RC deck Flux 2 + ticked Situational Range Modifiers − ECCM ÷ 2, **down to the nearest half**,
+  read off the Flux Range Table (10+ = (2 × Flux) + 10 km; a half reads the lower row) — SR3 p.137. Command =
+  Comprehension Test, Pilot vs the Difficulty Number Table (SR3 p.92, p.157); Passive Sensor = Pilot, Active = Sensor (SR3 p.136).
 - VCR is exclusive: activating it sets the rigger's other linked vehicles to Auto (editable after).
 
 ### Action economy — the action ledger  · *SR3 pp.105-108* — TODO 48
@@ -135,7 +142,7 @@ adds Control Pool dice **instead of** Autonav — `min(Control Pool, Vehicle Ski
 **Control Pool — SR3 p.44** (TODO 167, `scripts/data/rigging.mjs`, `derived.controlPool`): **Reaction (unaugmented)
 + 2 × VCR**, **0 without a VCR**; one test takes at most its skill dice. ⚠ **The pool is not the skill** — the
 skill is the per-test cap (SR3 p.44, p.134, p.147); unrigged drivers get none (SR3 p.141). "Adapted for rigger control"
-(SR3 p.134) is not modelled.
+(SR3 p.306) is a vehicle tick (TODO 231).
 1 success = manoeuvre succeeds; 0 → GM calls a Crash Test.
 
 **💥 Crash** (TODO 74) — `SR3EVehicleSheet.runCrash(vehicle)`, from the Stats tab, the Vehicle Tools HUD

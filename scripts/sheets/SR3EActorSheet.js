@@ -1,4 +1,5 @@
 import { TokenSenses } from '../data/token-senses.mjs';
+import { SR3EDroneNetwork } from '../SR3EDroneNetwork.js';
 import { SR3E, getSpecializationsForSkill, skillTypeForCategory } from '../config.js';
 import { CHARGEN_SPEC_GAP } from '../data/skill-rules.mjs';
 import { itemRating, vcrLevel, displayName } from '../data/item-rating.mjs';
@@ -121,6 +122,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         meetContact:       SR3EActorSheet._onMeetContact,
         openContactNpc:    SR3EActorSheet._onOpenContactNpc,
         toggleVehicleMode: SR3EActorSheet._onToggleVehicleMode,
+        droneNet:          SR3EDroneNetwork.onAction,   // TODO 231 — the remote-control network panel
         openVehicle:       SR3EActorSheet._onOpenVehicle,
         openHost:          SR3EActorSheet._onOpenHost,
         toggleStored:      SR3EActorSheet._onToggleStored,
@@ -223,6 +225,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     this._enrichBioFields();
     this._syncDuplicateInputs();
     this._wireOrthodoxProgramRatings();
+    SR3EDroneNetwork.wire(this, this.element);   // TODO 231
   }
 
   _wireOrthodoxProgramRatings() {
@@ -3284,6 +3287,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       <div style="display:flex;gap:8px;margin-top:8px">
         <button type="button" class="btn-add" data-action="createLinkVehicle">+ Add Vehicle</button>
       </div>
+      ${SR3EDroneNetwork.panel(actor)}
     </div>`;
   }
 

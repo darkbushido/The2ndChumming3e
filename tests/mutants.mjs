@@ -83,6 +83,7 @@ const BUY    = { module: '../scripts/data/purchasing.mjs', klass: 'Purchasing' }
 const CART   = { module: '../scripts/data/cart.mjs',       klass: 'Cart' };
 const ORDERS = { module: '../scripts/data/orders.mjs',     klass: 'Orders' };
 const RIG    = { module: '../scripts/data/rigging.mjs',    klass: 'Rigging' };
+const DRONENET = { module: '../scripts/data/drone-network.mjs', klass: 'DroneNetwork' };
 const PORDER = { module: '../scripts/data/patient-order.mjs', klass: 'PatientOrder' };
 const MACROREF = { module: '../scripts/data/macro-refresh.mjs', klass: 'MacroRefresh' };
 const GSEARCH = { module: '../scripts/data/gear-search.mjs', klass: 'GearSearch' };
@@ -319,6 +320,48 @@ export const MUTANTS = [
     was:    'Power halved rounding UP and Light passed through at Light (SR3 p.149, TODO 168)',
     impl:   (d, { av = false } = {}) => av ? { damage: d, noEffect: false, note: '' }
       : { damage: { ...d, power: Math.ceil(d.power / 2), level: ({ D: 'S', S: 'M', M: 'L', L: 'L' })[d.level] }, noEffect: false, note: '' },
+  },
+  {
+    id:     'subscriber-list-equals-deck-rating',
+    suite:  'drone-network',
+    ...DRONENET, method: 'subscriberCap',
+    was:    'a subscriber list holding only the deck rating; SR3 p.156: twice the rating (TODO 231)',
+    impl:   deck => Math.max(0, Math.floor(Number(deck) || 0)),
+  },
+  {
+    id:     'flux-rounded-to-whole',
+    suite:  'drone-network',
+    ...DRONENET, method: 'effectiveFlux', needsOriginal: '_effectiveFluxOrig',
+    was:    'modified Flux rounded to the nearest whole; SR3 p.137: down to the nearest half (TODO 231)',
+    impl:   function (b, t, e) { return Math.round(this._effectiveFluxOrig(b, t, e) + (((Number(b) || 0) * 2) % 1)); },
+  },
+  {
+    id:     'eccm-full-rating-off-flux',
+    suite:  'drone-network',
+    ...DRONENET, method: 'effectiveFlux', needsOriginal: '_effectiveFluxOrig2',
+    was:    'ECCM took its whole rating off Flux; SR3 p.137: −(rating ÷ 2) (TODO 231)',
+    impl:   function (b, t, e) { return Math.max(0, this._effectiveFluxOrig2(b, t, 0) - (Number(e) || 0)); },
+  },
+  {
+    id:     'flux-ten-plus-off-the-table',
+    suite:  'drone-network',
+    ...DRONENET, method: 'rangeMeters',
+    was:    'Flux 10+ capped at the 25 km row; SR3 p.137: (2 × Flux) + 10 km (TODO 231)',
+    impl:   f => [250, 1000, 2000, 4000, 6000, 9000, 12000, 16000, 20000, 25000][Math.min(9, Math.floor(Number(f) || 0))],
+  },
+  {
+    id:     'active-sensor-rolls-pilot',
+    suite:  'drone-network',
+    ...DRONENET, method: 'sensorDice',
+    was:    'both sensor tests rolled Pilot; SR3 p.136: Active rolls the Sensor Rating (TODO 231)',
+    impl:   (_k, { pilot = 0 } = {}) => pilot,
+  },
+  {
+    id:     'affiliating-drone-acts-at-once',
+    suite:  'drone-network',
+    ...DRONENET, method: 'actWarning',
+    was:    'a drone could act the turn it was affiliated; SR3 p.156 forbids it (TODO 231)',
+    impl:   ({ fromDeck = false, affiliated = false } = {}) => fromDeck && !affiliated ? 'not affiliated' : '',
   },
   {
     id:     'vcr-plus-one-reaction',

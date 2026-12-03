@@ -1,0 +1,26 @@
+{
+  "_key": "!items!a231eccm0f5e3060",
+  "doc": {
+    "_id": "a231eccm0f5e3060",
+    "name": "Remote Control ECCM",
+    "type": "gear",
+    "img": "systems/The2ndChumming3e/styles/icons/gear-scanner.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {},
+    "system": {
+      "quantity": 1,
+      "category": "Stuff With Ratings",
+      "concealability": "",
+      "rating": 1,
+      "cost": 7500,
+      "weight": 1.5,
+      "availability": "4/7 days",
+      "streetIndex": "2",
+      "bookPage": "sr3.306",
+      "description": "<p>Electronic counter-countermeasures for a remote-control deck (SR3 p.306). On the range panel its rating takes −(rating ÷ 2) off the deck's Flux (SR3 p.137) — TODO 231. Rating 10 has no printed Street Index.</p>",
+      "legality": "Legal"
+    }
+  },
+  "embedded": {}
+}
