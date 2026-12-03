@@ -4172,7 +4172,7 @@ Walked 2026-12-01 on abb92c86 as mcp-api (Vision test scene, Test Map): all tick
 - [ ] Smoke grenade in a dark room, normal eyes: Full Darkness is offered (the worse); with natural thermo in Thermal Smoke under dim light: Thermal Smoke.
 - [x] Melee in the dark: the condition starts at Full Darkness; each fighter's "sees with" follows their own map mode.
 - [x] Every pre-selection is editable. A fighter on a map mode keeps that row when the condition changes (seen: Thermal Smoke left the troll on Thermographic); with no token an untouched dropdown still follows the condition (TODO 36, not re-walked).
-## 113. ★ One primary drone, and firing only from it (TODO 237, branch `claude/primary-drone-68f6f5` — SR3 p.154, p.157)
+## 113. ★ One primary drone, and firing only from it (TODO 237, branch `claude/primary-drone-68f6f5` — SR3 p.154, p.157) — ✅ walked live 2026-12-03 on 5815af5a + drones-deck 36c239d9 (coordinator, all 4 steps)
 
 Rigger X with two drones (A, B) linked as driver.
 1. On **A's vehicle sheet** click **VCR** → A shows **★ Primary**. On **B's sheet** click **VCR** → a toast says A drops to RCD; A now reads **Primary: B**, B reads **★ Primary**.
