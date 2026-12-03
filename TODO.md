@@ -3079,7 +3079,7 @@ Still to do: the three France (FRA p.141) entries are not in the library and say
 vehicle figures taken from OCR alone (seats, sidecars, turrets, Anti-Theft, Amphibious) want an image check.
 
 
-<a id="333"></a>
+<a id="328"></a>
 
 ## 328. Walk #267's step 3 from Player2's seat — **found in the TODO audit, 2026-12-02**
 
