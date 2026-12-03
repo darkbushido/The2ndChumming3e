@@ -651,6 +651,40 @@ decking and does not affect the Control Pool"* — conditional in a different wa
 
 ---
 
+## 11. ✅ Restore the sr3e-macros pack (and the character importer's delivery) · superseded by the ready-hook importer (16b87d0a)
+
+> ⚠ **Checked 2026-09-14 — lower stakes than this entry says.** The pack only ever listed ONE macro
+> (the Nullsheen importer, `populate-macros.js`), and the install's leftover `sr3e-macros` holds **0**
+> documents (as do both `sr3e-odm-*`). The importer is **not** undelivered: the `ready` hook in
+> `scripts/sr3e.js` creates it in the GM's macro library on first load, with the Chrome Threat
+> Generator and two populate macros. Restoring the pack would only add a compendium copy.
+> **Update (TODO 1):** `populate-macros.js` is deleted, and the two populate macros are no longer
+> created. If a compendium copy is ever wanted, add `sr3e-macros` to `packs-src/` — not a macro.
+
+**Never archived.** `f457d3c` dropped `medical`, `odm-cyberdecks`, `odm-programs` and
+`macros` together because each **shipped empty**, waiting on a populate macro never run.
+Verified: no Macro-type documents in `archive/non-sr3-content/`; the pack tree at
+`f457d3c^` held only LevelDB scaffolding. Nothing to restore *from* — re-declare and
+re-populate.
+
+1. Declare `sr3e-macros` in `system.json` (type `Macro`, **no** book flag — system content
+   like `sr3e-skills`). Fold under Reference.
+2. **Full Foundry restart** — manifest changes are not hot-reloaded.
+3. Run `scripts/macros/populate-macros.js`.
+
+**This is a regression, not a tidy-up.** `populate-macros.js` registers exactly one macro —
+*"Import Nullsheen 3e Character json"* → `import-sr3-character.js` — so the character
+importer currently has **no delivery mechanism to users**, despite being one of only three
+macros in the repo that still works. The macro body is fetched from the served system path
+at run time, so nothing is duplicated into the pack.
+
+**Related:** `sr3e-medical` was dropped in the same commit for the same reason — same
+three-step fix. That makes `populate-medical.js` blocked-not-dead in §1, not deletable.
+`sr3e-odm-*` are the third and fourth cases, already tracked.
+
+**Open:** raised as "the macros from Mr. Johnson's Little Black Book", but no MJLBB-specific
+macros were found. `sr3e-mr-johnsons-contacts` still ships and is unaffected.
+
 ## 12. ✅ Write a committed pack rebuild script and vendor its sources — **DONE 2026-09-14** (`feature/pack-sources`)
 
 > **The repo can rebuild every pack it ships.** `packs-src/` holds all 7,692 documents of the 104
@@ -6313,6 +6347,31 @@ defect. Confirm when this is built, since the new colours will sit on top of it.
 
 <a id="104"></a>
 
+## 104. ✅ Art for the vehicles — **requested during the TODO 93 run, 2026-09-13** · superseded by #257 (954715d2)
+
+**Request, not started.** The maintainer: *"we need some art for the different vehicles. something
+generated matching the style from the books when available."*
+
+Vehicle and drone actors currently carry no art of their own. Wanted: a portrait per vehicle,
+generated, in keeping with the look of the sourcebooks' vehicle illustrations.
+
+**To settle before starting:**
+- **Which vehicles** — the `sr3`, `r3`, `sota`, `sota2`, `twl`, `tss`, `ssg`, `fra`, `sr2` vehicle and
+  drone packs. Count them first (Actor packs — key `!actors!`, see CLAUDE.md), then decide whether
+  every entry gets art or one image per chassis type.
+- **Original art only.** "Matching the style" should mean the setting's look — era, silhouettes,
+  palette — not copying or tracing the books' illustrations, which are FASA/Catalyst's.
+- **Where the files live and what they cost the download** — they ship with the system, so check
+  total size and format (WebP), and add the `img` paths through the pack tooling (Foundry closed,
+  both pack copies — CLAUDE.md, *Compendium population*), which is blocked on TODO 12 for new
+  content but not for editing an existing document's `img`.
+- **Tokens — decided 2026-09-13: separate top-down tokens.** Each vehicle gets two images: a
+  portrait (the actor `img`) and a **top-down** token (`prototypeToken.texture.src`), drawn to
+  the vehicle's footprint so it reads on the grid. Vehicle footprints differ a lot (a bike vs a
+  bus), so the token also needs a sensible grid width/height per chassis.
+
+<a id="105"></a>
+
 ## 106. ✅ The Driving Test gave a VCR twice the modifier the book does — **DONE 2026-09-13** (`fix/racial-mods`)
 
 **Fixed.** The Driving Test's *Using VCR* is now **−VCR Rating** (p.134-135). **Crash mode** no longer
@@ -7026,6 +7085,30 @@ for the spellcasting helper for the maintainer to review before anything is buil
 
 <a id="131"></a>
 
+## 125. ✅ Evaluate shadowrun2e.com as a source for 2nd-edition gear — **requested 2026-09-15** · obsolete — SR2 content archived (097c5337)
+
+**Request (maintainer):** *"evaluate https://www.shadowrun2e.com/index.html for gear. incase we need
+something from 2nd edition"*
+
+**What 2nd edition gear the system has today:**
+- **The default-on SR2 books** are `sr2` (core), `ct`, `ssc`, `st`, `fof` and `pna`. Their gear is
+  generated from the vendored upstream `rawdata/SRCG-SR2-Gear.json` by `tools/build-default-gear.mjs`
+  (TODO 91/92). The hand-restored SR2 packs come from the `sr2` archive bucket.
+- **No SR2 book is in the PDF library**, so SR2 stats cannot be verified the way the SR3 ones are.
+  SR2's Kamikaze (4P, `sr2.246`) came in through upstream, for example.
+
+**Evaluate:**
+1. **Coverage.** Which SR2 books and gear categories does the site hold that upstream's
+   `SRCG-SR2-Gear.json` lacks, or has blank (Edge, Fix Factor, Speed, Vector — upstream's SR2 drugs
+   carry only Addiction and Tolerance)?
+2. **Reliability.** Does each entry cite a book and page? Spot-check it against any SR2 stats we can
+   verify: SR3's conversions and the M&M rows that restate SR2 items.
+3. **Use it as a reference, not a source to copy.** It is a fan site reproducing book data. Use it to
+   find gaps and page numbers; ship only what can be attributed to a book and page, per TODO 117.
+   Check its terms before scraping anything.
+4. **The outcome:** a list of candidate additions per book, each with its page, for the maintainer to
+   approve. Nothing is added to the packs without that approval.
+
 ## 126. Ammunition has no weight, and nothing adds up a carried load ✅ 2026-09-16, `feature/0-6-rules`
 
 > **Built 2026-09-16** (0.6). Rules: `scripts/data/carried-load.mjs`.
@@ -7704,6 +7787,22 @@ card deducts it for a dual being only (Body resists) and names it on the card. T
   against it at Power 7. Its resist card reads *Natural armor −3 Power* with TN 4. Set the NPC to
   Astral Plane and the deduction is gone (TN 7).
 
+## 179. ✅ Armour: a drawn icon per garment — and armour mods look wrong · done a5e0debe (mods complaint overtaken by #263/#266/#276)
+
+**Wanted:** icons for jacket, vest, pants, full suit, long coat, helmet, shield and so on, in the gear
+style. The current armour art "looks bad".
+**Reported, unverified:** *"I don't think we are handling armor mods correctly."* Nothing diagnosed yet —
+walk armour with mods (Ballistic/Impact stacking, Concealability, mod slots, how a mod appears on the
+sheet and in the item list) against the book and log what differs, each with its printed page.
+
+## 188. ✅ Rated equipment: rethink "each item × the number of ratings" — **for the next release** · superseded by #261/#319 (level is the rating)
+
+Much equipment has a rating, and the system currently shows/costs each item × its rating. The maintainer
+wants this rethought before the next release. Not diagnosed yet: settle first *what the book says*
+(SR3 gear tables list Cost and Weight per Rating on some items, a flat figure on others — cite each), then
+where the multiplication happens (`itemRating()`, the buy flow, encumbrance, the ledger) and where it is
+shown. Design question for the maintainer before any code.
+
 ## 189. ✅ Vehicle collisions — with a character, another vehicle, or a barrier — **asked 2026-09-27** — closed in bedf3009
 
 The maintainer wants one way for a vehicle to **collide with an actor, another vehicle, or some kind
@@ -8054,6 +8153,17 @@ goes to the Pool instead of Good Karma (SR3 p.244, p.246; `SR3EActor.karmaAward`
 the sheet shows and where the 📒 Ledger records it. Every rule is checked in the PDF and cited by printed
 page. Follow `guides/CLAUDE.md`, link it from `guides/rules/index.md`, then `node tools/linkcheck.mjs`.
 Guide content, so it goes on a branch.
+
+## 216. ✅ Adding Karma Pool to a roll didn't add any dice — **reported in play, 2026-10-11** · done 33032a90
+
+Observed: ticking Karma Pool for a roll ("Use Karma Pool (N available)" in the roll options) rolled no
+extra dice. RAW does allow it. SR3 p.246, *Buying Additional Dice*: *"A player may spend 1 point of
+Karma to buy an additional die for use in a test, up to a maximum of however many skill, Attribute
+or rating dice he is currently using (not including dice from other pools)"*, at an incremental cost
+(1, then 2 more, then 3 more…). The other p.246 uses (re-roll failures, avoid a disaster,
+buy successes) are separate. **Fixed in 33032a90 and walked live under #220 (item 4: re-roll ×2, buy, Done on a
+plain and a weapon roll); audit 2026-12-02.** Original note: reproduce first, note which roll it was, and check
+what the checkbox is meant to do. This is a bug fix, so it goes on `main`.
 
 ## 218. ✅ Karma Pool editable by the GM only — **requested in play, 2026-10-11** · `1a4c47bc`
 
@@ -8508,7 +8618,7 @@ builds the shared mechanism, and armour is built first. It is a feature, so it g
   10 × `+Signal Locator 1…10`, 10 × `+Transceiver Rtg.`, 20 × `+Tracking Signal`, plus `+Chemseal`,
   `+Smart Goggles` and others.
 - `sr3e-sr3-gear` carries 21 more signal-locator documents.
-- Each should be one `mod` with a rating. See [#188](TODO.md#188) (one item per rating) and [#130](TODO.md#130) (ratings in names).
+- Each should be one `mod` with a rating. See [#188](#188) (one item per rating) and [#130](TODO.md#130) (ratings in names).
 - Owned copies need a migration as well as the pack fix.
 
 **Closed 2026-10-27 — built by [#276](TODO.md#276):** the mechanism is #276's (a mod lives INSIDE its host, `system.installed`, which
@@ -8528,6 +8638,49 @@ It starts after #203.
 the `smartgun` / `laserSight` flags are switched on by an installed mod; the free-text `accessories` stays (the maintainer's ruling,
 2026-10-27) and its clear matches are `integral` mods, shown and never counted. Cannon Companion's Firearm Customization (CC p.78
 onward) is [#279](TODO.md#279); the remainders are #276's open list.
+
+## 267. ✅ Karma for NPCs, the Pool in Resources, undoing an award, the Hand of God — **requested 2026-10-25, from the Karma audit** · done c28cd56c (Player2-seat step → #333)
+
+The Karma audit of 2026-10-25 (fixes on `main`, `4c9159b9`/`408de246`) found four things the maintainer then asked for;
+built on branch `feature/karma-npc-hand-of-god`. Rules: `.claude/rules/karma-and-economy.md`.
+
+- **NPCs have a Karma Pool** — SR3 p.248: *"NPCs use dice pools just like player characters… Karma Pool is the
+  equalizer for many critters and NPCs"*. `NpcData.karmaPool`/`karmaPoolSpent` (initial 0, the GM sets it); no Good or
+  Total Karma. **NPC tokens come in unlinked** (the maintainer chose this over per-token burn records): `npc` and the
+  Little Black Book contacts, so a burned point stays on the token and the sheet stays the book's stat block.
+  Refresh Karma Pools lists the scene's NPC tokens. ⚠ Actors created before keep their link.
+- **Karma Pool in Bio → Resources** — read-only "left / size" beside Good and Total Karma, → Attributes link.
+- **GM ↺ for an award** — Award Karma and Session Rewards record what they added on the Total Karma line; the ↺ takes
+  those amounts back off the current values.
+- **✋ Hand of God** (SR3 p.248, optional) — burn all Good Karma and the whole Pool, once ever; warned, never refused.
+
+Tests: `tests/karma-npc-hog.test.mjs`. ⚠ **Two new persisted fields (`NpcData.karmaPool`/`karmaPoolSpent`,
+`CharacterData.handOfGodUsed`) — FULL Foundry restart before the live check.**
+
+**Status 2026-10-25 — walked by the agent in the test world after a full restart (mcp-api, active GM, branch code):
+all five steps passed; actors, tokens, cards and the Troll Street Dealer restored afterwards.** Step 2 burned and spent
+through `burnKarmaPool`/`spendKarmaPool` on token A (what the 🍀 card's buttons call) and checked that the card's
+`actorFrom(actorRef(…))` resolves to token A; the warnings in step 5 were seen and cancelled, not burned through.
+**Not walked:** step 3 from Player2's seat (the summary is read-only and unnamed for everyone, GM included).
+Two cosmetic points from the walk, fixed after it and seen live: "→ Attributes" no longer wraps away from the Karma
+Pool box (one inline-flex item), and the Hand of God ↺ says "undo the Hand of God" (`Ledger.undoKind`).
+
+**Live checklist** (test world; restart Foundry first):
+1. A new NPC: its prototype token has Link Actor Data **off**; Attributes shows Karma Pool 0 / 0 and a roll dialog has
+   no 🍀 row. As GM type a size of 3 → the roll dialog offers 🍀. A Little Black Book contact dragged from the pack: its
+   prototype is unlinked too, and its Pool is the book's.
+2. Place two tokens of that NPC. On token A, roll with **Buy successes** (burn 1): token A's Pool is 2 / 2, token B and
+   the sidebar sheet still 3 / 3. Spend 1 on token A, then 🍀 **Refresh Karma Pools** lists both tokens under
+   "NPCs on this scene"; refresh A → 2 / 2 (the burn stays).
+3. A character's Bio → Resources: "Karma Pool L / S" read-only (also as Player2), → Attributes switches tabs. An NPC
+   shows it too, without Good/Total Karma.
+4. Award Karma 25 to a non-human at Total 0: the 📒 Total Karma line has a ↺ (GM only). Spend some Good Karma, then ↺:
+   the rows show Good Karma −24 (amber if it goes below 0), Total −25, Pool −1; confirm → a "↺ Undid award" line, the
+   original marked (undone). Session Rewards with nuyen: the ↺ also takes the nuyen back (stops at 0).
+5. ✋ Hand of God… on a player's character with Good Karma 12, Pool 7 (2 spent): the dialog says what burns, Cancel is the
+   default; Burn → Good Karma 0, Pool 0 / 0, Total unchanged, a gold chat card, the button reads "(used)". A second use,
+   a Pool of 0, or an NPC-owned character each show an amber ⚠ but still go through. The GM's ↺ on the Good Karma line
+   puts back 12 and the Pool 7 with 2 spent, and clears "(used)".
 
 ## 275. ✅ The derived Hacking Pool follows the world's Matrix ruleset — **DONE, merged in `f12ae543`**
 
@@ -8653,9 +8806,39 @@ boxes* applies whenever it is clicked. **Wanted:** a GM toggle — between missi
 must pass) — an open-orders list with a GM 📦 Deliver, and the same toggle governing healing. Builds on `data/cart.mjs`
 (`Cart.deliver`). **Built** (26ab824a) to the design the maintainer confirmed 2026-11-07 — see `.claude/rules/karma-and-economy.md`; live check TESTING.md §81.
 
+## 289. ✅ A rules digest and lookup — load the rules in fewer tokens — **requested 2026-11-07** · done cc80ed0c
+
+The maintainer: *"we may want to add a better read on the rules, something that takes fewer tokens for when
+we build a new feature"*. Built on `feature/rules-digest`:
+
+- **`.claude/rules-digest.md`** — generated by `tools/rules-digest.mjs --write` (`npm run rules:digest`): one
+  line per section of every `.claude/rules/*.md` — heading, cited pages (book code, or `?` where the rules file
+  names no book), the modules/tests it names; a 12-char hash per source file. Sections with no citation are
+  marked *not audited*.
+- **`npm run rules -- <topic>`** prints only the matching sections (rules files and `CLAUDE.md`, heading
+  matches first, 6 max) with 📖 the PDF and page — SR3 core as PDF page = printed + 2; other books by printed
+  page, offset marked unverified (never guessed).
+- **`/rules` skill** (`.claude/skills/rules/SKILL.md`); one pointer line in `CLAUDE.md`.
+- **No drift:** `tests/rules-digest.test.mjs` fails unless the committed digest equals a fresh build, so any
+  edited rules file, heading or cited page fails until regenerated; it also caps the digest at 15% of the rules.
+- Copies no rulebook text; reads only this repo's rules files; never `SR-OCR/`.
+
+**Token estimate (≈4 chars/token).** Before: a feature touching `SR3EActor.js`/`sr3e.js` (which touch every
+subsystem) meant `CLAUDE.md` 42 KB (~10.5k, always loaded) plus the rules files it reads — typically 3–5 files,
+~45–75 KB (~11–19k), up to all 14 at 159 KB (~40k). After: the digest is ~12 KB (~3k) plus one lookup per
+section touched (~0.3–1.5k each), i.e. ~4–6k instead of ~11–40k on top of `CLAUDE.md`: **roughly 3–8× fewer
+rules tokens**. `CLAUDE.md` itself is unchanged (it is auto-loaded); slimming it is a separate decision.
+
+Design settled by the maintainer 2026-11-07: generated digest + lookup, a one-line CLAUDE.md pointer, a `/rules` skill.
+Round 2 (2026-11-07): drift is guarded by the test only (no hook); the `?` citations stay until a follow-up
+names each book, checking every page against its PDF; slimming `CLAUDE.md` is its own TODO and branch, with the
+maintainer approving the cuts. Both follow-ups take numbers from the coordinator.
+Open: the 128 `?` citations (pages with no book code in the rules files) could be
+given their book in the rules files themselves.
+
 ## 290. ✅ Name the book on every bare-page citation in `.claude/rules/` — **ruled 2026-11-07** · 43af313e
 
-Follow-up to [#289](TODO.md#289). About 105 citations in the rules files give a page with no book code
+Follow-up to [#289](#289). About 105 citations in the rules files give a page with no book code
 (`· *p.168*`), so the rules digest shows them as `? p.168` and can't point at a PDF. The maintainer's ruling:
 name the book on each one, **checking every page against its PDF**. Never pick the book from context alone.
 Done when `node tools/rules-digest.mjs` reports no `?` citations, or each one left is marked as a page the
@@ -8674,7 +8857,7 @@ SR3 p.183 (was p.182).
 
 ## 291. ✅ Slim `CLAUDE.md` — it loads in every session — **ruled 2026-11-07** · 3ecb0b3a
 
-Follow-up to [#289](TODO.md#289). `CLAUDE.md` is 42 KB (about 10.5k tokens) and loads in every session, so it
+Follow-up to [#289](#289). `CLAUDE.md` is 42 KB (about 10.5k tokens) and loads in every session, so it
 is now the biggest fixed cost. Move the subsystem detail into `.claude/rules/` files, where the digest indexes
 it and it loads only by path. This goes on its own branch, and **the maintainer approves every cut** (rounds
 go through the questions session).
@@ -8708,9 +8891,25 @@ track each hits, MDF p.26), with the notes text rewritten to match. Take it to t
 > resisted with Willpower, no armour (ruling — the book names no roll). Notes lead with the stat block. `scripts/data/ic-damage.mjs`,
 > `tests/ic-damage.test.mjs`, 3 mutants, migration 0.10.0, TESTING §101.
 
+## 293. ✅ Find text-layer misreads in the PDFs whose text layer is OCR — re-read formulas and figures from the page image — **requested 2026-11-08** · superseded by #296 (2c1a370e)
+
+The maintainer found the R3R text layer badly garbled. On p.114 (PDF 116), Hull Factor = 100 × Hull² comes out as
+"Hull rActOr … ( 100 x Hull!)". Watch for "!" in place of a superscript, letter swaps, and "Z" for 2.
+
+Done so far (branch `claude/ocr-text-layers-6b2b32`):
+- **Survey:** of the books with a text layer, only R3R scores BAD (the table is in local `SR-OCR/text-layer-survey.md`).
+- **OCR:** R3R printed pp.100-210 at 300 dpi with Tesseract (local `SR-OCR/R3R/`).
+- **Audit:** `audit/text-layer-check.md` lists every R3R design figure re-verified from the image. Hull Factor and Fin Drive
+  rounding are fixed on `claude/vehicle-design-3` (TODO 287); everything else on pp.115-121 and the pp.194-205 tables matches.
+
+Still open: R3R pages the code cites outside pp.100-210, and checking `vehicle-mods.mjs` / the `sr3e-r3-vehicle-mods` pack
+against the images. The other books stay on `pdftotext` unless a check finds misreads there.
+
+<a id="294"></a>
+
 ## 296. ✅ Audit every 3e book's text layer against OCR, base books first — **requested 2026-11-08** · done 2c1a370e
 
-The maintainer asked for this after [#293](TODO.md#293) found R3R's text layer garbled. Order: Core Rules (SR3), then Magic in the
+The maintainer asked for this after [#293](#293) found R3R's text layer garbled. Order: Core Rules (SR3), then Magic in the
 Shadows, Man & Machine, Matrix, Rigger 3 Revised, then the rest (Cannon Companion, Critters, Little Black Book,
 New Seattle, Matrix Defragged, GM Screen, QSR).
 
@@ -8758,6 +8957,13 @@ Found while TODO 300's weapon art was checked against the Cannon Companion. In `
 `scripts/data/weapon-category-fixes.mjs` (pure), the 0.9.0 migration for owned copies (guarded by the shipped
 value), `tests/weapon-category-fixes.test.mjs`, mutants `street-sweeper-filed-as-taser` /
 `ballista-filed-as-blowgun`, TESTING §71.
+
+## 316. ✅ Guide page: sample characters from every SR3 book — **requested 2026-11-22** · done de85e379
+
+A `guides/` page listing every archetype and sample character printed in the 3rd-edition books, by book. Maintainer's
+choices (2026-11-22): **stat blocks transcribed, plus a one-line summary in our own words** — never the narrative text or
+quotes; **every 3e book** in the library, scans included; built on `feature/sample-characters`. Each entry cites book and
+printed page and is checked against the PDF, not against `sr3e-sr3-archetypes`.
 
 ## 319. 🛒 Forged Credstick [4] asked ¥1,000 — the level's price was not taken ✅ — fixed 80108bdc (Buy from an owned rated item took the base row's price; `GearSearch.openingFields`)
 
