@@ -7960,6 +7960,20 @@ card deducts it for a dual being only (Body resists) and names it on the card. T
   against it at Power 7. Its resist card reads *Natural armor −3 Power* with TN 4. Set the NPC to
   Astral Plane and the deduction is gone (TN 7).
 
+## 178. ✅ Ammunition: tip colour by ammo type, and magazine art by weapon class — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #331)**
+
+**Audit 2026-12-02:** Built (a5e0debe, `item-icons.mjs` `AMMO_TYPE_COLOR`). Live check left: a Gel 16-Rnd Clip shows the blue pistol magazine. Tip-only tint not done.
+
+**Wanted:** the bullet tip colour tells the type at a glance — regular, flechette, gel, APDS, explosive,
+hollow point, EX, etc. (one colour key, listed in the item sheet or the guides). And a magazine/clip must
+look like it belongs to its gun: pistol, SMG, rifle, shotgun, machine gun.
+**Built, uncommitted (2026-09-26):** nine type colours (`AMMO_TYPE_COLOR`, 80 tinted variants) and clip art by size
+(`CLIP_ROUND_BY_SIZE` — only where every gun taking that size is one kind; display only, NOT `gunClass`, which is a
+rules field). Still open: **the live check** — after `packs:install` a Gel 16-Rnd Clip shows the blue pistol
+magazine — and the tip-only colouring (today the whole glowing part changes).
+**Note:** `ROUND_OF_CLASS` already picks a per-class magazine and loose-round icon (SR3 p.279) — check
+after `packs:install` what is actually showing before drawing more; the type tint is new.
+
 ## 179. ✅ Armour: a drawn icon per garment — and armour mods look wrong · done a5e0debe (mods complaint overtaken by #263/#266/#276)
 
 **Wanted:** icons for jacket, vest, pants, full suit, long coat, helmet, shield and so on, in the gear
@@ -7967,6 +7981,22 @@ style. The current armour art "looks bad".
 **Reported, unverified:** *"I don't think we are handling armor mods correctly."* Nothing diagnosed yet —
 walk armour with mods (Ballistic/Impact stacking, Concealability, mod slots, how a mod appears on the
 sheet and in the item list) against the book and log what differs, each with its printed page.
+
+## 182. ✅ Melee, projectile, thrown and vehicle weapons: icons by weapon kind — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #332)**
+
+**Audit 2026-12-02:** Built (a5e0debe, `item-icons.mjs` melee/projectile/vehicle maps). Live check left: TESTING §42. By-mount vehicle icons need a mount field.
+
+Same as #181 for the other weapon types: edged, club, pole arm, whip, unarmed/cyber; bow, crossbow, sling;
+throwing knife, grenade; vehicle weapons by mount and kind (gun, cannon, missile, launcher).
+
+**Built, uncommitted (2026-09-26):** 21 original icons in `tools/build-item-icons.mjs` (`WEAPON_ICONS`), picked in
+`item-icons.mjs`: melee by category (edged, club, pole arm, whip/flail, unarmed, cyber claws; "other" read by name —
+chainsaw, pipe, staff…), projectiles (bow, crossbow, sling, throwing knife, shuriken, grenade, caltrops, net) and
+vehicle weapons by `weaponType` (mounted gun, cannon, missile, launcher, laser, mechanical arm). 167 pack documents
+re-pointed; the 0.6.2 pictures migration reaches owned copies with no new entry (it calls `restockImage`); the grenade
+generator uses the grenade icon. Foundry step: TESTING.md §42.
+Still open: **the live check** (§42, after `packs:install`), and **vehicle weapons "by mount"** — the data has no
+mount field (`VehicleWeaponData` carries `weaponType` only), so today the icon follows the kind, not the mount.
 
 ## 188. ✅ Rated equipment: rethink "each item × the number of ratings" — **for the next release** · superseded by #261/#319 (level is the rating)
 
@@ -8666,6 +8696,47 @@ cyberlimb (category `Cyberlimb Mods`; SR3 p.303, M&M p.36), which is correct for
 ⚠ Copies characters already own keep the old numbers until the 0.7.1 migration, which rides with [#256](TODO.md#256)
 (agreed with the maintainer 2026-10-23: main stays green, and the migration lands with the release).
 
+## 257. ✅ Top-down token art for every vehicle and drone — **requested 2026-10-24, branch `claude/inspiring-wright-vggxfj`** — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #333)**
+
+**Audit 2026-12-02:** Built (12663b97, a54472c9, ae6aae62, merge c2216141; reworked 954715d2). Live check left: steps 1–6 below; counts above predate 954715d2.
+
+The token half of [#104](#104): original, code-drawn art that can ship in the public packs (the private
+table's map art is licensed and never can). **Built:** `tools/build-vehicle-art.mjs` draws 60 parameterised
+archetypes (cars, vans, bikes, military, boats, ships, subs, hovercraft, airships, helicopters, planes,
+drones — `ARCHETYPES`) as SVG, top-down, front facing **south**
+(rotation 0), transparent, in centimetres so the viewBox is the footprint. Every actor of every
+`sr3e-*-vehicles` and `sr3e-*-drones` pack — 263 in all — is mapped
+by name in the reviewed `tools/data/vehicle-archetypes.json`; its paint is the archetype palette's pick by a
+hash of the name (Lone Star and DocWagon have liveries). The tool writes `styles/textures/vehicles/<archetype>-<paint>.svg`
+and sets `img`, `prototypeToken.texture.src` and `prototypeToken.width/height` (metres = 1 m squares) in
+`packs-src`. Contact sheet: `audit/vehicle-art-contact-sheet.png` (`--sheet`). `tests/vehicle-art.test.mjs`
+fails on an unmapped entry, a missing or drifted SVG, an orphan, or a token size off Foundry's ½ step.
+
+- **Owned copies:** the **0.8.0 migration** gives owned VEHICLES the art (`scripts/data/vehicle-art.mjs`,
+  reading the generated `scripts/data/vehicle-art-map.mjs`) — picture and prototype token while still stock,
+  size only while still 1 × 1. Drones are not migrated (the maintainer, 2026-10-24: *"for vehicals yes"*).
+  ⚠ `tests/migrations.test.mjs` fails ("0.8.0 is not newer than 0.7.0") until the 0.8.0 release bumps
+  `system.json` — the same as the 0.7.0 migration did before its release.
+- Misfiled entries ([#240](TODO.md#240)) are mapped to what they ARE: "A" and "Lockheed" → `airliner`, the
+  Lockheed C-260 → `transport` (all typed car); the N-C Bergen tractor and trailer → `truck` / `trailer`
+  (typed fixedwing); the Vulkan Electronaut → `minisub` (typed ship).
+- Ships are their real size (the Akihito carrier is 75 × 330 squares); big hulls get a coarser texture
+  (4096 px cap) and a thicker outline.
+
+**🧪 Test in Foundry** (Foundry restarted after `npm run packs:install`)
+1. Drag a sedan, a bus, a sport bike, a tank and a rotor drone from the packs onto a 1 m grid scene: each
+   token is its real size (sedan 2 × 5 squares, bus 2.5 × 12, rotor drone 1 × 1) and the art fills it.
+2. At rotation 0 every token's nose (head lamps, gun, camera) points **down** the screen; rotating the
+   token turns the art with it.
+3. The actor sheet's portrait and the compendium list show the same art, with no broken-image icon on
+   a Linux server (case-exact paths).
+4. A crawler and a micro drone (½ × ½ m) are still legible at the scene's default zoom.
+6. Migration: in a world stamped 0.7.0 holding a vehicle dragged in before this branch (old texture,
+   1 × 1 token) and a drone, reload as GM after the 0.8.0 bump: the vehicle gets the drawn picture and
+   its real token size; the drone keeps its old picture; a vehicle with a chosen picture is untouched.
+5. A helicopter, a speedboat and the supercarrier: the carrier token loads (texture ≤ 4096 px) and
+   reads at a zoomed-out view; rotor discs are see-through.
+
 ## 258. ✅ Weapon mods: book errors in the generated accessories — **found 2026-10-23** — fixed in 176bd094
 
 The weapon-mods audit (`audit/weapon-mods-audit.md`, asked for after [#255](#255)) checked the 87
@@ -8898,6 +8969,32 @@ ceil(Intelligence ÷ 2) at once, Level 2/3 contacts +1/+2 dice.
 - Guide: `guides/street/contacts.md`, *Legwork in The 2nd Chumming*.
 - Live check: TESTING.md §108 — walked 2026-12-02 on main f94d4d90 by the coordinator; two lines not walked (no Etiquette specialisation in the test world; the NPC fill).
 - **Rules re-verified against the PDF 2026-12-02** (SR3 p.253 test, TN 4, cumulative tiers; p.254 fee — optional, GM may set it —, ear to the ground +2 TN / 2D6 h, rushed meet +2 TN on the info test, Matrix: Etiquette (Matrix), no Hacking Pool, 2D6 h, ceil(Int ÷ 2) searches; p.256 Level 2/3 +1/+2 dice). All match the code. The book lets a decker trade successes for search time at no stated rate — GM call, the card shows base time.
+
+## 274. ✅ The core rulebook's sample characters as an Actor pack — **requested 2026-10-25** — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #334)**
+
+**Audit 2026-12-02:** Built (33e0a2a7; corrections 4992d489, 0571cc22). Live check left: TESTING §75; book inconsistencies are the maintainer's call.
+
+The maintainer wants the SR3 core rulebook's runner archetypes as stat blocks, beside the Little Black Book's 62 contacts
+([#83](TODO.md#83)), for his GM macros that build NPCs from compendium archetypes. (Provisional number: the coordinator reserved
+275; the branch uses the next free one so `tests/todo-archive.test.mjs` stays green — renumber at merge.)
+
+**Built (branch `claude/core-archetypes-5e8e30`, Foundry not yet run):**
+- Pack `sr3e-sr3-archetypes` — **16** characters, not 15: the book prints sixteen (*"sixteen pre-generated Sample
+  Characters"*, SR3 p.64), the sixteenth being the **Weapons Specialist** (p.80). A book-gated Actor pack (`book: sr3`).
+- Data `tools/data/core-archetypes.mjs`, builder `tools/build-core-archetypes.mjs` (generated — never hand-edit the
+  pack source), suite `tests/core-archetypes.test.mjs`, Foundry steps in TESTING.md, *Core archetypes*.
+- ⚠ **Attributes are the book's natural rating**; cyberware, adept powers and a troll's hide add the parenthesised
+  figure themselves. Race is the book's own, never converted (SR3 p.56 is a rule on top).
+- Gear and weapons come from the record sheets (pp.326-329); firearms are loaded, spare ammunition follows.
+
+**Not representable / book inconsistencies — for the maintainer** (see the suite's `KNOWN`):
+- Essence is entered as printed. 14 of 16 reproduce from the shipped cyberware costs exactly; **Street Samurai** (book
+  .08 above ours) and **Drone Rigger** (.04) do not, and the book's own worked example (p.62) calls the Covert Ops
+  Specialist's cybereyes mods "free" at .64 against a stated .5 threshold.
+- **Street Samurai Strength 5 (7)** prints +2 for Strength Enhancement 3 in two cyberarms; the shipped item gives +3.
+- Read/Write is a separate language skill per language (no system field); "(NA)" markers are dropped.
+- Vehicles, drones and programs are listed as gear / notes, not linked actors or items.
+- Pack gaps: no cyberears replacement item (made from the p.299 table row), no *Increase Reaction* spell (made blank).
 
 ## 275. ✅ The derived Hacking Pool follows the world's Matrix ruleset — **DONE, merged in `f12ae543`**
 
@@ -9162,6 +9259,39 @@ against the OCR. 46 were flagged, and all were OCR failures; none is a text-laye
 **Code citations done too:** all 1,717 in `scripts/` checked; none is a text-layer misread.
 **Done:** the remaining entries were checked too; see `audit/text-layer-check.md`. No text-layer misread found outside R3R.
 
+## 299. ✅ Token senses — low-light, thermographic, ultrasound, astral sight — **requested 2026-11-11** — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #335)**
+
+**Audit 2026-12-02:** Built (merge 24f2749d). Live check left: the 12 steps below and TESTING §93.
+
+Branch `claude/vision-modes-astral-29eb54`. Foundry v14 vision modes (how the map looks) and detection modes (which
+tokens are seen) for the SR3 senses. Design settled with the maintainer in two grilling rounds (2026-11-11):
+rules in `scripts/data/token-senses.mjs`, Foundry side `scripts/SR3ESenses.js`, tests `tests/token-senses.test.mjs`.
+
+- **Sources**: metatype (SR3 p.56), cyberware/bioware (`detectVision`, replaced eyes lose racial vision, p.299), adept
+  Improved Sense, and **worn** vision gear (👓 on the Gear tab — carried goggles give nothing). Default thermo > low-light
+  > normal; the 👁 Token HUD dialog picks among what the character has.
+- **Low-light**: dim → bright, colour kept, true darkness stays dark (p.112 Full Darkness +8/+8).
+- **Thermographic**: ignores light; walls block, and so do walls flagged **Glass** in the wall config (house rule — the book is silent).
+- **Ultrasound** (M&M p.20): ignores light and invisibility, walls block by their SOUND setting; **50 m house range** (no book gives one), editable.
+- **Astral** (SR3 pp.172-173): grey, light-blind; auras glow; hover shows Awakened/mundane only. Perceiving keeps ordinary
+  walls; projecting sees and moves through walls except **Ward** walls (wall config, Force = visual penalty, a reminder).
+  Astral-only tokens (projecting, spirits marked `sr3e-astral`) are hidden from mundane sight. Dual-natured critters
+  (GM tick in the 👁 dialog) always perceive. `astralMode` switches vision automatically and back.
+
+### 🧪 Test in Foundry — needs a live client
+- [ ] Elf token in a dim-lit room sees colour as if bright; in a room with no light at all sees nothing.
+- [ ] Troll token sees a mundane NPC in darkness with an orange outline; a wall flagged Glass hides the NPC, an unflagged glass wall does not.
+- [ ] Human with Eyes, Ultrasound sees an NPC marked Invisible within 50 m, through a curtain (sound off), not through a wall with sound set.
+- [ ] Goggles on the Gear tab: 👓 on → the token gains the mode; off → it goes back.
+- [ ] Mage set to Dual: map turns grey and light-blind, the mage still stops at walls, living tokens glow gold, a drone does not; hovering shows "Aura: Awakened/mundane".
+- [ ] Mage set to Astral: sees past ordinary walls, stops at a wall with Ward Force > 0 (purple line), can drag the token through walls; Player2's mundane token cannot see the projecting mage, the GM can.
+- [ ] Clearing astralMode puts the token back on its mundane mode.
+- [ ] Dual-natured tick (GM) adds the Dual-Natured status and astral sight; unticking removes them.
+- [ ] Wall config shows the SR3 senses fieldset; Glass and Ward Force save.
+- [ ] Ultrasound token: a grey, colourless sonar view of walls and surfaces out to 50 m, fading with distance; sound walls bound it.
+- [ ] Dual Natured stays in step three ways — the sheet button, the 👁 tick and the Token HUD status — and switching it off throws nothing.
+- [ ] Tile Config → SR3 Astral → Magical aura: "Visible to all" glows only for an astral viewer; "Astral only" is hidden from Player2's mundane token, seen glowing by an astral viewer; the GM sees both glowing.
+
 ## 301. ✅ Street Sweeper filed as a taser, Ballista as a dart gun — **found 2026-11-19** — fixed on main
 
 Found while TODO 300's weapon art was checked against the Cannon Companion. In `sr3e-cc-firearms`:
@@ -9174,6 +9304,17 @@ Found while TODO 300's weapon art was checked against the Cannon Companion. In `
 `scripts/data/weapon-category-fixes.mjs` (pure), the 0.9.0 migration for owned copies (guarded by the shipped
 value), `tests/weapon-category-fixes.test.mjs`, mutants `street-sweeper-filed-as-taser` /
 `ballista-filed-as-blowgun`, TESTING §71.
+
+## 304. ✅ 👁 Perception Test button on the character sheet — **requested 2026-11-17** — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #336)**
+
+**Audit 2026-12-02:** Built (ef37d4d2, 5d124afb). Live check left: TESTING §89.
+
+Branch `todo-304-perception`. Under 🩹 Healing on the Attributes tab: Intelligence dice (plus Enhanced Perception,
+SR3 p.169) against TN 4, the Perception Test Modifiers Table and the Visibility Table with the character's own eyes
+pre-selected (SR3 p.231-232, p.111). Every number editable; the target number field is the GM's override. The result card
+reads the Perception Success Table (p.232) and decides nothing. Rules `scripts/data/perception.mjs` (also `groupDice`,
+p.231, for the planned GM "request a skill check" tool); dialog `scripts/SR3EPerception.js`; tests
+`tests/perception.test.mjs`; Foundry checklist TESTING.md §87.
 
 ## 316. ✅ Guide page: sample characters from every SR3 book — **requested 2026-11-22** · done de85e379
 
@@ -9360,7 +9501,7 @@ stays where it is. Display only — same fields, same clicks, token bars unchang
 ## 325. ✅ Vision that doesn't hide the map, and attacks that read the token's eyes — **DONE, merged in `966ef6b9`**
 
 The maintainer: *"the other view modes darken the rest of the scene to much. its very difficult to see the map when your
-adding in thermo for instance."* Follows [#299](TODO.md#299) (map senses) and TODO 36 (vision pre-selection on attacks). Decided with
+adding in thermo for instance."* Follows [#299](#299) (map senses) and TODO 36 (vision pre-selection on attacks). Decided with
 the maintainer (grilling, 2026-11-30/12-01):
 
 - **Map look**: thermographic, ultrasound and astral never brighten the map (brightness 0). Thermo keeps the scene's own
