@@ -211,7 +211,8 @@ test.describe('the Karma audit, the rest of the live walk (TODO 220, 212)', () =
       ] });
     created.push(mage.id);
     const ids = await gm.evaluate(n => { const a = game.actors.getName(n);
-      return { focus: a.items.getName('Power Focus (Rating 2)').id, skill: a.items.getName('Biotech').id }; }, MAGE);
+      const f = a.items.find(i => i.name.startsWith('Power Focus')); return { focus: f?.id, focusName: f?.name, skill: a.items.find(i => i.type === 'skill' && i.name === 'Biotech')?.id, names: a.items.map(i => i.name) }; }, MAGE);
+    expect(ids.focus, `items: ${ids.names}`).toBeTruthy();
 
     let calc = await openCalculator(gm, MAGE);
     const focusRow = await rowText(calc, `focus:${ids.focus}`);
@@ -220,7 +221,7 @@ test.describe('the Karma audit, the rest of the live walk (TODO 220, 212)', () =
 
     // Base 1, specialisation at +2 (3 dice) → raising it to 4 is over the ceiling of 3 (SR3 p.84).
     const specRow = await calc.evaluate((d, v) => {
-      const span = [...d.querySelector(`input[value="${v}"]`).closest('label').querySelectorAll('span')].find(s => /over \d/.test(s.textContent));
+      const span = [...d.querySelector(`input[value="${v}"]`).closest('label').querySelectorAll('span')].find(s => /^over \d/.test(s.textContent.trim()));
       return span ? { text: span.textContent.trim(), amber: span.getAttribute('style')?.includes('--sr-amber') } : null;
     }, `skill:${ids.skill}:improvespec:0`);
     expect(specRow, 'the amber "over N"').toEqual({ text: 'over 3', amber: true });

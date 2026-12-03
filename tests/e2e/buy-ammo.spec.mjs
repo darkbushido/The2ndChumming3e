@@ -94,10 +94,20 @@ test.describe('🛒 Buy ammo from the gun (TODO 271)', () => {
     await dlg.evaluate(d => d.querySelector('.sr-buy-hit').click());
     await dlg.evaluate(d => { const r = d.querySelector('input[name="sr-buy-how"][value="store"]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); });
     const boughtName = await dlg.evaluate(d => d.querySelector('#sr-buy-name').value);
-    await dlg.getByRole('button', { name: /Buy at the store/i }).click();
-    await p2.waitForFunction(() => !!document.querySelector('#chat .sr-buy-pay-btn:not([disabled])'), null, { timeout: 20_000 });
+    const lastMsg = await p2.evaluate(() => game.messages.contents.at(-1)?.id ?? null);
+    const how = await dlg.evaluate(d => ({ how: d.querySelector('input[name="sr-buy-how"]:checked')?.value, btn: d.querySelector('button[data-action="ok"]')?.textContent.trim() }));
+    expect(how, 'the store is chosen').toEqual({ how: 'store', btn: 'Buy at the store' });
+    await dlg.locator('button[data-action="ok"]').click();
+    const card = await p2.waitForFunction(prev => {
+      const msgs = game.messages.contents; const i = prev ? msgs.findIndex(m => m.id === prev) : -1;
+      return msgs.slice(i + 1).find(m => m.content.includes('sr-buy-pay-btn'))?.id ?? null;
+    }, lastMsg, { timeout: 20_000 }).then(h => h.jsonValue());
+    await p2.waitForFunction(id => !!document.querySelector(`#chat [data-message-id="${id}"] .sr-buy-pay-btn:not([disabled])`), card, { timeout: 20_000 });
     const ammoBefore = await p2.evaluate(n => game.actors.getName(n).items.filter(i => i.type === 'ammunition').map(i => i.id), RUNNER);
     await clickNewestChatButton(p2, '.sr-buy-pay-btn');
+    const confirm = p2.locator('.application.dialog').filter({ has: p2.locator('.window-title', { hasText: 'Pay for' }) }).last();
+    await confirm.waitFor({ state: 'visible', timeout: 20_000 });
+    await confirm.locator('button[data-action="yes"]').click();
     const box = await p2.waitForFunction(([n, before]) => {
       const it = game.actors.getName(n).items.find(i => i.type === 'ammunition' && !before.includes(i.id));
       return it ? { id: it.id, name: it.name, cls: it.system.gunClass } : null;
