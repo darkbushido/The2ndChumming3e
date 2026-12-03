@@ -73,6 +73,15 @@ async function shoot({ atk, def, gm }, weapon, { readyChoice = null, fa = false 
     atk.page.on('pageerror', e => console.log(`[Player2 pageerror] ${e.message}`));
     atk.page.on('console', m => { if (m.type() === 'error') console.log(`[Player2 console] ${m.text()}`); });
   }
+  if (!readyChoice) {
+    // Not a ready-prompt step: make sure the gun is in hand (new weapons arrive put away, TODO 135,
+    // and the fixture's after-create readying was seen not to stick every time).
+    await atk.page.evaluate(async ({ a, w }) => {
+      const it = game.actors.getName(a).items.getName(w);
+      if (!it.system.ready) await it.update({ 'system.ready': true });
+    }, { a: SHOOTER, w: weapon });
+    await expect.poll(async () => (await item(atk.page, SHOOTER, weapon)).ready, { timeout: 10_000 }).toBe(true);
+  }
   await fireAndForget(atk.page, `
     const a = game.actors.getName(${JSON.stringify(SHOOTER)});
     await a.items.getName(${JSON.stringify(weapon)}).rollWeapon();
@@ -82,7 +91,13 @@ async function shoot({ atk, def, gm }, weapon, { readyChoice = null, fa = false 
     await r.waitFor({ state: 'visible', timeout: 20_000 });
     await r.getByRole('button', { name: readyChoice }).click();
   }
-  await selectTarget(atk.page, MARK);
+  await selectTarget(atk.page, MARK).catch(async e => {
+    const open = await atk.page.evaluate(() => [...document.querySelectorAll('.application')]
+      .filter(a => a.offsetParent).map(a => a.querySelector('.window-title')?.textContent?.trim() ?? a.className));
+    const ready = await atk.page.evaluate(({ a, w }) => game.actors.getName(a)?.items.getName(w)?.system.ready, { a: SHOOTER, w: weapon });
+    throw new Error(`${e.message}
+Player2's open windows: ${JSON.stringify(open)}; ${weapon} ready=${ready}`);
+  });
   if (fa) {
     const fm = atk.page.locator('.application.dialog').filter({ has: atk.page.locator('input[name="sr-fire-mode"]') }).first();
     await fm.waitFor({ state: 'visible', timeout: 20_000 });
