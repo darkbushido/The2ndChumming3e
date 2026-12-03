@@ -6558,6 +6558,63 @@ citations, 🔴 markers in CLAUDE.md for real divergences, and book/page on the 
 
 <a id="120"></a>
 
+## 120. ✅ A Matrix Defragged adapter for HoloSuite Hacking (fork) — built in as the host run — **DONE, merged in `a2ae0fe1`**
+
+**Request (maintainer):** work on a possible fork of
+[Thuurvdv/HoloSuite](https://github.com/Thuurvdv/HoloSuite) — specifically `holosuite-hacking` —
+to work with Matrix Defragged.
+
+**What it is** (read 2026-09-13): a Foundry module in a multi-module repo, `holosuite-hacking`
+v1.2.0, Foundry **12–14 verified**, requires `holosuite-core`, built with Vite (`src/` →
+`dist/main.js`). The GM launches a hacking challenge; the player accepts, rolls a skill check, then
+plays a timed puzzle whose difficulty scales with the roll. Native roll integration for D&D 5e, PF2e,
+SF2e, CoC7 and Cyberpunk RED; any other system falls back to custom dice or chat rolling. A public
+API — `configureHack()` / `runConfiguredHack()` — stores portable skill identifiers.
+
+**License:** `holosuite-hacking` is **GPL-3.0** — a fork may be published, and must stay GPL-3.0
+with modification notices. ⚠ The repo is **three-tier**: some modules are LGPL-3.0, some **PolyForm
+Noncommercial** (no redistribution); check `holosuite-core`'s own license before forking it too.
+
+**Shape to decide first:** (a) a fork adding a *Matrix Defragged* adapter next to the five native
+ones, or (b) no fork — a small bridge in this system that calls its public API. (b) avoids carrying
+a GPL fork and survives upstream updates; (a) is needed only if the adapter contract cannot express
+Defragged's rolls. Defragged-specific parts to map: the Hacking Pool, the Security Threshold (fail →
+Overwatch +1 — `SR3EHostSheet`'s track), System Rating as TN, and node prompts as the challenge.
+Depends on [#119](#119) for which rules are right.
+
+**Maintainer rulings, 2026-11-22** (on `audit/hacking-module-assessment.md`):
+1. **Built-in only** — no fork and no HoloSuite wrapper. A turn-based host run in the system (one Matrix
+   action per Initiative pass, on the two-corner cards and the ⏳ open-steps panel), after [#128](#128).
+2. Minigame results, if one is ever used: **cosmetic only** — the GM clicks the real result.
+3. **Defragged first**; Orthodox keeps today's flow until its own pass.
+4. **No dependency** on `holosuite-core`, not even an optional one.
+
+**Design, grilled with the maintainer 2026-11-24** (branch `claude/defragged-host-run-f1c54a`):
+- **Run mode** — a `hostRun` flag on the current Combat (hostId), started/ended by the GM from the host sheet
+  (▶ Start host run / ■ End run). On each Matrix icon's turn (a decker logged on to that host, **any** user mode;
+  a deployed IC) a run card opens. The GM still advances; a second or out-of-turn action warns ⚠, never refuses.
+- **Decker actions:** node prompts + Hacking (Threshold → Overwatch), cybercombat, **Move** to an adjacent node
+  (Complex, no test — MDF gives none, p.8; ⚠ when unmarked, Access Node p.16), **Log On / Log Off** as the book's
+  tests (Logon to System, Computer vs System Rating, p.15/17; Terminate Session, Computer vs 4, or Willpower vs 10 if
+  Link-Locked, p.17) — success offers Enter/Leave, a failed log off offers Dumpshock (p.27).
+- **IC actions:** ⚔ Attack (two-corner cybercombat), each listed ability posted for the GM, Move.
+- Hacking Pool shown on the card; refresh unchanged. Overwatch and Sheaf activation become ⏳ GM steps.
+- TODO 128's remainder closes here: the triggered-IC offset on the Sheaf card, stocking summary on the host sheet.
+- Defragged only; Orthodox unchanged.
+
+**Scope added 2026-11-24 (maintainer, via the coordinator)** — same branch, each item in its own commits citing its number,
+built in this order: **TODO 275** (close — merged in `f12ae543`), **TODO 292** (every MDF IC's damage and notes, one IC at a
+time with the maintainer), the **host run** with TODO 128's remainder **including the Orthodox Black IC type**, then
+**TODO 307** phase 1 (Defragged host map). **TODO 231** (rigger drones from a deck) also goes in 0.10.0, in its own session
+and branch. TODO 268 stays out.
+
+> **Host run built (2026-11-30):** `data/host-run.mjs` (pure, 39 tests, 5 mutants) and `scripts/SR3EHostRun.js` — ▶ Start / ■ End on
+> the host sheet, run cards on each Matrix icon's turn, Move, Logon / Terminate Session with offered outcomes, IC abilities, the
+> Sheaf card as one ⏳ GM step; `tests/host-run-wiring.test.mjs`; TESTING §102. Walked live 2026-12-01 (three fixes, 4ddd8fff). TODO 307 phase 1 (the visual host map)
+> shipped with it; 307 phase 2 (Orthodox) stays open there.
+
+<a id="121"></a>
+
 ## 122. ✅ Ratings in the field, not the name, for weapons, cyberware and bioware — **requested 2026-09-14, future**
 
 **Done 2026-09-21 — the FIELD half.** `rating` is nullable on cyberware and bioware, `itemRating`
@@ -8502,3 +8559,27 @@ no longer holds).
 ---
 
 <a id="56"></a>
+
+## 322. ✅ 💻 Deck designer — price a Matrix Defragged cyberdeck from its parts (MDF p.13, p.33) — **DONE, merged in `086e99fc`**
+
+The maintainer, 2026-11-24: *"for the matrix work. we should also do a deck designer and programming calculator"*. Rulings:
+Defragged first; MDF has no build-from-parts rules, so the designer is a **configurator** — MPCP (R²×8 Mp × 300¥), Firewall
+(R²×8 Mp × 200¥), Response (L1 12,000 / L2 60,000 / L3 300,000¥), memory MPCP × 500 Mp up to twice that (the extra priced by
+the GM — the book gives none). MDF p.13's limits (Firewall ≤ ⌊MPCP/2⌋, Response ≤ ⌊MPCP/3⌋ min 1) **warn, never refuse**.
+The card shows the price; the GM's ✅ Charge & create (ledgered) or 🎁 Create free makes a `cyberdeck` item. Rules
+`scripts/data/deck-design.mjs` (`DeckDesign`), window `scripts/SR3EDeckDesigner.js`; opened from the Matrix tab, the Actors
+directory header, the "SR3E Deck Designer" macro and the web gear designer's 💻 Deck / 📀 Program tabs (imported
+through the design link, which opens this window). Live steps: TESTING.md, *Deck designer and programming calculator*. Left:
+
+- **Orthodox** (the Matrix sourcebook's design / software / cook / install, Matrix pp.54-63) — a later slice.
+- **Street Index of a whole deck** — MDF gives one per part; the card shows the highest. The GM's call.
+
+## 323. ✅ 📀 Programming calculator — utilities and agents (MDF p.33, p.37; Matrix pp.78-79) — **DONE, merged in `086e99fc`**
+
+Same request as TODO 322. Size = Rating² × Multiplier, price by rating band (MDF p.33). **Agents** (MDF p.37): multiplier 1
++ 1 per skillsoft + each utility add-on's multiplier, Programming vs TN = rating, 30 days ÷ successes. **Utilities**: MDF has no
+test, so the core of the Matrix sourcebook's is borrowed and flagged (pp.78-79): TN = rating, base time = Mp in days ÷
+successes; plan successes −1 each, no plan +2, twice the memory −2, mainframe Blue −1 … Red −4; TN floor 2. Rolls through
+`rollThen` (`FOLLOW_UPS.programWritten`); the card's 📀 Create program is the GM's. Rules `ProgramDesign` in
+`scripts/data/deck-design.mjs`. Left: program options, plan test, teams, upgrading and bugs (Matrix pp.78-85); a failed
+job's 2D6 lost days is stated, not rolled; Task Pool not added.

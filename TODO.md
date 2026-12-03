@@ -34,18 +34,18 @@ table below is regenerated — do not edit the table by hand. Grouping is by *ki
 
 ## Contents
 
-**111 open.** 214 done — see [TODO-DONE.md](TODO-DONE.md).
+**108 open.** 217 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 🔵 In progress | [93](#93) 🧪 Test in Foundry — everything on branch `fix/racial-mods` |
 | 📕 Rules not implemented | [47](#47) Ready Weapon is unmodelled — you can attack with a weapon you never drew<br>[48](#48) The GM hand-charges every action — most of them are knowable<br>[49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[231](#231) Drones from a deck: actions, subscriber lists, range, sensors<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[237](#237) One primary drone, and firing only from it<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[265](#265) Mods that attach to vehicles and drones<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil<br>[287](#287) Vehicle and drone design — a chassis and Design Points (R3R) |
 | 🪄 Spells & drugs | [124](#124) Drug rules — addiction, tolerance and effects<br>[297](#297) The Vehicle Designer as a shop — a wizard with cards, art and a mod shelf<br>[311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[321](#321) How visibly armed — a header badge and a Perception scan of the scene |
-| 🖥 Matrix | [120](#120) A Matrix Defragged adapter for HoloSuite Hacking (fork)<br>[130](#130) Store implant names plainly, with the rating only in the field<br>[178](#178) Ammunition: tip colour by ammo type, and magazine art by weapon class<br>[179](#179) Armour: a drawn icon per garment — and armour mods look wrong<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[182](#182) Melee, projectile, thrown and vehicle weapons: icons by weapon kind<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[185](#185) Bioware and cyberware: an icon that shows what the implant is<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[188](#188) Rated equipment: rethink "each item × the number of ratings"<br>[257](#257) Top-down token art for every vehicle and drone<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
+| 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[178](#178) Ammunition: tip colour by ammo type, and magazine art by weapon class<br>[179](#179) Armour: a drawn icon per garment — and armour mods look wrong<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[182](#182) Melee, projectile, thrown and vehicle weapons: icons by weapon kind<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[185](#185) Bioware and cyberware: an icon that shows what the implant is<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[188](#188) Rated equipment: rethink "each item × the number of ratings"<br>[257](#257) Top-down token art for every vehicle and drone<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[11](#11) Restore the sr3e-macros pack (and the character importer's delivery)<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[86](#86) The Little Black Book contacts' cyberware does nothing<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[104](#104) Art for the vehicles<br>[117](#117) Every shipped document must carry a book and page<br>[125](#125) Evaluate shadowrun2e.com as a source for 2nd-edition gear |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[293](#293) Find text-layer misreads in the PDFs whose text layer is OCR — re-read formulas and figures from the page image<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[298](#298) Web gear designer on GitHub Pages — weapons first, imports into Foundry<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
-| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[212](#212) GM undo for a Karma spend<br>[216](#216) Adding Karma Pool to a roll didn't add any dice<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[220](#220) 🧪 Test in Foundry — everything on branch `feature/karma-uses`<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[260](#260) Unlinked NPC tokens share wounds and statuses through their sidebar actor<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[267](#267) Karma for NPCs, the Pool in Resources, undoing an award, the Hand of God<br>[268](#268) Legwork — a GM tool for asking contacts and searching the Matrix<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[270](#270) NPCs start with loaded guns and 3–6 reloads when ammunition is tracked<br>[271](#271) 🛒 Buy ammo from the gun<br>[272](#272) Metatype Shift — Meet the contact restates the stats for the chosen race<br>[273](#273) Race-agnostic generic NPCs<br>[274](#274) The core rulebook's sample characters as an Actor pack<br>[289](#289) A rules digest and lookup — load the rules in fewer tokens<br>[299](#299) Token senses — low-light, thermographic, ultrasound, astral sight<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[304](#304) 👁 Perception Test button on the character sheet<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[316](#316) Guide page: sample characters from every SR3 book<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[322](#322) 💻 Deck designer — price a Matrix Defragged cyberdeck from its parts (MDF p.13, p.33)<br>[323](#323) 📀 Programming calculator — utilities and agents (MDF p.33, p.37; Matrix pp.78-79)<br>[324](#324) 🩸 Condition Monitor laid out like the record sheet (SR3 p.125-126)<br>[325](#325) Vision that doesn't hide the map, and attacks that read the token's eyes |
+| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[212](#212) GM undo for a Karma spend<br>[216](#216) Adding Karma Pool to a roll didn't add any dice<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[220](#220) 🧪 Test in Foundry — everything on branch `feature/karma-uses`<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[260](#260) Unlinked NPC tokens share wounds and statuses through their sidebar actor<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[267](#267) Karma for NPCs, the Pool in Resources, undoing an award, the Hand of God<br>[268](#268) Legwork — a GM tool for asking contacts and searching the Matrix<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[270](#270) NPCs start with loaded guns and 3–6 reloads when ammunition is tracked<br>[271](#271) 🛒 Buy ammo from the gun<br>[272](#272) Metatype Shift — Meet the contact restates the stats for the chosen race<br>[273](#273) Race-agnostic generic NPCs<br>[274](#274) The core rulebook's sample characters as an Actor pack<br>[289](#289) A rules digest and lookup — load the rules in fewer tokens<br>[299](#299) Token senses — low-light, thermographic, ultrasound, astral sight<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[304](#304) 👁 Perception Test button on the character sheet<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[316](#316) Guide page: sample characters from every SR3 book<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[324](#324) 🩸 Condition Monitor laid out like the record sheet (SR3 p.125-126)<br>[325](#325) Vision that doesn't hide the map, and attacks that read the token's eyes |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 🔵 In progress
@@ -1352,63 +1352,6 @@ most visible; a drawn weapon is plain sight. Built on TODO 195's `Concealment.ro
 
 ### 🖥 Matrix
 
-## 120. A Matrix Defragged adapter for HoloSuite Hacking (fork) — **requested 2026-09-13**
-
-**Request (maintainer):** work on a possible fork of
-[Thuurvdv/HoloSuite](https://github.com/Thuurvdv/HoloSuite) — specifically `holosuite-hacking` —
-to work with Matrix Defragged.
-
-**What it is** (read 2026-09-13): a Foundry module in a multi-module repo, `holosuite-hacking`
-v1.2.0, Foundry **12–14 verified**, requires `holosuite-core`, built with Vite (`src/` →
-`dist/main.js`). The GM launches a hacking challenge; the player accepts, rolls a skill check, then
-plays a timed puzzle whose difficulty scales with the roll. Native roll integration for D&D 5e, PF2e,
-SF2e, CoC7 and Cyberpunk RED; any other system falls back to custom dice or chat rolling. A public
-API — `configureHack()` / `runConfiguredHack()` — stores portable skill identifiers.
-
-**License:** `holosuite-hacking` is **GPL-3.0** — a fork may be published, and must stay GPL-3.0
-with modification notices. ⚠ The repo is **three-tier**: some modules are LGPL-3.0, some **PolyForm
-Noncommercial** (no redistribution); check `holosuite-core`'s own license before forking it too.
-
-**Shape to decide first:** (a) a fork adding a *Matrix Defragged* adapter next to the five native
-ones, or (b) no fork — a small bridge in this system that calls its public API. (b) avoids carrying
-a GPL fork and survives upstream updates; (a) is needed only if the adapter contract cannot express
-Defragged's rolls. Defragged-specific parts to map: the Hacking Pool, the Security Threshold (fail →
-Overwatch +1 — `SR3EHostSheet`'s track), System Rating as TN, and node prompts as the challenge.
-Depends on [#119](TODO-DONE.md#119) for which rules are right.
-
-**Maintainer rulings, 2026-11-22** (on `audit/hacking-module-assessment.md`):
-1. **Built-in only** — no fork and no HoloSuite wrapper. A turn-based host run in the system (one Matrix
-   action per Initiative pass, on the two-corner cards and the ⏳ open-steps panel), after [#128](TODO-DONE.md#128).
-2. Minigame results, if one is ever used: **cosmetic only** — the GM clicks the real result.
-3. **Defragged first**; Orthodox keeps today's flow until its own pass.
-4. **No dependency** on `holosuite-core`, not even an optional one.
-
-**Design, grilled with the maintainer 2026-11-24** (branch `claude/defragged-host-run-f1c54a`):
-- **Run mode** — a `hostRun` flag on the current Combat (hostId), started/ended by the GM from the host sheet
-  (▶ Start host run / ■ End run). On each Matrix icon's turn (a decker logged on to that host, **any** user mode;
-  a deployed IC) a run card opens. The GM still advances; a second or out-of-turn action warns ⚠, never refuses.
-- **Decker actions:** node prompts + Hacking (Threshold → Overwatch), cybercombat, **Move** to an adjacent node
-  (Complex, no test — MDF gives none, p.8; ⚠ when unmarked, Access Node p.16), **Log On / Log Off** as the book's
-  tests (Logon to System, Computer vs System Rating, p.15/17; Terminate Session, Computer vs 4, or Willpower vs 10 if
-  Link-Locked, p.17) — success offers Enter/Leave, a failed log off offers Dumpshock (p.27).
-- **IC actions:** ⚔ Attack (two-corner cybercombat), each listed ability posted for the GM, Move.
-- Hacking Pool shown on the card; refresh unchanged. Overwatch and Sheaf activation become ⏳ GM steps.
-- TODO 128's remainder closes here: the triggered-IC offset on the Sheaf card, stocking summary on the host sheet.
-- Defragged only; Orthodox unchanged.
-
-**Scope added 2026-11-24 (maintainer, via the coordinator)** — same branch, each item in its own commits citing its number,
-built in this order: **TODO 275** (close — merged in `f12ae543`), **TODO 292** (every MDF IC's damage and notes, one IC at a
-time with the maintainer), the **host run** with TODO 128's remainder **including the Orthodox Black IC type**, then
-**TODO 307** phase 1 (Defragged host map). **TODO 231** (rigger drones from a deck) also goes in 0.10.0, in its own session
-and branch. TODO 268 stays out.
-
-> **Host run built (2026-11-30):** `data/host-run.mjs` (pure, 39 tests, 5 mutants) and `scripts/SR3EHostRun.js` — ▶ Start / ■ End on
-> the host sheet, run cards on each Matrix icon's turn, Move, Logon / Terminate Session with offered outcomes, IC abilities, the
-> Sheaf card as one ⏳ GM step; `tests/host-run-wiring.test.mjs`; TESTING §102. Walked live 2026-12-01 (three fixes, 4ddd8fff). **Still open here:** TODO 307
-> phase 1 (the visual host map).
-
-<a id="121"></a>
-
 ## 130. Store implant names plainly, with the rating only in the field
 
 > **Note (2026-10-24):** the rename itself is now done by [#261](TODO-DONE.md#261) on `feature/cyberlimb-mods-marked` — every rated
@@ -1582,7 +1525,7 @@ fails on an unmapped entry, a missing or drifted SVG, an orphan, or a token size
 **Not a minigame.** The HoloSuite assessment (`audit/hacking-module-assessment.md`, branch
 `claude/hacking-module-assessment-628159`) found its timed puzzles decide outcomes by play. Here the
 dice decide everything; the map **shows** state and **offers** the existing buttons — it never
-resolves anything itself (design ethos: offer, never apply). Relates to [#120](#120).
+resolves anything itself (design ethos: offer, never apply). Relates to [#120](TODO-DONE.md#120).
 
 **Phase 1 — Defragged (≈ half a day read-only, ≈ 1 day with clicks).** An ApplicationV2 window per
 host (opened from the host sheet, and offerable to players), drawn as SVG:
@@ -3788,30 +3731,6 @@ line saying what is automated and what the GM applies (`MOD_DESCRIPTIONS`, `scri
 `tools/fill-mod-descriptions.mjs`; owned copies by the 0.9.2 migration; a Level change keeps the note).
 Still to do: the three France (FRA p.141) entries are not in the library and say so; R3R's text layer is poor OCR, so the
 vehicle figures taken from OCR alone (seats, sidecars, turrets, Anti-Theft, Amphibious) want an image check.
-
-## 322. 💻 Deck designer — price a Matrix Defragged cyberdeck from its parts (MDF p.13, p.33) — **requested 2026-11-24, provisional**
-
-The maintainer, 2026-11-24: *"for the matrix work. we should also do a deck designer and programming calculator"*. Rulings:
-Defragged first; MDF has no build-from-parts rules, so the designer is a **configurator** — MPCP (R²×8 Mp × 300¥), Firewall
-(R²×8 Mp × 200¥), Response (L1 12,000 / L2 60,000 / L3 300,000¥), memory MPCP × 500 Mp up to twice that (the extra priced by
-the GM — the book gives none). MDF p.13's limits (Firewall ≤ ⌊MPCP/2⌋, Response ≤ ⌊MPCP/3⌋ min 1) **warn, never refuse**.
-The card shows the price; the GM's ✅ Charge & create (ledgered) or 🎁 Create free makes a `cyberdeck` item. Rules
-`scripts/data/deck-design.mjs` (`DeckDesign`), window `scripts/SR3EDeckDesigner.js`; opened from the Matrix tab, the Actors
-directory header, the "SR3E Deck Designer" macro and the web gear designer's 💻 Deck / 📀 Program tabs (imported
-through the design link, which opens this window). Live steps: TESTING.md, *Deck designer and programming calculator*. Left:
-
-- **Orthodox** (the Matrix sourcebook's design / software / cook / install, Matrix pp.54-63) — a later slice.
-- **Street Index of a whole deck** — MDF gives one per part; the card shows the highest. The GM's call.
-
-## 323. 📀 Programming calculator — utilities and agents (MDF p.33, p.37; Matrix pp.78-79) — **requested 2026-11-24, provisional**
-
-Same request as TODO 322. Size = Rating² × Multiplier, price by rating band (MDF p.33). **Agents** (MDF p.37): multiplier 1
-+ 1 per skillsoft + each utility add-on's multiplier, Programming vs TN = rating, 30 days ÷ successes. **Utilities**: MDF has no
-test, so the core of the Matrix sourcebook's is borrowed and flagged (pp.78-79): TN = rating, base time = Mp in days ÷
-successes; plan successes −1 each, no plan +2, twice the memory −2, mainframe Blue −1 … Red −4; TN floor 2. Rolls through
-`rollThen` (`FOLLOW_UPS.programWritten`); the card's 📀 Create program is the GM's. Rules `ProgramDesign` in
-`scripts/data/deck-design.mjs`. Left: program options, plan test, teams, upgrading and bugs (Matrix pp.78-85); a failed
-job's 2D6 lost days is stated, not rolled; Task Pool not added.
 
 ## 324. 🩸 Condition Monitor laid out like the record sheet (SR3 p.125-126) — **requested 2026-11-30, feature → 0.10.0, provisional**
 
