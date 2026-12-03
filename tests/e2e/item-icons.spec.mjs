@@ -1,0 +1,108 @@
+/**
+ * Item icons as Foundry shows them — TODO 178 (ammunition tint and clip art) and TODO 182 (weapon icons by
+ * kind), TESTING §42. Needs the packs installed (`npm run packs:install`, Foundry closed).
+ *
+ * The data half: every melee, projectile, vehicle-weapon and ammunition entry in the INSTALLED packs carries
+ * the picture `itemIcon` picks for it — the same function the unit suite checks against packs-src, so a
+ * failure here means the installed packs are stale or a path does not resolve on the server.
+ * The look half: one board of the named examples from §42, plus the Gel 16-Rnd Clip.
+ */
+import { test, expect } from './fixtures.mjs';
+import { createTestActor, deleteActors, sweepTestActors } from './foundry.mjs';
+import { SHOT, loadModule, iconBoard, removeBoard, packDocs } from './visual.mjs';
+
+const KINDS = {
+  melee:         ['sr3e-sr3-melee', 'sr3e-cc-melee', 'sr3e-mm-melee', 'sr3e-tss-melee'],
+  projectile:    ['sr3e-sr3-projectiles', 'sr3e-cc-projectiles'],
+  vehicleweapon: ['sr3e-sr3-vehicle-weapons', 'sr3e-fra-vehicle-weapons', 'sr3e-r3-vehicle-weapons', 'sr3e-twl-vehicle-weapons'],
+  ammunition:    ['sr3e-sr3-ammunition', 'sr3e-cc-ammunition', 'sr3e-mm-ammunition'],
+};
+
+/** §42's named examples: [pack, name pattern, icon file stem]. */
+const EXAMPLES = [
+  ['sr3e-sr3-melee', /^Katana$/, 'melee-edged'],
+  ['sr3e-sr3-melee', /^Stun Baton$/, 'melee-club'],
+  ['sr3e-sr3-melee', /^Staff$/, 'melee-pole'],
+  ['sr3e-sr3-melee', /^Hand Razors/, 'melee-cyber'],
+  ['sr3e-cc-melee', /^Chainsaw$/, 'melee-chainsaw'],
+  ['sr3e-sr3-projectiles', /Bow/, 'projectile-bow'],
+  ['sr3e-sr3-projectiles', /Crossbow/, 'projectile-crossbow'],
+  ['sr3e-sr3-projectiles', /^Shuriken$/, 'thrown-shuriken'],
+  ['sr3e-sr3-projectiles', /Throwing Knife/, 'thrown-knife'],
+  ['sr3e-fra-vehicle-weapons', /^EXOCET/i, 'vehicle-weapon-missile'],
+  ['sr3e-fra-vehicle-weapons', /^Lure Launcher/, 'vehicle-weapon-launcher'],
+  ['sr3e-sr3-ammunition', /^16-Rnd Clip \(Gel\)$/, 'ammo-mag-pistol-gel'],
+];
+
+const stem = img => String(img ?? '').split('/').pop().replace(/\.\w+$/, '');
+
+test.describe('item icons in the installed packs (TODO 178, 182)', () => {
+  test('every weapon and ammunition entry carries the icon its kind picks', async ({ janitor }) => {
+    const page = janitor.page;
+    await loadModule(page, 'scripts/data/item-icons.mjs', 'icons');
+    for (const [type, packs] of Object.entries(KINDS)) {
+      for (const pack of packs) {
+        const bad = await page.evaluate(async ({ id, type }) => {
+          const p = game.packs.get(id);
+          if (!p) return [`pack ${id} is not installed`];
+          const { itemIcon } = window.__sr3eMod.icons;
+          const out = [];
+          for (const d of await p.getDocuments()) {
+            if (d.type !== type && !(type === 'projectile' && d.type === 'thrown')) continue;
+            const want = itemIcon(d);
+            if (want && d.img !== want) out.push(`${d.name}: ${d.img} ≠ ${want}`);
+          }
+          return out;
+        }, { id: `The2ndChumming3e.${pack}`, type });
+        expect(bad, `${pack}`).toEqual([]);
+      }
+    }
+  });
+
+  test('§42 examples and the Gel 16-Rnd Clip — icon path, and the file is served', async ({ janitor }) => {
+    const page = janitor.page;
+    const board = [];
+    for (const [pack, re, want] of EXAMPLES) {
+      const docs = await packDocs(page, pack);
+      expect(docs, `${pack} installed`).not.toBeNull();
+      const doc = docs.find(d => re.test(d.name));
+      expect(doc, `${re} in ${pack}`).toBeTruthy();
+      expect(stem(doc.img), doc.name).toBe(want);
+      // Case-exact on the server (a Linux host is case-sensitive; Windows would hide a wrong case).
+      const status = await page.evaluate(async src => (await fetch(src, { method: 'HEAD' })).status, doc.img);
+      expect(status, doc.img).toBe(200);
+      board.push({ label: doc.name, img: doc.img });
+    }
+    const sel = await iconBoard(page, board);
+    await expect(page.locator(sel)).toHaveScreenshot('weapon-and-ammo-icons.png', SHOT);
+    await removeBoard(page);
+  });
+
+  test('an owned weapon: a stock picture is restocked, a chosen one is kept (0.6.2 pictures migration)', async ({ janitor }) => {
+    const page = janitor.page;
+    await sweepTestActors(page);
+    const a = await createTestActor(page, {
+      name: '__TEST Icons', withToken: false,
+      items: [
+        { name: 'Chainsaw', type: 'melee', img: 'systems/The2ndChumming3e/styles/textures/melee.webp', system: { category: 'other' } },
+        { name: 'Katana', type: 'melee', img: 'icons/svg/sword.svg', system: { category: 'EDG' } },
+        { name: 'Shuriken', type: 'thrown', img: 'worlds/test-shadowrun/my-own-star.png', system: { category: 'SH' } },
+      ],
+    });
+    try {
+      await loadModule(page, 'scripts/data/item-icons.mjs', 'icons');
+      const r = await page.evaluate(n => {
+        const { restockImage, isStockImage } = window.__sr3eMod.icons;
+        return game.actors.getName(n).items.map(i => ({ name: i.name, img: i.img, stock: isStockImage(i.img), next: restockImage(i) }));
+      }, '__TEST Icons');
+      const by = Object.fromEntries(r.map(x => [x.name, x]));
+      // Created with a stock core icon: it ends on the drawn one, now or after a restock.
+      expect(stem(by.Katana.next ?? by.Katana.img)).toBe('melee-edged');
+      expect(by.Shuriken.stock).toBe(false);
+      expect(by.Shuriken.next ?? null).toBeNull();
+      expect(by.Shuriken.img).toBe('worlds/test-shadowrun/my-own-star.png');
+    } finally {
+      await deleteActors(page, [a.id]);
+    }
+  });
+});

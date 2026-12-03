@@ -2706,11 +2706,11 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
 **Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry. A world with weapons
 already on a character (the migration reaches those), and a fresh drag from each compendium.
 
-- [ ] **Melee** pack: a sword/knife shows the red blade, a baton the club, a staff or spear the pole arm, a chain
+- [x] **Melee** pack: a sword/knife shows the red blade, a baton the club, a staff or spear the pole arm, a chain
       or morning star the flail, a glove the fist, a hand razor/spur the claws, a **Chainsaw** the chainsaw.
-- [ ] **Projectiles** pack: bows show the bow, every crossbow the crossbow, a sling the Y-sling, throwing knives
+- [x] **Projectiles** pack: bows show the bow, every crossbow the crossbow, a sling the Y-sling, throwing knives
       the knife, **Shuriken** the star, grenades the grenade, the Caltrop and the Net their own.
-- [ ] **Vehicle weapons**: an autocannon and a railgun show the cannon, a vehicle minigun the mounted gun, the
+- [x] **Vehicle weapons**: an autocannon and a railgun show the cannon, a vehicle minigun the mounted gun, the
       EXOCET the missile, a Lure Launcher the tube box, a vehicle laser the cyan laser, a Snake-Spine the arm.
 - [ ] An **owned** weapon with a stock picture switches after one reload (the 0.6.2 pictures migration); one
       whose picture you chose yourself does **not** change.
@@ -3361,7 +3361,7 @@ under each character are the book's — check them against the sheet, not the ot
 - [ ] Compendium sidebar → Reference → **Sample Characters** holds **16** actors (the book prints sixteen, not fifteen).
       The core rulebook is never switchable (`SR3ESourceBooks.isAllowed` always allows a `.core` book), so unticking it in
       *Configure Source Books* leaves the pack visible — that is expected.
-- [ ] Drag **The Adept** into the world. Body 5, Quickness 6, **Strength 6 → 7** (Improved Strength), Intelligence 6, Willpower 4,
+- [x] Drag **The Adept** into the world. Body 5, Quickness 6, **Strength 6 → 7** (Improved Strength), Intelligence 6, Willpower 4,
       Essence 6, Magic 6. **Reaction 8** and Initiative **8 + 2D6** (Increased Reflexes 1). Combat Pool **8**. Unarmed Combat 6, Clubs 5
       (specialisation Rattan Sticks 7). The five adept powers are on the Magic tab; Pain Resistance at level 3.
 - [ ] **Combat Decker** (ork): Strength 5 → **7**, Reaction 4 → **6**, Essence **1.54**, Combat Pool **7**, Hacking Pool **4** by the
@@ -3371,13 +3371,13 @@ under each character are the book's — check them against the sheet, not the ot
       rounds, as two loose-round stacks.
 - [ ] **Combat Mage** (troll): Body 6 → **7** (the hide, nothing else), Spell Pool **5**, Astral Combat Pool **7**, Combat Pool **7**,
       Essence 6. Seven spells, each at its printed Force in the name; Manaball and Powerball say *Exclusive*.
-- [ ] **The Mercenary** (troll): Body 10 → **13**, Quickness 5 → **7**, Strength 9 → **11**, Reaction 4 → **5**, Initiative 5 + 2D6,
+- [x] **The Mercenary** (troll): Body 10 → **13**, Quickness 5 → **7**, Strength 9 → **11**, Reaction 4 → **5**, Initiative 5 + 2D6,
       Essence **1.02**, Combat Pool **7**. The Ares Antioch is loaded with a mini-grenade stock beside it.
-- [ ] **Street Samurai**: Body 4 → 6, Reaction 6 → **11** (Wired 2 + Reaction Enhancer 1), Initiative 11 + 3D6, Essence **.01**,
+- [x] **Street Samurai**: Body 4 → 6, Reaction 6 → **11** (Wired 2 + Reaction Enhancer 1), Initiative 11 + 3D6, Essence **.01**,
       Combat Pool 7. ⚠ **Strength 5 → 8 here, the book prints 7** — Strength Enhancement 3 is +3 in the packs; known, TODO 274.
 - [ ] **Drone Rigger** and **Vehicle Rigger**: with the rig active, rigged Reaction **9** / **11**, Control Pool **9** / **11**,
       Combat Pool 7 / 8; Essence 1.43 / 0.44.
-- [ ] **Street Shaman**, **Tribal Shaman**, **Street Mage**: Spell Pool 5, Astral Combat Pool 8 (Street Mage 8, Tribal 8), Magic 6;
+- [x] **Street Shaman**, **Tribal Shaman**, **Street Mage**: Spell Pool 5, Astral Combat Pool 8 (Street Mage 8, Tribal 8), Magic 6;
       the shamans' totem reads Rat / Raven, the mage's tradition Hermetic.
 - [ ] Every character: Karma Pool 1, a token with sight and the dynamic ring, `bookPage` shown as the book and page, and the
       Notes tab names the priorities, lifestyle, contacts and starting nuyen (the 3D6 × 100¥ is rolled by the GM).
@@ -3936,21 +3936,21 @@ Second pass (the maintainer's feedback, 2026-11-08):
 
 JS only — F5 is enough. **Prerequisites:** a player-owned character with skills, a weapon, armour, cyberware, a spell or adept power, a contact, and a vehicle linked to them; an NPC the player does not own.
 
-- [ ] **Header control.** As the player, open the character: the window header (⋮ menu) has **Print sheet**. Open the NPC as an observer (if visible): no such control. As the GM, every character and NPC has it.
+- [x] **Header control.** As the player, open the character: the window header (⋮ menu) has **Print sheet**. Open the NPC as an observer (if visible): no such control. As the GM, every character and NPC has it.
 - [ ] **The print window.** Click it: a new window opens with the sheet and the print dialog. Save as PDF: two-column core block on page 1, tables flow onto further pages, no row split across a page.
 - [ ] **Contents.** Augmented attributes read "value (base)"; wound boxes filled to the actor's damage; Karma shows totals only — no ledger, no notes or biography. The linked vehicle has a stat block with its weapons.
-- [ ] **Popup blocked.** Block popups for the Foundry origin and click again: a `.html` file downloads and a notice says so.
+- [x] **Popup blocked.** Block popups for the Foundry origin and click again: a `.html` file downloads and a notice says so.
 ## 89. 👁 Perception Test on the character sheet (TODO 304, branch `todo-304-perception` — SR3 p.231-232)
 
 Hot reload is enough (no new fields). Open a character sheet, Attributes tab.
 
-- [ ] **Button:** 👁 Perception sits right after 🩹 Healing in the wound row; clicking opens the dialog for that character.
+- [x] **Button:** 👁 Perception sits right after 🩹 Healing in the wound row; clicking opens the dialog for that character.
 - [ ] **Dice:** Intelligence is the character's; an adept with Enhanced Perception shows its dice (hover names the power).
-- [ ] **Target number:** starts at 4; ticking *Perceiver is distracted* makes it 6; switching Sense to Sound hides the
+- [x] **Target number:** starts at 4; ticking *Perceiver is distracted* makes it 6; switching Sense to Sound hides the
       sight rows and drops their ticks from the sum; *active sound enhancements* at rating 0 reads −2, rating 3 reads −3.
-- [ ] **Visibility:** on Sight, pick *Full Darkness* — an elf (natural low-light) pre-selects Low-Light (natural), TN +8;
+- [x] **Visibility:** on Sight, pick *Full Darkness* — an elf (natural low-light) pre-selects Low-Light (natural), TN +8;
       a character with thermographic cybereyes pre-selects it, TN +4. Changing *Seeing with* changes the TN.
-- [ ] **GM override:** type 9 in the Target number field last → the roll is against 9.
+- [x] **GM override:** type 9 in the Target number field last → the roll is against 9.
 - [ ] **Roll:** a wounded character's roll adds the wound modifier; after any 💥 rerolls a card reads the Perception
       Success Table line ("Something is there." at 1). Nothing else changes on the actor.
 - [ ] **🔍 Concealment's Perception Test** still reads its success line exactly as before.
@@ -3992,7 +3992,7 @@ Needs §90's branch. Join as a player who owns only the viewer token; Sam is inv
 
 **Prerequisites:** a full magician, an adept WITH the Astral Perception power, an adept without it, and a mundane troll, each with a token on a scene. Player2 owns the mundane troll.
 
-- [ ] Right-click each token → 👁: a column opens beside the HUD like the status effects, and the active entry is lit.
+- [x] Right-click each token → 👁: a column opens beside the HUD like the status effects, and the active entry is lit.
 - [ ] Mundane troll (as Player2): Best, Thermographic, Normal — no Dual Natured, no Astral.
 - [ ] Adept with Astral Perception: Dual Natured, no Astral. Adept without it: neither. The sheet's Magic tab matches (no Dual Natured button for the adept without the power).
 - [ ] Full magician: Dual Natured and Astral. Clicking Dual Natured perceives (the sheet button lights); clicking it again goes back to Physical Plane.
