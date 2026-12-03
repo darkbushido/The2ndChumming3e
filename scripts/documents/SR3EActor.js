@@ -10359,7 +10359,7 @@ _prepareCharacter(sys, attr) {
     return {
       actorId:         actorRef(this),
       attackerActorId: payload.attackerActorId,
-      targetActorId:   payload.targetActorId ?? this.id,
+      targetActorId:   payload.targetActorId ?? actorRef(this),
       isMelee,
       stagedPower,
       stagedLevel:     effStagedLevel,
