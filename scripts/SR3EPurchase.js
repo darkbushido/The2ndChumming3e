@@ -149,9 +149,6 @@ export const SR3EPurchase = {
     const crit = gun ? SR3EPurchase.ammoCriteria(gun) : null;
     const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-    const avail = Purchasing.parseAvailability(item?.system?.availability ?? '');
-    const index = Number(item?.system?.streetIndex) || 1;
-    const cost  = Number(item?.system?.cost) || 0;
     let   type  = item?.type ?? 'gear';   // a search hit or a drop changes it
     let   picked = null;                  // the item the search or a drop chose, over the row's
     let   misfit = false;                 // a drop on a gun's 🛒 Buy ammo that the gun cannot load — not stamped
@@ -159,6 +156,12 @@ export const SR3EPurchase = {
     const rowEntry = item ? { ...GearSearch.fields(item), levels: ModRatings.levelsFor(item, SR3EPurchase.bookAllowed), levelUnit: ModRatings.unitOf(item), rating: Number(item.system?.rating) || null } : null;
     let   levelEntry = rowEntry?.levels ? rowEntry : null;
     let   level = levelEntry ? GearSearch.startLevel(levelEntry) : null;
+    // ⚠ The opening numbers are the STARTING LEVEL's, not the item's base row (TODO 319: a Forged Credstick [4]
+    // bought from its row opened on Level 4 at Level 1's ¥1,000).
+    const start = GearSearch.openingFields(item, levelEntry, level);
+    const avail = start.avail;
+    const index = start.index;
+    const cost  = start.cost;
     // Legal gear needs no contact (SR3 p.273): the dialog opens on "at the store" for a Legal or "Always" item, and
     // through a contact otherwise — either way both are offered (reported 2026-10-25; warn, never refuse).
     const startLegal = rowEntry ? (Legality.of(item) || '') : '';
@@ -563,6 +566,7 @@ export const SR3EPurchase = {
       return;
     }
 
+    const advance = Purchasing.advanceDue(lines, siOf);
     const order = Orders.payMode(game.sr3e.SR3EOrders.mode(), { store: false }) === 'order';
     const payload = JSON.stringify({ ...ctx, price: ask.total, successes: res?.successes ?? 0, order })
       .replace(/'/g, '&#39;');
@@ -578,6 +582,8 @@ export const SR3EPurchase = {
         <div class="sr-roll-meta">Asking <strong>¥${ask.total.toLocaleString('en-US')}</strong>
           (${priced}${
             ask.surcharge ? `, +${Math.round(ask.surchargeRate * 100)}% ${esc(actor.system?.metatype)}` : ''})</div>
+        ${advance.due ? `<div class="sr-roll-meta" style="color:var(--sr-amber)">💳 <strong>¥${advance.due.toLocaleString('en-US')}</strong> is paid up front, before the work starts —
+          ${advance.items.map(i => `half of the ${esc(i.name)} (${i.page})`).join('; ')}. The rest at delivery.</div>` : ''}
         <div class="sr-soak-action">
           <button class="sr-buy-negotiate-btn" data-payload='${payload}'>🤝 Negotiate the price</button>
           ${SR3EPurchase.moneyButton(payload, ask.total, order)}

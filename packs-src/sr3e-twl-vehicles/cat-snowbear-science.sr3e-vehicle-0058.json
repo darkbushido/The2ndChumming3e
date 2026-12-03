@@ -12,7 +12,7 @@
       "availability": "10/10days",
       "bookPage": "twl.133",
       "seating": 3,
-      "notes": "Amphibious Operation 2, Datajack Port, Shop, Thermal Baffles 2 (factored in), 2 Basic Living Amenities | Alt-mode Cargo/Load: 478 (378PS)/8950 (700PS) | Seating: 2b+1B",
+      "notes": "Amphibious Operation 2, Datajack Port, Shop, Thermal Baffles 2 (factored in), 2 Basic Living Amenities | Alt-mode Cargo/Load: 478 (378PS)/8950 (700PS) | Seating: 2b+1B\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Target: Wastelands p.133): A wheeled road vehicle (car, truck or van). As printed: Handling 5 (off-road 4), Speed 40, Accel 1, Body 6, Armor 0, Signature 2, Cargo 478, Load 8950. Seats 3. Cost 407,445¥, availability 10/10days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

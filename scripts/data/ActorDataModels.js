@@ -399,7 +399,8 @@ export class ICData extends foundry.abstract.TypeDataModel {
       rating:           new NumberField({ integer: true, initial: 1, min: 1 }),
       systemRating:     new NumberField({ integer: true, initial: 6, min: 1 }),  // host's System Rating — TN for attacks, pool for IC soak
       memoryRequired:   new NumberField({ integer: true, initial: 0, min: 0 }),
-      damage:           new StringField({ initial: '' }),
+      damage:           new StringField({ initial: '' }),   // the Attack utility: (Rating)<level> Overload — MDF pp.40-44 (TODO 292)
+      biofeedbackDamage: new StringField({ initial: '' }),  // Ripper's Nosebleed / Sparky's Killjoy: (Rating)<level> Biofeedback — MDF p.26, pp.43-44
       hostSecurityTier: new StringField({ initial: 'Green' }),   // used to derive initiativeDice
       activeHostId:     new StringField({ initial: '' }),
       currentMatrixNode: new StringField({ initial: '' }),

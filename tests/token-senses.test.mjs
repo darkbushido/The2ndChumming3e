@@ -181,9 +181,9 @@ export async function run(t) {
   const init = main.slice(main.indexOf("Hooks.once('init'"), main.indexOf("Hooks.once('ready'"));
   t.ok('registered inside the init hook', /SR3ESenses\.register\(\)/.test(init));
   for (const id of Object.values(TS.VISION).filter(v => v !== 'basic')) t.ok(`vision mode ${id} registered`, src.includes(`[VISION.${Object.keys(TS.VISION).find(k => TS.VISION[k] === id)}]`));
-  t.ok('sonar vision limits sight to the ultrasound range', /visionMode === VISION\.ultrasound\) update\['sight\.range'\] = range/.test(src));
-  t.ok('sonar vision ignores lighting', /\[VISION\.ultrasound\]: new VM\([\s\S]{0,400}background: \{ visibility: V\.DISABLED \}/.test(src));
-  t.ok('sonar never shows colour and fades with distance (lidar)', /\[VISION\.ultrasound\]: new VM\([\s\S]{0,700}saturation: -1, brightness: 1[\s\S]{0,5}/.test(src) && /attenuation: 0\.8, contrast: 0\.3, saturation: -1/.test(src) && !/\[VISION\.ultrasound\][\s\S]{0,500}tint/.test(src));
+  t.ok('sonar vision limits sight to the ultrasound range', /sightRangeUpdate\(visionMode,[\s\S]{0,300}?, range\)\)/.test(src));
+  t.ok('sonar vision ignores lighting', /\[VISION\.ultrasound\]: new VM\([\s\S]{0,400}illumination: \{ visibility: V\.DISABLED \}/.test(src));
+  t.ok('sonar never shows colour and fades with distance (lidar)', /\[VISION\.ultrasound\]: new VM\([\s\S]{0,700}attenuation: 0\.3, contrast: 0\.1, saturation: -1/.test(src) && TS.SENSE_TINT[TS.VISION.ultrasound] === '#d9d9d9');
   t.ok('detection modes registered on CONFIG.Canvas.detectionModes', /Object\.assign\(CONFIG\.Canvas\.detectionModes/.test(src));
   t.ok('ultrasound tests the SOUND polygon (type is only a label)', /_testCollision\(visionSource, test, \{ type: 'sound'/.test(src));
   t.ok('low-light remaps DIM to BRIGHT and requires light', /levels: \{ \[L\.DIM\]: L\.BRIGHT \}[\s\S]{0,80}V\.REQUIRED/.test(src));
@@ -203,4 +203,51 @@ export async function run(t) {
   t.ok('dialogs wait, never render(true)', !/\.render\(true\)/.test(src));
   const lang = JSON.parse(readFileSync(new URL('../lang/en.json', import.meta.url), 'utf8'));
   for (const k of new Set(src.match(/SR3E\.Senses\.\w+/g))) t.ok(`lang has ${k}`, k in lang);
+  /* ── Dual nature greys the map, never blacks it (played 2026-11-22) ─────────── */
+  const F = `flags.${TS.FLAG_SCOPE}.mundaneSight`;
+  const fresh = { range: 0, enabled: false };   // a new token: range 0, sight off
+  const into = TS.sightRangeUpdate(TS.VISION.astral, fresh, null);
+  t.eq('astral sight on a range-0 token sees the whole map (null = unlimited) and is switched on', [into['sight.range'], into['sight.enabled']], [null, true]);
+  t.eq('…and keeps its own sight to put back', into[F], { range: 0, enabled: false, color: null });
+  t.is('already astral: the kept sight is not overwritten', F in TS.sightRangeUpdate(TS.VISION.astral, { range: null, enabled: true }, { range: 0, enabled: false }), false);
+  t.eq('leaving astral restores the range and on/off, and clears the keep', TS.sightRangeUpdate('basic', { range: null, enabled: true }, { range: 30, enabled: true }), { 'sight.range': 30, 'sight.enabled': true, 'sight.color': null, [F]: null });
+  t.eq('sonar reaches its range', TS.sightRangeUpdate(TS.VISION.ultrasound, { range: 10, enabled: true }, null, 50)['sight.range'], 50);
+  /* ── TODO 325: thermo no longer blacks the map; each sense takes a pale wash and gives it back ── */
+  const th = TS.sightRangeUpdate(TS.VISION.thermo, { range: 0, enabled: false, color: '#123456' }, null);
+  t.eq('thermo sees unlimited (heat needs no light)', th['sight.range'], null);
+  t.eq('thermo takes its pale warm tint', th['sight.color'], TS.SENSE_TINT[TS.VISION.thermo]);
+  t.eq('thermo keeps the token own colour', th[F]?.color, '#123456');
+  t.eq('leaving thermo restores the colour', TS.sightRangeUpdate('basic', {}, { range: 0, enabled: false, color: '#123456' })['sight.color'], '#123456');
+  t.ok('every light-blind sense has a pale tint (each channel ≥ 0x90)', [TS.VISION.thermo, TS.VISION.ultrasound, TS.VISION.astral]
+    .every(m => /^#[0-9a-f]{6}$/i.test(TS.SENSE_TINT[m] ?? '') && TS.SENSE_TINT[m].slice(1).match(/../g).every(h => parseInt(h, 16) >= 0x90)));
+  t.ok('ultrasound and astral tints are grey-ish, not coloured', [TS.VISION.ultrasound, TS.VISION.astral].every(m => {
+    const c = TS.SENSE_TINT[m].slice(1).match(/../g).map(h => parseInt(h, 16)); return Math.max(...c) - Math.min(...c) <= 0x20; }));
+  t.ok('no SR3 sense hides the map background (TODO 325)', !/background:s*{s*visibility:s*V.DISABLED/.test(src));
+  t.ok('the plan passes the token sight colour', /color: tokenDoc\?\._source\?\.sight\?\.color/.test(src));
+  t.eq('a mundane mode with nothing kept changes nothing', TS.sightRangeUpdate('basic', { range: 10, enabled: true }, null), {});
+  t.ok('SR3ESenses.plan applies it', /sightRangeUpdate\(visionMode,/.test(src));
+  /* ── TODO 325: the effect lives on the bodies, not on a brighter map ── */
+  const V = TS.VISION;
+  t.is('thermo: a character glows with heat', TS.senseGlow(V.thermo, { type: 'character' }), 'heat');
+  t.is('thermo: an NPC glows with heat', TS.senseGlow(V.thermo, { type: 'npc' }), 'heat');
+  t.is('thermo: a vehicle or drone does not', TS.senseGlow(V.thermo, { type: 'vehicle' }), null);
+  t.is('thermo: a projecting mage (astral-only) does not', TS.senseGlow(V.thermo, { type: 'character', astralMode: 'astral' }), null);
+  t.is('the viewer never glows', TS.senseGlow(V.thermo, { type: 'character', isViewer: true }), null);
+  t.is('astral: an Awakened aura', TS.senseGlow(V.astral, { type: 'character', magic: 4 }), 'awakened');
+  t.is('astral: a mundane aura', TS.senseGlow(V.astral, { type: 'npc' }), 'mundane');
+  t.is('astral: a drone has no aura', TS.senseGlow(V.astral, { type: 'vehicle' }), null);
+  t.is('ultrasound: a drone inside the range echoes', TS.senseGlow(V.ultrasound, { type: 'vehicle', distance: 30 }, 50), 'echo');
+  t.is('ultrasound: nothing past the range', TS.senseGlow(V.ultrasound, { type: 'npc', distance: 51 }, 50), null);
+  t.is('normal sight: no glow', TS.senseGlow('basic', { type: 'npc' }), null);
+  t.ok('every glow kind has a colour', ['heat', 'awakened', 'mundane', 'echo'].every(k => TS.GLOW_COLORS[k]?.length === 4));
+  t.ok('tokens get their glow on refresh, sight and control', /Hooks\.on\('refreshToken', token => SR3ESenses\._tokenGlow\(token\)\)/.test(src)
+    && /sightRefresh[^\n]*_tokenGlow/.test(src) && /controlToken[^\n]*_tokenGlow/.test(src));
+  t.ok('the active GM re-applies senses on scene load (stale sight from an older build)',
+    /Hooks\.on\('canvasReady'[\s\S]{0,200}activeGM\?\.isSelf[\s\S]{0,300}SR3ESenses\.apply\(a\)/.test(src));
+  t.ok('thermo keeps the scene lighting (no brightened map)', !/\[VISION\.thermo\]: new VM\(\{[\s\S]{0,300}lighting:/.test(src));
+  t.ok('thermo, ultrasound and astral add no colour over the map — the tint only multiplies (washed out in light, 2026-12-01)',
+    /NO_ADDED_COLOUR = \{ colorEffect: \[0, 0, 0\] \}/.test(src) && (src.match(/coloration: \{ uniforms: NO_ADDED_COLOUR \}/g) ?? []).length === 3);
+  t.ok('sense glows shine harder than core detection glows (brighter auras, 2026-12-01)',
+    /GLOW_STRENGTH = \{ outer: ([4-9]|\d\d), inner: ([4-9]|\d\d) \}/.test(src) && /outerStrength: GLOW_STRENGTH\.outer, innerStrength: GLOW_STRENGTH\.inner/.test(src));
+  t.ok('no SR3 sense brightens the map (brightness 0)', !/defaults: \{[^}]*brightness: (0\.[1-9]|1)/.test(src));
 }

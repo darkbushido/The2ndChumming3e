@@ -352,7 +352,7 @@
         "target": "4(R)",
         "bookPage": "sr3.195",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Physical-spell invisibility that also fools cameras and sensors. Attackers who cannot see or sense the target take the Blind Fire modifier. Still visible astrally. Resistance: Observers resist with Intelligence. <em>· SR3 p.195</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Line of sight — anyone you can see. Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against a flat 4. Each viewer resists (Willpower for a mana illusion, Intelligence for a physical one); equal or more successes than yours and they see through it. Illusions cannot do lasting harm (SR3 p.195).</p>\n<p><strong>Duration.</strong> Sustained — it lasts only while the caster holds it: 🔒 Sustain it, and every test the caster makes is +2 TN per spell held (up to Sorcery spells at once). Drop it and the effect ends at once (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +1(M): resist with Willpower against TN ⌊Force ÷ 2⌋ + 1; the Drain is Moderate. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it.</p>",
         "force": 5
       },
       "effects": [],
@@ -455,7 +455,7 @@
         "cost": 700,
         "streetIndex": ".75",
         "bookPage": "sr3.284",
-        "notes": "",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Body armour: Ballistic 4 / Impact 2. Concealability 8. Ballistic counts against bullets and shrapnel, Impact against blows and falls.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -563,7 +563,8 @@
         "streetIndex": "2",
         "bookPage": "sr3.304",
         "notes": "",
-        "legality": "Legal"
+        "legality": "Legal",
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A slap patch — a drug applied through the skin by pressing it on. Its effect is on its entry, and it acts the turn it is applied. <em>(SR3 p.304)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked; the 🩹 Healing flow offers it where the book uses it (SR3 pp.125-129, 304-305) and rolls the medic's Biotech test against the First Aid Table — nothing applies until the buttons are clicked. By hand: everything else it does at the table — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -740,7 +741,7 @@
         "target": "DT(R)",
         "bookPage": "sr3.192",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Subject senses all living beings in range, with number and rough position. Range = Force x Magic meters. Useless in crowds (blurs into a mass). Detection results table applies. Resistance: Unwilling targets may resist with Willpower. <em>· SR3 p.192</em></p>\n<p><strong>How it resolves.</strong> <strong>Mana spell</strong> — affects living and magical beings only, never objects or machines. <strong>Range</strong>: Touch — you must touch the subject (an unwilling one takes an Unarmed Combat Test first, SR3 p.178). Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against the Detection table: 4 in sight, 6 out of sight, 10 on another plane, + Force behind an astral barrier (SR3 p.192). The subject (who can be you) carries the sense, reaching Force × Magic metres. Successes: 1 general impression, 2 detail with errors, 3 accurate but incomplete, 4+ full detail. Someone who does not want to be found resists with Willpower (SR3 p.192).</p>\n<p><strong>Duration.</strong> Sustained — it lasts only while the caster holds it: 🔒 Sustain it, and every test the caster makes is +2 TN per spell held (up to Sorcery spells at once). Drop it and the effect ends at once (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code (L): resist with Willpower against TN ⌊Force ÷ 2⌋; the Drain is Light. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it.</p>",
         "force": 4
       },
       "effects": [],
@@ -775,7 +776,7 @@
         "target": "I(R)",
         "bookPage": "sr3.195",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Area version of Chaos: a physical illusion storm that confuses people and sensors. Each success gives subjects +1 to all TNs, up to Force. Area spell. Resistance: Targets resist with Intelligence. <em>· SR3 p.195</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Line of sight — anyone you can see — an area: radius Magic metres, widened or narrowed by withheld Sorcery dice, and it hits everyone inside, the caster too (SR3 p.181). Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against the target's Intelligence. Each viewer resists (Willpower for a mana illusion, Intelligence for a physical one); equal or more successes than yours and they see through it. Illusions cannot do lasting harm (SR3 p.195).</p>\n<p><strong>Duration.</strong> Sustained — it lasts only while the caster holds it: 🔒 Sustain it, and every test the caster makes is +2 TN per spell held (up to Sorcery spells at once). Drop it and the effect ends at once (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +1(D): resist with Willpower against TN ⌊Force ÷ 2⌋ + 1; the Drain is Deadly. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it.</p>",
         "force": 5
       },
       "effects": [],
@@ -822,6 +823,7 @@
         "smartgun": false,
         "laserSight": false,
         "legality": "6P-E",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.277): A heavy shotgun on heavy-pistol ranges; with regular shot it does 9M. A heavy pistol: hard-hitting, harder to hide. Damage 9S(f); fires semi-automatic; holds 8(m); Concealability 6. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Shotguns). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 8,
@@ -997,7 +999,7 @@
         "target": "4(R)",
         "bookPage": "sr3.196",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Area that dampens sound and jams audio sensors, alarms and sonar. Sonic attacks across the field lose Power equal to Force. Hearing Perception TNs in or across the field get +1 per success, up to Force. Resistance: Observers resist with Intelligence. <em>· SR3 p.196</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Line of sight — anyone you can see — an area: radius Magic metres, widened or narrowed by withheld Sorcery dice, and it hits everyone inside, the caster too (SR3 p.181). Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against a flat 4. Each viewer resists (Willpower for a mana illusion, Intelligence for a physical one); equal or more successes than yours and they see through it. Illusions cannot do lasting harm (SR3 p.195).</p>\n<p><strong>Duration.</strong> Sustained — it lasts only while the caster holds it: 🔒 Sustain it, and every test the caster makes is +2 TN per spell held (up to Sorcery spells at once). Drop it and the effect ends at once (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +1(S): resist with Willpower against TN ⌊Force ÷ 2⌋ + 1; the Drain is Serious. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it.</p>",
         "force": 4
       },
       "effects": [],
@@ -1139,7 +1141,7 @@
         "target": "6",
         "bookPage": "sr3.197",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Invisible hands that hold, fight or manipulate things at a distance. Successes become the hands' Strength and Quickness, capped at Force. All skill TNs get +2 for poor fine control. <em>· SR3 p.197</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Line of sight — anyone you can see. Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against a flat 6. A living, unwilling target may resist; an object uses the Object Resistance Table, and the Force must be at least half that rating (SR3 p.182). Some entries set a threshold (SR3 p.196).</p>\n<p><strong>Duration.</strong> Sustained — it lasts only while the caster holds it: 🔒 Sustain it, and every test the caster makes is +2 TN per spell held (up to Sorcery spells at once). Drop it and the effect ends at once (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +2(M): resist with Willpower against TN ⌊Force ÷ 2⌋ + 2; the Drain is Moderate. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it.</p>",
         "force": 4
       },
       "effects": [],

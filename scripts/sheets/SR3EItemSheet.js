@@ -16,6 +16,7 @@ import { ModFor } from '../data/mod-for.mjs';
 import { ModMarkings } from '../data/mod-markings.mjs';
 import { LEGALITY_TYPES } from '../data/legality.mjs';
 import { BookPage } from '../data/book-page.mjs';
+import { SpellDuration } from '../data/sustaining.mjs';
 import { AmmoStock, GUN_CLASSES } from '../data/ammo-stock.mjs';
 import { MiniGrenade } from '../data/mini-grenade.mjs';
 import { ItemMods, TARGETS } from '../data/item-mods.mjs';
@@ -673,6 +674,14 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
     return `${html}<div class="form-grid">${this._bookPageField(this.item.system)}</div>`;
   }
 
+  /** Weapon types' description (0.9.2, WeaponDescriptions) — its own field above the GM's Notes. */
+  _description(value) {
+    return `<div class="notes-field">
+      <label class="bio-label">Description</label>
+      <textarea name="system.description" class="bio-text">${value ?? ''}</textarea>
+    </div>`;
+  }
+
   _notes(value) {
     return `<div class="notes-field">
       <label class="bio-label">Notes</label>
@@ -718,6 +727,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._check('Legal', 'legal', s.legal)}
           ${this._check('Shock weapon (p.124-125; a hit stuns the target)', 'shock', s.shock)}
         </div>
+        ${this._description(s.description)}
         ${this._notes(s.notes)}`;
 
    case 'projectile':
@@ -751,7 +761,8 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
     ${this._check('Area of Effect (AoE)', 'isAoE', s.isAoE)}
     ${this._check('Flechette rules (p.116)', 'flechette', s.flechette || game.sr3e.SR3EItem.parseDamageCode(s.damage)?.flechette === true)}
   </div>
-  ${this._notes(s.notes)}`;
+  ${this._description(s.description)}
+        ${this._notes(s.notes)}`;
 
       case 'thrown':
   return `<div class="form-grid">
@@ -835,6 +846,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
             : this._check('Shotgun rules (p.117 — a non-shotgun that uses them, like the Roomsweeper, p.277)', 'shotgunRules', s.shotgunRules)}
           ${this._check('Shock weapon (p.124-125; implied for category Taser)', 'shock', s.shock || s.category === 'Tasr')}
         </div>
+        ${this._description(s.description)}
         ${this._notes(s.notes)}`;
 
       case 'ammunition': {
@@ -887,6 +899,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._f('Street Index', 'streetIndex', s.streetIndex)}
           ${this._bookPageField(s)}
         </div>
+        ${this._description(s.description)}
         ${this._notes(s.notes)}`;
       }
 
@@ -1229,6 +1242,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
             { value: 'Stun',     label: 'Stun' },
           ])}
         </div>
+        ${SpellDuration.durationExplain(s.duration, { drain: s.drain, name: this.item.name }) ? `<p class="sr-spell-duration-note" style="font-size:11px;color:var(--sr-muted);margin:4px 0">${SpellDuration.durationExplain(s.duration, { drain: s.drain, name: this.item.name })}</p>` : ''}
         <div class="notes-field">
           <label class="bio-label">Description</label>
           <textarea name="system.description" class="bio-text">${s.description ?? ''}</textarea>
@@ -1490,6 +1504,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._f('Street Index', 'streetIndex', s.streetIndex)}
           ${this._bookPageField(s)}
         </div>
+        ${this._description(s.description)}
         ${this._notes(s.notes)}`;
 
       case 'vehiclemod':

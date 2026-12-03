@@ -23,7 +23,7 @@
       "availability": "1/36hrs",
       "streetIndex": "2",
       "bookPage": "sr3.294",
-      "description": "",
+      "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.294): A detector or locator. The Rating is rolled against the thing it looks for (a chemical, a metal mass, a cyberware signature, a bug, a print): more successes give a clearer reading, and a better-hidden target needs a higher Rating.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
       "legality": "8P-U"
     }
   },

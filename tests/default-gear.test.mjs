@@ -147,13 +147,30 @@ export async function run(t) {
       for await (const [k, d] of db.iterator()) {
         if (!/^!items!/.test(k) || d?.flags?.The2ndChumming3e?.generatedBy !== GENERATOR) continue;
         total++;
-        if (expected.get(d._id) !== JSON.stringify(d)) drift.push(`${p.name}: ${d.name}${expected.has(d._id) ? ' differs' : ' is not produced any more'}`);
+        // 0.9.2: the ware note (WareDescriptions) and the gear note (tools/write-gear-descriptions.mjs) are appended after
+        // generation; the build's own output is compared without them.
+        // A description that was blank before the note may have been '' or absent in the build — accept either.
+        const bareAs = dropEmpty => JSON.stringify((() => {
+          const c = structuredClone(d);
+          const strip = v => String(v)
+            .replace(/\n?<div class="sr3e-ware-note">[\s\S]*?<\/div>/, '')
+            .replace(/\n?<div class="sr3e-gear-note">[\s\S]*?<\/div>/, '');
+          if (c.system?.description) {
+            c.system.description = strip(c.system.description);
+            if (!c.system.description && dropEmpty) delete c.system.description;
+          }
+          // Armour carries its gear note in `notes` (it has no description field).
+          if (c.system?.notes) c.system.notes = strip(c.system.notes);
+          return c;
+        })());
+        const ok = [bareAs(true), bareAs(false), JSON.stringify(d)].includes(expected.get(d._id));
+        if (!expected.has(d._id) || !ok) drift.push(`${p.name}: ${d.name}${expected.has(d._id) ? ' differs' : ' is not produced any more'}`);
         expected.delete(d._id);
       }
       await db.close();
       for (const id of expected.keys()) drift.push(`${p.name}: ${id} is missing — re-run the builder`);
     }
-    t.ok(`the packs hold ${total} generated documents`, total > 800);   // 812 once the memory, ECCM, virtual-instrument and Jukebox families collapse (2026-10-25); SR3 only while SR2 is parked (1,788); 1,013 once every rated family is ONE document (TODO 261), 1,000 once the armour-option twins went (TODO 266)
+    t.ok(`the packs hold ${total} generated documents`, total > 790);   // (790 floor once the SR2-only Dataline XMT Tap was parked, 0.9.2) 812 once the memory, ECCM, virtual-instrument and Jukebox families collapse (2026-10-25); SR3 only while SR2 is parked (1,788); 1,013 once every rated family is ONE document (TODO 261), 1,000 once the armour-option twins went (TODO 266)
     t.is(`the packs match rawdata/SRCG-*-Gear.json${drift.length ? ` — ${drift.slice(0, 5).join('; ')}` : ''}`, drift.length, 0);
 
     // ⚠ **An upstream Rating-column typo must be a FAILURE, not a silently wrong number.**

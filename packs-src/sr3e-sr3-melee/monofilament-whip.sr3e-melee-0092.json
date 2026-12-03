@@ -19,7 +19,8 @@
       "bookPage": "sr3.275",
       "notes": "",
       "hands": 1,
-      "legality": "1-K"
+      "legality": "1-K",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.275): Does 10S whatever the wielder's Strength, Reach 2. Impact armour counts half against it and barriers double. A bad miss calls for a TN 6 Whip Test; failing it, the wielder resists 10S himself. A whip or flail: flexible, with reach and awkward to parry. Damage 10S; Reach 2; Concealability 10.</p><p><strong>In this system:</strong> By hand: the Whip Test on a bad miss. Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Whips/Flails. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/melee-whip.svg"

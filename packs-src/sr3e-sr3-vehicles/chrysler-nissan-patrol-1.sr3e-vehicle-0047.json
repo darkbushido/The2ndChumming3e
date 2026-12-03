@@ -12,7 +12,7 @@
       "availability": "9/9days",
       "bookPage": "sr3.310,r3.165",
       "seating": 3,
-      "notes": "Gas Enviroseal, Turbocharging 2(factored in), Electronics Port w/Radio(Rating 4 1.2CF), 2 Pintle Mounts | Seating: 2+1b",
+      "notes": "Gas Enviroseal, Turbocharging 2(factored in), Electronics Port w/Radio(Rating 4 1.2CF), 2 Pintle Mounts | Seating: 2+1b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SR3 p.310 · R3 p.165): A wheeled road vehicle (car, truck or van). As printed: Handling 4 (off-road 8), Speed 180, Accel 12, Body 3, Armor 2, Signature 1, Autonav 3, Cargo 11, Load 40. Seats 3. Cost 43,700¥, availability 9/9days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

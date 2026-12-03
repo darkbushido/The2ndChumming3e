@@ -47,6 +47,7 @@ import { IntegralMods } from './data/integral-mods.mjs';
 import { PrintedRC } from './data/printed-rc.mjs';
 import { DesignCosts } from './data/design-costs.mjs';
 import { IcBookFixes } from './data/ic-book-fixes.mjs';
+import { IcDamage } from './data/ic-damage.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
 import { WeaponCategoryFixes } from './data/weapon-category-fixes.mjs';
 import { convergenceDelta } from './data/sheaf-steps.mjs';
@@ -54,6 +55,15 @@ import { OrthodoxMode } from './data/orthodox-mode.mjs';
 import { ExampleCharacterArt } from './data/example-character-art.mjs';
 import { SpiritArt } from './data/spirit-art.mjs';
 import { CharacterPackMerge } from './data/character-pack-merge.mjs';
+import { ModDescriptions } from './data/mod-descriptions.mjs';
+import { SpellDescriptions } from './data/spell-descriptions.mjs';
+import { WeaponDescriptions } from './data/weapon-descriptions.mjs';
+import { WareDescriptions } from './data/ware-descriptions.mjs';
+import { GearDescriptions } from './data/gear-descriptions.mjs';
+import { VmDescriptions } from './data/vehicle-matrix-descriptions.mjs';
+import { ClipConceal } from './data/clip-conceal.mjs';
+import { BookCorrections092 } from './data/book-corrections-092.mjs';
+import { BeltAvailability } from './data/belt-availability.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -820,6 +830,148 @@ const MIGRATIONS = [
      * which accepts either pack name. World actors and unlinked tokens. Idempotent.
      */
     fixActor: actor => CharacterPackMerge.fixActor(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Weapon accessories and vehicle mods explain what they do at the table and in this system (TODO 320)',
+    /**
+     * The packs' descriptions gained an "At the table / In this system" note (`MOD_DESCRIPTIONS`,
+     * `scripts/data/mod-descriptions.mjs`, pure, tested); an owned copy is its own document, so it gets the same note here.
+     * APPENDS only: the existing text is kept, and an item that already carries a note (even one a GM edited) is left alone.
+     * World items and every actor's items. Idempotent.
+     */
+    fixItem: item => ModDescriptions.fillDelta(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Fashion drains +1(L) and Personal Thermostat has LOS range again, as the books print them',
+    /**
+     * The 0.9.0 spell audit moved both off the printed entry (MitS p.147, TWL p.119); the maintainer, 2026-11-24:
+     * "as printed". Rule in `SpellBookFixes.fixItem092` (`scripts/data/spell-book-fixes.mjs`, pure, tested).
+     * ⚠ **This OVERWRITES, and argues for it:** a field changes only while it still holds EXACTLY the value 0.9.0
+     * wrote, gated on the book page, so a GM's own value is kept. Runs BEFORE the description entry below, which
+     * builds its text from these fields. World items, actors' spells and unlinked tokens; idempotent.
+     */
+    fixItem: item => SpellBookFixes.fixItem092(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Every pack spell explains itself: what it does, how it resolves, its duration (Permanent spells held for the base time), Drain, and what the system automates',
+    /**
+     * Players read Heal as a one-shot and healed nothing (game session, 0.9.1). Rule in `SpellDescriptions`
+     * (`scripts/data/spell-descriptions.mjs`, pure, tested) — the same builder `tools/write-spell-descriptions.mjs` ran over the packs.
+     *
+     * ⚠ **This OVERWRITES, and argues for it:** only a spell whose description is still blank or EXACTLY one of the curator notes
+     * the old packs shipped (kept in the new text), and only one the table knows by name and book. A GM's own text is never touched.
+     * World items, actors' spells and unlinked tokens; idempotent (the new text is neither blank nor a shipped note).
+     */
+    fixItem: item => SpellDescriptions.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Every pack weapon, melee weapon, grenade, bow, round and vehicle weapon says what it does at the table and what the system automates',
+    /**
+     * The maintainer, 2026-11-24: descriptions on all gear. Rule in `WeaponDescriptions` (`scripts/data/weapon-descriptions.mjs`,
+     * pure, tested) — the same builder `tools/write-weapon-descriptions.mjs` ran over the packs.
+     * FILLS ONLY: a blank description on an item the pack table knows (its book page names a source book). A GM's own text is
+     * never touched. World items, actors' items and unlinked tokens; idempotent (the new text is not blank).
+     */
+    fixItem: item => WeaponDescriptions.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Cyberware, bioware, drugs and medical gear say what they do at the table and in this system',
+    /**
+     * `WareDescriptions` (`scripts/data/ware-descriptions.mjs`, pure, tested): one note APPENDED after the existing text —
+     * what the item does (book and printed page) and what the system automates, generated from its own fields. An item that
+     * already carries a note, even one a GM edited, is left alone. World items and every actor's items; idempotent.
+     */
+    fixItem: item => WareDescriptions.fillDelta(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'General gear and armour explain what they do at the table and in this system (TODO NNN)',
+    /**
+     * Every item in the core, Cannon Companion and M&M gear and armour packs gained an "At the table / In this system" note
+     * (`GearDescriptions`, `scripts/data/gear-descriptions.mjs`, pure, tested); an owned copy is its own document, so it gets it here.
+     * APPENDS only — gear to `description`, armour to `notes` — so a GM's text stays above it; an item that already carries a note,
+     * a weapon accessory, a Matrix/MitS item and anything with no book page (a GM's own) is left alone. World items, actors' items
+     * and unlinked tokens; idempotent.
+     */
+    fixItem: item => GearDescriptions.fillDelta(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Vehicles, drones, cyberdecks, programs, agents, IC and hosts explain what they are at the table and in this system (TODO NNN)',
+    /**
+     * Rule in `VmDescriptions` (`scripts/data/vehicle-matrix-descriptions.mjs`, pure, tested). APPENDS only: the existing
+     * `notes` (programs: `description`) stay, and a document that already carries a note (even a GM-edited one) is left alone.
+     * Vehicles, agents, IC and hosts are actors (`fixActor`); cyberdecks and programs are items (`fixItem`). Idempotent.
+     */
+    fixItem: item => VmDescriptions.fillDelta(item),
+    fixActor: actor => VmDescriptions.fillDelta(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Prepacked clips of 20 rounds or more lose 1 Concealability per extra 10 rounds (SR3 p.281)',
+    /**
+     * The maintainer ruled in the 0.9.2 rules check that the Ammunition table's footnote ("-1 Concealability per extra
+     * 10 rounds of ammo", SR3 p.281) applies to every generated "N-Rnd Clip": the packs were corrected, and an owned copy is
+     * its own document. ⚠ **OVERWRITES** — the case is argued in `ClipConceal.fixItem` (`scripts/data/clip-conceal.mjs`):
+     * only builder-made clips without the 0.9.2 `clipConceal` flag, which the update sets. World items, actors' items and
+     * unlinked tokens; idempotent.
+     */
+    fixItem: item => ClipConceal.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Belted ammunition adds rounds/100 to its Availability (SR3 p.281)',
+    /**
+     * The maintainer ruled in the 0.9.2 rules check that the Ammunition table's footnote ("Belted ammo: add rounds/100 to
+     * Availability", SR3 p.281) applies to the generated belts. ⚠ **OVERWRITES**, argued in `BeltAvailability.fixItem`
+     * (`scripts/data/belt-availability.mjs`): only a builder-made belt without the `beltAvail` flag whose Availability is
+     * still the loose rounds' shipped figure; the update stamps the flag. World items, actors' items and unlinked tokens; idempotent.
+     */
+    fixItem: item => BeltAvailability.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Core-book corrections to shipped gear: stats, pages, fire modes, names (0.9.2 rules check)',
+    /**
+     * The rules check found shipped figures that differ from the core rulebook; the packs were corrected and an owned copy
+     * is its own document. `BookCorrections092` (`scripts/data/book-corrections-092.mjs`, pure, tested) is a table of
+     * `{ name, type, field, from, to }`. ⚠ **OVERWRITES**, and argues the case there: a row fires only when the copy still
+     * holds EXACTLY the figure this system shipped, so a GM's own number is left, and a second run finds nothing.
+     * Runs AFTER the clip-Concealability migration above (the Hi-C rows start from its result). Vehicles and drones are
+     * actors, hence `fixActor`. World items, actors' items and unlinked tokens; idempotent.
+     */
+    fixItem: item => BookCorrections092.fixItem(item),
+    fixActor: actor => BookCorrections092.fixItem(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'IC damage follows the stat blocks: (Rating)<level> Overload, plus the Ripper and Sparky Biofeedback attacks (TODO 292, MDF pp.40-44, p.26)',
+    /**
+     * The `sr3e-mdf-ic` pack carried "6L Stun"-style codes authored from the old gradings; it now has each Attack utility's
+     * level as Overload and a `biofeedbackDamage` for Nosebleed (Ripper) and Killjoy (Sparky). Rule in `IcDamage.fixActor`
+     * (`scripts/data/ic-damage.mjs`, pure, tested).
+     *
+     * ⚠ **This OVERWRITES, and argues for it:** `damage` is rewritten ONLY while it still equals the exact string the pack
+     * shipped for that IC type — an edited code is kept. `biofeedbackDamage` is filled only while empty. World actors and
+     * unlinked tokens; idempotent. The notes text is not touched (a GM may have written in it).
+     */
+    fixActor: actor => IcDamage.fixActor(actor),
   },
 
 ];

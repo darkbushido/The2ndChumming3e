@@ -37,7 +37,7 @@ old shipped value, gated on the spell's book page.
 | Spell | Was | Book | Page |
 |---|---|---|---|
 | Mass Blindness | Type Mana | **Type P** | MitS p.143 |
-| Fashion | Drain +1(L) | **+1(M)** | MitS p.147 |
+| Fashion | Drain +1(L) | ~~+1(M)~~ — reverted in 0.9.2: the book prints +1(L) (the maintainer, 2026-11-24) | MitS p.147 |
 | Diagnose | Duration Sustained | **Duration I** | MitS p.141 |
 | Ram (Object) | Range LOS | **touch** — "the caster must touch the target" | MitS p.140 |
 | Steam, Smoke Cloud | track blank → Physical | **Stun** — "inflicting Stun damage" | MitS p.145 |
@@ -45,7 +45,7 @@ old shipped value, gated on the spell's book page.
 | Waterbolt, Splash | track blank → Physical | **Stun** — "causing Stun damage" | TWL p.124 |
 | Splash | Range LOS | **area** — "an area effect version of Waterbolt" | TWL p.124 |
 | Radiation Barrier | Range LOS | **area** — "an area-effect version of Radiation Shield" | TWL p.111 |
-| Personal Thermostat | Range LOS | **Range: P** | TWL p.119 |
+| Personal Thermostat | Range LOS | ~~Range: P~~ — reverted in 0.9.2: the book prints LOS; "personal" means one subject, not an area (the maintainer, 2026-11-24) | TWL p.119 |
 | Alter Pressure | page twl.131 | **p.130** | TWL p.130 |
 | Clout | track blank, no attack (below) | **Stun**, a ranged attack | SR3 p.197 |
 | Astral Barrior, Hot Potatoe, Limited Physical Barrior, Spirit Barrior | misspelt | Astral Barrier, Hot Potato, Limited Physical Barrier, Spirit Barrier | SR3 p.198; MitS pp.143, 147, 148 |

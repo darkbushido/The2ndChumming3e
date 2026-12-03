@@ -14,7 +14,7 @@
       "cfCost": "3",
       "load": "Body^2*5kg",
       "bookPage": "r3.132",
-      "description": "",
+      "description": "<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.132): Armor hidden in the interior: +1 a point, +1 Handling per 6 points; takes cargo space; not with standard vehicle armor.</p><p><strong>In this system:</strong> Automated: on a vehicle, it raises the vehicle's effective Armor (and Handling +1 per 6 points added); the stock figure stays the one you typed. By hand: the Perception Test to spot it.</p></div>",
       "rating": 1,
       "modFor": "vehicle",
       "legality": "Legal",

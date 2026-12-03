@@ -18,7 +18,8 @@
       "edge": "20/100",
       "damage": "3D Stun",
       "fixFactor": "1 day",
-      "legality": "Legal"
+      "legality": "Legal",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A depressant: the user feels it as Stun damage. <em>(M&amp;M p.121)</em></p><p><strong>In this system:</strong> Automated: Addiction 2M, Tolerance 2: the 💊 Dose button rolls the addiction and tolerance tests and keeps the record on the Gear tab; its other effects are noted on the dose card: Its effects are simulated by the Stun damage taken (3D Stun).; a dose is rolled as damage 3D Stun by Ingestion, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
     },
     "_id": "BMH3gF8TVBcUAIWZ",
     "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",

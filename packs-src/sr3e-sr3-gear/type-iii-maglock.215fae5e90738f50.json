@@ -23,7 +23,7 @@
       "availability": "7/3.5days",
       "streetIndex": "1.25",
       "bookPage": "sr3.294",
-      "description": "",
+      "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.294): A magnetic lock: the type sets its Rating (I = 1 up to IV = 10, with biometric versions of III and IV). A Rating-N lock is opened by an electronics test against that Rating or by a passkey of at least that Rating; biometric versions also need a matching print.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
       "legality": "Legal"
     }
   },

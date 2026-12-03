@@ -413,6 +413,25 @@ On the active combatant's card: **Complex** (full width) + two **Simple** button
 - [ ] **Flesh-form:** pick **Ant Spirit — Soldier**: an *Insect form* picker appears. Choose Flesh-form, a **Host body** (say Body 5 / Quickness 4 / Strength 3, Willpower 3), Force 4, Summon, Confirm. The chat card shows the host's Willpower roll vs TN 4 against the spirit's Force roll vs TN 3, the net successes, the Transformation Table line (MitS p.128), incubation 4 weeks and "does not survive". The NPC is **Ant Spirit — Soldier (flesh) F4**: Body 9 Quickness 8 Strength 7, mental 4, Reaction 6, Karma Pool 1, powers without Materialization, weakness Reduced Senses only. A net of 0 gives the **true-form** instead. A **Worker** reads host − 1 each (4/3/2). The host actor is untouched. With a Queen/Mother ticked, the host's TN is 6.
 - [ ] As GM with a **Bear** shaman: the insect group shows; picking one shows the amber "not an insect shaman" warning and still lets you Summon. As a **Player** with a Bear shaman the group is absent.
 
+## Deck designer and programming calculator — TODO 322 / 323 (branch `claude/deck-designer-0d0995`) — needs a live pass
+
+World on **Matrix Defragged**. Automated: `tests/deck-design.test.mjs` (prices, limits, TN, time, agents, the web link),
+`tests/deck-designer-source.test.mjs` (dialog wiring, GM gating, entry points); four `deck-*`/`program-*`/`agent-*` mutants.
+
+1. **Actors directory** shows 💻 Design a deck and 📀 Write a program (once each after re-renders).
+2. 💻 → MPCP 3, Firewall 1, Response 1 → the table totals **¥35,200** (the Fuchi CDT-1000). Firewall 2 → an amber
+   "over ⌊MPCP ÷ 2⌋" line, the price still shown. MPCP 4 moves Memory to 2000 unless you typed your own.
+3. Pick a character in **For**, Post to chat → the card shows ✅ Charge & create and 🎁 Create free. As a **player** both
+   are dimmed ("The GM approves this."). As **GM** ✅ → nuyen drops by the total, the 📒 ledger reads "Built …", a cyberdeck
+   item with MPCP/Firewall/Response/Memory appears; the other button is now dead. Reload — still dead.
+4. Matrix tab → 💻 Design a deck… / 📀 Write a program… open with that character picked.
+5. 📀 Utility Attack S (×4), rating 6 → 144 Mp, TN 6, 144 days. Tick No plan → TN 8. 🎲 Roll → a dice card (6s
+   explode only by 💥 click at TN ≥ 7), then a 📀 card with "written in N days" and 📀 Create … (GM only) → a program
+   item, 144 Mp, rating 6. 0 successes → the ❌ line and no Create button.
+6. Agent, rating 4, Hacking + Gunnery + Analyze → ×6, 96 Mp, TN 4, 30 days.
+7. **Web designer** (`npm run designer:build && npm run designer:serve`, http://localhost:5178): 💻 Deck and 📀 Program tabs,
+   same numbers; 🔗 Copy link → Items sidebar 📥 Import design → paste → Import opens the Foundry window with those choices.
+
 ## Blood spirits — TODO 315 (branch `claude/blood-spirits-247240`) — needs a live pass
 - [ ] Any conjurer, Summon → the dialog lists *Blood Spirits*. Pick **Blood Spirit**, Force 4: a 🩸 line states the 4-hour ritual, the sacrifice killed at its end and the Force caps (MitS p.134). As a **Player** whose conjurer has no item or note naming *Sacrificing*, an amber warning shows and Summon still works; add an item named "Metamagic: Sacrificing" and the warning is gone. As GM: no warning.
 - [ ] Summon, Confirm → NPC **Blood Spirit F4**: Body 5, Quickness 6, Strength 2, Cha/Int/Wil/Ess/Mag 4, **Reaction 5** (not (Q+I)/2); powers Essence Drain, Fear, Guard, Materialization, Noxious Breath + Weakness: Essence Loss; image the red neon blood-drop icon. The ✅ card repeats the cost and the leash (400 m) and upkeep. Nothing is done to any other actor.
@@ -438,29 +457,31 @@ Needs a **full Foundry restart** (new `contact.npcUuid` field). With a portrait 
 - [ ] Create a brand-new actor (any type) from the sidebar: its prototype token has vision on.
 - [ ] 0.9.0 migration (after the bump; or `game.sr3e.SR3EMigrations.force()`): a world character/NPC whose prototype token was blind now sees; a token already placed on a scene with vision off stays off; vehicles unchanged.
 
-## Legwork — TODO 268 (`feature/legwork`) — needs a live pass
+## 108. 🔎 Legwork — TODO 268 (SR3 p.253-256) — ✅ walked live 2026-12-02 on main f94d4d90 (coordinator)
 
 New pack `sr3e-legwork-tables` and a `system.json` change: with Foundry **closed**, `npm run packs:install` and copy
 `system.json` into the install (or `npm run sync:install`), then a **full restart**. Rules and the card are unit-tested
 (`legwork`, `legwork-tool`); this is what only a client shows.
-- [ ] Compendium sidebar → *Reference → GM Only* shows **GM: Legwork Success Tables**; a player does not see it.
-- [ ] Import *Legwork success table (template)* into the world; its sheet shows rows 1 / 2 / 3+ (ranges 1-1, 2-2, 3-30)
+- [x] Compendium sidebar → *Reference → GM Only* shows **GM: Legwork Success Tables**; a player does not see it.
+- [x] Import *Legwork success table (template)* into the world; its sheet shows rows 1 / 2 / 3+ (ranges 1-1, 2-2, 3-30)
       and the description's *Target Number: 4*. Change it to 5.
-- [ ] Rollable Tables tab (GM): **🔎 Legwork** sits after Escape Artist; a player has no button.
-- [ ] The dialog: runner list has no templates, scene tokens first; the contact list is that runner's contacts. Changing
+- [x] Rollable Tables tab (GM): **🔎 Legwork** sits after Escape Artist; a player has no button.
+- [x] The dialog: runner list has no templates, scene tokens first; the contact list is that runner's contacts. Changing
       runner refills it. Level starts at the contact's Loyalty (capped at 3), and the note shows Loyalty/Connection.
-- [ ] A contact linked to a Little Black Book archetype fills Charisma and Intelligence "From … (archetype)"; one met as
+- [x] A contact linked to a Little Black Book archetype fills Charisma and Intelligence "From … (archetype)"; one met as
       an NPC fills them from the NPC; a bare contact leaves them blank with the "links to no stat block" note.
+      ⚠ *Not walked live (2026-12-02): an NPC fill (`npcUuid`) — the same loop as the archetype fill, which passed. Tick when seen.*
 - [ ] Specialisation starts on Street (or Corporate) for asking, Matrix for a search; Dice = Etiquette (+spec) + Level
       dice and follows every change; typing Dice by hand sticks until runner / contact / mode / spec / level changes.
-- [ ] Picking the imported table sets TN 5; Rushed adds +2 (ask only, the row hides otherwise); a wounded runner's TN
+      ⚠ *Not walked live (2026-12-02): no test-world runner has Etiquette specialisations; the rest of this line (Level dice, hand-typed Dice) passed.*
+- [x] Picking the imported table sets TN 5; Rushed adds +2 (ask only, the row hides otherwise); a wounded runner's TN
       readout includes the wounds; Ear to the ground shows +2 and the contact's dice (amber prompt with no stats).
-- [ ] Roll at TN ≤ 6: the card posts at once, whispered to the GM (untick → public): successes, the dice, every table
+- [x] Roll at TN ≤ 6: the card posts at once, whispered to the GM (untick → public): successes, the dice, every table
       row up to the successes, the fee (C × I × 50 ÷ successes). Esc / Cancel rolls nothing.
-- [ ] Roll at TN 7+ until a 6 comes up: a 💥 wave card appears and the legwork card waits for the last explosion.
-- [ ] Ear to the ground with a success: "reports back in N hours"; with none: "hears nothing". Matrix: base time in
+- [x] Roll at TN 7+ until a 6 comes up: a 💥 wave card appears and the legwork card waits for the last explosion.
+- [x] Ear to the ground with a success: "reports back in N hours"; with none: "hears nothing". Matrix: base time in
       hours, "No Hacking Pool", the search limit (half Intelligence, rounded up), no fee.
-- [ ] A row with a secret block: shown on a GM-only card, hidden on a public one.
+- [x] A row with a secret block: shown on a GM-only card, hidden on a public one.
 
 ## NPC loaded guns — TODO 270 (`feature/npc-loaded-guns`)
 
@@ -4047,7 +4068,111 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] A spirit summoned under 0.9.1 (neon icon) takes its type's portrait on the next world load; a spirit whose art a GM changed keeps it.
 - [ ] All eighteen types (four elementals; forest, river, wind, field, city, desert, mountain, swamp, hearth, prairie, mist, storm, lake, sea) show a portrait, none the neon fallback.
 
-## 108. 📡 Drones from a deck — subscriber list, deck actions, range, sensors (TODO 231 — SR3 p.92, pp.136-137, pp.154-157, p.306; needs a FULL Foundry restart: data model changed)
+## 99. 👁 How visibly armed — header badge and the Perception scan (TODO 321, SR3 p.45, p.231-232, p.112)
+
+**Prerequisites:** two NPCs and a PC on one scene: one with a stowed Katana (Concealability 3) and a Knife (8), one with a
+weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (new class, follow-up kind, hooks).
+
+- [ ] Every character/NPC sheet header shows a badge: the lowest-Concealability carried weapon ("Katana — Concealability 3"); a
+      readied weapon wins over any number ("— drawn, plain sight"); nothing carried reads "No weapon carried". Armour, fists and
+      stashed weapons do not count. Toggling the weapon's ready state or storing it changes the badge on re-render.
+- [ ] As Player2 (owner) the badge is on their own sheet; an observer-only sheet shows none.
+- [ ] **Scan** (beside the badge) opens a dialog: dice = Intelligence (+Enhanced Perception), a modifiers box, the token count.
+      Roll: after any explosion a whispered card lists each noticed token with its successes against its own TN; the drawn-weapon
+      token is "in plain sight"; the unarmed token is never listed.
+- [ ] A red ring appears on the noticed tokens for the observer's owners and the GM, not for a non-owner player (check with
+      Player3 when not the owner). **Clear rings** removes it on that client; so does a new scan and a scene change.
+- [ ] Nothing is written to any item, token or actor.
+
+## 100. 🩸 Condition Monitor like the record sheet (TODO 324, SR3 p.125-126)
+
+**Prerequisites:** a PC (Body 5), an NPC and a vehicle. Log in as mcp-api (GM); F5 (CSS and markup only).
+
+- [ ] The header shows a bordered **Condition Monitor** panel: "Light … Deadly" over the Stun strip, the Physical strip
+      under it, the same below, a bracket on the right joining the two strips' ends.
+- [ ] Boxes 1, 3 and 6 of both strips read "+1 TN −1 Init", "+2 TN −2 Init", "+3 TN −3 Init"; box 10 reads "Unc." (Stun) and
+      "Unc. Maybe Dead" (Physical). The text stays readable when the box fills red.
+- [ ] Clicking box 4 of Physical fills 1-4 (`system.wounds.physical.value` = 4); clicking it again clears to 3. L/M/S/D/− beside
+      each strip work as before; the token's bars follow.
+- [ ] "Physical Damage Overflow [0] / Body 5": typing 6 shows ☠ DEAD and turns the box red; 5 does not.
+- [ ] The NPC sheet shows the same panel. With the Pain Editor setting on and a Pain Editor engaged, Player2 sees grey boxes
+      (marks still printed), no buttons, and cannot click a box.
+- [ ] The vehicle sheet's monitor reads "Light, Moderate, Serious, Destroyed" over one strip, with the
+      L, M, S and D buttons directly over boxes 1, 3, 6 and 10 and − beside the strip. Boxes and buttons write
+      `system.damage.value` as before (L adds 1, M 3, S 6, D 10); ⚠ DESTROYED at 10.
+- [ ] The visible-threat badge (TODO 321) is where it was.
+## 101. 💻 IC damage from the stat blocks (TODO 292, branch `claude/defragged-host-run-f1c54a` — MDF pp.40-44, p.26; Defragged world; FULL restart: a data-model field)
+- [ ] Open a Killer, a Ripper and a Sparky from **sr3e-mdf-ic**: Damage Code reads 6S / 6L / 6L; the new **Biofeedback** field reads — / 6L / 6S; the notes' first line is the stat block (utilities, specials, page).
+- [ ] An IC copied into the world before 0.10.0 still holding "6S Stun" (Blaster) shows **6L** after the migration; one a GM edited (e.g. 7S) is untouched.
+- [ ] A deployed Blaster attacks a VR-Cold decker: the dialog says **6L Overload**, has no attack choice; the result card stages to "… **Overload**" (not Stun/Physical) and offers the MPCP resist as before.
+- [ ] A deployed Sparky attacks: the dialog offers **Attack — 6L Overload** or **Attack: Killjoy — 6S Biofeedback**. Pick Killjoy and win:
+  VR-Hot target → "… Physical Biofeedback" and **🛡 Resist Biofeedback (Willpower)**, no armour; VR-Cold → Stun Biofeedback; AR → "immune to Biofeedback (MDF p.27)", no button.
+
+## 102. 💻 The Defragged host run (TODO 120, branch `claude/defragged-host-run-f1c54a` — MDF p.8, pp.15-17, p.23-24, p.26-27; Defragged world)
+Setup: 🎲 Test Scenario (a host, IC in Trigger Steps, a VR-Hot decker logged on); a second decker in **AR** logged on to the same host;
+deploy one IC from the host sheet. Reload the active GM's tab first.
+- [ ] Host sheet header (GM): **▶ Start host run**. Both deckers and the deployed IC join the combat (one is created if none) and roll
+  Initiative; a "💻 Host run" card names who joined; the header now shows **HOST RUN ■ End run**. A player never sees the buttons.
+- [ ] Begin combat. On the VR-Hot decker's turn a **run card** appears for that player and the GM only: their node, Hacking Pool
+  (available / total), user mode, and buttons — the node's prompts, ⌨ Hacking action, ⚔ Cybercombat, ➜ Move to … (one per
+  adjacent node), ⏏ Terminate Session. Hovering a button shows its test. The AR decker gets the same card on their own turn.
+- [ ] As the player: ▶ a prompt → the existing node-prompt dialog; ⌨ → the Hacking action dialog; ⚔ → the cybercombat dialog. Once one action
+  is taken (a Move, or a roll confirmed), a second button the same pass warns "already took its Matrix action" and still works; clicking the AR decker's card on the VR-Hot decker's
+  turn warns "not this icon's turn". The other player's card buttons are greyed ("Not your icon").
+- [ ] ➜ Move to an unmarked node: the node changes on the Matrix tab, a "moves to" card shows ⚠ no mark (Access Node, MDF p.16).
+  Block a pathway on the host sheet: its Move button shows ⚠ blocked, and still moves.
+- [ ] ⏏ Terminate Session: Computer vs 4 rolls; success → **⏏ Leave** button; clicking it clears the host on the Matrix tab and drops the
+  decker from Active Users. Tick Link-Locked first (the decker's Matrix tab, or 🔒 beside them in the host's Active Users) → Willpower vs 10. A failure offers **⚡ Dumpshock** → the existing Dumpshock card.
+- [ ] Set a decker's mode with no host (in the Matrix, nowhere): on their turn the card offers only **🔌 Logon to System**
+  (Computer vs System Rating); success → **🔌 Enter** puts them on the host at the I/O node and in Active Users.
+- [ ] The IC's turn: a GM-only run card — ⚔ Attack (Sparky: also ⚔ Attack: Killjoy), its special ability (Looper: ✦ Instance, with
+  its test), ➜ Move. The plain "IC acts" card does NOT also appear. ✦ posts the ability for the GM; ⚔ opens the IC attack dialog.
+- [ ] Fail a Hacking test: Overwatch +1 as before; the **Security Sheaf** card shows "Initiative offset for the triggered IC" prefilled
+  with −10 × phases past (0 in pass 1); change it to −5 and 📢 Public → the IC join with rolled Initiative − 5, no extra dialog.
+  The ⏳ panel lists the Sheaf card as one GM step until any of its three buttons is clicked, then none.
+- [ ] Host sheet Overview → Memory: "Stocked IC: n, X Mp of Y Mp"; untick Mainframe Support with a Gray IC stocked → the Gray/Black ⚠ line.
+- [ ] **■ End run**: the header goes back to ▶; the next turns post no run cards; nobody left the combat or logged off.
+- [ ] Orthodox world: ▶ Start host run warns "Matrix Defragged only" (the Orthodox host sheet has no button).
+
+## 103. ☠ Orthodox Black IC (TODO 128, SR3 p.230; Orthodox world)
+- [ ] An Orthodox IC's type list offers **Black IC (Lethal)** and **Black IC (Non-lethal)**.
+- [ ] A lethal black IC hits a decker with Hardening 1: the result card adds "☠ Lethal black IC: (Power − 1)<level> Physical" and
+  **🛡 Resist the black IC (Body)** (no armour; the note says no Hacking Pool), the jack-out rule (Willpower vs Rating), and the usual
+  Matrix CM assign for the icon. Non-lethal → Willpower and Stun (Mental).
+
+## 104. 🗺 The visual host map, Defragged phase (TODO 307, branch `claude/defragged-host-run-f1c54a`; Defragged world)
+- [ ] Host sheet header (GM): **🗺 Map** opens one window per host (clicking again focuses it): the host's nodes on the same layout as the
+  sheet's map, pathways (a blocked one dashed red), "Name · Sys/Sec" in the tier colour, the alert state, and "Overwatch n/10" with ten
+  boxes (green → amber → red, the tenth gold-edged: Convergence).
+- [ ] Deployed IC sit as red diamonds beside their node (two on one node don't overlap); stocked IC appear only in the IC list as
+  "stocked"; a logged-on decker is a blue dot with name and mode on hover and in the list. A deployed IC with no node is named under
+  "⚠ Not on a node".
+- [ ] Live: with the map open, Move a decker (host run), deploy an IC, fail a hack (+1 Overwatch), log a decker off — each redraws
+  the map without reopening it.
+- [ ] Click an IC (diamond or list name) → its sheet opens. GM: ⚔ beside a deployed IC → that IC's own attack dialog; nothing rolls
+  until it is confirmed. The map itself never posts a chat card or changes a document.
+- [ ] **📢 Show map** posts a card; a player (Player2) clicks 🗺 Open the host map and sees the same map (no ⚔ buttons).
+
+## 105. 👁 Senses that don't hide the map (TODO 325)
+
+Scene with Darkness 1 and a map image; a token with thermographic eyes (troll or Eyes, Thermographic), one with Eyes, Ultrasound, a mage.
+- [ ] Thermo token on a scene with art: the map is mostly grey with a faint warm cast — not brighter; in a dark corner the floor still shows.
+- [ ] Thermo: every character and NPC wears a strong orange-red glow; a drone or car does not; the viewer's own token does not.
+- [ ] Ultrasound token: grey map out to 50 m; tokens inside it wear a pale edge echo, ones past it none.
+- [ ] Mage set to Astral (astralMode): grey, readable map; an Awakened token glows gold, a mundane one pale blue, a drone not at all.
+- [x] Switch each back to normal (👁 palette): the token's own sight range and colour return (Token Config → Vision). (Walked 2026-12-01.)
+
+### 105b. Attack windows read the map (TODO 325)
+Walked 2026-12-01 on abb92c86 as mcp-api (Vision test scene, Test Map): all ticked steps PASS. Cyber/goggles and smoke covered by unit tests only.
+- [x] Troll on thermo shoots a target standing in an unlit corner (Darkness 1, no lamp): the GM window offers **Full Darkness** with "💡 No light on the target…" and **Thermographic (natural)** pre-selected (+2).
+- [x] Switch the troll to normal vision (👁 palette) and shoot again: **Normal** is pre-selected (+8), not his thermo.
+- [x] Target under a lamp's dim ring: **Partial Light** offered; in the bright ring or daylight: not impaired.
+- [ ] Human with cybereyes thermo: **Thermographic (cybernetic)**. Goggles on low-light: **Low-Light (cybernetic)**.
+- [x] Ultrasound or astral attacker: **Normal** with the amber "no column … GM's call" note.
+- [ ] Smoke grenade in a dark room, normal eyes: Full Darkness is offered (the worse); with natural thermo in Thermal Smoke under dim light: Thermal Smoke.
+- [x] Melee in the dark: the condition starts at Full Darkness; each fighter's "sees with" follows their own map mode.
+- [x] Every pre-selection is editable. A fighter on a map mode keeps that row when the condition changes (seen: Thermal Smoke left the troll on Thermographic); with no token an untouched dropdown still follows the condition (TODO 36, not re-walked).
+## 109. 📡 Drones from a deck — subscriber list, deck actions, range, sensors (TODO 231 — SR3 p.92, pp.136-137, pp.154-157, p.306; needs a FULL Foundry restart: data model changed)
 
 Rigger with an RC deck (Matrix tab → Rigger, Deck Rating 4), two drones linked in RCD, both tokens on the scene, a combat started with the rigger.
 1. Vehicles tab: the **Remote-control network** panel shows `Deck 4 · listed 0/8 · affiliated 0/4` and `Flux 2 → 2 km`.

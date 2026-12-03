@@ -23,7 +23,8 @@
       "hands": 1,
       "smartgun": false,
       "laserSight": false,
-      "legality": "10P-E"
+      "legality": "10P-E",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.16): A hold-out pistol: tiny, easy to hide, low Power. Damage 5L; fires semi-automatic; holds 5(c); Concealability 8. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Pistols). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

@@ -18,7 +18,7 @@
         }
       ],
       "woundValue": 0,
-      "notes": "<p>Self-replicating agent. Graded agent. When crashed, it splits into two Rating-2 clones that re-enter initiative at the top of the next Combat Phase. The clones can also Respawn once more each before the ability is lost. Multiplier 9, 144 Mp.</p><p>Effectively impossible to permanently crash until Rating 1. A significant investment but a serious force multiplier in prolonged Matrix combat.</p>"
+      "notes": "<p>Self-replicating agent. Graded agent. When crashed, it splits into two Rating-2 clones that re-enter initiative at the top of the next Combat Phase. The clones can also Respawn once more each before the ability is lost. Multiplier 9, 144 Mp.</p><p>Effectively impossible to permanently crash until Rating 1. A significant investment but a serious force multiplier in prolonged Matrix combat.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.40): An autonomous Matrix Defragged agent at Rating 4 (a graded agent), sample tier Green; special abilities: Respawn. Its Mp size is Rating² × its Final Multiplier (MDF p.40).</p><p><strong>In this system:</strong> Automated: a Matrix Defragged agent actor — it takes part in the Matrix tracker, and cybercombat and Matrix actions use its Rating. By hand: choosing what it does each turn and any special ability.</p></div>"
     },
     "items": [],
     "effects": []

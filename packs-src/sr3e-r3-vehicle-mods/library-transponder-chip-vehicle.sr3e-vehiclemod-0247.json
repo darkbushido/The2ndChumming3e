@@ -14,7 +14,7 @@
       "cfCost": "0",
       "load": "",
       "bookPage": "r3.100",
-      "description": "",
+      "description": "<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.100): Keeps changing the transponder code so the vehicle cannot be traced by it alone.</p><p><strong>In this system:</strong> Automated: price, availability, CF, Load and design points (vehicle designer). By hand: everything it does at the table — the GM applies it.</p></div>",
       "rating": 1,
       "modFor": "vehicle",
       "legality": "6-S"

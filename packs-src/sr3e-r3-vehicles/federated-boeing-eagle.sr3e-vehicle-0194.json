@@ -12,7 +12,7 @@
       "availability": "-",
       "bookPage": "r3.190",
       "seating": 1,
-      "notes": "Gas Enviroseal, ECM 7, ECCM 8, RAM 2 (factored in), 2 External Fixed Hardpoints (1 CF ammo bin each), Missile Launch System, 6 Missile Mounts (Total Ordinance Weight 1800 kg) | Seating: 1e",
+      "notes": "Gas Enviroseal, ECM 7, ECCM 8, RAM 2 (factored in), 2 External Fixed Hardpoints (1 CF ammo bin each), Missile Launch System, 6 Missile Mounts (Total Ordinance Weight 1800 kg) | Seating: 1e\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.190): A fixed-wing aircraft. As printed: Handling 4, Speed 1800, Accel 75, Body 7, Armor 10, Signature 2, Autonav 3, Sensor 8, Cargo 2.5, Load 500. Seats 1. Cost 12,102,000¥, availability -.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

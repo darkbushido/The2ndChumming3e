@@ -14,7 +14,7 @@
       "cost": 12000,
       "streetIndex": "2",
       "bookPage": "cc.51",
-      "notes": "",
+      "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (CC p.51): Seals the armour against contact chemicals and gas. A sealed suit is not breathable: the wearer needs an air supply.</p><p><strong>In this system:</strong> Automated: installed on armour (🔧 list) it changes the armour's Concealability, weight, cost and Availability by its own figures, and a protection against fire, cold, electricity or chemicals is a note for the GM on the soak card. By hand: the protective effect itself.</p></div>",
       "modFor": "armor",
       "legality": "Legal"
     },

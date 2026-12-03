@@ -15,7 +15,7 @@
       "memoryUsed": 0,
       "overwatchCurrent": 0,
       "alertCount": 0,
-      "notes": "<p>Public-facing Ares Arms sales host. Customers browse catalogs, review product specs, and submit legal purchase orders. Security is light — this host's purpose is commerce, not data protection. Illegal weapons are not listed here; those transactions happen elsewhere.</p><p><strong>Notable data:</strong> Registered customer list (useful for blackmail or tracking), sales records, product catalog. Licensed dealers have restricted access to wholesale pricing.</p>",
+      "notes": "<p>Public-facing Ares Arms sales host. Customers browse catalogs, review product specs, and submit legal purchase orders. Security is light — this host's purpose is commerce, not data protection. Illegal weapons are not listed here; those transactions happen elsewhere.</p><p><strong>Notable data:</strong> Registered customer list (useful for blackmail or tracking), sales records, product catalog. Licensed dealers have restricted access to wholesale pricing.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged pp.22-24): A sample Blue-tier host, System Rating 4, Memory 2000 Mp (Rating × 500, MDF p.24), 7 nodes, 4 stocked IC and 9 Trigger Steps. It is an example host for the GM, not a printed stat block.</p><p><strong>In this system:</strong> Automated: the host sheet runs Overwatch (a crash trigger and Convergence are offered, never applied), stocked IC against its Memory, and the tier's Security Threshold. By hand: running the host — the GM decides what IC does and what the data is.</p></div>",
       "nodes": [
         {
           "id": "h01-san",

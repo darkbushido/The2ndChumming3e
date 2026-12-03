@@ -131,7 +131,7 @@ export class SR3EDroneNetwork {
   static wire(sheet, root) {
     root.querySelectorAll('.sr-dn-arm').forEach(sel => sel.addEventListener('change', async ev => {
       ev.stopPropagation();
-      const d = game.actors.get(sel.dataset.actorId);
+      const d = actorFrom(sel.dataset.actorId);
       if (!d) return;
       await d.update({ 'system.network.armedWeaponId': sel.value });
       SR3EDroneNetwork.charge(sheet.actor, 'arm', d.name);
@@ -147,7 +147,7 @@ export class SR3EDroneNetwork {
   static async onAction(event, target) {
     event.preventDefault?.();
     const rigger = this.actor;
-    const d = game.actors.get(target.dataset.actorId);
+    const d = actorFrom(target.dataset.actorId);
     if (!rigger || !d) return;
     const n = d.system?.network ?? {};
     switch (target.dataset.op) {

@@ -21,7 +21,8 @@
       "legality": "3-J",
       "bookPage": "sr3.283",
       "notes": "<p>A mini-grenade for a grenade launcher (SR3 p.283): the Concussion Grenade's effects, fired rather than thrown. It does not arm until it has travelled about five metres (SR3 p.118).</p><p>SR3 p.283, the Mini-grenade row applied to the Concussion Grenade row: Conceal 8, Weight .1, Availability 5/4 days +2, Cost 30¥ ×2, Street Index 2 +1. Legality 3-J. Blast –1/m.</p>",
-      "blast": "-1/m"
+      "blast": "-1/m",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a magazine swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     },
     "effects": [],
     "flags": {

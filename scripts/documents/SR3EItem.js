@@ -1,3 +1,4 @@
+import { PoolBadge } from '../data/pool-badge.mjs';
 import { vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Rigging } from '../data/rigging.mjs';
@@ -453,6 +454,7 @@ export class SR3EItem extends Item {
       defVision:  visionReminder(targetActor.name, defVis),
       atkVisionData: atkVis,
       defVisionData: defVis,
+      sight:      game.sr3e.SR3ESenses?.attackSight?.(actor, targetActor) ?? null,   // TODO 325
       atkProne,
       defProne,
       baseAtkTN:  dfltAtkTN,
@@ -1514,7 +1516,10 @@ export class SR3EItem extends Item {
     i.type === 'skill' && (i.name === _aimSkillName || i.name.includes(_aimSkillName)));
   const _maxAim = Math.max(0, Math.floor((_aimSkill?.system?.skillRating ?? 0) / 2));
 
-  const _baseTNForGM = 4 + extraTNMod;
+  // ⚠ The window opens on the TN INCLUDING the measured range band — the attacker's dialog adds range back on top
+  // of the GM's delta, so leaving it out here showed the GM a TN one band lower than the player rolled.
+  const _gmBase = RangeBands.gmWindowBase(extraTNMod, rangeInfo?.bandIdx ?? -1, game.sr3e.SR3E.rangeTN ?? [0, 1, 2, 5]);
+  const _baseTNForGM = _gmBase.baseTN;
   const negotiation = await game.sr3e.SR3EQuery.asGM('sr3e.attack.negotiate', {
     attackerUuid: actor.uuid,
     defenderUuid: targetActor.uuid,
@@ -1523,7 +1528,7 @@ export class SR3EItem extends Item {
     targetName:   targetActor.name,
     weaponName:   this.name,
     baseTN:       _baseTNForGM,
-    baseNote:     tnBreakdownParts.length ? tnBreakdownParts.join(' | ') : null,
+    baseNote:     [...tnBreakdownParts, ...(_gmBase.note ? [_gmBase.note] : [])].join(' | ') || null,
     gyroLeft:     gyro.left,   // TODO 18 — offsets the Attacker movement rows (p.113)
     gyroRating:   game.sr3e.SR3EActor.gyroRating(actor),
     gyroUsed:     gyro.used,
@@ -1533,6 +1538,8 @@ export class SR3EItem extends Item {
     recoil:       recoilCtx,
     // Smoke on the map (TODO 164): offered to the window as a preselected Visibility Table row, never forced.
     smoke:        await game.sr3e.SR3EActor.smokeOffer(actor, [targetActor]).catch(() => null),
+    // The map's vision modes and the light on the target (TODO 325): pre-selections, never forced.
+    sight:        game.sr3e.SR3ESenses?.attackSight?.(actor, targetActor) ?? null,
   }, { timeout: 300_000 });
 
   if (negotiation === null) return null;   // GM cancelled the attack — nothing written
@@ -2822,10 +2829,10 @@ export class SR3EItem extends Item {
             <label>🎲 Combat Pool dice:
               <input type="number" id="sr-pool" value="0" min="0" max="${availPool}"
                      style="width:55px;margin-left:8px" ${availPool === 0 ? 'disabled' : ''}/>
-            </label>
+            </label> ${PoolBadge.html(availPool)}
             <div style="font-size:10px;color:var(--sr-muted);margin-top:2px">
               ${availPool > 0
-                ? `${availPool} available. Dice spent here are unavailable to resist damage.`
+                ? `Dice spent here are unavailable to resist damage.`
                 : 'No Combat Pool available.'}
             </div>
           </div>
@@ -3061,7 +3068,8 @@ export class SR3EItem extends Item {
    */
   static async _promptGMMeleeWindow(ctx) {
     const { meleeModifierGroups, sumMeleeModifiers, meleeVisibilityModifier,
-            SR3E_VISIBILITY_TABLE, SR3E_VISION_TYPES, bestVisionKey, escapeHTML } =
+            SR3E_VISIBILITY_TABLE, SR3E_VISION_TYPES, escapeHTML,
+            preVisionKey, modeVisionNote, lightCondition } =
       await import('../SR3ECombatModifiers.js');
     const { MeleeProne } = await import('../data/melee-prone.mjs');
 
@@ -3071,15 +3079,18 @@ export class SR3EItem extends Item {
     const atkName = ctx.atkName ?? 'Attacker';
     const defName = ctx.defName ?? 'Defender';
 
+    // TODO 325: the light on the defender's square is offered as the condition; each fighter's eyes follow their map mode.
+    const startCond = lightCondition(ctx.sight?.light ?? '');
+    const modeOf    = { atk: ctx.sight?.atkMode ?? '', def: ctx.sight?.defMode ?? '' };
     const condOpts = ['<option value="">— not impaired —</option>']
-      .concat(Object.keys(SR3E_VISIBILITY_TABLE).map(c => `<option value="${c}">${c}</option>`))
+      .concat(Object.keys(SR3E_VISIBILITY_TABLE).map(c => `<option value="${c}"${c === startCond ? ' selected' : ''}>${c}</option>`))
       .join('');
     // One vision dropdown PER FIGHTER, each pre-selected from their own eyes (TODO 36) — the
     // Melee Modifiers Table (p.123) sends each character to the Visibility Table, so a troll's
     // thermographic and a human's normal eyes give different numbers in the same darkness.
     const visOpts = pre => SR3E_VISION_TYPES
       .map(v => `<option value="${v.key}"${v.key === pre ? ' selected' : ''}>${v.label}</option>`).join('');
-    const preVis  = data => (data ? bestVisionKey(data, '') : 'normal');
+    const preVis  = (data, side) => preVisionKey(data, startCond, modeOf[side]);
 
     // `pre` preselects an option; `both` adds "both of them" (prone: each has a prone opponent).
     const selAttr = (v, pre) => (v === pre ? ' selected' : '');
@@ -3146,9 +3157,10 @@ export class SR3EItem extends Item {
                  ['def', defName, ctx.defVisionData, ctx.defVision]].map(([side, who, data, hint]) => `
               <div style="display:flex;align-items:center;gap:6px;margin-top:2px">
                 <span style="min-width:200px;padding-left:12px">${escapeHTML(who)} sees with</span>
-                <select id="gmm-vis-type-${side}" style="flex:1">${visOpts(preVis(data))}</select>
+                <select id="gmm-vis-type-${side}" style="flex:1">${visOpts(preVis(data, side))}</select>
               </div>
-              ${hint ? `<div class="gmm-vis-hint" style="font-size:11px;color:var(--sr-muted);margin-left:206px">👁 ${escapeHTML(hint)}</div>` : ''}`).join('')}
+              ${hint ? `<div class="gmm-vis-hint" style="font-size:11px;color:var(--sr-muted);margin-left:206px">👁 ${escapeHTML(hint)}</div>` : ''}
+              ${modeVisionNote(modeOf[side]) ? `<div class="gmm-map-hint" style="font-size:11px;color:var(--sr-amber);margin-left:206px">${escapeHTML(modeVisionNote(modeOf[side]))}</div>` : ''}`).join('')}
               <div style="font-size:11px;color:var(--sr-muted);margin-left:206px">${row.note}</div>
             </div>`;
         default:
@@ -3214,7 +3226,7 @@ export class SR3EItem extends Item {
           let touched = false;
           sel.addEventListener('change', () => { touched = true; });
           visCond?.addEventListener('change', () => {
-            if (!touched) sel.value = bestVisionKey(data, visCond.value);
+            if (!touched) sel.value = preVisionKey(data, visCond.value, modeOf[side]);
           });
         }
 
@@ -3264,7 +3276,8 @@ export class SR3EItem extends Item {
   static async _promptGMAttackWindow(ctx, opts = {}) {
     const { mvpModifierGroups, sumModifiers, clampTN, guessGearModifiers, gyroOffset, exclusiveGear,
             SR3E_VISIBILITY_TABLE, SR3E_VISION_TYPES, visibilityModifier,
-            detectVision, visionReminder, bestVisionKey, escapeHTML } =
+            detectVision, visionReminder, escapeHTML,
+            preVisionKey, modeVisionNote, lightCondition, preCondition } =
       await import('../SR3ECombatModifiers.js');
 
     // `opts.groups` narrows the rows — an elemental spell has no Gear and, cast on an area, no
@@ -3292,10 +3305,18 @@ export class SR3EItem extends Item {
       if (m.select === 'visibility') {
         // Smoke the fighters stand in (TODO 164): the row is OFFERED — preselected, the GM free to change it.
         const smokeCond = ctx.smoke?.condition && SR3E_VISIBILITY_TABLE[ctx.smoke.condition] ? ctx.smoke.condition : '';
+        // TODO 325: the light on the target's square, and the attacker's eyes as the map has them — the worse of
+        // light and smoke for those eyes is offered.
+        const atkMode   = ctx.sight?.atkMode ?? '';
+        const lightCond = lightCondition(ctx.sight?.light ?? '');
+        const startCond = preCondition(lightCond, smokeCond, preVisionKey(vision, smokeCond, atkMode));
+        const mapNote   = [modeVisionNote(atkMode), startCond && startCond === lightCond && lightCond !== smokeCond
+          ? `💡 ${ctx.sight.light === 'dark' ? 'No light' : 'Dim light'} on the target — ${lightCond} offered (SR3 p.112).` : '']
+          .filter(Boolean).join(' ');
         const condOpts = ['<option value="">— not impaired —</option>']
           .concat(Object.keys(SR3E_VISIBILITY_TABLE)
-            .map(c => `<option value="${c}"${c === smokeCond ? ' selected' : ''}>${c}</option>`)).join('');
-        const pre     = vision ? bestVisionKey(vision, smokeCond) : 'normal';
+            .map(c => `<option value="${c}"${c === startCond ? ' selected' : ''}>${c}</option>`)).join('');
+        const pre     = preVisionKey(vision, startCond, atkMode);
         const visOpts = SR3E_VISION_TYPES
           .map(v => `<option value="${v.key}"${v.key === pre ? ' selected' : ''}>${v.label}</option>`).join('');
         return `<div class="sr-gm-modrow" style="break-inside:avoid">
@@ -3304,7 +3325,8 @@ export class SR3EItem extends Item {
               <select class="sr-gm-vis-cond" style="width:100%">${condOpts}</select>
               <select class="sr-gm-vis-type" style="width:100%">${visOpts}</select>
               ${visionHint ? `<div class="sr-gm-vis-hint" style="font-size:10px;color:var(--sr-muted);line-height:1.25">👁 ${escapeHTML(visionHint)}</div>` : ''}
-              ${smokeCond ? `<div class="sr-gm-smoke-hint" style="font-size:10px;color:var(--sr-amber);line-height:1.25">${escapeHTML(ctx.smoke.note ?? '')}</div>` : ''}
+              ${mapNote ? `<div class="sr-gm-map-hint" style="font-size:10px;color:var(--sr-amber);line-height:1.25">${escapeHTML(mapNote)}</div>` : ''}
+              ${smokeCond && startCond === smokeCond ? `<div class="sr-gm-smoke-hint" style="font-size:10px;color:var(--sr-amber);line-height:1.25">${escapeHTML(ctx.smoke.note ?? '')}</div>` : ''}
               <div class="sr-gm-vis-note" style="font-size:10px;color:var(--sr-dim);line-height:1.25"></div>
             </div>
           </div>`;
@@ -3357,7 +3379,7 @@ export class SR3EItem extends Item {
       <hr style="margin:10px 0;border-color:var(--sr-border)"/>
       <div style="font-size:12px;margin-bottom:4px">
         <strong>${opts.dodge.defenderName}</strong> is yours to defend
-        — available Combat Pool <strong>${opts.dodge.availPool}</strong>
+        — ${PoolBadge.html(opts.dodge.availPool)}
       </div>
       <label style="display:flex;align-items:center;gap:8px">
         🎯 Dodge with
@@ -3452,7 +3474,7 @@ export class SR3EItem extends Item {
         let visTouched = false;
         visType?.addEventListener('change', () => { visTouched = true; });
         visCond?.addEventListener('change', () => {
-          if (vision && visType && !visTouched) visType.value = bestVisionKey(vision, visCond.value);
+          if (vision && visType && !visTouched) visType.value = preVisionKey(vision, visCond.value, ctx.sight?.atkMode ?? '');
         });
 
         const recompute = () => {
@@ -3591,7 +3613,7 @@ export class SR3EItem extends Item {
             : ''}
         </p>
         <p style="margin-bottom:12px;font-size:11px;color:var(--sr-muted)">
-          Your available Combat Pool: <strong>${availPool}</strong> dice
+          ${PoolBadge.html(availPool)}
         </p>
         <div style="display:flex;flex-direction:column;gap:10px">
           <label style="display:flex;align-items:center;gap:8px">
@@ -5162,6 +5184,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         targetName:   isAoE ? `area (${aoeRadius} m)` : (targetActors[0]?.name ?? '—'),
         weaponName:   this.name,
         smoke:        await game.sr3e.SR3EActor.smokeOffer(actor, isAoE ? [] : targetActors).catch(() => null),   // TODO 164
+        sight:        isAoE ? null : game.sr3e.SR3ESenses?.attackSight?.(actor, targetActors[0]) ?? null,   // TODO 325
         // Only an ELEMENTAL area drops the Target rows: its blast reaches behind a wall (p.182). Any
         // other area spell affects only targets the caster can see, so their cover still counts.
         area:         isAoE && isElemental,

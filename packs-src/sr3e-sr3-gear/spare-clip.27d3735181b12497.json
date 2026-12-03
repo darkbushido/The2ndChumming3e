@@ -19,11 +19,11 @@
       "concealability": "-",
       "rating": null,
       "cost": 5,
-      "weight": 0,
-      "availability": ".75",
+      "weight": 0.75,
+      "availability": "2/24hrs",
       "streetIndex": ".75",
       "bookPage": "sr3.282",
-      "description": "",
+      "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.282): Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. The printed entry gives any numbers (Strength rating, depth, duration, Power).</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
       "legality": "Legal"
     }
   },

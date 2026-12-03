@@ -12,7 +12,7 @@
       "availability": "-",
       "bookPage": "sota.78",
       "seating": 2,
-      "notes": "Crash Cage, Datajack Port, Drive-by-Wire 1, ECM 2, ECCM 2, 2 External Fixed Hardpoints (located under chin), Medium Launch Control System, Rigger Adaptation, 2x3 Rocket Mounts (Wingtip)",
+      "notes": "Crash Cage, Datajack Port, Drive-by-Wire 1, ECM 2, ECCM 2, 2 External Fixed Hardpoints (located under chin), Medium Launch Control System, Rigger Adaptation, 2x3 Rocket Mounts (Wingtip)\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SOTA 2063 p.78): A helicopter or rotorcraft. As printed: Handling 3, Speed 300, Accel 21, Body 5, Armor 5, Signature 3, Autonav 3, Sensor 5, Cargo 3, Load 1600. Seats 2. Cost 982,500¥, availability -.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

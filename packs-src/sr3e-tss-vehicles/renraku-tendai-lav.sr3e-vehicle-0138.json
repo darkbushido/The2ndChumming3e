@@ -12,7 +12,7 @@
       "availability": "-",
       "bookPage": "tss.6",
       "seating": 15,
-      "notes": "ECM/ECCM Military, level unknown.  2 external drone racks, 2 small remote turrets, 20 Naga AP mines, 4 automatic grenade launchers | Seating: 3+12",
+      "notes": "ECM/ECCM Military, level unknown.  2 external drone racks, 2 small remote turrets, 20 Naga AP mines, 4 automatic grenade launchers | Seating: 3+12\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (TSS p.6): A fixed-wing aircraft. As printed: Handling 4, Speed 700, Accel 30, Body 7, Armor 15, Signature 3, Autonav 4, Pilot 4, Sensor 8, Cargo 36, Load 15000. Seats 15. Cost 20,000,000¥, availability -.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

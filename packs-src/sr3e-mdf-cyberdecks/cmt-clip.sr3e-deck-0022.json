@@ -12,7 +12,7 @@
       "availability": "4/7 days",
       "legalityCode": "4P-S",
       "weight": 0,
-      "notes": "Budget commlink with surprising response for its price.",
+      "notes": "Budget commlink with surprising response for its price.\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.35): A Matrix Defragged deck (2070s Commlinks (4e)): MPCP 2, Firewall 0, Response 1, Memory 1000 Mp, 0 utility slots, I/O 20 Mp per turn, Flux 1. Cost 21,600¥, availability 4/7 days. Its MPCP sets the Hacking Pool: Intelligence + ⌊MPCP ÷ 3⌋ (MDF p.11).</p><p><strong>In this system:</strong> Automated: Matrix Defragged only — the equipped deck feeds the Hacking Pool, the 10-box Matrix Condition Monitor and Overwatch on the Matrix tab. By hand: utility slots, burned slots and Flux in play.</p></div>",
       "damage": {
         "matrixConditionMonitor": {
           "boxes": 10,

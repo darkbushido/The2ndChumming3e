@@ -12,7 +12,7 @@
       "availability": "-",
       "bookPage": "r3.186",
       "seating": 0,
-      "notes": "Medium Remote Turret (Victory Autocannon w/ 500 rnds in 2 CF ammo bin), 2 Medium Remote Turrets (8 Medium Internal Missle Mounts), 2 Launch Control Systems, 35 Basic Living Amenities | Alt-mode Speed/Accel: 70(30)/5 | Alt-mode Sig/Autonav: 3(4)/4 | Alt-mode Cargo/Load: 302[3600 PS]/2500[52500 PS] | Alt-mode Pilot/Sensor: -/4(4)",
+      "notes": "Medium Remote Turret (Victory Autocannon w/ 500 rnds in 2 CF ammo bin), 2 Medium Remote Turrets (8 Medium Internal Missle Mounts), 2 Launch Control Systems, 35 Basic Living Amenities | Alt-mode Speed/Accel: 70(30)/5 | Alt-mode Sig/Autonav: 3(4)/4 | Alt-mode Cargo/Load: 302[3600 PS]/2500[52500 PS] | Alt-mode Pilot/Sensor: -/4(4)\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.186): A ship. As printed: Handling 3, Speed 70, Accel 5, Body 3, Armor 3, Signature 3, Autonav 4, Sensor 4, Cargo 302, Load 2500. Cost 60,000,000¥, availability -.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

@@ -14,7 +14,7 @@
       "cfCost": "0",
       "load": "Body*100kg",
       "bookPage": "r3.131",
-      "description": "2pts not hardened",
+      "description": "2pts not hardened\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.131): Armor +2 a level, up to the vehicle's Body; levels are shot away as it is hit.</p><p><strong>In this system:</strong> Automated: on a vehicle, it raises effective Armor by twice its level, capped at Body. By hand: lower its level as it is hit.</p></div>",
       "rating": 1,
       "modFor": "vehicle",
       "legality": "Legal"

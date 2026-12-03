@@ -76,7 +76,12 @@ export async function run(t) {
 
   /* ── The corrections ──────────────────────────────────────────────────────── */
   t.eq('Mass Blindness is Physical (MitS p.143)', SpellBookFixes.fixItem(spell('Mass Blindness', 'mits.143', { type: 'Mana' })), { 'system.type': 'Physical' });
-  t.eq('Fashion drains +1(M) (MitS p.147)', SpellBookFixes.fixItem(spell('Fashion', 'mits.147', { drain: '+1(L)', category: 'Transformation' })), { 'system.drain': '+1(M)' });
+  t.is('0.9.0 no longer moves Fashion off the printed +1(L)', SpellBookFixes.fixItem(spell('Fashion', 'mits.147', { drain: '+1(L)', category: 'Transformation' })), null);
+  t.is('0.9.0 no longer moves Personal Thermostat off the printed LOS', SpellBookFixes.fixItem(spell('Personal Thermostat', 'twl.119', { range: 'LOS', category: 'Transformation' })), null);
+  t.eq('0.9.2: Fashion back to +1(L) (MitS p.147)', SpellBookFixes.fixItem092(spell('Fashion', 'mits.147', { drain: '+1(M)' })), { 'system.drain': '+1(L)' });
+  t.eq('0.9.2: Personal Thermostat back to LOS (TWL p.119)', SpellBookFixes.fixItem092(spell('Personal Thermostat', 'twl.119', { range: 'P' })), { 'system.range': 'LOS' });
+  t.is('0.9.2 leaves a GM edit alone', SpellBookFixes.fixItem092(spell('Fashion', 'mits.147', { drain: '+2(L)' })), null);
+  t.is('0.9.2 is idempotent', SpellBookFixes.fixItem092(spell('Personal Thermostat', 'twl.119', { range: 'LOS' })), null);
   t.eq('Diagnose is Instant (MitS p.141)', SpellBookFixes.fixItem(spell('Diagnose', 'mits.141', { duration: 'Sustained' })), { 'system.duration': 'Instant' });
   t.eq('Ram is a touch spell (MitS p.140)', SpellBookFixes.fixItem(spell('Ram->', 'mits.140', { range: 'LOS' })), { 'system.range': 'T' });
   t.eq('Steam does Stun (MitS p.145)', SpellBookFixes.fixItem(spell('Steam', 'mits.145', { damageTrack: '' })), { 'system.damageTrack': 'Stun' });
@@ -88,7 +93,7 @@ export async function run(t) {
   t.eq('Control Thoughts is a Control manipulation (SR3 p.196)', SpellBookFixes.fixItem(spell('Control Thoughts', 'sr3.196', { category: 'Manipulation' })), { 'system.category': 'Control' });
   t.eq('a misspelt name is corrected, Force suffix kept', SpellBookFixes.fixItem(spell('Astral Barrior (F4)', 'sr3.198', { category: 'Transformation' })),
     { name: 'Astral Barrier (F4)' });
-  t.is('a value a GM edited is left alone', SpellBookFixes.fixItem(spell('Fashion', 'mits.147', { drain: '+2(L)', category: 'Transformation' })), null);
+  t.is('a value a GM edited is left alone', SpellBookFixes.fixItem(spell('Mass Blindness', 'mits.143', { type: 'Health' })), null);
   t.is('a GM\'s Physical track on Steam is left alone', SpellBookFixes.fixItem(spell('Steam', 'mits.145', { damageTrack: 'Physical' })), null);
   t.is('gated on the book: a fan-made "Armor" is left alone', SpellBookFixes.fixItem(spell('Armor', 'tss.4', { category: 'Manipulation' })), null);
   t.is('…and on the type', SpellBookFixes.fixItem({ ...spell('Armor', 'sr3.198', { category: 'Manipulation' }), type: 'armor' }), null);

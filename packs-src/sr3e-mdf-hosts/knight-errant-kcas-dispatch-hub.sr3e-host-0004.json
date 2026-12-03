@@ -15,7 +15,7 @@
       "memoryUsed": 0,
       "overwatchCurrent": 0,
       "alertCount": 0,
-      "notes": "<p>Knight Errant's King County Armed Security real-time dispatch host. Patrol positioning, armed response allocation, and active incident management. A decker who can read this has a live map of where KE is — and isn't.</p><p><strong>Notable data:</strong> Patrol routes, response time estimates by district, personnel assignments, ongoing incident reports. Invaluable for planning any run in KE-protected territory.</p>",
+      "notes": "<p>Knight Errant's King County Armed Security real-time dispatch host. Patrol positioning, armed response allocation, and active incident management. A decker who can read this has a live map of where KE is — and isn't.</p><p><strong>Notable data:</strong> Patrol routes, response time estimates by district, personnel assignments, ongoing incident reports. Invaluable for planning any run in KE-protected territory.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged pp.22-24): A sample Orange-tier host, System Rating 7, Memory 5000 Mp (Rating × 500, MDF p.24), 6 nodes, 6 stocked IC and 9 Trigger Steps. It is an example host for the GM, not a printed stat block.</p><p><strong>In this system:</strong> Automated: the host sheet runs Overwatch (a crash trigger and Convergence are offered, never applied), stocked IC against its Memory, and the tier's Security Threshold. By hand: running the host — the GM decides what IC does and what the data is.</p></div>",
       "nodes": [
         {
           "id": "h04-san",

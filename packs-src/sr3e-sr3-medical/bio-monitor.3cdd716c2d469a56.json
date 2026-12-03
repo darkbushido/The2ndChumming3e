@@ -22,7 +22,8 @@
       "streetIndex": "2",
       "bookPage": "sr3.304",
       "notes": "",
-      "legality": "Legal"
+      "legality": "Legal",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A worn sensor that reports the wearer's vitals — and, with a DocWagon contract, calls the team when they drop. <em>(SR3 p.304)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked. By hand: everything else it does at the table — the GM applies it.</p></div>"
     }
   },
   "embedded": {}

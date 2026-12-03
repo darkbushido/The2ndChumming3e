@@ -23,7 +23,7 @@
       "availability": "2/24hrs",
       "streetIndex": ".5",
       "bookPage": "sr3.282",
-      "description": "<p><strong>Mount:</strong> Barrel<br><strong>Source:</strong> Not printed in SR3, which has Gas-vent II and III (p.281-282); source not found (SR2?).</p>",
+      "description": "<p><strong>Mount:</strong> Barrel<br><strong>Source:</strong> Not printed in SR3, which has Gas-vent II and III (p.281-282); source not found (SR2?).</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (SR3 p.280; CC p.34 (level IV)): Barrel vents that bleed off recoil: RC equal to its level (II = 2, III = 3, IV = 4). Concealability −1 (level II) or −2 (III-IV). Permanent once fitted.</p><p><strong>In this system:</strong> Automated: installed on a gun (🔧 list), its RC is added to the gun's recoil compensation in the fire dialog. By hand: the Concealability change (edit the gun).</p></div>",
       "modFor": "weapon",
       "legality": "Legal",
       "modifiers": [
