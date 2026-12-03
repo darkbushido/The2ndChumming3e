@@ -2059,7 +2059,7 @@ convenience, but it should no longer be the thing holding this together.
 own dialog (`sr3e.js:1467`), so make sure the refresh lands **before** any pool is offered for a
 first-round action, not after.
 
-## 36. ✅ Detect which vision an attacker actually has — **DONE 2026-09-12** (`fix/racial-mods`, awaiting the Foundry check in [#93](TODO.md#93))
+## 36. ✅ Detect which vision an attacker actually has — **DONE 2026-09-12** (`fix/racial-mods`, awaiting the Foundry check in [#93](#93))
 
 **Built on [#99](#99)'s detector.** `visionOptions(v)` lists the rows a character can use
 (Normal always, plus their natural and cyber vision); `bestVisionKey(v, condition)` picks the
@@ -4083,7 +4083,7 @@ string — it broke the parse immediately. No backticks in markup comments.
 
 <a id="73"></a>
 
-## 73. ✅ No way to roll dice for something the system does not model — **DONE 2026-09-12** (`fix/racial-mods`, awaiting the Foundry check in [#93](TODO.md#93))
+## 73. ✅ No way to roll dice for something the system does not model — **DONE 2026-09-12** (`fix/racial-mods`, awaiting the Foundry check in [#93](#93))
 
 **Built.** A **🎲 Success Test** button beside ⚔ Contested Roll on the character sheet's
 Attributes tab → `SR3EActorSheet._onRollSuccessTest` → `_promptRollOptions` in a new
@@ -4138,7 +4138,7 @@ off" problem.
 
 <a id="74"></a>
 
-## 74. ✅ A crash can only be reached from a Chase Scene — **DONE 2026-09-12** (`fix/racial-mods`, awaiting the Foundry check in [#93](TODO.md#93))
+## 74. ✅ A crash can only be reached from a Chase Scene — **DONE 2026-09-12** (`fix/racial-mods`, awaiting the Foundry check in [#93](#93))
 
 **Built as the plan below, all four steps:**
 1. **`VehicleData.passengerActorIds`** — edited on the vehicle sheet under Pilot (tags with ✕,
@@ -4247,7 +4247,7 @@ dialog that collects plain km/h and passes it through would overstate every cras
 
 <a id="75"></a>
 
-## 75. ✅ Dermal armour negates flechette's damage-level increase; implant armour reaches the soak — *SR3 p.116* — **DONE 2026-09-12** (`fix/racial-mods`, awaiting the Foundry check in [#93](TODO.md#93))
+## 75. ✅ Dermal armour negates flechette's damage-level increase; implant armour reaches the soak — *SR3 p.116* — **DONE 2026-09-12** (`fix/racial-mods`, awaiting the Foundry check in [#93](#93))
 
 **The rule the title names is done** (`fix/racial-mods`). `SR3EActor.dermalArmorSources(actor)`
 returns what gives a target dermal armor — a troll's hide, or cyberware matching
@@ -5891,7 +5891,180 @@ only reports an extra where it judged the book's list closed, which it can misju
 
 <a id="91"></a>
 
-## 94. ✅ GM-initiated attack shows no GM difficulty modifiers — **DONE 2026-09-13** (`fix/racial-mods`, awaiting the Foundry check in [#93](TODO.md#93))
+## 93. ✅ 🧪 Test in Foundry — everything on branch `fix/racial-mods` — **DONE 2026-12-02**; the real-export check left is [#346](TODO.md#346)
+
+**Status 2026-09-13:** first pass done by the maintainer; most of the second pass walked by the
+agent in the Browser pane and Playwright (see each line). Still open: a real non-troll export,
+ramming passengers with a staged-down soak (dice-dependent; unit-tested), an adept troll's
+Attribute Boost (no such actor in the test world). Unit tests 43/43, mutants 69/69, e2e 19/19.
+
+**Simulated combat (e2e, `npx playwright test`) — ✅ 18/18 passed, 2026-09-13 (8.7 min)**, run by
+the agent with nobody else connected (Player2 attacking, Player3 defending, mcp-api as GM): ranged,
+melee, astral, contested ×2, spellcasting, cybercombat ×2, MIJI ×2, Orthodox Matrix ×3, essence ×2,
+migrations ×3. A first attempt earlier that morning showed 5 failures (astral, contested ×2,
+cybercombat ×2), each dying in 3 ms–7 s — before the clients had joined, so not a code fault; the
+run was stopped for a reboot and all five passed afterwards, alone and in the full run. The branch started as the racial-
+modifier fix reported in play (a troll allocated B5 Q5 S4 C2 I3 W2 imported at those numbers
+instead of B10 Q4 S8 C0 I1 W2) and grew to cover TODO 36, 73, 74, 75, 94, 96, 98 and 99.
+
+### Before testing
+
+1. ⚠ **Restart Foundry fully** (not F5) — TODO 75 added two item fields (`bonusImpact`,
+   `bonusBallistic`) and TODO 74 a vehicle field (`passengerActorIds`); data-model changes are
+   not hot-reloaded.
+2. **Delete the "Import Nullsheen 3e Character json" macro, then reload.** The system copies it
+   into a world once and never refreshes it; it is recreated from the fixed file on next load.
+3. Only if a server installs from this branch: `npm run manifest:branch` and commit.
+
+### First pass — what only Foundry can catch
+
+These exercise new data fields, rewired dialogs and new chat buttons — the parts the unit tests
+cannot reach. If time is short, do these.
+
+- [x] **Import the reported troll** — Body `10 + 1 (11)` ✅ (2026-09-13). Quickness 4 shown as
+      **4 − 1**: armour encumbrance, expected, but unexplained on the sheet → [#100](#100).
+      Strength 8, Charisma 0, Intelligence 1, Willpower 2, Magic 0, Reaction 2 ✅.
+      ⚠ **Essence: imported 5.12 (correct); ↺ moved it to 5.29** — the import counts the alpha
+      grade twice → [#101](#101).
+      Body 10, Quickness 4, Strength 8, Charisma 0, Intelligence 1,
+      Willpower 2; a notification listing the modifiers, and a **permanent** warning that
+      Charisma is below 1. Attributes tab: Body reads `10 + 1 (11)` (*Troll dermal armor*).
+- [x] ✅ **Every attribute roll** — dropdown follows the attribute (troll: Strength 8, Body 11),
+      2026-09-13. Dwarf checkbox not yet seen (no dwarf to hand). ⚠ After the run: dermal armor's
+      *"works against any attack… does not aid in healing"* is **SR3 p.283**, not p.281 as cited in
+      `config.js` (`racialDermalArmor`), CLAUDE.md and this file — ✅ corrected 2026-09-13.
+      Original step: **Every attribute roll** (any character, not just a dwarf): click an attribute's roll icon,
+      change the dropdown to another attribute → the pool follows it. The dropdown was rewired.
+      On a **dwarf**, Body shows an **unticked** *Resisting disease or toxin: +2* box; tick → +2,
+      switch off Body → it greys out.
+- [x] ✅ **🎲 Success Test** — passes, 2026-09-13. Charisma 0 rolled as 3 / 1 dice → [#102](#102), fixed.
+- [x] ✅ Charisma block red, its roll shows 0 dice, Magic 0 not red (2026-09-13); Essence colour → [#103](#103). **After reloading for #102:** the troll's **Charisma** block is **red** with ⚠, and its roll
+      dialog shows **0** dice (rolling says *dice pool is 0*); Magic 0 shows 0 but is **not** red.
+      Original step: **🎲 Success Test** (Attributes tab): type "Climb the fence", 6 dice, TN 4 → the card is
+      titled *Climb the fence* and counts successes.
+- [x] ✅ **GM window (TODO 94)** — 2026-09-13: Troll Street Dealer (NPC) shot New Runner (PC) → window
+      opened ✅. Troll Street Dealer shot a SWAT Team Member (NPC vs NPC) → **window also opened**,
+      where the default should skip it. Maintainer is fine with it. Not investigated — first check
+      whether the setting is on *Always*, or either NPC has an explicit player Owner; if neither,
+      it is a bug in `SR3EQuery.isPlayerCharacter`/`gmWindowOpens`.
+      Original step: **GM window (TODO 94):** as the GM, attack a **player's** character → the modifier window
+      opens. GM NPC against GM NPC → it does not. (Setting: *GM sets the Target Number* on its
+      default, *Whenever a player's character is involved*.)
+- [x] ✅ **Implant armour** — 2026-09-13: block shows, total B 3 / I 2; Impact override 0 → drops, cleared → back to B 3 / I 2 (the nullable field clears to empty, not 0). Original step: **Implant armour:** Armor Vest (2B/1I) + *Bone Lace, Titanium*. Armor tab → an *Implant
+      Armour* block, total **B 3 / I 2**; shoot them → the soak card uses 3 Ballistic and names
+      the lacing. On the lacing's sheet, type **0** in *Implant Armour → Impact* → the total drops
+      to I 1; **clear the box** → back to 2. (Clearing must store "empty", not 0.)
+- [x] ✅ **💥 Crash** — 2026-09-13: the damage flow works, and Cancel on the passenger dialog leaves
+      the button usable. ⚠ **Layout bug (fix after the run):** in the Crash dialog the *Speed at
+      impact (km/h)* label wraps onto a second line while *Power* and *Level* do not, so the three
+      input boxes sit at different heights. ✅ Fixed 2026-09-13: label shortened to *Speed (km/h)*
+      (full wording in its tooltip) and the row bottom-aligned.
+      Original step: **💥 Crash:** vehicle sheet → add two passengers under Pilot → 💥 Crash → 50 km/h reads
+      *42 m per Combat Turn → 5M*, everyone aboard ticked → **Post crash damage** → roll the
+      vehicle soak → resist buttons for driver and passengers. Click one: a dialog with Body,
+      Impact armour and *Seat belt*; Cancel leaves the button working; roll → *Assign Wound*
+      names that passenger.
+- [x] ✅ **Failed Driving Test** → a *💥 Crash* button on the card (2026-09-13). A successful one shows none — not yet seen.
+- [x] ✅ **Troll Reach** — the melee card reads *Reach 2 (troll +1)* (2026-09-13). The Weapons tab shows
+      the club's own Reach 1 — expected (natural Reach is the character's, not the weapon's); a
+      combined display is a TODO 100 candidate. Reach is a TN modifier only (SR3 p.121), not a
+      distance — a target 2 m away gets the adjacency warning. ✅ Melee GM window shows two vision
+      dropdowns, one per fighter (2026-09-13). **First pass complete.**
+      Original step: **Melee GM window, troll with a club vs unarmed human:** the troll's corner reads *Reach 2
+      (troll +1)*; the GM window has **two** vision dropdowns, the troll's on *Thermographic
+      (natural)*; Full Darkness → *visibility halves to +2 / +8*.
+
+### Second pass
+
+- [ ] → [#346](TODO.md#346) Import an elf, dwarf or ork and compare with the generator's own sheet; import a human →
+      no racial notification. *Covered by unit tests since 2026-09-13* (`importer.test.mjs` runs
+      the real macro: the troll allocation re-imported as Dwarf/Elf/Ork/Troll with `raceBonuses`
+      stripped matches the p.56 table; Human gets no notification; an unknown race warns). Still
+      worth one real export per metatype, since the fixture is a troll's.
+- [x] ✅ Mr. Johnson's *Dock Worker* (troll) shows Body **10 (11)** — agent live check, 2026-09-13,
+      read from the pack document (base 10, value 11).
+- [x] ✅ 2026-09-13: a temporary *Computer 4* (category *Matrix skills*) renders under **Active
+      Skills** (Browser pane, on Ploder, removed after), and in `player-sheet.spec.mjs` the karma
+      dialog prices Computer 4 → 5 at INT 4 at **10** — active ×2; as knowledge it would be 7.
+      Original step:
+      A decker's **Computer / Hacking / Cybercombat** now sit in the **Active** skills section,
+      and the karma dialog prices raising them at the active rate.
+- [x] ✅ Both halves, 2026-09-13. GM (Browser pane, throwaway character): *hobgoblin* shows as
+      **hobgoblin (unrecognised)** in a working dropdown; editing another field keeps it. Player
+      (`tests/e2e/player-sheet.spec.mjs`, Player2's own client): the dropdown is **disabled**, carries
+      **no field name** (so the form cannot submit it), and shows *hobgoblin (unrecognised)*.
+      Original step:
+      **Species:** a player sees a greyed dropdown they cannot change; the GM gets a working one,
+      and a stored "Hobgoblin" shows as *(unrecognised)* and survives editing another field.
+- [x] ✅ Unarmed troll vs human with a club: no reach election (1 vs 1). *Unit-covered* **Live 2026-12-02** (agent, main f94d4d90): a troll's unarmed reach and an ork's club both total 1 → no election.
+      (`racial.test.mjs`: difference 0), and the card renders the election only when
+      `reachDiff > 0`; not run live.
+- [x] ✅ **Flechette** — agent live check, 2026-09-13 (`_postSoakCard` with `ammoType: 'flechette'`,
+      armour briefly unequipped, restored after): Troll Street Dealer stays **8M** with *no level
+      increase: dermal armor negates it (troll dermal armor)*; SWAT Team Member (ork) raised to
+      **8S**. Dermal Plating / Orthoskin halves not run live (unit-tested in `racial.test.mjs`,
+      `implant-armor.test.mjs`). Original step:
+      **Flechette** at an unarmoured troll, and at an unarmoured human with Dermal Plating → *no
+      level increase: dermal armor negates it*; the same shot at a plain unarmoured human raises
+      the level. A human with only *Orthoskin[3]* → *Flechette vs armour — effective armour 4*.
+- [~] ✅ Troll half — agent live check, 2026-09-13 (`_promptGMAttackWindow` opened directly for Troll
+      Street Dealer): opens on **Thermographic (natural)** with *👁 Troll Street Dealer (troll):
+      Thermographic (natural)*; Thermal Smoke → **Normal**; condition cleared → back to
+      Thermographic; Low-Light picked by hand, then Thermal Smoke → **stays Low-Light**. The elf
+      with replacement eyes not run live (unit-tested in `vision.test.mjs`). Original step:
+      **Ranged vision:** the troll shoots (as a player) → the vision dropdown opens on
+      *Thermographic (natural)* with a 👁 line; pick Thermal Smoke → it switches to Normal; pick
+      one by hand → it stays. An elf with `Eyes, Cyber Replacement` + `Eyes, Low-Light` →
+      *Low-Light (cybernetic) … racial low-light lost*.
+- [x] ✅ **Crash Test** — agent live check, 2026-09-13: crash-mode dialog titled *Crash Test — Toyota
+      Elite*; with the pool set to 1 and TN 30 it rolled 0 successes and posted *💥 CRASH! … Impact
+      at 50 km/h (42.0 m per Combat Turn) → 5M Physical* with the vehicle soak button. Soak rolled 1
+      hit (5M unchanged) → driver and both passengers offered **5M before belt and armour**. Messages
+      deleted; nothing written to the vehicle. Original step:
+      **Crash Test** from the 💥 dialog → the Driving Test dialog titled *Crash Test*; 0 successes
+      posts the crash.
+- [x] ✅ **Ramming passengers:** if the rammed vehicle's soak staged the damage down, the passengers' **Live 2026-12-02**: 8S soaked 2 → 8M on the vehicle, driver and passenger buttons read 8M; soaked all → no buttons, "no one aboard does either".
+      buttons show the lower level; if it soaked it all, no buttons and a note saying so.
+- [x] ✅ **Chase Scene** — agent live check, 2026-09-13: + Add Vehicle, pick Toyota Elite → Bruce Lee
+      and SWAT Team Member listed, matching the vehicle's roster. Original step:
+      **Chase Scene:** pick the vehicle for a participant → its passengers are already listed.
+- [x] ✅ **TODO 101** — Essence working as expected after re-import (maintainer, 2026-09-13). Original step: **TODO 101, re-import:** delete the import macro, reload, re-import the troll → Essence **5.12**;
+      press **↺** → it **stays 5.12** (was 5.29). The CyGun Shotgun's sheet shows 0.88 (base 1.1), Alpha.
+- [x] ✅ **TODO 108** — agent live check, 2026-09-13: the election keeps *+2 to their TN* through a
+      blur and a re-render, and resolution rolled TN 5 / TN 6 (both +2). See [#108](#108).
+- [x] ✅ **TODO 107** — vehicles can be removed with the ✕ (maintainer, 2026-09-13).
+- [x] ✅ **TODO 106** — agent live check, 2026-09-13: Ploder given a temporary VCR rating 2, Toyota
+      Elite → Driving Test offers *Using VCR (−2 TN, SR3 p.134)* (was −4); crash mode is titled
+      *Crash Test*, has *Terrain (Crash Test)* Open −1 / Normal 0 / Restricted +2 / Tight +4, a
+      *Vehicle speed (SR3 p.148)* row (+0/+1/+2/+4) and **no** VCR row. VCR removed after.
+      Original step: **TODO 106:** Driving Test *Using VCR* reads **−(VCR Rating)**; the 💥 Crash Test dialog shows
+      *Terrain (Crash Test)* (+2/+4) and a *Vehicle speed* row, no VCR row.
+- [x] ✅ **Session Rewards / Chunky Salsa** — agent live check, 2026-09-13. Session Rewards: 4 rows,
+      0 ticked, *All* ticks all 4; Award with nobody ticked (5 karma typed) warns *no characters
+      were ticked* and no karma changes. Chunky Salsa from the sidebar: 4 rows, 0 ticked; Post with
+      nobody ticked warns, posts nothing. Opened as the grenade flow does (`actorIds`, `returnOnly`)
+      → its actor **ticked**. Original step:
+      **Session Rewards / Chunky Salsa** open with nobody ticked; *All* ticks everyone; awarding
+      with nobody ticked warns. A grenade in a confined space still opens Chunky Salsa with the
+      caught actors ticked.
+- [x] ✅ Attribute Boost on an adept troll (if one is to hand) — the dermal +1 must not block it. **Live 2026-12-02**: a troll adept's Body boost, no cyberware warning, TN off base Body 6, Body 7 → 8.
+
+### Known, not fixed here
+
+- Characters **already imported** before this branch keep their human-rated attributes. There
+  is no way to tell an allocation from a finished rating after the fact, so there is no
+  migration: re-import, or add the Racial Modifications Table (SR3 p.56) by hand.
+- Dermal armor must not count for healing (p.283). There is no healing flow yet; the one
+  planned in [#76](#76) reads `body.base`, which never carries the dermal point. A Body roll
+  from the sheet does include it.
+- Implant armour ([#75](#75)) ignores M&M p.33's reduction for characters with three or more cyber
+  replacements, and cyberlimb body plating — the GM adjusts via the item's override boxes.
+- Vision is detected by item NAME ([#99](#99), [#36](#36)) — the [#18](TODO.md#18) gap — so it is a
+  pre-selection the GM can change, never a locked value. Worn goggles are not detected.
+
+<a id="94"></a>
+
+## 94. ✅ GM-initiated attack shows no GM difficulty modifiers — **DONE 2026-09-13** (`fix/racial-mods`, awaiting the Foundry check in [#93](#93))
 
 **Resolved as a design change, not a bug.** The maintainer did not remember the setting, and
 wants the window when the GM attacks a player — *"it helps when I'm figuring out what my
@@ -6047,7 +6220,7 @@ compendium.
 
 <a id="98"></a>
 
-## 98. ✅ Dwarf resistance to disease and toxins — *SR3 p.56* — **DONE 2026-09-12** (`fix/racial-mods`, awaiting the Foundry check in [#93](TODO.md#93))
+## 98. ✅ Dwarf resistance to disease and toxins — *SR3 p.56* — **DONE 2026-09-12** (`fix/racial-mods`, awaiting the Foundry check in [#93](#93))
 
 **Built as planned below.** `SR3E.racialSituational` → `SR3EActor.racialSituational` pushes the
 dwarf's +2 into `situationalBonuses`; `SR3EActor.toxinResistanceOffer` sums every `toxin` source;
@@ -6060,7 +6233,7 @@ The plan as written:
 
 > Dwarf — *"Resistance (+2 Body) to any disease or toxin"* (Racial Modifications Table, p.56)
 
-Not modelled. Split out of [#93](TODO.md#93)'s "known, not fixed here" list, 2026-09-12.
+Not modelled. Split out of [#93](#93)'s "known, not fixed here" list, 2026-09-12.
 
 **Decided (maintainer, 2026-09-12): handle it the way Enhanced Articulation is handled** — an
 **opt-in checkbox** on the roll dialog, never an automatic bonus. The system cannot tell a Body
@@ -6091,7 +6264,7 @@ which the book grants.
 
 <a id="99"></a>
 
-## 99. ✅ Remind the GM which vision the attacker has — natural or cyberware — **DONE 2026-09-12** (`fix/racial-mods`, awaiting the Foundry check in [#93](TODO.md#93))
+## 99. ✅ Remind the GM which vision the attacker has — natural or cyberware — **DONE 2026-09-12** (`fix/racial-mods`, awaiting the Foundry check in [#93](#93))
 
 **Built.** `detectVision(actor)` and `visionReminder(name, v)` in `SR3ECombatModifiers.js`
 (pure, `tests/vision.test.mjs`). The ranged GM window shows a 👁 line under the vision dropdown

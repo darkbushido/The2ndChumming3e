@@ -27,201 +27,25 @@ programming calculator ([#322](TODO-DONE.md#322), [#323](TODO-DONE.md#323)), vis
 
 **In flight, each on its own branch:** drones from a deck ([#231](#231)), Legwork ([#268](#268)), one primary
 drone ([#237](#237)). **Before the release:** the 0.10.0 rules check (TODO 121), release notes for the new
-features, TODO 316's ✅, and the live checks left in [#93](#93).
+features, TODO 316's ✅, and the live checks left in [#93](TODO-DONE.md#93).
 
 **Still open from 0.6:** [#47](#47) · [#48](#48) · [#49](#49) · [#18](#18) · [#124](#124) (waiting on the live
 check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the maintainer's last release steps).
 
 ## Contents
 
-**105 open.** 221 done — see [TODO-DONE.md](TODO-DONE.md).
+**105 open.** 222 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 🔵 In progress | [93](#93) 🧪 Test in Foundry — everything on branch `fix/racial-mods` |
 | 📕 Rules not implemented | [47](#47) Ready Weapon is unmodelled — you can attack with a weapon you never drew<br>[48](#48) The GM hand-charges every action — most of them are knowable<br>[49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[231](#231) Drones from a deck: actions, subscriber lists, range, sensors<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[237](#237) One primary drone, and firing only from it<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[265](#265) Mods that attach to vehicles and drones<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil<br>[287](#287) Vehicle and drone design — a chassis and Design Points (R3R) |
 | 🪄 Spells & drugs | [124](#124) Drug rules — addiction, tolerance and effects<br>[297](#297) The Vehicle Designer as a shop — a wizard with cards, art and a mod shelf<br>[311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[178](#178) Ammunition: tip colour by ammo type, and magazine art by weapon class<br>[179](#179) Armour: a drawn icon per garment — and armour mods look wrong<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[182](#182) Melee, projectile, thrown and vehicle weapons: icons by weapon kind<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[185](#185) Bioware and cyberware: an icon that shows what the implant is<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[188](#188) Rated equipment: rethink "each item × the number of ratings"<br>[257](#257) Top-down token art for every vehicle and drone<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
-| 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[11](#11) Restore the sr3e-macros pack (and the character importer's delivery)<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[104](#104) Art for the vehicles<br>[117](#117) Every shipped document must carry a book and page<br>[125](#125) Evaluate shadowrun2e.com as a source for 2nd-edition gear<br>[332](#332) Split or retype the Little Black Book's 12 compound gear stubs |
+| 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[11](#11) Restore the sr3e-macros pack (and the character importer's delivery)<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[104](#104) Art for the vehicles<br>[117](#117) Every shipped document must carry a book and page<br>[125](#125) Evaluate shadowrun2e.com as a source for 2nd-edition gear<br>[332](#332) Split or retype the Little Black Book's 12 compound gear stubs<br>[346](#346) Import one real generator export per metatype |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[293](#293) Find text-layer misreads in the PDFs whose text layer is OCR — re-read formulas and figures from the page image<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[298](#298) Web gear designer on GitHub Pages — weapons first, imports into Foundry<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
 | 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[212](#212) GM undo for a Karma spend<br>[216](#216) Adding Karma Pool to a roll didn't add any dice<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[220](#220) 🧪 Test in Foundry — everything on branch `feature/karma-uses`<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[260](#260) Unlinked NPC tokens share wounds and statuses through their sidebar actor<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[267](#267) Karma for NPCs, the Pool in Resources, undoing an award, the Hand of God<br>[268](#268) Legwork — a GM tool for asking contacts and searching the Matrix<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[270](#270) NPCs start with loaded guns and 3–6 reloads when ammunition is tracked<br>[271](#271) 🛒 Buy ammo from the gun<br>[272](#272) Metatype Shift — Meet the contact restates the stats for the chosen race<br>[273](#273) Race-agnostic generic NPCs<br>[274](#274) The core rulebook's sample characters as an Actor pack<br>[289](#289) A rules digest and lookup — load the rules in fewer tokens<br>[299](#299) Token senses — low-light, thermographic, ultrasound, astral sight<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[304](#304) 👁 Perception Test button on the character sheet<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[316](#316) Guide page: sample characters from every SR3 book<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
-
-### 🔵 In progress
-
-## 93. 🧪 Test in Foundry — everything on branch `fix/racial-mods`
-
-**Status 2026-09-13:** first pass done by the maintainer; most of the second pass walked by the
-agent in the Browser pane and Playwright (see each line). Still open: a real non-troll export,
-ramming passengers with a staged-down soak (dice-dependent; unit-tested), an adept troll's
-Attribute Boost (no such actor in the test world). Unit tests 43/43, mutants 69/69, e2e 19/19.
-
-**Simulated combat (e2e, `npx playwright test`) — ✅ 18/18 passed, 2026-09-13 (8.7 min)**, run by
-the agent with nobody else connected (Player2 attacking, Player3 defending, mcp-api as GM): ranged,
-melee, astral, contested ×2, spellcasting, cybercombat ×2, MIJI ×2, Orthodox Matrix ×3, essence ×2,
-migrations ×3. A first attempt earlier that morning showed 5 failures (astral, contested ×2,
-cybercombat ×2), each dying in 3 ms–7 s — before the clients had joined, so not a code fault; the
-run was stopped for a reboot and all five passed afterwards, alone and in the full run. The branch started as the racial-
-modifier fix reported in play (a troll allocated B5 Q5 S4 C2 I3 W2 imported at those numbers
-instead of B10 Q4 S8 C0 I1 W2) and grew to cover TODO 36, 73, 74, 75, 94, 96, 98 and 99.
-
-### Before testing
-
-1. ⚠ **Restart Foundry fully** (not F5) — TODO 75 added two item fields (`bonusImpact`,
-   `bonusBallistic`) and TODO 74 a vehicle field (`passengerActorIds`); data-model changes are
-   not hot-reloaded.
-2. **Delete the "Import Nullsheen 3e Character json" macro, then reload.** The system copies it
-   into a world once and never refreshes it; it is recreated from the fixed file on next load.
-3. Only if a server installs from this branch: `npm run manifest:branch` and commit.
-
-### First pass — what only Foundry can catch
-
-These exercise new data fields, rewired dialogs and new chat buttons — the parts the unit tests
-cannot reach. If time is short, do these.
-
-- [x] **Import the reported troll** — Body `10 + 1 (11)` ✅ (2026-09-13). Quickness 4 shown as
-      **4 − 1**: armour encumbrance, expected, but unexplained on the sheet → [#100](TODO-DONE.md#100).
-      Strength 8, Charisma 0, Intelligence 1, Willpower 2, Magic 0, Reaction 2 ✅.
-      ⚠ **Essence: imported 5.12 (correct); ↺ moved it to 5.29** — the import counts the alpha
-      grade twice → [#101](TODO-DONE.md#101).
-      Body 10, Quickness 4, Strength 8, Charisma 0, Intelligence 1,
-      Willpower 2; a notification listing the modifiers, and a **permanent** warning that
-      Charisma is below 1. Attributes tab: Body reads `10 + 1 (11)` (*Troll dermal armor*).
-- [x] ✅ **Every attribute roll** — dropdown follows the attribute (troll: Strength 8, Body 11),
-      2026-09-13. Dwarf checkbox not yet seen (no dwarf to hand). ⚠ After the run: dermal armor's
-      *"works against any attack… does not aid in healing"* is **SR3 p.283**, not p.281 as cited in
-      `config.js` (`racialDermalArmor`), CLAUDE.md and this file — ✅ corrected 2026-09-13.
-      Original step: **Every attribute roll** (any character, not just a dwarf): click an attribute's roll icon,
-      change the dropdown to another attribute → the pool follows it. The dropdown was rewired.
-      On a **dwarf**, Body shows an **unticked** *Resisting disease or toxin: +2* box; tick → +2,
-      switch off Body → it greys out.
-- [x] ✅ **🎲 Success Test** — passes, 2026-09-13. Charisma 0 rolled as 3 / 1 dice → [#102](TODO-DONE.md#102), fixed.
-- [x] ✅ Charisma block red, its roll shows 0 dice, Magic 0 not red (2026-09-13); Essence colour → [#103](TODO-DONE.md#103). **After reloading for #102:** the troll's **Charisma** block is **red** with ⚠, and its roll
-      dialog shows **0** dice (rolling says *dice pool is 0*); Magic 0 shows 0 but is **not** red.
-      Original step: **🎲 Success Test** (Attributes tab): type "Climb the fence", 6 dice, TN 4 → the card is
-      titled *Climb the fence* and counts successes.
-- [x] ✅ **GM window (TODO 94)** — 2026-09-13: Troll Street Dealer (NPC) shot New Runner (PC) → window
-      opened ✅. Troll Street Dealer shot a SWAT Team Member (NPC vs NPC) → **window also opened**,
-      where the default should skip it. Maintainer is fine with it. Not investigated — first check
-      whether the setting is on *Always*, or either NPC has an explicit player Owner; if neither,
-      it is a bug in `SR3EQuery.isPlayerCharacter`/`gmWindowOpens`.
-      Original step: **GM window (TODO 94):** as the GM, attack a **player's** character → the modifier window
-      opens. GM NPC against GM NPC → it does not. (Setting: *GM sets the Target Number* on its
-      default, *Whenever a player's character is involved*.)
-- [x] ✅ **Implant armour** — 2026-09-13: block shows, total B 3 / I 2; Impact override 0 → drops, cleared → back to B 3 / I 2 (the nullable field clears to empty, not 0). Original step: **Implant armour:** Armor Vest (2B/1I) + *Bone Lace, Titanium*. Armor tab → an *Implant
-      Armour* block, total **B 3 / I 2**; shoot them → the soak card uses 3 Ballistic and names
-      the lacing. On the lacing's sheet, type **0** in *Implant Armour → Impact* → the total drops
-      to I 1; **clear the box** → back to 2. (Clearing must store "empty", not 0.)
-- [x] ✅ **💥 Crash** — 2026-09-13: the damage flow works, and Cancel on the passenger dialog leaves
-      the button usable. ⚠ **Layout bug (fix after the run):** in the Crash dialog the *Speed at
-      impact (km/h)* label wraps onto a second line while *Power* and *Level* do not, so the three
-      input boxes sit at different heights. ✅ Fixed 2026-09-13: label shortened to *Speed (km/h)*
-      (full wording in its tooltip) and the row bottom-aligned.
-      Original step: **💥 Crash:** vehicle sheet → add two passengers under Pilot → 💥 Crash → 50 km/h reads
-      *42 m per Combat Turn → 5M*, everyone aboard ticked → **Post crash damage** → roll the
-      vehicle soak → resist buttons for driver and passengers. Click one: a dialog with Body,
-      Impact armour and *Seat belt*; Cancel leaves the button working; roll → *Assign Wound*
-      names that passenger.
-- [x] ✅ **Failed Driving Test** → a *💥 Crash* button on the card (2026-09-13). A successful one shows none — not yet seen.
-- [x] ✅ **Troll Reach** — the melee card reads *Reach 2 (troll +1)* (2026-09-13). The Weapons tab shows
-      the club's own Reach 1 — expected (natural Reach is the character's, not the weapon's); a
-      combined display is a TODO 100 candidate. Reach is a TN modifier only (SR3 p.121), not a
-      distance — a target 2 m away gets the adjacency warning. ✅ Melee GM window shows two vision
-      dropdowns, one per fighter (2026-09-13). **First pass complete.**
-      Original step: **Melee GM window, troll with a club vs unarmed human:** the troll's corner reads *Reach 2
-      (troll +1)*; the GM window has **two** vision dropdowns, the troll's on *Thermographic
-      (natural)*; Full Darkness → *visibility halves to +2 / +8*.
-
-### Second pass
-
-- [ ] Import an elf, dwarf or ork and compare with the generator's own sheet; import a human →
-      no racial notification. *Covered by unit tests since 2026-09-13* (`importer.test.mjs` runs
-      the real macro: the troll allocation re-imported as Dwarf/Elf/Ork/Troll with `raceBonuses`
-      stripped matches the p.56 table; Human gets no notification; an unknown race warns). Still
-      worth one real export per metatype, since the fixture is a troll's.
-- [x] ✅ Mr. Johnson's *Dock Worker* (troll) shows Body **10 (11)** — agent live check, 2026-09-13,
-      read from the pack document (base 10, value 11).
-- [x] ✅ 2026-09-13: a temporary *Computer 4* (category *Matrix skills*) renders under **Active
-      Skills** (Browser pane, on Ploder, removed after), and in `player-sheet.spec.mjs` the karma
-      dialog prices Computer 4 → 5 at INT 4 at **10** — active ×2; as knowledge it would be 7.
-      Original step:
-      A decker's **Computer / Hacking / Cybercombat** now sit in the **Active** skills section,
-      and the karma dialog prices raising them at the active rate.
-- [x] ✅ Both halves, 2026-09-13. GM (Browser pane, throwaway character): *hobgoblin* shows as
-      **hobgoblin (unrecognised)** in a working dropdown; editing another field keeps it. Player
-      (`tests/e2e/player-sheet.spec.mjs`, Player2's own client): the dropdown is **disabled**, carries
-      **no field name** (so the form cannot submit it), and shows *hobgoblin (unrecognised)*.
-      Original step:
-      **Species:** a player sees a greyed dropdown they cannot change; the GM gets a working one,
-      and a stored "Hobgoblin" shows as *(unrecognised)* and survives editing another field.
-- [ ] Unarmed troll vs human with a club: no reach election (1 vs 1). *Unit-covered*
-      (`racial.test.mjs`: difference 0), and the card renders the election only when
-      `reachDiff > 0`; not run live.
-- [x] ✅ **Flechette** — agent live check, 2026-09-13 (`_postSoakCard` with `ammoType: 'flechette'`,
-      armour briefly unequipped, restored after): Troll Street Dealer stays **8M** with *no level
-      increase: dermal armor negates it (troll dermal armor)*; SWAT Team Member (ork) raised to
-      **8S**. Dermal Plating / Orthoskin halves not run live (unit-tested in `racial.test.mjs`,
-      `implant-armor.test.mjs`). Original step:
-      **Flechette** at an unarmoured troll, and at an unarmoured human with Dermal Plating → *no
-      level increase: dermal armor negates it*; the same shot at a plain unarmoured human raises
-      the level. A human with only *Orthoskin[3]* → *Flechette vs armour — effective armour 4*.
-- [~] ✅ Troll half — agent live check, 2026-09-13 (`_promptGMAttackWindow` opened directly for Troll
-      Street Dealer): opens on **Thermographic (natural)** with *👁 Troll Street Dealer (troll):
-      Thermographic (natural)*; Thermal Smoke → **Normal**; condition cleared → back to
-      Thermographic; Low-Light picked by hand, then Thermal Smoke → **stays Low-Light**. The elf
-      with replacement eyes not run live (unit-tested in `vision.test.mjs`). Original step:
-      **Ranged vision:** the troll shoots (as a player) → the vision dropdown opens on
-      *Thermographic (natural)* with a 👁 line; pick Thermal Smoke → it switches to Normal; pick
-      one by hand → it stays. An elf with `Eyes, Cyber Replacement` + `Eyes, Low-Light` →
-      *Low-Light (cybernetic) … racial low-light lost*.
-- [x] ✅ **Crash Test** — agent live check, 2026-09-13: crash-mode dialog titled *Crash Test — Toyota
-      Elite*; with the pool set to 1 and TN 30 it rolled 0 successes and posted *💥 CRASH! … Impact
-      at 50 km/h (42.0 m per Combat Turn) → 5M Physical* with the vehicle soak button. Soak rolled 1
-      hit (5M unchanged) → driver and both passengers offered **5M before belt and armour**. Messages
-      deleted; nothing written to the vehicle. Original step:
-      **Crash Test** from the 💥 dialog → the Driving Test dialog titled *Crash Test*; 0 successes
-      posts the crash.
-- [ ] **Ramming passengers:** if the rammed vehicle's soak staged the damage down, the passengers'
-      buttons show the lower level; if it soaked it all, no buttons and a note saying so.
-- [x] ✅ **Chase Scene** — agent live check, 2026-09-13: + Add Vehicle, pick Toyota Elite → Bruce Lee
-      and SWAT Team Member listed, matching the vehicle's roster. Original step:
-      **Chase Scene:** pick the vehicle for a participant → its passengers are already listed.
-- [x] ✅ **TODO 101** — Essence working as expected after re-import (maintainer, 2026-09-13). Original step: **TODO 101, re-import:** delete the import macro, reload, re-import the troll → Essence **5.12**;
-      press **↺** → it **stays 5.12** (was 5.29). The CyGun Shotgun's sheet shows 0.88 (base 1.1), Alpha.
-- [x] ✅ **TODO 108** — agent live check, 2026-09-13: the election keeps *+2 to their TN* through a
-      blur and a re-render, and resolution rolled TN 5 / TN 6 (both +2). See [#108](TODO-DONE.md#108).
-- [x] ✅ **TODO 107** — vehicles can be removed with the ✕ (maintainer, 2026-09-13).
-- [x] ✅ **TODO 106** — agent live check, 2026-09-13: Ploder given a temporary VCR rating 2, Toyota
-      Elite → Driving Test offers *Using VCR (−2 TN, SR3 p.134)* (was −4); crash mode is titled
-      *Crash Test*, has *Terrain (Crash Test)* Open −1 / Normal 0 / Restricted +2 / Tight +4, a
-      *Vehicle speed (SR3 p.148)* row (+0/+1/+2/+4) and **no** VCR row. VCR removed after.
-      Original step: **TODO 106:** Driving Test *Using VCR* reads **−(VCR Rating)**; the 💥 Crash Test dialog shows
-      *Terrain (Crash Test)* (+2/+4) and a *Vehicle speed* row, no VCR row.
-- [x] ✅ **Session Rewards / Chunky Salsa** — agent live check, 2026-09-13. Session Rewards: 4 rows,
-      0 ticked, *All* ticks all 4; Award with nobody ticked (5 karma typed) warns *no characters
-      were ticked* and no karma changes. Chunky Salsa from the sidebar: 4 rows, 0 ticked; Post with
-      nobody ticked warns, posts nothing. Opened as the grenade flow does (`actorIds`, `returnOnly`)
-      → its actor **ticked**. Original step:
-      **Session Rewards / Chunky Salsa** open with nobody ticked; *All* ticks everyone; awarding
-      with nobody ticked warns. A grenade in a confined space still opens Chunky Salsa with the
-      caught actors ticked.
-- [ ] Attribute Boost on an adept troll (if one is to hand) — the dermal +1 must not block it.
-
-### Known, not fixed here
-
-- Characters **already imported** before this branch keep their human-rated attributes. There
-  is no way to tell an allocation from a finished rating after the fact, so there is no
-  migration: re-import, or add the Racial Modifications Table (SR3 p.56) by hand.
-- Dermal armor must not count for healing (p.283). There is no healing flow yet; the one
-  planned in [#76](TODO-DONE.md#76) reads `body.base`, which never carries the dermal point. A Body roll
-  from the sheet does include it.
-- Implant armour ([#75](TODO-DONE.md#75)) ignores M&M p.33's reduction for characters with three or more cyber
-  replacements, and cyberlimb body plating — the GM adjusts via the item's override boxes.
-- Vision is detected by item NAME ([#99](TODO-DONE.md#99), [#36](TODO-DONE.md#36)) — the [#18](#18) gap — so it is a
-  pre-selection the GM can change, never a locked value. Worn goggles are not detected.
-
-<a id="94"></a>
 
 ### 📕 Rules not implemented
 
@@ -2324,6 +2148,12 @@ real gear into pack items (Goggles, CMT Avatar), and leave category placeholders
 
 (`Bone Lace, Plastic` and `Spur, Retractable` are single pack names, not lists.) A pack change needs a world
 migration too (`.claude/rules/packs-and-migrations.md`).
+
+## 346. Import one real generator export per metatype — **left from #93, 2026-12-02**
+
+[#93](TODO-DONE.md#93)'s last check. The importer is unit-tested on a troll fixture re-imported as each metatype
+(`importer.test.mjs`); what's left is one real export each of an elf, a dwarf and an ork, compared with the
+generator's own sheet, and a human import showing no racial notification. Needs export files from the generator.
 
 ### 🔧 Tooling & infrastructure
 
