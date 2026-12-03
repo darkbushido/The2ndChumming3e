@@ -8204,6 +8204,29 @@ the `smartgun` / `laserSight` flags are switched on by an installed mod; the fre
 2026-10-27) and its clear matches are `integral` mods, shown and never counted. Cannon Companion's Firearm Customization (CC p.78
 onward) is [#279](TODO.md#279); the remainders are #276's open list.
 
+## 268. ✅ Legwork — a GM tool for asking contacts and searching the Matrix — **requested 2026-10-25**
+
+The maintainer, after a player asked how to resolve asking a Loyalty 1 / Connection 1 street-shaman contact about a
+magical mystery (the player guide page `guides/street/contacts.md`, branch `fix/contacts-legwork-guide`): build SR3
+legwork into the system. Rules *(SR3 p.253-256, checked against the PDF 2026-10-25)*: Etiquette (Street or
+Corporate) vs TN 4 or the success table's, cumulative tiers, fee C × I × 50 ÷ successes, ear to the ground at +2 TN
+reporting in 2D6 hours, a rushed meet +2 TN, Matrix searches with Etiquette (Matrix), no Hacking Pool, 2D6 hours,
+ceil(Intelligence ÷ 2) at once, Level 2/3 contacts +1/+2 dice.
+
+**Built (branch `feature/legwork`, with the guide page from `fix/contacts-legwork-guide`):**
+- `scripts/data/legwork.mjs` — fee, TNs, level dice, searches, Etiquette dice and specialisation, revealed tiers,
+  a table's TN. Pure. `tests/legwork.test.mjs`; 4 mutants.
+- `scripts/SR3ELegwork.js` — 🔎 Legwork on the Rollable Tables tab (GM only): runner, contact, mode, specialisation,
+  Level (the GM's pick — [#269](TODO.md#269)), TN, rushed, success table, the contact's Charisma / Intelligence from its NPC
+  or archetype. Rolls through `rollThen` → `FOLLOW_UPS.legwork`; the card (GM-only by default) shows the successes,
+  every table row reached, the fee and the 2D6 hours.
+- `sr3e-legwork-tables` — a RollTable pack (GM Only folder) with a template success table, rows 1 / 2 / 3+; the TN
+  lives in its description. Built by `tools/build-legwork-tables.mjs`. ⚠ **Not yet `packs:install`ed** (Foundry
+  must be closed, and the live install follows the main checkout).
+- Guide: `guides/street/contacts.md`, *Legwork in The 2nd Chumming*.
+- Live check: TESTING.md §108 — walked 2026-12-02 on main f94d4d90 by the coordinator; two lines not walked (no Etiquette specialisation in the test world; the NPC fill).
+- **Rules re-verified against the PDF 2026-12-02** (SR3 p.253 test, TN 4, cumulative tiers; p.254 fee — optional, GM may set it —, ear to the ground +2 TN / 2D6 h, rushed meet +2 TN on the info test, Matrix: Etiquette (Matrix), no Hacking Pool, 2D6 h, ceil(Int ÷ 2) searches; p.256 Level 2/3 +1/+2 dice). All match the code. The book lets a decker trade successes for search time at no stated rate — GM call, the card shows base time.
+
 ## 275. ✅ The derived Hacking Pool follows the world's Matrix ruleset — **DONE, merged in `f12ae543`**
 
 Live check 2026-10-26: `system.derived.hackingPool` always used Defragged's INT + ⌊MPCP÷3⌋ (MDF p.11) for an equipped deck,
