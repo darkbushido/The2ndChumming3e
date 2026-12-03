@@ -7702,6 +7702,20 @@ exactly — the smallest modifier that reads the typed total; the sheet passes b
 `data-pool-gyro` flag. A total that cannot be hit (negative, fractional) is rounded to the nearest and warned,
 never refused. Live step: TESTING.md §50. This is a bug fix, so it goes on `main`.
 
+## 231. ✅ Drones from a deck: actions, subscriber lists, range, sensors — **done 3fb1f146** — **found in the 0.7.0 rules check, 2026-10-18**
+
+Rules check `rules/drones.md`: 46 units not implemented.
+- **Subscriber lists and affiliation** (SR3 p.156): twice the deck's rating in drones; affiliate/disaffiliate is a
+  Simple Action.
+- **The rigger's deck actions** (SR3 pp.156-157): the Free / Simple / Complex list (sensors, arm a weapon, status
+  report, jump in, issue a command — a Complex Action, to one drone or a group).
+- **Range** (SR3 pp.136-138): the Flux-to-range table (`config.js` `fluxRange`, read by nothing) and the Situational
+  Range Modifiers (elevation +4, ECCM −rating÷2, storm −2, encryption −0.5, humid −0.5, urban −1).
+- **The Difficulty Number Table** (SR3 p.92) for drone tests and Passive/Active Sensor Tests (SR3 p.136): today the
+  GM types the TN.
+- **Gear**: rigger adaptation as a requirement (SR3 p.306) and the core Remote Control ECCM (Rating × 7,500 /
+  15,000 / 35,000¥, Rating 10 500,000¥ — SR3 p.306; only M&M's cranial ECCM ships).
+
 ## 234. ✅ Vehicle weapon mounts: hardpoints, firmpoints, fixed mounts — **found in the 0.7.0 rules check, 2026-10-18** · built `442ec55e`
 
 **SR3 p.307:** hardpoints carry heavy and vehicle weapons (MMG and larger), firmpoints lighter ones; a vehicle's
