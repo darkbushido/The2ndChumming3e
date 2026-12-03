@@ -9,7 +9,9 @@
  * Step 6 (the 0.8.0 migration of owned vehicles) needs a world stamped 0.7.0 and is NOT covered here.
  */
 import { test, expect } from './fixtures.mjs';
-import { SHOT, packDocs, hideInterface } from './visual.mjs';
+import { SHOT, packDocs, hideInterface, GPU } from './visual.mjs';
+
+test.use(GPU);
 
 const DIR = 'systems/The2ndChumming3e/styles/textures/vehicles/';
 const PACKS = ['sr3e-sr3-vehicles', 'sr3e-r3-vehicles', 'sr3e-sota-vehicles', 'sr3e-sota2-vehicles', 'sr3e-tss-vehicles',
@@ -33,11 +35,15 @@ async function allVehicles(page) {
 }
 
 test.describe('vehicle and drone token art (TODO 257)', () => {
-  test('every pack vehicle and drone: drawn art, served, same on portrait and token, ½-square size', async ({ janitor }) => {
+  // Since 954715d2 a named model has its own picture (`models/<slug>.webp`) and a separate top-down token
+  // (`models/<slug>-top.webp`); the rest keep TODO 257's drawn archetype SVG on both. Either way the art is ours,
+  // under the vehicles folder, and the token is the top-down one.
+  test('every pack vehicle and drone: drawn art, served, top-down token, ½-square size', async ({ janitor }) => {
     const page = janitor.page;
     const all = await allVehicles(page);
     expect(all.length, 'vehicles and drones installed').toBeGreaterThanOrEqual(263);
-    const bad = all.filter(d => !d.img.startsWith(DIR) || d.token.src !== d.img
+    const topDown = d => d.token.src === d.img || d.token.src === d.img.replace(/\.webp$/, '-top.webp');
+    const bad = all.filter(d => !d.img.startsWith(DIR) || !d.token.src.startsWith(DIR) || !topDown(d)
       || (d.token.w * 2) % 1 || (d.token.h * 2) % 1 || d.token.w <= 0 || d.token.h <= 0)
       .map(d => `${d.pack}/${d.name}: img ${d.img}, token ${d.token.src} ${d.token.w}×${d.token.h}`);
     expect(bad).toEqual([]);
@@ -45,7 +51,7 @@ test.describe('vehicle and drone token art (TODO 257)', () => {
     const missing = await page.evaluate(async srcs => {
       const res = await Promise.all(srcs.map(async s => [s, (await fetch(s, { method: 'HEAD' })).status]));
       return res.filter(([, st]) => st !== 200).map(([s, st]) => `${s} → ${st}`);
-    }, [...new Set(all.map(d => d.img))]);
+    }, [...new Set(all.flatMap(d => [d.img, d.token.src]))]);
     expect(missing).toEqual([]);
   });
 
@@ -80,7 +86,7 @@ test.describe('vehicle and drone token art (TODO 257)', () => {
         });
         let x = 50;
         const tokens = pick.map((d, i) => {
-          const t = { name: d.name, texture: { src: d.img }, width: d.token.w, height: d.token.h,
+          const t = { name: d.name, texture: { src: d.token.src }, width: d.token.w, height: d.token.h,
             x, y: 100, rotation: 0, displayName: 0, displayBars: 0, ring: { enabled: false } };
           x += Math.max(d.token.w, 1) * 50 + 50;
           return t;
@@ -92,7 +98,7 @@ test.describe('vehicle and drone token art (TODO 257)', () => {
       }, { SCENE, pick });
       await page.waitForFunction(n => canvas.ready && canvas.scene?.name === n
         && canvas.tokens.placeables.every(t => t.mesh?.texture?.valid), SCENE, { timeout: 30_000 });
-      await page.evaluate(() => canvas.pan({ x: 750, y: 450, scale: 1 }));
+      await page.evaluate(() => canvas.pan({ x: 800, y: 500, scale: 0.55 }));
       await page.waitForTimeout(500);
       await hideInterface(page);
       await expect(page.locator('#board')).toHaveScreenshot('vehicle-tokens.png', SHOT);

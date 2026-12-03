@@ -72,10 +72,22 @@ export async function closeAllWindows(page) {
   });
 }
 
-/** Hide Foundry's interface (sidebar, controls, hotbar) so a canvas shot shows only the board. */
+/**
+ * Hide Foundry's interface so a canvas shot shows only the board: the sidebar and controls (#interface), the
+ * GAME PAUSED banner (#pause) and the notification strip (#notifications — headless Chromium always gets the
+ * "no hardware acceleration" warning).
+ */
 export async function hideInterface(page, hidden = true) {
   await page.evaluate(h => {
-    const ui = document.getElementById('interface');
-    if (ui) ui.style.visibility = h ? 'hidden' : '';
+    for (const id of ['interface', 'pause', 'notifications']) {
+      const el = document.getElementById(id);
+      if (el) el.style.visibility = h ? 'hidden' : '';
+    }
   }, hidden);
 }
+
+/**
+ * Launch options for specs that screenshot the WebGL board: a real GPU path (ANGLE on D3D11), so Foundry's
+ * vision shaders (sonar, astral) render as in a player's browser instead of SwiftShader's approximation.
+ */
+export const GPU = { launchOptions: { args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] } };

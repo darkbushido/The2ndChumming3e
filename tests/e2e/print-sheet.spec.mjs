@@ -36,10 +36,16 @@ test.describe('🖨 print a character sheet (TODO 302)', () => {
         { name: 'Ares Predator', type: 'firearm', system: { damage: '9M', category: 'HPist', mode: 'SA', ammunition: '15(c)' } },
         { name: 'Armor Jacket', type: 'armor', system: { ballistic: 5, impact: 3, worn: true } },
         { name: 'Wired Reflexes', type: 'cyberware', system: { rating: 1, essenceCost: 2 } },
-        { name: 'Muscle Replacement', type: 'cyberware', system: { rating: 1, essenceCost: 1, mods: 'Strength +1, Quickness +1' } },
         { name: 'Fixer Sam', type: 'contact', system: {} },
       ],
     });
+    // Muscle Replacement 1 from the core cyberware pack — the shipped item, so its +1 STR/+1 QCK apply as in play.
+    await page.evaluate(async n => {
+      const pack = game.packs.get('The2ndChumming3e.sr3e-sr3-cyberware');
+      const e = (await pack.getIndex()).find(x => x.name.startsWith('Muscle Replacement'));
+      const doc = (await pack.getDocument(e._id)).toObject();
+      await game.actors.getName(n).createEmbeddedDocuments('Item', [doc]);
+    }, PC);
     const npc = await createTestActor(page, { name: NPC, type: 'npc', withToken: false });
     const car = await page.evaluate(async ({ CAR, pcId, owner }) => {
       const u = game.users.getName(owner);
@@ -84,15 +90,16 @@ test.describe('🖨 print a character sheet (TODO 302)', () => {
     await popup.setViewportSize({ width: 900, height: 1200 });
     const text = await popup.locator('body').innerText();
     expect(text).not.toMatch(/SECRET-(BIO|NOTES|LEDGER)/);
-    expect(text).toContain(CAR);
+    expect(text.toUpperCase()).toContain(CAR.toUpperCase());  // headings print in capitals
     expect(text).toContain('Ingram Valiant');
     expect(text).toContain('Ares Predator');
     expect(text).toContain('Fixer Sam');
     // Augmented reads "value (base)": Muscle Replacement 1 lifts Strength 3 to 4.
     expect(text).toMatch(/Strength\s*4 \(3\)/);
+    expect(text).toMatch(/Quickness\s*6 \(5\)/);
     // Wound boxes filled to the damage.
     const filled = await popup.evaluate(() => [...document.querySelectorAll('.track')]
-      .map(t => t.querySelectorAll('.on, .filled, .x').length));
+      .map(t => t.querySelectorAll('.box.on').length));
     expect(filled).toEqual([2, 3]);
     await expect(popup).toHaveScreenshot('print-sheet.png', { ...SHOT, fullPage: true, mask: [popup.locator('footer')] });
     await popup.close();

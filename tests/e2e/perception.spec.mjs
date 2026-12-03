@@ -8,7 +8,7 @@
  * Look: the dialog as it opens.
  */
 import { test, expect } from './fixtures.mjs';
-import { createTestActor, deleteActors, sweepTestActors, fireAndForget, clearChatAll } from './foundry.mjs';
+import { createTestActor, deleteActors, sweepTestActors, clearChatAll, clickNewestChatButton } from './foundry.mjs';
 import { SHOT } from './visual.mjs';
 
 const ELF = '__TEST Perception Elf';
@@ -19,9 +19,9 @@ const dialogSel = '.application.dialog:has(.window-title:text-matches("Perceptio
 async function openDialog(page, name) {
   await page.evaluate(async n => {
     const a = game.actors.getName(n);
+    a.sheet._activeTab = 'attributes';
     await a.sheet.render(true);
     await new Promise(r => setTimeout(r, 300));
-    a.sheet.changeTab?.('attributes', 'primary');
   }, name);
   const sheet = page.locator(`.application.sheet:has(.window-title:text-matches("${name}"))`);
   const btn = sheet.locator('button[data-action="openPerception"]');
@@ -65,7 +65,10 @@ test.describe('👁 Perception Test (TODO 304)', () => {
     expect(order[h + 1]).toMatch(/Perception/);
     await expect(dlg.locator('#pc-int')).toHaveValue('5');
     await expect(dlg.locator('#pc-tn')).toHaveValue('4');
+    // Headless Chromium's "no hardware acceleration" notice would sit over the title bar.
+    await page.evaluate(() => { document.getElementById('notifications').style.visibility = 'hidden'; });
     await expect(dlg).toHaveScreenshot('perception-dialog.png', SHOT);
+    await page.evaluate(() => { document.getElementById('notifications').style.visibility = ''; });
   });
 
   test('target number: distracted, Sound, sound enhancement', async ({ player2 }) => {
@@ -106,8 +109,16 @@ test.describe('👁 Perception Test (TODO 304)', () => {
     await dlg.locator('#pc-tn').fill('9');
     await dlg.getByRole('button', { name: /roll/i }).click();
     const card = page.locator('#chat .chat-message').last();
-    await expect(card).toContainText(/TN 9|target 9|vs\.? 9/i);
-    await expect(card).toContainText(/Nothing|Something is there|detail/i);
+    await expect(card).toContainText(/vs TN 9/);
+    // Any 💥 rerolls first, then the card reads the Perception Success Table line (p.232).
+    // Chat cards re-render as they change, so click on the live node (foundry.mjs, *Chat-card interaction*).
+    for (let i = 0; i < 8; i++) {
+      const open = await page.evaluate(() => [...document.querySelectorAll('#chat .sr-explode-btn')].some(b => !b.disabled));
+      if (!open) break;
+      await clickNewestChatButton(page, '.sr-explode-btn');
+      await page.waitForTimeout(1000);
+    }
+    await expect(page.locator('#chat .chat-message').last()).toContainText(/Nothing|Something is there|detail|notices/i);
     const after = await page.evaluate(n => JSON.stringify(game.actors.getName(n).system.toObject()), ELF);
     expect(after).toBe(before);
   });
