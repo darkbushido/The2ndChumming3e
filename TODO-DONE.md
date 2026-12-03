@@ -4983,11 +4983,11 @@ The maintainer read the printed pages against the tool's extraction and confirme
   2. Neither matched either reading of the parentheticals, which is what marked them out.
 
 Audit now: **51 matching, 9 differing — and every one of the 9 is the parenthetical convention**,
-deliberately left for [#86](TODO.md#86).
+deliberately left for [#86](#86).
 
 ⚠ **`--fix` never touches Body/Quickness/Strength where the generator holds the book's NATURAL
 value.** That is the convention question, not an error: setting the augmented figure now and
-modelling implants later ([#86](TODO.md#86)) would double-count. Where a physical value matches
+modelling implants later ([#86](#86)) would double-count. Where a physical value matches
 *neither* reading it IS corrected — to the natural figure, so the file stays internally
 consistent rather than making one record the odd one out.
 
@@ -5052,6 +5052,331 @@ Report `audit/johnson-gear-audit.txt`; TESTING §85. Remainders: [#294](TODO.md#
 
 <a id="85"></a>
 
+## 86. ✅ The Little Black Book contacts' cyberware does nothing — **DONE 2026-12-02**; the 12 compound stubs left are [#332](TODO.md#332)
+
+**Found 2026-09-01, going through [#84](#84) record by record.** Every implant a contact owns is
+consolidated into **one item that is a name and an Essence cost**, with every bonus field at
+zero. Corp Bodyguard's reads, in full:
+
+```
+"Cybereyes (Display Link, Flare Compensation, Low Light), Muscle Replacement 1,
+ Reaction Enhancers 2, Wired Reflexes 2 w/Reflex Trigger"
+ essenceCost=4.24  bonusQui=0  bonusStr=0  bonusRea=0  bonusInitDice=0
+```
+
+So she is missing **+1 Quickness, +1 Strength, +6 Reaction and +2D6 Initiative**. The generator's
+header describes the workaround — cyberware *"consolidated onto a single item … sized so the
+derived Essence matches the book's printed E column exactly"* — and it does hit 1.76. It just
+leaves the character weaker than the book everywhere else.
+
+### The engine is fine. This is content.
+
+⚠ **Everything needed already works**, which is what makes this worth doing rather than
+designing: `CyberwareData` carries `bonusBod/Qui/Str/Cha/Int/Wil/Rea/InitDice`,
+`_prepareCharacter` applies them (`attr.value = base + cyberBonus + adeptBonus`), `bonusRea` and
+`bonusInitDice` reach the Reaction derivation, and Essence already sums `essenceCost` across
+installed items.
+
+⚠ **Wired and Boosted Reflexes already ship CORRECTLY** in `sr3e-sr3-cyberware` — `Wired
+Reflexes [1] rea=2 d6=1`, `[2] rea=4 d6=2`, `[3] rea=6 d6=3`, exactly SR3's +2 Reaction and +1D6
+per level. Only the *generator's* `wired()` helper is wrong (see below).
+
+### Four gaps, and the third needs a decision before anything starts
+
+**1 — ~~Muscle Replacement and Reaction Enhancers are in no pack at all.~~ ✅ FALSE — they ship,
+and correctly.** Corrected 2026-09-01 after the maintainer questioned the claim.
+
+```
+Muscle Replac. [1..4]    ess 1/2/3/4   qui +N  str +N    mods "+NQCK,+NSTR,"
+Reaction Enhance [1..6]  ess 0.3 × N   rea +N            mods "+NRCT,"
+```
+
+Both are in `sr3e-sr3-cyberware` with every bonus field populated, matching SR3 exactly —
+*"Add the rating of the muscle replacement to Strength and Quickness"* and *"each increases the
+user's Reaction Attribute by 1"*.
+
+⚠ **The search was wrong, not the pack.** It was anchored on the BOOK'S spelling —
+`/^muscle replacement/i`, `/^reaction enhancer/i` — and the pack ABBREVIATES: `Muscle Replac.`
+and `Reaction Enhance`. A prefix search on `muscle` or `reaction` finds both at once. Any future
+"is this implant missing?" question should search a stem, never a full name.
+
+⚠ **Everything Corp Bodyguard needs already exists**: `Eyes, Cyber Replacement` + `Eyes, Disp
+Link` + `Eyes, Flare Comp` + `Eyes, Low-Light`, `Muscle Replac. [1]`, `Reaction Enhance [2]`,
+`Wired Reflexes [2]`, `Reflex Trig`. Their standard Essence sums to the 5.3 that × .8 gives the
+shipped 4.24 — so the conversion is assembly from existing parts, not authoring.
+
+⚠ **`Muscle Augmentation` is a DIFFERENT implant** (M&M bioware, +Strength only) and is not a
+substitute.
+
+⚠ **Reaction Enhancers are the stated EXCEPTION to non-stacking.** Wired and Boosted Reflexes do
+not combine with each other, and the adept's Improved Reflexes combines with neither
+([#64](#64)) — but the enhancer's own entry says outright that it stacks. Do not "fix" a
+character who has both.
+
+**2 — 🔴 `SR3E.quicknessNotForReaction` lists only move-by-wire.** Muscle Replacement carries
+the identical carve-out in identical words — *"this change does not affect Reaction"* — so
+without a second entry every user gains Reaction they are not entitled to. One line in
+`config.js`; the [#4](#4) machinery does the rest.
+
+⚠ **This is now the ONLY live defect on this item**, and it is worse than it looked: the shipped
+`Muscle Replac.` items really do grant `+N` Quickness, so the bug is reachable today by anyone
+who drags one onto a character — it does not wait for the conversion.
+
+**3 — ✅ GRADE MULTIPLIER IMPLEMENTED 2026-09-01.** `SR3EActor.gradedEssenceCost` applies the
+M&M p.45 table before `installedEssenceCost` sums, so pack items can carry the book's own
+STANDARD costs and `grade` does the work. Rounded up per item to 2dp; unknown grades cost full
+Essence; bioware never reaches it. `tests/essence.test.mjs` + 2 mutants. **The remaining
+blocker on this item is gap 4, the conversion itself.**
+
+⚠ **KEEP `CyberwareData.grade`. Maintainer's instruction, 2026-09-01.** It is not dead weight
+even while unread: a player looting a dead opponent's chrome needs to know whether it is
+standard, alpha or beta — that changes what it is worth and what it costs in Essence to fit.
+**So this wants a way to REPORT the grade, not just a multiplier**, and any future salvage flow
+is its first real consumer.
+
+⚠ **The book DOES state the grade** — on the `Cyberware:` line, in four different formats across
+the 62: `Cyberware:` (31, standard), `Cyberware (all Alphaware):`, `Cyberware (All Alphaware):`,
+`Cyberware [alphaware]:`, and `Cyberware (all betware):` — the last a typo for betaware. So the
+data is there to parse; only 4 of 62 are non-standard.
+
+⚠ **SR3 p.296:** *"reduce the Essence Cost of the cyberware by 20 percent (round up) and
+multiply the Cost of the item by 2."* Core carries standard and alpha only; beta and delta are
+M&M. The generator's author already applied it — Corp Bodyguard's stub is `4.24`, exactly
+`5.3 × 0.8`.
+
+ `_installedCyberwareCost` sums
+`essenceCost` raw; there is no Alphaware/Betaware/Deltaware multiplier anywhere in `config.js`
+or `SR3EActor`. Corp Bodyguard's implants
+are *"all Alphaware"*, so splitting her stub into real items pulled from `sr3e-sr3-cyberware` —
+which carry STANDARD costs — would land her Essence at 6 − 5.3 = 0.7 instead of the printed
+1.76. Two ways, and the first is preferred:
+
+  - **implement the multiplier** in the Essence derivation. ~5 lines, it is RAW, it makes
+    `grade` mean something system-wide rather than only here, and pack items can then carry the
+    book's own standard costs. It touches the Essence derivation, which is load-bearing and
+    carefully documented ([#5](#5)), but the change is additive and testable;
+  - store pre-discounted `essenceCost` per item and leave grade as a label — no engine change,
+    but the number on the item then disagrees with the book's printed cost for that implant,
+    and salvage would have to un-discount it to say what the part is worth.
+
+**4 — ✅ The conversion — FIRST PASS DONE 2026-09-03 (`tools/import-johnson-gear.mjs`).**
+
+**37 stubs converted across 22 of the 62 contacts**, exact-name matches only. A Corporate
+Security Guard's `Browning Max-Power` is now a `firearm` carrying `9M / SA / HPist` instead of an
+inert `gear` stub with no damage code — **the GM can roll it**. `gear` fell 270 → 233; firearm
+0 → 19, melee 0 → 9, armor 30 → 37, cyberdeck 0 → 2. Each converted item carries a real
+`_stats.compendiumSource`, which is what "does their gear link back to the compendium" asked for.
+
+⚠ **NOT blocked on [#12](#12-write-a-committed-pack-rebuild-script-and-vendor-its-sources)**, as
+was assumed. #12 blocks *creating new packs*; this patches embedded documents inside a pack that
+already exists, exactly as the skills pass did.
+
+⚠ **Exact matches only — the stem tier is deliberately absent**, for the `Club Drugs of
+Choice` → `Club` and `Flash-pak` → `Flash` reasons above.
+
+⚠ **Three target types are refused by design**, each for a different reason:
+- **`skill`** — a live false match: the *Mercenary* carries a `gear` "Desert Wars" **and** a
+  knowledge skill "Desert Wars 4". Converting would duplicate it.
+- **`cyberware`/`bioware`** — Essence is permanent and the book prints it. Seven stub names match
+  cyberware with an Essence cost (`Radio` 0.75, `Biomonitor` 0.3, `Datajack` 0.2), but the Taxi
+  Driver's radio is on the book's **Gear** line, not its **Cyberware** line. Converting would
+  charge Essence the printed figure excludes, contradicting [#84](#84).
+- **`spell`/`adeptpower`** — nothing on a gear line is either.
+
+⚠ **Two faults were made on the first run and caught by diffing the two pack copies.** Both are
+now guarded in the tool, and both are the kind nothing else would have surfaced:
+1. **The index must read the REPO's packs even when writing the install's.** The install carries
+   22 unshipped pre-split packs; indexing them converted `Switchblade` in one copy only, and
+   stamped `compendiumSource` UUIDs naming `sr3e-firearms` — **dead links for every user but
+   this machine**.
+2. **Keep the CONTACT's name, not the pack's.** Taking the pack's name turned
+   `Light Security Armor [helmeted 7/6, unhelmeted 6/4]` into plain `Light Security Armor`,
+   colliding with the 7/6 entry already on that sheet — two identical names, helmeted
+   indistinguishable from unhelmeted.
+
+**173 gear stubs still unmatched**, in the four buckets below. Original analysis follows.
+
+**4a — ✅ SECOND PASS DONE 2026-09-14 (on `feature/default-books-gear`, with TODO 91's packs).**
+**13 more converted** — `gear`/`medical` are now allowed targets: Survival Kit ×2, Binoculars,
+Jackstopper, Wrist Phone, Gunsmith Shop, BTL-modified Simdeck, low-light/thermo Goggles, and five
+medkits. Rules added to the tool, each pinned by `tests/johnson-gear-import.test.mjs`:
+- **SR2 packs are never targets** — the Little Black Book is an SR3 book.
+- **The contact's own rating wins** (`Medkit [Rating 5]` → M&M's *Medkit Rating 5*, rating 5); a
+  bracket's words count as part of the name.
+- **One reviewed alias**: plain `Medkit` → *Basic Medkit* (the pack's name for SR3 p.304's medkit).
+- **Rated variants without a rating are reported, not guessed.**
+- The index reads through a copy (a `--check` had churned 582 pack files), and a converted item's
+  `compendiumSource` makes a second run a no-op (gear → gear keeps the type).
+
+**For the maintainer:**
+1. ✅ **The three `Helmet`s — RESOLVED 2026-09-14** (the maintainer: "use the security helmet").
+   `tools/relink-johnson-helmets.mjs` links them to the SR3 *Security Helmet* (p.284), **all three at
+   2/1** — the maintainer's ruling. The Freedom Fighter prints 2/1 (p.46; the first pass had flattened
+   it to 1/1); Highway Patrol and SWAT Team Member print 1/1 (p.62), but **no SR3 helmet is 1/1**
+   (Security Helmet +1/+2, CC's Rapid Transit +0/+2 and Military +2/+3; every 1/1 helmet is SR2). ⚠ Actors a world already
+   imported keep their old embedded copy — Foundry embeds, it does not link.
+2. **Rated variants with no rating on the contact's line**: *Micro-transceiver* (Ork Nation Organizer,
+   Earnest Muckraker) and *Micro-recorder* (Earnest Muckraker) — the SR3 packs ship ratings 1-10.
+3. **160 distinct stubs still unmatched** — compound lists, categories (*Club Drugs of Choice*), and
+   gear no pack carries (*Flash-pak*). These need a human reading each line, per the rules above.
+4. The install's 13 new links point at TODO 91's packs, which reach the install with its
+   `build-default-gear --install` step.
+
+**4b — The remainder: REPLACE THE STUBS WITH REAL IMPORTS.**
+
+⚠ **Nothing links, so there is no link to fix.** Checked 2026-09-01: of the **1,152 embedded
+items** across the 62 contacts, **zero** carry `_stats.compendiumSource` or
+`flags.core.sourceId`. Every one was fabricated inline by the generator's own `skill()` /
+`gear()` / `cyberware()` helpers. A stub is not a mis-pointed reference to a pack entry — it is
+a different shape entirely, so the job is **delete the stub, create from the pack entry**, not
+re-point anything.
+
+That is more work than relinking and a better outcome: an item created from a compendium entry
+arrives carrying `compendiumSource`, its `bookPage` citation ([#87](#87)), its
+`cyberwareCategory`, `cost`, `availability`, `legalCode` — and, for cyberware, the bonus fields
+that make it *do* something.
+
+⚠ **THE PROBLEM IS WIDER THAN CYBERWARE.** The same is true of every embedded type:
+
+| Type | Count | Linked | State |
+|---|---:|---:|---|
+| skill | 741 | 0 | **fine as-is** — skills are per-character ratings, not pack references |
+| gear | 270 | 0 | generic `gear()` entries; no stats |
+| spell | 67 | 0 | name + Force in the name; no drain, range or target |
+| cyberware | 36 | 0 | one consolidated stub per contact, all bonuses 0 |
+| armor | 30 | 0 | ballistic/impact only where the book bracketed them |
+| adeptpower | 5 | 0 | inert, like every adept power was before [#59](#59) |
+| bioware | 3 | 0 | as cyberware |
+
+⚠ **The generator says so itself**, and it was a reasonable call at the time: *"Most Gear-line
+items (weapons, vehicles, electronics) are recorded as generic `gear()` entries rather than
+statted firearm/melee/armor items, since the book doesn't give damage codes for them and
+fabricating SR3 canon stats risked errors."* So a contact's **Ares Predator is a name with no
+damage code** — it cannot be fired. Importing the real `sr3e-sr3-firearms` entry fixes that
+without fabricating anything, because the stats come from the book's own gear tables rather
+than from this book.
+
+⚠ **The 741 skills must be LEFT ALONE.** A skill is a rating on that character, not a reference
+to a shared object; they are correctly inline and correctly formed (checked: 0 malformed).
+"Relink everything" would be wrong here.
+
+### Shape of the work
+
+1. Parse each stub's name — they are lists (*"Cybereyes (Display Link, Flare Compensation, Low
+   Light), Muscle Replacement 1, Reaction Enhancers 2, Wired Reflexes 2 w/Reflex Trigger"*).
+2. Match each part to a pack entry. ⚠ **Search a STEM, never a full name** — the packs
+   abbreviate (`Muscle Replac.`, `Reaction Enhance`), which is [#87](#87) and which already
+   produced one false "these do not exist" finding.
+3. Create the real items, delete the stub, and let the grade multiplier ([#86](#86) gap 3, now
+   implemented) put Essence back where the book has it.
+4. **Report, do not auto-apply** — same discipline as [#84](#84). A name that matches nothing
+   must be listed, not guessed at.
+
+⚠ **Verify against the printed Essence.** Corp Bodyguard's parts sum to **5.3** standard, and
+`5.3 × .8` alphaware is the **4.24** her stub already carries — so the total is a checkable
+invariant per contact, not a leap of faith. Any contact whose parts do not reconcile has a
+part that was matched wrong.
+
+⚠ **Some stub names are malformed and cannot be parsed blindly.** At least one has unbalanced
+brackets — *"Bone Lacing (Plastic), Cybereyes (Thermographic, Flare Compensation, Muscle
+Replacement 2, Smartlink 2, Wired Reflexes 2)"* — where the closing bracket sits after
+`Wired Reflexes 2` rather than after the eye mods, so a naive split on commas-outside-brackets
+yields one item instead of five. These are the records the report must surface for a human.
+
+⚠ **Still the largest piece of [#86](#86), and it is NOT "matching and importing".** That was
+this entry's own claim and it was measured on 2026-09-01 against every shipped pack. It is wrong.
+
+**411 non-skill embedded items, 319 distinct name+type pairs.** Indexing all 2,075 distinct item
+names across the other 81 packs and matching by normalised name:
+
+| | |
+|---|---:|
+| exact name match in a pack | **92** |
+| stem match (one name is a prefix of the other) | 35 |
+| **no match at all** | **192** |
+
+So **60% of the stubs name nothing that ships**, and a mechanical pass would silently drop them.
+
+⚠ **AND THE STEM MATCHES ARE DANGEROUS — a naive conversion is worse than doing nothing.**
+Verified by hand:
+- **`Club Drugs of Choice` → `Club` (`sr3e-sr3-melee`).** Club Hopper, p.43 — the book's gear
+  line ends *"autograph book, club drugs of choice"*. It is **`Drugs, Type: Club`**, so the right
+  answer is the `drug` item type; the stem match would hand the contact a bludgeon instead.
+- **`Flash-pak` → the spell `Flash` (`sr3e-mits-spells`).** Corp Bodyguard, p.48. A flash-pak is
+  ordinary SR3 core gear (p.288: four quartz-halogen micro-flashes, **+4 TN to anyone facing it**,
+  +2 with flare compensation, and it negates poor-lighting modifiers at the cost of its own +2).
+  The stem rule matched it to a spell purely because `flash pak` begins with `flash`.
+
+⚠ **In BOTH cases the correct answer is "nothing in the packs fits", and the matcher returned a
+confident wrong one by a different mechanism each time** — which is the argument against
+automating the stem tier at all, not an argument for two more special cases.
+- **`Pocket Secretary` → `Pocket Secretary (Basic)`, typed `cyberware`.** It appears on **15
+  contacts**, the single most common stub, and a pocket secretary is a handheld. Whether that is
+  a mis-typed pack entry or a genuine headware variant has to be read, not guessed.
+
+⚠ **49 of the matches would CHANGE THE DOCUMENT TYPE**, which is the useful half: everything
+in the generator is typed `gear`, so `Browning Max-Power` and `Ares Crusader` are gear rather than
+`firearm`, `Stun Baton` rather than `melee`. **That is why a contact cannot fire a gun** — more
+directly than the cyberware complaint this entry opens with.
+
+⚠ **[#87](#87) blocks part of this.** `Predator 2` matches nothing; the packs ship
+`Ares Predator`, `Ares Predator II` and `Ares Predator III`. The abbreviation problem runs in both
+directions and an exact-name pass cannot see through it.
+
+⚠ **Some unmatched stubs name a CATEGORY, not an item**, and no amount of matching will fix
+them. `Club Drugs of Choice` is the clearest: it says *what kind* of drug, for the GM to fill in.
+Nothing suitable ships either — the four drug packs hold 48 entries, categorised Pharmaceutical
+Compounds (26), Stimulants (9), Magical Compounds (7) and one each of Depressants, Hallucinogens
+and Narcotics; **there are no Designer Drugs at all**. These convert to a correctly-**typed**
+placeholder, which is still a real gain over a `gear` stub: a `drug` document reaches the drug
+fields and the GM knows what to replace it with.
+
+⚠ **A stub can also be real gear the system simply does not carry.** The flash-pak above is in
+the core rulebook with a mechanical effect, and ships in **no** pack — the only Flash-pak entries
+anywhere are two cybereye variants in `sr3e-ct-cyberware`, which are a different item. Authoring
+these is a fourth bucket, separate from matching.
+
+⚠ **Many unmatched stubs are LISTS, not items** — `Cybereyes (Opticam), Data Compactor 2,
+Datajack, Headware Memory [300 Mp], Headware Radio` is one document holding five implants. These
+have to be split before anything can match them.
+
+**So the order of work is: [#87](#87) first (names), then split the compound stubs, then the 49
+type corrections, then match — with every stem match read by a human.** The 92 exact matches are
+the only part safe to automate.
+
+**The 192 unmatched split four ways**, and only the first is an import at all:
+
+| Bucket | Fix |
+|---|---|
+| named item, wrong/abbreviated name | [#87](#87), then match |
+| compound list in one stub | split, then match |
+| names a **category** (`Club Drugs of Choice`) | correct the **type**, leave as a GM placeholder |
+| real gear the packs do not carry (`Flash-pak`) | author the pack entry |
+
+### ✅ Also found here — `wired()` in the generator was wrong — **FIXED 2026-09-01**
+
+```js
+function wired(n)   { return { reactionBonus: n, diceBonus: n }; }
+```
+
+SR3 p.300: *"Each level adds **+2** to the user's Reaction and gives +1D6 Initiative die."* So
+this delivered **half** the Reaction, under a comment claiming "real SR3 formulas".
+
+**The book proves it on the one record that uses this.** Gunsmith (p.58) prints
+`B4 Q4 S4 I4 W4 C3 E3`, **`R 4 (6)`** and **`INIT: 6 + 2D6`**. Unaugmented Reaction is
+(4 + 4) / 2 = 4, so the printed augmented 6 is **+2**, and the second die is **+1**. Wired
+Reflexes 1 exactly.
+
+Fixed to `reactionBonus: n * 2`, and `patch-johnson-stats.mjs` now carries reflex bonuses into the
+packs — **1 record changed, 61 already correct**, in both copies. `tools/lib/johnson-generator.mjs`
+reads the `wired()` / `boosted()` **call** rather than a literal, since the numbers are computed by
+those helpers and would otherwise have to be kept in step by hand.
+
+⚠ `boosted(n)` returning `reactionBonus: 0` is **right** — Boosted Reflexes give initiative dice
+and (at higher levels) some Reaction, and the shipped pack items carry the real numbers.
+
+<a id="87"></a>
+
 ## 87. ✅ Cyberware names are abbreviated — **DONE 2026-09-03** (5 left, see below)
 
 **Raised 2026-09-01.** `Muscle Replac. [1]`, `Reaction Enhance [2]`, `Eyes, Vis Mag Ele[1]`,
@@ -5060,7 +5385,7 @@ contracted name rather than the book's.
 
 ⚠ **This is not only cosmetic — it has already caused a false finding.** Searching for
 `^muscle replacement` and `^reaction enhancer` returned nothing, and both were reported in
-[#86](TODO.md#86) as *"in no pack at all"* and needing to be created. They ship, correctly, under the
+[#86](#86) as *"in no pack at all"* and needing to be created. They ship, correctly, under the
 abbreviations. Anything matching cyberware by name must search a **stem**.
 
 ### Citations are NOT part of this — they are nearly done
@@ -5069,8 +5394,8 @@ abbreviations. Anything matching cyberware by name must search a **stem**.
 renders it as *"Book / Page"*. Every item in a real cyberware pack has one.
 
 ⚠ **This claim was WRONG and is corrected here (2026-09-03).** It said the only 36 without a
-citation were the contacts' embedded stubs and that [#86](TODO.md#86)'s conversion would replace them,
-so no separate work was needed. **[#86](TODO.md#86)'s conversion deliberately EXCLUDES cyberware** —
+citation were the contacts' embedded stubs and that [#86](#86)'s conversion would replace them,
+so no separate work was needed. **[#86](#86)'s conversion deliberately EXCLUDES cyberware** —
 converting a `gear` stub named `Radio` into 0.75-Essence headware would charge Essence the
 book's printed figure excludes. So those stubs were never going to be fixed by it, and they
 still carry no `bookPage`.
@@ -5082,10 +5407,10 @@ sheet says *Boosted Reflexes 1* gains no initiative die.
 ⚠ **And they are not items — they are LISTS.** One document reads
 `Cybereyes (Opticam), Data Compactor 2, Datajack, Headware Memory [300 Mp], Headware Radio`:
 five implants with a single summed `essenceCost`. No name match can ever resolve that, which is
-why it sits in [#86](TODO.md#86)'s "compound list" bucket and needs splitting before anything else.
+why it sits in [#86](#86)'s "compound list" bucket and needs splitting before anything else.
 
 **809 of 845 real pack cyberware items do carry a `bookPage`**, so the original point stands for
-the packs — it is only the contacts' embedded stubs that lack citations, and they need [#86](TODO.md#86)
+the packs — it is only the contacts' embedded stubs that lack citations, and they need [#86](#86)
 finished, not this task.
 
 ### Renaming is riskier than it looks
@@ -5437,7 +5762,7 @@ Street; `Stealth (Alertness 4, Sneaking 4)` kept only Sneaking.
 broadly. The stat rows are now right; the skill lists were never checked until now.
 
 ⚠ **Gear, cyberware, spells and knowledge-skill lists are STILL unaudited.** Given a 79% failure
-rate on skills, assuming the rest is sound would be unwarranted. [#86](TODO.md#86)'s conversion will
+rate on skills, assuming the rest is sound would be unwarranted. [#86](#86)'s conversion will
 surface the cyberware half as a side effect, since a stub that does not match any pack entry has
 to be reported.
 
@@ -5456,7 +5781,7 @@ Hand-verified on the three worst records:
 - *Bookie* — `Etiquette 2 (Street 4, Gambling 5)` and `Psychology 3` restored.
 
 ⚠ **It replaces ONLY `skill(...)` calls.** Gear, armour, cyberware, spells and adept powers are
-left exactly where they are — those are [#86](TODO.md#86), a different extraction.
+left exactly where they are — those are [#86](#86), a different extraction.
 
 ⚠ **The book does not print a LINKED ATTRIBUTE**, which `skill()` needs. It is resolved from
 `SR3ESkills`, then from whatever the generator already used for that name, then a tier default —
