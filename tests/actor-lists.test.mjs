@@ -38,6 +38,7 @@ const ALLOW = [
   [/tickAugmentations|tickAttributeBoosts/, 'per-round timers on every actor'],
   [/driverActorId === (?:actor|this\.actor)\.id/, 'the vehicles a character drives'],
   [/vcrActive|vcrVehicle|const veh = /, 'the vehicle a rigger is jumped into'],
+  [/PrimaryDrone\.roster\(game\.actors\)/, "a rigger's own drones, to find the primary (TODO 237) — vehicles they drive"],
   [/icTargets|deployedIC/,               'IC deployed on this host (deployment is the GM\'s act)'],
   [/infiltration\?\.turnsRemaining/,    'per-round infiltration timer'],
   [/patientsFor\(game\.user/,            'filtered inside patientsFor'],

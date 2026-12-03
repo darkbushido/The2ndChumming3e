@@ -1738,7 +1738,8 @@ Hooks.on('renderCombatTracker', (_app, html) => {
           tag.style.background = '#2a2010';
           tag.style.color      = '#c8a040';
         } else if (controlMode === 'vcr') {
-          tag.textContent  = `VCR: ${pilotName}`;
+          tag.textContent  = `★ Primary · VCR: ${pilotName}`;   // one primary drone, SR3 p.154 (TODO 237)
+          tag.classList.add('sr-primary-drone');
           tag.style.background = '#1a3a5c';
           tag.style.color      = '#5ab4f5';
         } else {

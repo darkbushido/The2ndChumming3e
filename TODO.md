@@ -659,7 +659,7 @@ and **straying from a totem's path** (rules check `magic/physical-adepts.md#15`)
 drug text only say "check for Magic Loss". Wanted: each of those offers the check as a button, never rolled for the
 player.
 
-## 237. One primary drone, and firing only from it — **found in the 0.7.0 rules check, 2026-10-19**
+## 237. ✅ One primary drone, and firing only from it — **found in the 0.7.0 rules check, 2026-10-19**
 
 **SR3 p.154:** a rigger operates only one drone in primary mode; **p.157:** *"Riggers operating through a cybernetic
 link can use their Combat Pool dice only with the primary drone"*, and only the primary fires its weapons. VCR is

@@ -4046,3 +4046,11 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] Summon a fire elemental, a forest spirit and a city spirit: each new actor's sheet and token show **its own** portrait (flame being, antlered woodland guardian, scrap-and-neon figure), on a transparent background with no white fringe on the dark sheet.
 - [ ] A spirit summoned under 0.9.1 (neon icon) takes its type's portrait on the next world load; a spirit whose art a GM changed keeps it.
 - [ ] All eighteen types (four elementals; forest, river, wind, field, city, desert, mountain, swamp, hearth, prairie, mist, storm, lake, sea) show a portrait, none the neon fallback.
+
+## 113. ★ One primary drone, and firing only from it (TODO 237, branch `claude/primary-drone-68f6f5` — SR3 p.154, p.157)
+
+Rigger X with two drones (A, B) linked as driver.
+1. On **A's vehicle sheet** click **VCR** → A shows **★ Primary**. On **B's sheet** click **VCR** → a toast says A drops to RCD; A now reads **Primary: B**, B reads **★ Primary**.
+2. Rigger X's actor sheet vehicle list: B's button reads **★ VCR**. Combat tracker: B's tag reads **★ Primary · VCR: Rigger X**.
+3. Fire A's weapon (A on RCD, X jumped into B): a warning toast, and the attack card label ends **⚠ A is not the primary drone … (SR3 p.157)**. The roll still goes ahead on A's Pilot Rating.
+4. Set both drones to **RCD** (captain's chair) and fire A: **no** warning.

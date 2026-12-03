@@ -1,6 +1,7 @@
 import { vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Rigging } from '../data/rigging.mjs';
+import { PrimaryDrone } from '../data/primary-drone.mjs';
 import { VehicleArmor } from '../data/vehicle-armor.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
 import { Shotgun, CHOKE_MIN, CHOKE_MAX } from '../data/shotgun.mjs';
@@ -1854,6 +1855,12 @@ export class SR3EItem extends Item {
     const combatPoolMax = Rigging.gunneryCombatPool(roller, pilotActor?.system?.derived?.availableCombatPool ?? 0,
       { defaulting: gunneryDefaulting, poolCap: gunneryDefPoolCap });
 
+    // Firing from a secondary drone while jumped into another (SR3 p.157, TODO 237) — warn, never refuse.
+    const primaryWarn = PrimaryDrone.fireWarning(
+      { id: actor.id, name: actor.name, rigger: driverActId, mode: controlMode },
+      PrimaryDrone.roster(game.actors), (a, b) => ActorRef.same(a, b));
+    if (primaryWarn) ui.notifications.warn(`${actor.name}: ${primaryWarn}.`);
+
     // Step 3: Roll options dialog
     const baseSig  = targetActor.type === 'vehicle'
       ? vehicleStat(targetActor, 'sig')
@@ -1880,7 +1887,7 @@ export class SR3EItem extends Item {
                     + (weaponOpts.sensorDice > 0 ? ` + Sensor ${weaponOpts.sensorDice}` : '');
     const woundNote = (pilotWoundMod > 0 ? ` (${pilotActor.name} wounded +${pilotWoundMod} TN)` : '')
                     + (pilotSustain  > 0 ? ` (${game.sr3e.SR3EActor.standingNote(pilotActor)})` : '');
-    const label     = `🚗 ${this.name} [${weaponOpts.damageCode}] vs ${targetActor.name} — ${poolLabel}${cpNote}${woundNote}`;
+    const label     = `🚗 ${this.name} [${weaponOpts.damageCode}] vs ${targetActor.name} — ${poolLabel}${cpNote}${woundNote}${primaryWarn ? ` — ⚠ ${actor.name} is ${primaryWarn}` : ''}`;
 
     // Step 4: Vehicle damage modifier (unless AV munition)
     let effectiveRawDamage = weaponOpts.damageCode;

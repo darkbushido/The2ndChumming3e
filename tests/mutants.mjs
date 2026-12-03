@@ -83,6 +83,7 @@ const BUY    = { module: '../scripts/data/purchasing.mjs', klass: 'Purchasing' }
 const CART   = { module: '../scripts/data/cart.mjs',       klass: 'Cart' };
 const ORDERS = { module: '../scripts/data/orders.mjs',     klass: 'Orders' };
 const RIG    = { module: '../scripts/data/rigging.mjs',    klass: 'Rigging' };
+const PRIM   = { module: '../scripts/data/primary-drone.mjs', klass: 'PrimaryDrone' };
 const PORDER = { module: '../scripts/data/patient-order.mjs', klass: 'PatientOrder' };
 const MACROREF = { module: '../scripts/data/macro-refresh.mjs', klass: 'MacroRefresh' };
 const GSEARCH = { module: '../scripts/data/gear-search.mjs', klass: 'GearSearch' };
@@ -347,6 +348,20 @@ export const MUTANTS = [
     ...RIG, method: 'gunneryCombatPool',
     was:    'drone gunnery offered a Combat Pool to a secondary drone (or none to the jumped-in rigger); SR3 p.154/p.157 give it to the primary drone only (0.7.0)',
     impl:   (_roller, available) => Number(available) || 0,
+  },
+  {
+    id:     'vcr-button-leaves-two-primaries',
+    suite:  'primary-drone',
+    ...PRIM, method: 'toDemote',
+    was:    "the vehicle sheet's VCR button left the rigger's other VCR drone primary; SR3 p.154 allows one (TODO 237)",
+    impl:   () => [],
+  },
+  {
+    id:     'secondary-drone-fires-unflagged',
+    suite:  'primary-drone',
+    ...PRIM, method: 'fireWarning',
+    was:    'a secondary drone fired while its rigger was jumped into another, unflagged; SR3 p.157 (TODO 237)',
+    impl:   () => null,
   },
   {
     id:     'hardened-armour-counts-the-burst',

@@ -4,8 +4,9 @@ import { VehicleBudget } from '../data/vehicle-budget.mjs';
 import { VehicleMounts } from '../data/vehicle-mounts.mjs';
 import { VehicleMods, vehicleStat } from '../data/vehicle-mods.mjs';
 import { Rigging } from '../data/rigging.mjs';
+import { PrimaryDrone } from '../data/primary-drone.mjs';
 import { StallSpeed } from '../data/stall-speed.mjs';
-import { actorFrom, actorRef } from '../data/actor-ref.mjs';
+import { ActorRef, actorFrom, actorRef } from '../data/actor-ref.mjs';
 
 /** The stats `vehicle-mods.mjs` changes, as the Mods tab names them. */
 const LABELS = { armor: 'Armor', handling: 'Handling', handlingOffRoad: 'Off-road Handling', speed: 'Speed', accel: 'Acceleration',
@@ -245,7 +246,12 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
                           border:1px solid ${active ? color : 'var(--sr-border)'};
                           background:${active ? `color-mix(in srgb,${color} 15%,transparent)` : 'transparent'};
                           color:${active ? color : 'var(--sr-muted)'};">${label}</button>`;
-              return btn('setVcrMode', 'VCR',  isVcr,  'var(--sr-accent)')
+              // Which drone is primary (TODO 237, SR3 p.154).
+              const prim = hasPilot ? PrimaryDrone.primaryOf(PrimaryDrone.roster(game.actors), sys.driverActorId.trim(), (a, b) => ActorRef.same(a, b)) : null;
+              const primTag = isVcr
+                ? `<span class="sr-primary-drone" style="color:var(--sr-accent);font-weight:bold;" title="The rigger is jumped in: this is the primary drone (SR3 p.154)">★ Primary</span>`
+                : prim ? `<span class="sr-primary-drone" style="color:var(--sr-muted);" title="Only the primary drone fires while the rigger is jumped in (SR3 p.157)">Primary: ${foundry.utils.escapeHTML(prim.name)}</span>` : '';
+              return primTag + btn('setVcrMode', 'VCR',  isVcr,  'var(--sr-accent)')
                    + btn('setRcdMode', 'RCD',  isRcd,  'var(--sr-green)')
                    + btn('setAutoMode','Auto', isAuto, 'var(--sr-gold)');
             })()}
@@ -1502,6 +1508,15 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
   }
 
   static async _onSetVcrMode(_ev, _target) {
+    // One primary drone per rigger (SR3 p.154, TODO 237): the rigger's other VCR vehicles drop to RCD.
+    const rigger = this.actor.system.driverActorId?.trim() ?? '';
+    const same   = (a, b) => ActorRef.same(a, b);
+    for (const id of PrimaryDrone.toDemote(PrimaryDrone.roster(game.actors), rigger, this.actor.id, same)) {
+      const v = actorFrom(id);
+      if (!v) continue;
+      await v.update({ 'system.controlMode': 'rcd' });
+      ui.notifications.info(`${v.name} drops to RCD — only one primary drone (SR3 p.154).`);
+    }
     await this.actor.update({ 'system.controlMode': 'vcr' });
   }
 
