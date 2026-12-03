@@ -100,8 +100,12 @@ test.describe('accessory TN modifiers and the gyro (TODO 18) · second gun (TODO
 
     // Put the Predator away so the smart pistol is the only gun in hand.
     await page.evaluate(async ({ n, id }) => game.actors.getName(n).items.get(id).update({ 'system.ready': false }), { n: GUNNER, id: pred.id });
+    const why = await page.evaluate(n => {
+      const a = game.actors.getName(n); const w = a.items.getName('Smart Pistol');
+      return JSON.stringify({ smartgun: w.system.smartgun, ready: a.items.filter(i => i.system.ready).map(i => `${i.name}:${i.system.category ?? i.type}`) });
+    }, GUNNER);
     d = await gmWindow(page, 'Smart Pistol');
-    expect(await ticked(d, 'smartlink')).toBe(true);
+    expect(await ticked(d, 'smartlink'), `smartgun + Smartlink should pre-tick; state ${why}`).toBe(true);
     expect(await ticked(d, 'secondFirearm')).toBe(false);
     // ── Tick Smart goggles: the smartlink unticks and the modifier is −1 (never −3/−4) ──
     await d.locator('.sr-gm-mod[data-key="smartGoggles"]').check();

@@ -95,7 +95,7 @@ test.describe('unlinked goons keep their own wounds and statuses (TODO 260)', ()
 
     const decl = dlg(player3.page, /Declare Response/i);
     await decl.waitFor({ state: 'visible', timeout: 30_000 });
-    await decl.locator('#dodge-dice').fill('0');
+    await decl.locator('input[name="dodge-choice"][value="none"]').check();
     await decl.getByRole('button', { name: /^confirm$/i }).click();
 
     await player3.page.locator(`${CHAT_LOG} .sr-soak-btn`).last().waitFor({ timeout: 30_000 });

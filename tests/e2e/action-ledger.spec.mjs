@@ -68,6 +68,11 @@ const item = (page, actor, name) => page.evaluate(({ a, n }) => {
  * roll options → roll; the mark declares no dodge.
  */
 async function shoot({ atk, def, gm }, weapon, { readyChoice = null, fa = false } = {}) {
+  if (!atk.page.__sr3eErrLog) {   // surface a throw inside rollWeapon in the failure output
+    atk.page.__sr3eErrLog = true;
+    atk.page.on('pageerror', e => console.log(`[Player2 pageerror] ${e.message}`));
+    atk.page.on('console', m => { if (m.type() === 'error') console.log(`[Player2 console] ${m.text()}`); });
+  }
   await fireAndForget(atk.page, `
     const a = game.actors.getName(${JSON.stringify(SHOOTER)});
     await a.items.getName(${JSON.stringify(weapon)}).rollWeapon();
@@ -95,7 +100,7 @@ async function shoot({ atk, def, gm }, weapon, { readyChoice = null, fa = false 
   // The mark's declaration auto-opens on Player3; answer it with no dodge so nothing waits.
   const decl = dlg(def.page, /Declare Response/i);
   await decl.waitFor({ state: 'visible', timeout: 30_000 });
-  await decl.locator('#dodge-dice').fill('0');
+  await decl.locator('input[name="dodge-choice"][value="none"]').check();
   await decl.getByRole('button', { name: /^confirm$/i }).click();
 }
 
@@ -325,7 +330,7 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
     });
     const sheet = player2.page.locator('.application.sheet', { hasText: SHOOTER }).first();
     await sheet.waitFor({ state: 'visible', timeout: 20_000 });
-    await player2.page.evaluate(() => game.actors.getName('__TEST Ledger Shooter').sheet.changeTab?.('weapons', 'primary'));
+    await player2.page.evaluate(async () => { const s = game.actors.getName('__TEST Ledger Shooter').sheet; s._activeTab = 'weapons'; await s.render(true); });
     const logBefore = (await ledger(janitor.page, combatId)).log.length;
     const toggle = async name => {
       const id = await player2.page.evaluate(n => game.actors.getName('__TEST Ledger Shooter').items.getName(n).id, name);
