@@ -37,6 +37,7 @@ import { restockImage, restockActorImage } from './data/item-icons.mjs';
 import { ImplantIcons } from './data/implant-icons.mjs';
 import { FirearmIcons } from './data/firearm-icons.mjs';
 import { DrugIcons } from './data/drug-icons.mjs';
+import { SpellIcons } from './data/spell-icons.mjs';
 import { PackFixes070 } from './data/pack-corrections-0-7-0.mjs';
 import { SpellBookFixes } from './data/spell-book-fixes.mjs';
 import { ReadyWeapon } from './data/ready-weapon.mjs';
@@ -1041,6 +1042,12 @@ const MIGRATIONS = [
     label: 'Drug pictures: the old drugs texture becomes a drawn icon — syringe, pill, inhaler, patch, gas, pathogen, poison (TODO 180)',
     /** Owned copies are embedded; only a STOCK picture moves (`restockImage`), a chosen one stays. Idempotent. */
     fixItem: item => DrugIcons.fixItem(item, restockImage),
+  },
+  {
+    version: '0.10.0',
+    label: 'Spell pictures: the old spells texture becomes a mystic circle, coloured by category (TODO 186)',
+    /** Owned copies are embedded; only a STOCK picture moves (`restockImage`), a chosen one stays. Idempotent. */
+    fixItem: item => SpellIcons.fixItem(item, restockImage),
   },
 ];
 

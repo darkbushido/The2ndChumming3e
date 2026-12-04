@@ -15,6 +15,7 @@
  * - **Cyberware and bioware** get the implant they are (`implant-icons.mjs`, TODO 185): an eye, an arm, a
  *   datajack… or a muscle, a heart, a liver.
  * - **Drugs** by what they are and how they are taken (`drug-icons.mjs`, TODO 180).
+ * - **Spells** a mystic circle: colour by category, glyph by sub-kind, ring by Mana/Physical (`spell-icons.mjs`, TODO 186).
  * - **Every other type** gets its painted texture (`TYPE_ART`) instead of a Foundry core icon.
  *
  * Used by `tools/apply-item-icons.mjs` (the packs), the pack generators, and `sr3e.js` (the type
@@ -27,6 +28,7 @@ import { ModRatings } from './mod-ratings.mjs';
 import { ImplantIcons } from './implant-icons.mjs';
 import { FirearmIcons, FIREARM_ICON_OF } from './firearm-icons.mjs';
 import { DrugIcons } from './drug-icons.mjs';
+import { SpellIcons } from './spell-icons.mjs';
 
 const SYS = 'systems/The2ndChumming3e/styles';
 export const ICON_DIR = `${SYS}/icons`;
@@ -248,6 +250,7 @@ export function itemIcon(item) {
   if (type === 'projectile' || type === 'thrown') { const kind = thrownIcon(name, sys.category); return kind ? icon(kind) : null; }
   if (type === 'cyberware' || type === 'bioware') return icon(ImplantIcons.iconOf(item));
   if (type === 'drug') return icon(DrugIcons.iconOf(item));
+  if (type === 'spell') return icon(SpellIcons.iconOf(item));
   if (type === 'vehicleweapon') { const kind = vehicleWeaponIcon(name, sys.weaponType); return kind ? icon(kind) : null; }
   return null;
 }
@@ -327,6 +330,6 @@ export function allIconNames() {
     ...Object.values(PROJECTILE_ICON_OF), ...THROWN_BY_NAME.map(([, n]) => n),
     ...Object.values(VEHICLE_WEAPON_ICON_OF), ...VEHICLE_WEAPON_BY_NAME.map(([, n]) => n)]) names.add(n);
   for (const base of BULLET_ICONS) for (const type of Object.keys(AMMO_TYPE_COLOR)) names.add(ammoVariant(base, type));
-  for (const n of [...ImplantIcons.allNames(), ...DrugIcons.allNames()]) names.add(n);
+  for (const n of [...ImplantIcons.allNames(), ...DrugIcons.allNames(), ...SpellIcons.allNames()]) names.add(n);
   return [...names];
 }

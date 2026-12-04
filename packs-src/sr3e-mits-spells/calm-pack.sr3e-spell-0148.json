@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0148",
     "name": "Calm Pack",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-control-mana.svg",
     "system": {
       "category": "Control",
       "type": "Mana",

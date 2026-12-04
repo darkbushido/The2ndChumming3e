@@ -282,4 +282,32 @@ test.describe('item icons in the installed packs (TODO 178, 182)', () => {
     await expect(page.locator(sel)).toHaveScreenshot('drug-icons.png', SHOT);
     await removeBoard(page);
   });
+
+  // TESTING §120 (TODO 186): spell circles — colour by category, ring by Mana/Physical.
+  const SPELLS = [
+    ['sr3e-sr3-spells', /^Manabolt$/, 'spell-combat-mana'],
+    ['sr3e-sr3-spells', /^Powerbolt$/, 'spell-combat-physical'],
+    ['sr3e-sr3-spells', /^Detect Life$/, 'spell-detection-mana'],
+    ['sr3e-sr3-spells', /^Heal$/, 'spell-health-mana'],
+    ['sr3e-sr3-spells', /^Invisibility$/, 'spell-illusion-mana'],
+    ['sr3e-sr3-spells', /^Fireball$/, 'spell-elemental-physical'],
+    ['sr3e-sr3-spells', /^Levitate$/, 'spell-telekinetic-physical'],
+  ];
+  test('§120 spell examples — circle per category and type, and the file is served', async ({ janitor }) => {
+    const page = janitor.page;
+    const board = [];
+    for (const [pack, re, want] of SPELLS) {
+      const docs = await packDocs(page, pack);
+      expect(docs, `${pack} installed`).not.toBeNull();
+      const doc = docs.find(d => re.test(d.name));
+      expect(doc, `${re} in ${pack}`).toBeTruthy();
+      expect(stem(doc.img), doc.name).toBe(want);
+      const status = await page.evaluate(async src => (await fetch(src, { method: 'HEAD' })).status, doc.img);
+      expect(status, doc.img).toBe(200);
+      board.push({ label: doc.name, img: doc.img });
+    }
+    const sel = await iconBoard(page, board);
+    await expect(page.locator(sel)).toHaveScreenshot('spell-circles.png', SHOT);
+    await removeBoard(page);
+  });
 });

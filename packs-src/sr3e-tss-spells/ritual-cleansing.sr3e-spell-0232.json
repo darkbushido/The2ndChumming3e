@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0232",
     "name": "Ritual Cleansing",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-manipulation-mana.svg",
     "system": {
       "category": "Manipulation",
       "type": "Mana",

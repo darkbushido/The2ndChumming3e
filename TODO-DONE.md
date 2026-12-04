@@ -8323,6 +8323,16 @@ brain, gland, eye, skin, DNA. Packs restocked (`tools/apply-item-icons.mjs`), ow
 migration (stock pictures only). Tests `tests/implant-icons.test.mjs`, 3 mutants, TESTING §117,
 `tests/e2e/item-icons.spec.mjs`.
 
+## 186. ✅ Spells: a mystic circle, colour-coded to what the spell does — **DONE 2026-12-04 (branch claude/unruffled-jang-9d2860)**
+
+Suggested: a mystic circle per spell, its colour by category (Combat, Detection, Health, Illusion,
+Manipulation), with a glyph for the sub-kind if it reads. Uses `spell.category` and `type`.
+
+**Done:** `scripts/data/spell-icons.mjs` (`SpellIcons`): 18 circles — 5 category colours, a glyph per kind (Manipulation's
+Control/Elemental/Telekinetic/Transformation sub-kinds each their own, in Manipulation's amber), a runic ring for Mana and a
+solid double ring for Physical. Packs restocked, 0.10.0 migration (stock only), `tests/spell-icons.test.mjs`, 3 mutants,
+TESTING §120, e2e.
+
 ## 188. ✅ Rated equipment: rethink "each item × the number of ratings" — **for the next release** · superseded by #261/#319 (level is the rating)
 
 Much equipment has a rating, and the system currently shows/costs each item × its rating. The maintainer

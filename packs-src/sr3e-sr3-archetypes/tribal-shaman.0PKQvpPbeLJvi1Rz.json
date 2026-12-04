@@ -386,7 +386,7 @@
       "_id": "3D8HOZKi5RyGgFRs",
       "name": "Influence (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-control-mana.svg",
       "system": {
         "category": "Control",
         "type": "Mana",
@@ -799,7 +799,7 @@
       "_id": "Q4UyRw5A0uI2303F",
       "name": "Lightning Bolt (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-elemental-physical.svg",
       "system": {
         "category": "Elemental",
         "type": "Physical",
@@ -873,7 +873,7 @@
       "_id": "R6UINNFZS7jpXcPC",
       "name": "Ignite (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -1137,7 +1137,7 @@
       "_id": "oFViIspEEPOLroK3",
       "name": "Physical Barrier (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -1172,7 +1172,7 @@
       "_id": "pHqS0u6tpnOzgkr7",
       "name": "Heal (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -1242,7 +1242,7 @@
       "_id": "qJcbPqhP7V4vuOQq",
       "name": "Confusion (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-mana.svg",
       "system": {
         "category": "Illusion",
         "type": "Mana",

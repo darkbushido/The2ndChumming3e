@@ -4327,3 +4327,14 @@ from before this release. Automated: `npx playwright test tests/e2e/item-icons.s
       Altyerre the **patch**; CS/Tear Gas and Neuro-stun the **gas canister**; Ebola Plus the **pathogen** vial; Arsenic,
       Cyanide and Fugu the **poison** vial. A drug taken several ways shows the first route its Vector names.
 - [ ] An owned drug on the old drugs texture switches after one reload; one whose picture you chose stays.
+
+## 120. 🔮 Spell circles (TODO 186)
+
+**Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry; a magician who learned spells before
+this release. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
+
+- [ ] **Spells** packs: each spell is a circle coloured by category — Combat **red** (a bolt), Detection **cyan** (an eye),
+      Health **green** (a cross), Illusion **purple** (a spiral), Manipulation **amber** with its sub-kind's glyph: Control
+      (strings), Elemental (a flame — Fireball), Telekinetic (four arrows — Levitate), Transformation (a turn — Armor).
+- [ ] A **Mana** spell (Manabolt) has the broken runic ring with eight dots; a **Physical** one (Powerbolt) the solid double ring.
+- [ ] An owned spell on the old spells texture switches after one reload; one whose picture you chose stays.

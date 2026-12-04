@@ -451,7 +451,7 @@
       "_id": "41mF20z3tsBKZPG0",
       "name": "Control Emotion (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-control-mana.svg",
       "system": {
         "category": "Control",
         "type": "Mana",
@@ -535,7 +535,7 @@
       "_id": "6qJQ8rL3biFbrBwn",
       "name": "Oxygenate (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-physical.svg",
       "system": {
         "category": "Health",
         "type": "Physical",
@@ -685,7 +685,7 @@
       "_id": "AaeMsXd8W92pT4BR",
       "name": "Treat (F7)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -721,7 +721,7 @@
       "_id": "BeGpO27mhe4q7963",
       "name": "Mindlink (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -757,7 +757,7 @@
       "_id": "HbJYEXnaShK4toSH",
       "name": "Stabilize (F6)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -793,7 +793,7 @@
       "_id": "NfhfNhODlqH40cTi",
       "name": "Cure Disease (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -901,7 +901,7 @@
       "_id": "YIBW21fvqio0O2RV",
       "name": "Hibernate (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -1079,7 +1079,7 @@
       "_id": "ixu9x3DcLz7vkvvg",
       "name": "Detect Life (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -1147,7 +1147,7 @@
       "_id": "qX6hCHTIm4YT5psO",
       "name": "Sterilize (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -1183,7 +1183,7 @@
       "_id": "r6AIyRzpOIj5tDfv",
       "name": "Detox (F2)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -1251,7 +1251,7 @@
       "_id": "zd2J8tbFzj24LEya",
       "name": "Diagnose (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",

@@ -448,7 +448,7 @@
       "_id": "2oR3LNRSEcUimJmR",
       "name": "Analyze Device (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-physical.svg",
       "system": {
         "category": "Detection",
         "type": "Physical",
@@ -626,7 +626,7 @@
       "_id": "78WdqsyTwrrQmXe5",
       "name": "Fix (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -702,7 +702,7 @@
       "_id": "QsgUT3a5ErgqhHnX",
       "name": "Limited Armor (Heat) (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-manipulation-physical.svg",
       "system": {
         "category": "Manipulation",
         "type": "Physical",
@@ -770,7 +770,7 @@
       "_id": "Tn6avrASFqz0Jsna",
       "name": "Foreboding (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-mana.svg",
       "system": {
         "category": "Illusion",
         "type": "Mana",
@@ -806,7 +806,7 @@
       "_id": "VBVaSQPAqZzRpG5e",
       "name": "Alter Temperature (F6)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -888,7 +888,7 @@
         "description": ""
       },
       "_id": "al9XPn3N0p1gyhtJ",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-physical.svg",
       "effects": [],
       "folder": null,
       "sort": 0,
@@ -1020,7 +1020,7 @@
       "_id": "dPZVJlUtKgrQhOr8",
       "name": "Laser (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-elemental-physical.svg",
       "system": {
         "category": "Elemental",
         "type": "Physical",
@@ -1126,7 +1126,7 @@
       "_id": "jAdro6qZO2pH3q5g",
       "name": "Physical Barrier (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -1162,7 +1162,7 @@
       "_id": "jTx1t7Y5SQ7Hzo52",
       "name": "Control Fire (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -1209,7 +1209,7 @@
         "description": ""
       },
       "_id": "kldggePSIA6ib1Xy",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-physical.svg",
       "effects": [],
       "folder": null,
       "sort": 0,
@@ -1298,7 +1298,7 @@
       "_id": "yppNyeUMRqnx7uNR",
       "name": "Animate (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-telekinetic-physical.svg",
       "system": {
         "category": "Telekinetic",
         "type": "Physical",

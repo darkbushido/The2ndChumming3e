@@ -480,7 +480,7 @@
       "_id": "6TlhUJ5KkgcGzJQL",
       "name": "Levitate (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-telekinetic-physical.svg",
       "system": {
         "category": "Telekinetic",
         "type": "Physical",
@@ -595,7 +595,7 @@
       "_id": "DMHP4w89bFcYCJp3",
       "name": "Compel Truth (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-control-mana.svg",
       "system": {
         "category": "Control",
         "type": "Mana",
@@ -631,7 +631,7 @@
       "_id": "KFUaidnNIvQqDP8a",
       "name": "Phantasm (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-mana.svg",
       "system": {
         "category": "Illusion",
         "type": "Mana",
@@ -667,7 +667,7 @@
       "_id": "LHBPLJ2hGLYGIpWq",
       "name": "Treat (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -703,7 +703,7 @@
       "_id": "RSFtgBQys310dRD2",
       "name": "Alter Memory (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-control-mana.svg",
       "system": {
         "category": "Control",
         "type": "Mana",
@@ -739,7 +739,7 @@
       "_id": "SiJdTvjxNanyvK0k",
       "name": "Magic Fingers (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-telekinetic-physical.svg",
       "system": {
         "category": "Telekinetic",
         "type": "Physical",
@@ -775,7 +775,7 @@
       "_id": "Y3x8sJ1BWIeV4YXi",
       "name": "Double Image (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-mana.svg",
       "system": {
         "category": "Illusion",
         "type": "Mana",
@@ -951,7 +951,7 @@
       "_id": "kgeUldo9eRc4eQwf",
       "name": "Glue (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -987,7 +987,7 @@
       "_id": "llH7KSwmanLWladh",
       "name": "Makeover (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -1023,7 +1023,7 @@
       "_id": "nwFsbyDffb2IgPfG",
       "name": "Thunderclap (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-elemental-physical.svg",
       "system": {
         "category": "Elemental",
         "type": "Physical",
@@ -1124,7 +1124,7 @@
       "_id": "vRxYnDPlPMjCTDyS",
       "name": "Awaken (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",

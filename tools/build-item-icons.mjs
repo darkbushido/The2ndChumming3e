@@ -22,6 +22,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { AMMO_TYPE_COLOR, BULLET_ICONS, ammoVariant } from '../scripts/data/item-icons.mjs';
+import { SPELL_KINDS, SPELL_TYPES, MANIPULATION_SUBKINDS } from '../scripts/data/spell-icons.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT = join(ROOT, 'styles', 'icons');
@@ -722,9 +723,33 @@ export const DRUG_ICONS = {
   'drug-poison': [D, `${fit(.9, poison)}${caption('poison')}`],
 };
 
+/* ── Spells (TODO 186): a mystic circle — colour by category, glyph by sub-kind, ring by Mana/Physical ──── */
+
+export const SPELL_COLOR = { combat: '#ff5d6c', detection: '#78f0ff', health: '#5dffa0', illusion: '#c38bff', manipulation: '#ffb02d' };
+const spellGlyph = {
+  combat: c => glow('M70 34 L52 62 H68 L56 88', c, 3.5),
+  detection: c => `<path d="M38 60 Q64 36 90 60 Q64 84 38 60 Z" ${line(c, 3)}/><circle cx="64" cy="60" r="7" ${lit(c)}/>`,
+  health: c => glow('M64 40 V80 M44 60 H84', c, 5),
+  illusion: c => glow('M64 60 m0 0 a4 4 0 0 1 8 0 a8 8 0 0 1 -16 0 a12 12 0 0 1 24 0 a16 16 0 0 1 -32 0 a20 20 0 0 1 40 0', c, 2.5),
+  manipulation: c => `<path d="M64 38 L84 60 L64 82 L44 60 Z" ${line(c, 3)}/><circle cx="64" cy="60" r="4" ${lit(c)}/>`,
+  control: c => `${glow('M46 40 V58 M64 36 V54 M82 40 V58 M40 40 H88', c, 2.5)}<circle cx="46" cy="66" r="6" ${lit(c)}/><circle cx="64" cy="62" r="6" ${lit(c)}/><circle cx="82" cy="66" r="6" ${lit(c)}/>`,
+  elemental: c => `<path d="M64 34 Q80 52 76 68 Q72 82 64 84 Q52 82 50 70 Q48 58 58 50 Q58 62 64 64 Q70 54 64 34 Z" ${lit(c)}/>`,
+  telekinetic: c => glow('M64 50 V36 M58 42 L64 36 L70 42 M64 70 V84 M58 78 L64 84 L70 78 M54 60 H40 M46 54 L40 60 L46 66 M74 60 H88 M82 54 L88 60 L82 66', c, 2.8),
+  transformation: c => glow('M46 56 A18 18 0 0 1 80 50 M80 50 L82 40 M80 50 L70 48 M82 64 A18 18 0 0 1 48 70 M48 70 L46 80 M48 70 L58 72', c, 3),
+};
+const ringMana = c => `<circle cx="64" cy="60" r="38" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="14 5 3 5" filter="url(#neon)"/>
+${Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4, x = (64 + 44 * Math.cos(a)).toFixed(1), y = (60 + 44 * Math.sin(a)).toFixed(1); return `<circle cx="${x}" cy="${y}" r="2.2" ${lit(c)}/>`; }).join('')}`;
+const ringPhysical = c => `<circle cx="64" cy="60" r="40" ${line(c, 2.5)}/><circle cx="64" cy="60" r="34" fill="none" stroke="${c}" stroke-width="1.5" filter="url(#neon)"/>`;
+const spellCircle = (kind, type) => {
+  const c = SPELL_COLOR[MANIPULATION_SUBKINDS.includes(kind) ? 'manipulation' : kind];
+  return [c, `<circle cx="64" cy="60" r="46"/><circle cx="64" cy="60" r="31" ${hole}/>
+${type === 'mana' ? ringMana(c) : ringPhysical(c)}${spellGlyph[kind](c)}${caption(`${kind === 'transformation' ? 'transform' : kind} ${type === 'mana' ? '◦' : '•'}`)}`];
+};
+export const SPELL_ICONS = Object.fromEntries(SPELL_KINDS.flatMap(k => SPELL_TYPES.map(t => [`spell-${k}-${t}`, spellCircle(k, t)])));
+
 /** Every icon as `{ file, text }`. */
 export function render() {
-  const files = Object.entries({ ...ICONS, ...FIREARM_ICONS, ...WEAPON_ICONS, ...IMPLANT_ICONS, ...DRUG_ICONS }).map(([name, [neon, body]]) => ({ file: `${name}.svg`, text: svg(neon, body) }));
+  const files = Object.entries({ ...ICONS, ...FIREARM_ICONS, ...WEAPON_ICONS, ...IMPLANT_ICONS, ...DRUG_ICONS, ...SPELL_ICONS }).map(([name, [neon, body]]) => ({ file: `${name}.svg`, text: svg(neon, body) }));
   // Bullets in a colour per ammunition type (TODO 178): the same drawing with its orange swapped.
   for (const base of BULLET_ICONS) {
     for (const [type, color] of Object.entries(AMMO_TYPE_COLOR)) {

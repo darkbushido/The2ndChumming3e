@@ -5946,4 +5946,25 @@ export const MUTANTS = [
     was:    'a pictures migration that replaces a drug picture the GM chose',
     impl:   item => (item?.type === 'drug' ? { img: 'systems/The2ndChumming3e/styles/icons/x.svg' } : null),
   },
+  {
+    id:     'spell-ignores-mana-physical',
+    suite:  'spell-icons',
+    module: '../scripts/data/spell-icons.mjs', klass: 'SpellIcons', method: 'iconOf',
+    was:    'TODO 186 draft: one circle per category, so a Manabolt and a Powerbolt looked the same',
+    impl:   item => (item?.type === 'spell' ? `spell-${String(item.system?.category ?? '').trim().toLowerCase() || 'manipulation'}-physical` : null),
+  },
+  {
+    id:     'spell-case-sensitive-category',
+    suite:  'spell-icons',
+    module: '../scripts/data/spell-icons.mjs', klass: 'SpellIcons', method: 'iconOf',
+    was:    'a category compared as written ("Combat" ≠ "combat"), so every shipped spell fell to the plain circle',
+    impl:   item => (item?.type === 'spell' ? `spell-${['combat', 'detection', 'health', 'illusion'].includes(item.system?.category) ? item.system.category : 'manipulation'}-${/^mana/i.test(item.system?.type ?? '') ? 'mana' : 'physical'}` : null),
+  },
+  {
+    id:     'spell-migration-overwrites-chosen-picture',
+    suite:  'spell-icons',
+    module: '../scripts/data/spell-icons.mjs', klass: 'SpellIcons', method: 'fixItem',
+    was:    'a pictures migration that replaces a spell picture the GM chose',
+    impl:   item => (item?.type === 'spell' ? { img: 'systems/The2ndChumming3e/styles/icons/x.svg' } : null),
+  },
 ];
