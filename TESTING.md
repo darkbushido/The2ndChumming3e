@@ -4329,12 +4329,13 @@ Automated: `npx playwright test tests/e2e/item-icons.spec.mjs` (the implant test
 - [x] The **Firearms** packs: every gun shows its class silhouette (pistols by size, SMG, assault rifle, sniper, shotgun,
       MGs, minigun, launchers) — not the painted firearms texture. · maintainer, 2026-12-04
 - [x] The **medium/heavy MG** is the redrawn tripod gun with a finned barrel and a belt into a box. · maintainer, 2026-12-04
-- [ ] Make a world firearm, category **Carb** → it shows the short **carbine** with a wire stock; category **VHP** → the long
+- [x] Make a world firearm, category **Carb** → it shows the short **carbine** with a wire stock; category **VHP** → the long
       **very heavy pistol**. Change the category back to AsRf/HPist → the picture follows (it is still stock).
   - ✗ Looks wrong (maintainer, 2026-12-04): the simple art style isn't distinctive — the carbine silhouette could be several things.
   - Redrawn (branch `claude/firearm-redraw`): the carbine is a short rifle — adjustable stock, top rail and red-dot, curved
     magazine, vented handguard, flash hider; the very heavy pistol is a big-bore **revolver** (fluted cylinder, ribbed barrel,
     wide muzzle). Re-walk this box. The light MG, laser rifle and sniper stock were redrawn too (TODO 354).
+  - ✓ Accepted after the redraw (maintainer, 2026-12-04): good enough for 0.10.0; some art still looks odd, no concrete fix in mind. No pack weapon uses Carb or VHP — the four "Carbine"-named weapons are SptR/SMG by the book and keep their own icons.
 - [ ] An owned carbine still on the assault-rifle picture switches after one reload; a picture you chose stays.
   - Agent, 2026-12-04 (main 3f1f72b2): no owned cyberware/bioware/drug/spell/firearm in the test world is left on an old texture; the "picture you chose stays" half is not walked.
 
