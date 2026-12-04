@@ -90,7 +90,7 @@ export async function run(t) {
   const item = read('scripts/documents/SR3EItem.js');
   const main = read('scripts/sr3e.js');
   const led  = read('scripts/SR3EActionLedger.js');
-  // TODO 381: activeFor searched only game.combat (the combat THIS client views) — a player viewing another
+  // TODO 350: activeFor searched only game.combat (the combat THIS client views) — a player viewing another
   // encounter had every action silently uncharged. With no combat given it now tries every started combat.
   {
     const { SR3EActionLedger } = await import('../scripts/SR3EActionLedger.js');
@@ -101,7 +101,7 @@ export async function run(t) {
     const was = globalThis.game;
     globalThis.game = { combat: other, combats: { contents: [other, ours] } };
     try {
-      t.is('the acting combatant is found in a combat this client is not viewing (TODO 381)', SR3EActionLedger.activeFor(actor), cbt);
+      t.is('the acting combatant is found in a combat this client is not viewing (TODO 350)', SR3EActionLedger.activeFor(actor), cbt);
       globalThis.game = { combat: other, combats: { contents: [other] } };
       t.is('…and nobody when it is not their phase anywhere', SR3EActionLedger.activeFor(actor), null);
       t.is('an explicit combat is still the only one asked', SR3EActionLedger.activeFor(actor, other), null);

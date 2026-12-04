@@ -3900,7 +3900,7 @@ export const MUTANTS = [
     id:     'ledger-only-viewed-combat',
     suite:  'action-economy',
     module: '../scripts/SR3EActionLedger.js', klass: 'SR3EActionLedger', method: 'activeFor',
-    was:    'charges looked only at game.combat, the combat the rolling client happened to view — with two encounters in the world every action of a player went uncharged (TODO 381, found by tests/e2e/action-ledger.spec.mjs, 2026-12-04)',
+    was:    'charges looked only at game.combat, the combat the rolling client happened to view — with two encounters in the world every action of a player went uncharged (TODO 350, found by tests/e2e/action-ledger.spec.mjs, 2026-12-04)',
     impl:   (actor, combat = globalThis.game.combat) => {
       if (!actor || !combat?.started) return null;
       const cur = combat.combatant;

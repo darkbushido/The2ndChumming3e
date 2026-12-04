@@ -33,7 +33,7 @@ export class SR3EActionLedger {
 
   /**
    * The active combatant, if it is this actor (linked by actor, or by token for an unlinked one).
-   * ⚠ With no combat given, every started combat is searched, the viewed one first (TODO 381): `game.combat` is
+   * ⚠ With no combat given, every started combat is searched, the viewed one first (TODO 350): `game.combat` is
    * the combat THIS client is viewing, so with two encounters in the world a player looking at the other one
    * had every action silently uncharged.
    */
