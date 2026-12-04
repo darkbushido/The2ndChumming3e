@@ -298,7 +298,7 @@
       "_id": "0bfe806e68a3e738",
       "name": "Telephone",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-comm.svg",
       "system": {
         "cyberwareCategory": "Communications",
         "essenceCost": 0.5,
@@ -531,7 +531,7 @@
       "_id": "78bf795b4cb92285",
       "name": "Datajack",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,
@@ -704,7 +704,7 @@
       "_id": "ce7383318befa74b",
       "name": "Memory (300 Mps)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 1,
@@ -778,7 +778,7 @@
       "_id": "dfb5e269e3c9cd67",
       "name": "Eyes, Opticam",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.5,
@@ -884,7 +884,7 @@
       "_id": "e28331db1de012d1",
       "name": "Eyes, Cyber Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,

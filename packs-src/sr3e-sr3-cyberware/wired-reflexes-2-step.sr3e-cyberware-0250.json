@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0250",
     "name": "Wired Reflexes [2](step)",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
     "system": {
       "cyberwareCategory": "Bodyware",
       "essenceCost": 3.2,

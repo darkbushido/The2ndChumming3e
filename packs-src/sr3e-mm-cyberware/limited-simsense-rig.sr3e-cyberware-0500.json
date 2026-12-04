@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0500",
     "name": "Limited Simsense Rig",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
     "system": {
       "cyberwareCategory": "Headware",
       "essenceCost": 0.1,

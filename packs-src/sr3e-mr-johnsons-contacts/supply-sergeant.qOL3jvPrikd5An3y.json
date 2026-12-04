@@ -592,7 +592,7 @@
       "_id": "907208111fae8559",
       "name": "Memory (150 Mps)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.5,
@@ -631,7 +631,7 @@
       "_id": "935cb18d180f702f",
       "name": "Eyes, Disp Link",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,
@@ -702,7 +702,7 @@
       "_id": "a7d2eba4b41407fc",
       "name": "Datajack",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,

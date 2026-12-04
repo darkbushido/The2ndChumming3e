@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0239",
     "name": "Personal Smartlink Safety(SmrtLnk) 1",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
     "system": {
       "cyberwareCategory": "Bodyware",
       "essenceCost": 0,

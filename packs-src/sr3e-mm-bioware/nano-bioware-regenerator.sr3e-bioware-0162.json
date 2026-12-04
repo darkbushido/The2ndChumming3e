@@ -4,7 +4,7 @@
     "_id": "sr3e-bioware-0162",
     "name": "Nano Bioware Regenerator->",
     "type": "bioware",
-    "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/bio-dna.svg",
     "system": {
       "biowareCategory": "Nanoware",
       "grade": "Exotic",

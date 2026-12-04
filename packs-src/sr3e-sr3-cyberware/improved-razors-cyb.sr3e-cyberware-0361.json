@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0361",
     "name": "+Improved Razors(CYB)",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/melee-cyber.svg",
     "system": {
       "cyberwareCategory": "Cyberweapons",
       "essenceCost": 0,

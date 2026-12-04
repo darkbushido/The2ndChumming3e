@@ -584,7 +584,7 @@
       "_id": "65b4dad58c73f64f",
       "name": "Muscle Replacement [2]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-torso.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 2,
@@ -1066,7 +1066,7 @@
       "_id": "e0128f53b2d86af3",
       "name": "Smartlink II",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.5,
@@ -1105,7 +1105,7 @@
       "_id": "e70e789094375240",
       "name": "Wired Reflexes [1]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 2,

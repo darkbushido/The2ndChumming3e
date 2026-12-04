@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0922",
     "name": "CybDeck Novatech Slimcase-10 1",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
     "system": {
       "cyberwareCategory": "Matrixware",
       "essenceCost": 3.2,

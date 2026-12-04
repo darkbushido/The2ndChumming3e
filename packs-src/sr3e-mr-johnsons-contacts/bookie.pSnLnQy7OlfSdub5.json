@@ -373,7 +373,7 @@
       "_id": "098b205a091ad136",
       "name": "Telephone",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-comm.svg",
       "system": {
         "cyberwareCategory": "Communications",
         "essenceCost": 0.5,
@@ -482,7 +482,7 @@
       "_id": "6e1a36b7ef17a9f7",
       "name": "Datajack",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,
@@ -816,7 +816,7 @@
       "_id": "e989e4b2dc09f714",
       "name": "Memory (150 Mps)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.5,

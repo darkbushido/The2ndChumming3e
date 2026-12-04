@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-1009",
     "name": "Orientation System",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
     "system": {
       "cyberwareCategory": "Senseware",
       "essenceCost": 0.25,

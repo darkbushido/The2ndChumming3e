@@ -34,13 +34,13 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**82 open.** 269 done — see [TODO-DONE.md](TODO-DONE.md).
+**81 open.** 270 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137) |
-| 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[185](#185) Bioware and cyberware: an icon that shows what the implant is<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
+| 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
@@ -715,12 +715,6 @@ icon; #104 stays for full art. Seats and class already exist as data — derive 
 
 Suggested: a Shadowplan-style monk meditating, radiating an aura. The current art "doesn't make sense".
 Consider a tint or glyph per power group (physical, combat, perception, mental) so a list is scannable.
-
-## 185. Bioware and cyberware: an icon that shows what the implant is
-
-Keep the style, but show the thing: **muscle** → a cluster of muscle fibres; an **organ** → a stylised
-organ (liver, kidney, lung, heart…); cyberware by location and function (eye, ear, arm, leg, skull,
-datajack, spine…). Both types are "bland" today.
 
 ## 186. Spells: a mystic circle, colour-coded to what the spell does
 

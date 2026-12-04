@@ -4,7 +4,7 @@
     "_id": "sr3e-bioware-0173",
     "name": "Body Modified Limit Increase    1",
     "type": "bioware",
-    "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/bio-muscle.svg",
     "system": {
       "biowareCategory": "Genetech",
       "grade": "Exotic",

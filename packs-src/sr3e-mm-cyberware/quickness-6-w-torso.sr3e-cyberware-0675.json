@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0675",
     "name": "Quickness [6] w/Torso",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-torso.svg",
     "system": {
       "cyberwareCategory": "Cyberlimbs",
       "essenceCost": 0.45,

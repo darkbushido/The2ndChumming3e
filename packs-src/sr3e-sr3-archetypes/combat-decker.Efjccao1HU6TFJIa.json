@@ -355,7 +355,7 @@
       "_id": "3DPFOl4NDdrymunh",
       "name": "Wired Reflexes",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 2,
@@ -470,7 +470,7 @@
       "_id": "4kVHg8jyciHSJC4j",
       "name": "Strength Enhancement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Cyberlimbs",
         "essenceCost": 0,
@@ -690,7 +690,7 @@
       "_id": "FY5h27kqIaodu2bd",
       "name": "Memory",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.66,
@@ -728,7 +728,7 @@
       "_id": "FjvV11IAfgYzOT4t",
       "name": "Spur, Retractable (Cyberlimb)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Cyberlimb Mods",
         "essenceCost": 0,
@@ -872,7 +872,7 @@
       "_id": "JZczMVgYWUCAVk4S",
       "name": "Datajack",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,
@@ -1013,7 +1013,7 @@
       "_id": "TsC23yJq0WBA1nul",
       "name": "Radio",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-comm.svg",
       "system": {
         "cyberwareCategory": "Communications",
         "essenceCost": 0.75,
@@ -1221,7 +1221,7 @@
       "_id": "VO69skIMNKAjt0tY",
       "name": "Smartlink (Cyberlimb)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Cyberlimb Mods",
         "essenceCost": 0.25,
@@ -1359,7 +1359,7 @@
       "_id": "k3SHufKsCwU5Ix9o",
       "name": "Reflex Trigger",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.2,
@@ -1437,7 +1437,7 @@
       "_id": "kvhFsdoROsSxp1VS",
       "name": "Obvious Cyberarm",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Cyberlimbs",
         "essenceCost": 1,
@@ -1510,7 +1510,7 @@
       "_id": "opihOMo3Mn7U5BlI",
       "name": "Datajack",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,

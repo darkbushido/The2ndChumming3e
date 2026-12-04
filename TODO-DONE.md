@@ -8285,6 +8285,19 @@ generator uses the grenade icon. Foundry step: TESTING.md §42.
 Still open: **the live check** (§42, after `packs:install`), and **vehicle weapons "by mount"** — the data has no
 mount field (`VehicleWeaponData` carries `weaponType` only), so today the icon follows the kind, not the mount.
 
+## 185. ✅ Bioware and cyberware: an icon that shows what the implant is — **DONE 2026-12-04 (branch claude/unruffled-jang-9d2860)**
+
+Keep the style, but show the thing: **muscle** → a cluster of muscle fibres; an **organ** → a stylised
+organ (liver, kidney, lung, heart…); cyberware by location and function (eye, ear, arm, leg, skull,
+datajack, spine…). Both types are "bland" today.
+
+**Done:** `scripts/data/implant-icons.mjs` (`ImplantIcons.iconOf`) picks one of 19 icons drawn by
+`tools/build-item-icons.mjs` (`IMPLANT_ICONS`, cyan cyberware, pink bioware): cyber eye, ear, comms, arm,
+leg, skull, datajack, spine, torso (cyberweapons reuse the claws); bio muscle, heart, lung, liver, kidney,
+brain, gland, eye, skin, DNA. Packs restocked (`tools/apply-item-icons.mjs`), owned copies by a 0.10.0
+migration (stock pictures only). Tests `tests/implant-icons.test.mjs`, 3 mutants, TESTING §117,
+`tests/e2e/item-icons.spec.mjs`.
+
 ## 188. ✅ Rated equipment: rethink "each item × the number of ratings" — **for the next release** · superseded by #261/#319 (level is the rating)
 
 Much equipment has a rating, and the system currently shows/costs each item × its rating. The maintainer

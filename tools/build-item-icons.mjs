@@ -28,7 +28,7 @@ export const OUT = join(ROOT, 'styles', 'icons');
 
 /* ── The style ─────────────────────────────────────────────────────────────────────────────── */
 
-export const NEON = { ammo: '#ff962d', money: '#ff962d', tech: '#78f0ff', magic: '#c38bff', medical: '#5dffa0', boom: '#ff962d', armor: '#8fb4ff', melee: '#ff5d6c' };
+export const NEON = { ammo: '#ff962d', money: '#ff962d', tech: '#78f0ff', magic: '#c38bff', medical: '#5dffa0', boom: '#ff962d', armor: '#8fb4ff', melee: '#ff5d6c', bio: '#ff7aa8' };
 export const BODY = '#35363b', RIM = '#64656a', HOLE = '#131416';
 export const GRID = Array.from({ length: 7 }, (_, i) => 16 * (i + 1)).map(p => `M${p} 0V128M0 ${p}H128`).join('');
 
@@ -587,9 +587,99 @@ export const WEAPON_ICONS = {
   'vehicle-weapon-arm': [M, `${fit(.86, vArm)}${caption('mechanical arm')}`],
 };
 
+/* ── Cyberware and bioware (TODO 185): the implant itself ───────────────────────────────────── */
+
+const C = NEON.tech, P = NEON.bio;
+/** An almond eye with an iris: the cyber one has a ringed lens, the bio one a slit pupil. */
+const eyeShape = `<path d="M10 60 Q64 14 118 60 Q64 106 10 60 Z"/>`;
+const cyEye = `${eyeShape}<circle cx="64" cy="60" r="24" ${hole}/><circle cx="64" cy="60" r="22" ${line(C, 3)}/>
+<circle cx="64" cy="60" r="12" fill="none" stroke="${RIM}" stroke-width="2"/><circle cx="64" cy="60" r="6" ${lit(C)}/>
+${rule('M42 60 H52 M76 60 H86 M64 38 V48 M64 72 V82', 1.5)}${glow('M118 60 H126 M10 60 H2', C, 2)}`;
+const cyEar = `<path d="M56 14 Q104 10 106 54 Q106 76 90 86 Q80 94 78 104 Q74 116 58 112 Q44 106 50 92 Q56 82 66 76 Q80 66 80 52 Q80 38 66 36 Q54 36 52 48 Q50 56 42 56 Q34 54 36 42 Q40 16 56 14 Z"/>
+<circle cx="66" cy="52" r="5" ${hole}/>${glow('M58 24 Q94 22 94 54 Q94 70 80 80', C, 2.5)}
+${glow('M28 50 Q22 64 28 78 M16 44 Q8 64 16 84', C, 2.5)}`;
+const cyArm = `${limb('M28 22 L44 64', 16)}${limb('M44 64 L94 80', 14)}
+<circle cx="28" cy="22" r="13"/><circle cx="28" cy="22" r="4" ${hole}/><circle cx="44" cy="64" r="11"/><circle cx="44" cy="64" r="4" ${hole}/>
+<path d="M92 70 H110 Q118 72 118 80 V88 Q118 94 110 94 H92 Z"/>${rule('M100 74 H116 M100 82 H116 M100 90 H116', 1.5)}
+${glow('M54 70 L88 80', C, 2.5)}${glow('M32 32 L42 56', C, 2)}`;
+const cyLeg = `<circle cx="56" cy="16" r="11"/>${limb('M56 18 L62 58', 16)}${limb('M62 62 L58 96', 13)}
+<circle cx="62" cy="60" r="10"/><circle cx="62" cy="60" r="4" ${hole}/><circle cx="56" cy="16" r="4" ${hole}/>
+<path d="M48 94 H84 Q92 94 92 102 V106 H48 Z"/>${glow('M64 68 L60 90', C, 2.5)}${glow('M58 26 L61 50', C, 2)}`;
+const cySkull = `<path d="M64 12 Q102 12 104 50 Q104 66 92 72 V86 H36 V72 Q24 66 24 50 Q26 12 64 12 Z"/>
+<ellipse cx="49" cy="54" rx="10" ry="9" ${hole}/><ellipse cx="79" cy="54" rx="10" ry="9" ${hole}/><path d="M64 62 L58 74 H70 Z" ${hole}/>
+<rect x="40" y="84" width="48" height="16" rx="4"/>${rule('M48 86 V98 M56 86 V98 M64 86 V98 M72 86 V98 M80 86 V98', 1.5)}
+${glow('M64 14 V30 H84 V40', C, 2.5)}<circle cx="79" cy="54" r="3" ${lit(C)}/>`;
+const cyJack = `<circle cx="56" cy="54" r="36"/><circle cx="56" cy="54" r="22" ${hole}/><circle cx="56" cy="54" r="22" ${line(C, 3)}/>
+${[0, 1, 2, 3, 4, 5].map(i => { const a = i * Math.PI / 3; return dot((56 + 12 * Math.cos(a)).toFixed(1), (54 + 12 * Math.sin(a)).toFixed(1), 2.4); }).join('')}
+<circle cx="56" cy="54" r="4" ${lit(C)}/>${limb('M88 74 Q106 86 116 104', 7)}<rect x="80" y="64" width="16" height="16" rx="3" transform="rotate(30 88 72)"/>
+${glow('M100 84 Q110 92 116 104', C, 2)}`;
+const cySpine = `${glow('M90 12 Q100 58 90 104', C, 2.5)}
+${[0, 1, 2, 3, 4, 5].map(i => { const y = 14 + i * 15; return `<path d="M42 ${y + 4} L30 ${y + 6} V${y + 9} L42 ${y + 9} Z M86 ${y + 4} L98 ${y + 6} V${y + 9} L86 ${y + 9} Z"/><rect x="44" y="${y}" width="40" height="12" rx="5"/><circle cx="64" cy="${y + 6}" r="2.6" ${lit(C)}/>${glow(`M84 ${y + 6} H${90 + (i === 0 || i === 5 ? 2 : 6)}`, C, 1.5)}`; }).join('')}`;
+const cyTorso = `<path d="M30 16 H98 L106 40 L96 102 H32 L22 40 Z"/>
+${rule('M38 48 Q50 54 58 48 M70 48 Q78 54 90 48 M38 62 Q50 68 58 62 M70 62 Q78 68 90 62 M40 76 Q50 82 58 76 M70 76 Q78 82 88 76', 1.5)}
+<rect x="58" y="24" width="12" height="72" rx="3"/>${glow('M64 28 V92', C, 2.5)}${glow('M30 16 H98', C, 2)}`;
+const cyComm = `<rect x="34" y="40" width="60" height="50" rx="10"/><rect x="44" y="50" width="40" height="22" rx="3" ${hole}/>
+${glow('M50 61 L56 55 L62 67 L68 55 L74 67 L78 61', C, 2)}${limb('M80 40 V20', 4)}<circle cx="80" cy="18" r="4" ${lit(C)}/>
+${glow('M94 22 Q102 30 94 38 M100 14 Q114 30 100 46', C, 2.5)}${rule('M46 80 H82', 2)}`;
+
+const bioMuscle = `<rect x="52" y="8" width="24" height="10" rx="4"/><rect x="52" y="98" width="24" height="10" rx="4"/>
+<path d="M64 16 C96 38 96 78 64 100 C32 78 32 38 64 16 Z"/>
+${glow('M64 20 C86 42 86 76 64 96 M64 20 C42 42 42 76 64 96 M64 20 C75 42 75 76 64 96 M64 20 C53 42 53 76 64 96', P, 1.8)}
+${glow('M64 20 V96', P, 1.8)}`;
+const bioHeart = `${limb('M56 36 V14', 9)}${limb('M72 36 Q74 16 92 16', 9)}${limb('M44 42 Q34 26 24 24', 7)}
+<path d="M64 104 C30 86 20 62 28 44 C36 28 56 30 64 46 C72 30 92 28 100 44 C108 62 98 86 64 104 Z"/>
+${glow('M50 52 Q58 72 64 94 M86 54 Q78 72 70 88', P, 2.5)}<circle cx="64" cy="58" r="4" ${lit(P)}/>`;
+const bioLung = `${limb('M64 8 V36', 9)}${limb('M64 36 L50 48', 6)}${limb('M64 36 L78 48', 6)}
+<path d="M56 34 Q28 32 22 70 Q20 102 40 102 Q58 100 58 80 Z"/><path d="M72 34 Q100 32 106 70 Q108 102 88 102 Q70 100 70 80 Z"/>
+${glow('M52 48 L42 62 M42 62 L34 80 M42 62 L48 84 M76 48 L86 62 M86 62 L94 80 M86 62 L80 84', P, 2)}${rule('M64 12 V32', 1.5)}`;
+const bioLiver = `<path d="M14 50 Q26 24 70 26 Q110 28 114 44 Q112 62 86 74 Q58 90 38 84 Q16 76 14 50 Z"/>
+<ellipse cx="52" cy="84" rx="8" ry="11" transform="rotate(-20 52 84)"/>${rule('M72 28 Q68 56 60 82', 2)}
+${glow('M28 56 Q56 48 98 42 M56 50 Q62 64 58 78', P, 2.5)}<circle cx="56" cy="50" r="3.5" ${lit(P)}/>`;
+const bioKidney = `<path d="M58 16 Q24 16 24 60 Q24 104 58 104 Q80 104 78 86 Q70 74 74 60 Q70 46 78 34 Q80 16 58 16 Z"/>
+${limb('M76 60 Q94 64 96 110', 5)}<path d="M66 50 Q58 60 66 70 Q74 66 74 60 Q74 54 66 50 Z" ${hole}/>
+${glow('M46 30 Q34 60 46 90', P, 2.5)}${glow('M66 52 Q62 60 66 68 M74 60 Q86 62 90 74', P, 2)}`;
+const bioBrain = `${limb('M70 86 L78 108', 9)}
+<path d="M64 20 Q102 18 108 54 Q110 80 84 88 Q74 96 64 90 Q54 96 44 88 Q18 80 20 54 Q26 18 64 20 Z"/>
+${rule('M64 22 V88', 2)}
+${glow('M30 50 Q40 40 50 50 Q56 58 48 66 M34 74 Q44 66 54 76 M44 30 Q54 34 52 42 M98 50 Q88 40 78 50 Q72 58 80 66 M94 74 Q84 66 74 76 M84 30 Q74 34 76 42', P, 2.2)}`;
+const bioGland = `<circle cx="50" cy="48" r="19"/><circle cx="78" cy="44" r="17"/><circle cx="64" cy="68" r="19"/>
+${limb('M64 86 V96', 6)}<path d="M64 94 Q73 104 64 110 Q55 104 64 94 Z" ${lit(P)}/>
+${glow('M44 42 Q48 36 54 38 M74 38 Q78 34 84 36 M58 64 Q62 58 68 60', P, 2)}${rule('M56 56 Q62 62 70 58', 1.5)}`;
+const bioEye = `${eyeShape}<circle cx="64" cy="60" r="22" ${lit(P)}/><circle cx="64" cy="60" r="18" fill="${BODY}" stroke="none"/>
+<ellipse cx="64" cy="60" rx="5" ry="16" ${hole}/>${glow('M14 56 Q64 30 114 56', P, 2)}${rule('M20 72 Q64 96 108 72', 1.5)}`;
+const bioSkin = `<path d="M12 42 Q28 34 44 42 Q60 50 76 42 Q92 34 116 42 V104 H12 Z"/>
+<path d="M12 62 Q30 56 48 62 Q66 68 84 62 Q100 56 116 62" fill="none" stroke="${HOLE}" stroke-width="2"/>
+${[[28, 82], [50, 88], [72, 80], [96, 88], [38, 96], [86, 98]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="${RIM}" stroke-width="2"/>`).join('')}
+${glow('M12 42 Q28 34 44 42 Q60 50 76 42 Q92 34 116 42', P, 3)}${glow('M36 40 L32 22 M68 46 L70 26 M98 38 L102 20', P, 1.8)}`;
+const helix = phase => Array.from({ length: 41 }, (_, i) => { const y = 10 + i * 2.4; return `${i ? 'L' : 'M'}${(64 + 26 * Math.sin(i / 40 * 3 * Math.PI + phase)).toFixed(1)} ${y.toFixed(1)}`; }).join(' ');
+const bioDna = `${Array.from({ length: 9 }, (_, k) => { const i = 2 + k * 4.5, y = 10 + i * 2.4, a = 64 + 26 * Math.sin(i / 40 * 3 * Math.PI), b = 64 + 26 * Math.sin(i / 40 * 3 * Math.PI + Math.PI); return `<rect x="${Math.min(a, b).toFixed(1)}" y="${(y - 2.5).toFixed(1)}" width="${Math.abs(a - b).toFixed(1)}" height="5" rx="2"/>`; }).join('')}
+${glow(helix(0), P, 3)}${glow(helix(Math.PI), P, 3)}`;
+
+export const IMPLANT_ICONS = {
+  'cyber-eye': [C, `${fit(.9, cyEye)}${caption('cybereye')}`],
+  'cyber-ear': [C, `${fit(.88, cyEar)}${caption('cyberear')}`],
+  'cyber-arm': [C, `${fit(.88, cyArm)}${caption('cyberarm')}`],
+  'cyber-leg': [C, `${fit(.88, cyLeg)}${caption('cyberleg')}`],
+  'cyber-skull': [C, `${fit(.88, cySkull)}${caption('headware')}`],
+  'cyber-datajack': [C, `${fit(.88, cyJack)}${caption('datajack')}`],
+  'cyber-spine': [C, `${fit(.88, cySpine)}${caption('wired reflexes')}`],
+  'cyber-torso': [C, `${fit(.86, cyTorso)}${caption('bodyware')}`],
+  'cyber-comm': [C, `${fit(.88, cyComm)}${caption('comms')}`],
+  'bio-muscle': [P, `${fit(.86, bioMuscle)}${caption('muscle')}`],
+  'bio-heart': [P, `${fit(.88, bioHeart)}${caption('heart')}`],
+  'bio-lung': [P, `${fit(.86, bioLung)}${caption('lungs')}`],
+  'bio-liver': [P, `${fit(.9, bioLiver)}${caption('liver')}`],
+  'bio-kidney': [P, `${fit(.86, bioKidney)}${caption('kidney')}`],
+  'bio-brain': [P, `${fit(.88, bioBrain)}${caption('brain')}`],
+  'bio-gland': [P, `${fit(.88, bioGland)}${caption('gland')}`],
+  'bio-eye': [P, `${fit(.9, bioEye)}${caption('bio eye')}`],
+  'bio-skin': [P, `${fit(.88, bioSkin)}${caption('skin')}`],
+  'bio-dna': [P, `${fit(.86, bioDna)}${caption('genetech')}`],
+};
+
 /** Every icon as `{ file, text }`. */
 export function render() {
-  const files = Object.entries({ ...ICONS, ...FIREARM_ICONS, ...WEAPON_ICONS }).map(([name, [neon, body]]) => ({ file: `${name}.svg`, text: svg(neon, body) }));
+  const files = Object.entries({ ...ICONS, ...FIREARM_ICONS, ...WEAPON_ICONS, ...IMPLANT_ICONS }).map(([name, [neon, body]]) => ({ file: `${name}.svg`, text: svg(neon, body) }));
   // Bullets in a colour per ammunition type (TODO 178): the same drawing with its orange swapped.
   for (const base of BULLET_ICONS) {
     for (const [type, color] of Object.entries(AMMO_TYPE_COLOR)) {

@@ -34,6 +34,7 @@ import { Ledger } from './data/ledger.mjs';
 import { knownRating } from './data/item-rating.mjs';
 import { AmmoStock } from './data/ammo-stock.mjs';
 import { restockImage, restockActorImage } from './data/item-icons.mjs';
+import { ImplantIcons } from './data/implant-icons.mjs';
 import { PackFixes070 } from './data/pack-corrections-0-7-0.mjs';
 import { SpellBookFixes } from './data/spell-book-fixes.mjs';
 import { ReadyWeapon } from './data/ready-weapon.mjs';
@@ -1014,6 +1015,16 @@ const MIGRATIONS = [
     fixItem: item => VirtualInstructor.fixItem(item),
   },
 
+  {
+    version: '0.10.0',
+    label: 'Cyberware and bioware pictures: the old textures become the drawn implant (eye, arm, datajack, muscle, heart…) (TODO 185)',
+    /**
+     * Foundry embeds items, so the pack pass (`tools/apply-item-icons.mjs`) never reaches the copies already on a
+     * character. Only a STOCK picture moves (`isStockImage` via `restockImage`) — one a GM or player chose is kept.
+     * Idempotent: a switched item already shows the wanted icon and yields null.
+     */
+    fixItem: item => ImplantIcons.fixItem(item, restockImage),
+  },
 ];
 
 /**

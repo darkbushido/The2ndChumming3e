@@ -4,7 +4,7 @@
     "_id": "sr3e-bioware-0008",
     "name": "Chemical Gland GammaScopo",
     "type": "bioware",
-    "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/bio-gland.svg",
     "system": {
       "biowareCategory": "Standard",
       "grade": "Standard",

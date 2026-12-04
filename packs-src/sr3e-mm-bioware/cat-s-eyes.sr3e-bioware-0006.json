@@ -4,7 +4,7 @@
     "_id": "sr3e-bioware-0006",
     "name": "Cat's Eyes",
     "type": "bioware",
-    "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/bio-eye.svg",
     "system": {
       "biowareCategory": "Standard",
       "grade": "Standard",

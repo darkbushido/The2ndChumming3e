@@ -12,6 +12,8 @@
  *   (`styles/icons/matrix/<scheme>/`, `tools/build-matrix-icons.mjs`) by name or IC type. Each icon comes
  *   in two schemes, **hostile** (red, octagonal) and **friendly** (cyan, rounded), so a GM marks a
  *   system by picking the file. IC and hosts start hostile; programs, decks and agents friendly.
+ * - **Cyberware and bioware** get the implant they are (`implant-icons.mjs`, TODO 185): an eye, an arm, a
+ *   datajack… or a muscle, a heart, a liver.
  * - **Every other type** gets its painted texture (`TYPE_ART`) instead of a Foundry core icon.
  *
  * Used by `tools/apply-item-icons.mjs` (the packs), the pack generators, and `sr3e.js` (the type
@@ -21,6 +23,7 @@
  */
 import { AmmoStock } from './ammo-stock.mjs';
 import { ModRatings } from './mod-ratings.mjs';
+import { ImplantIcons } from './implant-icons.mjs';
 
 const SYS = 'systems/The2ndChumming3e/styles';
 export const ICON_DIR = `${SYS}/icons`;
@@ -252,6 +255,7 @@ export function itemIcon(item) {
   if (type === 'firearm') return FIREARM_ICON_OF[sys.category] ? icon(FIREARM_ICON_OF[sys.category]) : null;
   if (type === 'melee') return icon(meleeIcon(name, sys.category));
   if (type === 'projectile' || type === 'thrown') { const kind = thrownIcon(name, sys.category); return kind ? icon(kind) : null; }
+  if (type === 'cyberware' || type === 'bioware') return icon(ImplantIcons.iconOf(item));
   if (type === 'vehicleweapon') { const kind = vehicleWeaponIcon(name, sys.weaponType); return kind ? icon(kind) : null; }
   return null;
 }
@@ -331,5 +335,6 @@ export function allIconNames() {
     ...Object.values(PROJECTILE_ICON_OF), ...THROWN_BY_NAME.map(([, n]) => n),
     ...Object.values(VEHICLE_WEAPON_ICON_OF), ...VEHICLE_WEAPON_BY_NAME.map(([, n]) => n)]) names.add(n);
   for (const base of BULLET_ICONS) for (const type of Object.keys(AMMO_TYPE_COLOR)) names.add(ammoVariant(base, type));
+  for (const n of ImplantIcons.allNames()) names.add(n);
   return [...names];
 }

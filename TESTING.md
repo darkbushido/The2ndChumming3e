@@ -4289,3 +4289,20 @@ Automated: `npx playwright test tests/e2e/calendar.spec.mjs` (GM seat only). By 
    ≤ 2 → the GM is asked *downgrade?*; Cancel leaves it Middle. **💴 Charge** instead → nuyen drops, the 📒 Ledger reads
    *Upkeep: Middle Lifestyle (a month)*.
 8. 📅 **+1 month** a year on, choose **Let it lapse** for DocWagon → the row reads ⛔ *expired since <date>* in red.
+
+## 117. 🦾 Cyberware and bioware icons — the implant itself (TODO 185)
+
+**Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry. A world with a character that
+already carries cyberware and bioware from before this release (the 0.10.0 pictures migration reaches those).
+Automated: `npx playwright test tests/e2e/item-icons.spec.mjs` (the implant tests; GM seat only).
+
+- [ ] **Cyberware** packs: Cybereyes and every *Eyes, …* option show the cyan **eye**; Cyberears the **ear**; a Radio or
+      Commlink the **comms** box; a Datajack, Chipjack or Vehicle Control Rig the **datajack** socket; an Encephalon the
+      **skull**; Wired Reflexes and Move-by-Wire the **spine**; Bone Lace and Dermal Plating the **torso**; an Obvious
+      Cyberarm the **arm**, a Cyberleg or Cyberskates the **leg**; Hand Razors the red **cyber weapon** claws.
+- [ ] **Bioware** packs (pink): Muscle Augmentation/Toner the **muscle** fibres; Synthacardium the **heart**; Tracheal
+      Filter the **lungs**; Toxin Extractor the **liver**; Nephritic Screen the **kidney**; Adrenal Pump the **gland**;
+      Cat's Eyes the **bio eye**; Orthoskin the **skin**; Cerebral Booster the **brain**; a Genetech treatment the **DNA** helix.
+- [ ] An archetype from *Characters*: its implants show these icons on the sheet's Cyberware/Bioware lists.
+- [ ] An **owned** implant still on the old cyberware/bioware texture switches after one reload; one whose picture you
+      chose yourself does **not** change. `game.sr3e.SR3EMigrations.force()` a second time changes nothing.

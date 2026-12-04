@@ -335,7 +335,7 @@
       "_id": "0a2WabYEptXSPx74",
       "name": "Datajack",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,
@@ -373,7 +373,7 @@
       "_id": "155V7p2BDAtwkLEC",
       "name": "Ear Hearing Amplification",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.2,
@@ -446,7 +446,7 @@
       "_id": "2OtGUsP3Ad9AY3xg",
       "name": "Eyes, Disp Link",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,
@@ -522,7 +522,7 @@
       "_id": "2yW7OQ93DfcLlsoE",
       "name": "Spur, Retractable (Cyberlimb)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Cyberlimb Mods",
         "essenceCost": 0,
@@ -562,7 +562,7 @@
       "_id": "3SCyGOaSNzW7ndgG",
       "name": "Reaction Enhancer",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.3,
@@ -739,7 +739,7 @@
       "_id": "6b3DHp5SZR0IhAnZ",
       "name": "Dermal Plating",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-torso.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.5,
@@ -778,7 +778,7 @@
       "_id": "9le0w7aBvGlgng3U",
       "name": "Wired Reflexes",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 3,
@@ -818,7 +818,7 @@
       "_id": "9vN83ixC0Tz0IEI7",
       "name": "Pair Obvious Cyberarms",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Cyberlimbs",
         "essenceCost": 2,
@@ -892,7 +892,7 @@
       "_id": "FUmQHXrHNx5VTurI",
       "name": "Eyes, Thermographic",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -1154,7 +1154,7 @@
       "_id": "O890wTDbQa11NSrl",
       "name": "Ear Dampener",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.1,
@@ -1192,7 +1192,7 @@
       "_id": "QIYmW6Z23sQBDcly",
       "name": "Eyes, Low-Light",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -1301,7 +1301,7 @@
       "_id": "U2j7IN0V70uPcsgG",
       "name": "Smartlink (Cyberlimb)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Cyberlimb Mods",
         "essenceCost": 0.25,
@@ -1619,7 +1619,7 @@
       "_id": "Zhl5nM0KPelkQ63s",
       "name": "Eyes, Protective Covers",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0,
@@ -1658,7 +1658,7 @@
       "_id": "aFvbb2D4khoLZEDM",
       "name": "Eyes, Cyber Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -1696,7 +1696,7 @@
       "_id": "aOTRw6o9Ygtgtp7Q",
       "name": "Strength Enhancement [3] (Pair)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Cyberlimbs",
         "essenceCost": 0,
@@ -2049,7 +2049,7 @@
       "_id": "iX66GDBk315cMbti",
       "name": "Spur, Retractable (Cyberlimb)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Cyberlimb Mods",
         "essenceCost": 0,
@@ -2089,7 +2089,7 @@
       "_id": "lOXHK3Zjzh13iojg",
       "name": "Eyes, Flare Compensation",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,

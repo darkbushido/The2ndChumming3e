@@ -5881,4 +5881,25 @@ export const MUTANTS = [
     was:    'TODO 310 migration that reprices every chip, wiping a GM own price',
     impl:   item => (/^Virt Instr/.test(item?.name ?? '') && item?.type === 'gear' ? { 'system.cost': 1 } : null),
   },
+  {
+    id:     'implant-name-beats-location-category',
+    suite:  'implant-icons',
+    module: '../scripts/data/implant-icons.mjs', klass: 'ImplantIcons', method: 'iconOf',
+    was:    'TODO 185 draft: the name was read before the Eyeware category, so "Eye, Datajack" showed a datajack',
+    impl:   item => (item?.type === 'cyberware' ? (/jack/i.test(item.name) ? 'cyber-datajack' : 'cyber-torso') : item?.type === 'bioware' ? 'bio-gland' : null),
+  },
+  {
+    id:     'implant-all-one-icon',
+    suite:  'implant-icons',
+    module: '../scripts/data/implant-icons.mjs', klass: 'ImplantIcons', method: 'iconOf',
+    was:    'before TODO 185: every implant one bland picture — cyberware a torso, bioware a gland, whatever it was',
+    impl:   item => (item?.type === 'cyberware' ? 'cyber-torso' : item?.type === 'bioware' ? 'bio-gland' : null),
+  },
+  {
+    id:     'implant-migration-overwrites-chosen-picture',
+    suite:  'implant-icons',
+    module: '../scripts/data/implant-icons.mjs', klass: 'ImplantIcons', method: 'fixItem',
+    was:    'a pictures migration that sets every implant to its icon, replacing a picture the GM chose',
+    impl:   item => (item?.type === 'cyberware' || item?.type === 'bioware' ? { img: 'systems/The2ndChumming3e/styles/icons/x.svg' } : null),
+  },
 ];

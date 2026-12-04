@@ -374,7 +374,7 @@
       "_id": "244c3c6bfc85d0eb",
       "name": "Mnemonic Enhancer[2]",
       "type": "bioware",
-      "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/bio-brain.svg",
       "system": {
         "biowareCategory": "Cultured",
         "grade": "Cultured",
@@ -599,7 +599,7 @@
       "_id": "8445de842c64a9ee",
       "name": "Memory (300 Mps)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 1,
@@ -673,7 +673,7 @@
       "_id": "8a7f36abf05f0019",
       "name": "Eyes, Cyber Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -712,7 +712,7 @@
       "_id": "9f4a876f5d45bfd1",
       "name": "Eyes, Microscopic Vision",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,
@@ -848,7 +848,7 @@
       "_id": "a31f22ac3f7a18d0",
       "name": "Cerebral Booster[1]",
       "type": "bioware",
-      "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/bio-brain.svg",
       "system": {
         "biowareCategory": "Cultured",
         "grade": "Cultured",
@@ -960,7 +960,7 @@
       "_id": "cee36a8f1bf67ae7",
       "name": "Eyes, Image Link",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -999,7 +999,7 @@
       "_id": "d01bd52576363947",
       "name": "Clean Metabolism",
       "type": "bioware",
-      "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/bio-liver.svg",
       "system": {
         "biowareCategory": "Cosmetic",
         "grade": "Exotic",
@@ -1119,7 +1119,7 @@
       "_id": "f8539b4a1d64e368",
       "name": "Datajack",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,

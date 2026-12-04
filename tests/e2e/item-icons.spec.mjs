@@ -1,6 +1,6 @@
 /**
- * Item icons as Foundry shows them — TODO 178 (ammunition tint and clip art) and TODO 182 (weapon icons by
- * kind), TESTING §42. Needs the packs installed (`npm run packs:install`, Foundry closed).
+ * Item icons as Foundry shows them — TODO 178 (ammunition tint and clip art), TODO 182 (weapon icons by
+ * kind), TESTING §42, and TODO 185 (cyberware and bioware: the implant itself), TESTING §117. Needs the packs installed (`npm run packs:install`, Foundry closed).
  *
  * The data half: every melee, projectile, vehicle-weapon and ammunition entry in the INSTALLED packs carries
  * the picture `itemIcon` picks for it — the same function the unit suite checks against packs-src, so a
@@ -16,6 +16,8 @@ const KINDS = {
   projectile:    ['sr3e-sr3-projectiles', 'sr3e-cc-projectiles'],
   vehicleweapon: ['sr3e-sr3-vehicle-weapons', 'sr3e-fra-vehicle-weapons', 'sr3e-r3-vehicle-weapons', 'sr3e-twl-vehicle-weapons'],
   ammunition:    ['sr3e-sr3-ammunition', 'sr3e-cc-ammunition', 'sr3e-mm-ammunition'],
+  cyberware:     ['sr3e-sr3-cyberware', 'sr3e-mm-cyberware', 'sr3e-cc-cyberware', 'sr3e-tss-cyberware'],   // TODO 185
+  bioware:       ['sr3e-mm-bioware', 'sr3e-sota-bioware', 'sr3e-tss-bioware'],
 };
 
 /** §42's named examples: [pack, name pattern, icon file stem]. */
@@ -167,5 +169,72 @@ test.describe('item icons in the installed packs (TODO 178, 182)', () => {
       await deleteActors(page, [a.id]);
     }
   });
-});
 
+  // TESTING §117 (TODO 185): the named implants, served, on one board.
+  const IMPLANTS = [
+    ['sr3e-sr3-cyberware', /^Datajack$/, 'cyber-datajack'],
+    ['sr3e-sr3-cyberware', /^Wired Reflexes/, 'cyber-spine'],
+    ['sr3e-sr3-cyberware', /^Bone Lace, Titanium/, 'cyber-torso'],
+    ['sr3e-sr3-cyberware', /^Obvious Cyberarm/, 'cyber-arm'],
+    ['sr3e-sr3-cyberware', /^Hand Razors/, 'melee-cyber'],
+    ['sr3e-mm-bioware', /^Muscle Toner/, 'bio-muscle'],
+    ['sr3e-mm-bioware', /^Synthacardium/, 'bio-heart'],
+    ['sr3e-mm-bioware', /^Tracheal Filter/, 'bio-lung'],
+    ['sr3e-mm-bioware', /^Cerebral Booster/, 'bio-brain'],
+  ];
+  test('§117 cyberware and bioware examples — icon path, and the file is served', async ({ janitor }) => {
+    const page = janitor.page;
+    const board = [];
+    for (const [pack, re, want] of IMPLANTS) {
+      const docs = await packDocs(page, pack);
+      expect(docs, `${pack} installed`).not.toBeNull();
+      const doc = docs.find(d => re.test(d.name));
+      expect(doc, `${re} in ${pack}`).toBeTruthy();
+      expect(stem(doc.img), doc.name).toBe(want);
+      const status = await page.evaluate(async src => (await fetch(src, { method: 'HEAD' })).status, doc.img);
+      expect(status, doc.img).toBe(200);
+      board.push({ label: doc.name, img: doc.img });
+    }
+    const sel = await iconBoard(page, board);
+    await expect(page.locator(sel)).toHaveScreenshot('implant-icons.png', SHOT);
+    await removeBoard(page);
+  });
+
+  test('§117 owned implant: the 0.10.0 pictures migration switches a stock picture and keeps a chosen one', async ({ janitor }) => {
+    const page = janitor.page;
+    await sweepTestActors(page);
+    const tex = 'systems/The2ndChumming3e/styles/textures';
+    const a = await createTestActor(page, {
+      name: '__TEST Implant Icons', withToken: false,
+      items: [
+        { name: 'Obvious Cyberarm', type: 'cyberware', img: `${tex}/cyberware-default.webp`, system: { cyberwareCategory: 'Cyberlimbs' } },
+        { name: 'Muscle Toner', type: 'bioware', img: `${tex}/bioware-default.webp`, system: { biowareCategory: 'Standard' } },
+        { name: 'Datajack', type: 'cyberware', img: 'worlds/test-shadowrun/my-own-jack.png', system: { cyberwareCategory: 'Headware' } },
+      ],
+    });
+    try {
+      await loadModule(page, 'scripts/data/item-icons.mjs', 'icons');
+      await loadModule(page, 'scripts/data/implant-icons.mjs', 'implants');
+      const r = await page.evaluate(async ({ n, tex }) => {
+        const actor = game.actors.getName(n);
+        // Put the stock textures back in case createTestActor's own hooks restocked them already.
+        await actor.items.getName('Obvious Cyberarm').update({ img: `${tex}/cyberware-default.webp` });
+        await actor.items.getName('Muscle Toner').update({ img: `${tex}/bioware-default.webp` });
+        // The entry is module-private: this is its rule verbatim (the unit suite pins the entry to it).
+        const { restockImage } = window.__sr3eMod.icons, { ImplantIcons } = window.__sr3eMod.implants;
+        const m = { version: '0.10.0', fixItem: item => ImplantIcons.fixItem(item, restockImage) };
+        await game.sr3e.SR3EMigrations._applyToActor(m, actor, 'e2e §117');
+        const once = Object.fromEntries(actor.items.map(i => [i.name, i.img]));
+        await game.sr3e.SR3EMigrations._applyToActor(m, actor, 'e2e §117 again');
+        const twice = Object.fromEntries(actor.items.map(i => [i.name, i.img]));
+        return { once, twice };
+      }, { n: '__TEST Implant Icons', tex });
+      expect(stem(r.once['Obvious Cyberarm'])).toBe('cyber-arm');
+      expect(stem(r.once['Muscle Toner'])).toBe('bio-muscle');
+      expect(r.once.Datajack).toBe('worlds/test-shadowrun/my-own-jack.png');
+      expect(r.twice).toEqual(r.once);
+    } finally {
+      await deleteActors(page, [a.id]);
+    }
+  });
+});
