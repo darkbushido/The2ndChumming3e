@@ -3899,7 +3899,7 @@ Second pass (the maintainer's feedback, 2026-11-08):
       ("Not for submarine, boat or ship chassis", R3R p.116).
 - [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Once per vehicle:** add **Turbocharging** → its card says **✓ In cart** (no second copy); a turret or hardpoint says
       **+ Another (1)**.
-- [ ] **Levels:** a rated mod's card says "levels 1-N" where the book sets one (Autonav 1-4, Nitrous 1-6, CMC 1-9); its cart
+- [x] *(walked live 2026-12-04, `vehicle-shop.spec.mjs`; TODO 339 fixed)* **Levels:** a rated mod's card says "levels 1-N" where the book sets one (Autonav 1-4, Nitrous 1-6, CMC 1-9); its cart
       line has **Lv** capped at N ("/N"). Set Autonav Lv 10 → the line turns amber with "Level 10 is over the book's maximum of 4".
       **Datajack Port** has no Lv box.
 - [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Book filter:** with the France Sourcebook off (the default), search the mod shop for **VAUBAN** → nothing. Turn it on
@@ -3951,9 +3951,7 @@ Second pass (the maintainer's feedback, 2026-11-08):
       (`styles/vehicles/top/<art>.webp`), no shadow. Re-saving an existing vehicle leaves its picture alone.
 
 
-**Still open after the 2026-12-03 e2e pass (TODO 297):**
-- **Levels:** walked, but at Lv 10 the cart line says "No design cost printed…" instead of "Level 10 is over the book's
-  maximum of 4" — **TODO 339** (provisional). `vehicle-shop.spec.mjs` pins it as an expected failure.
+**Still open after the e2e passes (2026-12-03/04) — TODO 349:**
 - **Pictures:** for the maintainer's eye (fringe, ground shadow, tail lights).
 - **Rideable seats:** the spec checks the flags only when the Rideable module is active. Seating 4 takes 4 and the 5th
   rider is refused by the module itself: the maintainer, with the module on.
