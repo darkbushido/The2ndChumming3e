@@ -8545,6 +8545,7 @@ Rules check `rules/drones.md`: 46 units not implemented.
 
 ## 234. ✅ Vehicle weapon mounts: hardpoints, firmpoints, fixed mounts — **found in the 0.7.0 rules check, 2026-10-18** · built `442ec55e`
 
+**Live check 2026-12-03 — `tests/e2e/vehicle-mounts.spec.mjs`:** every TESTING §78a step passes live at 08ce8569 (mount points, signature, Weapon Value, the firmpoint warning, the turret's fire-dialog line, the pintle and ring boxes, the orphaned mount, and a personal gun unchanged).
 **SR3 p.307:** hardpoints carry heavy and vehicle weapons (MMG and larger), firmpoints lighter ones; a vehicle's
 **Body** sets how many it can have (a hardpoint takes 2 points); fixed mounts fire in a fixed arc, with recoil
 halved and Signature −1 (rules check `rules/vehicles.md#10`, `#64-67`). The vehicle-mods data has no Legal or RC
@@ -8555,7 +8556,7 @@ vehicle-weapon roll.
 larger) and vehicle weapons on hardpoints only, LMGs and small arms on firmpoints; fixed mounts halve recoil before RC (cancelling
 the heavy doubling); an external mount — or an internal one while its weapon is out — is Signature −1; a personal firearm on a
 fixed mount or turret needs a conversion kit (pintle and ring mounts do not). **Decided:** a weapon links to its mount
-([#265](TODO.md#265)). Next slice after the budget.
+([#265](#265)). Next slice after the budget.
 
 **Built (2026-10-27):** `scripts/data/vehicle-mounts.mjs` (`tests/vehicle-mounts.test.mjs`; mutants `mount-halve-keeps-heavy-double`,
 `mount-halve-rounds-up`, `mount-vehicle-weapon-on-firmpoint`). A firearm or vehicle weapon carries `system.mountId`, picked on
@@ -8568,7 +8569,7 @@ concealed pop-up), an internal mount −1 more while its weapon is out. **A fire
 turrets halve the uncompensated recoil, **rounded down** (the maintainer), and cancel the heavy double (the shotgun burst double
 stays); a pintle gives RC 2 (p.138), a ring RC 6 (p.139), in their own box in the fire dialog, never written back. TESTING.md §78a.
 Missile mounts and launch control systems (p.137) are not weapon mounts here. Vehicle weapons' recoil: [#282](TODO.md#282).
-- **Reversed 2026-10-27 ([#265](TODO.md#265)):** the Signature is APPLIED — the maintainer: "I was wrong, External fixed mounts
+- **Reversed 2026-10-27 ([#265](#265)):** the Signature is APPLIED — the maintainer: "I was wrong, External fixed mounts
   reduce the vehicle's Signature by 1 (SR3 p.307)". The standing −1s reach the rolls through `vehicle-mods.mjs`; the conditional
   ones stay notes.
 
@@ -8909,7 +8910,7 @@ repoint of an existing dead link.
 ## 263. ✅ Mods that attach to armour and change its numbers — **requested 2026-09-28** · built in TODO 276 `acd88d20`
 
 **Request (maintainer):** *"we need some way of attaching mods to an armor that changes the armors
-attributes."* The same request covers weapons ([#264](#264)) and vehicles/drones ([#265](TODO.md#265)). This item
+attributes."* The same request covers weapons ([#264](#264)) and vehicles/drones ([#265](#265)). This item
 builds the shared mechanism, and armour is built first. It is a feature, so it goes on a branch.
 
 **Decided 2026-09-28:**
@@ -8964,6 +8965,78 @@ It starts after #203.
 the `smartgun` / `laserSight` flags are switched on by an installed mod; the free-text `accessories` stays (the maintainer's ruling,
 2026-10-27) and its clear matches are `integral` mods, shown and never counted. Cannon Companion's Firearm Customization (CC p.78
 onward) is [#279](TODO.md#279); the remainders are #276's open list.
+
+## 265. ✅ Mods that attach to vehicles and drones — **requested 2026-09-28** · live-checked by e2e (claude/e2e-vehicles-8856e8)
+
+**Audit 2026-12-02:** Built: budget, mounts, mod effects, nine R3R mods (ef10b195, 442ec55e, 48a29674, 97f83f5c, 63aced89); §78b/§78c walked (be376483). Live check left: TESTING §78. Open: drones.
+
+**Live check 2026-12-03 — `tests/e2e/vehicle-mounts.spec.mjs` (§78a, §78b, §78c) and `vehicle-mods.spec.mjs` (§78):** every figure,
+warning, note, price and the fire dialog's mount line pass live at 08ce8569. be376483 only noted "walked"; it recorded no results, so
+nothing was ticked from it. Closed: the drones and the steps only a human or a real roll can show are [#337](TODO.md#337).
+
+This uses the [#263](#263) mechanism for vehicle and drone customisation from Rigger 3 Revised. The book's
+design and customisation rules are to be read and cited before any code. It is the largest of the
+three and is built last.
+
+**Read (2026-10-27):** R3R *Vehicle Customization* (printed pp.122-150; PDF page = printed + 2). Each modification lists its
+Parts Cost, Availability, equipment, base time / skill test, max rating, **CF Consumed** and **Load Reduction** (p.124); the
+packs carry them as `vehiclemod` `cfCost` / `load`. Weapon mounts p.135-136 ([#234](#234)).
+
+**Decided (the maintainer, 2026-10-27):**
+- **Customization only** — modifying an existing vehicle or drone. R3R's *Vehicle Design* (a chassis and Design Points) is
+  not in this item; it would be its own.
+- **Slices, in order:** the CF / Load budget → weapon mounts ([#234](#234)) → what the mods change (`modifiers` onto the vehicle's
+  numbers).
+- **A weapon LINKS to its mount** (a `mountId` on the weapon item, the mount a `vehiclemod`), not stored inside it — vehicle
+  weapons roll from their own document. A vehicle is already the container (TODO 276's "inside the host" is for items).
+
+**Built — weapon mounts (2026-10-27):** [#234](#234).
+
+**Built — what the mods change (2026-10-27):** `scripts/data/vehicle-mods.mjs` (`tests/vehicle-mods.test.mjs`; mutants
+`vehicle-rated-mod-adds`, `vehicle-ablative-past-body`, `vehicle-armor-handling-rounds-up`, `vehicle-stat-reads-stale-value`).
+The maintainer's rulings, 2026-10-27: **the mods apply** (the rolls read the effective figure) and the typed figure stays the
+vehicle's own, editable; a **rated system gives the higher** of the vehicle's rating and the mod's. Vehicle Armor and Concealed
+Armor +1 a point, +1 Handling (on- and off-road) per full 6 added (R3R pp.131-132; the two together warned); Ablative +2 a level,
+the Armor raised no higher than Body (p.131); Advanced Drone Pilot, Autonav, Sensors, ECM, ECCM (pp.127, 143-147). Prepared into
+`attributes.X.value` / `derived.ew` by `_prepareVehicle`, never saved; every reader goes through `vehicleStat` (source-level test).
+The Stats tab shows "→ N" beside the typed figure; the Mods tab lists what changed and why. TESTING.md §78b.
+- **Fixed in passing:** the budget's Cargo / Load and the mounts' Body read the stored `attributes.X.value`, which no input updates —
+  a GM's edit of Cargo was ignored. They read `base` now.
+- **Added to the packs (2026-10-27, the maintainer: "Drive by wire is on page r3.129 … Turbocharging … r3.126 … Signature …
+  134"):** `tools/add-r3r-vehicle-mods.mjs` writes nine R3R documents the upstream data lacked (sr3e-vehiclemod-0300…0308):
+  Drive-by-Wire, Improved Suspension, Improved Control Surfaces, Off-Road Suspension (p.129-130), Turbocharging/Superconductive
+  Drive (p.126), Active Thermal Masking, Noisemaker Dispenser, Radar-Absorbent Materials (p.134), Thermal Baffles (p.135).
+  What they change is in `vehicle-mods.mjs` (Handling, Speed, Acceleration, Signature, Load — every reader through
+  `vehicleStat`); levels past the book's maximum, drive-by-wire with suspension / control surfaces, turbocharged aircraft and
+  masking past the engine customization are warned. Mutants `vehicle-mount-signature-shown-only`, `vehicle-dbw-split-rounds-down`.
+  The maintainer's rulings, 2026-10-27:
+  - **Signature applies** — mods and the weapon mounts' standing −1s alike ("I was wrong, External fixed mounts reduce the
+    vehicle's Signature by 1 (SR3 p.307)"). Active masking (while it runs) and the noisemaker (once released) are notes.
+  - **Prices are worked out on install** (`VehicleMods.price`; `preCreateItem` fills a blank cost when one lands on a vehicle,
+    and the item sheet shows the price at its level). Not priced, the GM's: a vehicle with no cost, off-road suspension on a
+    transport / tractor (the type field cannot tell them from cars), thermal baffles on a type the table does not name (drones).
+  - **Drive-by-wire's +10% is an editable split on the mod** (`system.dbwSplit`, new field — full restart), taken **after every
+    other change** ("takes place after applying all design options", p.129) and **rounded to the nearest, .5 up**; its Handling
+    −1 is **on- and off-road** ("yes it effects both").
+  - **All nine are Legal** (R3R prints none; `legality-table.mjs`, the maintainer's ruling).
+  - ⚠ **Read as, not ruled:** a turbocharged Speed is warned past 1.5 × the vehicle's own.
+  - Thermal baffles count 3 CF and Body × 50 kg a level in the budget (`PER_POINT`); the noisemaker's 16 CF / 150 kg count, each
+    noisemaker's share is warned for the GM.
+- **Not a number:** CMCs (ignore damage boxes), Nitrous (dice on Accelerating), APPS, crash cages, roll bars,
+  Smart Armor's activation roll, ECD / ED (no vehicle field), Power Amplifier (Flux), State of the Art's Enhanced Sensors (unread).
+
+**Built — the CF / Load budget (2026-10-27):** `scripts/data/vehicle-budget.mjs` (`tests/vehicle-budget.test.mjs`; mutants
+`vehicle-armor-load-once`, `vehicle-unread-as-zero`, `vehicle-seats-include-driver`). The vehicle's Mods tab shows **CF used /
+Cargo** and **Load used / Load** (amber when over) and warns, never refuses (R3R p.124: "no vehicle can exceed its Cargo or Load").
+Over Cargo, the warning offers the passenger room: 1.5 CF a passenger seat, rounded down, at +1 Power to crash damage. Each row
+shows its CF / Load as counted, the printed text in the tooltip. Read: numbers, "Nkg", a bare number as kg, "Body*Nkg",
+"Nkg x Body", "Body^2*Nkg", "N*Armor" (Smart Armor: 3 CF per point of the vehicle's Armor, p.133); "Nkg+Weapon" counts the N and
+reminds the GM the weapon weighs extra (p.136). **Per Armor point** (p.131-132, not in the pack fields): Vehicle Armor's Load,
+Concealed Armor's CF and Load (`PER_POINT`). Unread and named "not counted": the missile mounts' "weight of the missiles" and
+FRA's VAUBAN "Upgrade". TESTING.md §78.
+- ⚠ **Read as:** "passenger seats" = `seating` − 1 (the driver's seat is not a passenger's). Not ruled — say if `seating`
+  already excludes the driver.
+- **Pack data, noticed:** Concealed Armor's `cfCost` is "3" — the customization figure, per point (p.132; design is 2 per point).
 
 ## 267. ✅ Karma for NPCs, the Pool in Resources, undoing an award, the Hand of God — **requested 2026-10-25, from the Karma audit** · done c28cd56c (Player2-seat step → #328)
 
@@ -9199,6 +9272,147 @@ The maintainer: *"we may need a shoping cart system"*. Ruled 2026-10-28: after T
 (each with its quantity) gathered in Buy gear, then one card and one 💴 Pay for the lot. **Not designed yet** — at the
 store it is one list price; through a contact each item has its own Availability (SR3 p.272), so the open question is one
 Etiquette Test per item or one for the slowest. Overlaps TODO 283 (a host and its mods bought as one purchase).
+
+## 287. ✅ Vehicle and drone design — a chassis and Design Points (R3R) — **requested 2026-11-07** · live-checked by e2e (claude/e2e-vehicles-8856e8)
+
+**Audit 2026-12-02:** Built slices 1–3 (a86bb9a2, 277bf30a, 54b0d723, b413f238, 08b9674f, 984614b3). Live check left: TESTING §80, §82.
+
+**Live check 2026-12-03 — `tests/e2e/vehicle-design.spec.mjs`:** §80 (three ways in incl. the sheet's 🛠 Design, Steffi's points,
+the over-maximum warning with Create still working, Create as Player2, the re-save offer) and §82 (catalogue groups, Ballast,
+Special Machinery override, Storage, Hybrid, Fin Drive, Removed Manual Controls, Airlock and Structural Agility warnings,
+Create with Ring ×2 and Nitrous 6) pass live at 08ce8569. Closed: the remaining steps are [#338](TODO.md#338).
+
+[#265](#265) built **customization** (mods on an existing vehicle) and left R3R's *Vehicle Design* out on purpose. This is
+that: build a vehicle or drone from scratch. Branch `claude/vehicle-design-1c2fa2`.
+
+**Read (2026-11-07):** R3R *Vehicle Design*, printed pp.102-121 (PDF page = printed + 2, checked against the page footers);
+tables at the back — Power Plant Table pp.194-201, Chassis Table pp.202-205 (drones p.204, submarines p.205). The tables are images with a broken text layer:
+read them from rendered pages (`pdftoppm`), never from `pdftotext`.
+- **Five steps** (p.104): select a chassis → a power plant → design options → vehicle modifications → final cost.
+- **Chassis** (p.104-109, table p.202): Body (fixed, "cannot be improved nor reduced"), start/max CF, Handling, Armor,
+  Autonav/Pilot, Sensor, Seating, Entry Points, **Design Points**, **Mark-Up Factor**, standard features. Ten categories
+  (bike, boat, car, fixed-wing, hovercraft, rotor, ship, sub, vectored thrust, special); drone chassis (crawler, UAV,
+  skimmer…) come with remote-control interface and rigger adaptation as standard (p.104). Lowering a rating or removing
+  doors/seats never lowers the cost — except a removed seat frees its CF and Load (p.104).
+- **Power plant** (p.109-111, table p.194): per chassis × plant, starting and maximum Speed, Accel, Load, Economy, plus
+  Signature, fuel, and its own Design Points. A chassis not listed under a plant cannot use it. Speed and Load start at
+  the minimum (p.110).
+- **Design options** (p.111, 114-121) — manufacturer only, "not available to shadow mechanics": functional improvements
+  (Accel +1 = 25 pts — the OCR reads "2.5", the page and the examples say 25; Speed +1 = 2 pts, Handling −1 = 25 pts down to half the chassis figure rounded up, Economy 5 pts per
+  5%, Cargo 1 pt per +0.2 CF, Load 1 pt per 10 kg (per 1 kg at Body 0), Signature (levels)⁴ × 200, entry points, fuel
+  tank, depth — p.115-116), enhancements (smart materials 100 pts, raising the maxima 15% and Street Index +1, p.118;
+  hybrid, auxiliary engine, STOL/VSTOL, removed manual controls, setup/breakdown, structural agility…, p.116-119),
+  facilities and robot options (p.119-121). Each may consume CF and Load; "No vehicle can carry more design options than
+  its CF or Load rating allows" (p.111).
+- **Vehicle modifications during design** (p.112) use each mod's *Vehicle Design Point Cost*, not its nuyen price — the
+  #265 `vehiclemod` items; their CF / Load come off the vehicle as in `vehicle-budget.mjs`.
+- **Final cost** (p.113): Design Point Value × Mark-Up Factor (GM may add 1-3 for prototypes / one-offs) × 100 = nuyen.
+  Street Index from a class table (standard 1, luxury 2, security 2, military 3+, +0.5 / +1 speciality). **Availability =
+  cost ÷ 20,000, rounded up; the same figure is the base time in days**, minimum 2/24; +4 luxury, +6 security, +10
+  military; over 30 is out of the players' reach. There is **no design skill test** in the chapter — the "time" is the
+  build/acquire time from the Availability. GM approval of a design: p.121.
+- Worked examples (Light Strike Vehicle, Brickyard Beauty, p.109-114) are the test fixtures: 169 pts × 0.40 × 100 =
+  6,760¥, SI 2 → 13,520¥; 1,402 pts × 1.5 → 210,300¥.
+
+**Decided (the maintainer, 2026-11-07):**
+- **First slice: the tables + the calculator** (steps 1-2 below, functional improvements included), tested on the book's
+  worked examples. No UI yet.
+- **All chassis together** — drones are chassis rows, one table, one calculator.
+- **Compute, GM edits** — every number computed and warned on; every total, the vehicle class, Street Index and the
+  Mark-Up extra are editable.
+- **Its own window, anyone may open it** — Create goes through `sr3e.actor.create` so the player owns the vehicle; the GM
+  approves at the table (p.121).
+
+**Plan:**
+1. **Tables, pure** — `scripts/data/vehicle-design-tables.mjs`: the Chassis Table and Power Plant Table as data (numbers
+   only, with page), keyed by chassis id; `tests/vehicle-design.test.mjs` spot-checks rows against the printed page.
+2. **Rules, pure** — `scripts/data/vehicle-design.mjs`: `VehicleDesign.evaluate(design)` → stats, Design Point Value, CF /
+   Load used against the maxima, cost, Street Index, Availability / days, and a list of **warnings** (over a maximum, a plant
+   the chassis cannot use, over CF or Load) — warn, never refuse. A design is plain data:
+   `{ chassis, plant, options: [{ id, level }], mods: [itemRef], markUpExtra, vehicleClass }`. Unit tests on the two worked
+   examples; mutants for the cost formula, the Handling floor and the Availability rounding.
+3. **Design options catalogue** — functional improvements first (they are all numbers), then enhancements, facilities and
+   robot options as data rows with their CF / Load / cost formulas; anything not a number is a note for the GM.
+4. **The designer UI** — its own ApplicationV2 window that anyone may open (ruled above): pick chassis and plant, add
+   options and mods (their Design Point cost from the `vehiclemod` items), the running totals and warnings beside it, every
+   total editable.
+5. **Make the vehicle** — the finished design becomes a `vehicle` actor through `sr3e.actor.create` (a blank vehicle with the
+   computed stats, the mods embedded as `vehiclemod` items, the design kept under `flags.sr3e.design` so it can be reopened),
+   so a player gets OWNER. All figures stay editable on the sheet afterwards.
+
+**Built — slice 1, the tables and the calculator (2026-11-07):**
+- `scripts/data/vehicle-design-tables.mjs`: all 116 chassis (vehicles and drones, with Body, CF, Handling, Armor,
+  Autonav/Pilot, Sensor, Seating, Entry Points, Design Points, Mark-Up, a short feature tag, submarine Depth) and all 331
+  Power Plant rows across the ten plants, each with its printed page. Cells keep the printed formulas ('5xB',
+  '50-(5xB)', aircraft 'stall/Speed', submarine 'surface/submerged'). Only the unpowered chassis (trailers, barge, rail cars)
+  have no plant.
+- `scripts/data/vehicle-design.mjs`: `VehicleDesign.evaluate(design)` covers chassis, plant, the functional improvements,
+  smart materials, removed seats (`freed`), options and mods (each with its Design Points, CF and Load, as GM-entered rows
+  for now), the final cost, Street Index, price and Availability. Warns and never refuses. Formulas are read by a small
+  parser, not `eval`.
+- `tests/vehicle-design.test.mjs` has 52 assertions, both worked examples among them. Mutants:
+  `design-handling-floor-rounds-down`, `design-availability-rounds-down`, `design-smart-max-truncates`,
+  `design-cell-strips-formula-bracket`, `design-load-ignores-body0`.
+- No UI in this slice, so there is nothing to check in Foundry yet.
+
+**Ruled (the maintainer, 2026-11-07, via the questions session):**
+- **Availability:** "a day is 24hrs, the base is 2/24hours so a 2/2 days should be 2/48hrs. you cannot mod it lower then
+  2/24hrs." — the minimum is 2/24 hrs; the time is ⌈cost ÷ 20,000⌉ days, never under 24 hours.
+- **Class modifiers** are applied as p.113 states (the examples' omission is a book error).
+- **Mods' design cost:** "Add designCost field now" — a data-model field, the packs filled, a migration for owned copies.
+- **Design options:** typed rows (name, points, CF, Load) now; the catalogue as data is **slice 3**.
+- **The design lives on the vehicle** (`flags.The2ndChumming3e.design`); re-saving **offers** the changed stats (old → new,
+  each ticked) rather than writing over hand edits.
+- **Entry points:** the Actors directory header, a macro, and the vehicle sheet's Design button.
+- **Smart materials' raised maxima round to the nearest, .5 up** (the example: 270 → 311) — Q4, as built.
+- **The tables keep the printed figures**; the discrepancies stay listed in `NOTES` — Q5, as built.
+
+**Built — slice 2, design costs and the designer window (2026-11-07):**
+- `vehiclemod` gains `designCost` / `designCf` / `designLoad` (strings as printed: "55 per level", "Chassis x 0.25",
+  "Rating 1: 100, 2: 200…"). `scripts/data/design-costs.mjs` holds 113 rows transcribed from R3R pp.126-155 (by name and
+  book page); `tools/fill-design-costs.mjs` filled the packs (114 documents); the 0.9.0 migration fills owned copies'
+  blanks. `DesignCosts.points` reads a figure; anything it cannot read (Noisemaker's "16+8/noisemaker", Active Thermal
+  Masking) is left for the GM. Non-R3R mods (fra, sota2, twl) have no design figures — typed in the window.
+- `scripts/data/vehicle-design-actor.mjs` — design result → vehicle fields, the re-save offer (`changes` / `accepted`), a
+  mod priced by its design figures. `scripts/SR3EVehicleDesigner.js` — the window. Entry points: 🛠 Design a vehicle
+  (Actors directory header), the "SR3E Vehicle Designer" world macro, 🛠 Design on the vehicle sheet.
+- Tests: `tests/design-costs.test.mjs`, `tests/vehicle-design-actor.test.mjs`; mutant `design-cost-per-level-ignored`.
+  Live check: TESTING.md §80.
+- Not yet: picked mods are not embedded as items on the created vehicle (the design lists them; drop them on the sheet) —
+  part of slice 3 with the catalogue.
+
+**Ruled (the maintainer, 2026-11-08) — slice 3:**
+- **Option effects:** "Apply the permanent ones" — Hybrid Engine, Fin Drive, Removed Manual Controls and Setup/Breakdown change
+  the design's figures; Hydrofoil (engaged), Structural Agility and the robot options are notes.
+- **Mods on the vehicle:** "Offer new ones, never remove" — Create embeds every picked mod; a re-save offers the missing ones, ticked.
+- **Inputs:** an input per row; the book's suggestion fills a "GM's discretion" figure and stays editable.
+
+**Built — slice 3, the design options catalogue and mods on the vehicle (2026-11-08):**
+- `scripts/data/design-options.mjs`: 28 options from R3R pp.115-121 (functional improvements that need an input, the design
+  enhancements, facilities, robot options), each with its Design Points, CF and Load formulas, restriction warnings and a note.
+  `VehicleDesign.priceOptions` prices them in `evaluate`; a figure typed on the row overrides the computed one; typed rows still work.
+  Effects: Hybrid (Accel −2, Signature +1, Economy ×2), Fin Drive (Speed / Accel ×1.25 rounded down, SI +1, Availability +4),
+  Removed Manual Controls (+2 CF, +10 kg), Setup/Breakdown (CF maximum halved).
+- `VehicleDesign.bodyOf`: a ship's or submarine's Hull rating ('5H') now reads as its Body — slice 1 read it as 0.
+- `VehicleDesignActor.missingMods` / `modItemData`; the window's `_embedMods` copies the compendium mod at the design's level.
+- Tests: `tests/design-options.test.mjs`, more in `tests/vehicle-design-actor.test.mjs`; mutants `design-option-override-ignored`,
+  `design-option-effects-dropped`, `design-mods-counted-once`. Live check: TESTING.md §82.
+
+**For the maintainer — book findings (R3R, printed pages; the code follows the itemised rule):**
+- **Brickyard Beauty** (pp.111-114): its steps add to **1,377** points (897 + 480 for the mods); the book prints 1,401, then
+  multiplies 1,402. With the 900¥ tires, 210,300¥ + 900¥ is 211,200¥; the book prints 214,950¥.
+- **Light Strike Vehicle** (pp.112-113): the mods are totalled as "11 Design Points" but the running total adds 21
+  (148 → 169, which is right: 0 + 10 + 10 + 1). Its Load ends at 45 in the stat block, but 40 + 30 − 15 is 55.
+- **Availability class modifiers are not applied in either example.** The LSV is ruled security-grade (+6) but prints
+  "2/2 days"; the Brickyard is ruled luxury (+4) but prints "11/11 days". The code applies the p.113 modifiers as written.
+- **Hull Factor** (Ducted Waterjet, EMD drive, Flight Deck, Depth, Auxiliary Engine; pp.115-119) is defined on p.114 as
+  100 × Hull² — the PDF's text layer garbles it; the maintainer supplied the reading, 2026-11-08. "Body or Hull Factor"
+  formulas use Body for a vehicle without a Hull rating.
+- **Fin Drive's +25%** (p.117) gives no rounding; the maintainer ruled **round to the nearest** (2026-11-08).
+- **Tables:** Sports Car gasoline fuel is 40 liters in the example (p.111) but 60 in the table (p.198). The battery
+  Attack Submarine's People Space is +236,350 (p.196) where every other row prints +236,250. The fuel-cell Medium
+  Hovercraft has no starting Acceleration (p.197). The ATV chassis is 595 Design Points (p.202), against 50-338 for the
+  other bikes. The tables keep the printed figures; `NOTES` in the module lists them.
 
 ## 288. ✅ 📦 Orders not yet delivered — and a GM toggle for time passing (purchases and healing) — **requested 2026-11-07**, done in 26ab824a
 

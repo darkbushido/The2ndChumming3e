@@ -34,17 +34,17 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**91 open.** 245 done — see [TODO-DONE.md](TODO-DONE.md).
+**91 open.** 247 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [47](#47) Ready Weapon is unmodelled — you can attack with a weapon you never drew<br>[48](#48) The GM hand-charges every action — most of them are knowable<br>[49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[265](#265) Mods that attach to vehicles and drones<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil<br>[287](#287) Vehicle and drone design — a chassis and Design Points (R3R) |
+| 📕 Rules not implemented | [47](#47) Ready Weapon is unmodelled — you can attack with a weapon you never drew<br>[48](#48) The GM hand-charges every action — most of them are knowable<br>[49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil |
 | 🪄 Spells & drugs | [124](#124) Drug rules — addiction, tolerance and effects<br>[297](#297) The Vehicle Designer as a shop — a wizard with cards, art and a mod shelf<br>[311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[185](#185) Bioware and cyberware: an icon that shows what the implant is<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[298](#298) Web gear designer on GitHub Pages — weapons first, imports into Foundry<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
-| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[260](#260) Unlinked NPC tokens share wounds and statuses through their sidebar actor<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[272](#272) Metatype Shift — Meet the contact restates the stats for the chosen race<br>[273](#273) Race-agnostic generic NPCs<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[329](#329) The sample Combat Decker ships with no deck equipped<br>[330](#330) The Combat Mage's Manaball and Powerball carry no Exclusive limit<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount, and the owned-copy steps — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[335](#335) Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)<br>[336](#336) Perception: the dice and wound steps — remainder of [#304](TODO-DONE.md#304) |
+| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[260](#260) Unlinked NPC tokens share wounds and statuses through their sidebar actor<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[272](#272) Metatype Shift — Meet the contact restates the stats for the chosen race<br>[273](#273) Race-agnostic generic NPCs<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[329](#329) The sample Combat Decker ships with no deck equipped<br>[330](#330) The Combat Mage's Manaball and Powerball carry no Exclusive limit<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount, and the owned-copy steps — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[335](#335) Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)<br>[336](#336) Perception: the dice and wound steps — remainder of [#304](TODO-DONE.md#304)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
@@ -498,74 +498,6 @@ migration that renames owned copies still carrying the short names.
 **Also found 2026-10-24 (TODO 257):** the **N-C Bergen (tractor)** and **(trailer)** (r3.192) are a road train typed
 **fixedwing**, and the **Vulkan Electronaut** is a minisub typed **ship**. Check both against the R3 rows.
 
-## 265. Mods that attach to vehicles and drones — **requested 2026-09-28**
-
-**Audit 2026-12-02:** Built: budget, mounts, mod effects, nine R3R mods (ef10b195, 442ec55e, 48a29674, 97f83f5c, 63aced89); §78b/§78c walked (be376483). Live check left: TESTING §78. Open: drones.
-
-This uses the [#263](TODO-DONE.md#263) mechanism for vehicle and drone customisation from Rigger 3 Revised. The book's
-design and customisation rules are to be read and cited before any code. It is the largest of the
-three and is built last.
-
-**Read (2026-10-27):** R3R *Vehicle Customization* (printed pp.122-150; PDF page = printed + 2). Each modification lists its
-Parts Cost, Availability, equipment, base time / skill test, max rating, **CF Consumed** and **Load Reduction** (p.124); the
-packs carry them as `vehiclemod` `cfCost` / `load`. Weapon mounts p.135-136 ([#234](TODO-DONE.md#234)).
-
-**Decided (the maintainer, 2026-10-27):**
-- **Customization only** — modifying an existing vehicle or drone. R3R's *Vehicle Design* (a chassis and Design Points) is
-  not in this item; it would be its own.
-- **Slices, in order:** the CF / Load budget → weapon mounts ([#234](TODO-DONE.md#234)) → what the mods change (`modifiers` onto the vehicle's
-  numbers).
-- **A weapon LINKS to its mount** (a `mountId` on the weapon item, the mount a `vehiclemod`), not stored inside it — vehicle
-  weapons roll from their own document. A vehicle is already the container (TODO 276's "inside the host" is for items).
-
-**Built — weapon mounts (2026-10-27):** [#234](TODO-DONE.md#234).
-
-**Built — what the mods change (2026-10-27):** `scripts/data/vehicle-mods.mjs` (`tests/vehicle-mods.test.mjs`; mutants
-`vehicle-rated-mod-adds`, `vehicle-ablative-past-body`, `vehicle-armor-handling-rounds-up`, `vehicle-stat-reads-stale-value`).
-The maintainer's rulings, 2026-10-27: **the mods apply** (the rolls read the effective figure) and the typed figure stays the
-vehicle's own, editable; a **rated system gives the higher** of the vehicle's rating and the mod's. Vehicle Armor and Concealed
-Armor +1 a point, +1 Handling (on- and off-road) per full 6 added (R3R pp.131-132; the two together warned); Ablative +2 a level,
-the Armor raised no higher than Body (p.131); Advanced Drone Pilot, Autonav, Sensors, ECM, ECCM (pp.127, 143-147). Prepared into
-`attributes.X.value` / `derived.ew` by `_prepareVehicle`, never saved; every reader goes through `vehicleStat` (source-level test).
-The Stats tab shows "→ N" beside the typed figure; the Mods tab lists what changed and why. TESTING.md §78b.
-- **Fixed in passing:** the budget's Cargo / Load and the mounts' Body read the stored `attributes.X.value`, which no input updates —
-  a GM's edit of Cargo was ignored. They read `base` now.
-- **Added to the packs (2026-10-27, the maintainer: "Drive by wire is on page r3.129 … Turbocharging … r3.126 … Signature …
-  134"):** `tools/add-r3r-vehicle-mods.mjs` writes nine R3R documents the upstream data lacked (sr3e-vehiclemod-0300…0308):
-  Drive-by-Wire, Improved Suspension, Improved Control Surfaces, Off-Road Suspension (p.129-130), Turbocharging/Superconductive
-  Drive (p.126), Active Thermal Masking, Noisemaker Dispenser, Radar-Absorbent Materials (p.134), Thermal Baffles (p.135).
-  What they change is in `vehicle-mods.mjs` (Handling, Speed, Acceleration, Signature, Load — every reader through
-  `vehicleStat`); levels past the book's maximum, drive-by-wire with suspension / control surfaces, turbocharged aircraft and
-  masking past the engine customization are warned. Mutants `vehicle-mount-signature-shown-only`, `vehicle-dbw-split-rounds-down`.
-  The maintainer's rulings, 2026-10-27:
-  - **Signature applies** — mods and the weapon mounts' standing −1s alike ("I was wrong, External fixed mounts reduce the
-    vehicle's Signature by 1 (SR3 p.307)"). Active masking (while it runs) and the noisemaker (once released) are notes.
-  - **Prices are worked out on install** (`VehicleMods.price`; `preCreateItem` fills a blank cost when one lands on a vehicle,
-    and the item sheet shows the price at its level). Not priced, the GM's: a vehicle with no cost, off-road suspension on a
-    transport / tractor (the type field cannot tell them from cars), thermal baffles on a type the table does not name (drones).
-  - **Drive-by-wire's +10% is an editable split on the mod** (`system.dbwSplit`, new field — full restart), taken **after every
-    other change** ("takes place after applying all design options", p.129) and **rounded to the nearest, .5 up**; its Handling
-    −1 is **on- and off-road** ("yes it effects both").
-  - **All nine are Legal** (R3R prints none; `legality-table.mjs`, the maintainer's ruling).
-  - ⚠ **Read as, not ruled:** a turbocharged Speed is warned past 1.5 × the vehicle's own.
-  - Thermal baffles count 3 CF and Body × 50 kg a level in the budget (`PER_POINT`); the noisemaker's 16 CF / 150 kg count, each
-    noisemaker's share is warned for the GM.
-- **Not a number:** CMCs (ignore damage boxes), Nitrous (dice on Accelerating), APPS, crash cages, roll bars,
-  Smart Armor's activation roll, ECD / ED (no vehicle field), Power Amplifier (Flux), State of the Art's Enhanced Sensors (unread).
-
-**Built — the CF / Load budget (2026-10-27):** `scripts/data/vehicle-budget.mjs` (`tests/vehicle-budget.test.mjs`; mutants
-`vehicle-armor-load-once`, `vehicle-unread-as-zero`, `vehicle-seats-include-driver`). The vehicle's Mods tab shows **CF used /
-Cargo** and **Load used / Load** (amber when over) and warns, never refuses (R3R p.124: "no vehicle can exceed its Cargo or Load").
-Over Cargo, the warning offers the passenger room: 1.5 CF a passenger seat, rounded down, at +1 Power to crash damage. Each row
-shows its CF / Load as counted, the printed text in the tooltip. Read: numbers, "Nkg", a bare number as kg, "Body*Nkg",
-"Nkg x Body", "Body^2*Nkg", "N*Armor" (Smart Armor: 3 CF per point of the vehicle's Armor, p.133); "Nkg+Weapon" counts the N and
-reminds the GM the weapon weighs extra (p.136). **Per Armor point** (p.131-132, not in the pack fields): Vehicle Armor's Load,
-Concealed Armor's CF and Load (`PER_POINT`). Unread and named "not counted": the missile mounts' "weight of the missiles" and
-FRA's VAUBAN "Upgrade". TESTING.md §78.
-- ⚠ **Read as:** "passenger seats" = `seating` − 1 (the driver's seat is not a passenger's). Not ruled — say if `seating`
-  already excludes the driver.
-- **Pack data, noticed:** Concealed Armor's `cfCost` is "3" — the customization figure, per point (p.132; design is 2 per point).
-
 ## 266. Every mod says what it is a mod FOR; the armour options become one document each — **requested 2026-10-24**
 
 **Audit 2026-12-02:** Built (b57a8efa, eed4518c; fixes a718187d, 7d8808c6, f6a98d38). Live check left: this item's Test in Foundry list.
@@ -714,7 +646,7 @@ band) — the maintainer, 2026-10-27: *"I dont like your rule on extreme but let
 4. ~~**Weapon mounts by weapon class**~~ — built 2026-11-07 (the open questions below, Q4-Q7). With it, [#235](TODO-DONE.md#235)'s compatibility list (SR3 pp.276-277, rules check `#194`): revolvers take no
    silencer or sound suppressor.
 5. ~~Cyberlimbs~~ — built (above; its remainders listed there). **Vehicles and
-   drones** ([#265](#265); their mods stay items on the vehicle actor, which is the container; weapon mounts [#234](TODO-DONE.md#234) are hosts).
+   drones** ([#265](TODO-DONE.md#265); their mods stay items on the vehicle actor, which is the container; weapon mounts [#234](TODO-DONE.md#234) are hosts).
 6. Not modelled from the armour rules: Thermal Dampening's Perception / Signature effect and its fade over time (shown only); the
    SR3 p.284 Respirator / Chemical Seal (12,000¥) options' effects; injection-vector darts against hardened armour (CC p.51).
 7. ✔ **Decided by the maintainer, 2026-10-27:** goggles' and a helmet's vision count on the Visibility Table's
@@ -906,142 +838,6 @@ Building weapon mounts (TODO 234): a firearm on a vehicle fires through the pers
 fires through `SR3EItem.rollVehicleWeapon`, which has no fire-mode step and no recoil at all, so a burst from a turret autocannon
 costs nothing. **Wanted:** read R3R's vehicle-weapon firing rules (modes, recoil, gunnery-recoil adjusters p.137) and give that
 roll the same recoil, mount and all. The maintainer chose to keep it out of the mounts slice (2026-10-27).
-
-## 287. Vehicle and drone design — a chassis and Design Points (R3R) — **requested 2026-11-07**
-
-**Audit 2026-12-02:** Built slices 1–3 (a86bb9a2, 277bf30a, 54b0d723, b413f238, 08b9674f, 984614b3). Live check left: TESTING §80, §82.
-
-[#265](#265) built **customization** (mods on an existing vehicle) and left R3R's *Vehicle Design* out on purpose. This is
-that: build a vehicle or drone from scratch. Branch `claude/vehicle-design-1c2fa2`.
-
-**Read (2026-11-07):** R3R *Vehicle Design*, printed pp.102-121 (PDF page = printed + 2, checked against the page footers);
-tables at the back — Power Plant Table pp.194-201, Chassis Table pp.202-205 (drones p.204, submarines p.205). The tables are images with a broken text layer:
-read them from rendered pages (`pdftoppm`), never from `pdftotext`.
-- **Five steps** (p.104): select a chassis → a power plant → design options → vehicle modifications → final cost.
-- **Chassis** (p.104-109, table p.202): Body (fixed, "cannot be improved nor reduced"), start/max CF, Handling, Armor,
-  Autonav/Pilot, Sensor, Seating, Entry Points, **Design Points**, **Mark-Up Factor**, standard features. Ten categories
-  (bike, boat, car, fixed-wing, hovercraft, rotor, ship, sub, vectored thrust, special); drone chassis (crawler, UAV,
-  skimmer…) come with remote-control interface and rigger adaptation as standard (p.104). Lowering a rating or removing
-  doors/seats never lowers the cost — except a removed seat frees its CF and Load (p.104).
-- **Power plant** (p.109-111, table p.194): per chassis × plant, starting and maximum Speed, Accel, Load, Economy, plus
-  Signature, fuel, and its own Design Points. A chassis not listed under a plant cannot use it. Speed and Load start at
-  the minimum (p.110).
-- **Design options** (p.111, 114-121) — manufacturer only, "not available to shadow mechanics": functional improvements
-  (Accel +1 = 25 pts — the OCR reads "2.5", the page and the examples say 25; Speed +1 = 2 pts, Handling −1 = 25 pts down to half the chassis figure rounded up, Economy 5 pts per
-  5%, Cargo 1 pt per +0.2 CF, Load 1 pt per 10 kg (per 1 kg at Body 0), Signature (levels)⁴ × 200, entry points, fuel
-  tank, depth — p.115-116), enhancements (smart materials 100 pts, raising the maxima 15% and Street Index +1, p.118;
-  hybrid, auxiliary engine, STOL/VSTOL, removed manual controls, setup/breakdown, structural agility…, p.116-119),
-  facilities and robot options (p.119-121). Each may consume CF and Load; "No vehicle can carry more design options than
-  its CF or Load rating allows" (p.111).
-- **Vehicle modifications during design** (p.112) use each mod's *Vehicle Design Point Cost*, not its nuyen price — the
-  #265 `vehiclemod` items; their CF / Load come off the vehicle as in `vehicle-budget.mjs`.
-- **Final cost** (p.113): Design Point Value × Mark-Up Factor (GM may add 1-3 for prototypes / one-offs) × 100 = nuyen.
-  Street Index from a class table (standard 1, luxury 2, security 2, military 3+, +0.5 / +1 speciality). **Availability =
-  cost ÷ 20,000, rounded up; the same figure is the base time in days**, minimum 2/24; +4 luxury, +6 security, +10
-  military; over 30 is out of the players' reach. There is **no design skill test** in the chapter — the "time" is the
-  build/acquire time from the Availability. GM approval of a design: p.121.
-- Worked examples (Light Strike Vehicle, Brickyard Beauty, p.109-114) are the test fixtures: 169 pts × 0.40 × 100 =
-  6,760¥, SI 2 → 13,520¥; 1,402 pts × 1.5 → 210,300¥.
-
-**Decided (the maintainer, 2026-11-07):**
-- **First slice: the tables + the calculator** (steps 1-2 below, functional improvements included), tested on the book's
-  worked examples. No UI yet.
-- **All chassis together** — drones are chassis rows, one table, one calculator.
-- **Compute, GM edits** — every number computed and warned on; every total, the vehicle class, Street Index and the
-  Mark-Up extra are editable.
-- **Its own window, anyone may open it** — Create goes through `sr3e.actor.create` so the player owns the vehicle; the GM
-  approves at the table (p.121).
-
-**Plan:**
-1. **Tables, pure** — `scripts/data/vehicle-design-tables.mjs`: the Chassis Table and Power Plant Table as data (numbers
-   only, with page), keyed by chassis id; `tests/vehicle-design.test.mjs` spot-checks rows against the printed page.
-2. **Rules, pure** — `scripts/data/vehicle-design.mjs`: `VehicleDesign.evaluate(design)` → stats, Design Point Value, CF /
-   Load used against the maxima, cost, Street Index, Availability / days, and a list of **warnings** (over a maximum, a plant
-   the chassis cannot use, over CF or Load) — warn, never refuse. A design is plain data:
-   `{ chassis, plant, options: [{ id, level }], mods: [itemRef], markUpExtra, vehicleClass }`. Unit tests on the two worked
-   examples; mutants for the cost formula, the Handling floor and the Availability rounding.
-3. **Design options catalogue** — functional improvements first (they are all numbers), then enhancements, facilities and
-   robot options as data rows with their CF / Load / cost formulas; anything not a number is a note for the GM.
-4. **The designer UI** — its own ApplicationV2 window that anyone may open (ruled above): pick chassis and plant, add
-   options and mods (their Design Point cost from the `vehiclemod` items), the running totals and warnings beside it, every
-   total editable.
-5. **Make the vehicle** — the finished design becomes a `vehicle` actor through `sr3e.actor.create` (a blank vehicle with the
-   computed stats, the mods embedded as `vehiclemod` items, the design kept under `flags.sr3e.design` so it can be reopened),
-   so a player gets OWNER. All figures stay editable on the sheet afterwards.
-
-**Built — slice 1, the tables and the calculator (2026-11-07):**
-- `scripts/data/vehicle-design-tables.mjs`: all 116 chassis (vehicles and drones, with Body, CF, Handling, Armor,
-  Autonav/Pilot, Sensor, Seating, Entry Points, Design Points, Mark-Up, a short feature tag, submarine Depth) and all 331
-  Power Plant rows across the ten plants, each with its printed page. Cells keep the printed formulas ('5xB',
-  '50-(5xB)', aircraft 'stall/Speed', submarine 'surface/submerged'). Only the unpowered chassis (trailers, barge, rail cars)
-  have no plant.
-- `scripts/data/vehicle-design.mjs`: `VehicleDesign.evaluate(design)` covers chassis, plant, the functional improvements,
-  smart materials, removed seats (`freed`), options and mods (each with its Design Points, CF and Load, as GM-entered rows
-  for now), the final cost, Street Index, price and Availability. Warns and never refuses. Formulas are read by a small
-  parser, not `eval`.
-- `tests/vehicle-design.test.mjs` has 52 assertions, both worked examples among them. Mutants:
-  `design-handling-floor-rounds-down`, `design-availability-rounds-down`, `design-smart-max-truncates`,
-  `design-cell-strips-formula-bracket`, `design-load-ignores-body0`.
-- No UI in this slice, so there is nothing to check in Foundry yet.
-
-**Ruled (the maintainer, 2026-11-07, via the questions session):**
-- **Availability:** "a day is 24hrs, the base is 2/24hours so a 2/2 days should be 2/48hrs. you cannot mod it lower then
-  2/24hrs." — the minimum is 2/24 hrs; the time is ⌈cost ÷ 20,000⌉ days, never under 24 hours.
-- **Class modifiers** are applied as p.113 states (the examples' omission is a book error).
-- **Mods' design cost:** "Add designCost field now" — a data-model field, the packs filled, a migration for owned copies.
-- **Design options:** typed rows (name, points, CF, Load) now; the catalogue as data is **slice 3**.
-- **The design lives on the vehicle** (`flags.The2ndChumming3e.design`); re-saving **offers** the changed stats (old → new,
-  each ticked) rather than writing over hand edits.
-- **Entry points:** the Actors directory header, a macro, and the vehicle sheet's Design button.
-- **Smart materials' raised maxima round to the nearest, .5 up** (the example: 270 → 311) — Q4, as built.
-- **The tables keep the printed figures**; the discrepancies stay listed in `NOTES` — Q5, as built.
-
-**Built — slice 2, design costs and the designer window (2026-11-07):**
-- `vehiclemod` gains `designCost` / `designCf` / `designLoad` (strings as printed: "55 per level", "Chassis x 0.25",
-  "Rating 1: 100, 2: 200…"). `scripts/data/design-costs.mjs` holds 113 rows transcribed from R3R pp.126-155 (by name and
-  book page); `tools/fill-design-costs.mjs` filled the packs (114 documents); the 0.9.0 migration fills owned copies'
-  blanks. `DesignCosts.points` reads a figure; anything it cannot read (Noisemaker's "16+8/noisemaker", Active Thermal
-  Masking) is left for the GM. Non-R3R mods (fra, sota2, twl) have no design figures — typed in the window.
-- `scripts/data/vehicle-design-actor.mjs` — design result → vehicle fields, the re-save offer (`changes` / `accepted`), a
-  mod priced by its design figures. `scripts/SR3EVehicleDesigner.js` — the window. Entry points: 🛠 Design a vehicle
-  (Actors directory header), the "SR3E Vehicle Designer" world macro, 🛠 Design on the vehicle sheet.
-- Tests: `tests/design-costs.test.mjs`, `tests/vehicle-design-actor.test.mjs`; mutant `design-cost-per-level-ignored`.
-  Live check: TESTING.md §80.
-- Not yet: picked mods are not embedded as items on the created vehicle (the design lists them; drop them on the sheet) —
-  part of slice 3 with the catalogue.
-
-**Ruled (the maintainer, 2026-11-08) — slice 3:**
-- **Option effects:** "Apply the permanent ones" — Hybrid Engine, Fin Drive, Removed Manual Controls and Setup/Breakdown change
-  the design's figures; Hydrofoil (engaged), Structural Agility and the robot options are notes.
-- **Mods on the vehicle:** "Offer new ones, never remove" — Create embeds every picked mod; a re-save offers the missing ones, ticked.
-- **Inputs:** an input per row; the book's suggestion fills a "GM's discretion" figure and stays editable.
-
-**Built — slice 3, the design options catalogue and mods on the vehicle (2026-11-08):**
-- `scripts/data/design-options.mjs`: 28 options from R3R pp.115-121 (functional improvements that need an input, the design
-  enhancements, facilities, robot options), each with its Design Points, CF and Load formulas, restriction warnings and a note.
-  `VehicleDesign.priceOptions` prices them in `evaluate`; a figure typed on the row overrides the computed one; typed rows still work.
-  Effects: Hybrid (Accel −2, Signature +1, Economy ×2), Fin Drive (Speed / Accel ×1.25 rounded down, SI +1, Availability +4),
-  Removed Manual Controls (+2 CF, +10 kg), Setup/Breakdown (CF maximum halved).
-- `VehicleDesign.bodyOf`: a ship's or submarine's Hull rating ('5H') now reads as its Body — slice 1 read it as 0.
-- `VehicleDesignActor.missingMods` / `modItemData`; the window's `_embedMods` copies the compendium mod at the design's level.
-- Tests: `tests/design-options.test.mjs`, more in `tests/vehicle-design-actor.test.mjs`; mutants `design-option-override-ignored`,
-  `design-option-effects-dropped`, `design-mods-counted-once`. Live check: TESTING.md §82.
-
-**For the maintainer — book findings (R3R, printed pages; the code follows the itemised rule):**
-- **Brickyard Beauty** (pp.111-114): its steps add to **1,377** points (897 + 480 for the mods); the book prints 1,401, then
-  multiplies 1,402. With the 900¥ tires, 210,300¥ + 900¥ is 211,200¥; the book prints 214,950¥.
-- **Light Strike Vehicle** (pp.112-113): the mods are totalled as "11 Design Points" but the running total adds 21
-  (148 → 169, which is right: 0 + 10 + 10 + 1). Its Load ends at 45 in the stat block, but 40 + 30 − 15 is 55.
-- **Availability class modifiers are not applied in either example.** The LSV is ruled security-grade (+6) but prints
-  "2/2 days"; the Brickyard is ruled luxury (+4) but prints "11/11 days". The code applies the p.113 modifiers as written.
-- **Hull Factor** (Ducted Waterjet, EMD drive, Flight Deck, Depth, Auxiliary Engine; pp.115-119) is defined on p.114 as
-  100 × Hull² — the PDF's text layer garbles it; the maintainer supplied the reading, 2026-11-08. "Body or Hull Factor"
-  formulas use Body for a vehicle without a Hull rating.
-- **Fin Drive's +25%** (p.117) gives no rounding; the maintainer ruled **round to the nearest** (2026-11-08).
-- **Tables:** Sports Car gasoline fuel is 40 liters in the example (p.111) but 60 in the table (p.198). The battery
-  Attack Submarine's People Space is +236,350 (p.196) where every other row prints +236,250. The fuel-cell Medium
-  Hovercraft has no starting Acceleration (p.197). The ATV chassis is 595 Design Points (p.202), against 50-338 for the
-  other bikes. The tables keep the printed figures; `NOTES` in the module lists them.
 
 ### 🪄 Spells & drugs
 
@@ -2898,6 +2694,20 @@ TESTING §93's open boxes.
 
 TESTING §89's open boxes: an adept's Enhanced Perception dice (hover names the power), a wounded character's roll adding
 the wound modifier, and 🔍 Concealment's Perception Test still reading its success line.
+
+## 337. Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)
+
+- **Drones:** R3R's drone customisation, not yet built (265's open part).
+- **Still by hand, TESTING §78:** the chips turning amber, the row tooltips with the printed text, and the unread mod's amber "?".
+- **Still by hand, TESTING §78b and §78c, "Rolls use it":** soak on the modded vehicle (armour 8), a vehicle sensor test (5 dice),
+  a drone's initiative (Pilot 3), a chase test's Speed/Handling TN, a sensor test against its Signature, and a collision's
+  Acceleration. The spec checks the prepared figures every roll reads through `vehicleStat`; it does not roll.
+
+## 338. Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)
+
+TESTING §80: a mod with no design figure (Cannon Companion / SOTA) showing ⚠ and 0 points, then typed; the 0.9.0 migration's
+"55 per level" Design Cost on an owned Nitrous. TESTING §82: the re-save offer with **Pintle Mount** added in the designer; the
+one-entry-per-mod list after `packs:install` and Amphibious Package's levels; the Amphibious migration.
 
 ### 📌 Notes & parked
 
