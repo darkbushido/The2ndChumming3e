@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0023",
     "name": "Steel Lynx Ground Combat Drone",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/combat-rover-fieldgrey.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-wheeled.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 34500,

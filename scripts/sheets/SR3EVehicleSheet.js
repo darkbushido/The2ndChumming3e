@@ -9,6 +9,7 @@ import { PrimaryDrone } from '../data/primary-drone.mjs';
 import { StallSpeed } from '../data/stall-speed.mjs';
 import { ActorRef, actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { ConditionMonitor } from '../data/condition-monitor.mjs';
+import { VehicleIcons } from '../data/vehicle-icons.mjs';
 
 /** The stats `vehicle-mods.mjs` changes, as the Mods tab names them. */
 const LABELS = { armor: 'Armor', handling: 'Handling', handlingOffRoad: 'Off-road Handling', speed: 'Speed', accel: 'Acceleration',
@@ -135,6 +136,15 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
       </div>`;
   }
 
+  /** TODO 183: a vehicle's class and seats at a glance — its picture stays the model art (the maintainer, 2026-12-04). */
+  _classBadge(actor) {
+    const b = VehicleIcons.badge(actor);
+    if (!b) return '';
+    const pips = b.seats <= 8 ? '●'.repeat(b.seats) : `●×${b.seats}`;
+    return `<div class="sr3e-vehicle-badge" title="${b.label}, ${b.seats} seat${b.seats === 1 ? '' : 's'}">
+        <img src="${b.icon}" alt="${b.label}"/><span class="sr3e-vehicle-seats">${b.seats ? pips : '—'}</span></div>`;
+  }
+
   _header(actor, sys) {
     const attr        = sys.attributes ?? {};
     const dmgMax      = 10;
@@ -177,6 +187,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
       <header class="sheet-header">
         <div class="portrait-wrap">
           <img class="profile-img" src="${actor.img}" title="${actor.name}" data-edit="img"/>
+          ${this._classBadge(actor)}
         </div>
         <div class="header-fields">
           <div class="header-top">

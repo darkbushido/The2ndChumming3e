@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0029",
     "name": "Ares Arms Sentry II",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/sentry-fieldgrey.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-sentry.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 43500,

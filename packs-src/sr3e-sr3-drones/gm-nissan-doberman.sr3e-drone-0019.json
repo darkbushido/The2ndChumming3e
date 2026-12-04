@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0019",
     "name": "GM-Nissan Doberman",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/combat-rover-fieldgrey.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-wheeled.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 25000,

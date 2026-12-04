@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0049",
     "name": "Shiawase Kanmushi Crawler",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/crawler-safety.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-walker.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 9350,

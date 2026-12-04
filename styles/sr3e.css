@@ -4254,3 +4254,9 @@ button.vd-card:hover, .vd-card.vd-mod:hover { border-color: var(--sr-border-hi);
 .sr-dn-btn.sr-dn-on { border-color: var(--sr-accent); color: var(--sr-accent); }
 .sr-dn-arm { width: auto; font-size: 11px; height: 20px; }
 .sr-dn-warn { color: var(--sr-amber); font-size: 11px; }
+
+/* TODO 183 — a vehicle's class-and-seats badge under its portrait */
+.sr3e .sr3e-vehicle-badge { display: flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 4px;
+  border: 1px solid var(--sr-border); border-radius: var(--r); background: var(--sr-card); }
+.sr3e .sr3e-vehicle-badge img { width: 28px; height: 28px; border: none; flex: none; }
+.sr3e .sr3e-vehicle-seats { color: var(--sr-gold); font-size: 10px; letter-spacing: 1px; white-space: nowrap; overflow: hidden; }

@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0020",
     "name": "IWS DLK MK 6",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/tracked-drone-orange.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-tracked.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 21000,

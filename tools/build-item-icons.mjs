@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { AMMO_TYPE_COLOR, BULLET_ICONS, ammoVariant } from '../scripts/data/item-icons.mjs';
 import { SPELL_KINDS, SPELL_TYPES, MANIPULATION_SUBKINDS } from '../scripts/data/spell-icons.mjs';
+import { DRONE_MOVES, VEHICLE_CLASSES } from '../scripts/data/vehicle-icons.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT = join(ROOT, 'styles', 'icons');
@@ -747,9 +748,61 @@ ${type === 'mana' ? ringMana(c) : ringPhysical(c)}${spellGlyph[kind](c)}${captio
 };
 export const SPELL_ICONS = Object.fromEntries(SPELL_KINDS.flatMap(k => SPELL_TYPES.map(t => [`spell-${k}-${t}`, spellCircle(k, t)])));
 
+/* ── Drones and vehicle classes (TODO 183): a drone by how it moves, a vehicle by its class ────────── */
+
+const Q = NEON.tech;
+const wheel = (x, y, r = 9) => `<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${(r * 0.4).toFixed(1)}" ${hole}/>`;
+const sensor = (x, y, c = Q) => `<circle cx="${x}" cy="${y}" r="5" ${hole}/><circle cx="${x}" cy="${y}" r="3" ${lit(c)}/>`;
+const droneArt = {
+  rotor: `${[[30, 34], [98, 34], [30, 86], [98, 86]].map(([x, y]) => `${limb(`M64 60 L${x} ${y}`, 6)}<ellipse cx="${x}" cy="${y}" rx="20" ry="5" ${line(Q, 2)}/><circle cx="${x}" cy="${y}" r="5"/>`).join('')}
+<rect x="48" y="46" width="32" height="28" rx="8"/>${sensor(64, 60)}`,
+  fixedwing: `<path d="M10 62 L60 54 L60 40 L70 40 L72 54 L118 62 L72 68 L70 92 L84 98 V104 H50 V98 L60 92 L60 68 Z"/>
+<path d="M66 20 Q72 30 72 54 H60 Q60 30 66 20 Z"/>${glow('M16 62 H112', Q, 2)}${sensor(66, 34)}`,
+  hover: `<ellipse cx="64" cy="66" rx="48" ry="22"/><ellipse cx="64" cy="66" rx="36" ry="14" ${hole}/>
+<ellipse cx="64" cy="62" rx="22" ry="12"/>${sensor(64, 60)}${glow('M24 90 Q64 104 104 90', Q, 2.5)}`,
+  wheeled: `<rect x="22" y="48" width="84" height="30" rx="8"/><rect x="40" y="34" width="40" height="16" rx="4"/>${sensor(70, 42)}
+${wheel(38, 82, 12)}${wheel(90, 82, 12)}${glow('M26 62 H102', Q, 2)}`,
+  tracked: `<rect x="16" y="76" width="96" height="24" rx="12"/>${[30, 48, 64, 80, 98].map(x => wheel(x, 88, 6)).join('')}
+<rect x="30" y="50" width="68" height="26" rx="5"/><rect x="52" y="36" width="44" height="10" rx="3"/>${sensor(46, 62)}${glow('M18 76 H110', Q, 2)}`,
+  walker: `<ellipse cx="64" cy="54" rx="26" ry="16"/>${[-1, 1].flatMap(sd => [0, 1, 2].map(i => limb(`M${64 + sd * 20} ${50 + i * 6} L${64 + sd * (40 + i * 6)} ${36 + i * 14} L${64 + sd * (48 + i * 6)} ${84 + i * 8}`, 4))).join('')}
+${sensor(56, 52)}${sensor(72, 52)}`,
+  anthro: `<rect x="50" y="12" width="28" height="24" rx="8"/>${glow('M56 24 H72', Q, 3)}<rect x="44" y="40" width="40" height="34" rx="6"/>
+${limb('M44 44 L30 70', 8)}${limb('M84 44 L98 70', 8)}${limb('M54 76 L52 104', 9)}${limb('M74 76 L76 104', 9)}<circle cx="64" cy="56" r="5" ${lit(Q)}/>`,
+  sentry: `<path d="M36 104 L48 76 H80 L92 104 Z"/><rect x="40" y="48" width="48" height="30" rx="6"/>
+<rect x="86" y="56" width="32" height="8" rx="2"/>${sensor(54, 60)}${glow('M44 72 H84', Q, 2)}${glow('M24 44 Q34 30 48 34', Q, 2)}`,
+  boat: `<path d="M12 64 H116 L100 90 H26 Z"/><rect x="46" y="44" width="34" height="20" rx="4"/>${sensor(64, 54)}
+${glow('M8 98 Q20 92 32 98 Q44 104 56 98 Q68 92 80 98 Q92 104 104 98 Q114 93 122 98', Q, 2.5)}`,
+};
+const vehArt = {
+  car: `<path d="M10 78 V64 Q10 58 18 56 L38 52 L52 38 H86 L102 54 L114 58 Q120 60 120 68 V78 Z"/><path d="M56 42 H82 L94 54 H48 Z" ${hole}/>
+${wheel(34, 80, 12)}${wheel(96, 80, 12)}${glow('M14 66 H116', A, 2)}`,
+  motorcycle: `${wheel(28, 82, 16)}${wheel(102, 82, 16)}<path d="M28 82 L52 56 H86 L102 82" fill="none" stroke="${RIM}" stroke-width="5"/>
+<path d="M44 52 H90 Q96 52 96 58 L88 66 H50 Z"/><path d="M84 52 L96 34 H106" fill="none" stroke="${RIM}" stroke-width="4" stroke-linecap="round"/>${glow('M54 60 H86', A, 2)}`,
+  boat: `<path d="M8 62 H120 L104 92 H24 Z"/><path d="M40 62 V46 H78 L88 62 Z"/><path d="M48 50 H74 L80 58 H48 Z" ${hole}/>
+${glow('M8 100 Q22 94 36 100 Q50 106 64 100 Q78 94 92 100 Q106 106 120 100', A, 2.5)}`,
+  helicopter: `<path d="M28 58 Q28 40 52 40 H70 Q84 40 88 56 L120 56 V62 L88 66 Q84 80 64 80 H44 Q28 80 28 58 Z"/><path d="M34 50 Q36 44 48 44 V60 H34 Z" ${hole}/>
+<rect x="60" y="30" width="6" height="10"/>${glow('M12 28 H114', A, 3)}${limb('M40 82 V92 M70 82 V92', 3)}<rect x="30" y="92" width="56" height="5" rx="2"/>`,
+  fixedwing: `<path d="M8 64 Q8 56 20 56 H104 Q122 58 124 64 Q122 70 104 72 H20 Q8 72 8 64 Z"/><path d="M50 56 L64 24 H76 L72 56 Z"/><path d="M50 72 L64 104 H76 L72 72 Z"/>
+<path d="M10 58 L4 38 H16 L24 56 Z"/>${glow('M24 64 H96', A, 2)}${[100, 108, 116].map(x => dot(x, 62, 1.6)).join('')}`,
+  hovercraft: `<path d="M10 78 Q10 70 18 70 H110 Q118 70 118 78 Q118 88 110 88 H18 Q10 88 10 78 Z"/><path d="M28 70 V50 Q28 42 36 42 H84 Q96 42 100 54 L104 70 Z"/>
+<path d="M76 46 H86 Q94 46 96 56 L98 64 H76 Z" ${hole}/><rect x="36" y="28" width="18" height="16" rx="4"/>${glow('M14 92 Q64 102 114 92', A, 2.5)}`,
+  airship: `<ellipse cx="64" cy="50" rx="54" ry="24"/>${rule('M24 50 H104 M40 32 Q64 40 88 32 M40 68 Q64 60 88 68', 1.5)}
+<path d="M10 50 L2 34 H14 Z M10 50 L2 66 H14 Z"/><rect x="50" y="76" width="30" height="12" rx="4"/>${limb('M56 72 V78 M74 72 V78', 2)}${glow('M50 82 H80', A, 2)}`,
+  military: `<rect x="14" y="70" width="100" height="26" rx="13"/>${[28, 46, 64, 82, 100].map(x => wheel(x, 83, 7)).join('')}
+<path d="M24 70 L32 52 H96 L104 70 Z"/><rect x="48" y="40" width="32" height="14" rx="4"/><rect x="78" y="44" width="42" height="6" rx="1"/>${glow('M36 62 H92', A, 2)}`,
+  ship: `<path d="M4 70 H124 L110 98 H18 Z"/><rect x="34" y="50" width="50" height="20" rx="2"/><rect x="48" y="34" width="22" height="16" rx="2"/>
+<rect x="88" y="56" width="10" height="14"/>${[40, 52, 64, 76].map(x => `<rect x="${x}" y="56" width="6" height="5" ${hole}/>`).join('')}${glow('M8 78 H120', A, 2)}`,
+  submarine: `<path d="M12 70 Q12 52 40 52 H104 Q122 54 124 66 Q122 80 104 82 H40 Q12 82 12 70 Z"/><path d="M52 52 L56 34 H76 L80 52 Z"/>
+<path d="M12 70 L2 58 V82 Z"/><rect x="64" y="22" width="3" height="12"/>${[36, 52, 68, 84, 100].map(x => `<circle cx="${x}" cy="66" r="3" ${lit(A)}/>`).join('')}`,
+};
+export const VEHICLE_ICONS = {
+  ...Object.fromEntries(DRONE_MOVES.map(m => [`drone-${m}`, [Q, `${fit(.86, droneArt[m])}${caption(m === 'anthro' ? 'anthroform' : m === 'fixedwing' ? 'fixed-wing' : m)}`]])),
+  ...Object.fromEntries(VEHICLE_CLASSES.map(c => [`vehicle-${c}`, [A, `${fit(.88, vehArt[c])}${caption(c === 'fixedwing' ? 'fixed-wing' : c)}`]])),
+};
+
 /** Every icon as `{ file, text }`. */
 export function render() {
-  const files = Object.entries({ ...ICONS, ...FIREARM_ICONS, ...WEAPON_ICONS, ...IMPLANT_ICONS, ...DRUG_ICONS, ...SPELL_ICONS }).map(([name, [neon, body]]) => ({ file: `${name}.svg`, text: svg(neon, body) }));
+  const files = Object.entries({ ...ICONS, ...FIREARM_ICONS, ...WEAPON_ICONS, ...IMPLANT_ICONS, ...DRUG_ICONS, ...SPELL_ICONS, ...VEHICLE_ICONS }).map(([name, [neon, body]]) => ({ file: `${name}.svg`, text: svg(neon, body) }));
   // Bullets in a colour per ammunition type (TODO 178): the same drawing with its orange swapped.
   for (const base of BULLET_ICONS) {
     for (const [type, color] of Object.entries(AMMO_TYPE_COLOR)) {

@@ -16,6 +16,7 @@
  *   datajack… or a muscle, a heart, a liver.
  * - **Drugs** by what they are and how they are taken (`drug-icons.mjs`, TODO 180).
  * - **Spells** a mystic circle: colour by category, glyph by sub-kind, ring by Mana/Physical (`spell-icons.mjs`, TODO 186).
+ * - **Drones** an icon by how they move; a vehicle a class-and-seats badge on its sheet (`vehicle-icons.mjs`, TODO 183).
  * - **Every other type** gets its painted texture (`TYPE_ART`) instead of a Foundry core icon.
  *
  * Used by `tools/apply-item-icons.mjs` (the packs), the pack generators, and `sr3e.js` (the type
@@ -29,6 +30,7 @@ import { ImplantIcons } from './implant-icons.mjs';
 import { FirearmIcons, FIREARM_ICON_OF } from './firearm-icons.mjs';
 import { DrugIcons } from './drug-icons.mjs';
 import { SpellIcons } from './spell-icons.mjs';
+import { VehicleIcons } from './vehicle-icons.mjs';
 
 const SYS = 'systems/The2ndChumming3e/styles';
 export const ICON_DIR = `${SYS}/icons`;
@@ -96,6 +98,8 @@ export function actorIcon(actor) {
 
 /** The Matrix icon to switch this actor to, or null to leave it (the actor twin of `restockImage`). */
 export function restockActorImage(actor) {
+  // A drone: its movement icon (TODO 183) — its own stock rule, since its drawn chassis art counts as stock.
+  if (actor?.type === 'vehicle') return VehicleIcons.fixActor(actor)?.img ?? null;
   if (!isStockImage(actor?.img)) return null;
   const want = actorIcon(actor);
   return want && want !== actor.img ? want : null;
@@ -330,6 +334,6 @@ export function allIconNames() {
     ...Object.values(PROJECTILE_ICON_OF), ...THROWN_BY_NAME.map(([, n]) => n),
     ...Object.values(VEHICLE_WEAPON_ICON_OF), ...VEHICLE_WEAPON_BY_NAME.map(([, n]) => n)]) names.add(n);
   for (const base of BULLET_ICONS) for (const type of Object.keys(AMMO_TYPE_COLOR)) names.add(ammoVariant(base, type));
-  for (const n of [...ImplantIcons.allNames(), ...DrugIcons.allNames(), ...SpellIcons.allNames()]) names.add(n);
+  for (const n of [...ImplantIcons.allNames(), ...DrugIcons.allNames(), ...SpellIcons.allNames(), ...VehicleIcons.allNames()]) names.add(n);
   return [...names];
 }

@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0034",
     "name": "GTE-Ford Retrans Unit",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/ductfan-graphite.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-rotor.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 40300,

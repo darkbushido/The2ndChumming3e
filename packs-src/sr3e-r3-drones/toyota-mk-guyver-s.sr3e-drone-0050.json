@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0050",
     "name": "Toyota MK-Guyver S",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/anthro-graphite.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-anthro.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 95375,

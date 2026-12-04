@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0033",
     "name": "GM-Nissan Spotter",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/ductfan-bone.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-rotor.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 45250,

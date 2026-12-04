@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0027",
     "name": "Sikorsky-Bell Microskimmer I",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/micro-bone.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-hover.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 7500,

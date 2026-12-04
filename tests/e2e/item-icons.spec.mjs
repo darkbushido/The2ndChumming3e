@@ -310,4 +310,38 @@ test.describe('item icons in the installed packs (TODO 178, 182)', () => {
     await expect(page.locator(sel)).toHaveScreenshot('spell-circles.png', SHOT);
     await removeBoard(page);
   });
+
+  // TESTING §121 (TODO 183): drones carry their movement icon, the token keeps the chassis art; a vehicle keeps its art and
+  // its sheet shows the class-and-seats badge.
+  test('§121 drones by movement, vehicles keep their art and show a badge', async ({ janitor }) => {
+    const page = janitor.page;
+    const drones = await packDocs(page, 'sr3e-sr3-drones');
+    expect(drones, 'sr3e-sr3-drones installed').not.toBeNull();
+    const roto = drones.find(d => /Roto-Drone/.test(d.name));
+    expect(stem(roto.img)).toBe('drone-rotor');
+    expect(roto.token.src, 'the token keeps the chassis art').toMatch(/textures\/vehicles\/helidrone-/);
+    const status = await page.evaluate(async src => (await fetch(src, { method: 'HEAD' })).status, roto.img);
+    expect(status, roto.img).toBe(200);
+    const cars = await packDocs(page, 'sr3e-sr3-vehicles');
+    expect(cars.every(v => !String(v.img).includes('/styles/icons/')), 'no vehicle picture became an icon').toBe(true);
+
+    await sweepTestActors(page);
+    const id = await page.evaluate(async () => (await Actor.create({ name: '__TEST Badge Heli', type: 'vehicle', system: { vehicleType: 'helicopter', seating: 3 } })).id);
+    try {
+      const badge = await page.evaluate(async aid => {
+        const a = game.actors.get(aid);
+        await a.sheet.render(true);
+        for (let i = 0; i < 20 && !a.sheet.element?.querySelector('.sr3e-vehicle-badge'); i++) await new Promise(r => setTimeout(r, 150));
+        const el = a.sheet.element?.querySelector('.sr3e-vehicle-badge');
+        const out = el ? { src: el.querySelector('img')?.getAttribute('src'), seats: el.querySelector('.sr3e-vehicle-seats')?.textContent } : null;
+        await a.sheet.close();
+        return out;
+      }, id);
+      expect(badge).not.toBeNull();
+      expect(stem(badge.src)).toBe('vehicle-helicopter');
+      expect(badge.seats).toBe('●●●');
+    } finally {
+      await deleteActors(page, [id]);
+    }
+  });
 });

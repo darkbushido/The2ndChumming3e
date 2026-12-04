@@ -5967,4 +5967,25 @@ export const MUTANTS = [
     was:    'a pictures migration that replaces a spell picture the GM chose',
     impl:   item => (item?.type === 'spell' ? { img: 'systems/The2ndChumming3e/styles/icons/x.svg' } : null),
   },
+  {
+    id:     'drone-movement-from-name-only',
+    suite:  'vehicle-icons',
+    module: '../scripts/data/vehicle-icons.mjs', klass: 'VehicleIcons', method: 'droneMovement',
+    was:    'TODO 183 draft: movement read from the name alone — most drones are named by maker and model, so they fell to wheeled',
+    impl:   actor => [[/rotor|heli|vtol/i, 'rotor'], [/rpv|wing/i, 'fixedwing']].find(([re]) => re.test(actor?.name ?? ''))?.[1] ?? 'wheeled',
+  },
+  {
+    id:     'vehicle-picture-replaced-by-icon',
+    suite:  'vehicle-icons',
+    module: '../scripts/data/vehicle-icons.mjs', klass: 'VehicleIcons', method: 'iconOf',
+    was:    'every vehicle, not only drones, given the drawn icon — the maintainer ruled vehicles keep their model art (2026-12-04)',
+    impl:   actor => (actor?.type !== 'vehicle' ? null : actor.system?.vehicleType === 'drone' ? `drone-${'wheeled'}` : `vehicle-${actor.system?.vehicleType ?? 'car'}`),
+  },
+  {
+    id:     'drone-migration-overwrites-chosen-picture',
+    suite:  'vehicle-icons',
+    module: '../scripts/data/vehicle-icons.mjs', klass: 'VehicleIcons', method: 'fixActor',
+    was:    'a pictures migration that sets every drone to its icon, replacing a picture the GM chose',
+    impl:   actor => (actor?.type === 'vehicle' && actor.system?.vehicleType === 'drone' ? { img: 'systems/The2ndChumming3e/styles/icons/drone-wheeled.svg' } : null),
+  },
 ];

@@ -38,6 +38,7 @@ import { ImplantIcons } from './data/implant-icons.mjs';
 import { FirearmIcons } from './data/firearm-icons.mjs';
 import { DrugIcons } from './data/drug-icons.mjs';
 import { SpellIcons } from './data/spell-icons.mjs';
+import { VehicleIcons } from './data/vehicle-icons.mjs';
 import { PackFixes070 } from './data/pack-corrections-0-7-0.mjs';
 import { SpellBookFixes } from './data/spell-book-fixes.mjs';
 import { ReadyWeapon } from './data/ready-weapon.mjs';
@@ -1048,6 +1049,16 @@ const MIGRATIONS = [
     label: 'Spell pictures: the old spells texture becomes a mystic circle, coloured by category (TODO 186)',
     /** Owned copies are embedded; only a STOCK picture moves (`restockImage`), a chosen one stays. Idempotent. */
     fixItem: item => SpellIcons.fixItem(item, restockImage),
+  },
+  {
+    version: '0.10.0',
+    label: "Drone pictures: a drawn icon by how the drone moves — rotor, fixed-wing, wheeled, tracked, walker… (TODO 183)",
+    /**
+     * Actors are embedded too. Drones only (the maintainer, 2026-12-04 — vehicles keep their model art and get a sheet
+     * badge). Only a STOCK picture moves (`VehicleIcons.fixActor`): the old texture, Foundry's default or the drawn chassis
+     * art. The token keeps the chassis art; a picture someone chose stays. Idempotent.
+     */
+    fixActor: actor => VehicleIcons.fixActor(actor),
   },
 ];
 

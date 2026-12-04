@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0001",
     "name": "Mazda Dust Devil",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/micro-orange.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-hover.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 1500,

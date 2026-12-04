@@ -4338,3 +4338,16 @@ this release. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
       (strings), Elemental (a flame — Fireball), Telekinetic (four arrows — Levitate), Transformation (a turn — Armor).
 - [ ] A **Mana** spell (Manabolt) has the broken runic ring with eight dots; a **Physical** one (Powerbolt) the solid double ring.
 - [ ] An owned spell on the old spells texture switches after one reload; one whose picture you chose stays.
+
+## 121. 🚁 Drone icons by movement, and the vehicle class-and-seats badge (TODO 183)
+
+**Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry; a drone already in the world from
+before this release. Ruled by the maintainer 2026-12-04: **drones** take the icon as their picture; **vehicles** keep
+their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
+
+- [ ] **Drones** packs (cyan): the Roto-Drone and Spotter show the **rotor** quad, the Liebre RPV the **fixed-wing**, a
+      Microskimmer **hover**, Ares Sentinel **wheeled**, the IWS DLK **tracked**, the Arachnoid **walker**, the Butlerbot
+      **anthroform**, the Sentry II **sentry**. Drag one to a scene: the **token** is still the top-down chassis art.
+- [ ] Open a **vehicle** sheet (a car, a helicopter): the portrait is still the model art; under it a small orange class icon
+      with one gold ● per seat (a number past 8). Change **Seating** → the pips follow; change the type → the icon follows.
+- [ ] An owned drone on its old chassis picture switches after one reload; one whose picture you chose stays.

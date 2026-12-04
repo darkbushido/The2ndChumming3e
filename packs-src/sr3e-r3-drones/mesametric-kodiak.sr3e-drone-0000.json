@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0000",
     "name": "Mesametric Kodiak",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/tracked-drone-bone.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-tracked.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 75500,

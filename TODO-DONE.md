@@ -8310,6 +8310,19 @@ generator uses the grenade icon. Foundry step: TESTING.md §42.
 Still open: **the live check** (§42, after `packs:install`), and **vehicle weapons "by mount"** — the data has no
 mount field (`VehicleWeaponData` carries `weaponType` only), so today the icon follows the kind, not the mount.
 
+## 183. ✅ Vehicles and drones: an icon that shows class, movement and seats — **DONE 2026-12-04 (branch claude/unruffled-jang-9d2860)**
+
+Wanted: a drone's icon follows its **movement type** (rotor, fixed-wing, tracked, wheeled, walker, boat…);
+a vehicle's shows its **class** (bike, car, van, truck, helicopter, boat, VTOL…) and its **number of
+seats**, readable from the icon. Supersedes the "portrait per vehicle" idea in [#104](#104) for the list
+icon; #104 stays for full art. Seats and class already exist as data — derive the icon from them.
+
+**Ruled 2026-12-04 (the maintainer):** drones only take the icon as their picture, movement read from the chassis art and
+name (no new field); vehicles keep their per-model art (#257) and show a class-and-seats badge under the sheet portrait.
+**Done:** `scripts/data/vehicle-icons.mjs` (`VehicleIcons`), 9 drone movements + 10 vehicle classes drawn; drone packs
+restocked (tokens keep the chassis art), 0.10.0 `fixActor` migration (stock only), `tests/vehicle-icons.test.mjs`,
+3 mutants, TESTING §121, e2e.
+
 ## 185. ✅ Bioware and cyberware: an icon that shows what the implant is — **DONE 2026-12-04 (branch claude/unruffled-jang-9d2860)**
 
 Keep the style, but show the thing: **muscle** → a cluster of muscle fibres; an **organ** → a stylised

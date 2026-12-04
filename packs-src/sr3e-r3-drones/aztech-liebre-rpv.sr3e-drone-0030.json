@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0030",
     "name": "Aztech Liebre RPV",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/fixedwing-graphite.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-fixedwing.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 195000,
