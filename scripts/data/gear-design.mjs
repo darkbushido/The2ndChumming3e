@@ -29,6 +29,7 @@ import { WeaponArt } from './weapon-art.mjs';
 import { VehicleMods } from './vehicle-mods.mjs';
 import { ArmorMods } from './armor-mods.mjs';
 import { DeckDesign, UTILITIES, AGENT_SKILLS, MAINFRAME_MOD } from './deck-design.mjs';
+import { ArmorArt } from './armor-art.mjs';
 
 export const FORMAT = 'sr3e-design';
 export const SCHEMA = 1;
@@ -302,6 +303,9 @@ export const GearDesign = {
       protections: armor ? ArmorMods.protections([armor]) : [],
     };
     if (armor && design.name) armor.name = design.name;
+    // Its model's picture, once the ComfyUI batch has drawn one (TODO 306) — read on the BOOK name; else the pack icon stays.
+    const pic = base && ArmorArt.pictureOf(base.name);
+    if (armor && pic) armor.img = pic;
     return { armor, warnings: [...new Set(warnings)], unknown, totals };
   },
 

@@ -12,6 +12,7 @@
  */
 import { ModRatings } from './mod-ratings.mjs';
 import { GearDesign } from './gear-design.mjs';
+import { ArmorArt } from './armor-art.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const yen = n => `${Math.round(Number(n) || 0).toLocaleString()}¥`;
@@ -58,9 +59,9 @@ export const ArmorDesignerView = {
       </footer>`;
   },
 
-  /** The armour's picture: its pack icon, else the type's emoji. */
+  /** The armour's picture: its model's picture (TODO 306), else its pack icon, else the type's emoji. */
   pic(view, ref, item) {
-    const src = view.img?.(ref);
+    const src = ArmorArt.src(item?.name) ?? view.img?.(ref);
     return src ? `<img src="${esc(src)}" alt="" loading="lazy"/>` : `<span class="vd-emoji">${{ helmet: '⛑', shield: '🛡', body: '🦺', clothing: '🧥' }[A.typeOf(item)]}</span>`;
   },
 

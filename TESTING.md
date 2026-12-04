@@ -408,6 +408,14 @@ On the active combatant's card: **Complex** (full width) + two **Simple** button
 
 ---
 
+## Armour pictures — TODO 306 — needs a live pass once the first pictures land
+
+After the maintainer keys a batch into `styles/armor/` and lists the slugs in `PICTURES` (`scripts/data/armor-art.mjs`):
+1. Web designer (`npm run designer:build` or the built page) → 🛡 Armour: a pictured model's card shows its picture on
+   the dark card with no white halo; an unpictured one keeps its icon or emoji. The pinned bar shows the same picture.
+2. Foundry: import that armour design (renamed, with a mod) onto a character — the item's image is
+   `systems/The2ndChumming3e/styles/armor/<slug>.webp`, not the pack icon, and it shows on the sheet's gear row.
+
 ## Insect spirits — TODO 312 (branch `claude/insect-spirits-d6ed61`) — needs a live pass
 - [ ] Give a shaman the **Wasp** totem (Magic tab) and Conjuring ≥ 4. Summon → the dialog lists *Insect Spirits (true-form)*. Pick **Wasp Spirit — Female**, Force 4, Summon: Conjuring card (TN 4) and Drain card post. Confirm → NPC **Wasp Spirit — Female F4**: Body 5, Quickness 8, Strength 8, Cha/Int/Wil/Ess/Mag 4, Reaction 8; powers Enhanced Senses (Smell), Materialization, Paralyzing Touch, Venom + the two weaknesses; image is the neon insect icon (MitS p.137). An **Ant soldier** F4 reads B5 Q8 S8 R8 (MitS p.136).
 - [ ] **Flesh-form:** pick **Ant Spirit — Soldier**: an *Insect form* picker appears. Choose Flesh-form, a **Host body** (say Body 5 / Quickness 4 / Strength 3, Willpower 3), Force 4, Summon, Confirm. The chat card shows the host's Willpower roll vs TN 4 against the spirit's Force roll vs TN 3, the net successes, the Transformation Table line (MitS p.128), incubation 4 weeks and "does not survive". The NPC is **Ant Spirit — Soldier (flesh) F4**: Body 9 Quickness 8 Strength 7, mental 4, Reaction 6, Karma Pool 1, powers without Materialization, weakness Reduced Senses only. A net of 0 gives the **true-form** instead. A **Worker** reads host − 1 each (4/3/2). The host actor is untouched. With a Queen/Mother ticked, the host's TN is 6.

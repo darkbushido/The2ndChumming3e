@@ -2091,9 +2091,13 @@ The maintainer, 2026-11-19: "get better art for the armor like we did for weapon
 pipeline: a prompt list per armour model (`tools/weapon-art-prompts.mjs` is the pattern) → the maintainer's ComfyUI →
 `tools/key-art.py` (no white halo) → `styles/armor/`, listed in a `PICTURES` map like `scripts/data/weapon-art.mjs`, with
 `CREDITS.md`. Until a model has a picture, keep the kind's silhouette. An imported armour design's item takes its picture.
-- [ ] Prompt list for every armour model in the shipped packs (reference photos where one exists).
+- [x] Prompt list for every armour model in the shipped packs (reference photos where one exists) — `node tools/armor-art-prompts.mjs`
+  → `dist/armor-art/prompts.json`, 103 models, each with a real-world `reference` garment to search Commons for (blank for pure 2060s pieces).
 - [ ] Run the ComfyUI batch and key it (the maintainer's GPU); the maintainer picks keepers.
-- [ ] Wire `PICTURES` into the designer's armour cards and into armour import; source-level test.
+- [x] Wire `PICTURES` into the designer's armour cards and into armour import; source-level test — `scripts/data/armor-art.mjs`
+  (empty set), `ArmorDesignerView.pic`, `GearDesign.assembleArmor`, the page build copies `styles/armor/`; `tests/armor-art.test.mjs`,
+  mutant `armor-art-import-drops-picture`. Live look: TESTING.md, *Armour pictures — TODO 306*.
+  ⚠ The CC pack has mojibake twins (`Zo� "Futura" …` beside `Zoe "Futura" …`) — two slugs each; draw the `zoe-` ones and copy.
 
 ## 313. Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124) — **requested 2026-11-19**
 

@@ -44,6 +44,7 @@ const ORTHOSHEAF = { module: '../scripts/data/orthodox-sheaf.mjs', klass: 'Ortho
 const NATURESPIRITS = { module: '../scripts/data/nature-spirits.mjs', klass: 'NatureSpirits' };
 const INSECTSPIRITS = { module: '../scripts/data/insect-spirits.mjs', klass: 'InsectSpirits' };
 const BLOODSPIRITS = { module: '../scripts/data/blood-spirits.mjs', klass: 'BloodSpirits' };
+const ARMORART = { module: '../scripts/data/armor-art.mjs', klass: 'ArmorArt' };
 const SPIRITART = { module: '../scripts/data/spirit-art.mjs', klass: 'SpiritArt' };
 const ORTHOMODE = { module: '../scripts/data/orthodox-mode.mjs', klass: 'OrthodoxMode' };
 const SHOCKSTUN = { module: '../scripts/data/shock-stun.mjs', klass: 'ShockStun' };
@@ -6009,4 +6010,13 @@ export const MUTANTS = [
     was:    'a pictures migration that sets every drone to its icon, replacing a picture the GM chose',
     impl:   actor => (actor?.type === 'vehicle' && actor.system?.vehicleType === 'drone' ? { img: 'systems/The2ndChumming3e/styles/icons/drone-wheeled.svg' } : null),
   },
+  /* ── Armour pictures · TODO 306 ─────────────────────────────────────────────────────────────────────── */
+  {
+    id:     'armor-art-import-drops-picture',
+    suite:  'armor-art',
+    ...ARMORART, method: 'pictureOf',
+    was:    'TODO 300 shape: a drawn model picture never reached the imported item — it kept the pack icon',
+    impl:   () => null,
+  },
+
 ];
