@@ -1,0 +1,206 @@
+/**
+ * 📥 Import gear design — the web designer's vehicle and weapon links pasted into Foundry (TODO 298's live checks).
+ *
+ *   · Vehicle (R3R): a chassis, a plant and a mod built on the page → the preview names the chassis, its Design Points
+ *     and price → Import opens the 🛠 Vehicle Designer on its summary with the same DP → Create, as Player2, gives a
+ *     vehicle Player2 owns, carrying the mod.
+ *   · Book vehicle + aftermarket mod → the preview names the vehicle, its mod and the recomputed price → Import, as
+ *     Player2, copies the vehicle (owned, not a template) with the mod on it.
+ *   · Weapon: Ares Predator + an accessory + ammo → the preview shows the gun, its accessory and the ammo → Import onto
+ *     Player2's character puts the gun (accessory inside) and one ammo stockpile on the sheet; the GM's world-item import.
+ *
+ * The page is built and served from this checkout (designer-server.mjs), never the published site.
+ */
+import { test, expect } from './fixtures.mjs';
+import { createTestActor, deleteActors, sweepTestActors, fireAndForget } from './foundry.mjs';
+import { startDesigner, designLink, settled } from './designer-server.mjs';
+
+const OWNER = '__TEST Design Importer';
+const VEHICLE = '__TEST Designed Vehicle';
+const BOOK = '__TEST Book Vehicle';
+const PREDATOR = 'sr3e-sr3-firearms/sr3e-firearm-0072';
+
+let server;
+test.beforeAll(async () => { server = await startDesigner(); });
+test.afterAll(() => server?.stop());
+
+/** A fresh page on the designer, in its own context (it is not a Foundry client). */
+async function designerPage(browser) {
+  const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto(server.url);
+  await settled(page);
+  return { ctx, page };
+}
+
+/** Paste `link` into 📥 Import gear design on `p`; resolves to the dialog once the preview shows `expectName`. */
+async function pasteLink(p, link, expectName) {
+  await fireAndForget(p, 'await game.sr3e.SR3EDesignImport.open();');
+  const dialog = p.locator('.application.dialog').filter({ has: p.locator('#sr3e-design-text') }).first();
+  await dialog.waitFor({ state: 'visible' });
+  await dialog.locator('#sr3e-design-text').fill(link);
+  await expect(dialog.locator('#sr3e-design-preview strong')).toContainText(expectName, { timeout: 15_000 });
+  return dialog;
+}
+
+/** Delete the vehicles this spec named (its other actors start __TEST and go with sweepTestActors). */
+async function sweepImports(gm) {
+  await gm.evaluate(async names => {
+    const acts = game.actors.filter(a => names.some(n => a.name.startsWith(n)));
+    if (acts.length) await Actor.deleteDocuments(acts.map(a => a.id));
+  }, [VEHICLE, BOOK]);
+}
+
+test.describe('the web designer\'s links imported into Foundry (TODO 298)', () => {
+  let created = [];
+  test.beforeEach(async ({ janitor }) => { await sweepTestActors(janitor.page); await sweepImports(janitor.page); created = []; });
+  test.afterEach(async ({ janitor }) => { await deleteActors(janitor.page, created); await sweepImports(janitor.page); await sweepTestActors(janitor.page); });
+
+  test('a vehicle link: preview → the Vehicle Designer on its summary, same DP → Create gives Player2 an owned vehicle with its mod', async ({ player2, browser }) => {
+    const { ctx, page } = await designerPage(browser);
+    await page.locator('[data-kind="vehicle"]').click();
+    await settled(page);
+    const root = page.locator('#vehicle-root');
+    await root.locator('[data-chassis]').first().click();
+    await settled(page);
+    if (await root.locator('[data-plant]').count()) { await root.locator('[data-plant]').first().click(); await settled(page); }
+    await root.locator('[data-step="4"]').first().click();
+    await settled(page);
+    await root.locator('[data-add-mod]').first().click();
+    await settled(page);
+    await root.locator('.vd-name').fill(VEHICLE);
+    await root.locator('.vd-name').press('Tab');
+    await settled(page);
+    await root.locator('[data-step="5"]').first().click();
+    await settled(page);
+    const chip = l => root.locator('.vd-chip', { hasText: l }).locator('b').first();
+    const dp = await chip('Design Pts').innerText();
+    const cost = await chip('Cost').innerText();
+    const chassis = await chip('Chassis').innerText();
+    const modName = (await root.locator('.vd-cart-name').first().innerText()).trim();
+    const link = await designLink(page);
+    await ctx.close();
+
+    const p2 = player2.page;
+    const dialog = await pasteLink(p2, link, VEHICLE);
+    const preview = await dialog.locator('#sr3e-design-preview').innerText();
+    expect(preview).toContain(chassis);
+    expect(preview).toContain(`${dp} Design Points`);
+    expect(preview).toContain(`${cost} recomputed`);
+    await expect(dialog.locator('.sr3e-design-target-row')).toBeHidden();
+    await dialog.getByRole('button', { name: /^Import$/ }).click();
+
+    const designer = p2.locator('.application', { has: p2.locator('.window-title', { hasText: 'Vehicle Designer' }) }).last();
+    await designer.waitFor({ state: 'visible', timeout: 15_000 });
+    await expect(designer.locator('.vd-step.active')).toContainText(/Price/);
+    await expect(designer.locator('.vd-chip', { hasText: 'Design Pts' }).locator('b').first()).toHaveText(dp);
+    await designer.locator('.vd-save').click();
+
+    const made = await p2.waitForFunction(n => {
+      const a = game.actors.find(x => x.type === 'vehicle' && x.name === n);
+      return a ? { id: a.id, owner: a.isOwner, template: !!a.getFlag('The2ndChumming3e', 'isTemplate'), items: a.items.map(i => i.name) } : null;
+    }, VEHICLE, { timeout: 20_000 }).then(h => h.jsonValue());
+    expect(made.owner).toBe(true);
+    expect(made.template).toBe(false);
+    expect(made.items.some(n => n.includes(modName.replace(/\s*\(.*$/, '')))).toBe(true);
+    await p2.evaluate(() => Object.values(ui.windows).concat([...foundry.applications.instances.values()])
+      .filter(w => /Vehicle Designer|Vehicle$/.test(w.title ?? '')).forEach(w => w.close?.()));
+  });
+
+  test('a book vehicle with a mod: preview names it → Import copies it, owned, not a template, mod on it', async ({ player2, browser }) => {
+    const { ctx, page } = await designerPage(browser);
+    await page.locator('[data-kind="vehicle"]').click();
+    await settled(page);
+    await page.locator('[data-mode="book"]').click();
+    await settled(page);
+    const root = page.locator('#book-root');
+    const pick = root.locator('[data-bbase]').first();
+    await pick.click();
+    await settled(page);
+    const add = root.locator('[data-badd]').first();
+    await add.click();
+    await settled(page);
+    await root.locator('.vd-name').fill(BOOK);
+    await root.locator('.vd-name').press('Tab');
+    await settled(page);
+    const cost = await root.locator('.vd-chip', { hasText: 'Cost' }).locator('b').first().innerText();
+    const link = await designLink(page);
+    await ctx.close();
+
+    const p2 = player2.page;
+    const dialog = await pasteLink(p2, link, BOOK);
+    const preview = await dialog.locator('#sr3e-design-preview').innerText();
+    expect(preview).toMatch(/Mods: \S/);
+    expect(preview).toContain(`${cost} recomputed`);
+    await dialog.getByRole('button', { name: /^Import$/ }).click();
+
+    const made = await p2.waitForFunction(n => {
+      const a = game.actors.find(x => x.type === 'vehicle' && x.name === n);
+      return a && a.items.size ? { owner: a.isOwner, template: !!a.getFlag('The2ndChumming3e', 'isTemplate'), mods: a.items.filter(i => i.getFlag('The2ndChumming3e', 'designImport')).length } : null;
+    }, BOOK, { timeout: 20_000 }).then(h => h.jsonValue());
+    expect(made.owner).toBe(true);
+    expect(made.template).toBe(false);
+    expect(made.mods).toBe(1);
+    await p2.evaluate(n => game.actors.find(x => x.name === n)?.sheet?.close(), BOOK);
+  });
+
+  /** Ares Predator + its first accessory + its first ammo, built on the page. */
+  async function buildPredator(browser) {
+    const { ctx, page } = await designerPage(browser);
+    const root = page.locator('#weapon-root');
+    await root.locator(`[data-wbase="${PREDATOR}"]`).click();
+    await settled(page);
+    const mod = root.locator('[data-wadd-mod]').first();
+    await mod.click();
+    await settled(page);
+    await root.locator('[data-wstep="3"]').first().click();
+    await settled(page);
+    await root.locator('[data-wadd-ammo]').first().click();
+    await settled(page);
+    await root.locator('[data-wstep="4"]').first().click();
+    await settled(page);
+    const cost = await root.locator('.vd-chip', { hasText: 'Cost' }).locator('b').first().innerText();
+    const link = await designLink(page);
+    await ctx.close();
+    return { link, cost };
+  }
+
+  test('a weapon link onto Player2\'s character: the gun with its accessory inside, and one ammo stockpile', async ({ player2, janitor, browser }) => {
+    const owner = await createTestActor(janitor.page, { name: OWNER, ownerUserName: 'Player2', withToken: false });
+    created.push(owner.id);
+    const { link, cost } = await buildPredator(browser);
+
+    const p2 = player2.page;
+    const dialog = await pasteLink(p2, link, 'Ares Predator');
+    const preview = await dialog.locator('#sr3e-design-preview').innerText();
+    expect(preview).toContain(`${cost} recomputed`);
+    expect(preview).toMatch(/Installed: \S/);
+    expect(preview).toMatch(/Ammo: .+×\d+/);
+    await dialog.locator('#sr3e-design-target').selectOption(owner.id);
+    await dialog.getByRole('button', { name: /^Import$/ }).click();
+
+    const got = await p2.waitForFunction(id => {
+      const a = game.actors.get(id);
+      const imp = a?.items.filter(i => i.getFlag('The2ndChumming3e', 'designImport')) ?? [];
+      const gun = imp.find(i => i.type === 'weapon');
+      return gun ? { installed: (gun.system.installed ?? []).length, others: imp.filter(i => i !== gun).map(i => i.type) } : null;
+    }, owner.id, { timeout: 20_000 }).then(h => h.jsonValue());
+    expect(got.installed).toBeGreaterThan(0);
+    expect(got.others).toHaveLength(1);   // one ammo stockpile
+  });
+
+  test('the GM imports the same weapon as a world item', async ({ janitor, browser }) => {
+    const { link } = await buildPredator(browser);
+    const gm = janitor.page;
+    const before = await gm.evaluate(() => game.items.filter(i => i.getFlag('The2ndChumming3e', 'designImport')).map(i => i.id));
+    const dialog = await pasteLink(gm, link, 'Ares Predator');
+    await dialog.locator('#sr3e-design-target').selectOption('');
+    await dialog.getByRole('button', { name: /^Import$/ }).click();
+    const made = await gm.waitForFunction(prev => {
+      const now = game.items.filter(i => i.getFlag('The2ndChumming3e', 'designImport') && !prev.includes(i.id));
+      return now.some(i => i.type === 'weapon') ? now.map(i => ({ id: i.id, type: i.type, installed: (i.system.installed ?? []).length })) : null;
+    }, before, { timeout: 20_000 }).then(h => h.jsonValue());
+    expect(made.find(i => i.type === 'weapon').installed).toBeGreaterThan(0);
+    await gm.evaluate(ids => Item.deleteDocuments(ids), made.map(i => i.id));
+  });
+});
