@@ -183,7 +183,7 @@ reason, by, revert?, reverted? }`, on the **📒 Ledger** tab (every entry; From
   `sr3e:money` — per-actor keys would deadlock A→B with B→A. A whispered 💴 chat line tells the owners and GM.
 
 ### Buying gear  · *SR3 pp.272-273* — TODO 82
-Rules `scripts/data/purchasing.mjs` (pure); flow `scripts/SR3EPurchase.js` (**🛒 Buy gear…**, Bio tab):
+Rules `scripts/data/purchasing.mjs` (pure); flow `scripts/SR3EPurchase.js` (**🛒 Buy gear…**, beside 👁 Perception — TODO 317):
 pick item + contact, optionally buy the TN down → 🎲 Etiquette vs Availability (`rollThen` → `onSourced`) →
 card: delivery N, meet at N/2, price → 🤝 Negotiate (`rollOpposedPair` → `onNegotiated`) → 💴 Pay & receive.
 - ⚠ **Availability `24/14 days` = TN 24 + base time 14 days.** Successes **divide the time**, never lower the TN.
@@ -211,6 +211,10 @@ card: delivery N, meet at N/2, price → 🤝 Negotiate (`rollOpposedPair` → `
   for a **Legal** or "Always" item, on a contact otherwise; ⚠ **warn, never refuse**: a restricted item can be bought
   at the store (amber note — a permit, the GM's call). Mutants `store-price-uses-street-index`,
   `legality-store-default-for-anything`, `legality-permit-misread`.
+- **The player never picks store or contact** (TODO 317, ruled by the maintainer 2026-12-04): `Legality.route(lines, override)`
+  sends each cart line by its code — Legal or "Always" → 🏪 store; restricted, "As Weapon" and no code → 🤝 contact — and a
+  **mixed cart is split into two purchases** (a store card and one Etiquette Test). The 🏪/🤝 radio is drawn for the **GM only**;
+  ticking it overrides the routing for the whole cart. Mutants `legality-route-*`.
 - **Legality Codes** (`data/legality.mjs`): read from `system.legality` (ten item models, new 2026-10-25),
   `legalCode` (cyberware) or `legalityCode` (Defragged decks). The codes were **read from the books' gear tables**
   (SR3, CC, M&M, MitS, R3, SOTA) into `data/legality-table.mjs` (pack → id → [code, page]) — the source; edit it

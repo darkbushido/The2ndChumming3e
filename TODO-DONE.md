@@ -10008,6 +10008,20 @@ choices (2026-11-22): **stat blocks transcribed, plus a one-line summary in our 
 quotes; **every 3e book** in the library, scans included; built on `feature/sample-characters`. Each entry cites book and
 printed page and is checked against the PDF, not against `sr3e-sr3-archetypes`.
 
+## 317. ✅ 🛒 Buy gear — a smoother flow, beside Perception — **requested 2026-11-22 (game session), feature → 0.10.0** · built on `claude/buy-gear-e0d27f`
+
+Reported at the table: the flow is awkward. Wanted: the **🛒 Buy gear** button up beside the Perception button (not on
+the Bio tab), and a flow where the **player never has to know whether the item is legal** — the system picks store vs
+contact from the item's Legality Code (it already defaults that way, `SR3EPurchase`; the player still sees and has to
+reason about the choice). Feature, so a branch — not in the 0.9.2 patch (the maintainer, 2026-11-23).
+
+**Built (rulings by the maintainer, 2026-12-04):** the button sits beside 👁 Perception and is gone from the Bio tab;
+`Legality.route` sends each cart line by its code — Legal or "Always" to the store, restricted / "As Weapon" / no code
+through a contact (with the "GM decides" note) — and a **mixed cart splits into two purchases**. The player sees one
+routing line, never the radio; the GM keeps it as an override for the whole cart. The contact card's 📝 Place order
+hand-off to `pendingWaits` is unchanged, for #318's calendar. Tests `legality` + mutants `legality-route-*`; e2e
+`buy-gear-route.spec.mjs`; TESTING.md "Buy gear routes itself".
+
 ## 319. 🛒 Forged Credstick [4] asked ¥1,000 — the level's price was not taken ✅ — fixed 80108bdc (Buy from an owned rated item took the base row's price; `GearSearch.openingFields`)
 
 The card read *"Asking ¥1,000 (Forged Credstick [4] ¥1,000 × Street Index 1)"*; SR3 p.239 (Creating A Credstick Table)
@@ -10016,7 +10030,7 @@ prices Rating 4 at Rating × Rating × 1,000¥ = **¥16,000**. The level table a
 Level dropdown's change handler) — a node simulation of search → Level 4 gives ¥16,000. So the stale price comes from
 a click order not yet found. Next: reproduce in the test world (search, ➕ cart, level change in different orders) and
 pin it with a Playwright step. Fixed alongside in 0.9.2: the card now says **half is paid up front** (SR3 p.239,
-`Purchasing.advanceDue`). Also seen: the pack entry's Legality is "Legal" — a forgery; see [#317](TODO.md#317).
+`Purchasing.advanceDue`). Also seen: the pack entry's Legality is "Legal" — a forgery; see [#317](#317).
 
 ## Open questions carried from the combat audit
 

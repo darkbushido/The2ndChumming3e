@@ -15,7 +15,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` cac57ed6e24b
 - `initiative-and-vehicles.md` 47c80cc2afb5
-- `karma-and-economy.md` cf28a25407d7
+- `karma-and-economy.md` 92f5f317945c
 - `magic.md` f3e69dced9fa
 - `matrix.md` 358d22b11e2d
 - `melee-combat.md` 73eba60f8bfb

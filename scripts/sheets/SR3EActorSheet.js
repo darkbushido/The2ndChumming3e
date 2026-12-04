@@ -796,6 +796,9 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
                     title="Guided healing: stabilize, first aid, magic, a doctor, healing stages and the bill (SR3 pp.126-129)">🩹 Healing</button>
             <button type="button" class="btn-sm" data-action="openPerception"
                     title="Perception Test: Intelligence dice against TN 4 and the Perception Test Modifiers — the GM names the number (SR3 p.231-232)">👁 Perception</button>
+            ${/* TODO 317: up here beside 👁 Perception, off the Bio tab (requested at the table 2026-11-22). */ ''}
+            <button type="button" class="btn-sm" data-action="buyGear"
+                    title="Buy gear — legal items at the store, the rest through a contact; the system routes it (SR3 pp.272-273)">🛒 Buy gear…</button>
             <span class="wound-mod-display">
               Stim: <input type="number" name="system.stimBonus" value="${sys.stimBonus ?? 0}" min="0"
                 style="width:36px;text-align:center;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r);color:var(--sr-text);padding:1px 2px;font-size:12px;"
@@ -3480,8 +3483,6 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           ? `<button type="button" class="btn-sm" data-action="handOfGod" style="align-self:flex-end"
                title="Hand of God (SR3 p.248, optional): burn ALL Good Karma and the whole Karma Pool at once to escape certain death. Once, ever.">✋ Hand of God…${sys.handOfGodUsed ? ' (used)' : ''}</button>`
           : ''}
-        <button type="button" class="btn-sm" data-action="buyGear" style="align-self:flex-end"
-          title="Find a source for gear — an Etiquette Test against its Availability, then haggle (SR3 pp.272-273).">🛒 Buy gear…</button>
         <button type="button" class="btn-sm" data-action="buildModded" style="align-self:flex-end"
           title="Pick a gun, armour, cyberware or vehicle and its mods, see the whole price, then buy it as one purchase or add it without paying (TODO 283).">🔧 Buy modded…</button>
       </div>
