@@ -3897,6 +3897,14 @@ export const MUTANTS = [
     was:    'rollWeapon carried its target as a bare id, so a shot at one unlinked goon wounded the sidebar NPC and every copy of it (TODO 260 — found live by tests/e2e/unlinked-goons.spec.mjs, 2026-12-03)',
   },
   {
+    id:     'reload-untracked-charges-nothing',
+    suite:  'action-economy',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   'SR3EItem._chargeReload(actor, this, ammo.system, Math.max(0, magSize - (current.rounds || 0)), gunMech);',
+              from: '' },
+    was:    'with ammunition tracking off (the default world setting) a reload charged no action at all (TODO 340 — found live by tests/e2e/action-ledger.spec.mjs, 2026-12-03)',
+  },
+  {
     id:     'actor-ref-token-same-as-sidebar',
     suite:  'actor-ref',
     module: '../scripts/data/actor-ref.mjs', klass: 'ActorRef', method: 'same',

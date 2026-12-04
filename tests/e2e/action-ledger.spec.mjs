@@ -557,12 +557,10 @@ spell diag: ${JSON.stringify(diag)}`);
     }
   });
 
-  // TODO 340 (provisional, found by this walk; the fix waits for the maintainer's "fixes after testing"):
-  // with ammunition tracking OFF — this world's setting — reload() returns before it charges anything.
-  // Marked test.fail() so the suite stays green while the bug stands; it flips red once fixed — then drop the mark.
-  test('a clip swap with ammunition tracking OFF still charges two Simples (TODO 340 — known bug)',
+  // TODO 340 (found by this walk): with ammunition tracking OFF — this world's setting — reload() used to
+  // return before it charged anything.
+  test('a clip swap with ammunition tracking OFF still charges two Simples (TODO 340)',
     async ({ player2, janitor }) => {
-    test.fail();
     await expect.poll(() => janitor.page.evaluate(id => game.combats.get(id)?.combatant?.name, combatId),
       { timeout: 20_000 }).toBe(SHOOTER);
     const SYS = 'The2ndChumming3e';
