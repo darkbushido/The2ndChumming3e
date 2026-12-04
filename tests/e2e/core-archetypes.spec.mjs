@@ -134,7 +134,7 @@ test.describe('core sample characters (TODO 274)', () => {
 
   // TESTING §75 (TODO 334): rigged Reaction = Reaction + 2 × VCR, which is also the Control Pool (SR3 p.44).
   // ⚠ Fails on the shipped pack: neither rigger has an active VCR (`activeVCRItemId` is blank), so vcrRating is 0 —
-  // TODO 347 (provisional), held for the fixes round like 329.
+  // TODO 346 (provisional), held for the fixes round like 329.
   test.fail('Riggers: rigged Reaction and Control Pool 9 / 11, Combat Pool 7 / 8', async ({ janitor }) => {
     for (const [name, want, pool] of [['Drone Rigger', 9, 7], ['Vehicle Rigger', 11, 8]]) {
       const r = await read(janitor.page, name);

@@ -269,7 +269,7 @@ test.describe('token senses (TODO 299, TESTING §93)', () => {
     expect(e.hud).toBe(false);
   });
 
-  // ⚠ Fails: the flag saves, but `detectionUpdate` keeps the token's prior range over the new one — TODO 348
+  // ⚠ Fails: the flag saves, but `detectionUpdate` keeps the token's prior range over the new one — TODO 347
   // (provisional), held for the fixes round.
   test.fail('ultrasound: changing the range field updates the detection range', async ({ janitor }) => {
     const page = janitor.page;
