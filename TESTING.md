@@ -4310,48 +4310,53 @@ Automated: `npx playwright test tests/e2e/calendar.spec.mjs` (GM seat only). By 
 already carries cyberware and bioware from before this release (the 0.10.0 pictures migration reaches those).
 Automated: `npx playwright test tests/e2e/item-icons.spec.mjs` (the implant tests; GM seat only).
 
-- [ ] **Cyberware** packs: Cybereyes and every *Eyes, …* option show the cyan **eye**; Cyberears the **ear**; a Radio or
+- [x] **Cyberware** packs: Cybereyes and every *Eyes, …* option show the cyan **eye**; Cyberears the **ear**; a Radio or
       Commlink the **comms** box; a Datajack, Chipjack or Vehicle Control Rig the **datajack** socket; an Encephalon the
       **skull**; Wired Reflexes and Move-by-Wire the **spine**; Bone Lace and Dermal Plating the **torso**; an Obvious
-      Cyberarm the **arm**, a Cyberleg or Cyberskates the **leg**; Hand Razors the red **cyber weapon** claws.
-- [ ] **Bioware** packs (pink): Muscle Augmentation/Toner the **muscle** fibres; Synthacardium the **heart**; Tracheal
+      Cyberarm the **arm**, a Cyberleg or Cyberskates the **leg**; Hand Razors the red **cyber weapon** claws. · maintainer, 2026-12-04
+- [x] **Bioware** packs (pink): Muscle Augmentation/Toner the **muscle** fibres; Synthacardium the **heart**; Tracheal
       Filter the **lungs**; Toxin Extractor the **liver**; Nephritic Screen the **kidney**; Adrenal Pump the **gland**;
-      Cat's Eyes the **bio eye**; Orthoskin the **skin**; Cerebral Booster the **brain**; a Genetech treatment the **DNA** helix.
-- [ ] An archetype from *Characters*: its implants show these icons on the sheet's Cyberware/Bioware lists.
+      Cat's Eyes the **bio eye**; Orthoskin the **skin**; Cerebral Booster the **brain**; a Genetech treatment the **DNA** helix. · maintainer, 2026-12-04
+- [x] An archetype from *Characters*: its implants show these icons on the sheet's Cyberware/Bioware lists. · maintainer, 2026-12-04
 - [ ] An **owned** implant still on the old cyberware/bioware texture switches after one reload; one whose picture you
       chose yourself does **not** change. `game.sr3e.SR3EMigrations.force()` a second time changes nothing.
+  - Agent, 2026-12-04 (main 3f1f72b2): no owned cyberware/bioware/drug/spell/firearm in the test world is left on an old texture; the "picture you chose stays" half is not walked.
 
 ## 118. 🔫 Firearm silhouettes — carbine and very heavy pistol (TODO 181)
 
 **Prerequisites:** none for the icons (JS/SVG hot-reload). Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
 
-- [ ] The **Firearms** packs: every gun shows its class silhouette (pistols by size, SMG, assault rifle, sniper, shotgun,
-      MGs, minigun, launchers) — not the painted firearms texture.
-- [ ] The **medium/heavy MG** is the redrawn tripod gun with a finned barrel and a belt into a box.
+- [x] The **Firearms** packs: every gun shows its class silhouette (pistols by size, SMG, assault rifle, sniper, shotgun,
+      MGs, minigun, launchers) — not the painted firearms texture. · maintainer, 2026-12-04
+- [x] The **medium/heavy MG** is the redrawn tripod gun with a finned barrel and a belt into a box. · maintainer, 2026-12-04
 - [ ] Make a world firearm, category **Carb** → it shows the short **carbine** with a wire stock; category **VHP** → the long
       **very heavy pistol**. Change the category back to AsRf/HPist → the picture follows (it is still stock).
+  - ✗ Looks wrong (maintainer, 2026-12-04): the simple art style isn't distinctive — the carbine silhouette could be several things.
 - [ ] An owned carbine still on the assault-rifle picture switches after one reload; a picture you chose stays.
+  - Agent, 2026-12-04 (main 3f1f72b2): no owned cyberware/bioware/drug/spell/firearm in the test world is left on an old texture; the "picture you chose stays" half is not walked.
 
 ## 119. 💊 Drug icons by kind (TODO 180)
 
 **Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry; a character that carried a drug
 from before this release. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
 
-- [ ] **Drugs** packs (acid green): Jazz and Kamikaze the **inhaler**; Long Haul the **syringe**; Cram the **pills**;
+- [x] **Drugs** packs (acid green): Jazz and Kamikaze the **inhaler**; Long Haul the **syringe**; Cram the **pills**;
       Altyerre the **patch**; CS/Tear Gas and Neuro-stun the **gas canister**; Ebola Plus the **pathogen** vial; Arsenic,
-      Cyanide and Fugu the **poison** vial. A drug taken several ways shows the first route its Vector names.
+      Cyanide and Fugu the **poison** vial. A drug taken several ways shows the first route its Vector names. · maintainer, 2026-12-04
 - [ ] An owned drug on the old drugs texture switches after one reload; one whose picture you chose stays.
+  - Agent, 2026-12-04 (main 3f1f72b2): no owned cyberware/bioware/drug/spell/firearm in the test world is left on an old texture; the "picture you chose stays" half is not walked.
 
 ## 120. 🔮 Spell circles (TODO 186)
 
 **Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry; a magician who learned spells before
 this release. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
 
-- [ ] **Spells** packs: each spell is a circle coloured by category — Combat **red** (a bolt), Detection **cyan** (an eye),
+- [x] **Spells** packs: each spell is a circle coloured by category — Combat **red** (a bolt), Detection **cyan** (an eye),
       Health **green** (a cross), Illusion **purple** (a spiral), Manipulation **amber** with its sub-kind's glyph: Control
-      (strings), Elemental (a flame — Fireball), Telekinetic (four arrows — Levitate), Transformation (a turn — Armor).
-- [ ] A **Mana** spell (Manabolt) has the broken runic ring with eight dots; a **Physical** one (Powerbolt) the solid double ring.
+      (strings), Elemental (a flame — Fireball), Telekinetic (four arrows — Levitate), Transformation (a turn — Armor). · maintainer, 2026-12-04
+- [x] A **Mana** spell (Manabolt) has the broken runic ring with eight dots; a **Physical** one (Powerbolt) the solid double ring. · maintainer, 2026-12-04
 - [ ] An owned spell on the old spells texture switches after one reload; one whose picture you chose stays.
+  - Agent, 2026-12-04 (main 3f1f72b2): no owned cyberware/bioware/drug/spell/firearm in the test world is left on an old texture; the "picture you chose stays" half is not walked.
 
 ## 121. 🚁 Drone icons by movement, and the vehicle class-and-seats badge (TODO 183)
 
@@ -4359,9 +4364,10 @@ this release. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
 before this release. Ruled by the maintainer 2026-12-04: **drones** take the icon as their picture; **vehicles** keep
 their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
 
-- [ ] **Drones** packs (cyan): the Roto-Drone and Spotter show the **rotor** quad, the Liebre RPV the **fixed-wing**, a
+- [x] **Drones** packs (cyan): the Roto-Drone and Spotter show the **rotor** quad, the Liebre RPV the **fixed-wing**, a
       Microskimmer **hover**, Ares Sentinel **wheeled**, the IWS DLK **tracked**, the Arachnoid **walker**, the Butlerbot
-      **anthroform**, the Sentry II **sentry**. Drag one to a scene: the **token** is still the top-down chassis art.
-- [ ] Open a **vehicle** sheet (a car, a helicopter): the portrait is still the model art; under it a small orange class icon
-      with one gold ● per seat (a number past 8). Change **Seating** → the pips follow; change the type → the icon follows.
+      **anthroform**, the Sentry II **sentry**. Drag one to a scene: the **token** is still the top-down chassis art. · maintainer, 2026-12-04
+- [x] Open a **vehicle** sheet (a car, a helicopter): the portrait is still the model art; under it a small orange class icon
+      with one gold ● per seat (a number past 8). Change **Seating** → the pips follow; change the type → the icon follows. · maintainer, 2026-12-04
 - [ ] An owned drone on its old chassis picture switches after one reload; one whose picture you chose stays.
+  - Not walked (agent, 2026-12-04): drone actors were not scanned.
