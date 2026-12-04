@@ -237,4 +237,26 @@ test.describe('item icons in the installed packs (TODO 178, 182)', () => {
       await deleteActors(page, [a.id]);
     }
   });
+
+  // TESTING §118 (TODO 181): the new silhouettes are picked and served (no shipped gun is coded Carb or VHP).
+  test('§118 a carbine and a very heavy pistol get their own silhouettes, and the files are served', async ({ janitor }) => {
+    const page = janitor.page;
+    await loadModule(page, 'scripts/data/item-icons.mjs', 'icons');
+    const r = await page.evaluate(async () => {
+      const { itemIcon } = window.__sr3eMod.icons;
+      const out = {};
+      for (const category of ['Carb', 'VHP', 'HMG']) {
+        const img = itemIcon({ type: 'firearm', name: 'X', system: { category } });
+        out[category] = { img, status: (await fetch(img, { method: 'HEAD' })).status };
+      }
+      return out;
+    });
+    expect(stem(r.Carb.img)).toBe('firearm-carbine');
+    expect(stem(r.VHP.img)).toBe('firearm-pistol-very-heavy');
+    expect(stem(r.HMG.img)).toBe('firearm-heavy-mg');
+    for (const v of Object.values(r)) expect(v.status, v.img).toBe(200);
+    const sel = await iconBoard(page, Object.entries(r).map(([label, v]) => ({ label, img: v.img })));
+    await expect(page.locator(sel)).toHaveScreenshot('firearm-new-silhouettes.png', SHOT);
+    await removeBoard(page);
+  });
 });

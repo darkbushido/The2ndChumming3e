@@ -8269,6 +8269,23 @@ style. The current armour art "looks bad".
 walk armour with mods (Ballistic/Impact stacking, Concealability, mod slots, how a mod appears on the
 sheet and in the item list) against the book and log what differs, each with its printed page.
 
+## 181. ✅ Firearms: one icon per weapon class — **DONE 2026-12-04 (branch claude/unruffled-jang-9d2860)**
+
+Holdout / light / medium / heavy / very heavy pistol, machine pistol, SMG, carbine, assault rifle, sport
+rifle, sniper, shotgun, LMG/MMG/HMG, minigun, grenade launcher. Keyed by the weapon `category` code
+(CLAUDE.md, *Weapon category codes*) so an icon reads at list size, where all firearms now share one image.
+**Built, uncommitted (2026-09-26):** 19 silhouettes in `tools/build-item-icons.mjs` (`FIREARM_ICONS`), mapped by
+`FIREARM_ICON_OF`. The maintainer judged the first pass "not happy, but it'll work for now" — redraw is still
+open (weakest: medium/heavy MG box, light MG, laser rifle, sniper stock).
+⚠ **Original drawings only.** The maintainer supplied Freepik/macrovector silhouette sheets as a look
+reference (2026-09-26). Their free licence needs attribution and forbids including the image in "any online
+or offline archive or database" — our repo is public and ships each icon as its own file — so they are a
+guide to gun anatomy, never traced or committed. Mock-up drawn in the scratchpad; grips lean BACK (bottom
+behind the top), the maintainer's correction to the first pass.
+**Done 2026-12-04:** mapping moved to `scripts/data/firearm-icons.mjs` (`FirearmIcons`); new **carbine** and **very heavy
+pistol** silhouettes (no shipped gun is coded Carb/VHP — upstream files the G38/AUG carbines as SptR); the medium/heavy MG
+redrawn. Tests `tests/firearm-icons.test.mjs`, 3 mutants, 0.10.0 migration (stock only), TESTING §118, e2e.
+
 ## 182. ✅ Melee, projectile, thrown and vehicle weapons: icons by weapon kind — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #332)**
 
 **Audit 2026-12-02:** Built (a5e0debe, `item-icons.mjs` melee/projectile/vehicle maps). Live check left: TESTING §42. By-mount vehicle icons need a mount field.

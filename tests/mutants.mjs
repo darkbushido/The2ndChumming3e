@@ -5902,4 +5902,26 @@ export const MUTANTS = [
     was:    'a pictures migration that sets every implant to its icon, replacing a picture the GM chose',
     impl:   item => (item?.type === 'cyberware' || item?.type === 'bioware' ? { img: 'systems/The2ndChumming3e/styles/icons/x.svg' } : null),
   },
+  {
+    id:     'firearm-carbine-is-assault-rifle',
+    suite:  'firearm-icons',
+    module: '../scripts/data/firearm-icons.mjs', klass: 'FirearmIcons', method: 'iconOf',
+    was:    'before TODO 181 finished: a carbine showed the assault rifle and a very heavy pistol the heavy pistol',
+    impl:   item => (item?.type !== 'firearm' ? null : ({ Carb: 'firearm-assault-rifle', LCarb: 'firearm-assault-rifle', VHP: 'firearm-pistol-heavy' })[item.system?.category]
+      ?? { HOPist: 'firearm-pistol-holdout', LPist: 'firearm-pistol-light', MPist: 'firearm-pistol-light', HPist: 'firearm-pistol-heavy', MaPist: 'firearm-machine-pistol', SMG: 'firearm-smg', AsRf: 'firearm-assault-rifle', SptR: 'firearm-sporting-rifle', Snip: 'firearm-sniper-rifle', ShtG: 'firearm-shotgun', LMG: 'firearm-lmg', MMG: 'firearm-heavy-mg', HMG: 'firearm-heavy-mg', MinG: 'firearm-minigun', GrLn: 'firearm-grenade-launcher' }[item.system?.category] ?? null),
+  },
+  {
+    id:     'firearm-all-one-texture',
+    suite:  'firearm-icons',
+    module: '../scripts/data/firearm-icons.mjs', klass: 'FirearmIcons', method: 'iconOf',
+    was:    'before TODO 181: every firearm shared one painted image',
+    impl:   () => null,
+  },
+  {
+    id:     'firearm-migration-overwrites-chosen-picture',
+    suite:  'firearm-icons',
+    module: '../scripts/data/firearm-icons.mjs', klass: 'FirearmIcons', method: 'fixItem',
+    was:    'a pictures migration that replaces a firearm picture the GM chose',
+    impl:   item => (item?.type === 'firearm' ? { img: 'systems/The2ndChumming3e/styles/icons/x.svg' } : null),
+  },
 ];

@@ -4306,3 +4306,14 @@ Automated: `npx playwright test tests/e2e/item-icons.spec.mjs` (the implant test
 - [ ] An archetype from *Characters*: its implants show these icons on the sheet's Cyberware/Bioware lists.
 - [ ] An **owned** implant still on the old cyberware/bioware texture switches after one reload; one whose picture you
       chose yourself does **not** change. `game.sr3e.SR3EMigrations.force()` a second time changes nothing.
+
+## 118. 🔫 Firearm silhouettes — carbine and very heavy pistol (TODO 181)
+
+**Prerequisites:** none for the icons (JS/SVG hot-reload). Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
+
+- [ ] The **Firearms** packs: every gun shows its class silhouette (pistols by size, SMG, assault rifle, sniper, shotgun,
+      MGs, minigun, launchers) — not the painted firearms texture.
+- [ ] The **medium/heavy MG** is the redrawn tripod gun with a finned barrel and a belt into a box.
+- [ ] Make a world firearm, category **Carb** → it shows the short **carbine** with a wire stock; category **VHP** → the long
+      **very heavy pistol**. Change the category back to AsRf/HPist → the picture follows (it is still stock).
+- [ ] An owned carbine still on the assault-rifle picture switches after one reload; a picture you chose stays.

@@ -34,13 +34,13 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**81 open.** 270 done — see [TODO-DONE.md](TODO-DONE.md).
+**81 open.** 271 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137) |
-| 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
+| 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[180](#180) Drugs: drawn icons in the same style<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[360](#360) Firearm silhouettes: redraw the light MG, laser rifle and sniper stock — remainder of [#181](TODO-DONE.md#181) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
@@ -690,20 +690,6 @@ here is. Worth a plan and the maintainer's go-ahead before starting, not a drive
 
 Same treatment as gear and medical — by kind (inhalant, injectable, pill, patch, chem…).
 
-## 181. Firearms: one icon per weapon class
-
-Holdout / light / medium / heavy / very heavy pistol, machine pistol, SMG, carbine, assault rifle, sport
-rifle, sniper, shotgun, LMG/MMG/HMG, minigun, grenade launcher. Keyed by the weapon `category` code
-(CLAUDE.md, *Weapon category codes*) so an icon reads at list size, where all firearms now share one image.
-**Built, uncommitted (2026-09-26):** 19 silhouettes in `tools/build-item-icons.mjs` (`FIREARM_ICONS`), mapped by
-`FIREARM_ICON_OF`. The maintainer judged the first pass "not happy, but it'll work for now" — redraw is still
-open (weakest: medium/heavy MG box, light MG, laser rifle, sniper stock).
-⚠ **Original drawings only.** The maintainer supplied Freepik/macrovector silhouette sheets as a look
-reference (2026-09-26). Their free licence needs attribution and forbids including the image in "any online
-or offline archive or database" — our repo is public and ships each icon as its own file — so they are a
-guide to gun anatomy, never traced or committed. Mock-up drawn in the scratchpad; grips lean BACK (bottom
-behind the top), the maintainer's correction to the first pass.
-
 ## 183. Vehicles and drones: an icon that shows class, movement and seats
 
 Wanted: a drone's icon follows its **movement type** (rotor, fixed-wing, tracked, wheeled, walker, boat…);
@@ -786,6 +772,13 @@ Each family below also needs: the mapping in `item-icons.mjs`, a test that every
 ⚠ Today only gear, ammunition, medical, programs, decks and Matrix actors are drawn; **every other type
 still shows one painted texture per type** (`TYPE_ART`) — that is why all firearms look alike. No
 per-weapon-class art was ever drawn.
+
+## 360. Firearm silhouettes: redraw the light MG, laser rifle and sniper stock — remainder of [#181](TODO-DONE.md#181)
+
+TODO 181 closed with the medium/heavy MG redrawn and a carbine and very heavy pistol added. The maintainer's other
+weak spots from the first pass are still the 2026-09 drawings: the **light MG** body, the **laser rifle**, and the
+**sniper rifle's stock**. Same rules: original drawings only, grips lean back, `tools/build-item-icons.mjs`.
+*(Number provisional — assigned by a side session; the coordinator may renumber at merge.)*
 
 ### 📦 Content gaps
 

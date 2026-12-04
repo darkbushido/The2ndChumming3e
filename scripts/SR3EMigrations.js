@@ -35,6 +35,7 @@ import { knownRating } from './data/item-rating.mjs';
 import { AmmoStock } from './data/ammo-stock.mjs';
 import { restockImage, restockActorImage } from './data/item-icons.mjs';
 import { ImplantIcons } from './data/implant-icons.mjs';
+import { FirearmIcons } from './data/firearm-icons.mjs';
 import { PackFixes070 } from './data/pack-corrections-0-7-0.mjs';
 import { SpellBookFixes } from './data/spell-book-fixes.mjs';
 import { ReadyWeapon } from './data/ready-weapon.mjs';
@@ -1024,6 +1025,15 @@ const MIGRATIONS = [
      * Idempotent: a switched item already shows the wanted icon and yields null.
      */
     fixItem: item => ImplantIcons.fixItem(item, restockImage),
+  },
+  {
+    version: '0.10.0',
+    label: 'Firearm pictures: carbines and very heavy pistols get their own silhouette (TODO 181)',
+    /**
+     * Owned copies are embedded, so the pack pass misses them. Only a STOCK picture moves (`restockImage`): a carbine
+     * still on the assault-rifle silhouette, a very heavy pistol on the heavy one. A chosen picture stays. Idempotent.
+     */
+    fixItem: item => FirearmIcons.fixItem(item, restockImage),
   },
 ];
 
