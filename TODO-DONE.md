@@ -8385,6 +8385,15 @@ barrier** (material → Barrier Rating) — and *how* — **ram** (Ramming Test,
 7. Tests: the pure module's unit tests and mutants; a source-level check that the Collision dialog
    uses `wait()`'s `render` option; a TESTING.md step for each target in a live Foundry.
 
+## 190. ✅ DocWagon and lifestyle expire — track the date and let a month go by — **requested 2026-09-27** · done on `claude/calendar-52b53a` `b557d9eb`
+
+A DocWagon contract and a lifestyle are paid by the month (or year). Nothing records when either
+runs out. Wanted: an expiry date on each, and a way to handle a month passing (show what is due,
+offer the charge through the 📒 Ledger — offer, never apply). Check the book first for the payment
+periods. This is a feature, so it goes on a branch.
+**Built** with TODO 318 (book: lifestyles monthly SR3 p.239-240, missed payments p.240; DocWagon yearly p.303-304) —
+`.claude/rules/karma-and-economy.md`, live check TESTING.md §114.
+
 ## 191. ✅ Buff spells on yourself or an ally should not need to hit — `dfb91371`
 
 Casting a beneficial spell (Invisibility, for example) on yourself or a willing ally runs the same
@@ -10007,6 +10016,15 @@ A `guides/` page listing every archetype and sample character printed in the 3rd
 choices (2026-11-22): **stat blocks transcribed, plus a one-line summary in our own words** — never the narrative text or
 quotes; **every 3e book** in the library, scans included; built on `feature/sample-characters`. Each entry cites book and
 printed page and is checked against the PDF, not against `sr3e-sr3-archetypes`.
+
+## 318. ✅ 📅 A GM-controlled in-game calendar — healing waits and gear delivery — **requested 2026-11-22 (game session), feature → 0.10.0** · done on `claude/calendar-52b53a` `b557d9eb`
+
+Reported at the table: a healing card says the patient cannot roll for "2-20 days", and an order says "delivery in 24
+hours" — nobody tracks when those come due. Wanted: a world date/time the GM advances, and every wait (⏳ recoveries,
+📦 orders — `pendingWaits`, TODO 288, which today has "no world clock — the GM judges the time") stamped with its due
+date, so the cards and 📦 Orders window say **how many days are left** before the next healing roll or the delivery.
+Goes with [#190](#190) (DocWagon / lifestyle expiry needs the same clock). Feature, so a branch (the maintainer, 2026-11-23).
+**Built** to the design the maintainer confirmed 2026-12-04 (grilled in three rounds) — `.claude/rules/karma-and-economy.md`, live check TESTING.md §114.
 
 ## 319. 🛒 Forged Credstick [4] asked ¥1,000 — the level's price was not taken ✅ — fixed 80108bdc (Buy from an owned rated item took the base row's price; `GearSearch.openingFields`)
 

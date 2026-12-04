@@ -247,12 +247,12 @@ card: delivery N, meet at N/2, price → 🤝 Negotiate (`rollOpposedPair` → `
   Esc leaves it all waiting. An unstamped (older) wait never comes due by itself. Mutants `calendar-*`.
 - **💴 Upkeep — lifestyles and DocWagon (TODO 190, `scripts/data/upkeep.mjs`, `scripts/SR3EUpkeep.js`)**: rows on the
   character (`system.upkeep`, Gear tab), editable by owner and GM. Lifestyles are **monthly** (SR3 p.239-240: Luxury
-  100,000¥+, High 10,000, Middle 5,000, Low 1,000, Squatter 100, Street free); DocWagon **yearly** (p.303, table p.304:
+  100,000¥+, High 10,000, Middle 5,000, Low 1,000, Squatter 100, Street free); DocWagon **yearly** (SR3 p.303, table SR3 p.304:
   Basic 5,000, Gold 25,000, Platinum 50,000, Super-Platinum 100,000). 💴 Charge/Renew writes nuyen with a `ledgerReason`
   and moves `paidUntil` one period on **from paidUntil**; short is warned, nuyen stops at 0. ✗ Missed (lifestyle only) rolls
-  1D6 — ⚠ **absorbed only when the die is GREATER than the consecutive months missed** (p.240); otherwise the GM is
+  1D6 — ⚠ **absorbed only when the die is GREATER than the consecutive months missed** (SR3 p.240); otherwise the GM is
   OFFERED the one-level downgrade, and the debt (one month of the former lifestyle) is stated, never charged. A lapsed
-  DocWagon shows ⛔ *expired since* (no roll — p.303 has none). New characters (`createActor`) and NullSheen imports track
+  DocWagon shows ⛔ *expired since* (no roll — SR3 p.303 has none). New characters (`createActor`) and NullSheen imports track
   carried DocWagon/lifestyle gear, paid until today + one period, and keep the item; older characters are OFFERED it
   ("track it?"). Mutants `upkeep-*`.
 - Not modelled: permits themselves (SR3 p.273 — the Etiquette Test at Availability +2), the Etiquette specialisation.
