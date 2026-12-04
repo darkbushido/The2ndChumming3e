@@ -529,11 +529,34 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
       await expect.poll(async () => (await ledger(janitor.page, combatId)).simple, { timeout: 25_000 }).toBe(1);
       expect((await ledger(janitor.page, combatId)).log.map(e => e.action)).toEqual(['readyWeapon']);
 
-      // ── With ammunition tracking OFF (this world's setting), a clip swap still costs its actions ──
-      await janitor.page.evaluate(s => game.settings.set(s, 'trackAmmo', false), SYS);
-      await freshPhase(janitor.page);
-      await reload('Pistol A', 'Test Clips');
-      await expect.poll(async () => (await ledger(janitor.page, combatId)).simple, { timeout: 25_000 }).toBe(2);
+    } finally {
+      await janitor.page.evaluate(({ s, v }) => game.settings.set(s, 'trackAmmo', v), { s: SYS, v: trackWas });
+    }
+  });
+
+  // TODO 341 (provisional, found by this walk; the fix waits for the maintainer's "fixes after testing"):
+  // with ammunition tracking OFF — this world's setting — reload() returns before it charges anything.
+  // Marked test.fail() so the suite stays green while the bug stands; it flips red once fixed — then drop the mark.
+  test('a clip swap with ammunition tracking OFF still charges two Simples (TODO 341 — known bug)',
+    async ({ player2, janitor }) => {
+    test.fail();
+    await expect.poll(() => janitor.page.evaluate(id => game.combats.get(id)?.combatant?.name, combatId),
+      { timeout: 20_000 }).toBe(SHOOTER);
+    const SYS = 'The2ndChumming3e';
+    const trackWas = await janitor.page.evaluate(s => game.settings.get(s, 'trackAmmo'), SYS);
+    await janitor.page.evaluate(s => game.settings.set(s, 'trackAmmo', false), SYS);
+    try {
+      await player2.page.evaluate(n => game.actors.getName(n).items.getName('Pistol A').update({ 'system.loadedRounds': 5 }), SHOOTER);
+      await fireAndForget(player2.page, `
+        await game.actors.getName(${JSON.stringify(SHOOTER)}).items.getName('Pistol A').reload();
+      `);
+      const d = dlg(player2.page, /Pistol A — Reload/);
+      await d.waitFor({ state: 'visible', timeout: 20_000 });
+      const id = await player2.page.evaluate(n => game.actors.getName(n).items.getName('Test Clips').id, SHOOTER);
+      await d.locator('#reload-select').selectOption(id);
+      await d.getByRole('button', { name: /^reload$/i }).click();
+      await expect.poll(async () => (await item(player2.page, SHOOTER, 'Pistol A')).loadedRounds, { timeout: 15_000 }).toBe(15);
+      await expect.poll(async () => (await ledger(janitor.page, combatId)).simple, { timeout: 10_000 }).toBe(2);
     } finally {
       await janitor.page.evaluate(({ s, v }) => game.settings.set(s, 'trackAmmo', v), { s: SYS, v: trackWas });
     }
