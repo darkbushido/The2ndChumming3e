@@ -156,6 +156,18 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       // the WRITE in SR3EActor._preUpdate, so no call site can forget to record one.
       // { when, kind: 'karma'|'total'|'nuyen'|'pool'|'poolSpent', delta, from, to, reason, by } — scripts/data/ledger.mjs.
       ledger:                  new ArrayField(new ObjectField(), { initial: () => [] }),
+      // 💴 Upkeep · TODO 190 — lifestyles (monthly, SR3 p.239-240) and DocWagon (yearly, p.303), dated on the
+      // world calendar (TODO 318). `paidUntil` is a core worldTime in seconds. Rules: scripts/data/upkeep.mjs.
+      upkeep:                  new ArrayField(new SchemaField({
+        id:        new StringField({ initial: '' }),
+        kind:      new StringField({ initial: 'other', choices: ['lifestyle', 'docwagon', 'other'] }),
+        level:     new StringField({ initial: '' }),
+        name:      new StringField({ initial: '' }),
+        cost:      new NumberField({ integer: true, initial: 0, min: 0 }),
+        period:    new StringField({ initial: 'month', choices: ['month', 'year'] }),
+        paidUntil: new NumberField({ initial: 0 }),
+        missed:    new NumberField({ integer: true, initial: 0, min: 0 }),
+      }), { initial: () => [] }),
       // Attribute Stress · M&M pp.124-131 (TODO 109), keyed by attribute name ({ body: 3, … }).
       // ⚠ An ObjectField because only the attributes that have taken Stress appear.
       attributeStress:         new ObjectField(),

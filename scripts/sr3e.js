@@ -53,6 +53,8 @@ import { SR3EClocks } from './SR3EClocks.js';
 import { SR3EVehicleDesigner } from './SR3EVehicleDesigner.js';
 import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
 import { SR3EOrders } from './SR3EOrders.js';
+import { SR3ECalendar } from './SR3ECalendar.js';   // 📅 TODO 318
+import { SR3EUpkeep } from './SR3EUpkeep.js';       // 💴 TODO 190
 import { SR3EMeetContact } from './SR3EMeetContact.js';
 import { SR3EGenericNpc } from './SR3EGenericNpc.js';
 import { TokenScale } from './data/token-scale.mjs';
@@ -155,7 +157,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ESenses, TokenSenses, SR3EVisibleThreat };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat };
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
   game.sr3e.SR3EDroneNetwork = SR3EDroneNetwork;   // TODO 231
@@ -645,6 +647,15 @@ Hooks.on('preCreateActor', (document) => {
   } catch (err) { console.error('SR3E | vehicle footprint:', err); }
 });
 Hooks.once('ready', () => { SR3EGenericNpc.warm(); });
+// 📅 The clock moved (our tool, core, or a calendar module): relabel the tool, re-render what counts days (TODO 318).
+Hooks.on('updateWorldTime', () => SR3ECalendar.relabel());
+// 💴 A new character (an archetype, a copy, a blank) tracks the DocWagon / lifestyle gear it carries, paid until
+// today + one period (TODO 190, ruled 2026-12-04). Only the creating client writes; the NullSheen importer adds its
+// items afterwards and calls `trackCarried` itself.
+Hooks.on('createActor', (actor, options, userId) => {
+  if (userId !== game.user.id || actor.type !== 'character' || options.pack || actor.pack) return;
+  SR3EUpkeep.trackCarried(actor).catch(err => console.error('SR3E | upkeep:', err));
+});
 // …and the GM's way in: Actor Directory → right-click → Make Generic NPC…
 Hooks.on('getActorContextOptions', (app, options) => {
   options.push({
@@ -2279,6 +2290,8 @@ Hooks.on('renderRollTableDirectory', (_app, html) => {
   // ⏱ The time toggle and 📦 what is waiting on it (TODO 288) — GM only; the label shows the mode.
   mk('sr3e-timemode-btn', SR3EOrders.toolLabels().mode,   () => SR3EOrders.toggle(), true);
   mk('sr3e-orders-btn',   SR3EOrders.toolLabels().orders, () => SR3EOrders.open(),   true);
+  // 📅 The world date (TODO 318) — GM only; moving it offers what came due (orders, recoveries, upkeep).
+  mk('sr3e-calendar-btn', SR3ECalendar.toolLabel(), () => SR3ECalendar.open(), true);
   mk('sr3e-reward-btn',  '🎖 Session Rewards', _openSessionRewardDialog,     true);
   mk('sr3e-karma-refresh-btn', '🍀 Refresh Karma Pools', _openKarmaRefreshDialog, true);
   mk('sr3e-salsa-btn',   '💥 Chunky Salsa',    _openChunkySalsaCalculator,   true);

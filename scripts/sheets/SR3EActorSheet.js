@@ -230,6 +230,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     this._syncDuplicateInputs();
     this._wireOrthodoxProgramRatings();
     SR3EDroneNetwork.wire(this, this.element);   // TODO 231
+    game.sr3e.SR3EUpkeep?.wire?.(this.element, this.document);   // 💴 TODO 190
   }
 
   _wireOrthodoxProgramRatings() {
@@ -2842,6 +2843,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     return `<div class="tab ${this._activeTab === 'gear' ? 'active' : ''}" data-tab="gear" style="overflow-y:auto">
       ${loadLine}
       ${game.sr3e.SR3EOrders?.onOrderHtml?.(actor) ?? ''}
+      ${game.sr3e.SR3EUpkeep?.sheetHtml?.(actor) ?? ''}
       <h3 class="section-hdr">Gear</h3>
       <div class="list-header"><span>Name</span><span>Qty</span><span>Cost</span><span class="col-xs" title="Weight (kg)">KG</span><span></span></div>
       ${gRows}

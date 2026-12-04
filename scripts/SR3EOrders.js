@@ -13,11 +13,15 @@ import { Orders, MODES } from './data/orders.mjs';
 import { Purchasing } from './data/purchasing.mjs';
 import { Cart } from './data/cart.mjs';
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
+import { Calendar } from './data/calendar.mjs';
 
 const NS = 'The2ndChumming3e';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const yen = n => `¥${(Number(n) || 0).toLocaleString('en-US')}`;
 const today = () => new Date().toISOString().slice(0, 10);
+// 📅 The world clock (TODO 318) — core worldTime; waits are stamped `startedAt` / `dueAt` against it.
+const clock = () => game.time?.worldTime ?? 0;
+const dueText = x => Calendar.dueLabel(x?.dueAt, clock());
 
 export class SR3EOrders extends foundry.applications.api.ApplicationV2 {
 
@@ -143,7 +147,7 @@ export class SR3EOrders extends foundry.applications.api.ApplicationV2 {
     if (!buyer) return false;
     if (!(await claim())) { ui.notifications.warn(`${payload.name} has already been ordered.`); return false; }
     const got = Purchasing.acquisitionTime(payload.baseTime, payload.successes ?? 0);
-    const order = {
+    const order = Calendar.stamp({
       id: foundry.utils.randomID(),
       buyerId: payload.buyerId, buyerName: buyer.name,
       name: payload.name, price: Math.max(0, Number(payload.price) || 0),
@@ -151,12 +155,12 @@ export class SR3EOrders extends foundry.applications.api.ApplicationV2 {
       due: got.found ? Purchasing.formatTime(got.time, payload.unit) : '',
       meet: got.found ? Purchasing.formatTime(got.halfway, payload.unit) : '',
       placedOn: today(),
-    };
+    }, clock(), got.found ? Purchasing.formatTime(got.time, payload.unit) : null);
     await game.sr3e.SR3EQuery.asGM('sr3e.orders.place', { order });
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: buyer }),
       content: `<div class="sr-roll-card"><div class="sr-roll-result">📝 ${esc(buyer.name)} ordered ${esc(order.name)} —
-        ${yen(order.price)} due at delivery${order.due ? ` in ${esc(order.due)}` : ''} (SR3 p.273). Nothing paid yet;
+        ${yen(order.price)} due at delivery${order.due ? ` in ${esc(order.due)}` : ''}${order.dueAt !== null ? ` — ${esc(Calendar.format(order.dueAt))}` : ''} (SR3 p.273). Nothing paid yet;
         the GM delivers it from 📦 Orders.</div></div>`,
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
     });
@@ -205,14 +209,14 @@ export class SR3EOrders extends foundry.applications.api.ApplicationV2 {
   /** ⏳ Start recovery — from a healing card in session. `op` is the healing op ('lower' | 'eraseStun'). */
   static async startRecovery(patient, { kind, label, time }) {
     const s = patient.system?.wounds ?? {};
-    const rec = {
+    const rec = Calendar.stamp({
       id: foundry.utils.randomID(), patientRef: actorRef(patient), patientName: patient.name, kind,
       label, time: time ?? '', startedOn: today(),
       from: Orders.snapshot({ physical: s.physical?.value, overflow: s.overflow?.value, stun: s.stun?.value }),
-    };
+    }, clock(), time ?? null);
     await game.sr3e.SR3EQuery.asGM('sr3e.orders.recover', { rec });
     return ChatMessage.create({ content: `<div class="sr-roll-card"><div class="sr-roll-result">⏳ ${esc(patient.name)}: ${esc(label)}
-      ${rec.time ? ` — ${esc(rec.time)}` : ''}. In session this takes time; the GM marks it ✅ Recovered from 📦 Orders.</div></div>` });
+      ${rec.time ? ` — ${esc(rec.time)}` : ''}${rec.dueAt !== null ? `, next roll ${esc(Calendar.format(rec.dueAt))}` : ''}. In session this takes time; the GM marks it ✅ Recovered from 📦 Orders.</div></div>` });
   }
 
   static woundsNow(patient) {
@@ -283,18 +287,18 @@ export class SR3EOrders extends foundry.applications.api.ApplicationV2 {
     const btn = (act, id, label) => isGM ? `<button type="button" class="btn-sm" data-ord-act="${act}" data-id="${esc(id)}">${label}</button>` : '';
     const orders = s.orders.map(o => `<div class="sr-ord-row" style="border-bottom:1px solid var(--sr-border);padding:4px 0">
         📦 <strong>${esc(o.buyerName)}</strong>: ${esc(o.name)} — ${yen(o.price)}
-        <div style="font-size:11px;color:var(--sr-muted)">ordered ${esc(o.placedOn)}${o.due ? ` · delivery in ${esc(o.due)}` : ''}${o.meet ? ` · meet at ${esc(o.meet)}` : ''}</div>
+        <div style="font-size:11px;color:var(--sr-muted)">ordered ${esc(o.placedOn)}${o.due ? ` · delivery in ${esc(o.due)}` : ''}${o.meet ? ` · meet at ${esc(o.meet)}` : ''}${dueText(o) ? ` · <strong class="sr-ord-due">${esc(dueText(o))}</strong>` : ''}</div>
         ${btn('deliver', o.id, '📦 Deliver')} ${btn('cancel', o.id, '✕ Cancel')}</div>`).join('');
     const recs = s.recoveries.map(r => {
       const p = actorFrom(r.patientRef);
       const moved = p && Orders.changed(r, SR3EOrders.woundsNow(p));
       return `<div class="sr-ord-row" style="border-bottom:1px solid var(--sr-border);padding:4px 0">
         ⏳ <strong>${esc(r.patientName)}</strong>: ${esc(r.label)}
-        <div style="font-size:11px;color:var(--sr-muted)">started ${esc(r.startedOn)}${r.time ? ` · ${esc(r.time)}` : ''}</div>
+        <div style="font-size:11px;color:var(--sr-muted)">started ${esc(r.startedOn)}${r.time ? ` · ${esc(r.time)}` : ''}${dueText(r) ? ` · <strong class="sr-ord-due">${esc(dueText(r))}</strong>` : ''}</div>
         ${moved ? '<div style="font-size:11px;color:var(--sr-amber)">⚠ Wounds changed since it started — check before applying.</div>' : ''}
         ${btn('recovered', r.id, '✅ Recovered')} ${btn('drop', r.id, '✕ Drop')}</div>`;
     }).join('');
-    return `<div class="sr-roll-meta">${esc(Orders.modeLabel(mode))} ${isGM ? `<button type="button" class="btn-sm" data-ord-act="toggle">⏱ Switch</button>` : ''}</div>
+    return `<div class="sr-roll-meta">📅 ${esc(Calendar.format(clock(), { time: true }))} · ${esc(Orders.modeLabel(mode))} ${isGM ? `<button type="button" class="btn-sm" data-ord-act="toggle">⏱ Switch</button>` : ''}</div>
       <h3>Orders</h3>${orders || '<p style="color:var(--sr-muted)">Nothing on order.</p>'}
       <h3>Recoveries</h3>${recs || '<p style="color:var(--sr-muted)">Nobody is recovering.</p>'}
       ${isGM && (s.orders.length || s.recoveries.length) ? `<p><button type="button" data-ord-act="all">📦 Deliver all / finish all…</button></p>` : ''}`;
@@ -306,7 +310,7 @@ export class SR3EOrders extends foundry.applications.api.ApplicationV2 {
     if (!mine.length) return '';
     return `<div class="sr-on-order" style="margin:6px 0;padding:4px 6px;border:1px dashed var(--sr-border)">
       <div style="font-weight:bold">📦 On order</div>
-      ${mine.map(o => `<div style="font-size:12px">${esc(o.name)} — ${yen(o.price)} due at delivery${o.due ? ` · ${esc(o.due)}` : ''} · ordered ${esc(o.placedOn)}</div>`).join('')}
+      ${mine.map(o => `<div style="font-size:12px">${esc(o.name)} — ${yen(o.price)} due at delivery${o.due ? ` · ${esc(o.due)}` : ''}${dueText(o) ? ` · ${esc(dueText(o))}` : ''} · ordered ${esc(o.placedOn)}</div>`).join('')}
     </div>`;
   }
 }

@@ -236,8 +236,25 @@ card: delivery N, meet at N/2, price → 🤝 Negotiate (`rollOpposedPair` → `
   it) and finishes recoveries. In session the Healing Table stage's *Lower the wound* and Stun rest's *Erase 1 Stun box*
   become **⏳ Start recovery**; ✅ Recovered applies `SR3EHealing._applyOp` against LIVE wounds, with an amber warning when
   that track moved since (`Orders.changed`). First aid and magic stay instant (SR3 pp.129, 194); the 💴 medical Charge is
-  unchanged. Flipping to Downtime offers every wait, ticked; Esc keeps them. No world clock — the GM judges the time.
+  unchanged. Flipping to Downtime offers every wait, ticked; Esc keeps them. Every wait is stamped `startedAt`/`dueAt` on the 📅 world
+  calendar (TODO 318, below).
   Buyer sees a read-only *On order* list on the Gear tab. Mutants `orders-*`.
+- **📅 World calendar (TODO 318, `scripts/data/calendar.mjs`, `scripts/SR3ECalendar.js`)**: the clock is core
+  `game.time.worldTime`, read as a date with **worldTime 0 = 1 Jan 2060** (the GM sets the campaign date once). GM tools
+  📅 steps +1 hour / day / week / **calendar** month, or Set date. In session, orders and recoveries are stamped `dueAt` from
+  the time the card printed; ⚠ **a range stamps its LONG end** (ruled 2026-12-04). Cards, 📦 Orders and *On order* say
+  "N days left" (rounded up). Moving time FORWARD offers one ticked list of what came due (📦 deliver, ⏳ finish, 💴 upkeep);
+  Esc leaves it all waiting. An unstamped (older) wait never comes due by itself. Mutants `calendar-*`.
+- **💴 Upkeep — lifestyles and DocWagon (TODO 190, `scripts/data/upkeep.mjs`, `scripts/SR3EUpkeep.js`)**: rows on the
+  character (`system.upkeep`, Gear tab), editable by owner and GM. Lifestyles are **monthly** (SR3 p.239-240: Luxury
+  100,000¥+, High 10,000, Middle 5,000, Low 1,000, Squatter 100, Street free); DocWagon **yearly** (p.303, table p.304:
+  Basic 5,000, Gold 25,000, Platinum 50,000, Super-Platinum 100,000). 💴 Charge/Renew writes nuyen with a `ledgerReason`
+  and moves `paidUntil` one period on **from paidUntil**; short is warned, nuyen stops at 0. ✗ Missed (lifestyle only) rolls
+  1D6 — ⚠ **absorbed only when the die is GREATER than the consecutive months missed** (p.240); otherwise the GM is
+  OFFERED the one-level downgrade, and the debt (one month of the former lifestyle) is stated, never charged. A lapsed
+  DocWagon shows ⛔ *expired since* (no roll — p.303 has none). New characters (`createActor`) and NullSheen imports track
+  carried DocWagon/lifestyle gear, paid until today + one period, and keep the item; older characters are OFFERED it
+  ("track it?"). Mutants `upkeep-*`.
 - Not modelled: permits themselves (SR3 p.273 — the Etiquette Test at Availability +2), the Etiquette specialisation.
   `tests/purchasing.test.mjs` pins Cheshire: 38 days, 19 days, ¥12,600, ¥10,080.
 
