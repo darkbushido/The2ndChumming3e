@@ -436,8 +436,9 @@ export const VehicleDesignerView = {
 
   /** Why a cart line warns, in words (the maintainer, 2026-11-08: the ⚠ "without the reason"), or null. */
   cartWarning(view, x, max) {
-    if (x.unpriced) return 'No design cost printed for this mod — type its points (R3R p.112)';
+    // Over-maximum first (TODO 339): a level past the cost table is also "unpriced", which hid the real reason.
     if (max && Number(x.level) > max) return `Level ${x.level} is over the book's maximum of ${max}`;
+    if (x.unpriced) return 'No design cost printed for this mod — type its points (R3R p.112)';
     return null;
   },
 };

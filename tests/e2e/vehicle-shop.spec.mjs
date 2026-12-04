@@ -523,8 +523,7 @@ test.describe('§86 🛒 Vehicle Designer as a shop (TODO 297) — the window', 
     expect(r.gyroCarAll).toEqual({ shown: true, misfit: true });
   });
 
-  test('cart: an over-maximum level says so (TODO 339 — fails until fixed)', async ({ janitor }) => {
-    test.fail(true, 'TODO 339: cartWarning reports "no design cost" first, hiding the over-maximum reason');
+  test('cart: an over-maximum level says so (TODO 339)', async ({ janitor }) => {
     const p = janitor.page;
     await open(p);
     const why = await vd(p, async () => {
