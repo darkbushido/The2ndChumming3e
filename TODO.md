@@ -34,7 +34,7 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**95 open.** 253 done — see [TODO-DONE.md](TODO-DONE.md).
+**93 open.** 255 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
@@ -42,9 +42,9 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 | 🪄 Spells & drugs | [297](#297) The Vehicle Designer as a shop — a wizard with cards, art and a mod shelf<br>[311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[185](#185) Bioware and cyberware: an icon that shows what the implant is<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
-| 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[298](#298) Web gear designer on GitHub Pages — weapons first, imports into Foundry<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
+| 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
-| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[273](#273) Race-agnostic generic NPCs<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[329](#329) The sample Combat Decker ships with no deck equipped<br>[330](#330) The Combat Mage's Manaball and Powerball carry no Exclusive limit<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[335](#335) Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[339](#339) Vehicle Designer cart: an over-maximum level shows "no design cost" instead of the real reason<br>[340](#340) A reload with ammunition tracking off charges no action<br>[341](#341) Take Aim across Combat Phases — remainder of [#48](TODO-DONE.md#48)<br>[342](#342) Ready Weapon remainders — remainder of [#47](TODO-DONE.md#47)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[345](#345) An existing world keeps the old character-pack folders after 0.9.1 (provisional number)<br>[346](#346) Sample riggers ship with no active VCR (provisional number)<br>[347](#347) The ultrasound range field doesn't reach the token (provisional number)<br>[348](#348) 🎭 mask on the Token HUD's hide toggle (provisional number) |
+| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[273](#273) Race-agnostic generic NPCs<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[329](#329) The sample Combat Decker ships with no deck equipped<br>[330](#330) The Combat Mage's Manaball and Powerball carry no Exclusive limit<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[335](#335) Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[339](#339) Vehicle Designer cart: an over-maximum level shows "no design cost" instead of the real reason<br>[340](#340) A reload with ammunition tracking off charges no action<br>[341](#341) Take Aim across Combat Phases — remainder of [#48](TODO-DONE.md#48)<br>[342](#342) Ready Weapon remainders — remainder of [#47](TODO-DONE.md#47)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[345](#345) An existing world keeps the old character-pack folders after 0.9.1 (provisional number)<br>[346](#346) Sample riggers ship with no active VCR (provisional number)<br>[347](#347) The ultrasound range field doesn't reach the token (provisional number)<br>[348](#348) 🎭 mask on the Token HUD's hide toggle (provisional number) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
@@ -1803,43 +1803,6 @@ Even with `--check`, `tools/patch-johnson-stats.mjs` opens `packs/sr3e-mr-johnso
 log and MANIFEST. Read through `tools/lib/pack-copy.mjs` instead (the packs-and-migrations rule) and add it to
 `tests/pack-churn.test.mjs`.
 
-## 298. Web gear designer on GitHub Pages — weapons first, imports into Foundry
-
-**Audit 2026-12-02:** Built and merged (b531ed29, 984614b3, 56f1f2b7). Live check left: the three 🧪 import blocks.
-
-Agreed design (2026-11-11): [docs/web-designer-proposal.md](docs/web-designer-proposal.md). A stateless page at
-`/designer/vX.Y.Z/` sharing the pure `scripts/data/` rule modules with the in-Foundry designer (TODO 297).
-Public data is stats + book/page only (never SR-OCR). A design travels as a compressed link or JSON of pack ids +
-choices; Foundry imports it through a paste dialog or a macro, recomputes, warns on any mismatch, and imports anyway.
-v1 = weapons (mods, mounts, integral items, ammo); vehicles, then cyberware/decks, follow as their own items.
-
-**Built (weapons v1):** `npm run designer:build` / `npm run designer:serve` (http://localhost:5178); 📥 Import design in the
-Items directory and the "SR3E Import Gear Design" macro. Unit-tested (`tests/designer.test.mjs`, mutant `design-claims-trusted`).
-**Vehicles (2026-11-12, on top of TODO 297's branch, merged in):** the page's Vehicle tab — chassis, power plant,
-functional improvements, design options, R3R mods at their levels, class and mark-up — priced by the same `VehicleDesign`
-the 🛠 Vehicle Designer runs. Importing one opens that designer filled in, on its summary; its Create makes the vehicle
-(`sr3e.actor.create`). A hand-typed option figure in a link is ignored (mutant `vehicle-link-trusted`).
-**The Foundry look (2026-11-12, the maintainer: "the multi step graphic design we used in foundry"):** the 🛠 Vehicle
-Designer's markup and wiring moved to `scripts/data/vehicle-designer-view.mjs`, which the window AND the page render — the
-same five steps. Weapons get a wizard in the same style (`weapon-designer-view.mjs`: gun-type chips, gun cards, accessory
-shelves by mount, ammo, price). **Modify a book vehicle** ("Book stats + aftermarket mods"): the Vehicle tab's second mode
-picks one of the packs' 263 vehicles and adds R3R mods at their printed price, levels, CF and Load — no Design Points; a
-mod printed with no price is priced from that vehicle (`VehicleMods.price`, as on install), the stats shown with the mods
-applied (`VehicleMods.effective`). `GearDesign.assembleBookVehicle`; `book-vehicle-view.mjs`; mutant
-`book-vehicle-mod-unpriced`. Weapons have no "modify from the book" extra: SR3 prints no rules for designing a gun (the
-maintainer: skip it).
-🧪 **Still to check in a live Foundry (vehicles):** paste a vehicle link → the preview shows chassis, DP and price → Import
-opens the designer at its summary with the same DP → Create, as a player, gives an owned vehicle with its mods.
-🧪 **Still to check (book vehicle):** paste a "Modify a book vehicle" link → the preview names the vehicle, its mods and the
-recomputed price → Import, as a player, copies the vehicle (owned, not a template) with the mods on it at the page's prices,
-and the sheet's stats match the page's (Armor, Speed…).
-🧪 **Still to check in a live Foundry (weapons):** paste a designer link → preview shows the weapon, its mods and warnings → Import
-onto a character puts the gun (mods inside, ✎ opens them) and one ammo stockpile on the sheet; a GM's world-item import;
-a player with no character sees the warning.
-**Automated 2026-12-03 — `tests/e2e/vehicle-design.spec.mjs`:** all three blocks through `SR3EDesignImport.prepare` / `createVehicle`
-/ `create` as Player2 (owned, not a template, mods at their prices, stats = `result.effective`; gun + silencer + one clip),
-and a GM's targets include the world. **Left by hand:** the paste dialog itself, the no-character warning.
-
 ## 300. Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)
 
 The maintainer, 2026-11-12 (grill, notes `weapon-designer-shop-grill.md`): the web weapon designer gets the Vehicle
@@ -2211,15 +2174,6 @@ one-way and keeps no copy of the pasted JSON. Nullsheen publishes no schema, so 
 inverting the importer's mappings and testing by round-tripping a real Nullsheen file through both.
 Foundry-side state (wounds, ledger, edited items, mods) has no obvious home there — decide what is
 carried before building. A feature, so it goes on a branch.
-
-## 305. 🛡 Armour tab on the web gear designer — **requested 2026-11-19**
-
-**Audit 2026-12-02:** Built (e7b2a20c, 0e557e51, 1efb9477). Live check left: TESTING §94.
-
-Branch `claude/designer-armor-tab-29af84`. Pick armour (four chips), a mods shop (CC modifications + SR3 p.284 helmet
-options, one of each, levels in the cart), a price step; `GearDesign.assembleArmor` (armor-mods.mjs) prices it, and
-📥 Import design puts it on a character (mods inside, not worn) or in the world. Tests: `tests/armor-designer.test.mjs`.
-- [ ] Live check in Foundry (TESTING.md checklist 94) and a preview of the page.
 
 ## 306. 🛡 Per-model armour art, as the weapons, vehicles and drones have — **requested 2026-11-19**
 

@@ -4053,11 +4053,12 @@ The CC firearms pack changes (`npm run packs:install`, Foundry closed); the 0.9.
 
 ## 94. 🛡 Armour tab on the web designer (TODO 305, branch `claude/designer-armor-tab-29af84`)
 
-- [ ] `npm run designer:build && npm run designer:serve` → 🛡 Armour: chips show clothing, body armour, helmets, shields.
-- [ ] Armor Jacket + Insulation 4 → 1,500¥, Conceal 4, 4 kg; level 10 shows the CC p.52 cap warning, still in the cart.
-- [ ] Gel Packs → 4,500¥, hardened. Copy link, reload: the same design on step 3.
-- [ ] In Foundry, 📥 Import design with that link onto a character → the jacket with its mods inside, not worn; the
+- [x] `npm run designer:build && npm run designer:serve` → 🛡 Armour: chips show clothing, body armour, helmets, shields.
+- [x] Armor Jacket + Insulation 4 → 1,500¥, Conceal 4, 4 kg; level 10 shows the CC p.52 cap warning, still in the cart.
+- [x] Gel Packs → 4,500¥, hardened. Copy link, reload: the same design on step 3.
+- [x] In Foundry, 📥 Import design with that link onto a character → the jacket with its mods inside, not worn; the
       sheet's price matches. Edit the link's claimed cost → the dialog warns, imports the recomputed price.
+- Walked 2026-12-03 by `tests/e2e/designer-armor.spec.mjs` (page served locally + Player2 import; 5/5 live).
 ## 95. 🔧 Buy or build a modded item (TODO 283, branch `claude/todo-283-modded-buy-a37c6f` — SR3 pp.272-273, p.281, p.303; R3R p.129; CC pp.52-53)
 
 Rules: `scripts/data/modded-buy.mjs` (`tests/modded-buy.test.mjs`, two mutants). Dialog: `scripts/SR3EModdedBuy.js`.
