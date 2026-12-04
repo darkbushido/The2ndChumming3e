@@ -9891,6 +9891,42 @@ against the OCR. 46 were flagged, and all were OCR failures; none is a text-laye
 **Code citations done too:** all 1,717 in `scripts/` checked; none is a text-layer misread.
 **Done:** the remaining entries were checked too; see `audit/text-layer-check.md`. No text-layer misread found outside R3R.
 
+## 297. ✅ The Vehicle Designer as a shop — a wizard with cards, art and a mod shelf — **requested 2026-11-08**
+
+**Audit 2026-12-02:** Built (merge e989af27). Live check left: TESTING §86.
+
+**Progress 2026-12-03 (e2e):** `tests/e2e/vehicle-shop.spec.mjs` drives the real window live (11 tests pass) and ticks 31
+of §86's 34 open boxes. Still open: **Levels**, where the over-maximum reason is hidden (bug filed as **TODO 339**,
+provisional); **Pictures**, which needs the maintainer's eye; and **Rideable seats**, which needs the module on and the
+maintainer. So TODO 297 stays open.
+
+**Closed 2026-12-04:** TODO 339 is fixed (`becf59dd`), and *Levels* now passes live. That leaves the two steps for the
+maintainer's eye, *Pictures* and *Rideable seats*, which move to [#349](TODO.md#349).
+
+The maintainer, on the slice-3 designer: *"its flexible and does everything i asked for but it isn't hitting the mark. Can we
+make this more of a shopping workflow?"* — chassis picked from cards with simple art, then the power plant the same way,
+only the design options that apply, the mods as "a visual shopping situation" with icons and what each does, the results
+kept at the top. Branch `claude/vehicle-designer-shop` (follows #287).
+
+**Ruled (the maintainer, 2026-11-08):**
+- **Wizard, one step a screen** — Chassis → Power plant → Design options → Mods → Price, under a pinned result bar; any
+  step's tab jumps back. A stored design (🛠 Design on a vehicle) reopens on step 5.
+- **Simple drawn silhouettes** — original inline SVG per chassis type and plant (`scripts/data/designer-art.mjs`).
+- **Hide what doesn't fit, with a "show all" switch** — for design options AND mods; the reason shows in amber when shown.
+- **Our own one-liners** for every vehicle mod (`scripts/data/mod-catalog.mjs`), never book text; the card cites the page.
+- **Mod shop:** icon shelf tabs (Engine, Control, Armour, Signature, Weapon mounts, Electronics, Crew & cabin, Special),
+  cards, a search across shelves, and a cart with level and points per mod.
+- **Chassis:** type chips (Vehicles / Drones), then cards with Body, Armor, Handling, CF, seats and Design Points.
+
+**Calls made while building — for the maintainer to confirm:**
+- **Flight Deck — ruled (the maintainer, 2026-11-08):** "Technically you can have a flight deck on a bike … its just really
+  stupid but possible." It follows the book's limit (R3R p.119): aircraft of Body under half the vehicle's Body (ships: Hull
+  × 10). It is hidden only when no aircraft chassis is that small (a Body 0 vehicle).
+- **Living Amenities, Work Shop, Facility — ruled (the maintainer, 2026-11-08):** hidden by their CF, not by type: their
+  smallest CF (168, 52, 200) is over the chassis' maximum + 2 (no bike holds more than ~17), and the card says so.
+- Mod fit rules come from each entry's printed restriction (R3R pp.126-155): sidecars and bike gyros on bikes, suspension on
+  wheeled ground vehicles, control surfaces on watercraft, nitrous on gasoline/diesel, Smart Armor at Body 4+, and so on.
+
 ## 298. ✅ (b132cc22) Web gear designer on GitHub Pages — weapons first, imports into Foundry
 
 **Audit 2026-12-02:** Built and merged (b531ed29, 984614b3, 56f1f2b7). Live check left: the three 🧪 import blocks.
@@ -10254,3 +10290,15 @@ tracks it with `test.fail` — remove that line when fixed.
 `compendiumConfiguration.folder` points at it, and Example/Sample Characters are deleted only when empty.
 `tests/character-folders.test.mjs`, mutant `character-folders-deletes-busy-folder`; `characters-pack.spec.mjs`'s sidebar
 test passes live on `test-shadowrun` after a code-only F5.
+
+## 339. ✅ Vehicle Designer cart: an over-maximum level shows "no design cost" instead of the real reason — **found 2026-12-03 (e2e, TESTING §86)**
+
+Provisional number; the coordinator renumbers it at merge. In the mod shop's cart, Autonavigation System at **Lv 10** shows
+"⚠ No design cost printed for this mod — type its points (R3R p.112)". TESTING §86 (*Levels*) says it should read "Level
+10 is over the book's maximum of 4". Cause: `VehicleDesignerView.cartWarning` (`scripts/data/vehicle-designer-view.mjs`)
+tests `unpriced` first. Autonav's design-cost table stops at Rating 4, so any level past the maximum is also unpriced, and
+the over-maximum reason never appears. Fix: report the over-maximum first, or both. Add a unit test and a mutant, since
+this shipped. `tests/e2e/vehicle-shop.spec.mjs` → *cart: an over-maximum level says so* is marked `test.fail` until then.
+**Fixed `becf59dd` (2026-12-04):** `cartWarning` checks the over-maximum level first. The fix comes with unit checks in
+`tests/vehicle-designer-shop.test.mjs` and the mutant `cart-unpriced-hides-over-maximum`. The spec's test is now a plain test,
+and it passes live.

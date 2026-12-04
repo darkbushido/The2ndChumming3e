@@ -5707,6 +5707,17 @@ export const MUTANTS = [
     impl:   (hostId, actor) => !!actor && actor.id === hostId,
   },
   {
+    id:     'cart-unpriced-hides-over-maximum',
+    suite:  'vehicle-designer-shop',
+    module: '../scripts/data/vehicle-designer-view.mjs', klass: 'VehicleDesignerView', method: 'cartWarning',
+    was:    'TODO 339 (2026-12-03 e2e): Autonav at Lv 10 said "No design cost printed" — the unpriced check ran first and hid the over-maximum reason',
+    impl:   (view, x, max) => {
+      if (x.unpriced) return 'No design cost printed for this mod — type its points (R3R p.112)';
+      if (max && Number(x.level) > max) return `Level ${x.level} is over the book's maximum of ${max}`;
+      return null;
+    },
+  },
+  {
     id:     'condition-monitor-cumulative-marks',
     suite:  'condition-monitor',
     module: '../scripts/data/condition-monitor.mjs', klass: 'ConditionMonitor', method: 'mark',

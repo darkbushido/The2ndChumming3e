@@ -11,6 +11,7 @@ import { DesignOptions as O } from '../scripts/data/design-options.mjs';
 import { CATEGORIES, PLANTS, CHASSIS } from '../scripts/data/vehicle-design-tables.mjs';
 import { ChassisCatalog as C, CHASSIS_INFO, TOWED } from '../scripts/data/chassis-catalog.mjs';
 import { VehicleDesign } from '../scripts/data/vehicle-design.mjs';
+import { VehicleDesignerView } from '../scripts/data/vehicle-designer-view.mjs';
 
 export const name = 'vehicle-designer-shop';
 const src = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -189,6 +190,11 @@ export async function run(t) {
   t.ok('every tuning row has a tooltip', w.includes('<tr class="${over ? \'vd-over-row\' : \'\'}" title="${esc(tip)}">'));
   t.ok('a once-per-vehicle mod is not added twice', /!ModCatalog\.stacks\(m\.name\) && view.design.mods\.some/.test(w));
   t.ok('the Level box is only for rated mods, capped at the max', /\$\{rated \? `<label[\s\S]{0,200}max="\$\{max\}"/.test(w));
+  // TODO 339: a level past the cost table is also unpriced — the over-maximum reason must win.
+  t.is('an over-maximum level says so, even unpriced', VehicleDesignerView.cartWarning({}, { level: 10, unpriced: true }, 4),
+    "Level 10 is over the book's maximum of 4");
+  t.ok('an unpriced mod in range still asks for its points', /No design cost/.test(VehicleDesignerView.cartWarning({}, { level: 2, unpriced: true }, 4)));
+  t.is('a priced mod in range has no warning', VehicleDesignerView.cartWarning({}, { level: 2 }, 4), null);
   t.ok('the cart says why it warns', w.includes('vd-cart-why">⚠ ${esc(why)}'));
   t.ok('an aftermarket mod prices at 0 points', w.includes('aftermarket(m.name)) Object.assign(row, { dp: 0, unpriced: false })'));
 }
