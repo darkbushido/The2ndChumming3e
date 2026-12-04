@@ -2539,7 +2539,7 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
       (defaulting to the shot) lists the rounds and pool dice to put back — not "No snapshot". Same
       after a clip swap (Remove Clip, Insert Clip). — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (Ready + Fire and the ↺ default; after a clip swap ↺ lists `loadedRounds`, no "No snapshot")
 - [x] Reload: a clip swap fills both Simples; loose rounds a Complex each; nocking an arrow one Simple. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (ammunition tracking ON: `removeClip`+`insertClip`; 7 loose rounds at Quickness 6 = two `reloadFirearm`; a Standard Bow's arrow = `readyWeapon`)
-      ⚠ *Live 2026-12-03: with ammunition tracking OFF — `test-shadowrun`'s setting — a reload charges **nothing**. TODO 337 (provisional); its spec is `test.fail()` until the fix lands.*
+      ⚠ *Live 2026-12-03: with ammunition tracking OFF — `test-shadowrun`'s setting — a reload charges **nothing**. TODO 340 (provisional); its spec is `test.fail()` until the fix lands.*
 - [x] F5 on any client keeps the pips (they are a combatant flag); the next combatant's phase starts empty. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs`
 - [x] **Ready (TODO 47):** a weapon row's ✋ puts it away (grey) and readies it (green); readying fills
       a Simple pip on the character's phase, putting away does not. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs`

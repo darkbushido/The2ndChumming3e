@@ -3051,7 +3051,7 @@ never reaches any combat path.
 **Audit 2026-12-02:** Built (5486cf1a, `ready-weapon.mjs`, `tests/ready-weapon.test.mjs`). Live check left: TESTING §40; two-gun quick draw waits on #49.
 **Live 2026-12-03, e2e-ledger** (`tests/e2e/action-ledger.spec.mjs`): every §40 box of its own passes — ✋ on the sheet, the not-ready dialog,
 Quick Draw at TN 4/6 with a forced success's 🎯 Fire (no second charge) and a forced failure, no Quick Draw for a rifle
-or a sword, fists never ask, and nothing arriving in hand (TODO 135/136). Remainders → [#339](TODO.md#339).
+or a sword, fists never ask, and nothing arriving in hand (TODO 135/136). Remainders → [#342](TODO.md#342).
 
 > **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). `ready` on every weapon (initial
 > true, so nothing already on a sheet stops fighting); a ✋ toggle on each weapon row (readying charges
@@ -3129,7 +3129,7 @@ of that would not gate melee, it would abolish it. #46 first, always.
 **Audit 2026-12-02:** Built (c03025c5, c5a87e9e, `ledger.mjs`). Live check left: TESTING §40. Open: Take Aim across phases, dual-wield billing (#49).
 **Live 2026-12-03, e2e-ledger** (`tests/e2e/action-ledger.spec.mjs`): every §40 ledger box passes — FA / skill / melee / spell Complex, dodge, soak
 and spell resistance charge nobody, reloads (clip swap, loose rounds, an arrow) and ↺ after a clip swap. Found:
-[#337](TODO.md#337) (a reload with ammunition tracking off charges nothing). Take Aim across phases → [#338](TODO.md#338); dual-wield
+[#340](TODO.md#340) (a reload with ammunition tracking off charges nothing). Take Aim across phases → [#341](TODO.md#341); dual-wield
 billing stays on [#49](TODO.md#49).
 
 > **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). See CLAUDE.md → *Action Tracker /
