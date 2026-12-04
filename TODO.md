@@ -34,7 +34,7 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**92 open.** 258 done — see [TODO-DONE.md](TODO-DONE.md).
+**87 open.** 264 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
@@ -44,7 +44,7 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
-| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[273](#273) Race-agnostic generic NPCs<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[329](#329) The sample Combat Decker ships with no deck equipped<br>[330](#330) The Combat Mage's Manaball and Powerball carry no Exclusive limit<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[335](#335) Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[339](#339) Vehicle Designer cart: an over-maximum level shows "no design cost" instead of the real reason<br>[341](#341) Take Aim across Combat Phases — remainder of [#48](TODO-DONE.md#48)<br>[342](#342) Ready Weapon remainders — remainder of [#47](TODO-DONE.md#47)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[346](#346) Sample riggers ship with no active VCR (provisional number)<br>[347](#347) The ultrasound range field doesn't reach the token (provisional number)<br>[348](#348) 🎭 mask on the Token HUD's hide toggle (provisional number)<br>[350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number) |
+| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[273](#273) Race-agnostic generic NPCs<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[335](#335) Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[341](#341) Take Aim across Combat Phases — remainder of [#48](TODO-DONE.md#48)<br>[342](#342) Ready Weapon remainders — remainder of [#47](TODO-DONE.md#47)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[348](#348) 🎭 mask on the Token HUD's hide toggle (provisional number)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
@@ -2298,25 +2298,6 @@ TESTING §80: a mod with no design figure (Cannon Companion / SOTA) showing ⚠ 
 "55 per level" Design Cost on an owned Nitrous. TESTING §82: the re-save offer with **Pintle Mount** added in the designer; the
 one-entry-per-mod list after `packs:install` and Amphibious Package's levels; the Amphibious migration.
 
-## 339. Vehicle Designer cart: an over-maximum level shows "no design cost" instead of the real reason — **found 2026-12-03 (e2e, TESTING §86)**
-
-Provisional number; the coordinator renumbers it at merge. In the mod shop's cart, Autonavigation System at **Lv 10** shows
-"⚠ No design cost printed for this mod — type its points (R3R p.112)". TESTING §86 (*Levels*) says it should read "Level
-10 is over the book's maximum of 4". Cause: `VehicleDesignerView.cartWarning` (`scripts/data/vehicle-designer-view.mjs`)
-tests `unpriced` first. Autonav's design-cost table stops at Rating 4, so any level past the maximum is also unpriced, and
-the over-maximum reason never appears. Fix: report the over-maximum first, or both. Add a unit test and a mutant, since
-this shipped. `tests/e2e/vehicle-shop.spec.mjs` → *cart: an over-maximum level says so* is marked `test.fail` until then.
-Not fixed yet: the maintainer's rule is all testing first, then fixes.
-
-## 340. A reload with ammunition tracking off charges no action — **found by the e2e §40 walk, 2026-12-03**
-
-`SR3EItem.reload()` returns from its `if (!trackOn)` branch before it charges the ledger, so in a world with Track
-Ammunition OFF (`test-shadowrun`'s setting) a clip swap, loose rounds or a nocked arrow costs nothing. The book's actions
-(SR3 p.106-108, p.280) don't depend on counting rounds. Seen live: `tests/e2e/action-ledger.spec.mjs`, the `test.fail()` test "a clip swap with
-ammunition tracking OFF…". Fix written and held for the fixes round (the maintainer: testing first, fixes after): a
-`_chargeReload` helper called from both branches, with a source-level check in `tests/action-economy.test.mjs` — it was
-commit `3d0590e3` on `claude/e2e-ledger-d1164c`, reverted in `bc206f35`. When it lands, drop the spec's `test.fail()`.
-
 ## 341. Take Aim across Combat Phases — remainder of [#48](TODO-DONE.md#48)
 
 SR3 p.107: aim points carry across phases, passes and turns, are lost on any other action (even a Free Action), and on
@@ -2356,31 +2337,17 @@ Before [#260](TODO-DONE.md#260)'s fix, wounds and statuses given to an unlinked 
 every new token dragged out carries them. `SR3ENpcReset.js` (66efba26, `tests/npc-reset.test.mjs`) clears them. The
 maintainer's call: whether it ships as a GM tool, how it is reached, and whether to run it once on the play world.
 
-## 346. Sample riggers ship with no active VCR (provisional number)
-
-Found by `tests/e2e/core-archetypes.spec.mjs` (TESTING §75): the Drone and Vehicle Rigger carry their rig, but
-`system.activeVCRItemId` is blank, so `derived.vcrRating` is 0 and the rigged Reaction / Control Pool read as unrigged.
-Set it in `tools/build-core-archetypes.mjs` (like 329's deck) plus a blanks-only migration; drop the spec's `test.fail`.
-
-## 347. The ultrasound range field doesn't reach the token (provisional number)
-
-Found by `tests/e2e/token-senses.spec.mjs` (TESTING §93): the HUD field saves `flags.ultrasoundRange`, but
-`detectionUpdate` (`scripts/data/token-senses.mjs`) prefers the token's prior range over the new one, so the
-detection range stays 50. Decide which wins (a GM-edited token range vs the field) and drop the spec's `test.fail`.
-
-## 345. An existing world keeps the old character-pack folders after 0.9.1 (provisional number) — **found by the e2e §99 walk, 2026-12-03**
-
-In `test-shadowrun`, after the 0.9.1 full restart, `core.compendiumConfiguration` still puts `sr3e-sr3-archetypes` in
-the world's old **"Sample Characters"** folder (under Reference), and an empty **"Example Characters"** folder remains.
-`system.json`'s `packFolders` ("Characters") only seed a world that has no folders yet, so TESTING §99's first box
-fails for every world made before the change. Likely fix: a 0.9.1-era migration (GM, once) that moves the pack's
-`compendiumConfiguration.folder` to the manifest's "Characters" folder and deletes the Example/Sample Characters
-folders if they are empty — the maintainer's call whether to touch world folders at all. `tests/e2e/characters-pack.spec.mjs`
-tracks it with `test.fail` — remove that line when fixed.
-
 ## 348. 🎭 mask on the Token HUD's hide toggle (provisional number)
 
 TESTING §93: the GM's hide/show toggle should show a 🎭 mask, lit when hidden, kept on re-open. Nothing builds it yet.
+
+## 349. Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)
+
+TESTING §86 has two open boxes that no spec can judge:
+- **Pictures:** the coloured picture on every chassis card, the towed step and the result bar. Check its fringe, ground
+  shadow and tail lights.
+- **Rideable seats:** with the Rideable module on, a placed vehicle's token takes as many riders as its Seating, and the
+  module refuses the next one. `vehicle-shop.spec.mjs` checks the seat flags only while the module is active.
 
 ## 350. The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number) — **found in the TODO 340 fixes round, 2026-12-04**
 
@@ -2399,14 +2366,6 @@ Next: run the spec at `c58b7125` itself, capture Player2's stack, and if main fa
 
 `action-ledger.spec.mjs` and `end-turn.spec.mjs` create an active, started combat and delete it only in `afterAll`. A killed or timed-out run leaves the combat behind. Its combatants point at swept `__TEST` actors, and it becomes every client's `game.combat`. Before #350's fix this silently swallowed later runs' charges.
 Leftover now: `3OwBCAfZoJ9b0FeM` (see #350). Fix: each spec's `beforeAll` deletes combats whose combatants are all missing or `__TEST` actors, and creates its own combat with `active: true` so the next spec doesn't inherit someone else's view. Then delete the leftover.
-
-## 349. Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)
-
-TESTING §86 has two open boxes that no spec can judge:
-- **Pictures:** the coloured picture on every chassis card, the towed step and the result bar. Check its fringe, ground
-  shadow and tail lights.
-- **Rideable seats:** with the Rideable module on, a placed vehicle's token takes as many riders as its Seating, and the
-  module refuses the next one. `vehicle-shop.spec.mjs` checks the seat flags only while the module is active.
 
 ### 📌 Notes & parked
 

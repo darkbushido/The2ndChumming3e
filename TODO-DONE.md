@@ -10275,6 +10275,18 @@ then set `limitExclusive` in `tools/data/core-archetypes.mjs`. Tracked by `test.
 TESTING §89's open boxes: an adept's Enhanced Perception dice (hover names the power), a wounded character's roll adding
 the wound modifier, and 🔍 Concealment's Perception Test still reading its success line.
 
+## 339. ✅ Vehicle Designer cart: an over-maximum level shows "no design cost" instead of the real reason — **found 2026-12-03 (e2e, TESTING §86)**
+
+Provisional number; the coordinator renumbers it at merge. In the mod shop's cart, Autonavigation System at **Lv 10** shows
+"⚠ No design cost printed for this mod — type its points (R3R p.112)". TESTING §86 (*Levels*) says it should read "Level
+10 is over the book's maximum of 4". Cause: `VehicleDesignerView.cartWarning` (`scripts/data/vehicle-designer-view.mjs`)
+tests `unpriced` first. Autonav's design-cost table stops at Rating 4, so any level past the maximum is also unpriced, and
+the over-maximum reason never appears. Fix: report the over-maximum first, or both. Add a unit test and a mutant, since
+this shipped. `tests/e2e/vehicle-shop.spec.mjs` → *cart: an over-maximum level says so* is marked `test.fail` until then.
+**Fixed `becf59dd` (2026-12-04):** `cartWarning` checks the over-maximum level first. The fix comes with unit checks in
+`tests/vehicle-designer-shop.test.mjs` and the mutant `cart-unpriced-hides-over-maximum`. The spec's test is now a plain test,
+and it passes live.
+
 ## 340. ✅ A reload with ammunition tracking off charges no action — **found by the e2e §40 walk, 2026-12-03**
 
 `SR3EItem.reload()` returns from its `if (!trackOn)` branch before it charges the ledger, so in a world with Track
@@ -10303,18 +10315,6 @@ tracks it with `test.fail` — remove that line when fixed.
 `compendiumConfiguration.folder` points at it, and Example/Sample Characters are deleted only when empty.
 `tests/character-folders.test.mjs`, mutant `character-folders-deletes-busy-folder`; `characters-pack.spec.mjs`'s sidebar
 test passes live on `test-shadowrun` after a code-only F5.
-
-## 339. ✅ Vehicle Designer cart: an over-maximum level shows "no design cost" instead of the real reason — **found 2026-12-03 (e2e, TESTING §86)**
-
-Provisional number; the coordinator renumbers it at merge. In the mod shop's cart, Autonavigation System at **Lv 10** shows
-"⚠ No design cost printed for this mod — type its points (R3R p.112)". TESTING §86 (*Levels*) says it should read "Level
-10 is over the book's maximum of 4". Cause: `VehicleDesignerView.cartWarning` (`scripts/data/vehicle-designer-view.mjs`)
-tests `unpriced` first. Autonav's design-cost table stops at Rating 4, so any level past the maximum is also unpriced, and
-the over-maximum reason never appears. Fix: report the over-maximum first, or both. Add a unit test and a mutant, since
-this shipped. `tests/e2e/vehicle-shop.spec.mjs` → *cart: an over-maximum level says so* is marked `test.fail` until then.
-**Fixed `becf59dd` (2026-12-04):** `cartWarning` checks the over-maximum level first. The fix comes with unit checks in
-`tests/vehicle-designer-shop.test.mjs` and the mutant `cart-unpriced-hides-over-maximum`. The spec's test is now a plain test,
-and it passes live.
 
 ## 346. ✅ Sample riggers ship with no active VCR — `32d4e9de`
 
