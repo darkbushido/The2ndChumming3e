@@ -55,6 +55,7 @@ import { OrthodoxMode } from './data/orthodox-mode.mjs';
 import { ExampleCharacterArt } from './data/example-character-art.mjs';
 import { SpiritArt } from './data/spirit-art.mjs';
 import { CharacterPackMerge } from './data/character-pack-merge.mjs';
+import { CharacterFolders, PACK as CHAR_PACK } from './data/character-folders.mjs';
 import { ModDescriptions } from './data/mod-descriptions.mjs';
 import { SpellDescriptions } from './data/spell-descriptions.mjs';
 import { WeaponDescriptions } from './data/weapon-descriptions.mjs';
@@ -974,6 +975,19 @@ const MIGRATIONS = [
     fixActor: actor => IcDamage.fixActor(actor),
   },
 
+  {
+    version: '0.10.0',
+    label: 'The Characters pack moves into the Characters folder; the empty Example/Sample Characters folders go (TODO 345)',
+    /**
+     * `packFolders` seed only a new world, so a world made before 0.9.1 kept the pack in its own old folder (TODO 314's
+     * live walk). Rule in `CharacterFolders.plan` (`scripts/data/character-folders.mjs`, pure, tested).
+     * ⚠ **This OVERWRITES one world setting, and argues for it:** `core.compendiumConfiguration[<the pack>].folder` is the
+     * sidebar folder the GM sees; the old folder names only ever held this pack (or the example pack it replaced). A folder is
+     * deleted ONLY when it is named Example/Sample Characters and holds no pack and no sub-folder. Idempotent.
+     */
+    fixWorld: () => SR3EMigrations._fixCharacterFolders(),
+  },
+
 ];
 
 /**
@@ -1118,6 +1132,8 @@ export const SR3EMigrations = {
 
   async _apply(m) {
     let count = 0;
+    // `fixWorld` (TODO 345) — a world-level fix (settings, folders) that no document hook reaches. Returns a count.
+    if (m.fixWorld) count += (await m.fixWorld()) ?? 0;
     if (!m.items && !m.fixItem && !m.fixActor && !m.fixActorItems) return count;
 
     // ── World actors ────────────────────────────────────────────────────────
@@ -1171,6 +1187,36 @@ export const SR3EMigrations = {
     await game.settings.set(SYSTEM, SETTING, game.system.version);
     ui.notifications?.info(`SR3E: forced migration touched ${total} document(s).`);
     return total;
+  },
+
+  /**
+   * TODO 345 — carry out `CharacterFolders.plan` on this world. Returns how many things changed (0 when none).
+   * Foundry-side only: the decision is the pure plan.
+   */
+  async _fixCharacterFolders() {
+    if (!game.packs.get(CHAR_PACK)) return 0;
+    const KEY = 'compendiumConfiguration';
+    const cfg = foundry.utils.deepClone(game.settings.get('core', KEY) ?? {});
+    const comp = game.folders.filter(f => f.type === 'Compendium');
+    const folders = comp.map(f => ({ id: f.id, name: f.name, parentId: f.folder?.id ?? null,
+      packs: game.packs.filter(p => p.collection !== CHAR_PACK && p.folder?.id === f.id).length,
+      children: comp.filter(c => c.folder?.id === f.id).length }));
+    const plan = CharacterFolders.plan({ current: cfg[CHAR_PACK]?.folder ?? null, folders });
+    if (!plan) return 0;
+    let n = 0;
+    let to = plan.moveTo;
+    if (plan.create) {
+      const made = await Folder.create({ name: plan.create.name, type: 'Compendium', sorting: 'a', folder: plan.create.parentId });
+      to = made.id; n++;
+    }
+    if (to) {
+      cfg[CHAR_PACK] = { ...(cfg[CHAR_PACK] ?? {}), folder: to };
+      await game.settings.set('core', KEY, cfg);
+      n++;
+    }
+    if (plan.deletes.length) { await Folder.deleteDocuments(plan.deletes); n += plan.deletes.length; }
+    console.log(`SR3E | 0.10.0: Characters pack folder — ${n} change(s)`, plan);
+    return n;
   },
 
   /** Exposed for tests. */

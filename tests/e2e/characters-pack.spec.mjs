@@ -57,10 +57,7 @@ test.describe('one Characters compendium (TODO 314, §99)', () => {
   });
 
   test('the sidebar: the pack in the Characters folder, no "Example Characters" folder (TODO 345)', async ({ janitor }) => {
-    // ⚠ Fails in a world made before 0.9.1: its own compendiumConfiguration keeps the pack in the old "Sample
-    // Characters" folder and the empty "Example Characters" folder stays — the manifest's packFolders only seed a
-    // new world. TODO 345 tracks it; remove this line when fixed.
-    test.fail();
+    // A world made before 0.9.1 kept its old folders; the 0.10.0 migration (TODO 345) moves the pack on load.
     const res = await janitor.page.evaluate(p => ({ folder: game.packs.get(p).folder?.name ?? null,
       sidebar: game.folders.filter(f => f.type === 'Compendium').map(f => f.name),
       characterPacks: game.packs.filter(k => k.metadata.packageName === 'The2ndChumming3e' && k.folder?.name === 'Characters').map(k => k.metadata.label) }), PACK);
