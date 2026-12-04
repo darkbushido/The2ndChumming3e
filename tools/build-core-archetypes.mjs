@@ -344,10 +344,6 @@ export function buildActor(a) {
         b.system.force = it.f;
         b.name = `${b.name} (F${it.f})`;
         if (it.x) b.system.description = `<p>${it.x === 'Fetish' ? 'Fetish required' : it.x} spell.</p>`;
-        // The record sheet's (E)/(F) marks are real limits (TODO 330, SR3 p.67/p.180-181). The book does not say
-        // which side the sample took the limit on; 'drain' is the one that shows at the table — the maintainer's call.
-        if (it.x === 'Exclusive') b.system.limitExclusive = 'drain';
-        if (it.x === 'Fetish') b.system.limitFetish = 'drain';
       }
       if (it.d && ['cy', 'bw', 'ap', 'sp'].includes(it.t)) b.system.description = `${b.system.description ? `${b.system.description} — ` : ''}${html(it.d)}`.replace(/^(?!<p>)/, '');
       else if (it.d && it.t !== 'ge') b.system.notes = b.system.notes ? b.system.notes : `<p>${html(it.d)}</p>`;
@@ -378,9 +374,6 @@ export function buildActor(a) {
       }
     }
   });
-
-  // A decker's deck ships equipped, so the Hacking Pool is there on the sheet (TODO 329, SR3 p.207, MDF p.11).
-  { const deck = items.find(i => i.type === 'cyberdeck'); if (deck) sys.equippedCyberdeck = deck._id; }
 
   const doc = {
     ...tpl,

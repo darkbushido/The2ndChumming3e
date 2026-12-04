@@ -91,15 +91,19 @@ test.describe('core sample characters (TODO 274)', () => {
     expect(r.spells).toHaveLength(7);
   });
 
-  // TODO 329: the pack ships the CMT Avatar equipped — §75/§76 say 4 (Orthodox) / 7 (Defragged).
+  // ⚠ Known failing (TODO 329): the pack ships the CMT Avatar NOT equipped — §75/§76 say 4 (Orthodox) / 7 (Defragged).
+  // The fix waits on branch claude/e2e-visual2-fixes-329-330 (testing first, fixes after). Remove test.fail with it.
   test('Combat Decker: the CMT Avatar ships equipped, Hacking Pool 4 / 7 by ruleset (TODO 329)', async ({ janitor }) => {
+    test.fail(true, 'TODO 329: the sample Combat Decker deck is not equipped in the pack');
     const r = await read(janitor.page, 'Combat Decker');
     expect(r.deckEquipped).toBe(true);
     expect(r.hackingPool).toBe(/orthodox/i.test(r.ruleset) ? 4 : 7);
   });
 
-  // TODO 330: the record sheet marks both (E), Exclusive (SR3 p.67) — the pack sets limitExclusive.
+  // ⚠ Known failing (TODO 330): the record sheet marks both (E) = Exclusive (SR3 p.67, checked with pdftotext), but the
+  // pack sets no limitExclusive. The fix waits on branch claude/e2e-visual2-fixes-329-330. Remove test.fail with it.
   test('Combat Mage: Manaball and Powerball are Exclusive (TODO 330)', async ({ janitor }) => {
+    test.fail(true, 'TODO 330: Exclusive limit missing on the Combat Mage Manaball and Powerball');
     const r = await read(janitor.page, 'Combat Mage');
     const balls = r.spells.filter(s => /Manaball|Powerball/.test(s));
     expect(balls).toHaveLength(2);

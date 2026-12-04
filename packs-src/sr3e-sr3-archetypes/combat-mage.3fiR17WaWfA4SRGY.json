@@ -358,8 +358,7 @@
         "bookPage": "sr3.191",
         "damage": "",
         "description": "<p>Exclusive spell.</p>",
-        "force": 5,
-        "limitExclusive": "drain"
+        "force": 5
       },
       "effects": [],
       "folder": null,
@@ -1347,8 +1346,7 @@
         "bookPage": "sr3.191",
         "damage": "",
         "description": "<p>Exclusive spell.</p>",
-        "force": 5,
-        "limitExclusive": "drain"
+        "force": 5
       },
       "effects": [],
       "folder": null,

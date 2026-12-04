@@ -64,7 +64,6 @@ import { VmDescriptions } from './data/vehicle-matrix-descriptions.mjs';
 import { ClipConceal } from './data/clip-conceal.mjs';
 import { BookCorrections092 } from './data/book-corrections-092.mjs';
 import { BeltAvailability } from './data/belt-availability.mjs';
-import { ArchetypeFixes } from './data/archetype-fixes.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -973,18 +972,6 @@ const MIGRATIONS = [
      * unlinked tokens; idempotent. The notes text is not touched (a GM may have written in it).
      */
     fixActor: actor => IcDamage.fixActor(actor),
-  },
-
-  {
-    version: '0.10.0',
-    label: "Sample characters: the deckers' decks ship equipped, the (E)/(F) spells carry their limit (TODO 329, 330, SR3 p.67, p.207)",
-    /**
-     * Rule in `ArchetypeFixes` (`scripts/data/archetype-fixes.mjs`, pure, tested). FILLS ONLY: `equippedCyberdeck` while
-     * blank, `limitExclusive`/`limitFetish` while blank — matched by the sample's name and the item's shipped name.
-     * World actors, actors' items and unlinked tokens; idempotent.
-     */
-    fixActor: actor => ArchetypeFixes.fixActor(actor),
-    fixItem: item => ArchetypeFixes.fixItem(item),
   },
 
 ];

@@ -1216,8 +1216,7 @@
         "bookPage": "sr3.192",
         "damage": "",
         "description": "<p>Fetish required spell.</p>",
-        "force": 4,
-        "limitFetish": "drain"
+        "force": 4
       },
       "effects": [],
       "folder": null,
