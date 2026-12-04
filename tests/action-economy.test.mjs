@@ -4,11 +4,11 @@
  * Rules (`scripts/data/action-economy.mjs`) from SR3 pp.105-108; the wiring source-level, since the
  * tracker and the roll flows cannot run without Foundry.
  */
-import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 import { ActionEconomy, ACTIONS } from '../scripts/data/action-economy.mjs';
 
 export const name = 'action-economy';
-const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
+const read = readSource;
 
 export async function run(t) {
   const E = ActionEconomy;
