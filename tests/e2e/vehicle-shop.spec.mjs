@@ -500,7 +500,7 @@ test.describe('§86 🛒 Vehicle Designer as a shop (TODO 297) — the window', 
     expect(r.autonavLv).toEqual({ max: '4', cap: '/4' });
     expect(r.lvPoints.after, 'set its Lv and the points follow').not.toBe(r.lvPoints.before);
     expect(r.lv10.warn, 'Lv 10 turns the line amber').toBe(true);
-    expect(r.lv10.why, 'with a reason').toMatch(/⚠ ./);   // which reason: the TODO 337 test below
+    expect(r.lv10.why, 'with a reason').toMatch(/⚠ ./);   // which reason: the TODO 339 test below
     expect(r.datajackLv, 'Datajack Port has no Lv box').toBe(false);
     expect(r.turbo).toEqual({ inCart: '✓ In cart', add: false, n: 1 });
     expect(r.turboAfterClick).toBe(1);
@@ -523,8 +523,8 @@ test.describe('§86 🛒 Vehicle Designer as a shop (TODO 297) — the window', 
     expect(r.gyroCarAll).toEqual({ shown: true, misfit: true });
   });
 
-  test('cart: an over-maximum level says so (TODO 337 — fails until fixed)', async ({ janitor }) => {
-    test.fail(true, 'TODO 337: cartWarning reports "no design cost" first, hiding the over-maximum reason');
+  test('cart: an over-maximum level says so (TODO 339 — fails until fixed)', async ({ janitor }) => {
+    test.fail(true, 'TODO 339: cartWarning reports "no design cost" first, hiding the over-maximum reason');
     const p = janitor.page;
     await open(p);
     const why = await vd(p, async () => {

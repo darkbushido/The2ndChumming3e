@@ -3954,7 +3954,7 @@ Second pass (the maintainer's feedback, 2026-11-08):
 
 **Still open after the 2026-12-03 e2e pass (TODO 297):**
 - **Levels:** walked, but at Lv 10 the cart line says "No design cost printed…" instead of "Level 10 is over the book's
-  maximum of 4" — **TODO 337** (provisional). `vehicle-shop.spec.mjs` pins it as an expected failure.
+  maximum of 4" — **TODO 339** (provisional). `vehicle-shop.spec.mjs` pins it as an expected failure.
 - **Pictures:** for the maintainer's eye (fringe, ground shadow, tail lights).
 - **Rideable seats:** the spec checks the flags only when the Rideable module is active. Seating 4 takes 4 and the 5th
   rider is refused by the module itself: the maintainer, with the module on.
