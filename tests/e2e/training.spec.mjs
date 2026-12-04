@@ -48,6 +48,14 @@ async function trainFirst(gm) {
   return { dlg, cost };
 }
 
+/** Run `fn` under a trainingRule, putting the world's own value back in a finally. */
+async function withRule(gm, value, fn) {
+  const was = await gm.evaluate(() => game.settings.get('The2ndChumming3e', 'trainingRule'));
+  await gm.evaluate(v => game.settings.set('The2ndChumming3e', 'trainingRule', v), value);
+  try { await fn(); }
+  finally { await gm.evaluate(v => game.settings.set('The2ndChumming3e', 'trainingRule', v), was); }
+}
+
 const newestTrainingCard = (gm, after) => gm.waitForFunction(prev => {
   const m = game.messages.contents.findLast(x => x.content.includes('🎓 Training'));
   return m && m.id !== prev ? { id: m.id, text: new DOMParser().parseFromString(m.content, 'text/html').body.textContent.replace(/\s+/g, ' ') } : null;
@@ -95,7 +103,7 @@ test.describe('Train first (TODO 309)', () => {
 
   test('core: the skill row trains; an instructor adds dice; an under-rated one warns', async ({ janitor }) => {
     const gm = janitor.page;
-    await gm.evaluate(() => game.settings.set('The2ndChumming3e', 'trainingRule', 'core'));
+    await withRule(gm, 'core', async () => {
 
     // ── An instructor: Instruction 4 at TN 4 → 4 successes → +2 dice (SR3 p.95) ─────────────
     let { dlg } = await trainFirst(gm);
@@ -121,11 +129,12 @@ test.describe('Train first (TODO 309)', () => {
     expect(warns.some(w => /at 2 or higher to teach rating 2/.test(w)), 'needs at least the rating sought').toBe(true);
     expect(c2.text, 'the lesson still rolls').toMatch(/learned/);
     expect(await gm.evaluate(n => game.actors.getName(n).system.karma, STUDENT), 'nothing is spent').toBe(30);
+    });
   });
 
   test('Companion: days, +1 success per two, and 💴 Pay debits nuyen', async ({ janitor }) => {
     const gm = janitor.page;
-    await gm.evaluate(() => game.settings.set('The2ndChumming3e', 'trainingRule', 'companion'));
+    await withRule(gm, 'companion', async () => {
 
     const { dlg, cost } = await trainFirst(gm);
     const base = cost * 7;
@@ -152,5 +161,6 @@ test.describe('Train first (TODO 309)', () => {
     await pay.getByRole('button', { name: /^Pay$/ }).click();
     await expect.poll(() => gm.evaluate(n => game.actors.getName(n).system.nuyen, STUDENT)).toBe(10000 - fee);
     expect(await gm.evaluate(n => game.actors.getName(n).system.karma, STUDENT), 'Karma untouched').toBe(30);
+    });
   });
 });
