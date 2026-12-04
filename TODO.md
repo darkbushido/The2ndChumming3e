@@ -2251,19 +2251,6 @@ on c28cd56c's live walk. Not walked: step 3 from **Player2's** seat — a charac
 read-only, and the award summary is read-only and unnamed for a player. TESTING §71's two open boxes.
 **Live 2026-12-03** (`tests/e2e/karma-seat.spec.mjs`): from Player2's seat the Bio → Resources "Karma Pool L / S" is read-only and unnamed and a typed value never reaches the actor, → Attributes switches tabs, an NPC shows its Pool without Good/Total Karma; `force()` leaves a burned Pool alone (§71 box ticked). **Left:** §71's by-eye box — the NPC's Resources row layout.
 
-## 329. The sample Combat Decker ships with no deck equipped — **found by the e2e visual specs, 2026-12-03**
-
-`sr3e-sr3-archetypes` → Combat Decker has `equippedCyberdeck: ""`, so the CMT Avatar is carried, not equipped, and the
-derived Hacking Pool is blank. TESTING §75 and §76 expect **7** under Defragged and **4** under Orthodox (SR3 p.207, MDF p.11).
-Fix in `tools/build-core-archetypes.mjs` (set the deck's id), rebuild the pack, and decide whether owned copies need a
-migration. `tests/e2e/core-archetypes.spec.mjs` tracks it with `test.fail` — remove that line when fixed.
-
-## 330. The Combat Mage's Manaball and Powerball carry no Exclusive limit — **found by the e2e visual specs, 2026-12-03**
-
-TESTING §75 says both "say *Exclusive*", but in the pack neither the name nor `limitExclusive` marks them. Check the
-sample's printed spell list (SR3 p.67 and the record sheet p.326) — the maintainer's call if the book is unclear —
-then set `limitExclusive` in `tools/data/core-archetypes.mjs`. Tracked by `test.fail` in `tests/e2e/core-archetypes.spec.mjs`.
-
 ## 331. Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)
 
 Today a type tint (`AMMO_TYPE_COLOR`) colours the whole glowing part of a bullet icon; the request was the **tip only**.
@@ -2283,7 +2270,7 @@ Needs a 0.7.0-stamped world; not reachable from `tests/e2e/vehicle-art.spec.mjs`
 
 ## 334. Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)
 
-TESTING §75's open boxes: the riggers' **rigged** Reaction and Control Pool waits on [#346](#346) (the spec is written, `test.fail`);
+TESTING §75's open boxes: the riggers' **rigged** Reaction and Control Pool (fixed by [#346](TODO-DONE.md#346); the live pack check is §75's 0.10.0 step);
 one sample's weapons **rolling** in a real combat (the count-down and ↻ Reload from spare rounds are walked by
 `tests/e2e/core-archetypes.spec.mjs`); and the pack count — it now holds **20** (non-book entries such as
 "Parasecurity Expert Elf" with Karma Pool 4 and no token sight); decide whether they belong in this pack.
@@ -2295,7 +2282,7 @@ The book inconsistencies listed under #274 are still the maintainer's.
 ending perceiving but not projecting), the GM's greyed entries and warning, and the core palette's hidden Dual-Natured.
 Still by hand (headless Chromium renders the vision shaders black): low-light colour in dim light; what each sense sees
 through Glass, sound and Ward walls; the grey sonar and astral views; dragging a projecting mage through walls; tile
-auras; the adept rows (with/without Astral Perception). The ultrasound range field is [#347](#347), the 🎭 mask [#348](#348).
+auras; the adept rows (with/without Astral Perception). The ultrasound range field was [#347](TODO-DONE.md#347) (spec walks it); the 🎭 mask is [#348](#348).
 
 ## 337. Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)
 
@@ -2380,6 +2367,16 @@ Set it in `tools/build-core-archetypes.mjs` (like 329's deck) plus a blanks-only
 Found by `tests/e2e/token-senses.spec.mjs` (TESTING §93): the HUD field saves `flags.ultrasoundRange`, but
 `detectionUpdate` (`scripts/data/token-senses.mjs`) prefers the token's prior range over the new one, so the
 detection range stays 50. Decide which wins (a GM-edited token range vs the field) and drop the spec's `test.fail`.
+
+## 345. An existing world keeps the old character-pack folders after 0.9.1 (provisional number) — **found by the e2e §99 walk, 2026-12-03**
+
+In `test-shadowrun`, after the 0.9.1 full restart, `core.compendiumConfiguration` still puts `sr3e-sr3-archetypes` in
+the world's old **"Sample Characters"** folder (under Reference), and an empty **"Example Characters"** folder remains.
+`system.json`'s `packFolders` ("Characters") only seed a world that has no folders yet, so TESTING §99's first box
+fails for every world made before the change. Likely fix: a 0.9.1-era migration (GM, once) that moves the pack's
+`compendiumConfiguration.folder` to the manifest's "Characters" folder and deletes the Example/Sample Characters
+folders if they are empty — the maintainer's call whether to touch world folders at all. `tests/e2e/characters-pack.spec.mjs`
+tracks it with `test.fail` — remove that line when fixed.
 
 ## 348. 🎭 mask on the Token HUD's hide toggle (provisional number)
 

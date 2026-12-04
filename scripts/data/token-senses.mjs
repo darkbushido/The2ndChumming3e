@@ -181,10 +181,11 @@ export function visionModeFor(modes, astral, chosen = '') {
  * The SR3 detection modes a token should carry: `{ id, enabled, range }` (range in scene units, null =
  * unlimited — written as UNLIMITED). Core modes (lightPerception, basicSight) are left to Foundry.
  */
-export function detectionModesFor({ modes = [], ultrasound = false, astral = '', ultrasoundRange = ULTRASOUND_RANGE } = {}) {
+export function detectionModesFor({ modes = [], ultrasound = false, astral = '', ultrasoundRange = ULTRASOUND_RANGE, ultrasoundSet = false } = {}) {
   const out = [];
   if (modes.includes('thermo')) out.push({ id: DETECTION.thermo, enabled: true, range: UNLIMITED });
-  if (ultrasound) out.push({ id: DETECTION.ultrasound, enabled: true, range: ultrasoundRange });
+  // `ultrasoundSet`: the HUD's range field was used — its value then wins over the token's (TODO 347, TESTING §93).
+  if (ultrasound) out.push({ id: DETECTION.ultrasound, enabled: true, range: ultrasoundRange, ...(ultrasoundSet ? { force: true } : {}) });
   if (astral) out.push({ id: DETECTION.astral, enabled: true, range: UNLIMITED });
   return out;
 }
@@ -192,7 +193,8 @@ export function detectionModesFor({ modes = [], ultrasound = false, astral = '',
 /**
  * The `detectionModes` UPDATE for a token (Foundry v14 keys them by id — `common/documents/token.mjs:101`).
  * Ours that apply are enabled; ours that no longer apply are DISABLED rather than deleted, keeping the range the
- * GM typed on the token. Core and other modules' modes are not touched.
+ * GM typed on the token. Core and other modules' modes are not touched. A mode marked `force` (the ultrasound range the
+ * HUD field set, TODO 347) writes its own range over the token's — before, the field saved and the token never changed.
  *
  * @param {Record<string, {enabled:boolean, range:number|null}>} existing  the token's current detectionModes
  * @param {Array<{id:string, enabled:boolean, range:number|null}>} ours     from `detectionModesFor`
@@ -202,7 +204,10 @@ export function detectionUpdate(existing = {}, ours = []) {
   const want = new Map(ours.map(m => [m.id, m]));
   for (const id of Object.values(DETECTION)) {
     const prior = existing?.[id];
-    if (want.has(id)) out[id] = { enabled: true, range: TokenSenses.finiteRange(prior?.range ?? want.get(id).range) };
+    if (want.has(id)) {
+      const w = want.get(id);
+      out[id] = { enabled: true, range: TokenSenses.finiteRange(w.force ? w.range : (prior?.range ?? w.range)) };
+    }
     else if (prior) out[id] = { enabled: false, range: TokenSenses.finiteRange(prior.range) };
   }
   return out;

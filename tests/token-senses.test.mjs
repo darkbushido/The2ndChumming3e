@@ -83,6 +83,13 @@ export async function run(t) {
     TS.detectionModesFor({ modes: ['normal'], ultrasound: true }));
   t.eq('the GM-edited ultrasound range survives', upd[TS.DETECTION.ultrasound], { enabled: true, range: 20 });
   t.eq('astral sight no longer applying is disabled, and a stored null range becomes finite (v14 rejects null)', upd[TS.DETECTION.astral], { enabled: false, range: TS.UNLIMITED });
+  // TODO 347: once the HUD range field is used, its range reaches the token (the field saved, the token stayed at 50).
+  const fielded = TS.detectionUpdate({ [TS.DETECTION.ultrasound]: { enabled: true, range: 50 } },
+    TS.detectionModesFor({ modes: ['normal'], ultrasound: true, ultrasoundRange: 30, ultrasoundSet: true }));
+  t.eq("the HUD field's ultrasound range replaces the token's", fielded[TS.DETECTION.ultrasound], { enabled: true, range: 30 });
+  t.eq("with the field unused, the token's range still wins", TS.detectionUpdate({ [TS.DETECTION.ultrasound]: { enabled: true, range: 20 } },
+    TS.detectionModesFor({ modes: ['normal'], ultrasound: true, ultrasoundRange: 50 }))[TS.DETECTION.ultrasound].range, 20);
+  t.ok('SR3ESenses passes whether the field was used', /ultrasoundSet: typed != null/.test(readFileSync(new URL('../scripts/SR3ESenses.js', import.meta.url), 'utf8')));
   const every = Object.values(TS.detectionUpdate({}, TS.detectionModesFor({ modes: ['thermo', 'normal'], ultrasound: true, astral: 'perceive' })));
   t.ok('every detection range written is a finite number (turning Dual Natured off threw, 2026-11-11)', every.length === 3 && every.every(m => Number.isFinite(m.range)));
   t.is('Infinity is not finite: UNLIMITED', TS.finiteRange(Infinity), TS.UNLIMITED);

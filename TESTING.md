@@ -3384,6 +3384,11 @@ under each character are the book's — check them against the sheet, not the ot
 - [ ] Every character: Karma Pool 1, a token with sight and the dynamic ring, `bookPage` shown as the book and page, and the
       Notes tab names the priorities, lifestyle, contacts and starting nuyen (the 3D6 × 100¥ is rolled by the GM).
 - [ ] Put one of them in a combat: the weapons roll, the loaded magazine counts down, Reload uses the spare clips.
+- [ ] **The 0.10.0 fixes, live (TODO 329, 330, 346):** `npm run packs:install` with Foundry **closed**, then start it.
+      From the pack: the Combat Decker's and Tech-Wiz's deck is equipped (Hacking Pool shows), the Combat Mage's
+      Manaball and Powerball say Exclusive, both riggers' Vehicle Control Rig is the active one (Control Pool 9 / 11).
+      A sample imported **before** the update gets the same after the 0.10.0 migration; a deck, rig or limit side the GM
+      had already chosen is kept. Then `npx playwright test core-archetypes` — no expected failures left.
 
 ## 76. The Hacking Pool follows the world's Matrix ruleset (TODO 275, SR3 p.207, MDF p.11)
 

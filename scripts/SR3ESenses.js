@@ -269,9 +269,11 @@ export class SR3ESenses {
     const senses = mundaneSenses(actor, detectVision(actor));
     const astral = astralState(actor.system?.astralMode ?? '', !!actor.getFlag?.(SYS, 'dualNatured'));
     const chosen = actor.getFlag?.(SYS, 'vision') ?? '';
-    const range = actor.getFlag?.(SYS, 'ultrasoundRange') ?? ULTRASOUND_RANGE;
+    const typed = actor.getFlag?.(SYS, 'ultrasoundRange');
+    const range = typed ?? ULTRASOUND_RANGE;
     const visionMode = visionModeFor(senses.modes, astral, chosen);
-    const ours = detectionModesFor({ modes: senses.modes, ultrasound: senses.ultrasound, astral, ultrasoundRange: range });
+    const ours = detectionModesFor({ modes: senses.modes, ultrasound: senses.ultrasound, astral, ultrasoundRange: range,
+      ultrasoundSet: typed != null });
     const detection = detectionUpdate(tokenDoc?.detectionModes ?? {}, ours);
     const defaults = CONFIG.Canvas.visionModes[visionMode]?.vision?.defaults ?? {};
     const update = { 'sight.visionMode': visionMode };

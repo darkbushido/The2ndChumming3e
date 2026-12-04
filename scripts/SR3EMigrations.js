@@ -65,6 +65,7 @@ import { VmDescriptions } from './data/vehicle-matrix-descriptions.mjs';
 import { ClipConceal } from './data/clip-conceal.mjs';
 import { BookCorrections092 } from './data/book-corrections-092.mjs';
 import { BeltAvailability } from './data/belt-availability.mjs';
+import { ArchetypeFixes } from './data/archetype-fixes.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -986,6 +987,18 @@ const MIGRATIONS = [
      * deleted ONLY when it is named Example/Sample Characters and holds no pack and no sub-folder. Idempotent.
      */
     fixWorld: () => SR3EMigrations._fixCharacterFolders(),
+  },
+
+  {
+    version: '0.10.0',
+    label: "Sample characters: the deckers' decks ship equipped, the riggers' rigs active, the (E)/(F) spells carry their limit (TODO 329, 330, 346, SR3 p.44, p.67, p.207)",
+    /**
+     * Rule in `ArchetypeFixes` (`scripts/data/archetype-fixes.mjs`, pure, tested). FILLS ONLY: `equippedCyberdeck` and
+     * `activeVCRItemId` while blank, `limitExclusive`/`limitFetish` while blank — matched by the sample's name and the item's shipped name.
+     * World actors, actors' items and unlinked tokens; idempotent.
+     */
+    fixActor: actor => ArchetypeFixes.fixActor(actor),
+    fixItem: item => ArchetypeFixes.fixItem(item),
   },
 
 ];

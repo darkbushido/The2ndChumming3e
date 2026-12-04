@@ -31,6 +31,7 @@ const BOOKFIX_FOR_MUTANT = await import('../scripts/data/book-corrections-092.mj
 const ICDAMAGE_BOOK = await import('../scripts/data/ic-damage.mjs');
 const ICDAMAGE_KEY = t => ICDAMAGE_BOOK.IcDamage.keyOf(t);
 const OWCRASH = { module: '../scripts/data/overwatch-crash.mjs', klass: 'OverwatchCrash' };
+const ARCHFIX = { module: '../scripts/data/archetype-fixes.mjs', klass: 'ArchetypeFixes' };
 const ICDAMAGE = { module: '../scripts/data/ic-damage.mjs', klass: 'IcDamage' };
 const HOSTRUN = { module: '../scripts/data/host-run.mjs', klass: 'HostRun' };
 const BLACKIC = { module: '../scripts/data/orthodox-black-ic.mjs', klass: 'OrthodoxBlackIC' };
@@ -148,6 +149,22 @@ export const MUTANTS = [
       const want = mode === 'sr3eAstral' ? null : mode === 'sr3eUltrasoundVision' ? r : undefined;
       if (want !== undefined) return { 'sight.range': want, 'sight.enabled': true };
       return saved ? { 'sight.range': saved.range ?? 0, 'sight.enabled': !!saved.enabled } : {};
+    },
+  },
+  {
+    id:     'ultrasound-field-range-ignored',
+    suite:  'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'detectionUpdate',
+    was:    "TODO 347 (2026-12-03, e2e): the HUD's ultrasound range field saved, but the token's prior range always won",
+    impl:   function (existing = {}, ours = []) {
+      const out = {};
+      const want = new Map(ours.map(m => [m.id, m]));
+      for (const id of Object.values(this.DETECTION)) {
+        const prior = existing?.[id];
+        if (want.has(id)) out[id] = { enabled: true, range: this.finiteRange(prior?.range ?? want.get(id).range) };
+        else if (prior) out[id] = { enabled: false, range: this.finiteRange(prior.range) };
+      }
+      return out;
     },
   },
   {
@@ -5728,5 +5745,27 @@ export const MUTANTS = [
       const lvl = n >= 6 ? 3 : n >= 3 ? 2 : 1;
       return { tn: lvl, init: -lvl };
     },
+  },
+  // ── Sample characters (TODO 329, 330) ──
+  {
+    id:     'archetype-decker-ships-no-deck',
+    suite:  'archetype-fixes',
+    ...ARCHFIX, method: 'fixActor',
+    was:    'the sample Combat Decker shipped with equippedCyberdeck "" — Hacking Pool blank until the player equipped the CMT Avatar',
+    impl:   () => null,
+  },
+  {
+    id:     'archetype-rigger-ships-no-active-vcr',
+    suite:  'archetype-fixes',
+    ...ARCHFIX, method: 'fixActor',
+    was:    'the sample riggers shipped with activeVCRItemId "" — rigged Reaction and Control Pool read unrigged (TODO 346)',
+    impl:   a => (a?.name === 'Combat Decker' && !(a.system?.equippedCyberdeck) ? { 'system.equippedCyberdeck': [...a.items][0]?.id } : null),
+  },
+  {
+    id:     'archetype-limit-overwrites-gm-side',
+    suite:  'archetype-fixes',
+    ...ARCHFIX, method: 'fixItem',
+    was:    'a pack-fix migration that set every listed limit regardless — a side the GM chose (learning) was lost',
+    impl:   item => (item?.type === 'spell' && /ball|Heal|Analyze/.test(item.name) ? { 'system.limitExclusive': 'drain' } : null),
   },
 ];
