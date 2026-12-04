@@ -2318,7 +2318,7 @@ Needs a 0.7.0-stamped world; not reachable from `tests/e2e/vehicle-art.spec.mjs`
 
 ## 334. Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)
 
-TESTING §75's open boxes: the riggers' **rigged** Reaction and Control Pool waits on [#346](TODO-DONE.md#346) (the spec is written, `test.fail`);
+TESTING §75's open boxes: the riggers' **rigged** Reaction and Control Pool (fixed by [#346](TODO-DONE.md#346); the live pack check is §75's 0.10.0 step);
 one sample's weapons **rolling** in a real combat (the count-down and ↻ Reload from spare rounds are walked by
 `tests/e2e/core-archetypes.spec.mjs`); and the pack count — it now holds **20** (non-book entries such as
 "Parasecurity Expert Elf" with Karma Pool 4 and no token sight); decide whether they belong in this pack.
@@ -2330,7 +2330,7 @@ The book inconsistencies listed under #274 are still the maintainer's.
 ending perceiving but not projecting), the GM's greyed entries and warning, and the core palette's hidden Dual-Natured.
 Still by hand (headless Chromium renders the vision shaders black): low-light colour in dim light; what each sense sees
 through Glass, sound and Ward walls; the grey sonar and astral views; dragging a projecting mage through walls; tile
-auras; the adept rows (with/without Astral Perception). The ultrasound range field is [#347](TODO-DONE.md#347), the 🎭 mask [#348](#348).
+auras; the adept rows (with/without Astral Perception). The ultrasound range field was [#347](TODO-DONE.md#347) (spec walks it); the 🎭 mask is [#348](#348).
 
 ## 337. Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)
 
