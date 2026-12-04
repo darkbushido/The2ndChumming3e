@@ -66,7 +66,7 @@ test.describe('token senses (TODO 299, TESTING §93)', () => {
         mk(A.adept, { metatype: 'human', attributes: { magic: { base: 6 } }, magicType: 'Adept' }),
         mk(A.drone, {}, [], 'vehicle'),
       ]);
-      const scene = await Scene.create({ name: SCENE, width: 2000, height: 1200, padding: 0, backgroundColor: '#555b66',
+      const scene = await Scene.create({ name: SCENE, ownership: { default: 2 }, width: 2000, height: 1200, padding: 0, backgroundColor: '#555b66',
         grid: { type: 1, size: 50, distance: 1, units: 'm' }, tokenVision: true, fog: { exploration: false },
         environment: { darknessLevel: 1, globalLight: { enabled: false } } });
       // A room: four walls, one plain, one flagged Glass, one with sound set (ultrasound stops), one warded.
@@ -187,4 +187,102 @@ test.describe('token senses (TODO 299, TESTING §93)', () => {
     // open, and an isolated shot caught the HUD's own icons instead. The entries above are the data.
     await page.evaluate(() => canvas.hud.token.close());
   });
+
+  // ── TESTING §93's open boxes (TODO 335) ─────────────────────────────────────────────────────────────────────────
+  /** Open the 👁 column for `n`'s token on `page`; returns the entries' labels with (grey)/* marks. */
+  const openColumn = (page, n) => page.evaluate(async ({ n }) => {
+    const a = game.actors.getName(n);
+    const tok = canvas.tokens.placeables.find(t => t.document.actorId === a.id);
+    tok.control({ releaseOthers: true });
+    await canvas.hud.token.bind(tok);
+    await new Promise(r => setTimeout(r, 400));
+    const pal = canvas.hud.token.element.querySelector('.sr3e-vision-palette');
+    return [...(pal?.querySelectorAll('.palette-list-entry') ?? [])]
+      .map(e => `${e.textContent.trim()}${e.classList.contains('sr3e-ineligible') ? '(grey)' : ''}${e.classList.contains('active') ? '*' : ''}`);
+  }, { n });
+  /** Click the column entry whose label matches `re` (the live node — the HUD re-renders after each click). */
+  const clickEntry = (page, re) => page.evaluate(async src => {
+    const r = new RegExp(src, 'i');
+    const e = [...canvas.hud.token.element.querySelectorAll('.sr3e-vision-palette .palette-list-entry')].find(x => r.test(x.textContent));
+    e.click();
+    await new Promise(res => setTimeout(res, 800));
+  }, re.source);
+  const astralOf = (page, n) => page.evaluate(n => game.actors.getName(n).system.astralMode ?? '', n);
+
+  test('Player2 on the mundane troll: Best, Thermographic, Normal — no Dual Natured, no Astral', async ({ player2, janitor }) => {
+    const page = player2.page;
+    await page.evaluate(async SCENE => game.scenes.getName(SCENE).view(), SCENE);
+    await page.waitForFunction(S => canvas.scene?.name === S && canvas.ready, SCENE, { timeout: 15_000 });
+    const col = await openColumn(page, A.troll);
+    expect(col.join(' ')).toMatch(/best/i);
+    expect(col.join(' ')).toMatch(/thermo/i);
+    expect(col.join(' ')).toMatch(/normal/i);
+    expect(col.filter(e => /dual|astral/i.test(e))).toEqual([]);
+    await page.evaluate(() => canvas.hud.token.close());
+    await janitor.page.evaluate(async SCENE => game.scenes.getName(SCENE).view(), SCENE);
+  });
+
+  test('full magician: Dual Natured perceives and goes back; Thermographic ends perceiving, not projecting', async ({ janitor }) => {
+    const page = janitor.page;
+    await openColumn(page, A.mage);
+    await clickEntry(page, /dual/);
+    expect(await astralOf(page, A.mage)).toBe('dual');
+    // The sheet's Dual Natured button lights (the same astralMode drives it).
+    await clickEntry(page, /dual/);
+    expect(await astralOf(page, A.mage)).toBe('physical');
+    // Thermographic while perceiving ends perceiving. (The mage has normal eyes: Best stands in for "a sight mode".)
+    await clickEntry(page, /dual/);
+    await clickEntry(page, /best/);
+    expect(await astralOf(page, A.mage)).toBe('physical');
+    // …while projecting it does not.
+    await clickEntry(page, /astral/);
+    expect(await astralOf(page, A.mage)).toBe('astral');
+    await clickEntry(page, /best/);
+    expect(await astralOf(page, A.mage)).toBe('astral');
+    await page.evaluate(async n => game.actors.getName(n).update({ 'system.astralMode': 'physical' }), A.mage);
+    // The troll, as a sense-picker: Thermographic while perceiving ends it.
+    await page.evaluate(async n => game.actors.getName(n).update({ 'system.astralMode': 'dual' }), A.troll);
+    await openColumn(page, A.troll);
+    await clickEntry(page, /thermo/);
+    expect(await astralOf(page, A.troll)).toBe('physical');
+    await page.evaluate(() => canvas.hud.token.close());
+  });
+
+  test('GM on the mundane troll: Dual Natured is greyed with a tooltip; clicking warns and still sets it', async ({ janitor }) => {
+    const page = janitor.page;
+    await openColumn(page, A.troll);
+    const tip = await page.evaluate(() => [...canvas.hud.token.element.querySelectorAll('.sr3e-vision-palette .sr3e-ineligible')]
+      .map(e => e.dataset.tooltip ?? ''));
+    expect(tip.length).toBe(2);
+    expect(tip.every(t => t.length > 0)).toBe(true);
+    const warned = page.waitForFunction(() => [...document.querySelectorAll('#notifications .notification')].some(n => /troll/i.test(n.textContent)), null, { timeout: 10_000 });
+    await clickEntry(page, /dual/);
+    await warned;
+    expect(await astralOf(page, A.troll)).toBe('dual');
+    await page.evaluate(async n => game.actors.getName(n).update({ 'system.astralMode': 'physical' }), A.troll);
+    await page.evaluate(() => canvas.hud.token.close());
+  });
+
+  test('the core status palette no longer lists Dual-Natured', async ({ janitor }) => {
+    const e = await janitor.page.evaluate(() => CONFIG.statusEffects.find(x => x.id === 'sr3e-dual'));
+    expect(e).toBeTruthy();
+    expect(e.hud).toBe(false);
+  });
+
+  test('ultrasound: changing the range field updates the detection range', async ({ janitor }) => {
+    const page = janitor.page;
+    await openColumn(page, A.ultra);
+    await page.evaluate(async () => {
+      const i = canvas.hud.token.element.querySelector('.sr3e-vision-palette .sr3e-us-range input');
+      i.value = '30';
+      i.dispatchEvent(new Event('change'));
+    });
+    await page.waitForFunction(({ n, SCENE }) => {
+      const a = game.actors.getName(n);
+      return game.scenes.getName(SCENE).tokens.find(x => x.actorId === a.id)?.detectionModes?.sr3eUltrasound?.range === 30;
+    }, { n: A.ultra, SCENE }, { timeout: 10_000 });
+    expect((await tokenOf(page, A.ultra)).det.sr3eUltrasound).toEqual({ enabled: true, range: 30 });
+    await page.evaluate(() => canvas.hud.token.close());
+  });
 });
+

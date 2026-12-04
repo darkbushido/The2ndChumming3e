@@ -31,6 +31,7 @@ const BOOKFIX_FOR_MUTANT = await import('../scripts/data/book-corrections-092.mj
 const ICDAMAGE_BOOK = await import('../scripts/data/ic-damage.mjs');
 const ICDAMAGE_KEY = t => ICDAMAGE_BOOK.IcDamage.keyOf(t);
 const OWCRASH = { module: '../scripts/data/overwatch-crash.mjs', klass: 'OverwatchCrash' };
+const ARCHFIX = { module: '../scripts/data/archetype-fixes.mjs', klass: 'ArchetypeFixes' };
 const ICDAMAGE = { module: '../scripts/data/ic-damage.mjs', klass: 'IcDamage' };
 const HOSTRUN = { module: '../scripts/data/host-run.mjs', klass: 'HostRun' };
 const BLACKIC = { module: '../scripts/data/orthodox-black-ic.mjs', klass: 'OrthodoxBlackIC' };
@@ -5680,5 +5681,20 @@ export const MUTANTS = [
       const lvl = n >= 6 ? 3 : n >= 3 ? 2 : 1;
       return { tn: lvl, init: -lvl };
     },
+  },
+  // ── Sample characters (TODO 329, 330) ──
+  {
+    id:     'archetype-decker-ships-no-deck',
+    suite:  'archetype-fixes',
+    ...ARCHFIX, method: 'fixActor',
+    was:    'the sample Combat Decker shipped with equippedCyberdeck "" — Hacking Pool blank until the player equipped the CMT Avatar',
+    impl:   () => null,
+  },
+  {
+    id:     'archetype-limit-overwrites-gm-side',
+    suite:  'archetype-fixes',
+    ...ARCHFIX, method: 'fixItem',
+    was:    'a pack-fix migration that set every listed limit regardless — a side the GM chose (learning) was lost',
+    impl:   item => (item?.type === 'spell' && /ball|Heal|Analyze/.test(item.name) ? { 'system.limitExclusive': 'drain' } : null),
   },
 ];

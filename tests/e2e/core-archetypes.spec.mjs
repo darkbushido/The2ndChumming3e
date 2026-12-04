@@ -32,9 +32,11 @@ async function sample(page, name) {
       initiative: s.derived?.initiative, initDice: s.derived?.initiativeDice,
       combatPool: s.derived?.combatPool, spellPool: s.derived?.spellPool,
       astralCombatPool: s.derived?.astralPool, hackingPool: s.derived?.availableHackingPool,
+      reactionBase: s.attributes.reaction?.base, vcr: s.derived?.vcrRating, controlPool: s.derived?.controlPool,
       karmaPool: s.karmaPool,
       adeptPowers: a.items.filter(i => i.type === 'adeptpower').map(i => ({ name: i.name, level: i.system.level })),
       spells: a.items.filter(i => i.type === 'spell').map(i => i.name),
+      spellLimits: Object.fromEntries(a.items.filter(i => i.type === 'spell').map(i => [i.name, i.system.limitExclusive || i.system.limitFetish || ''])),
       unarmed: skill('Unarmed Combat')?.rating, clubs: skill('Clubs'),
       firearms: a.items.filter(i => i.type === 'firearm').map(i => ({ name: i.name, rounds: i.system.loadedRounds, cap: i.system.ammunition })),
       ammo: a.items.filter(i => i.type === 'ammunition').map(i => i.name),
@@ -89,24 +91,20 @@ test.describe('core sample characters (TODO 274)', () => {
     expect(r.spells).toHaveLength(7);
   });
 
-  // ⚠ Known failing on main (TODO 329, for the maintainer): the pack ships the CMT Avatar NOT equipped
-  // (`equippedCyberdeck: ""`), so the derived Hacking Pool is blank — §75 says 4 (Orthodox) / 7 (Defragged).
-  // `test.fail` keeps the suite green while it stands and turns red the day the pack is fixed.
+  // TODO 329: the pack ships the CMT Avatar equipped — §75/§76 say 4 (Orthodox) / 7 (Defragged).
   test('Combat Decker: the CMT Avatar ships equipped, Hacking Pool 4 / 7 by ruleset (TODO 329)', async ({ janitor }) => {
-    test.fail(true, 'TODO 329: the sample Combat Decker deck is not equipped in the pack');
     const r = await read(janitor.page, 'Combat Decker');
     expect(r.deckEquipped).toBe(true);
     expect(r.hackingPool).toBe(/orthodox/i.test(r.ruleset) ? 4 : 7);
   });
 
-  // ⚠ Known failing (TODO 330, for the maintainer): §75 says Manaball and Powerball "say Exclusive", but the pack's
-  // spells carry neither the word nor `limitExclusive`. Book check needed (SR3 p.67).
+  // TODO 330: the record sheet marks both (E), Exclusive (SR3 p.67) — the pack sets limitExclusive.
   test('Combat Mage: Manaball and Powerball are Exclusive (TODO 330)', async ({ janitor }) => {
-    test.fail(true, 'TODO 330: Exclusive limit missing on the Combat Mage Manaball and Powerball');
     const r = await read(janitor.page, 'Combat Mage');
     const balls = r.spells.filter(s => /Manaball|Powerball/.test(s));
     expect(balls).toHaveLength(2);
-    expect(balls.every(s => /Exclusive/i.test(s))).toBe(true);
+    expect(balls.map(b => r.spellLimits[b])).toEqual(['drain', 'drain']);
+    expect(Object.values(r.spellLimits).filter(Boolean)).toHaveLength(2);
   });
 
   test('The Mercenary', async ({ janitor }) => {
@@ -128,6 +126,42 @@ test.describe('core sample characters (TODO 274)', () => {
   test('Riggers: Essence', async ({ janitor }) => {
     expect((await read(janitor.page, 'Drone Rigger')).essence).toBe(1.43);
     expect((await read(janitor.page, 'Vehicle Rigger')).essence).toBe(0.44);
+  });
+
+  // TESTING §75 (TODO 334): rigged Reaction = Reaction + 2 × VCR, which is also the Control Pool (SR3 p.44).
+  test('Riggers: rigged Reaction and Control Pool 9 / 11, Combat Pool 7 / 8', async ({ janitor }) => {
+    for (const [name, want, pool] of [['Drone Rigger', 9, 7], ['Vehicle Rigger', 11, 8]]) {
+      const r = await read(janitor.page, name);
+      expect(r.vcr, name).toBeGreaterThan(0);
+      expect([r.reactionBase + 2 * r.vcr, r.controlPool, r.combatPool], name).toEqual([want, want, pool]);
+    }
+  });
+
+  // TESTING §75 (TODO 334): a sample's magazine counts down and ↻ Reload takes the spare rounds.
+  test('Combat Decker: the Black Scorpion counts down and reloads from the spare rounds', async ({ janitor }) => {
+    const page = janitor.page;
+    const r = await read(page, 'Combat Decker');
+    const before = await page.evaluate(async id => {
+      const a = game.actors.get(id);
+      const w = a.items.find(i => /Black Scorpion/.test(i.name));
+      await w.update({ 'system.loadedRounds': 20 });   // 15 fired
+      const stock = a.items.filter(i => i.type === 'ammunition').map(i => ({ id: i.id, n: i.system.rounds ?? 0, type: i.system.ammoType }));
+      return { stock, trackAmmo: game.settings.get('The2ndChumming3e', 'trackAmmo') };
+    }, r.id);
+    expect(before.trackAmmo).toBe(true);
+    const done = page.evaluate(id => game.actors.get(id).items.find(i => /Black Scorpion/.test(i.name)).reload(), r.id);
+    const dlg = page.locator('.application.dialog:has(.window-title:text-matches("Black Scorpion.*Reload"))').first();
+    await dlg.waitFor({ state: 'visible' });
+    await dlg.getByRole('button', { name: /^reload$/i }).click();
+    await done;
+    const after = await page.evaluate(id => {
+      const a = game.actors.get(id);
+      return { loaded: a.items.find(i => /Black Scorpion/.test(i.name)).system.loadedRounds,
+        stock: a.items.filter(i => i.type === 'ammunition').map(i => ({ id: i.id, n: i.system.rounds ?? 0 })) };
+    }, r.id);
+    expect(after.loaded).toBeGreaterThan(20);
+    const total = xs => xs.reduce((s, x) => s + x.n, 0);
+    expect(total(after.stock)).toBe(total(before.stock) - (after.loaded - 20));
   });
 
   test('Shamans and the Street Mage', async ({ janitor }) => {
