@@ -120,6 +120,11 @@ export async function run(t) {
     /_onToggleReady[\s\S]{0,400}if \(now\) game\.sr3e\.SR3EActionLedger\?\.begin\(this\.actor\);[\s\S]{0,200}if \(now\) game\.sr3e\.SR3EActionLedger\?\.charge\(this\.actor, 'readyWeapon'/.test(sheet));
   const charges = ['useSkill', 'meleeAttack', 'castSpell', 'fireVehicleWeapon', 'readyWeapon', 'removeClip', 'insertClip', 'reloadFirearm'];
   t.eq('every flow charges its action', charges.filter(k => !new RegExp(`charge\\([^)]*'${k}'`).test(item)), []);
+  // TODO 341 (provisional): with ammunition tracking off, reload() returned before it charged anything.
+  const reloadSrc = item.slice(item.indexOf('    if (!trackOn) {'), item.indexOf('  async unload() {'));
+  t.ok('a reload with ammunition tracking OFF still charges its actions (TODO 341)',
+    /if \(!trackOn\) \{[\s\S]{0,400}SR3EItem\._chargeReload\(actor, this, ammo\.system, Math\.max\(0, magSize - \(current\.rounds \|\| 0\)\), gunMech\);[\s\S]{0,120}return;/.test(reloadSrc));
+  t.ok('…and with tracking on, for what was actually taken', /SR3EItem\._chargeReload\(actor, this, ammo\.system, plan\.taken, gunMech\)/.test(reloadSrc));
   t.ok('firearms are charged by fire mode, thrown weapons as Throw Weapon',
     /_isConsumable\(\) \? 'throwWeapon' : game\.sr3e\.SR3EActionLedger\.rules\.fireAction\(fireModeResult\?\.mode\)/.test(item));
   t.ok('only NATURE spirits are a Complex Action (elementals take hours)', /spiritDef\.category === 'nature'\) game\.sr3e\.SR3EActionLedger\?\.charge\(conjurer, 'summonSpirit'/.test(summ));

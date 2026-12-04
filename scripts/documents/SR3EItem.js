@@ -2316,6 +2316,8 @@ export class SR3EItem extends Item {
 
     if (!trackOn) {
       await this.update({ 'system.loadedAmmoType': type, 'system.loadedRounds': magSize, 'system.equippedAmmoId': ammo.id });
+      // The actions are the book's whether or not the rounds are counted (TODO 48; found by the §40 walk).
+      SR3EItem._chargeReload(actor, this, ammo.system, Math.max(0, magSize - (current.rounds || 0)), gunMech);
       ui.notifications.info(`${this.name} loaded with ${typeLabel}.`);
       return;
     }
@@ -2334,13 +2336,7 @@ export class SR3EItem extends Item {
     // Charge what the Ammo Reloading Table says it took (TODO 48): a clip swap is Remove Clip + Insert
     // Clip (two Simple, p.107/106), loose rounds a Complex each (Reload Firearm, p.108), and nocking an
     // arrow or bolt is Ready Weapon (p.106 — "a bow … previously made ready using … Ready Weapon").
-    {
-      const cost = AmmoStock.reloadActions(ammo.system, { taken: plan.taken, quickness, gunMech });
-      const LG = game.sr3e.SR3EActionLedger;
-      if (/^(arrow|bolt)$/.test(gunMech)) LG?.charge(actor, 'readyWeapon', this.name);
-      else if (cost.simple >= 2) { LG?.charge(actor, 'removeClip', this.name).then(() => LG?.charge(actor, 'insertClip', this.name)); }
-      else for (let i = 0; i < cost.complex; i++) LG?.charge(actor, 'reloadFirearm', this.name);
-    }
+    SR3EItem._chargeReload(actor, this, ammo.system, plan.taken, gunMech);
     const parts = [
       `${this.name}: ${plan.loaded}/${magSize} × ${typeLabel}`,
       plan.topUp ? `topped up with ${plan.taken}` : '',
@@ -2350,6 +2346,21 @@ export class SR3EItem extends Item {
       `${AmmoStock.describe({ ...ammo.system, [plan.field]: plan.remaining })} left`,
     ].filter(Boolean);
     ui.notifications.info(`${parts.join(' — ')}.${actions ? ` Takes: ${actions}.` : ''}`);
+  }
+
+  /**
+   * Charge a reload to the ledger (TODO 48) — what the Ammo Reloading Table says it took: a clip swap is
+   * Remove Clip + Insert Clip (two Simple, p.107/106), loose rounds a Complex each (Reload Firearm, p.108),
+   * nocking an arrow or bolt is Ready Weapon (p.106). Called with ammunition tracking on AND off: the
+   * actions are spent either way (with tracking off `taken` is the rounds the gun was short).
+   */
+  static _chargeReload(actor, weapon, ammoSys, taken, gunMech) {
+    const LG = game.sr3e.SR3EActionLedger;
+    const quickness = actor.system?.attributes?.quickness?.value ?? 1;
+    const cost = AmmoStock.reloadActions(ammoSys, { taken, quickness, gunMech });
+    if (/^(arrow|bolt)$/.test(gunMech)) LG?.charge(actor, 'readyWeapon', weapon.name);
+    else if (cost.simple >= 2) { LG?.charge(actor, 'removeClip', weapon.name).then(() => LG?.charge(actor, 'insertClip', weapon.name)); }
+    else for (let i = 0; i < cost.complex; i++) LG?.charge(actor, 'reloadFirearm', weapon.name);
   }
 
   /**
