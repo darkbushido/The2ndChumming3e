@@ -3285,7 +3285,8 @@ owned by a player. JS only — reload the tabs, no restart.
       Total 0, Pool 3: the troll gets Good Karma +24, Total 25, Pool 4; the NPC gets ¥100 only; the card says
       "No karma for <NPC> — an NPC carries no karma fields" and cites SR3 p.242.
 - [x] The troll's 📒 Ledger has four lines: Good Karma +24, **Total Karma +25 (0 → 25)**, Nuyen +¥100, Karma Pool +1.
-- [ ] By eye: the NPC's Resources row (Nuyen, ± Funds…, 🛒 Buy gear…) lays out sensibly without the karma boxes.
+- [x] By eye: the NPC's Resources row (Nuyen, ± Funds…, 🛒 Buy gear…) lays out sensibly without the karma boxes. · maintainer, 2026-12-04
+  - Suggestion (maintainer): move ✨ Award Karma, Spend Karma, Hand of God and 🔧 Buy modded… to a second line below.
 - [x] `game.sr3e.SR3EMigrations.force()` on a character whose Karma Pool was burned (a "Karma Pool" ledger line with a
       negative change) leaves the Pool where it is; the migration's own ledger lines, if any, read "Migration 0.x.y: …",
       not "By hand". — ✅ 2026-12-03, `tests/e2e/karma-seat.spec.mjs`
@@ -3350,7 +3351,7 @@ Needs Foundry running with a Little Black Book archetype in an Actor compendium;
 - [x] **Caps and floor.** Make a human Face-type NPC an ork or troll and check no attribute exceeds round(limit × 1.5) from the Racial Attribute Limit Table (p.245) and none is below 1. — ✅ 2026-12-03, `tests/e2e/metatype-shift.spec.mjs` (Mercenary and Human Ghoul made trolls)
 - [x] **Traits follow the metatype.** On a troll made from a human archetype: Body shows the dermal-armour +1 (derived), melee Reach has +1, and the vision line says thermographic. Switch the same actor to human by hand: all three go. — ✅ 2026-12-03, `tests/e2e/metatype-shift.spec.mjs` (the Mercenary's cybereyes removed first — they replace racial vision)
 - [x] **Make a Generic NPC.** GM: Actors tab → right-click an NPC → **Make Generic NPC…** (also `game.sr3e.SR3EGenericNpc.create({ archetypeUuid })` for a compendium archetype). Dialog: Seattle mix is preselected; typing in a race box switches to Custom. Confirm: the actor's prototype token is **unlinked**, numbered, ring and vision on; `actor.getFlag('The2ndChumming3e','genericNpc')` holds the mix; the actor is **not** a template (it appears in target lists). — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs (through `SR3EGenericNpc.create`; the context-menu entry not clicked)`
-- [x] **Each token is a person.** Drag 10+ tokens onto a scene (GM client, the active GM). Open several: their metatypes differ (roughly 2 in 3 human with the Seattle mix), stats are the book's shifted for that race, and with a portrait module each has a face of its race whose job matches the archetype. With no portrait module the stats still vary and the token keeps the prototype art. — ✅ 2026-12-03, `tests/e2e/metatype-shift.spec.mjs` (15 tokens, no portrait module; the faces by eye are left to the maintainer)
+- [x] **Each token is a person.** Drag 10+ tokens onto a scene (GM client, the active GM). Open several: their metatypes differ (roughly 2 in 3 human with the Seattle mix), stats are the book's shifted for that race, and with a portrait module each has a face of its race whose job matches the archetype. With no portrait module the stats still vary and the token keeps the prototype art. — ✅ 2026-12-03, `tests/e2e/metatype-shift.spec.mjs` (15 tokens, no portrait module); faces by eye with sr3e-portraits on — ✅ maintainer, 2026-12-04 (Taxi Driver ×6)
 - [x] **The sidebar actor is untouched** (still the book's race and numbers), and wounding one token does not wound the others or the sidebar actor (TODO 260). — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
 - [x] **A custom mix** of `troll 1` makes every token a troll; a linked copy of the actor is not rolled. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
 - [ ] Reload the GM tab after pulling this branch (a stale GM client will not roll — the hook runs on the client that creates the token).
@@ -3686,13 +3687,13 @@ JS / CSS only (no restart needed beyond a reload). A vehicle from the packs, e.g
       ECM + Crash Cages → CF 3, Load 30; Vehicle Armor 3 → 375 kg; Concealed Armor 2 → 6 CF; Cargo 2 / Load 20 → both warnings
       (passenger room up to 3 CF), nothing blocked; Internal Missile Mount unread; External Hardpoint 10 kg + the mount
       reminder; seating 0 → no scrape offer. **Still by hand:** chip colours, tooltips, the amber "?".
-- [ ] **Mods tab:** the header reads "CF 0 / 80" and "Load 0 / 2000 kg". Drag in ECM (Vehicle) and Crash Cages (Vehicle) →
-      "CF 3 / 80", "Load 30 / 2000 kg"; each row shows its "CF / Load", and the printed text in the tooltip.
+- [x] **Mods tab:** the header reads "CF 0 / 80" and "Load 0 / 2000 kg". Drag in ECM (Vehicle) and Crash Cages (Vehicle) →
+      "CF 3 / 80", "Load 30 / 2000 kg"; each row shows its "CF / Load", and the printed text in the tooltip. · maintainer, 2026-12-04 (with the Internal Missile Mount also on: CF 8 / 80 — its 5 CF counted, its Load the amber "?")
 - [x] *(`tests/e2e/vehicle-mods.spec.mjs`, 2026-12-03)* **Per point:** Vehicle Armor at rating 3 → Load 375 kg (Body² × 5 a point, R3R p.131); Concealed Armor 2 → 6 CF, 250 kg.
-- [ ] **Over:** set the vehicle's Cargo to 2 → the CF chip turns amber and the warning reads "… 1 over (R3R p.124 …)" with the
+- [x] **Over:** set the vehicle's Cargo to 2 → the CF chip turns amber and the warning reads "… 1 over (R3R p.124 …)" with the
       passenger room it could scrape (Roadmaster seating 3 → 2 passenger seats → up to 3 CF, +1 Power to crash damage). Set
-      Load to 20 → the Load chip and warning. Nothing is blocked. Put the figures back.
-- [ ] **Unread:** an Internal Missile Mount → "1 not counted" (its tooltip names it); its Load cell shows an amber "?".
+      Load to 20 → the Load chip and warning. Nothing is blocked. Put the figures back. · maintainer, 2026-12-04
+- [x] **Unread:** an Internal Missile Mount → "1 not counted" (its tooltip names it); its Load cell shows an amber "?". · maintainer, 2026-12-04
 - [x] *(`tests/e2e/vehicle-mods.spec.mjs`, 2026-12-03)* **Mount reminder:** an External Hardpoint → its 10 kg counted, and "A weapon mount's Load leaves out the weapon on it".
 - [x] *(`tests/e2e/vehicle-mods.spec.mjs`, 2026-12-03)* **A drone** (seating 0): over Cargo shows no passenger-room offer.
 
@@ -3920,6 +3921,8 @@ Second pass (the maintainer's feedback, 2026-11-08):
       prototype you sized yourself, keeps its size.
 - [ ] **Rideable seats** (with the Rideable module on): place a vehicle → its token is rideable, and it takes as many
       riders as its Seating (a 4-seat car takes 4; the 5th is refused). A token whose Rideable settings you changed keeps them.
+  - ⚠ Found (maintainer, 2026-12-04): the Ares Roadmaster's token is 2.5 × 7 squares but its top-down art (`ares-roadmaster-top.webp`, 184×251 px) is far less elongated, so with fit "contain" the hitbox runs about twice the art's length — the footprint and the picture's proportions don't match.
+  - ⚠ Not walked (maintainer, 2026-12-04): with Rideable active, the maintainer found no Mount option on the placed Roadmaster's Token HUD — check whether the token is made rideable at all, or whether Rideable mounts some other way.
 - [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Misfits look different:** tick **show the ones that don't fit** in the mod shop and the options step → those cards are
       greyed with an amber dashed edge and a **Doesn't fit** badge, sharp again on hover; the fitting cards are unchanged.
 - [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Availability explained:** on the price step, under Street Index · Availability, a line reads e.g.
@@ -3931,8 +3934,8 @@ Second pass (the maintainer's feedback, 2026-11-08):
 - [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Turret variants:** add **Mini-Turret(Pop-Up)** → only that card is highlighted; Mini-Turret(Anti-Air) and the
       other mini-turrets still say **+ Add**.
 - [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Aftermarket:** **Morphing License Plate** shows 0 points and "Aftermarket — no design cost" — no ⚠.
-- [ ] **Pictures:** every chassis card, the towed step and the result bar show a coloured anime picture on a transparent
-      background — no green or magenta fringe, no grey ground shadow, tail lights still red.
+- [x] **Pictures:** every chassis card, the towed step and the result bar show a coloured anime picture on a transparent
+      background — no green or magenta fringe, no grey ground shadow, tail lights still red. · maintainer, 2026-12-04
 - [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Trailer tuning:** pick **Trailer, 53-foot** → step 2 says Towed and shows a **Tune it** table with only **Load**
       (start 10,000, max 25,000) and **Cargo** (start 1,200, max 1,600). Add 5,000 kg → Load 15,000 and the points go up;
       add 20,000 → ⚠ over the maximum. No "Pick a power plant" warning.
@@ -4039,13 +4042,14 @@ Needs §90's branch. Join as a player who owns only the viewer token; Sam is inv
 
 - [x] Right-click each token → 👁: a column opens beside the HUD like the status effects, and the active entry is lit.
 - [x] Mundane troll (as Player2): Best, Thermographic, Normal — no Dual Natured, no Astral.
-- [ ] Adept with Astral Perception: Dual Natured, no Astral. Adept without it: neither. The sheet's Magic tab matches (no Dual Natured button for the adept without the power).
+- [x] Adept with Astral Perception: Dual Natured, no Astral. Adept without it: neither. The sheet's Magic tab matches (no Dual Natured button for the adept without the power). · maintainer, 2026-12-04
 - [x] Full magician: Dual Natured and Astral. Clicking Dual Natured perceives (the sheet button lights); clicking it again goes back to Physical Plane.
 - [x] Picking Thermographic while perceiving ends perceiving; while projecting it does not.
 - [x] GM on the mundane troll: Dual Natured and Astral show greyed with a tooltip; clicking warns and still sets it.
 - [x] The core status-effects palette no longer lists Dual-Natured (a token that carries it still shows it, to clear).
-- [ ] A token with ultrasound shows a range field at the foot of the column; changing it updates the token's ultrasound detection range.
-- [ ] GM: the Token HUD's hide/show toggle shows a 🎭 mask (not an eye), lit when the token is hidden; clicking still hides and shows it, and re-opening the HUD keeps the mask.
+- [x] A token with ultrasound shows a range field at the foot of the column; changing it updates the token's ultrasound detection range. · maintainer, 2026-12-04
+- [x] GM: the Token HUD's hide/show toggle shows a 🎭 mask (not an eye), lit when the token is hidden; clicking still hides and shows it, and re-opening the HUD keeps the mask. · maintainer, 2026-12-04
+  - Note (maintainer): the toggle uses a different mask glyph than 🎭, but it reads as hide/show and works.
 
 ## 71. Street Sweeper and Ballista categories (TODO 301, CC pp.23, 28)
 
@@ -4104,9 +4108,9 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 ### Knockdown push-back · TODO 313
 - [x] Make a Knockdown Test come out *some successes but below the threshold*: the card says "driven back about a metre" and shows **↩ Move <name> back 1 m**. A full-success or no-success result shows no such button.
 - [x] As the target's owner (Player2/3): the button works; as a non-owner it is disabled with a tooltip. Click → dialog lists *Directly away from the attacker* first (when the attacker has a token on the scene) plus eight compass points; distance defaults to 1 in the scene's units.
-- [x] Move: the token slides about one grid square directly away from the attacker; **its facing (rotation) is unchanged** (check `token.document.rotation` before/after in `javascript_tool`). With About Face enabled, still unchanged — if it rotates, note it.
+- [x] Move: the token slides about one grid square directly away from the attacker; **its facing (rotation) is unchanged** (check `token.document.rotation` before/after in `javascript_tool`). With About Face enabled, still unchanged — if it rotates, note it. · About Face not installed in the test world — skipped (maintainer, 2026-12-04).
 - [x] Cancel the dialog → the button is usable again. After a move it reads "↩ Moved" and is spent.
-- [ ] A player who cannot update the token directly (e.g. only the actor is shared) still moves it via the GM client (`sr3e.token.nudge`); the GM tab must be reloaded to the new code.
+- [x] A player who cannot update the token directly (e.g. only the actor is shared) still moves it via the GM client (`sr3e.token.nudge`); the GM tab must be reloaded to the new code. · agent as Player2 through the maintainer's freshly reloaded GM client, 2026-12-04: `asGM('sr3e.token.nudge')` moved SWAT Team Member 1600→1700, rotation 45° kept.
 - [x] Token HUD: right-click an owned token → **Step 1 m** opens the same dialog (no attacker → no "away" option), moves x/y only.
 
 *Walked by `tests/e2e/knockdown-pushback.spec.mjs` (2026-12-04), which posts the card through `_postKnockdownResult`
