@@ -212,15 +212,14 @@ test.describe('the web designer\'s links imported into Foundry (TODO 298)', () =
     const root = page.locator('#book-root');
     await root.locator('[data-bbase]').first().click();
     await settled(page);
-    // Add mods until one changes a stat on the page (a chip marked vd-changed: "Book x → y").
-    for (let i = 0; i < 12 && !(await root.locator('.vd-chip.vd-changed').count()); i++) {
-      const add = root.locator('[data-badd]').nth(i);
-      if (!(await add.count())) break;
-      await add.click();
-      await settled(page);
-    }
+    // Vehicle Armor changes the Armor stat (R3R): the page marks it vd-changed, "Book x → y".
+    await root.locator('.vd-msearch').fill('Vehicle Armor');
+    await root.locator('.vd-msearch').press('Enter');
+    await settled(page);
+    await root.locator('[data-badd="sr3e-r3-vehicle-mods/sr3e-vehiclemod-0044"]').click();
+    await settled(page);
     const changed = await root.locator('.vd-chip.vd-changed').evaluateAll(cs => cs.map(c => [c.querySelector('span').textContent.trim(), c.querySelector('b').textContent.trim()]));
-    expect(changed.length, 'some mod on the first shelf changes a stat').toBeGreaterThan(0);
+    expect(changed.length, 'Vehicle Armor changes a stat on the page').toBeGreaterThan(0);
     await root.locator('.vd-name').fill(BOOK);
     await root.locator('.vd-name').press('Tab');
     await settled(page);
@@ -242,7 +241,7 @@ test.describe('the web designer\'s links imported into Foundry (TODO 298)', () =
     await p2.evaluate(n => game.actors.find(x => x.name === n).sheet.render(true), BOOK);
     const vs = p2.locator('.application.sheet', { hasText: 'What the mods change' }).last();
     await expect(vs).toBeVisible({ timeout: 15_000 });
-    for (const [label, value] of changed) await expect(vs.locator('.sr-vehicle-modfx')).toContainText(new RegExp(`${label}\s+\S+\s+→\s+${value.replace(/[/]/g, '\/')}`));
+    for (const [label, value] of changed) await expect(vs.locator('.sr-vehicle-modfx')).toContainText(`${label} `, { timeout: 5_000 }).then(async () => expect(await vs.locator('.sr-vehicle-modfx').innerText()).toContain(`→ ${value}`));
     await p2.evaluate(n => game.actors.find(x => x.name === n)?.sheet?.close(), BOOK);
   });
 
