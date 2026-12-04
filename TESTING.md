@@ -3354,7 +3354,7 @@ Needs Foundry running with a Little Black Book archetype in an Actor compendium;
 - [x] **Each token is a person.** Drag 10+ tokens onto a scene (GM client, the active GM). Open several: their metatypes differ (roughly 2 in 3 human with the Seattle mix), stats are the book's shifted for that race, and with a portrait module each has a face of its race whose job matches the archetype. With no portrait module the stats still vary and the token keeps the prototype art. — ✅ 2026-12-03, `tests/e2e/metatype-shift.spec.mjs` (15 tokens, no portrait module); faces by eye with sr3e-portraits on — ✅ maintainer, 2026-12-04 (Taxi Driver ×6)
 - [x] **The sidebar actor is untouched** (still the book's race and numbers), and wounding one token does not wound the others or the sidebar actor (TODO 260). — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
 - [x] **A custom mix** of `troll 1` makes every token a troll; a linked copy of the actor is not rolled. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
-- [ ] Reload the GM tab after pulling this branch (a stale GM client will not roll — the hook runs on the client that creates the token).
+- [x] Reload the GM tab after pulling this branch (a stale GM client will not roll — the hook runs on the client that creates the token).
 ## 75. The core rulebook's sample characters (TODO 274, SR3 pp.65-80 and record sheets pp.326-329)
 
 **Prerequisites:** `npm run packs:install` (Foundry closed) and a restart; a test world with Player2 and a GM. The numbers

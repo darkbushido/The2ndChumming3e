@@ -9531,6 +9531,21 @@ maximum (p.245), never below 1; Essence and skills unchanged; metavariants out o
 Troll dermal armour, troll Reach and racial vision already follow `system.metatype`. **Not modelled:** a dwarf's
 +2 Body against disease and toxins (p.56, TODO 98). Live check: TESTING.md §74.
 
+## 273. Race-agnostic generic NPCs — **requested 2026-10-25** ✅ `aebc91a2` (live walk, maintainer 2026-12-04)
+
+**Audit 2026-12-02:** Built (88436981, `generic-npc.mjs`). Live check left: TESTING §74.
+**Live 2026-12-03:** 15 Seattle-mix tokens vary by race and keep the prototype art with no portrait module (`tests/e2e/metatype-shift.spec.mjs`); Make Generic, the untouched sidebar actor and a custom mix by `npcs.spec.mjs`. **Left:** with a portrait module, each token's face matches its race and job — by eye, the maintainer's module.
+
+An archetype marked *Generic* (Actor Directory → right-click → Make Generic NPC…, or
+`game.sr3e.SR3EGenericNpc.create({ archetypeUuid })`) rolls a race from its mix (Seattle mix by default, or a custom
+one, stored in `flags.The2ndChumming3e.genericNpc`) for every UNLINKED token created, shifts that token's actor
+delta (TODO 272) and, with a portrait source active, picks a face of that race and the archetype's job. The sidebar
+actor stays the template and a live actor (TODO 260).
+
+**Built (same branch):** `scripts/data/generic-npc.mjs` (pure), `scripts/SR3EGenericNpc.js`, a synchronous
+`preCreateToken` hook and a `ready` warm-up of the portrait index in `sr3e.js`. `tests/generic-npc.test.mjs`.
+Live check: TESTING.md §74.
+
 ## 274. ✅ The core rulebook's sample characters as an Actor pack — **requested 2026-10-25** — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #334)**
 
 **Audit 2026-12-02:** Built (33e0a2a7; corrections 4992d489, 0571cc22). Live check left: TESTING §75; book inconsistencies are the maintainer's call.
@@ -10405,6 +10420,14 @@ TESTING §75 says both "say *Exclusive*", but in the pack neither the name nor `
 sample's printed spell list (SR3 p.67 and the record sheet p.326) — the maintainer's call if the book is unclear —
 then set `limitExclusive` in `tools/data/core-archetypes.mjs`. Tracked by `test.fail` in `tests/e2e/core-archetypes.spec.mjs`.
 
+## 335. Token senses: the map looks and line-of-sight steps — remainder of [#299](#299) ✅ `d7266f38` (TESTING §93 walked, maintainer 2026-12-04)
+
+`tests/e2e/token-senses.spec.mjs` now also walks the column from Player2's seat, its clicks (perceive/back, Thermographic
+ending perceiving but not projecting), the GM's greyed entries and warning, and the core palette's hidden Dual-Natured.
+Still by hand (headless Chromium renders the vision shaders black): low-light colour in dim light; what each sense sees
+through Glass, sound and Ward walls; the grey sonar and astral views; dragging a projecting mage through walls; tile
+auras; the adept rows (with/without Astral Perception). The ultrasound range field was [#347](#347) (spec walks it); the 🎭 mask is [#348](#348).
+
 ## 336. ✅ Perception: the dice and wound steps — remainder of [#304](#304)
 
 TESTING §89's open boxes: an adept's Enhanced Perception dice (hover names the power), a wounded character's roll adding
@@ -10462,6 +10485,10 @@ Set it in `tools/build-core-archetypes.mjs` (like 329's deck) plus a blanks-only
 Found by `tests/e2e/token-senses.spec.mjs` (TESTING §93): the HUD field saves `flags.ultrasoundRange`, but
 `detectionUpdate` (`scripts/data/token-senses.mjs`) prefers the token's prior range over the new one, so the
 detection range stays 50. Decide which wins (a GM-edited token range vs the field) and drop the spec's `test.fail`.
+
+## 348. 🎭 mask on the Token HUD's hide toggle (provisional number) ✅ `d7266f38` (live walk, maintainer 2026-12-04)
+
+TESTING §93: the GM's hide/show toggle should show a 🎭 mask, lit when hidden, kept on re-open. Nothing builds it yet.
 
 ## 352. ✅ Virtual Instructor chips: an Instruction rating of their own — remainder of [#310](#310) (provisional number) — **requested 2026-12-04** — done de4ec7ca
 

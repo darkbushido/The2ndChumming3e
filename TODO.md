@@ -34,7 +34,7 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**78 open.** 276 done — see [TODO-DONE.md](TODO-DONE.md).
+**75 open.** 279 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
@@ -44,7 +44,7 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
-| 🗂 Unsorted | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[273](#273) Race-agnostic generic NPCs<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[335](#335) Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[341](#341) Take Aim across Combat Phases — remainder of [#48](TODO-DONE.md#48)<br>[342](#342) Ready Weapon remainders — remainder of [#47](TODO-DONE.md#47)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[348](#348) 🎭 mask on the Token HUD's hide toggle (provisional number)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number)<br>[353](#353) Picking a level drops a gear item's "At the table" note (provisional number) |
+| 🗂 Unsorted | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[341](#341) Take Aim across Combat Phases — remainder of [#48](TODO-DONE.md#48)<br>[342](#342) Ready Weapon remainders — remainder of [#47](TODO-DONE.md#47)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number)<br>[353](#353) Picking a level drops a gear item's "At the table" note (provisional number) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
@@ -2059,21 +2059,6 @@ anywhere. To settle with the maintainer:
 ⚠ **The stopgap until then:** the Legwork dialog lets the GM pick the Level (1/2/3), defaulted from Loyalty capped at
 3 (`Legwork.levelFromLoyalty`, `scripts/data/legwork.mjs`) — the maintainer's call, 2026-10-25.
 
-## 273. Race-agnostic generic NPCs — **requested 2026-10-25**
-
-**Audit 2026-12-02:** Built (88436981, `generic-npc.mjs`). Live check left: TESTING §74.
-**Live 2026-12-03:** 15 Seattle-mix tokens vary by race and keep the prototype art with no portrait module (`tests/e2e/metatype-shift.spec.mjs`); Make Generic, the untouched sidebar actor and a custom mix by `npcs.spec.mjs`. **Left:** with a portrait module, each token's face matches its race and job — by eye, the maintainer's module.
-
-An archetype marked *Generic* (Actor Directory → right-click → Make Generic NPC…, or
-`game.sr3e.SR3EGenericNpc.create({ archetypeUuid })`) rolls a race from its mix (Seattle mix by default, or a custom
-one, stored in `flags.The2ndChumming3e.genericNpc`) for every UNLINKED token created, shifts that token's actor
-delta (TODO 272) and, with a portrait source active, picks a face of that race and the archetype's job. The sidebar
-actor stays the template and a live actor (TODO 260).
-
-**Built (same branch):** `scripts/data/generic-npc.mjs` (pure), `scripts/SR3EGenericNpc.js`, a synchronous
-`preCreateToken` hook and a `ready` warm-up of the portrait index in `sr3e.js`. `tests/generic-npc.test.mjs`.
-Live check: TESTING.md §74.
-
 ## 302. 🖨 Print a character sheet — **requested 2026-11-17**
 
 **Audit 2026-12-02:** Built (58513992). Live check left: TESTING §88.
@@ -2183,14 +2168,6 @@ one sample's weapons **rolling** in a real combat (the count-down and ↻ Reload
 "Parasecurity Expert Elf" with Karma Pool 4 and no token sight); decide whether they belong in this pack.
 The book inconsistencies listed under #274 are still the maintainer's.
 
-## 335. Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)
-
-`tests/e2e/token-senses.spec.mjs` now also walks the column from Player2's seat, its clicks (perceive/back, Thermographic
-ending perceiving but not projecting), the GM's greyed entries and warning, and the core palette's hidden Dual-Natured.
-Still by hand (headless Chromium renders the vision shaders black): low-light colour in dim light; what each sense sees
-through Glass, sound and Ward walls; the grey sonar and astral views; dragging a projecting mage through walls; tile
-auras; the adept rows (with/without Astral Perception). The ultrasound range field was [#347](TODO-DONE.md#347) (spec walks it); the 🎭 mask is [#348](#348).
-
 ## 337. Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)
 
 - **Drones:** R3R's drone customisation, not yet built (265's open part).
@@ -2243,10 +2220,6 @@ or becomes a fix.
 Before [#260](TODO-DONE.md#260)'s fix, wounds and statuses given to an unlinked token landed on its sidebar NPC, so
 every new token dragged out carries them. `SR3ENpcReset.js` (66efba26, `tests/npc-reset.test.mjs`) clears them. The
 maintainer's call: whether it ships as a GM tool, how it is reached, and whether to run it once on the play world.
-
-## 348. 🎭 mask on the Token HUD's hide toggle (provisional number)
-
-TESTING §93: the GM's hide/show toggle should show a 🎭 mask, lit when hidden, kept on re-open. Nothing builds it yet.
 
 ## 349. Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)
 
