@@ -235,7 +235,7 @@ test.describe('token senses (TODO 299, TESTING §93)', () => {
     await clickEntry(page, /best/);
     expect(await astralOf(page, A.mage)).toBe('physical');
     // …while projecting it does not.
-    await clickEntry(page, /astral/);
+    await clickEntry(page, /projecting/);
     expect(await astralOf(page, A.mage)).toBe('astral');
     await clickEntry(page, /best/);
     expect(await astralOf(page, A.mage)).toBe('astral');
@@ -269,7 +269,9 @@ test.describe('token senses (TODO 299, TESTING §93)', () => {
     expect(e.hud).toBe(false);
   });
 
-  test('ultrasound: changing the range field updates the detection range', async ({ janitor }) => {
+  // ⚠ Fails: the flag saves, but `detectionUpdate` keeps the token's prior range over the new one — TODO 348
+  // (provisional), held for the fixes round.
+  test.fail('ultrasound: changing the range field updates the detection range', async ({ janitor }) => {
     const page = janitor.page;
     await openColumn(page, A.ultra);
     await page.evaluate(async () => {

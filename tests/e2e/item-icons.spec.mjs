@@ -153,9 +153,10 @@ test.describe('item icons in the installed packs (TODO 178, 182)', () => {
         const src = await pack.getDocument(entry._id);
         await actor.sheet.render(true);
         await new Promise(res => setTimeout(res, 300));
-        const ev = new DragEvent('drop', { dataTransfer: new DataTransfer() });
-        ev.dataTransfer.setData('text/plain', JSON.stringify({ type: 'Item', uuid: src.uuid }));
-        await actor.sheet._onDrop(ev);
+        // The sheet's own drop path from the document on (a synthetic DOM drop never reaches Foundry's handler):
+        // SR3EActorSheet._onDropDocument → core _onDropItem, the code a real drag runs once the data is parsed.
+        await actor.sheet._onDropDocument({ target: actor.sheet.element }, src);
+        for (let i = 0; i < 20 && !actor.items.getName('Katana'); i++) await new Promise(res => setTimeout(res, 250));
         await new Promise(res => setTimeout(res, 500));
         await actor.sheet.close();
         return { want: src.img, got: actor.items.getName('Katana')?.img ?? null };

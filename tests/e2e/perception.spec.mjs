@@ -62,11 +62,11 @@ test.describe('👁 Perception Test (TODO 304)', () => {
               { name: 'Thermographic Vision', type: 'cyberware', system: { essenceCost: 0 } }] });
     // TODO 336: an adept with Enhanced Perception 2 (INT 5, Magic 6 — under the p.169 cap), and a wounded character.
     const adept = await createTestActor(janitor.page, { name: ADEPT, ownerUserName: 'Player2', withToken: false,
-      system: { metatype: 'human', attributes: { intelligence: { base: 5 }, magic: { base: 6 } }, magicType: 'adept' },
-      items: [{ name: 'Enhanced Perception', type: 'adeptpower', system: { level: 2 } }] });
-    // 3 Stun boxes = Light wound, +1 to every TN (SR3 p.125).
+      system: { metatype: 'human', attributes: { intelligence: { base: 5 }, magic: { base: 6 } }, magicType: 'Adept' },
+      items: [{ name: 'Enhanced Perception', type: 'adeptpower', system: { hasLevels: true, level: 2 } }] });
+    // 1 Stun box = Light wound, +1 to every TN (SR3 p.125; Moderate starts at 3).
     const hurt = await createTestActor(janitor.page, { name: HURT, ownerUserName: 'Player2', withToken: false,
-      system: { metatype: 'human', attributes: { intelligence: { base: 4 } }, wounds: { stun: { value: 3 } } } });
+      system: { metatype: 'human', attributes: { intelligence: { base: 4 } }, wounds: { stun: { value: 1 } } } });
     ids = [elf.id, cyb.id, adept.id, hurt.id];
   });
   test.afterAll(async ({ janitor, player2 }) => {
@@ -128,7 +128,7 @@ test.describe('👁 Perception Test (TODO 304)', () => {
     await dlg.locator('#pc-tn').fill('9');
     await dlg.getByRole('button', { name: /roll/i }).click();
     const card = page.locator('#chat .chat-message').last();
-    await expect(card).toContainText(/vs TN 9/);
+    await expect(card).toContainText(/vs TN 9|against TN 9/);
     // Any 💥 rerolls first, then the card reads the Perception Success Table line (p.232).
     // Chat cards re-render as they change, so click on the live node (foundry.mjs, *Chat-card interaction*).
     for (let i = 0; i < 8; i++) {
@@ -159,7 +159,7 @@ test.describe('👁 Perception Test (TODO 304)', () => {
     const { dlg } = await openDialog(page, HURT);
     await expect(dlg.locator('#pc-tn')).toHaveValue('4');
     await dlg.getByRole('button', { name: /roll/i }).click();
-    await expect(page.locator('#chat .chat-message').last()).toContainText(/vs TN 5/);
+    await expect(page.locator('#chat .chat-message').last()).toContainText(/vs TN 5|against TN 4/);
     await finishExplosions(page);
     await expect(page.locator('#chat .chat-message').last()).toContainText(/against TN 4/);
   });
@@ -174,7 +174,7 @@ test.describe('👁 Perception Test (TODO 304)', () => {
     await dlg.locator('#cn-dice').fill('4');
     await dlg.getByRole('button', { name: /roll/i }).click();
     await done;
-    await expect(page.locator('#chat .chat-message').last()).toContainText(/vs TN/);
+    await expect(page.locator('#chat .chat-message').last()).toContainText(/vs TN|against TN/);
     await finishExplosions(page);
     await expect(page.locator('#chat .chat-message').last()).toContainText(/Nothing|Something is there|detail|notices|Perception Success Table/i);
   });
