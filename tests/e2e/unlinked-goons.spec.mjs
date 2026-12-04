@@ -13,7 +13,7 @@
 import { test, expect } from './fixtures.mjs';
 import {
   fireAndForget, selectTarget, createTestActor, deleteActors, sweepTestActors, clearChatAll,
-  CHAT_LOG, clickNewestChatButton, setNewestChatField,
+  CHAT_LOG, clickNewestChatButton, setNewestChatField, answerDialog, newestCardId, setCardField, clickCardButton,
 } from './foundry.mjs';
 
 const SHOOTER = '__TEST Goon Shooter';
@@ -37,6 +37,40 @@ const goonState = page => page.evaluate(({ g, a, b }) => {
   return { sidebar: s(side), alpha: s(tok(a)), bravo: s(tok(b)) };
 }, { g: GOON, a: ALPHA, b: BRAVO });
 
+
+/** Force the faces `_rollWave` rolls on this page (karma-walks.spec.mjs's trick); `unforce` puts Math.random back. */
+const forceFaces = (page, faces) => page.evaluate(f => {
+  window.__sr3eForced = [...f];
+  if (!window.__sr3eRandom) {
+    window.__sr3eRandom = Math.random;
+    Math.random = function () {
+      if (window.__sr3eForced?.length && (new Error().stack ?? '').includes('_rollWave')) {
+        return (window.__sr3eForced.shift() - 1) / 6 + 0.01;
+      }
+      return window.__sr3eRandom.call(Math);
+    };
+  }
+}, faces);
+const unforce = page => page.evaluate(() => {
+  if (window.__sr3eRandom) { Math.random = window.__sr3eRandom; delete window.__sr3eRandom; }
+  delete window.__sr3eForced;
+}).catch(() => {});
+
+/** Alpha took something (either track); Bravo and the sidebar NPC took nothing. */
+const onlyAlpha = async (page, what) => {
+  await expect.poll(async () => { const a = (await goonState(page)).alpha; return a.phys + a.stun; },
+    { timeout: 20_000, message: `${what}: Alpha is hurt` }).toBeGreaterThan(0);
+  const st = await goonState(page);
+  expect(st.bravo, `${what}: Bravo is untouched`).toEqual({ phys: 0, stun: 0, prone: false, stunned: false });
+  expect(st.sidebar, `${what}: the sidebar NPC is untouched`).toEqual({ phys: 0, stun: 0, prone: false, stunned: false });
+};
+/** The newest `sel` button's payload ref (what `_payloadActorId` resolves). */
+const newestRef = (page, sel, key = 'targetActorId') => page.evaluate(({ s, k }) => {
+  const b = [...document.querySelectorAll(`#chat ${s}`)].at(-1);
+  const p = JSON.parse(b?.dataset.payload ?? '{}');
+  return p[k] ?? p.actorId ?? '';
+}, { s: sel, k: key });
+
 test.describe('unlinked goons keep their own wounds and statuses (TODO 260)', () => {
   test.describe.configure({ timeout: 300_000 });
   let created = [];
@@ -44,14 +78,21 @@ test.describe('unlinked goons keep their own wounds and statuses (TODO 260)', ()
   test.beforeEach(async ({ janitor }) => {
     await clearChatAll(janitor.page);
     await sweepTestActors(janitor.page);
-    const s = await createTestActor(janitor.page, { name: SHOOTER, ownerUserName: 'Player2', system: attrs(5),
+    const shooterSys = attrs(5);
+    shooterSys.attributes.magic = { base: 6 };
+    const s = await createTestActor(janitor.page, { name: SHOOTER, ownerUserName: 'Player2', system: shooterSys,
       items: [
         { name: 'Pistols', type: 'skill', system: { rating: 6, linkedAttribute: 'quickness' } },
+        { name: 'Unarmed Combat', type: 'skill', system: { rating: 8, linkedAttribute: 'strength' } },
+        { name: 'Sorcery', type: 'skill', system: { rating: 6, linkedAttribute: 'willpower' } },
+        { name: 'Manabolt', type: 'spell', system: { category: 'Combat', type: 'Mana', target: 'W',
+          drain: '(DL+1)', range: 'LOS', duration: 'Instant' } },
         { name: 'Test Pistol', type: 'firearm', system: { damage: '6S', category: 'HPist', mode: 'SS',
           ammunition: '15(c)', loadedAmmoType: 'regular', loadedRounds: 15, ready: true } },
       ], x: 1500, y: 2300 });
     const g = await createTestActor(janitor.page, { name: GOON, type: 'npc', ownerUserName: 'Player3',
-      system: attrs(1), withToken: false });
+      system: attrs(1), withToken: false,
+      items: [{ name: 'Unarmed Combat', type: 'skill', system: { rating: 1, linkedAttribute: 'strength' } }] });
     created = [s.id, g.id];
     const linked = await janitor.page.evaluate(async ({ id, a, b }) => {
       const actor = game.actors.get(id);
@@ -66,7 +107,15 @@ test.describe('unlinked goons keep their own wounds and statuses (TODO 260)', ()
     expect(linked, 'both goon tokens must be unlinked').toEqual([false, false]);
   });
 
-  test.afterEach(async ({ janitor }) => {
+  test.afterEach(async ({ janitor, player2, player3 }) => {
+    for (const p of [janitor.page, player2.page, player3.page]) await unforce(p);
+    await janitor.page.evaluate(async () => {
+      const before = window.__goonRegions;
+      delete window.__goonRegions;
+      const doomed = before ? game.scenes.active?.regions?.filter(r => !before.includes(r.id)).map(r => r.id) ?? [] : [];
+      if (doomed.length) await game.scenes.active.deleteEmbeddedDocuments('Region', doomed);
+      for (const app of foundry.applications.instances.values()) if (app.constructor.name === 'DialogV2') app.close();
+    }).catch(() => {});
     await deleteActors(janitor.page, created);
     created = [];
     await sweepTestActors(janitor.page);
@@ -153,5 +202,102 @@ test.describe('unlinked goons keep their own wounds and statuses (TODO 260)', ()
       return { phys: a.system.wounds.physical.value, stun: a.system.wounds.stun.value, statuses: [...a.statuses] };
     }, SHOOTER);
     expect(pc).toEqual({ phys: 0, stun: 0, statuses: [] });
+  });
+
+  test('melee: a lost exchange wounds Goon Alpha only', async ({ player2, player3, janitor }) => {
+    test.slow();
+    await fireAndForget(player2.page, `
+      const I = game.sr3e.SR3EItem; const a = game.actors.getName(${JSON.stringify(SHOOTER)});
+      await I.rollMeleeAttack(a, I._unarmedWeapon(a));`);
+    await selectTarget(player2.page, ALPHA);
+    await answerDialog(player2.page, /Called Shot/i, /confirm/i);
+    const w = dlg(janitor.page, /^GM — /);
+    await w.waitFor({ state: 'visible', timeout: 30_000 });
+    await w.locator('#gmm-atk-tn').fill('4');
+    await w.locator('#gmm-def-tn').fill('4');
+    // Every die a 5 at TN 4: the attacker's 8 hits beat the goon's 1, whoever's client resolves.
+    for (const p of [player2.page, player3.page, janitor.page]) await forceFaces(p, Array(40).fill(5));
+    await w.getByRole('button', { name: /set target numbers/i }).click();
+
+    const msgId = await newestCardId(player2.page, 'melee');
+    const card = `${CHAT_LOG} .message[data-message-id="${msgId}"] [data-twocorner="melee"]`;
+    await player2.page.locator(card).waitFor({ timeout: 20_000 });
+    await player3.page.locator(card).waitFor({ timeout: 20_000 });
+    await setCardField(player2.page, card, 'sr-melee-atk-pool', 0);
+    await clickCardButton(player2.page, card, '.sr-corner-submit-btn[data-role="attacker"]');
+    await setCardField(player3.page, card, 'sr-melee-def-pool', 0);
+    await clickCardButton(player3.page, card, '.sr-corner-submit-btn[data-role="defender"]');
+
+    await player3.page.locator(`${CHAT_LOG} .sr-soak-btn`).last().waitFor({ timeout: 30_000 });
+    for (const p of [player2.page, player3.page, janitor.page]) await unforce(p);
+    expect(await newestRef(player3.page, '.sr-soak-btn'), 'the melee result names the TOKEN').toMatch(/Token\./);
+    await clickNewestChatButton(player3.page, '.sr-soak-btn');
+    await player3.page.locator(`${CHAT_LOG} .sr-soak-roll-btn`).last().waitFor({ timeout: 30_000 });
+    await setNewestChatField(player3.page, 'sr-soak-body', 1);
+    await setNewestChatField(player3.page, 'sr-soak-cp', 0);
+    await forceFaces(player3.page, [2]);
+    await clickNewestChatButton(player3.page, '.sr-soak-roll-btn');
+    await player3.page.locator(`${CHAT_LOG} .sr-assign-damage-btn`).last().waitFor({ timeout: 30_000 });
+    await clickNewestChatButton(player3.page, '.sr-assign-damage-btn');
+    await onlyAlpha(janitor.page, 'melee');
+  });
+
+  test('grenade: a blast on Goon Alpha (Bravo out of range) wounds Alpha only', async ({ janitor }) => {
+    const gm = janitor.page;
+    test.skip(!(await gm.evaluate(() => game.users.activeGM?.isSelf)), 'the GM batch runs on the ACTIVE GM; this client is not it');
+    // Bravo well out of the blast.
+    await gm.evaluate(async b => { const t = canvas.scene.tokens.find(x => x.name === b);
+      await t.update({ x: t.x + 3000 }, { animate: false }); window.__goonRegions = canvas.scene.regions.map(r => r.id); }, BRAVO);
+    await forceFaces(gm, [5, 5, 5]);   // TN 4, three hits, nothing to explode
+    await fireAndForget(gm, `const t = canvas.scene.tokens.find(x => x.name === ${JSON.stringify(ALPHA)}).object;
+      const c = { x: t.center.x, y: t.center.y };
+      await game.actors.getName(${JSON.stringify(SHOOTER)}).rollPool(3, 4, '__TEST goon grenade', {
+        skipWoundMod: true, skipSustainMod: true, isWeaponRoll: true, isAoE: true,
+        aoeCenter: c, aoeRadius: 10, aoeThrowerCenter: { x: c.x - 300, y: c.y }, rawDamage: '10S',
+        damageBase: { power: 10, level: 'S', isStun: false } });`);
+    await gm.locator(`${CHAT_LOG} .sr-blast-npc-btn`).last().waitFor({ timeout: 30_000 });
+    await unforce(gm);
+    const targets = await gm.evaluate(() => {
+      const b = [...document.querySelectorAll('#chat .sr-blast-npc-btn')].at(-1);
+      return JSON.parse(b.dataset.payload).targets.map(t => ({ name: t.name, ref: t.actorId }));
+    });
+    expect(targets.map(t => t.name), 'only Alpha is caught').toEqual([ALPHA]);
+    expect(targets[0].ref, 'by its token uuid').toMatch(/Token\./);
+    await clickNewestChatButton(gm, '.sr-blast-npc-btn');
+    const batch = dlg(gm, /Damage Resistance for the NPCs/i);
+    await batch.waitFor({ state: 'visible', timeout: 20_000 });
+    await forceFaces(gm, [2]);
+    await batch.getByRole('button', { name: /Roll them all/i }).click();
+    await gm.locator(`${CHAT_LOG} .sr-blast-batch-card .sr-assign-damage-btn`).last().waitFor({ timeout: 30_000 });
+    await unforce(gm);
+    await clickNewestChatButton(gm, '.sr-blast-batch-card .sr-assign-damage-btn');
+    await onlyAlpha(gm, 'grenade');
+  });
+
+  test('spell: a Manabolt at Goon Alpha wounds Alpha only', async ({ player2, player3, janitor }) => {
+    test.slow();
+    await fireAndForget(player2.page, `
+      await game.actors.getName(${JSON.stringify(SHOOTER)}).items.getName('Manabolt').rollSpell();`);
+    await answerDialog(player2.page, /Cast Manabolt/i, /^next$/i);
+    await selectTarget(player2.page, ALPHA);
+    const willing = dlg(player2.page, /willing targets\?/i);
+    await willing.waitFor({ state: 'visible', timeout: 20_000 });
+    await willing.getByRole('button', { name: /^cast$/i }).click();
+    const w = dlg(janitor.page, /^GM — /);
+    await w.waitFor({ state: 'visible', timeout: 30_000 });
+    await w.locator('#sr-gm-tn').fill('2');
+    await w.getByRole('button', { name: /set target number/i }).click();
+    await answerDialog(player2.page, /Spell Pool/i, /confirm/i);
+
+    await player3.page.locator(`${CHAT_LOG} .sr-spell-soak-btn`).last().waitFor({ timeout: 30_000 });
+    expect(await newestRef(player3.page, '.sr-spell-soak-btn'), 'the spell card names the TOKEN').toMatch(/Token\./);
+    await clickNewestChatButton(player3.page, '.sr-spell-soak-btn');
+    await player3.page.locator(`${CHAT_LOG} .sr-spell-resist-roll-btn`).last().waitFor({ timeout: 30_000 });
+    await setNewestChatField(player3.page, 'sr-soak-pool', 1);
+    await forceFaces(player3.page, [2]);
+    await clickNewestChatButton(player3.page, '.sr-spell-resist-roll-btn');
+    await player3.page.locator(`${CHAT_LOG} .sr-assign-damage-btn`).last().waitFor({ timeout: 30_000 });
+    await clickNewestChatButton(player3.page, '.sr-assign-damage-btn');
+    await onlyAlpha(janitor.page, 'spell');
   });
 });
