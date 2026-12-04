@@ -4237,7 +4237,7 @@ Rigger X with two drones (A, B) linked as driver.
 3. Fire A's weapon (A on RCD, X jumped into B): a warning toast, and the attack card label ends **⚠ A is not the primary drone … (SR3 p.157)**. The roll still goes ahead on A's Pilot Rating.
 4. Set both drones to **RCD** (captain's chair) and fire A: **no** warning.
 
-## 🛒 Buy gear routes itself (TODO 317, branch `claude/buy-gear-e0d27f` — SR3 pp.272-273) — section number left for the coordinator
+## 114. 🛒 Buy gear routes itself (TODO 317, branch `claude/buy-gear-e0d27f` — SR3 pp.272-273)
 Automated: `npx playwright test buy-gear-route` (steps 1-4). Player2 owns a runner with ¥5,000 and a Fixer contact.
 1. Player2 opens the sheet: **🛒 Buy gear…** sits beside **👁 Perception** under the Condition Monitor; the Bio tab has no 🛒 button (🔧 Buy modded stays there).
 2. Click it: the dialog shows one routing line and **no** 🏪/🤝 radio. Name *Medkit*, ¥200, Legality *Legal* → "🏪 At the store", button **Buy at the store**.

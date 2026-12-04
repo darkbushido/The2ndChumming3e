@@ -10020,7 +10020,7 @@ reason about the choice). Feature, so a branch — not in the 0.9.2 patch (the m
 through a contact (with the "GM decides" note) — and a **mixed cart splits into two purchases**. The player sees one
 routing line, never the radio; the GM keeps it as an override for the whole cart. The contact card's 📝 Place order
 hand-off to `pendingWaits` is unchanged, for #318's calendar. Tests `legality` + mutants `legality-route-*`; e2e
-`buy-gear-route.spec.mjs`; TESTING.md "Buy gear routes itself".
+`buy-gear-route.spec.mjs`; TESTING.md §114.
 
 ## 319. 🛒 Forged Credstick [4] asked ¥1,000 — the level's price was not taken ✅ — fixed 80108bdc (Buy from an owned rated item took the base row's price; `GearSearch.openingFields`)
 
