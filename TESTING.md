@@ -421,21 +421,21 @@ On the active combatant's card: **Complex** (full width) + two **Simple** button
 ## Meet the contact — TODO 262 (`feature/meet-the-contact`)
 
 Needs a **full Foundry restart** (new `contact.npcUuid` field). With a portrait module active and without one:
-- [ ] GM: a contact linked to a Little Black Book archetype shows 🎲 on the Contacts tab; a player does not see it.
-- [ ] 🎲 opens the dialog: the book's metatype preselected, a face grid best match first, a name that fits the face.
-- [ ] Changing the metatype shows the amber "stats stay the book's …" line; 🎲 Seattle mix mostly rolls human.
-- [ ] Clicking a face rerolls the name (until the name is typed over); 🎲 beside the name rerolls it alone.
-- [ ] Cancel / Esc writes nothing. Create NPC makes a world actor with that name, picture, token art, metatype, gender.
-- [ ] The contact shows the face and new name to its player; clicking the face opens the NPC only for those who may see it.
-- [ ] A contact whose picture someone chose keeps it (the name still changes only if "Show on the contact" is ticked).
+- [x] GM: a contact linked to a Little Black Book archetype shows 🎲 on the Contacts tab; a player does not see it. · agent (mcp-api + Player2, Browser pane), 2026-12-04
+- [x] 🎲 opens the dialog: the book's metatype preselected, a face grid best match first, a name that fits the face. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (Dock Worker: troll preselected, exact dock-worker faces first)
+- [x] Changing the metatype shows the amber "stats stay the book's …" line; 🎲 Seattle mix mostly rolls human. · agent (mcp-api + Player2, Browser pane), 2026-12-04 — the line now reads "Stats are adjusted from the book's troll to dwarf (SR3 p.56): …" (Metatype Shift, TODO 272); 40 Seattle rolls: 24 human
+- [x] Clicking a face rerolls the name (until the name is typed over); 🎲 beside the name rerolls it alone. · agent (mcp-api + Player2, Browser pane), 2026-12-04
+- [x] Cancel / Esc writes nothing. Create NPC makes a world actor with that name, picture, token art, metatype, gender. · agent (mcp-api + Player2, Browser pane), 2026-12-04
+- [x] The contact shows the face and new name to its player; clicking the face opens the NPC only for those who may see it. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (Player2 sees face + name, no 🎲; the click only names the NPC — no permission)
+- [x] A contact whose picture someone chose keeps it (the name still changes only if "Show on the contact" is ticked). · agent (mcp-api + Player2, Browser pane), 2026-12-04
 - [ ] No portrait module active: no grid, the note says so, names still work, the NPC keeps the archetype's picture.
 
 **Fixes from play, 2026-10-25** (`claude/fix-meet-the-contact-1bc711`; packs need `npm run packs:install`, Foundry closed):
-- [ ] Create NPC from a pack archetype (e.g. Dock Worker): the world actor AND its prototype token carry the rolled name, not "Dock Worker".
-- [ ] Pick a metatype with few portraits (e.g. dwarf): the grid shows only that metatype (and its variants) — never another race.
-- [ ] Contacts tab → Link Archetype: the list shows ~16 rows (360px tall), not one collapsed row.
-- [ ] Drag a Mr. Johnson's contact onto a scene: the token has vision on and wears the dynamic ring.
-- [ ] Create a brand-new actor (any type) from the sidebar: its prototype token has vision on.
+- [x] Create NPC from a pack archetype (e.g. Dock Worker): the world actor AND its prototype token carry the rolled name, not "Dock Worker". · agent (mcp-api + Player2, Browser pane), 2026-12-04
+- [x] Pick a metatype with few portraits (e.g. dwarf): the grid shows only that metatype (and its variants) — never another race. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (dwarf: dwarf only)
+- [x] Contacts tab → Link Archetype: the list shows ~16 rows (360px tall), not one collapsed row. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (16 rows, 360px)
+- [x] Drag a Mr. Johnson's contact onto a scene: the token has vision on and wears the dynamic ring. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (token from the met NPC's prototype: sight on, ring on)
+- [x] Create a brand-new actor (any type) from the sidebar: its prototype token has vision on. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (vehicle)
 - [ ] 0.9.0 migration (after the bump; or `game.sr3e.SR3EMigrations.force()`): a world character/NPC whose prototype token was blind now sees; a token already placed on a scene with vision off stays off; vehicles unchanged.
 
 ## Legwork — TODO 268 (`feature/legwork`) — needs a live pass
