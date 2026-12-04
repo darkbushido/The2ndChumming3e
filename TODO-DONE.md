@@ -9407,6 +9407,16 @@ reads the Perception Success Table (p.232) and decides nothing. Rules `scripts/d
 p.231, for the planned GM "request a skill check" tool); dialog `scripts/SR3EPerception.js`; tests
 `tests/perception.test.mjs`; Foundry checklist TESTING.md §87.
 
+## 305. ✅ (209465fe) 🛡 Armour tab on the web gear designer — **requested 2026-11-19**
+
+**Audit 2026-12-02:** Built (e7b2a20c, 0e557e51, 1efb9477). Live check left: TESTING §94.
+
+Branch `claude/designer-armor-tab-29af84`. Pick armour (four chips), a mods shop (CC modifications + SR3 p.284 helmet
+options, one of each, levels in the cart), a price step; `GearDesign.assembleArmor` (armor-mods.mjs) prices it, and
+📥 Import design puts it on a character (mods inside, not worn) or in the world. Tests: `tests/armor-designer.test.mjs`.
+- [x] Live check in Foundry (TESTING.md checklist 94) and a preview of the page — walked 2026-12-03 by
+  `tests/e2e/designer-armor.spec.mjs` (5/5 live); how the page looks is on the maintainer's eye-check list.
+
 ## 316. ✅ Guide page: sample characters from every SR3 book — **requested 2026-11-22** · done de85e379
 
 A `guides/` page listing every archetype and sample character printed in the 3rd-edition books, by book. Maintainer's
