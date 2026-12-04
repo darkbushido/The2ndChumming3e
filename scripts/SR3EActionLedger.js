@@ -31,8 +31,19 @@ export class SR3EActionLedger {
     return ActionEconomy.ledgerFor(combatant?.getFlag?.(FLAG, KEY), SR3EActionLedger.phase(combatant?.parent));
   }
 
-  /** The active combatant, if it is this actor (linked by actor, or by token for an unlinked one). */
-  static activeFor(actor, combat = game.combat) {
+  /**
+   * The active combatant, if it is this actor (linked by actor, or by token for an unlinked one).
+   * ⚠ With no combat given, every started combat is searched, the viewed one first (TODO 381): `game.combat` is
+   * the combat THIS client is viewing, so with two encounters in the world a player looking at the other one
+   * had every action silently uncharged.
+   */
+  static activeFor(actor, combat) {
+    if (combat === undefined) {
+      const viewed = game.combat;
+      return SR3EActionLedger.activeFor(actor, viewed ?? null)
+        ?? (game.combats?.contents ?? []).filter(c => c !== viewed)
+          .map(c => SR3EActionLedger.activeFor(actor, c)).find(Boolean) ?? null;
+    }
     if (!actor || !combat?.started) return null;
     const cur = combat.combatant;
     if (!cur) return null;

@@ -2440,6 +2440,12 @@ Every test in `tests/e2e/action-ledger.spec.mjs` passed at `18cf7d8e`. At `9357a
 In the same runs Player2's page threw `Cannot use 'in' operator to search for 'turn' in undefined` several times. The `updateCombat` hooks in `scripts/sr3e.js` (`'turn' in changed`) are the candidates, but nothing in 08ce8569..c58b7125 touches them.
 Next: run the spec at `c58b7125` itself, capture Player2's stack, and if main fails too, bisect the merged branches.
 
+**Found (live, 2026-12-04):** main `c58b7125` without the 340 fix fails the same way (4 of 8), so this is not the 340 fix.
+- The `'in'` error is Foundry core's own: `CombatTracker._onRender` (foundry.mjs:139662) runs `"turn" in data` on a `renderData.find(...)` that finds nothing. That happens when the combat being updated is not the one this client views.
+- The same view mismatch drops charges: `SR3EActionLedger.activeFor` looked only at `game.combat`, so a player viewing another combat had their actions silently uncharged.
+- Fix on `claude/fix-reload-340`: with no combat given, `activeFor` tries every started combat, the viewed one first. Unit test in `action-economy`; mutant `ledger-only-viewed-combat`.
+- Still to show live: the spec passes with the fix. Also still to find: where the second combat came from (a leftover from another spec?).
+
 ### 📌 Notes & parked
 
 ### 📌 Notes & parked
