@@ -2499,25 +2499,25 @@ not 9 (SR3 p.111). Both now **5**; inert unless `SR3E.rangeTN` is undefined. Pin
 **Prerequisites:** a **full Foundry restart** (new `substances` actor field and new drug item fields),
 then `npm run packs:install` with Foundry closed so the rebuilt M&M drug pack reaches the install.
 
-- [ ] Compendium → M&M drugs: **one** Jazz, Kamikaze, Psyche, Long Haul, ACTH, Anabolic Steroids; no
-      "CS" or "Neurostun"; Kamikaze reads **5P**; CS/Tear Gas reads Speed *1 Combat Turn*.
-- [ ] Drag **Cram** onto a character → Gear tab → **💊** → a dose card (Dose 1, +1 Reaction, +1D6
+- [x] Compendium → M&M drugs: **one** Jazz, Kamikaze, Psyche, Long Haul, ACTH, Anabolic Steroids; no
+      "CS" or "Neurostun"; Kamikaze reads **5P**; CS/Tear Gas reads Speed *1 Combat Turn*. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
+- [x] Drag **Cram** onto a character → Gear tab → **💊** → a dose card (Dose 1, +1 Reaction, +1D6
       Initiative for 12 − Body hours) and a roll card *Willpower (4)* with the **unaugmented** dice.
-      The Attributes tab: Reaction up by 1 with a live chip naming Cram; Initiative dice +1.
-- [ ] A player rolls it; with 0 successes the result card offers **✔ Mark addicted** → the record reads
-      Addiction 5M• and *addicted*. The GM can change Dice/TN on the roll card; a player cannot.
-- [ ] **⏳ Wears off** → the crash card (Moderate Stun for the same duration), the tolerance roll card
+      The Attributes tab: Reaction up by 1 with a live chip naming Cram; Initiative dice +1. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs` (through `SR3EDrugs.take`, not a drag)
+- [x] A player rolls it; with 0 successes the result card offers **✔ Mark addicted** → the record reads
+      Addiction 5M• and *addicted*. The GM can change Dice/TN on the roll card; a player cannot. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
+- [x] **⏳ Wears off** → the crash card (Moderate Stun for the same duration), the tolerance roll card
       *Body (2)*; the Reaction chip is gone; Stun modifiers show as Moderate while crashing; **✔ Crash
-      over** clears them.
-- [ ] Take Cram four more times → on the 5th dose the dose card says *Edge reached* and a Willpower (5)
-      card appears (only if not already addicted).
-- [ ] Addicted: **⛓ No fix** → *Forced withdrawal +3*; every roll card label reads *Drugs +3*; the
-      Stun modifier is Moderate with an empty Stun track. **⏭ A day passes** lowers the rating by 1.
-- [ ] **🎲 Kick it** → Willpower vs current + 1; success offers **✔ Begin withdrawal** (+2); a dose
-      taken during withdrawal says *Relapse* and raises the rating by 1.
-- [ ] **Jazz** → Quickness +2 (and Reaction with it); wears off → a **🩸 Resist 8L Stun** button → the
-      soak card shows *armour does not apply*.
-- [ ] A second player cannot press another character's ✔ buttons or 🎲 (greyed with a reason).
+      over** clears them. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
+- [x] Take Cram four more times → on the 5th dose the dose card says *Edge reached* and a Willpower (5)
+      card appears (only if not already addicted). — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
+- [x] Addicted: **⛓ No fix** → *Forced withdrawal +3*; every roll card label reads *Drugs +3*; the
+      Stun modifier is Moderate with an empty Stun track. **⏭ A day passes** lowers the rating by 1. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs` (a day at the base rating ends the addiction: 5M• → 4M)
+- [x] **🎲 Kick it** → Willpower vs current + 1; success offers **✔ Begin withdrawal** (+2); a dose
+      taken during withdrawal says *Relapse* and raises the rating by 1. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
+- [x] **Jazz** → Quickness +2 (and Reaction with it); wears off → a **🩸 Resist 8L Stun** button → the
+      soak card shows *armour does not apply*. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
+- [x] A second player cannot press another character's ✔ buttons or 🎲 (greyed with a reason). — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
 
 ## 40. The action ledger (TODO 48, `feature/action-economy`)
 
@@ -3286,9 +3286,9 @@ owned by a player. JS only — reload the tabs, no restart.
       "No karma for <NPC> — an NPC carries no karma fields" and cites SR3 p.242.
 - [x] The troll's 📒 Ledger has four lines: Good Karma +24, **Total Karma +25 (0 → 25)**, Nuyen +¥100, Karma Pool +1.
 - [ ] By eye: the NPC's Resources row (Nuyen, ± Funds…, 🛒 Buy gear…) lays out sensibly without the karma boxes.
-- [ ] `game.sr3e.SR3EMigrations.force()` on a character whose Karma Pool was burned (a "Karma Pool" ledger line with a
+- [x] `game.sr3e.SR3EMigrations.force()` on a character whose Karma Pool was burned (a "Karma Pool" ledger line with a
       negative change) leaves the Pool where it is; the migration's own ledger lines, if any, read "Migration 0.x.y: …",
-      not "By hand".
+      not "By hand". — ✅ 2026-12-03, `tests/e2e/karma-seat.spec.mjs`
 
 ## 72. Buy gear — the card remembers, the store, one item per level (bugs reported 2026-10-25, SR3 pp.272-273)
 
@@ -3347,10 +3347,10 @@ JS only — no restart.
 Needs Foundry running with a Little Black Book archetype in an Actor compendium; a portrait module is optional (walk it once with, once without).
 
 - [x] **Meet the contact shifts the stats.** Open Meet the contact on an ork archetype (e.g. Dock Worker if a troll). Pick **Human**: the amber line reads "Stats are adjusted from the book's ork to human (SR3 p.56): Body 9 → 6, …". Create NPC: the sheet shows those numbers, metatype Human, Essence and skills unchanged, and a notification repeats the changes. Picking the book's own metatype shows no amber line and changes nothing. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs (SWAT ork → human; the notification not asserted)`
-- [ ] **Caps and floor.** Make a human Face-type NPC an ork or troll and check no attribute exceeds round(limit × 1.5) from the Racial Attribute Limit Table (p.245) and none is below 1.
-- [ ] **Traits follow the metatype.** On a troll made from a human archetype: Body shows the dermal-armour +1 (derived), melee Reach has +1, and the vision line says thermographic. Switch the same actor to human by hand: all three go.
+- [x] **Caps and floor.** Make a human Face-type NPC an ork or troll and check no attribute exceeds round(limit × 1.5) from the Racial Attribute Limit Table (p.245) and none is below 1. — ✅ 2026-12-03, `tests/e2e/metatype-shift.spec.mjs` (Mercenary and Human Ghoul made trolls)
+- [x] **Traits follow the metatype.** On a troll made from a human archetype: Body shows the dermal-armour +1 (derived), melee Reach has +1, and the vision line says thermographic. Switch the same actor to human by hand: all three go. — ✅ 2026-12-03, `tests/e2e/metatype-shift.spec.mjs` (the Mercenary's cybereyes removed first — they replace racial vision)
 - [x] **Make a Generic NPC.** GM: Actors tab → right-click an NPC → **Make Generic NPC…** (also `game.sr3e.SR3EGenericNpc.create({ archetypeUuid })` for a compendium archetype). Dialog: Seattle mix is preselected; typing in a race box switches to Custom. Confirm: the actor's prototype token is **unlinked**, numbered, ring and vision on; `actor.getFlag('The2ndChumming3e','genericNpc')` holds the mix; the actor is **not** a template (it appears in target lists). — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs (through `SR3EGenericNpc.create`; the context-menu entry not clicked)`
-- [ ] **Each token is a person.** Drag 10+ tokens onto a scene (GM client, the active GM). Open several: their metatypes differ (roughly 2 in 3 human with the Seattle mix), stats are the book's shifted for that race, and with a portrait module each has a face of its race whose job matches the archetype. With no portrait module the stats still vary and the token keeps the prototype art.
+- [x] **Each token is a person.** Drag 10+ tokens onto a scene (GM client, the active GM). Open several: their metatypes differ (roughly 2 in 3 human with the Seattle mix), stats are the book's shifted for that race, and with a portrait module each has a face of its race whose job matches the archetype. With no portrait module the stats still vary and the token keeps the prototype art. — ✅ 2026-12-03, `tests/e2e/metatype-shift.spec.mjs` (15 tokens, no portrait module; the faces by eye are left to the maintainer)
 - [x] **The sidebar actor is untouched** (still the book's race and numbers), and wounding one token does not wound the others or the sidebar actor (TODO 260). — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
 - [x] **A custom mix** of `troll 1` makes every token a troll; a linked copy of the actor is not rolled. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
 - [ ] Reload the GM tab after pulling this branch (a stale GM client will not roll — the hook runs on the client that creates the token).
@@ -4074,12 +4074,12 @@ Rules: `scripts/data/modded-buy.mjs` (`tests/modded-buy.test.mjs`, two mutants).
       and linked to the buyer.
 
 ## 99. 🗂 One Characters compendium (TODO 314, 0.9.1 — needs a FULL Foundry restart: `system.json` changed)
-- [ ] Compendium sidebar: no "Example Characters" folder; **Characters** holds one pack "Shadowrun 3rd — Characters".
-- [ ] Open it: six folders (Street Fighters 5 · Magic 5 · Matrix & Tech 2 · Riggers 2 · Face & Legwork 2 · Opposition (GM) 4); nothing loose.
-- [ ] Open Corporate Security Human: sheet loads, art is the default silhouette, items present.
-- [ ] A world copy made before the update (`_stats.compendiumSource` …sr3e-example-characters…): after load,
-      `game.actors.getName('Mercenary Human')._stats.compendiumSource` ends `sr3e-sr3-archetypes.Actor.<id>`; no console errors.
-- [ ] Re-run `game.sr3e.SR3EMigrations.force()` — nothing changes (idempotent).
+- [ ] Compendium sidebar: no "Example Characters" folder; **Characters** holds one pack "Shadowrun 3rd — Characters". ⚠ Fails in `test-shadowrun` (made before 0.9.1): the pack sits in the old "Sample Characters" folder and an empty "Example Characters" stays — TODO 345.
+- [x] Open it: six folders (Street Fighters 5 · Magic 5 · Matrix & Tech 2 · Riggers 2 · Face & Legwork 2 · Opposition (GM) 4); nothing loose. — ✅ 2026-12-03, `tests/e2e/characters-pack.spec.mjs`
+- [x] Open Corporate Security Human: sheet loads, art is the default silhouette, items present. — ✅ 2026-12-03, `tests/e2e/characters-pack.spec.mjs`
+- [x] A world copy made before the update (`_stats.compendiumSource` …sr3e-example-characters…): after load,
+      `game.actors.getName('Mercenary Human')._stats.compendiumSource` ends `sr3e-sr3-archetypes.Actor.<id>`; no console errors. — ✅ 2026-12-03, `tests/e2e/characters-pack.spec.mjs` (driven by `force()`)
+- [x] Re-run `game.sr3e.SR3EMigrations.force()` — nothing changes (idempotent). — ✅ 2026-12-03, `tests/e2e/characters-pack.spec.mjs`
 
 ## 96. 💣 Underbarrel grenade launcher — nothing smaller than an assault rifle (house rule 2026-11-19; SR3 p.277; ledger `rules/weapons.md#210`)
 Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Accessories, modFor weapon, Mount: Under) — no pack ships one.

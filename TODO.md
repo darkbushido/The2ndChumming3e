@@ -29,22 +29,22 @@ programming calculator ([#322](TODO-DONE.md#322), [#323](TODO-DONE.md#323)), vis
 drone ([#237](TODO-DONE.md#237)). **Before the release:** the 0.10.0 rules check (TODO 121), release notes for the new
 features, TODO 316's ✅, and the live checks left in [#93](TODO-DONE.md#93).
 
-**Still open from 0.6:** [#47](TODO-DONE.md#47) · [#48](TODO-DONE.md#48) · [#49](#49) · [#18](#18) · [#124](#124) (waiting on the live
+**Still open from 0.6:** [#47](TODO-DONE.md#47) · [#48](TODO-DONE.md#48) · [#49](#49) · [#18](#18) · [#124](TODO-DONE.md#124) (waiting on the live
 check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the maintainer's last release steps).
 
 ## Contents
 
-**93 open.** 249 done — see [TODO-DONE.md](TODO-DONE.md).
+**93 open.** 252 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil |
-| 🪄 Spells & drugs | [124](#124) Drug rules — addiction, tolerance and effects<br>[297](#297) The Vehicle Designer as a shop — a wizard with cards, art and a mod shelf<br>[311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137) |
+| 🪄 Spells & drugs | [297](#297) The Vehicle Designer as a shop — a wizard with cards, art and a mod shelf<br>[311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[185](#185) Bioware and cyberware: an icon that shows what the implant is<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[298](#298) Web gear designer on GitHub Pages — weapons first, imports into Foundry<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
-| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[260](#260) Unlinked NPC tokens share wounds and statuses through their sidebar actor<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[272](#272) Metatype Shift — Meet the contact restates the stats for the chosen race<br>[273](#273) Race-agnostic generic NPCs<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[329](#329) The sample Combat Decker ships with no deck equipped<br>[330](#330) The Combat Mage's Manaball and Powerball carry no Exclusive limit<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount, and the owned-copy steps — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[335](#335) Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)<br>[336](#336) Perception: the dice and wound steps — remainder of [#304](TODO-DONE.md#304)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[339](#339) Vehicle Designer cart: an over-maximum level shows "no design cost" instead of the real reason<br>[340](#340) A reload with ammunition tracking off charges no action<br>[341](#341) Take Aim across Combat Phases — remainder of [#48](TODO-DONE.md#48)<br>[342](#342) Ready Weapon remainders — remainder of [#47](TODO-DONE.md#47) |
+| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[273](#273) Race-agnostic generic NPCs<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[329](#329) The sample Combat Decker ships with no deck equipped<br>[330](#330) The Combat Mage's Manaball and Powerball carry no Exclusive limit<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount, and the owned-copy steps — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[335](#335) Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)<br>[336](#336) Perception: the dice and wound steps — remainder of [#304](TODO-DONE.md#304)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[339](#339) Vehicle Designer cart: an over-maximum level shows "no design cost" instead of the real reason<br>[340](#340) A reload with ammunition tracking off charges no action<br>[341](#341) Take Aim across Combat Phases — remainder of [#48](TODO-DONE.md#48)<br>[342](#342) Ready Weapon remainders — remainder of [#47](TODO-DONE.md#47)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[345](#345) An existing world keeps the old character-pack folders after 0.9.1 (provisional number) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
@@ -613,55 +613,6 @@ costs nothing. **Wanted:** read R3R's vehicle-weapon firing rules (modes, recoil
 roll the same recoil, mount and all. The maintainer chose to keep it out of the mounts slice (2026-10-27).
 
 ### 🪄 Spells & drugs
-
-## 124. Drug rules — addiction, tolerance and effects — **built 2026-09-15 on `feature/drug-rules`**
-
-**Audit 2026-12-02:** Built (d3d89a21, bc3ec330, e31c6db1). Live check left: TESTING §39. The book-vs-book questions above are still unanswered.
-
-> **Built** (0.6 feature, not yet merged). See CLAUDE.md → *Drugs*. Addiction, tolerance, Edge,
-> fixes, the monthly test, kicking, withdrawal/forced/recovery and relapse (M&M pp.108-110); effects
-> and crashes for the drugs whose text gives numbers (pp.117-123); a standing TN that rides with
-> sustaining everywhere; the M&M drug pack rebuilt as one item per drug. Live check: TESTING.md §39.
->
-> **For the maintainer — the book disagrees with itself or is silent:**
-> 1. **Voluntary withdrawal's example vs its rule (p.110).** The rule drops the rating 1 per two
->    days *to the base*; the example gives Twitch (13, base 4) *"26 days (2 x 13)"*. The rule is
->    implemented (18 days); the forced example (14 − 4 = 10) agrees with it.
-> 2. **Kicking with two addictions (p.109).** "+4 if both" names one Addiction Rating; Jazz has two
->    (4M/5P). The higher is used; the card's TN is editable.
-> 3. **Withdrawal's "+2 to all his target numbers" (p.110)** is given sustaining's scope — every test
->    but Damage Resistance. The book does not say whether the soak takes it.
-> 4. **Drug pain resistance with the adept power** takes the larger, not the sum (unstated).
-> 5. **Cram's crash, "Moderate Stun damage for an equivalent duration" (p.122)**, is modelled as a
->    Moderate wound's modifier that ends with the crash, not boxes ticked on the track.
-> 6. **Addiction tests take no wound or sustaining modifier** — the TN is the rating p.108 names.
-> 7. **Pack corrections made from the book** (reported by `tools/fix-mm-drugs.mjs`): Kamikaze 4P → 5P
->    (the M&M item carried SR2's rating), CS Speed/Vector un-swapped, nine availabilities that were
->    another column's value, Novocoke → Novacoke.
-
-**Request (maintainer):** *"add … another for drug implementation."*
-
-**Today:** `drug` is a **reference-only** item type (`DrugData`: category, addiction, tolerance,
-effect, speed, vector, availability, cost, street index, notes). 48 drugs ship in four packs
-(`sr3e-mm-drugs` 40 · `sr3e-st-drugs` 3 · `sr3e-tal-drugs` 3 · `sr3e-sota-drugs` 2), plus the
-default-book gear branch's `sr3e-sr2-drugs` / `sr3e-sr3-drugs` and M&M's merged listings. The actor
-sheet lists drugs; **nothing rolls or applies anything.**
-
-**What the books define — audit first, quoting each page:**
-- **Effects** with game numbers, e.g. M&M: Kamikaze (+1 Quickness, +2 Strength, +1 Willpower, +1D6
-  Initiative, p.119), Zen (+1 Willpower, −2 Reaction, p.122), Deepweed (+1 Willpower, p.123), Laés
-  (a Body (6) Test against memory loss); SR3 core's toxins and compounds.
-- **Onset (Speed), duration, and the crash** after it wears off.
-- **Addiction and Tolerance** — the Addiction ratings (`2M`, `4M+3P`, `5M/5P` — Mental/Physical)
-  and the tests they drive.
-- **Toxin resistance** — already partly modelled: the `toxin` situational bonus (Body Control,
-  Nephritic Screen, a dwarf's +2) on the attribute-roll dialog (TODO 98).
-
-**Shape it would take** (a feature — a branch, the minor version): a "💊 Take" action on a drug item
-that applies its effects as a timed boost (the Adrenal Pump's `augmentations` pattern: rolled
-duration, counted down on the round hook, a crash card on expiry), a resistance/addiction roll card
-in the healing helper's style, and the effects as data on the item rather than parsed from prose.
-Effects offered and applied only on a click — nothing automatic, per the design ethos.
 
 ## 297. The Vehicle Designer as a shop — a wizard with cards, art and a mod shelf — **requested 2026-11-08**
 
@@ -2171,31 +2122,6 @@ internal and Smartlink-2 Modification, Internal (whose price is #276's open ques
 and the two internal smartgun items (priced per Q10). **Dropped:** the variant renames and the folders by mount. **Still open:**
 filling `mount` into the packs from the book's column (today the description's "Mount:" line carries it, which `mountsOf` reads).
 
-## 260. Unlinked NPC tokens share wounds and statuses through their sidebar actor — **reported in play, 2026-10-24**
-
-**Audit 2026-12-02:** Fixed (216fe433, `actor-ref.mjs`); the one-off clean-up tool IS built (66efba26, `SR3ENpcReset.js`, `tests/npc-reset.test.mjs`). Live check left: the two-goon check above.
-
-Observed (the maintainer): "Mark prone should only do the token on the map. That explains why when I drag an actor
-onto the map it has previous statuses applied." **Reproduced in `test-shadowrun`:** two unlinked tokens of one NPC;
-assigning 3 wounds to Goon A through the card's path left the sidebar NPC, Goon A **and Goon B** at 3; Mark prone
-made all three prone. Through Goon A's own token uuid, only Goon A changed.
-**Cause:** card payloads carry `actorId`, and a synthetic token actor has the SAME id as its sidebar actor, so
-`game.actors.get(actorId)` / `SR3EQuery.resolve(actorId)` reach the sidebar actor, whose data every unlinked token
-inherits. Affects at least: Assign the wound (soak result), Mark prone (Knockdown, failed charge), Mark stunned
-(shock), Knockdown's target; likely more (~60 `actorId:` payloads in SR3EActor.js). A bug fix, on `main`.
-
-**Fixed in 216fe433 (2026-10-24), not yet walked live** (Foundry was down): `actorRef`/`actorFrom`
-(`scripts/data/actor-ref.mjs`), 94 payload writers, every `game.actors.get` read, token-per-row target dialogs,
-spell AoE dedupe, the auto-defeated hook. Tests `actor-ref` (ratchet), `targeting`; 2 mutants.
-**Live 2026-12-03, ranged path** (`tests/e2e/unlinked-goons.spec.mjs`): a shot at one unlinked goon wounded the
-sidebar NPC and its other copy, because `rollWeapon` still carried `targetActorId` and its own `actorId` as bare
-ids. Fixed on `claude/e2e-combat-ba6c1b` (9073f421; the `…ActorId = x.id` assignment form is now ratcheted, mutant
-`actor-ref-rollweapon-bare-target`). After the fix the wound, Mark prone and Mark stunned land on that goon only,
-and the PC is unchanged. Melee, grenade and spell were not driven.
-**Still to do before closing:** (1) the live check — two unlinked goons; ranged, melee, grenade and spell damage plus
-Mark prone / Mark stunned land on one goon only; a PC is unchanged; (2) the maintainer's call on a one-off GM tool to
-clear wounds and statuses that sidebar NPCs already collected this way (built in 66efba26, `SR3ENpcReset.js`).
-
 ## 262. Meet the contact — a name and a face for a Little Black Book archetype — **requested 2026-10-24**
 
 **Audit 2026-12-02:** Built (db2cfcf3; fixes from play 546c109c). Live check left: TESTING "Meet the contact".
@@ -2246,22 +2172,10 @@ anywhere. To settle with the maintainer:
 ⚠ **The stopgap until then:** the Legwork dialog lets the GM pick the Level (1/2/3), defaulted from Loyalty capped at
 3 (`Legwork.levelFromLoyalty`, `scripts/data/legwork.mjs`) — the maintainer's call, 2026-10-25.
 
-## 272. Metatype Shift — Meet the contact restates the stats for the chosen race — **requested 2026-10-25**
-
-**Audit 2026-12-02:** Built (88436981, 7868b18b). Live check left: TESTING §74.
-
-The book's metatype was an example but the stat block stayed the book's race. Rule (the maintainer, 2026-10-25):
-subtract the book race's modifiers, add the new race's (Racial Modifications Table, SR3 p.56), cap at the racial
-maximum (p.245), never below 1; Essence and skills unchanged; metavariants out of scope.
-
-**Built (branch `claude/metatype-shift-c4c21d`):** `scripts/data/metatype-shift.mjs` (pure), applied by
-`SR3EMeetContact` after the NPC is created; the amber line says what was adjusted. `tests/metatype-shift.test.mjs`.
-Troll dermal armour, troll Reach and racial vision already follow `system.metatype`. **Not modelled:** a dwarf's
-+2 Body against disease and toxins (p.56, TODO 98). Live check: TESTING.md §74.
-
 ## 273. Race-agnostic generic NPCs — **requested 2026-10-25**
 
 **Audit 2026-12-02:** Built (88436981, `generic-npc.mjs`). Live check left: TESTING §74.
+**Live 2026-12-03:** 15 Seattle-mix tokens vary by race and keep the prototype art with no portrait module (`tests/e2e/metatype-shift.spec.mjs`); Make Generic, the untouched sidebar actor and a custom mix by `npcs.spec.mjs`. **Left:** with a portrait module, each token's face matches its race and job — by eye, the maintainer's module.
 
 An archetype marked *Generic* (Actor Directory → right-click → Make Generic NPC…, or
 `game.sr3e.SR3EGenericNpc.create({ archetypeUuid })`) rolls a race from its mix (Seattle mix by default, or a custom
@@ -2376,6 +2290,11 @@ role folders (Street Fighters · Magic · Matrix & Tech · Riggers · Face & Leg
 `book: sr3` gate (the old pack had none) — acceptable, but say so if a GM ever hides the core book; and
 `rawdata`/audit ledgers still name the old pack (history, left as is).
 
+**Live 2026-12-03** (`tests/e2e/characters-pack.spec.mjs`, after a full restart): one pack, six role folders with the
+right counts and nothing loose, Corporate Security Human loads with the silhouette and its items, a world copy from the
+old pack is re-pointed by the migration and a second `force()` changes nothing. **Left:** §99's sidebar box fails in an
+existing world — [#345](#345).
+
 ## 315. Blood spirits — summon them (MitS p.133-134) — **requested 2026-11-20, provisional**
 
 **Audit 2026-12-02:** Built (32d533f3, b3c31c3d). Live check left: TESTING "Blood spirits".
@@ -2424,6 +2343,7 @@ vehicle figures taken from OCR alone (seats, sidecars, turrets, Anti-Theft, Amph
 Remainder of [#267](TODO-DONE.md#267) (Karma for NPCs, the Pool in Resources, undoing an award, the Hand of God), closed
 on c28cd56c's live walk. Not walked: step 3 from **Player2's** seat — a character's Bio → Resources shows "Karma Pool L / S"
 read-only, and the award summary is read-only and unnamed for a player. TESTING §71's two open boxes.
+**Live 2026-12-03** (`tests/e2e/karma-seat.spec.mjs`): from Player2's seat the Bio → Resources "Karma Pool L / S" is read-only and unnamed and a typed value never reaches the actor, → Attributes switches tabs, an NPC shows its Pool without Good/Total Karma; `force()` leaves a burned Pool alone (§71 box ticked). **Left:** §71's by-eye box — the NPC's Resources row layout.
 
 ## 329. The sample Combat Decker ships with no deck equipped — **found by the e2e visual specs, 2026-12-03**
 
@@ -2520,8 +2440,50 @@ charged. Design notes are in #48's "Take Aim" section. A feature: on a branch.
 Readying throwing weapons in batches (½ Quickness per action, SR3 p.107) is only a tooltip: the stack is one item.
 Quick-drawing two guns (+2 each) is tracked on [#49](#49).
 
+## 343. Drug rules — the book-vs-book questions for the maintainer (provisional number) — **split from #124, 2026-12-03**
+
+[#124](TODO-DONE.md#124)'s build is walked live (`tests/e2e/drugs.spec.mjs`); these calls it made where M&M pp.108-123
+disagree with itself or are silent remain the maintainer's. Each is implemented as stated; a ruling either confirms it
+or becomes a fix.
+
+> **For the maintainer — the book disagrees with itself or is silent:**
+> 1. **Voluntary withdrawal's example vs its rule (p.110).** The rule drops the rating 1 per two
+>    days *to the base*; the example gives Twitch (13, base 4) *"26 days (2 x 13)"*. The rule is
+>    implemented (18 days); the forced example (14 − 4 = 10) agrees with it.
+> 2. **Kicking with two addictions (p.109).** "+4 if both" names one Addiction Rating; Jazz has two
+>    (4M/5P). The higher is used; the card's TN is editable.
+> 3. **Withdrawal's "+2 to all his target numbers" (p.110)** is given sustaining's scope — every test
+>    but Damage Resistance. The book does not say whether the soak takes it.
+> 4. **Drug pain resistance with the adept power** takes the larger, not the sum (unstated).
+> 5. **Cram's crash, "Moderate Stun damage for an equivalent duration" (p.122)**, is modelled as a
+>    Moderate wound's modifier that ends with the crash, not boxes ticked on the track.
+> 6. **Addiction tests take no wound or sustaining modifier** — the TN is the rating p.108 names.
+> 7. **Pack corrections made from the book** (reported by `tools/fix-mm-drugs.mjs`): Kamikaze 4P → 5P
+>    (the M&M item carried SR2's rating), CS Speed/Vector un-swapped, nine availabilities that were
+>    another column's value, Novocoke → Novacoke.
+
+## 344. The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number) — **split from #260, 2026-12-03**
+
+Before [#260](TODO-DONE.md#260)'s fix, wounds and statuses given to an unlinked token landed on its sidebar NPC, so
+every new token dragged out carries them. `SR3ENpcReset.js` (66efba26, `tests/npc-reset.test.mjs`) clears them. The
+maintainer's call: whether it ships as a GM tool, how it is reached, and whether to run it once on the play world.
+
+## 345. An existing world keeps the old character-pack folders after 0.9.1 (provisional number) — **found by the e2e §99 walk, 2026-12-03**
+
+In `test-shadowrun`, after the 0.9.1 full restart, `core.compendiumConfiguration` still puts `sr3e-sr3-archetypes` in
+the world's old **"Sample Characters"** folder (under Reference), and an empty **"Example Characters"** folder remains.
+`system.json`'s `packFolders` ("Characters") only seed a world that has no folders yet, so TESTING §99's first box
+fails for every world made before the change. Likely fix: a 0.9.1-era migration (GM, once) that moves the pack's
+`compendiumConfiguration.folder` to the manifest's "Characters" folder and deletes the Example/Sample Characters
+folders if they are empty — the maintainer's call whether to touch world folders at all. `tests/e2e/characters-pack.spec.mjs`
+tracks it with `test.fail` — remove that line when fixed.
+
+### 📌 Notes & parked
+
 ### 📌 Notes & parked
 
 ### 📌 Notes & parked
 
 ### 📌 Notes & parked
+
+### Split off from the e2e walks, 2026-12-03
