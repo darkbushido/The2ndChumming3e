@@ -10206,7 +10206,32 @@ the maintainer (grilling, 2026-11-30/12-01):
 - Everything stays an editable default; nothing is applied.
 - Rules in `scripts/data/` (pure, tested, mutated); a TESTING.md checklist for the canvas look and the dialogs.
 
+## 329. ✅ The sample Combat Decker ships with no deck equipped — **found by the e2e visual specs, 2026-12-03** — `7bcff27a`
+
+`sr3e-sr3-archetypes` → Combat Decker has `equippedCyberdeck: ""`, so the CMT Avatar is carried, not equipped, and the
+derived Hacking Pool is blank. TESTING §75 and §76 expect **7** under Defragged and **4** under Orthodox (SR3 p.207, MDF p.11).
+Fix in `tools/build-core-archetypes.mjs` (set the deck's id), rebuild the pack, and decide whether owned copies need a
+migration. `tests/e2e/core-archetypes.spec.mjs` tracks it with `test.fail` — remove that line when fixed.
+
+## 330. ✅ The Combat Mage's Manaball and Powerball carry no Exclusive limit — **found by the e2e visual specs, 2026-12-03** — `7bcff27a`
+
+TESTING §75 says both "say *Exclusive*", but in the pack neither the name nor `limitExclusive` marks them. Check the
+sample's printed spell list (SR3 p.67 and the record sheet p.326) — the maintainer's call if the book is unclear —
+then set `limitExclusive` in `tools/data/core-archetypes.mjs`. Tracked by `test.fail` in `tests/e2e/core-archetypes.spec.mjs`.
+
 ## 336. ✅ Perception: the dice and wound steps — remainder of [#304](#304)
 
 TESTING §89's open boxes: an adept's Enhanced Perception dice (hover names the power), a wounded character's roll adding
 the wound modifier, and 🔍 Concealment's Perception Test still reading its success line.
+
+## 346. ✅ Sample riggers ship with no active VCR — `32d4e9de`
+
+Found by `tests/e2e/core-archetypes.spec.mjs` (TESTING §75): the Drone and Vehicle Rigger carry their rig, but
+`system.activeVCRItemId` is blank, so `derived.vcrRating` is 0 and the rigged Reaction / Control Pool read as unrigged.
+Set it in `tools/build-core-archetypes.mjs` (like 329's deck) plus a blanks-only migration; drop the spec's `test.fail`.
+
+## 347. ✅ The ultrasound range field doesn't reach the token — `32d4e9de`
+
+Found by `tests/e2e/token-senses.spec.mjs` (TESTING §93): the HUD field saves `flags.ultrasoundRange`, but
+`detectionUpdate` (`scripts/data/token-senses.mjs`) prefers the token's prior range over the new one, so the
+detection range stays 50. Decide which wins (a GM-edited token range vs the field) and drop the spec's `test.fail`.
