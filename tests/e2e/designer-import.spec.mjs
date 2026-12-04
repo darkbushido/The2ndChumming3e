@@ -68,6 +68,7 @@ test.describe('the web designer\'s links imported into Foundry (TODO 298)', () =
     await settled(page);
     await root.locator('[data-add-mod]').first().click();
     await settled(page);
+    const modName = (await root.locator('.vd-cart-name').first().innerText()).trim();   // the cart is on step 4 only
     await root.locator('.vd-name').fill(VEHICLE);
     await root.locator('.vd-name').press('Tab');
     await settled(page);
@@ -77,7 +78,6 @@ test.describe('the web designer\'s links imported into Foundry (TODO 298)', () =
     const dp = await chip('Design Pts').innerText();
     const cost = await chip('Cost').innerText();
     const chassis = await chip('Chassis').innerText();
-    const modName = (await root.locator('.vd-cart-name').first().innerText()).trim();
     const link = await designLink(page);
     await ctx.close();
 
@@ -98,7 +98,7 @@ test.describe('the web designer\'s links imported into Foundry (TODO 298)', () =
 
     const made = await p2.waitForFunction(n => {
       const a = game.actors.find(x => x.type === 'vehicle' && x.name === n);
-      return a ? { id: a.id, owner: a.isOwner, template: !!a.getFlag('The2ndChumming3e', 'isTemplate'), items: a.items.map(i => i.name) } : null;
+      return a && a.items.size ? { id: a.id, owner: a.isOwner, template: !!a.getFlag('The2ndChumming3e', 'isTemplate'), items: a.items.map(i => i.name) } : null;
     }, VEHICLE, { timeout: 20_000 }).then(h => h.jsonValue());
     expect(made.owner).toBe(true);
     expect(made.template).toBe(false);
@@ -182,7 +182,7 @@ test.describe('the web designer\'s links imported into Foundry (TODO 298)', () =
     const got = await p2.waitForFunction(id => {
       const a = game.actors.get(id);
       const imp = a?.items.filter(i => i.getFlag('The2ndChumming3e', 'designImport')) ?? [];
-      const gun = imp.find(i => i.type === 'weapon');
+      const gun = imp.find(i => i.type === 'firearm');
       return gun ? { installed: (gun.system.installed ?? []).length, others: imp.filter(i => i !== gun).map(i => i.type) } : null;
     }, owner.id, { timeout: 20_000 }).then(h => h.jsonValue());
     expect(got.installed).toBeGreaterThan(0);
@@ -198,9 +198,9 @@ test.describe('the web designer\'s links imported into Foundry (TODO 298)', () =
     await dialog.getByRole('button', { name: /^Import$/ }).click();
     const made = await gm.waitForFunction(prev => {
       const now = game.items.filter(i => i.getFlag('The2ndChumming3e', 'designImport') && !prev.includes(i.id));
-      return now.some(i => i.type === 'weapon') ? now.map(i => ({ id: i.id, type: i.type, installed: (i.system.installed ?? []).length })) : null;
+      return now.some(i => i.type === 'firearm') ? now.map(i => ({ id: i.id, type: i.type, installed: (i.system.installed ?? []).length })) : null;
     }, before, { timeout: 20_000 }).then(h => h.jsonValue());
-    expect(made.find(i => i.type === 'weapon').installed).toBeGreaterThan(0);
+    expect(made.find(i => i.type === 'firearm').installed).toBeGreaterThan(0);
     await gm.evaluate(ids => Item.deleteDocuments(ids), made.map(i => i.id));
   });
 });

@@ -2311,6 +2311,12 @@ a player with no character sees the warning.
 **Automated 2026-12-03 — `tests/e2e/vehicle-design.spec.mjs`:** all three blocks through `SR3EDesignImport.prepare` / `createVehicle`
 / `create` as Player2 (owned, not a template, mods at their prices, stats = `result.effective`; gun + silencer + one clip),
 and a GM's targets include the world. **Left by hand:** the paste dialog itself, the no-character warning.
+**Walked 2026-12-03 (`tests/e2e/designer-import.spec.mjs`, 4/4 live):** the vehicle link → preview (chassis, DP, price) → the
+Designer opens on its summary with the same DP → Create as Player2 gives an owned vehicle carrying the mod; the book-vehicle link →
+preview names its mods and price → Import as Player2 copies it, owned, not a template, mod on it; the weapon link → preview shows
+the gun, accessory and ammo → Import onto Player2's character puts the gun (accessory inside) and one ammo stockpile on it; the
+GM's world-item import. **Still unwalked:** the book vehicle's sheet stats against the page's; ✎ opening the gun's mods; a player
+with no character seeing the warning.
 
 ## 300. Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)
 
@@ -2728,7 +2734,8 @@ carried before building. A feature, so it goes on a branch.
 Branch `claude/designer-armor-tab-29af84`. Pick armour (four chips), a mods shop (CC modifications + SR3 p.284 helmet
 options, one of each, levels in the cart), a price step; `GearDesign.assembleArmor` (armor-mods.mjs) prices it, and
 📥 Import design puts it on a character (mods inside, not worn) or in the world. Tests: `tests/armor-designer.test.mjs`.
-- [ ] Live check in Foundry (TESTING.md checklist 94) and a preview of the page.
+- [x] Live check in Foundry (TESTING.md checklist 94) and a preview of the page — walked 2026-12-03 by
+  `tests/e2e/designer-armor.spec.mjs` (5/5 live); how the page looks is on the maintainer's eye-check list.
 
 ## 306. 🛡 Per-model armour art, as the weapons, vehicles and drones have — **requested 2026-11-19**
 
