@@ -378,7 +378,7 @@ which loses, and a GM who allowed the combination should not have it silently un
 `SR3E.reactionExclusive`.
 
 ⚠ **Rating 3 and 4 force extra actions** — *"the character must take one extra Complex Action"*.
-Not implemented; it belongs with the action economy in [#48](TODO.md#48), which is where the system
+Not implemented; it belongs with the action economy in [#48](#48), which is where the system
 would have to model actions at all.
 
 ## 5. ✅ Make essence loss permanent when cyberware is removed — **DONE 2026-08-14**
@@ -2684,7 +2684,7 @@ errors for unknown message / missing role.
 
 **Not done — deliberately.** Not retrofitted onto the other ~30 button classes: each mark costs
 a document write, and most cards have nobody to wait for. [#24](#24) is the consumer that will
-extend the role list to two corners; [#48](TODO.md#48) should reuse this same
+extend the role list to two corners; [#48](#48) should reuse this same
 state-on-a-synced-document approach rather than inventing a second one.
 
 ### The original report
@@ -3045,6 +3045,243 @@ produced [#45](#45)'s wrong first diagnosis. But do not assume a rendering bug e
 **The generalisable fault, whichever way it lands:** *nothing tells you when an item is the wrong
 type.* A pole arm saved as `gear` is silently not a weapon — it appears on a tab, looks owned, and
 never reaches any combat path.
+
+## 47. ✅ Ready Weapon is unmodelled — you can attack with a weapon you never drew — **DONE, live-checked in `d5889648`**
+
+**Audit 2026-12-02:** Built (5486cf1a, `ready-weapon.mjs`, `tests/ready-weapon.test.mjs`). Live check left: TESTING §40; two-gun quick draw waits on #49.
+**Live 2026-12-03, e2e-ledger** (`tests/e2e/action-ledger.spec.mjs`): every §40 box of its own passes — ✋ on the sheet, the not-ready dialog,
+Quick Draw at TN 4/6 with a forced success's 🎯 Fire (no second charge) and a forced failure, no Quick Draw for a rifle
+or a sword, fists never ask, and nothing arriving in hand (TODO 135/136). Remainders → [#342](TODO.md#342).
+
+> **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). `ready` on every weapon (initial
+> true, so nothing already on a sheet stops fighting); a ✋ toggle on each weapon row (readying charges
+> Ready Weapon, putting away is free); firing or swinging an unready weapon offers **Ready**, **Quick
+> Draw** (Concealability 4+ firearms: Reaction (4), +2 unholstered, one success draws and fires in one
+> Simple Action, a card's 🎯 Fire) or **Attack anyway** — never refuses. Rules: `scripts/data/ready-weapon.mjs`.
+> **Still open here:** quick-drawing two guns at once (+2 each) waits on #49's hands; readying a batch
+> of throwing weapons is shown in the tooltip (½ Quickness) but the stack is one item. TESTING.md §40.
+
+**Reported 2026-08-11:** *"you shouldn't be able to attack with a weapon you don't have equipped."*
+Correct, and RAW says so outright. Core **p.107**, Simple Actions:
+
+> "A character may ready a weapon by spending a **Simple Action**. The weapon may be a firearm,
+> melee weapon, throwing weapon, ranged weapon, or mounted or vehicular weapon. Readying entails
+> drawing a firearm from a holster, drawing a throwing or melee weapon from a sheath, picking up
+> any kind of weapon, nocking an arrow in a bow or crossbow, or generally preparing any kind of
+> weapon for use. **A weapon must be ready before it can be used.**"
+
+So *ready* is a **Simple Action**, and it is a precondition, not a formality.
+
+### ⚠ A hard block would be wrong — Quick Draw is RAW's answer to "I haven't drawn it yet"
+
+Also **p.107**: a pistol-sized weapon (Concealability 4 or greater) can be drawn **and fired** in a
+single **Quick Draw** action, gated on a **Reaction (4) Test** — 1 success clears the weapon, **+2**
+to the test if it is not in a proper holster, and a further **+2 each** when quick-drawing two
+weapons. "Not ready" is therefore a legal state to attack from, at a price. Refusing the attack
+outright would delete a rule rather than enforce one, and it would also take the GM's ability to
+wave things through — see the minimal-guardrails ethos in CLAUDE.md, and [#44](#44), where the same
+question about melee range was settled as **warn, do not block**.
+
+### What the system models today
+
+**Only bows and crossbows are right.** `_usesNockedAmmo` gives them a magazine of one that Reload
+nocks and firing spends, which is exactly the book's own wording for them — Fire Weapon requires a
+bow *"previously made ready using the Simple Action of Ready Weapon"*.
+
+**Melee has the field but not the gate.** `system.equippedMelee` exists and `_getEquippedMelee`
+reads it, but nothing stops `rollMelee` on an unequipped weapon; the field only decides which weapon
+*defends*.
+
+**Firearms and thrown have no concept of ready at all.** A holstered pistol fires identically to one
+already in hand.
+
+⚠ **Confirmed from the sheet, 2026-08-11:** *"I see a way to equip a melee weapon, but I don't see a
+way to equip a firearm."* Correct, and it is an asymmetry in two places at once:
+
+- **Data model** (`ActorDataModels.js:97-100`, `:179-181`) declares `equippedArmor`,
+  `equippedMelee` and `equippedCyberdeck` — and **no `equippedFirearm`**. The pattern is established
+  for three other slots; guns are the omission.
+- **Sheet**: melee rows render `_meleeControls` (fist icon, `equipMelee`); firearm rows render
+  `_itemControls(w.id, true, 'rollWeapon', …)` (`SR3EActorSheet.js:976`), which has **no equip
+  affordance at all**.
+
+So this is visible as a UI inconsistency *before* any action economy exists, and a player noticing
+"why can I equip my sword but not my gun" is noticing the same hole this task is about. Fixing #47
+means adding the field and the control, not just the check.
+
+### Sequencing — blocked by [#46](#46), and not merely inconvenienced by it
+
+While the `equipMelee` control is invisible, **nothing can be equipped**. Enforcing readiness on top
+of that would not gate melee, it would abolish it. #46 first, always.
+
+### Shape
+
+- A `ready` boolean on weapon items, defaulting **true** for anything already in an actor's hands at
+  migration time — a world full of characters who suddenly cannot fight is a worse bug than the one
+  being fixed.
+- `rollWeapon` / `rollMeleeAttack` warn when firing something unready, offering **Ready** (Simple
+  Action) or, for Concealability ≥ 4, **Quick Draw** with its Reaction (4) Test.
+- The Action Tracker already models Simple vs Complex per turn, so Ready has somewhere to charge to.
+- Throwing weapons ready in **batches**: one action readies ½ Quickness (round down) of them.
+
+## 48. ✅ The GM hand-charges every action — most of them are knowable — **DONE, live-checked in `d5889648`**
+
+**Audit 2026-12-02:** Built (c03025c5, c5a87e9e, `ledger.mjs`). Live check left: TESTING §40. Open: Take Aim across phases, dual-wield billing (#49).
+**Live 2026-12-03, e2e-ledger** (`tests/e2e/action-ledger.spec.mjs`): every §40 ledger box passes — FA / skill / melee / spell Complex, dodge, soak
+and spell resistance charge nobody, reloads (clip swap, loose rounds, an arrow) and ↺ after a clip swap. Found:
+[#340](TODO.md#340) (a reload with ammunition tracking off charges nothing). Take Aim across phases → [#341](TODO.md#341); dual-wield
+billing stays on [#49](TODO.md#49).
+
+> **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). See CLAUDE.md → *Action Tracker /
+> the action ledger*: combatant-flag ledger, self-charging flows, pips for everyone, and the GM's
+> ↺ undo that also puts back what the action spent (ammo, pool dice, recoil) and deletes its cards
+> (the maintainer, 2026-09-15). **Still open here:** Take Aim as cross-phase state (below); dual
+> wield billing one Simple for two guns waits on #49. Live check: TESTING.md §40.
+
+**Asked 2026-08-11:** *"right now the GM decides if a player does a simple or complex action. Some of
+these should auto apply. Is that possible?"* **Yes**, and for most combat actions the answer is not
+even ambiguous — SR3 states the cost per action, and the system already knows which action was taken
+because it is the thing that opened the dialog.
+
+### What exists (`sr3e.js:1596-1645`, `_actionTracker` at `:1966`)
+
+Three buttons on the active combatant's card: **Complex** (advances the turn), **Simple** (toggles,
+marking one of the two used), **Simple** (advances the turn). State is
+`const _actionTracker = new Map()` — **module-scoped, in-memory, on the GM's client only**, cleared
+by the `updateCombat` hook on any turn or round change.
+
+### ⚠ The blocker is the same one as [#42](#42), not the rules
+
+A player rolling on their own client cannot charge an action, because the ledger is a `Map` in the
+GM's browser. Two consequences, and the second is the real one:
+
+1. The write has to travel — but that path exists: `SR3EQuery.asGM`, the same route pool spending
+   already takes.
+2. **The `Map` is the wrong home.** In-memory GM-local state cannot be shown to the player whose
+   turn it is, and dies on reload. This wants a **combatant flag** — GM-written, synced to every
+   client, survives refresh. Doing #42 and this against one shared-state design is much cheaper
+   than doing them twice.
+
+### The mapping is unambiguous (core **p.107-108**)
+
+| System entry point | Action | Cost |
+|---|---|---|
+| `rollWeapon` (firearm — **SS / SA / BF**) | Fire Weapon | **Simple** |
+| `rollWeapon` (firearm — **FA**) | Fire Automatic Weapon (**p.108**) | **Complex** |
+| `rollWeapon` (thrown) | Throw Weapon | **Simple** |
+| `reload()` — clip weapons | Insert Clip | **Simple** |
+| `reload()` — non-clip weapons | Reload Firearm (**p.108**) | **Complex** |
+| Ready / nock ([#47](#47)) | Ready Weapon | **Simple** |
+| Quick Draw ([#47](#47)) | Quick Draw | **Simple** |
+| Take Aim (already in the called-shot dialog as −1 TN/point) | Take Aim | **Simple** each |
+| `rollMeleeAttack` | Melee/Unarmed Attack (**p.108**) | **Complex** |
+| `rollSpell` | Cast Spell | **Complex** |
+| `rollVehicleWeapon` | Fire Mounted or Vehicle Weapon (**p.108**) | **Complex** |
+| Summoning (`SR3ESpiritSummoning`) | Summon Nature Spirit (**p.108**) | **Complex** |
+| `rollSkill`, Drone Comprehension, Driving Test | Use Skill (**p.108**) | **Complex** |
+
+⚠ **Fire mode decides the action type, so the charge cannot be read off "an attack happened".**
+Full auto is a *different entry* in the book (Fire Automatic Weapon, Complex) from the one covering
+SS/SA/BF (Fire Weapon, Simple). The system already knows the mode — `_promptFireMode` returns it —
+so this is a lookup, not a judgement, but a naive "attack = Simple" would let a full-auto burst cost
+half what it should.
+
+⚠ **Two guns are still ONE Simple Action.** p.107: *"If a character has one weapon in each hand, he
+may fire once with each weapon by expending one Simple Action"* (Using a Second Firearm, p.112). A
+per-`rollWeapon` charge would bill twice.
+
+### ⚠ Take Aim is not an action here — it is a number the player promises they earned
+
+**Raised 2026-08-11:** *"right now there isn't an aim action, we just trust that it was counted when
+choosing an attack action."* Exactly right, and aiming is the worst case for that trust because RAW
+makes it fragile in three ways the TN field cannot express.
+
+What the system has (`SR3EItem.js:1952`): a `#sr-aim` number input folded into the TN as −1 per
+point. **The cap is already correct** — `_maxAim` is ½ base skill or specialisation rounded down,
+cited to p.107 and enforced on confirm. What is missing is everything else:
+
+**1. No action is spent.** Each Take Aim is a Simple Action; three points of aim is three Simple
+Actions, i.e. more than one Combat Phase's worth. Nothing charges them.
+
+**2. Aim is STATEFUL ACROSS TURNS, and the dialog is not.** p.107: *"Take Aim actions may be
+extended over multiple Combat Phases and Initiative Passes, even from Combat Turn to Combat Turn."*
+So aim points are a property of the *character over time*, not of the attack dialog — they need to
+live on the actor and be spent by the shot, which is a bigger change than charging an action.
+
+**3. Two invalidation rules, neither modelled, and both easy to violate by accident:**
+
+> "Take Aim actions are cumulative, but **the benefits are lost if the character takes any other kind
+> of action, including a Free Action** at any time."
+
+> "Characters who are aiming over multiple Combat Phases **may not use dice pool dice for any reason**
+> without losing the [benefit]."
+
+The second is the sharper one: a player who aims across phases and then spends **Combat Pool** on the
+shot — which the attack dialog offers them, unprompted, every time — has silently lost the aim they
+paid for. Nothing warns.
+
+Also note Take Aim requires a **ready** weapon, tying it to [#47](#47).
+
+This may deserve its own entry once #47 and the ledger exist; it is recorded here because it is the
+same trust-the-player gap, and because the cross-turn state has to live wherever the action ledger
+lives.
+
+### ⚠ What must NEVER be auto-charged
+
+**Everything reactive.** Dodge, Full Defense, Damage Resistance and Spell Resistance are not the
+defender's action and cost them nothing from their own phase — charging them would silently halve
+every defender's turn. Initiative is not an action either. The rule of thumb: **charge the actor who
+opened the dialog, never the one answering it.**
+
+### ⚠ Auto-MARK, do not auto-ADVANCE
+
+The current Complex and second-Simple buttons both call `combat.nextTurn()`. Auto-charging must not
+inherit that: a player's roll silently ending their own turn — before they have readied, aimed, or
+taken their second Simple — is a far worse failure than under-counting. Mark the action as spent,
+leave `nextTurn()` on the GM's click.
+
+Two rules that make the count non-trivial and argue the same way: **SS weapons may be fired only
+once per Combat Phase** (already warned in `_promptFireMode`), while SA can legitimately fire twice
+as two Simple Actions.
+
+### Players must be able to SEE what they have spent
+
+**Requested 2026-08-11:** *"it would also be nice if the player were able to see some kind of
+indicator that they have used a simple action or both of them."*
+
+Today they cannot see anything. The whole block is behind
+`if (game.user.isGM && combat?.started && combat.combatant)` (`sr3e.js:1586`) — not just the
+buttons, the entire tracker. A player has no way to know whether they have one Simple left, and
+under [#47](#47) and auto-charging they will be spending them on things (readying, aiming) that are
+easy to lose track of.
+
+**This falls out of the combatant-flag ledger almost for free.** Combatant flags sync to every
+client, so once the state stops being a GM-local `Map` the only work left is rendering it
+unprivileged. The change is therefore to **split display from control**, not to duplicate the
+widget: read-only pips for everyone, buttons only for the GM.
+
+- **Pips, not buttons** — ○○ / ●○ / ●● for the two Simples, and a single wider pip for the Complex,
+  greyed once a Simple is spent (it is already mutually exclusive in the current logic).
+- **On the active combatant's row**, since the ledger is cleared on every turn change and means
+  nothing for anyone else.
+- **Visible to all players, not just the owner.** Action economy is public at a physical table —
+  everyone can see you fire twice. Hiding it from the rest of the table would be a house rule, and
+  a confusing one during a melee where two players are trading.
+- The GM keeps the three clickable buttons in the same slot, so nothing is lost.
+
+### On the ethos
+
+CLAUDE.md's *"no automation of outcomes"* is about damage and narrative — the GM clicks wound boxes.
+Action economy is **bookkeeping**, not an outcome, so tracking it does not cross that line. But
+*"all stats are manually editable"* still applies: every auto-charge must be reversible by the GM
+with one click, and the existing three buttons stay as the manual path.
+
+### Seen in play, 2026-10-23
+
+Melee attacks did not mark the attacker's action on the initiative tracker. **Re-checked live the same day, after
+the tracker fixes (#251, #242):** a melee attack by the acting combatant marks one Complex. A charge is recorded only
+for the tracker's *acting* combatant (`SR3EActionLedger.activeFor`), and before #251 a removed combatant's leftover
+slot pointed the tracker at the wrong row — the likely cause. Watch for it in the next session.
 
 ## 50. ✅ Ranged attack: no GM TN window, and the TN is read-only — **FIXED**
 
@@ -4478,7 +4715,7 @@ checked, and worth knowing if that flow is ever reworked.
 ⚠ **Ties go to the attacker**, stated outright, same trap as `dodgeOutcome` and `meleeOutcome`.
 
 **Not modelled:** it is a **Free Action**, which the system cannot spend or account for
-([#48](TODO.md#48)). The result card says so instead. And the range band had to be threaded from the
+([#48](#48)). The result card says so instead. And the range band had to be threaded from the
 attacker's roll-options dialog through to the defender — a new `rangeBandIdx` on the roll state,
 which means it is also in the **explosion carry** (`tests/explosion-carry.test.mjs` caught it
 being missing on the first attempt, as designed).
@@ -4526,7 +4763,7 @@ single pass, chosen by the player at the moment they use it.
 
 ⚠ **"Uses up the adept's action for that Initiative Pass"** and **"cannot be used during an
 Initiative Pass when the adept does not have an action"** are both action-economy statements,
-and the system does not model actions ([#48](TODO.md#48)). `SR3ECombat` does know about passes — both
+and the system does not model actions ([#48](#48)). `SR3ECombat` does know about passes — both
 `_nextTurnSR3` and `_nextTurnSR2` walk them — so *which* pass is answerable; whether the adept
 still has an action in it is not.
 
@@ -4550,7 +4787,7 @@ lifetime as `roundsFiredThisPhase` and the Full Defense flag, both cleared by
    temporary flag consumed by `_nextTurnSR3` / `_nextTurnSR2`, not an initiative write.
 4. Refuse (or warn) when wounded, and say which reading of "unwounded" is being applied.
 
-⚠ **Step 3 is the work; steps 1-2 are twenty minutes.** Do not start this before [#48](TODO.md#48)
+⚠ **Step 3 is the work; steps 1-2 are twenty minutes.** Do not start this before [#48](#48)
 unless the intent is to ship the ordering half and leave the action cost to the GM — which is
 defensible under the ethos, but should be a decision rather than a discovery.
 
@@ -7524,7 +7761,7 @@ muted text and a default cursor (`tests/soak-result-style.test.mjs`).
 
 **Flag:** the GM's second **Simple** button lights up once two Simples are taken.
 **End the turn:** stays the GM's click — ruled 2026-09-26, the maintainer: *"leave it to a GM button so the undo can
-still be used"*. A roll's charge only marks ([#48](TODO.md#48)); advancing would put the phase out of ↺ Undo's reach.
+still be used"*. A roll's charge only marks ([#48](#48)); advancing would put the phase out of ↺ Undo's reach.
 
 ## 142. ✅ Loading a clip-fed gun treats the clips as individual rounds — `d86e53f3`
 
@@ -7657,7 +7894,7 @@ Body weapons (CYB/UNA) now appear in the attack picker without an Equip.
 
 ## 152. ✅ Undoing an action only works on the second try — `c264b6d3`
 
-The GM's ↺ Undo on the action ledger ([#48](TODO.md#48)) has to be pressed twice before it takes effect.
+The GM's ↺ Undo on the action ledger ([#48](#48)) has to be pressed twice before it takes effect.
 
 **Cause:** a flow that charges twice (Ready Weapon then Fire Weapon, Remove Clip then Insert Clip) gave its
 snapshot to the first charge only; ↺ defaults to the last entry, which had none, so the first press only freed
@@ -8129,7 +8366,7 @@ a GM can clear them (players cannot rewrite the ledger).
 
 Reported by the maintainer: *"the ledger seems to be adding things to the wrong characters."* Not
 reproduced yet. Needed first: **which ledger** — the karma / nuyen 📒 Ledger on the sheet
-([#79](#79)) or the combat action ledger on the tracker ([#48](TODO.md#48)) — what was done,
+([#79](#79)) or the combat action ledger on the tracker ([#48](#48)) — what was done,
 and which character the entry landed on.
 
 Where to look, from a read of the code (unconfirmed):

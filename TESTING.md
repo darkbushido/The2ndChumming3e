@@ -2529,40 +2529,39 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
 - [x] On their phase a player fires a pistol **SA** → one Simple pip fills; a second SA → both; a
       third → ⚠ and a GM warning, recorded not refused. The turn does **not** advance by itself; after
       the second, the GM's second **Simple** button is lit (TODO 141). — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (driven with SS, the same Simple; the ⚠ is the ledger's `over` flag, the GM toast not asserted)
-- [ ] Full auto → the Complex pip, not a Simple. A skill roll, a spell, a melee attack → Complex.
-      ⚠ *Live 2026-12-03 (`tests/e2e/action-ledger.spec.mjs`): FA → Complex and a skill roll → `useSkill`. The spell and melee charges were not driven.*
-- [ ] The defender's dodge, soak and spell resistance fill **nothing** on the defender.
-      ⚠ *Live 2026-12-03: a declined dodge charges the defender nothing. Soak and spell resistance were not driven.*
+- [x] Full auto → the Complex pip, not a Simple. A skill roll, a spell, a melee attack → Complex. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (FA, a skill, an unarmed attack → `meleeAttack`, a Manabolt → `castSpell`)
+- [x] The defender's dodge, soak and spell resistance fill **nothing** on the defender. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (a declined dodge, a Damage Resistance roll and a Spell Resistance roll: nothing on the defender, and nothing more on the acting shooter)
 - [x] An actor who is not the active combatant rolls → nothing is charged. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs`
 - [x] ↺ (GM): pick the SA shot → the dialog lists `combatPoolSpent`, `roundsFiredThisPhase`, the gun's
       `loadedRounds` and the chat cards since, all ticked → **↩ Undo** puts them back, deletes the
       cards and frees the pip. Untick one row → that value is left alone. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (an SS shot; loadedRounds and the cards restored, an unticked row left spent; pool not spent in the spec)
 - [x] **TODO 152:** fire a put-away pistol, pick ✋ Ready → two pips (Ready, Fire). ↺ once → the dialog
       (defaulting to the shot) lists the rounds and pool dice to put back — not "No snapshot". Same
-      after a clip swap (Remove Clip, Insert Clip). — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (Ready + Fire and the ↺ default; the clip swap not driven)
-- [ ] Reload: a clip swap fills both Simples; loose rounds a Complex each; nocking an arrow one Simple.
+      after a clip swap (Remove Clip, Insert Clip). — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (Ready + Fire and the ↺ default; after a clip swap ↺ lists `loadedRounds`, no "No snapshot")
+- [x] Reload: a clip swap fills both Simples; loose rounds a Complex each; nocking an arrow one Simple. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (ammunition tracking ON: `removeClip`+`insertClip`; 7 loose rounds at Quickness 6 = two `reloadFirearm`; a Standard Bow's arrow = `readyWeapon`)
+      ⚠ *Live 2026-12-03: with ammunition tracking OFF — `test-shadowrun`'s setting — a reload charges **nothing**. TODO 340 (provisional); its spec is `test.fail()` until the fix lands.*
 - [x] F5 on any client keeps the pips (they are a combatant flag); the next combatant's phase starts empty. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs`
 - [x] **Ready (TODO 47):** a weapon row's ✋ puts it away (grey) and readies it (green); readying fills
       a Simple pip on the character's phase, putting away does not. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs`
-- [ ] **Nothing arrives in hand (TODO 135/136):** drag a pistol, a sword and grenades from the compendium
+- [x] **Nothing arrives in hand (TODO 135/136):** drag a pistol, a sword and grenades from the compendium
       onto a new character, and buy one → every ✋ is grey and "In hand" reads 0. A cyber-implant weapon
-      stays ready; a vehicle's mounted gun is unaffected.
-- [ ] Fire a put-away pistol → the dialog offers Ready / ⚡ Quick Draw / Attack anyway. Quick Draw rolls
+      stays ready; a vehicle's mounted gun is unaffected. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (Ares Predator, Katana and a grenade from the packs created on Player2's character — the embedded create a drop does; the 🛒 purchase flow not driven, it adds through the same `preCreateItem`; a `CYB` spur stays ready; a firearm on a vehicle keeps `ready`)
+- [x] Fire a put-away pistol → the dialog offers Ready / ⚡ Quick Draw / Attack anyway. Quick Draw rolls
       Reaction vs 4 (6 with the holster box unticked); a success posts 🎯 Fire, which attacks without a
       second charge; a failure says it cannot fire this phase. A rifle (Concealability < 4) offers no
       Quick Draw. A put-away sword gets the same dialog without it; fists never ask.
-      ⚠ *Live 2026-12-03 (`tests/e2e/action-ledger.spec.mjs`): the dialog, Quick Draw at TN 4 and 6 with `quickDraw` charged and an outcome card, no Quick Draw for a rifle or a sword. Firing from the 🎯 Fire card and the fists case were not driven.*
+      ⚠ *Live 2026-12-03 (`tests/e2e/action-ledger.spec.mjs`): the dialog, Quick Draw at TN 4 and 6 with `quickDraw` charged and an outcome card, no Quick Draw for a rifle or a sword. ✅ The rest 2026-12-03, same spec: with forced dice, a success's 🎯 Fire shoots (a round spent) and the ledger keeps the one `quickDraw`; all 1s post "cannot be fired this Combat Phase", no 🎯 Fire, still holstered; an unarmed attack opens no ready dialog.*
 - [x] **Hands (TODO 49):** the Weapons tab says "✋ In hand: N of 2 hands — …"; ready a rifle and a
       pistol → amber and a warning; the GM's extra-hands box set to 1 → it clears. A weapon's item
       sheet shows its Hands (a compendium rifle 2, a pistol 1). — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (Hands read by `Hands.handsFor`, not off the item sheet)
 - [x] Two ready pistols, fire one → the GM window's Gear group pre-ticks "Using a second firearm +2" and
       does NOT tick smartlink/laser; holster the second → neither. Two assault rifles → never ticked. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs` (the GM window opened directly with that weapon)
 - [ ] After merging, `npm run packs:install` (Foundry closed) so the install's weapons carry `hands`.
-- [ ] **Gyro (TODO 18):**
+- [x] **Gyro (TODO 18):**
   - [x] Give a character a compendium *Gyro Mount* (sr3 gear, rating 5). The Combat Pool halves, rounded
         down. The soak card's armour rises by 1/1. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs` (armour read from `armorRatings`, the soak card not opened)
-  - [ ] Fire SA twice (+1 recoil on the second shot). The breakdown says "Gyro −1 of recoil (up to 5 off
-        movement)".
+  - [x] Fire SA twice (+1 recoil on the second shot). The breakdown says "Gyro −1 of recoil (up to 5 off
+        movement)". — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (read off the Weapon Roll Options dialog: "Gyro −1 of recoil (up to 5 off movement too)"; the first shot has none)
   - [x] In the GM window, "Gyro 5 — off movement" reads 5. Tick "Attacker running": the TN does not
         rise (4 offset). Set the box to 2: the TN rises by 2. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs`
   - [x] Put the gyro in storage. All of the above goes away. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs`

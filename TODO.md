@@ -29,259 +29,32 @@ programming calculator ([#322](TODO-DONE.md#322), [#323](TODO-DONE.md#323)), vis
 drone ([#237](TODO-DONE.md#237)). **Before the release:** the 0.10.0 rules check (TODO 121), release notes for the new
 features, TODO 316's ✅, and the live checks left in [#93](TODO-DONE.md#93).
 
-**Still open from 0.6:** [#47](#47) · [#48](#48) · [#49](#49) · [#18](#18) · [#124](#124) (waiting on the live
+**Still open from 0.6:** [#47](TODO-DONE.md#47) · [#48](TODO-DONE.md#48) · [#49](#49) · [#18](#18) · [#124](#124) (waiting on the live
 check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the maintainer's last release steps).
 
 ## Contents
 
-**92 open.** 247 done — see [TODO-DONE.md](TODO-DONE.md).
+**93 open.** 249 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [47](#47) Ready Weapon is unmodelled — you can attack with a weapon you never drew<br>[48](#48) The GM hand-charges every action — most of them are knowable<br>[49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil |
+| 📕 Rules not implemented | [49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil |
 | 🪄 Spells & drugs | [124](#124) Drug rules — addiction, tolerance and effects<br>[297](#297) The Vehicle Designer as a shop — a wizard with cards, art and a mod shelf<br>[311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[185](#185) Bioware and cyberware: an icon that shows what the implant is<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[298](#298) Web gear designer on GitHub Pages — weapons first, imports into Foundry<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
-| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[260](#260) Unlinked NPC tokens share wounds and statuses through their sidebar actor<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[272](#272) Metatype Shift — Meet the contact restates the stats for the chosen race<br>[273](#273) Race-agnostic generic NPCs<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[329](#329) The sample Combat Decker ships with no deck equipped<br>[330](#330) The Combat Mage's Manaball and Powerball carry no Exclusive limit<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount, and the owned-copy steps — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[335](#335) Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)<br>[336](#336) Perception: the dice and wound steps — remainder of [#304](TODO-DONE.md#304)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[339](#339) Vehicle Designer cart: an over-maximum level shows "no design cost" instead of the real reason |
+| 🗂 Unsorted | [190](#190) DocWagon and lifestyle expire — track the date and let a month go by<br>[196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[260](#260) Unlinked NPC tokens share wounds and statuses through their sidebar actor<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[272](#272) Metatype Shift — Meet the contact restates the stats for the chosen race<br>[273](#273) Race-agnostic generic NPCs<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[305](#305) 🛡 Armour tab on the web gear designer<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[309](#309) Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95)<br>[310](#310) Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95)<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[314](#314) One Characters compendium — the example characters merged in, role folders<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[317](#317) 🛒 Buy gear — a smoother flow, beside Perception<br>[318](#318) 📅 A GM-controlled in-game calendar — healing waits and gear delivery<br>[320](#320) Weapon accessories and vehicle mods say what they do — at the table and in this system<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[329](#329) The sample Combat Decker ships with no deck equipped<br>[330](#330) The Combat Mage's Manaball and Powerball carry no Exclusive limit<br>[331](#331) Ammunition: colour only the bullet's tip — remainder of [#178](TODO-DONE.md#178)<br>[332](#332) Weapon icons: vehicle weapons by mount, and the owned-copy steps — remainder of [#182](TODO-DONE.md#182)<br>[333](#333) Vehicle art: walk the 0.8.0 migration step — remainder of [#257](TODO-DONE.md#257)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[335](#335) Token senses: the map looks and line-of-sight steps — remainder of [#299](TODO-DONE.md#299)<br>[336](#336) Perception: the dice and wound steps — remainder of [#304](TODO-DONE.md#304)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[339](#339) Vehicle Designer cart: an over-maximum level shows "no design cost" instead of the real reason<br>[340](#340) A reload with ammunition tracking off charges no action<br>[341](#341) Take Aim across Combat Phases — remainder of [#48](TODO-DONE.md#48)<br>[342](#342) Ready Weapon remainders — remainder of [#47](TODO-DONE.md#47) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
 
-## 47. Ready Weapon is unmodelled — you can attack with a weapon you never drew
-
-**Audit 2026-12-02:** Built (5486cf1a, `ready-weapon.mjs`, `tests/ready-weapon.test.mjs`). Live check left: TESTING §40; two-gun quick draw waits on #49.
-
-> **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). `ready` on every weapon (initial
-> true, so nothing already on a sheet stops fighting); a ✋ toggle on each weapon row (readying charges
-> Ready Weapon, putting away is free); firing or swinging an unready weapon offers **Ready**, **Quick
-> Draw** (Concealability 4+ firearms: Reaction (4), +2 unholstered, one success draws and fires in one
-> Simple Action, a card's 🎯 Fire) or **Attack anyway** — never refuses. Rules: `scripts/data/ready-weapon.mjs`.
-> **Still open here:** quick-drawing two guns at once (+2 each) waits on #49's hands; readying a batch
-> of throwing weapons is shown in the tooltip (½ Quickness) but the stack is one item. TESTING.md §40.
-
-**Reported 2026-08-11:** *"you shouldn't be able to attack with a weapon you don't have equipped."*
-Correct, and RAW says so outright. Core **p.107**, Simple Actions:
-
-> "A character may ready a weapon by spending a **Simple Action**. The weapon may be a firearm,
-> melee weapon, throwing weapon, ranged weapon, or mounted or vehicular weapon. Readying entails
-> drawing a firearm from a holster, drawing a throwing or melee weapon from a sheath, picking up
-> any kind of weapon, nocking an arrow in a bow or crossbow, or generally preparing any kind of
-> weapon for use. **A weapon must be ready before it can be used.**"
-
-So *ready* is a **Simple Action**, and it is a precondition, not a formality.
-
-### ⚠ A hard block would be wrong — Quick Draw is RAW's answer to "I haven't drawn it yet"
-
-Also **p.107**: a pistol-sized weapon (Concealability 4 or greater) can be drawn **and fired** in a
-single **Quick Draw** action, gated on a **Reaction (4) Test** — 1 success clears the weapon, **+2**
-to the test if it is not in a proper holster, and a further **+2 each** when quick-drawing two
-weapons. "Not ready" is therefore a legal state to attack from, at a price. Refusing the attack
-outright would delete a rule rather than enforce one, and it would also take the GM's ability to
-wave things through — see the minimal-guardrails ethos in CLAUDE.md, and [#44](TODO-DONE.md#44), where the same
-question about melee range was settled as **warn, do not block**.
-
-### What the system models today
-
-**Only bows and crossbows are right.** `_usesNockedAmmo` gives them a magazine of one that Reload
-nocks and firing spends, which is exactly the book's own wording for them — Fire Weapon requires a
-bow *"previously made ready using the Simple Action of Ready Weapon"*.
-
-**Melee has the field but not the gate.** `system.equippedMelee` exists and `_getEquippedMelee`
-reads it, but nothing stops `rollMelee` on an unequipped weapon; the field only decides which weapon
-*defends*.
-
-**Firearms and thrown have no concept of ready at all.** A holstered pistol fires identically to one
-already in hand.
-
-⚠ **Confirmed from the sheet, 2026-08-11:** *"I see a way to equip a melee weapon, but I don't see a
-way to equip a firearm."* Correct, and it is an asymmetry in two places at once:
-
-- **Data model** (`ActorDataModels.js:97-100`, `:179-181`) declares `equippedArmor`,
-  `equippedMelee` and `equippedCyberdeck` — and **no `equippedFirearm`**. The pattern is established
-  for three other slots; guns are the omission.
-- **Sheet**: melee rows render `_meleeControls` (fist icon, `equipMelee`); firearm rows render
-  `_itemControls(w.id, true, 'rollWeapon', …)` (`SR3EActorSheet.js:976`), which has **no equip
-  affordance at all**.
-
-So this is visible as a UI inconsistency *before* any action economy exists, and a player noticing
-"why can I equip my sword but not my gun" is noticing the same hole this task is about. Fixing #47
-means adding the field and the control, not just the check.
-
-### Sequencing — blocked by [#46](TODO-DONE.md#46), and not merely inconvenienced by it
-
-While the `equipMelee` control is invisible, **nothing can be equipped**. Enforcing readiness on top
-of that would not gate melee, it would abolish it. #46 first, always.
-
-### Shape
-
-- A `ready` boolean on weapon items, defaulting **true** for anything already in an actor's hands at
-  migration time — a world full of characters who suddenly cannot fight is a worse bug than the one
-  being fixed.
-- `rollWeapon` / `rollMeleeAttack` warn when firing something unready, offering **Ready** (Simple
-  Action) or, for Concealability ≥ 4, **Quick Draw** with its Reaction (4) Test.
-- The Action Tracker already models Simple vs Complex per turn, so Ready has somewhere to charge to.
-- Throwing weapons ready in **batches**: one action readies ½ Quickness (round down) of them.
-
-## 48. The GM hand-charges every action — most of them are knowable
-
-**Audit 2026-12-02:** Built (c03025c5, c5a87e9e, `ledger.mjs`). Live check left: TESTING §40. Open: Take Aim across phases, dual-wield billing (#49).
-
-> **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). See CLAUDE.md → *Action Tracker /
-> the action ledger*: combatant-flag ledger, self-charging flows, pips for everyone, and the GM's
-> ↺ undo that also puts back what the action spent (ammo, pool dice, recoil) and deletes its cards
-> (the maintainer, 2026-09-15). **Still open here:** Take Aim as cross-phase state (below); dual
-> wield billing one Simple for two guns waits on #49. Live check: TESTING.md §40.
-
-**Asked 2026-08-11:** *"right now the GM decides if a player does a simple or complex action. Some of
-these should auto apply. Is that possible?"* **Yes**, and for most combat actions the answer is not
-even ambiguous — SR3 states the cost per action, and the system already knows which action was taken
-because it is the thing that opened the dialog.
-
-### What exists (`sr3e.js:1596-1645`, `_actionTracker` at `:1966`)
-
-Three buttons on the active combatant's card: **Complex** (advances the turn), **Simple** (toggles,
-marking one of the two used), **Simple** (advances the turn). State is
-`const _actionTracker = new Map()` — **module-scoped, in-memory, on the GM's client only**, cleared
-by the `updateCombat` hook on any turn or round change.
-
-### ⚠ The blocker is the same one as [#42](TODO-DONE.md#42), not the rules
-
-A player rolling on their own client cannot charge an action, because the ledger is a `Map` in the
-GM's browser. Two consequences, and the second is the real one:
-
-1. The write has to travel — but that path exists: `SR3EQuery.asGM`, the same route pool spending
-   already takes.
-2. **The `Map` is the wrong home.** In-memory GM-local state cannot be shown to the player whose
-   turn it is, and dies on reload. This wants a **combatant flag** — GM-written, synced to every
-   client, survives refresh. Doing #42 and this against one shared-state design is much cheaper
-   than doing them twice.
-
-### The mapping is unambiguous (core **p.107-108**)
-
-| System entry point | Action | Cost |
-|---|---|---|
-| `rollWeapon` (firearm — **SS / SA / BF**) | Fire Weapon | **Simple** |
-| `rollWeapon` (firearm — **FA**) | Fire Automatic Weapon (**p.108**) | **Complex** |
-| `rollWeapon` (thrown) | Throw Weapon | **Simple** |
-| `reload()` — clip weapons | Insert Clip | **Simple** |
-| `reload()` — non-clip weapons | Reload Firearm (**p.108**) | **Complex** |
-| Ready / nock ([#47](#47)) | Ready Weapon | **Simple** |
-| Quick Draw ([#47](#47)) | Quick Draw | **Simple** |
-| Take Aim (already in the called-shot dialog as −1 TN/point) | Take Aim | **Simple** each |
-| `rollMeleeAttack` | Melee/Unarmed Attack (**p.108**) | **Complex** |
-| `rollSpell` | Cast Spell | **Complex** |
-| `rollVehicleWeapon` | Fire Mounted or Vehicle Weapon (**p.108**) | **Complex** |
-| Summoning (`SR3ESpiritSummoning`) | Summon Nature Spirit (**p.108**) | **Complex** |
-| `rollSkill`, Drone Comprehension, Driving Test | Use Skill (**p.108**) | **Complex** |
-
-⚠ **Fire mode decides the action type, so the charge cannot be read off "an attack happened".**
-Full auto is a *different entry* in the book (Fire Automatic Weapon, Complex) from the one covering
-SS/SA/BF (Fire Weapon, Simple). The system already knows the mode — `_promptFireMode` returns it —
-so this is a lookup, not a judgement, but a naive "attack = Simple" would let a full-auto burst cost
-half what it should.
-
-⚠ **Two guns are still ONE Simple Action.** p.107: *"If a character has one weapon in each hand, he
-may fire once with each weapon by expending one Simple Action"* (Using a Second Firearm, p.112). A
-per-`rollWeapon` charge would bill twice.
-
-### ⚠ Take Aim is not an action here — it is a number the player promises they earned
-
-**Raised 2026-08-11:** *"right now there isn't an aim action, we just trust that it was counted when
-choosing an attack action."* Exactly right, and aiming is the worst case for that trust because RAW
-makes it fragile in three ways the TN field cannot express.
-
-What the system has (`SR3EItem.js:1952`): a `#sr-aim` number input folded into the TN as −1 per
-point. **The cap is already correct** — `_maxAim` is ½ base skill or specialisation rounded down,
-cited to p.107 and enforced on confirm. What is missing is everything else:
-
-**1. No action is spent.** Each Take Aim is a Simple Action; three points of aim is three Simple
-Actions, i.e. more than one Combat Phase's worth. Nothing charges them.
-
-**2. Aim is STATEFUL ACROSS TURNS, and the dialog is not.** p.107: *"Take Aim actions may be
-extended over multiple Combat Phases and Initiative Passes, even from Combat Turn to Combat Turn."*
-So aim points are a property of the *character over time*, not of the attack dialog — they need to
-live on the actor and be spent by the shot, which is a bigger change than charging an action.
-
-**3. Two invalidation rules, neither modelled, and both easy to violate by accident:**
-
-> "Take Aim actions are cumulative, but **the benefits are lost if the character takes any other kind
-> of action, including a Free Action** at any time."
-
-> "Characters who are aiming over multiple Combat Phases **may not use dice pool dice for any reason**
-> without losing the [benefit]."
-
-The second is the sharper one: a player who aims across phases and then spends **Combat Pool** on the
-shot — which the attack dialog offers them, unprompted, every time — has silently lost the aim they
-paid for. Nothing warns.
-
-Also note Take Aim requires a **ready** weapon, tying it to [#47](#47).
-
-This may deserve its own entry once #47 and the ledger exist; it is recorded here because it is the
-same trust-the-player gap, and because the cross-turn state has to live wherever the action ledger
-lives.
-
-### ⚠ What must NEVER be auto-charged
-
-**Everything reactive.** Dodge, Full Defense, Damage Resistance and Spell Resistance are not the
-defender's action and cost them nothing from their own phase — charging them would silently halve
-every defender's turn. Initiative is not an action either. The rule of thumb: **charge the actor who
-opened the dialog, never the one answering it.**
-
-### ⚠ Auto-MARK, do not auto-ADVANCE
-
-The current Complex and second-Simple buttons both call `combat.nextTurn()`. Auto-charging must not
-inherit that: a player's roll silently ending their own turn — before they have readied, aimed, or
-taken their second Simple — is a far worse failure than under-counting. Mark the action as spent,
-leave `nextTurn()` on the GM's click.
-
-Two rules that make the count non-trivial and argue the same way: **SS weapons may be fired only
-once per Combat Phase** (already warned in `_promptFireMode`), while SA can legitimately fire twice
-as two Simple Actions.
-
-### Players must be able to SEE what they have spent
-
-**Requested 2026-08-11:** *"it would also be nice if the player were able to see some kind of
-indicator that they have used a simple action or both of them."*
-
-Today they cannot see anything. The whole block is behind
-`if (game.user.isGM && combat?.started && combat.combatant)` (`sr3e.js:1586`) — not just the
-buttons, the entire tracker. A player has no way to know whether they have one Simple left, and
-under [#47](#47) and auto-charging they will be spending them on things (readying, aiming) that are
-easy to lose track of.
-
-**This falls out of the combatant-flag ledger almost for free.** Combatant flags sync to every
-client, so once the state stops being a GM-local `Map` the only work left is rendering it
-unprivileged. The change is therefore to **split display from control**, not to duplicate the
-widget: read-only pips for everyone, buttons only for the GM.
-
-- **Pips, not buttons** — ○○ / ●○ / ●● for the two Simples, and a single wider pip for the Complex,
-  greyed once a Simple is spent (it is already mutually exclusive in the current logic).
-- **On the active combatant's row**, since the ledger is cleared on every turn change and means
-  nothing for anyone else.
-- **Visible to all players, not just the owner.** Action economy is public at a physical table —
-  everyone can see you fire twice. Hiding it from the rest of the table would be a house rule, and
-  a confusing one during a melee where two players are trading.
-- The GM keeps the three clickable buttons in the same slot, so nothing is lost.
-
-### On the ethos
-
-CLAUDE.md's *"no automation of outcomes"* is about damage and narrative — the GM clicks wound boxes.
-Action economy is **bookkeeping**, not an outcome, so tracking it does not cross that line. But
-*"all stats are manually editable"* still applies: every auto-charge must be reversible by the GM
-with one click, and the existing three buttons stay as the manual path.
-
-### Seen in play, 2026-10-23
-
-Melee attacks did not mark the attacker's action on the initiative tracker. **Re-checked live the same day, after
-the tracker fixes (#251, #242):** a melee attack by the acting combatant marks one Complex. A charge is recorded only
-for the tracker's *acting* combatant (`SR3EActionLedger.activeFor`), and before #251 a removed combatant's leftover
-slot pointed the tracker at the wrong row — the likely cause. Watch for it in the next session.
-
 ## 49. Nothing models hands — what is held, and how many can be held
 
 **Audit 2026-12-02:** Built (fc30f2f0, `hands.mjs`, `tests/hands.test.mjs`). Live check left: TESTING §40 hands and second gun.
+**Live 2026-12-03:** the hands line, extra hands and the second-gun pre-tick pass (`action-ledger.spec.mjs`,
+`accessories.spec.mjs`). **Still open:** `packs:install` after merge (a maintainer step), and this item's own
+remainders above (one Simple for both guns, recoil crossing over, matched spurs, quick-drawing two).
 
 > **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). `hands` on every weapon (0-2,
 > blank = the category default — the maintainer's decision), filled into all 517 shipped weapons by
@@ -297,7 +70,7 @@ slot pointed the tracker at the wrong row — the likely cause. Watch for it in 
 **Requested 2026-08-11:** *"a person has two hands (unless there is a cyberware option to add more)
 and you can have two one-handed weapons equipped or a two-handed weapon equipped."* Nothing in the
 system tracks this. `equippedMelee` is a single `StringField`, there is no `equippedFirearm` at all
-([#47](#47)), and no weapon knows whether it needs one hand or two.
+([#47](TODO-DONE.md#47)), and no weapon knows whether it needs one hand or two.
 
 ### ⚠ SR3 does not model hands — it models a WHITELIST, and the difference matters
 
@@ -321,7 +94,7 @@ class whitelist has to be a separate gate, not an emergent property of having tw
 | **+2 TN to each weapon** | p.112 | ⚠ exists as a GM checkbox only — `secondFirearm`, `SR3ECombatModifiers.js:57` |
 | **Negates smartlink / smart goggles / laser sight** reductions | p.112 | ❌ |
 | **Uncompensated recoil crosses over** to the other weapon | p.112 | ❌ |
-| Firing both = **one Simple Action** | p.107 | ❌ — noted in [#48](#48) so it is not double-billed |
+| Firing both = **one Simple Action** | p.107 | ❌ — noted in [#48](TODO-DONE.md#48) so it is not double-billed |
 | Quick-drawing two = **+2 each** to the Reaction (4) Test | p.107 | ❌ — deferred, see below |
 | Matched hand razors/spurs (one per hand) add **+½ Strength** to Power | p.121 | ❌ |
 
@@ -1290,7 +1063,7 @@ different Foundry-version assumptions and different rules interpretations — a 
 as likely to be *their* reading as a gap in ours. Note which, when writing it up.
 
 Worth looking for specifically, since these are our known holes: a gear-acquisition flow
-([#82](TODO-DONE.md#82)), an action economy ([#48](#48)), a karma/nuyen ledger ([#79](TODO-DONE.md#79)), character
+([#82](TODO-DONE.md#82)), an action economy ([#48](TODO-DONE.md#48)), a karma/nuyen ledger ([#79](TODO-DONE.md#79)), character
 generation, and anything covering the run structure in Mr Johnson's Little Black Book p.5-35
 ([#83](#83)).
 
@@ -1864,6 +1637,9 @@ than no spec.
 **Live 2026-12-03** (`tests/e2e/accessories.spec.mjs`, branch `claude/e2e-combat-ba6c1b`): the stored pack flags, the
 smartlink pair, the designator, goggles vs smartlink, the second gun, and the gyro (half pool, +1/+1, the GM window's
 offset, storage) all pass. **Still to walk:** the gyro's line in the recoil breakdown, and `packs:install` after merge.
+**Live 2026-12-03, e2e-ledger** (`tests/e2e/action-ledger.spec.mjs`): the gyro's line in the Weapon Roll Options breakdown on the second SA shot
+("Gyro −1 of recoil (up to 5 off movement too)") passes. **Still open:** `packs:install` + full restart after merge (a
+maintainer step, Foundry closed), and the shotgun-shot smartlink row (TESTING §40, TODO 57's boxes).
 
 > **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged).
 > - **Weapon side:** `smartgun` / `laserSight` on `FirearmData` (nullable; blank reads the text). The
@@ -2723,6 +2499,26 @@ tests `unpriced` first. Autonav's design-cost table stops at Rating 4, so any le
 the over-maximum reason never appears. Fix: report the over-maximum first, or both. Add a unit test and a mutant, since
 this shipped. `tests/e2e/vehicle-shop.spec.mjs` → *cart: an over-maximum level says so* is marked `test.fail` until then.
 Not fixed yet: the maintainer's rule is all testing first, then fixes.
+
+## 340. A reload with ammunition tracking off charges no action — **found by the e2e §40 walk, 2026-12-03**
+
+`SR3EItem.reload()` returns from its `if (!trackOn)` branch before it charges the ledger, so in a world with Track
+Ammunition OFF (`test-shadowrun`'s setting) a clip swap, loose rounds or a nocked arrow costs nothing. The book's actions
+(SR3 p.106-108, p.280) don't depend on counting rounds. Seen live: `tests/e2e/action-ledger.spec.mjs`, the `test.fail()` test "a clip swap with
+ammunition tracking OFF…". Fix written and held for the fixes round (the maintainer: testing first, fixes after): a
+`_chargeReload` helper called from both branches, with a source-level check in `tests/action-economy.test.mjs` — it was
+commit `3d0590e3` on `claude/e2e-ledger-d1164c`, reverted in `bc206f35`. When it lands, drop the spec's `test.fail()`.
+
+## 341. Take Aim across Combat Phases — remainder of [#48](TODO-DONE.md#48)
+
+SR3 p.107: aim points carry across phases, passes and turns, are lost on any other action (even a Free Action), and on
+spending any pool dice while aiming across phases. Today the dialog's `#sr-aim` is a per-shot number with no action
+charged. Design notes are in #48's "Take Aim" section. A feature: on a branch.
+
+## 342. Ready Weapon remainders — remainder of [#47](TODO-DONE.md#47)
+
+Readying throwing weapons in batches (½ Quickness per action, SR3 p.107) is only a tooltip: the stack is one item.
+Quick-drawing two guns (+2 each) is tracked on [#49](#49).
 
 ### 📌 Notes & parked
 
