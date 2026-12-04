@@ -31,6 +31,7 @@
 import { MOD_RATING_TABLE, COLLAPSED_SOURCES } from './mod-rating-table.mjs';
 import { ModDescriptions } from './mod-descriptions.mjs';
 import { BookPage } from './book-page.mjs';
+import { VirtualInstructor } from './virtual-instructor.mjs';
 
 /**
  * A level written into a name: `[3]`, `Rating [3]`, `Lvl [3]`, `Lv [3]`, glued (`Bod[3]`) or spaced, with the
@@ -403,6 +404,12 @@ export const ModRatings = {
     for (const [field, value] of Object.entries(row ?? {})) delta[`system.${field}`] = value;
     // A level that replaces the description keeps the "At the table / In this system" note (TODO 320).
     if ('system.description' in delta) delta['system.description'] = ModDescriptions.keepNote(item?.system?.description, delta['system.description']);
+    // A Virtual Instructor chip with its own Instruction rating is priced from it, not the table's row (TODO 352).
+    if (VirtualInstructor.isChip(item) && item.system?.instruction != null) {
+      const vi = VirtualInstructor.change(item, { rating });
+      for (const k of ['system.cost', 'system.availability']) delta[k] = vi[k];
+      if (vi['system.description'] && 'system.description' in delta) delta['system.description'] = VirtualInstructor.change({ system: { description: delta['system.description'] } }, { rating, instruction: VirtualInstructor.instructionOf(item) })['system.description'];
+    }
     return delta;
   },
 

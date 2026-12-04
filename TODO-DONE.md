@@ -10401,3 +10401,12 @@ Set it in `tools/build-core-archetypes.mjs` (like 329's deck) plus a blanks-only
 Found by `tests/e2e/token-senses.spec.mjs` (TESTING §93): the HUD field saves `flags.ultrasoundRange`, but
 `detectionUpdate` (`scripts/data/token-senses.mjs`) prefers the token's prior range over the new one, so the
 detection range stays 50. Decide which wins (a GM-edited token range vs the field) and drop the spec's `test.fail`.
+
+## 352. ✅ Virtual Instructor chips: an Instruction rating of their own — remainder of [#310](#310) (provisional number) — **requested 2026-12-04**
+
+The maintainer's ruling on TODO 310 (2026-12-04): the chip's Instruction rating is a **separate field**, not "the Level,
+capped at 4" (SR3 p.95: skill + Instruction, sized at multiplier 3); Gen. and Spec both stay at multiplier 3.
+**Built:** `GearData.instruction` (nullable; null reads as the level, at most 4 — `VirtualInstructor.instructionOf` — so an
+existing chip keeps its price and no migration is needed). The gear sheet's **Instruction** box and 🛒 Buy gear's Instruction row
+reprice the chip (`VirtualInstructor.change` / `withInstruction`); the Level dropdown on a chip with its own Instruction prices
+from it (`ModRatings.ratingChange`). Live: TESTING *Virtual Instructor: the Instruction field* (FULL restart — data model).

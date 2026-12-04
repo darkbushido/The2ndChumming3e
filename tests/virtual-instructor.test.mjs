@@ -6,6 +6,7 @@
 import { readFileSync } from 'node:fs';
 import { VirtualInstructor as V, VI_MULTIPLIER } from '../scripts/data/virtual-instructor.mjs';
 import { MOD_RATING_TABLE } from '../scripts/data/mod-rating-table.mjs';
+import { ModRatings } from '../scripts/data/mod-ratings.mjs';
 
 export const name = 'virtual-instructor';
 const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
@@ -63,8 +64,38 @@ export async function run(t) {
   t.ok('the migration is registered for 0.10.0', /version: '0\.10\.0',\s*label: 'Virtual Instructor[^]*?VirtualInstructor\.fixItem/.test(mig));
   t.ok('the builder prices the rows by the module', /Virt Instr[^]*?VirtualInstructor\.forLevel/.test(read('tools/build-default-gear.mjs')));
 
+  /* ── TODO 352: the chip's own Instruction rating ── */
+  const chip = (rating, instruction, extra = {}) => ({ type: 'gear', name: 'Virt Instr Gen.',
+    system: { rating, instruction, cost: 0, description: '<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 12</p>', ...extra } });
+  t.is('no Instruction set: the level, at most 4 (a chip from before the field keeps its price)', V.instructionOf(chip(7, null)), 4);
+  t.is('…and a level-2 chip reads 2', V.instructionOf(chip(2, undefined)), 2);
+  t.is('a set Instruction is read', V.instructionOf(chip(7, 6)), 6);
+  t.is('Instruction 0 is a real rating, not "unset"', V.instructionOf(chip(7, 0)), 0);
+  t.is('isChip: the Spec chip', V.isChip({ type: 'gear', name: 'Virt Instr Spec' }), true);
+  t.is('isChip: another chip is not', V.isChip({ type: 'gear', name: 'Activesoft' }), false);
+  const u2 = V.change(chip(7, null), { instruction: 6 });
+  t.eq('skill 7 + Instruction 6 = 13: 507 Mp, 50,700¥, 13/72hrs',
+    [u2['system.rating'], u2['system.instruction'], u2['system.cost'], u2['system.availability']], [7, 6, 50700, '13/72hrs']);
+  t.ok('…and the description says Memory 507', u2['system.description'].includes('Memory:</strong> 507</p>'));
+  const bought = V.withInstruction({ type: 'gear', name: 'Virt Instr Spec', system: { rating: 3, cost: 10800, description: '' } }, 1);
+  t.eq('Buy gear: a level-3 chip at Instruction 1 is 4² x 3 = 48 Mp, 4,800¥', [bought.system.instruction, bought.system.cost, bought.system.availability], [1, 4800, '4/72hrs']);
+  t.is('level dropdown on a chip with its own Instruction prices from it', ModRatings.ratingChange(chip(1, 6), 7)['system.cost'], 50700);
+  t.ok('…and its description says that size', ModRatings.ratingChange(chip(1, 6), 7)['system.description'].includes('Memory:</strong> 507</p>'));
+  t.is('…a chip with no Instruction keeps the table row', ModRatings.ratingChange(chip(1, null), 7)['system.cost'], 36300);
+
+  const model = read('scripts/data/ItemDataModels.js');
+  t.ok('GearData declares a nullable `instruction` (null = the old price)', /instruction:\s*new NumberField\(\{[^}]*nullable: true, initial: null/.test(model));
+  const sheet = read('scripts/sheets/SR3EItemSheet.js');
+  t.ok('the gear sheet shows the Instruction field', /case 'gear':[^]*?_instructionField\(s\)/.test(sheet));
+  t.ok('…wired to reprice through VirtualInstructor.change', /vi-instruction-input[^]*?_onInstructionChange/.test(sheet) && /_onInstructionChange[^]*?VirtualInstructor\.change/.test(sheet));
+  const buy = read('scripts/SR3EPurchase.js');
+  t.ok('Buy gear has an Instruction row for a chip', /id="sr-buy-instr-row"/.test(buy) && /id="sr-buy-instr"/.test(buy));
+  t.ok('…each cart line and the result carry the Instruction', (buy.match(/instruction: viInstr\(el\),/g) ?? []).length === 2);
+  t.ok('…and delivery prices the chip at it', /line\.instruction != null[^;]*VirtualInstructor\.withInstruction/.test(buy));
+
   /* ── An owned copy is named for its level (live check 2026-12-04) ── */
   t.is('"Virt Instr Gen. [7]" is the Gen. chip', V.plainName('Virt Instr Gen. [7]'), 'Virt Instr Gen.');
+  t.is('isChip: an owned "[7]" copy', V.isChip({ type: 'gear', name: 'Virt Instr Spec [7]' }), true);
   t.is('the migration reprices an owned "Virt Instr Gen. [7]" still at 19,500¥', V.fixItem(copy('Virt Instr Gen. [7]', 7, 19500, 195))?.['system.cost'], 36300);
   t.is('…and an owned "Virt Instr Spec [1]" at 500¥', V.fixItem(copy('Virt Instr Spec [1]', 1, 500, 5))?.['system.cost'], 1200);
 }

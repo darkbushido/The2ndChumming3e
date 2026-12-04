@@ -67,6 +67,37 @@ export function fixItem(item) {
   return Object.keys(up).length ? up : null;
 }
 
+/** Is this one of the Virtual Instructor chips? */
+export const isChip = item => item?.type === 'gear' && VirtualInstructor.plainName(item?.name) in VI_CHIPS;
+
+/**
+ * The chip's Instruction rating (TODO 352): `system.instruction` when set, else what its level was priced at
+ * (`instructionFor` — so a chip from before the field keeps its price).
+ */
+export const instructionOf = item => {
+  const v = item?.system?.instruction;
+  return v === null || v === undefined || v === '' ? Math.min(r(item?.system?.rating) || 1, VI_INSTRUCTION_CAP) : r(v);
+};
+
+/**
+ * The update that prices a chip at skill `rating` and Instruction `instruction` (TODO 352): rating, instruction, cost,
+ * Availability and the description's "Memory: N". Street Index is left (a restricted skill's is set by hand, p.95).
+ */
+export function change(item, { rating = item?.system?.rating, instruction = instructionOf(item) } = {}) {
+  const v = VirtualInstructor.price({ skill: r(rating) || 1, instruction });
+  const up = { 'system.rating': r(rating) || 1, 'system.instruction': r(instruction), 'system.cost': v.cost, 'system.availability': v.availability };
+  const desc = String(item?.system?.description ?? '');
+  if (MEMORY.test(desc)) up['system.description'] = desc.replace(MEMORY, `$1${v.mp}$3`);
+  return up;
+}
+
+/** A plain copy of a chip's data with `change` applied — 🛒 Buy gear's delivery. Pure: `data` is not touched. */
+export function withInstruction(data, instruction) {
+  const out = { ...data, system: { ...(data?.system ?? {}) } };
+  for (const [k, v] of Object.entries(change(data, { instruction }))) out.system[k.slice('system.'.length)] = v;
+  return out;
+}
+
 export const VirtualInstructor = {
   /** The Instruction rating a pack level carries (upstream's "Inst<I>Lev<L>" rows). */
   instructionFor(level) { return Math.min(r(level), VI_INSTRUCTION_CAP); },
@@ -98,5 +129,9 @@ export const VirtualInstructor = {
 
   shippedMp,
   fixItem,
+  isChip,
   plainName,
+  instructionOf,
+  change,
+  withInstruction,
 };

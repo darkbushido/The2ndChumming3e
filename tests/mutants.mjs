@@ -5882,10 +5882,24 @@ export const MUTANTS = [
     impl:   item => (/^Virt Instr/.test(item?.name ?? '') && item?.type === 'gear' ? { 'system.cost': 1 } : null),
   },
   {
+    id:     'vi-instruction-field-ignored',
+    suite:  'virtual-instructor',
+    module: '../scripts/data/virtual-instructor.mjs', klass: 'VirtualInstructor', method: 'instructionOf',
+    was:    'TODO 352: a chip read its Instruction only from its level (at most 4), so the field the GM set changed nothing',
+    impl:   item => Math.min(Number(item?.system?.rating) || 1, 4),
+  },
+  {
+    id:     'vi-instruction-zero-is-unset',
+    suite:  'virtual-instructor',
+    module: '../scripts/data/virtual-instructor.mjs', klass: 'VirtualInstructor', method: 'instructionOf',
+    was:    'TODO 352: Instruction 0 read as unset (a falsy test), pricing the chip at the level instead',
+    impl:   item => (Number(item?.system?.instruction) || Math.min(Number(item?.system?.rating) || 1, 4)),
+  },
+  {
     id:     'vi-owned-name-missed',
     suite:  'virtual-instructor',
     module: '../scripts/data/virtual-instructor.mjs', klass: 'VirtualInstructor', method: 'plainName',
-    was:    'live 2026-12-04: the 0.10.0 migration matched only the plain name, but an owned chip is "Virt Instr Gen. [7]" so it touched 0 documents',
+    was:    'live 2026-12-04: the 0.10.0 migration matched only the plain name, but an owned chip is "Virt Instr Gen. [7]" — it touched 0 documents',
     impl:   name => String(name ?? ''),
   },
 ];
