@@ -2445,6 +2445,7 @@ Next: run the spec at `c58b7125` itself, capture Player2's stack, and if main fa
 - The same view mismatch drops charges: `SR3EActionLedger.activeFor` looked only at `game.combat`, so a player viewing another combat had their actions silently uncharged.
 - Fix on `claude/fix-reload-340`: with no combat given, `activeFor` tries every started combat, the viewed one first. Unit test in `action-economy`; mutant `ledger-only-viewed-combat`.
 - The leftover in the world now is combat `3OwBCAfZoJ9b0FeM` on "Low garage / chop shop · seed 1 · zone C": active, started, two Unknown Combatants, created 2026-12-04 00:46 local. It came from this spec's `--last-failed` rerun, which was force-killed, so its `afterAll` never deleted the combat. It did not exist during the first failing run, which must have met a different leftover (unconfirmed). Left in place for the maintainer; cleanup is [#382](#382).
+- Live at `3d2f1d5f`, with that leftover still in the world: all 8 tests pass (16 min). Foundry's tracker `'in'` error still prints, which is harmless.
 
 ## 382. e2e specs leave a started combat behind when a run is killed (provisional number) — **found in the TODO 381 slot, 2026-12-04**
 
