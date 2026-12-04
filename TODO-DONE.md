@@ -10001,6 +10001,22 @@ options, one of each, levels in the cart), a price step; `GearDesign.assembleArm
 - [x] Live check in Foundry (TESTING.md checklist 94) and a preview of the page — walked 2026-12-03 by
   `tests/e2e/designer-armor.spec.mjs` (5/5 live); how the page looks is on the maintainer's eye-check list.
 
+## 310. ✅ Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95) — **requested 2026-11-19** — done 0f80b234
+
+The 0.9.0 rules check (ledger unit `rules/instruction.md#24`, verdict *diverges*) found the two pack items
+(`packs-src/sr3e-sr3-gear/virt-instr-gen.6eb8a46819080ba8.json` 600¥, `virt-instr-spec.5f5a3b1fe50cf0a7.json`
+500¥, Availability `2/72hrs`) flat-priced. SR3 p.296 prices a Virtual Instructor Chip at **Mp × 100¥**,
+Availability **ratings total/72 hrs**, Street Index 1; SR3 p.95: size = skill rating + Instruction rating on the
+Program Size Table (p.223), multiplier 3; restricted skills double the Street Index and take Availability 10+.
+
+Maintainer's decision, 2026-11-19: **a TODO, not a 0.9.0 fix.** Wanted: rated items priced by a pure module in
+`scripts/data/` (program size → Mp → ¥ and Availability), the pack change, and a migration in the release it ships.
+
+**Done 0f80b234** (`scripts/data/virtual-instructor.mjs`): size = (skill + Instruction)² × 3, Mp × 100¥, ratings total/72 hrs;
+restricted → SI 2, Availability ≥ 10 (module only; set by hand on the item). Upstream sized the ratings apart (Lev 7 at 195 Mp,
+book 363). Defaults taken where the book is silent, put to the maintainer: Instruction = level capped at 4 (upstream's
+"Inst4Lev7"), and the Spec chip also multiplier 3 (p.95) rather than p.296's skillsoft-specialisation 2. Live: TESTING *Virtual Instructor chips*.
+
 ## 316. ✅ Guide page: sample characters from every SR3 book — **requested 2026-11-22** · done de85e379
 
 A `guides/` page listing every archetype and sample character printed in the 3rd-edition books, by book. Maintainer's
