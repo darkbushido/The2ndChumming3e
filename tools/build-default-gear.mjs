@@ -41,6 +41,7 @@ import { AmmoStock } from '../scripts/data/ammo-stock.mjs';
 // A prepacked clip's Concealability takes SR3 p.281's footnote (the maintainer's 0.9.2 ruling).
 import { clipConceal, penalty as clipPenalty } from '../scripts/data/clip-conceal.mjs';
 import { avClipCost, FORMULA_NOTES } from '../scripts/data/book-corrections-092.mjs';
+import { VirtualInstructor } from '../scripts/data/virtual-instructor.mjs';
 // Belted ammunition adds rounds/100 to the Availability — SR3 p.281's second footnote (the maintainer's 0.9.2 ruling).
 import { beltAvailability, beltRounds, looseName } from '../scripts/data/belt-availability.mjs';
 import { PLAYABLE_EDITIONS, SOURCE_BOOKS } from '../scripts/config.js';
@@ -404,6 +405,12 @@ export const BOOK_FIXES = [
   { name: /^KnowSoft (?:Gen|Spec)\.\[\d+\]->$/, page: 'sr3.296', set: row => ({ Availability: '5/4days', Cost: String(Number(row.Memory) * 150), Concealability: '12' }) },
   // SR3 p.296: Optical Memory Chip is Mp x .5, so the 50 Mp chip is 25.
   { name: /^Optical Memory Chip \d+MP$/, page: 'sr3.296', set: row => ({ Cost: String(Number(row.Memory) * 0.5), Concealability: '12' }) },
+  // SR3 p.95 + p.223 + p.296 (TODO 310): a Virtual Instructor chip is sized on the SUM of its skill and Instruction ratings,
+  // multiplier 3, and costs Mp x 100. Upstream sized the two ratings apart and added them (Inst4Lev7 at 195 Mp, not 363).
+  { name: /^Virt Instr (?:Gen\.|Spec) Inst\d+Lev\d+->$/, page: 'sr3.296', set: row => {
+    const v = VirtualInstructor.forLevel(Number(row.Rating));
+    return { Memory: String(v.mp), Cost: String(v.cost), Availability: v.availability, 'Street Index': v.streetIndex };
+  } },
   // SR3 p.294: PANICBUTTON Hook-Up is Concealability 10, Always.
   { name: 'PANICBUTTON Hook-Up', page: 'sr3.294', set: { Concealability: '10', Availability: 'Always' } },
   // SR3 p.306: the Remote Control Deck weighs 3 and has no Concealability.

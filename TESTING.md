@@ -4260,3 +4260,14 @@ Automated: `npx playwright test buy-gear-route` (steps 1-4). Player2 owns a runn
 3. ➕ Add to cart, then *Ares Predator*, ¥450, *5P-N* → "1 at the store · 1 through a contact — two purchases", button **Buy & find a source**, the contact fields show. Confirm → a 🏪 card for the Medkit and an Etiquette Test for the Predator.
 4. As the GM, open the same dialog: the radio is there under "GM: overrule the routing"; ticking 🏪 sends the whole cart to the store (amber note on the restricted code).
 5. In session (⏱), the Predator's contact card still ends in **📝 Place order** and lands in 📦 Orders (`pendingWaits`) — unchanged by this branch.
+
+## 116. 🎓 Virtual Instructor chips priced by the formula · TODO 310 (SR3 p.95, p.223, p.296)
+
+Needs the packs rebuilt and installed (`npm run packs:build`, Foundry **closed**), then a load as the GM so the 0.10.0
+migration runs.
+1. Gear compendium → **Virt Instr Gen.** and **Virt Instr Spec**: each is ONE document, Level 1, **1,200¥**, `2/72hrs`,
+   Street Index 1, "Memory: 12", and the note states the formula.
+2. Open one, set the Level dropdown to **7** → **36,300¥**, `11/72hrs`, Memory **363** (skill 7 + Instruction 4 = 11; 11² × 3).
+3. 🛒 Buy gear on a character → the chip's levels list the same prices.
+4. An actor that owned a chip from 0.9.x (Gen. level 1 at 600¥, Memory 6) now reads **1,200¥ / Memory 12**; a chip whose
+   price a GM had changed by hand keeps it. `game.sr3e.SR3EMigrations.force()` a second time changes nothing.

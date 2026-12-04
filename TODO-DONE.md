@@ -10063,6 +10063,22 @@ under-rated teacher; with the Companion rule, the days and the 💴 Pay button d
 
 **Closed 2026-12-04:** all walked live by `tests/e2e/training.spec.mjs` (TESTING.md → *Train first*).
 
+## 310. ✅ Virtual Instructor chips priced by the formula, not flat (SR3 p.296, p.95) — **requested 2026-11-19** — done 0f80b234
+
+The 0.9.0 rules check (ledger unit `rules/instruction.md#24`, verdict *diverges*) found the two pack items
+(`packs-src/sr3e-sr3-gear/virt-instr-gen.6eb8a46819080ba8.json` 600¥, `virt-instr-spec.5f5a3b1fe50cf0a7.json`
+500¥, Availability `2/72hrs`) flat-priced. SR3 p.296 prices a Virtual Instructor Chip at **Mp × 100¥**,
+Availability **ratings total/72 hrs**, Street Index 1; SR3 p.95: size = skill rating + Instruction rating on the
+Program Size Table (p.223), multiplier 3; restricted skills double the Street Index and take Availability 10+.
+
+Maintainer's decision, 2026-11-19: **a TODO, not a 0.9.0 fix.** Wanted: rated items priced by a pure module in
+`scripts/data/` (program size → Mp → ¥ and Availability), the pack change, and a migration in the release it ships.
+
+**Done 0f80b234** (`scripts/data/virtual-instructor.mjs`): size = (skill + Instruction)² × 3, Mp × 100¥, ratings total/72 hrs;
+restricted → SI 2, Availability ≥ 10 (module only; set by hand on the item). Upstream sized the ratings apart (Lev 7 at 195 Mp,
+book 363). Defaults taken where the book is silent, put to the maintainer: Instruction = level capped at 4 (upstream's
+"Inst4Lev7"), and the Spec chip also multiplier 3 (p.95) rather than p.296's skillsoft-specialisation 2. Live: TESTING *Virtual Instructor chips*.
+
 ## 314. ✅ One Characters compendium — the example characters merged in, role folders — **DONE 2026-12-04** (c35e2621, live walk)
 
 **Audit 2026-12-02:** Built and shipped in 0.9.1 (ac67afd0, c8deacf8). Live check left: TESTING §99.

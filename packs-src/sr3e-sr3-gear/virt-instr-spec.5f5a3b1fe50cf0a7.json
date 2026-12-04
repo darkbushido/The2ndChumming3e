@@ -18,12 +18,12 @@
       "category": "Chips",
       "concealability": "",
       "rating": 1,
-      "cost": 500,
+      "cost": 1200,
       "weight": 0,
       "availability": "2/72hrs",
       "streetIndex": "1",
       "bookPage": "sr3.296",
-      "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 5</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.296): A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. A general chip costs more than a specialised one.</p><p><strong>In this system:</strong> Automated: a chip is gear — price, weight (carried), Availability and Legality; its Rating is stored. By hand: whether the chip is slotted, and what its skill or knowledge lets the character do — the GM applies it.</p></div>",
+      "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 12</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.296): A virtual instructor program on a chip: it teaches a skill (its Rating) with its own Instruction rating, adding dice to the Learning Test (SR3 p.95, p.245). Size is the two ratings added together on the Program Size Table, multiplier 3 (p.223); price Mp x 100¥, Availability the ratings total/72 hrs (p.296). A chip for an illegal or restricted skill doubles the Street Index and is Availability 10 or more — set those by hand.</p><p><strong>In this system:</strong> Automated: the Level picks the skill rating and brings its Mp, price and Availability (Instruction = the Level, at most 4 — TODO 310). By hand: the Street Index and Availability, and the Learning Test dice — the GM applies them.</p></div>",
       "legality": "Legal (3-Y for illegal or restricted skills)"
     }
   },

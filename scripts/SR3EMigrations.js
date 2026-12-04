@@ -66,6 +66,7 @@ import { ClipConceal } from './data/clip-conceal.mjs';
 import { BookCorrections092 } from './data/book-corrections-092.mjs';
 import { BeltAvailability } from './data/belt-availability.mjs';
 import { ArchetypeFixes } from './data/archetype-fixes.mjs';
+import { VirtualInstructor } from './data/virtual-instructor.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -999,6 +1000,18 @@ const MIGRATIONS = [
      */
     fixActor: actor => ArchetypeFixes.fixActor(actor),
     fixItem: item => ArchetypeFixes.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Virtual Instructor chips priced by the formula: (skill + Instruction)² x 3 Mp, Mp x 100¥ (TODO 310, SR3 p.95, p.223, p.296)',
+    /**
+     * The packs sized the skill and Instruction ratings apart and added them (a Lev 7 chip at 195 Mp); SR3 p.95 adds the
+     * RATINGS, then sizes (363 Mp). ⚠ **OVERWRITES**, argued in `VirtualInstructor.fixItem` (`scripts/data/virtual-instructor.mjs`):
+     * cost and the description's Memory only while they still hold the shipped figure for the copy's level. World items,
+     * actors' items and unlinked tokens; idempotent.
+     */
+    fixItem: item => VirtualInstructor.fixItem(item),
   },
 
 ];
