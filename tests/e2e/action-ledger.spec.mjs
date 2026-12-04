@@ -82,7 +82,8 @@ const item = (page, actor, name) => page.evaluate(({ a, n }) => {
 async function shoot({ atk, def, gm }, weapon, { readyChoice = null, fa = false } = {}) {
   if (!atk.page.__sr3eErrLog) {   // surface a throw inside rollWeapon in the failure output
     atk.page.__sr3eErrLog = true;
-    atk.page.on('pageerror', e => console.log(`[Player2 pageerror] ${e.message}`));
+    atk.page.on('pageerror', e => console.log(`[Player2 pageerror] ${e.message}
+${e.stack}`));
     atk.page.on('console', m => { if (m.type() === 'error') console.log(`[Player2 console] ${m.text()}`); });
   }
   if (!readyChoice) {
