@@ -203,4 +203,90 @@ test.describe('the web designer\'s links imported into Foundry (TODO 298)', () =
     expect(made.find(i => i.type === 'firearm').installed).toBeGreaterThan(0);
     await gm.evaluate(ids => Item.deleteDocuments(ids), made.map(i => i.id));
   });
+  test('a book vehicle\'s mod-changed stats on the imported vehicle match the page\'s', async ({ player2, browser }) => {
+    const { ctx, page } = await designerPage(browser);
+    await page.locator('[data-kind="vehicle"]').click();
+    await settled(page);
+    await page.locator('[data-mode="book"]').click();
+    await settled(page);
+    const root = page.locator('#book-root');
+    await root.locator('[data-bbase]').first().click();
+    await settled(page);
+    // Add mods until one changes a stat on the page (a chip marked vd-changed: "Book x → y").
+    for (let i = 0; i < 12 && !(await root.locator('.vd-chip.vd-changed').count()); i++) {
+      const add = root.locator('[data-badd]').nth(i);
+      if (!(await add.count())) break;
+      await add.click();
+      await settled(page);
+    }
+    const changed = await root.locator('.vd-chip.vd-changed').evaluateAll(cs => cs.map(c => [c.querySelector('span').textContent.trim(), c.querySelector('b').textContent.trim()]));
+    expect(changed.length, 'some mod on the first shelf changes a stat').toBeGreaterThan(0);
+    await root.locator('.vd-name').fill(BOOK);
+    await root.locator('.vd-name').press('Tab');
+    await settled(page);
+    const link = await designLink(page);
+    await ctx.close();
+
+    const p2 = player2.page;
+    const dialog = await pasteLink(p2, link, BOOK);
+    await dialog.getByRole('button', { name: /^Import$/ }).click();
+    const LABELS = { Handling: 'handling', Speed: 'speed', Accel: 'accel', Body: 'body', Armor: 'armor', Sig: 'sig', Autonav: 'autonav',
+      Pilot: 'pilot', Sensor: 'sensor', Cargo: 'cargo', Load: 'load' };
+    const sheet = await p2.waitForFunction(({ n, keys }) => {
+      const a = game.actors.find(x => x.type === 'vehicle' && x.name === n);
+      const st = a?.items.size ? a.system.derived?.vehicleMods?.stats : null;
+      return st ? Object.fromEntries(keys.map(k => [k, st[k] ? String(st[k].value) : null])) : null;
+    }, { n: BOOK, keys: changed.map(([l]) => LABELS[l]) }, { timeout: 20_000 }).then(h => h.jsonValue());
+    for (const [label, value] of changed) expect(sheet[LABELS[label]], label).toBe(value);
+    // …and the sheet shows it: "What the mods change" lists "<Stat> own → value".
+    await p2.evaluate(n => game.actors.find(x => x.name === n).sheet.render(true), BOOK);
+    const vs = p2.locator('.application.sheet', { hasText: 'What the mods change' }).last();
+    await expect(vs).toBeVisible({ timeout: 15_000 });
+    for (const [label, value] of changed) await expect(vs.locator('.sr-vehicle-modfx')).toContainText(new RegExp(`${label}\s+\S+\s+→\s+${value.replace(/[/]/g, '\/')}`));
+    await p2.evaluate(n => game.actors.find(x => x.name === n)?.sheet?.close(), BOOK);
+  });
+
+  test('✎ on an imported gun\'s accessory opens that accessory\'s sheet', async ({ player2, janitor, browser }) => {
+    const owner = await createTestActor(janitor.page, { name: OWNER, ownerUserName: 'Player2', withToken: false });
+    created.push(owner.id);
+    const { link } = await buildPredator(browser);
+    const p2 = player2.page;
+    const dialog = await pasteLink(p2, link, 'Ares Predator');
+    await dialog.locator('#sr3e-design-target').selectOption(owner.id);
+    await dialog.getByRole('button', { name: /^Import$/ }).click();
+    const gun = await p2.waitForFunction(id => {
+      const g = game.actors.get(id)?.items.find(i => i.type === 'firearm' && i.getFlag('The2ndChumming3e', 'designImport'));
+      return g ? { id: g.id, mod: g.system.installed?.[0]?.name } : null;
+    }, owner.id, { timeout: 20_000 }).then(h => h.jsonValue());
+    await p2.evaluate(({ a, i }) => game.actors.get(a).items.get(i).sheet.render(true), { a: owner.id, i: gun.id });
+    const gunSheet = p2.locator('.application.sheet', { has: p2.locator('.sr-mod-open') }).last();
+    await gunSheet.locator('.sr-mod-open').first().click();
+    const modSheet = p2.locator('.application.sheet .window-title', { hasText: gun.mod });
+    await expect(modSheet.first()).toBeVisible({ timeout: 15_000 });
+    await p2.evaluate(() => [...foundry.applications.instances.values()].filter(w => w.options?.classes?.includes('sheet')).forEach(w => w.close()));
+  });
+
+  test('a player who owns no character sees the warning, and nothing is created', async ({ player3, janitor, browser }) => {
+    const gm = janitor.page;
+    // Player3 may own characters in the test world: take that ownership away for the test, and put it back after.
+    const p3id = await gm.evaluate(() => game.users.getName('Player3').id);
+    const saved = await gm.evaluate(async uid => {
+      const owned = game.actors.filter(a => (a.type === 'character' || a.type === 'npc') && a.ownership[uid] === 3);
+      const out = owned.map(a => [a.id, 3]);
+      for (const a of owned) await a.update({ [`ownership.${uid}`]: 0 });
+      return out;
+    }, p3id);
+    try {
+      const { link } = await buildPredator(browser);
+      const p3 = player3.page;
+      await p3.waitForFunction(() => !game.actors.some(a => a.isOwner && (a.type === 'character' || a.type === 'npc') && game.sr3e.isLiveActor(a)), null, { timeout: 15_000 });
+      const before = await p3.evaluate(() => game.items.size);
+      const dialog = await pasteLink(p3, link, 'Ares Predator');
+      await dialog.getByRole('button', { name: /^Import$/ }).click();
+      await expect(p3.locator('#notifications .notification', { hasText: 'You own no character to import onto.' }).first()).toBeVisible({ timeout: 10_000 });
+      expect(await p3.evaluate(() => game.items.size)).toBe(before);
+    } finally {
+      await gm.evaluate(async ({ uid, list }) => { for (const [id, lvl] of list) await game.actors.get(id)?.update({ [`ownership.${uid}`]: lvl }); }, { uid: p3id, list: saved });
+    }
+  });
 });
