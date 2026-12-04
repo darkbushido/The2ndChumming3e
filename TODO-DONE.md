@@ -9350,6 +9350,49 @@ against the OCR. 46 were flagged, and all were OCR failures; none is a text-laye
 **Code citations done too:** all 1,717 in `scripts/` checked; none is a text-layer misread.
 **Done:** the remaining entries were checked too; see `audit/text-layer-check.md`. No text-layer misread found outside R3R.
 
+## 298. ✅ (b132cc22) Web gear designer on GitHub Pages — weapons first, imports into Foundry
+
+**Audit 2026-12-02:** Built and merged (b531ed29, 984614b3, 56f1f2b7). Live check left: the three 🧪 import blocks.
+
+Agreed design (2026-11-11): [docs/web-designer-proposal.md](docs/web-designer-proposal.md). A stateless page at
+`/designer/vX.Y.Z/` sharing the pure `scripts/data/` rule modules with the in-Foundry designer (TODO 297).
+Public data is stats + book/page only (never SR-OCR). A design travels as a compressed link or JSON of pack ids +
+choices; Foundry imports it through a paste dialog or a macro, recomputes, warns on any mismatch, and imports anyway.
+v1 = weapons (mods, mounts, integral items, ammo); vehicles, then cyberware/decks, follow as their own items.
+
+**Built (weapons v1):** `npm run designer:build` / `npm run designer:serve` (http://localhost:5178); 📥 Import design in the
+Items directory and the "SR3E Import Gear Design" macro. Unit-tested (`tests/designer.test.mjs`, mutant `design-claims-trusted`).
+**Vehicles (2026-11-12, on top of TODO 297's branch, merged in):** the page's Vehicle tab — chassis, power plant,
+functional improvements, design options, R3R mods at their levels, class and mark-up — priced by the same `VehicleDesign`
+the 🛠 Vehicle Designer runs. Importing one opens that designer filled in, on its summary; its Create makes the vehicle
+(`sr3e.actor.create`). A hand-typed option figure in a link is ignored (mutant `vehicle-link-trusted`).
+**The Foundry look (2026-11-12, the maintainer: "the multi step graphic design we used in foundry"):** the 🛠 Vehicle
+Designer's markup and wiring moved to `scripts/data/vehicle-designer-view.mjs`, which the window AND the page render — the
+same five steps. Weapons get a wizard in the same style (`weapon-designer-view.mjs`: gun-type chips, gun cards, accessory
+shelves by mount, ammo, price). **Modify a book vehicle** ("Book stats + aftermarket mods"): the Vehicle tab's second mode
+picks one of the packs' 263 vehicles and adds R3R mods at their printed price, levels, CF and Load — no Design Points; a
+mod printed with no price is priced from that vehicle (`VehicleMods.price`, as on install), the stats shown with the mods
+applied (`VehicleMods.effective`). `GearDesign.assembleBookVehicle`; `book-vehicle-view.mjs`; mutant
+`book-vehicle-mod-unpriced`. Weapons have no "modify from the book" extra: SR3 prints no rules for designing a gun (the
+maintainer: skip it).
+✔ **Walked live (vehicles):** paste a vehicle link → the preview shows chassis, DP and price → Import
+opens the designer at its summary with the same DP → Create, as a player, gives an owned vehicle with its mods.
+✔ **Walked live (book vehicle):** paste a "Modify a book vehicle" link → the preview names the vehicle, its mods and the
+recomputed price → Import, as a player, copies the vehicle (owned, not a template) with the mods on it at the page's prices,
+and the sheet's stats match the page's (Armor, Speed…).
+✔ **Walked live (weapons):** paste a designer link → preview shows the weapon, its mods and warnings → Import
+onto a character puts the gun (mods inside, ✎ opens them) and one ammo stockpile on the sheet; a GM's world-item import;
+a player with no character sees the warning.
+**Automated 2026-12-03 — `tests/e2e/vehicle-design.spec.mjs`:** all three blocks through `SR3EDesignImport.prepare` / `createVehicle`
+/ `create` as Player2 (owned, not a template, mods at their prices, stats = `result.effective`; gun + silencer + one clip),
+and a GM's targets include the world. **Left by hand:** the paste dialog itself, the no-character warning.
+**Walked 2026-12-03 (`tests/e2e/designer-import.spec.mjs`, 4/4 live):** the vehicle link → preview (chassis, DP, price) → the
+Designer opens on its summary with the same DP → Create as Player2 gives an owned vehicle carrying the mod; the book-vehicle link →
+preview names its mods and price → Import as Player2 copies it, owned, not a template, mod on it; the weapon link → preview shows
+the gun, accessory and ammo → Import onto Player2's character puts the gun (accessory inside) and one ammo stockpile on it; the
+GM's world-item import. **Also walked (same spec, 12/12 live with `designer-armor.spec.mjs` on main 08ce8569):** the book vehicle's
+mod-changed stats against the page's (Vehicle Armor → Armor); ✎ opening the gun's mod; a player with no character seeing the warning.
+
 ## 299. ✅ Token senses — low-light, thermographic, ultrasound, astral sight — **requested 2026-11-11** — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #335)**
 
 **Audit 2026-12-02:** Built (merge 24f2749d). Live check left: the 12 steps below and TESTING §93.
