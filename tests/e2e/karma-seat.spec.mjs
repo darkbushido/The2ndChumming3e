@@ -21,7 +21,9 @@ const summary = (page, name) => page.evaluate(async n => {
   const el = a.sheet.element;
   const box = el.querySelector('.sr-karma-pool-summary input');
   return box ? { value: box.value, readOnly: box.readOnly, disabled: box.disabled, name: box.getAttribute('name'),
-    goodKarma: !!el.querySelector('[name="system.karma"]'), totalKarma: !!el.querySelector('[name="system.totalKarma"]') } : null;
+    // A player sees Good and Total Karma read-only and UNNAMED (TODO 218), so find them by label.
+    goodKarma: [...el.querySelectorAll('label.inline-field')].some(l => l.textContent.trim().startsWith('Good Karma')),
+    totalKarma: [...el.querySelectorAll('label.inline-field')].some(l => l.textContent.trim().startsWith('Total Karma')) } : null;
 }, name);
 
 test.describe('Karma from Player2\'s seat; a forced migration keeps a burned Pool (TODO 328, §71)', () => {

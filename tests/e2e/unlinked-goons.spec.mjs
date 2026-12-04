@@ -242,12 +242,20 @@ test.describe('unlinked goons keep their own wounds and statuses (TODO 260)', ()
     await onlyAlpha(janitor.page, 'melee');
   });
 
-  test('grenade: a blast on Goon Alpha (Bravo out of range) wounds Alpha only', async ({ janitor }) => {
-    const gm = janitor.page;
-    test.skip(!(await gm.evaluate(() => game.users.activeGM?.isSelf)), 'the GM batch runs on the ACTIVE GM; this client is not it');
-    // Bravo well out of the blast.
-    await gm.evaluate(async b => { const t = canvas.scene.tokens.find(x => x.name === b);
-      await t.update({ x: t.x + 3000 }, { animate: false }); window.__goonRegions = canvas.scene.regions.map(r => r.id); }, BRAVO);
+  test('grenade: a blast on Goon Alpha (Bravo out of range) wounds Alpha only', async ({ player3, janitor }) => {
+    test.slow();
+    const gm = janitor.page, p3 = player3.page;
+    // Bravo well out of the blast. Moving a token here is refused (the world's movement rules), so the token is
+    // re-made out of range: the same unlinked actor, the same name, an empty delta like the original's.
+    const moved = await gm.evaluate(async b => { const t = canvas.scene.tokens.find(x => x.name === b);
+      window.__goonRegions = canvas.scene.regions.map(r => r.id);
+      const to = Math.max(canvas.dimensions.sceneX, t.x - 1200);
+      const data = t.toObject(); delete data._id; data.x = to;
+      await t.delete();
+      await canvas.scene.createEmbeddedDocuments('Token', [data]);
+      return to; }, BRAVO);
+    await expect.poll(() => gm.evaluate(b => canvas.scene.tokens.find(x => x.name === b)?.x, BRAVO),
+      { message: 'Bravo out of the blast', timeout: 15_000 }).toBe(moved);
     await forceFaces(gm, [5, 5, 5]);   // TN 4, three hits, nothing to explode
     await fireAndForget(gm, `const t = canvas.scene.tokens.find(x => x.name === ${JSON.stringify(ALPHA)}).object;
       const c = { x: t.center.x, y: t.center.y };
@@ -255,22 +263,27 @@ test.describe('unlinked goons keep their own wounds and statuses (TODO 260)', ()
         skipWoundMod: true, skipSustainMod: true, isWeaponRoll: true, isAoE: true,
         aoeCenter: c, aoeRadius: 10, aoeThrowerCenter: { x: c.x - 300, y: c.y }, rawDamage: '10S',
         damageBase: { power: 10, level: 'S', isStun: false } });`);
-    await gm.locator(`${CHAT_LOG} .sr-blast-npc-btn`).last().waitFor({ timeout: 30_000 });
-    await unforce(gm);
-    const targets = await gm.evaluate(() => {
-      const b = [...document.querySelectorAll('#chat .sr-blast-npc-btn')].at(-1);
-      return JSON.parse(b.dataset.payload).targets.map(t => ({ name: t.name, ref: t.actorId }));
+    // The goons are Player3's, so each caught one gets its OWN 🛡 Resist button (TODO 249), not the GM batch.
+    const btns = () => p3.evaluate(() => {
+      const card = [...document.querySelectorAll('#chat .message')].filter(m => m.textContent.includes('__TEST goon grenade')).at(-1);
+      return card ? [...card.querySelectorAll('.sr-soak-btn')].map(b => ({ text: b.textContent, ref: JSON.parse(b.dataset.payload).targetActorId })) : null;
     });
-    expect(targets.map(t => t.name), 'only Alpha is caught').toEqual([ALPHA]);
-    expect(targets[0].ref, 'by its token uuid').toMatch(/Token\./);
-    await clickNewestChatButton(gm, '.sr-blast-npc-btn');
-    const batch = dlg(gm, /Damage Resistance for the NPCs/i);
-    await batch.waitFor({ state: 'visible', timeout: 20_000 });
-    await forceFaces(gm, [2]);
-    await batch.getByRole('button', { name: /Roll them all/i }).click();
-    await gm.locator(`${CHAT_LOG} .sr-blast-batch-card .sr-assign-damage-btn`).last().waitFor({ timeout: 30_000 });
+    await expect.poll(btns, { timeout: 30_000 }).not.toBeNull();
     await unforce(gm);
-    await clickNewestChatButton(gm, '.sr-blast-batch-card .sr-assign-damage-btn');
+    const list = await btns();
+    expect(list.some(b => b.text.includes(BRAVO)), 'Bravo is not caught').toBe(false);
+    const alpha = list.find(b => b.text.includes(ALPHA));
+    expect(alpha, 'Alpha is caught').toBeTruthy();
+    expect(alpha.ref, 'by its token uuid').toMatch(/Token\./);
+    await p3.evaluate(a => { const card = [...document.querySelectorAll('#chat .message')].filter(m => m.textContent.includes('__TEST goon grenade')).at(-1);
+      [...card.querySelectorAll('.sr-soak-btn')].find(b => b.textContent.includes(a)).click(); }, ALPHA);
+    await p3.locator(`${CHAT_LOG} .sr-soak-roll-btn`).last().waitFor({ timeout: 30_000 });
+    await setNewestChatField(p3, 'sr-soak-body', 1);
+    await setNewestChatField(p3, 'sr-soak-cp', 0);
+    await forceFaces(p3, [2]);
+    await clickNewestChatButton(p3, '.sr-soak-roll-btn');
+    await p3.locator(`${CHAT_LOG} .sr-assign-damage-btn`).last().waitFor({ timeout: 30_000 });
+    await clickNewestChatButton(p3, '.sr-assign-damage-btn');
     await onlyAlpha(gm, 'grenade');
   });
 

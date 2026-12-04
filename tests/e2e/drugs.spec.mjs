@@ -170,7 +170,8 @@ test.describe('drugs — addiction, tolerance, withdrawal (TODO 124, §39)', () 
     expect(r.note).toContain('Drugs +3');
     expect(r.woundMod, 'Moderate Stun with an empty track').toBe(-2);
     await sheetOp(p2, USER, 'day');
-    await expect.poll(async () => (await rec(gm, USER)).text).toBe('4M•');
+    // Forced withdrawal drops a point a day; back at the base rating the addiction ends (DrugRules.passDay).
+    await expect.poll(async () => (await rec(gm, USER)).text).toBe('4M');
   });
 
   test('Cram: 🎲 Kick it → ✔ Begin withdrawal; a dose during withdrawal is a Relapse', async ({ janitor, player2 }) => {

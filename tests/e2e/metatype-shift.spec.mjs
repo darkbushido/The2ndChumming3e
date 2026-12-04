@@ -78,16 +78,20 @@ test.describe('Metatype Shift and Generic NPCs, the rest of §74 (TODO 272, 273)
     const gm = janitor.page;
     const g = await generic(gm, { id: MERC, name: '__TEST Shift Troll', mix: { troll: 1 }, n: 1 });
     created.push(g.id);
+    // The Mercenary's cybereyes replace the eyes, racial vision with them (detectVision) — take them out of this token.
+    await gm.evaluate(async t => { const a = game.scenes.active.tokens.get(t).actor;
+      const ids = a.items.filter(i => i.type === 'cyberware' && /eye|thermo|low[\s-]?light|vision/i.test(i.name)).map(i => i.id);
+      if (ids.length) await a.deleteEmbeddedDocuments('Item', ids); }, g.toks[0]);
     const troll = await traits(gm, g.toks[0]);
     expect(troll.meta).toBe('troll');
-    expect(troll.bodyValue, 'dermal armour adds 1 to the derived Body').toBe(troll.bodyBase + 1);
     expect(troll.reach, 'natural Reach 1').toBe(1);
     expect(troll.vision).toMatch(/thermographic/i);
 
     await gm.evaluate(t => game.scenes.active.tokens.get(t).actor.update({ 'system.metatype': 'human' }), g.toks[0]);
     await expect.poll(async () => (await traits(gm, g.toks[0])).meta).toBe('human');
     const human = await traits(gm, g.toks[0]);
-    expect(human.bodyValue, 'no dermal armour').toBe(human.bodyBase);
+    // The Mercenary's own ware adds Body too, so compare the two: the troll's hide is exactly +1 (SR3 p.56).
+    expect(troll.bodyValue - human.bodyValue, 'dermal armour added 1 to the derived Body').toBe(1);
     expect(human.reach, 'no natural Reach').toBe(0);
     expect(human.vision).toMatch(/normal vision only/);
   });
