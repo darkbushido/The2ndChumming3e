@@ -10402,7 +10402,7 @@ Found by `tests/e2e/token-senses.spec.mjs` (TESTING §93): the HUD field saves `
 `detectionUpdate` (`scripts/data/token-senses.mjs`) prefers the token's prior range over the new one, so the
 detection range stays 50. Decide which wins (a GM-edited token range vs the field) and drop the spec's `test.fail`.
 
-## 352. ✅ Virtual Instructor chips: an Instruction rating of their own — remainder of [#310](#310) (provisional number) — **requested 2026-12-04**
+## 352. ✅ Virtual Instructor chips: an Instruction rating of their own — remainder of [#310](#310) (provisional number) — **requested 2026-12-04** — done de4ec7ca
 
 The maintainer's ruling on TODO 310 (2026-12-04): the chip's Instruction rating is a **separate field**, not "the Level,
 capped at 4" (SR3 p.95: skill + Instruction, sized at multiplier 3); Gen. and Spec both stay at multiplier 3.
