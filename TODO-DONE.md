@@ -8392,7 +8392,7 @@ runs out. Wanted: an expiry date on each, and a way to handle a month passing (s
 offer the charge through the 📒 Ledger — offer, never apply). Check the book first for the payment
 periods. This is a feature, so it goes on a branch.
 **Built** with TODO 318 (book: lifestyles monthly SR3 p.239-240, missed payments p.240; DocWagon yearly p.303-304) —
-`.claude/rules/karma-and-economy.md`, live check TESTING.md §114.
+`.claude/rules/karma-and-economy.md`, live check TESTING.md §115.
 
 ## 191. ✅ Buff spells on yourself or an ally should not need to hit — `dfb91371`
 
@@ -10024,7 +10024,7 @@ hours" — nobody tracks when those come due. Wanted: a world date/time the GM a
 📦 orders — `pendingWaits`, TODO 288, which today has "no world clock — the GM judges the time") stamped with its due
 date, so the cards and 📦 Orders window say **how many days are left** before the next healing roll or the delivery.
 Goes with [#190](#190) (DocWagon / lifestyle expiry needs the same clock). Feature, so a branch (the maintainer, 2026-11-23).
-**Built** to the design the maintainer confirmed 2026-12-04 (grilled in three rounds) — `.claude/rules/karma-and-economy.md`, live check TESTING.md §114.
+**Built** to the design the maintainer confirmed 2026-12-04 (grilled in three rounds) — `.claude/rules/karma-and-economy.md`, live check TESTING.md §115.
 
 ## 319. 🛒 Forged Credstick [4] asked ¥1,000 — the level's price was not taken ✅ — fixed 80108bdc (Buy from an owned rated item took the base row's price; `GearSearch.openingFields`)
 

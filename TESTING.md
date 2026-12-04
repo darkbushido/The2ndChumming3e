@@ -4237,7 +4237,7 @@ Rigger X with two drones (A, B) linked as driver.
 3. Fire A's weapon (A on RCD, X jumped into B): a warning toast, and the attack card label ends **⚠ A is not the primary drone … (SR3 p.157)**. The roll still goes ahead on A's Pilot Rating.
 4. Set both drones to **RCD** (captain's chair) and fire A: **no** warning.
 
-## 114. 📅 World calendar and 💴 upkeep (TODO 318 + 190, branch `claude/calendar-52b53a` — SR3 p.127, p.239-240, p.273, p.303-304; FULL Foundry restart: `system.upkeep` is a new data-model field)
+## 115. 📅 World calendar and 💴 upkeep (TODO 318 + 190, branch `claude/calendar-52b53a` — SR3 p.127, p.239-240, p.273, p.303-304; FULL Foundry restart: `system.upkeep` is a new data-model field)
 
 Automated: `npx playwright test tests/e2e/calendar.spec.mjs` (GM seat only). By hand, as the GM:
 
