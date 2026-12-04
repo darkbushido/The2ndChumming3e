@@ -7258,6 +7258,56 @@ for the spellcasting helper for the maintainer to review before anything is buil
 
 <a id="131"></a>
 
+## 124. ✅ Drug rules — addiction, tolerance and effects — **DONE 2026-12-03** (2e162d85, live walk)
+
+**Audit 2026-12-02:** Built (d3d89a21, bc3ec330, e31c6db1). Live check left: TESTING §39. The book-vs-book questions above are still unanswered.
+**Live 2026-12-03:** every TESTING §39 box walked by `tests/e2e/drugs.spec.mjs` (Cram dose → addiction → crash → forced withdrawal → kicking → relapse, Edge at five doses, Jazz's 🩸 soak, a second player refused). The book-vs-book questions below moved to [#340](TODO.md#340).
+
+> **Built** (0.6 feature, not yet merged). See CLAUDE.md → *Drugs*. Addiction, tolerance, Edge,
+> fixes, the monthly test, kicking, withdrawal/forced/recovery and relapse (M&M pp.108-110); effects
+> and crashes for the drugs whose text gives numbers (pp.117-123); a standing TN that rides with
+> sustaining everywhere; the M&M drug pack rebuilt as one item per drug. Live check: TESTING.md §39.
+>
+> **For the maintainer — the book disagrees with itself or is silent:**
+> 1. **Voluntary withdrawal's example vs its rule (p.110).** The rule drops the rating 1 per two
+>    days *to the base*; the example gives Twitch (13, base 4) *"26 days (2 x 13)"*. The rule is
+>    implemented (18 days); the forced example (14 − 4 = 10) agrees with it.
+> 2. **Kicking with two addictions (p.109).** "+4 if both" names one Addiction Rating; Jazz has two
+>    (4M/5P). The higher is used; the card's TN is editable.
+> 3. **Withdrawal's "+2 to all his target numbers" (p.110)** is given sustaining's scope — every test
+>    but Damage Resistance. The book does not say whether the soak takes it.
+> 4. **Drug pain resistance with the adept power** takes the larger, not the sum (unstated).
+> 5. **Cram's crash, "Moderate Stun damage for an equivalent duration" (p.122)**, is modelled as a
+>    Moderate wound's modifier that ends with the crash, not boxes ticked on the track.
+> 6. **Addiction tests take no wound or sustaining modifier** — the TN is the rating p.108 names.
+> 7. **Pack corrections made from the book** (reported by `tools/fix-mm-drugs.mjs`): Kamikaze 4P → 5P
+>    (the M&M item carried SR2's rating), CS Speed/Vector un-swapped, nine availabilities that were
+>    another column's value, Novocoke → Novacoke.
+
+**Request (maintainer):** *"add … another for drug implementation."*
+
+**Today:** `drug` is a **reference-only** item type (`DrugData`: category, addiction, tolerance,
+effect, speed, vector, availability, cost, street index, notes). 48 drugs ship in four packs
+(`sr3e-mm-drugs` 40 · `sr3e-st-drugs` 3 · `sr3e-tal-drugs` 3 · `sr3e-sota-drugs` 2), plus the
+default-book gear branch's `sr3e-sr2-drugs` / `sr3e-sr3-drugs` and M&M's merged listings. The actor
+sheet lists drugs; **nothing rolls or applies anything.**
+
+**What the books define — audit first, quoting each page:**
+- **Effects** with game numbers, e.g. M&M: Kamikaze (+1 Quickness, +2 Strength, +1 Willpower, +1D6
+  Initiative, p.119), Zen (+1 Willpower, −2 Reaction, p.122), Deepweed (+1 Willpower, p.123), Laés
+  (a Body (6) Test against memory loss); SR3 core's toxins and compounds.
+- **Onset (Speed), duration, and the crash** after it wears off.
+- **Addiction and Tolerance** — the Addiction ratings (`2M`, `4M+3P`, `5M/5P` — Mental/Physical)
+  and the tests they drive.
+- **Toxin resistance** — already partly modelled: the `toxin` situational bonus (Body Control,
+  Nephritic Screen, a dwarf's +2) on the attribute-roll dialog (TODO 98).
+
+**Shape it would take** (a feature — a branch, the minor version): a "💊 Take" action on a drug item
+that applies its effects as a timed boost (the Adrenal Pump's `augmentations` pattern: rolled
+duration, counted down on the round hook, a crash card on expiry), a resistance/addiction roll card
+in the healing helper's style, and the effects as data on the item rather than parsed from prose.
+Effects offered and applied only on a click — nothing automatic, per the design ethos.
+
 ## 125. ✅ Evaluate shadowrun2e.com as a source for 2nd-edition gear — **requested 2026-09-15** · obsolete — SR2 content archived (097c5337)
 
 **Request (maintainer):** *"evaluate https://www.shadowrun2e.com/index.html for gear. incase we need
@@ -8813,6 +8863,32 @@ generated, so the corrections are `ACCESSORY_FIXES` in `tools/build-default-gear
 - **Low-power laser sight**: the two SR2 *Fields of Fire* copies become one *Cannon Companion* customisation,
   800¥ (DP +100 × 8), Top/Under, cc.82 — the maintainer's choice, so it stays in an SR3 book.
 
+## 260. ✅ Unlinked NPC tokens share wounds and statuses through their sidebar actor — **DONE 2026-12-03** (2e162d85, live walk)
+
+**Audit 2026-12-02:** Fixed (216fe433, `actor-ref.mjs`); the one-off clean-up tool IS built (66efba26, `SR3ENpcReset.js`, `tests/npc-reset.test.mjs`). Live check left: the two-goon check above.
+**Live 2026-12-03, melee, grenade and spell** (`tests/e2e/unlinked-goons.spec.mjs`): each lands on the targeted goon only, the card carrying its token uuid; the other goon and the sidebar NPC stay clean. With the ranged walk, step (1) below is done; step (2), the call on the clean-up tool, moved to [#341](TODO.md#341).
+
+Observed (the maintainer): "Mark prone should only do the token on the map. That explains why when I drag an actor
+onto the map it has previous statuses applied." **Reproduced in `test-shadowrun`:** two unlinked tokens of one NPC;
+assigning 3 wounds to Goon A through the card's path left the sidebar NPC, Goon A **and Goon B** at 3; Mark prone
+made all three prone. Through Goon A's own token uuid, only Goon A changed.
+**Cause:** card payloads carry `actorId`, and a synthetic token actor has the SAME id as its sidebar actor, so
+`game.actors.get(actorId)` / `SR3EQuery.resolve(actorId)` reach the sidebar actor, whose data every unlinked token
+inherits. Affects at least: Assign the wound (soak result), Mark prone (Knockdown, failed charge), Mark stunned
+(shock), Knockdown's target; likely more (~60 `actorId:` payloads in SR3EActor.js). A bug fix, on `main`.
+
+**Fixed in 216fe433 (2026-10-24), not yet walked live** (Foundry was down): `actorRef`/`actorFrom`
+(`scripts/data/actor-ref.mjs`), 94 payload writers, every `game.actors.get` read, token-per-row target dialogs,
+spell AoE dedupe, the auto-defeated hook. Tests `actor-ref` (ratchet), `targeting`; 2 mutants.
+**Live 2026-12-03, ranged path** (`tests/e2e/unlinked-goons.spec.mjs`): a shot at one unlinked goon wounded the
+sidebar NPC and its other copy, because `rollWeapon` still carried `targetActorId` and its own `actorId` as bare
+ids. Fixed on `claude/e2e-combat-ba6c1b` (9073f421; the `…ActorId = x.id` assignment form is now ratcheted, mutant
+`actor-ref-rollweapon-bare-target`). After the fix the wound, Mark prone and Mark stunned land on that goon only,
+and the PC is unchanged. Melee, grenade and spell were not driven.
+**Still to do before closing:** (1) the live check — two unlinked goons; ranged, melee, grenade and spell damage plus
+Mark prone / Mark stunned land on one goon only; a PC is unchanged; (2) the maintainer's call on a one-off GM tool to
+clear wounds and statuses that sidebar NPCs already collected this way (built in 66efba26, `SR3ENpcReset.js`).
+
 ## 261. ✅ Every rated item is ONE document — its level is its rating, picked from a dropdown, never part of its name — **requested 2026-10-24** — merged in 74d8fcf6
 
 The maintainer: *"remove the level from all mods and put them as a dropdown inside the mod"* (cyber, weapon and
@@ -9060,6 +9136,20 @@ alone is 197 documents, one per clip size and type, so a search for a pistol's a
 - `tests/ammo-shop.test.mjs`, mutants `ammo-shop-*`; live check TESTING.md §73.
 - Not done: the packs still carry no class on the weapon-specific munitions — stating one per box would let
   `reload()` refuse them for the wrong gun too.
+
+## 272. ✅ Metatype Shift — Meet the contact restates the stats for the chosen race — **DONE 2026-12-03** (2e162d85, live walk)
+
+**Audit 2026-12-02:** Built (88436981, 7868b18b). Live check left: TESTING §74.
+**Live 2026-12-03:** caps and floor, and traits following the metatype, walked by `tests/e2e/metatype-shift.spec.mjs`; Meet the contact's shift by `npcs.spec.mjs`. Every §74 box of this TODO is ticked.
+
+The book's metatype was an example but the stat block stayed the book's race. Rule (the maintainer, 2026-10-25):
+subtract the book race's modifiers, add the new race's (Racial Modifications Table, SR3 p.56), cap at the racial
+maximum (p.245), never below 1; Essence and skills unchanged; metavariants out of scope.
+
+**Built (branch `claude/metatype-shift-c4c21d`):** `scripts/data/metatype-shift.mjs` (pure), applied by
+`SR3EMeetContact` after the NPC is created; the amber line says what was adjusted. `tests/metatype-shift.test.mjs`.
+Troll dermal armour, troll Reach and racial vision already follow `system.metatype`. **Not modelled:** a dwarf's
++2 Body against disease and toxins (p.56, TODO 98). Live check: TESTING.md §74.
 
 ## 274. ✅ The core rulebook's sample characters as an Actor pack — **requested 2026-10-25** — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #334)**
 
