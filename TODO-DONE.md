@@ -10001,6 +10001,21 @@ options, one of each, levels in the cart), a price step; `GearDesign.assembleArm
 - [x] Live check in Foundry (TESTING.md checklist 94) and a preview of the page — walked 2026-12-03 by
   `tests/e2e/designer-armor.spec.mjs` (5/5 live); how the page looks is on the maintainer's eye-check list.
 
+## 314. ✅ One Characters compendium — the example characters merged in, role folders — **DONE 2026-12-04** (c35e2621, live walk)
+
+**Audit 2026-12-02:** Built and shipped in 0.9.1 (ac67afd0, c8deacf8). Live check left: TESTING §99.
+
+`sr3e-example-characters` (4 opposition NPCs) was folded into `sr3e-sr3-archetypes`, relabelled "Characters", with six
+role folders (Street Fighters · Magic · Matrix & Tech · Riggers · Face & Legwork · Opposition (GM)). Ships in 0.9.1; a
+0.9.1 migration re-points world actors' `_stats.compendiumSource`. Open: the Opposition NPCs now sit under the core book's
+`book: sr3` gate (the old pack had none) — acceptable, but say so if a GM ever hides the core book; and
+`rawdata`/audit ledgers still name the old pack (history, left as is).
+
+**Live 2026-12-03** (`tests/e2e/characters-pack.spec.mjs`, after a full restart): one pack, six role folders with the
+right counts and nothing loose, Corporate Security Human loads with the silhouette and its items, a world copy from the
+old pack is re-pointed by the migration and a second `force()` changes nothing. **Left:** §99's sidebar box fails in an
+existing world — [#345](#345), fixed by a 0.10.0 migration and walked live 2026-12-04; every §99 box is ticked.
+
 ## 316. ✅ Guide page: sample characters from every SR3 book — **requested 2026-11-22** · done de85e379
 
 A `guides/` page listing every archetype and sample character printed in the 3rd-edition books, by book. Maintainer's
@@ -10210,3 +10225,19 @@ the maintainer (grilling, 2026-11-30/12-01):
 
 TESTING §89's open boxes: an adept's Enhanced Perception dice (hover names the power), a wounded character's roll adding
 the wound modifier, and 🔍 Concealment's Perception Test still reading its success line.
+
+## 345. ✅ An existing world keeps the old character-pack folders after 0.9.1 — **DONE 2026-12-04** (c35e2621, live walk)
+
+In `test-shadowrun`, after the 0.9.1 full restart, `core.compendiumConfiguration` still puts `sr3e-sr3-archetypes` in
+the world's old **"Sample Characters"** folder (under Reference), and an empty **"Example Characters"** folder remains.
+`system.json`'s `packFolders` ("Characters") only seed a world that has no folders yet, so TESTING §99's first box
+fails for every world made before the change. Likely fix: a 0.9.1-era migration (GM, once) that moves the pack's
+`compendiumConfiguration.folder` to the manifest's "Characters" folder and deletes the Example/Sample Characters
+folders if they are empty — the maintainer's call whether to touch world folders at all. `tests/e2e/characters-pack.spec.mjs`
+tracks it with `test.fail` — remove that line when fixed.
+
+**Fixed 2026-12-04 (c35e2621):** a 0.10.0 world migration (`fixWorld`, a new world-level hook on `_apply`) runs
+`CharacterFolders.plan` (`scripts/data/character-folders.mjs`, pure): Reference → Characters is found or made, the pack's
+`compendiumConfiguration.folder` points at it, and Example/Sample Characters are deleted only when empty.
+`tests/character-folders.test.mjs`, mutant `character-folders-deletes-busy-folder`; `characters-pack.spec.mjs`'s sidebar
+test passes live on `test-shadowrun` after a code-only F5.

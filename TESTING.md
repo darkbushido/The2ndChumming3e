@@ -4075,7 +4075,7 @@ Rules: `scripts/data/modded-buy.mjs` (`tests/modded-buy.test.mjs`, two mutants).
       and linked to the buyer.
 
 ## 99. 🗂 One Characters compendium (TODO 314, 0.9.1 — needs a FULL Foundry restart: `system.json` changed)
-- [ ] Compendium sidebar: no "Example Characters" folder; **Characters** holds one pack "Shadowrun 3rd — Characters". ⚠ Fails in `test-shadowrun` (made before 0.9.1): the pack sits in the old "Sample Characters" folder and an empty "Example Characters" stays — TODO 345.
+- [x] Compendium sidebar: no "Example Characters" folder; **Characters** holds one pack "Shadowrun 3rd — Characters". — ✅ 2026-12-04, `tests/e2e/characters-pack.spec.mjs` (an older world is repaired on load by the 0.10.0 migration, TODO 345)
 - [x] Open it: six folders (Street Fighters 5 · Magic 5 · Matrix & Tech 2 · Riggers 2 · Face & Legwork 2 · Opposition (GM) 4); nothing loose. — ✅ 2026-12-03, `tests/e2e/characters-pack.spec.mjs`
 - [x] Open Corporate Security Human: sheet loads, art is the default silhouette, items present. — ✅ 2026-12-03, `tests/e2e/characters-pack.spec.mjs`
 - [x] A world copy made before the update (`_stats.compendiumSource` …sr3e-example-characters…): after load,
