@@ -152,6 +152,22 @@ export const MUTANTS = [
     },
   },
   {
+    id:     'ultrasound-field-range-ignored',
+    suite:  'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'detectionUpdate',
+    was:    "TODO 347 (2026-12-03, e2e): the HUD's ultrasound range field saved, but the token's prior range always won",
+    impl:   function (existing = {}, ours = []) {
+      const out = {};
+      const want = new Map(ours.map(m => [m.id, m]));
+      for (const id of Object.values(this.DETECTION)) {
+        const prior = existing?.[id];
+        if (want.has(id)) out[id] = { enabled: true, range: this.finiteRange(prior?.range ?? want.get(id).range) };
+        else if (prior) out[id] = { enabled: false, range: this.finiteRange(prior.range) };
+      }
+      return out;
+    },
+  },
+  {
     id:     'thermo-glow-on-machines',
     suite:  'token-senses',
     module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'senseGlow',
@@ -5689,6 +5705,13 @@ export const MUTANTS = [
     ...ARCHFIX, method: 'fixActor',
     was:    'the sample Combat Decker shipped with equippedCyberdeck "" — Hacking Pool blank until the player equipped the CMT Avatar',
     impl:   () => null,
+  },
+  {
+    id:     'archetype-rigger-ships-no-active-vcr',
+    suite:  'archetype-fixes',
+    ...ARCHFIX, method: 'fixActor',
+    was:    'the sample riggers shipped with activeVCRItemId "" — rigged Reaction and Control Pool read unrigged (TODO 346)',
+    impl:   a => (a?.name === 'Combat Decker' && !(a.system?.equippedCyberdeck) ? { 'system.equippedCyberdeck': [...a.items][0]?.id } : null),
   },
   {
     id:     'archetype-limit-overwrites-gm-side',

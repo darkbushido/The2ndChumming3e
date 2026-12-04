@@ -91,19 +91,16 @@ test.describe('core sample characters (TODO 274)', () => {
     expect(r.spells).toHaveLength(7);
   });
 
-  // ⚠ Known failing (TODO 329): the pack ships the CMT Avatar NOT equipped — §75/§76 say 4 (Orthodox) / 7 (Defragged).
-  // The fix waits on branch claude/e2e-visual2-fixes-329-330 (testing first, fixes after). Remove test.fail with it.
+  // TODO 329 (fixed): the pack shipped the CMT Avatar NOT equipped — §75/§76 say 4 (Orthodox) / 7 (Defragged).
   test('Combat Decker: the CMT Avatar ships equipped, Hacking Pool 4 / 7 by ruleset (TODO 329)', async ({ janitor }) => {
-    test.fail(true, 'TODO 329: the sample Combat Decker deck is not equipped in the pack');
     const r = await read(janitor.page, 'Combat Decker');
     expect(r.deckEquipped).toBe(true);
     expect(r.hackingPool).toBe(/orthodox/i.test(r.ruleset) ? 4 : 7);
   });
 
-  // ⚠ Known failing (TODO 330): the record sheet marks both (E) = Exclusive (SR3 p.67, checked with pdftotext), but the
-  // pack sets no limitExclusive. The fix waits on branch claude/e2e-visual2-fixes-329-330. Remove test.fail with it.
+  // TODO 330 (fixed): the record sheet marks both (E) = Exclusive (SR3 p.67, checked with pdftotext), but the
+  // pack set no limitExclusive (fixed, TODO 330).
   test('Combat Mage: Manaball and Powerball are Exclusive (TODO 330)', async ({ janitor }) => {
-    test.fail(true, 'TODO 330: Exclusive limit missing on the Combat Mage Manaball and Powerball');
     const r = await read(janitor.page, 'Combat Mage');
     const balls = r.spells.filter(s => /Manaball|Powerball/.test(s));
     expect(balls).toHaveLength(2);
@@ -133,9 +130,8 @@ test.describe('core sample characters (TODO 274)', () => {
   });
 
   // TESTING §75 (TODO 334): rigged Reaction = Reaction + 2 × VCR, which is also the Control Pool (SR3 p.44).
-  // ⚠ Fails on the shipped pack: neither rigger has an active VCR (`activeVCRItemId` is blank), so vcrRating is 0 —
-  // TODO 346 (provisional), held for the fixes round like 329.
-  test.fail('Riggers: rigged Reaction and Control Pool 9 / 11, Combat Pool 7 / 8', async ({ janitor }) => {
+  // The rig ships active (TODO 346): before, `activeVCRItemId` was blank and vcrRating read 0.
+  test('Riggers: rigged Reaction and Control Pool 9 / 11, Combat Pool 7 / 8', async ({ janitor }) => {
     for (const [name, want, pool] of [['Drone Rigger', 9, 7], ['Vehicle Rigger', 11, 8]]) {
       const r = await read(janitor.page, name);
       expect(r.vcr, name).toBeGreaterThan(0);

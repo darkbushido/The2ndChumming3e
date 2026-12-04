@@ -1,6 +1,6 @@
-/** Sample characters: decks ship equipped, (E)/(F) spells carry their limit · TODO 329, 330 (SR3 p.67, p.207). */
+/** Sample characters: decks ship equipped, (E)/(F) spells carry their limit, riggers' rigs ship active · TODO 329, 330, 346 (SR3 p.44, p.67, p.207). */
 import { readFileSync, readdirSync } from 'node:fs';
-import { ArchetypeFixes, SAMPLE_DECKS, SAMPLE_SPELL_LIMITS, LIMIT_SIDE } from '../scripts/data/archetype-fixes.mjs';
+import { ArchetypeFixes, SAMPLE_DECKS, SAMPLE_VCRS, SAMPLE_SPELL_LIMITS, LIMIT_SIDE } from '../scripts/data/archetype-fixes.mjs';
 
 export const name = 'archetype-fixes';
 const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
@@ -17,6 +17,12 @@ export async function run(t) {
     t.ok(`${who} is in the pack`, !!a);
     const it = a.items.find(i => i._id === a.system.equippedCyberdeck);
     t.ok(`${who}'s equipped deck is the ${deck}, a cyberdeck it carries`, it?.name === deck && it?.type === 'cyberdeck');
+  }
+  // The pack (TODO 346): each sample rigger's control rig is active — a cyberware rig it carries, with a level.
+  for (const [who, rig] of Object.entries(SAMPLE_VCRS)) {
+    const a = byName(who);
+    const it = a?.items.find(i => i._id === a.system.activeVCRItemId);
+    t.ok(`${who}'s active VCR is its ${rig}`, it?.name === rig && it?.type === 'cyberware' && (it.system?.rating ?? 0) > 0);
   }
   // The pack (TODO 330): the record sheet's (E)/(F) spells carry the limit.
   for (const [who, spells] of Object.entries(SAMPLE_SPELL_LIMITS)) {
@@ -40,6 +46,12 @@ export async function run(t) {
   t.eq('leaves two matching decks (ambiguous)', ArchetypeFixes.fixActor({ type: 'npc', name: 'The Tech-Wiz', system: {},
     items: [{ ...deck, name: 'Novatech Hyperdeck-6' }, { ...deck, id: 'd2', name: 'Novatech Hyperdeck-6' }] }), null);
   t.eq('leaves a vehicle', ArchetypeFixes.fixActor({ type: 'vehicle', name: 'Combat Decker', system: {}, items: [deck] }), null);
+  const rig = { id: 'v1', name: 'Vehicle Control Rig', type: 'cyberware' };
+  t.eq("activates the rigger's rig while none is", ArchetypeFixes.fixActor({ type: 'character', name: 'Drone Rigger', system: { activeVCRItemId: '' }, items: [rig] }),
+    { 'system.activeVCRItemId': 'v1' });
+  t.eq('leaves a rig the GM picked', ArchetypeFixes.fixActor({ type: 'character', name: 'Vehicle Rigger', system: { activeVCRItemId: 'other' }, items: [rig] }), null);
+  t.eq('leaves a renamed rigger', ArchetypeFixes.fixActor({ type: 'character', name: 'Rex', system: {}, items: [rig] }), null);
+  t.eq("leaves a decker's rig alone (only riggers are listed)", ArchetypeFixes.fixActor({ type: 'character', name: 'Combat Decker', system: { equippedCyberdeck: 'x' }, items: [rig] }), null);
   const mage = { name: 'Combat Mage' };
   t.eq('sets Manaball Exclusive', ArchetypeFixes.fixItem({ type: 'spell', name: 'Manaball (F5)', parent: mage, system: { limitExclusive: '' } }),
     { 'system.limitExclusive': 'drain' });

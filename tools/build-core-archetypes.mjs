@@ -381,6 +381,9 @@ export function buildActor(a) {
 
   // A decker's deck ships equipped, so the Hacking Pool is there on the sheet (TODO 329, SR3 p.207, MDF p.11).
   { const deck = items.find(i => i.type === 'cyberdeck'); if (deck) sys.equippedCyberdeck = deck._id; }
+  // A rigger's control rig ships active, so rigged Reaction and the Control Pool are there (TODO 346, SR3 p.44).
+  { const vcr = items.find(i => i.type === 'cyberware' && /^vehicle control rig/i.test(i.name));
+    if (vcr && !sys.activeVCRItemId) sys.activeVCRItemId = vcr._id; }
 
   const doc = {
     ...tpl,
