@@ -297,7 +297,7 @@
       "_id": "15b6cb44c7ba568a",
       "name": "Eyes, Cosmetic",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0,

@@ -370,7 +370,7 @@
       "_id": "4045a061e03dceef",
       "name": "Data Compactor [2]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.15,
@@ -453,7 +453,7 @@
       "_id": "6be60ba07be19242",
       "name": "Datajack",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,
@@ -492,7 +492,7 @@
       "_id": "75d4ee9078832514",
       "name": "Encephalon [2]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 1.5,
@@ -700,7 +700,7 @@
       "_id": "a839ec068281da66",
       "name": "Math SPU [3]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,
@@ -783,7 +783,7 @@
       "_id": "d1de823ed9c0dd48",
       "name": "Memory (300 Mps)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 1,

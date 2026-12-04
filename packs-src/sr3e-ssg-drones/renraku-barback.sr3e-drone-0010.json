@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0010",
     "name": "Renraku Barback",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/anthro-orange.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-anthro.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 44000,

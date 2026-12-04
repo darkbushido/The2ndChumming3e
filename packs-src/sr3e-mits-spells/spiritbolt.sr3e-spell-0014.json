@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0014",
     "name": "Spiritbolt",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-combat-mana.svg",
     "system": {
       "category": "Combat",
       "type": "Mana",

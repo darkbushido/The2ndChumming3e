@@ -301,7 +301,7 @@
       "_id": "183eafe280072dba",
       "name": "Eyes, Disp Link",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,
@@ -407,7 +407,7 @@
       "_id": "573f0f394e34079d",
       "name": "Eyes, Cyber Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -525,7 +525,7 @@
       "_id": "79e2857b9458d82f",
       "name": "Eyes, Low-Light",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -564,7 +564,7 @@
       "_id": "8cf70527e806f91f",
       "name": "Memory (300 Mps)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 1,
@@ -647,7 +647,7 @@
       "_id": "9bc78ff05aac71c4",
       "name": "Telephone",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-comm.svg",
       "system": {
         "cyberwareCategory": "Communications",
         "essenceCost": 0.5,
@@ -686,7 +686,7 @@
       "_id": "9d6e03a54e734359",
       "name": "Datajack",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,

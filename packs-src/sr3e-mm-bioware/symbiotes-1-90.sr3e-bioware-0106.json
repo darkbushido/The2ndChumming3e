@@ -4,7 +4,7 @@
     "_id": "sr3e-bioware-0106",
     "name": "Symbiotes[1](90%)",
     "type": "bioware",
-    "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/bio-heart.svg",
     "system": {
       "biowareCategory": "Standard",
       "grade": "Standard",

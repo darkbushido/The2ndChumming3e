@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0005",
     "name": "V.R. House Helper",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/micro-orange.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-hover.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 1500,

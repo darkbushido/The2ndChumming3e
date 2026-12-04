@@ -306,7 +306,7 @@
       "_id": "0cbc9a4a4171a0d2",
       "name": "Reaction Enhancer [2]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.6,
@@ -417,7 +417,7 @@
       "_id": "3f38fbe6ea1ad25e",
       "name": "Synaptic Accelerator[1]",
       "type": "bioware",
-      "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/bio-brain.svg",
       "system": {
         "biowareCategory": "Cultured",
         "grade": "Cultured",
@@ -495,7 +495,7 @@
       "_id": "6cd36b67ae0ddefd",
       "name": "Eyes, Low-Light",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -569,7 +569,7 @@
       "_id": "83aee6a561528e5f",
       "name": "Eyes, Cyber Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -920,7 +920,7 @@
       "_id": "bedbba6c8b76ea78",
       "name": "Eyes, Vision Magnification, Electronic[3]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,
@@ -1072,7 +1072,7 @@
       "_id": "deefb4d07af5c24c",
       "name": "Smartlink II",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.5,
@@ -1286,7 +1286,7 @@
       "_id": "f66bd5a9f5535b7d",
       "name": "Eyes, Thermographic",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,

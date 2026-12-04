@@ -4299,3 +4299,65 @@ Automated: `npx playwright test tests/e2e/calendar.spec.mjs` (GM seat only). By 
 3. With Instruction 6, pick Level 3 → 9² × 3 = 243 Mp, **24,300¥**, `9/72hrs` (the field is kept).
 4. 🛒 Buy gear → search "Virt Instr": an **Instruction** row appears (hidden for any other item). Level 5, Instruction 2 →
    cost **14,700¥**, TN 7. Add it to the cart and pay at the store: the chip on the sheet is Level 5, Instruction 2, 14,700¥.
+
+## 117. 🦾 Cyberware and bioware icons — the implant itself (TODO 185)
+
+**Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry. A world with a character that
+already carries cyberware and bioware from before this release (the 0.10.0 pictures migration reaches those).
+Automated: `npx playwright test tests/e2e/item-icons.spec.mjs` (the implant tests; GM seat only).
+
+- [ ] **Cyberware** packs: Cybereyes and every *Eyes, …* option show the cyan **eye**; Cyberears the **ear**; a Radio or
+      Commlink the **comms** box; a Datajack, Chipjack or Vehicle Control Rig the **datajack** socket; an Encephalon the
+      **skull**; Wired Reflexes and Move-by-Wire the **spine**; Bone Lace and Dermal Plating the **torso**; an Obvious
+      Cyberarm the **arm**, a Cyberleg or Cyberskates the **leg**; Hand Razors the red **cyber weapon** claws.
+- [ ] **Bioware** packs (pink): Muscle Augmentation/Toner the **muscle** fibres; Synthacardium the **heart**; Tracheal
+      Filter the **lungs**; Toxin Extractor the **liver**; Nephritic Screen the **kidney**; Adrenal Pump the **gland**;
+      Cat's Eyes the **bio eye**; Orthoskin the **skin**; Cerebral Booster the **brain**; a Genetech treatment the **DNA** helix.
+- [ ] An archetype from *Characters*: its implants show these icons on the sheet's Cyberware/Bioware lists.
+- [ ] An **owned** implant still on the old cyberware/bioware texture switches after one reload; one whose picture you
+      chose yourself does **not** change. `game.sr3e.SR3EMigrations.force()` a second time changes nothing.
+
+## 118. 🔫 Firearm silhouettes — carbine and very heavy pistol (TODO 181)
+
+**Prerequisites:** none for the icons (JS/SVG hot-reload). Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
+
+- [ ] The **Firearms** packs: every gun shows its class silhouette (pistols by size, SMG, assault rifle, sniper, shotgun,
+      MGs, minigun, launchers) — not the painted firearms texture.
+- [ ] The **medium/heavy MG** is the redrawn tripod gun with a finned barrel and a belt into a box.
+- [ ] Make a world firearm, category **Carb** → it shows the short **carbine** with a wire stock; category **VHP** → the long
+      **very heavy pistol**. Change the category back to AsRf/HPist → the picture follows (it is still stock).
+- [ ] An owned carbine still on the assault-rifle picture switches after one reload; a picture you chose stays.
+
+## 119. 💊 Drug icons by kind (TODO 180)
+
+**Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry; a character that carried a drug
+from before this release. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
+
+- [ ] **Drugs** packs (acid green): Jazz and Kamikaze the **inhaler**; Long Haul the **syringe**; Cram the **pills**;
+      Altyerre the **patch**; CS/Tear Gas and Neuro-stun the **gas canister**; Ebola Plus the **pathogen** vial; Arsenic,
+      Cyanide and Fugu the **poison** vial. A drug taken several ways shows the first route its Vector names.
+- [ ] An owned drug on the old drugs texture switches after one reload; one whose picture you chose stays.
+
+## 120. 🔮 Spell circles (TODO 186)
+
+**Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry; a magician who learned spells before
+this release. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
+
+- [ ] **Spells** packs: each spell is a circle coloured by category — Combat **red** (a bolt), Detection **cyan** (an eye),
+      Health **green** (a cross), Illusion **purple** (a spiral), Manipulation **amber** with its sub-kind's glyph: Control
+      (strings), Elemental (a flame — Fireball), Telekinetic (four arrows — Levitate), Transformation (a turn — Armor).
+- [ ] A **Mana** spell (Manabolt) has the broken runic ring with eight dots; a **Physical** one (Powerbolt) the solid double ring.
+- [ ] An owned spell on the old spells texture switches after one reload; one whose picture you chose stays.
+
+## 121. 🚁 Drone icons by movement, and the vehicle class-and-seats badge (TODO 183)
+
+**Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry; a drone already in the world from
+before this release. Ruled by the maintainer 2026-12-04: **drones** take the icon as their picture; **vehicles** keep
+their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
+
+- [ ] **Drones** packs (cyan): the Roto-Drone and Spotter show the **rotor** quad, the Liebre RPV the **fixed-wing**, a
+      Microskimmer **hover**, Ares Sentinel **wheeled**, the IWS DLK **tracked**, the Arachnoid **walker**, the Butlerbot
+      **anthroform**, the Sentry II **sentry**. Drag one to a scene: the **token** is still the top-down chassis art.
+- [ ] Open a **vehicle** sheet (a car, a helicopter): the portrait is still the model art; under it a small orange class icon
+      with one gold ● per seat (a number past 8). Change **Seating** → the pips follow; change the type → the icon follows.
+- [ ] An owned drone on its old chassis picture switches after one reload; one whose picture you chose stays.

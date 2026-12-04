@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0171",
     "name": "Steam",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-elemental-physical.svg",
     "system": {
       "category": "Elemental",
       "type": "Physical",

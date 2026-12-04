@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0026",
     "name": "LS Sherlock Crime Analysis",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/ground-lonestar.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-wheeled.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 180000,

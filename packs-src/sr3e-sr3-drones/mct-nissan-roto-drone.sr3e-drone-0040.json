@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0040",
     "name": "MCT-Nissan Roto-Drone",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/helidrone-bone.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-rotor.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 10500,

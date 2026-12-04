@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0859",
     "name": "Foot, Anchor",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-leg.svg",
     "system": {
       "cyberwareCategory": "Feet",
       "essenceCost": 0.4,

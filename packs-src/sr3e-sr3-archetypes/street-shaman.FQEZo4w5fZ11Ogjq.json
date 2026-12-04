@@ -342,7 +342,7 @@
       "_id": "531dHxKvkeKGE1ud",
       "name": "Improved Invisibility (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-physical.svg",
       "system": {
         "category": "Illusion",
         "type": "Physical",
@@ -731,7 +731,7 @@
       "_id": "W0CLGzfpZi5CSEGx",
       "name": "Detect Life (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -766,7 +766,7 @@
       "_id": "XSIeRdVQPLuMP4Vv",
       "name": "Chaotic World (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-physical.svg",
       "system": {
         "category": "Illusion",
         "type": "Physical",
@@ -989,7 +989,7 @@
       "_id": "rmBvt5Yu6nB3FYt4",
       "name": "Silence (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-physical.svg",
       "system": {
         "category": "Illusion",
         "type": "Physical",
@@ -1131,7 +1131,7 @@
       "_id": "xhCZqsuvKfbOzvQb",
       "name": "Magic Fingers (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-telekinetic-physical.svg",
       "system": {
         "category": "Telekinetic",
         "type": "Physical",
@@ -1205,7 +1205,7 @@
       "_id": "yepKu09JCkcDejlo",
       "name": "Analyze Device (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-physical.svg",
       "system": {
         "category": "Detection",
         "type": "Physical",

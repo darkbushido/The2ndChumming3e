@@ -275,7 +275,7 @@
       "name": "Vehicle Control Rig",
       "type": "cyberware",
       "_id": "106gKbJmPO5WGZjM",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "essenceCost": 5,
         "grade": "Standard",
@@ -466,7 +466,7 @@
       "name": "Eyes, Flare Compensation",
       "type": "cyberware",
       "_id": "JZP4BwB8JXvKNUy6",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "essenceCost": 0.5,
         "grade": "Standard",
@@ -629,7 +629,7 @@
       "name": "Datajack",
       "type": "cyberware",
       "_id": "OJua3qw76Uc4TDUm",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "essenceCost": 0.2,
         "grade": "Standard",
@@ -891,7 +891,7 @@
       "name": "Remote Control ECCM (Cyberlimb)",
       "type": "cyberware",
       "_id": "jIVa6EtSwycDqMcP",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "essenceCost": 0,
         "grade": "Standard",
@@ -1069,7 +1069,7 @@
       "name": "Remote Control Deck (Cyberlimb)",
       "type": "cyberware",
       "_id": "zLzFbjm6mGVXHMrD",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "essenceCost": 0,
         "grade": "Standard",

@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0052",
     "name": "MCT Hachiman",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/anthro-orange.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-anthro.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 70000,

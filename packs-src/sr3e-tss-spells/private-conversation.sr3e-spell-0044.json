@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0044",
     "name": "Private Conversation",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
     "system": {
       "category": "Detection",
       "type": "Mana",

@@ -309,7 +309,7 @@
       "_id": "081bf184b27e2de2",
       "name": "Memory (300 Mps)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 1,
@@ -426,7 +426,7 @@
       "_id": "205e315608d439f8",
       "name": "Eyes, Opticam",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.5,
@@ -505,7 +505,7 @@
       "_id": "33cc389aad334744",
       "name": "Eyes, Low-Light",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -649,7 +649,7 @@
       "_id": "7d676b1115d1548b",
       "name": "Ear Recorder",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.3,
@@ -764,7 +764,7 @@
       "_id": "9da6abf71656e99d",
       "name": "Ear Hearing Amplification",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.2,
@@ -1082,7 +1082,7 @@
       "_id": "d1933c13641fbf73",
       "name": "Ears Cyber Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.3,
@@ -1154,7 +1154,7 @@
       "_id": "e7c4e8e493701af2",
       "name": "Eyes, Cyber Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -1298,7 +1298,7 @@
       "_id": "f6664e4a60ec4e5c",
       "name": "Datajack",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,

@@ -411,7 +411,7 @@
       "_id": "4RLQgROquDVjUO0C",
       "name": "Eyes, Thermographic",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -591,7 +591,7 @@
       "_id": "6Pi4rS0nlgUln0yi",
       "name": "Ear Recorder",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.3,
@@ -734,7 +734,7 @@
       "_id": "9G0E35dS7dIhJkGs",
       "name": "Eyes, Cyber Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -884,7 +884,7 @@
       "_id": "Bc1Yy09i3wCi5SAJ",
       "name": "Ear Dampener",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.1,
@@ -926,7 +926,7 @@
       "_id": "BrA9pR4onA6fm8mA",
       "name": "Eyes, Camera",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.4,
@@ -998,7 +998,7 @@
       "_id": "Cm74nxRY4zTIDHVr",
       "name": "Datajack",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,
@@ -1145,7 +1145,7 @@
       "_id": "G1UQPEfBL0pGZh7n",
       "name": "Eyes, Retinal Duplication",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,
@@ -1257,7 +1257,7 @@
       "_id": "MHjTChcBZEmtivx8",
       "name": "Eyes, Flare Compensation",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,
@@ -1442,7 +1442,7 @@
       "_id": "SoKf65dRZsyM7h7j",
       "name": "Radio",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-comm.svg",
       "system": {
         "cyberwareCategory": "Communications",
         "essenceCost": 0.75,
@@ -1514,7 +1514,7 @@
       "_id": "VlQ9WNVAsK6i87qu",
       "name": "Memory",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.5,
@@ -1600,7 +1600,7 @@
       "_id": "W5IP292l4T418mRK",
       "name": "Ear Hearing Amplification",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.2,
@@ -1900,7 +1900,7 @@
       "_id": "jkTuxlU2HKikvqxy",
       "name": "Smartlink",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.5,
@@ -2047,7 +2047,7 @@
       "_id": "mNMmMkSqDCcEZz0V",
       "name": "Eyes, Low-Light",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -2190,7 +2190,7 @@
       "_id": "qatR4O3NS2jRhAuR",
       "name": "Cyberears",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.3,
@@ -2342,7 +2342,7 @@
       "_id": "tSQ41IElssSb1Kb4",
       "name": "Boosted Reflexes",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.5,

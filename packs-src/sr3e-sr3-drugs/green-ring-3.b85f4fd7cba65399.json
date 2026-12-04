@@ -4,7 +4,7 @@
     "_id": "b85f4fd7cba65399",
     "name": "Green Ring 3",
     "type": "drug",
-    "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/drug-gas.svg",
     "effects": [],
     "folder": null,
     "flags": {

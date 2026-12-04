@@ -348,7 +348,7 @@
       "_id": "0obqV4bGGREGMrHF",
       "name": "Levitate (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-telekinetic-physical.svg",
       "system": {
         "category": "Telekinetic",
         "type": "Physical",
@@ -628,7 +628,7 @@
     "!actors.items!gpA8WF1Kdu5GXDUQ.97876232afe4f384": {
       "name": "Analyze Magic (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -665,7 +665,7 @@
     "!actors.items!gpA8WF1Kdu5GXDUQ.9b9c94af625f2e3f": {
       "name": "Influence (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-control-mana.svg",
       "system": {
         "category": "Control",
         "type": "Mana",
@@ -738,7 +738,7 @@
       "_id": "9xgHLCrRYDqLTI3H",
       "name": "Powerbolt (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-physical.svg",
       "system": {
         "category": "Combat",
         "type": "Physical",
@@ -879,7 +879,7 @@
       "_id": "RYaxi8TCGvV4KUn8",
       "name": "Stunball (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-mana.svg",
       "system": {
         "category": "Combat",
         "type": "Mana",
@@ -915,7 +915,7 @@
       "_id": "RYoppx95x2e00X4f",
       "name": "Translate (F6)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -951,7 +951,7 @@
       "_id": "SHZO5fGtarHePvsf",
       "name": "Detect Magic (F6)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -1019,7 +1019,7 @@
       "_id": "UMbBcWA3Dd7phnzc",
       "name": "Treat (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -1055,7 +1055,7 @@
       "_id": "V859hZXW9aKgLl9C",
       "name": "Analyze Truth (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -1270,7 +1270,7 @@
     "!actors.items!gpA8WF1Kdu5GXDUQ.e869fab5540d98c7": {
       "name": "Astral Window (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -1423,7 +1423,7 @@
       "_id": "g0XF63oXnDOSONUC",
       "name": "Antidote (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -1459,7 +1459,7 @@
       "_id": "gZSmPsq56vlqyAOM",
       "name": "Calm Pack (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-control-mana.svg",
       "system": {
         "category": "Control",
         "type": "Mana",
@@ -1495,7 +1495,7 @@
       "_id": "vBGI43ErX7NKXnXL",
       "name": "Improved Invisibility (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-physical.svg",
       "system": {
         "category": "Illusion",
         "type": "Physical",

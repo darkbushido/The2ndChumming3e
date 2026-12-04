@@ -407,7 +407,7 @@
       "_id": "2eedeee3ad425185",
       "name": "Filter: Air [10]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-torso.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 1,
@@ -939,7 +939,7 @@
       "_id": "f5d8db33703e8655",
       "name": "Boosted Reflexes [1]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.5,

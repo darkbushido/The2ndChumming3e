@@ -458,7 +458,7 @@
       "_id": "34cd279898dc802a",
       "name": "Wired Reflexes [1]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 2,
@@ -499,7 +499,7 @@
       "_id": "393113876f51bc2f",
       "name": "Eyes, Low-Light",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -678,7 +678,7 @@
       "_id": "666a79f65027107c",
       "name": "Eyes, Vision Magnification, Electronic[3]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,
@@ -795,7 +795,7 @@
       "_id": "7c969fd00b0bdfc4",
       "name": "Sound Filter [5]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.2,
@@ -869,7 +869,7 @@
       "_id": "85bf3f7b9f4daf7d",
       "name": "Smartlink II",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.5,
@@ -908,7 +908,7 @@
       "_id": "88105cc4d01303e0",
       "name": "Ears Cyber Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.3,
@@ -983,7 +983,7 @@
       "_id": "988e8fbd2691eb9d",
       "name": "Eyes, Cyber Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -1226,7 +1226,7 @@
       "_id": "a10da836db557a38",
       "name": "Ear Dampener",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.1,
@@ -1437,7 +1437,7 @@
       "_id": "e270719e5b0011ba",
       "name": "Eyes, Disp Link",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,

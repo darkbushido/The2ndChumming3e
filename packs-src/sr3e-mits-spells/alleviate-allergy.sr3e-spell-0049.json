@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0049",
     "name": "Alleviate Allergy",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-health-physical.svg",
     "system": {
       "category": "Health",
       "type": "Physical",

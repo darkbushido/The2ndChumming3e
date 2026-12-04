@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0025",
     "name": "A.S. Condor LDSD-41",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/fixedwing-matte.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-fixedwing.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 33650,

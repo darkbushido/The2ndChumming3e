@@ -458,7 +458,7 @@
       "name": "Subvocal Microphone",
       "type": "cyberware",
       "_id": "9GvQAatxWOElWg0r",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-comm.svg",
       "system": {
         "essenceCost": 0.1,
         "grade": "Standard",
@@ -587,7 +587,7 @@
       "name": "Boosted Reflexes",
       "type": "cyberware",
       "_id": "DqyLImPUIJYaQE6j",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "essenceCost": 0.5,
         "grade": "Standard",
@@ -927,7 +927,7 @@
       "name": "Smartlink II",
       "type": "cyberware",
       "_id": "qXSnLa5XiRY4TS6h",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "essenceCost": 0.5,
         "grade": "Standard",
@@ -1047,7 +1047,7 @@
       "name": "Radio",
       "type": "cyberware",
       "_id": "y3HyTPuGQLPa1oBQ",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-comm.svg",
       "system": {
         "essenceCost": 0.75,
         "grade": "Standard",

@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0044",
     "name": "Cyberspace Designs Wolfhound",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/ground-matte.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-wheeled.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 60000,

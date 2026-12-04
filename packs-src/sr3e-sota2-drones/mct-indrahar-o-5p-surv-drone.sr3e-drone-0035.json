@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0035",
     "name": "MCT Indrahar O-5P Surv. Drone",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/fixedwing-graphite.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-fixedwing.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 108825,

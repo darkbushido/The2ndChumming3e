@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0008",
     "name": "IFMU Mr. Bright 3000",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/crawler-orange.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-walker.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 6500,

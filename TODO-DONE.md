@@ -8269,6 +8269,31 @@ style. The current armour art "looks bad".
 walk armour with mods (Ballistic/Impact stacking, Concealability, mod slots, how a mod appears on the
 sheet and in the item list) against the book and log what differs, each with its printed page.
 
+## 180. ✅ Drugs: drawn icons in the same style — **DONE 2026-12-04 (branch claude/unruffled-jang-9d2860)**
+
+Same treatment as gear and medical — by kind (inhalant, injectable, pill, patch, chem…).
+
+**Done:** `scripts/data/drug-icons.mjs` (`DrugIcons`) — what it is from the name (gas, pathogen, poison), then the first
+route its `vector` names (inhaler, syringe, pills, patch); 7 icons drawn in acid green. Packs restocked, 0.10.0 migration
+(stock only), `tests/drug-icons.test.mjs`, 3 mutants, TESTING §119, e2e.
+
+## 181. ✅ Firearms: one icon per weapon class — **DONE 2026-12-04 (branch claude/unruffled-jang-9d2860)**
+
+Holdout / light / medium / heavy / very heavy pistol, machine pistol, SMG, carbine, assault rifle, sport
+rifle, sniper, shotgun, LMG/MMG/HMG, minigun, grenade launcher. Keyed by the weapon `category` code
+(CLAUDE.md, *Weapon category codes*) so an icon reads at list size, where all firearms now share one image.
+**Built, uncommitted (2026-09-26):** 19 silhouettes in `tools/build-item-icons.mjs` (`FIREARM_ICONS`), mapped by
+`FIREARM_ICON_OF`. The maintainer judged the first pass "not happy, but it'll work for now" — redraw is still
+open (weakest: medium/heavy MG box, light MG, laser rifle, sniper stock).
+⚠ **Original drawings only.** The maintainer supplied Freepik/macrovector silhouette sheets as a look
+reference (2026-09-26). Their free licence needs attribution and forbids including the image in "any online
+or offline archive or database" — our repo is public and ships each icon as its own file — so they are a
+guide to gun anatomy, never traced or committed. Mock-up drawn in the scratchpad; grips lean BACK (bottom
+behind the top), the maintainer's correction to the first pass.
+**Done 2026-12-04:** mapping moved to `scripts/data/firearm-icons.mjs` (`FirearmIcons`); new **carbine** and **very heavy
+pistol** silhouettes (no shipped gun is coded Carb/VHP — upstream files the G38/AUG carbines as SptR); the medium/heavy MG
+redrawn. Tests `tests/firearm-icons.test.mjs`, 3 mutants, 0.10.0 migration (stock only), TESTING §118, e2e.
+
 ## 182. ✅ Melee, projectile, thrown and vehicle weapons: icons by weapon kind — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #332)**
 
 **Audit 2026-12-02:** Built (a5e0debe, `item-icons.mjs` melee/projectile/vehicle maps). Live check left: TESTING §42. By-mount vehicle icons need a mount field.
@@ -8284,6 +8309,42 @@ re-pointed; the 0.6.2 pictures migration reaches owned copies with no new entry 
 generator uses the grenade icon. Foundry step: TESTING.md §42.
 Still open: **the live check** (§42, after `packs:install`), and **vehicle weapons "by mount"** — the data has no
 mount field (`VehicleWeaponData` carries `weaponType` only), so today the icon follows the kind, not the mount.
+
+## 183. ✅ Vehicles and drones: an icon that shows class, movement and seats — **DONE 2026-12-04 (branch claude/unruffled-jang-9d2860)**
+
+Wanted: a drone's icon follows its **movement type** (rotor, fixed-wing, tracked, wheeled, walker, boat…);
+a vehicle's shows its **class** (bike, car, van, truck, helicopter, boat, VTOL…) and its **number of
+seats**, readable from the icon. Supersedes the "portrait per vehicle" idea in [#104](#104) for the list
+icon; #104 stays for full art. Seats and class already exist as data — derive the icon from them.
+
+**Ruled 2026-12-04 (the maintainer):** drones only take the icon as their picture, movement read from the chassis art and
+name (no new field); vehicles keep their per-model art (#257) and show a class-and-seats badge under the sheet portrait.
+**Done:** `scripts/data/vehicle-icons.mjs` (`VehicleIcons`), 9 drone movements + 10 vehicle classes drawn; drone packs
+restocked (tokens keep the chassis art), 0.10.0 `fixActor` migration (stock only), `tests/vehicle-icons.test.mjs`,
+3 mutants, TESTING §121, e2e.
+
+## 185. ✅ Bioware and cyberware: an icon that shows what the implant is — **DONE 2026-12-04 (branch claude/unruffled-jang-9d2860)**
+
+Keep the style, but show the thing: **muscle** → a cluster of muscle fibres; an **organ** → a stylised
+organ (liver, kidney, lung, heart…); cyberware by location and function (eye, ear, arm, leg, skull,
+datajack, spine…). Both types are "bland" today.
+
+**Done:** `scripts/data/implant-icons.mjs` (`ImplantIcons.iconOf`) picks one of 19 icons drawn by
+`tools/build-item-icons.mjs` (`IMPLANT_ICONS`, cyan cyberware, pink bioware): cyber eye, ear, comms, arm,
+leg, skull, datajack, spine, torso (cyberweapons reuse the claws); bio muscle, heart, lung, liver, kidney,
+brain, gland, eye, skin, DNA. Packs restocked (`tools/apply-item-icons.mjs`), owned copies by a 0.10.0
+migration (stock pictures only). Tests `tests/implant-icons.test.mjs`, 3 mutants, TESTING §117,
+`tests/e2e/item-icons.spec.mjs`.
+
+## 186. ✅ Spells: a mystic circle, colour-coded to what the spell does — **DONE 2026-12-04 (branch claude/unruffled-jang-9d2860)**
+
+Suggested: a mystic circle per spell, its colour by category (Combat, Detection, Health, Illusion,
+Manipulation), with a glyph for the sub-kind if it reads. Uses `spell.category` and `type`.
+
+**Done:** `scripts/data/spell-icons.mjs` (`SpellIcons`): 18 circles — 5 category colours, a glyph per kind (Manipulation's
+Control/Elemental/Telekinetic/Transformation sub-kinds each their own, in Manipulation's amber), a runic ring for Mana and a
+solid double ring for Physical. Packs restocked, 0.10.0 migration (stock only), `tests/spell-icons.test.mjs`, 3 mutants,
+TESTING §120, e2e.
 
 ## 188. ✅ Rated equipment: rethink "each item × the number of ratings" — **for the next release** · superseded by #261/#319 (level is the rating)
 

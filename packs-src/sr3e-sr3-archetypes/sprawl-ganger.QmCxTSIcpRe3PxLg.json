@@ -806,7 +806,7 @@
       "_id": "dzF1aUEWXJmZNf3x",
       "name": "Hand Blade,retract(CYB)",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/melee-cyber.svg",
       "system": {
         "cyberwareCategory": "Cyberweapons",
         "essenceCost": 0.25,
@@ -1055,7 +1055,7 @@
       "_id": "pfl0RG72EafQUraR",
       "name": "Dermal Plating",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-torso.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.5,

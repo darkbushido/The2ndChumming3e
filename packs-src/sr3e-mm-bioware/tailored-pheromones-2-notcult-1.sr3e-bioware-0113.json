@@ -4,7 +4,7 @@
     "_id": "sr3e-bioware-0113",
     "name": "Tailored Pheromones[2](NotCult.)  1",
     "type": "bioware",
-    "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/bio-gland.svg",
     "system": {
       "biowareCategory": "Standard",
       "grade": "Standard",

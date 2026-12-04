@@ -347,7 +347,7 @@
       "_id": "1CgcjUO31zF32Fjp",
       "name": "Manaball (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-mana.svg",
       "system": {
         "category": "Combat",
         "type": "Mana",
@@ -490,7 +490,7 @@
       "_id": "7WAkXfgCr3q0oEY7",
       "name": "Heal (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -525,7 +525,7 @@
       "_id": "7fjjVF8w15gQZyY3",
       "name": "Stunbolt (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-mana.svg",
       "system": {
         "category": "Combat",
         "type": "Mana",
@@ -910,7 +910,7 @@
       "_id": "WXtntDDI1QaPdB6Z",
       "name": "Increase Reaction (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-manipulation-physical.svg",
       "system": {
         "category": "",
         "type": "",
@@ -1015,7 +1015,7 @@
       "_id": "g8t3FupcZAvFrpeb",
       "name": "Manabolt (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-mana.svg",
       "system": {
         "category": "Combat",
         "type": "Mana",
@@ -1123,7 +1123,7 @@
       "_id": "m2U464KH0eO6HOA1",
       "name": "Lightning Bolt (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-elemental-physical.svg",
       "system": {
         "category": "Elemental",
         "type": "Physical",
@@ -1336,7 +1336,7 @@
       "_id": "yYp1RbaQifngRL56",
       "name": "Powerball (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-physical.svg",
       "system": {
         "category": "Combat",
         "type": "Physical",

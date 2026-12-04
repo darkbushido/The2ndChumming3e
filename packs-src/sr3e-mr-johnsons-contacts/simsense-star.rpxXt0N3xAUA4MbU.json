@@ -438,7 +438,7 @@
       "_id": "968a0b1d28f48f69",
       "name": "SimLink Simrig [1]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Rigger",
         "essenceCost": 0.6,
@@ -553,7 +553,7 @@
       "_id": "a45b3e11fe53648f",
       "name": "Eyes, Cosmetic",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0,
@@ -592,7 +592,7 @@
       "_id": "b50b29951b6f88f7",
       "name": "Simrig Base Cyber",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Rigger",
         "essenceCost": 2,
@@ -736,7 +736,7 @@
       "_id": "e02438f718b9953b",
       "name": "Dietware",
       "type": "bioware",
-      "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/bio-liver.svg",
       "system": {
         "biowareCategory": "Cosmetic",
         "grade": "Exotic",
@@ -772,7 +772,7 @@
       "_id": "e5007e58b3a3618a",
       "name": "Clean Metabolism",
       "type": "bioware",
-      "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/bio-liver.svg",
       "system": {
         "biowareCategory": "Cosmetic",
         "grade": "Exotic",

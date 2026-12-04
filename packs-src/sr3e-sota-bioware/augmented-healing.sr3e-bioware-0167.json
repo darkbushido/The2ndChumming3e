@@ -4,7 +4,7 @@
     "_id": "sr3e-bioware-0167",
     "name": "Augmented Healing",
     "type": "bioware",
-    "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/bio-dna.svg",
     "system": {
       "biowareCategory": "Genetech",
       "grade": "Exotic",

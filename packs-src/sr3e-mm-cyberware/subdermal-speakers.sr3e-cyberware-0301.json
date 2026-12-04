@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0301",
     "name": "Subdermal Speakers",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-comm.svg",
     "system": {
       "cyberwareCategory": "Communications",
       "essenceCost": 0.1,

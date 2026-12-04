@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0046",
     "name": "Moonlight Aerospace Gossamer",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/fixedwing-safety.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-fixedwing.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 120000,

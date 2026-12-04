@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0007",
     "name": "GM Mr Fix-It",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/anthro-matte.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-anthro.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 27000,

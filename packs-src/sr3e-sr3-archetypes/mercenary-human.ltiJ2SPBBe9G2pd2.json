@@ -488,7 +488,7 @@
       "name": "Muscle Replacement",
       "type": "cyberware",
       "_id": "EuoSrYrBheJZSqWS",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-torso.svg",
       "system": {
         "essenceCost": 2,
         "grade": "Standard",
@@ -753,7 +753,7 @@
       "name": "Smartlink II",
       "type": "cyberware",
       "_id": "YMovxBTLltBDN1wL",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "essenceCost": 0.5,
         "grade": "Standard",
@@ -882,7 +882,7 @@
       "name": "Eyes, Flare Compensation",
       "type": "cyberware",
       "_id": "dR8Cfv3rGERrYr9L",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "essenceCost": 0.1,
         "grade": "Standard",
@@ -968,7 +968,7 @@
       "name": "Bone Lace, Plastic",
       "type": "cyberware",
       "_id": "myDwcoGZolpPmllm",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-torso.svg",
       "system": {
         "essenceCost": 0.4,
         "grade": "Alpha",
@@ -1088,7 +1088,7 @@
       "name": "Wired Reflexes",
       "type": "cyberware",
       "_id": "uuVDArUrxB7Rzb2w",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "essenceCost": 3,
         "grade": "Standard",

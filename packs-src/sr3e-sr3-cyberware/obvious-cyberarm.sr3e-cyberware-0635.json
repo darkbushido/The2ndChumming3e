@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0635",
     "name": "Obvious Cyberarm",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
     "system": {
       "cyberwareCategory": "Cyberlimbs",
       "essenceCost": 1,

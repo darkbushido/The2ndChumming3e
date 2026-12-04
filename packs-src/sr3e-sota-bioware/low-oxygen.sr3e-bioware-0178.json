@@ -4,7 +4,7 @@
     "_id": "sr3e-bioware-0178",
     "name": "Low Oxygen",
     "type": "bioware",
-    "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/bio-lung.svg",
     "system": {
       "biowareCategory": "Genetech",
       "grade": "Exotic",

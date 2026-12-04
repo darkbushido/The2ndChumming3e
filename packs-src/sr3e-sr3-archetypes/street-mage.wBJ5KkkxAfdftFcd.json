@@ -422,7 +422,7 @@
       "_id": "1iS1fSKRL04ZKuyx",
       "name": "Manabolt (F6)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-mana.svg",
       "system": {
         "category": "Combat",
         "type": "Mana",
@@ -457,7 +457,7 @@
       "_id": "2LMM7sVmrZIAtITK",
       "name": "Armor (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -492,7 +492,7 @@
       "_id": "5mmCSHuGR5w7t6Z9",
       "name": "Detect Enemies (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -663,7 +663,7 @@
       "_id": "K7CKmgFCA51gWKNr",
       "name": "Influence (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-control-mana.svg",
       "system": {
         "category": "Control",
         "type": "Mana",
@@ -732,7 +732,7 @@
       "_id": "PQRRApia6MOCp3jZ",
       "name": "Heal (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -871,7 +871,7 @@
       "_id": "RSsCU8lQ2PWvXgtA",
       "name": "Physical Mask (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-physical.svg",
       "system": {
         "category": "Illusion",
         "type": "Physical",
@@ -1436,7 +1436,7 @@
       "_id": "sX4rpDI75coypDA3",
       "name": "Levitate (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-telekinetic-physical.svg",
       "system": {
         "category": "Telekinetic",
         "type": "Physical",

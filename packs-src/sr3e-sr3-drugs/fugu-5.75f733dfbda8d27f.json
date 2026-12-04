@@ -4,7 +4,7 @@
     "_id": "75f733dfbda8d27f",
     "name": "Fugu 5",
     "type": "drug",
-    "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/drug-poison.svg",
     "effects": [],
     "folder": null,
     "flags": {

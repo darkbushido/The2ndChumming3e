@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0129",
     "name": "Improved Invisibility",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-physical.svg",
     "system": {
       "category": "Illusion",
       "type": "Physical",
