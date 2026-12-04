@@ -15,12 +15,14 @@ import { ArmorDesignerView } from './lib/armor-designer-view.mjs';
 import { DeckDesignerView } from './lib/deck-designer-view.mjs';   // TODO 322 / 323
 import { DesignerArt } from './lib/designer-art.mjs';
 import { WeaponArt } from './lib/weapon-art.mjs';
+import { ArmorArt } from './lib/armor-art.mjs';
 
 const $ = sel => document.querySelector(sel);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 DesignerArt.dir = 'vehicles';
 WeaponArt.dir = 'weapons';
+ArmorArt.dir = 'armor';
 const cat = await (await fetch('catalogue.json')).json();
 const items = cat.items;
 const lookup = ref => items[ref] ?? null;
