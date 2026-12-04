@@ -29,9 +29,15 @@ const r = n => Math.max(0, Math.trunc(Number(n) || 0));
 /** The two shipped chips (`sr3e-sr3-gear`) and their upstream skill multiplier (Gen. 3, Spec 2). */
 export const VI_CHIPS = { 'Virt Instr Gen.': 3, 'Virt Instr Spec': 2 };
 
+/**
+ * The chip's plain name. ⚠ An OWNED copy is named for its level ("Virt Instr Gen. [7]" — `ModRatings.syncName`, the
+ * preCreateItem hook), so an exact match missed every real chip (live check 2026-12-04: the 0.10.0 migration touched 0).
+ */
+export const plainName = name => String(name ?? '').replace(/\s*\[\d+\]\s*$/, '');
+
 /** What 0.9.x shipped for a chip at `level`: upstream's Mp (skill and Instruction sized apart, then added). */
 export function shippedMp(name, level) {
-  const m = VI_CHIPS[name];
+  const m = VI_CHIPS[VirtualInstructor.plainName(name)];
   if (!m) return null;
   const L = r(level), I = Math.min(L, VI_INSTRUCTION_CAP);
   return m * L ** 2 + 3 * I ** 2;
@@ -48,7 +54,7 @@ const MEMORY = /(<strong>Memory:<\/strong>\s*)(\d+)(<\/p>)/;
  */
 export function fixItem(item) {
   if (item?.type !== 'gear') return null;
-  const name = String(item.name ?? '');
+  const name = VirtualInstructor.plainName(item.name);
   if (!(name in VI_CHIPS)) return null;
   const level = r(item.system?.rating) || 1;
   const old = shippedMp(name, level);
@@ -92,4 +98,5 @@ export const VirtualInstructor = {
 
   shippedMp,
   fixItem,
+  plainName,
 };
