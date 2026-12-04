@@ -56,10 +56,10 @@ test.describe('one Characters compendium (TODO 314, §99)', () => {
     expect(corp.items, 'items present').toBeGreaterThan(0);
   });
 
-  test('the sidebar: the pack in the Characters folder, no "Example Characters" folder (TODO 342)', async ({ janitor }) => {
+  test('the sidebar: the pack in the Characters folder, no "Example Characters" folder (TODO 345)', async ({ janitor }) => {
     // ⚠ Fails in a world made before 0.9.1: its own compendiumConfiguration keeps the pack in the old "Sample
     // Characters" folder and the empty "Example Characters" folder stays — the manifest's packFolders only seed a
-    // new world. TODO 342 tracks it; remove this line when fixed.
+    // new world. TODO 345 tracks it; remove this line when fixed.
     test.fail();
     const res = await janitor.page.evaluate(p => ({ folder: game.packs.get(p).folder?.name ?? null,
       sidebar: game.folders.filter(f => f.type === 'Compendium').map(f => f.name),

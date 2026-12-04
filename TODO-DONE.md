@@ -7261,7 +7261,7 @@ for the spellcasting helper for the maintainer to review before anything is buil
 ## 124. ✅ Drug rules — addiction, tolerance and effects — **DONE 2026-12-03** (2e162d85, live walk)
 
 **Audit 2026-12-02:** Built (d3d89a21, bc3ec330, e31c6db1). Live check left: TESTING §39. The book-vs-book questions above are still unanswered.
-**Live 2026-12-03:** every TESTING §39 box walked by `tests/e2e/drugs.spec.mjs` (Cram dose → addiction → crash → forced withdrawal → kicking → relapse, Edge at five doses, Jazz's 🩸 soak, a second player refused). The book-vs-book questions below moved to [#340](TODO.md#340).
+**Live 2026-12-03:** every TESTING §39 box walked by `tests/e2e/drugs.spec.mjs` (Cram dose → addiction → crash → forced withdrawal → kicking → relapse, Edge at five doses, Jazz's 🩸 soak, a second player refused). The book-vs-book questions below moved to [#343](TODO.md#343).
 
 > **Built** (0.6 feature, not yet merged). See CLAUDE.md → *Drugs*. Addiction, tolerance, Edge,
 > fixes, the monthly test, kicking, withdrawal/forced/recovery and relapse (M&M pp.108-110); effects
@@ -8866,7 +8866,7 @@ generated, so the corrections are `ACCESSORY_FIXES` in `tools/build-default-gear
 ## 260. ✅ Unlinked NPC tokens share wounds and statuses through their sidebar actor — **DONE 2026-12-03** (2e162d85, live walk)
 
 **Audit 2026-12-02:** Fixed (216fe433, `actor-ref.mjs`); the one-off clean-up tool IS built (66efba26, `SR3ENpcReset.js`, `tests/npc-reset.test.mjs`). Live check left: the two-goon check above.
-**Live 2026-12-03, melee, grenade and spell** (`tests/e2e/unlinked-goons.spec.mjs`): each lands on the targeted goon only, the card carrying its token uuid; the other goon and the sidebar NPC stay clean. With the ranged walk, step (1) below is done; step (2), the call on the clean-up tool, moved to [#341](TODO.md#341).
+**Live 2026-12-03, melee, grenade and spell** (`tests/e2e/unlinked-goons.spec.mjs`): each lands on the targeted goon only, the card carrying its token uuid; the other goon and the sidebar NPC stay clean. With the ranged walk, step (1) below is done; step (2), the call on the clean-up tool, moved to [#344](TODO.md#344).
 
 Observed (the maintainer): "Mark prone should only do the token on the map. That explains why when I drag an actor
 onto the map it has previous statuses applied." **Reproduced in `test-shadowrun`:** two unlinked tokens of one NPC;
