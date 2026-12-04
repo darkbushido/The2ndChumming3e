@@ -2714,9 +2714,9 @@ already on a character (the migration reaches those), and a fresh drag from each
       the knife, **Shuriken** the star, grenades the grenade, the Caltrop and the Net their own.
 - [x] **Vehicle weapons**: an autocannon and a railgun show the cannon, a vehicle minigun the mounted gun, the
       EXOCET the missile, a Lure Launcher the tube box, a vehicle laser the cyan laser, a Snake-Spine the arm.
-- [ ] An **owned** weapon with a stock picture switches after one reload (the 0.6.2 pictures migration); one
+- [x] An **owned** weapon with a stock picture switches after one reload (the 0.6.2 pictures migration); one
       whose picture you chose yourself does **not** change.
-- [ ] Drag a weapon onto a character whose item list shows icons → the drawn icon appears, not a texture.
+- [x] Drag a weapon onto a character whose item list shows icons → the drawn icon appears, not a texture.
 
 ## 43. Full Defense declares once (TODO 221)
 
@@ -3987,15 +3987,15 @@ JS only — F5 is enough. **Prerequisites:** a player-owned character with skill
 Hot reload is enough (no new fields). Open a character sheet, Attributes tab.
 
 - [x] **Button:** 👁 Perception sits right after 🩹 Healing in the wound row; clicking opens the dialog for that character.
-- [ ] **Dice:** Intelligence is the character's; an adept with Enhanced Perception shows its dice (hover names the power).
+- [x] **Dice:** Intelligence is the character's; an adept with Enhanced Perception shows its dice (hover names the power).
 - [x] **Target number:** starts at 4; ticking *Perceiver is distracted* makes it 6; switching Sense to Sound hides the
       sight rows and drops their ticks from the sum; *active sound enhancements* at rating 0 reads −2, rating 3 reads −3.
 - [x] **Visibility:** on Sight, pick *Full Darkness* — an elf (natural low-light) pre-selects Low-Light (natural), TN +8;
       a character with thermographic cybereyes pre-selects it, TN +4. Changing *Seeing with* changes the TN.
 - [x] **GM override:** type 9 in the Target number field last → the roll is against 9.
-- [ ] **Roll:** a wounded character's roll adds the wound modifier; after any 💥 rerolls a card reads the Perception
+- [x] **Roll:** a wounded character's roll adds the wound modifier; after any 💥 rerolls a card reads the Perception
       Success Table line ("Something is there." at 1). Nothing else changes on the actor.
-- [ ] **🔍 Concealment's Perception Test** still reads its success line exactly as before.
+- [x] **🔍 Concealment's Perception Test** still reads its success line exactly as before.
 
 
 ## 90. 👻 Invisibility puts the token's `invisible` status on (branch `fix/invisibility-status` — SR3 p.196)
@@ -4035,12 +4035,12 @@ Needs §90's branch. Join as a player who owns only the viewer token; Sam is inv
 **Prerequisites:** a full magician, an adept WITH the Astral Perception power, an adept without it, and a mundane troll, each with a token on a scene. Player2 owns the mundane troll.
 
 - [x] Right-click each token → 👁: a column opens beside the HUD like the status effects, and the active entry is lit.
-- [ ] Mundane troll (as Player2): Best, Thermographic, Normal — no Dual Natured, no Astral.
+- [x] Mundane troll (as Player2): Best, Thermographic, Normal — no Dual Natured, no Astral.
 - [ ] Adept with Astral Perception: Dual Natured, no Astral. Adept without it: neither. The sheet's Magic tab matches (no Dual Natured button for the adept without the power).
-- [ ] Full magician: Dual Natured and Astral. Clicking Dual Natured perceives (the sheet button lights); clicking it again goes back to Physical Plane.
-- [ ] Picking Thermographic while perceiving ends perceiving; while projecting it does not.
-- [ ] GM on the mundane troll: Dual Natured and Astral show greyed with a tooltip; clicking warns and still sets it.
-- [ ] The core status-effects palette no longer lists Dual-Natured (a token that carries it still shows it, to clear).
+- [x] Full magician: Dual Natured and Astral. Clicking Dual Natured perceives (the sheet button lights); clicking it again goes back to Physical Plane.
+- [x] Picking Thermographic while perceiving ends perceiving; while projecting it does not.
+- [x] GM on the mundane troll: Dual Natured and Astral show greyed with a tooltip; clicking warns and still sets it.
+- [x] The core status-effects palette no longer lists Dual-Natured (a token that carries it still shows it, to clear).
 - [ ] A token with ultrasound shows a range field at the foot of the column; changing it updates the token's ultrasound detection range.
 - [ ] GM: the Token HUD's hide/show toggle shows a 🎭 mask (not an eye), lit when the token is hidden; clicking still hides and shows it, and re-opening the HUD keeps the mask.
 

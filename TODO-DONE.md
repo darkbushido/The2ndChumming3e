@@ -10152,3 +10152,8 @@ the maintainer (grilling, 2026-11-30/12-01):
   pre-selected eyes.
 - Everything stays an editable default; nothing is applied.
 - Rules in `scripts/data/` (pure, tested, mutated); a TESTING.md checklist for the canvas look and the dialogs.
+
+## 336. ✅ Perception: the dice and wound steps — remainder of [#304](#304)
+
+TESTING §89's open boxes: an adept's Enhanced Perception dice (hover names the power), a wounded character's roll adding
+the wound modifier, and 🔍 Concealment's Perception Test still reading its success line.

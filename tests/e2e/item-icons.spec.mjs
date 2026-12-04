@@ -105,4 +105,67 @@ test.describe('item icons in the installed packs (TODO 178, 182)', () => {
       await deleteActors(page, [a.id]);
     }
   });
+
+  // TESTING §42 (TODO 332): the migration itself, through the real runner, on an owned copy — a stock picture switches,
+  // a chosen one stays. The world stamp is not rewound (other sessions share it): `_applyToActor` is the per-actor half
+  // of what one reload runs, with the 0.6.2 pictures entry's own rule (`restockImage`).
+  test('§42 owned weapon: the pictures migration switches a stock picture and keeps a chosen one', async ({ janitor }) => {
+    const page = janitor.page;
+    await sweepTestActors(page);
+    const a = await createTestActor(page, {
+      name: '__TEST Icons Migrate', withToken: false,
+      items: [
+        { name: 'Katana', type: 'melee', img: 'icons/svg/sword.svg', system: { category: 'EDG' } },
+        { name: 'Shuriken', type: 'thrown', img: 'worlds/test-shadowrun/my-own-star.png', system: { category: 'SH' } },
+      ],
+    });
+    try {
+      await loadModule(page, 'scripts/data/item-icons.mjs', 'icons');
+      const r = await page.evaluate(async n => {
+        const { restockImage } = window.__sr3eMod.icons;
+        const actor = game.actors.getName(n);
+        // Undo what createTestActor's own hooks may have restocked, so the copy really starts stock.
+        await actor.items.getName('Katana').update({ img: 'icons/svg/sword.svg' });
+        const m = { version: '0.6.2', fixItem: item => { const img = restockImage(item); return img ? { img } : null; } };
+        await game.sr3e.SR3EMigrations._applyToActor(m, actor, 'e2e §42');
+        const once = Object.fromEntries(actor.items.map(i => [i.name, i.img]));
+        await game.sr3e.SR3EMigrations._applyToActor(m, actor, 'e2e §42 again');
+        const twice = Object.fromEntries(actor.items.map(i => [i.name, i.img]));
+        return { once, twice };
+      }, '__TEST Icons Migrate');
+      expect(stem(r.once.Katana)).toBe('melee-edged');
+      expect(r.once.Shuriken).toBe('worlds/test-shadowrun/my-own-star.png');
+      expect(r.twice).toEqual(r.once);   // idempotent
+    } finally {
+      await deleteActors(page, [a.id]);
+    }
+  });
+
+  test('§42 a weapon dropped onto a character keeps the drawn icon', async ({ janitor }) => {
+    const page = janitor.page;
+    await sweepTestActors(page);
+    const a = await createTestActor(page, { name: '__TEST Icons Drop', withToken: false });
+    try {
+      const r = await page.evaluate(async n => {
+        const actor = game.actors.getName(n);
+        const pack = game.packs.get('The2ndChumming3e.sr3e-sr3-melee');
+        const entry = pack.index.find(e => e.name === 'Katana');
+        const src = await pack.getDocument(entry._id);
+        await actor.sheet.render(true);
+        await new Promise(res => setTimeout(res, 300));
+        // The sheet's own drop path from the document on (a synthetic DOM drop never reaches Foundry's handler):
+        // SR3EActorSheet._onDropDocument → core _onDropItem, the code a real drag runs once the data is parsed.
+        await actor.sheet._onDropDocument({ target: actor.sheet.element }, src);
+        for (let i = 0; i < 20 && !actor.items.getName('Katana'); i++) await new Promise(res => setTimeout(res, 250));
+        await new Promise(res => setTimeout(res, 500));
+        await actor.sheet.close();
+        return { want: src.img, got: actor.items.getName('Katana')?.img ?? null };
+      }, '__TEST Icons Drop');
+      expect(stem(r.want)).toBe('melee-edged');
+      expect(r.got).toBe(r.want);
+    } finally {
+      await deleteActors(page, [a.id]);
+    }
+  });
 });
+
