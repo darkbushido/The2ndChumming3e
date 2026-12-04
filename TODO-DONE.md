@@ -10471,3 +10471,14 @@ capped at 4" (SR3 p.95: skill + Instruction, sized at multiplier 3); Gen. and Sp
 existing chip keeps its price and no migration is needed). The gear sheet's **Instruction** box and 🛒 Buy gear's Instruction row
 reprice the chip (`VirtualInstructor.change` / `withInstruction`); the Level dropdown on a chip with its own Instruction prices
 from it (`ModRatings.ratingChange`). Live: TESTING *Virtual Instructor: the Instruction field* (FULL restart — data model).
+
+## 354. ✅ Firearm silhouettes: redraw the light MG, laser rifle and sniper stock — remainder of [#181](#181) — **DONE 2026-12-04 (branch claude/firearm-redraw)**
+
+TODO 181 closed with the medium/heavy MG redrawn and a carbine and very heavy pistol added. The maintainer's other
+weak spots from the first pass are still the 2026-09 drawings: the **light MG** body, the **laser rifle**, and the
+**sniper rifle's stock**. Same rules: original drawings only, grips lean back, `tools/build-item-icons.mjs`.
+*(Number provisional — assigned by a side session; the coordinator may renumber at merge.)*
+
+**Done:** the light MG (box magazine, carry handle, perforated jacket, bipod), the laser rifle (bullpup with a power cell,
+fins, coil and lens) and the sniper's skeleton thumbhole stock with cheek piece and monopod — alongside the carbine and
+very heavy pistol redraw the maintainer asked for after TESTING §118.

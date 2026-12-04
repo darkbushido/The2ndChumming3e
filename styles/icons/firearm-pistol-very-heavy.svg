@@ -9,16 +9,11 @@
 <rect x="3" y="3" width="122" height="122" rx="4" fill="none" stroke="#4a4b50" stroke-width="2"/>
 <path d="M40 3H88" stroke="#ff962d" stroke-width="3" filter="url(#neon)"/>
 <g filter="url(#shadow)" fill="#35363b" stroke="#64656a" stroke-width="2" stroke-linejoin="round">
-<g transform="translate(64 68) scale(1) translate(-64 -68)">
-<path d="M16 38 H118 V56 H16 Q12 56 12 52 V42 Q12 38 16 38 Z"/>
-<path d="M30 56 H110 V60 H68 H44 Z"/>
-<path d="M44 58 H68 L62 96 Q61 101 55 101 H40 Q34 101 35 95 Z"/>
-<path d="M68 58 V67 Q68 73 74 73 H82 V60" fill="none"/>
-<path d="M20 44 V50 M25 44 V50 M30 44 V50" stroke="#131416" stroke-width="2" fill="none" stroke-linecap="round"/>
-<rect x="114" y="41" width="5" height="9" fill="#131416" stroke="none"/>
-<rect x="16" y="34" width="6" height="4"/><rect x="106" y="34" width="6" height="4"/>
-<path d="M40 47 H104" stroke="#ff962d" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#neon)"/>
-<path d="M37 92 H57" stroke="#131416" stroke-width="2" fill="none" stroke-linecap="round"/>
-</g><rect x="78" y="31" width="22" height="7" rx="2"/><text x="64" y="118" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9a9ba0" stroke="none" letter-spacing="0.5">very heavy pistol</text>
+<path d="M54 36 H118 Q122 36 122 40 V56 Q122 60 118 60 H54 Z"/><rect x="58" y="30" width="60" height="6" rx="2"/>
+<path d="M62 33 H114" stroke="#131416" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="116" cy="48" r="5.5" fill="#131416" stroke="none"/><rect x="112" y="24" width="5" height="7" rx="1"/>
+<path d="M30 34 H58 V66 H30 Z"/><rect x="28" y="36" width="32" height="28" rx="8"/><path d="M32 44 H56 M32 50 H56 M32 56 H56" stroke="#131416" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M26 36 L20 28 L25 25 L32 34 Z"/><path d="M22 34 H30 V64 H22 Z"/>
+<path d="M22 62 H44 L40 100 Q39 106 32 106 H14 Q8 106 9 99 Z"/><path d="M16 70 L36 70 M15 80 L35 80 M14 90 L34 90" stroke="#131416" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M44 64 V73 Q44 79 50 79 H58 V64" fill="none"/><path d="M62 48 H108" stroke="#ff962d" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#neon)"/><circle cx="44" cy="50" r="3" fill="#ff962d" stroke="none" filter="url(#neon)"/><text x="64" y="118" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9a9ba0" stroke="none" letter-spacing="0.5">very heavy pistol</text>
 </g>
 </svg>

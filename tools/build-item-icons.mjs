@@ -385,7 +385,13 @@ const sportRifle = tilt(-24, `<path d="M4 60 L36 53 Q43 51 50 55 V66 H44 Q40 74 
 <path d="M54 47 V52 M74 47 V52" stroke="${RIM}" stroke-width="3" fill="none"/>
 ${bare('M58 66 V72 Q58 76 64 76 H70 V68')}${glow('M94 42.5 v0', A, 5)}${glow('M46 43 H80', A, 1.5)}`);
 /** An anti-materiel rifle: long, level, open stock, ventilated shroud, big scope and muzzle brake. */
-const sniper = `<path d="M4 46 H12 L40 48 V62 H33 L26 67 Q14 67 10 62 H4 Z"/>${bare('M14 52 L32 54 L26 62 L16 60 Z')}
+/**
+ * An anti-materiel rifle: long, level, ventilated shroud, big scope and muzzle brake. Stock redrawn (TODO 354): a skeleton
+ * thumbhole stock with a raised cheek piece, a butt pad and a rear monopod.
+ */
+const sniper = `<path d="M2 40 H8 Q12 40 12 44 V66 Q12 70 8 70 H2 Z"/><path d="M10 42 H40 V62 H34 L28 68 Q20 70 16 64 L10 66 Z"/>
+<path d="M16 48 H30 L26 58 H18 Z" ${hole}/><rect x="16" y="35" width="22" height="7" rx="3"/>
+<path d="M20 70 V82" stroke="${RIM}" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="15" y="82" width="10" height="4" rx="1"/>
 <rect x="38" y="44" width="44" height="19" rx="2"/>${rule('M44 50 H62', 2)}
 <rect x="80" y="46" width="26" height="13" rx="1"/>${[86, 92, 98].map(x => dot(x, 52.5, 2)).join('')}
 <rect x="104" y="50" width="12" height="4"/>
@@ -396,19 +402,21 @@ const sniper = `<path d="M4 46 H12 L40 48 V62 H33 L26 67 Q14 67 10 62 H4 Z"/>${b
 <path d="M46 63 H60 L54 84 H42 Z"/>${bare('M60 63 V70 Q60 74 54 74')}
 <rect x="62" y="63" width="18" height="20" rx="2"/>${rule('M66 68 H76 M66 73 H76 M66 78 H76', 1.5)}
 <path d="M92 59 L84 92 M100 59 L110 92" stroke="${RIM}" stroke-width="3" fill="none" stroke-linecap="round"/>
-${glow('M96 33 v0', A, 5)}${glow('M44 55 H74', A, 1.8)}`;
-const shotgun = `<path d="M4 54 L32 50 H46 V64 H30 L14 82 L4 74 Z"/>
+${glow('M96 33 v0', A, 5)}${glow('M44 55 H74', A, 1.8)}`;const shotgun = `<path d="M4 54 L32 50 H46 V64 H30 L14 82 L4 74 Z"/>
 <rect x="44" y="48" width="36" height="14" rx="2"/>
 <rect x="78" y="48" width="40" height="7" rx="1"/><rect x="78" y="56" width="36" height="6" rx="1"/>
 <rect x="68" y="62" width="30" height="10" rx="4"/>${rule('M74 65 V70 M80 65 V70 M86 65 V70 M92 65 V70', 1.5)}
 <path d="M48 62 H58 L54 80 H44 Z"/>${bare('M58 62 V68 Q58 72 64 72')}
 ${dot(117, 51.5, 1.6)}${glow('M50 55 H74', A, 2)}`;
-const lmg = `<path d="M4 50 L30 46 V60 H8 Q4 60 4 56 Z"/>
-<rect x="28" y="42" width="54" height="20" rx="3"/>
-<rect x="80" y="46" width="32" height="8" rx="1"/><rect x="110" y="44" width="8" height="12" rx="1"/><rect x="60" y="36" width="20" height="6"/>
-<path d="M44 62 H56 L52 78 H40 Z"/><rect x="58" y="62" width="22" height="26" rx="3"/>${rule('M62 68 H76 M62 74 H76 M62 80 H76', 1.5)}
-<path d="M92 54 L82 90 M98 54 L108 90" stroke="${RIM}" stroke-width="3" fill="none" stroke-linecap="round"/>${glow('M34 50 H74', A, 2)}`;
-/** A belt-fed MG on a tripod: long finned barrel, feed cover, belt hanging into a box. Redrawn for TODO 181. */
+/** A light MG (TODO 354): a box magazine under the receiver, carry handle, perforated barrel jacket, bipod splayed down, full stock. */
+const lmg = `<path d="M4 46 Q4 42 8 42 H26 V64 L12 72 Q4 72 4 66 Z"/>${rule('M8 50 H22', 1.5)}
+<path d="M24 40 H76 V62 H24 Z"/><path d="M40 40 V30 H66 V40" fill="none" stroke="${RIM}" stroke-width="4" stroke-linejoin="round"/>
+<rect x="74" y="43" width="32" height="13" rx="3"/>${[79, 85, 91, 97].map(x => dot(x, 49.5, 2)).join('')}
+<rect x="104" y="47" width="14" height="5" rx="1"/><path d="M116 44 H124 V55 H116 Z"/>
+<rect x="44" y="62" width="30" height="26" rx="3"/>${rule('M48 68 H70 M48 74 H70 M48 80 H70', 1.5)}
+<path d="M30 62 H42 L38 84 H26 Z"/>${bare('M42 62 V69 Q42 73 46 73')}
+<path d="M98 56 L86 96 M100 56 L114 96" stroke="${RIM}" stroke-width="4" fill="none" stroke-linecap="round"/>
+${glow('M30 51 H72', A, 2.2)}<path d="M56 88 Q60 96 54 102" ${line(A, 2.5)}/>`;/** A belt-fed MG on a tripod: long finned barrel, feed cover, belt hanging into a box. Redrawn for TODO 181. */
 const heavyMG = `<path d="M6 44 Q6 40 10 40 H18 V60 H10 Q6 60 6 56 Z"/><rect x="16" y="46" width="8" height="8"/>
 <rect x="22" y="38" width="44" height="24" rx="3"/><rect x="28" y="32" width="32" height="6" rx="2"/>
 <rect x="64" y="44" width="34" height="12" rx="2"/>${[70, 76, 82, 88, 94].map(x => rule(`M${x} 45 V55`, 1.5)).join('')}
@@ -416,14 +424,20 @@ const heavyMG = `<path d="M6 44 Q6 40 10 40 H18 V60 H10 Q6 60 6 56 Z"/><rect x="
 <path d="M58 62 L40 104 M58 62 V104 M58 62 L80 104" stroke="${RIM}" stroke-width="4" fill="none" stroke-linecap="round"/>
 <rect x="18" y="74" width="26" height="22" rx="3"/>
 <path d="M30 62 Q22 66 30 74" ${line(A, 3)}/>${glow('M28 50 H60', A, 2)}`;
-/** A carbine: an assault rifle with a short barrel and a folding wire stock (TODO 181). */
-const carbine = `${bare('M8 48 H32 M8 48 V60 H32')}
-<path d="M30 44 H80 Q84 44 84 48 V62 H30 Z"/>
-<rect x="82" y="47" width="14" height="12" rx="2"/><rect x="94" y="50" width="10" height="6" rx="1"/>
-<path d="M48 62 H62 Q63 80 74 92 L66 98 Q50 84 48 62 Z"/>
-<path d="M36 62 H48 L43 86 H30 Z"/>${bare('M48 62 V70 Q48 74 42 74')}
-<rect x="38" y="38" width="20" height="6"/>${dot(99, 53, 1.8)}${glow('M38 51 H76', A, 2)}`;
-const minigun = `<rect x="8" y="42" width="34" height="30" rx="6"/>
+/**
+ * A carbine (TODO 181, redrawn after the maintainer's §118 note): unmistakably a SHORT RIFLE — a full adjustable stock on
+ * a buffer tube, a receiver with a top rail and red-dot sight, a curved rifle magazine, a vented handguard and a short
+ * barrel ending in a flash hider. Bigger and more detailed than the old outline so it reads at list size.
+ */
+const carbine = `<rect x="22" y="50" width="16" height="6" rx="2"/>
+<path d="M4 44 Q4 40 8 40 H24 V66 L10 74 Q4 74 4 68 Z"/>${rule('M8 48 H20 M8 56 H20', 1.5)}
+<path d="M36 40 H82 V60 H36 Z"/><rect x="40" y="35" width="38" height="5" rx="1"/>${rule('M44 36 V39 M50 36 V39 M56 36 V39 M62 36 V39 M68 36 V39 M74 36 V39', 1.2)}
+<rect x="50" y="22" width="18" height="13" rx="3"/><circle cx="59" cy="28.5" r="3.5" ${lit(B)}/>
+<rect x="80" y="42" width="24" height="14" rx="3"/>${[85, 91, 97].map(x => `<rect x="${x}" y="45" width="3" height="8" rx="1" ${hole}/>`).join('')}
+<rect x="102" y="46" width="10" height="5" rx="1"/><path d="M110 43 H122 V54 H110 Z"/>${rule('M114 45 V52 M118 45 V52', 1.5)}
+<path d="M56 60 H70 Q72 78 82 92 L70 98 Q58 82 56 60 Z"/>${rule('M62 66 Q64 78 70 88', 1.5)}
+<path d="M40 60 H52 L46 84 Q45 88 41 88 H34 Q31 88 32 84 Z"/>${bare('M52 60 V68 Q52 73 58 73')}
+${glow('M40 50 H78', A, 2.2)}`;const minigun = `<rect x="8" y="42" width="34" height="30" rx="6"/>
 ${[45, 55, 65].map(y => `<rect x="40" y="${y - 3.5}" width="76" height="7" rx="2.5"/>`).join('')}
 <rect x="62" y="40" width="7" height="34"/><rect x="98" y="40" width="7" height="34"/>
 <path d="M18 72 L14 96 H30 L34 72 Z"/>${bare('M20 42 V30 H44')}
@@ -444,12 +458,13 @@ const missile = `<rect x="14" y="40" width="80" height="24" rx="5"/>
 <path d="M92 42 H108 Q120 52 108 62 H92 Z"/>${glow('M96 52 H112', B, 3)}
 <path d="M44 64 L38 90 H50 L56 64 Z"/><rect x="58" y="32" width="16" height="8" rx="2"/>
 ${glow('M10 48 L2 44 M10 56 L2 60', B, 3)}`;
-const laser = `<path d="M6 56 L32 50 H48 V62 H34 L16 78 L6 70 Z"/>
-<rect x="46" y="46" width="46" height="18" rx="3"/>
-<rect x="90" y="51" width="18" height="8" rx="2"/><circle cx="110" cy="55" r="5"/>${glow('M112 55 H124', T, 3)}
-<rect x="52" y="40" width="28" height="6"/>${glow('M54 55 H84', T, 2)}
-<path d="M54 64 H64 L60 82 H52 Z"/>`;
-const taser = `${pistol(0.88, { c: T })}${glow('M98 42 l14 -8 M98 54 l14 8 M98 48 h18', T, 2.5)}`;
+/** A laser rifle (TODO 354): a bullpup body with a power cell behind the grip, cooling fins, a coil and a glowing lens. */
+const laser = `<path d="M4 50 Q4 44 10 44 H40 V70 H14 Q4 70 4 62 Z"/><rect x="10" y="50" width="22" height="14" rx="3" ${lit(T)}/>${rule('M16 52 V62 M22 52 V62 M28 52 V62', 1.5)}
+<path d="M38 40 H96 Q100 40 100 44 V62 H38 Z"/>${[46, 52, 58, 64, 70].map(x => `<rect x="${x}" y="34" width="3" height="6" rx="1"/>`).join('')}
+<rect x="96" y="44" width="16" height="16" rx="3"/>${[100, 104, 108].map(x => glow(`M${x} 44 V60`, T, 1.5)).join('')}
+<circle cx="116" cy="52" r="7"/><circle cx="116" cy="52" r="4" ${lit(T)}/>${glow('M120 52 H127', T, 3)}
+<path d="M56 62 H70 L64 86 Q63 90 59 90 H52 Q48 90 49 86 Z"/>${bare('M70 62 V70 Q70 74 76 74 H82 V62')}
+<rect x="54" y="26" width="26" height="8" rx="3"/>${glow('M42 50 H92', T, 2)}`;const taser = `${pistol(0.88, { c: T })}${glow('M98 42 l14 -8 M98 54 l14 8 M98 48 h18', T, 2.5)}`;
 const flamer = `<rect x="10" y="38" width="22" height="54" rx="10"/><rect x="36" y="38" width="22" height="54" rx="10"/>
 <path d="M56 52 H72 V62 H56 Z"/><rect x="70" y="54" width="34" height="8" rx="2"/>
 <path d="M102 58 Q112 40 124 58 Q112 76 102 58 Z" fill="${B}" stroke="none" filter="url(#neon)" opacity="0.9"/>
@@ -457,11 +472,22 @@ const flamer = `<rect x="10" y="38" width="22" height="54" rx="10"/><rect x="36"
 const dartGun = `<path d="M6 52 L18 44 V60 Z"/><rect x="18" y="48" width="70" height="8" rx="2"/><rect x="86" y="50" width="30" height="4"/>
 <path d="M116 52 l8 -4 v8 z"/><path d="M40 56 H52 L48 80 H40 Z"/>${glow('M118 52 h6', A, 3)}`;
 
+/**
+ * A very heavy pistol (TODO 181, redrawn): a BIG-BORE REVOLVER — a massive ribbed barrel with a wide muzzle, a fluted
+ * cylinder, a spur hammer and a chunky grip leaning back. Nothing else in the set has a cylinder, so it cannot be misread.
+ */
+const heavyRevolver = `<path d="M54 36 H118 Q122 36 122 40 V56 Q122 60 118 60 H54 Z"/><rect x="58" y="30" width="60" height="6" rx="2"/>
+${rule('M62 33 H114', 1.5)}<circle cx="116" cy="48" r="5.5" ${hole}/><rect x="112" y="24" width="5" height="7" rx="1"/>
+<path d="M30 34 H58 V66 H30 Z"/><rect x="28" y="36" width="32" height="28" rx="8"/>${rule('M32 44 H56 M32 50 H56 M32 56 H56', 2)}
+<path d="M26 36 L20 28 L25 25 L32 34 Z"/><path d="M22 34 H30 V64 H22 Z"/>
+<path d="M22 62 H44 L40 100 Q39 106 32 106 H14 Q8 106 9 99 Z"/>${rule('M16 70 L36 70 M15 80 L35 80 M14 90 L34 90', 1.5)}
+${bare('M44 64 V73 Q44 79 50 79 H58 V64')}${glow('M62 48 H108', A, 2.5)}<circle cx="44" cy="50" r="3" ${lit(A)}/>`;
+
 export const FIREARM_ICONS = {
   'firearm-pistol-holdout': [A, `${pistol(0.74)}${caption('hold-out pistol')}`],
   'firearm-pistol-light': [A, `${pistol(0.88)}${caption('light pistol')}`],
   'firearm-pistol-heavy': [A, `${pistol(1.0, { len: 8 })}${caption('heavy pistol')}`],
-  'firearm-pistol-very-heavy': [A, `${pistol(1.0, { len: 18 })}<rect x="78" y="31" width="22" height="7" rx="2"/>${caption('very heavy pistol')}`],
+  'firearm-pistol-very-heavy': [A, `${heavyRevolver}${caption('very heavy pistol')}`],
   'firearm-machine-pistol': [A, `${machinePistol}${caption('machine pistol')}`],
   'firearm-smg': [A, `${smg}${caption('smg')}`],
   'firearm-assault-rifle': [A, `${assaultRifle}${caption('assault rifle')}`],
