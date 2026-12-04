@@ -3129,7 +3129,7 @@ of that would not gate melee, it would abolish it. #46 first, always.
 **Audit 2026-12-02:** Built (c03025c5, c5a87e9e, `ledger.mjs`). Live check left: TESTING §40. Open: Take Aim across phases, dual-wield billing (#49).
 **Live 2026-12-03, e2e-ledger** (`tests/e2e/action-ledger.spec.mjs`): every §40 ledger box passes — FA / skill / melee / spell Complex, dodge, soak
 and spell resistance charge nobody, reloads (clip swap, loose rounds, an arrow) and ↺ after a clip swap. Found:
-[#340](TODO.md#340) (a reload with ammunition tracking off charges nothing). Take Aim across phases → [#341](TODO.md#341); dual-wield
+[#340](#340) (a reload with ammunition tracking off charges nothing). Take Aim across phases → [#341](TODO.md#341); dual-wield
 billing stays on [#49](TODO.md#49).
 
 > **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). See CLAUDE.md → *Action Tracker /
@@ -10210,3 +10210,16 @@ the maintainer (grilling, 2026-11-30/12-01):
 
 TESTING §89's open boxes: an adept's Enhanced Perception dice (hover names the power), a wounded character's roll adding
 the wound modifier, and 🔍 Concealment's Perception Test still reading its success line.
+
+## 340. ✅ A reload with ammunition tracking off charges no action — **found by the e2e §40 walk, 2026-12-03**
+
+`SR3EItem.reload()` returns from its `if (!trackOn)` branch before it charges the ledger, so in a world with Track
+Ammunition OFF (`test-shadowrun`'s setting) a clip swap, loose rounds or a nocked arrow costs nothing. The book's actions
+(SR3 p.106-108, p.280) don't depend on counting rounds. Seen live: `tests/e2e/action-ledger.spec.mjs`, the `test.fail()` test "a clip swap with
+ammunition tracking OFF…". Fix written and held for the fixes round (the maintainer: testing first, fixes after): a
+`_chargeReload` helper called from both branches, with a source-level check in `tests/action-economy.test.mjs` — it was
+commit `3d0590e3` on `claude/e2e-ledger-d1164c`, reverted in `bc206f35`. When it lands, drop the spec's `test.fail()`.
+
+**Fixed on `claude/fix-reload-340`** (fixes round, 2026-12-04): `_chargeReload` re-applied; the source check in
+`tests/action-economy.test.mjs` now reads through `readSource`, so mutant `reload-untracked-charges-nothing` is killed;
+the spec's `test.fail()` dropped and the test passes live.

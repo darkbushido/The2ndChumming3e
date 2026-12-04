@@ -82,7 +82,8 @@ const item = (page, actor, name) => page.evaluate(({ a, n }) => {
 async function shoot({ atk, def, gm }, weapon, { readyChoice = null, fa = false } = {}) {
   if (!atk.page.__sr3eErrLog) {   // surface a throw inside rollWeapon in the failure output
     atk.page.__sr3eErrLog = true;
-    atk.page.on('pageerror', e => console.log(`[Player2 pageerror] ${e.message}`));
+    atk.page.on('pageerror', e => console.log(`[Player2 pageerror] ${e.message}
+${e.stack}`));
     atk.page.on('console', m => { if (m.type() === 'error') console.log(`[Player2 console] ${m.text()}`); });
   }
   if (!readyChoice) {
@@ -269,7 +270,7 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
     // ── F5 keeps the pips (a combatant flag) ────────────────────────────────────
     await player3.page.reload();
     await player3.page.waitForFunction(() => window.game?.ready === true, null, { timeout: 60_000 });
-    expect((await ledger(player3.page, combatId)).complex).toBe(2);
+    await expect.poll(async () => (await ledger(player3.page, combatId)).complex, { timeout: 20_000 }).toBe(2);
 
     // ── The next combatant's phase starts empty ─────────────────────────────────
     await janitor.page.evaluate(id => game.combats.get(id).nextTurn(), combatId);
@@ -399,12 +400,15 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
   // ── TESTING §40 boxes the first walk left (2026-12-03, e2e-ledger) ────────────────────────────
 
   /** Back to the shooter on a fresh, empty phase. */
-  const freshPhase = page => page.evaluate(async id => {
+  const freshPhase = page => page.evaluate(async ({ id, name }) => {
     // A new ROUND: the phase key is round + slot, so going back to slot 0 of the same round is the same phase.
+    // nextRound re-rolls initiative, so slot 0 can be the mark — point the tracker at the SHOOTER's first slot.
     const c = game.combats.get(id);
     await c.nextRound();
-    await c._applySlot(c.flags.The2ndChumming3e.queue, 0);
-  }, combatId);
+    const queue = c.flags.The2ndChumming3e.queue;
+    const idx = queue.findIndex(s => c.combatants.get(s.id)?.name === name);
+    await c._applySlot(queue, Math.max(0, idx));
+  }, { id: combatId, name: SHOOTER });
 
   test('melee and a spell are Complex; fists never ask; soak and spell resistance charge nobody (TODO 48)',
     async ({ player2, player3, janitor }) => {
@@ -557,12 +561,10 @@ spell diag: ${JSON.stringify(diag)}`);
     }
   });
 
-  // TODO 340 (provisional, found by this walk; the fix waits for the maintainer's "fixes after testing"):
-  // with ammunition tracking OFF — this world's setting — reload() returns before it charges anything.
-  // Marked test.fail() so the suite stays green while the bug stands; it flips red once fixed — then drop the mark.
-  test('a clip swap with ammunition tracking OFF still charges two Simples (TODO 340 — known bug)',
+  // TODO 340 (found by this walk): with ammunition tracking OFF — this world's setting — reload() used to
+  // return before it charged anything.
+  test('a clip swap with ammunition tracking OFF still charges two Simples (TODO 340)',
     async ({ player2, janitor }) => {
-    test.fail();
     await expect.poll(() => janitor.page.evaluate(id => game.combats.get(id)?.combatant?.name, combatId),
       { timeout: 20_000 }).toBe(SHOOTER);
     const SYS = 'The2ndChumming3e';

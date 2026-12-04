@@ -3897,6 +3897,27 @@ export const MUTANTS = [
     was:    'rollWeapon carried its target as a bare id, so a shot at one unlinked goon wounded the sidebar NPC and every copy of it (TODO 260 — found live by tests/e2e/unlinked-goons.spec.mjs, 2026-12-03)',
   },
   {
+    id:     'ledger-only-viewed-combat',
+    suite:  'action-economy',
+    module: '../scripts/SR3EActionLedger.js', klass: 'SR3EActionLedger', method: 'activeFor',
+    was:    'charges looked only at game.combat, the combat the rolling client happened to view — with two encounters in the world every action of a player went uncharged (TODO 350, found by tests/e2e/action-ledger.spec.mjs, 2026-12-04)',
+    impl:   (actor, combat = globalThis.game.combat) => {
+      if (!actor || !combat?.started) return null;
+      const cur = combat.combatant;
+      if (!cur) return null;
+      if (actor.isToken) return cur.tokenId === actor.token?.id ? cur : null;
+      return cur.actorId === actor.id ? cur : null;
+    },
+  },
+  {
+    id:     'reload-untracked-charges-nothing',
+    suite:  'action-economy',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   'SR3EItem._chargeReload(actor, this, ammo.system, Math.max(0, magSize - (current.rounds || 0)), gunMech);',
+              from: '' },
+    was:    'with ammunition tracking off (the default world setting) a reload charged no action at all (TODO 340 — found live by tests/e2e/action-ledger.spec.mjs, 2026-12-03)',
+  },
+  {
     id:     'actor-ref-token-same-as-sidebar',
     suite:  'actor-ref',
     module: '../scripts/data/actor-ref.mjs', klass: 'ActorRef', method: 'same',
