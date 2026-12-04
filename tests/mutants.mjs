@@ -189,6 +189,13 @@ export const MUTANTS = [
     impl:   (l = '', s = '') => s || l,
   },
   {
+    id:     'pushback-cancel-stays-disabled',
+    suite:  'token-nudge',
+    module: '../scripts/SR3ETokenNudge.js', klass: 'SR3ETokenNudge', method: 'settleButton',
+    was:    'shipped 0.9.1 (TODO 313): cancelling the ↩ Move dialog released the one-shot claim but left the button disabled — found by tests/e2e/knockdown-pushback.spec.mjs, 2026-12-04',
+    impl:   (btn, moved) => { btn.disabled = true; if (moved) btn.textContent = '↩ Moved'; return !moved; },
+  },
+  {
     id:     'disabled-book-still-offered',
     suite:  'source-books',
     module: '../scripts/SR3ESourceBooks.js', klass: 'SR3ESourceBooks', method: 'packAllowed',

@@ -86,6 +86,16 @@ export class SR3ETokenNudge {
     return SR3ETokenNudge.move(doc, vector, pick.dist);
   }
 
+  /**
+   * The ↩ button after its dialog: spent after a move; usable again after a cancel or failure.
+   * Returns true when the one-shot claim should be released. (A cancel once left it disabled — live, 0.9.1.)
+   */
+  static settleButton(btn, moved) {
+    if (moved) { btn.disabled = true; btn.textContent = '↩ Moved'; return false; }
+    btn.disabled = false;
+    return true;
+  }
+
   /** Move a token by a vector × distance. x/y only; routed through the GM if the user cannot update it. */
   static async move(doc, vector, distance) {
     const grid = (doc.parent ?? canvas.scene)?.grid ?? {};

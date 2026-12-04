@@ -4102,12 +4102,25 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] Summon a Sea Spirit at Force 4: the sheet's **Reaction reads 3** (book, SR3 p.267), not the derived (Q4+I4)/2 = 4; Prairie F4 reads 2, Storm F4 reads 6; an insect (Wasp female) shows its table Reaction (8). The Reaction field is still editable by the GM. Spirits summoned before this fix keep the derived Reaction — no migration; the GM edits it (tick the Reaction override).
 
 ### Knockdown push-back · TODO 313
-- [ ] Make a Knockdown Test come out *some successes but below the threshold*: the card says "driven back about a metre" and shows **↩ Move <name> back 1 m**. A full-success or no-success result shows no such button.
-- [ ] As the target's owner (Player2/3): the button works; as a non-owner it is disabled with a tooltip. Click → dialog lists *Directly away from the attacker* first (when the attacker has a token on the scene) plus eight compass points; distance defaults to 1 in the scene's units.
-- [ ] Move: the token slides about one grid square directly away from the attacker; **its facing (rotation) is unchanged** (check `token.document.rotation` before/after in `javascript_tool`). With About Face enabled, still unchanged — if it rotates, note it.
-- [ ] Cancel the dialog → the button is usable again. After a move it reads "↩ Moved" and is spent.
+- [x] Make a Knockdown Test come out *some successes but below the threshold*: the card says "driven back about a metre" and shows **↩ Move <name> back 1 m**. A full-success or no-success result shows no such button.
+- [x] As the target's owner (Player2/3): the button works; as a non-owner it is disabled with a tooltip. Click → dialog lists *Directly away from the attacker* first (when the attacker has a token on the scene) plus eight compass points; distance defaults to 1 in the scene's units.
+- [x] Move: the token slides about one grid square directly away from the attacker; **its facing (rotation) is unchanged** (check `token.document.rotation` before/after in `javascript_tool`). With About Face enabled, still unchanged — if it rotates, note it.
+- [x] Cancel the dialog → the button is usable again. After a move it reads "↩ Moved" and is spent.
 - [ ] A player who cannot update the token directly (e.g. only the actor is shared) still moves it via the GM client (`sr3e.token.nudge`); the GM tab must be reloaded to the new code.
-- [ ] Token HUD: right-click an owned token → **Step 1 m** opens the same dialog (no attacker → no "away" option), moves x/y only.
+- [x] Token HUD: right-click an owned token → **Step 1 m** opens the same dialog (no attacker → no "away" option), moves x/y only.
+
+*Walked by `tests/e2e/knockdown-pushback.spec.mjs` (2026-12-04), which posts the card through `_postKnockdownResult`
+rather than rolling. It found the Cancel bug (the button stayed disabled; fixed, mutant `pushback-cancel-stays-disabled`).
+The facing half of step 3 is walked (rotation 45° kept); **About Face** and the GM-routed step 5 are left for the maintainer.*
+
+### Train first · TODO 309
+- [x] Spend Karma → pick a skill row (e.g. Pistols 1 → 2) → **Train first…** opens *Train first — Pistols → 2*; core TN is twice the rating sought (4). Nothing is spent.
+- [x] Core rule, an instructor with the skill at 3+ and Instruction 4: the card notes the Instruction (4) successes and **+1 die per two**; the student's roll has those dice added.
+- [x] An under-rated instructor (skill below 3, or below the rating sought): both warnings show, the lesson still rolls.
+- [x] World setting *Training Rule* → Shadowrun Companion: the dialog shows base time = Karma × 7 (Active), TN = new rating + 2, the instructor's suggested daily fee (Instruction 4, rating 2 → ¥75). The card gives the days (base ÷ (successes + 1 per two Instruction successes)) and the fee.
+- [x] **💴 Pay ¥…** opens a confirm with the amount editable; Pay debits the nuyen (nothing before the confirm); Karma is untouched.
+
+*Walked by `tests/e2e/training.spec.mjs` (2026-12-04), dice pinned to 5s.*
 
 ## 98. 👻 Spirit portraits (0.9.1 — a drawn picture per spirit type, `styles/spirits/<type>.webp`)
 - [ ] Summon a fire elemental, a forest spirit and a city spirit: each new actor's sheet and token show **its own** portrait (flame being, antlered woodland guardian, scrap-and-neon figure), on a transparent background with no white fringe on the dark sheet.

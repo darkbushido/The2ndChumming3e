@@ -3432,8 +3432,8 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       let moved = null;
       try { moved = await SR3ETokenNudge.open(doc, { attackerRef }); }
       catch (err) { console.error('SR3E | token nudge failed', err); ui.notifications?.error(err.message); }
-      if (moved) { btn.disabled = true; btn.textContent = '↩ Moved'; }
-      else _usedButtons.delete(`${mid}|pushback|${i}`);   // cancelled or failed — let them try again
+      // Cancelled or failed → usable again, and the claim released so it can be pressed.
+      if (SR3ETokenNudge.settleButton(btn, moved)) _usedButtons.delete(`${mid}|pushback|${i}`);
     });
   });
 
