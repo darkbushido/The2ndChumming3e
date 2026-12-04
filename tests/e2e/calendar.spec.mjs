@@ -7,7 +7,7 @@
  * The world clock is put back afterwards.
  */
 import { test, expect } from './fixtures.mjs';
-import { createTestActor, deleteActors, sweepTestActors, answerDialog } from './foundry.mjs';
+import { deleteActors, sweepTestActors, answerDialog } from './foundry.mjs';
 
 const PC = '__TEST Calendar Runner';
 
@@ -18,12 +18,12 @@ test.describe('📅 calendar and 💴 upkeep', () => {
   test.beforeEach(async ({ janitor }) => {
     await sweepTestActors(janitor.page);
     clockWas = await janitor.page.evaluate(() => game.time.worldTime);
-    const pc = await createTestActor(janitor.page, {
-      name: PC, ownerUserName: 'Player2', withToken: false,
-      system: { nuyen: 30000 },
-      items: [{ name: 'DocWagon Gold', type: 'gear', system: {} }],
-    });
-    created = [pc.id];
+    // ⚠ Created WITH its items in one call, as an archetype drag does — `createTestActor` embeds items
+    // afterwards, which the createActor hook never sees (found in the live run, 2026-12-04).
+    const id = await janitor.page.evaluate(async n => (await Actor.create({ name: n, type: 'character',
+      ownership: { [game.users.getName('Player2').id]: 3 }, system: { nuyen: 30000 },
+      items: [{ name: 'DocWagon Gold', type: 'gear', system: {} }] })).id, PC);
+    created = [id];
   });
 
   test.afterEach(async ({ janitor }) => {
