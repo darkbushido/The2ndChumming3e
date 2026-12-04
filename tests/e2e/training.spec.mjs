@@ -153,7 +153,7 @@ test.describe('Train first (TODO 309)', () => {
     expect(card.text).toContain(`¥${fee.toLocaleString('en-US')}`);
 
     // ── 💴 Pay: confirm, then the nuyen goes ───────────────────────────────────────────
-    await gm.locator(`#chat .message[data-message-id="${card.id}"] .sr-train-pay-btn`).last().click();
+    await gm.evaluate(id => [...document.querySelectorAll(`#chat .message[data-message-id="${id}"] .sr-train-pay-btn`)].at(-1).click(), card.id);
     const pay = gm.locator('.application.dialog').filter({ has: gm.locator('#tp-amt') }).first();
     await pay.waitFor({ state: 'visible', timeout: 20_000 });
     expect(await pay.locator('#tp-amt').inputValue()).toBe(String(fee));

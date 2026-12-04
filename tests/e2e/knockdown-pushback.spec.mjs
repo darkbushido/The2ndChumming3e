@@ -23,6 +23,9 @@ const postResult = (gm, out) => gm.evaluate(async ({ t, a, out }) => {
   return game.messages.contents.at(-1).id;
 }, { t: TARGET, a: ATTACKER, out });
 
+/** Click by DOM — a chat log or HUD that re-renders defeats Playwright's actionability wait. */
+const domClick = (page, sel) => page.evaluate(q => { const b = [...document.querySelectorAll(q)].at(-1); if (!b) throw new Error(`no ${q}`); b.click(); }, sel);
+
 const nudgeDialog = page => page.locator('.application.dialog').filter({ has: page.locator('#nudge-dir') }).first();
 
 test.describe('Knockdown push-back (TODO 313)', () => {
@@ -69,7 +72,7 @@ test.describe('Knockdown push-back (TODO 313)', () => {
     expect(await btn(p3).evaluate(b => b.dataset.tooltip ?? b.title ?? ''), 'and is told why').toMatch(/owner/i);
 
     // Cancel → usable again.
-    await btn(p2).click();
+    await domClick(p2, `#chat .message[data-message-id="${mid}"] .sr-pushback-btn`);
     let dlg = nudgeDialog(p2);
     await dlg.waitFor({ state: 'visible', timeout: 20_000 });
     const opts = await dlg.locator('#nudge-dir option').evaluateAll(o => o.map(x => x.value));
@@ -81,7 +84,7 @@ test.describe('Knockdown push-back (TODO 313)', () => {
 
     // Move.
     const before = await tokenState(gm, target.tokenId);
-    await btn(p2).click();
+    await domClick(p2, `#chat .message[data-message-id="${mid}"] .sr-pushback-btn`);
     dlg = nudgeDialog(p2);
     await dlg.waitFor({ state: 'visible', timeout: 20_000 });
     await dlg.getByRole('button', { name: /^Move$/ }).click();
@@ -99,9 +102,8 @@ test.describe('Knockdown push-back (TODO 313)', () => {
     const gm = janitor.page, p2 = player2.page;
     await p2.waitForFunction(t => !!canvas.tokens?.get(t), target.tokenId, { timeout: 20_000 });
     await p2.evaluate(t => { const tok = canvas.tokens.get(t); tok.control({ releaseOthers: true }); return canvas.hud.token.bind(tok); }, target.tokenId);
-    const hudBtn = p2.locator('#token-hud .sr3e-nudge-hud');
-    await hudBtn.waitFor({ state: 'visible', timeout: 20_000 });
-    await hudBtn.click();
+    await p2.waitForFunction(() => !!document.querySelector('#token-hud .sr3e-nudge-hud'), null, { timeout: 20_000 });
+    await domClick(p2, '#token-hud .sr3e-nudge-hud');
     const dlg = nudgeDialog(p2);
     await dlg.waitFor({ state: 'visible', timeout: 20_000 });
     const opts = await dlg.locator('#nudge-dir option').evaluateAll(o => o.map(x => x.value));
