@@ -9407,7 +9407,7 @@ reads the Perception Success Table (p.232) and decides nothing. Rules `scripts/d
 p.231, for the planned GM "request a skill check" tool); dialog `scripts/SR3EPerception.js`; tests
 `tests/perception.test.mjs`; Foundry checklist TESTING.md §87.
 
-## 305. ✅ (209465fe) 🛡 Armour tab on the web gear designer — **requested 2026-11-19**
+## 305. ✅ (1f6feaf2) 🛡 Armour tab on the web gear designer — **requested 2026-11-19**
 
 **Audit 2026-12-02:** Built (e7b2a20c, 0e557e51, 1efb9477). Live check left: TESTING §94.
 
