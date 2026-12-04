@@ -5681,4 +5681,32 @@ export const MUTANTS = [
       return { tn: lvl, init: -lvl };
     },
   },
+  // ── Virtual Instructor chips (TODO 310) ──
+  {
+    id:     'vi-sizes-ratings-apart',
+    suite:  'virtual-instructor',
+    module: '../scripts/data/virtual-instructor.mjs', klass: 'VirtualInstructor', method: 'price',
+    was:    'TODO 310: upstream sized the skill and Instruction ratings apart and added them (Lev 7 / Inst 4 at 195 Mp); SR3 p.95 adds the ratings, then sizes (363 Mp)',
+    impl:   ({ skill, instruction, restricted = false }) => {
+      const total = skill + instruction, mp = 3 * skill ** 2 + 3 * instruction ** 2;
+      return { total, mp, cost: mp * 100, availability: `${restricted ? Math.max(10, total) : total}/72hrs`, streetIndex: restricted ? '2' : '1' };
+    },
+  },
+  {
+    id:     'vi-restricted-ignored',
+    suite:  'virtual-instructor',
+    module: '../scripts/data/virtual-instructor.mjs', klass: 'VirtualInstructor', method: 'price',
+    was:    'SR3 p.95: a chip for a restricted skill doubles the Street Index and takes Availability 10+ — a price that ignores it',
+    impl:   ({ skill, instruction }) => {
+      const total = skill + instruction, mp = total ** 2 * 3;
+      return { total, mp, cost: mp * 100, availability: `${total}/72hrs`, streetIndex: '1' };
+    },
+  },
+  {
+    id:     'vi-migration-overwrites-gm-price',
+    suite:  'virtual-instructor',
+    module: '../scripts/data/virtual-instructor.mjs', klass: 'VirtualInstructor', method: 'fixItem',
+    was:    'TODO 310 migration that reprices every chip, wiping a GM own price',
+    impl:   item => (/^Virt Instr/.test(item?.name ?? '') && item?.type === 'gear' ? { 'system.cost': 1 } : null),
+  },
 ];

@@ -296,8 +296,8 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Video Playback Unit | Lifestyle Extras |  | 8 | 0.5 | Always | 400¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
 | Video Screen | Lifestyle Extras |  | - | 3 | always | 150¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
 | Vidlink Transmitter | Stuff With Ratings | 1 | 9 | 0.5 | 4/1week | 2,000¥ | SR3 p.290 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
-| Virt Instr Gen. | Chips | 1 |  | 0 | 2/72hrs | 600¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
-| Virt Instr Spec | Chips | 1 |  | 0 | 2/72hrs | 500¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
+| Virt Instr Gen. | Chips | 1 |  | 0 | 2/72hrs | 1,200¥ | SR3 p.296 | A virtual instructor program on a chip: it teaches a skill (its Rating) with its own Instruction rating, adding dice to the Learning Test (SR3 p.95, p.245). |
+| Virt Instr Spec | Chips | 1 |  | 0 | 2/72hrs | 1,200¥ | SR3 p.296 | A virtual instructor program on a chip: it teaches a skill (its Rating) with its own Instruction rating, adding dice to the Learning Test (SR3 p.95, p.245). |
 | Voice Identifier | Stuff With Ratings | 1 | 2 | 5 | 1/72hrs | 2,000¥ | SR3 p.292 | A detector or locator. |
 | Voice Mask | Stuff With Ratings | 1 | 6 | 0 | 1/72hrs | 3,000¥ | SR3 p.292 | Alters the voice to mimic another. |
 | Wet Suit | Surveillance and Security |  | - | 1.2 | 4/12hrs | 290¥ | CC p.57 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |

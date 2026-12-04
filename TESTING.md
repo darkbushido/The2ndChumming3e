@@ -4236,3 +4236,14 @@ Rigger X with two drones (A, B) linked as driver.
 2. Rigger X's actor sheet vehicle list: B's button reads **★ VCR**. Combat tracker: B's tag reads **★ Primary · VCR: Rigger X**.
 3. Fire A's weapon (A on RCD, X jumped into B): a warning toast, and the attack card label ends **⚠ A is not the primary drone … (SR3 p.157)**. The roll still goes ahead on A's Pilot Rating.
 4. Set both drones to **RCD** (captain's chair) and fire A: **no** warning.
+
+### 🎓 Virtual Instructor chips priced by the formula · TODO 310 (SR3 p.95, p.223, p.296)
+
+Needs the packs rebuilt and installed (`npm run packs:build`, Foundry **closed**), then a load as the GM so the 0.10.0
+migration runs.
+1. Gear compendium → **Virt Instr Gen.** and **Virt Instr Spec**: each is ONE document, Level 1, **1,200¥**, `2/72hrs`,
+   Street Index 1, "Memory: 12", and the note states the formula.
+2. Open one, set the Level dropdown to **7** → **36,300¥**, `11/72hrs`, Memory **363** (skill 7 + Instruction 4 = 11; 11² × 3).
+3. 🛒 Buy gear on a character → the chip's levels list the same prices.
+4. An actor that owned a chip from 0.9.x (Gen. level 1 at 600¥, Memory 6) now reads **1,200¥ / Memory 12**; a chip whose
+   price a GM had changed by hand keeps it. `game.sr3e.SR3EMigrations.force()` a second time changes nothing.
