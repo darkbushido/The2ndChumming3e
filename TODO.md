@@ -52,6 +52,9 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 ## 47. Ready Weapon is unmodelled — you can attack with a weapon you never drew
 
 **Audit 2026-12-02:** Built (5486cf1a, `ready-weapon.mjs`, `tests/ready-weapon.test.mjs`). Live check left: TESTING §40; two-gun quick draw waits on #49.
+**Live 2026-12-03, e2e-ledger** (`tests/e2e/action-ledger.spec.mjs`): every §40 box of its own passes — ✋ on the sheet, the not-ready dialog,
+Quick Draw at TN 4/6 with a forced success's 🎯 Fire (no second charge) and a forced failure, no Quick Draw for a rifle
+or a sword, fists never ask, and nothing arriving in hand (TODO 135/136). Remainders → [#343](#343).
 
 > **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). `ready` on every weapon (initial
 > true, so nothing already on a sheet stops fighting); a ✋ toggle on each weapon row (readying charges
@@ -127,6 +130,10 @@ of that would not gate melee, it would abolish it. #46 first, always.
 ## 48. The GM hand-charges every action — most of them are knowable
 
 **Audit 2026-12-02:** Built (c03025c5, c5a87e9e, `ledger.mjs`). Live check left: TESTING §40. Open: Take Aim across phases, dual-wield billing (#49).
+**Live 2026-12-03, e2e-ledger** (`tests/e2e/action-ledger.spec.mjs`): every §40 ledger box passes — FA / skill / melee / spell Complex, dodge, soak
+and spell resistance charge nobody, reloads (clip swap, loose rounds, an arrow) and ↺ after a clip swap. Found:
+[#341](#341) (a reload with ammunition tracking off charges nothing). Take Aim across phases → [#342](#342); dual-wield
+billing stays on [#49](#49).
 
 > **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). See CLAUDE.md → *Action Tracker /
 > the action ledger*: combatant-flag ledger, self-charging flows, pips for everyone, and the GM's
@@ -282,6 +289,9 @@ slot pointed the tracker at the wrong row — the likely cause. Watch for it in 
 ## 49. Nothing models hands — what is held, and how many can be held
 
 **Audit 2026-12-02:** Built (fc30f2f0, `hands.mjs`, `tests/hands.test.mjs`). Live check left: TESTING §40 hands and second gun.
+**Live 2026-12-03:** the hands line, extra hands and the second-gun pre-tick pass (`action-ledger.spec.mjs`,
+`accessories.spec.mjs`). **Still open:** `packs:install` after merge (a maintainer step), and this item's own
+remainders above (one Simple for both guns, recoil crossing over, matched spurs, quick-drawing two).
 
 > **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). `hands` on every weapon (0-2,
 > blank = the category default — the maintainer's decision), filled into all 517 shipped weapons by
@@ -2063,6 +2073,9 @@ than no spec.
 **Live 2026-12-03** (`tests/e2e/accessories.spec.mjs`, branch `claude/e2e-combat-ba6c1b`): the stored pack flags, the
 smartlink pair, the designator, goggles vs smartlink, the second gun, and the gyro (half pool, +1/+1, the GM window's
 offset, storage) all pass. **Still to walk:** the gyro's line in the recoil breakdown, and `packs:install` after merge.
+**Live 2026-12-03, e2e-ledger** (`tests/e2e/action-ledger.spec.mjs`): the gyro's line in the Weapon Roll Options breakdown on the second SA shot
+("Gyro −1 of recoil (up to 5 off movement too)") passes. **Still open:** `packs:install` + full restart after merge (a
+maintainer step, Foundry closed), and the shotgun-shot smartlink row (TESTING §40, TODO 57's boxes).
 
 > **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged).
 > - **Weapon side:** `smartgun` / `laserSight` on `FirearmData` (nullable; blank reads the text). The
@@ -2898,6 +2911,26 @@ TESTING §93's open boxes.
 
 TESTING §89's open boxes: an adept's Enhanced Perception dice (hover names the power), a wounded character's roll adding
 the wound modifier, and 🔍 Concealment's Perception Test still reading its success line.
+
+## 341. A reload with ammunition tracking off charges no action — **found by the e2e §40 walk, 2026-12-03**
+
+`SR3EItem.reload()` returns from its `if (!trackOn)` branch before it charges the ledger, so in a world with Track
+Ammunition OFF (`test-shadowrun`'s setting) a clip swap, loose rounds or a nocked arrow costs nothing. The book's actions
+(SR3 p.106-108, p.280) don't depend on counting rounds. Seen live: `tests/e2e/action-ledger.spec.mjs`, the `test.fail()` test "a clip swap with
+ammunition tracking OFF…". Fix written and held for the fixes round (the maintainer: testing first, fixes after): a
+`_chargeReload` helper called from both branches, with a source-level check in `tests/action-economy.test.mjs` — it was
+commit `3d0590e3` on `claude/e2e-ledger-d1164c`, reverted in `bc206f35`. When it lands, drop the spec's `test.fail()`.
+
+## 342. Take Aim across Combat Phases — remainder of [#48](TODO-DONE.md#48)
+
+SR3 p.107: aim points carry across phases, passes and turns, are lost on any other action (even a Free Action), and on
+spending any pool dice while aiming across phases. Today the dialog's `#sr-aim` is a per-shot number with no action
+charged. Design notes are in #48's "Take Aim" section. A feature: on a branch.
+
+## 343. Ready Weapon remainders — remainder of [#47](TODO-DONE.md#47)
+
+Readying throwing weapons in batches (½ Quickness per action, SR3 p.107) is only a tooltip: the stack is one item.
+Quick-drawing two guns (+2 each) is tracked on [#49](#49).
 
 ### 📌 Notes & parked
 

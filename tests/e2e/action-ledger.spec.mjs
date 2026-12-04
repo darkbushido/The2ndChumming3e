@@ -129,6 +129,7 @@ Player2's open windows: ${JSON.stringify(open)}; ${weapon} ready=${ready}`);
   await w.getByRole('button', { name: /set target number/i }).click();
   const opts = dlg(atk.page, /Weapon Roll Options/i);
   await opts.waitFor({ state: 'visible', timeout: 30_000 });
+  const optsText = (await opts.innerText()).replace(/\s+/g, ' ');
   await opts.locator('#sr-pool').fill('0');
   await opts.getByRole('button', { name: /confirm|roll/i }).first().click();
   // The mark's declaration auto-opens on Player3; answer it with no dodge so nothing waits.
@@ -136,6 +137,7 @@ Player2's open windows: ${JSON.stringify(open)}; ${weapon} ready=${ready}`);
   await decl.waitFor({ state: 'visible', timeout: 30_000 });
   await decl.locator('input[name="dodge-choice"][value="none"]').check();
   await decl.getByRole('button', { name: /^confirm$/i }).click();
+  return optsText;
 }
 
 test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () => {
@@ -149,8 +151,9 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
     await sweepTestActors(janitor.page);
     const s = await createTestActor(janitor.page, { name: SHOOTER, ownerUserName: 'Player2', system: shooterAttrs,
       items: shooterItems, x: 1500, y: 2300 });
+    // Unarmed Combat so an unarmed attack on the mark asks Player3 no defaulting question.
     const m = await createTestActor(janitor.page, { name: MARK, ownerUserName: 'Player3', system: attrs,
-      items: [], x: 1600, y: 2300 });
+      items: [{ name: 'Unarmed Combat', type: 'skill', system: { rating: 3, linkedAttribute: 'strength' } }], x: 1600, y: 2300 });
     created = [s.id, m.id];
     combatId = await janitor.page.evaluate(async ({ s, m }) => {
       const scene = game.scenes.active;
@@ -397,8 +400,9 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
 
   /** Back to the shooter on a fresh, empty phase. */
   const freshPhase = page => page.evaluate(async id => {
+    // A new ROUND: the phase key is round + slot, so going back to slot 0 of the same round is the same phase.
     const c = game.combats.get(id);
-    await c.nextTurn();
+    await c.nextRound();
     await c._applySlot(c.flags.The2ndChumming3e.queue, 0);
   }, combatId);
 
@@ -415,9 +419,20 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
       await I.rollMeleeAttack(a, I._unarmedWeapon(a));
     `);
     await selectTarget(player2.page, MARK);
-    expect(await dlg(player2.page, /is not ready/i).count(), 'fists never ask').toBe(0);
-    await answerDialog(player2.page, /Called Shot/i, /confirm/i);
     const mw = dlg(janitor.page, /^GM — /);
+    const cs = dlg(player2.page, /Called Shot/i);
+    const nr = dlg(player2.page, /is not ready/i);
+    const first = await Promise.race([
+      cs.waitFor({ state: 'visible', timeout: 30_000 }).then(() => 'called'),
+      nr.waitFor({ state: 'visible', timeout: 30_000 }).then(() => 'notReady'),
+      mw.waitFor({ state: 'visible', timeout: 30_000 }).then(() => 'gm'),
+    ]).catch(async () => {
+      const open = await player2.page.evaluate(() => [...document.querySelectorAll('.application')]
+        .filter(a => a.offsetParent).map(a => a.querySelector('.window-title')?.textContent?.trim() ?? a.className));
+      throw new Error(`unarmed attack: no Called Shot / GM window. Player2's open windows: ${JSON.stringify(open)}`);
+    });
+    expect(first, 'fists never ask').not.toBe('notReady');
+    if (first === 'called') await cs.getByRole('button', { name: /confirm/i }).click();
     await mw.waitFor({ state: 'visible', timeout: 30_000 });
     await mw.getByRole('button', { name: /set target numbers/i }).click();
     await expect.poll(async () => (await ledger(janitor.page, combatId)).complex, { timeout: 25_000 }).toBe(1);
@@ -435,7 +450,16 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
     await answerDialog(player2.page, /willing targets\?/i, /^cast$/i);
     await answerDialog(janitor.page, /^GM — /, /set target number/i, 30_000);
     await answerDialog(player2.page, /Spell Pool/i, /confirm/i);
-    await expect.poll(async () => (await ledger(janitor.page, combatId)).complex, { timeout: 25_000 }).toBe(1);
+    await expect.poll(async () => (await ledger(janitor.page, combatId)).complex, { timeout: 25_000 }).toBe(1).catch(async e => {
+      const diag = await janitor.page.evaluate(id => {
+        const c = game.combats.get(id);
+        return { acting: c.combatant?.name, round: c.round, turn: c.turn, slot: c.flags?.The2ndChumming3e?.queueIndex,
+          log: game.sr3e.SR3EActionLedger.ledgerOf(c.combatant).log,
+          lastCard: game.messages.contents.at(-1)?.content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 300) };
+      }, combatId);
+      throw new Error(`${e.message}
+spell diag: ${JSON.stringify(diag)}`);
+    });
     expect((await ledger(janitor.page, combatId)).log.at(-1).action).toBe('castSpell');
     const afterCast = (await ledger(janitor.page, combatId)).log.length;
     await player3.page.locator(`${CHAT_LOG} .sr-spell-soak-btn`).last().waitFor({ timeout: 20_000 });
@@ -454,8 +478,7 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
     await shoot(ctx, 'Pistol A');
     await expect.poll(async () => (await ledger(janitor.page, combatId)).simple, { timeout: 25_000 }).toBe(1);
     const afterShot = (await ledger(janitor.page, combatId)).log.length;
-    await player3.page.locator(`${CHAT_LOG} .sr-soak-btn`).last().waitFor({ timeout: 30_000 });
-    await clickNewestChatButton(player3.page, '.sr-soak-btn');
+    // A declined dodge posts the roll-to-resist card directly (no Resist Damage hop).
     await player3.page.locator(`${CHAT_LOG} .sr-soak-roll-btn`).last().waitFor({ timeout: 30_000 });
     const soakCards = await player3.page.evaluate(() => game.messages.size);
     await setNewestChatField(player3.page, 'sr-soak-body', 5);
@@ -643,11 +666,12 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
       await game.actors.getName(n).createEmbeddedDocuments('Item', [o]);
     }, SHOOTER);
     await expect.poll(() => player2.page.evaluate(n => game.sr3e.SR3EActor.gyroRating(game.actors.getName(n)), SHOOTER)).toBe(5);
-    const lastWeaponCard = () => player2.page.evaluate(() => game.messages.contents.findLast(m => /Pistol SA/.test(m.content) && /Recoil|Gyro|TN/.test(m.content))?.content ?? '');
-    await shoot(ctx, 'Pistol SA');
-    await shoot(ctx, 'Pistol SA');
+    // The breakdown is in the shooter's Weapon Roll Options dialog (and the GM window's base note).
+    const first = await shoot(ctx, 'Pistol SA');
+    expect(first, 'the first shot has no recoil to take').not.toMatch(/Gyro −/);
+    const second = await shoot(ctx, 'Pistol SA');
     await expect.poll(async () => (await ledger(janitor.page, combatId)).simple, { timeout: 25_000 }).toBe(2);
-    await expect.poll(lastWeaponCard, { timeout: 20_000 }).toMatch(/Gyro −1 of recoil \(up to 4 off movement too\)/);
+    expect(second).toMatch(/Gyro −1 of recoil \(up to 5 off movement too\)/);
   });
 
   test('nothing arrives in hand: dragged-in weapons are put away; a cyber-implant weapon and a vehicle gun are not (TODO 135/136)',
