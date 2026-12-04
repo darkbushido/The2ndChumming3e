@@ -62,4 +62,9 @@ export async function run(t) {
   const mig = read('scripts/SR3EMigrations.js');
   t.ok('the migration is registered for 0.10.0', /version: '0\.10\.0',\s*label: 'Virtual Instructor[^]*?VirtualInstructor\.fixItem/.test(mig));
   t.ok('the builder prices the rows by the module', /Virt Instr[^]*?VirtualInstructor\.forLevel/.test(read('tools/build-default-gear.mjs')));
+
+  /* ── An owned copy is named for its level (live check 2026-12-04) ── */
+  t.is('"Virt Instr Gen. [7]" is the Gen. chip', V.plainName('Virt Instr Gen. [7]'), 'Virt Instr Gen.');
+  t.is('the migration reprices an owned "Virt Instr Gen. [7]" still at 19,500¥', V.fixItem(copy('Virt Instr Gen. [7]', 7, 19500, 195))?.['system.cost'], 36300);
+  t.is('…and an owned "Virt Instr Spec [1]" at 500¥', V.fixItem(copy('Virt Instr Spec [1]', 1, 500, 5))?.['system.cost'], 1200);
 }

@@ -5881,4 +5881,11 @@ export const MUTANTS = [
     was:    'TODO 310 migration that reprices every chip, wiping a GM own price',
     impl:   item => (/^Virt Instr/.test(item?.name ?? '') && item?.type === 'gear' ? { 'system.cost': 1 } : null),
   },
+  {
+    id:     'vi-owned-name-missed',
+    suite:  'virtual-instructor',
+    module: '../scripts/data/virtual-instructor.mjs', klass: 'VirtualInstructor', method: 'plainName',
+    was:    'live 2026-12-04: the 0.10.0 migration matched only the plain name, but an owned chip is "Virt Instr Gen. [7]" so it touched 0 documents',
+    impl:   name => String(name ?? ''),
+  },
 ];
