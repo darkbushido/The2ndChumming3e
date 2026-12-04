@@ -2608,6 +2608,32 @@ export const MUTANTS = [
     impl:   () => true,
   },
   {
+    id:     'legality-route-unknown-to-store',
+    suite:  'legality',
+    module: '../scripts/data/legality.mjs', klass: 'Legality', method: 'route',
+    was:    'TODO 317 (ruled 2026-12-04) — an item with no code or "As Weapon" goes through a contact; sending everything '
+          + 'that is not restricted to the store would sell unrecorded and ammunition over the counter (SR3 p.273)',
+    impl:   (lines = [], override = '') => {
+      const all = [...lines];
+      if (override === 'store') return { store: all, contact: [] };
+      if (override === 'contact') return { store: [], contact: all };
+      const store = [], contact = [];
+      for (const l of all) (/^\d/.test(String(l?.legality ?? '')) ? contact : store).push(l);
+      return { store, contact };
+    },
+  },
+  {
+    id:     'legality-route-gm-override-ignored',
+    suite:  'legality',
+    module: '../scripts/data/legality.mjs', klass: 'Legality', method: 'route',
+    was:    'TODO 317 — the GM keeps an override (warn, never refuse); routing by code alone would take it away',
+    impl:   (lines = []) => {
+      const store = [], contact = [];
+      for (const l of lines) (l?.always || String(l?.legality).trim() === 'Legal' ? store : contact).push(l);
+      return { store, contact };
+    },
+  },
+  {
     id:     'legality-permit-misread',
     suite:  'legality',
     module: '../scripts/data/legality.mjs', klass: 'Legality', method: 'classify',

@@ -4252,3 +4252,11 @@ Rigger X with two drones (A, B) linked as driver.
 2. Rigger X's actor sheet vehicle list: B's button reads **★ VCR**. Combat tracker: B's tag reads **★ Primary · VCR: Rigger X**.
 3. Fire A's weapon (A on RCD, X jumped into B): a warning toast, and the attack card label ends **⚠ A is not the primary drone … (SR3 p.157)**. The roll still goes ahead on A's Pilot Rating.
 4. Set both drones to **RCD** (captain's chair) and fire A: **no** warning.
+
+## 114. 🛒 Buy gear routes itself (TODO 317, branch `claude/buy-gear-e0d27f` — SR3 pp.272-273)
+Automated: `npx playwright test buy-gear-route` (steps 1-4). Player2 owns a runner with ¥5,000 and a Fixer contact.
+1. Player2 opens the sheet: **🛒 Buy gear…** sits beside **👁 Perception** under the Condition Monitor; the Bio tab has no 🛒 button (🔧 Buy modded stays there).
+2. Click it: the dialog shows one routing line and **no** 🏪/🤝 radio. Name *Medkit*, ¥200, Legality *Legal* → "🏪 At the store", button **Buy at the store**.
+3. ➕ Add to cart, then *Ares Predator*, ¥450, *5P-N* → "1 at the store · 1 through a contact — two purchases", button **Buy & find a source**, the contact fields show. Confirm → a 🏪 card for the Medkit and an Etiquette Test for the Predator.
+4. As the GM, open the same dialog: the radio is there under "GM: overrule the routing"; ticking 🏪 sends the whole cart to the store (amber note on the restricted code).
+5. In session (⏱), the Predator's contact card still ends in **📝 Place order** and lands in 📦 Orders (`pendingWaits`) — unchanged by this branch.
