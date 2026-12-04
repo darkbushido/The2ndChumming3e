@@ -88,7 +88,8 @@ test.describe('🛒 Buy gear routes itself (TODO 317)', () => {
       const msgs = game.messages.contents; const i = prev ? msgs.findIndex(m => m.id === prev) : -1;
       const after = msgs.slice(i + 1);
       const store = after.find(m => m.content.includes('At the store') && m.content.includes('sr-buy-pay-btn'));
-      const source = after.find(m => /sourcing/.test(m.content) || /sourcing/.test(m.flavor ?? ''));
+      // the Etiquette Test's outcome card (Source found / no successes) — a 💥 side wave is labelled "sourcing"
+      const source = after.find(m => m !== store && /Ares Predator/.test(m.content + (m.flavor ?? '')));
       return store && source ? { store: store.content, source: source.content + (source.flavor ?? '') } : null;
     }, before, { timeout: 30_000 }).then(h => h.jsonValue());
     expect(posted.store).toContain('Medkit');
