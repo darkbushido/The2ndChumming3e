@@ -28,7 +28,7 @@ export const OUT = join(ROOT, 'styles', 'icons');
 
 /* ── The style ─────────────────────────────────────────────────────────────────────────────── */
 
-export const NEON = { ammo: '#ff962d', money: '#ff962d', tech: '#78f0ff', magic: '#c38bff', medical: '#5dffa0', boom: '#ff962d', armor: '#8fb4ff', melee: '#ff5d6c', bio: '#ff7aa8' };
+export const NEON = { ammo: '#ff962d', money: '#ff962d', tech: '#78f0ff', magic: '#c38bff', medical: '#5dffa0', boom: '#ff962d', armor: '#8fb4ff', melee: '#ff5d6c', bio: '#ff7aa8', drug: '#b8ff4a' };
 export const BODY = '#35363b', RIM = '#64656a', HOLE = '#131416';
 export const GRID = Array.from({ length: 7 }, (_, i) => 16 * (i + 1)).map(p => `M${p} 0V128M0 ${p}H128`).join('');
 
@@ -687,9 +687,44 @@ export const IMPLANT_ICONS = {
   'bio-dna': [P, `${fit(.86, bioDna)}${caption('genetech')}`],
 };
 
+/* ── Drugs (TODO 180): how it is taken, or what it is ─────────────────────────────────────────── */
+
+const D = NEON.drug;
+const syringe = turn(-40, `<rect x="30" y="54" width="56" height="20" rx="3"/><rect x="34" y="58" width="34" height="12" rx="2" ${lit(D)}/>
+${rule('M44 56 V72 M54 56 V72 M64 56 V72', 1.5)}<rect x="22" y="50" width="8" height="28" rx="2"/><rect x="6" y="60" width="18" height="8" rx="2"/>
+<rect x="2" y="54" width="6" height="20" rx="2"/><path d="M86 60 H96 V68 H86 Z"/><path d="M96 63 H122 V65 H96 Z"/>`);
+const pills = `<rect x="18" y="38" width="56" height="26" rx="13" transform="rotate(-30 46 51)"/>
+<path d="M46 38 V64" transform="rotate(-30 46 51)" stroke="${HOLE}" stroke-width="2" fill="none"/>
+<rect x="46" y="38" width="28" height="26" rx="13" transform="rotate(-30 46 51)" ${lit(D)} opacity="0.85"/>
+<circle cx="84" cy="76" r="18"/>${rule('M72 76 H96', 2)}<circle cx="50" cy="92" r="11"/><circle cx="50" cy="92" r="5" ${lit(D)}/>`;
+const inhaler = `<path d="M40 24 H72 Q78 24 78 30 V88 H40 Z"/><rect x="46" y="14" width="26" height="12" rx="3" ${lit(D)}/>
+<path d="M40 76 H24 Q16 76 16 84 V96 Q16 102 24 102 H78 V88 H40 Z"/><rect x="10" y="82" width="8" height="14" rx="2"/>
+${rule('M48 40 H70 M48 50 H70', 1.5)}${glow('M8 76 Q2 66 10 58 M4 90 Q-4 80 4 70', D, 2)}`;
+const patch = `<rect x="22" y="22" width="84" height="84" rx="18" transform="rotate(12 64 64)"/>
+<rect x="42" y="42" width="44" height="44" rx="10" transform="rotate(12 64 64)" ${lit(D)} opacity="0.85"/>
+<rect x="50" y="50" width="28" height="28" rx="6" transform="rotate(12 64 64)"/>${rule('M30 40 L36 42 M92 96 L98 98', 2)}`;
+const gasCanister = `<rect x="38" y="38" width="44" height="66" rx="8"/><rect x="48" y="26" width="24" height="14" rx="2"/>
+<path d="M72 30 H88 Q94 30 94 36 V56" fill="none" stroke="${RIM}" stroke-width="5" stroke-linecap="round"/>
+${rule('M38 56 H82 M38 88 H82', 2)}<rect x="44" y="62" width="32" height="20" rx="2" ${lit(D)} opacity="0.7"/>
+${glow('M80 22 Q92 10 106 18 Q118 10 122 24 M86 34 Q100 28 112 36', D, 2.5)}`;
+const vial = (mark) => `<rect x="44" y="20" width="40" height="10" rx="2"/><path d="M48 30 H80 V96 Q80 108 64 108 Q48 108 48 96 Z"/>
+<path d="M50 62 H78 V96 Q78 106 64 106 Q50 106 50 96 Z" ${lit(D)} opacity="0.85"/>${mark}`;
+const biohazard = `${vial(`<circle cx="64" cy="84" r="12" fill="${BODY}" stroke="none"/>${[0, 120, 240].map(a => `<circle cx="64" cy="77" r="5" fill="none" stroke="${D}" stroke-width="2" transform="rotate(${a} 64 84)"/>`).join('')}<circle cx="64" cy="84" r="2.5" ${hole}/>`)}`;
+const poison = `${vial(`<circle cx="64" cy="80" r="10" fill="${BODY}" stroke="none"/><circle cx="60" cy="79" r="2.2" ${hole}/><circle cx="68" cy="79" r="2.2" ${hole}/><rect x="58" y="88" width="12" height="5" rx="1" fill="${BODY}" stroke="none"/>${rule('M61 89 V93 M64 89 V93 M67 89 V93', 1)}`)}`;
+
+export const DRUG_ICONS = {
+  'drug-syringe': [D, `${fit(.9, syringe)}${caption('injection')}`],
+  'drug-pill': [D, `${fit(.9, pills)}${caption('ingestion')}`],
+  'drug-inhaler': [D, `${fit(.9, inhaler)}${caption('inhalation')}`],
+  'drug-patch': [D, `${fit(.86, patch)}${caption('contact')}`],
+  'drug-gas': [D, `${fit(.88, gasCanister)}${caption('gas')}`],
+  'drug-pathogen': [D, `${fit(.9, biohazard)}${caption('pathogen')}`],
+  'drug-poison': [D, `${fit(.9, poison)}${caption('poison')}`],
+};
+
 /** Every icon as `{ file, text }`. */
 export function render() {
-  const files = Object.entries({ ...ICONS, ...FIREARM_ICONS, ...WEAPON_ICONS, ...IMPLANT_ICONS }).map(([name, [neon, body]]) => ({ file: `${name}.svg`, text: svg(neon, body) }));
+  const files = Object.entries({ ...ICONS, ...FIREARM_ICONS, ...WEAPON_ICONS, ...IMPLANT_ICONS, ...DRUG_ICONS }).map(([name, [neon, body]]) => ({ file: `${name}.svg`, text: svg(neon, body) }));
   // Bullets in a colour per ammunition type (TODO 178): the same drawing with its orange swapped.
   for (const base of BULLET_ICONS) {
     for (const [type, color] of Object.entries(AMMO_TYPE_COLOR)) {

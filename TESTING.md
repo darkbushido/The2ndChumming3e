@@ -4317,3 +4317,13 @@ Automated: `npx playwright test tests/e2e/item-icons.spec.mjs` (the implant test
 - [ ] Make a world firearm, category **Carb** → it shows the short **carbine** with a wire stock; category **VHP** → the long
       **very heavy pistol**. Change the category back to AsRf/HPist → the picture follows (it is still stock).
 - [ ] An owned carbine still on the assault-rifle picture switches after one reload; a picture you chose stays.
+
+## 119. 💊 Drug icons by kind (TODO 180)
+
+**Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry; a character that carried a drug
+from before this release. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
+
+- [ ] **Drugs** packs (acid green): Jazz and Kamikaze the **inhaler**; Long Haul the **syringe**; Cram the **pills**;
+      Altyerre the **patch**; CS/Tear Gas and Neuro-stun the **gas canister**; Ebola Plus the **pathogen** vial; Arsenic,
+      Cyanide and Fugu the **poison** vial. A drug taken several ways shows the first route its Vector names.
+- [ ] An owned drug on the old drugs texture switches after one reload; one whose picture you chose stays.

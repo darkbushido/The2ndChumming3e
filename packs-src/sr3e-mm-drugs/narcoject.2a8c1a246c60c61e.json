@@ -4,7 +4,7 @@
     "_id": "2a8c1a246c60c61e",
     "name": "Narcoject",
     "type": "drug",
-    "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/drug-syringe.svg",
     "effects": [],
     "folder": null,
     "flags": {

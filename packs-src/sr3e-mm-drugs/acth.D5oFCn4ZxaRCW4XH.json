@@ -20,7 +20,7 @@
       "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An adrenal-pump trigger: inhaled, it sets off an implanted adrenal pump on demand. <em>(M&amp;M p.118)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; its other effects are noted on the dose card: Inhaled, it triggers the adrenal pump (p.63) — trigger the pump from the Cyber tab. Not addictive; tolerance builds up.; a dose is rolled as damage — by Inhalation, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
     },
     "_id": "D5oFCn4ZxaRCW4XH",
-    "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/drug-inhaler.svg",
     "effects": [],
     "folder": null,
     "ownership": {

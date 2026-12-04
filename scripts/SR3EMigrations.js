@@ -36,6 +36,7 @@ import { AmmoStock } from './data/ammo-stock.mjs';
 import { restockImage, restockActorImage } from './data/item-icons.mjs';
 import { ImplantIcons } from './data/implant-icons.mjs';
 import { FirearmIcons } from './data/firearm-icons.mjs';
+import { DrugIcons } from './data/drug-icons.mjs';
 import { PackFixes070 } from './data/pack-corrections-0-7-0.mjs';
 import { SpellBookFixes } from './data/spell-book-fixes.mjs';
 import { ReadyWeapon } from './data/ready-weapon.mjs';
@@ -1034,6 +1035,12 @@ const MIGRATIONS = [
      * still on the assault-rifle silhouette, a very heavy pistol on the heavy one. A chosen picture stays. Idempotent.
      */
     fixItem: item => FirearmIcons.fixItem(item, restockImage),
+  },
+  {
+    version: '0.10.0',
+    label: 'Drug pictures: the old drugs texture becomes a drawn icon — syringe, pill, inhaler, patch, gas, pathogen, poison (TODO 180)',
+    /** Owned copies are embedded; only a STOCK picture moves (`restockImage`), a chosen one stays. Idempotent. */
+    fixItem: item => DrugIcons.fixItem(item, restockImage),
   },
 ];
 

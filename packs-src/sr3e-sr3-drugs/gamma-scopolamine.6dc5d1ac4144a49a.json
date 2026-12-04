@@ -4,7 +4,7 @@
     "_id": "6dc5d1ac4144a49a",
     "name": "Gamma-Scopolamine",
     "type": "drug",
-    "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/drug-syringe.svg",
     "effects": [],
     "folder": null,
     "flags": {

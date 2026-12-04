@@ -5924,4 +5924,26 @@ export const MUTANTS = [
     was:    'a pictures migration that replaces a firearm picture the GM chose',
     impl:   item => (item?.type === 'firearm' ? { img: 'systems/The2ndChumming3e/styles/icons/x.svg' } : null),
   },
+  {
+    id:     'drug-route-beats-what-it-is',
+    suite:  'drug-icons',
+    module: '../scripts/data/drug-icons.mjs', klass: 'DrugIcons', method: 'iconOf',
+    was:    'TODO 180 draft: the vector was read before the name, so a tear-gas grenade showed a patch and Fugu a syringe',
+    impl:   item => (item?.type !== 'drug' ? null : [[/inhal/i, 'drug-inhaler'], [/inject/i, 'drug-syringe'], [/ingest/i, 'drug-pill'], [/contact/i, 'drug-patch']]
+      .find(([re]) => re.test(item.system?.vector ?? ''))?.[1] ?? 'drug-pill'),
+  },
+  {
+    id:     'drug-all-one-picture',
+    suite:  'drug-icons',
+    module: '../scripts/data/drug-icons.mjs', klass: 'DrugIcons', method: 'iconOf',
+    was:    'before TODO 180: every drug one painted picture',
+    impl:   item => (item?.type === 'drug' ? 'drug-pill' : null),
+  },
+  {
+    id:     'drug-migration-overwrites-chosen-picture',
+    suite:  'drug-icons',
+    module: '../scripts/data/drug-icons.mjs', klass: 'DrugIcons', method: 'fixItem',
+    was:    'a pictures migration that replaces a drug picture the GM chose',
+    impl:   item => (item?.type === 'drug' ? { img: 'systems/The2ndChumming3e/styles/icons/x.svg' } : null),
+  },
 ];

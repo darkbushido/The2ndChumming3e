@@ -21,7 +21,7 @@
       "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A calming hallucinogen: slower reactions, steadier will, for minutes. <em>(M&amp;M p.121)</em></p><p><strong>In this system:</strong> Automated: Addiction 3M, Tolerance 2: the 💊 Dose button rolls the addiction and tolerance tests and keeps the record on the Gear tab; it applies -2 Reaction, +1 Willpower to the character automatically while the dose lasts (M&M p.122); its other effects are noted on the dose card: +1 to all physical-related target numbers — apply by hand.. By hand: any effect the book states in words that no field carries.</p></div>"
     },
     "_id": "PnfGBWM4KvaYl77w",
-    "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/drug-inhaler.svg",
     "effects": [],
     "folder": null,
     "ownership": {

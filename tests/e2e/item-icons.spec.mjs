@@ -18,6 +18,7 @@ const KINDS = {
   ammunition:    ['sr3e-sr3-ammunition', 'sr3e-cc-ammunition', 'sr3e-mm-ammunition'],
   cyberware:     ['sr3e-sr3-cyberware', 'sr3e-mm-cyberware', 'sr3e-cc-cyberware', 'sr3e-tss-cyberware'],   // TODO 185
   bioware:       ['sr3e-mm-bioware', 'sr3e-sota-bioware', 'sr3e-tss-bioware'],
+  drug:          ['sr3e-sr3-drugs', 'sr3e-tal-drugs', 'sr3e-mm-drugs', 'sr3e-sota-drugs'],                                                // TODO 180
 };
 
 /** §42's named examples: [pack, name pattern, icon file stem]. */
@@ -257,6 +258,28 @@ test.describe('item icons in the installed packs (TODO 178, 182)', () => {
     for (const v of Object.values(r)) expect(v.status, v.img).toBe(200);
     const sel = await iconBoard(page, Object.entries(r).map(([label, v]) => ({ label, img: v.img })));
     await expect(page.locator(sel)).toHaveScreenshot('firearm-new-silhouettes.png', SHOT);
+    await removeBoard(page);
+  });
+
+  // TESTING §119 (TODO 180): drugs by kind, served, on one board.
+  test('§119 drug examples — icon path, and the file is served', async ({ janitor }) => {
+    const page = janitor.page;
+    await loadModule(page, 'scripts/data/item-icons.mjs', 'icons');
+    const board = [];
+    for (const pack of ['sr3e-sr3-drugs', 'sr3e-tal-drugs']) {
+      const docs = await packDocs(page, pack);
+      expect(docs, `${pack} installed`).not.toBeNull();
+      for (const doc of docs.filter(d => d.type === 'drug')) {
+        if (board.some(b => b.img === doc.img)) continue;
+        const status = await page.evaluate(async src => (await fetch(src, { method: 'HEAD' })).status, doc.img);
+        expect(status, doc.img).toBe(200);
+        board.push({ label: doc.name, img: doc.img });
+      }
+    }
+    expect(board.length, 'several drug kinds shipped').toBeGreaterThanOrEqual(5);
+    expect(board.every(b => stem(b.img).startsWith('drug-')), board.map(b => b.img).join(', ')).toBe(true);
+    const sel = await iconBoard(page, board);
+    await expect(page.locator(sel)).toHaveScreenshot('drug-icons.png', SHOT);
     await removeBoard(page);
   });
 });

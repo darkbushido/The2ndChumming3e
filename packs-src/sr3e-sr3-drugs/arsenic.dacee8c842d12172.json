@@ -4,7 +4,7 @@
     "_id": "dacee8c842d12172",
     "name": "Arsenic",
     "type": "drug",
-    "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/drug-poison.svg",
     "effects": [],
     "folder": null,
     "flags": {

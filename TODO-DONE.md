@@ -8269,6 +8269,14 @@ style. The current armour art "looks bad".
 walk armour with mods (Ballistic/Impact stacking, Concealability, mod slots, how a mod appears on the
 sheet and in the item list) against the book and log what differs, each with its printed page.
 
+## 180. ✅ Drugs: drawn icons in the same style — **DONE 2026-12-04 (branch claude/unruffled-jang-9d2860)**
+
+Same treatment as gear and medical — by kind (inhalant, injectable, pill, patch, chem…).
+
+**Done:** `scripts/data/drug-icons.mjs` (`DrugIcons`) — what it is from the name (gas, pathogen, poison), then the first
+route its `vector` names (inhaler, syringe, pills, patch); 7 icons drawn in acid green. Packs restocked, 0.10.0 migration
+(stock only), `tests/drug-icons.test.mjs`, 3 mutants, TESTING §119, e2e.
+
 ## 181. ✅ Firearms: one icon per weapon class — **DONE 2026-12-04 (branch claude/unruffled-jang-9d2860)**
 
 Holdout / light / medium / heavy / very heavy pistol, machine pistol, SMG, carbine, assault rifle, sport
