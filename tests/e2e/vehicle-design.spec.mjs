@@ -211,3 +211,91 @@ test.describe('vehicle design, the shop, and the web import (TODOs 287, 297, 298
     }
   });
 });
+
+/** Evaluate designs in the page with the served `VehicleDesign` and `DesignOptions` (what the designer's Result shows). */
+const evalDesigns = (page, designs) => page.evaluate(async ({ SYS, designs }) => {
+  const { VehicleDesign } = await import(`${SYS}vehicle-design.mjs`);
+  const { DesignOptions } = await import(`${SYS}design-options.mjs`);
+  return designs.map(d => {
+    const opts = (d.options ?? []).map(o => (typeof o === 'string' ? DesignOptions.newRow(o) : { ...DesignOptions.newRow(o.id), ...o }));
+    const plant = d.plant ?? VehicleDesign.plantsFor(d.chassis)[0]?.plant;
+    const r = VehicleDesign.evaluate({ ...d, plant, options: opts });
+    return { stats: { speed: r.stats.speed, accel: r.stats.accel, sig: r.stats.sig }, cf: r.cf, load: r.load, dp: r.dp.total,
+      streetIndex: r.streetIndex, avail: r.availability?.tn, warnings: r.warnings.join('\n'),
+      options: r.options.map(o => ({ id: o.id, dp: o.dp, cf: o.cf, load: o.load, note: o.note, computed: o.computed })) };
+  });
+}, { SYS, designs });
+
+test.describe('the Vehicle Designer — options, warnings, the sheet button (TODO 287, §80, §82)', () => {
+  test.beforeEach(async ({ janitor }) => { await sweepTestActors(janitor.page); });
+  test.afterEach(async ({ janitor }) => { await sweepTestActors(janitor.page); });
+
+  test('§82: the catalogue, inputs and overrides, permanent effects, restrictions warn', async ({ player2 }) => {
+    const p = player2.page;
+    const groups = await p.evaluate(async SYS => {
+      const { OPTIONS } = await import(`${SYS}design-options.mjs`);
+      return { groups: [...new Set(OPTIONS.map(o => o.group))].sort(), paged: OPTIONS.every(o => /^R3R p\.\d/.test(o.page)) };
+    }, SYS);
+    expect(groups.groups, 'Functional / Enhancement / Facility / Robot').toEqual(['Enhancement', 'Facility', 'Functional', 'Robot']);
+    expect(groups.paged, 'each with its page').toBe(true);
+
+    const buggy = { chassis: 'sand-buggy', plant: 'G' };
+    const [ballast, mach, machTyped, storage, base, hybrid, noMan, airlock, agility, agilityDbw] = await evalDesigns(p, [
+      { ...buggy, options: ['ballast'] },
+      { ...buggy, options: ['machinery'] },
+      { ...buggy, options: [{ id: 'machinery', dp: 40 }] },
+      { ...buggy, options: [{ id: 'storage', space: 2 }] },
+      buggy,
+      { ...buggy, options: ['hybrid'] },
+      { ...buggy, options: ['no-manual'] },
+      { chassis: 'sedan', options: ['airlock'] },
+      { ...buggy, options: ['agility'] },
+      { ...buggy, options: ['agility'], mods: [{ name: 'Drive-by-Wire System (Vehicle)', dp: 0, cf: 0, load: 0 }] },
+    ]);
+    expect(ballast.options[0], 'Ballast Tanks on a Body 2 Sand Buggy').toMatchObject({ dp: 40, cf: 8, load: 100 });
+    expect(ballast.options[0].note).toMatch(/EnviroSeal/);
+    expect(mach.options[0], 'Special Machinery computed CF 4, Load 100').toMatchObject({ cf: 4, load: 100, computed: { cf: 4, load: 100 } });
+    expect(machTyped.options[0].dp, 'a typed Points figure wins').toBe(40);
+    expect(machTyped.dp - mach.dp, '…and the total follows').toBe(40);
+    expect(storage.options[0], 'Special Storage Area, CF 2 → 3 points, 1 CF').toMatchObject({ dp: 3, cf: 1 });
+    expect([hybrid.stats.accel - base.stats.accel, hybrid.stats.sig - base.stats.sig], 'Hybrid: Accel −2, Sig +1').toEqual([-2, 1]);
+    expect([noMan.cf.total - base.cf.total, noMan.load.total - base.load.total], 'Removed Manual Controls: Cargo +2, Load +10').toEqual([2, 10]);
+    expect(airlock.warnings, 'Airlock on a car warns').toMatch(/An airlock is for submarines/);
+    expect(agility.warnings).toMatch(/Structural Agility needs a drive-by-wire/);
+    expect(agilityDbw.warnings, 'the drive-by-wire mod clears it').not.toMatch(/Structural Agility needs/);
+
+    const [boat, fin] = await evalDesigns(p, [{ chassis: 'speedboat' }, { chassis: 'speedboat', options: ['fin'] }]);
+    expect(fin.stats.speed, 'Fin Drive: Speed up a quarter').toBeGreaterThan(boat.stats.speed);
+    expect(fin.stats.accel).toBeGreaterThan(boat.stats.accel);
+    expect(fin.streetIndex - boat.streetIndex, 'Street Index +1').toBe(1);
+    expect(fin.avail - boat.avail, 'Availability +4 (same cost band)').toBeGreaterThanOrEqual(4);
+  });
+
+  test('§80: an over-limit design warns and Create still works; the vehicle sheet’s 🛠 Design opens titled with it', async ({ player2 }) => {
+    const p = player2.page;
+    const [over] = await evalDesigns(p, [{ chassis: 'sand-buggy', plant: 'G', improve: { speed: 500 } }]);
+    expect(over.warnings, 'Speed past the plant’s maximum warns').toMatch(/Speed \d+ is over the maximum/);
+    const r = await p.evaluate(async name => {
+      const app = game.sr3e.SR3EVehicleDesigner.open(null, { design: { chassis: 'sand-buggy', plant: 'G', improve: { speed: 500 }, name } });
+      app.design.name = name;
+      await app._save();
+      await app.close();
+      return app.actor?.id ?? null;
+    }, '__TEST Too Fast');
+    expect(r, 'Create still works').toBeTruthy();
+    await expect.poll(() => p.evaluate(() => !!game.actors.getName('__TEST Too Fast'))).toBe(true);
+    const title = await p.evaluate(async () => {
+      const a = game.actors.getName('__TEST Too Fast');
+      for (const app of foundry.applications.instances.values()) if (app.actor === a && app.constructor.name === 'SR3EVehicleDesigner') await app.close();
+      await a.sheet.render({ force: true });
+      await new Promise(res => setTimeout(res, 400));
+      a.sheet.element.querySelector('.sr3e-design-btn')?.click();
+      await new Promise(res => setTimeout(res, 800));
+      const w = [...foundry.applications.instances.values()].find(x => x.constructor.name === 'SR3EVehicleDesigner');
+      const t = w?.title ?? null;
+      await w?.close(); await a.sheet.close();
+      return t;
+    });
+    expect(title).toBe('🛠 Design — __TEST Too Fast');
+  });
+});

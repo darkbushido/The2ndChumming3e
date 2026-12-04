@@ -3684,50 +3684,50 @@ JS / CSS only (no restart needed beyond a reload). A vehicle from the packs, e.g
       reminder; seating 0 → no scrape offer. **Still by hand:** chip colours, tooltips, the amber "?".
 - [ ] **Mods tab:** the header reads "CF 0 / 80" and "Load 0 / 2000 kg". Drag in ECM (Vehicle) and Crash Cages (Vehicle) →
       "CF 3 / 80", "Load 30 / 2000 kg"; each row shows its "CF / Load", and the printed text in the tooltip.
-- [ ] **Per point:** Vehicle Armor at rating 3 → Load 375 kg (Body² × 5 a point, R3R p.131); Concealed Armor 2 → 6 CF, 250 kg.
+- [x] *(`tests/e2e/vehicle-mods.spec.mjs`, 2026-12-03)* **Per point:** Vehicle Armor at rating 3 → Load 375 kg (Body² × 5 a point, R3R p.131); Concealed Armor 2 → 6 CF, 250 kg.
 - [ ] **Over:** set the vehicle's Cargo to 2 → the CF chip turns amber and the warning reads "… 1 over (R3R p.124 …)" with the
       passenger room it could scrape (Roadmaster seating 3 → 2 passenger seats → up to 3 CF, +1 Power to crash damage). Set
       Load to 20 → the Load chip and warning. Nothing is blocked. Put the figures back.
 - [ ] **Unread:** an Internal Missile Mount → "1 not counted" (its tooltip names it); its Load cell shows an amber "?".
-- [ ] **Mount reminder:** an External Hardpoint → its 10 kg counted, and "A weapon mount's Load leaves out the weapon on it".
-- [ ] **A drone** (seating 0): over Cargo shows no passenger-room offer.
+- [x] *(`tests/e2e/vehicle-mods.spec.mjs`, 2026-12-03)* **Mount reminder:** an External Hardpoint → its 10 kg counted, and "A weapon mount's Load leaves out the weapon on it".
+- [x] *(`tests/e2e/vehicle-mods.spec.mjs`, 2026-12-03)* **A drone** (seating 0): over Cargo shows no passenger-room offer.
 
 ### 78a. Weapon mounts (TODO 234 — R3R pp.135-141; the maintainer's rulings of 2026-10-27)
 
 **Full Foundry restart first** (`mountId` is a new field on firearms and vehicle weapons). A Body 4 vehicle from the packs.
 
-- [ ] **Mods tab:** add External Hardpoint, Internal Firmpoint and Small Turret → "Mounts 7 / 4 (Body)", amber, and "⚠ The mounts
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Mods tab:** add External Hardpoint, Internal Firmpoint and Small Turret → "Mounts 7 / 4 (Body)", amber, and "⚠ The mounts
       take 7 points … 3 over (R3R p.135)". "Signature −2: external mounts −1 (R3R p.136); 1 turret −1 (R3R p.140); −1 more while an
       internal mount's weapon is out" — and the Stats tab's Sig shows "→ N" two lower (applied since §78b: SR3 p.307; the maintainer reversed
       "shown, never changed" on 2026-10-27).
-- [ ] **Weapons tab:** each weapon row has a Mount dropdown listing the three. Put an Ultimax MMG and a vehicle Autocannon on the
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Weapons tab:** each weapon row has a Mount dropdown listing the three. Put an Ultimax MMG and a vehicle Autocannon on the
       Small Turret → the Mods tab lists both under it, "Weapon Value 5 / 3", and warns. A note: "Ultimax MMG on Small Turret: … needs
       a firearm conversion kit (R3R p.136)".
-- [ ] **Firmpoint:** move the Ultimax to the Internal Firmpoint → "⚠ Ultimax MMG is on Internal Firmpoint …, a firmpoint — heavy
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Firmpoint:** move the Ultimax to the Internal Firmpoint → "⚠ Ultimax MMG is on Internal Firmpoint …, a firmpoint — heavy
       weapons … need a hardpoint". Nothing is refused.
-- [ ] **Fire it from the turret** (the vehicle's Weapons tab, 🎲 on the Ultimax, FA 10 rounds): the fire dialog shows "🔩 Small
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Fire it from the turret** (the vehicle's Weapons tab, 🎲 on the Ultimax, FA 10 rounds): the fire dialog shows "🔩 Small
       Turret: recoil halved before compensation, no heavy-weapon doubling (R3R p.140)", no "Heavy weapon: 2×" line; with comp 0 the
       FA 10 preview is +5 (⌊10 ÷ 2⌋), not +20.
-- [ ] **Pintle / ring:** a Pintle Mount → the dialog has a "Mount" box at 2; a Ring Mount → 6; the total includes it. Change it and
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Pintle / ring:** a Pintle Mount → the dialog has a "Mount" box at 2; a Ring Mount → 6; the total includes it. Change it and
       fire → the gun's own RC and the vehicle's comp are not rewritten with it.
-- [ ] **Delete the turret** with weapons on it → their Mount dropdown reads "⚠ a mount no longer here" and the Mods tab warns.
-- [ ] **A personal gun** on a character fires exactly as before (no mount line, no Mount box).
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Delete the turret** with weapons on it → their Mount dropdown reads "⚠ a mount no longer here" and the Mods tab warns.
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **A personal gun** on a character fires exactly as before (no mount line, no Mount box).
 
 ### 78b. What a vehicle's mods change (TODO 265 — R3R pp.127-147; the maintainer's rulings of 2026-10-27)
 
 JS only — F5. A vehicle with Body 4, Armor 2, Handling 4, Sensor 2, Pilot 1, ECM 0. *(Walked by the agent 2026-10-27: the figures
 below, the typed edit and the Mods tab text all as stated.)*
 
-- [ ] **Vehicle Armor [6]** (Mods tab, rating 6) → Stats tab: Armor's input still reads 2, "→ 8" beside it (tooltip "Vehicle Armor … +6
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Vehicle Armor [6]** (Mods tab, rating 6) → Stats tab: Armor's input still reads 2, "→ 8" beside it (tooltip "Vehicle Armor … +6
       (R3R p.131)"); Handling "→ 5" (6 points added: +1); off-road Handling +1 too. The Mods tab's "What the mods change" lists both.
-- [ ] **Ablative Armor [1]** on top → no change (Armor 8 is already past Body 4) and a note says "raised only to the vehicle's Body 4".
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Ablative Armor [1]** on top → no change (Armor 8 is already past Body 4) and a note says "raised only to the vehicle's Body 4".
       Remove the Vehicle Armor → Ablative gives 2 → 4 (Body), not past.
-- [ ] **Sensors [5]** → Sensor "→ 5"; **Sensors [1]** instead → no arrow, a note "no higher than the vehicle's Sensor 2" (the higher of
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Sensors [5]** → Sensor "→ 5"; **Sensors [1]** instead → no arrow, a note "no higher than the vehicle's Sensor 2" (the higher of
       the two). **Advanced Drone Pilot [3]** → Pilot 3; **ECM [2]** → the EW footprint line reads ECM 2.
 - [ ] **Rolls use it:** soak a hit on the vehicle → its armour is 8 (base 2 + 6); a vehicle sensor test rolls 5 dice; a drone's
       initiative uses Pilot 3; a chase test's Handling TN is 5.
-- [ ] **Typing a stat** (Armor 2 → 3) saves 3 and the arrow reads 9 — the typed figure stays the vehicle's own; nothing derived is saved.
-- [ ] **Concealed Armor** together with Vehicle Armor → "⚠ Concealed Armor is not compatible with standard vehicle armor (R3R p.132)",
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Typing a stat** (Armor 2 → 3) saves 3 and the arrow reads 9 — the typed figure stays the vehicle's own; nothing derived is saved.
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Concealed Armor** together with Vehicle Armor → "⚠ Concealed Armor is not compatible with standard vehicle armor (R3R p.132)",
       both still counted. A Body 0 drone with armour → warned.
 
 ### 78c. Control, engine and signature mods (TODO 265 — R3R pp.126, 129-130, 134-135; SR3 p.307)
@@ -3736,17 +3736,17 @@ below, the typed edit and the Mods tab text all as stated.)*
 mods). A car with cost 40,000¥, Body 4, Handling 4 / 5 off-road, Speed 100, Accel 10, Sig 4.
 *(Walked by the agent 2026-10-27 after the restart: every figure, price, warning and note below as stated; Legality "Legal".)*
 
-- [ ] **Drop Drive-by-Wire System** on it → its Cost fills 10,000¥ (0.25 × 40,000 at level 1); its sheet says "On <car> at this
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Drop Drive-by-Wire System** on it → its Cost fills 10,000¥ (0.25 × 40,000 at level 1); its sheet says "On <car> at this
       level: 10,000¥" and has three +% boxes. Set level 2 → the price line reads 20,000¥ (Cost stays what was filled — edit it).
       Handling "→ 2" / off-road "→ 3"; the Mods tab asks for the split. Type Accel 6 / Speed 4 → Speed "→ 104", Accel "→ 11" (0.6
       rounds to 1). With Turbocharging [2] too, Speed 10% → 143 (10% of 130: the split comes after every other change).
       The nine new mods read Legality "Legal".
-- [ ] **Add Improved Suspension** → "⚠ … may not be used with drive-by-wire". Remove both; Off-Road Suspension 2 → off-road "→ 3",
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Add Improved Suspension** → "⚠ … may not be used with drive-by-wire". Remove both; Off-Road Suspension 2 → off-road "→ 3",
       on-road "→ 6", Speed "→ 85".
-- [ ] **Turbocharging [2]** → Speed +30, Accel +2, Sig −2. **Radar-Absorbent Materials [3]** (Cost 675,000¥) and **Thermal Baffles
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Turbocharging [2]** → Speed +30, Accel +2, Sig −2. **Radar-Absorbent Materials [3]** (Cost 675,000¥) and **Thermal Baffles
       [2]** (Cost 40,000¥; the budget counts 6 CF and 400 kg) → Sig +5. **Active Thermal Masking [1]** → no Sig change, a note
       ("while it runs (55 minutes)"); with no turbocharging, warned.
-- [ ] **Weapon mounts** — an External Hardpoint and a Small Turret → Sig two lower ("weapon mounts", SR3 p.307 in the tooltip).
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Weapon mounts** — an External Hardpoint and a Small Turret → Sig two lower ("weapon mounts", SR3 p.307 in the tooltip).
 - [ ] **Rolls use it:** a chase test's Speed / Handling, a sensor test against this car (its Sig), a collision's Acceleration.
 
 ## 79. 🛒 Quantity and the cart (TODO 284, 285, branch `claude/shop-quantity-cart-57b85a`)
@@ -3774,17 +3774,17 @@ Full restart first (a new `vehiclemod` field), and the packs installed (`npm run
       points 0/10/10/1, Nitrous 6 → 330 points, CF 1.5, Load 15; Create as Player2 from step 5 → owned, not a template, the stats
       of `VehicleDesignActor.values`; the re-save dialog offers Speed ticked, unticked → Speed stays 999. **Still by hand:** the
       vehicle sheet's 🛠 Design button, the amber over-limit warning, the 0.9.0 Design Cost migration.
-- [ ] **Three ways in:** the Actors directory header shows **🛠 Design a vehicle** (as a player too); the world macro
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Three ways in:** the Actors directory header shows **🛠 Design a vehicle** (as a player too); the world macro
       **SR3E Vehicle Designer** opens the same window; a vehicle sheet's **🛠 Design** button opens it titled with the vehicle.
-- [ ] **Steffi's Light Strike Vehicle** (pp.109-113): chassis Sand Buggy, plant Gasoline; Off-road Handling − 1, Acceleration + 2,
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Steffi's Light Strike Vehicle** (pp.109-113): chassis Sand Buggy, plant Gasoline; Off-road Handling − 1, Acceleration + 2,
       Cargo + 2, Load + 30; class security. Add mods **Roll Bars**, **Electronics Port**, **Ring Mount**, **Pintle Mount** from the
       picker → their points pre-fill 0 / 10 / 10 / 1. Result: 169 Design Points; Availability shows with the security +6.
 - [ ] **A level-priced mod:** add **Nitrous Oxide Injectors**, set Level 6 → Points 330, CF 1.5, Load 15. A mod with no design
       figure (a Cannon Companion or SOTA mod) shows ⚠ and 0 points — type them; the total follows.
-- [ ] **Warnings, never refusals:** push Speed past the plant's maximum → an amber warning; **Create vehicle** still works.
-- [ ] **Create (as Player2):** the vehicle appears, Player2 owns it, its sheet opens with the computed Handling, Speed, Accel,
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Warnings, never refusals:** push Speed past the plant's maximum → an amber warning; **Create vehicle** still works.
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Create (as Player2):** the vehicle appears, Player2 owns it, its sheet opens with the computed Handling, Speed, Accel,
       Body, Armor, Sig, Cargo, Load, Cost, Street Index and Availability — every one still editable.
-- [ ] **Re-save offers:** on that vehicle type Speed 999 by hand, open 🛠 Design, change Acceleration, click **Offer changes** →
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Re-save offers:** on that vehicle type Speed 999 by hand, open 🛠 Design, change Acceleration, click **Offer changes** →
       a list of old → new, ticked. Untick Speed, apply → Acceleration changes, Speed stays 999. Reopen → the design is remembered.
 - [ ] **Owned copies get the figures:** an actor that owned a Nitrous Oxide Injectors before the update shows its Design Cost
       "55 per level" after the 0.9.0 migration (a figure a GM typed is kept).
@@ -3816,16 +3816,16 @@ Hot reload is enough (no new fields). §80's two steps not yet walked live (Crea
 - [x] **Automated — `tests/e2e/vehicle-design.spec.mjs`**: Create as Player2 carries Ring Mount ×2 and Nitrous at rating 6; the
       re-save after deleting a Ring Mount and adding a mod by hand offers the missing one, restores it, keeps the hand-added
       mod. Catalogue, overrides, permanent effects and the migration are still by hand.
-- [ ] **The catalogue:** the Design options picker lists Functional / Enhancement / Facility / Robot options, each with its page.
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **The catalogue:** the Design options picker lists Functional / Enhancement / Facility / Robot options, each with its page.
       Pick **Ballast Tanks** on a Sand Buggy (Body 2) → 40 points, 8 CF, 100 kg, its ⓘ note (EnviroSeal) on hover.
-- [ ] **Inputs and overrides:** add **Special Machinery** → CF 4 and Load 100 shown greyed (computed); type Points 40 → the total
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Inputs and overrides:** add **Special Machinery** → CF 4 and Load 100 shown greyed (computed); type Points 40 → the total
       follows; clear it → back to the computed figure. **Special Storage Area**, CF designated 2 → 3 points, 1 CF.
-- [ ] **Permanent effects:** Sand Buggy on Gasoline, add **Hybrid Engine** → Acceleration −2 and Signature +1 in the Result. A
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Permanent effects:** Sand Buggy on Gasoline, add **Hybrid Engine** → Acceleration −2 and Signature +1 in the Result. A
       Speedboat with **Fin Drive** → Speed and Accel up a quarter, Street Index +1, Availability +4. **Removed Manual Controls**
       → Cargo +2 and Load +10.
-- [ ] **Restrictions warn, never refuse:** **Airlock** on a car → amber warning, Create still works. **Structural Agility** without
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Restrictions warn, never refuse:** **Airlock** on a car → amber warning, Create still works. **Structural Agility** without
       a Drive-by-Wire mod → a warning; add the mod → it clears.
-- [ ] **Create as Player2** with Ring Mount ×2 and Nitrous Oxide Injectors at level 6 picked → the vehicle's Mods tab carries all
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Create as Player2** with Ring Mount ×2 and Nitrous Oxide Injectors at level 6 picked → the vehicle's Mods tab carries all
       three, the Nitrous at rating 6; its CF/Load budget counts them.
 - [ ] **Re-save offers, never removes:** on that vehicle type Speed 999 by hand and delete one Ring Mount and drop a Roll Bars on the sheet;
       then open 🛠 Design, add **Pintle Mount**, click **Offer changes** → the stat rows,
