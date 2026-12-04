@@ -4289,3 +4289,13 @@ Automated: `npx playwright test tests/e2e/calendar.spec.mjs` (GM seat only). By 
    ≤ 2 → the GM is asked *downgrade?*; Cancel leaves it Middle. **💴 Charge** instead → nuyen drops, the 📒 Ledger reads
    *Upkeep: Middle Lifestyle (a month)*.
 8. 📅 **+1 month** a year on, choose **Let it lapse** for DocWagon → the row reads ⛔ *expired since <date>* in red.
+
+### 🎓 Virtual Instructor: the Instruction field · TODO 352 (SR3 p.95, p.296 — FULL Foundry restart: data model changed)
+
+1. Open a **Virt Instr Gen.** a character already owns: the sheet shows **Instruction** with the level's value (Level 1 → 1,
+   Level 7 → 4) and the price is unchanged.
+2. Set Level **7**, Instruction **6** → **50,700¥**, `13/72hrs`, the description's Memory **507**. Set Instruction **0** →
+   7² × 3 = 147 Mp, **14,700¥**, `7/72hrs`.
+3. With Instruction 6, pick Level 3 → 9² × 3 = 243 Mp, **24,300¥**, `9/72hrs` (the field is kept).
+4. 🛒 Buy gear → search "Virt Instr": an **Instruction** row appears (hidden for any other item). Level 5, Instruction 2 →
+   cost **14,700¥**, TN 7. Add it to the cart and pay at the store: the chip on the sheet is Level 5, Instruction 2, 14,700¥.

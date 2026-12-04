@@ -2,6 +2,7 @@ import { Purchasing } from './data/purchasing.mjs';
 import { GearSearch } from './data/gear-search.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
 import { ModRatings } from './data/mod-ratings.mjs';
+import { VirtualInstructor } from './data/virtual-instructor.mjs';
 import { Legality } from './data/legality.mjs';
 import { AmmoShop } from './data/ammo-shop.mjs';
 import { MiniGrenade } from './data/mini-grenade.mjs';
@@ -198,6 +199,10 @@ export const SR3EPurchase = {
     // The cart (TODO 285): lines added with ➕, each { name, cost (of ONE), quantity, index, tn, time, unit, … }.
     // 🔧 A modded item (TODO 283) arrives as one line already in the cart.
     const cart = [...lines];
+    // A Virtual Instructor chip's Instruction rating (TODO 352): its row shows only for a chip; null otherwise.
+    const isChipEntry = e => VirtualInstructor.isChip({ type: e?.type, name: e?.name });
+    const viInstr = el => (el.querySelector('#sr-buy-instr-row')?.style.display === 'none' ? null
+      : Math.max(0, Math.trunc(Number(el.querySelector('#sr-buy-instr')?.value) || 0)));
     const readLine = el => {
       const n = id => Number(el.querySelector(id)?.value) || 0;
       const lvl = el.querySelector('#sr-buy-level-row')?.style.display === 'none' ? null : (Number(el.querySelector('#sr-buy-level')?.value) || null);
@@ -205,7 +210,7 @@ export const SR3EPurchase = {
       if (lvl && !/\]\s*$/.test(name)) name = `${name} [${lvl}]`;
       return { name, cost: n('#sr-buy-cost'), quantity: Cart.qty(n('#sr-buy-qty')), index: n('#sr-buy-index') || 1,
         tn: n('#sr-buy-tn'), time: n('#sr-buy-time'), unit: el.querySelector('#sr-buy-unit')?.value || 'day',
-        itemUuid: picked?.uuid || item?.uuid || '', level: lvl, gunClass: crit && !misfit ? crit.gunClass : '',
+        itemUuid: picked?.uuid || item?.uuid || '', level: lvl, instruction: viInstr(el), gunClass: crit && !misfit ? crit.gunClass : '',
         legality: el.querySelector('#sr-buy-legality')?.value?.trim() ?? '', always: curAlways };
     };
     const override = () => (howTouched ? (storeMode ? 'store' : 'contact') : '');
@@ -236,6 +241,10 @@ export const SR3EPurchase = {
         <label id="sr-buy-level-row" style="display:${levelEntry ? 'block' : 'none'};margin-bottom:6px">Level
           <select id="sr-buy-level" style="width:80px">${levelEntry ? levelOptions(levelEntry) : ''}</select>
           <span style="font-size:11px;color:var(--sr-muted)"> — each level has its own price and availability</span>
+        </label>
+        <label id="sr-buy-instr-row" style="display:${isChipEntry(levelEntry) ? 'block' : 'none'};margin-bottom:6px">Instruction
+          <input type="number" id="sr-buy-instr" min="0" step="1" style="width:60px" value="${item && isChipEntry(levelEntry) ? VirtualInstructor.instructionOf({ system: { ...item.system, rating: level } }) : VirtualInstructor.instructionFor(level ?? 1)}"/>
+          <span style="font-size:11px;color:var(--sr-muted)"> — skill (Level) + Instruction sets the chip's Mp, price and Availability (SR3 p.95, p.296)</span>
         </label>
         ${crit ? `<p id="sr-buy-forgun" style="font-size:12px;margin:0 0 6px">${esc(AmmoShop.describe(gun.name, crit))}
           <span style="color:var(--sr-muted);font-size:11px">— only what it loads is listed; the box is stamped for it.</span></p>` : ''}
@@ -316,6 +325,7 @@ export const SR3EPurchase = {
               contactId: el.querySelector('#sr-buy-contact')?.value || '',
               itemUuid: picked?.uuid || item?.uuid || '',
               level: el.querySelector('#sr-buy-level-row')?.style.display === 'none' ? null : (Number(el.querySelector('#sr-buy-level')?.value) || null),
+              instruction: viInstr(el),
               how: storeMode ? 'store' : 'contact',
               legality: el.querySelector('#sr-buy-legality')?.value?.trim() ?? '',
               // stamped on the box (`AmmoShop.stamp`) — bought from the gun, unless a drop it cannot load
@@ -403,7 +413,20 @@ export const SR3EPurchase = {
           level = levelEntry ? (f.level ?? GearSearch.startLevel(levelEntry)) : null;
           if (levelRow) levelRow.style.display = levelEntry ? 'block' : 'none';
           if (levelSel) levelSel.innerHTML = levelEntry ? levelOptions(levelEntry) : '';
+          const instrRow = el.querySelector('#sr-buy-instr-row');
+          if (instrRow) instrRow.style.display = isChipEntry(levelEntry) ? 'block' : 'none';
+          const instrIn = el.querySelector('#sr-buy-instr');
+          if (instrIn && isChipEntry(levelEntry)) instrIn.value = VirtualInstructor.instructionFor(level ?? 1);
         };
+        // A chip's price and Availability from the Level and Instruction (TODO 352, SR3 p.95, p.296).
+        const viReprice = () => {
+          if (!isChipEntry(levelEntry)) return;
+          const v = VirtualInstructor.price({ skill: Number(el.querySelector('#sr-buy-level')?.value) || 1, instruction: viInstr(el) ?? 0 });
+          const a = Purchasing.parseAvailability(v.availability);
+          set('#sr-buy-cost', v.cost); set('#sr-buy-tn', a.tn); set('#sr-buy-time', a.time); set('#sr-buy-unit', a.unit);
+          sync();
+        };
+        el.querySelector('#sr-buy-instr')?.addEventListener('change', viReprice);
         const take = f => {
           picked = f; type = f.type; misfit = false; curAlways = !!f.always;   // a drop re-checks after this
           showLevels(f);
@@ -487,6 +510,7 @@ export const SR3EPurchase = {
           const note = el.querySelector('#sr-buy-avail-note');
           if (note) note.innerHTML = availNote(f.always, f.unknown);
           sync();
+          viReprice();
         });
         el.querySelector('#sr-buy-supplies')?.addEventListener('click', ev => {
           ev.preventDefault();
@@ -783,6 +807,8 @@ export const SR3EPurchase = {
       delete data._id;
       // The picked level's rating and printed numbers; the price paid is the deal's, not the table's.
       if (line.level) data = ModRatings.withLevel(data, line.level);
+      // A Virtual Instructor chip at the Instruction picked in the dialog (TODO 352).
+      if (line.instruction != null && VirtualInstructor.isChip(data)) data = VirtualInstructor.withInstruction(data, line.instruction);
       // Bought from a gun's sheet: the box is stamped with that gun's class, while it states none (SR3 p.279).
       const cls = data.type === 'ammunition' ? AmmoShop.stamp(data.system, { gunClass: line.gunClass }) : null;
       if (cls) data.system = { ...data.system, gunClass: cls };
