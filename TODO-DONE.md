@@ -10001,6 +10001,32 @@ options, one of each, levels in the cart), a price step; `GearDesign.assembleArm
 - [x] Live check in Foundry (TESTING.md checklist 94) and a preview of the page — walked 2026-12-03 by
   `tests/e2e/designer-armor.spec.mjs` (5/5 live); how the page looks is on the maintainer's eye-check list.
 
+## 309. ✅ Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95) — **requested 2026-11-19**
+
+**Audit 2026-12-02:** Built (b17c579a, d7a4dd40). Live check left: the checks listed above (no TESTING section yet).
+
+Decided with the maintainer, 2026-11-19 (0.9.0 rules check, ledger units `rules/instruction.md#7`, `#9`):
+**wanted, in 0.9.0, as an optional "Train first…" button** in the Spend Karma dialog — never a gate.
+- SR3 p.245: training "can be made into a short and simple mechanic, such as requiring a Skill Test using the
+  skill … The target number for such a test would be twice the Skill Rating" sought.
+- SR3 p.95: an instructor needs the skill at 3+ and at least the rating sought; "Teaching requires an
+  Instruction (4) Test. For every two successes … the student receives an additional die".
+
+**Shadowrun Companion instructor fees folded in (maintainer, 2026-11-19):** a world setting `trainingRule`
+chooses **Core** (default) or **Shadowrun Companion** (printed pp.48-50): training time = Karma × 7 (Active) /
+× 15 (Knowledge, Language) days ÷ the successes of a test against new rating + 2; an instructor adds +1 success
+per 2 Instruction successes (Charisma (8) without the skill); a lesson with no successes on either side fails
+(a day's pay, +1.5 days); −1 TN for a new skill with an instructor; a virtual instructor makes no Instruction
+Test. Fees from the Suggested Instructor Fees Table (p.50), editable, offered as a 💴 button that debits nuyen
+after a confirm. Each mode follows its own book.
+
+Built on `claude/awesome-chaum-3f5285` (core) and `claude/training-companion` (Companion): `scripts/data/training.mjs` (pure), `scripts/SR3ETraining.js`.
+Rolls and reports; Karma is spent separately afterwards. Instructor shortfalls warn. Still to check live:
+the button on a skill row; an instructor's bonus (core: dice, Companion: successes); the warning for an
+under-rated teacher; with the Companion rule, the days and the 💴 Pay button debiting nuyen.
+
+**Closed 2026-12-04:** all walked live by `tests/e2e/training.spec.mjs` (TESTING.md → *Train first*).
+
 ## 316. ✅ Guide page: sample characters from every SR3 book — **requested 2026-11-22** · done de85e379
 
 A `guides/` page listing every archetype and sample character printed in the 3rd-edition books, by book. Maintainer's
