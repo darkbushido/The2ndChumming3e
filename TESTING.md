@@ -4271,3 +4271,21 @@ migration runs.
 3. 🛒 Buy gear on a character → the chip's levels list the same prices.
 4. An actor that owned a chip from 0.9.x (Gen. level 1 at 600¥, Memory 6) now reads **1,200¥ / Memory 12**; a chip whose
    price a GM had changed by hand keeps it. `game.sr3e.SR3EMigrations.force()` a second time changes nothing.
+
+## 115. 📅 World calendar and 💴 upkeep (TODO 318 + 190, branch `claude/calendar-52b53a` — SR3 p.127, p.239-240, p.273, p.303-304; FULL Foundry restart: `system.upkeep` is a new data-model field)
+
+Automated: `npx playwright test tests/e2e/calendar.spec.mjs` (GM seat only). By hand, as the GM:
+
+1. **GM tools 📅** shows the date (a fresh world: *1 Jan 2060, 00:00*). Open it, **Set date** 2061-03-14 → the button relabels.
+2. ⏱ **In session**. Buy gear through a contact → **📝 Place order**. The card says *— <date>*; **📦 Orders** shows
+   *due <date> · N days left*; the buyer's Gear tab *On order* says the same.
+3. Heal a wounded character to the Healing Table stage → **⏳ Start recovery**. The card says *next roll <date>*; 📦 Orders counts it.
+4. 📅 **+1 week** (or enough to pass both) → **📅 Due by …** lists the order and the recovery, ticked. **Leave them waiting**
+   → nothing changes. Move on again, **Confirm** → delivered and recovered as from 📦 Orders.
+5. Drag a core archetype carrying DocWagon (Street Samurai: *DocWagon Gold*) into the world → Gear tab **💴 Upkeep** has
+   *DocWagon Gold — ¥25,000 / year*, paid until a year from today. An older character carrying it shows *You carry … — track it?*.
+6. **+ Add… → Middle Lifestyle**. As Player2 (owner) the row is editable; change the cost and it sticks.
+7. 📅 **+1 month** → the lifestyle is offered: choose **✗ Missed** → a 1D6 card (p.240). Missed twice in a row with a roll
+   ≤ 2 → the GM is asked *downgrade?*; Cancel leaves it Middle. **💴 Charge** instead → nuyen drops, the 📒 Ledger reads
+   *Upkeep: Middle Lifestyle (a month)*.
+8. 📅 **+1 month** a year on, choose **Let it lapse** for DocWagon → the row reads ⛔ *expired since <date>* in red.

@@ -92,6 +92,8 @@ const LEDGER = { module: '../scripts/data/ledger.mjs',       klass: 'Ledger' };
 const BUY    = { module: '../scripts/data/purchasing.mjs', klass: 'Purchasing' };
 const CART   = { module: '../scripts/data/cart.mjs',       klass: 'Cart' };
 const ORDERS = { module: '../scripts/data/orders.mjs',     klass: 'Orders' };
+const CAL    = { module: '../scripts/data/calendar.mjs',   klass: 'Calendar' };
+const UPKEEP = { module: '../scripts/data/upkeep.mjs',     klass: 'Upkeep' };
 const RIG    = { module: '../scripts/data/rigging.mjs',    klass: 'Rigging' };
 const DRONENET = { module: '../scripts/data/drone-network.mjs', klass: 'DroneNetwork' };
 const PRIM   = { module: '../scripts/data/primary-drone.mjs', klass: 'PrimaryDrone' };
@@ -2799,6 +2801,56 @@ export const MUTANTS = [
     ...ORDERS, method: 'changed',
     was:    'TODO 288 - any wound change (even Stun) flagged a Physical recovery as changed',
     impl:   (rec, now) => ['physical', 'overflow', 'stun'].some(k => (Number(rec?.from?.[k]) || 0) !== (Number(now?.[k]) || 0)),
+  },
+  {
+    id:     'calendar-range-short-end',
+    suite:  'calendar',
+    ...CAL, method: 'parseDuration',
+    was:    'TODO 318 - a healing range stamped its SHORT end; the maintainer ruled the long end (2026-12-04)',
+    impl:   (text) => { const m = String(text ?? '').match(/(\d+(?:\.\d+)?)\s*(?:[–—-]|days?)/); return m ? Number(m[1]) * 86400 : null; },
+  },
+  {
+    id:     'calendar-days-left-rounds-down',
+    suite:  'calendar',
+    ...CAL, method: 'daysLeft',
+    was:    'TODO 318 - a wait due in 3 hours said 0 days left (rounded down)',
+    impl:   (dueAt, now) => dueAt === null || dueAt === undefined ? null : Math.max(0, Math.floor((dueAt - now) / 86400)),
+  },
+  {
+    id:     'calendar-month-is-30-days',
+    suite:  'calendar',
+    ...CAL, method: 'add',
+    was:    'TODO 318 - +1 month added 30 days instead of a calendar month',
+    impl:   (t, unit, n = 1) => t + n * ({ hour: 3600, day: 86400, week: 604800, month: 2592000, year: 31536000 }[unit] ?? 0),
+  },
+  {
+    id:     'upkeep-miss-ge-not-gt',
+    suite:  'calendar',
+    ...UPKEEP, method: 'miss',
+    was:    'TODO 190 - SR3 p.240 needs the die GREATER than the months missed; equal was absorbed',
+    impl:   (row, die) => { const months = (Number(row?.missed) || 0) + 1; const absorbed = die >= months;
+      return { row: { ...row, missed: months }, months, absorbed, downgrade: absorbed ? null : { level: 'Low' }, owes: absorbed ? 0 : row.cost }; },
+  },
+  {
+    id:     'upkeep-pay-from-today',
+    suite:  'calendar',
+    ...UPKEEP, method: 'pay',
+    was:    'TODO 190 - a payment kept the missed-month count',
+    impl:   (row) => ({ ...row, paidUntil: row.paidUntil + 31 * 86400 }),
+  },
+  {
+    id:     'upkeep-charge-goes-negative',
+    suite:  'calendar',
+    ...UPKEEP, method: 'charge',
+    was:    'TODO 190 - a character short of cash was charged into the negative instead of stopping at 0',
+    impl:   (row, nuyen) => ({ price: row.cost, short: row.cost > nuyen, after: nuyen - row.cost }),
+  },
+  {
+    id:     'upkeep-platinum-before-super',
+    suite:  'calendar',
+    ...UPKEEP, method: 'fromName',
+    was:    'TODO 190 - DocWagon Super-Platinum gear was read as Platinum',
+    impl:   (n) => /platinum/i.test(n) ? { kind: 'docwagon', level: 'Platinum' } : /gold/i.test(n) ? { kind: 'docwagon', level: 'Gold' } : /middle/i.test(n) ? { kind: 'lifestyle', level: 'Middle' } : /lifestyle/i.test(n) ? { kind: 'lifestyle', level: 'Low' } : null,
   },
   {
     id:     'orders-placed-twice',
