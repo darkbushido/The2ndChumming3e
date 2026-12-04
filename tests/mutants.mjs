@@ -5427,6 +5427,22 @@ export const MUTANTS = [
     impl:   source => /sr3e-example-characters/.test(String(source ?? '')) ? String(source).replace('sr3e-example-characters', 'sr3e-sr3-archetypes') : null,
   },
 
+  {
+    id:     'character-folders-deletes-busy-folder',
+    suite:  'character-folders',
+    module: '../scripts/data/character-folders.mjs', klass: 'CharacterFolders', method: 'plan',
+    was:    'the folder repair deleted an Example/Sample Characters folder that still held another pack or a sub-folder (TODO 345)',
+    impl:   ({ current = null, folders = [] } = {}) => {
+      const parent = folders.find(f => f.name === 'Reference' && !f.parentId) ?? null;
+      const target = folders.find(f => f.name === 'Characters') ?? null;
+      const create = target ? null : { name: 'Characters', parentId: parent?.id ?? null };
+      const want = target?.id ?? '*';
+      const moveTo = current === want ? null : want;
+      const deletes = folders.filter(f => ['Example Characters', 'Sample Characters'].includes(f.name)).map(f => f.id);
+      return (!create && !moveTo && !deletes.length) ? null : { create, moveTo, deletes };
+    },
+  },
+
   // ── TODO 322 / 323 — the deck designer and programming calculator (MDF p.13, p.33, p.37) ──
   {
     id:     'deck-response-cap-no-minimum',
