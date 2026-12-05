@@ -206,7 +206,7 @@ export function template() {
   const label = (pg, text, x, y, o = {}) => pages[pg].labels.push({ text, x, y, size: o.size ?? 7, bold: !!o.bold, align: o.align ?? 'left' });
   const field = (pg, name, x, y, w, h = 10, o = {}) => {
     pages[pg].fields.push({ name, x, y, w, h, kind: o.kind ?? 'text', size: o.size ?? 7 });
-    if (o.rule !== false && (o.kind ?? 'text') === 'text') pages[pg].rules.push({ x1: x, x2: x + w, y: y + h });
+    if (o.rule !== false && (o.kind ?? 'text') === 'text') pages[pg].rules.push({ x1: x, x2: x + w, y: y + h + 1 });   // below the widget, whose white face would hide it
   };
   /** A labelled box (NAME, RACE …): border, small black label tab at the bottom-left, field inside. */
   const box = (pg, name, title, x, y, w, h) => {
@@ -215,8 +215,8 @@ export function template() {
   };
 
   /* Page 1 — p.335 */
-  label(0, 'CHARACTER RECORD SHEET', 574, 50, { size: 14, bold: true, align: 'right' });
-  label(0, 'SHADOWRUN THIRD EDITION', 574, 68, { size: 9, bold: true, align: 'right' });
+  // Title block: drawn by the builder in our own style (no publisher logo or font) — see record-sheet-pdf.mjs.
+  pages[0].brand = { right: 574, top: 38 };
   box(0, 'name', 'NAME', 30, 40, 228, 38);
   box(0, 'race', 'RACE', 30, 86, 124, 36);
   box(0, 'sex', 'SEX', 162, 86, 34, 36);
