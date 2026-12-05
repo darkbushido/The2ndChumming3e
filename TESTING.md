@@ -4385,3 +4385,12 @@ their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
       with one gold ● per seat (a number past 8). Change **Seating** → the pips follow; change the type → the icon follows. · maintainer, 2026-12-04
 - [ ] An owned drone on its old chassis picture switches after one reload; one whose picture you chose stays.
   - Not walked (agent, 2026-12-04): drone actors were not scanned.
+
+## 122. 🔫 Weapon icons by mount (TODO 332 — 0.10.0; R3R pp.136-140)
+**Prerequisites:** a **full Foundry restart** is not needed (no data-model change), but reload every client after the update. A vehicle with a **Small Turret**, a **Pintle Mount** and an **External Hardpoint** installed, an autocannon (vehicle weapon) and an LMG (firearm) on it.
+- [ ] Link the autocannon to the turret in the sheet's mount dropdown: its icon gains the dome badge and reads **cannon · turret** — in the vehicle sheet, the item sheet and the sidebar.
+- [ ] Link the LMG to the pintle: **light mg · pintle** with the post badge. Move it to the hardpoint: **· fixed**, the bracket badge.
+- [ ] Unlink it (blank in the dropdown): back to the plain icon. Link it again, then **delete the Pintle Mount**: the LMG goes back to plain.
+- [ ] A weapon whose picture you chose yourself never changes when linked or unlinked.
+- [ ] As a **player** owning the vehicle, link a weapon: the badge appears (the GM's client makes the change).
+- [ ] In a world stamped 0.9.x with a weapon already linked, the first GM load after the update badges it (the 0.10.0 migration).

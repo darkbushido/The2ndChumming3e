@@ -1060,6 +1060,18 @@ const MIGRATIONS = [
      */
     fixActor: actor => VehicleIcons.fixActor(actor),
   },
+
+  {
+    version: '0.10.0',
+    label: 'Weapons linked to a vehicle mount show its badge (TODO 332)',
+    /**
+     * A firearm or vehicle weapon already linked to a mount (`system.mountId`, TODO 234) gets the badged icon —
+     * `restockImage` derives the mount from the item's parent actor. ⚠ OVERWRITES `img`, with the 0.6.2 argument: only a
+     * STOCK picture (`isStockImage`), never one someone chose. World items have no parent, so stay plain. Idempotent.
+     */
+    fixItem: item => ((item.type === 'firearm' || item.type === 'vehicleweapon') && restockImage(item)
+      ? { img: restockImage(item) } : null),
+  },
 ];
 
 /**

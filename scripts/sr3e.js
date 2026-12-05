@@ -9,7 +9,7 @@ import { SR3EActor } from './documents/SR3EActor.js';
 import { SR3EMigrations } from './SR3EMigrations.js';
 import { SR3EPackRepair } from './SR3EPackRepair.js';
 import { AmmoStock } from './data/ammo-stock.mjs';
-import { restockImage, restockActorImage } from './data/item-icons.mjs';
+import { restockImage, restockActorImage, mountIconUpdates } from './data/item-icons.mjs';
 import { SkillRules } from './data/skill-rules.mjs';
 import { EssenceHoles } from './data/essence-holes.mjs';
 import { SR3EStress } from './SR3EStress.js';
@@ -622,6 +622,20 @@ Hooks.on('preUpdateItem', (document, changes) => {
   const img = restockImage(foundry.utils.mergeObject(document.toObject(), changes, { inplace: false }));
   if (img) changes.img = img;
 });
+
+// Mount badges (TODO 332): when a weapon's mount link changes, or a mount is added or removed, the active GM re-picks the
+// drawn icons of that actor's weapons — a stock picture only, a chosen one is never touched (`mountIconUpdates`).
+// Idempotent, so the update it makes re-fires this hook once and finds nothing.
+const _mountIconsChanged = (item, changes) => {
+  if (game.users.activeGM?.id !== game.user.id || !(item.parent instanceof Actor)) return;
+  if (changes && !foundry.utils.hasProperty(changes, 'system.mountId') && item.type !== 'vehiclemod') return;
+  if (!['firearm', 'vehicleweapon', 'vehiclemod'].includes(item.type)) return;
+  const updates = mountIconUpdates(item.parent.items);
+  if (updates.length) item.parent.updateEmbeddedDocuments('Item', updates).catch(err => console.error('SR3E | mount icons:', err));
+};
+Hooks.on('updateItem', (item, changes) => _mountIconsChanged(item, changes));
+Hooks.on('createItem', item => _mountIconsChanged(item, null));
+Hooks.on('deleteItem', item => _mountIconsChanged(item, null));
 
 // Generic NPCs (TODO 273): an unlinked token of a race-agnostic archetype is rolled as its own person. The hook is
 // SYNCHRONOUS (Foundry does not await it); the portrait index was loaded at `ready` (`SR3EGenericNpc.warm`).

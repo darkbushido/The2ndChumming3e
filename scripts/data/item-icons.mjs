@@ -26,6 +26,7 @@
  */
 import { AmmoStock } from './ammo-stock.mjs';
 import { ModRatings } from './mod-ratings.mjs';
+import { VehicleMounts } from './vehicle-mounts.mjs';
 import { ImplantIcons } from './implant-icons.mjs';
 import { FirearmIcons, FIREARM_ICON_OF } from './firearm-icons.mjs';
 import { DrugIcons } from './drug-icons.mjs';
@@ -210,6 +211,25 @@ const VEHICLE_WEAPON_BY_NAME = [
 ];
 const vehicleWeaponIcon = (name, weaponType) => VEHICLE_WEAPON_ICON_OF[weaponType] ?? VEHICLE_WEAPON_BY_NAME.find(([re]) => re.test(name))?.[1] ?? null;
 
+/**
+ * Mount badges · TODO 332 (the maintainer, 2026-12-04). A firearm or vehicle weapon LINKED to a mount on its vehicle
+ * (`system.mountId`, TODO 234) shows its kind icon with a corner badge and the mount in the caption:
+ * `vehicle-weapon-cannon--turret.svg`. Four badges by `VehicleMounts.kindOf(...).kind` — fixed (external/internal
+ * hardpoint or firmpoint, R3R p.136), pintle (p.138), ring (p.139), turret (any size, p.140). The mount is DERIVED from the
+ * link, never stored: compendium and unlinked weapons keep the plain icon.
+ */
+export const MOUNT_KINDS = ['fixed', 'pintle', 'ring', 'turret'];
+export const mountedVariant = (base, mount) => (MOUNT_KINDS.includes(mount) ? `${base}--${mount}` : base);
+/** The mount kind of the weapon's linked mount on its parent actor, else null. */
+export function mountKindOf(item) {
+  if (item?.type !== 'firearm' && item?.type !== 'vehicleweapon') return null;
+  if (!String(item?.system?.mountId ?? '').trim()) return null;
+  return VehicleMounts.mountOf(item?.parent?.items ?? [], item)?.kind ?? null;
+}
+/** The icon names that can carry a badge: every firearm class and vehicle-weapon kind. */
+export const mountableIcons = () => [...new Set([...Object.values(FIREARM_ICON_OF), ...Object.values(VEHICLE_WEAPON_ICON_OF),
+  ...VEHICLE_WEAPON_BY_NAME.map(([, n]) => n)])];
+
 /** Ammunition that is not a bullet, by what it is. First match wins. */
 function specialAmmo(name, sys, gunClass) {
   const mech = String(sys?.loadMechanism ?? '').toLowerCase();
@@ -249,13 +269,13 @@ export function itemIcon(item) {
     const round = ROUND_OF_CLASS[gunClass] ?? (form === 'mag' ? clipRound(name) : null);
     return icon(ammoVariant(round ? `ammo-${form}-${round}` : `ammo-${form}`, sys.ammoType));
   }
-  if (type === 'firearm') { const kind = FirearmIcons.iconOf(item); return kind ? icon(kind) : null; }
+  if (type === 'firearm') { const kind = FirearmIcons.iconOf(item); return kind ? icon(mountedVariant(kind, mountKindOf(item))) : null; }
   if (type === 'melee') return icon(meleeIcon(name, sys.category));
   if (type === 'projectile' || type === 'thrown') { const kind = thrownIcon(name, sys.category); return kind ? icon(kind) : null; }
   if (type === 'cyberware' || type === 'bioware') return icon(ImplantIcons.iconOf(item));
   if (type === 'drug') return icon(DrugIcons.iconOf(item));
   if (type === 'spell') return icon(SpellIcons.iconOf(item));
-  if (type === 'vehicleweapon') { const kind = vehicleWeaponIcon(name, sys.weaponType); return kind ? icon(kind) : null; }
+  if (type === 'vehicleweapon') { const kind = vehicleWeaponIcon(name, sys.weaponType); return kind ? icon(mountedVariant(kind, mountKindOf(item))) : null; }
   return null;
 }
 
@@ -286,6 +306,21 @@ export function restockImage(item) {
   if (!item?.type || !isStockImage(item.img)) return null;
   const want = defaultImage(item);
   return want && want !== item.img ? want : null;
+}
+
+/**
+ * The picture changes a vehicle's weapons need after a mount link changed (TODO 332): `[{ _id, img }]` for each firearm or
+ * vehicle weapon whose STOCK picture is not the one its mount calls for. A chosen picture is never touched (`restockImage`).
+ * Items must carry `parent` (embedded documents do) so the mount resolves.
+ */
+export function mountIconUpdates(items) {
+  const out = [];
+  for (const item of items ?? []) {
+    if (item?.type !== 'firearm' && item?.type !== 'vehicleweapon') continue;
+    const img = restockImage(item);
+    if (img) out.push({ _id: item.id ?? item._id, img });
+  }
+  return out;
 }
 
 /** Every icon file `itemIcon` can name, for the test that they are all drawn. */
@@ -334,6 +369,7 @@ export function allIconNames() {
     ...Object.values(PROJECTILE_ICON_OF), ...THROWN_BY_NAME.map(([, n]) => n),
     ...Object.values(VEHICLE_WEAPON_ICON_OF), ...VEHICLE_WEAPON_BY_NAME.map(([, n]) => n)]) names.add(n);
   for (const base of BULLET_ICONS) for (const type of Object.keys(AMMO_TYPE_COLOR)) names.add(ammoVariant(base, type));
+  for (const base of mountableIcons()) for (const m of MOUNT_KINDS) names.add(mountedVariant(base, m));
   for (const n of [...ImplantIcons.allNames(), ...DrugIcons.allNames(), ...SpellIcons.allNames(), ...VehicleIcons.allNames()]) names.add(n);
   return [...names];
 }

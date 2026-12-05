@@ -2154,7 +2154,10 @@ Redraw in `tools/build-item-icons.mjs`; the approved e2e baseline `weapon-and-am
 
 ## 332. Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)
 
-- **By mount:** `VehicleWeaponData` has `weaponType` only, so the icon follows the kind. A mount field (and its data) comes first.
+- **Built (2026-12-04, design settled with the maintainer):** the mount is DERIVED from `system.mountId` (TODO 234) — no new
+  field, packs unchanged. Firearms and vehicle weapons linked to a mount show their icon with a fixed / pintle / ring / turret
+  badge and a "kind · mount" caption (`item-icons.mjs` `mountKindOf`, 100+ drawn variants); an active-GM item hook re-picks stock
+  pictures on link, unlink and mount delete; a 0.10.0 migration badges existing links. **Still open: the live walk, TESTING §122.**
 - The live owned-copy steps (TESTING §42) are walked by `tests/e2e/item-icons.spec.mjs` (the 0.6.2 migration on an owned
   Katana and a chosen picture; a drop through the sheet's `_onDropDocument`).
 
