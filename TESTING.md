@@ -4046,3 +4046,12 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] Summon a fire elemental, a forest spirit and a city spirit: each new actor's sheet and token show **its own** portrait (flame being, antlered woodland guardian, scrap-and-neon figure), on a transparent background with no white fringe on the dark sheet.
 - [ ] A spirit summoned under 0.9.1 (neon icon) takes its type's portrait on the next world load; a spirit whose art a GM changed keeps it.
 - [ ] All eighteen types (four elementals; forest, river, wind, field, city, desert, mountain, swamp, hearth, prairie, mist, storm, lake, sea) show a portrait, none the neon fallback.
+
+## 99. 🔫 Weapon icons by mount (TODO 332 — 0.10.0; R3R pp.136-140)
+**Prerequisites:** a **full Foundry restart** is not needed (no data-model change), but reload every client after the update. A vehicle with a **Small Turret**, a **Pintle Mount** and an **External Hardpoint** installed, an autocannon (vehicle weapon) and an LMG (firearm) on it.
+- [ ] Link the autocannon to the turret in the sheet's mount dropdown: its icon gains the dome badge and reads **cannon · turret** — in the vehicle sheet, the item sheet and the sidebar.
+- [ ] Link the LMG to the pintle: **light mg · pintle** with the post badge. Move it to the hardpoint: **· fixed**, the bracket badge.
+- [ ] Unlink it (blank in the dropdown): back to the plain icon. Link it again, then **delete the Pintle Mount**: the LMG goes back to plain.
+- [ ] A weapon whose picture you chose yourself never changes when linked or unlinked.
+- [ ] As a **player** owning the vehicle, link a weapon: the badge appears (the GM's client makes the change).
+- [ ] In a world stamped 0.9.x with a weapon already linked, the first GM load after the update badges it (the 0.10.0 migration).

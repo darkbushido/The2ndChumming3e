@@ -10,6 +10,7 @@ import {
   CLIP_ROUND_BY_SIZE, FIREARM_ICON_OF, AMMO_TYPE_COLOR, BULLET_ICONS, ammoVariant,
   itemIcon, defaultImage, isStockImage, restockImage, allIconNames, TYPE_ART, ICON_DIR,
   actorIcon, restockActorImage, MATRIX_ICONS, MATRIX_SCHEMES, matrixIcon,
+  MOUNT_KINDS, mountKindOf, mountIconUpdates,
 } from '../scripts/data/item-icons.mjs';
 import { render, OUT } from '../tools/build-item-icons.mjs';
 import * as Matrix from '../tools/build-matrix-icons.mjs';
@@ -231,4 +232,35 @@ export async function run(t) {
   t.ok('a new item gets its picture on create', /Hooks\.on\('preCreateItem'[\s\S]{0,120}restockImage\(document\)/.test(main));
   t.ok('an IC, host or agent gets its Matrix icon on create', /Hooks\.on\('preCreateActor'[\s\S]{0,120}restockActorImage\(document\)/.test(main));
   t.ok('ammunition\'s picture follows an update to its class', /Hooks\.on\('preUpdateItem'[\s\S]{0,300}restockImage\(/.test(main));
+
+  /* ── Mount badges (TODO 332): derived from the weapon's mountId on its parent ──── */
+  const vehicle = (...mods) => {
+    const items = [];
+    const parent = { items };
+    for (const [id, name] of mods) items.push({ id, type: 'vehiclemod', name, parent });
+    return { parent, add: it => { const doc = { ...it, parent }; items.push(doc); return doc; } };
+  };
+  const v = vehicle(['t1', 'Small Turret'], ['p1', 'Pintle Mount'], ['r1', 'Ring Mount'], ['f1', 'External Hardpoint'], ['x1', 'Smoke Generator']);
+  const cannon = mountId => v.add({ id: `w-${mountId}`, type: 'vehicleweapon', name: 'Ares Autocannon', img: I('vehicle-weapon-cannon'), system: { weaponType: 'Autocannon', mountId } });
+  t.is('a cannon in a turret shows the turret badge', itemIcon(cannon('t1')), I('vehicle-weapon-cannon--turret'));
+  t.is('…on a pintle', mountKindOf(cannon('p1')), 'pintle');
+  t.is('…on a ring', mountKindOf(cannon('r1')), 'ring');
+  t.is('…on a hardpoint is a fixed mount', mountKindOf(cannon('f1')), 'fixed');
+  t.is('a link to a mod that is no mount is plain', itemIcon(cannon('x1')), I('vehicle-weapon-cannon'));
+  t.is('a link to a deleted mount is plain', itemIcon(cannon('gone')), I('vehicle-weapon-cannon'));
+  t.is('unlinked is plain', itemIcon(cannon('')), I('vehicle-weapon-cannon'));
+  t.is('no parent (a compendium entry) is plain', itemIcon({ type: 'vehicleweapon', name: 'Ares Autocannon', system: { weaponType: 'Autocannon', mountId: 't1' } }), I('vehicle-weapon-cannon'));
+  const lmg = v.add({ id: 'g1', type: 'firearm', name: 'Ingram Valiant', img: I('firearm-lmg'), system: { category: 'LMG', mountId: 'p1' } });
+  t.is('a firearm on a pintle gets the badge too', itemIcon(lmg), I('firearm-lmg--pintle'));
+  const chosen = v.add({ id: 'g2', type: 'firearm', name: 'My Gun', img: 'worlds/x/my-gun.webp', system: { category: 'LMG', mountId: 'p1' } });
+  const ups = mountIconUpdates(v.parent.items);
+  t.ok('the update re-pictures a stock icon', ups.some(u => u._id === 'g1' && u.img === I('firearm-lmg--pintle')));
+  t.ok('…never a chosen picture', !ups.some(u => u._id === chosen.id));
+  t.ok('…and never the mods', !ups.some(u => u._id === 't1'));
+  const back = { ...lmg, img: I('firearm-lmg--pintle'), system: { category: 'LMG', mountId: '' } };
+  t.eq('unlinking goes back to the plain icon', mountIconUpdates([back]), [{ _id: 'g1', img: I('firearm-lmg') }]);
+  t.eq('four badges', MOUNT_KINDS, ['fixed', 'pintle', 'ring', 'turret']);
+  t.ok('the mount hooks re-pick icons', /Hooks\.on\('updateItem'[\s\S]{0,80}_mountIconsChanged/.test(main) && /Hooks\.on\('deleteItem'[\s\S]{0,60}_mountIconsChanged/.test(main) && /mountIconUpdates\(item\.parent\.items\)/.test(main));
+  const mig = readFileSync(join(ROOT, 'scripts', 'SR3EMigrations.js'), 'utf8');
+  t.ok('a 0.10.0 migration badges existing links', /version: '0\.10\.0',\s*label: 'Weapons linked to a vehicle mount[\s\S]{0,800}restockImage\(item\)/.test(mig));
 }

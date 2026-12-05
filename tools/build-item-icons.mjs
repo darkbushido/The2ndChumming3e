@@ -21,7 +21,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { AMMO_TYPE_COLOR, BULLET_ICONS, ammoVariant } from '../scripts/data/item-icons.mjs';
+import { AMMO_TYPE_COLOR, BULLET_ICONS, ammoVariant, MOUNT_KINDS, mountedVariant, mountableIcons } from '../scripts/data/item-icons.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT = join(ROOT, 'styles', 'icons');
@@ -587,6 +587,26 @@ export const WEAPON_ICONS = {
   'vehicle-weapon-arm': [M, `${fit(.86, vArm)}${caption('mechanical arm')}`],
 };
 
+/* ── Mount badges (TODO 332) ─────────────────────────────────────────────────────────────────
+ * A small top-right plate on a weapon's own icon, and the mount named in its caption. ORIGINAL drawings:
+ * fixed — a bolted bracket; pintle — a post with a fork; ring — a ring; turret — a dome with a barrel. */
+const plate = n => `<rect x="94" y="10" width="26" height="26" rx="5" fill="#1b1c1f" stroke="${n}" stroke-width="1.5" filter="url(#neon)"/>`;
+export const MOUNT_BADGES = {
+  fixed: n => `${plate(n)}<rect x="100" y="17" width="14" height="12" rx="1" fill="${BODY}" stroke="${n}" stroke-width="1.5"/><circle cx="103" cy="20" r="1.4" fill="${n}" stroke="none"/><circle cx="111" cy="20" r="1.4" fill="${n}" stroke="none"/><circle cx="103" cy="26" r="1.4" fill="${n}" stroke="none"/><circle cx="111" cy="26" r="1.4" fill="${n}" stroke="none"/>`,
+  pintle: n => `${plate(n)}<path d="M107 32 V22 M101 16 L107 22 L113 16" fill="none" stroke="${n}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  ring: n => `${plate(n)}<circle cx="107" cy="23" r="7" fill="none" stroke="${n}" stroke-width="2.4"/>`,
+  turret: n => `${plate(n)}<path d="M98 30 A9 9 0 0 1 116 30 Z" fill="${BODY}" stroke="${n}" stroke-width="1.5"/><path d="M110 23 L118 16" stroke="${n}" stroke-width="2.4" stroke-linecap="round"/>`,
+};
+/** A weapon icon with its mount: the badge on top and `caption · mount` (squeezed to fit when long). */
+export function mounted([neon, body], mount) {
+  const withCaption = body.replace(/(<text [^>]*?)>([^<]*)<\/text>/, (_, open, text) => {
+    const full = `${text} · ${mount}`;
+    return `${open}${full.length > 18 ? ' textLength="116" lengthAdjust="spacingAndGlyphs"' : ''}>${full}</text>`;
+  });
+  return [neon, `${withCaption}
+</g><g>${MOUNT_BADGES[mount](neon)}`];
+}
+
 /** Every icon as `{ file, text }`. */
 export function render() {
   const files = Object.entries({ ...ICONS, ...FIREARM_ICONS, ...WEAPON_ICONS }).map(([name, [neon, body]]) => ({ file: `${name}.svg`, text: svg(neon, body) }));
@@ -595,6 +615,11 @@ export function render() {
     for (const [type, color] of Object.entries(AMMO_TYPE_COLOR)) {
       files.push({ file: `${ammoVariant(base, type)}.svg`, text: svg(...ICONS[base]).replaceAll(A, color) });
     }
+  }
+  // Mounted weapons (TODO 332): every firearm class and vehicle-weapon kind × the four mount badges.
+  const weapons = { ...FIREARM_ICONS, ...WEAPON_ICONS };
+  for (const base of mountableIcons()) {
+    for (const m of MOUNT_KINDS) files.push({ file: `${mountedVariant(base, m)}.svg`, text: svg(...mounted(weapons[base], m)) });
   }
   return files;
 }

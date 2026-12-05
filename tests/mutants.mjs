@@ -4426,6 +4426,13 @@ export const MUTANTS = [
     },
   },
   {
+    id:     'mount-icon-reads-kind-only',
+    suite:  'item-icons',
+    ...VMOUNT, method: 'kindOf',
+    was:    'a weapon on a pintle, ring or turret still showed its plain kind icon — the mount was not read (TODO 332)',
+    impl:   () => null,
+  },
+  {
     id:     'mount-halve-keeps-heavy-double',
     suite:  'vehicle-mounts',
     ...ITEM, method: 'recoilTN',
