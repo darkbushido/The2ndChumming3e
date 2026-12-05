@@ -3988,14 +3988,16 @@ Second pass (the maintainer's feedback, 2026-11-08):
       and **+ Add** still puts it in the 🛒 cart (step 4 then warns "Left out").
 - [ ] **Pictures, once the batch is keyed:** on a dark page, no white halo round any weapon; import a design in Foundry →
       the item's image is its model picture; a weapon with no picture keeps its pack icon.
-## 88. 🖨 Print a character sheet (TODO 302)
+## 88. 🖨 Print a character sheet — the Character Record Sheet PDF (TODO 302, reworked by TODO 355)
 
-JS only — F5 is enough. **Prerequisites:** a player-owned character with skills, a weapon, armour, cyberware, a spell or adept power, a contact, and a vehicle linked to them; an NPC the player does not own.
+JS only — F5 is enough. **Prerequisites:** a player-owned character with skills, a firearm, armour, cyberware, a spell or adept power, a contact, some Stun and Physical damage, and a vehicle linked to them; an NPC the player does not own. Automated: `tests/record-sheet.test.mjs` (mapping + PDF in node) and `tests/e2e/record-sheet.spec.mjs` (the header action in a live client, field values read back from the PDF).
 
-- [x] **Header control.** As the player, open the character: the window header (⋮ menu) has **Print sheet**. Open the NPC as an observer (if visible): no such control. As the GM, every character and NPC has it.
-- [ ] **The print window.** Click it: a new window opens with the sheet and the print dialog. Save as PDF: two-column core block on page 1, tables flow onto further pages, no row split across a page.
-- [ ] **Contents.** Augmented attributes read "value (base)"; wound boxes filled to the actor's damage; Karma shows totals only — no ledger, no notes or biography. The linked vehicle has a stat block with its weapons.
-- [x] **Popup blocked.** Block popups for the Foundry origin and click again: a `.html` file downloads and a notice says so.
+- [ ] **Header control.** As the player, open the character: the window header (⋮ menu) has **Print sheet**. Open the NPC as an observer (if visible): no such control. As the GM, every character and NPC has it.
+- [ ] **The PDF.** Click it: a new tab opens a two-page PDF laid out like the book's Character Record Sheet (SR3 p.335-336) — Name/Race/Sex/Age boxes, Attributes, Condition Monitor, Karma, Skills, Dice Pools, Armor/Gear, Cyberware, Spells on page 1; Weapons, Equipment & Gear, Contacts & Information, Character Notes and Vehicle on page 2. No Shadowrun logo or book art.
+- [ ] **Contents.** Augmented attributes read "value (base)"; the condition monitor boxes are ticked to the actor's damage; firearms show Short/Medium/Long/Extreme bands; the linked vehicle fills the Vehicle panel with its damage boxes. Notes are blank (no biography or notes).
+- [ ] **Still a form.** In the browser's PDF viewer, click a field (e.g. Notes) and type: it edits. Print (Ctrl+P) from the viewer: the boxes and values print.
+- [ ] **Overflow.** A character with more skills than rows: the last Skills row reads "+N more skills".
+- [ ] **Popup blocked.** Block popups for the Foundry origin and click again: a `.pdf` downloads and a notice says so.
 ## 89. 👁 Perception Test on the character sheet (TODO 304, branch `todo-304-perception` — SR3 p.231-232)
 
 Hot reload is enough (no new fields). Open a character sheet, Attributes tab.
