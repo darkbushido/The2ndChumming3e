@@ -10420,6 +10420,14 @@ TESTING §75 says both "say *Exclusive*", but in the pack neither the name nor `
 sample's printed spell list (SR3 p.67 and the record sheet p.326) — the maintainer's call if the book is unclear —
 then set `limitExclusive` in `tools/data/core-archetypes.mjs`. Tracked by `test.fail` in `tests/e2e/core-archetypes.spec.mjs`.
 
+## 333. ✅ Vehicle art: walk the 0.8.0 migration step — remainder of [#257](#257)
+
+**Done 2026-12-04 (068f0790):** walked live by `tests/e2e/vehicle-art-migration.spec.mjs` without re-stamping the world — the 0.8.0 entry run through `SR3EMigrations._applyToActor` on hand-made pre-0.8.0 copies: the Americar got its art and 2 × 5, the drone and a chosen picture were untouched, a second run wrote nothing. Passed against the test world.
+
+Step 6: in a world stamped 0.7.0 with a vehicle dragged in before the art (old texture, 1 × 1) and a drone, reload as GM
+after the bump — the vehicle gets its picture and real size, the drone keeps its picture, a chosen picture is untouched.
+Needs a 0.7.0-stamped world; not reachable from `tests/e2e/vehicle-art.spec.mjs`.
+
 ## 335. Token senses: the map looks and line-of-sight steps — remainder of [#299](#299) ✅ `d7266f38` (TESTING §93 walked, maintainer 2026-12-04)
 
 `tests/e2e/token-senses.spec.mjs` now also walks the column from Player2's seat, its clicks (perceive/back, Thermographic
