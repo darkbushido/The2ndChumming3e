@@ -4388,9 +4388,9 @@ their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
 
 ## 122. 🔫 Weapon icons by mount (TODO 332 — 0.10.0; R3R pp.136-140)
 **Prerequisites:** a **full Foundry restart** is not needed (no data-model change), but reload every client after the update. A vehicle with a **Small Turret**, a **Pintle Mount** and an **External Hardpoint** installed, an autocannon (vehicle weapon) and an LMG (firearm) on it.
-- [ ] Link the autocannon to the turret in the sheet's mount dropdown: its icon gains the dome badge and reads **cannon · turret** — in the vehicle sheet, the item sheet and the sidebar.
-- [ ] Link the LMG to the pintle: **light mg · pintle** with the post badge. Move it to the hardpoint: **· fixed**, the bracket badge.
-- [ ] Unlink it (blank in the dropdown): back to the plain icon. Link it again, then **delete the Pintle Mount**: the LMG goes back to plain.
-- [ ] A weapon whose picture you chose yourself never changes when linked or unlinked.
+- [x] Link the autocannon to the turret in the sheet's mount dropdown: its icon gains the dome badge and reads **cannon · turret** — in the vehicle sheet, the item sheet and the sidebar. *(Agent, 2026-12-05: the sheet dropdown set the link and the img became `vehicle-weapon-cannon--turret.svg`, which the item sheet shows. The vehicle sheet lists weapons without pictures, and an embedded item has no sidebar entry, so those two don't apply. Whether the badge looks right is the maintainer's call.)*
+- [x] Link the LMG to the pintle: **light mg · pintle** with the post badge. Move it to the hardpoint: **· fixed**, the bracket badge.
+- [x] Unlink it (blank in the dropdown): back to the plain icon. Link it again, then **delete the Pintle Mount**: the LMG goes back to plain.
+- [x] A weapon whose picture you chose yourself never changes when linked or unlinked.
 - [ ] As a **player** owning the vehicle, link a weapon: the badge appears (the GM's client makes the change).
-- [ ] In a world stamped 0.9.x with a weapon already linked, the first GM load after the update badges it (the 0.10.0 migration).
+- [x] In a world stamped 0.9.x with a weapon already linked, the first GM load after the update badges it (the 0.10.0 migration). *(Agent: a linked cannon set back to the plain icon was badged by `SR3EMigrations.force()`; a chosen picture stayed.)*
