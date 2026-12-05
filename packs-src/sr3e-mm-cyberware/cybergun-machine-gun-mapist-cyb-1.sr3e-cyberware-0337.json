@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0337",
     "name": "Cybergun Machine Gun(MaPist)(CYB)  1",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/melee-cyber.svg",
     "system": {
       "cyberwareCategory": "Cyberweapons",
       "essenceCost": 0.4,
@@ -18,7 +18,7 @@
       "bookPage": "mm.41",
       "grade": "Standard",
       "rating": null,
-      "description": "6L",
+      "description": "6L\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A weapon built into the body (or into a cyberlimb). It cannot be disarmed and is hard to spot, but costs Essence; its damage is the weapon's own code. <em>(M&amp;M p.41)</em></p><p><strong>In this system:</strong> Automated: Essence 0.4 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
       "srcgName": "CyGun Mach.Gun(MaPist)(CYB)  1"
     },
     "effects": []

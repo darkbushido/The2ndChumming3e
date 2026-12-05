@@ -9,7 +9,9 @@
 <rect x="3" y="3" width="122" height="122" rx="4" fill="none" stroke="#4a4b50" stroke-width="2"/>
 <path d="M40 3H88" stroke="#ff962d" stroke-width="3" filter="url(#neon)"/>
 <g filter="url(#shadow)" fill="#35363b" stroke="#64656a" stroke-width="2" stroke-linejoin="round">
-<path d="M4 46 H12 L40 48 V62 H33 L26 67 Q14 67 10 62 H4 Z"/><path d="M14 52 L32 54 L26 62 L16 60 Z" fill="none"/>
+<path d="M2 40 H8 Q12 40 12 44 V66 Q12 70 8 70 H2 Z"/><path d="M10 42 H40 V62 H34 L28 68 Q20 70 16 64 L10 66 Z"/>
+<path d="M16 48 H30 L26 58 H18 Z" fill="#131416" stroke="none"/><rect x="16" y="35" width="22" height="7" rx="3"/>
+<path d="M20 70 V82" stroke="#64656a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="15" y="82" width="10" height="4" rx="1"/>
 <rect x="38" y="44" width="44" height="19" rx="2"/><path d="M44 50 H62" stroke="#131416" stroke-width="2" fill="none" stroke-linecap="round"/>
 <rect x="80" y="46" width="26" height="13" rx="1"/><circle cx="86" cy="52.5" r="2" fill="#131416" stroke="none"/><circle cx="92" cy="52.5" r="2" fill="#131416" stroke="none"/><circle cx="98" cy="52.5" r="2" fill="#131416" stroke="none"/>
 <rect x="104" y="50" width="12" height="4"/>

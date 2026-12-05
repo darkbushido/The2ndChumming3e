@@ -16,10 +16,11 @@
       "bookPage": "mm.118",
       "notes": "<p><strong>Also listed:</strong> Vector Contact/Inhalation (mm.118); Speed 1 Combat Turn (mm.118)</p>",
       "damage": "Special",
-      "legality": "Legal"
+      "legality": "Legal",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A riot gas: it blinds and chokes everyone in the cloud, adding to their target numbers while it lasts. <em>(M&amp;M p.118)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; a dose is rolled as damage Special by Contact or inhalation, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
     },
     "_id": "l7HcDNeNplHYLVUF",
-    "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/drug-gas.svg",
     "effects": [],
     "folder": null,
     "ownership": {

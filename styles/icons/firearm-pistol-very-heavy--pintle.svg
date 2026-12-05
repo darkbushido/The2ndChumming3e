@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+<filter id="neon" filterUnits="userSpaceOnUse" x="-16" y="-16" width="160" height="160"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.8"/></filter>
+</defs>
+<rect width="128" height="128" rx="6" fill="#1b1c1f"/>
+<path d="M16 0V128M0 16H128M32 0V128M0 32H128M48 0V128M0 48H128M64 0V128M0 64H128M80 0V128M0 80H128M96 0V128M0 96H128M112 0V128M0 112H128" stroke="#fff" stroke-opacity="0.045" stroke-width="1"/>
+<rect x="3" y="3" width="122" height="122" rx="4" fill="none" stroke="#3a3b40" stroke-width="6" filter="url(#shadow)"/>
+<rect x="3" y="3" width="122" height="122" rx="4" fill="none" stroke="#4a4b50" stroke-width="2"/>
+<path d="M40 3H88" stroke="#ff962d" stroke-width="3" filter="url(#neon)"/>
+<g filter="url(#shadow)" fill="#35363b" stroke="#64656a" stroke-width="2" stroke-linejoin="round">
+<path d="M54 36 H118 Q122 36 122 40 V56 Q122 60 118 60 H54 Z"/><rect x="58" y="30" width="60" height="6" rx="2"/>
+<path d="M62 33 H114" stroke="#131416" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="116" cy="48" r="5.5" fill="#131416" stroke="none"/><rect x="112" y="24" width="5" height="7" rx="1"/>
+<path d="M30 34 H58 V66 H30 Z"/><rect x="28" y="36" width="32" height="28" rx="8"/><path d="M32 44 H56 M32 50 H56 M32 56 H56" stroke="#131416" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M26 36 L20 28 L25 25 L32 34 Z"/><path d="M22 34 H30 V64 H22 Z"/>
+<path d="M22 62 H44 L40 100 Q39 106 32 106 H14 Q8 106 9 99 Z"/><path d="M16 70 L36 70 M15 80 L35 80 M14 90 L34 90" stroke="#131416" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M44 64 V73 Q44 79 50 79 H58 V64" fill="none"/><path d="M62 48 H108" stroke="#ff962d" stroke-width="2.5" fill="none" stroke-linecap="round" filter="url(#neon)"/><circle cx="44" cy="50" r="3" fill="#ff962d" stroke="none" filter="url(#neon)"/><text x="64" y="118" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9a9ba0" stroke="none" letter-spacing="0.5" textLength="116" lengthAdjust="spacingAndGlyphs">very heavy pistol · pintle</text>
+</g><g><rect x="94" y="10" width="26" height="26" rx="5" fill="#1b1c1f" stroke="#ff962d" stroke-width="1.5" filter="url(#neon)"/><path d="M107 32 V22 M101 16 L107 22 L113 16" fill="none" stroke="#ff962d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -50,7 +50,7 @@ export async function run(t) {
   const gun = category => itemIcon({ type: 'firearm', name: 'X', system: { category } });
   t.is('a hold-out pistol', gun('HOPist'), I('firearm-pistol-holdout'));
   t.is('a heavy pistol', gun('HPist'), I('firearm-pistol-heavy'));
-  t.eq('a very heavy pistol and a gyrojet share the heavy pistol', [gun('VHP'), gun('GJPist')], [I('firearm-pistol-heavy'), I('firearm-pistol-heavy')]);
+  t.eq('a gyrojet shares the heavy pistol; a very heavy pistol has its own (TODO 181)', [gun('GJPist'), gun('VHP')], [I('firearm-pistol-heavy'), I('firearm-pistol-very-heavy')]);
   t.eq('an SMG is not a machine pistol', [gun('SMG'), gun('MaPist')], [I('firearm-smg'), I('firearm-machine-pistol')]);
   t.eq('a sniper rifle and a sporting rifle differ', [gun('Snip'), gun('SptR')], [I('firearm-sniper-rifle'), I('firearm-sporting-rifle')]);
   t.eq('a mortar and a launcher share the launcher', [gun('MrTr'), gun('MisLn')], [I('firearm-missile-launcher'), I('firearm-missile-launcher')]);

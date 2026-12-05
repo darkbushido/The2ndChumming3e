@@ -618,7 +618,7 @@
       "_id": "654f2466c7599374",
       "name": "Smartlink II",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.5,
@@ -632,7 +632,7 @@
         "bookPage": "mm.31",
         "grade": "Standard",
         "rating": null,
-        "description": "-2 to TNs for firing a Smartlink-II weapon, +2 Called Shot modifier"
+        "description": "-2 to TNs for firing a Smartlink-II weapon, +2 Called Shot modifier\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An internal smartgun link: with a smartgun, −2 to Firearms target numbers (a Smartlink-2 does a little more). It works only with a compatible gun. <em>(M&amp;M p.31)</em></p><p><strong>In this system:</strong> Automated: Essence 0.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -657,7 +657,7 @@
       "_id": "76e7d3a9a0f01289",
       "name": "Eyes, Flare Compensation",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,
@@ -671,7 +671,7 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": null,
-        "description": "Eliminate glare modifiers",
+        "description": "Eliminate glare modifiers\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "srcgName": "Eyes, Flare Comp"
       },
       "effects": [],
@@ -832,7 +832,7 @@
       "_id": "b2d742b48340e544",
       "name": "Eyes, Opticam",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.5,
@@ -846,7 +846,7 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": null,
-        "description": "Record video footage"
+        "description": "Record video footage\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -906,7 +906,7 @@
       "_id": "b3403c9223719cd0",
       "name": "Eyes, Thermographic",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -920,7 +920,7 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": null,
-        "description": "Thermographic vision"
+        "description": "Thermographic vision\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1082,7 +1082,7 @@
       "_id": "d43cefb46d88da9e",
       "name": "Boosted Reflexes [1]",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.5,
@@ -1096,7 +1096,7 @@
         "bookPage": "sr3.302",
         "grade": "Standard",
         "rating": 1,
-        "description": "+1INI",
+        "description": "+1INI\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Reflex or speed enhancement: extra Reaction and extra Initiative dice while active. It does not stack with other reflex systems. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); it adds +1 Initiative dice to the character automatically while installed (the sheet's attribute totals show it); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "bonusInitDice": 1
       },
       "effects": [],
@@ -1192,7 +1192,7 @@
       "_id": "f21adf1a6ea098fe",
       "name": "Eyes, Cyber Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -1206,7 +1206,7 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": null,
-        "description": "Holds .5 Essence of eye mods free of Essence cost"
+        "description": "Holds .5 Essence of eye mods free of Essence cost\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); capacity 0.5; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,

@@ -12,6 +12,11 @@
  *   (`styles/icons/matrix/<scheme>/`, `tools/build-matrix-icons.mjs`) by name or IC type. Each icon comes
  *   in two schemes, **hostile** (red, octagonal) and **friendly** (cyan, rounded), so a GM marks a
  *   system by picking the file. IC and hosts start hostile; programs, decks and agents friendly.
+ * - **Cyberware and bioware** get the implant they are (`implant-icons.mjs`, TODO 185): an eye, an arm, a
+ *   datajack… or a muscle, a heart, a liver.
+ * - **Drugs** by what they are and how they are taken (`drug-icons.mjs`, TODO 180).
+ * - **Spells** a mystic circle: colour by category, glyph by sub-kind, ring by Mana/Physical (`spell-icons.mjs`, TODO 186).
+ * - **Drones** an icon by how they move; a vehicle a class-and-seats badge on its sheet (`vehicle-icons.mjs`, TODO 183).
  * - **Every other type** gets its painted texture (`TYPE_ART`) instead of a Foundry core icon.
  *
  * Used by `tools/apply-item-icons.mjs` (the packs), the pack generators, and `sr3e.js` (the type
@@ -22,6 +27,11 @@
 import { AmmoStock } from './ammo-stock.mjs';
 import { ModRatings } from './mod-ratings.mjs';
 import { VehicleMounts } from './vehicle-mounts.mjs';
+import { ImplantIcons } from './implant-icons.mjs';
+import { FirearmIcons, FIREARM_ICON_OF } from './firearm-icons.mjs';
+import { DrugIcons } from './drug-icons.mjs';
+import { SpellIcons } from './spell-icons.mjs';
+import { VehicleIcons } from './vehicle-icons.mjs';
 
 const SYS = 'systems/The2ndChumming3e/styles';
 export const ICON_DIR = `${SYS}/icons`;
@@ -89,6 +99,8 @@ export function actorIcon(actor) {
 
 /** The Matrix icon to switch this actor to, or null to leave it (the actor twin of `restockImage`). */
 export function restockActorImage(actor) {
+  // A drone: its movement icon (TODO 183) — its own stock rule, since its drawn chassis art counts as stock.
+  if (actor?.type === 'vehicle') return VehicleIcons.fixActor(actor)?.img ?? null;
   if (!isStockImage(actor?.img)) return null;
   const want = actorIcon(actor);
   return want && want !== actor.img ? want : null;
@@ -144,19 +156,7 @@ export const BULLET_ICONS = [
 /** The file name of `base` for this ammunition type: `ammo-mag-pistol` → `ammo-mag-pistol-gel`. */
 export const ammoVariant = (base, type) => (AMMO_TYPE_COLOR[type] && BULLET_ICONS.includes(base) ? `${base}-${type}` : base);
 
-/** Weapon `category` code (CLAUDE.md, *Weapon category codes*) → its silhouette, drawn in `tools/build-item-icons.mjs`. */
-export const FIREARM_ICON_OF = {
-  HOPist: 'firearm-pistol-holdout', LPist: 'firearm-pistol-light', MPist: 'firearm-pistol-light',
-  HPist: 'firearm-pistol-heavy', VHP: 'firearm-pistol-heavy', GJPist: 'firearm-pistol-heavy',
-  MaPist: 'firearm-machine-pistol', SMG: 'firearm-smg',
-  AsRf: 'firearm-assault-rifle', Carb: 'firearm-assault-rifle', LCarb: 'firearm-assault-rifle',
-  SptR: 'firearm-sporting-rifle', Snip: 'firearm-sniper-rifle', ShtG: 'firearm-shotgun',
-  LMG: 'firearm-lmg', MMG: 'firearm-heavy-mg', HMG: 'firearm-heavy-mg', MinG: 'firearm-minigun', ACan: 'firearm-assault-cannon',
-  GrLn: 'firearm-grenade-launcher',
-  MisLn: 'firearm-missile-launcher', BlsTa: 'firearm-missile-launcher', GATGM: 'firearm-missile-launcher',
-  VJMP: 'firearm-missile-launcher', MrTr: 'firearm-missile-launcher',
-  Las: 'firearm-laser-rifle', Tasr: 'firearm-taser', Flthr: 'firearm-flamethrower', BG: 'firearm-dart-gun', SpGn: 'firearm-dart-gun',
-};
+export { FIREARM_ICON_OF } from './firearm-icons.mjs';
 
 /** Armour by what it is, from its name. First match wins; the "+" accessories are modules. */
 const ARMOR_KINDS = [
@@ -269,9 +269,12 @@ export function itemIcon(item) {
     const round = ROUND_OF_CLASS[gunClass] ?? (form === 'mag' ? clipRound(name) : null);
     return icon(ammoVariant(round ? `ammo-${form}-${round}` : `ammo-${form}`, sys.ammoType));
   }
-  if (type === 'firearm') return FIREARM_ICON_OF[sys.category] ? icon(mountedVariant(FIREARM_ICON_OF[sys.category], mountKindOf(item))) : null;
+  if (type === 'firearm') { const kind = FirearmIcons.iconOf(item); return kind ? icon(mountedVariant(kind, mountKindOf(item))) : null; }
   if (type === 'melee') return icon(meleeIcon(name, sys.category));
   if (type === 'projectile' || type === 'thrown') { const kind = thrownIcon(name, sys.category); return kind ? icon(kind) : null; }
+  if (type === 'cyberware' || type === 'bioware') return icon(ImplantIcons.iconOf(item));
+  if (type === 'drug') return icon(DrugIcons.iconOf(item));
+  if (type === 'spell') return icon(SpellIcons.iconOf(item));
   if (type === 'vehicleweapon') { const kind = vehicleWeaponIcon(name, sys.weaponType); return kind ? icon(mountedVariant(kind, mountKindOf(item))) : null; }
   return null;
 }
@@ -367,5 +370,6 @@ export function allIconNames() {
     ...Object.values(VEHICLE_WEAPON_ICON_OF), ...VEHICLE_WEAPON_BY_NAME.map(([, n]) => n)]) names.add(n);
   for (const base of BULLET_ICONS) for (const type of Object.keys(AMMO_TYPE_COLOR)) names.add(ammoVariant(base, type));
   for (const base of mountableIcons()) for (const m of MOUNT_KINDS) names.add(mountedVariant(base, m));
+  for (const n of [...ImplantIcons.allNames(), ...DrugIcons.allNames(), ...SpellIcons.allNames(), ...VehicleIcons.allNames()]) names.add(n);
   return [...names];
 }

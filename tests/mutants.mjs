@@ -26,7 +26,17 @@
 
 const { LEGALITY: LEGALITY_TABLE } = await import('../scripts/data/legality-table.mjs');
 const { SPELL_CORRECTIONS: SPELL_FIXES_FOR_MUTANT } = await import('../scripts/data/spell-book-fixes.mjs');
+const GEAR_DESC_FOR_MUTANT = await import('../scripts/data/gear-descriptions.mjs');
+const BOOKFIX_FOR_MUTANT = await import('../scripts/data/book-corrections-092.mjs');
+const ICDAMAGE_BOOK = await import('../scripts/data/ic-damage.mjs');
+const ICDAMAGE_KEY = t => ICDAMAGE_BOOK.IcDamage.keyOf(t);
 const OWCRASH = { module: '../scripts/data/overwatch-crash.mjs', klass: 'OverwatchCrash' };
+const ARCHFIX = { module: '../scripts/data/archetype-fixes.mjs', klass: 'ArchetypeFixes' };
+const ICDAMAGE = { module: '../scripts/data/ic-damage.mjs', klass: 'IcDamage' };
+const HOSTRUN = { module: '../scripts/data/host-run.mjs', klass: 'HostRun' };
+const BLACKIC = { module: '../scripts/data/orthodox-black-ic.mjs', klass: 'OrthodoxBlackIC' };
+const OPENSTEPS_M = { module: '../scripts/data/open-steps.mjs', klass: 'OpenSteps' };
+const HOSTMAP = { module: '../scripts/data/host-map.mjs', klass: 'HostMap' };
 const SHEAFRULES = { module: '../scripts/data/sheaf-rules.mjs', klass: 'SheafRules' };
 const DUMPSHOCK = { module: '../scripts/data/dump-shock.mjs', klass: 'DumpShock' };
 const SHEAFSTEPS = { module: '../scripts/data/sheaf-steps.mjs', klass: 'SheafSteps' };
@@ -34,6 +44,7 @@ const ORTHOSHEAF = { module: '../scripts/data/orthodox-sheaf.mjs', klass: 'Ortho
 const NATURESPIRITS = { module: '../scripts/data/nature-spirits.mjs', klass: 'NatureSpirits' };
 const INSECTSPIRITS = { module: '../scripts/data/insect-spirits.mjs', klass: 'InsectSpirits' };
 const BLOODSPIRITS = { module: '../scripts/data/blood-spirits.mjs', klass: 'BloodSpirits' };
+const ARMORART = { module: '../scripts/data/armor-art.mjs', klass: 'ArmorArt' };
 const SPIRITART = { module: '../scripts/data/spirit-art.mjs', klass: 'SpiritArt' };
 const ORTHOMODE = { module: '../scripts/data/orthodox-mode.mjs', klass: 'OrthodoxMode' };
 const SHOCKSTUN = { module: '../scripts/data/shock-stun.mjs', klass: 'ShockStun' };
@@ -82,9 +93,14 @@ const LEDGER = { module: '../scripts/data/ledger.mjs',       klass: 'Ledger' };
 const BUY    = { module: '../scripts/data/purchasing.mjs', klass: 'Purchasing' };
 const CART   = { module: '../scripts/data/cart.mjs',       klass: 'Cart' };
 const ORDERS = { module: '../scripts/data/orders.mjs',     klass: 'Orders' };
+const CAL    = { module: '../scripts/data/calendar.mjs',   klass: 'Calendar' };
+const UPKEEP = { module: '../scripts/data/upkeep.mjs',     klass: 'Upkeep' };
 const RIG    = { module: '../scripts/data/rigging.mjs',    klass: 'Rigging' };
+const DRONENET = { module: '../scripts/data/drone-network.mjs', klass: 'DroneNetwork' };
+const PRIM   = { module: '../scripts/data/primary-drone.mjs', klass: 'PrimaryDrone' };
 const PORDER = { module: '../scripts/data/patient-order.mjs', klass: 'PatientOrder' };
 const MACROREF = { module: '../scripts/data/macro-refresh.mjs', klass: 'MacroRefresh' };
+const PBADGE = { module: '../scripts/data/pool-badge.mjs', klass: 'PoolBadge' };
 const GSEARCH = { module: '../scripts/data/gear-search.mjs', klass: 'GearSearch' };
 const READY  = { module: '../scripts/data/ready-weapon.mjs', klass: 'ReadyWeapon' };
 const SKILLRULES = { module: '../scripts/data/skill-rules.mjs', klass: 'SkillRules' };
@@ -109,9 +125,79 @@ const ADEPTLEVELS = { module: '../scripts/data/adept-levels.mjs', klass: 'AdeptL
 const INITASTRAL = { module: '../scripts/data/initiate-astral.mjs', klass: 'InitiateAstral' };
 const MISFIRE = { module: '../scripts/data/misfire.mjs', klass: 'Misfire' };
 const COLLISIONS = { module: '../scripts/data/collisions.mjs', klass: 'Collisions' };
+const VTHREAT = { module: '../scripts/data/visible-threat.mjs', klass: 'VisibleThreat' };
 const CONCEAL = { module: '../scripts/data/concealment.mjs', klass: 'Concealment' };
 
 export const MUTANTS = [
+  {
+    id:     'permanent-spell-reads-as-one-shot',
+    suite:  'spell-duration',
+    module: '../scripts/data/sustaining.mjs', klass: 'SpellDuration', method: 'durationExplain',
+    was:    'played 2026-11-22: a Heal read as a one-shot, dropped early, healed nothing (SR3 p.178) — nothing told the player it had to be held',
+    impl:   () => '',
+  },
+  {
+    id:     'astral-sight-keeps-range-zero',
+    suite:  'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'sightRangeUpdate',
+    was:    'played 2026-11-22: dual-natured turned the map BLACK — astral sight switches lighting off and a new token sees 0 m, so nothing was visible',
+    impl:   () => ({}),
+  },
+  {
+    id:     'thermo-sight-keeps-range-zero',
+    suite:  'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'sightRangeUpdate',
+    was:    'played 2026-11-30 (TODO 325): thermographic showed a black map — lighting off and a new token sees 0 m',
+    impl:   (mode, cur = {}, saved = null, r = 50) => {  // the pre-325 rule: only astral and sonar change the range
+      const want = mode === 'sr3eAstral' ? null : mode === 'sr3eUltrasoundVision' ? r : undefined;
+      if (want !== undefined) return { 'sight.range': want, 'sight.enabled': true };
+      return saved ? { 'sight.range': saved.range ?? 0, 'sight.enabled': !!saved.enabled } : {};
+    },
+  },
+  {
+    id:     'ultrasound-field-range-ignored',
+    suite:  'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'detectionUpdate',
+    was:    "TODO 347 (2026-12-03, e2e): the HUD's ultrasound range field saved, but the token's prior range always won",
+    impl:   function (existing = {}, ours = []) {
+      const out = {};
+      const want = new Map(ours.map(m => [m.id, m]));
+      for (const id of Object.values(this.DETECTION)) {
+        const prior = existing?.[id];
+        if (want.has(id)) out[id] = { enabled: true, range: this.finiteRange(prior?.range ?? want.get(id).range) };
+        else if (prior) out[id] = { enabled: false, range: this.finiteRange(prior.range) };
+      }
+      return out;
+    },
+  },
+  {
+    id:     'thermo-glow-on-machines',
+    suite:  'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'senseGlow',
+    was:    'TODO 325 (2026-12-01): a heat glow on everything — drones and cars read as warm bodies under thermographic sight',
+    impl:   (mode, tg = {}) => (tg.isViewer ? null : mode === 'sr3eThermographic' ? 'heat' : null),
+  },
+  {
+    id:     'map-mode-ignored-on-attack',
+    suite:  'vision',
+    module: '../scripts/SR3ECombatModifiers.js', klass: 'MapSight', method: 'modeVisionKey',
+    was:    'TODO 325 (2026-12-01): the attack window read the best eyes the character HAS, not the mode the token is using on the map',
+    impl:   () => null,
+  },
+  {
+    id:     'smoke-always-beats-darkness',
+    suite:  'vision',
+    module: '../scripts/SR3ECombatModifiers.js', klass: 'MapSight', method: 'preCondition',
+    was:    'TODO 325: smoke in a pitch-dark room offered the smoke row (+6) though darkness is worse (+8) for normal eyes',
+    impl:   (l = '', s = '') => s || l,
+  },
+  {
+    id:     'pushback-cancel-stays-disabled',
+    suite:  'token-nudge',
+    module: '../scripts/SR3ETokenNudge.js', klass: 'SR3ETokenNudge', method: 'settleButton',
+    was:    'shipped 0.9.1 (TODO 313): cancelling the ↩ Move dialog released the one-shot claim but left the button disabled — found by tests/e2e/knockdown-pushback.spec.mjs, 2026-12-04',
+    impl:   (btn, moved) => { btn.disabled = true; if (moved) btn.textContent = '↩ Moved'; return !moved; },
+  },
   {
     id:     'disabled-book-still-offered',
     suite:  'source-books',
@@ -321,6 +407,48 @@ export const MUTANTS = [
       : { damage: { ...d, power: Math.ceil(d.power / 2), level: ({ D: 'S', S: 'M', M: 'L', L: 'L' })[d.level] }, noEffect: false, note: '' },
   },
   {
+    id:     'subscriber-list-equals-deck-rating',
+    suite:  'drone-network',
+    ...DRONENET, method: 'subscriberCap',
+    was:    'a subscriber list holding only the deck rating; SR3 p.156: twice the rating (TODO 231)',
+    impl:   deck => Math.max(0, Math.floor(Number(deck) || 0)),
+  },
+  {
+    id:     'flux-rounded-to-whole',
+    suite:  'drone-network',
+    ...DRONENET, method: 'effectiveFlux', needsOriginal: '_effectiveFluxOrig',
+    was:    'modified Flux rounded to the nearest whole; SR3 p.137: down to the nearest half (TODO 231)',
+    impl:   function (b, t, e) { return Math.round(this._effectiveFluxOrig(b, t, e) + (((Number(b) || 0) * 2) % 1)); },
+  },
+  {
+    id:     'eccm-full-rating-off-flux',
+    suite:  'drone-network',
+    ...DRONENET, method: 'effectiveFlux', needsOriginal: '_effectiveFluxOrig2',
+    was:    'ECCM took its whole rating off Flux; SR3 p.137: −(rating ÷ 2) (TODO 231)',
+    impl:   function (b, t, e) { return Math.max(0, this._effectiveFluxOrig2(b, t, 0) - (Number(e) || 0)); },
+  },
+  {
+    id:     'flux-ten-plus-off-the-table',
+    suite:  'drone-network',
+    ...DRONENET, method: 'rangeMeters',
+    was:    'Flux 10+ capped at the 25 km row; SR3 p.137: (2 × Flux) + 10 km (TODO 231)',
+    impl:   f => [250, 1000, 2000, 4000, 6000, 9000, 12000, 16000, 20000, 25000][Math.min(9, Math.floor(Number(f) || 0))],
+  },
+  {
+    id:     'active-sensor-rolls-pilot',
+    suite:  'drone-network',
+    ...DRONENET, method: 'sensorDice',
+    was:    'both sensor tests rolled Pilot; SR3 p.136: Active rolls the Sensor Rating (TODO 231)',
+    impl:   (_k, { pilot = 0 } = {}) => pilot,
+  },
+  {
+    id:     'affiliating-drone-acts-at-once',
+    suite:  'drone-network',
+    ...DRONENET, method: 'actWarning',
+    was:    'a drone could act the turn it was affiliated; SR3 p.156 forbids it (TODO 231)',
+    impl:   ({ fromDeck = false, affiliated = false } = {}) => fromDeck && !affiliated ? 'not affiliated' : '',
+  },
+  {
     id:     'vcr-plus-one-reaction',
     suite:  'rigging',
     ...RIG, method: 'vcrReaction',
@@ -347,6 +475,20 @@ export const MUTANTS = [
     ...RIG, method: 'gunneryCombatPool',
     was:    'drone gunnery offered a Combat Pool to a secondary drone (or none to the jumped-in rigger); SR3 p.154/p.157 give it to the primary drone only (0.7.0)',
     impl:   (_roller, available) => Number(available) || 0,
+  },
+  {
+    id:     'vcr-button-leaves-two-primaries',
+    suite:  'primary-drone',
+    ...PRIM, method: 'toDemote',
+    was:    "the vehicle sheet's VCR button left the rigger's other VCR drone primary; SR3 p.154 allows one (TODO 237)",
+    impl:   () => [],
+  },
+  {
+    id:     'secondary-drone-fires-unflagged',
+    suite:  'primary-drone',
+    ...PRIM, method: 'fireWarning',
+    was:    'a secondary drone fired while its rigger was jumped into another, unflagged; SR3 p.157 (TODO 237)',
+    impl:   () => null,
   },
   {
     id:     'hardened-armour-counts-the-burst',
@@ -2076,6 +2218,28 @@ export const MUTANTS = [
     },
   },
 
+  /* ── Visible threat scan · TODO 321 (SR3 p.45, p.231-232, p.112) ─────────── */
+  {
+    id:     'threat-successes-below-tn',
+    suite:  'visible-threat',
+    ...VTHREAT, method: 'successes',
+    was:    'p.231 - a die succeeds when its total MEETS the target number; counting dice strictly above it misses the exact hit',
+    impl:   (totals = [], tn) => totals.filter(x => Number(x) > Math.max(2, Math.trunc(Number(tn)) || 2)).length,
+  },
+  {
+    id:     'threat-drawn-needs-test',
+    suite:  'visible-threat',
+    ...VTHREAT, method: 'scan',
+    was:    'a weapon in hand is plain sight (no test); requiring a success for it hides the most obvious threat on a bad roll',
+    impl:   (targets = [], totals = []) => targets.map(({ id, top }) => ({ id, noticed: !!top && totals.length > 0, successes: 0, tn: null, name: null })),
+  },
+  {
+    id:     'threat-highest-conceal-wins',
+    suite:  'visible-threat',
+    ...VTHREAT, method: 'mostVisible',
+    was:    'the LOWEST Concealability is the most visible (it is the target number to notice); picking the highest shows the best-hidden weapon',
+    impl:   (rows = []) => { const w = rows.filter(r => r.kind === 'weapon' && Number.isFinite(r.conceal)).sort((a, b) => b.conceal - a.conceal)[0]; return w ? { id: w.id, name: w.name, state: w.state, conceal: w.conceal, auto: false, rated: true } : null; },
+  },
   /* ── The Concealment view · TODO 195 (SR3 p.45, p.231, p.236, p.237, p.270, p.301-303) ─────────── */
   {
     id:     'conceal-search-halved',
@@ -2400,6 +2564,13 @@ export const MUTANTS = [
     },
   },
   {
+    id:     'credstick-advance-ignored',
+    suite:  'purchasing',
+    ...BUY, method: 'advanceDue',
+    was:    'SR3 p.239 — half the cost of a forged credstick is paid to the fixer in advance; the source-found card never said so (played 2026-11-22)',
+    impl:   () => ({ due: 0, items: [] }),
+  },
+  {
     id:     'haggle-reads-successes-off-the-dice',
     suite:  'purchasing',
     ...BUY, method: 'hits',
@@ -2438,6 +2609,32 @@ export const MUTANTS = [
     was:    'SR3 p.273 — only a LEGAL item is a Stuffer Shack purchase; "For restricted items — gear with a Legality Code — a '
           + 'permit is necessary". Opening every item on the store would quietly make restricted gear look legal',
     impl:   () => true,
+  },
+  {
+    id:     'legality-route-unknown-to-store',
+    suite:  'legality',
+    module: '../scripts/data/legality.mjs', klass: 'Legality', method: 'route',
+    was:    'TODO 317 (ruled 2026-12-04) — an item with no code or "As Weapon" goes through a contact; sending everything '
+          + 'that is not restricted to the store would sell unrecorded and ammunition over the counter (SR3 p.273)',
+    impl:   (lines = [], override = '') => {
+      const all = [...lines];
+      if (override === 'store') return { store: all, contact: [] };
+      if (override === 'contact') return { store: [], contact: all };
+      const store = [], contact = [];
+      for (const l of all) (/^\d/.test(String(l?.legality ?? '')) ? contact : store).push(l);
+      return { store, contact };
+    },
+  },
+  {
+    id:     'legality-route-gm-override-ignored',
+    suite:  'legality',
+    module: '../scripts/data/legality.mjs', klass: 'Legality', method: 'route',
+    was:    'TODO 317 — the GM keeps an override (warn, never refuse); routing by code alone would take it away',
+    impl:   (lines = []) => {
+      const store = [], contact = [];
+      for (const l of lines) (l?.always || String(l?.legality).trim() === 'Legal' ? store : contact).push(l);
+      return { store, contact };
+    },
   },
   {
     id:     'legality-permit-misread',
@@ -2605,6 +2802,56 @@ export const MUTANTS = [
     ...ORDERS, method: 'changed',
     was:    'TODO 288 - any wound change (even Stun) flagged a Physical recovery as changed',
     impl:   (rec, now) => ['physical', 'overflow', 'stun'].some(k => (Number(rec?.from?.[k]) || 0) !== (Number(now?.[k]) || 0)),
+  },
+  {
+    id:     'calendar-range-short-end',
+    suite:  'calendar',
+    ...CAL, method: 'parseDuration',
+    was:    'TODO 318 - a healing range stamped its SHORT end; the maintainer ruled the long end (2026-12-04)',
+    impl:   (text) => { const m = String(text ?? '').match(/(\d+(?:\.\d+)?)\s*(?:[–—-]|days?)/); return m ? Number(m[1]) * 86400 : null; },
+  },
+  {
+    id:     'calendar-days-left-rounds-down',
+    suite:  'calendar',
+    ...CAL, method: 'daysLeft',
+    was:    'TODO 318 - a wait due in 3 hours said 0 days left (rounded down)',
+    impl:   (dueAt, now) => dueAt === null || dueAt === undefined ? null : Math.max(0, Math.floor((dueAt - now) / 86400)),
+  },
+  {
+    id:     'calendar-month-is-30-days',
+    suite:  'calendar',
+    ...CAL, method: 'add',
+    was:    'TODO 318 - +1 month added 30 days instead of a calendar month',
+    impl:   (t, unit, n = 1) => t + n * ({ hour: 3600, day: 86400, week: 604800, month: 2592000, year: 31536000 }[unit] ?? 0),
+  },
+  {
+    id:     'upkeep-miss-ge-not-gt',
+    suite:  'calendar',
+    ...UPKEEP, method: 'miss',
+    was:    'TODO 190 - SR3 p.240 needs the die GREATER than the months missed; equal was absorbed',
+    impl:   (row, die) => { const months = (Number(row?.missed) || 0) + 1; const absorbed = die >= months;
+      return { row: { ...row, missed: months }, months, absorbed, downgrade: absorbed ? null : { level: 'Low' }, owes: absorbed ? 0 : row.cost }; },
+  },
+  {
+    id:     'upkeep-pay-from-today',
+    suite:  'calendar',
+    ...UPKEEP, method: 'pay',
+    was:    'TODO 190 - a payment kept the missed-month count',
+    impl:   (row) => ({ ...row, paidUntil: row.paidUntil + 31 * 86400 }),
+  },
+  {
+    id:     'upkeep-charge-goes-negative',
+    suite:  'calendar',
+    ...UPKEEP, method: 'charge',
+    was:    'TODO 190 - a character short of cash was charged into the negative instead of stopping at 0',
+    impl:   (row, nuyen) => ({ price: row.cost, short: row.cost > nuyen, after: nuyen - row.cost }),
+  },
+  {
+    id:     'upkeep-platinum-before-super',
+    suite:  'calendar',
+    ...UPKEEP, method: 'fromName',
+    was:    'TODO 190 - DocWagon Super-Platinum gear was read as Platinum',
+    impl:   (n) => /platinum/i.test(n) ? { kind: 'docwagon', level: 'Platinum' } : /gold/i.test(n) ? { kind: 'docwagon', level: 'Gold' } : /middle/i.test(n) ? { kind: 'lifestyle', level: 'Middle' } : /lifestyle/i.test(n) ? { kind: 'lifestyle', level: 'Low' } : null,
   },
   {
     id:     'orders-placed-twice',
@@ -2929,6 +3176,27 @@ export const MUTANTS = [
     ...PORDER, method: 'order',
     was:    'hostile NPCs were filtered out of the list instead of listed last — "every actor stays in the list" (TODO 208)',
     impl:   function (entries) { return [...entries].filter(e => !e.hostile).sort((a, b) => this.tier(a) - this.tier(b)); },
+  },
+  {
+    id:     'pool-badge-plain-text',
+    suite:  'pool-badge',
+    ...PBADGE, method: 'html',
+    was:    'the Combat Pool left was small muted text, easy to miss in play (reported 2026-11-24)',
+    impl:   (n) => `${Math.max(0, Math.floor(Number(n) || 0))} available`,
+  },
+  {
+    id:     'gm-window-tn-leaves-out-range',
+    suite:  'range-bands',
+    ...RANGEB, method: 'gmWindowBase',
+    was:    'the GM TN window opened without the range band, so the GM saw TN 10 and the player rolled 11 (Ares Thunderer, 14 m, 2026-11-24)',
+    impl:   (extraTNMod) => ({ baseTN: 4 + (Number(extraTNMod) || 0), rangeMod: 0, note: null }),
+  },
+  {
+    id:     'buy-row-opens-at-base-price',
+    suite:  'gear-search',
+    ...GSEARCH, method: 'openingFields',
+    was:    'Buy from a Forged Credstick [4] row opened on Level 4 at the base row price, ¥1,000 (TODO 319, game session 2026-11-23)',
+    impl:   (item) => ({ avail: { tn: 4, time: 1, unit: 'day' }, index: Number(item?.system?.streetIndex) || 1, cost: Number(item?.system?.cost) || 0 }),
   },
   {
     id:     'gear-search-any-word',
@@ -3722,6 +3990,35 @@ export const MUTANTS = [
     module: '../scripts/data/actor-ref.mjs', klass: 'ActorRef', method: 'of',
     was:    'cards named an unlinked token\'s actor by its id, which it shares with its sidebar actor — a wound or Mark prone on one goon landed on every goon of that NPC (TODO 260, seen in play 2026-10-24)',
     impl:   actor => actor?.id ?? null,
+  },
+  {
+    id:     'actor-ref-rollweapon-bare-target',
+    suite:  'actor-ref',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   'options.targetActorId      = actorRef(targetActor);',
+              from: 'options.targetActorId      = targetActor.id;' },
+    was:    'rollWeapon carried its target as a bare id, so a shot at one unlinked goon wounded the sidebar NPC and every copy of it (TODO 260 — found live by tests/e2e/unlinked-goons.spec.mjs, 2026-12-03)',
+  },
+  {
+    id:     'ledger-only-viewed-combat',
+    suite:  'action-economy',
+    module: '../scripts/SR3EActionLedger.js', klass: 'SR3EActionLedger', method: 'activeFor',
+    was:    'charges looked only at game.combat, the combat the rolling client happened to view — with two encounters in the world every action of a player went uncharged (TODO 350, found by tests/e2e/action-ledger.spec.mjs, 2026-12-04)',
+    impl:   (actor, combat = globalThis.game.combat) => {
+      if (!actor || !combat?.started) return null;
+      const cur = combat.combatant;
+      if (!cur) return null;
+      if (actor.isToken) return cur.tokenId === actor.token?.id ? cur : null;
+      return cur.actorId === actor.id ? cur : null;
+    },
+  },
+  {
+    id:     'reload-untracked-charges-nothing',
+    suite:  'action-economy',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   'SR3EItem._chargeReload(actor, this, ammo.system, Math.max(0, magSize - (current.rounds || 0)), gunMech);',
+              from: '' },
+    was:    'with ammunition tracking off (the default world setting) a reload charged no action at all (TODO 340 — found live by tests/e2e/action-ledger.spec.mjs, 2026-12-03)',
   },
   {
     id:     'actor-ref-token-same-as-sidebar',
@@ -5238,6 +5535,495 @@ export const MUTANTS = [
     module: '../scripts/data/character-pack-merge.mjs', klass: 'CharacterPackMerge', method: 'repoint',
     was:    'the compendium-source re-point rewrote any source naming the old pack (a Johnson contact id, an unmoved id) instead of only the four moved actors',
     impl:   source => /sr3e-example-characters/.test(String(source ?? '')) ? String(source).replace('sr3e-example-characters', 'sr3e-sr3-archetypes') : null,
+  },
+
+  {
+    id:     'character-folders-deletes-busy-folder',
+    suite:  'character-folders',
+    module: '../scripts/data/character-folders.mjs', klass: 'CharacterFolders', method: 'plan',
+    was:    'the folder repair deleted an Example/Sample Characters folder that still held another pack or a sub-folder (TODO 345)',
+    impl:   ({ current = null, folders = [] } = {}) => {
+      const parent = folders.find(f => f.name === 'Reference' && !f.parentId) ?? null;
+      const target = folders.find(f => f.name === 'Characters') ?? null;
+      const create = target ? null : { name: 'Characters', parentId: parent?.id ?? null };
+      const want = target?.id ?? '*';
+      const moveTo = current === want ? null : want;
+      const deletes = folders.filter(f => ['Example Characters', 'Sample Characters'].includes(f.name)).map(f => f.id);
+      return (!create && !moveTo && !deletes.length) ? null : { create, moveTo, deletes };
+    },
+  },
+
+  // ── TODO 322 / 323 — the deck designer and programming calculator (MDF p.13, p.33, p.37) ──
+  {
+    id:     'deck-response-cap-no-minimum',
+    suite:  'deck-design',
+    module: '../scripts/data/deck-design.mjs', klass: 'DeckDesign', method: 'maxResponse',
+    was:    'Response capped at ⌊MPCP ÷ 3⌋ without MDF p.13\'s minimum of 1 — every MPCP 1-2 deck warned on Response 1',
+    impl:   mpcp => Math.floor(mpcp / 3),
+  },
+  {
+    id:     'program-price-flat',
+    suite:  'deck-design',
+    module: '../scripts/data/deck-design.mjs', klass: 'ProgramDesign', method: 'price',
+    was:    'every program priced at Mp × 100¥, ignoring MDF p.33\'s rating bands (200 / 500 / 1,000¥)',
+    impl:   (_rating, sizeMp) => ({ cost: sizeMp * 100, availability: '2/7 days', streetIndex: 1 }),
+  },
+  {
+    id:     'program-days-rounded-down',
+    suite:  'deck-design',
+    module: '../scripts/data/deck-design.mjs', klass: 'ProgramDesign', method: 'days',
+    was:    'the task period rounded down — 144 days ÷ 5 successes gave 28, not 29',
+    impl:   (base, s) => (s >= 1 ? Math.floor(base / s) : null),
+  },
+  {
+    id:     'agent-multiplier-skips-skillsofts',
+    suite:  'deck-design',
+    module: '../scripts/data/deck-design.mjs', klass: 'ProgramDesign', method: 'agentMultiplier',
+    was:    'an agent\'s skillsofts added nothing to its multiplier (MDF p.37: +1 each)',
+    impl:   ({ utilities = [] } = {}) => 1 + utilities.reduce((s, u) => s + u.multiplier, 0),
+  },
+  {
+    id:     'weapon-description-overwrites-gm-text',
+    suite:  'weapon-descriptions',
+    module: '../scripts/data/weapon-descriptions.mjs', klass: 'WeaponDescriptions', method: 'fixItem',
+    was:    'the 0.9.2 weapon-description migration filled every known weapon, round and grenade, replacing a description the GM had already written',
+    impl:   item => ({ 'system.description': '<p>overwritten</p>' }),
+  },
+
+  {
+    id:     'ware-note-overwrites-text',
+    suite:  'ware-descriptions',
+    module: '../scripts/data/ware-descriptions.mjs', klass: 'WareDescriptions', method: 'withNote',
+    was:    "the ware note REPLACED the description instead of being appended - the curator's stat line (and a GM's own text) was lost",
+    impl:   () => '<div class="sr3e-ware-note"><p>note</p></div>',
+  },
+
+  {
+    id:     'gear-description-overwrites-gm-text',
+    suite:  'gear-descriptions',
+    module: '../scripts/data/gear-descriptions.mjs', klass: 'GearDescriptions', method: 'fillDelta',
+    was:    'the 0.9.2 gear migration replaced the description (or armour notes) outright instead of appending the note after a GM own text',
+    impl:   item => { const en = GEAR_DESC_FOR_MUTANT.entryOf(item); return en ? { [`system.${en.field}`]: GEAR_DESC_FOR_MUTANT.GearDescriptions.withNote(item, '') } : null; },
+  },
+
+  {
+    id:     'vm-description-overwrites-gm-note',
+    suite:  'vehicle-matrix-descriptions',
+    module: '../scripts/data/vehicle-matrix-descriptions.mjs', klass: 'VmDescriptions', method: 'fillDelta',
+    was:    'the migration refilled a document that already carried a note, replacing a GM-edited one',
+    impl:   d => (d?.system?.notes !== undefined || d?.system?.description !== undefined ? { 'system.notes': 'x' } : null),
+  },
+  {
+    id:     'vm-description-mixes-rulesets',
+    suite:  'vehicle-matrix-descriptions',
+    module: '../scripts/data/vehicle-matrix-descriptions.mjs', klass: 'VmDescriptions', method: 'entryOf',
+    was:    'a Defragged deck or program was described with the Orthodox formulas (SR3 p.207 Hacking Pool, SR3 p.223 sizes)',
+    impl:   d => ({ book: 'SR3 p.207', does: 'Hacking Pool (SR3 p.207); size (SR3 p.223).', sys: 'Automated: x' }),
+  },
+  {
+    id:     'clip-ignores-per-10-footnote',
+    suite:  'clip-conceal',
+    module: '../scripts/data/clip-conceal.mjs', klass: 'ClipConceal', method: 'clipConceal',
+    was:    '0.9.2 rules check: every N-Rnd Clip shipped the per-10 Concealability, ignoring SR3 p.281 "-1 per extra 10 rounds"',
+    impl:   per10 => String(per10 ?? ''),
+  },
+  {
+    id:     'clip-migration-corrects-twice',
+    suite:  'clip-conceal',
+    module: '../scripts/data/clip-conceal.mjs', klass: 'ClipConceal', method: 'fixItem',
+    was:    'a migration that ignores its own flag would take the footnote off an already-corrected clip on every force()',
+    impl:   item => (/^\d+-Rnd Clip/.test(item?.name ?? '') ? { 'system.concealability': '0', 'flags.The2ndChumming3e.clipConceal': true } : null),
+  },
+
+  {
+    id:     'belt-footnote-not-applied',
+    suite:  'belt-availability',
+    module: '../scripts/data/belt-availability.mjs', klass: 'BeltAvailability', method: 'beltAvailability',
+    was:    '0.9.2 rules check: belted ammunition shipped the loose rounds Availability, ignoring SR3 p.281 "add rounds/100"',
+    impl:   base => String(base ?? ''),
+  },
+  {
+    id:     'belt-migration-corrects-twice',
+    suite:  'belt-availability',
+    module: '../scripts/data/belt-availability.mjs', klass: 'BeltAvailability', method: 'fixItem',
+    was:    'a belt migration that ignores its own flag and the GM figure would add the footnote again on every force()',
+    impl:   item => (/Belt (d+)$/.test(item?.name ?? '') ? { 'system.availability': '99/1day', 'flags.The2ndChumming3e.beltAvail': true } : null),
+  },
+  {
+    id:     'book-correction-note-duplicates',
+    suite:  'book-corrections-092',
+    module: '../scripts/data/book-corrections-092.mjs', klass: 'BookCorrections092', method: 'fixItem',
+    was:    '0.9.2 formula-note rows appended their paragraph on every run (the migration is not idempotent) or replaced a GM description outright',
+    impl:   doc => (doc?.type === 'melee' && doc.name === 'Spur' ? { 'system.description': `${doc.system?.description ?? ''}<p>again</p>` } : null),
+  },
+
+
+  {
+    id:     'book-correction-overwrites-gm-edit',
+    suite:  'book-corrections-092',
+    module: '../scripts/data/book-corrections-092.mjs', klass: 'BookCorrections092', method: 'fixItem',
+    was:    '0.9.2 core-book migration: a row fired whatever the copy held, so a GM-typed figure was replaced by the book\'s (and a second run changed it again)',
+    impl:   doc => (doc?.name === 'Camo Jacket (Desert)' && doc.type === 'armor'
+      ? { 'system.ballistic': 5, 'system.impact': 3, 'system.weight': 2, 'system.availability': '5/36hrs', 'system.cost': 1200 } : null),
+  },
+  {
+    id:     'book-correction-ignores-type',
+    suite:  'book-corrections-092',
+    module: '../scripts/data/book-corrections-092.mjs', klass: 'BookCorrections092', method: 'fixItem',
+    was:    '0.9.2 core-book migration: matched on the name alone, so any document sharing a shipped name (a GM\'s own melee weapon called "Whip") was rewritten whatever its type',
+    impl:   doc => {
+      const out = {};
+      for (const r of BOOKFIX_FOR_MUTANT.ROWS.filter(x => x.name === doc?.name)) {   // the real rule, minus the `r.type !== doc.type` guard
+        const cur = BOOKFIX_FOR_MUTANT.valueAt(doc, r.field);
+        if (cur !== undefined && cur !== null && String(cur) === String(r.from)) out[r.field === 'name' ? 'name' : `system.${r.field}`] = r.to;
+      }
+      return Object.keys(out).length ? out : null;
+    },
+  },
+  {
+    id:     'book-correction-overwrites-edited-value',
+    suite:  'book-corrections-092',
+    module: '../scripts/data/book-corrections-092.mjs', klass: 'BookCorrections092', method: 'fixItem',
+    was:    '0.9.2 core-book migration (AV clip prices, Wasp Load, Hi-C pages): fired whatever the copy held, so a GM\'s own price or Load was overwritten — the rule is "only a value still at the shipped figure"',
+    impl:   doc => {
+      const out = {};
+      for (const r of BOOKFIX_FOR_MUTANT.ROWS.filter(x => x.name === doc?.name && x.type === doc?.type)) {   // the real rule, minus the `from` comparison
+        const cur = BOOKFIX_FOR_MUTANT.valueAt(doc, r.field);
+        if (cur !== undefined && cur !== null) out[r.field === 'name' ? 'name' : `system.${r.field}`] = r.to;
+      }
+      return Object.keys(out).length ? out : null;
+    },
+  },
+
+
+  // ── IC damage from the stat blocks (TODO 292, MDF pp.40-44, p.26) ──
+  {
+    id:     'ic-damage-old-pack-codes',
+    suite:  'ic-damage',
+    ...ICDAMAGE, method: 'forType',
+    was:    'sr3e-mdf-ic shipped "6S Stun", "6M Stun", "6D" — codes authored from the old gradings, fixed at Rating 6, with a Stun the book never prints (Overload is the Matrix CM, p.26)',
+    impl:   type => {
+      const OLD = { Killer: '6S', Ripper: '6D', Sparky: '6S Stun', Blaster: '6S Stun', Crippler: '6M Stun' };
+      return OLD[type] ? { damage: OLD[type], biofeedbackDamage: '', bioName: '', page: 0 } : { damage: '6L Stun', biofeedbackDamage: '', bioName: '', page: 0 };
+    },
+  },
+  {
+    id:     'ic-damage-biofeedback-everyone-stun',
+    suite:  'ic-damage',
+    ...ICDAMAGE, method: 'biofeedbackTrack',
+    was:    'MDF p.27: Tortoise and AR users are immune to Biofeedback — the dumpshock card offered every non-VR-Hot user Stun before 2026-11, the same mistake here',
+    impl:   mode => (mode === 'VR-Hot' ? 'physical' : 'stun'),
+  },
+  {
+    id:     'ic-damage-migration-overwrites-edit',
+    suite:  'ic-damage',
+    ...ICDAMAGE, method: 'fixActor',
+    was:    'a pack-fix migration that rewrote every IC damage code, so the GM houserule code was lost — the rule is "only while it still equals the shipped string"',
+    impl:   actor => {
+      if (actor?.type !== 'ic') return null;
+      const k = ICDAMAGE_KEY(actor.system?.icType);
+      if (!k) return null;
+      const r = Math.max(1, Math.floor(Number(actor.system.rating) || 1));
+      return { 'system.damage': `${r}${ICDAMAGE_BOOK.BOOK[k].level}` };
+    },
+  },
+
+  // ── The Defragged host run (TODO 120) ──
+  {
+    id:     'host-run-vr-hot-only',
+    suite:  'host-run',
+    ...HOSTRUN, method: 'roleOf',
+    was:    'the maintainer ruled every decker on the host gets run cards in ANY user mode (AR, VR-Cold, Tortoise act on their meat turn); a VR-Hot-only reading left them out',
+    impl:   (actor, hostId) => {
+      const s = actor?.system ?? {};
+      if (!actor || !hostId || s.activeHostId !== hostId) return null;
+      if (actor.type === 'character' || actor.type === 'npc') return s.matrixUserMode === 'VR-Hot' ? 'decker' : null;
+      if (actor.type === 'ic') return s.deployed === false ? null : 'ic';
+      return actor.type === 'agent' ? 'ic' : null;
+    },
+  },
+  {
+    id:     'host-run-move-anywhere',
+    suite:  'host-run',
+    ...HOSTRUN, method: 'adjacent',
+    was:    'the maintainer ruled Move goes to an ADJACENT node along the pathways; offering every node made the map meaningless',
+    impl:   (nodes = [], _pathways = [], nodeId = '') => (nodeId ? nodes.filter(n => n.id !== nodeId).map(n => ({ id: n.id, name: n.abbreviation, blocked: false })) : []),
+  },
+  {
+    id:     'host-run-logoff-ignores-link-lock',
+    suite:  'host-run',
+    ...HOSTRUN, method: 'logOffTest',
+    was:    'MDF p.17: a Link-Locked icon terminates with Willpower vs 10, not Computer vs 4',
+    impl:   () => ({ kind: 'skill', key: 'computer', tn: 4, label: 'Terminate Session', page: 'MDF p.17' }),
+  },
+  {
+    id:     'host-run-failed-logoff-no-dumpshock',
+    suite:  'host-run',
+    ...HOSTRUN, method: 'afterTest',
+    was:    'MDF p.17/p.27: failing Terminate Session means Dumpshock — offering a plain retry let the decker off free',
+    impl:   (which, successes) => ((Number(successes) || 0) >= 1 ? (which === 'logon' ? 'enter' : 'leave') : 'retry'),
+  },
+  {
+    id:     'open-steps-sheaf-each-button',
+    suite:  'host-run-wiring',
+    ...OPENSTEPS_M, method: 'isDone',
+    was:    'the Sheaf card is ONE GM decision (Public / Silent / No); counted per button, it stayed "waiting on the GM" after a choice',
+    impl:   (cls, index, acted = {}) => !!(acted ?? {})[`step:${cls}:${index}`],
+  },
+  {
+    id:     'open-steps-sheaf-listed-thrice',
+    suite:  'host-run-wiring',
+    ...OPENSTEPS_M, method: 'stepsOf',
+    was:    'live walk 2026-12-01: the ⏳ panel listed the Sheaf card three times (one per button) until a choice was made',
+    impl:   function (buttons = [], acted = {}) {
+      const seen = {};
+      return buttons.filter(b => this.isStep(b?.cls)).map(b => {
+        const index = seen[b.cls] = (seen[b.cls] ?? -1) + 1;
+        return { cls: b.cls, index, key: this.key(b.cls, index), done: this.isDone(b.cls, index, acted), ownerId: null };
+      });
+    },
+  },
+  // ── Orthodox Black IC (SR3 p.230, TODO 128) ──
+  {
+    id:     'black-ic-no-hardening',
+    suite:  'orthodox-black-ic',
+    ...BLACKIC, method: 'deckerResist',
+    was:    'SR3 p.230: Hardening reduces the Power of black IC damage (Cybersushi: 10D → 9D)',
+    impl:   (kind, staged) => ({ resistAttr: kind === 'nonlethal' ? 'willpower' : 'body', isStun: kind === 'nonlethal',
+      power: Math.max(0, Math.floor(Number(staged?.power) || 0)), level: staged?.level ?? 'M', noHackingPool: true }),
+  },
+  {
+    id:     'black-ic-nonlethal-body',
+    suite:  'orthodox-black-ic',
+    ...BLACKIC, method: 'deckerResist',
+    was:    'SR3 p.230: non-lethal black IC deals Mental damage, resisted with Willpower — not Body and Physical as lethal',
+    impl:   (_kind, staged, hardening = 0) => ({ resistAttr: 'body', isStun: false,
+      power: Math.max(0, (Number(staged?.power) || 0) - (Number(hardening) || 0)), level: staged?.level ?? 'M', noHackingPool: true }),
+  },
+
+  // ── The visual host map (TODO 307) ──
+  {
+    id:     'host-map-no-convergence-box',
+    suite:  'host-map',
+    ...HOSTMAP, method: 'track',
+    was:    'MDF p.23-24: the sheaf has ten boxes and the tenth is Convergence — a 9-row track (or an unmarked 10th) hid it',
+    impl:   current => Array.from({ length: 10 }, (_, i) => ({ n: i + 1, filled: i < Math.min(10, Number(current) || 0), convergence: false })),
+  },
+  {
+    id:     'host-map-watches-only-host',
+    suite:  'host-map',
+    ...HOSTMAP, method: 'watches',
+    was:    'TODO 307: the map is live — redrawing only on the host itself left a decker move or an IC deployment stale',
+    impl:   (hostId, actor) => !!actor && actor.id === hostId,
+  },
+  {
+    id:     'cart-unpriced-hides-over-maximum',
+    suite:  'vehicle-designer-shop',
+    module: '../scripts/data/vehicle-designer-view.mjs', klass: 'VehicleDesignerView', method: 'cartWarning',
+    was:    'TODO 339 (2026-12-03 e2e): Autonav at Lv 10 said "No design cost printed" — the unpriced check ran first and hid the over-maximum reason',
+    impl:   (view, x, max) => {
+      if (x.unpriced) return 'No design cost printed for this mod — type its points (R3R p.112)';
+      if (max && Number(x.level) > max) return `Level ${x.level} is over the book's maximum of ${max}`;
+      return null;
+    },
+  },
+  {
+    id:     'condition-monitor-cumulative-marks',
+    suite:  'condition-monitor',
+    module: '../scripts/data/condition-monitor.mjs', klass: 'ConditionMonitor', method: 'mark',
+    was:    'TODO 324 draft: printed a running modifier in every box (+1 at 1-2, +2 at 3-5, +3 at 6-9) instead of the record sheet marks in boxes 1, 3 and 6 only',
+    impl:   (kind, n) => {
+      if (n === 10) return kind === 'vehicle' ? null : { end: kind === 'stun' ? ['Unc.'] : ['Unc.', 'Maybe', 'Dead'] };
+      if (kind === 'vehicle') return null;
+      const lvl = n >= 6 ? 3 : n >= 3 ? 2 : 1;
+      return { tn: lvl, init: -lvl };
+    },
+  },
+  // ── Sample characters (TODO 329, 330) ──
+  {
+    id:     'archetype-decker-ships-no-deck',
+    suite:  'archetype-fixes',
+    ...ARCHFIX, method: 'fixActor',
+    was:    'the sample Combat Decker shipped with equippedCyberdeck "" — Hacking Pool blank until the player equipped the CMT Avatar',
+    impl:   () => null,
+  },
+  {
+    id:     'archetype-rigger-ships-no-active-vcr',
+    suite:  'archetype-fixes',
+    ...ARCHFIX, method: 'fixActor',
+    was:    'the sample riggers shipped with activeVCRItemId "" — rigged Reaction and Control Pool read unrigged (TODO 346)',
+    impl:   a => (a?.name === 'Combat Decker' && !(a.system?.equippedCyberdeck) ? { 'system.equippedCyberdeck': [...a.items][0]?.id } : null),
+  },
+  {
+    id:     'archetype-limit-overwrites-gm-side',
+    suite:  'archetype-fixes',
+    ...ARCHFIX, method: 'fixItem',
+    was:    'a pack-fix migration that set every listed limit regardless — a side the GM chose (learning) was lost',
+    impl:   item => (item?.type === 'spell' && /ball|Heal|Analyze/.test(item.name) ? { 'system.limitExclusive': 'drain' } : null),
+  },
+  // ── Virtual Instructor chips (TODO 310) ──
+  {
+    id:     'vi-sizes-ratings-apart',
+    suite:  'virtual-instructor',
+    module: '../scripts/data/virtual-instructor.mjs', klass: 'VirtualInstructor', method: 'price',
+    was:    'TODO 310: upstream sized the skill and Instruction ratings apart and added them (Lev 7 / Inst 4 at 195 Mp); SR3 p.95 adds the ratings, then sizes (363 Mp)',
+    impl:   ({ skill, instruction, restricted = false }) => {
+      const total = skill + instruction, mp = 3 * skill ** 2 + 3 * instruction ** 2;
+      return { total, mp, cost: mp * 100, availability: `${restricted ? Math.max(10, total) : total}/72hrs`, streetIndex: restricted ? '2' : '1' };
+    },
+  },
+  {
+    id:     'vi-restricted-ignored',
+    suite:  'virtual-instructor',
+    module: '../scripts/data/virtual-instructor.mjs', klass: 'VirtualInstructor', method: 'price',
+    was:    'SR3 p.95: a chip for a restricted skill doubles the Street Index and takes Availability 10+ — a price that ignores it',
+    impl:   ({ skill, instruction }) => {
+      const total = skill + instruction, mp = total ** 2 * 3;
+      return { total, mp, cost: mp * 100, availability: `${total}/72hrs`, streetIndex: '1' };
+    },
+  },
+  {
+    id:     'vi-migration-overwrites-gm-price',
+    suite:  'virtual-instructor',
+    module: '../scripts/data/virtual-instructor.mjs', klass: 'VirtualInstructor', method: 'fixItem',
+    was:    'TODO 310 migration that reprices every chip, wiping a GM own price',
+    impl:   item => (/^Virt Instr/.test(item?.name ?? '') && item?.type === 'gear' ? { 'system.cost': 1 } : null),
+  },
+  {
+    id:     'vi-instruction-field-ignored',
+    suite:  'virtual-instructor',
+    module: '../scripts/data/virtual-instructor.mjs', klass: 'VirtualInstructor', method: 'instructionOf',
+    was:    'TODO 352: a chip read its Instruction only from its level (at most 4), so the field the GM set changed nothing',
+    impl:   item => Math.min(Number(item?.system?.rating) || 1, 4),
+  },
+  {
+    id:     'vi-instruction-zero-is-unset',
+    suite:  'virtual-instructor',
+    module: '../scripts/data/virtual-instructor.mjs', klass: 'VirtualInstructor', method: 'instructionOf',
+    was:    'TODO 352: Instruction 0 read as unset (a falsy test), pricing the chip at the level instead',
+    impl:   item => (Number(item?.system?.instruction) || Math.min(Number(item?.system?.rating) || 1, 4)),
+  },
+  {
+    id:     'vi-owned-name-missed',
+    suite:  'virtual-instructor',
+    module: '../scripts/data/virtual-instructor.mjs', klass: 'VirtualInstructor', method: 'plainName',
+    was:    'live 2026-12-04: the 0.10.0 migration matched only the plain name, but an owned chip is "Virt Instr Gen. [7]" — it touched 0 documents',
+    impl:   name => String(name ?? ''),
+  },
+  {
+    id:     'implant-name-beats-location-category',
+    suite:  'implant-icons',
+    module: '../scripts/data/implant-icons.mjs', klass: 'ImplantIcons', method: 'iconOf',
+    was:    'TODO 185 draft: the name was read before the Eyeware category, so "Eye, Datajack" showed a datajack',
+    impl:   item => (item?.type === 'cyberware' ? (/jack/i.test(item.name) ? 'cyber-datajack' : 'cyber-torso') : item?.type === 'bioware' ? 'bio-gland' : null),
+  },
+  {
+    id:     'implant-all-one-icon',
+    suite:  'implant-icons',
+    module: '../scripts/data/implant-icons.mjs', klass: 'ImplantIcons', method: 'iconOf',
+    was:    'before TODO 185: every implant one bland picture — cyberware a torso, bioware a gland, whatever it was',
+    impl:   item => (item?.type === 'cyberware' ? 'cyber-torso' : item?.type === 'bioware' ? 'bio-gland' : null),
+  },
+  {
+    id:     'implant-migration-overwrites-chosen-picture',
+    suite:  'implant-icons',
+    module: '../scripts/data/implant-icons.mjs', klass: 'ImplantIcons', method: 'fixItem',
+    was:    'a pictures migration that sets every implant to its icon, replacing a picture the GM chose',
+    impl:   item => (item?.type === 'cyberware' || item?.type === 'bioware' ? { img: 'systems/The2ndChumming3e/styles/icons/x.svg' } : null),
+  },
+  {
+    id:     'firearm-carbine-is-assault-rifle',
+    suite:  'firearm-icons',
+    module: '../scripts/data/firearm-icons.mjs', klass: 'FirearmIcons', method: 'iconOf',
+    was:    'before TODO 181 finished: a carbine showed the assault rifle and a very heavy pistol the heavy pistol',
+    impl:   item => (item?.type !== 'firearm' ? null : ({ Carb: 'firearm-assault-rifle', LCarb: 'firearm-assault-rifle', VHP: 'firearm-pistol-heavy' })[item.system?.category]
+      ?? { HOPist: 'firearm-pistol-holdout', LPist: 'firearm-pistol-light', MPist: 'firearm-pistol-light', HPist: 'firearm-pistol-heavy', MaPist: 'firearm-machine-pistol', SMG: 'firearm-smg', AsRf: 'firearm-assault-rifle', SptR: 'firearm-sporting-rifle', Snip: 'firearm-sniper-rifle', ShtG: 'firearm-shotgun', LMG: 'firearm-lmg', MMG: 'firearm-heavy-mg', HMG: 'firearm-heavy-mg', MinG: 'firearm-minigun', GrLn: 'firearm-grenade-launcher' }[item.system?.category] ?? null),
+  },
+  {
+    id:     'firearm-all-one-texture',
+    suite:  'firearm-icons',
+    module: '../scripts/data/firearm-icons.mjs', klass: 'FirearmIcons', method: 'iconOf',
+    was:    'before TODO 181: every firearm shared one painted image',
+    impl:   () => null,
+  },
+  {
+    id:     'firearm-migration-overwrites-chosen-picture',
+    suite:  'firearm-icons',
+    module: '../scripts/data/firearm-icons.mjs', klass: 'FirearmIcons', method: 'fixItem',
+    was:    'a pictures migration that replaces a firearm picture the GM chose',
+    impl:   item => (item?.type === 'firearm' ? { img: 'systems/The2ndChumming3e/styles/icons/x.svg' } : null),
+  },
+  {
+    id:     'drug-route-beats-what-it-is',
+    suite:  'drug-icons',
+    module: '../scripts/data/drug-icons.mjs', klass: 'DrugIcons', method: 'iconOf',
+    was:    'TODO 180 draft: the vector was read before the name, so a tear-gas grenade showed a patch and Fugu a syringe',
+    impl:   item => (item?.type !== 'drug' ? null : [[/inhal/i, 'drug-inhaler'], [/inject/i, 'drug-syringe'], [/ingest/i, 'drug-pill'], [/contact/i, 'drug-patch']]
+      .find(([re]) => re.test(item.system?.vector ?? ''))?.[1] ?? 'drug-pill'),
+  },
+  {
+    id:     'drug-all-one-picture',
+    suite:  'drug-icons',
+    module: '../scripts/data/drug-icons.mjs', klass: 'DrugIcons', method: 'iconOf',
+    was:    'before TODO 180: every drug one painted picture',
+    impl:   item => (item?.type === 'drug' ? 'drug-pill' : null),
+  },
+  {
+    id:     'drug-migration-overwrites-chosen-picture',
+    suite:  'drug-icons',
+    module: '../scripts/data/drug-icons.mjs', klass: 'DrugIcons', method: 'fixItem',
+    was:    'a pictures migration that replaces a drug picture the GM chose',
+    impl:   item => (item?.type === 'drug' ? { img: 'systems/The2ndChumming3e/styles/icons/x.svg' } : null),
+  },
+  {
+    id:     'spell-ignores-mana-physical',
+    suite:  'spell-icons',
+    module: '../scripts/data/spell-icons.mjs', klass: 'SpellIcons', method: 'iconOf',
+    was:    'TODO 186 draft: one circle per category, so a Manabolt and a Powerbolt looked the same',
+    impl:   item => (item?.type === 'spell' ? `spell-${String(item.system?.category ?? '').trim().toLowerCase() || 'manipulation'}-physical` : null),
+  },
+  {
+    id:     'spell-case-sensitive-category',
+    suite:  'spell-icons',
+    module: '../scripts/data/spell-icons.mjs', klass: 'SpellIcons', method: 'iconOf',
+    was:    'a category compared as written ("Combat" ≠ "combat"), so every shipped spell fell to the plain circle',
+    impl:   item => (item?.type === 'spell' ? `spell-${['combat', 'detection', 'health', 'illusion'].includes(item.system?.category) ? item.system.category : 'manipulation'}-${/^mana/i.test(item.system?.type ?? '') ? 'mana' : 'physical'}` : null),
+  },
+  {
+    id:     'spell-migration-overwrites-chosen-picture',
+    suite:  'spell-icons',
+    module: '../scripts/data/spell-icons.mjs', klass: 'SpellIcons', method: 'fixItem',
+    was:    'a pictures migration that replaces a spell picture the GM chose',
+    impl:   item => (item?.type === 'spell' ? { img: 'systems/The2ndChumming3e/styles/icons/x.svg' } : null),
+  },
+  {
+    id:     'drone-movement-from-name-only',
+    suite:  'vehicle-icons',
+    module: '../scripts/data/vehicle-icons.mjs', klass: 'VehicleIcons', method: 'droneMovement',
+    was:    'TODO 183 draft: movement read from the name alone — most drones are named by maker and model, so they fell to wheeled',
+    impl:   actor => [[/rotor|heli|vtol/i, 'rotor'], [/rpv|wing/i, 'fixedwing']].find(([re]) => re.test(actor?.name ?? ''))?.[1] ?? 'wheeled',
+  },
+  {
+    id:     'vehicle-picture-replaced-by-icon',
+    suite:  'vehicle-icons',
+    module: '../scripts/data/vehicle-icons.mjs', klass: 'VehicleIcons', method: 'iconOf',
+    was:    'every vehicle, not only drones, given the drawn icon — the maintainer ruled vehicles keep their model art (2026-12-04)',
+    impl:   actor => (actor?.type !== 'vehicle' ? null : actor.system?.vehicleType === 'drone' ? `drone-${'wheeled'}` : `vehicle-${actor.system?.vehicleType ?? 'car'}`),
+  },
+  {
+    id:     'drone-migration-overwrites-chosen-picture',
+    suite:  'vehicle-icons',
+    module: '../scripts/data/vehicle-icons.mjs', klass: 'VehicleIcons', method: 'fixActor',
+    was:    'a pictures migration that sets every drone to its icon, replacing a picture the GM chose',
+    impl:   actor => (actor?.type === 'vehicle' && actor.system?.vehicleType === 'drone' ? { img: 'systems/The2ndChumming3e/styles/icons/drone-wheeled.svg' } : null),
+  },
+  /* ── Armour pictures · TODO 306 ─────────────────────────────────────────────────────────────────────── */
+  {
+    id:     'armor-art-import-drops-picture',
+    suite:  'armor-art',
+    ...ARMORART, method: 'pictureOf',
+    was:    'TODO 300 shape: a drawn model picture never reached the imported item — it kept the pack icon',
+    impl:   () => null,
   },
 
 ];

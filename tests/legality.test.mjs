@@ -36,6 +36,23 @@ export async function run(t) {
   t.ok('the dialog opens on "at the store" for a Legal item', Legality.storeByDefault('Legal'));
   t.ok('…not for a restricted one', !Legality.storeByDefault('6P-E'));
   t.ok('…nor for one with no legality recorded', !Legality.storeByDefault(''));
+  // TODO 317 — the system routes each line; the player never picks.
+  const cart = [{ name: 'Medkit', legality: 'Legal' }, { name: 'Predator', legality: '5P-N' },
+    { name: 'Rounds', legality: 'As Weapon' }, { name: 'Mystery', legality: '' }, { name: 'Soykaf', always: true }];
+  const r = Legality.route(cart);
+  t.eq('a mixed cart splits: Legal and "Always" to the store', r.store.map(l => l.name), ['Medkit', 'Soykaf']);
+  t.eq('…restricted, "As Weapon" and no code through a contact', r.contact.map(l => l.name), ['Predator', 'Rounds', 'Mystery']);
+  t.eq('the GM\'s "store" sends everything to the store', Legality.route(cart, 'store').contact, []);
+  t.eq('the GM\'s "contact" sends everything through a contact', Legality.route(cart, 'contact').store, []);
+  t.eq('an empty cart routes nowhere', Legality.route([]), { store: [], contact: [] });
+  const sheetSrc = readFileSync(join(ROOT, 'scripts/sheets/SR3EActorSheet.js'), 'utf8');
+  const buySrc = readFileSync(join(ROOT, 'scripts/SR3EPurchase.js'), 'utf8');
+  t.ok('🛒 Buy gear sits beside 👁 Perception', /data-action="openPerception"[\s\S]{0,400}data-action="buyGear"/.test(sheetSrc));
+  t.is('…and only there (off the Bio tab)', (sheetSrc.match(/data-action="buyGear"/g) ?? []).length, 1);
+  t.ok('the store/contact radio is the GM\'s only', /id="sr-buy-how" style="display:\$\{isGM \? 'flex' : 'none'\}/.test(buySrc));
+  t.ok('the purchase is routed by Legality.route, store lines to atStore', /Legality\.route\(lines, override\(\)\)/.test(buySrc)
+    && /atStore\(actor, \{ \.\.\.result, how: 'store', lines: store \}\)/.test(buySrc));
+
   t.ok('the note for a restricted item says a permit is needed — and that the GM decides (warn, never refuse)',
     /permit/.test(Legality.note('6P-E')) && /GM decides/.test(Legality.note('6P-E')));
   t.ok('…and cites the page', Legality.note('Legal').includes('SR3 p.273'));
@@ -177,8 +194,8 @@ export async function run(t) {
   t.ok('…opening on the store for a Legal (or "Always") item', /storeMode = Legality\.storeByDefault\(startLegal\) \|\| avail\.always/.test(flow));
   t.ok('…and the legality is an editable field', /id="sr-buy-legality"/.test(flow));
   t.ok('a store purchase goes to its card BEFORE any Etiquette roll',
-    flow.indexOf("if (result.how === 'store') return SR3EPurchase.atStore(actor, result);") > 0
-    && flow.indexOf("if (result.how === 'store')") < flow.indexOf("rollThen(actor, result.dice"));
+    flow.indexOf("if (store.length) await SR3EPurchase.atStore(") > 0
+    && flow.indexOf("if (store.length) await SR3EPurchase.atStore(") < flow.indexOf("rollThen(actor, result.dice"));
   const store = flow.slice(flow.indexOf('async atStore('), flow.indexOf('/** The Etiquette Test has resolved'));
   t.ok('the store card prices at the list price (storePrice), not cost × Street Index', /Cart\.storePrice\(lines/.test(store) && !/askingPrice/.test(store));
   t.ok('…and pays through the same 💴 button (one record of the click, nothing written until it)', /class="sr-buy-pay-btn"/.test(store) && !/actor\.update/.test(store));

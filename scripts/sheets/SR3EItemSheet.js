@@ -12,10 +12,12 @@ import {
 import { SPIRIT_TYPES } from '../documents/SR3ESpiritSummoning.js';
 import { knownRating } from '../data/item-rating.mjs';
 import { ModRatings } from '../data/mod-ratings.mjs';
+import { VirtualInstructor } from '../data/virtual-instructor.mjs';
 import { ModFor } from '../data/mod-for.mjs';
 import { ModMarkings } from '../data/mod-markings.mjs';
 import { LEGALITY_TYPES } from '../data/legality.mjs';
 import { BookPage } from '../data/book-page.mjs';
+import { SpellDuration } from '../data/sustaining.mjs';
 import { AmmoStock, GUN_CLASSES } from '../data/ammo-stock.mjs';
 import { MiniGrenade } from '../data/mini-grenade.mjs';
 import { ItemMods, TARGETS } from '../data/item-mods.mjs';
@@ -98,6 +100,8 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
       ?.addEventListener('change', ev => SR3EItemSheet._onGradeChange.call(this, ev));
     html.querySelector('.mod-rating-select')
       ?.addEventListener('change', ev => SR3EItemSheet._onModRatingChange.call(this, ev));
+    html.querySelector('.vi-instruction-input')
+      ?.addEventListener('change', ev => SR3EItemSheet._onInstructionChange.call(this, ev));
 
 
     const specAddBtn = html.querySelector('#spec-add-btn');
@@ -510,6 +514,26 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
   }
 
   /**
+   * A Virtual Instructor chip's Instruction rating (TODO 352, SR3 p.95): the skill (the Level) and Instruction are added and
+   * sized at multiplier 3 — changing it reprices the chip (`VirtualInstructor.change`, wired in `_onRender`). No `name`: the
+   * form never saves the bare number without its price.
+   */
+  _instructionField(_s) {
+    if (!VirtualInstructor.isChip(this.document)) return '';
+    return `<label class="form-field">
+      <span class="field-label">Instruction</span>
+      <input type="number" class="vi-instruction-input" min="0" step="1" value="${VirtualInstructor.instructionOf(this.document)}"
+             title="The chip's Instruction rating. Skill (Level) + Instruction sets its Mp, price and Availability (SR3 p.95, p.296)."/>
+    </label>`;
+  }
+
+  static async _onInstructionChange(ev) {
+    const value = Number(ev.currentTarget.value);
+    if (!(value >= 0) || !Number.isFinite(value)) return;
+    return this.item.update(VirtualInstructor.change(this.item, { instruction: Math.trunc(value) }));
+  }
+
+  /**
    * Medical, ammunition and vehicle-weapon sheets: the level dropdown where the item has printed levels, else
    * what they had before (medical's free-text Rating — some Biotech rows are signed modifiers — and nothing for
    * the others unless a level is saved).
@@ -673,6 +697,14 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
     return `${html}<div class="form-grid">${this._bookPageField(this.item.system)}</div>`;
   }
 
+  /** Weapon types' description (0.9.2, WeaponDescriptions) — its own field above the GM's Notes. */
+  _description(value) {
+    return `<div class="notes-field">
+      <label class="bio-label">Description</label>
+      <textarea name="system.description" class="bio-text">${value ?? ''}</textarea>
+    </div>`;
+  }
+
   _notes(value) {
     return `<div class="notes-field">
       <label class="bio-label">Notes</label>
@@ -718,6 +750,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._check('Legal', 'legal', s.legal)}
           ${this._check('Shock weapon (p.124-125; a hit stuns the target)', 'shock', s.shock)}
         </div>
+        ${this._description(s.description)}
         ${this._notes(s.notes)}`;
 
    case 'projectile':
@@ -751,7 +784,8 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
     ${this._check('Area of Effect (AoE)', 'isAoE', s.isAoE)}
     ${this._check('Flechette rules (p.116)', 'flechette', s.flechette || game.sr3e.SR3EItem.parseDamageCode(s.damage)?.flechette === true)}
   </div>
-  ${this._notes(s.notes)}`;
+  ${this._description(s.description)}
+        ${this._notes(s.notes)}`;
 
       case 'thrown':
   return `<div class="form-grid">
@@ -835,6 +869,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
             : this._check('Shotgun rules (p.117 — a non-shotgun that uses them, like the Roomsweeper, p.277)', 'shotgunRules', s.shotgunRules)}
           ${this._check('Shock weapon (p.124-125; implied for category Taser)', 'shock', s.shock || s.category === 'Tasr')}
         </div>
+        ${this._description(s.description)}
         ${this._notes(s.notes)}`;
 
       case 'ammunition': {
@@ -887,6 +922,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._f('Street Index', 'streetIndex', s.streetIndex)}
           ${this._bookPageField(s)}
         </div>
+        ${this._description(s.description)}
         ${this._notes(s.notes)}`;
       }
 
@@ -1229,6 +1265,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
             { value: 'Stun',     label: 'Stun' },
           ])}
         </div>
+        ${SpellDuration.durationExplain(s.duration, { drain: s.drain, name: this.item.name }) ? `<p class="sr-spell-duration-note" style="font-size:11px;color:var(--sr-muted);margin:4px 0">${SpellDuration.durationExplain(s.duration, { drain: s.drain, name: this.item.name })}</p>` : ''}
         <div class="notes-field">
           <label class="bio-label">Description</label>
           <textarea name="system.description" class="bio-text">${s.description ?? ''}</textarea>
@@ -1249,6 +1286,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
         return `<div class="form-grid">
           ${this._f('Category', 'category', s.category, 'text', 'placeholder="Surveillance and Security"')}
           ${this._modRatingField(s)}
+          ${this._instructionField(s)}
           ${this._modForField(s)}
           ${this._mountField(s)}
           ${this._f('Quantity', 'quantity', s.quantity, 'number', 'min="0"')}
@@ -1490,6 +1528,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._f('Street Index', 'streetIndex', s.streetIndex)}
           ${this._bookPageField(s)}
         </div>
+        ${this._description(s.description)}
         ${this._notes(s.notes)}`;
 
       case 'vehiclemod':

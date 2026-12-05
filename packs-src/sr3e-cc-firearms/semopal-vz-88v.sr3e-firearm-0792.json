@@ -106,7 +106,8 @@
           }
         }
       ],
-      "recoilMod": 2
+      "recoilMod": 2,
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.22): An assault rifle: the standard burst/full-auto military and corporate long arm. Damage 8M; fires semi-automatic, burst fire, full-auto; holds 35(c); Concealability 2. Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Rifles). It carries a laser sight (−1). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "flags": {

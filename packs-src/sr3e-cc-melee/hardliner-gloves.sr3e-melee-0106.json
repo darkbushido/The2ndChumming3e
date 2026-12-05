@@ -19,7 +19,8 @@
       "bookPage": "cc.49",
       "notes": "",
       "hands": 0,
-      "legality": "8-C"
+      "legality": "8-C",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.49): Knuckle-duster gloves used with Unarmed Combat. An unarmed-combat aid worn on the hand. Damage (STR+1)M Stun; Concealability 9. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Unarmed Combat. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/melee-unarmed.svg"

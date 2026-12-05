@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0238",
     "name": "Spell Wall",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-mana.svg",
     "system": {
       "category": "Transformation",
       "type": "Mana",
@@ -14,7 +14,7 @@
       "target": "6",
       "bookPage": "mits.148",
       "damage": "",
-      "description": ""
+      "description": "<p><strong>What it does.</strong> Area version of Spell Shield: a dome with radius and height equal to caster's Magic in meters protecting everyone inside from spells cast from outside. Same TN bonus as Spell Shield: half successes, max Force. <em>· MitS p.148</em></p>\n<p><strong>How it resolves.</strong> <strong>Mana spell</strong> — affects living and magical beings only, never objects or machines. <strong>Range</strong>: Line of sight — anyone you can see — an area: radius Magic metres, widened or narrowed by withheld Sorcery dice, and it hits everyone inside, the caster too (SR3 p.181). Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against a flat 6. A living, unwilling target may resist; an object uses the Object Resistance Table, and the Force must be at least half that rating (SR3 p.182). Some entries set a threshold (SR3 p.196).</p>\n<p><strong>Duration.</strong> Sustained — it lasts only while the caster holds it: 🔒 Sustain it, and every test the caster makes is +2 TN per spell held (up to Sorcery spells at once). Drop it and the effect ends at once (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code (S): resist with Willpower against TN ⌊Force ÷ 2⌋; the Drain is Serious. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it.</p>"
     },
     "effects": []
   },

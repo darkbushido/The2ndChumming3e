@@ -3,7 +3,7 @@
 **Run 2026-09-02** against `Shadowrun 3e - Core Rules {FAN25000}.pdf` (real text layer, no OCR)
 and all 82 shipped packs. Book pages are **printed** pages; PDF page = book page + 2.
 
-Started because [TODO 86](../TODO.md#86) found a Little Black Book contact carrying a **flash-pak**
+Started because [TODO 86](../TODO-DONE.md#86) found a Little Black Book contact carrying a **flash-pak**
 that matched nothing in any pack. The question was whether that was one gap or a class of them.
 It is a class.
 

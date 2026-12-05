@@ -73,6 +73,10 @@ export async function run(t) {
       if (!tok.texture?.src?.startsWith(MODEL_DIR) || tok.width !== art.width || tok.height !== art.height) wrong.push(`${pack}: ${doc.name} (model picture)`);
       continue;
     }
+    if (doc.system?.vehicleType === 'drone' && /\/styles\/icons\/drone-\w+\.svg$/.test(doc.img)) {   // TODO 183: a drone's picture is its movement icon; the token keeps the art
+      if (tok.texture?.src !== art.img || tok.width !== art.width || tok.height !== art.height) wrong.push(`${pack}: ${doc.name} (drone token)`);
+      continue;
+    }
     if (doc.img !== art.img || tok.texture?.src !== art.img || tok.width !== art.width || tok.height !== art.height) wrong.push(`${pack}: ${doc.name}`);
     if (!existsSync(join(ROOT, doc.img.replace('systems/The2ndChumming3e/', '')))) wrong.push(`${doc.name}: ${doc.img} missing`);
   }

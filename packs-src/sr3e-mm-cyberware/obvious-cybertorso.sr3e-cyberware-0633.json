@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0633",
     "name": "Obvious Cybertorso",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-torso.svg",
     "system": {
       "cyberwareCategory": "Cyberlimbs",
       "essenceCost": 1.5,
@@ -18,7 +18,7 @@
       "bookPage": "mm.28",
       "grade": "Standard",
       "rating": null,
-      "description": "",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A whole replacement arm or leg (or part of one). \"Obvious\" ones are chrome and cheap; \"synthetic\" ones pass for flesh and cost more Essence-equivalent in nuyen. The limb has its own Strength, Quickness and Body and a capacity for built-in gear. <em>(M&amp;M p.28)</em></p><p><strong>In this system:</strong> Automated: Essence 1.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); it adds +1 Body to the character automatically while installed (the sheet's attribute totals show it); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
       "bonusBod": 1,
       "srcgName": "Obv. CyberTorso"
     },

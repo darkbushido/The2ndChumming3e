@@ -20,7 +20,8 @@
       "bookPage": "cc.10",
       "notes": "",
       "hands": 1,
-      "legality": "5-C"
+      "legality": "5-C",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.10): A shock baton with 12 charges, recovering one use per 5 minutes; a hit stuns the target. A club: blunt, usually Stun damage. Damage 8S Stun; Reach 1; Concealability 5. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Automated: a hit stuns the target for Power Combat Turns. By hand: counting charges. Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Clubs. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/melee-club.svg"

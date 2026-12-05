@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0009",
     "name": "Ram->",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-combat-physical.svg",
     "system": {
       "category": "Combat",
       "type": "Physical",
@@ -14,7 +14,7 @@
       "target": "OR",
       "bookPage": "mits.140",
       "damage": "",
-      "description": ""
+      "description": "<p><strong>What it does.</strong> Touch-range version of Wreck: Powerbolt-like damage against one specific type of inanimate object. Standard Powerbolt staging against the object type. A separate spell per object type. Resistance: Object's barrier/armor (OR). <em>· MitS p.140</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Touch — you must touch the subject (an unwilling one takes an Unarmed Combat Test first, SR3 p.178). Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against the Object Resistance Table — 3 natural, 5 manufactured, 8 high-tech, 10+ highly processed (SR3 p.182). Pick the Damage Level as you cast. The target resists with Body against TN = Force — no armour, no Combat Pool. Each 2 net successes stage the damage up one level; 0 net, no effect (SR3 p.191).</p>\n<p><strong>Duration.</strong> Instant — it happens this action and is over; what it did (damage, a knockdown) stays. Nothing to hold (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +1(DL-2): resist with Willpower against TN ⌊Force ÷ 2⌋ + 1; the Drain is the Damage Level you choose at the cast, lowered 2 steps. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. Each target gets a Resist Spell button; the card stages the damage and offers Assign Damage — the GM still ticks the boxes. Nothing is applied by itself.</p>"
     },
     "effects": []
   },

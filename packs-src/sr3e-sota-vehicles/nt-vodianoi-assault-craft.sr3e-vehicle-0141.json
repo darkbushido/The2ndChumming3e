@@ -12,7 +12,7 @@
       "availability": "25/25days",
       "bookPage": "sota.78",
       "seating": 7,
-      "notes": "EnviroSeal (Gas with Cabin Overpressure), Radar Absorbent Materials 1 (factored in), Electronics Port (with Rating 3 Radio), Thermal Baffles 1 (factored in), Small Turret (5 CF Ammo Bin), Medium Launch Control System, 8 Internal Missle Mounts | Seating: 1+2+2b+2b",
+      "notes": "EnviroSeal (Gas with Cabin Overpressure), Radar Absorbent Materials 1 (factored in), Electronics Port (with Rating 3 Radio), Thermal Baffles 1 (factored in), Small Turret (5 CF Ammo Bin), Medium Launch Control System, 8 Internal Missle Mounts | Seating: 1+2+2b+2b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SOTA 2063 p.78): A powered boat. As printed: Handling 4, Speed 150, Accel 10, Body 5, Armor 6, Signature 4, Autonav 3, Sensor 4, Cargo 26.5, Load 2375. Seats 7. Cost 489,600¥, availability 25/25days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

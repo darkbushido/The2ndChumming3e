@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0031",
     "name": "CAS Wandjina RPV",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/fixedwing-safety.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-fixedwing.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 119000,
@@ -13,7 +13,7 @@
       "seating": 0,
       "stallSpeed": 60,
       "bookPage": "r3.175",
-      "notes": "Remote-Control Interface, Rigger Adaptation, External Fixed Hardpoint, External Missle Mount | Alt-mode Speed/Accel: 60(500)/40",
+      "notes": "Remote-Control Interface, Rigger Adaptation, External Fixed Hardpoint, External Missle Mount | Alt-mode Speed/Accel: 60(500)/40\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.175): A drone — a remote-controlled or autonomous vehicle. As printed: Handling 5, Speed 500, Accel 40, Body 3, Armor 6, Signature 5, Pilot 4, Sensor 3, Cargo 1, Load 325. Cost 119,000¥, availability 12/12days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of a Driving Test (SR3 p.134), Body and Armor resist damage, Signature and Sensor feed the sensor tests, installed mods (Mods tab) raise the stats. By hand: who is controlling it (a rigger on the remote-control deck, or its own Pilot rating) and the damage track — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

@@ -288,7 +288,6 @@
       "bzdGEI8cxFXI6ZXI",
       "VxAelDz8Lim3mQ2b",
       "AJPZX1owi3oul1HB",
-      "o4guV6P87VswxhXV",
       "cl7qPVngHj9QD96q",
       "ejjKc1BtGIz6mqgZ",
       "6AWXtKYvg1llSnkl",
@@ -412,7 +411,7 @@
       "_id": "4RLQgROquDVjUO0C",
       "name": "Eyes, Thermographic",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -426,7 +425,7 @@
         "bookPage": "sr3.300",
         "grade": "Alpha",
         "rating": null,
-        "description": "Thermographic vision"
+        "description": "Thermographic vision\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -465,7 +464,7 @@
         "availability": "6/48hrs",
         "streetIndex": "1.5",
         "bookPage": "sr3.292",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): A detector or locator. The Rating is rolled against the thing it looks for (a chemical, a metal mass, a cyberware signature, a bug, a print): more successes give a clearer reading, and a better-hidden target needs a higher Rating.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "8P-U"
       },
       "effects": [],
@@ -534,6 +533,7 @@
             }
           }
         ],
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.277): A police taser with side-by-side heavy darts and an integral low-light scope; a dart on a 15 m wire, one top-mount accessory. A taser: a Stun weapon; a hit also stuns the target for a number of Combat Turns. Damage 10S Stun; fires single-shot; holds 4(m); Concealability 4. One hand.</p><p><strong>In this system:</strong> Automated: a hit stuns the target for Power Combat Turns. Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Tasers). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 4
@@ -591,7 +591,7 @@
       "_id": "6Pi4rS0nlgUln0yi",
       "name": "Ear Recorder",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.3,
@@ -605,7 +605,7 @@
         "bookPage": "sr3.299",
         "grade": "Alpha",
         "rating": null,
-        "description": "Record what is heard"
+        "description": "Record what is heard\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An ear implant that changes or protects hearing — dampening loud noise, amplifying or shifting frequencies, or recording what is heard. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.3 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -644,7 +644,7 @@
         "availability": "5/48hrs",
         "streetIndex": "2",
         "bookPage": "sr3.288",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.288): Tools for a Build/Repair skill. A kit lets a character work on the job, a shop works faster with a smaller target-number penalty, and a facility is the full setup. Each step up cuts the penalty and the time.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -734,7 +734,7 @@
       "_id": "9G0E35dS7dIhJkGs",
       "name": "Eyes, Cyber Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -748,7 +748,7 @@
         "bookPage": "sr3.300",
         "grade": "Alpha",
         "rating": null,
-        "description": "Holds .5 Essence of eye mods free of Essence cost — Cybereyes"
+        "description": "Holds .5 Essence of eye mods free of Essence cost\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); capacity 0.5; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div> — Cybereyes"
       },
       "effects": [],
       "folder": null,
@@ -809,11 +809,11 @@
     },
     "!actors.items!GyAG1uJ9OlPsZpbw.AJPZX1owi3oul1HB": {
       "_id": "AJPZX1owi3oul1HB",
-      "name": "Regular rounds (Walther Palm Pistol)",
+      "name": "EX Explosive rounds (Walther Palm Pistol)",
       "type": "ammunition",
-      "img": "systems/The2ndChumming3e/styles/icons/ammo-rounds-pistol.svg",
+      "img": "systems/The2ndChumming3e/styles/icons/ammo-rounds-pistol-exExplosive.svg",
       "system": {
-        "ammoType": "regular",
+        "ammoType": "exExplosive",
         "loadMechanism": "b",
         "countedIn": "rounds",
         "rounds": 13,
@@ -857,7 +857,7 @@
         "cost": 500,
         "streetIndex": "2",
         "bookPage": "sr3.284",
-        "notes": "",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Filters inhaled air and keeps gas or smoke out of the wearer's lungs.</p><p><strong>In this system:</strong> Automated: installed on armour (🔧 list) it changes the armour's Concealability, weight, cost and Availability by its own figures, and a protection against fire, cold, electricity or chemicals is a note for the GM on the soak card. By hand: the protective effect itself.</p></div>",
         "modFor": "armor",
         "legality": "Legal",
         "description": "<p>with Pressure Regulator</p>"
@@ -884,7 +884,7 @@
       "_id": "Bc1Yy09i3wCi5SAJ",
       "name": "Ear Dampener",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.1,
@@ -898,7 +898,7 @@
         "bookPage": "sr3.299",
         "grade": "Alpha",
         "rating": null,
-        "description": "Protect against loud/damaging sound"
+        "description": "Protect against loud/damaging sound\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An ear implant that changes or protects hearing — dampening loud noise, amplifying or shifting frequencies, or recording what is heard. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -926,7 +926,7 @@
       "_id": "BrA9pR4onA6fm8mA",
       "name": "Eyes, Camera",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.4,
@@ -940,7 +940,7 @@
         "bookPage": "sr3.300",
         "grade": "Alpha",
         "rating": null,
-        "description": "Take pictures"
+        "description": "Take pictures\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.4 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -998,12 +998,12 @@
       "_id": "Cm74nxRY4zTIDHVr",
       "name": "Datajack",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.2,
         "cost": 1000,
-        "availability": "0/0",
+        "availability": "Always",
         "streetIndex": 0.9,
         "legalCode": "Legal",
         "mods": "+1DJK",
@@ -1012,7 +1012,7 @@
         "bookPage": "sr3.298",
         "grade": "Alpha",
         "rating": null,
-        "description": ""
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> The brain's socket for chips and data: a datajack links to computers and decks by cable; a chipjack seats skill and knowsoft chips; memory stores data in the head (rated in megapulses); a data lock is the code that protects it. <em>(SR3 p.298)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); flag DJK is recorded for the GM; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1047,7 +1047,7 @@
         "availability": "Always",
         "streetIndex": "1",
         "bookPage": "sr3.287",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.287): Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. Ratings for computers and memory are in Mp.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1145,7 +1145,7 @@
       "_id": "G1UQPEfBL0pGZh7n",
       "name": "Eyes, Retinal Duplication",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,
@@ -1159,7 +1159,7 @@
         "bookPage": "sr3.300",
         "grade": "Alpha",
         "rating": 3,
-        "description": "",
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "srcgName": "Eyes, Ret Dup. [1]"
       },
       "effects": [],
@@ -1232,7 +1232,7 @@
         "cost": 1000,
         "streetIndex": "1",
         "bookPage": "sr3.284",
-        "notes": "",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Everyday clothing with no real protection (Ballistic 0 / Impact 0) — style or a status item. It can be worn under armour; armour mods on it are held to the low clothing limit.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1257,7 +1257,7 @@
       "_id": "MHjTChcBZEmtivx8",
       "name": "Eyes, Flare Compensation",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,
@@ -1271,7 +1271,7 @@
         "bookPage": "sr3.300",
         "grade": "Alpha",
         "rating": null,
-        "description": "Eliminate glare modifiers",
+        "description": "Eliminate glare modifiers\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "srcgName": "Eyes, Flare Comp"
       },
       "effects": [],
@@ -1311,7 +1311,7 @@
         "availability": "8/2wks",
         "streetIndex": "3",
         "bookPage": "sr3.294",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.294): Cracks keypad locks: a Rating-N sequencer works through a code of that strength, and a lock of higher Rating stands against it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "4P-V"
       },
       "effects": [],
@@ -1381,7 +1381,7 @@
         "availability": "6/8days",
         "streetIndex": "1.5",
         "bookPage": "sr3.292",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "6P-V"
       },
       "effects": [],
@@ -1417,7 +1417,7 @@
         "availability": "Always",
         "streetIndex": "1",
         "bookPage": "sr3.290",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.290): Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. The printed entry gives any numbers (Strength rating, depth, duration, Power).</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1442,7 +1442,7 @@
       "_id": "SoKf65dRZsyM7h7j",
       "name": "Radio",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-comm.svg",
       "system": {
         "cyberwareCategory": "Communications",
         "essenceCost": 0.75,
@@ -1514,7 +1514,7 @@
       "_id": "VlQ9WNVAsK6i87qu",
       "name": "Memory",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
       "system": {
         "cyberwareCategory": "Headware",
         "essenceCost": 0.5,
@@ -1528,7 +1528,7 @@
         "bookPage": "sr3.298",
         "grade": "Alpha",
         "rating": 150,
-        "description": "Headware Memory, 150 Mp"
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> The brain's socket for chips and data: a datajack links to computers and decks by cable; a chipjack seats skill and knowsoft chips; memory stores data in the head (rated in megapulses); a data lock is the code that protects it. <em>(SR3 p.298)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div> — Headware Memory, 150 Mp"
       },
       "effects": [],
       "folder": null,
@@ -1572,8 +1572,9 @@
         "smartgun": true,
         "laserSight": false,
         "legality": "10P-E",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.277): Over-under barrels with a switch that fires both as a short burst. A hold-out pistol: tiny, easy to hide, low Power. Damage 4L; fires single-shot; holds 2(b); Concealability 9. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Pistols). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
-        "loadedAmmoType": "regular",
+        "loadedAmmoType": "exExplosive",
         "loadedRounds": 2,
         "installed": []
       },
@@ -1599,7 +1600,7 @@
       "_id": "W5IP292l4T418mRK",
       "name": "Ear Hearing Amplification",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.2,
@@ -1613,7 +1614,7 @@
         "bookPage": "sr3.299",
         "grade": "Alpha",
         "rating": null,
-        "description": "Similar to shotgun microphone",
+        "description": "Similar to shotgun microphone\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An ear implant that changes or protects hearing — dampening loud noise, amplifying or shifting frequencies, or recording what is heard. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "srcgName": "Ear Hearing Amp"
       },
       "effects": [],
@@ -1652,7 +1653,8 @@
         "streetIndex": "2",
         "bookPage": "sr3.304",
         "notes": "",
-        "legality": "Legal"
+        "legality": "Legal",
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A slap patch — a drug applied through the skin by pressing it on. Its effect is on its entry, and it acts the turn it is applied. <em>(SR3 p.304)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked; the 🩹 Healing flow offers it where the book uses it (SR3 pp.125-129, 304-305) and rolls the medic's Biotech test against the First Aid Table — nothing applies until the buttons are clicked. By hand: everything else it does at the table — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1729,7 +1731,8 @@
         "bookPage": "sr3.275",
         "notes": "",
         "hands": 1,
-        "legality": "5-C"
+        "legality": "5-C",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 pp.275-276, p.124): A riot stick doing 6S Stun; a hit also stuns the target for turns equal to Power less half Impact armour and Body/Will successes, with +2 to its target numbers while stunned. A club: blunt, usually Stun damage. Damage 6S Stun; Reach 1; Concealability 4. Stun damage: resisted with Impact armour, and the Stun track fills.</p><p><strong>In this system:</strong> Automated: the stun on a hit. Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Clubs. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1797,7 +1800,7 @@
         "cost": 500,
         "streetIndex": "1",
         "bookPage": "sr3.284",
-        "notes": "<p>Secure Armored Clothing</p>",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Body armour: Ballistic 3 / Impact 0. Concealability 10. Ballistic counts against bullets and shrapnel, Impact against blows and falls.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -1897,7 +1900,7 @@
       "_id": "jkTuxlU2HKikvqxy",
       "name": "Smartlink",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.5,
@@ -1911,7 +1914,7 @@
         "bookPage": "sr3.302",
         "grade": "Alpha",
         "rating": null,
-        "description": "-2 to TNs for firing a Smartlinked weapon"
+        "description": "-2 to TNs for firing a Smartlinked weapon\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An internal smartgun link: with a smartgun, −2 to Firearms target numbers (a Smartlink-2 does a little more). It works only with a compatible gun. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -2019,7 +2022,7 @@
         "availability": "6/24hrs",
         "streetIndex": "2",
         "bookPage": "sr3.290",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.290): A detector or locator. The Rating is rolled against the thing it looks for (a chemical, a metal mass, a cyberware signature, a bug, a print): more successes give a clearer reading, and a better-hidden target needs a higher Rating.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -2044,7 +2047,7 @@
       "_id": "mNMmMkSqDCcEZz0V",
       "name": "Eyes, Low-Light",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.2,
@@ -2058,7 +2061,7 @@
         "bookPage": "sr3.300",
         "grade": "Alpha",
         "rating": null,
-        "description": "Low-light vision"
+        "description": "Low-light vision\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -2094,42 +2097,6 @@
         "description": "<p>200 MP</p>",
         "rating": null,
         "bookPage": "sr3.326"
-      },
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0
-      },
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "coreVersion": "14",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": null,
-        "createdTime": 1788537621572,
-        "modifiedTime": 1788537621572,
-        "lastModifiedBy": null
-      }
-    },
-    "!actors.items!GyAG1uJ9OlPsZpbw.o4guV6P87VswxhXV": {
-      "_id": "o4guV6P87VswxhXV",
-      "name": "EX Explosive rounds (Walther Palm Pistol)",
-      "type": "ammunition",
-      "img": "systems/The2ndChumming3e/styles/icons/ammo-rounds-pistol-exExplosive.svg",
-      "system": {
-        "ammoType": "exExplosive",
-        "loadMechanism": "b",
-        "countedIn": "rounds",
-        "rounds": 15,
-        "gunClass": "HOPist",
-        "reloads": 0,
-        "roundsPerReload": 0,
-        "cost": 0,
-        "weight": 0,
-        "bookPage": "sr3.326",
-        "notes": ""
       },
       "effects": [],
       "folder": null,
@@ -2223,7 +2190,7 @@
       "_id": "qatR4O3NS2jRhAuR",
       "name": "Cyberears",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
       "system": {
         "cyberwareCategory": "Earware",
         "essenceCost": 0.3,
@@ -2272,7 +2239,7 @@
         "availability": "6/72hrs",
         "streetIndex": "2",
         "bookPage": "sr3.292",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): A detector or locator. The Rating is rolled against the thing it looks for (a chemical, a metal mass, a cyberware signature, a bug, a print): more successes give a clearer reading, and a better-hidden target needs a higher Rating.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "8P-U"
       },
       "effects": [],
@@ -2316,7 +2283,8 @@
         "isAoE": true,
         "blast": "",
         "areaEffect": "Anyone facing it takes +4 to target numbers (+2 with flare compensation); it negates poor or no lighting modifiers but adds its own +2 from the strobing.",
-        "hands": 1
+        "hands": 1,
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): A blinding flash: +4 to the target numbers of anyone facing it (+2 with flare compensation); it also cancels bad-light modifiers while adding its own +2. A thrown grenade: it scatters if it misses, then blasts an area. Damage Special; Concealability 12.</p><p><strong>In this system:</strong> By hand: the blinding modifiers. Throw it from the sheet: a miss scatters first, then everyone inside the blast defends and resists; a grenade with no Damage Code (smoke, gas, flash) leaves a Region on the map. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -2374,7 +2342,7 @@
       "_id": "tSQ41IElssSb1Kb4",
       "name": "Boosted Reflexes",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.5,
@@ -2527,7 +2495,7 @@
         "availability": "4/36hrs",
         "streetIndex": "2",
         "bookPage": "sr3.295",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.295): Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. The printed entry gives any numbers (Strength rating, depth, duration, Power).</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "4P-U"
       },
       "effects": [],

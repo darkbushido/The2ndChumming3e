@@ -4,11 +4,11 @@
  * Rules (`scripts/data/action-economy.mjs`) from SR3 pp.105-108; the wiring source-level, since the
  * tracker and the roll flows cannot run without Foundry.
  */
-import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 import { ActionEconomy, ACTIONS } from '../scripts/data/action-economy.mjs';
 
 export const name = 'action-economy';
-const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
+const read = readSource;
 
 export async function run(t) {
   const E = ActionEconomy;
@@ -35,7 +35,7 @@ export async function run(t) {
   t.eq('the Simple ones of p.106-107',
     ['throwWeapon', 'insertClip', 'removeClip', 'readyWeapon', 'quickDraw', 'takeAim', 'observeInDetail'].map(k => ACTIONS[k].cost),
     Array(7).fill('simple'));
-  t.ok('every action cites its page', Object.values(ACTIONS).every(a => /^(SR3 p\.10[5-8]|MDF p\.8)$/.test(a.page)));
+  t.ok('every action cites its page', Object.values(ACTIONS).every(a => /^(SR3 p\.10[5-8]|MDF p\.8|SR3 p\.15[67])$/.test(a.page)));
   t.ok('nothing reactive is in the table — dodge, soak, resistance cost the defender nothing',
     !Object.keys(ACTIONS).some(k => /dodge|soak|resist|defen|initiative/i.test(k)));
 
@@ -90,6 +90,23 @@ export async function run(t) {
   const item = read('scripts/documents/SR3EItem.js');
   const main = read('scripts/sr3e.js');
   const led  = read('scripts/SR3EActionLedger.js');
+  // TODO 350: activeFor searched only game.combat (the combat THIS client views) — a player viewing another
+  // encounter had every action silently uncharged. With no combat given it now tries every started combat.
+  {
+    const { SR3EActionLedger } = await import('../scripts/SR3EActionLedger.js');
+    const actor = { id: 'A1', isToken: false };
+    const cbt = { actorId: 'A1' };
+    const ours = { started: true, combatant: cbt };
+    const other = { started: true, combatant: { actorId: 'B2' } };
+    const was = globalThis.game;
+    globalThis.game = { combat: other, combats: { contents: [other, ours] } };
+    try {
+      t.is('the acting combatant is found in a combat this client is not viewing (TODO 350)', SR3EActionLedger.activeFor(actor), cbt);
+      globalThis.game = { combat: other, combats: { contents: [other] } };
+      t.is('…and nobody when it is not their phase anywhere', SR3EActionLedger.activeFor(actor), null);
+      t.is('an explicit combat is still the only one asked', SR3EActionLedger.activeFor(actor, other), null);
+    } finally { globalThis.game = was; }
+  }
   const summ = read('scripts/documents/SR3ESpiritSummoning.js');
   t.ok('the old GM-local Map is gone', !/_actionTracker/.test(main));
   t.ok('the tracker renders for everyone (no isGM gate around it)', /SR3EActionLedger\.renderTracker\(combat, el\);/.test(main));
@@ -120,6 +137,11 @@ export async function run(t) {
     /_onToggleReady[\s\S]{0,400}if \(now\) game\.sr3e\.SR3EActionLedger\?\.begin\(this\.actor\);[\s\S]{0,200}if \(now\) game\.sr3e\.SR3EActionLedger\?\.charge\(this\.actor, 'readyWeapon'/.test(sheet));
   const charges = ['useSkill', 'meleeAttack', 'castSpell', 'fireVehicleWeapon', 'readyWeapon', 'removeClip', 'insertClip', 'reloadFirearm'];
   t.eq('every flow charges its action', charges.filter(k => !new RegExp(`charge\\([^)]*'${k}'`).test(item)), []);
+  // TODO 340: with ammunition tracking off, reload() returned before it charged anything.
+  const reloadSrc = item.slice(item.indexOf('    if (!trackOn) {'), item.indexOf('  async unload() {'));
+  t.ok('a reload with ammunition tracking OFF still charges its actions (TODO 340)',
+    /if \(!trackOn\) \{[\s\S]{0,400}SR3EItem\._chargeReload\(actor, this, ammo\.system, Math\.max\(0, magSize - \(current\.rounds \|\| 0\)\), gunMech\);[\s\S]{0,120}return;/.test(reloadSrc));
+  t.ok('…and with tracking on, for what was actually taken', /SR3EItem\._chargeReload\(actor, this, ammo\.system, plan\.taken, gunMech\)/.test(reloadSrc));
   t.ok('firearms are charged by fire mode, thrown weapons as Throw Weapon',
     /_isConsumable\(\) \? 'throwWeapon' : game\.sr3e\.SR3EActionLedger\.rules\.fireAction\(fireModeResult\?\.mode\)/.test(item));
   t.ok('only NATURE spirits are a Complex Action (elementals take hours)', /spiritDef\.category === 'nature'\) game\.sr3e\.SR3EActionLedger\?\.charge\(conjurer, 'summonSpirit'/.test(summ));

@@ -18,7 +18,7 @@
       ],
       "specialAbilities": [],
       "woundValue": 0,
-      "notes": "<p>Standard combat agent. Moderate Overload attack. Multiplier 4, 64 Mp.</p><p>The go-to cheap combatant. Reliable Cybercombat pool + moderate Overload damage is enough for most White and Blue-tier targets.</p>"
+      "notes": "<p>Standard combat agent. Moderate Overload attack. Multiplier 4, 64 Mp.</p><p>The go-to cheap combatant. Reliable Cybercombat pool + moderate Overload damage is enough for most White and Blue-tier targets.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.40): An autonomous Matrix Defragged agent at Rating 4, sample tier Green; utilities: Attack: Moderate (Overload). Its Mp size is Rating² × its Final Multiplier (MDF p.40).</p><p><strong>In this system:</strong> Automated: a Matrix Defragged agent actor — it takes part in the Matrix tracker, and cybercombat and Matrix actions use its Rating. By hand: choosing what it does each turn and any special ability.</p></div>"
     },
     "items": [],
     "effects": []

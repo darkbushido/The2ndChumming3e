@@ -22,7 +22,8 @@
       "isAoE": true,
       "blast": "",
       "areaEffect": "Anyone facing it takes +4 to target numbers (+2 with flare compensation); it negates poor or no lighting modifiers but adds its own +2 from the strobing.",
-      "hands": 1
+      "hands": 1,
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): A blinding flash: +4 to the target numbers of anyone facing it (+2 with flare compensation); it also cancels bad-light modifiers while adding its own +2. A thrown grenade: it scatters if it misses, then blasts an area. Damage Special; Concealability 12.</p><p><strong>In this system:</strong> By hand: the blinding modifiers. Throw it from the sheet: a miss scatters first, then everyone inside the blast defends and resists; a grenade with no Damage Code (smoke, gas, flash) leaves a Region on the map. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "flags": {

@@ -15,7 +15,8 @@
       "availability": "GM",
       "streetIndex": "GM",
       "bookPage": "r3.88",
-      "notes": ""
+      "notes": "",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (R3R p.88): A remote autoloader firing high-explosive shells with naval damage (the N in its code); 7 weapon slots; 1 CF holds 25 shells. A vehicle-mounted light naval gun: Damage 8LN; mode SA; 500 rounds/charges; 250 kg. Damage Codes with a D or (AV) are scaled for vehicles and structures.</p><p><strong>In this system:</strong> Fit it to a vehicle on its mount (the weapon links to the mount's recoil handling); the gunner or rigger rolls from the vehicle sheet. It keeps its own AV box in the vehicle damage dialog and has no clip/reload — the GM tracks ammunition. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

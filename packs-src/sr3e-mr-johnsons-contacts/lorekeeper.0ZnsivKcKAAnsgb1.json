@@ -378,7 +378,7 @@
       "_id": "1udD5GOj0HR9ebTe",
       "name": "Silence (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-physical.svg",
       "system": {
         "category": "Illusion",
         "type": "Physical",
@@ -413,7 +413,7 @@
     "!actors.items!0ZnsivKcKAAnsgb1.2cf4ea70fb222c8c": {
       "name": "Lock (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-telekinetic-physical.svg",
       "system": {
         "category": "Telekinetic",
         "type": "Physical",
@@ -521,7 +521,7 @@
       "_id": "6NFbQAlUYGjbeqxI",
       "name": "Clairaudience (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -697,7 +697,7 @@
       "_id": "CPTYR1AnwfGhkDKu",
       "name": "Clairvoyance (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -765,7 +765,7 @@
       "_id": "F0P4HHfhkEBzwrfw",
       "name": "Detect Magic (F6)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -833,7 +833,7 @@
       "_id": "VEPMSKLyXdbasTtd",
       "name": "Magic Fingers (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-telekinetic-physical.svg",
       "system": {
         "category": "Telekinetic",
         "type": "Physical",
@@ -1049,7 +1049,7 @@
       "_id": "h9ndt1lFCROBdB9z",
       "name": "Catalog (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-physical.svg",
       "system": {
         "category": "Detection",
         "type": "Physical",
@@ -1085,7 +1085,7 @@
       "_id": "nRDQXACakJrL7itp",
       "name": "Analyze Magic (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",

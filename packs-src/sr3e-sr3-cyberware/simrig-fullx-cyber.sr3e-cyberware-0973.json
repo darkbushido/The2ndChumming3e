@@ -4,13 +4,13 @@
     "_id": "sr3e-cyberware-0973",
     "name": "Simrig FullX Cyber",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
     "system": {
       "cyberwareCategory": "Rigger",
       "essenceCost": 2,
       "cost": 500000,
       "availability": "6/12 days",
-      "streetIndex": 2,
+      "streetIndex": 3,
       "legalCode": "Legal",
       "mods": "",
       "capacity": 0,
@@ -18,7 +18,7 @@
       "bookPage": "sr3.302",
       "grade": "Standard",
       "rating": null,
-      "description": ""
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A simsense rig records or plays full sensory simsense, and lets its owner feel a recording or a rigged vehicle's view. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
     },
     "effects": []
   },

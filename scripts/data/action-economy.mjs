@@ -40,6 +40,12 @@ export const ACTIONS = {
   observeInDetail:   { cost: 'simple',  label: 'Observe in Detail',            page: 'SR3 p.106' },
   changeGunMode:     { cost: 'simple',  label: 'Change Gun Mode',              page: 'SR3 p.106' },
   dropObject:        { cost: 'free',    label: 'Drop Object',                  page: 'SR3 p.105' },
+  // A rigger's actions with a remote-control deck — SR3 p.156-157 (TODO 231; `DECK_ACTIONS` in drone-network.mjs)
+  droneFreeAction:   { cost: 'free',    label: 'Deck Free Action',             page: 'SR3 p.156' },
+  droneAffiliate:    { cost: 'simple',  label: 'Affiliate/Disaffiliate Drone', page: 'SR3 p.156' },
+  droneJump:         { cost: 'simple',  label: 'Jump In / Captain’s Chair',   page: 'SR3 p.157' },
+  droneCommand:      { cost: 'complex', label: 'Issue a Drone Command',        page: 'SR3 p.157' },
+  droneObserveSecondary: { cost: 'complex', label: 'Observe Through a Secondary Drone', page: 'SR3 p.157' },
   // The GM's own marks on the tracker — an action the system did not see.
   simpleAction:      { cost: 'simple',  label: 'Simple Action',                page: 'SR3 p.105' },
   complexAction:     { cost: 'complex', label: 'Complex Action',               page: 'SR3 p.107' },

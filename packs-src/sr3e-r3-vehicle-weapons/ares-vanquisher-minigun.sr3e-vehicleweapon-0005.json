@@ -15,7 +15,8 @@
       "availability": "18/28days",
       "streetIndex": "3.5",
       "bookPage": "r3.89",
-      "notes": ""
+      "notes": "",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (R3R pp.89, 91): Needs a Turn to spin up; fires a fixed 15 rounds per Complex Action; the hardpoint cancels the heavy-weapon double recoil; counts as an HMG; vehicle mounts only. A vehicle-mounted hmg: Damage 10S; mode FA; Belt rounds/charges; 45 kg. Damage Codes with a D or (AV) are scaled for vehicles and structures.</p><p><strong>In this system:</strong> Fit it to a vehicle on its mount (the weapon links to the mount's recoil handling); the gunner or rigger rolls from the vehicle sheet. It keeps its own AV box in the vehicle damage dialog and has no clip/reload — the GM tracks ammunition. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

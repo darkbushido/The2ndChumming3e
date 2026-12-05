@@ -2,6 +2,7 @@ import { Purchasing } from './data/purchasing.mjs';
 import { GearSearch } from './data/gear-search.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
 import { ModRatings } from './data/mod-ratings.mjs';
+import { VirtualInstructor } from './data/virtual-instructor.mjs';
 import { Legality } from './data/legality.mjs';
 import { AmmoShop } from './data/ammo-shop.mjs';
 import { MiniGrenade } from './data/mini-grenade.mjs';
@@ -149,9 +150,6 @@ export const SR3EPurchase = {
     const crit = gun ? SR3EPurchase.ammoCriteria(gun) : null;
     const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-    const avail = Purchasing.parseAvailability(item?.system?.availability ?? '');
-    const index = Number(item?.system?.streetIndex) || 1;
-    const cost  = Number(item?.system?.cost) || 0;
     let   type  = item?.type ?? 'gear';   // a search hit or a drop changes it
     let   picked = null;                  // the item the search or a drop chose, over the row's
     let   misfit = false;                 // a drop on a gun's 🛒 Buy ammo that the gun cannot load — not stamped
@@ -159,11 +157,22 @@ export const SR3EPurchase = {
     const rowEntry = item ? { ...GearSearch.fields(item), levels: ModRatings.levelsFor(item, SR3EPurchase.bookAllowed), levelUnit: ModRatings.unitOf(item), rating: Number(item.system?.rating) || null } : null;
     let   levelEntry = rowEntry?.levels ? rowEntry : null;
     let   level = levelEntry ? GearSearch.startLevel(levelEntry) : null;
+    // ⚠ The opening numbers are the STARTING LEVEL's, not the item's base row (TODO 319: a Forged Credstick [4]
+    // bought from its row opened on Level 4 at Level 1's ¥1,000).
+    const start = GearSearch.openingFields(item, levelEntry, level);
+    const avail = start.avail;
+    const index = start.index;
+    const cost  = start.cost;
     // Legal gear needs no contact (SR3 p.273): the dialog opens on "at the store" for a Legal or "Always" item, and
     // through a contact otherwise — either way both are offered (reported 2026-10-25; warn, never refuse).
     const startLegal = rowEntry ? (Legality.of(item) || '') : '';
+    // TODO 317 (ruled 2026-12-04): the PLAYER never picks — each line is routed by its code (`Legality.route`), a
+    // mixed cart is split into a store sale and a contact's search. Only the GM sees the store/contact radio, and
+    // ticking it overrides the routing for the whole cart (warn, never refuse).
+    const isGM = !!game.user?.isGM;
     let   storeMode = Legality.storeByDefault(startLegal) || avail.always;
-    let   howTouched = false;   // once the buyer picks, a search or a drop no longer flips it
+    let   howTouched = false;   // once the GM picks, the routing stops following the codes
+    let   curAlways = !!avail.always;   // the form's item is "Always" available — a store line whatever its code
     const levelOptions = e => Object.keys(e?.levels ?? {}).map(Number).sort((a, b) => a - b)
       .map(l => `<option value="${l}"${l === level ? ' selected' : ''}>${l}${e?.levelUnit ? ` ${e.levelUnit}` : ''}</option>`).join('');
 
@@ -190,6 +199,10 @@ export const SR3EPurchase = {
     // The cart (TODO 285): lines added with ➕, each { name, cost (of ONE), quantity, index, tn, time, unit, … }.
     // 🔧 A modded item (TODO 283) arrives as one line already in the cart.
     const cart = [...lines];
+    // A Virtual Instructor chip's Instruction rating (TODO 352): its row shows only for a chip; null otherwise.
+    const isChipEntry = e => VirtualInstructor.isChip({ type: e?.type, name: e?.name });
+    const viInstr = el => (el.querySelector('#sr-buy-instr-row')?.style.display === 'none' ? null
+      : Math.max(0, Math.trunc(Number(el.querySelector('#sr-buy-instr')?.value) || 0)));
     const readLine = el => {
       const n = id => Number(el.querySelector(id)?.value) || 0;
       const lvl = el.querySelector('#sr-buy-level-row')?.style.display === 'none' ? null : (Number(el.querySelector('#sr-buy-level')?.value) || null);
@@ -197,15 +210,18 @@ export const SR3EPurchase = {
       if (lvl && !/\]\s*$/.test(name)) name = `${name} [${lvl}]`;
       return { name, cost: n('#sr-buy-cost'), quantity: Cart.qty(n('#sr-buy-qty')), index: n('#sr-buy-index') || 1,
         tn: n('#sr-buy-tn'), time: n('#sr-buy-time'), unit: el.querySelector('#sr-buy-unit')?.value || 'day',
-        itemUuid: picked?.uuid || item?.uuid || '', level: lvl, gunClass: crit && !misfit ? crit.gunClass : '',
-        legality: el.querySelector('#sr-buy-legality')?.value?.trim() ?? '' };
+        itemUuid: picked?.uuid || item?.uuid || '', level: lvl, instruction: viInstr(el), gunClass: crit && !misfit ? crit.gunClass : '',
+        legality: el.querySelector('#sr-buy-legality')?.value?.trim() ?? '', always: curAlways };
     };
+    const override = () => (howTouched ? (storeMode ? 'store' : 'contact') : '');
 
     let result = null;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${actor.name}: buy ${gun ? `ammunition for ${gun.name}` : item ? item.name : 'gear'} (${Purchasing.PAGE})` },
       content: `
-        <div style="display:flex;flex-direction:column;gap:2px;margin-bottom:6px;font-size:12px">
+        <div id="sr-buy-route" style="font-size:12px;margin-bottom:6px"></div>
+        <div id="sr-buy-how" style="display:${isGM ? 'flex' : 'none'};flex-direction:column;gap:2px;margin-bottom:6px;font-size:12px">
+          <span style="font-size:11px;color:var(--sr-muted)">GM: overrule the routing for the whole cart</span>
           <label><input type="radio" name="sr-buy-how" value="store"${storeMode ? ' checked' : ''}/>
             🏪 <strong>At the store</strong> — list price, no roll, no contact (SR3 p.273)</label>
           <label><input type="radio" name="sr-buy-how" value="contact"${storeMode ? '' : ' checked'}/>
@@ -225,6 +241,10 @@ export const SR3EPurchase = {
         <label id="sr-buy-level-row" style="display:${levelEntry ? 'block' : 'none'};margin-bottom:6px">Level
           <select id="sr-buy-level" style="width:80px">${levelEntry ? levelOptions(levelEntry) : ''}</select>
           <span style="font-size:11px;color:var(--sr-muted)"> — each level has its own price and availability</span>
+        </label>
+        <label id="sr-buy-instr-row" style="display:${isChipEntry(levelEntry) ? 'block' : 'none'};margin-bottom:6px">Instruction
+          <input type="number" id="sr-buy-instr" min="0" step="1" style="width:60px" value="${item && isChipEntry(levelEntry) ? VirtualInstructor.instructionOf({ system: { ...item.system, rating: level } }) : VirtualInstructor.instructionFor(level ?? 1)}"/>
+          <span style="font-size:11px;color:var(--sr-muted)"> — skill (Level) + Instruction sets the chip's Mp, price and Availability (SR3 p.95, p.296)</span>
         </label>
         ${crit ? `<p id="sr-buy-forgun" style="font-size:12px;margin:0 0 6px">${esc(AmmoShop.describe(gun.name, crit))}
           <span style="color:var(--sr-muted);font-size:11px">— only what it loads is listed; the box is stamped for it.</span></p>` : ''}
@@ -296,6 +316,7 @@ export const SR3EPurchase = {
             const lines = [...cart, ...(here.name !== 'gear' || !cart.length ? [here] : [])];
             result = {
               lines,
+              route: Legality.route(lines, override()),
               name: el.querySelector('#sr-buy-name')?.value || 'gear',
               tn: n('#sr-buy-tn'), time: n('#sr-buy-time'),
               unit: el.querySelector('#sr-buy-unit')?.value || 'day',
@@ -304,6 +325,7 @@ export const SR3EPurchase = {
               contactId: el.querySelector('#sr-buy-contact')?.value || '',
               itemUuid: picked?.uuid || item?.uuid || '',
               level: el.querySelector('#sr-buy-level-row')?.style.display === 'none' ? null : (Number(el.querySelector('#sr-buy-level')?.value) || null),
+              instruction: viInstr(el),
               how: storeMode ? 'store' : 'contact',
               legality: el.querySelector('#sr-buy-legality')?.value?.trim() ?? '',
               // stamped on the box (`AmmoShop.stamp`) — bought from the gun, unless a drop it cannot load
@@ -322,10 +344,21 @@ export const SR3EPurchase = {
         const legalNote = el.querySelector('#sr-buy-legal-note');
         const okBtn = el.querySelector('button[data-action="ok"]');
         const cartEl = el.querySelector('#sr-buy-cart');
+        const routeEl = el.querySelector('#sr-buy-route');
+        const routeNow = () => Legality.route([...cart, readLine(el)], override());
         const showHow = () => {
-          for (const x of el.querySelectorAll('.sr-buy-contact-only')) x.style.display = storeMode ? 'none' : '';
-          for (const r of el.querySelectorAll('input[name="sr-buy-how"]')) r.checked = r.value === (storeMode ? 'store' : 'contact');
-          if (okBtn) okBtn.textContent = storeMode ? 'Buy at the store' : 'Find a source';
+          const r = routeNow();
+          const anyContact = r.contact.length > 0, anyStore = r.store.length > 0;
+          if (!howTouched) storeMode = !anyContact;
+          for (const x of el.querySelectorAll('.sr-buy-contact-only')) x.style.display = anyContact ? '' : 'none';
+          for (const b of el.querySelectorAll('input[name="sr-buy-how"]')) b.checked = b.value === (storeMode ? 'store' : 'contact');
+          if (okBtn) okBtn.textContent = anyContact && anyStore ? 'Buy & find a source' : anyContact ? 'Find a source' : 'Buy at the store';
+          if (routeEl) {
+            routeEl.innerHTML = anyContact && anyStore
+              ? `🏪 <strong>${r.store.length} at the store</strong> (legal, list price) · 🤝 <strong>${r.contact.length} through a contact</strong> — two purchases (SR3 pp.272-273)`
+              : anyContact ? '🤝 <strong>Through a contact</strong> — not sold openly: Etiquette vs Availability, then haggle (SR3 pp.272-273)'
+                : '🏪 <strong>At the store</strong> — legal: list price, no roll, no contact (SR3 p.273)';
+          }
         };
         const sync = () => {
           if (legalNote) {
@@ -334,6 +367,7 @@ export const SR3EPurchase = {
             // Warn, never refuse: a restricted item can still be bought at the store — the GM rules on the permit.
             legalNote.style.color = storeMode && k.status !== 'legal' ? 'var(--sr-amber)' : 'var(--sr-muted)';
           }
+          showHow();   // a typed code, a new cart line or a removed one can re-route the purchase
           const chosen = cons.find(c => c.id === con?.value);
           const a = chosen ? Purchasing.affinity(chosen.archetype, type) : { rating: 'unknown', note: '' };
           if (aff) {
@@ -354,7 +388,8 @@ export const SR3EPurchase = {
               <a class="sr-buy-cart-x" data-i="${i}" title="Remove">✕</a></div>`).join('')
               + (cart.length ? '<div style="color:var(--sr-muted);font-size:11px">…plus the item in the form, if named. Through a contact: one Etiquette Test against the slowest item.</div>' : '');
           }
-          if (pre && storeMode) {
+          const split = routeNow();
+          if (pre && !split.contact.length) {
             const list = Cart.storePrice(lot, { metatype: actor.system?.metatype });
             pre.textContent = `List price ¥${list.total.toLocaleString('en-US')}`
               + (list.surcharge ? ` (includes +${Math.round(list.surchargeRate * 100)}% ${actor.system?.metatype})` : '')
@@ -363,6 +398,10 @@ export const SR3EPurchase = {
             pre.textContent = `TN ${lotCut.tn} · base time ${Purchasing.formatTime(lotCut.baseTime, slow.unit)}`
               + (cart.length ? '' : ` · Street Index ${cut.streetIndex}`) + ` · asking ¥${ask.total.toLocaleString('en-US')}`
               + (ask.surcharge ? ` (includes +${Math.round(ask.surchargeRate * 100)}% ${actor.system?.metatype})` : '');
+            if (split.store.length) {
+              const list = Cart.storePrice(split.store, { metatype: actor.system?.metatype });
+              pre.textContent += ` · and ¥${list.total.toLocaleString('en-US')} at the store for the legal ${split.store.length === 1 ? 'item' : 'items'}`;
+            }
           }
         };
         // ── Find the item: search the allowed gear packs' indexes, or drop one (TODO 154) ──
@@ -374,12 +413,24 @@ export const SR3EPurchase = {
           level = levelEntry ? (f.level ?? GearSearch.startLevel(levelEntry)) : null;
           if (levelRow) levelRow.style.display = levelEntry ? 'block' : 'none';
           if (levelSel) levelSel.innerHTML = levelEntry ? levelOptions(levelEntry) : '';
+          const instrRow = el.querySelector('#sr-buy-instr-row');
+          if (instrRow) instrRow.style.display = isChipEntry(levelEntry) ? 'block' : 'none';
+          const instrIn = el.querySelector('#sr-buy-instr');
+          if (instrIn && isChipEntry(levelEntry)) instrIn.value = VirtualInstructor.instructionFor(level ?? 1);
         };
+        // A chip's price and Availability from the Level and Instruction (TODO 352, SR3 p.95, p.296).
+        const viReprice = () => {
+          if (!isChipEntry(levelEntry)) return;
+          const v = VirtualInstructor.price({ skill: Number(el.querySelector('#sr-buy-level')?.value) || 1, instruction: viInstr(el) ?? 0 });
+          const a = Purchasing.parseAvailability(v.availability);
+          set('#sr-buy-cost', v.cost); set('#sr-buy-tn', a.tn); set('#sr-buy-time', a.time); set('#sr-buy-unit', a.unit);
+          sync();
+        };
+        el.querySelector('#sr-buy-instr')?.addEventListener('change', viReprice);
         const take = f => {
-          picked = f; type = f.type; misfit = false;   // a drop re-checks after this
+          picked = f; type = f.type; misfit = false; curAlways = !!f.always;   // a drop re-checks after this
           showLevels(f);
           if (legalIn) legalIn.value = f.legality ?? '';
-          if (!howTouched) { storeMode = Legality.storeByDefault(f.legality) || !!f.always; showHow(); }
           set('#sr-buy-name', f.name); set('#sr-buy-tn', f.tn); set('#sr-buy-time', f.time);
           set('#sr-buy-unit', f.unit); set('#sr-buy-cost', f.cost); set('#sr-buy-index', f.index);
           const note = el.querySelector('#sr-buy-avail-note');
@@ -437,7 +488,7 @@ export const SR3EPurchase = {
           const l = readLine(el);
           if (l.name === 'gear' && !l.cost) { ui.notifications.warn('Pick or name an item first.'); return; }
           cart.push(l);
-          picked = null; showLevels(null);
+          picked = null; curAlways = false; showLevels(null);
           set('#sr-buy-name', ''); set('#sr-buy-qty', 1); set('#sr-buy-cost', 0);
           sync();
         });
@@ -459,10 +510,11 @@ export const SR3EPurchase = {
           const note = el.querySelector('#sr-buy-avail-note');
           if (note) note.innerHTML = availNote(f.always, f.unknown);
           sync();
+          viReprice();
         });
         el.querySelector('#sr-buy-supplies')?.addEventListener('click', ev => {
           ev.preventDefault();
-          picked = null;   // supplies refill a medkit; they are not a catalogue item
+          picked = null; curAlways = false;   // supplies refill a medkit; they are not a catalogue item
           showLevels(null);
           set('#sr-buy-name', supplies.name);
           set('#sr-buy-tn', suppliesAvail.tn);
@@ -486,14 +538,18 @@ export const SR3EPurchase = {
     });
     if (!result) return;
 
+    // TODO 317: the legal lines are a store sale, the rest a contact's search — two purchases when the cart is mixed.
+    const { store, contact } = result.route ?? Legality.route(result.lines, result.how);
     // 🏪 At the store (SR3 p.273): no roll — straight to a card with the list price and 💴 Pay.
-    if (result.how === 'store') return SR3EPurchase.atStore(actor, result);
+    if (store.length) await SR3EPurchase.atStore(actor, { ...result, how: 'store', lines: store });
+    if (!contact.length) return;
 
     // One Etiquette Test against the slowest item in the lot (ruled 2026-11-07, TODO 285).
-    const slow = Cart.slowest(result.lines);
+    const slow = Cart.slowest(contact);
     const cut = Purchasing.reduceAvailability(slow, 1, result.reduce);
-    const name = Cart.summary(result.lines);
-    const ctx = { ...result, ...cut, unit: slow.unit, name, buyerId: actor.id };
+    const name = Cart.summary(contact);
+    const { route: _route, ...rest } = result;
+    const ctx = { ...rest, how: 'contact', lines: contact, ...cut, unit: slow.unit, name, buyerId: actor.id };
 
     // ⚠ Through `rollThen`, so the 6s are a 💥 click and the result waits for them — Availability
     //   target numbers routinely exceed 6, which is exactly when explosions matter.
@@ -563,6 +619,7 @@ export const SR3EPurchase = {
       return;
     }
 
+    const advance = Purchasing.advanceDue(lines, siOf);
     const order = Orders.payMode(game.sr3e.SR3EOrders.mode(), { store: false }) === 'order';
     const payload = JSON.stringify({ ...ctx, price: ask.total, successes: res?.successes ?? 0, order })
       .replace(/'/g, '&#39;');
@@ -578,6 +635,8 @@ export const SR3EPurchase = {
         <div class="sr-roll-meta">Asking <strong>¥${ask.total.toLocaleString('en-US')}</strong>
           (${priced}${
             ask.surcharge ? `, +${Math.round(ask.surchargeRate * 100)}% ${esc(actor.system?.metatype)}` : ''})</div>
+        ${advance.due ? `<div class="sr-roll-meta" style="color:var(--sr-amber)">💳 <strong>¥${advance.due.toLocaleString('en-US')}</strong> is paid up front, before the work starts —
+          ${advance.items.map(i => `half of the ${esc(i.name)} (${i.page})`).join('; ')}. The rest at delivery.</div>` : ''}
         <div class="sr-soak-action">
           <button class="sr-buy-negotiate-btn" data-payload='${payload}'>🤝 Negotiate the price</button>
           ${SR3EPurchase.moneyButton(payload, ask.total, order)}
@@ -748,6 +807,8 @@ export const SR3EPurchase = {
       delete data._id;
       // The picked level's rating and printed numbers; the price paid is the deal's, not the table's.
       if (line.level) data = ModRatings.withLevel(data, line.level);
+      // A Virtual Instructor chip at the Instruction picked in the dialog (TODO 352).
+      if (line.instruction != null && VirtualInstructor.isChip(data)) data = VirtualInstructor.withInstruction(data, line.instruction);
       // Bought from a gun's sheet: the box is stamped with that gun's class, while it states none (SR3 p.279).
       const cls = data.type === 'ammunition' ? AmmoShop.stamp(data.system, { gunClass: line.gunClass }) : null;
       if (cls) data.system = { ...data.system, gunClass: cls };

@@ -13,7 +13,7 @@
       "bookPage": "r3.178",
       "seating": 204,
       "stallSpeed": 125,
-      "notes": "6 Partial Basic Living Amenities | Alt-mode Speed/Accel: 125(2500)/60",
+      "notes": "6 Partial Basic Living Amenities | Alt-mode Speed/Accel: 125(2500)/60\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.178): A wheeled road vehicle (car, truck or van). As printed: Handling 6, Speed 2500, Accel 60, Body 10, Armor 0, Signature 2, Autonav 4, Sensor 3, Cargo 250, Load 15000. Seats 204. Cost 8,275,000¥, availability NA.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

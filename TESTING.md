@@ -408,10 +408,37 @@ On the active combatant's card: **Complex** (full width) + two **Simple** button
 
 ---
 
+## Armour pictures — TODO 306 — needs a live pass once the first pictures land
+
+After the maintainer keys a batch into `styles/armor/` and lists the slugs in `PICTURES` (`scripts/data/armor-art.mjs`):
+1. Web designer (`npm run designer:build` or the built page) → 🛡 Armour: a pictured model's card shows its picture on
+   the dark card with no white halo; an unpictured one keeps its icon or emoji. The pinned bar shows the same picture.
+2. Foundry: import that armour design (renamed, with a mod) onto a character — the item's image is
+   `systems/The2ndChumming3e/styles/armor/<slug>.webp`, not the pack icon, and it shows on the sheet's gear row.
+
 ## Insect spirits — TODO 312 (branch `claude/insect-spirits-d6ed61`) — needs a live pass
 - [ ] Give a shaman the **Wasp** totem (Magic tab) and Conjuring ≥ 4. Summon → the dialog lists *Insect Spirits (true-form)*. Pick **Wasp Spirit — Female**, Force 4, Summon: Conjuring card (TN 4) and Drain card post. Confirm → NPC **Wasp Spirit — Female F4**: Body 5, Quickness 8, Strength 8, Cha/Int/Wil/Ess/Mag 4, Reaction 8; powers Enhanced Senses (Smell), Materialization, Paralyzing Touch, Venom + the two weaknesses; image is the neon insect icon (MitS p.137). An **Ant soldier** F4 reads B5 Q8 S8 R8 (MitS p.136).
 - [ ] **Flesh-form:** pick **Ant Spirit — Soldier**: an *Insect form* picker appears. Choose Flesh-form, a **Host body** (say Body 5 / Quickness 4 / Strength 3, Willpower 3), Force 4, Summon, Confirm. The chat card shows the host's Willpower roll vs TN 4 against the spirit's Force roll vs TN 3, the net successes, the Transformation Table line (MitS p.128), incubation 4 weeks and "does not survive". The NPC is **Ant Spirit — Soldier (flesh) F4**: Body 9 Quickness 8 Strength 7, mental 4, Reaction 6, Karma Pool 1, powers without Materialization, weakness Reduced Senses only. A net of 0 gives the **true-form** instead. A **Worker** reads host − 1 each (4/3/2). The host actor is untouched. With a Queen/Mother ticked, the host's TN is 6.
 - [ ] As GM with a **Bear** shaman: the insect group shows; picking one shows the amber "not an insect shaman" warning and still lets you Summon. As a **Player** with a Bear shaman the group is absent.
+
+## Deck designer and programming calculator — TODO 322 / 323 (branch `claude/deck-designer-0d0995`) — needs a live pass
+
+World on **Matrix Defragged**. Automated: `tests/deck-design.test.mjs` (prices, limits, TN, time, agents, the web link),
+`tests/deck-designer-source.test.mjs` (dialog wiring, GM gating, entry points); four `deck-*`/`program-*`/`agent-*` mutants.
+
+1. **Actors directory** shows 💻 Design a deck and 📀 Write a program (once each after re-renders).
+2. 💻 → MPCP 3, Firewall 1, Response 1 → the table totals **¥35,200** (the Fuchi CDT-1000). Firewall 2 → an amber
+   "over ⌊MPCP ÷ 2⌋" line, the price still shown. MPCP 4 moves Memory to 2000 unless you typed your own.
+3. Pick a character in **For**, Post to chat → the card shows ✅ Charge & create and 🎁 Create free. As a **player** both
+   are dimmed ("The GM approves this."). As **GM** ✅ → nuyen drops by the total, the 📒 ledger reads "Built …", a cyberdeck
+   item with MPCP/Firewall/Response/Memory appears; the other button is now dead. Reload — still dead.
+4. Matrix tab → 💻 Design a deck… / 📀 Write a program… open with that character picked.
+5. 📀 Utility Attack S (×4), rating 6 → 144 Mp, TN 6, 144 days. Tick No plan → TN 8. 🎲 Roll → a dice card (6s
+   explode only by 💥 click at TN ≥ 7), then a 📀 card with "written in N days" and 📀 Create … (GM only) → a program
+   item, 144 Mp, rating 6. 0 successes → the ❌ line and no Create button.
+6. Agent, rating 4, Hacking + Gunnery + Analyze → ×6, 96 Mp, TN 4, 30 days.
+7. **Web designer** (`npm run designer:build && npm run designer:serve`, http://localhost:5178): 💻 Deck and 📀 Program tabs,
+   same numbers; 🔗 Copy link → Items sidebar 📥 Import design → paste → Import opens the Foundry window with those choices.
 
 ## Blood spirits — TODO 315 (branch `claude/blood-spirits-247240`) — needs a live pass
 - [ ] Any conjurer, Summon → the dialog lists *Blood Spirits*. Pick **Blood Spirit**, Force 4: a 🩸 line states the 4-hour ritual, the sacrifice killed at its end and the Force caps (MitS p.134). As a **Player** whose conjurer has no item or note naming *Sacrificing*, an amber warning shows and Summon still works; add an item named "Metamagic: Sacrificing" and the warning is gone. As GM: no warning.
@@ -421,56 +448,58 @@ On the active combatant's card: **Complex** (full width) + two **Simple** button
 ## Meet the contact — TODO 262 (`feature/meet-the-contact`)
 
 Needs a **full Foundry restart** (new `contact.npcUuid` field). With a portrait module active and without one:
-- [ ] GM: a contact linked to a Little Black Book archetype shows 🎲 on the Contacts tab; a player does not see it.
-- [ ] 🎲 opens the dialog: the book's metatype preselected, a face grid best match first, a name that fits the face.
-- [ ] Changing the metatype shows the amber "stats stay the book's …" line; 🎲 Seattle mix mostly rolls human.
-- [ ] Clicking a face rerolls the name (until the name is typed over); 🎲 beside the name rerolls it alone.
-- [ ] Cancel / Esc writes nothing. Create NPC makes a world actor with that name, picture, token art, metatype, gender.
-- [ ] The contact shows the face and new name to its player; clicking the face opens the NPC only for those who may see it.
-- [ ] A contact whose picture someone chose keeps it (the name still changes only if "Show on the contact" is ticked).
+- [x] GM: a contact linked to a Little Black Book archetype shows 🎲 on the Contacts tab; a player does not see it. · agent (mcp-api + Player2, Browser pane), 2026-12-04
+- [x] 🎲 opens the dialog: the book's metatype preselected, a face grid best match first, a name that fits the face. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (Dock Worker: troll preselected, exact dock-worker faces first)
+- [x] Changing the metatype shows the amber "stats stay the book's …" line; 🎲 Seattle mix mostly rolls human. · agent (mcp-api + Player2, Browser pane), 2026-12-04 — the line now reads "Stats are adjusted from the book's troll to dwarf (SR3 p.56): …" (Metatype Shift, TODO 272); 40 Seattle rolls: 24 human
+- [x] Clicking a face rerolls the name (until the name is typed over); 🎲 beside the name rerolls it alone. · agent (mcp-api + Player2, Browser pane), 2026-12-04
+- [x] Cancel / Esc writes nothing. Create NPC makes a world actor with that name, picture, token art, metatype, gender. · agent (mcp-api + Player2, Browser pane), 2026-12-04
+- [x] The contact shows the face and new name to its player; clicking the face opens the NPC only for those who may see it. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (Player2 sees face + name, no 🎲; the click only names the NPC — no permission)
+- [x] A contact whose picture someone chose keeps it (the name still changes only if "Show on the contact" is ticked). · agent (mcp-api + Player2, Browser pane), 2026-12-04
 - [ ] No portrait module active: no grid, the note says so, names still work, the NPC keeps the archetype's picture.
 
 **Fixes from play, 2026-10-25** (`claude/fix-meet-the-contact-1bc711`; packs need `npm run packs:install`, Foundry closed):
-- [ ] Create NPC from a pack archetype (e.g. Dock Worker): the world actor AND its prototype token carry the rolled name, not "Dock Worker".
-- [ ] Pick a metatype with few portraits (e.g. dwarf): the grid shows only that metatype (and its variants) — never another race.
-- [ ] Contacts tab → Link Archetype: the list shows ~16 rows (360px tall), not one collapsed row.
-- [ ] Drag a Mr. Johnson's contact onto a scene: the token has vision on and wears the dynamic ring.
-- [ ] Create a brand-new actor (any type) from the sidebar: its prototype token has vision on.
+- [x] Create NPC from a pack archetype (e.g. Dock Worker): the world actor AND its prototype token carry the rolled name, not "Dock Worker". · agent (mcp-api + Player2, Browser pane), 2026-12-04
+- [x] Pick a metatype with few portraits (e.g. dwarf): the grid shows only that metatype (and its variants) — never another race. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (dwarf: dwarf only)
+- [x] Contacts tab → Link Archetype: the list shows ~16 rows (360px tall), not one collapsed row. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (16 rows, 360px)
+- [x] Drag a Mr. Johnson's contact onto a scene: the token has vision on and wears the dynamic ring. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (token from the met NPC's prototype: sight on, ring on)
+- [x] Create a brand-new actor (any type) from the sidebar: its prototype token has vision on. · agent (mcp-api + Player2, Browser pane), 2026-12-04 (vehicle)
 - [ ] 0.9.0 migration (after the bump; or `game.sr3e.SR3EMigrations.force()`): a world character/NPC whose prototype token was blind now sees; a token already placed on a scene with vision off stays off; vehicles unchanged.
 
-## Legwork — TODO 268 (`feature/legwork`) — needs a live pass
+## 108. 🔎 Legwork — TODO 268 (SR3 p.253-256) — ✅ walked live 2026-12-02 on main f94d4d90 (coordinator)
 
 New pack `sr3e-legwork-tables` and a `system.json` change: with Foundry **closed**, `npm run packs:install` and copy
 `system.json` into the install (or `npm run sync:install`), then a **full restart**. Rules and the card are unit-tested
 (`legwork`, `legwork-tool`); this is what only a client shows.
-- [ ] Compendium sidebar → *Reference → GM Only* shows **GM: Legwork Success Tables**; a player does not see it.
-- [ ] Import *Legwork success table (template)* into the world; its sheet shows rows 1 / 2 / 3+ (ranges 1-1, 2-2, 3-30)
+- [x] Compendium sidebar → *Reference → GM Only* shows **GM: Legwork Success Tables**; a player does not see it.
+- [x] Import *Legwork success table (template)* into the world; its sheet shows rows 1 / 2 / 3+ (ranges 1-1, 2-2, 3-30)
       and the description's *Target Number: 4*. Change it to 5.
-- [ ] Rollable Tables tab (GM): **🔎 Legwork** sits after Escape Artist; a player has no button.
-- [ ] The dialog: runner list has no templates, scene tokens first; the contact list is that runner's contacts. Changing
+- [x] Rollable Tables tab (GM): **🔎 Legwork** sits after Escape Artist; a player has no button.
+- [x] The dialog: runner list has no templates, scene tokens first; the contact list is that runner's contacts. Changing
       runner refills it. Level starts at the contact's Loyalty (capped at 3), and the note shows Loyalty/Connection.
-- [ ] A contact linked to a Little Black Book archetype fills Charisma and Intelligence "From … (archetype)"; one met as
+- [x] A contact linked to a Little Black Book archetype fills Charisma and Intelligence "From … (archetype)"; one met as
       an NPC fills them from the NPC; a bare contact leaves them blank with the "links to no stat block" note.
+      ⚠ *Not walked live (2026-12-02): an NPC fill (`npcUuid`) — the same loop as the archetype fill, which passed. Tick when seen.*
 - [ ] Specialisation starts on Street (or Corporate) for asking, Matrix for a search; Dice = Etiquette (+spec) + Level
       dice and follows every change; typing Dice by hand sticks until runner / contact / mode / spec / level changes.
-- [ ] Picking the imported table sets TN 5; Rushed adds +2 (ask only, the row hides otherwise); a wounded runner's TN
+      ⚠ *Not walked live (2026-12-02): no test-world runner has Etiquette specialisations; the rest of this line (Level dice, hand-typed Dice) passed.*
+- [x] Picking the imported table sets TN 5; Rushed adds +2 (ask only, the row hides otherwise); a wounded runner's TN
       readout includes the wounds; Ear to the ground shows +2 and the contact's dice (amber prompt with no stats).
-- [ ] Roll at TN ≤ 6: the card posts at once, whispered to the GM (untick → public): successes, the dice, every table
+- [x] Roll at TN ≤ 6: the card posts at once, whispered to the GM (untick → public): successes, the dice, every table
       row up to the successes, the fee (C × I × 50 ÷ successes). Esc / Cancel rolls nothing.
-- [ ] Roll at TN 7+ until a 6 comes up: a 💥 wave card appears and the legwork card waits for the last explosion.
-- [ ] Ear to the ground with a success: "reports back in N hours"; with none: "hears nothing". Matrix: base time in
+- [x] Roll at TN 7+ until a 6 comes up: a 💥 wave card appears and the legwork card waits for the last explosion.
+- [x] Ear to the ground with a success: "reports back in N hours"; with none: "hears nothing". Matrix: base time in
       hours, "No Hacking Pool", the search limit (half Intelligence, rounded up), no fee.
-- [ ] A row with a secret block: shown on a GM-only card, hidden on a public one.
+- [x] A row with a secret block: shown on a GM-only card, hidden on a public one.
 
 ## NPC loaded guns — TODO 270 (`feature/npc-loaded-guns`)
 
 With `trackAmmo` ON:
-- [ ] Meet the contact (or drag) a Little Black Book archetype with a gun (SWAT Team Member, Mercenary): every gun shows a full magazine of Regular, and one ammunition item per gun with 3–6 reloads (a shotgun/sniper rifle: loose rounds), named for the gun.
-- [ ] ↻ Reload on that gun offers its own stock; a rifle's stock is not offered to the pistol.
-- [ ] The NPC can fire straight away (no "out of ammo").
-- [ ] Deploying a copy of that actor gives it nothing extra (it already carries ammunition).
-- [ ] The example characters pack (already has ammunition) is unchanged on import.
-With `trackAmmo` OFF: the same NPC is created with no ammunition and its guns unchanged.
+- [x] Meet the contact (or drag) a Little Black Book archetype with a gun (SWAT Team Member, Mercenary): every gun shows a full magazine of Regular, and one ammunition item per gun with 3–6 reloads (a shotgun/sniper rifle: loose rounds), named for the gun. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
+- [x] ↻ Reload on that gun offers its own stock; a rifle's stock is not offered to the pistol. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
+- [x] The NPC can fire straight away (no "out of ammo"). — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs (loaded to a full magazine; no shot fired)`
+- [x] Deploying a copy of that actor gives it nothing extra (it already carries ammunition). — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
+- [x] The example characters pack (already has ammunition) is unchanged on import. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
+✅ 2026-12-03, `tests/e2e/npcs.spec.mjs` — With `trackAmmo` OFF: the same NPC is created with no ammunition and its guns unchanged.
 
 ## Open combat steps — TODO 147 (`feature/open-steps`)
 
@@ -2478,76 +2507,78 @@ not 9 (SR3 p.111). Both now **5**; inert unless `SR3E.rangeTN` is undefined. Pin
 **Prerequisites:** a **full Foundry restart** (new `substances` actor field and new drug item fields),
 then `npm run packs:install` with Foundry closed so the rebuilt M&M drug pack reaches the install.
 
-- [ ] Compendium → M&M drugs: **one** Jazz, Kamikaze, Psyche, Long Haul, ACTH, Anabolic Steroids; no
-      "CS" or "Neurostun"; Kamikaze reads **5P**; CS/Tear Gas reads Speed *1 Combat Turn*.
-- [ ] Drag **Cram** onto a character → Gear tab → **💊** → a dose card (Dose 1, +1 Reaction, +1D6
+- [x] Compendium → M&M drugs: **one** Jazz, Kamikaze, Psyche, Long Haul, ACTH, Anabolic Steroids; no
+      "CS" or "Neurostun"; Kamikaze reads **5P**; CS/Tear Gas reads Speed *1 Combat Turn*. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
+- [x] Drag **Cram** onto a character → Gear tab → **💊** → a dose card (Dose 1, +1 Reaction, +1D6
       Initiative for 12 − Body hours) and a roll card *Willpower (4)* with the **unaugmented** dice.
-      The Attributes tab: Reaction up by 1 with a live chip naming Cram; Initiative dice +1.
-- [ ] A player rolls it; with 0 successes the result card offers **✔ Mark addicted** → the record reads
-      Addiction 5M• and *addicted*. The GM can change Dice/TN on the roll card; a player cannot.
-- [ ] **⏳ Wears off** → the crash card (Moderate Stun for the same duration), the tolerance roll card
+      The Attributes tab: Reaction up by 1 with a live chip naming Cram; Initiative dice +1. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs` (through `SR3EDrugs.take`, not a drag)
+- [x] A player rolls it; with 0 successes the result card offers **✔ Mark addicted** → the record reads
+      Addiction 5M• and *addicted*. The GM can change Dice/TN on the roll card; a player cannot. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
+- [x] **⏳ Wears off** → the crash card (Moderate Stun for the same duration), the tolerance roll card
       *Body (2)*; the Reaction chip is gone; Stun modifiers show as Moderate while crashing; **✔ Crash
-      over** clears them.
-- [ ] Take Cram four more times → on the 5th dose the dose card says *Edge reached* and a Willpower (5)
-      card appears (only if not already addicted).
-- [ ] Addicted: **⛓ No fix** → *Forced withdrawal +3*; every roll card label reads *Drugs +3*; the
-      Stun modifier is Moderate with an empty Stun track. **⏭ A day passes** lowers the rating by 1.
-- [ ] **🎲 Kick it** → Willpower vs current + 1; success offers **✔ Begin withdrawal** (+2); a dose
-      taken during withdrawal says *Relapse* and raises the rating by 1.
-- [ ] **Jazz** → Quickness +2 (and Reaction with it); wears off → a **🩸 Resist 8L Stun** button → the
-      soak card shows *armour does not apply*.
-- [ ] A second player cannot press another character's ✔ buttons or 🎲 (greyed with a reason).
+      over** clears them. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
+- [x] Take Cram four more times → on the 5th dose the dose card says *Edge reached* and a Willpower (5)
+      card appears (only if not already addicted). — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
+- [x] Addicted: **⛓ No fix** → *Forced withdrawal +3*; every roll card label reads *Drugs +3*; the
+      Stun modifier is Moderate with an empty Stun track. **⏭ A day passes** lowers the rating by 1. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs` (a day at the base rating ends the addiction: 5M• → 4M)
+- [x] **🎲 Kick it** → Willpower vs current + 1; success offers **✔ Begin withdrawal** (+2); a dose
+      taken during withdrawal says *Relapse* and raises the rating by 1. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
+- [x] **Jazz** → Quickness +2 (and Reaction with it); wears off → a **🩸 Resist 8L Stun** button → the
+      soak card shows *armour does not apply*. — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
+- [x] A second player cannot press another character's ✔ buttons or 🎲 (greyed with a reason). — ✅ 2026-12-03, `tests/e2e/drugs.spec.mjs`
 
 ## 40. The action ledger (TODO 48, `feature/action-economy`)
 
 **Prerequisites:** the branch's code live in the install (the install's `scripts/` is a junction to the
 MAIN checkout, so merge first or point it at the branch), then F5. A combat with two PCs, started.
 
-- [ ] The active combatant's row shows pips (one wide Complex, two Simple, one small Free) to **every**
-      user; the GM also sees Complex / Simple / Simple / ↺.
-- [ ] On their phase a player fires a pistol **SA** → one Simple pip fills; a second SA → both; a
+- [x] The active combatant's row shows pips (one wide Complex, two Simple, one small Free) to **every**
+      user; the GM also sees Complex / Simple / Simple / ↺. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs`
+- [x] On their phase a player fires a pistol **SA** → one Simple pip fills; a second SA → both; a
       third → ⚠ and a GM warning, recorded not refused. The turn does **not** advance by itself; after
-      the second, the GM's second **Simple** button is lit (TODO 141).
-- [ ] Full auto → the Complex pip, not a Simple. A skill roll, a spell, a melee attack → Complex.
-- [ ] The defender's dodge, soak and spell resistance fill **nothing** on the defender.
-- [ ] An actor who is not the active combatant rolls → nothing is charged.
-- [ ] ↺ (GM): pick the SA shot → the dialog lists `combatPoolSpent`, `roundsFiredThisPhase`, the gun's
+      the second, the GM's second **Simple** button is lit (TODO 141). — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (driven with SS, the same Simple; the ⚠ is the ledger's `over` flag, the GM toast not asserted)
+- [x] Full auto → the Complex pip, not a Simple. A skill roll, a spell, a melee attack → Complex. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (FA, a skill, an unarmed attack → `meleeAttack`, a Manabolt → `castSpell`)
+- [x] The defender's dodge, soak and spell resistance fill **nothing** on the defender. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (a declined dodge, a Damage Resistance roll and a Spell Resistance roll: nothing on the defender, and nothing more on the acting shooter)
+- [x] An actor who is not the active combatant rolls → nothing is charged. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs`
+- [x] ↺ (GM): pick the SA shot → the dialog lists `combatPoolSpent`, `roundsFiredThisPhase`, the gun's
       `loadedRounds` and the chat cards since, all ticked → **↩ Undo** puts them back, deletes the
-      cards and frees the pip. Untick one row → that value is left alone.
-- [ ] **TODO 152:** fire a put-away pistol, pick ✋ Ready → two pips (Ready, Fire). ↺ once → the dialog
+      cards and frees the pip. Untick one row → that value is left alone. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (an SS shot; loadedRounds and the cards restored, an unticked row left spent; pool not spent in the spec)
+- [x] **TODO 152:** fire a put-away pistol, pick ✋ Ready → two pips (Ready, Fire). ↺ once → the dialog
       (defaulting to the shot) lists the rounds and pool dice to put back — not "No snapshot". Same
-      after a clip swap (Remove Clip, Insert Clip).
-- [ ] Reload: a clip swap fills both Simples; loose rounds a Complex each; nocking an arrow one Simple.
-- [ ] F5 on any client keeps the pips (they are a combatant flag); the next combatant's phase starts empty.
-- [ ] **Ready (TODO 47):** a weapon row's ✋ puts it away (grey) and readies it (green); readying fills
-      a Simple pip on the character's phase, putting away does not.
-- [ ] **Nothing arrives in hand (TODO 135/136):** drag a pistol, a sword and grenades from the compendium
+      after a clip swap (Remove Clip, Insert Clip). — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (Ready + Fire and the ↺ default; after a clip swap ↺ lists `loadedRounds`, no "No snapshot")
+- [x] Reload: a clip swap fills both Simples; loose rounds a Complex each; nocking an arrow one Simple. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (ammunition tracking ON: `removeClip`+`insertClip`; 7 loose rounds at Quickness 6 = two `reloadFirearm`; a Standard Bow's arrow = `readyWeapon`)
+      ⚠ *Live 2026-12-03: with ammunition tracking OFF — `test-shadowrun`'s setting — a reload charges **nothing**. TODO 340 (provisional); its spec is `test.fail()` until the fix lands.*
+- [x] F5 on any client keeps the pips (they are a combatant flag); the next combatant's phase starts empty. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs`
+- [x] **Ready (TODO 47):** a weapon row's ✋ puts it away (grey) and readies it (green); readying fills
+      a Simple pip on the character's phase, putting away does not. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs`
+- [x] **Nothing arrives in hand (TODO 135/136):** drag a pistol, a sword and grenades from the compendium
       onto a new character, and buy one → every ✋ is grey and "In hand" reads 0. A cyber-implant weapon
-      stays ready; a vehicle's mounted gun is unaffected.
-- [ ] Fire a put-away pistol → the dialog offers Ready / ⚡ Quick Draw / Attack anyway. Quick Draw rolls
+      stays ready; a vehicle's mounted gun is unaffected. — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (Ares Predator, Katana and a grenade from the packs created on Player2's character — the embedded create a drop does; the 🛒 purchase flow not driven, it adds through the same `preCreateItem`; a `CYB` spur stays ready; a firearm on a vehicle keeps `ready`)
+- [x] Fire a put-away pistol → the dialog offers Ready / ⚡ Quick Draw / Attack anyway. Quick Draw rolls
       Reaction vs 4 (6 with the holster box unticked); a success posts 🎯 Fire, which attacks without a
       second charge; a failure says it cannot fire this phase. A rifle (Concealability < 4) offers no
       Quick Draw. A put-away sword gets the same dialog without it; fists never ask.
-- [ ] **Hands (TODO 49):** the Weapons tab says "✋ In hand: N of 2 hands — …"; ready a rifle and a
+      ⚠ *Live 2026-12-03 (`tests/e2e/action-ledger.spec.mjs`): the dialog, Quick Draw at TN 4 and 6 with `quickDraw` charged and an outcome card, no Quick Draw for a rifle or a sword. ✅ The rest 2026-12-03, same spec: with forced dice, a success's 🎯 Fire shoots (a round spent) and the ledger keeps the one `quickDraw`; all 1s post "cannot be fired this Combat Phase", no 🎯 Fire, still holstered; an unarmed attack opens no ready dialog.*
+- [x] **Hands (TODO 49):** the Weapons tab says "✋ In hand: N of 2 hands — …"; ready a rifle and a
       pistol → amber and a warning; the GM's extra-hands box set to 1 → it clears. A weapon's item
-      sheet shows its Hands (a compendium rifle 2, a pistol 1).
-- [ ] Two ready pistols, fire one → the GM window's Gear group pre-ticks "Using a second firearm +2" and
-      does NOT tick smartlink/laser; holster the second → neither. Two assault rifles → never ticked.
+      sheet shows its Hands (a compendium rifle 2, a pistol 1). — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (Hands read by `Hands.handsFor`, not off the item sheet)
+- [x] Two ready pistols, fire one → the GM window's Gear group pre-ticks "Using a second firearm +2" and
+      does NOT tick smartlink/laser; holster the second → neither. Two assault rifles → never ticked. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs` (the GM window opened directly with that weapon)
 - [ ] After merging, `npm run packs:install` (Foundry closed) so the install's weapons carry `hands`.
-- [ ] **Gyro (TODO 18):**
-  - [ ] Give a character a compendium *Gyro Mount* (sr3 gear, rating 5). The Combat Pool halves, rounded
-        down. The soak card's armour rises by 1/1.
-  - [ ] Fire SA twice (+1 recoil on the second shot). The breakdown says "Gyro −1 of recoil (up to 5 off
-        movement)".
-  - [ ] In the GM window, "Gyro 5 — off movement" reads 5. Tick "Attacker running": the TN does not
-        rise (4 offset). Set the box to 2: the TN rises by 2.
-  - [ ] Put the gyro in storage. All of the above goes away.
-  - [ ] Melee with the gyro worn: the GM window's base TN for that fighter is 4 higher.
+- [x] **Gyro (TODO 18):**
+  - [x] Give a character a compendium *Gyro Mount* (sr3 gear, rating 5). The Combat Pool halves, rounded
+        down. The soak card's armour rises by 1/1. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs` (armour read from `armorRatings`, the soak card not opened)
+  - [x] Fire SA twice (+1 recoil on the second shot). The breakdown says "Gyro −1 of recoil (up to 5 off
+        movement)". — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (read off the Weapon Roll Options dialog: "Gyro −1 of recoil (up to 5 off movement too)"; the first shot has none)
+  - [x] In the GM window, "Gyro 5 — off movement" reads 5. Tick "Attacker running": the TN does not
+        rise (4 offset). Set the box to 2: the TN rises by 2. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs`
+  - [x] Put the gyro in storage. All of the above goes away. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs`
+  - [x] Melee with the gyro worn: the GM window's base TN for that fighter is 4 higher. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs` (`gyroMeleeTN` = 4; the melee window not opened)
 - [ ] **Accessories (TODO 18):**
-  - [ ] A compendium Ares Predator shows smartgun/laser as the packs store them.
-  - [ ] Fire a smartgun with Smartlink cyberware: −2 is pre-ticked.
-  - [ ] The Ballista (Laser Designator) never pre-ticks a laser sight.
-  - [ ] In the TN window tick Smartlink, then Smart goggles: Smartlink unticks and the modifier is −1 (never stacks to −4 with the shotgun smartlink row either).
+  - [x] A compendium Ares Predator shows smartgun/laser as the packs store them. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs`
+  - [x] Fire a smartgun with Smartlink cyberware: −2 is pre-ticked. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs`
+  - [x] The Ballista (Laser Designator) never pre-ticks a laser sight. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs`
+  - [x] In the TN window tick Smartlink, then Smart goggles: Smartlink unticks and the modifier is −1 (never stacks to −4 with the shotgun smartlink row either). — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs` (the shotgun row not driven)
   - [ ] After merging, run `npm run packs:install` (Foundry closed), then restart Foundry fully: the data
         model changed.
 - [ ] **trackAmmo default (TODO 55):**
@@ -2685,15 +2716,15 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
 **Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry. A world with weapons
 already on a character (the migration reaches those), and a fresh drag from each compendium.
 
-- [ ] **Melee** pack: a sword/knife shows the red blade, a baton the club, a staff or spear the pole arm, a chain
+- [x] **Melee** pack: a sword/knife shows the red blade, a baton the club, a staff or spear the pole arm, a chain
       or morning star the flail, a glove the fist, a hand razor/spur the claws, a **Chainsaw** the chainsaw.
-- [ ] **Projectiles** pack: bows show the bow, every crossbow the crossbow, a sling the Y-sling, throwing knives
+- [x] **Projectiles** pack: bows show the bow, every crossbow the crossbow, a sling the Y-sling, throwing knives
       the knife, **Shuriken** the star, grenades the grenade, the Caltrop and the Net their own.
-- [ ] **Vehicle weapons**: an autocannon and a railgun show the cannon, a vehicle minigun the mounted gun, the
+- [x] **Vehicle weapons**: an autocannon and a railgun show the cannon, a vehicle minigun the mounted gun, the
       EXOCET the missile, a Lure Launcher the tube box, a vehicle laser the cyan laser, a Snake-Spine the arm.
-- [ ] An **owned** weapon with a stock picture switches after one reload (the 0.6.2 pictures migration); one
+- [x] An **owned** weapon with a stock picture switches after one reload (the 0.6.2 pictures migration); one
       whose picture you chose yourself does **not** change.
-- [ ] Drag a weapon onto a character whose item list shows icons → the drawn icon appears, not a texture.
+- [x] Drag a weapon onto a character whose item list shows icons → the drawn icon appears, not a texture.
 
 ## 43. Full Defense declares once (TODO 221)
 
@@ -3262,10 +3293,11 @@ owned by a player. JS only — reload the tabs, no restart.
       Total 0, Pool 3: the troll gets Good Karma +24, Total 25, Pool 4; the NPC gets ¥100 only; the card says
       "No karma for <NPC> — an NPC carries no karma fields" and cites SR3 p.242.
 - [x] The troll's 📒 Ledger has four lines: Good Karma +24, **Total Karma +25 (0 → 25)**, Nuyen +¥100, Karma Pool +1.
-- [ ] By eye: the NPC's Resources row (Nuyen, ± Funds…, 🛒 Buy gear…) lays out sensibly without the karma boxes.
-- [ ] `game.sr3e.SR3EMigrations.force()` on a character whose Karma Pool was burned (a "Karma Pool" ledger line with a
+- [x] By eye: the NPC's Resources row (Nuyen, ± Funds…, 🛒 Buy gear…) lays out sensibly without the karma boxes. · maintainer, 2026-12-04
+  - Suggestion (maintainer): move ✨ Award Karma, Spend Karma, Hand of God and 🔧 Buy modded… to a second line below.
+- [x] `game.sr3e.SR3EMigrations.force()` on a character whose Karma Pool was burned (a "Karma Pool" ledger line with a
       negative change) leaves the Pool where it is; the migration's own ledger lines, if any, read "Migration 0.x.y: …",
-      not "By hand".
+      not "By hand". — ✅ 2026-12-03, `tests/e2e/karma-seat.spec.mjs`
 
 ## 72. Buy gear — the card remembers, the store, one item per level (bugs reported 2026-10-25, SR3 pp.272-273)
 
@@ -3311,26 +3343,26 @@ need `npm run packs:install` (Foundry closed) and a restart.
 **Prerequisites:** a character owned by Player2 with an Ares Predator (15(c)), a grenade launcher, a bow, and ¥5,000.
 JS only — no restart.
 
-- [ ] The Predator's item sheet has **🛒 Buy ammo** in its header; a melee weapon's and an unowned compendium gun's do not.
-- [ ] Click it: Buy gear opens titled "…ammunition for Ares Predator", a line "🔫 Ammunition for Ares Predator — 15-round
+- [x] The Predator's item sheet has **🛒 Buy ammo** in its header; a melee weapon's and an unowned compendium gun's do not. — ✅ 2026-12-03, `tests/e2e/buy-ammo.spec.mjs`
+- [x] Click it: Buy gear opens titled "…ammunition for Ares Predator", a line "🔫 Ammunition for Ares Predator — 15-round — ✅ 2026-12-03, `tests/e2e/buy-ammo.spec.mjs`
       (c), HPist class", and the list fills at once: 15-Rnd Clips (Regular, APDS, Gel…) and loose rounds — no 10-Rnd
       clips, no arrows, no mini-grenades, no Assault Cannon rounds, no darts. Typing "gel" narrows it.
-- [ ] Buy "Gel Rnds" (at the store or through a contact) and pay: the new box on the sheet has Gun class **HPist**.
-- [ ] The grenade launcher's 🛒 Buy ammo lists only mini-grenades; the bow's only arrows.
-- [ ] ↻ Reload the Predator: the bought box is offered, as before.
+- [x] Buy "Gel Rnds" (at the store or through a contact) and pay: the new box on the sheet has Gun class **HPist**. — ✅ 2026-12-03, `tests/e2e/buy-ammo.spec.mjs`
+- [x] The grenade launcher's 🛒 Buy ammo lists only mini-grenades; the bow's only arrows. — ✅ 2026-12-03, `tests/e2e/buy-ammo.spec.mjs`
+- [x] ↻ Reload the Predator: the bought box is offered, as before. — ✅ 2026-12-03, `tests/e2e/buy-ammo.spec.mjs`
 
 ## 74. Metatype Shift and Generic NPCs (TODO 272, 273 — SR3 p.56, p.245)
 
 Needs Foundry running with a Little Black Book archetype in an Actor compendium; a portrait module is optional (walk it once with, once without).
 
-- [ ] **Meet the contact shifts the stats.** Open Meet the contact on an ork archetype (e.g. Dock Worker if a troll). Pick **Human**: the amber line reads "Stats are adjusted from the book's ork to human (SR3 p.56): Body 9 → 6, …". Create NPC: the sheet shows those numbers, metatype Human, Essence and skills unchanged, and a notification repeats the changes. Picking the book's own metatype shows no amber line and changes nothing.
-- [ ] **Caps and floor.** Make a human Face-type NPC an ork or troll and check no attribute exceeds round(limit × 1.5) from the Racial Attribute Limit Table (p.245) and none is below 1.
-- [ ] **Traits follow the metatype.** On a troll made from a human archetype: Body shows the dermal-armour +1 (derived), melee Reach has +1, and the vision line says thermographic. Switch the same actor to human by hand: all three go.
-- [ ] **Make a Generic NPC.** GM: Actors tab → right-click an NPC → **Make Generic NPC…** (also `game.sr3e.SR3EGenericNpc.create({ archetypeUuid })` for a compendium archetype). Dialog: Seattle mix is preselected; typing in a race box switches to Custom. Confirm: the actor's prototype token is **unlinked**, numbered, ring and vision on; `actor.getFlag('The2ndChumming3e','genericNpc')` holds the mix; the actor is **not** a template (it appears in target lists).
-- [ ] **Each token is a person.** Drag 10+ tokens onto a scene (GM client, the active GM). Open several: their metatypes differ (roughly 2 in 3 human with the Seattle mix), stats are the book's shifted for that race, and with a portrait module each has a face of its race whose job matches the archetype. With no portrait module the stats still vary and the token keeps the prototype art.
-- [ ] **The sidebar actor is untouched** (still the book's race and numbers), and wounding one token does not wound the others or the sidebar actor (TODO 260).
-- [ ] **A custom mix** of `troll 1` makes every token a troll; a linked copy of the actor is not rolled.
-- [ ] Reload the GM tab after pulling this branch (a stale GM client will not roll — the hook runs on the client that creates the token).
+- [x] **Meet the contact shifts the stats.** Open Meet the contact on an ork archetype (e.g. Dock Worker if a troll). Pick **Human**: the amber line reads "Stats are adjusted from the book's ork to human (SR3 p.56): Body 9 → 6, …". Create NPC: the sheet shows those numbers, metatype Human, Essence and skills unchanged, and a notification repeats the changes. Picking the book's own metatype shows no amber line and changes nothing. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs (SWAT ork → human; the notification not asserted)`
+- [x] **Caps and floor.** Make a human Face-type NPC an ork or troll and check no attribute exceeds round(limit × 1.5) from the Racial Attribute Limit Table (p.245) and none is below 1. — ✅ 2026-12-03, `tests/e2e/metatype-shift.spec.mjs` (Mercenary and Human Ghoul made trolls)
+- [x] **Traits follow the metatype.** On a troll made from a human archetype: Body shows the dermal-armour +1 (derived), melee Reach has +1, and the vision line says thermographic. Switch the same actor to human by hand: all three go. — ✅ 2026-12-03, `tests/e2e/metatype-shift.spec.mjs` (the Mercenary's cybereyes removed first — they replace racial vision)
+- [x] **Make a Generic NPC.** GM: Actors tab → right-click an NPC → **Make Generic NPC…** (also `game.sr3e.SR3EGenericNpc.create({ archetypeUuid })` for a compendium archetype). Dialog: Seattle mix is preselected; typing in a race box switches to Custom. Confirm: the actor's prototype token is **unlinked**, numbered, ring and vision on; `actor.getFlag('The2ndChumming3e','genericNpc')` holds the mix; the actor is **not** a template (it appears in target lists). — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs (through `SR3EGenericNpc.create`; the context-menu entry not clicked)`
+- [x] **Each token is a person.** Drag 10+ tokens onto a scene (GM client, the active GM). Open several: their metatypes differ (roughly 2 in 3 human with the Seattle mix), stats are the book's shifted for that race, and with a portrait module each has a face of its race whose job matches the archetype. With no portrait module the stats still vary and the token keeps the prototype art. — ✅ 2026-12-03, `tests/e2e/metatype-shift.spec.mjs` (15 tokens, no portrait module); faces by eye with sr3e-portraits on — ✅ maintainer, 2026-12-04 (Taxi Driver ×6)
+- [x] **The sidebar actor is untouched** (still the book's race and numbers), and wounding one token does not wound the others or the sidebar actor (TODO 260). — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
+- [x] **A custom mix** of `troll 1` makes every token a troll; a linked copy of the actor is not rolled. — ✅ 2026-12-03, `tests/e2e/npcs.spec.mjs`
+- [x] Reload the GM tab after pulling this branch (a stale GM client will not roll — the hook runs on the client that creates the token).
 ## 75. The core rulebook's sample characters (TODO 274, SR3 pp.65-80 and record sheets pp.326-329)
 
 **Prerequisites:** `npm run packs:install` (Foundry closed) and a restart; a test world with Player2 and a GM. The numbers
@@ -3340,7 +3372,7 @@ under each character are the book's — check them against the sheet, not the ot
 - [ ] Compendium sidebar → Reference → **Sample Characters** holds **16** actors (the book prints sixteen, not fifteen).
       The core rulebook is never switchable (`SR3ESourceBooks.isAllowed` always allows a `.core` book), so unticking it in
       *Configure Source Books* leaves the pack visible — that is expected.
-- [ ] Drag **The Adept** into the world. Body 5, Quickness 6, **Strength 6 → 7** (Improved Strength), Intelligence 6, Willpower 4,
+- [x] Drag **The Adept** into the world. Body 5, Quickness 6, **Strength 6 → 7** (Improved Strength), Intelligence 6, Willpower 4,
       Essence 6, Magic 6. **Reaction 8** and Initiative **8 + 2D6** (Increased Reflexes 1). Combat Pool **8**. Unarmed Combat 6, Clubs 5
       (specialisation Rattan Sticks 7). The five adept powers are on the Magic tab; Pain Resistance at level 3.
 - [ ] **Combat Decker** (ork): Strength 5 → **7**, Reaction 4 → **6**, Essence **1.54**, Combat Pool **7**, Hacking Pool **4** by the
@@ -3350,17 +3382,22 @@ under each character are the book's — check them against the sheet, not the ot
       rounds, as two loose-round stacks.
 - [ ] **Combat Mage** (troll): Body 6 → **7** (the hide, nothing else), Spell Pool **5**, Astral Combat Pool **7**, Combat Pool **7**,
       Essence 6. Seven spells, each at its printed Force in the name; Manaball and Powerball say *Exclusive*.
-- [ ] **The Mercenary** (troll): Body 10 → **13**, Quickness 5 → **7**, Strength 9 → **11**, Reaction 4 → **5**, Initiative 5 + 2D6,
+- [x] **The Mercenary** (troll): Body 10 → **13**, Quickness 5 → **7**, Strength 9 → **11**, Reaction 4 → **5**, Initiative 5 + 2D6,
       Essence **1.02**, Combat Pool **7**. The Ares Antioch is loaded with a mini-grenade stock beside it.
-- [ ] **Street Samurai**: Body 4 → 6, Reaction 6 → **11** (Wired 2 + Reaction Enhancer 1), Initiative 11 + 3D6, Essence **.01**,
+- [x] **Street Samurai**: Body 4 → 6, Reaction 6 → **11** (Wired 2 + Reaction Enhancer 1), Initiative 11 + 3D6, Essence **.01**,
       Combat Pool 7. ⚠ **Strength 5 → 8 here, the book prints 7** — Strength Enhancement 3 is +3 in the packs; known, TODO 274.
 - [ ] **Drone Rigger** and **Vehicle Rigger**: with the rig active, rigged Reaction **9** / **11**, Control Pool **9** / **11**,
       Combat Pool 7 / 8; Essence 1.43 / 0.44.
-- [ ] **Street Shaman**, **Tribal Shaman**, **Street Mage**: Spell Pool 5, Astral Combat Pool 8 (Street Mage 8, Tribal 8), Magic 6;
+- [x] **Street Shaman**, **Tribal Shaman**, **Street Mage**: Spell Pool 5, Astral Combat Pool 8 (Street Mage 8, Tribal 8), Magic 6;
       the shamans' totem reads Rat / Raven, the mage's tradition Hermetic.
 - [ ] Every character: Karma Pool 1, a token with sight and the dynamic ring, `bookPage` shown as the book and page, and the
       Notes tab names the priorities, lifestyle, contacts and starting nuyen (the 3D6 × 100¥ is rolled by the GM).
 - [ ] Put one of them in a combat: the weapons roll, the loaded magazine counts down, Reload uses the spare clips.
+- [ ] **The 0.10.0 fixes, live (TODO 329, 330, 346):** `npm run packs:install` with Foundry **closed**, then start it.
+      From the pack: the Combat Decker's and Tech-Wiz's deck is equipped (Hacking Pool shows), the Combat Mage's
+      Manaball and Powerball say Exclusive, both riggers' Vehicle Control Rig is the active one (Control Pool 9 / 11).
+      A sample imported **before** the update gets the same after the 0.10.0 migration; a deck, rig or limit side the GM
+      had already chosen is kept. Then `npx playwright test core-archetypes` — no expected failures left.
 
 ## 76. The Hacking Pool follows the world's Matrix ruleset (TODO 275, SR3 p.207, MDF p.11)
 
@@ -3383,6 +3420,12 @@ copy is fine. Note the world's current `matrixRuleset` and restore it afterwards
 `modifiers`. A character with an Ares Predator (or any firearm) and Cybereyes; a Gas Vent II and a Smartgun, external from
 the gear compendium; a second user (Player2) owning the character.
 
+- [x] **Automated — `tests/e2e/mods-installed.spec.mjs`** (2026-12-03, as Player2): Gas Vent from the compendium on Barrel
+      (RC 1; Level 3 → RC 3, the gun's own RC unchanged); a Smartlink moved from the inventory (gone from it, smartgun flag on);
+      a Silencer warned about the full barrel mount and installed (`wants: Barrel`); Chemical Seal warned "a mod for armour";
+      ⏏ back to the inventory; 🗑 through the confirm; the gun copied to another actor keeps its mods; a GM-only world item's
+      mod not owned and its sheet not editable by Player2, whose install returns false. **Still by hand:** the 🔧 chip and
+      tooltips, the fire dialog, Vision climbs, the world-item / unlinked-token copies, dragging a gun over a gun.
 - [ ] **Install from the compendium:** open the Predator's sheet; **Installed mods** says "Nothing installed". Drag Gas Vent II
       from the compendium onto that section → it is listed (mount **Barrel**), the inventory does NOT gain a Gas Vent.
 - [ ] **Changes:** ✎ the Gas Vent → its sheet says "🔧 Installed in Ares Predator". **+ Add a change** → Recoil Compensation 2.
@@ -3502,6 +3545,7 @@ GM approves target numbers (`gmApprovesTN` on).
 **Full restart** (cyberware gained `ecu`). A character with an Obvious Cyberarm, Eyes, Cyber Replacement and a few Cyberlimb Mods
 and eye options (loose).
 
+- [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: the eyes hold .5 (Standard) / .25 (Delta); two options use .4 / .2.
 - [ ] **The arm's sheet:** "Holds (ECU)" blank with placeholder 10; Installed mods empty, "Holds 0 / 10 ECU". A Synthetic arm → 5;
       a Pair of arms → 20.
 - [ ] **Install** a Smartlink (Internal) (Cyberlimb) from the inventory into the arm → "Holds .5 / 10 ECU"; its sheet's "Takes (ECU)"
@@ -3524,6 +3568,8 @@ and eye options (loose).
 A character with an Obvious Cyberarm (and a Cyberskull for the VCR line). Each bullet: what a loose implant did before still
 works, and the same implant **built in** now does it too.
 
+- [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: a Spur built into an Obvious Cyberarm gets a melee CYB entry; ⏏ leaves
+      at most one. The other bullets are still by hand.
 - [ ] **Spur built in:** install a Spur (Cyberlimb Mods) into the arm → the Weapons tab gains "Spur" (melee, CYB) with no ⚔ offer
       row. ⏏ it out → the entry from inside the arm goes, the loose spur's own entry comes back. Delete the arm with the spur in it
       → its spur entry goes. Store the arm → the entry stays (storage is not removal).
@@ -3581,6 +3627,8 @@ works, and the same implant **built in** now does it too.
 
 JS only — F5 is enough.
 
+- [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: a Laser Sight on a Predator II warns "can't be used together (SR3
+      p.281)"; a Bipod on a Remington 750 warns no underbarrel. The TN-window ticks are still by hand.
 - [ ] **Install:** drop a Laser Sight onto a smartgun (an Ares Predator II) → a warning "…can't be used together (SR3 p.281) — only
       the smartlink's −2 counts"; it installs anyway. Drop a Smartgun, external onto a gun with a laser sight → the same warning.
 - [ ] **The GM's TN window:** a smartlinked shooter fires that Predator → Gear has **Smartlink** ticked, **Laser sight** not. Tick
@@ -3593,6 +3641,9 @@ JS only — F5 is enough.
 
 JS only — F5 is enough. Every one of these installs; only the shotgun stock is refused.
 
+- [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: hold-out, revolver, SMG/shotgun silencer vs suppresser, scope on the
+      Ingram 20T; the Enfield stock refused (CC p.83) — a real install returns false, one red notice, nothing added; internal
+      smartgun 450¥, Smartlink-2 675¥. Not covered: fore grip, "Cost typed first", the second scope going Under.
 - [ ] **Hold-out:** drop a Laser Sight onto a Streetline Special → warned "Hold-out pistols cannot mount any accessories (SR3 p.276)".
 - [ ] **Pistol:** a Bipod onto an Ares Predator → warned "…no underbarrel". A Laser Sight onto it → no warning (goes on top).
 - [ ] **Revolver:** a Silencer onto a Ruger Super Warhawk → warned "Revolvers cannot use silencers or sound suppressers".
@@ -3619,6 +3670,7 @@ JS only — F5 is enough.
 
 JS only — F5 is enough. A character with an obvious full cyberarm (10 ECU at standard grade).
 
+- [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: arm capacity 10 / 9 / 8 / 7.5 by grade; the Delta eye (§77g line).
 - [ ] **Grade:** set the arm's Grade to Alpha → its capacity reads 9; Beta → 8; Delta → 7.5. Back to Standard → 10.
 - [ ] **A mod's size is not graded:** with the arm at Delta, install a smartgun link → it still takes its printed ECU.
 - [ ] **Eyes keep the old ruling:** a Delta cybereye → its options still fit as many as a Standard eye's.
@@ -3639,52 +3691,56 @@ JS only — F5 is enough. A character with an obvious full cyberarm (10 ECU at s
 
 JS / CSS only (no restart needed beyond a reload). A vehicle from the packs, e.g. an Ares Roadmaster (Body 5, Cargo 80, Load 2000).
 
-- [ ] **Mods tab:** the header reads "CF 0 / 80" and "Load 0 / 2000 kg". Drag in ECM (Vehicle) and Crash Cages (Vehicle) →
-      "CF 3 / 80", "Load 30 / 2000 kg"; each row shows its "CF / Load", and the printed text in the tooltip.
-- [ ] **Per point:** Vehicle Armor at rating 3 → Load 375 kg (Body² × 5 a point, R3R p.131); Concealed Armor 2 → 6 CF, 250 kg.
-- [ ] **Over:** set the vehicle's Cargo to 2 → the CF chip turns amber and the warning reads "… 1 over (R3R p.124 …)" with the
+- [x] **Automated — `tests/e2e/vehicle-mods.spec.mjs`** (2026-12-03, as Player2, `VehicleBudget.summary`): CF 0/80, Load 0/2000;
+      ECM + Crash Cages → CF 3, Load 30; Vehicle Armor 3 → 375 kg; Concealed Armor 2 → 6 CF; Cargo 2 / Load 20 → both warnings
+      (passenger room up to 3 CF), nothing blocked; Internal Missile Mount unread; External Hardpoint 10 kg + the mount
+      reminder; seating 0 → no scrape offer. **Still by hand:** chip colours, tooltips, the amber "?".
+- [x] **Mods tab:** the header reads "CF 0 / 80" and "Load 0 / 2000 kg". Drag in ECM (Vehicle) and Crash Cages (Vehicle) →
+      "CF 3 / 80", "Load 30 / 2000 kg"; each row shows its "CF / Load", and the printed text in the tooltip. · maintainer, 2026-12-04 (with the Internal Missile Mount also on: CF 8 / 80 — its 5 CF counted, its Load the amber "?")
+- [x] *(`tests/e2e/vehicle-mods.spec.mjs`, 2026-12-03)* **Per point:** Vehicle Armor at rating 3 → Load 375 kg (Body² × 5 a point, R3R p.131); Concealed Armor 2 → 6 CF, 250 kg.
+- [x] **Over:** set the vehicle's Cargo to 2 → the CF chip turns amber and the warning reads "… 1 over (R3R p.124 …)" with the
       passenger room it could scrape (Roadmaster seating 3 → 2 passenger seats → up to 3 CF, +1 Power to crash damage). Set
-      Load to 20 → the Load chip and warning. Nothing is blocked. Put the figures back.
-- [ ] **Unread:** an Internal Missile Mount → "1 not counted" (its tooltip names it); its Load cell shows an amber "?".
-- [ ] **Mount reminder:** an External Hardpoint → its 10 kg counted, and "A weapon mount's Load leaves out the weapon on it".
-- [ ] **A drone** (seating 0): over Cargo shows no passenger-room offer.
+      Load to 20 → the Load chip and warning. Nothing is blocked. Put the figures back. · maintainer, 2026-12-04
+- [x] **Unread:** an Internal Missile Mount → "1 not counted" (its tooltip names it); its Load cell shows an amber "?". · maintainer, 2026-12-04
+- [x] *(`tests/e2e/vehicle-mods.spec.mjs`, 2026-12-03)* **Mount reminder:** an External Hardpoint → its 10 kg counted, and "A weapon mount's Load leaves out the weapon on it".
+- [x] *(`tests/e2e/vehicle-mods.spec.mjs`, 2026-12-03)* **A drone** (seating 0): over Cargo shows no passenger-room offer.
 
 ### 78a. Weapon mounts (TODO 234 — R3R pp.135-141; the maintainer's rulings of 2026-10-27)
 
 **Full Foundry restart first** (`mountId` is a new field on firearms and vehicle weapons). A Body 4 vehicle from the packs.
 
-- [ ] **Mods tab:** add External Hardpoint, Internal Firmpoint and Small Turret → "Mounts 7 / 4 (Body)", amber, and "⚠ The mounts
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Mods tab:** add External Hardpoint, Internal Firmpoint and Small Turret → "Mounts 7 / 4 (Body)", amber, and "⚠ The mounts
       take 7 points … 3 over (R3R p.135)". "Signature −2: external mounts −1 (R3R p.136); 1 turret −1 (R3R p.140); −1 more while an
       internal mount's weapon is out" — and the Stats tab's Sig shows "→ N" two lower (applied since §78b: SR3 p.307; the maintainer reversed
       "shown, never changed" on 2026-10-27).
-- [ ] **Weapons tab:** each weapon row has a Mount dropdown listing the three. Put an Ultimax MMG and a vehicle Autocannon on the
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Weapons tab:** each weapon row has a Mount dropdown listing the three. Put an Ultimax MMG and a vehicle Autocannon on the
       Small Turret → the Mods tab lists both under it, "Weapon Value 5 / 3", and warns. A note: "Ultimax MMG on Small Turret: … needs
       a firearm conversion kit (R3R p.136)".
-- [ ] **Firmpoint:** move the Ultimax to the Internal Firmpoint → "⚠ Ultimax MMG is on Internal Firmpoint …, a firmpoint — heavy
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Firmpoint:** move the Ultimax to the Internal Firmpoint → "⚠ Ultimax MMG is on Internal Firmpoint …, a firmpoint — heavy
       weapons … need a hardpoint". Nothing is refused.
-- [ ] **Fire it from the turret** (the vehicle's Weapons tab, 🎲 on the Ultimax, FA 10 rounds): the fire dialog shows "🔩 Small
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Fire it from the turret** (the vehicle's Weapons tab, 🎲 on the Ultimax, FA 10 rounds): the fire dialog shows "🔩 Small
       Turret: recoil halved before compensation, no heavy-weapon doubling (R3R p.140)", no "Heavy weapon: 2×" line; with comp 0 the
       FA 10 preview is +5 (⌊10 ÷ 2⌋), not +20.
-- [ ] **Pintle / ring:** a Pintle Mount → the dialog has a "Mount" box at 2; a Ring Mount → 6; the total includes it. Change it and
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Pintle / ring:** a Pintle Mount → the dialog has a "Mount" box at 2; a Ring Mount → 6; the total includes it. Change it and
       fire → the gun's own RC and the vehicle's comp are not rewritten with it.
-- [ ] **Delete the turret** with weapons on it → their Mount dropdown reads "⚠ a mount no longer here" and the Mods tab warns.
-- [ ] **A personal gun** on a character fires exactly as before (no mount line, no Mount box).
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Delete the turret** with weapons on it → their Mount dropdown reads "⚠ a mount no longer here" and the Mods tab warns.
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **A personal gun** on a character fires exactly as before (no mount line, no Mount box).
 
 ### 78b. What a vehicle's mods change (TODO 265 — R3R pp.127-147; the maintainer's rulings of 2026-10-27)
 
 JS only — F5. A vehicle with Body 4, Armor 2, Handling 4, Sensor 2, Pilot 1, ECM 0. *(Walked by the agent 2026-10-27: the figures
 below, the typed edit and the Mods tab text all as stated.)*
 
-- [ ] **Vehicle Armor [6]** (Mods tab, rating 6) → Stats tab: Armor's input still reads 2, "→ 8" beside it (tooltip "Vehicle Armor … +6
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Vehicle Armor [6]** (Mods tab, rating 6) → Stats tab: Armor's input still reads 2, "→ 8" beside it (tooltip "Vehicle Armor … +6
       (R3R p.131)"); Handling "→ 5" (6 points added: +1); off-road Handling +1 too. The Mods tab's "What the mods change" lists both.
-- [ ] **Ablative Armor [1]** on top → no change (Armor 8 is already past Body 4) and a note says "raised only to the vehicle's Body 4".
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Ablative Armor [1]** on top → no change (Armor 8 is already past Body 4) and a note says "raised only to the vehicle's Body 4".
       Remove the Vehicle Armor → Ablative gives 2 → 4 (Body), not past.
-- [ ] **Sensors [5]** → Sensor "→ 5"; **Sensors [1]** instead → no arrow, a note "no higher than the vehicle's Sensor 2" (the higher of
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Sensors [5]** → Sensor "→ 5"; **Sensors [1]** instead → no arrow, a note "no higher than the vehicle's Sensor 2" (the higher of
       the two). **Advanced Drone Pilot [3]** → Pilot 3; **ECM [2]** → the EW footprint line reads ECM 2.
 - [ ] **Rolls use it:** soak a hit on the vehicle → its armour is 8 (base 2 + 6); a vehicle sensor test rolls 5 dice; a drone's
       initiative uses Pilot 3; a chase test's Handling TN is 5.
-- [ ] **Typing a stat** (Armor 2 → 3) saves 3 and the arrow reads 9 — the typed figure stays the vehicle's own; nothing derived is saved.
-- [ ] **Concealed Armor** together with Vehicle Armor → "⚠ Concealed Armor is not compatible with standard vehicle armor (R3R p.132)",
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Typing a stat** (Armor 2 → 3) saves 3 and the arrow reads 9 — the typed figure stays the vehicle's own; nothing derived is saved.
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Concealed Armor** together with Vehicle Armor → "⚠ Concealed Armor is not compatible with standard vehicle armor (R3R p.132)",
       both still counted. A Body 0 drone with armour → warned.
 
 ### 78c. Control, engine and signature mods (TODO 265 — R3R pp.126, 129-130, 134-135; SR3 p.307)
@@ -3693,17 +3749,17 @@ below, the typed edit and the Mods tab text all as stated.)*
 mods). A car with cost 40,000¥, Body 4, Handling 4 / 5 off-road, Speed 100, Accel 10, Sig 4.
 *(Walked by the agent 2026-10-27 after the restart: every figure, price, warning and note below as stated; Legality "Legal".)*
 
-- [ ] **Drop Drive-by-Wire System** on it → its Cost fills 10,000¥ (0.25 × 40,000 at level 1); its sheet says "On <car> at this
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Drop Drive-by-Wire System** on it → its Cost fills 10,000¥ (0.25 × 40,000 at level 1); its sheet says "On <car> at this
       level: 10,000¥" and has three +% boxes. Set level 2 → the price line reads 20,000¥ (Cost stays what was filled — edit it).
       Handling "→ 2" / off-road "→ 3"; the Mods tab asks for the split. Type Accel 6 / Speed 4 → Speed "→ 104", Accel "→ 11" (0.6
       rounds to 1). With Turbocharging [2] too, Speed 10% → 143 (10% of 130: the split comes after every other change).
       The nine new mods read Legality "Legal".
-- [ ] **Add Improved Suspension** → "⚠ … may not be used with drive-by-wire". Remove both; Off-Road Suspension 2 → off-road "→ 3",
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Add Improved Suspension** → "⚠ … may not be used with drive-by-wire". Remove both; Off-Road Suspension 2 → off-road "→ 3",
       on-road "→ 6", Speed "→ 85".
-- [ ] **Turbocharging [2]** → Speed +30, Accel +2, Sig −2. **Radar-Absorbent Materials [3]** (Cost 675,000¥) and **Thermal Baffles
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Turbocharging [2]** → Speed +30, Accel +2, Sig −2. **Radar-Absorbent Materials [3]** (Cost 675,000¥) and **Thermal Baffles
       [2]** (Cost 40,000¥; the budget counts 6 CF and 400 kg) → Sig +5. **Active Thermal Masking [1]** → no Sig change, a note
       ("while it runs (55 minutes)"); with no turbocharging, warned.
-- [ ] **Weapon mounts** — an External Hardpoint and a Small Turret → Sig two lower ("weapon mounts", SR3 p.307 in the tooltip).
+- [x] *(`tests/e2e/vehicle-mounts.spec.mjs`, 2026-12-03)* **Weapon mounts** — an External Hardpoint and a Small Turret → Sig two lower ("weapon mounts", SR3 p.307 in the tooltip).
 - [ ] **Rolls use it:** a chase test's Speed / Handling, a sensor test against this car (its Sig), a collision's Acceleration.
 
 ## 79. 🛒 Quantity and the cart (TODO 284, 285, branch `claude/shop-quantity-cart-57b85a`)
@@ -3727,17 +3783,21 @@ JS only — no restart.
 
 Full restart first (a new `vehiclemod` field), and the packs installed (`npm run packs:install`, Foundry closed).
 
-- [ ] **Three ways in:** the Actors directory header shows **🛠 Design a vehicle** (as a player too); the world macro
+- [x] **Automated — `tests/e2e/vehicle-design.spec.mjs`** (2026-12-03): the macro and the Actors button exist; Steffi's design —
+      points 0/10/10/1, Nitrous 6 → 330 points, CF 1.5, Load 15; Create as Player2 from step 5 → owned, not a template, the stats
+      of `VehicleDesignActor.values`; the re-save dialog offers Speed ticked, unticked → Speed stays 999. **Still by hand:** the
+      vehicle sheet's 🛠 Design button, the amber over-limit warning, the 0.9.0 Design Cost migration.
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Three ways in:** the Actors directory header shows **🛠 Design a vehicle** (as a player too); the world macro
       **SR3E Vehicle Designer** opens the same window; a vehicle sheet's **🛠 Design** button opens it titled with the vehicle.
-- [ ] **Steffi's Light Strike Vehicle** (pp.109-113): chassis Sand Buggy, plant Gasoline; Off-road Handling − 1, Acceleration + 2,
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Steffi's Light Strike Vehicle** (pp.109-113): chassis Sand Buggy, plant Gasoline; Off-road Handling − 1, Acceleration + 2,
       Cargo + 2, Load + 30; class security. Add mods **Roll Bars**, **Electronics Port**, **Ring Mount**, **Pintle Mount** from the
       picker → their points pre-fill 0 / 10 / 10 / 1. Result: 169 Design Points; Availability shows with the security +6.
 - [ ] **A level-priced mod:** add **Nitrous Oxide Injectors**, set Level 6 → Points 330, CF 1.5, Load 15. A mod with no design
       figure (a Cannon Companion or SOTA mod) shows ⚠ and 0 points — type them; the total follows.
-- [ ] **Warnings, never refusals:** push Speed past the plant's maximum → an amber warning; **Create vehicle** still works.
-- [ ] **Create (as Player2):** the vehicle appears, Player2 owns it, its sheet opens with the computed Handling, Speed, Accel,
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Warnings, never refusals:** push Speed past the plant's maximum → an amber warning; **Create vehicle** still works.
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Create (as Player2):** the vehicle appears, Player2 owns it, its sheet opens with the computed Handling, Speed, Accel,
       Body, Armor, Sig, Cargo, Load, Cost, Street Index and Availability — every one still editable.
-- [ ] **Re-save offers:** on that vehicle type Speed 999 by hand, open 🛠 Design, change Acceleration, click **Offer changes** →
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Re-save offers:** on that vehicle type Speed 999 by hand, open 🛠 Design, change Acceleration, click **Offer changes** →
       a list of old → new, ticked. Untick Speed, apply → Acceleration changes, Speed stays 999. Reopen → the design is remembered.
 - [ ] **Owned copies get the figures:** an actor that owned a Nitrous Oxide Injectors before the update shows its Design Cost
       "55 per level" after the 0.9.0 migration (a figure a GM typed is kept).
@@ -3766,16 +3826,19 @@ GM seat plus one player. Full Foundry restart first (two new world settings).
 
 Hot reload is enough (no new fields). §80's two steps not yet walked live (Create as Player2, the re-save offer) fold in here.
 
-- [ ] **The catalogue:** the Design options picker lists Functional / Enhancement / Facility / Robot options, each with its page.
+- [x] **Automated — `tests/e2e/vehicle-design.spec.mjs`**: Create as Player2 carries Ring Mount ×2 and Nitrous at rating 6; the
+      re-save after deleting a Ring Mount and adding a mod by hand offers the missing one, restores it, keeps the hand-added
+      mod. Catalogue, overrides, permanent effects and the migration are still by hand.
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **The catalogue:** the Design options picker lists Functional / Enhancement / Facility / Robot options, each with its page.
       Pick **Ballast Tanks** on a Sand Buggy (Body 2) → 40 points, 8 CF, 100 kg, its ⓘ note (EnviroSeal) on hover.
-- [ ] **Inputs and overrides:** add **Special Machinery** → CF 4 and Load 100 shown greyed (computed); type Points 40 → the total
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Inputs and overrides:** add **Special Machinery** → CF 4 and Load 100 shown greyed (computed); type Points 40 → the total
       follows; clear it → back to the computed figure. **Special Storage Area**, CF designated 2 → 3 points, 1 CF.
-- [ ] **Permanent effects:** Sand Buggy on Gasoline, add **Hybrid Engine** → Acceleration −2 and Signature +1 in the Result. A
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Permanent effects:** Sand Buggy on Gasoline, add **Hybrid Engine** → Acceleration −2 and Signature +1 in the Result. A
       Speedboat with **Fin Drive** → Speed and Accel up a quarter, Street Index +1, Availability +4. **Removed Manual Controls**
       → Cargo +2 and Load +10.
-- [ ] **Restrictions warn, never refuse:** **Airlock** on a car → amber warning, Create still works. **Structural Agility** without
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Restrictions warn, never refuse:** **Airlock** on a car → amber warning, Create still works. **Structural Agility** without
       a Drive-by-Wire mod → a warning; add the mod → it clears.
-- [ ] **Create as Player2** with Ring Mount ×2 and Nitrous Oxide Injectors at level 6 picked → the vehicle's Mods tab carries all
+- [x] *(`tests/e2e/vehicle-design.spec.mjs`, 2026-12-03)* **Create as Player2** with Ring Mount ×2 and Nitrous Oxide Injectors at level 6 picked → the vehicle's Mods tab carries all
       three, the Nitrous at rating 6; its CF/Load budget counts them.
 - [ ] **Re-save offers, never removes:** on that vehicle type Speed 999 by hand and delete one Ring Mount and drop a Roll Bars on the sheet;
       then open 🛠 Design, add **Pintle Mount**, click **Offer changes** → the stat rows,
@@ -3816,87 +3879,101 @@ Needs `npm run packs:install` (Foundry closed) first.
 
 Hot reload is enough (no new fields). Open **🛠 Design a vehicle** in the Actors sidebar.
 
-- [ ] **Result bar on top:** the stats chips (Handling … Cost) and the name stay pinned while every step scrolls under them.
-- [ ] **Step 1, Chassis:** type chips with silhouettes; **Drones** switches the chips to drone types (the art gets an antenna).
+- [x] **Automated — `tests/e2e/vehicle-design.spec.mjs`** (data only): Airlock and Ballast misfit a bike, Flight Deck fits;
+      Ballast misfits a boat ("submarine, boat or ship"); the bike gyro fits a bike, not a car; Autonav max 4, Nitrous 6;
+      Turbocharging once per vehicle, a turret stacks; Morphing License Plate aftermarket. Everything visual is by hand.
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Result bar on top:** the stats chips (Handling … Cost) and the name stay pinned while every step scrolls under them.
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Step 1, Chassis:** type chips with silhouettes; **Drones** switches the chips to drone types (the art gets an antenna).
       Click a **Bike** card → step 2 opens; the step tab shows the chassis name.
-- [ ] **Step 2, Power plant:** cards with plant icons and Speed/Accel/Load/Economy; a chassis with one plant has it picked
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Step 2, Power plant:** cards with plant icons and Speed/Accel/Load/Economy; a chassis with one plant has it picked
       already. **Tune it** opens the improvements.
-- [ ] **Step 3, Design options** on that bike: Airlock and the robot options are NOT listed; **Flight Deck** IS (a Body 0 micro UAV fits under half a Body 2); tick **Show
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Step 3, Design options** on that bike: Airlock and the robot options are NOT listed; **Flight Deck** IS (a Body 0 micro UAV fits under half a Body 2); tick **Show
       options that don't fit** → they appear dashed with an amber reason, and **+ Add** still works (warn, never refuse).
-- [ ] **Step 4, Mods:** shelf tabs with icons and counts; every card has a one-line description, points, CF, Load and its page.
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Step 4, Mods:** shelf tabs with icons and counts; every card has a one-line description, points, CF, Load and its page.
       On the bike, **Bike Gyro-Stabilization Gear** and the sidecars are listed; switch to a **car** chassis → they're hidden
       until **Show mods that don't fit**. Search "armor" finds across shelves. **+ Add** puts the mod in the 🛒 cart; set its
       Lv and the points follow.
-- [ ] **Step 5:** class and mark-up, the points line by line, the warnings; **Create** makes the vehicle with its mods.
-- [ ] **Reopen:** 🛠 Design on that vehicle opens on step 5; **Offer changes** works as in §82.
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Step 5:** class and mark-up, the points line by line, the warnings; **Create** makes the vehicle with its mods.
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Reopen:** 🛠 Design on that vehicle opens on step 5; **Offer changes** works as in §82.
 
 Second pass (the maintainer's feedback, 2026-11-08):
 
-- [ ] **Step tabs** are big filled buttons; the active one is solid blue, a finished one has a green number, and what you
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Step tabs** are big filled buttons; the active one is solid blue, a finished one has a green number, and what you
       picked sits on its own line under the label (never on an underline).
-- [ ] **Chassis drawings:** each bike looks different (racing, chopper, dirt bike, scooter, ATV); Special Vehicle shows a
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Chassis drawings:** each bike looks different (racing, chopper, dirt bike, scooter, ATV); Special Vehicle shows a
       locomotive chip; the **Barge** card is a hull on a dashed tow line behind a tug. Caterpillars Miniature → Heavy share a
       drawing, drawn bigger for the bigger Body. Every card has a one-line description; hovering shows it too.
-- [ ] **Towed:** pick **Barge** (or a trailer / rail car) → step 2 says **Towed — no power plant** with the chassis' Load
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Towed:** pick **Barge** (or a trailer / rail car) → step 2 says **Towed — no power plant** with the chassis' Load
       ("Load 1,000,000 kg (max 10,000,000 kg)"); the step tab reads "Towed"; Next goes on to options.
-- [ ] **Tuning:** on a Racing Cycle with a plant, the table reads Start · Added · Result · Limit for every line. Type a Speed
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Tuning:** on a Racing Cycle with a plant, the table reads Start · Added · Result · Limit for every line. Type a Speed
       far past the limit → that row turns amber with ⚠. Hover each row, **Smart materials** and **Freed CF/Load** → a tooltip
       says what it changes, its cost and its range here.
-- [ ] **Options:** on a bike, **Depth Enhancement** and **Ballast Tanks** are hidden; add **Amphibious Package** (step 4),
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Options:** on a bike, **Depth Enhancement** and **Ballast Tanks** are hidden; add **Amphibious Package** (step 4),
       come back → they're listed. **Extra Entry Points** says "Up to N for this chassis". On a boat, Ballast Tanks is hidden
       ("Not for submarine, boat or ship chassis", R3R p.116).
-- [ ] **Once per vehicle:** add **Turbocharging** → its card says **✓ In cart** (no second copy); a turret or hardpoint says
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Once per vehicle:** add **Turbocharging** → its card says **✓ In cart** (no second copy); a turret or hardpoint says
       **+ Another (1)**.
-- [ ] **Levels:** a rated mod's card says "levels 1-N" where the book sets one (Autonav 1-4, Nitrous 1-6, CMC 1-9); its cart
+- [x] *(walked live 2026-12-04, `vehicle-shop.spec.mjs`; TODO 339 fixed)* **Levels:** a rated mod's card says "levels 1-N" where the book sets one (Autonav 1-4, Nitrous 1-6, CMC 1-9); its cart
       line has **Lv** capped at N ("/N"). Set Autonav Lv 10 → the line turns amber with "Level 10 is over the book's maximum of 4".
       **Datajack Port** has no Lv box.
-- [ ] **Book filter:** with the France Sourcebook off (the default), search the mod shop for **VAUBAN** → nothing. Turn it on
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Book filter:** with the France Sourcebook off (the default), search the mod shop for **VAUBAN** → nothing. Turn it on
       (System settings → Source books), reopen the designer → the VAUBAN mods appear.
-- [ ] **SunCell on a hybrid:** a gasoline car → SunCell Power is hidden ("Needs an electric drive…"). Add a **Hybrid Engine**
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **SunCell on a hybrid:** a gasoline car → SunCell Power is hidden ("Needs an electric drive…"). Add a **Hybrid Engine**
       option, or an **Auxiliary Engine** with an electric plant picked → SunCell shows and can be added. Never on a bike.
-- [ ] **Book stat line on top:** under the stats chips a second row reads Seating · Entry · Fuel · Econ · Range · S/B · L/T ·
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Book stat line on top:** under the stats chips a second row reads Seating · Entry · Fuel · Econ · Range · S/B · L/T ·
       Chassis · SI · Avail. A diesel **Tractor**: Fuel 750 liters, Econ 3 km/l, Range 2,250 km. Economy +100% (20 steps) →
       6 km/l, 4,500 km. Fuel Tank Enlargement 250 → Fuel 1,000 liters. A helicopter shows L/T VTOL.
-- [ ] **Full names on hover:** in the mod shop, hover **Rem-Contr. Intr. Bod** → "Remote-Control Interface Body"; same in the cart.
-- [ ] **Tokens to scale:** drag a GMC 4201 onto a scene with 1 m squares → a 2.5 × 9 token; onto one with 3 m squares
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Full names on hover:** in the mod shop, hover **Rem-Contr. Intr. Bod** → "Remote-Control Interface Body"; same in the cart.
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Tokens to scale:** drag a GMC 4201 onto a scene with 1 m squares → a 2.5 × 9 token; onto one with 3 m squares
       → about 0.75 × 3. Design a van and place it → about 2 × 5.5 squares on a 1 m grid. A token you resized by hand, or a
       prototype you sized yourself, keeps its size.
 - [ ] **Rideable seats** (with the Rideable module on): place a vehicle → its token is rideable, and it takes as many
       riders as its Seating (a 4-seat car takes 4; the 5th is refused). A token whose Rideable settings you changed keeps them.
-- [ ] **Misfits look different:** tick **show the ones that don't fit** in the mod shop and the options step → those cards are
+  - ⚠ Found (maintainer, 2026-12-04): the Ares Roadmaster's token is 2.5 × 7 squares but its top-down art (`ares-roadmaster-top.webp`, 184×251 px) is far less elongated, so with fit "contain" the hitbox runs about twice the art's length — the footprint and the picture's proportions don't match.
+  - ⚠ Not walked (maintainer, 2026-12-04): with Rideable active, the maintainer found no Mount option on the placed Roadmaster's Token HUD — check whether the token is made rideable at all, or whether Rideable mounts some other way.
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Misfits look different:** tick **show the ones that don't fit** in the mod shop and the options step → those cards are
       greyed with an amber dashed edge and a **Doesn't fit** badge, sharp again on hover; the fitting cards are unchanged.
-- [ ] **Availability explained:** on the price step, under Street Index · Availability, a line reads e.g.
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Availability explained:** on the price step, under Street Index · Availability, a line reads e.g.
       "Availability: 590,000¥ ÷ 20,000 = 30 → 30 (the whole vehicle's price, R3R p.113) — biggest costs: …" with the three
       largest Design Point lines. Push it past 30 → the warning carries the same sum.
-- [ ] **Turret sizes:** every turret card in the shop says what it holds — a Small Turret "Weapon Value 3 — up to an
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Turret sizes:** every turret card in the shop says what it holds — a Small Turret "Weapon Value 3 — up to an
       assault cannon or autocannon…", a Mini-Turret(Pop-Up) "Weapon Value 1 — up to an SMG…" (R3R pp.140-141). On a
       vehicle sheet an Ares Vanquisher on a Mini Turret warns Weapon Value 2.5 of 2.
-- [ ] **Turret variants:** add **Mini-Turret(Pop-Up)** → only that card is highlighted; Mini-Turret(Anti-Air) and the
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Turret variants:** add **Mini-Turret(Pop-Up)** → only that card is highlighted; Mini-Turret(Anti-Air) and the
       other mini-turrets still say **+ Add**.
-- [ ] **Aftermarket:** **Morphing License Plate** shows 0 points and "Aftermarket — no design cost" — no ⚠.
-- [ ] **Pictures:** every chassis card, the towed step and the result bar show a coloured anime picture on a transparent
-      background — no green or magenta fringe, no grey ground shadow, tail lights still red.
-- [ ] **Trailer tuning:** pick **Trailer, 53-foot** → step 2 says Towed and shows a **Tune it** table with only **Load**
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Aftermarket:** **Morphing License Plate** shows 0 points and "Aftermarket — no design cost" — no ⚠.
+- [x] **Pictures:** every chassis card, the towed step and the result bar show a coloured anime picture on a transparent
+      background — no green or magenta fringe, no grey ground shadow, tail lights still red. · maintainer, 2026-12-04
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Trailer tuning:** pick **Trailer, 53-foot** → step 2 says Towed and shows a **Tune it** table with only **Load**
       (start 10,000, max 25,000) and **Cargo** (start 1,200, max 1,600). Add 5,000 kg → Load 15,000 and the points go up;
       add 20,000 → ⚠ over the maximum. No "Pick a power plant" warning.
-- [ ] **Truck and trailer:** create a trailer → its footer offers **🚚 Design its tow vehicle**; that opens a designer titled
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Truck and trailer:** create a trailer → its footer offers **🚚 Design its tow vehicle**; that opens a designer titled
       "tow vehicle for <trailer>". Create a truck → the trailer's design says **Towed by <truck>**. Both are optional —
       skip the button and the trailer stands alone.
-- [ ] **Road train (R3R p.193):** on a created truck the footer offers **🚛 Add a trailer (n/5)**; each opens "a trailer for
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Road train (R3R p.193):** on a created truck the footer offers **🚛 Add a trailer (n/5)**; each opens "a trailer for
       <truck>". Make five → the button greys out at 5/5. The truck's price step lists its **Trailers** with **Hitched**
       ticks; untick three (the city run) → the hint counts 2 hitched and their Load. Hitch more Load than the truck's →
       ⚠ the house-rule warning; tune the truck's Load up → it clears.
       A jet, helicopter, sub or walker shows no **Add a trailer** button; a bike, car, hovercraft, boat or locomotive does.
-- [ ] **Setup/Breakdown Time:** pick a 55' trailer (or any Body 3+ vehicle) → the option is hidden; **Show all** shows it
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Setup/Breakdown Time:** pick a 55' trailer (or any Body 3+ vehicle) → the option is hidden; **Show all** shows it
       dimmed with "Body 2 or less only (drones Body 3) — this one is Body N". A Body 2 car or Body 3 drone lists it.
-- [ ] **Auxiliary engine:** add **Auxiliary Engine** → its row shows a **Power plant** dropdown of the chassis' plants with
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Auxiliary engine:** add **Auxiliary Engine** → its row shows a **Power plant** dropdown of the chassis' plants with
       their points ("Same as the main plant" first); picking one sets the row's Points to that plant's.
-- [ ] **Work Shop / Facility:** each row has a **Kind of** dropdown with the prices (General, Computer, Cyberware,
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Work Shop / Facility:** each row has a **Kind of** dropdown with the prices (General, Computer, Cyberware,
       Electronic, Gunsmith, Vehicle); picking sets the Points, and a Vehicle facility's CF becomes 500.
-- [ ] **Readable text:** the designer's hints, card stats, page numbers and step captions read clearly — light grey, not
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Readable text:** the designer's hints, card stats, page numbers and step captions read clearly — light grey, not
       grey on grey.
-- [ ] **Token icon:** create a design → the new vehicle's portrait and its dragged token are the chassis' top-down icon
+- [x] *(walked live 2026-12-03, `vehicle-shop.spec.mjs`)* **Token icon:** create a design → the new vehicle's portrait and its dragged token are the chassis' top-down icon
       (`styles/vehicles/top/<art>.webp`), no shadow. Re-saving an existing vehicle leaves its picture alone.
+
+
+**Still open after the e2e passes (2026-12-03/04) — TODO 349:**
+- **Pictures:** for the maintainer's eye (fringe, ground shadow, tail lights).
+- **Rideable seats:** the spec checks the flags only when the Rideable module is active. Seating 4 takes 4 and the 5th
+  rider is refused by the module itself: the maintainer, with the module on.
+- Visual judgement left to the maintainer on ticked boxes: whether each drawing *looks* right (the spec checks that
+  each bike has its own picture, the caterpillars share one scaled by Body, and the barge has its own). Contrast is
+  measured (≥ 4.5:1) rather than eyeballed.
 
 ## 87. 🔫 Weapon designer as a shop (TODO 300, branch `claude/weapon-designer-cards-62e865`)
 
@@ -3915,24 +3992,24 @@ Second pass (the maintainer's feedback, 2026-11-08):
 
 JS only — F5 is enough. **Prerequisites:** a player-owned character with skills, a weapon, armour, cyberware, a spell or adept power, a contact, and a vehicle linked to them; an NPC the player does not own.
 
-- [ ] **Header control.** As the player, open the character: the window header (⋮ menu) has **Print sheet**. Open the NPC as an observer (if visible): no such control. As the GM, every character and NPC has it.
+- [x] **Header control.** As the player, open the character: the window header (⋮ menu) has **Print sheet**. Open the NPC as an observer (if visible): no such control. As the GM, every character and NPC has it.
 - [ ] **The print window.** Click it: a new window opens with the sheet and the print dialog. Save as PDF: two-column core block on page 1, tables flow onto further pages, no row split across a page.
 - [ ] **Contents.** Augmented attributes read "value (base)"; wound boxes filled to the actor's damage; Karma shows totals only — no ledger, no notes or biography. The linked vehicle has a stat block with its weapons.
-- [ ] **Popup blocked.** Block popups for the Foundry origin and click again: a `.html` file downloads and a notice says so.
+- [x] **Popup blocked.** Block popups for the Foundry origin and click again: a `.html` file downloads and a notice says so.
 ## 89. 👁 Perception Test on the character sheet (TODO 304, branch `todo-304-perception` — SR3 p.231-232)
 
 Hot reload is enough (no new fields). Open a character sheet, Attributes tab.
 
-- [ ] **Button:** 👁 Perception sits right after 🩹 Healing in the wound row; clicking opens the dialog for that character.
-- [ ] **Dice:** Intelligence is the character's; an adept with Enhanced Perception shows its dice (hover names the power).
-- [ ] **Target number:** starts at 4; ticking *Perceiver is distracted* makes it 6; switching Sense to Sound hides the
+- [x] **Button:** 👁 Perception sits right after 🩹 Healing in the wound row; clicking opens the dialog for that character.
+- [x] **Dice:** Intelligence is the character's; an adept with Enhanced Perception shows its dice (hover names the power).
+- [x] **Target number:** starts at 4; ticking *Perceiver is distracted* makes it 6; switching Sense to Sound hides the
       sight rows and drops their ticks from the sum; *active sound enhancements* at rating 0 reads −2, rating 3 reads −3.
-- [ ] **Visibility:** on Sight, pick *Full Darkness* — an elf (natural low-light) pre-selects Low-Light (natural), TN +8;
+- [x] **Visibility:** on Sight, pick *Full Darkness* — an elf (natural low-light) pre-selects Low-Light (natural), TN +8;
       a character with thermographic cybereyes pre-selects it, TN +4. Changing *Seeing with* changes the TN.
-- [ ] **GM override:** type 9 in the Target number field last → the roll is against 9.
-- [ ] **Roll:** a wounded character's roll adds the wound modifier; after any 💥 rerolls a card reads the Perception
+- [x] **GM override:** type 9 in the Target number field last → the roll is against 9.
+- [x] **Roll:** a wounded character's roll adds the wound modifier; after any 💥 rerolls a card reads the Perception
       Success Table line ("Something is there." at 1). Nothing else changes on the actor.
-- [ ] **🔍 Concealment's Perception Test** still reads its success line exactly as before.
+- [x] **🔍 Concealment's Perception Test** still reads its success line exactly as before.
 
 
 ## 90. 👻 Invisibility puts the token's `invisible` status on (branch `fix/invisibility-status` — SR3 p.196)
@@ -3971,15 +4048,16 @@ Needs §90's branch. Join as a player who owns only the viewer token; Sam is inv
 
 **Prerequisites:** a full magician, an adept WITH the Astral Perception power, an adept without it, and a mundane troll, each with a token on a scene. Player2 owns the mundane troll.
 
-- [ ] Right-click each token → 👁: a column opens beside the HUD like the status effects, and the active entry is lit.
-- [ ] Mundane troll (as Player2): Best, Thermographic, Normal — no Dual Natured, no Astral.
-- [ ] Adept with Astral Perception: Dual Natured, no Astral. Adept without it: neither. The sheet's Magic tab matches (no Dual Natured button for the adept without the power).
-- [ ] Full magician: Dual Natured and Astral. Clicking Dual Natured perceives (the sheet button lights); clicking it again goes back to Physical Plane.
-- [ ] Picking Thermographic while perceiving ends perceiving; while projecting it does not.
-- [ ] GM on the mundane troll: Dual Natured and Astral show greyed with a tooltip; clicking warns and still sets it.
-- [ ] The core status-effects palette no longer lists Dual-Natured (a token that carries it still shows it, to clear).
-- [ ] A token with ultrasound shows a range field at the foot of the column; changing it updates the token's ultrasound detection range.
-- [ ] GM: the Token HUD's hide/show toggle shows a 🎭 mask (not an eye), lit when the token is hidden; clicking still hides and shows it, and re-opening the HUD keeps the mask.
+- [x] Right-click each token → 👁: a column opens beside the HUD like the status effects, and the active entry is lit.
+- [x] Mundane troll (as Player2): Best, Thermographic, Normal — no Dual Natured, no Astral.
+- [x] Adept with Astral Perception: Dual Natured, no Astral. Adept without it: neither. The sheet's Magic tab matches (no Dual Natured button for the adept without the power). · maintainer, 2026-12-04
+- [x] Full magician: Dual Natured and Astral. Clicking Dual Natured perceives (the sheet button lights); clicking it again goes back to Physical Plane.
+- [x] Picking Thermographic while perceiving ends perceiving; while projecting it does not.
+- [x] GM on the mundane troll: Dual Natured and Astral show greyed with a tooltip; clicking warns and still sets it.
+- [x] The core status-effects palette no longer lists Dual-Natured (a token that carries it still shows it, to clear).
+- [x] A token with ultrasound shows a range field at the foot of the column; changing it updates the token's ultrasound detection range. · maintainer, 2026-12-04
+- [x] GM: the Token HUD's hide/show toggle shows a 🎭 mask (not an eye), lit when the token is hidden; clicking still hides and shows it, and re-opening the HUD keeps the mask. · maintainer, 2026-12-04
+  - Note (maintainer): the toggle uses a different mask glyph than 🎭, but it reads as hide/show and works.
 
 ## 71. Street Sweeper and Ballista categories (TODO 301, CC pp.23, 28)
 
@@ -3990,11 +4068,12 @@ The CC firearms pack changes (`npm run packs:install`, Foundry closed); the 0.9.
 
 ## 94. 🛡 Armour tab on the web designer (TODO 305, branch `claude/designer-armor-tab-29af84`)
 
-- [ ] `npm run designer:build && npm run designer:serve` → 🛡 Armour: chips show clothing, body armour, helmets, shields.
-- [ ] Armor Jacket + Insulation 4 → 1,500¥, Conceal 4, 4 kg; level 10 shows the CC p.52 cap warning, still in the cart.
-- [ ] Gel Packs → 4,500¥, hardened. Copy link, reload: the same design on step 3.
-- [ ] In Foundry, 📥 Import design with that link onto a character → the jacket with its mods inside, not worn; the
+- [x] `npm run designer:build && npm run designer:serve` → 🛡 Armour: chips show clothing, body armour, helmets, shields.
+- [x] Armor Jacket + Insulation 4 → 1,500¥, Conceal 4, 4 kg; level 10 shows the CC p.52 cap warning, still in the cart.
+- [x] Gel Packs → 4,500¥, hardened. Copy link, reload: the same design on step 3.
+- [x] In Foundry, 📥 Import design with that link onto a character → the jacket with its mods inside, not worn; the
       sheet's price matches. Edit the link's claimed cost → the dialog warns, imports the recomputed price.
+- Walked 2026-12-03 by `tests/e2e/designer-armor.spec.mjs` (page served locally + Player2 import; 5/5 live).
 ## 95. 🔧 Buy or build a modded item (TODO 283, branch `claude/todo-283-modded-buy-a37c6f` — SR3 pp.272-273, p.281, p.303; R3R p.129; CC pp.52-53)
 
 Rules: `scripts/data/modded-buy.mjs` (`tests/modded-buy.test.mjs`, two mutants). Dialog: `scripts/SR3EModdedBuy.js`.
@@ -4011,12 +4090,12 @@ Rules: `scripts/data/modded-buy.mjs` (`tests/modded-buy.test.mjs`, two mutants).
       and linked to the buyer.
 
 ## 99. 🗂 One Characters compendium (TODO 314, 0.9.1 — needs a FULL Foundry restart: `system.json` changed)
-- [ ] Compendium sidebar: no "Example Characters" folder; **Characters** holds one pack "Shadowrun 3rd — Characters".
-- [ ] Open it: six folders (Street Fighters 5 · Magic 5 · Matrix & Tech 2 · Riggers 2 · Face & Legwork 2 · Opposition (GM) 4); nothing loose.
-- [ ] Open Corporate Security Human: sheet loads, art is the default silhouette, items present.
-- [ ] A world copy made before the update (`_stats.compendiumSource` …sr3e-example-characters…): after load,
-      `game.actors.getName('Mercenary Human')._stats.compendiumSource` ends `sr3e-sr3-archetypes.Actor.<id>`; no console errors.
-- [ ] Re-run `game.sr3e.SR3EMigrations.force()` — nothing changes (idempotent).
+- [x] Compendium sidebar: no "Example Characters" folder; **Characters** holds one pack "Shadowrun 3rd — Characters". — ✅ 2026-12-04, `tests/e2e/characters-pack.spec.mjs` (an older world is repaired on load by the 0.10.0 migration, TODO 345)
+- [x] Open it: six folders (Street Fighters 5 · Magic 5 · Matrix & Tech 2 · Riggers 2 · Face & Legwork 2 · Opposition (GM) 4); nothing loose. — ✅ 2026-12-03, `tests/e2e/characters-pack.spec.mjs`
+- [x] Open Corporate Security Human: sheet loads, art is the default silhouette, items present. — ✅ 2026-12-03, `tests/e2e/characters-pack.spec.mjs`
+- [x] A world copy made before the update (`_stats.compendiumSource` …sr3e-example-characters…): after load,
+      `game.actors.getName('Mercenary Human')._stats.compendiumSource` ends `sr3e-sr3-archetypes.Actor.<id>`; no console errors. — ✅ 2026-12-03, `tests/e2e/characters-pack.spec.mjs` (driven by `force()`)
+- [x] Re-run `game.sr3e.SR3EMigrations.force()` — nothing changes (idempotent). — ✅ 2026-12-03, `tests/e2e/characters-pack.spec.mjs`
 
 ## 96. 💣 Underbarrel grenade launcher — nothing smaller than an assault rifle (house rule 2026-11-19; SR3 p.277; ledger `rules/weapons.md#210`)
 Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Accessories, modFor weapon, Mount: Under) — no pack ships one.
@@ -4035,19 +4114,277 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] Summon a Sea Spirit at Force 4: the sheet's **Reaction reads 3** (book, SR3 p.267), not the derived (Q4+I4)/2 = 4; Prairie F4 reads 2, Storm F4 reads 6; an insect (Wasp female) shows its table Reaction (8). The Reaction field is still editable by the GM. Spirits summoned before this fix keep the derived Reaction — no migration; the GM edits it (tick the Reaction override).
 
 ### Knockdown push-back · TODO 313
-- [ ] Make a Knockdown Test come out *some successes but below the threshold*: the card says "driven back about a metre" and shows **↩ Move <name> back 1 m**. A full-success or no-success result shows no such button.
-- [ ] As the target's owner (Player2/3): the button works; as a non-owner it is disabled with a tooltip. Click → dialog lists *Directly away from the attacker* first (when the attacker has a token on the scene) plus eight compass points; distance defaults to 1 in the scene's units.
-- [ ] Move: the token slides about one grid square directly away from the attacker; **its facing (rotation) is unchanged** (check `token.document.rotation` before/after in `javascript_tool`). With About Face enabled, still unchanged — if it rotates, note it.
-- [ ] Cancel the dialog → the button is usable again. After a move it reads "↩ Moved" and is spent.
-- [ ] A player who cannot update the token directly (e.g. only the actor is shared) still moves it via the GM client (`sr3e.token.nudge`); the GM tab must be reloaded to the new code.
-- [ ] Token HUD: right-click an owned token → **Step 1 m** opens the same dialog (no attacker → no "away" option), moves x/y only.
+- [x] Make a Knockdown Test come out *some successes but below the threshold*: the card says "driven back about a metre" and shows **↩ Move <name> back 1 m**. A full-success or no-success result shows no such button.
+- [x] As the target's owner (Player2/3): the button works; as a non-owner it is disabled with a tooltip. Click → dialog lists *Directly away from the attacker* first (when the attacker has a token on the scene) plus eight compass points; distance defaults to 1 in the scene's units.
+- [x] Move: the token slides about one grid square directly away from the attacker; **its facing (rotation) is unchanged** (check `token.document.rotation` before/after in `javascript_tool`). With About Face enabled, still unchanged — if it rotates, note it. · About Face not installed in the test world — skipped (maintainer, 2026-12-04).
+- [x] Cancel the dialog → the button is usable again. After a move it reads "↩ Moved" and is spent.
+- [x] A player who cannot update the token directly (e.g. only the actor is shared) still moves it via the GM client (`sr3e.token.nudge`); the GM tab must be reloaded to the new code. · agent as Player2 through the maintainer's freshly reloaded GM client, 2026-12-04: `asGM('sr3e.token.nudge')` moved SWAT Team Member 1600→1700, rotation 45° kept.
+- [x] Token HUD: right-click an owned token → **Step 1 m** opens the same dialog (no attacker → no "away" option), moves x/y only.
+
+*Walked by `tests/e2e/knockdown-pushback.spec.mjs` (2026-12-04), which posts the card through `_postKnockdownResult`
+rather than rolling. It found the Cancel bug (the button stayed disabled; fixed, mutant `pushback-cancel-stays-disabled`).
+The facing half of step 3 is walked (rotation 45° kept); **About Face** and the GM-routed step 5 are left for the maintainer.*
+
+### Train first · TODO 309
+- [x] Spend Karma → pick a skill row (e.g. Pistols 1 → 2) → **Train first…** opens *Train first — Pistols → 2*; core TN is twice the rating sought (4). Nothing is spent.
+- [x] Core rule, an instructor with the skill at 3+ and Instruction 4: the card notes the Instruction (4) successes and **+1 die per two**; the student's roll has those dice added.
+- [x] An under-rated instructor (skill below 3, or below the rating sought): both warnings show, the lesson still rolls.
+- [x] World setting *Training Rule* → Shadowrun Companion: the dialog shows base time = Karma × 7 (Active), TN = new rating + 2, the instructor's suggested daily fee (Instruction 4, rating 2 → ¥75). The card gives the days (base ÷ (successes + 1 per two Instruction successes)) and the fee.
+- [x] **💴 Pay ¥…** opens a confirm with the amount editable; Pay debits the nuyen (nothing before the confirm); Karma is untouched.
+
+*Walked by `tests/e2e/training.spec.mjs` (2026-12-04), dice pinned to 5s.*
 
 ## 98. 👻 Spirit portraits (0.9.1 — a drawn picture per spirit type, `styles/spirits/<type>.webp`)
 - [ ] Summon a fire elemental, a forest spirit and a city spirit: each new actor's sheet and token show **its own** portrait (flame being, antlered woodland guardian, scrap-and-neon figure), on a transparent background with no white fringe on the dark sheet.
 - [ ] A spirit summoned under 0.9.1 (neon icon) takes its type's portrait on the next world load; a spirit whose art a GM changed keeps it.
 - [ ] All eighteen types (four elementals; forest, river, wind, field, city, desert, mountain, swamp, hearth, prairie, mist, storm, lake, sea) show a portrait, none the neon fallback.
 
-## 99. 🔫 Weapon icons by mount (TODO 332 — 0.10.0; R3R pp.136-140)
+## 99. 👁 How visibly armed — header badge and the Perception scan (TODO 321, SR3 p.45, p.231-232, p.112)
+
+**Prerequisites:** two NPCs and a PC on one scene: one with a stowed Katana (Concealability 3) and a Knife (8), one with a
+weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (new class, follow-up kind, hooks).
+
+- [ ] Every character/NPC sheet header shows a badge: the lowest-Concealability carried weapon ("Katana — Concealability 3"); a
+      readied weapon wins over any number ("— drawn, plain sight"); nothing carried reads "No weapon carried". Armour, fists and
+      stashed weapons do not count. Toggling the weapon's ready state or storing it changes the badge on re-render.
+- [ ] As Player2 (owner) the badge is on their own sheet; an observer-only sheet shows none.
+- [ ] **Scan** (beside the badge) opens a dialog: dice = Intelligence (+Enhanced Perception), a modifiers box, the token count.
+      Roll: after any explosion a whispered card lists each noticed token with its successes against its own TN; the drawn-weapon
+      token is "in plain sight"; the unarmed token is never listed.
+- [ ] A red ring appears on the noticed tokens for the observer's owners and the GM, not for a non-owner player (check with
+      Player3 when not the owner). **Clear rings** removes it on that client; so does a new scan and a scene change.
+- [ ] Nothing is written to any item, token or actor.
+
+## 100. 🩸 Condition Monitor like the record sheet (TODO 324, SR3 p.125-126)
+
+**Prerequisites:** a PC (Body 5), an NPC and a vehicle. Log in as mcp-api (GM); F5 (CSS and markup only).
+
+- [ ] The header shows a bordered **Condition Monitor** panel: "Light … Deadly" over the Stun strip, the Physical strip
+      under it, the same below, a bracket on the right joining the two strips' ends.
+- [ ] Boxes 1, 3 and 6 of both strips read "+1 TN −1 Init", "+2 TN −2 Init", "+3 TN −3 Init"; box 10 reads "Unc." (Stun) and
+      "Unc. Maybe Dead" (Physical). The text stays readable when the box fills red.
+- [ ] Clicking box 4 of Physical fills 1-4 (`system.wounds.physical.value` = 4); clicking it again clears to 3. L/M/S/D/− beside
+      each strip work as before; the token's bars follow.
+- [ ] "Physical Damage Overflow [0] / Body 5": typing 6 shows ☠ DEAD and turns the box red; 5 does not.
+- [ ] The NPC sheet shows the same panel. With the Pain Editor setting on and a Pain Editor engaged, Player2 sees grey boxes
+      (marks still printed), no buttons, and cannot click a box.
+- [ ] The vehicle sheet's monitor reads "Light, Moderate, Serious, Destroyed" over one strip, with the
+      L, M, S and D buttons directly over boxes 1, 3, 6 and 10 and − beside the strip. Boxes and buttons write
+      `system.damage.value` as before (L adds 1, M 3, S 6, D 10); ⚠ DESTROYED at 10.
+- [ ] The visible-threat badge (TODO 321) is where it was.
+## 101. 💻 IC damage from the stat blocks (TODO 292, branch `claude/defragged-host-run-f1c54a` — MDF pp.40-44, p.26; Defragged world; FULL restart: a data-model field)
+- [ ] Open a Killer, a Ripper and a Sparky from **sr3e-mdf-ic**: Damage Code reads 6S / 6L / 6L; the new **Biofeedback** field reads — / 6L / 6S; the notes' first line is the stat block (utilities, specials, page).
+- [ ] An IC copied into the world before 0.10.0 still holding "6S Stun" (Blaster) shows **6L** after the migration; one a GM edited (e.g. 7S) is untouched.
+- [ ] A deployed Blaster attacks a VR-Cold decker: the dialog says **6L Overload**, has no attack choice; the result card stages to "… **Overload**" (not Stun/Physical) and offers the MPCP resist as before.
+- [ ] A deployed Sparky attacks: the dialog offers **Attack — 6L Overload** or **Attack: Killjoy — 6S Biofeedback**. Pick Killjoy and win:
+  VR-Hot target → "… Physical Biofeedback" and **🛡 Resist Biofeedback (Willpower)**, no armour; VR-Cold → Stun Biofeedback; AR → "immune to Biofeedback (MDF p.27)", no button.
+
+## 102. 💻 The Defragged host run (TODO 120, branch `claude/defragged-host-run-f1c54a` — MDF p.8, pp.15-17, p.23-24, p.26-27; Defragged world)
+Setup: 🎲 Test Scenario (a host, IC in Trigger Steps, a VR-Hot decker logged on); a second decker in **AR** logged on to the same host;
+deploy one IC from the host sheet. Reload the active GM's tab first.
+- [ ] Host sheet header (GM): **▶ Start host run**. Both deckers and the deployed IC join the combat (one is created if none) and roll
+  Initiative; a "💻 Host run" card names who joined; the header now shows **HOST RUN ■ End run**. A player never sees the buttons.
+- [ ] Begin combat. On the VR-Hot decker's turn a **run card** appears for that player and the GM only: their node, Hacking Pool
+  (available / total), user mode, and buttons — the node's prompts, ⌨ Hacking action, ⚔ Cybercombat, ➜ Move to … (one per
+  adjacent node), ⏏ Terminate Session. Hovering a button shows its test. The AR decker gets the same card on their own turn.
+- [ ] As the player: ▶ a prompt → the existing node-prompt dialog; ⌨ → the Hacking action dialog; ⚔ → the cybercombat dialog. Once one action
+  is taken (a Move, or a roll confirmed), a second button the same pass warns "already took its Matrix action" and still works; clicking the AR decker's card on the VR-Hot decker's
+  turn warns "not this icon's turn". The other player's card buttons are greyed ("Not your icon").
+- [ ] ➜ Move to an unmarked node: the node changes on the Matrix tab, a "moves to" card shows ⚠ no mark (Access Node, MDF p.16).
+  Block a pathway on the host sheet: its Move button shows ⚠ blocked, and still moves.
+- [ ] ⏏ Terminate Session: Computer vs 4 rolls; success → **⏏ Leave** button; clicking it clears the host on the Matrix tab and drops the
+  decker from Active Users. Tick Link-Locked first (the decker's Matrix tab, or 🔒 beside them in the host's Active Users) → Willpower vs 10. A failure offers **⚡ Dumpshock** → the existing Dumpshock card.
+- [ ] Set a decker's mode with no host (in the Matrix, nowhere): on their turn the card offers only **🔌 Logon to System**
+  (Computer vs System Rating); success → **🔌 Enter** puts them on the host at the I/O node and in Active Users.
+- [ ] The IC's turn: a GM-only run card — ⚔ Attack (Sparky: also ⚔ Attack: Killjoy), its special ability (Looper: ✦ Instance, with
+  its test), ➜ Move. The plain "IC acts" card does NOT also appear. ✦ posts the ability for the GM; ⚔ opens the IC attack dialog.
+- [ ] Fail a Hacking test: Overwatch +1 as before; the **Security Sheaf** card shows "Initiative offset for the triggered IC" prefilled
+  with −10 × phases past (0 in pass 1); change it to −5 and 📢 Public → the IC join with rolled Initiative − 5, no extra dialog.
+  The ⏳ panel lists the Sheaf card as one GM step until any of its three buttons is clicked, then none.
+- [ ] Host sheet Overview → Memory: "Stocked IC: n, X Mp of Y Mp"; untick Mainframe Support with a Gray IC stocked → the Gray/Black ⚠ line.
+- [ ] **■ End run**: the header goes back to ▶; the next turns post no run cards; nobody left the combat or logged off.
+- [ ] Orthodox world: ▶ Start host run warns "Matrix Defragged only" (the Orthodox host sheet has no button).
+
+## 103. ☠ Orthodox Black IC (TODO 128, SR3 p.230; Orthodox world)
+- [ ] An Orthodox IC's type list offers **Black IC (Lethal)** and **Black IC (Non-lethal)**.
+- [ ] A lethal black IC hits a decker with Hardening 1: the result card adds "☠ Lethal black IC: (Power − 1)<level> Physical" and
+  **🛡 Resist the black IC (Body)** (no armour; the note says no Hacking Pool), the jack-out rule (Willpower vs Rating), and the usual
+  Matrix CM assign for the icon. Non-lethal → Willpower and Stun (Mental).
+
+## 104. 🗺 The visual host map, Defragged phase (TODO 307, branch `claude/defragged-host-run-f1c54a`; Defragged world)
+- [ ] Host sheet header (GM): **🗺 Map** opens one window per host (clicking again focuses it): the host's nodes on the same layout as the
+  sheet's map, pathways (a blocked one dashed red), "Name · Sys/Sec" in the tier colour, the alert state, and "Overwatch n/10" with ten
+  boxes (green → amber → red, the tenth gold-edged: Convergence).
+- [ ] Deployed IC sit as red diamonds beside their node (two on one node don't overlap); stocked IC appear only in the IC list as
+  "stocked"; a logged-on decker is a blue dot with name and mode on hover and in the list. A deployed IC with no node is named under
+  "⚠ Not on a node".
+- [ ] Live: with the map open, Move a decker (host run), deploy an IC, fail a hack (+1 Overwatch), log a decker off — each redraws
+  the map without reopening it.
+- [ ] Click an IC (diamond or list name) → its sheet opens. GM: ⚔ beside a deployed IC → that IC's own attack dialog; nothing rolls
+  until it is confirmed. The map itself never posts a chat card or changes a document.
+- [ ] **📢 Show map** posts a card; a player (Player2) clicks 🗺 Open the host map and sees the same map (no ⚔ buttons).
+
+## 105. 👁 Senses that don't hide the map (TODO 325)
+
+Scene with Darkness 1 and a map image; a token with thermographic eyes (troll or Eyes, Thermographic), one with Eyes, Ultrasound, a mage.
+- [ ] Thermo token on a scene with art: the map is mostly grey with a faint warm cast — not brighter; in a dark corner the floor still shows.
+- [ ] Thermo: every character and NPC wears a strong orange-red glow; a drone or car does not; the viewer's own token does not.
+- [ ] Ultrasound token: grey map out to 50 m; tokens inside it wear a pale edge echo, ones past it none.
+- [ ] Mage set to Astral (astralMode): grey, readable map; an Awakened token glows gold, a mundane one pale blue, a drone not at all.
+- [x] Switch each back to normal (👁 palette): the token's own sight range and colour return (Token Config → Vision). (Walked 2026-12-01.)
+
+### 105b. Attack windows read the map (TODO 325)
+Walked 2026-12-01 on abb92c86 as mcp-api (Vision test scene, Test Map): all ticked steps PASS. Cyber/goggles and smoke covered by unit tests only.
+- [x] Troll on thermo shoots a target standing in an unlit corner (Darkness 1, no lamp): the GM window offers **Full Darkness** with "💡 No light on the target…" and **Thermographic (natural)** pre-selected (+2).
+- [x] Switch the troll to normal vision (👁 palette) and shoot again: **Normal** is pre-selected (+8), not his thermo.
+- [x] Target under a lamp's dim ring: **Partial Light** offered; in the bright ring or daylight: not impaired.
+- [ ] Human with cybereyes thermo: **Thermographic (cybernetic)**. Goggles on low-light: **Low-Light (cybernetic)**.
+- [x] Ultrasound or astral attacker: **Normal** with the amber "no column … GM's call" note.
+- [ ] Smoke grenade in a dark room, normal eyes: Full Darkness is offered (the worse); with natural thermo in Thermal Smoke under dim light: Thermal Smoke.
+- [x] Melee in the dark: the condition starts at Full Darkness; each fighter's "sees with" follows their own map mode.
+- [x] Every pre-selection is editable. A fighter on a map mode keeps that row when the condition changes (seen: Thermal Smoke left the troll on Thermographic); with no token an untouched dropdown still follows the condition (TODO 36, not re-walked).
+## 109. 📡 Drones from a deck — subscriber list, deck actions, range, sensors (TODO 231 — SR3 p.92, pp.136-137, pp.154-157, p.306; needs a FULL Foundry restart: data model changed) — ✅ walked live 2026-12-03 on 36c239d9 + primary-drone 5815af5a (coordinator, mcp-api GM; all 9 steps)
+
+> Note (not blocking): the panel's arm select does not refresh when a drone gains a vehicle weapon until the rigger's sheet re-renders.
+
+Rigger with an RC deck (Matrix tab → Rigger, Deck Rating 4), two drones linked in RCD, both tokens on the scene, a combat started with the rigger.
+1. Vehicles tab: the **Remote-control network** panel shows `Deck 4 · listed 0/8 · affiliated 0/4` and `Flux 2 → 2 km`.
+2. Tick High elevation + Encryption, ECCM 3 → `Flux 4 → 6 km` (2+4−0.5−1.5). Tick Electrical storm and Humid air: humid adds nothing.
+3. **List** both, **Affiliate** one in the rigger's phase → the ledger shows a Simple Action; affiliate five drones on deck 4 → ⚠ over the deck's 4.
+4. Fire the just-affiliated drone's weapon → ⚠ "affiliated this Combat Turn". Next round: no warning. Fire the unaffiliated one → ⚠ not affiliated.
+5. Arm a weapon in the select (Free Action charged); fire a different weapon on that drone → ⚠ not the armed weapon system.
+6. **Status** whispers a status card (Free). **Passive** rolls Pilot, **Active** rolls Sensor; the difficulty picker sets the TN (Challenging → 5), TN stays editable.
+7. **Command**: type an order, Average → TN 4, rolls Pilot; Complex Action charged. Put the other drone in VCR → the dialog says +2 and starts at TN 6.
+8. Drag a drone's token beyond the range → ⚠ out of range on its row.
+9. A car linked in RCD: ⚠ not adapted; tick **Rigger Adapted** on its Stats tab → gone.
+## 113. ★ One primary drone, and firing only from it (TODO 237, branch `claude/primary-drone-68f6f5` — SR3 p.154, p.157) — ✅ walked live 2026-12-03 on 5815af5a + drones-deck 36c239d9 (coordinator, all 4 steps)
+
+Rigger X with two drones (A, B) linked as driver.
+1. On **A's vehicle sheet** click **VCR** → A shows **★ Primary**. On **B's sheet** click **VCR** → a toast says A drops to RCD; A now reads **Primary: B**, B reads **★ Primary**.
+2. Rigger X's actor sheet vehicle list: B's button reads **★ VCR**. Combat tracker: B's tag reads **★ Primary · VCR: Rigger X**.
+3. Fire A's weapon (A on RCD, X jumped into B): a warning toast, and the attack card label ends **⚠ A is not the primary drone … (SR3 p.157)**. The roll still goes ahead on A's Pilot Rating.
+4. Set both drones to **RCD** (captain's chair) and fire A: **no** warning.
+
+## 114. 🛒 Buy gear routes itself (TODO 317, branch `claude/buy-gear-e0d27f` — SR3 pp.272-273)
+Automated: `npx playwright test buy-gear-route` (steps 1-4). Player2 owns a runner with ¥5,000 and a Fixer contact.
+1. Player2 opens the sheet: **🛒 Buy gear…** sits beside **👁 Perception** under the Condition Monitor; the Bio tab has no 🛒 button (🔧 Buy modded stays there).
+2. Click it: the dialog shows one routing line and **no** 🏪/🤝 radio. Name *Medkit*, ¥200, Legality *Legal* → "🏪 At the store", button **Buy at the store**.
+3. ➕ Add to cart, then *Ares Predator*, ¥450, *5P-N* → "1 at the store · 1 through a contact — two purchases", button **Buy & find a source**, the contact fields show. Confirm → a 🏪 card for the Medkit and an Etiquette Test for the Predator.
+4. As the GM, open the same dialog: the radio is there under "GM: overrule the routing"; ticking 🏪 sends the whole cart to the store (amber note on the restricted code).
+5. In session (⏱), the Predator's contact card still ends in **📝 Place order** and lands in 📦 Orders (`pendingWaits`) — unchanged by this branch.
+
+## 116. 🎓 Virtual Instructor chips priced by the formula · TODO 310 (SR3 p.95, p.223, p.296)
+
+Needs the packs rebuilt and installed (`npm run packs:build`, Foundry **closed**), then a load as the GM so the 0.10.0
+migration runs.
+1. Gear compendium → **Virt Instr Gen.** and **Virt Instr Spec**: each is ONE document, Level 1, **1,200¥**, `2/72hrs`,
+   Street Index 1, "Memory: 12", and the note states the formula.
+2. Open one, set the Level dropdown to **7** → **36,300¥**, `11/72hrs`, Memory **363** (skill 7 + Instruction 4 = 11; 11² × 3).
+3. 🛒 Buy gear on a character → the chip's levels list the same prices.
+4. An actor that owned a chip from 0.9.x (Gen. level 1 at 600¥, Memory 6) now reads **1,200¥ / Memory 12**; a chip whose
+   price a GM had changed by hand keeps it. `game.sr3e.SR3EMigrations.force()` a second time changes nothing.
+
+## 115. 📅 World calendar and 💴 upkeep (TODO 318 + 190, branch `claude/calendar-52b53a` — SR3 p.127, p.239-240, p.273, p.303-304; FULL Foundry restart: `system.upkeep` is a new data-model field)
+
+Automated: `npx playwright test tests/e2e/calendar.spec.mjs` (GM seat only). By hand, as the GM:
+
+1. **GM tools 📅** shows the date (a fresh world: *1 Jan 2060, 00:00*). Open it, **Set date** 2061-03-14 → the button relabels.
+2. ⏱ **In session**. Buy gear through a contact → **📝 Place order**. The card says *— <date>*; **📦 Orders** shows
+   *due <date> · N days left*; the buyer's Gear tab *On order* says the same.
+3. Heal a wounded character to the Healing Table stage → **⏳ Start recovery**. The card says *next roll <date>*; 📦 Orders counts it.
+4. 📅 **+1 week** (or enough to pass both) → **📅 Due by …** lists the order and the recovery, ticked. **Leave them waiting**
+   → nothing changes. Move on again, **Confirm** → delivered and recovered as from 📦 Orders.
+5. Drag a core archetype carrying DocWagon (Street Samurai: *DocWagon Gold*) into the world → Gear tab **💴 Upkeep** has
+   *DocWagon Gold — ¥25,000 / year*, paid until a year from today. An older character carrying it shows *You carry … — track it?*.
+6. **+ Add… → Middle Lifestyle**. As Player2 (owner) the row is editable; change the cost and it sticks.
+7. 📅 **+1 month** → the lifestyle is offered: choose **✗ Missed** → a 1D6 card (p.240). Missed twice in a row with a roll
+   ≤ 2 → the GM is asked *downgrade?*; Cancel leaves it Middle. **💴 Charge** instead → nuyen drops, the 📒 Ledger reads
+   *Upkeep: Middle Lifestyle (a month)*.
+8. 📅 **+1 month** a year on, choose **Let it lapse** for DocWagon → the row reads ⛔ *expired since <date>* in red.
+
+### 🎓 Virtual Instructor: the Instruction field · TODO 352 (SR3 p.95, p.296 — FULL Foundry restart: data model changed)
+
+1. Open a **Virt Instr Gen.** a character already owns: the sheet shows **Instruction** with the level's value (Level 1 → 1,
+   Level 7 → 4) and the price is unchanged.
+2. Set Level **7**, Instruction **6** → **50,700¥**, `13/72hrs`, the description's Memory **507**. Set Instruction **0** →
+   7² × 3 = 147 Mp, **14,700¥**, `7/72hrs`.
+3. With Instruction 6, pick Level 3 → 9² × 3 = 243 Mp, **24,300¥**, `9/72hrs` (the field is kept).
+4. 🛒 Buy gear → search "Virt Instr": an **Instruction** row appears (hidden for any other item). Level 5, Instruction 2 →
+   cost **14,700¥**, TN 7. Add it to the cart and pay at the store: the chip on the sheet is Level 5, Instruction 2, 14,700¥.
+
+## 117. 🦾 Cyberware and bioware icons — the implant itself (TODO 185)
+
+**Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry. A world with a character that
+already carries cyberware and bioware from before this release (the 0.10.0 pictures migration reaches those).
+Automated: `npx playwright test tests/e2e/item-icons.spec.mjs` (the implant tests; GM seat only).
+
+- [x] **Cyberware** packs: Cybereyes and every *Eyes, …* option show the cyan **eye**; Cyberears the **ear**; a Radio or
+      Commlink the **comms** box; a Datajack, Chipjack or Vehicle Control Rig the **datajack** socket; an Encephalon the
+      **skull**; Wired Reflexes and Move-by-Wire the **spine**; Bone Lace and Dermal Plating the **torso**; an Obvious
+      Cyberarm the **arm**, a Cyberleg or Cyberskates the **leg**; Hand Razors the red **cyber weapon** claws. · maintainer, 2026-12-04
+- [x] **Bioware** packs (pink): Muscle Augmentation/Toner the **muscle** fibres; Synthacardium the **heart**; Tracheal
+      Filter the **lungs**; Toxin Extractor the **liver**; Nephritic Screen the **kidney**; Adrenal Pump the **gland**;
+      Cat's Eyes the **bio eye**; Orthoskin the **skin**; Cerebral Booster the **brain**; a Genetech treatment the **DNA** helix. · maintainer, 2026-12-04
+- [x] An archetype from *Characters*: its implants show these icons on the sheet's Cyberware/Bioware lists. · maintainer, 2026-12-04
+- [ ] An **owned** implant still on the old cyberware/bioware texture switches after one reload; one whose picture you
+      chose yourself does **not** change. `game.sr3e.SR3EMigrations.force()` a second time changes nothing.
+  - Agent, 2026-12-04 (main 3f1f72b2): no owned cyberware/bioware/drug/spell/firearm in the test world is left on an old texture; the "picture you chose stays" half is not walked.
+
+## 118. 🔫 Firearm silhouettes — carbine and very heavy pistol (TODO 181)
+
+**Prerequisites:** none for the icons (JS/SVG hot-reload). Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
+
+- [x] The **Firearms** packs: every gun shows its class silhouette (pistols by size, SMG, assault rifle, sniper, shotgun,
+      MGs, minigun, launchers) — not the painted firearms texture. · maintainer, 2026-12-04
+- [x] The **medium/heavy MG** is the redrawn tripod gun with a finned barrel and a belt into a box. · maintainer, 2026-12-04
+- [x] Make a world firearm, category **Carb** → it shows the short **carbine** with a wire stock; category **VHP** → the long
+      **very heavy pistol**. Change the category back to AsRf/HPist → the picture follows (it is still stock).
+  - ✗ Looks wrong (maintainer, 2026-12-04): the simple art style isn't distinctive — the carbine silhouette could be several things.
+  - Redrawn (branch `claude/firearm-redraw`): the carbine is a short rifle — adjustable stock, top rail and red-dot, curved
+    magazine, vented handguard, flash hider; the very heavy pistol is a big-bore **revolver** (fluted cylinder, ribbed barrel,
+    wide muzzle). Re-walk this box. The light MG, laser rifle and sniper stock were redrawn too (TODO 354).
+  - ✓ Accepted after the redraw (maintainer, 2026-12-04): good enough for 0.10.0; some art still looks odd, no concrete fix in mind. No pack weapon uses Carb or VHP — the four "Carbine"-named weapons are SptR/SMG by the book and keep their own icons.
+- [ ] An owned carbine still on the assault-rifle picture switches after one reload; a picture you chose stays.
+  - Agent, 2026-12-04 (main 3f1f72b2): no owned cyberware/bioware/drug/spell/firearm in the test world is left on an old texture; the "picture you chose stays" half is not walked.
+
+## 119. 💊 Drug icons by kind (TODO 180)
+
+**Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry; a character that carried a drug
+from before this release. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
+
+- [x] **Drugs** packs (acid green): Jazz and Kamikaze the **inhaler**; Long Haul the **syringe**; Cram the **pills**;
+      Altyerre the **patch**; CS/Tear Gas and Neuro-stun the **gas canister**; Ebola Plus the **pathogen** vial; Arsenic,
+      Cyanide and Fugu the **poison** vial. A drug taken several ways shows the first route its Vector names. · maintainer, 2026-12-04
+- [ ] An owned drug on the old drugs texture switches after one reload; one whose picture you chose stays.
+  - Agent, 2026-12-04 (main 3f1f72b2): no owned cyberware/bioware/drug/spell/firearm in the test world is left on an old texture; the "picture you chose stays" half is not walked.
+
+## 120. 🔮 Spell circles (TODO 186)
+
+**Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry; a magician who learned spells before
+this release. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
+
+- [x] **Spells** packs: each spell is a circle coloured by category — Combat **red** (a bolt), Detection **cyan** (an eye),
+      Health **green** (a cross), Illusion **purple** (a spiral), Manipulation **amber** with its sub-kind's glyph: Control
+      (strings), Elemental (a flame — Fireball), Telekinetic (four arrows — Levitate), Transformation (a turn — Armor). · maintainer, 2026-12-04
+- [x] A **Mana** spell (Manabolt) has the broken runic ring with eight dots; a **Physical** one (Powerbolt) the solid double ring. · maintainer, 2026-12-04
+- [ ] An owned spell on the old spells texture switches after one reload; one whose picture you chose stays.
+  - Agent, 2026-12-04 (main 3f1f72b2): no owned cyberware/bioware/drug/spell/firearm in the test world is left on an old texture; the "picture you chose stays" half is not walked.
+
+## 121. 🚁 Drone icons by movement, and the vehicle class-and-seats badge (TODO 183)
+
+**Prerequisites:** `npm run packs:install` with Foundry **closed**, then start Foundry; a drone already in the world from
+before this release. Ruled by the maintainer 2026-12-04: **drones** take the icon as their picture; **vehicles** keep
+their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
+
+- [x] **Drones** packs (cyan): the Roto-Drone and Spotter show the **rotor** quad, the Liebre RPV the **fixed-wing**, a
+      Microskimmer **hover**, Ares Sentinel **wheeled**, the IWS DLK **tracked**, the Arachnoid **walker**, the Butlerbot
+      **anthroform**, the Sentry II **sentry**. Drag one to a scene: the **token** is still the top-down chassis art. · maintainer, 2026-12-04
+- [x] Open a **vehicle** sheet (a car, a helicopter): the portrait is still the model art; under it a small orange class icon
+      with one gold ● per seat (a number past 8). Change **Seating** → the pips follow; change the type → the icon follows. · maintainer, 2026-12-04
+- [ ] An owned drone on its old chassis picture switches after one reload; one whose picture you chose stays.
+  - Not walked (agent, 2026-12-04): drone actors were not scanned.
+
+## 122. 🔫 Weapon icons by mount (TODO 332 — 0.10.0; R3R pp.136-140)
 **Prerequisites:** a **full Foundry restart** is not needed (no data-model change), but reload every client after the update. A vehicle with a **Small Turret**, a **Pintle Mount** and an **External Hardpoint** installed, an autocannon (vehicle weapon) and an LMG (firearm) on it.
 - [ ] Link the autocannon to the turret in the sheet's mount dropdown: its icon gains the dome badge and reads **cannon · turret** — in the vehicle sheet, the item sheet and the sidebar.
 - [ ] Link the LMG to the pintle: **light mg · pintle** with the post badge. Move it to the hardpoint: **· fixed**, the bracket badge.

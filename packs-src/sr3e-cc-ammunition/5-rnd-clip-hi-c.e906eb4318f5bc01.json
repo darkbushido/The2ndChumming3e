@@ -1,0 +1,36 @@
+{
+  "_key": "!items!e906eb4318f5bc01",
+  "doc": {
+    "_id": "e906eb4318f5bc01",
+    "name": "5-Rnd Clip (Hi-C)",
+    "type": "ammunition",
+    "img": "systems/The2ndChumming3e/styles/icons/ammo-mag.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-default-gear",
+        "upstreamCategory": "Ammunition"
+      }
+    },
+    "system": {
+      "concealability": "9",
+      "damage": "-",
+      "ammoType": "regular",
+      "loadMechanism": "c",
+      "countedIn": "reloads",
+      "reloads": 1,
+      "roundsPerReload": 5,
+      "rounds": 0,
+      "weight": 0.875,
+      "cost": 80,
+      "availability": "6/1wk",
+      "streetIndex": "3",
+      "bookPage": "cc.38",
+      "notes": "<p>Hi-C rounds — a type this system does not model; its rules are the GM's (cc.38).</p>",
+      "legality": "Legal",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.38): Plastic rounds no metal detector sees. Physical damage, double the recoil per bullet, −1 Power at long and extreme range; the best armour rating applies. This pack entry: 5 rounds per clip.</p><p><strong>In this system:</strong> Its special effect is not a type this system models, so the GM applies it by hand. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
+    }
+  },
+  "embedded": {}
+}

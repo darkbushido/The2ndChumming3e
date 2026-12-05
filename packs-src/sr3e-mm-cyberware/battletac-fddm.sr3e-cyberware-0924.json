@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0924",
     "name": "BattleTac FDDM",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
     "system": {
       "cyberwareCategory": "Rigger",
       "essenceCost": 0.15,
@@ -18,7 +18,7 @@
       "bookPage": "mm.23",
       "grade": "Standard",
       "rating": null,
-      "description": ""
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Part of the rigger's remote-control setup: it lets the user control a drone or vehicle, relay its commands, or fuse tactical data into the link. <em>(M&amp;M p.23)</em></p><p><strong>In this system:</strong> Automated: Essence 0.15 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
     },
     "effects": []
   },

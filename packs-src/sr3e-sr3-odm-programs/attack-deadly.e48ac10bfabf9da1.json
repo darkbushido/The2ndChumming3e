@@ -11,7 +11,7 @@
       "multiplier": 5,
       "rating": 0,
       "bookPage": "sr3.221",
-      "description": "<p><strong>Offensive utility</strong> · Multiplier 5 — size in Mp = Rating² × 5 (Program Size Table). See SR3 p.221 for what it does.</p>"
+      "description": "<p><strong>Offensive utility</strong> · Multiplier 5 — size in Mp = Rating² × 5 (Program Size Table). See SR3 p.221 for what it does.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SR3 p.221, Orthodox ruleset): Offensive utility that inflicts Deadly damage on a persona or IC icon's Condition Monitor. It affects on-line icons only — never the meatbody or the deck. Multiplier 5.</p><p><strong>In this system:</strong> Automated: add it from the Matrix tab's Program picker (Orthodox ruleset); its size in Mp is Rating² × its multiplier (Program Size Table, SR3 p.223) and counts against Active Memory in Loaded Programs. Automated: pick it from the program list when you attack IC in the Orthodox IC-attack dialog. By hand: resolving the damage on the icon.</p></div>"
     },
     "effects": []
   },

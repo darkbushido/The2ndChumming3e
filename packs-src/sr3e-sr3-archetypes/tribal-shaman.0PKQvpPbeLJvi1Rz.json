@@ -327,7 +327,8 @@
         "bookPage": "sr3.276",
         "notes": "<p>6M, STR min 4</p>",
         "hands": 2,
-        "legality": "5-D"
+        "legality": "5-D",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.276): A bow: its rating is the Strength needed to draw it; the arrow does the damage. Damage 3M; Concealability 2.</p><p><strong>In this system:</strong> Roll it from the sheet (Projectile Weapons): the target-number window adds range and visibility. With ammunition tracking on, one arrow or bolt is nocked at a time (↻ Reload) and firing spends it. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -385,7 +386,7 @@
       "_id": "3D8HOZKi5RyGgFRs",
       "name": "Influence (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-control-mana.svg",
       "system": {
         "category": "Control",
         "type": "Mana",
@@ -395,7 +396,7 @@
         "target": "W(T)",
         "bookPage": "sr3.196",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Plants a single post-hypnotic suggestion the subject acts on as their own idea. Threshold half target's Willpower. If someone points out it is wrong, subject may overcome it as for Control Thoughts. Caster can withdraw it. Resistance: Target resists with Willpower. <em>· SR3 p.196</em></p>\n<p><strong>How it resolves.</strong> <strong>Mana spell</strong> — affects living and magical beings only, never objects or machines. <strong>Range</strong>: Line of sight — anyone you can see. Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against the target's Willpower. The target resists with Willpower; you need more net successes than half its Willpower (round down) or it shrugs it off (SR3 p.196).</p>\n<p><strong>Duration.</strong> Permanent — NOT a one-shot. 🔒 Sustain it for 15 turns (Drain Level S); successes put on time divide that. Drop it sooner and the effect vanishes completely. Once the time is up, drop it: the effect stays for good (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code (S): resist with Willpower against TN ⌊Force ÷ 2⌋; the Drain is Serious. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it. The system does not count the hold time — watch the turns and drop it when they are up.</p>",
         "force": 4
       },
       "effects": [],
@@ -431,7 +432,7 @@
         "availability": "2/48hrs",
         "streetIndex": "1",
         "bookPage": "sr3.295",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.295): Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. The printed entry gives any numbers (Strength rating, depth, duration, Power).</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -798,7 +799,7 @@
       "_id": "Q4UyRw5A0uI2303F",
       "name": "Lightning Bolt (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-elemental-physical.svg",
       "system": {
         "category": "Elemental",
         "type": "Physical",
@@ -808,7 +809,7 @@
         "target": "4(RC)",
         "bookPage": "sr3.197",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Single-target electrical blast that can fry electronics and ignite flammables. Ranged attack with Sorcery, TN 4; caster picks base Damage Level. Electronics get -1 Resistance to secondary effects; metal armor gives no protection. Resistance: Impact armor at half rating, but metallic armor gives none; GM may reduce Power if target is insulated or ungrounded. <em>· SR3 p.197</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Line of sight — anyone you can see. Treated as a ranged attack: Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against a flat 4. Pick the Damage Level as you cast. The target may dodge with Combat Pool, then soaks with Body against Power = Force, with Impact armour at half. Secondary effects (fire, fumes, shorts) are the GM's (SR3 p.196).</p>\n<p><strong>Duration.</strong> Instant — it happens this action and is over; what it did (damage, a knockdown) stays. Nothing to hold (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +1(DL+1): resist with Willpower against TN ⌊Force ÷ 2⌋ + 1; the Drain is the Damage Level you choose at the cast, raised 1 step. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Each target gets the gunshot dodge and soak cards (Impact armour halved for elemental spells); the GM ticks the damage and rules on the secondary effects.</p>",
         "force": 4
       },
       "effects": [],
@@ -872,7 +873,7 @@
       "_id": "R6UINNFZS7jpXcPC",
       "name": "Ignite (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -882,7 +883,7 @@
         "target": "4(T)",
         "bookPage": "sr3.198",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Heats a target so it catches fire; living targets burn for 6M and rising. Threshold is half target's Body or Barrier Rating. Ignite time is 10 turns divided by successes over Threshold (cap Force). Living target takes 6M, Power +1 per turn; burns out in 1D6 turns. Resistance: Impact armor protects; damage resisted each turn. <em>· SR3 p.198</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Line of sight — anyone you can see. Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against a flat 4. A living, unwilling target may resist; an object uses the Object Resistance Table, and the Force must be at least half that rating (SR3 p.182). Some entries set a threshold (SR3 p.196).</p>\n<p><strong>Duration.</strong> Permanent — NOT a one-shot. 🔒 Sustain it for 20 turns (Drain Level D); successes put on time divide that. Drop it sooner and the effect vanishes completely. Once the time is up, drop it: the effect stays for good (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +1(D): resist with Willpower against TN ⌊Force ÷ 2⌋ + 1; the Drain is Deadly. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it. The system does not count the hold time — watch the turns and drop it when they are up.</p>",
         "force": 4
       },
       "effects": [],
@@ -1025,7 +1026,7 @@
         "skill": "Edged Weapons",
         "attribute": "strength",
         "concealability": "6",
-        "reach": "-",
+        "reach": "0",
         "damage": "(STR+2)L",
         "weight": ".75",
         "availability": "3/6hrs",
@@ -1035,7 +1036,8 @@
         "bookPage": "sr3.275",
         "notes": "<p>6L</p>",
         "hands": 1,
-        "legality": "6-A"
+        "legality": "6-A",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.275): An edged weapon: cuts for Physical damage. Damage (STR+2)L; Reach 0; Concealability 6.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Edged Weapons. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1069,7 +1071,8 @@
         "streetIndex": "1.5",
         "bookPage": "mm.138",
         "notes": "",
-        "legality": "Legal"
+        "legality": "Legal",
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A medic's kit: with it a medic treats a wound; without any kit the target number is +4. <em>(M&amp;M p.138)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked; the 🩹 Healing flow offers it where the book uses it (SR3 pp.125-129, 304-305) and rolls the medic's Biotech test against the First Aid Table — nothing applies until the buttons are clicked. By hand: everything else it does at the table — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1109,7 +1112,8 @@
         "streetIndex": "1",
         "bookPage": "sr3.276",
         "notes": "",
-        "legality": "10-D"
+        "legality": "10-D",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a arrow swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1133,7 +1137,7 @@
       "_id": "oFViIspEEPOLroK3",
       "name": "Physical Barrier (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -1143,7 +1147,7 @@
         "target": "6",
         "bookPage": "sr3.198",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Physical force-field dome or wall; blocks matter but not most spells. One success gives Barrier Rating equal to Force; every 2 successes add +1. Dome or wall (height = Force m, length = Magic). Attacks through it get +1 visibility. Rating loss recovers next turn; collapses if penetrated. Not usable astrally. <em>· SR3 p.198</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Line of sight — anyone you can see — an area: radius Magic metres, widened or narrowed by withheld Sorcery dice, and it hits everyone inside, the caster too (SR3 p.181). Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against a flat 6. A living, unwilling target may resist; an object uses the Object Resistance Table, and the Force must be at least half that rating (SR3 p.182). Some entries set a threshold (SR3 p.196).</p>\n<p><strong>Duration.</strong> Sustained — it lasts only while the caster holds it: 🔒 Sustain it, and every test the caster makes is +2 TN per spell held (up to Sorcery spells at once). Drop it and the effect ends at once (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +2(S): resist with Willpower against TN ⌊Force ÷ 2⌋ + 2; the Drain is Serious. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it.</p>",
         "force": 4
       },
       "effects": [],
@@ -1168,7 +1172,7 @@
       "_id": "pHqS0u6tpnOzgkr7",
       "name": "Heal (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -1179,7 +1183,8 @@
         "bookPage": "sr3.193",
         "damage": "",
         "description": "<p>Fetish required spell.</p>",
-        "force": 5
+        "force": 5,
+        "limitFetish": "drain"
       },
       "effects": [],
       "folder": null,
@@ -1237,7 +1242,7 @@
       "_id": "qJcbPqhP7V4vuOQq",
       "name": "Confusion (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-mana.svg",
       "system": {
         "category": "Illusion",
         "type": "Mana",
@@ -1247,7 +1252,7 @@
         "target": "W(R)",
         "bookPage": "sr3.195",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Storm of conflicting sensations that distracts a single target. Each success gives the subject +1 to all TNs, up to Force. Mana illusion, ineffective on cameras. Resistance: Target resists with Willpower. <em>· SR3 p.195</em></p>\n<p><strong>How it resolves.</strong> <strong>Mana spell</strong> — affects living and magical beings only, never objects or machines. <strong>Range</strong>: Line of sight — anyone you can see. Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against the target's Willpower. Each viewer resists (Willpower for a mana illusion, Intelligence for a physical one); equal or more successes than yours and they see through it. Illusions cannot do lasting harm (SR3 p.195).</p>\n<p><strong>Duration.</strong> Sustained — it lasts only while the caster holds it: 🔒 Sustain it, and every test the caster makes is +2 TN per spell held (up to Sorcery spells at once). Drop it and the effect ends at once (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code (S): resist with Willpower against TN ⌊Force ÷ 2⌋; the Drain is Serious. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it.</p>",
         "force": 5
       },
       "effects": [],
@@ -1283,7 +1288,7 @@
         "availability": "5/24hrs",
         "streetIndex": "1",
         "bookPage": "sr3.305",
-        "description": "<p><strong>KarmaCost:</strong> 0</p>",
+        "description": "<p><strong>KarmaCost:</strong> 0</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.305): Magical equipment: a library, lodge or conjuring materials give the Force or Rating of support for conjuring, sorcery or enchanting. The rating limits the spirit Force or spell it can help with.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],

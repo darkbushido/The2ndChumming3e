@@ -1,6 +1,8 @@
+import { PoolBadge } from '../data/pool-badge.mjs';
 import { vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Rigging } from '../data/rigging.mjs';
+import { PrimaryDrone } from '../data/primary-drone.mjs';
 import { VehicleArmor } from '../data/vehicle-armor.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
 import { Shotgun, CHOKE_MIN, CHOKE_MAX } from '../data/shotgun.mjs';
@@ -453,6 +455,7 @@ export class SR3EItem extends Item {
       defVision:  visionReminder(targetActor.name, defVis),
       atkVisionData: atkVis,
       defVisionData: defVis,
+      sight:      game.sr3e.SR3ESenses?.attackSight?.(actor, targetActor) ?? null,   // TODO 325
       atkProne,
       defProne,
       baseAtkTN:  dfltAtkTN,
@@ -1258,7 +1261,7 @@ export class SR3EItem extends Item {
     tn    = tn + defTnMod;   // bake defaulting TN modifier
 
     options.weaponItemId     = this.id;
-    options.actorId          = actor.id;
+    options.actorId          = actorRef(actor);   // an unlinked attacker's own token (TODO 260)
     options.rawDamage        = effectiveRawDamage;
     options.damageBase       = damageBase;
     options.isWeaponRoll     = true;
@@ -1514,7 +1517,10 @@ export class SR3EItem extends Item {
     i.type === 'skill' && (i.name === _aimSkillName || i.name.includes(_aimSkillName)));
   const _maxAim = Math.max(0, Math.floor((_aimSkill?.system?.skillRating ?? 0) / 2));
 
-  const _baseTNForGM = 4 + extraTNMod;
+  // ⚠ The window opens on the TN INCLUDING the measured range band — the attacker's dialog adds range back on top
+  // of the GM's delta, so leaving it out here showed the GM a TN one band lower than the player rolled.
+  const _gmBase = RangeBands.gmWindowBase(extraTNMod, rangeInfo?.bandIdx ?? -1, game.sr3e.SR3E.rangeTN ?? [0, 1, 2, 5]);
+  const _baseTNForGM = _gmBase.baseTN;
   const negotiation = await game.sr3e.SR3EQuery.asGM('sr3e.attack.negotiate', {
     attackerUuid: actor.uuid,
     defenderUuid: targetActor.uuid,
@@ -1523,7 +1529,7 @@ export class SR3EItem extends Item {
     targetName:   targetActor.name,
     weaponName:   this.name,
     baseTN:       _baseTNForGM,
-    baseNote:     tnBreakdownParts.length ? tnBreakdownParts.join(' | ') : null,
+    baseNote:     [...tnBreakdownParts, ...(_gmBase.note ? [_gmBase.note] : [])].join(' | ') || null,
     gyroLeft:     gyro.left,   // TODO 18 — offsets the Attacker movement rows (p.113)
     gyroRating:   game.sr3e.SR3EActor.gyroRating(actor),
     gyroUsed:     gyro.used,
@@ -1533,6 +1539,8 @@ export class SR3EItem extends Item {
     recoil:       recoilCtx,
     // Smoke on the map (TODO 164): offered to the window as a preselected Visibility Table row, never forced.
     smoke:        await game.sr3e.SR3EActor.smokeOffer(actor, [targetActor]).catch(() => null),
+    // The map's vision modes and the light on the target (TODO 325): pre-selections, never forced.
+    sight:        game.sr3e.SR3ESenses?.attackSight?.(actor, targetActor) ?? null,
   }, { timeout: 300_000 });
 
   if (negotiation === null) return null;   // GM cancelled the attack — nothing written
@@ -1681,8 +1689,8 @@ export class SR3EItem extends Item {
 
   // Store full context
   options.weaponItemId       = this.id;
-  options.actorId            = actor.id;
-  options.targetActorId      = targetActor.id;
+  options.actorId            = actorRef(actor);   // an unlinked attacker's own token (TODO 260)
+  options.targetActorId      = actorRef(targetActor);   // a token actor's uuid (TODO 260)
   options.rawDamage          = effectiveRawDamage;
   options.damageBase         = damageBase;
   options.isWeaponRoll       = true;
@@ -1760,6 +1768,7 @@ export class SR3EItem extends Item {
     const actor = this.actor;
     game.sr3e.SR3EActionLedger?.begin(actor);   // snapshot for the GM's undo (TODO 48)
     if (!actor) { ui.notifications.warn('No actor for this weapon.'); return null; }
+    game.sr3e.SR3EDroneNetwork?.warnIfOffNetwork(actor, this);   // TODO 231 — ⚠ only (SR3 p.156)
 
     const rawDamage = this.system.damage || '';
 
@@ -1854,6 +1863,12 @@ export class SR3EItem extends Item {
     const combatPoolMax = Rigging.gunneryCombatPool(roller, pilotActor?.system?.derived?.availableCombatPool ?? 0,
       { defaulting: gunneryDefaulting, poolCap: gunneryDefPoolCap });
 
+    // Firing from a secondary drone while jumped into another (SR3 p.157, TODO 237) — warn, never refuse.
+    const primaryWarn = PrimaryDrone.fireWarning(
+      { id: actor.id, name: actor.name, rigger: driverActId, mode: controlMode },
+      PrimaryDrone.roster(game.actors), (a, b) => ActorRef.same(a, b));
+    if (primaryWarn) ui.notifications.warn(`${actor.name}: ${primaryWarn}.`);
+
     // Step 3: Roll options dialog
     const baseSig  = targetActor.type === 'vehicle'
       ? vehicleStat(targetActor, 'sig')
@@ -1880,7 +1895,7 @@ export class SR3EItem extends Item {
                     + (weaponOpts.sensorDice > 0 ? ` + Sensor ${weaponOpts.sensorDice}` : '');
     const woundNote = (pilotWoundMod > 0 ? ` (${pilotActor.name} wounded +${pilotWoundMod} TN)` : '')
                     + (pilotSustain  > 0 ? ` (${game.sr3e.SR3EActor.standingNote(pilotActor)})` : '');
-    const label     = `🚗 ${this.name} [${weaponOpts.damageCode}] vs ${targetActor.name} — ${poolLabel}${cpNote}${woundNote}`;
+    const label     = `🚗 ${this.name} [${weaponOpts.damageCode}] vs ${targetActor.name} — ${poolLabel}${cpNote}${woundNote}${primaryWarn ? ` — ⚠ ${actor.name} is ${primaryWarn}` : ''}`;
 
     // Step 4: Vehicle damage modifier (unless AV munition)
     let effectiveRawDamage = weaponOpts.damageCode;
@@ -1898,8 +1913,8 @@ export class SR3EItem extends Item {
     if (weaponOpts.avMunition) options.ammoType = 'antiVehicle';
 
     options.weaponItemId       = this.id;
-    options.actorId            = actor.id;
-    options.targetActorId      = targetActor.id;
+    options.actorId            = actorRef(actor);   // an unlinked attacker's own token (TODO 260)
+    options.targetActorId      = actorRef(targetActor);   // a token actor's uuid (TODO 260)
     options.rawDamage          = effectiveRawDamage;
     options.damageBase         = damageBase;
     options.isWeaponRoll       = true;
@@ -2301,6 +2316,8 @@ export class SR3EItem extends Item {
 
     if (!trackOn) {
       await this.update({ 'system.loadedAmmoType': type, 'system.loadedRounds': magSize, 'system.equippedAmmoId': ammo.id });
+      // The actions are the book's whether or not the rounds are counted (TODO 340; found by the §40 walk).
+      SR3EItem._chargeReload(actor, this, ammo.system, Math.max(0, magSize - (current.rounds || 0)), gunMech);
       ui.notifications.info(`${this.name} loaded with ${typeLabel}.`);
       return;
     }
@@ -2319,13 +2336,7 @@ export class SR3EItem extends Item {
     // Charge what the Ammo Reloading Table says it took (TODO 48): a clip swap is Remove Clip + Insert
     // Clip (two Simple, p.107/106), loose rounds a Complex each (Reload Firearm, p.108), and nocking an
     // arrow or bolt is Ready Weapon (p.106 — "a bow … previously made ready using … Ready Weapon").
-    {
-      const cost = AmmoStock.reloadActions(ammo.system, { taken: plan.taken, quickness, gunMech });
-      const LG = game.sr3e.SR3EActionLedger;
-      if (/^(arrow|bolt)$/.test(gunMech)) LG?.charge(actor, 'readyWeapon', this.name);
-      else if (cost.simple >= 2) { LG?.charge(actor, 'removeClip', this.name).then(() => LG?.charge(actor, 'insertClip', this.name)); }
-      else for (let i = 0; i < cost.complex; i++) LG?.charge(actor, 'reloadFirearm', this.name);
-    }
+    SR3EItem._chargeReload(actor, this, ammo.system, plan.taken, gunMech);
     const parts = [
       `${this.name}: ${plan.loaded}/${magSize} × ${typeLabel}`,
       plan.topUp ? `topped up with ${plan.taken}` : '',
@@ -2335,6 +2346,21 @@ export class SR3EItem extends Item {
       `${AmmoStock.describe({ ...ammo.system, [plan.field]: plan.remaining })} left`,
     ].filter(Boolean);
     ui.notifications.info(`${parts.join(' — ')}.${actions ? ` Takes: ${actions}.` : ''}`);
+  }
+
+  /**
+   * Charge a reload to the ledger (TODO 48) — what the Ammo Reloading Table says it took: a clip swap is
+   * Remove Clip + Insert Clip (two Simple, p.107/106), loose rounds a Complex each (Reload Firearm, p.108),
+   * nocking an arrow or bolt is Ready Weapon (p.106). Called with ammunition tracking on AND off: the
+   * actions are spent either way (with tracking off `taken` is the rounds the gun was short).
+   */
+  static _chargeReload(actor, weapon, ammoSys, taken, gunMech) {
+    const LG = game.sr3e.SR3EActionLedger;
+    const quickness = actor.system?.attributes?.quickness?.value ?? 1;
+    const cost = AmmoStock.reloadActions(ammoSys, { taken, quickness, gunMech });
+    if (/^(arrow|bolt)$/.test(gunMech)) LG?.charge(actor, 'readyWeapon', weapon.name);
+    else if (cost.simple >= 2) { LG?.charge(actor, 'removeClip', weapon.name).then(() => LG?.charge(actor, 'insertClip', weapon.name)); }
+    else for (let i = 0; i < cost.complex; i++) LG?.charge(actor, 'reloadFirearm', weapon.name);
   }
 
   /**
@@ -2821,10 +2847,10 @@ export class SR3EItem extends Item {
             <label>🎲 Combat Pool dice:
               <input type="number" id="sr-pool" value="0" min="0" max="${availPool}"
                      style="width:55px;margin-left:8px" ${availPool === 0 ? 'disabled' : ''}/>
-            </label>
+            </label> ${PoolBadge.html(availPool)}
             <div style="font-size:10px;color:var(--sr-muted);margin-top:2px">
               ${availPool > 0
-                ? `${availPool} available. Dice spent here are unavailable to resist damage.`
+                ? `Dice spent here are unavailable to resist damage.`
                 : 'No Combat Pool available.'}
             </div>
           </div>
@@ -3060,7 +3086,8 @@ export class SR3EItem extends Item {
    */
   static async _promptGMMeleeWindow(ctx) {
     const { meleeModifierGroups, sumMeleeModifiers, meleeVisibilityModifier,
-            SR3E_VISIBILITY_TABLE, SR3E_VISION_TYPES, bestVisionKey, escapeHTML } =
+            SR3E_VISIBILITY_TABLE, SR3E_VISION_TYPES, escapeHTML,
+            preVisionKey, modeVisionNote, lightCondition } =
       await import('../SR3ECombatModifiers.js');
     const { MeleeProne } = await import('../data/melee-prone.mjs');
 
@@ -3070,15 +3097,18 @@ export class SR3EItem extends Item {
     const atkName = ctx.atkName ?? 'Attacker';
     const defName = ctx.defName ?? 'Defender';
 
+    // TODO 325: the light on the defender's square is offered as the condition; each fighter's eyes follow their map mode.
+    const startCond = lightCondition(ctx.sight?.light ?? '');
+    const modeOf    = { atk: ctx.sight?.atkMode ?? '', def: ctx.sight?.defMode ?? '' };
     const condOpts = ['<option value="">— not impaired —</option>']
-      .concat(Object.keys(SR3E_VISIBILITY_TABLE).map(c => `<option value="${c}">${c}</option>`))
+      .concat(Object.keys(SR3E_VISIBILITY_TABLE).map(c => `<option value="${c}"${c === startCond ? ' selected' : ''}>${c}</option>`))
       .join('');
     // One vision dropdown PER FIGHTER, each pre-selected from their own eyes (TODO 36) — the
     // Melee Modifiers Table (p.123) sends each character to the Visibility Table, so a troll's
     // thermographic and a human's normal eyes give different numbers in the same darkness.
     const visOpts = pre => SR3E_VISION_TYPES
       .map(v => `<option value="${v.key}"${v.key === pre ? ' selected' : ''}>${v.label}</option>`).join('');
-    const preVis  = data => (data ? bestVisionKey(data, '') : 'normal');
+    const preVis  = (data, side) => preVisionKey(data, startCond, modeOf[side]);
 
     // `pre` preselects an option; `both` adds "both of them" (prone: each has a prone opponent).
     const selAttr = (v, pre) => (v === pre ? ' selected' : '');
@@ -3145,9 +3175,10 @@ export class SR3EItem extends Item {
                  ['def', defName, ctx.defVisionData, ctx.defVision]].map(([side, who, data, hint]) => `
               <div style="display:flex;align-items:center;gap:6px;margin-top:2px">
                 <span style="min-width:200px;padding-left:12px">${escapeHTML(who)} sees with</span>
-                <select id="gmm-vis-type-${side}" style="flex:1">${visOpts(preVis(data))}</select>
+                <select id="gmm-vis-type-${side}" style="flex:1">${visOpts(preVis(data, side))}</select>
               </div>
-              ${hint ? `<div class="gmm-vis-hint" style="font-size:11px;color:var(--sr-muted);margin-left:206px">👁 ${escapeHTML(hint)}</div>` : ''}`).join('')}
+              ${hint ? `<div class="gmm-vis-hint" style="font-size:11px;color:var(--sr-muted);margin-left:206px">👁 ${escapeHTML(hint)}</div>` : ''}
+              ${modeVisionNote(modeOf[side]) ? `<div class="gmm-map-hint" style="font-size:11px;color:var(--sr-amber);margin-left:206px">${escapeHTML(modeVisionNote(modeOf[side]))}</div>` : ''}`).join('')}
               <div style="font-size:11px;color:var(--sr-muted);margin-left:206px">${row.note}</div>
             </div>`;
         default:
@@ -3213,7 +3244,7 @@ export class SR3EItem extends Item {
           let touched = false;
           sel.addEventListener('change', () => { touched = true; });
           visCond?.addEventListener('change', () => {
-            if (!touched) sel.value = bestVisionKey(data, visCond.value);
+            if (!touched) sel.value = preVisionKey(data, visCond.value, modeOf[side]);
           });
         }
 
@@ -3263,7 +3294,8 @@ export class SR3EItem extends Item {
   static async _promptGMAttackWindow(ctx, opts = {}) {
     const { mvpModifierGroups, sumModifiers, clampTN, guessGearModifiers, gyroOffset, exclusiveGear,
             SR3E_VISIBILITY_TABLE, SR3E_VISION_TYPES, visibilityModifier,
-            detectVision, visionReminder, bestVisionKey, escapeHTML } =
+            detectVision, visionReminder, escapeHTML,
+            preVisionKey, modeVisionNote, lightCondition, preCondition } =
       await import('../SR3ECombatModifiers.js');
 
     // `opts.groups` narrows the rows — an elemental spell has no Gear and, cast on an area, no
@@ -3291,10 +3323,18 @@ export class SR3EItem extends Item {
       if (m.select === 'visibility') {
         // Smoke the fighters stand in (TODO 164): the row is OFFERED — preselected, the GM free to change it.
         const smokeCond = ctx.smoke?.condition && SR3E_VISIBILITY_TABLE[ctx.smoke.condition] ? ctx.smoke.condition : '';
+        // TODO 325: the light on the target's square, and the attacker's eyes as the map has them — the worse of
+        // light and smoke for those eyes is offered.
+        const atkMode   = ctx.sight?.atkMode ?? '';
+        const lightCond = lightCondition(ctx.sight?.light ?? '');
+        const startCond = preCondition(lightCond, smokeCond, preVisionKey(vision, smokeCond, atkMode));
+        const mapNote   = [modeVisionNote(atkMode), startCond && startCond === lightCond && lightCond !== smokeCond
+          ? `💡 ${ctx.sight.light === 'dark' ? 'No light' : 'Dim light'} on the target — ${lightCond} offered (SR3 p.112).` : '']
+          .filter(Boolean).join(' ');
         const condOpts = ['<option value="">— not impaired —</option>']
           .concat(Object.keys(SR3E_VISIBILITY_TABLE)
-            .map(c => `<option value="${c}"${c === smokeCond ? ' selected' : ''}>${c}</option>`)).join('');
-        const pre     = vision ? bestVisionKey(vision, smokeCond) : 'normal';
+            .map(c => `<option value="${c}"${c === startCond ? ' selected' : ''}>${c}</option>`)).join('');
+        const pre     = preVisionKey(vision, startCond, atkMode);
         const visOpts = SR3E_VISION_TYPES
           .map(v => `<option value="${v.key}"${v.key === pre ? ' selected' : ''}>${v.label}</option>`).join('');
         return `<div class="sr-gm-modrow" style="break-inside:avoid">
@@ -3303,7 +3343,8 @@ export class SR3EItem extends Item {
               <select class="sr-gm-vis-cond" style="width:100%">${condOpts}</select>
               <select class="sr-gm-vis-type" style="width:100%">${visOpts}</select>
               ${visionHint ? `<div class="sr-gm-vis-hint" style="font-size:10px;color:var(--sr-muted);line-height:1.25">👁 ${escapeHTML(visionHint)}</div>` : ''}
-              ${smokeCond ? `<div class="sr-gm-smoke-hint" style="font-size:10px;color:var(--sr-amber);line-height:1.25">${escapeHTML(ctx.smoke.note ?? '')}</div>` : ''}
+              ${mapNote ? `<div class="sr-gm-map-hint" style="font-size:10px;color:var(--sr-amber);line-height:1.25">${escapeHTML(mapNote)}</div>` : ''}
+              ${smokeCond && startCond === smokeCond ? `<div class="sr-gm-smoke-hint" style="font-size:10px;color:var(--sr-amber);line-height:1.25">${escapeHTML(ctx.smoke.note ?? '')}</div>` : ''}
               <div class="sr-gm-vis-note" style="font-size:10px;color:var(--sr-dim);line-height:1.25"></div>
             </div>
           </div>`;
@@ -3356,7 +3397,7 @@ export class SR3EItem extends Item {
       <hr style="margin:10px 0;border-color:var(--sr-border)"/>
       <div style="font-size:12px;margin-bottom:4px">
         <strong>${opts.dodge.defenderName}</strong> is yours to defend
-        — available Combat Pool <strong>${opts.dodge.availPool}</strong>
+        — ${PoolBadge.html(opts.dodge.availPool)}
       </div>
       <label style="display:flex;align-items:center;gap:8px">
         🎯 Dodge with
@@ -3451,7 +3492,7 @@ export class SR3EItem extends Item {
         let visTouched = false;
         visType?.addEventListener('change', () => { visTouched = true; });
         visCond?.addEventListener('change', () => {
-          if (vision && visType && !visTouched) visType.value = bestVisionKey(vision, visCond.value);
+          if (vision && visType && !visTouched) visType.value = preVisionKey(vision, visCond.value, ctx.sight?.atkMode ?? '');
         });
 
         const recompute = () => {
@@ -3590,7 +3631,7 @@ export class SR3EItem extends Item {
             : ''}
         </p>
         <p style="margin-bottom:12px;font-size:11px;color:var(--sr-muted)">
-          Your available Combat Pool: <strong>${availPool}</strong> dice
+          ${PoolBadge.html(availPool)}
         </p>
         <div style="display:flex;flex-direction:column;gap:10px">
           <label style="display:flex;align-items:center;gap:8px">
@@ -5161,6 +5202,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         targetName:   isAoE ? `area (${aoeRadius} m)` : (targetActors[0]?.name ?? '—'),
         weaponName:   this.name,
         smoke:        await game.sr3e.SR3EActor.smokeOffer(actor, isAoE ? [] : targetActors).catch(() => null),   // TODO 164
+        sight:        isAoE ? null : game.sr3e.SR3ESenses?.attackSight?.(actor, targetActors[0]) ?? null,   // TODO 325
         // Only an ELEMENTAL area drops the Target rows: its blast reaches behind a wall (p.182). Any
         // other area spell affects only targets the caster can see, so their cover still counts.
         area:         isAoE && isElemental,

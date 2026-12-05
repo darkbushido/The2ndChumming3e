@@ -347,7 +347,7 @@
       "_id": "1CgcjUO31zF32Fjp",
       "name": "Manaball (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-mana.svg",
       "system": {
         "category": "Combat",
         "type": "Mana",
@@ -358,7 +358,8 @@
         "bookPage": "sr3.191",
         "damage": "",
         "description": "<p>Exclusive spell.</p>",
-        "force": 5
+        "force": 5,
+        "limitExclusive": "drain"
       },
       "effects": [],
       "folder": null,
@@ -489,7 +490,7 @@
       "_id": "7WAkXfgCr3q0oEY7",
       "name": "Heal (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -499,7 +500,7 @@
         "target": "10-E(V)",
         "bookPage": "sr3.193",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Repairs physical wounds; usable any time after injury. Each success heals 1 box of physical damage (cap Force) or divides the base recovery time; successes can be split. A character can be magically healed once per set of injuries. Drain Level equals the subject's Wound Level. Resistance: TN is 10 minus target Essence. <em>· SR3 p.193</em></p>\n<p><strong>How it resolves.</strong> <strong>Mana spell</strong> — affects living and magical beings only, never objects or machines. <strong>Range</strong>: Touch — you must touch the subject (an unwilling one takes an Unarmed Combat Test first, SR3 p.178). Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against 10 − the subject's Essence (round up, never under 2). Health spells are cast on a willing patient by touch; the successes count against Force as the entry says (SR3 p.193).</p>\n<p><strong>Duration.</strong> Permanent — NOT a one-shot. 🔒 Sustain it for Light wound 5 turns, Moderate 10, Serious 15, Deadly 20 — the patient's wound level; successes put on time divide that. Drop it sooner and the effect vanishes completely — the patient heals nothing. Once the time is up, drop it: the effect stays for good (SR3 p.178, p.194).</p>\n<p><strong>Drain.</strong> Code (DL): resist with Willpower against TN ⌊Force ÷ 2⌋; the Drain is the level of the wound, toxin or disease it works on. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it. The system does not count the hold time — watch the turns and drop it when they are up.</p>",
         "force": 4
       },
       "effects": [],
@@ -524,7 +525,7 @@
       "_id": "7fjjVF8w15gQZyY3",
       "name": "Stunbolt (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-mana.svg",
       "system": {
         "category": "Combat",
         "type": "Mana",
@@ -534,7 +535,7 @@
         "target": "W(R)",
         "bookPage": "sr3.191",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Single-target stun attack; the classic sleep spell. Caster picks base Damage Level, which sets Drain. Does stun damage. Resistance: Target resists with Willpower. <em>· SR3 p.191</em></p>\n<p><strong>How it resolves.</strong> <strong>Mana spell</strong> — affects living and magical beings only, never objects or machines. <strong>Range</strong>: Line of sight — anyone you can see. Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against the target's Willpower. Pick the Damage Level as you cast. The target resists with Willpower against TN = Force — no armour, no Combat Pool. Each 2 net successes stage the damage up one level; 0 net, no effect (SR3 p.191).</p>\n<p><strong>Duration.</strong> Instant — it happens this action and is over; what it did (damage, a knockdown) stays. Nothing to hold (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code -1(DL): resist with Willpower against TN ⌊Force ÷ 2⌋ − 1; the Drain is the Damage Level you choose at the cast. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Each target gets a Resist Spell button; the card stages the damage and offers Assign Damage — the GM still ticks the boxes. Nothing is applied by itself.</p>",
         "force": 4
       },
       "effects": [],
@@ -676,7 +677,7 @@
         "cost": 350,
         "streetIndex": ".9",
         "bookPage": "sr3.284",
-        "notes": "",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Body armour: Ballistic 3 / Impact 2. Concealability 14. Ballistic counts against bullets and shrapnel, Impact against blows and falls.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -909,7 +910,7 @@
       "_id": "WXtntDDI1QaPdB6Z",
       "name": "Increase Reaction (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-manipulation-physical.svg",
       "system": {
         "category": "",
         "type": "",
@@ -1014,7 +1015,7 @@
       "_id": "g8t3FupcZAvFrpeb",
       "name": "Manabolt (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-mana.svg",
       "system": {
         "category": "Combat",
         "type": "Mana",
@@ -1024,7 +1025,7 @@
         "target": "W(R)",
         "bookPage": "sr3.191",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Single-target mana attack doing physical damage to living and magical targets. Caster picks base Damage Level, which sets Drain. Armor does not help. Resistance: Target resists with Willpower (Force for spirits). <em>· SR3 p.191</em></p>\n<p><strong>How it resolves.</strong> <strong>Mana spell</strong> — affects living and magical beings only, never objects or machines. <strong>Range</strong>: Line of sight — anyone you can see. Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against the target's Willpower. Pick the Damage Level as you cast. The target resists with Willpower against TN = Force — no armour, no Combat Pool. Each 2 net successes stage the damage up one level; 0 net, no effect (SR3 p.191).</p>\n<p><strong>Duration.</strong> Instant — it happens this action and is over; what it did (damage, a knockdown) stays. Nothing to hold (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code (DL): resist with Willpower against TN ⌊Force ÷ 2⌋; the Drain is the Damage Level you choose at the cast. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Each target gets a Resist Spell button; the card stages the damage and offers Assign Damage — the GM still ticks the boxes. Nothing is applied by itself.</p>",
         "force": 4
       },
       "effects": [],
@@ -1122,7 +1123,7 @@
       "_id": "m2U464KH0eO6HOA1",
       "name": "Lightning Bolt (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-elemental-physical.svg",
       "system": {
         "category": "Elemental",
         "type": "Physical",
@@ -1132,7 +1133,7 @@
         "target": "4(RC)",
         "bookPage": "sr3.197",
         "damage": "",
-        "description": "",
+        "description": "<p><strong>What it does.</strong> Single-target electrical blast that can fry electronics and ignite flammables. Ranged attack with Sorcery, TN 4; caster picks base Damage Level. Electronics get -1 Resistance to secondary effects; metal armor gives no protection. Resistance: Impact armor at half rating, but metallic armor gives none; GM may reduce Power if target is insulated or ungrounded. <em>· SR3 p.197</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Line of sight — anyone you can see. Treated as a ranged attack: Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against a flat 4. Pick the Damage Level as you cast. The target may dodge with Combat Pool, then soaks with Body against Power = Force, with Impact armour at half. Secondary effects (fire, fumes, shorts) are the GM's (SR3 p.196).</p>\n<p><strong>Duration.</strong> Instant — it happens this action and is over; what it did (damage, a knockdown) stays. Nothing to hold (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +1(DL+1): resist with Willpower against TN ⌊Force ÷ 2⌋ + 1; the Drain is the Damage Level you choose at the cast, raised 1 step. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Each target gets the gunshot dodge and soak cards (Impact armour halved for elemental spells); the GM ticks the damage and rules on the secondary effects.</p>",
         "force": 4
       },
       "effects": [],
@@ -1267,6 +1268,7 @@
             }
           }
         ],
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.278): A submachine gun: a burst-fire weapon for close quarters. Damage 6M; fires semi-automatic, burst fire; holds 24(c); Concealability 5. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (SMG). It carries a laser sight (−1). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 24
@@ -1309,7 +1311,8 @@
         "bookPage": "sr3.275",
         "notes": "<p>8M, +1 Reach</p>",
         "hands": 1,
-        "legality": "4-B"
+        "legality": "4-B",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.275): An edged weapon: cuts for Physical damage. Damage (STR+2)M; Reach 1; Concealability 4.</p><p><strong>In this system:</strong> Roll it from the sheet: the Melee flow opens the GM's melee window (reach differential, called shot, prone) and the defender answers. Skill: Edged Weapons. The longer-reach fighter chooses to take −N on their own number or give +N to the opponent; a tie goes to the attacker. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1333,7 +1336,7 @@
       "_id": "yYp1RbaQifngRL56",
       "name": "Powerball (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-physical.svg",
       "system": {
         "category": "Combat",
         "type": "Physical",
@@ -1344,7 +1347,8 @@
         "bookPage": "sr3.191",
         "damage": "",
         "description": "<p>Exclusive spell.</p>",
-        "force": 5
+        "force": 5,
+        "limitExclusive": "drain"
       },
       "effects": [],
       "folder": null,

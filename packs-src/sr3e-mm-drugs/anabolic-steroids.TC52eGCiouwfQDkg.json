@@ -17,10 +17,11 @@
       "notes": "",
       "edge": "10/10",
       "fixFactor": "1 wk",
-      "legality": "Legal"
+      "legality": "Legal",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A muscle-building course: Strength rises over weeks of use. <em>(M&amp;M p.117)</em></p><p><strong>In this system:</strong> Automated: Addiction 3P: the 💊 Dose button rolls the addiction and tolerance tests and keeps the record on the Gear tab; a dose is rolled as damage — by Ingestion, Injection, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
     },
     "_id": "TC52eGCiouwfQDkg",
-    "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/drug-pill.svg",
     "effects": [],
     "folder": null,
     "ownership": {

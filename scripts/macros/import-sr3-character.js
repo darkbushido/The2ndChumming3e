@@ -666,6 +666,8 @@ for (const pw of cj.powers ?? []) {
 // ── Embed items ───────────────────────────────────────────────────────────────
 
 const created = await actor.createEmbeddedDocuments('Item', items);
+// 💴 DocWagon / lifestyle gear becomes Upkeep rows, paid until today + one period (TODO 190).
+await game.sr3e.SR3EUpkeep?.trackCarried?.(actor);
 
 // ── Auto-equip the highest-ballistic armor piece ──────────────────────────────
 

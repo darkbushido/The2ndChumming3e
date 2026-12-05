@@ -17,10 +17,11 @@
       "notes": "",
       "edge": "3/50",
       "fixFactor": "2 days",
-      "legality": "6-X"
+      "legality": "6-X",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A sophisticated cocaine: a point of Reaction and Charisma for hours, then a crash of the same length. <em>(M&amp;M p.121)</em></p><p><strong>In this system:</strong> Automated: Addiction 6M/5P, Tolerance 2: the 💊 Dose button rolls the addiction and tolerance tests and keeps the record on the Gear tab; it applies +1 Reaction, +1 Charisma, +1 pain resistance to the character automatically while the dose lasts (M&M p.122); and the crash is offered on the dose card when it wears off; its other effects are noted on the dose card: A +1 Perception Test modifier — apply by hand.. By hand: any effect the book states in words that no field carries.</p></div>"
     },
     "_id": "PYeoq9VazP0Rcpib",
-    "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/drug-inhaler.svg",
     "effects": [],
     "folder": null,
     "ownership": {

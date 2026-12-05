@@ -12,7 +12,7 @@
       "availability": "2/24hrs",
       "bookPage": "sr3.309, r3.160",
       "seating": 3,
-      "notes": "Alt-mode Sig/Autonav: 6(6)/0 | Seating: 2+1b",
+      "notes": "Alt-mode Sig/Autonav: 6(6)/0 | Seating: 2+1b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SR3 p.309 · R3 p.160): A powered boat. As printed: Handling 3, Speed 30, Accel 3, Body 3, Armor 0, Signature 6, Cargo 12, Load 150. Seats 3. Cost 18,750¥, availability 2/24hrs.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

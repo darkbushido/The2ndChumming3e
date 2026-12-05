@@ -83,6 +83,22 @@ export const Legality = {
     return Legality.classify(code).status === 'legal';
   },
 
+  /**
+   * 🛒 Route a cart (TODO 317, ruled by the maintainer 2026-12-04): the player never picks store or contact. A line
+   * whose code is Legal, or whose Availability is "Always", goes to the store (SR3 p.273); everything else — restricted,
+   * "As Weapon" and no code at all — goes through a contact. A mixed cart is SPLIT into two purchases.
+   * `override` ('store' | 'contact') is the GM's choice and sends every line that way (warn, never refuse).
+   * Returns { store: [lines], contact: [lines] }.
+   */
+  route(lines = [], override = '') {
+    const all = [...(lines ?? [])];
+    if (override === 'store') return { store: all, contact: [] };
+    if (override === 'contact') return { store: [], contact: all };
+    const store = [], contact = [];
+    for (const l of all) (l?.always || Legality.storeByDefault(l?.legality) ? store : contact).push(l);
+    return { store, contact };
+  },
+
   /** One line for the dialog and the card: what the code means for this purchase. */
   note(code) {
     const k = Legality.classify(code);

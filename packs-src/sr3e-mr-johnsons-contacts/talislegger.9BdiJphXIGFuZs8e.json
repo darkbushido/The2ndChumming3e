@@ -533,7 +533,7 @@
       "_id": "3s3PxEDQCPVRAbj2",
       "name": "Create Food (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -783,7 +783,7 @@
       "_id": "8TrF6ttCEok2zXhi",
       "name": "Shapechange (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
       "system": {
         "category": "Transformation",
         "type": "Physical",
@@ -819,7 +819,7 @@
       "_id": "CxnBZiVr2k3Mg5wg",
       "name": "Stunbolt (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-mana.svg",
       "system": {
         "category": "Combat",
         "type": "Mana",
@@ -898,7 +898,7 @@
         "description": ""
       },
       "_id": "LyziONXZLh8rs2ui",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-physical.svg",
       "effects": [],
       "folder": null,
       "sort": 0,
@@ -991,7 +991,7 @@
       "_id": "WyqJwR0OJYEj30AY",
       "name": "Shape Earth (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-telekinetic-physical.svg",
       "system": {
         "category": "Telekinetic",
         "type": "Physical",
@@ -1027,7 +1027,7 @@
       "_id": "XP7rd4rrUJrumD3q",
       "name": "Gecko Crawl (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-telekinetic-physical.svg",
       "system": {
         "category": "Telekinetic",
         "type": "Physical",
@@ -1063,7 +1063,7 @@
       "_id": "YznmNtfxBWfK8WON",
       "name": "Physical Mask (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-physical.svg",
       "system": {
         "category": "Illusion",
         "type": "Physical",
@@ -1204,7 +1204,7 @@
       "_id": "bXDPVBHWaN4XOJLg",
       "name": "Preserve (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-physical.svg",
       "system": {
         "category": "Health",
         "type": "Physical",
@@ -1275,7 +1275,7 @@
       "_id": "cCr3fRpYRqjofeDm",
       "name": "Detect Magic (F5)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -1428,7 +1428,8 @@
         "availability": "2/24hrs",
         "streetIndex": "1.5",
         "bookPage": "mm.138",
-        "notes": ""
+        "notes": "",
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A first-aid kit. A medic with the Biotech skill uses it for first aid; without a kit the target number rises by 4. The supplies run out on a bad roll and are replaced with Medkit Supplies. <em>(M&amp;M p.138)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked; the 🩹 Healing flow offers it where the book uses it (SR3 pp.125-129, 304-305) and rolls the medic's Biotech test against the First Aid Table — nothing applies until the buttons are clicked. By hand: everything else it does at the table — the GM applies it.</p></div>"
       },
       "_id": "lh69Ultrl6P3AwTw",
       "img": "systems/The2ndChumming3e/styles/icons/medical-medkit.svg",
@@ -1456,7 +1457,7 @@
       "_id": "muQl8U5AK5F8qNVJ",
       "name": "Oxygenate (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-physical.svg",
       "system": {
         "category": "Health",
         "type": "Physical",

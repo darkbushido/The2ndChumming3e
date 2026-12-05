@@ -60,6 +60,8 @@ export class MeleeData extends foundry.abstract.TypeDataModel {
       bookPage:       new StringField({ initial: '' }),
       legal:          new BooleanField({ initial: true }),
       notes:          new HTMLField({ initial: '', required: false }),
+      // The 0.9.2 weapon description (WeaponDescriptions) — undeclared, Foundry dropped it on every write.
+      description: new HTMLField({ initial: '', required: false }),
       isFocus:        new BooleanField({ initial: false }),
       focusActive:    new BooleanField({ initial: false }),
     };
@@ -98,6 +100,8 @@ export class ProjectileData extends foundry.abstract.TypeDataModel {
       legal:          new BooleanField({ initial: true }),
       bookPage:       new StringField({ initial: '' }),
       notes:          new HTMLField({ initial: '', required: false }),
+      // The 0.9.2 weapon description (WeaponDescriptions) — undeclared, Foundry dropped it on every write.
+      description: new HTMLField({ initial: '', required: false }),
       isAoE:          new BooleanField({ initial: false }),
       // Blast falloff in the book's notation — "-1/m", "-1/.5m" (SR3 p.119, p.283; TODO 150). Blank = -1/m.
       blast:          new StringField({ initial: '' }),
@@ -213,6 +217,8 @@ export class FirearmData extends foundry.abstract.TypeDataModel {
       modifiers:       modifiersField(),
       bookPage:        new StringField({ initial: '' }),
       notes:           new HTMLField({ initial: '', required: false }),
+      // The 0.9.2 weapon description (WeaponDescriptions) — undeclared, Foundry dropped it on every write.
+      description: new HTMLField({ initial: '', required: false }),
       isAoE:           new BooleanField({ initial: false }),
     };
   }
@@ -260,6 +266,8 @@ export class AmmunitionData extends foundry.abstract.TypeDataModel {
       streetIndex:    new StringField({ initial: '' }),
       bookPage:       new StringField({ initial: '' }),
       notes:          new HTMLField({ initial: '', required: false }),
+      // The 0.9.2 weapon description (WeaponDescriptions) — undeclared, Foundry dropped it on every write.
+      description: new HTMLField({ initial: '', required: false }),
     };
   }
 }
@@ -329,6 +337,8 @@ export class GearData extends foundry.abstract.TypeDataModel {
       // description's "Mount:" line instead (`ItemMods.mountsOf`, which read this key before any model declared it — TODO 259,
       // mods ruling Q22). Free text on purpose: a houserule mount is the GM's call.
       mount:        new StringField({ initial: '', blank: true }),
+      // A Virtual Instructor chip's Instruction rating (TODO 352, SR3 p.95); null = the level, at most 4 (`VirtualInstructor.instructionOf`).
+      instruction:  new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
       cost:         new NumberField({ integer: true, initial: 0, min: 0 }),
       weight:       new NumberField({ initial: 0, min: 0 }),
       availability: new StringField({ initial: '' }),
@@ -581,6 +591,8 @@ export class VehicleWeaponData extends foundry.abstract.TypeDataModel {
       streetIndex:  new StringField({ initial: '' }),
       bookPage:     new StringField({ initial: '' }),
       notes:        new HTMLField({ initial: '', required: false }),
+      // The 0.9.2 weapon description (WeaponDescriptions) — undeclared, Foundry dropped it on every write.
+      description: new HTMLField({ initial: '', required: false }),
     };
   }
 }

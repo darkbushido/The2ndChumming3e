@@ -410,7 +410,7 @@
     "!actors.items!n8sEdmrXXrdH0oK4.7c0d41a5f6df492b": {
       "name": "Powerball (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-combat-physical.svg",
       "system": {
         "category": "Combat",
         "type": "Physical",
@@ -776,7 +776,7 @@
       "_id": "QKMZvVIBG0YbqSf7",
       "name": "Increase Reflexes (+2) (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -812,7 +812,7 @@
       "_id": "RyhwYq7z24NyWxa9",
       "name": "Chaotic World (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-physical.svg",
       "system": {
         "category": "Illusion",
         "type": "Physical",
@@ -1122,7 +1122,7 @@
       "_id": "j1ypuxhR4HdHRyXt",
       "name": "Treat (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-health-mana.svg",
       "system": {
         "category": "Health",
         "type": "Mana",
@@ -1158,7 +1158,7 @@
       "_id": "lsn0MdylKcyrddNQ",
       "name": "Detect Enemies (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
       "system": {
         "category": "Detection",
         "type": "Mana",
@@ -1194,7 +1194,7 @@
       "_id": "pIcCHo6pPmWX7QrH",
       "name": "Clout (F4)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-telekinetic-physical.svg",
       "system": {
         "category": "Telekinetic",
         "type": "Physical",
@@ -1231,7 +1231,7 @@
       "_id": "rJIP7td9S8VHfKv3",
       "name": "Hot Potato (F3)",
       "type": "spell",
-      "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/spell-illusion-mana.svg",
       "system": {
         "category": "Illusion",
         "type": "Mana",

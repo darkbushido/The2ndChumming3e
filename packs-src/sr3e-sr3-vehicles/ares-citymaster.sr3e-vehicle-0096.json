@@ -10,9 +10,9 @@
       "cost": 136300,
       "streetIndex": 2,
       "availability": "13/13days",
-      "bookPage": "sr3.310,r3.169",
+      "bookPage": "sr3.310,r3.170",
       "seating": 7,
-      "notes": "Gas Enviroseal, Life Support(20 man-hrs), Small Turret(1 CF Ammo Bin) | Seating: 2+5b",
+      "notes": "Gas Enviroseal, Life Support(20 man-hrs), Small Turret(1 CF Ammo Bin) | Seating: 2+5b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SR3 p.310 · R3 p.170): A military or heavy armoured vehicle. As printed: Handling 5 (off-road 11), Speed 120, Accel 3, Body 5, Armor 10, Signature 1, Autonav 3, Cargo 41, Load 530. Seats 7. Cost 136,300¥, availability 13/13days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

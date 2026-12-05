@@ -13,7 +13,7 @@
       "sizeMp": 0,
       "multiplier": 5,
       "degradable": true,
-      "description": "<p>May be used when crashing an icon. Instead of accruing Overwatch, degrade Suppression to suppress the crash.</p>",
+      "description": "<p>May be used when crashing an icon. Instead of accruing Overwatch, degrade Suppression to suppress the crash.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.32): A Matrix Defragged program — Operational program, effect: Overwatch Prevention, used with the \"Attack an Icon (On Crash)\" prompt, multiplier 5, degradable. The text above says what it does.</p><p><strong>In this system:</strong> Automated: Matrix Defragged only. Its size in Mp is Rating² × its multiplier (Program Size Table, MDF p.33). By hand: applying its effect to the prompt it names — the GM and decker add the TN change, soak or other result.</p></div>",
       "associatedPrompt": "Attack an Icon (On Crash)",
       "effect": "Overwatch Prevention",
       "bookPage": "matrix-defragged.32"

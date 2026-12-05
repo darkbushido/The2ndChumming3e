@@ -10,7 +10,7 @@
       "availability": "14/7days",
       "streetIndex": 1,
       "bookPage": "sr3.207,sr3.304",
-      "notes": "<p>Stock cyberdeck — SR3 p.207 (stats), p.304 (availability, cost). MPCP 9, Hardening 4, Active Memory 1500 Mp, Storage 2500 Mp, I/O 400 Mp/turn, Response Increase 2.</p><p>Orthodox Matrix: load it from the Matrix tab's cyberdeck picker.</p>",
+      "notes": "<p>Stock cyberdeck — SR3 p.207 (stats), p.304 (availability, cost). MPCP 9, Hardening 4, Active Memory 1500 Mp, Storage 2500 Mp, I/O 400 Mp/turn, Response Increase 2.</p><p>Orthodox Matrix: load it from the Matrix tab's cyberdeck picker.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SR3 p.207 · SR3 p.304, Orthodox ruleset): A stock Orthodox cyberdeck: MPCP 9, Hardening 4, Active Memory 1500 Mp, Storage 2500 Mp, I/O 400 Mp per turn, Response Increase 2. Cost 600,000¥, availability 14/7days. Its MPCP sets the decker's Hacking Pool: ⌊(Intelligence + MPCP) ÷ 3⌋ (SR3 p.207).</p><p><strong>In this system:</strong> Automated: Orthodox ruleset only — load it from the Matrix tab's cyberdeck picker; the sheet derives the Hacking Pool from its MPCP, tracks Loaded Programs against Active Memory and a 10-box Matrix Condition Monitor. By hand: Response Increase and I/O in play.</p></div>",
       "modules": [
         {
           "_odmType": "orthodox",

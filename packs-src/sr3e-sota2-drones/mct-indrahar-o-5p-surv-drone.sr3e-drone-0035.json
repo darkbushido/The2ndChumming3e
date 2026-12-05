@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0035",
     "name": "MCT Indrahar O-5P Surv. Drone",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/fixedwing-graphite.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-fixedwing.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 108825,
@@ -13,7 +13,7 @@
       "seating": 0,
       "stallSpeed": 60,
       "bookPage": "sta2.39",
-      "notes": "Remote-Control Interface, Rigger Adaptation, ECCM 6, Enhanced Sensors 6 | Alt-mode Speed/Accel: 60(300)/20",
+      "notes": "Remote-Control Interface, Rigger Adaptation, ECCM 6, Enhanced Sensors 6 | Alt-mode Speed/Accel: 60(300)/20\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SOTA 2064 p.39): A drone — a remote-controlled or autonomous vehicle. As printed: Handling 4, Speed 300, Accel 20, Body 3, Armor 0, Signature 6, Pilot 3, Sensor 6, Cargo 2, Load 100. Cost 108,825¥, availability 6/6 days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of a Driving Test (SR3 p.134), Body and Armor resist damage, Signature and Sensor feed the sensor tests, installed mods (Mods tab) raise the stats. By hand: who is controlling it (a rigger on the remote-control deck, or its own Pilot rating) and the damage track — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

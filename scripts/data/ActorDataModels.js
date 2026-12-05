@@ -97,6 +97,16 @@ function _ew() {
     deckRating:     new NumberField({ integer: true, initial: 0, min: 0 }), // remote-control deck rating
     fluxRating:     new NumberField({ integer: true, initial: 0, min: 0 }), // deck Flux
     protocolModule: new NumberField({ integer: true, initial: 0, min: 0 }), // protocol-emulation module
+    // Remote-control network range (TODO 231, SR3 p.136-137): the GM's ticks for the Situational Range
+    // Modifiers and the ECCM rating in use (0 = read an owned Remote Control ECCM item).
+    range: new SchemaField({
+      elevation:  new BooleanField({ initial: false }),
+      storm:      new BooleanField({ initial: false }),
+      encryption: new BooleanField({ initial: false }),
+      humid:      new BooleanField({ initial: false }),
+      urban:      new BooleanField({ initial: false }),
+      eccm:       new NumberField({ integer: true, initial: 0, min: 0 }),
+    }),
     // BattleTac IVIS Pool — shared by a drone group; refreshes each Combat Turn (max), expires on task end.
     ivisPool: new SchemaField({
       value: new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -146,6 +156,18 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       // the WRITE in SR3EActor._preUpdate, so no call site can forget to record one.
       // { when, kind: 'karma'|'total'|'nuyen'|'pool'|'poolSpent', delta, from, to, reason, by } — scripts/data/ledger.mjs.
       ledger:                  new ArrayField(new ObjectField(), { initial: () => [] }),
+      // 💴 Upkeep · TODO 190 — lifestyles (monthly, SR3 p.239-240) and DocWagon (yearly, p.303), dated on the
+      // world calendar (TODO 318). `paidUntil` is a core worldTime in seconds. Rules: scripts/data/upkeep.mjs.
+      upkeep:                  new ArrayField(new SchemaField({
+        id:        new StringField({ initial: '' }),
+        kind:      new StringField({ initial: 'other', choices: ['lifestyle', 'docwagon', 'other'] }),
+        level:     new StringField({ initial: '' }),
+        name:      new StringField({ initial: '' }),
+        cost:      new NumberField({ integer: true, initial: 0, min: 0 }),
+        period:    new StringField({ initial: 'month', choices: ['month', 'year'] }),
+        paidUntil: new NumberField({ initial: 0 }),
+        missed:    new NumberField({ integer: true, initial: 0, min: 0 }),
+      }), { initial: () => [] }),
       // Attribute Stress · M&M pp.124-131 (TODO 109), keyed by attribute name ({ body: 3, … }).
       // ⚠ An ObjectField because only the attributes that have taken Stress appear.
       attributeStress:         new ObjectField(),
@@ -389,7 +411,8 @@ export class ICData extends foundry.abstract.TypeDataModel {
       rating:           new NumberField({ integer: true, initial: 1, min: 1 }),
       systemRating:     new NumberField({ integer: true, initial: 6, min: 1 }),  // host's System Rating — TN for attacks, pool for IC soak
       memoryRequired:   new NumberField({ integer: true, initial: 0, min: 0 }),
-      damage:           new StringField({ initial: '' }),
+      damage:           new StringField({ initial: '' }),   // the Attack utility: (Rating)<level> Overload — MDF pp.40-44 (TODO 292)
+      biofeedbackDamage: new StringField({ initial: '' }),  // Ripper's Nosebleed / Sparky's Killjoy: (Rating)<level> Biofeedback — MDF p.26, pp.43-44
       hostSecurityTier: new StringField({ initial: 'Green' }),   // used to derive initiativeDice
       activeHostId:     new StringField({ initial: '' }),
       currentMatrixNode: new StringField({ initial: '' }),
@@ -511,6 +534,17 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
        * `seating` is for display only; nothing caps this list. */
       passengerActorIds: new ArrayField(new StringField()),
       controlMode:   new StringField({ initial: '' }),
+      /* Drones from a deck (TODO 231, SR3 p.156, p.306). `riggerAdapted` null = by type (drones are adapted).
+       * `affiliatedAt` = "combatId|round" of the Combat Turn it was affiliated in ('' outside combat). */
+      riggerAdapted: new BooleanField({ initial: null, nullable: true }),
+      network: new SchemaField({
+        subscribed:    new BooleanField({ initial: false }),
+        affiliated:    new BooleanField({ initial: false }),
+        affiliatedAt:  new StringField({ initial: '' }),
+        sensorsOn:     new BooleanField({ initial: true }),
+        ecmOn:         new BooleanField({ initial: false }),
+        armedWeaponId: new StringField({ initial: '' }),
+      }),
       seating:      new NumberField({ integer: true, initial: 4, min: 0 }),
       /* An aircraft's stall speed, m/turn — SR3 p.132: fixed-wing aircraft have two Speed Ratings, "the higher
        * number is its maximum safe speed [`attributes.speed`]; the lower represents the aircraft's stall speed".

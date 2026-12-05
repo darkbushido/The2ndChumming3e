@@ -142,7 +142,11 @@ export class SR3EICSheet extends foundry.applications.sheets.ActorSheetV2 {
             </label>
             <label class="ic-field-row">
               <span>Damage Code</span>
-              <input type="text" name="system.damage" value="${sys.damage ?? ''}" placeholder="e.g. 6S"/>
+              <input type="text" name="system.damage" value="${sys.damage ?? ''}" placeholder="e.g. 6L (Overload)" title="The Attack utility — Overload, on the target's Matrix Condition Monitor (MDF p.26)"/>
+            </label>
+            <label class="ic-field-row">
+              <span>Biofeedback</span>
+              <input type="text" name="system.biofeedbackDamage" value="${sys.biofeedbackDamage ?? ''}" placeholder="none" title="A second attack that hits the user's own track, Stun or Physical by user mode (MDF p.26) — Ripper's Nosebleed, Sparky's Killjoy"/>
             </label>
             <label class="ic-field-row">
               <span>Host Tier</span>

@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0168",
     "name": "Nova",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-elemental-physical.svg",
     "system": {
       "category": "Elemental",
       "type": "Physical",
@@ -14,7 +14,7 @@
       "target": "4(RC)",
       "bookPage": "mits.145",
       "damage": "",
-      "description": ""
+      "description": "<p><strong>What it does.</strong> Area version of Laser: a searing wave of intense light with burning laser-style damage and elemental light effects. Standard damage staging; light-vulnerable or sunlight-allergic creatures take extra damage. Resistance: Standard damage resistance. <em>· MitS p.145</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Line of sight — anyone you can see — an area: radius Magic metres, widened or narrowed by withheld Sorcery dice, and it hits everyone inside, the caster too (SR3 p.181). Treated as a ranged attack: Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against a flat 4. Pick the Damage Level as you cast. The target may dodge with Combat Pool, then soaks with Body against Power = Force, with Impact armour at half. Secondary effects (fire, fumes, shorts) are the GM's (SR3 p.196).</p>\n<p><strong>Duration.</strong> Instant — it happens this action and is over; what it did (damage, a knockdown) stays. Nothing to hold (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +1(DL+2): resist with Willpower against TN ⌊Force ÷ 2⌋ + 1; the Drain is the Damage Level you choose at the cast, raised 2 steps. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Each target gets the gunshot dodge and soak cards (Impact armour halved for elemental spells); the GM ticks the damage and rules on the secondary effects.</p>"
     },
     "effects": []
   },

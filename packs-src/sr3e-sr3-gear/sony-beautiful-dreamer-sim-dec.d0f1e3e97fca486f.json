@@ -22,8 +22,8 @@
       "weight": 0.5,
       "availability": "always",
       "streetIndex": "1",
-      "bookPage": "sr3.285",
-      "description": "",
+      "bookPage": "sr3.286",
+      "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.286): Simsense gear. A BTL (\"better than life\") chip is a recording that drives a user into addiction; a simdeck plays or records simsense, and a rig records it.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
       "legality": "Legal"
     }
   },

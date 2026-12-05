@@ -9,13 +9,13 @@
 <rect x="3" y="3" width="122" height="122" rx="4" fill="none" stroke="#4a4b50" stroke-width="2"/>
 <path d="M40 3H88" stroke="#ff962d" stroke-width="3" filter="url(#neon)"/>
 <g filter="url(#shadow)" fill="#35363b" stroke="#64656a" stroke-width="2" stroke-linejoin="round">
-<rect x="12" y="44" width="22" height="10" rx="3"/>
-<rect x="32" y="40" width="46" height="24" rx="3"/>
-<rect x="76" y="46" width="42" height="8" rx="1"/><rect x="112" y="43" width="6" height="14" rx="1"/>
-<rect x="44" y="34" width="20" height="6"/>
-<path d="M52 64 L36 102 M60 64 V102 M70 64 L86 102" stroke="#64656a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<rect x="72" y="70" width="26" height="22" rx="3"/><path d="M78 76 H92 M78 82 H92 M78 88 H92" stroke="#ff962d" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#neon)"/>
-<path d="M78 64 Q84 68 84 72" stroke="#ff962d" stroke-width="3" fill="none" filter="url(#neon)"/><text x="64" y="118" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9a9ba0" stroke="none" letter-spacing="0.5" textLength="116" lengthAdjust="spacingAndGlyphs">medium/heavy mg · ring</text>
+<path d="M6 44 Q6 40 10 40 H18 V60 H10 Q6 60 6 56 Z"/><rect x="16" y="46" width="8" height="8"/>
+<rect x="22" y="38" width="44" height="24" rx="3"/><rect x="28" y="32" width="32" height="6" rx="2"/>
+<rect x="64" y="44" width="34" height="12" rx="2"/><path d="M70 45 V55" stroke="#131416" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M76 45 V55" stroke="#131416" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M82 45 V55" stroke="#131416" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M88 45 V55" stroke="#131416" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M94 45 V55" stroke="#131416" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<rect x="96" y="47" width="22" height="6" rx="1"/><rect x="114" y="43" width="8" height="14" rx="1"/>
+<path d="M58 62 L40 104 M58 62 V104 M58 62 L80 104" stroke="#64656a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="18" y="74" width="26" height="22" rx="3"/>
+<path d="M30 62 Q22 66 30 74" fill="none" stroke="#ff962d" stroke-width="3" stroke-linecap="round" filter="url(#neon)"/><path d="M28 50 H60" stroke="#ff962d" stroke-width="2" fill="none" stroke-linecap="round" filter="url(#neon)"/><text x="64" y="118" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9a9ba0" stroke="none" letter-spacing="0.5" textLength="116" lengthAdjust="spacingAndGlyphs">medium/heavy mg · ring</text>
 </g><g><rect x="94" y="10" width="26" height="26" rx="5" fill="#1b1c1f" stroke="#ff962d" stroke-width="1.5" filter="url(#neon)"/><circle cx="107" cy="23" r="7" fill="none" stroke="#ff962d" stroke-width="2.4"/>
 </g>
 </svg>
