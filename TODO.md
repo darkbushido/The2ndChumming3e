@@ -34,13 +34,13 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**75 open.** 280 done — see [TODO-DONE.md](TODO-DONE.md).
+**77 open.** 280 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil |
-| 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137) |
-| 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[184](#184) Adept powers: a meditating figure with an aura<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
+| 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number) |
+| 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[184](#184) Adept powers: a meditating figure with an aura<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[356](#356) Vehicle tokens are about twice the length of their art (provisional number) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
@@ -650,6 +650,13 @@ shamans, see the types. A flesh-form rolls the host's Willpower against the spir
   powers for true-forms, and the Insect Potency track on the shaman.
 - **Free insect spirits** (p.132) and aura masking for good merges.
 
+## 357. Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number) — **the maintainer, 2026-12-04**
+
+Foundry's core Invisible status hides a token from everyone without a "see invisible" detection mode. SR3's Invisibility
+(mana) fools living sight but not astral perception; Improved Invisibility (physical) also fools technological sensors;
+ultrasound and thermographic interact per spell. Verify each against the PDFs (SR3 spell entries and the Perception rules),
+then make the token-senses detection modes (TODO 299 / `TokenSenses`) see through Invisible exactly as the book says.
+
 ### 🖥 Matrix
 
 ## 130. Store implant names plainly, with the rating only in the field
@@ -722,6 +729,7 @@ host (opened from the host sheet, and offerable to players), drawn as SVG:
 (`triggerSteps`, Passive / Active / Shutdown marks) with the security tally rising through it, and
 the IC each step deploys. ⚠ The generated Orthodox decker's `activeHostId` is empty (seen live
 2026-11-19) — settle how an Orthodox decker is tied to a host before drawing them on it.
+**Ruled 2026-12-06 (maintainer):** the existing logon / Access action sets the decker's `activeHostId`, as Defragged does — no new UI.
 
 **Later, separate item if wanted:** a node-by-node system map (Orthodox `currentMatrixNode` is a bare
 field) is new rules work — a data model, migration and PDF check — not part of this.
@@ -756,6 +764,12 @@ Each family below also needs: the mapping in `item-icons.mjs`, a test that every
 ⚠ Today only gear, ammunition, medical, programs, decks and Matrix actors are drawn; **every other type
 still shows one painted texture per type** (`TYPE_ART`) — that is why all firearms look alike. No
 per-weapon-class art was ever drawn.
+
+## 356. Vehicle tokens are about twice the length of their art (provisional number) — **found in the visual walkthrough, 2026-12-04**
+
+TESTING §78: the Ares Roadmaster's token is 2.5 × 7 squares while its art is 184 × 251 px, so the hitbox runs about twice the
+picture's length. Decide whether the token footprint (from the vehicle's size) or the art's scaling is wrong, and fix the one
+that is — for every vehicle with drawn art, not just this one. A migration if placed tokens need resizing.
 
 ### 📦 Content gaps
 
@@ -2209,6 +2223,8 @@ or becomes a fix.
 > 3. **Withdrawal's "+2 to all his target numbers" (p.110)** is given sustaining's scope — every test
 >    but Damage Resistance. The book does not say whether the soak takes it.
 > 4. **Drug pain resistance with the adept power** takes the larger, not the sum (unstated).
+>
+> **Ruled 2026-12-06 (maintainer): 1–4 confirmed as implemented.** 5–7 still await a ruling.
 > 5. **Cram's crash, "Moderate Stun damage for an equivalent duration" (p.122)**, is modelled as a
 >    Moderate wound's modifier that ends with the crash, not boxes ticked on the track.
 > 6. **Addiction tests take no wound or sustaining modifier** — the TN is the rating p.108 names.
@@ -2221,6 +2237,9 @@ or becomes a fix.
 Before [#260](TODO-DONE.md#260)'s fix, wounds and statuses given to an unlinked token landed on its sidebar NPC, so
 every new token dragged out carries them. `SR3ENpcReset.js` (66efba26, `tests/npc-reset.test.mjs`) clears them. The
 maintainer's call: whether it ships as a GM tool, how it is reached, and whether to run it once on the play world.
+
+
+**Ruled 2026-12-06 (maintainer): run it once on the play world, then drop it** — the bug cannot recur after #260, so nothing ships. As GM, click **🧹 Reset shared NPCs** in the GM tools (`sr3e.js`, `sr3e-npc-reset-btn`). Then remove that button, `scripts/SR3ENpcReset.js` and `tests/npc-reset.test.mjs`, and close this item.
 
 ## 349. Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)
 
