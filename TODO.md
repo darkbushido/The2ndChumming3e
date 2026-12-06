@@ -768,8 +768,11 @@ per-weapon-class art was ever drawn.
 ## 356. Vehicle tokens are about twice the length of their art (provisional number) — **found in the visual walkthrough, 2026-12-04**
 
 TESTING §78: the Ares Roadmaster's token is 2.5 × 7 squares while its art is 184 × 251 px, so the hitbox runs about twice the
-picture's length. Decide whether the token footprint (from the vehicle's size) or the art's scaling is wrong, and fix the one
-that is — for every vehicle with drawn art, not just this one. A migration if placed tokens need resizing.
+picture's length. **Checked 2026-12-06:** the token is right and the picture is wrong. The Roadmaster's footprint is 2.5 × 7 m
+(`vehicle-art-map.mjs`; the stock `armored-truck` SVG is drawn 250 × 700 to match), so 2.5 × 7 squares on a 1 m grid. But its
+token wears the model's top view, `models/ares-roadmaster-top.webp`, 184 × 251 px (aspect 0.73 against the footprint's 0.36).
+Fitted to 2.5 squares wide it draws a truck about 3.4 m long inside a 7 m box. Fix: re-render or re-crop every `models/*-top.webp`
+to its footprint's aspect (a test comparing each top view's aspect with its footprint, within ~10%), not shrink the token.
 
 ### 📦 Content gaps
 
