@@ -774,6 +774,10 @@ token wears the model's top view, `models/ares-roadmaster-top.webp`, 184 × 251 
 Fitted to 2.5 squares wide it draws a truck about 3.4 m long inside a 7 m box. Fix: re-render or re-crop every `models/*-top.webp`
 to its footprint's aspect (a test comparing each top view's aspect with its footprint, within ~10%), not shrink the token.
 
+**2026-12-06:** the test is in (`tests/vehicle-top-aspect.test.mjs`; `node tools/vehicle-top-report.mjs` prints the table). 172 of
+189 top views were off; 3 were fixed by cropping. **Still open:** 169 drawings are the wrong shape and need re-rendering — the
+test lists them. Live look: TESTING §123.
+
 ### 📦 Content gaps
 
 ## 9. Re-add the archived fan books and conversions

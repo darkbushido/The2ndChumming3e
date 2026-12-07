@@ -4394,3 +4394,11 @@ their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
 - [x] A weapon whose picture you chose yourself never changes when linked or unlinked.
 - [ ] As a **player** owning the vehicle, link a weapon: the badge appears (the GM's client makes the change).
 - [x] In a world stamped 0.9.x with a weapon already linked, the first GM load after the update badges it (the 0.10.0 migration). *(Agent: a linked cannon set back to the plain icon was badged by `SR3EMigrations.force()`; a chosen picture stayed.)*
+
+## 123. 🚚 Vehicle top views are to scale (TODO 356)
+**Prerequisites:** reload the client (pictures only; no restart). A scene with a **1 m grid**.
+- [ ] Drag an **Ares Roadmaster** from the pack onto the scene: the token is 2.5 × 7 squares. **Until its top view is re-rendered**
+      the truck still draws about 3.3 m long in the middle of it; after the re-render it fills the 7 squares within about half a
+      square at each end.
+- [ ] Place a **Toyota Elite**, a **Chrysler-Nissan Cirrus** and an **S Snowglide** (the three re-cropped): each picture reaches
+      both ends of its token. Rotate one: it turns about its middle.
