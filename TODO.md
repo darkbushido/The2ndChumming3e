@@ -34,12 +34,12 @@ table below is regenerated — do not edit the table by hand. Grouping is by *ki
 
 ## Contents
 
-**106 open.** 210 done — see [TODO-DONE.md](TODO-DONE.md).
+**105 open.** 211 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 🔵 In progress | [93](#93) 🧪 Test in Foundry — everything on branch `fix/racial-mods` |
-| 📕 Rules not implemented | [47](#47) Ready Weapon is unmodelled — you can attack with a weapon you never drew<br>[48](#48) The GM hand-charges every action — most of them are knowable<br>[49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[231](#231) Drones from a deck: actions, subscriber lists, range, sensors<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[237](#237) One primary drone, and firing only from it<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[265](#265) Mods that attach to vehicles and drones<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil<br>[287](#287) Vehicle and drone design — a chassis and Design Points (R3R)<br>[316](#316) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](#279)) |
+| 📕 Rules not implemented | [47](#47) Ready Weapon is unmodelled — you can attack with a weapon you never drew<br>[48](#48) The GM hand-charges every action — most of them are knowable<br>[49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[231](#231) Drones from a deck: actions, subscriber lists, range, sensors<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[237](#237) One primary drone, and firing only from it<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[265](#265) Mods that attach to vehicles and drones<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[282](#282) Vehicle weapons fire with no recoil<br>[287](#287) Vehicle and drone design — a chassis and Design Points (R3R)<br>[316](#316) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
 | 🪄 Spells & drugs | [124](#124) Drug rules — addiction, tolerance and effects<br>[297](#297) The Vehicle Designer as a shop — a wizard with cards, art and a mod shelf<br>[311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137) |
 | 🖥 Matrix | [120](#120) A Matrix Defragged adapter for HoloSuite Hacking (fork)<br>[128](#128) Overwatch's crash trigger, Suppression, and the Security Sheaf's Trigger Steps<br>[130](#130) Store implant names plainly, with the rating only in the field<br>[178](#178) Ammunition: tip colour by ammo type, and magazine art by weapon class<br>[179](#179) Armour: a drawn icon per garment — and armour mods look wrong<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[182](#182) Melee, projectile, thrown and vehicle weapons: icons by weapon kind<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[185](#185) Bioware and cyberware: an icon that shows what the implant is<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[188](#188) Rated equipment: rethink "each item × the number of ratings"<br>[257](#257) Top-down token art for every vehicle and drone<br>[292](#292) The Killer, Sparky and Ripper IC: damage and notes follow the old gradings<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[11](#11) Restore the sr3e-macros pack (and the character importer's delivery)<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[86](#86) The Little Black Book contacts' cyberware does nothing<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[104](#104) Art for the vehicles<br>[117](#117) Every shipped document must carry a book and page<br>[125](#125) Evaluate shadowrun2e.com as a source for 2nd-edition gear |
@@ -981,7 +981,7 @@ value today; none settled by picking a side):
   100% if they are adding a smartlink-2 the price goes up by 150%"*. Built: `WeaponAccessories.internalSmartgunCost` — an internal
   smartgun installed into a gun with its own Cost blank is priced at 100% (smartlink-1, SR3 p.281 "doubles the weapon's cost if
   installed after manufacturing") or 150% (smartlink-2, M&M p.32 "x150%") of the gun's cost; an `integral` one never. CC p.81's
-  Design Points are for gunsmithing ([#279](#279)). The two items ship since Q22 (below): "Smartgun, internal (Weapon)" in the SR3
+  Design Points are for gunsmithing ([#279](TODO-DONE.md#279)). The two items ship since Q22 (below): "Smartgun, internal (Weapon)" in the SR3
   gear pack and "Smartlink-2 Modification, Internal (Weapon)" in the M&M one, 0¥ and Mount Internal. Mutant `smartlink-2-internal-at-100`.
 - ✔ **Laser sight with a smartlink** → ruled 2026-11-07: *"ok, go with the warn option but you shouldn't be able to apply both"*
   (SR3 p.281: "Laser sights may not be used with a smartlink system"). Installing one beside the other warns
@@ -1049,42 +1049,13 @@ cost and posts it, nothing deducted.
 
 **Interim ruling (the maintainer, 2026-10-27):** *"for now assume its 50% the cost of the gun"* — `REPAIR.barrel.share` 0.5,
 `ModRemoval.repairCost(gun)`, pre-filled (editable) in the ✔ Repaired dialog; mutant `barrel-repair-full-price`. Replaced when
-CC's gunsmithing is built, [#279](#279).
+CC's gunsmithing is built, [#279](TODO-DONE.md#279).
 
 **Read (2026-12-07, TODO 279):** Barrel Extension is 15 DP on every frame that takes it (CC p.74; shotgun, sport/assault/sniper
 rifle frames only, pp.76-77) — customisation DP × 8 = 120¥ (CC p.80). CC prints **no repair rule** (pp.72-84 searched). **Decided
 (the maintainer, 2026-12-07): keep 50% of the gun**; the CC figure is only a reference (`Gunsmithing`, `scripts/data/gunsmithing.mjs`).
 **Wider (not started):** nothing else damages a weapon yet (dropping, called shots at a weapon, explosions) — the maintainer's call
 whether and how.
-
-## 279. Cannon Companion gunsmithing — firearm design and customisation — **requested 2026-10-27**
-
-The maintainer: *"add a TODO to implement CCs Gunsmithing. for now assume its 50% the cost of the gun"* (the interim price is the
-barrel repair's, [#278](#278)).
-
-**What the book has** (Cannon Companion pp.74-84 — read the pages before building; nothing here is verified against them):
-- **Two paths.** DESIGN — a gun built from a base frame: its Design Point Value (frame + options + modifications) × a mark-up = nuyen
-  (CC p.78). CUSTOMISATION — modifying a stock gun: each modification costs DP × 8 nuyen, no Street Index (CC p.80); a modification
-  that is also a listed accessory (SR3 p.280, CC p.32) uses that item's price and Availability instead (CC p.79).
-- **Frames** (CC p.75): base DPV, base FCU (Firearm Construction Units — internal space), the mounts each frame has (hold-out none,
-  pistols barrel + top, SMG and up barrel + top + under). The "Available Design Options by Frame" table (pp.76-77) was not read.
-- **Design options** (CC pp.74-78; design time only, not removable): Barrel Extension/Reduction (±10% ranges), Bullpup, Ceramic
-  Components, Heavy Barrel, Improved Concealability, Improved FCU, Increased Power, Recoil Compensation and others.
-- **Modifications** (CC pp.80-84): each with its B/R skill, install TN / base hours, mount, tools, weight, FCU and DP — the gas vent
-  among them (Weapon B/R 5 / 24 h). FCU must be left for each; one item per mount; "(r)" FCU only when permanently built in.
-- **The work** (CC p.79): an install test with the B/R skill, base time ÷ successes; a gunsmith contact 100/50/25¥ an hour by Level;
-  a parts search when the modification is not a listed item (Availability TN, time).
-
-**What it would replace / feed:** the gas-vent removal test's numbers ([#277](TODO-DONE.md#277), `ModRemoval.PERMANENT`), the barrel
-repair price ([#278](#278)), the mount table per weapon class ([#276](#276) open questions), the internal smartgun price (#276),
-and an FCU capacity rule for `ItemMods` beside the armour caps. Mods already live inside the gun (`system.installed`), so a
-customisation is an installed mod with a DP price and an FCU cost.
-
-**Done (2026-12-07, slice 1 — the maintainer chose "rules module + tests"):** CC printed pp.72-84 read (PDF page = printed + 1;
-the frames table checked on the rendered page). `scripts/data/gunsmithing.mjs` holds every frame (p.75), design option (pp.74-78) and
-which frames take it (pp.76-77; the Sport Rifle row's caps are blurry — flagged), every modification (pp.80-84); design cost DPV × 5
-(p.78), customisation DP × 8 (p.80), FCU/mount budget as warnings (p.80), install hours, parts search (pp.79-80). Tests
-`tests/gunsmithing.test.mjs`, five mutants. Availability and Street Index of a design are the GM's (p.78). The rest is [#316](#316).
 
 ## 282. Vehicle weapons fire with no recoil — **found 2026-10-27**
 
@@ -1228,7 +1199,7 @@ read them from rendered pages (`pdftoppm`), never from `pdftotext`.
   Hovercraft has no starting Acceleration (p.197). The ATV chassis is 595 Design Points (p.202), against 50-338 for the
   other bikes. The tables keep the printed figures; `NOTES` in the module lists them.
 
-## 316. Gunsmithing in play — designer, sheet and FCU (remainder of [#279](#279)) — **filed 2026-12-07, provisional**
+## 316. Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) — **filed 2026-12-07, provisional**
 
 `Gunsmithing` (`scripts/data/gunsmithing.mjs`) is rules only. Open: (1) a "design from a frame" path in the web weapon designer that
 builds an item (design options, built-in mods, DPV × 5); (2) the gun's sheet shows FCU used/left and warns per `ItemMods` install (a
