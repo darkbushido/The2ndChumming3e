@@ -55,6 +55,14 @@ export async function run(t) {
   t.ok('a Gas Vent level change sets the level\'s text', /Barrel/.test(d['system.description'] ?? ''));
   t.ok('…and keeps the note', ModDescriptions.hasNote(d['system.description']));
 
+  // R3R p.154, checked against the page image: a sidecar costs Economy too, and its cargo space is not added for you.
+  for (const [size, h, cf] of [['Small', 1, 6], ['Medium', 1, 8], ['Large', 2, 12]]) {
+    const v = MOD_DESCRIPTIONS[`vehiclemod|${size} Sidecar`];
+    t.ok(`${size} Sidecar: Handling +${h}, ${cf} CF, Speed −15, Economy −10% (R3R p.154)`,
+      v.does.includes(`Handling +${h}, ${cf} CF, Speed −15, Economy −10%`));
+    t.ok(`${size} Sidecar: Economy and cargo space are by hand`, /By hand:.*Economy.*cargo space/.test(v.sys));
+  }
+
   // Book-checked figures the PDFs settled (R3R p.126 image: ×2.5, 20 charges).
   t.ok('Nitrous: 2.5× and 20 charges (R3R p.126)', /2\.5×/.test(MOD_DESCRIPTIONS['vehiclemod|Nitrous Oxide Injectors'].does)
     && /20 charges/.test(MOD_DESCRIPTIONS['vehiclemod|Nitrous Oxide Injectors'].does));

@@ -14,7 +14,7 @@
       "cfCost": "0",
       "load": "",
       "bookPage": "r3.154",
-      "description": "+2 Hand, CF 12\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.154): Motorcycle sidecar: Handling +2, 12 CF, Speed −15.</p><p><strong>In this system:</strong> Automated: price and CF. By hand: the Handling and Speed changes (edit the bike).</p></div>",
+      "description": "+2 Hand, CF 12\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.154): Motorcycle sidecar: Handling +2, 12 CF, Speed −15, Economy −10%.</p><p><strong>In this system:</strong> Automated: price and design points (vehicle designer). By hand: the Handling, Speed and Economy changes and the sidecar’s cargo space (edit the bike).</p></div>",
       "rating": null,
       "modFor": "vehicle",
       "legality": "Legal",
