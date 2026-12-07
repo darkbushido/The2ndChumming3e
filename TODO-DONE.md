@@ -10335,6 +10335,20 @@ no longer holds).
 
 <a id="56"></a>
 
+## 320. Weapon accessories and vehicle mods say what they do — at the table and in this system — **reported 2026-11-24, fix → 0.9.2, provisional** ✅ (2e650237, 59a17b7b)
+
+The maintainer: *"the weapon and vehicle modifications don't have decent descriptions as to what they do in the system."*
+Ruled 2026-11-24: the text goes in each item's description; a 0.9.2 fix. Every weapon accessory (`modFor: weapon` gear) and
+`vehiclemod` (189 in packs-src) now ends with an *At the table* paraphrase with its printed page and an *In this system*
+line saying what is automated and what the GM applies (`MOD_DESCRIPTIONS`, `scripts/data/mod-descriptions.mjs`;
+`tools/fill-mod-descriptions.mjs`; owned copies by the 0.9.2 migration; a Level change keeps the note).
+Image check done 2026-12-07 (R3R p.140-141, 149-151, 153-154): seats, Ejection Seat, turrets, Anti-Theft and Amphibious
+match the page; the sidecars were missing Economy −10% and claimed their cargo space was automated — both fixed.
+The three France entries are [#359](TODO.md#359).
+
+
+<a id="328"></a>
+
 ## 321. ✅ How visibly armed — a header badge and a Perception scan of the scene — **DONE, merged in `e491f1f8`**
 
 The maintainer: *"at the top of the character sheet it should show the lowest concealment the player has on them … how
