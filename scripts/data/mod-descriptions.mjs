@@ -30,6 +30,8 @@ const W_RECEIVER = 'Automated: none — it is the receiving end of a smartgun. B
 const V_NONE    = 'Automated: price, availability, CF, Load and design points (vehicle designer). By hand: everything it does at the table — the GM applies it.';
 const V_MOUNT   = 'Automated: a weapon on the vehicle links to its mount (the weapon\'s Mount field); a firearm on it gets the mount\'s recoil handling in the fire dialog; external fixed mounts and turrets take −1 off the vehicle\'s Signature. By hand: an internal mount\'s or pop-up turret\'s −1 while deployed, and vehicle-weapon recoil (TODO 282).';
 
+const V_SIDECAR = 'Automated: price and design points (vehicle designer). By hand: the Handling, Speed and Economy changes and the sidecar’s cargo space (edit the bike).';
+
 const e = (book, does, sys) => ({ book, does, sys });
 
 /* ── Weapon accessories (type gear) ─────────────────────────────────────────────────────────────────────────────── */
@@ -160,9 +162,9 @@ const VEHICLE = {
   'Bench Seat':            e('R3R pp.153-154', 'Seats two (three squeezed).', V_NONE),
   'Bucket Seat':           e('R3R pp.153-154', 'One seat.', V_NONE),
   'Folding Bench Seat':    e('R3R pp.153-154', 'A bench that folds away for 4 CF of cargo.', V_NONE),
-  'Small Sidecar':         e('R3R p.154', 'Motorcycle sidecar: Handling +1, 6 CF, Speed −15.', 'Automated: price and CF. By hand: the Handling and Speed changes (edit the bike).'),
-  'Medium Sidecar':        e('R3R p.154', 'Motorcycle sidecar: Handling +1, 8 CF, Speed −15.', 'Automated: price and CF. By hand: the Handling and Speed changes (edit the bike).'),
-  'Large Sidecar':         e('R3R p.154', 'Motorcycle sidecar: Handling +2, 12 CF, Speed −15.', 'Automated: price and CF. By hand: the Handling and Speed changes (edit the bike).'),
+  'Small Sidecar':         e('R3R p.154', 'Motorcycle sidecar: Handling +1, 6 CF, Speed −15, Economy −10%.', V_SIDECAR),
+  'Medium Sidecar':        e('R3R p.154', 'Motorcycle sidecar: Handling +1, 8 CF, Speed −15, Economy −10%.', V_SIDECAR),
+  'Large Sidecar':         e('R3R p.154', 'Motorcycle sidecar: Handling +2, 12 CF, Speed −15, Economy −10%.', V_SIDECAR),
   'Medium-Range Infared':  e('R3R p.154', 'An infrared spotlight to 600 m, lighting targets for low-light and thermographic vision only.', V_NONE),
   'White-Light':           e('R3R p.154', 'A white spotlight to 600 m.', V_NONE),
   'Valkyrie Module':       e('R3R p.155', 'A one-patient teleoperated medical module (rigger adaptation, remote control, uplink and Pilot 5 included).', V_NONE),

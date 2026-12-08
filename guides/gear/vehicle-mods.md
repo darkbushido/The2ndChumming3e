@@ -65,7 +65,7 @@ Vehicle Modifications in the system's compendium packs. 122 entries, generated f
 | Internal Hardpoint (Vehicle) |  | 7 | 10kg+Weapon | Vehicle Facility | 24 hrs/Vehicle B/R(4) | 6/7days | 3,000¥ | SR3 p.312 · R3 p.136 | A hidden fixed mount for heavy weapons; a Complex Action to extend, Signature −1 while out. |
 | Internal Missile Mount (Vehicle) |  | 5 | weight of the missiles | Vehicle Facility | 8 hrs/Vehicle B/R(4) | 10/60days | 5,000¥ | R3 p.138 | Missiles carried inside, armoured; a Complex Action to arm (Signature −1 while armed). |
 | LMG Customization Kit (Vehicle) |  | 0 | 0.5 | Weapon Kit | 12 hrs/Weapon B/R(4) | 6/72hrs | 750¥ | R3 p.136 | Weapon customization kit: lets a personal firearm of this kind go on a fixed mount or turret (pintle and ring mounts need none); a smartgun must be internal. |
-| Large Sidecar (Vehicle) |  | 0 |  | - | - | Always | 3,500¥ | R3 p.154 | Motorcycle sidecar: Handling +2, 12 CF, Speed −15. |
+| Large Sidecar (Vehicle) |  | 0 |  | - | - | Always | 3,500¥ | R3 p.154 | Motorcycle sidecar: Handling +2, 12 CF, Speed −15, Economy −10%. |
 | Large Turret (Vehicle) |  | 72 | 6000kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 300,000¥ | R3 p.141 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the "Remote" kinds). |
 | Large Turret(Anti-Air) (Vehicle) |  | 73 | 6000kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 450,000¥ | R3 p.141 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the "Remote" kinds). |
 | Launch Control System(Heavy) (Vehicle) |  | 2 | 10kg | Vehicle Facility | 24 hrs/Vehcile B/R(4) | 6/7days | 2,000¥ | R3 p.137 | Fire one rocket or missile per Initiative Pass for each system fitted (medium on a firmpoint, heavy on a hardpoint). |
@@ -73,7 +73,7 @@ Vehicle Modifications in the system's compendium packs. 122 entries, generated f
 | Library Transponder Chip (Vehicle) | 1 | 0 |  | Electronics Kit | 2 hrs/Electronics B/R(4) | 5/48hrs | 60¥ | R3 p.100 | Keeps changing the transponder code so the vehicle cannot be traced by it alone. |
 | Lure Ammo AM-56 (Vehicle) | 1 | 1 | 0 | Missile jammer | 0/0 | 1/? | 2,000¥ | France p.141 | From the France sourcebook, which is not in the maintainer's library — description not checked. |
 | MMG Customization Kit (Vehicle) |  | 0 | 1 | Weapon Kit | 12 hrs/Weapon B/R(4) | 16/14days | 1,000¥ | R3 p.136 | Weapon customization kit: lets a personal firearm of this kind go on a fixed mount or turret (pintle and ring mounts need none); a smartgun must be internal. |
-| Medium Sidecar (Vehicle) |  | 0 |  | - | - | Always | 2,000¥ | R3 p.154 | Motorcycle sidecar: Handling +1, 8 CF, Speed −15. |
+| Medium Sidecar (Vehicle) |  | 0 |  | - | - | Always | 2,000¥ | R3 p.154 | Motorcycle sidecar: Handling +1, 8 CF, Speed −15, Economy −10%. |
 | Medium Turret (Vehicle) |  | 24 | 1000kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 15,000¥ | R3 p.139 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the "Remote" kinds). |
 | Medium Turret(Anti-Air) (Vehicle) |  | 25 | 1000kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 22,500¥ | R3 p.139 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the "Remote" kinds). |
 | Medium Turret(Pop-Up) (Vehicle) |  | 48 | 1000kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 15,000¥ | R3 p.139 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the "Remote" kinds). |
@@ -119,7 +119,7 @@ Vehicle Modifications in the system's compendium packs. 122 entries, generated f
 | Sensors (Vehicle) | 1 | 1 | 12kg | Vehicle Facility | 16 hrs/Electronics B/R(4) | 4/7days | 5,000¥ | R3 p.147 | The vehicle's sensor suite, rated. |
 | Shotgun Customization Kit (Vehicle) |  | 0 | 0.5 | Weapon Kit | 12 hrs/Weapon B/R(4) | 6/72hrs | 750¥ | R3 p.136 | Weapon customization kit: lets a personal firearm of this kind go on a fixed mount or turret (pintle and ring mounts need none); a smartgun must be internal. |
 | Ski-Skids (Vehicle) |  | 0 | 100kg x Body | Vehicle Shop | 48 hrs/Vehicle B/R(2) | Always | 0¥ | Target: Wastelands p.133 | Aircraft skis for ice and snow landings; they do not retract. |
-| Small Sidecar (Vehicle) |  | 0 |  | - | - | Always | 1,000¥ | R3 p.154 | Motorcycle sidecar: Handling +1, 6 CF, Speed −15. |
+| Small Sidecar (Vehicle) |  | 0 |  | - | - | Always | 1,000¥ | R3 p.154 | Motorcycle sidecar: Handling +1, 6 CF, Speed −15, Economy −10%. |
 | Small Turret (Vehicle) |  | 8 | 100kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 7,500¥ | SR3 p.312 · R3 p.139 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the "Remote" kinds). |
 | Small Turret(Anti-Air) (Vehicle) |  | 9 | 100kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 11,250¥ | R3 p.139 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the "Remote" kinds). |
 | Small Turret(Pop-Up) (Vehicle) |  | 16 | 100kg | Vehicle Facility | 72 hrs/Vehicle B/R(4) | GM | 7,500¥ | R3 p.139 | A turret: an armoured, rotating weapon mount (a gunner inside, or remote for the "Remote" kinds). |
