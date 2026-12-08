@@ -87,6 +87,8 @@ function _pools() {
     // Who was shot at this Combat Phase, in order (TODO 56.2): { phase: 'round|turn', targets: [{ key, tokenId }] }.
     // Prefills the fire dialog's target ordinal and walking-fire metres; scripts/data/phase-targets.mjs.
     targetsThisPhase:        new ObjectField(),
+    // Take Aim held across Combat Phases (SR3 p.107, TODO 341): { points, weaponId, phase }; scripts/data/take-aim.mjs.
+    aim:                     new ObjectField(),
     stimBonus:               new NumberField({ integer: true, initial: 0, min: 0 }),
   };
 }

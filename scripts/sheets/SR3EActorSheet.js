@@ -1,4 +1,5 @@
 import { TokenSenses } from '../data/token-senses.mjs';
+import { TakeAim } from '../data/take-aim.mjs';
 import { SR3EDroneNetwork } from '../SR3EDroneNetwork.js';
 import { SR3E, getSpecializationsForSkill, skillTypeForCategory } from '../config.js';
 import { CHARGEN_SPEC_GAP } from '../data/skill-rules.mjs';
@@ -63,6 +64,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       toggleAugmentation: SR3EActorSheet._onToggleAugmentation,
       takeDrug:       SR3EActorSheet._onTakeDrug,
       toggleReady:    SR3EActorSheet._onToggleReady,
+      takeAim:        SR3EActorSheet._onTakeAim,
       drugRecord:     SR3EActorSheet._onDrugRecord,
       rollInitiative: SR3EActorSheet._onRollInitiative,
       itemCreate:     SR3EActorSheet._onItemCreate,
@@ -3684,10 +3686,31 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     if (!item || !RW || !RW.READY_TYPES.includes(item.type)
       || ['UNA', 'CYB'].includes(String(item.system?.category ?? '').toUpperCase())) return '';
     const ready = RW.isReady(item);
-    return `<i class="fas fa-hand sr-ready-toggle${ready ? ' is-ready' : ''}" data-action="toggleReady" data-item-id="${itemId}"
+    const batch = RW.readiesInBatches(item);
+    const held  = RW.inHandCount(item);
+    const per   = RW.thrownPerReady(this.actor.system.attributes?.quickness?.value);
+    return `${this._aimIcon(item)}<i class="fas fa-hand sr-ready-toggle${ready ? ' is-ready' : ''}" data-action="toggleReady" data-item-id="${itemId}"
       title="${ready ? 'Ready — in hand. Click to put it away (holster, sheathe, sling).'
-                     : 'Put away. Click to ready it — a Simple Action (SR3 p.107).'}${item.type === 'thrown'
-        ? ` One Ready Weapon readies ${RW.thrownPerReady(this.actor.system.attributes?.quickness?.value)} throwing weapons (½ Quickness).` : ''}"></i>`;
+                     : 'Put away. Click to ready it — a Simple Action (SR3 p.107).'}${batch
+        ? ` One Ready Weapon readies ${per} (½ Quickness).${ready ? ' Shift-click to ready more.' : ''}` : ''}"></i>${held === null ? ''
+        : `<span class="sr-ready-count" title="${held} in hand">${held}</span>`}`;
+  }
+
+  /** 🎯 Take Aim on a ranged weapon's row, with what is held on it (TODO 341, SR3 p.107). */
+  _aimIcon(item) {
+    if (!TakeAim.canAim(item)) return '';
+    const n = TakeAim.points(this.actor.system.aim, item.id);
+    return `<i class="fas fa-crosshairs sr-aim-take${n ? ' is-aiming' : ''}" data-action="takeAim" data-item-id="${item.id}"
+      title="Take Aim — a Simple Action, −1 TN each, held until you do anything else (SR3 p.107).${n ? ` ${n} held. Shift-click to drop it.` : ''}"></i>${n
+        ? `<span class="sr-ready-count" title="${n} aim held">−${n}</span>` : ''}`;
+  }
+
+  static async _onTakeAim(event, target) {
+    event.preventDefault();
+    const item = this.actor.items.get(target.dataset.itemId);
+    if (!item) return;
+    if (event.shiftKey) return game.sr3e.SR3EActionLedger?.dropAim(this.actor, 'dropped');
+    return game.sr3e.SR3EItem.takeAim(this.actor, item);
   }
 
   /** ✋ Toggle ready. Readying is a Simple Action (charged if it is this character's phase); putting away is free. */
@@ -3695,10 +3718,13 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     event.preventDefault();
     const item = this.actor.items.get(target.dataset.itemId);
     if (!item) return;
-    const now = !game.sr3e.ReadyWeapon.isReady(item);
+    const RW = game.sr3e.ReadyWeapon;
+    // Shift-click on a readied batch takes another Ready Weapon for more of them (TODO 342).
+    const now = !RW.isReady(item) || (event.shiftKey && RW.inHandCount(item) !== null);
     if (now) game.sr3e.SR3EActionLedger?.begin(this.actor);   // its own snapshot, not the last flow's (TODO 152)
-    await item.update({ 'system.ready': now });
+    await item.update(now ? RW.readyUpdate(item, this.actor.system.attributes?.quickness?.value) : { 'system.ready': false });
     if (now) game.sr3e.SR3EActionLedger?.charge(this.actor, 'readyWeapon', item.name);
+    else await game.sr3e.SR3EActionLedger?.dropAim(this.actor, 'putting a weapon away');
     // More in hand than there are hands (TODO 49) — said, never refused.
     const u = game.sr3e.Hands?.usage(this.actor.items, this.actor.system, i => game.sr3e.ReadyWeapon.isReady(i));
     if (now && u?.over) ui.notifications.warn(`${this.actor.name} is holding ${u.used} hands' worth with ${u.have} hands — put something away.`);

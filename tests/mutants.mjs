@@ -6098,4 +6098,25 @@ export const MUTANTS = [
       return f;
     },
   },
+  {
+    id:     'take-aim-ignores-specialisation',
+    suite:  'take-aim',
+    module: '../scripts/data/take-aim.mjs', klass: 'TakeAim', method: 'max',
+    was:    'the Take Aim cap read the base skill only; SR3 p.107 says base skill or specialisation (TODO 341)',
+    impl:   (base) => Math.floor((Number(base) || 0) / 2),
+  },
+  {
+    id:     'take-aim-survives-pool-dice',
+    suite:  'take-aim',
+    module: '../scripts/data/take-aim.mjs', klass: 'TakeAim', method: 'spans',
+    was:    'an aim held over several Combat Phases kept its bonus after pool dice were spent (SR3 p.107, TODO 341)',
+    impl:   () => false,
+  },
+  {
+    id:     'throwing-knives-ready-all-at-once',
+    suite:  'ready-weapon',
+    ...READY, method: 'readyUpdate',
+    was:    'one Ready Weapon put the whole stack of throwing knives in hand; it is half Quickness (SR3 p.107, TODO 342)',
+    impl:   () => ({ 'system.ready': true }),
+  },
 ];

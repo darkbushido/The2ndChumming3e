@@ -3051,7 +3051,7 @@ never reaches any combat path.
 **Audit 2026-12-02:** Built (5486cf1a, `ready-weapon.mjs`, `tests/ready-weapon.test.mjs`). Live check left: TESTING §40; two-gun quick draw waits on #49.
 **Live 2026-12-03, e2e-ledger** (`tests/e2e/action-ledger.spec.mjs`): every §40 box of its own passes — ✋ on the sheet, the not-ready dialog,
 Quick Draw at TN 4/6 with a forced success's 🎯 Fire (no second charge) and a forced failure, no Quick Draw for a rifle
-or a sword, fists never ask, and nothing arriving in hand (TODO 135/136). Remainders → [#342](TODO.md#342).
+or a sword, fists never ask, and nothing arriving in hand (TODO 135/136). Remainders → [#342](#342).
 
 > **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). `ready` on every weapon (initial
 > true, so nothing already on a sheet stops fighting); a ✋ toggle on each weapon row (readying charges
@@ -3129,7 +3129,7 @@ of that would not gate melee, it would abolish it. #46 first, always.
 **Audit 2026-12-02:** Built (c03025c5, c5a87e9e, `ledger.mjs`). Live check left: TESTING §40. Open: Take Aim across phases, dual-wield billing (#49).
 **Live 2026-12-03, e2e-ledger** (`tests/e2e/action-ledger.spec.mjs`): every §40 ledger box passes — FA / skill / melee / spell Complex, dodge, soak
 and spell resistance charge nobody, reloads (clip swap, loose rounds, an arrow) and ↺ after a clip swap. Found:
-[#340](#340) (a reload with ammunition tracking off charges nothing). Take Aim across phases → [#341](TODO.md#341); dual-wield
+[#340](#340) (a reload with ammunition tracking off charges nothing). Take Aim across phases → [#341](#341); dual-wield
 billing stays on [#49](TODO.md#49).
 
 > **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). See CLAUDE.md → *Action Tracker /
@@ -10513,6 +10513,17 @@ commit `3d0590e3` on `claude/e2e-ledger-d1164c`, reverted in `bc206f35`. When it
 **Fixed on `claude/fix-reload-340`** (fixes round, 2026-12-04): `_chargeReload` re-applied; the source check in
 `tests/action-economy.test.mjs` now reads through `readSource`, so mutant `reload-untracked-charges-nothing` is killed;
 the spec's `test.fail()` dropped and the test passes live.
+
+## 341. ✅ Take Aim across Combat Phases — remainder of [#48](#48) — **DONE in `2dc9dc76`, live check TESTING §125**
+
+SR3 p.107: aim points carry across phases, passes and turns, are lost on any other action (even a Free Action), and on
+spending any pool dice while aiming across phases. Today the dialog's `#sr-aim` is a per-shot number with no action
+charged. Design notes are in #48's "Take Aim" section. A feature: on a branch.
+
+## 342. ✅ Ready Weapon remainders — remainder of [#47](#47) — **DONE in `2dc9dc76`, live check TESTING §125**
+
+Readying throwing weapons in batches (½ Quickness per action, SR3 p.107) is only a tooltip: the stack is one item.
+Quick-drawing two guns (+2 each) is tracked on [#49](TODO.md#49).
 
 ## 345. ✅ An existing world keeps the old character-pack folders after 0.9.1 — **DONE 2026-12-04** (c35e2621, live walk)
 

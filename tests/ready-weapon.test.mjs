@@ -78,7 +78,22 @@ export async function run(t) {
       /version: '0.8.0'[\s\S]{0,1500}fixItem: \(item\) => ReadyWeapon\.putAwayCarriedGrenade\(item, item\?\.parent\?\.type \?\? null\)/.test(mig));
   }
 
+  /* ── Throwing weapons ready in batches · TODO 342 ─────────────────────────── */
+  const knives = (system = {}, nm = 'Throwing Knife') => ({ type: 'projectile', name: nm, system: { category: 'TK', quantity: 10, ready: false, ...system } });
+  t.ok('throwing knives and shuriken ready in batches', RW.readiesInBatches(knives()) && RW.readiesInBatches({ type: 'thrown', name: 'Shuriken', system: {} }));
+  t.ok('…grenades do not, nor the Sling Shot that shares the shuriken code', !RW.readiesInBatches({ type: 'projectile', name: 'Smoke Grenade', system: { category: 'GR' } })
+    && !RW.readiesInBatches(knives({ category: 'SH' }, 'Sling Shot')));
+  t.is('one Ready Weapon puts half Quickness in hand', RW.readyUpdate(knives(), 7)['system.readiedCount'], 3);
+  t.is('…another adds as many again', RW.readyUpdate(knives({ ready: true, readiedCount: 3 }), 7)['system.readiedCount'], 6);
+  t.is('…never more than the stack', RW.readyUpdate(knives({ quantity: 2 }), 7)['system.readiedCount'], 2);
+  t.eq('another weapon is simply readied', RW.readyUpdate(gun(false), 7), { 'system.ready': true });
+  t.is('a throw takes one from the hand', RW.throwUpdate(knives({ ready: true, readiedCount: 3 }))['system.readiedCount'], 2);
+  t.is('…and the last one leaves it unready', RW.throwUpdate(knives({ ready: true, readiedCount: 1 }))['system.ready'], false);
+  t.is('a stack readied before counting is left as it was', RW.throwUpdate(knives({ ready: true })), null);
+  t.ok('a throw uses up the batch whether or not ammunition is tracked',
+    /ReadyWeapon\.throwUpdate\(this\);[\s\S]{0,120}trackAmmo/.test(read('scripts/documents/SR3EItem.js')));
+
   t.ok('the sheet has the ✋ toggle on every weapon row, and readying charges a Simple Action',
     /toggleReady:\s+SR3EActorSheet\._onToggleReady/.test(sheet) && (sheet.match(/\$\{this\._readyIcon\(itemId\)\}/g) ?? []).length === 2
-    && /_onToggleReady[\s\S]{0,400}if \(now\) game\.sr3e\.SR3EActionLedger\?\.charge\(this\.actor, 'readyWeapon'/.test(sheet));
+    && /_onToggleReady[\s\S]{0,900}if \(now\) game\.sr3e\.SR3EActionLedger\?\.charge\(this\.actor, 'readyWeapon'/.test(sheet));
 }

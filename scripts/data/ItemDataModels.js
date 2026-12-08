@@ -89,6 +89,8 @@ export class ProjectileData extends foundry.abstract.TypeDataModel {
       strMin:         new NumberField({ integer: true, initial: 0, min: 0 }),
       damage:         new StringField({ initial: '' }),
       quantity:       new NumberField({ integer: true, initial: 0, min: 0 }),
+      // Throwing knives / shuriken in hand, readied in batches (SR3 p.107, TODO 342). Null = not counted.
+      readiedCount:   new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
       // Bows/crossbows nock a single arrow/bolt from the ammo stockpile (capacity 1).
       loadedAmmoType: new StringField({ initial: 'regular' }),
       loadedRounds:   new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -137,6 +139,8 @@ export class ThrownData extends foundry.abstract.TypeDataModel {
       strMin:         new NumberField({ integer: true, initial: 0, min: 0 }),
       damage:         new StringField({ initial: '' }),
       quantity:       new NumberField({ integer: true, initial: 0, min: 0 }),
+      // Throwing knives / shuriken in hand, readied in batches (SR3 p.107, TODO 342). Null = not counted.
+      readiedCount:   new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
       weight:         new NumberField({ initial: 0, min: 0 }),
       availability:   new StringField({ initial: '' }),
       legality:       new StringField({ initial: '' }),   // as printed: "Legal", "6P-V", "As Weapon" · SR3 p.273 (2026-10-25)
