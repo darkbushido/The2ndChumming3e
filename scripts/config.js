@@ -1485,6 +1485,9 @@ export const SR3E = {
     standard:    { label: 'Standard',          scatterDice: 1, scatterReduction: 2, rangeMult:  [3, 5, 10, 20] },
     aerodynamic: { label: 'Aerodynamic',       scatterDice: 2, scatterReduction: 4, rangeMult:  [3, 5, 20, 30] },
     launcher:    { label: 'Grenade Launcher',  scatterDice: 3, scatterReduction: 4, rangeFixed: [50, 100, 150, 300] },
+    // Rockets and missiles (SR3 p.120): 2D6 scatter less 1 m per success; the Missile Launcher range row (p.111)
+    // with the ordinary 4/5/6/9, not the grenade row's 8 at Long.
+    rocket:      { label: 'Rocket / Missile',  scatterDice: 2, scatterReduction: 1, rangeFixed: [150, 450, 1200, 3000], rangeTN: [0, 1, 2, 5] },
   },
 
   // Strength-scaled ranges for bows, crossbows and thrown weapons (Impact Projectiles table).

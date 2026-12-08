@@ -2714,6 +2714,28 @@ export const MUTANTS = [
     impl:   (system, ammoType = 'regular') => (system?.shotgunRules === true ? ['regular', 'shot'].includes(ammoType || 'regular') : true),
   },
   {
+    id:     'spare-clip-fits-any-gun',
+    suite:  'spare-clips',
+    module: '../scripts/data/ammo-stock.mjs', klass: 'AmmoStock', method: 'weaponFits',
+    was:    'shipped to 0.9.1 (TODO 203): a spare clip went into any gun of its mechanism, though SR3 p.281 says clips are not '
+          + 'interchangeable from weapon to weapon even within the same class',
+    impl:   () => true,
+  },
+  {
+    id:     'rocket-intelligence-keeps-the-scatter',
+    suite:  'rocket',
+    module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'scatterReduction',
+    was:    'resolving a missile like a rocket: its Intelligence never came off the scatter (SR3 p.120)',
+    impl:   (successes, perSuccess) => successes * perSuccess,
+  },
+  {
+    id:     'rocket-av-pierces-people',
+    suite:  'rocket',
+    module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'targetCode',
+    was:    'handing the anti-vehicle type to everyone in the blast, so a person\'s hardened armour counted at half',
+    impl:   ({ power, level }) => ({ power, level, ammoType: 'antiVehicle' }),
+  },
+  {
     id:     'ammo-shop-drop-misfit-silent',
     suite:  'ammo-shop',
     module: '../scripts/data/ammo-shop.mjs', klass: 'AmmoShop', method: 'dropWarning',

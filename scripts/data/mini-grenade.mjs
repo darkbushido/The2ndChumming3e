@@ -18,6 +18,7 @@
  * > traveling five meters" — SR3 p.118. Stated in the roll dialog, never enforced.
  */
 import { AmmoStock } from './ammo-stock.mjs';
+import { Rocket } from './rocket.mjs';
 
 export const MiniGrenade = {
   /** The Weapon Range Table class of a grenade launcher (SR3 p.111) — and of the rounds it takes. */
@@ -48,7 +49,7 @@ export const MiniGrenade = {
    * @param {object|null} loadedSystem  the loaded ammunition item's `system`, if any
    */
   round(weaponSystem, loadedSystem) {
-    return MiniGrenade.isLauncher(weaponSystem) && loadedSystem ? loadedSystem : weaponSystem;
+    return (MiniGrenade.isLauncher(weaponSystem) || Rocket.isLauncher(weaponSystem)) && loadedSystem ? loadedSystem : weaponSystem;
   },
 
   /** Would a mini-grenade fired `metres` away arm? Unknown distance → assume it does. */

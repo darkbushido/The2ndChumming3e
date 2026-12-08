@@ -52,7 +52,7 @@ export const Cart = {
   linesOf(payload = {}) {
     if (Array.isArray(payload?.lines) && payload.lines.length) return payload.lines;
     return [{ name: payload?.name ?? 'gear', cost: payload?.cost ?? 0, quantity: 1, index: payload?.index ?? 1,
-      itemUuid: payload?.itemUuid ?? '', level: payload?.level ?? null, gunClass: payload?.gunClass ?? '' }];
+      itemUuid: payload?.itemUuid ?? '', level: payload?.level ?? null, gunClass: payload?.gunClass ?? '', gunModel: payload?.gunModel ?? '' }];
   },
 
   /** List cost of the lot, before Street Index or surcharge: Σ unit cost × quantity. */

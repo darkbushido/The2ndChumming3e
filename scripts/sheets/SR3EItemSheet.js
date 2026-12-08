@@ -19,6 +19,7 @@ import { LEGALITY_TYPES } from '../data/legality.mjs';
 import { BookPage } from '../data/book-page.mjs';
 import { SpellDuration } from '../data/sustaining.mjs';
 import { AmmoStock, GUN_CLASSES } from '../data/ammo-stock.mjs';
+import { Rocket } from '../data/rocket.mjs';
 import { MiniGrenade } from '../data/mini-grenade.mjs';
 import { ItemMods, TARGETS } from '../data/item-mods.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
@@ -904,12 +905,17 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
               <option value="reloads" ${s.countedIn === 'reloads' ? 'selected' : ''}>${{ cy: 'Speed loaders', belt: 'Belts' }[s.loadMechanism] ?? 'Pre-filled clips'}</option>
             </select>
           </div>` : ''}
+          ${AmmoStock.isSpareClip(s) ? this._f('Clip for', 'forWeapon', foundry.utils.escapeHTML(s.forWeapon ?? ''), 'text',
+            'list="sr-clip-guns" placeholder="not assigned yet" title="SR3 p.281: spare clips are not interchangeable from weapon to weapon, even within a class. Name the weapon; blank = the first gun to load it takes it."')
+            + `<datalist id="sr-clip-guns">${[...new Set((this.item.actor?.items ?? []).filter(i => i.type === 'firearm').map(i => i.name))]
+                .map(n => `<option value="${foundry.utils.escapeHTML(n)}"></option>`).join('')}</datalist>` : ''}
           ${AmmoStock.unit(s) === 'reloads'
             ? `${this._f('Reloads', 'reloads', s.reloads ?? 0, 'number', 'min="0" title="How many pre-filled reloads you own. Each reload of a weapon uses one, and the rounds left in the old one are lost."')}
                ${this._f('Rounds per Reload', 'roundsPerReload', s.roundsPerReload || '', 'number', `min="0" placeholder="fills the gun" title="Rounds in each reload. Blank = whatever the weapon holds."`)}`
             : this._f('Rounds in Stock', 'rounds', s.rounds ?? 0, 'number', 'min="0" title="Loose rounds you own. Reloading tops the weapon up — a Complex Action per (Quickness) rounds, 2 for break action (SR3 p.280)."')}
-          ${MiniGrenade.isMiniGrenade(s) ? `
-            ${this._f('Damage', 'damage', s.damage, 'text', 'placeholder="10S" title="A mini-grenade\'s Damage Code is its grenade\'s (SR3 p.283). The launcher fires it."')}
+          ${MiniGrenade.isMiniGrenade(s) || Rocket.isRocket(s) ? `
+            ${Rocket.isRocket(s) ? this._f('Intelligence (missile)', 'intelligence', s.intelligence ?? '', 'number', 'min="0" step="1" placeholder="rocket" title="A missile\'s Intelligence: extra dice, and off the scatter (SR3 p.120). Blank = an unguided rocket."') : ''}
+            ${this._f('Damage', 'damage', s.damage, 'text', 'placeholder="10S" title="The launcher fires this Damage Code (SR3 p.281, p.283)."')}
             ${this._f('Blast falloff', 'blast', s.blast ?? '', 'text', 'placeholder="-1/m" title="Power lost with distance (SR3 p.119, p.283): -1/m offensive, -1/.5m defensive. Blank = -1/m."')}
             ${this._f('Area radius (m)', 'areaRadius', s.areaRadius ?? '', 'number', 'min="0" step="1" placeholder="10" title="Gas and smoke rounds that deal no damage: the radius of the area they mark (SR3 p.283). Blank = none."')}
             ${this._f('Area effect', 'areaEffect', s.areaEffect ?? '', 'text', 'placeholder="what it does — shown on the card"')}

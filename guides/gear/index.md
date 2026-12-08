@@ -15,7 +15,7 @@ Every piece of gear in the system's compendium packs, one page per family — it
 | [Firearms](firearms/) | 164 |
 | [Melee Weapons](melee/) | 66 |
 | [Projectile & Thrown Weapons](projectiles/) | 61 |
-| [Ammunition](ammunition/) | 412 |
+| [Ammunition](ammunition/) | 418 |
 | [Weapon Accessories & Mods](weapon-mods/) | 66 |
 | [Armour](armor/) | 128 |
 | [Cyberware](cyberware/) | 371 |

@@ -21,7 +21,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` 098037817c13
+- `ranged-combat.md` 715959aa7376
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` 1dfbf1672a7b
 
@@ -156,6 +156,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Range** — SR3 p.111, SR3 p.119 — tests/tables.test.mjs
 - **Attacking from the canvas** — *(no citation: not audited)*
 - **AoE / grenade flow — scatter first** — SR3 p.119, SR3 p.124 — scripts/data/blast.mjs, scripts/data/blast-batch.mjs
+- **Rockets and missiles — TODO 233** — SR3 p.111, SR3 p.120, SR3 p.149, SR3 p.280-281, ? p.116, ? p.280 — scripts/data/rocket.mjs, tools/build-core-grenades.mjs
 - **Clouds — smoke, gas, flash — TODO 164** — SR3 p.283, SR3 p.250, SR3 p.112 — scripts/data/area-effect.mjs, scripts/data/area-shape.mjs
 
 ## release-and-process

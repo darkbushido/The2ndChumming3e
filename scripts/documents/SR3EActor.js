@@ -5,6 +5,7 @@ import { itemRating, vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
 import { Rigging } from '../data/rigging.mjs';
 import { InsectSpirits } from '../data/insect-spirits.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
+import { Rocket } from '../data/rocket.mjs';
 import * as Sustaining from '../data/sustaining.mjs';
 import { DrugRules } from '../data/drug-rules.mjs';
 import { Ledger } from '../data/ledger.mjs';
@@ -3068,6 +3069,8 @@ _prepareCharacter(sys, attr) {
         aoeThrowerCenter:    options.aoeThrowerCenter   ?? null,
         aoeChunky:           options.aoeChunky          ?? false,
         aoeBlast:            options.aoeBlast           ?? '',
+        aoeWarhead: options.aoeWarhead ?? '',
+        aoeIntelligence: options.aoeIntelligence ?? 0,
         aoeEffect:           options.aoeEffect          ?? null,
         rawDamage:           options.rawDamage          ?? '',
         damageBase:          options.damageBase         ?? null,
@@ -3150,6 +3153,8 @@ _prepareCharacter(sys, attr) {
       aoeThrowerCenter:      options.aoeThrowerCenter      ?? null,
       aoeChunky:             options.aoeChunky             ?? false,
       aoeBlast:              options.aoeBlast              ?? '',
+      aoeWarhead: options.aoeWarhead ?? '',
+      aoeIntelligence: options.aoeIntelligence ?? 0,
       aoeEffect:             options.aoeEffect             ?? null,
       rawDamage:             options.rawDamage             ?? '',
       damageBase:            options.damageBase            ?? null,
@@ -3752,7 +3757,7 @@ _prepareCharacter(sys, attr) {
           const dirRoll   = Math.ceil(Math.random() * 6);
           const distRolls = Array.from({ length: gCfg.scatterDice ?? 1 }, () => Math.ceil(Math.random() * 6));
           const rawDist   = distRolls.reduce((a, b) => a + b, 0);
-          const reduction = successes * (gCfg.scatterReduction ?? 2);
+          const reduction = Rocket.scatterReduction(successes, gCfg.scatterReduction ?? 2, state.aoeIntelligence);
           const scatterDist = Math.max(0, rawDist - reduction);
           const DIRS = ['', 'overthrown (long)', 'long & right', 'short & right', 'short', 'short & left', 'long & left'];
 
@@ -3807,7 +3812,7 @@ _prepareCharacter(sys, attr) {
                   expiresRound: AreaEffect.expiresRound(game.combat?.started ? game.combat.round : NaN, state.aoeEffect.turns),
                   // The cloud's kind picks its look and its smoke row; its shape stops at the walls (TODO 164).
                   kind: AreaEffect.kind(state.aoeEffect.name), baseName: state.aoeEffect.name, clipToWalls: true }
-              : { name: 'Grenade Blast' });
+              : { name: state.aoeWarhead || state.grenadeType === 'rocket' ? 'Rocket Blast' : 'Grenade Blast' });
           const { regionId: resultRegionId, markerId: resultMarkerId } = blastDrawn;
 
           // Re-detect everyone caught in the (scattered) blast — the thrower can be hit.
@@ -3859,6 +3864,12 @@ _prepareCharacter(sys, attr) {
            * ⚠ p.119 also offers an OPTIONAL rule where the GM instead rolls half the grenade's
            *   Power against TN 4 to stage up. That is a different rule and is not implemented;
            *   this is the standard one. */
+          // A rocket against a vehicle: halved and a Level down unless anti-vehicle (p.149, TODO 233).
+          const asRocketTarget = (t, actor) => state.grenadeType !== 'rocket' ? t : { ...t, ...Rocket.targetCode(t,
+            { isVehicle: actor?.type === 'vehicle', warhead: state.aoeWarhead, ammoType: state.ammoType ?? null },
+            (d, o) => SR3EItem.vehicleTargetDamage(d, o)) };
+          codes = codes.map(t => asRocketTarget(t, actorFrom(t.actorId))).filter(t => !t.noEffect);
+
           {
             const staged = codes.map(t => {
               // ⚠ stageDamage takes a PARSED code ({power, level, isStun}), not a string — a string
@@ -3877,14 +3888,14 @@ _prepareCharacter(sys, attr) {
           if (shielded.length && !state.aoeEffect) {
             const perM = Blast.rate(state.aoeBlast);
             const behind = shielded
-              .map(s => ({ actorId: actorRef(s.actor), name: s.actor.name, dist: s.dist, power: Blast.power(basePower, s.dist, perM) }))
-              .filter(s => s.power > 0);
+              .map(s => asRocketTarget({ actorId: actorRef(s.actor), name: s.actor.name, dist: s.dist, power: Blast.power(basePower, s.dist, perM), level }, s.actor))
+              .filter(s => s.power > 0 && !s.noEffect);
             if (behind.length) {
               hitLines += `<div style="font-size:11px;margin-top:4px;color:var(--sr-amber)">🧱 Behind a wall — not caught unless it falls (SR3 p.119): `
                 + behind.map(s => `<strong>${s.name}</strong> (Power ${s.power} at ${s.dist}m)`).join(', ') + '</div>';
               const wallPayload = JSON.stringify({
                 attackerActorId: state.attackerActorId, weaponItemId: state.weaponItemId, ammoType: state.ammoType ?? null,
-                isStun, level, attackHits: successes, targets: behind,
+                isStun, level, attackHits: successes, targets: behind, warhead: state.aoeWarhead ?? '',
               }).replace(/'/g, '&#39;');
               postRollHtml += `<div class="sr-soak-action"><button class="sr-blast-wall-btn" data-payload='${wallPayload}'
                 data-tooltip-html="${SR3EActor.barrierTablesHtml().replace(/"/g, '&quot;')}">🧱 GM: the wall fell — the blast reaches them</button></div>`;
@@ -3926,7 +3937,10 @@ _prepareCharacter(sys, attr) {
                 title="SR3 p.283: anyone facing a flash-pak">⚡ GM: who was facing the flash?</button></div>`;
             }
           } else {
-            stagingHtml = `<div class="sr-staging-result">💥 ${basePower}${level}${isStun ? ' Stun' : ''} grenade — ${successes} hit${successes !== 1 ? 's' : ''}<div style="margin-top:3px">${scatterDesc}</div>${hitLines}${clearBtn}</div>`;
+            const isRocket = state.grenadeType === 'rocket';
+            const rocketNotes = isRocket ? Rocket.notes(state.aoeWarhead, successes)
+              .map(n => `<div style="font-size:11px;margin-top:3px;color:var(--sr-amber)">${n}</div>`).join('') : '';
+            stagingHtml = `<div class="sr-staging-result">💥 ${basePower}${level}${isStun ? ' Stun' : ''} ${isRocket ? (state.aoeIntelligence > 0 ? 'missile' : 'rocket') : 'grenade'} — ${successes} hit${successes !== 1 ? 's' : ''}<div style="margin-top:3px">${scatterDesc}</div>${hitLines}${rocketNotes}${clearBtn}</div>`;
           }
 
           /* TODO 249: player characters (and vehicles) resist on their own cards; every caught NPC is rolled by
@@ -3953,7 +3967,7 @@ _prepareCharacter(sys, attr) {
               isStun,
               attackHits:      successes,
               targets:         batch.map(t => ({ actorId: t.actorId, name: t.actor.name, power: t.power,
-                level: t.level, baseLevel: t.baseLevel ?? t.level })),
+                level: t.level, baseLevel: t.baseLevel ?? t.level, ammoType: t.ammoType })),
             }).replace(/'/g, '&#39;');
             postRollHtml += `<div class="sr-soak-action"><button class="sr-blast-npc-btn" data-payload='${batchPayload}'
               title="Rolls every GM-side NPC's and drone's Damage Resistance Test at once and lists the results on one card — nothing is applied">💥 GM: Resist for the ${batch.length} NPC${batch.length !== 1 ? 's' : ''}${batch.some(t => BlastBatch.isDrone(t.actor)) ? ' and drones' : ''} in the blast (${batch.map(t => t.actor.name).join(', ')})</button></div>`;
@@ -3966,7 +3980,7 @@ _prepareCharacter(sys, attr) {
               targetActorId:   t.actorId,
               weaponItemId:    state.weaponItemId,
               isMelee:         false,
-              ammoType:        state.ammoType ?? null,   // flechette rules for an AP grenade (TODO 156)
+              ammoType:        t.ammoType ?? state.ammoType ?? null,   // flechette rules for an AP grenade (TODO 156); AV vs a vehicle
               stagedPower:     t.power,
               stagedLevel:     t.level,
               isStun,
@@ -4623,6 +4637,8 @@ _prepareCharacter(sys, attr) {
         aoeThrowerCenter:   state.aoeThrowerCenter   ?? null,
         aoeChunky:          state.aoeChunky          ?? false,
         aoeBlast:           state.aoeBlast           ?? '',
+        aoeWarhead: state.aoeWarhead ?? '',
+        aoeIntelligence: state.aoeIntelligence ?? 0,
         aoeEffect:          state.aoeEffect          ?? null,
         rawDamage:          state.rawDamage          ?? '',
         damageBase:         state.damageBase         ?? null,
@@ -5314,7 +5330,7 @@ _prepareCharacter(sys, attr) {
       targetActorId:   t.actorId,
       weaponItemId:    p.weaponItemId,
       isMelee:         false,
-      ammoType:        p.ammoType ?? null,
+      ammoType:        t.ammoType ?? p.ammoType ?? null,
       stagedPower:     t.power,
       stagedLevel:     t.level,
       isStun:          p.isStun === true,
@@ -9642,15 +9658,18 @@ _prepareCharacter(sys, attr) {
     const lines = [];
     let buttons = '';
     for (const t of (payload.targets ?? [])) {
-      const power = Blast.pastBarrier(t.power, br);
-      if (power <= 0) { lines.push(`${t.name}: Power ${t.power} − ${br} = 0, no damage`); continue; }
-      const up = SR3EItem.stageDamage({ power, level: payload.level, isStun: payload.isStun }, payload.attackHits ?? 0);
-      lines.push(`${t.name}: Power ${t.power} − ${br} = <strong>${power}${payload.level}</strong>`);
+      // An AV warhead meets half the rating, an AP one double (SR3 p.120, p.116).
+      const met = Rocket.barrierRating(br, payload.warhead);
+      const level = t.level ?? payload.level;
+      const power = Blast.pastBarrier(t.power, met);
+      if (power <= 0) { lines.push(`${t.name}: Power ${t.power} − ${met} = 0, no damage`); continue; }
+      const up = SR3EItem.stageDamage({ power, level, isStun: payload.isStun }, payload.attackHits ?? 0);
+      lines.push(`${t.name}: Power ${t.power} − ${met} = <strong>${power}${level}</strong>`);
       buttons += SR3EActor._soakButtonHtml({
         attackerActorId: payload.attackerActorId, targetActorId: t.actorId, weaponItemId: payload.weaponItemId,
-        ammoType: payload.ammoType, isMelee: false, stagedPower: power, stagedLevel: up.level, isStun: payload.isStun,
-        rawDamage: `${power}${payload.level}`,
-        net: { attackHits: payload.attackHits ?? 0, basePower: power, baseLevel: payload.level },
+        ammoType: t.ammoType ?? payload.ammoType, isMelee: false, stagedPower: power, stagedLevel: up.level, isStun: payload.isStun,
+        rawDamage: `${power}${level}`,
+        net: { attackHits: payload.attackHits ?? 0, basePower: power, baseLevel: level },
       });
     }
     await ChatMessage.create({

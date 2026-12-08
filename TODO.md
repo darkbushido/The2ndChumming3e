@@ -239,6 +239,9 @@ actions (p.248, `#74`).
 rocket/missile path (rules check `rules/weapons.md#101-109`). Wanted: the items, and the attack using the blast
 rules the grenade flow already has, with missile Intelligence added.
 
+**Built, waiting on the pack build** (2026-12-08): `scripts/data/rocket.mjs`, the attack flow and the six items in
+`packs-src/`. Left: `npm run packs:build` with Foundry closed, then TESTING.md §127. Remainders are [#365](#365).
+
 ## 236. Magic Loss checks for the other triggers — **found in the 0.7.0 rules check, 2026-10-19**
 
 The Magic Loss check itself is right (2D6 at or under Magic, a 2 always loses — SR3 p.160, `MagicLoss.lost`), but
@@ -2273,6 +2276,21 @@ All 103 shipped armour models have a picture (`styles/armor/`, Flux dev, 2026-12
 
 The packs give Sling Shot the shuriken's category `SH`, which is in `SR3E.thrownCategories`, so `_isConsumable` treats the
 sling itself as the thing thrown: with ammunition tracked its quantity falls, and an empty one cannot be fired.
+
+## 364. A grenade blast does not reduce its damage against vehicles (provisional number) — **found in TODO 233**
+
+**SR3 p.149:** *"Grenades and other explosives face the same Damage Level reduction"* — half Power, a Level down — as
+weapons fired at a vehicle. The blast resolution applies it to rockets and missiles only (`Rocket.targetCode`); a
+grenade or mini-grenade still hits a vehicle with its full code.
+
+## 365. Rockets and missiles: what TODO 233 did not cover (provisional number)
+
+- The Cannon Companion and SOTA2064 launchers that name their own projectile (Arbelast II, Ballista, M79B1 LAW,
+  Briefcase Rocket, CC pp.28, SOTA pp.34-35) have no such items; they can load the core six or take a typed code.
+  Disposable ones print a capacity of "1" with no loading mechanism.
+- Vehicle-mounted missiles keep the vehicle weapon flow.
+- Maintainer: should speed loaders and belts be tied to one weapon like clips (SR3 p.281 says "clips")? And what
+  counts as an AV projectile's "miss" (p.280) — today the card flags only a roll with no successes.
 
 <a id="362"></a>
 
