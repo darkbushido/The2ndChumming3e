@@ -86,6 +86,8 @@ const unIntegral = it => ({ ...it,
   flags: { ...(it?.flags ?? {}), The2ndChumming3e: { ...(it?.flags?.The2ndChumming3e ?? {}), integral: false } },
   system: { ...(it?.system ?? {}), installed: (it?.system?.installed ?? []).map(unIntegral) } });
 const MAGNIFY = { module: '../scripts/data/magnification.mjs', klass: 'Magnification' };
+const { MODIFICATIONS: MODIFICATIONS_FOR_MUTANT } = await import('../scripts/data/gunsmithing.mjs');
+const GUNSMITHING = { module: '../scripts/data/gunsmithing.mjs', klass: 'Gunsmithing' };
 const MODREMOVAL = { module: '../scripts/data/mod-removal.mjs', klass: 'ModRemoval' };
 const ARMORMODS = { module: '../scripts/data/armor-mods.mjs', klass: 'ArmorMods' };
 const ACCESSORIES = { module: '../scripts/data/weapon-accessories.mjs', klass: 'WeaponAccessories' };
@@ -5528,6 +5530,42 @@ export const MUTANTS = [
     was:    'the portrait upgrade replaced any spirit picture with its type portrait, not only our own neon default - a GM-chosen art was lost',
     impl:   actor => (actor?.flags?.The2ndChumming3e?.isSpirit
       ? { img: 'systems/The2ndChumming3e/styles/spirits/earth-elemental.webp' } : null),
+  },
+
+  {
+    id:     'gunsmith-design-markup-eight',
+    suite:  'gunsmithing',
+    ...GUNSMITHING, method: 'designCost', needsOriginal: '_designOriginal',
+    was:    'a design was priced at the customisation markup (DP x 8) instead of the design markup (DPV x 5, CC p.78) (TODO 279)',
+    impl:   function (d) { const o = this._designOriginal(d); return { ...o, nuyen: o.dpv * 8 }; },
+  },
+  {
+    id:     'gunsmith-fcu-at-base-allowed',
+    suite:  'gunsmithing',
+    ...GUNSMITHING, method: 'fcuOverrun',
+    was:    'FCU used equal to the base FCU passed; CC p.80 says it must stay below (TODO 279)',
+    impl:   (base, used) => used > base,
+  },
+  {
+    id:     'gunsmith-r-fcu-always-counted',
+    suite:  'gunsmithing',
+    ...GUNSMITHING, method: 'fcuOf',
+    was:    'a (r) mod used FCU even when bolted on rather than permanently built in (CC pp.80-84) (TODO 279)',
+    impl:   mod => { const d = MODIFICATIONS_FOR_MUTANT[typeof mod === 'string' ? mod : mod?.key]; return Number(d?.fcu) || 0; },
+  },
+  {
+    id:     'gunsmith-mode-points-not-returned',
+    suite:  'gunsmithing',
+    ...GUNSMITHING, method: 'firingModeDp',
+    was:    'a firing mode change charged the new modes in full and returned nothing for the ones dropped (CC pp.74-75) (TODO 279)',
+    impl:   (frameKey, modes) => String(modes ?? '').split('/').reduce((s, m) => s + ({ SS: -5, SA: 5, BF: 100, FA: 120 }[m] ?? 0), 0),
+  },
+  {
+    id:     'gunsmith-custom-price-design-markup',
+    suite:  'gunsmithing',
+    ...GUNSMITHING, method: 'customPrice', needsOriginal: '_customOriginal',
+    was:    'customising an existing gun was priced at the design markup (x5) instead of x8 (CC p.80) (TODO 279)',
+    impl:   function (m, c, ctx) { return this._customOriginal(m, c, ctx) / 8 * 5; },
   },
 
   {

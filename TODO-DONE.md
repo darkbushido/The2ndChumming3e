@@ -9347,7 +9347,7 @@ It starts after #203.
 **Closed 2026-10-27 — built by [#276](TODO.md#276)** (what [#235](#235)'s closing note lists): a weapon's accessories are installed mods;
 the `smartgun` / `laserSight` flags are switched on by an installed mod; the free-text `accessories` stays (the maintainer's ruling,
 2026-10-27) and its clear matches are `integral` mods, shown and never counted. Cannon Companion's Firearm Customization (CC p.78
-onward) is [#279](TODO.md#279); the remainders are #276's open list.
+onward) is [#279](#279); the remainders are #276's open list.
 
 ## 265. ✅ Mods that attach to vehicles and drones — **requested 2026-09-28** · live-checked by e2e (claude/e2e-vehicles-8856e8)
 
@@ -9614,6 +9614,35 @@ deducted. 🗑 stays a record fix (it says so).
 (`ModRemoval.outcome`: `removed` always true; mutant `gas-vent-survives-a-failed-removal`). *"we haven't done anything with weapon
 damage. I'd rule that it would cost the same as a barrel extension"* — ✔ Repaired asks the repair cost (`REPAIR.barrel`, pre-filled
 once the figure is known) and posts it; nothing deducted. The barrel extension's figure is [#278](TODO.md#278).
+
+## 279. ✅ Cannon Companion gunsmithing — firearm design and customisation — **requested 2026-10-27** · `5787dd6a`
+
+The maintainer: *"add a TODO to implement CCs Gunsmithing. for now assume its 50% the cost of the gun"* (the interim price is the
+barrel repair's, [#278](TODO.md#278)).
+
+**What the book has** (Cannon Companion pp.74-84 — read the pages before building; nothing here is verified against them):
+- **Two paths.** DESIGN — a gun built from a base frame: its Design Point Value (frame + options + modifications) × a mark-up = nuyen
+  (CC p.78). CUSTOMISATION — modifying a stock gun: each modification costs DP × 8 nuyen, no Street Index (CC p.80); a modification
+  that is also a listed accessory (SR3 p.280, CC p.32) uses that item's price and Availability instead (CC p.79).
+- **Frames** (CC p.75): base DPV, base FCU (Firearm Construction Units — internal space), the mounts each frame has (hold-out none,
+  pistols barrel + top, SMG and up barrel + top + under). The "Available Design Options by Frame" table (pp.76-77) was not read.
+- **Design options** (CC pp.74-78; design time only, not removable): Barrel Extension/Reduction (±10% ranges), Bullpup, Ceramic
+  Components, Heavy Barrel, Improved Concealability, Improved FCU, Increased Power, Recoil Compensation and others.
+- **Modifications** (CC pp.80-84): each with its B/R skill, install TN / base hours, mount, tools, weight, FCU and DP — the gas vent
+  among them (Weapon B/R 5 / 24 h). FCU must be left for each; one item per mount; "(r)" FCU only when permanently built in.
+- **The work** (CC p.79): an install test with the B/R skill, base time ÷ successes; a gunsmith contact 100/50/25¥ an hour by Level;
+  a parts search when the modification is not a listed item (Availability TN, time).
+
+**What it would replace / feed:** the gas-vent removal test's numbers ([#277](#277), `ModRemoval.PERMANENT`), the barrel
+repair price ([#278](TODO.md#278)), the mount table per weapon class ([#276](TODO.md#276) open questions), the internal smartgun price (#276),
+and an FCU capacity rule for `ItemMods` beside the armour caps. Mods already live inside the gun (`system.installed`), so a
+customisation is an installed mod with a DP price and an FCU cost.
+
+**Done (2026-12-07, slice 1 — the maintainer chose "rules module + tests"):** CC printed pp.72-84 read (PDF page = printed + 1;
+the frames table checked on the rendered page). `scripts/data/gunsmithing.mjs` holds every frame (p.75), design option (pp.74-78) and
+which frames take it (pp.76-77; the Sport Rifle row's caps are blurry — flagged), every modification (pp.80-84); design cost DPV × 5
+(p.78), customisation DP × 8 (p.80), FCU/mount budget as warnings (p.80), install hours, parts search (pp.79-80). Tests
+`tests/gunsmithing.test.mjs`, five mutants. Availability and Street Index of a design are the GM's (p.78). The rest is [#360](TODO.md#360).
 
 ## 280. ✅ 21 shipped firearms carry RC 0 where the book prints their integral accessories' RC — **found 2026-10-27** · fixed `d00a2cb0`
 
