@@ -4424,3 +4424,26 @@ Throwing Knives, Quickness 6, in a started combat.
 - [ ] Aim and fire in one phase, typing 2 into the box without using 🎯: two Take Aim actions and Fire are charged.
 - [ ] A **full-auto** shot and a **grenade** throw both show the Take Aim box; a **melee** attack does not.
 - [ ] ✋ the knives: 3 in hand. Shift-click ✋: 6. Throw until 0: the stack reads put away, and the next throw offers Ready.
+
+## 126. 📎 Spare clips belong to one weapon (TODO 203 — SR3 p.281)
+
+Ammunition tracking on; one character with two different heavy pistols of the same magazine size.
+
+1. 🛒 Buy ammo from pistol A and take a clip. Its sheet reads *Clip for: A*. ↻ on pistol B does not offer it, and
+   with nothing else in stock says whose it is.
+2. Add a clip from the compendium (blank *Clip for*). ↻ on B offers it, loads it and says it is now B's. A no longer does.
+3. Loose rounds of the class load into both.
+4. Rename pistol B: its clips follow. Clear *Clip for* on a clip: both guns take it again.
+
+## 127. 🚀 Rockets and missiles (TODO 233 — SR3 p.120, p.149, p.281). Needs `npm run packs:build` and a restart
+
+A scene with a shooter, an NPC, a vehicle and a wall; an IWS Multi-Launcher; six projectiles from the SR3 ammunition pack.
+
+1. 🛒 Buy ammo on the launcher lists only the six. ↻ loads one (a Complex Action per 2).
+2. HE rocket: the dialog says *Projectile: Rocket / Missile*, TN 4/5/6/9 by range, warns under 20 m. Scatter on the
+   card is 2D6 less 1 per success. The vehicle's soak is half Power, Serious; the NPC's is full.
+3. AV missile with the vehicle inside the template: +4 dice (untick to drop them), picking the vehicle sets the TN to
+   its Signature (+2 city). Scatter also loses 4. The vehicle's soak keeps 16D with armour halved.
+4. AP: the NPC's soak card applies the flechette rules.
+5. AV with no successes: the card says it does not explode on a miss.
+6. A target behind the wall, 🧱 the wall fell: AV takes half the rating off, AP double.

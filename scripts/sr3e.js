@@ -624,6 +624,16 @@ Hooks.on('preUpdateItem', (document, changes) => {
   if (img) changes.img = img;
 });
 
+// A renamed firearm takes its spare clips with it (SR3 p.281, TODO 203) — they name the weapon model.
+Hooks.on('preUpdateItem', (item, changes, options) => {
+  if (item.type === 'firearm' && changes.name && changes.name !== item.name) options.sr3eOldName = item.name;
+});
+Hooks.on('updateItem', async (item, changes, options, userId) => {
+  if (userId !== game.user.id || !options?.sr3eOldName || !item.actor) return;
+  const ids = AmmoStock.renamedClips(item.actor.items, options.sr3eOldName, item.name);
+  if (ids.length) await item.actor.updateEmbeddedDocuments('Item', ids.map(_id => ({ _id, 'system.forWeapon': item.name })));
+});
+
 // Mount badges (TODO 332): when a weapon's mount link changes, or a mount is added or removed, the active GM re-picks the
 // drawn icons of that actor's weapons — a stock picture only, a chosen one is never touched (`mountIconUpdates`).
 // Idempotent, so the update it makes re-fires this hook once and finds nothing.

@@ -19,6 +19,7 @@
  * Pure — no Foundry. Magazine size and mechanism come from `AmmoStock.capacities`, the parser the importer uses.
  */
 import { AmmoStock, MECHANISM_KIND } from './ammo-stock.mjs';
+import { Rocket } from './rocket.mjs';
 import { MiniGrenade } from './mini-grenade.mjs';
 
 /** What a pre-filled reload of each mechanism is called (`AmmoStock.fromName` reads these back). */
@@ -58,7 +59,7 @@ export const NpcAmmo = {
     for (const gun of list) {
       if (gun?.type !== 'firearm') continue;
       const sys = gun.system ?? {};
-      if (Number(sys.loadedRounds) > 0 || MiniGrenade.isLauncher(sys)) continue;
+      if (Number(sys.loadedRounds) > 0 || MiniGrenade.isLauncher(sys) || Rocket.isLauncher(sys)) continue;
       const mag = NpcAmmo.magazine(sys);
       if (!mag) continue;
       guns.push({ _id: gun._id, 'system.loadedAmmoType': 'regular', 'system.loadedRounds': mag.size });
@@ -68,6 +69,8 @@ export const NpcAmmo = {
       if (AmmoStock.kind(mag.mech) === 'either') {
         Object.assign(base.system, { countedIn: 'reloads', reloads, roundsPerReload: mag.size, rounds: 0 });
         base.name = `${gun.name} — ${mag.size}-Rnd ${RELOAD_NOUN[mag.mech] ?? 'Clip'} (Regular)`;
+        const forGun = AmmoStock.clipStamp(base.system, gun.name);   // its own weapon's clips (SR3 p.281)
+        if (forGun) base.system.forWeapon = forGun;
       } else {
         Object.assign(base.system, { countedIn: 'rounds', rounds: reloads * mag.size });
         base.name = `${gun.name} — Rounds (Regular)`;

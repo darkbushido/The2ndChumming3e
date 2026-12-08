@@ -9,7 +9,7 @@ nav_order: 4
 # Ammunition
 {: .no_toc }
 
-Ammunition in the system's compendium packs. 412 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
+Ammunition in the system's compendium packs. 418 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
 
 | Name | Damage | Conceal | Per | Weight | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -349,7 +349,11 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | AV Mortar Round B | 16D | 3 | rounds | 4 | 18/3wks | 250¥ | CC p.43 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | AV Rnds | (See Rules) | 8 | rounds | 0.1 | 16/2wks | 200¥ | CC p.38 | Anti-vehicle rounds count as APDS against ordinary targets and as anti-vehicle ammunition against vehicles. |
 | Anti-Personnel Mine | As grenade | 8 | rounds | 2 | As grenade | 10¥ | CC p.42 | A mine whose charge equals any grenade type. |
+| Anti-Personnel Missile | 16D |  | rounds | 2.25 | 12/14 days | 2,500¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| Anti-Personnel Rocket | 16D |  | rounds | 2 | 8/14 days | 1,000¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | Anti-Vehicle Mine | 12D | 6 | rounds | 5 | 10/1wk | 500¥ | CC p.42 | A mine using the anti-vehicle ammunition rules. |
+| Anti-Vehicle Missile | 16D |  | rounds | 3.25 | 12/14 days | 5,000¥ | SR3 p.281 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
+| Anti-Vehicle Rocket | 16D |  | rounds | 3 | 8/14 days | 2,000¥ | SR3 p.281 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
 | Arrows | (As bow) | 3 | rounds | 0.1 | 3/36hrs | 10¥ | SR3 p.276 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | Assault Cannon Belt (100) | - | - | rounds | 0.125 | 6/3days | 4,250¥ | SR3 p.281 | This pack entry: 100 loose round(s). |
 | Assault Cannon Rnds | - | 3 | rounds | 0.125 | 5/3days | 450¥ | SR3 p.281 | This pack entry: 10 loose round(s). |
@@ -393,6 +397,8 @@ Ammunition in the system's compendium packs. 412 entries, generated from the pac
 | Gyrojet Seeker Heads Stand(10) | (As Rocket) | 7 | rounds | 0.025 | 5/72hrs | 160¥ | CC p.40 | Gyrojet heads that home on a laser, microwave or radar designator (chosen when bought), fired indirectly with 2D6 scatter. |
 | HE Mortar Round B | 18D | 3 | rounds | 4 | 18/2wks | 200¥ | CC p.43 | A standard high-explosive mortar blast. |
 | Hi-C Plastic Rnds | (See Rules) | 9 | rounds | 0.025 | 6/1wk | 150¥ | CC p.38 | Plastic rounds no metal detector sees. |
+| High-Explosive Missile | 16D |  | rounds | 2.25 | 12/14 days | 3,750¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
+| High-Explosive Rocket | 16D |  | rounds | 2 | 8/14 days | 1,500¥ | SR3 p.281 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | Hollow Point Rnds | (See Rules) | 8 | rounds | 0.05 | 5/48hrs | 50¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | Incendiary Rnds | (See Rules) | 8 | rounds | 0.075 | 10/1wk | 150¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | Incendiary Round B | (Special) | 3 | rounds | 4 | 18/2wks | 150¥ | CC p.43 | A mortar round using the incendiary grenade rules, with a 20 m radius. |

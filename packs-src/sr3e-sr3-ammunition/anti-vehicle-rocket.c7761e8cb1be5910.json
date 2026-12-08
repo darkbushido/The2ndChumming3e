@@ -1,0 +1,35 @@
+{
+  "_key": "!items!c7761e8cb1be5910",
+  "doc": {
+    "_id": "c7761e8cb1be5910",
+    "name": "Anti-Vehicle Rocket",
+    "type": "ammunition",
+    "system": {
+      "damage": "16D",
+      "ammoType": "antiVehicle",
+      "loadMechanism": "b",
+      "countedIn": "rounds",
+      "gunClass": "MisLn",
+      "rounds": 1,
+      "reloads": 0,
+      "roundsPerReload": 0,
+      "weight": 3,
+      "availability": "8/14 days",
+      "cost": 2000,
+      "streetIndex": "2",
+      "legality": "1-K",
+      "bookPage": "sr3.281",
+      "notes": "<p>Pierces a vehicle's armour — armour counts at half and the vehicle gets no Power or Level reduction (p.149); halves a Barrier Rating (p.120). Does not explode if it misses (p.280).</p><p>An unguided rocket (SR3 p.120).</p><p>SR3 p.281: 16D, Blast –8/m, scatter 2D6 m less 1 m per success (p.120). Legality 1-K.</p>",
+      "blast": "-8/m",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116, p.149; CC p.38): Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> Automated: it bypasses the vehicle Power/2 reduction when this type is the loaded round. Counted as a stock item: loading a break swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
+    },
+    "effects": [],
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-core-grenades"
+      }
+    },
+    "img": "systems/The2ndChumming3e/styles/icons/ammo-rocket.svg"
+  },
+  "embedded": {}
+}

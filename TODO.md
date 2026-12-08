@@ -34,17 +34,17 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**77 open.** 286 done — see [TODO-DONE.md](TODO-DONE.md).
+**78 open.** 287 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[282](#282) Vehicle weapons fire with no recoil |
+| 📕 Rules not implemented | [49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[282](#282) Vehicle weapons fire with no recoil |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[184](#184) Adept powers: a meditating figure with an aura<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[356](#356) Vehicle tokens are about twice the length of their art (provisional number) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
-| 🗂 Unsorted | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number)<br>[353](#353) Picking a level drops a gear item's "At the table" note (provisional number)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306)<br>[363](#363) The Sling Shot is thrown away when fired (provisional number) |
+| 🗂 Unsorted | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number)<br>[353](#353) Picking a level drops a gear item's "At the table" note (provisional number)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306)<br>[363](#363) The Sling Shot is thrown away when fired (provisional number)<br>[364](#364) A grenade blast does not reduce its damage against vehicles (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
@@ -152,21 +152,6 @@ The full list is in `audit/rules-check-0.6.1.md` (167 units, "Real rules the cod
 Each needs its own item if the maintainer wants it built; several (SINs, fencing, permits, credsticks) are a small
 feature set on their own. They are features, so they are built on branches, not in a 0.6.x bug-fix release.
 
-## 203. Spare clips belong to one weapon — **found in the 0.6.3 rules check, 2026-09-28**
-
-**SR3 p.281:** spare clips *"hold the maximum rounds available for the weapon, and are not interchangeable
-from weapon to weapon even within the same class."* The system lets a reload (clip, drum, belt) go into any
-gun that takes its mechanism (`AmmoStock.fits`, `scripts/data/ammo-stock.mjs`), and TODO 173 shares loose
-rounds across a gun class. The 0.6.3 rules check flagged it (`rules/reloading.md#34`).
-
-**The maintainer, 2026-09-28:** a house rule for now, marked as one in the code and the rules file. They want
-it fixed properly.
-
-Wanted: a clip is bought for, and keyed to, one weapon (the gun on the sheet, or its exact model). Reloading
-offers only that weapon's clips, and a clip's capacity is its weapon's. Loose rounds stay shared by class
-(p.279). This needs an item link and the purchase and reload flows, so it's a feature and goes on a branch,
-with a migration for existing clips (unkeyed clips fit anything until they're assigned).
-
 ## 226. Pain Resistance against pain itself — **found in the 0.7.0 rules check, 2026-10-18**
 
 **SR3 p.170:** besides offsetting wound modifiers, *"The level is subtracted from your target numbers to resist
@@ -238,6 +223,9 @@ actions (p.248, `#74`).
 −8/m, −1/m), missile Intelligence as targeting circuitry. None ship in the SR3 packs, and the launcher flow has no
 rocket/missile path (rules check `rules/weapons.md#101-109`). Wanted: the items, and the attack using the blast
 rules the grenade flow already has, with missile Intelligence added.
+
+**Built, waiting on the pack build** (2026-12-08): `scripts/data/rocket.mjs`, the attack flow and the six items in
+`packs-src/`. Left: `npm run packs:build` with Foundry closed, then TESTING.md §127. Remainders are [#365](#365).
 
 ## 236. Magic Loss checks for the other triggers — **found in the 0.7.0 rules check, 2026-10-19**
 
@@ -2273,6 +2261,21 @@ All 103 shipped armour models have a picture (`styles/armor/`, Flux dev, 2026-12
 
 The packs give Sling Shot the shuriken's category `SH`, which is in `SR3E.thrownCategories`, so `_isConsumable` treats the
 sling itself as the thing thrown: with ammunition tracked its quantity falls, and an empty one cannot be fired.
+
+## 364. A grenade blast does not reduce its damage against vehicles (provisional number) — **found in TODO 233**
+
+**SR3 p.149:** *"Grenades and other explosives face the same Damage Level reduction"* — half Power, a Level down — as
+weapons fired at a vehicle. The blast resolution applies it to rockets and missiles only (`Rocket.targetCode`); a
+grenade or mini-grenade still hits a vehicle with its full code.
+
+## 365. Rockets and missiles: what TODO 233 did not cover (provisional number)
+
+- The Cannon Companion and SOTA2064 launchers that name their own projectile (Arbelast II, Ballista, M79B1 LAW,
+  Briefcase Rocket, CC pp.28, SOTA pp.34-35) have no such items; they can load the core six or take a typed code.
+  Disposable ones print a capacity of "1" with no loading mechanism.
+- Vehicle-mounted missiles keep the vehicle weapon flow.
+- Maintainer: should speed loaders and belts be tied to one weapon like clips (SR3 p.281 says "clips")? And what
+  counts as an AV projectile's "miss" (p.280) — today the card flags only a roll with no successes.
 
 <a id="362"></a>
 

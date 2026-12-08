@@ -20,6 +20,7 @@
  */
 import { AmmoStock } from './ammo-stock.mjs';
 import { MiniGrenade } from './mini-grenade.mjs';
+import { Rocket } from './rocket.mjs';
 
 /**
  * Ammunition made for ONE kind of weapon, which the packs file as ordinary loose rounds with no class (the upstream
@@ -46,7 +47,7 @@ export const WEAPON_SPECIFIC = [
 
 /** The ammunition fields the 🛒 search index must carry for this filter. */
 export const AMMO_INDEX_FIELDS = ['system.ammoType', 'system.loadMechanism', 'system.countedIn', 'system.rounds',
-  'system.reloads', 'system.roundsPerReload', 'system.gunClass'];
+  'system.reloads', 'system.roundsPerReload', 'system.gunClass', 'system.forWeapon'];
 
 export const AmmoShop = {
   AMMO_INDEX_FIELDS,
@@ -55,14 +56,16 @@ export const AmmoShop = {
    * What a gun takes, in the terms the filter needs. `weapon` is `{ system, mech, magSize, launcher, accepts }` —
    * the Foundry side reads `mech` / `magSize` off the item (`_weaponLoadMechanism`, `_weaponMagazineSize`).
    */
-  criteria({ system = {}, name = '', mech = '', magSize = 0, launcher = false, accepts = () => true, firearm = true } = {}) {
+  criteria({ system = {}, name = '', mech = '', magSize = 0, launcher = false, rocket = false, accepts = () => true, firearm = true } = {}) {
     return {
       gunName: `${name} ${system?.category ?? ''}`,
+      model: firearm ? String(name ?? '') : '',
       mech: String(mech ?? '').toLowerCase(),
       magSize: Number(magSize) || 0,
       classes: firearm ? AmmoStock.gunClasses(system) : null,
       gunClass: firearm ? (AmmoStock.gunClass(system?.category) ?? '') : '',
       launcher: !!launcher,
+      rocket: !!rocket,
       accepts,
     };
   },
@@ -72,9 +75,10 @@ export const AmmoShop = {
     if (!crit) return true;
     const special = WEAPON_SPECIFIC.find(w => w.box.test(String(name)));
     if (special && !special.gun.test(crit.gunName ?? '')) return false;
-    if (!AmmoStock.fits(sys, crit.mech, crit.classes)) return false;
+    if (!AmmoStock.fits(sys, crit.mech, crit.classes, crit.model)) return false;
     if (!crit.accepts(sys.ammoType || 'regular')) return false;
     if (crit.launcher && !MiniGrenade.isMiniGrenade(sys)) return false;
+    if (crit.rocket && !Rocket.isRocket(sys)) return false;
     if (AmmoStock.unit(sys) === 'reloads' && crit.magSize > 0 && Number(sys.roundsPerReload) !== crit.magSize) return false;
     return true;
   },
@@ -97,12 +101,18 @@ export const AmmoShop = {
     return crit.gunClass;
   },
 
+  /** The weapon to record on a clip bought for this gun (SR3 p.281, TODO 203) — fill blanks only. */
+  stampWeapon(boxSystem = {}, crit) {
+    return AmmoStock.clipStamp(boxSystem, crit?.model);
+  },
+
   /** One line for the dialog: what this gun takes. */
   describe(name, crit) {
     const parts = [];
     if (crit?.magSize) parts.push(`${crit.magSize}-round ${crit.mech ? `(${crit.mech})` : 'magazine'}`);
     if (crit?.gunClass) parts.push(`${crit.gunClass} class`);
     if (crit?.launcher) parts.push('mini-grenades only');
+    if (crit?.rocket) parts.push('rockets and missiles only');
     return `🔫 Ammunition for ${name}${parts.length ? ` — ${parts.join(', ')}` : ''} (SR3 p.279)`;
   },
 };

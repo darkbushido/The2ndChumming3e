@@ -8632,6 +8632,21 @@ Moderate, Orange Serious, Red Deadly). The crash card is now always Stun, with t
 `SR3EActor.orthoDumpShock` (`f40046dc`). The two Matrix Defragged cards keep MDF's flat Serious.
 Tests: `tests/tables.test.mjs` and the mutant `orthodox-dumpshock-uses-ic-table`.
 
+## 203. ✅ Spare clips belong to one weapon (43a6f36b) — **found in the 0.6.3 rules check, 2026-09-28**
+
+**SR3 p.281:** spare clips *"hold the maximum rounds available for the weapon, and are not interchangeable
+from weapon to weapon even within the same class."* The system lets a reload (clip, drum, belt) go into any
+gun that takes its mechanism (`AmmoStock.fits`, `scripts/data/ammo-stock.mjs`), and TODO 173 shares loose
+rounds across a gun class. The 0.6.3 rules check flagged it (`rules/reloading.md#34`).
+
+**The maintainer, 2026-09-28:** a house rule for now, marked as one in the code and the rules file. They want
+it fixed properly.
+
+Wanted: a clip is bought for, and keyed to, one weapon (the gun on the sheet, or its exact model). Reloading
+offers only that weapon's clips, and a clip's capacity is its weapon's. Loose rounds stay shared by class
+(p.279). This needs an item link and the purchase and reload flows, so it's a feature and goes on a branch,
+with a migration for existing clips (unkeyed clips fit anything until they're assigned).
+
 ## 205. ✅ Chunky Salsa's Power box shows 10 instead of the grenade's Power — **reported in play, 2026-10-11** · fixed `3d218466`
 
 The `#cs-power` input in `_openChunkySalsaCalculator` (`scripts/sr3e.js`) is hard-coded

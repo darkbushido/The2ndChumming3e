@@ -5,6 +5,7 @@ import { ModRatings } from './data/mod-ratings.mjs';
 import { VirtualInstructor } from './data/virtual-instructor.mjs';
 import { Legality } from './data/legality.mjs';
 import { AmmoShop } from './data/ammo-shop.mjs';
+import { Rocket } from './data/rocket.mjs';
 import { MiniGrenade } from './data/mini-grenade.mjs';
 import { Cart } from './data/cart.mjs';
 import { Orders } from './data/orders.mjs';
@@ -121,6 +122,7 @@ export const SR3EPurchase = {
       mech: gun?._weaponLoadMechanism?.() ?? '',
       magSize: gun?._weaponMagazineSize?.() ?? 0,
       launcher: firearm && MiniGrenade.isLauncher(gun.system),
+      rocket: firearm && Rocket.isLauncher(gun.system),
       accepts: t => game.sr3e.SR3EItem.weaponAcceptsAmmoType(gun?.system ?? {}, t),
       firearm,
     });
@@ -210,7 +212,7 @@ export const SR3EPurchase = {
       if (lvl && !/\]\s*$/.test(name)) name = `${name} [${lvl}]`;
       return { name, cost: n('#sr-buy-cost'), quantity: Cart.qty(n('#sr-buy-qty')), index: n('#sr-buy-index') || 1,
         tn: n('#sr-buy-tn'), time: n('#sr-buy-time'), unit: el.querySelector('#sr-buy-unit')?.value || 'day',
-        itemUuid: picked?.uuid || item?.uuid || '', level: lvl, instruction: viInstr(el), gunClass: crit && !misfit ? crit.gunClass : '',
+        itemUuid: picked?.uuid || item?.uuid || '', level: lvl, instruction: viInstr(el), gunClass: crit && !misfit ? crit.gunClass : '', gunModel: crit && !misfit ? crit.model : '',
         legality: el.querySelector('#sr-buy-legality')?.value?.trim() ?? '', always: curAlways };
     };
     const override = () => (howTouched ? (storeMode ? 'store' : 'contact') : '');
@@ -330,6 +332,7 @@ export const SR3EPurchase = {
               legality: el.querySelector('#sr-buy-legality')?.value?.trim() ?? '',
               // stamped on the box (`AmmoShop.stamp`) — bought from the gun, unless a drop it cannot load
               gunClass: crit && !misfit ? crit.gunClass : '',
+              gunModel: crit && !misfit ? crit.model : '',
             };
             if (result.level && !/\]\s*$/.test(result.name)) result.name = `${result.name} [${result.level}]`;
           } },
@@ -812,6 +815,9 @@ export const SR3EPurchase = {
       // Bought from a gun's sheet: the box is stamped with that gun's class, while it states none (SR3 p.279).
       const cls = data.type === 'ammunition' ? AmmoShop.stamp(data.system, { gunClass: line.gunClass }) : null;
       if (cls) data.system = { ...data.system, gunClass: cls };
+      // …and a spare clip with the weapon it was bought for (SR3 p.281, TODO 203).
+      const forGun = data.type === 'ammunition' ? AmmoShop.stampWeapon(data.system, { model: line.gunModel }) : null;
+      if (forGun) data.system = { ...data.system, forWeapon: forGun };
       // N of one thing stacks: one box of N reloads, one stack, or N copies (TODO 284).
       toCreate.push(...Cart.deliver(data, line.quantity));
     }

@@ -145,18 +145,60 @@ export const AmmoStock = {
    * break actions — with nothing to load (found checking TODO 23, 2026-09-15).
    * ⚠ Arrows and bolts are the exception both ways: a bow takes only arrows, a crossbow only bolts,
    * and neither fits a gun.
-   * ⚠ **HOUSE RULE (TODO 203): a clip fits any gun of its mechanism.** SR3 p.281: spare clips *"are not
-   * interchangeable from weapon to weapon even within the same class"*. Ruled a house rule for now by
-   * the maintainer, 2026-09-28, until clips are tied to the weapon they were bought for.
+   * ⚠ **A spare clip belongs to one weapon** (`weaponFits`, SR3 p.281, TODO 203) — pass the gun's
+   * name as `gunName`.
    */
-  fits(sys, gunMech, gunClass = null) {
+  fits(sys, gunMech, gunClass = null, gunName = null) {
     if (!AmmoStock.classFits(sys, gunClass)) return false;
+    if (!AmmoStock.weaponFits(sys, gunName)) return false;
     const gun  = String(gunMech ?? '').toLowerCase();
     if (!gun) return true;
     const mech = String(sys?.loadMechanism ?? 'c').toLowerCase();
     if (mech === gun) return true;
     const nocked = m => m === 'arrow' || m === 'bolt';
     return AmmoStock.unit(sys) === 'rounds' && !nocked(mech) && !nocked(gun);
+  },
+
+  /** Is this a spare CLIP (or drum) — the thing SR3 p.281 ties to one weapon? Loose rounds, speed loaders and belts are not. */
+  isSpareClip(sys) {
+    return AmmoStock.unit(sys) === 'reloads' && ['c', 'd'].includes(String(sys?.loadMechanism ?? 'c').toLowerCase());
+  },
+
+  /** A weapon model, for comparing: its name without case or stray spaces. */
+  modelKey(name) {
+    return String(name ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+  },
+
+  /**
+   * Does this clip go into the gun called `gunName`? · SR3 p.281 — spare clips *"are not interchangeable from
+   * weapon to weapon even within the same class"* (TODO 203). The clip names its weapon model (`forWeapon`),
+   * so two of the same gun share. **Blank = not assigned yet**: fits any gun of its mechanism until one
+   * loads it. No gun name given, or not a clip: nothing to refuse.
+   */
+  weaponFits(sys, gunName) {
+    const mine = AmmoStock.modelKey(sys?.forWeapon);
+    const gun  = AmmoStock.modelKey(gunName);
+    if (!mine || !gun || !AmmoStock.isSpareClip(sys)) return true;
+    return mine === gun;
+  },
+
+  /** The weapon to record on a clip bought for, or first loaded into, `gunName` — null to leave it alone. */
+  clipStamp(sys, gunName) {
+    const gun = String(gunName ?? '').trim();
+    if (!gun || !AmmoStock.isSpareClip(sys) || AmmoStock.modelKey(sys?.forWeapon)) return null;
+    return gun;
+  },
+
+  /**
+   * A gun was renamed: the ids of the clips that must follow it. None while another gun of the old name
+   * is still carried — those clips are still that model's. `items` — the actor's, AFTER the rename.
+   */
+  renamedClips(items, oldName, newName) {
+    const was = AmmoStock.modelKey(oldName);
+    const list = [...(items ?? [])];
+    if (!was || was === AmmoStock.modelKey(newName)) return [];
+    if (list.some(i => i?.type === 'firearm' && AmmoStock.modelKey(i.name) === was)) return [];
+    return list.filter(i => i?.type === 'ammunition' && AmmoStock.modelKey(i.system?.forWeapon) === was).map(i => i.id ?? i._id);
   },
 
   /**
