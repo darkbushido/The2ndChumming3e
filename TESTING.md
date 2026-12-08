@@ -4402,3 +4402,11 @@ their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
       square at each end.
 - [ ] Place a **Toyota Elite**, a **Chrysler-Nissan Cirrus** and an **S Snowglide** (the three re-cropped): each picture reaches
       both ends of its token. Rotate one: it turns about its middle.
+
+## 124. 🔶 Ammunition tips by type (TODO 331, 359)
+**Prerequisites:** reload the client (pictures only; no restart, no `packs:install` — the file names are unchanged; Ctrl+F5 if the old picture is cached).
+- [ ] Open a Gel clip, an APDS clip and loose Explosive rounds from the ammunition packs: only the bullet tip is blue, white or red;
+      cases stay orange and the magazine stays grey.
+- [ ] At list size the types are still told apart, including **Shot** (brown on orange).
+- [ ] `npx playwright test item-icons`: look at the new `weapon-and-ammo-icons` picture, then re-run with `--update-snapshots`.
+
