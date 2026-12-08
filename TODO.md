@@ -34,11 +34,11 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**76 open.** 292 done — see [TODO-DONE.md](TODO-DONE.md).
+**81 open.** 293 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number) |
+| 📕 Rules not implemented | [49](#49) Nothing models hands — what is held, and how many can be held<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[370](#370) Spellcasting gaps — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[371](#371) Astral projection and nature-spirit domains — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[372](#372) Matrix: Hacking Pool cap and restrictions, Tar Pit IC — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[373](#373) Combat: movement, perception, grenades, laser range, rigger Control Pool — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[374](#374) Street: fines, permits, SINs, fencing, scanners, ware grades — remainder of [#176](TODO-DONE.md#176) (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[184](#184) Adept powers: a meditating figure with an aura<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[356](#356) Vehicle tokens are about twice the length of their art (provisional number) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
@@ -124,33 +124,6 @@ row cannot be done properly until accessories are structured data.
 
 **Seen in play, 2026-10-23:** grenades that were only carried counted as being in hand — an old sheet's
 pre-Ready-Weapon default; fixed by the 0.8.0 migration, [#254](TODO-DONE.md#254).
-
-## 176. Rules check 0.6.1 — Rules the guides state that the code does not implement
-
-The full list is in `audit/rules-check-0.6.1.md` (167 units, "Real rules the code does not implement"). Grouped:
-
-- **Magic:** ritual sorcery (MitS pp.34-37); spell, spirit, power and sustaining foci; elemental services and
-  library / circle / materials; the Object Resistance Table; several spells in one action (+2 Drain each); the
-  Spell Pool cap (no more than Sorcery dice) and Hacking Pool cap; Spell Defense subjects and range; limited
-  spells (fetish / exclusive); permanent-spell base time in the Sorcery flow; willing targets; detection spells
-  rolled by the GM; touch-range spells; astral projection as an Exclusive Complex Action, 1 Essence per hour,
-  astral movement; nature-spirit domain and sunrise/sunset; missing spirit types (Hearth, Prairie, Mist, Storm,
-  Lake, Sea).
-- **Matrix:** black IC (lethal / non-lethal, Hardening, jack-out), Tar Pit IC, tortoise immunity, cold / hot ASIST,
-  Hacking Pool restrictions.
-- **Combat:** movement rates, the Change Position test, Shift Perception, laser-sight range and weather, ~~rigger
-  damage (6M / 6S)~~ (done: [#199](TODO-DONE.md#199)), grenade timing (next Combat Phase), minigrenade arming, chunky-salsa wall strength, the optional
-  grenade damage rule, crossbow Strength Minimum.
-- **Street:** Legality Codes and the Local Fines table, permits, SINs and credsticks, fake IDs, fencing,
-  Concealability searches, weapon and cyberware scanners, belt / extra-round ammunition price adjustments,
-  matching cyberware grades, removal Stress, betaware unavailable to starting characters.
-
-- **Remainders from the 0.6.1 fixes (2026-09-24):** vehicles adapted for rigger control (SR3 p.134, from #167);
-  a rigger's Control Pool dodge against Handling and Control Pool dice on a vehicle's Damage Resistance Test
-  (p.149, from #168); spare clips that fit one gun only (p.281, from #173).
-
-Each needs its own item if the maintainer wants it built; several (SINs, fencing, permits, credsticks) are a small
-feature set on their own. They are features, so they are built on branches, not in a 0.6.x bug-fix release.
 
 ## 226. Pain Resistance against pain itself — **found in the 0.7.0 rules check, 2026-10-18**
 
@@ -284,6 +257,41 @@ weapon, an explosion. **The maintainer's call** whether and how — then the boo
 
 - M&M's **Cyberarm Gyromount** (cyberware, its own rules) and **vehicle gyro gear** — not modelled.
 - Live: `packs:install` + full restart after merge (Foundry closed), and the shotgun-shot smartlink row (TESTING §40, TODO 57's boxes).
+
+## 369. Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)
+
+Ritual sorcery (MitS pp.34-37); spell, spirit, power and sustaining foci as items with rating effects (today only
+a `focus` flag on sustained spells, `isFocus` on melee weapons and the bonding Karma prices); elemental services
+(Aid Sorcery, Aid Study, Spell Sustaining, Physical, Remote); conjuring library, circle and materials. Features, on a branch.
+
+## 370. Spellcasting gaps — remainder of [#176](TODO-DONE.md#176) (provisional number)
+
+Several spells in one action (+2 Drain each); Spell Defense subjects and range (today declared per turn in
+`SR3ECombat.js`, unrestricted); detection spells rolled by the GM. Features, on a branch.
+
+## 371. Astral projection and nature-spirit domains — remainder of [#176](TODO-DONE.md#176) (provisional number)
+
+Astral projection as an Exclusive Complex Action, 1 Essence per hour, astral movement; nature-spirit domain
+(today only a label in `nature-spirits.mjs`) and the sunrise/sunset return. Features, on a branch.
+
+## 372. Matrix: Hacking Pool cap and restrictions, Tar Pit IC — remainder of [#176](TODO-DONE.md#176) (provisional number)
+
+The Hacking Pool cap (`hacking-pool.mjs` derives the pool, no cap); its restrictions beyond black IC; Tar Pit IC
+(only Tar Baby is built; Tar Pit is a comment in `orthodox-sheaf.mjs`). Features, on a branch.
+
+## 373. Combat: movement, perception, grenades, laser range, rigger Control Pool — remainder of [#176](TODO-DONE.md#176) (provisional number)
+
+Movement rates; the Change Position test; Shift Perception; laser-sight range and weather (only the −1 is built);
+grenade timing (next Combat Phase); minigrenade arming (`mini-grenade.mjs` has loading and blast); the optional
+grenade damage rule; a rigger's Control Pool dodge against Handling and Control Pool dice on a vehicle's Damage
+Resistance Test (p.149, from #168). Check each page against the PDF first. Features, on a branch.
+
+## 374. Street: fines, permits, SINs, fencing, scanners, ware grades — remainder of [#176](TODO-DONE.md#176) (provisional number)
+
+The Local Fines table; permits (5% / 10% cost, the test; `legality.mjs` only warns); SINs and credsticks; fake IDs;
+fencing; weapon (MAD) and cyberware scanners against Concealability; belt and extra-round ammunition price
+adjustments (belt Availability is built); matching cyberware grades beyond the mismatch warning; removal Stress;
+betaware unavailable to starting characters. A small feature set — features, on a branch.
 
 ### 🪄 Spells & drugs
 
@@ -1487,7 +1495,7 @@ within the blast radius. All of it stays draggable and deletable (the stats stay
 ethos). Opened from the sidebar with no grenade, it keeps working as today. Put the
 scene-to-metres conversion and the wall clipping in a pure module under `scripts/data/` so they can
 be tested. Decide with the maintainer which wall types count (doors, windows, terrain walls).
-Related: "chunky-salsa wall strength" in [#176](#176). The tool has walls but no barrier ratings.
+Related: "chunky-salsa wall strength" in [#176](TODO-DONE.md#176). The tool has walls but no barrier ratings.
 
 ## 209. Barrier Ratings on map walls, and blasts that open ½-metre holes — **requested 2026-10-11**
 
@@ -1520,7 +1528,7 @@ afterwards. Wanted:
   line of sight through (it should, as walls are just gone there).
 
 Related: [#204](#204) (Chunky Salsa reads map walls) and "chunky-salsa wall strength" in
-[#176](#176). This is a feature, so it goes on a branch.
+[#176](TODO-DONE.md#176). This is a feature, so it goes on a branch.
 
 **Shooting a barrier — added 2026-10-18 from the 0.7.0 rules check** (`rules/weapons.md#94`, `#95`, `#97`).
 The weapon flow has no barrier target at all; the only barrier code is the GM's 🧱 Barrier Damage calculator

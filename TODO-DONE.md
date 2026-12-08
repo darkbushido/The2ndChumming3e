@@ -8233,7 +8233,7 @@ Ledger: `combat.md` #124, `healing.md` #29.
 
 **Done 2026-09-24:** `scripts/data/rigging.mjs` — +2 Reaction per VCR level, Control Pool = Reaction + 2 × VCR
 (0 without a rig), capped per test at the skill; the chase no longer gives unrigged drivers a pool.
-"Adapted for rigger control" moves to [#176](TODO.md#176).
+"Adapted for rigger control" moves to [#176](#176).
 
 - VCR adds **+1** Reaction per level to initiative (`SR3EActor.js` two VCR branches); SR3 p.301 says **+2** and +1D6.
 - Control Pool is the Vehicle Skill rating in this system (comment at `SR3EActor.js:2243`); p.44 says Reaction
@@ -8246,7 +8246,7 @@ Ledger: `combat.md` #152-153.
 
 **Done 2026-09-24:** `SR3EItem.vehicleTargetDamage` (round down, Light no effect, AV halves armour on the soak
 card) and `sensorGunneryDice`. The vehicle dodge and Control Pool on vehicle soaks (#157 in the ledger) move to
-[#176](TODO.md#176) — they were "not implemented", not divergences.
+[#176](#176) — they were "not implemented", not divergences.
 
 - Sensor-enhanced gunnery: the code subtracts the Sensor rating from the target's Signature (`SR3EItem.js:1800`);
   p.152 rolls Gunnery + **half the Sensor rating as dice**.
@@ -8295,7 +8295,7 @@ guide agree. Ledger: `spellcasting.md` #66.
 
 **Done 2026-09-24:** belts at (Quickness × 2); the maintainer chose to enforce gun class (`gunClass` on
 ammunition, stated on first load); the guide states the lost-rounds ruling as a house block. Per-gun spare
-clips move to [#176](TODO.md#176).
+clips move to [#176](#176).
 
 - Belt-fed loose rounds load at Quickness per Complex Action (`ammo-stock.mjs` `each`); the Ammo Reloading Table
   says **Quickness × 2** (`reloading.md` #22, #43).
@@ -8328,6 +8328,17 @@ prints (read with `pdftotext -raw`/`-table`, which keep the row). The audit comp
 - `sources.md`: "Sympathetic link → Material link (MitS p.34-36)" — the Material Link passage is on p.37.
 - `awakened-primer.md`: the mage description ("a discipline of formulae and elements") is the hermetic text on
   p.158, not pp.163-165; the "Land of Promise in Sperethiel" gloss is not on p.321.
+
+## 176. ✅ Rules check 0.6.1 — Rules the guides state that the code does not implement — **DONE 2026-12-08, split into #369–#374**
+
+Triaged against the code on 2026-12-08. **Built since 0.6.1:** the Object Resistance Table, the Spell Pool cap (#123),
+limited spells (#223), willing targets (#191), touch-range spells, the missing spirit types, black IC (#128/#120),
+tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality Codes, Concealability searches,
+rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
+time [#229](TODO.md#229), detection range [#230](TODO.md#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
+walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](TODO.md#370)
+spellcasting, [#371](TODO.md#371) astral and nature spirits, [#372](TODO.md#372) Matrix, [#373](TODO.md#373) combat, [#374](TODO.md#374) street.
+Source list: `audit/rules-check-0.6.1.md`.
 
 ## 177. ✅ Astral damage: a dual being's natural armour reduces the Power — **found fixing #132, 2026-09-26** · fixed `e3e5b0cc`
 
