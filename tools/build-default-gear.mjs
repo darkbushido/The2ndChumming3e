@@ -125,7 +125,7 @@ const NAME_FIXES = [[/\bHosptial\b/g, 'Hospital'], [/\bApparartus\b/g, 'Apparatu
 /** The generator's "specify" (`->`) and credstick (`>>`) markers off a name, spaces tidied, slips fixed. */
 export const cleanName = s => NAME_FIXES.reduce((n, [re, to]) => n.replace(re, to),
   String(s ?? '').replace(/\s*(->|>>)\s*$/, '').replace(/\s+/g, ' ').trim());
-export const normName  = s => cleanName(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+export const normName  = s => cleanName(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 /** The book a `BookPage` names first (`sr2.281,fof.51` → `sr2`); `sta2` is the registry's `sota2`. */
 /**

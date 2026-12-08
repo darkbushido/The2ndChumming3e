@@ -163,7 +163,7 @@ export async function run(t) {
     'Secure Long Coat': 'armor-coat', 'Lined Coat': 'armor-coat', 'Armor Vest': 'armor-vest', 'Secure Ultra-Vest': 'armor-vest',
     'Armor Jacket': 'armor-jacket', 'Camo Jacket (Snow)': 'armor-jacket', 'Armante "Executive Suite" Tux': 'armor-jacket',
     'Camo Full Suit (Urban)': 'armor-suit', 'Victory "Industrious" Coverall': 'armor-suit', 'Real Leather Pants': 'armor-pants',
-    'Zoe "Futura" Slacks': 'armor-pants', 'Form-fitting Shirt': 'armor-shirt', 'Ordinary Clothing': 'armor-shirt',
+    'Zoé "Futura" Slacks': 'armor-pants', 'Form-fitting Shirt': 'armor-shirt', 'Ordinary Clothing': 'armor-shirt',
     'Heavy Military Armor': 'armor-plate', 'Diving Armor': 'armor-plate', 'Military Helmet': 'armor-helmet',
     'Victory "Industrious" Hardhat': 'armor-helmet', 'Riot Shield, Small': 'armor-shield', 'Geck Tape Gloves': 'armor-gloves',
     'Forearm Guards': 'armor-gloves', 'Armante "Starlight" Dress': 'armor-dress', 'Armante "Ancien" Shawl': 'armor-dress',

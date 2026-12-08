@@ -9,7 +9,7 @@ nav_order: 6
 # Armour
 {: .no_toc }
 
-Armour in the system's compendium packs. 128 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
+Armour in the system's compendium packs. 123 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
 
 | Name | Ballistic | Impact | Conceal | Weight | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -131,13 +131,8 @@ Armour in the system's compendium packs. 128 entries, generated from the packs; 
 | Victory "Wild Hunt" Fatigues | 2 | 0 | 10 | 2 | 2/24hrs | 500¥ | CC p.49 |  |
 | Victory "Wild Hunt" Hvy Armor | 4 | 0 | 10 | 3 | 4/24hrs | 600¥ | CC p.49 |  |
 | Victory "Wild Hunt" Lgt Armor | 1 | 0 | 12 | 1 | 4/24hrs | 400¥ | CC p.49 |  |
-| Zoe "Futura" Blazer | 2 | 1 | 13 | 1.5 | 4/48hrs | 2,500¥ | CC p.49 |  |
-| Zoe "Futura" Slacks | 1 | 1 | 13 | 1 | 4/48hrs | 1,500¥ | CC p.49 |  |
-| Zoe "Futura" Sweater | 2 | 1 | 13 | 1.5 | 4/48hrs | 1,000¥ | CC p.49 |  |
-| Zoe "Heritage" Cultural | 4 | 2 | 12 | 1.5 | 10/2months | 10,000¥ | CC p.49 |  |
-| Zoe "Second Skin" Bodysuit | 2 | 2 | 15 | 0.25 | 10/1month | 5,000¥ | CC p.49 |  |
-| Zo� "Futura" Blazer | 2 | 1 | 13 | 1.5 | 4/48hrs | 2,500¥ | CC p.49 |  |
-| Zo� "Futura" Slacks | 1 | 1 | 13 | 1 | 4/48hrs | 1,500¥ | CC p.49 |  |
-| Zo� "Futura" Sweater | 2 | 1 | 13 | 1.5 | 4/48hrs | 1,000¥ | CC p.49 |  |
-| Zo� "Heritage" Cultural | 4 | 2 | 12 | 1.5 | 10/2months | 10,000¥ | CC p.49 |  |
-| Zo� "Second Skin" Bodysuit | 2 | 2 | 15 | 0.25 | 10/1month | 5,000¥ | CC p.49 |  |
+| Zoé "Futura" Blazer | 2 | 1 | 13 | 1.5 | 4/48hrs | 2,500¥ | CC p.49 |  |
+| Zoé "Futura" Slacks | 1 | 1 | 13 | 1 | 4/48hrs | 1,500¥ | CC p.49 |  |
+| Zoé "Futura" Sweater | 2 | 1 | 13 | 1.5 | 4/48hrs | 1,000¥ | CC p.49 |  |
+| Zoé "Heritage" Cultural | 4 | 2 | 12 | 1.5 | 10/2months | 10,000¥ | CC p.49 |  |
+| Zoé "Second Skin" Bodysuit | 2 | 2 | 15 | 0.25 | 10/1month | 5,000¥ | CC p.49 |  |
