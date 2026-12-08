@@ -35,8 +35,7 @@ export const PICTURES = new Set([
   'victory-industrious-coverall', 'victory-industrious-hardhat', 'victory-industrious-jumpsuit',
   'victory-industrious-winter', 'victory-rapid-transit-helmet', 'victory-rapid-transit-hvy-j',
   'victory-rapid-transit-lgt-j', 'victory-wild-hunt-cjacket', 'victory-wild-hunt-cjumpsuit', 'victory-wild-hunt-cvest',
-  'victory-wild-hunt-fatigues', 'victory-wild-hunt-hvy-armor', 'victory-wild-hunt-lgt-armor', 'zo-futura-blazer',
-  'zo-futura-slacks', 'zo-futura-sweater', 'zo-heritage-cultural', 'zo-second-skin-bodysuit', 'zoe-futura-blazer',
+  'victory-wild-hunt-fatigues', 'victory-wild-hunt-hvy-armor', 'victory-wild-hunt-lgt-armor', 'zoe-futura-blazer',
   'zoe-futura-slacks', 'zoe-futura-sweater', 'zoe-heritage-cultural', 'zoe-second-skin-bodysuit',
 ]);
 

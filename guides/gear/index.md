@@ -17,7 +17,7 @@ Every piece of gear in the system's compendium packs, one page per family — it
 | [Projectile & Thrown Weapons](projectiles/) | 61 |
 | [Ammunition](ammunition/) | 412 |
 | [Weapon Accessories & Mods](weapon-mods/) | 66 |
-| [Armour](armor/) | 128 |
+| [Armour](armor/) | 123 |
 | [Cyberware](cyberware/) | 371 |
 | [Bioware](bioware/) | 70 |
 | [Drugs & Toxins](drugs/) | 46 |

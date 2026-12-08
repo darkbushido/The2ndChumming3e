@@ -34,6 +34,7 @@ import { Ledger } from './data/ledger.mjs';
 import { knownRating } from './data/item-rating.mjs';
 import { AmmoStock } from './data/ammo-stock.mjs';
 import { restockImage, restockActorImage } from './data/item-icons.mjs';
+import { ZoeArmor } from './data/zoe-armor.mjs';
 import { ImplantIcons } from './data/implant-icons.mjs';
 import { FirearmIcons } from './data/firearm-icons.mjs';
 import { DrugIcons } from './data/drug-icons.mjs';
@@ -1071,6 +1072,19 @@ const MIGRATIONS = [
      */
     fixItem: item => ((item.type === 'firearm' || item.type === 'vehicleweapon') && restockImage(item)
       ? { img: restockImage(item) } : null),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Zoé armour is spelled as printed, and its duplicate pack entries are one (CC p.49)',
+    /**
+     * Rule in `ZoeArmor` (`scripts/data/zoe-armor.mjs`, pure, tested).
+     *
+     * ⚠ **This OVERWRITES, and argues for it:** only the "Zoe" / U+FFFD prefix of an armour named for one of the three
+     * Zoé lines (the rest of a name is kept), a picture path that no longer exists, and a compendium source naming a
+     * deleted entry. World items, actors and unlinked tokens. Idempotent.
+     */
+    fixItem: item => ZoeArmor.fixItem(item),
   },
 ];
 
