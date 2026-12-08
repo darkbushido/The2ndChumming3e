@@ -4424,3 +4424,10 @@ Throwing Knives, Quickness 6, in a started combat.
 - [ ] Aim and fire in one phase, typing 2 into the box without using 🎯: two Take Aim actions and Fire are charged.
 - [ ] A **full-auto** shot and a **grenade** throw both show the Take Aim box; a **melee** attack does not.
 - [ ] ✋ the knives: 3 in hand. Shift-click ✋: 6. Throw until 0: the stack reads put away, and the next throw offers Ready.
+
+## 126. 🔧 Barrel repair reference and smart gear that reaches the shooter (TODO 278, 18)
+**Prerequisites:** reload the client (no restart). A character with a smartgun pistol.
+- [ ] A gun marked for repair (fail a gas-vent removal): **✔ Repaired** pre-fills 50% of the gun's cost and shows a muted line
+      "For reference: a Barrel Extension is 15 DP — 120¥ customised (CC p.74, p.80)". The card says "50% of the gun".
+- [ ] Put **Smart Goggles** in Storage and fire the smartgun: the GM window does NOT pre-tick smart goggles. Take them out: it does.
+- [ ] Install a **Smartlink** into a cyberarm (drop it on the arm's row) and fire: the smartlink row is pre-ticked.

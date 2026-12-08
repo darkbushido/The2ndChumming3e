@@ -4561,6 +4561,13 @@ export const MUTANTS = [
     impl:   gun => Math.round(Number(gun?.system?.cost) || 0),
   },
   {
+    id:     'barrel-reference-at-design-markup',
+    suite:  'mod-removal',
+    ...MODREMOVAL, method: 'repairReference',
+    was:    "the barrel extension's reference priced at the design mark-up (×5) instead of customisation's ×8 (CC p.80) — TODO 278",
+    impl:   part => (part === 'barrel' ? { name: 'Barrel Extension', dp: 15, yen: 75, page: 'CC p.74, p.80' } : null),
+  },
+  {
     id:     'magnification-stacks',
     suite:  'magnification',
     ...MAGNIFY, method: 'best', needsOriginal: '_bestOriginal',
