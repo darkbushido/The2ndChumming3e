@@ -78,8 +78,20 @@ export async function run(t) {
   t.eq('every type colour is distinct', new Set(Object.values(AMMO_TYPE_COLOR)).size, Object.keys(AMMO_TYPE_COLOR).length);
   t.is('ammoVariant leaves a non-bullet alone', ammoVariant('ammo-belt', 'gel'), 'ammo-belt');
   const base = Object.fromEntries(render().map(i => [i.file, i.text]));
-  const swapped = BULLET_ICONS.every(b => Object.entries(AMMO_TYPE_COLOR).every(([type, c]) => base[`${ammoVariant(b, type)}.svg`]?.replaceAll(c, '#ff962d') === base[`${b}.svg`]));
-  t.ok('each tinted variant is its plain icon with only the orange swapped', swapped);
+  // TODO 331: a type colours the TIPS only — one element per bullet shown, everything else untouched.
+  const TIPS = { 'ammo-rounds': 4, 'ammo-rounds-pistol': 3, 'ammo-rounds-smg': 3, 'ammo-rounds-rifle': 3, 'ammo-rounds-shotgun': 3,
+    'ammo-mag': 1, 'ammo-mag-pistol': 1, 'ammo-mag-smg': 1, 'ammo-mag-rifle': 1, 'ammo-mag-shotgun': 1 };
+  const wrong = [];
+  for (const b of BULLET_ICONS) for (const [type, c] of Object.entries(AMMO_TYPE_COLOR)) {
+    const plain = base[`${b}.svg`].split('\n'), tinted = base[`${ammoVariant(b, type)}.svg`]?.split('\n') ?? [];
+    const changed = tinted.filter((l, i) => l !== plain[i]);
+    const painted = tinted.join('\n').split(`fill="${c}"`).length - 1;
+    if (plain.length !== tinted.length || painted !== TIPS[b] || !changed.every(l => l.includes(`fill="${c}"`))) wrong.push(`${b} ${type}`);
+  }
+  t.eq('a tinted variant paints only its bullet tips', wrong, []);
+  const gel = base['ammo-rounds-rifle-gel.svg'];
+  t.is('a tinted rifle round keeps its three orange cases', gel.split('fill="#ff962d"').length - 1, 3);
+  t.ok('no tip marker is left in any drawing', Object.values(base).every(text => !text.includes('{{')));
 
   t.is('a 16-round clip is a pistol magazine', ammo({ loadMechanism: 'c', countedIn: 'reloads' }, '16-Rnd Clip (Regular)'), I('ammo-mag-pistol'));
   t.is('a 14-round clip is a rifle magazine, in its type colour', ammo({ loadMechanism: 'c', countedIn: 'reloads', ammoType: 'gel' }, '14-Rnd Clip (Gel)'), I('ammo-mag-rifle-gel'));

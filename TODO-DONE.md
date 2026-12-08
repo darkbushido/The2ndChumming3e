@@ -10463,6 +10463,11 @@ TESTING §75 says both "say *Exclusive*", but in the pack neither the name nor `
 sample's printed spell list (SR3 p.67 and the record sheet p.326) — the maintainer's call if the book is unclear —
 then set `limitExclusive` in `tools/data/core-archetypes.mjs`. Tracked by `test.fail` in `tests/e2e/core-archetypes.spec.mjs`.
 
+## 331. ✅ Ammunition: colour only the bullet's tip — remainder of [#178](#178) — **DONE (f209495d; remainder #361)**
+
+A type colour (`AMMO_TYPE_COLOR`) now paints only the tips: loose rounds keep orange cases, a magazine shows its top
+round's tip, a shotgun shell its crimped end. `tests/item-icons.test.mjs` pins the painted elements per icon.
+
 ## 333. ✅ Vehicle art: walk the 0.8.0 migration step — remainder of [#257](#257)
 
 **Done 2026-12-04 (068f0790):** walked live by `tests/e2e/vehicle-art-migration.spec.mjs` without re-stamping the world — the 0.8.0 entry run through `SR3EMigrations._applyToActor` on hand-made pre-0.8.0 copies: the Americar got its art and 2 × 5, the drone and a chosen picture were untouched, a second run wrote nothing. Passed against the test world.

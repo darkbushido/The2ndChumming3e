@@ -65,19 +65,29 @@ ${body.trim()}
 /* ── Ammunition pieces ─────────────────────────────────────────────────────────────────────── */
 
 const A = NEON.ammo;
+/*
+ * The bullet's TIP is the only part an ammunition type colours (TODO 331). These two markers stand where a
+ * tip's paint goes; `paintTips` resolves them. DARK is the plain jacketed bullet of a loose pistol/rifle
+ * round, ORANGE the glowing tip of the box, the magazines and the shells.
+ */
+const DARK_TIP = ' {{tip-dark}}', ORANGE_TIP = ' {{tip-orange}}';
+const paintTips = (text, color) => text
+  .replaceAll(DARK_TIP, color ? ` ${lit(color)}` : '')
+  .replaceAll(ORANGE_TIP, ` ${lit(color ?? A)}`);
 /** A straight-walled round (pistol, SMG): bullet `bh` tall on a case `ch` tall, bottom at `y`. */
 const round = (x, y, w, ch, bh) =>
   `<rect x="${x}" y="${y - ch}" width="${w}" height="${ch}" ${lit(A)}/>
-<path d="M${x} ${y - ch} V${y - ch - bh * 0.45} Q${x} ${y - ch - bh} ${x + w / 2} ${y - ch - bh} Q${x + w} ${y - ch - bh} ${x + w} ${y - ch - bh * 0.45} V${y - ch} Z"/>
+<path d="M${x} ${y - ch} V${y - ch - bh * 0.45} Q${x} ${y - ch - bh} ${x + w / 2} ${y - ch - bh} Q${x + w} ${y - ch - bh} ${x + w} ${y - ch - bh * 0.45} V${y - ch} Z"${DARK_TIP}/>
 <rect x="${x - 1}" y="${y - 4}" width="${w + 2}" height="4" ${hole}/>`;
 /** A bottlenecked rifle round, bottom at `y`. */
 const rifleRound = (x, y) =>
   `<path d="M${x} ${y} V${y - 42} L${x + 4} ${y - 50} V${y - 54} H${x + 12} V${y - 50} L${x + 16} ${y - 42} V${y} Z" ${lit(A)}/>
-<path d="M${x + 4} ${y - 54} V${y - 62} Q${x + 8} ${y - 78} ${x + 12} ${y - 62} V${y - 54} Z"/>
+<path d="M${x + 4} ${y - 54} V${y - 62} Q${x + 8} ${y - 78} ${x + 12} ${y - 62} V${y - 54} Z"${DARK_TIP}/>
 <rect x="${x - 1}" y="${y - 4}" width="18" height="4" ${hole}/>`;
 /** A shotgun shell: glowing hull, dark brass head, crimp lines. */
 const shell = (x, y, w = 20) =>
   `<rect x="${x}" y="${y - 58}" width="${w}" height="46" rx="3" ${lit(A)}/>
+<rect x="${x}" y="${y - 58}" width="${w}" height="14" rx="3"${ORANGE_TIP}/>
 <path d="M${x + 3} ${y - 52} H${x + w - 3}" stroke="${HOLE}" stroke-width="2" fill="none"/>
 <rect x="${x - 1}" y="${y - 14}" width="${w + 2}" height="14" rx="1"/>`;
 /** A box magazine at (x, y) w × h, tilted `tilt`°, with the top round showing. */
@@ -86,7 +96,7 @@ const mag = (x, y, w, h, tilt = 0, top = '') =>
 <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>
 <rect x="${x - 3}" y="${y + h - 8}" width="${w + 6}" height="10" rx="2"/>
 ${[0.35, 0.55, 0.75].map(f => `<circle cx="${x + w / 2}" cy="${y + h * f}" r="2.5" ${hole}/>`).join('')}
-${top || `<path d="M${x + 4} ${y} V${y - 6} Q${x + w / 2} ${y - 18} ${x + w - 4} ${y - 6} V${y} Z" ${lit(A)}/>`}
+${top || `<path d="M${x + 4} ${y} V${y - 6} Q${x + w / 2} ${y - 18} ${x + w - 4} ${y - 6} V${y} Z"${ORANGE_TIP}/>`}
 </g>`;
 
 /* ── The icons ─────────────────────────────────────────────────────────────────────────────── */
@@ -96,7 +106,7 @@ export const ICONS = {
   'ammo-rounds': [A, `
 <rect x="22" y="62" width="84" height="38" rx="3"/>
 <rect x="18" y="56" width="92" height="10" rx="2"/>
-${[30, 48, 66, 84].map(x => `<path d="M${x} 56 V46 Q${x + 7} 30 ${x + 14} 46 V56 Z" ${lit(A)}/>`).join('')}
+${[30, 48, 66, 84].map(x => `<path d="M${x} 56 V46 Q${x + 7} 30 ${x + 14} 46 V56 Z"${ORANGE_TIP}/>`).join('')}
 <rect x="40" y="74" width="48" height="14" rx="2" ${hole}/>
 ${caption('rounds')}`],
   'ammo-rounds-pistol': [A, `${[34, 57, 80].map(x => round(x, 96, 14, 24, 18)).join('')}${caption('pistol')}`],
@@ -112,10 +122,10 @@ ${caption('rounds')}`],
 <path d="M44 26 H70 Q74 66 94 94 L72 106 Q50 70 44 26 Z"/>
 <path d="M68 104 L96 90 L100 98 L72 112 Z"/>
 ${[[56, 46], [62, 64], [71, 82]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.5" ${hole}/>`).join('')}
-<path d="M48 26 V20 Q57 6 66 20 V26 Z" ${lit(A)}/>
+<path d="M48 26 V20 Q57 6 66 20 V26 Z"${ORANGE_TIP}/>
 ${caption('rifle')}`],
   'ammo-mag-shotgun': [A, `${mag(44, 36, 40, 64, 0,
-    `<rect x="46" y="24" width="36" height="12" rx="3" ${lit(A)}/><rect x="42" y="24" width="8" height="12" rx="1"/>`)}${caption('shotgun')}`],
+    `<rect x="46" y="24" width="36" height="12" rx="3" ${lit(A)}/><rect x="70" y="24" width="12" height="12" rx="3"${ORANGE_TIP}/><rect x="42" y="24" width="8" height="12" rx="1"/>`)}${caption('shotgun')}`],
 
   /* Ammunition — everything that is not a bullet */
   'ammo-belt': [A, `
@@ -848,11 +858,11 @@ export const VEHICLE_ICONS = {
 
 /** Every icon as `{ file, text }`. */
 export function render() {
-  const files = Object.entries({ ...ICONS, ...FIREARM_ICONS, ...WEAPON_ICONS, ...IMPLANT_ICONS, ...DRUG_ICONS, ...SPELL_ICONS, ...VEHICLE_ICONS }).map(([name, [neon, body]]) => ({ file: `${name}.svg`, text: svg(neon, body) }));
-  // Bullets in a colour per ammunition type (TODO 178): the same drawing with its orange swapped.
+  const files = Object.entries({ ...ICONS, ...FIREARM_ICONS, ...WEAPON_ICONS, ...IMPLANT_ICONS, ...DRUG_ICONS, ...SPELL_ICONS, ...VEHICLE_ICONS }).map(([name, [neon, body]]) => ({ file: `${name}.svg`, text: paintTips(svg(neon, body)) }));
+  // Bullets in a colour per ammunition type (TODO 178): the same drawing with only its tips painted (TODO 331).
   for (const base of BULLET_ICONS) {
     for (const [type, color] of Object.entries(AMMO_TYPE_COLOR)) {
-      files.push({ file: `${ammoVariant(base, type)}.svg`, text: svg(...ICONS[base]).replaceAll(A, color) });
+      files.push({ file: `${ammoVariant(base, type)}.svg`, text: paintTips(svg(...ICONS[base]), color) });
     }
   }
   // Mounted weapons (TODO 332): every firearm class and vehicle-weapon kind × the four mount badges.

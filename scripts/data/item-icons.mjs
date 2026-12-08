@@ -141,7 +141,7 @@ export const CLIP_ROUND_BY_SIZE = { 4: 'pistol', 11: 'pistol', 16: 'pistol', 18:
 const clipRound = name => CLIP_ROUND_BY_SIZE[/^(\d+)-Rnd Clip/i.exec(String(name ?? ''))?.[1]] ?? null;
 
 /**
- * The colour of a bullet's glowing part by ammunition type (TODO 178) — regular stays the base orange.
+ * The colour of a bullet's TIP by ammunition type (TODO 178, 331) — regular keeps the plain drawing.
  * Only bullets are tinted: an arrow, a mini-grenade or a mine is what it is, whatever its type.
  */
 export const AMMO_TYPE_COLOR = {
