@@ -98,7 +98,8 @@
                 "value": 1,
                 "perRating": true
               }
-            ]
+            ],
+            "mount": "Barrel"
           },
           "flags": {
             "The2ndChumming3e": {

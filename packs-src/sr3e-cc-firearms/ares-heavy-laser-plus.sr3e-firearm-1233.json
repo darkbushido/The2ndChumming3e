@@ -44,7 +44,8 @@
                 "perRating": true,
                 "whenDeployed": true
               }
-            ]
+            ],
+            "mount": "Under"
           },
           "flags": {
             "The2ndChumming3e": {

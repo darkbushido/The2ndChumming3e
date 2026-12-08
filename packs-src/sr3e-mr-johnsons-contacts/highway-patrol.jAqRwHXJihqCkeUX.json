@@ -454,7 +454,8 @@
                   "value": 1,
                   "perRating": false
                 }
-              ]
+              ],
+              "mount": "Top/Under"
             },
             "flags": {
               "The2ndChumming3e": {

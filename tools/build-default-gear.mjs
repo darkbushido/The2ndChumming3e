@@ -55,6 +55,7 @@ import { ModFor } from '../scripts/data/mod-for.mjs';
 import { replaceFamilies } from './lib/collapsed-mods.mjs';
 import { fillLegality } from './lib/legality-fill.mjs';
 import { ModEffects } from '../scripts/data/mod-effects.mjs';
+import { ItemMods } from '../scripts/data/item-mods.mjs';
 import { WeaponDescriptions } from '../scripts/data/weapon-descriptions.mjs';
 import { ModDescriptions } from '../scripts/data/mod-descriptions.mjs';
 
@@ -637,11 +638,14 @@ export async function plan(manifest, shippedNames) {
   for (const [, g] of byPack) for (const d of g.docs) {
     const delta = ModEffects.fillDelta(d);
     if (delta) for (const [path, value] of Object.entries(delta)) setPath(d, path, value);
+    // The book's Mount column into the `mount` field (TODO 259) — blanks only, after the description is written below.
     // What each weapon accessory does at the table and in this system (TODO 320).
     if (d.system && 'description' in d.system) d.system.description = ModDescriptions.withNote(d);
     // What each weapon, round and grenade is and does (0.9.2): fills a blank description only.
     const w = WeaponDescriptions.fixItem(d);
     if (w) d.system.description = w['system.description'];
+    const mount = ItemMods.mountFill(d);
+    if (mount) d.system.mount = mount;
   }
   report.written = {};
   for (const [, g] of byPack) for (const d of g.docs) bump(report.written, `${g.book} ${d.type}`);

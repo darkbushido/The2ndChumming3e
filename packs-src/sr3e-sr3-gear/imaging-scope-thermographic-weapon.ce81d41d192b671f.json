@@ -25,7 +25,8 @@
       "bookPage": "sr3.282",
       "description": "<p><strong>Mount:</strong> Top</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (SR3 p.280): A scope with thermographic vision for its user. Top mount, Concealability −2.</p><p><strong>In this system:</strong> Automated: takes its mount. By hand: the GM treats the shooter as having thermographic vision for the visibility modifiers.</p></div>",
       "modFor": "weapon",
-      "legality": "Legal"
+      "legality": "Legal",
+      "mount": "Top/Under"
     }
   },
   "embedded": {}
