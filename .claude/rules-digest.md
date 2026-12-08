@@ -8,13 +8,13 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 - `adept-powers.md` bcdbb99bf97b
 - `chat-cards.md` 780db0c02726
-- `combat-resolution.md` 0d4ae6a07ad9
+- `combat-resolution.md` 6ed3de9f0828
 - `data-model.md` de93bff7c4f2
 - `dice-and-defaulting.md` a75e4d4a2759
 - `drugs-and-healing.md` 442627285d0e
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` cac57ed6e24b
-- `initiative-and-vehicles.md` 47c80cc2afb5
+- `initiative-and-vehicles.md` 47ab7e1353d9
 - `karma-and-economy.md` 6e10938cf75e
 - `magic.md` f3e69dced9fa
 - `matrix.md` 358d22b11e2d
@@ -80,7 +80,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 ## initiative-and-vehicles
 - **Initiative** — SR3 p.103-104, MDF p.10, MITS p.58, SR3 p.301, SR3 p.140, SR3 p.154, SR3 p.156, SR3 p.306, SR3 p.156-157, SR3 p.137, SR3 p.92, SR3 p.157, SR3 p.136 — scripts/data/round-queue.mjs, data/drone-network.mjs, SR3EDroneNetwork.js
-- **Action economy — the action ledger — TODO 48** — SR3 p.105-108, SR3 p.107, SR3 p.112, SR3 p.113, SR3 p.282, CC p.34 — scripts/data/action-economy.mjs, scripts/SR3EActionLedger.js, ready-weapon.mjs, tools/fill-weapon-hands.mjs, tools/fill-weapon-accessories.mjs
+- **Action economy — the action ledger — TODO 48** — SR3 p.105-108, SR3 p.107, SR3 p.112, SR3 p.113, SR3 p.282, CC p.34 — scripts/data/action-economy.mjs, scripts/SR3EActionLedger.js, ready-weapon.mjs, take-aim.mjs, tools/fill-weapon-hands.mjs, tools/fill-weapon-accessories.mjs
 - **GM tools — Rollable Tables sidebar** — SR3 p.119, SR3 p.124-125 — scripts/data/barrier.mjs
 - **Driving Test — runDrivingTest** — SR3 p.134, SR3 p.135, SR3 p.141-146, SR3 p.44, SR3 p.147, SR3 p.141, SR3 p.306, SR3 p.148 — scripts/data/rigging.mjs
 - **Chase quarry & auto-distance  (SR3EVehicleChase.js)** — *(no citation: not audited)* — SR3EVehicleChase.js
