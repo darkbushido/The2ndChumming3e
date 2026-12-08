@@ -474,7 +474,10 @@ export function gyroOffset(state = {}, gyroLeft = 0) {
 export function guessGearModifiers(actor, weapon) {
   const gunIsSmart = WeaponAccessories.flag(weapon, 'smartgun');
 
-  const hasItem = re => (actor?.items ?? []).some(i => re.test(String(i.name ?? '').toLowerCase()));
+  // Only what reaches the shooter (TODO 18): installed cyberware — built into a limb too (`CyberCapacity.flatten`) — and gear
+  // carried, never anything in Storage (`ItemMods.passesToActor`). Goggles packed away give no −1.
+  const reaching = [...CyberCapacity.flatten(actor?.items ?? [])].filter(i => ItemMods.passesToActor(i));
+  const hasItem = re => reaching.some(i => re.test(String(i.name ?? '').toLowerCase()));
 
   // Cyberware/bioware smartlink — only counts with a smart-equipped weapon.
   const hasSmartlink = hasItem(/smart\s*(gun\s*)?link|smartlink/);

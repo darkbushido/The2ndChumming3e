@@ -17,6 +17,16 @@ export const name = 'laser-smartlink';
 const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 
 export async function run(t) {
+  /* ── TODO 18: the shooter's side reads only what reaches them ──────────────── */
+  const smartGun = { type: 'firearm', name: 'Smart pistol', system: { category: 'HPist', smartgun: true } };
+  const stored = { type: 'gear', name: 'Smart Goggles', flags: { The2ndChumming3e: { stored: true } } };
+  t.is('smart goggles in Storage give no −1 (TODO 18)', guessGearModifiers({ items: [stored] }, smartGun).smartGoggles, false);
+  t.is('…carried, they do', guessGearModifiers({ items: [{ type: 'gear', name: 'Smart Goggles' }] }, smartGun).smartGoggles, true);
+  const arm = { type: 'cyberware', id: 'arm', name: 'Cyberarm', system: { installed: [{ _id: 'sl', type: 'cyberware', name: 'Smartlink' }] } };
+  t.is('a smartlink built into a cyberarm counts (TODO 18)', guessGearModifiers({ items: [arm] }, smartGun).smartlink, true);
+  const storedArm = { ...arm, flags: { The2ndChumming3e: { stored: true } } };
+  t.is('…not while the arm is in Storage', guessGearModifiers({ items: [storedArm] }, smartGun).smartlink, false);
+
   /* ── The TN window: never both ─────────────────────────────────────────────── */
   t.eq('ticking the laser sight unticks every smartlink-system row', exclusiveGear('laserSight'), ['smartlink', 'smartlinkShot', 'smartGoggles']);
   t.eq('…and ticking a smart row unticks the laser and the other two smart rows', SMART_ROWS.map(exclusiveGear),

@@ -228,6 +228,18 @@ export const ItemMods = {
    * The weapon mounts a mod can go on, from `system.mount`, else the description's "Mount: Top/Under" (the generated
    * accessories carry it there, TODO 259). Only `MOUNTS` count; anything else (Hand, Tripod, NA) is [].
    */
+  /**
+   * The `system.mount` to fill on a pack's weapon mod (TODO 259), or null — blank fields only, gear only. The book's Mount
+   * column as the description's "Mount:" line carries it ("Top/Under", "Barrel", "Internal", "NA" …); imaging scopes and the
+   * rangefinder "Top/Under" whatever the line says (ruling Q3). Filling never changes what `mountsOf` reads.
+   */
+  mountFill(mod) {
+    if (mod?.type !== 'gear' || String(mod?.system?.mount ?? '').trim()) return null;
+    if (TOP_OR_UNDER.test(baseNameOf(mod))) return 'Top/Under';
+    const raw = /Mount:\s*(?:<\/strong>)?\s*([^<\n]+)/i.exec(String(mod?.system?.description ?? ''))?.[1]?.trim() ?? '';
+    return raw || null;
+  },
+
   mountsOf(mod) {
     // Imaging scopes and the rangefinder go top OR under (the maintainer, 2026-11-07, mods ruling Q3: CC p.82's "Mount: Top or
     // under" over SR3 p.280's "may only be top-mounted" and the packs' "Top"). Top is still tried first.

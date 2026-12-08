@@ -980,7 +980,8 @@
                   "value": 1,
                   "perRating": false
                 }
-              ]
+              ],
+              "mount": "Top/Under"
             },
             "flags": {
               "The2ndChumming3e": {
@@ -1007,7 +1008,8 @@
                   "value": 1,
                   "perRating": true
                 }
-              ]
+              ],
+              "mount": "Barrel"
             },
             "flags": {
               "The2ndChumming3e": {
@@ -1567,7 +1569,8 @@
                   "value": 1,
                   "perRating": true
                 }
-              ]
+              ],
+              "mount": "Barrel"
             },
             "flags": {
               "The2ndChumming3e": {
@@ -1588,7 +1591,8 @@
               "cost": 0,
               "bookPage": "cc.35",
               "description": "<p><strong>Integral</strong> — built into the gun as printed (\"Gyro Mount (Deluxe)\"). The gun's own RC and flags already include it, so its change is shown, never added again (TODO 276).</p><p><strong>Mount:</strong> Under</p>",
-              "modifiers": []
+              "modifiers": [],
+              "mount": "Under"
             },
             "flags": {
               "The2ndChumming3e": {

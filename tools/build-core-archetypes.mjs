@@ -25,6 +25,7 @@ import { restockImage, TYPE_ART } from '../scripts/data/item-icons.mjs';
 import { parseSpecialisations } from '../scripts/data/skill-rules.mjs';
 import { CORE_ARCHETYPES } from './data/core-archetypes.mjs';
 import { IntegralMods } from '../scripts/data/integral-mods.mjs';
+import { ItemMods } from '../scripts/data/item-mods.mjs';
 import { WeaponDescriptions } from '../scripts/data/weapon-descriptions.mjs';
 import { ModDescriptions } from '../scripts/data/mod-descriptions.mjs';
 
@@ -246,6 +247,8 @@ function weaponItems(a, it, base) {
       w.system.installed = integral['system.installed'];
       w.flags = { ...(w.flags ?? {}), The2ndChumming3e: { ...(w.flags?.The2ndChumming3e ?? {}), integralDone: true } };
     }
+    // The book's Mount column into each mod's `mount` field (TODO 259, `tools/fill-mod-mounts.mjs`).
+    for (const m of w.system.installed ?? []) { const mount = ItemMods.mountFill(m); if (mount) m.system.mount = mount; }
     // Spare rounds of the loaded type, then each extra type.
     const spare = [{ type: it.loadedType ?? 'regular', rounds: Math.max(0, total - w.system.loadedRounds) }, ...(it.extra ?? []).map(e => ({ type: e.type ?? 'regular', rounds: e.rounds }))]
       .filter(s => s.rounds > 0);

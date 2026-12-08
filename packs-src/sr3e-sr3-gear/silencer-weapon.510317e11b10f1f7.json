@@ -25,7 +25,8 @@
       "bookPage": "sr3.282",
       "description": "<p><strong>Mount:</strong> Barrel</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (SR3 p.281): Muffles single-shot and semi-auto fire (not revolvers): +2 to notice the shot or find the shooter. Barrel mount, Concealability −2.</p><p><strong>In this system:</strong> Automated: takes its weapon mount on the gun's 🔧 list (warned if the mount is already used); price, availability and Legality are tracked. By hand: everything it does at the table — the GM applies it.</p></div>",
       "modFor": "weapon",
-      "legality": "As Weapon"
+      "legality": "As Weapon",
+      "mount": "Barrel"
     }
   },
   "embedded": {}

@@ -11,13 +11,14 @@
  *   - **success** (1+): the vent comes off DESTROYED (not back into the inventory); time = base ÷ successes;
  *   - **failure** (0): the BARREL is destroyed, and the vent with it (the maintainer, 2026-10-27: "the vent should be
  *     destroyed with the barrel") — the gun needs repair (`needsRepair`);
- *   - **repair**: the cost of a barrel extension (the maintainer, 2026-10-27 — CC's design options, pp.74-78). Until CC's
- *     gunsmithing is built (TODO 279) that is taken as **50% of the gun's own cost** (the maintainer, 2026-10-27, an interim
- *     ruling) — pre-filled in the ✔ Repaired dialog, editable.
+ *   - **repair**: **50% of the gun's own cost** (the maintainer, 2026-10-27; KEPT 2026-12-07 after CC was read, TODO 278) —
+ *     pre-filled in the ✔ Repaired dialog, editable. CC's Barrel Extension (15 DP, CC p.74; customised at DP × 8 = 120¥,
+ *     CC p.80) is shown beside it as a reference only — CC prints no repair rule (pp.72-84).
  *   - labour: a gunsmith contact charges 100 / 50 / 25¥ an hour at Level 1 / 2 / 3 (CC p.79); a player character doing the
  *     work charges nothing. The card states the cost; nothing is deducted (offer, never apply).
  */
 import { ModRatings } from './mod-ratings.mjs';
+import { DESIGN_OPTIONS, CUSTOM_MARKUP } from './gunsmithing.mjs';
 
 /** Mods that cannot simply be taken off: `kind|name` → the test. */
 export const PERMANENT = {
@@ -25,12 +26,12 @@ export const PERMANENT = {
 };
 
 /**
- * What a destroyed part costs to put right, as a share of the gun's own cost. The barrel: *"it would cost the same as a
- * barrel extension"*, and *"for now assume its 50% the cost of the gun"* (the maintainer, 2026-10-27) — until CC's
- * gunsmithing (TODO 279) prices a barrel extension properly.
+ * What a destroyed part costs to put right, as a share of the gun's own cost. The barrel: *"for now assume its 50% the cost
+ * of the gun"* (the maintainer, 2026-10-27), kept 2026-12-07 once CC's Barrel Extension was read (TODO 278). `reference` names
+ * the CC design option shown beside it — never the price.
  */
 export const REPAIR = {
-  barrel: { share: 0.5, as: 'a barrel extension (for now 50% of the gun)', page: 'CC pp.74-78; interim ruling, TODO 279' },
+  barrel: { share: 0.5, as: '50% of the gun', page: "the maintainer's ruling, TODO 278", reference: 'barrelExtension' },
 };
 
 /** A gunsmith contact's rate, ¥ an hour, by contact Level · CC p.79. */
@@ -88,6 +89,16 @@ export const ModRemoval = {
     const share = REPAIR[part]?.share;
     if (!Number.isFinite(share)) return null;
     return Math.round(Math.max(0, num(gun?.system?.cost)) * share);
+  },
+
+  /**
+   * The Cannon Companion figure shown beside a repair, for reference only: `{ name, dp, yen, page }` — a Barrel Extension
+   * is 15 DP (CC p.74), customised at DP × 8 (CC p.80) = 120¥. Null for a part with no reference.
+   */
+  repairReference(part = 'barrel') {
+    const opt = DESIGN_OPTIONS[REPAIR[part]?.reference];
+    if (!opt) return null;
+    return { name: opt.name, dp: opt.dp, yen: opt.dp * CUSTOM_MARKUP, page: 'CC p.74, p.80' };
   },
 
   /** The repair record a failed removal leaves on the gun, or null. */

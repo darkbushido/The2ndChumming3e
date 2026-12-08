@@ -44,7 +44,8 @@
                 "value": 1,
                 "perRating": false
               }
-            ]
+            ],
+            "mount": "Top/Under"
           },
           "flags": {
             "The2ndChumming3e": {
@@ -71,7 +72,8 @@
                 "value": 1,
                 "perRating": true
               }
-            ]
+            ],
+            "mount": "Barrel"
           },
           "flags": {
             "The2ndChumming3e": {

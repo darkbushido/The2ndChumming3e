@@ -25,6 +25,11 @@ export async function run(t) {
   t.is('…rounded (a 525¥ gun → 263¥)', ModRemoval.repairCost({ system: { cost: 525 } }), 263);
   t.is('…a gun with no cost: 0', ModRemoval.repairCost({ system: {} }), 0);
   t.is('…an unknown part: null', ModRemoval.repairCost({ system: { cost: 450 } }, 'stock'), null);
+  // TODO 278: CC's Barrel Extension, 15 DP (CC p.74) × 8 (CC p.80) = 120¥ — shown as a reference, never the price.
+  t.is('barrel reference: 15 DP', ModRemoval.repairReference('barrel')?.dp, 15);
+  t.is('barrel reference: 120¥ (DP × 8)', ModRemoval.repairReference('barrel')?.yen, 120);
+  t.is('…an unknown part has none', ModRemoval.repairReference('stock'), null);
+  t.is('the price stays 50% of the gun, not the reference', ModRemoval.repairCost({ system: { cost: 1000 } }), 500);
   t.is('time to a tenth (24 ÷ 7)', ModRemoval.hours(24, 7), 3.4);
   t.eq('contact rates by Level (CC p.79)', CONTACT_RATES, { 1: 100, 2: 50, 3: 25 });
   t.is('labour: 50¥ × 8 h', ModRemoval.labour(50, 8), 400);

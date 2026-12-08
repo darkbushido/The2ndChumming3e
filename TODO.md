@@ -29,22 +29,22 @@ programming calculator ([#322](TODO-DONE.md#322), [#323](TODO-DONE.md#323)), vis
 drone ([#237](TODO-DONE.md#237)). **Before the release:** the 0.10.0 rules check (TODO 121), release notes for the new
 features, TODO 316's ✅, and the live checks left in [#93](TODO-DONE.md#93).
 
-**Still open from 0.6:** [#47](TODO-DONE.md#47) · [#48](TODO-DONE.md#48) · [#49](#49) · [#18](#18) · [#124](TODO-DONE.md#124) (waiting on the live
+**Still open from 0.6:** [#47](TODO-DONE.md#47) · [#48](TODO-DONE.md#48) · [#49](#49) · [#18](TODO-DONE.md#18) · [#124](TODO-DONE.md#124) (waiting on the live
 check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the maintainer's last release steps).
 
 ## Contents
 
-**78 open.** 287 done — see [TODO-DONE.md](TODO-DONE.md).
+**76 open.** 292 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[282](#282) Vehicle weapons fire with no recoil |
+| 📕 Rules not implemented | [49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[184](#184) Adept powers: a meditating figure with an aura<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[356](#356) Vehicle tokens are about twice the length of their art (provisional number) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
-| 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
+| 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
-| 🗂 Unsorted | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number)<br>[353](#353) Picking a level drops a gear item's "At the table" note (provisional number)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306)<br>[363](#363) The Sling Shot is thrown away when fired (provisional number)<br>[364](#364) A grenade blast does not reduce its damage against vehicles (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number) |
+| 🗂 Unsorted | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number)<br>[353](#353) Picking a level drops a gear item's "At the table" note (provisional number)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306)<br>[363](#363) The Sling Shot is thrown away when fired (provisional number)<br>[364](#364) A grenade blast does not reduce its damage against vehicles (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
@@ -102,7 +102,7 @@ That last row is the one that shows hands are already load-bearing elsewhere: th
 has Logan's paired spurs take 6M to **9M** purely because he has one in each arm. Any hand model has
 to reach cyberware, not just carried weapons.
 
-**The smartlink negation is blocked by [#18](#18).** Smartlink and laser sights are currently
+**The smartlink negation is blocked by [#18](TODO-DONE.md#18).** Smartlink and laser sights are currently
 *guessed* from free-text gear (`guessGearModifiers`), so there is no reliable flag to negate. This
 row cannot be done properly until accessories are structured data.
 
@@ -259,313 +259,6 @@ migration that renames owned copies still carrying the short names.
 **Also found 2026-10-24 (TODO 257):** the **N-C Bergen (tractor)** and **(trailer)** (r3.192) are a road train typed
 **fixedwing**, and the **Vulkan Electronaut** is a minisub typed **ship**. Check both against the R3 rows.
 
-## 266. Every mod says what it is a mod FOR; the armour options become one document each — **requested 2026-10-24**
-
-**Audit 2026-12-02:** Built (b57a8efa, eed4518c; fixes a718187d, 7d8808c6, f6a98d38). Live check left: this item's Test in Foundry list.
-
-Built on `feature/mod-for` (not merged). The maintainer: the same level fix for the armour options #261 missed (their level is a
-BARE trailing number), and every mod names what it attaches to — the truth [#263](TODO-DONE.md#263)'s attach logic will warn on.
-
-**Settled by the maintainer 2026-10-24 (fix commits on main):** ONE "Helmet/Wrist Transceiver (Armor)" (the Cannon Companion's, cc.51, still levelled); the SR3 Transceiver, "Low-light Vision" (CC only) and the two "Mag 38" typos deleted from sr3e-sr3-armor; magnification is a RATING ("Electronic/Optical Magnification (Armor)", rating 3) and the Cannon Companion's duplicates deleted; the truncated "Extended Clip (" is "Extended Clip (Weapon)". Owned copies by the 0.8.0 migration (`scripts/data/name-fixes.mjs`); generator drops: `DROPPED_ARMOR_ROWS`. ONE Thermographic: "Thermo Vision (Armor)" (sr3e-armor-0176, 700¥) — the generated "Therm Vision" is deleted ("there can be only one and it will be Thermo Vision").
-
-**Built:**
-- **Bare-number families collapse** like #261's: `+Signal Locator 1…10`, `+Tracking Signal 1…10`, `+Transceiver Rtg. 1…10` (SR3 and
-  Cannon Companion armour packs), Cannon Companion's `Personal Comm Unit 1…10` (Cyberlimb Mod), Mythic's `Ritual Sorcery Materials - Combat
-  Force 1…10` and the stray `Thermal Dampening Rat[8]MAX` (folded in as level 8). Only the families NAMED in `BARE_LEVELS`
-  (`scripts/data/mod-ratings.mjs`) are levels — "Optical Vis. Mag 3" is magnification (SR3 p.284), "Smart Goggles 1" a model.
-- **Armour is a rated kind** (`armor|Signal Locator`): `ArmorData` gained a nullable `rating`, the sheet a Level dropdown.
-- **`system.modFor`** (`''` | armor | weapon | cyberlimb | vehicle) on gear, cyberware, armour and vehicle mods; the pack name ends in the tag
-  ("Chemical Seal (Armor)", owned copy "Chemical Seal (Armor) [4]"). Rule: `scripts/data/mod-for.mjs`. One helper,
-  `ModRatings.baseName`, is the key every name-keyed lookup uses (level table, families, GEAR_RATINGS, the Johnson import tools).
-- **0.8.0 migration** (the #261 entry, extended) tags owned copies, fills `modFor` only while blank, and renames "+Signal Locator 7" to
-  "Signal Locator (Armor) [7]".
-- Item sheet shows "Mod for: Armor" (an editable select).
-
-**For the maintainer — book findings (SR3 p.284, printed):** Signal Locator 1000¥ x Rating and Tracking Signal 100¥ x Rating match the packs.
-⚠ **Transceiver:** the book prints "Helmet or Wrist Transceiver (2,500¥)" — a flat price, no Rating; the packs carry Rtg. 1-10 at 250¥ x Rating
-(level 10 = 2,500¥). Left as shipped (the table keeps the packs' levels). `+Low-light Vision` (700¥) is not on p.284's list. Two typo documents
-"+Elec./Optical Vis. Mag 38" (sr3-armor) duplicate Magnification 3.
-
-**🧪 Test in Foundry** (full restart — data models gained a field)
-1. The armour compendium has ONE "Signal Locator (Armor)"; its Level dropdown offers 1-10 (cost 1,000¥ x level); the same for Tracking Signal and Transceiver.
-2. Buy "Chemical Seal (Armor)" at level 4 from 🛒: the owned copy reads "Chemical Seal (Armor) [4]"; changing its level keeps "(Armor)".
-3. Migration: an owned 0.7.0 "+Signal Locator 7" on a character becomes "Signal Locator (Armor) [7]" with Mod for: Armor and Level 7 (check a world item and an unlinked token's copy too).
-4. A vehicle mod's sheet shows "Mod for: Vehicle"; a Firearms Accessory shows Weapon; a Cyberlimb Mod Cyberlimb.
-5. The Cannon Companion armour compendium shows "Helmet/Wrist Transceiver (Armor)" (cc.51) with its Level dropdown (1-10, 250¥ x level); sr3e-sr3-armor has no transceiver, no "Low-light Vision" and nothing named "Mag 3x".
-6. Migration: an owned "Transceiver (Armor) [5]" (or the 0.7.0 "+Transceiver Rtg. 5") becomes "Helmet/Wrist Transceiver (Armor) [5]", level 5; one linked to the deleted SR3 document links to the Cannon Companion one.
-7. "Electronic Magnification (Armor)" and "Optical Magnification (Armor)" (both armour packs) show Level 3, at 900¥ and 1,200¥; an owned "Elec. Vis. Mag 3" / "Optical Vis. Mag 38" becomes "Electronic Magnification (Armor) [3]" / "Optical Magnification (Armor) [3]".
-8. The Cannon Companion armour compendium shows ONE "Thermo Vision (Armor)" (700¥) and no "Therm Vision"; an owned "+Therm Vision" / "Therm Vision (Armor)" is renamed to it.
-9. The Cannon Companion gear compendium shows "Extended Clip (Weapon)" (cc.81, 16¥); an owned "Extended Clip ( (Weapon)" is renamed to it.
-
-**Automated 2026-12-03 — `tests/e2e/mod-for.spec.mjs`:** steps 1, 2, 4, 5, 7, 8, 9, and the character-copy renames of 3 and 6–9
-(`ModFor.migrateDelta` on the old data). **Left by hand:** 3's world item and unlinked token, 6's dead-link repoint.
-
-## 276. Mods installed inside the item they modify — weapons first — **requested 2026-10-27**
-
-**Audit 2026-12-02:** Built (a58977d7); §77, §77b–§77g walked (55b451a0). Live check left: §77h–§77o, the APDS half, the Delta eye, Player2 read-only. Part 6 still open.
-
-**The maintainer, 2026-10-27:** "we need a better system for applying weapon mods … it would be nice if the modable systems
-had some way of showing what mods were installed and having their attributes affected by them. This could expand from
-weapons to cyberware, vehicles and drones." Then: "if we were adding a bag I wouldn't want a list in gear of what's in the
-bag, I'd want to open the bag to see what's in there", and "a cybereye with thermal vision [should] add the thermal vision
-attribute to the cybereye, which would then add it to the actor". Branch `claude/quirky-mayer-32wuvg`, off `feature/mods`.
-
-**⚠ Supersedes [#263](TODO-DONE.md#263)'s "a mod is its own item, owned by the actor and pointing at its parent".** A mod lives INSIDE its
-host instead, so it travels with it — another actor, an unlinked token, a sidebar item, a compendium entry — and a deleted
-host takes its mods with it. #263-#265 keep their rules (armour caps, gel packs, vehicle CF); they build on this.
-
-**Decided (design):**
-- **Storage.** A host keeps its mods as full item data in `system.installed` (an array; each entry keeps its `_id`). Not
-  documents. ⚠ Not `system.mods` — cyberware's `mods` is the upstream bonus string. Hosts: firearm, melee, armour,
-  cyberware (`ItemMods.HOST_TYPES`).
-- **Effects are data on the item.** `system.modifiers`, `[{ target, value }]`, from a fixed vocabulary (`ItemMods.TARGETS`):
-  each target says how values combine (`add`; `max` — the highest counts, the "no stacking" ruling for magnification;
-  `any` — on/off) and whether it climbs to the actor. Editable on every item's sheet (the Changes section), so a houseruled
-  mod needs no code.
-- **mod → host → actor.** A host's effective value is its own modifiers plus its mods' (`ItemMods.effective`, 3 levels deep).
-  The actor gets the `toActor` targets from items that pass them up (`ItemMods.passesToActor`): installed cyberware and
-  bioware always, armour only while worn, gear while carried, never anything in Storage, **never a weapon** (the attack asks
-  the gun it fires). Nothing computed is saved; the base fields stay editable.
-- **Warn, never refuse.** A mod for something else (`modFor`, [#266](#266)), or a weapon mount already taken (SR3 p.280,
-  one accessory each on top, barrel, underbarrel; the mount read from `system.mount`, else the description, [#259](#259)).
-
-**Built (first slice):** `scripts/data/item-mods.mjs` (pure, `tests/item-mods.test.mjs`); `scripts/SR3EItemMods.js` (install
-— from the same actor it MOVES, from anywhere else it copies; ⏏ take out to the inventory; 🗑 delete; ✎ open the mod's
-sheet on a temporary item whose `update` writes back into the host); the item sheet's **Installed mods** section (mount,
-changes, drop zone, the effective summary) and **Changes** section; a mod dropped on a host's row on the character sheet
-installs into it (only a mod — tagged or carrying changes — so dragging a gun over a gun still sorts); a 🔧N chip on
-firearm, melee, armour and cyberware rows. Targets wired: **RC** (the fire dialog adds installed RC to the gun's own figure,
-plain or bracketed; a typed total is stored back without it — `IntegralRC.totalComp` / `baseFor`), **smartgun** and **laser
-sight** (`WeaponAccessories.flag`: an installed mod switches it on), **low-light** and **thermographic** vision
-(`detectVision` reads `ItemMods.actorTotals`: "Cybereyes (Thermographic Vision)").
-
-**Built (armour slice, 2026-10-27)** — the maintainer's rulings of 2026-10-27 applied; `scripts/data/armor-mods.mjs` (pure,
-`tests/armor-mods.test.mjs`, mutants `gel-packs-add-five-times`, `rated-mod-availability-per-point`, `gel-packs-count-toward-caps`,
-`hardened-ignores-armor-piercing`):
-- **Armour with mods** — Concealability, weight, cost, Availability, Street Index from the mods' own figures (the level table
-  holds Insulation's −1 per 2 points and +.5 kg a point, CC p.53); shown under Installed mods ("With mods: …") and used by the
-  Concealment view and encumbrance. A rated mod's Availability applies **once per mod**; **Gel Packs ×5 the armour's own price in
-  all, Availability TN ×2 / time ×4**, Concealability halved (round down), weight +25%, outside the caps.
-- **Protections** — `resistChemical` / `resistFire` / `resistCold` / `resistElectric` (Power − per point) and `thermalMasking`
-  (max +8): the targets of the six CC armour modifications (per rating point, `perRating`). Listed under "Currently Worn" and as a
-  note on every soak card for the GM to apply to the right kind of attack — never applied.
-- **Hardened armour** — `system.hardened` (the CC military armour and helmet, CC p.51) or gel packs (unarmoured clothing 1/1). The
-  soak card ANNOUNCES "Deflected (hardened)" when the Power before any burst bonus does not exceed the worn hardened rating; at
-  half vs APDS / anti-vehicle. Personal targets now carry `hardenedPower` like vehicles (`VehicleArmor.deflects`, one comparison).
-- **Gel packs elsewhere** — Combat Pool penalty reads the ratings 50% higher (round down, `poolBallistic`/`poolImpact` in
-  `layeredArmor`); +2 Knockdown TN.
-- **Warnings, never refusals** — host off CC p.52's list (SecureTech, helmet, shield, forearm guards); an SR3 p.284 helmet option on
-  anything but a helmet or security/military armour; one mod over the higher rating, all over B + I (clothing 2 / 2); Thermal
-  Dampening over +8; two gel sets; gel on form-fitting, diving or hardened armour; a hardened or gel body piece layered with another
-  body piece (a helmet or shield is not layering, SR3 p.285).
-- **Pack data** — `scripts/data/mod-effects.mjs` (`MOD_EFFECTS`, `HARDENED_ARMOR`): the RC accessories (gas vents, shock pads,
-  fore grip, hip pad, underbarrel weight, stock — their rating is the RC), external smartguns, laser sights, the six armour
-  modifications, helmet Thermo / Low-light vision; military armour hardened. `tools/fill-mod-effects.mjs` for the hand-kept packs,
-  `tools/build-default-gear.mjs` for the generated ones, the 0.9.0 migration for owned copies — fill blanks only.
-
-**Built (2026-10-27, the maintainer's rulings):**
-- **ONE Gas Vent** — "Gas Vent (Weapon)", Level 1-4 (250 / 450 / 700 / 1,000¥), RC = its level (`perRating`). The roman numeral
-  is a level for the named stem only (`ROMAN_LEVELS` in `mod-ratings.mjs`; Ares Predator II, Smartlink II, Plastic Compound IV …
-  are models). I-III (sr3e-sr3-gear) and IV (sr3e-cc-gear) collapse in the gear builder across packs (`CROSS_PACK_FAMILIES`);
-  the kept document is level I's id; COLLAPSED_SOURCES repoints II/III and IV (across packs); the 0.9.0 migration renames owned
-  copies ("Gas Vent II (Weapon)" → "Gas Vent (Weapon) [2]"). **Level 4 is offered only while the Cannon Companion is on**
-  (`ModRatings.levelsFor` hides a level whose row cites only switched-off books — item sheet and 🛒; a vent already at 4 keeps
-  it). Sweep for other roman-numeral rated families: none (`tests/gas-vent.test.mjs`).
-- **No stock on a rifle** (above) — refused at install, with the reason.
-- **The 🔧 chip's tooltip** (reported live): Foundry's `data-tooltip` listing mount · mod — what it changes, then the totals.
-
-**Built — magnification (2026-10-27):** `magnification` (`max`) and `scripts/data/magnification.mjs` (`tests/magnification.test.mjs`,
-mutants `magnification-stacks`, `magnification-past-short`): the attack pre-sets the Range dropdown to the band shifted toward Short
-by the best device in use — the gun's Imaging Scope (its level), a worn helmet's Electronic / Optical Magnification 3, cybereyes'
-Vision Magnification — never below Short, never stacked (TODO 235's ruling); the dialog names the device, the GM can change the band.
-Pack data for all five (the 0.9.0 migration fills owned copies). ⚠ No shift for a target beyond Extreme (it is off the table, not a
-band) — the maintainer, 2026-10-27: *"I dont like your rule on extreme but lets run with it. for now"*; **kept as is** (mods ruling Q12,
-2026-11-07). Imaging scope + smartlink (SR3 p.280) is still an open question below.
-
-**Still open in this item:**
-1. ~~Magnification~~ — built (above).
-2. ~~Bipod / tripod~~ — built 2026-10-27, then moved by the maintainer's ruling the same day: *"that should be in the GM difficulty
-   screen. if they player isnt stationary they really shouldn't get the benefit of a pod."* A change marked `whenDeployed` never
-   counts in `ItemMods.effective`; `ItemMods.pods(gun)` lists the gun's pods (Bipod RC 2, Tripod RC 6 — their rating, SR3 p.282)
-   and the GM's TN window offers each as "set up — shooter stationary" (tripod: prone or seated). Ticked, its RC goes on this
-   shot's compensation BEFORE the heavy doubling (`SR3EItem.podSaving`: an MMG's 10-round burst, tripod 6 → +20 becomes +8) and
-   the saving comes off the TN. Nothing remembered between shots. Mutant `bipod-counts-without-the-gm`. ⚠ Only where the GM window
-   opens (`gmApprovesTN`): an attack that skips it gets no pod. The gun's own printed bracketed RC (folding stock, integral tripod)
-   is the GM window's "integral accessories" row since 2026-11-07 (item 8 below).
-3. ~~The free-text `accessories`~~ — built 2026-10-27 (step b), the maintainer's rulings of that day: each accessory the text
-   clearly names becomes an installed mod flagged `integral` (`scripts/data/integral-mods.mjs`, `tests/integral-mods.test.mjs`).
-   **Shown, never counted** — it takes its mount and shows in the 🔧 list, tagged "integral", its change in brackets, but
-   `ItemMods.effective` / `pods` skip it (the printed RC, bracketed RC and flags already include it); two printed on one mount
-   share it unwarned (the Ranger Arms SM-3's gas vent and silencer). ⏏ takes the flag off (an ordinary mod again) and ⏏ / 🗑
-   warn that the printed figures still include it — the GM edits. **Packs and owned copies**: `tools/fill-integral-mods.mjs`
-   filled 87 shipped guns (129 accessories, archetypes' and contacts' guns included); the 0.9.0 migration fills owned copies —
-   blanks only (`integralDone` marks a gun filled once). **The text is untouched.** **Clear matches only**: laser sights,
-   smartlinks (internal, no mount), gas vents I-III, stocks, silencer / suppressor, scopes, bipod, tripod, shock pads, fore
-   grip, hip brace, gyro mount; launchers, designators, the heavy barrel and every "either / or" stay text. Mutants
-   `integral-accessory-counted-twice`, `integral-tripod-offered-as-pod`, `integral-mount-clash-warned`, `integral-filled-twice`,
-   `integral-greedy-match`. TESTING.md §77i. ⚠ Packs rebuilt: `npm run packs:install` with Foundry CLOSED.
-4. ~~**Weapon mounts by weapon class**~~ — built 2026-11-07 (the open questions below, Q4-Q7). With it, [#235](TODO-DONE.md#235)'s compatibility list (SR3 pp.276-277, rules check `#194`): revolvers take no
-   silencer or sound suppressor.
-5. ~~Cyberlimbs~~ — built (above; its remainders listed there). **Vehicles and
-   drones** ([#265](TODO-DONE.md#265); their mods stay items on the vehicle actor, which is the container; weapon mounts [#234](TODO-DONE.md#234) are hosts).
-6. Not modelled from the armour rules: Thermal Dampening's Perception / Signature effect and its fade over time (shown only); the
-   SR3 p.284 Respirator / Chemical Seal (12,000¥) options' effects; injection-vector darts against hardened armour (CC p.51).
-7. ✔ **Decided by the maintainer, 2026-10-27:** goggles' and a helmet's vision count on the Visibility Table's
-   CYBERNETIC/ELECTRONIC column (SR3 p.111), with cybereyes — "goggles should count with the cybernetic/electronic vision
-   side". `detectVision` puts every `toActor` vision from an item in `cyber`; `tests/vision.test.mjs` pins a worn helmet there.
-8. **From [#235](TODO-DONE.md#235) (closed 2026-10-27):** ✔ a gun's printed bracketed RC (folding stock, integral tripod) — ruled
-   2026-11-07 (Q13): *"Move bracketed RC to GM's TN window"*. Built: the fire dialog counts the plain figure and only names the
-   bracket; the GM's TN window offers "Integral accessories … in use" beside the pods, worth the bracket less the plain RC
-   (`IntegralRC.extra` / `podEntry` — "2(3)" adds 1, "(6)" adds 6), applied like a pod before the heavy doubling. The old
-   `integralInUse` field is left on the gun, unread. Mutant `integral-rc-whole-bracket`, TESTING.md §77m. Combo scopes: Q11 below.
-
-**Built — the cyberlimb slice (2026-10-27):** `scripts/data/cyber-capacity.mjs` (`tests/cyber-capacity.test.mjs`, mutants
-`eye-mods-never-free`, `cyber-capacity-ignores-grade`, `dni-does-not-stack`):
-- **Capacity hosts** — a cyberlimb holds ECU (M&M p.37 table by limb, obvious / synthetic, a Pair is two; `system.capacity`
-  overrides); an eye / ear replacement holds `.5` Essence of mods free (SR3 p.299; its existing `capacity`). Each built-in
-  device takes its ECU — a new `system.ecu` on cyberware, blank = the M&M p.36 table (`ECU_TABLE`), unknown = warned. The item
-  sheet shows "Holds" / "Takes (ECU)" with the book's figure as placeholder, and the host's mods section "Holds N / M ECU".
-- **Grade** — capacity × the grade's Essence factor and a mod's ECU × its own (the ruling below), so a matched host holds as many
-  mods; a mod of another grade than its host is warned.
-- **Built-in implants reach the character** — `CyberCapacity.flatten` (the items, then each host's installed cyberware/bioware):
-  Essence (`installedEssenceCost` + `nestedEssence`: a limb's built-ins at their own reduced figure, an eye's only over .5),
-  attribute / Reaction / Initiative / skill bonuses, implant armour, dermal armour, the Attribute Boost warning, vision names.
-- **Price** — a device (gear) built into a limb shows its built-in price on the limb: ×4 with Man & Machine off, +50% stacking with
-  a direct neural interface in the limb (`builtInCost`). Shown, not charged.
-- **Built-ins read everywhere else too (step a, 2026-10-27):** the cyber-weapon list (a spur or cybergun built into an arm is
-  offered and armed, its entry linked by the path id `"<limb>.<mod>"`; installing, removing or deleting re-arms through the
-  `updateItem` hook and drops orphaned entries, `CyberWeapons.missingFor` / `orphans`), Stress (a built-in is listed as
-  "X (in limb)" and its Stress written into the limb, `CyberCapacity.locate` / `patched`), the cybersystem slots (a limb's
-  built-ins at their own Essence; an eye's options only over .5, on the eye's entry), the Concealment view, the four VCR finders
-  (`CyberCapacity.findVcr`) and healing's dermal armour. A stored limb's built-ins read as stored.
-- **Triggered augmentations: not applicable.** Adrenal Pump, Pain Editor and the like are bioware organs — never cyberlimb mods —
-  so nothing built in can trigger. A GM who installs one into a limb anyway gets no trigger for it.
-- ⚠ Re-arming makes a fresh weapon entry: a GM's edits to a built-in's old entry are lost when the limb's mods change.
-  ✔ **Accepted for now** (Q17, 2026-11-07) — carrying the edits over is more code than it is worth today.
-- ✔ **Removing a limb with built-ins** (Q14) → answered by the free-Essence ruling below: built-ins that fit the limb's capacity cost
-  no Essence, so they add nothing to the hole — only the limb's own graded Essence does (seen live 2026-10-27: an arm 1.0 holding a
-  datajack .2 and plating .5 left a 1.0 hole — correct). M&M p.147 (PDF 149): "Cyberware that is removed does not restore the
-  character's lost Essence." (The earlier "M&M p.150" was a wrong page.)
-
-**Cyberlimb rulings (the maintainer, 2026-10-27)** — for the cyberlimb slice:
-- **Synthetic limbs:** SR3 p.303's +50% on "any modification" does NOT apply to built-in devices.
-- **Direct neural interface:** its +50% (SR3 p.303) DOES stack on a built-in device's ×4 price.
-- ✔ **Grade** (Q15) → ruled 2026-11-07: **the book's figures for limbs.** A limb's capacity is cut 10% alpha, 20% beta, 25% delta,
-  to the nearest .25 ECU (M&M p.36: reduce "equipment capacity units available in a limb by 10 percent for alphaware…"), so a
-  10-ECU arm holds 9 / 8 / 7.5. `CyberCapacity.ECU_GRADE` / `capacity`; `ecuOf` (a mod's size) stays ungraded. Eyes and ears keep the
-  2026-10-27 ruling (*"a deltaware eye can fix the same number of mods as a normal grade eye"*): their .5 takes the grade's Essence
-  multiplier. Mutant `limb-capacity-by-essence-factor`, TESTING.md §77n.
-- ✔ **Prices in M&M pp.36-39** (Q16) → read 2026-11-07: the packs already hold the book's figures (Cyberskates 1,000¥ / 2,500¥; DNI
-  adaptation 4,500¥, .1 Essence, .25 ECU); `tests/cyber-capacity.test.mjs` now pins them and DNI's +50% on a built-in.
-- ✔ **Free Essence for mods** → ruled 2026-11-07: *"for cyberware, they all should have some "free essence" for mods. if the
-  installed mods fit in that then they are cleanly included. if they have put more mods then fit thats additional essence loss."*
-  Already how it works: a limb's ECU capacity (M&M p.35, "Most additional equipment can be installed in cyberlimbs without Essence
-  cost") and an eye's or ear's .5 (SR3 p.299). ✔ **Follow-up ruled 2026-11-07** (*"Printed Essence; others none"*): a mod past the
-  capacity costs **its own printed Essence**, GM-editable; only limbs, skulls, torsos (`LIMB_ECU`), eyes and ears get free capacity,
-  any other host only through a typed `system.capacity`. Matches the code: `nestedEssence` counts each built-in at its own Essence
-  field, an over-capacity install warns (`installWarnings`), and `kind()` gives no other host capacity. ⚠ M&M p.35 (PDF 37) adds:
-  equipment that interfaces "with other, non-cyber parts of the body … does cost additional Essence" (the asterisked rows of the
-  Equipment Capacity Cost Table) — so the 11 `Cyberlimb Mods` entries with a printed Essence above 0 still cost it inside a limb that
-  has room, as the book prints. ✔ Ruled 2026-11-07: *"Keep the book's Essence"* — nothing to zero.
-
-**Open questions — for the maintainer, before the weapon / vehicle / cyberlimb slices merge** (each is a warning or an editable
-value today; none settled by picking a side):
-- ✔ **Mounts by weapon class** (Q4, Q5) → ruled 2026-11-07: warn on all five, a top-or-under item on a pistol goes on top. SR3 p.276:
-  pistols "can mount one barrel- and one top-mounting" accessory; "Revolvers cannot use silencers or sound suppressers"; "Hold-out
-  pistols cannot mount any accessories"; p.277: "SMGs cannot use silencers, but can use sound suppressers"; "Shotguns cannot mount
-  silencers or sound suppressers". `WeaponAccessories.classWarnings` (a revolver is "(cy)" in its Ammunition, p.276; pistols are
-  LPist/MPist/HPist/VHP — machine pistols are SMG-class). `tests/weapon-class-mods.test.mjs`, mutant `weapon-class-rules-unwarned`,
-  TESTING.md §77l.
-- ✔ **Sport rifles and shotguns** → ruled 2026-11-07: *"SR3 is right Remington 750 and 950 should not take them. so warn."* SR3
-  p.278: "Neither weapon can take underbarrel-mounted accessories"; p.279, the Defiance T-250: "It has no underbarrel mount." So a mod
-  that would go underbarrel on any of the three warns, never refuses (`WeaponAccessories.noUnderbarrel` / `installWarnings`); a
-  top-or-under one goes on top. The ruling also says, in general: *"if SR3 and CC are at odds, CC will usually win"* — here SR3's
-  per-gun line wins over CC p.75's frames. `tests/laser-smartlink.test.mjs`, mutant `remington-underbarrel-unwarned`, TESTING.md §77k.
-- ✔ **Imaging scopes and the rangefinder** (Q3) → ruled 2026-11-07: **Top or Under** (CC p.82, "Mount: Top or under", over SR3
-  p.280's "may only be top-mounted"). `ItemMods.mountsOf` gives every imaging scope and rangefinder Top/Under whatever its text
-  says (a typed `system.mount` still wins); Top is tried first. Mutant `imaging-scope-top-only`.
-- ✔ **Gas vents removable?** → ruled 2026-10-27: not removable, or removal costs something — its own item, [#277](TODO-DONE.md#277).
-- ✔ **Gas Vent level 1 (250¥)** — ruled 2026-10-27: *"cost for gas vent 1, leave it at 250"*. (The weapon-mods audit found only
-  II and III printed in SR3; level 1 keeps that note in its description.)
-- ✔ **Internal smartgun price** (Q10) → ruled 2026-11-07: *"if its listed as an included accessory its assumed to be included in the
-  price. the other places you listed are clearly for after market or new design. if they are adding a smartlink-1 the price goes up by
-  100% if they are adding a smartlink-2 the price goes up by 150%"*. Built: `WeaponAccessories.internalSmartgunCost` — an internal
-  smartgun installed into a gun with its own Cost blank is priced at 100% (smartlink-1, SR3 p.281 "doubles the weapon's cost if
-  installed after manufacturing") or 150% (smartlink-2, M&M p.32 "x150%") of the gun's cost; an `integral` one never. CC p.81's
-  Design Points are for gunsmithing ([#279](TODO-DONE.md#279)). The two items ship since Q22 (below): "Smartgun, internal (Weapon)" in the SR3
-  gear pack and "Smartlink-2 Modification, Internal (Weapon)" in the M&M one, 0¥ and Mount Internal. Mutant `smartlink-2-internal-at-100`.
-- ✔ **Laser sight with a smartlink** → ruled 2026-11-07: *"ok, go with the warn option but you shouldn't be able to apply both"*
-  (SR3 p.281: "Laser sights may not be used with a smartlink system"). Installing one beside the other warns
-  (`WeaponAccessories.installWarnings`); the GM's TN window unticks the other row (`exclusiveGear`); the guess offers only the
-  smart row; `sumModifiers` counts only the better. `tests/laser-smartlink.test.mjs`, mutant `laser-with-smartlink-unwarned`,
-  TESTING.md §77k.
-- ✔ **Imaging scope with a smartlink** (Q2) → ruled 2026-11-07: **warn on install**, either way round (SR3 p.280: imaging scopes "may
-  not be used with smartlink systems"). `WeaponAccessories.installWarnings`; `tests/weapon-class-mods.test.mjs`.
-- ✔ **Stocks on rifles** → ruled 2026-10-27: *"you should not be able to install a stock on a rifle since it has one by default"* —
-  REFUSED (`ItemMods.blocked`, the one refusal; rifles = the Rifles-skill categories). **Shotguns** (Q8) → ruled 2026-11-07: *"the
-  book is clear 'Rifles and shotguns may not have this modification'"* (CC p.83, Stocks) — refused too. Mutant `shotgun-stock-allowed`.
-- ✔ **Fore grip** (Q7) → ruled 2026-11-07: **warn** outside SMGs, assault rifles and shotguns (CC p.34: it "can only be used on
-  submachine guns, assault rifles and shotguns"). `WeaponAccessories.classWarnings`.
-- ✔ **Two integral accessories on one mount** (Q9) → ruled 2026-11-07: **keep it, no warning** — the gun as printed (SR3 p.280:
-  "Integral accessories take up mount locations").
-- ✔ **Combo imaging scopes** (Q11) → ruled 2026-11-07: **one item, its price the sum of its modes**, taking the one top mount (CC p.82:
-  the types "may be combined into one scope"). Not built yet — there is no combo scope document to price.
-- ✔ **Armour rules shown, not applied** (Q18) → ruled 2026-11-07: **keep them as reminders on the card**; the GM applies them (Thermal
-  Dampening's Perception / Signature and its fade, CC pp.51-53; SR3 p.284's Respirator and Chemical Seal; injection darts against
-  hardened armour).
-- ✔ **Turbocharging's Speed cap** (Q19) → ruled 2026-11-07: **keep the warning** (R3R p.126: "Multiply the vehicle's Speed by 1.5";
-  one level is always allowed).
-- ✔ **Passenger seats** (Q20) → ruled 2026-11-07: **`seating` includes the driver**, so passengers = seating − 1 (R3R p.124) — how
-  the Cargo warning already reads it (mutant `vehicle-seats-include-driver`).
-- ✔ **Scope of [#283](TODO-DONE.md#283)** (Q21) → ruled 2026-11-07: **one dialog for every host type** (gun, armour, cyberware, vehicle) on the
-  shared `ItemMods` price. Recorded on #283; not built.
-- ✔ **The markings of [#256](#256) / [#259](#259)** (Q22) → ruled 2026-11-07: **only the cheap, high-value parts** — no renames, no
-  pack folders (a rename changes generated ids and needs a migration). Built (`scripts/data/mod-markings.mjs`, read from the item's
-  own data, so owned copies show them without a migration):
-  - a **🦾 chip** on a cyberware row built into a cyberlimb (`ModFor.of` → cyberlimb), and a **mount chip** ("Top/Under", "Barrel",
-    "Internal") on a weapon-mod gear row — `SR3EActorSheet.markChip`;
-  - **a first line** on the item sheet (`_markingLine`) — "Built into a cyberlimb … (SR3 p.303; M&M pp.35–36)" or the mount
-    with SR3 p.280's "Only one accessory can be attached to a particular mount". Shown, not written into the description;
-  - a real **`mount` field** on `GearData` (`ItemMods.mountsOf` read it, but the model dropped it), editable on a weapon mod's sheet,
-    blank reading the description's "Mount:" line;
-  - **"Smartgun, internal (Weapon)"** (SR3 p.282, `sr3e-sr3-gear`) and **"Smartlink-2 Modification, Internal (Weapon)"** (M&M p.32,
-    `sr3e-mm-gear`) — hand-added (the gear builder keeps them), 0¥, priced from the gun at install (Q10).
-  `tests/mod-markings.test.mjs`, mutant `cyberlimb-mod-unmarked`, TESTING.md §77o. ⚠ **Full restart** (`GearData` gained a field).
-
-**Walked live, 2026-10-27** (§77, §77b-§77g, as mcp-api with a canvas, and Player2 for the owner's moves). Fixed on the way:
-- A Level picked on an INSTALLED mod kept the old price — the ✎ sheet's form submit followed with the stale cost and the temporary
-  item applied it blindly; its `update` now applies only what differs from the saved mod, as Foundry diffs a real document.
-- A worn helmet passed nothing to the actor — `ItemMods.passesToActor` read `system.worn`, which nothing writes; worn is the `worn`
-  flag (or the legacy `equippedArmor`). The unit fixtures used the same wrong field, so they passed. Mutant `worn-armour-read-from-system`.
-- An implant MOVED into a limb (or ⏏ out) went through the delete / create hooks as a removal / install: an Essence hole was
-  recorded. Both moves carry `sr3eModMove`, and the Essence hooks skip it.
-- A second accessory on a taken mount showed "—" / "No weapon mount"; now "⚠ Barrel", naming what holds it (`assignMounts` `wants` / `heldBy`).
-- The gunsmith dialog still said "the vent stays" on a failure; "grade in a Alpha"; `armor-mods.test.mjs` read `packs-src` through
-  `URL.pathname`, which fails on Windows (it had been the second failing suite).
-Not walked: the APDS half (unit-tested), the Delta eye, Player2 opening a GM-only item's mod read-only, the 🛒 Level list with CC off.
-✔ **Ruled (the maintainer, 2026-10-27): no refund.** Eye options already charged as loose items keep their Essence in `essence.lost`
-when moved into the eye; the GM lowers `lost` by hand. Options installed into the eye straight from the compendium are never charged.
-**Pack data:** the Cannon Companion's "Stock (Rigid (Weapon)" — upstream `rawdata/SRCG-SR3-Gear.json` has "Stock (Rigid"; a `NAME_FIXES`
-entry in `tools/build-default-gear.mjs` (and owned copies) when the packs are next rebuilt.
-**Implant weapon moved into a limb (seen in step 1):** it got a new id and lost its weapon entry — fixed in step a (re-armed
-from inside the limb, linked by the path id).
-
-**🧪 Test in Foundry** — TESTING.md §77 (full restart: data models gained fields).
-
-## 278. Weapon damage — a destroyed barrel's repair, and the barrel extension's price — **requested 2026-10-27**
-
-The maintainer, after [#277](TODO-DONE.md#277): *"we haven't done anything with weapon damage. I'd rule that it would cost the same as
-a barrel extension."* Today a failed gas-vent removal marks the gun `needsRepair` (part `barrel`); ✔ Repaired on its sheet asks the
-cost and posts it, nothing deducted.
-
-**Interim ruling (the maintainer, 2026-10-27):** *"for now assume its 50% the cost of the gun"* — `REPAIR.barrel.share` 0.5,
-`ModRemoval.repairCost(gun)`, pre-filled (editable) in the ✔ Repaired dialog; mutant `barrel-repair-full-price`. Replaced when
-CC's gunsmithing is built, [#279](TODO-DONE.md#279).
-
-**Read (2026-12-07, TODO 279):** Barrel Extension is 15 DP on every frame that takes it (CC p.74; shotgun, sport/assault/sniper
-rifle frames only, pp.76-77) — customisation DP × 8 = 120¥ (CC p.80). CC prints **no repair rule** (pp.72-84 searched). **Decided
-(the maintainer, 2026-12-07): keep 50% of the gun**; the CC figure is only a reference (`Gunsmithing`, `scripts/data/gunsmithing.mjs`).
-
 ## 282. Vehicle weapons fire with no recoil — **found 2026-10-27**
 
 Building weapon mounts (TODO 234): a firearm on a vehicle fires through the personal fire dialog and now takes its mount's recoil
@@ -573,6 +266,24 @@ Building weapon mounts (TODO 234): a firearm on a vehicle fires through the pers
 fires through `SR3EItem.rollVehicleWeapon`, which has no fire-mode step and no recoil at all, so a burst from a turret autocannon
 costs nothing. **Wanted:** read R3R's vehicle-weapon firing rules (modes, recoil, gunnery-recoil adjusters p.137) and give that
 roll the same recoil, mount and all. The maintainer chose to keep it out of the mounts slice (2026-10-27).
+
+## 367. Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number) — **filed 2026-12-08**
+
+Only a failed gas-vent removal damages a gun today (`needsRepair`, part `barrel`). Nothing else does: dropping it, a called shot at the
+weapon, an explosion. **The maintainer's call** whether and how — then the book's rules for each (SR3 called shots p.114-115; CC).
+
+## 368. Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number) — **filed 2026-12-08**
+
+- M&M's **Cyberarm Gyromount** (cyberware, its own rules) and **vehicle gyro gear** — not modelled.
+- Live: `packs:install` + full restart after merge (Foundry closed), and the shotgun-shot smartlink row (TESTING §40, TODO 57's boxes).
+
+## 369. Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number) — **filed 2026-12-08**
+
+- #266's 🧪 list (TODO-DONE #266, 9 steps — full restart).
+- #276: TESTING §77h–§77o, the APDS half, the Delta eye, Player2 opening a GM-only item's mod read-only.
+- #259: after `packs:install`, a shipped Silencer's sheet shows Mount "Barrel" in its field; an Imaging Scope's reads "Top/Under".
+- **Combo imaging scope** (Q11, ruled 2026-11-07: one item, its price the sum of its modes, one top mount) — no document ships to price;
+  needs the CC p.82 mode prices read first.
 
 ### 🪄 Spells & drugs
 
@@ -1513,109 +1224,6 @@ and the soak card live on a different client from the attack. Left open delibera
 spec needs a running Foundry to verify against, and a spec that has never been run green is worse
 than no spec.
 
-## 18. Structured gear data for weapon-accessory TN modifiers
-
-**Audit 2026-12-02:** Merged to main (f6f2f536, 90929c13). Live check left: TESTING §40. "Not modelled" list below still stands.
-**Live 2026-12-03** (`tests/e2e/accessories.spec.mjs`, branch `claude/e2e-combat-ba6c1b`): the stored pack flags, the
-smartlink pair, the designator, goggles vs smartlink, the second gun, and the gyro (half pool, +1/+1, the GM window's
-offset, storage) all pass. **Still to walk:** the gyro's line in the recoil breakdown, and `packs:install` after merge.
-**Live 2026-12-03, e2e-ledger** (`tests/e2e/action-ledger.spec.mjs`): the gyro's line in the Weapon Roll Options breakdown on the second SA shot
-("Gyro −1 of recoil (up to 5 off movement too)") passes. **Still open:** `packs:install` + full restart after merge (a
-maintainer step, Foundry closed), and the shotgun-shot smartlink row (TESTING §40, TODO 57's boxes).
-
-> **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged).
-> - **Weapon side:** `smartgun` / `laserSight` on `FirearmData` (nullable; blank reads the text). The
->   shipped packs store them — `tools/fill-weapon-accessories.mjs`, 343 firearms: 59 smartguns, 56 laser
->   sights. One reader, `WeaponAccessories` (`scripts/data/weapon-accessories.mjs`), which reads the text
->   per item. The old `/laser/` guess ticked the Ballista's *Laser Designator* and the Sonic Beam Rifle's
->   battery note as laser sights (mutant `laser-read-over-whole-text`).
-> - **Gyro (p.113, p.282):** a worn *Gyro Mount* gear item (not stored). Its rating (standard 5, deluxe 6)
->   comes off recoil first in the fire flow (`SR3EActor.gyroOnRecoil`). What is left offsets the Attacker
->   movement rows the GM ticks (`gyroOffset`). It also gives +1 impact and ballistic armour and +4 to the
->   wearer's melee TNs, and halves the Combat Pool (rounded down).
-> - **RULED by the maintainer, 2026-09-15:**
->   - The books mix gyros up with recoil compensators. **Ordinary recoil compensation affects recoil
->     only. A gyro affects both, its full rating on each.**
->   - Cannon Companion p.34 words its Max-Gyro that way: *"provides 7 points of recoil compensation and
->     reduces movement modifiers by 7."*
->   - So recoil never uses up the movement offset, and difficult-terrain running alone is +6.
->   - The GM window's *Gyro N — off movement* is pre-filled with the full rating and stays editable.
->   - The shared-allowance reading it replaced is kept as a mutant (`gyro-shared-allowance`).
-> - TESTING.md §40.
-> - **Not modelled:**
->   - The actor side still reads item names (smartlink cyberware, smart goggles). That is the pair
->     condition, and the names are reliable.
->   - M&M's *Cyberarm Gyromount* (cyberware; its own rules).
->   - Vehicle gyro gear.
-
-Four SR3 p.112 modifiers depend on gear the system **cannot currently detect** — verified 2026-08-05:
-
-| Modifier | Mod | Why it can't be detected |
-|---|---|---|
-| Smartlink (with smartgun) | −2 | 'Smartgun Link' exists as cyberware in a populate macro, but nothing reads it |
-| Smart goggles (with smartgun) | −1 | no vision-gear flag anywhere |
-| Laser sight | −1 | **zero** references in `scripts/` |
-| Gyro stabilization | *varies* | **zero** references in `scripts/` |
-
-Root cause: `accessories` on a firearm is a free-text `StringField`
-([ItemDataModels.js:119](scripts/data/ItemDataModels.js)) — there is nothing structured to query.
-**Same underlying gap as [#8](TODO-DONE.md#8-ship-cyberwarebioware-with-their-bonuses-pre-filled)**: gear carries
-descriptive text, not mechanical data. Worth doing these together.
-
-**This is the follow-up to a deliberate shortcut, not a missing feature.** Socket Stage 3 ships these
-as checkboxes the GM window **pre-ticks by guessing** — name-matching the actor's cyberware and
-substring-matching the weapon's `accessories` string, always GM-overridable. That works and is
-shipping; this task replaces the guess with real data, at which point the pre-tick becomes correct
-rather than probable.
-
-Two rules constraints any implementation has to respect (both from core p.112):
-
-1. **Smartlink and smart goggles are PAIR conditions, not character properties.** Both read *"with a
-   properly equipped smart-weapon"*. A character with smartlink cyberware firing an unmodified pistol
-   gets **nothing** — a naive `actor.items.find(smartlink)` check will wrongly hand out −2. Needs a
-   smartgun flag on the *weapon* as well as the vision/cyber side.
-2. **Gyro stabilization is not a flat modifier, and it is not only about recoil.** It cannot be
-   modelled as a number beside the others; it needs a control at fire time and has to interact with
-   the existing recoil maths rather than sit next to it. Detail verified against the book
-   2026-08-10 — see the sub-section below, which is bigger than this line implies.
-
-### Gyro stabilization — the full picture *(core p.112 and p.280)*
-
-**It cancels MOVEMENT, not just recoil.** Easy to remember as a recoil accessory and miss the other
-half. p.112, under *Attacker Running*: *"Movement modifiers can be counteracted by gyro-stabilization
-systems."* Those are exactly the rows now grouped under **Attacker** in the GM window
-([#29](TODO-DONE.md#29)) — Attacker running **+4**, running difficult **+6**, walking **+1**, walking difficult
-**+2**. So gyro has to reach the GM's TN window, not merely the fire dialog's recoil maths.
-
-**Ratings are concrete:** standard **5**, deluxe **6** (p.280) — so `gyroRating` is a real number
-with known defaults, not a guess.
-
-⚠ **RAW ambiguity, do not resolve it silently.** The two passages disagree on wording:
-- p.112 table: *"Reduces recoil **or** movement modifier"* → reads as a per-shot choice.
-- p.280 gear entry: *"neutralizes recoil **and** movement modifiers up to its rating"* → reads as
-  one rating-capped allowance covering both.
-
-Whether the rating is a shared pool or applies in full to each is genuinely unclear. Surface it as a
-GM-adjustable control rather than hard-coding either reading.
-
-⚠ **The drawbacks are severe and are modelled nowhere.** Implementing only the upside would hand out
-a large benefit for free. From p.280, all of it currently missing:
-- **+4 to the wearer's target numbers in melee combat**
-- **only half their Combat Pool dice** — interacts with every pool path this branch touched
-- +1 impact **and** ballistic armour; **not concealable**
-- 5 minutes to don; one Complex Action to quick-release; two Complex Actions to attach or remove
-  the weapon
-
-**It also bundles smart goggles.** *"Standard military systems also include smart goggles with a
-protected cable connection"*, and mounted smartguns still feed through palm induction links — so
-gyro detection and constraint 1 above are not independent.
-
-Suggested shape: `smartgunLink` / `laserSight` (booleans) and `gyroRating` (number) on the firearm
-model; a vision-gear flag reachable from the actor for goggles; keep `accessories` as the human-readable
-description. Then delete the guessing in `SR3ECombatModifiers` and read the fields.
-
-See [audit/socket-combat-plan.md](audit/socket-combat-plan.md) — "Maintainer decisions — 2026-08-05".
-
 ## 105. Tie vehicle passengers to the Rideable module — **requested during the TODO 93 run, 2026-09-13**
 
 **Request, not started.** The maintainer plays with the **Rideable** module (tokens riding other
@@ -1977,37 +1585,15 @@ markings, and a book-dependent price for built-in gear. A feature, on branch `fe
 - **Migration 0.8.0**: [#255](TODO-DONE.md#255)'s corrections onto owned copies (only while a field still holds the old
   value), the rename (only an untouched name), the flag and the description line. Three populations.
 
-**Status 2026-10-27:** branch `feature/cyberlimb-mods-marked` was never started. [#276](#276)'s cyberlimb slice built what the
+**Status 2026-10-27:** branch `feature/cyberlimb-mods-marked` was never started. [#276](TODO-DONE.md#276)'s cyberlimb slice built what the
 markings are for — a limb holds its built-ins (`system.installed`, ECU capacity, `scripts/data/cyber-capacity.mjs`) and shows
 their built-in price **on the limb**, ×4 with Man & Machine off (`CyberCapacity.builtInCost`, the ruling above). **Still to
 build:** all four markings (the rename, the folders, the description line, the 🦾 chip), the price in the purchase dialog, and
 the migration (now 0.9.0 or later — 0.8.0 has shipped).
 
-**Status 2026-11-07** (mods ruling Q22, [#276](#276)): the maintainer chose only the cheap parts — the 🦾 chip and the description
+**Status 2026-11-07** (mods ruling Q22, [#276](TODO-DONE.md#276)): the maintainer chose only the cheap parts — the 🦾 chip and the description
 line are built (shown from the category, so no migration). **Dropped:** the rename and the folders. **Still open:** the built-in
 price in the purchase dialog (now [#283](TODO-DONE.md#283)'s one dialog) and [#255](TODO-DONE.md#255)'s corrections onto owned copies.
-
-## 259. Show where each weapon mod mounts — **requested 2026-10-23**
-
-The maintainer, after [#256](#256): "we should also do something similar for weapon mods". Decided 2026-10-23
-(`audit/weapon-mods-audit.md`): a **`mount` field** on gear (Top / Under / Barrel / Top-Under / Internal / none),
-filled from the book's Mount column, **and** the same four markings as #256 — the book's variant names
-(Gyro Mount, Standard / Deluxe; Max-Gyro; Imaging Scope, Magnification 1-3; Smartgun, external; Smartlink-2
-Modification, External; the truncated "Extended Clip (", "Shock Pads (RC", "Stock (Rigid"), pack folders by
-mount, a description line, a mount chip on the sheet. Add **Smartgun, internal** (SR3 p.282, +100% of the gun)
-and **Smartlink-2 Modification, Internal** (M&M p.32, ×150%) at 0¥ with the rule in the text.
-⚠ The builder derives a generated item's id from its name and book, so a rename changes the id; the 0.8.0
-migration maps the old ids. Same branch as #256.
-
-**Status 2026-10-27:** [#276](#276) reads a mod's mount from the description's "Mount:" line (`ItemMods.mountsOf`), warns on a
-taken mount and shows mount · mod in the 🔧 chip's tooltip, so mounts work without the field. ⚠ `ItemMods.mountsOf` reads
-`system.mount` first, but no gear model declares it (TypeDataModels drop it) — the field is still to add. **Still to build:** the
-`mount` field and its fill, the variant names, the folders, the description line, a mount chip on the gear row, Smartgun,
-internal and Smartlink-2 Modification, Internal (whose price is #276's open question).
-
-**Status 2026-11-07** (mods ruling Q22, [#276](#276)): built — the `mount` field on `GearData`, the mount chip, the description line,
-and the two internal smartgun items (priced per Q10). **Dropped:** the variant renames and the folders by mount. **Still open:**
-filling `mount` into the packs from the book's column (today the description's "Mount:" line carries it, which `mountsOf` reads).
 
 ## 262. Meet the contact — a name and a face for a Little Black Book archetype — **requested 2026-10-24**
 
