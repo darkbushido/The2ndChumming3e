@@ -9293,7 +9293,7 @@ generated, so the corrections are `ACCESSORY_FIXES` in `tools/build-default-gear
 
 ## 259. ✅ Show where each weapon mod mounts — **requested 2026-10-23** — done 5cb8baf9
 
-**Closed 2026-12-08** (5cb8baf9, 074106d3): `system.mount` filled from the book's Mount column on 108 shipped weapon mods (`ItemMods.mountFill`, `tools/fill-mod-mounts.mjs`, and the gear builder so a regeneration keeps it; imaging scopes and the rangefinder Top/Under per Q3). Blanks only; owned copies need no migration — a blank field reads the same "Mount:" line. `tests/mod-markings.test.mjs`, mutant `mount-fill-overwrites-typed`. Packs rebuilt. Live check: [#369](TODO.md#369).
+**Closed 2026-12-08** (5cb8baf9, 074106d3): `system.mount` filled from the book's Mount column on 108 shipped weapon mods (`ItemMods.mountFill`, `tools/fill-mod-mounts.mjs`, and the gear builder so a regeneration keeps it; imaging scopes and the rangefinder Top/Under per Q3). Blanks only; owned copies need no migration — a blank field reads the same "Mount:" line. `tests/mod-markings.test.mjs`, mutant `mount-fill-overwrites-typed`. Packs rebuilt. Live check: [#366](TODO.md#366).
 
 The maintainer, after [#256](TODO.md#256): "we should also do something similar for weapon mods". Decided 2026-10-23
 (`audit/weapon-mods-audit.md`): a **`mount` field** on gear (Top / Under / Barrel / Top-Under / Internal / none),
@@ -9567,7 +9567,7 @@ FRA's VAUBAN "Upgrade". TESTING.md §78.
 
 ## 266. ✅ Every mod says what it is a mod FOR; the armour options become one document each — **requested 2026-10-24** — built b57a8efa
 
-**Closed 2026-12-08:** everything built and merged; only this item's 🧪 list is left to walk — moved to [#369](TODO.md#369).
+**Closed 2026-12-08:** everything built and merged; only this item's 🧪 list is left to walk — moved to [#366](TODO.md#366).
 
 **Audit 2026-12-02:** Built (b57a8efa, eed4518c; fixes a718187d, 7d8808c6, f6a98d38). Live check left: this item's Test in Foundry list.
 
@@ -9773,7 +9773,7 @@ consumer reads `availableHackingPool`; tests `hacking-pool`, 3 mutants; TESTING 
 
 ## 276. ✅ Mods installed inside the item they modify — weapons first — **requested 2026-10-27** — built a58977d7
 
-**Closed 2026-12-08:** part 6 is settled by Q18 (shown as reminders, the GM applies them); vehicles are #265/#337. Left: the live walk (§77h–§77o, the APDS half, the Delta eye, Player2 read-only) and the combo imaging scope (Q11, ruled, no document yet) — [#369](TODO.md#369).
+**Closed 2026-12-08:** part 6 is settled by Q18 (shown as reminders, the GM applies them); vehicles are #265/#337. Left: the live walk (§77h–§77o, the APDS half, the Delta eye, Player2 read-only) and the combo imaging scope (Q11, ruled, no document yet) — [#366](TODO.md#366).
 
 **Audit 2026-12-02:** Built (a58977d7); §77, §77b–§77g walked (55b451a0). Live check left: §77h–§77o, the APDS half, the Delta eye, Player2 read-only. Part 6 still open.
 
