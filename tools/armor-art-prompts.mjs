@@ -11,9 +11,10 @@
  *
  * How the maintainer runs it:
  *   1. node tools/armor-art-prompts.mjs                  → dist/armor-art/prompts.json
- *   2. ComfyUI (Flux dev, the weapon/vehicle workflow): one picture per entry, `prompt` positive, `negative` negative,
- *      saved as <slug>.png in one folder; pick the keepers.
- *   3. python tools/key-art.py <pngs dir> styles/armor   (transparent background, no halo)
+ *   2. node tools/comfy-run.mjs dist/armor-art/prompts.json <pngs dir> --ckpt flux1-dev-fp8.safetensors [--count 3]
+ *      (writes <slug>-<n>.png); copy each keeper to <keepers dir>/<slug>.png.
+ *   3. python tools/key-art.py <keepers dir> styles/armor --keep-orange --tolerance 14
+ *      (orange is a clothing colour here, not a gun cap; the low tolerance keeps grey cloth off the grey background)
  *   4. add the slugs to PICTURES in scripts/data/armor-art.mjs — tests/armor-art.test.mjs checks the set matches the files.
  * The prompts never name a real fashion house's look — the picture is an original drawing.
  */
@@ -26,8 +27,12 @@ import { STYLE as WEAPON_STYLE, NEGATIVE as WEAPON_NEGATIVE } from './weapon-art
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-/** The weapon pictures' style, but a garment shown front-on, empty — no wearer. */
-export const STYLE = WEAPON_STYLE.replace('side view', 'front view, displayed as if on an invisible mannequin').replace('no hands, no people', 'no person wearing it, no head, no hands, no people');
+/**
+ * The weapon pictures' style, but a garment shown front-on, alone. Flux dev ignores the negative prompt, and asking for an
+ * "invisible mannequin" or "no hands" drew a stand with gloves (the first batch, 2026-12-07) — so the prompt names neither.
+ */
+export const STYLE = WEAPON_STYLE.replace('side view', 'front view, the item alone and empty, isolated cutout')
+  .replace('no hands, no people', 'game inventory icon');
 export const NEGATIVE = `${WEAPON_NEGATIVE}, person, model, mannequin, face, head, body, skin`;
 
 /**
@@ -35,47 +40,64 @@ export const NEGATIVE = `${WEAPON_NEGATIVE}, person, model, mannequin, face, hea
  * Our own words; a reference is a garment that exists today, used only as a shape guide.
  */
 export const LOOKS = [
-  [/shield.*electro/i, 'large transparent riot shield with electrified contact strips around the rim and a battery pack', 'police riot shield'],
-  [/shield.*ballistic/i, 'heavy opaque ballistic shield with a narrow armoured viewing window', 'ballistic shield'],
-  [/shield.*large/i, 'large curved transparent polycarbonate riot shield', 'police riot shield'],
+  [/shield.*electro/i, 'one rectangular grey riot shield seen straight on, copper metal electrode studs and yellow warning stripes along the edges', 'police riot shield'],
+  [/shield.*ballistic/i, 'one rectangular matte black ballistic shield seen straight on, narrow viewing slot window', 'ballistic shield'],
+  [/shield.*large/i, 'one tall clear polycarbonate police riot shield seen straight on, riveted grip plate', 'police riot shield'],
   [/shield/i, 'small round transparent riot shield', 'police riot shield'],
   [/hardhat/i, 'reinforced industrial hard hat with a visor', 'hard hat'],
   [/military helmet/i, 'full military combat helmet with an opaque visor and sensor mounts', 'combat helmet'],
   [/helmet/i, 'full-face armoured helmet with a tinted visor', 'motorcycle helmet'],
-  [/heavy military|wild hunt.*hvy/i, 'heavy military powered-looking full-body plate armour, segmented plates, sealed joints', 'military body armor'],
+  [/wild hunt.*hvy/i, 'olive drab heavy hunting armour set, bulky padded plate chest rig, shoulder and thigh guards, equipment only', 'military body armor'],
+  [/heavy military/i, 'heavy military powered-looking full-body plate armour, segmented plates, sealed joints', 'military body armor'],
   [/medium military/i, 'medium military full-body armour, plates over a padded combat suit', 'military body armor'],
   [/light military|wild hunt.*lgt/i, 'light military body armour: plate carrier over a combat suit, arm and leg guards', 'plate carrier'],
   [/heavy security/i, 'heavy corporate security full-body armour with a high collar, plated limbs', 'riot gear'],
   [/medium security/i, 'medium corporate security armour, plated torso and shoulders over a uniform', 'riot gear'],
-  [/light security/i, 'light corporate security armour, plated vest and forearms over a uniform', 'police tactical vest'],
+  [/light security/i, 'light security armour set, plated vest with shoulder pads and two forearm plates, equipment only', 'police tactical vest'],
   [/vest with plates/i, 'armour vest with visible ceramic trauma plates', 'plate carrier'],
-  [/ultra-vest|vest/i, 'armoured vest', 'bulletproof vest'],
-  [/diving/i, 'armoured diving suit with a sealed hood', 'dry suit'],
+  [/ultra-vest|vest/i, 'sleeveless padded protective vest', 'bulletproof vest'],
+  [/diving/i, 'one empty black neoprene scuba diving drysuit with a hood and padded chest panels, laid out flat', 'dry suit'],
   [/chain/i, 'shark-proof chain-mail diving suit', 'chain mail shark suit'],
-  [/null suit|second skin|form-?fitting|bodysuit/i, 'skin-tight form-fitting armoured bodysuit, subtle woven panels', 'wetsuit'],
+  [/null suit|second skin|form-?fitting|bodysuit/i, 'one empty zip-up wetsuit-like bodysuit garment laid out flat, flat lay clothing photo layout, subtle woven reinforced panels', 'wetsuit'],
   [/forearm/i, 'pair of armoured forearm guards', 'arm guards'],
   [/gloves?/i, 'pair of tactical gloves', 'tactical gloves'],
   [/camo full suit/i, 'full-body camouflage armour suit with a hood', 'ghillie suit'],
   [/camo jacket/i, 'armoured camouflage jacket', 'camouflage jacket'],
   [/fatigues/i, 'armoured military fatigues, jacket and trousers', 'military uniform'],
-  [/massaging liners/i, 'thin padded massaging garment liner with small actuator pads', ''],
-  [/restraint melters/i, 'small cuff-mounted chemical pack for melting plastic restraints', ''],
-  [/leather pants|slac|pants/i, 'pair of armoured trousers', 'leather trousers'],
+  [/massaging liners/i, 'a flat rectangular quilted fabric lining panel with a grid of small embedded electronic pads and thin wires', ''],
+  [/restraint melters/i, 'a black wrist cuff band with a tiny chemical cartridge and nozzle', ''],
+  [/leather pants|slac|pants/i, 'pair of fabric trousers with subtle reinforced knee panels, laid out flat', 'leather trousers'],
   [/leather jacket/i, 'leather jacket with subtle armour panels', 'leather jacket'],
-  [/long coat|greatcoat|coat|lined|london fog|chairman|count|majesty|merlin|profsnl/i, 'long armoured coat', 'trench coat'],
-  [/tux/i, 'armoured tuxedo, jacket and trousers', 'tuxedo'],
-  [/blazer/i, 'armoured blazer', 'blazer'],
-  [/dress|gown/i, 'elegant armoured evening dress', 'evening gown'],
-  [/shawl/i, 'armoured silk shawl', 'shawl'],
-  [/sweater/i, 'armoured knit sweater', 'sweater'],
-  [/jumpsuit|coverall/i, 'armoured work jumpsuit', 'coverall'],
-  [/winter/i, 'armoured winter parka', 'parka'],
-  [/shirt|shir/i, 'armoured shirt', 'dress shirt'],
-  [/jacket|jack\b|\bj\./i, 'armoured jacket', 'jacket'],
-  [/cultural|heritage/i, 'armoured traditional cultural garment', ''],
-  [/olfactory/i, 'olfactory camouflage spray canister and treated cloak', ''],
-  [/tres chic|fine clothing/i, 'fine armoured suit, jacket and trousers', 'suit'],
-  [/clothing|secure/i, 'everyday armoured street clothing, jacket and trousers', ''],
+  [/long coat|greatcoat|coat|lined|london fog|chairman|count|majesty|merlin|profsnl/i, 'long fabric coat with subtle sewn-in padding', 'trench coat'],
+  [/tux/i, 'tuxedo jacket and trousers, laid out flat', 'tuxedo'],
+  [/blazer/i, 'tailored blazer with subtle reinforced lapels', 'blazer'],
+  [/dress|gown/i, 'elegant full-length evening gown, laid out flat', 'evening gown'],
+  [/shawl/i, 'draped silk shawl with fringe', 'shawl'],
+  [/sweater/i, 'thick knit sweater', 'sweater'],
+  [/jumpsuit|coverall/i, 'one-piece work coverall, laid out flat', 'coverall'],
+  [/winter/i, 'hooded winter parka', 'parka'],
+  [/shirt|shir/i, 'buttoned collared fabric shirt with subtle reinforced stitching', 'dress shirt'],
+  [/jacket|jack\b|\bj\./i, 'zip-up street jacket made of fabric, subtle sewn-in padding panels', 'jacket'],
+  [/cultural|heritage/i, 'embroidered traditional robe, laid out flat', ''],
+  [/olfactory/i, 'a small aerosol spray canister next to a folded dark cloth', ''],
+  [/tres chic|fine clothing/i, 'fine business suit, jacket and trousers, laid out flat', 'suit'],
+  [/clothing|secure/i, 'a folded hoodie stacked on a folded pair of trousers, neat pile of clothes', ''],
+];
+
+/** What sets a named clothing line apart, so its pieces don't all come out alike. Our own words. */
+export const LINES = [
+  [/dallas/i, 'western cut, tan suede with a pointed yoke'],
+  [/london fog/i, 'trench cut in fog grey with a belted waist'],
+  [/actioneer/i, 'sharp business cut in navy blue'],
+  [/sleeping tiger/i, 'black silk with a gold-orange embroidered traditional japanese tiger crest'],
+  [/crimson sky/i, 'deep crimson red'],
+  [/industrious/i, 'hi-vis yellow and dark grey workwear'],
+  [/rapid transit/i, 'motorcycle riding gear, black with red racing stripes'],
+  [/wild hunt/i, 'olive drab hunting gear'],
+  [/grand dame/i, 'deep burgundy velvet'],
+  [/mortimer/i, 'formal tailoring in dark brown wool'],
+  [/armante/i, 'haute couture, ivory and gold trim'],
+  [/zo[eé]/i, 'sleek designer fashion in deep teal'],
 ];
 
 /** The look and reference for an armour name. */
@@ -99,7 +121,8 @@ export function batch(root = ROOT, { all = false } = {}) {
       if (!s || (!all && PICTURES.has(s)) || out.has(s)) continue;
       const { look, reference } = lookOf(doc.name);
       const colour = /camo.*\(([^)]+)\)/i.exec(doc.name)?.[1];
-      const hue = colour ? `, ${colour.toLowerCase()} camouflage pattern` : '';
+      const line = LINES.find(([re]) => re.test(doc.name))?.[1];
+      const hue = colour ? `, ${colour.toLowerCase()} camouflage pattern` : line ? `, ${line}` : '';
       out.set(s, { slug: s, name: doc.name, type: ArmorDesignerView.typeOf(doc), page: doc.system?.bookPage ?? '', look: look + hue,
         reference, negative: NEGATIVE, prompt: `${look}${hue}, ${STYLE}` });
     }

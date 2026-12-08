@@ -34,7 +34,7 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**77 open.** 285 done — see [TODO-DONE.md](TODO-DONE.md).
+**77 open.** 286 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
@@ -44,7 +44,7 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[18](#18) Structured gear data for weapon-accessory TN modifiers<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
-| 🗂 Unsorted | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[306](#306) 🛡 Per-model armour art, as the weapons, vehicles and drones have<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number)<br>[353](#353) Picking a level drops a gear item's "At the table" note (provisional number)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[363](#363) The Sling Shot is thrown away when fired (provisional number) |
+| 🗂 Unsorted | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[259](#259) Show where each weapon mod mounts<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number)<br>[353](#353) Picking a level drops a gear item's "At the table" note (provisional number)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306)<br>[363](#363) The Sling Shot is thrown away when fired (provisional number) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
@@ -2096,21 +2096,6 @@ inverting the importer's mappings and testing by round-tripping a real Nullsheen
 Foundry-side state (wounds, ledger, edited items, mods) has no obvious home there — decide what is
 carried before building. A feature, so it goes on a branch.
 
-## 306. 🛡 Per-model armour art, as the weapons, vehicles and drones have — **requested 2026-11-19**
-
-The maintainer, 2026-11-19: "get better art for the armor like we did for weapons, vehicals and drones". The Armour tab
-(TODO 305) shows one generic silhouette per garment kind (`icons/armor-jacket.svg`, vest, …). Follow TODO 300's
-pipeline: a prompt list per armour model (`tools/weapon-art-prompts.mjs` is the pattern) → the maintainer's ComfyUI →
-`tools/key-art.py` (no white halo) → `styles/armor/`, listed in a `PICTURES` map like `scripts/data/weapon-art.mjs`, with
-`CREDITS.md`. Until a model has a picture, keep the kind's silhouette. An imported armour design's item takes its picture.
-- [x] Prompt list for every armour model in the shipped packs (reference photos where one exists) — `node tools/armor-art-prompts.mjs`
-  → `dist/armor-art/prompts.json`, 103 models, each with a real-world `reference` garment to search Commons for (blank for pure 2060s pieces).
-- [ ] Run the ComfyUI batch and key it (the maintainer's GPU); the maintainer picks keepers.
-- [x] Wire `PICTURES` into the designer's armour cards and into armour import; source-level test — `scripts/data/armor-art.mjs`
-  (empty set), `ArmorDesignerView.pic`, `GearDesign.assembleArmor`, the page build copies `styles/armor/`; `tests/armor-art.test.mjs`,
-  mutant `armor-art-import-drops-picture`. Live look: TESTING.md, *Armour pictures — TODO 306*.
-  ⚠ The CC pack has mojibake twins (`Zo� "Futura" …` beside `Zoe "Futura" …`) — two slugs each; draw the `zoe-` ones and copy.
-
 ## 313. Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124) — **requested 2026-11-19**
 
 **Audit 2026-12-02:** Built (efbd9d67 — its subject says "TODO 311"). Live check left: TESTING "Knockdown push-back".
@@ -2276,10 +2261,20 @@ TESTING §124. The e2e baseline `weapon-and-ammo-icons` still shows the old tint
 
 <a id="363"></a>
 
+## 362. Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306)
+
+All 103 shipped armour models have a picture (`styles/armor/`, Flux dev, 2026-12-07). Left for the maintainer:
+- [ ] Judge the pictures; re-roll any with `tools/comfy-run.mjs --only <slug>` (steps in `tools/armor-art-prompts.mjs`).
+  Weakest: the three "Clothing" sets (folded stacks or an empty outfit), Massaging Liners, Plastic Restraint Melters,
+  the Electro riot shield, Diving Armor (very dark on the dark card).
+- [ ] Live pass: TESTING.md, *Armour pictures — TODO 306*.
+
 ## 363. The Sling Shot is thrown away when fired (provisional number) — **found in TODO 342**
 
 The packs give Sling Shot the shuriken's category `SH`, which is in `SR3E.thrownCategories`, so `_isConsumable` treats the
 sling itself as the thing thrown: with ammunition tracked its quantity falls, and an empty one cannot be fired.
+
+<a id="362"></a>
 
 ### 📌 Notes & parked
 

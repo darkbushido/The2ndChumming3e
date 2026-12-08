@@ -10151,6 +10151,21 @@ options, one of each, levels in the cart), a price step; `GearDesign.assembleArm
 - [x] Live check in Foundry (TESTING.md checklist 94) and a preview of the page — walked 2026-12-03 by
   `tests/e2e/designer-armor.spec.mjs` (5/5 live); how the page looks is on the maintainer's eye-check list.
 
+## 306. 🛡 Per-model armour art, as the weapons, vehicles and drones have — **requested 2026-11-19** ✅ (12cc579a)
+
+The maintainer, 2026-11-19: "get better art for the armor like we did for weapons, vehicals and drones". The Armour tab
+(TODO 305) shows one generic silhouette per garment kind (`icons/armor-jacket.svg`, vest, …). Follow TODO 300's
+pipeline: a prompt list per armour model (`tools/weapon-art-prompts.mjs` is the pattern) → the maintainer's ComfyUI →
+`tools/key-art.py` (no white halo) → `styles/armor/`, listed in a `PICTURES` map like `scripts/data/weapon-art.mjs`, with
+`CREDITS.md`. Until a model has a picture, keep the kind's silhouette. An imported armour design's item takes its picture.
+- [x] Prompt list for every armour model in the shipped packs (reference photos where one exists) — `node tools/armor-art-prompts.mjs`
+  → `dist/armor-art/prompts.json`, 103 models, each with a real-world `reference` garment to search Commons for (blank for pure 2060s pieces).
+- [x] Run the ComfyUI batch and key it — 103 pictures, 2026-12-07; the keeper review and live look are [#362](TODO.md#362).
+- [x] Wire `PICTURES` into the designer's armour cards and into armour import; source-level test — `scripts/data/armor-art.mjs`
+  (empty set), `ArmorDesignerView.pic`, `GearDesign.assembleArmor`, the page build copies `styles/armor/`; `tests/armor-art.test.mjs`,
+  mutant `armor-art-import-drops-picture`. Live look: TESTING.md, *Armour pictures — TODO 306*.
+  ⚠ The CC pack has mojibake twins (`Zo� "Futura" …` beside `Zoe "Futura" …`) — two slugs each; draw the `zoe-` ones and copy.
+
 ## 309. ✅ Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95) — **requested 2026-11-19**
 
 **Audit 2026-12-02:** Built (b17c579a, d7a4dd40). Live check left: the checks listed above (no TESTING section yet).

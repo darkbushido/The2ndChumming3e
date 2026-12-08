@@ -408,11 +408,11 @@ On the active combatant's card: **Complex** (full width) + two **Simple** button
 
 ---
 
-## Armour pictures — TODO 306 — needs a live pass once the first pictures land
+## Armour pictures — TODO 306 — needs a live pass
 
-After the maintainer keys a batch into `styles/armor/` and lists the slugs in `PICTURES` (`scripts/data/armor-art.mjs`):
+All 103 shipped models have a picture (batch of 2026-12-07):
 1. Web designer (`npm run designer:build` or the built page) → 🛡 Armour: a pictured model's card shows its picture on
-   the dark card with no white halo; an unpictured one keeps its icon or emoji. The pinned bar shows the same picture.
+   the dark card with no white halo; a GM's own armour keeps its icon or emoji. The pinned bar shows the same picture.
 2. Foundry: import that armour design (renamed, with a mod) onto a character — the item's image is
    `systems/The2ndChumming3e/styles/armor/<slug>.webp`, not the pack icon, and it shows on the sheet's gear row.
 
