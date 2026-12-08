@@ -12,8 +12,32 @@ export { slug };
 
 /** Foundry's path to the pictures; the web page sets `ArmorArt.dir = 'armor'`. */
 export const PICTURE_DIR = 'systems/The2ndChumming3e/styles/armor';
-/** Slugs that have a picture in `styles/armor/<slug>.webp`. Empty until the maintainer's ComfyUI batch lands. */
+/** Slugs that have a picture in `styles/armor/<slug>.webp` — every shipped model (the batch of 2026-12-07). */
 export const PICTURES = new Set([
+  'armante-ancien-shawl', 'armante-dallas-jacket', 'armante-dallas-shirt', 'armante-dallas-short-jacket',
+  'armante-dallas-slacks', 'armante-dallas-vest', 'armante-executive-suite-tux', 'armante-london-fog-chairman',
+  'armante-london-fog-count', 'armante-london-fog-majesty', 'armante-london-fog-merlin', 'armante-london-fog-profsnl',
+  'armante-starlight-dress', 'armante-venetian-dress', 'armantes-ancien-shawl', 'armor-clothing', 'armor-jacket',
+  'armor-vest', 'armor-vest-with-plates', 'camo-full-suit-desert', 'camo-full-suit-snow', 'camo-full-suit-urban',
+  'camo-full-suit-winter-woods', 'camo-full-suit-woods', 'camo-jacket-desert', 'camo-jacket-snow', 'camo-jacket-urban',
+  'camo-jacket-winter-woods', 'camo-jacket-woods', 'diving-armor', 'fine-clothing', 'forearm-guards',
+  'form-fitting-full-body-suit', 'form-fitting-half-body-suit', 'form-fitting-shirt', 'geck-tape-gloves',
+  'heavy-military-armor', 'heavy-security-armor', 'light-military-armor', 'light-security-armor', 'lined-coat',
+  'massaging-liners-accessory', 'medium-military-armor', 'medium-security-armor', 'military-helmet',
+  'mortimer-crimson-sky-jacket', 'mortimer-greatcoat-coat', 'mortimer-summit-coat', 'mortimer-ulysses-coat',
+  'null-suit', 'olfactory-camouflage', 'ordinary-clothing', 'plastic-restraint-melters-acc', 'real-leather-jacket',
+  'real-leather-pants', 'riot-shield-ballistic', 'riot-shield-electro-large', 'riot-shield-large', 'riot-shield-small',
+  'secure-clothing', 'secure-jacket', 'secure-long-coat', 'secure-ultra-vest', 'secure-vest', 'security-helmet',
+  'shark-chain', 'synth-leather-jacket', 'synth-leather-pants', 'tres-chic-clothing', 'v-island-actioneer-jacket',
+  'v-island-actioneer-long-coat', 'v-island-actioneer-shirt', 'v-island-actioneer-slacks', 'v-island-grand-dame-gown',
+  'v-island-sleeping-tiger-jack', 'v-island-sleeping-tiger-jack8', 'v-island-sleeping-tiger-shir8',
+  'v-island-sleeping-tiger-slac', 'v-island-sleeping-tiger-slac8', 'v-island-sleeping-tiger-vest',
+  'victory-industrious-coverall', 'victory-industrious-hardhat', 'victory-industrious-jumpsuit',
+  'victory-industrious-winter', 'victory-rapid-transit-helmet', 'victory-rapid-transit-hvy-j',
+  'victory-rapid-transit-lgt-j', 'victory-wild-hunt-cjacket', 'victory-wild-hunt-cjumpsuit', 'victory-wild-hunt-cvest',
+  'victory-wild-hunt-fatigues', 'victory-wild-hunt-hvy-armor', 'victory-wild-hunt-lgt-armor', 'zo-futura-blazer',
+  'zo-futura-slacks', 'zo-futura-sweater', 'zo-heritage-cultural', 'zo-second-skin-bodysuit', 'zoe-futura-blazer',
+  'zoe-futura-slacks', 'zoe-futura-sweater', 'zoe-heritage-cultural', 'zoe-second-skin-bodysuit',
 ]);
 
 export const ArmorArt = {
