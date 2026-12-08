@@ -19,6 +19,7 @@
  */
 
 import { PhaseTargets } from './phase-targets.mjs';
+import { TakeAim } from './take-aim.mjs';
 
 /** Every action the system can charge by itself, with its cost and page. */
 export const ACTIONS = {
@@ -134,11 +135,11 @@ export const ActionEconomy = {
 
   /** Actor fields an action can spend. */
   SNAP_ACTOR: ['combatPoolSpent', 'spellPoolSpent', 'astralPoolSpent', 'initiatePoolSpent', 'hackingPoolSpent', 'roundsFiredThisPhase', 'karmaPool',
-               'karmaPoolSpent', 'targetsThisPhase'],
+               'karmaPoolSpent', 'targetsThisPhase', 'aim'],
   /** Object fields, copied and compared by VALUE — who was shot at this phase (TODO 56.2). */
-  SNAP_OBJECT: { targetsThisPhase: v => PhaseTargets.normalize(v) },
+  SNAP_OBJECT: { targetsThisPhase: v => PhaseTargets.normalize(v), aim: v => TakeAim.normalize(v) },
   /** Item fields an action can spend — rounds in a gun, a thrown stack, an ammunition stock. */
-  SNAP_ITEM: ['loadedRounds', 'loadedAmmoType', 'quantity', 'rounds', 'reloads'],
+  SNAP_ITEM: ['loadedRounds', 'loadedAmmoType', 'quantity', 'rounds', 'reloads', 'ready', 'readiedCount'],
   SNAP_TYPES: ['firearm', 'projectile', 'thrown', 'ammunition'],
 
   /** A snapshot of `{ system, items: [{ id, name, type, system }] }` plain data, taken at `at`. */
@@ -200,6 +201,7 @@ export const ActionEconomy = {
   /** A value as the undo dialog shows it — a target record as its count. */
   display(v) {
     if (v && typeof v === 'object' && Array.isArray(v.targets)) return `${v.targets.length} target${v.targets.length === 1 ? '' : 's'} shot at`;
+    if (v && typeof v === 'object' && 'points' in v) return `${v.points} aim`;
     return String(v);
   },
 

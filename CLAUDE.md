@@ -366,7 +366,7 @@ that waits on someone, or any two-corner handler in `sr3e.js`.
 
 ## What is NOT yet implemented
 
-The open work lives in `TODO.md`. Larger gaps: Take Aim across phases and two-gun actions (#48/#49 remainders);
+The open work lives in `TODO.md`. Larger gaps: two-gun actions (the #49 remainder);
 bioware Stress side effects and Stress repair; Legality/permits; the Matrix Condition Monitor on the host sheet;
 Overwatch's crash trigger and Trigger Steps (TODO 128).
 

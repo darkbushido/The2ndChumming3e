@@ -71,6 +71,7 @@ import { SR3EPurchase } from './SR3EPurchase.js';
 import { SR3EModdedBuy } from './SR3EModdedBuy.js';
 import { Purchasing } from './data/purchasing.mjs';
 import { ReadyWeapon } from './data/ready-weapon.mjs';
+import { TakeAim } from './data/take-aim.mjs';
 import { VehicleMods } from './data/vehicle-mods.mjs';
 import { Hands } from './data/hands.mjs';
 import { SR3ESourceBooks } from './SR3ESourceBooks.js';
@@ -2199,6 +2200,19 @@ Hooks.on('updateCombat', async (combat, changed) => {
 
 /* 🗺 The host map redraws live when the host, its IC or a decker on it changes (TODO 307). */
 Hooks.on('updateActor', (actor, changed) => SR3EHostMap.onActorUpdate(actor, changed));
+
+// Aiming over more than one Combat Phase, any dice pool dice spent lose it (SR3 p.107, TODO 341).
+// Caught on the write, so every spender is covered — dodge, soak, spell defense, a hand-edited box.
+Hooks.on('preUpdateActor', (actor, changes, options) => {
+  const aim = actor.system?.aim;
+  if (!aim?.points || !TakeAim.lostToPool(aim, SR3EActionLedger.phaseOf(actor), actor.system, changes.system)) return;
+  changes.system.aim = TakeAim.none();
+  options.sr3eAimLost = aim.points;
+});
+Hooks.on('updateActor', (actor, _changes, options) => {
+  if (!options.sr3eAimLost || !actor.isOwner) return;
+  ui.notifications.warn(`${actor.name}: aim lost (${options.sr3eAimLost}) — pool dice spent while aiming over more than one Combat Phase (SR3 p.107).`);
+});
 
 /* 💻 The host run (TODO 120): on a Matrix icon's turn in a run, the active GM posts its run card. */
 Hooks.on('updateCombat', async (combat, changed) => {

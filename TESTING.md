@@ -4402,3 +4402,18 @@ their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
       square at each end.
 - [ ] Place a **Toyota Elite**, a **Chrysler-Nissan Cirrus** and an **S Snowglide** (the three re-cropped): each picture reaches
       both ends of its token. Rotate one: it turns about its middle.
+
+## 124. 🎯 Take Aim across phases, and throwing knives in batches (TODO 341, 342 — SR3 p.107)
+**Prerequisites:** **full Foundry restart** (two new data fields). A character with Pistols 6, a ready pistol, a stack of 10
+Throwing Knives, Quickness 6, in a started combat.
+- [ ] In your phase, click 🎯 on the pistol twice: the row reads −2, the tracker shows two Simple Actions.
+- [ ] Advance to your next phase, click 🎯: −3. A fourth click warns (cap 3) and charges nothing.
+- [ ] Fire: the dialog's Take Aim box reads 3 and the TN is 3 lower. Add 1 Combat Pool: the TN goes back up; tick
+      **keep it anyway**: it drops again. After the shot the row shows no aim.
+- [ ] Aim in your phase, then in someone else's phase dodge with Combat Pool: a warning says the aim is lost (player
+      and GM). Repeat dodging with no pool dice: the aim stays.
+- [ ] Aim, then roll a skill in your phase (and separately: reload, put a weapon away): the aim is gone. The GM's ↺ of
+      that action offers to put it back.
+- [ ] Aim and fire in one phase, typing 2 into the box without using 🎯: two Take Aim actions and Fire are charged.
+- [ ] A **full-auto** shot and a **grenade** throw both show the Take Aim box; a **melee** attack does not.
+- [ ] ✋ the knives: 3 in hand. Shift-click ✋: 6. Throw until 0: the stack reads put away, and the next throw offers Ready.

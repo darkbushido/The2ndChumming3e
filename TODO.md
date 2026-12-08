@@ -2222,6 +2222,11 @@ charged. Design notes are in #48's "Take Aim" section. A feature: on a branch.
 Readying throwing weapons in batches (½ Quickness per action, SR3 p.107) is only a tooltip: the stack is one item.
 Quick-drawing two guns (+2 each) is tracked on [#49](#49).
 
+## 359. The Sling Shot is thrown away when fired (provisional number) — **found in TODO 342**
+
+The packs give Sling Shot the shuriken's category `SH`, which is in `SR3E.thrownCategories`, so `_isConsumable` treats the
+sling itself as the thing thrown: with ammunition tracked its quantity falls, and an empty one cannot be fired.
+
 ## 343. Drug rules — the book-vs-book questions for the maintainer (provisional number) — **split from #124, 2026-12-03**
 
 [#124](TODO-DONE.md#124)'s build is walked live (`tests/e2e/drugs.spec.mjs`); these calls it made where M&M pp.108-123

@@ -100,6 +100,16 @@ the GM via **`sr3e.action.charge`**.
   ⚠ **New weapons arrive put away** (TODO 135/136): the field's initial stays true for old sheets, but a
   `preCreateItem` hook sets `ready: false` on any weapon created on a character/NPC (`putAwayOnCreate`;
   not body weapons, `hands: 0` cyberguns or vehicles) and takes new armour off (`worn: false`).
+- **Throwing knives and shuriken ready in batches** (TODO 342, SR3 p.107): `system.readiedCount` — ✋ or the
+  not-ready dialog adds ½ Quickness (Shift-click ✋ for more), a throw takes one, 0 = not ready. Null = a stack
+  readied before counting, left as it was. ⚠ `ReadyWeapon.readiesInBatches` excludes the Sling Shot (code `SH`).
+- **Take Aim** (TODO 341, SR3 p.107): `system.aim` `{ points, weaponId, phase }`, rules in `take-aim.mjs`; 🎯 on a
+  ranged weapon's row (Shift-click drops it). Cap ½ skill **or specialisation**; ranged only, never melee.
+  - Ends on: any other charge (`SR3EActionLedger.charge`; not an out-of-phase roll in a fight), putting a weapon
+    away, the shot that uses it, the fight ending. The GM's own tracker buttons leave it alone.
+  - Past its first phase, any dice pool spent loses it (`preUpdateActor` in sr3e.js); the shot dialog drops the
+    bonus when Combat Pool is added, with a "keep it anyway" tick. Karma Pool is not a dice pool.
+  - Points typed on the dialog beyond those held are charged as Take Aim actions with the shot.
 - **Hands** (TODO 49, SR3 p.112): `system.hands` (0-2, blank = `Hands.defaultHands(type, category)`; packs
   store it via `tools/fill-weapon-hands.mjs`), `system.extraHands` on actors. In hand = ready.
   ⚠ **SR3 p.112 is a class whitelist** — only pistol/SMG classes dual-wield (`DUAL_WIELD_CATEGORIES`).
@@ -113,7 +123,7 @@ the GM via **`sr3e.action.charge`**.
     ticked movement rows. Mutant `gyro-shared-allowance` guards against SR3 p.113's shared allowance.
   - Costs: +1/+1 armour in `armorRatings`, +4 melee TN (`gyroMeleeTN`), half Combat Pool
     (`derived.combatPoolBeforeGyro` keeps the full figure).
-- Not yet: Take Aim across phases; one Simple for two guns, recoil crossover.
+- Not yet: one Simple for two guns, recoil crossover.
 
 ### GM tools — Rollable Tables sidebar
 Chase Scene, Driving Test, Session Rewards, 🍀 Refresh Karma Pools, Chunky Salsa, Barrier Damage, Falling Damage,
