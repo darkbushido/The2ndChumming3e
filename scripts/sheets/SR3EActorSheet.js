@@ -15,6 +15,7 @@ import { CombatPool } from '../data/combat-pool.mjs';
 import { InitiateAstral } from '../data/initiate-astral.mjs';
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { OrthodoxMode } from '../data/orthodox-mode.mjs';
+import { PainResistance } from '../data/pain-resistance.mjs';
 import { ItemMods } from '../data/item-mods.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
 import { ModFor } from '../data/mod-for.mjs';
@@ -3912,7 +3913,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     if (rollOptions) {
       const selectedAttr = rollOptions.selectedAttr ?? attr;
       const label = selectedAttr.charAt(0).toUpperCase() + selectedAttr.slice(1)
-        + (rollOptions.toxinDice ? ` — resisting disease or toxin (+${rollOptions.toxinDice})` : '');
+        + (rollOptions.toxinDice ? ` — resisting disease or toxin (+${rollOptions.toxinDice})` : '')
+        + (rollOptions.painResistanceTN ? ` — resisting pain (Pain Resistance −${rollOptions.painResistanceTN} TN)` : '');
       await actor.rollPool(rollOptions.pool ?? val, rollOptions.tn, label, rollOptions);
     }
   }
@@ -5678,6 +5680,18 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             </label>
             <span></span>` : '';
 
+    /* Resisting pain · TODO 226 — Pain Resistance's level off the TN of a Body or Willpower Test
+     * against torture, a painful disease, interrogation (SR3 p.170). Offered UNTICKED, for the
+     * same reason as the toxin box: nothing here knows what the test is against. */
+    const painLvl  = PainResistance.level(actor?.system.derived?.painResistance);
+    const painOk   = key => PainResistance.applies(key);
+    const painRow  = painLvl > 0 ? `
+            <label class="roll-opts-karma" id="sr-pain-row">
+              <input type="checkbox" id="sr-pain" ${painOk(selectedKey) ? '' : 'disabled'}/>
+              <span id="sr-pain-lbl">${PainResistance.label(painLvl)}${painOk(selectedKey) ? '' : ' — Body or Willpower Tests only'}</span>
+            </label>
+            <span></span>` : '';
+
     return new Promise(resolve => {
       const dialog = new foundry.applications.api.DialogV2({
         window: { title: custom ? 'Success Test' : 'Roll Options' },
@@ -5699,6 +5713,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             ${armorNote}
             <span></span>
             ${toxinRow}
+            ${painRow}
             ${game.sr3e.SR3EActor.karmaRollRow(actor)}
             ${game.sr3e.SR3EActor.initiateRollRow(actor, { force: astralPerception })}
             ${physicalDice ? `<p class="roll-opts-physical">📋 Physical dice mode</p>` : ''}
@@ -5715,8 +5730,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
               const poolEl     = html.querySelector('#sr-pool');
               const attrEl     = html.querySelector('#sr-attr');
               const toxinOn    = !!html.querySelector('#sr-toxin')?.checked && attrEl?.value === 'body';
+              const painOn     = !!html.querySelector('#sr-pain')?.checked && PainResistance.applies(attrEl?.value);
               resolve({
                 tn:           Math.max(2, tn),
+                painResistanceTN: painOn ? painLvl : 0,
                 // 🍀 { karmaHold, karmaDice, hooperNelson } — charged by rollPool (SR3 p.246).
                 ...game.sr3e.SR3EActor.readKarmaRollRow(html),
                 // ✦ Initiate Astral Pool dice (MitS p.58) — charged by rollPool.
@@ -5752,6 +5769,18 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         const poolEl = html.querySelector('#sr-pool');
         const tBox   = html.querySelector('#sr-toxin');
         const tLbl   = html.querySelector('#sr-toxin-lbl');
+        const pBox   = html.querySelector('#sr-pain');
+        const pLbl   = html.querySelector('#sr-pain-lbl');
+        // The TN change the pain box has made, so unticking (or leaving Body/Willpower) takes back
+        // exactly that and a hand-typed TN is kept.
+        let painDelta = 0;
+        const setPain = on => {
+          const tnEl = html.querySelector('#sr-tn');
+          if (!tnEl) return;
+          const cur = parseInt(tnEl.value) || 0;
+          if (on && !painDelta) { const r = PainResistance.reduce(cur, painLvl); painDelta = r.delta; tnEl.value = r.tn; }
+          else if (!on && painDelta) { tnEl.value = cur - painDelta; painDelta = 0; }
+        };
         if (!attrEl || !poolEl || attrEl.dataset.wired) return;
         attrEl.dataset.wired = '1';
 
@@ -5771,7 +5800,14 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           if (tnEl && prev !== next) { tnEl.value = (parseInt(tnEl.value) || 0) - prev + next; tnEl.dataset.qtn = next; }
           const aNote = html.querySelector('#sr-armor-note');
           if (aNote) aNote.style.display = next ? 'block' : 'none';
+          if (pBox) {
+            const ok = painOk(attrEl.value);
+            pBox.disabled = !ok;
+            if (!ok) { setPain(false); pBox.checked = false; }
+            pLbl.textContent = PainResistance.label(painLvl) + (ok ? '' : ' — Body or Willpower Tests only');
+          }
         });
+        pBox?.addEventListener('change', () => setPain(pBox.checked));
         tBox?.addEventListener('change', () => {
           const cur = parseInt(poolEl.value) || 0;
           poolEl.value = Math.max(0, cur + (tBox.checked ? toxin.dice : -toxin.dice));

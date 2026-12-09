@@ -4469,3 +4469,9 @@ A scene with a shooter, an NPC, a vehicle and a wall; an IWS Multi-Launcher; six
       "For reference: a Barrel Extension is 15 DP — 120¥ customised (CC p.74, p.80)". The card says "50% of the gun".
 - [ ] Put **Smart Goggles** in Storage and fire the smartgun: the GM window does NOT pre-tick smart goggles. Take them out: it does.
 - [ ] Install a **Smartlink** into a cyberarm (drop it on the arm's row) and fire: the smartlink row is pre-ticked.
+
+## 129. 🩹 Pain Resistance against pain — TODO 226 (branch `claude/todo-226-pain-resistance-4ed07d`) — needs a live pass
+- [ ] Give an actor Pain Resistance 3 (adept power). Roll **Body** from the sheet: the Roll Options dialog shows an unticked **Resisting pain: −3 TN (Pain Resistance, SR3 p.170)** box; TN is the usual 4 (+ wound) until ticked.
+- [ ] Tick it: TN drops by 3, never below 2; untick: TN returns exactly (a hand-typed TN is kept). Roll with it ticked: the card label reads "resisting pain (Pain Resistance −3 TN)".
+- [ ] Switch the attribute to Quickness: the box greys out, unticks and gives the TN back. Willpower enables it again.
+- [ ] An actor with no Pain Resistance shows no such row. The wound modifier is unchanged either way.
