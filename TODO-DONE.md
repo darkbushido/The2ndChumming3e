@@ -3388,7 +3388,7 @@ the tracker fixes (#251, #242):** a melee attack by the acting combatant marks o
 for the tracker's *acting* combatant (`SR3EActionLedger.activeFor`), and before #251 a removed combatant's leftover
 slot pointed the tracker at the wrong row — the likely cause. Watch for it in the next session.
 
-## 49. ✅ Nothing models hands — what is held, and how many can be held (2a4121b5; live pass in #371, CC extras in #370)
+## 49. ✅ Nothing models hands — what is held, and how many can be held (2a4121b5; live pass in #370, CC extras in #369)
 
 **Audit 2026-12-02:** Built (fc30f2f0, `hands.mjs`, `tests/hands.test.mjs`). Live check left: TESTING §40 hands and second gun.
 **Live 2026-12-03:** the hands line, extra hands and the second-gun pre-tick pass (`action-ledger.spec.mjs`,
