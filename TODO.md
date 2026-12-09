@@ -34,7 +34,7 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**80 open.** 296 done — see [TODO-DONE.md](TODO-DONE.md).
+**80 open.** 297 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
@@ -455,15 +455,6 @@ config constants, or cross-check every figure against them and note the single s
 Pack should be system content (**no** `flags.The2ndChumming3e.book`, like `sr3e-skills`) so no book
 toggle can hide the GM's reference material — and remember a new pack in `system.json` needs a full
 Foundry restart, not an F5.
-
-
-## 377. What each skill does
-
-All 438 skills in `packs-src/sr3e-skills` shipped with an empty `system.description`. Filled in our own words with the
-page cited (never rulebook text), copied to skills worlds already hold (migration), and added to the guides site
-(`guides/rules/skills.md`). Number is provisional until merged.
-
----
 
 ## 83. Mr Johnson's Little Black Book
 
