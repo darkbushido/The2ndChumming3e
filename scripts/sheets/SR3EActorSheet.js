@@ -2,6 +2,7 @@ import { TokenSenses } from '../data/token-senses.mjs';
 import { TakeAim } from '../data/take-aim.mjs';
 import { SR3EDroneNetwork } from '../SR3EDroneNetwork.js';
 import { SR3E, getSpecializationsForSkill, skillTypeForCategory } from '../config.js';
+import { SkillDescriptions } from '../data/skill-descriptions.mjs';
 import { CHARGEN_SPEC_GAP } from '../data/skill-rules.mjs';
 import { itemRating, vcrLevel, displayName } from '../data/item-rating.mjs';
 import { CarriedLoad } from '../data/carried-load.mjs';
@@ -4071,6 +4072,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         skillName:       def.name,
         linkedAttribute: def.attribute,
         rating,
+        description:     SkillDescriptions.for({ name: def.name, category: def.category, skillType: skillTypeForCategory(def.category) }),
       },
     }]);
     return created;
