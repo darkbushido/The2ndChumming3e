@@ -4397,9 +4397,10 @@ their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
 
 ## 123. 🚚 Vehicle top views are to scale (TODO 356)
 **Prerequisites:** reload the client (pictures only; no restart). A scene with a **1 m grid**.
-- [ ] Drag an **Ares Roadmaster** from the pack onto the scene: the token is 2.5 × 7 squares. **Until its top view is re-rendered**
-      the truck still draws about 3.3 m long in the middle of it; after the re-render it fills the 7 squares within about half a
-      square at each end.
+- [ ] Drag an **Ares Roadmaster** from the pack onto the scene: the token is 2.5 × 7 squares and the truck fills it within about
+      half a square at each end.
+- [ ] Place a car, a helicopter, a jet and a submarine (e.g. **Eurocar Westwind 2000**, **Hughes Airstar**, **Aztech Halcon**,
+      **USS New Hampshire**): each fills its token, faces the same way, and has a clean transparent edge.
 - [ ] Place a **Toyota Elite**, a **Chrysler-Nissan Cirrus** and an **S Snowglide** (the three re-cropped): each picture reaches
       both ends of its token. Rotate one: it turns about its middle.
 

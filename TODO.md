@@ -34,13 +34,13 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**81 open.** 293 done — see [TODO-DONE.md](TODO-DONE.md).
+**80 open.** 294 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [49](#49) Nothing models hands — what is held, and how many can be held<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[370](#370) Spellcasting gaps — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[371](#371) Astral projection and nature-spirit domains — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[372](#372) Matrix: Hacking Pool cap and restrictions, Tar Pit IC — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[373](#373) Combat: movement, perception, grenades, laser range, rigger Control Pool — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[374](#374) Street: fines, permits, SINs, fencing, scanners, ware grades — remainder of [#176](TODO-DONE.md#176) (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
-| 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[184](#184) Adept powers: a meditating figure with an aura<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[356](#356) Vehicle tokens are about twice the length of their art (provisional number) |
+| 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[184](#184) Adept powers: a meditating figure with an aura<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
@@ -462,19 +462,6 @@ Each family below also needs: the mapping in `item-icons.mjs`, a test that every
 ⚠ Today only gear, ammunition, medical, programs, decks and Matrix actors are drawn; **every other type
 still shows one painted texture per type** (`TYPE_ART`) — that is why all firearms look alike. No
 per-weapon-class art was ever drawn.
-
-## 356. Vehicle tokens are about twice the length of their art (provisional number) — **found in the visual walkthrough, 2026-12-04**
-
-TESTING §78: the Ares Roadmaster's token is 2.5 × 7 squares while its art is 184 × 251 px, so the hitbox runs about twice the
-picture's length. **Checked 2026-12-06:** the token is right and the picture is wrong. The Roadmaster's footprint is 2.5 × 7 m
-(`vehicle-art-map.mjs`; the stock `armored-truck` SVG is drawn 250 × 700 to match), so 2.5 × 7 squares on a 1 m grid. But its
-token wears the model's top view, `models/ares-roadmaster-top.webp`, 184 × 251 px (aspect 0.73 against the footprint's 0.36).
-Fitted to 2.5 squares wide it draws a truck about 3.4 m long inside a 7 m box. Fix: re-render or re-crop every `models/*-top.webp`
-to its footprint's aspect (a test comparing each top view's aspect with its footprint, within ~10%), not shrink the token.
-
-**2026-12-06:** the test is in (`tests/vehicle-top-aspect.test.mjs`; `node tools/vehicle-top-report.mjs` prints the table). 172 of
-189 top views were off; 3 were fixed by cropping. **Still open:** 169 drawings are the wrong shape and need re-rendering — the
-test lists them. Live look: TESTING §123.
 
 ### 📦 Content gaps
 

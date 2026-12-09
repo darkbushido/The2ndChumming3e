@@ -11059,3 +11059,18 @@ weak spots from the first pass are still the 2026-09 drawings: the **light MG** 
 **Done:** the light MG (box magazine, carry handle, perforated jacket, bipod), the laser rifle (bullpup with a power cell,
 fins, coil and lens) and the sniper's skeleton thumbhole stock with cheek piece and monopod — alongside the carbine and
 very heavy pistol redraw the maintainer asked for after TESTING §118.
+
+## 356. Vehicle tokens are about twice the length of their art (provisional number) — **found in the visual walkthrough, 2026-12-04** ✅ (9d90fa18)
+
+TESTING §78: the Ares Roadmaster's token is 2.5 × 7 squares while its art is 184 × 251 px, so the hitbox runs about twice the
+picture's length. **Checked 2026-12-06:** the token is right and the picture is wrong. The Roadmaster's footprint is 2.5 × 7 m
+(`vehicle-art-map.mjs`; the stock `armored-truck` SVG is drawn 250 × 700 to match), so 2.5 × 7 squares on a 1 m grid. But its
+token wears the model's top view, `models/ares-roadmaster-top.webp`, 184 × 251 px (aspect 0.73 against the footprint's 0.36).
+Fitted to 2.5 squares wide it draws a truck about 3.4 m long inside a 7 m box. Fix: re-render or re-crop every `models/*-top.webp`
+to its footprint's aspect (a test comparing each top view's aspect with its footprint, within ~10%), not shrink the token.
+
+**2026-12-06:** the test is in (`tests/vehicle-top-aspect.test.mjs`; `node tools/vehicle-top-report.mjs` prints the table). 172 of
+189 top views were off; 3 were fixed by cropping. **Still open:** 169 drawings are the wrong shape and need re-rendering — the
+test lists them. Live look: TESTING §123.
+
+**2026-12-08:** all 169 re-rendered to their footprint's shape (9d90fa18); the exemption list is empty.
