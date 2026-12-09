@@ -3725,6 +3725,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     await item.update(now ? RW.readyUpdate(item, this.actor.system.attributes?.quickness?.value) : { 'system.ready': false });
     if (now) game.sr3e.SR3EActionLedger?.charge(this.actor, 'readyWeapon', item.name);
     else await game.sr3e.SR3EActionLedger?.dropAim(this.actor, 'putting a weapon away');
+    // Putting the equipped melee weapon away unequips it (TODO 49): it is no longer in hand to defend with.
+    if (!now && RW.unequipsOnPutAway(item, this.actor.system.equippedMelee)) await this.actor.update({ 'system.equippedMelee': '' });
     // More in hand than there are hands (TODO 49) — said, never refused.
     const u = game.sr3e.Hands?.usage(this.actor.items, this.actor.system, i => game.sr3e.ReadyWeapon.isReady(i));
     if (now && u?.over) ui.notifications.warn(`${this.actor.name} is holding ${u.used} hands' worth with ${u.have} hands — put something away.`);
@@ -4607,6 +4609,15 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const actor  = this.actor;
     const itemId = target.dataset.itemId;
     const current = actor.system.equippedMelee;
+    const RW = game.sr3e.ReadyWeapon;
+    const item = actor.items.get(itemId);
+    // Equipping puts the weapon in hand (TODO 49) — a Ready Weapon, a Simple Action; unequipping leaves it where it is.
+    const ready = current === itemId ? null : RW.equipUpdate(item, true);
+    if (ready) {
+      game.sr3e.SR3EActionLedger?.begin(actor);
+      await item.update(RW.readyUpdate(item, actor.system.attributes?.quickness?.value));
+      game.sr3e.SR3EActionLedger?.charge(actor, 'readyWeapon', item.name);
+    }
     await actor.update({ 'system.equippedMelee': current === itemId ? '' : itemId });
   }
 

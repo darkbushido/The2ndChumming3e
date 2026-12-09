@@ -843,6 +843,17 @@ const MIGRATIONS = [
 
   {
     version: '0.10.0',
+    label: 'The melee weapon a character is equipped with is in hand (TODO 49)',
+    /**
+     * Equip now puts the weapon in hand (`ReadyWeapon.equipUpdate`), and a melee weapon only defends while it is held. A sheet
+     * that was equipped before this, with the weapon sheathed (`ready: false`), would stop defending with it — so the equipped
+     * melee weapon is readied. Rule in `ReadyWeapon.readyEquippedMelee` (pure, tested). Characters and NPCs; idempotent.
+     */
+    fixItem: item => ReadyWeapon.readyEquippedMelee(item, item?.parent?.system?.equippedMelee, item?.parent?.type ?? null),
+  },
+
+  {
+    version: '0.10.0',
     label: 'Weapon accessories and vehicle mods explain what they do at the table and in this system (TODO 320)',
     /**
      * The packs' descriptions gained an "At the table / In this system" note (`MOD_DESCRIPTIONS`,

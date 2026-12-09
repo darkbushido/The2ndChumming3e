@@ -105,6 +105,8 @@ const PORDER = { module: '../scripts/data/patient-order.mjs', klass: 'PatientOrd
 const MACROREF = { module: '../scripts/data/macro-refresh.mjs', klass: 'MacroRefresh' };
 const PBADGE = { module: '../scripts/data/pool-badge.mjs', klass: 'PoolBadge' };
 const GSEARCH = { module: '../scripts/data/gear-search.mjs', klass: 'GearSearch' };
+const HANDSR = { module: '../scripts/data/hands.mjs', klass: 'Hands' };
+const Hands_isBlade = i => i?.type === 'melee' && String(i?.system?.category ?? '').toUpperCase() === 'CYB';
 const READY  = { module: '../scripts/data/ready-weapon.mjs', klass: 'ReadyWeapon' };
 const SKILLRULES = { module: '../scripts/data/skill-rules.mjs', klass: 'SkillRules' };
 const KARMA  = { module: '../scripts/data/karma-uses.mjs', klass: 'KarmaPool' };
@@ -6154,5 +6156,35 @@ export const MUTANTS = [
     ...READY, method: 'readyUpdate',
     was:    'one Ready Weapon put the whole stack of throwing knives in hand; it is half Quickness (SR3 p.107, TODO 342)',
     impl:   () => ({ 'system.ready': true }),
+  },
+  {
+    id:     'pair-fire-charges-complex-for-simple-modes',
+    suite:  'hands', ...HANDSR, method: 'pairAction',
+    was:    'firing two guns at once cost two actions; p.106 makes it ONE Simple (Complex only if a gun is on full auto) (TODO 49)',
+    impl:   () => 'fireAutomatic',
+  },
+  {
+    id:     'pair-recoil-own-only',
+    suite:  'hands', ...HANDSR, method: 'pairRecoil',
+    was:    'p.112: uncompensated recoil from one gun also applies to the other; each gun used only its own (TODO 49)',
+    impl:   (own) => Math.max(0, Number(own) || 0),
+  },
+  {
+    id:     'blade-pair-bonus-full-strength',
+    suite:  'hands', ...HANDSR, method: 'bladePairBonus',
+    was:    'p.121: matched implant blades add HALF Strength, rounded down (Logan, STR 6: 6M to 9M), not full Strength (TODO 49)',
+    impl:   (str) => Math.max(0, Number(str) || 0),
+  },
+  {
+    id:     'blade-pair-needs-two',
+    suite:  'hands', ...HANDSR, method: 'hasBladePair',
+    was:    'one spur earned the matched-pair Strength bonus; p.121 asks for two implant weapons (TODO 49)',
+    impl:   (items) => [...(items ?? [])].some(i => Hands_isBlade(i)),
+  },
+  {
+    id:     'quick-draw-partner-takes-ready-guns',
+    suite:  'hands', ...HANDSR, method: 'quickDrawPartner',
+    was:    'the second gun to quick-draw could be one already in hand; only a holstered one is drawn (p.107, TODO 49)',
+    impl:   (items, weapon) => [...(items ?? [])].find(i => i.id !== weapon.id) ?? null,
   },
 ];

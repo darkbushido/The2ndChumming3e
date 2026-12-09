@@ -25,6 +25,7 @@ import { VehicleMounts } from '../data/vehicle-mounts.mjs';
 import { vehicleStat } from '../data/vehicle-mods.mjs';
 import { Fling } from '../data/fling.mjs';
 import { Clout } from '../data/clout.mjs';
+import { Hands } from '../data/hands.mjs';
 import { SpellPoolCap } from '../data/spell-pool-cap.mjs';
 import { ActorRef, actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
 
@@ -188,17 +189,22 @@ export class SR3EItem extends Item {
     const RW = game.sr3e.ReadyWeapon;
     if (!item || item._unarmed || RW.isReady(item)) return 'ready';
     const quick = RW.canQuickDraw(item);
+    // Two pistols or SMGs may be quick-drawn together, +2 to each test (p.107, TODO 49).
+    const mate  = quick ? Hands.quickDrawPartner(actor.items ?? [], item, i => RW.isReady(i), i => RW.canQuickDraw(i)) : null;
     let choice = null;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${item.name} is not ready` },
       content: `<p><strong>${item.name}</strong> is holstered, sheathed or put away — <em>"A weapon must be
         ready before it can be used"</em> (SR3 p.107).</p>
         ${quick ? `<label style="display:block;margin-top:6px"><input type="checkbox" id="sr-qd-holster" checked/>
-          In a proper holster (otherwise +2 to the Quick Draw test)</label>` : ''}`,
+          In a proper holster (otherwise +2 to the Quick Draw test)</label>` : ''}
+        ${mate ? `<label style="display:block;margin-top:6px"><input type="checkbox" id="sr-qd-both"/>
+          Draw <strong>${foundry.utils.escapeHTML(mate.name)}</strong> too — +2 to each test (SR3 p.107)</label>` : ''}`,
       buttons: [
         { label: '✋ Ready it (Simple Action)', action: 'ready', default: true, callback: () => { choice = { how: 'ready' }; } },
         ...(quick ? [{ label: '⚡ Quick Draw — Reaction (4)', action: 'quick',
-          callback: (_e, _b, d) => { choice = { how: 'quick', holstered: !!d.element.querySelector('#sr-qd-holster')?.checked }; } }] : []),
+          callback: (_e, _b, d) => { choice = { how: 'quick', holstered: !!d.element.querySelector('#sr-qd-holster')?.checked,
+            both: !!d.element.querySelector('#sr-qd-both')?.checked }; } }] : []),
         { label: 'Attack anyway', action: 'anyway', callback: () => { choice = { how: 'anyway' }; } },
         { label: 'Cancel', action: 'cancel' },
       ],
@@ -211,13 +217,17 @@ export class SR3EItem extends Item {
       return 'ready';
     }
     // Quick Draw: draw AND fire in one Simple Action, on one success at Reaction (4) (+2 unholstered).
-    const tn   = RW.quickDrawTN({ holstered: choice.holstered });
+    const two  = !!(choice.both && mate);
+    const tn   = RW.quickDrawTN({ holstered: choice.holstered, two });
     const pool = actor.system.attributes?.reaction?.value ?? 1;
-    game.sr3e.SR3EActionLedger?.charge(actor, 'quickDraw', item.name);
-    await game.sr3e.SR3EActor.rollThen(actor, pool, tn, {
-      label: `⚡ ${actor.name} — Quick Draw ${item.name}: Reaction (${tn})`,
-      followUp: { kind: 'quickDraw', ctx: { actorId: actorRef(actor), itemId: item.id, tn } },
-    });
+    game.sr3e.SR3EActionLedger?.charge(actor, 'quickDraw', two ? `${item.name} + ${mate.name}` : item.name);
+    // One Reaction Test PER weapon, each at +2 when two are drawn; the one that clears may fire, the other cannot (p.107).
+    for (const gun of two ? [item, mate] : [item]) {
+      await game.sr3e.SR3EActor.rollThen(actor, pool, tn, {
+        label: `⚡ ${actor.name} — Quick Draw ${gun.name}: Reaction (${tn})`,
+        followUp: { kind: 'quickDraw', ctx: { actorId: actorRef(actor), itemId: gun.id, tn } },
+      });
+    }
     return null;
   }
 
@@ -460,8 +470,26 @@ export class SR3EItem extends Item {
      * Stun track.
      */
     const khDeclared = calledShot.killingHands ?? null;
-    const atkRaw     = khDeclared ? SR3EItem.killingHandsDamage(rawDamage, khDeclared) : rawDamage;
-    const atkDamage  = khDeclared ? SR3EItem.parseDamageCode(atkRaw, actor) : damageBase;
+    let   atkRaw     = khDeclared ? SR3EItem.killingHandsDamage(rawDamage, khDeclared) : rawDamage;
+    let   atkDamage  = khDeclared ? SR3EItem.parseDamageCode(atkRaw, actor) : damageBase;
+    // Matched implant blades (p.121): +½ Strength to Power, for whichever fighter holds the pair. The attacker's box is
+    // in the called-shot dialog; the defender gets it automatically — its card says so.
+    const _bladeBonus = (fighter, weapon) => Hands.isImplantBlade(weapon) && Hands.hasBladePair(fighter.items ?? [])
+      ? Hands.bladePairBonus(fighter.system?.attributes?.strength?.value) : 0;
+    const _withPower = (code, base, extra) => {
+      if (!extra || !base) return { code, base };
+      const b = { ...base, power: base.power + extra };
+      return { code: `${b.power}${b.level}${b.isStun ? ' Stun' : ''}`, base: b };
+    };
+    const _atkPair = calledShot.bladePair ? _bladeBonus(actor, atkWeapon) : 0;
+    if (_atkPair) { const w = _withPower(atkRaw, atkDamage, _atkPair); atkRaw = w.code; atkDamage = w.base; }
+    const _defPair = _bladeBonus(targetActor, defWeapon);
+    let _defDamageBase = defWeapon ? SR3EItem.parseDamageCode(defWeapon.system?.damage ?? '', targetActor) : null;
+    let _defRawDamage  = defWeapon?.system?.damage ?? '';
+    if (_defPair) { const w = _withPower(_defRawDamage, _defDamageBase, _defPair); _defRawDamage = w.code; _defDamageBase = w.base; }
+    if (_atkPair || _defPair) {
+      ui.notifications.info(`Matched implant blades (SR3 p.121): ${[_atkPair ? `${actor.name} +${_atkPair} Power` : '', _defPair ? `${targetActor.name} +${_defPair} Power` : ''].filter(Boolean).join(', ')}.`);
+    }
 
     // Each fighter's OWN wounds raise their own TN — the Melee Modifiers Table's "Character is
     // wounded" row (p.123). The card rolls through `_rollWave`, so nothing else adds them (F3).
@@ -561,8 +589,8 @@ export class SR3EItem extends Item {
       // The Shock Glove's second code (SR3 p.276): the result card posts its own Resist button for it.
       atkExtraDamage:   atkWeapon?.system?.extraDamage ?? '',
       defExtraDamage:   defWeapon?.system?.extraDamage ?? '',
-      defRawDamage:     defWeapon?.system?.damage ?? '',
-      defDamageBase:    defWeapon ? SR3EItem.parseDamageCode(defWeapon.system?.damage ?? '', targetActor) : null,
+      defRawDamage:     _defRawDamage,
+      defDamageBase:    _defDamageBase,
       atkReach,
       defReach,
       // The natural part of each Reach, so the card can show where the extra point came from.
@@ -1424,12 +1452,27 @@ export class SR3EItem extends Item {
       // SS-only weapons: skip the dialog — no recoil, no damage mods
       const isHeavy   = RangeBands.isHeavyWeapon(this.system.category);
       const isShotgun = Shotgun.usesRules(this.system);   // ShtG, or a shotgun-rules weapon (Roomsweeper, SR3 p.277)
-      if (availableModes.length === 1 && availableModes[0] === 'SS') {
+      // Two guns (TODO 49, SR3 p.112): the other pistol/SMG-class gun in hand is offered in this dialog, so both fire
+      // modes are known before either gun rolls (each takes the other's recoil, `Hands.pairRecoil`).
+      const _partner = options.pairedShot ? null
+        : Hands.secondGun(actor.items ?? [], this, i => game.sr3e.ReadyWeapon.isReady(i));
+      const _partnerModes = _partner ? _partner._getAvailableModes().filter(m => m !== 'FA') : [];
+      if (options.pairedShot) {
+        // The second gun of a pair: its mode was chosen with the first; it is fired in the same action (not charged again).
+        const m = options.pairedShot.mode;
+        const rounds = m === 'BF' ? 3 : m === 'SA' ? 1 : 0;
+        const comp = (actor.system.recoilCompensation ?? 0) + IntegralRC.totalComp(this.system, false);
+        const own  = SR3EItem.recoilTN({ mode: m, roundsBefore: options.pairedShot.roundsBefore, roundsThisShot: 0, totalComp: comp });
+        fireModeResult = { mode: m, rounds, roundsWasted: 0, shotgunSpread: 0, weaponComp: IntegralRC.totalComp(this.system, false),
+          recoilTN: Hands.pairRecoil(own, options.pairedShot.otherFresh),
+          additionalTNPenalty: SR3EItem.multiTargetTN(targetPrefill.ordinal) };
+      } else if (availableModes.length === 1 && availableModes[0] === 'SS' && !_partnerModes.length) {
         fireModeResult = { mode: 'SS', rounds: 0, roundsWasted: 0, recoilTN: 0, shotgunSpread: 0,
           // No dialog to ask, so the ordinal comes from who was already shot at (TODO 56.2).
           additionalTNPenalty: SR3EItem.multiTargetTN(targetPrefill.ordinal) };
       } else {
-        fireModeResult = await SR3EItem._promptFireMode(availableModes, actor, this, isHeavy, isShotgun, targetPrefill);
+        fireModeResult = await SR3EItem._promptFireMode(availableModes, actor, this, isHeavy, isShotgun,
+          { ...targetPrefill, pair: _partnerModes.length ? { weapon: _partner, modes: _partnerModes } : null });
         if (!fireModeResult) return null;
       }
 
@@ -1477,7 +1520,7 @@ export class SR3EItem extends Item {
       // ── Per-phase firing allowance ────────────────────────────────────────
       // Warns, never blocks: the caps are stated in Actions and this system does not model
       // the action economy, so phaseFireWarning() infers them from rounds fired. See its doc.
-      const _phaseWarn = SR3EItem.phaseFireWarning(
+      const _phaseWarn = options.pairedShot ? null : SR3EItem.phaseFireWarning(
         fireModeResult.mode, actor.system.roundsFiredThisPhase ?? 0, fireModeRounds);
       if (_phaseWarn) ui.notifications.warn(_phaseWarn);
 
@@ -1837,10 +1880,20 @@ export class SR3EItem extends Item {
 
   // The action it is (TODO 48): thrown — Throw Weapon; a gun or bow — by FIRE MODE, because full
   // auto is a different action (Fire Automatic Weapon, Complex, p.108) from SS/SA/BF (Simple, p.106).
-  if (!options.quickDrawn) game.sr3e.SR3EActionLedger?.charge(actor, this._isConsumable() ? 'throwWeapon' : game.sr3e.SR3EActionLedger.rules.fireAction(fireModeResult?.mode),
-    `${this.name}${fireModeResult?.mode ? ` (${fireModeResult.mode})` : ''}`);
+  // Two guns are ONE action (p.106): the first gun charges it, the second (`pairedShot`) does not.
+  const _pair = fireModeResult?.pair ?? null;
+  if (!options.quickDrawn && !options.pairedShot) {
+    game.sr3e.SR3EActionLedger?.charge(actor,
+      this._isConsumable() ? 'throwWeapon' : _pair ? Hands.pairAction(fireModeResult?.mode, _pair.mode) : game.sr3e.SR3EActionLedger.rules.fireAction(fireModeResult?.mode),
+      `${this.name}${fireModeResult?.mode ? ` (${fireModeResult.mode})` : ''}${_pair ? ` + ${actor.items.get(_pair.weaponId)?.name ?? 'second gun'} (${_pair.mode})` : ''}`);
+  }
   await this._consumeThrown();
-  return actor.rollPool(pool, tn, label, { ...options, karmaDiceCap });
+  const _rolled = await actor.rollPool(pool, tn, label, { ...options, karmaDiceCap });
+  if (_pair) {
+    const partner = actor.items.get(_pair.weaponId);
+    if (partner) await partner.rollWeapon({ pairedShot: { mode: _pair.mode, otherFresh: _pair.ownFresh, roundsBefore: _pair.roundsBefore } });
+  }
+  return _rolled;
 }
 
   /**
@@ -3067,7 +3120,11 @@ export class SR3EItem extends Item {
       : null;
     const KH_NAME = { L: 'Light', M: 'Moderate', S: 'Serious', D: 'Deadly' };
 
-    let result = { calledShot: 'none', calledShotTarget: '', tnMod: 0, charging: false, killingHands: null };
+    // Matched hand razors / spurs · SR3 p.121 (TODO 49): two cyber-implant melee weapons add half Strength to Power.
+    const bladePairOffered = !!weapon && Hands.isImplantBlade(weapon) && Hands.hasBladePair(actor?.items ?? []);
+    const bladePairBonus   = Hands.bladePairBonus(actor?.system?.attributes?.strength?.value);
+
+    let result = { calledShot: 'none', calledShotTarget: '', tnMod: 0, charging: false, killingHands: null, bladePair: false };
     let cancelled = true;
     await foundry.applications.api.DialogV2.wait({
       render: (_event, dialog) => wireDialog(dialog, dialog.element),
@@ -3102,6 +3159,14 @@ export class SR3EItem extends Item {
               Test is at +2 instead.
             </div>
           </div>` : ''}
+          ${bladePairOffered ? `
+          <div style="margin-bottom:8px;padding:6px 8px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r)">
+            <label style="display:flex;align-items:center;gap:8px">
+              <input type="checkbox" id="sr-bladepair-cs" checked/>
+              <span>🗡🗡 <strong>Matched implant blades</strong> — +${bladePairBonus} Power (½ Strength)
+                <span style="color:var(--sr-muted);font-size:11px">(SR3 p.121; none on the test itself)</span></span>
+            </label>
+          </div>` : ''}
           ${khLevel ? `
           <div style="margin-bottom:8px;padding:6px 8px;background:var(--sr-surface);border:1px solid var(--sr-gold);border-radius:var(--r)">
             <label style="display:flex;align-items:center;gap:8px">
@@ -3133,7 +3198,8 @@ export class SR3EItem extends Item {
             const charging = html.querySelector('#sr-charging-cs')?.checked ?? false;
             const killingHands = (html.querySelector('#sr-killinghands-cs')?.checked && khLevel)
               ? khLevel : null;
-            result = { calledShot, calledShotTarget, tnMod, charging, killingHands };
+            const bladePair = bladePairOffered && !!html.querySelector('#sr-bladepair-cs')?.checked;
+            result = { calledShot, calledShotTarget, tnMod, charging, killingHands, bladePair };
           }
         },
         { label: 'Cancel', action: 'cancel' },
@@ -4552,6 +4618,16 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       <button id="sr-reset-recoil" type="button" style="margin-left:auto;padding:1px 7px;font-size:10px;cursor:pointer;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r);color:var(--sr-muted)">↺ Reset</button>
     </div>`;
 
+  // Two guns (TODO 49): fire the other gun in hand in this same action — ticked by default.
+  const pairSection = prefill.pair ? `
+    <div style="margin-top:8px;padding:6px 8px;border:1px solid var(--sr-border);border-radius:var(--r);font-size:12px">
+      <label><input type="checkbox" id="sr-pair" checked/> <strong>Fire both</strong> — ${foundry.utils.escapeHTML(prefill.pair.weapon.name)} in the other hand, one Simple Action
+        <span style="font-size:11px;color:var(--sr-muted)">(SR3 p.106, p.112)</span></label>
+      <label style="display:block;margin-top:4px">${foundry.utils.escapeHTML(prefill.pair.weapon.name)} fires
+        <select id="sr-pair-mode" style="margin-left:6px">${prefill.pair.modes.map(m => `<option value="${m}">${m}</option>`).join('')}</select></label>
+      <div style="font-size:11px;color:var(--sr-muted)">+2 to each gun and no smartlink / goggle / laser bonus; each gun takes the other's uncompensated recoil. Full auto cannot be paired.</div>
+    </div>` : '';
+
   const fireModeTitle = `${weaponName} — Fire Mode`;
   const wireFireMode = (app, html) => {
     const el = html?.querySelector ? html : (html?.[0] ?? null);
@@ -4605,6 +4681,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         <p style="margin:0 0 8px;font-size:12px;color:var(--sr-muted)">Select firing mode:</p>
         ${modeRows}
         ${targetOrdinal}
+        ${pairSection}
         ${spreadRow}
         ${faSection}
         ${recoilState}
@@ -4653,6 +4730,17 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
           if (choke !== null && choke !== weapon.system.choke) await weapon.update({ 'system.choke': choke });
           result = { mode, rounds, roundsWasted, recoilTN, additionalTNPenalty, shotgunSpread, choke, weaponComp: wComp, integralInUse: inUse,
             mountComp: mComp, halve };
+          // Fire both (TODO 49): the other gun's FRESH recoil (this action's rounds, its own compensation) joins this gun's,
+          // and ours is carried for it. Prior rounds are the one shared count and are already in `recoilTN`.
+          if (prefill.pair && el.querySelector('#sr-pair')?.checked && mode !== 'FA') {
+            const pm = el.querySelector('#sr-pair-mode')?.value ?? prefill.pair.modes[0];
+            const partner = prefill.pair.weapon;
+            const pComp = aComp + IntegralRC.totalComp(partner.system, false);
+            const otherFresh = SR3EItem.recoilTN({ mode: pm, roundsBefore: 0, roundsThisShot: 0, totalComp: pComp });
+            const ownFresh   = SR3EItem.recoilTN({ mode, roundsBefore: 0, roundsThisShot: rounds, totalComp: aComp + wComp + mComp, isHeavy, isShotgun, halve });
+            result.recoilTN = Hands.pairRecoil(recoilTN, otherFresh);
+            result.pair = { weaponId: partner.id, mode: pm, ownFresh, roundsBefore };
+          }
         },
       },
       { label: 'Cancel', action: 'cancel' },

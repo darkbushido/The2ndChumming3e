@@ -2564,6 +2564,20 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
       sheet shows its Hands (a compendium rifle 2, a pistol 1). — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (Hands read by `Hands.handsFor`, not off the item sheet)
 - [x] Two ready pistols, fire one → the GM window's Gear group pre-ticks "Using a second firearm +2" and
       does NOT tick smartlink/laser; holster the second → neither. Two assault rifles → never ticked. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs` (the GM window opened directly with that weapon)
+- [ ] **Two guns, one action (TODO 49, SR3 p.106, p.112).** Ready two pistols (or a pistol and an SMG) on a PC in a started
+      combat; fire one → the fire dialog shows **Fire both** (ticked) and the other gun's mode. Confirm with SA + SA → two
+      attack tests, one per gun, and exactly **one** Simple pip filled (the ledger reads "Pistol (SA) + Pistol (SA)"); the
+      GM's TN window offers *second firearm* (+2) pre-ticked on both. Untick **Fire both** → one gun, one Simple.
+- [ ] **Recoil crosses over (p.112).** Both guns on BF, no compensation → each gun's recoil row reads **+6** (own +3, other's +3);
+      give one gun RC 3 → that gun's own +0 but the other's +3 still lands on it. A pistol on SS with a gun on BF: the SS gun takes +3.
+- [ ] **Full auto cannot be paired:** with FA chosen the Fire-both box does nothing and the shot is one gun, one Complex.
+- [ ] **Quick-drawing two (p.107).** Both guns holstered → the not-ready dialog offers **Draw both**; ticked → two Reaction (6) tests
+      (4 +2 each; holstered), one Quick Draw charged; a test that clears readies and offers 🎯 Fire for that gun, a fumble can't fire.
+- [ ] **Matched implant blades (p.121).** A character with two Spurs (or Spur + Hand Razors), Strength 6: the melee called-shot dialog
+      shows "Matched implant blades +3 Power", ticked; the boxing card's attacker code reads 9M (6M +3). Unticked → 6M. The defender
+      with a pair gets it automatically and a note says so. One spur alone: no row.
+- [ ] **Equip = in hand (TODO 49).** ⚔ Equip a sheathed katana → it is readied (✋ lit) and a Simple is charged in the phase;
+      ✋ it away → it is unequipped ("Defends with" falls back). The 0.10.0 migration readies an already-equipped sheathed blade.
 - [ ] After merging, `npm run packs:install` (Foundry closed) so the install's weapons carry `hands`.
 - [x] **Gyro (TODO 18):**
   - [x] Give a character a compendium *Gyro Mount* (sr3 gear, rating 5). The Combat Pool halves, rounded

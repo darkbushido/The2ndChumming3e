@@ -143,7 +143,7 @@ export async function run(t) {
     /if \(!trackOn\) \{[\s\S]{0,400}SR3EItem\._chargeReload\(actor, this, ammo\.system, Math\.max\(0, magSize - \(current\.rounds \|\| 0\)\), gunMech\);[\s\S]{0,120}return;/.test(reloadSrc));
   t.ok('…and with tracking on, for what was actually taken', /SR3EItem\._chargeReload\(actor, this, ammo\.system, plan\.taken, gunMech\)/.test(reloadSrc));
   t.ok('firearms are charged by fire mode, thrown weapons as Throw Weapon',
-    /_isConsumable\(\) \? 'throwWeapon' : game\.sr3e\.SR3EActionLedger\.rules\.fireAction\(fireModeResult\?\.mode\)/.test(item));
+    /_isConsumable\(\) \? 'throwWeapon' : _pair \? Hands\.pairAction\(fireModeResult\?\.mode, _pair\.mode\) : game\.sr3e\.SR3EActionLedger\.rules\.fireAction\(fireModeResult\?\.mode\)/.test(item));   // two guns: one action (TODO 49)
   t.ok('only NATURE spirits are a Complex Action (elementals take hours)', /spiritDef\.category === 'nature'\) game\.sr3e\.SR3EActionLedger\?\.charge\(conjurer, 'summonSpirit'/.test(summ));
   t.is('every flow snapshots at its start, for the undo', (item.match(/SR3EActionLedger\?\.begin\(actor\)/g) ?? []).length + (summ.match(/begin\(conjurer\)/g) ?? []).length, 8);   // 8: unload (TODO 134)
   t.ok('the dodge, soak and resistance handlers never charge', !/charge\(/.test(
