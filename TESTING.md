@@ -4475,3 +4475,9 @@ A scene with a shooter, an NPC, a vehicle and a wall; an IWS Multi-Launcher; six
 - [ ] Tick it: TN drops by 3, never below 2; untick: TN returns exactly (a hand-typed TN is kept). Roll with it ticked: the card label reads "resisting pain (Pain Resistance −3 TN)".
 - [ ] Switch the attribute to Quickness: the box greys out, unticks and gives the TN back. Willpower enables it again.
 - [ ] An actor with no Pain Resistance shows no such row. The wound modifier is unchanged either way.
+
+## 130. 📖 Skill descriptions — TODO 377 — needs a live pass
+
+1. Restart Foundry (or reload after `npm run packs:install`). Open **Skills** → *Pistols*: the sheet's **Notes** holds a line ending *(SR3 p.86)*. Open a language and an interest: each has its category line.
+2. Add a skill from a character's sheet: the new item carries the same text.
+3. Migration (once the release stamps 0.10.0, or `game.sr3e.SR3EMigrations.force()`): an existing character's blank skills gain the text; a skill whose Notes you had typed in is unchanged.
