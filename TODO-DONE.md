@@ -3235,7 +3235,7 @@ of that would not gate melee, it would abolish it. #46 first, always.
 **Live 2026-12-03, e2e-ledger** (`tests/e2e/action-ledger.spec.mjs`): every §40 ledger box passes — FA / skill / melee / spell Complex, dodge, soak
 and spell resistance charge nobody, reloads (clip swap, loose rounds, an arrow) and ↺ after a clip swap. Found:
 [#340](#340) (a reload with ammunition tracking off charges nothing). Take Aim across phases → [#341](#341); dual-wield
-billing stays on [#49](TODO.md#49).
+billing stays on [#49](#49).
 
 > **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). See CLAUDE.md → *Action Tracker /
 > the action ledger*: combatant-flag ledger, self-charging flows, pips for everyone, and the GM's
@@ -3387,6 +3387,82 @@ Melee attacks did not mark the attacker's action on the initiative tracker. **Re
 the tracker fixes (#251, #242):** a melee attack by the acting combatant marks one Complex. A charge is recorded only
 for the tracker's *acting* combatant (`SR3EActionLedger.activeFor`), and before #251 a removed combatant's leftover
 slot pointed the tracker at the wrong row — the likely cause. Watch for it in the next session.
+
+## 49. ✅ Nothing models hands — what is held, and how many can be held (2a4121b5; live pass in #371, CC extras in #370)
+
+**Audit 2026-12-02:** Built (fc30f2f0, `hands.mjs`, `tests/hands.test.mjs`). Live check left: TESTING §40 hands and second gun.
+**Live 2026-12-03:** the hands line, extra hands and the second-gun pre-tick pass (`action-ledger.spec.mjs`,
+`accessories.spec.mjs`). **Still open:** `packs:install` after merge (a maintainer step), and this item's own
+remainders above (one Simple for both guns, recoil crossing over, matched spurs, quick-drawing two).
+
+> **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). `hands` on every weapon (0-2,
+> blank = the category default — the maintainer's decision), filled into all 517 shipped weapons by
+> `tools/fill-weapon-hands.mjs`; `extraHands` on the actor (the GM's box). "In hand" = readied (#47):
+> the Weapons tab says what is held and warns when it is more than the hands. **p.112's second gun is a
+> guess in the GM's TN window** — the row now renders (it had no `mvp` flag), pre-ticked when a second
+> ready pistol/SMG-class gun is in hand, withdrawing the smartlink / goggles / laser guesses. Rules:
+> `scripts/data/hands.mjs`. TESTING.md §40.
+> **Still open here:** firing both guns for ONE Simple Action (each shot is charged; the GM ↺s one),
+> uncompensated recoil crossing to the other gun, matched hand razors/spurs +½ Strength (p.121), quick-
+> drawing two (+2 each), and folding `equippedMelee` into the hand slots.
+
+**Requested 2026-08-11:** *"a person has two hands (unless there is a cyberware option to add more)
+and you can have two one-handed weapons equipped or a two-handed weapon equipped."* Nothing in the
+system tracks this. `equippedMelee` is a single `StringField`, there is no `equippedFirearm` at all
+([#47](#47)), and no weapon knows whether it needs one hand or two.
+
+### ⚠ SR3 does not model hands — it models a WHITELIST, and the difference matters
+
+The instinct "two hands, so two one-handed weapons" is a reasonable abstraction, but it is **not**
+what the book says. **p.112**, Using a Second Firearm:
+
+> "Characters can use two **pistol- or SMG-class weapons**, one in each hand. Doing so, however,
+> imposes a **+2 target modifier to each weapon** and **negates any target number reductions from
+> smartlinks, smart goggles or laser sights**. Additionally, **any uncompensated recoil modifiers
+> applicable to one weapon also apply to the other weapon**."
+
+So the constraint is the weapon *class*, not the hand count. A troll has two hands and still may not
+dual-wield assault rifles. Building this as a pure hand-slot system would quietly permit that — the
+class whitelist has to be a separate gate, not an emergent property of having two free slots.
+
+### What the book gives us, and what the system has
+
+| Rule | Source | State |
+|---|---|---|
+| Dual wield restricted to **pistol/SMG class** | p.112 | ❌ nothing checks |
+| **+2 TN to each weapon** | p.112 | ⚠ exists as a GM checkbox only — `secondFirearm`, `SR3ECombatModifiers.js:57` |
+| **Negates smartlink / smart goggles / laser sight** reductions | p.112 | ❌ |
+| **Uncompensated recoil crosses over** to the other weapon | p.112 | ❌ |
+| Firing both = **one Simple Action** | p.107 | ❌ — noted in [#48](#48) so it is not double-billed |
+| Quick-drawing two = **+2 each** to the Reaction (4) Test | p.107 | ❌ — deferred, see below |
+| Matched hand razors/spurs (one per hand) add **+½ Strength** to Power | p.121 | ❌ |
+
+That last row is the one that shows hands are already load-bearing elsewhere: the book's own example
+has Logan's paired spurs take 6M to **9M** purely because he has one in each arm. Any hand model has
+to reach cyberware, not just carried weapons.
+
+**The smartlink negation is blocked by [#18](#18).** Smartlink and laser sights are currently
+*guessed* from free-text gear (`guessGearModifiers`), so there is no reliable flag to negate. This
+row cannot be done properly until accessories are structured data.
+
+### Shape
+
+- **Hand count is a derived actor field, not the constant 2.** The request explicitly anticipates
+  cyberware changing it, and core has no extra-limb rules — so it must be data-driven from the start
+  rather than hardcoded and later unpicked. Default 2.
+- **Slots supersede `equippedMelee`/`equippedFirearm`** rather than sitting beside them, or the two
+  will disagree. Fold this together with #47 rather than shipping a second equip concept.
+- ⚠ **There is no two-handed flag in SR3, and deriving one is a judgement call, not a lookup.**
+  Rifles, shotguns, LMG-and-heavier, pole arms and bows are all obviously two-handed, but the book
+  never says so in a table — it only ever states the *positive* case for pistols and SMGs. Adding a
+  `hands` field to the weapon model is honest; inferring it from `category` is a guess that will be
+  wrong at the edges (a heavy pistol fired two-handed, a one-handed crossbow).
+- **Quick Draw is explicitly out of scope** — *"we will need some way for someone to quick draw a
+  one-handed weapon if the need arises but that's a problem for another day."* It is specified in
+  #47 (p.107, Reaction (4) Test, +2 unholstered, +2 each for two weapons); do not build it here.
+
+**Seen in play, 2026-10-23:** grenades that were only carried counted as being in hand — an old sheet's
+pre-Ready-Weapon default; fixed by the 0.8.0 migration, [#254](#254).
 
 ## 50. ✅ Ranged attack: no GM TN window, and the TN is read-only — **FIXED**
 
@@ -10995,7 +11071,7 @@ charged. Design notes are in #48's "Take Aim" section. A feature: on a branch.
 ## 342. ✅ Ready Weapon remainders — remainder of [#47](#47) — **DONE in `2dc9dc76`, live check TESTING §125**
 
 Readying throwing weapons in batches (½ Quickness per action, SR3 p.107) is only a tooltip: the stack is one item.
-Quick-drawing two guns (+2 each) is tracked on [#49](TODO.md#49).
+Quick-drawing two guns (+2 each) is tracked on [#49](#49).
 
 ## 345. ✅ An existing world keeps the old character-pack folders after 0.9.1 — **DONE 2026-12-04** (c35e2621, live walk)
 
