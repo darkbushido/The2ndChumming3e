@@ -73,4 +73,55 @@ export async function run(t) {
   // 293 with the SR2 packs parked in archive/sr2/ (2026-09-24); 397 after the fan archive removed 115 firearms, 3 melee and 2 projectiles.
   t.ok('the weapon packs were found', weapons > 250, `${weapons}`);
   t.eq('…and every shipped weapon stores its hands', blank.slice(0, 5), []);
+
+  /* ── Two guns, one action; recoil both ways (SR3 p.106, p.112) ─────────────────────────── */
+  t.is('both guns on a Simple mode: one Simple Action', H.pairAction('SA', 'BF'), 'fireWeapon');
+  t.is('either gun on full auto: the Complex Action', H.pairAction('SA', 'FA'), 'fireAutomatic');
+  t.ok('CC p.94: SA with BF is the same action type', H.sameActionType('SA', 'BF'));
+  t.ok('…SA with FA is not', !H.sameActionType('SA', 'FA'));
+  t.is("each gun takes the other's uncompensated recoil", H.pairRecoil(3, 3), 6);
+  t.is('…a gun with no recoil of its own still takes the other\'s', H.pairRecoil(0, 2), 2);
+  t.is('…never negative', H.pairRecoil(-1, 2), 2);
+
+  /* ── Quick-drawing two (p.107) ─────────────────────────────────────────────────────────── */
+  const holsA = w('firearm', 'HPist', { ready: false, concealability: '6' }), holsB = w('firearm', 'LPist', { ready: false, concealability: '8' });
+  const rifleBig = w('firearm', 'AsRf', { ready: false, concealability: '2' }), bigPist = w('firearm', 'HPist', { ready: false, concealability: '3' });
+  const cq = i => ReadyWeapon.canQuickDraw(i);
+  t.is('the partner is the other holstered pistol', H.quickDrawPartner([holsA, holsB], holsA, ready, cq)?.id, holsB.id);
+  t.is('…never a ready gun', H.quickDrawPartner([holsA, pistol], holsA, ready, cq), null);
+  t.is('…never a rifle or a gun too big to quick-draw', H.quickDrawPartner([holsA, rifleBig, bigPist], holsA, ready, cq), null);
+  t.is('…and a rifle has no partner', H.quickDrawPartner([rifleBig, holsA], rifleBig, ready, cq), null);
+  t.is('two drawn together: +2 to each test', ReadyWeapon.quickDrawTN({ holstered: true, two: true }), 6);
+
+  /* ── Matched hand razors / spurs: +½ Strength to Power (p.121) ─────────────────────────── */
+  const blade = (name, extra = {}) => ({ id: name + Math.random(), name, type: 'melee', system: { category: 'CYB', ...extra } });
+  t.ok('two spurs are a pair', H.hasBladePair([blade('Spur'), blade('Spur')]));
+  t.ok('a spur and hand razors are a pair — "two cyber-implant melee weapons"', H.hasBladePair([blade('Spur'), blade('Hand Razors')]));
+  t.ok('one spur is not', !H.hasBladePair([blade('Spur')]));
+  t.ok('a stack of two counts', H.hasBladePair([blade('Spur', { quantity: 2 })]));
+  t.ok('a sword and a spur are not a pair', !H.hasBladePair([blade('Spur'), { id: 'k', name: 'Katana', type: 'melee', system: { category: 'EDG' } }]));
+  t.ok('a stored spur is not fitted', !H.hasBladePair([blade('Spur'), { ...blade('Spur'), flags: { The2ndChumming3e: { stored: true } } }]));
+  t.is('Logan, Strength 6: +3 (6M → 9M)', H.bladePairBonus(6), 3);
+  t.is('rounded down', H.bladePairBonus(5), 2);
+
+  /* ── Equip puts the weapon in hand (TODO 49) ───────────────────────────────────────────── */
+  const sheathed = w('melee', 'EDG', { ready: false });
+  t.eq('equipping a sheathed blade readies it', ReadyWeapon.equipUpdate(sheathed, true), { 'system.ready': true });
+  t.is('…an already ready one changes nothing', ReadyWeapon.equipUpdate(w('melee', 'EDG'), true), null);
+  t.ok('putting the equipped weapon away unequips it', ReadyWeapon.unequipsOnPutAway({ id: 'a', type: 'melee' }, 'a'));
+  t.ok('…another weapon does not', !ReadyWeapon.unequipsOnPutAway({ id: 'b', type: 'melee' }, 'a'));
+  t.eq('the migration readies the equipped sheathed blade', ReadyWeapon.readyEquippedMelee({ ...sheathed, id: 'a' }, 'a', 'character'), { 'system.ready': true });
+  t.is('…is idempotent', ReadyWeapon.readyEquippedMelee({ ...w('melee', 'EDG'), id: 'a' }, 'a', 'character'), null);
+  t.is('…and leaves an unequipped blade', ReadyWeapon.readyEquippedMelee({ ...sheathed, id: 'b' }, 'a', 'character'), null);
+
+  /* ── Source-level: the flows use the rules (sheets cannot be imported without Foundry) ──── */
+  const itemSrc = read('scripts/documents/SR3EItem.js'), sheetSrc = read('scripts/sheets/SR3EActorSheet.js'), migSrc = read('scripts/SR3EMigrations.js');
+  t.ok('the first gun charges ONE action for the pair, by Hands.pairAction', /Hands\.pairAction\(fireModeResult\?\.mode, _pair\.mode\)/.test(itemSrc));
+  t.ok('the second gun of a pair is not charged', /!options\.quickDrawn && !options\.pairedShot/.test(itemSrc));
+  t.ok('the fire dialog adds the other gun recoil with Hands.pairRecoil', /Hands\.pairRecoil\(recoilTN, otherFresh\)/.test(itemSrc));
+  t.ok('the second gun adds the first one recoil', /Hands\.pairRecoil\(own, options\.pairedShot\.otherFresh\)/.test(itemSrc));
+  t.ok('Quick Draw rolls one test per gun at +2 when two are drawn', /RW\.quickDrawTN\(\{ holstered: choice\.holstered, two \}\)/.test(itemSrc) && /for \(const gun of two \? \[item, mate\] : \[item\]\)/.test(itemSrc));
+  t.ok('the melee flow adds the matched-blade bonus to Power for either fighter', /Hands\.bladePairBonus\(fighter\.system\?\.attributes\?\.strength\?\.value\)/.test(itemSrc) && /_defPair/.test(itemSrc));
+  t.ok('Equip readies the weapon; the ✋ put-away unequips it', /RW\.equipUpdate\(item, true\)/.test(sheetSrc) && /RW\.unequipsOnPutAway\(item, this\.actor\.system\.equippedMelee\)/.test(sheetSrc));
+  t.ok('a 0.10.0 migration readies the equipped melee weapon', /ReadyWeapon\.readyEquippedMelee\(item, item\?\.parent\?\.system\?\.equippedMelee/.test(migSrc));
 }

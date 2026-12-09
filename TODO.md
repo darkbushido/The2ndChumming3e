@@ -29,16 +29,16 @@ programming calculator ([#322](TODO-DONE.md#322), [#323](TODO-DONE.md#323)), vis
 drone ([#237](TODO-DONE.md#237)). **Before the release:** the 0.10.0 rules check (TODO 121), release notes for the new
 features, TODO 316's ✅, and the live checks left in [#93](TODO-DONE.md#93).
 
-**Still open from 0.6:** [#47](TODO-DONE.md#47) · [#48](TODO-DONE.md#48) · [#49](#49) · [#18](TODO-DONE.md#18) · [#124](TODO-DONE.md#124) (waiting on the live
+**Still open from 0.6:** [#47](TODO-DONE.md#47) · [#48](TODO-DONE.md#48) · [#49](TODO-DONE.md#49) · [#18](TODO-DONE.md#18) · [#124](TODO-DONE.md#124) (waiting on the live
 check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the maintainer's last release steps).
 
 ## Contents
 
-**80 open.** 294 done — see [TODO-DONE.md](TODO-DONE.md).
+**81 open.** 295 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [49](#49) Nothing models hands — what is held, and how many can be held<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[370](#370) Spellcasting gaps — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[371](#371) Astral projection and nature-spirit domains — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[372](#372) Matrix: Hacking Pool cap and restrictions, Tar Pit IC — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[373](#373) Combat: movement, perception, grenades, laser range, rigger Control Pool — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[374](#374) Street: fines, permits, SINs, fencing, scanners, ware grades — remainder of [#176](TODO-DONE.md#176) (provisional number) |
+| 📕 Rules not implemented | [226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[370](#370) Spellcasting gaps — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[371](#371) Astral projection and nature-spirit domains — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[372](#372) Matrix: Hacking Pool cap and restrictions, Tar Pit IC — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[373](#373) Combat: movement, perception, grenades, laser range, rigger Control Pool — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[374](#374) Street: fines, permits, SINs, fencing, scanners, ware grades — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[375](#375) Two-weapon rules beyond the core book: Cannon Companion pp.94-97 — remainder of [#49](TODO-DONE.md#49) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[184](#184) Adept powers: a meditating figure with an aura<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
@@ -48,82 +48,6 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
-
-## 49. Nothing models hands — what is held, and how many can be held
-
-**Audit 2026-12-02:** Built (fc30f2f0, `hands.mjs`, `tests/hands.test.mjs`). Live check left: TESTING §40 hands and second gun.
-**Live 2026-12-03:** the hands line, extra hands and the second-gun pre-tick pass (`action-ledger.spec.mjs`,
-`accessories.spec.mjs`). **Still open:** `packs:install` after merge (a maintainer step), and this item's own
-remainders above (one Simple for both guns, recoil crossing over, matched spurs, quick-drawing two).
-
-> **Built 2026-09-15 on `feature/action-economy`** (0.6; not merged). `hands` on every weapon (0-2,
-> blank = the category default — the maintainer's decision), filled into all 517 shipped weapons by
-> `tools/fill-weapon-hands.mjs`; `extraHands` on the actor (the GM's box). "In hand" = readied (#47):
-> the Weapons tab says what is held and warns when it is more than the hands. **p.112's second gun is a
-> guess in the GM's TN window** — the row now renders (it had no `mvp` flag), pre-ticked when a second
-> ready pistol/SMG-class gun is in hand, withdrawing the smartlink / goggles / laser guesses. Rules:
-> `scripts/data/hands.mjs`. TESTING.md §40.
-> **Still open here:** firing both guns for ONE Simple Action (each shot is charged; the GM ↺s one),
-> uncompensated recoil crossing to the other gun, matched hand razors/spurs +½ Strength (p.121), quick-
-> drawing two (+2 each), and folding `equippedMelee` into the hand slots.
-
-**Requested 2026-08-11:** *"a person has two hands (unless there is a cyberware option to add more)
-and you can have two one-handed weapons equipped or a two-handed weapon equipped."* Nothing in the
-system tracks this. `equippedMelee` is a single `StringField`, there is no `equippedFirearm` at all
-([#47](TODO-DONE.md#47)), and no weapon knows whether it needs one hand or two.
-
-### ⚠ SR3 does not model hands — it models a WHITELIST, and the difference matters
-
-The instinct "two hands, so two one-handed weapons" is a reasonable abstraction, but it is **not**
-what the book says. **p.112**, Using a Second Firearm:
-
-> "Characters can use two **pistol- or SMG-class weapons**, one in each hand. Doing so, however,
-> imposes a **+2 target modifier to each weapon** and **negates any target number reductions from
-> smartlinks, smart goggles or laser sights**. Additionally, **any uncompensated recoil modifiers
-> applicable to one weapon also apply to the other weapon**."
-
-So the constraint is the weapon *class*, not the hand count. A troll has two hands and still may not
-dual-wield assault rifles. Building this as a pure hand-slot system would quietly permit that — the
-class whitelist has to be a separate gate, not an emergent property of having two free slots.
-
-### What the book gives us, and what the system has
-
-| Rule | Source | State |
-|---|---|---|
-| Dual wield restricted to **pistol/SMG class** | p.112 | ❌ nothing checks |
-| **+2 TN to each weapon** | p.112 | ⚠ exists as a GM checkbox only — `secondFirearm`, `SR3ECombatModifiers.js:57` |
-| **Negates smartlink / smart goggles / laser sight** reductions | p.112 | ❌ |
-| **Uncompensated recoil crosses over** to the other weapon | p.112 | ❌ |
-| Firing both = **one Simple Action** | p.107 | ❌ — noted in [#48](TODO-DONE.md#48) so it is not double-billed |
-| Quick-drawing two = **+2 each** to the Reaction (4) Test | p.107 | ❌ — deferred, see below |
-| Matched hand razors/spurs (one per hand) add **+½ Strength** to Power | p.121 | ❌ |
-
-That last row is the one that shows hands are already load-bearing elsewhere: the book's own example
-has Logan's paired spurs take 6M to **9M** purely because he has one in each arm. Any hand model has
-to reach cyberware, not just carried weapons.
-
-**The smartlink negation is blocked by [#18](TODO-DONE.md#18).** Smartlink and laser sights are currently
-*guessed* from free-text gear (`guessGearModifiers`), so there is no reliable flag to negate. This
-row cannot be done properly until accessories are structured data.
-
-### Shape
-
-- **Hand count is a derived actor field, not the constant 2.** The request explicitly anticipates
-  cyberware changing it, and core has no extra-limb rules — so it must be data-driven from the start
-  rather than hardcoded and later unpicked. Default 2.
-- **Slots supersede `equippedMelee`/`equippedFirearm`** rather than sitting beside them, or the two
-  will disagree. Fold this together with #47 rather than shipping a second equip concept.
-- ⚠ **There is no two-handed flag in SR3, and deriving one is a judgement call, not a lookup.**
-  Rifles, shotguns, LMG-and-heavier, pole arms and bows are all obviously two-handed, but the book
-  never says so in a table — it only ever states the *positive* case for pistols and SMGs. Adding a
-  `hands` field to the weapon model is honest; inferring it from `category` is a guess that will be
-  wrong at the edges (a heavy pistol fired two-handed, a one-handed crossbow).
-- **Quick Draw is explicitly out of scope** — *"we will need some way for someone to quick draw a
-  one-handed weapon if the need arises but that's a problem for another day."* It is specified in
-  #47 (p.107, Reaction (4) Test, +2 unholstered, +2 each for two weapons); do not build it here.
-
-**Seen in play, 2026-10-23:** grenades that were only carried counted as being in hand — an old sheet's
-pre-Ready-Weapon default; fixed by the 0.8.0 migration, [#254](TODO-DONE.md#254).
 
 ## 226. Pain Resistance against pain itself — **found in the 0.7.0 rules check, 2026-10-18**
 
@@ -292,6 +216,24 @@ The Local Fines table; permits (5% / 10% cost, the test; `legality.mjs` only war
 fencing; weapon (MAD) and cyberware scanners against Concealability; belt and extra-round ammunition price
 adjustments (belt Availability is built); matching cyberware grades beyond the mismatch warning; removal Stress;
 betaware unavailable to starting characters. A small feature set — features, on a branch.
+
+## 375. Two-weapon rules beyond the core book: Cannon Companion pp.94-97 — remainder of [#49](TODO-DONE.md#49) (provisional number) — **filed 2026-12-09**
+
+TODO 49 built the core rules (SR3 p.106, p.107, p.112, p.121). Left, all from CC and the maintainer's call on each:
+- **Ambidexterity Edge** (CC pp.96-97, 2-8 points): every 2 points cut the second-firearm penalty by 1; at 6-8 no Off-Hand skill.
+- **Two-Weapon Melee** (CC p.96): primary and off-hand weapon, an Off-Hand (Weapon) skill, dice = primary skill + half the off-hand skill,
+  and how it sits with p.121's ½ Strength bonus (the text does not say). Needs the Two-Weapon Melee Table read from the page image.
+- **Rangefinders and imaging scopes are negated too** when two guns fire (CC p.94, beside smartlinks, goggles and laser sights) — the
+  second-firearm guess in `guessGearModifiers` withdraws only the first three. The CC "same action type" warning exists only
+  as a rule (`Hands.sameActionType`); nothing calls it yet because full auto cannot be paired.
+- **Pairing full auto** — each gun would be Complex; the book says nothing on the cost of two FA bursts. Not built: Fire both is SS/SA/BF.
+- **Quick Draw Holster** (CC p.33) — ignores the improper-holster +2; the gear table also shows a "-2" to read off the page image.
+
+## 376. TODO 49's live pass — Foundry was not running when it was built (provisional number) — **filed 2026-12-09**
+
+Unit tests, source checks and mutants are green; no live client was available. Walk TESTING §40's new steps (two guns, recoil both ways,
+Quick Draw two, matched blades, Equip = in hand) and run `tests/e2e/action-ledger.spec.mjs` and `accessories.spec.mjs`. Needs the
+0.10.0 migration to have run (a world already on it: re-run through the GM's Migrate button). Add a Playwright step for Fire both.
 
 ### 🪄 Spells & drugs
 

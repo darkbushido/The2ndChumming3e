@@ -63,6 +63,27 @@ export const ReadyWeapon = {
   quickDrawCleared(successes) { return (Number(successes) || 0) >= 1; },
 
   /**
+   * Equipping a melee weapon puts it in hand; putting it away takes it off the equipped slot (TODO 49,
+   * the maintainer 2026-12-09). `equippedMelee` stays as WHICH held weapon defends, so it needs no new field.
+   * Returns the item update (or null when it is already so).
+   */
+  equipUpdate(item, equipping) {
+    if (!equipping || ReadyWeapon.isReady(item)) return null;
+    return { 'system.ready': true };
+  },
+
+  /** Does putting this weapon away also unequip it? Only the equipped melee weapon is ever unequipped. */
+  unequipsOnPutAway(item, equippedId) {
+    return !!item && item.type === 'melee' && !!equippedId && item.id === equippedId;
+  },
+
+  /** The 0.10.0 migration (TODO 49): the weapon a character is equipped with is in hand. Returns the delta or null. */
+  readyEquippedMelee(item, equippedId, parentType) {
+    if (!['character', 'npc'].includes(parentType) || !equippedId || item?.id !== equippedId) return null;
+    return item?.type === 'melee' && !ReadyWeapon.isReady(item) ? { 'system.ready': true } : null;
+  },
+
+  /**
    * Does a weapon being created on this actor start put away? True for a character's or NPC's
    * holsterable weapons; never for the body's own (fists, cyber-melee), a weapon that takes no hand
    * (a cybergun — `hands: 0`, set by cyber-weapons.mjs) or a vehicle's mounts.
