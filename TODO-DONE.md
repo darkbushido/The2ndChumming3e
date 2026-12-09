@@ -7702,6 +7702,14 @@ exactly — the smallest modifier that reads the typed total; the sheet passes b
 `data-pool-gyro` flag. A total that cannot be hit (negative, fractional) is rounded to the nearest and warned,
 never refused. Live step: TESTING.md §50. This is a bug fix, so it goes on `main`.
 
+## 226. ✅ Pain Resistance against pain itself — **found in the 0.7.0 rules check, 2026-10-18**
+
+**SR3 p.170:** besides offsetting wound modifiers, *"The level is subtracted from your target numbers to resist
+pain"*: torture, a painful disease, interrogation. The system reads `painResistance` only for the wound lookup
+(rules check `magic/physical-adepts.md#74`). Wanted: the level offered as a TN reduction on a test the GM marks
+as resisting pain (a roll-dialog row, or a GM tool), stated, never applied without a click. **The maintainer,
+2026-10-18:** not needed now.
+
 ## 234. ✅ Vehicle weapon mounts: hardpoints, firmpoints, fixed mounts — **found in the 0.7.0 rules check, 2026-10-18** · built `442ec55e`
 
 **SR3 p.307:** hardpoints carry heavy and vehicle weapons (MMG and larger), firmpoints lighter ones; a vehicle's

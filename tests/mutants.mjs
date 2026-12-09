@@ -409,6 +409,20 @@ export const MUTANTS = [
     impl:   (o, b) => (Number(b) || 0) > 0 && (Number(o) || 0) >= (Number(b) || 0),
   },
   {
+    id:     'pain-resistance-tn-no-floor',
+    suite:  'pain-resistance',
+    module: '../scripts/data/pain-resistance.mjs', klass: 'PainResistance', method: 'reduce',
+    was:    'the level subtracted with no floor — a TN could fall below 2 (SR3 p.170, TODO 226)',
+    impl:   (tn, lvl) => { const t = Math.trunc(Number(tn) || 0), l = Math.max(0, Math.trunc(Number(lvl) || 0)); return { tn: t - l, delta: -l }; },
+  },
+  {
+    id:     'pain-resistance-any-attribute',
+    suite:  'pain-resistance',
+    module: '../scripts/data/pain-resistance.mjs', klass: 'PainResistance', method: 'applies',
+    was:    'offered on every attribute, though p.170 names only Body and Willpower Tests (TODO 226)',
+    impl:   () => true,
+  },
+  {
     id:     'quick-strike-unwounded-boxes',
     suite:  'quick-strike',
     module: '../scripts/data/quick-strike.mjs', klass: 'QuickStrike', method: 'unwounded',

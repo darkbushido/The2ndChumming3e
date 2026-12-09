@@ -4046,3 +4046,9 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] Summon a fire elemental, a forest spirit and a city spirit: each new actor's sheet and token show **its own** portrait (flame being, antlered woodland guardian, scrap-and-neon figure), on a transparent background with no white fringe on the dark sheet.
 - [ ] A spirit summoned under 0.9.1 (neon icon) takes its type's portrait on the next world load; a spirit whose art a GM changed keeps it.
 - [ ] All eighteen types (four elementals; forest, river, wind, field, city, desert, mountain, swamp, hearth, prairie, mist, storm, lake, sea) show a portrait, none the neon fallback.
+
+## Pain Resistance against pain — TODO 226 (branch `claude/todo-226-pain-resistance-4ed07d`) — needs a live pass
+- [ ] Give an actor Pain Resistance 3 (adept power). Roll **Body** from the sheet: the Roll Options dialog shows an unticked **Resisting pain: −3 TN (Pain Resistance, SR3 p.170)** box; TN is the usual 4 (+ wound) until ticked.
+- [ ] Tick it: TN drops by 3, never below 2; untick: TN returns exactly (a hand-typed TN is kept). Roll with it ticked: the card label reads "resisting pain (Pain Resistance −3 TN)".
+- [ ] Switch the attribute to Quickness: the box greys out, unticks and gives the TN back. Willpower enables it again.
+- [ ] An actor with no Pain Resistance shows no such row. The wound modifier is unchanged either way.
