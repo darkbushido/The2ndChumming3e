@@ -1123,7 +1123,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     /* A drone the rigger isn't jumped into rolls its own Pilot Rating, with no pools: a secondary
      * drone or the captain's chair (RCD), or a drone on its own (SR3 p.154, Rigging.droneTestRoller).
      * A driver picked by hand (the GM tool) drives. */
-    const pilotRating = vehicleStat(this.actor, 'pilot');
+    const pilotRating = vehicleStat(actor, 'pilot');
     const droneRolls  = !driverOverride
       && Rigging.droneTestRoller(sys.controlMode ?? '', !!driver) === 'pilot'
       && (driver ? sys.controlMode === 'rcd' : pilotRating > 0);
@@ -1196,8 +1196,8 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     }
 
     // Vehicle stats
-    const autonav  = vehicleStat(this.actor, 'autonav');
-    const handling = vehicleStat(this.actor, 'handling') + defTnMod;   // defaulting TN modifier baked in
+    const autonav  = vehicleStat(actor, 'autonav');
+    const handling = vehicleStat(actor, 'handling') + defTnMod;   // defaulting TN modifier baked in
 
     /* Vehicle damage raises the target number of every test involving the vehicle
      * (SR3 p.145) — the book's own Crash Test example opens with "Cruiser has taken Serious
@@ -1280,7 +1280,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     let collisionPool = null;
     if (collision) {
       const ram     = collision.test === 'ram';
-      const speedRt = vehicleStat(this.actor, 'speed');
+      const speedRt = vehicleStat(actor, 'speed');
       const over    = speedRt > 0 && (collision.ctx?.speed ?? 0) > speedRt;
       const vcr2 = vcrRating * 2;   // the Ramming and Braking tables read 2 × VCR (p.141, p.143), not the Driving Test's 1 ×
       collisionRows = `
