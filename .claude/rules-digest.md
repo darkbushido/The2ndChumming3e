@@ -14,7 +14,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `drugs-and-healing.md` 442627285d0e
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` cac57ed6e24b
-- `initiative-and-vehicles.md` 47ab7e1353d9
+- `initiative-and-vehicles.md` dff664d13e8e
 - `karma-and-economy.md` 6e10938cf75e
 - `magic.md` f3e69dced9fa
 - `matrix.md` 358d22b11e2d
@@ -85,6 +85,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Driving Test — runDrivingTest** — SR3 p.134, SR3 p.135, SR3 p.141-146, SR3 p.44, SR3 p.147, SR3 p.141, SR3 p.306, SR3 p.148 — scripts/data/rigging.mjs
 - **Chase quarry & auto-distance  (SR3EVehicleChase.js)** — *(no citation: not audited)* — SR3EVehicleChase.js
 - **💥 Collision — a person, a vehicle or a barrier — TODO 189** — SR3 p.142-148, SR3 p.148, SR3 p.124, SR3 p.143, SR3 p.147, SR3 p.142 — scripts/SR3ECollision.js, scripts/data/collisions.mjs
+- **Off-road — TODO 227 (scripts/data/off-road.mjs)** — SR3 p.130-131 — scripts/data/off-road.mjs
 
 ## karma-and-economy
 - **Karma & advancement (the section opens on SR3 p.242; SR3 p.243 is art)** — SR3 p.242-246, SR3 p.242, SR3 p.243, SR3 p.246, SR3 p.168, SR3 p.248 — data/token-link.mjs, data/gm-only-fields.mjs
