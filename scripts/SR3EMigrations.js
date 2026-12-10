@@ -60,6 +60,7 @@ import { convergenceDelta } from './data/sheaf-steps.mjs';
 import { OrthodoxMode } from './data/orthodox-mode.mjs';
 import { ExampleCharacterArt } from './data/example-character-art.mjs';
 import { SpiritArt } from './data/spirit-art.mjs';
+import { SkillDescriptions } from './data/skill-descriptions.mjs';
 import { CharacterPackMerge } from './data/character-pack-merge.mjs';
 import { CharacterFolders, PACK as CHAR_PACK } from './data/character-folders.mjs';
 import { ModDescriptions } from './data/mod-descriptions.mjs';
@@ -1096,6 +1097,13 @@ const MIGRATIONS = [
      * deleted entry. World items, actors and unlinked tokens. Idempotent.
      */
     fixItem: item => ZoeArmor.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Skills get a description of what they do (TODO 377)',
+    /** Owned skills are copies, so the pack text does not reach them. Fills a BLANK description only; idempotent. */
+    fixItem: SkillDescriptions.fixItem,
   },
 ];
 

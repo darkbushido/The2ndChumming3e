@@ -11158,3 +11158,11 @@ to its footprint's aspect (a test comparing each top view's aspect with its foot
 test lists them. Live look: TESTING §123.
 
 **2026-12-08:** all 169 re-rendered to their footprint's shape (9d90fa18); the exemption list is empty.
+
+## 377. ✅ What each skill does — ab2c3202
+
+All 438 skills in `packs-src/sr3e-skills` shipped with an empty `system.description`. Filled in our own words with the
+page cited (never rulebook text), copied to skills worlds already hold (migration), and added to the guides site
+(`guides/rules/skills.md`). Number is provisional until merged.
+
+---

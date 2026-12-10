@@ -1,3 +1,4 @@
+import { SkillDescriptions } from './data/skill-descriptions.mjs';
 import { CharacterData, NpcData, VehicleData, ICData, HostData, AgentData, WardData } from './data/ActorDataModels.js';
 import {
   MeleeData, ProjectileData, ThrownData, FirearmData, AmmunitionData,
@@ -134,7 +135,8 @@ Hooks.once('init', () => {
           const tmpItem = await Item.create({
             name: s.name, type: 'skill',
             system: { category: cat, skillType: SR3E.skillTypeForCategory(cat),
-                      skillName: s.name, linkedAttribute: s.linkedAttribute, rating: 1 },
+                      skillName: s.name, linkedAttribute: s.linkedAttribute, rating: 1,
+                      description: SkillDescriptions.for({ name: s.name, category: cat, skillType: SR3E.skillTypeForCategory(cat) }) },
           }, { renderSheet: false });
           await pack.importDocument(tmpItem);
           await tmpItem.delete();
