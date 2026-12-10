@@ -9101,6 +9101,20 @@ pain"*: torture, a painful disease, interrogation. The system reads `painResista
 as resisting pain (a roll-dialog row, or a GM tool), stated, never applied without a click. **The maintainer,
 2026-10-18:** not needed now.
 
+## 227. Off-road Handling and Speed — **found in the 0.7.0 rules check, 2026-10-18** ✅
+
+**SR3 p.130:** most ground vehicles have two Handling ratings, the second used *"in off-road terrain"*, and a
+ground vehicle off-road also halves its Speed. The packs carry `handlingOffRoad`, but every Driving Test, chase
+action and Crash Test reads `handling.base` (rules check `rules/vehicles.md#7`). Wanted: an on/off-road choice on
+the Driving Test, the Crash Test and the Chase Scene (per participant), which picks the Handling and halves Speed.
+**The maintainer, 2026-10-18:** may be a bigger issue (the chase's terrain rows, the Collision tool, drones) — a
+feature, on a branch.
+
+**Built 2026-12-09** (`scripts/data/off-road.mjs`; scope ruled by the maintainer the same day): car, motorcycle, military
+and drone get the choice, saved on the vehicle; the Speed Rating halves (not a typed current speed), off-road suspension
+(SR3 p.131) exempts it with an editable override, and Restricted / Tight terrain only hints. Not run live (needs a full
+Foundry restart): TESTING.md §100.
+
 ## 231. ✅ Drones from a deck: actions, subscriber lists, range, sensors — **done 3fb1f146** — **found in the 0.7.0 rules check, 2026-10-18**
 
 Rules check `rules/drones.md`: 46 units not implemented.

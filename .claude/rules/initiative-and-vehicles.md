@@ -194,3 +194,11 @@ Levels Table** and is handed in as `table`; `ramCollision` delegates to it.
   the Ramming Test's successes, or against an assumed 1 hit for an accident (`Collisions.dodgeToBeat`, GM-editable);
   the GM unticks the box to skip it. It rides the ordinary `.sr-dodge-declare-btn` flow, so a tie goes to the vehicle.
 - A vehicle that takes damage is offered a **Crash Test** (`offerCrash`, SR3 p.143/p.147) on its soak result.
+
+### Off-road · *SR3 p.130-131* — TODO 227 (`scripts/data/off-road.mjs`)
+Off-road is anything unpaved: the second Handling rating applies and a ground vehicle's Speed Rating halves (rounded
+down; the book gives no rounding) unless it has off-road suspension. Saved on the vehicle (`system.offRoad`,
+`system.offRoadSpeed` '' auto from the installed mod / 'full' / 'halved'); set on the Stats tab, in the Driving, Crash
+and Collision dialogs, or per participant in the Chase Scene. Car, motorcycle, military and drone only (maintainer,
+2026-12-09). Terrain never ticks it — Restricted / Tight only hints. A typed current speed is never halved.
+⚠ Read Handling and the Speed Rating through `OffRoad`, not `vehicleStat`.
