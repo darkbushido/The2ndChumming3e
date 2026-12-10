@@ -516,6 +516,10 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
        * number is its maximum safe speed [`attributes.speed`]; the lower represents the aircraft's stall speed".
        * 0 = none. Guard reads with `?? 0` (StallSpeed.of). */
       stallSpeed:   new NumberField({ integer: true, initial: 0, min: 0 }),
+      /* Off-road (TODO 227, SR3 p.130-131): driving on anything unpaved — second Handling rating, half Speed.
+       * `offRoadSpeed`: '' reads an installed Off-Road Suspension mod; 'full' / 'halved' override. */
+      offRoad:      new BooleanField({ initial: false }),
+      offRoadSpeed: new StringField({ initial: '' }),
       entryPoints:  new StringField({ initial: '' }),
       cost:         new NumberField({ integer: true, initial: 0, min: 0 }),
       streetIndex:  new NumberField({ initial: 0, min: 0 }),

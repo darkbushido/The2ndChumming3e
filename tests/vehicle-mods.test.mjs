@@ -136,7 +136,7 @@ export async function run(t) {
   t.ok('_prepareVehicle puts the effective figures in value / derived.ew', /_prepareVehicle\(sys, attr\)[\s\S]*?VehicleMods\.effective\(this, this\.items[\s\S]*?attr\[stat\]\.value = r\.value/.test(read('scripts/documents/SR3EActor.js')));
   const sheetSrc = read('scripts/sheets/SR3EVehicleSheet.js');
   const dt = sheetSrc.slice(sheetSrc.indexOf('static async runDrivingTest('), sheetSrc.indexOf('static async runDrivingTest(') + 20000);
-  t.ok('runDrivingTest is static, so it reads its `actor` argument, never this.actor (Handling read 0)', !/this\.actor/.test(dt.slice(0, dt.indexOf('\n  }\n'))) && dt.includes("vehicleStat(actor, 'handling')"));
+  t.ok('runDrivingTest is static, so it reads its `actor` argument, never this.actor (Handling read 0)', !/this\.actor/.test(dt.slice(0, dt.indexOf('\n  }\n'))) && dt.includes("vehicleStat(actor, 'autonav')"));
   t.ok('the Stats tab still edits the base', /name="system\.attributes\.\$\{key\}\.base"/.test(read('scripts/sheets/SR3EVehicleSheet.js')));
 }
 

@@ -5,6 +5,7 @@ import { StallSpeed } from './data/stall-speed.mjs';
 import { openTestFirstWave, openTestExplode, openTestPending, openTestHighest } from './data/open-test.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
 import { vehicleStat } from './data/vehicle-mods.mjs';
+import { OffRoad } from './data/off-road.mjs';
 
 const VEHICLE_TYPES = [
   { key: 'car',          label: 'Car',                        score:   0 },
@@ -175,6 +176,14 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
     // …and once the GM has finished typing it: an aircraft that has dropped below its stall speed (SR3 p.132).
     el.querySelector(`#p-${pid}-speed`)?.addEventListener('change', () => this._checkStall(p));
 
+    // Off-road (TODO 227) → saved on the vehicle, so the sheet and every dialog agree.
+    el.querySelector(`#p-${pid}-offroad`)?.addEventListener('change', async ev => {
+      const v = actorFrom(p.vehicleActorId);
+      if (!v) return;
+      await game.sr3e.SR3EVehicleSheet.saveOffRoad(v, { 'system.offRoad': ev.target.checked });
+      this.render();
+    });
+
     // Distance → just store
     el.querySelector(`#p-${pid}-distance`)?.addEventListener('input', ev => {
       p.distance = parseInt(ev.target.value) || 0;
@@ -279,6 +288,8 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
     el.querySelector(`#p-${p.id}-st`)?.replaceChildren(document.createTextNode(fmt(terrainScore)));
     el.querySelector(`#p-${p.id}-ss`)?.replaceChildren(document.createTextNode(fmt(speedScore)));
     el.querySelector(`#p-${p.id}-sm`)?.replaceChildren(document.createTextNode(maneuver ?? '?'));
+    const hint = el.querySelector(`#p-${p.id}-offhint`);
+    if (hint) hint.hidden = !OffRoad.hintTerrain(actorFrom(p.vehicleActorId), this._terrain);
   }
 
   _refreshAllScores() {
@@ -338,6 +349,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
     const vehicles   = game.actors.filter(a => a.type === 'vehicle' && game.sr3e.isLiveActor(a));
     const characters = game.actors.filter(a => ['character', 'npc'].includes(a.type) && game.sr3e.isLiveActor(a));
     const controlPool = this._controlPool(p);
+    const vehicle    = actorFrom(p.vehicleActorId);
 
     const vehicleOpts = [
       `<option value="">— Select Vehicle —</option>`,
@@ -407,6 +419,12 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
                 </div>
               </label>
             </div>
+            ${vehicle && OffRoad.applies(vehicle) ? `
+            <label class="chase-field" style="flex-direction:row;align-items:center;gap:5px;cursor:pointer"
+                   title="SR3 p.130-131: anything unpaved. Off-road Handling ${OffRoad.handling(vehicle, true)}; Speed Rating ${OffRoad.speedRating(vehicle, true)}. Saved on the vehicle.">
+              <input type="checkbox" id="p-${pid}-offroad" ${OffRoad.active(vehicle) ? 'checked' : ''}/> Off-road
+              <small id="p-${pid}-offhint" style="color:var(--sr-amber)" ${OffRoad.hintTerrain(vehicle, this._terrain) ? '' : 'hidden'}>rough terrain — off-road?</small>
+            </label>` : ''}
             <div class="chase-scores">
               <div class="chase-score-row">
                 <span>Vehicle</span><strong id="p-${pid}-sv">${fmt(vehicleScore)}</strong>
@@ -843,9 +861,9 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
     const vehicle = actorFrom(p.vehicleActorId);
     const { pool: skillPool, label: skillLabel } = this._driverSkillPool(p);
     const vcrRating  = p.vcrActive ? (p.vcrRating ?? 0) : 0;
-    const handling   = vehicle ? vehicleStat(vehicle, 'handling') : 4;
+    const handling   = vehicle ? OffRoad.handling(vehicle) : 4;
     const autonav    = vehicleStat(vehicle, 'autonav');
-    const speedAttr  = vehicleStat(vehicle, 'speed');
+    const speedAttr  = OffRoad.speedRating(vehicle);
     const damageInfo = this._vehicleDamageInfo(p.vehicleActorId);
     const maxSpeedKmct = +(speedAttr * damageInfo.speedMod).toFixed(2); // km/ct
     const exceedsSpeed = p.speed > maxSpeedKmct;

@@ -4046,3 +4046,13 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] Summon a fire elemental, a forest spirit and a city spirit: each new actor's sheet and token show **its own** portrait (flame being, antlered woodland guardian, scrap-and-neon figure), on a transparent background with no white fringe on the dark sheet.
 - [ ] A spirit summoned under 0.9.1 (neon icon) takes its type's portrait on the next world load; a spirit whose art a GM changed keeps it.
 - [ ] All eighteen types (four elementals; forest, river, wind, field, city, desert, mountain, swamp, hearth, prairie, mist, storm, lake, sea) show a portrait, none the neon fallback.
+
+## 100. 🛻 Off-road Handling and Speed (TODO 227 — SR3 p.130-131; needs a FULL Foundry restart: new vehicle fields)
+Use a car with Handling 3, Off-road Handling 5, Speed 100, a driver with the Car skill.
+- [ ] Stats tab: an **Off-road Handling** box, an **Off-road** tickbox and a Speed select (Auto (half) / Full / Half). A helicopter or boat shows none of them.
+- [ ] **Driving Test** (also the Fix: before it, Handling read 0): Base TN 3. Pick Off-road → Base TN and the Handling line read 5. Roll; reopen → still Off-road (saved on the vehicle).
+- [ ] Choose Tight terrain with On road → "is this off-road?" shows; nothing is ticked.
+- [ ] **Crash Test** and **Collision → Ramming / Braking**: same Road surface choice; at 90 m/turn, off-road flips "exceeds its Speed Rating (50)" to Yes; ticking "keeps full Speed" flips it back to No (100).
+- [ ] Drop **Off-Road Suspension** on the car: "keeps full Speed" starts ticked, Auto reads (full); off-road Handling moves by its level.
+- [ ] **Chase Scene**: each ground vehicle has an Off-road tickbox; ticking it changes the actions' Handling and Max Speed, not the typed current speed. Restricted terrain shows the hint.
+- [ ] As a player who owns the driver but not the vehicle, tick it in the Chase Scene: it saves (through the GM).

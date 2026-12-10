@@ -5233,4 +5233,27 @@ export const MUTANTS = [
     impl:   source => /sr3e-example-characters/.test(String(source ?? '')) ? String(source).replace('sr3e-example-characters', 'sr3e-sr3-archetypes') : null,
   },
 
+  /* ── Off-road (SR3 p.130-131) — TODO 227 ─────────────────────────────────────────────────────────────────── */
+  {
+    id:     'off-road-handling-ignored',
+    suite:  'off-road',
+    module: '../scripts/data/off-road.mjs', klass: 'OffRoad', method: 'handling',
+    was:    'every Driving Test, chase action and Crash Test read the on-road Handling, even off-road (SR3 p.130)',
+    impl:   v => v?.system?.attributes?.handling?.value ?? 0,
+  },
+  {
+    id:     'off-road-speed-not-halved',
+    suite:  'off-road',
+    module: '../scripts/data/off-road.mjs', klass: 'OffRoad', method: 'speedRating',
+    was:    'a ground vehicle off-road kept its full Speed Rating (SR3 p.131)',
+    impl:   v => v?.system?.attributes?.speed?.value ?? 0,
+  },
+  {
+    id:     'off-road-suspension-ignored',
+    suite:  'off-road',
+    module: '../scripts/data/off-road.mjs', klass: 'OffRoad', method: 'hasSuspension',
+    was:    'off-road suspension did not exempt a vehicle from the halving (SR3 p.131)',
+    impl:   () => false,
+  },
+
 ];

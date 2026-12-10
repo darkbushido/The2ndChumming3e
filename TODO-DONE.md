@@ -7702,6 +7702,20 @@ exactly — the smallest modifier that reads the typed total; the sheet passes b
 `data-pool-gyro` flag. A total that cannot be hit (negative, fractional) is rounded to the nearest and warned,
 never refused. Live step: TESTING.md §50. This is a bug fix, so it goes on `main`.
 
+## 227. Off-road Handling and Speed — **found in the 0.7.0 rules check, 2026-10-18** ✅
+
+**SR3 p.130:** most ground vehicles have two Handling ratings, the second used *"in off-road terrain"*, and a
+ground vehicle off-road also halves its Speed. The packs carry `handlingOffRoad`, but every Driving Test, chase
+action and Crash Test reads `handling.base` (rules check `rules/vehicles.md#7`). Wanted: an on/off-road choice on
+the Driving Test, the Crash Test and the Chase Scene (per participant), which picks the Handling and halves Speed.
+**The maintainer, 2026-10-18:** may be a bigger issue (the chase's terrain rows, the Collision tool, drones) — a
+feature, on a branch.
+
+**Built 2026-12-09** (`scripts/data/off-road.mjs`; scope ruled by the maintainer the same day): car, motorcycle, military
+and drone get the choice, saved on the vehicle; the Speed Rating halves (not a typed current speed), off-road suspension
+(SR3 p.131) exempts it with an editable override, and Restricted / Tight terrain only hints. Not run live (needs a full
+Foundry restart): TESTING.md §100.
+
 ## 234. ✅ Vehicle weapon mounts: hardpoints, firmpoints, fixed mounts — **found in the 0.7.0 rules check, 2026-10-18** · built `442ec55e`
 
 **SR3 p.307:** hardpoints carry heavy and vehicle weapons (MMG and larger), firmpoints lighter ones; a vehicle's
