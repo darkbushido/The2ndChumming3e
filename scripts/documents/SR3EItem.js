@@ -1,6 +1,7 @@
 import { PoolBadge } from '../data/pool-badge.mjs';
 import { TakeAim } from '../data/take-aim.mjs';
 import { vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
+import { Geasa } from '../data/geasa.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Rigging } from '../data/rigging.mjs';
 import { PrimaryDrone } from '../data/primary-drone.mjs';
@@ -156,7 +157,8 @@ export class SR3EItem extends Item {
 
     // TN modifier from defaulting is baked in here.
     game.sr3e.SR3EActionLedger?.charge(actor, 'useSkill', this.name);   // Use Skill — Complex, SR3 p.108 (TODO 48)
-    return actor.rollPool(pool, tn + defTnMod, label, { ...options });
+    // A Magical Skill takes the broken-geas penalty (MitS p.33, TODO 228).
+    return actor.rollPool(pool, tn + defTnMod, label, { ...options, magicalSkill: Geasa.appliesToCategory(this.system.category) });
   }
 
   /**

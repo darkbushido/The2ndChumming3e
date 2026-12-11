@@ -182,3 +182,18 @@ actor to `SR3EQuery.deciderFor(actor)`; the handler opens `promptSpellDefenseFor
   `_spellResistButton` instead of a Resist Spell button (`spellContext.willingTargetIds`). A **vehicle** is not living and never
   gets a Resist button. ⚠ The Sorcery Test still rolls at the targeted Attribute — the book gives a willing subject no lower TN.
   Touch on a willing subject needs no Unarmed Combat Test (SR3 p.178).
+
+### Initiation, geasa, metamagic  · *MitS pp.30-34, 57-79* (TODO 228)
+Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` (`Geasa`), pure; UI `scripts/SR3EInitiation.js`
+(the Magic-tab block, the ✦ Initiate and ⬇ Lose-a-point dialogs). Fields on character and NPC: `geasa`, `metamagic`,
+`initiationLog`, `signatureFailures` (beside `initiateGrade`). `tests/initiation.test.mjs`, ten mutants.
+- ⚠ **Cost** = (5 + new grade) × 3 / 2.5 / 2 / 1.5, **rounded down** (MitS p.58); an ordeal is −0.5 on the multiplier.
+- ⚠ **Geasa model**: `magic.base` is what is left after losses; while **every** geas is kept, effective Magic
+  (`magic.value`) is base + one per geas (`Geasa.magicBonus`, in `prepareDerivedData`). A broken geas (the player's tick)
+  drops the bonus and adds **+1 TN per geas** to Magical Skill Tests — `rollPool` reads `Geasa.skillTN` for spell,
+  conjuring and `magicalSkill` rolls (`rollSkill` flags the category). Astral combat/assensing never (MitS p.33).
+- Shedding at initiation raises the base by one and drops the geas (no new Magic); an **ordeal geas** sits on the new point
+  (base unchanged, geas added) and can never be removed (MitS p.61). Learning rules and the adept limit (Centering, Divining,
+  Masking only) are `Initiation.canLearn`.
+- Not built (TODO 378-381): technique mechanics, magical groups/strictures, adept geasa on powers, rolled ordeals.
+

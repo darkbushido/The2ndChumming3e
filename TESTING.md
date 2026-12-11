@@ -4491,3 +4491,15 @@ Use a car with Handling 3, Off-road Handling 5, Speed 100, a driver with the Car
 - [ ] Drop **Off-Road Suspension** on the car: "keeps full Speed" starts ticked, Auto reads (full); off-road Handling moves by its level.
 - [ ] **Chase Scene**: each ground vehicle has an Off-road tickbox; ticking it changes the actions' Handling and Max Speed, not the typed current speed. Restricted terrain shows the hint.
 - [ ] As a player who owns the driver but not the vehicle, tick it in the Chase Scene: it saves (through the GM).
+
+## 132. ✦ Initiation, geasa and metamagic (TODO 228 — MitS pp.30-34, 57-79; Magic tab → Initiation · Geasa · Metamagic)
+- [ ] On a full magician with Good Karma 40 and Magic 5: **✦ Initiate to grade 1…** shows 18 alone, and the live line follows the ordeal and group choices (15, 12, 9). Confirm "learn technique → Centering": Good Karma 22, grade 1, Magic 6, Centering listed, a ledger line, and a chat card.
+- [ ] The ledger's ↺ on that line restores Karma, grade, Magic and clears the technique.
+- [ ] With Karma short, the dialog warns in red but still lets you confirm.
+- [ ] On an **adept** the technique list offers only Centering, Divining, Masking; the Power Point total rises by one with Magic.
+- [ ] **⬇ Lose a Magic point…** with "Take a geas" ticked (Gesture): Magic base 6 → 5, a geas row appears and the derived Magic still reads 6. Tick **broken**: Magic reads 5 and the red banner shows +1 TN.
+- [ ] Roll Sorcery or cast a spell with a geas broken: the roll's breakdown names "Broken geas +1" and the TN is one higher. An Astral Combat or Assensing roll is unchanged.
+- [ ] With two geasa broken: −2 Magic, +2 TN. Untick: back to normal.
+- [ ] Initiate with the **Geas** ordeal: a geas that shows "(ordeal — can never be removed)". With **Asceticism**, the chosen Physical Attribute drops by one.
+- [ ] Option **Shed a geas**: the geas disappears, the base rises by one, derived Magic does not change.
+

@@ -34,11 +34,11 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**79 open.** 298 done — see [TODO-DONE.md](TODO-DONE.md).
+**82 open.** 299 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[370](#370) Spellcasting gaps — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[371](#371) Astral projection and nature-spirit domains — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[372](#372) Matrix: Hacking Pool cap and restrictions, Tar Pit IC — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[373](#373) Combat: movement, perception, grenades, laser range, rigger Control Pool — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[374](#374) Street: fines, permits, SINs, fencing, scanners, ware grades — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[375](#375) Two-weapon rules beyond the core book: Cannon Companion pp.94-97 — remainder of [#49](TODO-DONE.md#49) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number) |
+| 📕 Rules not implemented | [229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[370](#370) Spellcasting gaps — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[371](#371) Astral projection and nature-spirit domains — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[372](#372) Matrix: Hacking Pool cap and restrictions, Tar Pit IC — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[373](#373) Combat: movement, perception, grenades, laser range, rigger Control Pool — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[374](#374) Street: fines, permits, SINs, fencing, scanners, ware grades — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[375](#375) Two-weapon rules beyond the core book: Cannon Companion pp.94-97 — remainder of [#49](TODO-DONE.md#49) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[378](#378) Magical groups and strictures<br>[379](#379) What each metamagic technique does<br>[380](#380) Adept geasa on powers, and the Karma Power Point<br>[381](#381) Roll the ordeals and the learning tests |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[184](#184) Adept powers: a meditating figure with an aura<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
@@ -48,26 +48,6 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
-
-## 228. Initiation, metamagic, geasa and magical groups — **found in the 0.7.0 rules check, 2026-10-18**
-
-The system stores `initiateGrade` and nothing else of *Magic in the Shadows* pp.30-33 and 57-79 (rules check
-`magic/initiation.md`: 79 units not implemented). TODO 219 covers the Good Karma costs; this is the mechanics:
-- **Grades** (MitS p.58): +1 Magic per grade (or shed a geas instead), metaplane access for full magicians,
-  altering an astral signature (Magic Test against 6 + …).
-- **The Karma cost** (MitS p.58): base 5 + the new grade, × 3 self / × 2.5 self with an ordeal / × 2 group /
-  × 1.5 group with an ordeal — shared with #219.
-- **Ordeals** (MitS pp.58-61): astral quest, asceticism, deed, familiar, geas, meditation, oath, thesis.
-- **Magical groups and strictures** (MitS pp.61-65): joining (3 Karma + dues), founding, leaving (Magic loss
-  check), strictures and breaking them.
-- **Metamagic** (MitS pp.69-79): learning (one technique per grade, teacher / astral quest / free spirit), and
-  each technique — anchoring, centering (the two-skill rules, MitS pp.72-74), cleansing, divining, invoking,
-  masking, possessing, quickening, reflecting, shielding.
-- **Geasa** (MitS pp.30-33): take one on a lost Magic point, at most unaugmented Willpower, break one and lose all.
-A feature, on a branch; the initiate's Astral Pool and Astral Reaction bonus are being fixed separately (0.7.0).
-
-**Seen in play, 2026-10-23:** an adept can spend Karma on a power point without initiating. The maintainer:
-that purchase should follow the *Magic in the Shadows* rules for it. Not investigated yet (page to find in MitS).
 
 ## 229. Learning spells, and starting Spell Points — **found in the 0.7.0 rules check, 2026-10-18**
 
@@ -217,6 +197,37 @@ TODO 49 built the core rules (SR3 p.106, p.107, p.112, p.121). Left, all from CC
 Unit tests, source checks and mutants are green; no live client was available. Walk TESTING §40's new steps (two guns, recoil both ways,
 Quick Draw two, matched blades, Equip = in hand) and run `tests/e2e/action-ledger.spec.mjs` and `accessories.spec.mjs`. Needs the
 0.10.0 migration to have run (a world already on it: re-run through the GM's Migrate button). Add a Playwright step for Fire both.
+
+## 378. Magical groups and strictures — **split from 228, 2026-12-11**
+
+**MitS pp.61-65:** joining (3 Karma and the first month's dues), founding (two or more Awakened, 3 Karma each; a
+monthly roll to establish a link, TN 12 with modifiers, extra dice 3 Karma each), leaving (a Magic loss check after an
+oath), strictures (attendance, belief, deed, exclusive membership, exclusive ritual, fraternity, geas, obedience,
+sacrifice −1 to every Karma award, secrecy; group strictures), and breaking one (Magic against twice the grade sought,
+one success per stricture, at the next initiation). TODO 228 prices a group initiation (×2) but never asks which group.
+
+## 379. What each metamagic technique does — **split from 228, 2026-12-11**
+
+TODO 228 records which techniques are known. **MitS pp.70-79:** anchoring (stored spells, anchoring foci), Centering
+(the creative skill and Centering skill; success, Drain and penalty uses, pp.72-74; adept centering areas), cleansing,
+divining, invoking, masking (against wards: `initiateGrade` is already read), possessing, quickening (Karma to make a
+spell permanent), reflecting, shielding (a focus at 4 × Force). Start with Centering, the most used.
+
+## 380. Adept geasa on powers, and the Karma Power Point — **split from 228, 2026-12-11**
+
+**MitS p.33:** an adept's geased power costs 75% (rounded up to the nearest 0.25, minimum 0.25), one geas per power,
+breaking it shuts off only the powers it covers. Also from 228's play note (2026-10-23): an adept buys a Power Point
+with Karma without initiating. The book check found the Karma purchase is SR3 p.168 and MitS p.24 says a *magician
+adept* may not buy them (and chooses a Power Point or a technique at initiation) — so the Spend calculator should
+refuse nothing but name that rule for magician adepts. The maintainer to rule.
+
+## 381. Roll the ordeals and the learning tests — **split from 228, 2026-12-11**
+
+TODO 228 leaves the tests to the table. **MitS pp.60-61, 69-70:** the meditation ordeal's three tests (Charisma vs
+Strength, Intelligence vs Quickness, Willpower vs Body; grade × 4 days ÷ successes; +2 on a Squatter/Street lifestyle),
+the astral quest's failure preparation time (Willpower vs the grade, 10 days ÷ successes), the astral signature Magic
+Test (Karma dice only), and the teacher's Magic Test (TN 8 − teacher grade; 14 days ÷ successes; fee grade × 1,000¥ a
+day). `Initiation.teachTN`, `teachDays`, `teachFee`, `signatureTN` already hold the numbers.
 
 ### 🪄 Spells & drugs
 

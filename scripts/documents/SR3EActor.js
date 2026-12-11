@@ -30,6 +30,7 @@ import { ArmorMods } from '../data/armor-mods.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Misfire } from '../data/misfire.mjs';
 import { InitiateAstral } from '../data/initiate-astral.mjs';
+import { Geasa } from '../data/geasa.mjs';
 import { AdeptLevels } from '../data/adept-levels.mjs';
 import { ExtraDamage } from '../data/extra-damage.mjs';
 import { ShockStun, STUN_TN, STUN_STATUS, STUN_PAGE } from '../data/shock-stun.mjs';
@@ -2693,7 +2694,8 @@ _prepareCharacter(sys, attr) {
   const effectiveMagic = Math.max(0, essenceVal - (totalBioIndex / 2));
   if (attr.magic && magicBase > 0) {
     attr.magic.value = Math.min(magicBase, Math.floor(effectiveMagic))
-      + adeptBonus.mag;
+      + adeptBonus.mag
+      + Geasa.magicBonus(this.system.geasa, magicBase);   // kept geasa put the lost points back — MitS p.33 (TODO 228)
   }
   const magicSuppressed = magicBase > 0 && effectiveMagic < magicBase;
 
@@ -3003,10 +3005,14 @@ _prepareCharacter(sys, attr) {
     // scope — so it is `standingTN`, and a dialog that pre-applied that passes `skipSustainMod`.
     const sustainMod   = options.skipSustainMod ? 0 : SR3EActor.standingTN(this);
     if (sustainMod) label = `${label} (${SR3EActor.standingNote(this)})`;
+    // A broken geas: +1 per geas on every MAGICAL SKILL test (MitS p.33). Spells and conjuring are Magical Skills;
+    // `rollSkill` flags the rest. Never astral combat or assensing.
+    const geasMod = (options.isSpellRoll || options.isConjuringRoll || options.magicalSkill) ? Geasa.skillTN(this.system.geasa) : 0;
+    if (geasMod) label = `${label} (${Geasa.note(this.system.geasa)})`;
     let effectiveTN    = options.skipWoundMod
-      ? Math.max(2, tn + signalMod + sustainMod)
-      : Math.max(2, tn - (this.system.woundMod ?? 0) + signalMod + sustainMod);
-    const woundDisplay = (options.skipWoundMod ? 0 : -(this.system.woundMod ?? 0)) + signalMod + sustainMod;
+      ? Math.max(2, tn + signalMod + sustainMod + geasMod)
+      : Math.max(2, tn - (this.system.woundMod ?? 0) + signalMod + sustainMod + geasMod);
+    const woundDisplay = (options.skipWoundMod ? 0 : -(this.system.woundMod ?? 0)) + signalMod + sustainMod + geasMod;
 
     /* 🍀 Karma Pool before the roll (p.246, p.248), from the roll dialog's row. Charged here, once,
      * whichever dialog asked — the dialogs only collect the numbers. */
