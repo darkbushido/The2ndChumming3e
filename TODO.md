@@ -34,12 +34,12 @@ table below is regenerated — do not edit the table by hand. Grouping is by *ki
 
 ## Contents
 
-**105 open.** 210 done — see [TODO-DONE.md](TODO-DONE.md).
+**108 open.** 211 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 🔵 In progress | [93](#93) 🧪 Test in Foundry — everything on branch `fix/racial-mods` |
-| 📕 Rules not implemented | [47](#47) Ready Weapon is unmodelled — you can attack with a weapon you never drew<br>[48](#48) The GM hand-charges every action — most of them are knowable<br>[49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[228](#228) Initiation, metamagic, geasa and magical groups<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[231](#231) Drones from a deck: actions, subscriber lists, range, sensors<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[237](#237) One primary drone, and firing only from it<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[265](#265) Mods that attach to vehicles and drones<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil<br>[287](#287) Vehicle and drone design — a chassis and Design Points (R3R) |
+| 📕 Rules not implemented | [47](#47) Ready Weapon is unmodelled — you can attack with a weapon you never drew<br>[48](#48) The GM hand-charges every action — most of them are knowable<br>[49](#49) Nothing models hands — what is held, and how many can be held<br>[176](#176) Rules check 0.6.1 — Rules the guides state that the code does not implement<br>[203](#203) Spare clips belong to one weapon<br>[226](#226) Pain Resistance against pain itself<br>[227](#227) Off-road Handling and Speed<br>[229](#229) Learning spells, and starting Spell Points<br>[230](#230) Detection spells: range and results<br>[231](#231) Drones from a deck: actions, subscriber lists, range, sensors<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[237](#237) One primary drone, and firing only from it<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[265](#265) Mods that attach to vehicles and drones<br>[266](#266) Every mod says what it is a mod FOR; the armour options become one document each<br>[276](#276) Mods installed inside the item they modify — weapons first<br>[278](#278) Weapon damage — a destroyed barrel's repair, and the barrel extension's price<br>[279](#279) Cannon Companion gunsmithing — firearm design and customisation<br>[282](#282) Vehicle weapons fire with no recoil<br>[287](#287) Vehicle and drone design — a chassis and Design Points (R3R)<br>[378](#378) Magical groups and strictures<br>[379](#379) What each metamagic technique does<br>[380](#380) Adept geasa on powers, and the Karma Power Point<br>[381](#381) Roll the ordeals and the learning tests |
 | 🪄 Spells & drugs | [124](#124) Drug rules — addiction, tolerance and effects<br>[297](#297) The Vehicle Designer as a shop — a wizard with cards, art and a mod shelf<br>[311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137) |
 | 🖥 Matrix | [120](#120) A Matrix Defragged adapter for HoloSuite Hacking (fork)<br>[128](#128) Overwatch's crash trigger, Suppression, and the Security Sheaf's Trigger Steps<br>[130](#130) Store implant names plainly, with the rating only in the field<br>[178](#178) Ammunition: tip colour by ammo type, and magazine art by weapon class<br>[179](#179) Armour: a drawn icon per garment — and armour mods look wrong<br>[180](#180) Drugs: drawn icons in the same style<br>[181](#181) Firearms: one icon per weapon class<br>[182](#182) Melee, projectile, thrown and vehicle weapons: icons by weapon kind<br>[183](#183) Vehicles and drones: an icon that shows class, movement and seats<br>[184](#184) Adept powers: a meditating figure with an aura<br>[185](#185) Bioware and cyberware: an icon that shows what the implant is<br>[186](#186) Spells: a mystic circle, colour-coded to what the spell does<br>[187](#187) Gear descriptions — paraphrased from the books<br>[188](#188) Rated equipment: rethink "each item × the number of ratings"<br>[257](#257) Top-down token art for every vehicle and drone<br>[292](#292) The Killer, Sparky and Ripper IC: damage and notes follow the old gradings<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[11](#11) Restore the sr3e-macros pack (and the character importer's delivery)<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[86](#86) The Little Black Book contacts' cyberware does nothing<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[104](#104) Art for the vehicles<br>[117](#117) Every shipped document must carry a book and page<br>[125](#125) Evaluate shadowrun2e.com as a source for 2nd-edition gear |
@@ -580,48 +580,6 @@ action and Crash Test reads `handling.base` (rules check `rules/vehicles.md#7`).
 the Driving Test, the Crash Test and the Chase Scene (per participant), which picks the Handling and halves Speed.
 **The maintainer, 2026-10-18:** may be a bigger issue (the chase's terrain rows, the Collision tool, drones) — a
 feature, on a branch.
-
-## 228. ✅ Initiation, metamagic, geasa and magical groups — **found in the 0.7.0 rules check, 2026-10-18**
-
-Built on branch `claude/sad-leakey-91c5ef` (maintainer's scope, 2026-12-11: core initiation + geasa): the Karma cost
-(MitS p.58), the three options, ordeals as cost plus their direct effects (asceticism, geas), learning a technique
-recorded with who may learn what, and geasa with a broken-geas penalty. Rules in `scripts/data/initiation.mjs` and
-`geasa.mjs`; the block on the Magic tab is `scripts/SR3EInitiation.js`. What it left became 378-381.
-Checked against MitS pages 24, 30-33, 57-61, 69-70 (PDF = printed + 2).
-
-**Seen in play, 2026-10-23:** an adept can spend Karma on a power point without initiating. The maintainer:
-that purchase should follow the *Magic in the Shadows* rules for it. Not investigated yet (page to find in MitS).
-
-## 378. Magical groups and strictures — **split from 228, 2026-12-11**
-
-**MitS pp.61-65:** joining (3 Karma and the first month's dues), founding (two or more Awakened, 3 Karma each; a
-monthly roll to establish a link, TN 12 with modifiers, extra dice 3 Karma each), leaving (a Magic loss check after an
-oath), strictures (attendance, belief, deed, exclusive membership, exclusive ritual, fraternity, geas, obedience,
-sacrifice −1 to every Karma award, secrecy; group strictures), and breaking one (Magic against twice the grade sought,
-one success per stricture, at the next initiation). TODO 228 prices a group initiation (×2) but never asks which group.
-
-## 379. What each metamagic technique does — **split from 228, 2026-12-11**
-
-TODO 228 records which techniques are known. **MitS pp.70-79:** anchoring (stored spells, anchoring foci), Centering
-(the creative skill and Centering skill; success, Drain and penalty uses, pp.72-74; adept centering areas), cleansing,
-divining, invoking, masking (against wards: `initiateGrade` is already read), possessing, quickening (Karma to make a
-spell permanent), reflecting, shielding (a focus at 4 × Force). Start with Centering, the most used.
-
-## 380. Adept geasa on powers, and the Karma Power Point — **split from 228, 2026-12-11**
-
-**MitS p.33:** an adept's geased power costs 75% (rounded up to the nearest 0.25, minimum 0.25), one geas per power,
-breaking it shuts off only the powers it covers. Also from 228's play note (2026-10-23): an adept buys a Power Point
-with Karma without initiating. The book check found the Karma purchase is SR3 p.168 and MitS p.24 says a *magician
-adept* may not buy them (and chooses a Power Point or a technique at initiation) — so the Spend calculator should
-refuse nothing but name that rule for magician adepts. The maintainer to rule.
-
-## 381. Roll the ordeals and the learning tests — **split from 228, 2026-12-11**
-
-TODO 228 leaves the tests to the table. **MitS pp.60-61, 69-70:** the meditation ordeal's three tests (Charisma vs
-Strength, Intelligence vs Quickness, Willpower vs Body; grade × 4 days ÷ successes; +2 on a Squatter/Street lifestyle),
-the astral quest's failure preparation time (Willpower vs the grade, 10 days ÷ successes), the astral signature Magic
-Test (Karma dice only), and the teacher's Magic Test (TN 8 − teacher grade; 14 days ÷ successes; fee grade × 1,000¥ a
-day). `Initiation.teachTN`, `teachDays`, `teachFee`, `signatureTN` already hold the numbers.
 
 ## 229. Learning spells, and starting Spell Points — **found in the 0.7.0 rules check, 2026-10-18**
 
@@ -1244,6 +1202,37 @@ read them from rendered pages (`pdftoppm`), never from `pdftotext`.
   Attack Submarine's People Space is +236,350 (p.196) where every other row prints +236,250. The fuel-cell Medium
   Hovercraft has no starting Acceleration (p.197). The ATV chassis is 595 Design Points (p.202), against 50-338 for the
   other bikes. The tables keep the printed figures; `NOTES` in the module lists them.
+
+## 378. Magical groups and strictures — **split from 228, 2026-12-11**
+
+**MitS pp.61-65:** joining (3 Karma and the first month's dues), founding (two or more Awakened, 3 Karma each; a
+monthly roll to establish a link, TN 12 with modifiers, extra dice 3 Karma each), leaving (a Magic loss check after an
+oath), strictures (attendance, belief, deed, exclusive membership, exclusive ritual, fraternity, geas, obedience,
+sacrifice −1 to every Karma award, secrecy; group strictures), and breaking one (Magic against twice the grade sought,
+one success per stricture, at the next initiation). TODO 228 prices a group initiation (×2) but never asks which group.
+
+## 379. What each metamagic technique does — **split from 228, 2026-12-11**
+
+TODO 228 records which techniques are known. **MitS pp.70-79:** anchoring (stored spells, anchoring foci), Centering
+(the creative skill and Centering skill; success, Drain and penalty uses, pp.72-74; adept centering areas), cleansing,
+divining, invoking, masking (against wards: `initiateGrade` is already read), possessing, quickening (Karma to make a
+spell permanent), reflecting, shielding (a focus at 4 × Force). Start with Centering, the most used.
+
+## 380. Adept geasa on powers, and the Karma Power Point — **split from 228, 2026-12-11**
+
+**MitS p.33:** an adept's geased power costs 75% (rounded up to the nearest 0.25, minimum 0.25), one geas per power,
+breaking it shuts off only the powers it covers. Also from 228's play note (2026-10-23): an adept buys a Power Point
+with Karma without initiating. The book check found the Karma purchase is SR3 p.168 and MitS p.24 says a *magician
+adept* may not buy them (and chooses a Power Point or a technique at initiation) — so the Spend calculator should
+refuse nothing but name that rule for magician adepts. The maintainer to rule.
+
+## 381. Roll the ordeals and the learning tests — **split from 228, 2026-12-11**
+
+TODO 228 leaves the tests to the table. **MitS pp.60-61, 69-70:** the meditation ordeal's three tests (Charisma vs
+Strength, Intelligence vs Quickness, Willpower vs Body; grade × 4 days ÷ successes; +2 on a Squatter/Street lifestyle),
+the astral quest's failure preparation time (Willpower vs the grade, 10 days ÷ successes), the astral signature Magic
+Test (Karma dice only), and the teacher's Magic Test (TN 8 − teacher grade; 14 days ÷ successes; fee grade × 1,000¥ a
+day). `Initiation.teachTN`, `teachDays`, `teachFee`, `signatureTN` already hold the numbers.
 
 ### 🪄 Spells & drugs
 

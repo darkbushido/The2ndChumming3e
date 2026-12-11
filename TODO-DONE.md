@@ -7702,6 +7702,17 @@ exactly — the smallest modifier that reads the typed total; the sheet passes b
 `data-pool-gyro` flag. A total that cannot be hit (negative, fractional) is rounded to the nearest and warned,
 never refused. Live step: TESTING.md §50. This is a bug fix, so it goes on `main`.
 
+## 228. ✅ (commit 16d8163a) Initiation, metamagic, geasa and magical groups — **found in the 0.7.0 rules check, 2026-10-18**
+
+Built on branch `claude/sad-leakey-91c5ef` (maintainer's scope, 2026-12-11: core initiation + geasa): the Karma cost
+(MitS p.58), the three options, ordeals as cost plus their direct effects (asceticism, geas), learning a technique
+recorded with who may learn what, and geasa with a broken-geas penalty. Rules in `scripts/data/initiation.mjs` and
+`geasa.mjs`; the block on the Magic tab is `scripts/SR3EInitiation.js`. What it left became 378-381.
+Checked against MitS pages 24, 30-33, 57-61, 69-70 (PDF = printed + 2).
+
+**Seen in play, 2026-10-23:** an adept can spend Karma on a power point without initiating. The maintainer:
+that purchase should follow the *Magic in the Shadows* rules for it. Not investigated yet (page to find in MitS).
+
 ## 234. ✅ Vehicle weapon mounts: hardpoints, firmpoints, fixed mounts — **found in the 0.7.0 rules check, 2026-10-18** · built `442ec55e`
 
 **SR3 p.307:** hardpoints carry heavy and vehicle weapons (MMG and larger), firmpoints lighter ones; a vehicle's
