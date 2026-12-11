@@ -5,6 +5,7 @@ import { Rigging } from '../data/rigging.mjs';
 import { InsectSpirits } from '../data/insect-spirits.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
 import * as Sustaining from '../data/sustaining.mjs';
+import { PermanentSpell } from '../data/permanent-spell.mjs';
 import { DrugRules } from '../data/drug-rules.mjs';
 import { Ledger } from '../data/ledger.mjs';
 import { Blast } from '../data/blast.mjs';
@@ -4137,6 +4138,12 @@ _prepareCharacter(sys, attr) {
           postRollHtml += SR3EActor.sustainButton(sc.attackerActorId, {
             name: sc.spellName, force: sc.force, spellItemId: sc.spellId, target: sc.targetNames ?? '',
           });
+          // Permanent · SR3 p.178 (TODO 229): the base time to hold it, by Drain Level — a note, never applied.
+          if (PermanentSpell.isPermanent(sc.duration)) {
+            const lvl = PermanentSpell.levelOf(sc.drainStr);
+            postRollHtml += `<div class="sr-soak-action" style="font-size:11px;color:var(--sr-muted)">⏳ ${PermanentSpell.note(lvl)}`
+              + ` With ${bestHits} success${bestHits === 1 ? '' : 'es'} all set aside: ${PermanentSpell.turns(lvl, bestHits)} Turn${PermanentSpell.turns(lvl, bestHits) === 1 ? '' : 's'}.</div>`;
+          }
         }
 
       } else if (state.isDispelRoll && state.dispelContext) {

@@ -7702,6 +7702,17 @@ exactly — the smallest modifier that reads the typed total; the sheet passes b
 `data-pool-gyro` flag. A total that cannot be hit (negative, fractional) is rounded to the nearest and warned,
 never refused. Live step: TESTING.md §50. This is a bug fix, so it goes on `main`.
 
+## 229. Learning spells, and starting Spell Points ✅ — **found in the 0.7.0 rules check, 2026-10-18**
+
+Rules check `magic/spells.md`: the system charges the Karma (Force) to learn a spell but models nothing else.
+- **Learning** (SR3 p.180): a teacher (≈ 1,000¥ × Force) or a formula of your tradition; a lodge or Sorcery
+  library; a Sorcery Test (Magic Background complementary); days = Force ÷ successes; failure wastes Force days.
+- **Formula prices** (SR3 p.305): L/M/S/D Drain → Force × 50 / 100 / 500 / 1,000¥, availability Force/24 hrs …
+- **Spell Points at creation** (SR3 pp.54-55, p.60): 25 for a full magician (aspected per the table), 1 per Force,
+  bonding foci at 1 per Karma, extra points at 25,000¥ each up to 50, nothing above Force 6.
+- **Permanent spells** (SR3 p.178): the base time to sustain by Drain Level (L 5 / M 10 / S 15 / D 20 Turns,
+  ÷ successes allocated) — the table exists only in `SR3EHealing.js`; the cast flow doesn't offer it.
+
 ## 234. ✅ Vehicle weapon mounts: hardpoints, firmpoints, fixed mounts — **found in the 0.7.0 rules check, 2026-10-18** · built `442ec55e`
 
 **SR3 p.307:** hardpoints carry heavy and vehicle weapons (MMG and larger), firmpoints lighter ones; a vehicle's
