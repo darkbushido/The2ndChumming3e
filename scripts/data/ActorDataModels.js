@@ -47,6 +47,37 @@ function sustainedSpellsField() {
   }), { initial: () => [] });
 }
 
+/**
+ * Geasa, metamagic and the initiation record · MitS pp.31-34, 57-79 (TODO 228). One entry per geas
+ * (`broken` is the player's own tick), per technique known, per grade taken.
+ */
+function geasaField() {
+  return new ArrayField(new SchemaField({
+    id:     new StringField({ required: true, initial: '' }),
+    kind:   new StringField({ initial: 'other' }),
+    note:   new StringField({ initial: '' }),
+    broken: new BooleanField({ initial: false }),
+    source: new StringField({ initial: 'loss' }),   // 'loss' | 'ordeal' (an ordeal geas can never be removed)
+  }), { initial: () => [] });
+}
+function metamagicField() {
+  return new ArrayField(new SchemaField({
+    key:   new StringField({ required: true, initial: '' }),
+    grade: new NumberField({ integer: true, initial: 0, min: 0 }),
+    via:   new StringField({ initial: '' }),
+  }), { initial: () => [] });
+}
+function initiationLogField() {
+  return new ArrayField(new SchemaField({
+    grade:  new NumberField({ integer: true, initial: 1, min: 0 }),
+    option: new StringField({ initial: '' }),
+    ordeal: new StringField({ initial: '' }),
+    group:  new BooleanField({ initial: false }),
+    cost:   new NumberField({ integer: true, initial: 0, min: 0 }),
+    note:   new StringField({ initial: '' }),
+  }), { initial: () => [] });
+}
+
 /** Basic persisted attribute: base, value, mod, force */
 function _attr(base = 3) {
   return new SchemaField({
@@ -207,6 +238,10 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       magicTotem:              new StringField({ initial: '' }),
       magicElement:            new StringField({ initial: '' }),
       initiateGrade:           new NumberField({ integer: true, initial: 0, min: 0 }),
+      geasa: geasaField(),
+      metamagic: metamagicField(),
+      initiationLog: initiationLogField(),
+      signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),
       ..._pools(),
       attributes: new SchemaField({
         body:         _attr(3),
@@ -323,6 +358,10 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       magicTotem:       new StringField({ initial: '' }),
       magicElement:     new StringField({ initial: '' }),
       initiateGrade:    new NumberField({ integer: true, initial: 0, min: 0 }),
+      geasa: geasaField(),
+      metamagic: metamagicField(),
+      initiationLog: initiationLogField(),
+      signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),
       ..._pools(),
       attributes: new SchemaField({
         body:         _attr(3),

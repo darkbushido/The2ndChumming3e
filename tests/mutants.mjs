@@ -107,6 +107,8 @@ const APDSM = { module: '../scripts/data/apds.mjs', klass: 'Apds' };
 const MAGICLOSS = { module: '../scripts/data/magic-loss.mjs', klass: 'MagicLoss' };
 const ADEPTLEVELS = { module: '../scripts/data/adept-levels.mjs', klass: 'AdeptLevels' };
 const INITASTRAL = { module: '../scripts/data/initiate-astral.mjs', klass: 'InitiateAstral' };
+const INITIATION = { module: '../scripts/data/initiation.mjs', klass: 'Initiation' };
+const GEASA = { module: '../scripts/data/geasa.mjs', klass: 'Geasa' };
 const MISFIRE = { module: '../scripts/data/misfire.mjs', klass: 'Misfire' };
 const COLLISIONS = { module: '../scripts/data/collisions.mjs', klass: 'Collisions' };
 const CONCEAL = { module: '../scripts/data/concealment.mjs', klass: 'Concealment' };
@@ -5231,6 +5233,77 @@ export const MUTANTS = [
     module: '../scripts/data/character-pack-merge.mjs', klass: 'CharacterPackMerge', method: 'repoint',
     was:    'the compendium-source re-point rewrote any source naming the old pack (a Johnson contact id, an unmoved id) instead of only the four moved actors',
     impl:   source => /sr3e-example-characters/.test(String(source ?? '')) ? String(source).replace('sr3e-example-characters', 'sr3e-sr3-archetypes') : null,
+  },
+
+  {
+    id:     'initiation-cost-rounds-up',
+    suite:  'initiation',
+    ...INITIATION, method: 'cost',
+    was:    'rounding the Karma cost up (17.5 → 18); MitS p.58: round down',
+    impl:   (g, o = {}) => Math.ceil((5 + Number(g)) * (o.group ? (o.ordeal ? 1.5 : 2) : (o.ordeal ? 2.5 : 3))),
+  },
+  {
+    id:     'initiation-ordeal-no-discount',
+    suite:  'initiation',
+    ...INITIATION, method: 'multiplier',
+    was:    'an ordeal that left the multiplier alone; MitS p.58: it lowers it by 0.5',
+    impl:   ({ group = false } = {}) => (group ? 2 : 3),
+  },
+  {
+    id:     'initiation-signature-tn-ignores-failures',
+    suite:  'initiation',
+    ...INITIATION, method: 'signatureTN',
+    was:    'the astral signature TN without the +1 per earlier failure (MitS p.58)',
+    impl:   g => 6 + Math.max(1, Number(g)),
+  },
+  {
+    id:     'initiation-adept-learns-everything',
+    suite:  'initiation',
+    ...INITIATION, method: 'canLearn',
+    was:    'letting an adept learn any technique; MitS p.69: Centering, Divining and Masking only',
+    impl:   () => true,
+  },
+  {
+    id:     'initiation-shed-geas-gains-magic',
+    suite:  'initiation',
+    ...INITIATION, method: 'option',
+    was:    'shedding a geas counted as new Magic; MitS p.58: no new Magic point',
+    impl:   key => ({ technique: { net: 1, magic: 1 }, signature: { net: 1, magic: 1 }, geas: { net: 1, magic: 1 } })[key] ?? null,
+  },
+  {
+    id:     'geas-broken-keeps-the-offset',
+    suite:  'initiation',
+    ...GEASA, method: 'magicBonus',
+    was:    'a broken geas that still offset Magic; MitS p.33: break any one and lose every point they cover',
+    impl:   (geasa, base) => (Number(base) > 0 ? (Array.isArray(geasa) ? geasa.length : 0) : 0),
+  },
+  {
+    id:     'geas-penalty-once-not-per-geas',
+    suite:  'initiation',
+    ...GEASA, method: 'skillTN',
+    was:    'a flat +1 TN for a broken geas instead of +1 per geas held; MitS p.33',
+    impl:   geasa => ((Array.isArray(geasa) ? geasa : []).some(g => g?.broken) ? 1 : 0),
+  },
+  {
+    id:     'geas-limit-ignores-willpower',
+    suite:  'initiation',
+    ...GEASA, method: 'canTake',
+    was:    'no cap on the number of geasa; MitS p.33: at most unaugmented Willpower',
+    impl:   (_g, _w, magic) => Number(magic) > 0,
+  },
+  {
+    id:     'geas-ordeal-can-be-shed',
+    suite:  'initiation',
+    ...GEASA, method: 'shed',
+    was:    'letting initiation shed an ordeal geas; MitS p.61: it can never be removed',
+    impl:   (geasa, id) => { const l = Array.isArray(geasa) ? geasa : []; return l.some(x => x.id === id) ? l.filter(x => x.id !== id) : null; },
+  },
+  {
+    id:     'geas-penalty-on-every-skill',
+    suite:  'initiation',
+    ...GEASA, method: 'appliesToCategory',
+    was:    'the broken-geas penalty on every skill, not only Magical Skills (MitS p.33)',
+    impl:   () => true,
   },
 
 ];

@@ -581,25 +581,47 @@ the Driving Test, the Crash Test and the Chase Scene (per participant), which pi
 **The maintainer, 2026-10-18:** may be a bigger issue (the chase's terrain rows, the Collision tool, drones) — a
 feature, on a branch.
 
-## 228. Initiation, metamagic, geasa and magical groups — **found in the 0.7.0 rules check, 2026-10-18**
+## 228. ✅ Initiation, metamagic, geasa and magical groups — **found in the 0.7.0 rules check, 2026-10-18**
 
-The system stores `initiateGrade` and nothing else of *Magic in the Shadows* pp.30-33 and 57-79 (rules check
-`magic/initiation.md`: 79 units not implemented). TODO 219 covers the Good Karma costs; this is the mechanics:
-- **Grades** (MitS p.58): +1 Magic per grade (or shed a geas instead), metaplane access for full magicians,
-  altering an astral signature (Magic Test against 6 + …).
-- **The Karma cost** (MitS p.58): base 5 + the new grade, × 3 self / × 2.5 self with an ordeal / × 2 group /
-  × 1.5 group with an ordeal — shared with #219.
-- **Ordeals** (MitS pp.58-61): astral quest, asceticism, deed, familiar, geas, meditation, oath, thesis.
-- **Magical groups and strictures** (MitS pp.61-65): joining (3 Karma + dues), founding, leaving (Magic loss
-  check), strictures and breaking them.
-- **Metamagic** (MitS pp.69-79): learning (one technique per grade, teacher / astral quest / free spirit), and
-  each technique — anchoring, centering (the two-skill rules, MitS pp.72-74), cleansing, divining, invoking,
-  masking, possessing, quickening, reflecting, shielding.
-- **Geasa** (MitS pp.30-33): take one on a lost Magic point, at most unaugmented Willpower, break one and lose all.
-A feature, on a branch; the initiate's Astral Pool and Astral Reaction bonus are being fixed separately (0.7.0).
+Built on branch `claude/sad-leakey-91c5ef` (maintainer's scope, 2026-12-11: core initiation + geasa): the Karma cost
+(MitS p.58), the three options, ordeals as cost plus their direct effects (asceticism, geas), learning a technique
+recorded with who may learn what, and geasa with a broken-geas penalty. Rules in `scripts/data/initiation.mjs` and
+`geasa.mjs`; the block on the Magic tab is `scripts/SR3EInitiation.js`. What it left became 378-381.
+Checked against MitS pages 24, 30-33, 57-61, 69-70 (PDF = printed + 2).
 
 **Seen in play, 2026-10-23:** an adept can spend Karma on a power point without initiating. The maintainer:
 that purchase should follow the *Magic in the Shadows* rules for it. Not investigated yet (page to find in MitS).
+
+## 378. Magical groups and strictures — **split from 228, 2026-12-11**
+
+**MitS pp.61-65:** joining (3 Karma and the first month's dues), founding (two or more Awakened, 3 Karma each; a
+monthly roll to establish a link, TN 12 with modifiers, extra dice 3 Karma each), leaving (a Magic loss check after an
+oath), strictures (attendance, belief, deed, exclusive membership, exclusive ritual, fraternity, geas, obedience,
+sacrifice −1 to every Karma award, secrecy; group strictures), and breaking one (Magic against twice the grade sought,
+one success per stricture, at the next initiation). TODO 228 prices a group initiation (×2) but never asks which group.
+
+## 379. What each metamagic technique does — **split from 228, 2026-12-11**
+
+TODO 228 records which techniques are known. **MitS pp.70-79:** anchoring (stored spells, anchoring foci), Centering
+(the creative skill and Centering skill; success, Drain and penalty uses, pp.72-74; adept centering areas), cleansing,
+divining, invoking, masking (against wards: `initiateGrade` is already read), possessing, quickening (Karma to make a
+spell permanent), reflecting, shielding (a focus at 4 × Force). Start with Centering, the most used.
+
+## 380. Adept geasa on powers, and the Karma Power Point — **split from 228, 2026-12-11**
+
+**MitS p.33:** an adept's geased power costs 75% (rounded up to the nearest 0.25, minimum 0.25), one geas per power,
+breaking it shuts off only the powers it covers. Also from 228's play note (2026-10-23): an adept buys a Power Point
+with Karma without initiating. The book check found the Karma purchase is SR3 p.168 and MitS p.24 says a *magician
+adept* may not buy them (and chooses a Power Point or a technique at initiation) — so the Spend calculator should
+refuse nothing but name that rule for magician adepts. The maintainer to rule.
+
+## 381. Roll the ordeals and the learning tests — **split from 228, 2026-12-11**
+
+TODO 228 leaves the tests to the table. **MitS pp.60-61, 69-70:** the meditation ordeal's three tests (Charisma vs
+Strength, Intelligence vs Quickness, Willpower vs Body; grade × 4 days ÷ successes; +2 on a Squatter/Street lifestyle),
+the astral quest's failure preparation time (Willpower vs the grade, 10 days ÷ successes), the astral signature Magic
+Test (Karma dice only), and the teacher's Magic Test (TN 8 − teacher grade; 14 days ÷ successes; fee grade × 1,000¥ a
+day). `Initiation.teachTN`, `teachDays`, `teachFee`, `signatureTN` already hold the numbers.
 
 ## 229. Learning spells, and starting Spell Points — **found in the 0.7.0 rules check, 2026-10-18**
 

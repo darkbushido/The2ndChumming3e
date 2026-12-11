@@ -11,6 +11,7 @@ import { GmOnlyFields } from '../data/gm-only-fields.mjs';
 import { Funds } from '../data/funds.mjs';
 import { CombatPool } from '../data/combat-pool.mjs';
 import { InitiateAstral } from '../data/initiate-astral.mjs';
+import { SR3EInitiation } from '../SR3EInitiation.js';
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { OrthodoxMode } from '../data/orthodox-mode.mjs';
 import { ItemMods } from '../data/item-mods.mjs';
@@ -223,6 +224,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     this._enrichBioFields();
     this._syncDuplicateInputs();
     this._wireOrthodoxProgramRatings();
+    if (this.element) SR3EInitiation.wire(this, this.element);   // TODO 228
   }
 
   _wireOrthodoxProgramRatings() {
@@ -2997,6 +2999,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
 
     return `<div class="tab ${this._activeTab === 'magic' ? 'active' : ''}" data-tab="magic" style="overflow-y:auto">
       ${magicIdentityBlock}
+      ${SR3EInitiation.html(actor)}
       <div style="margin-bottom:10px">
         <div style="font-size:11px;color:var(--sr-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em">Astral</div>
         <div style="display:flex;gap:4px;align-items:center">
