@@ -34,11 +34,11 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**82 open.** 300 done — see [TODO-DONE.md](TODO-DONE.md).
+**82 open.** 301 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[370](#370) Spellcasting gaps — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[371](#371) Astral projection and nature-spirit domains — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[372](#372) Matrix: Hacking Pool cap and restrictions, Tar Pit IC — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[373](#373) Combat: movement, perception, grenades, laser range, rigger Control Pool — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[374](#374) Street: fines, permits, SINs, fencing, scanners, ware grades — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[375](#375) Two-weapon rules beyond the core book: Cannon Companion pp.94-97 — remainder of [#49](TODO-DONE.md#49) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[378](#378) Magical groups and strictures<br>[379](#379) What each metamagic technique does<br>[380](#380) Adept geasa on powers, and the Karma Power Point<br>[381](#381) Roll the ordeals and the learning tests |
+| 📕 Rules not implemented | [230](#230) Detection spells: range and results<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[370](#370) Spellcasting gaps — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[371](#371) Astral projection and nature-spirit domains — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[372](#372) Matrix: Hacking Pool cap and restrictions, Tar Pit IC — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[374](#374) Street: fines, permits, SINs, fencing, scanners, ware grades — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[375](#375) Two-weapon rules beyond the core book: Cannon Companion pp.94-97 — remainder of [#49](TODO-DONE.md#49) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[378](#378) Magical groups and strictures<br>[379](#379) What each metamagic technique does<br>[380](#380) Adept geasa on powers, and the Karma Power Point<br>[381](#381) Roll the ordeals and the learning tests<br>[410](#410) Movement modifiers outside the ranged window — remainder of #373 (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[184](#184) Adept powers: a meditating figure with an aura<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
@@ -155,13 +155,6 @@ Astral projection as an Exclusive Complex Action, 1 Essence per hour, astral mov
 The Hacking Pool cap (`hacking-pool.mjs` derives the pool, no cap); its restrictions beyond black IC; Tar Pit IC
 (only Tar Baby is built; Tar Pit is a comment in `orthodox-sheaf.mjs`). Features, on a branch.
 
-## 373. Combat: movement, perception, grenades, laser range, rigger Control Pool — remainder of [#176](TODO-DONE.md#176) (provisional number)
-
-Movement rates; the Change Position test; Shift Perception; laser-sight range and weather (only the −1 is built);
-grenade timing (next Combat Phase); minigrenade arming (`mini-grenade.mjs` has loading and blast); the optional
-grenade damage rule; a rigger's Control Pool dodge against Handling and Control Pool dice on a vehicle's Damage
-Resistance Test (p.149, from #168). Check each page against the PDF first. Features, on a branch.
-
 ## 374. Street: fines, permits, SINs, fencing, scanners, ware grades — remainder of [#176](TODO-DONE.md#176) (provisional number)
 
 The Local Fines table; permits (5% / 10% cost, the test; `legality.mjs` only warns); SINs and credsticks; fake IDs;
@@ -217,6 +210,12 @@ Strength, Intelligence vs Quickness, Willpower vs Body; grade × 4 days ÷ succe
 the astral quest's failure preparation time (Willpower vs the grade, 10 days ÷ successes), the astral signature Magic
 Test (Karma dice only), and the teacher's Magic Test (TN 8 − teacher grade; 14 days ÷ successes; fee grade × 1,000¥ a
 day). `Initiation.teachTN`, `teachDays`, `teachFee`, `signatureTN` already hold the numbers.
+
+## 410. Movement modifiers outside the ranged window — remainder of #373 (provisional number) — **filed 2026-12-12**
+
+TODO 373 shows the movement rates and ticks the attack window's rows from the declaration. Left: p.108's +1 walking /
++4 running (+2 / +6 on rough or difficult ground) on other tests and in the melee window; interception; applying the
+Athletics (Running) Quickness bonus (p.108, named in the sheet tooltip only).
 
 ### 🪄 Spells & drugs
 
