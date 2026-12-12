@@ -112,7 +112,7 @@ permission, and an oath never.
 
 ---
 
-## Magical groups  *(MitS p.61–65)*
+## Magical groups  *(MitS p.62–65)*
 
 Orders, covens, lodges and circles. What makes one magical is a **magical
 link**, its connection to a spirit **avatar**. Initiating through a group
@@ -145,7 +145,7 @@ only be broken by the group itself, and doing so costs it its link.
 
 **Breaking a stricture** leaves marks in your aura that fellow members can
 see. When you next initiate, roll **Magic** against **twice the grade
-you're seeking**, needing at least one success per stricture broken. Pass
+you're seeking**, needing at least one success per violation. Pass
 and the slate is wiped clean. Fail and the group must expel you, or lose
 its link *(MitS p.62)*.
 
@@ -276,6 +276,9 @@ the Karma and writes what you confirm.
 - **The Initiate Astral Pool** (grade dice) shows beside the Astral Combat Pool. It is offered on astral combat, on
   Assensing, and on rolls made while dual or projecting, and it refreshes with the other pools. A projecting
   initiate's Initiative adds the grade *(MitS p.58)*.
-- **Not tracked yet**: what each technique does once learned (Centering and the rest), magical groups and
-  strictures, geasa on adept powers (the 75% cost, p.33), and rolling the ordeal and learning tests. Apply them at
+- **Magical groups** *(MitS p.62–65)*: the GM keeps them under **🔮 Magical Groups** (Rollable Tables tab), which
+  runs the joining and link tests; your Magic tab shows your group and records broken strictures. Initiation through a
+  linked group asks for the stricture test, and Sacrifice is pre-ticked on Karma awards.
+- **Not tracked yet**: what each technique does once learned (Centering and the rest), finding a group, group
+  resources and patrons, geasa on adept powers (the 75% cost, p.33), and rolling the ordeal and learning tests. Apply them at
   the table.

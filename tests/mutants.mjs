@@ -130,12 +130,62 @@ const ADEPTLEVELS = { module: '../scripts/data/adept-levels.mjs', klass: 'AdeptL
 const INITASTRAL = { module: '../scripts/data/initiate-astral.mjs', klass: 'InitiateAstral' };
 const INITIATION = { module: '../scripts/data/initiation.mjs', klass: 'Initiation' };
 const GEASA = { module: '../scripts/data/geasa.mjs', klass: 'Geasa' };
+const MGROUPS = { module: '../scripts/data/magic-group.mjs', klass: 'MagicGroups' };
 const MISFIRE = { module: '../scripts/data/misfire.mjs', klass: 'Misfire' };
 const COLLISIONS = { module: '../scripts/data/collisions.mjs', klass: 'Collisions' };
 const VTHREAT = { module: '../scripts/data/visible-threat.mjs', klass: 'VisibleThreat' };
 const CONCEAL = { module: '../scripts/data/concealment.mjs', klass: 'Concealment' };
 
 export const MUTANTS = [
+  {
+    id:     'group-join-ignores-grade',
+    suite:  'magic-group',
+    ...MGROUPS, method: 'joinTN',
+    was:    'the admission TN ignoring the applicant’s initiate grade (MitS p.65)',
+    impl:   ({ size = 0, ungeased = 0, failures = 0 } = {}) => { let n = size + 2 * ungeased; if (failures >= 1) n = Math.ceil(n / 2); return Math.max(2, n); },
+  },
+  {
+    id:     'group-link-strictures-raise-tn',
+    suite:  'magic-group',
+    ...MGROUPS, method: 'linkTN',
+    was:    'strictures raising the link TN; MitS p.65: -1 each',
+    impl:   ({ traditions = 1, strictures = 0, priorInitiate = false, dedicatedMonths = 0 } = {}) => Math.max(2, 12 + 2 * (traditions - 1) + strictures - (priorInitiate ? 2 : 0) - dedicatedMonths),
+  },
+  {
+    id:     'group-breach-counts-strictures',
+    suite:  'magic-group',
+    ...MGROUPS, method: 'breachNeeded',
+    was:    'counting distinct strictures, not violations (MitS p.62, Rikki needs 3)',
+    impl:   (list, id) => new Set((list ?? []).filter(x => x.groupId === id).map(x => x.stricture)).size,
+  },
+  {
+    id:     'group-breach-tn-is-grade',
+    suite:  'magic-group',
+    ...MGROUPS, method: 'breachTN',
+    was:    'the stricture test against the grade itself; MitS p.62: twice the grade',
+    impl:   g => Math.max(2, g),
+  },
+  {
+    id:     'group-exclusive-ignores-target',
+    suite:  'magic-group',
+    ...MGROUPS, method: 'exclusiveBreaches',
+    was:    'not flagging the joined exclusive group too (MitS p.63)',
+    impl:   (mine, id) => (mine ?? []).filter(g => g.id !== id && g.strictures.includes('membership')).map(g => g.id),
+  },
+  {
+    id:     'group-sacrifice-not-taken',
+    suite:  'magic-group',
+    ...MGROUPS, method: 'sacrificed',
+    was:    'a Sacrifice member keeping the point (MitS p.63)',
+    impl:   n => Math.max(0, Number(n) || 0),
+  },
+  {
+    id:     'group-oath-due-forever',
+    suite:  'magic-group',
+    ...MGROUPS, method: 'oathDue',
+    was:    'asking for the oath at every initiation; MitS p.63: the first with the group',
+    impl:   group => !!group?.strictures?.includes('oath'),
+  },
   {
     id:     'permanent-spell-reads-as-one-shot',
     suite:  'spell-duration',

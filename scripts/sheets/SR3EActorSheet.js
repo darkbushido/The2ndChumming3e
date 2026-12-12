@@ -16,6 +16,8 @@ import { Funds } from '../data/funds.mjs';
 import { CombatPool } from '../data/combat-pool.mjs';
 import { InitiateAstral } from '../data/initiate-astral.mjs';
 import { SR3EInitiation } from '../SR3EInitiation.js';
+import { groupList, recordBreach } from '../SR3EMagicGroups.js';
+import { MagicGroups } from '../data/magic-group.mjs';
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { OrthodoxMode } from '../data/orthodox-mode.mjs';
 import { PainResistance } from '../data/pain-resistance.mjs';
@@ -6167,24 +6169,34 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const actor = this.actor;
     // An NPC has no karma fields (TODO 83): the update would be dropped and the notice would lie.
     if (!game.sr3e.SR3EActor.hasGoodKarma(actor)) { ui.notifications.warn(`${actor.name} has no Good or Total Karma to award (NPCs carry none).`); return; }
-    let amount = null;
+    let amount = null, giveUp = false;
+    const sac = MagicGroups.sacrificeGroup(groupList(), actorRef(actor));
     await foundry.applications.api.DialogV2.wait({
       window: { title: `Award Karma — ${actor.name}` },
       content: `
         <div style="padding:8px">
           <label>Karma to award:
             <input type="number" id="karma-amount" value="3" min="1" style="width:60px;margin-left:8px"/>
-          </label>
+          </label>${sac ? `
+          <label style="display:block;margin-top:8px;font-size:12px" title="Untick to let them keep the point — that breaks the stricture (MitS p.63).">
+            <input type="checkbox" id="karma-sacrifice" checked/> Sacrifice −1 (${foundry.utils.escapeHTML(sac.name)})
+          </label>` : ''}
         </div>`,
       buttons: [
         {
           label: 'Award', action: 'award', default: true,
-          callback: (_e, _b, dlg) => { amount = parseInt(dlg.element.querySelector('#karma-amount')?.value) || 0; }
+          callback: (_e, _b, dlg) => {
+            amount = parseInt(dlg.element.querySelector('#karma-amount')?.value) || 0;
+            giveUp = !!dlg.element.querySelector('#karma-sacrifice')?.checked;
+          }
         },
         { label: 'Cancel', action: 'cancel' },
       ],
     });
     if (!amount || amount <= 0) return;
+    if (sac && !giveUp) await recordBreach(actor, sac.id, 'sacrifice', `kept the Karma from a ${amount}-point award`);
+    if (sac && giveUp) amount = MagicGroups.sacrificed(amount);
+    if (!amount) return;
 
     const karma      = actor.system.karma      ?? 0;
     const totalKarma = actor.system.totalKarma ?? 0;

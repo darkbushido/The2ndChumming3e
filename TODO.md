@@ -218,6 +218,14 @@ the astral quest's failure preparation time (Willpower vs the grade, 10 days ÷ 
 Test (Karma dice only), and the teacher's Magic Test (TN 8 − teacher grade; 14 days ÷ successes; fee grade × 1,000¥ a
 day). `Initiation.teachTN`, `teachDays`, `teachFee`, `signatureTN` already hold the numbers.
 
+## 430. Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)
+
+TODO 378 built joining, founding, leaving, strictures and the stricture test. Left, **MitS pp.64-66:** finding a group
+(60 days, Etiquette (Magical), TN 12 − Magic, −1 per Awakened/talismonger/fixer contact, days ÷ successes, p.65);
+group resource levels (Street to Luxury: library/lodge ratings, ritual-material discounts) and monthly dues = lifestyle
+cost ÷ members, billed monthly (the group record only has a typed dues figure and a free-text resources note); patrons;
+and the random group tables (size, restrictions, strictures by group type, resources, pp.66).
+
 ### 🪄 Spells & drugs
 
 ## 311. Magic-circle and lodge tiles for summoning and other magical work — **requested 2026-11-19**
