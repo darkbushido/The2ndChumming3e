@@ -16,7 +16,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `essence-and-cyberware.md` cac57ed6e24b
 - `initiative-and-vehicles.md` dff664d13e8e
 - `karma-and-economy.md` 6e10938cf75e
-- `magic.md` 3a8793573dbd
+- `magic.md` ad7a4d4ed2af
 - `matrix.md` 358d22b11e2d
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
@@ -101,7 +101,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Sustained spells** — SR3 p.178, SR3 p.180, SR3 p.183, SR3 p.125, SR3 p.194 — scripts/data/sustaining.mjs, data/sustaining.mjs
 - **Spell Pool** — SR3 p.43
 - **Spellcasting flow** — SR3 p.178, SR3 p.181, SR3 p.182, SR3 p.192, SR3 p.191, SR3 p.183, SR3 p.180-181, SR3 p.160, SR3 p.196, MITS p.56, SR3 p.197, SR3 p.182-183 — scripts/data/spell-pool-cap.mjs, scripts/data/spell-target.mjs, scripts/data/spell-limits.mjs, scripts/data/clout.mjs, scripts/data/fling.mjs, tests/fling.test.mjs, tests/spell-defense.test.mjs
-- **Conjuring  (SR3ESpiritSummoning.js)** — SR3 p.183, SR3 p.178 — SR3ESpiritSummoning.js, scripts/data/willing-target.mjs
+- **Conjuring  (SR3ESpiritSummoning.js)** — SR3 p.182, SR3 p.183, SR3 p.178 — SR3ESpiritSummoning.js, scripts/data/detection-spells.mjs, scripts/SR3EDetection.js, scripts/data/willing-target.mjs
 - **Initiation, geasa, metamagic (TODO 228)** — MITS p.30-34, MITS p.58, MITS p.33, MITS p.61 — scripts/data/initiation.mjs, scripts/data/geasa.mjs, scripts/SR3EInitiation.js, tests/initiation.test.mjs
 
 ## matrix

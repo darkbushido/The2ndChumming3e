@@ -8,6 +8,7 @@ import { AmmoStock } from '../data/ammo-stock.mjs';
 import { Rocket } from '../data/rocket.mjs';
 import * as Sustaining from '../data/sustaining.mjs';
 import { PermanentSpell } from '../data/permanent-spell.mjs';
+import { DetectionSpells } from '../data/detection-spells.mjs';
 import { DrugRules } from '../data/drug-rules.mjs';
 import { Ledger } from '../data/ledger.mjs';
 import { Blast } from '../data/blast.mjs';
@@ -3384,6 +3385,25 @@ _prepareCharacter(sys, attr) {
     </div>`;
   }
 
+  /** The 🔒 Sustain offer for a cast that took effect, or '' for a spell that cannot be held. */
+  static sustainOffer(sc) {
+    if (!Sustaining.isSustainable(sc.duration)) return '';
+    // A detection spell is held on the SUBJECT who has the sense (p.191), not on what it finds.
+    let html = SR3EActor.sustainButton(sc.attackerActorId, {
+      name: sc.spellName, force: sc.force, spellItemId: sc.spellId, target: sc.subjectName ?? sc.targetNames ?? '',
+    });
+    // What holding it means, in plain words — Permanent is NOT a one-shot (played 2026-11-22, SR3 p.178).
+    const why = Sustaining.SpellDuration.durationExplain(sc.duration, { drain: sc.drainStr, name: sc.spellName });
+    if (why) html += `<div class="sr-roll-meta sr-spell-duration-note" style="font-size:11px;color:var(--sr-amber)">${why}</div>`;
+    return html;
+  }
+
+  /** What `rollPool` adds to a spell's TN: wounds, simsense, sustaining/drugs, broken geasa. */
+  static spellTNShift(actor) {
+    return -(actor.system.woundMod ?? 0) + SR3EActor._jackedSignalMod(actor)
+      + SR3EActor.standingTN(actor) + Geasa.skillTN(actor.system.geasa);
+  }
+
   /**
    * Took damage while sustaining — p.178: *"A caster who takes damage while sustaining a spell must
    * make a Sorcery Test against the Force of the spell (plus any injury modifiers) to continue
@@ -4130,7 +4150,12 @@ _prepareCharacter(sys, attr) {
             <div class="sr-staging-result">
               🔮 ${sc.spellName ?? 'Spell'} (${sc.rawDamage}) cast — <strong>${successes} success${successes !== 1 ? 'es' : ''}</strong> vs TN ${tn}${sc.tnSource ? ` <span style="color:var(--sr-muted)">(${sc.tnSource})</span>` : ''}<br>
               ${[sc.limitDrainNote, ...(sc.limitWarnings ?? [])].filter(Boolean).map(n => `<span style="color:var(--sr-amber);font-size:11px">${n}</span><br>`).join('')}
-              ${stageLine}
+              ${sc.isDetection
+                ? `The sense of <strong>${sc.subjectName}</strong> reaches <strong>${sc.senseRange} m</strong> (p.191). Each target
+                   not voluntarily detected resists with Willpower; the net successes set the result (p.192).
+                   While it is sustained, newcomers in range are compared against these same dice.`
+                  + ((sc.targetActorIds ?? []).length ? '' : `<br><strong>${DetectionSpells.resultText(successes)}</strong>`)
+                : stageLine}
             </div>`;
 
           /* Elemental Manipulation (p.183, p.196): a ranged attack, not a spell resistance. Say so, and
@@ -4216,12 +4241,7 @@ _prepareCharacter(sys, attr) {
         // A Sustained or Permanent spell that took effect can be held (p.178) — OFFERED, never
         // automatic: sustaining costs +2 on every test, so it is the caster's choice.
         if (bestHits > 0 && Sustaining.isSustainable(sc.duration)) {
-          postRollHtml += SR3EActor.sustainButton(sc.attackerActorId, {
-            name: sc.spellName, force: sc.force, spellItemId: sc.spellId, target: sc.targetNames ?? '',
-          });
-          // What holding it means, in plain words — Permanent is NOT a one-shot (played 2026-11-22, SR3 p.178).
-          const why = Sustaining.SpellDuration.durationExplain(sc.duration, { drain: sc.drainStr, name: sc.spellName });
-          if (why) postRollHtml += `<div class="sr-roll-meta sr-spell-duration-note" style="font-size:11px;color:var(--sr-amber)">${why}</div>`;
+          postRollHtml += SR3EActor.sustainOffer(sc);
           // Permanent · SR3 p.178 (TODO 229): the base time to hold it, by Drain Level — a note, never applied.
           if (PermanentSpell.isPermanent(sc.duration)) {
             const lvl = PermanentSpell.levelOf(sc.drainStr);
@@ -4952,7 +4972,10 @@ _prepareCharacter(sys, attr) {
       const rc    = state.spellResistContext;
       const net   = Math.max(0, (rc.attackSuccesses ?? 0) - successes);
       const tName = actorFrom(rc.targetActorId)?.name ?? 'Target';
-      if (net <= 0) {
+      if (rc.detection) {
+        // A detection spell does no damage: the net successes are read off the Results table (p.192).
+        spellResistResultHtml = SR3EActor._detectionLine(tName, net);
+      } else if (net <= 0) {
         spellResistResultHtml = `<div class="sr-soak-result sr-soak-blocked">✨ Spell resisted — ${successes} resistance hit${successes !== 1 ? 's' : ''} ≥ ${rc.attackSuccesses ?? 0} casting hit${(rc.attackSuccesses ?? 0) !== 1 ? 's' : ''}. No effect.</div>`;
       } else {
         const staged     = SR3EItem.stageDamage(rc.baseDamage, net);
@@ -11619,6 +11642,12 @@ _prepareCharacter(sys, attr) {
   }
 
   /** The "🔮 Resist Spell" button markup for one target — carries the caster's successes + base damage. */
+  /** The Detection Spell Results line for one target · SR3 p.192. */
+  static _detectionLine(targetName, successes) {
+    return `<div class="sr-roll-meta" style="font-size:11px">🔎 <strong>${targetName}</strong>
+      (${successes} success${successes === 1 ? '' : 'es'}): ${DetectionSpells.resultText(successes)}</div>`;
+  }
+
   static _spellResistButton(sc, targetId, attackSuccesses) {
     const tActor = actorFrom(targetId);
     if (!tActor) return '';
@@ -11629,10 +11658,12 @@ _prepareCharacter(sys, attr) {
      * No Resist button: a line states the effect. Both sites that hand out spell buttons come through
      * here, so counterspelling (which lowers `attackSuccesses` first) still applies. */
     if (!sc.isElemental && !sc.isFling && !sc.isClout && WillingTarget.isNonLiving(tActor.type)) {
+      if (sc.isDetection) return SR3EActor._detectionLine(tActor.name, attackSuccesses);
       return `<div class="sr-roll-meta" style="font-size:11px">🧱 ${WillingTarget.effectLine({
         targetName: tActor.name, spellName: sc.spellName ?? 'The spell', successes: attackSuccesses, nonLiving: true })}</div>`;
     }
     if (WillingTarget.resolvesUnresisted(sc, targetId)) {
+      if (sc.isDetection) return SR3EActor._detectionLine(tActor.name, attackSuccesses);
       return `<div class="sr-roll-meta" style="font-size:11px">🤝 ${WillingTarget.effectLine({
         targetName: tActor.name, spellName: sc.spellName ?? 'The spell', successes: attackSuccesses, touch: !!sc.touch })}</div>`;
     }
@@ -11699,6 +11730,7 @@ _prepareCharacter(sys, attr) {
       attackSuccesses,
       baseDamage:      sc.damageBase,
       rawDamage:       sc.rawDamage,
+      detection:       sc.isDetection ? true : undefined,
     }).replace(/'/g, '&#39;');
     return `
       <div class="sr-soak-action">
@@ -11734,6 +11766,7 @@ _prepareCharacter(sys, attr) {
       force,
       rawDamage,
       spellName,
+      detection:       payload.detection,
     }).replace(/'/g, '&#39;');
 
     await ChatMessage.create({
@@ -11742,7 +11775,7 @@ _prepareCharacter(sys, attr) {
         <div class="sr-roll-card sr-soak-card">
           <div class="sr-roll-header">🔮 ${this.name} — Resist ${spellName ?? 'Spell'}</div>
           <div class="sr-roll-meta">
-            Opposing <strong>${attackSuccesses}</strong> casting hit${attackSuccesses !== 1 ? 's' : ''} — base <strong>${rawDamage}</strong>
+            Opposing <strong>${attackSuccesses}</strong> casting hit${attackSuccesses !== 1 ? 's' : ''}${payload.detection ? '' : ` — base <strong>${rawDamage}</strong>`}
           </div>
           <div class="sr-soak-fields">
             <label class="sr-soak-label">
@@ -11786,6 +11819,7 @@ _prepareCharacter(sys, attr) {
         baseDamage:      payload.baseDamage,
         force:           payload.force,
         rawDamage:       payload.rawDamage,
+        detection:       payload.detection,
       },
       skipWoundMod: true,
       // Sustained spells DO apply — the maintainer's ruling, 2026-09-14, reading p.178's "all tests"

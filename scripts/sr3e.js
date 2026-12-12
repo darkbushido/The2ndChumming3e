@@ -3889,6 +3889,21 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     });
   });
 
+  // 📣 Reveal on the GM's secret detection card (p.182, TODO 230) — claimed only once something was posted.
+  html.querySelectorAll('.sr-detect-reveal-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'detectreveal', i)) return;
+    if (!game.user.isGM) return _denyBtn(btn, 'Only the GM reveals what a detection spell learns.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (btn.disabled) return;
+      btn.disabled = true;
+      const { SR3EDetection } = await import('./SR3EDetection.js');
+      if (await SR3EDetection.promptReveal(JSON.parse(btn.dataset.payload))) _claimBtn(btn, mid, 'detectreveal', i);
+      else btn.disabled = false;
+    });
+  });
+
   // Spell resist button — posts the editable Resist-Spell card (Willpower/Body, TN = Force)
   html.querySelectorAll('.sr-spell-soak-btn').forEach((btn, i) => {
     if (!_checkBtn(btn, mid, 'spellsoak', i)) return;
