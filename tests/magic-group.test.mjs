@@ -66,6 +66,7 @@ export async function run(t) {
   t.ok('the groups are one world setting, registered', /register\('The2ndChumming3e', 'magicGroups'/.test(main));
   t.ok('…edited by a GM-only window in the GM tools', /Only the GM edits magical groups/.test(ui) && /SR3EMagicGroups\.open\(\),\s+true/.test(main));
   t.ok('…and both the window and the sheets refresh when it changes', /The2ndChumming3e\.magicGroups'\) return;\s*SR3EMagicGroups\.refresh\(\)/.test(main));
+  t.ok('saving Edit keeps members the checkbox list cannot show', /members: \[\.\.\.hidden, /.test(ui));
   t.ok('dialogs wire through the render option, never a global hook', !/renderDialogV2/.test(ui) && /render: \(_e, d\)/.test(ui));
   t.ok('nothing rolls the outcome: Admit/Refused and Link/No link are the GM’s buttons',
     /label: 'Admit'/.test(ui) && /label: 'Refused'/.test(ui) && /label: 'Link established'/.test(ui) && /label: 'No link this month'/.test(ui));

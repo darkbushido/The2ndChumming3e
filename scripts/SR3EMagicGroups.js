@@ -69,6 +69,8 @@ const say = (content, actor) => ChatMessage.create({ speaker: actor ? ChatMessag
 async function editGroup(group) {
   const g = MagicGroups.normalize(group ?? { id: rid(), name: 'New group' });
   const all = candidates();
+  // Members the list can't show (no Magic left, a missing actor) must survive a save — `leave` removes them.
+  const hidden = g.members.filter(m => !all.some(a => actorRef(a) === m.ref));
   const rows = all.map(a => {
     const ref = actorRef(a), m = MagicGroups.member(g, ref);
     return `<div style="display:flex;gap:8px;font-size:12px">
@@ -101,7 +103,7 @@ async function editGroup(group) {
           name: v('#g-name')?.trim() || g.name, type: v('#g-type'), others: v('#g-others'), traditions: v('#g-trad'),
           dues: v('#g-dues'), resources: v('#g-res'), notes: v('#g-notes'), linked: el.querySelector('#g-linked')?.checked,
           strictures: [...el.querySelectorAll('.g-str:checked')].map(c => c.value),
-          members: [...el.querySelectorAll('.g-member:checked')].map(c => ({ ref: c.value, oath: oath.has(c.value) })),
+          members: [...hidden, ...[...el.querySelectorAll('.g-member:checked')].map(c => ({ ref: c.value, oath: oath.has(c.value) }))],
         });
         next.founded = g.founded;
       } },
