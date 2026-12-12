@@ -94,6 +94,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         applyDamage:    SR3EActorSheet._onApplyDamage,
         healDamage:     SR3EActorSheet._onHealDamage,
         rollSpell:      SR3EActorSheet._onRollSpell,
+        castSeveral:    SR3EActorSheet._onCastSeveral,
+        spellDefense:   SR3EActorSheet._onSpellDefense,
         dispelSpell:    SR3EActorSheet._onDispelSpell,
         sustainAdd:     SR3EActorSheet._onSustainAdd,
         sustainDrop:    SR3EActorSheet._onSustainDrop,
@@ -3205,6 +3207,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       <div style="display:flex;gap:6px;margin-top:4px">
         <button type="button" class="btn-add" data-action="itemCreate" data-type="spell">+ Add Spell</button>
         <button type="button" class="btn-add" data-action="dispelSpell">✦ Dispel Spell</button>
+        <button type="button" class="btn-add" data-action="castSeveral" title="Several spells with one Complex Action — SR3 p.181">🔮 Cast several</button>
+        <button type="button" class="btn-add" data-action="spellDefense" title="Declare Spell Defense and who it protects — SR3 p.183">🛡 Spell Defense</button>
       </div>
       ${this._sustainedBlock(actor)}
       ` : ''}
@@ -4301,6 +4305,16 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const item   = this.actor.items.get(itemId);
     if (!item) return;
     await item.rollSpell({ physicalDice: ev.shiftKey ?? false });
+  }
+
+  /** Several spells with one action — SR3 p.181 (TODO 370). */
+  static async _onCastSeveral(ev) {
+    await game.sr3e.SR3EItem.castSeveral(this.actor, { physicalDice: ev.shiftKey ?? false });
+  }
+
+  /** Declare Spell Defense, or change who it protects — SR3 p.183 (TODO 370). */
+  static async _onSpellDefense() {
+    await game.sr3e.SR3EActor.promptSpellDefenseFor(this.actor);
   }
 
   static async _onDispelSpell(_ev, _target) {

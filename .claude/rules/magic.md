@@ -155,6 +155,17 @@ subtypes (`Control` / `Elemental` / `Telekinetic` / `Transformation`).
   ⚠ **touch and personal ranges never ask** (SR3 p.183, `SR3EItem.spellTakesGMWindow(range)`). The GM's difference moves
   `tn` and every `targetTNs` entry alike; wounds and sustaining stay `rollPool`'s.
 
+**Several spells in one action** (SR3 p.181, TODO 370; `scripts/data/multi-cast.mjs`, `SR3EItem.castSeveral`, Magic tab
+🔮 *Cast several*): a planner splits the Sorcery dice (≥1 each, at most Sorcery-rating spells — warned, never refused);
+each spell then runs through `rollSpell` with `options.multi` (one action charge, sustaining read once). **+2 Drain TN
+per extra spell on every spell's Drain** (`spellContext.multiDrain`); every Drain button is built by `_spellDrainPayload`.
+
+**Spell Defense subjects** (SR3 p.183, TODO 370; `scripts/data/spell-defense.mjs`): the declaration ticks who is
+protected (≤ Sorcery rating, same plane, within Magic × 100 m), editable from 🛡 *Spell Defense* on the Magic tab
+(dice only once per turn). The block button is offered for every mage with dice, ⚠ marked when not protecting a
+target / out of range / other plane (maintainer), and successes come off **only the protected targets** (maintainer;
+`spellContext.defenseReductions`). A mage protecting none who blocks anyway takes it off every target.
+
 **Spell Defense is declared per mage, on that mage's client.** `rollInitiative()` ends with
 `SR3EActor.promptSpellDefenseDeclaration(combatants)`: one `sr3e.spelldefense.declare` per Sorcery-capable
 actor to `SR3EQuery.deciderFor(actor)`; the handler opens `promptSpellDefenseFor`, commits

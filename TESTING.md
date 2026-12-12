@@ -4513,3 +4513,12 @@ Use a car with Handling 3, Off-road Handling 5, Speed 100, a driver with the Car
 6. Cast a Permanent spell (duration P) with successes: the cast card shows the base time for its Drain Level and the time with all successes set aside.
 7. Heal/Treat in Healing still shows the same base turns.
 
+
+## 134. 🔮 Several spells in one action, Spell Defense subjects (TODO 370 — SR3 pp.181, 183; needs a FULL Foundry restart: `spellDefenseSubjects` is new)
+
+1. Sorcerer, Magic tab → **🔮 Cast several**: pick two spells (repeat one is allowed) and split the Sorcery dice. The dialog shows the dice used, `Drain TN +2`, and ⚠ when over the dice or over Sorcery-rating spells.
+2. Both cast in turn, each with its own targets and Spell Pool; each card says "Several spells: Drain TN +2" and Resist Drain shows "incl. several spells +2". One Complex Action on the ledger.
+3. Start combat, roll initiative: each mage's Spell Defense prompt lists scene tokens, yourself ticked, with a subject counter (⚠ over Sorcery rating) and ⚠ on anyone over Magic × 100 m or on another plane.
+4. An enemy casts at a protected ally: the mage's block button has no warning. At someone unprotected: the button is there with "⚠ not protecting any target".
+5. Area spell catching a protected and an unprotected token: after the block, only the protected one's successes drop (the Resist buttons and card list show it).
+6. Magic tab → **🛡 Spell Defense** again in the same turn: dice boxes are disabled, subjects can be changed, the card says who is protected.
