@@ -111,6 +111,8 @@ function _pools() {
     hackingPoolSpent:        new NumberField({ integer: true, initial: 0, min: 0 }),
     spellDefensePool:        new NumberField({ integer: true, initial: 0, min: 0 }),
     spellDefenseSorceryDice: new NumberField({ integer: true, initial: 0, min: 0 }),
+    // Who the mage is protecting this Combat Turn (actorRef strings), SR3 p.183 — TODO 370.
+    spellDefenseSubjects:    new ArrayField(new StringField()),
     fullDefense:             new BooleanField({ initial: false }),
     fullDefensePool:         new NumberField({ integer: true, initial: 0, min: 0 }),
     recoilCompensation:      new NumberField({ integer: true, initial: 0, min: 0 }),

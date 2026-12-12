@@ -4523,3 +4523,13 @@ Player mage (Magic 6) with *Detect Life* [F4], one ally token and one enemy toke
 - [ ] Untick the secret box and cast: the caster ticks visible tokens only; the dice card shows the range; **Resist Spell** on the enemy ends in a 🔎 table line — **no Assign Damage button**. A willing ally gets the table line without resisting.
 - [ ] *Clairvoyance*, secret, nothing ticked: one line vs TN 6. *Combat Sense* casts as before (no checkbox).
 
+
+
+## 135. 🔮 Several spells in one action, Spell Defense subjects (TODO 370 — SR3 pp.181, 183; needs a FULL Foundry restart: `spellDefenseSubjects` is new)
+
+1. Sorcerer, Magic tab → **🔮 Cast several**: pick two spells (repeat one is allowed) and split the Sorcery dice. The dialog shows the dice used, `Drain TN +2`, and ⚠ when over the dice or over Sorcery-rating spells.
+2. Both cast in turn, each with its own targets and Spell Pool; each card says "Several spells: Drain TN +2" and Resist Drain shows "incl. several spells +2". One Complex Action on the ledger.
+3. Start combat, roll initiative: each mage's Spell Defense prompt lists scene tokens, yourself ticked, with a subject counter (⚠ over Sorcery rating) and ⚠ on anyone over Magic × 100 m or on another plane.
+4. An enemy casts at a protected ally: the mage's block button has no warning. At someone unprotected: the button is there with "⚠ not protecting any target".
+5. Area spell catching a protected and an unprotected token: after the block, only the protected one's successes drop (the Resist buttons and card list show it).
+6. Magic tab → **🛡 Spell Defense** again in the same turn: dice boxes are disabled, subjects can be changed, the card says who is protected.

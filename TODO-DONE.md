@@ -8412,7 +8412,7 @@ limited spells (#223), willing targets (#191), touch-range spells, the missing s
 tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality Codes, Concealability searches,
 rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
 time [#229](#229), detection range [#230](#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
-walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](TODO.md#370)
+walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](#370)
 spellcasting, [#371](TODO.md#371) astral and nature spirits, [#372](TODO.md#372) Matrix, [#373](TODO.md#373) combat, [#374](TODO.md#374) street.
 Source list: `audit/rules-check-0.6.1.md`.
 
@@ -11201,6 +11201,17 @@ to its footprint's aspect (a test comparing each top view's aspect with its foot
 test lists them. Live look: TESTING §123.
 
 **2026-12-08:** all 169 re-rendered to their footprint's shape (9d90fa18); the exemption list is empty.
+
+## 370. Spellcasting gaps — remainder of [#176](#176) (provisional number) — ✅ closed on branch `claude/wonderful-mendeleev-cb1308`
+
+Several spells in one action (+2 Drain each); Spell Defense subjects and range (today declared per turn in
+`SR3ECombat.js`, unrestricted); detection spells rolled by the GM. Features, on a branch.
+
+**Built (2026-12-12):** several spells in one action (SR3 p.181) as a planner (🔮 Cast several); Spell Defense
+subjects, range and plane (p.183), warned rather than refused, successes off the protected targets only (maintainer's
+rulings); the Drain button on the counterspelled path now carries sustaining, Drain Spell Pool and the new modifier.
+**Detection spells rolled by the GM (p.182) are left to [#230](#230)**, which builds them.
+Left over: [#385](TODO.md#385) (live pass), [#386](TODO.md#386).
 
 ## 377. ✅ What each skill does — ab2c3202
 

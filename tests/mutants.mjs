@@ -5168,6 +5168,27 @@ export const MUTANTS = [
     },
   },
   {
+    id:     'several-spells-drain-once',
+    suite:  'spell-gaps',
+    module: '../scripts/data/multi-cast.mjs', klass: 'MultiCast', method: 'drainModifier',
+    was:    'several spells in one action gave no extra Drain — +2 per extra spell on every spell (SR3 p.181; TODO 370)',
+    impl:   function () { return 0; },
+  },
+  {
+    id:     'spell-defense-weakens-for-everyone',
+    suite:  'spell-gaps',
+    module: '../scripts/data/spell-defense.mjs', klass: 'SpellDefense', method: 'reduce',
+    was:    'one protected person in a blast let Spell Defense weaken the spell for all (maintainer ruling, TODO 370)',
+    impl:   function (reductions, { targetIds, successes }) { const n = { ...(reductions ?? {}) }; for (const id of targetIds) n[id] = (n[id] ?? 0) + successes; return n; },
+  },
+  {
+    id:     'spell-defense-no-range',
+    suite:  'spell-gaps',
+    module: '../scripts/data/spell-defense.mjs', klass: 'SpellDefense', method: 'problems',
+    was:    'Spell Defense protected anyone anywhere — same plane, Magic x 100 m (SR3 p.183; TODO 370)',
+    impl:   function () { return []; },
+  },
+  {
     id:     'spell-pool-uncapped-on-sorcery',
     suite:  'spell-audit',
     module: '../scripts/data/spell-pool-cap.mjs', klass: 'SpellPoolCap', method: 'sorceryTest',
