@@ -45,7 +45,8 @@
                 "perRating": true,
                 "whenDeployed": true
               }
-            ]
+            ],
+            "mount": "Under"
           },
           "flags": {
             "The2ndChumming3e": {
@@ -54,7 +55,8 @@
             }
           }
         }
-      ]
+      ],
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.279): A belt-fed Russian HMG on a fold-out tripod, RC 6 once set up. A heavy machine gun: belt-fed sustained fire at heavy Power. Damage 10S; fires full-auto; holds 40(c)/Belt. Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Gunnery). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "flags": {

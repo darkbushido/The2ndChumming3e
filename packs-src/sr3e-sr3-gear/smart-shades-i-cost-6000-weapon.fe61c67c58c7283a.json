@@ -23,7 +23,7 @@
       "availability": "3/36hrs",
       "streetIndex": "1",
       "bookPage": "sr3.281",
-      "description": "<p><strong>Source:</strong> Smart goggles rigged as mirrored sunglasses, at double the nuyen (SR3 p.281); 8,000¥ with the +1,000¥ low-light or infrared option, doubled.</p>",
+      "description": "<p><strong>Source:</strong> Smart goggles rigged as mirrored sunglasses, at double the nuyen (SR3 p.281); 8,000¥ with the +1,000¥ low-light or infrared option, doubled.</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (SR3 p.281): Smart goggles built into mirrored sunglasses, at double the price.</p><p><strong>In this system:</strong> Automated: none — it is the receiving end of a smartgun. By hand: the GM confirms the shooter wears it before allowing the gun's Smartgun tick.</p></div>",
       "modFor": "weapon",
       "legality": "4P-N"
     }

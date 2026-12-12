@@ -8,6 +8,8 @@
  * 38 days, 19 days, 12,600¥ and 10,080¥ is almost certainly right.
  */
 import { Purchasing, REDUCTION, NEGOTIATION_STEP } from '../scripts/data/purchasing.mjs';
+import { ModRatings } from '../scripts/data/mod-ratings.mjs';
+import { readFileSync } from 'node:fs';
 
 export const name = 'purchasing';
 
@@ -129,6 +131,21 @@ export async function run(t) {
   t.ok('🤝 claims after its dialog and before the roll',
     negFn.indexOf('if (!opts) return false') < negFn.indexOf('await claim()')
     && negFn.indexOf('await claim()') < negFn.indexOf("rollOpposedPair('purchase'"));
+
+  /* ── Forged credsticks · SR3 p.239 (played 2026-11-22: rating 4 asked ¥1,000) ── */
+  const stick = { type: 'gear', name: 'Forged Credstick', system: { category: 'Credstick', rating: 1, cost: 1000 } };
+  const lvl = r => { const x = ModRatings.withLevel(stick, r).system; const a = P.parseAvailability(x.availability); return { cost: x.cost, availability: `${a.tn}/${a.time} ${a.unit}` }; };
+  t.eq('Forged Credstick [1] — 1 x 1 x 1,000¥, 1/24 hours', [lvl(1).cost, lvl(1).availability], [1000, '1/24 hour']);
+  t.eq('Forged Credstick [4] — Rating x Rating x 1,000¥ = 16,000¥, 4/24 hours', [lvl(4).cost, lvl(4).availability], [16000, '4/24 hour']);
+  t.eq('Forged Credstick [6] — Rating x 5,000¥, Rating/72 hours', [lvl(6).cost, lvl(6).availability], [30000, '6/72 hour']);
+  t.eq('Forged Credstick [10] — Rating x 10,000¥, Rating/14 days', [lvl(10).cost, lvl(10).availability], [100000, '10/14 day']);
+  t.eq('Forged Credstick [13] — Rating x 50,000¥, Rating/30 days', [lvl(13).cost, lvl(13).availability], [650000, '13/30 day']);
+  const adv = P.advanceDue([{ name: 'Forged Credstick [4]', cost: 16000, quantity: 1, index: 1 }, { name: 'Medkit', cost: 200, quantity: 1, index: 1 }]);
+  t.eq('half a forged credstick is paid in advance; other gear is not', [adv.due, adv.items.map(i => i.name)], [8000, ['Forged Credstick']]);
+  t.is('two sticks at Street Index 1.2 — half of 2 x 16,000 x 1.2', P.advanceDue([{ name: 'Forged Credstick', cost: 16000, quantity: 2 }], () => 1.2).due, 19200);
+  t.is('nothing forged, nothing up front', P.advanceDue([{ name: 'Medkit', cost: 200, quantity: 1 }]).due, 0);
+  const card = readFileSync(new URL('../scripts/SR3EPurchase.js', import.meta.url), 'utf8');
+  t.ok('the source-found card shows the up-front share', card.includes('Purchasing.advanceDue(lines, siOf)') && card.includes('paid up front'));
 
   /* ── Display ──────────────────────────────────────────────────────────────── */
   t.is('19 days reads plainly', P.formatTime(19, 'day'), '19 days');

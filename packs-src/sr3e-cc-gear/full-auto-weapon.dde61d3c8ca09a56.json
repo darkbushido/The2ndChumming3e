@@ -23,7 +23,7 @@
       "availability": "1/72hrs",
       "streetIndex": "1",
       "bookPage": "cc.82",
-      "description": "<p><strong>Notes:</strong> BF only, weapon looses BF, +1 Recoil, Available at GM option</p>",
+      "description": "<p><strong>Notes:</strong> BF only, weapon looses BF, +1 Recoil, Available at GM option</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.82): Converts a burst-fire machine pistol or SMG to full-auto: it loses burst fire and takes +1 recoil when firing full-auto.</p><p><strong>In this system:</strong> Automated: price and Legality. By hand: change the gun's fire modes and add the +1 recoil in the target-number window.</p></div>",
       "modFor": "weapon",
       "legality": "Legal"
     }

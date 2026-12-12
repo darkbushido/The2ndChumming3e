@@ -400,7 +400,8 @@
         "streetIndex": "4",
         "bookPage": "sr3.304",
         "notes": "",
-        "legality": "Legal"
+        "legality": "Legal",
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A slap patch that holds a dying character at the brink of death for a short time, giving time to reach a medic. <em>(SR3 p.304)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked; the 🩹 Healing flow offers it where the book uses it (SR3 pp.125-129, 304-305) and rolls the medic's Biotech test against the First Aid Table — nothing applies until the buttons are clicked. By hand: everything else it does at the table — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -471,7 +472,7 @@
         "availability": "2/48hrs",
         "streetIndex": "1",
         "bookPage": "sr3.295",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.295): Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. The printed entry gives any numbers (Strength rating, depth, duration, Power).</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -540,7 +541,7 @@
         "cost": 600,
         "streetIndex": "1",
         "bookPage": "sr3.284",
-        "notes": "",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Body armour: Ballistic 4 / Impact 3. Concealability 10. Ballistic counts against bullets and shrapnel, Impact against blows and falls.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -633,7 +634,7 @@
       "_id": "JYFeUlDwdSMEC3A5",
       "name": "Eyes, Flare Compensation",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,
@@ -647,7 +648,7 @@
         "bookPage": "sr3.300",
         "grade": "Alpha",
         "rating": null,
-        "description": "Eliminate glare modifiers — Retinal Mod",
+        "description": "Eliminate glare modifiers\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div> — Retinal Mod",
         "srcgName": "Eyes, Flare Comp"
       },
       "effects": [],
@@ -674,7 +675,7 @@
       "type": "ammunition",
       "img": "systems/The2ndChumming3e/styles/icons/ammo-mag-rifle-exExplosive.svg",
       "system": {
-        "concealability": "8",
+        "concealability": "4",
         "damage": "-",
         "ammoType": "exExplosive",
         "loadMechanism": "c",
@@ -689,6 +690,7 @@
         "bookPage": "sr3.281",
         "notes": "",
         "legality": "As Weapon",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): EX Explosive rounds raise the attack's Power by 2 and otherwise follow the explosive-round rules, including the misfire on all 1s. This pack entry: 50 rounds per clip.</p><p><strong>In this system:</strong> Automated: the +2 Power is applied when this type is the loaded round. By hand: the misfire. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>",
         "gunClass": "LMG"
       },
       "effects": [],
@@ -713,7 +715,7 @@
       "_id": "RdyDxHpXXFZcI2ZK",
       "name": "Eyes, Vision Magnification, Electronic",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
         "cyberwareCategory": "Eyeware",
         "essenceCost": 0.1,
@@ -727,7 +729,7 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": 3,
-        "description": "Undetectable, see pages SR3-110 and SR3-280 for effects — Retinal Mod",
+        "description": "Undetectable, see pages SR3-110 and SR3-280 for effects\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div> — Retinal Mod",
         "srcgName": "Eyes, Vis Mag Ele[1]",
         "modifiers": [
           {
@@ -879,7 +881,7 @@
         "availability": "6/48hrs",
         "streetIndex": "1",
         "bookPage": "sr3.295,cc.122",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.295; CC p.122): Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. The printed entry gives any numbers (Strength rating, depth, duration, Power).</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],
@@ -978,7 +980,8 @@
                   "value": 1,
                   "perRating": false
                 }
-              ]
+              ],
+              "mount": "Top/Under"
             },
             "flags": {
               "The2ndChumming3e": {
@@ -1005,7 +1008,8 @@
                   "value": 1,
                   "perRating": true
                 }
-              ]
+              ],
+              "mount": "Barrel"
             },
             "flags": {
               "The2ndChumming3e": {
@@ -1015,6 +1019,7 @@
             }
           }
         ],
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.278): An assault rifle: the standard burst/full-auto military and corporate long arm. Damage 8M; fires semi-automatic, burst fire, full-auto; holds 35(c); Concealability 2. Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Rifles). It carries a laser sight (−1). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 35
@@ -1075,7 +1080,7 @@
       "_id": "cTj5C1TbgIT4p5lJ",
       "name": "Smartlink",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 0.5,
@@ -1089,7 +1094,7 @@
         "bookPage": "sr3.302",
         "grade": "Alpha",
         "rating": null,
-        "description": "-2 to TNs for firing a Smartlinked weapon"
+        "description": "-2 to TNs for firing a Smartlinked weapon\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An internal smartgun link: with a smartgun, −2 to Firearms target numbers (a Smartlink-2 does a little more). It works only with a compatible gun. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1202,6 +1207,7 @@
         "smartgun": true,
         "laserSight": false,
         "legality": "1-K",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.279): A mini-grenade launcher, standalone or permanently under another barrel (Concealability −3 in that case). A grenade launcher: fires a grenade, which scatters and blasts an area. Damage (Grenade); fires single-shot; holds 6(m); Concealability 6(-3). Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Grenade Launchers). It is an area attack: the blast scatters first, then everyone in the circle defends. Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 6,
@@ -1266,7 +1272,7 @@
       "_id": "hsQFfMHrWG326YMz",
       "name": "Muscle Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-torso.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 2,
@@ -1309,12 +1315,12 @@
       "type": "ammunition",
       "img": "systems/The2ndChumming3e/styles/icons/ammo-mag-rifle.svg",
       "system": {
-        "concealability": "8",
+        "concealability": "4",
         "damage": "-",
         "ammoType": "regular",
         "loadMechanism": "c",
         "countedIn": "reloads",
-        "reloads": 5,
+        "reloads": 3,
         "roundsPerReload": 50,
         "rounds": 0,
         "weight": 3.25,
@@ -1324,6 +1330,7 @@
         "bookPage": "sr3.281",
         "notes": "",
         "legality": "As Weapon",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 50 rounds per clip.</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>",
         "gunClass": "LMG"
       },
       "effects": [],
@@ -1348,7 +1355,7 @@
       "_id": "jldzxCy9wqHdGeHI",
       "name": "Boosted Reflexes",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-spine.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 1.25,
@@ -1422,7 +1429,7 @@
       "_id": "lmNtyP7IqFcAe2jl",
       "name": "Bone Lace, Titanium",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-torso.svg",
       "system": {
         "cyberwareCategory": "Bodyware",
         "essenceCost": 2.25,
@@ -1436,7 +1443,7 @@
         "bookPage": "sr3.302",
         "grade": "Alpha",
         "rating": null,
-        "description": "Unarmed = (STR+4)M Stun, +2BOD, +1IMP, +1BAL",
+        "description": "Unarmed = (STR+4)M Stun, +2BOD, +1IMP, +1BAL\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Armour or reinforcement worn inside the body. Its ballistic/impact rating stacks with worn armour in the normal layering, and bone lacing also adds to unarmed damage. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 2.25 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); it adds +2 Body to the character automatically while installed (the sheet's attribute totals show it); impact armour +1, ballistic armour +1 is kept on the item but has no field of its own — by hand; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "bonusBod": 2
       },
       "effects": [],
@@ -1562,7 +1569,8 @@
                   "value": 1,
                   "perRating": true
                 }
-              ]
+              ],
+              "mount": "Barrel"
             },
             "flags": {
               "The2ndChumming3e": {
@@ -1583,7 +1591,8 @@
               "cost": 0,
               "bookPage": "cc.35",
               "description": "<p><strong>Integral</strong> — built into the gun as printed (\"Gyro Mount (Deluxe)\"). The gun's own RC and flags already include it, so its change is shown, never added again (TODO 276).</p><p><strong>Mount:</strong> Under</p>",
-              "modifiers": []
+              "modifiers": [],
+              "mount": "Under"
             },
             "flags": {
               "The2ndChumming3e": {
@@ -1593,6 +1602,7 @@
             }
           }
         ],
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.279): An LMG whose hip brace (1) and gas vent 2 give RC 3. A light machine gun: sustained burst and full-auto fire. Damage 7S; fires full-auto; holds belt/50(c). Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Gunnery). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 50
@@ -1671,7 +1681,8 @@
         "legality": "3-J",
         "bookPage": "sr3.283",
         "notes": "<p>A mini-grenade for a grenade launcher (SR3 p.283): the Offensive HE Grenade's effects, fired rather than thrown. It does not arm until it has travelled about five metres (SR3 p.118).</p><p>SR3 p.283, the Mini-grenade row applied to the Offensive HE Grenade row: Conceal 8, Weight .1, Availability 4/4 days +2, Cost 30¥ ×2, Street Index 2 +1. Legality 3-J. Blast –1/m.</p>",
-        "blast": "-1/m"
+        "blast": "-1/m",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): A grenade for a launcher: the same effect as the thrown version, but it arms only after 5 m, and overriding the fuse takes Electronics B/R (6). Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a magazine swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
       },
       "effects": [],
       "folder": null,
@@ -1715,6 +1726,7 @@
         "smartgun": true,
         "laserSight": false,
         "legality": "8P-E",
+        "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.278): A light pistol: concealable, light Power. Damage 6L; fires semi-automatic; holds 12(c); Concealability 5. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Pistols). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>",
         "ready": true,
         "loadedAmmoType": "regular",
         "loadedRounds": 12,
@@ -1753,7 +1765,7 @@
         "availability": "5/48hrs",
         "streetIndex": "2",
         "bookPage": "sr3.290",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.290): Radio, link or sensor gear. The Rating is its range, power or signal strength; it joins the user to a device or extends a signal, and is opposed by the Rating of any jamming.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
         "legality": "8P-U"
       },
       "effects": [],
@@ -1789,7 +1801,7 @@
         "availability": "2/48hrs",
         "streetIndex": "1",
         "bookPage": "sr3.295",
-        "description": "",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.295): Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. The printed entry gives any numbers (Strength rating, depth, duration, Power).</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
         "legality": "Legal"
       },
       "effects": [],

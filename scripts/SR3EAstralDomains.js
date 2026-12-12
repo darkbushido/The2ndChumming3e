@@ -2,7 +2,7 @@
  * Astral projection and nature-spirit domains, the Foundry side · SR3 pp.172-174, 184, 186. TODO 371.
  * The rules are pure: `data/astral-projection.mjs` and `data/spirit-domains.mjs`.
  */
-import { actorRef } from './data/actor-ref.mjs';
+import { actorFrom, actorRef } from './data/actor-ref.mjs';
 import { AstralProjection } from './data/astral-projection.mjs';
 import { SpiritDomains } from './data/spirit-domains.mjs';
 
@@ -95,7 +95,7 @@ export class SR3EAstralDomains {
   /** The card's button: services to 0, the spirit stays to finish what it was asked (the maintainer, TODO 371). */
   static async cancelServices({ spiritIds = [] }) {
     for (const id of spiritIds) {
-      const spirit = game.actors.get(id);   // a summoned spirit is always a world actor
+      const spirit = actorFrom(id);
       if (!spirit) continue;
       await game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: spirit.uuid, changes: { [`flags.${SYS}.services`]: 0 } });
     }

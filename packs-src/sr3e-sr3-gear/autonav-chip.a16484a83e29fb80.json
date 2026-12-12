@@ -23,7 +23,7 @@
       "availability": "Always",
       "streetIndex": "1",
       "bookPage": "sr3.296",
-      "description": "<p><strong>Type:</strong> Nav</p>",
+      "description": "<p><strong>Type:</strong> Nav</p>\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.296): A navigation chip for a datajack or vehicle interface; it gives the wearer or the vehicle map and bearing data.</p><p><strong>In this system:</strong> Automated: a chip is gear — price, weight (carried), Availability and Legality; its Rating is stored. By hand: whether the chip is slotted, and what its skill or knowledge lets the character do — the GM applies it.</p></div>",
       "legality": "Legal"
     }
   },

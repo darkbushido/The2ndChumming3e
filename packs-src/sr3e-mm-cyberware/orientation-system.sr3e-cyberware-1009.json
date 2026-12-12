@@ -4,13 +4,13 @@
     "_id": "sr3e-cyberware-1009",
     "name": "Orientation System",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-skull.svg",
     "system": {
       "cyberwareCategory": "Senseware",
       "essenceCost": 0.25,
       "cost": 15000,
       "availability": "5/6 days",
-      "streetIndex": 2.5,
+      "streetIndex": 1.5,
       "legalCode": "Legal",
       "mods": "",
       "capacity": 0,
@@ -18,7 +18,7 @@
       "bookPage": "mm.17",
       "grade": "Standard",
       "rating": null,
-      "description": "Mapping unit, display/use/record map data"
+      "description": "Mapping unit, display/use/record map data\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An implant that adds a new sense or an instrument — analysers, positioning, scent. It costs Essence. <em>(M&amp;M p.17)</em></p><p><strong>In this system:</strong> Automated: Essence 0.25 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
     },
     "effects": []
   },

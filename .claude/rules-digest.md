@@ -8,20 +8,20 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 - `adept-powers.md` bcdbb99bf97b
 - `chat-cards.md` 780db0c02726
-- `combat-resolution.md` 0d4ae6a07ad9
+- `combat-resolution.md` 6ed3de9f0828
 - `data-model.md` de93bff7c4f2
 - `dice-and-defaulting.md` a75e4d4a2759
 - `drugs-and-healing.md` 442627285d0e
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` cac57ed6e24b
-- `initiative-and-vehicles.md` 1babb7afb959
-- `karma-and-economy.md` cf28a25407d7
-- `magic.md` 5f625ae6d810
-- `matrix.md` 1f16c873b268
+- `initiative-and-vehicles.md` dff664d13e8e
+- `karma-and-economy.md` 6e10938cf75e
+- `magic.md` 3a8793573dbd
+- `matrix.md` 358d22b11e2d
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` 4c7dc8c908f1
+- `ranged-combat.md` 715959aa7376
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` 1dfbf1672a7b
 
@@ -79,28 +79,30 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Where an attribute's modifiers come from — derived.attributeSources · TODO 100** — *(no citation: not audited)* — tests/attribute-sources.test.mjs
 
 ## initiative-and-vehicles
-- **Initiative** — SR3 p.103-104, MDF p.10, MITS p.58, SR3 p.301, SR3 p.140, SR3 p.154 — scripts/data/round-queue.mjs
-- **Action economy — the action ledger — TODO 48** — SR3 p.105-108, SR3 p.107, SR3 p.112, SR3 p.113, SR3 p.282, CC p.34 — scripts/data/action-economy.mjs, scripts/SR3EActionLedger.js, ready-weapon.mjs, tools/fill-weapon-hands.mjs, tools/fill-weapon-accessories.mjs
+- **Initiative** — SR3 p.103-104, MDF p.10, MITS p.58, SR3 p.301, SR3 p.140, SR3 p.154, SR3 p.156, SR3 p.306, SR3 p.156-157, SR3 p.137, SR3 p.92, SR3 p.157, SR3 p.136 — scripts/data/round-queue.mjs, data/drone-network.mjs, SR3EDroneNetwork.js
+- **Action economy — the action ledger — TODO 48** — SR3 p.105-108, SR3 p.107, SR3 p.112, SR3 p.113, SR3 p.282, CC p.34 — scripts/data/action-economy.mjs, scripts/SR3EActionLedger.js, ready-weapon.mjs, take-aim.mjs, tools/fill-weapon-hands.mjs, tools/fill-weapon-accessories.mjs
 - **GM tools — Rollable Tables sidebar** — SR3 p.119, SR3 p.124-125 — scripts/data/barrier.mjs
-- **Driving Test — runDrivingTest** — SR3 p.134, SR3 p.135, SR3 p.141-146, SR3 p.44, SR3 p.147, SR3 p.141, SR3 p.148 — scripts/data/rigging.mjs
+- **Driving Test — runDrivingTest** — SR3 p.134, SR3 p.135, SR3 p.141-146, SR3 p.44, SR3 p.147, SR3 p.141, SR3 p.306, SR3 p.148 — scripts/data/rigging.mjs
 - **Chase quarry & auto-distance  (SR3EVehicleChase.js)** — *(no citation: not audited)* — SR3EVehicleChase.js
 - **💥 Collision — a person, a vehicle or a barrier — TODO 189** — SR3 p.142-148, SR3 p.148, SR3 p.124, SR3 p.143, SR3 p.147, SR3 p.142 — scripts/SR3ECollision.js, scripts/data/collisions.mjs
+- **Off-road — TODO 227 (scripts/data/off-road.mjs)** — SR3 p.130-131 — scripts/data/off-road.mjs
 
 ## karma-and-economy
 - **Karma & advancement (the section opens on SR3 p.242; SR3 p.243 is art)** — SR3 p.242-246, SR3 p.242, SR3 p.243, SR3 p.246, SR3 p.168, SR3 p.248 — data/token-link.mjs, data/gm-only-fields.mjs
 - **The Karma Pool in play — TODO 216 and the audit of 2026-10-11** — SR3 p.246-248, SR3 p.248, SR3 p.246, SR3 p.168, SR3 p.180-181, SR3 p.190, SR3 p.84, SR3 p.245, SR3 p.244, SR3 p.57 — scripts/data/karma-uses.mjs, data/hand-of-god.mjs, tests/karma-uses.test.mjs, tests/karma.test.mjs, tests/e2e/karma.spec.mjs, sr3e.js, data/skill-rules.mjs
 - **The ledger  · TODO 79** — *(no citation: not audited)* — scripts/data/ledger.mjs, tests/ledger.test.mjs
 - **± Funds and giving money  · TODO 192** — *(no citation: not audited)* — scripts/data/funds.mjs
-- **Buying gear — TODO 82** — SR3 p.272-273, SR3 p.272, SR3 p.273, SR3 p.281, SR3 p.129 — scripts/data/purchasing.mjs, scripts/SR3EPurchase.js, scripts/data/gear-search.mjs, data/legality.mjs, data/legality-table.mjs, tools/fill-legality.mjs, tools/build-default-gear.mjs, scripts/data/cart.mjs, scripts/data/orders.mjs, scripts/SR3EOrders.js, tests/purchasing.test.mjs
+- **Buying gear — TODO 82** — SR3 p.272-273, SR3 p.272, SR3 p.273, SR3 p.281, SR3 p.129, SR3 p.239-240, SR3 p.303, SR3 p.304, SR3 p.240 — scripts/data/purchasing.mjs, scripts/SR3EPurchase.js, scripts/data/gear-search.mjs, data/legality.mjs, data/legality-table.mjs, tools/fill-legality.mjs, tools/build-default-gear.mjs, scripts/data/cart.mjs, scripts/data/orders.mjs, scripts/SR3EOrders.js, scripts/data/calendar.mjs, scripts/SR3ECalendar.js, scripts/data/upkeep.mjs, scripts/SR3EUpkeep.js, tests/purchasing.test.mjs
 - **Carried load and Encumbrance — TODO 126** — SR3 p.274 — scripts/data/carried-load.mjs
 - **👁 Concealment — what a character carries that shows — TODO 195** — SR3 p.45, SR3 p.231-232, SR3 p.236-237, SR3 p.270, SR3 p.231, SR3 p.303, SR3 p.301, MM p.21, SR3 p.237, SR3 p.236, SR3 p.232 — scripts/SR3EConcealment.js, scripts/data/concealment.mjs
 
 ## magic
 - **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.174-175, SR3 p.174, SR3 p.176 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs
-- **Sustained spells** — SR3 p.178, SR3 p.180, SR3 p.183, SR3 p.125 — scripts/data/sustaining.mjs
+- **Sustained spells** — SR3 p.178, SR3 p.180, SR3 p.183, SR3 p.125, SR3 p.194 — scripts/data/sustaining.mjs, data/sustaining.mjs
 - **Spell Pool** — SR3 p.43
 - **Spellcasting flow** — SR3 p.178, SR3 p.181, SR3 p.182, SR3 p.192, SR3 p.191, SR3 p.183, SR3 p.180-181, SR3 p.160, SR3 p.196, MITS p.56, SR3 p.197, SR3 p.182-183 — scripts/data/spell-pool-cap.mjs, scripts/data/spell-target.mjs, scripts/data/spell-limits.mjs, scripts/data/clout.mjs, scripts/data/fling.mjs, tests/fling.test.mjs, tests/spell-defense.test.mjs
 - **Conjuring  (SR3ESpiritSummoning.js)** — SR3 p.183, SR3 p.178 — SR3ESpiritSummoning.js, scripts/data/willing-target.mjs
+- **Initiation, geasa, metamagic (TODO 228)** — MITS p.30-34, MITS p.58, MITS p.33, MITS p.61 — scripts/data/initiation.mjs, scripts/data/geasa.mjs, scripts/SR3EInitiation.js, tests/initiation.test.mjs
 
 ## matrix
 - **Two-track Matrix system** — SR3 p.207, MDF p.11, SR3 p.304, SR3 p.220-222 — scripts/data/hacking-pool.mjs, tests/hacking-pool.test.mjs, tests/e2e/orthodox-matrix.spec.mjs, tests/odm-packs.test.mjs
@@ -113,11 +115,15 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Hacking procedure** — *(no citation: not audited)*
 - **Overwatch / Convergence** — MDF p.22-23, MDF p.26, MDF p.23-24, MDF p.24 — data/overwatch-crash.mjs, data/sheaf-steps.mjs
 - **Cybercombat** — MDF p.26
-- **IC / Agents** — MDF p.40-44, MDF p.33, MDF p.40, MDF p.25 — scripts/data/ic-memory.mjs, tests/ic-memory.test.mjs, scripts/data/ic-book-fixes.mjs
+- **IC / Agents** — MDF p.40-44, ? p.26, MDF p.26-27, MDF p.33, MDF p.40, MDF p.25 — scripts/data/ic-damage.mjs, scripts/data/ic-memory.mjs, tests/ic-memory.test.mjs, scripts/data/ic-book-fixes.mjs
+- **The host run · TODO 120 (Defragged only)** — MDF p.8, MDF p.16, MDF p.15, MDF p.17, MDF p.27, MDF p.23, MDF p.24 — data/host-run.mjs, scripts/SR3EHostRun.js, open-steps.mjs
+- **The visual host map · TODO 307 (phase 1, Defragged)** — *(no citation: not audited)* — scripts/SR3EHostMap.js, data/host-map.mjs
+- **Orthodox Black IC · SR3 p.230 (TODO 128)** — SR3 p.230 — data/orthodox-black-ic.mjs
 - **Matrix generator · TODO 128** — SR3 p.205, MDF p.24, SR3 p.211-212 — scripts/SR3EMatrixGenerator.js, scripts/data/matrix-generator.mjs, tests/matrix-generator*.test.mjs, data/orthodox-sheaf.mjs
 - **Matrix Condition Monitor** — MDF p.26, MDF p.12, MDF p.11, SR3 p.207
 - **Sys/Sec modifiers** — MDF p.14
 - **Host sheet (SR3EHostSheet.js)** — *(no citation: not audited)* — SR3EHostSheet.js
+- **💻 Deck designer and 📀 programming calculator · TODO 322 / 323 —** — MDF p.13, MDF p.33, MDF p.37, MAT p.78-79 — scripts/data/deck-design.mjs, scripts/SR3EDeckDesigner.js, scripts/data/deck-designer-view.mjs
 
 ## melee-combat
 - **Melee combat flow** — SR3 p.121-123, SR3 p.122
@@ -152,6 +158,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Range** — SR3 p.111, SR3 p.119 — tests/tables.test.mjs
 - **Attacking from the canvas** — *(no citation: not audited)*
 - **AoE / grenade flow — scatter first** — SR3 p.119, SR3 p.124 — scripts/data/blast.mjs, scripts/data/blast-batch.mjs
+- **Rockets and missiles — TODO 233** — SR3 p.111, SR3 p.120, SR3 p.149, SR3 p.280-281, ? p.116, ? p.280 — scripts/data/rocket.mjs, tools/build-core-grenades.mjs
 - **Clouds — smoke, gas, flash — TODO 164** — SR3 p.283, SR3 p.250, SR3 p.112 — scripts/data/area-effect.mjs, scripts/data/area-shape.mjs
 
 ## release-and-process

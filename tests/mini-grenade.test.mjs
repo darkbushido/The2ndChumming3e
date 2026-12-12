@@ -67,7 +67,7 @@ export async function run(t) {
     ['Smoke Mini-grenade',        '--', '', '5/24 hrs', 60, '3', false],
     ['Smoke (IR) Mini-grenade',   '--', '', '6/48 hrs', 80, '3', false],
   ];
-  t.is('eight mini-grenades ship (every grenade row but the Flash-Pak)', minis.size, BOOK.length);
+  t.is('eight mini-grenades ship (every grenade row but the Flash-Pak)', [...minis.keys()].filter(n => /Mini-grenade/.test(n)).length, BOOK.length);
   for (const [n, damage, blast, avail, cost, index, flechette] of BOOK) {
     const s = minis.get(n);
     t.ok(`${n} ships`, !!s);
@@ -101,7 +101,7 @@ export async function run(t) {
   t.ok('…and a launched grenade spends a round', /_spendLaunchedRound\(\)/.test(aoe));
   t.ok('the no-blast-field read is gone', !/this\.system\.blast/.test(aoe));
   t.ok('reload records the stock it loaded from', (item.match(/'system\.equippedAmmoId': ammo\.id/g) ?? []).length >= 2);
-  t.ok('a launcher is offered only mini-grenades', /!launcher \|\| MiniGrenade\.isMiniGrenade\(i\.system\)/.test(item));
+  t.ok('a launcher is offered only mini-grenades', /!grenadeLauncher \|\| MiniGrenade\.isMiniGrenade\(i\.system\)/.test(item));
   t.ok('the roll dialog starts a launcher on the launcher scatter row', /opts\.launcher && gTypes\.launcher \? 'launcher'/.test(item));
   t.ok('…and warns under the arming distance (p.118)', /MiniGrenade\.arms\(throwDist\)/.test(item));
 

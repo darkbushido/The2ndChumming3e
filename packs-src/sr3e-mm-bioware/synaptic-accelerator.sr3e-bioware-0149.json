@@ -4,7 +4,7 @@
     "_id": "sr3e-bioware-0149",
     "name": "Synaptic Accelerator",
     "type": "bioware",
-    "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/bio-brain.svg",
     "system": {
       "biowareCategory": "Cultured",
       "grade": "Cultured",
@@ -15,7 +15,7 @@
       "mods": "+1NNI,",
       "bookPage": "mm.074",
       "rating": 1,
-      "description": "+1INI",
+      "description": "+1INI\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Bioware grown from the user's own cells, so the body does not reject it: better than standard bioware, and costlier, with a lower Bio Index. <em>(M&amp;M p.74)</em></p><p><strong>In this system:</strong> Automated: Bio Index 0.4 (Cultured grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); it adds +1 Initiative dice to the character automatically while installed (the sheet's attribute totals show it); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
       "bonusInitDice": 1,
       "srcgName": "Synaptic Accel.[1]",
       "legality": "5P-Q"

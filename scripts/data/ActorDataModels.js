@@ -47,6 +47,37 @@ function sustainedSpellsField() {
   }), { initial: () => [] });
 }
 
+/**
+ * Geasa, metamagic and the initiation record · MitS pp.31-34, 57-79 (TODO 228). One entry per geas
+ * (`broken` is the player's own tick), per technique known, per grade taken.
+ */
+function geasaField() {
+  return new ArrayField(new SchemaField({
+    id:     new StringField({ required: true, initial: '' }),
+    kind:   new StringField({ initial: 'other' }),
+    note:   new StringField({ initial: '' }),
+    broken: new BooleanField({ initial: false }),
+    source: new StringField({ initial: 'loss' }),   // 'loss' | 'ordeal' (an ordeal geas can never be removed)
+  }), { initial: () => [] });
+}
+function metamagicField() {
+  return new ArrayField(new SchemaField({
+    key:   new StringField({ required: true, initial: '' }),
+    grade: new NumberField({ integer: true, initial: 0, min: 0 }),
+    via:   new StringField({ initial: '' }),
+  }), { initial: () => [] });
+}
+function initiationLogField() {
+  return new ArrayField(new SchemaField({
+    grade:  new NumberField({ integer: true, initial: 1, min: 0 }),
+    option: new StringField({ initial: '' }),
+    ordeal: new StringField({ initial: '' }),
+    group:  new BooleanField({ initial: false }),
+    cost:   new NumberField({ integer: true, initial: 0, min: 0 }),
+    note:   new StringField({ initial: '' }),
+  }), { initial: () => [] });
+}
+
 /** Basic persisted attribute: base, value, mod, force */
 function _attr(base = 3) {
   return new SchemaField({
@@ -87,6 +118,8 @@ function _pools() {
     // Who was shot at this Combat Phase, in order (TODO 56.2): { phase: 'round|turn', targets: [{ key, tokenId }] }.
     // Prefills the fire dialog's target ordinal and walking-fire metres; scripts/data/phase-targets.mjs.
     targetsThisPhase:        new ObjectField(),
+    // Take Aim held across Combat Phases (SR3 p.107, TODO 341): { points, weaponId, phase }; scripts/data/take-aim.mjs.
+    aim:                     new ObjectField(),
     stimBonus:               new NumberField({ integer: true, initial: 0, min: 0 }),
   };
 }
@@ -97,6 +130,16 @@ function _ew() {
     deckRating:     new NumberField({ integer: true, initial: 0, min: 0 }), // remote-control deck rating
     fluxRating:     new NumberField({ integer: true, initial: 0, min: 0 }), // deck Flux
     protocolModule: new NumberField({ integer: true, initial: 0, min: 0 }), // protocol-emulation module
+    // Remote-control network range (TODO 231, SR3 p.136-137): the GM's ticks for the Situational Range
+    // Modifiers and the ECCM rating in use (0 = read an owned Remote Control ECCM item).
+    range: new SchemaField({
+      elevation:  new BooleanField({ initial: false }),
+      storm:      new BooleanField({ initial: false }),
+      encryption: new BooleanField({ initial: false }),
+      humid:      new BooleanField({ initial: false }),
+      urban:      new BooleanField({ initial: false }),
+      eccm:       new NumberField({ integer: true, initial: 0, min: 0 }),
+    }),
     // BattleTac IVIS Pool — shared by a drone group; refreshes each Combat Turn (max), expires on task end.
     ivisPool: new SchemaField({
       value: new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -146,6 +189,18 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       // the WRITE in SR3EActor._preUpdate, so no call site can forget to record one.
       // { when, kind: 'karma'|'total'|'nuyen'|'pool'|'poolSpent', delta, from, to, reason, by } — scripts/data/ledger.mjs.
       ledger:                  new ArrayField(new ObjectField(), { initial: () => [] }),
+      // 💴 Upkeep · TODO 190 — lifestyles (monthly, SR3 p.239-240) and DocWagon (yearly, p.303), dated on the
+      // world calendar (TODO 318). `paidUntil` is a core worldTime in seconds. Rules: scripts/data/upkeep.mjs.
+      upkeep:                  new ArrayField(new SchemaField({
+        id:        new StringField({ initial: '' }),
+        kind:      new StringField({ initial: 'other', choices: ['lifestyle', 'docwagon', 'other'] }),
+        level:     new StringField({ initial: '' }),
+        name:      new StringField({ initial: '' }),
+        cost:      new NumberField({ integer: true, initial: 0, min: 0 }),
+        period:    new StringField({ initial: 'month', choices: ['month', 'year'] }),
+        paidUntil: new NumberField({ initial: 0 }),
+        missed:    new NumberField({ integer: true, initial: 0, min: 0 }),
+      }), { initial: () => [] }),
       // Attribute Stress · M&M pp.124-131 (TODO 109), keyed by attribute name ({ body: 3, … }).
       // ⚠ An ObjectField because only the attributes that have taken Stress appear.
       attributeStress:         new ObjectField(),
@@ -184,6 +239,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       /* Adept Power Points bought with Good Karma in play, on top of Magic · SR3 p.168: "adepts may
        * purchase additional Power Points at a cost of 20 Good Karma Points per Power Point". */
       powerPointsBought:       new NumberField({ integer: true, initial: 0, min: 0 }),
+      spellPointsBought:       new NumberField({ integer: true, initial: 0, min: 0 }),
       /* Professional Rating · SR3 NPC stat, and the reason TODO 83 exists: all 62 actors in
        * `sr3e-mr-johnsons-contacts` carry theirs as PROSE in `notes` because there was no
        * field to put it in. 0 = not an archetype / not stated. */
@@ -209,6 +265,10 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       magicTotem:              new StringField({ initial: '' }),
       magicElement:            new StringField({ initial: '' }),
       initiateGrade:           new NumberField({ integer: true, initial: 0, min: 0 }),
+      geasa: geasaField(),
+      metamagic: metamagicField(),
+      initiationLog: initiationLogField(),
+      signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),
       ..._pools(),
       attributes: new SchemaField({
         body:         _attr(3),
@@ -327,6 +387,10 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       magicTotem:       new StringField({ initial: '' }),
       magicElement:     new StringField({ initial: '' }),
       initiateGrade:    new NumberField({ integer: true, initial: 0, min: 0 }),
+      geasa: geasaField(),
+      metamagic: metamagicField(),
+      initiationLog: initiationLogField(),
+      signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),
       ..._pools(),
       attributes: new SchemaField({
         body:         _attr(3),
@@ -393,7 +457,8 @@ export class ICData extends foundry.abstract.TypeDataModel {
       rating:           new NumberField({ integer: true, initial: 1, min: 1 }),
       systemRating:     new NumberField({ integer: true, initial: 6, min: 1 }),  // host's System Rating — TN for attacks, pool for IC soak
       memoryRequired:   new NumberField({ integer: true, initial: 0, min: 0 }),
-      damage:           new StringField({ initial: '' }),
+      damage:           new StringField({ initial: '' }),   // the Attack utility: (Rating)<level> Overload — MDF pp.40-44 (TODO 292)
+      biofeedbackDamage: new StringField({ initial: '' }),  // Ripper's Nosebleed / Sparky's Killjoy: (Rating)<level> Biofeedback — MDF p.26, pp.43-44
       hostSecurityTier: new StringField({ initial: 'Green' }),   // used to derive initiativeDice
       activeHostId:     new StringField({ initial: '' }),
       currentMatrixNode: new StringField({ initial: '' }),
@@ -515,11 +580,26 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
        * `seating` is for display only; nothing caps this list. */
       passengerActorIds: new ArrayField(new StringField()),
       controlMode:   new StringField({ initial: '' }),
+      /* Drones from a deck (TODO 231, SR3 p.156, p.306). `riggerAdapted` null = by type (drones are adapted).
+       * `affiliatedAt` = "combatId|round" of the Combat Turn it was affiliated in ('' outside combat). */
+      riggerAdapted: new BooleanField({ initial: null, nullable: true }),
+      network: new SchemaField({
+        subscribed:    new BooleanField({ initial: false }),
+        affiliated:    new BooleanField({ initial: false }),
+        affiliatedAt:  new StringField({ initial: '' }),
+        sensorsOn:     new BooleanField({ initial: true }),
+        ecmOn:         new BooleanField({ initial: false }),
+        armedWeaponId: new StringField({ initial: '' }),
+      }),
       seating:      new NumberField({ integer: true, initial: 4, min: 0 }),
       /* An aircraft's stall speed, m/turn — SR3 p.132: fixed-wing aircraft have two Speed Ratings, "the higher
        * number is its maximum safe speed [`attributes.speed`]; the lower represents the aircraft's stall speed".
        * 0 = none. Guard reads with `?? 0` (StallSpeed.of). */
       stallSpeed:   new NumberField({ integer: true, initial: 0, min: 0 }),
+      /* Off-road (TODO 227, SR3 p.130-131): driving on anything unpaved — second Handling rating, half Speed.
+       * `offRoadSpeed`: '' reads an installed Off-Road Suspension mod; 'full' / 'halved' override. */
+      offRoad:      new BooleanField({ initial: false }),
+      offRoadSpeed: new StringField({ initial: '' }),
       entryPoints:  new StringField({ initial: '' }),
       cost:         new NumberField({ integer: true, initial: 0, min: 0 }),
       streetIndex:  new NumberField({ initial: 0, min: 0 }),

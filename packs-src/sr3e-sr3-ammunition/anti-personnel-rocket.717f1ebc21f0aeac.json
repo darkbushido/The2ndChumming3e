@@ -1,0 +1,36 @@
+{
+  "_key": "!items!717f1ebc21f0aeac",
+  "doc": {
+    "_id": "717f1ebc21f0aeac",
+    "name": "Anti-Personnel Rocket",
+    "type": "ammunition",
+    "system": {
+      "damage": "16D",
+      "ammoType": "regular",
+      "loadMechanism": "b",
+      "countedIn": "rounds",
+      "gunClass": "MisLn",
+      "rounds": 1,
+      "reloads": 0,
+      "roundsPerReload": 0,
+      "weight": 2,
+      "availability": "8/14 days",
+      "cost": 1000,
+      "streetIndex": "2",
+      "legality": "1-K",
+      "bookPage": "sr3.281",
+      "notes": "<p>High-explosive and fragmentation warhead (SR3 p.280): damage follows the flechette rules (p.116, p.120).</p><p>An unguided rocket (SR3 p.120).</p><p>SR3 p.281: 16D, Blast –1/.5m, scatter 2D6 m less 1 m per success (p.120). Legality 1-K.</p>",
+      "blast": "-1/.5m",
+      "flechette": true,
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a break swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
+    },
+    "effects": [],
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-core-grenades"
+      }
+    },
+    "img": "systems/The2ndChumming3e/styles/icons/ammo-rocket.svg"
+  },
+  "embedded": {}
+}

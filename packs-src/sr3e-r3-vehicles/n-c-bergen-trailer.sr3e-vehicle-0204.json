@@ -12,7 +12,7 @@
       "availability": "10/10 days",
       "bookPage": "r3.192",
       "seating": 2,
-      "notes": "",
+      "notes": "<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.192): A fixed-wing aircraft. As printed: Handling 0, Speed 0, Accel 0, Body 8, Armor 3, Signature 3, Cargo 1008, Load 80000. Seats 2. Cost 227,000¥, availability 10/10 days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

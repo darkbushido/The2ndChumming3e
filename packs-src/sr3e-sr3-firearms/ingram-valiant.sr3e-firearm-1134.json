@@ -71,7 +71,8 @@
                 "value": 1,
                 "perRating": true
               }
-            ]
+            ],
+            "mount": "Barrel"
           },
           "flags": {
             "The2ndChumming3e": {
@@ -80,7 +81,8 @@
             }
           }
         }
-      ]
+      ],
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.279): An LMG whose hip brace (1) and gas vent 2 give RC 3. A light machine gun: sustained burst and full-auto fire. Damage 7S; fires full-auto; holds belt/50(c). Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Gunnery). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "flags": {

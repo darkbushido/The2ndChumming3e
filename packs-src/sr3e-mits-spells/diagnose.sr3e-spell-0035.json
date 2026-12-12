@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0035",
     "name": "Diagnose",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
     "system": {
       "category": "Detection",
       "type": "Mana",
@@ -14,7 +14,7 @@
       "target": "W(R)",
       "bookPage": "mits.141",
       "damage": "",
-      "description": ""
+      "description": "<p><strong>What it does.</strong> Gives the subject information on the target general health, illnesses and injuries. 1 success: healthy or ill plus rough Essence. 3: a specific illness or injury. 5: specific viruses (e.g. HMHVV) and internal injuries. Successes capped at Force. Resistance: Willpower (detection spell resistance). <em>· MitS p.141</em></p>\n<p><strong>How it resolves.</strong> <strong>Mana spell</strong> — affects living and magical beings only, never objects or machines. <strong>Range</strong>: Touch — you must touch the subject (an unwilling one takes an Unarmed Combat Test first, SR3 p.178). Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against the target's Willpower. The subject (who can be you) carries the sense, reaching Force × Magic metres. Successes: 1 general impression, 2 detail with errors, 3 accurate but incomplete, 4+ full detail. Someone who does not want to be found resists with Willpower (SR3 p.192).</p>\n<p><strong>Duration.</strong> Instant — it happens this action and is over; what it did (damage, a knockdown) stays. Nothing to hold (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code -1(L): resist with Willpower against TN ⌊Force ÷ 2⌋ − 1; the Drain is Light. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet.</p>"
     },
     "effects": []
   },

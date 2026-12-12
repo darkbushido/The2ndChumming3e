@@ -28,10 +28,12 @@ import { ModCatalog } from './mod-catalog.mjs';
 import { WeaponArt } from './weapon-art.mjs';
 import { VehicleMods } from './vehicle-mods.mjs';
 import { ArmorMods } from './armor-mods.mjs';
+import { DeckDesign, UTILITIES, AGENT_SKILLS, MAINFRAME_MOD } from './deck-design.mjs';
+import { ArmorArt } from './armor-art.mjs';
 
 export const FORMAT = 'sr3e-design';
 export const SCHEMA = 1;
-export const KINDS = ['weapon', 'vehicle', 'armor'];
+export const KINDS = ['weapon', 'vehicle', 'armor', 'deck', 'program'];   // deck / program: TODO 322 / 323
 /** The system's id — compendium UUIDs are `Compendium.<SYSTEM_ID>.<pack>.Item.<id>`. */
 export const SYSTEM_ID = 'The2ndChumming3e';
 /** Caps on what a design may ask for — a link is untrusted input. Over the cap is cut, with a warning. */
@@ -103,9 +105,33 @@ export const GearDesign = {
     design.ammo = design.kind === 'weapon' ? list('ammo', LIMITS.ammo, e => ({ ref: e.ref, qty: clampInt(e.qty ?? 1, 1, LIMITS.qty) })) : [];
     // A vehicle with a `base` is a BOOK vehicle plus aftermarket mods (the maintainer, 2026-11-12); without one, an R3R design.
     if (design.kind === 'vehicle') design.vehicle = GearDesign.normaliseVehicle(design.base ? {} : raw.vehicle, warnings);
+    // A cyberdeck (TODO 322) or a program (TODO 323): choices only, every figure recomputed by `data/deck-design.mjs`.
+    if (design.kind === 'deck') design.deck = GearDesign.normaliseDeck(raw.deck);
+    if (design.kind === 'program') design.program = GearDesign.normaliseProgram(raw.program, warnings);
     const claimed = raw.claimed && typeof raw.claimed === 'object' ? raw.claimed : {};
     design.claimed = Object.fromEntries(['cost', 'rc', 'dp', 'conceal'].filter(k => Number.isFinite(Number(claimed[k]))).map(k => [k, Number(claimed[k])]));
     return { design, warnings };
+  },
+
+  /** A deck design's choices, clamped (MDF p.13: MPCP up to 14 is plenty; over a limit is DeckDesign's warning, not a cut). */
+  normaliseDeck(raw = {}) {
+    const r = raw && typeof raw === 'object' ? raw : {};
+    const mpcp = clampInt(r.mpcp ?? 4, 1, 20);
+    return { mpcp, firewall: clampInt(r.firewall ?? 0, 0, 20), response: clampInt(r.response ?? 0, 0, 3),
+      memory: clampInt(r.memory ?? DeckDesign.baseMemory(mpcp), 0, LIMITS.figure), extraMemoryCost: clampInt(r.extraMemoryCost ?? 0, 0, 10000000) };
+  },
+
+  /** A program design's choices: a utility by NAME from MDF p.33's list, agent add-ons by name; unknown names dropped. */
+  normaliseProgram(raw = {}, warnings = []) {
+    const r = raw && typeof raw === 'object' ? raw : {};
+    const names = new Set(UTILITIES.map(u => u.name));
+    const utility = names.has(r.utility) ? r.utility : UTILITIES[0].name;
+    if (r.utility && r.utility !== utility) warnings.push(`Unknown utility "${String(r.utility).slice(0, 40)}" — read as ${utility}.`);
+    const arr = v => (Array.isArray(v) ? v.slice(0, LIMITS.mods) : []);
+    return { kind: r.kind === 'agent' ? 'agent' : 'utility', utility, rating: clampInt(r.rating ?? 4, 1, LIMITS.rating),
+      skills: arr(r.skills).filter(x => AGENT_SKILLS.includes(x)), utilities: arr(r.utilities).filter(x => names.has(x)),
+      planSuccesses: clampInt(r.planSuccesses ?? 0, 0, 20), noPlan: !!r.noPlan, doubleMemory: !!r.doubleMemory,
+      mainframe: Object.hasOwn(MAINFRAME_MOD, r.mainframe) ? r.mainframe : 'none' };
   },
 
   /**
@@ -277,6 +303,9 @@ export const GearDesign = {
       protections: armor ? ArmorMods.protections([armor]) : [],
     };
     if (armor && design.name) armor.name = design.name;
+    // Its model's picture, once the ComfyUI batch has drawn one (TODO 306) — read on the BOOK name; else the pack icon stays.
+    const pic = base && ArmorArt.pictureOf(base.name);
+    if (armor && pic) armor.img = pic;
     return { armor, warnings: [...new Set(warnings)], unknown, totals };
   },
 

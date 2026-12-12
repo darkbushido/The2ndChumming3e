@@ -19,8 +19,9 @@
  */
 import {
   VISION, DETECTION, FLAG_SCOPE, ULTRASOUND_RANGE,
-  mundaneSenses, astralState, visionModeFor, detectionModesFor, detectionUpdate,
+  mundaneSenses, astralState, visionModeFor, detectionModesFor, detectionUpdate, sightRangeUpdate,
   polygonSense, wallBlocks, wardForce, isAstralOnly, auraKind, dualTicked, astralModeFromStatus, tileAura, paletteEntries, paletteClick,
+  senseGlow, GLOW_COLORS,
 } from './data/token-senses.mjs';
 import { SR3E } from './config.js';
 import { detectVision } from './SR3ECombatModifiers.js';
@@ -28,6 +29,8 @@ import { InvisibilityRules } from './data/invisibility.mjs';
 import { TokenSenses } from './data/token-senses.mjs';
 
 const SYS = FLAG_SCOPE;
+/** How hard a sense glow shines (TODO 325) — core's detection glow is 3 for both; the maintainer asked for brighter auras, 2026-12-01. */
+const GLOW_STRENGTH = { outer: 6, inner: 4 };
 
 /** Read the facts the pure rules need off a Foundry token placeable. */
 function tokenFacts(token) {
@@ -76,6 +79,10 @@ export class SR3ESenses {
     const V = VM.LIGHTING_VISIBILITY;
     const GlowOverlayFilter = foundry.canvas.rendering.filters.GlowOverlayFilter;
 
+    // TODO 325 (the maintainer, 2026-12-01: "thermo in light still washes everything out"): the vision source's coloration
+    // layer ADDS sight.color over everything in range, so a pale tint bleached a lit scene. Zero it here; the tint still
+    // multiplies the background (background-vision colorTint), so the map keeps its cast without being brightened.
+    const NO_ADDED_COLOUR = { colorEffect: [0, 0, 0] };
     // ── Vision modes ────────────────────────────────────────────────────────────────────────────
     Object.assign(CONFIG.Canvas.visionModes, {
       // SR3 p.112: low-light needs some light. Dim reads as bright, colour kept, darkness stays dark.
@@ -91,41 +98,39 @@ export class SR3ESenses {
           defaults: { attenuation: 0, contrast: 0, saturation: 0, brightness: 0 },
         },
       }),
-      // Heat, not light: lighting off, a warm tint over a desaturated map.
+      // TODO 325 (the maintainer, 2026-11-30): these senses must not hide the map. Scene lighting stays off (heat,
+      // sonar and auras need no light) but the map shows at normal brightness under a pale wash — the token's
+      // sight.color, SENSE_TINT — out to the range sightRangeUpdate gives (unlimited; sonar its 50 m).
+      // Heat, not light: the map mostly grey (the maintainer, 2026-12-01) with a faint warm cast; warm bodies glow (senseGlow, _tokenGlow).
       [VISION.thermo]: new VM({
         id: VISION.thermo,
         label: 'SR3E.Senses.Thermographic',
         canvas: {
-          shader: S.AmplificationSamplerShader,
-          uniforms: { saturation: -0.6, tint: [1.0, 0.45, 0.2] },
-        },
-        lighting: {
-          background: { visibility: V.DISABLED },
-          illumination: { visibility: V.DISABLED },
-          coloration: { visibility: V.DISABLED },
+          shader: S.ColorAdjustmentsSamplerShader,
+          uniforms: { contrast: 0, saturation: -0.8, exposure: 0 },
         },
         vision: {
           darkness: { adaptive: false },
-          defaults: { attenuation: 0, contrast: 0.1, saturation: -0.6, brightness: 1 },
-          background: { shader: S.AmplificationBackgroundVisionShader },
+          defaults: { attenuation: 0, contrast: 0, saturation: -0.8, brightness: 0 },
+          coloration: { uniforms: NO_ADDED_COLOUR },
         },
       }),
-      // M&M p.20, sonar/lidar: shapes and distance out to the ultrasound range, light or dark, NEVER colour — pure grey, fading with distance.
+      // M&M p.20, sonar/lidar: shapes and distance out to the ultrasound range, light or dark, NEVER colour — grey, fading a little.
       [VISION.ultrasound]: new VM({
         id: VISION.ultrasound,
         label: 'SR3E.Senses.Ultrasound',
         canvas: {
           shader: S.ColorAdjustmentsSamplerShader,
-          uniforms: { contrast: 0.3, saturation: -1.0, brightness: 0 },
+          uniforms: { contrast: 0.1, saturation: -1.0, exposure: 0 },
         },
         lighting: {
-          background: { visibility: V.DISABLED },
           illumination: { visibility: V.DISABLED },
           coloration: { visibility: V.DISABLED },
         },
         vision: {
           darkness: { adaptive: false },
-          defaults: { attenuation: 0.8, contrast: 0.3, saturation: -1, brightness: 1 },
+          defaults: { attenuation: 0.3, contrast: 0.1, saturation: -1, brightness: 0 },
+          coloration: { uniforms: NO_ADDED_COLOUR },
         },
       }),
       // SR3 p.173: the astral is lit by auras, so light does not matter; mundane things are grey.
@@ -134,17 +139,17 @@ export class SR3ESenses {
         label: 'SR3E.Senses.Astral',
         canvas: {
           shader: S.ColorAdjustmentsSamplerShader,
-          uniforms: { contrast: 0, saturation: -1.0, brightness: 0 },
+          uniforms: { contrast: 0, saturation: -1.0, exposure: 0 },
         },
         lighting: {
-          background: { visibility: V.DISABLED },
           illumination: { visibility: V.DISABLED },
           coloration: { visibility: V.DISABLED },
           darkness: { visibility: V.DISABLED },
         },
         vision: {
           darkness: { adaptive: false },
-          defaults: { attenuation: 0, contrast: 0, saturation: -1, brightness: 1 },
+          defaults: { attenuation: 0, contrast: 0, saturation: -1, brightness: 0 },
+          coloration: { uniforms: NO_ADDED_COLOUR },
         },
       }),
     });
@@ -264,15 +269,20 @@ export class SR3ESenses {
     const senses = mundaneSenses(actor, detectVision(actor));
     const astral = astralState(actor.system?.astralMode ?? '', !!actor.getFlag?.(SYS, 'dualNatured'));
     const chosen = actor.getFlag?.(SYS, 'vision') ?? '';
-    const range = actor.getFlag?.(SYS, 'ultrasoundRange') ?? ULTRASOUND_RANGE;
+    const typed = actor.getFlag?.(SYS, 'ultrasoundRange');
+    const range = typed ?? ULTRASOUND_RANGE;
     const visionMode = visionModeFor(senses.modes, astral, chosen);
-    const ours = detectionModesFor({ modes: senses.modes, ultrasound: senses.ultrasound, astral, ultrasoundRange: range });
+    const ours = detectionModesFor({ modes: senses.modes, ultrasound: senses.ultrasound, astral, ultrasoundRange: range,
+      ultrasoundSet: typed != null });
     const detection = detectionUpdate(tokenDoc?.detectionModes ?? {}, ours);
     const defaults = CONFIG.Canvas.visionModes[visionMode]?.vision?.defaults ?? {};
     const update = { 'sight.visionMode': visionMode };
     for (const [k, v] of Object.entries(defaults)) if (v !== undefined && v !== null) update[`sight.${k}`] = v;
-    // Sonar reaches as far as the ultrasound range and no further.
-    if (visionMode === VISION.ultrasound) update['sight.range'] = range;
+    // Astral sight sees the whole grey map; sonar reaches its range; leaving either restores the token's own (sightRangeUpdate).
+    Object.assign(update, sightRangeUpdate(visionMode,
+      { range: tokenDoc?._source?.sight?.range ?? tokenDoc?.sight?.range ?? 0, enabled: tokenDoc?._source?.sight?.enabled ?? tokenDoc?.sight?.enabled,
+        color: tokenDoc?._source?.sight?.color ?? null },
+      tokenDoc?.getFlag?.(SYS, 'mundaneSight') ?? null, range));
     for (const [id, m] of Object.entries(detection)) update[`detectionModes.${id}`] = m;
     // Technological sight sees through plain Invisibility (SR3 p.195) — read at detection time.
     const vision = detectVision(actor);
@@ -380,6 +390,18 @@ export class SR3ESenses {
       (footer?.parentElement ?? el.querySelector('.window-content') ?? el).insertBefore(box, footer ?? null);
     });
     Hooks.on('refreshTile', tile => SR3ESenses._tileAura(tile));
+    // TODO 325 (played 2026-12-01): a token keeps the sight numbers it was given, so one set up by an older build
+    // stayed washed out after the look changed. On each scene load the active GM re-applies the senses (a no-op
+    // when nothing differs — apply() compares first).
+    Hooks.on('canvasReady', async () => {
+      if (!game.users.activeGM?.isSelf) return;
+      const actors = new Set((canvas.tokens?.placeables ?? []).map(t => t.actor).filter(Boolean));
+      for (const a of actors) await SR3ESenses.apply(a).catch(err => console.warn('SR3E | senses re-apply', err));
+    });
+    // TODO 325: warm bodies, auras and sonar returns glow for a viewer in that sense.
+    Hooks.on('refreshToken', token => SR3ESenses._tokenGlow(token));
+    Hooks.on('sightRefresh', () => { for (const t of canvas.tokens?.placeables ?? []) SR3ESenses._tokenGlow(t); });
+    Hooks.on('controlToken', () => { for (const t of canvas.tokens?.placeables ?? []) SR3ESenses._tokenGlow(t); });
     Hooks.on('sightRefresh', () => { for (const t of canvas.tiles?.placeables ?? []) SR3ESenses._tileAura(t); });
     Hooks.on('controlToken', () => { for (const t of canvas.tiles?.placeables ?? []) SR3ESenses._tileAura(t); });
 
@@ -472,6 +494,63 @@ export class SR3ESenses {
     SR3ESenses._tileGlow ??= GlowOverlayFilter.create({ glowColor: [0.95, 0.8, 0.35, 1] });
     const others = (mesh.filters ?? []).filter(f => f !== SR3ESenses._tileGlow);
     mesh.filters = glow ? [...others, SR3ESenses._tileGlow] : (others.length ? others : null);
+  }
+
+  /**
+   * The light on a point of the canvas: 'bright', 'dim' or 'dark' (TODO 325) — the strongest band of any active,
+   * visible light source whose lit shape holds the point (the scene's global light counts). '' with no canvas.
+   */
+  static lightAt(point) {
+    if (!canvas?.ready || !point) return '';
+    let best = 0;
+    const sources = [...(canvas.effects?.lightSources ?? [])];
+    const global = canvas.environment?.globalLightSource;
+    if (global && !sources.includes(global)) sources.push(global);
+    for (const src of sources) {
+      if (!src?.active || src.object?.document?.hidden) continue;
+      if (src === global || src.constructor?.sourceType === 'GlobalLight' || src.sourceId === 'globalLight') { best = 2; break; }
+      if (src.shape && !src.shape.contains(point.x, point.y)) continue;
+      const d = Math.hypot(point.x - src.x, point.y - src.y);
+      if (d <= (Number(src.data?.bright) || 0)) { best = 2; break; }
+      if (d <= (Number(src.data?.dim) || 0)) best = 1;
+    }
+    return ['dark', 'dim', 'bright'][best];
+  }
+
+  /**
+   * What the attack windows pre-select from the map (TODO 325): each fighter's active vision mode and the light on the
+   * target's square. Plain strings, so it travels to the GM's window. Nothing on a scene → empty strings (the window
+   * then keeps the best-eyes pre-selection and no light condition).
+   */
+  static attackSight(attacker, target) {
+    const tok = a => a?.getActiveTokens?.()[0] ?? null;
+    const at = tok(attacker), tt = tok(target);
+    return {
+      atkMode: at?.document?.sight?.visionMode ?? '',
+      defMode: tt?.document?.sight?.visionMode ?? '',
+      light:   tt ? SR3ESenses.lightAt(tt.center) : '',
+    };
+  }
+
+  /** Glow one token for this client's viewer (TokenSenses.senseGlow, TODO 325). */
+  static _tokenGlow(token) {
+    const mesh = token?.mesh;
+    if (!mesh) return;
+    const viewer = canvas.tokens?.controlled?.[0];
+    const mode = viewer?.document?.sight?.visionMode ?? '';
+    const distance = viewer ? canvas.grid.measurePath([viewer.center, token.center]).distance : 0;
+    const range = Number(viewer?.document?.detectionModes?.[DETECTION.ultrasound]?.range) || ULTRASOUND_RANGE;
+    const kind = viewer ? senseGlow(mode, { ...tokenFacts(token), isViewer: token === viewer, distance }, range) : null;
+    const GlowOverlayFilter = foundry.canvas.rendering.filters.GlowOverlayFilter;
+    SR3ESenses._glows ??= {};
+    const mine = Object.values(SR3ESenses._glows);
+    const others = (mesh.filters ?? []).filter(f => !mine.includes(f));
+    if (!kind) { mesh.filters = others.length ? others : null; return; }
+    // Brighter than core's detection glow (strength 3/3): the maintainer, 2026-12-01, "put the aura colors brighter".
+    const glow = SR3ESenses._glows[kind] ??= Object.assign(
+      GlowOverlayFilter.create({ glowColor: GLOW_COLORS[kind], distance: 32, alpha: 1, knockout: false }),
+      { outerStrength: GLOW_STRENGTH.outer, innerStrength: GLOW_STRENGTH.inner });
+    mesh.filters = [...others, glow];
   }
 
   /** Is this client looking through astral sight right now? */

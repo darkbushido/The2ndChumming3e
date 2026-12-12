@@ -15,7 +15,7 @@
  * Item DSL (`tools/build-core-archetypes.mjs` resolves each against the shipped packs):
  *   cy  cyberware      { n, r:rating, g:'Alpha', q:count, d:note }
  *   bw  bioware        sp  spell { n, f:Force, x:'Exclusive'|'Fetish' }       ap  adept power
- *   fw  firearm        { n, rounds:total carried, type:ammo type, extra:[{n,type}], sl:smartlinked, acc:'…' }
+ *   fw  firearm        { n, rounds:total carried, type:ammo type, loadedType:the type the carried rounds ARE (default regular), extra:[{n,type}], sl:smartlinked, acc:'…' }
  *   ml  melee / pr  projectile / th  thrown / ar  armor / am  ammunition / ge  gear { n, q }
  */
 
@@ -149,7 +149,7 @@ export const CORE_ARCHETYPES = [
       inn('Eyes, Retinal Duplication', { r: 3, g: 'Alpha' }), inn('Eyes, Thermographic', { g: 'Alpha' }),
       al('Datajack'), al('Memory', { r: 150, d: 'Headware Memory, 150 Mp' }), al('Radio', { r: 6 }), al('Smartlink'),
       fw('Defiance Super Shock', { rounds: 40, type: 'regular', sl: true, d: 'with 40 taser darts' }),
-      fw('Walther Palm Pistol', { rounds: 15, sl: true, extra: [{ rounds: 15, type: 'exExplosive' }] }),
+      fw('Walther Palm Pistol', { rounds: 15, loadedType: 'exExplosive', sl: true }),
       ml('Stun Baton'),
       ar('Armor Clothing', { d: 'Secure Armored Clothing', b: 3, i: 0 }),
       ge('Climbing Gear'), ge('Dataline Tap', { r: 6 }), ge('Electronics Tools Kit'), ge('Flash-Pak'), ge('Magnifying Goggles'),
@@ -267,7 +267,8 @@ export const CORE_ARCHETYPES = [
       cy('Eyes, Flare Compensation', { g: 'Alpha', d: 'Retinal Mod' }),
       cy('Muscle Replacement', { r: 2, g: 'Alpha' }), al('Smartlink'), al('Bone Lace, Titanium'),
       fw('Ares Antioch', { rounds: 0, sl: true, d: 'with 10 Offensive HE Mini-grenades [10S]', minis: { n: 'Offensive HE Mini-grenade', q: 10 } }),
-      fw('Ingram Valiant', { rounds: 300, sl: true, extra: [{ rounds: 100, type: 'exExplosive' }], acc: 'Gyro Mount (Deluxe)' }),
+      // 200 standard + 100 EX as the sheet prints (`rounds` is the regular total; it was 300).
+      fw('Ingram Valiant', { rounds: 200, sl: true, extra: [{ rounds: 100, type: 'exExplosive' }], acc: 'Gyro Mount (Deluxe)' }),
       fw('Beretta Model 101T', { rounds: 50, sl: true }),
       fw('FN HAR', { rounds: 100, sl: true }),
       ar('Armor Vest with Plates'), ar('Camouflage Suit', { b: 5, i: 3 }),
@@ -463,7 +464,7 @@ export const CORE_ARCHETYPES = [
       act('Heavy Weapons B/R', 3), act('Pistols', 6), act('Pistols B/R', 4), act('Projectile Weapons', 4), act('Submachine Guns', 6),
       act('Stealth', 1, 'Sneaking 3'), act('Throwing Weapons', 4),
       lan('English', 5, 2), lan('German', 4, 2),
-      knw('Arms Dealers', 4), knw('Body Armor Fabrication', 3), knw('Demolitions Background', 4), knw('Gambling Card Games', 5),
+      knw('Arms Dealers', 4), knw('Body Armor Fabrication', 3), knw('Demolitions Background', 4), knw('Gambling Card Games', 4),
       knw('Gunsmithing', 5), knw('Miltech Manufacturers', 3), knw('Physics', 2, 'Ballistics 4'), knw('SWAT Team Tactics', 4),
     ],
     items: [
@@ -471,8 +472,10 @@ export const CORE_ARCHETYPES = [
       cy('Eyes, Cyber Replacement', { d: 'Cybereyes' }), inn('Eyes, Disp Link'), inn('Eyes, Flare Compensation'), inn('Eyes, Low-Light'),
       inn('Eyes, Vision Magnification, Electronic', { r: 3 }),
       al('Smartlink'),
-      fw('AK-97', { rounds: 50, sl: true, acc: 'Sound Suppresser', extra: [{ rounds: 50, type: 'gel' }] }),
-      fw('Ingram Smartgun Mod. 20t', { rounds: 50, sl: true }),
+      // The sheet prints "AK-97 SMG" (SA/BF/FA, 6M): the pack's SMG/Carbine, not the assault rifle (0.9.2 rules check).
+      fw('AK-97 SMG/Carbine', { rounds: 50, sl: true, acc: 'Sound Suppresser', extra: [{ rounds: 50, type: 'gel' }] }),
+      // The sheet prints this Ingram Smartgun with no "(smartlinked)" (the Street Samurai's, line 346, does).
+      fw('Ingram Smartgun Mod. 20t', { rounds: 50 }),
       fw('Ares Predator', { rounds: 50, sl: true, extra: [{ rounds: 20, type: 'exExplosive' }] }),
       fw('Ruger Super Warhawk', { rounds: 50, sl: true, extra: [{ rounds: 50, type: 'gel' }] }),
       fw('Fichetti Security 500a', { rounds: 50, sl: true, d: 'with concealable holster' }),

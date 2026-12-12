@@ -14,6 +14,7 @@
  * out of phase (a delayed action, the GM waving something through) is left for the GM's buttons.
  */
 import { ActionEconomy } from './data/action-economy.mjs';
+import { TakeAim } from './data/take-aim.mjs';
 
 const FLAG = 'The2ndChumming3e';
 const KEY  = 'actions';
@@ -26,13 +27,43 @@ export class SR3EActionLedger {
     return ActionEconomy.phaseKey(combat?.round, combat?.turn, combat?.flags?.The2ndChumming3e?.queueIndex ?? null);
   }
 
+  /** The current phase of the started combat this actor is in (viewed one first), or '' outside combat. */
+  static phaseOf(actor) {
+    const inIt = c => c?.started && (c.combatants?.contents ?? []).some(m =>
+      actor?.isToken ? m.tokenId === actor.token?.id : m.actorId === actor?.id);
+    const combat = [game.combat, ...(game.combats?.contents ?? [])].find(inIt);
+    return combat ? SR3EActionLedger.phase(combat) : '';
+  }
+
+  /**
+   * End a held aim and say so (TODO 341). The shot dialog's box stays editable, so this never takes
+   * the choice away — and the GM's ↺ puts it back with the action that ended it.
+   */
+  static async dropAim(actor, why = '') {
+    const aim = TakeAim.normalize(actor?.system?.aim);
+    if (!aim.points) return;
+    await actor.update({ 'system.aim': TakeAim.none() });
+    if (why) ui.notifications.info(`${actor.name}: aim lost (${aim.points}) — ${why} (SR3 p.107).`);
+  }
+
   /** This phase's ledger for a combatant (an empty one if the stored ledger is from another phase). */
   static ledgerOf(combatant) {
     return ActionEconomy.ledgerFor(combatant?.getFlag?.(FLAG, KEY), SR3EActionLedger.phase(combatant?.parent));
   }
 
-  /** The active combatant, if it is this actor (linked by actor, or by token for an unlinked one). */
-  static activeFor(actor, combat = game.combat) {
+  /**
+   * The active combatant, if it is this actor (linked by actor, or by token for an unlinked one).
+   * ⚠ With no combat given, every started combat is searched, the viewed one first (TODO 350): `game.combat` is
+   * the combat THIS client is viewing, so with two encounters in the world a player looking at the other one
+   * had every action silently uncharged.
+   */
+  static activeFor(actor, combat) {
+    if (combat === undefined) {
+      const viewed = game.combat;
+      return SR3EActionLedger.activeFor(actor, viewed ?? null)
+        ?? (game.combats?.contents ?? []).filter(c => c !== viewed)
+          .map(c => SR3EActionLedger.activeFor(actor, c)).find(Boolean) ?? null;
+    }
     if (!actor || !combat?.started) return null;
     const cur = combat.combatant;
     if (!cur) return null;
@@ -68,6 +99,13 @@ export class SR3EActionLedger {
    */
   static async charge(actor, actionKey, what = '') {
     const cbt = SR3EActionLedger.activeFor(actor);
+    // Any other action ends a held aim (SR3 p.107). ⚠ Not out of phase in a fight: a roll made then is
+    // an answer (a called-for Perception test), not the character's action.
+    if (TakeAim.lostOnAction(actionKey) && (cbt || !SR3EActionLedger.phaseOf(actor))) {
+      try {
+        await SR3EActionLedger.dropAim(actor, ActionEconomy.ACTIONS[actionKey]?.label ?? 'another action');
+      } catch (err) { console.warn('SR3E | could not clear the aim:', err); }
+    }
     if (!cbt) return null;
     const snap = ActionEconomy.pendingSnap(SR3EActionLedger._pending.get(actor.uuid), SR3EActionLedger.phase(cbt.parent));
     try {

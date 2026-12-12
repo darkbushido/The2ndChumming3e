@@ -12,6 +12,11 @@
  *   (`styles/icons/matrix/<scheme>/`, `tools/build-matrix-icons.mjs`) by name or IC type. Each icon comes
  *   in two schemes, **hostile** (red, octagonal) and **friendly** (cyan, rounded), so a GM marks a
  *   system by picking the file. IC and hosts start hostile; programs, decks and agents friendly.
+ * - **Cyberware and bioware** get the implant they are (`implant-icons.mjs`, TODO 185): an eye, an arm, a
+ *   datajack… or a muscle, a heart, a liver.
+ * - **Drugs** by what they are and how they are taken (`drug-icons.mjs`, TODO 180).
+ * - **Spells** a mystic circle: colour by category, glyph by sub-kind, ring by Mana/Physical (`spell-icons.mjs`, TODO 186).
+ * - **Drones** an icon by how they move; a vehicle a class-and-seats badge on its sheet (`vehicle-icons.mjs`, TODO 183).
  * - **Every other type** gets its painted texture (`TYPE_ART`) instead of a Foundry core icon.
  *
  * Used by `tools/apply-item-icons.mjs` (the packs), the pack generators, and `sr3e.js` (the type
@@ -21,6 +26,12 @@
  */
 import { AmmoStock } from './ammo-stock.mjs';
 import { ModRatings } from './mod-ratings.mjs';
+import { VehicleMounts } from './vehicle-mounts.mjs';
+import { ImplantIcons } from './implant-icons.mjs';
+import { FirearmIcons, FIREARM_ICON_OF } from './firearm-icons.mjs';
+import { DrugIcons } from './drug-icons.mjs';
+import { SpellIcons } from './spell-icons.mjs';
+import { VehicleIcons } from './vehicle-icons.mjs';
 
 const SYS = 'systems/The2ndChumming3e/styles';
 export const ICON_DIR = `${SYS}/icons`;
@@ -88,6 +99,8 @@ export function actorIcon(actor) {
 
 /** The Matrix icon to switch this actor to, or null to leave it (the actor twin of `restockImage`). */
 export function restockActorImage(actor) {
+  // A drone: its movement icon (TODO 183) — its own stock rule, since its drawn chassis art counts as stock.
+  if (actor?.type === 'vehicle') return VehicleIcons.fixActor(actor)?.img ?? null;
   if (!isStockImage(actor?.img)) return null;
   const want = actorIcon(actor);
   return want && want !== actor.img ? want : null;
@@ -128,7 +141,7 @@ export const CLIP_ROUND_BY_SIZE = { 4: 'pistol', 11: 'pistol', 16: 'pistol', 18:
 const clipRound = name => CLIP_ROUND_BY_SIZE[/^(\d+)-Rnd Clip/i.exec(String(name ?? ''))?.[1]] ?? null;
 
 /**
- * The colour of a bullet's glowing part by ammunition type (TODO 178) — regular stays the base orange.
+ * The colour of a bullet's TIP by ammunition type (TODO 178, 331) — regular keeps the plain drawing.
  * Only bullets are tinted: an arrow, a mini-grenade or a mine is what it is, whatever its type.
  */
 export const AMMO_TYPE_COLOR = {
@@ -143,19 +156,7 @@ export const BULLET_ICONS = [
 /** The file name of `base` for this ammunition type: `ammo-mag-pistol` → `ammo-mag-pistol-gel`. */
 export const ammoVariant = (base, type) => (AMMO_TYPE_COLOR[type] && BULLET_ICONS.includes(base) ? `${base}-${type}` : base);
 
-/** Weapon `category` code (CLAUDE.md, *Weapon category codes*) → its silhouette, drawn in `tools/build-item-icons.mjs`. */
-export const FIREARM_ICON_OF = {
-  HOPist: 'firearm-pistol-holdout', LPist: 'firearm-pistol-light', MPist: 'firearm-pistol-light',
-  HPist: 'firearm-pistol-heavy', VHP: 'firearm-pistol-heavy', GJPist: 'firearm-pistol-heavy',
-  MaPist: 'firearm-machine-pistol', SMG: 'firearm-smg',
-  AsRf: 'firearm-assault-rifle', Carb: 'firearm-assault-rifle', LCarb: 'firearm-assault-rifle',
-  SptR: 'firearm-sporting-rifle', Snip: 'firearm-sniper-rifle', ShtG: 'firearm-shotgun',
-  LMG: 'firearm-lmg', MMG: 'firearm-heavy-mg', HMG: 'firearm-heavy-mg', MinG: 'firearm-minigun', ACan: 'firearm-assault-cannon',
-  GrLn: 'firearm-grenade-launcher',
-  MisLn: 'firearm-missile-launcher', BlsTa: 'firearm-missile-launcher', GATGM: 'firearm-missile-launcher',
-  VJMP: 'firearm-missile-launcher', MrTr: 'firearm-missile-launcher',
-  Las: 'firearm-laser-rifle', Tasr: 'firearm-taser', Flthr: 'firearm-flamethrower', BG: 'firearm-dart-gun', SpGn: 'firearm-dart-gun',
-};
+export { FIREARM_ICON_OF } from './firearm-icons.mjs';
 
 /** Armour by what it is, from its name. First match wins; the "+" accessories are modules. */
 const ARMOR_KINDS = [
@@ -210,6 +211,25 @@ const VEHICLE_WEAPON_BY_NAME = [
 ];
 const vehicleWeaponIcon = (name, weaponType) => VEHICLE_WEAPON_ICON_OF[weaponType] ?? VEHICLE_WEAPON_BY_NAME.find(([re]) => re.test(name))?.[1] ?? null;
 
+/**
+ * Mount badges · TODO 332 (the maintainer, 2026-12-04). A firearm or vehicle weapon LINKED to a mount on its vehicle
+ * (`system.mountId`, TODO 234) shows its kind icon with a corner badge and the mount in the caption:
+ * `vehicle-weapon-cannon--turret.svg`. Four badges by `VehicleMounts.kindOf(...).kind` — fixed (external/internal
+ * hardpoint or firmpoint, R3R p.136), pintle (p.138), ring (p.139), turret (any size, p.140). The mount is DERIVED from the
+ * link, never stored: compendium and unlinked weapons keep the plain icon.
+ */
+export const MOUNT_KINDS = ['fixed', 'pintle', 'ring', 'turret'];
+export const mountedVariant = (base, mount) => (MOUNT_KINDS.includes(mount) ? `${base}--${mount}` : base);
+/** The mount kind of the weapon's linked mount on its parent actor, else null. */
+export function mountKindOf(item) {
+  if (item?.type !== 'firearm' && item?.type !== 'vehicleweapon') return null;
+  if (!String(item?.system?.mountId ?? '').trim()) return null;
+  return VehicleMounts.mountOf(item?.parent?.items ?? [], item)?.kind ?? null;
+}
+/** The icon names that can carry a badge: every firearm class and vehicle-weapon kind. */
+export const mountableIcons = () => [...new Set([...Object.values(FIREARM_ICON_OF), ...Object.values(VEHICLE_WEAPON_ICON_OF),
+  ...VEHICLE_WEAPON_BY_NAME.map(([, n]) => n)])];
+
 /** Ammunition that is not a bullet, by what it is. First match wins. */
 function specialAmmo(name, sys, gunClass) {
   const mech = String(sys?.loadMechanism ?? '').toLowerCase();
@@ -249,10 +269,13 @@ export function itemIcon(item) {
     const round = ROUND_OF_CLASS[gunClass] ?? (form === 'mag' ? clipRound(name) : null);
     return icon(ammoVariant(round ? `ammo-${form}-${round}` : `ammo-${form}`, sys.ammoType));
   }
-  if (type === 'firearm') return FIREARM_ICON_OF[sys.category] ? icon(FIREARM_ICON_OF[sys.category]) : null;
+  if (type === 'firearm') { const kind = FirearmIcons.iconOf(item); return kind ? icon(mountedVariant(kind, mountKindOf(item))) : null; }
   if (type === 'melee') return icon(meleeIcon(name, sys.category));
   if (type === 'projectile' || type === 'thrown') { const kind = thrownIcon(name, sys.category); return kind ? icon(kind) : null; }
-  if (type === 'vehicleweapon') { const kind = vehicleWeaponIcon(name, sys.weaponType); return kind ? icon(kind) : null; }
+  if (type === 'cyberware' || type === 'bioware') return icon(ImplantIcons.iconOf(item));
+  if (type === 'drug') return icon(DrugIcons.iconOf(item));
+  if (type === 'spell') return icon(SpellIcons.iconOf(item));
+  if (type === 'vehicleweapon') { const kind = vehicleWeaponIcon(name, sys.weaponType); return kind ? icon(mountedVariant(kind, mountKindOf(item))) : null; }
   return null;
 }
 
@@ -283,6 +306,21 @@ export function restockImage(item) {
   if (!item?.type || !isStockImage(item.img)) return null;
   const want = defaultImage(item);
   return want && want !== item.img ? want : null;
+}
+
+/**
+ * The picture changes a vehicle's weapons need after a mount link changed (TODO 332): `[{ _id, img }]` for each firearm or
+ * vehicle weapon whose STOCK picture is not the one its mount calls for. A chosen picture is never touched (`restockImage`).
+ * Items must carry `parent` (embedded documents do) so the mount resolves.
+ */
+export function mountIconUpdates(items) {
+  const out = [];
+  for (const item of items ?? []) {
+    if (item?.type !== 'firearm' && item?.type !== 'vehicleweapon') continue;
+    const img = restockImage(item);
+    if (img) out.push({ _id: item.id ?? item._id, img });
+  }
+  return out;
 }
 
 /** Every icon file `itemIcon` can name, for the test that they are all drawn. */
@@ -331,5 +369,7 @@ export function allIconNames() {
     ...Object.values(PROJECTILE_ICON_OF), ...THROWN_BY_NAME.map(([, n]) => n),
     ...Object.values(VEHICLE_WEAPON_ICON_OF), ...VEHICLE_WEAPON_BY_NAME.map(([, n]) => n)]) names.add(n);
   for (const base of BULLET_ICONS) for (const type of Object.keys(AMMO_TYPE_COLOR)) names.add(ammoVariant(base, type));
+  for (const base of mountableIcons()) for (const m of MOUNT_KINDS) names.add(mountedVariant(base, m));
+  for (const n of [...ImplantIcons.allNames(), ...DrugIcons.allNames(), ...SpellIcons.allNames(), ...VehicleIcons.allNames()]) names.add(n);
   return [...names];
 }

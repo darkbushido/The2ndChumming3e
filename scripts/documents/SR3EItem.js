@@ -1,8 +1,13 @@
+import { PoolBadge } from '../data/pool-badge.mjs';
+import { TakeAim } from '../data/take-aim.mjs';
 import { vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
+import { Geasa } from '../data/geasa.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Rigging } from '../data/rigging.mjs';
+import { PrimaryDrone } from '../data/primary-drone.mjs';
 import { VehicleArmor } from '../data/vehicle-armor.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
+import { Rocket } from '../data/rocket.mjs';
 import { Shotgun, CHOKE_MIN, CHOKE_MAX } from '../data/shotgun.mjs';
 import { IntegralRC } from '../data/integral-rc.mjs';
 import { WeaponAccessories } from '../data/weapon-accessories.mjs';
@@ -21,6 +26,7 @@ import { VehicleMounts } from '../data/vehicle-mounts.mjs';
 import { vehicleStat } from '../data/vehicle-mods.mjs';
 import { Fling } from '../data/fling.mjs';
 import { Clout } from '../data/clout.mjs';
+import { Hands } from '../data/hands.mjs';
 import { SpellPoolCap } from '../data/spell-pool-cap.mjs';
 import { ActorRef, actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
 
@@ -151,7 +157,8 @@ export class SR3EItem extends Item {
 
     // TN modifier from defaulting is baked in here.
     game.sr3e.SR3EActionLedger?.charge(actor, 'useSkill', this.name);   // Use Skill — Complex, SR3 p.108 (TODO 48)
-    return actor.rollPool(pool, tn + defTnMod, label, { ...options });
+    // A Magical Skill takes the broken-geas penalty (MitS p.33, TODO 228).
+    return actor.rollPool(pool, tn + defTnMod, label, { ...options, magicalSkill: Geasa.appliesToCategory(this.system.category) });
   }
 
   /**
@@ -184,17 +191,22 @@ export class SR3EItem extends Item {
     const RW = game.sr3e.ReadyWeapon;
     if (!item || item._unarmed || RW.isReady(item)) return 'ready';
     const quick = RW.canQuickDraw(item);
+    // Two pistols or SMGs may be quick-drawn together, +2 to each test (p.107, TODO 49).
+    const mate  = quick ? Hands.quickDrawPartner(actor.items ?? [], item, i => RW.isReady(i), i => RW.canQuickDraw(i)) : null;
     let choice = null;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${item.name} is not ready` },
       content: `<p><strong>${item.name}</strong> is holstered, sheathed or put away — <em>"A weapon must be
         ready before it can be used"</em> (SR3 p.107).</p>
         ${quick ? `<label style="display:block;margin-top:6px"><input type="checkbox" id="sr-qd-holster" checked/>
-          In a proper holster (otherwise +2 to the Quick Draw test)</label>` : ''}`,
+          In a proper holster (otherwise +2 to the Quick Draw test)</label>` : ''}
+        ${mate ? `<label style="display:block;margin-top:6px"><input type="checkbox" id="sr-qd-both"/>
+          Draw <strong>${foundry.utils.escapeHTML(mate.name)}</strong> too — +2 to each test (SR3 p.107)</label>` : ''}`,
       buttons: [
         { label: '✋ Ready it (Simple Action)', action: 'ready', default: true, callback: () => { choice = { how: 'ready' }; } },
         ...(quick ? [{ label: '⚡ Quick Draw — Reaction (4)', action: 'quick',
-          callback: (_e, _b, d) => { choice = { how: 'quick', holstered: !!d.element.querySelector('#sr-qd-holster')?.checked }; } }] : []),
+          callback: (_e, _b, d) => { choice = { how: 'quick', holstered: !!d.element.querySelector('#sr-qd-holster')?.checked,
+            both: !!d.element.querySelector('#sr-qd-both')?.checked }; } }] : []),
         { label: 'Attack anyway', action: 'anyway', callback: () => { choice = { how: 'anyway' }; } },
         { label: 'Cancel', action: 'cancel' },
       ],
@@ -202,18 +214,22 @@ export class SR3EItem extends Item {
     if (!choice) return null;
     if (choice.how === 'anyway') return 'anyway';
     if (choice.how === 'ready') {
-      await item.update({ 'system.ready': true });
+      await item.update(RW.readyUpdate(item, actor.system.attributes?.quickness?.value));
       game.sr3e.SR3EActionLedger?.charge(actor, 'readyWeapon', item.name);
       return 'ready';
     }
     // Quick Draw: draw AND fire in one Simple Action, on one success at Reaction (4) (+2 unholstered).
-    const tn   = RW.quickDrawTN({ holstered: choice.holstered });
+    const two  = !!(choice.both && mate);
+    const tn   = RW.quickDrawTN({ holstered: choice.holstered, two });
     const pool = actor.system.attributes?.reaction?.value ?? 1;
-    game.sr3e.SR3EActionLedger?.charge(actor, 'quickDraw', item.name);
-    await game.sr3e.SR3EActor.rollThen(actor, pool, tn, {
-      label: `⚡ ${actor.name} — Quick Draw ${item.name}: Reaction (${tn})`,
-      followUp: { kind: 'quickDraw', ctx: { actorId: actorRef(actor), itemId: item.id, tn } },
-    });
+    game.sr3e.SR3EActionLedger?.charge(actor, 'quickDraw', two ? `${item.name} + ${mate.name}` : item.name);
+    // One Reaction Test PER weapon, each at +2 when two are drawn; the one that clears may fire, the other cannot (p.107).
+    for (const gun of two ? [item, mate] : [item]) {
+      await game.sr3e.SR3EActor.rollThen(actor, pool, tn, {
+        label: `⚡ ${actor.name} — Quick Draw ${gun.name}: Reaction (${tn})`,
+        followUp: { kind: 'quickDraw', ctx: { actorId: actorRef(actor), itemId: gun.id, tn } },
+      });
+    }
     return null;
   }
 
@@ -236,6 +252,65 @@ export class SR3EItem extends Item {
       </div>`,
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
     });
+  }
+
+  /** The Take Aim cap with this weapon: half the skill, or its specialisation where it applies (SR3 p.107). */
+  static maxAim(actor, weapon) {
+    const name  = weapon._getWeaponSkill();
+    const skill = actor.items.find(i => i.type === 'skill' && (i.name === name || i.name.includes(name)));
+    const base  = skill?.system?.skillRating ?? 0;
+    const spec  = String(skill?.system?.specialisation ?? '').toLowerCase();
+    const applies = spec && weapon.name.toLowerCase().includes(spec);
+    return TakeAim.max(base, applies ? base + 2 : null);
+  }
+
+  /** 🎯 Take Aim from the sheet (TODO 341): a Simple Action, held on the character until something ends it. */
+  static async takeAim(actor, weapon) {
+    const ledger = game.sr3e.SR3EActionLedger;
+    const max = SR3EItem.maxAim(actor, weapon);
+    const { aim, added } = TakeAim.add(actor.system.aim, weapon.id, ledger?.phaseOf(actor) ?? '', max);
+    if (!added) {
+      ui.notifications.warn(`${actor.name} cannot aim ${weapon.name} further — the most is ${max} (½ skill or specialisation, SR3 p.107).`);
+      return;
+    }
+    if (!game.sr3e.ReadyWeapon.isReady(weapon)) {
+      ui.notifications.warn(`${weapon.name} is not ready — Take Aim needs a ready weapon (SR3 p.107). Counted anyway.`);
+    }
+    ledger?.begin(actor);   // its own snapshot for the GM's undo
+    await actor.update({ 'system.aim': aim });
+    await ledger?.charge(actor, 'takeAim', `Take Aim — ${weapon.name} (${aim.points} of ${max})`);
+  }
+
+  /**
+   * A shot uses the aim up (TODO 341): clear what was held, then charge any Take Aims declared on the
+   * dialog that had not been taken yet. ⚠ Called BEFORE Combat Pool is spent, so the pool hook does
+   * not report as lost an aim this shot has already used.
+   */
+  static async _spendAim(actor, weapon, newActions) {
+    const ledger = game.sr3e.SR3EActionLedger;
+    await ledger?.dropAim(actor);
+    for (let i = 0; i < newActions; i++) await ledger?.charge(actor, 'takeAim', `Take Aim — ${weapon.name}`);
+  }
+
+  /** The dialog row for Take Aim, shared by the single-target and area dialogs. */
+  static _aimRow({ held = 0, max = 0, spans = false } = {}) {
+    return `
+      <div style="margin-bottom:10px">
+        <label>Take Aim (−1 TN each):
+          <input type="number" id="sr-aim" value="${Math.min(held, max)}" min="0" max="${max}"
+                 style="width:50px;margin-left:8px" ${max === 0 ? 'disabled' : ''}/>
+        </label>
+        <span style="font-size:10px;color:var(--sr-muted);margin-left:6px">
+          1 Simple Action each${max > 0
+            ? ` · max <strong>${max}</strong> (½ skill or specialisation — SR3 p.107)`
+            : ' · no skill with this weapon, so no aiming'}${held ? ` · <strong>${held}</strong> already taken` : ''}.
+        </span>
+        ${spans ? `
+        <div style="font-size:10px;color:var(--sr-amber);margin-top:2px">
+          ⚠ Aimed over more than one Combat Phase: spending <em>any</em> pool dice loses it (SR3 p.107).
+          <label style="margin-left:6px"><input type="checkbox" id="sr-aim-keep"/> keep it anyway</label>
+        </div>` : ''}
+      </div>`;
   }
 
   static _unarmedWeapon(actor = null) {
@@ -361,7 +436,7 @@ export class SR3EItem extends Item {
     if (!await _applyMeleeDefault(defInfo, targetActor, 'defender', defWeapon)) return null;
 
     // Called shot (SR3 p.114) — attacker only; +4 TN to stage damage up one level or aim
-    // at a sub-component. Take-aim folds in as −1 TN each. Cancelling aborts the attack.
+    // at a sub-component. Cancelling aborts the attack.
     const calledShot = await SR3EItem._promptCalledShot(actor, atkWeapon);
     if (!calledShot) return null;
 
@@ -397,8 +472,26 @@ export class SR3EItem extends Item {
      * Stun track.
      */
     const khDeclared = calledShot.killingHands ?? null;
-    const atkRaw     = khDeclared ? SR3EItem.killingHandsDamage(rawDamage, khDeclared) : rawDamage;
-    const atkDamage  = khDeclared ? SR3EItem.parseDamageCode(atkRaw, actor) : damageBase;
+    let   atkRaw     = khDeclared ? SR3EItem.killingHandsDamage(rawDamage, khDeclared) : rawDamage;
+    let   atkDamage  = khDeclared ? SR3EItem.parseDamageCode(atkRaw, actor) : damageBase;
+    // Matched implant blades (p.121): +½ Strength to Power, for whichever fighter holds the pair. The attacker's box is
+    // in the called-shot dialog; the defender gets it automatically — its card says so.
+    const _bladeBonus = (fighter, weapon) => Hands.isImplantBlade(weapon) && Hands.hasBladePair(fighter.items ?? [])
+      ? Hands.bladePairBonus(fighter.system?.attributes?.strength?.value) : 0;
+    const _withPower = (code, base, extra) => {
+      if (!extra || !base) return { code, base };
+      const b = { ...base, power: base.power + extra };
+      return { code: `${b.power}${b.level}${b.isStun ? ' Stun' : ''}`, base: b };
+    };
+    const _atkPair = calledShot.bladePair ? _bladeBonus(actor, atkWeapon) : 0;
+    if (_atkPair) { const w = _withPower(atkRaw, atkDamage, _atkPair); atkRaw = w.code; atkDamage = w.base; }
+    const _defPair = _bladeBonus(targetActor, defWeapon);
+    let _defDamageBase = defWeapon ? SR3EItem.parseDamageCode(defWeapon.system?.damage ?? '', targetActor) : null;
+    let _defRawDamage  = defWeapon?.system?.damage ?? '';
+    if (_defPair) { const w = _withPower(_defRawDamage, _defDamageBase, _defPair); _defRawDamage = w.code; _defDamageBase = w.base; }
+    if (_atkPair || _defPair) {
+      ui.notifications.info(`Matched implant blades (SR3 p.121): ${[_atkPair ? `${actor.name} +${_atkPair} Power` : '', _defPair ? `${targetActor.name} +${_defPair} Power` : ''].filter(Boolean).join(', ')}.`);
+    }
 
     // Each fighter's OWN wounds raise their own TN — the Melee Modifiers Table's "Character is
     // wounded" row (p.123). The card rolls through `_rollWave`, so nothing else adds them (F3).
@@ -453,6 +546,7 @@ export class SR3EItem extends Item {
       defVision:  visionReminder(targetActor.name, defVis),
       atkVisionData: atkVis,
       defVisionData: defVis,
+      sight:      game.sr3e.SR3ESenses?.attackSight?.(actor, targetActor) ?? null,   // TODO 325
       atkProne,
       defProne,
       baseAtkTN:  dfltAtkTN,
@@ -497,8 +591,8 @@ export class SR3EItem extends Item {
       // The Shock Glove's second code (SR3 p.276): the result card posts its own Resist button for it.
       atkExtraDamage:   atkWeapon?.system?.extraDamage ?? '',
       defExtraDamage:   defWeapon?.system?.extraDamage ?? '',
-      defRawDamage:     defWeapon?.system?.damage ?? '',
-      defDamageBase:    defWeapon ? SR3EItem.parseDamageCode(defWeapon.system?.damage ?? '', targetActor) : null,
+      defRawDamage:     _defRawDamage,
+      defDamageBase:    _defDamageBase,
       atkReach,
       defReach,
       // The natural part of each Reach, so the card can show where the extra point came from.
@@ -1178,7 +1272,18 @@ export class SR3EItem extends Item {
       armorQTN: this._getDefaultAttribute() === 'quickness' ? (actor.system.derived?.armorQuicknessTN ?? 0) : 0,
     });
     const launcher   = this.type === 'firearm' && MiniGrenade.isLauncher(this.system);
-    const weaponOpts = await SR3EItem._promptWeaponRollOptionsAoE(rawDamage, actor, { throwDistance, pre, launcher });
+    // Rockets and missiles (SR3 p.120, TODO 233): the loaded round says which, and its warhead.
+    const rocket       = this.type === 'firearm' && Rocket.isLauncher(this.system);
+    const intelligence = rocket ? Rocket.intelligence(grenade?.system) : 0;
+    const vehicles     = rocket && intelligence > 0 ? (canvas.tokens?.placeables ?? [])
+      .filter(t => t.actor?.type === 'vehicle')
+      .map(t => ({ name: t.actor.name, signature: t.actor.system?.signature ?? 0,
+        dist: Math.round(canvas.grid.measurePath([placed.center, t.center])?.distance ?? Infinity) }))
+      .filter(v => v.dist <= placed.radius) : [];
+    // Take Aim applies to a thrown grenade or a launcher too (SR3 p.107, TODO 341).
+    const aim = { max: SR3EItem.maxAim(actor, this), held: TakeAim.points(actor.system.aim, this.id) };
+    aim.spans = aim.held > 0 && TakeAim.spans(actor.system.aim, game.sr3e.SR3EActionLedger?.phaseOf(actor));
+    const weaponOpts = await SR3EItem._promptWeaponRollOptionsAoE(rawDamage, actor, { throwDistance, pre, launcher, aim, rocket, intelligence, vehicles });
     if (!weaponOpts) return null;
 
     let   tn                 = weaponOpts.tn;
@@ -1197,7 +1302,7 @@ export class SR3EItem extends Item {
     );
 
     let pool  = 0;
-    let label = `${roundName} [${effectiveRawDamage}] — ${launcher ? 'Fire' : 'Throw'}`;
+    let label = `${roundName} [${effectiveRawDamage}] — ${launcher || rocket ? 'Fire' : 'Throw'}`;
     let defTnMod = 0, defAllowPool = false, defPoolCap = Infinity;
     if (skill) {
       // Improved Ability / augmentation dice for this weapon's skill.
@@ -1240,25 +1345,39 @@ export class SR3EItem extends Item {
     // AoE flow has no GM TN window (`_promptWeaponRollOptionsAoE` keeps its own
     // attacker-side TN), so the attacker's roll-options Confirm is already their
     // roll trigger — prompting again with nothing to allocate would be a dead click.
+    let combatDice = 0;
     if ((skill || defAllowPool) && availableCombatPool > 0) {
-      const combatDice = await this._promptCombatPool(availableCombatPool);
+      combatDice = await this._promptCombatPool(availableCombatPool);
       if (combatDice === null) return null;   // cancelled — abort before anything is committed
-      if (combatDice > 0) {
-        // Roll the grant, not the request — see tests/pool-spend.test.mjs.
-        const spent = await actor.spendCombatPool(combatDice);
-        if (spent !== combatDice) {
-          ui.notifications.warn(`${actor.name}: only ${spent} of ${combatDice} Combat Pool dice were available.`);
-        }
-        pool  += spent;
-        label += ` + ${spent} Combat Pool`;
+    }
+    // Pool dice are chosen after this dialog, so a multi-phase aim lost to them is put back here.
+    const aimShot = TakeAim.shot({ ...aim, declared: weaponOpts.aim, poolDice: combatDice, keep: weaponOpts.keepAim });
+    if (aimShot.lost) {
+      tn = weaponOpts.tnUnaimed;
+      ui.notifications.warn(`${actor.name}: aim lost — pool dice spent on an aim held over more than one Combat Phase (SR3 p.107).`);
+    }
+    if (aimShot.bonus) label += ` — aimed −${aimShot.bonus}`;
+    await SR3EItem._spendAim(actor, this, aimShot.newActions);
+    if (combatDice > 0) {
+      // Roll the grant, not the request — see tests/pool-spend.test.mjs.
+      const spent = await actor.spendCombatPool(combatDice);
+      if (spent !== combatDice) {
+        ui.notifications.warn(`${actor.name}: only ${spent} of ${combatDice} Combat Pool dice were available.`);
       }
+      pool  += spent;
+      label += ` + ${spent} Combat Pool`;
     }
 
+    // A missile's targeting circuits add its Intelligence in dice (SR3 p.120).
+    if (weaponOpts.useGuidance && intelligence > 0) {
+      pool  += intelligence;
+      label += ` + ${intelligence} missile Intelligence`;
+    }
     pool  = Math.max(1, pool);
     tn    = tn + defTnMod;   // bake defaulting TN modifier
 
     options.weaponItemId     = this.id;
-    options.actorId          = actor.id;
+    options.actorId          = actorRef(actor);   // an unlinked attacker's own token (TODO 260)
     options.rawDamage        = effectiveRawDamage;
     options.damageBase       = damageBase;
     options.isWeaponRoll     = true;
@@ -1272,6 +1391,8 @@ export class SR3EItem extends Item {
     options.aoeEffect        = areaEffect ? { name: roundName, ...areaEffect } : null;   // no-damage area grenade (TODO 155)
     options.ammoType         = SR3EItem.flechetteAmmo(round);   // AP grenades: the flechette rules, p.119 (TODO 156)
     options.grenadeType      = weaponOpts.grenadeType ?? 'standard';
+    options.aoeWarhead       = rocket ? Rocket.warhead(grenade?.system) : '';   // '' = not a rocket (TODO 233)
+    options.aoeIntelligence  = intelligence;   // comes off the scatter (p.120)
     options.skipWoundMod     = true;   // pre-applied in the roll-options TN (throwPreTN)
 
     // A thrown grenade is Throw Weapon; a launcher is Fire Weapon — Simple, SR3 p.106-107 (TODO 48).
@@ -1333,12 +1454,27 @@ export class SR3EItem extends Item {
       // SS-only weapons: skip the dialog — no recoil, no damage mods
       const isHeavy   = RangeBands.isHeavyWeapon(this.system.category);
       const isShotgun = Shotgun.usesRules(this.system);   // ShtG, or a shotgun-rules weapon (Roomsweeper, SR3 p.277)
-      if (availableModes.length === 1 && availableModes[0] === 'SS') {
+      // Two guns (TODO 49, SR3 p.112): the other pistol/SMG-class gun in hand is offered in this dialog, so both fire
+      // modes are known before either gun rolls (each takes the other's recoil, `Hands.pairRecoil`).
+      const _partner = options.pairedShot ? null
+        : Hands.secondGun(actor.items ?? [], this, i => game.sr3e.ReadyWeapon.isReady(i));
+      const _partnerModes = _partner ? _partner._getAvailableModes().filter(m => m !== 'FA') : [];
+      if (options.pairedShot) {
+        // The second gun of a pair: its mode was chosen with the first; it is fired in the same action (not charged again).
+        const m = options.pairedShot.mode;
+        const rounds = m === 'BF' ? 3 : m === 'SA' ? 1 : 0;
+        const comp = (actor.system.recoilCompensation ?? 0) + IntegralRC.totalComp(this.system, false);
+        const own  = SR3EItem.recoilTN({ mode: m, roundsBefore: options.pairedShot.roundsBefore, roundsThisShot: 0, totalComp: comp });
+        fireModeResult = { mode: m, rounds, roundsWasted: 0, shotgunSpread: 0, weaponComp: IntegralRC.totalComp(this.system, false),
+          recoilTN: Hands.pairRecoil(own, options.pairedShot.otherFresh),
+          additionalTNPenalty: SR3EItem.multiTargetTN(targetPrefill.ordinal) };
+      } else if (availableModes.length === 1 && availableModes[0] === 'SS' && !_partnerModes.length) {
         fireModeResult = { mode: 'SS', rounds: 0, roundsWasted: 0, recoilTN: 0, shotgunSpread: 0,
           // No dialog to ask, so the ordinal comes from who was already shot at (TODO 56.2).
           additionalTNPenalty: SR3EItem.multiTargetTN(targetPrefill.ordinal) };
       } else {
-        fireModeResult = await SR3EItem._promptFireMode(availableModes, actor, this, isHeavy, isShotgun, targetPrefill);
+        fireModeResult = await SR3EItem._promptFireMode(availableModes, actor, this, isHeavy, isShotgun,
+          { ...targetPrefill, pair: _partnerModes.length ? { weapon: _partner, modes: _partnerModes } : null });
         if (!fireModeResult) return null;
       }
 
@@ -1386,7 +1522,7 @@ export class SR3EItem extends Item {
       // ── Per-phase firing allowance ────────────────────────────────────────
       // Warns, never blocks: the caps are stated in Actions and this system does not model
       // the action economy, so phaseFireWarning() infers them from rounds fired. See its doc.
-      const _phaseWarn = SR3EItem.phaseFireWarning(
+      const _phaseWarn = options.pairedShot ? null : SR3EItem.phaseFireWarning(
         fireModeResult.mode, actor.system.roundsFiredThisPhase ?? 0, fireModeRounds);
       if (_phaseWarn) ui.notifications.warn(_phaseWarn);
 
@@ -1505,16 +1641,18 @@ export class SR3EItem extends Item {
   // modifier window resolves BEFORE the attacker's screen opens, and its result
   // becomes the base the attacker's own declarations (range, called shot, take aim)
   // adjust from. Writes nothing either way — see the SR3EQuery negotiate handler.
-  // Take Aim cap, SR3 p.107: "The maximum number of sequential Take Aim actions a
-  // character may take is equal to one-half the character's base skill or
-  // specialization (if applicable) with that weapon, rounded down." Resolved here
+  // Take Aim (SR3 p.107): the cap and what is already held on this weapon (TODO 341). Resolved here
   // because the roll-options dialog opens before step 4 looks the skill up.
-  const _aimSkillName = this._getWeaponSkill();
-  const _aimSkill     = actor.items.find(i =>
-    i.type === 'skill' && (i.name === _aimSkillName || i.name.includes(_aimSkillName)));
-  const _maxAim = Math.max(0, Math.floor((_aimSkill?.system?.skillRating ?? 0) / 2));
+  const _aim = {
+    max:   SR3EItem.maxAim(actor, this),
+    held:  TakeAim.points(actor.system.aim, this.id),
+  };
+  _aim.spans = _aim.held > 0 && TakeAim.spans(actor.system.aim, game.sr3e.SR3EActionLedger?.phaseOf(actor));
 
-  const _baseTNForGM = 4 + extraTNMod;
+  // ⚠ The window opens on the TN INCLUDING the measured range band — the attacker's dialog adds range back on top
+  // of the GM's delta, so leaving it out here showed the GM a TN one band lower than the player rolled.
+  const _gmBase = RangeBands.gmWindowBase(extraTNMod, rangeInfo?.bandIdx ?? -1, game.sr3e.SR3E.rangeTN ?? [0, 1, 2, 5]);
+  const _baseTNForGM = _gmBase.baseTN;
   const negotiation = await game.sr3e.SR3EQuery.asGM('sr3e.attack.negotiate', {
     attackerUuid: actor.uuid,
     defenderUuid: targetActor.uuid,
@@ -1523,7 +1661,7 @@ export class SR3EItem extends Item {
     targetName:   targetActor.name,
     weaponName:   this.name,
     baseTN:       _baseTNForGM,
-    baseNote:     tnBreakdownParts.length ? tnBreakdownParts.join(' | ') : null,
+    baseNote:     [...tnBreakdownParts, ...(_gmBase.note ? [_gmBase.note] : [])].join(' | ') || null,
     gyroLeft:     gyro.left,   // TODO 18 — offsets the Attacker movement rows (p.113)
     gyroRating:   game.sr3e.SR3EActor.gyroRating(actor),
     gyroUsed:     gyro.used,
@@ -1533,6 +1671,8 @@ export class SR3EItem extends Item {
     recoil:       recoilCtx,
     // Smoke on the map (TODO 164): offered to the window as a preselected Visibility Table row, never forced.
     smoke:        await game.sr3e.SR3EActor.smokeOffer(actor, [targetActor]).catch(() => null),
+    // The map's vision modes and the light on the target (TODO 325): pre-selections, never forced.
+    sight:        game.sr3e.SR3ESenses?.attackSight?.(actor, targetActor) ?? null,
   }, { timeout: 300_000 });
 
   if (negotiation === null) return null;   // GM cancelled the attack — nothing written
@@ -1553,7 +1693,7 @@ export class SR3EItem extends Item {
     // Lock the attacker's TN field only when a GM actually adjudicated. `negotiation.mods`
     // must NOT be used for this: the skip path returns `{}`, which is truthy, so the field
     // locked on every GM-run NPC attack with no window to unlock it (TODO 50).
-    { gmTNDelta, gmSetTN: negotiation?.adjudicated === true, maxAim: _maxAim });
+    { gmTNDelta, gmSetTN: negotiation?.adjudicated === true, aim: _aim });
   if (!weaponOpts) return null;
 
   // Anti-Vehicle ammo bypasses the vehicle Power/2 reduction (same effect as the AV-munition checkbox)
@@ -1639,6 +1779,8 @@ export class SR3EItem extends Item {
   // it cannot know the Default Table's pool cap at offer time. The cap is enforced
   // here instead, at the point of actually spending — clamping what was requested
   // rather than what was offered (SR3 p.84-85: half the rating defaulted from).
+  await SR3EItem._spendAim(actor, this, weaponOpts.newAimActions ?? 0);
+  if (weaponOpts.aim) label += ` — aimed −${weaponOpts.aim}`;
   let karmaDiceCap = null;
   {
     const requested  = (skill || defAllowPool)
@@ -1681,8 +1823,8 @@ export class SR3EItem extends Item {
 
   // Store full context
   options.weaponItemId       = this.id;
-  options.actorId            = actor.id;
-  options.targetActorId      = targetActor.id;
+  options.actorId            = actorRef(actor);   // an unlinked attacker's own token (TODO 260)
+  options.targetActorId      = actorRef(targetActor);   // a token actor's uuid (TODO 260)
   options.rawDamage          = effectiveRawDamage;
   options.damageBase         = damageBase;
   options.isWeaponRoll       = true;
@@ -1740,10 +1882,20 @@ export class SR3EItem extends Item {
 
   // The action it is (TODO 48): thrown — Throw Weapon; a gun or bow — by FIRE MODE, because full
   // auto is a different action (Fire Automatic Weapon, Complex, p.108) from SS/SA/BF (Simple, p.106).
-  if (!options.quickDrawn) game.sr3e.SR3EActionLedger?.charge(actor, this._isConsumable() ? 'throwWeapon' : game.sr3e.SR3EActionLedger.rules.fireAction(fireModeResult?.mode),
-    `${this.name}${fireModeResult?.mode ? ` (${fireModeResult.mode})` : ''}`);
+  // Two guns are ONE action (p.106): the first gun charges it, the second (`pairedShot`) does not.
+  const _pair = fireModeResult?.pair ?? null;
+  if (!options.quickDrawn && !options.pairedShot) {
+    game.sr3e.SR3EActionLedger?.charge(actor,
+      this._isConsumable() ? 'throwWeapon' : _pair ? Hands.pairAction(fireModeResult?.mode, _pair.mode) : game.sr3e.SR3EActionLedger.rules.fireAction(fireModeResult?.mode),
+      `${this.name}${fireModeResult?.mode ? ` (${fireModeResult.mode})` : ''}${_pair ? ` + ${actor.items.get(_pair.weaponId)?.name ?? 'second gun'} (${_pair.mode})` : ''}`);
+  }
   await this._consumeThrown();
-  return actor.rollPool(pool, tn, label, { ...options, karmaDiceCap });
+  const _rolled = await actor.rollPool(pool, tn, label, { ...options, karmaDiceCap });
+  if (_pair) {
+    const partner = actor.items.get(_pair.weaponId);
+    if (partner) await partner.rollWeapon({ pairedShot: { mode: _pair.mode, otherFresh: _pair.ownFresh, roundsBefore: _pair.roundsBefore } });
+  }
+  return _rolled;
 }
 
   /**
@@ -1760,6 +1912,7 @@ export class SR3EItem extends Item {
     const actor = this.actor;
     game.sr3e.SR3EActionLedger?.begin(actor);   // snapshot for the GM's undo (TODO 48)
     if (!actor) { ui.notifications.warn('No actor for this weapon.'); return null; }
+    game.sr3e.SR3EDroneNetwork?.warnIfOffNetwork(actor, this);   // TODO 231 — ⚠ only (SR3 p.156)
 
     const rawDamage = this.system.damage || '';
 
@@ -1854,6 +2007,12 @@ export class SR3EItem extends Item {
     const combatPoolMax = Rigging.gunneryCombatPool(roller, pilotActor?.system?.derived?.availableCombatPool ?? 0,
       { defaulting: gunneryDefaulting, poolCap: gunneryDefPoolCap });
 
+    // Firing from a secondary drone while jumped into another (SR3 p.157, TODO 237) — warn, never refuse.
+    const primaryWarn = PrimaryDrone.fireWarning(
+      { id: actor.id, name: actor.name, rigger: driverActId, mode: controlMode },
+      PrimaryDrone.roster(game.actors), (a, b) => ActorRef.same(a, b));
+    if (primaryWarn) ui.notifications.warn(`${actor.name}: ${primaryWarn}.`);
+
     // Step 3: Roll options dialog
     const baseSig  = targetActor.type === 'vehicle'
       ? vehicleStat(targetActor, 'sig')
@@ -1880,7 +2039,7 @@ export class SR3EItem extends Item {
                     + (weaponOpts.sensorDice > 0 ? ` + Sensor ${weaponOpts.sensorDice}` : '');
     const woundNote = (pilotWoundMod > 0 ? ` (${pilotActor.name} wounded +${pilotWoundMod} TN)` : '')
                     + (pilotSustain  > 0 ? ` (${game.sr3e.SR3EActor.standingNote(pilotActor)})` : '');
-    const label     = `🚗 ${this.name} [${weaponOpts.damageCode}] vs ${targetActor.name} — ${poolLabel}${cpNote}${woundNote}`;
+    const label     = `🚗 ${this.name} [${weaponOpts.damageCode}] vs ${targetActor.name} — ${poolLabel}${cpNote}${woundNote}${primaryWarn ? ` — ⚠ ${actor.name} is ${primaryWarn}` : ''}`;
 
     // Step 4: Vehicle damage modifier (unless AV munition)
     let effectiveRawDamage = weaponOpts.damageCode;
@@ -1898,8 +2057,8 @@ export class SR3EItem extends Item {
     if (weaponOpts.avMunition) options.ammoType = 'antiVehicle';
 
     options.weaponItemId       = this.id;
-    options.actorId            = actor.id;
-    options.targetActorId      = targetActor.id;
+    options.actorId            = actorRef(actor);   // an unlinked attacker's own token (TODO 260)
+    options.targetActorId      = actorRef(targetActor);   // a token actor's uuid (TODO 260)
     options.rawDamage          = effectiveRawDamage;
     options.damageBase         = damageBase;
     options.isWeaponRoll       = true;
@@ -2090,7 +2249,7 @@ export class SR3EItem extends Item {
    * own fields are used then, as before). TODO 163, SR3 p.283.
    */
   _loadedGrenade() {
-    if (this.type !== 'firearm' || !MiniGrenade.isLauncher(this.system)) return null;
+    if (this.type !== 'firearm' || !(MiniGrenade.isLauncher(this.system) || Rocket.isLauncher(this.system))) return null;
     const ammo = this.actor?.items.get(this.system.equippedAmmoId || '');
     return ammo?.type === 'ammunition' ? ammo : null;
   }
@@ -2108,10 +2267,13 @@ export class SR3EItem extends Item {
   }
 
   /**
-   * Decrement a thrown weapon's quantity by one when ammo tracking is on.
+   * Decrement a thrown weapon's readied batch, and its quantity when ammo tracking is on.
    */
   async _consumeThrown() {
     if (!this._isConsumable()) return;
+    // One fewer of the readied batch (TODO 342) — what is in hand, whether or not ammunition is tracked.
+    const held = game.sr3e.ReadyWeapon.throwUpdate(this);
+    if (held) await this.update(held);
     if (!game.settings.get('The2ndChumming3e', 'trackAmmo')) return;
     const qty = this.system.quantity ?? 0;
     if (qty <= 0) return; // guarded earlier, but be safe
@@ -2270,14 +2432,24 @@ export class SR3EItem extends Item {
     const gunClass = this.type === 'firearm' ? AmmoStock.gunClass(this.system.category) : null;
     // A shotgun-rules weapon (Roomsweeper, SR3 p.277) also takes shotgun ammunition (p.279).
     const gunClasses = this.type === 'firearm' ? AmmoStock.gunClasses(this.system) : null;
-    const launcher = this.type === 'firearm' && MiniGrenade.isLauncher(this.system);
+    const grenadeLauncher = this.type === 'firearm' && MiniGrenade.isLauncher(this.system);
+    const rocketLauncher  = this.type === 'firearm' && Rocket.isLauncher(this.system);
+    const launcher = grenadeLauncher || rocketLauncher;   // its load is one round ITEM (damage and blast are the round's)
     let stock = actor.items.filter(i =>
       i.type === 'ammunition' && !i.getFlag('The2ndChumming3e', 'stored')
-      && AmmoStock.fits(i.system, gunMech, gunClasses)   // loose rounds fit any gun of their class; a reload only its own mechanism
+      && AmmoStock.fits(i.system, gunMech, gunClasses, this.name)   // loose rounds fit any gun of their class; a clip only its own weapon (p.281)
       && SR3EItem.weaponAcceptsAmmoType(this.system, i.system.ammoType ?? 'regular')   // a flechette weapon takes no other type (TODO 161)
-      && (!launcher || MiniGrenade.isMiniGrenade(i.system)));   // a launcher fires only mini-grenades (SR3 p.279, TODO 163)
+      && (!grenadeLauncher || MiniGrenade.isMiniGrenade(i.system))   // a launcher fires only mini-grenades (SR3 p.279, TODO 163)
+      && (!rocketLauncher || Rocket.isRocket(i.system)));   // …and a missile launcher only rockets and missiles (p.120)
     if (trackOn) stock = stock.filter(i => AmmoStock.stock(i.system).count > 0);
     if (stock.length === 0) {
+      // Clips this gun would take but for their weapon — say whose they are (SR3 p.281, TODO 203).
+      const others = actor.items.filter(i => i.type === 'ammunition' && !i.getFlag('The2ndChumming3e', 'stored')
+        && AmmoStock.fits(i.system, gunMech, gunClasses) && !AmmoStock.weaponFits(i.system, this.name));
+      if (others.length) {
+        ui.notifications.warn(`No compatible ammo in stock for ${this.name} — spare clips are not interchangeable (SR3 p.281): ${others.map(i => `${i.name} is for the ${i.system.forWeapon}`).join('; ')}. Change "Clip for" on the item if that is wrong.`);
+        return;
+      }
       ui.notifications.warn(Shotgun.usesRules(this.system)
         ? `No compatible ammo in stock for ${this.name} — it takes normal rounds or shotgun rounds (SR3 p.277).`
         : SR3EItem.flechetteAmmo(this.system, 'regular') === 'regular'
@@ -2298,9 +2470,17 @@ export class SR3EItem extends Item {
     // A box with no class stated is stated now: the ammunition was bought for this class of gun (p.279).
     const stampClass = this.type === 'firearm' ? AmmoStock.classForType(this.system, type) : gunClass;
     if (stampClass && !String(ammo.system.gunClass ?? '').trim()) await ammo.update({ 'system.gunClass': stampClass });
+    // An unassigned clip becomes this weapon's the first time it is loaded (SR3 p.281, TODO 203).
+    const stampGun = this.type === 'firearm' ? AmmoStock.clipStamp(ammo.system, this.name) : null;
+    if (stampGun) {
+      await ammo.update({ 'system.forWeapon': stampGun });
+      ui.notifications.info(`${ammo.name} is now the ${stampGun}'s — spare clips are not interchangeable (SR3 p.281).`);
+    }
 
     if (!trackOn) {
       await this.update({ 'system.loadedAmmoType': type, 'system.loadedRounds': magSize, 'system.equippedAmmoId': ammo.id });
+      // The actions are the book's whether or not the rounds are counted (TODO 340; found by the §40 walk).
+      SR3EItem._chargeReload(actor, this, ammo.system, Math.max(0, magSize - (current.rounds || 0)), gunMech);
       ui.notifications.info(`${this.name} loaded with ${typeLabel}.`);
       return;
     }
@@ -2319,13 +2499,7 @@ export class SR3EItem extends Item {
     // Charge what the Ammo Reloading Table says it took (TODO 48): a clip swap is Remove Clip + Insert
     // Clip (two Simple, p.107/106), loose rounds a Complex each (Reload Firearm, p.108), and nocking an
     // arrow or bolt is Ready Weapon (p.106 — "a bow … previously made ready using … Ready Weapon").
-    {
-      const cost = AmmoStock.reloadActions(ammo.system, { taken: plan.taken, quickness, gunMech });
-      const LG = game.sr3e.SR3EActionLedger;
-      if (/^(arrow|bolt)$/.test(gunMech)) LG?.charge(actor, 'readyWeapon', this.name);
-      else if (cost.simple >= 2) { LG?.charge(actor, 'removeClip', this.name).then(() => LG?.charge(actor, 'insertClip', this.name)); }
-      else for (let i = 0; i < cost.complex; i++) LG?.charge(actor, 'reloadFirearm', this.name);
-    }
+    SR3EItem._chargeReload(actor, this, ammo.system, plan.taken, gunMech);
     const parts = [
       `${this.name}: ${plan.loaded}/${magSize} × ${typeLabel}`,
       plan.topUp ? `topped up with ${plan.taken}` : '',
@@ -2335,6 +2509,21 @@ export class SR3EItem extends Item {
       `${AmmoStock.describe({ ...ammo.system, [plan.field]: plan.remaining })} left`,
     ].filter(Boolean);
     ui.notifications.info(`${parts.join(' — ')}.${actions ? ` Takes: ${actions}.` : ''}`);
+  }
+
+  /**
+   * Charge a reload to the ledger (TODO 48) — what the Ammo Reloading Table says it took: a clip swap is
+   * Remove Clip + Insert Clip (two Simple, p.107/106), loose rounds a Complex each (Reload Firearm, p.108),
+   * nocking an arrow or bolt is Ready Weapon (p.106). Called with ammunition tracking on AND off: the
+   * actions are spent either way (with tracking off `taken` is the rounds the gun was short).
+   */
+  static _chargeReload(actor, weapon, ammoSys, taken, gunMech) {
+    const LG = game.sr3e.SR3EActionLedger;
+    const quickness = actor.system?.attributes?.quickness?.value ?? 1;
+    const cost = AmmoStock.reloadActions(ammoSys, { taken, quickness, gunMech });
+    if (/^(arrow|bolt)$/.test(gunMech)) LG?.charge(actor, 'readyWeapon', weapon.name);
+    else if (cost.simple >= 2) { LG?.charge(actor, 'removeClip', weapon.name).then(() => LG?.charge(actor, 'insertClip', weapon.name)); }
+    else for (let i = 0; i < cost.complex; i++) LG?.charge(actor, 'reloadFirearm', weapon.name);
   }
 
   /**
@@ -2356,7 +2545,7 @@ export class SR3EItem extends Item {
     const gunClass = AmmoStock.gunClass(this.system.category);
     const type     = this.system.loadedAmmoType ?? 'regular';
     await this.update({ 'system.loadedRounds': 0 });
-    const homeId   = MiniGrenade.isLauncher(this.system) ? (this.system.equippedAmmoId || '') : '';   // TODO 163
+    const homeId   = MiniGrenade.isLauncher(this.system) || Rocket.isLauncher(this.system) ? (this.system.equippedAmmoId || '') : '';   // TODO 163
     const into = await SR3EItem._returnRounds(actor, gunMech, type, n, AmmoStock.classForType(this.system, type) ?? gunClass, homeId);
     const cost = AmmoStock.unloadActions(gunMech);
     if (cost.simple > 0) game.sr3e.SR3EActionLedger?.charge(actor, 'removeClip', this.name);
@@ -2585,7 +2774,9 @@ export class SR3EItem extends Item {
     // to read `rangeTN`, which is the FIREARMS row, so every long throw was two points easier
     // than the book allows.
     const rangeTNarr = SR3E.grenadeRangeTN ?? [0, 1, 4, 5];
-    const gTypes     = SR3E.grenadeTypes ?? {};
+    // A missile launcher offers only the rocket row; nothing else offers it (TODO 233).
+    const gTypes     = Object.fromEntries(Object.entries(SR3E.grenadeTypes ?? {})
+      .filter(([k]) => (k === 'rocket') === !!opts.rocket));
 
     // Range band for a grenade type at the throw distance → { label, tnMod, beyond } or null.
     function bandFor(type) {
@@ -2594,19 +2785,33 @@ export class SR3EItem extends Item {
       const bands = cfg.rangeFixed ?? (cfg.rangeMult ? cfg.rangeMult.map(m => m * str) : null);
       if (!bands) return null;
       const labels = ['Short', 'Medium', 'Long', 'Extreme'];
-      for (let i = 0; i < 4; i++) if (throwDist <= bands[i]) return { label: labels[i], tnMod: rangeTNarr[i] ?? 0, beyond: false };
-      return { label: 'Beyond Extreme', tnMod: rangeTNarr[3] ?? 5, beyond: true };
+      const tns = cfg.rangeTN ?? rangeTNarr;   // rockets use the ordinary row (p.111), grenades their own (p.119)
+      for (let i = 0; i < 4; i++) if (throwDist <= bands[i]) return { label: labels[i], tnMod: tns[i] ?? 0, beyond: false };
+      return { label: 'Beyond Extreme', tnMod: tns[3] ?? 5, beyond: true };
     }
 
     // A launcher scatters and ranges as one (SR3 p.119); anything else starts at the first type.
     const initType  = opts.launcher && gTypes.launcher ? 'launcher' : (Object.keys(gTypes)[0] ?? 'standard');
     const typeOpts  = Object.entries(gTypes).map(([k, v]) =>
       `<option value="${k}" ${k === initType ? 'selected' : ''}>${v.label}</option>`).join('');
-    const defaultTN = baseTN + (bandFor(initType)?.tnMod ?? 0);
+    const aimCtx    = { max: 0, held: 0, spans: false, ...opts.aim };
+    const heldAim   = Math.min(aimCtx.held, aimCtx.max);
+    const defaultTN = Math.max(2, baseTN + (bandFor(initType)?.tnMod ?? 0) - heldAim);
     // SR3 p.118: a mini-grenade arms only after about five metres — said, never enforced.
     const armNote   = opts.launcher && !MiniGrenade.arms(throwDist)
       ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚠ Under ${MiniGrenade.ARMS_AT} m: a mini-grenade does not arm before it has travelled about ${MiniGrenade.ARMS_AT} metres, and does not detonate if it hits anything first (SR3 p.118).</div>`
+      : opts.rocket && Rocket.tooClose(throwDist)
+      ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚠ Under ${Rocket.MIN_RANGE} m, a missile launcher's minimum range (SR3 p.111).</div>`
       : '';
+    // A missile: its Intelligence in dice, and a vehicle's Signature as the TN (SR3 p.120, TODO 233).
+    const missileRows = opts.rocket && opts.intelligence > 0 ? `
+          <div style="margin-bottom:10px"><label><input type="checkbox" id="sr-guidance" checked/>
+            Use the missile's targeting circuits (+${opts.intelligence} dice, SR3 p.120)</label></div>
+          ${(opts.vehicles ?? []).length ? `<div style="margin-bottom:10px"><label>Fired at a vehicle:
+            <select id="sr-missile-vehicle" style="margin-left:8px"><option value="">No — range sets the TN</option>
+              ${opts.vehicles.map(v => `<option value="${Number(v.signature) || 0}">${foundry.utils.escapeHTML(v.name)} (Signature ${Number(v.signature) || 0})</option>`).join('')}
+            </select></label>
+            <label style="margin-left:8px"><input type="checkbox" id="sr-missile-urban"/> city or industrial area (+2)</label></div>` : ''}` : '';
 
     const AOE_TITLE = 'AoE Weapon Roll Options';
     const wireAoe = (app, html) => {
@@ -2615,14 +2820,24 @@ export class SR3EItem extends Item {
       const sel  = el.querySelector('#sr-grenade-type');
       const tnIn = el.querySelector('#sr-tn');
       const note = el.querySelector('#sr-range-note');
+      const aimIn = el.querySelector('#sr-aim');
       const recompute = () => {
         const b = bandFor(sel?.value);
-        if (b && tnIn) tnIn.value = baseTN + b.tnMod;
+        const aimed = TakeAim.shot({ ...aimCtx, declared: aimIn?.value }).bonus;
+        // A missile at a vehicle: its Signature replaces the base 4 and the range (p.120); wounds and aim still count.
+        const sig = el.querySelector('#sr-missile-vehicle')?.value;
+        const target = sig
+          ? Rocket.vehicleTN(sig, el.querySelector('#sr-missile-urban')?.checked) + pre.mod
+          : baseTN + (b?.tnMod ?? 0);
+        if (tnIn) tnIn.value = Math.max(2, target - aimed);
         if (note) note.textContent = b
           ? `Range: ${b.label} (${Math.round(throwDist)}m) → TN ${baseTN + b.tnMod}${b.beyond ? ' — beyond Extreme' : ''}`
           : '';
       };
       sel?.addEventListener('change', recompute);
+      aimIn?.addEventListener('input', recompute);
+      el.querySelector('#sr-missile-vehicle')?.addEventListener('change', recompute);
+      el.querySelector('#sr-missile-urban')?.addEventListener('change', recompute);
       recompute();
     };
 
@@ -2632,7 +2847,7 @@ export class SR3EItem extends Item {
       window: { title: AOE_TITLE },
       content: `
         <div style="padding:8px 0">
-          <div style="margin-bottom:10px"><label>Grenade Type:
+          <div style="margin-bottom:10px"><label>${opts.rocket ? 'Projectile' : 'Grenade Type'}:
             <select id="sr-grenade-type" style="margin-left:8px">${typeOpts}</select></label>
             <div id="sr-range-note" style="font-size:11px;color:var(--sr-amber);margin-top:4px"></div>
             ${armNote}
@@ -2642,6 +2857,8 @@ export class SR3EItem extends Item {
             ${pre.parts.length ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚡ TN modifiers: ${pre.parts.join(", ")} (pre-applied)</div>` : ''}</div>
           <div style="margin-bottom:10px"><label>Damage Code:
             <input type="text" id="sr-damage" value="${rawDamage}" style="width:80px;margin-left:8px"/></label></div>
+          ${missileRows}
+          ${SR3EItem._aimRow(aimCtx)}
           ${game.sr3e.SR3EActor.karmaRollRow(actor)}
           <div style="margin-bottom:8px;padding:6px 8px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r)">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:bold">
@@ -2659,10 +2876,16 @@ export class SR3EItem extends Item {
           default: true,
           callback: (_e, _b, dialog) => {
             const el = dialog.element;
+            const tn      = Math.max(2, parseInt(el.querySelector('#sr-tn')?.value) || 4);
+            const aimed   = TakeAim.shot({ ...aimCtx, declared: el.querySelector('#sr-aim')?.value }).declared;
             result = {
-              tn:          Math.max(2, parseInt(el.querySelector('#sr-tn')?.value) || 4),
+              tn,
+              aim:         aimed,
+              tnUnaimed:   tn + aimed,
+              keepAim:     !!el.querySelector('#sr-aim-keep')?.checked,
               damageCode:  el.querySelector('#sr-damage')?.value.trim() || rawDamage,
               grenadeType: el.querySelector('#sr-grenade-type')?.value ?? initType,
+              useGuidance: el.querySelector('#sr-guidance')?.checked ?? false,
               useSalsaGUI: el.querySelector('#salsa-toggle')?.checked ?? false,
               // 🍀 { karmaHold, karmaDice, hooperNelson } — charged by rollPool (SR3 p.246).
               karma:       game.sr3e.SR3EActor.readKarmaRollRow(el),
@@ -2686,8 +2909,8 @@ export class SR3EItem extends Item {
     // aim) still adjust from there, because those are the attacker's call.
     const gmTNDelta   = Number(gmCtx.gmTNDelta) || 0;
     const gmWillSetTN = Boolean(gmCtx.gmSetTN) || gmTNDelta !== 0;
-    // ⌊skill ÷ 2⌋ per SR3 p.107, computed by the caller which has the skill in hand.
-    const maxAim      = Math.max(0, Number(gmCtx.maxAim) || 0);
+    // Take Aim (SR3 p.107): { max, held, spans }, from the caller which has the weapon in hand.
+    const aimCtx      = { max: 0, held: 0, spans: false, ...gmCtx.aim };
 
     // Combat Pool is offered on THIS screen so the attacker allocates it while
     // looking at the target number they are allocating against — and so the whole
@@ -2700,7 +2923,7 @@ export class SR3EItem extends Item {
     const baseTN     = 4 + totalTNMod + gmTNDelta;
     const initBand   = rangeInfo?.bandIdx ?? -1;
     const initRangeTN = initBand >= 0 ? (rangeTNarr[initBand] ?? 0) : 0;
-    const defaultTN  = Math.max(2, baseTN + initRangeTN);
+    const defaultTN  = Math.max(2, baseTN + initRangeTN - Math.min(aimCtx.held, aimCtx.max));
 
     const modNote   = (totalTNMod !== 0 || modBreakdown)
       ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚡ TN modifiers: ${modBreakdown ?? (totalTNMod > 0 ? `+${totalTNMod}` : totalTNMod)} (pre-applied)</div>`
@@ -2721,8 +2944,8 @@ export class SR3EItem extends Item {
 
     // Called Shot (SR3 p.114) — declared before the roll. +4 TN for either staging the
     // base damage up one level OR aiming at a specific sub-component (vehicle-sized+).
-    // Take Aim folds in as −1 TN per Simple Action. Not offered for Full-Auto (the caller
-    // passes calledShotAllowed=false) or AoE (separate dialog entirely).
+    // Not offered for Full-Auto (the caller passes calledShotAllowed=false) or AoE. Take Aim has
+    // its own row (`_aimRow`): the book limits it by weapon, not by fire mode.
     const calledRow = calledShotAllowed ? `
       <div style="margin-bottom:10px;padding:8px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r)">
         <label>🎯 Called Shot:
@@ -2738,20 +2961,6 @@ export class SR3EItem extends Item {
           </label>
           <div style="font-size:10px;color:var(--sr-muted);margin-top:2px">Vehicle-sized or larger targets only — usually needs Moderate+ damage to destroy.</div>
         </div>
-        <div style="margin-top:6px">
-          <label>Take Aim (−1 TN each):
-            <input type="number" id="sr-aim" value="0" min="0" max="${maxAim}"
-                   style="width:50px;margin-left:8px" ${maxAim === 0 ? 'disabled' : ''}/>
-          </label>
-          <span style="font-size:10px;color:var(--sr-muted);margin-left:6px">
-            1 Simple Action each${maxAim > 0
-              ? ` · max <strong>${maxAim}</strong> (½ skill, rounded down — SR3 p.107)`
-              : ' · no skill with this weapon, so no aiming'}.
-          </span>
-          <div style="font-size:10px;color:var(--sr-amber);margin-top:2px">
-            ⚠ Aiming across multiple Combat Phases? Spending <em>any</em> pool dice loses the benefit (p.107).
-          </div>
-        </div>
       </div>` : '';
 
     // Live TN recompute, wired through DialogV2.wait's `render` option below.
@@ -2766,18 +2975,24 @@ export class SR3EItem extends Item {
       const sel       = el.querySelector('#sr-range');
       const calledSel = el.querySelector('#sr-called');
       const aimInput  = el.querySelector('#sr-aim');
+      const keepAim   = el.querySelector('#sr-aim-keep');
+      const poolInput = el.querySelector('#sr-pool');
       const subRow    = el.querySelector('#sr-subtarget-row');
       const recompute = () => {
         const rangeTN = sel ? (rangeTNarr[parseInt(sel.value)] ?? 0) : initRangeTN;
         const called  = (calledSel && calledSel.value !== 'none') ? 4 : 0;
         // Clamp to the p.107 cap on READ — the input's `max` is advisory and a
         // typed value sails straight past it.
-        const aim     = Math.min(maxAim, Math.max(0, parseInt(aimInput?.value) || 0));
-        if (aimInput && (parseInt(aimInput.value) || 0) > maxAim) aimInput.value = maxAim;
+        const aim     = TakeAim.shot({ ...aimCtx, declared: aimInput?.value,
+          poolDice: poolInput?.value, keep: !!keepAim?.checked }).bonus;
+        if (aimInput && (parseInt(aimInput.value) || 0) > aimCtx.max) aimInput.value = aimCtx.max;
         if (tnInput) tnInput.value = Math.max(2, baseTN + rangeTN + called - aim);
       };
       sel?.addEventListener('change', recompute);
       aimInput?.addEventListener('input', recompute);
+      keepAim?.addEventListener('change', recompute);
+      // Pool dice only move the TN when they break a multi-phase aim — otherwise leave a typed TN alone.
+      if (aimCtx.spans) poolInput?.addEventListener('input', recompute);
       calledSel?.addEventListener('change', () => {
         if (subRow) subRow.style.display = calledSel.value === 'subtarget' ? '' : 'none';
         recompute();
@@ -2811,6 +3026,7 @@ export class SR3EItem extends Item {
             </label>
           </div>
           ${calledRow}
+          ${SR3EItem._aimRow(aimCtx)}
           ${isVehicle ? `
             <div style="margin-bottom:10px;padding:8px;background:var(--sr-surface);border:1px solid var(--sr-accent);border-radius:var(--r)">
               <div style="color:var(--sr-accent);font-size:11px">⚠ Vehicle target: Power ÷2 (round up), Stage −1 will be applied <span style="color:var(--sr-muted)">(load Anti-Vehicle ammo to bypass)</span></div>
@@ -2821,10 +3037,10 @@ export class SR3EItem extends Item {
             <label>🎲 Combat Pool dice:
               <input type="number" id="sr-pool" value="0" min="0" max="${availPool}"
                      style="width:55px;margin-left:8px" ${availPool === 0 ? 'disabled' : ''}/>
-            </label>
+            </label> ${PoolBadge.html(availPool)}
             <div style="font-size:10px;color:var(--sr-muted);margin-top:2px">
               ${availPool > 0
-                ? `${availPool} available. Dice spent here are unavailable to resist damage.`
+                ? `Dice spent here are unavailable to resist damage.`
                 : 'No Combat Pool available.'}
             </div>
           </div>
@@ -2862,7 +3078,9 @@ export class SR3EItem extends Item {
              * Missile Parry's TN (p.170), which is 10 minus this band's base TN. */
             const bandSel  = dialog.element.querySelector('#sr-range');
             const rangeBandIdx = bandSel ? (parseInt(bandSel.value) ?? null) : (rangeInfo?.bandIdx ?? null);
-            result = { tn, damageCode, avMunition: false, karma: game.sr3e.SR3EActor.readKarmaRollRow(html),
+            const aimShot = TakeAim.shot({ ...aimCtx, declared: html.querySelector('#sr-aim')?.value,
+              poolDice, keep: !!html.querySelector('#sr-aim-keep')?.checked });
+            result = { tn, damageCode, aim: aimShot.bonus, newAimActions: aimShot.newActions, avMunition: false, karma: game.sr3e.SR3EActor.readKarmaRollRow(html),
                        calledShot, calledShotTarget, poolDice,
                        rangeBandIdx: Number.isInteger(rangeBandIdx) ? rangeBandIdx : null };
           }
@@ -2877,7 +3095,7 @@ export class SR3EItem extends Item {
   /**
    * Standalone Called Shot prompt (SR3 p.114) for flows that don't use the ranged
    * roll-options dialog — i.e. melee. Returns { calledShot, calledShotTarget, tnMod }
-   * where tnMod = +4 (if a called shot is chosen) − take-aim points, or null if cancelled.
+   * where tnMod = +4 if a called shot is chosen, or null if cancelled.
    */
   static async _promptCalledShot(actor, weapon = null) {
     const wireDialog = (_app, html) => {
@@ -2904,7 +3122,11 @@ export class SR3EItem extends Item {
       : null;
     const KH_NAME = { L: 'Light', M: 'Moderate', S: 'Serious', D: 'Deadly' };
 
-    let result = { calledShot: 'none', calledShotTarget: '', tnMod: 0, charging: false, killingHands: null };
+    // Matched hand razors / spurs · SR3 p.121 (TODO 49): two cyber-implant melee weapons add half Strength to Power.
+    const bladePairOffered = !!weapon && Hands.isImplantBlade(weapon) && Hands.hasBladePair(actor?.items ?? []);
+    const bladePairBonus   = Hands.bladePairBonus(actor?.system?.attributes?.strength?.value);
+
+    let result = { calledShot: 'none', calledShotTarget: '', tnMod: 0, charging: false, killingHands: null, bladePair: false };
     let cancelled = true;
     await foundry.applications.api.DialogV2.wait({
       render: (_event, dialog) => wireDialog(dialog, dialog.element),
@@ -2939,6 +3161,14 @@ export class SR3EItem extends Item {
               Test is at +2 instead.
             </div>
           </div>` : ''}
+          ${bladePairOffered ? `
+          <div style="margin-bottom:8px;padding:6px 8px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r)">
+            <label style="display:flex;align-items:center;gap:8px">
+              <input type="checkbox" id="sr-bladepair-cs" checked/>
+              <span>🗡🗡 <strong>Matched implant blades</strong> — +${bladePairBonus} Power (½ Strength)
+                <span style="color:var(--sr-muted);font-size:11px">(SR3 p.121; none on the test itself)</span></span>
+            </label>
+          </div>` : ''}
           ${khLevel ? `
           <div style="margin-bottom:8px;padding:6px 8px;background:var(--sr-surface);border:1px solid var(--sr-gold);border-radius:var(--r)">
             <label style="display:flex;align-items:center;gap:8px">
@@ -2953,11 +3183,6 @@ export class SR3EItem extends Item {
               perceiving astrally.
             </div>
           </div>` : ''}
-          <div>
-            <label>Take Aim (−1 TN each):
-              <input type="number" id="sr-aim-cs" value="0" min="0" max="6" style="width:50px;margin-left:8px"/>
-            </label>
-          </div>
           <div style="color:var(--sr-muted);font-size:11px;margin-top:8px">The +4 TN is added to your attack TN on the boxing card.</div>
         </div>
       `,
@@ -2969,13 +3194,14 @@ export class SR3EItem extends Item {
             const html = dialog.element;
             const calledShot       = html.querySelector('#sr-called-cs')?.value ?? 'none';
             const calledShotTarget = (html.querySelector('#sr-subtarget-cs')?.value || '').trim();
-            const aim = Math.max(0, parseInt(html.querySelector('#sr-aim-cs')?.value) || 0);
-            const tnMod = (calledShot !== 'none' ? 4 : 0) - aim;
+            // No Take Aim here: it is for ready RANGED weapons only (SR3 p.107).
+            const tnMod = calledShot !== 'none' ? 4 : 0;
             // ⚠ Charging moves POWER, not the TN — it is deliberately absent from `tnMod`.
             const charging = html.querySelector('#sr-charging-cs')?.checked ?? false;
             const killingHands = (html.querySelector('#sr-killinghands-cs')?.checked && khLevel)
               ? khLevel : null;
-            result = { calledShot, calledShotTarget, tnMod, charging, killingHands };
+            const bladePair = bladePairOffered && !!html.querySelector('#sr-bladepair-cs')?.checked;
+            result = { calledShot, calledShotTarget, tnMod, charging, killingHands, bladePair };
           }
         },
         { label: 'Cancel', action: 'cancel' },
@@ -3060,7 +3286,8 @@ export class SR3EItem extends Item {
    */
   static async _promptGMMeleeWindow(ctx) {
     const { meleeModifierGroups, sumMeleeModifiers, meleeVisibilityModifier,
-            SR3E_VISIBILITY_TABLE, SR3E_VISION_TYPES, bestVisionKey, escapeHTML } =
+            SR3E_VISIBILITY_TABLE, SR3E_VISION_TYPES, escapeHTML,
+            preVisionKey, modeVisionNote, lightCondition } =
       await import('../SR3ECombatModifiers.js');
     const { MeleeProne } = await import('../data/melee-prone.mjs');
 
@@ -3070,15 +3297,18 @@ export class SR3EItem extends Item {
     const atkName = ctx.atkName ?? 'Attacker';
     const defName = ctx.defName ?? 'Defender';
 
+    // TODO 325: the light on the defender's square is offered as the condition; each fighter's eyes follow their map mode.
+    const startCond = lightCondition(ctx.sight?.light ?? '');
+    const modeOf    = { atk: ctx.sight?.atkMode ?? '', def: ctx.sight?.defMode ?? '' };
     const condOpts = ['<option value="">— not impaired —</option>']
-      .concat(Object.keys(SR3E_VISIBILITY_TABLE).map(c => `<option value="${c}">${c}</option>`))
+      .concat(Object.keys(SR3E_VISIBILITY_TABLE).map(c => `<option value="${c}"${c === startCond ? ' selected' : ''}>${c}</option>`))
       .join('');
     // One vision dropdown PER FIGHTER, each pre-selected from their own eyes (TODO 36) — the
     // Melee Modifiers Table (p.123) sends each character to the Visibility Table, so a troll's
     // thermographic and a human's normal eyes give different numbers in the same darkness.
     const visOpts = pre => SR3E_VISION_TYPES
       .map(v => `<option value="${v.key}"${v.key === pre ? ' selected' : ''}>${v.label}</option>`).join('');
-    const preVis  = data => (data ? bestVisionKey(data, '') : 'normal');
+    const preVis  = (data, side) => preVisionKey(data, startCond, modeOf[side]);
 
     // `pre` preselects an option; `both` adds "both of them" (prone: each has a prone opponent).
     const selAttr = (v, pre) => (v === pre ? ' selected' : '');
@@ -3145,9 +3375,10 @@ export class SR3EItem extends Item {
                  ['def', defName, ctx.defVisionData, ctx.defVision]].map(([side, who, data, hint]) => `
               <div style="display:flex;align-items:center;gap:6px;margin-top:2px">
                 <span style="min-width:200px;padding-left:12px">${escapeHTML(who)} sees with</span>
-                <select id="gmm-vis-type-${side}" style="flex:1">${visOpts(preVis(data))}</select>
+                <select id="gmm-vis-type-${side}" style="flex:1">${visOpts(preVis(data, side))}</select>
               </div>
-              ${hint ? `<div class="gmm-vis-hint" style="font-size:11px;color:var(--sr-muted);margin-left:206px">👁 ${escapeHTML(hint)}</div>` : ''}`).join('')}
+              ${hint ? `<div class="gmm-vis-hint" style="font-size:11px;color:var(--sr-muted);margin-left:206px">👁 ${escapeHTML(hint)}</div>` : ''}
+              ${modeVisionNote(modeOf[side]) ? `<div class="gmm-map-hint" style="font-size:11px;color:var(--sr-amber);margin-left:206px">${escapeHTML(modeVisionNote(modeOf[side]))}</div>` : ''}`).join('')}
               <div style="font-size:11px;color:var(--sr-muted);margin-left:206px">${row.note}</div>
             </div>`;
         default:
@@ -3213,7 +3444,7 @@ export class SR3EItem extends Item {
           let touched = false;
           sel.addEventListener('change', () => { touched = true; });
           visCond?.addEventListener('change', () => {
-            if (!touched) sel.value = bestVisionKey(data, visCond.value);
+            if (!touched) sel.value = preVisionKey(data, visCond.value, modeOf[side]);
           });
         }
 
@@ -3263,7 +3494,8 @@ export class SR3EItem extends Item {
   static async _promptGMAttackWindow(ctx, opts = {}) {
     const { mvpModifierGroups, sumModifiers, clampTN, guessGearModifiers, gyroOffset, exclusiveGear,
             SR3E_VISIBILITY_TABLE, SR3E_VISION_TYPES, visibilityModifier,
-            detectVision, visionReminder, bestVisionKey, escapeHTML } =
+            detectVision, visionReminder, escapeHTML,
+            preVisionKey, modeVisionNote, lightCondition, preCondition } =
       await import('../SR3ECombatModifiers.js');
 
     // `opts.groups` narrows the rows — an elemental spell has no Gear and, cast on an area, no
@@ -3291,10 +3523,18 @@ export class SR3EItem extends Item {
       if (m.select === 'visibility') {
         // Smoke the fighters stand in (TODO 164): the row is OFFERED — preselected, the GM free to change it.
         const smokeCond = ctx.smoke?.condition && SR3E_VISIBILITY_TABLE[ctx.smoke.condition] ? ctx.smoke.condition : '';
+        // TODO 325: the light on the target's square, and the attacker's eyes as the map has them — the worse of
+        // light and smoke for those eyes is offered.
+        const atkMode   = ctx.sight?.atkMode ?? '';
+        const lightCond = lightCondition(ctx.sight?.light ?? '');
+        const startCond = preCondition(lightCond, smokeCond, preVisionKey(vision, smokeCond, atkMode));
+        const mapNote   = [modeVisionNote(atkMode), startCond && startCond === lightCond && lightCond !== smokeCond
+          ? `💡 ${ctx.sight.light === 'dark' ? 'No light' : 'Dim light'} on the target — ${lightCond} offered (SR3 p.112).` : '']
+          .filter(Boolean).join(' ');
         const condOpts = ['<option value="">— not impaired —</option>']
           .concat(Object.keys(SR3E_VISIBILITY_TABLE)
-            .map(c => `<option value="${c}"${c === smokeCond ? ' selected' : ''}>${c}</option>`)).join('');
-        const pre     = vision ? bestVisionKey(vision, smokeCond) : 'normal';
+            .map(c => `<option value="${c}"${c === startCond ? ' selected' : ''}>${c}</option>`)).join('');
+        const pre     = preVisionKey(vision, startCond, atkMode);
         const visOpts = SR3E_VISION_TYPES
           .map(v => `<option value="${v.key}"${v.key === pre ? ' selected' : ''}>${v.label}</option>`).join('');
         return `<div class="sr-gm-modrow" style="break-inside:avoid">
@@ -3303,7 +3543,8 @@ export class SR3EItem extends Item {
               <select class="sr-gm-vis-cond" style="width:100%">${condOpts}</select>
               <select class="sr-gm-vis-type" style="width:100%">${visOpts}</select>
               ${visionHint ? `<div class="sr-gm-vis-hint" style="font-size:10px;color:var(--sr-muted);line-height:1.25">👁 ${escapeHTML(visionHint)}</div>` : ''}
-              ${smokeCond ? `<div class="sr-gm-smoke-hint" style="font-size:10px;color:var(--sr-amber);line-height:1.25">${escapeHTML(ctx.smoke.note ?? '')}</div>` : ''}
+              ${mapNote ? `<div class="sr-gm-map-hint" style="font-size:10px;color:var(--sr-amber);line-height:1.25">${escapeHTML(mapNote)}</div>` : ''}
+              ${smokeCond && startCond === smokeCond ? `<div class="sr-gm-smoke-hint" style="font-size:10px;color:var(--sr-amber);line-height:1.25">${escapeHTML(ctx.smoke.note ?? '')}</div>` : ''}
               <div class="sr-gm-vis-note" style="font-size:10px;color:var(--sr-dim);line-height:1.25"></div>
             </div>
           </div>`;
@@ -3356,7 +3597,7 @@ export class SR3EItem extends Item {
       <hr style="margin:10px 0;border-color:var(--sr-border)"/>
       <div style="font-size:12px;margin-bottom:4px">
         <strong>${opts.dodge.defenderName}</strong> is yours to defend
-        — available Combat Pool <strong>${opts.dodge.availPool}</strong>
+        — ${PoolBadge.html(opts.dodge.availPool)}
       </div>
       <label style="display:flex;align-items:center;gap:8px">
         🎯 Dodge with
@@ -3451,7 +3692,7 @@ export class SR3EItem extends Item {
         let visTouched = false;
         visType?.addEventListener('change', () => { visTouched = true; });
         visCond?.addEventListener('change', () => {
-          if (vision && visType && !visTouched) visType.value = bestVisionKey(vision, visCond.value);
+          if (vision && visType && !visTouched) visType.value = preVisionKey(vision, visCond.value, ctx.sight?.atkMode ?? '');
         });
 
         const recompute = () => {
@@ -3590,7 +3831,7 @@ export class SR3EItem extends Item {
             : ''}
         </p>
         <p style="margin-bottom:12px;font-size:11px;color:var(--sr-muted)">
-          Your available Combat Pool: <strong>${availPool}</strong> dice
+          ${PoolBadge.html(availPool)}
         </p>
         <div style="display:flex;flex-direction:column;gap:10px">
           <label style="display:flex;align-items:center;gap:8px">
@@ -4379,6 +4620,16 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       <button id="sr-reset-recoil" type="button" style="margin-left:auto;padding:1px 7px;font-size:10px;cursor:pointer;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r);color:var(--sr-muted)">↺ Reset</button>
     </div>`;
 
+  // Two guns (TODO 49): fire the other gun in hand in this same action — ticked by default.
+  const pairSection = prefill.pair ? `
+    <div style="margin-top:8px;padding:6px 8px;border:1px solid var(--sr-border);border-radius:var(--r);font-size:12px">
+      <label><input type="checkbox" id="sr-pair" checked/> <strong>Fire both</strong> — ${foundry.utils.escapeHTML(prefill.pair.weapon.name)} in the other hand, one Simple Action
+        <span style="font-size:11px;color:var(--sr-muted)">(SR3 p.106, p.112)</span></label>
+      <label style="display:block;margin-top:4px">${foundry.utils.escapeHTML(prefill.pair.weapon.name)} fires
+        <select id="sr-pair-mode" style="margin-left:6px">${prefill.pair.modes.map(m => `<option value="${m}">${m}</option>`).join('')}</select></label>
+      <div style="font-size:11px;color:var(--sr-muted)">+2 to each gun and no smartlink / goggle / laser bonus; each gun takes the other's uncompensated recoil. Full auto cannot be paired.</div>
+    </div>` : '';
+
   const fireModeTitle = `${weaponName} — Fire Mode`;
   const wireFireMode = (app, html) => {
     const el = html?.querySelector ? html : (html?.[0] ?? null);
@@ -4432,6 +4683,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         <p style="margin:0 0 8px;font-size:12px;color:var(--sr-muted)">Select firing mode:</p>
         ${modeRows}
         ${targetOrdinal}
+        ${pairSection}
         ${spreadRow}
         ${faSection}
         ${recoilState}
@@ -4480,6 +4732,17 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
           if (choke !== null && choke !== weapon.system.choke) await weapon.update({ 'system.choke': choke });
           result = { mode, rounds, roundsWasted, recoilTN, additionalTNPenalty, shotgunSpread, choke, weaponComp: wComp, integralInUse: inUse,
             mountComp: mComp, halve };
+          // Fire both (TODO 49): the other gun's FRESH recoil (this action's rounds, its own compensation) joins this gun's,
+          // and ours is carried for it. Prior rounds are the one shared count and are already in `recoilTN`.
+          if (prefill.pair && el.querySelector('#sr-pair')?.checked && mode !== 'FA') {
+            const pm = el.querySelector('#sr-pair-mode')?.value ?? prefill.pair.modes[0];
+            const partner = prefill.pair.weapon;
+            const pComp = aComp + IntegralRC.totalComp(partner.system, false);
+            const otherFresh = SR3EItem.recoilTN({ mode: pm, roundsBefore: 0, roundsThisShot: 0, totalComp: pComp });
+            const ownFresh   = SR3EItem.recoilTN({ mode, roundsBefore: 0, roundsThisShot: rounds, totalComp: aComp + wComp + mComp, isHeavy, isShotgun, halve });
+            result.recoilTN = Hands.pairRecoil(recoilTN, otherFresh);
+            result.pair = { weaponId: partner.id, mode: pm, ownFresh, roundsBefore };
+          }
         },
       },
       { label: 'Cancel', action: 'cancel' },
@@ -5161,6 +5424,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         targetName:   isAoE ? `area (${aoeRadius} m)` : (targetActors[0]?.name ?? '—'),
         weaponName:   this.name,
         smoke:        await game.sr3e.SR3EActor.smokeOffer(actor, isAoE ? [] : targetActors).catch(() => null),   // TODO 164
+        sight:        isAoE ? null : game.sr3e.SR3ESenses?.attackSight?.(actor, targetActors[0]) ?? null,   // TODO 325
         // Only an ELEMENTAL area drops the Target rows: its blast reaches behind a wall (p.182). Any
         // other area spell affects only targets the caster can see, so their cover still counts.
         area:         isAoE && isElemental,

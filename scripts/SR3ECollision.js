@@ -79,7 +79,7 @@ export class SR3ECollision {
     };
     if (c.kind === 'pedestrian') {
       const p = actorFrom(c.pedestrianId);
-      cc.pedestrianActorId = p?.id ?? '';
+      cc.pedestrianActorId = p ? actorRef(p) : '';   // a token actor's uuid (TODO 260)
       cc.pedDodge  = c.pedDodge === true;
       cc.pedBeat   = c.pedBeat == null || c.pedBeat === '' ? null : Math.max(0, Math.trunc(Number(c.pedBeat) || 0));
       cc.pedPower  = Number.isFinite(c.pedPower) && c.pedPower > 0 ? Math.trunc(c.pedPower) : null;
@@ -87,7 +87,7 @@ export class SR3ECollision {
     } else if (c.kind === 'vehicle') {
       const o = actorFrom(c.otherId);
       const os = o?.system ?? {};
-      cc.otherActorId = o?.id ?? '';
+      cc.otherActorId = o ? actorRef(o) : '';
       cc.otherName    = o?.name ?? 'the other vehicle';
       cc.otherBody    = os.attributes?.body?.base ?? 4;
       cc.otherSoak    = c.otherSoak ?? cc.otherBody;

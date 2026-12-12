@@ -10,6 +10,7 @@ import {
   CLIP_ROUND_BY_SIZE, FIREARM_ICON_OF, AMMO_TYPE_COLOR, BULLET_ICONS, ammoVariant,
   itemIcon, defaultImage, isStockImage, restockImage, allIconNames, TYPE_ART, ICON_DIR,
   actorIcon, restockActorImage, MATRIX_ICONS, MATRIX_SCHEMES, matrixIcon,
+  MOUNT_KINDS, mountKindOf, mountIconUpdates,
 } from '../scripts/data/item-icons.mjs';
 import { render, OUT } from '../tools/build-item-icons.mjs';
 import * as Matrix from '../tools/build-matrix-icons.mjs';
@@ -49,7 +50,7 @@ export async function run(t) {
   const gun = category => itemIcon({ type: 'firearm', name: 'X', system: { category } });
   t.is('a hold-out pistol', gun('HOPist'), I('firearm-pistol-holdout'));
   t.is('a heavy pistol', gun('HPist'), I('firearm-pistol-heavy'));
-  t.eq('a very heavy pistol and a gyrojet share the heavy pistol', [gun('VHP'), gun('GJPist')], [I('firearm-pistol-heavy'), I('firearm-pistol-heavy')]);
+  t.eq('a gyrojet shares the heavy pistol; a very heavy pistol has its own (TODO 181)', [gun('GJPist'), gun('VHP')], [I('firearm-pistol-heavy'), I('firearm-pistol-very-heavy')]);
   t.eq('an SMG is not a machine pistol', [gun('SMG'), gun('MaPist')], [I('firearm-smg'), I('firearm-machine-pistol')]);
   t.eq('a sniper rifle and a sporting rifle differ', [gun('Snip'), gun('SptR')], [I('firearm-sniper-rifle'), I('firearm-sporting-rifle')]);
   t.eq('a mortar and a launcher share the launcher', [gun('MrTr'), gun('MisLn')], [I('firearm-missile-launcher'), I('firearm-missile-launcher')]);
@@ -77,8 +78,20 @@ export async function run(t) {
   t.eq('every type colour is distinct', new Set(Object.values(AMMO_TYPE_COLOR)).size, Object.keys(AMMO_TYPE_COLOR).length);
   t.is('ammoVariant leaves a non-bullet alone', ammoVariant('ammo-belt', 'gel'), 'ammo-belt');
   const base = Object.fromEntries(render().map(i => [i.file, i.text]));
-  const swapped = BULLET_ICONS.every(b => Object.entries(AMMO_TYPE_COLOR).every(([type, c]) => base[`${ammoVariant(b, type)}.svg`]?.replaceAll(c, '#ff962d') === base[`${b}.svg`]));
-  t.ok('each tinted variant is its plain icon with only the orange swapped', swapped);
+  // TODO 331: a type colours the TIPS only — one element per bullet shown, everything else untouched.
+  const TIPS = { 'ammo-rounds': 4, 'ammo-rounds-pistol': 3, 'ammo-rounds-smg': 3, 'ammo-rounds-rifle': 3, 'ammo-rounds-shotgun': 3,
+    'ammo-mag': 1, 'ammo-mag-pistol': 1, 'ammo-mag-smg': 1, 'ammo-mag-rifle': 1, 'ammo-mag-shotgun': 1 };
+  const wrong = [];
+  for (const b of BULLET_ICONS) for (const [type, c] of Object.entries(AMMO_TYPE_COLOR)) {
+    const plain = base[`${b}.svg`].split('\n'), tinted = base[`${ammoVariant(b, type)}.svg`]?.split('\n') ?? [];
+    const changed = tinted.filter((l, i) => l !== plain[i]);
+    const painted = tinted.join('\n').split(`fill="${c}"`).length - 1;
+    if (plain.length !== tinted.length || painted !== TIPS[b] || !changed.every(l => l.includes(`fill="${c}"`))) wrong.push(`${b} ${type}`);
+  }
+  t.eq('a tinted variant paints only its bullet tips', wrong, []);
+  const gel = base['ammo-rounds-rifle-gel.svg'];
+  t.is('a tinted rifle round keeps its three orange cases', gel.split('fill="#ff962d"').length - 1, 3);
+  t.ok('no tip marker is left in any drawing', Object.values(base).every(text => !text.includes('{{')));
 
   t.is('a 16-round clip is a pistol magazine', ammo({ loadMechanism: 'c', countedIn: 'reloads' }, '16-Rnd Clip (Regular)'), I('ammo-mag-pistol'));
   t.is('a 14-round clip is a rifle magazine, in its type colour', ammo({ loadMechanism: 'c', countedIn: 'reloads', ammoType: 'gel' }, '14-Rnd Clip (Gel)'), I('ammo-mag-rifle-gel'));
@@ -150,7 +163,7 @@ export async function run(t) {
     'Secure Long Coat': 'armor-coat', 'Lined Coat': 'armor-coat', 'Armor Vest': 'armor-vest', 'Secure Ultra-Vest': 'armor-vest',
     'Armor Jacket': 'armor-jacket', 'Camo Jacket (Snow)': 'armor-jacket', 'Armante "Executive Suite" Tux': 'armor-jacket',
     'Camo Full Suit (Urban)': 'armor-suit', 'Victory "Industrious" Coverall': 'armor-suit', 'Real Leather Pants': 'armor-pants',
-    'Zoe "Futura" Slacks': 'armor-pants', 'Form-fitting Shirt': 'armor-shirt', 'Ordinary Clothing': 'armor-shirt',
+    'Zoé "Futura" Slacks': 'armor-pants', 'Form-fitting Shirt': 'armor-shirt', 'Ordinary Clothing': 'armor-shirt',
     'Heavy Military Armor': 'armor-plate', 'Diving Armor': 'armor-plate', 'Military Helmet': 'armor-helmet',
     'Victory "Industrious" Hardhat': 'armor-helmet', 'Riot Shield, Small': 'armor-shield', 'Geck Tape Gloves': 'armor-gloves',
     'Forearm Guards': 'armor-gloves', 'Armante "Starlight" Dress': 'armor-dress', 'Armante "Ancien" Shawl': 'armor-dress',
@@ -231,4 +244,35 @@ export async function run(t) {
   t.ok('a new item gets its picture on create', /Hooks\.on\('preCreateItem'[\s\S]{0,120}restockImage\(document\)/.test(main));
   t.ok('an IC, host or agent gets its Matrix icon on create', /Hooks\.on\('preCreateActor'[\s\S]{0,120}restockActorImage\(document\)/.test(main));
   t.ok('ammunition\'s picture follows an update to its class', /Hooks\.on\('preUpdateItem'[\s\S]{0,300}restockImage\(/.test(main));
+
+  /* ── Mount badges (TODO 332): derived from the weapon's mountId on its parent ──── */
+  const vehicle = (...mods) => {
+    const items = [];
+    const parent = { items };
+    for (const [id, name] of mods) items.push({ id, type: 'vehiclemod', name, parent });
+    return { parent, add: it => { const doc = { ...it, parent }; items.push(doc); return doc; } };
+  };
+  const v = vehicle(['t1', 'Small Turret'], ['p1', 'Pintle Mount'], ['r1', 'Ring Mount'], ['f1', 'External Hardpoint'], ['x1', 'Smoke Generator']);
+  const cannon = mountId => v.add({ id: `w-${mountId}`, type: 'vehicleweapon', name: 'Ares Autocannon', img: I('vehicle-weapon-cannon'), system: { weaponType: 'Autocannon', mountId } });
+  t.is('a cannon in a turret shows the turret badge', itemIcon(cannon('t1')), I('vehicle-weapon-cannon--turret'));
+  t.is('…on a pintle', mountKindOf(cannon('p1')), 'pintle');
+  t.is('…on a ring', mountKindOf(cannon('r1')), 'ring');
+  t.is('…on a hardpoint is a fixed mount', mountKindOf(cannon('f1')), 'fixed');
+  t.is('a link to a mod that is no mount is plain', itemIcon(cannon('x1')), I('vehicle-weapon-cannon'));
+  t.is('a link to a deleted mount is plain', itemIcon(cannon('gone')), I('vehicle-weapon-cannon'));
+  t.is('unlinked is plain', itemIcon(cannon('')), I('vehicle-weapon-cannon'));
+  t.is('no parent (a compendium entry) is plain', itemIcon({ type: 'vehicleweapon', name: 'Ares Autocannon', system: { weaponType: 'Autocannon', mountId: 't1' } }), I('vehicle-weapon-cannon'));
+  const lmg = v.add({ id: 'g1', type: 'firearm', name: 'Ingram Valiant', img: I('firearm-lmg'), system: { category: 'LMG', mountId: 'p1' } });
+  t.is('a firearm on a pintle gets the badge too', itemIcon(lmg), I('firearm-lmg--pintle'));
+  const chosen = v.add({ id: 'g2', type: 'firearm', name: 'My Gun', img: 'worlds/x/my-gun.webp', system: { category: 'LMG', mountId: 'p1' } });
+  const ups = mountIconUpdates(v.parent.items);
+  t.ok('the update re-pictures a stock icon', ups.some(u => u._id === 'g1' && u.img === I('firearm-lmg--pintle')));
+  t.ok('…never a chosen picture', !ups.some(u => u._id === chosen.id));
+  t.ok('…and never the mods', !ups.some(u => u._id === 't1'));
+  const back = { ...lmg, img: I('firearm-lmg--pintle'), system: { category: 'LMG', mountId: '' } };
+  t.eq('unlinking goes back to the plain icon', mountIconUpdates([back]), [{ _id: 'g1', img: I('firearm-lmg') }]);
+  t.eq('four badges', MOUNT_KINDS, ['fixed', 'pintle', 'ring', 'turret']);
+  t.ok('the mount hooks re-pick icons', /Hooks\.on\('updateItem'[\s\S]{0,80}_mountIconsChanged/.test(main) && /Hooks\.on\('deleteItem'[\s\S]{0,60}_mountIconsChanged/.test(main) && /mountIconUpdates\(item\.parent\.items\)/.test(main));
+  const mig = readFileSync(join(ROOT, 'scripts', 'SR3EMigrations.js'), 'utf8');
+  t.ok('a 0.10.0 migration badges existing links', /version: '0\.10\.0',\s*label: 'Weapons linked to a vehicle mount[\s\S]{0,800}restockImage\(item\)/.test(mig));
 }

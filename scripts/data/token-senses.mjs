@@ -53,6 +53,45 @@ export function finiteRange(r) {
   return r !== null && r !== '' && Number.isFinite(n) && n >= 0 ? n : UNLIMITED;
 }
 
+/**
+ * The pale wash each light-blind sense lays over the map (TODO 325). Foundry tints a vision mode with the token's
+ * `sight.color`; a pale colour keeps the map readable (the maintainer, 2026-11-30: thermo "darkens the scene too much").
+ */
+export const SENSE_TINT = Object.freeze({
+  [VISION.thermo]: '#ffe9d8',      // a faint warm cast — the heat shows on the bodies (senseGlow)
+  [VISION.ultrasound]: '#d9d9d9',  // grey, never colour (M&M p.20)
+  [VISION.astral]: '#d6d6e6',      // grey (SR3 p.173)
+});
+
+/**
+ * The sight range, on/off and tint a vision mode needs, and the token's own settings kept so they come back.
+ *
+ * Played 2026-11-22: going dual-natured turned the whole map BLACK. Astral sight switches scene lighting off (the
+ * astral is lit by auras, SR3 p.173), so a token sees only inside its own sight range — and a new token's range is
+ * 0 (`common/documents/token.mjs`, `sight.range` initial 0; `sight.enabled` initial "range > 0"). Astral sight
+ * now sees as far as normal sight would (range null = unlimited, the field is nullable), grey.
+ * TODO 325 (2026-11-30): thermographic had the same black map — heat needs no light, so it too sees unlimited.
+ * Sonar reaches its ultrasound range (M&M p.20). Each takes its pale SENSE_TINT. Leaving puts the token's own back.
+ *
+ * @param {string} visionMode   the mode being applied
+ * @param {{range:number|null, enabled:boolean, color?:string|null}} current  the token's sight now
+ * @param {{range:number|null, enabled:boolean, color?:string|null}|null} saved  the flag `mundaneSight` (null = nothing kept)
+ * @param {number} ultrasoundRange
+ * @returns {object} an update: `sight.range`, `sight.enabled`, `sight.color`, `flags.<scope>.mundaneSight` — empty when nothing changes
+ */
+export function sightRangeUpdate(visionMode, current = {}, saved = null, ultrasoundRange = ULTRASOUND_RANGE) {
+  const flag = `flags.${FLAG_SCOPE}.mundaneSight`;
+  const want = visionMode === VISION.astral || visionMode === VISION.thermo ? null
+    : visionMode === VISION.ultrasound ? ultrasoundRange : undefined;
+  if (want !== undefined) {
+    const out = { 'sight.range': want, 'sight.enabled': true, 'sight.color': SENSE_TINT[visionMode] };
+    if (!saved) out[flag] = { range: current.range ?? null, enabled: !!current.enabled, color: current.color ?? null };
+    return out;
+  }
+  if (!saved) return {};
+  return { 'sight.range': saved.range ?? 0, 'sight.enabled': !!saved.enabled, 'sight.color': saved.color ?? null, [flag]: null };
+}
+
 /** The system's flag scope on walls and actors. */
 export const FLAG_SCOPE = 'The2ndChumming3e';
 
@@ -142,10 +181,11 @@ export function visionModeFor(modes, astral, chosen = '') {
  * The SR3 detection modes a token should carry: `{ id, enabled, range }` (range in scene units, null =
  * unlimited — written as UNLIMITED). Core modes (lightPerception, basicSight) are left to Foundry.
  */
-export function detectionModesFor({ modes = [], ultrasound = false, astral = '', ultrasoundRange = ULTRASOUND_RANGE } = {}) {
+export function detectionModesFor({ modes = [], ultrasound = false, astral = '', ultrasoundRange = ULTRASOUND_RANGE, ultrasoundSet = false } = {}) {
   const out = [];
   if (modes.includes('thermo')) out.push({ id: DETECTION.thermo, enabled: true, range: UNLIMITED });
-  if (ultrasound) out.push({ id: DETECTION.ultrasound, enabled: true, range: ultrasoundRange });
+  // `ultrasoundSet`: the HUD's range field was used — its value then wins over the token's (TODO 347, TESTING §93).
+  if (ultrasound) out.push({ id: DETECTION.ultrasound, enabled: true, range: ultrasoundRange, ...(ultrasoundSet ? { force: true } : {}) });
   if (astral) out.push({ id: DETECTION.astral, enabled: true, range: UNLIMITED });
   return out;
 }
@@ -153,7 +193,8 @@ export function detectionModesFor({ modes = [], ultrasound = false, astral = '',
 /**
  * The `detectionModes` UPDATE for a token (Foundry v14 keys them by id — `common/documents/token.mjs:101`).
  * Ours that apply are enabled; ours that no longer apply are DISABLED rather than deleted, keeping the range the
- * GM typed on the token. Core and other modules' modes are not touched.
+ * GM typed on the token. Core and other modules' modes are not touched. A mode marked `force` (the ultrasound range the
+ * HUD field set, TODO 347) writes its own range over the token's — before, the field saved and the token never changed.
  *
  * @param {Record<string, {enabled:boolean, range:number|null}>} existing  the token's current detectionModes
  * @param {Array<{id:string, enabled:boolean, range:number|null}>} ours     from `detectionModesFor`
@@ -163,7 +204,10 @@ export function detectionUpdate(existing = {}, ours = []) {
   const want = new Map(ours.map(m => [m.id, m]));
   for (const id of Object.values(DETECTION)) {
     const prior = existing?.[id];
-    if (want.has(id)) out[id] = { enabled: true, range: TokenSenses.finiteRange(prior?.range ?? want.get(id).range) };
+    if (want.has(id)) {
+      const w = want.get(id);
+      out[id] = { enabled: true, range: TokenSenses.finiteRange(w.force ? w.range : (prior?.range ?? w.range)) };
+    }
     else if (prior) out[id] = { enabled: false, range: TokenSenses.finiteRange(prior.range) };
   }
   return out;
@@ -316,8 +360,46 @@ export function auraKind({ type = '', magic = 0, dualNatured = false, statuses =
   return 'mundane';
 }
 
+/** The glow colours senseGlow names, RGBA 0-1 (TODO 325). */
+export const GLOW_COLORS = Object.freeze({
+  heat: [1, 0.35, 0.05, 1],      // a warm body under thermographic sight
+  awakened: [1, 0.8, 0.2, 1],    // an Awakened aura (SR3 p.172)
+  mundane: [0.7, 0.85, 1, 1],    // a living, mundane aura
+  echo: [0.92, 0.92, 0.92, 1],   // a sonar return (M&M p.20)
+});
+
+/**
+ * Which glow a token wears for a viewer looking through one of the SR3 senses (TODO 325, the maintainer 2026-12-01:
+ * "instead of making things brighter … exaggerate the effect"). Drawn by this system, not by Foundry's detection
+ * filter, because that filter only shows on a token no other sense sees — and an unlimited-range viewer sees all.
+ * The viewer's own token wears nothing.
+ *
+ * @param {string} viewerMode  the viewer's vision mode id
+ * @param {{type?:string, magic?:number, dualNatured?:boolean, statuses?:Iterable<string>, astralMode?:string,
+ *          isViewer?:boolean, distance?:number}} target   distance in scene units
+ * @param {number} ultrasoundRange
+ * @returns {'heat'|'awakened'|'mundane'|'echo'|null}
+ */
+export function senseGlow(viewerMode, target = {}, ultrasoundRange = ULTRASOUND_RANGE) {
+  if (target.isViewer) return null;
+  if (viewerMode === VISION.astral) {
+    const kind = auraKind(target);
+    return kind === 'none' ? null : kind;
+  }
+  if (viewerMode === VISION.thermo) {
+    if (!['character', 'npc'].includes(target.type ?? '')) return null;   // vehicles, drones, IC, wards: no body heat
+    return isAstralOnly(target) ? null : 'heat';
+  }
+  if (viewerMode === VISION.ultrasound) {
+    if (isAstralOnly(target)) return null;
+    return (Number(target.distance) || 0) <= ultrasoundRange ? 'echo' : null;
+  }
+  return null;
+}
+
 export const TokenSenses = {
-  VISION, DETECTION, ULTRASOUND_RANGE, FLAG_SCOPE, UNLIMITED, finiteRange,
+  senseGlow, GLOW_COLORS,
+  VISION, DETECTION, ULTRASOUND_RANGE, FLAG_SCOPE, UNLIMITED, finiteRange, sightRangeUpdate, SENSE_TINT,
   isVisionGear, isWornGear, mundaneSenses, astralState, visionModeFor, detectionModesFor, detectionUpdate,
   polygonSense, wallBlocks, wardForce, isAstralOnly, auraKind, dualTicked, dualTickUpdate, astralModeFromStatus, tileAura, astralAccess, paletteEntries, paletteClick,
 };

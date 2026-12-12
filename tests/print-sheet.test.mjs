@@ -96,11 +96,6 @@ export async function run(t) {
   t.ok('empty sections are omitted', !PrintSheet.render(mundane).includes('<h2>Spells</h2>'));
   t.ok('print CSS', html.includes('@media print'));
 
-  /* ── source level: the sheet ── */
-  const src = read('scripts/sheets/SR3EActorSheet.js');
-  t.ok('header control registered', /_getHeaderControls\(\)[^]*?action: 'printSheet'/.test(src));
-  t.ok('action wired', src.includes('printSheet:              SR3EActorSheet._onPrintSheet'));
-  t.ok('owners only', /_getHeaderControls\(\)[^]*?this\.actor\.isOwner/.test(src) && /_onPrintSheet\(\)[^]*?if \(!actor\.isOwner\) return/.test(src));
-  t.ok('vehicles filtered by what this user can see', /_onPrintSheet\(\)[^]*?testUserPermission\(game\.user, 'OBSERVER'\)/.test(src));
-  t.ok('popup-blocked fallback downloads', /_onPrintSheet\(\)[^]*?saveDataToFile/.test(src));
+  // The sheet's 🖨 control now builds the record-sheet PDF (TODO 355) — its source checks are in record-sheet.test.mjs.
+  void read;
 }

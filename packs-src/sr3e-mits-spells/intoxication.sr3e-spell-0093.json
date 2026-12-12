@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0093",
     "name": "Intoxication",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-health-physical.svg",
     "system": {
       "category": "Health",
       "type": "Physical",
@@ -14,7 +14,7 @@
       "target": "B(T)",
       "bookPage": "mits.142",
       "damage": "",
-      "description": ""
+      "description": "<p><strong>What it does.</strong> Makes the target drunk. Add blood filter rating to Body for resistance. +1 TN per net success, max Force. Antidote or Detox (spell Force as toxin Strength) can negate it; otherwise it wears off after Force x 2 hours. Resistance: Body (plus blood filter rating). <em>· MitS p.142</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Touch — you must touch the subject (an unwilling one takes an Unarmed Combat Test first, SR3 p.178). Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against the target's Body. Health spells are cast on a willing patient by touch; the successes count against Force as the entry says (SR3 p.193).</p>\n<p><strong>Duration.</strong> Permanent — NOT a one-shot. 🔒 Sustain it for 20 turns (Drain Level D); successes put on time divide that. Drop it sooner and the effect vanishes completely. Once the time is up, drop it: the effect stays for good (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +1(D): resist with Willpower against TN ⌊Force ÷ 2⌋ + 1; the Drain is Deadly. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it. The system does not count the hold time — watch the turns and drop it when they are up.</p>"
     },
     "effects": []
   },

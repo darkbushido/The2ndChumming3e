@@ -241,6 +241,7 @@ background-color: var(--sr-surface) !important;
 .sr-collision-resolve-btn,
 .sr-collision-barrier-btn,
 .sr-conceal-test-btn,
+.sr-threat-clear-btn,
 .sr-ram-passenger-resist-btn,
 .sr-domain-cancel-btn,
 .sr-summon-confirm-btn,
@@ -298,6 +299,7 @@ background-color: var(--sr-surface) !important;
 .sr-collision-resolve-btn,
 .sr-collision-barrier-btn,
 .sr-conceal-test-btn,
+.sr-threat-clear-btn,
 .sr-ram-passenger-resist-btn,
 .sr-knockdown-btn,
 .sr-stress-roll-btn,
@@ -699,6 +701,30 @@ background-color: var(--sr-surface) !important;
 }
 .sr-ic-turn-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--sr-red) 22%, transparent); }
 .sr-ic-turn-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* 💻 The host run's card (TODO 120): one button per Matrix action, wrapping in a row; the outcome it offers; the host map (TODO 307). */
+.sr-hostrun-btn,
+.sr-hostrun-after-btn,
+.sr-hostmap-open-btn {
+  height: auto;      /* core gives buttons a fixed height — grow with wrapped text */
+  white-space: normal;
+  padding: 4px 8px;
+  background: color-mix(in srgb, var(--sr-accent) 10%, transparent);
+  border: 1px solid var(--sr-accent);
+  border-radius: var(--r);
+  color: var(--sr-accent);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.sr-hostrun-btn { flex: 1 1 45%; }
+.sr-hostrun-after-btn,
+.sr-hostmap-open-btn { display: block; width: 100%; margin-top: 6px; }
+.sr-hostrun-btn:hover:not(:disabled),
+.sr-hostrun-after-btn:hover:not(:disabled),
+.sr-hostmap-open-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--sr-accent) 22%, transparent); }
+.sr-hostrun-btn:disabled,
+.sr-hostrun-after-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
 /* GM marks an icon crashed → Overwatch (TODO 128) — amber: a warning, not damage */
 .sr-icon-crash-btn {
@@ -1422,11 +1448,73 @@ background-color: var(--sr-surface) !important;
   align-items: center;
   flex-wrap: wrap;
 }
+.wound-tracks:has(> .sr-cm) { flex-wrap: nowrap; align-items: flex-start; }
 
 /* TODO 304 follow-up (maintainer, 0.9.1): Stun and Physical side by side on one line; Healing, Perception, Stim
    and Carry as one unbreakable group on a line of their own below (flex-basis 100%). */
-.wound-track-stack { display: flex; flex-direction: row; flex-wrap: wrap; gap: 4px 14px; }
-.wound-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; white-space: nowrap; flex-basis: 100%; }
+/* ── Condition Monitor · TODO 324 — the record sheet's panel (SR3 p.125-126): Stun over Physical, level names
+   over and under, the modifiers printed in boxes 1/3/6, a bracket for Stun overflowing into Physical. */
+.sr-cm {
+  --cm-box: 34px; --cm-label: 66px;
+  border: 1px solid var(--sr-border); border-radius: var(--r); padding: 0 6px 4px;
+  display: flex; flex-direction: column; gap: 1px; flex: 0 0 auto; width: max-content;   /* as wide as its strips (maintainer, 2026-12-01) */
+}
+.sr-cm-hdr {
+  margin: 0 -6px 2px; padding: 1px 6px; background: var(--sr-card); border-bottom: 1px solid var(--sr-border);
+  font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sr-text);
+}
+.sr-cm-row { gap: 6px; }
+.sr-cm .wound-track-label { min-width: var(--cm-label); font-weight: 700; }
+.sr-cm .wound-boxes { display: grid; grid-template-columns: repeat(10, var(--cm-box)); gap: 2px; }
+.sr-cm .wound-box {
+  width: var(--cm-box); height: 24px; position: relative;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.sr-cm .damage-buttons { margin-left: 8px; }
+.sr-cm-mark {
+  font-size: 8px; line-height: 1.05; text-align: center; color: var(--sr-dim);
+  pointer-events: none; white-space: nowrap;
+}
+.sr-cm .wound-box.filled .sr-cm-mark { color: var(--sr-bg); }
+.sr-cm-strips {
+  position: relative; display: flex; flex-direction: column; gap: 8px; align-self: flex-start;
+  --cm-box0: calc(var(--cm-label) + 6px);                              /* left edge of box 1 */
+  --cm-box10: calc(var(--cm-box0) + 10 * var(--cm-box) + 9 * 2px);    /* right edge of box 10 */
+}
+/* The wrap, drawn as the record sheet draws it: out of Stun's box 10, back along the gap and into Physical's box 1 —
+   Stun past Deadly carries on as Physical damage from Light (SR3 p.126). Two halves: */
+.sr-cm-strips::after {        /* Stun box 10 → down into the gap */
+  content: ''; position: absolute; top: 12px; height: 16px; left: calc(var(--cm-box10) - 2px); width: 8px;
+  border: 2px solid var(--sr-amber); border-left: none; border-bottom: none; border-radius: 0 3px 0 0; pointer-events: none;
+}
+.sr-cm-strips::before {       /* along the gap ← and down into Physical box 1 */
+  content: ''; position: absolute; top: 28px; height: 16px; left: calc(var(--cm-box0) - 8px);
+  width: calc(var(--cm-box10) - var(--cm-box0) + 14px);
+  border: 2px solid var(--sr-amber); border-right: none; border-bottom: none; border-radius: 3px 0 0 0; pointer-events: none;
+}
+.sr-cm-strips .sr-cm-physical .wound-box[data-box="1"]::before {   /* arrowhead into box 1 */
+  content: ''; position: absolute; left: -7px; top: 50%; margin-top: -4px;
+  border: 4px solid transparent; border-left-color: var(--sr-amber); pointer-events: none;
+}
+.sr-cm-strips .sr-cm-physical .wound-box[data-box="1"] { overflow: visible; }
+.sr-cm-levels { display: flex; gap: 6px; }
+.sr-cm-levels > span:first-child { min-width: var(--cm-label); }
+.sr-cm-level-grid {
+  display: grid; grid-template-columns: repeat(10, var(--cm-box)); gap: 0 2px;
+  font-size: 9px; color: var(--sr-muted); white-space: nowrap;
+}
+.sr-cm-level-grid > span { overflow: visible; }
+.sr-cm-level-grid > span:last-child { justify-self: end; }
+.sr-cm-overflow { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--sr-muted); margin-top: 2px; }
+.sr-cm-overflow input {
+  width: 38px; text-align: center; background: var(--sr-surface); border: 1px solid var(--sr-amber);
+  border-radius: var(--r); color: var(--sr-text); padding: 1px 4px; font-size: 13px;
+}
+.sr-cm-dead .sr-cm-body, .sr-cm-dead input { color: var(--sr-red); border-color: var(--sr-red); }
+.wound-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; white-space: nowrap; }
+/* TODO 324 (maintainer, 2026-12-01): Healing, Perception, Stim and Carry stacked to the RIGHT of the Condition Monitor. */
+.sr-cm + .wound-actions { flex-direction: column; align-items: stretch; align-self: center; gap: 6px; }
+.sr-cm + .wound-actions > .btn-sm { text-align: left; }
 
 .wound-track {
   display: flex;
@@ -3925,6 +4013,11 @@ label.act-field input[type=number] {
 .item-controls .sr-ready-toggle { color: var(--sr-dim); cursor: pointer; }
 .item-controls .sr-ready-toggle.is-ready { color: var(--sr-green); }
 .item-controls .sr-ready-toggle:hover { color: var(--sr-accent); }
+/* Take Aim (TODO 341) and the readied batch count (TODO 342) */
+.item-controls .sr-aim-take { color: var(--sr-dim); cursor: pointer; }
+.item-controls .sr-aim-take.is-aiming { color: var(--sr-gold); }
+.item-controls .sr-aim-take:hover { color: var(--sr-accent); }
+.item-controls .sr-ready-count { font-size: 10px; color: var(--sr-muted); margin-left: -2px; }
 
 /* ── Hands · SR3 p.112 (TODO 49) — what is in hand, on the Weapons tab ───────────────────── */
 .sr-hands-line { font-size: 11px; color: var(--sr-muted); margin: 2px 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
@@ -4135,3 +4228,44 @@ button.vd-card:hover, .vd-card.vd-mod:hover { border-color: var(--sr-border-hi);
 #token-hud .sr3e-vision-palette .sr3e-ineligible { opacity: 0.45; font-style: italic; }
 #token-hud .sr3e-vision-palette .sr3e-us-range { display: flex; gap: 4px; align-items: center; font-size: 11px; padding: 2px 6px; }
 #token-hud .sr3e-vision-palette .sr3e-us-range input { width: 52px; }
+
+/* 👁 How visibly armed — header badge · TODO 321 */
+.sr3e-threat-badge { font-size: 11px; padding: 1px 6px; border-radius: var(--r); border: 1px solid var(--sr-border); color: var(--sr-muted); white-space: nowrap; }
+.sr3e-threat-drawn { color: var(--sr-red); border-color: var(--sr-red); background: var(--sr-red-bg); }
+.sr3e-threat-hidden { color: var(--sr-amber); border-color: var(--sr-amber); background: var(--sr-amber-bg); }
+.sr3e-threat-scan { font-size: 11px; padding: 1px 6px; cursor: pointer; }
+
+/* ── Pool dice left — one bold badge in every roll dialog (PoolBadge, scripts/data/pool-badge.mjs) ── */
+.sr-pool-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 9px; margin: 0 4px;
+  border: 1px solid var(--sr-gold); border-radius: 999px;
+  background: color-mix(in srgb, var(--sr-gold) 18%, transparent);
+  color: var(--sr-text); font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.sr-pool-badge b { color: var(--sr-gold); font-size: 16px; font-weight: 800; }
+.sr-pool-badge.sr-pool-empty { border-color: var(--sr-amber); background: var(--sr-amber-bg); }
+.sr-pool-badge.sr-pool-empty b { color: var(--sr-amber); }
+
+/* TODO 324 (maintainer, 2026-12-01): the vehicle's L/M/S/D buttons sit over the box each one reaches. */
+.sr-cm-level-btns .sr-cm-level-grid > .damage-btn { justify-self: center; width: 28px; height: 18px; margin-bottom: 2px; }
+.sr-cm .sr-cm-row > .damage-btn-heal { margin-left: 8px; }
+.sr-cm-strips + .sr-cm-level-btns .damage-btn { margin: 2px 0 0; }
+/* Remote-control network panel — TODO 231 (SR3EDroneNetwork.js) */
+.sr-dn-panel { margin-top: 10px; padding: 6px 8px; border: 1px solid var(--sr-border); border-radius: var(--r); background: var(--sr-surface); }
+.sr-dn-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.sr-dn-mods { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--sr-muted); margin-bottom: 6px; }
+.sr-dn-mod { display: inline-flex; align-items: center; gap: 3px; }
+.sr-dn-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 3px 0; border-top: 1px solid var(--sr-border); }
+.sr-dn-name { flex: 1 1 140px; }
+.sr-dn-dist { width: 5em; color: var(--sr-muted); font-size: 11px; }
+.sr-dn-btn { flex: 0 0 auto; width: auto; padding: 1px 6px; font-size: 11px; line-height: 18px; }
+.sr-dn-btn.sr-dn-on { border-color: var(--sr-accent); color: var(--sr-accent); }
+.sr-dn-arm { width: auto; font-size: 11px; height: 20px; }
+.sr-dn-warn { color: var(--sr-amber); font-size: 11px; }
+
+/* TODO 183 — a vehicle's class-and-seats badge under its portrait */
+.sr3e .sr3e-vehicle-badge { display: flex; align-items: center; gap: 4px; margin-top: 4px; padding: 2px 4px;
+  border: 1px solid var(--sr-border); border-radius: var(--r); background: var(--sr-card); }
+.sr3e .sr3e-vehicle-badge img { width: 28px; height: 28px; border: none; flex: none; }
+.sr3e .sr3e-vehicle-seats { color: var(--sr-gold); font-size: 10px; letter-spacing: 1px; white-space: nowrap; overflow: hidden; }

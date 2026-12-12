@@ -24,7 +24,8 @@
       "hands": 2,
       "smartgun": false,
       "laserSight": false,
-      "legality": "1-J"
+      "legality": "1-J",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.26): Needs about 3 minutes to set up and fires at most 2 rounds per Turn; no accessories. A firearm. Damage (As Mortar); fires single-shot; holds 1. Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Gunnery). It is an area attack: the blast scatters first, then everyone in the circle defends. Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

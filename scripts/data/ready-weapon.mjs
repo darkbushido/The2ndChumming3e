@@ -63,6 +63,27 @@ export const ReadyWeapon = {
   quickDrawCleared(successes) { return (Number(successes) || 0) >= 1; },
 
   /**
+   * Equipping a melee weapon puts it in hand; putting it away takes it off the equipped slot (TODO 49,
+   * the maintainer 2026-12-09). `equippedMelee` stays as WHICH held weapon defends, so it needs no new field.
+   * Returns the item update (or null when it is already so).
+   */
+  equipUpdate(item, equipping) {
+    if (!equipping || ReadyWeapon.isReady(item)) return null;
+    return { 'system.ready': true };
+  },
+
+  /** Does putting this weapon away also unequip it? Only the equipped melee weapon is ever unequipped. */
+  unequipsOnPutAway(item, equippedId) {
+    return !!item && item.type === 'melee' && !!equippedId && item.id === equippedId;
+  },
+
+  /** The 0.10.0 migration (TODO 49): the weapon a character is equipped with is in hand. Returns the delta or null. */
+  readyEquippedMelee(item, equippedId, parentType) {
+    if (!['character', 'npc'].includes(parentType) || !equippedId || item?.id !== equippedId) return null;
+    return item?.type === 'melee' && !ReadyWeapon.isReady(item) ? { 'system.ready': true } : null;
+  },
+
+  /**
    * Does a weapon being created on this actor start put away? True for a character's or NPC's
    * holsterable weapons; never for the body's own (fists, cyber-melee), a weapon that takes no hand
    * (a cybergun — `hands: 0`, set by cyber-weapons.mjs) or a vehicle's mounts.
@@ -94,4 +115,46 @@ export const ReadyWeapon = {
 
   /** Throwing weapons ready in batches: half Quickness, rounded down, per Ready Weapon (p.107). */
   thrownPerReady(quickness) { return Math.max(1, Math.floor((Number(quickness) || 0) / 2)); },
+
+  /**
+   * The SMALL throwing weapons that ready in batches — the book names throwing knives and shuriken
+   * (TODO 342). ⚠ The packs give the Sling Shot the shuriken's `SH` code; it is not one.
+   */
+  readiesInBatches(item) {
+    if (!['thrown', 'projectile'].includes(item?.type)) return false;
+    const name = String(item?.name ?? '');
+    if (/sling/i.test(name)) return false;
+    if (['TK', 'SH'].includes(String(item?.system?.category ?? '').toUpperCase())) return true;
+    return /shuriken|throwing[ -]?(kni|star)/i.test(name);
+  },
+
+  /**
+   * How many of the stack are in hand. `null` = not counted: not a batch weapon, or readied before
+   * counting existed (every old sheet), which reads as the whole stack in hand, as it always did.
+   */
+  inHandCount(item) {
+    if (!ReadyWeapon.readiesInBatches(item) || !ReadyWeapon.isReady(item)) return null;
+    const n = item?.system?.readiedCount;
+    return n === null || n === undefined ? null : Math.max(0, Math.trunc(Number(n) || 0));
+  },
+
+  /**
+   * The update one Ready Weapon makes. A batch weapon adds half Quickness to what is already in hand,
+   * never more than the stack holds (a stack with no quantity recorded is not capped).
+   */
+  readyUpdate(item, quickness) {
+    if (!ReadyWeapon.readiesInBatches(item)) return { 'system.ready': true };
+    const have = ReadyWeapon.isReady(item) ? (ReadyWeapon.inHandCount(item) ?? 0) : 0;
+    const owned = Math.max(0, Math.trunc(Number(item?.system?.quantity) || 0));
+    const next = have + ReadyWeapon.thrownPerReady(quickness);
+    return { 'system.ready': true, 'system.readiedCount': owned ? Math.min(owned, next) : next };
+  },
+
+  /** After one is thrown: one fewer in hand, and none left means not ready. `null` = nothing to write. */
+  throwUpdate(item) {
+    const have = ReadyWeapon.inHandCount(item);
+    if (have === null) return null;
+    const left = Math.max(0, have - 1);
+    return left ? { 'system.readiedCount': left } : { 'system.readiedCount': 0, 'system.ready': false };
+  },
 };

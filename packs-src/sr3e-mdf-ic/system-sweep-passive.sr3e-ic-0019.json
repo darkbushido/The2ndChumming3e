@@ -13,7 +13,7 @@
       "memoryRequired": 100,
       "damage": "",
       "hostSecurityTier": "Blue",
-      "notes": "<p><strong>Passive countermeasure.</strong> Periodically scans for falsified marks and unauthorized users. Any detected access triggers Alert and raises Overwatch by 1. 100 Mp per instance.</p>",
+      "notes": "<p><strong>Passive countermeasure.</strong> Periodically scans for falsified marks and unauthorized users. Any detected access triggers Alert and raises Overwatch by 1. 100 Mp per instance.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.25): Passive countermeasure (Scrambler IC), Rating 4, 100 Mp — it watches for intruders and raises Overwatch rather than attacking (MDF p.25).</p><p><strong>In this system:</strong> Automated: an IC actor with its own initiative by security tier (Ivory: Rating + 0d6, Blue +1d6, Green +2d6, Orange +3d6, Red and Black +4d6); its Firewall is the host's Security Threshold; stock it on a host sheet. Gray and Black IC raise a Mainframe Support warning on a host that lacks it. By hand: the attack and what it does to the intruder.</p></div>",
       "woundValue": 0,
       "bookPage": "matrix-defragged.25"
     },

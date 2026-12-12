@@ -21,14 +21,16 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { AMMO_TYPE_COLOR, BULLET_ICONS, ammoVariant } from '../scripts/data/item-icons.mjs';
+import { AMMO_TYPE_COLOR, BULLET_ICONS, ammoVariant, MOUNT_KINDS, mountedVariant, mountableIcons } from '../scripts/data/item-icons.mjs';
+import { SPELL_KINDS, SPELL_TYPES, MANIPULATION_SUBKINDS } from '../scripts/data/spell-icons.mjs';
+import { DRONE_MOVES, VEHICLE_CLASSES } from '../scripts/data/vehicle-icons.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT = join(ROOT, 'styles', 'icons');
 
 /* ── The style ─────────────────────────────────────────────────────────────────────────────── */
 
-export const NEON = { ammo: '#ff962d', money: '#ff962d', tech: '#78f0ff', magic: '#c38bff', medical: '#5dffa0', boom: '#ff962d', armor: '#8fb4ff', melee: '#ff5d6c' };
+export const NEON = { ammo: '#ff962d', money: '#ff962d', tech: '#78f0ff', magic: '#c38bff', medical: '#5dffa0', boom: '#ff962d', armor: '#8fb4ff', melee: '#ff5d6c', bio: '#ff7aa8', drug: '#b8ff4a' };
 export const BODY = '#35363b', RIM = '#64656a', HOLE = '#131416';
 export const GRID = Array.from({ length: 7 }, (_, i) => 16 * (i + 1)).map(p => `M${p} 0V128M0 ${p}H128`).join('');
 
@@ -63,19 +65,29 @@ ${body.trim()}
 /* ── Ammunition pieces ─────────────────────────────────────────────────────────────────────── */
 
 const A = NEON.ammo;
+/*
+ * The bullet's TIP is the only part an ammunition type colours (TODO 331). These two markers stand where a
+ * tip's paint goes; `paintTips` resolves them. DARK is the plain jacketed bullet of a loose pistol/rifle
+ * round, ORANGE the glowing tip of the box, the magazines and the shells.
+ */
+const DARK_TIP = ' {{tip-dark}}', ORANGE_TIP = ' {{tip-orange}}';
+const paintTips = (text, color) => text
+  .replaceAll(DARK_TIP, color ? ` ${lit(color)}` : '')
+  .replaceAll(ORANGE_TIP, ` ${lit(color ?? A)}`);
 /** A straight-walled round (pistol, SMG): bullet `bh` tall on a case `ch` tall, bottom at `y`. */
 const round = (x, y, w, ch, bh) =>
   `<rect x="${x}" y="${y - ch}" width="${w}" height="${ch}" ${lit(A)}/>
-<path d="M${x} ${y - ch} V${y - ch - bh * 0.45} Q${x} ${y - ch - bh} ${x + w / 2} ${y - ch - bh} Q${x + w} ${y - ch - bh} ${x + w} ${y - ch - bh * 0.45} V${y - ch} Z"/>
+<path d="M${x} ${y - ch} V${y - ch - bh * 0.45} Q${x} ${y - ch - bh} ${x + w / 2} ${y - ch - bh} Q${x + w} ${y - ch - bh} ${x + w} ${y - ch - bh * 0.45} V${y - ch} Z"${DARK_TIP}/>
 <rect x="${x - 1}" y="${y - 4}" width="${w + 2}" height="4" ${hole}/>`;
 /** A bottlenecked rifle round, bottom at `y`. */
 const rifleRound = (x, y) =>
   `<path d="M${x} ${y} V${y - 42} L${x + 4} ${y - 50} V${y - 54} H${x + 12} V${y - 50} L${x + 16} ${y - 42} V${y} Z" ${lit(A)}/>
-<path d="M${x + 4} ${y - 54} V${y - 62} Q${x + 8} ${y - 78} ${x + 12} ${y - 62} V${y - 54} Z"/>
+<path d="M${x + 4} ${y - 54} V${y - 62} Q${x + 8} ${y - 78} ${x + 12} ${y - 62} V${y - 54} Z"${DARK_TIP}/>
 <rect x="${x - 1}" y="${y - 4}" width="18" height="4" ${hole}/>`;
 /** A shotgun shell: glowing hull, dark brass head, crimp lines. */
 const shell = (x, y, w = 20) =>
   `<rect x="${x}" y="${y - 58}" width="${w}" height="46" rx="3" ${lit(A)}/>
+<rect x="${x}" y="${y - 58}" width="${w}" height="14" rx="3"${ORANGE_TIP}/>
 <path d="M${x + 3} ${y - 52} H${x + w - 3}" stroke="${HOLE}" stroke-width="2" fill="none"/>
 <rect x="${x - 1}" y="${y - 14}" width="${w + 2}" height="14" rx="1"/>`;
 /** A box magazine at (x, y) w × h, tilted `tilt`°, with the top round showing. */
@@ -84,7 +96,7 @@ const mag = (x, y, w, h, tilt = 0, top = '') =>
 <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3"/>
 <rect x="${x - 3}" y="${y + h - 8}" width="${w + 6}" height="10" rx="2"/>
 ${[0.35, 0.55, 0.75].map(f => `<circle cx="${x + w / 2}" cy="${y + h * f}" r="2.5" ${hole}/>`).join('')}
-${top || `<path d="M${x + 4} ${y} V${y - 6} Q${x + w / 2} ${y - 18} ${x + w - 4} ${y - 6} V${y} Z" ${lit(A)}/>`}
+${top || `<path d="M${x + 4} ${y} V${y - 6} Q${x + w / 2} ${y - 18} ${x + w - 4} ${y - 6} V${y} Z"${ORANGE_TIP}/>`}
 </g>`;
 
 /* ── The icons ─────────────────────────────────────────────────────────────────────────────── */
@@ -94,7 +106,7 @@ export const ICONS = {
   'ammo-rounds': [A, `
 <rect x="22" y="62" width="84" height="38" rx="3"/>
 <rect x="18" y="56" width="92" height="10" rx="2"/>
-${[30, 48, 66, 84].map(x => `<path d="M${x} 56 V46 Q${x + 7} 30 ${x + 14} 46 V56 Z" ${lit(A)}/>`).join('')}
+${[30, 48, 66, 84].map(x => `<path d="M${x} 56 V46 Q${x + 7} 30 ${x + 14} 46 V56 Z"${ORANGE_TIP}/>`).join('')}
 <rect x="40" y="74" width="48" height="14" rx="2" ${hole}/>
 ${caption('rounds')}`],
   'ammo-rounds-pistol': [A, `${[34, 57, 80].map(x => round(x, 96, 14, 24, 18)).join('')}${caption('pistol')}`],
@@ -110,10 +122,10 @@ ${caption('rounds')}`],
 <path d="M44 26 H70 Q74 66 94 94 L72 106 Q50 70 44 26 Z"/>
 <path d="M68 104 L96 90 L100 98 L72 112 Z"/>
 ${[[56, 46], [62, 64], [71, 82]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.5" ${hole}/>`).join('')}
-<path d="M48 26 V20 Q57 6 66 20 V26 Z" ${lit(A)}/>
+<path d="M48 26 V20 Q57 6 66 20 V26 Z"${ORANGE_TIP}/>
 ${caption('rifle')}`],
   'ammo-mag-shotgun': [A, `${mag(44, 36, 40, 64, 0,
-    `<rect x="46" y="24" width="36" height="12" rx="3" ${lit(A)}/><rect x="42" y="24" width="8" height="12" rx="1"/>`)}${caption('shotgun')}`],
+    `<rect x="46" y="24" width="36" height="12" rx="3" ${lit(A)}/><rect x="70" y="24" width="12" height="12" rx="3"${ORANGE_TIP}/><rect x="42" y="24" width="8" height="12" rx="1"/>`)}${caption('shotgun')}`],
 
   /* Ammunition — everything that is not a bullet */
   'ammo-belt': [A, `
@@ -383,7 +395,13 @@ const sportRifle = tilt(-24, `<path d="M4 60 L36 53 Q43 51 50 55 V66 H44 Q40 74 
 <path d="M54 47 V52 M74 47 V52" stroke="${RIM}" stroke-width="3" fill="none"/>
 ${bare('M58 66 V72 Q58 76 64 76 H70 V68')}${glow('M94 42.5 v0', A, 5)}${glow('M46 43 H80', A, 1.5)}`);
 /** An anti-materiel rifle: long, level, open stock, ventilated shroud, big scope and muzzle brake. */
-const sniper = `<path d="M4 46 H12 L40 48 V62 H33 L26 67 Q14 67 10 62 H4 Z"/>${bare('M14 52 L32 54 L26 62 L16 60 Z')}
+/**
+ * An anti-materiel rifle: long, level, ventilated shroud, big scope and muzzle brake. Stock redrawn (TODO 354): a skeleton
+ * thumbhole stock with a raised cheek piece, a butt pad and a rear monopod.
+ */
+const sniper = `<path d="M2 40 H8 Q12 40 12 44 V66 Q12 70 8 70 H2 Z"/><path d="M10 42 H40 V62 H34 L28 68 Q20 70 16 64 L10 66 Z"/>
+<path d="M16 48 H30 L26 58 H18 Z" ${hole}/><rect x="16" y="35" width="22" height="7" rx="3"/>
+<path d="M20 70 V82" stroke="${RIM}" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="15" y="82" width="10" height="4" rx="1"/>
 <rect x="38" y="44" width="44" height="19" rx="2"/>${rule('M44 50 H62', 2)}
 <rect x="80" y="46" width="26" height="13" rx="1"/>${[86, 92, 98].map(x => dot(x, 52.5, 2)).join('')}
 <rect x="104" y="50" width="12" height="4"/>
@@ -394,26 +412,42 @@ const sniper = `<path d="M4 46 H12 L40 48 V62 H33 L26 67 Q14 67 10 62 H4 Z"/>${b
 <path d="M46 63 H60 L54 84 H42 Z"/>${bare('M60 63 V70 Q60 74 54 74')}
 <rect x="62" y="63" width="18" height="20" rx="2"/>${rule('M66 68 H76 M66 73 H76 M66 78 H76', 1.5)}
 <path d="M92 59 L84 92 M100 59 L110 92" stroke="${RIM}" stroke-width="3" fill="none" stroke-linecap="round"/>
-${glow('M96 33 v0', A, 5)}${glow('M44 55 H74', A, 1.8)}`;
-const shotgun = `<path d="M4 54 L32 50 H46 V64 H30 L14 82 L4 74 Z"/>
+${glow('M96 33 v0', A, 5)}${glow('M44 55 H74', A, 1.8)}`;const shotgun = `<path d="M4 54 L32 50 H46 V64 H30 L14 82 L4 74 Z"/>
 <rect x="44" y="48" width="36" height="14" rx="2"/>
 <rect x="78" y="48" width="40" height="7" rx="1"/><rect x="78" y="56" width="36" height="6" rx="1"/>
 <rect x="68" y="62" width="30" height="10" rx="4"/>${rule('M74 65 V70 M80 65 V70 M86 65 V70 M92 65 V70', 1.5)}
 <path d="M48 62 H58 L54 80 H44 Z"/>${bare('M58 62 V68 Q58 72 64 72')}
 ${dot(117, 51.5, 1.6)}${glow('M50 55 H74', A, 2)}`;
-const lmg = `<path d="M4 50 L30 46 V60 H8 Q4 60 4 56 Z"/>
-<rect x="28" y="42" width="54" height="20" rx="3"/>
-<rect x="80" y="46" width="32" height="8" rx="1"/><rect x="110" y="44" width="8" height="12" rx="1"/><rect x="60" y="36" width="20" height="6"/>
-<path d="M44 62 H56 L52 78 H40 Z"/><rect x="58" y="62" width="22" height="26" rx="3"/>${rule('M62 68 H76 M62 74 H76 M62 80 H76', 1.5)}
-<path d="M92 54 L82 90 M98 54 L108 90" stroke="${RIM}" stroke-width="3" fill="none" stroke-linecap="round"/>${glow('M34 50 H74', A, 2)}`;
-const heavyMG = `<rect x="12" y="44" width="22" height="10" rx="3"/>
-<rect x="32" y="40" width="46" height="24" rx="3"/>
-<rect x="76" y="46" width="42" height="8" rx="1"/><rect x="112" y="43" width="6" height="14" rx="1"/>
-<rect x="44" y="34" width="20" height="6"/>
-<path d="M52 64 L36 102 M60 64 V102 M70 64 L86 102" stroke="${RIM}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<rect x="72" y="70" width="26" height="22" rx="3"/>${glow('M78 76 H92 M78 82 H92 M78 88 H92', A, 2)}
-<path d="M78 64 Q84 68 84 72" stroke="${A}" stroke-width="3" fill="none" filter="url(#neon)"/>`;
-const minigun = `<rect x="8" y="42" width="34" height="30" rx="6"/>
+/** A light MG (TODO 354): a box magazine under the receiver, carry handle, perforated barrel jacket, bipod splayed down, full stock. */
+const lmg = `<path d="M4 46 Q4 42 8 42 H26 V64 L12 72 Q4 72 4 66 Z"/>${rule('M8 50 H22', 1.5)}
+<path d="M24 40 H76 V62 H24 Z"/><path d="M40 40 V30 H66 V40" fill="none" stroke="${RIM}" stroke-width="4" stroke-linejoin="round"/>
+<rect x="74" y="43" width="32" height="13" rx="3"/>${[79, 85, 91, 97].map(x => dot(x, 49.5, 2)).join('')}
+<rect x="104" y="47" width="14" height="5" rx="1"/><path d="M116 44 H124 V55 H116 Z"/>
+<rect x="44" y="62" width="30" height="26" rx="3"/>${rule('M48 68 H70 M48 74 H70 M48 80 H70', 1.5)}
+<path d="M30 62 H42 L38 84 H26 Z"/>${bare('M42 62 V69 Q42 73 46 73')}
+<path d="M98 56 L86 96 M100 56 L114 96" stroke="${RIM}" stroke-width="4" fill="none" stroke-linecap="round"/>
+${glow('M30 51 H72', A, 2.2)}<path d="M56 88 Q60 96 54 102" ${line(A, 2.5)}/>`;/** A belt-fed MG on a tripod: long finned barrel, feed cover, belt hanging into a box. Redrawn for TODO 181. */
+const heavyMG = `<path d="M6 44 Q6 40 10 40 H18 V60 H10 Q6 60 6 56 Z"/><rect x="16" y="46" width="8" height="8"/>
+<rect x="22" y="38" width="44" height="24" rx="3"/><rect x="28" y="32" width="32" height="6" rx="2"/>
+<rect x="64" y="44" width="34" height="12" rx="2"/>${[70, 76, 82, 88, 94].map(x => rule(`M${x} 45 V55`, 1.5)).join('')}
+<rect x="96" y="47" width="22" height="6" rx="1"/><rect x="114" y="43" width="8" height="14" rx="1"/>
+<path d="M58 62 L40 104 M58 62 V104 M58 62 L80 104" stroke="${RIM}" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="18" y="74" width="26" height="22" rx="3"/>
+<path d="M30 62 Q22 66 30 74" ${line(A, 3)}/>${glow('M28 50 H60', A, 2)}`;
+/**
+ * A carbine (TODO 181, redrawn after the maintainer's §118 note): unmistakably a SHORT RIFLE — a full adjustable stock on
+ * a buffer tube, a receiver with a top rail and red-dot sight, a curved rifle magazine, a vented handguard and a short
+ * barrel ending in a flash hider. Bigger and more detailed than the old outline so it reads at list size.
+ */
+const carbine = `<rect x="22" y="50" width="16" height="6" rx="2"/>
+<path d="M4 44 Q4 40 8 40 H24 V66 L10 74 Q4 74 4 68 Z"/>${rule('M8 48 H20 M8 56 H20', 1.5)}
+<path d="M36 40 H82 V60 H36 Z"/><rect x="40" y="35" width="38" height="5" rx="1"/>${rule('M44 36 V39 M50 36 V39 M56 36 V39 M62 36 V39 M68 36 V39 M74 36 V39', 1.2)}
+<rect x="50" y="22" width="18" height="13" rx="3"/><circle cx="59" cy="28.5" r="3.5" ${lit(B)}/>
+<rect x="80" y="42" width="24" height="14" rx="3"/>${[85, 91, 97].map(x => `<rect x="${x}" y="45" width="3" height="8" rx="1" ${hole}/>`).join('')}
+<rect x="102" y="46" width="10" height="5" rx="1"/><path d="M110 43 H122 V54 H110 Z"/>${rule('M114 45 V52 M118 45 V52', 1.5)}
+<path d="M56 60 H70 Q72 78 82 92 L70 98 Q58 82 56 60 Z"/>${rule('M62 66 Q64 78 70 88', 1.5)}
+<path d="M40 60 H52 L46 84 Q45 88 41 88 H34 Q31 88 32 84 Z"/>${bare('M52 60 V68 Q52 73 58 73')}
+${glow('M40 50 H78', A, 2.2)}`;const minigun = `<rect x="8" y="42" width="34" height="30" rx="6"/>
 ${[45, 55, 65].map(y => `<rect x="40" y="${y - 3.5}" width="76" height="7" rx="2.5"/>`).join('')}
 <rect x="62" y="40" width="7" height="34"/><rect x="98" y="40" width="7" height="34"/>
 <path d="M18 72 L14 96 H30 L34 72 Z"/>${bare('M20 42 V30 H44')}
@@ -434,12 +468,13 @@ const missile = `<rect x="14" y="40" width="80" height="24" rx="5"/>
 <path d="M92 42 H108 Q120 52 108 62 H92 Z"/>${glow('M96 52 H112', B, 3)}
 <path d="M44 64 L38 90 H50 L56 64 Z"/><rect x="58" y="32" width="16" height="8" rx="2"/>
 ${glow('M10 48 L2 44 M10 56 L2 60', B, 3)}`;
-const laser = `<path d="M6 56 L32 50 H48 V62 H34 L16 78 L6 70 Z"/>
-<rect x="46" y="46" width="46" height="18" rx="3"/>
-<rect x="90" y="51" width="18" height="8" rx="2"/><circle cx="110" cy="55" r="5"/>${glow('M112 55 H124', T, 3)}
-<rect x="52" y="40" width="28" height="6"/>${glow('M54 55 H84', T, 2)}
-<path d="M54 64 H64 L60 82 H52 Z"/>`;
-const taser = `${pistol(0.88, { c: T })}${glow('M98 42 l14 -8 M98 54 l14 8 M98 48 h18', T, 2.5)}`;
+/** A laser rifle (TODO 354): a bullpup body with a power cell behind the grip, cooling fins, a coil and a glowing lens. */
+const laser = `<path d="M4 50 Q4 44 10 44 H40 V70 H14 Q4 70 4 62 Z"/><rect x="10" y="50" width="22" height="14" rx="3" ${lit(T)}/>${rule('M16 52 V62 M22 52 V62 M28 52 V62', 1.5)}
+<path d="M38 40 H96 Q100 40 100 44 V62 H38 Z"/>${[46, 52, 58, 64, 70].map(x => `<rect x="${x}" y="34" width="3" height="6" rx="1"/>`).join('')}
+<rect x="96" y="44" width="16" height="16" rx="3"/>${[100, 104, 108].map(x => glow(`M${x} 44 V60`, T, 1.5)).join('')}
+<circle cx="116" cy="52" r="7"/><circle cx="116" cy="52" r="4" ${lit(T)}/>${glow('M120 52 H127', T, 3)}
+<path d="M56 62 H70 L64 86 Q63 90 59 90 H52 Q48 90 49 86 Z"/>${bare('M70 62 V70 Q70 74 76 74 H82 V62')}
+<rect x="54" y="26" width="26" height="8" rx="3"/>${glow('M42 50 H92', T, 2)}`;const taser = `${pistol(0.88, { c: T })}${glow('M98 42 l14 -8 M98 54 l14 8 M98 48 h18', T, 2.5)}`;
 const flamer = `<rect x="10" y="38" width="22" height="54" rx="10"/><rect x="36" y="38" width="22" height="54" rx="10"/>
 <path d="M56 52 H72 V62 H56 Z"/><rect x="70" y="54" width="34" height="8" rx="2"/>
 <path d="M102 58 Q112 40 124 58 Q112 76 102 58 Z" fill="${B}" stroke="none" filter="url(#neon)" opacity="0.9"/>
@@ -447,13 +482,26 @@ const flamer = `<rect x="10" y="38" width="22" height="54" rx="10"/><rect x="36"
 const dartGun = `<path d="M6 52 L18 44 V60 Z"/><rect x="18" y="48" width="70" height="8" rx="2"/><rect x="86" y="50" width="30" height="4"/>
 <path d="M116 52 l8 -4 v8 z"/><path d="M40 56 H52 L48 80 H40 Z"/>${glow('M118 52 h6', A, 3)}`;
 
+/**
+ * A very heavy pistol (TODO 181, redrawn): a BIG-BORE REVOLVER — a massive ribbed barrel with a wide muzzle, a fluted
+ * cylinder, a spur hammer and a chunky grip leaning back. Nothing else in the set has a cylinder, so it cannot be misread.
+ */
+const heavyRevolver = `<path d="M54 36 H118 Q122 36 122 40 V56 Q122 60 118 60 H54 Z"/><rect x="58" y="30" width="60" height="6" rx="2"/>
+${rule('M62 33 H114', 1.5)}<circle cx="116" cy="48" r="5.5" ${hole}/><rect x="112" y="24" width="5" height="7" rx="1"/>
+<path d="M30 34 H58 V66 H30 Z"/><rect x="28" y="36" width="32" height="28" rx="8"/>${rule('M32 44 H56 M32 50 H56 M32 56 H56', 2)}
+<path d="M26 36 L20 28 L25 25 L32 34 Z"/><path d="M22 34 H30 V64 H22 Z"/>
+<path d="M22 62 H44 L40 100 Q39 106 32 106 H14 Q8 106 9 99 Z"/>${rule('M16 70 L36 70 M15 80 L35 80 M14 90 L34 90', 1.5)}
+${bare('M44 64 V73 Q44 79 50 79 H58 V64')}${glow('M62 48 H108', A, 2.5)}<circle cx="44" cy="50" r="3" ${lit(A)}/>`;
+
 export const FIREARM_ICONS = {
   'firearm-pistol-holdout': [A, `${pistol(0.74)}${caption('hold-out pistol')}`],
   'firearm-pistol-light': [A, `${pistol(0.88)}${caption('light pistol')}`],
   'firearm-pistol-heavy': [A, `${pistol(1.0, { len: 8 })}${caption('heavy pistol')}`],
+  'firearm-pistol-very-heavy': [A, `${heavyRevolver}${caption('very heavy pistol')}`],
   'firearm-machine-pistol': [A, `${machinePistol}${caption('machine pistol')}`],
   'firearm-smg': [A, `${smg}${caption('smg')}`],
   'firearm-assault-rifle': [A, `${assaultRifle}${caption('assault rifle')}`],
+  'firearm-carbine': [A, `${carbine}${caption('carbine')}`],
   'firearm-sporting-rifle': [A, `${sportRifle}${caption('sporting rifle')}`],
   'firearm-sniper-rifle': [A, `${sniper}${caption('sniper rifle')}`],
   'firearm-shotgun': [A, `${shotgun}${caption('shotgun')}`],
@@ -587,14 +635,240 @@ export const WEAPON_ICONS = {
   'vehicle-weapon-arm': [M, `${fit(.86, vArm)}${caption('mechanical arm')}`],
 };
 
+/* ── Mount badges (TODO 332) ─────────────────────────────────────────────────────────────────
+ * A small top-right plate on a weapon's own icon, and the mount named in its caption. ORIGINAL drawings:
+ * fixed — a bolted bracket; pintle — a post with a fork; ring — a ring; turret — a dome with a barrel. */
+const plate = n => `<rect x="94" y="10" width="26" height="26" rx="5" fill="#1b1c1f" stroke="${n}" stroke-width="1.5" filter="url(#neon)"/>`;
+export const MOUNT_BADGES = {
+  fixed: n => `${plate(n)}<rect x="100" y="17" width="14" height="12" rx="1" fill="${BODY}" stroke="${n}" stroke-width="1.5"/><circle cx="103" cy="20" r="1.4" fill="${n}" stroke="none"/><circle cx="111" cy="20" r="1.4" fill="${n}" stroke="none"/><circle cx="103" cy="26" r="1.4" fill="${n}" stroke="none"/><circle cx="111" cy="26" r="1.4" fill="${n}" stroke="none"/>`,
+  pintle: n => `${plate(n)}<path d="M107 32 V22 M101 16 L107 22 L113 16" fill="none" stroke="${n}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  ring: n => `${plate(n)}<circle cx="107" cy="23" r="7" fill="none" stroke="${n}" stroke-width="2.4"/>`,
+  turret: n => `${plate(n)}<path d="M98 30 A9 9 0 0 1 116 30 Z" fill="${BODY}" stroke="${n}" stroke-width="1.5"/><path d="M110 23 L118 16" stroke="${n}" stroke-width="2.4" stroke-linecap="round"/>`,
+};
+/** A weapon icon with its mount: the badge on top and `caption · mount` (squeezed to fit when long). */
+export function mounted([neon, body], mount) {
+  const withCaption = body.replace(/(<text [^>]*?)>([^<]*)<\/text>/, (_, open, text) => {
+    const full = `${text} · ${mount}`;
+    return `${open}${full.length > 18 ? ' textLength="116" lengthAdjust="spacingAndGlyphs"' : ''}>${full}</text>`;
+  });
+  return [neon, `${withCaption}
+</g><g>${MOUNT_BADGES[mount](neon)}`];
+}
+
+/* ── Cyberware and bioware (TODO 185): the implant itself ───────────────────────────────────── */
+
+const C = NEON.tech, P = NEON.bio;
+/** An almond eye with an iris: the cyber one has a ringed lens, the bio one a slit pupil. */
+const eyeShape = `<path d="M10 60 Q64 14 118 60 Q64 106 10 60 Z"/>`;
+const cyEye = `${eyeShape}<circle cx="64" cy="60" r="24" ${hole}/><circle cx="64" cy="60" r="22" ${line(C, 3)}/>
+<circle cx="64" cy="60" r="12" fill="none" stroke="${RIM}" stroke-width="2"/><circle cx="64" cy="60" r="6" ${lit(C)}/>
+${rule('M42 60 H52 M76 60 H86 M64 38 V48 M64 72 V82', 1.5)}${glow('M118 60 H126 M10 60 H2', C, 2)}`;
+const cyEar = `<path d="M56 14 Q104 10 106 54 Q106 76 90 86 Q80 94 78 104 Q74 116 58 112 Q44 106 50 92 Q56 82 66 76 Q80 66 80 52 Q80 38 66 36 Q54 36 52 48 Q50 56 42 56 Q34 54 36 42 Q40 16 56 14 Z"/>
+<circle cx="66" cy="52" r="5" ${hole}/>${glow('M58 24 Q94 22 94 54 Q94 70 80 80', C, 2.5)}
+${glow('M28 50 Q22 64 28 78 M16 44 Q8 64 16 84', C, 2.5)}`;
+const cyArm = `${limb('M28 22 L44 64', 16)}${limb('M44 64 L94 80', 14)}
+<circle cx="28" cy="22" r="13"/><circle cx="28" cy="22" r="4" ${hole}/><circle cx="44" cy="64" r="11"/><circle cx="44" cy="64" r="4" ${hole}/>
+<path d="M92 70 H110 Q118 72 118 80 V88 Q118 94 110 94 H92 Z"/>${rule('M100 74 H116 M100 82 H116 M100 90 H116', 1.5)}
+${glow('M54 70 L88 80', C, 2.5)}${glow('M32 32 L42 56', C, 2)}`;
+const cyLeg = `<circle cx="56" cy="16" r="11"/>${limb('M56 18 L62 58', 16)}${limb('M62 62 L58 96', 13)}
+<circle cx="62" cy="60" r="10"/><circle cx="62" cy="60" r="4" ${hole}/><circle cx="56" cy="16" r="4" ${hole}/>
+<path d="M48 94 H84 Q92 94 92 102 V106 H48 Z"/>${glow('M64 68 L60 90', C, 2.5)}${glow('M58 26 L61 50', C, 2)}`;
+const cySkull = `<path d="M64 12 Q102 12 104 50 Q104 66 92 72 V86 H36 V72 Q24 66 24 50 Q26 12 64 12 Z"/>
+<ellipse cx="49" cy="54" rx="10" ry="9" ${hole}/><ellipse cx="79" cy="54" rx="10" ry="9" ${hole}/><path d="M64 62 L58 74 H70 Z" ${hole}/>
+<rect x="40" y="84" width="48" height="16" rx="4"/>${rule('M48 86 V98 M56 86 V98 M64 86 V98 M72 86 V98 M80 86 V98', 1.5)}
+${glow('M64 14 V30 H84 V40', C, 2.5)}<circle cx="79" cy="54" r="3" ${lit(C)}/>`;
+const cyJack = `<circle cx="56" cy="54" r="36"/><circle cx="56" cy="54" r="22" ${hole}/><circle cx="56" cy="54" r="22" ${line(C, 3)}/>
+${[0, 1, 2, 3, 4, 5].map(i => { const a = i * Math.PI / 3; return dot((56 + 12 * Math.cos(a)).toFixed(1), (54 + 12 * Math.sin(a)).toFixed(1), 2.4); }).join('')}
+<circle cx="56" cy="54" r="4" ${lit(C)}/>${limb('M88 74 Q106 86 116 104', 7)}<rect x="80" y="64" width="16" height="16" rx="3" transform="rotate(30 88 72)"/>
+${glow('M100 84 Q110 92 116 104', C, 2)}`;
+const cySpine = `${glow('M90 12 Q100 58 90 104', C, 2.5)}
+${[0, 1, 2, 3, 4, 5].map(i => { const y = 14 + i * 15; return `<path d="M42 ${y + 4} L30 ${y + 6} V${y + 9} L42 ${y + 9} Z M86 ${y + 4} L98 ${y + 6} V${y + 9} L86 ${y + 9} Z"/><rect x="44" y="${y}" width="40" height="12" rx="5"/><circle cx="64" cy="${y + 6}" r="2.6" ${lit(C)}/>${glow(`M84 ${y + 6} H${90 + (i === 0 || i === 5 ? 2 : 6)}`, C, 1.5)}`; }).join('')}`;
+const cyTorso = `<path d="M30 16 H98 L106 40 L96 102 H32 L22 40 Z"/>
+${rule('M38 48 Q50 54 58 48 M70 48 Q78 54 90 48 M38 62 Q50 68 58 62 M70 62 Q78 68 90 62 M40 76 Q50 82 58 76 M70 76 Q78 82 88 76', 1.5)}
+<rect x="58" y="24" width="12" height="72" rx="3"/>${glow('M64 28 V92', C, 2.5)}${glow('M30 16 H98', C, 2)}`;
+const cyComm = `<rect x="34" y="40" width="60" height="50" rx="10"/><rect x="44" y="50" width="40" height="22" rx="3" ${hole}/>
+${glow('M50 61 L56 55 L62 67 L68 55 L74 67 L78 61', C, 2)}${limb('M80 40 V20', 4)}<circle cx="80" cy="18" r="4" ${lit(C)}/>
+${glow('M94 22 Q102 30 94 38 M100 14 Q114 30 100 46', C, 2.5)}${rule('M46 80 H82', 2)}`;
+
+const bioMuscle = `<rect x="52" y="8" width="24" height="10" rx="4"/><rect x="52" y="98" width="24" height="10" rx="4"/>
+<path d="M64 16 C96 38 96 78 64 100 C32 78 32 38 64 16 Z"/>
+${glow('M64 20 C86 42 86 76 64 96 M64 20 C42 42 42 76 64 96 M64 20 C75 42 75 76 64 96 M64 20 C53 42 53 76 64 96', P, 1.8)}
+${glow('M64 20 V96', P, 1.8)}`;
+const bioHeart = `${limb('M56 36 V14', 9)}${limb('M72 36 Q74 16 92 16', 9)}${limb('M44 42 Q34 26 24 24', 7)}
+<path d="M64 104 C30 86 20 62 28 44 C36 28 56 30 64 46 C72 30 92 28 100 44 C108 62 98 86 64 104 Z"/>
+${glow('M50 52 Q58 72 64 94 M86 54 Q78 72 70 88', P, 2.5)}<circle cx="64" cy="58" r="4" ${lit(P)}/>`;
+const bioLung = `${limb('M64 8 V36', 9)}${limb('M64 36 L50 48', 6)}${limb('M64 36 L78 48', 6)}
+<path d="M56 34 Q28 32 22 70 Q20 102 40 102 Q58 100 58 80 Z"/><path d="M72 34 Q100 32 106 70 Q108 102 88 102 Q70 100 70 80 Z"/>
+${glow('M52 48 L42 62 M42 62 L34 80 M42 62 L48 84 M76 48 L86 62 M86 62 L94 80 M86 62 L80 84', P, 2)}${rule('M64 12 V32', 1.5)}`;
+const bioLiver = `<path d="M14 50 Q26 24 70 26 Q110 28 114 44 Q112 62 86 74 Q58 90 38 84 Q16 76 14 50 Z"/>
+<ellipse cx="52" cy="84" rx="8" ry="11" transform="rotate(-20 52 84)"/>${rule('M72 28 Q68 56 60 82', 2)}
+${glow('M28 56 Q56 48 98 42 M56 50 Q62 64 58 78', P, 2.5)}<circle cx="56" cy="50" r="3.5" ${lit(P)}/>`;
+const bioKidney = `<path d="M58 16 Q24 16 24 60 Q24 104 58 104 Q80 104 78 86 Q70 74 74 60 Q70 46 78 34 Q80 16 58 16 Z"/>
+${limb('M76 60 Q94 64 96 110', 5)}<path d="M66 50 Q58 60 66 70 Q74 66 74 60 Q74 54 66 50 Z" ${hole}/>
+${glow('M46 30 Q34 60 46 90', P, 2.5)}${glow('M66 52 Q62 60 66 68 M74 60 Q86 62 90 74', P, 2)}`;
+const bioBrain = `${limb('M70 86 L78 108', 9)}
+<path d="M64 20 Q102 18 108 54 Q110 80 84 88 Q74 96 64 90 Q54 96 44 88 Q18 80 20 54 Q26 18 64 20 Z"/>
+${rule('M64 22 V88', 2)}
+${glow('M30 50 Q40 40 50 50 Q56 58 48 66 M34 74 Q44 66 54 76 M44 30 Q54 34 52 42 M98 50 Q88 40 78 50 Q72 58 80 66 M94 74 Q84 66 74 76 M84 30 Q74 34 76 42', P, 2.2)}`;
+const bioGland = `<circle cx="50" cy="48" r="19"/><circle cx="78" cy="44" r="17"/><circle cx="64" cy="68" r="19"/>
+${limb('M64 86 V96', 6)}<path d="M64 94 Q73 104 64 110 Q55 104 64 94 Z" ${lit(P)}/>
+${glow('M44 42 Q48 36 54 38 M74 38 Q78 34 84 36 M58 64 Q62 58 68 60', P, 2)}${rule('M56 56 Q62 62 70 58', 1.5)}`;
+const bioEye = `${eyeShape}<circle cx="64" cy="60" r="22" ${lit(P)}/><circle cx="64" cy="60" r="18" fill="${BODY}" stroke="none"/>
+<ellipse cx="64" cy="60" rx="5" ry="16" ${hole}/>${glow('M14 56 Q64 30 114 56', P, 2)}${rule('M20 72 Q64 96 108 72', 1.5)}`;
+const bioSkin = `<path d="M12 42 Q28 34 44 42 Q60 50 76 42 Q92 34 116 42 V104 H12 Z"/>
+<path d="M12 62 Q30 56 48 62 Q66 68 84 62 Q100 56 116 62" fill="none" stroke="${HOLE}" stroke-width="2"/>
+${[[28, 82], [50, 88], [72, 80], [96, 88], [38, 96], [86, 98]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="${RIM}" stroke-width="2"/>`).join('')}
+${glow('M12 42 Q28 34 44 42 Q60 50 76 42 Q92 34 116 42', P, 3)}${glow('M36 40 L32 22 M68 46 L70 26 M98 38 L102 20', P, 1.8)}`;
+const helix = phase => Array.from({ length: 41 }, (_, i) => { const y = 10 + i * 2.4; return `${i ? 'L' : 'M'}${(64 + 26 * Math.sin(i / 40 * 3 * Math.PI + phase)).toFixed(1)} ${y.toFixed(1)}`; }).join(' ');
+const bioDna = `${Array.from({ length: 9 }, (_, k) => { const i = 2 + k * 4.5, y = 10 + i * 2.4, a = 64 + 26 * Math.sin(i / 40 * 3 * Math.PI), b = 64 + 26 * Math.sin(i / 40 * 3 * Math.PI + Math.PI); return `<rect x="${Math.min(a, b).toFixed(1)}" y="${(y - 2.5).toFixed(1)}" width="${Math.abs(a - b).toFixed(1)}" height="5" rx="2"/>`; }).join('')}
+${glow(helix(0), P, 3)}${glow(helix(Math.PI), P, 3)}`;
+
+export const IMPLANT_ICONS = {
+  'cyber-eye': [C, `${fit(.9, cyEye)}${caption('cybereye')}`],
+  'cyber-ear': [C, `${fit(.88, cyEar)}${caption('cyberear')}`],
+  'cyber-arm': [C, `${fit(.88, cyArm)}${caption('cyberarm')}`],
+  'cyber-leg': [C, `${fit(.88, cyLeg)}${caption('cyberleg')}`],
+  'cyber-skull': [C, `${fit(.88, cySkull)}${caption('headware')}`],
+  'cyber-datajack': [C, `${fit(.88, cyJack)}${caption('datajack')}`],
+  'cyber-spine': [C, `${fit(.88, cySpine)}${caption('wired reflexes')}`],
+  'cyber-torso': [C, `${fit(.86, cyTorso)}${caption('bodyware')}`],
+  'cyber-comm': [C, `${fit(.88, cyComm)}${caption('comms')}`],
+  'bio-muscle': [P, `${fit(.86, bioMuscle)}${caption('muscle')}`],
+  'bio-heart': [P, `${fit(.88, bioHeart)}${caption('heart')}`],
+  'bio-lung': [P, `${fit(.86, bioLung)}${caption('lungs')}`],
+  'bio-liver': [P, `${fit(.9, bioLiver)}${caption('liver')}`],
+  'bio-kidney': [P, `${fit(.86, bioKidney)}${caption('kidney')}`],
+  'bio-brain': [P, `${fit(.88, bioBrain)}${caption('brain')}`],
+  'bio-gland': [P, `${fit(.88, bioGland)}${caption('gland')}`],
+  'bio-eye': [P, `${fit(.9, bioEye)}${caption('bio eye')}`],
+  'bio-skin': [P, `${fit(.88, bioSkin)}${caption('skin')}`],
+  'bio-dna': [P, `${fit(.86, bioDna)}${caption('genetech')}`],
+};
+
+/* ── Drugs (TODO 180): how it is taken, or what it is ─────────────────────────────────────────── */
+
+const D = NEON.drug;
+const syringe = turn(-40, `<rect x="30" y="54" width="56" height="20" rx="3"/><rect x="34" y="58" width="34" height="12" rx="2" ${lit(D)}/>
+${rule('M44 56 V72 M54 56 V72 M64 56 V72', 1.5)}<rect x="22" y="50" width="8" height="28" rx="2"/><rect x="6" y="60" width="18" height="8" rx="2"/>
+<rect x="2" y="54" width="6" height="20" rx="2"/><path d="M86 60 H96 V68 H86 Z"/><path d="M96 63 H122 V65 H96 Z"/>`);
+const pills = `<rect x="18" y="38" width="56" height="26" rx="13" transform="rotate(-30 46 51)"/>
+<path d="M46 38 V64" transform="rotate(-30 46 51)" stroke="${HOLE}" stroke-width="2" fill="none"/>
+<rect x="46" y="38" width="28" height="26" rx="13" transform="rotate(-30 46 51)" ${lit(D)} opacity="0.85"/>
+<circle cx="84" cy="76" r="18"/>${rule('M72 76 H96', 2)}<circle cx="50" cy="92" r="11"/><circle cx="50" cy="92" r="5" ${lit(D)}/>`;
+const inhaler = `<path d="M40 24 H72 Q78 24 78 30 V88 H40 Z"/><rect x="46" y="14" width="26" height="12" rx="3" ${lit(D)}/>
+<path d="M40 76 H24 Q16 76 16 84 V96 Q16 102 24 102 H78 V88 H40 Z"/><rect x="10" y="82" width="8" height="14" rx="2"/>
+${rule('M48 40 H70 M48 50 H70', 1.5)}${glow('M8 76 Q2 66 10 58 M4 90 Q-4 80 4 70', D, 2)}`;
+const patch = `<rect x="22" y="22" width="84" height="84" rx="18" transform="rotate(12 64 64)"/>
+<rect x="42" y="42" width="44" height="44" rx="10" transform="rotate(12 64 64)" ${lit(D)} opacity="0.85"/>
+<rect x="50" y="50" width="28" height="28" rx="6" transform="rotate(12 64 64)"/>${rule('M30 40 L36 42 M92 96 L98 98', 2)}`;
+const gasCanister = `<rect x="38" y="38" width="44" height="66" rx="8"/><rect x="48" y="26" width="24" height="14" rx="2"/>
+<path d="M72 30 H88 Q94 30 94 36 V56" fill="none" stroke="${RIM}" stroke-width="5" stroke-linecap="round"/>
+${rule('M38 56 H82 M38 88 H82', 2)}<rect x="44" y="62" width="32" height="20" rx="2" ${lit(D)} opacity="0.7"/>
+${glow('M80 22 Q92 10 106 18 Q118 10 122 24 M86 34 Q100 28 112 36', D, 2.5)}`;
+const vial = (mark) => `<rect x="44" y="20" width="40" height="10" rx="2"/><path d="M48 30 H80 V96 Q80 108 64 108 Q48 108 48 96 Z"/>
+<path d="M50 62 H78 V96 Q78 106 64 106 Q50 106 50 96 Z" ${lit(D)} opacity="0.85"/>${mark}`;
+const biohazard = `${vial(`<circle cx="64" cy="84" r="12" fill="${BODY}" stroke="none"/>${[0, 120, 240].map(a => `<circle cx="64" cy="77" r="5" fill="none" stroke="${D}" stroke-width="2" transform="rotate(${a} 64 84)"/>`).join('')}<circle cx="64" cy="84" r="2.5" ${hole}/>`)}`;
+const poison = `${vial(`<circle cx="64" cy="80" r="10" fill="${BODY}" stroke="none"/><circle cx="60" cy="79" r="2.2" ${hole}/><circle cx="68" cy="79" r="2.2" ${hole}/><rect x="58" y="88" width="12" height="5" rx="1" fill="${BODY}" stroke="none"/>${rule('M61 89 V93 M64 89 V93 M67 89 V93', 1)}`)}`;
+
+export const DRUG_ICONS = {
+  'drug-syringe': [D, `${fit(.9, syringe)}${caption('injection')}`],
+  'drug-pill': [D, `${fit(.9, pills)}${caption('ingestion')}`],
+  'drug-inhaler': [D, `${fit(.9, inhaler)}${caption('inhalation')}`],
+  'drug-patch': [D, `${fit(.86, patch)}${caption('contact')}`],
+  'drug-gas': [D, `${fit(.88, gasCanister)}${caption('gas')}`],
+  'drug-pathogen': [D, `${fit(.9, biohazard)}${caption('pathogen')}`],
+  'drug-poison': [D, `${fit(.9, poison)}${caption('poison')}`],
+};
+
+/* ── Spells (TODO 186): a mystic circle — colour by category, glyph by sub-kind, ring by Mana/Physical ──── */
+
+export const SPELL_COLOR = { combat: '#ff5d6c', detection: '#78f0ff', health: '#5dffa0', illusion: '#c38bff', manipulation: '#ffb02d' };
+const spellGlyph = {
+  combat: c => glow('M70 34 L52 62 H68 L56 88', c, 3.5),
+  detection: c => `<path d="M38 60 Q64 36 90 60 Q64 84 38 60 Z" ${line(c, 3)}/><circle cx="64" cy="60" r="7" ${lit(c)}/>`,
+  health: c => glow('M64 40 V80 M44 60 H84', c, 5),
+  illusion: c => glow('M64 60 m0 0 a4 4 0 0 1 8 0 a8 8 0 0 1 -16 0 a12 12 0 0 1 24 0 a16 16 0 0 1 -32 0 a20 20 0 0 1 40 0', c, 2.5),
+  manipulation: c => `<path d="M64 38 L84 60 L64 82 L44 60 Z" ${line(c, 3)}/><circle cx="64" cy="60" r="4" ${lit(c)}/>`,
+  control: c => `${glow('M46 40 V58 M64 36 V54 M82 40 V58 M40 40 H88', c, 2.5)}<circle cx="46" cy="66" r="6" ${lit(c)}/><circle cx="64" cy="62" r="6" ${lit(c)}/><circle cx="82" cy="66" r="6" ${lit(c)}/>`,
+  elemental: c => `<path d="M64 34 Q80 52 76 68 Q72 82 64 84 Q52 82 50 70 Q48 58 58 50 Q58 62 64 64 Q70 54 64 34 Z" ${lit(c)}/>`,
+  telekinetic: c => glow('M64 50 V36 M58 42 L64 36 L70 42 M64 70 V84 M58 78 L64 84 L70 78 M54 60 H40 M46 54 L40 60 L46 66 M74 60 H88 M82 54 L88 60 L82 66', c, 2.8),
+  transformation: c => glow('M46 56 A18 18 0 0 1 80 50 M80 50 L82 40 M80 50 L70 48 M82 64 A18 18 0 0 1 48 70 M48 70 L46 80 M48 70 L58 72', c, 3),
+};
+const ringMana = c => `<circle cx="64" cy="60" r="38" fill="none" stroke="${c}" stroke-width="2.5" stroke-dasharray="14 5 3 5" filter="url(#neon)"/>
+${Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4, x = (64 + 44 * Math.cos(a)).toFixed(1), y = (60 + 44 * Math.sin(a)).toFixed(1); return `<circle cx="${x}" cy="${y}" r="2.2" ${lit(c)}/>`; }).join('')}`;
+const ringPhysical = c => `<circle cx="64" cy="60" r="40" ${line(c, 2.5)}/><circle cx="64" cy="60" r="34" fill="none" stroke="${c}" stroke-width="1.5" filter="url(#neon)"/>`;
+const spellCircle = (kind, type) => {
+  const c = SPELL_COLOR[MANIPULATION_SUBKINDS.includes(kind) ? 'manipulation' : kind];
+  return [c, `<circle cx="64" cy="60" r="46"/><circle cx="64" cy="60" r="31" ${hole}/>
+${type === 'mana' ? ringMana(c) : ringPhysical(c)}${spellGlyph[kind](c)}${caption(`${kind === 'transformation' ? 'transform' : kind} ${type === 'mana' ? '◦' : '•'}`)}`];
+};
+export const SPELL_ICONS = Object.fromEntries(SPELL_KINDS.flatMap(k => SPELL_TYPES.map(t => [`spell-${k}-${t}`, spellCircle(k, t)])));
+
+/* ── Drones and vehicle classes (TODO 183): a drone by how it moves, a vehicle by its class ────────── */
+
+const Q = NEON.tech;
+const wheel = (x, y, r = 9) => `<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${(r * 0.4).toFixed(1)}" ${hole}/>`;
+const sensor = (x, y, c = Q) => `<circle cx="${x}" cy="${y}" r="5" ${hole}/><circle cx="${x}" cy="${y}" r="3" ${lit(c)}/>`;
+const droneArt = {
+  rotor: `${[[30, 34], [98, 34], [30, 86], [98, 86]].map(([x, y]) => `${limb(`M64 60 L${x} ${y}`, 6)}<ellipse cx="${x}" cy="${y}" rx="20" ry="5" ${line(Q, 2)}/><circle cx="${x}" cy="${y}" r="5"/>`).join('')}
+<rect x="48" y="46" width="32" height="28" rx="8"/>${sensor(64, 60)}`,
+  fixedwing: `<path d="M10 62 L60 54 L60 40 L70 40 L72 54 L118 62 L72 68 L70 92 L84 98 V104 H50 V98 L60 92 L60 68 Z"/>
+<path d="M66 20 Q72 30 72 54 H60 Q60 30 66 20 Z"/>${glow('M16 62 H112', Q, 2)}${sensor(66, 34)}`,
+  hover: `<ellipse cx="64" cy="66" rx="48" ry="22"/><ellipse cx="64" cy="66" rx="36" ry="14" ${hole}/>
+<ellipse cx="64" cy="62" rx="22" ry="12"/>${sensor(64, 60)}${glow('M24 90 Q64 104 104 90', Q, 2.5)}`,
+  wheeled: `<rect x="22" y="48" width="84" height="30" rx="8"/><rect x="40" y="34" width="40" height="16" rx="4"/>${sensor(70, 42)}
+${wheel(38, 82, 12)}${wheel(90, 82, 12)}${glow('M26 62 H102', Q, 2)}`,
+  tracked: `<rect x="16" y="76" width="96" height="24" rx="12"/>${[30, 48, 64, 80, 98].map(x => wheel(x, 88, 6)).join('')}
+<rect x="30" y="50" width="68" height="26" rx="5"/><rect x="52" y="36" width="44" height="10" rx="3"/>${sensor(46, 62)}${glow('M18 76 H110', Q, 2)}`,
+  walker: `<ellipse cx="64" cy="54" rx="26" ry="16"/>${[-1, 1].flatMap(sd => [0, 1, 2].map(i => limb(`M${64 + sd * 20} ${50 + i * 6} L${64 + sd * (40 + i * 6)} ${36 + i * 14} L${64 + sd * (48 + i * 6)} ${84 + i * 8}`, 4))).join('')}
+${sensor(56, 52)}${sensor(72, 52)}`,
+  anthro: `<rect x="50" y="12" width="28" height="24" rx="8"/>${glow('M56 24 H72', Q, 3)}<rect x="44" y="40" width="40" height="34" rx="6"/>
+${limb('M44 44 L30 70', 8)}${limb('M84 44 L98 70', 8)}${limb('M54 76 L52 104', 9)}${limb('M74 76 L76 104', 9)}<circle cx="64" cy="56" r="5" ${lit(Q)}/>`,
+  sentry: `<path d="M36 104 L48 76 H80 L92 104 Z"/><rect x="40" y="48" width="48" height="30" rx="6"/>
+<rect x="86" y="56" width="32" height="8" rx="2"/>${sensor(54, 60)}${glow('M44 72 H84', Q, 2)}${glow('M24 44 Q34 30 48 34', Q, 2)}`,
+  boat: `<path d="M12 64 H116 L100 90 H26 Z"/><rect x="46" y="44" width="34" height="20" rx="4"/>${sensor(64, 54)}
+${glow('M8 98 Q20 92 32 98 Q44 104 56 98 Q68 92 80 98 Q92 104 104 98 Q114 93 122 98', Q, 2.5)}`,
+};
+const vehArt = {
+  car: `<path d="M10 78 V64 Q10 58 18 56 L38 52 L52 38 H86 L102 54 L114 58 Q120 60 120 68 V78 Z"/><path d="M56 42 H82 L94 54 H48 Z" ${hole}/>
+${wheel(34, 80, 12)}${wheel(96, 80, 12)}${glow('M14 66 H116', A, 2)}`,
+  motorcycle: `${wheel(28, 82, 16)}${wheel(102, 82, 16)}<path d="M28 82 L52 56 H86 L102 82" fill="none" stroke="${RIM}" stroke-width="5"/>
+<path d="M44 52 H90 Q96 52 96 58 L88 66 H50 Z"/><path d="M84 52 L96 34 H106" fill="none" stroke="${RIM}" stroke-width="4" stroke-linecap="round"/>${glow('M54 60 H86', A, 2)}`,
+  boat: `<path d="M8 62 H120 L104 92 H24 Z"/><path d="M40 62 V46 H78 L88 62 Z"/><path d="M48 50 H74 L80 58 H48 Z" ${hole}/>
+${glow('M8 100 Q22 94 36 100 Q50 106 64 100 Q78 94 92 100 Q106 106 120 100', A, 2.5)}`,
+  helicopter: `<path d="M28 58 Q28 40 52 40 H70 Q84 40 88 56 L120 56 V62 L88 66 Q84 80 64 80 H44 Q28 80 28 58 Z"/><path d="M34 50 Q36 44 48 44 V60 H34 Z" ${hole}/>
+<rect x="60" y="30" width="6" height="10"/>${glow('M12 28 H114', A, 3)}${limb('M40 82 V92 M70 82 V92', 3)}<rect x="30" y="92" width="56" height="5" rx="2"/>`,
+  fixedwing: `<path d="M8 64 Q8 56 20 56 H104 Q122 58 124 64 Q122 70 104 72 H20 Q8 72 8 64 Z"/><path d="M50 56 L64 24 H76 L72 56 Z"/><path d="M50 72 L64 104 H76 L72 72 Z"/>
+<path d="M10 58 L4 38 H16 L24 56 Z"/>${glow('M24 64 H96', A, 2)}${[100, 108, 116].map(x => dot(x, 62, 1.6)).join('')}`,
+  hovercraft: `<path d="M10 78 Q10 70 18 70 H110 Q118 70 118 78 Q118 88 110 88 H18 Q10 88 10 78 Z"/><path d="M28 70 V50 Q28 42 36 42 H84 Q96 42 100 54 L104 70 Z"/>
+<path d="M76 46 H86 Q94 46 96 56 L98 64 H76 Z" ${hole}/><rect x="36" y="28" width="18" height="16" rx="4"/>${glow('M14 92 Q64 102 114 92', A, 2.5)}`,
+  airship: `<ellipse cx="64" cy="50" rx="54" ry="24"/>${rule('M24 50 H104 M40 32 Q64 40 88 32 M40 68 Q64 60 88 68', 1.5)}
+<path d="M10 50 L2 34 H14 Z M10 50 L2 66 H14 Z"/><rect x="50" y="76" width="30" height="12" rx="4"/>${limb('M56 72 V78 M74 72 V78', 2)}${glow('M50 82 H80', A, 2)}`,
+  military: `<rect x="14" y="70" width="100" height="26" rx="13"/>${[28, 46, 64, 82, 100].map(x => wheel(x, 83, 7)).join('')}
+<path d="M24 70 L32 52 H96 L104 70 Z"/><rect x="48" y="40" width="32" height="14" rx="4"/><rect x="78" y="44" width="42" height="6" rx="1"/>${glow('M36 62 H92', A, 2)}`,
+  ship: `<path d="M4 70 H124 L110 98 H18 Z"/><rect x="34" y="50" width="50" height="20" rx="2"/><rect x="48" y="34" width="22" height="16" rx="2"/>
+<rect x="88" y="56" width="10" height="14"/>${[40, 52, 64, 76].map(x => `<rect x="${x}" y="56" width="6" height="5" ${hole}/>`).join('')}${glow('M8 78 H120', A, 2)}`,
+  submarine: `<path d="M12 70 Q12 52 40 52 H104 Q122 54 124 66 Q122 80 104 82 H40 Q12 82 12 70 Z"/><path d="M52 52 L56 34 H76 L80 52 Z"/>
+<path d="M12 70 L2 58 V82 Z"/><rect x="64" y="22" width="3" height="12"/>${[36, 52, 68, 84, 100].map(x => `<circle cx="${x}" cy="66" r="3" ${lit(A)}/>`).join('')}`,
+};
+export const VEHICLE_ICONS = {
+  ...Object.fromEntries(DRONE_MOVES.map(m => [`drone-${m}`, [Q, `${fit(.86, droneArt[m])}${caption(m === 'anthro' ? 'anthroform' : m === 'fixedwing' ? 'fixed-wing' : m)}`]])),
+  ...Object.fromEntries(VEHICLE_CLASSES.map(c => [`vehicle-${c}`, [A, `${fit(.88, vehArt[c])}${caption(c === 'fixedwing' ? 'fixed-wing' : c)}`]])),
+};
+
 /** Every icon as `{ file, text }`. */
 export function render() {
-  const files = Object.entries({ ...ICONS, ...FIREARM_ICONS, ...WEAPON_ICONS }).map(([name, [neon, body]]) => ({ file: `${name}.svg`, text: svg(neon, body) }));
-  // Bullets in a colour per ammunition type (TODO 178): the same drawing with its orange swapped.
+  const files = Object.entries({ ...ICONS, ...FIREARM_ICONS, ...WEAPON_ICONS, ...IMPLANT_ICONS, ...DRUG_ICONS, ...SPELL_ICONS, ...VEHICLE_ICONS }).map(([name, [neon, body]]) => ({ file: `${name}.svg`, text: paintTips(svg(neon, body)) }));
+  // Bullets in a colour per ammunition type (TODO 178): the same drawing with only its tips painted (TODO 331).
   for (const base of BULLET_ICONS) {
     for (const [type, color] of Object.entries(AMMO_TYPE_COLOR)) {
-      files.push({ file: `${ammoVariant(base, type)}.svg`, text: svg(...ICONS[base]).replaceAll(A, color) });
+      files.push({ file: `${ammoVariant(base, type)}.svg`, text: paintTips(svg(...ICONS[base]), color) });
     }
+  }
+  // Mounted weapons (TODO 332): every firearm class and vehicle-weapon kind × the four mount badges.
+  const weapons = { ...FIREARM_ICONS, ...WEAPON_ICONS };
+  for (const base of mountableIcons()) {
+    for (const m of MOUNT_KINDS) files.push({ file: `${mountedVariant(base, m)}.svg`, text: svg(...mounted(weapons[base], m)) });
   }
   return files;
 }

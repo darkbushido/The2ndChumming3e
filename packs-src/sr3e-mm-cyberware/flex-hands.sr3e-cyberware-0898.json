@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0898",
     "name": "Flex Hands",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
     "system": {
       "cyberwareCategory": "Hands",
       "essenceCost": 0.4,
@@ -18,7 +18,7 @@
       "bookPage": "mm.28",
       "grade": "Standard",
       "rating": null,
-      "description": "-2 Escape Artist TNs"
+      "description": "-2 Escape Artist TNs\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An implant in the hand — a hidden tool or a more flexible grip. It costs Essence. <em>(M&amp;M p.28)</em></p><p><strong>In this system:</strong> Automated: Essence 0.4 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
     },
     "effects": []
   },

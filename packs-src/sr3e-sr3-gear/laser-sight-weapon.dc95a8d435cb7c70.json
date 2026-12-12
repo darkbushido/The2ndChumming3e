@@ -23,7 +23,7 @@
       "availability": "6/36hrs",
       "streetIndex": ".9",
       "bookPage": "sr3.282",
-      "description": "<p><strong>Mount:</strong> Top/Under</p>",
+      "description": "<p><strong>Mount:</strong> Top/Under</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (SR3 p.281): A visible dot: −1 to Firearms target numbers. Not with a smartlink. Top or under mount, Concealability −1.</p><p><strong>In this system:</strong> Automated: installed on a gun, it switches the gun's laser sight on, pre-ticked in the GM's target-number window (−1); never together with Smartgun. By hand: whether the dot can be seen (range, smoke, rain).</p></div>",
       "modFor": "weapon",
       "legality": "Legal",
       "modifiers": [
@@ -32,7 +32,8 @@
           "value": 1,
           "perRating": false
         }
-      ]
+      ],
+      "mount": "Top/Under"
     }
   },
   "embedded": {}

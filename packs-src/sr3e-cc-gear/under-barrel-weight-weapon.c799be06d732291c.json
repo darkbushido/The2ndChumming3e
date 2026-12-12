@@ -23,7 +23,7 @@
       "availability": "2/24hrs",
       "streetIndex": "1",
       "bookPage": "cc.35",
-      "description": "<p><strong>Mount:</strong> Under</p>",
+      "description": "<p><strong>Mount:</strong> Under</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.34): RC 1. Under mount, Concealability −1.</p><p><strong>In this system:</strong> Automated: installed on a gun (🔧 list), its RC is added to the gun's recoil compensation in the fire dialog. By hand: the Concealability change (edit the gun).</p></div>",
       "modFor": "weapon",
       "legality": "Legal",
       "modifiers": [
@@ -32,7 +32,8 @@
           "value": 1,
           "perRating": true
         }
-      ]
+      ],
+      "mount": "Under"
     }
   },
   "embedded": {}

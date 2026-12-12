@@ -28,7 +28,8 @@
       "streetIndex": "4",
       "bookPage": "sr3.281",
       "notes": "<p>A box of 10. The generator lists these per round (7¥ each); the book prices ammunition per 10 shots.</p><p>Loading mechanism set to clip (c); change it for a cylinder, tube or belt.</p>",
-      "legality": "3-M"
+      "legality": "3-M",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): APDS rounds halve (round down) the armour's Ballistic rating — or a barrier's rating — and are not anti-vehicle. This pack entry: 10 loose round(s).</p><p><strong>In this system:</strong> Automated: halves the target's Ballistic on the soak when this type is the loaded round. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

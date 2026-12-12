@@ -26,7 +26,7 @@
       ],
       "specialAbilities": [],
       "woundValue": 0,
-      "notes": "<p>Survivable stealth agent. Sleaze for barrier bypass, Smoke Screen to stay hidden, Armor to absorb hits if found. Multiplier 12, 192 Mp.</p><p>More robust than Ghost — built to stay on-station in a hostile host for extended operations.</p>"
+      "notes": "<p>Survivable stealth agent. Sleaze for barrier bypass, Smoke Screen to stay hidden, Armor to absorb hits if found. Multiplier 12, 192 Mp.</p><p>More robust than Ghost — built to stay on-station in a hostile host for extended operations.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.40): An autonomous Matrix Defragged agent at Rating 4, sample tier Green; utilities: Sleaze, Smoke Screen, Armor. Its Mp size is Rating² × its Final Multiplier (MDF p.40).</p><p><strong>In this system:</strong> Automated: a Matrix Defragged agent actor — it takes part in the Matrix tracker, and cybercombat and Matrix actions use its Rating. By hand: choosing what it does each turn and any special ability.</p></div>"
     },
     "items": [],
     "effects": []

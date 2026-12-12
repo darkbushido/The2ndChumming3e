@@ -251,22 +251,31 @@ Time (day or night, or a season).
 ## Doing it in The 2nd Chumming (Foundry)
 {: #doing-it-in-the-2nd-chumming-foundry }
 
-The system records the grade but doesn't run initiation yet.
+The **Magic tab** has an **Initiation · Geasa · Metamagic** block. Nothing in it rolls or applies itself: it adds up
+the Karma and writes what you confirm.
 
-- **Initiate Grade** is a field on the **Magic** tab. A ward's **🌫 Fool This
-  Ward** test reads it (Masking, against a ward).
-- **The Karma**: work out the cost from the table above, and subtract it
-  from Good Karma on the sheet. The Spend Karma calculator doesn't offer
-  initiation yet.
-- **Magic**: raise the Magic Attribute by hand. An adept's Power Point total
-  follows Magic, so their new Power Point appears by itself.
-- **The Initiate Astral Pool** (grade dice) shows beside the Astral Combat
-  Pool. It is offered on astral combat, on Assensing, and on rolls made while
-  dual or projecting, and it refreshes with the other pools. A projecting
+- **✦ Initiate to grade N…** works out the Good Karma from the table above (alone or group, with or without an
+  ordeal) and shows what you'll have left. If you're short it warns and lets the GM decide. Then pick one option:
+  - **Learn a technique**: Magic +1, and the technique goes on the sheet (only ones you may learn). The learning
+    test and the days it takes (pp.69-70) are played at the table.
+  - **Alter the signature**: Magic +1. The dialog states the target number (6 + the grade, +1 per earlier
+    failure); record whether it worked. A failure raises the next try.
+  - **Shed a geas**: the geas goes and the point it offset becomes real. No new Magic.
+  - Ordeals: **Asceticism** lowers the Physical Attribute you pick by 1 (lower its racial limit by hand); **Geas**
+    adds a geas that can never be removed, sitting on the new point. The other ordeals change the cost only, and
+    their tests and time are yours to play.
+  - The Karma, grade, Magic and the record are all one ledger line, so the GM's ↺ puts them back.
+- **⬇ Lose a Magic point…** drops Magic by one and offers a geas for it, there and then, as the book says. The
+  Magic on the sheet is what's left after losses.
+- **Geasa**: each shows its kind and your note, and a **broken** tick. While every geas is kept, Magic counts one
+  extra per geas. **Tick one broken** and Magic falls back to the sheet figure, and Sorcery, Conjuring and every
+  other Magical Skill test takes **+1 TN per geas**, shown in the roll's breakdown. Astral combat and assensing
+  aren't touched. The limit shown is your unaugmented Willpower; it's a warning, not a wall.
+- **Initiate Grade** is also still a field on the Magic tab. A ward's **🌫 Fool This Ward** test reads it.
+- **Magic**: an adept's Power Point total follows Magic, so a new Power Point appears by itself.
+- **The Initiate Astral Pool** (grade dice) shows beside the Astral Combat Pool. It is offered on astral combat, on
+  Assensing, and on rolls made while dual or projecting, and it refreshes with the other pools. A projecting
   initiate's Initiative adds the grade *(MitS p.58)*.
-- **Not tracked yet**: metamagic, geasa and magical groups. Apply them at the
-  table.
-
-{: .note }
-> Building initiation, metamagic and the other *Magic in the Shadows* Karma
-> costs into the system is planned (TODO 219).
+- **Not tracked yet**: what each technique does once learned (Centering and the rest), magical groups and
+  strictures, geasa on adept powers (the 75% cost, p.33), and rolling the ordeal and learning tests. Apply them at
+  the table.

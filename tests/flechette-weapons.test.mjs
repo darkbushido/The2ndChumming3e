@@ -52,7 +52,7 @@ export async function run(t) {
   t.ok('the ranged attack carries it to the soak card', /options\.ammoType\s+= SR3EItem\.flechetteAmmo\(this\.system, ammoType\)/.test(item));
   t.ok('the grenade throw carries it too', /options\.ammoType\s+= SR3EItem\.flechetteAmmo\(round\)/.test(item));
   const actor = read('scripts/documents/SR3EActor.js');
-  t.ok('each grenade\'s soak button carries the ammo type', /ammoType:\s+state\.ammoType \?\? null,\s+\/\/ flechette rules for an AP grenade/.test(actor));
+  t.ok('each grenade\'s soak button carries the ammo type', /ammoType:\s+t\.ammoType \?\? state\.ammoType \?\? null,\s+\/\/ flechette rules for an AP grenade/.test(actor));
   t.ok('the soak card reads `flechette-coded` as flechette with the level already in the code',
     /payload\.ammoType === 'flechette-coded'\s*\?\s*\{ armorEffect: 'flechette', levelBaked: true \}/.test(actor));
   t.ok('…and does not raise the level again when it is baked in', /ammoRules\.levelBaked && \(Math\.max\(ballistic, impact\) <= 0\)/.test(actor));

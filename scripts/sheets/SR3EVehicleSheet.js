@@ -1,11 +1,16 @@
 import { vcrLevel, displayName } from '../data/item-rating.mjs';
+import { DroneNetwork } from '../data/drone-network.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { VehicleBudget } from '../data/vehicle-budget.mjs';
 import { VehicleMounts } from '../data/vehicle-mounts.mjs';
 import { VehicleMods, vehicleStat } from '../data/vehicle-mods.mjs';
 import { Rigging } from '../data/rigging.mjs';
+import { PrimaryDrone } from '../data/primary-drone.mjs';
 import { StallSpeed } from '../data/stall-speed.mjs';
-import { actorFrom, actorRef } from '../data/actor-ref.mjs';
+import { ActorRef, actorFrom, actorRef } from '../data/actor-ref.mjs';
+import { ConditionMonitor } from '../data/condition-monitor.mjs';
+import { VehicleIcons } from '../data/vehicle-icons.mjs';
+import { OffRoad } from '../data/off-road.mjs';
 
 /** The stats `vehicle-mods.mjs` changes, as the Mods tab names them. */
 const LABELS = { armor: 'Armor', handling: 'Handling', handlingOffRoad: 'Off-road Handling', speed: 'Speed', accel: 'Acceleration',
@@ -132,6 +137,15 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
       </div>`;
   }
 
+  /** TODO 183: a vehicle's class and seats at a glance — its picture stays the model art (the maintainer, 2026-12-04). */
+  _classBadge(actor) {
+    const b = VehicleIcons.badge(actor);
+    if (!b) return '';
+    const pips = b.seats <= 8 ? '●'.repeat(b.seats) : `●×${b.seats}`;
+    return `<div class="sr3e-vehicle-badge" title="${b.label}, ${b.seats} seat${b.seats === 1 ? '' : 's'}">
+        <img src="${b.icon}" alt="${b.label}"/><span class="sr3e-vehicle-seats">${b.seats ? pips : '—'}</span></div>`;
+  }
+
   _header(actor, sys) {
     const attr        = sys.attributes ?? {};
     const dmgMax      = 10;
@@ -162,7 +176,8 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     const boxes = Array.from({ length: dmgMax }, (_, i) => {
       const n   = i + 1;
       const cls = n <= dmgVal ? 'wound-box filled' : 'wound-box';
-      return `<div class="${cls}" data-action="damageBox" data-box="${n}"></div>`;
+      const end = ConditionMonitor.mark('vehicle', n)?.end;
+      return `<div class="${cls}" data-action="damageBox" data-box="${n}">${end ? `<span class="sr-cm-mark sr-cm-end">${end.join('<br>')}</span>` : ''}</div>`;
     }).join('');
 
     const statusBadge = dmgVal >= dmgMax
@@ -173,6 +188,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
       <header class="sheet-header">
         <div class="portrait-wrap">
           <img class="profile-img" src="${actor.img}" title="${actor.name}" data-edit="img"/>
+          ${this._classBadge(actor)}
         </div>
         <div class="header-fields">
           <div class="header-top">
@@ -245,24 +261,32 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
                           border:1px solid ${active ? color : 'var(--sr-border)'};
                           background:${active ? `color-mix(in srgb,${color} 15%,transparent)` : 'transparent'};
                           color:${active ? color : 'var(--sr-muted)'};">${label}</button>`;
-              return btn('setVcrMode', 'VCR',  isVcr,  'var(--sr-accent)')
+              // Which drone is primary (TODO 237, SR3 p.154).
+              const prim = hasPilot ? PrimaryDrone.primaryOf(PrimaryDrone.roster(game.actors), sys.driverActorId.trim(), (a, b) => ActorRef.same(a, b)) : null;
+              const primTag = isVcr
+                ? `<span class="sr-primary-drone" style="color:var(--sr-accent);font-weight:bold;" title="The rigger is jumped in: this is the primary drone (SR3 p.154)">★ Primary</span>`
+                : prim ? `<span class="sr-primary-drone" style="color:var(--sr-muted);" title="Only the primary drone fires while the rigger is jumped in (SR3 p.157)">Primary: ${foundry.utils.escapeHTML(prim.name)}</span>` : '';
+              return primTag + btn('setVcrMode', 'VCR',  isVcr,  'var(--sr-accent)')
                    + btn('setRcdMode', 'RCD',  isRcd,  'var(--sr-green)')
                    + btn('setAutoMode','Auto', isAuto, 'var(--sr-gold)');
             })()}
           </div>
           <div class="wound-tracks">
-            <div class="wound-track-container">
-              <div class="wound-track">
+            ${/* TODO 324: the record sheet's vehicle Condition Monitor — one strip, Light/Moderate/Serious
+                * Damage and Destroyed at boxes 1/3/6/10 (core book, Character Record Sheet p.2). */ ''}
+            <div class="sr-cm sr-cm-vehicle">
+              <div class="sr-cm-hdr">Condition Monitor</div>
+              <div class="sr-cm-levels sr-cm-levels-vehicle"><span></span><div class="sr-cm-level-grid">${ConditionMonitor.levels('vehicle')
+                .map(l => `<span style="grid-column:${l.box}">${l.label}</span>`).join('')}</div></div>
+              ${/* The L/M/S/D buttons sit over the box each one fills to (maintainer, 2026-12-01). */ ''}
+              <div class="sr-cm-levels sr-cm-level-btns"><span></span><div class="sr-cm-level-grid">${ConditionMonitor.levels('vehicle')
+                .map(l => `<button type="button" class="damage-btn" style="grid-column:${l.box}" data-action="applyDamage"
+                  data-amount="${l.box}" title="${l.label} (${l.key}) — adds ${l.box} box${l.box > 1 ? 'es' : ''}">${l.key}</button>`).join('')}</div></div>
+              <div class="wound-track sr-cm-row">
                 <span class="wound-track-label">Damage</span>
                 <div class="wound-boxes">${boxes}</div>
+                <button type="button" class="damage-btn damage-btn-heal" data-action="healDamage" title="Repair 1 box">−</button>
                 ${statusBadge}
-              </div>
-              <div class="damage-buttons">
-                <button type="button" class="damage-btn" data-action="applyDamage" data-amount="1"  title="Light (L)">L</button>
-                <button type="button" class="damage-btn" data-action="applyDamage" data-amount="3"  title="Moderate (M)">M</button>
-                <button type="button" class="damage-btn" data-action="applyDamage" data-amount="6"  title="Serious (S)">S</button>
-                <button type="button" class="damage-btn" data-action="applyDamage" data-amount="10" title="Deadly (D)">D</button>
-                <button type="button" class="damage-btn damage-btn-heal" data-action="healDamage"   title="Repair 1 box">−</button>
               </div>
             </div>
           </div>
@@ -307,12 +331,28 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     return `<div class="tab ${this._activeTab === 'stats' ? 'active' : ''}" data-tab="stats" style="overflow-y:auto">
       <div class="attributes-grid veh-stat-grid">
         ${_stat('handling', 'Handling')}
+        ${OffRoad.applies(this.actor) ? `${_stat('handlingOffRoad', 'Off-road Handling')}
+        <div class="attr-block" title="SR3 p.130-131: off-road is anything unpaved. The off-road Handling applies and the Speed Rating is halved, unless the vehicle has off-road suspension.">
+          <span class="attr-label">Off-road</span>
+          <div class="attr-row">
+            <input type="checkbox" name="system.offRoad" ${sys.offRoad ? 'checked' : ''}/>
+            <select name="system.offRoadSpeed" title="Off-road Speed Rating (now ${OffRoad.speedRating(this.actor, true)})">
+              <option value=""${!sys.offRoadSpeed ? ' selected' : ''}>Auto (${OffRoad.hasSuspension(this.actor) ? 'full' : 'half'})</option>
+              <option value="full"${sys.offRoadSpeed === 'full' ? ' selected' : ''}>Full Speed</option>
+              <option value="halved"${sys.offRoadSpeed === 'halved' ? ' selected' : ''}>Half Speed</option>
+            </select>
+          </div>
+        </div>` : ''}
         ${_stat('speed',    'Speed')}
         <div class="attr-block" title="SR3 p.132: a fixed-wing aircraft has two Speed Ratings. The higher is its maximum safe speed (Speed); the lower is its stall speed, the minimum it must keep to stay in the air. 0 = none.">
           <span class="attr-label">Stall Speed</span>
           <div class="attr-row">
             <input class="attr-input" type="number" min="0" name="system.stallSpeed" value="${StallSpeed.of(sys)}"/>
           </div>
+        </div>
+        <div class="attr-block" title="SR3 p.306: a drone must be adapted for rigger control. Drones usually come adapted; a passenger vehicle needs a remote-control interface (2,500¥ × Body, Pilot 1, Sensor 1+). Unadapted vehicles get a ⚠ when run from a deck, never a refusal.">
+          <span class="attr-label">Rigger Adapted</span>
+          <div class="attr-row"><input type="checkbox" name="system.riggerAdapted" ${DroneNetwork.isAdapted(sys) ? 'checked' : ''}/></div>
         </div>
         ${_stat('accel',    'Accel')}
         ${_stat('body',     'Body')}
@@ -1103,6 +1143,12 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     };
   }
 
+  /** Save an on/off-road choice on the vehicle (TODO 227), through the GM if the user doesn't own it. */
+  static async saveOffRoad(vehicle, changes) {
+    if (vehicle.isOwner) return vehicle.update(changes);
+    return game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: vehicle.uuid, changes });
+  }
+
   /**
    * Run the driving-test dialog + roll for a vehicle. Driver is the override if given,
    * otherwise the vehicle's linked driverActorId.
@@ -1123,7 +1169,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     /* A drone the rigger isn't jumped into rolls its own Pilot Rating, with no pools: a secondary
      * drone or the captain's chair (RCD), or a drone on its own (SR3 p.154, Rigging.droneTestRoller).
      * A driver picked by hand (the GM tool) drives. */
-    const pilotRating = vehicleStat(this.actor, 'pilot');
+    const pilotRating = vehicleStat(actor, 'pilot');
     const droneRolls  = !driverOverride
       && Rigging.droneTestRoller(sys.controlMode ?? '', !!driver) === 'pilot'
       && (driver ? sys.controlMode === 'rcd' : pilotRating > 0);
@@ -1196,8 +1242,12 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     }
 
     // Vehicle stats
-    const autonav  = vehicleStat(this.actor, 'autonav');
-    const handling = vehicleStat(this.actor, 'handling') + defTnMod;   // defaulting TN modifier baked in
+    const autonav  = vehicleStat(actor, 'autonav');
+    // Off-road (TODO 227, SR3 p.130-131): the saved choice picks the Handling; the dialog can change it.
+    const offAllowed = OffRoad.applies(actor);
+    const offNow     = OffRoad.active(actor);
+    const keepsNow   = OffRoad.keepsSpeed(actor);
+    const handling = OffRoad.handling(actor) + defTnMod;   // defaulting TN modifier baked in
 
     /* Vehicle damage raises the target number of every test involving the vehicle
      * (SR3 p.145) — the book's own Crash Test example opens with "Cruiser has taken Serious
@@ -1280,7 +1330,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     let collisionPool = null;
     if (collision) {
       const ram     = collision.test === 'ram';
-      const speedRt = vehicleStat(this.actor, 'speed');
+      const speedRt = OffRoad.speedRating(actor);
       const over    = speedRt > 0 && (collision.ctx?.speed ?? 0) > speedRt;
       const vcr2 = vcrRating * 2;   // the Ramming and Braking tables read 2 × VCR (p.141, p.143), not the Driving Test's 1 ×
       collisionRows = `
@@ -1292,7 +1342,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
               <option value="${ram ? 2 : 3}">Tight (+${ram ? 2 : 3} TN)</option>
             </select>
           </label>
-          <label style="${FIELD_S}">Vehicle exceeds its Speed Rating (${speedRt})
+          <label style="${FIELD_S}">Vehicle exceeds its Speed Rating (<span id="drv-speedrt">${speedRt}</span>)
             <select id="drv-cexceed" style="${INPUT_S}">
               <option value="0"${over ? '' : ' selected'}>No (0)</option>
               <option value="1"${over ? ' selected' : ''}>Yes (+1 TN)</option>
@@ -1325,7 +1375,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
           ${infoRow('Driver', droneRolls ? `${actor.name} itself (Pilot ${pilotRating})` : driver.name)}
           ${infoRow('Skill', poolLabel)}
           ${infoRow('Autonav', `${autonav} (added out of combat)`)}
-          ${infoRow('Handling (base TN)', handling)}
+          ${infoRow('Handling (base TN)', `<span id="drv-handling">${handling}</span>`)}
           ${vcrRating ? infoRow('VCR', `Rating ${vcrRating} — Control Pool ${controlPool}, up to ${cpDice} on this test when rigging`) : ''}
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;">
@@ -1338,6 +1388,16 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
               <option value="3">Serious (+3)</option>
             </select>
           </label>
+          ${offAllowed ? `<label style="${FIELD_S}" title="Off-road is anything unpaved (SR3 p.130)">Road surface
+            <select id="drv-offroad" style="${INPUT_S}">
+              <option value="0"${offNow ? '' : ' selected'}>On road (Handling ${OffRoad.handling(actor, false)})</option>
+              <option value="1"${offNow ? ' selected' : ''}>Off-road (Handling ${OffRoad.handling(actor, true)})</option>
+            </select>
+          </label>
+          <label style="${FIELD_S}" title="SR3 p.131: off-road halves the Speed Rating unless the vehicle has off-road suspension">Off-road suspension
+            <span><input type="checkbox" id="drv-keepspeed"${keepsNow ? ' checked' : ''}/> keeps full Speed Rating (${vehicleStat(actor, 'speed')})</span>
+          </label>
+          <div id="drv-offhint" style="${FULL_S}color:var(--sr-amber);display:none;">Rough terrain: is this off-road?</div>` : ''}
           ${collision ? collisionRows : crash ? crashRows : `<label style="${FIELD_S}">Unfamiliar Vehicle
             <select id="drv-unfamiliar" style="${INPUT_S}">
               <option value="0">No (0)</option>
@@ -1428,6 +1488,32 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
           if (poolInp) poolInp.value = Math.max(1, skillDice + bonus);
           update();
         };
+        // Off-road: swap the base TN and the Speed Rating shown; the hint never ticks anything.
+        const offEl  = el.querySelector('#drv-offroad');
+        const keepEl = el.querySelector('#drv-keepspeed');
+        const terrEl = el.querySelector('#drv-terrain');
+        const offUpdate = () => {
+          if (!offEl) return;
+          const off = offEl.value === '1';
+          const rt  = OffRoad.speedRating(actor, off, keepEl.checked);
+          el.querySelector('#drv-speedrt')?.replaceChildren(document.createTextNode(rt));
+          const exc = el.querySelector('#drv-cexceed');
+          if (exc) exc.value = rt > 0 && (collision.ctx?.speed ?? 0) > rt ? '1' : '0';
+          update();
+        };
+        const offHint = () => {
+          const hint = el.querySelector('#drv-offhint');
+          if (hint) hint.style.display = offEl.value === '0' && Number(terrEl?.value) >= 1 ? '' : 'none';
+        };
+        offEl?.addEventListener('change', () => {
+          const h = OffRoad.handling(actor, offEl.value === '1') + defTnMod;
+          el.querySelector('#drv-tn').value = h;
+          el.querySelector('#drv-handling')?.replaceChildren(document.createTextNode(h));
+          offUpdate(); offHint();
+        });
+        keepEl?.addEventListener('change', offUpdate);
+        terrEl?.addEventListener('change', offHint);
+        offHint();
         riggerEl?.addEventListener('change', recomputePool);
         combatEl?.addEventListener('change', recomputePool);
 
@@ -1453,7 +1539,9 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
               const node = el.querySelector(id);
               return sum + (node ? parseInt(node.value ?? 0) : 0);
             }, 0);
-            result = { pool: totalPool, tn: Math.max(2, baseTN + mods) };
+            const offSel = el.querySelector('#drv-offroad');
+            result = { pool: totalPool, tn: Math.max(2, baseTN + mods),
+              offRoad: offSel ? OffRoad.changes(actor, offSel.value === '1', el.querySelector('#drv-keepspeed').checked) : {} };
           },
         },
         { label: 'Cancel', action: 'cancel' },
@@ -1461,6 +1549,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     });
 
     if (!result) return;
+    if (Object.keys(result.offRoad ?? {}).length) await SR3EVehicleSheet.saveOffRoad(actor, result.offRoad);
     if (crash || collision) {
       const ctx = collision?.ctx;
       const ram = collision?.test === 'ram';
@@ -1502,6 +1591,15 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
   }
 
   static async _onSetVcrMode(_ev, _target) {
+    // One primary drone per rigger (SR3 p.154, TODO 237): the rigger's other VCR vehicles drop to RCD.
+    const rigger = this.actor.system.driverActorId?.trim() ?? '';
+    const same   = (a, b) => ActorRef.same(a, b);
+    for (const id of PrimaryDrone.toDemote(PrimaryDrone.roster(game.actors), rigger, this.actor.id, same)) {
+      const v = actorFrom(id);
+      if (!v) continue;
+      await v.update({ 'system.controlMode': 'rcd' });
+      ui.notifications.info(`${v.name} drops to RCD — only one primary drone (SR3 p.154).`);
+    }
     await this.actor.update({ 'system.controlMode': 'vcr' });
   }
 

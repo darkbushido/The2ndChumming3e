@@ -409,7 +409,10 @@ export async function createTestActor(gmPage, {
       // `system.ready` it was created with. A spec that states `ready: true` means it drawn —
       // otherwise `rollWeapon` stops at the "not ready" prompt and the spec times out on the
       // dialog after it, which reads as a targeting fault.
-      const drawn = made.filter((it, i) => its[i]?.system?.ready === true && it.system.ready !== true);
+      // ⚠ Matched by NAME, not by index: `createEmbeddedDocuments` does not promise its input
+      // order, and index matching drew the wrong guns — a holstered one out, a drawn one away.
+      const wantsReady = new Set(its.filter(d => d?.system?.ready === true).map(d => d.name));
+      const drawn = made.filter(it => wantsReady.has(it.name) && it.system.ready !== true);
       if (drawn.length) await actor.updateEmbeddedDocuments('Item',
         drawn.map(it => ({ _id: it.id, 'system.ready': true })));
     }

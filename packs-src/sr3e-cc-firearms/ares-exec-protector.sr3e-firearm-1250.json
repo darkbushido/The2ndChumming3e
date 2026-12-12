@@ -37,7 +37,8 @@
             "cost": 0,
             "bookPage": "sr3.282",
             "description": "<p><strong>Integral</strong> — built into the gun as printed (\"Sound Suppressor\"). The gun's own RC and flags already include it, so its change is shown, never added again (TODO 276).</p><p><strong>Mount:</strong> Barrel</p>",
-            "modifiers": []
+            "modifiers": [],
+            "mount": "Barrel"
           },
           "flags": {
             "The2ndChumming3e": {
@@ -47,7 +48,8 @@
           }
         }
       ],
-      "recoilModIntegral": 1
+      "recoilModIntegral": 1,
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.31): A submachine gun: a burst-fire weapon for close quarters. Damage 6M; fires semi-automatic, burst fire, full-auto; holds 35(c); Concealability 10/3. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (SMG). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "flags": {

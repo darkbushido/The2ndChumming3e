@@ -2,6 +2,57 @@
 
 What changed, for the people running games with it. Newest first.
 
+## 0.10.0 — DRAFT (not yet dated)
+
+_0.9.2 was never released; its changes ship here._
+
+Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explains itself: spells, weapons, ware, drugs, gear, armour, vehicles, drones and Matrix gear each say what they do, how they resolve, and what the system does for you. The guides gain a page per spell category and per gear category, and a Sample Characters page.
+
+### Before you upgrade
+
+- **Fully restart Foundry** after updating — the compendium packs changed.
+- **A world migration runs once on the GM's client.** It adds the new descriptions to items characters already own, **adding a note below the existing text** — a GM's own text is kept, and a spell's description is replaced only if it is still the text we shipped — corrects two spells, and applies the compendium corrections below to owned items.
+
+### Rules that changed
+
+- ⚠ **Fashion drains +1(L)**, as printed (MitS p.147), not +1(M). Owned copies are corrected by the migration.
+- ⚠ **Personal Thermostat has range LOS**, as printed (TWL p.119), not Personal. Owned copies are corrected by the migration.
+- **A Forged Credstick is paid half up front** (SR3 p.239): the Source-found card says so.
+- ⚠ **Prepacked clips lose 1 Concealability per 10 rounds over 10** (SR3 p.281 footnote): a 20-round clip is 1 worse than the 10-round clip, a 50-round clip 4 worse. 161 clips changed.
+- ⚠ **Belted ammunition adds rounds/100 to Availability** (SR3 p.281 footnote): the AV Assault Cannon Belt (100) is 17/2wks.
+- ⚠ **Northrup Wasp Load is 72** (R3 p.184), following the later book over SR3 p.311's 68.
+
+### Compendium corrections (the 0.9.2 rules check)
+
+Every guide page was checked against the rulebooks; where the compendium disagreed with the printed table, it now follows the book. **The migration corrects owned copies only where they still hold the value we shipped** — anything a GM edited is left alone.
+
+- **Over 100 core-book items** corrected against their SR3 table rows (cost, Availability, Street Index, Legality, Concealability, page).
+- **Hi-C clips** move to the Cannon Companion ammunition compendium (CC p.38) — they're hidden if Cannon Companion is switched off.
+- **AV clips of 32+ rounds** priced by SR3 p.281's formula (the 60-round clip is 1,205¥).
+- **KnowSoft chips and the Optical Memory Chip**: Concealability 12 (SR3 p.296).
+- **Cyberlimb modifications**: Street Index and Legality as M&M pp.152-156 and CC p.55 print them; a cyberlimb Pocket Secretary is 2,000¥.
+- **Vehicle turrets**: CF and Load as R3 p.141; "Extra-larget" is now "Extra-large". **Weapon customization kits** install in 12 hours with a Weapon B/R (4) Test; the MMG/HMG/Assault Cannon kits are 16/14 days.
+- **Ranger-X Bow** (CC p.13): Concealability 2, 5/36hrs, Street Index 2, 5P-D.
+- **Formula-priced items** (Skillwires, Memory, built-in devices, scanners, vid-link) still show 0¥ — their descriptions now give the book's formula; the retinal scanner is (Rating+2)/72 hrs. **Cyber hand razors, blades and spurs** show 0¥ as weapons because the price is on the cyberware item (SR3 p.302).
+- **Smaller fixes**: Narcoject cites M&M pp.158 and 119; Nano Bioware Regenerator 10/2 weeks; Kid Stealth Legs from M&M p.155; three Matrix Defragged programs on p.31; three Target: Awakened Lands compounds gain their Vector.
+- **Dataline XMT Tap** is removed — it's a 2nd-edition item. Copies characters own are kept.
+- **Sample characters**: the Weapons Specialist's Walther carries its 15 EX explosive rounds only, plus corrections to the Valiant's ammunition, a Gambling skill and the AK-97.
+
+### At the table
+
+- **Dual nature and astral sight no longer black out the map.** The astral view sees at unlimited range, and the token's own sight comes back when it leaves astral (sonar too).
+- **Spell durations in plain words** on the cast card and the spell sheet: a Permanent spell must be held 5/10/15/20 turns by Drain Level (SR3 p.178), or it fades — a Heal dropped early heals nothing (SR3 pp.193-194).
+- **Combat Pool dice left** are a bold badge in every roll dialog.
+- **The GM's ranged TN window includes the range band.**
+- **Token HUD**: enter/exit combat moved to the left column; the Attack button sits by Target on the right.
+- **Buying more of an owned rated item** opens at its rating's price (it asked ¥1,000 for a credstick [4]).
+- **Weapon accessories and vehicle mods** say what they do.
+
+### Guides
+
+- **Grimoire**: one page per spell category. **Gear**: one page per category (firearms, ammunition, armour, ware, drugs, vehicles, drones, decks, programs and more), generated from the compendiums.
+- **Sample Characters**: every SR3 book's stat-blocked characters.
+
 ## 0.9.1 — 2026-11-21
 
 Bug fixes from the first 0.9.0 sessions, plus everything a conjurer needs: every spirit the core book lists now summons with the book's numbers, and insect spirits and blood spirits join them. A knocked-back character can be moved without turning their token, and the two sample-character compendiums are one.

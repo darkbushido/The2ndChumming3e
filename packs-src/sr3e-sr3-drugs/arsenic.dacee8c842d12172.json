@@ -4,7 +4,7 @@
     "_id": "dacee8c842d12172",
     "name": "Arsenic",
     "type": "drug",
-    "img": "systems/The2ndChumming3e/styles/textures/drugs-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/drug-poison.svg",
     "effects": [],
     "folder": null,
     "flags": {
@@ -26,7 +26,8 @@
       "streetIndex": "1",
       "bookPage": "sr3.250",
       "notes": "",
-      "legality": "Legal"
+      "legality": "Legal",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A slow poison taken by injection: a heavy damage code, but it works over hours. <em>(SR3 p.250)</em></p><p><strong>In this system:</strong> Automated: the 💊 Dose button posts a dose card and keeps a record on the Gear tab; a dose is rolled as damage 10D by Injection, the result offered as a button — never applied for you. By hand: any effect the book states in words that no field carries.</p></div>"
     }
   },
   "embedded": {}

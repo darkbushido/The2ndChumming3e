@@ -19,7 +19,8 @@
       "bookPage": "cc.13",
       "notes": "",
       "hands": 1,
-      "legality": "8-D"
+      "legality": "8-D",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.13): A sling or shuriken-style thrown or slung weapon. Damage 6L Stun; Concealability 8.</p><p><strong>In this system:</strong> Roll it from the sheet (Throwing Weapons): the target-number window adds range and visibility. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "img": "systems/The2ndChumming3e/styles/icons/projectile-sling.svg"

@@ -12,7 +12,7 @@
       "availability": "3/72hrs",
       "bookPage": "r3.170",
       "seating": 5,
-      "notes": "Folding Bench Seat, Electric, Minibus | Seating: 2+3b",
+      "notes": "Folding Bench Seat, Electric, Minibus | Seating: 2+3b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.170): A wheeled road vehicle (car, truck or van). As printed: Handling 4 (off-road 8), Speed 90, Accel 5, Body 4, Armor 0, Signature 5, Autonav 2, Cargo 64, Load 130. Seats 5. Cost 52,000¥, availability 3/72hrs.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

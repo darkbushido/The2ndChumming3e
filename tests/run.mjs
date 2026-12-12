@@ -31,6 +31,11 @@ if (process.env.SR3E_SUITE) {
     const { MUTANTS } = await import('./mutants.mjs');
     const m = MUTANTS.find(x => x.id === process.env.SR3E_MUTANT);
     if (!m) { console.error(`unknown mutant "${process.env.SR3E_MUTANT}"`); process.exit(2); }
+    // A SOURCE mutant reinstates a call-site bug a method swap can't reach: the suite's own `read()`
+    // (see tests/helpers/source.mjs) hands back the file with `from` put back in place of `to`.
+    if (m.source) {
+      globalThis.__SR3E_SOURCE_MUTANT = m.source;
+    } else {
     const target = (await import(m.module))[m.klass];
     if (typeof target?.[m.method] !== 'function') {
       console.error(`mutant ${m.id}: ${m.klass}.${m.method} is not a function`);
@@ -39,6 +44,7 @@ if (process.env.SR3E_SUITE) {
     // Some mutants are the real rule with one option forced, so keep the original reachable.
     if (m.needsOriginal) target[m.needsOriginal] = target[m.method].bind(target);
     target[m.method] = m.impl;
+    }
   }
 
   const { createSuite } = await import('./helpers/assert.mjs');

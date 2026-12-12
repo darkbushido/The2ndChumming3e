@@ -4876,64 +4876,6 @@
         "6734fb6185074cb7"
       ]
     },
-    "gear|Dataline XMT Tap": {
-      "pack": "sr3e-sr3-gear",
-      "by": "build-default-gear",
-      "keep": "448861690a69f91d",
-      "levels": {
-        "1": {
-          "availability": "1/8days",
-          "cost": 1500
-        },
-        "2": {
-          "availability": "2/8days",
-          "cost": 3000
-        },
-        "3": {
-          "availability": "3/8days",
-          "cost": 4500
-        },
-        "4": {
-          "availability": "4/8days",
-          "cost": 6000
-        },
-        "5": {
-          "availability": "5/8days",
-          "cost": 7500
-        },
-        "6": {
-          "availability": "6/8days",
-          "cost": 9000
-        },
-        "7": {
-          "availability": "7/8days",
-          "cost": 10500
-        },
-        "8": {
-          "availability": "8/8days",
-          "cost": 12000
-        },
-        "9": {
-          "availability": "9/8days",
-          "cost": 13500
-        },
-        "10": {
-          "availability": "10/8days",
-          "cost": 15000
-        }
-      },
-      "deleted": [
-        "3bb13f1b50a8a4cb",
-        "41885cb09055c394",
-        "42885e4316418e0b",
-        "458862fca804ed70",
-        "4688648f2df0b7e7",
-        "478866229c2d5882",
-        "488867b5221922f9",
-        "4b886c6eb3dc825e",
-        "4c886e0139c84cd5"
-      ]
-    },
     "gear|ECCM": {
       "pack": "sr3e-sr3-gear",
       "by": "build-default-gear",
@@ -5957,43 +5899,43 @@
       "keep": "71e329148417045a",
       "levels": {
         "1": {
-          "cost": 300,
+          "cost": 450,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 3</p>"
         },
         "2": {
-          "cost": 1200,
+          "cost": 1800,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 12</p>"
         },
         "3": {
-          "cost": 2700,
+          "cost": 4050,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 27</p>"
         },
         "4": {
-          "cost": 4800,
+          "cost": 7200,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 48</p>"
         },
         "5": {
-          "cost": 7500,
+          "cost": 11250,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 75</p>"
         },
         "6": {
-          "cost": 10800,
+          "cost": 16200,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 108</p>"
         },
         "7": {
-          "cost": 14700,
+          "cost": 22050,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 147</p>"
         },
         "8": {
-          "cost": 19200,
+          "cost": 28800,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 192</p>"
         },
         "9": {
-          "cost": 24300,
+          "cost": 36450,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 243</p>"
         },
         "10": {
-          "cost": 30000,
+          "cost": 45000,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 300</p>"
         }
       },
@@ -6015,43 +5957,43 @@
       "keep": "c0356077743de0d1",
       "levels": {
         "1": {
-          "cost": 200,
+          "cost": 300,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 2</p>"
         },
         "2": {
-          "cost": 800,
+          "cost": 1200,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 8</p>"
         },
         "3": {
-          "cost": 1800,
+          "cost": 2700,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 18</p>"
         },
         "4": {
-          "cost": 3200,
+          "cost": 4800,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 32</p>"
         },
         "5": {
-          "cost": 5000,
+          "cost": 7500,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 50</p>"
         },
         "6": {
-          "cost": 7200,
+          "cost": 10800,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 72</p>"
         },
         "7": {
-          "cost": 9800,
+          "cost": 14700,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 98</p>"
         },
         "8": {
-          "cost": 12800,
+          "cost": 19200,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 128</p>"
         },
         "9": {
-          "cost": 16200,
+          "cost": 24300,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 162</p>"
         },
         "10": {
-          "cost": 20000,
+          "cost": 30000,
           "description": "<p><strong>Type:</strong> Know<br><strong>Memory:</strong> 200</p>"
         }
       },
@@ -6681,11 +6623,11 @@
       "keep": "eb2f28f74da856bd",
       "levels": {
         "50": {
-          "cost": 250,
+          "cost": 25,
           "description": "<p><strong>Type:</strong> Mem<br><strong>Memory:</strong> 50</p>"
         },
         "100": {
-          "cost": 500,
+          "cost": 50,
           "description": "<p><strong>Type:</strong> Mem<br><strong>Memory:</strong> 100</p>"
         }
       },
@@ -7005,6 +6947,84 @@
         "9261ee8a2444b9fa",
         "9361f01d9e58ef83"
       ]
+    },
+    "gear|Remote Control ECCM": {
+      "pack": "sr3e-sr3-gear",
+      "by": "hand (TODO 231, SR3 p.306)",
+      "keep": "a231eccm0f5e3060",
+      "levels": {
+        "1": {
+          "availability": "4/7 days",
+          "cost": 7500,
+          "legality": "Legal",
+          "streetIndex": "2",
+          "weight": 1.5
+        },
+        "2": {
+          "availability": "4/7 days",
+          "cost": 15000,
+          "legality": "Legal",
+          "streetIndex": "2",
+          "weight": 1.5
+        },
+        "3": {
+          "availability": "4/7 days",
+          "cost": 22500,
+          "legality": "Legal",
+          "streetIndex": "2",
+          "weight": 1.5
+        },
+        "4": {
+          "availability": "6/14 days",
+          "cost": 60000,
+          "legality": "6P-V",
+          "streetIndex": "3",
+          "weight": 2
+        },
+        "5": {
+          "availability": "6/14 days",
+          "cost": 75000,
+          "legality": "6P-V",
+          "streetIndex": "3",
+          "weight": 2
+        },
+        "6": {
+          "availability": "6/14 days",
+          "cost": 90000,
+          "legality": "6P-V",
+          "streetIndex": "3",
+          "weight": 2
+        },
+        "7": {
+          "availability": "12/28 days",
+          "cost": 245000,
+          "legality": "5P-W",
+          "streetIndex": "4",
+          "weight": 2.5
+        },
+        "8": {
+          "availability": "12/28 days",
+          "cost": 280000,
+          "legality": "5P-W",
+          "streetIndex": "4",
+          "weight": 2.5
+        },
+        "9": {
+          "availability": "12/28 days",
+          "cost": 315000,
+          "legality": "5P-W",
+          "streetIndex": "4",
+          "weight": 2.5
+        },
+        "10": {
+          "availability": "18/45 days",
+          "cost": 500000,
+          "legality": "4P-W",
+          "streetIndex": "0",
+          "weight": 2.5
+        }
+      },
+      "deleted": []
     },
     "gear|Ritual Sorcery Materials - Combat": {
       "pack": "sr3e-mits-gear",
@@ -8804,53 +8824,53 @@
       "levels": {
         "1": {
           "availability": "2/72hrs",
-          "cost": 600,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 6</p>"
+          "cost": 1200,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 12</p>"
         },
         "2": {
           "availability": "4/72hrs",
-          "cost": 2400,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 24</p>"
+          "cost": 4800,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 48</p>"
         },
         "3": {
           "availability": "6/72hrs",
-          "cost": 5400,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 54</p>"
+          "cost": 10800,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 108</p>"
         },
         "4": {
           "availability": "8/72hrs",
-          "cost": 9600,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 96</p>"
+          "cost": 19200,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 192</p>"
         },
         "5": {
           "availability": "9/72hrs",
-          "cost": 12300,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 123</p>"
+          "cost": 24300,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 243</p>"
         },
         "6": {
           "availability": "10/72hrs",
-          "cost": 15600,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 156</p>"
+          "cost": 30000,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 300</p>"
         },
         "7": {
           "availability": "11/72hrs",
-          "cost": 19500,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 195</p>"
+          "cost": 36300,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 363</p>"
         },
         "8": {
           "availability": "12/72hrs",
-          "cost": 24000,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 240</p>"
+          "cost": 43200,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 432</p>"
         },
         "9": {
           "availability": "13/72hrs",
-          "cost": 29100,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 291</p>"
+          "cost": 50700,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 507</p>"
         },
         "10": {
           "availability": "14/72hrs",
-          "cost": 34800,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 348</p>"
+          "cost": 58800,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 588</p>"
         }
       },
       "deleted": [
@@ -8872,53 +8892,53 @@
       "levels": {
         "1": {
           "availability": "2/72hrs",
-          "cost": 500,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 5</p>"
+          "cost": 1200,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 12</p>"
         },
         "2": {
           "availability": "4/72hrs",
-          "cost": 2000,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 20</p>"
+          "cost": 4800,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 48</p>"
         },
         "3": {
           "availability": "6/72hrs",
-          "cost": 4500,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 45</p>"
+          "cost": 10800,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 108</p>"
         },
         "4": {
           "availability": "8/72hrs",
-          "cost": 8000,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 80</p>"
+          "cost": 19200,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 192</p>"
         },
         "5": {
           "availability": "9/72hrs",
-          "cost": 9800,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 98</p>"
+          "cost": 24300,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 243</p>"
         },
         "6": {
           "availability": "10/72hrs",
-          "cost": 12000,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 120</p>"
+          "cost": 30000,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 300</p>"
         },
         "7": {
           "availability": "11/72hrs",
-          "cost": 14600,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 146</p>"
+          "cost": 36300,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 363</p>"
         },
         "8": {
           "availability": "12/72hrs",
-          "cost": 17600,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 176</p>"
+          "cost": 43200,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 432</p>"
         },
         "9": {
           "availability": "13/72hrs",
-          "cost": 21000,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 210</p>"
+          "cost": 50700,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 507</p>"
         },
         "10": {
           "availability": "14/72hrs",
-          "cost": 24800,
-          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 248</p>"
+          "cost": 58800,
+          "description": "<p><strong>Type:</strong> Virt<br><strong>Memory:</strong> 588</p>"
         }
       },
       "deleted": [

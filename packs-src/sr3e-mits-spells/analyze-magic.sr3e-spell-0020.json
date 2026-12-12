@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0020",
     "name": "Analyze Magic",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-detection-mana.svg",
     "system": {
       "category": "Detection",
       "type": "Mana",
@@ -14,7 +14,7 @@
       "target": "F(R)",
       "bookPage": "mits.140",
       "damage": "",
-      "description": ""
+      "description": "<p><strong>What it does.</strong> Lets the subject analyse a spell, spirit or magical item as if assensing it. TN is the Force of the thing analysed; use the Assensing Table for information gained. Aura Reading cannot complement it. Resistance: Detection-spell resistance: Willpower reduces caster successes. <em>· MitS p.140</em></p>\n<p><strong>How it resolves.</strong> <strong>Mana spell</strong> — affects living and magical beings only, never objects or machines. <strong>Range</strong>: Touch — you must touch the subject (an unwilling one takes an Unarmed Combat Test first, SR3 p.178). Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against the Force of the spell or barrier it works against. The subject (who can be you) carries the sense, reaching Force × Magic metres. Successes: 1 general impression, 2 detail with errors, 3 accurate but incomplete, 4+ full detail. Someone who does not want to be found resists with Willpower (SR3 p.192).</p>\n<p><strong>Duration.</strong> Sustained — it lasts only while the caster holds it: 🔒 Sustain it, and every test the caster makes is +2 TN per spell held (up to Sorcery spells at once). Drop it and the effect ends at once (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code (L): resist with Willpower against TN ⌊Force ÷ 2⌋; the Drain is Light. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it.</p>"
     },
     "effects": []
   },

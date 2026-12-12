@@ -661,6 +661,8 @@ export class SR3ECombat extends Combat {
       await actor.unsetFlag('The2ndChumming3e', 'tempMagicLoss').catch(() => {});
       // A shock stun is counted in Combat Turns, which stop when the fight does (SR3 p.124-125).
       await actor.clearStunned?.();
+      // A held aim carries over Combat Turns (SR3 p.107), not past the fight it was taken in.
+      if (actor.system.aim?.points) await actor.update({ 'system.aim': { points: 0, weaponId: '', phase: '' } });
     }
 
     ui.notifications.info('Combat ended — pools refreshed.');

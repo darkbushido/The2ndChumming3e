@@ -23,7 +23,7 @@
       "availability": "3/36hrs",
       "streetIndex": ".8",
       "bookPage": "sr3.282",
-      "description": "<p><strong>Mount:</strong> Top</p>",
+      "description": "<p><strong>Mount:</strong> Top</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (SR3 p.280, p.110): A magnifying scope (1-3): each level moves the target one range band closer. Top mount, not with a smartlink, Concealability −1.</p><p><strong>In this system:</strong> Automated: installed on a gun, its level moves the range band toward Short in the fire dialog (only the best device counts). By hand: the Concealability change.</p></div>",
       "modFor": "weapon",
       "legality": "Legal",
       "modifiers": [
@@ -32,7 +32,8 @@
           "value": 1,
           "perRating": true
         }
-      ]
+      ],
+      "mount": "Top/Under"
     }
   },
   "embedded": {}

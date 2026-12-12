@@ -21,7 +21,8 @@
       "notes": "<p>The book prints the Damage Code as \"12M (Stun)\".</p><p>SR3 p.283 — Legality 3-J. Blast –1/m.</p>",
       "isAoE": true,
       "blast": "-1/m",
-      "hands": 1
+      "hands": 1,
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.283): A 12M Stun grenade with little fragmentation: it relies on its blast (−1 Power per metre) to stun or injure. A thrown grenade: it scatters if it misses, then blasts an area. Damage 12M Stun; blast -1/m; Concealability 6.</p><p><strong>In this system:</strong> Throw it from the sheet: a miss scatters first, then everyone inside the blast defends and resists; a grenade with no Damage Code (smoke, gas, flash) leaves a Region on the map. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "flags": {

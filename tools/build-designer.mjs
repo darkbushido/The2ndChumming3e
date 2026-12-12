@@ -159,7 +159,7 @@ export async function build(out) {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(join(out, 'lib'), { recursive: true });
   for (const f of readdirSync(join(ROOT, 'designer'))) copyFileSync(join(ROOT, 'designer', f), join(out, f));
-  const mods = [...new Set([...moduleClosure(), ...moduleClosure('vehicle-designer-view.mjs'), ...moduleClosure('weapon-designer-view.mjs'), ...moduleClosure('book-vehicle-view.mjs'), ...moduleClosure('armor-designer-view.mjs')])];
+  const mods = [...new Set([...moduleClosure(), ...moduleClosure('vehicle-designer-view.mjs'), ...moduleClosure('weapon-designer-view.mjs'), ...moduleClosure('book-vehicle-view.mjs'), ...moduleClosure('armor-designer-view.mjs'), ...moduleClosure('deck-designer-view.mjs')])];
   for (const f of mods) {
     if (f === 'mod-rating-table.mjs') writeFileSync(join(out, 'lib', f), ratingTableSource());
     else copyFileSync(join(ROOT, 'scripts', 'data', f), join(out, 'lib', f));
@@ -172,6 +172,9 @@ export async function build(out) {
   // The weapon pictures (TODO 300) — the folder may hold none yet.
   mkdirSync(join(out, 'weapons'), { recursive: true });
   if (existsSync(join(ROOT, 'styles', 'weapons'))) cpSync(join(ROOT, 'styles', 'weapons'), join(out, 'weapons'), { recursive: true });
+  // The armour pictures (TODO 306) — the folder may hold none yet.
+  mkdirSync(join(out, 'armor'), { recursive: true });
+  if (existsSync(join(ROOT, 'styles', 'armor'))) cpSync(join(ROOT, 'styles', 'armor'), join(out, 'armor'), { recursive: true });
   // The item icons the catalogue names.
   mkdirSync(join(out, 'icons'), { recursive: true });
   const icons = new Set(Object.values(cat.items).flatMap(i => [i.img, ...(i.system.installed ?? []).map(m => m.img)]).filter(Boolean));

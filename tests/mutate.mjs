@@ -36,7 +36,7 @@ const survivors = [];
 const broken    = [];
 
 for (const [i, m] of chosen.entries()) {
-  process.stdout.write(`  [${i + 1}/${chosen.length}] ${m.id}\n    ${m.klass}.${m.method} → ${m.was}\n`);
+  process.stdout.write(`  [${i + 1}/${chosen.length}] ${m.id}\n    ${m.source ? m.source.file : `${m.klass}.${m.method}`} → ${m.was}\n`);
 
   const res = spawnSync(process.execPath, [join(here, 'run.mjs'), m.suite], {
     // Swallow the suite's own output: it is EXPECTED to be full of failures, and printing

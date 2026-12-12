@@ -23,7 +23,7 @@
       "availability": "6/12hrs",
       "streetIndex": "1",
       "bookPage": "sr3.282",
-      "description": "<p><strong>Mount:</strong> Under</p>",
+      "description": "<p><strong>Mount:</strong> Under</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (SR3 p.280): Under-barrel legs. RC 2, but only once set up (a Simple Action).</p><p><strong>In this system:</strong> Automated: installed on a gun, its RC is offered in the GM's target-number window while it is set up. By hand: the setup action and the Concealability change.</p></div>",
       "modFor": "weapon",
       "legality": "Legal",
       "modifiers": [
@@ -33,7 +33,8 @@
           "perRating": true,
           "whenDeployed": true
         }
-      ]
+      ],
+      "mount": "Under"
     }
   },
   "embedded": {}

@@ -19,6 +19,7 @@
  */
 
 import { PhaseTargets } from './phase-targets.mjs';
+import { TakeAim } from './take-aim.mjs';
 
 /** Every action the system can charge by itself, with its cost and page. */
 export const ACTIONS = {
@@ -41,6 +42,12 @@ export const ACTIONS = {
   observeInDetail:   { cost: 'simple',  label: 'Observe in Detail',            page: 'SR3 p.106' },
   changeGunMode:     { cost: 'simple',  label: 'Change Gun Mode',              page: 'SR3 p.106' },
   dropObject:        { cost: 'free',    label: 'Drop Object',                  page: 'SR3 p.105' },
+  // A rigger's actions with a remote-control deck — SR3 p.156-157 (TODO 231; `DECK_ACTIONS` in drone-network.mjs)
+  droneFreeAction:   { cost: 'free',    label: 'Deck Free Action',             page: 'SR3 p.156' },
+  droneAffiliate:    { cost: 'simple',  label: 'Affiliate/Disaffiliate Drone', page: 'SR3 p.156' },
+  droneJump:         { cost: 'simple',  label: 'Jump In / Captain’s Chair',   page: 'SR3 p.157' },
+  droneCommand:      { cost: 'complex', label: 'Issue a Drone Command',        page: 'SR3 p.157' },
+  droneObserveSecondary: { cost: 'complex', label: 'Observe Through a Secondary Drone', page: 'SR3 p.157' },
   // The GM's own marks on the tracker — an action the system did not see.
   simpleAction:      { cost: 'simple',  label: 'Simple Action',                page: 'SR3 p.105' },
   complexAction:     { cost: 'complex', label: 'Complex Action',               page: 'SR3 p.107' },
@@ -129,11 +136,11 @@ export const ActionEconomy = {
 
   /** Actor fields an action can spend. */
   SNAP_ACTOR: ['combatPoolSpent', 'spellPoolSpent', 'astralPoolSpent', 'initiatePoolSpent', 'hackingPoolSpent', 'roundsFiredThisPhase', 'karmaPool',
-               'karmaPoolSpent', 'targetsThisPhase'],
+               'karmaPoolSpent', 'targetsThisPhase', 'aim'],
   /** Object fields, copied and compared by VALUE — who was shot at this phase (TODO 56.2). */
-  SNAP_OBJECT: { targetsThisPhase: v => PhaseTargets.normalize(v) },
+  SNAP_OBJECT: { targetsThisPhase: v => PhaseTargets.normalize(v), aim: v => TakeAim.normalize(v) },
   /** Item fields an action can spend — rounds in a gun, a thrown stack, an ammunition stock. */
-  SNAP_ITEM: ['loadedRounds', 'loadedAmmoType', 'quantity', 'rounds', 'reloads'],
+  SNAP_ITEM: ['loadedRounds', 'loadedAmmoType', 'quantity', 'rounds', 'reloads', 'ready', 'readiedCount'],
   SNAP_TYPES: ['firearm', 'projectile', 'thrown', 'ammunition'],
 
   /** A snapshot of `{ system, items: [{ id, name, type, system }] }` plain data, taken at `at`. */
@@ -195,6 +202,7 @@ export const ActionEconomy = {
   /** A value as the undo dialog shows it — a target record as its count. */
   display(v) {
     if (v && typeof v === 'object' && Array.isArray(v.targets)) return `${v.targets.length} target${v.targets.length === 1 ? '' : 's'} shot at`;
+    if (v && typeof v === 'object' && 'points' in v) return `${v.points} aim`;
     return String(v);
   },
 

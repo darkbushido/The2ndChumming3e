@@ -34,6 +34,12 @@ import { Ledger } from './data/ledger.mjs';
 import { knownRating } from './data/item-rating.mjs';
 import { AmmoStock } from './data/ammo-stock.mjs';
 import { restockImage, restockActorImage } from './data/item-icons.mjs';
+import { ZoeArmor } from './data/zoe-armor.mjs';
+import { ImplantIcons } from './data/implant-icons.mjs';
+import { FirearmIcons } from './data/firearm-icons.mjs';
+import { DrugIcons } from './data/drug-icons.mjs';
+import { SpellIcons } from './data/spell-icons.mjs';
+import { VehicleIcons } from './data/vehicle-icons.mjs';
 import { PackFixes070 } from './data/pack-corrections-0-7-0.mjs';
 import { SpellBookFixes } from './data/spell-book-fixes.mjs';
 import { ReadyWeapon } from './data/ready-weapon.mjs';
@@ -47,13 +53,27 @@ import { IntegralMods } from './data/integral-mods.mjs';
 import { PrintedRC } from './data/printed-rc.mjs';
 import { DesignCosts } from './data/design-costs.mjs';
 import { IcBookFixes } from './data/ic-book-fixes.mjs';
+import { IcDamage } from './data/ic-damage.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
 import { WeaponCategoryFixes } from './data/weapon-category-fixes.mjs';
 import { convergenceDelta } from './data/sheaf-steps.mjs';
 import { OrthodoxMode } from './data/orthodox-mode.mjs';
 import { ExampleCharacterArt } from './data/example-character-art.mjs';
 import { SpiritArt } from './data/spirit-art.mjs';
+import { SkillDescriptions } from './data/skill-descriptions.mjs';
 import { CharacterPackMerge } from './data/character-pack-merge.mjs';
+import { CharacterFolders, PACK as CHAR_PACK } from './data/character-folders.mjs';
+import { ModDescriptions } from './data/mod-descriptions.mjs';
+import { SpellDescriptions } from './data/spell-descriptions.mjs';
+import { WeaponDescriptions } from './data/weapon-descriptions.mjs';
+import { WareDescriptions } from './data/ware-descriptions.mjs';
+import { GearDescriptions } from './data/gear-descriptions.mjs';
+import { VmDescriptions } from './data/vehicle-matrix-descriptions.mjs';
+import { ClipConceal } from './data/clip-conceal.mjs';
+import { BookCorrections092 } from './data/book-corrections-092.mjs';
+import { BeltAvailability } from './data/belt-availability.mjs';
+import { ArchetypeFixes } from './data/archetype-fixes.mjs';
+import { VirtualInstructor } from './data/virtual-instructor.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -822,6 +842,269 @@ const MIGRATIONS = [
     fixActor: actor => CharacterPackMerge.fixActor(actor),
   },
 
+  {
+    version: '0.10.0',
+    label: 'The melee weapon a character is equipped with is in hand (TODO 49)',
+    /**
+     * Equip now puts the weapon in hand (`ReadyWeapon.equipUpdate`), and a melee weapon only defends while it is held. A sheet
+     * that was equipped before this, with the weapon sheathed (`ready: false`), would stop defending with it — so the equipped
+     * melee weapon is readied. Rule in `ReadyWeapon.readyEquippedMelee` (pure, tested). Characters and NPCs; idempotent.
+     */
+    fixItem: item => ReadyWeapon.readyEquippedMelee(item, item?.parent?.system?.equippedMelee, item?.parent?.type ?? null),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Weapon accessories and vehicle mods explain what they do at the table and in this system (TODO 320)',
+    /**
+     * The packs' descriptions gained an "At the table / In this system" note (`MOD_DESCRIPTIONS`,
+     * `scripts/data/mod-descriptions.mjs`, pure, tested); an owned copy is its own document, so it gets the same note here.
+     * APPENDS only: the existing text is kept, and an item that already carries a note (even one a GM edited) is left alone.
+     * World items and every actor's items. Idempotent.
+     */
+    fixItem: item => ModDescriptions.fillDelta(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Fashion drains +1(L) and Personal Thermostat has LOS range again, as the books print them',
+    /**
+     * The 0.9.0 spell audit moved both off the printed entry (MitS p.147, TWL p.119); the maintainer, 2026-11-24:
+     * "as printed". Rule in `SpellBookFixes.fixItem092` (`scripts/data/spell-book-fixes.mjs`, pure, tested).
+     * ⚠ **This OVERWRITES, and argues for it:** a field changes only while it still holds EXACTLY the value 0.9.0
+     * wrote, gated on the book page, so a GM's own value is kept. Runs BEFORE the description entry below, which
+     * builds its text from these fields. World items, actors' spells and unlinked tokens; idempotent.
+     */
+    fixItem: item => SpellBookFixes.fixItem092(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Every pack spell explains itself: what it does, how it resolves, its duration (Permanent spells held for the base time), Drain, and what the system automates',
+    /**
+     * Players read Heal as a one-shot and healed nothing (game session, 0.9.1). Rule in `SpellDescriptions`
+     * (`scripts/data/spell-descriptions.mjs`, pure, tested) — the same builder `tools/write-spell-descriptions.mjs` ran over the packs.
+     *
+     * ⚠ **This OVERWRITES, and argues for it:** only a spell whose description is still blank or EXACTLY one of the curator notes
+     * the old packs shipped (kept in the new text), and only one the table knows by name and book. A GM's own text is never touched.
+     * World items, actors' spells and unlinked tokens; idempotent (the new text is neither blank nor a shipped note).
+     */
+    fixItem: item => SpellDescriptions.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Every pack weapon, melee weapon, grenade, bow, round and vehicle weapon says what it does at the table and what the system automates',
+    /**
+     * The maintainer, 2026-11-24: descriptions on all gear. Rule in `WeaponDescriptions` (`scripts/data/weapon-descriptions.mjs`,
+     * pure, tested) — the same builder `tools/write-weapon-descriptions.mjs` ran over the packs.
+     * FILLS ONLY: a blank description on an item the pack table knows (its book page names a source book). A GM's own text is
+     * never touched. World items, actors' items and unlinked tokens; idempotent (the new text is not blank).
+     */
+    fixItem: item => WeaponDescriptions.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Cyberware, bioware, drugs and medical gear say what they do at the table and in this system',
+    /**
+     * `WareDescriptions` (`scripts/data/ware-descriptions.mjs`, pure, tested): one note APPENDED after the existing text —
+     * what the item does (book and printed page) and what the system automates, generated from its own fields. An item that
+     * already carries a note, even one a GM edited, is left alone. World items and every actor's items; idempotent.
+     */
+    fixItem: item => WareDescriptions.fillDelta(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'General gear and armour explain what they do at the table and in this system (TODO NNN)',
+    /**
+     * Every item in the core, Cannon Companion and M&M gear and armour packs gained an "At the table / In this system" note
+     * (`GearDescriptions`, `scripts/data/gear-descriptions.mjs`, pure, tested); an owned copy is its own document, so it gets it here.
+     * APPENDS only — gear to `description`, armour to `notes` — so a GM's text stays above it; an item that already carries a note,
+     * a weapon accessory, a Matrix/MitS item and anything with no book page (a GM's own) is left alone. World items, actors' items
+     * and unlinked tokens; idempotent.
+     */
+    fixItem: item => GearDescriptions.fillDelta(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Vehicles, drones, cyberdecks, programs, agents, IC and hosts explain what they are at the table and in this system (TODO NNN)',
+    /**
+     * Rule in `VmDescriptions` (`scripts/data/vehicle-matrix-descriptions.mjs`, pure, tested). APPENDS only: the existing
+     * `notes` (programs: `description`) stay, and a document that already carries a note (even a GM-edited one) is left alone.
+     * Vehicles, agents, IC and hosts are actors (`fixActor`); cyberdecks and programs are items (`fixItem`). Idempotent.
+     */
+    fixItem: item => VmDescriptions.fillDelta(item),
+    fixActor: actor => VmDescriptions.fillDelta(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Prepacked clips of 20 rounds or more lose 1 Concealability per extra 10 rounds (SR3 p.281)',
+    /**
+     * The maintainer ruled in the 0.9.2 rules check that the Ammunition table's footnote ("-1 Concealability per extra
+     * 10 rounds of ammo", SR3 p.281) applies to every generated "N-Rnd Clip": the packs were corrected, and an owned copy is
+     * its own document. ⚠ **OVERWRITES** — the case is argued in `ClipConceal.fixItem` (`scripts/data/clip-conceal.mjs`):
+     * only builder-made clips without the 0.9.2 `clipConceal` flag, which the update sets. World items, actors' items and
+     * unlinked tokens; idempotent.
+     */
+    fixItem: item => ClipConceal.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Belted ammunition adds rounds/100 to its Availability (SR3 p.281)',
+    /**
+     * The maintainer ruled in the 0.9.2 rules check that the Ammunition table's footnote ("Belted ammo: add rounds/100 to
+     * Availability", SR3 p.281) applies to the generated belts. ⚠ **OVERWRITES**, argued in `BeltAvailability.fixItem`
+     * (`scripts/data/belt-availability.mjs`): only a builder-made belt without the `beltAvail` flag whose Availability is
+     * still the loose rounds' shipped figure; the update stamps the flag. World items, actors' items and unlinked tokens; idempotent.
+     */
+    fixItem: item => BeltAvailability.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Core-book corrections to shipped gear: stats, pages, fire modes, names (0.9.2 rules check)',
+    /**
+     * The rules check found shipped figures that differ from the core rulebook; the packs were corrected and an owned copy
+     * is its own document. `BookCorrections092` (`scripts/data/book-corrections-092.mjs`, pure, tested) is a table of
+     * `{ name, type, field, from, to }`. ⚠ **OVERWRITES**, and argues the case there: a row fires only when the copy still
+     * holds EXACTLY the figure this system shipped, so a GM's own number is left, and a second run finds nothing.
+     * Runs AFTER the clip-Concealability migration above (the Hi-C rows start from its result). Vehicles and drones are
+     * actors, hence `fixActor`. World items, actors' items and unlinked tokens; idempotent.
+     */
+    fixItem: item => BookCorrections092.fixItem(item),
+    fixActor: actor => BookCorrections092.fixItem(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'IC damage follows the stat blocks: (Rating)<level> Overload, plus the Ripper and Sparky Biofeedback attacks (TODO 292, MDF pp.40-44, p.26)',
+    /**
+     * The `sr3e-mdf-ic` pack carried "6L Stun"-style codes authored from the old gradings; it now has each Attack utility's
+     * level as Overload and a `biofeedbackDamage` for Nosebleed (Ripper) and Killjoy (Sparky). Rule in `IcDamage.fixActor`
+     * (`scripts/data/ic-damage.mjs`, pure, tested).
+     *
+     * ⚠ **This OVERWRITES, and argues for it:** `damage` is rewritten ONLY while it still equals the exact string the pack
+     * shipped for that IC type — an edited code is kept. `biofeedbackDamage` is filled only while empty. World actors and
+     * unlinked tokens; idempotent. The notes text is not touched (a GM may have written in it).
+     */
+    fixActor: actor => IcDamage.fixActor(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'The Characters pack moves into the Characters folder; the empty Example/Sample Characters folders go (TODO 345)',
+    /**
+     * `packFolders` seed only a new world, so a world made before 0.9.1 kept the pack in its own old folder (TODO 314's
+     * live walk). Rule in `CharacterFolders.plan` (`scripts/data/character-folders.mjs`, pure, tested).
+     * ⚠ **This OVERWRITES one world setting, and argues for it:** `core.compendiumConfiguration[<the pack>].folder` is the
+     * sidebar folder the GM sees; the old folder names only ever held this pack (or the example pack it replaced). A folder is
+     * deleted ONLY when it is named Example/Sample Characters and holds no pack and no sub-folder. Idempotent.
+     */
+    fixWorld: () => SR3EMigrations._fixCharacterFolders(),
+  },
+
+  {
+    version: '0.10.0',
+    label: "Sample characters: the deckers' decks ship equipped, the riggers' rigs active, the (E)/(F) spells carry their limit (TODO 329, 330, 346, SR3 p.44, p.67, p.207)",
+    /**
+     * Rule in `ArchetypeFixes` (`scripts/data/archetype-fixes.mjs`, pure, tested). FILLS ONLY: `equippedCyberdeck` and
+     * `activeVCRItemId` while blank, `limitExclusive`/`limitFetish` while blank — matched by the sample's name and the item's shipped name.
+     * World actors, actors' items and unlinked tokens; idempotent.
+     */
+    fixActor: actor => ArchetypeFixes.fixActor(actor),
+    fixItem: item => ArchetypeFixes.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Virtual Instructor chips priced by the formula: (skill + Instruction)² x 3 Mp, Mp x 100¥ (TODO 310, SR3 p.95, p.223, p.296)',
+    /**
+     * The packs sized the skill and Instruction ratings apart and added them (a Lev 7 chip at 195 Mp); SR3 p.95 adds the
+     * RATINGS, then sizes (363 Mp). ⚠ **OVERWRITES**, argued in `VirtualInstructor.fixItem` (`scripts/data/virtual-instructor.mjs`):
+     * cost and the description's Memory only while they still hold the shipped figure for the copy's level. World items,
+     * actors' items and unlinked tokens; idempotent.
+     */
+    fixItem: item => VirtualInstructor.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Cyberware and bioware pictures: the old textures become the drawn implant (eye, arm, datajack, muscle, heart…) (TODO 185)',
+    /**
+     * Foundry embeds items, so the pack pass (`tools/apply-item-icons.mjs`) never reaches the copies already on a
+     * character. Only a STOCK picture moves (`isStockImage` via `restockImage`) — one a GM or player chose is kept.
+     * Idempotent: a switched item already shows the wanted icon and yields null.
+     */
+    fixItem: item => ImplantIcons.fixItem(item, restockImage),
+  },
+  {
+    version: '0.10.0',
+    label: 'Firearm pictures: carbines and very heavy pistols get their own silhouette (TODO 181)',
+    /**
+     * Owned copies are embedded, so the pack pass misses them. Only a STOCK picture moves (`restockImage`): a carbine
+     * still on the assault-rifle silhouette, a very heavy pistol on the heavy one. A chosen picture stays. Idempotent.
+     */
+    fixItem: item => FirearmIcons.fixItem(item, restockImage),
+  },
+  {
+    version: '0.10.0',
+    label: 'Drug pictures: the old drugs texture becomes a drawn icon — syringe, pill, inhaler, patch, gas, pathogen, poison (TODO 180)',
+    /** Owned copies are embedded; only a STOCK picture moves (`restockImage`), a chosen one stays. Idempotent. */
+    fixItem: item => DrugIcons.fixItem(item, restockImage),
+  },
+  {
+    version: '0.10.0',
+    label: 'Spell pictures: the old spells texture becomes a mystic circle, coloured by category (TODO 186)',
+    /** Owned copies are embedded; only a STOCK picture moves (`restockImage`), a chosen one stays. Idempotent. */
+    fixItem: item => SpellIcons.fixItem(item, restockImage),
+  },
+  {
+    version: '0.10.0',
+    label: "Drone pictures: a drawn icon by how the drone moves — rotor, fixed-wing, wheeled, tracked, walker… (TODO 183)",
+    /**
+     * Actors are embedded too. Drones only (the maintainer, 2026-12-04 — vehicles keep their model art and get a sheet
+     * badge). Only a STOCK picture moves (`VehicleIcons.fixActor`): the old texture, Foundry's default or the drawn chassis
+     * art. The token keeps the chassis art; a picture someone chose stays. Idempotent.
+     */
+    fixActor: actor => VehicleIcons.fixActor(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Weapons linked to a vehicle mount show its badge (TODO 332)',
+    /**
+     * A firearm or vehicle weapon already linked to a mount (`system.mountId`, TODO 234) gets the badged icon —
+     * `restockImage` derives the mount from the item's parent actor. ⚠ OVERWRITES `img`, with the 0.6.2 argument: only a
+     * STOCK picture (`isStockImage`), never one someone chose. World items have no parent, so stay plain. Idempotent.
+     */
+    fixItem: item => ((item.type === 'firearm' || item.type === 'vehicleweapon') && restockImage(item)
+      ? { img: restockImage(item) } : null),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Zoé armour is spelled as printed, and its duplicate pack entries are one (CC p.49)',
+    /**
+     * Rule in `ZoeArmor` (`scripts/data/zoe-armor.mjs`, pure, tested).
+     *
+     * ⚠ **This OVERWRITES, and argues for it:** only the "Zoe" / U+FFFD prefix of an armour named for one of the three
+     * Zoé lines (the rest of a name is kept), a picture path that no longer exists, and a compendium source naming a
+     * deleted entry. World items, actors and unlinked tokens. Idempotent.
+     */
+    fixItem: item => ZoeArmor.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Skills get a description of what they do (TODO 377)',
+    /** Owned skills are copies, so the pack text does not reach them. Fills a BLANK description only; idempotent. */
+    fixItem: SkillDescriptions.fixItem,
+  },
 ];
 
 /**
@@ -966,6 +1249,8 @@ export const SR3EMigrations = {
 
   async _apply(m) {
     let count = 0;
+    // `fixWorld` (TODO 345) — a world-level fix (settings, folders) that no document hook reaches. Returns a count.
+    if (m.fixWorld) count += (await m.fixWorld()) ?? 0;
     if (!m.items && !m.fixItem && !m.fixActor && !m.fixActorItems) return count;
 
     // ── World actors ────────────────────────────────────────────────────────
@@ -1019,6 +1304,36 @@ export const SR3EMigrations = {
     await game.settings.set(SYSTEM, SETTING, game.system.version);
     ui.notifications?.info(`SR3E: forced migration touched ${total} document(s).`);
     return total;
+  },
+
+  /**
+   * TODO 345 — carry out `CharacterFolders.plan` on this world. Returns how many things changed (0 when none).
+   * Foundry-side only: the decision is the pure plan.
+   */
+  async _fixCharacterFolders() {
+    if (!game.packs.get(CHAR_PACK)) return 0;
+    const KEY = 'compendiumConfiguration';
+    const cfg = foundry.utils.deepClone(game.settings.get('core', KEY) ?? {});
+    const comp = game.folders.filter(f => f.type === 'Compendium');
+    const folders = comp.map(f => ({ id: f.id, name: f.name, parentId: f.folder?.id ?? null,
+      packs: game.packs.filter(p => p.collection !== CHAR_PACK && p.folder?.id === f.id).length,
+      children: comp.filter(c => c.folder?.id === f.id).length }));
+    const plan = CharacterFolders.plan({ current: cfg[CHAR_PACK]?.folder ?? null, folders });
+    if (!plan) return 0;
+    let n = 0;
+    let to = plan.moveTo;
+    if (plan.create) {
+      const made = await Folder.create({ name: plan.create.name, type: 'Compendium', sorting: 'a', folder: plan.create.parentId });
+      to = made.id; n++;
+    }
+    if (to) {
+      cfg[CHAR_PACK] = { ...(cfg[CHAR_PACK] ?? {}), folder: to };
+      await game.settings.set('core', KEY, cfg);
+      n++;
+    }
+    if (plan.deletes.length) { await Folder.deleteDocuments(plan.deletes); n += plan.deletes.length; }
+    console.log(`SR3E | 0.10.0: Characters pack folder — ${n} change(s)`, plan);
+    return n;
   },
 
   /** Exposed for tests. */

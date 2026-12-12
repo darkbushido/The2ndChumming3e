@@ -1,10 +1,13 @@
+import { PoolBadge } from '../data/pool-badge.mjs';
 import { SR3EItem } from './SR3EItem.js';
 import { parseMods } from '../SR3EMods.js';
 import { itemRating, vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
 import { Rigging } from '../data/rigging.mjs';
 import { InsectSpirits } from '../data/insect-spirits.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
+import { Rocket } from '../data/rocket.mjs';
 import * as Sustaining from '../data/sustaining.mjs';
+import { PermanentSpell } from '../data/permanent-spell.mjs';
 import { DrugRules } from '../data/drug-rules.mjs';
 import { Ledger } from '../data/ledger.mjs';
 import { Blast } from '../data/blast.mjs';
@@ -28,12 +31,15 @@ import { ArmorMods } from '../data/armor-mods.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Misfire } from '../data/misfire.mjs';
 import { InitiateAstral } from '../data/initiate-astral.mjs';
+import { Geasa } from '../data/geasa.mjs';
 import { AdeptLevels } from '../data/adept-levels.mjs';
 import { ExtraDamage } from '../data/extra-damage.mjs';
 import { ShockStun, STUN_TN, STUN_STATUS, STUN_PAGE } from '../data/shock-stun.mjs';
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { NpcCorner } from '../data/npc-corner.mjs';
 import { DumpShock } from '../data/dump-shock.mjs';
+import { IcDamage } from '../data/ic-damage.mjs';
+import { OrthodoxBlackIC } from '../data/orthodox-black-ic.mjs';
 
 export class SR3EActor extends Actor {
 
@@ -627,6 +633,34 @@ export class SR3EActor extends Actor {
     if (!opposed) await SR3EActor._postCCResult(ccCtx, atkDice, defDice);
   }
 
+  /**
+   * A Biofeedback hit on a decker (MDF p.26, TODO 292): Stun or Physical by user mode (p.27 — Tortoise and AR immune),
+   * resisted with **Willpower, no armour** (the maintainer, 2026-11-30, as dumpshock, TODO 201). Biofeedback Filtering
+   * mitigates it (p.26) — named for the GM, never applied. Offered, never applied: the standard soak card.
+   */
+  static _biofeedbackSoakHtml(loser, winner, staged, track, rawDamage) {
+    if (track === 'immune') {
+      return `<div class="sr-staging-result">🛡 ${loser?.name ?? 'The user'} is in ${loser?.system?.matrixUserMode || 'a meat-world mode'}: immune to Biofeedback (MDF p.27).</div>`;
+    }
+    const soakCtx = JSON.stringify({
+      attackerActorId: actorRef(winner) ?? null,
+      targetActorId:   actorRef(loser),
+      isMelee:         false,
+      stagedPower:     staged.power,
+      stagedLevel:     staged.level,
+      isStun:          track === 'stun',
+      rawDamage,
+      resistAttr:      'willpower',
+      noArmor:         true,
+      noArmorNote:     'Biofeedback: no armour applies (MDF p.26); Biofeedback Filtering mitigates it',
+      noKnockdown:     true,
+    }).replace(/'/g, '&#39;');
+    return `
+      <div class="sr-soak-action">
+        <button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${loser.name}: Resist Biofeedback (Willpower)</button>
+      </div>`;
+  }
+
   static async _postCCResult(ctx, atkDice, defDice) {
     const atkHits = atkDice.filter(d => d.success).length;
     const defHits = defDice.filter(d => d.success).length;
@@ -655,18 +689,25 @@ export class SR3EActor extends Actor {
       const staged     = SR3EItem.stageDamage(winnerDmgBase, net);
       const isVRHot    = (loser?.system?.matrixUserMode ?? '') === 'VR-Hot';
       const isStun     = staged.isStun && !isVRHot;
-      const trackLabel = isStun ? 'Stun' : 'Physical';
+      // Cybercombat's Attack deals Overload (MDF p.26) — the Matrix Condition Monitor, not Stun or Physical. Only a
+      // Biofeedback attack (Ripper, Sparky) reaches the user's own track, by user mode (TODO 292).
+      const isBio      = atkWins && !!ctx.atkBiofeedback;
+      const bioTrack   = isBio ? IcDamage.biofeedbackTrack(loser?.system?.matrixUserMode) : null;
+      const trackLabel = isBio ? (bioTrack === 'physical' ? 'Physical Biofeedback' : bioTrack === 'stun' ? 'Stun Biofeedback' : 'Biofeedback')
+        : 'Overload';
 
       const stagingHtml = `
         <div class="sr-staging-result">
           💻 ${atkWins ? '⚔ Attacker' : '🛡 Defender'} wins! ${atkHits} vs ${defHits} (net ${net}):
           ${winnerDmgCode} → <strong>${staged.power}${staged.level} ${trackLabel}</strong>
-          ${isVRHot ? '<span style="color:var(--sr-red);font-size:11px"> (VR-Hot: Physical)</span>' : ''}
+          ${isBio && isVRHot ? '<span style="color:var(--sr-red);font-size:11px"> (VR-Hot: Physical)</span>' : ''}
         </div>`;
 
       const loserIsIC = loser?.type === 'ic' || loser?.type === 'agent';
       let soakBtn;
-      if (loserIsIC) {
+      if (isBio && !loserIsIC) {
+        soakBtn = SR3EActor._biofeedbackSoakHtml(loser, winner, staged, bioTrack, winnerDmgCode);
+      } else if (loserIsIC) {
         const resistCtx = JSON.stringify({
           icActorId:      actorRef(loser),
           stagedPower:    staged.power,
@@ -1593,6 +1634,10 @@ export class SR3EActor extends Actor {
           ${noteHtml}
           ${desc}
           <div style="font-size:11px;color:var(--sr-text);margin:3px 0">IC: <strong>${icList}</strong></div>
+          <label style="display:block;font-size:11px;margin-top:4px" title="MDF p.23: -10 from the IC's Initiative for each phase already past. Offered; edit it before activating.">
+            Initiative offset for the triggered IC:
+            <input type="number" class="sheaf-ic-offset" value="${_pen}" step="1" style="width:60px;margin-left:4px"/>
+          </label>
           <div style="display:flex;gap:6px;margin-top:8px">
             <button class="sheaf-activate-btn" data-choice="public"
                     data-host-id="${hostActor.id}" data-step-index="${stepIdx}">📢 Public</button>
@@ -1695,18 +1740,27 @@ export class SR3EActor extends Actor {
 
     let targetId  = null;
     let confirmed = false;
+    // A second, Biofeedback attack — Ripper's Nosebleed, Sparky's Killjoy (MDF pp.43-44, TODO 292).
+    const bioCode = (this.system.biofeedbackDamage ?? '').trim();
+    const bioName = IcDamage.forType(this.system.icType, this.system.rating)?.bioName || 'Biofeedback';
+    let useBio = false;
 
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${this.name}: Attack` },
       content: `
         <div style="padding:8px 0">
           <p style="margin:0 0 8px;font-size:12px;color:var(--color-text-dark-secondary)">
-            ${atk.label}: <strong>${atk.skillName}</strong> &nbsp;|&nbsp; Damage: <strong>${atk.damageCode}</strong>
+            ${atk.label}: <strong>${atk.skillName}</strong> &nbsp;|&nbsp; Damage: <strong>${atk.damageCode} Overload</strong>
           </p>
           <label style="display:block">
             Target:
             <select id="ic-target" style="width:100%;margin-top:4px">${targetOptions}</select>
           </label>
+          ${bioCode ? `<label style="display:block;margin-top:8px">Attack (MDF p.26):
+            <select id="ic-attack-kind" style="width:100%;margin-top:4px">
+              <option value="overload">Attack — ${atk.damageCode} Overload (Matrix Condition Monitor)</option>
+              <option value="bio">Attack: ${bioName} — ${bioCode} Biofeedback (the user's own track)</option>
+            </select></label>` : ''}
         </div>`,
       buttons: [
         {
@@ -1715,6 +1769,7 @@ export class SR3EActor extends Actor {
           default: true,
           callback: (_e, _b, dlg) => {
             targetId  = dlg.element.querySelector('#ic-target')?.value ?? null;
+            useBio    = !!bioCode && dlg.element.querySelector('#ic-attack-kind')?.value === 'bio';
             confirmed = true;
           },
         },
@@ -1738,8 +1793,9 @@ export class SR3EActor extends Actor {
       atkSkillDice:     atk.skillDice,
       atkHackPoolAvail: atk.hackPoolAvail,
       atkTN:            atk.tn,
-      atkDamageCode:    atk.damageCode,
-      atkDamageBase:    atk.damageBase,
+      atkDamageCode:    useBio ? bioCode : atk.damageCode,
+      atkDamageBase:    useBio ? SR3EItem.parseDamageCode(bioCode) : atk.damageBase,
+      atkBiofeedback:   useBio,   // TODO 292 — the hit lands on the user's own track, resisted with Willpower
       atkFirewall:      atk.firewall,
       atkSoakPool:      atk.soakPool,
       atkUserMode:      atk.userMode,
@@ -1899,8 +1955,12 @@ export class SR3EActor extends Actor {
    * per-phase figure editable). The GM confirms or edits the figure; nothing happens on Cancel but the IC
    * still joins the tracker unrolled.
    */
-  static async rollTriggeredICInitiative(combat, combatants) {
+  static async rollTriggeredICInitiative(combat, combatants, offsetFromCard = null) {
     if (!combat || !combatants?.length) return;
+    // TODO 128: the Sheaf card offers the offset (−10 × phases past, MDF p.23) in an editable field — use it as given.
+    if (offsetFromCard !== null && !Number.isNaN(Number(offsetFromCard))) {
+      return SR3EActor._rollICInitiativeWith(combat, combatants, Number(offsetFromCard));
+    }
     const { SheafRules } = await import('./../data/sheaf-rules.mjs');
     const flags = combat.flags?.The2ndChumming3e ?? {};
     const pass = flags.queue?.[flags.queueIndex ?? 0]?.pass ?? 1;
@@ -1917,7 +1977,11 @@ export class SR3EActor extends Actor {
       ],
     });
     if (perPhase == null || Number.isNaN(perPhase)) return;
-    const offset = perPhase * elapsed;
+    return SR3EActor._rollICInitiativeWith(combat, combatants, perPhase * elapsed);
+  }
+
+  /** Roll each triggered IC's Initiative, add `offset` (never below 1), and rebuild the queue. */
+  static async _rollICInitiativeWith(combat, combatants, offset) {
     for (const c of combatants) {
       if (!c.actor) continue;
       const rolled = await c.actor.rollInitiative();
@@ -2631,7 +2695,8 @@ _prepareCharacter(sys, attr) {
   const effectiveMagic = Math.max(0, essenceVal - (totalBioIndex / 2));
   if (attr.magic && magicBase > 0) {
     attr.magic.value = Math.min(magicBase, Math.floor(effectiveMagic))
-      + adeptBonus.mag;
+      + adeptBonus.mag
+      + Geasa.magicBonus(this.system.geasa, magicBase);   // kept geasa put the lost points back — MitS p.33 (TODO 228)
   }
   const magicSuppressed = magicBase > 0 && effectiveMagic < magicBase;
 
@@ -2941,10 +3006,14 @@ _prepareCharacter(sys, attr) {
     // scope — so it is `standingTN`, and a dialog that pre-applied that passes `skipSustainMod`.
     const sustainMod   = options.skipSustainMod ? 0 : SR3EActor.standingTN(this);
     if (sustainMod) label = `${label} (${SR3EActor.standingNote(this)})`;
+    // A broken geas: +1 per geas on every MAGICAL SKILL test (MitS p.33). Spells and conjuring are Magical Skills;
+    // `rollSkill` flags the rest. Never astral combat or assensing.
+    const geasMod = (options.isSpellRoll || options.isConjuringRoll || options.magicalSkill) ? Geasa.skillTN(this.system.geasa) : 0;
+    if (geasMod) label = `${label} (${Geasa.note(this.system.geasa)})`;
     let effectiveTN    = options.skipWoundMod
-      ? Math.max(2, tn + signalMod + sustainMod)
-      : Math.max(2, tn - (this.system.woundMod ?? 0) + signalMod + sustainMod);
-    const woundDisplay = (options.skipWoundMod ? 0 : -(this.system.woundMod ?? 0)) + signalMod + sustainMod;
+      ? Math.max(2, tn + signalMod + sustainMod + geasMod)
+      : Math.max(2, tn - (this.system.woundMod ?? 0) + signalMod + sustainMod + geasMod);
+    const woundDisplay = (options.skipWoundMod ? 0 : -(this.system.woundMod ?? 0)) + signalMod + sustainMod + geasMod;
 
     /* 🍀 Karma Pool before the roll (p.246, p.248), from the roll dialog's row. Charged here, once,
      * whichever dialog asked — the dialogs only collect the numbers. */
@@ -3007,6 +3076,8 @@ _prepareCharacter(sys, attr) {
         aoeThrowerCenter:    options.aoeThrowerCenter   ?? null,
         aoeChunky:           options.aoeChunky          ?? false,
         aoeBlast:            options.aoeBlast           ?? '',
+        aoeWarhead: options.aoeWarhead ?? '',
+        aoeIntelligence: options.aoeIntelligence ?? 0,
         aoeEffect:           options.aoeEffect          ?? null,
         rawDamage:           options.rawDamage          ?? '',
         damageBase:          options.damageBase         ?? null,
@@ -3089,6 +3160,8 @@ _prepareCharacter(sys, attr) {
       aoeThrowerCenter:      options.aoeThrowerCenter      ?? null,
       aoeChunky:             options.aoeChunky             ?? false,
       aoeBlast:              options.aoeBlast              ?? '',
+      aoeWarhead: options.aoeWarhead ?? '',
+      aoeIntelligence: options.aoeIntelligence ?? 0,
       aoeEffect:             options.aoeEffect             ?? null,
       rawDamage:             options.rawDamage             ?? '',
       damageBase:            options.damageBase            ?? null,
@@ -3691,7 +3764,7 @@ _prepareCharacter(sys, attr) {
           const dirRoll   = Math.ceil(Math.random() * 6);
           const distRolls = Array.from({ length: gCfg.scatterDice ?? 1 }, () => Math.ceil(Math.random() * 6));
           const rawDist   = distRolls.reduce((a, b) => a + b, 0);
-          const reduction = successes * (gCfg.scatterReduction ?? 2);
+          const reduction = Rocket.scatterReduction(successes, gCfg.scatterReduction ?? 2, state.aoeIntelligence);
           const scatterDist = Math.max(0, rawDist - reduction);
           const DIRS = ['', 'overthrown (long)', 'long & right', 'short & right', 'short', 'short & left', 'long & left'];
 
@@ -3746,7 +3819,7 @@ _prepareCharacter(sys, attr) {
                   expiresRound: AreaEffect.expiresRound(game.combat?.started ? game.combat.round : NaN, state.aoeEffect.turns),
                   // The cloud's kind picks its look and its smoke row; its shape stops at the walls (TODO 164).
                   kind: AreaEffect.kind(state.aoeEffect.name), baseName: state.aoeEffect.name, clipToWalls: true }
-              : { name: 'Grenade Blast' });
+              : { name: state.aoeWarhead || state.grenadeType === 'rocket' ? 'Rocket Blast' : 'Grenade Blast' });
           const { regionId: resultRegionId, markerId: resultMarkerId } = blastDrawn;
 
           // Re-detect everyone caught in the (scattered) blast — the thrower can be hit.
@@ -3798,6 +3871,12 @@ _prepareCharacter(sys, attr) {
            * ⚠ p.119 also offers an OPTIONAL rule where the GM instead rolls half the grenade's
            *   Power against TN 4 to stage up. That is a different rule and is not implemented;
            *   this is the standard one. */
+          // A rocket against a vehicle: halved and a Level down unless anti-vehicle (p.149, TODO 233).
+          const asRocketTarget = (t, actor) => state.grenadeType !== 'rocket' ? t : { ...t, ...Rocket.targetCode(t,
+            { isVehicle: actor?.type === 'vehicle', warhead: state.aoeWarhead, ammoType: state.ammoType ?? null },
+            (d, o) => SR3EItem.vehicleTargetDamage(d, o)) };
+          codes = codes.map(t => asRocketTarget(t, actorFrom(t.actorId))).filter(t => !t.noEffect);
+
           {
             const staged = codes.map(t => {
               // ⚠ stageDamage takes a PARSED code ({power, level, isStun}), not a string — a string
@@ -3816,14 +3895,14 @@ _prepareCharacter(sys, attr) {
           if (shielded.length && !state.aoeEffect) {
             const perM = Blast.rate(state.aoeBlast);
             const behind = shielded
-              .map(s => ({ actorId: actorRef(s.actor), name: s.actor.name, dist: s.dist, power: Blast.power(basePower, s.dist, perM) }))
-              .filter(s => s.power > 0);
+              .map(s => asRocketTarget({ actorId: actorRef(s.actor), name: s.actor.name, dist: s.dist, power: Blast.power(basePower, s.dist, perM), level }, s.actor))
+              .filter(s => s.power > 0 && !s.noEffect);
             if (behind.length) {
               hitLines += `<div style="font-size:11px;margin-top:4px;color:var(--sr-amber)">🧱 Behind a wall — not caught unless it falls (SR3 p.119): `
                 + behind.map(s => `<strong>${s.name}</strong> (Power ${s.power} at ${s.dist}m)`).join(', ') + '</div>';
               const wallPayload = JSON.stringify({
                 attackerActorId: state.attackerActorId, weaponItemId: state.weaponItemId, ammoType: state.ammoType ?? null,
-                isStun, level, attackHits: successes, targets: behind,
+                isStun, level, attackHits: successes, targets: behind, warhead: state.aoeWarhead ?? '',
               }).replace(/'/g, '&#39;');
               postRollHtml += `<div class="sr-soak-action"><button class="sr-blast-wall-btn" data-payload='${wallPayload}'
                 data-tooltip-html="${SR3EActor.barrierTablesHtml().replace(/"/g, '&quot;')}">🧱 GM: the wall fell — the blast reaches them</button></div>`;
@@ -3865,7 +3944,10 @@ _prepareCharacter(sys, attr) {
                 title="SR3 p.283: anyone facing a flash-pak">⚡ GM: who was facing the flash?</button></div>`;
             }
           } else {
-            stagingHtml = `<div class="sr-staging-result">💥 ${basePower}${level}${isStun ? ' Stun' : ''} grenade — ${successes} hit${successes !== 1 ? 's' : ''}<div style="margin-top:3px">${scatterDesc}</div>${hitLines}${clearBtn}</div>`;
+            const isRocket = state.grenadeType === 'rocket';
+            const rocketNotes = isRocket ? Rocket.notes(state.aoeWarhead, successes)
+              .map(n => `<div style="font-size:11px;margin-top:3px;color:var(--sr-amber)">${n}</div>`).join('') : '';
+            stagingHtml = `<div class="sr-staging-result">💥 ${basePower}${level}${isStun ? ' Stun' : ''} ${isRocket ? (state.aoeIntelligence > 0 ? 'missile' : 'rocket') : 'grenade'} — ${successes} hit${successes !== 1 ? 's' : ''}<div style="margin-top:3px">${scatterDesc}</div>${hitLines}${rocketNotes}${clearBtn}</div>`;
           }
 
           /* TODO 249: player characters (and vehicles) resist on their own cards; every caught NPC is rolled by
@@ -3892,7 +3974,7 @@ _prepareCharacter(sys, attr) {
               isStun,
               attackHits:      successes,
               targets:         batch.map(t => ({ actorId: t.actorId, name: t.actor.name, power: t.power,
-                level: t.level, baseLevel: t.baseLevel ?? t.level })),
+                level: t.level, baseLevel: t.baseLevel ?? t.level, ammoType: t.ammoType })),
             }).replace(/'/g, '&#39;');
             postRollHtml += `<div class="sr-soak-action"><button class="sr-blast-npc-btn" data-payload='${batchPayload}'
               title="Rolls every GM-side NPC's and drone's Damage Resistance Test at once and lists the results on one card — nothing is applied">💥 GM: Resist for the ${batch.length} NPC${batch.length !== 1 ? 's' : ''}${batch.some(t => BlastBatch.isDrone(t.actor)) ? ' and drones' : ''} in the blast (${batch.map(t => t.actor.name).join(', ')})</button></div>`;
@@ -3905,7 +3987,7 @@ _prepareCharacter(sys, attr) {
               targetActorId:   t.actorId,
               weaponItemId:    state.weaponItemId,
               isMelee:         false,
-              ammoType:        state.ammoType ?? null,   // flechette rules for an AP grenade (TODO 156)
+              ammoType:        t.ammoType ?? state.ammoType ?? null,   // flechette rules for an AP grenade (TODO 156); AV vs a vehicle
               stagedPower:     t.power,
               stagedLevel:     t.level,
               isStun,
@@ -4137,6 +4219,15 @@ _prepareCharacter(sys, attr) {
           postRollHtml += SR3EActor.sustainButton(sc.attackerActorId, {
             name: sc.spellName, force: sc.force, spellItemId: sc.spellId, target: sc.targetNames ?? '',
           });
+          // What holding it means, in plain words — Permanent is NOT a one-shot (played 2026-11-22, SR3 p.178).
+          const why = Sustaining.SpellDuration.durationExplain(sc.duration, { drain: sc.drainStr, name: sc.spellName });
+          if (why) postRollHtml += `<div class="sr-roll-meta sr-spell-duration-note" style="font-size:11px;color:var(--sr-amber)">${why}</div>`;
+          // Permanent · SR3 p.178 (TODO 229): the base time to hold it, by Drain Level — a note, never applied.
+          if (PermanentSpell.isPermanent(sc.duration)) {
+            const lvl = PermanentSpell.levelOf(sc.drainStr);
+            postRollHtml += `<div class="sr-soak-action" style="font-size:11px;color:var(--sr-muted)">⏳ ${PermanentSpell.note(lvl)}`
+              + ` With ${bestHits} success${bestHits === 1 ? '' : 'es'} all set aside: ${PermanentSpell.turns(lvl, bestHits)} Turn${PermanentSpell.turns(lvl, bestHits) === 1 ? '' : 's'}.</div>`;
+          }
         }
 
       } else if (state.isDispelRoll && state.dispelContext) {
@@ -4559,6 +4650,8 @@ _prepareCharacter(sys, attr) {
         aoeThrowerCenter:   state.aoeThrowerCenter   ?? null,
         aoeChunky:          state.aoeChunky          ?? false,
         aoeBlast:           state.aoeBlast           ?? '',
+        aoeWarhead: state.aoeWarhead ?? '',
+        aoeIntelligence: state.aoeIntelligence ?? 0,
         aoeEffect:          state.aoeEffect          ?? null,
         rawDamage:          state.rawDamage          ?? '',
         damageBase:         state.damageBase         ?? null,
@@ -5250,7 +5343,7 @@ _prepareCharacter(sys, attr) {
       targetActorId:   t.actorId,
       weaponItemId:    p.weaponItemId,
       isMelee:         false,
-      ammoType:        p.ammoType ?? null,
+      ammoType:        t.ammoType ?? p.ammoType ?? null,
       stagedPower:     t.power,
       stagedLevel:     t.level,
       isStun:          p.isStun === true,
@@ -5577,10 +5670,13 @@ _prepareCharacter(sys, attr) {
     shockStun:         ['SR3EActor', '_shockStunOutcome'],       // Body or Willpower (4) vs a shock weapon, p.124-125
     collisionBraking:  ['SR3ECollision', 'brakingRolled'],      // TODO 189 — the Braking Test, p.142
     concealPerception: ['SR3EConcealment', 'perceptionRolled'],
+    visibleThreat:     ['SR3EVisibleThreat', 'rolled'],           // TODO 321 — scan the scene's tokens for visible weapons, p.231-232
     perception:        ['SR3EPerception', 'rolled'],           // TODO 304 — the sheet's 👁 Perception Test, p.231-232  // TODO 195 — Perception vs Concealability, p.231
     legwork:           ['SR3ELegwork', 'rolled'],                 // TODO 268 — Etiquette for legwork, p.253-254
     training:          ['SR3ETraining', 'rolled'],                // TODO 309 — Train first, SR3 p.245 / Shadowrun Companion p.49
-    modRemoval:        ['SR3EItemMods', 'removalRolled'],        // TODO 277 — a gunsmith takes a gas vent off, CC p.79-81
+    modRemoval:        ['SR3EItemMods', 'removalRolled'],
+    programWritten:    ['SR3EDeckDesigner', 'programWritten'],   // TODO 323 — Programming vs rating, MDF p.37 / Matrix p.79        // TODO 277 — a gunsmith takes a gas vent off, CC p.79-81
+    hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
   };
 
   static _registryFn([cls, fn] = [], what) {
@@ -6729,7 +6825,7 @@ _prepareCharacter(sys, attr) {
             <span>Pool:</span>
             <div style="display:flex;align-items:center;gap:4px">
               <input type="number" class="${poolClass}" value="0" min="0" max="${availPool}" style="width:40px"/>
-              <span>/ ${availPool}</span>
+              ${PoolBadge.html(availPool)}
             </div>
           </div>
           ${reachChoice}
@@ -7166,7 +7262,7 @@ _prepareCharacter(sys, attr) {
         <p style="margin-bottom:8px;font-size:11px;color:var(--sr-amber)">
           Only Combat Pool dice may be used (p.124). Every dodge success cancels one of the
           attacker's net successes before damage is staged.</p>
-        <label style="display:block">Combat Pool dice (available ${avail}):
+        <label style="display:block">Combat Pool dice ${PoolBadge.html(avail)}:
           <input type="number" id="fd-dodge" value="0" min="0" max="${avail}" style="width:60px;margin-left:6px"/>
         </label>`,
       buttons: [
@@ -9575,15 +9671,18 @@ _prepareCharacter(sys, attr) {
     const lines = [];
     let buttons = '';
     for (const t of (payload.targets ?? [])) {
-      const power = Blast.pastBarrier(t.power, br);
-      if (power <= 0) { lines.push(`${t.name}: Power ${t.power} − ${br} = 0, no damage`); continue; }
-      const up = SR3EItem.stageDamage({ power, level: payload.level, isStun: payload.isStun }, payload.attackHits ?? 0);
-      lines.push(`${t.name}: Power ${t.power} − ${br} = <strong>${power}${payload.level}</strong>`);
+      // An AV warhead meets half the rating, an AP one double (SR3 p.120, p.116).
+      const met = Rocket.barrierRating(br, payload.warhead);
+      const level = t.level ?? payload.level;
+      const power = Blast.pastBarrier(t.power, met);
+      if (power <= 0) { lines.push(`${t.name}: Power ${t.power} − ${met} = 0, no damage`); continue; }
+      const up = SR3EItem.stageDamage({ power, level, isStun: payload.isStun }, payload.attackHits ?? 0);
+      lines.push(`${t.name}: Power ${t.power} − ${met} = <strong>${power}${level}</strong>`);
       buttons += SR3EActor._soakButtonHtml({
         attackerActorId: payload.attackerActorId, targetActorId: t.actorId, weaponItemId: payload.weaponItemId,
-        ammoType: payload.ammoType, isMelee: false, stagedPower: power, stagedLevel: up.level, isStun: payload.isStun,
-        rawDamage: `${power}${payload.level}`,
-        net: { attackHits: payload.attackHits ?? 0, basePower: power, baseLevel: payload.level },
+        ammoType: t.ammoType ?? payload.ammoType, isMelee: false, stagedPower: power, stagedLevel: up.level, isStun: payload.isStun,
+        rawDamage: `${power}${level}`,
+        net: { attackHits: payload.attackHits ?? 0, basePower: power, baseLevel: level },
       });
     }
     await ChatMessage.create({
@@ -10057,7 +10156,7 @@ _prepareCharacter(sys, attr) {
                  </div>`
               : availPool > 0
               ? `<label class="sr-soak-label">
-                   Combat Pool (<strong>${availPool}</strong> left):
+                   Soak with ${PoolBadge.html(availPool)}:
                    <input type="number" class="sr-soak-cp" value="0" min="0" max="${availPool}" style="width:55px"/>
                  </label>`
               : `<div class="sr-roll-meta" style="font-size:11px;color:var(--sr-amber)">
@@ -10292,7 +10391,7 @@ _prepareCharacter(sys, attr) {
     return {
       actorId:         actorRef(this),
       attackerActorId: payload.attackerActorId,
-      targetActorId:   payload.targetActorId ?? this.id,
+      targetActorId:   payload.targetActorId ?? actorRef(this),
       isMelee,
       stagedPower,
       stagedLevel:     effStagedLevel,
@@ -12541,7 +12640,7 @@ _prepareCharacter(sys, attr) {
           <strong class="sr-astral-field-value">${skillDice}</strong>
         </div>
         <div class="sr-astral-field-row">
-          <label class="sr-astral-field-label">+ ${poolKind === 'combat' ? 'Combat Pool' : 'Astral Combat Pool'} (avail. ${astralPool})</label>
+          <label class="sr-astral-field-label">+ ${poolKind === 'combat' ? 'Combat Pool' : 'Astral Combat Pool'} </label> ${PoolBadge.html(astralPool, poolKind === 'combat' ? 'Combat Pool' : 'Astral Combat Pool')}
           <input type="number" class="${poolClass} sr-astral-input" value="0" min="0" max="${astralPool}"/>
         </div>
         ${initiatePool > 0 ? `
@@ -12896,7 +12995,7 @@ _prepareCharacter(sys, attr) {
               <input type="number" class="sr-astral-soak-pool" value="${resist.value}" min="1" max="30" style="width:55px"/>
             </label>
             ${availPool > 0 ? `<label class="sr-soak-label" title="SR3 p.174: dual beings use their Combat Pool in astral combat">
-              Combat Pool (<strong>${availPool}</strong> left):
+              Soak with ${PoolBadge.html(availPool)}:
               <input type="number" class="sr-astral-soak-cp" value="0" min="0" max="${availPool}" style="width:55px"/>
             </label>` : ''}
           ${mysticArmor > 0 ? `<div class="sr-roll-meta" style="color:var(--sr-gold);font-size:11px">
@@ -14184,6 +14283,8 @@ _prepareCharacter(sys, attr) {
       defDice:       totalDefDice,
       defTN,
       baseCode,
+      icType:        sys.orthodoxIcType ?? '',   // SR3 p.230 — a black IC hit adds the decker's own Resistance Test
+      icRating:      rating,
     };
     const payload = JSON.stringify(ctx).replace(/'/g, '&#39;');
 
@@ -14256,6 +14357,37 @@ _prepareCharacter(sys, attr) {
       { actor: deckerActor, pool: defDice + defHpSpent, tn: defTN, label: `⚔ ${ctx.deckerName} defends` });
   }
 
+  /**
+   * Black IC's second Resistance Test, on the decker's own track (SR3 p.230): Body (lethal, Physical) or Willpower
+   * (non-lethal, Stun); Hardening off the Power; no Hacking Pool. Plus the jack-out rule. Offered, never applied.
+   * The icon's own test is the Matrix CM assign below, as against killer IC. Empty for any other IC.
+   */
+  static _orthoBlackICHtml(ctx, staged) {
+    const kind = OrthodoxBlackIC.kind(ctx.icType);
+    if (!kind) return '';
+    const decker = actorFrom(ctx.deckerActorId);
+    const r = OrthodoxBlackIC.deckerResist(kind, staged, decker?.system?.orthodoxDeck?.hardening ?? 0);
+    const soakCtx = JSON.stringify({
+      attackerActorId: ctx.icActorId,
+      targetActorId:   ctx.deckerActorId,
+      isMelee:         false,
+      stagedPower:     r.power,
+      stagedLevel:     r.level,
+      isStun:          r.isStun,
+      rawDamage:       `${r.power}${r.level}`,
+      resistAttr:      r.resistAttr,
+      noArmor:         true,
+      noArmorNote:     `Black IC: Hardening already taken off the Power; no Hacking Pool (Karma Pool allowed) — ${OrthodoxBlackIC.PAGE}`,
+      noKnockdown:     true,
+    }).replace(/'/g, '&#39;');
+    const attr = r.resistAttr === 'body' ? 'Body' : 'Willpower';
+    return `<div class="sr-staging-result" style="color:var(--sr-red)">☠ ${kind === 'lethal' ? 'Lethal' : 'Non-lethal'} black IC:
+        <strong>${r.power}${r.level} ${r.isStun ? 'Stun (Mental)' : 'Physical'}</strong> to ${ctx.deckerName} as well as the icon (${OrthodoxBlackIC.PAGE})</div>
+      <div class="sr-roll-meta" style="font-size:11px">Jacking out now takes a Complex Action and a Willpower (${OrthodoxBlackIC.jackOutTN(ctx.icRating)}) Test,
+        and the IC gets one more attack first; with the icon down its Rating counts +2.</div>
+      <div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${ctx.deckerName}: Resist the black IC (${attr})</button></div>`;
+  }
+
   static async _postOrthoICAttackResult(ctx, icDice, deckerDice) {
     const aRes = SR3EActor.diceResult(icDice);
     const dRes = SR3EActor.diceResult(deckerDice);
@@ -14285,7 +14417,7 @@ _prepareCharacter(sys, attr) {
         boxes,
       }).replace(/'/g, '&#39;');
 
-      outcome = `<div class="sr-staging-result" style="color:var(--sr-red)">
+      outcome = SR3EActor._orthoBlackICHtml(ctx, staged) + `<div class="sr-staging-result" style="color:var(--sr-red)">
         ✗ Hit! Net ${net} → ${Math.floor(net / 2)} stage${Math.floor(net / 2) !== 1 ? 's' : ''} up
         → <strong>${finalCode}</strong> (${boxes} box${boxes !== 1 ? 'es' : ''}) on ${ctx.deckerName}
       </div>

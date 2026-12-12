@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0192",
     "name": "Redirect",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-telekinetic-physical.svg",
     "system": {
       "category": "Telekinetic",
       "type": "Physical",
@@ -14,7 +14,7 @@
       "target": "4(RC)",
       "bookPage": "mits.146",
       "damage": "",
-      "description": ""
+      "description": "<p><strong>What it does.</strong> Captures a melee attack's energy (against caster or anyone in LOS) and flings it at another target as a ranged attack. Caster must have delayed action; cast after melee hit, before damage resistance. Must beat the melee attack's successes, then net 1+ success to hit. Extra successes (up to Force) improve attack. Base damage equals melee damage; Power capped at Force. Resistance: Redirected target dodges and resists normally. If caster was the original target, resist with Body only. <em>· MitS p.146</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Line of sight — anyone you can see. Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against a flat 4. A living, unwilling target may resist; an object uses the Object Resistance Table, and the Force must be at least half that rating (SR3 p.182). Some entries set a threshold (SR3 p.196).</p>\n<p><strong>Duration.</strong> Instant — it happens this action and is over; what it did (damage, a knockdown) stays. Nothing to hold (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +1(DL): resist with Willpower against TN ⌊Force ÷ 2⌋ + 1; the Drain is the level of the wound, toxin or disease it works on. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet.</p>"
     },
     "effects": []
   },

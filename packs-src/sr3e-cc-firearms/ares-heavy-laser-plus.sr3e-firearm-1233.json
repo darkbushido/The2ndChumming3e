@@ -44,7 +44,8 @@
                 "perRating": true,
                 "whenDeployed": true
               }
-            ]
+            ],
+            "mount": "Under"
           },
           "flags": {
             "The2ndChumming3e": {
@@ -53,7 +54,8 @@
             }
           }
         }
-      ]
+      ],
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.30): A laser: no recoil, Ballistic armour useless, Impact halved, −2 Power per range band, not anti-vehicle. A sniper rifle: a long-range, high-Power semi-automatic. Damage 18M; fires semi-automatic; holds 50. Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Rifles). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "flags": {

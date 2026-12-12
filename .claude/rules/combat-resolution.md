@@ -23,7 +23,7 @@ the target's total, from the base code (`SR3EActor.netStagedDamage`, SR3 p.113; 
 
 ### Called shots  · *SR3 p.114*
 All single-target weapons except AoE — firearms **except FA**, bows, thrown, melee. Declared before the
-roll: **+4 TN**; **Take Aim** −1 TN per point (a Simple each). Two exclusive options:
+roll: **+4 TN**. Two exclusive options (Take Aim is its own rule, ranged only — initiative-and-vehicles.md):
 - **Stage up**: base level +1 (cap D).
 - **Specific sub-target** on a vehicle-sized+ target; the GM adjudicates.
 - **Ranged**: in `_promptWeaponRollOptions` (`#sr-called`, `#sr-aim`, sub-target), folded live into the TN;

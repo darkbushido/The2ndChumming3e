@@ -179,7 +179,7 @@ export const SR3EItemMods = {
         if (host.isOwner) await host.setFlag('The2ndChumming3e', 'needsRepair', { part: 'barrel', reason: `Barrel destroyed taking ${ctx.modName} off`, when: Date.now() });
         const cost = ModRemoval.repairCost(host, 'barrel');
         line = `❌ The barrel of ${esc(ctx.hostName)} is <strong>destroyed</strong>, and ${esc(ctx.modName)} with it — the gun needs repair `
-          + `(the cost of ${esc(REPAIR.barrel.as)}${cost === null ? '' : `, ${cost.toLocaleString()}¥`}).`;
+          + `(${esc(REPAIR.barrel.as)}${cost === null ? '' : `, ${cost.toLocaleString()}¥`}).`;
       }
     }
     const written = host && !host.isOwner ? ' <span style="color:var(--sr-amber)">(you cannot edit the gun — the GM applies this)</span>' : '';
@@ -204,10 +204,12 @@ export const SR3EItemMods = {
     const esc = v => foundry.utils.escapeHTML(String(v ?? ''));
     const part = r.part ?? 'barrel';
     const known = ModRemoval.repairCost(gun, part);
+    const ref = ModRemoval.repairReference(part);
+    const refLine = ref ? `<p style="font-size:11px;color:var(--sr-muted)">For reference: a ${esc(ref.name)} is ${ref.dp} DP — ${ref.yen.toLocaleString()}¥ customised (${esc(ref.page)}). The book prints no repair rule.</p>` : '';
     let cost = null;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${gun.name} — repaired` },
-      content: `<p>${esc(r.reason ?? 'Damaged')}. The repair costs the same as ${esc(REPAIR[part]?.as ?? 'the part')} (${esc(REPAIR[part]?.page ?? '')}).</p>
+      content: `<p>${esc(r.reason ?? 'Damaged')}. The repair costs ${esc(REPAIR[part]?.as ?? 'the part')} (${esc(REPAIR[part]?.page ?? '')}).</p>${refLine}
         <label>Cost (¥) <input id="rp-cost" type="number" min="0" value="${known ?? ''}" placeholder="${known === null ? 'enter it' : ''}" style="width:90px"/></label>`,
       buttons: [
         { label: '✔ Repaired', action: 'ok', default: true, callback: (_e, _b, dlg) => { cost = Math.max(0, Number(dlg.element.querySelector('#rp-cost').value) || 0); } },
@@ -220,7 +222,7 @@ export const SR3EItemMods = {
       speaker: { alias: gun.parent?.name ?? gun.name },
       content: `<div class="sr-roll-card"><div class="sr-roll-header">🔧 ${esc(gun.name)} repaired</div>
         <div class="sr-staging-result">${esc(r.reason ?? 'Damaged')} — repaired for <strong>${cost.toLocaleString()}¥</strong>
-        (the cost of ${esc(REPAIR[part]?.as ?? 'the part')}). Not deducted.</div></div>`,
+        (${esc(REPAIR[part]?.as ?? 'the part')}). Not deducted.</div></div>`,
     });
     return true;
   },

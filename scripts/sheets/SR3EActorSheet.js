@@ -2,7 +2,10 @@ import { TokenSenses } from '../data/token-senses.mjs';
 import { AstralProjection } from '../data/astral-projection.mjs';
 import { SpiritDomains } from '../data/spirit-domains.mjs';
 import { SR3EAstralDomains } from '../SR3EAstralDomains.js';
+import { TakeAim } from '../data/take-aim.mjs';
+import { SR3EDroneNetwork } from '../SR3EDroneNetwork.js';
 import { SR3E, getSpecializationsForSkill, skillTypeForCategory } from '../config.js';
+import { SkillDescriptions } from '../data/skill-descriptions.mjs';
 import { CHARGEN_SPEC_GAP } from '../data/skill-rules.mjs';
 import { itemRating, vcrLevel, displayName } from '../data/item-rating.mjs';
 import { CarriedLoad } from '../data/carried-load.mjs';
@@ -10,19 +13,22 @@ import { AmmoStock } from '../data/ammo-stock.mjs';
 import { BookPage } from '../data/book-page.mjs';
 import { CyberWeapons } from '../data/cyber-weapons.mjs';
 import { SpellLimits } from '../data/spell-limits.mjs';
+import { SpellPoints, SpellLearning } from '../data/spell-learning.mjs';
 import { GmOnlyFields } from '../data/gm-only-fields.mjs';
 import { Funds } from '../data/funds.mjs';
 import { CombatPool } from '../data/combat-pool.mjs';
 import { InitiateAstral } from '../data/initiate-astral.mjs';
+import { SR3EInitiation } from '../SR3EInitiation.js';
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { OrthodoxMode } from '../data/orthodox-mode.mjs';
+import { PainResistance } from '../data/pain-resistance.mjs';
 import { ItemMods } from '../data/item-mods.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
 import { ModFor } from '../data/mod-for.mjs';
 import { SR3EItemMods } from '../SR3EItemMods.js';
 import { ModRemoval } from '../data/mod-removal.mjs';
 import { ModMarkings } from '../data/mod-markings.mjs';
-import { PrintSheet } from '../data/print-sheet.mjs';
+import { ConditionMonitor } from '../data/condition-monitor.mjs';
 
 /**
  * SR3EActorSheet — V2 Application framework (Foundry v13+).
@@ -53,6 +59,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     },
     actions: {
       switchTab:      SR3EActorSheet._onSwitchTab,
+      openDeckDesigner: function () { return game.sr3e.SR3EDeckDesigner.openDeck(this.actor); },   // TODO 322
+      openProgramCalc:  function () { return game.sr3e.SR3EDeckDesigner.openProgram(this.actor); }, // TODO 323
       rollAttr:       SR3EActorSheet._onRollAttr,
       rollSkill:      SR3EActorSheet._onRollSkill,
       rollWeapon:     SR3EActorSheet._onRollWeapon,
@@ -63,6 +71,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       toggleAugmentation: SR3EActorSheet._onToggleAugmentation,
       takeDrug:       SR3EActorSheet._onTakeDrug,
       toggleReady:    SR3EActorSheet._onToggleReady,
+      takeAim:        SR3EActorSheet._onTakeAim,
       drugRecord:     SR3EActorSheet._onDrugRecord,
       rollInitiative: SR3EActorSheet._onRollInitiative,
       itemCreate:     SR3EActorSheet._onItemCreate,
@@ -106,6 +115,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         rollContested:     SR3EActorSheet._onRollContested,
         rollSuccessTest:   SR3EActorSheet._onRollSuccessTest,
         concealment:       SR3EActorSheet._onConcealment,
+        scanThreats:       SR3EActorSheet._onScanThreats,
         unlinkVehicle:     SR3EActorSheet._onUnlinkVehicle,
         rollResistDamage:  SR3EActorSheet._onRollResistDamage,
         clearVCR:          SR3EActorSheet._onClearVCR,
@@ -125,6 +135,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         meetContact:       SR3EActorSheet._onMeetContact,
         openContactNpc:    SR3EActorSheet._onOpenContactNpc,
         toggleVehicleMode: SR3EActorSheet._onToggleVehicleMode,
+        droneNet:          SR3EDroneNetwork.onAction,   // TODO 231 — the remote-control network panel
         openVehicle:       SR3EActorSheet._onOpenVehicle,
         openHost:          SR3EActorSheet._onOpenHost,
         toggleStored:      SR3EActorSheet._onToggleStored,
@@ -156,36 +167,46 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         useNodePrompt:           SR3EActorSheet._onUseNodePrompt,
         removeMatrixMark:        SR3EActorSheet._onRemoveMatrixMark,
         addMatrixMark:           SR3EActorSheet._onAddMatrixMark,
-        printSheet:              SR3EActorSheet._onPrintSheet,     // TODO 302
+        recordSheet:             SR3EActorSheet._onRecordSheet,    // TODO 302 / 355
     }
   };
 
-  /** 🖨 Print sheet in the window header · TODO 302. Owners only (players their PCs, the GM everything). */
+  /** 🖨 Print sheet in the window header · TODO 302 / 355. Owners only (players their PCs, the GM everything). */
   _getHeaderControls() {
     const controls = super._getHeaderControls();
     if (this.actor.isOwner && ['character', 'npc'].includes(this.actor.type)) {
-      controls.push({ icon: 'fa-solid fa-print', label: 'Print sheet', action: 'printSheet' });
+      controls.push({ icon: 'fa-solid fa-print', label: 'Print sheet', action: 'recordSheet' });
     }
     return controls;
   }
 
   /**
-   * Open the printable sheet in a new window with the print dialog · TODO 302. Rules and layout live
-   * in scripts/data/print-sheet.mjs. Linked vehicles show only when this user can see them.
+   * The Character Record Sheet as a filled, still-editable PDF · TODO 355 (reworks TODO 302). Layout and the
+   * field mapping live in scripts/data/record-sheet.mjs; the PDF in scripts/data/record-sheet-pdf.mjs with the
+   * vendored pdf-lib, loaded only when asked for. Opens in a new tab (the browser's viewer prints it); a
+   * blocked popup downloads it. Linked vehicles show only when this user can see them.
    */
-  static _onPrintSheet() {
+  static async _onRecordSheet() {
     const actor = this.actor;
     if (!actor.isOwner) return;
     const vehicles = game.actors.filter(a => a.type === 'vehicle' && a.system?.driverActorId === actor.id
       && a.testUserPermission(game.user, 'OBSERVER'));
-    const snap = PrintSheet.snapshot(actor, vehicles);
-    const generated = `Printed from Foundry VTT (SR3E) — ${new Date().toLocaleDateString()}`;
-    const url = URL.createObjectURL(new Blob([PrintSheet.render(snap, { generated })], { type: 'text/html' }));
+    const root = `systems/${game.system.id}/scripts`;
+    const [PDFLib, { RecordSheet }, { build }] = await Promise.all([
+      import(`/${root}/lib/pdf-lib/pdf-lib.min.mjs`),
+      import('../data/record-sheet.mjs'),
+      import('../data/record-sheet-pdf.mjs'),
+    ]);
+    const values = RecordSheet.fields(actor, vehicles, { ranges: game.sr3e.SR3E?.weaponRanges ?? {} });
+    const bytes = await build(PDFLib, values, { footer: `Printed from Foundry VTT (SR3E) — ${new Date().toLocaleDateString()}` });
+    const blob = new Blob([bytes], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
     const win = window.open(url, '_blank');
     if (!win) {
-      // Popup blocked: hand the file over instead — it opens and prints in any browser.
-      foundry.utils.saveDataToFile(PrintSheet.render(snap, { generated, autoPrint: false }), 'text/html',
-        `${actor.name.replace(/[^\w-]+/g, '_')}-sheet.html`);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${actor.name.replace(/[^\w-]+/g, '_')}-record-sheet.pdf`;
+      a.click();
       ui.notifications.info('The print window was blocked, so the sheet was downloaded instead.');
     }
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
@@ -227,6 +248,9 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     this._enrichBioFields();
     this._syncDuplicateInputs();
     this._wireOrthodoxProgramRatings();
+    SR3EDroneNetwork.wire(this, this.element);   // TODO 231
+    game.sr3e.SR3EUpkeep?.wire?.(this.element, this.document);   // 💴 TODO 190
+    if (this.element) SR3EInitiation.wire(this, this.element);   // TODO 228
   }
 
   _wireOrthodoxProgramRatings() {
@@ -742,6 +766,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
               ? `<span class="sr3e-pr-badge" title="Professional Rating — how capable this archetype is">
                    PR ${sys.professionalRating}</span>`
               : ''}
+            ${['character', 'npc'].includes(actor.type) ? game.sr3e.SR3EVisibleThreat.badgeHtml(actor) : ''}
             <div class="sr3e-template-controls">
               ${isTemplate === true
                 ? `<span class="sr3e-template-badge">TEMPLATE</span>
@@ -767,16 +792,24 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
               return engaged ? `<div class="wound-gm-note">👁 Pain Editor engaged — the player
                 sees "?" here. You are keeping track (M&amp;M p.71).</div>` : '';
             })()}
-            <div class="wound-track-stack">
-            ${this._woundTrack('stun', 'Stun', w.stun?.value ?? 0, 10)}
-            ${this._woundTrack('physical', 'Physical', w.physical?.value ?? 0, 10)}
-            </div>
-            <div class="overflow-track">
-              <span class="wound-track-label" style="color:var(--sr-amber);font-size:11px;">↑ Overflow</span>
-              <div style="display:flex;align-items:center;gap:6px;">
+            ${/* TODO 324: the record sheet's Condition Monitor (SR3 p.125-126) — Stun over Physical, the level
+                * names over and under, the modifiers in boxes 1/3/6, a bracket for Stun's overflow into Physical,
+                * and the Physical Damage Overflow box. Same fields, same clicks. */ ''}
+            <div class="sr-cm">
+              <div class="sr-cm-hdr">Condition Monitor</div>
+              ${this._cmLevels('stun')}
+              ${this._cmButtons('stun')}
+              <div class="sr-cm-strips">
+              ${this._woundTrack('stun', 'Stun', w.stun?.value ?? 0, 10)}
+              ${this._woundTrack('physical', 'Physical', w.physical?.value ?? 0, 10)}
+              </div>
+              ${this._cmButtons('physical')}
+              ${this._cmLevels('physical')}
+              <div class="sr-cm-overflow${isDead ? ' sr-cm-dead' : ''}">
+                <span>Physical Damage Overflow</span>
                 <input type="number" name="system.wounds.overflow.value" value="${overflowVal}" min="0"
-                  style="width:38px;text-align:center;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r);color:var(--sr-text);padding:2px 4px;font-size:13px;"
-                  title="Dead if this exceeds Body (${body})"/>
+                  title="Dead if this exceeds Body (${body}) — SR3 p.126"/>
+                <span class="sr-cm-body">/ Body ${body}</span>
               </div>
             </div>
             <div class="wound-actions">
@@ -784,6 +817,9 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
                     title="Guided healing: stabilize, first aid, magic, a doctor, healing stages and the bill (SR3 pp.126-129)">🩹 Healing</button>
             <button type="button" class="btn-sm" data-action="openPerception"
                     title="Perception Test: Intelligence dice against TN 4 and the Perception Test Modifiers — the GM names the number (SR3 p.231-232)">👁 Perception</button>
+            ${/* TODO 317: up here beside 👁 Perception, off the Bio tab (requested at the table 2026-11-22). */ ''}
+            <button type="button" class="btn-sm" data-action="buyGear"
+                    title="Buy gear — legal items at the store, the rest through a contact; the system routes it (SR3 pp.272-273)">🛒 Buy gear…</button>
             <span class="wound-mod-display">
               Stim: <input type="number" name="system.stimBonus" value="${sys.stimBonus ?? 0}" min="0"
                 style="width:36px;text-align:center;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r);color:var(--sr-text);padding:1px 2px;font-size:12px;"
@@ -888,29 +924,49 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   const conceal = this._woundsConcealed();
   const boxes = Array.from({ length: max }, (_, i) => {
     const n = i + 1;
+    const marks = this._cmMark(track, n);
     // ⚠ A concealed box carries NO data-action, so it cannot be clicked. A blank but still
     // clickable box would let a player probe the real value one click at a time — a worse
     // leak than simply showing them.
-    if (conceal) return `<div class="wound-box wound-box-hidden" title="Concealed — Pain Editor or Damage Compensators (M&amp;M p.71)"></div>`;
+    if (conceal) return `<div class="wound-box wound-box-hidden" title="Concealed — Pain Editor or Damage Compensators (M&amp;M p.71)">${marks}</div>`;
     const cls = n <= value ? 'wound-box filled' : 'wound-box';
-    return `<div class="${cls}" data-action="woundBox" data-track="${track}" data-box="${n}"></div>`;
+    return `<div class="${cls}" data-action="woundBox" data-track="${track}" data-box="${n}">${marks}</div>`;
   }).join('');
-  
-  return `<div class="wound-track-container">
-    <div class="wound-track">
+
+  return `<div class="wound-track sr-cm-row sr-cm-${track}">
       <span class="wound-track-label">${label}</span>
       <div class="wound-boxes">${boxes}</div>
-      ${conceal ? `<span class="wound-concealed-note" title="Pain Editor engaged or Damage Compensators installed — M&amp;M p.71. A Perception (6) or Biotech (4) Test can reveal it.">?</span>` : ''}
-    </div>
-    ${conceal ? '' : `<div class="damage-buttons">
-      <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="1" title="Light (L)">L</button>
-      <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="3" title="Moderate (M)">M</button>
-      <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="6" title="Serious (S)">S</button>
-      <button type="button" class="damage-btn" data-action="applyDamage" data-track="${track}" data-amount="10" title="Deadly (D)">D</button>
-      <button type="button" class="damage-btn damage-btn-heal" data-action="healDamage" data-track="${track}" title="Heal 1 box">−</button>
-    </div>`}
+      ${conceal ? `<span class="wound-concealed-note" title="Pain Editor engaged or Damage Compensators installed — M&amp;M p.71. A Perception (6) or Biotech (4) Test can reveal it.">?</span>`
+        : `<button type="button" class="damage-btn damage-btn-heal" data-action="healDamage" data-track="${track}" title="Heal 1 box">−</button>`}
   </div>`;
 }
+
+ /** The small print inside one Condition Monitor box (TODO 324) — `ConditionMonitor.mark`. */
+ _cmMark(kind, n) {
+   const m = ConditionMonitor.mark(kind, n);
+   if (!m) return '';
+   if (m.end) return `<span class="sr-cm-mark sr-cm-end">${m.end.join('<br>')}</span>`;
+   return `<span class="sr-cm-mark">+${m.tn} TN<br>${m.init} Init</span>`;
+ }
+
+ /**
+  * L/M/S/D over the box each one reaches — over the Stun strip, under the Physical strip (maintainer, 2026-12-01).
+  * None while the track is concealed (a button would let a player probe it).
+  */
+ _cmButtons(track) {
+   if (this._woundsConcealed()) return '';
+   const btns = ConditionMonitor.levels(track).map(l =>
+     `<button type="button" class="damage-btn" style="grid-column:${l.box}" data-action="applyDamage" data-track="${track}"
+       data-amount="${l.box}" title="${l.label} (${l.key}) — adds ${l.box} box${l.box > 1 ? 'es' : ''}">${l.key}</button>`).join('');
+   return `<div class="sr-cm-levels sr-cm-level-btns"><span></span><div class="sr-cm-level-grid">${btns}</div></div>`;
+ }
+
+ /** The level names over (Stun) or under (Physical) a strip, each at its box (TODO 324). */
+ _cmLevels(kind) {
+   const cells = ConditionMonitor.levels(kind)
+     .map(l => `<span style="grid-column:${l.box}">${l.label}</span>`).join('');
+   return `<div class="sr-cm-levels sr-cm-levels-${kind}"><span></span><div class="sr-cm-level-grid">${cells}</div></div>`;
+ }
 
  /**
   * Should this viewer see `?` instead of the wound track?
@@ -2230,6 +2286,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const deckListHtml = decks.length
       ? `<div class="list-header"><span>Name</span><span>MPCP</span><span>FW</span><span>Resp</span><span></span></div>${deckRows}`
       : '<p class="empty-list">No cyberdecks.</p>';
+    // 💻 / 📀 TODO 322 / 323 — the deck designer and programming calculator, prefilled from this decker.
+    const designBtns = `<div class="sr3e-deck-design-btns" style="display:flex;gap:6px;margin:6px 0">
+      <button type="button" class="btn-roll" data-action="openDeckDesigner" title="Price a cyberdeck from its parts (MDF p.13, p.33)">💻 Design a deck…</button>
+      <button type="button" class="btn-roll" data-action="openProgramCalc" title="Size, price, TN and time for a utility or agent (MDF p.33, p.37)">📀 Write a program…</button></div>`;
 
     const inMatrix = vrActive || currentMode === 'TRM' || currentMode === 'AR';
     const hackSpent = sys.hackingPoolSpent ?? 0;
@@ -2347,6 +2407,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       ${cybercombatBtn}
       <h3 class="section-hdr" style="margin-top:0.8rem">Cyberdecks</h3>
       ${deckListHtml}
+      ${designBtns}
       ${deck ? deckStats : ''}
       ${utilitySlotSection}
       <h3 class="section-hdr" style="margin-top:1rem">Programs</h3>
@@ -2805,6 +2866,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     return `<div class="tab ${this._activeTab === 'gear' ? 'active' : ''}" data-tab="gear" style="overflow-y:auto">
       ${loadLine}
       ${game.sr3e.SR3EOrders?.onOrderHtml?.(actor) ?? ''}
+      ${game.sr3e.SR3EUpkeep?.sheetHtml?.(actor) ?? ''}
       <h3 class="section-hdr">Gear</h3>
       <div class="list-header"><span>Name</span><span>Qty</span><span>Cost</span><span class="col-xs" title="Weight (kg)">KG</span><span></span></div>
       ${gRows}
@@ -2884,6 +2946,13 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const magicTotem  = sys.magicTotem     ?? '';
     const magicElement = sys.magicElement  ?? '';
 
+    /* Spell Points at creation · SR3 pp.55, 60 (TODO 229): a tally and warnings, never a refusal. Spent = 1 per
+     * learned Force, less a limit taken off the cost. Bought points are an editable field. */
+    const spBought = sys.spellPointsBought ?? 0;
+    const spSpells = actor.items.filter(i => i.type === 'spell' && Number.isInteger(i.system.force));
+    const spSpent  = spSpells.reduce((t, i) => t + SpellPoints.spellCost(i.system.force, SpellLimits.learningReduction(i)), 0);
+    const spTotal  = SpellPoints.total(magicType, spBought);
+    const spWarn   = SpellPoints.warnings({ magicType, bought: spBought, spent: spSpent, forces: spSpells.map(i => i.system.force) });
     const typeEntry  = SR3E.magicTypes.find(t => t.name === magicType);
     // No type set → no restriction; otherwise derive from astral field
     // Adepts perceive only with the Astral Perception power (SR3 p.169) — one rule with the 👁 vision column (TODO 299).
@@ -3001,6 +3070,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
 
     return `<div class="tab ${this._activeTab === 'magic' ? 'active' : ''}" data-tab="magic" style="overflow-y:auto">
       ${magicIdentityBlock}
+      ${SR3EInitiation.html(actor)}
       <div style="margin-bottom:10px">
         <div style="font-size:11px;color:var(--sr-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.05em">Astral</div>
         <div style="display:flex;gap:4px;align-items:center">
@@ -3135,7 +3205,13 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         <span style="font-size:12px;color:var(--sr-muted)">
           Spell Pool: <strong>${mpAvail} / ${mpTotal}</strong>
         </span>
+        <span style="font-size:12px;color:${spWarn.length ? 'var(--sr-amber)' : 'var(--sr-muted)'}"
+              title="Creation only (SR3 pp.55, 60): 25 full / 35 aspected, 1 per Force; extra points 25,000¥ each, 50 in all, Force 6 at most. Spent counts learned spells.">
+          Spell Points: <strong>${spSpent} / ${spTotal}</strong>
+          <label style="margin-left:6px">bought <input type="number" name="system.spellPointsBought" value="${spBought}" min="0" style="width:44px"/></label>
+        </span>
       </div>
+      ${spWarn.length ? `<div class="sr-alert sr-alert--warn" style="margin-bottom:6px">${spWarn.map(w => `⚠ ${w}`).join('<br>')}</div>` : ''}
       <div class="list-header">
         <span>Spell</span><span>Category</span><span>Type</span><span>Range</span>
         <span>Target</span><span>Drain</span><span>Cast</span><span></span>
@@ -3285,7 +3361,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           <div class="sr-veh-stats">${statsHtml}</div>
           <div class="sr-veh-modes">
             <button type="button" class="sr-veh-mode-btn${vcrActive ? ' sr-veh-vcr-active' : ''}"
-                    data-action="toggleVehicleMode" data-actor-id="${actorId}" data-mode="vcr">VCR</button>
+                    data-action="toggleVehicleMode" data-actor-id="${actorId}" data-mode="vcr"
+                    title="${vcrActive ? 'Jumped in — the primary drone (SR3 p.154)' : 'Jump in: make this the primary drone'}">${vcrActive ? '★ VCR' : 'VCR'}</button>
             <button type="button" class="sr-veh-mode-btn${rcdActive ? ' sr-veh-rcd-active' : ''}"
                     data-action="toggleVehicleMode" data-actor-id="${actorId}" data-mode="rcd">RCD</button>
             <button type="button" class="sr-veh-mode-btn${autoActive ? ' sr-veh-auto-active' : ''}"
@@ -3307,6 +3384,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       <div style="display:flex;gap:8px;margin-top:8px">
         <button type="button" class="btn-add" data-action="createLinkVehicle">+ Add Vehicle</button>
       </div>
+      ${SR3EDroneNetwork.panel(actor)}
     </div>`;
   }
 
@@ -3460,8 +3538,6 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           ? `<button type="button" class="btn-sm" data-action="handOfGod" style="align-self:flex-end"
                title="Hand of God (SR3 p.248, optional): burn ALL Good Karma and the whole Karma Pool at once to escape certain death. Once, ever.">✋ Hand of God…${sys.handOfGodUsed ? ' (used)' : ''}</button>`
           : ''}
-        <button type="button" class="btn-sm" data-action="buyGear" style="align-self:flex-end"
-          title="Find a source for gear — an Etiquette Test against its Availability, then haggle (SR3 pp.272-273).">🛒 Buy gear…</button>
         <button type="button" class="btn-sm" data-action="buildModded" style="align-self:flex-end"
           title="Pick a gun, armour, cyberware or vehicle and its mods, see the whole price, then buy it as one purchase or add it without paying (TODO 283).">🔧 Buy modded…</button>
       </div>
@@ -3652,10 +3728,31 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     if (!item || !RW || !RW.READY_TYPES.includes(item.type)
       || ['UNA', 'CYB'].includes(String(item.system?.category ?? '').toUpperCase())) return '';
     const ready = RW.isReady(item);
-    return `<i class="fas fa-hand sr-ready-toggle${ready ? ' is-ready' : ''}" data-action="toggleReady" data-item-id="${itemId}"
+    const batch = RW.readiesInBatches(item);
+    const held  = RW.inHandCount(item);
+    const per   = RW.thrownPerReady(this.actor.system.attributes?.quickness?.value);
+    return `${this._aimIcon(item)}<i class="fas fa-hand sr-ready-toggle${ready ? ' is-ready' : ''}" data-action="toggleReady" data-item-id="${itemId}"
       title="${ready ? 'Ready — in hand. Click to put it away (holster, sheathe, sling).'
-                     : 'Put away. Click to ready it — a Simple Action (SR3 p.107).'}${item.type === 'thrown'
-        ? ` One Ready Weapon readies ${RW.thrownPerReady(this.actor.system.attributes?.quickness?.value)} throwing weapons (½ Quickness).` : ''}"></i>`;
+                     : 'Put away. Click to ready it — a Simple Action (SR3 p.107).'}${batch
+        ? ` One Ready Weapon readies ${per} (½ Quickness).${ready ? ' Shift-click to ready more.' : ''}` : ''}"></i>${held === null ? ''
+        : `<span class="sr-ready-count" title="${held} in hand">${held}</span>`}`;
+  }
+
+  /** 🎯 Take Aim on a ranged weapon's row, with what is held on it (TODO 341, SR3 p.107). */
+  _aimIcon(item) {
+    if (!TakeAim.canAim(item)) return '';
+    const n = TakeAim.points(this.actor.system.aim, item.id);
+    return `<i class="fas fa-crosshairs sr-aim-take${n ? ' is-aiming' : ''}" data-action="takeAim" data-item-id="${item.id}"
+      title="Take Aim — a Simple Action, −1 TN each, held until you do anything else (SR3 p.107).${n ? ` ${n} held. Shift-click to drop it.` : ''}"></i>${n
+        ? `<span class="sr-ready-count" title="${n} aim held">−${n}</span>` : ''}`;
+  }
+
+  static async _onTakeAim(event, target) {
+    event.preventDefault();
+    const item = this.actor.items.get(target.dataset.itemId);
+    if (!item) return;
+    if (event.shiftKey) return game.sr3e.SR3EActionLedger?.dropAim(this.actor, 'dropped');
+    return game.sr3e.SR3EItem.takeAim(this.actor, item);
   }
 
   /** ✋ Toggle ready. Readying is a Simple Action (charged if it is this character's phase); putting away is free. */
@@ -3663,10 +3760,15 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     event.preventDefault();
     const item = this.actor.items.get(target.dataset.itemId);
     if (!item) return;
-    const now = !game.sr3e.ReadyWeapon.isReady(item);
+    const RW = game.sr3e.ReadyWeapon;
+    // Shift-click on a readied batch takes another Ready Weapon for more of them (TODO 342).
+    const now = !RW.isReady(item) || (event.shiftKey && RW.inHandCount(item) !== null);
     if (now) game.sr3e.SR3EActionLedger?.begin(this.actor);   // its own snapshot, not the last flow's (TODO 152)
-    await item.update({ 'system.ready': now });
+    await item.update(now ? RW.readyUpdate(item, this.actor.system.attributes?.quickness?.value) : { 'system.ready': false });
     if (now) game.sr3e.SR3EActionLedger?.charge(this.actor, 'readyWeapon', item.name);
+    else await game.sr3e.SR3EActionLedger?.dropAim(this.actor, 'putting a weapon away');
+    // Putting the equipped melee weapon away unequips it (TODO 49): it is no longer in hand to defend with.
+    if (!now && RW.unequipsOnPutAway(item, this.actor.system.equippedMelee)) await this.actor.update({ 'system.equippedMelee': '' });
     // More in hand than there are hands (TODO 49) — said, never refused.
     const u = game.sr3e.Hands?.usage(this.actor.items, this.actor.system, i => game.sr3e.ReadyWeapon.isReady(i));
     if (now && u?.over) ui.notifications.warn(`${this.actor.name} is holding ${u.used} hands' worth with ${u.have} hands — put something away.`);
@@ -3852,7 +3954,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     if (rollOptions) {
       const selectedAttr = rollOptions.selectedAttr ?? attr;
       const label = selectedAttr.charAt(0).toUpperCase() + selectedAttr.slice(1)
-        + (rollOptions.toxinDice ? ` — resisting disease or toxin (+${rollOptions.toxinDice})` : '');
+        + (rollOptions.toxinDice ? ` — resisting disease or toxin (+${rollOptions.toxinDice})` : '')
+        + (rollOptions.painResistanceTN ? ` — resisting pain (Pain Resistance −${rollOptions.painResistanceTN} TN)` : '');
       await actor.rollPool(rollOptions.pool ?? val, rollOptions.tn, label, rollOptions);
     }
   }
@@ -4009,6 +4112,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         skillName:       def.name,
         linkedAttribute: def.attribute,
         rating,
+        description:     SkillDescriptions.for({ name: def.name, category: def.category, skillType: skillTypeForCategory(def.category) }),
       },
     }]);
     return created;
@@ -4549,6 +4653,15 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const actor  = this.actor;
     const itemId = target.dataset.itemId;
     const current = actor.system.equippedMelee;
+    const RW = game.sr3e.ReadyWeapon;
+    const item = actor.items.get(itemId);
+    // Equipping puts the weapon in hand (TODO 49) — a Ready Weapon, a Simple Action; unequipping leaves it where it is.
+    const ready = current === itemId ? null : RW.equipUpdate(item, true);
+    if (ready) {
+      game.sr3e.SR3EActionLedger?.begin(actor);
+      await item.update(RW.readyUpdate(item, actor.system.attributes?.quickness?.value));
+      game.sr3e.SR3EActionLedger?.charge(actor, 'readyWeapon', item.name);
+    }
     await actor.update({ 'system.equippedMelee': current === itemId ? '' : itemId });
   }
 
@@ -5467,6 +5580,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     await vActor.update({ 'system.controlMode': mode });
   }
 
+  /** 👁 Scan for threats (TODO 321) — one Perception Test against each scene token's most visible weapon. */
+  static async _onScanThreats(_ev, _target) {
+    return game.sr3e.SR3EVisibleThreat.scan(this.actor);
+  }
+
   /** 👁 Concealment (TODO 195) — the GM's list of what this character carries that can be seen. */
   static async _onConcealment(_ev, _target) {
     return game.sr3e.SR3EConcealment.open(this.actor);
@@ -5608,6 +5726,18 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             </label>
             <span></span>` : '';
 
+    /* Resisting pain · TODO 226 — Pain Resistance's level off the TN of a Body or Willpower Test
+     * against torture, a painful disease, interrogation (SR3 p.170). Offered UNTICKED, for the
+     * same reason as the toxin box: nothing here knows what the test is against. */
+    const painLvl  = PainResistance.level(actor?.system.derived?.painResistance);
+    const painOk   = key => PainResistance.applies(key);
+    const painRow  = painLvl > 0 ? `
+            <label class="roll-opts-karma" id="sr-pain-row">
+              <input type="checkbox" id="sr-pain" ${painOk(selectedKey) ? '' : 'disabled'}/>
+              <span id="sr-pain-lbl">${PainResistance.label(painLvl)}${painOk(selectedKey) ? '' : ' — Body or Willpower Tests only'}</span>
+            </label>
+            <span></span>` : '';
+
     return new Promise(resolve => {
       const dialog = new foundry.applications.api.DialogV2({
         window: { title: custom ? 'Success Test' : 'Roll Options' },
@@ -5629,6 +5759,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             ${armorNote}
             <span></span>
             ${toxinRow}
+            ${painRow}
             ${game.sr3e.SR3EActor.karmaRollRow(actor)}
             ${game.sr3e.SR3EActor.initiateRollRow(actor, { force: astralPerception })}
             ${physicalDice ? `<p class="roll-opts-physical">📋 Physical dice mode</p>` : ''}
@@ -5645,8 +5776,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
               const poolEl     = html.querySelector('#sr-pool');
               const attrEl     = html.querySelector('#sr-attr');
               const toxinOn    = !!html.querySelector('#sr-toxin')?.checked && attrEl?.value === 'body';
+              const painOn     = !!html.querySelector('#sr-pain')?.checked && PainResistance.applies(attrEl?.value);
               resolve({
                 tn:           Math.max(2, tn),
+                painResistanceTN: painOn ? painLvl : 0,
                 // 🍀 { karmaHold, karmaDice, hooperNelson } — charged by rollPool (SR3 p.246).
                 ...game.sr3e.SR3EActor.readKarmaRollRow(html),
                 // ✦ Initiate Astral Pool dice (MitS p.58) — charged by rollPool.
@@ -5682,6 +5815,18 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         const poolEl = html.querySelector('#sr-pool');
         const tBox   = html.querySelector('#sr-toxin');
         const tLbl   = html.querySelector('#sr-toxin-lbl');
+        const pBox   = html.querySelector('#sr-pain');
+        const pLbl   = html.querySelector('#sr-pain-lbl');
+        // The TN change the pain box has made, so unticking (or leaving Body/Willpower) takes back
+        // exactly that and a hand-typed TN is kept.
+        let painDelta = 0;
+        const setPain = on => {
+          const tnEl = html.querySelector('#sr-tn');
+          if (!tnEl) return;
+          const cur = parseInt(tnEl.value) || 0;
+          if (on && !painDelta) { const r = PainResistance.reduce(cur, painLvl); painDelta = r.delta; tnEl.value = r.tn; }
+          else if (!on && painDelta) { tnEl.value = cur - painDelta; painDelta = 0; }
+        };
         if (!attrEl || !poolEl || attrEl.dataset.wired) return;
         attrEl.dataset.wired = '1';
 
@@ -5701,7 +5846,14 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           if (tnEl && prev !== next) { tnEl.value = (parseInt(tnEl.value) || 0) - prev + next; tnEl.dataset.qtn = next; }
           const aNote = html.querySelector('#sr-armor-note');
           if (aNote) aNote.style.display = next ? 'block' : 'none';
+          if (pBox) {
+            const ok = painOk(attrEl.value);
+            pBox.disabled = !ok;
+            if (!ok) { setPain(false); pBox.checked = false; }
+            pLbl.textContent = PainResistance.label(painLvl) + (ok ? '' : ' — Body or Willpower Tests only');
+          }
         });
+        pBox?.addEventListener('change', () => setPain(pBox.checked));
         tBox?.addEventListener('change', () => {
           const cur = parseInt(poolEl.value) || 0;
           poolEl.value = Math.max(0, cur + (tBox.checked ? toxin.dice : -toxin.dice));
@@ -6374,7 +6526,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       const spell = actor.items.get(parts[1]);
       if (!spell) return;
       const was = spell.system.force;
-      let force = null, limit = 0;
+      let force = null, limit = 0, rollFirst = false, successes = null, how = '', price = 0;
       let fetish = spell.system.limitFetish ?? '', exclusive = spell.system.limitExclusive ?? '';
       const limitSel = (id, key, mod) => `
             <label>${SpellLimits.LIMITS[key].label} limit (−${mod})
@@ -6390,6 +6542,15 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             <label>Learn at Force <input type="number" id="sp-force" value="${Number.isInteger(was) ? was + 1 : 1}" min="1" style="width:50px"/></label>
             ${limitSel('sp-fetish', 'fetish', SpellLimits.LIMITS.fetish.modifier)}
             ${limitSel('sp-exclusive', 'exclusive', SpellLimits.LIMITS.exclusive.modifier)}
+            <label>Learned from
+              <select id="sp-how" style="width:200px"><option value="">— (just record it)</option>
+                <option value="teacher">A teacher (≈1,000¥ × Force)</option><option value="formula">A formula (p.305)</option></select></label>
+            <label>Formula Drain Level <select id="sp-level"><option>L</option><option>M</option><option>S</option><option>D</option></select>
+              &nbsp;Price ¥ <input type="number" id="sp-price" min="0" style="width:80px" placeholder="suggested"/></label>
+            <label>Instruction bonus dice <input type="number" id="sp-instr" value="0" min="0" style="width:44px"/>
+              <span style="color:var(--sr-muted)">(teacher's Instruction Test TN 4: 1 die per 2 successes)</span></label>
+            <label>Sorcery Test successes <input type="number" id="sp-succ" min="0" style="width:50px" placeholder="blank = skip"/>
+              <span style="color:var(--sr-muted)">TN 2 × Force, Magic Background complementary (p.180). 0 wastes Force days and no Karma.</span></label>
             <div style="color:var(--sr-muted)">A limit lowers EITHER the Karma cost and difficulty to learn OR the Force for Drain (including whether Drain is Stun or Physical) — you choose now (SR3 p.180-181). Costs Good Karma equal to the Force, less the limits taken off the cost. You have ${karma}.</div>
           </div>`,
         buttons: [
@@ -6397,11 +6558,36 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             force = Math.max(1, parseInt(d.element.querySelector('#sp-force')?.value) || 1);
             fetish    = d.element.querySelector('#sp-fetish')?.value ?? '';
             exclusive = d.element.querySelector('#sp-exclusive')?.value ?? '';
+            how = d.element.querySelector('#sp-how')?.value ?? '';
+            const sv = d.element.querySelector('#sp-succ')?.value;
+            successes = sv === '' || sv == null ? null : Math.max(0, parseInt(sv) || 0);
+            const lvl = d.element.querySelector('#sp-level')?.value ?? 'L';
+            const pv = d.element.querySelector('#sp-price')?.value;
+            price = pv === '' || pv == null ? (how === 'formula' ? SpellLearning.formulaCost(lvl, force) : how === 'teacher' ? SpellLearning.teacherCost(force) : 0) : (parseInt(pv) || 0);
+          } },
+          { label: '🎲 Roll Sorcery Test first', action: 'roll', callback: (_e, _b, d) => {
+            force = Math.max(1, parseInt(d.element.querySelector('#sp-force')?.value) || 1);
+            rollFirst = true; successes = parseInt(d.element.querySelector('#sp-instr')?.value) || 0;
           } },
           { label: 'Cancel', action: 'cancel' },
         ],
       });
       if (!force) return;
+      if (rollFirst) {
+        // Offered, never required (p.180): roll the Sorcery Test now, then Learn again with the successes.
+        const sorcery = game.sr3e.SR3EActor.sorceryRating(actor) + (successes || 0);
+        await actor.rollPool(sorcery, SpellLearning.tn(force), `Learn ${spell.name} (Force ${force}) — Sorcery Test`);
+        ui.notifications.info(`Learn again with the successes: Force ${force} takes ${force} ÷ successes days (p.180).`);
+        return;
+      }
+      if (successes !== null) {
+        const out = SpellLearning.outcome(force, successes);
+        const cash = price ? ` · ${price.toLocaleString()}¥ ${how === 'formula' ? 'for the formula' : 'to the teacher'}` : '';
+        await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="sr3e-card"><strong>${actor.name}</strong> studies <strong>${spell.name}</strong> at Force ${force}: ${out.learned
+          ? `${successes} success${successes === 1 ? '' : 'es'} — <strong>${out.days} day${out.days === 1 ? '' : 's'}</strong>${cash}. Karma ${force} is charged now.`
+          : `no successes — the attempt fails and wastes <strong>${out.days} days</strong>${cash}. No Karma is spent.`}</div>` });
+        if (!out.learned) return;
+      }
       const chosen = { system: { limitFetish: fetish, limitExclusive: exclusive } };
       limit = SpellLimits.learningReduction(chosen);
       const cost = GK.spellCost(force, limit);

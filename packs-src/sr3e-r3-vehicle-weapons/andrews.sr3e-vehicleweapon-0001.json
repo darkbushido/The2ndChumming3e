@@ -15,7 +15,8 @@
       "availability": "GM",
       "streetIndex": "GM",
       "bookPage": "r3.88",
-      "notes": ""
+      "notes": "",
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (R3R pp.86, 88): An anti-missile particle beam: −2 Power per range band beyond Short, anti-vehicle, recharges in 10 minutes. A jacked-in rigger risks backlash. Needs a medium or larger remote turret. A vehicle-mounted laser: Damage 9LN; mode SA/BF; 50 rounds/charges; 1200 kg. Damage Codes with a D or (AV) are scaled for vehicles and structures.</p><p><strong>In this system:</strong> By hand: backlash and recharge. Fit it to a vehicle on its mount (the weapon links to the mount's recoil handling); the gunner or rigger rolls from the vehicle sheet. It keeps its own AV box in the vehicle damage dialog and has no clip/reload — the GM tracks ammunition. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

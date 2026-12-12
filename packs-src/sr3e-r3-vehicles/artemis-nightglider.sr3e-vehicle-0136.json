@@ -13,7 +13,7 @@
       "bookPage": "r3.181",
       "seating": 1,
       "stallSpeed": 10,
-      "notes": "Alt-mode Speed/Accel: 10(60)/4",
+      "notes": "Alt-mode Speed/Accel: 10(60)/4\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.181): A fixed-wing aircraft. As printed: Handling 3, Speed 60, Accel 4, Body 2, Armor 0, Signature 9, Autonav 1, Cargo 4, Load 190. Seats 1. Cost 46,500¥, availability 3/72 hrs.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

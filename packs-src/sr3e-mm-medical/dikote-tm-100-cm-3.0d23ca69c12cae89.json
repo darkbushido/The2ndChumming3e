@@ -22,7 +22,8 @@
       "streetIndex": "2",
       "bookPage": "mm.111",
       "notes": "",
-      "legality": "Legal"
+      "legality": "Legal",
+      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A liquid bandage used to cover and seal wounds on armour or skin. <em>(M&amp;M p.111)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked. By hand: everything else it does at the table — the GM applies it.</p></div>"
     }
   },
   "embedded": {}

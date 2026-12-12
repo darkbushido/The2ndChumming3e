@@ -51,6 +51,10 @@ paths:
    - **Vision pre-selected** (TODO 36): `bestVisionKey(detectVision(attacker), condition)`; follows the
      condition until the GM touches the dropdown (programmatic `.value =` fires no `change`). Melee has one
      vision dropdown **per fighter** (`visibilityVisionAtk`/`Def`, fallback `visibilityVision`).
+   - **The map decides first** (TODO 325): `ctx.sight` (`SR3ESenses.attackSight` — each token's `sight.visionMode`, the light
+     on the target's square) → `preVisionKey(v, cond, mode)`: the token's mode wins (natural column if the character has a
+     natural source, else cyber; ultrasound/astral → Normal + a GM's-call note); no token → `bestVisionKey`. The condition
+     starts at `lightCondition` (dark → Full Darkness, dim → Partial Light), or the worse of it and smoke (`preCondition`).
    - **👁 Vision reminder** (TODO 99, `detectVision`/`visionReminder` in `SR3ECombatModifiers.js`).
      ⚠ Replaced eyes lose racial vision (SR3 p.299) — only an actual replacement item or **Cat's Eyes** counts.
      ⚠ **Cat's Eyes are NATURAL** (M&M p.64). ⚠ Thermosense Organs are not vision (M&M p.75).
@@ -209,9 +213,13 @@ SR3 p.117 — SHOTGUN SPREAD EXAMPLE, choke 3  (each # row is 1 m of width; it w
   CLASS** — SR3 p.279, TODO 173: `system.gunClass` on ammunition is a Weapon Range Table category
   (`AmmoStock.gunClass` folds MaPist/MPist → LPist, VHP → HPist, Carb/LCarb → AsRf); **blank = not stated**, fits
   anything, and the first gun to load from it stamps its class; a reload only its mechanism; arrows/bolts only
-  their bow/crossbow; a flechette weapon takes nothing else). ⚠ **HOUSE RULE (TODO 203):** a spare clip fits
-  any gun of its mechanism; SR3 p.281 says clips are not interchangeable between weapons even of one class and applies `AmmoStock.reloadPlan`,
+  their bow/crossbow; a flechette weapon takes nothing else) and applies `AmmoStock.reloadPlan`,
   reporting losses and cost (`reloadActions`). `trackAmmo` off → only sets the type.
+- ⚠ **A spare clip belongs to one weapon** · SR3 p.281 (TODO 203, `AmmoStock.weaponFits`): a `c`/`d` stock counted in
+  reloads carries `system.forWeapon`, the weapon **model** (its name, so two of a model share). Blank = not assigned:
+  fits until loaded, and the first gun to load it (or 🛒 Buy ammo, or `NpcAmmo`) records it (`clipStamp`). Editable as
+  *Clip for* on the item; a renamed gun takes its clips (`renamedClips`). Loose rounds, speed loaders and belts are
+  not clips. No migration: existing clips are blank. Mutant `spare-clip-fits-any-gun`.
 - **🛒 Buy ammo from the gun** (TODO 271, `scripts/data/ammo-shop.mjs`): a button on a firearm's (or nocking bow's)
   sheet opens 🛒 Buy gear with `forWeapon` — the list is only what `reload()` would load (`AmmoStock.fits`,
   `weaponAcceptsAmmoType`, a launcher's mini-grenades) **plus, for shopping, a clip of the gun's magazine size**
@@ -328,6 +336,19 @@ Requires a scene.
 - **Shared blast marker**: `SR3EActor._drawBlastArea(center, radiusM, {name,color})` → `{regionId, markerId}`
   and `SR3EActor._clearBlastButton(...)` — used by grenades and **spell AoE** (purple; no scatter or falloff,
   `SR3EItem._actorsInRadius` picks targets at cast; each resists at full Force).
+
+### Rockets and missiles  · *SR3 p.111, p.120, p.149, p.280-281* — TODO 233
+`scripts/data/rocket.mjs` (`Rocket`, pure). A `MisLn` launcher fires the AoE flow above with the rocket / missile
+**item** it was loaded with (six, from `tools/build-core-grenades.mjs`; `intelligence` set = a missile).
+- Scatter **2D6 − 1 m per success − missile Intelligence**; range 150/450/1200/3000 on **4/5/6/9** (not the grenade
+  row); under 20 m warned.
+- A missile's targeting circuits add **Intelligence dice** (ticked, editable). At a vehicle inside the template the TN
+  can be its **Signature** (+2 city), replacing range.
+- A vehicle caught: **AV** keeps Power and Level and its soak halves armour; **HE/AP** are halved and a Level down
+  (p.149). The anti-vehicle type goes to vehicles only. **AP** carries the flechette rules.
+- 🧱 Wall fell: AV meets **half** the Barrier Rating, AP **double** (p.120, p.116).
+- Said on the card, never enforced: arrival on Phase 1 of the last Initiative Pass; an AV round with no successes
+  does not explode if it misses (p.280) — the GM's call.
 
 ### Clouds — smoke, gas, flash  · *SR3 p.283, p.250, p.112* — TODO 164
 `scripts/data/area-effect.mjs` (`kind`, `look`, wind `shiftExpiry`, `gasToxin`, `flashMods`) and

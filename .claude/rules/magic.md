@@ -48,6 +48,19 @@ for both corners; the card's damage field stays editable. ⚠ Never default a fi
 `spendInitiatePool` → `sr3e.pool.spend` (`pool: 'initiate'`); refreshed in `_endOfTurnReset` and Reset All Pools.
 `tests/initiate-astral.test.mjs`.
 
+**Astral projection** · *SR3 pp.172-174* (TODO 371) — `scripts/data/astral-projection.mjs` (pure), `scripts/SR3EAstralDomains.js`.
+Any change of `astralMode` into or out of `'astral'` charges an Exclusive Complex Action (`astralProjection`) and posts a
+card (movement: Int × 4 m, or Magic km a turn). Hours away are `system.astralHours` (+1 h / −1 h on the Magic tab,
+cleared on return): the **body** loses 1 Essence an hour and dies at 0, back at 1 a minute. ⚠ The Essence Attribute is
+never written — the astral form keeps full Essence and Magic. Nothing is applied; spirits are left out.
+
+**Nature-spirit domains** · *SR3 pp.184, 186* (TODO 371) — `scripts/data/spirit-domains.mjs` (pure). A shaman's
+`system.domain` (Magic tab) picks the summon dialog's default and drives its warnings (wrong domain, second spirit of a
+domain, conjuring while projecting — warned, never refused). Changing it posts a card with **Cancel remaining
+services** (sets 0, keeps the spirit: a service already asked for is finished — the maintainer). Sunrise and sunset:
+GM tool 🌅 lists nature spirits only and removes the ticked ones. Great form (MitS p.107) is not modelled.
+`tests/astral-domains.test.mjs`.
+
 ### Sustained spells  · *SR3 p.178, p.180, p.183*
 > "+2 target modifier per sustained spell applied to all tests, including Drain Resistance Tests (but not
 > normal Damage Resistance Tests). You can simultaneously sustain a number of spells equal to your Sorcery rating." — SR3 p.178
@@ -72,7 +85,12 @@ sustaining + drugs is what "all tests" sites add — see drugs.)
   *+ Sustain a spell* on the Magic tab — **never automatic**. Stop: ✕.
 - **Taking damage** (`preUpdateActor` on the changing client): a card with 🎲 **Keep** per
   concentration-held spell, Sorcery vs Force + injury modifiers via `rollPool`. Nothing drops by itself.
-- Not modelled: Exclusive actions forcing a drop; Permanent spells' base time.
+- **Durations in plain words** (0.9.2, played 2026-11-22 — a Heal read as a one-shot, dropped early, healed nothing):
+  `SpellDuration.durationExplain` (`data/sustaining.mjs`) on the cast card under 🔒 Sustain and on the spell sheet.
+  Permanent = held for the base time by Drain Level, L 5 / M 10 / S 15 / D 20 turns, ÷ successes on time, Treat halved
+  (SR3 p.178, p.194); dropped early, the effect is gone. `(DL)` codes (Heal, Treat) name the wound-level table instead.
+  Guide: `guides/magic/spellcasting.md#permanent-spells`. Mutant `permanent-spell-reads-as-one-shot`.
+- Not modelled: Exclusive actions forcing a drop; **counting** a Permanent spell's turns (explained, not tracked).
 
 ### Spell Pool  · *SR3 p.43*
 ⌊(INT + WIL + MAG) / 3⌋ (effective Magic); `spellPoolSpent`, manual `spellPoolMod`; null/hidden when Magic = 0.
@@ -177,3 +195,18 @@ actor to `SR3EQuery.deciderFor(actor)`; the handler opens `promptSpellDefenseFor
   `_spellResistButton` instead of a Resist Spell button (`spellContext.willingTargetIds`). A **vehicle** is not living and never
   gets a Resist button. ⚠ The Sorcery Test still rolls at the targeted Attribute — the book gives a willing subject no lower TN.
   Touch on a willing subject needs no Unarmed Combat Test (SR3 p.178).
+
+### Initiation, geasa, metamagic  · *MitS pp.30-34, 57-79* (TODO 228)
+Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` (`Geasa`), pure; UI `scripts/SR3EInitiation.js`
+(the Magic-tab block, the ✦ Initiate and ⬇ Lose-a-point dialogs). Fields on character and NPC: `geasa`, `metamagic`,
+`initiationLog`, `signatureFailures` (beside `initiateGrade`). `tests/initiation.test.mjs`, ten mutants.
+- ⚠ **Cost** = (5 + new grade) × 3 / 2.5 / 2 / 1.5, **rounded down** (MitS p.58); an ordeal is −0.5 on the multiplier.
+- ⚠ **Geasa model**: `magic.base` is what is left after losses; while **every** geas is kept, effective Magic
+  (`magic.value`) is base + one per geas (`Geasa.magicBonus`, in `prepareDerivedData`). A broken geas (the player's tick)
+  drops the bonus and adds **+1 TN per geas** to Magical Skill Tests — `rollPool` reads `Geasa.skillTN` for spell,
+  conjuring and `magicalSkill` rolls (`rollSkill` flags the category). Astral combat/assensing never (MitS p.33).
+- Shedding at initiation raises the base by one and drops the geas (no new Magic); an **ordeal geas** sits on the new point
+  (base unchanged, geas added) and can never be removed (MitS p.61). Learning rules and the adept limit (Centering, Divining,
+  Masking only) are `Initiation.canLearn`.
+- Not built (TODO 378-381): technique mechanics, magical groups/strictures, adept geasa on powers, rolled ordeals.
+

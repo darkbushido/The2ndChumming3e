@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+<filter id="neon" filterUnits="userSpaceOnUse" x="-16" y="-16" width="160" height="160"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000" flood-opacity="0.8"/></filter>
+</defs>
+<rect width="128" height="128" rx="6" fill="#1b1c1f"/>
+<path d="M16 0V128M0 16H128M32 0V128M0 32H128M48 0V128M0 48H128M64 0V128M0 64H128M80 0V128M0 80H128M96 0V128M0 96H128M112 0V128M0 112H128" stroke="#fff" stroke-opacity="0.045" stroke-width="1"/>
+<rect x="3" y="3" width="122" height="122" rx="4" fill="none" stroke="#3a3b40" stroke-width="6" filter="url(#shadow)"/>
+<rect x="3" y="3" width="122" height="122" rx="4" fill="none" stroke="#4a4b50" stroke-width="2"/>
+<path d="M40 3H88" stroke="#ff7aa8" stroke-width="3" filter="url(#neon)"/>
+<g filter="url(#shadow)" fill="#35363b" stroke="#64656a" stroke-width="2" stroke-linejoin="round">
+<g transform="translate(64 60) scale(0.88) translate(-64 -60)"><path d="M70 86 L78 108" fill="none" stroke="#64656a" stroke-width="13" stroke-linecap="round"/><path d="M70 86 L78 108" fill="none" stroke="#35363b" stroke-width="9" stroke-linecap="round"/>
+<path d="M64 20 Q102 18 108 54 Q110 80 84 88 Q74 96 64 90 Q54 96 44 88 Q18 80 20 54 Q26 18 64 20 Z"/>
+<path d="M64 22 V88" stroke="#131416" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M30 50 Q40 40 50 50 Q56 58 48 66 M34 74 Q44 66 54 76 M44 30 Q54 34 52 42 M98 50 Q88 40 78 50 Q72 58 80 66 M94 74 Q84 66 74 76 M84 30 Q74 34 76 42" stroke="#ff7aa8" stroke-width="2.2" fill="none" stroke-linecap="round" filter="url(#neon)"/></g><text x="64" y="118" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9a9ba0" stroke="none" letter-spacing="0.5">brain</text>
+</g>
+</svg>

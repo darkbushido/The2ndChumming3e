@@ -4,7 +4,7 @@
     "_id": "sr3e-bioware-0001",
     "name": "Adrenal Pump [2](trig)",
     "type": "bioware",
-    "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/bio-gland.svg",
     "system": {
       "biowareCategory": "Standard",
       "grade": "Standard",
@@ -15,7 +15,7 @@
       "mods": "",
       "bookPage": "mm.064",
       "rating": 2,
-      "description": "+2QCK,+4STR,+2WIL,+4RCT, damage taken",
+      "description": "+2QCK,+4STR,+2WIL,+4RCT, damage taken\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A gland that floods the body with adrenaline on demand: for a few Combat Turns the user is faster, stronger and sharper, then crashes hard. Each level adds more. <em>(M&amp;M p.64)</em></p><p><strong>In this system:</strong> Automated: Bio Index 2.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); it is a triggered augmentation: switch it on from the Cyber tab, and the system applies its bonuses and counts the duration down; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
       "legality": "5P-R"
     },
     "effects": []

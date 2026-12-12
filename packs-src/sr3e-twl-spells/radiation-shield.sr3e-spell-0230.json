@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0230",
     "name": "Radiation Shield",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-transformation-physical.svg",
     "system": {
       "category": "Transformation",
       "type": "Physical",
@@ -14,7 +14,7 @@
       "target": "6",
       "bookPage": "twl.111",
       "damage": "",
-      "description": "Not sure about Range!"
+      "description": "<p><strong>What it does.</strong> A faintly visible bluish glow that protects one subject by absorbing harmful radiation. Radiation over its limit still reaches the subject. Each success absorbs 10 rads per hour, with successes capped at the spell's Force. Radiation above the shield's limit leaks through. <em>· TWL p.111</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Line of sight — anyone you can see. Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against a flat 6. A living, unwilling target may resist; an object uses the Object Resistance Table, and the Force must be at least half that rating (SR3 p.182). Some entries set a threshold (SR3 p.196).</p>\n<p><strong>Duration.</strong> Sustained — it lasts only while the caster holds it: 🔒 Sustain it, and every test the caster makes is +2 TN per spell held (up to Sorcery spells at once). Drop it and the effect ends at once (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code +1(M): resist with Willpower against TN ⌊Force ÷ 2⌋ + 1; the Drain is Moderate. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Successes are counted per target and anyone unwilling gets a Resist Spell button. <strong>The effect itself is not applied</strong>: the player or GM sets the bonus, modifier, barrier or healed boxes by hand on the sheet. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it.</p>\n<p><em>Curator's note: Not sure about Range!</em></p>"
     },
     "effects": []
   },

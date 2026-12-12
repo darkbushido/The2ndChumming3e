@@ -44,7 +44,8 @@
                 "perRating": true,
                 "whenDeployed": true
               }
-            ]
+            ],
+            "mount": "Under"
           },
           "flags": {
             "The2ndChumming3e": {
@@ -65,7 +66,8 @@
             "cost": 0,
             "bookPage": "sr3.282",
             "description": "<p><strong>Integral</strong> — built into the gun as printed (\"Silencer\"). The gun's own RC and flags already include it, so its change is shown, never added again (TODO 276).</p><p><strong>Mount:</strong> Barrel</p>",
-            "modifiers": []
+            "modifiers": [],
+            "mount": "Barrel"
           },
           "flags": {
             "The2ndChumming3e": {
@@ -102,7 +104,8 @@
           }
         }
       ],
-      "recoilModIntegral": 2
+      "recoilModIntegral": 2,
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.21): A sniper rifle that takes only its own ammunition (which works like APDS), with +2 recoil on every shot including the first; the bipod gives 2 points of compensation. A sniper rifle: a long-range, high-Power semi-automatic. Damage 14D; fires semi-automatic; holds 14(c). Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Rifles). It carries a smartgun system (−2 to the target number once linked). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": [],
     "flags": {

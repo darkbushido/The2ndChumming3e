@@ -29,7 +29,10 @@ export async function run(t) {
     /\(unrecognised\)/.test(species));
 
   /* ── Vision pre-selection (TODO 36): follows the condition until the GM touches it ────── */
-  t.ok('ranged window pre-selects via bestVisionKey',       /bestVisionKey\(vision, smokeCond\)/.test(item));   // '' unless smoke is on the map (TODO 164)
+  t.ok('ranged window pre-selects via preVisionKey (map mode, else best eyes)', /preVisionKey\(vision, startCond, atkMode\)/.test(item));   // TODO 325
+  t.ok('…the condition starts at the worse of light and smoke (TODO 325)', /preCondition\(lightCond, smokeCond,/.test(item));
+  t.ok('melee follows each fighter map mode (TODO 325)', /preVisionKey\(data, visCond\.value, modeOf\[side\]\)/.test(item));
+  t.ok('ranged, spell and melee contexts carry the map sight (TODO 325)', (item.match(/SR3ESenses\?\.attackSight\?\.\(/g) ?? []).length === 3);
   t.ok('…and only a human change stops the following',      /visTouched = true/.test(item) && /!visTouched/.test(item));
   t.ok('melee window has one vision dropdown PER FIGHTER',  /gmm-vis-type-\$\{side\}/.test(item));
 

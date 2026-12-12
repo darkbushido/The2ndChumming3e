@@ -4,6 +4,7 @@
  */
 import { readFileSync } from 'node:fs';
 const { TokenNudge } = await import('../scripts/data/token-nudge.mjs');
+const { SR3ETokenNudge } = await import('../scripts/SR3ETokenNudge.js');
 
 export const name = 'token-nudge';
 
@@ -71,4 +72,13 @@ export async function run(t) {
   const actor = read('scripts/documents/SR3EActor.js');
   t.ok('the staggered knockdown card offers the button', /sr-pushback-btn/.test(actor));
   t.ok('the Token HUD gets a Step 1 m control', /sr3e-nudge-hud/.test(hooks));
+
+  /* ── The ↩ button after its dialog (cancel once left it disabled, found live 2026-12-04) ── */
+  const cancelled = { disabled: true, textContent: '↩ Move X back 1 m' };
+  t.is('a cancel releases the claim', SR3ETokenNudge.settleButton(cancelled, null), true);
+  t.is('…and the button is usable again', cancelled.disabled, false);
+  const moved = { disabled: true, textContent: '↩ Move X back 1 m' };
+  t.is('a move keeps the claim', SR3ETokenNudge.settleButton(moved, { x: 1, y: 2 }), false);
+  t.ok('…and the button is spent', moved.disabled && moved.textContent === '↩ Moved');
+  t.ok('the push-back handler settles through settleButton', /SR3ETokenNudge\.settleButton\(btn, moved\)/.test(hooks));
 }

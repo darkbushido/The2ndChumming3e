@@ -4,7 +4,7 @@
     "_id": "sr3e-bioware-0167",
     "name": "Augmented Healing",
     "type": "bioware",
-    "img": "systems/The2ndChumming3e/styles/textures/bioware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/bio-dna.svg",
     "system": {
       "biowareCategory": "Genetech",
       "grade": "Exotic",
@@ -15,7 +15,7 @@
       "mods": "",
       "bookPage": "sota.026",
       "rating": null,
-      "description": "Cost is per week of treatment",
+      "description": "Cost is per week of treatment\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Gene-therapy changes written into the body's own cells — a permanent adjustment to a trait, resistance or healing. It costs Bio Index. <em>(SOTA 2063 p.26)</em></p><p><strong>In this system:</strong> Automated: Bio Index 0 (Exotic grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
       "legality": "Legal"
     },
     "effects": []

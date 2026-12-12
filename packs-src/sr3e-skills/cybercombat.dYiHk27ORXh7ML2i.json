@@ -12,7 +12,7 @@
       "force": 0,
       "specialisation": "",
       "specialisations": [],
-      "description": "",
+      "description": "Attacking icons, with damage set by the Attack utility. Intelligence; specialise by target (Agent, Persona, Device). Defaults to Computer. (MDF p.11)",
       "bookPage": "matrix-defragged.11"
     },
     "_id": "dYiHk27ORXh7ML2i",

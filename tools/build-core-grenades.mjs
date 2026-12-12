@@ -35,6 +35,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, unlinkSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { WeaponDescriptions } from '../scripts/data/weapon-descriptions.mjs';
 import { MiniGrenade } from '../scripts/data/mini-grenade.mjs';
 import { defaultImage } from '../scripts/data/item-icons.mjs';
 
@@ -175,17 +176,90 @@ function buildDoc(row) {
   };
 }
 
+const fillWeapon = doc => { const d = WeaponDescriptions.fixItem(doc); if (d) doc.system.description = d['system.description']; return doc; };
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const fileNameFor = doc => `${slug(doc.doc.name)}.${doc.doc._id}.json`;
 
+/**
+ * Rockets and missiles — SR3 p.281, the Ammunition table (TODO 233). One item per row: the warhead and the
+ * projectile are sold as one. AP uses the flechette rules (p.120); AV carries the anti-vehicle type.
+ *
+ *                    Int  Damage  Blast    Weight  Availability  Cost    St.Index  Legal
+ *   Rockets   AP     NA   16D     -1/.5m   2       8/14 days     1,000¥  2         1-K
+ *             AV     NA   16D     -8/m     3       8/14 days     2,000¥  2         1-K
+ *             HE     NA   16D     -1/m     2       8/14 days     1,500¥  2         1-K
+ *   Missiles  AP     3    16D     -1/.5m   2.25    12/14 days    2,500¥  3         1-K
+ *             AV     4    16D     -8/m     3.25    12/14 days    5,000¥  3         1-K
+ *             HE     3    16D     -1/m     2.25    12/14 days    3,750¥  3         1-K
+ */
+const ROCKET_ROWS = [
+  { name: 'Anti-Personnel Rocket',  warhead: 'ap', intelligence: null, blast: '-1/.5m', weight: 2,    avail: '8/14 days',  cost: 1000, index: '2' },
+  { name: 'Anti-Vehicle Rocket',    warhead: 'av', intelligence: null, blast: '-8/m',   weight: 3,    avail: '8/14 days',  cost: 2000, index: '2' },
+  { name: 'High-Explosive Rocket',  warhead: 'he', intelligence: null, blast: '-1/m',   weight: 2,    avail: '8/14 days',  cost: 1500, index: '2' },
+  { name: 'Anti-Personnel Missile', warhead: 'ap', intelligence: 3,    blast: '-1/.5m', weight: 2.25, avail: '12/14 days', cost: 2500, index: '3' },
+  { name: 'Anti-Vehicle Missile',   warhead: 'av', intelligence: 4,    blast: '-8/m',   weight: 3.25, avail: '12/14 days', cost: 5000, index: '3' },
+  { name: 'High-Explosive Missile', warhead: 'he', intelligence: 3,    blast: '-1/m',   weight: 2.25, avail: '12/14 days', cost: 3750, index: '3' },
+];
+
+const WARHEAD_NOTE = {
+  ap: 'High-explosive and fragmentation warhead (SR3 p.280): damage follows the flechette rules (p.116, p.120).',
+  av: 'Pierces a vehicle\'s armour — armour counts at half and the vehicle gets no Power or Level reduction (p.149); halves a Barrier Rating (p.120). Does not explode if it misses (p.280).',
+  he: 'General destruction (SR3 p.280). Against a vehicle: half Power and a Level down, like a grenade (p.149).',
+};
+
+function buildRocketDoc(row) {
+  const id = idFor(`sr3e-sr3-ammunition|core-rocket|${row.name}`);
+  const guided = row.intelligence > 0;
+  const notes = `<p>${WARHEAD_NOTE[row.warhead]}</p>`
+    + (guided
+      ? `<p>A guided missile, Intelligence ${row.intelligence}: that many extra dice while its targeting circuits are used, and that many metres off the scatter (SR3 p.120).</p>`
+      : '<p>An unguided rocket (SR3 p.120).</p>')
+    + `<p>SR3 p.281: 16D, Blast ${row.blast.replace('-', '–')}, scatter 2D6 m less 1 m per success (p.120). Legality 1-K.</p>`;
+  const doc = {
+    _id: id,
+    name: row.name,
+    type: 'ammunition',
+    system: {
+      damage: '16D',
+      ammoType: row.warhead === 'av' ? 'antiVehicle' : 'regular',
+      loadMechanism: 'b',   // the core launcher is break action, 4(b) (p.279); loose rounds load any mechanism
+      countedIn: 'rounds',
+      gunClass: 'MisLn',
+      rounds: 1,
+      reloads: 0,
+      roundsPerReload: 0,
+      weight: row.weight,
+      availability: row.avail,
+      cost: row.cost,
+      streetIndex: row.index,
+      legality: '1-K',
+      bookPage: 'sr3.281',
+      notes,
+      blast: row.blast,
+      ...(row.warhead === 'ap' ? { flechette: true } : {}),
+      ...(guided ? { intelligence: row.intelligence } : {}),
+    },
+    effects: [],
+    flags: { The2ndChumming3e: { generatedBy: 'build-core-grenades' } },
+  };
+  doc.img = defaultImage(doc);
+  return { _key: `!items!${id}`, doc, embedded: {} };
+}
+
 /** The pieces, on an object so a test (and a mutant) can reach them. */
-export const CoreGrenades = { ROWS, buildDoc, buildMiniDoc, hasMini, fileNameFor };
+export const CoreGrenades = {
+  ROWS, ROCKET_ROWS, hasMini, fileNameFor,
+  buildRocketDoc: (...a) => { const d = buildRocketDoc(...a); fillWeapon(d.doc); return d; },
+  buildDoc: (...a) => { const d = buildDoc(...a); fillWeapon(d.doc); return d; },
+  buildMiniDoc: (...a) => { const d = buildMiniDoc(...a); fillWeapon(d.doc); return d; },
+};
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const files = docs => new Map(docs.map(d => [CoreGrenades.fileNameFor(d), JSON.stringify(d, null, 2) + '\n']));
+  const files = docs => new Map(docs.map(d => [CoreGrenades.fileNameFor(d), JSON.stringify((fillWeapon(d.doc), d), null, 2) + '\n']));
   const packs = [
     [DIR,      files(CoreGrenades.ROWS.map(CoreGrenades.buildDoc))],
-    [AMMO_DIR, files(CoreGrenades.ROWS.filter(CoreGrenades.hasMini).map(CoreGrenades.buildMiniDoc))],
+    [AMMO_DIR, files([...CoreGrenades.ROWS.filter(CoreGrenades.hasMini).map(CoreGrenades.buildMiniDoc),
+                      ...CoreGrenades.ROCKET_ROWS.map(CoreGrenades.buildRocketDoc)])],
   ];
   let dirty = 0;
   for (const [dir, want] of packs) {

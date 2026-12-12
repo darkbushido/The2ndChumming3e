@@ -25,6 +25,9 @@ import { restockImage, TYPE_ART } from '../scripts/data/item-icons.mjs';
 import { parseSpecialisations } from '../scripts/data/skill-rules.mjs';
 import { CORE_ARCHETYPES } from './data/core-archetypes.mjs';
 import { IntegralMods } from '../scripts/data/integral-mods.mjs';
+import { ItemMods } from '../scripts/data/item-mods.mjs';
+import { WeaponDescriptions } from '../scripts/data/weapon-descriptions.mjs';
+import { ModDescriptions } from '../scripts/data/mod-descriptions.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const PACK = 'sr3e-sr3-archetypes';
@@ -232,7 +235,7 @@ function weaponItems(a, it, base) {
     const type = it.type ?? 'regular';
     const total = it.rounds ?? 0;
     const size = mag?.size ?? 0;
-    w.system.loadedAmmoType = 'regular';
+    w.system.loadedAmmoType = it.loadedType ?? 'regular';
     w.system.loadedRounds = Math.min(size, total);
     if (it.acc) w.system.accessories = [w.system.accessories && w.system.accessories !== 'None' ? w.system.accessories : '', it.acc].filter(Boolean).join(', ');
     // The printed accessories as integral mods (TODO 276) — from the FINAL text, so the book's extra accessory is one too.
@@ -244,8 +247,10 @@ function weaponItems(a, it, base) {
       w.system.installed = integral['system.installed'];
       w.flags = { ...(w.flags ?? {}), The2ndChumming3e: { ...(w.flags?.The2ndChumming3e ?? {}), integralDone: true } };
     }
+    // The book's Mount column into each mod's `mount` field (TODO 259, `tools/fill-mod-mounts.mjs`).
+    for (const m of w.system.installed ?? []) { const mount = ItemMods.mountFill(m); if (mount) m.system.mount = mount; }
     // Spare rounds of the loaded type, then each extra type.
-    const spare = [{ type: 'regular', rounds: Math.max(0, total - w.system.loadedRounds) }, ...(it.extra ?? []).map(e => ({ type: e.type ?? 'regular', rounds: e.rounds }))]
+    const spare = [{ type: it.loadedType ?? 'regular', rounds: Math.max(0, total - w.system.loadedRounds) }, ...(it.extra ?? []).map(e => ({ type: e.type ?? 'regular', rounds: e.rounds }))]
       .filter(s => s.rounds > 0);
     void type;
     for (const s of spare) out.push({ kind: 'ammo', gun: w, mag, ...s });
@@ -342,11 +347,18 @@ export function buildActor(a) {
         b.system.force = it.f;
         b.name = `${b.name} (F${it.f})`;
         if (it.x) b.system.description = `<p>${it.x === 'Fetish' ? 'Fetish required' : it.x} spell.</p>`;
+        // The record sheet's (E)/(F) marks are real limits (TODO 330, SR3 p.67/p.180-181). The book does not say
+        // which side the sample took the limit on; 'drain' is the one that shows at the table — the maintainer's call.
+        if (it.x === 'Exclusive') b.system.limitExclusive = 'drain';
+        if (it.x === 'Fetish') b.system.limitFetish = 'drain';
       }
       if (it.d && ['cy', 'bw', 'ap', 'sp'].includes(it.t)) b.system.description = `${b.system.description ? `${b.system.description} — ` : ''}${html(it.d)}`.replace(/^(?!<p>)/, '');
       else if (it.d && it.t !== 'ge') b.system.notes = b.system.notes ? b.system.notes : `<p>${html(it.d)}</p>`;
       if (it.d && it.t === 'ge' && !b.generic) b.system.description = `<p>${html(it.d)}</p>`;
       if (it.n2) b.name = it.n2;
+      // A weapon accessory says what it does at the table and in this system (TODO 320).
+      if (b.system && 'description' in b.system) b.system.description = ModDescriptions.withNote(b);
+      { const w = WeaponDescriptions.fixItem(b); if (w) b.system.description = w['system.description']; }
       if (it.t === 'am' && it.rounds && b.system && 'rounds' in b.system) { b.system.rounds = it.rounds; b.system.countedIn = 'rounds'; }
       if (it.t === 'pr' && /bow/i.test(b.name) && b.system && 'loadedRounds' in b.system) { b.system.loadedRounds = 1; b.system.loadedAmmoType = 'regular'; }
       if (it.r != null && it.t === 'ge' && !b.generic) b.system.rating = it.r;
@@ -369,6 +381,12 @@ export function buildActor(a) {
       }
     }
   });
+
+  // A decker's deck ships equipped, so the Hacking Pool is there on the sheet (TODO 329, SR3 p.207, MDF p.11).
+  { const deck = items.find(i => i.type === 'cyberdeck'); if (deck) sys.equippedCyberdeck = deck._id; }
+  // A rigger's control rig ships active, so rigged Reaction and the Control Pool are there (TODO 346, SR3 p.44).
+  { const vcr = items.find(i => i.type === 'cyberware' && /^vehicle control rig/i.test(i.name));
+    if (vcr && !sys.activeVCRItemId) sys.activeVCRItemId = vcr._id; }
 
   const doc = {
     ...tpl,

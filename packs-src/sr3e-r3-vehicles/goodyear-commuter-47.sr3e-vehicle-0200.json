@@ -12,7 +12,7 @@
       "availability": "18/18 days",
       "bookPage": "r3.191",
       "seating": 9,
-      "notes": "This model is a dirigible | Seating: 8+1b",
+      "notes": "This model is a dirigible | Seating: 8+1b\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.191): An airship (lighter-than-air craft). As printed: Handling 3, Speed 250, Accel 15, Body 8, Armor 1, Signature 3, Autonav 2, Sensor 1, Cargo 50, Load 1500. Seats 9. Cost 360,000¥, availability 18/18 days.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of its Driving Test (SR3 p.134, a jacked-in rigger adds Control Pool dice, an unrigged driver gets none), Body and Armor resist damage and feed the Crash/Collision cards, Signature and Sensor feed the sensor tests, Speed feeds the chase auto-distance, and installed mods (Mods tab) raise the stats. By hand: the damage track and what a hit does — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

@@ -4,7 +4,7 @@
     "_id": "sr3e-drone-0015",
     "name": "Citroen Brouillard Smoke Gen.",
     "type": "vehicle",
-    "img": "systems/The2ndChumming3e/styles/textures/vehicles/ground-graphite.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/drone-wheeled.svg",
     "system": {
       "vehicleType": "drone",
       "cost": 10000,
@@ -12,7 +12,7 @@
       "availability": "2/24hrs",
       "seating": 0,
       "bookPage": "r3.172",
-      "notes": "Remote-Control Interface, Rigger Adaptation, Smoke Generator, Fog Oil(5 CF), Graphite Smoke(1 CF)",
+      "notes": "Remote-Control Interface, Rigger Adaptation, Smoke Generator, Fog Oil(5 CF), Graphite Smoke(1 CF)\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (R3 p.172): A drone — a remote-controlled or autonomous vehicle. As printed: Handling 4, Speed 50, Accel 5, Body 2, Armor 0, Signature 4, Pilot 1, Sensor 1, Cargo 0, Load 250. Cost 10,000¥, availability 2/24hrs.</p><p><strong>In this system:</strong> Automated: the vehicle sheet carries every figure above; Handling is the base target number of a Driving Test (SR3 p.134), Body and Armor resist damage, Signature and Sensor feed the sensor tests, installed mods (Mods tab) raise the stats. By hand: who is controlling it (a rigger on the remote-control deck, or its own Pilot rating) and the damage track — the system announces, the GM clicks the boxes.</p></div>",
       "damage": {
         "value": 0
       },

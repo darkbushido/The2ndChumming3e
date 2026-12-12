@@ -13,9 +13,10 @@
       "memoryRequired": 288,
       "damage": "6S",
       "hostSecurityTier": "Red",
-      "notes": "<p>Elite lethal IC that delivers lethal biofeedback through the decker's neural interface. Deals physical damage in hot-sim VR.</p>",
+      "notes": "<p>Attack 6S Overload · Utilities Armor-6 — MDF p.42</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.42): Gray-grade IC: Killer IC, Rating 6. Its Mp size is Rating² × its Final Multiplier = 288 Mp (MDF p.33).</p><p><strong>In this system:</strong> Automated: an IC actor with its own initiative by security tier (Ivory: Rating + 0d6, Blue +1d6, Green +2d6, Orange +3d6, Red and Black +4d6); its Firewall is the host's Security Threshold; stock it on a host sheet. Gray and Black IC raise a Mainframe Support warning on a host that lacks it. By hand: the attack and what it does to the intruder.</p></div>",
       "woundValue": 0,
-      "bookPage": "matrix-defragged.42"
+      "bookPage": "matrix-defragged.42",
+      "biofeedbackDamage": ""
     },
     "items": [],
     "effects": []

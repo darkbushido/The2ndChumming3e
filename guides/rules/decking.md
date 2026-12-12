@@ -319,6 +319,18 @@ current encounter. An IC actor's own sheet is mostly just a **Rating**; its atta
 damage it can absorb both draw from its host's Security Value rather than from any stat of its
 own, matching the book's treatment of IC as an extension of the host defending it.
 
+**Black IC.** The IC sheet's type list includes **Black IC (Lethal)** and **Black IC
+(Non-lethal)** *(SR3 p.230)*. Black IC attacks like Killer IC. When it hits, the result card
+adds the decker's own Resistance Test beside the usual damage to the icon:
+
+- **Lethal:** Body, and the damage is Physical.
+- **Non-lethal:** Willpower, and the damage is Stun.
+
+The deck's Hardening comes off the Power first. Armour doesn't apply, and the Hacking Pool can't
+be used for this test (Karma Pool can). The card also reminds you that once black IC has hit,
+jacking out takes a Complex Action and a Willpower Test against the IC's Rating, and the IC gets
+one more attack first. As always, the card announces the damage; the GM marks the boxes.
+
 ### Dumpshock
 
 Beyond the automatic trigger when your Matrix Condition Monitor fills, a **Dumpshock** button on

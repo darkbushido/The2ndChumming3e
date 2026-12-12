@@ -60,6 +60,8 @@ export class MeleeData extends foundry.abstract.TypeDataModel {
       bookPage:       new StringField({ initial: '' }),
       legal:          new BooleanField({ initial: true }),
       notes:          new HTMLField({ initial: '', required: false }),
+      // The 0.9.2 weapon description (WeaponDescriptions) — undeclared, Foundry dropped it on every write.
+      description: new HTMLField({ initial: '', required: false }),
       isFocus:        new BooleanField({ initial: false }),
       focusActive:    new BooleanField({ initial: false }),
     };
@@ -87,6 +89,8 @@ export class ProjectileData extends foundry.abstract.TypeDataModel {
       strMin:         new NumberField({ integer: true, initial: 0, min: 0 }),
       damage:         new StringField({ initial: '' }),
       quantity:       new NumberField({ integer: true, initial: 0, min: 0 }),
+      // Throwing knives / shuriken in hand, readied in batches (SR3 p.107, TODO 342). Null = not counted.
+      readiedCount:   new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
       // Bows/crossbows nock a single arrow/bolt from the ammo stockpile (capacity 1).
       loadedAmmoType: new StringField({ initial: 'regular' }),
       loadedRounds:   new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -98,6 +102,8 @@ export class ProjectileData extends foundry.abstract.TypeDataModel {
       legal:          new BooleanField({ initial: true }),
       bookPage:       new StringField({ initial: '' }),
       notes:          new HTMLField({ initial: '', required: false }),
+      // The 0.9.2 weapon description (WeaponDescriptions) — undeclared, Foundry dropped it on every write.
+      description: new HTMLField({ initial: '', required: false }),
       isAoE:          new BooleanField({ initial: false }),
       // Blast falloff in the book's notation — "-1/m", "-1/.5m" (SR3 p.119, p.283; TODO 150). Blank = -1/m.
       blast:          new StringField({ initial: '' }),
@@ -133,6 +139,8 @@ export class ThrownData extends foundry.abstract.TypeDataModel {
       strMin:         new NumberField({ integer: true, initial: 0, min: 0 }),
       damage:         new StringField({ initial: '' }),
       quantity:       new NumberField({ integer: true, initial: 0, min: 0 }),
+      // Throwing knives / shuriken in hand, readied in batches (SR3 p.107, TODO 342). Null = not counted.
+      readiedCount:   new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
       weight:         new NumberField({ initial: 0, min: 0 }),
       availability:   new StringField({ initial: '' }),
       legality:       new StringField({ initial: '' }),   // as printed: "Legal", "6P-V", "As Weapon" · SR3 p.273 (2026-10-25)
@@ -213,6 +221,8 @@ export class FirearmData extends foundry.abstract.TypeDataModel {
       modifiers:       modifiersField(),
       bookPage:        new StringField({ initial: '' }),
       notes:           new HTMLField({ initial: '', required: false }),
+      // The 0.9.2 weapon description (WeaponDescriptions) — undeclared, Foundry dropped it on every write.
+      description: new HTMLField({ initial: '', required: false }),
       isAoE:           new BooleanField({ initial: false }),
     };
   }
@@ -243,12 +253,17 @@ export class AmmunitionData extends foundry.abstract.TypeDataModel {
        * (`LPist`, `AsRf`, `ShtG`…). '' = not stated yet: fits any gun, and the first gun to load from it
        * states it (`SR3EItem.reload`). TODO 173. Read through AmmoStock.classFits. */
       gunClass:       new StringField({ initial: '' }),
+      /* The weapon MODEL a spare clip or drum was made for · SR3 p.281 (TODO 203). '' = not assigned yet:
+       * fits any gun of its mechanism until one loads it. Read through AmmoStock.weaponFits. */
+      forWeapon:      new StringField({ initial: '' }),
       // A mini-grenade for a launcher (SR3 p.283, TODO 163): Damage and Blast are "by grenade", so the
       // round carries its grenade's — `damage` holds the Damage Code, `blast` the falloff (blank = -1/m),
       // `flechette` the AP rules (p.119), and a gas / smoke round its area (TODO 155). Other ammunition
       // leaves them blank. Read by `SR3EItem#_loadedGrenade`.
       blast:          new StringField({ initial: '' }),
       flechette:      new BooleanField({ initial: false }),
+      // A missile's Intelligence (SR3 p.120, p.281); null = an unguided rocket, or not a missile (TODO 233).
+      intelligence:   new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
       areaRadius:     new NumberField({ nullable: true, initial: null, min: 0 }),
       areaEffect:     new StringField({ initial: '' }),
       reloads:        new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -260,6 +275,8 @@ export class AmmunitionData extends foundry.abstract.TypeDataModel {
       streetIndex:    new StringField({ initial: '' }),
       bookPage:       new StringField({ initial: '' }),
       notes:          new HTMLField({ initial: '', required: false }),
+      // The 0.9.2 weapon description (WeaponDescriptions) — undeclared, Foundry dropped it on every write.
+      description: new HTMLField({ initial: '', required: false }),
     };
   }
 }
@@ -329,6 +346,8 @@ export class GearData extends foundry.abstract.TypeDataModel {
       // description's "Mount:" line instead (`ItemMods.mountsOf`, which read this key before any model declared it — TODO 259,
       // mods ruling Q22). Free text on purpose: a houserule mount is the GM's call.
       mount:        new StringField({ initial: '', blank: true }),
+      // A Virtual Instructor chip's Instruction rating (TODO 352, SR3 p.95); null = the level, at most 4 (`VirtualInstructor.instructionOf`).
+      instruction:  new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
       cost:         new NumberField({ integer: true, initial: 0, min: 0 }),
       weight:       new NumberField({ initial: 0, min: 0 }),
       availability: new StringField({ initial: '' }),
@@ -581,6 +600,8 @@ export class VehicleWeaponData extends foundry.abstract.TypeDataModel {
       streetIndex:  new StringField({ initial: '' }),
       bookPage:     new StringField({ initial: '' }),
       notes:        new HTMLField({ initial: '', required: false }),
+      // The 0.9.2 weapon description (WeaponDescriptions) — undeclared, Foundry dropped it on every write.
+      description: new HTMLField({ initial: '', required: false }),
     };
   }
 }

@@ -11,7 +11,7 @@
       "multiplier": 3,
       "rating": 0,
       "bookPage": "sr3.220",
-      "description": "<p><strong>Operational utility</strong> · Multiplier 3 — size in Mp = Rating² × 3 (Program Size Table). See SR3 p.220 for what it does.</p>"
+      "description": "<p><strong>Operational utility</strong> · Multiplier 3 — size in Mp = Rating² × 3 (Program Size Table). See SR3 p.220 for what it does.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SR3 p.220, Orthodox ruleset): Operational utility: its Rating lowers the target numbers of System Tests that act on system and subsystem slaves (Control, Edit and Monitor Slave). Multiplier 3.</p><p><strong>In this system:</strong> Automated: add it from the Matrix tab's Program picker (Orthodox ruleset); its size in Mp is Rating² × its multiplier (Program Size Table, SR3 p.223) and counts against Active Memory in Loaded Programs. By hand: the decker (or GM) subtracts its Rating from the matching System Test target number — the system does not apply it for you.</p></div>"
     },
     "effects": []
   },

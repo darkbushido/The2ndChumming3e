@@ -13,7 +13,7 @@
 <rect x="44" y="36" width="40" height="64" rx="3"/>
 <rect x="41" y="92" width="46" height="10" rx="2"/>
 <circle cx="64" cy="58.4" r="2.5" fill="#131416" stroke="none"/><circle cx="64" cy="71.2" r="2.5" fill="#131416" stroke="none"/><circle cx="64" cy="84" r="2.5" fill="#131416" stroke="none"/>
-<rect x="46" y="24" width="36" height="12" rx="3" fill="#ff962d" stroke="none" filter="url(#neon)"/><rect x="42" y="24" width="8" height="12" rx="1"/>
+<rect x="46" y="24" width="36" height="12" rx="3" fill="#ff962d" stroke="none" filter="url(#neon)"/><rect x="70" y="24" width="12" height="12" rx="3" fill="#ff962d" stroke="none" filter="url(#neon)"/><rect x="42" y="24" width="8" height="12" rx="1"/>
 </g><text x="64" y="118" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', Arial, sans-serif" font-size="12" fill="#9a9ba0" stroke="none" letter-spacing="0.5">shotgun</text>
 </g>
 </svg>

@@ -23,9 +23,10 @@
       "availability": "24/3months",
       "streetIndex": "2",
       "bookPage": "cc.35",
-      "description": "<p><strong>Mount:</strong> Tripod</p>",
+      "description": "<p><strong>Mount:</strong> Tripod</p>\n<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (CC p.35): A tripod radar designator (a Complex Action to set up); chaff works as for microwave.</p><p><strong>In this system:</strong> Automated: price, availability and Legality only. By hand: everything it does at the table — the GM applies it.</p></div>",
       "modFor": "weapon",
-      "legality": "5-U"
+      "legality": "5-U",
+      "mount": "Tripod"
     }
   },
   "embedded": {}

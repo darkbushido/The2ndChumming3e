@@ -4,7 +4,7 @@
     "_id": "sr3e-spell-0002",
     "name": "Dispel Insect Spirit",
     "type": "spell",
-    "img": "systems/The2ndChumming3e/styles/textures/spells-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/spell-combat-physical.svg",
     "system": {
       "category": "Combat",
       "type": "Physical",
@@ -14,7 +14,7 @@
       "target": "B(R)",
       "bookPage": "tss.9",
       "damage": "",
-      "description": "should have been named REPEL??"
+      "description": "<p><strong>What it does.</strong> The book's entry has the details; the stats above are as printed. <em>· TSS p.9</em></p>\n<p><strong>How it resolves.</strong> <strong>Physical spell</strong> — affects the physical world, objects and sensors too. <strong>Range</strong>: Line of sight — anyone you can see. Roll Sorcery (+ Spell Pool, no more pool dice than Sorcery dice) against the target's Body. Pick the Damage Level as you cast. The target resists with Body against TN = Force — no armour, no Combat Pool. Each 2 net successes stage the damage up one level; 0 net, no effect (SR3 p.191).</p>\n<p><strong>Duration.</strong> Sustained — it lasts only while the caster holds it: 🔒 Sustain it, and every test the caster makes is +2 TN per spell held (up to Sorcery spells at once). Drop it and the effect ends at once (SR3 p.178).</p>\n<p><strong>Drain.</strong> Code (D): resist with Willpower against TN ⌊Force ÷ 2⌋; the Drain is Deadly. It is Stun — Physical instead if the Force is above your Magic. +2 TN per other spell you are sustaining, +2 more on a Rule of One (SR3 pp.180-183).</p>\n<p><strong>In this system.</strong> The Cast button asks the Force (capped at the learned Force), the targets and the Spell Pool, rolls Sorcery with wound and sustaining modifiers, and posts the Drain with a Resist Drain button. The GM confirms cover and visibility in the TN window. Each target gets a Resist Spell button; the card stages the damage and offers Assign Damage — the GM still ticks the boxes. Nothing is applied by itself. Click 🔒 Sustain on the cast card to hold it (never automatic); the +2 TN then applies to the caster's tests. Taking damage offers a test to keep it. ✕ on the Magic tab drops it.</p>\n<p><strong>GM note.</strong> TSS is a fan publication and is not in the maintainer's library, so this entry has not been checked against a printed text — the GM rules on the details from the name and the stats.</p>\n<p><em>Curator's note: should have been named REPEL??</em></p>"
     },
     "effects": []
   },

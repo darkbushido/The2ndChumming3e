@@ -4,7 +4,7 @@
     "_id": "sr3e-cyberware-0753",
     "name": "Horn Implants, Retractable(CYB) 1 (Cyberlimb)",
     "type": "cyberware",
-    "img": "systems/The2ndChumming3e/styles/textures/cyberware-default.webp",
+    "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
     "system": {
       "cyberwareCategory": "Cyberlimb Mods",
       "essenceCost": 0.1,
@@ -18,7 +18,7 @@
       "bookPage": "mm.43",
       "grade": "Standard",
       "rating": null,
-      "description": "(STR)M, -1 Reach",
+      "description": "(STR)M, -1 Reach\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An add-on built into a cyberlimb. It uses the limb's capacity instead of costing Essence, and works only while it is installed in one. <em>(M&amp;M p.43)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
       "srcgName": "Horn Implants, Retract(CYB)  1",
       "modFor": "cyberlimb"
     },
