@@ -7,6 +7,7 @@ import { InsectSpirits } from '../data/insect-spirits.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
 import { Rocket } from '../data/rocket.mjs';
 import * as Sustaining from '../data/sustaining.mjs';
+import { PermanentSpell } from '../data/permanent-spell.mjs';
 import { DrugRules } from '../data/drug-rules.mjs';
 import { Ledger } from '../data/ledger.mjs';
 import { Blast } from '../data/blast.mjs';
@@ -4221,6 +4222,12 @@ _prepareCharacter(sys, attr) {
           // What holding it means, in plain words — Permanent is NOT a one-shot (played 2026-11-22, SR3 p.178).
           const why = Sustaining.SpellDuration.durationExplain(sc.duration, { drain: sc.drainStr, name: sc.spellName });
           if (why) postRollHtml += `<div class="sr-roll-meta sr-spell-duration-note" style="font-size:11px;color:var(--sr-amber)">${why}</div>`;
+          // Permanent · SR3 p.178 (TODO 229): the base time to hold it, by Drain Level — a note, never applied.
+          if (PermanentSpell.isPermanent(sc.duration)) {
+            const lvl = PermanentSpell.levelOf(sc.drainStr);
+            postRollHtml += `<div class="sr-soak-action" style="font-size:11px;color:var(--sr-muted)">⏳ ${PermanentSpell.note(lvl)}`
+              + ` With ${bestHits} success${bestHits === 1 ? '' : 'es'} all set aside: ${PermanentSpell.turns(lvl, bestHits)} Turn${PermanentSpell.turns(lvl, bestHits) === 1 ? '' : 's'}.</div>`;
+          }
         }
 
       } else if (state.isDispelRoll && state.dispelContext) {

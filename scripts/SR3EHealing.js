@@ -31,6 +31,7 @@ import { CyberCapacity } from './data/cyber-capacity.mjs';
 import { PatientOrder } from './data/patient-order.mjs';
 import { MagicLoss } from './data/magic-loss.mjs';
 import { SpellTarget } from './data/spell-target.mjs';
+import { PermanentSpell } from './data/permanent-spell.mjs';
 import { actorRef } from './data/actor-ref.mjs';
 import { Orders } from './data/orders.mjs';
 
@@ -76,7 +77,7 @@ export class SR3EHealing {
   static LIFESTYLE_MONTHLY = { street: 0, squatter: 100, low: 1000, middle: 5000, high: 10000, luxury: 100000 };
 
   /** Permanent Spell Base Time (p.178), in Combat Turns, by the spell's Drain Level. */
-  static PERMANENT_SPELL_TURNS = { L: 5, M: 10, S: 15, D: 20 };
+  static PERMANENT_SPELL_TURNS = PermanentSpell.BASE_TURNS;   // one table, scripts/data/permanent-spell.mjs (TODO 229)
 
   /** Body Part Types Table (p.128) — growing a DNA-matched replacement. */
   static BODY_PARTS = {

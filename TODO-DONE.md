@@ -8411,7 +8411,7 @@ Triaged against the code on 2026-12-08. **Built since 0.6.1:** the Object Resist
 limited spells (#223), willing targets (#191), touch-range spells, the missing spirit types, black IC (#128/#120),
 tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality Codes, Concealability searches,
 rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
-time [#229](TODO.md#229), detection range [#230](TODO.md#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
+time [#229](#229), detection range [#230](TODO.md#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
 walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](TODO.md#370)
 spellcasting, [#371](TODO.md#371) astral and nature spirits, [#372](TODO.md#372) Matrix, [#373](TODO.md#373) combat, [#374](TODO.md#374) street.
 Source list: `audit/rules-check-0.6.1.md`.
@@ -9125,6 +9125,17 @@ Checked against MitS pages 24, 30-33, 57-61, 69-70 (PDF = printed + 2).
 
 **Seen in play, 2026-10-23:** an adept can spend Karma on a power point without initiating. The maintainer:
 that purchase should follow the *Magic in the Shadows* rules for it. Not investigated yet (page to find in MitS).
+
+## 229. Learning spells, and starting Spell Points ✅ — **found in the 0.7.0 rules check, 2026-10-18**
+
+Rules check `magic/spells.md`: the system charges the Karma (Force) to learn a spell but models nothing else.
+- **Learning** (SR3 p.180): a teacher (≈ 1,000¥ × Force) or a formula of your tradition; a lodge or Sorcery
+  library; a Sorcery Test (Magic Background complementary); days = Force ÷ successes; failure wastes Force days.
+- **Formula prices** (SR3 p.305): L/M/S/D Drain → Force × 50 / 100 / 500 / 1,000¥, availability Force/24 hrs …
+- **Spell Points at creation** (SR3 pp.54-55, p.60): 25 for a full magician (aspected per the table), 1 per Force,
+  bonding foci at 1 per Karma, extra points at 25,000¥ each up to 50, nothing above Force 6.
+- **Permanent spells** (SR3 p.178): the base time to sustain by Drain Level (L 5 / M 10 / S 15 / D 20 Turns,
+  ÷ successes allocated) — the table exists only in `SR3EHealing.js`; the cast flow doesn't offer it.
 
 ## 231. ✅ Drones from a deck: actions, subscriber lists, range, sensors — **done 3fb1f146** — **found in the 0.7.0 rules check, 2026-10-18**
 

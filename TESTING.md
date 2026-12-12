@@ -4503,3 +4503,13 @@ Use a car with Handling 3, Off-road Handling 5, Speed 100, a driver with the Car
 - [ ] Initiate with the **Geas** ordeal: a geas that shows "(ordeal — can never be removed)". With **Asceticism**, the chosen Physical Attribute drops by one.
 - [ ] Option **Shed a geas**: the geas disappears, the base rises by one, derived Magic does not change.
 
+## 133. 📖 Learning spells, Spell Points, permanent spells (TODO 229 — needs a FULL Foundry restart: `spellPointsBought` is new)
+
+1. Open a Full Magician's Magic tab: header shows **Spell Points: spent / 25** with a *bought* box; an aspected type shows /35, an Adept none.
+2. Type 3 in *bought*: total becomes 28; 16 on an aspected magician warns about the cap of 50. Learn a spell at Force 7: a Force 6 warning shows.
+3. Spend Karma → learn a spell: choose *A formula*, Drain M, Force 4 — leave Sorcery successes blank: learns as before (direct path).
+4. Learn again with *Sorcery Test successes* 2 at Force 4: card says 2 days, 400¥ (formula M), Karma charged. With 0: card says 4 days wasted, no Karma.
+5. *Roll Sorcery Test first*: rolls at TN 2 × Force; nothing is charged.
+6. Cast a Permanent spell (duration P) with successes: the cast card shows the base time for its Drain Level and the time with all successes set aside.
+7. Heal/Treat in Healing still shows the same base turns.
+

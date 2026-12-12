@@ -239,6 +239,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       /* Adept Power Points bought with Good Karma in play, on top of Magic · SR3 p.168: "adepts may
        * purchase additional Power Points at a cost of 20 Good Karma Points per Power Point". */
       powerPointsBought:       new NumberField({ integer: true, initial: 0, min: 0 }),
+      spellPointsBought:       new NumberField({ integer: true, initial: 0, min: 0 }),
       /* Professional Rating · SR3 NPC stat, and the reason TODO 83 exists: all 62 actors in
        * `sr3e-mr-johnsons-contacts` carry theirs as PROSE in `notes` because there was no
        * field to put it in. 0 = not an archetype / not stated. */
