@@ -8413,7 +8413,7 @@ tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality
 rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
 time [#229](#229), detection range [#230](#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
 walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](#370)
-spellcasting, [#371](TODO.md#371) astral and nature spirits, [#372](TODO.md#372) Matrix, [#373](TODO.md#373) combat, [#374](TODO.md#374) street.
+spellcasting, [#371](#371) astral and nature spirits, [#372](TODO.md#372) Matrix, [#373](TODO.md#373) combat, [#374](TODO.md#374) street.
 Source list: `audit/rules-check-0.6.1.md`.
 
 ## 177. ✅ Astral damage: a dual being's natural armour reduces the Power — **found fixing #132, 2026-09-26** · fixed `e3e5b0cc`
@@ -11212,6 +11212,11 @@ subjects, range and plane (p.183), warned rather than refused, successes off the
 rulings); the Drain button on the counterspelled path now carries sustaining, Drain Spell Pool and the new modifier.
 **Detection spells rolled by the GM (p.182) are left to [#230](#230)**, which builds them.
 Left over: [#385](TODO.md#385) (live pass), [#386](TODO.md#386).
+
+## 371. ✅ Astral projection and nature-spirit domains — remainder of [#176](#176) (provisional number) — 36837cd3
+
+Astral projection as an Exclusive Complex Action, 1 Essence per hour, astral movement; nature-spirit domain
+(today only a label in `nature-spirits.mjs`) and the sunrise/sunset return. Features, on a branch.
 
 ## 377. ✅ What each skill does — ab2c3202
 

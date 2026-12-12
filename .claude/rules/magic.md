@@ -48,6 +48,19 @@ for both corners; the card's damage field stays editable. ⚠ Never default a fi
 `spendInitiatePool` → `sr3e.pool.spend` (`pool: 'initiate'`); refreshed in `_endOfTurnReset` and Reset All Pools.
 `tests/initiate-astral.test.mjs`.
 
+**Astral projection** · *SR3 pp.172-174* (TODO 371) — `scripts/data/astral-projection.mjs` (pure), `scripts/SR3EAstralDomains.js`.
+Any change of `astralMode` into or out of `'astral'` charges an Exclusive Complex Action (`astralProjection`) and posts a
+card (movement: Int × 4 m, or Magic km a turn). Hours away are `system.astralHours` (+1 h / −1 h on the Magic tab,
+cleared on return): the **body** loses 1 Essence an hour and dies at 0, back at 1 a minute. ⚠ The Essence Attribute is
+never written — the astral form keeps full Essence and Magic. Nothing is applied; spirits are left out.
+
+**Nature-spirit domains** · *SR3 pp.184, 186* (TODO 371) — `scripts/data/spirit-domains.mjs` (pure). A shaman's
+`system.domain` (Magic tab) picks the summon dialog's default and drives its warnings (wrong domain, second spirit of a
+domain, conjuring while projecting — warned, never refused). Changing it posts a card with **Cancel remaining
+services** (sets 0, keeps the spirit: a service already asked for is finished — the maintainer). Sunrise and sunset:
+GM tool 🌅 lists nature spirits only and removes the ticked ones. Great form (MitS p.107) is not modelled.
+`tests/astral-domains.test.mjs`.
+
 ### Sustained spells  · *SR3 p.178, p.180, p.183*
 > "+2 target modifier per sustained spell applied to all tests, including Drain Resistance Tests (but not
 > normal Damage Resistance Tests). You can simultaneously sustain a number of spells equal to your Sorcery rating." — SR3 p.178

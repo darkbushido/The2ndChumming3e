@@ -51,6 +51,7 @@ import { SR3EDesignImport } from './SR3EDesignImport.js';
 import { SR3ELegwork } from './SR3ELegwork.js';
 import { SR3EMIJI } from './SR3EMIJI.js';
 import { SR3EClocks } from './SR3EClocks.js';
+import { SR3EAstralDomains } from './SR3EAstralDomains.js';
 import { SR3EVehicleDesigner } from './SR3EVehicleDesigner.js';
 import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
 import { SR3EOrders } from './SR3EOrders.js';
@@ -247,6 +248,7 @@ Hooks.once('init', () => {
   // SR3 senses on the canvas — low-light, thermographic, ultrasound, astral (TODO 299). Vision and detection
   // modes, the sight polygon (glass, wards) and the 👁 Token HUD dialog: scripts/SR3ESenses.js.
   SR3ESenses.register();
+  SR3EAstralDomains.register();   // projection cards and leaving a domain — TODO 371
 
   // Default icons for each item type (must reference paths that exist in Foundry v14)
   CONFIG.Item.typeIcons = {
@@ -2330,6 +2332,7 @@ Hooks.on('renderRollTableDirectory', (_app, html) => {
   // ⏱ The time toggle and 📦 what is waiting on it (TODO 288) — GM only; the label shows the mode.
   mk('sr3e-timemode-btn', SR3EOrders.toolLabels().mode,   () => SR3EOrders.toggle(), true);
   mk('sr3e-orders-btn',   SR3EOrders.toolLabels().orders, () => SR3EOrders.open(),   true);
+  mk('sr3e-sunrise-btn', '🌅 Sunrise / Sunset', () => SR3EAstralDomains.openSunrise(), true);   // TODO 371
   // 📅 The world date (TODO 318) — GM only; moving it offers what came due (orders, recoveries, upkeep).
   mk('sr3e-calendar-btn', SR3ECalendar.toolLabel(), () => SR3ECalendar.open(), true);
   mk('sr3e-reward-btn',  '🎖 Session Rewards', _openSessionRewardDialog,     true);
@@ -3975,6 +3978,19 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       btn.disabled    = true;
       btn.textContent = '⏳ Summoning…';
       await SR3ESpiritSummoning.confirmSummoning(p);
+    });
+  });
+
+  // Cancel the services of spirits left behind in another domain (SR3 p.184, TODO 371)
+  html.querySelectorAll('.sr-domain-cancel-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'domaincancel', i)) return;
+    const pl = _payload(btn);
+    if (pl && !_mine(pl)) return _denyBtn(btn, 'Only the shaman\'s owner (or the GM) can cancel these services.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'domaincancel', i)) return;
+      await SR3EAstralDomains.cancelServices(JSON.parse(btn.dataset.payload));
     });
   });
 

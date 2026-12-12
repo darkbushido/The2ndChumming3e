@@ -4533,3 +4533,11 @@ Player mage (Magic 6) with *Detect Life* [F4], one ally token and one enemy toke
 4. An enemy casts at a protected ally: the mage's block button has no warning. At someone unprotected: the button is there with "⚠ not protecting any target".
 5. Area spell catching a protected and an unprotected token: after the block, only the protected one's successes drop (the Resist buttons and card list show it).
 6. Magic tab → **🛡 Spell Defense** again in the same turn: dice boxes are disabled, subjects can be changed, the card says who is protected.
+
+## 136. 🌌 Astral projection and spirit domains (TODO 371 — SR3 pp.172-174, 184, 186; needs a FULL Foundry restart: data model changed)
+
+- [ ] A Full Magician in combat presses **Astral Plane**: a card (Exclusive Complex Action, 1 Essence an hour, both movement rates) and the tracker pips fill. Pressing it again posts the return card.
+- [ ] While projecting: **+1 h / −1 h** move "Body Essence x / y" and post a card; at 0 the card says the body dies. The Essence attribute and Magic do not change. Returning clears the hours.
+- [ ] A Shamanic character has **Current domain** on the Magic tab and it survives a reload. With Forest set, the summon dialog preselects the Forest Spirit; choosing a Hearth Spirit, a second Forest Spirit, or summoning while projecting warns and still lets you roll.
+- [ ] With a Forest Spirit holding services, change the domain: a card lists it. Player2 (not the owner) cannot press **Cancel remaining services**; the owner can, the spirit goes to 0 services and stays.
+- [ ] GM → Rollable Tables → **🌅 Sunrise / Sunset**: lists nature spirits only (no elemental), all ticked; untick one, confirm — the others' actors, tokens and combatants are gone and one card is posted.

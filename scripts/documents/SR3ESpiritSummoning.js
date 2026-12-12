@@ -3,6 +3,8 @@ import { spiritIcon } from '../data/item-icons.mjs';
 import { NatureSpirits } from '../data/nature-spirits.mjs';
 import { InsectSpirits } from '../data/insect-spirits.mjs';
 import { BloodSpirits } from '../data/blood-spirits.mjs';
+import { SpiritDomains } from '../data/spirit-domains.mjs';
+import { SR3EAstralDomains } from '../SR3EAstralDomains.js';
 /**
  * SR3ESpiritSummoning
  *
@@ -81,6 +83,12 @@ export class SR3ESpiritSummoning {
    * @param {string} [defaultSpiritType]  Pre-select this spirit type key.
    */
   static async openSummonDialog(conjurer, defaultSpiritType = 'earth_elemental') {
+    // A shaman who has named a domain is offered its spirit rather than an elemental (SR3 p.184, TODO 371).
+    const domain = conjurer.system?.domain ?? '';
+    if (domain && conjurer.system?.magicTradition === 'Shamanic' && SPIRIT_TYPES[defaultSpiritType]?.category === 'elemental') {
+      defaultSpiritType = SpiritDomains.typeFor(domain) ?? defaultSpiritType;
+    }
+    const held = SR3EAstralDomains.heldBy(conjurer);
     game.sr3e.SR3EActionLedger?.begin(conjurer);   // snapshot for the GM's undo (TODO 48)
     // "Force is greater than the summoner's Magic Attribute" — the EFFECTIVE rating (F5; it read `base`).
     const magicBase      = conjurer.system?.attributes?.magic?.value ?? conjurer.system?.attributes?.magic?.base ?? 0;
@@ -157,6 +165,7 @@ export class SR3ESpiritSummoning {
         <div id="sr3e-phys-warn" style="color:var(--sr-red,#c44); font-size:0.85em; display:none;">
           ⚠ Force &gt; Magic (${magicBase}) — Drain will be Physical!
         </div>
+        <div id="sr3e-domain-warn" style="color:var(--sr-amber,#c90); font-size:0.85em; display:none;"></div>
         <div id="sr3e-insect-form" style="display:none; flex-direction:column; gap:6px;">
           <div style="display:grid; grid-template-columns:130px 1fr; align-items:center; gap:6px;">
             <label style="font-weight:bold;">Insect form</label>
@@ -224,6 +233,15 @@ export class SR3ESpiritSummoning {
           if (bCost) bCost.style.display = isBlood ? '' : 'none';
           if (bWarn) bWarn.style.display = isBlood && bloodWarn ? '' : 'none';
           if (bText) bText.textContent = BloodSpirits.costText(Math.max(1, parseInt(forceIn.value) || 1));
+          const domWarn = el.querySelector('#sr3e-domain-warn');
+          const warnings = SpiritDomains.summonWarnings({
+            category: def?.category, typeKey: typeSel.value, currentDomain: domain, held,
+            projecting: conjurer.system?.astralMode === 'astral',
+          });
+          if (domWarn) {
+            domWarn.textContent = warnings.map(w => `⚠ ${w}`).join(' ');
+            domWarn.style.display = warnings.length ? '' : 'none';
+          }
           if (insWarn) insWarn.style.display = SPIRIT_TYPES[typeSel.value]?.category === 'insect' && !InsectSpirits.isInsectTotem(totem) ? '' : 'none';
           const f      = parseInt(forceIn.value) || 0;
           const held   = Math.min(maxHold, Math.max(0, parseInt(holdIn?.value) || 0));
@@ -419,6 +437,7 @@ export class SR3ESpiritSummoning {
           force,
           services,
           conjurerId:     conjurer?.id ?? null,
+          conjurerRef:    conjurer ? actorRef(conjurer) : null,
           powers,
           moveMultiplier: stats.moveMultiplier ?? null,
           attack:         spiritDef.attack ?? null,
