@@ -1,4 +1,5 @@
 import { actorFrom } from '../data/actor-ref.mjs';
+import { OrthodoxTarIC } from '../data/orthodox-tar-ic.mjs';
 // SR3E IC Sheet — Orthodox SR3 matrix rules (SR3 Core p.212–223)
 // Registered in place of SR3EICSheet when game setting matrixRuleset === 'orthodox'.
 //
@@ -24,7 +25,7 @@ const DAMAGE_LEVEL = { Blue: 'Moderate', Green: 'Moderate', Orange: 'Serious', R
 const TN_VS_INTRUDER = { Blue: 6, Green: 5, Orange: 4, Red: 3 };
 
 const ORTH_IC_TYPES = [
-  'Probe', 'Trace', 'Blaster', 'Crippler', 'Tar Baby',
+  'Probe', 'Trace', 'Blaster', 'Crippler', 'Tar Baby', 'Tar Pit',
   'Scramble', 'Killer', 'Ripper', 'Marker', 'Sparky',
   // SR3 p.230 — the decker resists a hit twice, Hardening off the Power (data/orthodox-black-ic.mjs, TODO 128).
   'Black IC (Lethal)', 'Black IC (Non-lethal)',
@@ -84,6 +85,7 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
         ${this._buildHeader(actor, sys)}
         <div style="padding:12px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;flex:1;">
           ${this._buildCoreStats(actor, sys)}
+          ${this._buildTarTarget(sys)}
           ${this._buildHostSection(sys)}
           ${this._buildDerivedPanel(sys)}
           ${this._buildRollButtons(sys)}
@@ -139,6 +141,20 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
           Attack pool &amp; soak come from the linked host's Security Value.
         </div>
       </section>`;
+  }
+
+  /** Tar IC is set to one type of utility by the GM (SR3 p.228). */
+  _buildTarTarget(sys) {
+    if (!OrthodoxTarIC.kind(sys.orthodoxIcType)) return '';
+    const cur = sys.orthodoxTarTarget ?? '';
+    const opts = ['', ...OrthodoxTarIC.TARGET_TYPES]
+      .map(v => `<option value="${v}" ${v === cur ? 'selected' : ''}>${v || '— not set —'}</option>`).join('');
+    return `
+      <label style="font-size:12px;display:flex;align-items:center;gap:6px;">
+        Targets utility type:
+        <select name="system.orthodoxTarTarget">${opts}</select>
+        <span style="color:var(--sr-muted)">⚔ Roll Attack runs the Opposed Test (SR3 p.228).</span>
+      </label>`;
   }
 
   _buildHostSection(sys) {

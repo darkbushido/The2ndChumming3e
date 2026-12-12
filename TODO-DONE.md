@@ -8413,7 +8413,7 @@ tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality
 rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
 time [#229](#229), detection range [#230](TODO.md#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
 walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](TODO.md#370)
-spellcasting, [#371](TODO.md#371) astral and nature spirits, [#372](TODO.md#372) Matrix, [#373](TODO.md#373) combat, [#374](TODO.md#374) street.
+spellcasting, [#371](TODO.md#371) astral and nature spirits, [#372](#372) Matrix, [#373](TODO.md#373) combat, [#374](TODO.md#374) street.
 Source list: `audit/rules-check-0.6.1.md`.
 
 ## 177. ✅ Astral damage: a dual being's natural armour reduces the Power — **found fixing #132, 2026-09-26** · fixed `e3e5b0cc`
@@ -11194,6 +11194,14 @@ to its footprint's aspect (a test comparing each top view's aspect with its foot
 test lists them. Live look: TESTING §123.
 
 **2026-12-08:** all 169 re-rendered to their footprint's shape (9d90fa18); the exemption list is empty.
+
+## 372. Matrix: Hacking Pool cap and restrictions, Tar Pit IC — remainder of [#176](#176) (provisional number) ✅ — **DONE 2026-12-12**
+
+Built for Orthodox SR3: the pool cap and tortoise bar (SR3 p.44, `data/hacking-pool.mjs`); Tar Baby and Tar Pit as an Opposed
+Test against a utility, with the Tar Pit Test (p.228-230, `data/orthodox-tar-ic.mjs`, `SR3ETarIC.js`). Tar Baby had only been a
+name in the Orthodox type list, so both were built. Maintainer's rulings, 2026-12-12: a cybercombat attack caps at the utility
+rating; Tortoise has no pool; the Tar Pit Test rolls the IC's Rating; the card offers to mark the program. Not walked live
+(TESTING.md). Left: [#400](TODO.md#400).
 
 ## 377. ✅ What each skill does — ab2c3202
 

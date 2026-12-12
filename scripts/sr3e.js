@@ -78,6 +78,7 @@ import { Hands } from './data/hands.mjs';
 import { SR3ESourceBooks } from './SR3ESourceBooks.js';
 import { SR3EStatusEffects } from './SR3EStatusEffects.js';
 import { SR3EOpenSteps } from './SR3EOpenSteps.js';
+import { SR3ETarIC } from './SR3ETarIC.js';       // TODO 372 — Orthodox tar IC
 import { SR3EHostRun } from './SR3EHostRun.js';   // TODO 120 — the Defragged host run
 import { SR3EHostMap } from './SR3EHostMap.js';   // TODO 307 — the visual host map
 import { OpenSteps } from './data/open-steps.mjs';
@@ -161,6 +162,7 @@ Hooks.once('init', () => {
   }
 
   game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat };
+  game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
   game.sr3e.SR3EDroneNetwork = SR3EDroneNetwork;   // TODO 231
@@ -3771,6 +3773,26 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       await SR3EActor.handleOrthodoxICAssign(btn);
     });
   });
+
+  // 🕸 Orthodox tar IC (TODO 372, SR3 p.228-230): the GM rolls the Tar Pit Test and undeploys the spent IC;
+  // the decker (or GM) marks their program. All offered, none applied on its own.
+  for (const [cls, gate, run] of [
+    ['sr-tar-pit-btn',   () => game.user.isGM, btn => SR3ETarIC.rollPit(btn)],
+    ['sr-tar-mark-btn',  pl => _mine(pl),      (_btn, pl) => SR3ETarIC.mark(pl)],
+    ['sr-tar-spent-btn', () => game.user.isGM, (_btn, pl) => SR3ETarIC.undeploy(pl)],
+  ]) {
+    html.querySelectorAll(`.${cls}`).forEach((btn, i) => {
+      const pl = _payload(btn) ?? {};
+      if (!gate(pl)) return _denyBtn(btn, 'Not yours to click.');
+      if (!_checkBtn(btn, mid, cls, i)) return;
+      btn.addEventListener('click', async event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!_claimBtn(btn, mid, cls, i)) return;
+        await run(btn, pl);
+      });
+    });
+  }
 
   // 🧱 A wall between a grenade and some targets fell (SR3 p.119, TODO 149). GM only: whether a map
   // wall falls is a judgement about a Barrier Rating the map does not carry. Cancelling hands it back.
