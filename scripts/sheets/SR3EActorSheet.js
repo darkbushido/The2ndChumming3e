@@ -149,6 +149,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         clearOrthoHost:            SR3EActorSheet._onClearOrthoHost,
         rollOrthodoxSystemTest:    SR3EActorSheet._onRollOrthodoxSystemTest,
         rollOrthodoxCybercombat:   SR3EActorSheet._onRollOrthodoxCybercombat,
+        reloadProgram:             SR3EActorSheet._onReloadProgram,
         toggleOrthoMatrixCM:       SR3EActorSheet._onToggleOrthoMatrixCM,
         addOrthodoxCyberdeck:      SR3EActorSheet._onAddOrthodoxCyberdeck,
         addOrthodoxProgram:        SR3EActorSheet._onAddOrthodoxProgram,
@@ -1291,6 +1292,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           d.hackingPoolBase ?? 0,
           'system.hackingPoolSpent', null,
           `${d.hackingPoolNote ?? ''} = ${d.hackingPoolBase ?? 0}`) : ''}
+        ${d.hackingPoolBlocked ? `<p style="font-size:11px;color:var(--sr-muted);margin:2px 0">${d.hackingPoolBlocked}</p>` : ''}
       </div>
     </div>
 
@@ -2567,6 +2569,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           <span class="derived-value">${matrixReaction} + ${initDice}d6</span>
         </div>
       </div>
+      ${sys.derived?.hackingPoolBlocked ? `<div style="font-size:11px;color:var(--sr-amber);margin-bottom:8px">${sys.derived.hackingPoolBlocked}</div>` : ''}
       ${resp > 0 ? `<div style="font-size:11px;color:var(--sr-muted);margin-bottom:8px">
         Response Increase ${resp}: Reaction ${reaction} + ${resp * 2} = ${matrixReaction}; ${initDice}d6 initiative dice${respWarn}
       </div>` : ''}
@@ -2645,6 +2648,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           return `
             <div class="item-row" data-item-id="${p.id}">
               <span class="item-name" style="cursor:pointer" data-action="itemEdit" data-item-id="${p.id}">${p.name}</span>
+              ${p.system.tarState ? `<span style="color:var(--sr-red);font-size:10px">⚠ ${p.system.tarState}
+                <button type="button" class="btn-xs" data-action="reloadProgram" data-item-id="${p.id}"
+                  title="${p.system.tarState === 'corrupted'
+                    ? 'Corrupted by tar pit IC: reload from outside the deck, after jacking out (SR3 p.229)'
+                    : 'Load a fresh copy with a Swap Memory operation (SR3 p.228)'}">↻ Reload</button></span>` : ''}
               <span class="item-cell" style="font-size:10px;color:${CAT_COLORS[cat] ?? 'var(--sr-muted)'}">
                 ${CAT_LABELS[cat] ?? cat}
               </span>
@@ -5224,6 +5232,16 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     // Use currentRating so degraded programs roll at their degraded value
     const synthetic = { id: null, name: u.name, system: { category: u.category ?? '', rating: u.currentRating ?? u.rating ?? 0 } };
     await actor.rollProgram(synthetic, { physicalDice: ev.shiftKey ?? false });
+  }
+
+  /** ↻ Reload a program tar IC crashed or corrupted (SR3 p.228-230, TODO 372). Warns, never refuses. */
+  static async _onReloadProgram(_ev, target) {
+    const item = this.actor.items.get(target.dataset.itemId);
+    if (!item) return;
+    if (item.system.tarState === 'corrupted' && this.actor.system.orthodoxRunState?.currentHostId) {
+      ui.notifications.warn(`${item.name} was corrupted: the book wants a jack-out and an outside copy first (SR3 p.229).`);
+    }
+    await item.update({ 'system.tarState': '' });
   }
 
   static async _onRefreshHackingPool(_ev, _target) {

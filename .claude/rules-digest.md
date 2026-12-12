@@ -17,7 +17,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `initiative-and-vehicles.md` dff664d13e8e
 - `karma-and-economy.md` 6e10938cf75e
 - `magic.md` 08c391e69da3
-- `matrix.md` 358d22b11e2d
+- `matrix.md` 3c6003f5fe56
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
 - `portraits.md` 9fca86734575
@@ -119,6 +119,8 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **The host run · TODO 120 (Defragged only)** — MDF p.8, MDF p.16, MDF p.15, MDF p.17, MDF p.27, MDF p.23, MDF p.24 — data/host-run.mjs, scripts/SR3EHostRun.js, open-steps.mjs
 - **The visual host map · TODO 307 (phase 1, Defragged)** — *(no citation: not audited)* — scripts/SR3EHostMap.js, data/host-map.mjs
 - **Orthodox Black IC · SR3 p.230 (TODO 128)** — SR3 p.230 — data/orthodox-black-ic.mjs
+- **Orthodox Hacking Pool limits · SR3 p.44 (TODO 372)** — SR3 p.44 — tests/hacking-pool.test.mjs
+- **Orthodox Tar IC · SR3 p.228-230 (TODO 372)** — SR3 p.228-230 — data/orthodox-tar-ic.mjs, scripts/SR3ETarIC.js, ic-damage.mjs, ic-memory.mjs
 - **Matrix generator · TODO 128** — SR3 p.205, MDF p.24, SR3 p.211-212 — scripts/SR3EMatrixGenerator.js, scripts/data/matrix-generator.mjs, tests/matrix-generator*.test.mjs, data/orthodox-sheaf.mjs
 - **Matrix Condition Monitor** — MDF p.26, MDF p.12, MDF p.11, SR3 p.207
 - **Sys/Sec modifiers** — MDF p.14

@@ -473,6 +473,8 @@ export class ICData extends foundry.abstract.TypeDataModel {
       // Attack pool and damage resistance both use the host's Security Value (SR3 p.223).
       orthodoxIcType:   new StringField({ initial: 'Probe' }),
       orthodoxProactive: new BooleanField({ initial: true }),
+      // The utility type a Tar Baby / Tar Pit was set to (SR3 p.228, TODO 372); '' = not set.
+      orthodoxTarTarget: new StringField({ initial: '' }),
     };
   }
 }

@@ -31,6 +31,19 @@ export async function run(t) {
   t.is('figure: the same equipped deck differs by ruleset — 4 vs 7', [
     HackingPool.figure('orthodox', 5, 7, 0), HackingPool.figure('defragged', 5, 7, 0)].join('/'), '4/7');
 
+  // TODO 372 — the Orthodox limits, SR3 p.44
+  t.is('cap: no more pool dice than the base dice of the test', HackingPool.cap(5, 3), 3);
+  t.is('cap: the pool itself is still the ceiling', HackingPool.cap(2, 6), 2);
+  t.is('cap: no skill, no pool', HackingPool.cap(5, 0), 0);
+  t.is('cap: junk is 0', HackingPool.cap(undefined, 4), 0);
+  t.ok('the note names the cap and the page', /Capped at 3.*p\.44.*5 in the pool/.test(HackingPool.capNote(5, 3)));
+  t.is('no note when the cap does not bite', HackingPool.capNote(3, 3), '');
+  t.is('Orthodox tortoise has no pool', HackingPool.figure('orthodox', 5, 7, 0, 'TRM'), null);
+  t.ok('…and says why', /Tortoise.*p\.44/.test(HackingPool.blockedBy('orthodox', 'TRM')));
+  t.is('Orthodox VR-Hot keeps it', HackingPool.figure('orthodox', 5, 7, 0, 'VR-Hot'), 4);
+  t.is('no mode saved keeps it', HackingPool.figure('orthodox', 5, 7, 0, ''), 4);
+  t.is('Matrix Defragged tortoise is untouched', HackingPool.figure('defragged', 5, 7, 0, 'TRM'), 7);
+
   const actor = read('scripts/documents/SR3EActor.js');
   t.ok('the actor derives it through HackingPool.figure with the ruleset setting',
     /HackingPool\.figure\(matrixRuleset, /.test(actor) && /game\.settings\.get\('The2ndChumming3e', 'matrixRuleset'\)/.test(actor));
@@ -38,4 +51,18 @@ export async function run(t) {
   t.ok('no consumer reads a separate Orthodox pool any more', !/OrthodoxHackingPool/.test(all));
   t.ok('the Orthodox Matrix tab shows the derived pool, not its own sum',
     /const hackingPool\s+= actor\.system\.derived\?\.hackingPool \?\? 0;/.test(read('scripts/sheets/SR3EActorSheet.js')));
+
+  t.ok('the derivation passes the user mode', /HackingPool\.figure\(matrixRuleset, [^\n]*sys\.matrixUserMode\)/.test(actor));
+  t.ok('the System Test caps at the skill dice', actor.includes('const hpMax    = HackingPool.cap(hackPool, compRating);')
+    && /hpAlloc\s+= HackingPool\.cap\([^\n]*, hpMax\);/.test(actor));
+  t.ok('the cybercombat attack caps at the utility rating',
+    /hpAlloc\s+= HackingPool\.cap\(hpWant, HackingPool\.cap\(hackPool, atkDice\)\);/.test(actor));
+  t.ok('the defence corner caps at the skill rating, offered and charged',
+    /defHpAvail\s+= HackingPool\.cap\([^\n]*defSkillDice\)/.test(actor)
+    && /defHpWant\s+= HackingPool\.cap\([^\n]*ctx\.defSkillDice/.test(actor));
+  // p.44's other bars hold because nothing offers the pool there.
+  const soak = actor.slice(actor.indexOf('  async _postSoakCard('), actor.indexOf('  async _postSoakCard(') + 12000);
+  t.ok('no Damage Resistance card offers Hacking Pool (gray and black IC, p.44)', soak.length > 1000 && !/hacking ?pool/i.test(soak));
+  const rollPool = actor.slice(actor.indexOf('  async rollPool('), actor.indexOf('  async rollPool(') + 6000);
+  t.ok('no plain skill roll offers Hacking Pool — Etiquette (Matrix), p.44', rollPool.length > 500 && !/hacking ?pool/i.test(rollPool));
 }

@@ -22,6 +22,7 @@ import { WillingTarget } from '../data/willing-target.mjs';
 import { AreaShape } from '../data/area-shape.mjs';
 import { RiggerShock, DISORIENT_MOD, DISORIENT_TN, DISORIENT_TURNS } from '../data/rigger-shock.mjs';
 import { MdfRules } from '../data/mdf-rules.mjs';
+import { OrthodoxTarIC } from '../data/orthodox-tar-ic.mjs';
 import { HackingPool } from '../data/hacking-pool.mjs';
 import { KarmaPool } from '../data/karma-uses.mjs';
 import { CombatPool } from '../data/combat-pool.mjs';
@@ -2826,7 +2827,7 @@ _prepareCharacter(sys, attr) {
   // Defragged INT + ⌊MPCP ÷ 3⌋ (MDF p.11). The equipped deck's MPCP feeds it; an Orthodox decker with no
   // deck item falls back to the deck stats kept on the actor (`system.orthodoxDeck.mccp`).
   const matrixRuleset = (() => { try { return game.settings.get('The2ndChumming3e', 'matrixRuleset'); } catch { return 'defragged'; } })();
-  const hackingPoolBase = HackingPool.figure(matrixRuleset, attr.intelligence?.value ?? 0, mpcp, sys.orthodoxDeck?.mccp);
+  const hackingPoolBase = HackingPool.figure(matrixRuleset, attr.intelligence?.value ?? 0, mpcp, sys.orthodoxDeck?.mccp, sys.matrixUserMode);
 
   const astralPoolBase = magicBase > 0
     ? Math.max(0, Math.floor(
@@ -2950,6 +2951,7 @@ _prepareCharacter(sys, attr) {
     initiatePool,
     availableInitiatePool,
     hackingPoolBase,
+    hackingPoolBlocked:   HackingPool.blockedBy(matrixRuleset, sys.matrixUserMode),
     hackingPoolNote:      hackingPoolBase !== null
       ? HackingPool.explain(matrixRuleset, attr.intelligence?.value ?? 0, HackingPool.mpcpFor(matrixRuleset, mpcp, sys.orthodoxDeck?.mccp)) : '',
     hackingPool:         hackingPoolBase !== null ? Math.max(0, hackingPoolBase) : null,
@@ -5669,6 +5671,7 @@ _prepareCharacter(sys, attr) {
     'ward-fool':    ['SR3EWard',  '_postFoolResult'],
     'ortho-system': ['SR3EActor', '_postOrthoSystemResult'],
     'ortho-ic':     ['SR3EActor', '_postOrthoICAttackResult'],
+    'ortho-tar':    ['SR3ETarIC', 'onOpposed'],   // TODO 372 — Tar Baby / Tar Pit, SR3 p.228
     'ortho-cc':     ['SR3EActor', '_postOrthoCCResult'],
     purchase:       ['SR3EPurchase', 'onNegotiated'],   // TODO 82 — the haggle, SR3 p.273
   };
@@ -5696,6 +5699,7 @@ _prepareCharacter(sys, attr) {
     training:          ['SR3ETraining', 'rolled'],                // TODO 309 — Train first, SR3 p.245 / Shadowrun Companion p.49
     modRemoval:        ['SR3EItemMods', 'removalRolled'],
     programWritten:    ['SR3EDeckDesigner', 'programWritten'],   // TODO 323 — Programming vs rating, MDF p.37 / Matrix p.79        // TODO 277 — a gunsmith takes a gas vent off, CC p.79-81
+    tarPit:            ['SR3ETarIC', 'pitTested'],               // TODO 372 — SR3 p.229-230
     hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
   };
 
@@ -13962,6 +13966,8 @@ _prepareCharacter(sys, attr) {
     // TODO 275: the one derived pool — it follows the world's Matrix ruleset and reads an Orthodox
     // decker's actor-held deck stats itself.
     const hackPool = d.availableHackingPool ?? 0;
+    const hpMax    = HackingPool.cap(hackPool, compRating);   // SR3 p.44: no more than the skill dice
+    const hpNote   = d.hackingPoolBlocked || HackingPool.capNote(hackPool, compRating);
     const detectFactor  = (() => {
       const m = deck.masking ?? 0, s = deck.sleazeRating ?? 0;
       return s > 0 ? Math.ceil((m + s) / 2) : Math.ceil(m / 2);
@@ -14002,10 +14008,11 @@ _prepareCharacter(sys, attr) {
           <label>Utility TN modifier (−):
             <input type="number" id="ost-util" value="0" min="0" max="10" style="width:55px;margin-left:4px">
           </label>
-          <label>Hacking Pool (0–${hackPool}):
-            <input type="number" id="ost-hp" value="0" min="0" max="${hackPool}" style="width:55px;margin-left:4px">
+          <label>Hacking Pool (0–${hpMax}):
+            <input type="number" id="ost-hp" value="0" min="0" max="${hpMax}" style="width:55px;margin-left:4px">
           </label>
         </div>
+        ${hpNote ? `<p style="margin:0;font-size:11px;color:var(--sr-muted)">${hpNote}</p>` : ''}
       </div>`,
       buttons: [
         {
@@ -14017,7 +14024,7 @@ _prepareCharacter(sys, attr) {
             const subR = parseInt(sel?.options[sel.selectedIndex]?.dataset.rating ?? 0);
             opName     = dlg.element.querySelector('#ost-op')?.value?.trim() || 'System Test';
             utilMod    = Math.max(0, parseInt(dlg.element.querySelector('#ost-util')?.value) || 0);
-            hpAlloc    = Math.min(hackPool, Math.max(0, parseInt(dlg.element.querySelector('#ost-hp')?.value) || 0));
+            hpAlloc    = HackingPool.cap(parseInt(dlg.element.querySelector('#ost-hp')?.value) || 0, hpMax);
             deckerDice = compRating + hpAlloc;
             // The decker's own wounds (SR3 p.125 — every test but resisting or avoiding damage).
             deckerTN   = Math.max(2, subR + alertMod - utilMod + SR3EActor.woundTN(this) + SR3EActor.standingTN(this));
@@ -14187,6 +14194,11 @@ _prepareCharacter(sys, attr) {
     const dmgPower    = deck.mccp ?? 4;  // default attack power: MPCP Rating
 
     let confirmed = false, targetId = null, atkName = 'Attack', atkDice = 1, atkTN = tnIntruding, hpAlloc = 0, atkPower = dmgPower;
+    // The pool field's ceiling follows the utility rating as it is typed (SR3 p.44).
+    const wireHpCap = (_app, html) => {
+      const dice = html.querySelector('#occ-dice'), hp = html.querySelector('#occ-hp');
+      dice.addEventListener('input', () => { hp.max = HackingPool.cap(hackPool, parseInt(dice.value) || 0); });
+    };
 
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${this.name}: Cybercombat Attack` },
@@ -14194,6 +14206,7 @@ _prepareCharacter(sys, attr) {
         <p style="margin:0;font-size:12px;color:var(--color-text-dark-secondary)">
           Host: <strong>${host.name}</strong> (${secCode}, Sec.Value ${secVal}) &nbsp;|&nbsp;
           HP Available: <strong>${hackPool}</strong>
+          ${d.hackingPoolBlocked ? `<br>${d.hackingPoolBlocked}` : ''}
         </p>
         <label>Target IC:
           <select id="occ-target" style="width:100%;margin-top:2px">${icOpts}</select>
@@ -14214,8 +14227,8 @@ _prepareCharacter(sys, attr) {
             <input type="number" id="occ-pwr" value="${dmgPower}" min="1" max="20" style="width:55px;margin-left:4px">
           </label>
         </div>
-        <label>Hacking Pool (0–${hackPool}):
-          <input type="number" id="occ-hp" value="0" min="0" max="${hackPool}" style="width:55px;margin-left:4px">
+        <label>Hacking Pool (no more than the utility rating, SR3 p.44):
+          <input type="number" id="occ-hp" value="0" min="0" max="${HackingPool.cap(hackPool, 1)}" style="width:55px;margin-left:4px">
         </label>
         <p style="margin:0;font-size:11px;color:var(--sr-muted)">
           ${secCode} host — IC damage level: <strong>${dmgLevel}</strong>.
@@ -14232,11 +14245,14 @@ _prepareCharacter(sys, attr) {
             atkDice   = Math.max(1, parseInt(dlg.element.querySelector('#occ-dice')?.value) || 1);
             atkTN     = Math.max(2, parseInt(dlg.element.querySelector('#occ-tn')?.value)   || tnIntruding);
             atkPower  = Math.max(1, parseInt(dlg.element.querySelector('#occ-pwr')?.value)  || dmgPower);
-            hpAlloc   = Math.min(hackPool, Math.max(0, parseInt(dlg.element.querySelector('#occ-hp')?.value) || 0));
+            const hpWant = parseInt(dlg.element.querySelector('#occ-hp')?.value) || 0;
+            hpAlloc   = HackingPool.cap(hpWant, HackingPool.cap(hackPool, atkDice));
+            if (hpWant > hpAlloc) ui.notifications.info(`Hacking Pool held to ${hpAlloc}: no more than the utility rating or the pool (SR3 p.44).`);
           },
         },
         { label: 'Cancel', action: 'cancel' },
       ],
+      render: (_event, dialog) => wireHpCap(dialog, dialog.element),
     });
     if (!confirmed || !targetId) return;
     game.sr3e.SR3EActionLedger?.charge(this, 'matrixAction', 'Cybercombat');   // All Matrix actions are Complex — MDF p.8 (warn only)
@@ -14308,6 +14324,8 @@ _prepareCharacter(sys, attr) {
 
   async rollOrthodoxICAttack() {
     const sys  = this.system;
+    // Tar IC does no damage: it tests against the utility the decker used (TODO 372, SR3 p.228).
+    if (OrthodoxTarIC.kind(sys.orthodoxIcType)) return game.sr3e.SR3ETarIC.start(this);
     const host = sys.activeHostId ? actorFrom(sys.activeHostId) : null;
     if (!host) return void ui.notifications.warn('No host linked — open the IC sheet and use Set Host.');
 
@@ -14399,7 +14417,8 @@ _prepareCharacter(sys, attr) {
      */
     const defCcSkill   = deckerActor.items.find(i => i.type === 'skill' && /cybercombat/i.test(i.name));
     const totalDefDice = Math.max(1, defCcSkill?.system?.rating ?? 1);
-    const defHpAvail   = deckerActor.system.derived?.availableHackingPool ?? 0;
+    const defSkillDice = defCcSkill?.system?.rating ?? 0;
+    const defHpAvail   = HackingPool.cap(deckerActor.system.derived?.availableHackingPool ?? 0, defSkillDice);
     // Same base TN for both sides, plus the decker's sustained spells (p.178 — all tests but Damage
     // Resistance). Not their wounds: the defence avoids damage (p.125).
     const defTN        = atkTNOverride + SR3EActor.standingTN(deckerActor);
@@ -14417,6 +14436,7 @@ _prepareCharacter(sys, attr) {
       atkDice:       atkDiceOverride,
       atkTN:         atkTNOverride,
       defDice:       totalDefDice,
+      defSkillDice,   // SR3 p.44 — the Hacking Pool cap on the defence
       defTN,
       baseCode,
       icType:        sys.orthodoxIcType ?? '',   // SR3 p.230 — a black IC hit adds the decker's own Resistance Test
@@ -14485,7 +14505,7 @@ _prepareCharacter(sys, attr) {
     // The decker's Hacking Pool is charged HERE, from what the decker themselves submitted,
     // and only what they actually have is deducted and rolled. It used to be committed by
     // the IC's setup dialog with a bare `update`, before the decker had seen the card.
-    const defHpWant  = Math.max(0, parseInt(f('defender', 'sr-icia-def-hp')) || 0);
+    const defHpWant  = HackingPool.cap(parseInt(f('defender', 'sr-icia-def-hp')) || 0, ctx.defSkillDice ?? ctx.defDice);
     const defHpSpent = defHpWant > 0 ? await deckerActor.spendHackingPool(defHpWant) : 0;
 
     await SR3EActor.rollOpposedPair('ortho-ic', ctx,

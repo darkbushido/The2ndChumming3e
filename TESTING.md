@@ -1312,6 +1312,25 @@ exercised live** — these steps are the first pass. Orthodox needs the world on
 - [ ] Fill the monitor to 10 through that button → one *Cyberdeck Crashed* card with Orthodox dump shock (Stun, Power = Security Value, level by code); on a world with the gaps branch merged, still exactly **one** crash card.
 - [ ] Open question to settle against SR3 pp.222-224: the card goes from hits straight to boxes with **no damage-resistance test for the decker** — check the book and whether one is owed.
 
+### Orthodox Hacking Pool limits and tar IC — TODO 372 · `claude/cranky-ptolemy-43adeb` · 2026-12-12
+Unit and source-level cover: `tests/hacking-pool`, `orthodox-tar-ic`; 5 mutants. **Not yet walked live.** Needs a **full Foundry
+restart** (two new data fields) and an Orthodox world; join as **mcp-api** (GM) and **Player2** (a decker); reload the active GM's tab.
+
+**Hacking Pool (SR3 p.44)**
+- [ ] A decker with INT 6, MPCP 8 (pool 4) and Computer 2 → 💻 System Test: the pool field reads *0-2* with the "Capped at 2" line; typing 4 spends 2.
+- [ ] ⚔ Cybercombat: utility rating 1 → the pool field's ceiling is 1; raise the rating to 3 → ceiling 3. Typing more than the rating spends only the rating, with a notice.
+- [ ] IC attack card: the decker's corner offers no more Hack pool dice than their Cybercombat rating (0 without the skill), and charges no more than that.
+- [ ] User mode **Tortoise** → the Matrix tab says why there is no Hacking Pool, the pool reads 0 and every dialog offers 0. Back to VR-Hot → the pool returns, spent dice still spent.
+
+**Tar Baby and Tar Pit (SR3 p.228-230)**
+- [ ] IC sheet → type **Tar Baby** → a *Targets utility type* picker appears; set *operational*. Killer → no picker.
+- [ ] ⚔ Roll Attack → the dialog lists the decker's rated utilities, operational ones first, others and Armor / Sleaze marked ⚠. No damage anywhere.
+- [ ] IC wins → *crashes* card: Player2 (and the GM) can click *Mark … crashed*; Loaded Programs shows ⚠ crashed and ↻ Reload, which clears it. The GM's *undeploy* button removes the IC from the cybercombat target list; Player2 cannot click it.
+- [ ] Utility wins (or ties) → *holds* card; only the GM sees the whispered Sensor Test line.
+- [ ] **Tar Pit**, IC wins → a *Tar Pit Test (GM)* button, also in the ⏳ panel; it rolls IC Rating dice vs MPCP + Hardening. 0 successes → *Mark crashed*; 1+ → *Mark corrupted*, which marks **every** program of that name.
+- [ ] ↻ Reload on a corrupted program while still logged on → a warning, and it still reloads.
+- [ ] A TN of 7+ on either side → the ⏳ explosions card waits for both 💥 before the result posts.
+
 ### User modes (Matrix tab)
 
 | Mode | Initiative formula | Notes |
