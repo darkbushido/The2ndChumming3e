@@ -4046,3 +4046,11 @@ Make a gear item **Underbarrel Grenade Launcher (Weapon)** (category Firearms Ac
 - [ ] Summon a fire elemental, a forest spirit and a city spirit: each new actor's sheet and token show **its own** portrait (flame being, antlered woodland guardian, scrap-and-neon figure), on a transparent background with no white fringe on the dark sheet.
 - [ ] A spirit summoned under 0.9.1 (neon icon) takes its type's portrait on the next world load; a spirit whose art a GM changed keeps it.
 - [ ] All eighteen types (four elementals; forest, river, wind, field, city, desert, mountain, swamp, hearth, prairie, mist, storm, lake, sea) show a portrait, none the neon fallback.
+
+## 100. 🌌 Astral projection and spirit domains (TODO 371 — SR3 pp.172-174, 184, 186; needs a FULL Foundry restart: data model changed)
+
+- [ ] A Full Magician in combat presses **Astral Plane**: a card (Exclusive Complex Action, 1 Essence an hour, both movement rates) and the tracker pips fill. Pressing it again posts the return card.
+- [ ] While projecting: **+1 h / −1 h** move "Body Essence x / y" and post a card; at 0 the card says the body dies. The Essence attribute and Magic do not change. Returning clears the hours.
+- [ ] A Shamanic character has **Current domain** on the Magic tab and it survives a reload. With Forest set, the summon dialog preselects the Forest Spirit; choosing a Hearth Spirit, a second Forest Spirit, or summoning while projecting warns and still lets you roll.
+- [ ] With a Forest Spirit holding services, change the domain: a card lists it. Player2 (not the owner) cannot press **Cancel remaining services**; the owner can, the spirit goes to 0 services and stays.
+- [ ] GM → Rollable Tables → **🌅 Sunrise / Sunset**: lists nature spirits only (no elemental), all ticked; untick one, confirm — the others' actors, tokens and combatants are gone and one card is posted.

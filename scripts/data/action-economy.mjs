@@ -34,6 +34,7 @@ export const ACTIONS = {
   meleeAttack:       { cost: 'complex', label: 'Melee/Unarmed Attack',         page: 'SR3 p.108' },
   castSpell:         { cost: 'complex', label: 'Cast Spell',                   page: 'SR3 p.108' },
   fireVehicleWeapon: { cost: 'complex', label: 'Fire Mounted or Vehicle Weapon', page: 'SR3 p.108' },
+  astralProjection:  { cost: 'complex', label: 'Astral Projection / Return',   page: 'SR3 p.172' },   // Exclusive
   summonSpirit:      { cost: 'complex', label: 'Summon Nature Spirit',         page: 'SR3 p.108' },
   useSkill:          { cost: 'complex', label: 'Use Skill',                    page: 'SR3 p.108' },
   matrixAction:      { cost: 'complex', label: 'Matrix Action',                page: 'MDF p.8' },     // "All Matrix actions are Complex actions"

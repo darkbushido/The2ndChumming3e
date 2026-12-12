@@ -31,6 +31,8 @@ const SHEAFRULES = { module: '../scripts/data/sheaf-rules.mjs', klass: 'SheafRul
 const DUMPSHOCK = { module: '../scripts/data/dump-shock.mjs', klass: 'DumpShock' };
 const SHEAFSTEPS = { module: '../scripts/data/sheaf-steps.mjs', klass: 'SheafSteps' };
 const ORTHOSHEAF = { module: '../scripts/data/orthodox-sheaf.mjs', klass: 'OrthodoxSheaf' };
+const PROJECTION = { module: '../scripts/data/astral-projection.mjs', klass: 'AstralProjection' };
+const DOMAINS = { module: '../scripts/data/spirit-domains.mjs', klass: 'SpiritDomains' };
 const NATURESPIRITS = { module: '../scripts/data/nature-spirits.mjs', klass: 'NatureSpirits' };
 const INSECTSPIRITS = { module: '../scripts/data/insect-spirits.mjs', klass: 'InsectSpirits' };
 const BLOODSPIRITS = { module: '../scripts/data/blood-spirits.mjs', klass: 'BloodSpirits' };
@@ -5231,6 +5233,36 @@ export const MUTANTS = [
     module: '../scripts/data/character-pack-merge.mjs', klass: 'CharacterPackMerge', method: 'repoint',
     was:    'the compendium-source re-point rewrote any source naming the old pack (a Johnson contact id, an unmoved id) instead of only the four moved actors',
     impl:   source => /sr3e-example-characters/.test(String(source ?? '')) ? String(source).replace('sr3e-example-characters', 'sr3e-sr3-archetypes') : null,
+  },
+
+  /* ── Astral projection and domains (SR3 pp.172-186, TODO 371) — rules that were not built before ─────── */
+  {
+    id:     'projection-costs-no-essence',
+    suite:  'astral-domains',
+    ...PROJECTION, method: 'bodyEssence',
+    was:    'not shipped — guards TODO 371: the body loses 1 Essence at the end of every hour projected (SR3 p.173)',
+    impl:   essence => essence,
+  },
+  {
+    id:     'domain-never-warned',
+    suite:  'astral-domains',
+    ...DOMAINS, method: 'summonWarnings',
+    was:    'the domain was only a label: a shaman was never told a spirit was outside its domain (TODO 371)',
+    impl:   () => [],
+  },
+  {
+    id:     'leaving-domain-keeps-services',
+    suite:  'astral-domains',
+    ...DOMAINS, method: 'stranded',
+    was:    'leaving a domain left its spirits their services (SR3 p.184, TODO 371)',
+    impl:   () => [],
+  },
+  {
+    id:     'elementals-vanish-at-sunrise',
+    suite:  'astral-domains',
+    ...DOMAINS, method: 'vanishesAtSunrise',
+    was:    'not shipped — guards TODO 371: only nature spirits vanish at sunrise and sunset (SR3 p.186)',
+    impl:   () => true,
   },
 
 ];

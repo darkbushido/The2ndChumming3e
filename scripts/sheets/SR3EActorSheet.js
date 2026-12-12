@@ -1,4 +1,7 @@
 import { TokenSenses } from '../data/token-senses.mjs';
+import { AstralProjection } from '../data/astral-projection.mjs';
+import { SpiritDomains } from '../data/spirit-domains.mjs';
+import { SR3EAstralDomains } from '../SR3EAstralDomains.js';
 import { SR3E, getSpecializationsForSkill, skillTypeForCategory } from '../config.js';
 import { CHARGEN_SPEC_GAP } from '../data/skill-rules.mjs';
 import { itemRating, vcrLevel, displayName } from '../data/item-rating.mjs';
@@ -112,6 +115,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         ivisClear:         SR3EActorSheet._onIvisClear,
         setMatrixMode:     SR3EActorSheet._onSetMatrixMode,
         setAstralMode:     SR3EActorSheet._onSetAstralMode,
+        astralHour:        SR3EActorSheet._onAstralHour,
         ejectSlot:         SR3EActorSheet._onEjectSlot,
         toggleBurnSlot:    SR3EActorSheet._onToggleBurnSlot,
         rollSlotProgram:   SR3EActorSheet._onRollSlotProgram,
@@ -3010,6 +3014,25 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
                     style="width:auto;margin:0;border-style:solid;border-color:var(--sr-border-hi);color:var(--sr-border-hi)">🛡 Cast Ward</button>
           </div>
         </div>
+        ${astralMode === 'astral' ? `
+        <div class="sr-astral-away" style="display:flex;align-items:center;gap:6px;font-size:12px;margin-top:6px">
+          <span>${AstralProjection.hourText(sys.attributes?.essence?.value ?? 6, sys.astralHours ?? 0)}</span>
+          <button type="button" class="btn-xs" data-action="astralHour" data-delta="1">+1 h</button>
+          <button type="button" class="btn-xs" data-action="astralHour" data-delta="-1">−1 h</button>
+        </div>
+        <div style="font-size:11px;color:var(--sr-muted);margin-top:4px">${AstralProjection.movementText(AstralProjection.movement({
+          intelligence: sys.attributes?.intelligence?.value ?? 0,
+          magic: game.sr3e.SR3EActor.magicAttribute(sys.attributes ?? {}),
+        }))}</div>` : ''}
+        ${tradition === 'Shamanic' || sys.domain ? `
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-top:6px"
+               title="Summon nature spirits only in their domain; leaving it cancels their services (SR3 p.184).">
+          Current domain
+          <select name="system.domain" style="font-size:12px">
+            <option value="">—</option>
+            ${SpiritDomains.list().map(d => `<option value="${d.domain}" ${sys.domain === d.domain ? 'selected' : ''}>${d.domain} — ${d.label}${d.hint ? ` (${d.hint})` : ''}</option>`).join('')}
+          </select>
+        </label>` : ''}
         <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-top:6px"
                title="A dual being's natural armor, e.g. a critter's Armor power. It reduces the Power of astral damage (SR3 p.175). Worn armor never counts, and a troll's dermal armor is already in its Body.">
           Natural armor (astral)
@@ -5016,6 +5039,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const mode    = target.dataset.mode;
     const current = actor.system.astralMode ?? '';
     await actor.update({ 'system.astralMode': current === mode ? '' : mode });
+  }
+
+  static async _onAstralHour(_ev, target) {
+    await SR3EAstralDomains.stepHour(this.actor, Number(target.dataset.delta));
   }
 
   static async _onToggleFullDefense(_ev, _target) {

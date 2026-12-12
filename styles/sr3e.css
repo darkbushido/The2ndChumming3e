@@ -242,6 +242,7 @@ background-color: var(--sr-surface) !important;
 .sr-collision-barrier-btn,
 .sr-conceal-test-btn,
 .sr-ram-passenger-resist-btn,
+.sr-domain-cancel-btn,
 .sr-summon-confirm-btn,
 .sr-matrix-ic-resist-btn,
 .sr-matrix-ic-resist-roll-btn,
@@ -511,6 +512,7 @@ background-color: var(--sr-surface) !important;
 .sr-opposed-resolve-btn,
 .sr-aura-reading-btn,
 .sr-spell-defense-proceed-btn,
+.sr-domain-cancel-btn,
 .sr-summon-confirm-btn {
   background: linear-gradient(135deg, color-mix(in srgb, var(--sr-accent) 15%, transparent) 0%, color-mix(in srgb, var(--sr-accent) 5%, transparent) 100%);
   border: 1px solid var(--sr-border-hi);
@@ -537,6 +539,7 @@ background-color: var(--sr-surface) !important;
 .sr-opposed-resolve-btn:hover:not(:disabled),
 .sr-aura-reading-btn:hover:not(:disabled),
 .sr-spell-defense-proceed-btn:hover:not(:disabled),
+.sr-domain-cancel-btn:hover:not(:disabled),
 .sr-summon-confirm-btn:hover:not(:disabled) {
   background: color-mix(in srgb, var(--sr-accent) 25%, transparent);
   box-shadow: 0 0 10px color-mix(in srgb, var(--sr-accent) 30%, transparent);
@@ -587,6 +590,7 @@ background-color: var(--sr-surface) !important;
 .sr-collision-barrier-btn:disabled,
 .sr-conceal-test-btn:disabled,
 .sr-ram-passenger-resist-btn:disabled,
+.sr-domain-cancel-btn:disabled,
 .sr-summon-confirm-btn:disabled,
 .sr-matrix-ic-resist-btn:disabled,
 .sr-matrix-ic-resist-roll-btn:disabled {

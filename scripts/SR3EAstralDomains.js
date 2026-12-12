@@ -1,0 +1,139 @@
+/**
+ * Astral projection and nature-spirit domains, the Foundry side · SR3 pp.172-174, 184, 186. TODO 371.
+ * The rules are pure: `data/astral-projection.mjs` and `data/spirit-domains.mjs`.
+ */
+import { actorRef } from './data/actor-ref.mjs';
+import { AstralProjection } from './data/astral-projection.mjs';
+import { SpiritDomains } from './data/spirit-domains.mjs';
+
+const SYS = 'The2ndChumming3e';
+
+/** A spirit flag, legacy `flags.sr3e` namespace included (see `SR3ESpiritSummoning._spiritFlag`). */
+const flag = (actor, key) => actor?.getFlag?.(SYS, key) ?? actor?.flags?.sr3e?.[key];
+
+const say = (actor, title, body) => ChatMessage.create({
+  speaker: ChatMessage.getSpeaker({ actor }),
+  content: `<div class="sr-roll-card"><div class="sr-roll-header">${title}</div><div class="sr-roll-result">${body}</div></div>`,
+});
+
+const essenceOf = (actor) => actor.system.attributes?.essence?.value ?? actor.system.attributes?.essence?.base ?? 6;
+
+export class SR3EAstralDomains {
+
+  static register() {
+    // What was there before the write — only the changing client knows both sides.
+    Hooks.on('preUpdateActor', (actor, changes, options) => {
+      const sys = changes.system;
+      if (!sys || flag(actor, 'isSpirit')) return;
+      if ('astralMode' in sys) {
+        const from = actor.system.astralMode ?? '';
+        const change = AstralProjection.transition(from, sys.astralMode);
+        if (change) {
+          options.sr3eProjection = { change, hours: actor.system.astralHours ?? 0 };
+          sys.astralHours = 0;
+        }
+      }
+      if ('domain' in sys && (sys.domain ?? '') !== (actor.system.domain ?? '')) {
+        options.sr3eDomainFrom = actor.system.domain ?? '';
+      }
+    });
+
+    Hooks.on('updateActor', async (actor, _changes, options, userId) => {
+      if (userId !== game.user.id) return;
+      if (options.sr3eProjection) await SR3EAstralDomains._projectionCard(actor, options.sr3eProjection);
+      if (options.sr3eDomainFrom !== undefined) await SR3EAstralDomains._domainCard(actor, options.sr3eDomainFrom);
+    });
+  }
+
+  static async _projectionCard(actor, { change, hours }) {
+    game.sr3e.SR3EActionLedger?.charge(actor, 'astralProjection', change === 'leave' ? 'Project' : 'Return');
+    const a = actor.system.attributes ?? {};
+    const body = change === 'leave'
+      ? AstralProjection.leaveText({
+        essence: essenceOf(actor),
+        intelligence: a.intelligence?.value ?? a.intelligence?.base ?? 0,
+        magic: game.sr3e.SR3EActor.magicAttribute(a),
+      })
+      : AstralProjection.returnText({ essence: essenceOf(actor), hours });
+    await say(actor, `🌌 ${actor.name} — astral projection`, body);
+  }
+
+  /** ±1 hour away from the body. Says so on a card; death is announced, never applied. */
+  static async stepHour(actor, delta) {
+    const before = actor.system.astralHours ?? 0;
+    const hours = AstralProjection.stepHours(before, delta);
+    if (hours === before) return;
+    await actor.update({ 'system.astralHours': hours });
+    const essence = essenceOf(actor);
+    const dead = AstralProjection.isDead(essence, hours);
+    await say(actor, `🌌 ${actor.name} — ${hours} h away from the body`,
+      AstralProjection.hourText(essence, hours)
+      + (dead ? '<br><b style="color:var(--sr-red)">⚠ The body is at 0 Essence — it dies (SR3 p.173). The GM decides.</b>' : ''));
+  }
+
+  /** The nature (and other) spirits this conjurer holds, as `{ actor, typeKey, services }`. */
+  static heldBy(conjurer) {
+    const ref = actorRef(conjurer);
+    return game.actors
+      .filter(a => flag(a, 'isSpirit') && game.sr3e.isLiveActor(a)
+        && (flag(a, 'conjurerRef') ? flag(a, 'conjurerRef') === ref : flag(a, 'conjurerId') === conjurer.id))
+      .map(a => ({ actor: a, typeKey: flag(a, 'spiritTypeKey'), services: flag(a, 'services') ?? 0 }));
+  }
+
+  static async _domainCard(actor, from) {
+    const to = actor.system.domain ?? '';
+    const lapsed = SpiritDomains.stranded(SR3EAstralDomains.heldBy(actor), from, to);
+    if (!lapsed.length) return;
+    const payload = JSON.stringify({ actorId: actorRef(actor), spiritIds: lapsed.map(s => s.actor.id) }).replace(/'/g, '&#39;');
+    await say(actor, `🌿 ${actor.name} — ${from || 'no domain'} → ${to || 'no domain'}`,
+      `Leaving a spirit's domain cancels its remaining services (SR3 p.184):<br>`
+      + lapsed.map(s => `• <b>${s.actor.name}</b> — ${s.services}`).join('<br>')
+      + '<br>A service already asked for is still carried out, until it is done or the next sunrise or sunset.'
+      + `<br><button type="button" class="sr-domain-cancel-btn" data-payload='${payload}'>Cancel remaining services</button>`);
+  }
+
+  /** The card's button: services to 0, the spirit stays to finish what it was asked (the maintainer, TODO 371). */
+  static async cancelServices({ spiritIds = [] }) {
+    for (const id of spiritIds) {
+      const spirit = game.actors.get(id);   // a summoned spirit is always a world actor
+      if (!spirit) continue;
+      await game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: spirit.uuid, changes: { [`flags.${SYS}.services`]: 0 } });
+    }
+    ui.notifications.info('Remaining services cancelled.');
+  }
+
+  /** 🌅 GM tool: every nature spirit departs at sunrise and sunset (SR3 p.186). Untick to keep one. */
+  static async openSunrise() {
+    const spirits = game.actors.filter(a => game.sr3e.isLiveActor(a) && flag(a, 'isSpirit')
+      && SpiritDomains.vanishesAtSunrise(flag(a, 'spiritCategory') ?? flag(a, 'spiritType')));
+    if (!spirits.length) return void ui.notifications.info('No nature spirits to send away.');
+    const rows = spirits.map(a =>
+      `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" value="${a.id}" checked/> ${a.name}</label>`).join('');
+    let ids = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: 'Sunrise / Sunset' },
+      content: `<p>Nature spirits vanish at sunrise and sunset; unused services are lost (SR3 p.186).</p>${rows}`,
+      buttons: [
+        {
+          label: 'They depart', action: 'confirm', default: true,
+          callback: (_e, _b, dialog) => { ids = [...dialog.element.querySelectorAll('input[type="checkbox"]:checked')].map(i => i.value); },
+        },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+    });
+    if (!ids?.length) return;
+    const names = [];
+    for (const spirit of spirits.filter(a => ids.includes(a.id))) {
+      names.push(spirit.name);
+      for (const scene of game.scenes) {
+        const tokens = scene.tokens.filter(tk => tk.actorId === spirit.id).map(tk => tk.id);
+        if (tokens.length) await scene.deleteEmbeddedDocuments('Token', tokens);
+      }
+      await game.sr3e.SR3ESpiritSummoning.dismissSpirit(spirit);
+    }
+    await ChatMessage.create({
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">🌅 Sunrise / Sunset</div>`
+        + `<div class="sr-roll-result">The nature spirits vanish (SR3 p.186): ${names.join(', ')}.</div></div>`,
+    });
+  }
+}
