@@ -4503,3 +4503,13 @@ Use a car with Handling 3, Off-road Handling 5, Speed 100, a driver with the Car
 - [ ] Initiate with the **Geas** ordeal: a geas that shows "(ordeal — can never be removed)". With **Asceticism**, the chosen Physical Attribute drops by one.
 - [ ] Option **Shed a geas**: the geas disappears, the base rises by one, derived Magic does not change.
 
+## 133. 🔎 Detection spells (TODO 230 — SR3 pp.182, 191-192; two clients: a player mage and the GM; reload both)
+Player mage (Magic 6) with *Detect Life* [F4], one ally token and one enemy token within 24 m, one token 40 m off, one hidden token nearby.
+- [ ] Cast: the Force dialog shows **The GM rolls secretly**, ticked, and "Force × Magic 6 metres". Then **Who gets the sense?** with the caster first.
+- [ ] The GM's window lists every other token with its distance: in range ticked, the 40 m one unticked with ⚠, the hidden one marked (hidden) and "out of sight". The player sees no list.
+- [ ] GM **Cancel the cast**: the player is told, and no Spell Pool was spent.
+- [ ] Cast again and **Roll secretly**: the GM gets a whispered card (dice, TN, per target hits / resistance / net and the table row). The player sees only the range card with **Resist Drain** and **🔒 Sustain** — no dice, no target names.
+- [ ] GM **📣 Reveal…**: the box holds the table line, can be edited; Post shows only those words to everyone; the button is then spent. Cancel leaves it usable. A player cannot press it.
+- [ ] Untick the secret box and cast: the caster ticks visible tokens only; the dice card shows the range; **Resist Spell** on the enemy ends in a 🔎 table line — **no Assign Damage button**. A willing ally gets the table line without resisting.
+- [ ] *Clairvoyance*, secret, nothing ticked: one line vs TN 6. *Combat Sense* casts as before (no checkbox).
+

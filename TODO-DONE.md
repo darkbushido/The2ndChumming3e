@@ -8411,7 +8411,7 @@ Triaged against the code on 2026-12-08. **Built since 0.6.1:** the Object Resist
 limited spells (#223), willing targets (#191), touch-range spells, the missing spirit types, black IC (#128/#120),
 tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality Codes, Concealability searches,
 rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
-time [#229](TODO.md#229), detection range [#230](TODO.md#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
+time [#229](TODO.md#229), detection range [#230](#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
 walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](TODO.md#370)
 spellcasting, [#371](TODO.md#371) astral and nature spirits, [#372](TODO.md#372) Matrix, [#373](TODO.md#373) combat, [#374](TODO.md#374) street.
 Source list: `audit/rules-check-0.6.1.md`.
@@ -9125,6 +9125,13 @@ Checked against MitS pages 24, 30-33, 57-61, 69-70 (PDF = printed + 2).
 
 **Seen in play, 2026-10-23:** an adept can spend Karma on a power point without initiating. The maintainer:
 that purchase should follow the *Magic in the Shadows* rules for it. Not investigated yet (page to find in MitS).
+
+## 230. ✅ Detection spells: range and results — **DONE 2026-12-12** — **found in the 0.7.0 rules check, 2026-10-18**
+
+**SR3 p.192:** a detection sense reaches **Force × Magic** metres, and the successes read off the Detection
+Spell Results table (1 general knowledge … 4 accurate and detailed). The target-number table (in sight 4, out of
+sight 6, another plane 10, + Force behind an astral barrier) is being fixed in 0.7.0 with the spell TNs; the range
+and the results table are not modelled (rules check `magic/spells.md#68`, `#88-92`).
 
 ## 231. ✅ Drones from a deck: actions, subscriber lists, range, sensors — **done 3fb1f146** — **found in the 0.7.0 rules check, 2026-10-18**
 

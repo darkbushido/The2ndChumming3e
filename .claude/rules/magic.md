@@ -174,6 +174,15 @@ actor to `SR3EQuery.deciderFor(actor)`; the handler opens `promptSpellDefenseFor
 4. `confirmSummoning` creates the spirit with *successes* services; added to the tracker **only if a combat is
    already started** — summoning never starts combat.
 
+- **Detection spells** (SR3 pp.182, 191-192, TODO 230; `scripts/data/detection-spells.mjs`, `scripts/SR3EDetection.js`):
+  every one but **Combat Sense** takes a **sense cast** — the subject who gets the sense (default the caster), then what
+  is detected; range **Force × Magic** m (listed, never refused). *"The gamemaster, not the player, rolls the dice"*:
+  **The GM rolls secretly** (ticked) sends it to the active GM (`sr3e.spell.detect`), who picks the targets there (the
+  caster's screen never lists hidden tokens), and the dice and every unwilling target's Willpower roll to the end,
+  whispered. **📣 Reveal** posts the GM's words only; on all ones it starts empty (the GM lies). Unticked, the normal
+  cards run and a resisted target reads the **Results table** (1-4), never damage. Spell Pool is spent on the GM side;
+  the Drain card still shows the glitch's +2. No Karma on a secret roll. Newcomers to a sustained area sense are
+  compared by hand against the same dice. Mutants `detection-*`.
 - **Willing targets** (SR3 p.183, TODO 191; `scripts/data/willing-target.mjs`): *"Living targets may always make a Spell Resistance
   Test against spells, unless the target of the spell is willing."* Every spell except **Elemental** (a Damage Resistance Test) asks,
   after targeting, which targets are willing (`SR3EItem._promptWillingTargets`). **Buffs** (Health, Illusion, Manipulation,

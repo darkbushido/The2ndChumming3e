@@ -119,6 +119,7 @@ const SPELLLIMITS = { module: '../scripts/data/spell-limits.mjs', klass: 'SpellL
 const AREAEFFECT = { module: '../scripts/data/area-effect.mjs', klass: 'AreaEffect' };
 const AREASHAPE = { module: '../scripts/data/area-shape.mjs', klass: 'AreaShape' };
 const SPELLTN = { module: '../scripts/data/spell-target.mjs', klass: 'SpellTarget' };
+const DETECT = { module: '../scripts/data/detection-spells.mjs', klass: 'DetectionSpells' };
 const FLING = { module: '../scripts/data/fling.mjs', klass: 'Fling' };
 const MPRONE = { module: '../scripts/data/melee-prone.mjs', klass: 'MeleeProne' };
 const WILLING = { module: '../scripts/data/willing-target.mjs', klass: 'WillingTarget' };
@@ -3668,6 +3669,27 @@ export const MUTANTS = [
     ...SPELLTN, method: 'essenceTN',
     was:    'Heal, Treat and Decrease Attribute (Target "10-E") fell to the Mana fallback and were cast at the target Willpower instead of 10 - Essence (SR3 p.193)',
     impl:   () => 4,
+  },
+  {
+    id:     'detection-range-is-force-only',
+    suite:  'detection-spells',
+    ...DETECT, method: 'range',
+    was:    'a detection sense had no range; it is Force x Magic metres (SR3 p.191), not the Force',
+    impl:   (force) => force,
+  },
+  {
+    id:     'detection-one-success-reads-as-full',
+    suite:  'detection-spells',
+    ...DETECT, method: 'resultText',
+    was:    'the Detection Spell Results table was not modelled: any success was not graded (SR3 p.192)',
+    impl:   () => 'Accurate and detailed information.',
+  },
+  {
+    id:     'detection-glitch-reveals-the-truth',
+    suite:  'detection-spells',
+    ...DETECT, method: 'revealText',
+    was:    'on all ones the GM lies (SR3 p.182) — the Reveal box must not start with the table row',
+    impl:   function ({ successes }) { return this.resultText(successes); },
   },
   {
     id:     'spell-detect-ignores-the-table',

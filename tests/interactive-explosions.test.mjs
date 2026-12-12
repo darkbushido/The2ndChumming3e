@@ -190,7 +190,10 @@ export async function run(t) {
     const callers = [...actorSrc.matchAll(/static async (\w+)\([^)]*\) \{(?:(?!\n {2}static )[\s\S])*?SR3EActor\._nextWave\(/g)].map(m => m[1]);
     t.eq('…called only from the 💥 handlers (handleExplosionClick, handleBlastBatchExplode)',
       callers.sort(), ['handleBlastBatchExplode', 'handleExplosionClick']);
-    t.is('…and nowhere else in scripts/', all.flatMap(([, s]) => s.match(/_nextWave\(/g) ?? []).length, 3);
+    // TODO 230: the one roll nobody can click — the GM's SECRET detection test (p.182). The maintainer chose
+    // automatic explosions there (2026-12-12); `SR3EDetection._rollOut` is its only caller.
+    t.is('…and only the secret detection roll besides', (read('scripts/SR3EDetection.js').match(/_nextWave\(/g) ?? []).length, 1);
+    t.is('…and nowhere else in scripts/', all.flatMap(([, s]) => s.match(/_nextWave\(/g) ?? []).length, 4);
     t.ok('the batch 💥 is a GM click, claimed once per wave on the message',
       /sr-blast-batch-explode-btn[\s\S]{0,900}_claimExplosion\(mid, 'blastbatchexplode', wave\)[\s\S]{0,120}handleBlastBatchExplode\(mid\)/.test(read('scripts/sr3e.js')));
   }

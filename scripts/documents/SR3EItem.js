@@ -19,6 +19,8 @@ import { Blast } from '../data/blast.mjs';
 import { AreaEffect } from '../data/area-effect.mjs';
 import { MiniGrenade } from '../data/mini-grenade.mjs';
 import { SpellLimits } from '../data/spell-limits.mjs';
+import { DetectionSpells } from '../data/detection-spells.mjs';
+import { SR3EDetection } from '../SR3EDetection.js';
 import { WillingTarget } from '../data/willing-target.mjs';
 import { SpellTarget } from '../data/spell-target.mjs';
 import { RangeBands } from '../data/range-bands.mjs';
@@ -3932,7 +3934,7 @@ export class SR3EItem extends Item {
    *   own wielder out of a list.
    * @returns {Promise<Actor|null>}  null when cancelled or nothing to target.
    */
-  static async _promptTarget(attacker, { allowSelf = false } = {}) {
+  static async _promptTarget(attacker, { allowSelf = false, selfFirst = false, title = 'Select Target' } = {}) {
     const _typeBadge = type => {
       if (type === 'npc')     return `<span style="font-size:10px;color:var(--sr-amber)"> [NPC]</span>`;
       if (type === 'vehicle') return `<span style="font-size:10px;color:var(--sr-accent)"> [Vehicle]</span>`;
@@ -3956,7 +3958,8 @@ export class SR3EItem extends Item {
     // still be picked, and goes LAST so it is never the pre-checked default — a stray
     // Confirm should not Manabolt the caster. When it is the only candidate it lands at
     // index 0 and is selected normally.
-    if (allowSelf && game.sr3e.isLiveActor(attacker)) rows.push({ ref: actorRef(attacker), actor: attacker, name: attacker.name, self: true });
+    // A new sense is normally the caster's own, so `selfFirst` puts them at the top, pre-checked.
+    if (allowSelf && game.sr3e.isLiveActor(attacker)) rows[selfFirst ? 'unshift' : 'push']({ ref: actorRef(attacker), actor: attacker, name: attacker.name, self: true });
 
     if (!rows.length) {
       ui.notifications.warn('No valid targets found.');
@@ -3972,7 +3975,7 @@ export class SR3EItem extends Item {
 
     let targetId = rows[0].ref;
     await foundry.applications.api.DialogV2.wait({
-      window: { title: `${attacker.name} — Select Target` },
+      window: { title: `${attacker.name} — ${title}` },
       content: `<div class="sr-target-list">${choices}</div>`,
       buttons: [
         {
@@ -5229,6 +5232,9 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     let aoeRadius    = Math.max(1, magicAttr);
     let aoeWithheld  = 0;                      // Sorcery dice held back to change the radius (p.181)
     let castCancelled = true;
+    // A new sense (p.191): a subject first, then what is detected — and the GM rolls in secret (p.182).
+    const takesSense  = DetectionSpells.takesSense(this.system.category, this.name);
+    let gmRolls       = false;
     const radiusPreview = el => {
       const out = el.querySelector('#spell-radius-out');
       if (!out) return;
@@ -5273,6 +5279,12 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
           </select>
           <span style="font-size:11px;color:var(--sr-muted)">target damage &amp; drain level</span>
         </div>` : ''}
+        ${takesSense ? `
+        <label style="display:flex;gap:6px;align-items:center;margin-top:8px">
+          <input type="checkbox" id="spell-gmroll" checked style="width:13px;height:13px;margin:0;appearance:auto;-webkit-appearance:checkbox"/>
+          The GM rolls secretly (p.182)
+        </label>
+        <div style="font-size:11px;color:var(--sr-muted)">The sense reaches Force × Magic ${magicAttr} metres (p.191).</div>` : ''}
         ${isAoE ? `
         <div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">
           Withhold <input type="number" id="spell-withhold" min="0" max="${Math.max(0, sorceryRating + (hasSpellcastingSpec ? 2 : 0) - 1)}"
@@ -5299,6 +5311,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
             //   note records. With no learned Force recorded, nothing is capped.
             force = Math.max(1, parseInt(dialog.element.querySelector('#spell-force')?.value) || 1);
             if (learnedForce) force = Math.min(force, learnedForce);
+            gmRolls = !!dialog.element.querySelector('#spell-gmroll')?.checked;
             if (isCombat) damageLevel = dialog.element.querySelector('#spell-damage')?.value || defaultLevel;
             if (isAoE) {
               const maxHold = Math.max(0, sorceryRating + (hasSpellcastingSpec ? 2 : 0) - 1);
@@ -5330,8 +5343,23 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     let targetActors;
     let committedDodgeDice = 0;
     let aoeRegionId = null, aoeMarkerId = null, aoeCenter = null;
+    let senseSubject = null;
+    const senseRange = DetectionSpells.range(force, game.sr3e.SR3EActor.magicAttribute(actor.system.attributes));
+    // A secret roll needs a GM to make it; dice entered by hand have nothing to roll secretly.
+    if (gmRolls && (options.physicalDice || !game.users.activeGM)) {
+      ui.notifications.warn(`${this.name}: ${options.physicalDice ? 'physical dice' : 'no GM connected'} — rolling openly (p.182 has the GM roll in secret).`);
+      gmRolls = false;
+    }
 
-    if (isAoE) {
+    if (takesSense) {
+      // "cast on any willing subject (including the caster) … must be touched" (p.191) — touch is the table's.
+      senseSubject = await SR3EItem._promptTarget(actor, { allowSelf: true, selfFirst: true, title: 'Who gets the sense?' });
+      if (!senseSubject) return null;
+      // Secret: the GM picks what is detected, on their screen — a list here would name hidden tokens.
+      targetActors = gmRolls ? [] : await SR3EDetection.promptTargets(actor, senseSubject,
+        { spellName: this.name, metres: senseRange, area: DetectionSpells.isArea(this.system.range) });
+      if (targetActors === null) return null;
+    } else if (isAoE) {
       // Nominate the area on the canvas, then auto-detect every live actor inside the radius
       // (no scatter, no falloff — each target resists at full Force). Off-canvas → manual list.
       if (canvas?.ready) {
@@ -5399,7 +5427,10 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       (!best || targetTNs[t.id] > targetTNs[best.id]) ? t : best, null);
     const primaryTarget  = hardest ?? null;
     const parsedPrimary  = primaryTarget ? parseFor(primaryTarget) : null;
-    let tn               = parsedPrimary ? parsedPrimary.tn : Math.max(2, force);
+    let tn               = parsedPrimary ? parsedPrimary.tn
+      // Nothing targeted: the spell's own number (Clairvoyance's 6; the Detection table's out of sight).
+      : takesSense ? SpellTarget.resolve({ token: spellTarget, spellName: this.name, spellType, force }).tn
+        : Math.max(2, force);
     const tnsDiffer      = new Set(Object.values(targetTNs)).size > 1;
     // Human-readable source of the cast TN, shown on the result card.
     let tnSource;
@@ -5470,7 +5501,8 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       // "No more Spell Pool dice can be added to the test than the Sorcery dice allocated" (SR3 p.182) — TODO 123.
       magicDice = await SR3EItem._promptMagicPool(actor, SpellPoolCap.sorceryTest(availMagic, sorceryDice),
         SpellPoolCap.note(availMagic, sorceryDice));
-      if (magicDice > 0) {
+      // A secret cast spends on the GM's client, once the GM has confirmed it.
+      if (magicDice > 0 && !gmRolls) {
         // Roll the grant, not the request — see tests/pool-spend.test.mjs.
         const spent = await actor.spendSpellPool(magicDice);
         if (spent !== magicDice) {
@@ -5480,7 +5512,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       }
     }
 
-    const pool = Math.max(1, sorceryDice + magicDice);
+    const pool = Math.max(1, sorceryDice + magicDice);   // a secret cast rolls its own, on the GM's client
     const spellPoolForDrain = Math.max(0, spTotal2 - (actor.system.spellPoolSpent ?? 0));
 
 
@@ -5548,7 +5580,25 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       // For the 🔒 Sustain offer on the result card (Sustained and Permanent spells, p.178).
       duration:          this.system.duration ?? '',
       targetNames,
+      // A new sense (p.191-192, TODO 230): no damage — a range and the Results table. Not Combat Sense.
+      isDetection:       takesSense,
+      subjectName:       senseSubject?.name,
+      senseRange:        takesSense ? senseRange : undefined,
     };
+
+    if (gmRolls) {
+      const res = await game.sr3e.SR3EQuery.asGM('sr3e.spell.detect', {
+        casterUuid: actor.uuid,
+        subjectRef: actorRef(senseSubject),
+        spell:      { name: this.name, target: spellTarget, type: spellType, range: this.system.range ?? '' },
+        force, sorceryDice, magicDice,
+      }, { timeout: 600_000 });
+      if (!res || res.cancelled) { ui.notifications.info(`${this.name}: the GM did not roll — nothing was spent.`); return null; }
+      game.sr3e.SR3EActionLedger?.charge(actor, 'castSpell', this.name);
+      await SR3EDetection.postCasterCard(actor,
+        { ...spellContext, spellPoolForDrain: Math.max(0, spellPoolForDrain - (res.spent ?? 0)) }, { glitch: res.glitch });
+      return res;
+    }
 
     game.sr3e.SR3EActionLedger?.charge(actor, 'castSpell', this.name);   // Cast Spell — Complex, SR3 p.108 (TODO 48)
     return actor.rollPool(pool, tn, label, {
