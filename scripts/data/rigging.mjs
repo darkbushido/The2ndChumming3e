@@ -44,6 +44,67 @@ export class Rigging {
     return Math.min(whole(available), whole(skillDice));
   }
 
+  /** The Vehicle Skills that drive each vehicle type, matched against a skill's name. */
+  static VEHICLE_SKILL_KEYWORDS = {
+    car:        ['car', 'automobile'],
+    van:        ['car', 'automobile', 'van'],
+    bike:       ['motorcycle', 'bike', 'cycle'],
+    truck:      ['truck'],
+    drone:      ['rpv', 'remotely piloted', 'drone'],
+    boat:       ['boat', 'watercraft'],
+    hovercraft: ['hovercraft'],
+    aircraft:   ['aircraft', 'rotorcraft', 'fixed-wing', 'vectored'],
+    other:      [],
+  };
+
+  /** The driver's rating in the skill for this vehicle type — 0 with none (the cap on Control Pool dice, p.44). */
+  static drivingSkillDice(items, vehicleType) {
+    const keywords = Rigging.VEHICLE_SKILL_KEYWORDS[vehicleType ?? 'car'] ?? [];
+    for (const i of items ?? []) {
+      if (i.type !== 'skill') continue;
+      const name = String(i.system?.skillName || i.name || '').toLowerCase();
+      if (keywords.some(k => name.includes(k))) return whole(i.system?.skillRating || i.system?.rating);
+    }
+    return 0;
+  }
+
+  /**
+   * Control Pool dice one dodge or soak may take for a vehicle: up to the Driving Skill (p.149). With no such skill
+   * the pool left is the only limit — the card warns, never refuses.
+   */
+  static vehicleTestCap(available, skillDice) {
+    return whole(skillDice) > 0 ? Rigging.controlPoolDice(available, skillDice) : whole(available);
+  }
+
+  /** Control Pool dice still unspent this Combat Turn (p.44: it refreshes like the other pools) — TODO 373. */
+  static availableControlPool(total, spent) {
+    return Math.max(0, whole(total) - whole(spent));
+  }
+
+  /**
+   * The rigger's dodge against a ranged attack on the vehicle · SR3 p.149, p.113 — TODO 373.
+   * > "Riggers may attempt to dodge any ranged combat attack using Control Pool instead of Combat Pool dice …
+   * > The target number for dodging is the vehicle's Handling Rating, plus any standard modifiers for Driving
+   * > Tests and Dodging Tests."
+   * Driving Test: VCR −rating (p.134). Dodge Test: +1 per 3 burst rounds, +1 per shotgun spread, the driver's
+   * wounds (p.113). Anything else is the player's to type. Floored at 2 (p.112).
+   * @returns {{tn:number, parts:string[]}}
+   */
+  static vehicleDodge({ handling = 0, vcrLevel = 0, burstRounds = 0, shotgunSpread = 0, woundMod = 0, extra = 0 } = {}) {
+    const vcr = whole(vcrLevel);
+    const burst = Math.floor(whole(burstRounds) / 3);
+    const spread = whole(shotgunSpread);
+    const wound = Math.max(0, -(Number(woundMod) || 0));   // the system stores a wound modifier as a negative
+    const other = Math.trunc(Number(extra) || 0);
+    const parts = [`Handling ${whole(handling)}`];
+    if (vcr) parts.push(`VCR −${vcr}`);
+    if (burst) parts.push(`burst +${burst}`);
+    if (spread) parts.push(`spread +${spread}`);
+    if (wound) parts.push(`wound +${wound}`);
+    if (other) parts.push(`other ${other > 0 ? '+' : ''}${other}`);
+    return { tn: Math.max(2, whole(handling) - vcr + burst + spread + wound + other), parts };
+  }
+
   /* ── Drones run from a remote-control deck · SR3 p.154 ─────────────────────────────────────────
    * > "A rigger may operate only one drone in his or her network in primary mode. This mode enables
    * > the rigger to control the drone as if he or she were directly jacked into it. The rigger may

@@ -390,6 +390,16 @@ Hooks.once('init', () => {
     default: 'player',
   });
 
+  // TODO 373 — the optional grenade / explosives damage rule, SR3 p.119. Off: the thrower's successes stage the level.
+  game.settings.register('The2ndChumming3e', 'optionalGrenadeDamage', {
+    name: 'Optional grenade damage rule',
+    hint: 'SR3 p.119: instead of the thrower\'s successes, the GM rolls half the grenade Power (round up) against TN 4 and those successes stage the Damage Level.',
+    scope: 'world',
+    config: true,
+    type: Boolean,
+    default: false,
+  });
+
   game.settings.register('The2ndChumming3e', 'trackAmmo', {
     name: 'Track Ammunition',
     hint: 'Guns hold what was loaded into them: firing spends rounds (1 SS/SA, 3 BF, N FA, plus walked rounds), an empty gun cannot fire, and ↻ Reload loads from the ammunition the character carries. Off: ammunition is not counted.',
@@ -2503,6 +2513,15 @@ Hooks.on('renderTokenHUD', (hud, html) => {
   const col = el.querySelector('.col.right') ?? el.querySelector('.col.left') ?? el;
   col.appendChild(btn);
 
+  // Change Position (SR3 p.106, TODO 373) — stand up / go prone, a Simple Action.
+  const down = actor.statuses?.has('prone') === true;
+  const pos = document.createElement('div');
+  pos.className = 'control-icon sr3e-position-hud';
+  pos.innerHTML = `<i class="fas ${down ? 'fa-person' : 'fa-person-falling'}"></i>`;
+  pos.dataset.tooltip = down ? 'Stand up (Simple Action)' : 'Go prone (Simple Action)';
+  pos.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); game.sr3e.SR3EActor.changePosition(actor); });
+  (el.querySelector('.col.left') ?? col).appendChild(pos);
+
   // Riggers (have Small Unit Tactics / Vehicle Tactics) get an IVIS Test button.
   const hasSUT = actor.items.some(i => i.type === 'skill'
     && /small unit tactics|vehicle tactics/i.test(i.system.skillName || i.name || ''));
@@ -3446,6 +3465,26 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
 
   // Mark prone. `_mine` rather than `_isDecider`: this only toggles a status effect, and the
   // GM applying it for a player is the ordinary case — the same reasoning as damage assignment.
+  // Stand up after a Willpower (2) Test (TODO 373) — offered, never applied.
+  html.querySelectorAll('.sr-stand-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'stand', i)) return;
+    try {
+      if (!_mine(JSON.parse(btn.dataset.payload ?? '{}'))) {
+        return _denyBtn(btn, 'Only the character\u2019s owner (or the GM) can stand them up.');
+      }
+    } catch { /* unreadable payload */ }
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'stand', i)) return;
+      const actor = actorFrom(JSON.parse(btn.dataset.payload ?? '{}').actorId);
+      if (!actor) return;
+      await actor.toggleStatusEffect('prone', { active: false });
+      btn.disabled    = true;
+      btn.textContent = '🧍 Standing';
+    });
+  });
+
   html.querySelectorAll('.sr-prone-btn').forEach((btn, i) => {
     if (!_checkBtn(btn, mid, 'prone', i)) return;
     try {
@@ -3786,6 +3825,19 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
         _usedButtons.delete(`${mid}|blastwall|${i}`);
         btn.disabled = false;
       }
+    });
+  });
+
+  // 💣 A held grenade goes off (SR3 p.118, TODO 373): the GM's click, once. Who is caught is read now.
+  html.querySelectorAll('.sr-detonate-btn').forEach((btn, i) => {
+    if (!game.user.isGM) return _denyBtn(btn, 'Only the GM sets the grenade off.');
+    if (!_checkBtn(btn, mid, 'detonate', i)) return;
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'detonate', i)) return;
+      btn.textContent = '⏳ Resolving…';
+      await SR3EActor.detonateGrenade(_payload(btn) ?? {});
     });
   });
 

@@ -44,7 +44,8 @@ export async function run(t) {
   const keysIn = k => (groups.find(g => g.key === k)?.rows ?? []).map(m => m.key).sort().join(',');
   t.is('Target holds cover and target movement',
     keysIn('target'), 'partialCover,targetRunning,targetStill');
-  t.is('Attacker holds attacker movement', keysIn('attacker'), 'atkRunning');
+  t.is('Attacker holds attacker movement', keysIn('attacker'),
+    'atkRunning,atkRunningDiff,atkWalking,atkWalkingDiff');
   // The GM's free situational row lives in CONDITIONS, not Gear. Gear is captioned as
   // things the system inferred from the attacker's kit; a situational modifier is a
   // judgement the GM is making, and putting it there would mislabel it as a guess.

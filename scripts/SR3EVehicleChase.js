@@ -533,8 +533,12 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
       return keywords.some(kw => sName.includes(kw));
     });
     if (!skill) return 0;
-    return Rigging.controlPoolDice(
-      Rigging.controlPool(driver.system.attributes?.reaction?.base ?? 0, vcr), skill.system.rating ?? 0);
+    // Only what the driver has left this Combat Turn (TODO 373). A VCR typed into the chase window by hand, on a
+    // driver with no Control Pool of their own, is left as the GM set it.
+    const total = Rigging.controlPool(driver.system.attributes?.reaction?.base ?? 0, vcr);
+    const left  = (driver.system.derived?.controlPool ?? 0) > 0
+      ? Math.min(total, driver.system.derived.availableControlPool ?? 0) : total;
+    return Rigging.controlPoolDice(left, skill.system.rating ?? 0);
   }
 
   _detectVcr(actorId) {
@@ -674,9 +678,15 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
 
     // Read current control allocation directly from the DOM (player may have edited it),
     // then clamp it to what the Default Table allows (SR3 p.85).
-    const controlAlloc = Math.min(poolCap, parseInt(
+    let controlAlloc = Math.min(poolCap, parseInt(
       this.element.querySelector(`#p-${pid}-control`)?.value ?? p.controlAlloc
     ) || 0);
+    // Spent from the driver's Control Pool, like every other use of it (p.44) — TODO 373.
+    if (controlAlloc > 0 && p.vcrActive && (driver?.system?.derived?.controlPool ?? 0) > 0) {
+      const spent = await driver.spendControlPool(controlAlloc);
+      if (spent < controlAlloc) ui.notifications.warn(`${driver.name}: only ${spent} of ${controlAlloc} Control Pool dice were left.`);
+      controlAlloc = spent;
+    }
     const totalPool = skillPool + controlAlloc;
 
     if (totalPool < 1) {
@@ -769,8 +779,13 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
   /*  Turn management                                                     */
   /* ------------------------------------------------------------------ */
 
-  _nextTurn() {
+  async _nextTurn() {
     this._turn++;
+
+    // A chase turn is a Combat Turn: outside a combat nothing else refreshes the drivers' Control Pool.
+    if (!game.combat?.started) {
+      for (const p of this._participants) await actorFrom(p.driverActorId)?.refreshControlPool?.();
+    }
 
     // End-of-turn distance update: each pursuer closes/opens on the quarry by the speed
     // difference (speeds are metres/turn; +distance = behind, −distance = ahead).

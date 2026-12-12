@@ -64,7 +64,7 @@ export async function run(t) {
   t.ok('reload offers a missile launcher only rockets', /!rocketLauncher \|\| Rocket\.isRocket\(i\.system\)/.test(item));
   t.ok('the guidance dice join the pool', /weaponOpts\.useGuidance && intelligence > 0\) \{\s+pool\s+\+= intelligence;/.test(item));
   const actor = read('scripts/documents/SR3EActor.js');
-  t.is('warhead is carried to resolution and through explosions', (actor.match(/aoeWarhead: (options|state)\.aoeWarhead/g) ?? []).length, 3);
+  t.is('warhead is carried to resolution, through explosions and into a held blast (TODO 373)', (actor.match(/aoeWarhead: (options|state)\.aoeWarhead/g) ?? []).length, 4);
   t.is('…and Intelligence', (actor.match(/aoeIntelligence: (options|state)\.aoeIntelligence/g) ?? []).length, 3);
   t.ok('resolution takes Intelligence off the scatter', /Rocket\.scatterReduction\(successes, gCfg\.scatterReduction \?\? 2, state\.aoeIntelligence\)/.test(actor));
   t.ok('…and converts each target', /codes = codes\.map\(t => asRocketTarget\(/.test(actor));

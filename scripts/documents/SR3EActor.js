@@ -26,7 +26,11 @@ import { CombatPool } from '../data/combat-pool.mjs';
 import { Collisions } from '../data/collisions.mjs';
 import { Apds } from '../data/apds.mjs';
 import { VehicleArmor } from '../data/vehicle-armor.mjs';
+import { Movement } from '../data/movement.mjs';
+import { GrenadeTiming } from '../data/grenade-timing.mjs';
+import { MiniGrenade } from '../data/mini-grenade.mjs';
 import { VehicleMods, vehicleStat } from '../data/vehicle-mods.mjs';
+import { OffRoad } from '../data/off-road.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Misfire } from '../data/misfire.mjs';
@@ -2956,6 +2960,8 @@ _prepareCharacter(sys, attr) {
     vcrActive:          vcrRating > 0,
     /* SR3 p.44: Reaction (unaugmented) + 2 × VCR; 0 without a rig. The per-test cap is the skill. */
     controlPool:        Rigging.controlPool(attr.reaction?.base ?? 0, vcrRating),
+    // What is left this Combat Turn — dodging, soaking, gunnery and driving all spend it (TODO 373).
+    availableControlPool: Rigging.availableControlPool(Rigging.controlPool(attr.reaction?.base ?? 0, vcrRating), sys.controlPoolSpent),
     totalBioIndex,
     bioIndexCapacity,
     bioIndexOver,
@@ -3078,6 +3084,9 @@ _prepareCharacter(sys, attr) {
         aoeBlast:            options.aoeBlast           ?? '',
         aoeWarhead: options.aoeWarhead ?? '',
         aoeIntelligence: options.aoeIntelligence ?? 0,
+        aoeImpact: options.aoeImpact ?? false,
+        aoeLauncher: options.aoeLauncher ?? false,
+        aoeSafetyOff: options.aoeSafetyOff ?? false,
         aoeEffect:           options.aoeEffect          ?? null,
         rawDamage:           options.rawDamage          ?? '',
         damageBase:          options.damageBase         ?? null,
@@ -3162,6 +3171,9 @@ _prepareCharacter(sys, attr) {
       aoeBlast:              options.aoeBlast              ?? '',
       aoeWarhead: options.aoeWarhead ?? '',
       aoeIntelligence: options.aoeIntelligence ?? 0,
+      aoeImpact: options.aoeImpact ?? false,
+      aoeLauncher: options.aoeLauncher ?? false,
+      aoeSafetyOff: options.aoeSafetyOff ?? false,
       aoeEffect:             options.aoeEffect             ?? null,
       rawDamage:             options.rawDamage             ?? '',
       damageBase:            options.damageBase            ?? null,
@@ -3822,181 +3834,40 @@ _prepareCharacter(sys, attr) {
               : { name: state.aoeWarhead || state.grenadeType === 'rocket' ? 'Rocket Blast' : 'Grenade Blast' });
           const { regionId: resultRegionId, markerId: resultMarkerId } = blastDrawn;
 
-          // Re-detect everyone caught in the (scattered) blast — the thrower can be hit.
-          // ⚠ A token with a wall between it and the blast point is NOT caught (TODO 149): the blast
-          //   hits the barrier first (SR3 p.119, "Blast against Barriers"). Whether the wall falls is the
-          //   GM's call — a map wall has no Barrier Rating — so they are listed, with a GM button below.
-          const hits = [];
-          const shielded = [];
-          for (const tok of (canvas?.tokens?.placeables ?? [])) {
-            if (!tok.actor) continue;
-            let dM; try { dM = canvas.grid.measurePath([center, tok.center])?.distance ?? Infinity; } catch { dM = Infinity; }
-            if (dM > state.aoeRadius) continue;
-            if (SR3EActor._wallBetween(center, tok.center)) shielded.push({ actor: tok.actor, dist: Math.round(dM) });
-            else hits.push({ actor: tok.actor, dist: Math.round(dM) });
+          /* When it goes off (SR3 p.118, TODO 373): a mini-grenade under five metres does not arm; in a fight a
+           * grenade waits for the thrower's next Combat Phase (rockets and missiles do not). Either way the blast is
+           * resolved later by the GM's button, and who is caught is read THEN — people move in between. */
+          const blastInfo = {
+            attackerActorId: state.attackerActorId, weaponItemId: state.weaponItemId, ammoType: state.ammoType ?? null,
+            grenadeType: state.grenadeType ?? 'standard', aoeRadius: state.aoeRadius, aoeChunky: state.aoeChunky === true,
+            aoeBlast: state.aoeBlast, aoeEffect: state.aoeEffect, aoeWarhead: state.aoeWarhead,
+            damageBase: state.damageBase ?? null, center, successes, scatterDesc,
+            regionId: resultRegionId ?? null, markerId: resultMarkerId ?? null, clipped: blastDrawn.clipped === true,
+          };
+          let metres = null;
+          if (state.aoeThrowerCenter) {
+            try { metres = canvas.grid.measurePath([state.aoeThrowerCenter, center])?.distance ?? null; } catch { metres = null; }
           }
-
-          // Per-target codes: Chunky Salsa GUI (confined) or open-air power − distance.
-          let codes;
-          if (state.aoeEffect) {
-            codes = [];   // nothing to resist: an area effect deals no damage (TODO 155)
-          } else if (state.aoeChunky && game.sr3e.openChunkySalsa && hits.length) {
-            codes = (await game.sr3e.openChunkySalsa({
-              power: basePower, level, actorIds: hits.map(h => h.actor.id), returnOnly: true,
-              falloff: Blast.rate(state.aoeBlast),   // its own falloff (#159)
-            })) ?? [];
+          const armed  = GrenadeTiming.armed({ launcher: state.aoeLauncher === true, safetyOff: state.aoeSafetyOff === true, metres });
+          const timing = state.grenadeType === 'rocket' ? { hold: false, text: '' }
+            : SR3EActor._grenadeTiming(state.attackerActorId, state.aoeImpact === true);
+          if (!armed || timing.hold) {
+            const word = !armed
+              ? `⚠ It did not arm: it landed ${Math.round(metres)} m from the launcher, under ${MiniGrenade.ARMS_AT} m (SR3 p.118). No blast.`
+              : `⏳ ${timing.text}`;
+            stagingHtml = `<div class="sr-staging-result">💣 ${state.damageBase ? `${state.damageBase.power}${state.damageBase.level} ` : ''}grenade — ${successes} hit${successes !== 1 ? 's' : ''}`
+              + `<div style="margin-top:3px">${scatterDesc}</div><div style="margin-top:4px;color:var(--sr-amber)">${word}</div>`
+              + `${SR3EActor._clearBlastButton(blastInfo)}</div>`;
+            const json = JSON.stringify(blastInfo).replace(/'/g, '&#39;');
+            postRollHtml += `<div class="sr-soak-action"><button class="sr-detonate-btn" data-payload='${json}'>`
+              + `💥 GM: ${!armed ? 'detonate anyway' : 'it goes off now'}</button></div>`;
           } else {
-            const perM = Blast.rate(state.aoeBlast);   // its own falloff, p.119 (TODO 150)
-            codes = hits.map(h => ({ actorId: actorRef(h.actor), name: h.actor.name, power: Blast.power(basePower, h.dist, perM), level, dist: h.dist }))
-                        .filter(t => t.power > 0);
-          }
-
-          /* ⚠ **The throw's successes STAGE THE DAMAGE LEVEL** · SR3 p.119:
-           *   "Compare the target's successes against those from the attacker's Success Test. If
-           *    the attacker rolled more successes, the Damage Level of the blast increases one
-           *    level for every two successes over the target's success total. If the target rolls
-           *    more successes, the Damage Level of the blast is reduced one level for every two
-           *    successes over the attacker's success total."
-           *
-           * Only HALF of that was implemented: the soak card already stages DOWN on the target's
-           * Body successes, but the thrower's successes did nothing except tighten the scatter, so
-           * a perfectly-placed grenade hit no harder than a fumbled one. The level staged up here
-           * is only the card's preview: each target's soak carries the thrower's successes and the
-           * unstaged code (`net`) and stages by the difference (`netStagedDamage`, TODO 165) —
-           * staging up here and down there separately is floor(A/2) − floor(D/2), not the book's.
-           *
-           * ⚠ **POWER is not staged — only the LEVEL.** Power is "the adjusted Power of the
-           *   grenade's blast" (base minus distance) and is also the Damage Resistance TN; staging
-           *   it would make the blast both likelier to wound and harder to soak, twice over.
-           * ⚠ p.119 also offers an OPTIONAL rule where the GM instead rolls half the grenade's
-           *   Power against TN 4 to stage up. That is a different rule and is not implemented;
-           *   this is the standard one. */
-          // A rocket against a vehicle: halved and a Level down unless anti-vehicle (p.149, TODO 233).
-          const asRocketTarget = (t, actor) => state.grenadeType !== 'rocket' ? t : { ...t, ...Rocket.targetCode(t,
-            { isVehicle: actor?.type === 'vehicle', warhead: state.aoeWarhead, ammoType: state.ammoType ?? null },
-            (d, o) => SR3EItem.vehicleTargetDamage(d, o)) };
-          codes = codes.map(t => asRocketTarget(t, actorFrom(t.actorId))).filter(t => !t.noEffect);
-
-          {
-            const staged = codes.map(t => {
-              // ⚠ stageDamage takes a PARSED code ({power, level, isStun}), not a string — a string
-              //   destructures to undefined and stages from nothing. Caught by the test, not by play.
-              const up = SR3EItem.stageDamage({ power: t.power, level: t.level, isStun }, successes);
-              return { ...t, baseLevel: t.level, level: up.level, staged: up.level !== t.level };
-            });
-            codes.length = 0;
-            codes.push(...staged);
-          }
-
-          let hitLines = codes.length
-            ? codes.map(t => `<div style="font-size:11px;margin-top:2px"><strong>${t.name}</strong>: ${t.power}${t.level}${t.dist != null ? ` <span style="color:var(--sr-muted)">(${t.dist}m)</span>` : ''}${t.staged ? ` <span style="color:var(--sr-gold)">(staged up by ${successes} hit${successes !== 1 ? 's' : ''}, p.119)</span>` : ''}</div>`).join('')
-            : '<div style="font-size:11px;color:var(--sr-muted)">No one caught in the blast.</div>';
-          // Behind a wall (TODO 149): Power as it reaches the wall, and the GM's button for a wall that falls.
-          if (shielded.length && !state.aoeEffect) {
-            const perM = Blast.rate(state.aoeBlast);
-            const behind = shielded
-              .map(s => asRocketTarget({ actorId: actorRef(s.actor), name: s.actor.name, dist: s.dist, power: Blast.power(basePower, s.dist, perM), level }, s.actor))
-              .filter(s => s.power > 0 && !s.noEffect);
-            if (behind.length) {
-              hitLines += `<div style="font-size:11px;margin-top:4px;color:var(--sr-amber)">🧱 Behind a wall — not caught unless it falls (SR3 p.119): `
-                + behind.map(s => `<strong>${s.name}</strong> (Power ${s.power} at ${s.dist}m)`).join(', ') + '</div>';
-              const wallPayload = JSON.stringify({
-                attackerActorId: state.attackerActorId, weaponItemId: state.weaponItemId, ammoType: state.ammoType ?? null,
-                isStun, level, attackHits: successes, targets: behind, warhead: state.aoeWarhead ?? '',
-              }).replace(/'/g, '&#39;');
-              postRollHtml += `<div class="sr-soak-action"><button class="sr-blast-wall-btn" data-payload='${wallPayload}'
-                data-tooltip-html="${SR3EActor.barrierTablesHtml().replace(/"/g, '&quot;')}">🧱 GM: the wall fell — the blast reaches them</button></div>`;
-            }
-          }
-          const clearBtn = SR3EActor._clearBlastButton({ regionId: resultRegionId, markerId: resultMarkerId });
-          if (state.aoeEffect) {
-            // A gas / smoke / flash grenade: nothing is rolled against anyone and nothing is applied — the card
-            // says what the book says it does, who is inside the marked area, and leaves the rest to the GM.
-            const inArea = hits.length
-              ? hits.map(h => `${h.actor.name} (${h.dist}m)`).join(', ')
-              : 'no one';
-            stagingHtml = `<div class="sr-staging-result">💨 <strong>${state.aoeEffect.name}</strong> — ${successes} hit${successes !== 1 ? 's' : ''}`
-              + `<div style="margin-top:3px">${scatterDesc}</div>`
-              + (state.aoeEffect.text ? `<div style="margin-top:4px">${state.aoeEffect.text}</div>` : '')
-              + `<div style="margin-top:4px;font-size:11px"><strong>In the area:</strong> ${inArea}</div>`
-              + `<div style="margin-top:3px;font-size:11px;color:var(--sr-muted)">Nothing is applied — the GM decides what it does to whom (SR3 p.283).</div>`
-              + (blastDrawn.clipped ? `<div style="margin-top:3px;font-size:11px;color:var(--sr-amber)">🧱 The cloud stops at the walls — the marker is clipped to what the blast point reaches.</div>` : '')
-              + `${clearBtn}`
-              + (state.aoeEffect.turns ? SR3EActor._windButtons(resultRegionId) : '')
-              + `</div>`;
-
-            const cloudKind = AreaEffect.kind(state.aoeEffect.name);
-            // ☣ Gas (TODO 164, item 4) — each token inside gets its own resistance card, offered, never applied.
-            if (cloudKind === 'gas') {
-              const toxin = AreaEffect.gasToxin(state.aoeEffect.name);
-              for (const h of hits) afterCard.push(() => SR3EActor.postGasExposureCard(h.actor, toxin, state.aoeEffect.name));
-            }
-            // ⚡ Flash-Pak (item 5) — the GM ticks who was facing it. The list is every token on the scene, nearest
-            // first: the book gives the Flash-Pak no area, only "anyone facing" it.
-            if (cloudKind === 'flash') {
-              const everyone = (canvas?.tokens?.placeables ?? []).filter(t => t.actor && t.actor.type !== 'vehicle').map(t => {
-                let d; try { d = canvas.grid.measurePath([center, t.center])?.distance ?? Infinity; } catch { d = Infinity; }
-                return { actorId: actorRef(t.actor), name: t.actor.name, dist: Math.round(d),
-                         walled: !!SR3EActor._wallBetween(center, t.center) };
-              }).sort((a, b) => a.dist - b.dist);
-              const flashPayload = JSON.stringify({ name: state.aoeEffect.name, tokens: everyone }).replace(/'/g, '&#39;');
-              postRollHtml += `<div class="sr-soak-action"><button class="sr-flash-btn" data-payload='${flashPayload}'
-                title="SR3 p.283: anyone facing a flash-pak">⚡ GM: who was facing the flash?</button></div>`;
-            }
-          } else {
-            const isRocket = state.grenadeType === 'rocket';
-            const rocketNotes = isRocket ? Rocket.notes(state.aoeWarhead, successes)
-              .map(n => `<div style="font-size:11px;margin-top:3px;color:var(--sr-amber)">${n}</div>`).join('') : '';
-            stagingHtml = `<div class="sr-staging-result">💥 ${basePower}${level}${isStun ? ' Stun' : ''} ${isRocket ? (state.aoeIntelligence > 0 ? 'missile' : 'rocket') : 'grenade'} — ${successes} hit${successes !== 1 ? 's' : ''}<div style="margin-top:3px">${scatterDesc}</div>${hitLines}${rocketNotes}${clearBtn}</div>`;
-          }
-
-          /* TODO 249: player characters (and vehicles) resist on their own cards; every caught NPC is rolled by
-           * ONE GM click (`sr-blast-npc-btn` → `handleBlastBatch`) onto one summary card. Nothing is applied.
-           * TODO 250: the card names its blast and who it caught, so the marker can go once all have resisted. */
-          const caught = codes.map(t => ({ ...t, actor: actorFrom(t.actorId) })).filter(t => t.actor);
-          const { individual, batch } = state.aoeEffect
-            ? { individual: [], batch: [] }
-            : BlastBatch.split(caught, a => game.sr3e.SR3EQuery.isPlayerCharacter(a),
-                a => (a?.system?.driverActorId ? actorFrom(a.system.driverActorId) ?? null : null));
-          const blastKey = state.aoeEffect ? null : BlastBatch.key(resultRegionId, resultMarkerId);
-          const individualIds = individual.map(t => t.actorId);
-          const batchIds      = batch.map(t => t.actorId);
-          if (blastKey && BlastBatch.tracks({ individualIds, batchIds })) {
-            cardFlags = { blast: { key: blastKey, role: 'grenade', regionId: resultRegionId ?? null,
-              markerId: resultMarkerId ?? null, sceneId: canvas?.scene?.id ?? null, individualIds, batchIds } };
-          }
-          if (batch.length) {
-            const batchPayload = JSON.stringify({
-              blastKey,
-              attackerActorId: state.attackerActorId,
-              weaponItemId:    state.weaponItemId,
-              ammoType:        state.ammoType ?? null,
-              isStun,
-              attackHits:      successes,
-              targets:         batch.map(t => ({ actorId: t.actorId, name: t.actor.name, power: t.power,
-                level: t.level, baseLevel: t.baseLevel ?? t.level, ammoType: t.ammoType })),
-            }).replace(/'/g, '&#39;');
-            postRollHtml += `<div class="sr-soak-action"><button class="sr-blast-npc-btn" data-payload='${batchPayload}'
-              title="Rolls every GM-side NPC's and drone's Damage Resistance Test at once and lists the results on one card — nothing is applied">💥 GM: Resist for the ${batch.length} NPC${batch.length !== 1 ? 's' : ''}${batch.some(t => BlastBatch.isDrone(t.actor)) ? ' and drones' : ''} in the blast (${batch.map(t => t.actor.name).join(', ')})</button></div>`;
-          }
-
-          for (const t of individual) {
-            const tActor = t.actor;
-            const soakCtx = JSON.stringify({
-              attackerActorId: state.attackerActorId,
-              targetActorId:   t.actorId,
-              weaponItemId:    state.weaponItemId,
-              isMelee:         false,
-              ammoType:        t.ammoType ?? state.ammoType ?? null,   // flechette rules for an AP grenade (TODO 156); AV vs a vehicle
-              stagedPower:     t.power,
-              stagedLevel:     t.level,
-              isStun,
-              rawDamage:       `${t.power}${t.level}`,
-              // p.119 compares the thrower's successes with the target's total — TODO 165.
-              net:             { attackHits: successes, basePower: t.power, baseLevel: t.baseLevel ?? t.level },
-              blastKey,                                 // the soak card names its blast (TODO 250)
-            }).replace(/'/g, '&#39;');
-            postRollHtml += `<div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${tActor.name}: Resist Damage (${t.power}${t.level})</button></div>`;
+            const r = await SR3EActor._resolveBlast(blastInfo);
+            stagingHtml = r.stagingHtml;
+            postRollHtml += r.postRollHtml;
+            if (r.cardFlags) cardFlags = r.cardFlags;
+            afterCard.push(...r.afterCard);
+            if (timing.text) stagingHtml += `<div class="sr-staging-result" style="font-size:11px">${timing.text}</div>`;
           }
         } else if (successes === 0) {
           stagingHtml = '<div class="sr-staging-result">0 hits — no damage</div>';
@@ -4035,10 +3906,14 @@ _prepareCharacter(sys, attr) {
           // seeing the attack roll, and the real choice is dodge-vs-soak: pool spent
           // dodging is gone from the Damage Resistance Test. The old flow asked them
           // to commit before the roll, so they were guessing blind.
-          const canDodge = targetActor && targetActor.type !== 'vehicle' && !state.isMelee;
+          // A vehicle dodges only for a jumped-in rigger with Control Pool left (SR3 p.149, TODO 373).
+          const rigger   = targetActor?.type === 'vehicle' ? SR3EActor.vehicleRigger(targetActor) : null;
+          const canDodge = targetActor && !state.isMelee && (targetActor.type !== 'vehicle' || rigger?.cap > 0);
 
           if (canDodge) {
             const dodgeContext = JSON.stringify({
+              // The rigger decides and rolls a vehicle's dodge — `actorId` is what the button gate reads.
+              actorId:         rigger ? actorRef(rigger.driver) : undefined,
               attackerActorId: state.attackerActorId,
               targetActorId:   state.targetActorId,
               weaponItemId:    state.weaponItemId,
@@ -4652,6 +4527,9 @@ _prepareCharacter(sys, attr) {
         aoeBlast:           state.aoeBlast           ?? '',
         aoeWarhead: state.aoeWarhead ?? '',
         aoeIntelligence: state.aoeIntelligence ?? 0,
+        aoeImpact: state.aoeImpact ?? false,
+        aoeLauncher: state.aoeLauncher ?? false,
+        aoeSafetyOff: state.aoeSafetyOff ?? false,
         aoeEffect:          state.aoeEffect          ?? null,
         rawDamage:          state.rawDamage          ?? '',
         damageBase:         state.damageBase         ?? null,
@@ -5354,6 +5232,243 @@ _prepareCharacter(sys, attr) {
   }
 
   /**
+   * What a grenade's blast does, once it goes off: who is caught, the Power at each, the soak cards, gas and flash
+   * buttons. Called straight from the throw, or later from the GM's Detonate button (SR3 p.118, TODO 373).
+   * @param {object} info  `_postWaveCard`'s serialisable record of the throw — never the roll state itself
+   * @returns {Promise<{stagingHtml:string, postRollHtml:string, cardFlags:object|null, afterCard:Function[]}>}
+   */
+  static async _resolveBlast(info) {
+    const state = info;
+    const SR3EItem = game.sr3e.SR3EItem;
+    const { center, scatterDesc } = info;
+    const basePower = state.damageBase?.power ?? 0;
+    const level     = state.damageBase?.level ?? 'L';
+    const isStun    = state.damageBase?.isStun ?? false;
+    const resultRegionId = info.regionId, resultMarkerId = info.markerId;
+    const blastDrawn = { clipped: info.clipped === true };
+    let stagingHtml = '';
+    let postRollHtml = '';
+    let cardFlags = null;
+    const afterCard = [];
+
+    // The optional rule (SR3 p.119): half the Power in dice against 4 stages the level, not the throw.
+    let successes = info.successes;
+    let optionalNote = '';
+    if (!state.aoeEffect && basePower > 0 && game.settings.get('The2ndChumming3e', 'optionalGrenadeDamage')) {
+      const n = GrenadeTiming.optionalDice(basePower);
+      const roller = actorFrom(state.attackerActorId);
+      // No thrower to roll for (deleted since the throw): plain dice. TN 4 needs no 💥 — a 6 already hits.
+      let dice = roller?._rollWave(n, GrenadeTiming.OPTIONAL_TN, true);
+      dice ??= Array.from({ length: n }, () => ({ success: Math.ceil(Math.random() * 6) >= GrenadeTiming.OPTIONAL_TN }));
+      const hits = dice.filter(d => d.success).length;
+      successes = GrenadeTiming.stagingHits(info.successes, hits);
+      optionalNote = `<div style="font-size:11px;margin-top:3px;color:var(--sr-gold)">🎲 Optional rule (SR3 p.119): ${n} dice against ${GrenadeTiming.OPTIONAL_TN} → ${hits} hits, in place of the throw’s ${info.successes}.</div>`;
+    }
+
+    // Re-detect everyone caught in the (scattered) blast — the thrower can be hit.
+    // ⚠ A token with a wall between it and the blast point is NOT caught (TODO 149): the blast
+    //   hits the barrier first (SR3 p.119, "Blast against Barriers"). Whether the wall falls is the
+    //   GM's call — a map wall has no Barrier Rating — so they are listed, with a GM button below.
+    const hits = [];
+    const shielded = [];
+    for (const tok of (canvas?.tokens?.placeables ?? [])) {
+      if (!tok.actor) continue;
+      let dM; try { dM = canvas.grid.measurePath([center, tok.center])?.distance ?? Infinity; } catch { dM = Infinity; }
+      if (dM > state.aoeRadius) continue;
+      if (SR3EActor._wallBetween(center, tok.center)) shielded.push({ actor: tok.actor, dist: Math.round(dM) });
+      else hits.push({ actor: tok.actor, dist: Math.round(dM) });
+    }
+
+    // Per-target codes: Chunky Salsa GUI (confined) or open-air power − distance.
+    let codes;
+    if (state.aoeEffect) {
+      codes = [];   // nothing to resist: an area effect deals no damage (TODO 155)
+    } else if (state.aoeChunky && game.sr3e.openChunkySalsa && hits.length) {
+      codes = (await game.sr3e.openChunkySalsa({
+        power: basePower, level, actorIds: hits.map(h => h.actor.id), returnOnly: true,
+        falloff: Blast.rate(state.aoeBlast),   // its own falloff (#159)
+      })) ?? [];
+    } else {
+      const perM = Blast.rate(state.aoeBlast);   // its own falloff, p.119 (TODO 150)
+      codes = hits.map(h => ({ actorId: actorRef(h.actor), name: h.actor.name, power: Blast.power(basePower, h.dist, perM), level, dist: h.dist }))
+                  .filter(t => t.power > 0);
+    }
+
+    /* ⚠ **The throw's successes STAGE THE DAMAGE LEVEL** · SR3 p.119:
+     *   "Compare the target's successes against those from the attacker's Success Test. If
+     *    the attacker rolled more successes, the Damage Level of the blast increases one
+     *    level for every two successes over the target's success total. If the target rolls
+     *    more successes, the Damage Level of the blast is reduced one level for every two
+     *    successes over the attacker's success total."
+     *
+     * Only HALF of that was implemented: the soak card already stages DOWN on the target's
+     * Body successes, but the thrower's successes did nothing except tighten the scatter, so
+     * a perfectly-placed grenade hit no harder than a fumbled one. The level staged up here
+     * is only the card's preview: each target's soak carries the thrower's successes and the
+     * unstaged code (`net`) and stages by the difference (`netStagedDamage`, TODO 165) —
+     * staging up here and down there separately is floor(A/2) − floor(D/2), not the book's.
+     *
+     * ⚠ **POWER is not staged — only the LEVEL.** Power is "the adjusted Power of the
+     *   grenade's blast" (base minus distance) and is also the Damage Resistance TN; staging
+     *   it would make the blast both likelier to wound and harder to soak, twice over.
+     * ⚠ p.119 also offers an OPTIONAL rule where the GM instead rolls half the grenade's
+     *   Power against TN 4 to stage up. That is a different rule and is not implemented;
+     *   this is the standard one. */
+    // A rocket against a vehicle: halved and a Level down unless anti-vehicle (p.149, TODO 233).
+    const asRocketTarget = (t, actor) => state.grenadeType !== 'rocket' ? t : { ...t, ...Rocket.targetCode(t,
+      { isVehicle: actor?.type === 'vehicle', warhead: state.aoeWarhead, ammoType: state.ammoType ?? null },
+      (d, o) => SR3EItem.vehicleTargetDamage(d, o)) };
+    codes = codes.map(t => asRocketTarget(t, actorFrom(t.actorId))).filter(t => !t.noEffect);
+
+    {
+      const staged = codes.map(t => {
+        // ⚠ stageDamage takes a PARSED code ({power, level, isStun}), not a string — a string
+        //   destructures to undefined and stages from nothing. Caught by the test, not by play.
+        const up = SR3EItem.stageDamage({ power: t.power, level: t.level, isStun }, successes);
+        return { ...t, baseLevel: t.level, level: up.level, staged: up.level !== t.level };
+      });
+      codes.length = 0;
+      codes.push(...staged);
+    }
+
+    let hitLines = codes.length
+      ? codes.map(t => `<div style="font-size:11px;margin-top:2px"><strong>${t.name}</strong>: ${t.power}${t.level}${t.dist != null ? ` <span style="color:var(--sr-muted)">(${t.dist}m)</span>` : ''}${t.staged ? ` <span style="color:var(--sr-gold)">(staged up by ${successes} hit${successes !== 1 ? 's' : ''}, p.119)</span>` : ''}</div>`).join('')
+      : '<div style="font-size:11px;color:var(--sr-muted)">No one caught in the blast.</div>';
+    // Behind a wall (TODO 149): Power as it reaches the wall, and the GM's button for a wall that falls.
+    if (shielded.length && !state.aoeEffect) {
+      const perM = Blast.rate(state.aoeBlast);
+      const behind = shielded
+        .map(s => asRocketTarget({ actorId: actorRef(s.actor), name: s.actor.name, dist: s.dist, power: Blast.power(basePower, s.dist, perM), level }, s.actor))
+        .filter(s => s.power > 0 && !s.noEffect);
+      if (behind.length) {
+        hitLines += `<div style="font-size:11px;margin-top:4px;color:var(--sr-amber)">🧱 Behind a wall — not caught unless it falls (SR3 p.119): `
+          + behind.map(s => `<strong>${s.name}</strong> (Power ${s.power} at ${s.dist}m)`).join(', ') + '</div>';
+        const wallPayload = JSON.stringify({
+          attackerActorId: state.attackerActorId, weaponItemId: state.weaponItemId, ammoType: state.ammoType ?? null,
+          isStun, level, attackHits: successes, targets: behind, warhead: state.aoeWarhead ?? '',
+        }).replace(/'/g, '&#39;');
+        postRollHtml += `<div class="sr-soak-action"><button class="sr-blast-wall-btn" data-payload='${wallPayload}'
+          data-tooltip-html="${SR3EActor.barrierTablesHtml().replace(/"/g, '&quot;')}">🧱 GM: the wall fell — the blast reaches them</button></div>`;
+      }
+    }
+    const clearBtn = SR3EActor._clearBlastButton({ regionId: resultRegionId, markerId: resultMarkerId });
+    if (state.aoeEffect) {
+      // A gas / smoke / flash grenade: nothing is rolled against anyone and nothing is applied — the card
+      // says what the book says it does, who is inside the marked area, and leaves the rest to the GM.
+      const inArea = hits.length
+        ? hits.map(h => `${h.actor.name} (${h.dist}m)`).join(', ')
+        : 'no one';
+      stagingHtml = `<div class="sr-staging-result">💨 <strong>${state.aoeEffect.name}</strong> — ${successes} hit${successes !== 1 ? 's' : ''}`
+        + `<div style="margin-top:3px">${scatterDesc}</div>`
+        + (state.aoeEffect.text ? `<div style="margin-top:4px">${state.aoeEffect.text}</div>` : '')
+        + `<div style="margin-top:4px;font-size:11px"><strong>In the area:</strong> ${inArea}</div>`
+        + `<div style="margin-top:3px;font-size:11px;color:var(--sr-muted)">Nothing is applied — the GM decides what it does to whom (SR3 p.283).</div>`
+        + (blastDrawn.clipped ? `<div style="margin-top:3px;font-size:11px;color:var(--sr-amber)">🧱 The cloud stops at the walls — the marker is clipped to what the blast point reaches.</div>` : '')
+        + `${clearBtn}`
+        + (state.aoeEffect.turns ? SR3EActor._windButtons(resultRegionId) : '')
+        + `</div>`;
+
+      const cloudKind = AreaEffect.kind(state.aoeEffect.name);
+      // ☣ Gas (TODO 164, item 4) — each token inside gets its own resistance card, offered, never applied.
+      if (cloudKind === 'gas') {
+        const toxin = AreaEffect.gasToxin(state.aoeEffect.name);
+        for (const h of hits) afterCard.push(() => SR3EActor.postGasExposureCard(h.actor, toxin, state.aoeEffect.name));
+      }
+      // ⚡ Flash-Pak (item 5) — the GM ticks who was facing it. The list is every token on the scene, nearest
+      // first: the book gives the Flash-Pak no area, only "anyone facing" it.
+      if (cloudKind === 'flash') {
+        const everyone = (canvas?.tokens?.placeables ?? []).filter(t => t.actor && t.actor.type !== 'vehicle').map(t => {
+          let d; try { d = canvas.grid.measurePath([center, t.center])?.distance ?? Infinity; } catch { d = Infinity; }
+          return { actorId: actorRef(t.actor), name: t.actor.name, dist: Math.round(d),
+                   walled: !!SR3EActor._wallBetween(center, t.center) };
+        }).sort((a, b) => a.dist - b.dist);
+        const flashPayload = JSON.stringify({ name: state.aoeEffect.name, tokens: everyone }).replace(/'/g, '&#39;');
+        postRollHtml += `<div class="sr-soak-action"><button class="sr-flash-btn" data-payload='${flashPayload}'
+          title="SR3 p.283: anyone facing a flash-pak">⚡ GM: who was facing the flash?</button></div>`;
+      }
+    } else {
+      const isRocket = state.grenadeType === 'rocket';
+      const rocketNotes = isRocket ? Rocket.notes(state.aoeWarhead, successes)
+        .map(n => `<div style="font-size:11px;margin-top:3px;color:var(--sr-amber)">${n}</div>`).join('') : '';
+      stagingHtml = `<div class="sr-staging-result">💥 ${basePower}${level}${isStun ? ' Stun' : ''} ${isRocket ? (state.aoeIntelligence > 0 ? 'missile' : 'rocket') : 'grenade'} — ${successes} hit${successes !== 1 ? 's' : ''}<div style="margin-top:3px">${scatterDesc}</div>${hitLines}${rocketNotes}${clearBtn}</div>`;
+    }
+
+    /* TODO 249: player characters (and vehicles) resist on their own cards; every caught NPC is rolled by
+     * ONE GM click (`sr-blast-npc-btn` → `handleBlastBatch`) onto one summary card. Nothing is applied.
+     * TODO 250: the card names its blast and who it caught, so the marker can go once all have resisted. */
+    const caught = codes.map(t => ({ ...t, actor: actorFrom(t.actorId) })).filter(t => t.actor);
+    const { individual, batch } = state.aoeEffect
+      ? { individual: [], batch: [] }
+      : BlastBatch.split(caught, a => game.sr3e.SR3EQuery.isPlayerCharacter(a),
+          a => (a?.system?.driverActorId ? actorFrom(a.system.driverActorId) ?? null : null));
+    const blastKey = state.aoeEffect ? null : BlastBatch.key(resultRegionId, resultMarkerId);
+    const individualIds = individual.map(t => t.actorId);
+    const batchIds      = batch.map(t => t.actorId);
+    if (blastKey && BlastBatch.tracks({ individualIds, batchIds })) {
+      cardFlags = { blast: { key: blastKey, role: 'grenade', regionId: resultRegionId ?? null,
+        markerId: resultMarkerId ?? null, sceneId: canvas?.scene?.id ?? null, individualIds, batchIds } };
+    }
+    if (batch.length) {
+      const batchPayload = JSON.stringify({
+        blastKey,
+        attackerActorId: state.attackerActorId,
+        weaponItemId:    state.weaponItemId,
+        ammoType:        state.ammoType ?? null,
+        isStun,
+        attackHits:      successes,
+        targets:         batch.map(t => ({ actorId: t.actorId, name: t.actor.name, power: t.power,
+          level: t.level, baseLevel: t.baseLevel ?? t.level, ammoType: t.ammoType })),
+      }).replace(/'/g, '&#39;');
+      postRollHtml += `<div class="sr-soak-action"><button class="sr-blast-npc-btn" data-payload='${batchPayload}'
+        title="Rolls every GM-side NPC's and drone's Damage Resistance Test at once and lists the results on one card — nothing is applied">💥 GM: Resist for the ${batch.length} NPC${batch.length !== 1 ? 's' : ''}${batch.some(t => BlastBatch.isDrone(t.actor)) ? ' and drones' : ''} in the blast (${batch.map(t => t.actor.name).join(', ')})</button></div>`;
+    }
+
+    for (const t of individual) {
+      const tActor = t.actor;
+      const soakCtx = JSON.stringify({
+        attackerActorId: state.attackerActorId,
+        targetActorId:   t.actorId,
+        weaponItemId:    state.weaponItemId,
+        isMelee:         false,
+        ammoType:        t.ammoType ?? state.ammoType ?? null,   // flechette rules for an AP grenade (TODO 156); AV vs a vehicle
+        stagedPower:     t.power,
+        stagedLevel:     t.level,
+        isStun,
+        rawDamage:       `${t.power}${t.level}`,
+        // p.119 compares the thrower's successes with the target's total — TODO 165.
+        net:             { attackHits: successes, basePower: t.power, baseLevel: t.baseLevel ?? t.level },
+        blastKey,                                 // the soak card names its blast (TODO 250)
+      }).replace(/'/g, '&#39;');
+      postRollHtml += `<div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${tActor.name}: Resist Damage (${t.power}${t.level})</button></div>`;
+    }
+
+    stagingHtml += optionalNote;
+    return { stagingHtml, postRollHtml, cardFlags, afterCard };
+  }
+
+  /** The thrower's place in the fight's queue → when the grenade goes off (`GrenadeTiming.when`). */
+  static _grenadeTiming(attackerRef, impact) {
+    const actor = actorFrom(attackerRef);
+    const combat = game.combat?.started ? game.combat : null;
+    const cbt = actor && combat ? combat.combatants.find(c => actor.isToken ? c.tokenId === actor.token?.id : c.actorId === actor.id) : null;
+    const flags = combat?.flags?.The2ndChumming3e ?? {};
+    return GrenadeTiming.when({ queue: flags.queue ?? [], index: flags.queueIndex ?? 0, thrower: cbt?.id ?? null, impact });
+  }
+
+  /** 💥 The GM's Detonate button (TODO 373): resolve the held blast and post it as its own card. */
+  static async detonateGrenade(info) {
+    const r = await SR3EActor._resolveBlast(info);
+    const actor = actorFrom(info.attackerActorId);
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      ...(r.cardFlags ? { flags: { 'The2ndChumming3e': r.cardFlags } } : {}),
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">💥 The grenade goes off</div>${r.stagingHtml}${r.postRollHtml}</div>`,
+      style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+    });
+    for (const step of r.afterCard) await step();
+  }
+
+  /**
    * 💥 GM: Resist for the NPCs in the blast. Returns false when cancelled (the button is handed back).
    * @param {string} messageId  the grenade card
    * @param {object} p          the button's payload
@@ -5665,6 +5780,7 @@ _prepareCharacter(sys, attr) {
     'miji.eccm':       ['SR3EMIJI', '_eccmRolled'],
     'miji.footprint':  ['SR3EMIJI', '_footprintRolled'],
     quickDraw:         ['SR3EItem', '_quickDrawRolled'],   // TODO 47 — Reaction (4), p.107
+    standUp:           ['SR3EActor', '_standUpRolled'],   // TODO 373 — Willpower (2), p.106
     purchaseSourced:   ['SR3EPurchase', 'onSourced'],       // TODO 82 — Etiquette vs Availability, p.272
     riggerDisorient:   ['SR3EActor', '_riggerDisorientOutcome'], // TODO 198 — Willpower (4), p.156
     shockStun:         ['SR3EActor', '_shockStunOutcome'],       // Body or Willpower (4) vs a shock weapon, p.124-125
@@ -5834,6 +5950,46 @@ _prepareCharacter(sys, attr) {
   static runFollowUp(followUp, dice) {
     return SR3EActor._registryFn(SR3EActor.FOLLOW_UPS[followUp?.kind], `follow-up '${followUp?.kind}'`)(
       followUp.ctx, SR3EActor.diceResult(dice));
+  }
+
+  /**
+   * Change Position · SR3 p.106 (TODO 373): a Simple Action to stand up or lie down. A wounded character
+   * standing up makes a Willpower (2) Test with injury modifiers on the TN; the success is offered, not
+   * applied. Lying down, or standing unhurt, needs no test.
+   */
+  static async changePosition(actor) {
+    if (!actor) return;
+    const down = actor.statuses?.has('prone') === true;
+    const change = Movement.positionChange(down, actor.system);
+    game.sr3e.SR3EActionLedger?.begin(actor);
+    await game.sr3e.SR3EActionLedger?.charge(actor, 'changePosition', change.standing ? 'Stand up' : 'Go prone');
+    if (!change.test) {
+      await actor.toggleStatusEffect('prone', { active: !change.standing });
+      return;
+    }
+    const tn = change.tn + SR3EActor.woundTN(actor) + SR3EActor.standingTN(actor);
+    const will = actor.system.attributes?.willpower?.value ?? actor.system.attributes?.willpower?.base ?? 1;
+    await SR3EActor.rollThen(actor, will, tn, {
+      label: `🧍 ${actor.name} — Stand up, Willpower (${tn})`,
+      followUp: { kind: 'standUp', ctx: { actorId: actorRef(actor), tn } },
+    });
+  }
+
+  static async _standUpRolled(ctx, res) {
+    const actor = actorFrom(ctx.actorId);
+    if (!actor) return;
+    const ok = (res?.successes ?? 0) > 0;
+    const pay = JSON.stringify({ actorId: actorRef(actor) }).replace(/'/g, '&#39;');
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `<div class="sr-roll-card">
+        <div class="sr-roll-header">🧍 ${actor.name} — Stand up</div>
+        <div class="sr-roll-result" style="color:var(${ok ? '--sr-green' : '--sr-red'})">${res?.successes ?? 0} success${res?.successes === 1 ? '' : 'es'} vs ${ctx.tn} —
+          ${ok ? 'on their feet.' : 'still down (SR3 p.106).'}</div>
+        ${ok ? `<div class="sr-soak-action"><button type="button" class="sr-stand-btn" data-payload='${pay}'>🧍 Clear Prone</button></div>` : ''}
+      </div>`,
+      style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+    });
   }
 
   /**
@@ -6282,8 +6438,18 @@ _prepareCharacter(sys, attr) {
     const driverActor = actorFrom(ctx.driverActorId);
     const rollActor   = driverActor ?? actorFrom(ctx.vehicleActorId);
     if (!rollActor) { ui.notifications.warn('No driver/vehicle actor found for soak.'); return; }
-    const pool = ctx.soakPool ?? 4;
+    let   pool = ctx.soakPool ?? 4;
     const tn   = Math.max(2, ctx.power ?? 4);
+    // Dice over the vehicle's Body are a rigger's Control Pool (p.149): spent, and cut to what is left (TODO 373).
+    const body  = actorFrom(ctx.vehicleActorId)?.system?.attributes?.body?.base ?? 4;
+    const extra = Math.max(0, pool - body);
+    if (extra > 0 && (driverActor?.system?.derived?.controlPool ?? 0) > 0) {
+      const spent = await driverActor.spendControlPool(extra);
+      if (spent < extra) {
+        pool -= extra - spent;
+        ui.notifications.warn(`${driverActor.name}: only ${spent} of ${extra} Control Pool dice were left — rolling ${pool}.`);
+      }
+    }
     await rollActor.rollPool(pool, tn, `🛡 ${ctx.vehicleName}: Vehicle Soak`, {
       isVehicleSoakRoll:  true,
       vehicleSoakContext: ctx,
@@ -7512,6 +7678,8 @@ _prepareCharacter(sys, attr) {
       rawDamage:       payload.rawDamage,
       // Dodge hits that failed to beat the attack still count toward resisting.
       carriedSuccesses: payload.carriedSuccesses ?? 0,
+      // A vehicle that failed to dodge still has its hardened armour against the unaugmented Power (p.149).
+      hardenedPower:   payload.hardenedPower,
       // An elemental spell (p.183) — the soak card halves Impact for it (p.196).
       elemental:       payload.elemental === true || undefined,
       // A vehicle hit a person (p.148, TODO 189): resisted on Impact armour, and no Knockdown test is offered.
@@ -7546,6 +7714,7 @@ _prepareCharacter(sys, attr) {
     const { SR3EQuery, SR3EItem } = game.sr3e;
     const targetActor = actorFrom(ctx.targetActorId);
     if (!targetActor) return;
+    if (targetActor.type === 'vehicle') return SR3EActor._declareRiggerDodge(targetActor, ctx);
 
     const exchangeId = foundry.utils.randomID();
     const deciderId  = SR3EQuery.deciderFor(targetActor);
@@ -7598,6 +7767,58 @@ _prepareCharacter(sys, attr) {
     }
     // Declined, or nothing left to spend — straight to the Damage Resistance Test.
     return SR3EActor.postSoakCard(ctx.targetActorId, ctx);
+  }
+
+  /**
+   * The jumped-in rigger of a vehicle, or null: VCR control mode and a driver (SR3 p.149, TODO 373).
+   * `cap` is the Control Pool dice one dodge or soak may take.
+   */
+  static vehicleRigger(vehicle) {
+    if (vehicle?.type !== 'vehicle' || vehicle.system?.controlMode !== 'vcr') return null;
+    const id     = vehicle.system.driverActorId?.trim();
+    const driver = id ? actorFrom(id) : null;
+    if (!driver) return null;
+    driver.prepareDerivedData();
+    const active    = driver.system.activeVCRItemId;
+    const vcr       = vcrLevelOf((active && driver.items.get(active)) || CyberCapacity.findVcr(driver.items));
+    const available = driver.system.derived?.availableControlPool ?? 0;
+    const skill     = Rigging.drivingSkillDice(driver.items, vehicle.system.vehicleType);
+    return { driver, vcr, available, skill, cap: Rigging.vehicleTestCap(available, skill) };
+  }
+
+  /** The rigger's Dodge Test TN against this attack: Handling with Driving and Dodge modifiers (p.149). */
+  static riggerDodgeTN(vehicle, rigger, { burstRounds = 0, shotgunSpread = 0 } = {}) {
+    const level = SR3EActor.vehicleDamageLevel(vehicle.system.damage?.value ?? 0,
+      vehicle.system.derived?.damageMax ?? ((vehicle.system.attributes?.body?.base ?? 4) * 2));
+    return Rigging.vehicleDodge({
+      handling:  OffRoad.handling(vehicle),
+      vcrLevel:  rigger.vcr,
+      burstRounds, shotgunSpread,
+      woundMod:  rigger.driver.system.woundMod ?? 0,
+      extra:     SR3EActor.vehicleDamageModifiers(level).tn
+               + SR3EActor.standingTN(rigger.driver) + SR3EActor.stunnedTN(rigger.driver),
+    });
+  }
+
+  /** A vehicle's dodge: its rigger is asked, spends Control Pool and rolls; else it resists. */
+  static async _declareRiggerDodge(vehicle, ctx) {
+    const { SR3EQuery } = game.sr3e;
+    const rigger = SR3EActor.vehicleRigger(vehicle);
+    if (!(rigger?.cap > 0)) return SR3EActor.postSoakCard(ctx.targetActorId, ctx);
+    const declared = await SR3EQuery.ask(SR3EQuery.deciderFor(rigger.driver), 'sr3e.dodge.declare', {
+      exchangeId:      foundry.utils.randomID(),
+      defenderUuid:    vehicle.uuid,
+      attackerName:    ctx.attackerName ?? 'The attacker',
+      weaponName:      ctx.rawDamage ?? 'the attack',
+      attackSuccesses: ctx.attackSuccesses ?? 0,
+      burstRounds:     ctx.burstRounds   ?? 0,
+      shotgunSpread:   ctx.shotgunSpread ?? 0,
+    }, { fallback: { dice: 0 } });
+    const wanted    = Math.min(Math.max(0, declared?.dice ?? 0), rigger.cap);
+    const committed = wanted > 0 ? await rigger.driver.spendControlPool(wanted) : 0;
+    if (committed <= 0) return SR3EActor.postSoakCard(ctx.targetActorId, ctx);
+    return SR3EActor._rollDodge(vehicle, committed,
+      { ...ctx, committedDodgeDice: committed, dodgeTN: declared?.dodgeTN });
   }
 
   /**
@@ -9753,11 +9974,17 @@ _prepareCharacter(sys, attr) {
       drugs:         SR3EActor.drugTN(targetActor),
       stunned:       SR3EActor.stunnedTN(targetActor),
     };
-    const DODGE_TN  = SR3EActor.dodgeTN(tnOpts);
-    const tnParts   = SR3EActor.dodgeTNParts(tnOpts);
-    const label     = tnParts.length
-      ? `🎯 ${targetActor.name} dodges — TN ${DODGE_TN} (4 ${tnParts.join(' ')})`
-      : `🎯 ${targetActor.name} dodges`;
+    // A vehicle: the rigger rolls, at its Handling (p.149, TODO 373); the TN is the one they confirmed.
+    const rigger    = targetActor.type === 'vehicle' ? SR3EActor.vehicleRigger(targetActor) : null;
+    const riggerTN  = rigger ? SR3EActor.riggerDodgeTN(targetActor, rigger, dodgeContext ?? {}) : null;
+    const roller    = rigger?.driver ?? targetActor;
+    const DODGE_TN  = riggerTN ? Math.max(2, Number(dodgeContext?.dodgeTN) || riggerTN.tn) : SR3EActor.dodgeTN(tnOpts);
+    const tnParts   = riggerTN ? riggerTN.parts : SR3EActor.dodgeTNParts(tnOpts);
+    const label     = riggerTN
+      ? `🎯 ${roller.name} dodges with ${targetActor.name} — TN ${DODGE_TN} (${tnParts.join(', ')})`
+      : tnParts.length
+        ? `🎯 ${targetActor.name} dodges — TN ${DODGE_TN} (4 ${tnParts.join(' ')})`
+        : `🎯 ${targetActor.name} dodges`;
 
     let dice, ones, glitch;
     if (physicalDice) {
@@ -9765,13 +9992,13 @@ _prepareCharacter(sys, attr) {
       if (successes === null) return;
       dice = SR3EActor._buildPhysicalDice(dodgeDice, successes); ones = 0; glitch = false;
     } else {
-      dice   = targetActor._rollWave(dodgeDice, DODGE_TN, true);
+      dice   = roller._rollWave(dodgeDice, DODGE_TN, true);
       ones   = dice.filter(d => d.isOne).length;
       glitch = SR3EActor.isRuleOfOne(ones, dodgeDice);
     }
 
-    await targetActor._postWaveCard({
-      actorId:           actorRef(targetActor),
+    await roller._postWaveCard({
+      actorId:           actorRef(roller),
       label,
       tn:                DODGE_TN,
       pool:              dodgeDice,
@@ -10126,7 +10353,7 @@ _prepareCharacter(sys, attr) {
     const { stagedPower, isStun } = payload;
     const trackLabel = isStun ? 'Stun' : 'Physical';
     const s = this._soakSetup(payload);
-    const { resistName, body, availPool, ballistic, impact, usesImpact, soakTN, stunnedNow,
+    const { resistName, body, availPool, controlCap, ballistic, impact, usesImpact, soakTN, stunnedNow,
       effStagedLevel, ammoNote, adeptArmorNotes } = s;
     const soakPayload = JSON.stringify(this._soakRollPayload(payload, s)).replace(/'/g, '&#39;');
     // A successful hit by a shock weapon also stuns (SR3 p.124-125): offered on the same card, rolled by the target.
@@ -10159,8 +10386,13 @@ _prepareCharacter(sys, attr) {
                    Soak with ${PoolBadge.html(availPool)}:
                    <input type="number" class="sr-soak-cp" value="0" min="0" max="${availPool}" style="width:55px"/>
                  </label>`
+              : controlCap > 0
+              ? `<label class="sr-soak-label" title="SR3 p.149: up to the rigger's Driving Skill">
+                   Soak with Control Pool (max ${controlCap}):
+                   <input type="number" class="sr-soak-ctl" value="0" min="0" max="${controlCap}" style="width:55px"/>
+                 </label>`
               : `<div class="sr-roll-meta" style="font-size:11px;color:var(--sr-amber)">
-                   No Combat Pool left to soak with.
+                   No ${this.type === 'vehicle' ? 'Control' : 'Combat'} Pool left to soak with.
                  </div>`}
             <label class="sr-soak-label">
               TN (Power ${stagedPower} − Armour${stunnedNow ? ' + 2 stunned' : ''}):
@@ -10216,6 +10448,8 @@ _prepareCharacter(sys, attr) {
     // which to increase his odds of survival." Showing 0 left is the trade being visible.
     // `noPools`: "Neither Combat nor Control Pool dice can be used for this test" (SR3 p.145, TODO 199).
     const availPool = (this.type === 'vehicle' || payload.noPools) ? 0 : (this.system.derived?.availableCombatPool ?? 0);
+    // A jumped-in rigger's Control Pool on the vehicle's Damage Resistance Test, up to Driving Skill (p.149, TODO 373).
+    const controlCap = payload.noPools ? 0 : (SR3EActor.vehicleRigger(this)?.cap ?? 0);
 
     // Worn armour plus implant armour (Bone Lacing, Dermal Sheath, Orthoskin — cumulative,
     // SR3 p.300 / M&M p.27-28, p.68). Vehicles use their Armor attribute. TODO 75.
@@ -10380,7 +10614,7 @@ _prepareCharacter(sys, attr) {
         adeptArmorNotes.push(`${p.sources.join(', ')}: ${p.label.replace('−', `−${p.value}`)} — if this attack is that kind (CC pp.52-53)`);
       }
     }
-    return { resistAttr, resistName, body, bodyOf, availPool, ballistic, impact, usesImpact, defaultArmor,
+    return { resistAttr, resistName, body, bodyOf, availPool, controlCap, ballistic, impact, usesImpact, defaultArmor,
       soakTN, stunnedNow, effStagedLevel, netBaseLevel, ammoNote, adeptArmorNotes, shockCode, impactWorn };
   }
 
@@ -10460,13 +10694,19 @@ _prepareCharacter(sys, attr) {
     actor.prepareDerivedData();
     const availCP = actor.system.derived?.availableCombatPool ?? 0;
     const useCP   = payload.noPools ? 0 : Math.min(wantCP, availCP);
-    const pool    = Math.max(1, body + useCP);
+    // A vehicle's soak takes its rigger's Control Pool instead (p.149).
+    const rigger  = payload.noPools ? null : SR3EActor.vehicleRigger(actor);
+    const wantCtl = Math.max(0, parseInt(card.querySelector('.sr-soak-ctl')?.value) || 0);
+    const useCtl  = Math.min(wantCtl, rigger?.cap ?? 0);
+    const pool    = Math.max(1, body + useCP + useCtl);
     const attrName = payload.resistAttr === 'willpower' ? 'Willpower' : 'Body';
 
     const effectiveTN = Math.max(2, tn);
     const label       = useCP > 0
       ? `🛡 ${actor.name} resists (${body} ${attrName} + ${useCP} Combat Pool)`
-      : `🛡 ${actor.name} resists`;
+      : useCtl > 0
+        ? `🛡 ${actor.name} resists (${body} ${attrName} + ${useCtl} Control Pool)`
+        : `🛡 ${actor.name} resists`;
 
     let dice, ones, glitch;
     if (physicalDice) {
@@ -10492,6 +10732,8 @@ _prepareCharacter(sys, attr) {
           `the roll used ${pool}. Adjust by hand if needed.`);
       }
     }
+
+    if (useCtl > 0) await rigger.driver.spendControlPool(useCtl);
 
     await actor._postWaveCard({
       actorId:      payload.actorId,
@@ -11045,6 +11287,34 @@ _prepareCharacter(sys, attr) {
       return;
     }
     await this.update({ 'system.combatPoolSpent': 0 });
+  }
+
+  /**
+   * Spend Control Pool dice (TODO 373), clamped to what is left — like `spendCombatPool`, on the RIGGER.
+   * @returns {Promise<number>} what was actually taken
+   */
+  async spendControlPool(amount) {
+    if (!game.users.activeGM?.isSelf) {
+      const { spent } = await game.sr3e.SR3EQuery.asGM('sr3e.pool.spend',
+        { uuid: this.uuid, pool: 'control', n: amount });
+      return spent;
+    }
+    return game.sr3e.SR3EQueue.run(this.uuid, async () => {
+      const available = this.system.derived?.availableControlPool ?? 0;
+      const spend     = Math.min(amount, available);
+      if (spend > 0) {
+        await this.update({ 'system.controlPoolSpent': (this.system.controlPoolSpent ?? 0) + spend });
+      }
+      return spend;
+    });
+  }
+
+  async refreshControlPool() {
+    if (!game.users.activeGM?.isSelf) {
+      await game.sr3e.SR3EQuery.asGM('sr3e.pool.refresh', { uuid: this.uuid, pool: 'control' });
+      return;
+    }
+    await this.update({ 'system.controlPoolSpent': 0 });
   }
 
   /**
@@ -11676,8 +11946,12 @@ _prepareCharacter(sys, attr) {
         // "treated like normal ranged attacks" (p.183) — the net comparison. TODO 165.
         net:             { attackHits: attackSuccesses, basePower: sc.damageBase.power, baseLevel: sc.damageBase.level },
       };
-      // A vehicle does not dodge (the ranged flow's own rule) — straight to its resistance.
-      if (tActor.type === 'vehicle') return SR3EActor._soakButtonHtml(ctx);
+      // A vehicle dodges only for a jumped-in rigger with Control Pool left (p.149) — else straight to resistance.
+      if (tActor.type === 'vehicle') {
+        const rigger = SR3EActor.vehicleRigger(tActor);
+        if (!(rigger?.cap > 0)) return SR3EActor._soakButtonHtml(ctx);
+        ctx.actorId = actorRef(rigger.driver);
+      }
       const json = JSON.stringify(ctx).replace(/'/g, '&#39;');
       return `
       <div class="sr-soak-action">

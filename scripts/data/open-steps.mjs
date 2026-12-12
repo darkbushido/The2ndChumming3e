@@ -31,6 +31,8 @@ export const STEP_BUTTONS = {
   // A grenade's NPCs, rolled by the GM in one go (TODO 249). Records ITSELF: its dialog can be cancelled, and
   // its record names any NPC the GM sent to a card of its own (`data.separate`, scripts/data/blast-batch.mjs).
   'sr-blast-npc-btn':               { icon: '💥', label: 'Roll Damage Resistance for the NPCs in the blast', recordsItself: true },
+  // A held grenade (SR3 p.118, TODO 373): the GM sets it off when its Combat Phase comes.
+  'sr-detonate-btn':                { icon: '💣', label: 'The grenade goes off' },
   'sr-spell-soak-btn':              { icon: '🔮', label: 'Resist the spell' },
   'sr-spell-resist-roll-btn':       { icon: '🔮', label: 'Roll the Spell Resistance Test' },
   'sr-astral-soak-btn':             { icon: '✨', label: 'Resist astral damage' },

@@ -4,6 +4,9 @@ import { vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
 import { Geasa } from '../data/geasa.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Rigging } from '../data/rigging.mjs';
+import { AstralPerception } from '../data/astral-perception.mjs';
+import { LaserSight } from '../data/laser-sight.mjs';
+import { Movement } from '../data/movement.mjs';
 import { PrimaryDrone } from '../data/primary-drone.mjs';
 import { VehicleArmor } from '../data/vehicle-armor.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
@@ -502,10 +505,13 @@ export class SR3EItem extends Item {
     const defWound  = A.woundTN(targetActor) + A.gyroMeleeTN(targetActor);
     const atkSust   = A.standingTN(actor);
     const defSust   = A.standingTN(targetActor);
-    const baseAtkTN = Math.max(2, 4 + (atkInfo.defaultTnMod ?? 0) + (calledShot.tnMod ?? 0) + atkWound + atkSust);
-    const baseDefTN = Math.max(2, 4 + (defInfo.defaultTnMod ?? 0) + defWound + defSust);
+    const atkPerc   = AstralPerception.mundaneTN(actor.system);   // SR3 p.172 (TODO 373)
+    const defPerc   = AstralPerception.mundaneTN(targetActor.system);
+    const baseAtkTN = Math.max(2, 4 + (atkInfo.defaultTnMod ?? 0) + (calledShot.tnMod ?? 0) + atkWound + atkSust + atkPerc);
+    const baseDefTN = Math.max(2, 4 + (defInfo.defaultTnMod ?? 0) + defWound + defSust + defPerc);
     const woundNote = [atkWound && `${actor.name} wounded +${atkWound}`, defWound && `${targetActor.name} wounded +${defWound}`,
-      atkSust && `${actor.name}: ${A.standingNote(actor)}`, defSust && `${targetActor.name}: ${A.standingNote(targetActor)}`]
+      atkSust && `${actor.name}: ${A.standingNote(actor)}`, defSust && `${targetActor.name}: ${A.standingNote(targetActor)}`,
+      atkPerc && `${actor.name}: ${AstralPerception.note(actor.system)}`, defPerc && `${targetActor.name}: ${AstralPerception.note(targetActor.system)}`]
       .filter(Boolean).join(' · ');
 
     // Default election: the holder takes the bonus themselves.
@@ -1270,6 +1276,7 @@ export class SR3EItem extends Item {
     const pre = SR3EItem.throwPreTN({
       woundMod: actor.system.woundMod ?? 0,
       armorQTN: this._getDefaultAttribute() === 'quickness' ? (actor.system.derived?.armorQuicknessTN ?? 0) : 0,
+      perceiving: AstralPerception.mundaneTN(actor.system),
     });
     const launcher   = this.type === 'firearm' && MiniGrenade.isLauncher(this.system);
     // Rockets and missiles (SR3 p.120, TODO 233): the loaded round says which, and its warhead.
@@ -1387,6 +1394,10 @@ export class SR3EItem extends Item {
     options.aoeRadius        = placed.radius;          // blast radius (metres)
     options.aoeThrowerCenter = throwerCenter;          // for relative scatter direction
     options.aoeChunky        = weaponOpts.useSalsaGUI; // resolve confined space after scatter
+    // When and whether it goes off (SR3 p.118, p.282, TODO 373).
+    options.aoeImpact        = weaponOpts.onImpact === true;
+    options.aoeLauncher      = launcher;
+    options.aoeSafetyOff     = launcher && this.system.miniSafetyOff === true;
     options.aoeBlast         = round.blast ?? '';   // falloff per metre, read at resolution (TODO 150, 163)
     options.aoeEffect        = areaEffect ? { name: roundName, ...areaEffect } : null;   // no-damage area grenade (TODO 155)
     options.ammoType         = SR3EItem.flechetteAmmo(round);   // AP grenades: the flechette rules, p.119 (TODO 156)
@@ -1612,7 +1623,8 @@ export class SR3EItem extends Item {
   // Sustained spells, +2 each on all tests (p.178) — pre-applied with the wound modifier, so
   // `rollPool` is told to skip both.
   const sustainTN    = game.sr3e.SR3EActor.standingTN(actor);
-  const extraTNMod   = recoilTNMod + (fireModeResult?.additionalTNPenalty ?? 0) + woundPenalty + armorQTN + sustainTN + (shot?.tn ?? 0);
+  const perceiveTN   = AstralPerception.mundaneTN(actor.system);   // SR3 p.172 (TODO 373)
+  const extraTNMod   = recoilTNMod + (fireModeResult?.additionalTNPenalty ?? 0) + woundPenalty + armorQTN + sustainTN + (shot?.tn ?? 0) + perceiveTN;
   const tnBreakdownParts = [];
   if (recoilTNMod)                           tnBreakdownParts.push(`Recoil +${recoilTNMod}`);
   if (gyro.used)                             tnBreakdownParts.push(`Gyro −${gyro.used} of recoil (up to ${gyro.left} off movement too)`);
@@ -1621,6 +1633,7 @@ export class SR3EItem extends Item {
   if (minRangeWarning)                       tnBreakdownParts.push(`⚠ ${minRangeWarning}`);
   if (armorQTN > 0)                          tnBreakdownParts.push(`Layered armour +${armorQTN}`);
   if (sustainTN > 0)                         tnBreakdownParts.push(game.sr3e.SR3EActor.standingNote(actor));
+  if (perceiveTN > 0)                        tnBreakdownParts.push(AstralPerception.note(actor.system));
   if (shot?.spreads) tnBreakdownParts.push(`Shot spread −${shot.spreads} (choke ${shot.choke}, ${shot.spreads + 1} m wide; Power −${shot.spreads}, their Dodge +${shot.spreads})`);
   if (shot) tnBreakdownParts.push('Shot: everyone in the spread is a valid target, and each gets +1 Damage Resistance die per other target in front of them (p.117 — GM)');
   // Tracer TN bonus is conditional (beyond Short range, non-smartgun) so it is shown
@@ -1671,6 +1684,7 @@ export class SR3EItem extends Item {
     recoil:       recoilCtx,
     // Smoke on the map (TODO 164): offered to the window as a preselected Visibility Table row, never forced.
     smoke:        await game.sr3e.SR3EActor.smokeOffer(actor, [targetActor]).catch(() => null),
+    distance:     rangeInfo?.distance ?? null,   // the laser sight's 50 m limit (SR3 p.112, TODO 373)
     // The map's vision modes and the light on the target (TODO 325): pre-selections, never forced.
     sight:        game.sr3e.SR3ESenses?.attackSight?.(actor, targetActor) ?? null,
   }, { timeout: 300_000 });
@@ -1687,6 +1701,7 @@ export class SR3EItem extends Item {
   // how much, and the table asks the GM why.
   const _gmSit = Math.trunc(Number(negotiation?.situational) || 0);
   if (_gmSit) tnBreakdownParts.push(`GM situational modifier ${_gmSit > 0 ? '+' : ''}${_gmSit}`);
+  if (negotiation?.movementNote) tnBreakdownParts.push(negotiation.movementNote);   // no GM window (TODO 373)
 
   const weaponOpts = await SR3EItem._promptWeaponRollOptions(targetActor, rawDamage, actor, extraTNMod,
     tnBreakdownParts.length ? tnBreakdownParts.join(' | ') : null, rangeInfo, calledShotAllowed,
@@ -1929,6 +1944,7 @@ export class SR3EItem extends Item {
     let   poolLabel     = '';
     let   pilotWoundMod = 0;
     let   pilotSustain  = 0;
+    let   pilotPerceive = 0;
     let   gunneryDefaulting   = false;
     let   gunneryDefTnMod     = 0;
     let   gunneryDefAllowPool = false;
@@ -1976,6 +1992,7 @@ export class SR3EItem extends Item {
       // TN has to carry the pilot's.
       pilotWoundMod = game.sr3e.SR3EActor.woundTN(pilotActor);
       pilotSustain  = game.sr3e.SR3EActor.standingTN(pilotActor);   // p.178 spells + M&M p.110 drugs, all tests
+      pilotPerceive = AstralPerception.mundaneTN(pilotActor.system);   // SR3 p.172 (TODO 373)
 
       if (vcrMode) {
         const activeVCRId = pilotActor.system.activeVCRItemId ?? '';
@@ -1998,7 +2015,9 @@ export class SR3EItem extends Item {
     let controlPoolMax = 0;
     if (vcrMode && pilotActor) {
       const reactionBase = pilotActor.system.attributes?.reaction?.base ?? 0;
-      controlPoolMax = Rigging.controlPoolDice(Rigging.controlPool(reactionBase, vcrLevel), pool);
+      // Only what is left this Combat Turn (TODO 373).
+      controlPoolMax = Rigging.controlPoolDice(Math.min(Rigging.controlPool(reactionBase, vcrLevel),
+        pilotActor.system.derived?.availableControlPool ?? 0), pool);
     }
     // No pool dice allowed when defaulting to an attribute.
     if (gunneryDefaulting) controlPoolMax = Math.min(controlPoolMax, gunneryDefPoolCap);
@@ -2031,10 +2050,20 @@ export class SR3EItem extends Item {
       }
     }
 
+    // Charge the Control Pool too and roll what was actually deducted (TODO 373).
+    let controlDice = 0;
+    if (controlPoolMax > 0 && pilotActor && weaponOpts.controlPool > 0) {
+      controlDice = await pilotActor.spendControlPool(Math.min(weaponOpts.controlPool, controlPoolMax));
+      if (controlDice < weaponOpts.controlPool) {
+        ui.notifications.warn(`${pilotActor.name}: only ${controlDice} of ${weaponOpts.controlPool} Control Pool dice were available.`);
+      }
+    }
+
     // Sensor-enhanced gunnery adds half the Sensor Rating (round down) as DICE · SR3 p.152.
-    const finalPool = Math.max(1, pool + weaponOpts.controlPool + combatDice + (weaponOpts.sensorDice ?? 0));
-    const tn        = weaponOpts.tn + gunneryDefTnMod + pilotWoundMod + pilotSustain;   // defaulting + the gunner's wounds and spells
-    const cpNote    = (weaponOpts.controlPool > 0 ? ` + CP${weaponOpts.controlPool}` : '')
+    const finalPool = Math.max(1, pool + controlDice + combatDice + (weaponOpts.sensorDice ?? 0));
+    const tn        = weaponOpts.tn + gunneryDefTnMod + pilotWoundMod + pilotSustain + pilotPerceive;   // defaulting + the gunner's wounds, spells and astral sight
+    const cpNote    = (controlDice > 0 ? ` + CP${controlDice}` : '')
+                    + (pilotPerceive > 0 ? ` (perceiving +${pilotPerceive})` : '')
                     + (combatDice > 0 ? ` + Combat Pool ${combatDice}` : '')
                     + (weaponOpts.sensorDice > 0 ? ` + Sensor ${weaponOpts.sensorDice}` : '');
     const woundNote = (pilotWoundMod > 0 ? ` (${pilotActor.name} wounded +${pilotWoundMod} TN)` : '')
@@ -2753,13 +2782,15 @@ export class SR3EItem extends Item {
    * @param {{woundMod?: number, armorQTN?: number}} o  woundMod is NEGATIVE, as everywhere
    * @returns {{mod: number, parts: string[]}}
    */
-  static throwPreTN({ woundMod = 0, armorQTN = 0 } = {}) {
+  static throwPreTN({ woundMod = 0, armorQTN = 0, perceiving = 0 } = {}) {
     const wound = Math.max(0, -Math.min(0, Number(woundMod) || 0));
     const armor = Math.max(0, Number(armorQTN) || 0);
     const parts = [];
     if (wound) parts.push(`Wound +${wound}`);
     if (armor) parts.push(`Layered armour +${armor}`);
-    return { mod: wound + armor, parts };
+    const perc = Math.max(0, Number(perceiving) || 0);
+    if (perc) parts.push(`Perceiving astrally +${perc}`);
+    return { mod: wound + armor + perc, parts };
   }
 
   static async _promptWeaponRollOptionsAoE(rawDamage, actor, opts = {}) {
@@ -2866,6 +2897,9 @@ export class SR3EItem extends Item {
             </label>
             <div style="font-size:11px;color:var(--sr-muted);margin-top:4px">Resolved after the throw &amp; scatter, in the Chunky Salsa tool, on whoever is actually caught in the blast.</div>
           </div>
+          ${!opts.launcher && !opts.rocket ? `<div style="margin-bottom:8px"><label style="display:flex;align-items:center;gap:8px">
+            <input type="checkbox" id="sr-impact"/> Set to explode on impact (SR3 p.282) — otherwise it goes off on your next Combat Phase (p.118)
+          </label></div>` : ''}
           <div style="color:var(--sr-muted);font-size:11px">Targets &amp; scatter are determined after you roll to throw. No dodge — those caught soak.</div>
         </div>
       `,
@@ -2887,6 +2921,7 @@ export class SR3EItem extends Item {
               grenadeType: el.querySelector('#sr-grenade-type')?.value ?? initType,
               useGuidance: el.querySelector('#sr-guidance')?.checked ?? false,
               useSalsaGUI: el.querySelector('#salsa-toggle')?.checked ?? false,
+              onImpact:    el.querySelector('#sr-impact')?.checked ?? false,
               // 🍀 { karmaHold, karmaDice, hooperNelson } — charged by rollPool (SR3 p.246).
               karma:       game.sr3e.SR3EActor.readKarmaRollRow(el),
             };
@@ -3502,6 +3537,8 @@ export class SR3EItem extends Item {
     // Target (`spellModifierGroups`, TODO 131). No Gear rows, nothing to guess.
     const groups  = opts.groups ?? mvpModifierGroups();
     const guessed = groups.some(g => g.key === 'gear') ? guessGearModifiers(ctx.attacker, ctx.weapon) : {};
+    // Declared movement (SR3 p.108, TODO 373) — ticked, the GM free to change it.
+    const moving = Movement.attackRows(ctx.attacker?.system?.movementMode, ctx.defender?.system?.movementMode);
     const baseTN  = Number(ctx.baseTN) || 4;
     // What the attacker's eyes are (TODO 99), and the row pre-selected from them (TODO 36).
     // No attacker resolved → no line and no pre-selection: Normal, as before.
@@ -3563,10 +3600,12 @@ export class SR3EItem extends Item {
           </div>`;
       }
 
-      const pre  = m.gear && guessed[m.key] ? 'checked' : '';
+      const declared = moving[m.key] === true;
+      const pre  = (m.gear && guessed[m.key]) || declared ? 'checked' : '';
       const sign = m.mod > 0 ? `+${m.mod}` : `${m.mod}`;
       const hint = m.gear && guessed[m.key]
-        ? ' <span style="color:var(--sr-gold);font-size:10px">detected</span>' : '';
+        ? ' <span style="color:var(--sr-gold);font-size:10px">detected</span>'
+        : declared ? ' <span style="color:var(--sr-gold);font-size:10px">declared</span>' : '';
       const note = m.note
         ? `<div style="font-size:10px;color:var(--sr-dim);margin-left:22px;line-height:1.25">${m.note}</div>`
         : '';
@@ -3578,6 +3617,7 @@ export class SR3EItem extends Item {
       return `<div class="sr-gm-modrow" style="break-inside:avoid">
           <label style="display:flex;align-items:center;gap:8px;padding:2px 0">${control}</label>
           ${note}
+          ${m.key === 'laserSight' ? '<div class="sr-gm-laser-note" style="font-size:10px;color:var(--sr-amber);margin-left:22px;line-height:1.25"></div>' : ''}
         </div>`;
     };
 
@@ -3709,6 +3749,15 @@ export class SR3EItem extends Item {
               : '';
           }
 
+          // A laser sight stops helping past 50 m and in mist, smoke, fog or rain (SR3 p.112, TODO 373) — a
+          // warning, the row stays the GM's.
+          const laserNote = el.querySelector('.sr-gm-laser-note');
+          if (laserNote) {
+            const ticked = el.querySelector('.sr-gm-mod[data-key="laserSight"]')?.checked;
+            const warn = ticked ? LaserSight.warnings({ distance: ctx.distance ?? null, condition: el.querySelector('.sr-gm-vis-cond')?.value ?? '' }) : [];
+            laserNote.textContent = warn.length ? `⚠ ${warn.join('; ')}` : '';
+          }
+
           // A worn gyro's remainder offsets the movement rows ticked (p.113, TODO 18).
           const gyroLeft = gyroEl ? Math.max(0, parseInt(gyroEl.value) || 0) : 0;
           const gyroOff = gyroOffset(state, gyroLeft);
@@ -3768,7 +3817,8 @@ export class SR3EItem extends Item {
    */
   static async _promptDodgeDeclaration(defender, attackerName, weaponName, opts = {}) {
     const NONE = { dice: 0, mode: 'dodge', parryTN: 0 };
-    if (defender.type === 'vehicle') return NONE;  // vehicles cannot dodge
+    // A vehicle dodges with its jumped-in rigger's Control Pool, at Handling (SR3 p.149, TODO 373).
+    if (defender.type === 'vehicle') return SR3EItem._promptRiggerDodge(defender, attackerName, weaponName, opts);
 
     // Full Defense: the reserve is already declared, so there is nothing to ask.
     // Read only — the announcement and the clear are the GM's job, after commit.
@@ -3915,6 +3965,42 @@ export class SR3EItem extends Item {
     game.sr3e.SR3EQuery.untrackDialog(opts.exchangeId);
     if (cancelled) return null;
     return { dice: dodgeDice, mode, parryTN: parryTNOut };
+  }
+
+  /** The rigger's dodge question: Control Pool dice and the TN, both editable. Null when cancelled. */
+  static async _promptRiggerDodge(vehicle, attackerName, weaponName, opts = {}) {
+    const SR3EActor = game.sr3e.SR3EActor;
+    const rigger = SR3EActor.vehicleRigger(vehicle);
+    if (!(rigger?.cap > 0)) return { dice: 0, mode: 'dodge', parryTN: 0 };
+    const { tn, parts } = SR3EActor.riggerDodgeTN(vehicle, rigger, opts);
+    let answer = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `${rigger.driver.name} — dodge with ${vehicle.name}` },
+      content: `
+        <p style="margin-bottom:8px">${attackerName} is attacking <strong>${vehicle.name}</strong>
+          with <strong>${weaponName}</strong> — <strong>${opts.attackSuccesses ?? 0}</strong> to beat.</p>
+        <p style="margin-bottom:8px;font-size:11px;color:var(--sr-muted)">
+          SR3 p.149: Control Pool instead of Combat Pool. TN ${parts.join(', ')}.
+          ${rigger.skill > 0 ? '' : '<br/>No skill for this vehicle — cap the dice by hand (p.85).'}
+        </p>
+        <label style="display:flex;align-items:center;gap:8px;margin-bottom:8px">Control Pool dice
+          <input type="number" id="rig-dice" value="0" min="0" max="${rigger.cap}" style="width:55px"/>
+          of ${rigger.cap} (0 = no dodge)</label>
+        <label style="display:flex;align-items:center;gap:8px">Target number
+          <input type="number" id="rig-tn" value="${tn}" min="2" max="30" style="width:55px"/></label>`,
+      buttons: [
+        { label: 'Confirm', action: 'confirm', default: true,
+          callback: (_e, _b, dialog) => {
+            const read = id => parseInt(dialog.element.querySelector(id)?.value) || 0;
+            answer = { dice: Math.min(Math.max(0, read('#rig-dice')), rigger.cap), mode: 'dodge', parryTN: 0,
+              dodgeTN: Math.max(2, read('#rig-tn') || tn) };
+          } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+      render: (_event, dialog) => game.sr3e.SR3EQuery.trackDialog(opts.exchangeId, dialog),
+    });
+    game.sr3e.SR3EQuery.untrackDialog(opts.exchangeId);
+    return answer;
   }
 
   /**

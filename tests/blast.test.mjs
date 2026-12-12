@@ -53,8 +53,8 @@ export async function run(t) {
   const actor = read('scripts/documents/SR3EActor.js');
   t.ok('the blast Power uses the grenade\'s own rate, not a flat -1/m',
     /Blast\.power\(basePower, h\.dist, perM\)/.test(actor) && !/Math\.max\(0, basePower - h\.dist\)/.test(actor));
-  t.is('the falloff is carried into the roll state at every site',
-    (actor.match(/aoeBlast:\s+(options|state)\.aoeBlast/g) ?? []).length, 3);
+  t.is('the falloff is carried into the roll state at every site (and into a held blast, TODO 373)',
+    (actor.match(/aoeBlast:\s+(options|state)\.aoeBlast/g) ?? []).length, 4);
   // TODO 159 — the Chunky Salsa calculator takes the same falloff, direct wave and rebounds alike.
   const sr3e = read('scripts/sr3e.js');
   t.ok('the confined-space calculator is handed the grenade\'s falloff', /falloff: Blast\.rate\(state\.aoeBlast\)/.test(actor));

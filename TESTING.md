@@ -4513,3 +4513,16 @@ Use a car with Handling 3, Off-road Handling 5, Speed 100, a driver with the Car
 6. Cast a Permanent spell (duration P) with successes: the cast card shows the base time for its Drain Level and the time with all successes set aside.
 7. Heal/Treat in Healing still shows the same base turns.
 
+## 136. 🏃 Movement, grenade timing and the rigger's dodge (TODO 373 — needs a FULL Foundry restart: new actor and item fields)
+
+Start a combat with a character, a wounded NPC, a vehicle with a VCR rigger (control mode VCR) and a grenade thrower.
+
+- [ ] Sheet: walk and run rates show by the Initiative block (a dwarf runs ×2). Declare **Running** on one and **Stationary** on another, then attack: the GM window has those rows ticked and marked "declared". The next Combat Turn clears the declaration.
+- [ ] **Go prone / Stand up** (sheet and token HUD): spends a Simple Action. A wounded character standing up rolls Willpower (2); a success offers the button that clears Prone.
+- [ ] Astral mode **Dual**: spends a Simple Action, and a firearm, Driving or Stealth test shows +2. Tick **Dual-natured by nature**: no +2. Spellcasting never takes it.
+- [ ] Laser sight at over 50 m, or in Heavy Smoke: the −1 stays ticked and a warning line shows.
+- [ ] Throw a grenade: the card says when it goes off and no soak cards appear until the GM presses **💥 Detonate**. Tick **explodes on impact**: it resolves at once. A player sees the button disabled.
+- [ ] Launch a mini-grenade at under 5 m: the card says it did not arm, with a GM override. Tick **safety disabled** on the launcher: it arms.
+- [ ] System settings → optional grenade damage rule on: the detonation rolls half the Power (rounded up) against TN 4 to stage.
+- [ ] Shoot the rigger's vehicle: the rigger (not the GM's vehicle) is offered a dodge at the Handling, with Control Pool capped at the driving skill. Fail it: the soak card takes the carried hits and offers the rest of the Control Pool. The pool shows as spent on the rigger and refreshes next turn.
+- [ ] Gunnery, a Driving Test with the VCR, a chase Driver Points roll and a ram soak each spend the same pool.

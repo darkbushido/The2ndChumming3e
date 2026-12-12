@@ -130,6 +130,11 @@ const ADEPTLEVELS = { module: '../scripts/data/adept-levels.mjs', klass: 'AdeptL
 const INITASTRAL = { module: '../scripts/data/initiate-astral.mjs', klass: 'InitiateAstral' };
 const INITIATION = { module: '../scripts/data/initiation.mjs', klass: 'Initiation' };
 const GEASA = { module: '../scripts/data/geasa.mjs', klass: 'Geasa' };
+const MOVE_M = { module: '../scripts/data/movement.mjs', klass: 'Movement' };
+const PERCEIVE_M = { module: '../scripts/data/astral-perception.mjs', klass: 'AstralPerception' };
+const NADE_M = { module: '../scripts/data/grenade-timing.mjs', klass: 'GrenadeTiming' };
+const LASER_M = { module: '../scripts/data/laser-sight.mjs', klass: 'LaserSight' };
+const RIG_M = { module: '../scripts/data/rigging.mjs', klass: 'Rigging' };
 const MISFIRE = { module: '../scripts/data/misfire.mjs', klass: 'Misfire' };
 const COLLISIONS = { module: '../scripts/data/collisions.mjs', klass: 'Collisions' };
 const VTHREAT = { module: '../scripts/data/visible-threat.mjs', klass: 'VisibleThreat' };
@@ -6334,6 +6339,57 @@ export const MUTANTS = [
     ...GEASA, method: 'appliesToCategory',
     was:    'the broken-geas penalty on every skill, not only Magical Skills (MitS p.33)',
     impl:   () => true,
+  },
+
+  {
+    id: 'dwarf-runs-times-three', suite: 'combat-remainder', ...MOVE_M, method: 'runMultiplier',
+    was: 'every metatype running at ×3; SR3 p.108: a dwarf runs at ×2',
+    impl: () => 3,
+  },
+  {
+    id: 'standing-up-never-tests', suite: 'combat-remainder', ...MOVE_M, method: 'positionChange',
+    was: 'no Willpower (2) Test for a wounded character standing up (SR3 p.106)',
+    impl: prone => ({ standing: prone === true, test: false, tn: 2 }),
+  },
+  {
+    id: 'perceiving-costs-nothing', suite: 'combat-remainder', ...PERCEIVE_M, method: 'mundaneTN',
+    was: 'no +2 on mundane tasks while perceiving (SR3 p.172)',
+    impl: () => 0,
+  },
+  {
+    id: 'mini-grenade-always-arms', suite: 'combat-remainder', ...NADE_M, method: 'armed',
+    was: 'a launched mini-grenade bursting inside 5 m (SR3 p.118)',
+    impl: () => true,
+  },
+  {
+    id: 'grenade-goes-off-at-once', suite: 'combat-remainder', ...NADE_M, method: 'when',
+    was: 'a thrown grenade resolving on the throw; SR3 p.118: the next Combat Phase',
+    impl: () => ({ hold: false, text: '' }),
+  },
+  {
+    id: 'optional-grenade-dice-round-down', suite: 'combat-remainder', ...NADE_M, method: 'optionalDice',
+    was: 'half the Power rounded down for the optional rule (SR3 p.119: rounded up)',
+    impl: power => Math.floor((Number(power) || 0) / 2),
+  },
+  {
+    id: 'laser-works-at-any-range', suite: 'combat-remainder', ...LASER_M, method: 'warnings',
+    was: 'the laser sight with no 50 m limit and no weather (SR3 p.112)',
+    impl: () => [],
+  },
+  {
+    id: 'control-pool-never-runs-out', suite: 'combat-remainder', ...RIG_M, method: 'availableControlPool',
+    was: 'the full Control Pool for every test in the turn; SR3 p.44: it is spent',
+    impl: total => Number(total) || 0,
+  },
+  {
+    id: 'rigger-dodges-at-four', suite: 'combat-remainder', ...RIG_M, method: 'vehicleDodge',
+    was: 'a vehicle dodge at the personal TN 4; SR3 p.149: the Handling',
+    impl: () => ({ tn: 4, parts: [] }),
+  },
+  {
+    id: 'rigger-dodge-ignores-driving-skill', suite: 'combat-remainder', ...RIG_M, method: 'vehicleTestCap',
+    was: 'unlimited Control Pool on a dodge or soak; SR3 p.149: up to Driving Skill',
+    impl: available => Number(available) || 0,
   },
 
 ];
