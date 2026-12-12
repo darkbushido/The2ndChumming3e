@@ -11202,3 +11202,16 @@ page cited (never rulebook text), copied to skills worlds already hold (migratio
 (`guides/rules/skills.md`). Number is provisional until merged.
 
 ---
+
+## 378. ✅ (commit f3a7345d) Magical groups and strictures — **split from 228, 2026-12-11**
+
+**MitS pp.61-65:** joining (3 Karma and the first month's dues), founding (two or more Awakened, 3 Karma each; a
+monthly roll to establish a link, TN 12 with modifiers, extra dice 3 Karma each), leaving (a Magic loss check after an
+oath), strictures (attendance, belief, deed, exclusive membership, exclusive ritual, fraternity, geas, obedience,
+sacrifice −1 to every Karma award, secrecy; group strictures), and breaking one (Magic against twice the grade sought,
+one success per stricture, at the next initiation). TODO 228 prices a group initiation (×2) but never asks which group.
+
+Built on branch `claude/jovial-carson-546959` (maintainer's design, 2026-12-12): a world list of groups edited in a GM
+window (`SR3EMagicGroups.js`, rules `data/magic-group.mjs`), joining and link tests, leaving with the Magic loss check,
+strictures and the breach test in the initiation dialog, Sacrifice pre-ticked on awards. Left as #430: finding a group,
+resources and dues, patrons. ⚠ No live client was available: TESTING.md §134 is unwalked (needs a full Foundry restart).
