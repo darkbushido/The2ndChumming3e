@@ -52,6 +52,10 @@ import { SR3ELegwork } from './SR3ELegwork.js';
 import { SR3EMIJI } from './SR3EMIJI.js';
 import { SR3EClocks } from './SR3EClocks.js';
 import { SR3EAstralDomains } from './SR3EAstralDomains.js';
+import { SR3EMagicGroups, groupList, recordBreach } from './SR3EMagicGroups.js';
+import { MagicGroups } from './data/magic-group.mjs';
+import { MagicLoss } from './data/magic-loss.mjs';
+import { SR3EInitiation } from './SR3EInitiation.js';
 import { SR3EVehicleDesigner } from './SR3EVehicleDesigner.js';
 import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
 import { SR3EOrders } from './SR3EOrders.js';
@@ -162,7 +166,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat };
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
@@ -440,6 +444,14 @@ Hooks.once('init', () => {
   SR3EOpenSteps.registerSettings();
   SR3EOpenSteps.registerHooks();
 
+  // Magical groups (MitS pp.62-65, TODO 378) — one shared record per group, edited by the GM's Magical Groups window.
+  game.settings.register('The2ndChumming3e', 'magicGroups', {
+    scope: 'world',
+    config: false,
+    type: Array,
+    default: [],
+  });
+
   game.settings.register('The2ndChumming3e', 'clocks', {
     scope: 'world',
     config: false,
@@ -452,6 +464,13 @@ Hooks.once('init', () => {
 
 // Threat Clocks live across all connected clients — re-render any open instance whenever
 // the GM edits the shared world-setting state.
+Hooks.on('updateSetting', setting => {
+  if (setting.key !== 'The2ndChumming3e.magicGroups') return;
+  SR3EMagicGroups.refresh();
+  // Members' Magic tabs list their group.
+  for (const app of foundry.applications.instances.values()) if (app.actor) app.render();
+});
+
 Hooks.on('updateSetting', setting => {
   if (setting.key !== 'The2ndChumming3e.clocks') return;
   SR3EClocks.refresh();
@@ -845,14 +864,22 @@ async function _openSessionRewardDialog() {
 
   // TODO 96 — nobody starts ticked (reported in play: the GM had to untick everyone not
   // involved). "All" is one click for the usual whole-party award.
-  const pcRows = allPCs.map(a => `
+  // Sacrifice (MitS p.63): a member of such a group gives 1 Karma up — pre-ticked, untick to keep it (a violation).
+  const groups = groupList();
+  const pcRows = allPCs.map(a => {
+    const sac = MagicGroups.sacrificeGroup(groups, actorRef(a));
+    return `
     <label style="display:flex;align-items:center;gap:8px;margin:3px 0;cursor:pointer;">
       <input type="checkbox" data-actor-id="${a.id}"/>
       <span>${a.name}</span>
       <span style="color:var(--sr-muted);font-size:11px">(${game.sr3e.SR3EActor.hasGoodKarma(a) ? `${a.system.karma ?? 0} karma` : 'no karma — NPC'} | ¥${(a.system.nuyen ?? 0).toLocaleString()})</span>
-    </label>`).join('');
+    </label>${sac ? `
+    <label style="display:block;margin:0 0 4px 26px;font-size:11px;cursor:pointer" title="Untick to let them keep the point — that breaks the stricture (MitS p.63).">
+      <input type="checkbox" data-sacrifice-id="${a.id}" checked/> Sacrifice −1 (${foundry.utils.escapeHTML(sac.name)})
+    </label>` : ''}`;
+  }).join('');
 
-  let karma = 0, nuyen = 0, gearNotes = '', selectedIds = [], proceed = false;
+  let karma = 0, nuyen = 0, gearNotes = '', selectedIds = [], proceed = false, gave = new Set(), kept = new Set();
 
   await foundry.applications.api.DialogV2.wait({
     window: { title: 'Session Rewards' },
@@ -891,6 +918,8 @@ async function _openSessionRewardDialog() {
           nuyen       = Math.max(0, parseInt(dialog.element.querySelector('#sr-nuyen-reward')?.value) || 0);
           gearNotes   = dialog.element.querySelector('#sr-gear-notes')?.value.trim() ?? '';
           selectedIds = [...dialog.element.querySelectorAll('[data-actor-id]:checked')].map(cb => cb.dataset.actorId);
+          gave = new Set([...dialog.element.querySelectorAll('[data-sacrifice-id]:checked')].map(cb => cb.dataset.sacrificeId));
+          kept = new Set([...dialog.element.querySelectorAll('[data-sacrifice-id]:not(:checked)')].map(cb => cb.dataset.sacrificeId));
         },
       },
       { label: 'Cancel', action: 'cancel' },
@@ -919,11 +948,14 @@ async function _openSessionRewardDialog() {
     const updates = {};
     if (karma && !game.sr3e.SR3EActor.hasGoodKarma(actor)) noKarma.push(actor.name);
     else if (karma) {
-      const r = game.sr3e.SR3EActor.karmaAward(actor.system.totalKarma ?? 0, karma, actor.system.metatype);
+      const award = gave.has(actor.id) ? MagicGroups.sacrificed(karma) : karma;
+      const sac = kept.has(actor.id) ? MagicGroups.sacrificeGroup(groups, actorRef(actor)) : null;
+      if (sac) await recordBreach(actor, sac.id, 'sacrifice', `kept the Karma from a ${karma}-point award`);
+      const r = game.sr3e.SR3EActor.karmaAward(actor.system.totalKarma ?? 0, award, actor.system.metatype);
       updates['system.karma']      = (actor.system.karma ?? 0) + r.goodKarma;
       updates['system.totalKarma'] = r.newTotal;
       if (r.poolGained) updates['system.karmaPool'] = (actor.system.karmaPool ?? 0) + r.poolGained;
-      split.push({ actor, name: actor.name, ...r });
+      split.push({ actor, name: actor.name, award, ...r });
     }
     if (nuyen)  updates['system.nuyen'] = (actor.system.nuyen ?? 0) + nuyen;
     // The ledger reads this reason (TODO 79) — every write is recorded either way, but a blank
@@ -931,7 +963,7 @@ async function _openSessionRewardDialog() {
     // What it added rides on the Total Karma line, for the GM's ↺ (TODO 267) — a karma award only: with no karma
     // there is no Total Karma line to carry it. Plain keys — Foundry expands dotted ones in update options.
     const sp = split.find(x => x.actor === actor);
-    const ledgerRevert = sp ? { award: { karma: sp.goodKarma, totalKarma: karma, karmaPool: sp.poolGained, nuyen } } : null;
+    const ledgerRevert = sp ? { award: { karma: sp.goodKarma, totalKarma: sp.award, karmaPool: sp.poolGained, nuyen } } : null;
     if (Object.keys(updates).length) await actor.update(updates, { ledgerReason: 'Session rewards', ledgerRevert });
   }
 
@@ -939,9 +971,10 @@ async function _openSessionRewardDialog() {
    * their Good Karma and the difference is otherwise invisible on the card. */
   const lines = targets.map(a => {
     const sp = split.find(x => x.actor === a);
+    const sacNote = sp && sp.award < karma ? ' (Sacrifice −1)' : '';
     return sp && sp.poolGained
-      ? `<li>${a.name} — ${sp.goodKarma} Good Karma, +${sp.poolGained} Karma Pool</li>`
-      : `<li>${a.name}</li>`;
+      ? `<li>${a.name} — ${sp.goodKarma} Good Karma, +${sp.poolGained} Karma Pool${sacNote}</li>`
+      : `<li>${a.name}${sacNote}</li>`;
   }).join('');
   const karmaLine = karma
     ? `<div><strong>Karma:</strong> +${karma}
@@ -2330,6 +2363,7 @@ Hooks.on('renderRollTableDirectory', (_app, html) => {
   mk('sr3e-chase-btn',   '🚗 Chase Scene',     () => game.sr3e.SR3EVehicleChase.open(), false);
   mk('sr3e-driving-btn', '🏎 Driving Test',    () => SR3EVehicleSheet.promptVehicleDrivingTest(), false);
   mk('sr3e-clocks-btn',  '🕐 Threat Clocks',   () => game.sr3e.SR3EClocks.open(), false);
+  mk('sr3e-groups-btn',  '🔮 Magical Groups',  () => SR3EMagicGroups.open(),       true);    // TODO 378
   mk('sr3e-heal-btn',    '🩹 Healing',         () => SR3EHealing.openPicker(),    false);
   // ⏱ The time toggle and 📦 what is waiting on it (TODO 288) — GM only; the label shows the mode.
   mk('sr3e-timemode-btn', SR3EOrders.toolLabels().mode,   () => SR3EOrders.toggle(), true);
@@ -3247,6 +3281,26 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       btn.disabled = true;
       // Cancelled → the button comes back (the claim is released by a reload only, so re-enable it here).
       if (!await game.sr3e.SR3ETraining.pay(p)) { btn.disabled = false; _usedButtons.delete(`${mid}|trainpay|${i}`); }
+    });
+  });
+
+  // 🔮 A sworn member who left or was expelled checks for Magic loss (MitS p.62, SR3 p.160) — the player's roll.
+  html.querySelectorAll('.sr-group-magicloss-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'grouploss', i)) return;
+    const p = _payload(btn);
+    if (!_isDecider(p)) return _denyBtn(btn, 'Only this character\'s player (or the GM) rolls the check.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'grouploss', i)) return;
+      const actor = actorFrom(p.actorId);
+      if (!actor) return;
+      const magic = actor.system.attributes?.magic?.value ?? 0;
+      const roll = await new Roll('2d6').evaluate();
+      const lost = MagicLoss.lost(roll.total, magic);
+      await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }),
+        flavor: `Magic loss check: 2D6 ${roll.total} vs Magic ${magic} — ${lost ? 'a point is lost (take a geas or not on the Magic tab\'s dialog)' : 'no loss'}` });
+      if (lost) await SR3EInitiation.losePoint(actor);
     });
   });
 

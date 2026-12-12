@@ -228,5 +228,12 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
 - Shedding at initiation raises the base by one and drops the geas (no new Magic); an **ordeal geas** sits on the new point
   (base unchanged, geas added) and can never be removed (MitS p.61). Learning rules and the adept limit (Centering, Divining,
   Masking only) are `Initiation.canLearn`.
-- Not built (TODO 378-381): technique mechanics, magical groups/strictures, adept geasa on powers, rolled ordeals.
+- **Magical groups** (TODO 378, MitS pp.62-65): rules `scripts/data/magic-group.mjs` (`MagicGroups`), window and tests
+  `scripts/SR3EMagicGroups.js`. A group is one record in world setting `magicGroups` (GM writes only; members by `actorRef`,
+  plus `others` with no sheet); broken strictures live on the member (`system.strictureBreaches`) so a player can record one.
+  Join TN = size − grade + 2 per ungeased lost point, halved (rounded up, not printed) on the retry; link TN 12 with the
+  modifiers of MitS p.65. A group initiation needs a **linked** group; a failed stricture test (TN 2 × grade sought, one success per
+  violation) stops it with **nothing spent** (maintainer's ruling). Sacrifice is pre-ticked −1 on Award Karma and Session
+  Rewards. Leaving a sworn group posts a Magic loss check button. ⚠ Offer, never apply.
+- Not built (TODO 379-381, 430): technique mechanics, adept geasa on powers, rolled ordeals; finding a group, resources, patrons.
 
