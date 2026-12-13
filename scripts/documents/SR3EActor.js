@@ -18,6 +18,7 @@ import { AreaEffect } from '../data/area-effect.mjs';
 import { MeleeProne } from '../data/melee-prone.mjs';
 import { OpenSteps, STEP_BUTTONS } from '../data/open-steps.mjs';
 import { SpellDefense } from '../data/spell-defense.mjs';
+import { Centering, Shielding, Reflecting } from '../data/metamagic.mjs';
 import { WillingTarget } from '../data/willing-target.mjs';
 import { AreaShape } from '../data/area-shape.mjs';
 import { RiggerShock, DISORIENT_MOD, DISORIENT_TN, DISORIENT_TURNS } from '../data/rigger-shock.mjs';
@@ -3109,6 +3110,7 @@ _prepareCharacter(sys, attr) {
         dispelContext:       options.dispelContext       ?? null,
         isConjuringRoll:     options.isConjuringRoll    ?? false,
         conjuringContext:    options.conjuringContext    ?? null,
+        centeringBonus:      options.centeringBonus      ?? 0,
         isAttributeBoostRoll: options.isAttributeBoostRoll ?? false,
         attributeBoostContext: options.attributeBoostContext ?? null,
         isBanishingRoll:     options.isBanishingRoll    ?? false,
@@ -3196,6 +3198,7 @@ _prepareCharacter(sys, attr) {
       dispelContext:         options.dispelContext         ?? null,
       isConjuringRoll:       options.isConjuringRoll       ?? false,
       conjuringContext:      options.conjuringContext      ?? null,
+      centeringBonus:        options.centeringBonus        ?? 0,
       isAttributeBoostRoll:  options.isAttributeBoostRoll  ?? false,
       attributeBoostContext: options.attributeBoostContext ?? null,
       isBanishingRoll:       options.isBanishingRoll       ?? false,
@@ -3757,6 +3760,7 @@ _prepareCharacter(sys, attr) {
     const successes     = state.physicalDice ? (state.physicalSuccesses ?? 0) : dice.filter(d => d.success).length;
     const explodingDice = state.physicalDice ? [] : dice.filter(d => d.needsExplosion);
     const allDone       = state.physicalDice || explodingDice.length === 0;
+    const centerBonus   = allDone && successes > 0 ? (state.centeringBonus ?? 0) : 0;   // MitS p.73
     // Steps that must land BELOW this wave card (a second roller's own wave card) — run after it posts.
     const afterCard     = [];
     // Flags for this card — a grenade card names its blast and who it caught (TODO 250).
@@ -4007,7 +4011,9 @@ _prepareCharacter(sys, attr) {
             ? successes
             : SR3EActor.hitsAgainst(dice, sc.targetTNs[id] + tnDelta);
         }
-        const bestHits = Math.max(successes, ...Object.values(hitsByTarget));
+        // Centering for success (MitS p.73): each 2 give 1, added to every target the Sorcery Test reached.
+        for (const id of Object.keys(hitsByTarget)) if (hitsByTarget[id] > 0) hitsByTarget[id] += centerBonus;
+        const bestHits = Math.max(successes + centerBonus, ...Object.values(hitsByTarget));
         sc.hitsByTarget = hitsByTarget;
         sc.castSuccesses = bestHits;
 
@@ -4017,10 +4023,11 @@ _prepareCharacter(sys, attr) {
           // SR3 opposed test: caster's successes are carried to each target's resistance
           // roll (Willpower/Body vs Force). Net successes there stage the base damage — no
           // pre-staging here, no soak afterwards. Preview the staging from the cast hits.
-          const previewStaged = SR3EItem.stageDamage(sc.damageBase, successes);
+          const withCentering = successes + centerBonus;
+          const previewStaged = SR3EItem.stageDamage(sc.damageBase, withCentering);
           const stagedStr     = `${previewStaged.power}${previewStaged.level}`;
-          const stages        = Math.floor(successes / 2);
-          const hitsTxt       = `${successes} hit${successes !== 1 ? 's' : ''}`;
+          const stages        = Math.floor(withCentering / 2);
+          const hitsTxt       = `${withCentering} hit${withCentering !== 1 ? 's' : ''}`;
           const stageLine     = stages > 0
             ? `${hitsTxt} stages up ×${stages}. <strong>${sc.rawDamage} → ${stagedStr}</strong>`
             : `${hitsTxt} — no stage up. <strong>${sc.rawDamage}</strong>`;
@@ -4098,7 +4105,7 @@ _prepareCharacter(sys, attr) {
           castGlitch: !!glitch,
         });
         const casterName = actorFrom(sc.attackerActorId)?.name ?? 'Caster';
-        postRollHtml += `
+        if (!sc.reflected) postRollHtml += `
           <div class="sr-soak-action">
             <button class="sr-drain-btn" data-payload='${drainPayload}'>
               ⚡ ${casterName}: Resist Drain
@@ -4106,7 +4113,7 @@ _prepareCharacter(sys, attr) {
           </div>`;
         // A Sustained or Permanent spell that took effect can be held (p.178) — OFFERED, never
         // automatic: sustaining costs +2 on every test, so it is the caster's choice.
-        if (bestHits > 0 && Sustaining.isSustainable(sc.duration)) {
+        if (!sc.reflected && bestHits > 0 && Sustaining.isSustainable(sc.duration)) {
           postRollHtml += SR3EActor.sustainOffer(sc);
           // Permanent · SR3 p.178 (TODO 229): the base time to hold it, by Drain Level — a note, never applied.
           if (PermanentSpell.isPermanent(sc.duration)) {
@@ -4187,27 +4194,30 @@ _prepareCharacter(sys, attr) {
         const conjurer = actorFrom(cc.conjurerActorId);
         const conjName = conjurer?.name ?? 'Conjurer';
 
+        const bound = successes + centerBonus;
         if (successes === 0) {
           stagingHtml = '<div class="sr-staging-result">🌀 Conjuring failed — no spirit appears. (Drain still applies.)</div>';
         } else {
           // SR3: straight Conjuring Test — each success = one service the spirit owes (no spirit resist).
           stagingHtml = `
             <div class="sr-staging-result">
-              🌀 <strong>${successes} success${successes !== 1 ? 'es' : ''}</strong> → ${cc.spiritLabel} [F${cc.force}] is bound for <strong>${successes} service${successes !== 1 ? 's' : ''}</strong>.
+              🌀 <strong>${bound} success${bound !== 1 ? 'es' : ''}</strong> → ${cc.spiritLabel} [F${cc.force}] is bound for <strong>${bound} service${bound !== 1 ? 's' : ''}</strong>.
             </div>`;
           const confirmPayload = JSON.stringify({
             conjurerActorId: cc.conjurerActorId,
             spiritTypeKey:   cc.spiritTypeKey,
             force:           cc.force,
-            services:        successes,
+            services:        bound,
             ...(cc.insectForm === 'flesh' ? { insectForm: 'flesh', hostRef: cc.hostRef ?? null, queenHelped: !!cc.queenHelped } : {}),
           }).replace(/'/g, '&#39;');
           postRollHtml += `
             <div class="sr-soak-action">
               <button class="sr-summon-confirm-btn" data-payload='${confirmPayload}'>
-                🌀 Confirm Summoning (${successes} service${successes !== 1 ? 's' : ''})
+                🌀 Confirm Summoning (${bound} service${bound !== 1 ? 's' : ''})
               </button>
             </div>`;
+          // Invoking (MitS p.75): the great form is a second test after an ordinary summoning.
+          postRollHtml += game.sr3e.SR3EMetamagic?.invokeButton(conjurer, cc) ?? '';
         }
 
         // Drain — always, even on failure. Level from the Force-vs-Charisma table (computed at
@@ -4218,6 +4228,7 @@ _prepareCharacter(sys, attr) {
           drainLevel:       cc.drainLevel ?? 'M',
           drainIsPhysical:  cc.drainIsPhysical,
           resistAttr:       'charisma',
+          centeringDrain:   cc.centeringDrain ?? 0,
           resistName:       'Charisma',
           bonusDice:        cc.heldBack ?? 0,
           drainNote:        'GM: add totem modifiers / spirit foci dice as applicable.',
@@ -4363,9 +4374,17 @@ _prepareCharacter(sys, attr) {
 
         stagingHtml = `
           <div class="sr-staging-result">
-            🛡 ${defenderName}: ${successes} defense hit${successes !== 1 ? 's' : ''}
+            ${sdc.reflect ? '🪞' : '🛡'} ${defenderName}: ${successes} ${sdc.reflect ? 'reflecting' : 'defense'} hit${successes !== 1 ? 's' : ''}
             — caster successes ${sdc.currentSuccesses} → <strong>${newSuccesses}</strong>
           </div>`;
+
+        // Reflecting (MitS p.78): beat the caster's successes and the spell comes back — offered to the reflector.
+        const back = sdc.reflect ? Reflecting.outcome(successes, sdc.currentSuccesses) : null;
+        if (back?.rebound) {
+          const reboundPayload = JSON.stringify({ reflectorActorId: actorRef(defender), net: back.net, sc: spell }).replace(/'/g, '&#39;');
+          stagingHtml += `<div class="sr-soak-action"><button class="sr-rebound-btn" data-payload='${reboundPayload}'>
+            🪞 ${defenderName}: throw ${spell.spellName} back — ${back.net} ${back.net === 1 ? 'die' : 'dice'} vs ${actorFrom(spell.attackerActorId)?.name ?? 'the caster'}</button></div>`;
+        }
 
         if (newSuccesses === 0) {
           stagingHtml += `<div class="sr-staging-result sr-soak-blocked">✨ Spell completely defended!</div>`;
@@ -4604,6 +4623,7 @@ _prepareCharacter(sys, attr) {
         dispelContext:      state.dispelContext       ?? null,
         isConjuringRoll:    state.isConjuringRoll     ?? false,
         conjuringContext:   state.conjuringContext    ?? null,
+        centeringBonus:     state.centeringBonus      ?? 0,
         isAttributeBoostRoll:  state.isAttributeBoostRoll  ?? false,
         attributeBoostContext: state.attributeBoostContext ?? null,
         isBanishingRoll:    state.isBanishingRoll     ?? false,
@@ -4803,7 +4823,8 @@ _prepareCharacter(sys, attr) {
       const STAGES = ['L', 'M', 'S', 'D'];
       let idx      = STAGES.indexOf(dp.drainLevel);
       const origIdx = idx;
-      let remaining = successes;
+      const centered = Centering.drainBonus(dp.centeringDrain, successes);
+      let remaining = successes + centered;
       while (remaining >= 2 && idx >= 0) { remaining -= 2; idx--; }
       const trackLabel = dp.drainIsPhysical ? 'Physical' : 'Stun';
       if (idx < 0) {
@@ -4811,6 +4832,7 @@ _prepareCharacter(sys, attr) {
       } else {
         const finalLevel = STAGES[idx];
         const unchanged  = idx === origIdx;
+        if (centered) drainResultHtml = `<div class="sr-roll-meta">🧘 +${centered} from Centering</div>`;
         const resultLine = unchanged
           ? `${successes} hit${successes !== 1 ? 's' : ''} — drain unchanged: <strong>${finalLevel} ${trackLabel}</strong>`
           : `${successes} hit${successes !== 1 ? 's' : ''} — <strong>${dp.drainLevel} ${trackLabel}</strong> staged down to <strong>${finalLevel} ${trackLabel}</strong>`;
@@ -4818,7 +4840,7 @@ _prepareCharacter(sys, attr) {
         const drainTrack   = dp.drainIsPhysical ? 'physical' : 'stun';
         const drainActorName = actorFrom(dp.actorId)?.name ?? 'Caster';
         const drainAssignPayload = JSON.stringify({ actorId: dp.actorId, track: drainTrack, boxes: drainBoxes }).replace(/'/g, '&#39;');
-        drainResultHtml = `
+        drainResultHtml += `
           <div class="sr-soak-result">⚡ ${resultLine}</div>
           <div class="sr-soak-action">
             <button class="sr-assign-damage-btn" data-payload='${drainAssignPayload}'>
@@ -4883,6 +4905,7 @@ _prepareCharacter(sys, attr) {
           <div class="sr-roll-meta">${waveMeta}</div>
           <div class="sr-roll-dice">${diceHtml}</div>
           ${resultHtml}
+          ${centerBonus && !state.isSpellRoll && !state.isConjuringRoll ? `<div class="sr-staging-result">🧘 +${centerBonus} from Centering → <strong>${successes + centerBonus}</strong> successes (MitS p.73)</div>` : ''}
           ${fdDodgeHtml}
         ${dodgeResultHtml}
           ${soakResultHtml}
@@ -5784,6 +5807,7 @@ _prepareCharacter(sys, attr) {
     cybercombat:    ['SR3EActor', '_postCCResult'],
     miji:           ['SR3EMIJI',  '_postMIJIOpposed'],
     'ward-fool':    ['SR3EWard',  '_postFoolResult'],
+    masking:        ['SR3EMetamagic', '_postMasking'],   // TODO 379
     'ortho-system': ['SR3EActor', '_postOrthoSystemResult'],
     'ortho-ic':     ['SR3EActor', '_postOrthoICAttackResult'],
     'ortho-tar':    ['SR3ETarIC', 'onOpposed'],   // TODO 372 — Tar Baby / Tar Pit, SR3 p.228
@@ -5798,6 +5822,11 @@ _prepareCharacter(sys, attr) {
    */
   static FOLLOW_UPS = {
     banish:           ['SR3EActor', '_postBanishFollowUp'],
+    centered:          ['SR3EMetamagic', '_centered'],      // TODO 379 — Centering rolled first (MitS p.73)
+    quickenHold:       ['SR3EMetamagic', '_holdRolled'],
+    invoke:            ['SR3EMetamagic', '_invoked'],
+    maskingAlone:      ['SR3EMetamagic', '_maskingAlone'],
+    cleanse:           ['SR3EMetamagic', '_cleansed'],
     'miji.infiltrate': ['SR3EMIJI', '_infiltrationRolled'],
     'miji.detect':     ['SR3EMIJI', '_detectRolled'],
     'miji.ivis':       ['SR3EMIJI', '_ivisRolled'],
@@ -11597,6 +11626,47 @@ _prepareCharacter(sys, attr) {
     });
   }
 
+  /** Shielding dice and who they cover — a fresh declaration, so absolute (MitS p.79, TODO 379). */
+  async setShielding(dice, subjects) {
+    const changes = { 'system.shieldingDice': Math.max(0, dice), 'system.shieldingSubjects': [...subjects] };
+    if (!game.users.activeGM?.isSelf) { await game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: this.uuid, changes }); return; }
+    await this.update(changes);
+  }
+
+  /** Reflecting dice, declared like Spell Defense (MitS p.78). Spell Pool dice are paid now. */
+  async commitReflecting(sorceryDice, spellDice) {
+    const spent = spellDice > 0 ? await this.spendSpellPool(spellDice) : 0;
+    if (spent !== spellDice) ui.notifications.warn(`${this.name}: only ${spent} of ${spellDice} Spell Pool dice were available for reflecting.`);
+    const changes = { 'system.reflectingPool': Math.max(0, sorceryDice + spent) };
+    if (!game.users.activeGM?.isSelf) {
+      await game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: this.uuid, changes, allowAbsolute: ['system.reflectingPool'] });
+      return;
+    }
+    await this.update(changes);
+  }
+
+  /** Spend reflecting dice (clamped), like the Spell Defense pool. */
+  async useReflectingDice(n) {
+    if (!game.users.activeGM?.isSelf) {
+      const { spent } = await game.sr3e.SR3EQuery.asGM('sr3e.pool.spend', { uuid: this.uuid, pool: 'reflecting', n });
+      return spent;
+    }
+    return game.sr3e.SR3EQueue.run(this.uuid, async () => {
+      const current = this.system.reflectingPool ?? 0;
+      const spend   = Math.min(n, current);
+      if (spend > 0) await this.update({ 'system.reflectingPool': current - spend });
+      return spend;
+    });
+  }
+
+  /** Everyone shielding this subject (scene tokens and sidebar actors) and what it gets (MitS p.79). */
+  static shieldingOn(targetRef) {
+    const tokens = (game.scenes?.viewed ?? game.scenes?.active)?.tokens?.contents ?? [];
+    const all = [...(game.actors?.contents ?? []).filter(a => game.sr3e.isLiveActor(a)), ...tokens.filter(t => !t.actorLink).map(t => t.actor).filter(Boolean)];
+    return Shielding.onSubject(all.filter(a => (a.system.shieldingDice ?? 0) > 0 && (a.system.shieldingSubjects ?? []).includes(targetRef))
+      .map(a => ({ dice: a.system.shieldingDice, grade: a.system.initiateGrade })));
+  }
+
   /**
    * Clear Spell Defense state at round end.
    * Sorcery dice are "returned" (commitment removed); Spell Pool dice
@@ -11607,11 +11677,14 @@ _prepareCharacter(sys, attr) {
       'system.spellDefensePool':        0,
       'system.spellDefenseSorceryDice': 0,
       'system.spellDefenseSubjects':    [],
+      'system.shieldingDice':           0,
+      'system.shieldingSubjects':       [],
+      'system.reflectingPool':          0,
     };
     if (!game.users.activeGM?.isSelf) {
       // Writing a constant 0, not a delta — safe as an absolute.
       await game.sr3e.SR3EQuery.asGM('sr3e.actor.set',
-        { uuid: this.uuid, changes, allowAbsolute: ['system.spellDefensePool'] });
+        { uuid: this.uuid, changes, allowAbsolute: ['system.spellDefensePool', 'system.reflectingPool'] });
       return;
     }
     await this.update(changes);
@@ -11705,7 +11778,30 @@ _prepareCharacter(sys, attr) {
       count();
     };
 
-    let sor = 0, spl = 0, subjects = null;
+    /* Shielding and reflecting (MitS pp.78-79): their own dice, offered only to an initiate who knows them. */
+    const grade        = actor.system.initiateGrade ?? 0;
+    const knowsShield  = !!game.sr3e.SR3EMetamagic?.knows(actor, 'shielding');
+    const knowsReflect = !!game.sr3e.SR3EMetamagic?.knows(actor, 'reflecting');
+    const shielded     = new Set(actor.system.shieldingSubjects ?? []);
+    // Like Spell Defense, dice are declared once a turn; reopening changes only the subjects (no second Spell Pool spend).
+    const shieldSet    = actor.system.shieldingDice ?? 0;
+    const reflectSet   = actor.system.reflectingPool ?? 0;
+    const extraRows = (id, title, note, set) => `
+        <div style="margin-top:10px;padding-top:6px;border-top:1px solid var(--sr-border)">
+          <p style="margin:0 0 4px;font-size:12px"><strong>${title}</strong> <span style="color:var(--sr-muted)">${note}</span></p>
+          ${set ? `<p style="margin:0;font-size:11px;color:var(--sr-muted)">${set} dice already declared this turn.</p>` : ''}
+          <label style="display:flex;justify-content:space-between;gap:8px"><span>Sorcery dice</span>
+            <input type="number" id="${id}-sor" value="0" min="0" max="${sorEffective}" style="width:60px" ${set ? 'disabled' : ''}/></label>
+          <label style="display:flex;justify-content:space-between;gap:8px"><span>Spell Pool dice</span>
+            <input type="number" id="${id}-spl" value="0" min="0" max="${spellAvail}" style="width:60px" ${set ? 'disabled' : ''}/></label>
+        </div>`;
+    const shieldHtml = knowsShield ? `${extraRows('sh', 'Shielding', `up to ${Shielding.maxSubjects(grade)} subjects in line of sight (your grade); a subject gets one technique, not both`, shieldSet)}
+        <div class="sr-target-list" style="max-height:120px;overflow:auto">${people.map(({ ref, name }) => `
+          <label class="sr-target-row"><input type="checkbox" class="sh-subject" value="${foundry.utils.escapeHTML(ref)}" ${shielded.has(ref) ? 'checked' : ''}
+            style="width:13px;height:13px;margin:0;appearance:auto;-webkit-appearance:checkbox"/><span>${foundry.utils.escapeHTML(name)}</span></label>`).join('')}</div>` : '';
+    const reflectHtml = knowsReflect ? extraRows('rf', 'Reflecting', 'protects the Spell Defense subjects; a spell whose successes you beat goes back', reflectSet) : '';
+
+    let sor = 0, spl = 0, subjects = null, shield = null, reflect = null;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${actor.name} — Declare Spell Defense` },
       content: `
@@ -11730,7 +11826,8 @@ _prepareCharacter(sys, attr) {
         ${declared ? '<p style="margin:6px 0 0;font-size:11px;color:var(--sr-muted)">Dice are already declared this turn — only the subjects change.</p>' : ''}
         <p style="margin:12px 0 4px;font-size:12px">Protecting (same plane, within ${SpellDefense.range(SR3EActor.magicAttribute(actor.system.attributes))} m — p.183):
           <span id="sd-count" style="color:var(--sr-muted)"></span></p>
-        <div class="sr-target-list" style="max-height:180px;overflow:auto">${subjectRows}</div>`,
+        <div class="sr-target-list" style="max-height:180px;overflow:auto">${subjectRows}</div>
+        ${shieldHtml}${reflectHtml}`,
       buttons: [
         {
           label: 'Commit',
@@ -11741,6 +11838,10 @@ _prepareCharacter(sys, attr) {
             sor = Math.min(Math.max(0, parseInt(el.querySelector('#sd-sor')?.value) || 0), sorEffective);
             spl = Math.min(Math.max(0, parseInt(el.querySelector('#sd-spl')?.value) || 0), spellAvail);
             subjects = [...el.querySelectorAll('.sd-subject:checked')].map(c => c.value);
+            const n = id => Math.max(0, parseInt(el.querySelector(id)?.value) || 0);
+            if (knowsShield) shield = { sor: n('#sh-sor'), spl: Math.min(n('#sh-spl'), spellAvail),
+              subjects: [...el.querySelectorAll('.sh-subject:checked')].map(c => c.value) };
+            if (knowsReflect) reflect = { sor: n('#rf-sor'), spl: Math.min(n('#rf-spl'), spellAvail) };
           }
         },
         { label: 'None', action: 'none' },
@@ -11751,8 +11852,18 @@ _prepareCharacter(sys, attr) {
     });
     game.sr3e.SR3EQuery.untrackDialog(opts.exchangeId);
 
-    if (subjects === null || (!declared && sor + spl === 0)) return null;
+    const metaDice = (shield ? shield.sor + shield.spl : 0) + (reflect ? reflect.sor + reflect.spl : 0);
+    if (subjects === null || (!declared && sor + spl + metaDice === 0)) return null;
     await actor.setSpellDefenseSubjects(subjects);
+    if (shield && shieldSet) await actor.setShielding(shieldSet, shield.subjects);
+    else if (shield && shield.sor + shield.spl > 0) {
+      const both = shield.subjects.filter(s => subjects.includes(s));
+      if (both.length) ui.notifications.warn(`${actor.name}: ${both.length} subject(s) are under both Spell Defense and shielding — one technique each (MitS p.79). The GM's call.`);
+      if (shield.subjects.length > Shielding.maxSubjects(grade)) ui.notifications.warn(`${actor.name}: more shielded subjects than grade ${grade} (MitS p.79).`);
+      const got = shield.spl > 0 ? await actor.spendSpellPool(shield.spl) : 0;
+      await actor.setShielding(shield.sor + got, shield.subjects);
+    }
+    if (reflect && !reflectSet && reflect.sor + reflect.spl > 0) await actor.commitReflecting(reflect.sor, reflect.spl);
     if (declared) return { sorcery: 0, spell: 0, subjects };
     await actor.commitSpellDefense(sor, spl);
 
@@ -11768,6 +11879,8 @@ _prepareCharacter(sys, attr) {
             </span>
           </div>
           <div class="sr-roll-meta" style="font-size:11px">Protecting: ${subjects.map(id => actorFrom(id)?.name ?? '?').join(', ') || 'no one'}</div>
+          ${shield && shield.sor + shield.spl > 0 ? `<div class="sr-roll-meta" style="font-size:11px">Shielding ${shield.sor + shield.spl} dice: ${shield.subjects.map(id => actorFrom(id)?.name ?? '?').join(', ') || 'no one'}</div>` : ''}
+          ${reflect && reflect.sor + reflect.spl > 0 ? `<div class="sr-roll-meta" style="font-size:11px">Reflecting ${reflect.sor + reflect.spl} dice</div>` : ''}
         </div>`,
     });
     return { sorcery: sor, spell: spl, subjects };
@@ -11787,6 +11900,7 @@ _prepareCharacter(sys, attr) {
       spellPoolForDrain: sc.spellPoolForDrain ?? 0,
       sustainTN:         sc.sustainTN ?? 0,
       multiDrain:        sc.multiDrain ?? 0,         // +2 per extra spell in the action (p.181)
+      centeringDrain:    sc.centeringDrain ?? 0,     // Centering successes rolled in advance (MitS p.73)
       ...extra,
     }).replace(/'/g, '&#39;');
   }
@@ -11796,7 +11910,7 @@ _prepareCharacter(sys, attr) {
     const tokens   = (game.scenes?.viewed ?? game.scenes?.active)?.tokens?.contents ?? [];
     const rows     = tokens.filter(t => !t.actorLink).map(t => t.actor).filter(Boolean);
     const all      = [...game.actors.contents, ...rows];
-    return all.filter(a => (a.system.spellDefensePool ?? 0) > 0 && actorRef(a) !== sc.attackerActorId);
+    return all.filter(a => ((a.system.spellDefensePool ?? 0) > 0 || (a.system.reflectingPool ?? 0) > 0) && actorRef(a) !== sc.attackerActorId);
   }
 
   /** The scene token of an actor, if it has one here. */
@@ -11847,21 +11961,24 @@ _prepareCharacter(sys, attr) {
     }
 
     const defenderHtml = defenders.map(a => {
-      const pool       = a.system.spellDefensePool;
-      const btnPayload = JSON.stringify({
-        defenderActorId:  actorRef(a),
-        currentSuccesses,
-        sc,
-        force,
-      }).replace(/'/g, '&#39;');
       const warnings = SR3EActor._spellDefenseWarnings(a, sc.targetActorIds ?? []);
-      return `
-        <div class="sr-soak-action">
+      const rows = [['spellDefensePool', '🛡', 'Roll Spell Defense', false], ['reflectingPool', '🪞', 'Reflect', true]]
+        .filter(([field]) => (a.system[field] ?? 0) > 0)
+        .map(([field, icon, verb, reflect]) => {
+          const pool = a.system[field];
+          const btnPayload = JSON.stringify({
+            defenderActorId:  actorRef(a),
+            currentSuccesses,
+            sc,
+            force,
+            ...(reflect ? { reflect: true } : {}),
+          }).replace(/'/g, '&#39;');
+          return `<div class="sr-soak-action">
           <button class="sr-spell-defense-btn" data-payload='${btnPayload}'>
-            🛡 ${a.name}: Roll Spell Defense (${pool} ${pool === 1 ? 'die' : 'dice'} vs TN ${force})${warnings.length ? ' ⚠' : ''}
-          </button>
-          ${warnings.map(w => `<div style="font-size:11px;color:var(--sr-amber)">⚠ ${w}</div>`).join('')}
-        </div>`;
+            ${icon} ${a.name}: ${verb} (${pool} ${pool === 1 ? 'die' : 'dice'} vs TN ${force})${warnings.length ? ' ⚠' : ''}
+          </button></div>`;
+        }).join('');
+      return `${rows}${warnings.map(w => `<div style="font-size:11px;color:var(--sr-amber)">⚠ ${w}</div>`).join('')}`;
     }).join('');
 
     const proceedPayload = JSON.stringify({ currentSuccesses, sc, force }).replace(/'/g, '&#39;');
@@ -11912,13 +12029,14 @@ _prepareCharacter(sys, attr) {
       html += `<div class="sr-roll-meta">✨ Spell completely defended — no damage to resist.</div>`;
     }
 
-    // Drain is always owed
+    // Drain is always owed — except by a reflector (MitS p.78).
     const drainPayload = SR3EActor._spellDrainPayload(sc, { force: sc.drainForce ?? force });
-    html += `<div class="sr-soak-action">
+    if (!sc.reflected) html += `<div class="sr-soak-action">
       <button class="sr-drain-btn" data-payload='${drainPayload}'>
         ⚡ ${casterName}: Resist Drain
       </button>
-    </div></div>`;
+    </div>`;
+    html += '</div>';
 
     await ChatMessage.create({ speaker: { alias: 'Spell Defense' }, content: html });
   }
@@ -11928,29 +12046,30 @@ _prepareCharacter(sys, attr) {
    */
   static async handleSpellDefenseRoll(btn, physicalDice = false) {
     const p        = JSON.parse(btn.dataset.payload);
-    const { defenderActorId, currentSuccesses, sc, force } = p;
+    const { defenderActorId, currentSuccesses, sc, force, reflect } = p;
 
     const defender = actorFrom(defenderActorId);
     if (!defender) return;
 
-    const poolAvail = defender.system.spellDefensePool ?? 0;
+    const poolAvail = (reflect ? defender.system.reflectingPool : defender.system.spellDefensePool) ?? 0;
+    const useDice = n => (reflect ? defender.useReflectingDice(n) : defender.useSpellDefenseDice(n));
     if (poolAvail <= 0) {
-      ui.notifications.warn(`${defender.name} has no Spell Defense dice remaining.`);
+      ui.notifications.warn(`${defender.name} has no ${reflect ? 'reflecting' : 'Spell Defense'} dice remaining.`);
       return;
     }
 
     btn.disabled    = true;
     btn.textContent = '⏳ Rolling…';
 
-    const rollLabel = `🛡 ${defender.name} — Spell Defense vs ${sc.spellName} [F${force}]`;
+    const rollLabel = `${reflect ? '🪞' : '🛡'} ${defender.name} — ${reflect ? 'Reflect' : 'Spell Defense'} vs ${sc.spellName} [F${force}]`;
 
     if (physicalDice) {
       const successes = await SR3EActor._promptPhysicalSuccesses(poolAvail, force, rollLabel);
       if (successes === null) { btn.disabled = false; btn.textContent = `🛡 Roll Spell Defense`; return; }
-      await defender.useSpellDefenseDice(poolAvail);
+      await useDice(poolAvail);
       await defender.rollPool(poolAvail, force, rollLabel, {
         isSpellDefenseRoll:  true,
-        spellDefenseContext: { defenderActorId, currentSuccesses, spellContext: sc, force },
+        spellDefenseContext: { defenderActorId, currentSuccesses, spellContext: sc, force, reflect: !!reflect },
         physicalDice:        true,
       });
       return;
@@ -11988,7 +12107,7 @@ _prepareCharacter(sys, attr) {
       return;
     }
 
-    await defender.useSpellDefenseDice(dicesToUse);
+    await useDice(dicesToUse);
 
     await defender.rollPool(
       dicesToUse,
@@ -12138,7 +12257,8 @@ _prepareCharacter(sys, attr) {
     const attrVal = this.system.attributes?.[resistAttr]?.value
                  ?? this.system.attributes?.[resistAttr]?.base
                  ?? 1;
-    const pool   = Math.max(1, attrVal);
+    const shield = SR3EActor.shieldingOn(actorRef(this));   // MitS p.79
+    const pool   = Math.max(1, attrVal) + shield.dice;
     const tn     = Math.max(2, force);
 
     const resistPayload = JSON.stringify({
@@ -12163,7 +12283,7 @@ _prepareCharacter(sys, attr) {
           </div>
           <div class="sr-soak-fields">
             <label class="sr-soak-label">
-              Resist Pool (${resistName} ${attrVal}):
+              Resist Pool (${resistName} ${attrVal}${shield.dice ? ` + ${shield.dice} shielding` : ''}):
               <input type="number" class="sr-soak-pool" value="${pool}" min="1" max="30" style="width:55px"/>
             </label>
             <label class="sr-soak-label">
@@ -12281,6 +12401,7 @@ _prepareCharacter(sys, attr) {
       force,
       sorceryRating,
       spellName,
+      centeringDrain:  Math.max(0, Number(payload.centeringDrain) || 0),
     }).replace(/'/g, '&#39;');
 
     const glitchWarning = castGlitch
@@ -12320,6 +12441,7 @@ _prepareCharacter(sys, attr) {
             (${drainStr ? `formula: ${drainStr}, F=${force} → ` : ''}TN ${drainTN}${sustainTN ? `, incl. sustaining spells +${sustainTN}` : ''}${multiDrain ? `, incl. several spells +${multiDrain}` : ''})
             ${physWarning}
           </div>
+          ${payload.centeringDrain ? `<div style="color:var(--sr-muted);font-size:11px;margin:2px 0 4px">🧘 Centering: ${payload.centeringDrain} success${payload.centeringDrain === 1 ? '' : 'es'} — every 2 add 1 here, if the test rolls any (MitS p.73)</div>` : ''}
           ${payload.drainNote ? `<div style="color:var(--sr-muted);font-size:11px;margin:2px 0 4px">${payload.drainNote}</div>` : ''}
           <div class="sr-soak-fields">
             <label class="sr-soak-label">

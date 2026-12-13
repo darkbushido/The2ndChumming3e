@@ -54,6 +54,7 @@ const SR3E_ACCUMULATORS = new Set([
   'system.initiatePoolSpent',
   'system.hackingPoolSpent',
   'system.spellDefensePool',
+  'system.reflectingPool',
   'system.woundValue',
   'system.damage',
   'system.damage.value',
@@ -368,6 +369,7 @@ export class SR3EQuery {
         initiate:     'spendInitiatePool',
         hacking:      'spendHackingPool',
         spellDefense: 'useSpellDefenseDice',
+        reflecting:   'useReflectingDice',
       }[pool];
       if (!fn) throw new Error(`SR3E | pool.spend: unknown pool '${pool}'`);
       // Re-enters the helper, which takes its local branch here and reads live.

@@ -11266,3 +11266,15 @@ Built on branch `claude/jovial-carson-546959` (maintainer's design, 2026-12-12):
 window (`SR3EMagicGroups.js`, rules `data/magic-group.mjs`), joining and link tests, leaving with the Magic loss check,
 strictures and the breach test in the initiation dialog, Sacrifice pre-ticked on awards. Left as #389: finding a group,
 resources and dues, patrons. ⚠ No live client was available: TESTING.md §134 is unwalked (needs a full Foundry restart).
+
+## 379. ✅ (commit 58d1f419) What each metamagic technique does — **split from 228, 2026-12-11**
+
+TODO 228 records which techniques are known. **MitS pp.70-79:** anchoring (stored spells, anchoring foci), Centering
+(the creative skill and Centering skill; success, Drain and penalty uses, pp.72-74; adept centering areas), cleansing,
+divining, invoking, masking (against wards: `initiateGrade` is already read), possessing, quickening (Karma to make a
+spell permanent), reflecting, shielding (a focus at 4 × Force). Start with Centering, the most used.
+
+**Built 2026-12-12** (maintainer's picks by grill): Centering (spell, Drain, conjuring, adept skill areas), Shielding and
+Reflecting beside Spell Defense, Quickening, Invoking, Masking, Cleansing, Divining, and a stated note for every technique.
+Rulings: shielding's +TN is capped per initiate and stacks; quickening Karma is at most twice the Force. Anchoring and
+Possessing are notes only ([#392](TODO.md#392), [#393](TODO.md#393)); the rest is [#394](TODO.md#394). Not walked live.

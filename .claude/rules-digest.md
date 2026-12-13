@@ -16,7 +16,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `essence-and-cyberware.md` 98c7c28e7c68
 - `initiative-and-vehicles.md` d84eabab8724
 - `karma-and-economy.md` f3d0915e1b4e
-- `magic.md` c155129bcb07
+- `magic.md` 24d34c9fcb38
 - `matrix.md` 3c6003f5fe56
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
@@ -105,7 +105,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Spell Pool** — SR3 p.43
 - **Spellcasting flow** — SR3 p.178, SR3 p.181, SR3 p.182, SR3 p.192, SR3 p.191, SR3 p.183, SR3 p.180-181, SR3 p.160, SR3 p.196, MITS p.56, SR3 p.197, SR3 p.182-183 — scripts/data/spell-pool-cap.mjs, scripts/data/spell-target.mjs, scripts/data/spell-limits.mjs, scripts/data/clout.mjs, scripts/data/fling.mjs, tests/fling.test.mjs, scripts/data/multi-cast.mjs, scripts/data/spell-defense.mjs, tests/spell-defense.test.mjs
 - **Conjuring  (SR3ESpiritSummoning.js)** — SR3 p.182, SR3 p.183, SR3 p.178 — SR3ESpiritSummoning.js, scripts/data/detection-spells.mjs, scripts/SR3EDetection.js, scripts/data/willing-target.mjs
-- **Initiation, geasa, metamagic (TODO 228)** — MITS p.30-34, MITS p.58, MITS p.33, MITS p.61, MITS p.62-65, MITS p.65 — scripts/data/initiation.mjs, scripts/data/geasa.mjs, scripts/SR3EInitiation.js, tests/initiation.test.mjs, scripts/data/magic-group.mjs, scripts/SR3EMagicGroups.js
+- **Initiation, geasa, metamagic (TODO 228)** — MITS p.30-34, MITS p.58, MITS p.33, MITS p.61, MITS p.62-65, MITS p.65, MITS p.70-79 — scripts/data/initiation.mjs, scripts/data/geasa.mjs, scripts/SR3EInitiation.js, tests/initiation.test.mjs, scripts/data/magic-group.mjs, scripts/SR3EMagicGroups.js, scripts/data/metamagic.mjs, scripts/SR3EMetamagic.js
 
 ## matrix
 - **Two-track Matrix system** — SR3 p.207, MDF p.11, SR3 p.304, SR3 p.220-222 — scripts/data/hacking-pool.mjs, tests/hacking-pool.test.mjs, tests/e2e/orthodox-matrix.spec.mjs, tests/odm-packs.test.mjs

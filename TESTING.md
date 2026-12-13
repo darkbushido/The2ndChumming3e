@@ -4596,3 +4596,15 @@ Start a combat with a character, a wounded NPC, a vehicle with a VCR rigger (con
 8. **🔧 Remove** a cyberware: success → it becomes *Salvaged: …* in the stash with Stress, the Essence hole grows, Essence is not refunded. Failure → it stays, a Stress card offers the test.
 9. **👁 Concealment → 📡 Scan**: MAD lists weapons vs Concealability; cyberscanner lists implants (alpha TN 6); the card is GM only.
 10. An implant set to **Beta**: a warning on the dropdown and on the item sheet. A Standard option in an Alpha cybereye warns; a Standard device in an Alpha cyberarm does not. Loose smartlink parts of two grades show ⚠ above the Cyberware list.
+
+## 140. ✦ Metamagic in play (TODO 379 — MitS pp.70-79; needs a FULL Foundry restart: new actor fields)
+Two clients (a player mage and the GM). Give the mage grade 3 and the techniques by initiating (Magic tab), with Centering 4 and a creative skill.
+1. Magic tab: *What the techniques do* lists a note per technique; 🧹 Cleanse and 🔮 Divine appear only when known.
+2. **Centering**: cast a damaging spell → the dialog offers success / Drain / penalties. Success: the Centering card comes first, the cast card counts +1 per 2 (none if the cast rolled none). Penalties: wound the mage, center, TN drops but never below the base. Drain: the Drain card shows the Centering line and adds its bonus. Summoning offers the same.
+3. An adept with centering: Athletics and Stealth offer it; a Pistols roll only after learning *Ranged Combat* at a later grade.
+4. **Shielding**: at initiative, declare 4 shielding dice on two subjects. A spell at one of them has +3 TN (grade 3) and its Resist card shows *+ 4 shielding*. Two shielders add their TN each.
+5. **Reflecting**: declare reflecting dice; at the Spell Defense card roll 🪞 Reflect. Beat the caster's successes → *throw it back* → the rebound posts with no Drain button.
+6. **Quickening**: sustain a spell → ✦ Quicken → roll → *Held it: pay* → Karma comes off, the row shows ✦ and no TN, the Drain button works. Force 4 refuses more than 8 Karma.
+7. **Invoking**: a successful summoning shows *Invoke the great form* (TN Force × 2 − grade) → second Drain button.
+8. **Masking**: 👁 See through masking between two actors, with and without deliberate masking.
+9. **Cleansing** count 3: TN 6, then a 3D Drain button. **Divining**: the result is whispered to the GM.

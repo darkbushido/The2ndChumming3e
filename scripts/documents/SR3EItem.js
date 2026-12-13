@@ -3,6 +3,7 @@ import { MultiCast } from '../data/multi-cast.mjs';
 import { TakeAim } from '../data/take-aim.mjs';
 import { vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
 import { Geasa } from '../data/geasa.mjs';
+import { Centering } from '../data/metamagic.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Rigging } from '../data/rigging.mjs';
 import { AstralPerception } from '../data/astral-perception.mjs';
@@ -164,7 +165,18 @@ export class SR3EItem extends Item {
     // TN modifier from defaulting is baked in here.
     game.sr3e.SR3EActionLedger?.charge(actor, 'useSkill', this.name);   // Use Skill — Complex, SR3 p.108 (TODO 48)
     // A Magical Skill takes the broken-geas penalty (MitS p.33, TODO 228).
-    return actor.rollPool(pool, tn + defTnMod, label, { ...options, magicalSkill: Geasa.appliesToCategory(this.system.category) });
+    const next = { pool, tn: tn + defTnMod, label, options: { ...options, magicalSkill: Geasa.appliesToCategory(this.system.category) } };
+    const magical = next.options.magicalSkill;
+    /* Centering (MitS pp.72-74, TODO 379): magicians center Magical Skills, adepts the areas they learned. */
+    const Meta = game.sr3e.SR3EMetamagic;
+    const adept = actor.system.magicType === 'Adept';
+    const covered = !/^centering/i.test(this.name) && (adept
+      ? Centering.adeptCovers(actor.system.metamagic, { name: this.name, category: this.system.category })
+      : magical && Meta?.knows(actor, 'centering'));
+    if (!covered) return actor.rollPool(next.pool, next.tn, next.label, next.options);
+    const shift = options.skipWoundMod ? 0 : game.sr3e.SR3EActor.spellTNShift(actor);
+    const testTN = next.tn + shift;
+    return Meta.rollCentered(actor, next, { uses: adept ? ['adept', 'success', 'penalty'] : ['success', 'penalty'], testTN, baseTN: 4 + defTnMod });
   }
 
   /**
@@ -5513,12 +5525,14 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     if (tnInputs === null) return null;   // cancelled — nothing spent yet
     const parseFor = t => SR3EItem._parseSpellTarget(spellTarget, t, force, spellType,
       { spellName: this.name, inputs: tnInputs.perTarget[t.id] ?? {} });
-    let targetTNs = Object.fromEntries(targetActors.map(t => [t.id, parseFor(t).tn]));
+    // Shielding (MitS p.79): +1 TN per die on a protected target, capped per initiate at their grade.
+    const shields = Object.fromEntries(targetActors.map(t => [t.id, game.sr3e.SR3EActor.shieldingOn(actorRef(t)).tn]));
+    let targetTNs = Object.fromEntries(targetActors.map(t => [t.id, parseFor(t).tn + shields[t.id]]));
     const hardest   = targetActors.reduce((best, t) =>
       (!best || targetTNs[t.id] > targetTNs[best.id]) ? t : best, null);
     const primaryTarget  = hardest ?? null;
     const parsedPrimary  = primaryTarget ? parseFor(primaryTarget) : null;
-    let tn               = parsedPrimary ? parsedPrimary.tn
+    let tn               = parsedPrimary ? parsedPrimary.tn + shields[primaryTarget.id]
       // Nothing targeted: the spell's own number (Clairvoyance's 6; the Detection table's out of sight).
       : takesSense ? SpellTarget.resolve({ token: spellTarget, spellName: this.name, spellType, force }).tn
         : Math.max(2, force);
@@ -5530,6 +5544,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     else if (['attr', 'blank'].includes(parsedPrimary.kind))   tnSource = `${primaryTarget.name}'s ${parsedPrimary.attrLabel}`;
     else tnSource = `${primaryTarget.name}: ${parsedPrimary.source}${parsedPrimary.check ? ' ⚠' : ''}`;
     if (tnsDiffer) tnSource = `each target's own; rolled at the highest, ${tnSource}`;
+    if (primaryTarget && shields[primaryTarget.id]) tnSource += `; shielding +${shields[primaryTarget.id]}`;
 
     /* The GM's TN window for a cast · SR3 p.182-183 (TODO 131): *"If the caster has trouble seeing
      * the target due to cover and visibility modifiers, the target number of the spell increases"*
@@ -5538,6 +5553,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
      * asks before the attacker's screen — nobody spends dice against a number they cannot see. Range
      * stays out; touch and personal spells never ask (p.182). One window per cast: its difference moves
      * every target's TN and the roll's alike. */
+    const baseCastTN = tn;   // before cover and visibility: what Centering against penalties may not go below (MitS p.73)
     if (SR3EItem.spellTakesGMWindow(this.system.range) || isFling || isClout) {   // Fling: a ranged attack, cover and visibility count
       const negotiation = await game.sr3e.SR3EQuery.asGM('sr3e.spell.negotiate', {
         attackerUuid: actor.uuid,
@@ -5697,7 +5713,10 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       game.sr3e.SR3EActionLedger?.charge(actor, 'castSpell', this.name);   // Cast Spell — Complex, SR3 p.108 (TODO 48)
     }
     if (multi) { multi.group.charged = true; multi.cast = true; }
-    return actor.rollPool(pool, tn, label, {
+    const castTN  = tn + game.sr3e.SR3EActor.spellTNShift(actor);
+    const drainTN = (SR3EItem.parseDrainFormula(drainStr, drainForce, isCombat ? damageLevel : null)?.tn ?? 0)
+      + (spellContext.sustainTN ?? 0) + (spellContext.multiDrain ?? 0);
+    return game.sr3e.SR3EMetamagic.rollCentered(actor, { pool, tn, label, options: {
       isSpellRoll:        true,
       spellContext,
       rawDamage,
@@ -5706,7 +5725,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       targetActorId:      actorRef(primaryTarget) ?? actor.id,
       committedDodgeDice,
       physicalDice:       options.physicalDice ?? false,
-    });
+    } }, { uses: ['success', 'drain', 'penalty'], testTN: castTN, baseTN: baseCastTN, drainTN });
   }
 
   /**
