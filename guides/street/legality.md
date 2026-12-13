@@ -172,6 +172,7 @@ Equipment**: **4,000¥** for possession. The number **8** is the officer's targe
 
 {: .note }
 > The system follows the *warn, never refuse* rule. **🛒 Buy gear** reads an item's code and
-> opens on **"At the store"** only for an item the book calls Legal. For anything restricted it
-> opens on a contact, says so, and still lets the buyer pick either way (the GM may rule the
-> character holds the permit). It doesn't look permits up on a SIN or apply fines; the GM decides.
+> opens on **"At the store"** only for an item the book calls Legal. **⚖ Street** on the character
+> sheet has the GM's **officer check** (with the fine for the code's category, stated and never
+> deducted), a forged-ID check, permit applications (a held permit is −2 Availability in Buy gear)
+> and fencing. The character's SIN is a field on the Bio tab.

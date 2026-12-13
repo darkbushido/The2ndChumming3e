@@ -4,6 +4,7 @@ import { actorFrom } from './data/actor-ref.mjs';
 import { ModRatings } from './data/mod-ratings.mjs';
 import { VirtualInstructor } from './data/virtual-instructor.mjs';
 import { Legality } from './data/legality.mjs';
+import { Permits, gradeNote } from './data/street.mjs';
 import { AmmoShop } from './data/ammo-shop.mjs';
 import { Rocket } from './data/rocket.mjs';
 import { MiniGrenade } from './data/mini-grenade.mjs';
@@ -210,8 +211,10 @@ export const SR3EPurchase = {
       const lvl = el.querySelector('#sr-buy-level-row')?.style.display === 'none' ? null : (Number(el.querySelector('#sr-buy-level')?.value) || null);
       let name = el.querySelector('#sr-buy-name')?.value?.trim() || 'gear';
       if (lvl && !/\]\s*$/.test(name)) name = `${name} [${lvl}]`;
+      // 📄 A permit held for this item is −2 Availability on the street (SR3 p.274, TODO 374) — ticked, and untickable.
+      const permitted = !!Permits.find(actor.system?.permits, name) && !!el.querySelector('#sr-buy-permit')?.checked;
       return { name, cost: n('#sr-buy-cost'), quantity: Cart.qty(n('#sr-buy-qty')), index: n('#sr-buy-index') || 1,
-        tn: n('#sr-buy-tn'), time: n('#sr-buy-time'), unit: el.querySelector('#sr-buy-unit')?.value || 'day',
+        tn: Permits.streetTN(n('#sr-buy-tn'), permitted), time: n('#sr-buy-time'), unit: el.querySelector('#sr-buy-unit')?.value || 'day',
         itemUuid: picked?.uuid || item?.uuid || '', level: lvl, instruction: viInstr(el), gunClass: crit && !misfit ? crit.gunClass : '', gunModel: crit && !misfit ? crit.model : '',
         legality: el.querySelector('#sr-buy-legality')?.value?.trim() ?? '', always: curAlways };
     };
@@ -273,6 +276,8 @@ export const SR3EPurchase = {
             </select>
           </label>
         </div>
+        <label id="sr-buy-permit-row" class="sr-buy-contact-only" style="display:none;font-size:12px;margin-bottom:6px">
+          <input type="checkbox" id="sr-buy-permit" checked/> A permit for this is held: −2 Availability (SR3 p.274)</label>
         <div style="display:flex;gap:6px;margin-bottom:6px">
           <label style="flex:1">Base cost (¥)
             <input type="number" id="sr-buy-cost" value="${cost}" min="0" style="width:100%"/>
@@ -371,6 +376,8 @@ export const SR3EPurchase = {
             legalNote.style.color = storeMode && k.status !== 'legal' ? 'var(--sr-amber)' : 'var(--sr-muted)';
           }
           showHow();   // a typed code, a new cart line or a removed one can re-route the purchase
+          const permitRow = el.querySelector('#sr-buy-permit-row');
+          if (permitRow) permitRow.style.display = routeNow().contact.length && Permits.find(actor.system?.permits, readLine(el).name) ? 'block' : 'none';
           const chosen = cons.find(c => c.id === con?.value);
           const a = chosen ? Purchasing.affinity(chosen.archetype, type) : { rating: 'unknown', note: '' };
           if (aff) {
@@ -534,6 +541,7 @@ export const SR3EPurchase = {
           el.querySelector(id)?.addEventListener('input', sync);
           el.querySelector(id)?.addEventListener('change', sync);
         }
+        el.querySelector('#sr-buy-permit')?.addEventListener('change', sync);
         showHow();
         sync();
         if (crit) drawHits();   // a gun's ammunition is listed straight away
@@ -820,6 +828,11 @@ export const SR3EPurchase = {
       if (forGun) data.system = { ...data.system, forWeapon: forGun };
       // N of one thing stacks: one box of N reloads, one stack, or N copies (TODO 284).
       toCreate.push(...Cart.deliver(data, line.quantity));
+    }
+    // Betaware / deltaware bought: say what the book says about starting characters (M&M p.45, TODO 374). Never refused.
+    for (const d of toCreate) {
+      const note = ['cyberware', 'bioware'].includes(d.type) ? gradeNote(d.system?.grade) : '';
+      if (note) ui.notifications.warn(`${d.name}: ${note}`);
     }
     if (toCreate.length) {
       await actor.createEmbeddedDocuments('Item', toCreate);

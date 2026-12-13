@@ -144,3 +144,11 @@ below 1,400¥ or above 7,000¥.
 Cyberware scanners are usually rated **3–9**. The scanner rolls its rating
 against **TN 3** for typical cyberware and **TN 6 for alphaware**. More
 successes identify the implants more precisely.
+
+## In the Foundry system
+
+{: .note }
+> **🔧** on an implant runs removal: 1D6 ÷ 2 Stress, and either a salvaged implant in the stash or,
+> if the surgery fails, a Stress Test. Beta and delta grades show the starting-character note.
+> Mismatched accessory and smartlink grades are warned, never refused. **👁 Concealment → 📡 Scan**
+> rolls a weapon detector or cyberware scanner for the GM.

@@ -74,6 +74,7 @@ import { SR3EDroneNetwork } from './SR3EDroneNetwork.js';
 import { Ledger } from './data/ledger.mjs';
 import { KarmaPool, GoodKarma } from './data/karma-uses.mjs';
 import { SR3EPurchase } from './SR3EPurchase.js';
+import { SR3EStreet } from './SR3EStreet.js';
 import { SR3EModdedBuy } from './SR3EModdedBuy.js';
 import { Purchasing } from './data/purchasing.mjs';
 import { ReadyWeapon } from './data/ready-weapon.mjs';
@@ -166,7 +167,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat };
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
@@ -4361,6 +4362,67 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
         : await SR3EPurchase.pay(pl, { claim: buyClaim(Purchasing.CARD_ROLES.pay, 'paid') });
       if (done === false && !Purchasing.cardButtons(_actedOn(game.messages.get(mid))).pay) {
         _usedButtons.delete(`${mid}|buypay|${i}`);   // the confirm was cancelled — still payable
+        btn.disabled = false;
+      }
+    });
+  });
+  // ⚖ The street · TODO 374. Paying a permit and selling loot belong to the character; so does meeting the fence.
+  html.querySelectorAll('.sr-permit-pay-btn').forEach((btn, i) => {
+    if (_actedOn(message)?.['street:permit']) return spendBuyBtn(btn, 'Already paid for.');
+    if (!_checkBtn(btn, mid, 'permitpay', i)) return;
+    const pl = _payload(btn);
+    if (!pl) return;
+    if (!_mineId(pl.buyerId)) return _denyBtn(btn, 'Only the applicant (or the GM) pays.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'permitpay', i)) return;
+      if (await SR3EStreet.payPermit(pl, { claim: buyClaim('street:permit', 'paid') }) === false && !_actedOn(game.messages.get(mid))?.['street:permit']) {
+        _usedButtons.delete(`${mid}|permitpay|${i}`);
+        btn.disabled = false;
+      }
+    });
+  });
+  html.querySelectorAll('.sr-fence-meet-btn').forEach((btn, i) => {
+    if (_actedOn(message)?.['street:meet']) return spendBuyBtn(btn, 'The meet has happened.');
+    if (!_checkBtn(btn, mid, 'fencemeet', i)) return;
+    const pl = _payload(btn);
+    if (!pl) return;
+    if (!_isDeciderId(pl.actorId)) return _denyBtn(btn, 'Only the seller (or the GM) meets the fence.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'fencemeet', i)) return;
+      if (await SR3EStreet.meet(pl, { claim: buyClaim('street:meet', 'met') }) === false && !_actedOn(game.messages.get(mid))?.['street:meet']) {
+        _usedButtons.delete(`${mid}|fencemeet|${i}`);
+        btn.disabled = false;
+      }
+    });
+  });
+  html.querySelectorAll('.sr-fence-owners-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'fenceowners', i)) return;
+    const pl = _payload(btn);
+    if (!pl) return;
+    if (!game.user.isGM) return _denyBtn(btn, 'The GM rolls the owners’ checks.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'fenceowners', i)) return;
+      await SR3EStreet.ownersCheck(pl);
+    });
+  });
+  html.querySelectorAll('.sr-fence-sell-btn').forEach((btn, i) => {
+    if (_actedOn(message)?.['street:sell']) return spendBuyBtn(btn, 'Sold.');
+    if (!_checkBtn(btn, mid, 'fencesell', i)) return;
+    const pl = _payload(btn);
+    if (!pl) return;
+    if (!_mineId(pl.actorId)) return _denyBtn(btn, 'Only the seller (or the GM) sells.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'fencesell', i)) return;
+      if (await SR3EStreet.sell(pl, { claim: buyClaim('street:sell', 'sold') }) === false && !_actedOn(game.messages.get(mid))?.['street:sell']) {
+        _usedButtons.delete(`${mid}|fencesell|${i}`);
         btn.disabled = false;
       }
     });

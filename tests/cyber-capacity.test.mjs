@@ -85,8 +85,12 @@ export async function run(t) {
   /* ── Warnings ─────────────────────────────────────────────────────────────── */
   const full = cw('Obvious Cyber Hand', { installed: [mod('Foot Anchor')] });
   t.ok('over capacity warned (M&M p.37)', CyberCapacity.installWarnings(full, mod('Smartlink (Internal)'), graded).some(w => /holds 2 ECU/.test(w)));
-  t.ok('another grade warned', CyberCapacity.installWarnings(cw('Obvious Cyberarm', { grade: 'Alpha' }), mod('Smartlink (Internal)'), graded).some(w => /match their host/.test(w)));
-  t.ok('…"an Alpha", not "a Alpha" (seen live 2026-10-27)', CyberCapacity.installWarnings(cw('Obvious Cyberarm', { grade: 'Alpha' }), mod('Smartlink (Internal)'), graded).some(w => /grade in an Alpha Obvious Cyberarm/.test(w)));
+  // M&M p.45 (TODO 374): a limb's devices need not match it; an eye's accessories do.
+  t.ok('a limb mod of another grade is not warned', !CyberCapacity.installWarnings(cw('Obvious Cyberarm', { grade: 'Alpha' }), mod('Smartlink (Internal)'), graded).some(w => /same grade/.test(w)));
+  const alphaEye = cw('Eyes, Cyber Replacement', { cyberwareCategory: 'Eyeware', capacity: 0.5, grade: 'Alpha' });
+  t.is('…(the eye is an Essence host)', CyberCapacity.kind(alphaEye), 'essence');
+  t.ok('an eye accessory of another grade is', CyberCapacity.installWarnings(alphaEye, mod('Low-light'), graded).some(w => /same grade as their device/.test(w)));
+  t.ok('…"an Alpha", not "a Alpha" (seen live 2026-10-27)', CyberCapacity.installWarnings(alphaEye, mod('Low-light'), graded).some(w => /grade in an Alpha/.test(w)));
   t.ok('an unknown size warned', CyberCapacity.installWarnings(cw('Obvious Cyberarm'), mod('Mystery Box'), graded).some(w => /not known/.test(w)));
   t.eq('a fitting, matching mod: nothing', CyberCapacity.installWarnings(cw('Obvious Cyberarm'), mod('Smartlink (Internal)'), graded), []);
 

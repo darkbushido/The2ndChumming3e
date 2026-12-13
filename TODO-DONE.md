@@ -8413,7 +8413,7 @@ tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality
 rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
 time [#229](#229), detection range [#230](#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
 walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](#370)
-spellcasting, [#371](#371) astral and nature spirits, [#372](#372) Matrix, [#373](#373) combat, [#374](TODO.md#374) street.
+spellcasting, [#371](#371) astral and nature spirits, [#372](#372) Matrix, [#373](#373) combat, [#374](#374) street.
 Source list: `audit/rules-check-0.6.1.md`.
 
 ## 177. ✅ Astral damage: a dual being's natural armour reduces the Power — **found fixing #132, 2026-09-26** · fixed `e3e5b0cc`
@@ -11232,6 +11232,19 @@ Movement rates; the Change Position test; Shift Perception; laser-sight range an
 grenade timing (next Combat Phase); minigrenade arming (`mini-grenade.mjs` has loading and blast); the optional
 grenade damage rule; a rigger's Control Pool dodge against Handling and Control Pool dice on a vehicle's Damage
 Resistance Test (p.149, from #168). Check each page against the PDF first. Features, on a branch.
+
+## 374. Street: fines, permits, SINs, fencing, scanners, ware grades — remainder of [#176](#176) (provisional number) ✅
+
+The Local Fines table; permits (5% / 10% cost, the test; `legality.mjs` only warns); SINs and credsticks; fake IDs;
+fencing; weapon (MAD) and cyberware scanners against Concealability; belt and extra-round ammunition price
+adjustments (belt Availability is built); matching cyberware grades beyond the mismatch warning; removal Stress;
+betaware unavailable to starting characters. A small feature set — features, on a branch.
+
+**Done 2026-12-12.** Scope ruled by the maintainer: officer check and fines, SIN field and forged-ID test, permits that mark the
+character (−2 Availability), the full fencing flow, scanners in 👁 Concealment, 🔧 removal with Stress and salvage, a beta/delta note,
+and grade matching per M&M p.45 (replacing the 2026-10-27 limb warning). Belt and extra-round ammunition needed nothing: the
+book adjusts only Concealability and Availability, both already built. Not yet tried in Foundry (TESTING §138). Credstick
+limits: [#391](TODO.md#391).
 
 ## 377. ✅ What each skill does — ab2c3202
 

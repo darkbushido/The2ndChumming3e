@@ -15,8 +15,9 @@
  *
  * **Grade.** A limb's ECU is cut by M&M p.36's 10 / 20 / 25% for alpha / beta / delta, to the nearest .25, and a device keeps its
  * own ECU (mods ruling Q15, 2026-11-07 — the book's figures, replacing 2026-10-27's "match the Essence factor"). An eye's .5
- * Essence still follows the grade's Essence factor, as its mods' Essence does. A mod of another grade than its host is warned
- * (the maintainer, 2026-10-27: *"you have to match the grade for addons"*).
+ * Essence still follows the grade's Essence factor, as its mods' Essence does. An eye's or ear's mod of another grade than its
+ * host is warned (M&M p.45, accessories match); a device in a limb or torso need not match (M&M p.45; the maintainer,
+ * 2026-12-12, TODO 374).
  *
  * **Price** (`builtInCost`): a device built into a limb costs ×4 its normal price while Man & Machine is off (SR3 p.303; the
  * maintainer's TODO 256 decision — its normal price with M&M on); a direct neural interface adds +50% and STACKS on that (SR3
@@ -253,8 +254,10 @@ export const CyberCapacity = {
       out.push(`${host.name} holds ${cap} Essence of mods free; this makes ${used} — the rest costs Essence (SR3 p.299).`);
     }
     const hg = CyberCapacity.gradeMult(host?.system?.grade), mg = CyberCapacity.gradeMult(mod?.system?.grade);
-    if (CYBER.includes(mod?.type) && hg !== mg) {
-      out.push(`${mod?.name} is ${mod?.system?.grade || 'Standard'} grade in ${/^[AEIOU]/i.test(host?.system?.grade || 'Standard') ? 'an' : 'a'} ${host?.system?.grade || 'Standard'} ${host.name} — built-in mods match their host's grade (the maintainer).`);
+    // M&M p.45: what is installed in a cyberlimb or body compartment need NOT match its grade; accessories to a device
+    // (an eye's or ear's options) must. The maintainer, 2026-12-12: follow the book (replaces 2026-10-27's ruling).
+    if (kind !== 'ecu' && CYBER.includes(mod?.type) && hg !== mg) {
+      out.push(`${mod?.name} is ${mod?.system?.grade || 'Standard'} grade in ${/^[AEIOU]/i.test(host?.system?.grade || 'Standard') ? 'an' : 'a'} ${host?.system?.grade || 'Standard'} ${host.name} — accessories must be the same grade as their device (M&M p.45).`);
     }
     return out;
   },

@@ -152,6 +152,7 @@ export class SR3EOrders extends foundry.applications.api.ApplicationV2 {
       buyerId: payload.buyerId, buyerName: buyer.name,
       name: payload.name, price: Math.max(0, Number(payload.price) || 0),
       lines: Cart.linesOf(payload),
+      permit: payload.permit ?? null,   // 📄 TODO 374: a permit waits like an order; delivery records it
       due: got.found ? Purchasing.formatTime(got.time, payload.unit) : '',
       meet: got.found ? Purchasing.formatTime(got.halfway, payload.unit) : '',
       placedOn: today(),
@@ -184,7 +185,9 @@ export class SR3EOrders extends foundry.applications.api.ApplicationV2 {
       if (!ok) return false;
     }
     await SR3EOrders._write(s => Orders.remove(s, 'order', id));
-    await game.sr3e.SR3EPurchase.receive(buyer, { ...order, buyerId: order.buyerId }, st.price, '📦 Delivered: ');
+    // 📄 A permit delivers no item: charge and write it on the character (TODO 374, SR3 p.274).
+    if (order.permit) await game.sr3e.SR3EStreet.record(buyer, order);
+    else await game.sr3e.SR3EPurchase.receive(buyer, { ...order, buyerId: order.buyerId }, st.price, '📦 Delivered: ');
     return true;
   }
 

@@ -259,8 +259,19 @@ card: delivery N, meet at N/2, price → 🤝 Negotiate (`rollOpposedPair` → `
   DocWagon shows ⛔ *expired since* (no roll — SR3 p.303 has none). New characters (`createActor`) and NullSheen imports track
   carried DocWagon/lifestyle gear, paid until today + one period, and keep the item; older characters are OFFERED it
   ("track it?"). Mutants `upkeep-*`.
-- Not modelled: permits themselves (SR3 p.273 — the Etiquette Test at Availability +2), the Etiquette specialisation.
+- Not modelled: the Etiquette specialisation; credstick transaction limits (TODO 391).
   `tests/purchasing.test.mjs` pins Cheshire: 38 days, 19 days, ¥12,600, ¥10,080.
+
+### The street  · *SR3 pp.237-239, 273-274* — TODO 374
+Rules `scripts/data/street.mjs` (pure); flows `scripts/SR3EStreet.js` (sheet → **⚖ Street**). ⚠ Nothing is applied without a click.
+- **Officer check** (GM): Security / Police Procedures vs the restriction level, area ±3, floor 2; Perception first if concealed;
+  1 success aware, 2+ presses. The fine (SR3 p.274) is **stated, never deducted**.
+- **SIN** is `system.sin` ('', real, criminal, sinless) — a hint. **Fake ID** = a `Forged Credstick [N]`; Opposed Test vs the system, tie = interrogation.
+- **Permits**: `system.permits` [{name, type}], matched by item name without its level. Etiquette vs Availability +2, time ÷ successes,
+  5% / 10%; a fake ID must beat Rating 6; holding one is **−2 Availability** in Buy gear (ticked, untickable). In session it waits as an order.
+- **Fencing**: TN 4 + table; successes split between days (10, min 1) and bankroll (2D6 × 100,000¥ each — **none spent, nothing in hand**);
+  Negotiation at TN Int +2; 30% ±5 per net success, 10-50%.
+- **Scanners** (👁 Concealment → 📡): MAD vs Concealability; cyberscanner TN 3, alphaware 6 (⚠ the book prints none for beta/delta: 6).
 
 ### Carried load and Encumbrance  · *SR3 p.274* — TODO 126
 `scripts/data/carried-load.mjs`. **⚖ Carried N kg** on the Gear tab from every item not in storage;
