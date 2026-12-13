@@ -195,7 +195,8 @@ export const SpellTarget = {
       case 'detect': {
         const row = DETECTION_ROWS.find(r => r.key === inputs.row) ?? DETECTION_ROWS[1];
         const barrier = !!inputs.barrier;
-        return finish({ kind, tn: SpellTarget.detectionTN(row.key, force, barrier), ...resist(fb), attrLabel: 'Detection table',
+        // "a Spell Resistance Test using Willpower" (p.191) — whatever the spell's Type.
+        return finish({ kind, tn: SpellTarget.detectionTN(row.key, force, barrier), ...resist(['willpower', 'Willpower']), attrLabel: 'Detection table',
           source: `Detection table (p.192): ${row.say} ${row.tn}${barrier ? ` + Force ${force} behind an astral barrier` : ''}` });
       }
       case 'object': {

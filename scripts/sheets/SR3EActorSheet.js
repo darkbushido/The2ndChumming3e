@@ -1,4 +1,7 @@
 import { TokenSenses } from '../data/token-senses.mjs';
+import { AstralProjection } from '../data/astral-projection.mjs';
+import { SpiritDomains } from '../data/spirit-domains.mjs';
+import { SR3EAstralDomains } from '../SR3EAstralDomains.js';
 import { TakeAim } from '../data/take-aim.mjs';
 import { SR3EDroneNetwork } from '../SR3EDroneNetwork.js';
 import { SR3E, getSpecializationsForSkill, skillTypeForCategory } from '../config.js';
@@ -16,6 +19,8 @@ import { Funds } from '../data/funds.mjs';
 import { CombatPool } from '../data/combat-pool.mjs';
 import { InitiateAstral } from '../data/initiate-astral.mjs';
 import { SR3EInitiation } from '../SR3EInitiation.js';
+import { groupList, recordBreach } from '../SR3EMagicGroups.js';
+import { MagicGroups } from '../data/magic-group.mjs';
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { OrthodoxMode } from '../data/orthodox-mode.mjs';
 import { PainResistance } from '../data/pain-resistance.mjs';
@@ -95,6 +100,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         applyDamage:    SR3EActorSheet._onApplyDamage,
         healDamage:     SR3EActorSheet._onHealDamage,
         rollSpell:      SR3EActorSheet._onRollSpell,
+        castSeveral:    SR3EActorSheet._onCastSeveral,
+        spellDefense:   SR3EActorSheet._onSpellDefense,
         dispelSpell:    SR3EActorSheet._onDispelSpell,
         sustainAdd:     SR3EActorSheet._onSustainAdd,
         sustainDrop:    SR3EActorSheet._onSustainDrop,
@@ -123,6 +130,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         ivisClear:         SR3EActorSheet._onIvisClear,
         setMatrixMode:     SR3EActorSheet._onSetMatrixMode,
         setAstralMode:     SR3EActorSheet._onSetAstralMode,
+        astralHour:        SR3EActorSheet._onAstralHour,
         ejectSlot:         SR3EActorSheet._onEjectSlot,
         toggleBurnSlot:    SR3EActorSheet._onToggleBurnSlot,
         rollSlotProgram:   SR3EActorSheet._onRollSlotProgram,
@@ -144,6 +152,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         clearOrthoHost:            SR3EActorSheet._onClearOrthoHost,
         rollOrthodoxSystemTest:    SR3EActorSheet._onRollOrthodoxSystemTest,
         rollOrthodoxCybercombat:   SR3EActorSheet._onRollOrthodoxCybercombat,
+        reloadProgram:             SR3EActorSheet._onReloadProgram,
         toggleOrthoMatrixCM:       SR3EActorSheet._onToggleOrthoMatrixCM,
         addOrthodoxCyberdeck:      SR3EActorSheet._onAddOrthodoxCyberdeck,
         addOrthodoxProgram:        SR3EActorSheet._onAddOrthodoxProgram,
@@ -1287,6 +1296,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           d.hackingPoolBase ?? 0,
           'system.hackingPoolSpent', null,
           `${d.hackingPoolNote ?? ''} = ${d.hackingPoolBase ?? 0}`) : ''}
+        ${d.hackingPoolBlocked ? `<p style="font-size:11px;color:var(--sr-muted);margin:2px 0">${d.hackingPoolBlocked}</p>` : ''}
       </div>
     </div>
 
@@ -2563,6 +2573,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           <span class="derived-value">${matrixReaction} + ${initDice}d6</span>
         </div>
       </div>
+      ${sys.derived?.hackingPoolBlocked ? `<div style="font-size:11px;color:var(--sr-amber);margin-bottom:8px">${sys.derived.hackingPoolBlocked}</div>` : ''}
       ${resp > 0 ? `<div style="font-size:11px;color:var(--sr-muted);margin-bottom:8px">
         Response Increase ${resp}: Reaction ${reaction} + ${resp * 2} = ${matrixReaction}; ${initDice}d6 initiative dice${respWarn}
       </div>` : ''}
@@ -2641,6 +2652,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           return `
             <div class="item-row" data-item-id="${p.id}">
               <span class="item-name" style="cursor:pointer" data-action="itemEdit" data-item-id="${p.id}">${p.name}</span>
+              ${p.system.tarState ? `<span style="color:var(--sr-red);font-size:10px">⚠ ${p.system.tarState}
+                <button type="button" class="btn-xs" data-action="reloadProgram" data-item-id="${p.id}"
+                  title="${p.system.tarState === 'corrupted'
+                    ? 'Corrupted by tar pit IC: reload from outside the deck, after jacking out (SR3 p.229)'
+                    : 'Load a fresh copy with a Swap Memory operation (SR3 p.228)'}">↻ Reload</button></span>` : ''}
               <span class="item-cell" style="font-size:10px;color:${CAT_COLORS[cat] ?? 'var(--sr-muted)'}">
                 ${CAT_LABELS[cat] ?? cat}
               </span>
@@ -3082,6 +3098,25 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
                     style="width:auto;margin:0;border-style:solid;border-color:var(--sr-border-hi);color:var(--sr-border-hi)">🛡 Cast Ward</button>
           </div>
         </div>
+        ${astralMode === 'astral' ? `
+        <div class="sr-astral-away" style="display:flex;align-items:center;gap:6px;font-size:12px;margin-top:6px">
+          <span>${AstralProjection.hourText(sys.attributes?.essence?.value ?? 6, sys.astralHours ?? 0)}</span>
+          <button type="button" class="btn-xs" data-action="astralHour" data-delta="1">+1 h</button>
+          <button type="button" class="btn-xs" data-action="astralHour" data-delta="-1">−1 h</button>
+        </div>
+        <div style="font-size:11px;color:var(--sr-muted);margin-top:4px">${AstralProjection.movementText(AstralProjection.movement({
+          intelligence: sys.attributes?.intelligence?.value ?? 0,
+          magic: game.sr3e.SR3EActor.magicAttribute(sys.attributes ?? {}),
+        }))}</div>` : ''}
+        ${tradition === 'Shamanic' || sys.domain ? `
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-top:6px"
+               title="Summon nature spirits only in their domain; leaving it cancels their services (SR3 p.184).">
+          Current domain
+          <select name="system.domain" style="font-size:12px">
+            <option value="">—</option>
+            ${SpiritDomains.list().map(d => `<option value="${d.domain}" ${sys.domain === d.domain ? 'selected' : ''}>${d.domain} — ${d.label}${d.hint ? ` (${d.hint})` : ''}</option>`).join('')}
+          </select>
+        </label>` : ''}
         <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-top:6px"
                title="A dual being's natural armor, e.g. a critter's Armor power. It reduces the Power of astral damage (SR3 p.175). Worn armor never counts, and a troll's dermal armor is already in its Body.">
           Natural armor (astral)
@@ -3207,6 +3242,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       <div style="display:flex;gap:6px;margin-top:4px">
         <button type="button" class="btn-add" data-action="itemCreate" data-type="spell">+ Add Spell</button>
         <button type="button" class="btn-add" data-action="dispelSpell">✦ Dispel Spell</button>
+        <button type="button" class="btn-add" data-action="castSeveral" title="Several spells with one Complex Action — SR3 p.181">🔮 Cast several</button>
+        <button type="button" class="btn-add" data-action="spellDefense" title="Declare Spell Defense and who it protects — SR3 p.183">🛡 Spell Defense</button>
       </div>
       ${this._sustainedBlock(actor)}
       ` : ''}
@@ -4312,6 +4349,16 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     await item.rollSpell({ physicalDice: ev.shiftKey ?? false });
   }
 
+  /** Several spells with one action — SR3 p.181 (TODO 370). */
+  static async _onCastSeveral(ev) {
+    await game.sr3e.SR3EItem.castSeveral(this.actor, { physicalDice: ev.shiftKey ?? false });
+  }
+
+  /** Declare Spell Defense, or change who it protects — SR3 p.183 (TODO 370). */
+  static async _onSpellDefense() {
+    await game.sr3e.SR3EActor.promptSpellDefenseFor(this.actor);
+  }
+
   static async _onDispelSpell(_ev, _target) {
     await this.actor.rollDispel();
   }
@@ -5140,6 +5187,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     await actor.update({ 'system.astralMode': current === mode ? '' : mode });
   }
 
+  static async _onAstralHour(_ev, target) {
+    await SR3EAstralDomains.stepHour(this.actor, Number(target.dataset.delta));
+  }
+
   static async _onToggleFullDefense(_ev, _target) {
     await this.actor.toggleFullDefense();
   }
@@ -5192,6 +5243,16 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     // Use currentRating so degraded programs roll at their degraded value
     const synthetic = { id: null, name: u.name, system: { category: u.category ?? '', rating: u.currentRating ?? u.rating ?? 0 } };
     await actor.rollProgram(synthetic, { physicalDice: ev.shiftKey ?? false });
+  }
+
+  /** ↻ Reload a program tar IC crashed or corrupted (SR3 p.228-230, TODO 372). Warns, never refuses. */
+  static async _onReloadProgram(_ev, target) {
+    const item = this.actor.items.get(target.dataset.itemId);
+    if (!item) return;
+    if (item.system.tarState === 'corrupted' && this.actor.system.orthodoxRunState?.currentHostId) {
+      ui.notifications.warn(`${item.name} was corrupted: the book wants a jack-out and an outside copy first (SR3 p.229).`);
+    }
+    await item.update({ 'system.tarState': '' });
   }
 
   static async _onRefreshHackingPool(_ev, _target) {
@@ -6176,24 +6237,34 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const actor = this.actor;
     // An NPC has no karma fields (TODO 83): the update would be dropped and the notice would lie.
     if (!game.sr3e.SR3EActor.hasGoodKarma(actor)) { ui.notifications.warn(`${actor.name} has no Good or Total Karma to award (NPCs carry none).`); return; }
-    let amount = null;
+    let amount = null, giveUp = false;
+    const sac = MagicGroups.sacrificeGroup(groupList(), actorRef(actor));
     await foundry.applications.api.DialogV2.wait({
       window: { title: `Award Karma — ${actor.name}` },
       content: `
         <div style="padding:8px">
           <label>Karma to award:
             <input type="number" id="karma-amount" value="3" min="1" style="width:60px;margin-left:8px"/>
-          </label>
+          </label>${sac ? `
+          <label style="display:block;margin-top:8px;font-size:12px" title="Untick to let them keep the point — that breaks the stricture (MitS p.63).">
+            <input type="checkbox" id="karma-sacrifice" checked/> Sacrifice −1 (${foundry.utils.escapeHTML(sac.name)})
+          </label>` : ''}
         </div>`,
       buttons: [
         {
           label: 'Award', action: 'award', default: true,
-          callback: (_e, _b, dlg) => { amount = parseInt(dlg.element.querySelector('#karma-amount')?.value) || 0; }
+          callback: (_e, _b, dlg) => {
+            amount = parseInt(dlg.element.querySelector('#karma-amount')?.value) || 0;
+            giveUp = !!dlg.element.querySelector('#karma-sacrifice')?.checked;
+          }
         },
         { label: 'Cancel', action: 'cancel' },
       ],
     });
     if (!amount || amount <= 0) return;
+    if (sac && !giveUp) await recordBreach(actor, sac.id, 'sacrifice', `kept the Karma from a ${amount}-point award`);
+    if (sac && giveUp) amount = MagicGroups.sacrificed(amount);
+    if (!amount) return;
 
     const karma      = actor.system.karma      ?? 0;
     const totalKarma = actor.system.totalKarma ?? 0;

@@ -10,6 +10,15 @@
  * one only for the `orthodoxDeck` fields, so the Combat Decker sample showed 7 dice where the core book
  * gives 4. One value now, chosen by the setting.
  *
+ * **Orthodox limits · SR3 p.44 (TODO 372):** no more Hacking Pool dice on a test than *"the base number of
+ * skill dice in use"*, and *"Only characters with a cyberdeck can use a Hacking Pool"* — a tortoise user runs
+ * a cyberterminal, so has none (the maintainer, 2026-12-12). A cybercombat attack rolls the utility's rating
+ * and no skill, so the utility rating is its cap (same ruling). Matrix Defragged has its own pool rules and
+ * neither limit is applied there.
+ *
+ * ⚠ The other p.44 bars hold by construction: no Damage Resistance card offers Hacking Pool (gray and black
+ * IC), and no skill roll — Etiquette (Matrix) included — does. `tests/hacking-pool.test.mjs` pins both.
+ *
  * Pure: no Foundry globals.
  */
 import { MdfRules } from './mdf-rules.mjs';
@@ -40,8 +49,28 @@ export const HackingPool = {
     return null;
   },
 
-  /** The full derivation: null without a deck, else the pool for the ruleset. */
-  figure(ruleset, intelligence, deckMpcp, orthodoxMccp) {
+  /** Why this decker has no pool at all, or '' — an Orthodox tortoise user has no cyberdeck (SR3 p.44). */
+  blockedBy(ruleset, userMode) {
+    return ruleset === 'orthodox' && /^(trm|tortoise)/i.test(String(userMode ?? ''))
+      ? 'No Hacking Pool in Tortoise mode: only a cyberdeck user has one (SR3 p.44).'
+      : '';
+  },
+
+  /** The most pool dice one Orthodox test may take: the base dice of that test (SR3 p.44). */
+  cap(available, baseDice) {
+    return Math.min(whole(available), whole(baseDice));
+  },
+
+  /** A dialog line for when the cap bites, else ''. */
+  capNote(available, baseDice) {
+    return whole(available) > whole(baseDice)
+      ? `Capped at ${whole(baseDice)}: no more Hacking Pool dice than the base dice of the test (SR3 p.44); ${whole(available)} in the pool.`
+      : '';
+  },
+
+  /** The full derivation: null without a deck (or in Orthodox tortoise mode), else the pool for the ruleset. */
+  figure(ruleset, intelligence, deckMpcp, orthodoxMccp, userMode = '') {
+    if (HackingPool.blockedBy(ruleset, userMode)) return null;
     const mpcp = HackingPool.mpcpFor(ruleset, deckMpcp, orthodoxMccp);
     return mpcp === null ? null : HackingPool.forRuleset(ruleset, intelligence, mpcp);
   },

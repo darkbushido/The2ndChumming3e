@@ -8411,9 +8411,9 @@ Triaged against the code on 2026-12-08. **Built since 0.6.1:** the Object Resist
 limited spells (#223), willing targets (#191), touch-range spells, the missing spirit types, black IC (#128/#120),
 tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality Codes, Concealability searches,
 rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
-time [#229](#229), detection range [#230](TODO.md#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
-walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](TODO.md#370)
-spellcasting, [#371](TODO.md#371) astral and nature spirits, [#372](TODO.md#372) Matrix, [#373](TODO.md#373) combat, [#374](TODO.md#374) street.
+time [#229](#229), detection range [#230](#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
+walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](#370)
+spellcasting, [#371](#371) astral and nature spirits, [#372](#372) Matrix, [#373](TODO.md#373) combat, [#374](TODO.md#374) street.
 Source list: `audit/rules-check-0.6.1.md`.
 
 ## 177. ✅ Astral damage: a dual being's natural armour reduces the Power — **found fixing #132, 2026-09-26** · fixed `e3e5b0cc`
@@ -9136,6 +9136,13 @@ Rules check `magic/spells.md`: the system charges the Karma (Force) to learn a s
   bonding foci at 1 per Karma, extra points at 25,000¥ each up to 50, nothing above Force 6.
 - **Permanent spells** (SR3 p.178): the base time to sustain by Drain Level (L 5 / M 10 / S 15 / D 20 Turns,
   ÷ successes allocated) — the table exists only in `SR3EHealing.js`; the cast flow doesn't offer it.
+
+## 230. ✅ Detection spells: range and results — **DONE 2026-12-12** — **found in the 0.7.0 rules check, 2026-10-18**
+
+**SR3 p.192:** a detection sense reaches **Force × Magic** metres, and the successes read off the Detection
+Spell Results table (1 general knowledge … 4 accurate and detailed). The target-number table (in sight 4, out of
+sight 6, another plane 10, + Force behind an astral barrier) is being fixed in 0.7.0 with the spell TNs; the range
+and the results table are not modelled (rules check `magic/spells.md#68`, `#88-92`).
 
 ## 231. ✅ Drones from a deck: actions, subscriber lists, range, sensors — **done 3fb1f146** — **found in the 0.7.0 rules check, 2026-10-18**
 
@@ -11195,6 +11202,30 @@ test lists them. Live look: TESTING §123.
 
 **2026-12-08:** all 169 re-rendered to their footprint's shape (9d90fa18); the exemption list is empty.
 
+## 370. Spellcasting gaps — remainder of [#176](#176) (provisional number) — ✅ closed on branch `claude/wonderful-mendeleev-cb1308`
+
+Several spells in one action (+2 Drain each); Spell Defense subjects and range (today declared per turn in
+`SR3ECombat.js`, unrestricted); detection spells rolled by the GM. Features, on a branch.
+
+**Built (2026-12-12):** several spells in one action (SR3 p.181) as a planner (🔮 Cast several); Spell Defense
+subjects, range and plane (p.183), warned rather than refused, successes off the protected targets only (maintainer's
+rulings); the Drain button on the counterspelled path now carries sustaining, Drain Spell Pool and the new modifier.
+**Detection spells rolled by the GM (p.182) are left to [#230](#230)**, which builds them.
+Left over: [#385](TODO.md#385) (live pass), [#386](TODO.md#386).
+
+## 371. ✅ Astral projection and nature-spirit domains — remainder of [#176](#176) (provisional number) — 36837cd3
+
+Astral projection as an Exclusive Complex Action, 1 Essence per hour, astral movement; nature-spirit domain
+(today only a label in `nature-spirits.mjs`) and the sunrise/sunset return. Features, on a branch.
+
+## 372. Matrix: Hacking Pool cap and restrictions, Tar Pit IC — remainder of [#176](#176) (provisional number) ✅ — **DONE 2026-12-12**
+
+Built for Orthodox SR3: the pool cap and tortoise bar (SR3 p.44, `data/hacking-pool.mjs`); Tar Baby and Tar Pit as an Opposed
+Test against a utility, with the Tar Pit Test (p.228-230, `data/orthodox-tar-ic.mjs`, `SR3ETarIC.js`). Tar Baby had only been a
+name in the Orthodox type list, so both were built. Maintainer's rulings, 2026-12-12: a cybercombat attack caps at the utility
+rating; Tortoise has no pool; the Tar Pit Test rolls the IC's Rating; the card offers to mark the program. Not walked live
+(TESTING.md). Left: [#388](TODO.md#388).
+
 ## 377. ✅ What each skill does — ab2c3202
 
 All 438 skills in `packs-src/sr3e-skills` shipped with an empty `system.description`. Filled in our own words with the
@@ -11202,3 +11233,16 @@ page cited (never rulebook text), copied to skills worlds already hold (migratio
 (`guides/rules/skills.md`). Number is provisional until merged.
 
 ---
+
+## 378. ✅ (commit f3a7345d) Magical groups and strictures — **split from 228, 2026-12-11**
+
+**MitS pp.61-65:** joining (3 Karma and the first month's dues), founding (two or more Awakened, 3 Karma each; a
+monthly roll to establish a link, TN 12 with modifiers, extra dice 3 Karma each), leaving (a Magic loss check after an
+oath), strictures (attendance, belief, deed, exclusive membership, exclusive ritual, fraternity, geas, obedience,
+sacrifice −1 to every Karma award, secrecy; group strictures), and breaking one (Magic against twice the grade sought,
+one success per stricture, at the next initiation). TODO 228 prices a group initiation (×2) but never asks which group.
+
+Built on branch `claude/jovial-carson-546959` (maintainer's design, 2026-12-12): a world list of groups edited in a GM
+window (`SR3EMagicGroups.js`, rules `data/magic-group.mjs`), joining and link tests, leaving with the Magic loss check,
+strictures and the breach test in the initiation dialog, Sacrifice pre-ticked on awards. Left as #389: finding a group,
+resources and dues, patrons. ⚠ No live client was available: TESTING.md §134 is unwalked (needs a full Foundry restart).

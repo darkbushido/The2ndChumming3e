@@ -8,6 +8,7 @@ import { AmmoStock } from '../data/ammo-stock.mjs';
 import { Rocket } from '../data/rocket.mjs';
 import * as Sustaining from '../data/sustaining.mjs';
 import { PermanentSpell } from '../data/permanent-spell.mjs';
+import { DetectionSpells } from '../data/detection-spells.mjs';
 import { DrugRules } from '../data/drug-rules.mjs';
 import { Ledger } from '../data/ledger.mjs';
 import { Blast } from '../data/blast.mjs';
@@ -16,10 +17,12 @@ import { BlastBatch, BATCH_STEP } from '../data/blast-batch.mjs';
 import { AreaEffect } from '../data/area-effect.mjs';
 import { MeleeProne } from '../data/melee-prone.mjs';
 import { OpenSteps, STEP_BUTTONS } from '../data/open-steps.mjs';
+import { SpellDefense } from '../data/spell-defense.mjs';
 import { WillingTarget } from '../data/willing-target.mjs';
 import { AreaShape } from '../data/area-shape.mjs';
 import { RiggerShock, DISORIENT_MOD, DISORIENT_TN, DISORIENT_TURNS } from '../data/rigger-shock.mjs';
 import { MdfRules } from '../data/mdf-rules.mjs';
+import { OrthodoxTarIC } from '../data/orthodox-tar-ic.mjs';
 import { HackingPool } from '../data/hacking-pool.mjs';
 import { KarmaPool } from '../data/karma-uses.mjs';
 import { CombatPool } from '../data/combat-pool.mjs';
@@ -35,7 +38,7 @@ import { Geasa } from '../data/geasa.mjs';
 import { AdeptLevels } from '../data/adept-levels.mjs';
 import { ExtraDamage } from '../data/extra-damage.mjs';
 import { ShockStun, STUN_TN, STUN_STATUS, STUN_PAGE } from '../data/shock-stun.mjs';
-import { actorFrom, actorRef } from '../data/actor-ref.mjs';
+import { actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
 import { NpcCorner } from '../data/npc-corner.mjs';
 import { DumpShock } from '../data/dump-shock.mjs';
 import { IcDamage } from '../data/ic-damage.mjs';
@@ -2824,7 +2827,7 @@ _prepareCharacter(sys, attr) {
   // Defragged INT + ⌊MPCP ÷ 3⌋ (MDF p.11). The equipped deck's MPCP feeds it; an Orthodox decker with no
   // deck item falls back to the deck stats kept on the actor (`system.orthodoxDeck.mccp`).
   const matrixRuleset = (() => { try { return game.settings.get('The2ndChumming3e', 'matrixRuleset'); } catch { return 'defragged'; } })();
-  const hackingPoolBase = HackingPool.figure(matrixRuleset, attr.intelligence?.value ?? 0, mpcp, sys.orthodoxDeck?.mccp);
+  const hackingPoolBase = HackingPool.figure(matrixRuleset, attr.intelligence?.value ?? 0, mpcp, sys.orthodoxDeck?.mccp, sys.matrixUserMode);
 
   const astralPoolBase = magicBase > 0
     ? Math.max(0, Math.floor(
@@ -2948,6 +2951,7 @@ _prepareCharacter(sys, attr) {
     initiatePool,
     availableInitiatePool,
     hackingPoolBase,
+    hackingPoolBlocked:   HackingPool.blockedBy(matrixRuleset, sys.matrixUserMode),
     hackingPoolNote:      hackingPoolBase !== null
       ? HackingPool.explain(matrixRuleset, attr.intelligence?.value ?? 0, HackingPool.mpcpFor(matrixRuleset, mpcp, sys.orthodoxDeck?.mccp)) : '',
     hackingPool:         hackingPoolBase !== null ? Math.max(0, hackingPoolBase) : null,
@@ -3382,6 +3386,25 @@ _prepareCharacter(sys, attr) {
     return `<div class="sr-soak-action">
       <button class="sr-sustain-btn" data-payload='${payload}'>🔒 Sustain ${entry.name ?? 'spell'} [F${entry.force}]</button>
     </div>`;
+  }
+
+  /** The 🔒 Sustain offer for a cast that took effect, or '' for a spell that cannot be held. */
+  static sustainOffer(sc) {
+    if (!Sustaining.isSustainable(sc.duration)) return '';
+    // A detection spell is held on the SUBJECT who has the sense (p.191), not on what it finds.
+    let html = SR3EActor.sustainButton(sc.attackerActorId, {
+      name: sc.spellName, force: sc.force, spellItemId: sc.spellId, target: sc.subjectName ?? sc.targetNames ?? '',
+    });
+    // What holding it means, in plain words — Permanent is NOT a one-shot (played 2026-11-22, SR3 p.178).
+    const why = Sustaining.SpellDuration.durationExplain(sc.duration, { drain: sc.drainStr, name: sc.spellName });
+    if (why) html += `<div class="sr-roll-meta sr-spell-duration-note" style="font-size:11px;color:var(--sr-amber)">${why}</div>`;
+    return html;
+  }
+
+  /** What `rollPool` adds to a spell's TN: wounds, simsense, sustaining/drugs, broken geasa. */
+  static spellTNShift(actor) {
+    return -(actor.system.woundMod ?? 0) + SR3EActor._jackedSignalMod(actor)
+      + SR3EActor.standingTN(actor) + Geasa.skillTN(actor.system.geasa);
   }
 
   /**
@@ -4129,8 +4152,13 @@ _prepareCharacter(sys, attr) {
           stagingHtml = `
             <div class="sr-staging-result">
               🔮 ${sc.spellName ?? 'Spell'} (${sc.rawDamage}) cast — <strong>${successes} success${successes !== 1 ? 'es' : ''}</strong> vs TN ${tn}${sc.tnSource ? ` <span style="color:var(--sr-muted)">(${sc.tnSource})</span>` : ''}<br>
-              ${[sc.limitDrainNote, ...(sc.limitWarnings ?? [])].filter(Boolean).map(n => `<span style="color:var(--sr-amber);font-size:11px">${n}</span><br>`).join('')}
-              ${stageLine}
+              ${[sc.limitDrainNote, ...(sc.limitWarnings ?? []), sc.multiDrain ? `Several spells: Drain TN +${sc.multiDrain} (p.181)` : ''].filter(Boolean).map(n => `<span style="color:var(--sr-amber);font-size:11px">${n}</span><br>`).join('')}
+              ${sc.isDetection
+                ? `The sense of <strong>${sc.subjectName}</strong> reaches <strong>${sc.senseRange} m</strong> (p.191). Each target
+                   not voluntarily detected resists with Willpower; the net successes set the result (p.192).
+                   While it is sustained, newcomers in range are compared against these same dice.`
+                  + ((sc.targetActorIds ?? []).length ? '' : `<br><strong>${DetectionSpells.resultText(successes)}</strong>`)
+                : stageLine}
             </div>`;
 
           /* Elemental Manipulation (p.183, p.196): a ranged attack, not a spell resistance. Say so, and
@@ -4167,9 +4195,7 @@ _prepareCharacter(sys, attr) {
           }
 
           // Counterspelling (Spell Defense) reduces the caster's successes first, if anyone has it.
-          const spellDefenders = game.actors.contents.filter(
-            a => (a.system.spellDefensePool ?? 0) > 0 && a.id !== actorFrom(sc.attackerActorId)?.id
-          );
+          const spellDefenders = SR3EActor._spellDefenders(sc);
           if (spellDefenders.length > 0) {
             state._pendingDefenseCard = { currentSuccesses: bestHits, sc, force: sc.force };
           } else {
@@ -4190,22 +4216,12 @@ _prepareCharacter(sys, attr) {
         }
 
         // Drain button always — caster pays drain regardless of hit/miss
-        const drainPayload = JSON.stringify({
-          actorId:          sc.attackerActorId,
-          drainStr:         sc.drainStr,
-          // The Force it DRAINS as — the cast Force less a limit taken off Drain (p.180, TODO 223).
-          force:            sc.drainForce ?? sc.force,
-          drainLevel:       sc.drainLevel ?? undefined,   // nominated Damage Level (combat spells)
-          sorceryRating:    sc.sorceryRating,
-          drainIsPhysical:  sc.drainIsPhysical,
-          spellName:        sc.spellName,
-          spellPoolForDrain: sc.spellPoolForDrain ?? 0,
-          sustainTN:        sc.sustainTN ?? 0,
+        const drainPayload = SR3EActor._spellDrainPayload(sc, {
           // ⚠ SR3 p.182: "If the results are all ones (see Rule Of One, p. 38), the spell fails and
           //   the target number for the Drain Resistance Test is increased by +2." The glitch was
           //   already computed for the dice card and simply never reached the drain.
-          castGlitch:       !!glitch,
-        }).replace(/'/g, '&#39;');
+          castGlitch: !!glitch,
+        });
         const casterName = actorFrom(sc.attackerActorId)?.name ?? 'Caster';
         postRollHtml += `
           <div class="sr-soak-action">
@@ -4216,12 +4232,7 @@ _prepareCharacter(sys, attr) {
         // A Sustained or Permanent spell that took effect can be held (p.178) — OFFERED, never
         // automatic: sustaining costs +2 on every test, so it is the caster's choice.
         if (bestHits > 0 && Sustaining.isSustainable(sc.duration)) {
-          postRollHtml += SR3EActor.sustainButton(sc.attackerActorId, {
-            name: sc.spellName, force: sc.force, spellItemId: sc.spellId, target: sc.targetNames ?? '',
-          });
-          // What holding it means, in plain words — Permanent is NOT a one-shot (played 2026-11-22, SR3 p.178).
-          const why = Sustaining.SpellDuration.durationExplain(sc.duration, { drain: sc.drainStr, name: sc.spellName });
-          if (why) postRollHtml += `<div class="sr-roll-meta sr-spell-duration-note" style="font-size:11px;color:var(--sr-amber)">${why}</div>`;
+          postRollHtml += SR3EActor.sustainOffer(sc);
           // Permanent · SR3 p.178 (TODO 229): the base time to hold it, by Drain Level — a note, never applied.
           if (PermanentSpell.isPermanent(sc.duration)) {
             const lvl = PermanentSpell.levelOf(sc.drainStr);
@@ -4463,9 +4474,17 @@ _prepareCharacter(sys, attr) {
 
       } else if (state.isSpellDefenseRoll && state.spellDefenseContext) {
         // Spell Defense wave resolved — reduce the carried success count
-        const sdc         = state.spellDefenseContext;
-        const newSuccesses = Math.max(0, sdc.currentSuccesses - successes);
-        const defenderName = actorFrom(sdc.defenderActorId)?.name ?? 'Defender';
+        const sdc          = state.spellDefenseContext;
+        const defender     = actorFrom(sdc.defenderActorId);
+        const defenderName = defender?.name ?? 'Defender';
+        const spell        = sdc.spellContext;
+        const targets      = spell.targetActorIds ?? [];
+        spell.defenseReductions = SpellDefense.reduce(spell.defenseReductions,
+          { subjects: defender?.system?.spellDefenseSubjects, targetIds: targets, successes });
+        // The most successes any target still faces — the number the next card carries.
+        const newSuccesses = targets.length
+          ? Math.max(...targets.map(id => SpellDefense.left(spell.hitsByTarget?.[id] ?? spell.castSuccesses, spell.defenseReductions, id)))
+          : Math.max(0, sdc.currentSuccesses - successes);
 
         stagingHtml = `
           <div class="sr-staging-result">
@@ -4952,7 +4971,10 @@ _prepareCharacter(sys, attr) {
       const rc    = state.spellResistContext;
       const net   = Math.max(0, (rc.attackSuccesses ?? 0) - successes);
       const tName = actorFrom(rc.targetActorId)?.name ?? 'Target';
-      if (net <= 0) {
+      if (rc.detection) {
+        // A detection spell does no damage: the net successes are read off the Results table (p.192).
+        spellResistResultHtml = SR3EActor._detectionLine(tName, net);
+      } else if (net <= 0) {
         spellResistResultHtml = `<div class="sr-soak-result sr-soak-blocked">✨ Spell resisted — ${successes} resistance hit${successes !== 1 ? 's' : ''} ≥ ${rc.attackSuccesses ?? 0} casting hit${(rc.attackSuccesses ?? 0) !== 1 ? 's' : ''}. No effect.</div>`;
       } else {
         const staged     = SR3EItem.stageDamage(rc.baseDamage, net);
@@ -5649,6 +5671,7 @@ _prepareCharacter(sys, attr) {
     'ward-fool':    ['SR3EWard',  '_postFoolResult'],
     'ortho-system': ['SR3EActor', '_postOrthoSystemResult'],
     'ortho-ic':     ['SR3EActor', '_postOrthoICAttackResult'],
+    'ortho-tar':    ['SR3ETarIC', 'onOpposed'],   // TODO 372 — Tar Baby / Tar Pit, SR3 p.228
     'ortho-cc':     ['SR3EActor', '_postOrthoCCResult'],
     purchase:       ['SR3EPurchase', 'onNegotiated'],   // TODO 82 — the haggle, SR3 p.273
     fence:          ['SR3EStreet', 'fenceSettled'],     // TODO 374 — Negotiation with a fence at +2, p.238
@@ -5683,6 +5706,7 @@ _prepareCharacter(sys, attr) {
     streetFence:        ['SR3EStreet', 'fenceRolled'],      // TODO 374 — finding a fence, pp.237-238
     modRemoval:        ['SR3EItemMods', 'removalRolled'],
     programWritten:    ['SR3EDeckDesigner', 'programWritten'],   // TODO 323 — Programming vs rating, MDF p.37 / Matrix p.79        // TODO 277 — a gunsmith takes a gas vent off, CC p.79-81
+    tarPit:            ['SR3ETarIC', 'pitTested'],               // TODO 372 — SR3 p.229-230
     hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
   };
 
@@ -11275,6 +11299,16 @@ _prepareCharacter(sys, attr) {
     }
   }
 
+  /** Who the Spell Defense covers — set outright, like the pool (SR3 p.183, TODO 370). */
+  async setSpellDefenseSubjects(subjects) {
+    const changes = { 'system.spellDefenseSubjects': [...subjects] };
+    if (!game.users.activeGM?.isSelf) {
+      await game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: this.uuid, changes });
+      return;
+    }
+    await this.update(changes);
+  }
+
   /**
    * Deduct n dice from the Spell Defense pool (clamped to available).
    * Accumulating (read-modify-write), so it relays intent like the other pools.
@@ -11302,6 +11336,7 @@ _prepareCharacter(sys, attr) {
     const changes = {
       'system.spellDefensePool':        0,
       'system.spellDefenseSorceryDice': 0,
+      'system.spellDefenseSubjects':    [],
     };
     if (!game.users.activeGM?.isSelf) {
       // Writing a constant 0, not a delta — safe as an absolute.
@@ -11368,7 +11403,39 @@ _prepareCharacter(sys, attr) {
     const specNote     = hasSDSpec ? ` (${sorRating}+2 spec)` : '';
     const spellAvail   = actor.system.derived?.availableSpellPool ?? 0;
 
-    let sor = 0, spl = 0;
+    /* Who is protected · SR3 p.183 (TODO 370). Scene tokens, else everyone; yourself ticked on a fresh
+     * declaration. Dice are declared once per turn: an edit later changes only the subjects. */
+    const self       = actorRef(actor);
+    const declared   = (actor.system.spellDefensePool ?? 0) > 0 || (actor.system.spellDefenseSorceryDice ?? 0) > 0;
+    const previous   = actor.system.spellDefenseSubjects ?? [];
+    const chosen     = new Set(previous.length || declared ? previous : [self]);
+    const maxSubjects = SpellDefense.maxSubjects(sorRating);
+    const ok         = a => a.type !== 'vehicle' && game.sr3e.isLiveActor(a);
+    const scene      = game.scenes?.viewed ?? game.scenes?.active ?? null;
+    let people = tokenRows(scene?.tokens?.contents ?? [], ok);
+    if (!people.length) people = game.sr3e.sceneFirst(game.actors.contents.filter(ok)).map(a => ({ ref: a.id, actor: a, name: a.name }));
+    if (!people.some(p => p.ref === self)) people.unshift({ ref: self, actor, name: actor.name });
+    const subjectRows = people.map(({ ref, actor: a, name }) => {
+      const problems = ref === self ? [] : SR3EActor._spellDefenseProblems(actor, a);
+      return `
+        <label class="sr-target-row">
+          <input type="checkbox" class="sd-subject" value="${foundry.utils.escapeHTML(ref)}" ${chosen.has(ref) ? 'checked' : ''}
+                 style="width:13px;height:13px;margin:0;appearance:auto;-webkit-appearance:checkbox"/>
+          <span>${foundry.utils.escapeHTML(name)}${problems.length ? ` <span style="font-size:11px;color:var(--sr-amber)">⚠ ${problems.join(', ')}</span>` : ''}</span>
+        </label>`;
+    }).join('');
+    const wireSubjects = (_event, dialog) => {
+      game.sr3e.SR3EQuery.trackDialog(opts.exchangeId, dialog);
+      const el = dialog.element;
+      const count = () => {
+        const n = el.querySelectorAll('.sd-subject:checked').length;
+        el.querySelector('#sd-count').textContent = `${n} of ${maxSubjects} subjects${n > maxSubjects ? ' ⚠ more than your Sorcery rating' : ''}`;
+      };
+      el.querySelectorAll('.sd-subject').forEach(c => c.addEventListener('change', count));
+      count();
+    };
+
+    let sor = 0, spl = 0, subjects = null;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${actor.name} — Declare Spell Defense` },
       content: `
@@ -11382,14 +11449,18 @@ _prepareCharacter(sys, attr) {
         <div style="display:flex;flex-direction:column;gap:8px">
           <label style="display:flex;align-items:center;justify-content:space-between;gap:8px">
             <span>Sorcery ${sorEffective}${specNote}</span>
-            <input type="number" id="sd-sor" value="0" min="0" max="${sorEffective}" style="width:60px"/>
+            <input type="number" id="sd-sor" value="0" min="0" max="${sorEffective}" style="width:60px" ${declared ? 'disabled' : ''}/>
           </label>
           <label style="display:flex;align-items:center;justify-content:space-between;gap:8px">
             <span>Spell Pool ${spellAvail}</span>
             <input type="number" id="sd-spl" value="0" min="0" max="${spellAvail}" style="width:60px"
-                   ${spellAvail === 0 ? 'disabled' : ''}/>
+                   ${spellAvail === 0 || declared ? 'disabled' : ''}/>
           </label>
-        </div>`,
+        </div>
+        ${declared ? '<p style="margin:6px 0 0;font-size:11px;color:var(--sr-muted)">Dice are already declared this turn — only the subjects change.</p>' : ''}
+        <p style="margin:12px 0 4px;font-size:12px">Protecting (same plane, within ${SpellDefense.range(SR3EActor.magicAttribute(actor.system.attributes))} m — p.183):
+          <span id="sd-count" style="color:var(--sr-muted)"></span></p>
+        <div class="sr-target-list" style="max-height:180px;overflow:auto">${subjectRows}</div>`,
       buttons: [
         {
           label: 'Commit',
@@ -11399,17 +11470,20 @@ _prepareCharacter(sys, attr) {
             const el = dialog.element;
             sor = Math.min(Math.max(0, parseInt(el.querySelector('#sd-sor')?.value) || 0), sorEffective);
             spl = Math.min(Math.max(0, parseInt(el.querySelector('#sd-spl')?.value) || 0), spellAvail);
+            subjects = [...el.querySelectorAll('.sd-subject:checked')].map(c => c.value);
           }
         },
         { label: 'None', action: 'none' },
       ],
       // Per-dialog, so the GM can withdraw it if the round moves on. Never a global
       // renderDialogV2 hook — two mages declaring at once would cross-wire.
-      render: (_event, dialog) => game.sr3e.SR3EQuery.trackDialog(opts.exchangeId, dialog),
+      render: wireSubjects,
     });
     game.sr3e.SR3EQuery.untrackDialog(opts.exchangeId);
 
-    if (sor + spl === 0) return null;
+    if (subjects === null || (!declared && sor + spl === 0)) return null;
+    await actor.setSpellDefenseSubjects(subjects);
+    if (declared) return { sorcery: 0, spell: 0, subjects };
     await actor.commitSpellDefense(sor, spl);
 
     // The GM needs to see what was committed — they are no longer the one entering it.
@@ -11423,9 +11497,68 @@ _prepareCharacter(sys, attr) {
               (${sor} Sorcery${spl ? ` + ${spl} Spell Pool` : ''})
             </span>
           </div>
+          <div class="sr-roll-meta" style="font-size:11px">Protecting: ${subjects.map(id => actorFrom(id)?.name ?? '?').join(', ') || 'no one'}</div>
         </div>`,
     });
-    return { sorcery: sor, spell: spl };
+    return { sorcery: sor, spell: spl, subjects };
+  }
+
+  /** The Resist Drain button's payload — one builder, so no card can drop a Drain modifier. */
+  static _spellDrainPayload(sc, extra = {}) {
+    return JSON.stringify({
+      actorId:           sc.attackerActorId,
+      drainStr:          sc.drainStr,
+      // The Force it DRAINS as — the cast Force less a limit taken off Drain (p.180, TODO 223).
+      force:             sc.drainForce ?? sc.force,
+      drainLevel:        sc.drainLevel ?? undefined,   // nominated Damage Level (combat spells)
+      sorceryRating:     sc.sorceryRating,
+      drainIsPhysical:   sc.drainIsPhysical,
+      spellName:         sc.spellName,
+      spellPoolForDrain: sc.spellPoolForDrain ?? 0,
+      sustainTN:         sc.sustainTN ?? 0,
+      multiDrain:        sc.multiDrain ?? 0,         // +2 per extra spell in the action (p.181)
+      ...extra,
+    }).replace(/'/g, '&#39;');
+  }
+
+  /** Who holds Spell Defense dice — sidebar actors and unlinked scene tokens, never the caster. */
+  static _spellDefenders(sc) {
+    const tokens   = (game.scenes?.viewed ?? game.scenes?.active)?.tokens?.contents ?? [];
+    const rows     = tokens.filter(t => !t.actorLink).map(t => t.actor).filter(Boolean);
+    const all      = [...game.actors.contents, ...rows];
+    return all.filter(a => (a.system.spellDefensePool ?? 0) > 0 && actorRef(a) !== sc.attackerActorId);
+  }
+
+  /** The scene token of an actor, if it has one here. */
+  static _tokenOf(actor) {
+    return actor?.token?.object ?? actor?.getActiveTokens?.()[0] ?? null;
+  }
+
+  /** Why this mage cannot protect this subject (other plane, too far) — SR3 p.183. */
+  static _spellDefenseProblems(mage, subject) {
+    const from = SR3EActor._tokenOf(mage), to = SR3EActor._tokenOf(subject);
+    let distance = null;
+    if (from && to && canvas?.ready) {
+      try { distance = canvas.grid.measurePath([from.center, to.center])?.distance ?? null; } catch { distance = null; }
+    }
+    return SpellDefense.problems({
+      magic:       SR3EActor.magicAttribute(mage.system.attributes),
+      distance,
+      mode:        mage.system.astralMode,
+      subjectMode: subject.system.astralMode,
+    });
+  }
+
+  /** The ⚠ notes under one mage's button: not protecting anyone here, or a subject out of reach. */
+  static _spellDefenseWarnings(mage, targetIds) {
+    const covered = SpellDefense.covered(mage.system.spellDefenseSubjects, targetIds);
+    if (!targetIds.length) return [];
+    if (!covered.length) return ['not protecting any target — the GM may allow it'];
+    return covered.flatMap(id => {
+      const subject = actorFrom(id);
+      const problems = subject ? SR3EActor._spellDefenseProblems(mage, subject) : [];
+      return problems.map(p => `${subject.name}: ${p}`);
+    });
   }
 
   /**
@@ -11434,9 +11567,7 @@ _prepareCharacter(sys, attr) {
    * When currentSuccesses reaches 0, shows "completely defended" + drain only.
    */
   static async postSpellDefenseCard({ currentSuccesses, sc, force }) {
-    const defenders  = game.actors.contents.filter(
-      a => (a.system.spellDefensePool ?? 0) > 0 && a.id !== actorFrom(sc.attackerActorId)?.id
-    );
+    const defenders  = SR3EActor._spellDefenders(sc);
     const casterName = actorFrom(sc.attackerActorId)?.name ?? 'Caster';
 
     if (currentSuccesses === 0 || defenders.length === 0) {
@@ -11453,11 +11584,13 @@ _prepareCharacter(sys, attr) {
         sc,
         force,
       }).replace(/'/g, '&#39;');
+      const warnings = SR3EActor._spellDefenseWarnings(a, sc.targetActorIds ?? []);
       return `
         <div class="sr-soak-action">
           <button class="sr-spell-defense-btn" data-payload='${btnPayload}'>
-            🛡 ${a.name}: Roll Spell Defense (${pool} ${pool === 1 ? 'die' : 'dice'} vs TN ${force})
+            🛡 ${a.name}: Roll Spell Defense (${pool} ${pool === 1 ? 'die' : 'dice'} vs TN ${force})${warnings.length ? ' ⚠' : ''}
           </button>
+          ${warnings.map(w => `<div style="font-size:11px;color:var(--sr-amber)">⚠ ${w}</div>`).join('')}
         </div>`;
     }).join('');
 
@@ -11471,6 +11604,8 @@ _prepareCharacter(sys, attr) {
           <div class="sr-roll-meta">
             ${casterName} — <strong>${currentSuccesses}</strong> hit${currentSuccesses !== 1 ? 's' : ''} remaining
           </div>
+          ${(sc.targetActorIds ?? []).length > 1 ? `<div class="sr-roll-meta" style="font-size:11px">${sc.targetActorIds.map(id =>
+            `${actorFrom(id)?.name ?? '?'} ${SpellDefense.left(sc.hitsByTarget?.[id] ?? sc.castSuccesses, sc.defenseReductions, id)}`).join(' · ')}</div>` : ''}
           ${defenderHtml}
           <div class="sr-soak-action">
             <button class="sr-spell-defense-proceed-btn" data-payload='${proceedPayload}'>
@@ -11495,12 +11630,11 @@ _prepareCharacter(sys, attr) {
           ? 'Each target may dodge, then resists the damage (p.183, p.197).'
           : `Each target resists vs Force ${force}.`}
       </div>`;
-      // Spell Defense took (cast − current) off the cast; each target loses the same from its own
-      // count against its own TN (p.182, TODO 171). No per-target record → everyone gets `current`.
-      const reduction = Math.max(0, (sc.castSuccesses ?? currentSuccesses) - currentSuccesses);
+      // Each target's own count against its own TN (p.182, TODO 171), less what was blocked for it —
+      // only the protected subjects lose successes (p.183, TODO 370).
       for (const targetId of (sc.targetActorIds ?? [])) {
         const own = sc.hitsByTarget?.[targetId] != null
-          ? Math.max(0, sc.hitsByTarget[targetId] - reduction)
+          ? SpellDefense.left(sc.hitsByTarget[targetId], sc.defenseReductions, targetId)
           : currentSuccesses;
         if (own > 0) html += SR3EActor._spellResistButton(sc, targetId, own);
       }
@@ -11509,15 +11643,7 @@ _prepareCharacter(sys, attr) {
     }
 
     // Drain is always owed
-    const drainPayload = JSON.stringify({
-      actorId:         sc.attackerActorId,
-      drainStr:        sc.drainStr,
-      force:           sc.drainForce ?? force,   // the Drain Force, limit taken off (p.180, TODO 223)
-      drainLevel:      sc.drainLevel ?? undefined,   // nominated Damage Level (combat spells)
-      sorceryRating:   sc.sorceryRating,
-      drainIsPhysical: sc.drainIsPhysical,
-      spellName:       sc.spellName,
-    }).replace(/'/g, '&#39;');
+    const drainPayload = SR3EActor._spellDrainPayload(sc, { force: sc.drainForce ?? force });
     html += `<div class="sr-soak-action">
       <button class="sr-drain-btn" data-payload='${drainPayload}'>
         ⚡ ${casterName}: Resist Drain
@@ -11626,6 +11752,12 @@ _prepareCharacter(sys, attr) {
   }
 
   /** The "🔮 Resist Spell" button markup for one target — carries the caster's successes + base damage. */
+  /** The Detection Spell Results line for one target · SR3 p.192. */
+  static _detectionLine(targetName, successes) {
+    return `<div class="sr-roll-meta" style="font-size:11px">🔎 <strong>${targetName}</strong>
+      (${successes} success${successes === 1 ? '' : 'es'}): ${DetectionSpells.resultText(successes)}</div>`;
+  }
+
   static _spellResistButton(sc, targetId, attackSuccesses) {
     const tActor = actorFrom(targetId);
     if (!tActor) return '';
@@ -11636,10 +11768,12 @@ _prepareCharacter(sys, attr) {
      * No Resist button: a line states the effect. Both sites that hand out spell buttons come through
      * here, so counterspelling (which lowers `attackSuccesses` first) still applies. */
     if (!sc.isElemental && !sc.isFling && !sc.isClout && WillingTarget.isNonLiving(tActor.type)) {
+      if (sc.isDetection) return SR3EActor._detectionLine(tActor.name, attackSuccesses);
       return `<div class="sr-roll-meta" style="font-size:11px">🧱 ${WillingTarget.effectLine({
         targetName: tActor.name, spellName: sc.spellName ?? 'The spell', successes: attackSuccesses, nonLiving: true })}</div>`;
     }
     if (WillingTarget.resolvesUnresisted(sc, targetId)) {
+      if (sc.isDetection) return SR3EActor._detectionLine(tActor.name, attackSuccesses);
       return `<div class="sr-roll-meta" style="font-size:11px">🤝 ${WillingTarget.effectLine({
         targetName: tActor.name, spellName: sc.spellName ?? 'The spell', successes: attackSuccesses, touch: !!sc.touch })}</div>`;
     }
@@ -11706,6 +11840,7 @@ _prepareCharacter(sys, attr) {
       attackSuccesses,
       baseDamage:      sc.damageBase,
       rawDamage:       sc.rawDamage,
+      detection:       sc.isDetection ? true : undefined,
     }).replace(/'/g, '&#39;');
     return `
       <div class="sr-soak-action">
@@ -11741,6 +11876,7 @@ _prepareCharacter(sys, attr) {
       force,
       rawDamage,
       spellName,
+      detection:       payload.detection,
     }).replace(/'/g, '&#39;');
 
     await ChatMessage.create({
@@ -11749,7 +11885,7 @@ _prepareCharacter(sys, attr) {
         <div class="sr-roll-card sr-soak-card">
           <div class="sr-roll-header">🔮 ${this.name} — Resist ${spellName ?? 'Spell'}</div>
           <div class="sr-roll-meta">
-            Opposing <strong>${attackSuccesses}</strong> casting hit${attackSuccesses !== 1 ? 's' : ''} — base <strong>${rawDamage}</strong>
+            Opposing <strong>${attackSuccesses}</strong> casting hit${attackSuccesses !== 1 ? 's' : ''}${payload.detection ? '' : ` — base <strong>${rawDamage}</strong>`}
           </div>
           <div class="sr-soak-fields">
             <label class="sr-soak-label">
@@ -11793,6 +11929,7 @@ _prepareCharacter(sys, attr) {
         baseDamage:      payload.baseDamage,
         force:           payload.force,
         rawDamage:       payload.rawDamage,
+        detection:       payload.detection,
       },
       skipWoundMod: true,
       // Sustained spells DO apply — the maintainer's ruling, 2026-09-14, reading p.178's "all tests"
@@ -11836,6 +11973,9 @@ _prepareCharacter(sys, attr) {
     // cast time and carries `sustainTN`; the rest (conjuring, wards, dispelling) count now.
     const sustainTN = Math.max(0, Number(payload.sustainTN ?? SR3EActor.standingTN(this)) || 0);
     drainTN += sustainTN;
+    // +2 per extra spell cast with the same action, on every one of their Drains (SR3 p.181, TODO 370).
+    const multiDrain = Math.max(0, Number(payload.multiDrain) || 0);
+    drainTN += multiDrain;
     // ⚠ **The Sorcery Test's own Rule of One costs +2 here** · SR3 p.182: "If the results are all
     //   ones … the spell fails and the target number for the Drain Resistance Test is increased by
     //   +2." Separate from, and cumulative with, the sustaining modifier above — a glitched cast
@@ -11903,7 +12043,7 @@ _prepareCharacter(sys, attr) {
           <div class="sr-roll-header">⚡ ${this.name} — Resist Drain</div>
           <div class="sr-roll-meta">
             Drain: <strong>${drainLevel} ${trackLabel}</strong>
-            (${drainStr ? `formula: ${drainStr}, F=${force} → ` : ''}TN ${drainTN}${sustainTN ? `, incl. sustaining spells +${sustainTN}` : ''})
+            (${drainStr ? `formula: ${drainStr}, F=${force} → ` : ''}TN ${drainTN}${sustainTN ? `, incl. sustaining spells +${sustainTN}` : ''}${multiDrain ? `, incl. several spells +${multiDrain}` : ''})
             ${physWarning}
           </div>
           ${payload.drainNote ? `<div style="color:var(--sr-muted);font-size:11px;margin:2px 0 4px">${payload.drainNote}</div>` : ''}
@@ -13833,6 +13973,8 @@ _prepareCharacter(sys, attr) {
     // TODO 275: the one derived pool — it follows the world's Matrix ruleset and reads an Orthodox
     // decker's actor-held deck stats itself.
     const hackPool = d.availableHackingPool ?? 0;
+    const hpMax    = HackingPool.cap(hackPool, compRating);   // SR3 p.44: no more than the skill dice
+    const hpNote   = d.hackingPoolBlocked || HackingPool.capNote(hackPool, compRating);
     const detectFactor  = (() => {
       const m = deck.masking ?? 0, s = deck.sleazeRating ?? 0;
       return s > 0 ? Math.ceil((m + s) / 2) : Math.ceil(m / 2);
@@ -13873,10 +14015,11 @@ _prepareCharacter(sys, attr) {
           <label>Utility TN modifier (−):
             <input type="number" id="ost-util" value="0" min="0" max="10" style="width:55px;margin-left:4px">
           </label>
-          <label>Hacking Pool (0–${hackPool}):
-            <input type="number" id="ost-hp" value="0" min="0" max="${hackPool}" style="width:55px;margin-left:4px">
+          <label>Hacking Pool (0–${hpMax}):
+            <input type="number" id="ost-hp" value="0" min="0" max="${hpMax}" style="width:55px;margin-left:4px">
           </label>
         </div>
+        ${hpNote ? `<p style="margin:0;font-size:11px;color:var(--sr-muted)">${hpNote}</p>` : ''}
       </div>`,
       buttons: [
         {
@@ -13888,7 +14031,7 @@ _prepareCharacter(sys, attr) {
             const subR = parseInt(sel?.options[sel.selectedIndex]?.dataset.rating ?? 0);
             opName     = dlg.element.querySelector('#ost-op')?.value?.trim() || 'System Test';
             utilMod    = Math.max(0, parseInt(dlg.element.querySelector('#ost-util')?.value) || 0);
-            hpAlloc    = Math.min(hackPool, Math.max(0, parseInt(dlg.element.querySelector('#ost-hp')?.value) || 0));
+            hpAlloc    = HackingPool.cap(parseInt(dlg.element.querySelector('#ost-hp')?.value) || 0, hpMax);
             deckerDice = compRating + hpAlloc;
             // The decker's own wounds (SR3 p.125 — every test but resisting or avoiding damage).
             deckerTN   = Math.max(2, subR + alertMod - utilMod + SR3EActor.woundTN(this) + SR3EActor.standingTN(this));
@@ -14058,6 +14201,11 @@ _prepareCharacter(sys, attr) {
     const dmgPower    = deck.mccp ?? 4;  // default attack power: MPCP Rating
 
     let confirmed = false, targetId = null, atkName = 'Attack', atkDice = 1, atkTN = tnIntruding, hpAlloc = 0, atkPower = dmgPower;
+    // The pool field's ceiling follows the utility rating as it is typed (SR3 p.44).
+    const wireHpCap = (_app, html) => {
+      const dice = html.querySelector('#occ-dice'), hp = html.querySelector('#occ-hp');
+      dice.addEventListener('input', () => { hp.max = HackingPool.cap(hackPool, parseInt(dice.value) || 0); });
+    };
 
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${this.name}: Cybercombat Attack` },
@@ -14065,6 +14213,7 @@ _prepareCharacter(sys, attr) {
         <p style="margin:0;font-size:12px;color:var(--color-text-dark-secondary)">
           Host: <strong>${host.name}</strong> (${secCode}, Sec.Value ${secVal}) &nbsp;|&nbsp;
           HP Available: <strong>${hackPool}</strong>
+          ${d.hackingPoolBlocked ? `<br>${d.hackingPoolBlocked}` : ''}
         </p>
         <label>Target IC:
           <select id="occ-target" style="width:100%;margin-top:2px">${icOpts}</select>
@@ -14085,8 +14234,8 @@ _prepareCharacter(sys, attr) {
             <input type="number" id="occ-pwr" value="${dmgPower}" min="1" max="20" style="width:55px;margin-left:4px">
           </label>
         </div>
-        <label>Hacking Pool (0–${hackPool}):
-          <input type="number" id="occ-hp" value="0" min="0" max="${hackPool}" style="width:55px;margin-left:4px">
+        <label>Hacking Pool (no more than the utility rating, SR3 p.44):
+          <input type="number" id="occ-hp" value="0" min="0" max="${HackingPool.cap(hackPool, 1)}" style="width:55px;margin-left:4px">
         </label>
         <p style="margin:0;font-size:11px;color:var(--sr-muted)">
           ${secCode} host — IC damage level: <strong>${dmgLevel}</strong>.
@@ -14103,11 +14252,14 @@ _prepareCharacter(sys, attr) {
             atkDice   = Math.max(1, parseInt(dlg.element.querySelector('#occ-dice')?.value) || 1);
             atkTN     = Math.max(2, parseInt(dlg.element.querySelector('#occ-tn')?.value)   || tnIntruding);
             atkPower  = Math.max(1, parseInt(dlg.element.querySelector('#occ-pwr')?.value)  || dmgPower);
-            hpAlloc   = Math.min(hackPool, Math.max(0, parseInt(dlg.element.querySelector('#occ-hp')?.value) || 0));
+            const hpWant = parseInt(dlg.element.querySelector('#occ-hp')?.value) || 0;
+            hpAlloc   = HackingPool.cap(hpWant, HackingPool.cap(hackPool, atkDice));
+            if (hpWant > hpAlloc) ui.notifications.info(`Hacking Pool held to ${hpAlloc}: no more than the utility rating or the pool (SR3 p.44).`);
           },
         },
         { label: 'Cancel', action: 'cancel' },
       ],
+      render: (_event, dialog) => wireHpCap(dialog, dialog.element),
     });
     if (!confirmed || !targetId) return;
     game.sr3e.SR3EActionLedger?.charge(this, 'matrixAction', 'Cybercombat');   // All Matrix actions are Complex — MDF p.8 (warn only)
@@ -14179,6 +14331,8 @@ _prepareCharacter(sys, attr) {
 
   async rollOrthodoxICAttack() {
     const sys  = this.system;
+    // Tar IC does no damage: it tests against the utility the decker used (TODO 372, SR3 p.228).
+    if (OrthodoxTarIC.kind(sys.orthodoxIcType)) return game.sr3e.SR3ETarIC.start(this);
     const host = sys.activeHostId ? actorFrom(sys.activeHostId) : null;
     if (!host) return void ui.notifications.warn('No host linked — open the IC sheet and use Set Host.');
 
@@ -14270,7 +14424,8 @@ _prepareCharacter(sys, attr) {
      */
     const defCcSkill   = deckerActor.items.find(i => i.type === 'skill' && /cybercombat/i.test(i.name));
     const totalDefDice = Math.max(1, defCcSkill?.system?.rating ?? 1);
-    const defHpAvail   = deckerActor.system.derived?.availableHackingPool ?? 0;
+    const defSkillDice = defCcSkill?.system?.rating ?? 0;
+    const defHpAvail   = HackingPool.cap(deckerActor.system.derived?.availableHackingPool ?? 0, defSkillDice);
     // Same base TN for both sides, plus the decker's sustained spells (p.178 — all tests but Damage
     // Resistance). Not their wounds: the defence avoids damage (p.125).
     const defTN        = atkTNOverride + SR3EActor.standingTN(deckerActor);
@@ -14288,6 +14443,7 @@ _prepareCharacter(sys, attr) {
       atkDice:       atkDiceOverride,
       atkTN:         atkTNOverride,
       defDice:       totalDefDice,
+      defSkillDice,   // SR3 p.44 — the Hacking Pool cap on the defence
       defTN,
       baseCode,
       icType:        sys.orthodoxIcType ?? '',   // SR3 p.230 — a black IC hit adds the decker's own Resistance Test
@@ -14356,7 +14512,7 @@ _prepareCharacter(sys, attr) {
     // The decker's Hacking Pool is charged HERE, from what the decker themselves submitted,
     // and only what they actually have is deducted and rolled. It used to be committed by
     // the IC's setup dialog with a bare `update`, before the decker had seen the card.
-    const defHpWant  = Math.max(0, parseInt(f('defender', 'sr-icia-def-hp')) || 0);
+    const defHpWant  = HackingPool.cap(parseInt(f('defender', 'sr-icia-def-hp')) || 0, ctx.defSkillDice ?? ctx.defDice);
     const defHpSpent = defHpWant > 0 ? await deckerActor.spendHackingPool(defHpWant) : 0;
 
     await SR3EActor.rollOpposedPair('ortho-ic', ctx,

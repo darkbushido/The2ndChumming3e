@@ -110,7 +110,7 @@ export async function run(t) {
     /ledgerRevert: \{ award: \{ karma: goodKarma, totalKarma: amount, karmaPool: poolGained \} \}/.test(awardKarma));
   const rewards = between(main, 'async function _openSessionRewardDialog', '\nasync function ');
   t.ok('Session Rewards records the award (with its nuyen) for the ↺',
-    /award: \{ karma: sp\.goodKarma, totalKarma: karma, karmaPool: sp\.poolGained, nuyen \}/.test(rewards)
+    /award: \{ karma: sp\.goodKarma, totalKarma: sp\.award, karmaPool: sp\.poolGained, nuyen \}/.test(rewards)
     && /ledgerReason: 'Session rewards', ledgerRevert \}/.test(rewards));
   t.ok('the ↺ names the line it undoes by kind', /data-kind="\$\{esc\(e\.kind\)\}"/.test(sheet)
     && /if \(kind === 'total'\) return SR3EActorSheet\._undoKarmaAward\(actor, entry\)/.test(sheet));

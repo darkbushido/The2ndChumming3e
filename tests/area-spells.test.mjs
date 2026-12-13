@@ -48,11 +48,11 @@ export async function run(t) {
   t.ok('…and can be ticked in the no-canvas list', !/a\.id !== attacker\.id && a\.type !== 'vehicle'/.test(item));
   t.ok('the dice roll at the HARDEST target\'s TN', /\(!best \|\| targetTNs\[t\.id\] > targetTNs\[best\.id\]\)/.test(item));
   t.ok('each target\'s TN rides on the cast', /targetTNs,\s*\n\s*castTN:\s+tn,/.test(item));
-  t.ok('withheld Sorcery dice are not rolled', /sorceryRating \+ specBonus - aoeWithheld/.test(item));
+  t.ok('withheld Sorcery dice are not rolled', /allocated - aoeWithheld/.test(item));
 
   const actor = read('scripts/documents/SR3EActor.js');
   t.ok('the result counts each target against its own TN', /SR3EActor\.hitsAgainst\(dice, sc\.targetTNs\[id\] \+ tnDelta\)/.test(actor));
   t.ok('…a target the dice did not reach gets no Resist button', /if \(hitsByTarget\[targetId\] > 0\) postRollHtml \+= SR3EActor\._spellResistButton/.test(actor));
-  t.ok('Spell Defense takes the same reduction off each target\'s own count',
-    /Math\.max\(0, sc\.hitsByTarget\[targetId\] - reduction\)/.test(actor));
+  t.ok('Spell Defense takes the blocked successes off each target\'s own count',
+    /SpellDefense\.left\(sc\.hitsByTarget\[targetId\], sc\.defenseReductions, targetId\)/.test(actor));
 }

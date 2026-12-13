@@ -1312,6 +1312,25 @@ exercised live** — these steps are the first pass. Orthodox needs the world on
 - [ ] Fill the monitor to 10 through that button → one *Cyberdeck Crashed* card with Orthodox dump shock (Stun, Power = Security Value, level by code); on a world with the gaps branch merged, still exactly **one** crash card.
 - [ ] Open question to settle against SR3 pp.222-224: the card goes from hits straight to boxes with **no damage-resistance test for the decker** — check the book and whether one is owed.
 
+### Orthodox Hacking Pool limits and tar IC — TODO 372 · `claude/cranky-ptolemy-43adeb` · 2026-12-12
+Unit and source-level cover: `tests/hacking-pool`, `orthodox-tar-ic`; 5 mutants. **Not yet walked live.** Needs a **full Foundry
+restart** (two new data fields) and an Orthodox world; join as **mcp-api** (GM) and **Player2** (a decker); reload the active GM's tab.
+
+**Hacking Pool (SR3 p.44)**
+- [ ] A decker with INT 6, MPCP 8 (pool 4) and Computer 2 → 💻 System Test: the pool field reads *0-2* with the "Capped at 2" line; typing 4 spends 2.
+- [ ] ⚔ Cybercombat: utility rating 1 → the pool field's ceiling is 1; raise the rating to 3 → ceiling 3. Typing more than the rating spends only the rating, with a notice.
+- [ ] IC attack card: the decker's corner offers no more Hack pool dice than their Cybercombat rating (0 without the skill), and charges no more than that.
+- [ ] User mode **Tortoise** → the Matrix tab says why there is no Hacking Pool, the pool reads 0 and every dialog offers 0. Back to VR-Hot → the pool returns, spent dice still spent.
+
+**Tar Baby and Tar Pit (SR3 p.228-230)**
+- [ ] IC sheet → type **Tar Baby** → a *Targets utility type* picker appears; set *operational*. Killer → no picker.
+- [ ] ⚔ Roll Attack → the dialog lists the decker's rated utilities, operational ones first, others and Armor / Sleaze marked ⚠. No damage anywhere.
+- [ ] IC wins → *crashes* card: Player2 (and the GM) can click *Mark … crashed*; Loaded Programs shows ⚠ crashed and ↻ Reload, which clears it. The GM's *undeploy* button removes the IC from the cybercombat target list; Player2 cannot click it.
+- [ ] Utility wins (or ties) → *holds* card; only the GM sees the whispered Sensor Test line.
+- [ ] **Tar Pit**, IC wins → a *Tar Pit Test (GM)* button, also in the ⏳ panel; it rolls IC Rating dice vs MPCP + Hardening. 0 successes → *Mark crashed*; 1+ → *Mark corrupted*, which marks **every** program of that name.
+- [ ] ↻ Reload on a corrupted program while still logged on → a warning, and it still reloads.
+- [ ] A TN of 7+ on either side → the ⏳ explosions card waits for both 💥 before the result posts.
+
 ### User modes (Matrix tab)
 
 | Mode | Initiative formula | Notes |
@@ -4513,3 +4532,41 @@ Use a car with Handling 3, Off-road Handling 5, Speed 100, a driver with the Car
 6. Cast a Permanent spell (duration P) with successes: the cast card shows the base time for its Drain Level and the time with all successes set aside.
 7. Heal/Treat in Healing still shows the same base turns.
 
+## 134. 🔎 Detection spells (TODO 230 — SR3 pp.182, 191-192; two clients: a player mage and the GM; reload both)
+Player mage (Magic 6) with *Detect Life* [F4], one ally token and one enemy token within 24 m, one token 40 m off, one hidden token nearby.
+- [ ] Cast: the Force dialog shows **The GM rolls secretly**, ticked, and "Force × Magic 6 metres". Then **Who gets the sense?** with the caster first.
+- [ ] The GM's window lists every other token with its distance: in range ticked, the 40 m one unticked with ⚠, the hidden one marked (hidden) and "out of sight". The player sees no list.
+- [ ] GM **Cancel the cast**: the player is told, and no Spell Pool was spent.
+- [ ] Cast again and **Roll secretly**: the GM gets a whispered card (dice, TN, per target hits / resistance / net and the table row). The player sees only the range card with **Resist Drain** and **🔒 Sustain** — no dice, no target names.
+- [ ] GM **📣 Reveal…**: the box holds the table line, can be edited; Post shows only those words to everyone; the button is then spent. Cancel leaves it usable. A player cannot press it.
+- [ ] Untick the secret box and cast: the caster ticks visible tokens only; the dice card shows the range; **Resist Spell** on the enemy ends in a 🔎 table line — **no Assign Damage button**. A willing ally gets the table line without resisting.
+- [ ] *Clairvoyance*, secret, nothing ticked: one line vs TN 6. *Combat Sense* casts as before (no checkbox).
+
+
+
+## 135. 🔮 Several spells in one action, Spell Defense subjects (TODO 370 — SR3 pp.181, 183; needs a FULL Foundry restart: `spellDefenseSubjects` is new)
+
+1. Sorcerer, Magic tab → **🔮 Cast several**: pick two spells (repeat one is allowed) and split the Sorcery dice. The dialog shows the dice used, `Drain TN +2`, and ⚠ when over the dice or over Sorcery-rating spells.
+2. Both cast in turn, each with its own targets and Spell Pool; each card says "Several spells: Drain TN +2" and Resist Drain shows "incl. several spells +2". One Complex Action on the ledger.
+3. Start combat, roll initiative: each mage's Spell Defense prompt lists scene tokens, yourself ticked, with a subject counter (⚠ over Sorcery rating) and ⚠ on anyone over Magic × 100 m or on another plane.
+4. An enemy casts at a protected ally: the mage's block button has no warning. At someone unprotected: the button is there with "⚠ not protecting any target".
+5. Area spell catching a protected and an unprotected token: after the block, only the protected one's successes drop (the Resist buttons and card list show it).
+6. Magic tab → **🛡 Spell Defense** again in the same turn: dice boxes are disabled, subjects can be changed, the card says who is protected.
+
+## 136. 🌌 Astral projection and spirit domains (TODO 371 — SR3 pp.172-174, 184, 186; needs a FULL Foundry restart: data model changed)
+
+- [ ] A Full Magician in combat presses **Astral Plane**: a card (Exclusive Complex Action, 1 Essence an hour, both movement rates) and the tracker pips fill. Pressing it again posts the return card.
+- [ ] While projecting: **+1 h / −1 h** move "Body Essence x / y" and post a card; at 0 the card says the body dies. The Essence attribute and Magic do not change. Returning clears the hours.
+- [ ] A Shamanic character has **Current domain** on the Magic tab and it survives a reload. With Forest set, the summon dialog preselects the Forest Spirit; choosing a Hearth Spirit, a second Forest Spirit, or summoning while projecting warns and still lets you roll.
+- [ ] With a Forest Spirit holding services, change the domain: a card lists it. Player2 (not the owner) cannot press **Cancel remaining services**; the owner can, the spirit goes to 0 services and stays.
+- [ ] GM → Rollable Tables → **🌅 Sunrise / Sunset**: lists nature spirits only (no elemental), all ticked; untick one, confirm — the others' actors, tokens and combatants are gone and one card is posted.
+
+## 137. 🔮 Magical groups and strictures (TODO 378 — MitS pp.62-65; needs a FULL Foundry restart: new actor fields)
+1. As GM: Rollable Tables → **🔮 Magical Groups**. New group "Order", strictures Sacrifice, Geasa, Oath; 7 other members; dues 500¥; link ticked. A player sees no button.
+2. **Join…** an Awakened PC with Karma 10, nuyen 2000: the line reads Magic/best Magical Skill dice vs TN 7 (grade 0). 🎲 rolls a card; **Admit** takes 3 Karma and 500¥ (ledger ↺ undoes it). **Refused** on another PC: the next Join shows TN halved (4) and a second refusal warns they can't be admitted.
+3. Their Magic tab lists **Order** with strictures. *+ Broken stricture…* records Deed; ✕ removes it.
+4. **✦ Initiate**: "In Order (× 2)" costs 12 at grade 1 and preselects the Oath ordeal (9). With one broken stricture: 🎲 rolls Magic vs TN 2. *Failed* → nothing spent; *Passed* → tally wiped, record shows the group.
+5. **Lose a Magic point** without ticking the geas: the *Record a broken Geasa stricture* tick appears; confirming adds it.
+6. **Award Karma** 5 on a member: *Sacrifice −1* pre-ticked → +4; unticked → +5 and a Sacrifice breach on their tab. **Session Rewards** shows the same tick under their name.
+7. **Found / link test…** on a new unlinked group with two member PCs: TN 12 − strictures; 3 founding Karma ticked; bought dice cost 3 each; *No link* still charges, *Link established* lets them pick the group when initiating.
+8. **expel** a sworn member: a card offers 🎲 Magic loss check (their player only); on a loss the Lose-a-point dialog opens. Change a linked group's strictures in Edit: a prompt offers to break the link.
