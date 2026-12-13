@@ -22,6 +22,8 @@
  *   beats normal as the default; the player may switch among what they have.
  */
 
+import { AdeptGeasa } from './adept-geasa.mjs';
+
 /** Foundry vision-mode ids this system registers (plus core `basic`). */
 export const VISION = Object.freeze({
   normal: 'basic',
@@ -138,7 +140,8 @@ export function mundaneSenses(actor, vision = {}) {
   for (const n of vision.natural ?? []) sources[n.column]?.push(n.source ?? `racial (${vision.metatype})`);
   for (const c of vision.cyber ?? []) sources[c.column]?.push(c.source);
 
-  for (const i of actor?.items ?? []) {
+  // A power shut off by its broken geas grants no sense (MitS p.33).
+  for (const i of AdeptGeasa.liveItems(actor?.items, actor?.system?.powerGeasa)) {
     const name = String(i?.name ?? '');
     if (i?.type === 'cyberware' && ULTRA.test(name)) sources.ultrasound.push(name);
     // Adept Improved Sense (Imp. Sense: Low-Light Vision / Thermo Vision) — natural to the adept.

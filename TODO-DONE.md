@@ -11278,3 +11278,18 @@ spell permanent), reflecting, shielding (a focus at 4 × Force). Start with Cent
 Reflecting beside Spell Defense, Quickening, Invoking, Masking, Cleansing, Divining, and a stated note for every technique.
 Rulings: shielding's +TN is capped per initiate and stacks; quickening Karma is at most twice the Force. Anchoring and
 Possessing are notes only ([#392](TODO.md#392), [#393](TODO.md#393)); the rest is [#394](TODO.md#394). Not walked live.
+
+## 380. ✅ Adept geasa on powers, and the Karma Power Point — **split from 228, 2026-12-11** — **DONE 2026-12-12** (commit d08eb541)
+
+**MitS p.33:** an adept's geased power costs 75% (rounded up to the nearest 0.25, minimum 0.25), one geas per power,
+breaking it shuts off only the powers it covers. Also from 228's play note (2026-10-23): an adept buys a Power Point
+with Karma without initiating. The book check found the Karma purchase is SR3 p.168 and MitS p.24 says a *magician
+adept* may not buy them (and chooses a Power Point or a technique at initiation) — so the Spend calculator should
+refuse nothing but name that rule for magician adepts. The maintainer to rule.
+
+**Built:** `scripts/data/adept-geasa.mjs` (`tests/adept-geasa.test.mjs`); ⛓ on each power, the geas block on the Magic
+tab, the adept's own lost-point dialog, and the magician adept's choice. Rulings (2026-12-12): a broken geas switches
+its powers off; lost-point and ordeal geasa sit on powers; a magician adept's Karma Power Point is offered with a
+warning; every distinct geas counts toward Willpower; a magician adept's Magic still rises when a technique is taken.
+Checked against MitS pp.24, 33 and SR3 p.168 (PDF = printed + 2). Not checked in a live Foundry (TESTING §141).
+Left out: 396, 397.

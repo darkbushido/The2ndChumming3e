@@ -1,3 +1,5 @@
+import { AdeptGeasa } from '../data/adept-geasa.mjs';
+import { Geasa } from '../data/geasa.mjs';
 import { TokenSenses } from '../data/token-senses.mjs';
 import { mismatchedParts } from '../data/street.mjs';
 import { AstralProjection } from '../data/astral-projection.mjs';
@@ -3014,7 +3016,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const typeEntry  = SR3E.magicTypes.find(t => t.name === magicType);
     // No type set → no restriction; otherwise derive from astral field
     // Adepts perceive only with the Astral Perception power (SR3 p.169) — one rule with the 👁 vision column (TODO 299).
-    const astralCap  = game.sr3e.TokenSenses.astralAccess({ magic: 1, magicType, typeCap: typeEntry?.astral ?? '', items: actor.items });
+    const astralCap  = game.sr3e.TokenSenses.astralAccess({ magic: 1, magicType, typeCap: typeEntry?.astral ?? '', items: AdeptGeasa.liveItems(actor.items, sys.powerGeasa) });
     const canProject = astralCap === 'projection';
     const canPerceive = astralCap === 'projection' || astralCap === 'perception';
 
@@ -3175,20 +3177,25 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       ${isAdept ? (() => {
         const powers  = actor.items.filter(i => i.type === 'adeptpower')
           .sort((a, b) => a.name.localeCompare(b.name));
-        const ppUsed  = Math.round(powers.reduce((sum, p) => {
-          const cost  = p.system.powerCost ?? 0;
-          const lvl   = p.system.hasLevels ? (p.system.level ?? 1) : 1;
-          return sum + cost * lvl;
-        }, 0) * 100) / 100;
+        const geasa   = actor.system.powerGeasa ?? [];
+        const ppUsed  = Math.round(powers.reduce((sum, p) => sum + AdeptGeasa.powerCost(p.system, geasa), 0) * 100) / 100;
         // Magic, plus any Power Points bought with Good Karma (20 each, SR3 p.168).
         const ppBought = actor.system.powerPointsBought ?? 0;
-        const ppTotal  = (actor.system.attributes?.magic?.value ?? 0) + ppBought;
+        const ppForgone = actor.system.powerPointsForgone ?? 0;
+        const ppTotal  = AdeptGeasa.powerPoints({
+          magic:  actor.system.attributes?.magic?.value ?? 0,
+          bought: ppBought, forgone: ppForgone,
+          broken: AdeptGeasa.brokenPoints(geasa, actor.system.attributes?.magic?.base ?? 0),
+        });
         const ppOver   = ppUsed > ppTotal;
         const boostState = actor.system.derived?.attributeBoost ?? {};
         const pwRows  = powers.length ? powers.map(p => {
           const lvl      = p.system.hasLevels ? (p.system.level ?? 1) : '—';
           const cost     = p.system.powerCost ?? 0;
-          const totalCost = p.system.hasLevels ? Math.round(cost * (p.system.level ?? 1) * 100) / 100 : cost;
+          const totalCost = AdeptGeasa.powerCost(p.system, geasa);
+          const geas      = AdeptGeasa.find(geasa, p.system.geasId);
+          const geasNote  = !geas ? '' : ` <span class="sr-bd-note"${geas.broken ? ' style="color:var(--sr-red)"' : ''}
+              title="${(geas.note || '').replace(/"/g, '&quot;')} (MitS p.33)">⛓ ${Geasa.label(geas.kind)}${geas.broken ? ' broken — off' : ''}</span>`;
 
           // Attribute Boost is the only ACTIVATED power the system implements (SR3 p.168).
           // It gets a trigger; everything else is passive or GM-adjudicated and gets none.
@@ -3196,6 +3203,9 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           const target = kind === 'attributeBoost'
             ? game.sr3e?.SR3E?.attributeBoostTarget?.(p.name) : null;
           const live   = target ? boostState[target] : null;
+          const geasBtn = `
+            <button type="button" class="sr-boost-btn" data-sr-init="geasPower" data-item-id="${p.id}"
+                    title="Geas on this power (MitS p.33): voluntary geasa cost 75 %">⛓</button>`;
           const boostBtn = kind !== 'attributeBoost' ? '' : `
             <button type="button" class="sr-boost-btn" data-action="attributeBoost"
                     data-item-id="${p.id}"
@@ -3205,11 +3215,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           <div class="item-row" data-item-id="${p.id}">
             <span class="item-name">${p.name}${live
               ? ` <span class="sr-bd-note">+${live.applied} for ${live.turns} turn${live.turns !== 1 ? 's' : ''} · drain ${live.drainTN}${live.drainLevel}</span>`
-              : ''}</span>
+              : ''}${geasNote}</span>
             <span class="item-cell">${cost}</span>
             <span class="item-cell">${lvl}</span>
             <span class="item-cell">${totalCost}</span>
-            ${boostBtn}
+            ${boostBtn}${geasBtn}
             ${this._itemControls(p.id, false)}
           </div>`;
         }).join('') : '<p class="empty-list">No adept powers.</p>';
@@ -3252,7 +3262,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         <div style="display:flex;align-items:center;gap:16px;margin-bottom:8px">
           <h3 class="section-hdr" style="margin:0">Adept Powers</h3>
           <span style="font-size:12px;color:${ppOver ? 'var(--sr-red)' : 'var(--sr-muted)'}">
-            Power Points: <strong>${ppUsed} / ${ppTotal}</strong>${ppBought ? ` <span title="Magic ${ppTotal - ppBought} + ${ppBought} bought with Good Karma (SR3 p.168)">(${ppBought} bought)</span>` : ''}
+            Power Points: <strong>${ppUsed} / ${ppTotal}</strong>${ppBought ? ` <span title="${ppBought} bought with Good Karma (SR3 p.168)">(${ppBought} bought)</span>` : ''}${ppForgone ? ` <span title="Techniques taken instead of Power Points (MitS p.24)">(${ppForgone} traded)</span>` : ''}
           </span>
         </div>
         ${ppOver ? `<div class="sr-alert sr-alert--danger" style="margin-bottom:6px">⚠ Power points exceed Magic${ppBought ? ' plus those bought' : ' rating'}</div>` : ''}
@@ -6528,9 +6538,13 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const awakened  = (attrs.magic?.base ?? attrs.magic?.value ?? 0) > 0 || !!sys.magicType;
     if ((sys.magicType ?? '') === 'Adept') {
       // p.168: "adepts may purchase additional Power Points at a cost of 20 Good Karma Points per Power Point".
-      const have = (attrs.magic?.value ?? 0) + (sys.powerPointsBought ?? 0);
+      const have = AdeptGeasa.powerPoints({ magic: attrs.magic?.value ?? 0, bought: sys.powerPointsBought,
+        forgone: sys.powerPointsForgone, broken: AdeptGeasa.brokenPoints(sys.powerGeasa, attrs.magic?.base ?? 0) });
       const cost = GK.powerPointCost(1);
-      magicHtml.push(row('pp:buy', 'Power Point', `${have} → ${have + 1}`, cost, cost <= karma));
+      // MitS p.24: "Magician adepts may not purchase Power Points with Karma". Offered with the rule named.
+      const barred = AdeptGeasa.isMagicianAdept(sys.magicType, actor.items);
+      magicHtml.push(row('pp:buy', barred ? 'Power Point ⚠ magician adepts may not (MitS p.24)' : 'Power Point',
+        `${have} → ${have + 1}`, cost, cost <= karma));
     }
     if (awakened) {
       // p.180: Karma = the desired Force (less a limit's modifier, p.181) — the Force is asked next.
@@ -6656,6 +6670,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
 
     // An adept's Power Point · SR3 p.168, 20 Good Karma each.
     if (type === 'pp') {
+      if (AdeptGeasa.isMagicianAdept(sys.magicType, actor.items) && !await foundry.applications.api.DialogV2.confirm({
+        window: { title: 'Magician adept' },
+        content: '<p>MitS p.24: a magician adept may not buy Power Points with Karma. Buy one anyway (GM\'s call)?</p>',
+      })) return;
       const had = sys.powerPointsBought ?? 0;
       await actor.update({ 'system.powerPointsBought': had + 1, 'system.karma': karma - chosenCost },
         { ledgerReason: `Power Point (${had + 1} bought)`,

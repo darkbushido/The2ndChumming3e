@@ -245,5 +245,5 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   A reflected spell (`spellContext.reflected`) owes no Drain and offers no Sustain. A quickened entry
   (`sustainedSpells[].quickened` = Karma) costs no TN; Karma Force to **twice Force total** (maintainer's ruling).
   Anchoring and Possessing are notes only (TODO 392, 393).
-- Not built (TODO 380, 381, 392-395): adept geasa on powers, rolled ordeals; finding a group, resources, patrons.
+- Not built (TODO 381, 392-397): giving up a geas, Magical Power, rolled ordeals; finding a group, resources, patrons.
 

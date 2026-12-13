@@ -219,5 +219,5 @@ export async function run(t) {
     /row\(`focus:\$\{it\.id\}:ask`/.test(calc) && /parts\[2\] === 'ask'/.test(calc) && /id="fc-force"/.test(calc));
   t.ok('the ↺ is the GM\'s', /game\.user\.isGM && L\.undoable\(e\)/.test(sheetSrc));
   t.ok('Power Points bought count toward the adept\'s total',
-    /ppTotal\s+= \(actor\.system\.attributes\?\.magic\?\.value \?\? 0\) \+ ppBought/.test(sheetSrc));
+    /ppTotal\s+= AdeptGeasa\.powerPoints\(\{[\s\S]{0,120}bought: ppBought, forgone: ppForgone/.test(sheetSrc));
 }

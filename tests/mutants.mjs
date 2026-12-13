@@ -143,6 +143,7 @@ const SHIELDING = { module: '../scripts/data/metamagic.mjs', klass: 'Shielding' 
 const QUICKENING = { module: '../scripts/data/metamagic.mjs', klass: 'Quickening' };
 const REFLECTING = { module: '../scripts/data/metamagic.mjs', klass: 'Reflecting' };
 const MGROUPS = { module: '../scripts/data/magic-group.mjs', klass: 'MagicGroups' };
+const ADEPTGEASA = { module: '../scripts/data/adept-geasa.mjs', klass: 'AdeptGeasa' };
 const MISFIRE = { module: '../scripts/data/misfire.mjs', klass: 'Misfire' };
 const COLLISIONS = { module: '../scripts/data/collisions.mjs', klass: 'Collisions' };
 const VTHREAT = { module: '../scripts/data/visible-threat.mjs', klass: 'VisibleThreat' };
@@ -6652,6 +6653,55 @@ export const MUTANTS = [
     ...QUICKENING, method: 'clampKarma',
     was:    'no ceiling on quickening Karma (ruled twice the Force, TODO 379)',
     impl:   (f, k) => Math.max(f, k),
+  },
+  {
+    id:     'adept-geas-discount-per-level',
+    suite:  'adept-geasa',
+    ...ADEPTGEASA, method: 'geasedCost',
+    was:    "rounding each level's discount or to the nearest quarter, not the total up (MitS p.33: 1.125 is 1.25)",
+    impl:   t => Math.max(0.25, Math.floor(Number(t) * 0.75 * 4) / 4),
+  },
+  {
+    id:     'adept-geas-loss-discounted',
+    suite:  'adept-geasa',
+    ...ADEPTGEASA, method: 'powerCost',
+    was:    'a lost-Magic or ordeal geas discounting the power; MitS pp.33, 60: only a voluntary geas does',
+    impl:   (system = {}, geasa = []) => { const total = (Number(system.powerCost) || 0) * (system.hasLevels ? (Number(system.level) || 1) : 1); return geasa.some(g => g.id === system.geasId) ? Math.max(0.25, Math.ceil(total * 3 - 1e-9) / 4) : total; },
+  },
+  {
+    id:     'adept-geas-breaks-all',
+    suite:  'adept-geasa',
+    ...ADEPTGEASA, method: 'powerOff',
+    was:    "one broken geas shutting off every geased power, the magician's rule; MitS p.33: only its own",
+    impl:   (system = {}, geasa = []) => !!system?.geasId && geasa.some(g => g.broken),
+  },
+  {
+    id:     'adept-geas-voluntary-adds-magic',
+    suite:  'adept-geasa',
+    ...ADEPTGEASA, method: 'magicBonus',
+    was:    'a voluntary geas counted as a lost Magic point; MitS p.31: geasa never add Magic',
+    impl:   (geasa, base) => (Number(base) > 0 ? (geasa ?? []).filter(g => !g.broken).length : 0),
+  },
+  {
+    id:     'adept-geas-voluntary-shed',
+    suite:  'adept-geasa',
+    ...ADEPTGEASA, method: 'shed',
+    was:    'initiation shedding a voluntary geas; MitS p.33: it cannot be removed',
+    impl:   (geasa, id) => (geasa.some(g => g.id === id && g.source !== 'ordeal') ? geasa.filter(g => g.id !== id) : null),
+  },
+  {
+    id:     'adept-geas-willpower-ignores-voluntary',
+    suite:  'adept-geasa',
+    ...ADEPTGEASA, method: 'held',
+    was:    "voluntary geasa left out of the Willpower limit (the maintainer's ruling: every distinct geas counts)",
+    impl:   (sys = {}) => (sys.geasa ?? []).length + (sys.powerGeasa ?? []).filter(g => g.source !== 'voluntary').length,
+  },
+  {
+    id:     'magician-adept-gets-point-and-technique',
+    suite:  'adept-geasa',
+    ...INITIATION, method: 'powerPointsForgone',
+    was:    'a magician adept getting both the Power Point and a technique; MitS p.24: one or the other',
+    impl:   () => 0,
   },
 
 ];

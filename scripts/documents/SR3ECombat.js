@@ -1,4 +1,5 @@
 import { QuickStrike } from '../data/quick-strike.mjs';
+import { AdeptGeasa } from '../data/adept-geasa.mjs';
 import { ShockStun } from '../data/shock-stun.mjs';
 import { RoundQueue } from '../data/round-queue.mjs';
 import { actorFrom } from '../data/actor-ref.mjs';
@@ -526,7 +527,7 @@ export class SR3ECombat extends Combat {
     const index = flags.queueIndex ?? 0;
     for (const cbt of combat.combatants) {
       const actor = cbt.actor;
-      if (!actor || !(actor.items ?? []).some(i => QuickStrike.isPower(i))) continue;
+      if (!actor || !AdeptGeasa.liveItems(actor.items, actor.system?.powerGeasa).some(i => QuickStrike.isPower(i))) continue;
       if (!game.user.isGM && !actor.isOwner) continue;
       const row = el.querySelector(`[data-combatant-id="${cbt.id}"]`);
       if (!row || row.querySelector('.sr3e-quick-strike')) continue;

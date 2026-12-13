@@ -25,7 +25,20 @@ export const Initiation = {
     { key: 'geas',      label: 'Shed a geas (no new Magic)',  magic: 1, net: 0 },
   ],
 
-  option(key) { return Initiation.OPTIONS.find(o => o.key === key) ?? null; },
+  /** A magician adept takes EITHER a Power Point or a technique (MitS p.24, TODO 380). */
+  POWER_POINT_OPTION: { key: 'powerPoint', label: 'Gain an extra Power Point (magician adept)', magic: 1, net: 1 },
+
+  optionsFor(kind) {
+    return kind === 'magicianAdept' ? [Initiation.POWER_POINT_OPTION, ...Initiation.OPTIONS] : Initiation.OPTIONS;
+  },
+
+  option(key) { return [...Initiation.OPTIONS, Initiation.POWER_POINT_OPTION].find(o => o.key === key) ?? null; },
+
+  /**
+   * Power Points a grade takes away: a magician adept who learns a technique forgoes the point that grade's Magic
+   * would give (p.24). ⚠ Magic still rises — the maintainer's ruling; the book doesn't say.
+   */
+  powerPointsForgone(kind, option) { return kind === 'magicianAdept' && option === 'technique' ? 1 : 0; },
 
   /** Base cost: 5 + the grade sought (p.58). */
   baseCost(newGrade) { return 5 + Math.max(1, int(newGrade)); },
@@ -111,7 +124,7 @@ export const Initiation = {
 
   /**
    * May this kind of character learn it? Adepts only Centering, Divining, Masking; Quickening and Shielding need
-   * Sorcery (conjurers can't). A magician adept may learn any (p.24). `kind`: 'magician' | 'adept' | 'conjurer'.
+   * Sorcery (conjurers can't). A magician adept may learn any (p.24). `kind`: 'magician' | 'magicianAdept' | 'adept' | 'conjurer'.
    */
   canLearn(key, kind = 'magician') {
     const t = Initiation.technique(key);

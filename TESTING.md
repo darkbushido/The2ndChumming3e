@@ -4608,3 +4608,14 @@ Two clients (a player mage and the GM). Give the mage grade 3 and the techniques
 7. **Invoking**: a successful summoning shows *Invoke the great form* (TN Force × 2 − grade) → second Drain button.
 8. **Masking**: 👁 See through masking between two actors, with and without deliberate masking.
 9. **Cleansing** count 3: TN 6, then a 3D Drain button. **Divining**: the result is whispered to the GM.
+
+## 141. ⛓ Adept geasa on powers, magician adepts (TODO 380 — MitS pp.24, 33, 60; SR3 p.168; needs a FULL Foundry restart: `powerGeasa`, `geasId`, `powerPointsForgone` are new)
+- [ ] On an adept, every power row has ⛓. On a levelled power costing 1.5 in all, pick "New voluntary: Time", note "night only": the Total reads 1.25, the Power Points line follows, and the Magic tab's geas block lists it with the power's name.
+- [ ] Put a second power under the same geas from its ⛓: one row in the block, both names. Tick **broken**: both rows read "broken — off", their bonuses leave the sheet (attribute, initiative dice, armour), other powers keep theirs, and no roll gains a TN. Untick: all back.
+- [ ] A broken geas on Attribute Boost: ⚡ warns and rolls nothing; a running boost stops applying. On Quick Strike: ⚡ leaves the tracker row. On Astral Perception (two clients): the 👁 column drops the astral entries for the player.
+- [ ] **⬇ Lose a Magic point…** on an adept asks which powers to geas (the chosen Power Points are summed; not 1 is noted), not a magician geas. Magic base drops 1, derived Magic holds while the geas is kept and drops when it is ticked broken; the Power Point total does not change on breaking.
+- [ ] Untick "Geas powers": the chat card says 1 Power Point of powers is given up, and nothing is removed for you.
+- [ ] Initiate an adept with the **Geas** ordeal: a geas "(ordeal — can never be removed)" with no power yet; ⛓ puts the new power under it at full cost. ✕ on it asks first.
+- [ ] Option **Shed a geas** on an adept lists only lost-point geasa; after it, the power costs the same and works, Magic base +1. The ledger's ↺ brings the geas back on the power.
+- [ ] Magician adept (an adept with **Magical Power**): initiation offers "Gain an extra Power Point" and every technique; learning one raises Magic but not the Power Point total ("(1 traded)"), the Power Point option raises both.
+- [ ] Spend Karma on a magician adept: the Power Point row names MitS p.24 and asks before buying. A plain adept sees no warning.
