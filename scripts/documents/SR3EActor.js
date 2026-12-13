@@ -5651,6 +5651,7 @@ _prepareCharacter(sys, attr) {
     'ortho-ic':     ['SR3EActor', '_postOrthoICAttackResult'],
     'ortho-cc':     ['SR3EActor', '_postOrthoCCResult'],
     purchase:       ['SR3EPurchase', 'onNegotiated'],   // TODO 82 — the haggle, SR3 p.273
+    fence:          ['SR3EStreet', 'fenceSettled'],     // TODO 374 — Negotiation with a fence at +2, p.238
   };
 
   /**
@@ -5674,6 +5675,12 @@ _prepareCharacter(sys, attr) {
     perception:        ['SR3EPerception', 'rolled'],           // TODO 304 — the sheet's 👁 Perception Test, p.231-232  // TODO 195 — Perception vs Concealability, p.231
     legwork:           ['SR3ELegwork', 'rolled'],                 // TODO 268 — Etiquette for legwork, p.253-254
     training:          ['SR3ETraining', 'rolled'],                // TODO 309 — Train first, SR3 p.245 / Shadowrun Companion p.49
+    streetNotice:       ['SR3EStreet', 'noticed'],          // TODO 374 — the officer's Perception before the legality roll, p.273
+    streetOfficer:      ['SR3EStreet', 'officerRolled'],    // TODO 374 — officer vs restriction level, p.273
+    streetVerifyStick:  ['SR3EStreet', 'stickRolled'],      // TODO 374 — a forged credstick vs the system, p.239
+    streetVerifySystem: ['SR3EStreet', 'systemRolled'],
+    streetPermit:       ['SR3EStreet', 'permitRolled'],     // TODO 374 — Etiquette vs Availability +2, p.274
+    streetFence:        ['SR3EStreet', 'fenceRolled'],      // TODO 374 — finding a fence, pp.237-238
     modRemoval:        ['SR3EItemMods', 'removalRolled'],
     programWritten:    ['SR3EDeckDesigner', 'programWritten'],   // TODO 323 — Programming vs rating, MDF p.37 / Matrix p.79        // TODO 277 — a gunsmith takes a gas vent off, CC p.79-81
     hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17

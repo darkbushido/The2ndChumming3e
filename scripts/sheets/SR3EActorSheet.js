@@ -80,6 +80,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       applyStress:      SR3EActorSheet._onApplyStress,        // TODO 109
       woundEffects:     SR3EActorSheet._onWoundEffects,        // TODO 129
       buyGear:          SR3EActorSheet._onBuyGear,             // TODO 82
+      street:           SR3EActorSheet._onStreet,              // TODO 374
       buildModded:      SR3EActorSheet._onBuildModded,         // TODO 283
       deleteLedgerEntry: SR3EActorSheet._onDeleteLedgerEntry,  // TODO 153
       toggleTlex:       SR3EActorSheet._onToggleTlex,         // TODO 110
@@ -814,6 +815,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             <button type="button" class="btn-sm" data-action="openPerception"
                     title="Perception Test: Intelligence dice against TN 4 and the Perception Test Modifiers — the GM names the number (SR3 p.231-232)">👁 Perception</button>
             ${/* TODO 317: up here beside 👁 Perception, off the Bio tab (requested at the table 2026-11-22). */ ''}
+            <button type="button" class="btn-sm" data-action="street" title="Officer check and fines, ID check, permits, fencing (SR3 pp.237-239, 273-274)">⚖ Street</button>
             <button type="button" class="btn-sm" data-action="buyGear"
                     title="Buy gear — legal items at the store, the rest through a contact; the system routes it (SR3 pp.272-273)">🛒 Buy gear…</button>
             <span class="wound-mod-display">
@@ -3478,6 +3480,9 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       <h3 class="section-hdr" style="margin-top:1rem">Resources</h3>
       <div class="bio-fields">
         ${this._inlineField('Nuyen (¥)', 'system.nuyen', sys.nuyen, 'number', 100)}
+        ${this.actor.type !== 'character' ? '' : `<label title="SR3 p.238: a permit needs a valid SIN">SIN
+          <select name="system.sin">${[['', 'Not recorded'], ['real', 'Real'], ['criminal', 'Criminal'], ['sinless', 'SINless']]
+            .map(([k, l]) => `<option value="${k}"${(sys.sin ?? '') === k ? ' selected' : ''}>${l}</option>`).join('')}</select></label>`}
         <button type="button" class="btn-sm" data-action="adjustFunds" style="align-self:flex-end"
                 title="Add or take away an amount, or give nuyen to another character — each leaves a line in the 📒 Ledger (TODO 192)">± Funds…</button>
         ${/* ⚠ Only for an actor that HAS Good and Total Karma — an NPC has neither (TODO 83), and on the
@@ -4195,6 +4200,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   }
 
   /** 🛒 Buy gear — anyone who owns the sheet; the rules are SR3 pp.272-273 (TODO 82). */
+  static async _onStreet(_event, _target) {
+    await game.sr3e.SR3EStreet.menu(this.actor);
+  }
+
   static async _onBuyGear(_event, _target) {
     await game.sr3e.SR3EPurchase.open(this.actor);
   }

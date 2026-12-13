@@ -191,6 +191,11 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       ledger:                  new ArrayField(new ObjectField(), { initial: () => [] }),
       // 💴 Upkeep · TODO 190 — lifestyles (monthly, SR3 p.239-240) and DocWagon (yearly, p.303), dated on the
       // world calendar (TODO 318). `paidUntil` is a core worldTime in seconds. Rules: scripts/data/upkeep.mjs.
+      // 🪪 The character's SIN · SR3 p.238 (TODO 374): '' not recorded, 'real', 'criminal' or 'sinless'. A hint for
+      // permits — never a gate. Options in scripts/data/street.mjs.
+      sin:                     new StringField({ initial: '' }),
+      // 📄 Permits held · SR3 pp.273-274: [{ name, type: 'possess'|'transport' }], matched to items by name.
+      permits:                 new ArrayField(new ObjectField(), { initial: () => [] }),
       upkeep:                  new ArrayField(new SchemaField({
         id:        new StringField({ initial: '' }),
         kind:      new StringField({ initial: 'other', choices: ['lifestyle', 'docwagon', 'other'] }),
