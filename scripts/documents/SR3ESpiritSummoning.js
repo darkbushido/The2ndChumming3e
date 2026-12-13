@@ -297,11 +297,12 @@ export class SR3ESpiritSummoning {
     // Summon Nature Spirit — Complex, SR3 p.108 (TODO 48). Elementals take hours of ritual, not a phase.
     if (spiritDef.category === 'nature') game.sr3e.SR3EActionLedger?.charge(conjurer, 'summonSpirit', spiritDef.label);
 
-    await conjurer.rollPool(
+    const shift = game.sr3e.SR3EActor.spellTNShift(conjurer);
+    await game.sr3e.SR3EMetamagic.rollCentered(conjurer, {
       pool,
-      force,
-      `🌀 ${conjurer.name} — Conjure ${spiritDef.label} [F${force}]`,
-      {
+      tn: force,
+      label: `🌀 ${conjurer.name} — Conjure ${spiritDef.label} [F${force}]`,
+      options: {
         isConjuringRoll:  true,
         conjuringContext: {
           conjurerActorId: actorRef(conjurer),
@@ -315,8 +316,9 @@ export class SR3ESpiritSummoning {
           drainLevel,        // from the Force-vs-Charisma table
           heldBack,          // added to Charisma on the Drain Resistance Test
         },
-      }
-    );
+      },
+    }, { uses: ['success', 'drain', 'penalty'], testTN: force + shift, baseTN: force,
+      drainTN: force + game.sr3e.SR3EActor.standingTN(conjurer) });
   }
 
   // ---------------------------------------------------------------------------

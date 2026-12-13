@@ -44,6 +44,7 @@ function sustainedSpellsField() {
     spellItemId: new StringField({ initial: '' }),
     target:      new StringField({ initial: '' }),
     focus:       new BooleanField({ initial: false }),
+    quickened:   new NumberField({ integer: true, initial: 0, min: 0 }),   // Karma paid (MitS p.77, TODO 379)
   }), { initial: () => [] });
 }
 
@@ -65,6 +66,7 @@ function metamagicField() {
     key:   new StringField({ required: true, initial: '' }),
     grade: new NumberField({ integer: true, initial: 0, min: 0 }),
     via:   new StringField({ initial: '' }),
+    area:  new StringField({ initial: '' }),   // adept centering skill area (MitS p.74, TODO 379)
   }), { initial: () => [] });
 }
 function initiationLogField() {
@@ -124,6 +126,10 @@ function _pools() {
     spellDefenseSorceryDice: new NumberField({ integer: true, initial: 0, min: 0 }),
     // Who the mage is protecting this Combat Turn (actorRef strings), SR3 p.183 — TODO 370.
     spellDefenseSubjects:    new ArrayField(new StringField()),
+    // Shielding and reflecting dice declared beside Spell Defense (MitS pp.78-79, TODO 379).
+    shieldingDice:           new NumberField({ integer: true, initial: 0, min: 0 }),
+    shieldingSubjects:       new ArrayField(new StringField()),
+    reflectingPool:          new NumberField({ integer: true, initial: 0, min: 0 }),
     fullDefense:             new BooleanField({ initial: false }),
     fullDefensePool:         new NumberField({ integer: true, initial: 0, min: 0 }),
     recoilCompensation:      new NumberField({ integer: true, initial: 0, min: 0 }),

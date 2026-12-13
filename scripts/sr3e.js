@@ -56,6 +56,7 @@ import { SR3EMagicGroups, groupList, recordBreach } from './SR3EMagicGroups.js';
 import { MagicGroups } from './data/magic-group.mjs';
 import { MagicLoss } from './data/magic-loss.mjs';
 import { SR3EInitiation } from './SR3EInitiation.js';
+import { SR3EMetamagic } from './SR3EMetamagic.js';
 import { SR3EVehicleDesigner } from './SR3EVehicleDesigner.js';
 import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
 import { SR3EOrders } from './SR3EOrders.js';
@@ -166,7 +167,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic };
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
@@ -4067,6 +4068,23 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'domaincancel', i)) return;
       await SR3EAstralDomains.cancelServices(JSON.parse(btn.dataset.payload));
+    });
+  });
+
+  // ✦ Quickening paid and ✦ Invoking (MitS pp.75-78, TODO 379) — the actor's own choice.
+  [['sr-quicken-pay-btn', 'quickenpay', p => SR3EMetamagic.pay(p)], ['sr-invoke-btn', 'invoke', p => SR3EMetamagic.invoke(p)],
+    ['sr-rebound-btn', 'rebound', p => SR3EMetamagic.rebound(p)]].forEach(([cls, key, run]) => {
+    html.querySelectorAll(`.${cls}`).forEach((btn, i) => {
+      if (!_checkBtn(btn, mid, key, i)) return;
+      const pl = _payload(btn);
+      // A rebound belongs to the reflector, who is not the payload's `actorId`.
+      if (pl && !(pl.reflectorActorId ? _isDeciderId(pl.reflectorActorId) : _isDecider(pl))) return _denyBtn(btn, 'Only the caster (or the GM) can do this.');
+      btn.addEventListener('click', async event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!_claimBtn(btn, mid, key, i)) return;
+        await run(JSON.parse(btn.dataset.payload));
+      });
     });
   });
 

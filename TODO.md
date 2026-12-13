@@ -1807,6 +1807,31 @@ host's Security Value), armor off the Power. There is no opposed defence roll. T
 roll a *Cybercombat* skill to evade, then goes straight to boxes with no resistance test. A bug against RAW; check the pages and
 take it to the maintainer (the Defragged card is MDF's rules and stays).
 
+## 440. Anchoring and anchor foci — split from 379 (provisional number) — **filed 2026-12-12**
+
+**MitS pp.70-72, p.45:** store a spell (with an optional detection-spell trigger) in an anchor focus: Linking test (Sorcery + Spell
+Pool, TN = Force, +2 on a retry), Linking Drain, stored dice rolled when triggered, the owner resisting that Drain then; anchors are
+dual-natured and attackable. ⚠ The First Bonding table (p.45) and pp.71-72 disagree on the Karma (2×/5× F against 1×/3× F).
+Only a stated note exists now.
+
+## 441. Possessing — split from 379 (provisional number) — **filed 2026-12-12**
+
+**MitS pp.76-77:** while projecting, beat an astrally active target dealing only Stun and take the body for up to grade hours, with the
+host's Physical attributes. Only a stated note exists now.
+
+## 442. Metamagic extras — remainder of 379 (provisional number) — **filed 2026-12-12**
+
+Built by 379 without these (MitS): adept Centering against Attribute Boost Drain and the Open Test half-dice (p.74); centering and
+shielding foci as items (p.45); great form spirit bonuses and watcher/ally exclusions (pp.106-107); tattoo quickening (p.78) and
+the barrier test on a quickened spell (p.83); Sacrificing (pp.133-134) as a technique; masking wards (p.89) and masking shown on
+assensing results; the 379 live pass (TESTING §138 — Foundry was not used when it was built).
+
+## 443. Casting at an unlinked token reads the wrong target TN — found building 379 (provisional number) — **filed 2026-12-12**
+
+`SR3EItem.rollSpell` keys `targetTNs` (and 379's shielding TN) by `t.id`, but `_postWaveCard` looks them up by `actorRef`
+(`sc.targetActorIds`). For an unlinked token the two differ, so its hits are the raw roll, not counted against its own TN (p.182),
+and two copies of one NPC share a key.
+
 ### 📌 Notes & parked
 
 ### 📌 Notes & parked

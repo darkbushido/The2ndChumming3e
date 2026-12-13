@@ -235,5 +235,15 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   modifiers of MitS p.65. A group initiation needs a **linked** group; a failed stricture test (TN 2 × grade sought, one success per
   violation) stops it with **nothing spent** (maintainer's ruling). Sacrifice is pre-ticked −1 on Award Karma and Session
   Rewards. Leaving a sworn group posts a Magic loss check button. ⚠ Offer, never apply.
-- Not built (TODO 379-381, 430): technique mechanics, adept geasa on powers, rolled ordeals; finding a group, resources, patrons.
+- **Metamagic techniques** (TODO 379, MitS pp.70-79): rules `scripts/data/metamagic.mjs` (`Centering`, `Shielding`,
+  `Reflecting`, `Quickening`, `Masking`, `Cleansing`, `Divining`, `Invoking`, stated `NOTES`), UI `scripts/SR3EMetamagic.js`.
+  ⚠ **Centering** is rolled FIRST (`rollCentered` → follow-up `centered`): magicians center Magical Skill tests (spell,
+  conjure, skills); adepts only their areas (`adeptCovers`; an area is a `metamagic` entry `{key:'centering', area}`).
+  Bonus rides as `centeringBonus` (explosion carry), Drain centering as `centeringDrain` on the Drain payload.
+  ⚠ **Shielding** and **reflecting** dice are declared in the Spell Defense dialog (`shieldingDice`/`shieldingSubjects`,
+  `reflectingPool`), cleared with it; shielding +TN is capped **per initiate** then stacked (maintainer's ruling).
+  A reflected spell (`spellContext.reflected`) owes no Drain and offers no Sustain. A quickened entry
+  (`sustainedSpells[].quickened` = Karma) costs no TN; Karma Force to **twice Force total** (maintainer's ruling).
+  Anchoring and Possessing are notes only (TODO 440, 441).
+- Not built (TODO 380, 381, 430, 440-443): adept geasa on powers, rolled ordeals; finding a group, resources, patrons.
 

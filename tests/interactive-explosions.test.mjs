@@ -22,6 +22,7 @@ const { SR3EActor } = await import('../scripts/documents/SR3EActor.js');
 const { SR3EQuery, SR3EQueue } = await import('../scripts/SR3EQuery.js');
 const { SR3EMIJI } = await import('../scripts/SR3EMIJI.js');
 const { SR3EWard } = await import('../scripts/documents/SR3EWard.js');
+const { SR3EMetamagic } = await import('../scripts/SR3EMetamagic.js');
 const { SR3EPurchase } = await import('../scripts/SR3EPurchase.js');
 const { SR3ECollision } = await import('../scripts/SR3ECollision.js');   // the Braking Test's follow-up (TODO 189)
 const { SR3EConcealment } = await import('../scripts/SR3EConcealment.js');   // the Perception Test's follow-up (TODO 195)
@@ -80,7 +81,7 @@ export async function run(t) {
   globalThis.CONST = { CHAT_MESSAGE_STYLES: { ROLL: 0, OTHER: 1 } };
   globalThis.game.messages = { get: id => messages.get(id) };
   globalThis.game.user = { id: 'gm', isGM: true };
-  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC };
+  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EMetamagic };
   globalThis.CONFIG.queries = {};
   SR3EQuery.register();
 

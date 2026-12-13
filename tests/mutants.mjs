@@ -133,6 +133,10 @@ const ADEPTLEVELS = { module: '../scripts/data/adept-levels.mjs', klass: 'AdeptL
 const INITASTRAL = { module: '../scripts/data/initiate-astral.mjs', klass: 'InitiateAstral' };
 const INITIATION = { module: '../scripts/data/initiation.mjs', klass: 'Initiation' };
 const GEASA = { module: '../scripts/data/geasa.mjs', klass: 'Geasa' };
+const CENTERING = { module: '../scripts/data/metamagic.mjs', klass: 'Centering' };
+const SHIELDING = { module: '../scripts/data/metamagic.mjs', klass: 'Shielding' };
+const QUICKENING = { module: '../scripts/data/metamagic.mjs', klass: 'Quickening' };
+const REFLECTING = { module: '../scripts/data/metamagic.mjs', klass: 'Reflecting' };
 const MGROUPS = { module: '../scripts/data/magic-group.mjs', klass: 'MagicGroups' };
 const MISFIRE = { module: '../scripts/data/misfire.mjs', klass: 'Misfire' };
 const COLLISIONS = { module: '../scripts/data/collisions.mjs', klass: 'Collisions' };
@@ -6494,6 +6498,48 @@ export const MUTANTS = [
     ...GEASA, method: 'appliesToCategory',
     was:    'the broken-geas penalty on every skill, not only Magical Skills (MitS p.33)',
     impl:   () => true,
+  },
+  {
+    id:     'centering-bonus-on-a-failed-test',
+    suite:  'metamagic',
+    ...CENTERING, method: 'successBonus',
+    was:    'adding Centering successes to a test that rolled none (MitS p.73)',
+    impl:   c => Math.floor(Math.max(0, c) / 2),
+  },
+  {
+    id:     'centering-takes-the-base-tn',
+    suite:  'metamagic',
+    ...CENTERING, method: 'penaltyReduction',
+    was:    'Centering against penalties lowering the base TN (MitS p.73: modifiers only)',
+    impl:   c => Math.floor(Math.max(0, c) / 2),
+  },
+  {
+    id:     'centering-penalty-ignores-grade',
+    suite:  'metamagic',
+    ...CENTERING, method: 'penaltyTN',
+    was:    'the Centering test against penalties not subtracting the grade (MitS p.73)',
+    impl:   tn => Math.max(2, tn),
+  },
+  {
+    id:     'shielding-one-cap-for-all',
+    suite:  'metamagic',
+    ...SHIELDING, method: 'onSubject',
+    was:    'one grade cap across stacked shielders (ruled per initiate, TODO 379)',
+    impl:   l => ({ dice: l.reduce((n, s) => n + s.dice, 0), tn: Math.min(l.reduce((n, s) => n + s.dice, 0), Math.max(0, ...l.map(s => s.grade))) }),
+  },
+  {
+    id:     'reflect-on-a-tie',
+    suite:  'metamagic',
+    ...REFLECTING, method: 'outcome',
+    was:    'a tie rebounding (MitS p.78: the successes must exceed the caster\'s)',
+    impl:   (a, b) => ({ rebound: a >= b, net: Math.max(0, a - b), left: Math.max(0, b - a) }),
+  },
+  {
+    id:     'quickening-pays-any-karma',
+    suite:  'metamagic',
+    ...QUICKENING, method: 'clampKarma',
+    was:    'no ceiling on quickening Karma (ruled twice the Force, TODO 379)',
+    impl:   (f, k) => Math.max(f, k),
   },
 
 ];

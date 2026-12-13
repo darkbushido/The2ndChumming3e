@@ -6,6 +6,7 @@
 import { Initiation } from './data/initiation.mjs';
 import { Geasa } from './data/geasa.mjs';
 import { MagicGroups } from './data/magic-group.mjs';
+import { Centering, NOTES, knows } from './data/metamagic.mjs';
 import { SR3EMagicGroups, groupList, recordBreach } from './SR3EMagicGroups.js';
 import { actorRef } from './data/actor-ref.mjs';
 
@@ -40,7 +41,7 @@ export const SR3EInitiation = {
     const techRows = known.map((t, i) => `
       <span style="display:inline-flex;gap:4px;align-items:center;padding:1px 6px;border:1px solid var(--sr-border);border-radius:var(--r);font-size:12px"
             title="${esc(Initiation.technique(t.key)?.label ?? t.key)} — MitS p.${Initiation.technique(t.key)?.page ?? '?'}${t.grade ? `, grade ${t.grade}` : ''}">
-        ${esc(Initiation.technique(t.key)?.label ?? t.key)}<a data-sr-init="removeTechnique" data-index="${i}" title="Remove">✕</a>
+        ${esc(SR3EInitiation.techniqueLabel(t))}<a data-sr-init="removeTechnique" data-index="${i}" title="Remove">✕</a>
       </span>`).join(' ');
     const next = (sys.initiateGrade ?? 0) + 1;
     return `
@@ -55,11 +56,31 @@ export const SR3EInitiation = {
           ${(sys.attributes?.magic?.base ?? 0) > 0 && geasa.length ? `<span style="color:var(--sr-muted)"> — kept geasa add ${Geasa.magicBonus(geasa, magic)} to Magic</span>` : ''}</div>
         ${geasRows || '<div style="font-size:12px;color:var(--sr-dim)">No geasa.</div>'}
         <div style="font-size:12px;margin-top:6px">Metamagic: ${techRows || '<span style="color:var(--sr-dim)">none learned</span>'}</div>
+        ${SR3EInitiation.techniquesHtml(known)}
         ${(sys.signatureFailures ?? 0) ? `<div style="font-size:12px;color:var(--sr-muted)">Astral signature attempts failed: ${sys.signatureFailures} (next TN +${sys.signatureFailures})</div>` : ''}
         ${SR3EInitiation.groupsHtml(actor)}
         ${log.length ? `<details style="font-size:12px;margin-top:4px"><summary>Initiation record (${log.length})</summary>${log.map(l =>
           `<div>Grade ${l.grade}: ${esc(Initiation.option(l.option)?.label ?? l.option)}${l.ordeal ? `, ${esc(Initiation.ordeal(l.ordeal)?.label ?? l.ordeal)}` : ''}${l.group ? ', group' : ''} — ${l.cost} Karma${l.note ? ` — ${esc(l.note)}` : ''}</div>`).join('')}</details>` : ''}
       </div>`;
+  },
+
+  techniqueLabel(t) {
+    const label = Initiation.technique(t.key)?.label ?? t.key;
+    if (!t.area) return label;
+    const area = Centering.AREAS.find(a => a.key === t.area)?.label ?? t.area.replace(/^special:/, '');
+    return `${label}: ${area}`;
+  },
+
+  /** What each technique known does (the stated notes, MitS pp.70-79), and the buttons for the ones with a test. */
+  techniquesHtml(known) {
+    const keys = [...new Set((known ?? []).map(t => t.key))];
+    const btn = (key, action, label) => (knows(known, key) ? `<button type="button" data-sr-init="${action}">${label}</button>` : '');
+    const buttons = [btn('cleansing', 'cleanse', '🧹 Cleanse…'), btn('divining', 'divine', '🔮 Divine…'),
+      `<button type="button" data-sr-init="pierce" title="An observer reading a masked aura (MitS p.76)">👁 See through masking…</button>`].join(' ');
+    return `
+      <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap">${buttons}</div>
+      ${keys.length ? `<details style="font-size:12px;margin-top:4px"><summary>What the techniques do</summary>${keys.map(k => NOTES[k]
+        ? `<div style="margin:3px 0"><strong>${esc(Initiation.technique(k)?.label ?? k)}</strong> <span style="color:var(--sr-muted)">(MitS p.${NOTES[k].page})</span> — ${esc(NOTES[k].text)}</div>` : '').join('')}</details>` : ''}`;
   },
 
   /** The character's magical groups and broken strictures (MitS pp.62-63). Groups are the GM's to edit. */
@@ -110,6 +131,9 @@ export const SR3EInitiation = {
     on('[data-sr-init="addBreach"]', el => SR3EInitiation.addBreach(actor, el.dataset.groupId));
     on('[data-sr-init="removeBreach"]', el => SR3EInitiation.removeBreach(actor, el.dataset.breachId));
     on('[data-sr-init="openGroups"]', () => SR3EMagicGroups.open());
+    on('[data-sr-init="cleanse"]', () => game.sr3e.SR3EMetamagic.openCleanse(actor));
+    on('[data-sr-init="divine"]', () => game.sr3e.SR3EMetamagic.openDivine(actor));
+    on('[data-sr-init="pierce"]', () => game.sr3e.SR3EMetamagic.openPierce());
     on('[data-sr-init="removeGeas"]', el => SR3EInitiation.removeGeas(actor, el.dataset.geasId));
     on('[data-sr-init="removeTechnique"]', el => SR3EInitiation.removeTechnique(actor, Number(el.dataset.index)));
     root.querySelectorAll('input[data-sr-init="toggleGeasBroken"]').forEach(el =>
@@ -190,7 +214,11 @@ export const SR3EInitiation = {
     const grade = sys.initiateGrade ?? 0;
     const geasa = Geasa.list(sys.geasa);
     const known = sys.metamagic ?? [];
-    const techniques = Initiation.available(known, kind);
+    // Adept centering: each later grade may add one skill area instead of a new technique (MitS p.74).
+    const areas = kind === 'adept' && knows(known, 'centering') ? Centering.openAreas(known) : [];
+    const techniques = [...Initiation.available(known, kind),
+      ...areas.map(a => ({ key: `centering:${a.key}`, label: `Centering: ${a.label}`, page: 74 })),
+      ...(kind === 'adept' && knows(known, 'centering') ? [{ key: 'centering:special', label: 'Centering: a special skill (name it in the note)', page: 74 }] : [])];
     const shedable = geasa.filter(g => g.source !== 'ordeal');
     const failures = sys.signatureFailures ?? 0;
     const opt = (v, l, dis = false) => `<option value="${v}" ${dis ? 'disabled' : ''}>${l}</option>`;
@@ -306,8 +334,11 @@ export const SR3EInitiation = {
     const notes = [];
     if (plan.short) notes.push('Karma short — GM\'s call');
     if (r.option === 'technique' && r.tech) {
-      update['system.metamagic'] = [...(sys.metamagic ?? []), { key: r.tech, grade: plan.grade, via: 'initiation' }];
-      notes.push(`learned ${Initiation.technique(r.tech)?.label}`);
+      const [key, sub2 = ''] = r.tech.split(':');
+      const area = sub2 === 'special' ? `special:${(r.note ?? '').trim()}` : sub2;
+      const entry = { key, grade: plan.grade, via: 'initiation', area };
+      update['system.metamagic'] = [...(sys.metamagic ?? []), entry];
+      notes.push(`learned ${SR3EInitiation.techniqueLabel(entry)}`);
     }
     if (r.option === 'signature') {
       if (r.sig === 'fail') { update['system.signatureFailures'] = (sys.signatureFailures ?? 0) + 1; notes.push('signature attempt failed'); }

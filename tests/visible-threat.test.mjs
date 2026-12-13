@@ -74,5 +74,5 @@ export async function run(t) {
   t.ok('the scan is a registered follow-up', /visibleThreat:\s+\['SR3EVisibleThreat', 'rolled'\]/.test(read('scripts/documents/SR3EActor.js')));
   const main = read('scripts/sr3e.js');
   t.ok('rings are drawn from the whispered message and cleared on teardown', /createChatMessage[\s\S]{0,200}SR3EVisibleThreat\.draw/.test(main) && /canvasTearDown[\s\S]{0,80}clear\(\)/.test(main));
-  t.ok('the class is registered on game.sr3e', /TokenSenses, SR3EVisibleThreat };/.test(main));
+  t.ok('the class is registered on game.sr3e', /TokenSenses, SR3EVisibleThreat, SR3EMetamagic };/.test(main));
 }

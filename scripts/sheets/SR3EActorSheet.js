@@ -106,6 +106,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         sustainDrop:    SR3EActorSheet._onSustainDrop,
         sustainFocus:   SR3EActorSheet._onSustainFocus,
         sustainCheck:   SR3EActorSheet._onSustainCheck,
+        sustainQuicken: SR3EActorSheet._onSustainQuicken,
         banishSpirit:   SR3EActorSheet._onBanishSpirit,
         summonSpirit:   SR3EActorSheet._onSummonSpirit,
         resetAllPools:     SR3EActorSheet._onResetAllPools,
@@ -3690,6 +3691,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
                   title="Took damage: Sorcery vs Force ${e.force} to keep it (p.178)">🎲 Keep</button>
           <button type="button" class="btn-xs" data-action="sustainDrop" data-sustain-id="${e.id}"
                   title="Stop sustaining — a Free Action">✕</button>
+          ${e.quickened > 0 ? `<span class="sr-bd-note" title="Quickened: permanent, no TN (MitS p.77). Dispel Force ${e.quickened}.">✦ ${e.quickened}K</span>`
+            : game.sr3e.SR3EMetamagic?.knows(actor, 'quickening') ? `<button type="button" class="btn-xs" data-action="sustainQuicken" data-sustain-id="${e.id}" title="Quicken this spell (MitS p.77)">✦ Quicken</button>` : ''}
         </span>
       </div>`).join('') : '<p class="empty-list">Not sustaining any spells.</p>';
     return `
@@ -4406,6 +4409,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   static async _onSustainCheck(_ev, target) {
     const e = (this.actor.system.sustainedSpells ?? []).find(x => x.id === target.dataset.sustainId);
     if (e) await game.sr3e.SR3EActor.rollSustainCheck({ actorId: actorRef(this.actor), name: e.name, force: e.force });
+  }
+
+  /** ✦ — quicken a sustained spell (MitS p.77, TODO 379). */
+  static async _onSustainQuicken(_ev, target) {
+    await game.sr3e.SR3EMetamagic.openQuicken(this.actor, target.dataset.sustainId);
   }
 
   static async _onBanishSpirit(_ev, _target) {

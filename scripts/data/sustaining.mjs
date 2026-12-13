@@ -16,13 +16,14 @@
  *
  * An entry is `{ id, name, force, spellItemId, target, focus }` (ActorDataModels). `focus` = held
  * by a sustaining focus or a spirit, not by the character's concentration, so it costs nothing.
+ * `quickened` = the Karma paid to quicken it (MitS p.77, TODO 379): permanent, so it costs nothing either.
  * Pure: every function takes plain data and returns new data.
  */
 
 export const SUSTAIN_TN_PER_SPELL = 2;
 
 /** The spells the character is actually concentrating on (a focus holds the rest). */
-export const concentrating = entries => (entries ?? []).filter(e => !e?.focus);
+export const concentrating = entries => (entries ?? []).filter(e => !e?.focus && !(e?.quickened > 0));
 
 /** The TN modifier for sustaining — +2 per spell the character concentrates on. */
 export function sustainingTN(entries) {
