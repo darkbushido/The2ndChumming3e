@@ -8411,9 +8411,9 @@ Triaged against the code on 2026-12-08. **Built since 0.6.1:** the Object Resist
 limited spells (#223), willing targets (#191), touch-range spells, the missing spirit types, black IC (#128/#120),
 tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality Codes, Concealability searches,
 rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
-time [#229](#229), detection range [#230](TODO.md#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
-walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](TODO.md#370)
-spellcasting, [#371](TODO.md#371) astral and nature spirits, [#372](TODO.md#372) Matrix, [#373](#373) combat, [#374](TODO.md#374) street.
+time [#229](#229), detection range [#230](#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
+walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](#370)
+spellcasting, [#371](#371) astral and nature spirits, [#372](#372) Matrix, [#373](#373) combat, [#374](TODO.md#374) street.
 Source list: `audit/rules-check-0.6.1.md`.
 
 ## 177. ✅ Astral damage: a dual being's natural armour reduces the Power — **found fixing #132, 2026-09-26** · fixed `e3e5b0cc`
@@ -9136,6 +9136,13 @@ Rules check `magic/spells.md`: the system charges the Karma (Force) to learn a s
   bonding foci at 1 per Karma, extra points at 25,000¥ each up to 50, nothing above Force 6.
 - **Permanent spells** (SR3 p.178): the base time to sustain by Drain Level (L 5 / M 10 / S 15 / D 20 Turns,
   ÷ successes allocated) — the table exists only in `SR3EHealing.js`; the cast flow doesn't offer it.
+
+## 230. ✅ Detection spells: range and results — **DONE 2026-12-12** — **found in the 0.7.0 rules check, 2026-10-18**
+
+**SR3 p.192:** a detection sense reaches **Force × Magic** metres, and the successes read off the Detection
+Spell Results table (1 general knowledge … 4 accurate and detailed). The target-number table (in sight 4, out of
+sight 6, another plane 10, + Force behind an astral barrier) is being fixed in 0.7.0 with the spell TNs; the range
+and the results table are not modelled (rules check `magic/spells.md#68`, `#88-92`).
 
 ## 231. ✅ Drones from a deck: actions, subscriber lists, range, sensors — **done 3fb1f146** — **found in the 0.7.0 rules check, 2026-10-18**
 
@@ -11194,6 +11201,30 @@ to its footprint's aspect (a test comparing each top view's aspect with its foot
 test lists them. Live look: TESTING §123.
 
 **2026-12-08:** all 169 re-rendered to their footprint's shape (9d90fa18); the exemption list is empty.
+
+## 370. Spellcasting gaps — remainder of [#176](#176) (provisional number) — ✅ closed on branch `claude/wonderful-mendeleev-cb1308`
+
+Several spells in one action (+2 Drain each); Spell Defense subjects and range (today declared per turn in
+`SR3ECombat.js`, unrestricted); detection spells rolled by the GM. Features, on a branch.
+
+**Built (2026-12-12):** several spells in one action (SR3 p.181) as a planner (🔮 Cast several); Spell Defense
+subjects, range and plane (p.183), warned rather than refused, successes off the protected targets only (maintainer's
+rulings); the Drain button on the counterspelled path now carries sustaining, Drain Spell Pool and the new modifier.
+**Detection spells rolled by the GM (p.182) are left to [#230](#230)**, which builds them.
+Left over: [#385](TODO.md#385) (live pass), [#386](TODO.md#386).
+
+## 371. ✅ Astral projection and nature-spirit domains — remainder of [#176](#176) (provisional number) — 36837cd3
+
+Astral projection as an Exclusive Complex Action, 1 Essence per hour, astral movement; nature-spirit domain
+(today only a label in `nature-spirits.mjs`) and the sunrise/sunset return. Features, on a branch.
+
+## 372. Matrix: Hacking Pool cap and restrictions, Tar Pit IC — remainder of [#176](#176) (provisional number) ✅ — **DONE 2026-12-12**
+
+Built for Orthodox SR3: the pool cap and tortoise bar (SR3 p.44, `data/hacking-pool.mjs`); Tar Baby and Tar Pit as an Opposed
+Test against a utility, with the Tar Pit Test (p.228-230, `data/orthodox-tar-ic.mjs`, `SR3ETarIC.js`). Tar Baby had only been a
+name in the Orthodox type list, so both were built. Maintainer's rulings, 2026-12-12: a cybercombat attack caps at the utility
+rating; Tortoise has no pool; the Tar Pit Test rolls the IC's Rating; the card offers to mark the program. Not walked live
+(TESTING.md). Left: [#388](TODO.md#388).
 
 ## 373. Combat: movement, perception, grenades, laser range, rigger Control Pool — remainder of [#176](#176) (provisional number) ✅ 19ef0537
 

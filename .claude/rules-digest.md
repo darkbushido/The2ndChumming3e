@@ -16,8 +16,8 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `essence-and-cyberware.md` cac57ed6e24b
 - `initiative-and-vehicles.md` d84eabab8724
 - `karma-and-economy.md` 6e10938cf75e
-- `magic.md` 3a8793573dbd
-- `matrix.md` 358d22b11e2d
+- `magic.md` 08c391e69da3
+- `matrix.md` 3c6003f5fe56
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
 - `portraits.md` 9fca86734575
@@ -99,11 +99,11 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **👁 Concealment — what a character carries that shows — TODO 195** — SR3 p.45, SR3 p.231-232, SR3 p.236-237, SR3 p.270, SR3 p.231, SR3 p.303, SR3 p.301, MM p.21, SR3 p.237, SR3 p.236, SR3 p.232 — scripts/SR3EConcealment.js, scripts/data/concealment.mjs
 
 ## magic
-- **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.174-175, SR3 p.174, SR3 p.176 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs
+- **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.174-175, SR3 p.174, SR3 p.176, SR3 p.172-174, SR3 p.184, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs
 - **Sustained spells** — SR3 p.178, SR3 p.180, SR3 p.183, SR3 p.125, SR3 p.194 — scripts/data/sustaining.mjs, data/sustaining.mjs
 - **Spell Pool** — SR3 p.43
-- **Spellcasting flow** — SR3 p.178, SR3 p.181, SR3 p.182, SR3 p.192, SR3 p.191, SR3 p.183, SR3 p.180-181, SR3 p.160, SR3 p.196, MITS p.56, SR3 p.197, SR3 p.182-183 — scripts/data/spell-pool-cap.mjs, scripts/data/spell-target.mjs, scripts/data/spell-limits.mjs, scripts/data/clout.mjs, scripts/data/fling.mjs, tests/fling.test.mjs, tests/spell-defense.test.mjs
-- **Conjuring  (SR3ESpiritSummoning.js)** — SR3 p.183, SR3 p.178 — SR3ESpiritSummoning.js, scripts/data/willing-target.mjs
+- **Spellcasting flow** — SR3 p.178, SR3 p.181, SR3 p.182, SR3 p.192, SR3 p.191, SR3 p.183, SR3 p.180-181, SR3 p.160, SR3 p.196, MITS p.56, SR3 p.197, SR3 p.182-183 — scripts/data/spell-pool-cap.mjs, scripts/data/spell-target.mjs, scripts/data/spell-limits.mjs, scripts/data/clout.mjs, scripts/data/fling.mjs, tests/fling.test.mjs, scripts/data/multi-cast.mjs, scripts/data/spell-defense.mjs, tests/spell-defense.test.mjs
+- **Conjuring  (SR3ESpiritSummoning.js)** — SR3 p.182, SR3 p.183, SR3 p.178 — SR3ESpiritSummoning.js, scripts/data/detection-spells.mjs, scripts/SR3EDetection.js, scripts/data/willing-target.mjs
 - **Initiation, geasa, metamagic (TODO 228)** — MITS p.30-34, MITS p.58, MITS p.33, MITS p.61 — scripts/data/initiation.mjs, scripts/data/geasa.mjs, scripts/SR3EInitiation.js, tests/initiation.test.mjs
 
 ## matrix
@@ -121,6 +121,8 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **The host run · TODO 120 (Defragged only)** — MDF p.8, MDF p.16, MDF p.15, MDF p.17, MDF p.27, MDF p.23, MDF p.24 — data/host-run.mjs, scripts/SR3EHostRun.js, open-steps.mjs
 - **The visual host map · TODO 307 (phase 1, Defragged)** — *(no citation: not audited)* — scripts/SR3EHostMap.js, data/host-map.mjs
 - **Orthodox Black IC · SR3 p.230 (TODO 128)** — SR3 p.230 — data/orthodox-black-ic.mjs
+- **Orthodox Hacking Pool limits · SR3 p.44 (TODO 372)** — SR3 p.44 — tests/hacking-pool.test.mjs
+- **Orthodox Tar IC · SR3 p.228-230 (TODO 372)** — SR3 p.228-230 — data/orthodox-tar-ic.mjs, scripts/SR3ETarIC.js, ic-damage.mjs, ic-memory.mjs
 - **Matrix generator · TODO 128** — SR3 p.205, MDF p.24, SR3 p.211-212 — scripts/SR3EMatrixGenerator.js, scripts/data/matrix-generator.mjs, tests/matrix-generator*.test.mjs, data/orthodox-sheaf.mjs
 - **Matrix Condition Monitor** — MDF p.26, MDF p.12, MDF p.11, SR3 p.207
 - **Sys/Sec modifiers** — MDF p.14

@@ -43,6 +43,8 @@ export const STEP_BUTTONS = {
   // after it is optional, so it is not a step.
   'sr-shock-stun-btn':              { icon: '⚡', label: 'Resist the shock stun' },
   'sr-knockdown-btn':               { icon: '💥', label: 'Knockdown test' },
+  // Orthodox tar pit IC beat a utility: the GM's IC still has its Tar Pit Test to roll (TODO 372, SR3 p.229).
+  'sr-tar-pit-btn':                 { icon: '🕸', label: 'Roll the Tar Pit Test' },
   // Records ITSELF, on the GM, in the same queued write as the damage (TODO 137) — see `runOnce`.
   'sr-assign-damage-btn':           { icon: '🩸', label: 'Assign the wound', recordsItself: true },
   'sr-ram-vehicle-soak-btn':        { icon: '🚗', label: 'Vehicle resists the ram' },

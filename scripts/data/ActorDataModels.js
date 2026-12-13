@@ -116,6 +116,8 @@ function _pools() {
     hackingPoolSpent:        new NumberField({ integer: true, initial: 0, min: 0 }),
     spellDefensePool:        new NumberField({ integer: true, initial: 0, min: 0 }),
     spellDefenseSorceryDice: new NumberField({ integer: true, initial: 0, min: 0 }),
+    // Who the mage is protecting this Combat Turn (actorRef strings), SR3 p.183 — TODO 370.
+    spellDefenseSubjects:    new ArrayField(new StringField()),
     fullDefense:             new BooleanField({ initial: false }),
     fullDefensePool:         new NumberField({ integer: true, initial: 0, min: 0 }),
     recoilCompensation:      new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -261,6 +263,8 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       matrixMarks:             new ArrayField(new StringField(), { initial: () => [] }),
       linkLocked:              new BooleanField({ initial: false }),
       astralMode:              new StringField({ initial: '' }),
+      astralHours:             new NumberField({ integer: true, initial: 0, min: 0 }),   // whole hours projected, SR3 p.173 (TODO 371)
+      domain:                  new StringField({ initial: '' }),   // a shaman's current domain, SR3 p.184
       // A dual being's natural armour — a critter's Armor power. Reduces astral damage's Power (SR3 p.175, TODO 177).
       naturalArmor:            new NumberField({ integer: true, initial: 0, min: 0 }),
       magicTradition:          new StringField({ initial: '' }),
@@ -382,6 +386,8 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       matrixMarks:      new ArrayField(new StringField(), { initial: () => [] }),
       linkLocked:       new BooleanField({ initial: false }),
       astralMode:       new StringField({ initial: '' }),
+      astralHours:      new NumberField({ integer: true, initial: 0, min: 0 }),   // whole hours projected, SR3 p.173 (TODO 371)
+      domain:           new StringField({ initial: '' }),   // a shaman's current domain, SR3 p.184
       naturalArmor:     new NumberField({ integer: true, initial: 0, min: 0 }),   // SR3 p.175, TODO 177
       magicTradition:   new StringField({ initial: '' }),
       magicType:        new StringField({ initial: '' }),
@@ -472,6 +478,8 @@ export class ICData extends foundry.abstract.TypeDataModel {
       // Attack pool and damage resistance both use the host's Security Value (SR3 p.223).
       orthodoxIcType:   new StringField({ initial: 'Probe' }),
       orthodoxProactive: new BooleanField({ initial: true }),
+      // The utility type a Tar Baby / Tar Pit was set to (SR3 p.228, TODO 372); '' = not set.
+      orthodoxTarTarget: new StringField({ initial: '' }),
     };
   }
 }

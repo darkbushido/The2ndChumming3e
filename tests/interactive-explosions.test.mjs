@@ -32,6 +32,7 @@ const { SR3ELegwork } = await import('../scripts/SR3ELegwork.js');           // 
 const { SR3EItemMods } = await import('../scripts/SR3EItemMods.js');         // a gunsmith takes a gas vent off (TODO 277)
 const { SR3EHostRun } = await import('../scripts/SR3EHostRun.js');          // Logon / Terminate Session (TODO 120)
 const { SR3EDeckDesigner } = await import('../scripts/SR3EDeckDesigner.js');   // the programming calculator (TODO 323)
+const { SR3ETarIC } = await import('../scripts/SR3ETarIC.js');                 // tar IC's opposed test and Tar Pit Test (TODO 372)
 const { SR3EItem } = await import('../scripts/documents/SR3EItem.js');   // Quick Draw's follow-up (TODO 47)
 const { openTestFirstWave, openTestExplode, openTestPending, openTestHighest } = await import('../scripts/data/open-test.mjs');
 
@@ -79,7 +80,7 @@ export async function run(t) {
   globalThis.CONST = { CHAT_MESSAGE_STYLES: { ROLL: 0, OTHER: 1 } };
   globalThis.game.messages = { get: id => messages.get(id) };
   globalThis.game.user = { id: 'gm', isGM: true };
-  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun };
+  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC };
   globalThis.CONFIG.queries = {};
   SR3EQuery.register();
 
@@ -190,7 +191,10 @@ export async function run(t) {
     const callers = [...actorSrc.matchAll(/static async (\w+)\([^)]*\) \{(?:(?!\n {2}static )[\s\S])*?SR3EActor\._nextWave\(/g)].map(m => m[1]);
     t.eq('…called only from the 💥 handlers (handleExplosionClick, handleBlastBatchExplode)',
       callers.sort(), ['handleBlastBatchExplode', 'handleExplosionClick']);
-    t.is('…and nowhere else in scripts/', all.flatMap(([, s]) => s.match(/_nextWave\(/g) ?? []).length, 3);
+    // TODO 230: the one roll nobody can click — the GM's SECRET detection test (p.182). The maintainer chose
+    // automatic explosions there (2026-12-12); `SR3EDetection._rollOut` is its only caller.
+    t.is('…and only the secret detection roll besides', (read('scripts/SR3EDetection.js').match(/_nextWave\(/g) ?? []).length, 1);
+    t.is('…and nowhere else in scripts/', all.flatMap(([, s]) => s.match(/_nextWave\(/g) ?? []).length, 4);
     t.ok('the batch 💥 is a GM click, claimed once per wave on the message',
       /sr-blast-batch-explode-btn[\s\S]{0,900}_claimExplosion\(mid, 'blastbatchexplode', wave\)[\s\S]{0,120}handleBlastBatchExplode\(mid\)/.test(read('scripts/sr3e.js')));
   }

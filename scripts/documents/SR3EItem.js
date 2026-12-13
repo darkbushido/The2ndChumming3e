@@ -1,4 +1,5 @@
 import { PoolBadge } from '../data/pool-badge.mjs';
+import { MultiCast } from '../data/multi-cast.mjs';
 import { TakeAim } from '../data/take-aim.mjs';
 import { vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
 import { Geasa } from '../data/geasa.mjs';
@@ -22,6 +23,8 @@ import { Blast } from '../data/blast.mjs';
 import { AreaEffect } from '../data/area-effect.mjs';
 import { MiniGrenade } from '../data/mini-grenade.mjs';
 import { SpellLimits } from '../data/spell-limits.mjs';
+import { DetectionSpells } from '../data/detection-spells.mjs';
+import { SR3EDetection } from '../SR3EDetection.js';
 import { WillingTarget } from '../data/willing-target.mjs';
 import { SpellTarget } from '../data/spell-target.mjs';
 import { RangeBands } from '../data/range-bands.mjs';
@@ -4018,7 +4021,7 @@ export class SR3EItem extends Item {
    *   own wielder out of a list.
    * @returns {Promise<Actor|null>}  null when cancelled or nothing to target.
    */
-  static async _promptTarget(attacker, { allowSelf = false } = {}) {
+  static async _promptTarget(attacker, { allowSelf = false, selfFirst = false, title = 'Select Target' } = {}) {
     const _typeBadge = type => {
       if (type === 'npc')     return `<span style="font-size:10px;color:var(--sr-amber)"> [NPC]</span>`;
       if (type === 'vehicle') return `<span style="font-size:10px;color:var(--sr-accent)"> [Vehicle]</span>`;
@@ -4042,7 +4045,8 @@ export class SR3EItem extends Item {
     // still be picked, and goes LAST so it is never the pre-checked default — a stray
     // Confirm should not Manabolt the caster. When it is the only candidate it lands at
     // index 0 and is selected normally.
-    if (allowSelf && game.sr3e.isLiveActor(attacker)) rows.push({ ref: actorRef(attacker), actor: attacker, name: attacker.name, self: true });
+    // A new sense is normally the caster's own, so `selfFirst` puts them at the top, pre-checked.
+    if (allowSelf && game.sr3e.isLiveActor(attacker)) rows[selfFirst ? 'unshift' : 'push']({ ref: actorRef(attacker), actor: attacker, name: attacker.name, self: true });
 
     if (!rows.length) {
       ui.notifications.warn('No valid targets found.');
@@ -4058,7 +4062,7 @@ export class SR3EItem extends Item {
 
     let targetId = rows[0].ref;
     await foundry.applications.api.DialogV2.wait({
-      window: { title: `${attacker.name} — Select Target` },
+      window: { title: `${attacker.name} — ${title}` },
       content: `<div class="sr-target-list">${choices}</div>`,
       buttons: [
         {
@@ -5272,7 +5276,9 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
    */
   async rollSpell(options = {}) {
     const actor = this.actor;
-    game.sr3e.SR3EActionLedger?.begin(actor);   // snapshot for the GM's undo (TODO 48)
+    // Several spells in one action (p.181, TODO 370): one snapshot and one charge for the whole group.
+    const multi = options.multi ?? null;
+    if (!multi?.group.charged) game.sr3e.SR3EActionLedger?.begin(actor);   // snapshot for the GM's undo (TODO 48)
     if (!actor) { ui.notifications.warn('No actor for this spell.'); return null; }
 
     const magicBase = actor.system.attributes?.magic?.base ?? 0;
@@ -5286,6 +5292,8 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     const sorceryRating      = sorcerySkill?.system?.rating ?? 0;
     const sorcerySpec        = sorcerySkill?.system?.specialisation ?? '';
     const hasSpellcastingSpec = /spellcasting/i.test(sorcerySpec);
+    // Dice this spell may roll: all of Sorcery, or its share of a multi-spell action.
+    const allocated = multi ? multi.sorceryDice : sorceryRating + (hasSpellcastingSpec ? 2 : 0);
 
     // Area spells are encoded by an "(A)" suffix on the Range code (e.g. "LOS (A)").
     const isAoE     = /\(A\)/i.test(this.system.range ?? '');
@@ -5315,6 +5323,9 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     let aoeRadius    = Math.max(1, magicAttr);
     let aoeWithheld  = 0;                      // Sorcery dice held back to change the radius (p.181)
     let castCancelled = true;
+    // A new sense (p.191): a subject first, then what is detected — and the GM rolls in secret (p.182).
+    const takesSense  = DetectionSpells.takesSense(this.system.category, this.name);
+    let gmRolls       = false;
     const radiusPreview = el => {
       const out = el.querySelector('#spell-radius-out');
       if (!out) return;
@@ -5333,7 +5344,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         <p>Cast <strong>${this.name}</strong> at what Force?</p>
         <div style="font-size:12px;margin-bottom:8px">
           Sorcery dice:
-          <strong>${hasSpellcastingSpec
+          <strong>${multi ? `${allocated} (this spell's share, ${multi.index + 1} of ${multi.count})` : hasSpellcastingSpec
             ? `${sorceryRating} <span style="color:var(--sr-accent)">(${sorceryRating + 2})</span> — Spellcasting spec`
             : (sorceryRating || '(none)')
           }</strong>
@@ -5359,9 +5370,15 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
           </select>
           <span style="font-size:11px;color:var(--sr-muted)">target damage &amp; drain level</span>
         </div>` : ''}
+        ${takesSense ? `
+        <label style="display:flex;gap:6px;align-items:center;margin-top:8px">
+          <input type="checkbox" id="spell-gmroll" checked style="width:13px;height:13px;margin:0;appearance:auto;-webkit-appearance:checkbox"/>
+          The GM rolls secretly (p.182)
+        </label>
+        <div style="font-size:11px;color:var(--sr-muted)">The sense reaches Force × Magic ${magicAttr} metres (p.191).</div>` : ''}
         ${isAoE ? `
         <div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">
-          Withhold <input type="number" id="spell-withhold" min="0" max="${Math.max(0, sorceryRating + (hasSpellcastingSpec ? 2 : 0) - 1)}"
+          Withhold <input type="number" id="spell-withhold" min="0" max="${Math.max(0, allocated - 1)}"
                  value="0" style="width:50px"/> Sorcery dice to
           <select id="spell-radius-mode">
             <option value="widen">widen (+1 m each)</option>
@@ -5385,9 +5402,10 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
             //   note records. With no learned Force recorded, nothing is capped.
             force = Math.max(1, parseInt(dialog.element.querySelector('#spell-force')?.value) || 1);
             if (learnedForce) force = Math.min(force, learnedForce);
+            gmRolls = !!dialog.element.querySelector('#spell-gmroll')?.checked;
             if (isCombat) damageLevel = dialog.element.querySelector('#spell-damage')?.value || defaultLevel;
             if (isAoE) {
-              const maxHold = Math.max(0, sorceryRating + (hasSpellcastingSpec ? 2 : 0) - 1);
+              const maxHold = Math.max(0, allocated - 1);
               aoeWithheld = Math.min(maxHold, Math.max(0, parseInt(dialog.element.querySelector('#spell-withhold')?.value) || 0));
               const mode  = dialog.element.querySelector('#spell-radius-mode')?.value ?? 'widen';
               aoeRadius   = SR3EItem.spellAreaRadius(magicAttr, aoeWithheld, mode);
@@ -5416,8 +5434,23 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     let targetActors;
     let committedDodgeDice = 0;
     let aoeRegionId = null, aoeMarkerId = null, aoeCenter = null;
+    let senseSubject = null;
+    const senseRange = DetectionSpells.range(force, game.sr3e.SR3EActor.magicAttribute(actor.system.attributes));
+    // A secret roll needs a GM to make it; dice entered by hand have nothing to roll secretly.
+    if (gmRolls && (options.physicalDice || !game.users.activeGM)) {
+      ui.notifications.warn(`${this.name}: ${options.physicalDice ? 'physical dice' : 'no GM connected'} — rolling openly (p.182 has the GM roll in secret).`);
+      gmRolls = false;
+    }
 
-    if (isAoE) {
+    if (takesSense) {
+      // "cast on any willing subject (including the caster) … must be touched" (p.191) — touch is the table's.
+      senseSubject = await SR3EItem._promptTarget(actor, { allowSelf: true, selfFirst: true, title: 'Who gets the sense?' });
+      if (!senseSubject) return null;
+      // Secret: the GM picks what is detected, on their screen — a list here would name hidden tokens.
+      targetActors = gmRolls ? [] : await SR3EDetection.promptTargets(actor, senseSubject,
+        { spellName: this.name, metres: senseRange, area: DetectionSpells.isArea(this.system.range) });
+      if (targetActors === null) return null;
+    } else if (isAoE) {
       // Nominate the area on the canvas, then auto-detect every live actor inside the radius
       // (no scatter, no falloff — each target resists at full Force). Off-canvas → manual list.
       if (canvas?.ready) {
@@ -5485,7 +5518,10 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       (!best || targetTNs[t.id] > targetTNs[best.id]) ? t : best, null);
     const primaryTarget  = hardest ?? null;
     const parsedPrimary  = primaryTarget ? parseFor(primaryTarget) : null;
-    let tn               = parsedPrimary ? parsedPrimary.tn : Math.max(2, force);
+    let tn               = parsedPrimary ? parsedPrimary.tn
+      // Nothing targeted: the spell's own number (Clairvoyance's 6; the Detection table's out of sight).
+      : takesSense ? SpellTarget.resolve({ token: spellTarget, spellName: this.name, spellType, force }).tn
+        : Math.max(2, force);
     const tnsDiffer      = new Set(Object.values(targetTNs)).size > 1;
     // Human-readable source of the cast TN, shown on the result card.
     let tnSource;
@@ -5542,9 +5578,8 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
 
     // Step 4: Spell Pool allocation — compute from raw fields, not derived cache
     const sAttr     = actor.system.attributes ?? {};
-    const specBonus   = hasSpellcastingSpec ? 2 : 0;
     // Dice withheld to change an area spell's radius are not rolled (p.181).
-    const sorceryDice = Math.max(0, sorceryRating + specBonus - aoeWithheld);
+    const sorceryDice = Math.max(0, allocated - aoeWithheld);
 
     // The sheet's Spell Pool — SR3EActor.spellPoolFor, effective values (F5; this read `base`).
     const spBase2    = game.sr3e.SR3EActor.spellPoolFor(sAttr) ?? 0;
@@ -5556,7 +5591,8 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       // "No more Spell Pool dice can be added to the test than the Sorcery dice allocated" (SR3 p.182) — TODO 123.
       magicDice = await SR3EItem._promptMagicPool(actor, SpellPoolCap.sorceryTest(availMagic, sorceryDice),
         SpellPoolCap.note(availMagic, sorceryDice));
-      if (magicDice > 0) {
+      // A secret cast spends on the GM's client, once the GM has confirmed it.
+      if (magicDice > 0 && !gmRolls) {
         // Roll the grant, not the request — see tests/pool-spend.test.mjs.
         const spent = await actor.spendSpellPool(magicDice);
         if (spent !== magicDice) {
@@ -5566,7 +5602,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       }
     }
 
-    const pool = Math.max(1, sorceryDice + magicDice);
+    const pool = Math.max(1, sorceryDice + magicDice);   // a secret cast rolls its own, on the GM's client
     const spellPoolForDrain = Math.max(0, spTotal2 - (actor.system.spellPoolSpent ?? 0));
 
 
@@ -5588,7 +5624,8 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     const sorceryLabel = hasSpellcastingSpec
       ? `Sorcery ${sorceryRating} (${sorceryRating + 2}) — Spellcasting`
       : `Sorcery ${sorceryRating}`;
-    const label        = `🔮 ${this.name} [F${force}] ${sorceryLabel} → ${targetNames}`;
+    const label        = `🔮 ${this.name} [F${force}] ${sorceryLabel} → ${targetNames}`
+      + (multi ? ` (spell ${multi.index + 1} of ${multi.count}, ${allocated} Sorcery)` : '');
 
     const spellContext = {
       attackerActorId:   actorRef(actor),
@@ -5630,13 +5667,36 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       committedDodgeDice,
       // Sustained spells AT THE MOMENT of casting — this spell's Drain (p.180) counts these, never
       // the spell itself, even if its 🔒 Sustain is clicked before Resist Drain.
-      sustainTN:         game.sr3e.SR3EActor.standingTN(actor),
+      sustainTN:         multi?.group.sustainTN ?? game.sr3e.SR3EActor.standingTN(actor),
+      // +2 per extra spell in this action, on every spell's Drain (p.181, TODO 370).
+      multiDrain:        multi ? MultiCast.drainModifier(multi.count) : 0,
       // For the 🔒 Sustain offer on the result card (Sustained and Permanent spells, p.178).
       duration:          this.system.duration ?? '',
       targetNames,
+      // A new sense (p.191-192, TODO 230): no damage — a range and the Results table. Not Combat Sense.
+      isDetection:       takesSense,
+      subjectName:       senseSubject?.name,
+      senseRange:        takesSense ? senseRange : undefined,
     };
 
-    game.sr3e.SR3EActionLedger?.charge(actor, 'castSpell', this.name);   // Cast Spell — Complex, SR3 p.108 (TODO 48)
+    if (gmRolls) {
+      const res = await game.sr3e.SR3EQuery.asGM('sr3e.spell.detect', {
+        casterUuid: actor.uuid,
+        subjectRef: actorRef(senseSubject),
+        spell:      { name: this.name, target: spellTarget, type: spellType, range: this.system.range ?? '' },
+        force, sorceryDice, magicDice,
+      }, { timeout: 600_000 });
+      if (!res || res.cancelled) { ui.notifications.info(`${this.name}: the GM did not roll — nothing was spent.`); return null; }
+      game.sr3e.SR3EActionLedger?.charge(actor, 'castSpell', this.name);
+      await SR3EDetection.postCasterCard(actor,
+        { ...spellContext, spellPoolForDrain: Math.max(0, spellPoolForDrain - (res.spent ?? 0)) }, { glitch: res.glitch });
+      return res;
+    }
+
+    if (!multi?.group.charged) {
+      game.sr3e.SR3EActionLedger?.charge(actor, 'castSpell', this.name);   // Cast Spell — Complex, SR3 p.108 (TODO 48)
+    }
+    if (multi) { multi.group.charged = true; multi.cast = true; }
     return actor.rollPool(pool, tn, label, {
       isSpellRoll:        true,
       spellContext,
@@ -5647,6 +5707,75 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       committedDodgeDice,
       physicalDice:       options.physicalDice ?? false,
     });
+  }
+
+  /**
+   * Cast several spells with one Complex Action · SR3 p.181 (TODO 370). The planner splits the Sorcery dice;
+   * each spell then runs through `rollSpell` (its own targets, Spell Pool and Drain).
+   */
+  static async castSeveral(actor, { physicalDice = false } = {}) {
+    const sorcery   = actor.items.find(i => i.type === 'skill' && /sorcery/i.test(i.name));
+    const rating    = sorcery?.system?.rating ?? 0;
+    const bonus     = /spellcasting/i.test(sorcery?.system?.specialisation ?? '') ? 2 : 0;
+    const dice      = rating + bonus;
+    const spells    = actor.items.filter(i => i.type === 'spell');
+    if (!spells.length || rating < 1) {
+      ui.notifications.warn(`${actor.name} needs Sorcery and at least one spell.`);
+      return;
+    }
+    const esc     = foundry.utils.escapeHTML;
+    const options = spells.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('');
+    const rows    = Array.from({ length: Math.min(MultiCast.maxSpells(rating), 12) }, (_, i) => `
+      <div style="display:flex;gap:8px;align-items:center;margin-top:4px">
+        <select class="mc-spell" style="flex:1"><option value="">— spell ${i + 1} —</option>${options}</select>
+        <input type="number" class="mc-dice" min="1" max="${dice}" value="1" style="width:55px" title="Sorcery dice"/>
+      </div>`).join('');
+
+    const read = el => [...el.querySelectorAll('.mc-spell')].map((sel, i) => ({
+      item: actor.items.get(sel.value),
+      dice: MultiCast.dice(el.querySelectorAll('.mc-dice')[i].value),
+    })).filter(r => r.item).map(r => ({ ...r, name: r.item.name, exclusive: !!r.item.system.limitExclusive }));
+    const wireMultiCast = (_event, dialog) => {
+      const el = dialog.element;
+      const update = () => {
+        const plan = read(el);
+        const used = plan.reduce((n, r) => n + r.dice, 0);
+        el.querySelector('#mc-status').textContent = [
+          `${used} of ${dice} Sorcery dice`,
+          `Drain TN +${MultiCast.drainModifier(plan.length)} on every spell`,
+          ...MultiCast.warnings({ rows: plan, sorceryRating: rating, sorceryDice: dice }).map(w => `⚠ ${w}`),
+        ].join(' · ');
+      };
+      el.querySelectorAll('.mc-spell, .mc-dice').forEach(n => n.addEventListener('input', update));
+      update();
+    };
+
+    let plan = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `${actor.name} — Cast several spells` },
+      content: `
+        <p style="margin:0 0 6px;font-size:12px">One Complex Action (p.181). Split your ${dice} Sorcery dice — at least one
+          per spell, at most ${MultiCast.maxSpells(rating)} spells. Spell Pool dice are asked per spell.</p>
+        ${rows}
+        <div id="mc-status" style="margin-top:8px;font-size:11px;color:var(--sr-amber)"></div>`,
+      buttons: [
+        { label: 'Cast', action: 'confirm', default: true, callback: (_e, _b, dialog) => { plan = read(dialog.element); } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+      render: wireMultiCast,
+    });
+    if (!plan?.length) return;
+    for (const w of MultiCast.warnings({ rows: plan, sorceryRating: rating, sorceryDice: dice })) ui.notifications.warn(w);
+
+    // Sustaining is read once: the spells are simultaneous, so one of them never counts another (p.180).
+    const group = { charged: false, sustainTN: game.sr3e.SR3EActor.standingTN(actor) };
+    for (const [index, row] of plan.entries()) {
+      const multi = { index, count: plan.length, sorceryDice: row.dice, group, cast: false };
+      await row.item.rollSpell({ physicalDice, multi });
+      if (multi.cast) continue;
+      if (!group.charged) return;                 // nothing cast yet: the whole action is abandoned
+      ui.notifications.warn(`${row.name} was not cast — the Drain of the others still counts ${plan.length} spells.`);
+    }
   }
 
   /**

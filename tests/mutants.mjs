@@ -41,6 +41,8 @@ const SHEAFRULES = { module: '../scripts/data/sheaf-rules.mjs', klass: 'SheafRul
 const DUMPSHOCK = { module: '../scripts/data/dump-shock.mjs', klass: 'DumpShock' };
 const SHEAFSTEPS = { module: '../scripts/data/sheaf-steps.mjs', klass: 'SheafSteps' };
 const ORTHOSHEAF = { module: '../scripts/data/orthodox-sheaf.mjs', klass: 'OrthodoxSheaf' };
+const PROJECTION = { module: '../scripts/data/astral-projection.mjs', klass: 'AstralProjection' };
+const DOMAINS = { module: '../scripts/data/spirit-domains.mjs', klass: 'SpiritDomains' };
 const NATURESPIRITS = { module: '../scripts/data/nature-spirits.mjs', klass: 'NatureSpirits' };
 const INSECTSPIRITS = { module: '../scripts/data/insect-spirits.mjs', klass: 'InsectSpirits' };
 const RECSHEET = { module: '../scripts/data/record-sheet.mjs', klass: 'RecordSheet' };
@@ -119,6 +121,7 @@ const SPELLLIMITS = { module: '../scripts/data/spell-limits.mjs', klass: 'SpellL
 const AREAEFFECT = { module: '../scripts/data/area-effect.mjs', klass: 'AreaEffect' };
 const AREASHAPE = { module: '../scripts/data/area-shape.mjs', klass: 'AreaShape' };
 const SPELLTN = { module: '../scripts/data/spell-target.mjs', klass: 'SpellTarget' };
+const DETECT = { module: '../scripts/data/detection-spells.mjs', klass: 'DetectionSpells' };
 const FLING = { module: '../scripts/data/fling.mjs', klass: 'Fling' };
 const MPRONE = { module: '../scripts/data/melee-prone.mjs', klass: 'MeleeProne' };
 const WILLING = { module: '../scripts/data/willing-target.mjs', klass: 'WillingTarget' };
@@ -2980,6 +2983,41 @@ export const MUTANTS = [
     impl:   ({ power = 0 } = {}) => Math.max(2, Number(power) || 0),
   },
   {
+    id:     'hacking-pool-orthodox-uncapped',
+    suite:  'hacking-pool',
+    module: '../scripts/data/hacking-pool.mjs', klass: 'HackingPool', method: 'cap',
+    was:    'Orthodox tests took the whole Hacking Pool; SR3 p.44 allows no more than the base dice of the test (TODO 372)',
+    impl:   available => Math.max(0, Number(available) || 0),
+  },
+  {
+    id:     'hacking-pool-orthodox-tortoise-keeps-it',
+    suite:  'hacking-pool',
+    module: '../scripts/data/hacking-pool.mjs', klass: 'HackingPool', method: 'blockedBy',
+    was:    'an Orthodox tortoise user kept a Hacking Pool; only a cyberdeck user has one (SR3 p.44, TODO 372)',
+    impl:   () => '',
+  },
+  {
+    id:     'tar-ic-wins-ties',
+    suite:  'orthodox-tar-ic',
+    module: '../scripts/data/orthodox-tar-ic.mjs', klass: 'OrthodoxTarIC', method: 'icWins',
+    was:    'the plausible wrong reading: a tied Opposed Test crashed the utility (SR3 p.228 needs the IC to win, TODO 372)',
+    impl:   (a, b) => a >= b,
+  },
+  {
+    id:     'tar-ic-rolls-own-tn',
+    suite:  'orthodox-tar-ic',
+    module: '../scripts/data/orthodox-tar-ic.mjs', klass: 'OrthodoxTarIC', method: 'opposed',
+    was:    'the plausible wrong reading: each side rolled against its own rating instead of the other\'s (SR3 p.228, TODO 372)',
+    impl:   (ic, u) => ({ icDice: ic, icTN: Math.max(2, ic), utilDice: u, utilTN: Math.max(2, u) }),
+  },
+  {
+    id:     'tar-pit-ignores-hardening',
+    suite:  'orthodox-tar-ic',
+    module: '../scripts/data/orthodox-tar-ic.mjs', klass: 'OrthodoxTarIC', method: 'pitTest',
+    was:    'the plausible wrong reading: Hardening did not raise the Tar Pit Test TN (SR3 p.229-230, TODO 372)',
+    impl:   (ic, mpcp) => ({ dice: ic, tn: mpcp }),
+  },
+  {
     id:     'hacking-pool-core-uses-mdf-formula',
     suite:  'hacking-pool',
     module: '../scripts/data/hacking-pool.mjs', klass: 'HackingPool', method: 'core',
@@ -3673,6 +3711,27 @@ export const MUTANTS = [
     ...SPELLTN, method: 'essenceTN',
     was:    'Heal, Treat and Decrease Attribute (Target "10-E") fell to the Mana fallback and were cast at the target Willpower instead of 10 - Essence (SR3 p.193)',
     impl:   () => 4,
+  },
+  {
+    id:     'detection-range-is-force-only',
+    suite:  'detection-spells',
+    ...DETECT, method: 'range',
+    was:    'a detection sense had no range; it is Force x Magic metres (SR3 p.191), not the Force',
+    impl:   (force) => force,
+  },
+  {
+    id:     'detection-one-success-reads-as-full',
+    suite:  'detection-spells',
+    ...DETECT, method: 'resultText',
+    was:    'the Detection Spell Results table was not modelled: any success was not graded (SR3 p.192)',
+    impl:   () => 'Accurate and detailed information.',
+  },
+  {
+    id:     'detection-glitch-reveals-the-truth',
+    suite:  'detection-spells',
+    ...DETECT, method: 'revealText',
+    was:    'on all ones the GM lies (SR3 p.182) — the Reveal box must not start with the table row',
+    impl:   function ({ successes }) { return this.resultText(successes); },
   },
   {
     id:     'spell-detect-ignores-the-table',
@@ -5151,6 +5210,27 @@ export const MUTANTS = [
     },
   },
   {
+    id:     'several-spells-drain-once',
+    suite:  'spell-gaps',
+    module: '../scripts/data/multi-cast.mjs', klass: 'MultiCast', method: 'drainModifier',
+    was:    'several spells in one action gave no extra Drain — +2 per extra spell on every spell (SR3 p.181; TODO 370)',
+    impl:   function () { return 0; },
+  },
+  {
+    id:     'spell-defense-weakens-for-everyone',
+    suite:  'spell-gaps',
+    module: '../scripts/data/spell-defense.mjs', klass: 'SpellDefense', method: 'reduce',
+    was:    'one protected person in a blast let Spell Defense weaken the spell for all (maintainer ruling, TODO 370)',
+    impl:   function (reductions, { targetIds, successes }) { const n = { ...(reductions ?? {}) }; for (const id of targetIds) n[id] = (n[id] ?? 0) + successes; return n; },
+  },
+  {
+    id:     'spell-defense-no-range',
+    suite:  'spell-gaps',
+    module: '../scripts/data/spell-defense.mjs', klass: 'SpellDefense', method: 'problems',
+    was:    'Spell Defense protected anyone anywhere — same plane, Magic x 100 m (SR3 p.183; TODO 370)',
+    impl:   function () { return []; },
+  },
+  {
     id:     'spell-pool-uncapped-on-sorcery',
     suite:  'spell-audit',
     module: '../scripts/data/spell-pool-cap.mjs', klass: 'SpellPoolCap', method: 'sorceryTest',
@@ -5675,6 +5755,36 @@ export const MUTANTS = [
     module: '../scripts/data/character-pack-merge.mjs', klass: 'CharacterPackMerge', method: 'repoint',
     was:    'the compendium-source re-point rewrote any source naming the old pack (a Johnson contact id, an unmoved id) instead of only the four moved actors',
     impl:   source => /sr3e-example-characters/.test(String(source ?? '')) ? String(source).replace('sr3e-example-characters', 'sr3e-sr3-archetypes') : null,
+  },
+
+  /* ── Astral projection and domains (SR3 pp.172-186, TODO 371) — rules that were not built before ─────── */
+  {
+    id:     'projection-costs-no-essence',
+    suite:  'astral-domains',
+    ...PROJECTION, method: 'bodyEssence',
+    was:    'not shipped — guards TODO 371: the body loses 1 Essence at the end of every hour projected (SR3 p.173)',
+    impl:   essence => essence,
+  },
+  {
+    id:     'domain-never-warned',
+    suite:  'astral-domains',
+    ...DOMAINS, method: 'summonWarnings',
+    was:    'the domain was only a label: a shaman was never told a spirit was outside its domain (TODO 371)',
+    impl:   () => [],
+  },
+  {
+    id:     'leaving-domain-keeps-services',
+    suite:  'astral-domains',
+    ...DOMAINS, method: 'stranded',
+    was:    'leaving a domain left its spirits their services (SR3 p.184, TODO 371)',
+    impl:   () => [],
+  },
+  {
+    id:     'elementals-vanish-at-sunrise',
+    suite:  'astral-domains',
+    ...DOMAINS, method: 'vanishesAtSunrise',
+    was:    'not shipped — guards TODO 371: only nature spirits vanish at sunrise and sunset (SR3 p.186)',
+    impl:   () => true,
   },
 
   {

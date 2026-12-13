@@ -48,6 +48,19 @@ for both corners; the card's damage field stays editable. ⚠ Never default a fi
 `spendInitiatePool` → `sr3e.pool.spend` (`pool: 'initiate'`); refreshed in `_endOfTurnReset` and Reset All Pools.
 `tests/initiate-astral.test.mjs`.
 
+**Astral projection** · *SR3 pp.172-174* (TODO 371) — `scripts/data/astral-projection.mjs` (pure), `scripts/SR3EAstralDomains.js`.
+Any change of `astralMode` into or out of `'astral'` charges an Exclusive Complex Action (`astralProjection`) and posts a
+card (movement: Int × 4 m, or Magic km a turn). Hours away are `system.astralHours` (+1 h / −1 h on the Magic tab,
+cleared on return): the **body** loses 1 Essence an hour and dies at 0, back at 1 a minute. ⚠ The Essence Attribute is
+never written — the astral form keeps full Essence and Magic. Nothing is applied; spirits are left out.
+
+**Nature-spirit domains** · *SR3 pp.184, 186* (TODO 371) — `scripts/data/spirit-domains.mjs` (pure). A shaman's
+`system.domain` (Magic tab) picks the summon dialog's default and drives its warnings (wrong domain, second spirit of a
+domain, conjuring while projecting — warned, never refused). Changing it posts a card with **Cancel remaining
+services** (sets 0, keeps the spirit: a service already asked for is finished — the maintainer). Sunrise and sunset:
+GM tool 🌅 lists nature spirits only and removes the ticked ones. Great form (MitS p.107) is not modelled.
+`tests/astral-domains.test.mjs`.
+
 ### Sustained spells  · *SR3 p.178, p.180, p.183*
 > "+2 target modifier per sustained spell applied to all tests, including Drain Resistance Tests (but not
 > normal Damage Resistance Tests). You can simultaneously sustain a number of spells equal to your Sorcery rating." — SR3 p.178
@@ -155,6 +168,17 @@ subtypes (`Control` / `Elemental` / `Telekinetic` / `Transformation`).
   ⚠ **touch and personal ranges never ask** (SR3 p.183, `SR3EItem.spellTakesGMWindow(range)`). The GM's difference moves
   `tn` and every `targetTNs` entry alike; wounds and sustaining stay `rollPool`'s.
 
+**Several spells in one action** (SR3 p.181, TODO 370; `scripts/data/multi-cast.mjs`, `SR3EItem.castSeveral`, Magic tab
+🔮 *Cast several*): a planner splits the Sorcery dice (≥1 each, at most Sorcery-rating spells — warned, never refused);
+each spell then runs through `rollSpell` with `options.multi` (one action charge, sustaining read once). **+2 Drain TN
+per extra spell on every spell's Drain** (`spellContext.multiDrain`); every Drain button is built by `_spellDrainPayload`.
+
+**Spell Defense subjects** (SR3 p.183, TODO 370; `scripts/data/spell-defense.mjs`): the declaration ticks who is
+protected (≤ Sorcery rating, same plane, within Magic × 100 m), editable from 🛡 *Spell Defense* on the Magic tab
+(dice only once per turn). The block button is offered for every mage with dice, ⚠ marked when not protecting a
+target / out of range / other plane (maintainer), and successes come off **only the protected targets** (maintainer;
+`spellContext.defenseReductions`). A mage protecting none who blocks anyway takes it off every target.
+
 **Spell Defense is declared per mage, on that mage's client.** `rollInitiative()` ends with
 `SR3EActor.promptSpellDefenseDeclaration(combatants)`: one `sr3e.spelldefense.declare` per Sorcery-capable
 actor to `SR3EQuery.deciderFor(actor)`; the handler opens `promptSpellDefenseFor`, commits
@@ -174,6 +198,15 @@ actor to `SR3EQuery.deciderFor(actor)`; the handler opens `promptSpellDefenseFor
 4. `confirmSummoning` creates the spirit with *successes* services; added to the tracker **only if a combat is
    already started** — summoning never starts combat.
 
+- **Detection spells** (SR3 pp.182, 191-192, TODO 230; `scripts/data/detection-spells.mjs`, `scripts/SR3EDetection.js`):
+  every one but **Combat Sense** takes a **sense cast** — the subject who gets the sense (default the caster), then what
+  is detected; range **Force × Magic** m (listed, never refused). *"The gamemaster, not the player, rolls the dice"*:
+  **The GM rolls secretly** (ticked) sends it to the active GM (`sr3e.spell.detect`), who picks the targets there (the
+  caster's screen never lists hidden tokens), and the dice and every unwilling target's Willpower roll to the end,
+  whispered. **📣 Reveal** posts the GM's words only; on all ones it starts empty (the GM lies). Unticked, the normal
+  cards run and a resisted target reads the **Results table** (1-4), never damage. Spell Pool is spent on the GM side;
+  the Drain card still shows the glitch's +2. No Karma on a secret roll. Newcomers to a sustained area sense are
+  compared by hand against the same dice. Mutants `detection-*`.
 - **Willing targets** (SR3 p.183, TODO 191; `scripts/data/willing-target.mjs`): *"Living targets may always make a Spell Resistance
   Test against spells, unless the target of the spell is willing."* Every spell except **Elemental** (a Damage Resistance Test) asks,
   after targeting, which targets are willing (`SR3EItem._promptWillingTargets`). **Buffs** (Health, Illusion, Manipulation,

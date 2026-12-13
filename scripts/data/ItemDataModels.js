@@ -710,6 +710,8 @@ export class ProgramData extends foundry.abstract.TypeDataModel {
       sizeMp:           new NumberField({ integer: true, initial: 0, min: 0 }),
       multiplier:       new NumberField({ integer: true, initial: 0 }),
       degradable:       new BooleanField({ initial: false }),
+      // '' | 'crashed' | 'corrupted' — what tar IC did to it (SR3 p.228-230, TODO 372); Reload clears it.
+      tarState:         new StringField({ initial: '' }),
       description:      new HTMLField({ initial: '', required: false }),
       associatedPrompt: new StringField({ initial: '' }),
       effect:           new HTMLField({ initial: '', required: false }),

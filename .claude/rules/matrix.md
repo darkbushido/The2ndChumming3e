@@ -199,6 +199,22 @@ damage table); a hit adds the decker's OWN Resistance Test — Body and Physical
 less **Hardening**, no Hacking Pool — beside the icon's Matrix CM assign. The card states the jack-out rule: Complex Action, Willpower
 (IC Rating) Test, one more IC attack first; +2 Rating with the icon down. Offered, never applied.
 
+### Orthodox Hacking Pool limits · SR3 p.44 (TODO 372)
+- **Cap per test = the base dice of that test** (`HackingPool.cap`): System Test → Computer rating; IC-attack defence → the skill
+  rating it rolls (0 without it); cybercombat attack → the **utility rating**, no skill is rolled (the maintainer, 2026-12-12).
+- **Tortoise (`TRM`) has no pool** (`HackingPool.blockedBy`; only a cyberdeck user has one) — the derived pool is `null` and
+  `derived.hackingPoolBlocked` says why.
+- Never in Body/Willpower resistance vs gray or black IC, never for Etiquette (Matrix): true because no resistance card or skill
+  roll offers it (`tests/hacking-pool.test.mjs`). ⚠ Defragged's pool rules are separate; neither limit applies there.
+
+### Orthodox Tar IC · SR3 p.228-230 (TODO 372)
+`Tar Baby` / `Tar Pit` on the Orthodox IC sheet (`data/orthodox-tar-ic.mjs`, Foundry side `scripts/SR3ETarIC.js`). Reactive: the GM
+clicks ⚔ Roll Attack when the decker uses a utility of the IC's type (`orthodoxTarTarget`); armor and sleaze are passive (warned).
+**Opposed Test**, each Rating in dice against the other; the IC must win (a tie holds). Tar Baby: both crash, Swap Memory reloads.
+Tar Pit: then a **Tar Pit Test** vs MPCP + Hardening — the book names no dice; **IC Rating** (maintainer, 2026-12-12); 1+ success
+corrupts every copy. The program's `system.tarState` ('crashed'/'corrupted') is set only by the card's button and cleared by ↻ Reload.
+⚠ Not in `ic-damage.mjs` / `ic-memory.mjs`: those are the MDF stat blocks, and MDF has its own Tar Baby and no Tar Pit.
+
 ### Matrix generator · TODO 128
 Two GM buttons in the Actors directory — **🎲 Generate Host** and **🎲 Test Scenario** (`scripts/SR3EMatrixGenerator.js`,
 rules in `scripts/data/matrix-generator.mjs`, `tests/matrix-generator*.test.mjs`). A dialog shows rolled, editable numbers with

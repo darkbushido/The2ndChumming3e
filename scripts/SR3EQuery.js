@@ -867,6 +867,17 @@ export class SR3EQuery {
     });
 
 
+    /**
+     * A secret detection cast · SR3 p.182 (TODO 230): *"the gamemaster, not the player, rolls the dice"*. The GM's
+     * window, the dice and the whispered card are all `SR3EDetection.gmCast`; only the glitch and the Spell
+     * Pool dice spent go back to the caster.
+     */
+    CONFIG.queries['sr3e.spell.detect'] = async ({ rid, ...ctx }) => SR3EQuery.once(rid, async () => {
+      SR3EQuery.assertActiveGM();
+      const { SR3EDetection } = await import('./SR3EDetection.js');
+      return SR3EDetection.gmCast(ctx);
+    });
+
     /** Close a decision dialog whose answer is no longer wanted. */
     CONFIG.queries['sr3e.dialog.withdraw'] = async ({ exchangeId, reason }) => {
       const dlg = _openDialogs.get(exchangeId);

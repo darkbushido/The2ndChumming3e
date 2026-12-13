@@ -51,6 +51,7 @@ import { SR3EDesignImport } from './SR3EDesignImport.js';
 import { SR3ELegwork } from './SR3ELegwork.js';
 import { SR3EMIJI } from './SR3EMIJI.js';
 import { SR3EClocks } from './SR3EClocks.js';
+import { SR3EAstralDomains } from './SR3EAstralDomains.js';
 import { SR3EVehicleDesigner } from './SR3EVehicleDesigner.js';
 import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
 import { SR3EOrders } from './SR3EOrders.js';
@@ -78,6 +79,7 @@ import { Hands } from './data/hands.mjs';
 import { SR3ESourceBooks } from './SR3ESourceBooks.js';
 import { SR3EStatusEffects } from './SR3EStatusEffects.js';
 import { SR3EOpenSteps } from './SR3EOpenSteps.js';
+import { SR3ETarIC } from './SR3ETarIC.js';       // TODO 372 — Orthodox tar IC
 import { SR3EHostRun } from './SR3EHostRun.js';   // TODO 120 — the Defragged host run
 import { SR3EHostMap } from './SR3EHostMap.js';   // TODO 307 — the visual host map
 import { OpenSteps } from './data/open-steps.mjs';
@@ -161,6 +163,7 @@ Hooks.once('init', () => {
   }
 
   game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat };
+  game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
   game.sr3e.SR3EDroneNetwork = SR3EDroneNetwork;   // TODO 231
@@ -247,6 +250,7 @@ Hooks.once('init', () => {
   // SR3 senses on the canvas — low-light, thermographic, ultrasound, astral (TODO 299). Vision and detection
   // modes, the sight polygon (glass, wards) and the 👁 Token HUD dialog: scripts/SR3ESenses.js.
   SR3ESenses.register();
+  SR3EAstralDomains.register();   // projection cards and leaving a domain — TODO 371
 
   // Default icons for each item type (must reference paths that exist in Foundry v14)
   CONFIG.Item.typeIcons = {
@@ -2340,6 +2344,7 @@ Hooks.on('renderRollTableDirectory', (_app, html) => {
   // ⏱ The time toggle and 📦 what is waiting on it (TODO 288) — GM only; the label shows the mode.
   mk('sr3e-timemode-btn', SR3EOrders.toolLabels().mode,   () => SR3EOrders.toggle(), true);
   mk('sr3e-orders-btn',   SR3EOrders.toolLabels().orders, () => SR3EOrders.open(),   true);
+  mk('sr3e-sunrise-btn', '🌅 Sunrise / Sunset', () => SR3EAstralDomains.openSunrise(), true);   // TODO 371
   // 📅 The world date (TODO 318) — GM only; moving it offers what came due (orders, recoveries, upkeep).
   mk('sr3e-calendar-btn', SR3ECalendar.toolLabel(), () => SR3ECalendar.open(), true);
   mk('sr3e-reward-btn',  '🎖 Session Rewards', _openSessionRewardDialog,     true);
@@ -3811,6 +3816,26 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     });
   });
 
+  // 🕸 Orthodox tar IC (TODO 372, SR3 p.228-230): the GM rolls the Tar Pit Test and undeploys the spent IC;
+  // the decker (or GM) marks their program. All offered, none applied on its own.
+  for (const [cls, gate, run] of [
+    ['sr-tar-pit-btn',   () => game.user.isGM, btn => SR3ETarIC.rollPit(btn)],
+    ['sr-tar-mark-btn',  pl => _mine(pl),      (_btn, pl) => SR3ETarIC.mark(pl)],
+    ['sr-tar-spent-btn', () => game.user.isGM, (_btn, pl) => SR3ETarIC.undeploy(pl)],
+  ]) {
+    html.querySelectorAll(`.${cls}`).forEach((btn, i) => {
+      const pl = _payload(btn) ?? {};
+      if (!gate(pl)) return _denyBtn(btn, 'Not yours to click.');
+      if (!_checkBtn(btn, mid, cls, i)) return;
+      btn.addEventListener('click', async event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!_claimBtn(btn, mid, cls, i)) return;
+        await run(btn, pl);
+      });
+    });
+  }
+
   // 🧱 A wall between a grenade and some targets fell (SR3 p.119, TODO 149). GM only: whether a map
   // wall falls is a judgement about a Barrier Rating the map does not carry. Cancelling hands it back.
   html.querySelectorAll('.sr-blast-wall-btn').forEach((btn, i) => {
@@ -3941,6 +3966,21 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     });
   });
 
+  // 📣 Reveal on the GM's secret detection card (p.182, TODO 230) — claimed only once something was posted.
+  html.querySelectorAll('.sr-detect-reveal-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'detectreveal', i)) return;
+    if (!game.user.isGM) return _denyBtn(btn, 'Only the GM reveals what a detection spell learns.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (btn.disabled) return;
+      btn.disabled = true;
+      const { SR3EDetection } = await import('./SR3EDetection.js');
+      if (await SR3EDetection.promptReveal(JSON.parse(btn.dataset.payload))) _claimBtn(btn, mid, 'detectreveal', i);
+      else btn.disabled = false;
+    });
+  });
+
   // Spell resist button — posts the editable Resist-Spell card (Willpower/Body, TN = Force)
   html.querySelectorAll('.sr-spell-soak-btn').forEach((btn, i) => {
     if (!_checkBtn(btn, mid, 'spellsoak', i)) return;
@@ -4012,6 +4052,19 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       btn.disabled    = true;
       btn.textContent = '⏳ Summoning…';
       await SR3ESpiritSummoning.confirmSummoning(p);
+    });
+  });
+
+  // Cancel the services of spirits left behind in another domain (SR3 p.184, TODO 371)
+  html.querySelectorAll('.sr-domain-cancel-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'domaincancel', i)) return;
+    const pl = _payload(btn);
+    if (pl && !_mine(pl)) return _denyBtn(btn, 'Only the shaman\'s owner (or the GM) can cancel these services.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'domaincancel', i)) return;
+      await SR3EAstralDomains.cancelServices(JSON.parse(btn.dataset.payload));
     });
   });
 
