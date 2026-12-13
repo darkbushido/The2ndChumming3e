@@ -11233,3 +11233,18 @@ page cited (never rulebook text), copied to skills worlds already hold (migratio
 (`guides/rules/skills.md`). Number is provisional until merged.
 
 ---
+
+## 380. ✅ Adept geasa on powers, and the Karma Power Point — **split from 228, 2026-12-11** — **DONE 2026-12-12** (commit d08eb541)
+
+**MitS p.33:** an adept's geased power costs 75% (rounded up to the nearest 0.25, minimum 0.25), one geas per power,
+breaking it shuts off only the powers it covers. Also from 228's play note (2026-10-23): an adept buys a Power Point
+with Karma without initiating. The book check found the Karma purchase is SR3 p.168 and MitS p.24 says a *magician
+adept* may not buy them (and chooses a Power Point or a technique at initiation) — so the Spend calculator should
+refuse nothing but name that rule for magician adepts. The maintainer to rule.
+
+**Built:** `scripts/data/adept-geasa.mjs` (`tests/adept-geasa.test.mjs`); ⛓ on each power, the geas block on the Magic
+tab, the adept's own lost-point dialog, and the magician adept's choice. Rulings (2026-12-12): a broken geas switches
+its powers off; lost-point and ordeal geasa sit on powers; a magician adept's Karma Power Point is offered with a
+warning; every distinct geas counts toward Willpower; a magician adept's Magic still rises when a technique is taken.
+Checked against MitS pp.24, 33 and SR3 p.168 (PDF = printed + 2). Not checked in a live Foundry (TESTING §137).
+Left out: 450, 451.
