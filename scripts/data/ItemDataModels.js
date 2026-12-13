@@ -648,6 +648,8 @@ export class AdeptPowerData extends foundry.abstract.TypeDataModel {
       powerCost:        new NumberField({ initial: 0.5, min: 0 }),
       hasLevels:        new BooleanField({ initial: false }),
       level:            new NumberField({ integer: true, initial: 1, min: 1 }),
+      // The geas on this power (MitS p.33, TODO 380): an id in the actor's `system.powerGeasa`, '' for none.
+      geasId:           new StringField({ initial: '' }),
       improvedSkillName: new StringField({ initial: '' }),
       // As on cyber/bioware - comma-separated skill CATEGORIES, opt-in per roll.
       improvedSkillCategory: new StringField({ initial: '' }),

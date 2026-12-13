@@ -13,6 +13,7 @@
  *
  * Everything a document supplies is escaped: names and free-text fields are user-written.
  */
+import { AdeptGeasa } from './adept-geasa.mjs';
 
 const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ESC[c]);
@@ -88,10 +89,10 @@ function spellRows(items) {
   }).sort(byName);
 }
 
-function powerRows(items) {
+function powerRows(items, geasa) {
   return items.filter(i => i.type === 'adeptpower').map(i => {
     const s = sys(i);
-    return { name: i.name, level: s.hasLevels ? num(s.level, 1) : null, cost: num(s.powerCost) * (s.hasLevels ? num(s.level, 1) : 1) };
+    return { name: i.name, level: s.hasLevels ? num(s.level, 1) : null, cost: AdeptGeasa.powerCost(s, geasa) };
   }).sort(byName);
 }
 
@@ -161,7 +162,7 @@ export function snapshot(actor, vehicles = []) {
     ware: wareRows(items),
     gear: gearRows(items),
     spells: spellRows(items),
-    powers: powerRows(items),
+    powers: powerRows(items, s.powerGeasa),
     contacts: contactRows(items),
     vehicles: list(vehicles).map(vehicleBlock),
   };

@@ -35,6 +35,7 @@ import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Misfire } from '../data/misfire.mjs';
 import { InitiateAstral } from '../data/initiate-astral.mjs';
 import { Geasa } from '../data/geasa.mjs';
+import { AdeptGeasa } from '../data/adept-geasa.mjs';
 import { AdeptLevels } from '../data/adept-levels.mjs';
 import { ExtraDamage } from '../data/extra-damage.mjs';
 import { ShockStun, STUN_TN, STUN_STATUS, STUN_PAGE } from '../data/shock-stun.mjs';
@@ -2321,7 +2322,13 @@ _prepareCharacter(sys, attr) {
   // which does not shrink when Essence or a bio index temporarily suppresses effective Magic
   // — that is Magic loss, and the book handles it by making the adept give powers up, not by
   // retroactively invalidating the sheet.
+  // ⚠ Kept geasa count, broken ones don't: breaking one lowers Magic, so non-geased powers may be over (MitS p.33).
   const magicForCaps = attr.magic?.base ?? 0;
+  const capWithGeasa = magicForCaps + Geasa.magicBonus(sys.geasa, magicForCaps)
+    + AdeptGeasa.magicBonus(sys.powerGeasa, magicForCaps);
+  /** Attribute Boosts whose power is shut off by its geas (MitS p.33). */
+  const boostsOff = new Set();
+  const boostsOn  = new Set();
   /** Extra COMBAT POOL dice (Combat Sense, p.169) — not skill dice, so not the map above. */
   let adeptCombatPool = 0;
   /** Pain Resistance levels (p.170) — offsets the wound modifier, resolved further down. */
@@ -2350,7 +2357,19 @@ _prepareCharacter(sys, attr) {
       // and for every kind: the first cut checked only `hasLevels` powers after that `continue`, so a fixed-level
       // power or an Attribute Boost above Magic raised no warning. Warn only — the sheet never clamps.
       const capLevel = AdeptLevels.levelOf(item.name, s);
-      if (capLevel > magicForCaps) overLevelled.push({ name: item.name, level: capLevel });
+      if (capLevel > capWithGeasa) overLevelled.push({ name: item.name, level: capLevel });
+
+      // A broken geas shuts off the powers under it, and only those · MitS p.33 (TODO 380).
+      const off = AdeptGeasa.powerOff(s, sys.powerGeasa);
+      if (kind === 'attributeBoost') {
+        const target = globalThis.game?.sr3e?.SR3E?.attributeBoostTarget?.(item.name);
+        if (target) (off ? boostsOff : boostsOn).add(target);
+      }
+      if (off) {
+        const mageWarn = /^magical\s*power/i.test(item.name) ? ' No Magical Skill may be used while it is (MitS p.24).' : '';
+        adeptNotes.push({ label: item.name, note: `Geas broken — this power does not function (MitS p.33).${mageWarn}` });
+        continue;
+      }
 
       // ⚠ **A levelled power's bonus is PER LEVEL** — *"Each level of this power increases
       // the Attribute by 1"* (p.169), and the upstream `Mods` string stores `+1STR` for a
@@ -2541,6 +2560,7 @@ _prepareCharacter(sys, attr) {
   for (const key of ['body', 'quickness', 'strength']) {
     const b = boostState[key];
     if (!attr[key] || !b || (b.turns ?? 0) <= 0 || (b.level ?? 0) <= 0) continue;
+    if (boostsOff.has(key) && !boostsOn.has(key)) continue;   // the power's geas is broken
     const limit  = SR3EActor.racialLimit(sys.metatype, key);
     const capped = Math.min(attr[key].value + b.level, SR3EActor.attributeBoostCap(limit));
     boostActive[key] = {
@@ -2699,7 +2719,8 @@ _prepareCharacter(sys, attr) {
   if (attr.magic && magicBase > 0) {
     attr.magic.value = Math.min(magicBase, Math.floor(effectiveMagic))
       + adeptBonus.mag
-      + Geasa.magicBonus(this.system.geasa, magicBase);   // kept geasa put the lost points back — MitS p.33 (TODO 228)
+      + Geasa.magicBonus(this.system.geasa, magicBase)    // kept geasa put the lost points back — MitS p.33 (TODO 228)
+      + AdeptGeasa.magicBonus(this.system.powerGeasa, magicBase);   // an adept's, on powers (TODO 380)
   }
   const magicSuppressed = magicBase > 0 && effectiveMagic < magicBase;
 
@@ -9048,6 +9069,10 @@ _prepareCharacter(sys, attr) {
     const attribute = globalThis.game?.sr3e?.SR3E?.attributeBoostTarget?.(item.name);
     if (!attribute) {
       ui.notifications.warn(`SR3E: could not tell which Attribute "${item.name}" boosts.`);
+      return;
+    }
+    if (AdeptGeasa.powerOff(item.system, actor.system.powerGeasa)) {
+      ui.notifications.warn(`${item.name}: its geas is broken, so the power does not function (MitS p.33).`);
       return;
     }
 

@@ -17,6 +17,7 @@
  * ⚠ Offer, never apply outcomes: nothing here touches a roll. Modifiers (ward Force, ultrasound +4) are reminders.
  * ⚠ Everything stays editable: the token config still offers every mode, and the 👁 HUD dialog sets the choice.
  */
+import { AdeptGeasa } from './data/adept-geasa.mjs';
 import {
   VISION, DETECTION, FLAG_SCOPE, ULTRASOUND_RANGE,
   mundaneSenses, astralState, visionModeFor, detectionModesFor, detectionUpdate, sightRangeUpdate,
@@ -324,7 +325,7 @@ export class SR3ESenses {
     Hooks.on('updateActor', (actor, changes) => {
       if (!game.users.activeGM?.isSelf) return;
       const f = changes.flags?.[SYS] ?? {};
-      if (changes.system && 'astralMode' in changes.system) return SR3ESenses.apply(actor);
+      if (changes.system && ('astralMode' in changes.system || 'powerGeasa' in changes.system)) return SR3ESenses.apply(actor);
       if ('dualNatured' in f || 'vision' in f || 'ultrasoundRange' in f || 'camera' in f || 'metatype' in (changes.system ?? {})) return SR3ESenses.apply(actor);
     });
 
@@ -422,7 +423,7 @@ export class SR3ESenses {
       magic: actor.system?.attributes?.magic?.base ?? actor.system?.attributes?.magic?.value ?? 0,
       magicType,
       typeCap: SR3E.magicTypes?.find(t => t.name === magicType)?.astral ?? '',
-      items: actor.items ?? [],
+      items: AdeptGeasa.liveItems(actor.items, actor.system?.powerGeasa),   // a broken geas (MitS p.33)
     });
   }
 

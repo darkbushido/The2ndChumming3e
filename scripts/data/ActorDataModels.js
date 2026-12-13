@@ -47,6 +47,18 @@ function sustainedSpellsField() {
   }), { initial: () => [] });
 }
 
+/* Geasa on ADEPT POWERS (MitS p.33, TODO 380): a power points at one by `system.geasId`; rules in
+ * data/adept-geasa.mjs. `source`: 'voluntary' (25 % off) | 'loss' | 'ordeal'. */
+function powerGeasaField() {
+  return new ArrayField(new SchemaField({
+    id:     new StringField({ required: true, initial: '' }),
+    kind:   new StringField({ initial: 'other' }),
+    note:   new StringField({ initial: '' }),
+    broken: new BooleanField({ initial: false }),
+    source: new StringField({ initial: 'voluntary' }),
+  }), { initial: () => [] });
+}
+
 /**
  * Geasa, metamagic and the initiation record · MitS pp.31-34, 57-79 (TODO 228). One entry per geas
  * (`broken` is the player's own tick), per technique known, per grade taken.
@@ -241,6 +253,8 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       /* Adept Power Points bought with Good Karma in play, on top of Magic · SR3 p.168: "adepts may
        * purchase additional Power Points at a cost of 20 Good Karma Points per Power Point". */
       powerPointsBought:       new NumberField({ integer: true, initial: 0, min: 0 }),
+      // A magician adept who took a technique instead of a Power Point at initiation · MitS p.24 (TODO 380).
+      powerPointsForgone:      new NumberField({ integer: true, initial: 0, min: 0 }),
       spellPointsBought:       new NumberField({ integer: true, initial: 0, min: 0 }),
       /* Professional Rating · SR3 NPC stat, and the reason TODO 83 exists: all 62 actors in
        * `sr3e-mr-johnsons-contacts` carry theirs as PROSE in `notes` because there was no
@@ -268,6 +282,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       magicElement:            new StringField({ initial: '' }),
       initiateGrade:           new NumberField({ integer: true, initial: 0, min: 0 }),
       geasa: geasaField(),
+      powerGeasa: powerGeasaField(),
       metamagic: metamagicField(),
       initiationLog: initiationLogField(),
       signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -390,6 +405,7 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       magicElement:     new StringField({ initial: '' }),
       initiateGrade:    new NumberField({ integer: true, initial: 0, min: 0 }),
       geasa: geasaField(),
+      powerGeasa: powerGeasaField(),
       metamagic: metamagicField(),
       initiationLog: initiationLogField(),
       signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),

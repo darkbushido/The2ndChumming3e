@@ -2,6 +2,8 @@
 paths:
   - "scripts/data/quick-strike.mjs"
   - "tests/adept-powers.test.mjs"
+  - "scripts/data/adept-geasa.mjs"
+  - "tests/adept-geasa.test.mjs"
   - "tests/quick-strike.test.mjs"
   - "tests/astral-soak.test.mjs"
   - "tests/magic-attribute.test.mjs"
@@ -41,6 +43,17 @@ is reference-only by design.
 - ⚠ **Situational channel exists because `skillBonusDice` promises "always applies"** — Counterstrike
   (counterattacks only), Sixth Sense (one Reaction Test type) can't ride it. Never widen `skillBonusDice`.
 - ⚠ **Situational bonuses SUM** across powers (Rooting + Enhanced Balance) — unlike `reflexBonus`. Both asserted.
+
+### Geasa on powers, magician adepts  · *MitS p.33, p.24, p.60* — TODO 380
+`scripts/data/adept-geasa.mjs`. A power points at one geas (`system.geasId`); records are the actor's
+`system.powerGeasa` (`voluntary` | `loss` | `ordeal`); one geas may cover several powers.
+- Only **voluntary** discounts: 75 % of the TOTAL cost, rounded up to .25, minimum .25. It adds no Magic.
+- ⚠ A **broken** geas shuts off only its own powers, with **no TN penalty** (not the magician's `Geasa`).
+  Read powers through `AdeptGeasa.powerOff` / `liveItems` — every new consumer of `adeptpower` items must.
+- Kept `loss`/`ordeal` geasa add 1 Magic each; broken points stay in the Power Point budget.
+- Every distinct geas counts toward unaugmented Willpower (the maintainer's ruling, 2026-12-12; warn only).
+- Magician adept = an adept with **Magical Power**: Karma Power Point warns and confirms (p.24); at
+  initiation a technique (any) costs that grade's Power Point, **Magic still rises** (maintainer's ruling).
 
 ### Attribute Boost is ACTIVATED — never passive  · *SR3 p.168-169*
 `SR3EActor.openAttributeBoost` → `tickAttributeBoosts` → `_postAttributeBoostDrain`:

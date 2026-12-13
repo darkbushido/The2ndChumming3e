@@ -5,15 +5,36 @@
  */
 import { Initiation } from './data/initiation.mjs';
 import { Geasa } from './data/geasa.mjs';
+import { AdeptGeasa } from './data/adept-geasa.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const PHYS = ['body', 'quickness', 'strength'];
 
 export const SR3EInitiation = {
-  /** Adept, conjurer or magician — decides which techniques may be learned (MitS p.69). */
-  kind(sys) {
-    if ((sys.magicType ?? '') === 'Adept') return 'adept';
-    return 'magician';
+  /** Adept, magician adept or magician — decides which techniques may be learned (MitS pp.24, 69). */
+  kind(actor) {
+    const type = actor.system.magicType ?? '';
+    if (AdeptGeasa.isMagicianAdept(type, actor.items)) return 'magicianAdept';
+    return type === 'Adept' ? 'adept' : 'magician';
+  },
+
+  /** An adept's geasa on powers (MitS p.33): one row each, the powers it covers, and the broken tick. */
+  powerGeasaHtml(actor) {
+    const geasa = AdeptGeasa.list(actor.system.powerGeasa);
+    const powers = [...actor.items].filter(i => i.type === 'adeptpower');
+    const source = { voluntary: 'voluntary, 75 % cost', loss: 'for lost Magic', ordeal: 'ordeal — can never be removed' };
+    return geasa.map(g => {
+      const under = powers.filter(p => p.system.geasId === g.id).map(p => p.name);
+      return `
+      <div style="display:flex;gap:6px;align-items:center;font-size:12px;padding:2px 0">
+        <label style="display:flex;gap:4px;align-items:center" title="Tick when this geas is broken: the powers under it stop working (MitS p.33). No TN penalty.">
+          <input type="checkbox" data-sr-init="togglePowerGeas" data-geas-id="${esc(g.id)}" ${g.broken ? 'checked' : ''}/> broken
+        </label>
+        <strong>${esc(Geasa.label(g.kind))}</strong>
+        <span style="color:var(--sr-muted);flex:1">${esc(g.note)} — ${under.length ? esc(under.join(', ')) : 'no power yet (⛓ on a power)'} <em>(${source[g.source] ?? esc(g.source)})</em></span>
+        <a data-sr-init="removePowerGeas" data-geas-id="${esc(g.id)}" title="Remove this geas">✕</a>
+      </div>`;
+    }).join('');
   },
 
   /** The Magic-tab block: grade, geasa, techniques, and the buttons. */
@@ -40,6 +61,9 @@ export const SR3EInitiation = {
         ${esc(Initiation.technique(t.key)?.label ?? t.key)}<a data-sr-init="removeTechnique" data-index="${i}" title="Remove">✕</a>
       </span>`).join(' ');
     const next = (sys.initiateGrade ?? 0) + 1;
+    const isAdept = (sys.magicType ?? '') === 'Adept';
+    const powerRows = isAdept ? SR3EInitiation.powerGeasaHtml(actor) : '';
+    const held = AdeptGeasa.held(sys);
     return `
       <div class="sr-initiation" style="margin-bottom:12px;padding:8px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r)">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
@@ -47,10 +71,10 @@ export const SR3EInitiation = {
           <button type="button" data-sr-init="initiate" title="Initiate to grade ${next}: Good Karma ${Initiation.cost(next)} alone, ${Initiation.cost(next, { ordeal: true })} with an ordeal, ${Initiation.cost(next, { group: true })} in a group, ${Initiation.cost(next, { group: true, ordeal: true })} in a group with an ordeal (MitS p.58)">✦ Initiate to grade ${next}…</button>
           <button type="button" data-sr-init="loseMagicPoint" title="Lose a point of Magic, and take a geas to keep working as if you still had it (MitS p.31, p.33)">⬇ Lose a Magic point…</button>
         </div>
-        <div style="font-size:12px;margin-bottom:4px">Geasa ${geasa.length} / ${wil} (unaugmented Willpower)
+        <div style="font-size:12px;margin-bottom:4px">Geasa ${held} / ${wil} (unaugmented Willpower)
           ${broken ? `<span class="sr-alert sr-alert--danger" style="padding:0 6px">⚠ broken: Magic −${Geasa.magicLostToBreak(geasa, magic)}, Magical Skill Tests +${Geasa.skillTN(geasa)} TN</span>` : ''}
           ${(sys.attributes?.magic?.base ?? 0) > 0 && geasa.length ? `<span style="color:var(--sr-muted)"> — kept geasa add ${Geasa.magicBonus(geasa, magic)} to Magic</span>` : ''}</div>
-        ${geasRows || '<div style="font-size:12px;color:var(--sr-dim)">No geasa.</div>'}
+        ${geasRows}${powerRows}${geasRows || powerRows ? '' : '<div style="font-size:12px;color:var(--sr-dim)">No geasa.</div>'}
         <div style="font-size:12px;margin-top:6px">Metamagic: ${techRows || '<span style="color:var(--sr-dim)">none learned</span>'}</div>
         ${(sys.signatureFailures ?? 0) ? `<div style="font-size:12px;color:var(--sr-muted)">Astral signature attempts failed: ${sys.signatureFailures} (next TN +${sys.signatureFailures})</div>` : ''}
         ${log.length ? `<details style="font-size:12px;margin-top:4px"><summary>Initiation record (${log.length})</summary>${log.map(l =>
@@ -66,6 +90,10 @@ export const SR3EInitiation = {
     on('[data-sr-init="loseMagicPoint"]', () => SR3EInitiation.losePoint(actor));
     on('[data-sr-init="removeGeas"]', el => SR3EInitiation.removeGeas(actor, el.dataset.geasId));
     on('[data-sr-init="removeTechnique"]', el => SR3EInitiation.removeTechnique(actor, Number(el.dataset.index)));
+    on('[data-sr-init="geasPower"]', el => SR3EInitiation.geasPower(actor, el.dataset.itemId));
+    on('[data-sr-init="removePowerGeas"]', el => SR3EInitiation.removePowerGeas(actor, el.dataset.geasId));
+    root.querySelectorAll('input[data-sr-init="togglePowerGeas"]').forEach(el =>
+      el.addEventListener('change', () => SR3EInitiation.togglePowerBroken(actor, el.dataset.geasId, el.checked)));
     root.querySelectorAll('input[data-sr-init="toggleGeasBroken"]').forEach(el =>
       el.addEventListener('change', () => SR3EInitiation.toggleBroken(actor, el.dataset.geasId, el.checked)));
   },
@@ -80,6 +108,123 @@ export const SR3EInitiation = {
     await actor.update({ 'system.geasa': geasa });
   },
 
+  async togglePowerBroken(actor, id, broken) {
+    const list = AdeptGeasa.list(actor.system.powerGeasa).map(g => ({ ...g, broken: g.id === id ? !!broken : g.broken }));
+    await actor.update({ 'system.powerGeasa': list });
+  },
+
+  /** Remove a power geas and take it off its powers. The book never removes a voluntary or ordeal one — asked first. */
+  async removePowerGeas(actor, id) {
+    const g = AdeptGeasa.find(actor.system.powerGeasa, id);
+    if (!g) return;
+    if (g.source !== 'loss' && !await foundry.applications.api.DialogV2.confirm({
+      window: { title: 'Remove geas' },
+      content: `<p>MitS p.${g.source === 'ordeal' ? '60: an ordeal geas can never be removed' : '33: a voluntary geas cannot be removed'}. Remove it anyway (a correction, or the GM's call)?</p>`,
+    })) return;
+    const under = [...actor.items].filter(i => i.type === 'adeptpower' && i.system.geasId === id);
+    if (under.length) await actor.updateEmbeddedDocuments('Item', under.map(p => ({ _id: p.id, 'system.geasId': '' })));
+    await actor.update({ 'system.powerGeasa': AdeptGeasa.list(actor.system.powerGeasa).filter(x => x.id !== id) });
+  },
+
+  /** ⛓ on a power: put it under one geas — an existing one, or a new voluntary one (MitS p.33). */
+  async geasPower(actor, itemId) {
+    const item = actor.items.get(itemId);
+    if (!item) return;
+    const sys = actor.system;
+    const geasa = AdeptGeasa.list(sys.powerGeasa);
+    const current = AdeptGeasa.find(geasa, item.system.geasId);
+    const total = AdeptGeasa.baseCost(item.system);
+    const room = AdeptGeasa.room(sys, sys.attributes?.willpower?.base ?? 0);
+    let r = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `${item.name} — Geas` },
+      content: `<p style="font-size:12px">One geas per power; one geas may cover several powers. A voluntary geas costs 75 %
+          (${total} → ${AdeptGeasa.geasedCost(total)} Power Points); one for lost Magic or an ordeal gives no discount (MitS pp.33, 60).</p>
+        ${current && current.source !== 'loss' ? `<p class="sr-alert sr-alert--warn">This power is under a ${current.source} geas, which the book never removes.</p>` : ''}
+        <select id="pg-pick" style="width:100%">
+          <option value="">No geas</option>
+          ${geasa.map(g => `<option value="${esc(g.id)}" ${g.id === current?.id ? 'selected' : ''}>${esc(Geasa.label(g.kind))} ${esc(g.note)} (${g.source})</option>`).join('')}
+          ${AdeptGeasa.kinds().map(k => `<option value="new:${k.key}">New voluntary: ${k.label}</option>`).join('')}
+        </select>
+        <input id="pg-note" placeholder="Details of a new geas (the hours, the item, the place…)" style="width:100%;margin-top:4px"/>
+        ${room ? '' : '<p class="sr-alert sr-alert--warn">Geasa are already at unaugmented Willpower (MitS p.33) — a new one goes over.</p>'}
+        <div style="font-size:11px;color:var(--sr-muted);margin-top:4px">The GM may disallow a geas that doesn't limit the power enough.</div>`,
+      buttons: [
+        { label: 'Apply', action: 'ok', default: true, callback: (_e, _b, d) => {
+          r = { pick: d.element.querySelector('#pg-pick')?.value ?? '', note: d.element.querySelector('#pg-note')?.value ?? '' };
+        } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+    });
+    if (!r) return;
+    let list = geasa;
+    let id = r.pick;
+    if (r.pick.startsWith('new:')) {
+      const g = AdeptGeasa.make(r.pick.slice(4), r.note, 'voluntary');
+      list = [...list, g];
+      id = g.id;
+    }
+    await item.update({ 'system.geasId': id });
+    // A voluntary geas left with no power is nothing at all; lost-point and ordeal ones stay.
+    const used = new Set([...actor.items].filter(i => i.type === 'adeptpower').map(i => i.system.geasId));
+    list = list.filter(g => g.source !== 'voluntary' || used.has(g.id));
+    await actor.update({ 'system.powerGeasa': list });
+  },
+
+  /** An adept's lost point: 1 Power Point of powers may be geased to keep them (MitS p.33, SR3 p.168). */
+  async loseAdeptPoint(actor) {
+    const sys = actor.system;
+    const base = sys.attributes?.magic?.base ?? 0;
+    const geasa = AdeptGeasa.list(sys.powerGeasa);
+    const room = base - 1 > 0 && AdeptGeasa.room(sys, sys.attributes?.willpower?.base ?? 0);
+    const free = [...actor.items].filter(i => i.type === 'adeptpower' && !AdeptGeasa.find(geasa, i.system.geasId));
+    const mage = SR3EInitiation.kind(actor) === 'magicianAdept';
+    let r = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `${actor.name} — Lose a Magic point` },
+      content: `<p style="font-size:12px">Magic ${base} → ${base - 1}. The adept gives up 1 Power Point of powers (SR3 p.168),
+          unless the GM puts a geas on 1 point worth of them (MitS p.33). The geas is chosen now or never.</p>
+        ${mage ? '<p class="sr-alert sr-alert--warn">Magician adept: losses come off Magical Power before any other power (MitS p.22).</p>' : ''}
+        <label style="display:block;margin:6px 0"><input type="checkbox" id="geas-take" ${room ? 'checked' : 'disabled'}/> Geas powers for this point${room ? '' : ' (not possible: at the Willpower limit, or Magic would reach 0)'}</label>
+        <div style="max-height:160px;overflow:auto">${free.map(p => `
+          <label style="display:block;font-size:12px"><input type="checkbox" class="geas-power" value="${p.id}" data-cost="${AdeptGeasa.baseCost(p.system)}"/>
+            ${esc(p.name)} (${AdeptGeasa.baseCost(p.system)} PP)</label>`).join('') || '<em>No power without a geas.</em>'}</div>
+        <div id="geas-sum" style="font-size:12px;margin:4px 0"></div>
+        <select id="geas-kind" style="width:100%">${AdeptGeasa.kinds().map(g => `<option value="${g.key}">${g.label}</option>`).join('')}</select>
+        <input id="geas-note" placeholder="Details (the domain, the item, the condition…)" style="width:100%;margin-top:4px"/>`,
+      buttons: [
+        { label: 'Lose the point', action: 'ok', default: true, callback: (_e, _b, d) => {
+          const el = d.element;
+          r = { take: !!el.querySelector('#geas-take')?.checked, kind: el.querySelector('#geas-kind')?.value,
+                note: el.querySelector('#geas-note')?.value ?? '',
+                ids: [...el.querySelectorAll('.geas-power:checked')].map(x => x.value) };
+        } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+      render: (_e, d) => {
+        const el = d.element;
+        const upd = () => {
+          const sum = [...el.querySelectorAll('.geas-power:checked')].reduce((n, x) => n + Number(x.dataset.cost), 0);
+          el.querySelector('#geas-sum').textContent = `Chosen: ${sum} Power Points${sum === 1 ? '' : ' — the book says 1 point worth'}`;
+        };
+        el.querySelectorAll('.geas-power').forEach(x => x.addEventListener('change', upd)); upd();
+      },
+    });
+    if (!r) return;
+    let note = `Magic ${base} → ${base - 1}`;
+    const update = { 'system.attributes.magic.base': base - 1 };
+    if (r.take && room) {
+      const g = AdeptGeasa.make(r.kind, r.note, 'loss');
+      update['system.powerGeasa'] = [...geasa, g];
+      if (r.ids.length) await actor.updateEmbeddedDocuments('Item', r.ids.map(id => ({ _id: id, 'system.geasId': g.id })));
+      note += `, took a ${Geasa.label(r.kind)} geas on ${r.ids.map(id => actor.items.get(id)?.name).filter(Boolean).join(', ') || 'no power yet'}`;
+    } else {
+      note += ', and 1 Power Point of powers is given up (remove them from the sheet)';
+    }
+    await actor.update(update);
+    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(actor.name)}: ${esc(note)} (MitS p.33).</p>` });
+  },
+
   async removeTechnique(actor, i) {
     const known = [...(actor.system.metamagic ?? [])];
     known.splice(i, 1);
@@ -91,6 +236,7 @@ export const SR3EInitiation = {
     const sys = actor.system;
     const base = sys.attributes?.magic?.base ?? 0;
     if (base <= 0) { ui.notifications.warn(`${actor.name} has no Magic to lose.`); return; }
+    if ((sys.magicType ?? '') === 'Adept') return SR3EInitiation.loseAdeptPoint(actor);
     const wil = sys.attributes?.willpower?.base ?? 0;
     const geasa = Geasa.list(sys.geasa);
     const room = Geasa.canTake(geasa, wil, base);
@@ -132,12 +278,15 @@ export const SR3EInitiation = {
     if (!game.sr3e.SR3EActor.hasGoodKarma(actor)) { ui.notifications.warn(`${actor.name} carries no Good Karma (NPCs don't).`); return; }
     const base = sys.attributes?.magic?.base ?? 0;
     if (!Initiation.canInitiate(base)) { ui.notifications.warn(`${actor.name} isn't Awakened — only magicians, aspected magicians and adepts initiate (MitS p.57).`); return; }
-    const kind = SR3EInitiation.kind(sys);
+    const kind = SR3EInitiation.kind(actor);
+    const adept = kind === 'adept' || kind === 'magicianAdept';
     const grade = sys.initiateGrade ?? 0;
     const geasa = Geasa.list(sys.geasa);
     const known = sys.metamagic ?? [];
     const techniques = Initiation.available(known, kind);
-    const shedable = geasa.filter(g => g.source !== 'ordeal');
+    // Magician geasa, plus an adept's lost-point geasa on powers (voluntary and ordeal ones never come off).
+    const shedable = [...geasa.filter(g => g.source !== 'ordeal'),
+      ...(adept ? AdeptGeasa.list(sys.powerGeasa).filter(g => g.source === 'loss') : [])];
     const failures = sys.signatureFailures ?? 0;
     const opt = (v, l, dis = false) => `<option value="${v}" ${dis ? 'disabled' : ''}>${l}</option>`;
     let r = null;
@@ -146,16 +295,17 @@ export const SR3EInitiation = {
       content: `<div style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;font-size:12px">
         <label>Initiating</label><select id="i-group">${opt(0, 'Alone (× 3)')}${opt(1, 'In a magical group (× 2)')}</select>
         <label>Ordeal</label><select id="i-ordeal">${opt('', 'None')}${Initiation.ORDEALS.map(o => opt(o.key, o.label)).join('')}</select>
-        <label>Option</label><select id="i-option">${Initiation.OPTIONS.map(o => opt(o.key, o.label, (o.key === 'technique' && !techniques.length) || (o.key === 'geas' && !shedable.length))).join('')}</select>
+        <label>Option</label><select id="i-option">${Initiation.optionsFor(kind).map(o => opt(o.key, o.label, (o.key === 'technique' && !techniques.length) || (o.key === 'geas' && !shedable.length))).join('')}</select>
         <label id="l-tech">Technique</label><select id="i-tech">${techniques.map(t => opt(t.key, `${t.label} (MitS p.${t.page})`)).join('')}</select>
         <label id="l-shed">Geas to shed</label><select id="i-shed">${shedable.map(g => opt(g.id, `${Geasa.label(g.kind)} ${esc(g.note)}`)).join('')}</select>
         <label id="l-sig">Signature test</label><select id="i-sig">${opt('', `Not rolled — TN ${Initiation.signatureTN(grade + 1, failures)}, 2+ successes, Karma dice only`)}${opt('ok', 'Altered (2+ successes)')}${opt('fail', 'Failed (+1 TN next time)')}</select>
         <label id="l-asc">Asceticism: lose 1</label><select id="i-asc">${PHYS.map(a => opt(a, a)).join('')}</select>
-        <label id="l-gk">Ordeal geas</label><select id="i-gk">${Geasa.STANDARD.filter(g => !g.adeptOnly || kind === 'adept').map(g => opt(g.key, g.label)).join('')}</select>
+        <label id="l-gk">Ordeal geas</label><select id="i-gk">${Geasa.STANDARD.filter(g => adept ? !g.shamanOnly : !g.adeptOnly).map(g => opt(g.key, g.label)).join('')}</select>
         <label>Note</label><input id="i-note" placeholder="Group name, the deed…"/>
       </div>
       <div id="i-hint" style="font-size:11px;color:var(--sr-muted);margin:8px 0"></div>
       <div id="i-cost" style="font-size:13px;font-weight:600"></div>
+      ${kind === 'magicianAdept' ? '<div style="font-size:11px;color:var(--sr-muted);margin-top:4px">A magician adept takes a Power Point OR a technique (any one), not both (MitS p.24). Magic rises either way.</div>' : ''}
       <div style="font-size:11px;color:var(--sr-muted);margin-top:6px">The GM decides when a character can initiate (MitS p.58). Learning a technique needs its own test and time (pp.69-70) — played at the table; this records the result.</div>`,
       buttons: [
         { label: 'Initiate', action: 'ok', default: true, callback: (_e, _b, d) => {
@@ -197,7 +347,10 @@ export const SR3EInitiation = {
       'system.karma': sys.karma ?? 0, 'system.initiateGrade': grade, 'system.attributes.magic.base': base,
       'system.geasa': geasa, 'system.metamagic': sys.metamagic ?? [], 'system.initiationLog': sys.initiationLog ?? [],
       'system.signatureFailures': sys.signatureFailures ?? 0,
+      'system.powerGeasa': sys.powerGeasa ?? [], 'system.powerPointsForgone': sys.powerPointsForgone ?? 0,
     };
+    const kind = SR3EInitiation.kind(actor);
+    const adept = kind === 'adept' || kind === 'magicianAdept';
     const update = { 'system.karma': plan.afterKarma, 'system.initiateGrade': plan.grade, 'system.attributes.magic.base': plan.magic };
     const notes = [];
     if (plan.short) notes.push('Karma short — GM\'s call');
@@ -205,6 +358,12 @@ export const SR3EInitiation = {
       update['system.metamagic'] = [...(sys.metamagic ?? []), { key: r.tech, grade: plan.grade, via: 'initiation' }];
       notes.push(`learned ${Initiation.technique(r.tech)?.label}`);
     }
+    const forgone = Initiation.powerPointsForgone(kind, r.option);
+    if (forgone) {
+      update['system.powerPointsForgone'] = (sys.powerPointsForgone ?? 0) + forgone;
+      notes.push('no Power Point (magician adept)');
+    }
+    if (r.option === 'powerPoint') notes.push('extra Power Point');
     if (r.option === 'signature') {
       if (r.sig === 'fail') { update['system.signatureFailures'] = (sys.signatureFailures ?? 0) + 1; notes.push('signature attempt failed'); }
       else if (r.sig === 'ok') notes.push('signature altered');
@@ -213,6 +372,11 @@ export const SR3EInitiation = {
     if (r.option === 'geas' && r.shed) {
       const out = Geasa.shed(geasa, r.shed);
       if (out) { geasa = out; update['system.geasa'] = out; notes.push('shed a geas'); }
+      const onPowers = AdeptGeasa.shed(sys.powerGeasa, r.shed);
+      if (onPowers) {
+        // The powers keep the dead id (a missing record is no geas), so the ledger's ↺ puts it all back.
+        update['system.powerGeasa'] = onPowers; notes.push('shed a geas');
+      }
     }
     if (r.ordeal === 'asceticism' && PHYS.includes(r.asc)) {
       const cur = sys.attributes?.[r.asc]?.base ?? 1;
@@ -223,8 +387,14 @@ export const SR3EInitiation = {
     }
     if (plan.geasOrdeal) {
       const e = Geasa.make(r.gk, r.note, 'ordeal');
-      if (geasa.length >= Geasa.max(wil)) ui.notifications.warn(`${actor.name} already holds geasa up to unaugmented Willpower (MitS p.33).`);
-      geasa = [...geasa, e]; update['system.geasa'] = geasa; notes.push(`ordeal geas: ${Geasa.label(r.gk)}`);
+      if (!AdeptGeasa.room(sys, wil)) ui.notifications.warn(`${actor.name} already holds geasa up to unaugmented Willpower (MitS p.33).`);
+      // An adept's ordeal geas goes on the new Power Point, so on powers (MitS p.60); no discount.
+      if (adept) {
+        update['system.powerGeasa'] = [...(update['system.powerGeasa'] ?? AdeptGeasa.list(sys.powerGeasa)), e];
+        notes.push(`ordeal geas: ${Geasa.label(r.gk)} — put it on the powers bought with the new Power Point (⛓)`);
+      } else {
+        geasa = [...geasa, e]; update['system.geasa'] = geasa; notes.push(`ordeal geas: ${Geasa.label(r.gk)}`);
+      }
     }
     update['system.initiationLog'] = [...(sys.initiationLog ?? []), {
       grade: plan.grade, option: r.option, ordeal: r.ordeal ?? '', group: !!r.group, cost: plan.cost, note: [r.note, ...notes].filter(Boolean).join('; '),

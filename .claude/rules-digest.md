@@ -6,7 +6,7 @@ sections; open the cited PDF page for the rule itself (the PDFs are the authorit
 PDFs: `C:\Users\lance\Documents\Github\Shadowrun 3rd Edition PDFs`. SR3 core: PDF page = printed + 2.
 Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
-- `adept-powers.md` bcdbb99bf97b
+- `adept-powers.md` 113a6a7fd3c9
 - `chat-cards.md` 780db0c02726
 - `combat-resolution.md` 6ed3de9f0828
 - `data-model.md` de93bff7c4f2
@@ -26,6 +26,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `source-books.md` 1dfbf1672a7b
 
 ## adept-powers
+- **Geasa on powers, magician adepts — TODO 380** — MITS p.33, MITS p.24, MITS p.60 — scripts/data/adept-geasa.mjs
 - **Attribute Boost is ACTIVATED — never passive** — SR3 p.168-169, SR3 p.245 — tests/adept-powers.test.mjs
 - **Improved Ability is capped — TODO 60, 61** — SR3 p.169
 - **Improved Reflexes does not stack with technology — TODO 64** — SR3 p.169
