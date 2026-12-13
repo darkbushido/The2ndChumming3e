@@ -106,7 +106,7 @@ export class SR3EStreet {
     await foundry.applications.api.DialogV2.wait({
       window: { title: `👮 Officer check — ${actor.name}` },
       position: { width: 480 },
-      render: (_e, dialog) => wireDialog(dialog, dialog.element),
+      render: (_event, dialog) => wireDialog(dialog, dialog.element),
       content: `
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 10px">
           <label style="${FIELD};grid-column:1/-1">The item
@@ -281,7 +281,7 @@ export class SR3EStreet {
     await foundry.applications.api.DialogV2.wait({
       window: { title: `📄 Permit — ${actor.name}` },
       position: { width: 460 },
-      render: (_e, dialog) => wireDialog(dialog, dialog.element),
+      render: (_event, dialog) => wireDialog(dialog, dialog.element),
       content: `
         <p style="font-size:11px;color:var(--sr-muted)">A permit needs a valid SIN. Etiquette against Availability + 2; the base time
           ÷ successes; 5% of the price to possess, 10% to possess and transport. Holding one is −2 Availability on the street (SR3 pp.273-274).</p>
@@ -415,7 +415,7 @@ export class SR3EStreet {
     await foundry.applications.api.DialogV2.wait({
       window: { title: `💰 Fence loot — ${actor.name}` },
       position: { width: 480 },
-      render: (_e, dialog) => wireDialog(dialog, dialog.element),
+      render: (_event, dialog) => wireDialog(dialog, dialog.element),
       content: `
         <div style="max-height:180px;overflow:auto;border:1px solid var(--sr-border);padding:4px">
           ${loot.map(i => `<label style="display:block;font-size:12px"><input type="checkbox" class="fn-item" value="${i.id}"/>

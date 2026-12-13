@@ -11,6 +11,7 @@ import {
 } from '../config.js';
 import { SPIRIT_TYPES } from '../documents/SR3ESpiritSummoning.js';
 import { knownRating } from '../data/item-rating.mjs';
+import { gradeNote } from '../data/street.mjs';
 import { ModRatings } from '../data/mod-ratings.mjs';
 import { VirtualInstructor } from '../data/virtual-instructor.mjs';
 import { ModFor } from '../data/mod-for.mjs';
@@ -1207,6 +1208,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
                    value="${essEff}" step="0.01" min="0"/>
           </label>
           ${this._sel('Grade', 'grade', grade, SR3E.cyberwareGrades, 'grade-select')}
+          ${gradeNote(grade) ? `<p class="sr-grade-warn" style="grid-column:1/-1;font-size:11px;color:var(--sr-amber);margin:0">⚠ ${gradeNote(grade)}</p>` : ''}
           ${isBio ? '' : this._check(`Essence Slot (+${game.sr3e.EssenceHoles.THRESHOLD_MOD} Threshold)`, 'essenceSlot', s.essenceSlot)}
           ${this._modRatingField(s)}
           ${isBio ? '' : this._modForField(s)}
@@ -1601,6 +1603,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
     const grade   = ev.currentTarget.value;
     const s       = this.item.system;
     const isBio   = this.item.type === 'bioware';
+    if (gradeNote(grade)) ui.notifications.warn(gradeNote(grade));   // M&M p.45 — a note, never a refusal (TODO 374)
 
     // Grade modifiers — essence/cost use multipliers; availability has a flat rating addition + time multiplier
     const GRADES = {

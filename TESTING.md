@@ -4570,3 +4570,15 @@ Player mage (Magic 6) with *Detect Life* [F4], one ally token and one enemy toke
 6. **Award Karma** 5 on a member: *Sacrifice −1* pre-ticked → +4; unticked → +5 and a Sacrifice breach on their tab. **Session Rewards** shows the same tick under their name.
 7. **Found / link test…** on a new unlinked group with two member PCs: TN 12 − strictures; 3 founding Karma ticked; bought dice cost 3 each; *No link* still charges, *Link established* lets them pick the group when initiating.
 8. **expel** a sworn member: a card offers 🎲 Magic loss check (their player only); on a loss the Lose-a-point dialog opens. Change a linked group's strictures in Edit: a prompt offers to break the link.
+
+## 138. ⚖ The street — fines, ID, permits, fencing, scanners, removal, grades (TODO 374 — SR3 pp.237-239, 273-274, M&M pp.45, 147; needs a FULL Foundry restart: `sin` and `permits` are new actor fields; two clients)
+1. **Officer check** (GM, sheet → **⚖ Street**, a PC with a pistol): TN 6 for 6P-E; area +3 → 9, −3 → 3. Offence *Use* shows 10,000¥ / 1 yr. Tick *concealed*: Perception rolls first, and no success ends it. The verdict is whispered to the GM; no nuyen moves. A player's menu has no officer button.
+2. **SIN** on the Bio tab keeps its value after closing the sheet.
+3. **Verify ID** with a Forged Credstick [4] (buy one: half is paid up front) vs system 4: two rolls, then accepted / rejected / interrogate.
+4. **Permit** for a pistol: SINless warns; with a forged ID a Rating 6 check comes first. Success: card with time and 5% (or 10%) fee. Press 💳: nuyen drops once, the permit is listed on the Gear tab, the button is spent on both clients. A player who doesn't own the character can't press it.
+5. **🛒 Buy gear** the permitted pistol through a contact: the −2 tick shows and the preview TN drops by 2; untick restores it.
+6. ⏱ *In session*: the permit card says 📝 Apply; it appears in 📦 Orders; **Deliver** charges and records it, and creates no item.
+7. **Fence loot**: tick two items, hot loot (+3) → TN 7. 🤝 split some successes to time; 💰 Sell removes the items and pays once; 🎲 Owners' checks is GM only.
+8. **🔧 Remove** a cyberware: success → it becomes *Salvaged: …* in the stash with Stress, the Essence hole grows, Essence is not refunded. Failure → it stays, a Stress card offers the test.
+9. **👁 Concealment → 📡 Scan**: MAD lists weapons vs Concealability; cyberscanner lists implants (alpha TN 6); the card is GM only.
+10. An implant set to **Beta**: a warning on the dropdown and on the item sheet. A Standard option in an Alpha cybereye warns; a Standard device in an Alpha cyberarm does not. Loose smartlink parts of two grades show ⚠ above the Cyberware list.

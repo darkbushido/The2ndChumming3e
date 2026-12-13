@@ -1,6 +1,8 @@
 import { Concealment, MODES, NOTICE, SEARCH_FULL, SEARCH_TABLE } from './data/concealment.mjs';
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
 import { Perception } from './data/perception.mjs';
+import { Scanners, SCANNER_PAGE } from './data/street.mjs';
+import { CyberCapacity } from './data/cyber-capacity.mjs';
 
 /**
  * 👁 Concealment — what a character carries that can be seen, and how well it is hidden · TODO 195.
@@ -89,6 +91,8 @@ export class SR3EConcealment {
         }));
       };
       q('#cn-actor').addEventListener('change', draw);
+      q('#cn-scan')?.addEventListener('click', () => SR3EConcealment.scan({
+        actorId: q('#cn-actor').value, type: q('#cn-scanner').value, rating: parseInt(q('#cn-rating').value) || 1 }));
       draw();
       app.sr3eRows = () => [...el.querySelectorAll('.cn-row')].map((row, i) => ({
         ...rows[i],
@@ -108,7 +112,13 @@ export class SR3EConcealment {
         <p style="font-size:11px;color:var(--sr-muted);margin:6px 0 2px">Least concealed first. Concealability is the target number of a
           Perception Test to notice the item (SR3 p.45, p.231, p.270) — the <em>lower</em> it is, the easier it is to spot.
           Untick what the table should not see; a number you change affects this card only.</p>
-        <div id="cn-rows" style="max-height:340px;overflow:auto"></div>`,
+        <div id="cn-rows" style="max-height:340px;overflow:auto"></div>
+        <div style="display:flex;gap:6px;align-items:end;margin-top:6px;font-size:12px">
+          <label style="flex:1" title="A MAD rolls its rating against each weapon's Concealability; a cyberware scanner against TN 3, or 6 for alphaware (${SCANNER_PAGE})">Scanner
+            <select id="cn-scanner"><option value="mad">Weapon detector (MAD)</option><option value="cyber">Cyberware scanner</option></select></label>
+          <label style="flex:0 0 70px">Rating <input type="number" id="cn-rating" min="1" max="20" value="4"/></label>
+          <button type="button" id="cn-scan" class="btn-sm" style="flex:0 0 auto">📡 Scan</button>
+        </div>`,
       buttons: [
         { label: '📣 Post to chat', action: 'post', default: true,
           callback: (_e, _b, d) => { out = { actorId: d.element.querySelector('#cn-actor').value, rows: d.sr3eRows?.() ?? [] }; } },
@@ -116,6 +126,28 @@ export class SR3EConcealment {
       ],
     });
     if (out) await SR3EConcealment.post(out.actorId, out.rows);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /*  📡 Scanners · SR3 p.237 (TODO 374)                                  */
+  /* ------------------------------------------------------------------ */
+
+  /** One sweep, told to the GM only. */
+  static async scan({ actorId, type, rating }) {
+    if (!game.user.isGM) return;
+    const actor = actorFrom(actorId);
+    if (!actor) return;
+    const targets = Scanners.targets(type, SR3EConcealment.rowsFor(actor), [...CyberCapacity.flatten(actor.items)]);
+    const die = () => Math.floor(CONFIG.Dice.randomUniform() * 6) + 1;
+    const rows = targets.map(x => {
+      const hits = x.tn == null ? null : Scanners.roll(rating, x.tn, die);
+      return `<div style="font-size:12px;${hits ? '' : 'color:var(--sr-muted)'}">${esc(x.name)} — ${
+        x.tn == null ? 'no Concealability on the item'
+          : `TN ${x.tn}${x.printed ? '' : ' (the book prints none for this grade)'}: <strong>${hits}</strong> — ${esc(Scanners.read(hits))}`}</div>`;
+    }).join('') || '<div style="font-size:12px;color:var(--sr-muted)">Nothing for this scanner to find.</div>';
+    await ChatMessage.create({ speaker: { alias: 'GM' }, whisper: game.users.filter(u => u.isGM).map(u => u.id),
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">📡 ${type === 'mad' ? 'Weapon detector' : 'Cyberware scanner'} (rating ${rating}) — ${esc(actor.name)}</div>${rows}
+        <div class="sr-roll-meta" style="font-size:10px">${SCANNER_PAGE}: any success sets it off; more name more of the implant.</div></div>` });
   }
 
   /* ------------------------------------------------------------------ */

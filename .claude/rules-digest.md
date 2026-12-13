@@ -13,9 +13,9 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `dice-and-defaulting.md` a75e4d4a2759
 - `drugs-and-healing.md` 442627285d0e
 - `electronic-warfare.md` c0eb3d490caa
-- `essence-and-cyberware.md` cac57ed6e24b
+- `essence-and-cyberware.md` 98c7c28e7c68
 - `initiative-and-vehicles.md` dff664d13e8e
-- `karma-and-economy.md` 6e10938cf75e
+- `karma-and-economy.md` f3d0915e1b4e
 - `magic.md` c155129bcb07
 - `matrix.md` 3c6003f5fe56
 - `melee-combat.md` 73eba60f8bfb
@@ -73,7 +73,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Stress on implants and Attributes — TODO 109** — MM p.124-131, MM p.126, MM p.130-131, MM p.148 — scripts/data/stress.mjs, scripts/SR3EStress.js
 - **Cybersystem damage — Essence slots and the Wound Effect Table — TODO 129** — MM p.126-129, MM p.127, MM p.128 — scripts/data/cyber-slots.mjs, tests/cyber-slots.test.mjs, SR3EActor.js
 - **Item ratings — one reader  · TODO 118, 122** — SR3 p.304 — scripts/data/item-rating.mjs, tests/item-rating.test.mjs, tools/patch-name-ratings.mjs, gear-ratings.mjs, tools/build-gear-ratings.mjs, data/mod-ratings.mjs
-- **Cyberware grades — TODO 86** — MM p.45, MM p.11, SR3 p.124
+- **Cyberware grades — TODO 86** — MM p.45, MM p.11, SR3 p.124, MM p.147
 - **Move-by-wire** — MM p.60 — scripts/data/move-by-wire.mjs
 - **Enhanced Articulation's Reaction stops at rigging and decking** — MM p.66
 - **Where an attribute's modifiers come from — derived.attributeSources · TODO 100** — *(no citation: not audited)* — tests/attribute-sources.test.mjs
@@ -93,6 +93,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **The ledger  · TODO 79** — *(no citation: not audited)* — scripts/data/ledger.mjs, tests/ledger.test.mjs
 - **± Funds and giving money  · TODO 192** — *(no citation: not audited)* — scripts/data/funds.mjs
 - **Buying gear — TODO 82** — SR3 p.272-273, SR3 p.272, SR3 p.273, SR3 p.281, SR3 p.129, SR3 p.239-240, SR3 p.303, SR3 p.304, SR3 p.240 — scripts/data/purchasing.mjs, scripts/SR3EPurchase.js, scripts/data/gear-search.mjs, data/legality.mjs, data/legality-table.mjs, tools/fill-legality.mjs, tools/build-default-gear.mjs, scripts/data/cart.mjs, scripts/data/orders.mjs, scripts/SR3EOrders.js, scripts/data/calendar.mjs, scripts/SR3ECalendar.js, scripts/data/upkeep.mjs, scripts/SR3EUpkeep.js, tests/purchasing.test.mjs
+- **The street — TODO 374** — SR3 p.237-239, SR3 p.274 — scripts/data/street.mjs, scripts/SR3EStreet.js
 - **Carried load and Encumbrance — TODO 126** — SR3 p.274 — scripts/data/carried-load.mjs
 - **👁 Concealment — what a character carries that shows — TODO 195** — SR3 p.45, SR3 p.231-232, SR3 p.236-237, SR3 p.270, SR3 p.231, SR3 p.303, SR3 p.301, MM p.21, SR3 p.237, SR3 p.236, SR3 p.232 — scripts/SR3EConcealment.js, scripts/data/concealment.mjs
 

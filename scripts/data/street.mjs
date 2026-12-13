@@ -306,6 +306,33 @@ export const Scanners = {
     return { tn: 3, printed: true };
   },
 
+  /**
+   * One scanner roll: `rating` dice against `tn`, a 6 rolling again and adding (the Rule of Six). `die` returns 1-6.
+   * @returns {number} successes
+   */
+  roll(rating, tn, die) {
+    let hits = 0;
+    for (let i = 0; i < whole(rating); i++) {
+      let r = die(), total = r;
+      while (r === 6 && total < tn) { r = die(); total += r; }
+      if (total >= tn) hits++;
+    }
+    return hits;
+  },
+
+  /**
+   * What a sweep tests. `mad`: every carried weapon (rows of `Concealment.rows`), TN its Concealability; one with no
+   * rating is listed with `tn: null`. `cyber`: every implant, TN by grade — internal ones included.
+   */
+  targets(type, rows = [], implants = []) {
+    if (type === 'mad') {
+      return rows.filter(r => r.kind === 'weapon')
+        .map(r => ({ name: r.name, tn: r.conceal == null ? null : Scanners.weaponTN(r.conceal), printed: true }));
+    }
+    return implants.filter(i => i.type === 'cyberware' && i.flags?.The2ndChumming3e?.stored !== true)
+      .map(i => ({ name: i.name, ...Scanners.cyberTN(i.system?.grade) }));
+  },
+
   /** What a scanner's successes tell · p.237 — more name the implant's purpose and rating. */
   read(successes) {
     const s = whole(successes);

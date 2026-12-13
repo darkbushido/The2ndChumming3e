@@ -1,4 +1,5 @@
 import { TokenSenses } from '../data/token-senses.mjs';
+import { mismatchedParts } from '../data/street.mjs';
 import { AstralProjection } from '../data/astral-projection.mjs';
 import { SpiritDomains } from '../data/spirit-domains.mjs';
 import { SR3EAstralDomains } from '../SR3EAstralDomains.js';
@@ -86,6 +87,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       woundEffects:     SR3EActorSheet._onWoundEffects,        // TODO 129
       buyGear:          SR3EActorSheet._onBuyGear,             // TODO 82
       street:           SR3EActorSheet._onStreet,              // TODO 374
+      cyberRemove:      SR3EActorSheet._onCyberRemove,         // TODO 374 — M&M p.147
+      permitRemove:     SR3EActorSheet._onPermitRemove,        // TODO 374
       buildModded:      SR3EActorSheet._onBuildModded,         // TODO 283
       deleteLedgerEntry: SR3EActorSheet._onDeleteLedgerEntry,  // TODO 153
       toggleTlex:       SR3EActorSheet._onToggleTlex,         // TODO 110
@@ -824,9 +827,9 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             <button type="button" class="btn-sm" data-action="openPerception"
                     title="Perception Test: Intelligence dice against TN 4 and the Perception Test Modifiers — the GM names the number (SR3 p.231-232)">👁 Perception</button>
             ${/* TODO 317: up here beside 👁 Perception, off the Bio tab (requested at the table 2026-11-22). */ ''}
-            <button type="button" class="btn-sm" data-action="street" title="Officer check and fines, ID check, permits, fencing (SR3 pp.237-239, 273-274)">⚖ Street</button>
             <button type="button" class="btn-sm" data-action="buyGear"
                     title="Buy gear — legal items at the store, the rest through a contact; the system routes it (SR3 pp.272-273)">🛒 Buy gear…</button>
+            <button type="button" class="btn-sm" data-action="street" title="Officer check and fines, ID check, permits, fencing (SR3 pp.237-239, 273-274)">⚖ Street</button>
             <span class="wound-mod-display">
               Stim: <input type="number" name="system.stimBonus" value="${sys.stimBonus ?? 0}" min="0"
                 style="width:36px;text-align:center;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r);color:var(--sr-text);padding:1px 2px;font-size:12px;"
@@ -2008,9 +2011,13 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           <span class="item-cell">${rating}</span>
           ${this._stressCell(c)}
           ${_trigBtn(c.id)}
+          <a data-action="cyberRemove" data-item-id="${c.id}" style="cursor:pointer"
+             title="Remove by surgery: 1D6÷2 permanent Stress, and the implant goes to the stash as salvage (M&M p.147)">🔧</a>
           ${this._itemControls(c.id, false, 'rollWeapon', false)}
         </div>`;
     }).join('') : '<p class="empty-list">No cyberware.</p>';
+    // Separately bought smartlink parts of different grades · M&M p.45 (TODO 374). Built into a limb they need not match.
+    const partsWarn = mismatchedParts([...actor.items]);
 
 
     const bwRows = bioware.length ? bioware.map(b => `
@@ -2096,6 +2103,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         title="Roll wound effects for a wound this character just took — the Wound Effect Table, then which Essence slot it hits (M&amp;M pp.126-129)."
         style="margin-bottom:4px">🎲 Wound effects…</button>` : ''}
       <div class="list-header"><span>Name</span><span>Grade</span><span>Essence</span><span>Rating</span><span title="Stress Points · M&amp;M p.124">Stress</span><span></span></div>
+      ${partsWarn ? `<p class="sr-grade-warn" style="font-size:11px;color:var(--sr-amber)">⚠ ${partsWarn}</p>` : ''}
       ${cwRows}
       <button type="button" class="btn-add" data-action="itemCreate" data-type="cyberware">+ Cyberware</button>
       <h3 class="section-hdr" style="margin-top:1rem">Bioware</h3>
@@ -2880,6 +2888,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     return `<div class="tab ${this._activeTab === 'gear' ? 'active' : ''}" data-tab="gear" style="overflow-y:auto">
       ${loadLine}
       ${game.sr3e.SR3EOrders?.onOrderHtml?.(actor) ?? ''}
+      ${SR3EActorSheet.permitsHtml(actor)}
       ${game.sr3e.SR3EUpkeep?.sheetHtml?.(actor) ?? ''}
       <h3 class="section-hdr">Gear</h3>
       <div class="list-header"><span>Name</span><span>Qty</span><span>Cost</span><span class="col-xs" title="Weight (kg)">KG</span><span></span></div>
@@ -4237,6 +4246,27 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   }
 
   /** 🛒 Buy gear — anyone who owns the sheet; the rules are SR3 pp.272-273 (TODO 82). */
+  /** The permits held · SR3 pp.273-274 (TODO 374). '' when none. */
+  static permitsHtml(actor) {
+    const permits = actor.system?.permits ?? [];
+    if (!permits.length) return '';
+    const esc = s => foundry.utils.escapeHTML(String(s ?? ''));
+    return `<div class="sr-permits" style="margin:6px 0;padding:4px 6px;border:1px dashed var(--sr-border)">
+      <div style="font-weight:bold">📄 Permits</div>
+      ${permits.map(p => `<div style="font-size:12px">${esc(p.name)} — to ${p.type === 'transport' ? 'possess and transport' : 'possess'}
+        <a data-action="permitRemove" data-name="${esc(p.name)}" style="cursor:pointer" title="Remove this permit">✕</a></div>`).join('')}
+    </div>`;
+  }
+
+  static async _onPermitRemove(_event, target) {
+    const permits = (this.actor.system.permits ?? []).filter(p => p.name !== target.dataset.name);
+    await this.actor.update({ 'system.permits': permits });
+  }
+
+  static async _onCyberRemove(_event, target) {
+    await game.sr3e.SR3EStreet.remove(this.actor, target.dataset.itemId);
+  }
+
   static async _onStreet(_event, _target) {
     await game.sr3e.SR3EStreet.menu(this.actor);
   }

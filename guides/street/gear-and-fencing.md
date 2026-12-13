@@ -126,6 +126,10 @@ threat, use and intent** in each category.
 ## Fencing the loot  *(SR3 p.237–238)*
 {: #fencing-the-loot }
 
+{: .note }
+> In Foundry: **⚖ Street → 💰 Fence loot** on the character sheet runs these steps. If no success is
+> spent on the fence's bankroll, the fence has no money at the meet.
+
 If the job came with an agreed way to dispose of the loot, these rules don't
 apply. Otherwise, you need a fence.
 

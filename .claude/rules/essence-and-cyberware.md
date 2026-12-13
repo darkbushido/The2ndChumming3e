@@ -243,6 +243,11 @@ bioware or medical items** (`tests/item-rating.test.mjs` checks).
 - ⚠ **Unknown grade = FULL Essence** (Cultured/Exotic, typos). Over-refunds can't be taken back.
 - ⚠ **"Used" modifies a grade** — stripped; `'Used Alpha'` = alpha, bare `'Used'` = basic, `'Used Delta'` = beta.
 - ⚠ Bioware never reaches this (charged against Bio Index).
+- **Removal** (TODO 374, M&M p.147): 🔧 on the row. 1D6 ÷ 2 Stress; success → a stored *Salvaged:* gear item carrying the Stress; failure
+  → it stays and takes a Stress Test. The plain delete is unchanged.
+- **Beta / delta** show a starting-character note (M&M p.45) — the system does not know who is new.
+- **Matching grades** (M&M p.45; maintainer 2026-12-12): an eye's / ear's options must match; a device in a limb or torso need not;
+  loose smartlink parts of different grades are warned (`mismatchedParts`).
 - ⚠ `SR3E.cyberwareGrades` is just the dropdown's name list — not the multiplier map.
 - ⚠ Keep `CyberwareData.grade` — salvage value depends on it; never collapse into a pre-multiplied number.
 
