@@ -202,3 +202,16 @@ down; the book gives no rounding) unless it has off-road suspension. Saved on th
 and Collision dialogs, or per participant in the Chase Scene. Car, motorcycle, military and drone only (maintainer,
 2026-12-09). Terrain never ticks it — Restricted / Tight only hints. A typed current speed is never halved.
 ⚠ Read Handling and the Speed Rating through `OffRoad`, not `vehicleStat`.
+
+### Movement, position and perception  · *SR3 p.106-108, p.172* — TODO 373
+`data/movement.mjs`: walk = Quickness, run = ×3 (dwarf ×2), per pass rounded up. `system.movementMode` ticks the GM
+window's movement rows and clears each Combat Turn. Stand up / Go prone (sheet, token HUD) charges a Simple Action;
+a wounded character standing up rolls Willpower (2) and is offered the clear. `data/astral-perception.mjs`: shifting
+to or from `dual` charges Simple; perceiving is +2 on weapon, driving and non-magic skill tests, never spells, none
+with `system.dualNatured`.
+
+### The rigger's Control Pool  · *SR3 p.44, p.149* — TODO 373
+Spent like Combat Pool (`controlPoolSpent`, `spendControlPool`), refreshed each Combat Turn (a chase turn outside a
+combat). Gunnery, Driving/Crash Tests, chase Driver Points, ram soaks, vehicle soaks and the vehicle's dodge all
+spend it. A dodge needs `controlMode: 'vcr'` and a driver (`SR3EActor.vehicleRigger`): TN = Handling with Driving
+and Dodge modifiers (`Rigging.vehicleDodge`), dice capped at the Driving Skill; the rigger decides and rolls.

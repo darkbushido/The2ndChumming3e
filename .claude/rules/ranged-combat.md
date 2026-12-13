@@ -262,6 +262,17 @@ SR3 p.117 — SHOTGUN SPREAD EXAMPLE, choke 3  (each # row is 1 m of width; it w
   (`rollDisabled`, `SR3EActorSheet._weaponOutOfAmmo`); Reload stays active.
 - **Vehicle-mounted weapons** keep their own AV checkbox in the 🚗 dialog; no clip/reload.
 
+### Grenade timing, arming and the optional damage rule  · *SR3 p.118-119, p.282* — TODO 373
+`scripts/data/grenade-timing.mjs`. Every thrown or launched grenade (smoke and gas too, not rockets) is **held**: the
+throw scatters and marks, and the card carries the GM's **💥 Detonate** button (`.sr-detonate-btn`, a ⏳ step).
+Targets are read at detonation (`SR3EActor._resolveBlast`). Set to explode on impact (p.282), or outside a fight:
+at once. A launched mini-grenade under 5 m did not arm (no soak cards; GM override), unless the launcher's
+`miniSafetyOff`. World setting `optionalGrenadeDamage` (off): half Power, rounded up, against TN 4 stages the
+level instead of the throw's successes; scatter still uses the throw.
+
+### Laser sight limits  · *SR3 p.112*
+The −1 stays ticked past 50 m or in mist, smoke, fog or rain, with a warning line (`data/laser-sight.mjs`).
+
 ### Range  · *SR3 p.111*
 Every band and multiplier is pinned in `tests/tables.test.mjs`. Single-target `rollWeapon` path only.
 - **Distance**: `SR3EItem._measureDistance(aToken, tToken)` via `canvas.grid.measurePath` (metres).

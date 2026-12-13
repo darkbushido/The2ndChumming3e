@@ -195,7 +195,8 @@ export async function run(t) {
   /* ── Source: wiring ─────────────────────────────────────────────────────────── */
   const actor = read('scripts/documents/SR3EActor.js');
   const sr3e  = read('scripts/sr3e.js');
-  const aoe = actor.slice(actor.indexOf('if (state.isAoE && state.aoeCenter) {'), actor.indexOf('} else if (successes === 0) {'));
+  // The blast resolves at detonation now (TODO 373): the throw holds it, `_resolveBlast` posts the cards.
+  const aoe = actor.slice(actor.indexOf('static async _resolveBlast(info) {'), actor.indexOf('static _grenadeTiming('));
   t.ok('the grenade card splits its targets with isPlayerCharacter, never hasPlayerOwner',
     /BlastBatch\.split\(caught, a => game\.sr3e\.SR3EQuery\.isPlayerCharacter\(a\),/.test(aoe) && !/hasPlayerOwner/.test(aoe));
   t.ok('…posts individual Resist buttons for the individual targets only', /for \(const t of individual\)[\s\S]{0,1200}sr-soak-btn/.test(aoe));

@@ -205,6 +205,8 @@ export class FirearmData extends foundry.abstract.TypeDataModel {
       // `accessories` is read instead (WeaponAccessories.flag); the shipped packs store true/false.
       smartgun:        new BooleanField({ nullable: true, initial: null }),
       laserSight:      new BooleanField({ nullable: true, initial: null }),
+      // TODO 373: launcher safety off (Electronics B/R (6), SR3 p.118) — a mini-grenade then detonates under 5 m.
+      miniSafetyOff:   new BooleanField({ initial: false }),
       // Shotgun choke, 2-10 (SR3 p.117, TODO 57) — set in the fire dialog and remembered. Blank = 5.
       choke:           new NumberField({ integer: true, nullable: true, initial: null, min: 2, max: 10 }),
       // Uses the flechette rules (SR3 p.116, p.119; TODO 156). An (f) in the Damage Code says the level

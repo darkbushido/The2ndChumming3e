@@ -14,14 +14,14 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `drugs-and-healing.md` 442627285d0e
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` cac57ed6e24b
-- `initiative-and-vehicles.md` dff664d13e8e
+- `initiative-and-vehicles.md` d84eabab8724
 - `karma-and-economy.md` 6e10938cf75e
 - `magic.md` c155129bcb07
 - `matrix.md` 3c6003f5fe56
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` 715959aa7376
+- `ranged-combat.md` d834badd7c39
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` 1dfbf1672a7b
 
@@ -86,6 +86,8 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Chase quarry & auto-distance  (SR3EVehicleChase.js)** — *(no citation: not audited)* — SR3EVehicleChase.js
 - **💥 Collision — a person, a vehicle or a barrier — TODO 189** — SR3 p.142-148, SR3 p.148, SR3 p.124, SR3 p.143, SR3 p.147, SR3 p.142 — scripts/SR3ECollision.js, scripts/data/collisions.mjs
 - **Off-road — TODO 227 (scripts/data/off-road.mjs)** — SR3 p.130-131 — scripts/data/off-road.mjs
+- **Movement, position and perception — TODO 373** — SR3 p.106-108, SR3 p.172 — data/movement.mjs, data/astral-perception.mjs
+- **The rigger's Control Pool — TODO 373** — SR3 p.44, SR3 p.149
 
 ## karma-and-economy
 - **Karma & advancement (the section opens on SR3 p.242; SR3 p.243 is art)** — SR3 p.242-246, SR3 p.242, SR3 p.243, SR3 p.246, SR3 p.168, SR3 p.248 — data/token-link.mjs, data/gm-only-fields.mjs
@@ -157,6 +159,8 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Firearms — fire modes, recoil** — SR3 p.111, SR3 p.115, SR3 p.116 — tests/fire-modes.test.mjs, phase-targets.mjs
 - **Shotgun shot, choke and spread — TODO 57** — SR3 p.117, SR3 p.113 — scripts/data/shotgun.mjs
 - **Ammunition** — SR3 p.280, SR3 p.116, SR3 p.279, SR3 p.281, SR3 p.119, SR3 p.149, SR3 p.152 — scripts/data/ammo-stock.mjs, scripts/data/ammo-shop.mjs
+- **Grenade timing, arming and the optional damage rule — TODO 373** — SR3 p.118-119, SR3 p.282 — scripts/data/grenade-timing.mjs
+- **Laser sight limits** — SR3 p.112 — data/laser-sight.mjs
 - **Range** — SR3 p.111, SR3 p.119 — tests/tables.test.mjs
 - **Attacking from the canvas** — *(no citation: not audited)*
 - **AoE / grenade flow — scatter first** — SR3 p.119, SR3 p.124 — scripts/data/blast.mjs, scripts/data/blast-batch.mjs

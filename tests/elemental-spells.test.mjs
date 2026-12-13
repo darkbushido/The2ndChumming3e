@@ -119,8 +119,8 @@ export async function run(t) {
     /SR3EItem\.stageDamage\(sc\.damageBase, attackSuccesses\)/.test(btn));
   t.ok('…carrying the elemental flag to the soak card', /elemental:\s+true/.test(btn));
   t.ok('…before the combat-spell button is built', btn.indexOf('sc.isElemental') < btn.indexOf('sr-spell-soak-btn'));
-  t.ok('a vehicle target goes straight to its resistance, as in the ranged flow',
-    /tActor\.type === 'vehicle'\) return SR3EActor\._soakButtonHtml\(ctx\)/.test(btn));
+  t.ok('a vehicle with no jumped-in rigger goes straight to its resistance, as in the ranged flow',
+    /if \(!\(rigger\?\.cap > 0\)\) return SR3EActor\._soakButtonHtml\(ctx\)/.test(btn));
 
   // The failed-dodge soak button LISTS its fields — the flag must be one of them, or a Fireball
   // that was partly dodged is soaked at full Ballistic.

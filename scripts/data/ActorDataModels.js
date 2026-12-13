@@ -112,6 +112,11 @@ function _pools() {
   return {
     combatPoolSpent:         new NumberField({ integer: true, initial: 0, min: 0 }),
     combatPoolMod:           new NumberField({ integer: true, initial: 0 }),
+    // TODO 373: Control Pool used this Combat Turn (SR3 p.44), the movement declared (p.108) and a dual-natured
+    // being, which does not take the +2 for perceiving (p.260).
+    controlPoolSpent:        new NumberField({ integer: true, initial: 0, min: 0 }),
+    movementMode:            new StringField({ initial: '' }),
+    dualNatured:             new BooleanField({ initial: false }),
     spellPoolSpent:          new NumberField({ integer: true, initial: 0, min: 0 }),
     spellPoolMod:            new NumberField({ integer: true, initial: 0 }),
     astralPoolSpent:         new NumberField({ integer: true, initial: 0, min: 0 }),

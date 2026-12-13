@@ -865,6 +865,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._f('Accessories', 'accessories', s.accessories)}
           ${this._bookPageField(s)}
           ${this._check('Area of Effect (AoE)', 'isAoE', s.isAoE)}
+          ${s.category === 'GrLn' ? this._check('Minigrenade safety disabled (arms inside 5 m — p.118)', 'miniSafetyOff', s.miniSafetyOff) : ''}
           ${this._check('Flechette rules (p.116)', 'flechette', s.flechette || game.sr3e.SR3EItem.parseDamageCode(s.damage)?.flechette === true)}
           ${s.category === 'ShtG' ? '' /* a shotgun always follows them (Shotgun.usesRules) — the box only misled (2026-10-28) */
             : this._check('Shotgun rules (p.117 — a non-shotgun that uses them, like the Roomsweeper, p.277)', 'shotgunRules', s.shotgunRules)}

@@ -31,6 +31,7 @@
 
 import { Funds } from './data/funds.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
+import { Movement } from './data/movement.mjs';
 
 /** Tagged so callers can distinguish "no GM connected" from a handler failure. */
 export class SR3EGMUnavailable extends Error {
@@ -361,6 +362,7 @@ export class SR3EQuery {
       if (!actor) throw new Error(`SR3E | pool.spend: unknown actor '${uuid}'`);
       const fn = {
         combat:       'spendCombatPool',
+        control:      'spendControlPool',
         spell:        'spendSpellPool',
         astral:       'spendAstralPool',
         initiate:     'spendInitiatePool',
@@ -447,6 +449,7 @@ export class SR3EQuery {
       if (!actor) throw new Error(`SR3E | pool.refresh: unknown actor '${uuid}'`);
       const fn = {
         combat:  'refreshCombatPool',
+        control: 'refreshControlPool',
         spell:   'refreshSpellPool',
         astral:  'refreshAstralPool',
         initiate: 'refreshInitiatePool',
@@ -722,7 +725,7 @@ export class SR3EQuery {
           defender, attackerName, weaponName,
           { exchangeId, attackSuccesses, burstRounds, shotgunSpread, weaponType, rangeBandIdx });
         return { dice: declared?.dice ?? 0, mode: declared?.mode ?? 'dodge',
-                 parryTN: declared?.parryTN ?? 0 };
+                 parryTN: declared?.parryTN ?? 0, dodgeTN: declared?.dodgeTN };
       });
 
     /**
@@ -815,14 +818,17 @@ export class SR3EQuery {
       // is truthy, so a caller testing the object itself concludes the GM set the TN and
       // locks the attacker's field — leaving a GM running NPC-vs-NPC with a number they
       // cannot change and no window to change it in. That was TODO 50.
+      const attacker = SR3EQuery.resolve(ctx.attackerUuid);
+      const defender = SR3EQuery.resolve(ctx.defenderUuid);
       if (!SR3EQuery.gmWindowOpens(mode, { requesterIsGM, playerInvolved })) {
-        return { tn: ctx.baseTN, mods: {}, adjudicated: false };
+        // No window: the declared movement still counts (SR3 p.108, TODO 373) — no one is there to tick it.
+        const moved = Movement.attackDelta(attacker?.system?.movementMode, defender?.system?.movementMode);
+        return { tn: Math.max(2, ctx.baseTN + moved.mod), mods: {}, adjudicated: false, movementNote: moved.note || null };
       }
 
-      const attacker = SR3EQuery.resolve(ctx.attackerUuid);
       const weapon   = attacker?.items?.get(ctx.weaponId) ?? null;
 
-      const gmRes = await SR3EItem._promptGMAttackWindow({ ...ctx, attacker, weapon });
+      const gmRes = await SR3EItem._promptGMAttackWindow({ ...ctx, attacker, defender, weapon });
       if (!gmRes) return null;   // GM cancelled — nothing written anywhere
 
       // The window ran and the GM confirmed, so their number is authoritative even when

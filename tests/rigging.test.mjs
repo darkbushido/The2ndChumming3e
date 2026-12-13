@@ -38,7 +38,7 @@ export async function run(t) {
 
   const item = read('scripts/documents/SR3EItem.js');
   t.ok('gunnery: Control Pool dice from the rule, capped at the Gunnery dice',
-    /controlPoolMax = Rigging\.controlPoolDice\(Rigging\.controlPool\(reactionBase, vcrLevel\), pool\)/.test(item));
+    /controlPoolMax = Rigging\.controlPoolDice\(Math\.min\(Rigging\.controlPool\(reactionBase, vcrLevel\),\s+pilotActor\.system\.derived\?\.availableControlPool \?\? 0\), pool\)/.test(item));
 
   const sheet = read('scripts/sheets/SR3EVehicleSheet.js');
   t.ok('Driving/Crash Test: the rigger adds Control Pool dice, not the skill again',
@@ -68,7 +68,7 @@ export async function run(t) {
   t.is('nothing left, nothing offered', Rigging.gunneryCombatPool('rigger', 0), 0);
   t.ok('gunnery: only the jumped-in rigger is offered it, and it is charged through the pool helper',
     /Rigging\.gunneryCombatPool\(roller,/.test(item) && /await pilotActor\.spendCombatPool\(/.test(item)
-    && /pool \+ weaponOpts\.controlPool \+ combatDice/.test(item));
+    && /pool \+ controlDice \+ combatDice/.test(item));
   t.ok('VCR mode: VCR Initiative', Rigging.usesVcrInitiative('vcr', 2));
   t.ok('RCD with a VCR keeps the VCR Initiative (Rigger X, p.154)', Rigging.usesVcrInitiative('rcd', 2));
   t.ok('RCD with only a datajack and a deck: ordinary Initiative', !Rigging.usesVcrInitiative('rcd', 0));

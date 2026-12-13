@@ -5,6 +5,7 @@ import { VehicleBudget } from '../data/vehicle-budget.mjs';
 import { VehicleMounts } from '../data/vehicle-mounts.mjs';
 import { VehicleMods, vehicleStat } from '../data/vehicle-mods.mjs';
 import { Rigging } from '../data/rigging.mjs';
+import { AstralPerception } from '../data/astral-perception.mjs';
 import { PrimaryDrone } from '../data/primary-drone.mjs';
 import { StallSpeed } from '../data/stall-speed.mjs';
 import { ActorRef, actorFrom, actorRef } from '../data/actor-ref.mjs';
@@ -1180,20 +1181,8 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     const tester = droneRolls ? actor : driver;
 
     // Map vehicle type → skill name keywords
-    const TYPE_KEYWORDS = {
-      car:        ['car', 'automobile'],
-      van:        ['car', 'automobile', 'van'],
-      bike:       ['motorcycle', 'bike', 'cycle'],
-      truck:      ['truck'],
-      drone:      ['rpv', 'remotely piloted', 'drone'],
-      boat:       ['boat', 'watercraft'],
-      hovercraft: ['hovercraft'],
-      aircraft:   ['aircraft', 'rotorcraft', 'fixed-wing', 'vectored'],
-      other:      [],
-    };
-
     const vType    = sys.vehicleType ?? 'car';
-    const keywords = TYPE_KEYWORDS[vType] ?? [];
+    const keywords = Rigging.VEHICLE_SKILL_KEYWORDS[vType] ?? [];
     const skills   = droneRolls ? [] : driver.items.filter(i => i.type === 'skill');
 
     let matchedSkill     = null;
@@ -1267,7 +1256,11 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     // Control Pool dice a rigger may add (SR3 p.44, p.134, p.147): the pool is Reaction + 2 × VCR,
     // and one test takes at most the skill's dice. It is NOT the skill itself (TODO 167).
     const controlPool = Rigging.controlPool(tester.system?.attributes?.reaction?.base ?? 0, vcrRating);
-    const cpDice      = Rigging.controlPoolDice(controlPool, skillRating);
+    // What is left this Combat Turn (TODO 373): dodging, soaking and gunnery spend the same pool.
+    const cpLeft      = droneRolls ? 0 : Math.min(controlPool, tester.system?.derived?.availableControlPool ?? 0);
+    const cpDice      = Rigging.controlPoolDice(cpLeft, skillRating);
+    // A driver perceiving astrally: +2 on a mundane task (SR3 p.172, TODO 373).
+    const perceiveTN  = droneRolls ? 0 : AstralPerception.mundaneTN(tester.system);
 
     // Inline styles — DialogV2 does not reliably apply an injected <style> block.
     const FIELD_S = 'display:flex;flex-direction:column;gap:3px;color:#7880a0;font-size:12px;';
@@ -1376,7 +1369,8 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
           ${infoRow('Skill', poolLabel)}
           ${infoRow('Autonav', `${autonav} (added out of combat)`)}
           ${infoRow('Handling (base TN)', `<span id="drv-handling">${handling}</span>`)}
-          ${vcrRating ? infoRow('VCR', `Rating ${vcrRating} — Control Pool ${controlPool}, up to ${cpDice} on this test when rigging`) : ''}
+          ${vcrRating ? infoRow('VCR', `Rating ${vcrRating} — Control Pool ${cpLeft} of ${controlPool} left, up to ${cpDice} on this test when rigging`) : ''}
+          ${perceiveTN ? infoRow('Perceiving', AstralPerception.note(tester.system)) : ''}
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;">
           <label style="${FIELD_S}">Vehicle damage (SR3 p.145)
@@ -1473,7 +1467,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
           }, 0);
           const tnOut   = el.querySelector('#drv-tn-out');
           const poolOut = el.querySelector('#drv-pool-out');
-          if (tnOut)   tnOut.textContent   = Math.max(2, baseTN + mods);
+          if (tnOut)   tnOut.textContent   = Math.max(2, baseTN + mods + perceiveTN);
           if (poolOut) poolOut.textContent = basePoolEl;
         };
 
@@ -1514,6 +1508,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
         keepEl?.addEventListener('change', offUpdate);
         terrEl?.addEventListener('change', offHint);
         offHint();
+        update();   // the printed Final TN includes anything pre-applied (perceiving, TODO 373)
         riggerEl?.addEventListener('change', recomputePool);
         combatEl?.addEventListener('change', recomputePool);
 
@@ -1540,7 +1535,8 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
               return sum + (node ? parseInt(node.value ?? 0) : 0);
             }, 0);
             const offSel = el.querySelector('#drv-offroad');
-            result = { pool: totalPool, tn: Math.max(2, baseTN + mods),
+            result = { pool: totalPool, tn: Math.max(2, baseTN + mods + perceiveTN),
+              usingVCR: (parseInt(el.querySelector('#drv-rigger')?.value) || 0) !== 0,
               offRoad: offSel ? OffRoad.changes(actor, offSel.value === '1', el.querySelector('#drv-keepspeed').checked) : {} };
           },
         },
@@ -1550,6 +1546,16 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
 
     if (!result) return;
     if (Object.keys(result.offRoad ?? {}).length) await SR3EVehicleSheet.saveOffRoad(actor, result.offRoad);
+    // Charge the Control Pool dice in the pool (TODO 373): what is over the skill (and, crashing, Autonav).
+    const over = result.pool - skillDice - (crash ? autonav : 0);
+    const used = droneRolls || !(crash || result.usingVCR) ? 0 : Math.max(0, Math.min(cpDice, over));
+    if (used > 0) {
+      const spent = await tester.spendControlPool(used);
+      if (spent < used) {
+        ui.notifications.warn(`${tester.name}: only ${spent} of ${used} Control Pool dice were available.`);
+        result.pool -= used - spent;
+      }
+    }
     if (crash || collision) {
       const ctx = collision?.ctx;
       const ram = collision?.test === 'ram';

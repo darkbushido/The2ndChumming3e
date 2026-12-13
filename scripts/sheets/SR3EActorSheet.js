@@ -31,6 +31,8 @@ import { SR3EItemMods } from '../SR3EItemMods.js';
 import { ModRemoval } from '../data/mod-removal.mjs';
 import { ModMarkings } from '../data/mod-markings.mjs';
 import { ConditionMonitor } from '../data/condition-monitor.mjs';
+import { Movement } from '../data/movement.mjs';
+import { AstralPerception } from '../data/astral-perception.mjs';
 
 /**
  * SR3EActorSheet — V2 Application framework (Foundry v13+).
@@ -157,6 +159,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         addOrthodoxProgram:        SR3EActorSheet._onAddOrthodoxProgram,
 
         toggleFullDefense:  SR3EActorSheet._onToggleFullDefense,
+        changePosition:     SR3EActorSheet._onChangePosition,
         resetRecoil:        SR3EActorSheet._onResetRecoil,
         reloadWeapon:       SR3EActorSheet._onReloadWeapon,
         unloadWeapon:       SR3EActorSheet._onUnloadWeapon,
@@ -1229,6 +1232,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         ${this._derivedBlock('Initiative', `${d.initiative ?? 0} + ${d.initiativeDice ?? 1}d6`,
           `<i class="fas fa-dice-d6 rollable" data-action="rollInitiative" title="Roll Initiative (Shift: physical dice)"></i>`,
           `REA (${rea}) + wound mod (${sys.woundMod ?? 0}) = ${d.initiative ?? 0} base + ${d.initiativeDice ?? 1}d6`)}
+        ${this._movementBlock()}
         ${this._poolBlock('Combat Pool',
           d.availableCombatPool ?? d.combatPool ?? 0,
           d.combatPool ?? 0,
@@ -1249,6 +1253,12 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
                 d.combatPoolBreakdown.gyroName ? ` · ${d.combatPoolBreakdown.gyroName}` : ''}`.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
             : '',
           !!d.combatPoolBreakdown?.gyro)}
+        ${d.vcrRating ? this._poolBlock('Control Pool',
+          d.availableControlPool ?? 0,
+          d.controlPool ?? 0,
+          d.controlPool ?? 0,
+          'system.controlPoolSpent', null,
+          'Control Pool (SR3 p.44): Reaction + 2 × VCR. Dodging, vehicle soak, gunnery and driving spend it; one test takes at most its skill dice. Refreshes each Combat Turn.') : ''}
         ${/* 🍀 Karma Pool (SR3 p.246): left / size. The left box writes `karmaPoolSpent`; the size box
             * writes `karmaPool` itself (base 0, so the "mod" IS the size). ⚠ It does NOT refresh with
             * the other pools ("does not refresh every Combat Turn") — the GM's 🍀 button does.
@@ -1364,6 +1374,30 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
    * tooltip      — hover text (Combat Pool: the breakdown, TODO 213)
    * note         — a short line shown under the pool when something has cut it (already HTML-escaped)
    */
+  /** Walking / running rates, the declaration and Change Position · SR3 p.106, p.108 (TODO 373). */
+  _movementBlock() {
+    const actor = this.actor;
+    const sys = actor.system;
+    const rates = Movement.rates(sys.attributes?.quickness?.value ?? sys.attributes?.quickness?.base ?? 0, sys.metatype ?? sys.race);
+    const passes = Movement.passCount(game.combat?.flags?.The2ndChumming3e?.queue);
+    const perPass = passes > 1
+      ? ` · per pass ${Movement.perPass(rates.walk, passes)} / ${Movement.perPass(rates.run, passes)} m`
+      : '';
+    const tip = `Walk ${rates.walk} m or run ${rates.run} m per Combat Turn (SR3 p.108). Walking is +1 to a test, running +4; `
+      + 'Athletics (Running) as a Complex Action adds 1 Quickness per success against TN 4 for that phase. '
+      + 'The declaration ticks the movement rows in the attack window and clears each Combat Turn.';
+    const options = Object.entries(Movement.MOVE_MODES)
+      .map(([v, l]) => `<option value="${v}" ${(sys.movementMode ?? '') === v ? 'selected' : ''}>${l}</option>`).join('');
+    const down = actor.statuses?.has('prone') === true;
+    return `<div class="derived-block sr-movement" title="${tip}">
+      <span class="derived-label">Movement</span>
+      <span class="derived-value">${rates.walk} / ${rates.run} m${perPass}</span>
+      <select name="system.movementMode" class="sr-movement-mode">${options}</select>
+      <button type="button" class="btn-xs" data-action="changePosition"
+        title="Stand up or go prone — a Simple Action (SR3 p.106). A wounded character standing up makes a Willpower (2) Test.">${down ? '🧍 Stand up' : '🔻 Go prone'}</button>
+    </div>`;
+  }
+
   _poolBlock(label, currentVal, totalVal, baseVal, spentField, modField, tooltip = '', note = '', gyro = false) {
     // TODO 218: the Karma Pool's boxes are the GM's — read-only for everyone else.
     const lock = f => (f && !GmOnlyFields.canEdit(f, game.user.isGM) ? ' readonly disabled title="Only the GM edits the Karma Pool"' : '');
@@ -3120,6 +3154,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           Natural armor (astral)
           <input type="number" name="system.naturalArmor" value="${sys.naturalArmor ?? 0}" min="0" style="width:50px;font-size:12px"/>
         </label>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-top:4px"
+               title="A dual-natured critter is always perceiving, and takes no +2 on mundane tasks for it (SR3 p.260).">
+          <input type="checkbox" name="system.dualNatured" ${sys.dualNatured ? 'checked' : ''}/>
+          Dual-natured by nature (no +2 while perceiving)
+        </label>
       </div>
       ${isAdept ? (() => {
         const powers  = actor.items.filter(i => i.type === 'adeptpower')
@@ -4424,6 +4463,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   static async _onResetAllPools(_ev, _target) {
     await this.actor.update({
       'system.combatPoolSpent': 0,
+      'system.controlPoolSpent': 0,
       'system.spellPoolSpent':  0,
       'system.astralPoolSpent': 0,
       'system.initiatePoolSpent': 0,
@@ -5175,7 +5215,16 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const actor   = this.actor;
     const mode    = target.dataset.mode;
     const current = actor.system.astralMode ?? '';
-    await actor.update({ 'system.astralMode': current === mode ? '' : mode });
+    const next    = current === mode ? '' : mode;
+    // A shift of perception is a Simple Action (SR3 p.107, TODO 373) — charged in the actor's phase, never refused.
+    const shifts = AstralPerception.shiftsPerception(current, next);
+    if (shifts) game.sr3e.SR3EActionLedger?.begin(actor);
+    await actor.update({ 'system.astralMode': next });
+    if (shifts) await game.sr3e.SR3EActionLedger?.charge(actor, 'shiftPerception', 'Shift Perception');
+  }
+
+  static async _onChangePosition(_ev, _target) {
+    await game.sr3e.SR3EActor.changePosition(this.actor);
   }
 
   static async _onAstralHour(_ev, target) {
@@ -5901,6 +5950,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
 
   static async _promptSkillRollOptions(actor, defaultItem, { physicalDice = false } = {}) {
     const woundPenalty = -(actor?.system.woundMod ?? 0);
+    // Perceiving astrally: +2 on mundane skills, none on magic ones (SR3 p.172, TODO 373).
+    const percFor = sk => AstralPerception.skillTN(actor?.system, sk?.system?.skillName || sk?.name);
     const sustainTN    = game.sr3e.SR3EActor.standingTN(actor);   // p.178, pre-applied like the wound
     // No isAdept check: skillBonusDice is only populated for actors who earned the dice,
     // so re-gating here could only drop a bonus derivation already granted. It also now
@@ -5940,7 +5991,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       const catLbl = cat.dice
         ? `${cat.labels.join(' + ')} (+${cat.dice} die${cat.dice === 1 ? '' : 's'})`
         : '';
-      return `<option value="${sk.id}" data-pool="${pool}" data-spec="${s.specialisation ?? ''}" data-default="${s.rating ? '0' : '1'}" data-cat="${cat.dice}" data-cat-lbl="${catLbl}" data-cat-on="${cat.dice && catDefaultOn(sk) ? '1' : '0'}" data-qtn="${qtnFor(sk)}"${sk.id === defaultId ? ' selected' : ''}>${sk.name}</option>`;
+      return `<option value="${sk.id}" data-pool="${pool}" data-spec="${s.specialisation ?? ''}" data-default="${s.rating ? '0' : '1'}" data-cat="${cat.dice}" data-cat-lbl="${catLbl}" data-cat-on="${cat.dice && catDefaultOn(sk) ? '1' : '0'}" data-qtn="${qtnFor(sk)}" data-perc="${percFor(sk)}"${sk.id === defaultId ? ' selected' : ''}>${sk.name}</option>`;
     }).join('');
 
     const defSkill   = skills.find(sk => sk.id === defaultId) ?? skills[0];
@@ -5999,6 +6050,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         if (prevQ !== nextQ) { tn.value = (parseInt(tn.value) || 0) - prevQ + nextQ; tn.dataset.qtn = nextQ; }
         const an = document.getElementById('sr-armor-note');
         if (an) an.style.display = nextQ ? 'block' : 'none';
+        const prevP = parseInt(tn.dataset.perc) || 0, nextP = parseInt(opt.dataset.perc) || 0;
+        if (prevP !== nextP) { tn.value = (parseInt(tn.value) || 0) - prevP + nextP; tn.dataset.perc = nextP; }
+        const pn = document.getElementById('sr-perc-note');
+        if (pn) pn.style.display = nextP ? 'block' : 'none';
       })()
     `.replace(/\s+/g, ' ');
 
@@ -6034,10 +6089,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             </div>
             <div class="skill-opts-tn-row">
               <label class="skill-opts-tn-label" for="sr-tn">Target Number</label>
-              <input type="number" id="sr-tn" class="skill-opts-tn" value="${4 + woundPenalty + sustainTN + qtnFor(defSkill)}" min="2" max="30" data-qtn="${qtnFor(defSkill)}"/>
+              <input type="number" id="sr-tn" class="skill-opts-tn" value="${4 + woundPenalty + sustainTN + qtnFor(defSkill) + percFor(defSkill)}" min="2" max="30" data-qtn="${qtnFor(defSkill)}" data-perc="${percFor(defSkill)}"/>
             </div>
             ${woundPenalty > 0 ? `<div style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px">⚡ Wound TN +${woundPenalty} (pre-applied)</div>` : ''}
             ${sustainTN > 0 ? `<div style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px">🔒 ${game.sr3e.SR3EActor.standingNote(actor)} (pre-applied)</div>` : ''}
+            ${AstralPerception.isPerceiving(actor?.system) ? `<div id="sr-perc-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px;display:${percFor(defSkill) ? 'block' : 'none'}">👁 ${AstralPerception.note(actor.system)} (pre-applied)</div>` : ''}
             ${armorQTN > 0 ? `<div id="sr-armor-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px;display:${qtnFor(defSkill) ? 'block' : 'none'}">🛡 Layered armour TN +${armorQTN} (Quickness-linked skill, SR3 p.285, pre-applied)</div>` : ''}
             <div id="sr-default-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px;display:${defS.rating ? 'none' : 'block'}">↩ No skill — you'll <strong>choose how to default</strong> (specialization / skill / attribute) when you roll.</div>
             ${game.sr3e.SR3EActor.karmaRollRow(actor)}

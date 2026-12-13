@@ -40,6 +40,8 @@ export const ACTIONS = {
   useSkill:          { cost: 'complex', label: 'Use Skill',                    page: 'SR3 p.108' },
   matrixAction:      { cost: 'complex', label: 'Matrix Action',                page: 'MDF p.8' },     // "All Matrix actions are Complex actions"
   observeInDetail:   { cost: 'simple',  label: 'Observe in Detail',            page: 'SR3 p.106' },
+  changePosition:    { cost: 'simple',  label: 'Change Position',              page: 'SR3 p.106' },
+  shiftPerception:   { cost: 'simple',  label: 'Shift Perception',             page: 'SR3 p.107' },
   changeGunMode:     { cost: 'simple',  label: 'Change Gun Mode',              page: 'SR3 p.106' },
   dropObject:        { cost: 'free',    label: 'Drop Object',                  page: 'SR3 p.105' },
   // A rigger's actions with a remote-control deck — SR3 p.156-157 (TODO 231; `DECK_ACTIONS` in drone-network.mjs)
@@ -135,7 +137,7 @@ export const ActionEconomy = {
    * action can have spent is exactly this: pool dice, the recoil count, Karma Pool, and ammunition. */
 
   /** Actor fields an action can spend. */
-  SNAP_ACTOR: ['combatPoolSpent', 'spellPoolSpent', 'astralPoolSpent', 'initiatePoolSpent', 'hackingPoolSpent', 'roundsFiredThisPhase', 'karmaPool',
+  SNAP_ACTOR: ['combatPoolSpent', 'controlPoolSpent', 'spellPoolSpent', 'astralPoolSpent', 'initiatePoolSpent', 'hackingPoolSpent', 'roundsFiredThisPhase', 'karmaPool',
                'karmaPoolSpent', 'targetsThisPhase', 'aim'],
   /** Object fields, copied and compared by VALUE — who was shot at this phase (TODO 56.2). */
   SNAP_OBJECT: { targetsThisPhase: v => PhaseTargets.normalize(v), aim: v => TakeAim.normalize(v) },

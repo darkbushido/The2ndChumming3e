@@ -4570,3 +4570,17 @@ Player mage (Magic 6) with *Detect Life* [F4], one ally token and one enemy toke
 6. **Award Karma** 5 on a member: *Sacrifice −1* pre-ticked → +4; unticked → +5 and a Sacrifice breach on their tab. **Session Rewards** shows the same tick under their name.
 7. **Found / link test…** on a new unlinked group with two member PCs: TN 12 − strictures; 3 founding Karma ticked; bought dice cost 3 each; *No link* still charges, *Link established* lets them pick the group when initiating.
 8. **expel** a sworn member: a card offers 🎲 Magic loss check (their player only); on a loss the Lose-a-point dialog opens. Change a linked group's strictures in Edit: a prompt offers to break the link.
+
+## 138. 🏃 Movement, grenade timing and the rigger's dodge (TODO 373 — needs a FULL Foundry restart: new actor and item fields)
+
+Start a combat with a character, a wounded NPC, a vehicle with a VCR rigger (control mode VCR) and a grenade thrower.
+
+- [ ] Sheet: walk and run rates show by the Initiative block (a dwarf runs ×2). Declare **Running** on one and **Stationary** on another, then attack: the GM window has those rows ticked and marked "declared". The next Combat Turn clears the declaration.
+- [ ] **Go prone / Stand up** (sheet and token HUD): spends a Simple Action. A wounded character standing up rolls Willpower (2); a success offers the button that clears Prone.
+- [ ] Astral mode **Dual**: spends a Simple Action, and a firearm, Driving or Stealth test shows +2. Tick **Dual-natured by nature**: no +2. Spellcasting never takes it.
+- [ ] Laser sight at over 50 m, or in Heavy Smoke: the −1 stays ticked and a warning line shows.
+- [ ] Throw a grenade: the card says when it goes off and no soak cards appear until the GM presses **💥 Detonate**. Tick **explodes on impact**: it resolves at once. A player sees the button disabled.
+- [ ] Launch a mini-grenade at under 5 m: the card says it did not arm, with a GM override. Tick **safety disabled** on the launcher: it arms.
+- [ ] System settings → optional grenade damage rule on: the detonation rolls half the Power (rounded up) against TN 4 to stage.
+- [ ] Shoot the rigger's vehicle: the rigger (not the GM's vehicle) is offered a dodge at the Handling, with Control Pool capped at the driving skill. Fail it: the soak card takes the carried hits and offers the rest of the Control Pool. The pool shows as spent on the rigger and refreshes next turn.
+- [ ] Gunnery, a Driving Test with the VCR, a chase Driver Points roll and a ram soak each spend the same pool.

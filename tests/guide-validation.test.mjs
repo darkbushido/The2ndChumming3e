@@ -35,8 +35,8 @@ export async function run(t) {
   // ⚠ Only half of this was implemented. The soak card already staged DOWN on the target's Body
   //   successes; the thrower's successes did nothing but tighten the scatter, so a perfect throw
   //   hit no harder than a fumbled one.
-  const aoe = actor.slice(actor.indexOf('state.isAoE && state.aoeCenter'),
-    actor.indexOf('state.isAoE && state.aoeCenter') + 10000);   // the branch grew with TODO 149's walls
+  // The blast resolves at detonation (TODO 373), in _resolveBlast.
+  const aoe = actor.slice(actor.indexOf('static async _resolveBlast(info) {'), actor.indexOf('static _grenadeTiming('));
   t.ok('the blast stages the level by the throw\'s successes',
     /SR3EItem\.stageDamage\(\{ power: t\.power, level: t\.level, isStun \}, successes\)/.test(aoe));
   // ⚠ It takes a PARSED code, not a string. The first attempt passed `` `${t.power}${t.level}` ``,
@@ -53,7 +53,7 @@ export async function run(t) {
   const blast = SR3EItem.stageDamage({ power: 7, level: 'S' }, 4);
   t.eq('4 hits on a 7S blast is 7D — power untouched, level +2', [blast.power, blast.level], [7, 'D']);
   t.is('…and 1 hit is not yet a stage', SR3EItem.stageDamage({ power: 7, level: 'S' }, 1).level, 'S');
-  t.ok('the optional half-Power rule is named as NOT implemented', /OPTIONAL rule/.test(aoe));
+  t.ok('the optional half-Power rule is behind its setting (p.119, TODO 373)', /'optionalGrenadeDamage'/.test(aoe));
 
   /* ══ 2. The Sorcery Test's Rule of One costs +2 Drain · SR3 p.182 ══════════ */
   // "If the results are all ones (see Rule Of One, p. 38), the spell fails and the target number
