@@ -4561,7 +4561,17 @@ Player mage (Magic 6) with *Detect Life* [F4], one ally token and one enemy toke
 - [ ] With a Forest Spirit holding services, change the domain: a card lists it. Player2 (not the owner) cannot press **Cancel remaining services**; the owner can, the spirit goes to 0 services and stays.
 - [ ] GM → Rollable Tables → **🌅 Sunrise / Sunset**: lists nature spirits only (no elemental), all ticked; untick one, confirm — the others' actors, tokens and combatants are gone and one card is posted.
 
-## 137. 🏃 Movement, grenade timing and the rigger's dodge (TODO 373 — needs a FULL Foundry restart: new actor and item fields)
+## 137. 🔮 Magical groups and strictures (TODO 378 — MitS pp.62-65; needs a FULL Foundry restart: new actor fields)
+1. As GM: Rollable Tables → **🔮 Magical Groups**. New group "Order", strictures Sacrifice, Geasa, Oath; 7 other members; dues 500¥; link ticked. A player sees no button.
+2. **Join…** an Awakened PC with Karma 10, nuyen 2000: the line reads Magic/best Magical Skill dice vs TN 7 (grade 0). 🎲 rolls a card; **Admit** takes 3 Karma and 500¥ (ledger ↺ undoes it). **Refused** on another PC: the next Join shows TN halved (4) and a second refusal warns they can't be admitted.
+3. Their Magic tab lists **Order** with strictures. *+ Broken stricture…* records Deed; ✕ removes it.
+4. **✦ Initiate**: "In Order (× 2)" costs 12 at grade 1 and preselects the Oath ordeal (9). With one broken stricture: 🎲 rolls Magic vs TN 2. *Failed* → nothing spent; *Passed* → tally wiped, record shows the group.
+5. **Lose a Magic point** without ticking the geas: the *Record a broken Geasa stricture* tick appears; confirming adds it.
+6. **Award Karma** 5 on a member: *Sacrifice −1* pre-ticked → +4; unticked → +5 and a Sacrifice breach on their tab. **Session Rewards** shows the same tick under their name.
+7. **Found / link test…** on a new unlinked group with two member PCs: TN 12 − strictures; 3 founding Karma ticked; bought dice cost 3 each; *No link* still charges, *Link established* lets them pick the group when initiating.
+8. **expel** a sworn member: a card offers 🎲 Magic loss check (their player only); on a loss the Lose-a-point dialog opens. Change a linked group's strictures in Edit: a prompt offers to break the link.
+
+## 138. 🏃 Movement, grenade timing and the rigger's dodge (TODO 373 — needs a FULL Foundry restart: new actor and item fields)
 
 Start a combat with a character, a wounded NPC, a vehicle with a VCR rigger (control mode VCR) and a grenade thrower.
 

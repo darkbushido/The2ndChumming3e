@@ -75,6 +75,17 @@ function initiationLogField() {
     group:  new BooleanField({ initial: false }),
     cost:   new NumberField({ integer: true, initial: 0, min: 0 }),
     note:   new StringField({ initial: '' }),
+    groupId:   new StringField({ initial: '' }),     // which magical group (TODO 378)
+    oathSworn: new BooleanField({ initial: false }),   // the oath bound at this initiation
+  }), { initial: () => [] });
+}
+/** Strictures broken, settled at the next initiation with that group · MitS p.62 (TODO 378). */
+function strictureBreachesField() {
+  return new ArrayField(new SchemaField({
+    id:        new StringField({ required: true, initial: '' }),
+    groupId:   new StringField({ initial: '' }),
+    stricture: new StringField({ initial: '' }),
+    note:      new StringField({ initial: '' }),
   }), { initial: () => [] });
 }
 
@@ -275,6 +286,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       geasa: geasaField(),
       metamagic: metamagicField(),
       initiationLog: initiationLogField(),
+      strictureBreaches: strictureBreachesField(),
       signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),
       ..._pools(),
       attributes: new SchemaField({
@@ -397,6 +409,7 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       geasa: geasaField(),
       metamagic: metamagicField(),
       initiationLog: initiationLogField(),
+      strictureBreaches: strictureBreachesField(),
       signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),
       ..._pools(),
       attributes: new SchemaField({

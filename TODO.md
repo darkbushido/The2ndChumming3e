@@ -34,11 +34,11 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**84 open.** 305 done — see [TODO-DONE.md](TODO-DONE.md).
+**84 open.** 306 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[374](#374) Street: fines, permits, SINs, fencing, scanners, ware grades — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[375](#375) Two-weapon rules beyond the core book: Cannon Companion pp.94-97 — remainder of [#49](TODO-DONE.md#49) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[378](#378) Magical groups and strictures<br>[379](#379) What each metamagic technique does<br>[380](#380) Adept geasa on powers, and the Karma Power Point<br>[381](#381) Roll the ordeals and the learning tests<br>[387](#387) Calendar drives astral projection and sunrise/sunset — remainder of [#371](TODO-DONE.md#371) (provisional number)<br>[410](#410) Movement modifiers outside the ranged window — remainder of #373 (provisional number) |
+| 📕 Rules not implemented | [232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[374](#374) Street: fines, permits, SINs, fencing, scanners, ware grades — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[375](#375) Two-weapon rules beyond the core book: Cannon Companion pp.94-97 — remainder of [#49](TODO-DONE.md#49) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[379](#379) What each metamagic technique does<br>[380](#380) Adept geasa on powers, and the Karma Power Point<br>[381](#381) Roll the ordeals and the learning tests<br>[387](#387) Calendar drives astral projection and sunrise/sunset — remainder of [#371](TODO-DONE.md#371) (provisional number)<br>[389](#389) Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)<br>[410](#410) Movement modifiers outside the ranged window — remainder of #373 (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[184](#184) Adept powers: a meditating figure with an aura<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
@@ -158,14 +158,6 @@ Unit tests, source checks and mutants are green; no live client was available. W
 Quick Draw two, matched blades, Equip = in hand) and run `tests/e2e/action-ledger.spec.mjs` and `accessories.spec.mjs`. Needs the
 0.10.0 migration to have run (a world already on it: re-run through the GM's Migrate button). Add a Playwright step for Fire both.
 
-## 378. Magical groups and strictures — **split from 228, 2026-12-11**
-
-**MitS pp.61-65:** joining (3 Karma and the first month's dues), founding (two or more Awakened, 3 Karma each; a
-monthly roll to establish a link, TN 12 with modifiers, extra dice 3 Karma each), leaving (a Magic loss check after an
-oath), strictures (attendance, belief, deed, exclusive membership, exclusive ritual, fraternity, geas, obedience,
-sacrifice −1 to every Karma award, secrecy; group strictures), and breaking one (Magic against twice the grade sought,
-one success per stricture, at the next initiation). TODO 228 prices a group initiation (×2) but never asks which group.
-
 ## 379. What each metamagic technique does — **split from 228, 2026-12-11**
 
 TODO 228 records which techniques are known. **MitS pp.70-79:** anchoring (stored spells, anchoring foci), Centering
@@ -194,6 +186,14 @@ day). `Initiation.teachTN`, `teachDays`, `teachFee`, `signatureTN` already hold 
 The world date (TODO 318) merged beside TODO 371, which counts hours projected with a button and sends nature
 spirits away with a GM tool. Advancing the calendar could offer both: add the hours to anyone projecting, and offer
 the 🌅 list when 06:00 or 18:00 is passed (or a GM-set sunrise). Offer, never apply.
+
+## 389. Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)
+
+TODO 378 built joining, founding, leaving, strictures and the stricture test. Left, **MitS pp.64-66:** finding a group
+(60 days, Etiquette (Magical), TN 12 − Magic, −1 per Awakened/talismonger/fixer contact, days ÷ successes, p.65);
+group resource levels (Street to Luxury: library/lodge ratings, ritual-material discounts) and monthly dues = lifestyle
+cost ÷ members, billed monthly (the group record only has a typed dues figure and a free-text resources note); patrons;
+and the random group tables (size, restrictions, strictures by group type, resources, pp.66).
 
 ## 410. Movement modifiers outside the ranged window — remainder of #373 (provisional number) — **filed 2026-12-12**
 
