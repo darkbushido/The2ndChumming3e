@@ -1817,7 +1817,7 @@ host's Physical attributes. Only a stated note exists now.
 Built by 379 without these (MitS): adept Centering against Attribute Boost Drain and the Open Test half-dice (p.74); centering and
 shielding foci as items (p.45); great form spirit bonuses and watcher/ally exclusions (pp.106-107); tattoo quickening (p.78) and
 the barrier test on a quickened spell (p.83); Sacrificing (pp.133-134) as a technique; masking wards (p.89) and masking shown on
-assensing results; the 379 live pass (TESTING §138 — Foundry was not used when it was built).
+assensing results; applying the casting's Centering successes to quickening's second Drain test (p.78); the 379 live pass (TESTING §138 — Foundry was not used when it was built).
 
 ## 443. Casting at an unlinked token reads the wrong target TN — found building 379 (provisional number) — **filed 2026-12-12**
 
