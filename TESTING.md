@@ -4684,3 +4684,10 @@ Setup: a combat with two mages, a scene with a car (Armor 2) and one ally.
 - [ ] Cast the Powerbolt at Force 2, then a Manabolt, at the car: ⚠ "Armor 2 is at least Force 2" and ⚠ "mana spells do not affect vehicles"; the button is still there.
 - [ ] Place a ward so it stands between mage A and the protected ally (both outside it), then with the ally inside it: the prompt and the block button show ⚠ "through a barrier". Move both inside, or clear the line: no warning. A broken ward (Force 0) does not warn.
 - [ ] Mage A creates a ward: their own ward never warns them. Tick the ward itself as a subject, stand more than Magic × 100 m away, with another ward between: no warning. Mage B ticking A's ward does get the range and barrier warnings.
+
+## 149. 🦾 Little Black Book contacts' alphaware and betaware (TODO 294 — LBB p.40, p.49, p.63, p.65; full Foundry restart for the packs)
+Needs `npm run packs:install` (Foundry closed) and a world that already holds one of the four contacts.
+- [ ] Drag **Mercenary**, **Corp Bodyguard** and **SWAT Team Member** from Mr. Johnson's contacts: every cyberware row reads grade **Alpha**; **Wired Reflexes [2]** shows Essence 2.4 and 330,000¥. Their Essence totals are the book's (0.42, 1.76, 4.96).
+- [ ] Drag the **Elite Black Clinic Cybersurgeon**: cybereyes, Datajack and Memory read **Beta** (Datajack 0.12, 4,000¥); the bioware is unchanged. Essence 5.16.
+- [ ] A copy already in the world is regraded on the first GM load of 0.10.0 (before the release: `await game.sr3e.SR3EMigrations.force()`), including an unlinked token's. An implant you re-priced or re-graded by hand keeps your value.
+- [ ] Change one implant's grade to Standard on its sheet and back to Alpha: Essence and cost return to the figures above (not discounted twice).

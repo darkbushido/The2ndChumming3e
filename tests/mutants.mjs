@@ -6952,4 +6952,17 @@ export const MUTANTS = [
     impl:   (level, { successesOnTime = 0 } = {}) => Math.max(1, Math.floor(({ L: 5, M: 10, S: 15, D: 20 })[level] / Math.max(1, successesOnTime || 1))),
   },
 
+  {
+    id:     'johnson-grade-overwrites-gm',
+    suite:  'johnson-grades',
+    module: '../scripts/data/johnson-grades.mjs', klass: 'JohnsonGrades', method: 'plan',
+    was:    'the contacts pack shipped alphaware as Standard (TODO 294); a regrade matched by item name alone would '
+          + 'overwrite a GM’s own grade or price',
+    impl:   function (entry, items) {
+      if (!entry) return [];
+      return (items ?? []).filter(i => entry.items.some(r => r[0] === i.name))
+        .map(i => ({ _id: i.id ?? i._id, 'system.grade': entry.grade }));
+    },
+  },
+
 ];
