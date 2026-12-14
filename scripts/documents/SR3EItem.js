@@ -36,6 +36,7 @@ import { Clout } from '../data/clout.mjs';
 import { Hands } from '../data/hands.mjs';
 import { SpellPoolCap } from '../data/spell-pool-cap.mjs';
 import { ActorRef, actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
+import { SpellPerTarget } from '../data/spell-per-target.mjs';
 
 export class SR3EItem extends Item {
 
@@ -5084,25 +5085,27 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
    */
   static async _promptSpellTNInputs(caster, targets, spell, force) {
     const token = spell.system.target ?? '', name = spell.name, type = spell.system.type ?? 'Mana';
-    const kinds = new Map(targets.map(t => [t.id, SpellTarget.resolve({
-      token, spellName: name, spellType: type, force, target: { type: t.type, attributes: t.system?.attributes } }).kind]));
-    const kindList = [...new Set(kinds.values())];
+    // Every per-target map is keyed as the card looks it up (TODO 395).
+    const key = t => SpellPerTarget.key(t);
+    const kinds = SpellPerTarget.map(targets, t => SpellTarget.resolve({
+      token, spellName: name, spellType: type, force, target: { type: t.type, attributes: t.system?.attributes } }).kind);
+    const kindList = [...new Set(Object.values(kinds))];
     if (!kindList.some(k => SpellTarget.needsPrompt(k))) return { perTarget: {}, shared: {} };
     const opt = (rows, sel) => rows.map(r => `<option value="${r.key}" ${r.key === sel ? 'selected' : ''}>${r.label} — ${r.tn}</option>`).join('');
     const blocks = targets.map(t => {
-      const k = kinds.get(t.id);
+      const k = kinds[key(t)];
       const resolved = SpellTarget.resolve({ token, spellName: name, spellType: type, force,
         target: { type: t.type, attributes: t.system?.attributes } });
       const tk = t.getActiveTokens?.() ?? [];
       const row = SpellTarget.defaultDetectionRow({ onCanvas: tk.length > 0, visible: tk.some(x => x.visible) });
       let inner;
       if (k === 'detect') {
-        inner = `<select name="row" data-t="${t.id}">${opt(SpellTarget.DETECTION_ROWS, row)}</select>
-          <label style="display:block;font-size:11px"><input type="checkbox" name="barrier" data-t="${t.id}"
+        inner = `<select name="row" data-t="${key(t)}">${opt(SpellTarget.DETECTION_ROWS, row)}</select>
+          <label style="display:block;font-size:11px"><input type="checkbox" name="barrier" data-t="${key(t)}"
             style="appearance:auto;-webkit-appearance:checkbox"/> behind an astral barrier (+ Force ${force})</label>`;
       } else if (k === 'object') {
-        inner = `<select name="row" data-t="${t.id}">${opt(SpellTarget.OBJECT_ROWS, 'hightech')}</select>
-          ${/analyze device/i.test(name) ? `<label style="display:block;font-size:11px"><input type="checkbox" name="familiar" data-t="${t.id}"
+        inner = `<select name="row" data-t="${key(t)}">${opt(SpellTarget.OBJECT_ROWS, 'hightech')}</select>
+          ${/analyze device/i.test(name) ? `<label style="display:block;font-size:11px"><input type="checkbox" name="familiar" data-t="${key(t)}"
             style="appearance:auto;-webkit-appearance:checkbox"/> familiar with the device or similar ones (−2)</label>` : ''}`;
       } else {
         inner = `<span style="font-size:11px;color:var(--sr-muted)">${resolved.source} → TN ${resolved.tn}</span>`;
@@ -5172,10 +5175,10 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
             const adjust = num('[name="adjust"]') ?? 0;
             const perTarget = {};
             for (const t of targets) {
-              perTarget[t.id] = {
-                row: q(`[name="row"][data-t="${t.id}"]`)?.value,
-                barrier: !!q(`[name="barrier"][data-t="${t.id}"]`)?.checked,
-                familiar: !!q(`[name="familiar"][data-t="${t.id}"]`)?.checked,
+              perTarget[key(t)] = {
+                row: q(`[name="row"][data-t="${key(t)}"]`)?.value,
+                barrier: !!q(`[name="barrier"][data-t="${key(t)}"]`)?.checked,
+                familiar: !!q(`[name="familiar"][data-t="${key(t)}"]`)?.checked,
                 strength: num('[name="strength"]'),
                 minutes: num('[name="minutes"]'),
                 band: q('[name="band"]')?.value,
@@ -5524,15 +5527,17 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       : { perTarget: {}, shared: {} };
     if (tnInputs === null) return null;   // cancelled — nothing spent yet
     const parseFor = t => SR3EItem._parseSpellTarget(spellTarget, t, force, spellType,
-      { spellName: this.name, inputs: tnInputs.perTarget[t.id] ?? {} });
+      { spellName: this.name, inputs: tnInputs.perTarget[SpellPerTarget.key(t)] ?? {} });
     // Shielding (MitS p.79): +1 TN per die on a protected target, capped per initiate at their grade.
-    const shields = Object.fromEntries(targetActors.map(t => [t.id, game.sr3e.SR3EActor.shieldingOn(actorRef(t)).tn]));
-    let targetTNs = Object.fromEntries(targetActors.map(t => [t.id, parseFor(t).tn + shields[t.id]]));
+    // Keyed by `SpellPerTarget.key`, as the result card reads them — never by id (TODO 395).
+    const shields = SpellPerTarget.map(targetActors, t => game.sr3e.SR3EActor.shieldingOn(actorRef(t)).tn);
+    let targetTNs = SpellPerTarget.map(targetActors, t => parseFor(t).tn + shields[SpellPerTarget.key(t)]);
     const hardest   = targetActors.reduce((best, t) =>
-      (!best || targetTNs[t.id] > targetTNs[best.id]) ? t : best, null);
+      (!best || targetTNs[SpellPerTarget.key(t)] > targetTNs[SpellPerTarget.key(best)]) ? t : best, null);
     const primaryTarget  = hardest ?? null;
     const parsedPrimary  = primaryTarget ? parseFor(primaryTarget) : null;
-    let tn               = parsedPrimary ? parsedPrimary.tn + shields[primaryTarget.id]
+    const primaryShield  = primaryTarget ? shields[SpellPerTarget.key(primaryTarget)] : 0;
+    let tn               = parsedPrimary ? parsedPrimary.tn + primaryShield
       // Nothing targeted: the spell's own number (Clairvoyance's 6; the Detection table's out of sight).
       : takesSense ? SpellTarget.resolve({ token: spellTarget, spellName: this.name, spellType, force }).tn
         : Math.max(2, force);
@@ -5544,7 +5549,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     else if (['attr', 'blank'].includes(parsedPrimary.kind))   tnSource = `${primaryTarget.name}'s ${parsedPrimary.attrLabel}`;
     else tnSource = `${primaryTarget.name}: ${parsedPrimary.source}${parsedPrimary.check ? ' ⚠' : ''}`;
     if (tnsDiffer) tnSource = `each target's own; rolled at the highest, ${tnSource}`;
-    if (primaryTarget && shields[primaryTarget.id]) tnSource += `; shielding +${shields[primaryTarget.id]}`;
+    if (primaryShield) tnSource += `; shielding +${primaryShield}`;
 
     /* The GM's TN window for a cast · SR3 p.182-183 (TODO 131): *"If the caster has trouble seeing
      * the target due to cover and visibility modifiers, the target number of the spell increases"*

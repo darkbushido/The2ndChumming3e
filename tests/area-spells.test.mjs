@@ -46,7 +46,7 @@ export async function run(t) {
   t.ok('the caster is caught in their own area (no caster skip)',
     !/a\.id === caster\.id/.test(item) && /static _actorsInRadius\(center, radiusM, _caster\)/.test(item));
   t.ok('…and can be ticked in the no-canvas list', !/a\.id !== attacker\.id && a\.type !== 'vehicle'/.test(item));
-  t.ok('the dice roll at the HARDEST target\'s TN', /\(!best \|\| targetTNs\[t\.id\] > targetTNs\[best\.id\]\)/.test(item));
+  t.ok('the dice roll at the HARDEST target\'s TN', /\(!best \|\| targetTNs\[SpellPerTarget\.key\(t\)\] > targetTNs\[SpellPerTarget\.key\(best\)\]\)/.test(item));
   t.ok('each target\'s TN rides on the cast', /targetTNs,\s*\n\s*castTN:\s+tn,/.test(item));
   t.ok('withheld Sorcery dice are not rolled', /allocated - aoeWithheld/.test(item));
 
