@@ -57,6 +57,7 @@ import { MagicGroups } from './data/magic-group.mjs';
 import { MagicLoss } from './data/magic-loss.mjs';
 import { SR3EInitiation } from './SR3EInitiation.js';
 import { SR3EMetamagic } from './SR3EMetamagic.js';
+import { SR3ESpellLearning } from './SR3ESpellLearning.js';
 import { SR3EVehicleDesigner } from './SR3EVehicleDesigner.js';
 import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
 import { SR3EOrders } from './SR3EOrders.js';
@@ -168,7 +169,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic };
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
@@ -4138,6 +4139,41 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
         if (!_claimBtn(btn, mid, key, i)) return;
         await run(JSON.parse(btn.dataset.payload));
       });
+    });
+  });
+
+  // 📖 Charge the Karma for a spell just studied (SR3 p.180, TODO 382) — the learner's choice.
+  html.querySelectorAll('.sr-learnspell-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'learnspell', i)) return;
+    const pl = _payload(btn);
+    if (pl && !_mine(pl)) return _denyBtn(btn, 'Only the student\'s owner (or the GM) can learn this spell.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'learnspell', i)) return;
+      const p = JSON.parse(btn.dataset.payload);
+      const actor = actorFrom(p.actorId);
+      // Refused for Karma: give the button back, so it works once the Karma is there.
+      if (!actor || !(await SR3ESpellLearning.apply(actor, p))) {
+        _usedButtons.delete(`${mid}|learnspell|${i}`);
+        btn.disabled = false;
+      }
+    });
+  });
+
+  // ⏳ A Permanent spell's successes on time (SR3 p.178, TODO 382) — the caster's choice.
+  html.querySelectorAll('.sr-setaside-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'setaside', i)) return;
+    const pl = _payload(btn);
+    if (pl && !_mine(pl)) return _denyBtn(btn, 'Only the caster\'s owner (or the GM) can split these successes.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'setaside', i)) return;
+      if (!(await SR3EActor.handleSetAside(JSON.parse(btn.dataset.payload)))) {
+        _usedButtons.delete(`${mid}|setaside|${i}`);
+        btn.disabled = false;
+      }
     });
   });
 

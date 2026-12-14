@@ -90,7 +90,12 @@ sustaining + drugs is what "all tests" sites add — see drugs.)
   Permanent = held for the base time by Drain Level, L 5 / M 10 / S 15 / D 20 turns, ÷ successes on time, Treat halved
   (SR3 p.178, p.194); dropped early, the effect is gone. `(DL)` codes (Heal, Treat) name the wound-level table instead.
   Guide: `guides/magic/spellcasting.md#permanent-spells`. Mutant `permanent-spell-reads-as-one-shot`.
-- Not modelled: Exclusive actions forcing a drop; **counting** a Permanent spell's turns (explained, not tracked).
+- **Successes on time** (TODO 382): a Permanent cast card offers **⏳ Set aside successes** first, and the Resist
+  buttons follow it carrying only what is left for the effect (`_offersSetAside`, both button sites). Turns round **up**
+  (the maintainer). Not modelled: Exclusive actions forcing a drop; **counting** a Permanent spell's turns.
+- **Learning** (SR3 p.180, TODO 229/382, `SR3ESpellLearning.js`): Sorcery Test, then Magic Background as a complementary
+  skill (SR3 p.97), then a card button charges the Karma. Nuyen is shown, never deducted; a missing lodge/library warns.
+- **Spell Points panel** (SR3 pp.54-60): spells, bonded foci (untick = `notSpellPoints`) and typed `startingSpirits`; warns only.
 
 ### Spell Pool  · *SR3 p.43*
 ⌊(INT + WIL + MAG) / 3⌋ (effective Magic); `spellPoolSpent`, manual `spellPoolMod`; null/hidden when Magic = 0.

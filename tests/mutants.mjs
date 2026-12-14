@@ -6703,5 +6703,46 @@ export const MUTANTS = [
     was:    'a magician adept getting both the Power Point and a technique; MitS p.24: one or the other',
     impl:   () => 0,
   },
+  {
+    id:     'learning-complement-without-success',
+    suite:  'spell-learning',
+    module: '../scripts/data/spell-learning.mjs', klass: 'SpellLearning', method: 'complementary',
+    was:    'Magic Background successes counting when the Sorcery Test scored none (p.97; TODO 382)',
+    impl:   (s, extra) => (Number(s) || 0) + Math.floor((Number(extra) || 0) / 2),
+  },
+  {
+    id:     'learning-place-takes-conjuring-library',
+    suite:  'spell-learning',
+    module: '../scripts/data/spell-learning.mjs', klass: 'SpellLearning', method: 'placeCheck',
+    was:    'any library counting, the Conjuring one included, for learning a spell (p.180; TODO 382)',
+    impl:   (items, tradition, force) => {
+      const best = Math.max(0, ...(items ?? []).map(x => Number(x.rating) || 0));
+      return { ok: best >= force, best, need: force, text: '' };
+    },
+  },
+  {
+    id:     'spell-points-forget-foci-and-spirits',
+    suite:  'spell-learning',
+    module: '../scripts/data/spell-learning.mjs', klass: 'SpellPoints', method: 'tally',
+    was:    'the creation tally counting spells only (pp.54-60; TODO 382)',
+    impl:   ({ spells = [] } = {}) => {
+      const spent = spells.reduce((t, x) => t + x.force - (x.limitOff ?? 0), 0);
+      return { spells: spent, foci: 0, spirits: 0, spent, total: 25, warnings: [] };
+    },
+  },
+  {
+    id:     'set-aside-successes-still-count',
+    suite:  'spell-learning',
+    module: '../scripts/data/permanent-spell.mjs', klass: 'PermanentSpell', method: 'effectHits',
+    was:    'successes put on time still counting toward the effect (p.178; TODO 382)',
+    impl:   hits => Number(hits) || 0,
+  },
+  {
+    id:     'permanent-time-rounds-down',
+    suite:  'spell-learning',
+    module: '../scripts/data/sustaining.mjs', klass: 'SpellDuration', method: 'permanentTurns',
+    was:    'the spell explanation rounding a part turn down while Healing rounded it up (maintainer ruling, TODO 382)',
+    impl:   (level, { successesOnTime = 0 } = {}) => Math.max(1, Math.floor(({ L: 5, M: 10, S: 15, D: 20 })[level] / Math.max(1, successesOnTime || 1))),
+  },
 
 ];

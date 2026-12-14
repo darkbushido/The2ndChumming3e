@@ -92,12 +92,13 @@ export async function run(t) {
   t.is('both Drain buttons carry the Drain Force', (actor.match(/sc\.drainForce \?\? (sc\.force|force)/g) ?? []).length, 2);
 
   const sheet = read('scripts/sheets/SR3EActorSheet.js');
+  const learn = read('scripts/SR3ESpellLearning.js');   // the learn flow (TODO 382)
   t.ok('learning a spell records where each limit was taken',
-    /'system\.limitFetish': fetish, 'system\.limitExclusive': exclusive/.test(sheet));
+    /'system\.limitFetish': ctx\.fetish, 'system\.limitExclusive': ctx\.exclusive/.test(learn));
   t.ok('…the learning cost reads only the limits taken off the cost',
-    /SpellLimits\.learningReduction\(chosen\)/.test(sheet) && /GK\.spellCost\(force, limit\)/.test(sheet));
-  t.ok('…and the GM\'s undo restores the limits too', /\.\.\.wasLimits/.test(sheet));
-  t.ok('the old free-number limit field is gone', !/id="sp-limit"/.test(sheet));
+    /GK\.spellCost\(ctx\.force, SpellLimits\.learningReduction\(chosen\)\)/.test(learn));
+  t.ok('…and the GM\'s undo restores the limits too', /\.\.\.wasLimits/.test(learn));
+  t.ok('the old free-number limit field is gone', !/id="sp-limit"/.test(sheet + learn));
 
   const model = read('scripts/data/ItemDataModels.js');
   t.ok('the spell model declares both fields, blank by default (no migration: old spells are unlimited)',

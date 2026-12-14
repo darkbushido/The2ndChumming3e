@@ -4106,9 +4106,15 @@ _prepareCharacter(sys, attr) {
               stagingHtml += `<div class="sr-roll-meta" style="font-size:11px">🎯 Hits against each target's own TN (p.182): ${
                 (sc.targetActorIds ?? []).map(id => `${actorFrom(id)?.name ?? '?'} ${hitsByTarget[id]} (TN ${sc.targetTNs[id] + tnDelta})`).join(' · ')}</div>`;
             }
-            for (const targetId of (sc.targetActorIds ?? [])) {
-              // A target the dice did not reach against its own TN is unaffected.
-              if (hitsByTarget[targetId] > 0) postRollHtml += SR3EActor._spellResistButton(sc, targetId, hitsByTarget[targetId]);
+            // A Permanent spell first offers to set successes aside for time (p.178, TODO 382): the Resist
+            // buttons follow that choice, so they carry what is left for the effect.
+            if (SR3EActor._offersSetAside(sc, bestHits)) {
+              postRollHtml += SR3EActor._setAsideButton(sc, bestHits, sc.force);
+            } else {
+              for (const targetId of (sc.targetActorIds ?? [])) {
+                // A target the dice did not reach against its own TN is unaffected.
+                if (hitsByTarget[targetId] > 0) postRollHtml += SR3EActor._spellResistButton(sc, targetId, hitsByTarget[targetId]);
+              }
             }
           }
         }
@@ -4139,8 +4145,7 @@ _prepareCharacter(sys, attr) {
           // Permanent · SR3 p.178 (TODO 229): the base time to hold it, by Drain Level — a note, never applied.
           if (PermanentSpell.isPermanent(sc.duration)) {
             const lvl = PermanentSpell.levelOf(sc.drainStr);
-            postRollHtml += `<div class="sr-soak-action" style="font-size:11px;color:var(--sr-muted)">⏳ ${PermanentSpell.note(lvl)}`
-              + ` With ${bestHits} success${bestHits === 1 ? '' : 'es'} all set aside: ${PermanentSpell.turns(lvl, bestHits)} Turn${PermanentSpell.turns(lvl, bestHits) === 1 ? '' : 's'}.</div>`;
+            postRollHtml += `<div class="sr-soak-action" style="font-size:11px;color:var(--sr-muted)">⏳ ${PermanentSpell.note(lvl)}</div>`;
           }
         }
 
@@ -5855,6 +5860,8 @@ _prepareCharacter(sys, attr) {
     'miji.footprint':  ['SR3EMIJI', '_footprintRolled'],
     quickDraw:         ['SR3EItem', '_quickDrawRolled'],   // TODO 47 — Reaction (4), p.107
     standUp:           ['SR3EActor', '_standUpRolled'],   // TODO 373 — Willpower (2), p.106
+    learnSorcery:      ['SR3ESpellLearning', 'sorceryRolled'],    // TODO 382 — Sorcery Test to learn, p.180
+    learnBackground:   ['SR3ESpellLearning', 'backgroundRolled'], // TODO 382 — Magic Background complementary, p.97
     purchaseSourced:   ['SR3EPurchase', 'onSourced'],       // TODO 82 — Etiquette vs Availability, p.272
     riggerDisorient:   ['SR3EActor', '_riggerDisorientOutcome'], // TODO 198 — Willpower (4), p.156
     shockStun:         ['SR3EActor', '_shockStunOutcome'],       // Body or Willpower (4) vs a shock weapon, p.124-125
@@ -12042,14 +12049,9 @@ _prepareCharacter(sys, attr) {
           ? 'Each target may dodge, then resists the damage (p.183, p.197).'
           : `Each target resists vs Force ${force}.`}
       </div>`;
-      // Each target's own count against its own TN (p.182, TODO 171), less what was blocked for it —
-      // only the protected subjects lose successes (p.183, TODO 370).
-      for (const targetId of (sc.targetActorIds ?? [])) {
-        const own = sc.hitsByTarget?.[targetId] != null
-          ? SpellDefense.left(sc.hitsByTarget[targetId], sc.defenseReductions, targetId)
-          : currentSuccesses;
-        if (own > 0) html += SR3EActor._spellResistButton(sc, targetId, own);
-      }
+      html += SR3EActor._offersSetAside(sc, currentSuccesses)
+        ? SR3EActor._setAsideButton(sc, currentSuccesses, force)
+        : SR3EActor._spellResistButtons(sc, currentSuccesses);
     } else {
       html += `<div class="sr-roll-meta">✨ Spell completely defended — no damage to resist.</div>`;
     }
@@ -12064,6 +12066,71 @@ _prepareCharacter(sys, attr) {
     html += '</div>';
 
     await ChatMessage.create({ speaker: { alias: 'Spell Defense' }, content: html });
+  }
+
+  /**
+   * Each target's own count against its own TN (p.182, TODO 171), less what Spell Defense blocked for it
+   * (p.183, TODO 370) and what the caster set aside for time (p.178, TODO 382).
+   */
+  static _spellResistButtons(sc, currentSuccesses, setAside = 0) {
+    let html = '';
+    for (const targetId of (sc.targetActorIds ?? [])) {
+      const left = sc.hitsByTarget?.[targetId] != null
+        ? SpellDefense.left(sc.hitsByTarget[targetId], sc.defenseReductions, targetId)
+        : currentSuccesses;
+      const own = PermanentSpell.effectHits(left, setAside);
+      if (own > 0) html += SR3EActor._spellResistButton(sc, targetId, own);
+    }
+    return html;
+  }
+
+  /** Permanent spells with successes to spare offer to put some on time (p.178). Not a detection sense or a reflection. */
+  static _offersSetAside(sc, successes) {
+    return successes > 0 && !sc.reflected && !sc.isDetection && PermanentSpell.isPermanent(sc.duration);
+  }
+
+  static _setAsideButton(sc, currentSuccesses, force) {
+    const payload = JSON.stringify({ actorId: sc.attackerActorId, currentSuccesses, sc, force }).replace(/'/g, '&#39;');
+    return `<div class="sr-soak-action"><button class="sr-setaside-btn" data-payload='${payload}'>
+      ⏳ Set aside successes for time (0–${currentSuccesses})</button></div>`;
+  }
+
+  /** ⏳ The caster splits the successes (p.178); posts the hold time, then the targets' buttons. False = cancelled. */
+  static async handleSetAside(payload) {
+    const { sc, currentSuccesses } = payload;
+    const lvl = PermanentSpell.levelOf(sc.drainStr);
+    let setAside = null;
+    const line = n => `${PermanentSpell.turns(lvl, n)} Combat Turn(s) sustained`;
+    const wireDialog = (app, html) => {
+      const out = html.querySelector('#sa-turns');
+      html.querySelector('#sa-n')?.addEventListener('input', e => {
+        out.textContent = line(Math.min(currentSuccesses, Math.max(0, parseInt(e.target.value) || 0)));
+      });
+    };
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `${sc.spellName} — successes on time` },
+      content: `<div style="padding:8px;font-size:12px;display:flex;flex-direction:column;gap:6px">
+        <label>Set aside <input type="number" id="sa-n" value="0" min="0" max="${currentSuccesses}" style="width:50px"/> of ${currentSuccesses}</label>
+        <div>Permanent after <strong id="sa-turns">${line(0)}</strong> (${lvl || 'L'} Drain, p.178).</div>
+        <div style="color:var(--sr-muted)">Set-aside successes do not count toward the effect.</div></div>`,
+      render: (_event, dialog) => wireDialog(dialog, dialog.element),
+      buttons: [
+        { label: 'Confirm', action: 'confirm', default: true, callback: (_e, _b, d) => {
+          setAside = Math.min(currentSuccesses, Math.max(0, parseInt(d.element.querySelector('#sa-n')?.value) || 0));
+        } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+    });
+    if (setAside === null) return false;
+    const left = PermanentSpell.effectHits(currentSuccesses, setAside);
+    const buttons = SR3EActor._spellResistButtons(sc, currentSuccesses, setAside);
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: actorFrom(sc.attackerActorId) }),
+      content: `<div class="sr-roll-card"><div class="sr-roll-meta">⏳ ${sc.spellName} — ${setAside} set aside:
+        permanent after <strong>${line(setAside)}</strong>; <strong>${left}</strong> success${left === 1 ? '' : 'es'} for the effect (p.178).</div>
+        ${buttons}</div>`,
+    });
+    return true;
   }
 
   /**

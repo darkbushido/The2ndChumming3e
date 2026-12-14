@@ -26,6 +26,12 @@ export function turns(level, allocated = 0) {
   return a > 0 ? Math.max(1, Math.ceil(base / a)) : base;
 }
 
+/** Successes left for the effect once `setAside` of them went to time (p.178). */
+export function effectHits(hits, setAside = 0) {
+  const clean = v => Math.max(0, Math.floor(Number(v) || 0));
+  return Math.max(0, clean(hits) - clean(setAside));
+}
+
 /** A one-line note for a cast card: the base time and what a success buys. */
 export function note(level) {
   const lv = String(level ?? '').toUpperCase();
@@ -33,4 +39,4 @@ export function note(level) {
   return `Permanent after ${base} Combat Turns sustained (${lv ? `${lv} Drain` : 'Drain Level unknown, read as L'}); each success you set aside divides that time but adds nothing to the effect (SR3 p.178).`;
 }
 
-export const PermanentSpell = { BASE_TURNS, levelOf, baseTurns, isPermanent, turns, note };
+export const PermanentSpell = { BASE_TURNS, levelOf, baseTurns, isPermanent, turns, effectHits, note };

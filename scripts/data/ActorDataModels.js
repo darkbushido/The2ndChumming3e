@@ -283,6 +283,11 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       // A magician adept who took a technique instead of a Power Point at initiation · MitS p.24 (TODO 380).
       powerPointsForgone:      new NumberField({ integer: true, initial: 0, min: 0 }),
       spellPointsBought:       new NumberField({ integer: true, initial: 0, min: 0 }),
+      /* Spirits bought with Spell Points at creation (SR3 pp.55, 60, TODO 382) — the tally only, no actor. */
+      startingSpirits:         new ArrayField(new SchemaField({
+        force:    new NumberField({ integer: true, initial: 1, min: 1 }),
+        services: new NumberField({ integer: true, initial: 1, min: 0 }),
+      })),
       /* Professional Rating · SR3 NPC stat, and the reason TODO 83 exists: all 62 actors in
        * `sr3e-mr-johnsons-contacts` carry theirs as PROSE in `notes` because there was no
        * field to put it in. 0 = not an archetype / not stated. */
