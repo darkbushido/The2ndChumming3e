@@ -6952,4 +6952,15 @@ export const MUTANTS = [
     impl:   (level, { successesOnTime = 0 } = {}) => Math.max(1, Math.floor(({ L: 5, M: 10, S: 15, D: 20 })[level] / Math.max(1, successesOnTime || 1))),
   },
 
+  {
+    id:     'level-change-keeps-only-the-mod-note',
+    suite:  'mod-ratings',
+    module: '../scripts/data/mod-descriptions.mjs', klass: 'ModDescriptions', method: 'keepNote',
+    was:    'picking a level kept only the sr3e-mod-note, so a gear or ware item lost its "At the table" note (TODO 353)',
+    impl:   (oldDesc, newDesc) => {
+      const m = /<div class="sr3e-mod-note">[\s\S]*?<\/div>/.exec(String(oldDesc ?? ''));
+      return !m ? newDesc : (newDesc ? `${newDesc}\n${m[0]}` : m[0]);
+    },
+  },
+
 ];

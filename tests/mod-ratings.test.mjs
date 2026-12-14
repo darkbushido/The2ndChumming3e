@@ -121,6 +121,19 @@ export async function run(t) {
   t.ok('a table row never writes a null into a field (a null breaks a text or number field on update)',
     Object.values(MOD_RATING_TABLE).every(levels => Object.values(levels).every(row => Object.values(row).every(v => v !== null && v !== undefined))));
 
+  /* TODO 353: a level that replaces the description kept only the mod note — a gear item lost "At the table". */
+  const noteOf = cls => `<div class="${cls}"><p>${cls}</p></div>`;
+  for (const cls of ['sr3e-mod-note', 'sr3e-gear-note', 'sr3e-ware-note', 'sr3e-weapon-note', 'sr3e-vm-note']) {
+    const chip = gear('Virt Instr Gen.', { rating: 1, description: `<p>old</p>\n${noteOf(cls)}` });
+    const d = ModRatings.ratingChange(chip, 3)['system.description'] ?? '';
+    t.ok(`a level change keeps the ${cls} (TODO 353)`, d.includes(noteOf(cls)) && !d.includes('<p>old</p>'));
+    t.ok(`…and so does 🛒 Buy gear's withLevel (${cls})`, ModRatings.withLevel(chip, 3).system.description.includes(noteOf(cls)));
+  }
+  const two = `<p>old</p>${noteOf('sr3e-ware-note')}\n${noteOf('sr3e-gear-note')}`;
+  const both = ModRatings.ratingChange({ type: 'bioware', name: 'Cerebral Booster', system: { rating: 1, description: two } }, 2)['system.description'] ?? '';
+  t.ok('two notes are both kept, once each, under the new level\'s text', both.startsWith('+2INT')
+    && both.split('sr3e-ware-note"').length === 2 && both.split('sr3e-gear-note"').length === 2);
+
   /* ── The family rule: the grouping, the kept document, the levels ─────────────── */
   const D = (id, name, system = {}, type = 'gear') => [`!items!${id}`, { _id: id, type, name, system: { category: 'Biotech', ...system } }];
   const fam = new Map([

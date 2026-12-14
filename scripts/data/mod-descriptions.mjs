@@ -8,7 +8,8 @@
  * Each entry is a paraphrase of the book (never its wording) with the printed page, then what the system does with it.
  * The note is one `<div class="sr3e-mod-note">` APPENDED to the description: the existing text stays above it, because
  * `ItemMods.mountsOf` reads the "Mount:" line from there. `ModDescriptions.withNote` adds it once; a Level change that
- * replaces the description (`ModRatings.ratingChange`) carries it across (`keepNote`).
+ * replaces the description (`ModRatings.ratingChange`) carries it across (`keepNote`, which keeps every
+ * `sr3e-*-note` — gear, ware, weapon and vehicle/Matrix notes too).
  *
  * Keyed `type|base name` (`ModRatings.baseName`: the "(Weapon)"/"(Vehicle)" tag and any level dropped). Pages checked against
  * the PDFs (SR3 = Core Rules; CC = Cannon Companion; M&M = Man & Machine; R3R = Rigger 3 Revised; TWL = Target: Wastelands;
@@ -18,6 +19,8 @@ import { ModRatings } from './mod-ratings.mjs';
 
 export const NOTE_CLASS = 'sr3e-mod-note';
 const NOTE_RE = new RegExp(`<div class="${NOTE_CLASS}">[\\s\\S]*?</div>`);
+/** Any of the system's description notes: `sr3e-mod-note`, `-gear-`, `-ware-`, `-weapon-`, `-vm-`. */
+const ANY_NOTE_RE = /<div class="(sr3e-[a-z]+-note)">[\s\S]*?<\/div>/g;
 
 /* ── What the system does — shared wording ──────────────────────────────────────────────────────────────────────── */
 const W_RC      = 'Automated: installed on a gun (🔧 list), its RC is added to the gun\'s recoil compensation in the fire dialog. By hand: the Concealability change (edit the gun).';
@@ -254,10 +257,17 @@ export const ModDescriptions = {
     return { 'system.description': ModDescriptions.withNote(item) };
   },
 
-  /** A Level change replaced the description: carry the note across from the old one. */
+  /**
+   * A Level change replaced the description: carry the system's notes across from the old one — every
+   * `sr3e-*-note`, not only the mod note (TODO 353: a gear item lost its "At the table" note). A note the new
+   * text already has is not added twice.
+   */
   keepNote(oldDesc, newDesc) {
-    const m = NOTE_RE.exec(String(oldDesc ?? ''));
-    if (!m || ModDescriptions.hasNote(newDesc)) return newDesc;
-    return newDesc ? `${newDesc}\n${m[0]}` : m[0];
+    let out = newDesc;
+    for (const [note, cls] of String(oldDesc ?? '').matchAll(ANY_NOTE_RE)) {
+      if (String(out ?? '').includes(`class="${cls}"`)) continue;
+      out = out ? `${out}\n${note}` : note;
+    }
+    return out;
   },
 };
