@@ -200,6 +200,13 @@ match what the viewer perceives. A tile left on the scene is the astral signatur
 Open questions for the maintainer: ship the art in the system or depend on the maps module; which circle per
 tradition and spirit type; whether the astral version follows the astral-signature fade.
 
+**Rulings (maintainer, 2026-12-14):** ship it **in the system**. The maps module is only extras for the maintainer's own game.
+The art must be **SVG**. The maps project's art is raster: 702 `.webp` files across 38 floor designs (aztec, druidic, geometry,
+greek, hermetic, native), 2 size/material variants each, each with a mundane, an astral and a thumb file. So the system needs
+**new SVGs drawn for the floor designs**. Material is a colour, not a separate file; the astral version is a glow treatment of
+the same SVG. **Drop the wall images** (the `-wall-` files, 468 of the 702). Still open for the worker to ask: which circle
+goes with which tradition and spirit type, and whether the astral version follows the astral-signature fade.
+
 ## 312. Insect spirits — what the first cut leaves out (MitS p.127-137) — **requested 2026-11-19, provisional**
 
 0.9.1 summons **true-form and flesh-form** workers, soldiers, males and females (`scripts/data/insect-spirits.mjs`,
