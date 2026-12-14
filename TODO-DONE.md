@@ -7783,6 +7783,40 @@ Raised 2026-09-15 as the remainder of [#55](#55).
   - A carried total on the Gear tab, excluding storage (TODO 113).
   - Whatever the book's encumbrance rule is, shown and never enforced.
 
+## 127. ✅ Tagged releases, with the guides versioned beside them — **requested 2026-09-15, in 0.6** — done 3ef4bdf2
+
+**Closed 2026-12-14:** gh-pages serves the guides (darkbushido.github.io/The2ndChumming3e/, checked live), tags v0.6.0–v0.9.1
+exist, and the maintainer confirmed step 3 (players have the URL; the old sr3-guides repo is gone).
+
+**Audit 2026-12-02:** Built (3ef4bdf2; tags v0.6.0–v0.9.1, gh-pages). Left: the maintainer's steps 1–3.
+
+**Request (maintainer):** move *sr3-guides* into this repo; each release updates the guides to match
+how the system handles the rules; build a release zip; let people install a specific version.
+
+**Built on `feature/release-pipeline`:**
+- `guides/` — the whole sr3-guides repo, imported with its history (`git subtree add`). Its own
+  CLAUDE.md, TODO.md and link checker came with it. Its Pages workflow was dropped: a workflow only
+  runs from the repo root.
+- `.github/workflows/release.yml`, on a `v*.*.*` tag: `tools/release.mjs` stages an **include list**
+  (`system.json scripts styles lang packs LICENSE README.md`) with system.json stamped to the release
+  — `download` pinned to the tag, `manifest` at `releases/latest` so updates are still offered — and
+  refuses if the tag and `system.json`'s version disagree. A GitHub Release gets `system.json`,
+  `system.zip` and `guides.zip`; the guides are built twice (`v0.6.0/`, frozen, and `latest/`) onto
+  the **gh-pages** branch, indexed by `tools/guides-versions.mjs` (`versions/`, root → `latest/`).
+- The committed system.json keeps naming a branch (`manifest:branch` is unchanged, now on the shared
+  `tools/lib/manifest-urls.mjs`). `tests/release.test.mjs`.
+
+**Still to do, at the 0.6 release (the maintainer's):**
+1. Settings → Pages → Source: **Deploy from a branch**, `gh-pages`, `/ (root)` — after the first tag
+   creates the branch (the setting cannot name a branch that does not exist yet; saving it publishes
+   what is there).
+2. Bump `system.json` to 0.6.0, merge, push, then `git tag v0.6.0` and `git push origin v0.6.0`.
+3. Hand the players the new guides URL (`darkbushido.github.io/The2ndChumming3e/`); archive the old
+   `sr3-guides` repo. No redirect (the maintainer).
+4. Future guide edits happen in `guides/` here — the old repo takes no more commits.
+
+<a id="123"></a>
+
 ## 128. ✅ Overwatch's crash trigger, Suppression, and the Security Sheaf's Trigger Steps — **DONE 2026-11-30**
 
 Raised 2026-09-16 as the remainder of [#119](#119), all three from *The Matrix Defragged v2*.

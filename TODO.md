@@ -29,12 +29,12 @@ programming calculator ([#322](TODO-DONE.md#322), [#323](TODO-DONE.md#323)), vis
 drone ([#237](TODO-DONE.md#237)). **Before the release:** the 0.10.0 rules check (TODO 121), release notes for the new
 features, TODO 316's ✅, and the live checks left in [#93](TODO-DONE.md#93).
 
-**Still open from 0.6:** [#47](TODO-DONE.md#47) · [#48](TODO-DONE.md#48) · [#49](TODO-DONE.md#49) · [#18](TODO-DONE.md#18) · [#124](TODO-DONE.md#124) (waiting on the live
-check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the maintainer's last release steps).
+**From 0.6:** [#47](TODO-DONE.md#47) · [#48](TODO-DONE.md#48) · [#49](TODO-DONE.md#49) · [#18](TODO-DONE.md#18) · [#124](TODO-DONE.md#124) · [#127](TODO-DONE.md#127) are done (#49's live pass is [#376](#376)). Still open: [#7](#7) — the
+ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**92 open.** 317 done — see [TODO-DONE.md](TODO-DONE.md).
+**91 open.** 318 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
@@ -42,7 +42,7 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[184](#184) Adept powers: a meditating figure with an aura<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
-| 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[127](#127) Tagged releases, with the guides versioned beside them<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
+| 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[105](#105) Tie vehicle passengers to the Rideable module<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[294](#294) Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67*<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298) |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[286](#286) Pack data no book in the library can verify |
 | 🗂 Unsorted | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[328](#328) Walk #267's step 3 from Player2's seat<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number)<br>[353](#353) Picking a level drops a gear item's "At the table" note (provisional number)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306)<br>[363](#363) The Sling Shot is thrown away when fired (provisional number)<br>[364](#364) A grenade blast does not reduce its damage against vehicles (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[392](#392) Anchoring and anchor foci — split from 379 (provisional number)<br>[393](#393) Possessing — split from 379 (provisional number)<br>[394](#394) Metamagic extras — remainder of 379 (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[401](#401) Learning spells: what #382 left — the live pass and two bonuses (provisional number) — remainder of [#382](TODO-DONE.md#382)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[406](#406) A spell against a vehicle: the cast TN and area spells are not p.150's (provisional number) — found building [#386](TODO-DONE.md#386)<br>[407](#407) An elemental spell against a vehicle is not reduced (provisional number) — found building [#386](TODO-DONE.md#386)<br>[408](#408) A mana spell on an astral barrier or focus is not resisted with its Force (provisional number) — found building [#386](TODO-DONE.md#386)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
@@ -1140,7 +1140,7 @@ matters there too.
 ## 121. Check the code's rules against *sr3-guides* on every version bump — **requested 2026-09-14**
 
 **Request (maintainer):** a repeatable task that makes sure our interpretation of the rules in code
-matches the rules as explained in `guides/` (sr3-guides, moved into this repo by [#127](#127)) — and it is **part of every
+matches the rules as explained in `guides/` (sr3-guides, moved into this repo by [#127](TODO-DONE.md#127)) — and it is **part of every
 release**: run it on each version bump. **The first run waits until the 0.6 branches (100, 117, and
 119) are merged back to `main`** (the maintainer, 2026-09-14: not before).
 
@@ -1180,37 +1180,6 @@ grenades (the Grenade Range Table, SR3 p.119), cyberware grades (TODO 86, M&M p.
 ranged sequence, dodge, staging).
 
 <a id="122"></a>
-
-## 127. Tagged releases, with the guides versioned beside them — **requested 2026-09-15, in 0.6**
-
-**Audit 2026-12-02:** Built (3ef4bdf2; tags v0.6.0–v0.9.1, gh-pages). Left: the maintainer's steps 1–3.
-
-**Request (maintainer):** move *sr3-guides* into this repo; each release updates the guides to match
-how the system handles the rules; build a release zip; let people install a specific version.
-
-**Built on `feature/release-pipeline`:**
-- `guides/` — the whole sr3-guides repo, imported with its history (`git subtree add`). Its own
-  CLAUDE.md, TODO.md and link checker came with it. Its Pages workflow was dropped: a workflow only
-  runs from the repo root.
-- `.github/workflows/release.yml`, on a `v*.*.*` tag: `tools/release.mjs` stages an **include list**
-  (`system.json scripts styles lang packs LICENSE README.md`) with system.json stamped to the release
-  — `download` pinned to the tag, `manifest` at `releases/latest` so updates are still offered — and
-  refuses if the tag and `system.json`'s version disagree. A GitHub Release gets `system.json`,
-  `system.zip` and `guides.zip`; the guides are built twice (`v0.6.0/`, frozen, and `latest/`) onto
-  the **gh-pages** branch, indexed by `tools/guides-versions.mjs` (`versions/`, root → `latest/`).
-- The committed system.json keeps naming a branch (`manifest:branch` is unchanged, now on the shared
-  `tools/lib/manifest-urls.mjs`). `tests/release.test.mjs`.
-
-**Still to do, at the 0.6 release (the maintainer's):**
-1. Settings → Pages → Source: **Deploy from a branch**, `gh-pages`, `/ (root)` — after the first tag
-   creates the branch (the setting cannot name a branch that does not exist yet; saving it publishes
-   what is there).
-2. Bump `system.json` to 0.6.0, merge, push, then `git tag v0.6.0` and `git push origin v0.6.0`.
-3. Hand the players the new guides URL (`darkbushido.github.io/The2ndChumming3e/`); archive the old
-   `sr3-guides` repo. No redirect (the maintainer).
-4. Future guide edits happen in `guides/` here — the old repo takes no more commits.
-
-<a id="123"></a>
 
 ## 294. Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67* — **found 2026-11-08 (TODO 84)**
 
