@@ -479,6 +479,9 @@ Mana spells do nothing to vehicles (today only the damage line warns).
 The spell's dodge/soak path does none of it. ⚠ The same page says vehicles get no Damage Resistance Test against spells, and p.149 gives
 one against weapons — which applies to an elemental is the maintainer's call.
 
+**Ruling (the maintainer, 2026-12-14):** an elemental spell against a vehicle takes the **weapon path in full** —
+Damage Level down one, Power halved, no effect at or under Armor, **and** the vehicle's Damage Resistance Test (p.149).
+
 ## 408. A mana spell on an astral barrier or focus is not resisted with its Force (provisional number) — found building [#386](TODO-DONE.md#386) — **filed 2026-12-14**
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
