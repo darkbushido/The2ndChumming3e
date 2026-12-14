@@ -6703,5 +6703,12 @@ export const MUTANTS = [
     was:    'a magician adept getting both the Power Point and a technique; MitS p.24: one or the other',
     impl:   () => 0,
   },
+  {
+    id:     'spell-per-target-keyed-by-id',
+    suite:  'spell-per-target',
+    module: '../scripts/data/spell-per-target.mjs', klass: 'SpellPerTarget', method: 'key',
+    was:    "a cast's per-target TNs keyed by actor id: an unlinked token's own TN was never found, and two copies shared one (SR3 p.182, TODO 395)",
+    impl:   target => target.id,
+  },
 
 ];
