@@ -132,6 +132,7 @@ const APDSM = { module: '../scripts/data/apds.mjs', klass: 'Apds' };
 const MAGICLOSS = { module: '../scripts/data/magic-loss.mjs', klass: 'MagicLoss' };
 const ADEPTLEVELS = { module: '../scripts/data/adept-levels.mjs', klass: 'AdeptLevels' };
 const INITASTRAL = { module: '../scripts/data/initiate-astral.mjs', klass: 'InitiateAstral' };
+const INITTESTS = { module: '../scripts/data/initiation-tests.mjs', klass: 'InitiationTests' };
 const INITIATION = { module: '../scripts/data/initiation.mjs', klass: 'Initiation' };
 const GEASA = { module: '../scripts/data/geasa.mjs', klass: 'Geasa' };
 const MOVE_M = { module: '../scripts/data/movement.mjs', klass: 'Movement' };
@@ -6449,6 +6450,34 @@ export const MUTANTS = [
     ...INITIATION, method: 'multiplier',
     was:    'an ordeal that left the multiplier alone; MitS p.58: it lowers it by 0.5',
     impl:   ({ group = false } = {}) => (group ? 2 : 3),
+  },
+  {
+    id:     'initiation-meditation-passes-on-two',
+    suite:  'initiation-tests',
+    ...INITTESTS, method: 'meditation',
+    was:    'a meditation cycle that passed with a failed test; MitS p.61: all three or start over',
+    impl:   () => ({ base: 8, days: [8, 4, 3], passed: true, total: 15 }),
+  },
+  {
+    id:     'initiation-poor-lifestyle-ignores-wilderness',
+    suite:  'initiation-tests',
+    ...INITTESTS, method: 'poorLifestyle',
+    was:    'the +2 lifestyle penalty applied in the wilderness with Wilderness Survival 4+; MitS p.61',
+    impl:   rows => (rows ?? []).length > 0 && (rows ?? []).every(r => ['Street', 'Squatter'].includes(r.level)),
+  },
+  {
+    id:     'initiation-failed-attempt-retries-at-once',
+    suite:  'initiation-tests',
+    ...INITTESTS, method: 'attemptWarning',
+    was:    'no warning on a retry at the same grade; MitS p.69: a new grade first',
+    impl:   () => '',
+  },
+  {
+    id:     'initiation-invoking-spirit-price-single',
+    suite:  'initiation-tests',
+    ...INITTESTS, method: 'spiritKarma',
+    was:    'Invoking from a free spirit at single Karma; MitS p.70: double',
+    impl:   energy => Number(energy),
   },
   {
     id:     'initiation-signature-tn-ignores-failures',

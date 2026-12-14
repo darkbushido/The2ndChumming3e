@@ -81,6 +81,15 @@ function metamagicField() {
     area:  new StringField({ initial: '' }),   // adept centering skill area (MitS p.74, TODO 379)
   }), { initial: () => [] });
 }
+/** Failed tries at learning a metamagic technique · MitS p.69 (TODO 381): none again until a new grade, three is final. */
+function metamagicAttemptsField() {
+  return new ArrayField(new SchemaField({
+    key:      new StringField({ required: true, initial: '' }),
+    failures: new NumberField({ integer: true, initial: 0, min: 0 }),
+    grade:    new NumberField({ integer: true, initial: 0, min: 0 }),   // the grade held at the last failure
+    never:    new BooleanField({ initial: false }),
+  }), { initial: () => [] });
+}
 function initiationLogField() {
   return new ArrayField(new SchemaField({
     grade:  new NumberField({ integer: true, initial: 1, min: 0 }),
@@ -313,6 +322,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       geasa: geasaField(),
       powerGeasa: powerGeasaField(),
       metamagic: metamagicField(),
+      metamagicAttempts: metamagicAttemptsField(),
       initiationLog: initiationLogField(),
       strictureBreaches: strictureBreachesField(),
       signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -438,6 +448,7 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       geasa: geasaField(),
       powerGeasa: powerGeasaField(),
       metamagic: metamagicField(),
+      metamagicAttempts: metamagicAttemptsField(),
       initiationLog: initiationLogField(),
       strictureBreaches: strictureBreachesField(),
       signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),

@@ -34,11 +34,11 @@ check in TESTING.md §40), [#7](#7) (more test coverage), [#127](#127) (the main
 
 ## Contents
 
-**87 open.** 311 done — see [TODO-DONE.md](TODO-DONE.md).
+**88 open.** 312 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[381](#381) Roll the ordeals and the learning tests<br>[387](#387) Calendar drives astral projection and sunrise/sunset — remainder of [#371](TODO-DONE.md#371) (provisional number)<br>[389](#389) Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[396](#396) Giving up a geas for good (provisional number) — remainder of [#380](TODO-DONE.md#380)<br>[397](#397) The magician adept's Magical Power (provisional number) — remainder of [#380](TODO-DONE.md#380) |
+| 📕 Rules not implemented | [232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[282](#282) Vehicle weapons fire with no recoil<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[387](#387) Calendar drives astral projection and sunrise/sunset — remainder of [#371](TODO-DONE.md#371) (provisional number)<br>[389](#389) Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[396](#396) Giving up a geas for good (provisional number) — remainder of [#380](TODO-DONE.md#380)<br>[397](#397) The magician adept's Magical Power (provisional number) — remainder of [#380](TODO-DONE.md#380)<br>[399](#399) The thesis ordeal's formula test — remainder of 381 (provisional number)<br>[400](#400) Learning a metamagic technique by astral quest — remainder of 381 (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
 | 🖥 Matrix | [130](#130) Store implant names plainly, with the rating only in the field<br>[184](#184) Adept powers: a meditating figure with an aura<br>[187](#187) Gear descriptions — paraphrased from the books<br>[307](#307) A visual host map — Defragged first, then Orthodox<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[327](#327) Import one real generator export per metatype |
@@ -139,14 +139,6 @@ Unit tests, source checks and mutants are green; no live client was available. W
 Quick Draw two, matched blades, Equip = in hand) and run `tests/e2e/action-ledger.spec.mjs` and `accessories.spec.mjs`. Needs the
 0.10.0 migration to have run (a world already on it: re-run through the GM's Migrate button). Add a Playwright step for Fire both.
 
-## 381. Roll the ordeals and the learning tests — **split from 228, 2026-12-11**
-
-TODO 228 leaves the tests to the table. **MitS pp.60-61, 69-70:** the meditation ordeal's three tests (Charisma vs
-Strength, Intelligence vs Quickness, Willpower vs Body; grade × 4 days ÷ successes; +2 on a Squatter/Street lifestyle),
-the astral quest's failure preparation time (Willpower vs the grade, 10 days ÷ successes), the astral signature Magic
-Test (Karma dice only), and the teacher's Magic Test (TN 8 − teacher grade; 14 days ÷ successes; fee grade × 1,000¥ a
-day). `Initiation.teachTN`, `teachDays`, `teachFee`, `signatureTN` already hold the numbers.
-
 ## 387. Calendar drives astral projection and sunrise/sunset — remainder of [#371](TODO-DONE.md#371) (provisional number)
 
 The world date (TODO 318) merged beside TODO 371, which counts hours projected with a button and sends nature
@@ -180,6 +172,18 @@ new geas.
 losses come off it first (at 0, Magical Skills are lost for good); a geas on it, broken, bars every Magical Skill
 (the sheet only notes this); a power focus adds Magic for Magical Skills only. None of the effective-Magic part is
 modelled (MitS p.23 has no text layer — read it as a page image).
+
+## 399. The thesis ordeal's formula test — remainder of 381 (provisional number) — **filed 2026-12-13**
+
+**MitS p.61:** a thesis is a spell formula of Rating 6, written with the character's highest Active Magical Skill in a
+base 30 days (spell design, p.47 on). TODO 381 rolls the other initiation tests; this one needs the design test.
+
+## 400. Learning a metamagic technique by astral quest — remainder of 381 (provisional number) — **filed 2026-12-13**
+
+**MitS p.70:** the Quest Rating equals the techniques already known (the book adds "minimum Target Number of 2"), the
+quest takes that many days, and success teaches the technique (a failure counts like any learning test, p.69). The
+quest itself (p.92) stays at the table; offer the rating and days and record the result. `Initiation.questRating`
+returns at least 1, not 2 — check which the book means when this is built.
 
 ### 🪄 Spells & drugs
 

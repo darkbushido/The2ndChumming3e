@@ -4636,3 +4636,18 @@ Setup: a scene with a mage and **two unlinked tokens of one NPC** (same sidebar 
 - [ ] Without the Off-Hand skill: dice + half Quickness, +4 on the attack TN, Pool max 0, typed pool dice are refused back to 0 with a note. With Ambidexterity 6: half the knife's ordinary skill, no +4.
 - [ ] Two spurs: the dialog shows the matched-blade box; picking a second weapon unticks and greys it, "— one weapon —" ticks it again.
 - [ ] The defender holding two blades gets no off-hand dice.
+
+## 144. 🎲 Initiation tests — ordeals and learning (TODO 381 — MitS pp.58-61, 69-70; needs a FULL Foundry restart: `metamagicAttempts` is new)
+
+One Awakened PC (a mage with Karma Pool, a Street lifestyle on 💴 Upkeep, some nuyen), played from the player's client.
+
+- [ ] Magic tab → **🎲 Initiation tests…**: picking each test shows only its own rows; the info lines give the dice and TN. With the Street lifestyle the **Squatter or Street** box is ticked and the meditation TNs are Attribute + 2; ticking the wilderness box takes the 2 off.
+- [ ] **Meditation**: three rolls one after another; a TN 7+ roll with a 6 shows **💥** and the next test waits for the click. The card gives each test's days and the total, or says the cycle starts over.
+- [ ] **Quest preparation**: card says 10 ÷ successes days (rounded up), or that the book gives no time.
+- [ ] **Signature** with 1 success: card offers **Record the failed attempt** → the Magic tab shows the +1. The button is dead afterwards on every client, and after F5.
+- [ ] **Learn** (initiate teacher grade 3, not my group), success: **Record the technique** adds it to Metamagic; **Pay** takes 3 × 1,000¥ × days, with a ledger line whose ↺ returns it.
+- [ ] **Learn**, failure: **Record the failure**; reopening the window on the same technique warns (new grade first) but still rolls.
+- [ ] **Free spirit** teacher: rating reads Spirit Energy, the Karma price prefills (double for Invoking) and **Pay … Karma** takes Good Karma.
+- [ ] **🍀 dice**: 2 extra dice charge 3 Karma Pool and are added to the roll.
+- [ ] **✦ Initiate** → Learn a technique → *Not yet*: grade and Magic rise, no technique is added.
+- [ ] A second player (not the owner) sees the card's buttons disabled.

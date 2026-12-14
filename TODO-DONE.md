@@ -11313,6 +11313,14 @@ warning; every distinct geas counts toward Willpower; a magician adept's Magic s
 Checked against MitS pp.24, 33 and SR3 p.168 (PDF = printed + 2). Not checked in a live Foundry (TESTING §141).
 Left out: 396, 397.
 
+## 381. ✅ Roll the ordeals and the learning tests — **split from 228, 2026-12-11** — **DONE 2026-12-13** (commit 0971dd8c)
+
+TODO 228 leaves the tests to the table. **MitS pp.60-61, 69-70:** the meditation ordeal's three tests (Charisma vs
+Strength, Intelligence vs Quickness, Willpower vs Body; grade × 4 days ÷ successes; +2 on a Squatter/Street lifestyle),
+the astral quest's failure preparation time (Willpower vs the grade, 10 days ÷ successes), the astral signature Magic
+Test (Karma dice only), and the teacher's Magic Test (TN 8 − teacher grade; 14 days ÷ successes; fee grade × 1,000¥ a
+day). `Initiation.teachTN`, `teachDays`, `teachFee`, `signatureTN` already hold the numbers.
+
 ## 395. Casting at an unlinked token reads the wrong target TN — found building 379 (provisional number) — **filed 2026-12-12** ✅ fc382358
 
 `SR3EItem.rollSpell` keys `targetTNs` (and 379's shielding TN) by `t.id`, but `_postWaveCard` looks them up by `actorRef`
