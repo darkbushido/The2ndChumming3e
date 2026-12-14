@@ -11236,6 +11236,27 @@ test lists them. Live look: TESTING §123.
 
 **2026-12-08:** all 169 re-rendered to their footprint's shape (9d90fa18); the exemption list is empty.
 
+## 363. The Sling Shot is thrown away when fired (provisional number) — **found in TODO 342** ✅ `2a27e960`
+
+**Group:** 🔴 Confirmed bugs, still open · **Systems:** ranged, gear
+
+The packs give Sling Shot the shuriken's category `SH`, which is in `SR3E.thrownCategories`, so `_isConsumable` treats the
+sling itself as the thing thrown: with ammunition tracked its quantity falls, and an empty one cannot be fired.
+
+Fixed in code (`ThrownWeapons.isConsumed`): a sling is never used up. The pack category stays `SH` — CC p.13 gives the
+slingshot the shuriken's range — so no pack change and no migration.
+
+## 364. A grenade blast does not reduce its damage against vehicles (provisional number) — **found in TODO 233** ✅ `2a27e960`
+
+**Group:** 🔴 Confirmed bugs, still open · **Systems:** ranged, vehicles, damage
+
+**SR3 p.149:** *"Grenades and other explosives face the same Damage Level reduction"* — half Power, a Level down — as
+weapons fired at a vehicle. The blast resolution applies it to rockets and missiles only (`Rocket.targetCode`); a
+grenade or mini-grenade still hits a vehicle with its full code.
+
+Every blast now takes `Rocket.targetCode`, and a code left at Light is named on the card as no effect. p.149 names only
+the Damage Level for grenades; the Power halving rests on p.150, which treats high explosives as normal weapons.
+
 ## 370. Spellcasting gaps — remainder of [#176](#176) (provisional number) — ✅ closed on branch `claude/wonderful-mendeleev-cb1308`
 
 Several spells in one action (+2 Drain each); Spell Defense subjects and range (today declared per turn in
