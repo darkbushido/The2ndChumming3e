@@ -9,6 +9,8 @@ const drive = (what, def, page) =>
   `Operating ${what}. Rolled for driving, handling and crash tests. Reaction; specialise by vehicle type or Remote Operations. Defaults to ${def}. (SR3 p.${page})`;
 const gun = (what, attr, page, extra = '') =>
   `${what} Rolled for attack tests. ${attr}; specialise by weapon type.${extra} (SR3 p.${page})`;
+const offHand = (weapon, attr) =>
+  `A second ${weapon} in the off hand: half its dice, rounded down, join the primary weapon’s attack. ${attr}; specialise by weapon type. (CC p.96)`;
 const ma = what =>
   `Martial art, replacing Unarmed Combat: ${what} Rolled for melee attack and defence (Combat Pool). Strength; no specialisations; maneuvers are bought separately. (CC p.86-92)`;
 const rig = what => `Operating ${what}. Reaction; specialise by vehicle type or Remote Operations. (R3 p.24)`;
@@ -44,6 +46,10 @@ export const SKILL_TEXT = {
     'Unarmed Combat':    `Fighting bare-handed. Rolled for melee attack and defence. Strength; Subduing, a martial technique or a body part. (SR3 p.86)`,
     'Underwater Combat': `Fighting underwater. Strength; Unarmed Attack or Armed Attack. (SR3 p.86)`,
     'Whips':             gun('Whips and anything used as one.', 'Quickness', 86),
+    'Off-Hand Clubs': offHand('club', 'Strength'),
+    'Off-Hand Cyber-Implant Combat': offHand('cyber-implant weapon', 'Strength'),
+    'Off-Hand Edged Weapons': offHand('edged weapon', 'Strength'),
+    'Off-Hand Whips': offHand('whip', 'Quickness'),
   },
   'Physical skills': {
     'Athletics':   `Hard physical activity: running, climbing, jumping, lifting, swimming, escaping. Body; specialise in one of those or a sport. (SR3 p.87)`,

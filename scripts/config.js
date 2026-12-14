@@ -20,6 +20,11 @@ export const SR3ESkills = {
     { name: "Clubs",                linkedAttribute: "strength",      specializations: ["weapon->"] },
     { name: "Whips",                linkedAttribute: "quickness",     specializations: ["weapon->"] },
     { name: "Edged Weapons",        linkedAttribute: "strength",      specializations: ["weapon->"] },
+    // Two-Weapon Melee · CC pp.96, 105 (TODO 375): half their dice join the primary weapon's skill.
+    { name: "Off-Hand Clubs",                linkedAttribute: "strength",  specializations: ["weapon->"] },
+    { name: "Off-Hand Cyber-Implant Combat", linkedAttribute: "strength",  specializations: ["weapon->"] },
+    { name: "Off-Hand Edged Weapons",        linkedAttribute: "strength",  specializations: ["weapon->"] },
+    { name: "Off-Hand Whips",                linkedAttribute: "quickness", specializations: ["weapon->"] },
     { name: "Pole Arms",            linkedAttribute: "strength",      specializations: ["weapon->"] },
     { name: "Throwing Weapons",     linkedAttribute: "strength",      specializations: ["Darts", "Grenades", "Shuriken", "Knives"] },
     { name: "Projectile Weapons",   linkedAttribute: "strength",      specializations: ["Bows", "Crossbows"] },

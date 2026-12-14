@@ -531,7 +531,7 @@ export const GearRules = {
  *
  * A laser sight ticked with a smartlink-system row counts nothing — only the better one counts (SR3 p.281; the window
  * unticks one, `exclusiveGear`, and this holds for any other caller too).
- * @param {object} state  key → true, or an integer count for `per:true` rows
+ * @param {object} state  key → true, or an integer count for `per:true` rows; `secondFirearmTN` overrides that row
  * @returns {number}
  */
 export function sumModifiers(state = {}) {
@@ -550,7 +550,9 @@ export function sumModifiers(state = {}) {
     if (!v || m.mod == null) continue;
     if (m.key === 'laserSight' && SMART_ROWS.some(k => state[k])) continue;
     if (SMART_ROWS.includes(m.key) && m !== smartBest) continue;
-    total += m.per ? m.mod * (Number(v) || 0) : m.mod;
+    // Ambidexterity (CC p.96) can make the second-firearm row worth less than its printed +2 — the caller's figure.
+    const mod = m.key === 'secondFirearm' ? (state.secondFirearmTN ?? m.mod) : m.mod;
+    total += m.per ? m.mod * (Number(v) || 0) : mod;
   }
   return total;
 }

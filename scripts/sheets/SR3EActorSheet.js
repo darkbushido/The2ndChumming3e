@@ -3866,7 +3866,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const gm = game.user.isGM;
     return `<div class="sr-hands-line${u.over ? ' is-over' : ''}" title="In hand = readied (✋). SR3 p.112: only pistol- or SMG-class guns one in each hand.">
       ✋ In hand: <strong>${u.used}</strong> of ${u.have} hands — ${held}${u.over ? ' — more than the character has; put something away' : ''}
-      <span class="sr-hands-extra">extra hands <input type="number" ${gm ? 'name="system.extraHands"' : 'disabled'} value="${actor.system.extraHands ?? 0}" min="0" max="4" style="width:36px" title="Extra cyber-limbs — the GM's call"/></span>
+      <span class="sr-hands-extra">extra hands <input type="number" ${gm ? 'name="system.extraHands"' : 'disabled'} value="${actor.system.extraHands ?? 0}" min="0" max="4" style="width:36px" title="Extra cyber-limbs — the GM's call"/>
+      ${game.sr3e.SR3ESourceBooks?.optionalRuleAllowed('cc') ? `Ambidexterity <input type="number" ${gm ? 'name="system.ambidexterity"' : 'disabled'} value="${actor.system.ambidexterity ?? 0}" min="0" max="8" step="2" style="width:36px" title="The Ambidexterity Edge: 0, 2, 4, 6 or 8 points (CC p.96) — the GM's call"/>` : ''}</span>
     </div>`;
   }
 

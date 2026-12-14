@@ -97,6 +97,16 @@ export const Hands = {
   },
 
   /**
+   * The other gun's modes that may be fired with `mode`. With the Cannon Companion rules (p.94), those of the same
+   * action type — so full auto pairs with full auto, one Complex Action. Without them (core p.106), never full auto.
+   */
+  pairModes(mode, partnerModes, cc) {
+    const list = [...(partnerModes ?? [])];
+    if (cc) return list.filter(m => Hands.sameActionType(mode, m));
+    return String(mode ?? '').toUpperCase() === 'FA' ? [] : list.filter(m => String(m).toUpperCase() !== 'FA');
+  },
+
+  /**
    * One gun's recoil Target Number with the other gun's added · p.112: "any uncompensated recoil modifiers applicable
    * to one weapon also apply to the other weapon." `own` is this gun's `recoilTN` (rounds already fired this phase
    * and its own rounds, less ITS compensation); `otherFresh` is the OTHER gun's `recoilTN` for this action's rounds

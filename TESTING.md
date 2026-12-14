@@ -4619,3 +4619,13 @@ Two clients (a player mage and the GM). Give the mage grade 3 and the techniques
 - [ ] Option **Shed a geas** on an adept lists only lost-point geasa; after it, the power costs the same and works, Magic base +1. The ledger's ↺ brings the geas back on the power.
 - [ ] Magician adept (an adept with **Magical Power**): initiation offers "Gain an extra Power Point" and every technique; learning one raises Magic but not the Power Point total ("(1 traded)"), the Power Point option raises both.
 - [ ] Spend Karma on a magician adept: the Power Point row names MitS p.24 and asks before buying. A plain adept sees no warning.
+
+## 142. ⚔⚔ Two weapons, the Cannon Companion rules (TODO 375 — CC pp.94-96; needs a FULL Foundry restart and `npm run packs:install`: `ambidexterity` is a new actor field, four Off-Hand skills are new pack entries; turn the `cc` source book ON)
+- [ ] Weapons tab, hands line: with `cc` on there is an **Ambidexterity** box (GM only, 0-8); with `cc` off it is gone, and none of the steps below applies (two guns behave as §40).
+- [ ] Two ready pistols, **Fire both**, Ambidexterity 0 → the GM window shows "Using a second firearm +2" on each. At 2: +1 on the first gun, +2 on the second; at 4: +1 and +1; at 6: 0 and +1; at 8: 0 and 0 (the note says Ambidexterity applied).
+- [ ] Two full-auto guns (SMGs): choose FA on one → the other's list shows only FA and a rounds box; Confirm → one **Complex** action in the ledger, two attack tests, each with the other's recoil added. Choose SA → the other offers SA/BF only.
+- [ ] A gun with an imaging scope (or a shooter with Vision Magnification) at Long range, **Fire both** → the range box stays at Long with "🔭 … no magnification with a gun in each hand"; untick Fire both → it shifts as before.
+- [ ] Drag **Off-Hand Edged Weapons** from the Skills compendium (rating 4). Ready a katana and a knife, attack with the katana → the called-shot dialog offers **Two weapons** (Knife; a pole arm or fists are not listed). Choose it → the card reads "Katana + Knife", skill dice +2, "half the Off-Hand skill", Pool max = the Edged Weapons rating, damage and Reach the katana's.
+- [ ] Without the Off-Hand skill: dice + half Quickness, +4 on the attack TN, Pool max 0, typed pool dice are refused back to 0 with a note. With Ambidexterity 6: half the knife's ordinary skill, no +4.
+- [ ] Two spurs: the dialog shows the matched-blade box; picking a second weapon unticks and greys it, "— one weapon —" ticks it again.
+- [ ] The defender holding two blades gets no off-hand dice.

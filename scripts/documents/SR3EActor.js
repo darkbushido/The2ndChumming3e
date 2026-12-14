@@ -6967,6 +6967,15 @@ _prepareCharacter(sys, attr) {
         _parts.push({ n: info.bonusDice, what: 'augmentation', sign: '+',
                       note: 'source unrecorded — likely an item edited by hand' });
       }
+      // The off hand (CC p.96, TODO 375) — attacker only.
+      if (info?.twoWeapon) {
+        _parts.push({ n: info.twoWeapon.dice, what: `${foundry.utils.escapeHTML(info.twoWeapon.name)} (off hand)`, sign: '+', note: {
+          offhand:       'half the Off-Hand skill (CC p.96)',
+          ambidexterity: 'half the weapon skill — Ambidexterity (CC p.96)',
+          quickness:     'half Quickness: no Off-Hand skill, +4 TN, no Combat Pool (CC p.96)',
+        }[info.twoWeapon.source] });
+      }
+
       // ⚠ Rendered even when there is only ONE component. Gating on `length > 1` hid it in
       // exactly the case that prompts the question — "why is this 12?" is asked most often
       // when the 12 is all skill rating and nothing on the card says so.
@@ -7010,7 +7019,7 @@ _prepareCharacter(sys, attr) {
       const tnCalc    = [
         '4',
         reach > 0 ? ` −${reach} reach` : '',
-        (info?.isDefault && info?.defaultTnMod) ? ` +${info.defaultTnMod} defaulting` : '',
+        ((info?.isDefault || info?.twoWeapon) && info?.defaultTnMod) ? ` +${info.defaultTnMod} defaulting` : '',
       ].join('');
       // ── The reach election (p.121) — the LONGER-REACH fighter's call, not the GM's ──
       //
@@ -7049,7 +7058,7 @@ _prepareCharacter(sys, attr) {
               : `${info?.skillName ?? 'Unknown skill'}${info?.specName ? '' : ` (${info?.skillRating ?? '?'})`}`}
           </div>
           ${specLine}
-          <div class="sr-melee-weapon">${weaponName}
+          <div class="sr-melee-weapon">${weaponName}${info?.twoWeapon ? ` + ${foundry.utils.escapeHTML(info.twoWeapon.name)}` : ''}
             ${reach > 0 ? (() => {
               const nat = (role === 'attacker' ? ctx.atkNaturalReach : ctx.defNaturalReach) ?? 0;
               return `<span class="sr-melee-reach"${nat > 0 ? ' title="Includes troll natural Reach (SR3 p.121)"' : ''}>`
@@ -7257,7 +7266,12 @@ _prepareCharacter(sys, attr) {
     const sub = SR3EActor.meleeSubmissions(btn);
     const f   = (role, cls) => SR3EActor.cornerField(sub, role, cls, card);
 
-    const atkCombatPool = parseInt(f('attacker', 'sr-melee-atk-pool')) || 0;
+    let   atkCombatPool = parseInt(f('attacker', 'sr-melee-atk-pool')) || 0;
+    // Two weapons (CC p.96): Combat Pool is capped by the primary skill, and none at all with a defaulted off hand.
+    if (ctx.atkInfo?.twoWeapon && atkCombatPool > (ctx.atkInfo.availPool ?? 0)) {
+      ui.notifications.info(`Two weapons: ${ctx.atkInfo.availPool ?? 0} Combat Pool dice is the most this attack can take (CC p.96).`);
+      atkCombatPool = ctx.atkInfo.availPool ?? 0;
+    }
     let   defCombatPool = parseInt(f('defender', 'sr-melee-def-pool')) || 0;
 
     // ── Full Defense stage 1: skill dice ONLY ────────────────────────────────────
