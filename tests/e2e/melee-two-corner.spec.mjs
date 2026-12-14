@@ -31,38 +31,34 @@ import { test, expect } from './fixtures.mjs';
 import {
   fireAndForget, answerDialog, selectTarget, arrangeActor,
   setCardField, clickCardButton, newestCardId, CHAT_LOG, actedLedger, actorState,
-  resetPools, clearChatAll,
+  clearChatAll, closeDialogs,
 } from './foundry.mjs';
+import { ATTACKER, DEFENDER, createFighters, removeFighters } from './melee-actors.mjs';
 
 // Player-vs-player on purpose. Both corners belong to DIFFERENT humans, which is the case
 // the old code got wrong (one client supplied both) and the case a GM-vs-NPC test cannot
 // exercise, since the GM is the decider for every actor and sees every corner unlocked.
 //
-// Ownership in the test world: SWAT -> Gamemaster + Player2, Troll -> Gamemaster + Player3.
+// The fighters are built by `melee-actors.mjs`, owned by Player2 (attacker) and Player3 (defender).
 // Using the two players also leaves the maintainer's own GM session alone — Foundry refuses
 // a second connection for an already-joined user, so a test that wanted Gamemaster would
 // require them to log out first.
-const ATTACKER = 'SWAT Team Member';    // Player2
-const DEFENDER = 'Troll Street Dealer'; // Player3
-
 test.describe('melee two-corner card', () => {
   // Sessions come from worker-scoped fixtures, which Playwright tears down even when a
   // test fails — a leaked context keeps its Foundry session and blocks every later run
   // with "already connected in another window".
   // ARRANGE the log, do not merely tidy it afterwards: a run that dies part-way never
   // reaches cleanup, so the next one would start on the wreckage.
+  let fighters = [];
+
   test.beforeEach(async ({ janitor }) => {
     await clearChatAll(janitor.page);
+    fighters = await createFighters(janitor.page);
   });
 
   test.afterEach(async ({ player2, player3, janitor }) => {
-    // The world is persistent — put back anything the test spent.
-    //
-    // ⚠ Each side resets its OWN actor. A player cannot update an actor they do not own,
-    // and the failure surfaces as a permission error thrown from inside Foundry's server
-    // backend with a wall of minified stack — it reads as a Foundry bug, not a test bug.
-    await resetPools(player2.page, ATTACKER);
-    await resetPools(player3.page, DEFENDER);
+    await closeDialogs(player2.page, player3.page, janitor.page);
+    await removeFighters(janitor.page, fighters);
     await clearChatAll(janitor.page);
   });
 

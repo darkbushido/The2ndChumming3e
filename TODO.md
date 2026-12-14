@@ -34,11 +34,10 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**89 open.** 323 done — see [TODO-DONE.md](TODO-DONE.md).
+**87 open.** 325 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 🔴 Confirmed bugs, still open | [350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number) |
 | 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[389](#389) Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[392](#392) Anchoring and anchor foci — split from 379 (provisional number)<br>[393](#393) Possessing — split from 379 (provisional number)<br>[394](#394) Metamagic extras — remainder of 379 (provisional number)<br>[396](#396) Giving up a geas for good (provisional number) — remainder of [#380](TODO-DONE.md#380)<br>[397](#397) The magician adept's Magical Power (provisional number) — remainder of [#380](TODO-DONE.md#380)<br>[399](#399) The thesis ordeal's formula test — remainder of 381 (provisional number)<br>[400](#400) Learning a metamagic technique by astral quest — remainder of 381 (provisional number)<br>[401](#401) Learning spells: what #382 left — the live pass and two bonuses (provisional number) — remainder of [#382](TODO-DONE.md#382)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[406](#406) A spell against a vehicle: the cast TN and area spells are not p.150's (provisional number) — found building [#386](TODO-DONE.md#386)<br>[407](#407) An elemental spell against a vehicle is not reduced (provisional number) — found building [#386](TODO-DONE.md#386)<br>[408](#408) A mana spell on an astral barrier or focus is not resisted with its Force (provisional number) — found building [#386](TODO-DONE.md#386)<br>[411](#411) The Sling Shot rolls Throwing Weapons; the book lists it with the projectile weapons (provisional number)<br>[412](#412) A fallen wall takes its Barrier Rating off a vehicle's already-halved blast Power (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[387](#387) Calendar drives astral projection and sunrise/sunset — remainder of [#371](TODO-DONE.md#371) (provisional number) |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
@@ -49,30 +48,6 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[327](#327) Import one real generator export per metatype |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[130](#130) Store implant names plainly, with the rating only in the field<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
-
-### 🔴 Confirmed bugs, still open
-
-## 350. The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number) — **found in the TODO 340 fixes round, 2026-12-04**
-
-**Group:** 🔴 Confirmed bugs, still open · **Systems:** e2e, initiative
-
-Every test in `tests/e2e/action-ledger.spec.mjs` passed at `18cf7d8e`. At `9357af11` and `00fbbbde` (main `c58b7125` plus the TODO 340 fix) three of the eight tests failed in each run, and a different three each time. Every failure was the same: the ledger recorded no charge (Simple or Complex = 0), and once a Manabolt was charged to the Mark instead of the Shooter.
-In the same runs Player2's page threw `Cannot use 'in' operator to search for 'turn' in undefined` several times. The `updateCombat` hooks in `scripts/sr3e.js` (`'turn' in changed`) are the candidates, but nothing in 08ce8569..c58b7125 touches them.
-Next: run the spec at `c58b7125` itself, capture Player2's stack, and if main fails too, bisect the merged branches.
-
-**Found (live, 2026-12-04):** main `c58b7125` without the 340 fix fails the same way (4 of 8), so this is not the 340 fix.
-- The `'in'` error is Foundry core's own: `CombatTracker._onRender` (foundry.mjs:139662) runs `"turn" in data` on a `renderData.find(...)` that finds nothing. That happens when the combat being updated is not the one this client views.
-- The same view mismatch drops charges: `SR3EActionLedger.activeFor` looked only at `game.combat`, so a player viewing another combat had their actions silently uncharged.
-- Fix on `claude/fix-reload-340`: with no combat given, `activeFor` tries every started combat, the viewed one first. Unit test in `action-economy`; mutant `ledger-only-viewed-combat`.
-- The leftover in the world now is combat `3OwBCAfZoJ9b0FeM` on "Low garage / chop shop · seed 1 · zone C": active, started, two Unknown Combatants, created 2026-12-04 00:46 local. It came from this spec's `--last-failed` rerun, which was force-killed, so its `afterAll` never deleted the combat. It did not exist during the first failing run, which must have met a different leftover (unconfirmed). Left in place for the maintainer; cleanup is [#351](#351).
-- Live at `3d2f1d5f`, with that leftover still in the world: all 8 tests pass (16 min). Foundry's tracker `'in'` error still prints, which is harmless.
-
-## 351. e2e specs leave a started combat behind when a run is killed (provisional number) — **found in the TODO 350 slot, 2026-12-04**
-
-**Group:** 🔴 Confirmed bugs, still open · **Systems:** e2e
-
-`action-ledger.spec.mjs` and `end-turn.spec.mjs` create an active, started combat and delete it only in `afterAll`. A killed or timed-out run leaves the combat behind. Its combatants point at swept `__TEST` actors, and it becomes every client's `game.combat`. Before #350's fix this silently swallowed later runs' charges.
-Leftover now: `3OwBCAfZoJ9b0FeM` (see #350). Fix: each spec's `beforeAll` deletes combats whose combatants are all missing or `__TEST` actors, and creates its own combat with `active: true` so the next spec doesn't inherit someone else's view. Then delete the leftover.
 
 ### 📕 Rules not implemented
 
