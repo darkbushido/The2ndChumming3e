@@ -5286,6 +5286,46 @@ export const MUTANTS = [
     impl:   function () { return []; },
   },
   {
+    id:     'spell-defense-through-a-ward',
+    suite:  'spell-gaps',
+    module: '../scripts/data/spell-defense.mjs', klass: 'SpellDefense', method: 'crossesWard',
+    was:    'Spell Defense reached through a ward standing between mage and subject (MitS p.83; TODO 386)',
+    impl:   function () { return false; },
+  },
+  {
+    id:     'spell-defense-own-ward-blocks',
+    suite:  'spell-gaps',
+    module: '../scripts/data/spell-defense.mjs', klass: 'SpellDefense', method: 'throughBarrier',
+    was:    'a ward\'s creator was stopped by their own ward (SR3 p.174; TODO 386)',
+    impl:   function ({ from, to, wards }) { return !!from && !!to && (wards ?? []).length > 0; },
+  },
+  {
+    id:     'spell-defense-own-ward-has-a-range',
+    suite:  'spell-gaps',
+    module: '../scripts/data/spell-defense.mjs', klass: 'SpellDefense', method: 'problems',
+    was:    'the creator of a ward was warned about range — they defend it "no matter where" (SR3 p.176; TODO 386)',
+    impl:   function ({ distance, magic, throughBarrier }) {
+      const out = [];
+      if (distance !== null && distance !== undefined && distance > magic * 100) out.push('range');
+      if (throughBarrier) out.push('through a barrier');
+      return out;
+    },
+  },
+  {
+    id:     'vehicle-combat-spell-no-damage',
+    suite:  'spell-gaps',
+    module: '../scripts/data/vehicle-spell.mjs', klass: 'VehicleSpell', method: 'damages',
+    was:    'a Power Bolt on a vehicle printed an effect line and no damage — Spell Defense protected nothing (SR3 p.150; TODO 386)',
+    impl:   function () { return false; },
+  },
+  {
+    id:     'vehicle-combat-spell-ignores-armour',
+    suite:  'spell-gaps',
+    module: '../scripts/data/vehicle-spell.mjs', klass: 'VehicleSpell', method: 'warnings',
+    was:    'no warning when Armor is at least the combat spell\'s Force, or for a mana spell (SR3 p.150; TODO 386)',
+    impl:   function () { return []; },
+  },
+  {
     id:     'spell-pool-uncapped-on-sorcery',
     suite:  'spell-audit',
     module: '../scripts/data/spell-pool-cap.mjs', klass: 'SpellPoolCap', method: 'sorceryTest',

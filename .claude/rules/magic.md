@@ -168,6 +168,14 @@ subtypes (`Control` / `Elemental` / `Telekinetic` / `Transformation`).
   ⚠ **touch and personal ranges never ask** (SR3 p.183, `SR3EItem.spellTakesGMWindow(range)`). The GM's difference moves
   `tn` and every `targetTNs` entry alike; wounds and sustaining stay `rollPool`'s.
 
+**Spell Defense: vehicles and wards** (TODO 386). A vehicle can be a subject, and the defense dice are its only
+resistance (SR3 p.150): a **Combat** spell on a vehicle skips the Resist card — `_vehicleSpellHit` stages the net
+successes and offers Assign Damage (`scripts/data/vehicle-spell.mjs`, ⚠ Armor ≥ Force, ⚠ mana spell; warned, never
+withheld). A ward's creator defends it from anywhere (p.176 — no range, plane or barrier warning; the maintainer:
+that beats MitS p.83). Otherwise a ward crossing the straight line mage → subject warns "through a barrier" (MitS
+p.83, `SpellDefense.crossesWard`; also on shielding rows); its creator is unaffected (p.174). Circles, lodges and
+foci are not modelled as barriers or subjects.
+
 **Several spells in one action** (SR3 p.181, TODO 370; `scripts/data/multi-cast.mjs`, `SR3EItem.castSeveral`, Magic tab
 🔮 *Cast several*): a planner splits the Sorcery dice (≥1 each, at most Sorcery-rating spells — warned, never refused);
 each spell then runs through `rollSpell` with `options.multi` (one action charge, sustaining read once). **+2 Drain TN

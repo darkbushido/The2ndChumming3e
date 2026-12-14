@@ -1823,6 +1823,28 @@ shielding foci as items (p.45); great form spirit bonuses and watcher/ally exclu
 the barrier test on a quickened spell (p.83); Sacrificing (pp.133-134) as a technique; masking wards (p.89) and masking shown on
 assensing results; applying the casting's Centering successes to quickening's second Drain test (p.78); the 379 live pass (TESTING §138 — Foundry was not used when it was built).
 
+## 510. A spell against a vehicle: the cast TN and area spells are not p.150's (provisional number) — found building [#386](TODO-DONE.md#386) — **filed 2026-12-14**
+
+**SR3 p.150:** the TN is **8 + Body + ½ Armor** (round down; elemental manipulations use the ranged base 4). The cast uses the Object
+Resistance row alone (default 8). An area spell also affects a vehicle, its passengers and cargo; `_actorsInRadius` leaves vehicles out.
+Mana spells do nothing to vehicles (today only the damage line warns).
+
+## 511. An elemental spell against a vehicle is not reduced (provisional number) — found building [#386](TODO-DONE.md#386) — **filed 2026-12-14**
+
+**SR3 p.150:** a normal weapon against the vehicle — Damage Level down one, Power halved and then less Armor, no effect at or under Armor.
+The spell's dodge/soak path does none of it. ⚠ The same page says vehicles get no Damage Resistance Test against spells, and p.149 gives
+one against weapons — which applies to an elemental is the maintainer's call.
+
+## 512. A mana spell on an astral barrier or focus is not resisted with its Force (provisional number) — found building [#386](TODO-DONE.md#386) — **filed 2026-12-14**
+
+**SR3 p.176:** the object resists with its Force; Deadly destroys it, L/M/S take 1 Force, recovered after an undamaged Combat Turn. A
+ward targeted by a spell today gets the ordinary Resist card on an attribute it does not have. A focus cannot be targeted at all, so
+its bonder cannot defend it either; circles and lodges are not modelled as barriers (MitS p.83 warnings read wards only).
+
+## 513. TODO 386's live pass — Foundry was not used when it was built (provisional number) — **filed 2026-12-14**
+
+Unit tests, source checks and mutants are green. Walk TESTING §143.
+
 ### 📌 Notes & parked
 
 ### 📌 Notes & parked

@@ -7,6 +7,13 @@
  *
  * The maintainer's rulings (TODO 370): a mage who is not protecting the target (or is out of range / on another
  * plane) is still offered, marked with the reason; defense successes come off only the protected targets' counts.
+ *
+ * TODO 386:
+ * - A ward's creator may add Spell Defense dice to defend it "no matter where he is" (SR3 p.176) — no range,
+ *   plane or barrier warning then (the maintainer: the specific rule beats MitS p.83).
+ * - "Ranged critter powers, spell defense, shielding and any other use of a Magical Skill will not work through a
+ *   barrier" (MitS p.83). The maintainer: warn when the straight line from mage to subject crosses a ward's edge.
+ *   A ward's creator is unaffected by it (SR3 p.174), and a ward is not a barrier to defending itself.
  */
 export const SpellDefense = {
   maxSubjects(sorceryRating) {
@@ -30,12 +37,42 @@ export const SpellDefense = {
     return SpellDefense.planes(a).some(p => other.includes(p));
   },
 
-  /** Why this subject cannot be protected by this mage, as short strings ([] = fine). An unknown distance passes. */
-  problems({ magic, distance = null, mode = '', subjectMode = '' }) {
+  /**
+   * Does the straight line `from` → `to` cross the edge of a circular ward? Points and radius share one unit
+   * (canvas pixels). Both inside never crosses; both outside crosses when the line passes through the circle.
+   */
+  crossesWard(from, to, center, radius) {
+    if (!(radius > 0)) return false;
+    const inside = p => Math.hypot(p.x - center.x, p.y - center.y) < radius;
+    const a = inside(from), b = inside(to);
+    if (a || b) return a !== b;
+    const dx = to.x - from.x, dy = to.y - from.y;
+    const len2 = dx * dx + dy * dy;
+    const k = len2 ? Math.max(0, Math.min(1, ((center.x - from.x) * dx + (center.y - from.y) * dy) / len2)) : 0;
+    return inside({ x: from.x + k * dx, y: from.y + k * dy });
+  },
+
+  /**
+   * MitS p.83: is there a ward between them? `wards` = `{ ref, creatorRef, center, radius }`. The mage's own
+   * wards never block (SR3 p.174), and neither does the ward being defended.
+   */
+  throughBarrier({ from, to, wards, mageRef, subjectRef }) {
+    if (!from || !to) return false;
+    return (wards ?? []).some(w => w.creatorRef !== mageRef && w.ref !== subjectRef
+      && SpellDefense.crossesWard(from, to, w.center, w.radius));
+  },
+
+  /**
+   * Why this subject cannot be protected by this mage, as short strings ([] = fine). An unknown distance passes.
+   * `isWard` — a ward is dual-natured (MitS p.83), so any plane reaches it; `ownWard` — the mage made it (p.176).
+   */
+  problems({ magic, distance = null, mode = '', subjectMode = '', isWard = false, ownWard = false, throughBarrier = false }) {
+    if (ownWard) return [];
     const out = [];
-    if (!SpellDefense.samePlane(mode, subjectMode)) out.push('other plane');
+    if (!isWard && !SpellDefense.samePlane(mode, subjectMode)) out.push('other plane');
     const max = SpellDefense.range(magic);
     if (distance !== null && distance > max) out.push(`${Math.round(distance)} m, limit ${max} m`);
+    if (throughBarrier) out.push('through a barrier');
     return out;
   },
 

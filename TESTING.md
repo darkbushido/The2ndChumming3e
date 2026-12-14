@@ -4626,3 +4626,11 @@ Setup: a scene with a mage and **two unlinked tokens of one NPC** (same sidebar 
 - [ ] When the hit counts differ, the 🎯 line shows each goon with its own hits and TN (not the raw roll for both), and no goon is given a Resist button on dice that did not reach its TN.
 - [ ] Cast a Detection spell that asks for a row per target, with both goons ticked and *The GM rolls secretly* off: the TN window has one row per goon, and changing Goon B's row does not change Goon A's TN.
 - [ ] Declare 1 Spell Defense die on Goon B: only B's successes drop on the Resist card.
+
+## 143. 🛡 Spell Defense on vehicles and wards (TODO 386 — SR3 pp.150, 174, 176; MitS p.83; reload all clients)
+Setup: a combat with two mages, a scene with a car (Armor 2) and one ally.
+- [ ] Mage A's 🛡 Spell Defense prompt lists the car; tick it (it counts against the Sorcery-rating subjects). The Shielding list does not offer the car.
+- [ ] Mage B casts a Powerbolt (Force 6) at the car: A's block button has no warning; after the block the car line shows the net successes, the staged damage and **Assign … Wound** (no Resist button). Assigning fills the car's Condition Monitor. With no defense declared, the same line appears on the cast card.
+- [ ] Cast the Powerbolt at Force 2, then a Manabolt, at the car: ⚠ "Armor 2 is at least Force 2" and ⚠ "mana spells do not affect vehicles"; the button is still there.
+- [ ] Place a ward so it stands between mage A and the protected ally (both outside it), then with the ally inside it: the prompt and the block button show ⚠ "through a barrier". Move both inside, or clear the line: no warning. A broken ward (Force 0) does not warn.
+- [ ] Mage A creates a ward: their own ward never warns them. Tick the ward itself as a subject, stand more than Magic × 100 m away, with another ward between: no warning. Mage B ticking A's ward does get the range and barrier warnings.
