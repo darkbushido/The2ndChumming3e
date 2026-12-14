@@ -17,7 +17,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `initiative-and-vehicles.md` 123419835da8
 - `karma-and-economy.md` f3d0915e1b4e
 - `magic.md` 9347484e8233
-- `matrix.md` 3c6003f5fe56
+- `matrix.md` 479e2cccc0c0
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
 - `portraits.md` 9fca86734575
@@ -109,7 +109,8 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Initiation, geasa, metamagic (TODO 228)** — MITS p.30-34, MITS p.58, MITS p.33, MITS p.61, MITS p.62-65, MITS p.65, MITS p.70-79, MITS p.58-61 — scripts/data/initiation.mjs, scripts/data/geasa.mjs, scripts/SR3EInitiation.js, tests/initiation.test.mjs, scripts/data/magic-group.mjs, scripts/SR3EMagicGroups.js, scripts/data/metamagic.mjs, scripts/SR3EMetamagic.js, scripts/data/initiation-tests.mjs, scripts/SR3EInitiationTests.js
 
 ## matrix
-- **Two-track Matrix system** — SR3 p.207, MDF p.11, SR3 p.304, SR3 p.220-222 — scripts/data/hacking-pool.mjs, tests/hacking-pool.test.mjs, tests/e2e/orthodox-matrix.spec.mjs, tests/odm-packs.test.mjs
+- **Two-track Matrix system** — SR3 p.207, MDF p.11 — scripts/data/hacking-pool.mjs, tests/hacking-pool.test.mjs
+- **Orthodox cybercombat · SR3 pp.221-227 (TODO 388)** — SR3 p.221-227, SR3 p.226, SR3 p.222, SR3 p.230, SR3 p.207, SR3 p.304, SR3 p.220-222 — data/orthodox-cybercombat.mjs, tests/e2e/orthodox-matrix.spec.mjs, tests/odm-packs.test.mjs
 - **Matrix rules (Matrix Defragged v2)** — *(no citation: not audited)* — tests/matrix-defragged.test.mjs
 - **System Rating** — *(no citation: not audited)*
 - **Security Tiers** — *(no citation: not audited)*

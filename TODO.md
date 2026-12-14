@@ -1809,6 +1809,23 @@ and Karma Pool works on any test (p.246); the roll offers none of them — only 
 Unit tests, source checks and mutants only. Walk the TESTING.md step *Extended Sense and non-damaging spell results*
 (needs a full Foundry restart: `extendedSense`, `senseLOS`).
 
+## 500. Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)
+
+**SR3 pp.226-227.** Simsense overload: when white or gray IC damages the icon, the decker makes a Willpower Test (TN 2/3/5 by L/M/S)
+or takes a box of Stun. A damaged icon's Condition Monitor modifiers apply to its own tests (the attack TN ignores
+`orthodoxMatrixCM`). Damage to an IC icon is stated on the card but recorded nowhere: Orthodox IC has no Condition Monitor.
+
+## 501. Orthodox IC that does not fight like killer IC — found in 388 (provisional number)
+
+**SR3 pp.227-229.** ⚔ Roll Attack treats every Orthodox IC but tar as dealing IC damage. Crippler and ripper lower a persona
+attribute by an opposed test instead; blaster and sparky add an MPCP test when they crash the icon (sparky also wounds the decker);
+probe and scramble do not attack at all.
+
+## 502. Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)
+
+**SR3 pp.221-225.** Parry attack, position attack and evade detection have no flow (the GM edits the TN or Power). Black Hammer and
+Killjoy (on the decker, as black IC) and Slow (on proactive IC) are not offered by the attack dialog.
+
 ### 📌 Notes & parked
 
 ### 📌 Notes & parked

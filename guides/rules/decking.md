@@ -305,8 +305,15 @@ the host's Security Value and Detection Factor TN on the other — that resolves
 Contest exactly as described above. Any hits the host scores add straight to your tracked
 **security tally**, regardless of who wins the overall contest.
 
-A **Cybercombat** button works the same way against IC deployed on the connected host, posting its
-own two-sided card for the exchange.
+A **Cybercombat** button works the same way against IC deployed on the connected host. Pick a loaded
+Attack utility (its rating is the dice and the Power, its name the damage level); the TN starts from
+the Legitimate column, since the host's own IC is Legitimate there. The IC's corner is its Damage
+Resistance Test on the host's Security Value *(SR3 p.226)*.
+
+When IC attacks a decker, there is no evasion roll. The decker's corner is the icon's **Damage
+Resistance Test**: persona Bod (plus Hacking Pool, no more dice than Bod) against the Power less the
+Armor utility. After damage gets through, the result card offers to lower the Armor utility's rating
+by 1 *(SR3 p.222)*.
 
 ### IC and the host sheet
 
@@ -342,15 +349,8 @@ automatic version. The resist card rolls **Willpower** with no armor (a house ru
 no attribute). Either way, the system only announces the damage; the GM still applies it.
 
 {: .note }
-> Hardening is tracked on the sheet and its tooltip describes the book's effect, but nothing in
-> this system's dice-rolling code currently reads that field — it doesn't yet reduce black IC
-> damage or raise gray IC's attack TN the way SR3 p.206 describes. Treat it as informational until
-> that's wired up.
-<!-- UNVERIFIED-CODE: Hardening is stored on the Orthodox cyberdeck data model and shown in the UI
-     with a tooltip describing its SR3 p.206 effect, but no code in scripts/documents/SR3EActor.js
-     currently reads system.orthodoxDeck.hardening when resolving cybercombat, IC attacks, or
-     resistance tests. This is a code gap, not a rules-verification question — reported for the
-     maintainer, not something to fix here. -->
+> **Hardening** comes off the Power of black IC damage, for both the icon's test and the decker's own
+> *(SR3 p.206, p.230)*. It doesn't yet raise gray IC's attack TN; adjust that on the card.
 
 ---
 
@@ -371,10 +371,10 @@ soften the target number.
 3. **Result.** 3 beats 1, so Delgado logs on cleanly. The host's 1 success still adds to his
    **security tally** on this system — a small price for getting in.
 4. **Later**, Delgado trips a Trigger Step and a Killer IC (Rating 6) attacks him in cybercombat.
-   Its Attack Test nets 4 successes against his Evasion-based defense of 2 successes — 2 net
-   successes, enough to step its damage up one level. Since this is a Green host, Killer IC there
-   deals Moderate damage before staging, so Delgado is now facing **Serious** damage, resisted
-   with his Bod Rating against the attack's Power.
+   Since this is a Green host, Killer IC there deals **6M**. Its Attack Test scores 4 successes.
+   Delgado has no Armor loaded, so he makes a Damage Resistance Test with his Bod 5 against the
+   full Power of 6 and scores 2. The IC has 2 net successes, enough to stage the damage up one level:
+   his icon takes **Serious** damage.
 5. **If that hit had crashed his icon instead**, Delgado would be dumped and would need to resist
    **Dump Shock** — Stun damage at a Power equal to the host's Security Value, with a Damage
    Level set by the host's Green security code.

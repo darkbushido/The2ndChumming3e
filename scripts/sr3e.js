@@ -3874,6 +3874,19 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     });
   });
 
+  // 🛡 Armor loses a point when damage gets through (SR3 p.222, TODO 388) — offered, never applied.
+  html.querySelectorAll('.sr-armor-degrade-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'armordegrade', i)) return;
+    const pl = _payload(btn);
+    if (pl && !_mineId(pl.deckerActorId)) return _denyBtn(btn, 'Only the decker\'s owner (or the GM) can change their Armor utility.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'armordegrade', i)) return;
+      await SR3EActor.handleOrthodoxArmorDegrade(btn);
+    });
+  });
+
   // 🕸 Orthodox tar IC (TODO 372, SR3 p.228-230): the GM rolls the Tar Pit Test and undeploys the spent IC;
   // the decker (or GM) marks their program. All offered, none applied on its own.
   for (const [cls, gate, run] of [

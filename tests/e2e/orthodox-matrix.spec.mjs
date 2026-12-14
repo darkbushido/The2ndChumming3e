@@ -47,13 +47,14 @@ const decker = hostId => ({
     body: { base: 3 }, quickness: { base: 4 }, strength: { base: 3 },
     charisma: { base: 3 }, intelligence: { base: 5 }, willpower: { base: 4 },
   },
-  orthodoxDeck:     { mccp: 6, masking: 4, sleazeRating: 0 },
+  orthodoxDeck:     { mccp: 6, bod: 4, masking: 4, sleazeRating: 0 },
   orthodoxRunState: { currentHostId: hostId, alertLevel: 'none' },
 });
 
 const deckerItems = [
   { name: 'Computer',    type: 'skill', system: { rating: 6, linkedAttribute: 'intelligence' } },
   { name: 'Cybercombat', type: 'skill', system: { rating: 5, linkedAttribute: 'intelligence' } },
+  { name: 'Attack (Serious)', type: 'program', system: { category: 'attack', rating: 5, multiplier: 4 } },
 ];
 
 const host = {

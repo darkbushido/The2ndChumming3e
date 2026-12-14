@@ -40,8 +40,16 @@ item's MPCP feeds it; an **Orthodox** decker with no deck item falls back to `sy
 Every consumer reads `d.availableHackingPool ?? 0` / `d.hackingPool` — there is no separate `orthodoxHackingPool` any more
 (`tests/hacking-pool.test.mjs` fails if one returns). Changing the setting restarts Foundry, so the derivation never flips mid-session.
 
+### Orthodox cybercombat · SR3 pp.221-227 (TODO 388)
+Rules in `data/orthodox-cybercombat.mjs`. **No evasion roll**: the icon that is hit makes a Damage Resistance Test (persona Bod; IC
+the Security Value) against Power − Armor (− Hardening, black IC only), and the two totals stage the level by 2s either way (SR3 p.226).
+TN by the TARGET's status: the decker's attack reads **Legitimate** (deployed IC), IC's reads Intruding. Power = program rating; an
+Attack utility's level is in its name, IC's is the IC table. Hacking Pool on the Bod test, capped at Bod (maintainer, 2026-12-14).
+Armor's 1-point loss (SR3 p.222) is a button. Black IC's test on the decker still starts from the attack's own successes (SR3 p.230).
+⚠ Defragged's cybercombat is MDF's and shares none of this.
+
 ⚠ **The Orthodox IC-attack dialog configures ONE side** — `rollOrthodoxICAttack` names the decker and sets the
-IC's dice/TN. The decker's dice and `sr-icia-def-hp` live in **their** corner; the spend happens in
+IC's dice/TN/Power. The decker's Bod, Armor and `sr-icia-def-hp` live in **their** corner; the spend happens in
 `handleOrthodoxICAttackRoll` from what they submitted (`tests/e2e/orthodox-matrix.spec.mjs`).
 
 **Orthodox packs — `sr3e-sr3-odm-cyberdecks` · `sr3e-sr3-odm-programs`**, built by
