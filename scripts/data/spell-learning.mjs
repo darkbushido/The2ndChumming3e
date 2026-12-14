@@ -6,7 +6,8 @@
  * A Sorcery Test at TN 2 × Force (Magic Background complementary) takes Force ÷ successes days (min 1);
  * no successes wastes Force days and costs no Karma. Instruction: each 2 successes add 1 die.
  * SPELL POINTS (pp.55, 60): 25 full / 35 aspected / none for adepts; 1 per Force; bonding a focus 1 per
- * Karma; a spirit its Force + 2 per service; extra points 25,000¥ each, 50 in all; nothing above Force 6.
+ * Karma; a spirit its Force + 2 per service; extra points 25,000¥ each, 50 in all; nothing above Force 6,
+ * no more than 6 spirits or 6 services.
  */
 export const TEACHER_NUYEN_PER_FORCE = 1000;
 export const FORMULA_NUYEN_PER_FORCE = { L: 50, M: 100, S: 500, D: 1000 };
@@ -14,6 +15,8 @@ export const FORMULA_DAYS = { L: 1, M: 2, S: 3, D: 7 };      // availability: Fo
 export const POINTS_PER_EXTRA_NUYEN = 25000;
 export const POINT_CAP = 50;
 export const FORCE_CAP = 6;
+export const SPIRIT_CAP = 6;
+export const SERVICE_CAP = 6;
 export const SPELL_POINTS = { full: 25, aspected: 35, adept: 0 };
 const ASPECTED = ['Conjurer', 'Sorcerer', 'Elementalist', 'Shamanist'];
 
@@ -34,6 +37,30 @@ export const SpellLearning = {
   },
   /** Lodge (shaman) or Sorcery library (mage) rating the Force needs. */
   requiredRating: force => n(force),
+  /** The suggested nuyen for `how` ('teacher' or 'formula'); 0 when nothing is being bought. */
+  price: (how, level, force) => (how === 'formula' ? SpellLearning.formulaCost(level, force)
+    : how === 'teacher' ? SpellLearning.teacherCost(force) : 0),
+  /** A complementary skill (p.97): every 2 of its successes add 1, only if the main test scored at all. */
+  complementary(successes, extra) {
+    const s = n(successes);
+    return s > 0 ? s + Math.floor(n(extra) / 2) : 0;
+  },
+  /**
+   * Is there a lodge or Sorcery library of the Force's rating on the sheet (p.180)? A warning only.
+   * `items` are `{ name, rating }`; a shaman needs a lodge, a mage a Sorcery library, an unset tradition either.
+   */
+  placeCheck(items, tradition, force) {
+    const need = SpellLearning.requiredRating(force);
+    const shaman = /sham/i.test(String(tradition ?? '')), mage = /hermet/i.test(String(tradition ?? ''));
+    const lodge = x => /lodge/i.test(x.name);
+    const library = x => /librar/i.test(x.name) && !/conjur|enchant|transponder/i.test(x.name);
+    const fits = x => (shaman ? lodge(x) : mage ? library(x) : lodge(x) || library(x));
+    const best = Math.max(0, ...(items ?? []).filter(fits).map(x => n(x.rating)));
+    const what = shaman ? 'shamanic lodge' : mage ? 'Sorcery library' : 'lodge or Sorcery library';
+    return best >= need
+      ? { ok: true, best, need, text: `${what}: rating ${best} on the sheet, ${need} needed (p.180).` }
+      : { ok: false, best, need, text: `⚠ Needs a ${what} of rating ${need}${best ? `; the sheet has ${best}` : '; none on the sheet'} (p.180).` };
+  },
   /** Dice added to the student by the teacher's Instruction Test: 1 per 2 successes. */
   instructionDice: successes => Math.floor(n(successes) / 2),
   /** Days of study: Force ÷ successes, rounded up, at least 1; a failed test wastes Force days. */
@@ -63,15 +90,31 @@ export const SpellPoints = {
   focusCost: bondingKarma => n(bondingKarma),
   /** A starting spirit: its Force + 2 per service owed. */
   spiritCost: (force, services) => n(force) + 2 * n(services),
+  /**
+   * The whole creation tally (pp.54-60). `spells` are `{ force, limitOff }`, `foci` `{ cost, force }` (bonding
+   * Karma), `spirits` `{ force, services }`. A focus of unknown cost counts as nothing.
+   */
+  tally({ magicType = '', bought = 0, spells = [], foci = [], spirits = [] } = {}) {
+    const sum = list => list.reduce((t, x) => t + x, 0);
+    const spellPts = sum(spells.map(s => SpellPoints.spellCost(s.force, s.limitOff)));
+    const fociPts = sum(foci.map(f => SpellPoints.focusCost(f.cost)));
+    const spiritPts = sum(spirits.map(s => SpellPoints.spiritCost(s.force, s.services)));
+    const spent = spellPts + fociPts + spiritPts;
+    const warnings = SpellPoints.warnings({ magicType, bought, spent, spirits,
+      forces: [...spells.map(s => s.force), ...foci.map(f => f.force)] });
+    return { spells: spellPts, foci: fociPts, spirits: spiritPts, spent, total: SpellPoints.total(magicType, bought), warnings };
+  },
   /** Nuyen for `bought` extra points. */
   nuyenFor: bought => n(bought) * POINTS_PER_EXTRA_NUYEN,
   /** Warnings only: over the allowance, over 50 in all, or a Force above 6. */
-  warnings({ magicType = '', bought = 0, spent = 0, forces = [] } = {}) {
+  warnings({ magicType = '', bought = 0, spent = 0, forces = [], spirits = [] } = {}) {
     const out = [], free = SpellPoints.allowance(magicType), total = free + n(bought);
     if (n(bought) && free === 0) out.push('Only full and aspected magicians may buy Spell Points.');
     if (total > POINT_CAP) out.push(`Free plus bought Spell Points (${total}) pass the creation cap of ${POINT_CAP}.`);
     if (n(spent) > total) out.push(`Spent ${n(spent)} of ${total} Spell Points.`);
-    if ((forces ?? []).some(f => n(f) > FORCE_CAP)) out.push(`No spell, focus or spirit may start above Force ${FORCE_CAP}.`);
+    if ((spirits ?? []).length > SPIRIT_CAP) out.push(`No more than ${SPIRIT_CAP} spirits may be bought at creation.`);
+    if ((spirits ?? []).some(s => n(s.services) > SERVICE_CAP)) out.push(`No starting spirit may owe more than ${SERVICE_CAP} services.`);
+    if ([...(forces ?? []), ...(spirits ?? []).map(s => s.force)].some(f => n(f) > FORCE_CAP)) out.push(`No spell, focus or spirit may start above Force ${FORCE_CAP}.`);
     return out;
   },
 };

@@ -316,8 +316,8 @@ Level**:
 | Serious | 15 |
 | Deadly | 20 |
 
-- Any Sorcery successes you put on **time** divide the base time. Those
-  successes don't count toward the effect.
+- Any Sorcery successes you put on **time** divide the base time (a part turn
+  rounds up). Those successes don't count toward the effect.
 - **Stop sustaining early and the whole effect vanishes**, as with any
   sustained spell. Nothing is kept part-way.
 - After the time is up, drop it. The effect is now permanent, and the +2

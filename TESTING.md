@@ -4528,7 +4528,7 @@ Use a car with Handling 3, Off-road Handling 5, Speed 100, a driver with the Car
 2. Type 3 in *bought*: total becomes 28; 16 on an aspected magician warns about the cap of 50. Learn a spell at Force 7: a Force 6 warning shows.
 3. Spend Karma → learn a spell: choose *A formula*, Drain M, Force 4 — leave Sorcery successes blank: learns as before (direct path).
 4. Learn again with *Sorcery Test successes* 2 at Force 4: card says 2 days, 400¥ (formula M), Karma charged. With 0: card says 4 days wasted, no Karma.
-5. *Roll Sorcery Test first*: rolls at TN 2 × Force; nothing is charged.
+5. *🎲 Roll Sorcery Test*: rolls at TN 2 × Force plus injury/sustaining modifiers; nothing is charged until the result card's button.
 6. Cast a Permanent spell (duration P) with successes: the cast card shows the base time for its Drain Level and the time with all successes set aside.
 7. Heal/Treat in Healing still shows the same base turns.
 
@@ -4651,3 +4651,11 @@ One Awakened PC (a mage with Karma Pool, a Street lifestyle on 💴 Upkeep, some
 - [ ] **🍀 dice**: 2 extra dice charge 3 Karma Pool and are added to the roll.
 - [ ] **✦ Initiate** → Learn a technique → *Not yet*: grade and Magic rise, no technique is added.
 - [ ] A second player (not the owner) sees the card's buttons disabled.
+
+## 145. 📖 Learning hand-off, Spell Points foci and spirits, permanent set-aside (TODO 382 — SR3 pp.54-60, 97, 178, 180; needs a FULL Foundry restart: `startingSpirits` is new; player + GM)
+- [ ] Full Magician with Sorcery and **Magic Background**: Spend Karma → learn a spell. The dialog shows the Magic Background tick, the formula availability, and an amber line when no Hermetic Library (Sorcery) / Shaman Lodge of rating ≥ Force is on the sheet (green-grey when there is one).
+- [ ] *🎲 Roll Sorcery Test*: Sorcery rolls, then Magic Background (only if Sorcery scored), then a card: successes (with the Background share), days, nuyen "not deducted", and **📖 Learn … — charge N Karma**. Nothing is charged before it. With a TN of 7+ the 💥 waves still end in the card.
+- [ ] Press it: Karma and Force change, the ledger line and GM ↺ work, nuyen is unchanged. With too little Karma it warns and the button stays usable. Another player cannot press it.
+- [ ] No successes: the card says days wasted (teacher still paid), no button.
+- [ ] Magic tab: Spell Points shows spells · foci · spirits. A bonded focus counts its bonding Karma; unticking it removes it. **+ Starting spirit** Force 4, 4 services = 12; the rows survive closing the sheet; 7 services, Force 7 or a 7th spirit warn. A Conjurer sees the panel too. *bought* shows 25,000¥ each.
+- [ ] Cast a Permanent spell (not Heal through the Healing window) at a target: instead of the Resist button, **⏳ Set aside successes**. Pick 2 of 4: the card says permanent after base ÷ 2 turns and the Resist button carries 2. Cancel leaves the button usable. With a Spell Defense mage in the scene, the button comes after the defense card.

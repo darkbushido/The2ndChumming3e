@@ -11321,6 +11321,22 @@ the astral quest's failure preparation time (Willpower vs the grade, 10 days ÷ 
 Test (Karma dice only), and the teacher's Magic Test (TN 8 − teacher grade; 14 days ÷ successes; fee grade × 1,000¥ a
 day). `Initiation.teachTN`, `teachDays`, `teachFee`, `signatureTN` already hold the numbers.
 
+## 382. ✅ Learning spells — the leftovers from 229 (provisional) — **DONE 2026-12-13** (`0fb10ad4`)
+
+229 shipped the rules modules (`spell-learning.mjs`, `permanent-spell.mjs`), the Learn dialog's teacher/formula,
+price, Instruction dice and Sorcery-successes fields, the Spell Points tally and the permanent-spell note. Still open:
+- The Sorcery Test is rolled by the 🎲 button, then the player re-opens Learn and types the successes — no
+  automatic hand-off; the Magic Background complementary dice are not added by the system.
+- The tally counts spells only; foci bonded (1 per Karma) and starting spirits (Force + 2 per service) have
+  `SpellPoints.focusCost`/`spiritCost` but no sheet field to feed them.
+- Nuyen for teacher, formula and bought Spell Points (25,000¥) is shown, never deducted; lodge / library rating is
+  not checked.
+- The permanent-spell note is on the cast card only; no allocate-successes control and no running tracker.
+
+Built: the Sorcery Test ends in a card with a Learn button, Magic Background rolled as a complementary skill (p.97);
+bonded foci and typed starting spirits in the tally; lodge / library and nuyen shown; **⏳ Set aside successes** on a
+Permanent cast; part turns round up (maintainer rulings, 2026-12-13). Checklist: TESTING.md §145. Remainder: #401.
+
 ## 395. Casting at an unlinked token reads the wrong target TN — found building 379 (provisional number) — **filed 2026-12-12** ✅ fc382358
 
 `SR3EItem.rollSpell` keys `targetTNs` (and 379's shielding TN) by `t.id`, but `_postWaveCard` looks them up by `actorRef`

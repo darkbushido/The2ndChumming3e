@@ -15,8 +15,7 @@ import { CarriedLoad } from '../data/carried-load.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
 import { BookPage } from '../data/book-page.mjs';
 import { CyberWeapons } from '../data/cyber-weapons.mjs';
-import { SpellLimits } from '../data/spell-limits.mjs';
-import { SpellPoints, SpellLearning } from '../data/spell-learning.mjs';
+import { SR3ESpellLearning } from '../SR3ESpellLearning.js';
 import { GmOnlyFields } from '../data/gm-only-fields.mjs';
 import { Funds } from '../data/funds.mjs';
 import { CombatPool } from '../data/combat-pool.mjs';
@@ -264,6 +263,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     this._syncDuplicateInputs();
     this._wireOrthodoxProgramRatings();
     SR3EDroneNetwork.wire(this, this.element);   // TODO 231
+    SR3ESpellLearning.wire(this, this.element);   // TODO 382
     game.sr3e.SR3EUpkeep?.wire?.(this.element, this.document);   // 💴 TODO 190
     if (this.element) SR3EInitiation.wire(this, this.element);   // TODO 228
   }
@@ -3006,13 +3006,6 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const magicTotem  = sys.magicTotem     ?? '';
     const magicElement = sys.magicElement  ?? '';
 
-    /* Spell Points at creation · SR3 pp.55, 60 (TODO 229): a tally and warnings, never a refusal. Spent = 1 per
-     * learned Force, less a limit taken off the cost. Bought points are an editable field. */
-    const spBought = sys.spellPointsBought ?? 0;
-    const spSpells = actor.items.filter(i => i.type === 'spell' && Number.isInteger(i.system.force));
-    const spSpent  = spSpells.reduce((t, i) => t + SpellPoints.spellCost(i.system.force, SpellLimits.learningReduction(i)), 0);
-    const spTotal  = SpellPoints.total(magicType, spBought);
-    const spWarn   = SpellPoints.warnings({ magicType, bought: spBought, spent: spSpent, forces: spSpells.map(i => i.system.force) });
     const typeEntry  = SR3E.magicTypes.find(t => t.name === magicType);
     // No type set → no restriction; otherwise derive from astral field
     // Adepts perceive only with the Astral Perception power (SR3 p.169) — one rule with the 👁 vision column (TODO 299).
@@ -3272,19 +3265,14 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         ${pwRows}
         <button type="button" class="btn-add" data-action="itemCreate" data-type="adeptpower">+ Add Power</button>`;
       })() : `
+      ${SR3ESpellLearning.panelHtml(actor, magicType)}
       ${!isConjurer ? `
       <div style="display:flex;align-items:center;gap:16px;margin-bottom:8px">
         <h3 class="section-hdr" style="margin:0">Sorcery</h3>
         <span style="font-size:12px;color:var(--sr-muted)">
           Spell Pool: <strong>${mpAvail} / ${mpTotal}</strong>
         </span>
-        <span style="font-size:12px;color:${spWarn.length ? 'var(--sr-amber)' : 'var(--sr-muted)'}"
-              title="Creation only (SR3 pp.55, 60): 25 full / 35 aspected, 1 per Force; extra points 25,000¥ each, 50 in all, Force 6 at most. Spent counts learned spells.">
-          Spell Points: <strong>${spSpent} / ${spTotal}</strong>
-          <label style="margin-left:6px">bought <input type="number" name="system.spellPointsBought" value="${spBought}" min="0" style="width:44px"/></label>
-        </span>
       </div>
-      ${spWarn.length ? `<div class="sr-alert sr-alert--warn" style="margin-bottom:6px">${spWarn.map(w => `⚠ ${w}`).join('<br>')}</div>` : ''}
       <div class="list-header">
         <span>Spell</span><span>Category</span><span>Type</span><span>Range</span>
         <span>Target</span><span>Drain</span><span>Cast</span><span></span>
@@ -6683,89 +6671,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       return;
     }
 
-    /* Learning a spell · SR3 p.180: "Learning spells also costs Good Karma … equal to the desired
-     * Force." A limit (p.180-181) is taken off EITHER the cost to learn OR the Force for Drain — "the
-     * player chooses which when the spell is learned" — and the choice is recorded on the spell
-     * (TODO 223), because the cast reads it. The Sorcery Test and the days of study are the GM's
-     * (p.180, and Training, p.245). */
+    /* Learning a spell · SR3 p.180 (TODO 229, 382) — dialog, roll and charge live in SR3ESpellLearning. */
     if (type === 'spell') {
       const spell = actor.items.get(parts[1]);
-      if (!spell) return;
-      const was = spell.system.force;
-      let force = null, limit = 0, rollFirst = false, successes = null, how = '', price = 0;
-      let fetish = spell.system.limitFetish ?? '', exclusive = spell.system.limitExclusive ?? '';
-      const limitSel = (id, key, mod) => `
-            <label>${SpellLimits.LIMITS[key].label} limit (−${mod})
-              <select id="${id}" style="width:230px">
-                <option value="">None</option>
-                <option value="learning" ${(key === 'fetish' ? fetish : exclusive) === 'learning' ? 'selected' : ''}>Taken off the Karma cost to learn</option>
-                <option value="drain" ${(key === 'fetish' ? fetish : exclusive) === 'drain' ? 'selected' : ''}>Taken off the Force for Drain</option>
-              </select></label>`;
-      await foundry.applications.api.DialogV2.wait({
-        window: { title: `Learn a spell — ${spell.name}` },
-        content: `
-          <div style="padding:8px;display:flex;flex-direction:column;gap:6px;font-size:12px">
-            <label>Learn at Force <input type="number" id="sp-force" value="${Number.isInteger(was) ? was + 1 : 1}" min="1" style="width:50px"/></label>
-            ${limitSel('sp-fetish', 'fetish', SpellLimits.LIMITS.fetish.modifier)}
-            ${limitSel('sp-exclusive', 'exclusive', SpellLimits.LIMITS.exclusive.modifier)}
-            <label>Learned from
-              <select id="sp-how" style="width:200px"><option value="">— (just record it)</option>
-                <option value="teacher">A teacher (≈1,000¥ × Force)</option><option value="formula">A formula (p.305)</option></select></label>
-            <label>Formula Drain Level <select id="sp-level"><option>L</option><option>M</option><option>S</option><option>D</option></select>
-              &nbsp;Price ¥ <input type="number" id="sp-price" min="0" style="width:80px" placeholder="suggested"/></label>
-            <label>Instruction bonus dice <input type="number" id="sp-instr" value="0" min="0" style="width:44px"/>
-              <span style="color:var(--sr-muted)">(teacher's Instruction Test TN 4: 1 die per 2 successes)</span></label>
-            <label>Sorcery Test successes <input type="number" id="sp-succ" min="0" style="width:50px" placeholder="blank = skip"/>
-              <span style="color:var(--sr-muted)">TN 2 × Force, Magic Background complementary (p.180). 0 wastes Force days and no Karma.</span></label>
-            <div style="color:var(--sr-muted)">A limit lowers EITHER the Karma cost and difficulty to learn OR the Force for Drain (including whether Drain is Stun or Physical) — you choose now (SR3 p.180-181). Costs Good Karma equal to the Force, less the limits taken off the cost. You have ${karma}.</div>
-          </div>`,
-        buttons: [
-          { label: 'Learn', action: 'learn', default: true, callback: (_e, _b, d) => {
-            force = Math.max(1, parseInt(d.element.querySelector('#sp-force')?.value) || 1);
-            fetish    = d.element.querySelector('#sp-fetish')?.value ?? '';
-            exclusive = d.element.querySelector('#sp-exclusive')?.value ?? '';
-            how = d.element.querySelector('#sp-how')?.value ?? '';
-            const sv = d.element.querySelector('#sp-succ')?.value;
-            successes = sv === '' || sv == null ? null : Math.max(0, parseInt(sv) || 0);
-            const lvl = d.element.querySelector('#sp-level')?.value ?? 'L';
-            const pv = d.element.querySelector('#sp-price')?.value;
-            price = pv === '' || pv == null ? (how === 'formula' ? SpellLearning.formulaCost(lvl, force) : how === 'teacher' ? SpellLearning.teacherCost(force) : 0) : (parseInt(pv) || 0);
-          } },
-          { label: '🎲 Roll Sorcery Test first', action: 'roll', callback: (_e, _b, d) => {
-            force = Math.max(1, parseInt(d.element.querySelector('#sp-force')?.value) || 1);
-            rollFirst = true; successes = parseInt(d.element.querySelector('#sp-instr')?.value) || 0;
-          } },
-          { label: 'Cancel', action: 'cancel' },
-        ],
-      });
-      if (!force) return;
-      if (rollFirst) {
-        // Offered, never required (p.180): roll the Sorcery Test now, then Learn again with the successes.
-        const sorcery = game.sr3e.SR3EActor.sorceryRating(actor) + (successes || 0);
-        await actor.rollPool(sorcery, SpellLearning.tn(force), `Learn ${spell.name} (Force ${force}) — Sorcery Test`);
-        ui.notifications.info(`Learn again with the successes: Force ${force} takes ${force} ÷ successes days (p.180).`);
-        return;
-      }
-      if (successes !== null) {
-        const out = SpellLearning.outcome(force, successes);
-        const cash = price ? ` · ${price.toLocaleString()}¥ ${how === 'formula' ? 'for the formula' : 'to the teacher'}` : '';
-        await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<div class="sr3e-card"><strong>${actor.name}</strong> studies <strong>${spell.name}</strong> at Force ${force}: ${out.learned
-          ? `${successes} success${successes === 1 ? '' : 'es'} — <strong>${out.days} day${out.days === 1 ? '' : 's'}</strong>${cash}. Karma ${force} is charged now.`
-          : `no successes — the attempt fails and wastes <strong>${out.days} days</strong>${cash}. No Karma is spent.`}</div>` });
-        if (!out.learned) return;
-      }
-      const chosen = { system: { limitFetish: fetish, limitExclusive: exclusive } };
-      limit = SpellLimits.learningReduction(chosen);
-      const cost = GK.spellCost(force, limit);
-      if (cost > karma) { ui.notifications.warn(`Not enough karma — Force ${force} costs ${cost}.`); return; }
-      const wasLimits = { 'system.limitFetish': spell.system.limitFetish ?? '', 'system.limitExclusive': spell.system.limitExclusive ?? '' };
-      await spell.update({ 'system.force': force, 'system.limitFetish': fetish, 'system.limitExclusive': exclusive });
-      const limitNote = SpellLimits.describe(chosen);
-      await actor.update({ 'system.karma': karma - cost },
-        { ledgerReason: `Learned ${spell.name} at Force ${force}${limitNote ? ` (limit: ${limitNote})` : ''}`,
-          ledgerRevert: { items: [{ id: spell.id, name: spell.name, update: { 'system.force': was ?? null, ...wasLimits } }] } });
-      ui.notifications.info(`${spell.name} learned at Force ${force} (${cost} karma spent).`);
-      return;
+      return spell ? SR3ESpellLearning.open(actor, spell) : undefined;
     }
 
     /* Bonding a focus · SR3 p.190, the Focus Bonding Table. A weapon focus is a melee item flagged

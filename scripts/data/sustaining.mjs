@@ -96,7 +96,7 @@ export function drainLetter(drain) {
 export function permanentTurns(level, { successesOnTime = 0, treat = false } = {}) {
   const base = PERMANENT_BASE_TURNS[String(level ?? '').toUpperCase()];
   if (!base) return null;
-  const t = Math.max(1, Math.floor(base / Math.max(1, Number(successesOnTime) || 1)));
+  const t = Math.max(1, Math.ceil(base / Math.max(1, Number(successesOnTime) || 1)));   // rounded up: the turn it finishes in
   return treat ? Math.max(1, Math.floor(t / 2)) : t;
 }
 

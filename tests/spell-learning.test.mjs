@@ -1,10 +1,11 @@
 /**
- * Learning spells, starting Spell Points, permanent-spell time · SR3 p.180, p.305, pp.55 & 60, p.178 — TODO 229.
+ * Learning spells, starting Spell Points, permanent-spell time · SR3 p.180, p.305, pp.55 & 60, p.178, p.97 — TODO 229, 382.
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const { SpellLearning, SpellPoints } = await import('../scripts/data/spell-learning.mjs');
 const { PermanentSpell } = await import('../scripts/data/permanent-spell.mjs');
+const { SpellDuration } = await import('../scripts/data/sustaining.mjs');
 const read = rel => readFileSync(fileURLToPath(new URL(`../${rel}`, import.meta.url)), 'utf8');
 
 export const name = 'spell-learning';
@@ -58,10 +59,56 @@ export async function run(t) {
   t.is('P duration is permanent', PermanentSpell.isPermanent('Permanent'), true);
   t.is('Sustained is not', PermanentSpell.isPermanent('Sustained'), false);
 
+  /* ==== TODO 382: price, complementary skill, lodge / library ==== */
+  t.is('a formula is priced by its Drain Level', SpellLearning.price('formula', 'S', 4), 2000);
+  t.is('a teacher by Force', SpellLearning.price('teacher', 'S', 4), 4000);
+  t.is('nothing bought, no price', SpellLearning.price('', 'S', 4), 0);
+  t.is('every 2 complementary successes add 1 (p.97)', SpellLearning.complementary(3, 5), 5);
+  t.is('1 complementary success adds nothing', SpellLearning.complementary(3, 1), 3);
+  t.is('with no main success the complementary counts nothing', SpellLearning.complementary(0, 6), 0);
+  const gear = [{ name: 'Hermetic Library (Sorcery)', rating: 4 }, { name: 'Hermetic Library (Conjuring)', rating: 6 },
+    { name: 'Shaman Lodge', rating: 2 }];
+  t.is('a mage with a rating 4 library may learn Force 4', SpellLearning.placeCheck(gear, 'Hermetic', 4).ok, true);
+  t.is('not Force 5 — the Conjuring library does not count', SpellLearning.placeCheck(gear, 'Hermetic', 5).ok, false);
+  t.is('a shaman needs a lodge, not a library', SpellLearning.placeCheck(gear, 'Shamanic', 3).ok, false);
+  t.is('no tradition: either', SpellLearning.placeCheck(gear, '', 4).ok, true);
+  t.ok('a warning names the rating needed', /rating 5; the sheet has 4/.test(SpellLearning.placeCheck(gear, 'Hermetic', 5).text));
+
+  /* ==== TODO 382: the whole tally ==== */
+  const tally = SpellPoints.tally({ magicType: 'Full Magician', spells: [{ force: 5, limitOff: 0 }, { force: 4, limitOff: 2 }],
+    foci: [{ cost: 6, force: 2 }, { cost: null, force: null }], spirits: [{ force: 4, services: 4 }] });
+  t.is('spells 5 + 2', tally.spells, 7);
+  t.is('foci by bonding Karma, an unknown one counts nothing', tally.foci, 6);
+  t.is('spirits Force + 2 per service', tally.spirits, 12);
+  t.is('spent is the sum', tally.spent, 25);
+  t.is('within 25, no warning', tally.warnings.length, 0);
+  const many = Array.from({ length: 7 }, () => ({ force: 1, services: 1 }));
+  t.ok('a 7th spirit warns (p.60)', SpellPoints.tally({ magicType: 'Conjurer', spirits: many }).warnings.some(w => /6 spirits/.test(w)));
+  t.ok('7 services warn', SpellPoints.tally({ magicType: 'Full Magician', spirits: [{ force: 1, services: 7 }] }).warnings.some(w => /6 services/.test(w)));
+  t.ok('a Force 7 spirit warns', SpellPoints.tally({ magicType: 'Full Magician', spirits: [{ force: 7, services: 1 }] }).warnings.some(w => /Force 6/.test(w)));
+  t.ok('a Force 7 focus warns', SpellPoints.tally({ magicType: 'Full Magician', foci: [{ cost: 7, force: 7 }] }).warnings.some(w => /Force 6/.test(w)));
+
+  /* ==== TODO 382: successes on time ==== */
+  t.is('set-aside successes leave the effect (p.178)', PermanentSpell.effectHits(5, 3), 2);
+  t.is('never below zero', PermanentSpell.effectHits(2, 5), 0);
+  t.is('a partial turn rounds up', PermanentSpell.turns('M', 4), 3);
+  t.is('the plain-words time agrees', SpellDuration.permanentTurns('M', { successesOnTime: 4 }), 3);
+
   /* ==== source-level wiring ==== */
   t.ok('Healing reads the shared table', /PERMANENT_SPELL_TURNS = PermanentSpell\.BASE_TURNS/.test(read('scripts/SR3EHealing.js')));
   t.ok('the cast card offers the permanent time', /PermanentSpell\.isPermanent\(sc\.duration\)/.test(read('scripts/documents/SR3EActor.js')));
-  t.ok('the sheet tallies Spell Points', /Spell Points: <strong>\$\{spSpent\}/.test(read('scripts/sheets/SR3EActorSheet.js')));
-  t.ok('the learn dialog uses SpellLearning', /SpellLearning\.outcome/.test(read('scripts/sheets/SR3EActorSheet.js')));
+  const sheet = read('scripts/sheets/SR3EActorSheet.js'), flow = read('scripts/SR3ESpellLearning.js');
+  t.ok('the sheet shows the Spell Points panel', /SR3ESpellLearning\.panelHtml\(actor, magicType\)/.test(sheet));
+  t.ok('the sheet wires the panel', /SR3ESpellLearning\.wire\(this, this\.element\)/.test(sheet));
+  t.ok('learning goes through the module', /SR3ESpellLearning\.open\(actor, spell\)/.test(sheet));
+  t.ok('both follow-ups are registered', /learnSorcery:\s+\['SR3ESpellLearning'/.test(read('scripts/documents/SR3EActor.js'))
+    && /learnBackground:\s+\['SR3ESpellLearning'/.test(read('scripts/documents/SR3EActor.js')));
+  t.ok('the module is on game.sr3e', /game\.sr3e = \{[^}]*\bSR3ESpellLearning\b/.test(read('scripts/sr3e.js')));
+  t.ok('the Learn and set-aside buttons are gated', /sr-learnspell-btn[\s\S]{0,200}_mine\(pl\)/.test(read('scripts/sr3e.js'))
+    && /sr-setaside-btn[\s\S]{0,200}_mine\(pl\)/.test(read('scripts/sr3e.js')));
+  t.ok('nuyen is never deducted', !/'system\.nuyen'/.test(flow));
+  t.ok('the data model declares startingSpirits', /startingSpirits/.test(read('scripts/data/ActorDataModels.js')));
+  t.ok('both Permanent button sites offer the split', (read('scripts/documents/SR3EActor.js').match(/_offersSetAside\(sc, /g) ?? []).length >= 3);
+  t.ok('the learn flow uses SpellLearning', /SpellLearning\.outcome/.test(flow));
   t.ok('the data model declares spellPointsBought', /spellPointsBought/.test(read('scripts/data/ActorDataModels.js')));
 }

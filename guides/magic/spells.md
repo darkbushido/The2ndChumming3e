@@ -70,7 +70,8 @@ dividing that time instead of on the effect.
   buy starting spirits: 1 per point of Force plus 2 per service owed.
 - More Spell Points cost **25,000¥ each**, up to **50** in all, and only at
   character creation. They can't be sold back.
-- No starting spell, focus or spirit can be above **Force 6**.
+- No starting spell, focus or spirit can be above **Force 6**; no more than
+  **6** starting spirits, and none owes more than **6** services.
 
 After character creation, spells are learned with Good Karma.
 

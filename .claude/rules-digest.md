@@ -16,7 +16,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `essence-and-cyberware.md` 98c7c28e7c68
 - `initiative-and-vehicles.md` 123419835da8
 - `karma-and-economy.md` f3d0915e1b4e
-- `magic.md` 3735d93340f4
+- `magic.md` a3e5baaeb1fd
 - `matrix.md` 3c6003f5fe56
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
@@ -102,7 +102,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 ## magic
 - **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.174-175, SR3 p.174, SR3 p.176, SR3 p.172-174, SR3 p.184, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs
-- **Sustained spells** — SR3 p.178, SR3 p.180, SR3 p.183, SR3 p.125, SR3 p.194 — scripts/data/sustaining.mjs, data/sustaining.mjs
+- **Sustained spells** — SR3 p.178, SR3 p.180, SR3 p.183, SR3 p.125, SR3 p.194, SR3 p.97, SR3 p.54-60 — scripts/data/sustaining.mjs, data/sustaining.mjs, SR3ESpellLearning.js
 - **Spell Pool** — SR3 p.43
 - **Spellcasting flow** — SR3 p.178, SR3 p.181, SR3 p.182, SR3 p.192, SR3 p.191, SR3 p.183, SR3 p.180-181, SR3 p.160, SR3 p.196, MITS p.56, SR3 p.197, SR3 p.182-183 — scripts/data/spell-pool-cap.mjs, scripts/data/spell-target.mjs, scripts/data/spell-limits.mjs, scripts/data/clout.mjs, scripts/data/fling.mjs, tests/fling.test.mjs, scripts/data/multi-cast.mjs, scripts/data/spell-defense.mjs, tests/spell-defense.test.mjs
 - **Conjuring  (SR3ESpiritSummoning.js)** — SR3 p.182, SR3 p.183, SR3 p.178 — SR3ESpiritSummoning.js, scripts/data/detection-spells.mjs, scripts/SR3EDetection.js, scripts/data/willing-target.mjs

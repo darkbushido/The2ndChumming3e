@@ -186,7 +186,8 @@ export async function run(t) {
   // 6 attribute/skill purchases, + a Power Point, a spell and a focus (2026-10-11), + the GM's ↺ refund line (TODO 212),
   // + the ↺ for an award (TODO 267).
   t.is('every Spend-calculator purchase names what it bought',
-    (read('scripts/sheets/SR3EActorSheet.js').match(/ledgerReason: `/g) ?? []).length, 11);
+    (read('scripts/sheets/SR3EActorSheet.js').match(/ledgerReason: `/g) ?? []).length
+      + (read('scripts/SR3ESpellLearning.js').match(/ledgerReason: `/g) ?? []).length, 11);   // the spell purchase lives there (TODO 382)
   t.ok('a healing bill names the treatment', /ledgerReason: `Medical: /.test(read('scripts/SR3EHealing.js')));
 
   /* ── A copy does not inherit its source's history · TODO 193 ─────────────── */

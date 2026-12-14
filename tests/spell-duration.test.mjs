@@ -12,8 +12,8 @@ export const name = 'spell-duration';
 export async function run(t) {
   t.eq('base time by Drain Level — L 5, M 10, S 15, D 20 (SR3 p.178)', { ...PERMANENT_BASE_TURNS }, { L: 5, M: 10, S: 15, D: 20 });
   t.is('Serious: 15 turns', permanentTurns('S'), 15);
-  t.is('…3 successes on time divide it (round down)', permanentTurns('S', { successesOnTime: 3 }), 5);
-  t.is('…4 successes on 10 turns → 2', permanentTurns('M', { successesOnTime: 4 }), 2);
+  t.is('…3 successes on time divide it', permanentTurns('S', { successesOnTime: 3 }), 5);
+  t.is('…4 successes on 10 turns → 3 (the turn it finishes in)', permanentTurns('M', { successesOnTime: 4 }), 3);
   t.is('Treat halves it (round down)', permanentTurns('L', { treat: true }), 2);
   t.is('an unknown level gives no number', permanentTurns(null), null);
 
