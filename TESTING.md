@@ -2589,7 +2589,7 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
       GM's TN window offers *second firearm* (+2) pre-ticked on both. Untick **Fire both** → one gun, one Simple.
 - [ ] **Recoil crosses over (p.112).** Both guns on BF, no compensation → each gun's recoil row reads **+6** (own +3, other's +3);
       give one gun RC 3 → that gun's own +0 but the other's +3 still lands on it. A pistol on SS with a gun on BF: the SS gun takes +3.
-- [ ] **Full auto cannot be paired:** with FA chosen the Fire-both box does nothing and the shot is one gun, one Complex.
+- [ ] **Full auto with the `cc` book OFF cannot be paired:** with FA chosen the Fire-both box does nothing and the shot is one gun, one Complex. (With it on, §142.)
 - [ ] **Quick-drawing two (p.107).** Both guns holstered → the not-ready dialog offers **Draw both**; ticked → two Reaction (6) tests
       (4 +2 each; holstered), one Quick Draw charged; a test that clears readies and offers 🎯 Fire for that gun, a fumble can't fire.
 - [ ] **Matched implant blades (p.121).** A character with two Spurs (or Spur + Hand Razors), Strength 6: the melee called-shot dialog

@@ -11246,6 +11246,25 @@ and grade matching per M&M p.45 (replacing the 2026-10-27 limb warning). Belt an
 book adjusts only Concealability and Availability, both already built. Not yet tried in Foundry (TESTING §138). Credstick
 limits: [#391](TODO.md#391).
 
+## 375. ✅ Two-weapon rules beyond the core book: Cannon Companion pp.94-97 — remainder of [#49](#49) — **filed 2026-12-09** (04a7252b; live pass in [#398](TODO.md#398))
+
+TODO 49 built the core rules (SR3 p.106, p.107, p.112, p.121). Left, all from CC and the maintainer's call on each:
+- **Ambidexterity Edge** (CC pp.96-97, 2-8 points): every 2 points cut the second-firearm penalty by 1; at 6-8 no Off-Hand skill.
+- **Two-Weapon Melee** (CC p.96): primary and off-hand weapon, an Off-Hand (Weapon) skill, dice = primary skill + half the off-hand skill,
+  and how it sits with p.121's ½ Strength bonus (the text does not say). Needs the Two-Weapon Melee Table read from the page image.
+- **Rangefinders and imaging scopes are negated too** when two guns fire (CC p.94, beside smartlinks, goggles and laser sights) — the
+  second-firearm guess in `guessGearModifiers` withdraws only the first three. The CC "same action type" warning exists only
+  as a rule (`Hands.sameActionType`); nothing calls it yet because full auto cannot be paired.
+- **Pairing full auto** — each gun would be Complex; the book says nothing on the cost of two FA bursts. Not built: Fire both is SS/SA/BF.
+- **Quick Draw Holster** (CC p.33) — ignores the improper-holster +2; the gear table also shows a "-2" to read off the page image.
+
+> **Built 2026-12-14** (04a7252b), `scripts/data/two-weapon.mjs`, gated on the `cc` book. The maintainer's rulings:
+> Ambidexterity's reductions alternate between the guns; two full-auto guns are one Complex Action; two-weapon melee
+> dice or the SR3 p.121 matched-blade Power, never both; without an Off-Hand skill half Quickness replaces the off-hand
+> half only; the attacker alone gets the dice; two guns lose all image magnification. The Quick Draw Holster needed
+> nothing (CC p.33: it is a proper holster, which the dialog already asks; there is no "-2"). CC p.94's general
+> off-hand penalty (+1 to +4, the GM's call) stays with the situational box.
+
 ## 377. ✅ What each skill does — ab2c3202
 
 All 438 skills in `packs-src/sr3e-skills` shipped with an empty `system.description`. Filled in our own words with the
