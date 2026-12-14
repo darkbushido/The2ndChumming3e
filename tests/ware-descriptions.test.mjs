@@ -24,10 +24,21 @@ export async function run(t) {
   t.ok('the ten ware packs carry their items', all.length >= 500);
   t.eq('every item has an "at the table" sentence', all.filter(({ d }) => !WareDescriptions.effectOf(d)).map(({ pack, d }) => `${pack}: ${d.name}`), []);
   t.eq('every item carries the note in packs-src (node tools/fill-ware-descriptions.mjs)',
-    all.filter(({ d }) => !WareDescriptions.hasNote(d.system.description)).map(({ pack, d }) => `${pack}: ${d.name}`), []);
-  t.eq('no note is stale', all.filter(({ d }) => WareDescriptions.withNote(d) !== d.system.description).map(({ d }) => d.name), []);
-  t.eq('every note cites a book page', all.filter(({ d }) => !/<em>\(/.test(d.system.description)).map(({ d }) => d.name), []);
-  t.eq('every note says what the system automates', all.filter(({ d }) => !/Automated:/.test(d.system.description)).map(({ d }) => d.name), []);
+    all.filter(({ d }) => !WareDescriptions.hasNote(WareDescriptions.textOf(d))).map(({ pack, d }) => `${pack}: ${d.name}`), []);
+  t.eq('no note is stale', all.filter(({ d }) => WareDescriptions.withNote(d) !== WareDescriptions.textOf(d)).map(({ d }) => d.name), []);
+  t.eq('every note cites a book page', all.filter(({ d }) => !/<em>\(/.test(WareDescriptions.textOf(d))).map(({ d }) => d.name), []);
+  t.eq('every note says what the system automates', all.filter(({ d }) => !/Automated:/.test(WareDescriptions.textOf(d))).map(({ d }) => d.name), []);
+
+  // Medical items have no `description` in their data model, only `notes`. A note written to `description` is dropped, so
+  // the 0.10.0 migration rewrote it on every run (the migrations e2e spec, 2026-12-14) and nobody ever saw it.
+  t.eq('a medical item keeps its note in notes', WareDescriptions.fieldOf({ type: 'medical' }), 'notes');
+  t.eq('…ware keeps description', WareDescriptions.fieldOf({ type: 'cyberware' }), 'description');
+  t.eq('no shipped medical item carries a dead description key',
+    all.filter(({ d }) => d.type === 'medical' && 'description' in d.system).map(({ d }) => d.name), []);
+  const patch = { type: 'medical', name: 'Trauma Patch', system: { category: 'Biotech', bookPage: 'sr3.304', notes: '' } };
+  const delta = WareDescriptions.fillDelta(patch);
+  t.eq('the migration writes a medical note to notes', Object.keys(delta ?? {}), ['system.notes']);
+  t.is('…and once written, a second run writes nothing', WareDescriptions.fillDelta({ ...patch, system: { ...patch.system, notes: delta['system.notes'] } }), null);
 
   // The existing text is kept, above the note.
   const bone = { type: 'cyberware', name: 'Bone Lace, Plastic', system: { cyberwareCategory: 'Bodyware', essenceCost: 0.5, mods: '+1BOD,', bookPage: 'sr3.302', grade: 'Standard', description: 'Unarmed = (STR+2)M Stun, +1BOD' } };

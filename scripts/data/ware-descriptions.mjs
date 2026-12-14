@@ -212,8 +212,18 @@ export const WareDescriptions = {
 
   hasNote: text => NOTE_RE.test(String(text ?? '')),
 
-  /** The description with the note appended once (an existing note is replaced in place); the old text is kept. */
-  withNote(item, text = item?.system?.description) {
+  /**
+   * The field the note lives in. `MedicalData` has no `description`, only `notes`, the field its sheet shows. A note
+   * written to `description` is dropped by the data model, so the migration rewrote it on every run and nobody saw it
+   * (found by the migrations e2e spec, 2026-12-14). Everything else keeps `description`.
+   */
+  fieldOf: item => (item?.type === 'medical' ? 'notes' : 'description'),
+
+  /** The item's text in its note field. */
+  textOf: item => item?.system?.[WareDescriptions.fieldOf(item)],
+
+  /** The note field's text with the note appended once (an existing note is replaced in place); the old text is kept. */
+  withNote(item, text = WareDescriptions.textOf(item)) {
     const note = WareDescriptions.noteFor(item);
     text = String(text ?? '');
     if (!note) return text;
@@ -222,8 +232,8 @@ export const WareDescriptions = {
 
   /** The 0.9.2 migration's delta for an owned copy, or null when it needs none (noted already, or not ours). */
   fillDelta(item) {
-    if (!WareDescriptions.covers(item) || WareDescriptions.hasNote(item?.system?.description)) return null;
+    if (!WareDescriptions.covers(item) || WareDescriptions.hasNote(WareDescriptions.textOf(item))) return null;
     const after = WareDescriptions.withNote(item);
-    return after === String(item?.system?.description ?? '') ? null : { 'system.description': after };
+    return after === String(WareDescriptions.textOf(item) ?? '') ? null : { [`system.${WareDescriptions.fieldOf(item)}`]: after };
   },
 };

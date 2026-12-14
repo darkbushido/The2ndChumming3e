@@ -21,9 +21,8 @@
       "availability": "16/1mth",
       "streetIndex": "3",
       "bookPage": "sr3.304",
-      "notes": "",
-      "legality": "Legal",
-      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A better portable stabilisation unit. <em>(SR3 p.304)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked; the 🩹 Healing flow offers it where the book uses it (SR3 pp.125-129, 304-305) and rolls the medic's Biotech test against the First Aid Table — nothing applies until the buttons are clicked. By hand: everything else it does at the table — the GM applies it.</p></div>"
+      "notes": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A better portable stabilisation unit. <em>(SR3 p.304)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked; the 🩹 Healing flow offers it where the book uses it (SR3 pp.125-129, 304-305) and rolls the medic's Biotech test against the First Aid Table — nothing applies until the buttons are clicked. By hand: everything else it does at the table — the GM applies it.</p></div>",
+      "legality": "Legal"
     }
   },
   "embedded": {}

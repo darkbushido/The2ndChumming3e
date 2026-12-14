@@ -21,9 +21,8 @@
       "availability": "2/1mo",
       "streetIndex": "3",
       "bookPage": "mm.138",
-      "notes": "",
-      "legality": "Legal",
-      "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A stay at a medical facility (the service, not an item you carry): the better the facility, the better the Biotech dice and the faster it heals — and the more it costs. <em>(M&amp;M p.138)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked. By hand: everything else it does at the table — the GM applies it.</p></div>"
+      "notes": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A stay at a medical facility (the service, not an item you carry): the better the facility, the better the Biotech dice and the faster it heals — and the more it costs. <em>(M&amp;M p.138)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked. By hand: everything else it does at the table — the GM applies it.</p></div>",
+      "legality": "Legal"
     }
   },
   "embedded": {}

@@ -5968,6 +5968,14 @@ export const MUTANTS = [
   },
 
   {
+    id:     'ware-note-medical-into-description',
+    suite:  'ware-descriptions',
+    module: '../scripts/data/ware-descriptions.mjs', klass: 'WareDescriptions', method: 'fieldOf',
+    was:    "medical notes written to `description`, which MedicalData does not have: Foundry dropped them and the 0.10.0 migration rewrote them on every run (e2e, 2026-12-14)",
+    impl:   () => 'description',
+  },
+
+  {
     id:     'ware-note-overwrites-text',
     suite:  'ware-descriptions',
     module: '../scripts/data/ware-descriptions.mjs', klass: 'WareDescriptions', method: 'withNote',

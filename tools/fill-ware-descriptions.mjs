@@ -27,13 +27,19 @@ for (const pack of readdirSync(join(ROOT, 'packs-src'))) {
   let changed = 0;
   for (const [key, doc] of entries) {
     if (!(key.startsWith('!items!') && WARE_PACKS.includes(pack))) continue;
-    const before = String(doc?.system?.description ?? '');
-    const after = WareDescriptions.withNote(doc, before);
-    if (after === before) continue;
+    // A medical item keeps its note in `notes` (its model has no `description`, so text there is dropped in Foundry):
+    // any text an older run left in `description` moves across, and the dead key goes.
+    const field = WareDescriptions.fieldOf(doc);
+    const stray = field !== 'description' && 'description' in (doc.system ?? {});
+    const carried = stray ? String(doc.system.description ?? '').replace(/<div class="sr3e-ware-note">[\s\S]*?<\/div>/, '').trim() : '';
+    const before = String(doc?.system?.[field] ?? '');
+    const after = WareDescriptions.withNote(doc, [before, carried].filter(Boolean).join('\n'));
+    if (after === before && !stray) continue;
     pending++;
     console.log(`${check ? '·' : '✓'} ${pack}: ${doc.name}`);
     if (check) continue;
-    doc.system.description = after;
+    doc.system[field] = after;
+    if (stray) delete doc.system.description;
     changed++;
   }
   if (!check && changed) {
