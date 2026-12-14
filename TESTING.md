@@ -4337,7 +4337,7 @@ Automated: `npx playwright test tests/e2e/calendar.spec.mjs` (GM seat only). By 
    *Upkeep: Middle Lifestyle (a month)*.
 8. 📅 **+1 month** a year on, choose **Let it lapse** for DocWagon → the row reads ⛔ *expired since <date>* in red.
 
-### 🎓 Virtual Instructor: the Instruction field · TODO 352 (SR3 p.95, p.296 — FULL Foundry restart: data model changed)
+### 🎓 Virtual Instructor: the Instruction field · TODO 352 (SR3 p.95, p.296 — FULL Foundry restart: data model changed) — ✅ walked live 2026-12-04 on 3f1f72b2 (Player3, Troll Street Dealer; all 4 steps — Buy gear card shows the troll +25%: list ¥18,375 on a 14,700¥ chip)
 
 1. Open a **Virt Instr Gen.** a character already owns: the sheet shows **Instruction** with the level's value (Level 1 → 1,
    Level 7 → 4) and the price is unchanged.
