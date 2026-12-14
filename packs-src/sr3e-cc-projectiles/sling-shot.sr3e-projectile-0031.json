@@ -9,7 +9,7 @@
       "skill": "Projectile Weapons",
       "attribute": "strength",
       "concealability": "8",
-      "strMin": 2,
+      "strMin": 1,
       "damage": "3L Stun",
       "weight": ".5",
       "availability": "2/12hrs",

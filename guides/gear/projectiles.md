@@ -46,7 +46,7 @@ Projectile & Thrown Weapons in the system's compendium packs. 61 entries, genera
 | Repeater Crossbow | MCB | 2 | 4 | 6M | 4 | 8/48hrs | 800¥ | CC p.13 | A five-bolt magazine that cocks itself; only the first shot needs a Ready Weapon action. |
 | Shuriken | SH | 8 | 0 | (STR)L | .25 | 2/24hrs | 30¥ | SR3 p.276 | Throwing stars: (STR)L, thrown with Throwing Weapons. |
 | Sling Launcher | SL | - | 5 | Per object | 7 | 1/14hrs | 40¥ | CC p.13 | A large sling needing two anchors and a third person to draw it; it throws objects under 1 kg at aerodynamic-grenade range, with scatter. |
-| Sling Shot | SH | 8 | 2 | 3L Stun | .5 | 2/12hrs | 5¥ | CC p.13 | A sling or shuriken-style thrown or slung weapon. |
+| Sling Shot | SH | 8 | 1 | 3L Stun | .5 | 2/12hrs | 5¥ | CC p.13 | A sling or shuriken-style thrown or slung weapon. |
 | Sling Shot | SH | 8 | 2 | 4L Stun | .5 | 2/12hrs | 10¥ | CC p.13 | A sling or shuriken-style thrown or slung weapon. |
 | Sling Shot | SH | 8 | 3 | 5L Stun | .5 | 2/12hrs | 15¥ | CC p.13 | A sling or shuriken-style thrown or slung weapon. |
 | Sling Shot | SH | 8 | 4 | 6L Stun | .5 | 2/12hrs | 20¥ | CC p.13 | A sling or shuriken-style thrown or slung weapon. |

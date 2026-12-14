@@ -2821,6 +2821,13 @@ export const MUTANTS = [
     impl:   () => null,
   },
   {
+    id:     'sling-str-min-on-the-wrong-sling',
+    suite:  'thrown-weapons',
+    module: '../scripts/data/thrown-weapons.mjs', klass: 'ThrownWeapons', method: 'fixStrMin',
+    was:    'guards TODO 414: matching on the Strength Minimum alone would rewrite the real Strength 2 sling (4L, 10¥)',
+    impl:   item => (Number(item?.system?.strMin) === 2 ? { 'system.strMin': 1 } : null),
+  },
+  {
     id:     'wall-after-the-vehicle-halves',
     suite:  'rocket',
     module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'behindWall',

@@ -4716,3 +4716,8 @@ Setup: a character with Projectile Weapons and Throwing Weapons at different rat
 - [ ] Throw a grenade so a wall stands between the blast and the car and the character: the card lists both with the Power reaching the wall and says a vehicle halves what gets past.
 - [ ] Press 🧱 the wall fell with a Barrier Rating of 4: the car's line reads "(P − 4) ÷ 2" (Power 10 → 3, a Level down); the character's reads "P − 4". Each resist button shows the same code.
 - [ ] Repeat with an HE rocket (rating as is, then halved) and an anti-vehicle one (half the rating, no halving).
+
+## 153. 🏹 The weakest Sling Shot is Strength Minimum 1 (TODO 414 — CC p.13; full Foundry restart for the pack; GM)
+Setup: before the change, drag the Sling Shot with 3L Stun and 5¥ from CC projectiles onto a character, and the 4L Stun one beside it.
+- [ ] In CC projectiles the 3L Stun sling reads Strength Minimum 1, cost 5; the 4L Stun one still reads 2 and 10.
+- [ ] Migration (GM): after the reload the owned 3L Stun sling reads Strength Minimum 1; the 4L Stun one still reads 2. A 3L Stun copy whose cost you changed first keeps its 2.
