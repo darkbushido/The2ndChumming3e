@@ -8977,6 +8977,30 @@ buy successes) are separate. **Fixed in 33032a90 and walked live under #220 (ite
 plain and a weapon roll); audit 2026-12-02.** Original note: reproduce first, note which roll it was, and check
 what the checkbox is meant to do. This is a bug fix, so it goes on `main`.
 
+## 217. ✅ Ploder's Karma Pool is 9 after only 34 Karma — **reported on prod, 2026-10-11** · fixed `7747b293`
+
+**Group:** 🔴 Confirmed bugs, still open · **Systems:** karma
+
+Observed: Ploder shows **Karma Pool 9** having been awarded **34 Karma** in total. Expected (SR3 p.244:
+*"each character starts with 1 Karma Pool"*, plus every twentieth point, tenth for humans):
+**4** if human (1 + 3), **2** otherwise (1 + 1). Not investigated yet. Check Ploder's 📒 Ledger
+for where the pool points came from (awards, manual edits, import, a refresh that adds instead of
+resetting) and their `totalKarma` and metatype. This is a bug fix, so it goes on `main`.
+
+**Partly fixed, `3d218466`:** the character importer was a likely source. It never set Total Karma, so
+the system's next award re-crossed the pool threshold from 0 and granted points again; it also took
+Good Karma without spending and brought burned pool back. Fixed for new imports. **Still open:**
+confirm Ploder's actual cause from their 📒 Ledger and `totalKarma`, and set their numbers by hand;
+existing imports keep their old figures. On prod, delete the world's "Import … character" macro so
+the system recreates it with the fix.
+
+**Closed.** The award, refresh and import paths are right now: 34 Karma gives Pool 4 (human) or 2 (elf), in one award or
+many (`tests/karma.test.mjs`, `tests/importer.test.mjs`). One gap remained and is fixed: ↺ on an older award took back
+its recorded split, leaving a Pool point the next award granted again; the split now comes from the current Total Karma.
+Old imports keep their figures: the GM sees an amber line with a confirmed **Set Pool to N…** button (never applied on
+its own). World macros refresh themselves since TODO 261, so nothing needs deleting on prod. Ploder's own cause could not
+be confirmed from the repo: [#530](TODO.md#530).
+
 ## 218. ✅ Karma Pool editable by the GM only — **requested in play, 2026-10-11** · `1a4c47bc`
 
 The maintainer: players should not be able to edit their Karma Pool. Make the field read-only on
@@ -8987,7 +9011,7 @@ stat stays editable; this narrows that to the GM for this field, which still fit
 rule. Make it a render-time lock, not a data-model one, so GM writes and the GM-routed spend verbs are
 untouched. Check whether a player's own sheet submit could still write it (the form submits every
 named input). Test: a source-level check that the field is GM-gated, plus a Foundry checklist
-step as a player. Related: [#217](TODO.md#217) (Ploder's pool reads 9). This is a feature, so it goes on a branch.
+step as a player. Related: [#217](#217) (Ploder's pool reads 9). This is a feature, so it goes on a branch.
 
 ## 220. ✅ 🧪 Test in Foundry — everything on branch `feature/karma-uses` — closed in ceddd694
 
@@ -11209,6 +11233,21 @@ capped at 4" (SR3 p.95: skill + Instruction, sized at multiplier 3); Gen. and Sp
 existing chip keeps its price and no migration is needed). The gear sheet's **Instruction** box and 🛒 Buy gear's Instruction row
 reprice the chip (`VirtualInstructor.change` / `withInstruction`); the Level dropdown on a chip with its own Instruction prices
 from it (`ModRatings.ratingChange`). Live: TESTING *Virtual Instructor: the Instruction field* (FULL restart — data model).
+
+## 353. ✅ Picking a level drops a gear item's "At the table" note (provisional number) — **found in the TODO 310 live check, 2026-12-04** · fixed `d3f425a3`
+
+**Group:** 🔴 Confirmed bugs, still open · **Systems:** gear
+
+On a world **Virt Instr Gen.**, the sheet's Level dropdown (Level 7) set the right price but the description lost its
+`sr3e-gear-note` ("At the table / In this system"). `ModRatings.ratingChange` replaces the description with the table row and
+calls `ModDescriptions.keepNote`, which carries only the `sr3e-mod-note` div (`NOTE_RE`, `scripts/data/mod-descriptions.mjs:20`)
+— not `sr3e-gear-note` (nor, likely, `sr3e-ware-note`). Every rated gear item whose levels carry a description is affected
+(🛒 Buy gear's `withLevel` too). Wanted: keepNote keeps any of the three notes; a unit test and a mutant. Not new with 310.
+
+**Fixed.** `keepNote` carries every `sr3e-*-note` (mod, gear, ware, weapon, vehicle/Matrix), so the sheet's Level
+dropdown and 🛒 Buy gear's `withLevel` keep them. The core archetype builder applies levels the same way: the pack was
+rebuilt and 8 characters got their ware notes back (`npm run packs:build` to ship). Owned copies that already lost a
+note get it from the 0.10.0 description migrations, which fill a missing one.
 
 ## 354. ✅ Firearm silhouettes: redraw the light MG, laser rifle and sniper stock — remainder of [#181](#181) — **DONE 2026-12-04 (branch claude/firearm-redraw)**
 
