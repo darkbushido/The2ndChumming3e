@@ -509,6 +509,9 @@ muscle-powered projectile weapons. The pack's `SH` code and `skill` field make i
 the shuriken's range, so moving it to `SL` would change its range bands. The maintainer's to confirm; a pack change needs a
 world migration.
 
+**Ruling (the maintainer, 2026-12-14):** it rolls **Projectile Weapons** and keeps the shuriken's range bands
+(CC p.13). Fix the pack and the skill, and migrate copies in worlds.
+
 ## 412. A fallen wall takes its Barrier Rating off a vehicle's already-halved blast Power (provisional number) — **found in TODO 364**
 
 **Group:** 📕 Rules not implemented · **Systems:** ranged, vehicles
@@ -516,6 +519,9 @@ world migration.
 The 🧱 "the wall fell" button works from each target's code after the vehicle reduction, so a vehicle resists
 Power ÷ 2 − rating. Reducing for the wall first and then for the vehicle gives (Power − rating) ÷ 2. The book (SR3 p.119,
 p.149) does not say which comes first. Rockets did this before grenades did. The maintainer's ruling.
+
+**Ruling (the maintainer, 2026-12-14):** the **wall first**, then the vehicle: (Power − Barrier Rating) ÷ 2, for
+grenades and rockets alike.
 
 ### 🪄 Spells & drugs
 
