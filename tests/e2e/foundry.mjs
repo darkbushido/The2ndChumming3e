@@ -451,6 +451,21 @@ export async function createTestActor(gmPage, {
 }
 
 /**
+ * Close every open dialog on each page. A dialog a test did not answer stays on that client for the whole worker,
+ * sits over the next test's dialog and takes its clicks — a timeout inside an unrelated step.
+ */
+export async function closeDialogs(...pages) {
+  for (const page of pages) {
+    await page.evaluate(async () => {
+      const Dialog = foundry.applications.api.DialogV2;
+      for (const app of [...foundry.applications.instances.values()]) {
+        if (app instanceof Dialog) await app.close({ animate: false }).catch(() => {});
+      }
+    }).catch(() => {});
+  }
+}
+
+/**
  * Delete actors by id, AND their tokens on every scene. Safe with ids that no longer exist.
  *
  * ⚠ Deleting the actor does NOT remove its tokens. `getTokenDocument()` yields an UNLINKED
@@ -486,10 +501,18 @@ export async function deleteActors(gmPage, ids) {
  * and orphaned tokens are invisible in the actor directory — they only show up on the map,
  * which is exactly where a GM notices them and nobody else does. Run this as arrange so a
  * previous crash cannot leave debris in someone's game.
+ *
+ * ⚠ Combats too (TODO 351): a run killed mid-test leaves its STARTED combat behind, and that
+ * becomes every client's `game.combat` — later specs then charge, pip and prompt against it.
+ * A combat goes only when every combatant is a test actor or has no actor left (so a GM's own
+ * encounter, or one they are still building with nobody in it, is left alone).
  */
 export async function sweepTestActors(gmPage, prefix = '__TEST') {
   const res = await gmPage.evaluate(async p => {
     if (!game.user.isGM) return { error: `${game.user.name} is not a GM — cannot sweep.` };
+    const dead = game.combats.filter(c => (c.started || c.combatants.size)
+      && c.combatants.every(x => !x.actor || (x.actor.name ?? '').startsWith(p))).map(c => c.id);
+    if (dead.length) await Combat.deleteDocuments(dead);
     let tokens = 0;
     for (const scene of game.scenes) {
       const doomed = scene.tokens.filter(t => (t.name ?? '').startsWith(p)).map(t => t.id);
@@ -500,7 +523,7 @@ export async function sweepTestActors(gmPage, prefix = '__TEST') {
     }
     const actors = game.actors.filter(a => (a.name ?? '').startsWith(p)).map(a => a.id);
     if (actors.length) await Actor.deleteDocuments(actors);
-    return { actors: actors.length, tokens };
+    return { actors: actors.length, tokens, combats: dead.length };
   }, prefix);
   if (res.error) throw new Error(`sweepTestActors: ${res.error}`);
   return res;

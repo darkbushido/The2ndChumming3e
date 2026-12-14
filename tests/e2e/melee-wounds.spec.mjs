@@ -7,16 +7,14 @@
  * pins the source; this proves it where it shows — the GM's melee window, opened on the GM's
  * client by a PLAYER's attack.
  *
- * ⚠ Compared against an UNHURT baseline run rather than a fixed number: reach (the troll
- * defender carries natural Reach 1), the GM window's pre-selected rows and the defender's weapon
+ * ⚠ Compared against an UNHURT baseline run rather than a fixed number: reach (the
+ * defender's Katana has Reach 1), the GM window's pre-selected rows and the defender's weapon
  * all move the base TNs, and none of that is what this spec is about. The claim is exact
  * anyway — the attacker's TN rises by the wound modifier and the defender's does not move.
  */
 import { test, expect } from './fixtures.mjs';
-import { fireAndForget, answerDialog, selectTarget, arrangeActor, clearChatAll } from './foundry.mjs';
-
-const ATTACKER = 'SWAT Team Member';    // Player2
-const DEFENDER = 'Troll Street Dealer'; // Player3
+import { fireAndForget, answerDialog, selectTarget, arrangeActor, clearChatAll, closeDialogs } from './foundry.mjs';
+import { ATTACKER, DEFENDER, createFighters, removeFighters } from './melee-actors.mjs';
 
 /** Set the attacker's Stun boxes (their owner's page) and return the derived wound modifier. */
 async function setStun(page, boxes) {
@@ -52,9 +50,15 @@ async function gmWindowTNs(atk, janitor) {
 }
 
 test.describe('melee wound modifier (F3)', () => {
-  test.beforeEach(async ({ janitor }) => { await clearChatAll(janitor.page); });
-  test.afterEach(async ({ player2, janitor }) => {
-    await setStun(player2.page, 0);           // the world is persistent — put the wounds back
+  let fighters = [];
+
+  test.beforeEach(async ({ janitor }) => {
+    await clearChatAll(janitor.page);
+    fighters = await createFighters(janitor.page);
+  });
+  test.afterEach(async ({ player2, player3, janitor }) => {
+    await closeDialogs(player2.page, player3.page, janitor.page);
+    await removeFighters(janitor.page, fighters);   // the wounds go with the actor
     await clearChatAll(janitor.page);
   });
 

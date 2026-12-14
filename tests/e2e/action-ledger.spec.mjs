@@ -12,7 +12,7 @@
 import { test, expect } from './fixtures.mjs';
 import {
   fireAndForget, selectTarget, createTestActor, deleteActors, sweepTestActors, clearChatAll,
-  answerDialog, answerDialogIfPresent, clickNewestChatButton, setNewestChatField, CHAT_LOG,
+  answerDialog, answerDialogIfPresent, clickNewestChatButton, setNewestChatField, closeDialogs, CHAT_LOG,
 } from './foundry.mjs';
 
 const SHOOTER = '__TEST Ledger Shooter';   // Player2, acting
@@ -76,6 +76,16 @@ const item = (page, actor, name) => page.evaluate(({ a, n }) => {
 }, { a: actor, n: name });
 
 /**
+ * Take the fire-mode dialog as ONE gun. The shooter holds several pistols, and since TODO 49 "Fire both" arrives
+ * ticked: the second gun then opens its own Select Target dialog, which nothing here answers.
+ */
+async function confirmOneGun(fm) {
+  const pair = fm.locator('#sr-pair');
+  if (await pair.count()) await pair.uncheck();
+  await fm.locator('footer button').first().click();
+}
+
+/**
  * One shot at the mark, through the real three-client flow: target → (fire mode) → GM TN window →
  * roll options → roll; the mark declares no dodge.
  */
@@ -116,14 +126,14 @@ Player2's open windows: ${JSON.stringify(open)}; ${weapon} ready=${ready}`);
   if (fa) {
     await fm.waitFor({ state: 'visible', timeout: 20_000 });
     await fm.locator('input[name="sr-fire-mode"][value="FA"]').check();
-    await fm.locator('footer button').first().click();
+    await confirmOneGun(fm);
   } else {
     // A gun with more than one mode (or an SA gun) may ask for the mode first: take its default.
     const first = await Promise.race([
       fm.waitFor({ state: 'visible', timeout: 30_000 }).then(() => 'mode'),
       w.waitFor({ state: 'visible', timeout: 30_000 }).then(() => 'gm'),
     ]);
-    if (first === 'mode') await fm.locator('footer button').first().click();
+    if (first === 'mode') await confirmOneGun(fm);
   }
   await w.waitFor({ state: 'visible', timeout: 30_000 });
   await w.locator('#sr-gm-tn').fill('2');
@@ -169,7 +179,8 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
     }, { s, m });
   });
 
-  test.afterEach(async ({ janitor }) => {
+  test.afterEach(async ({ janitor, player2, player3 }) => {
+    await closeDialogs(player2.page, player3.page, janitor.page);
     await janitor.page.evaluate(id => game.combats.get(id)?.delete(), combatId).catch(() => {});
     await deleteActors(janitor.page, created);
     created = [];
@@ -399,8 +410,12 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
   });
   // ── TESTING §40 boxes the first walk left (2026-12-03, e2e-ledger) ────────────────────────────
 
-  /** Back to the shooter on a fresh, empty phase. */
-  const freshPhase = page => page.evaluate(async ({ id, name }) => {
+  /**
+   * Back to the shooter on a fresh, empty phase. The new round asks the shooter (Sorcery) to declare Spell Defense
+   * on Player2; close that once it lands, or it sits over the dialogs that follow.
+   */
+  const freshPhase = async (page, player) => {
+    await page.evaluate(async ({ id, name }) => {
     // A new ROUND: the phase key is round + slot, so going back to slot 0 of the same round is the same phase.
     // nextRound re-rolls initiative, so slot 0 can be the mark — point the tracker at the SHOOTER's first slot.
     const c = game.combats.get(id);
@@ -408,7 +423,10 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
     const queue = c.flags.The2ndChumming3e.queue;
     const idx = queue.findIndex(s => c.combatants.get(s.id)?.name === name);
     await c._applySlot(queue, Math.max(0, idx));
-  }, { id: combatId, name: SHOOTER });
+    }, { id: combatId, name: SHOOTER });
+    await dlg(player, /Declare Spell Defense/i).waitFor({ state: 'visible', timeout: 15_000 });
+    await closeDialogs(player);
+  };
 
   test('melee and a spell are Complex; fists never ask; soak and spell resistance charge nobody (TODO 48)',
     async ({ player2, player3, janitor }) => {
@@ -444,7 +462,7 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
     expect(await markLedger(janitor.page, combatId, MARK), 'the defender\'s corner is reactive').toBe(0);
 
     // ── A spell: Complex (castSpell); the mark's Spell Resistance charges nobody ──
-    await freshPhase(janitor.page);
+    await freshPhase(janitor.page, player2.page);
     await fireAndForget(player2.page, `
       const a = game.actors.getName(${JSON.stringify(SHOOTER)});
       await a.items.getName('Manabolt').rollSpell();
@@ -478,7 +496,7 @@ spell diag: ${JSON.stringify(diag)}`);
     expect(await markLedger(janitor.page, combatId, MARK), 'nor the target').toBe(0);
 
     // ── A shot, then the mark's Damage Resistance (soak): nobody is charged ─────
-    await freshPhase(janitor.page);
+    await freshPhase(janitor.page, player2.page);
     await shoot(ctx, 'Pistol A');
     await expect.poll(async () => (await ledger(janitor.page, combatId)).simple, { timeout: 25_000 }).toBe(1);
     const afterShot = (await ledger(janitor.page, combatId)).log.length;
@@ -544,14 +562,14 @@ spell diag: ${JSON.stringify(diag)}`);
       await undo.getByRole('button', { name: /cancel/i }).click();
 
       // ── Loose rounds: Quickness 6 a Complex — 7 rounds is two ──────────────────
-      await freshPhase(janitor.page);
+      await freshPhase(janitor.page, player2.page);
       await reload('Pistol SA', 'Test Rounds', 7);
       await expect.poll(async () => (await ledger(janitor.page, combatId)).log.length, { timeout: 25_000 }).toBe(2);
       expect((await ledger(janitor.page, combatId)).log.map(e => e.action)).toEqual(['reloadFirearm', 'reloadFirearm']);
       expect((await item(player2.page, SHOOTER, 'Pistol SA')).loadedRounds).toBe(12);
 
       // ── Nocking an arrow: Ready Weapon, one Simple ──────────────────────────────
-      await freshPhase(janitor.page);
+      await freshPhase(janitor.page, player2.page);
       await reload('Standard Bow', 'Test Arrows');
       await expect.poll(async () => (await ledger(janitor.page, combatId)).simple, { timeout: 25_000 }).toBe(1);
       expect((await ledger(janitor.page, combatId)).log.map(e => e.action)).toEqual(['readyWeapon']);
@@ -629,7 +647,7 @@ spell diag: ${JSON.stringify(diag)}`);
       const fm = player2.page.locator('.application.dialog').filter({ has: player2.page.locator('input[name="sr-fire-mode"]') }).first();
       const w = dlg(janitor.page, /^GM — /);
       if (await Promise.race([fm.waitFor({ state: 'visible', timeout: 30_000 }).then(() => 1), w.waitFor({ state: 'visible', timeout: 30_000 }).then(() => 0)]))
-        await fm.locator('footer button').first().click();
+        await confirmOneGun(fm);
       await w.waitFor({ state: 'visible', timeout: 30_000 });
       await w.locator('#sr-gm-tn').fill('2');
       await w.getByRole('button', { name: /set target number/i }).click();
@@ -646,7 +664,7 @@ spell diag: ${JSON.stringify(diag)}`);
       expect((await ledger(janitor.page, combatId)).log.map(e => e.action), 'the drawn shot is the same Simple Action').toEqual(['quickDraw']);
 
       // ── Every die a 1 → fumbled: no Fire button, still holstered ────────────────
-      await freshPhase(janitor.page);
+      await freshPhase(janitor.page, player2.page);
       const before = await player2.page.evaluate(() => game.messages.size);
       await force(Array(reaction).fill(1));
       await quickDraw();
