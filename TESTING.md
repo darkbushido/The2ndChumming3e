@@ -4701,3 +4701,9 @@ Setup: a human player character with Total Karma 0, Karma Pool 1.
 - [ ] 🛒 or a world **Virt Instr Gen.** with its "At the table" note: pick Level 7 — the price changes and the note stays. Same for a cyberware item with a level (e.g. Cerebral Booster 2) and its "In this system" note.
 - [ ] Prod, Ploder: read their 📒 Ledger, set Total Karma to what was really awarded, then use the button (TODO 410).
 
+## 151. 🪨 A sling is kept, and a grenade is reduced against a vehicle (TODO 363/364 — CC p.13, SR3 pp.149-150; reload all clients)
+Setup: ammunition tracked; a character with a Sling Shot (CC projectiles) and a shuriken stack; a scene with a car, a troll NPC and a PC with grenades.
+- [ ] The Sling Shot is listed with the bows, with no ×quantity. Fire it twice: it is still on the sheet, its quantity unchanged, and it is still offered by 🎯 quick attack at quantity 0. The shuriken stack still counts down.
+- [ ] Throw an Offensive grenade (10S) by the car: the card shows the car's code as half Power and M, and the troll's as 10S less distance. Resist for the car: its Armor still comes off the Power.
+- [ ] Repeat with a launched mini-grenade, and with a grenade behind a wall ("the wall fell" lists the car's reduced code).
+- [ ] A blast whose code is Light (set a grenade to 10L) by the car alone: the card says "no effect — Light damage cannot affect a vehicle", with no resist button and no "No one caught".

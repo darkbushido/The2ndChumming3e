@@ -47,6 +47,13 @@ export async function run(t) {
 
   const halve = d => ({ damage: { power: Math.floor(d.power / 2), level: 'S' }, noEffect: false });
   const code = (isVehicle, warhead) => Rocket.targetCode({ power: 16, level: 'D' }, { isVehicle, warhead, ammoType: null }, halve);
+  // TODO 364: a grenade or mini-grenade has no warhead, and is reduced all the same (SR3 p.149-150).
+  t.is('a grenade is halved and a Level down against a vehicle', JSON.stringify(code(true, '')), JSON.stringify({ power: 8, level: 'S', ammoType: null, noEffect: false }));
+  t.is('…and not against a person', JSON.stringify(code(false, '')), JSON.stringify({ power: 16, level: 'D', ammoType: null }));
+  t.is('an anti-vehicle round without a warhead keeps its code', Rocket.targetCode({ power: 16, level: 'D' }, { isVehicle: true, warhead: '', ammoType: 'antiVehicle' }, halve).power, 16);
+  const resolver = read('scripts/documents/SR3EActor.js');
+  t.ok('the blast resolution reduces every blast, not only rockets', /const asBlastTarget = \(t, actor\) => \(\{ \.\.\.t, \.\.\.Rocket\.targetCode\(/.test(resolver) && !/grenadeType !== 'rocket'/.test(resolver));
+  t.ok('…including behind a wall', /\.map\(s => asBlastTarget\(/.test(resolver));
   t.is('AV keeps its code on a vehicle', JSON.stringify(code(true, 'av')), JSON.stringify({ power: 16, level: 'D', ammoType: 'antiVehicle' }));
   t.is('HE against a vehicle is halved, a Level down', `${code(true, 'he').power}${code(true, 'he').level}`, '8S');
   t.is('a person caught by an AV blast gets no armour piercing', code(false, 'av').ammoType, null);
@@ -67,5 +74,5 @@ export async function run(t) {
   t.is('warhead is carried to resolution, through explosions and into a held blast (TODO 373)', (actor.match(/aoeWarhead: (options|state)\.aoeWarhead/g) ?? []).length, 4);
   t.is('…and Intelligence', (actor.match(/aoeIntelligence: (options|state)\.aoeIntelligence/g) ?? []).length, 3);
   t.ok('resolution takes Intelligence off the scatter', /Rocket\.scatterReduction\(successes, gCfg\.scatterReduction \?\? 2, state\.aoeIntelligence\)/.test(actor));
-  t.ok('…and converts each target', /codes = codes\.map\(t => asRocketTarget\(/.test(actor));
+  t.ok('…and converts each target', /const reduced = codes\.map\(t => asBlastTarget\(/.test(actor));
 }

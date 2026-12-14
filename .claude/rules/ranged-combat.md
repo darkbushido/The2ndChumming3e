@@ -257,7 +257,9 @@ SR3 p.117 — SHOTGUN SPREAD EXAMPLE, choke 3  (each # row is 1 m of width; it w
 - **Bows & crossbows** (`projectile`, `SR3E.nockedAmmoByCategory`, `SR3EItem._usesNockedAmmo`): a magazine
   of 1; bows ↔ `arrow`, crossbows ↔ `bolt` (from the category: `_weaponLoadMechanism`/`_weaponMagazineSize`).
   Reload nocks one; firing spends it. Nocked column + ↻ only with `trackAmmo`. Slings never deplete.
-- **Thrown/grenades** (`SR3EItem._isConsumable`): `quantity` −1 per use (`_consumeThrown`) when tracking.
+- **Thrown/grenades** (`SR3EItem._isConsumable` → `ThrownWeapons.isConsumed`, `scripts/data/thrown-weapons.mjs`): `quantity` −1 per use
+  (`_consumeThrown`) when tracking. ⚠ **A sling is never used up** (TODO 363): the Sling Shot shares the shuriken's `SH` code (it uses
+  its range, CC p.13), so the name decides.
 - **Empty = inoperable** (tracking on): `rollWeapon` bails; the roll icon is faded/struck
   (`rollDisabled`, `SR3EActorSheet._weaponOutOfAmmo`); Reload stays active.
 - **Vehicle-mounted weapons** keep their own AV checkbox in the 🚗 dialog; no clip/reload.
@@ -310,6 +312,9 @@ Requires a scene.
    Clear removes either. Per-target Power = base − distance × the grenade's own falloff (`system.blast`,
    `scripts/data/blast.mjs`: Offensive −1/m, Defensive −1/.5 m, SR3 p.119, TODO 150; blank = −1/m), or the Chunky Salsa GUI
    (`game.sr3e.openChunkySalsa({...returnOnly})`) when confined. A soak button per caught PC or vehicle; NPCs batch (below).
+- **Vehicles in a blast** (TODO 233, 364): every blast — grenade, mini-grenade, rocket — is half Power and a Level down against a
+  vehicle unless anti-vehicle (`Rocket.targetCode`). SR3 p.149 names only the Damage Level for grenades; SR3 p.150
+  treats high explosives as normal weapons, Power halved too. A code left at Light is named on the card as no effect.
 - ⚠ **The throw's successes STAGE THE LEVEL** (SR3 p.119): each soak nets the two (`netStagedDamage`); the grenade
   card's staged level is a preview. ⚠ **POWER is never staged** (it's also the soak TN).
 - ⚠ **Walls** (TODO 149, `SR3EActor._wallBetween` — movement-wall `testCollision`, so an open door isn't a wall):

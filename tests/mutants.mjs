@@ -2807,6 +2807,25 @@ export const MUTANTS = [
     impl:   () => true,
   },
   {
+    id:     'sling-thrown-away',
+    suite:  'thrown-weapons',
+    module: '../scripts/data/thrown-weapons.mjs', klass: 'ThrownWeapons', method: 'isConsumed',
+    was:    'shipped to 0.9.1 (TODO 363): the Sling Shot shares the shuriken category, so firing it used up the sling',
+    impl:   (item, cats = []) => item?.type === 'thrown' || (item?.type === 'projectile' && cats.includes(item.system?.category ?? '')),
+  },
+  {
+    id:     'grenade-vehicle-not-reduced',
+    suite:  'rocket',
+    module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'targetCode',
+    was:    'shipped to 0.9.1 (TODO 364): only a rocket warhead was reduced against a vehicle; a grenade hit it with its full code (SR3 p.149)',
+    impl:   ({ power, level }, { isVehicle, warhead, ammoType = null }, toVehicle) => {
+      if (!isVehicle || !warhead) return { power, level, ammoType };
+      if (warhead === 'av') return { power, level, ammoType: 'antiVehicle' };
+      const vd = toVehicle({ power, level }, { av: false });
+      return { power: vd.damage.power, level: vd.damage.level, ammoType, noEffect: vd.noEffect };
+    },
+  },
+  {
     id:     'rocket-intelligence-keeps-the-scatter',
     suite:  'rocket',
     module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'scatterReduction',

@@ -13,6 +13,7 @@ import { CHARGEN_SPEC_GAP } from '../data/skill-rules.mjs';
 import { itemRating, vcrLevel, displayName } from '../data/item-rating.mjs';
 import { CarriedLoad } from '../data/carried-load.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
+import { ThrownWeapons } from '../data/thrown-weapons.mjs';
 import { BookPage } from '../data/book-page.mjs';
 import { CyberWeapons } from '../data/cyber-weapons.mjs';
 import { SR3ESpellLearning } from '../SR3ESpellLearning.js';
@@ -1691,11 +1692,12 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     </div>`;
   };
 
-  const bows         = projectiles.filter(i => BOW_CATS.has(i.system.category ?? ''));
-  const legacyThrown = projectiles.filter(i => THROWN_CATS.has(i.system.category ?? ''));
+  const isBow        = i => BOW_CATS.has(i.system.category ?? '') || ThrownWeapons.isSling(i);   // TODO 363
+  const bows         = projectiles.filter(isBow);
+  const legacyThrown = projectiles.filter(i => !isBow(i) && THROWN_CATS.has(i.system.category ?? ''));
   const uncatProj    = projectiles.filter(i => {
     const cat = i.system.category ?? '';
-    return !BOW_CATS.has(cat) && !THROWN_CATS.has(cat) && cat !== '';
+    return !isBow(i) && !THROWN_CATS.has(cat) && cat !== '';
   });
   const allThrown  = [...thrown, ...legacyThrown];
 
@@ -1915,12 +1917,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const BOW_CATS    = new Set(['Bow', 'LCB', 'MCB', 'HCB', 'SL']);
     const THROWN_CATS = new Set(['TK', 'SH', 'Imp', 'Ctrp', 'GR', 'BOL', 'THR', 'other']);
 
-    const bows   = projectiles.filter(i => BOW_CATS.has(i.system.category ?? ''));
-    const thrown = projectiles.filter(i => THROWN_CATS.has(i.system.category ?? ''));
-    const uncategorised = projectiles.filter(i => {
-      const cat = i.system.category ?? '';
-      return !BOW_CATS.has(cat) && !THROWN_CATS.has(cat);
-    });
+    const isBow  = i => BOW_CATS.has(i.system.category ?? '') || ThrownWeapons.isSling(i);   // TODO 363
+    const bows   = projectiles.filter(isBow);
+    const thrown = projectiles.filter(i => !isBow(i) && THROWN_CATS.has(i.system.category ?? ''));
+    const uncategorised = projectiles.filter(i => !isBow(i) && !THROWN_CATS.has(i.system.category ?? ''));
 
     const _row = w => `
       <div class="item-row" data-item-id="${w.id}">
