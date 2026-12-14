@@ -30,6 +30,7 @@
  * written from the examples alone passes against the code as it was. The fractional and
  * divergent cases below are the point of this file.
  */
+import { Ledger } from '../scripts/data/ledger.mjs';
 import { installGlobals, installGame } from './helpers/foundry.mjs';
 installGlobals();
 const { SR3E } = await import('../scripts/config.js');
@@ -396,4 +397,43 @@ export async function run(t) {
   t.ok('hasGoodKarma: a character',         SR3EActor.hasGoodKarma({ system: { karma: 0 } }));
   t.ok('hasGoodKarma: not an NPC',          !SR3EActor.hasGoodKarma({ system: { nuyen: 0 } }));
   t.ok('hasGoodKarma: not nothing',         !SR3EActor.hasGoodKarma(null));
+
+  /* ── TODO 217: a Pool of 9 after 34 Karma ────────────────────────────────────── */
+  const career = (metatype, awards) => awards.reduce((c, a) => {
+    const r = SR3EActor.karmaAward(c.totalKarma, a, metatype);
+    return { ...c, totalKarma: r.newTotal, karmaPool: c.karmaPool + r.poolGained, karma: c.karma + r.goodKarma };
+  }, { metatype, karma: 0, totalKarma: 0, karmaPool: 1 });
+  for (const [meta, pool] of [['human', 4], ['elf', 2]]) {
+    for (const awards of [[34], [5, 5, 5, 5, 5, 5, 4], new Array(34).fill(1)]) {
+      const c = career(meta, awards);
+      t.eq(`${meta}: 34 Karma in ${awards.length} award(s) is Pool ${pool} (p.244, p.246)`,
+        [c.totalKarma, c.karmaPool, c.karma], [34, pool, 34 - (pool - 1)]);
+    }
+  }
+  t.eq('a Pool of 9 on a human with 34 is named, with the rule\'s figure',
+    SR3EActor.karmaPoolExcess({ metatype: 'human', totalKarma: 34, karmaPool: 9 }), { pool: 9, expected: 4, total: 34 });
+  t.is('…the right figure is not', SR3EActor.karmaPoolExcess({ metatype: 'human', totalKarma: 34, karmaPool: 4 }), null);
+  t.is('…nor a smaller one: burned points stay gone', SR3EActor.karmaPoolExcess({ metatype: 'human', totalKarma: 34, karmaPool: 1 }), null);
+
+  /* Undo an OLDER award: the Pool point belongs to whichever award now crosses the threshold. */
+  const line = award => ({ kind: 'total', when: 1, delta: award.totalKarma, revert: { award } });
+  const state = career('human', [5, 5]);                        // the second award crossed 10
+  t.eq('two awards of 5: Pool 2, Good Karma 9', [state.karmaPool, state.karma], [2, 9]);
+  const apply = (sys, plan) => plan.reduce((o, r) => ({ ...o, [r.key]: r.to }), sys);
+  const first = Ledger.awardPlan(line({ karma: 5, totalKarma: 5, karmaPool: 0 }), state, { divisor: 10 });
+  const afterFirst = apply(state, first);
+  t.eq('undoing the FIRST leaves what the second alone gives: Total 5, Pool 1, Good Karma 5',
+    [afterFirst.totalKarma, afterFirst.karmaPool, afterFirst.karma], [5, 1, 5]);
+  t.ok('…and says the split is not that award\'s own', first.find(r => r.key === 'karmaPool')?.moved === true);
+  const second = apply(afterFirst, Ledger.awardPlan(line({ karma: 4, totalKarma: 5, karmaPool: 1 }), afterFirst, { divisor: 10 }));
+  t.eq('…then undoing the second returns to the start', [second.totalKarma, second.karmaPool, second.karma], [0, 1, 0]);
+  const latest = Ledger.awardPlan(line({ karma: 4, totalKarma: 5, karmaPool: 1 }), state, { divisor: 10 });
+  t.ok('undoing the latest award takes its own split, unmarked', !latest.some(r => r.moved)
+    && apply(state, latest).karmaPool === 1 && apply(state, latest).karma === 5);
+
+  const sheet217 = readFileSync(new URL('../scripts/sheets/SR3EActorSheet.js', import.meta.url), 'utf8');
+  t.ok('the ↺ gives awardPlan the metatype\'s divisor', /awardPlan\(entry, actor\.system,\s*\{ divisor: game\.sr3e\.SR3EActor\.karmaPoolDivisor\(actor\.system\.metatype\) \}\)/.test(sheet217));
+  t.ok('the excess notice is the GM\'s, for player characters', /karmaFields && game\.user\.isGM && game\.sr3e\.SR3EQuery\.isPlayerCharacter\(this\.actor\)\s*\?\s*this\._karmaPoolNotice\(sys\)/.test(sheet217));
+  t.ok('…and its correction is asked first, GM only', /static async _onCorrectKarmaPool\(\) \{\s*if \(!game\.user\.isGM\) return;[\s\S]{0,900}DialogV2\.wait[\s\S]{0,600}if \(!ok\) return;\s*await actor\.update/.test(sheet217));
 }
+

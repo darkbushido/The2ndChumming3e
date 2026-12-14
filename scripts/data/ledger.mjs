@@ -145,11 +145,27 @@ export const Ledger = {
    * (plain keys: Foundry expands dotted keys in update options). Subtracting the amounts, not restoring the old
    * values, keeps whatever happened since. ⚠ Good Karma already spent can go below 0 — reported, never refused;
    * the Pool and nuyen stop at 0 (their fields' minimum). Pure.
+   *
+   * ⚠ **Which points were Pool points depends on the career total NOW** (TODO 217, SR3 p.246: every
+   * tenth/twentieth point earned). Undoing an older award after a later one crossed the threshold took
+   * back that award's recorded split, left the Pool a point high, and the next award granted it again.
+   * With `divisor` (the actor's: 10 human, else 20) the Pool share is the thresholds the current total
+   * loses, and Good Karma takes the rest; such rows carry `moved`.
    * @returns {null | Array<{key: string, path: string, label: string, delta: number, from: number, to: number, short: boolean}>}
    */
-  awardPlan(e, sys) {
+  awardPlan(e, sys, { divisor = 0 } = {}) {
     if (!Ledger.undoable(e) || e.kind !== 'total') return null;
-    const a = e.revert.award ?? {};
+    const a = { ...(e.revert.award ?? {}) };
+    let moved = false;
+    if (divisor > 0 && num(a.totalKarma) > 0) {
+      const total  = Math.max(0, num(sys?.totalKarma));
+      const points = Math.floor(total / divisor) - Math.floor(Math.max(0, total - num(a.totalKarma)) / divisor);
+      moved = points !== num(a.karmaPool);
+      if (moved) {
+        a.karma = num(a.karma) + num(a.karmaPool) - points;
+        a.karmaPool = points;
+      }
+    }
     const FIELDS = [
       ['karma', 'Good Karma', false], ['totalKarma', 'Total Karma', false],
       ['karmaPool', 'Karma Pool', true], ['nuyen', 'Nuyen', true],
@@ -158,7 +174,8 @@ export const Ledger = {
       const from = num(sys?.[key]);
       const raw  = from - num(a[key]);
       const to   = floored ? Math.max(0, raw) : raw;
-      return { key, path: `system.${key}`, label, delta: -num(a[key]), from, to, short: raw < 0 };
+      return { key, path: `system.${key}`, label, delta: -num(a[key]), from, to, short: raw < 0,
+               ...(moved && (key === 'karma' || key === 'karmaPool') ? { moved: true } : {}) };
     });
   },
 

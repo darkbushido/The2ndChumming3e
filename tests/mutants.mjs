@@ -6963,4 +6963,27 @@ export const MUTANTS = [
     },
   },
 
+  {
+    id:     'karma-pool-excess-names-a-burned-pool',
+    suite:  'karma',
+    ...ACTOR, method: 'karmaPoolExcess',
+    was:    'any Pool differing from the career total named, so a burned point was offered back (TODO 217, SR3 p.246)',
+    impl:   (sys) => {
+      const total = Number(sys?.totalKarma) || 0;
+      const expected = 1 + Math.floor(total / (sys?.metatype === 'human' ? 10 : 20));
+      return sys?.karmaPool !== expected ? { pool: sys.karmaPool, expected, total } : null;
+    },
+  },
+  {
+    id:     'award-undo-keeps-the-recorded-split',
+    suite:  'karma',
+    module: '../scripts/data/ledger.mjs', klass: 'Ledger', method: 'awardPlan',
+    was:    'undoing an older award took back its recorded split, leaving a Pool point the next award granted again (TODO 217)',
+    impl:   (e, sys) => {
+      const a = e.revert.award ?? {};
+      return ['karma', 'totalKarma', 'karmaPool'].filter(k => Number(a[k]) > 0)
+        .map(key => ({ key, from: sys[key], to: sys[key] - a[key], delta: -a[key] }));
+    },
+  },
+
 ];
