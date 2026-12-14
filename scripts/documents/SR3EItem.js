@@ -33,6 +33,7 @@ import { RangeBands } from '../data/range-bands.mjs';
 import { VehicleMounts } from '../data/vehicle-mounts.mjs';
 import { vehicleStat } from '../data/vehicle-mods.mjs';
 import { Fling } from '../data/fling.mjs';
+import { ThrownWeapons } from '../data/thrown-weapons.mjs';
 import { Clout } from '../data/clout.mjs';
 import { Hands } from '../data/hands.mjs';
 import { TwoWeapon } from '../data/two-weapon.mjs';
@@ -2293,11 +2294,7 @@ export class SR3EItem extends Item {
    * True for weapons consumed on use (thrown weapons / grenades). Bows are reusable.
    */
   _isConsumable() {
-    if (this.type === 'thrown') return true;
-    if (this.type === 'projectile') {
-      return game.sr3e.SR3E.thrownCategories.includes(this.system.category ?? '');
-    }
-    return false;
+    return ThrownWeapons.isConsumed(this, game.sr3e.SR3E.thrownCategories);   // a sling is not (TODO 363)
   }
 
   /**

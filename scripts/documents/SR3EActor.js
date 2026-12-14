@@ -5392,11 +5392,14 @@ _prepareCharacter(sys, attr) {
      * ⚠ p.119 also offers an OPTIONAL rule where the GM instead rolls half the grenade's
      *   Power against TN 4 to stage up. That is a different rule and is not implemented;
      *   this is the standard one. */
-    // A rocket against a vehicle: halved and a Level down unless anti-vehicle (p.149, TODO 233).
-    const asRocketTarget = (t, actor) => state.grenadeType !== 'rocket' ? t : { ...t, ...Rocket.targetCode(t,
-      { isVehicle: actor?.type === 'vehicle', warhead: state.aoeWarhead, ammoType: state.ammoType ?? null },
-      (d, o) => SR3EItem.vehicleTargetDamage(d, o)) };
-    codes = codes.map(t => asRocketTarget(t, actorFrom(t.actorId))).filter(t => !t.noEffect);
+    /* Any blast against a vehicle — grenade, mini-grenade, rocket — is halved and a Level down unless
+     * anti-vehicle (SR3 p.149-150, TODO 233 and 364). A code left at Light cannot touch it: named, not dropped. */
+    const asBlastTarget = (t, actor) => ({ ...t, ...Rocket.targetCode(t,
+      { isVehicle: actor?.type === 'vehicle', warhead: state.aoeWarhead, ammoType: t.ammoType ?? state.ammoType ?? null },
+      (d, o) => SR3EItem.vehicleTargetDamage(d, o)) });
+    const reduced = codes.map(t => asBlastTarget(t, actorFrom(t.actorId)));
+    const unharmed = reduced.filter(t => t.noEffect);
+    codes = reduced.filter(t => !t.noEffect);
 
     {
       const staged = codes.map(t => {
@@ -5411,12 +5414,13 @@ _prepareCharacter(sys, attr) {
 
     let hitLines = codes.length
       ? codes.map(t => `<div style="font-size:11px;margin-top:2px"><strong>${t.name}</strong>: ${t.power}${t.level}${t.dist != null ? ` <span style="color:var(--sr-muted)">(${t.dist}m)</span>` : ''}${t.staged ? ` <span style="color:var(--sr-gold)">(staged up by ${successes} hit${successes !== 1 ? 's' : ''}, p.119)</span>` : ''}</div>`).join('')
-      : '<div style="font-size:11px;color:var(--sr-muted)">No one caught in the blast.</div>';
+      : unharmed.length ? '' : '<div style="font-size:11px;color:var(--sr-muted)">No one caught in the blast.</div>';
+    hitLines += unharmed.map(t => `<div style="font-size:11px;margin-top:2px;color:var(--sr-muted)"><strong>${t.name}</strong>: no effect — Light damage cannot affect a vehicle (SR3 p.149)</div>`).join('');
     // Behind a wall (TODO 149): Power as it reaches the wall, and the GM's button for a wall that falls.
     if (shielded.length && !state.aoeEffect) {
       const perM = Blast.rate(state.aoeBlast);
       const behind = shielded
-        .map(s => asRocketTarget({ actorId: actorRef(s.actor), name: s.actor.name, dist: s.dist, power: Blast.power(basePower, s.dist, perM), level }, s.actor))
+        .map(s => asBlastTarget({ actorId: actorRef(s.actor), name: s.actor.name, dist: s.dist, power: Blast.power(basePower, s.dist, perM), level }, s.actor))
         .filter(s => s.power > 0 && !s.noEffect);
       if (behind.length) {
         hitLines += `<div style="font-size:11px;margin-top:4px;color:var(--sr-amber)">🧱 Behind a wall — not caught unless it falls (SR3 p.119): `

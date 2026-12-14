@@ -60,15 +60,16 @@ export const Rocket = {
   },
 
   /**
-   * One target's code in a rocket blast. A vehicle: anti-vehicle keeps Power and Level (and its soak halves
-   * the armour); anything else is halved and drops a Level, like a grenade (p.149) — `toVehicle` is that
-   * rule (`SR3EItem.vehicleTargetDamage`). A person caught by an AV blast resists it as an ordinary
-   * explosion: its armour piercing is a vehicle rule.
+   * One target's code in ANY blast — grenade, mini-grenade or rocket (TODO 364). A vehicle: anti-vehicle
+   * keeps Power and Level (and its soak halves the armour); anything else is halved and drops a Level
+   * (SR3 p.149-150) — `toVehicle` is that rule (`SR3EItem.vehicleTargetDamage`). A grenade has no
+   * warhead (`''`). A person caught by an AV blast resists it as an ordinary explosion: its armour
+   * piercing is a vehicle rule.
    * @returns {{power:number, level:string, ammoType:string|null, noEffect?:boolean}}
    */
   targetCode({ power, level }, { isVehicle, warhead, ammoType = null }, toVehicle) {
     if (!isVehicle) return { power, level, ammoType };
-    if (warhead === 'av') return { power, level, ammoType: 'antiVehicle' };
+    if (warhead === 'av' || ammoType === 'antiVehicle') return { power, level, ammoType: 'antiVehicle' };
     const vd = toVehicle({ power, level }, { av: false });
     return { power: vd.damage.power, level: vd.damage.level, ammoType, noEffect: vd.noEffect };
   },

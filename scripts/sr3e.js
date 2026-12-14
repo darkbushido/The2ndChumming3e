@@ -10,6 +10,7 @@ import { SR3EActor } from './documents/SR3EActor.js';
 import { SR3EMigrations } from './SR3EMigrations.js';
 import { SR3EPackRepair } from './SR3EPackRepair.js';
 import { AmmoStock } from './data/ammo-stock.mjs';
+import { ThrownWeapons } from './data/thrown-weapons.mjs';
 import { restockImage, restockActorImage, mountIconUpdates } from './data/item-icons.mjs';
 import { SkillRules } from './data/skill-rules.mjs';
 import { EssenceHoles } from './data/essence-holes.mjs';
@@ -2470,7 +2471,6 @@ Hooks.on('updateActor', async (actor, changes, options) => {
 // the equipped melee weapon, ready thrown weapons, and bows.
 function _sr3eReadyWeapons(actor) {
   const trackAmmo = game.settings.get('The2ndChumming3e', 'trackAmmo');
-  const thrownCats = game.sr3e.SR3E.thrownCategories ?? [];
   const awakened   = (actor.system.attributes?.magic?.value ?? actor.system.attributes?.magic?.base ?? 0) > 0;
   const out = [];
   for (const i of actor.items) {
@@ -2480,7 +2480,7 @@ function _sr3eReadyWeapons(actor) {
       // The equipped weapon, and every body weapon — a spur or hand razors need no Equip (TODO 151).
       if (actor.system.equippedMelee === i.id || ReadyWeapon.isBodyWeapon(i)) out.push(i);
     } else if (i.type === 'thrown' || i.type === 'projectile') {
-      const consumable = i.type === 'thrown' || thrownCats.includes(i.system.category ?? '');
+      const consumable = ThrownWeapons.isConsumed(i, game.sr3e.SR3E.thrownCategories ?? []);   // not a sling (TODO 363)
       if (i.type === 'projectile' && i._usesNockedAmmo?.()) {        // bow / crossbow (nocked)
         if (!trackAmmo || (i.system.loadedRounds ?? 0) > 0) out.push(i);
       } else if (!consumable) {

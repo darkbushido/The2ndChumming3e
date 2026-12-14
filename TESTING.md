@@ -4684,3 +4684,10 @@ Setup: a combat with two mages, a scene with a car (Armor 2) and one ally.
 - [ ] Cast the Powerbolt at Force 2, then a Manabolt, at the car: ⚠ "Armor 2 is at least Force 2" and ⚠ "mana spells do not affect vehicles"; the button is still there.
 - [ ] Place a ward so it stands between mage A and the protected ally (both outside it), then with the ally inside it: the prompt and the block button show ⚠ "through a barrier". Move both inside, or clear the line: no warning. A broken ward (Force 0) does not warn.
 - [ ] Mage A creates a ward: their own ward never warns them. Tick the ward itself as a subject, stand more than Magic × 100 m away, with another ward between: no warning. Mage B ticking A's ward does get the range and barrier warnings.
+
+## 149. 🪨 A sling is kept, and a grenade is reduced against a vehicle (TODO 363/364 — CC p.13, SR3 pp.149-150; reload all clients)
+Setup: ammunition tracked; a character with a Sling Shot (CC projectiles) and a shuriken stack; a scene with a car, a troll NPC and a PC with grenades.
+- [ ] The Sling Shot is listed with the bows, with no ×quantity. Fire it twice: it is still on the sheet, its quantity unchanged, and it is still offered by 🎯 quick attack at quantity 0. The shuriken stack still counts down.
+- [ ] Throw an Offensive grenade (10S) by the car: the card shows the car's code as half Power and M, and the troll's as 10S less distance. Resist for the car: its Armor still comes off the Power.
+- [ ] Repeat with a launched mini-grenade, and with a grenade behind a wall ("the wall fell" lists the car's reduced code).
+- [ ] A blast whose code is Light (set a grenade to 10L) by the car alone: the card says "no effect — Light damage cannot affect a vehicle", with no resist button and no "No one caught".
