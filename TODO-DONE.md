@@ -11293,3 +11293,19 @@ its powers off; lost-point and ordeal geasa sit on powers; a magician adept's Ka
 warning; every distinct geas counts toward Willpower; a magician adept's Magic still rises when a technique is taken.
 Checked against MitS pp.24, 33 and SR3 p.168 (PDF = printed + 2). Not checked in a live Foundry (TESTING §141).
 Left out: 396, 397.
+
+## 382. ✅ Learning spells — the leftovers from 229 (provisional) — **DONE 2026-12-13** (`0fb10ad4`)
+
+229 shipped the rules modules (`spell-learning.mjs`, `permanent-spell.mjs`), the Learn dialog's teacher/formula,
+price, Instruction dice and Sorcery-successes fields, the Spell Points tally and the permanent-spell note. Still open:
+- The Sorcery Test is rolled by the 🎲 button, then the player re-opens Learn and types the successes — no
+  automatic hand-off; the Magic Background complementary dice are not added by the system.
+- The tally counts spells only; foci bonded (1 per Karma) and starting spirits (Force + 2 per service) have
+  `SpellPoints.focusCost`/`spiritCost` but no sheet field to feed them.
+- Nuyen for teacher, formula and bought Spell Points (25,000¥) is shown, never deducted; lodge / library rating is
+  not checked.
+- The permanent-spell note is on the cast card only; no allocate-successes control and no running tracker.
+
+Built: the Sorcery Test ends in a card with a Learn button, Magic Background rolled as a complementary skill (p.97);
+bonded foci and typed starting spirits in the tally; lodge / library and nuyen shown; **⏳ Set aside successes** on a
+Permanent cast; part turns round up (maintainer rulings, 2026-12-13). Checklist: TESTING.md §142. Remainder: #470.
