@@ -9,6 +9,7 @@ import { Rocket } from '../data/rocket.mjs';
 import * as Sustaining from '../data/sustaining.mjs';
 import { PermanentSpell } from '../data/permanent-spell.mjs';
 import { DetectionSpells } from '../data/detection-spells.mjs';
+import { SpellResult } from '../data/spell-result.mjs';
 import { DrugRules } from '../data/drug-rules.mjs';
 import { Ledger } from '../data/ledger.mjs';
 import { Blast } from '../data/blast.mjs';
@@ -4021,13 +4022,13 @@ _prepareCharacter(sys, attr) {
           const stagedStr     = `${previewStaged.power}${previewStaged.level}`;
           const stages        = Math.floor(successes / 2);
           const hitsTxt       = `${successes} hit${successes !== 1 ? 's' : ''}`;
-          const stageLine     = stages > 0
+          const stageLine     = sc.noDamage ? '' : stages > 0
             ? `${hitsTxt} stages up ×${stages}. <strong>${sc.rawDamage} → ${stagedStr}</strong>`
             : `${hitsTxt} — no stage up. <strong>${sc.rawDamage}</strong>`;
           stagingHtml = `
             <div class="sr-staging-result">
-              🔮 ${sc.spellName ?? 'Spell'} (${sc.rawDamage}) cast — <strong>${successes} success${successes !== 1 ? 'es' : ''}</strong> vs TN ${tn}${sc.tnSource ? ` <span style="color:var(--sr-muted)">(${sc.tnSource})</span>` : ''}<br>
-              ${[sc.limitDrainNote, ...(sc.limitWarnings ?? []), sc.multiDrain ? `Several spells: Drain TN +${sc.multiDrain} (p.181)` : ''].filter(Boolean).map(n => `<span style="color:var(--sr-amber);font-size:11px">${n}</span><br>`).join('')}
+              🔮 ${sc.spellName ?? 'Spell'}${sc.noDamage ? '' : ` (${sc.rawDamage})`} cast — <strong>${successes} success${successes !== 1 ? 'es' : ''}</strong> vs TN ${tn}${sc.tnSource ? ` <span style="color:var(--sr-muted)">(${sc.tnSource})</span>` : ''}<br>
+              ${[sc.limitDrainNote, sc.senseNote, ...(sc.limitWarnings ?? []), sc.multiDrain ? `Several spells: Drain TN +${sc.multiDrain} (p.181)` : ''].filter(Boolean).map(n => `<span style="color:var(--sr-amber);font-size:11px">${n}</span><br>`).join('')}
               ${sc.isDetection
                 ? `The sense of <strong>${sc.subjectName}</strong> reaches <strong>${sc.senseRange} m</strong> (p.191). Each target
                    not voluntarily detected resists with Willpower; the net successes set the result (p.192).
@@ -4852,6 +4853,10 @@ _prepareCharacter(sys, attr) {
       if (rc.detection) {
         // A detection spell does no damage: the net successes are read off the Results table (p.192).
         spellResistResultHtml = SR3EActor._detectionLine(tName, net);
+      } else if (rc.noDamage) {
+        // No damage to stage: the card states the result and applies nothing (p.183, TODO 384).
+        spellResistResultHtml = SpellResult.html({ targetName: tName, spellName: rc.spellName, bookPage: rc.bookPage,
+          net, threshold: SR3EActor._spellThreshold(rc.spellName, rc.category, actorFrom(rc.targetActorId)) });
       } else if (net <= 0) {
         spellResistResultHtml = `<div class="sr-soak-result sr-soak-blocked">✨ Spell resisted — ${successes} resistance hit${successes !== 1 ? 's' : ''} ≥ ${rc.attackSuccesses ?? 0} casting hit${(rc.attackSuccesses ?? 0) !== 1 ? 's' : ''}. No effect.</div>`;
       } else {
@@ -11888,8 +11893,9 @@ _prepareCharacter(sys, attr) {
 
     if (currentSuccesses > 0) {
       html += `<div class="sr-roll-meta">
-        🔮 ${sc.spellName} — <strong>${currentSuccesses} casting hit${currentSuccesses !== 1 ? 's' : ''}</strong> after defense;
-        base <strong>${sc.rawDamage}</strong>. ${(sc.isElemental || sc.isFling || sc.isClout)
+        🔮 ${sc.spellName} — <strong>${currentSuccesses} casting hit${currentSuccesses !== 1 ? 's' : ''}</strong> after defense${
+          sc.noDamage ? '' : `;
+        base <strong>${sc.rawDamage}</strong>`}. ${(sc.isElemental || sc.isFling || sc.isClout)
           ? 'Each target may dodge, then resists the damage (p.183, p.197).'
           : `Each target resists vs Force ${force}.`}
       </div>`;
@@ -11902,7 +11908,7 @@ _prepareCharacter(sys, attr) {
         if (own > 0) html += SR3EActor._spellResistButton(sc, targetId, own);
       }
     } else {
-      html += `<div class="sr-roll-meta">✨ Spell completely defended — no damage to resist.</div>`;
+      html += `<div class="sr-roll-meta">✨ Spell completely defended — ${sc.noDamage ? 'no effect' : 'no damage to resist'}.</div>`;
     }
 
     // Drain is always owed
@@ -12021,6 +12027,25 @@ _prepareCharacter(sys, attr) {
       (${successes} success${successes === 1 ? '' : 'es'}): ${DetectionSpells.resultText(successes)}</div>`;
   }
 
+  /** The Threshold of this spell against this actor (TODO 384) — the attributes as they stand now. */
+  static _spellThreshold(spellName, category, tActor) {
+    const attr = key => tActor?.system?.attributes?.[key]?.value ?? tActor?.system?.attributes?.[key]?.base;
+    return SpellResult.threshold(spellName, category, { willpower: attr('willpower'), body: attr('body') });
+  }
+
+  /**
+   * A target that makes no Resistance Test: every success goes to the effect (p.183) — but a Threshold still
+   * has to be met, and a non-damaging spell states what its successes do (TODO 384).
+   */
+  static _unresistedLine(sc, tActor, successes, effect) {
+    const line = `<div class="sr-roll-meta" style="font-size:11px">${effect}</div>`;
+    if (!sc.noDamage || !(successes > 0)) return line;
+    const threshold = SR3EActor._spellThreshold(sc.spellName, sc.category, tActor);
+    const stated = SpellResult.html({ targetName: tActor.name, spellName: sc.spellName, bookPage: sc.bookPage,
+      net: successes, threshold });
+    return SpellResult.verdict(successes, threshold) === 'below' ? stated : line + stated;
+  }
+
   static _spellResistButton(sc, targetId, attackSuccesses) {
     const tActor = actorFrom(targetId);
     if (!tActor) return '';
@@ -12032,13 +12057,13 @@ _prepareCharacter(sys, attr) {
      * here, so counterspelling (which lowers `attackSuccesses` first) still applies. */
     if (!sc.isElemental && !sc.isFling && !sc.isClout && WillingTarget.isNonLiving(tActor.type)) {
       if (sc.isDetection) return SR3EActor._detectionLine(tActor.name, attackSuccesses);
-      return `<div class="sr-roll-meta" style="font-size:11px">🧱 ${WillingTarget.effectLine({
-        targetName: tActor.name, spellName: sc.spellName ?? 'The spell', successes: attackSuccesses, nonLiving: true })}</div>`;
+      return SR3EActor._unresistedLine(sc, tActor, attackSuccesses, `🧱 ${WillingTarget.effectLine({
+        targetName: tActor.name, spellName: sc.spellName ?? 'The spell', successes: attackSuccesses, nonLiving: true })}`);
     }
     if (WillingTarget.resolvesUnresisted(sc, targetId)) {
       if (sc.isDetection) return SR3EActor._detectionLine(tActor.name, attackSuccesses);
-      return `<div class="sr-roll-meta" style="font-size:11px">🤝 ${WillingTarget.effectLine({
-        targetName: tActor.name, spellName: sc.spellName ?? 'The spell', successes: attackSuccesses, touch: !!sc.touch })}</div>`;
+      return SR3EActor._unresistedLine(sc, tActor, attackSuccesses, `🤝 ${WillingTarget.effectLine({
+        targetName: tActor.name, spellName: sc.spellName ?? 'The spell', successes: attackSuccesses, touch: !!sc.touch })}`);
     }
 
     /* ── Elemental Manipulation · SR3 p.183 ─────────────────────────────────────────────────
@@ -12108,6 +12133,9 @@ _prepareCharacter(sys, attr) {
       baseDamage:      sc.damageBase,
       rawDamage:       sc.rawDamage,
       detection:       sc.isDetection ? true : undefined,
+      noDamage:        sc.noDamage ? true : undefined,
+      category:        sc.category,
+      bookPage:        sc.bookPage,
     }).replace(/'/g, '&#39;');
     return `
       <div class="sr-soak-action">
@@ -12144,6 +12172,9 @@ _prepareCharacter(sys, attr) {
       rawDamage,
       spellName,
       detection:       payload.detection,
+      noDamage:        payload.noDamage,
+      category:        payload.category,
+      bookPage:        payload.bookPage,
     }).replace(/'/g, '&#39;');
 
     await ChatMessage.create({
@@ -12152,7 +12183,7 @@ _prepareCharacter(sys, attr) {
         <div class="sr-roll-card sr-soak-card">
           <div class="sr-roll-header">🔮 ${this.name} — Resist ${spellName ?? 'Spell'}</div>
           <div class="sr-roll-meta">
-            Opposing <strong>${attackSuccesses}</strong> casting hit${attackSuccesses !== 1 ? 's' : ''}${payload.detection ? '' : ` — base <strong>${rawDamage}</strong>`}
+            Opposing <strong>${attackSuccesses}</strong> casting hit${attackSuccesses !== 1 ? 's' : ''}${payload.detection || payload.noDamage ? '' : ` — base <strong>${rawDamage}</strong>`}
           </div>
           <div class="sr-soak-fields">
             <label class="sr-soak-label">
@@ -12197,6 +12228,9 @@ _prepareCharacter(sys, attr) {
         force:           payload.force,
         rawDamage:       payload.rawDamage,
         detection:       payload.detection,
+        noDamage:        payload.noDamage,
+        category:        payload.category,
+        bookPage:        payload.bookPage,
       },
       skipWoundMod: true,
       // Sustained spells DO apply — the maintainer's ruling, 2026-09-14, reading p.178's "all tests"

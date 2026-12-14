@@ -207,6 +207,13 @@ actor to `SR3EQuery.deciderFor(actor)`; the handler opens `promptSpellDefenseFor
   cards run and a resisted target reads the **Results table** (1-4), never damage. Spell Pool is spent on the GM side;
   the Drain card still shows the glitch's +2. No Karma on a secret roll. Newcomers to a sustained area sense are
   compared by hand against the same dice. Mutants `detection-*`.
+- **Extended Sense and line of sight** (MitS p.140, TODO 383): learned into the spell (`system.extendedSense`, `senseLOS`, ticks
+  on the spell sheet), Drain Level +1 each (`DetectionSpells.drain`; past Deadly +2 Power), range ×10. Offered on **any** Detection
+  spell but Combat Sense (p.140 over p.56's "area-sense" — the maintainer); the line-of-sight tick only on a touch range, and it
+  brings the cover/visibility window back.
+- **No damage, a stated result** (SR3 p.183, TODO 384; `scripts/data/spell-result.mjs`): only Combat, Elemental, Clout and Fling stage
+  damage. Any other resisted spell states net successes, its Threshold (control: half Willpower; Ignite, Petrify, Cripple Limb,
+  Shapechange, Transform: half Body) and `SPELL_TEXT`'s successes line; nothing is applied, no wound button.
 - **Willing targets** (SR3 p.183, TODO 191; `scripts/data/willing-target.mjs`): *"Living targets may always make a Spell Resistance
   Test against spells, unless the target of the spell is willing."* Every spell except **Elemental** (a Damage Resistance Test) asks,
   after targeting, which targets are willing (`SR3EItem._promptWillingTargets`). **Buffs** (Health, Illusion, Manipulation,

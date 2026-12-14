@@ -65,7 +65,7 @@ export async function run(t) {
   const cast = item.slice(item.indexOf('async rollSpell('), item.indexOf('static spellAreaRadius('));
   t.ok('the cast carries isFling on the spell context', /isFling,/.test(cast));
   t.ok('Fling\'s damage is the object\'s, not Force + a level', /Fling\.damage\(\{[\s\S]{0,200}force, parse: SR3EItem\.parseDamageCode/.test(cast));
-  t.ok('Fling takes the GM\'s cover/visibility window (a ranged attack)', /spellTakesGMWindow\(this\.system\.range\) \|\| isFling/.test(cast));
+  t.ok('Fling takes the GM\'s cover/visibility window (a ranged attack)', /spellTakesGMWindow\(castRange\) \|\| isFling/.test(cast));
   t.ok('a willing-subject prompt is skipped: Fling is an attack', /canBeWilling\(this\.system\.category\) && !isFling/.test(cast));
   t.ok('Drain is not touched: drainLevel stays combat-only', /drainLevel:\s+isCombat \? damageLevel : null/.test(cast));
   t.ok('the TN dialog is wired through wait()\'s render option',

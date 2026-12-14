@@ -7,6 +7,11 @@
  *              on all ones "the gamemaster lies" (p.182).
  *   Resisting  "Anyone who is not voluntarily being detected … may make a Spell Resistance Test using Willpower" (p.191).
  *
+ *   Extended    "To turn any detection spell … into an Extended Sense … version, increase the Drain Level …
+ *               by one level" — the range becomes Force × Magic × 10 (MitS p.140; p.56 says area sense only:
+ *               the maintainer took p.140, TODO 383).
+ *   Line of sight  a touch-range detection spell made to work "within line of sight": Drain Level +1 (MitS p.140).
+ *
  * The Target Number table itself (in sight 4 · out of sight 6 · another plane 10 · + Force) is `SpellTarget`.
  */
 
@@ -37,9 +42,44 @@ export const DetectionSpells = {
     return DetectionSpells.is(category) && !/^\s*combat sense/i.test(String(name ?? ''));
   },
 
-  /** How far the new sense reaches: Force × Magic metres (p.191). */
-  range(force, magic) {
-    return Math.max(0, Math.trunc(Number(force) || 0)) * Math.max(0, Math.trunc(Number(magic) || 0));
+  /** How far the new sense reaches: Force × Magic metres (p.191), ten times that for Extended Sense. */
+  range(force, magic, extended = false) {
+    return Math.max(0, Math.trunc(Number(force) || 0)) * Math.max(0, Math.trunc(Number(magic) || 0))
+      * (extended ? 10 : 1);
+  },
+
+  /** Was this spell learned as Extended Sense? Combat Sense has no sense range to extend. */
+  isExtended(spell) {
+    return !!spell?.system?.extendedSense && DetectionSpells.takesSense(spell.system.category, spell.name);
+  },
+
+  /** Is there a touch to do without? Only a touch-range Detection spell (MitS p.140). */
+  takesLOS(category, range) {
+    return DetectionSpells.is(category) && /^\s*T/i.test(String(range ?? ''));
+  },
+
+  isLOS(spell) {
+    return !!spell?.system?.senseLOS && DetectionSpells.takesLOS(spell.system.category, spell.system.range);
+  },
+
+  /** The Range it is cast at: the line-of-sight version of "T/D" is "LOS/D", with cover and visibility (p.182). */
+  castRange(range, los) {
+    return los ? String(range ?? '').replace(/^\s*T/i, 'LOS') : String(range ?? '');
+  },
+
+  /**
+   * The drain code with its Drain Level raised `steps` levels; past Deadly each is +2 Power (p.191). Reads the
+   * detection spells' form, "+1(M)". `null` = a code it cannot read, to be raised by hand.
+   */
+  drain(drainStr, steps) {
+    const code = String(drainStr ?? '').trim();
+    if (!steps) return code;
+    const m = /^([+-]?\d+)?\s*\(\s*([LMSD])\s*\)$/i.exec(code);
+    if (!m) return null;
+    const LEVELS = ['L', 'M', 'S', 'D'];
+    const raw = LEVELS.indexOf(m[2].toUpperCase()) + steps;
+    const power = (parseInt(m[1]) || 0) + Math.max(0, raw - 3) * 2;
+    return `${power ? `${power > 0 ? '+' : ''}${power}` : ''}(${LEVELS[Math.min(3, raw)]})`;
   },
 
   /** An area sense (Range "T/A") looks every way at once, so everything in range is a potential target. */

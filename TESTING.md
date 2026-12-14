@@ -4584,3 +4584,12 @@ Start a combat with a character, a wounded NPC, a vehicle with a VCR rigger (con
 - [ ] System settings → optional grenade damage rule on: the detonation rolls half the Power (rounded up) against TN 4 to stage.
 - [ ] Shoot the rigger's vehicle: the rigger (not the GM's vehicle) is offered a dodge at the Handling, with Control Pool capped at the driving skill. Fail it: the soak card takes the carried hits and offers the rest of the Control Pool. The pool shows as spent on the rigger and refreshes next turn.
 - [ ] Gunnery, a Driving Test with the VCR, a chase Driver Points roll and a ram soak each spend the same pool.
+
+## 139. 🔎 Extended Sense and non-damaging spell results (TODO 383/384 — MitS p.140, SR3 p.183; needs a FULL Foundry restart: `extendedSense`, `senseLOS` are new)
+Mage (Magic 6) with *Detect Life* and *Influence*; one unwilling target with Willpower 6.
+- [ ] *Detect Life*'s sheet shows **Extended Sense** and **line of sight** ticks; *Manabolt*'s shows neither; *Mindlink* (LOS) only the first; *Combat Sense* only the second.
+- [ ] Tick both and cast at Force 4: the cast window says × 10, the range is 240 m, the result card says **Extended Sense + line of sight: Drain Level +2, +1(D)**… for a printed (L) code it reads **(S)**, and Resist Drain shows that level. A line-of-sight cast opens the GM's cover window when rolled openly.
+- [ ] Secret cast: the GM's window says 240 m; the caster card shows the Drain note.
+- [ ] Cast *Influence* and have the target **Resist Spell** with net 3 or more: the card says it takes effect, shows **Threshold 3 (half Willpower)** and the spell's own line — **no wound button**. With net 1 or 2 it says it **fails**; with none, **no effect**.
+- [ ] A willing subject of *Influence* gets the same Threshold line. *Manabolt* still ends in **Assign Damage**.
+

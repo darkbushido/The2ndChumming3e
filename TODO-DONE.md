@@ -11253,3 +11253,17 @@ Built on branch `claude/jovial-carson-546959` (maintainer's design, 2026-12-12):
 window (`SR3EMagicGroups.js`, rules `data/magic-group.mjs`), joining and link tests, leaving with the Magic loss check,
 strictures and the breach test in the initiation dialog, Sacrifice pre-ticked on awards. Left as #389: finding a group,
 resources and dues, patrons. ⚠ No live client was available: TESTING.md §134 is unwalked (needs a full Foundry restart).
+
+## 383. ✅ Extended Sense detection spells (provisional number) — split from [#230](#230) — **DONE 2026-12-13**
+
+**Built** (`detection-spells.mjs`; the maintainer: two ticks on the spell, offered on any Detection spell per p.140).
+
+**MitS p.140, p.56:** a detection spell can be learned as an **Extended Sense** version — Drain Level +1, range
+Force × Magic × 10 m — and Drain Level +1 again lets the subject be in line of sight instead of touched. Not modelled.
+
+## 384. ✅ Non-damaging spells offer "Assign Damage" after Resist Spell (provisional number) — found building [#230](#230) — **DONE 2026-12-13**
+
+**Built** (`spell-result.mjs`; the maintainer: net successes, the spell's own text, Thresholds checked).
+
+Every resisted spell that is not Elemental stages `damageBase` from the net successes, so a Control or Illusion
+spell ends in a wound button. Detection spells are fixed (they read the Results table); the others are not.
