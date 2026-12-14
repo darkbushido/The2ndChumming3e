@@ -84,7 +84,7 @@ export async function run(t) {
   t.ok('the throw stops at a wall between the thrower and the aim point', /_wallBetween\(state\.aoeThrowerCenter, aimed\)/.test(actor));
   t.ok('the scatter stops at a wall', /_wallBetween\(aimed, center\)/.test(actor));
   t.ok('a token behind a wall is not caught — it is listed for the GM', /if \(SR3EActor\._wallBetween\(center, tok\.center\)\) shielded\.push/.test(actor));
-  t.ok('a fallen wall takes its Barrier Rating off the Power', /Rocket\.barrierRating\(br, payload\.warhead\)[\s\S]{0,120}Blast\.pastBarrier\(t\.power, met\)/.test(actor));
+  t.ok('a fallen wall takes its Barrier Rating off the Power', /Rocket\.behindWall\(\{ power: t\.power,[^}]*\}, br,/.test(actor));
   t.ok('the GM button carries the book\'s tables as its tooltip (the maintainer asked)', /sr-blast-wall-btn[\s\S]{0,200}data-tooltip-html="\$\{SR3EActor\.barrierTablesHtml\(\)/.test(actor));
   const cfg = read('scripts/config.js');
   t.ok('the Barrier Effect Table is transcribed with its three rows', (/barrierEffects: \[([\s\S]*?)\],/.exec(cfg)?.[1].match(/power:/g) ?? []).length === 3);
