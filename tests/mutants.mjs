@@ -35,6 +35,7 @@ const ARCHFIX = { module: '../scripts/data/archetype-fixes.mjs', klass: 'Archety
 const ICDAMAGE = { module: '../scripts/data/ic-damage.mjs', klass: 'IcDamage' };
 const HOSTRUN = { module: '../scripts/data/host-run.mjs', klass: 'HostRun' };
 const BLACKIC = { module: '../scripts/data/orthodox-black-ic.mjs', klass: 'OrthodoxBlackIC' };
+const ORTHOCC = { module: '../scripts/data/orthodox-cybercombat.mjs', klass: 'OrthodoxCybercombat' };
 const OPENSTEPS_M = { module: '../scripts/data/open-steps.mjs', klass: 'OpenSteps' };
 const HOSTMAP = { module: '../scripts/data/host-map.mjs', klass: 'HostMap' };
 const SHEAFRULES = { module: '../scripts/data/sheaf-rules.mjs', klass: 'SheafRules' };
@@ -6768,6 +6769,34 @@ export const MUTANTS = [
     module: '../scripts/data/spell-per-target.mjs', klass: 'SpellPerTarget', method: 'key',
     was:    "a cast's per-target TNs keyed by actor id: an unlinked token's own TN was never found, and two copies shared one (SR3 p.182, TODO 395)",
     impl:   target => target.id,
+  },
+
+  // ── Orthodox cybercombat (TODO 388, SR3 pp.224-226) ──
+  {
+    id:     'ortho-cc-target-evades',
+    suite:  'orthodox-cybercombat',
+    ...ORTHOCC, method: 'resolve',
+    was:    'the Orthodox IC attack was an evasion contest: a tie or fewer attack successes did nothing (SR3 p.226 stages by net successes)',
+    impl:   ({ atkHits, resHits, level }) => {
+      const net = atkHits - resHits;
+      if (net <= 0) return { hit: atkHits > 0, damaged: false, level: null, stages: 0, boxes: 0 };
+      const L = ['L', 'M', 'S', 'D'], out = L[Math.min(3, L.indexOf(level) + Math.floor(net / 2))];
+      return { hit: true, damaged: true, level: out, stages: Math.floor(net / 2), boxes: { L: 1, M: 3, S: 6, D: 10 }[out] };
+    },
+  },
+  {
+    id:     'ortho-cc-armor-ignored',
+    suite:  'orthodox-cybercombat',
+    ...ORTHOCC, method: 'resistTN',
+    was:    'the icon resisted against the full Power: the Armor utility reduces it (SR3 p.226)',
+    impl:   ({ power }) => Math.max(2, power),
+  },
+  {
+    id:     'ortho-cc-intruding-column',
+    suite:  'orthodox-cybercombat',
+    ...ORTHOCC, method: 'targetTN',
+    was:    "the decker's attack on IC used the Intruding column; deployed IC is a Legitimate icon (SR3 p.224, p.226)",
+    impl:   code => ({ Blue: 6, Green: 5, Orange: 4, Red: 3 })[code] ?? 4,
   },
   {
     id:     'ambidex-ignored',

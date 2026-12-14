@@ -207,7 +207,7 @@ export class SR3EMatrixGenerator {
         name: v.deckerName, type: 'character', flags: generatedFlag('decker'),
         system: {
           attributes, matrixUserMode: 'VR-Hot',
-          orthodoxDeck: { mccp: 6, masking: 4, sleazeRating: 0 },
+          orthodoxDeck: { mccp: 6, bod: 5, masking: 4, sleazeRating: 0 },
           orthodoxRunState: { currentHostId: host.id, alertLevel: 'none' },
         },
       });

@@ -4667,3 +4667,13 @@ Mage (Magic 6) with *Detect Life* and *Influence*; one unwilling target with Wil
 - [ ] Secret cast: the GM's window says 240 m; the caster card shows the Drain note.
 - [ ] Cast *Influence* and have the target **Resist Spell** with net 3 or more: the card says it takes effect, shows **Threshold 3 (half Willpower)** and the spell's own line — **no wound button**. With net 1 or 2 it says it **fails**; with none, **no effect**.
 - [ ] A willing subject of *Influence* gets the same Threshold line. *Manabolt* still ends in **Assign Damage**.
+
+## 146. 💻 Orthodox cybercombat: Damage Resistance, no evasion (TODO 388 — SR3 pp.221-227; Orthodox world; player + GM)
+Setup: an Orthodox host (Green, Security Value 6), a logged-on decker with **Bod 5**, **Armor** utility 3 and **Attack (Serious)** 6 loaded, and a deployed **Killer** IC (Rating 6).
+- [ ] **IC attacks** (IC sheet → ⚔): the decker's corner reads **Damage Resistance (Bod 5)** with 5 dice, Armor 3, TN blank showing **3**; no Cybercombat skill anywhere. Hack pool offers at most 5.
+- [ ] Change the decker's Armor to 0 and submit both corners: the resist roll is at TN **6**.
+- [ ] Equal successes → **Base level, 6M** on the icon. Two more for the decker → 6L; four more → the icon resists all of it. No IC successes → a miss.
+- [ ] Damage through: **Assign** fills the boxes; **Lower Armor** takes the utility from 3 to 2 once. The GM and the owner can press it, another player cannot.
+- [ ] **Black IC (Lethal)**, Hardening 1: the icon's TN is Power − Armor − 1; the black IC resist card still appears and takes no Hacking Pool.
+- [ ] **Decker attacks** (Matrix tab → ⚔ Cybercombat): the utility list offers Attack (Serious) 6; dice and Power 6, level **S**, TN **4** (Legitimate, Green). The IC's corner is **Damage Resistance (Sec.Val 6)** at TN 6, and the result names the level and boxes.
+
