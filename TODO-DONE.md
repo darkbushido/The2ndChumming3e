@@ -11224,7 +11224,7 @@ Built for Orthodox SR3: the pool cap and tortoise bar (SR3 p.44, `data/hacking-p
 Test against a utility, with the Tar Pit Test (p.228-230, `data/orthodox-tar-ic.mjs`, `SR3ETarIC.js`). Tar Baby had only been a
 name in the Orthodox type list, so both were built. Maintainer's rulings, 2026-12-12: a cybercombat attack caps at the utility
 rating; Tortoise has no pool; the Tar Pit Test rolls the IC's Rating; the card offers to mark the program. Not walked live
-(TESTING.md). Left: [#388](TODO.md#388).
+(TESTING.md). Left: [#388](#388).
 
 ## 373. Combat: movement, perception, grenades, laser range, rigger Control Pool — remainder of [#176](#176) (provisional number) ✅ 19ef0537
 
@@ -11350,6 +11350,13 @@ Force × Magic × 10 m — and Drain Level +1 again lets the subject be in line 
 
 Every resisted spell that is not Elemental stages `damageBase` from the net successes, so a Control or Illusion
 spell ends in a wound button. Detection spells are fixed (they read the Results table); the others are not.
+
+## 388. ✅ Orthodox cybercombat is not the book's: no Damage Resistance Test — **found in 372** (provisional number), fixed in `ee5b73d0`
+
+SR3 p.224-228: the attacker tests the offensive utility; the icon hit makes a **Damage Resistance Test** with its Bod (IC: the
+host's Security Value), armor off the Power. There is no opposed defence roll. The Orthodox IC-attack card instead has the decker
+roll a *Cybercombat* skill to evade, then goes straight to boxes with no resistance test. A bug against RAW; check the pages and
+take it to the maintainer (the Defragged card is MDF's rules and stays).
 
 ## 395. Casting at an unlinked token reads the wrong target TN — found building 379 (provisional number) — **filed 2026-12-12** ✅ fc382358
 
