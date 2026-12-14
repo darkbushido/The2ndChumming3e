@@ -5767,6 +5767,8 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       isFling,
       // Clout (p.197): a ranged attack doing Stun, dodged, resisted on full Impact armour — TODO 123.
       isClout,
+      // A Combat spell on a vehicle is damaged outright (p.150, TODO 386).
+      isCombatSpell:     /^\s*combat\s*$/i.test(String(this.system.category ?? '')),
       flingNote:         flingDamage ? `Object damage: ${flingDamage.source}${flingDamage.gmCall ? ' ⚠' : ''}` : '',
       isAoE,
       aoeRegionId,

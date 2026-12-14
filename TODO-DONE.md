@@ -11211,7 +11211,7 @@ Several spells in one action (+2 Drain each); Spell Defense subjects and range (
 subjects, range and plane (p.183), warned rather than refused, successes off the protected targets only (maintainer's
 rulings); the Drain button on the counterspelled path now carries sustaining, Drain Spell Pool and the new modifier.
 **Detection spells rolled by the GM (p.182) are left to [#230](#230)**, which builds them.
-Left over: [#385](TODO.md#385) (live pass), [#386](TODO.md#386).
+Left over: [#385](TODO.md#385) (live pass), [#386](#386).
 
 ## 371. ✅ Astral projection and nature-spirit domains — remainder of [#176](#176) (provisional number) — 36837cd3
 
@@ -11350,6 +11350,15 @@ Force × Magic × 10 m — and Drain Level +1 again lets the subject be in line 
 
 Every resisted spell that is not Elemental stages `damageBase` from the net successes, so a Control or Illusion
 spell ends in a wound button. Detection spells are fixed (they read the Results table); the others are not.
+
+## 386. Spell Defense: vehicles and astral barriers — remainder of [#370](#370) (provisional number) ✅ **8f22ea1e**
+
+SR3 p.150: Spell Defense dice can protect a vehicle and serve as its Damage Resistance roll. p.176: the creator of an
+astral barrier or focus may defend it from anywhere (the range warning still shows today). MitS p.83: defense does not
+work through a barrier. None are modelled. Features, on a branch.
+
+**Built** (the maintainer's calls, 2026-12-14): warn when the line from mage to subject crosses a ward; a ward's creator gets no
+warning at all on it (p.176 over MitS p.83); a Combat spell on a vehicle offers the staged damage here. TESTING §148.
 
 ## 388. ✅ Orthodox cybercombat is not the book's: no Damage Resistance Test — **found in 372** (provisional number), fixed in `ee5b73d0`
 

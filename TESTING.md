@@ -4677,3 +4677,10 @@ Setup: an Orthodox host (Green, Security Value 6), a logged-on decker with **Bod
 - [ ] **Black IC (Lethal)**, Hardening 1: the icon's TN is Power − Armor − 1; the black IC resist card still appears and takes no Hacking Pool.
 - [ ] **Decker attacks** (Matrix tab → ⚔ Cybercombat): the utility list offers Attack (Serious) 6; dice and Power 6, level **S**, TN **4** (Legitimate, Green). The IC's corner is **Damage Resistance (Sec.Val 6)** at TN 6, and the result names the level and boxes.
 
+## 148. 🛡 Spell Defense on vehicles and wards (TODO 386 — SR3 pp.150, 174, 176; MitS p.83; reload all clients)
+Setup: a combat with two mages, a scene with a car (Armor 2) and one ally.
+- [ ] Mage A's 🛡 Spell Defense prompt lists the car; tick it (it counts against the Sorcery-rating subjects). The Shielding list does not offer the car.
+- [ ] Mage B casts a Powerbolt (Force 6) at the car: A's block button has no warning; after the block the car line shows the net successes, the staged damage and **Assign … Wound** (no Resist button). Assigning fills the car's Condition Monitor. With no defense declared, the same line appears on the cast card.
+- [ ] Cast the Powerbolt at Force 2, then a Manabolt, at the car: ⚠ "Armor 2 is at least Force 2" and ⚠ "mana spells do not affect vehicles"; the button is still there.
+- [ ] Place a ward so it stands between mage A and the protected ally (both outside it), then with the ally inside it: the prompt and the block button show ⚠ "through a barrier". Move both inside, or clear the line: no warning. A broken ward (Force 0) does not warn.
+- [ ] Mage A creates a ward: their own ward never warns them. Tick the ward itself as a subject, stand more than Magic × 100 m away, with another ward between: no warning. Mage B ticking A's ward does get the range and barrier warnings.

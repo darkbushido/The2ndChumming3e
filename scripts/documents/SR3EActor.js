@@ -19,6 +19,7 @@ import { AreaEffect } from '../data/area-effect.mjs';
 import { MeleeProne } from '../data/melee-prone.mjs';
 import { OpenSteps, STEP_BUTTONS } from '../data/open-steps.mjs';
 import { SpellDefense } from '../data/spell-defense.mjs';
+import { VehicleSpell } from '../data/vehicle-spell.mjs';
 import { Centering, Shielding, Reflecting } from '../data/metamagic.mjs';
 import { WillingTarget } from '../data/willing-target.mjs';
 import { AreaShape } from '../data/area-shape.mjs';
@@ -11806,7 +11807,7 @@ _prepareCharacter(sys, attr) {
     const previous   = actor.system.spellDefenseSubjects ?? [];
     const chosen     = new Set(previous.length || declared ? previous : [self]);
     const maxSubjects = SpellDefense.maxSubjects(sorRating);
-    const ok         = a => a.type !== 'vehicle' && game.sr3e.isLiveActor(a);
+    const ok         = a => game.sr3e.isLiveActor(a);   // vehicles too: their only resistance (p.150, TODO 386)
     const scene      = game.scenes?.viewed ?? game.scenes?.active ?? null;
     let people = tokenRows(scene?.tokens?.contents ?? [], ok);
     if (!people.length) people = game.sr3e.sceneFirst(game.actors.contents.filter(ok)).map(a => ({ ref: a.id, actor: a, name: a.name }));
@@ -11849,9 +11850,11 @@ _prepareCharacter(sys, attr) {
             <input type="number" id="${id}-spl" value="0" min="0" max="${spellAvail}" style="width:60px" ${set ? 'disabled' : ''}/></label>
         </div>`;
     const shieldHtml = knowsShield ? `${extraRows('sh', 'Shielding', `up to ${Shielding.maxSubjects(grade)} subjects in line of sight (your grade); a subject gets one technique, not both`, shieldSet)}
-        <div class="sr-target-list" style="max-height:120px;overflow:auto">${people.map(({ ref, name }) => `
+        <div class="sr-target-list" style="max-height:120px;overflow:auto">${people.filter(p => p.actor.type !== 'vehicle').map(({ ref, actor: a, name }) => `
           <label class="sr-target-row"><input type="checkbox" class="sh-subject" value="${foundry.utils.escapeHTML(ref)}" ${shielded.has(ref) ? 'checked' : ''}
-            style="width:13px;height:13px;margin:0;appearance:auto;-webkit-appearance:checkbox"/><span>${foundry.utils.escapeHTML(name)}</span></label>`).join('')}</div>` : '';
+            style="width:13px;height:13px;margin:0;appearance:auto;-webkit-appearance:checkbox"/><span>${foundry.utils.escapeHTML(name)}${
+              ref !== self && SR3EActor._spellDefenseProblems(actor, a).includes('through a barrier')   // MitS p.83
+                ? ' <span style="font-size:11px;color:var(--sr-amber)">⚠ through a barrier</span>' : ''}</span></label>`).join('')}</div>` : '';
     const reflectHtml = knowsReflect ? extraRows('rf', 'Reflecting', 'protects the Spell Defense subjects; a spell whose successes you beat goes back', reflectSet) : '';
 
     let sor = 0, spl = 0, subjects = null, shield = null, reflect = null;
@@ -11971,18 +11974,35 @@ _prepareCharacter(sys, attr) {
     return actor?.token?.object ?? actor?.getActiveTokens?.()[0] ?? null;
   }
 
-  /** Why this mage cannot protect this subject (other plane, too far) — SR3 p.183. */
+  /** The wards on the viewed scene, as the pure barrier rule reads them. A broken ward (Force 0) is gone. */
+  static _wardCircles() {
+    if (!canvas?.ready) return [];
+    const pxPerM = canvas.dimensions.size / canvas.dimensions.distance;
+    return (canvas.scene?.tokens?.contents ?? [])
+      .filter(t => t.actor?.type === 'ward' && (t.actor.system.force ?? 0) > 0 && t.object)
+      .map(t => ({ ref: actorRef(t.actor), creatorRef: t.actor.system.creatorActorId,
+        center: t.object.center, radius: (t.actor.system.areaRadius ?? 0) * pxPerM }));
+  }
+
+  /** Why this mage cannot protect this subject (other plane, too far, a ward between) — SR3 p.183, MitS p.83. */
   static _spellDefenseProblems(mage, subject) {
     const from = SR3EActor._tokenOf(mage), to = SR3EActor._tokenOf(subject);
     let distance = null;
     if (from && to && canvas?.ready) {
       try { distance = canvas.grid.measurePath([from.center, to.center])?.distance ?? null; } catch { distance = null; }
     }
+    const isWard = subject.type === 'ward';
     return SpellDefense.problems({
       magic:       SR3EActor.magicAttribute(mage.system.attributes),
       distance,
       mode:        mage.system.astralMode,
       subjectMode: subject.system.astralMode,
+      isWard,
+      ownWard:     isWard && subject.system.creatorActorId === mage.id,   // as the ward stores it
+      throughBarrier: SpellDefense.throughBarrier({
+        from: from?.center, to: to?.center, wards: SR3EActor._wardCircles(),
+        mageRef: mage.id, subjectRef: actorRef(subject),
+      }),
     });
   }
 
@@ -12289,6 +12309,9 @@ _prepareCharacter(sys, attr) {
      * > according to the spell's description, to determine the spell's effect."
      * No Resist button: a line states the effect. Both sites that hand out spell buttons come through
      * here, so counterspelling (which lowers `attackSuccesses` first) still applies. */
+    if (VehicleSpell.damages({ targetType: tActor.type, isCombatSpell: sc.isCombatSpell })) {
+      return SR3EActor._vehicleSpellHit(sc, targetId, tActor, attackSuccesses);
+    }
     if (!sc.isElemental && !sc.isFling && !sc.isClout && WillingTarget.isNonLiving(tActor.type)) {
       if (sc.isDetection) return SR3EActor._detectionLine(tActor.name, attackSuccesses);
       return SR3EActor._unresistedLine(sc, tActor, attackSuccesses, `🧱 ${WillingTarget.effectLine({
@@ -12375,6 +12398,23 @@ _prepareCharacter(sys, attr) {
       <div class="sr-soak-action">
         <button class="sr-spell-soak-btn" data-payload='${payload}'>
           🔮 ${tActor.name}: Resist Spell
+        </button>
+      </div>`;
+  }
+
+  /** A combat spell on a vehicle: no Resistance Test, so the damage is offered outright (SR3 p.150, TODO 386). */
+  static _vehicleSpellHit(sc, targetId, vehicle, successes) {
+    const staged = SR3EItem.stageDamage(sc.damageBase, successes);
+    const boxes  = ({ L: 1, M: 3, S: 6, D: 10 })[staged.level] ?? 1;
+    const notes  = VehicleSpell.warnings({ spellType: sc.spellType, force: sc.force, armor: SR3EActor.armorRatings(vehicle).ballistic });
+    const payload = JSON.stringify({ vehicleActorId: targetId, boxes }).replace(/'/g, '&#39;');
+    return `
+      <div class="sr-soak-result">🚗 ${vehicle.name}: ${successes} net success${successes !== 1 ? 'es' : ''} →
+        <strong>${staged.power}${staged.level}</strong> (no Resistance Test, SR3 p.150)</div>
+      ${notes.map(n => `<div style="font-size:11px;color:var(--sr-amber)">⚠ ${n}</div>`).join('')}
+      <div class="sr-soak-action">
+        <button class="sr-assign-damage-btn" data-payload='${payload}'>
+          🩸 Assign ${SR3EActor._woundName(staged.level)} Wound to ${vehicle.name}
         </button>
       </div>`;
   }
