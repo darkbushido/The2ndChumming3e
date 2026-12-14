@@ -8556,6 +8556,21 @@ _prepareCharacter(sys, attr) {
     return 1 + Math.floor(Math.max(0, Number(totalKarma) || 0) / d);
   }
 
+  /**
+   * A Karma Pool BIGGER than the career total can have given · SR3 p.244, p.246 · TODO 217 (a Pool of 9
+   * after 34 Karma: an import from before the fix). Null when it is not. ⚠ Only a figure ABOVE the rule's
+   * is named: burned points (and the Hand of God) lower a Pool for ever, so a smaller one is normal.
+   * A notice for the GM, never a change — a houseruled Pool stays as typed.
+   *
+   * @returns {null | {pool:number, expected:number, total:number}}
+   */
+  static karmaPoolExcess(sys) {
+    const pool     = Number(sys?.karmaPool) || 0;
+    const total    = Math.max(0, Number(sys?.totalKarma) || 0);
+    const expected = SR3EActor.karmaPoolForTotal(total, sys?.metatype);
+    return pool > expected ? { pool, expected, total } : null;
+  }
+
   /* ── Missile Parry · SR3 p.170 ─────────────────────────────────────────────────────
    *
    * > "You can catch slow-moving missile weapons such as arrows, thrown knives, or shuriken

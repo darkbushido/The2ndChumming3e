@@ -89,6 +89,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       applyStress:      SR3EActorSheet._onApplyStress,        // TODO 109
       woundEffects:     SR3EActorSheet._onWoundEffects,        // TODO 129
       buyGear:          SR3EActorSheet._onBuyGear,             // TODO 82
+      correctKarmaPool: SR3EActorSheet._onCorrectKarmaPool,    // TODO 217
       street:           SR3EActorSheet._onStreet,              // TODO 374
       cyberRemove:      SR3EActorSheet._onCyberRemove,         // TODO 374 — M&M p.147
       permitRemove:     SR3EActorSheet._onPermitRemove,        // TODO 374
@@ -3586,6 +3587,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
                title="Open the Attributes tab — the Karma Pool's boxes and the GM's 🍀 Refresh">→ Attributes</a>
           </span>`
           : ''}
+        ${karmaFields && game.user.isGM && game.sr3e.SR3EQuery.isPlayerCharacter(this.actor)
+          ? this._karmaPoolNotice(sys) : ''}
         ${/* ⚠ The Award button is registered in DEFAULT_OPTIONS.actions but was NEVER RENDERED
             * — the only two references to `awardKarma` in the codebase were that registration
             * and the dialog's own title, so the handler was unreachable and Session Rewards
@@ -3619,6 +3622,17 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       <h3 class="section-hdr" style="margin-top:1rem">Notes</h3>
       ${this._bioField('Background', 'system.biography', sys.biography, 'No background set.')}
       ${this._bioField('Notes', 'system.notes', sys.notes, 'No notes.')}
+    </div>`;
+  }
+
+  /** GM, a player character: a Karma Pool above what Total Karma gives, with an offer to set it (TODO 217). */
+  _karmaPoolNotice(sys) {
+    const x = game.sr3e.SR3EActor.karmaPoolExcess(sys);
+    if (!x) return '';
+    return `<div class="sr-karma-pool-excess" style="flex-basis:100%;font-size:11px;color:var(--sr-amber)">
+      Karma Pool ${x.pool} is more than the ${x.expected} a Total Karma of ${x.total} gives (SR3 p.244, p.246).
+      Check Total Karma first.
+      <button type="button" class="btn-sm" data-action="correctKarmaPool">Set Pool to ${x.expected}…</button>
     </div>`;
   }
 
@@ -4579,6 +4593,26 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     ui.notifications.info(`${actor.name}: undid "${entry.reason || 'karma spend'}".`);
   }
 
+  /** GM: accept the offer on Bio → Resources (TODO 217). Asked first; the 📒 records it. */
+  static async _onCorrectKarmaPool() {
+    if (!game.user.isGM) return;
+    const actor = this.actor;
+    const x = game.sr3e.SR3EActor.karmaPoolExcess(actor.system);
+    if (!x) return;
+    let ok = false;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `Correct Karma Pool — ${actor.name}` },
+      content: `<p>Set the Karma Pool from <strong>${x.pool}</strong> to <strong>${x.expected}</strong>, what a Total Karma of
+        ${x.total} gives? Good Karma and Total Karma are not changed.</p>`,
+      buttons: [
+        { label: 'Set it', action: 'set', callback: () => { ok = true; } },
+        { label: 'Cancel', action: 'cancel', default: true },
+      ],
+    });
+    if (!ok) return;
+    await actor.update({ 'system.karmaPool': x.expected }, { ledgerReason: 'Karma Pool corrected to Total Karma' });
+  }
+
   /**
    * GM: undo a karma AWARD from its 📒 Total Karma line (TODO 267, asked 2026-10-25). Award Karma and Session Rewards
    * record what they added; this takes those amounts back off the CURRENT values (so a purchase made since stays),
@@ -4587,12 +4621,14 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
    */
   static async _undoKarmaAward(actor, entry) {
     const L    = game.sr3e.Ledger;
-    const plan = L.awardPlan(entry, actor.system);
+    const plan = L.awardPlan(entry, actor.system,
+      { divisor: game.sr3e.SR3EActor.karmaPoolDivisor(actor.system.metatype) });
     if (!plan?.length) { ui.notifications.warn('That award cannot be undone — it was undone already, or it carries no record of what it gave.'); return; }
     const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const rowsHtml = plan.map((r, i) => `<label><input type="checkbox" class="undo-award" data-i="${i}" checked/>
         ${esc(r.label)} ${r.delta} (${r.from} → ${r.to})${r.short
-          ? ` <span style="color:var(--sr-amber)">— ${r.key === 'karma' ? 'some was spent since; it goes below 0' : 'stops at 0'}</span>` : ''}</label>`).join('');
+          ? ` <span style="color:var(--sr-amber)">— ${r.key === 'karma' ? 'some was spent since; it goes below 0' : 'stops at 0'}</span>` : ''}${r.moved
+          ? ` <span style="color:var(--sr-muted)">(not this award's own split: counted from today's Total Karma)</span>` : ''}</label>`).join('');
     let picked = null;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `Undo award — ${entry.reason || 'karma award'}` },

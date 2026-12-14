@@ -82,6 +82,12 @@ Tables: karma, nuyen, a gear note to ticked PCs) both go through `SR3EActor.karm
   (plain keys); `Ledger.diff` puts it on the **Total Karma** line (an award can be all Pool, leaving no Good Karma line).
   `Ledger.awardPlan` takes the amounts off the CURRENT values (spent-since Good Karma may go negative, said; Pool/nuyen
   floor at 0). The ↺ carries `data-kind`; `Ledger.find(…, kind)` because the award's lines share time and reason.
+  ⚠ **The Pool/Good Karma split of an undone award is counted from the CURRENT Total Karma** (TODO 217), not the
+  recorded one: undoing an older award after a later one crossed a threshold otherwise left a Pool point to be granted
+  twice. Mutant `award-undo-keeps-the-recorded-split`.
+- **A Pool above what Total Karma gives** is named to the GM on a player character (Bio → Resources,
+  `SR3EActor.karmaPoolExcess`) with a confirmed **Set Pool to N…** — old imports (TODO 217). Never applied on its own; a
+  smaller Pool is normal (burned). Mutant `karma-pool-excess-names-a-burned-pool`.
 - ⚠ **Humans: every TENTH karma; others every twentieth** (SR3 p.246) — `karmaPoolDivisor`, case-insensitive on
   free-text `system.metatype`; missing metatype → 20.
 - ⚠ When auditing a feature, check that something actually **calls** the function and that sibling tools use it.

@@ -4691,3 +4691,13 @@ Needs `npm run packs:install` (Foundry closed) and a world that already holds on
 - [ ] Drag the **Elite Black Clinic Cybersurgeon**: cybereyes, Datajack and Memory read **Beta** (Datajack 0.12, 4,000¥); the bioware is unchanged. Essence 5.16.
 - [ ] A copy already in the world is regraded on the first GM load of 0.10.0 (before the release: `await game.sr3e.SR3EMigrations.force()`), including an unlinked token's. An implant you re-priced or re-graded by hand keeps your value.
 - [ ] Change one implant's grade to Standard on its sheet and back to Alpha: Essence and cost return to the figures above (not discounted twice).
+
+## 150. 🍀 Karma Pool correction, award undo, gear notes (TODO 217, 353 — SR3 pp.244, 246; reload all clients; GM + player)
+Setup: a human player character with Total Karma 0, Karma Pool 1.
+- [ ] Award 5, then 5 again: Pool 2, Good Karma 9. In 📒 Ledger, ↺ the FIRST award: Good Karma takes back 4 and the Pool 1, each marked "not this award's own split"; after it Total 5, Pool 1, Good 5. Award 5: Pool 2 (not 3).
+- [ ] Type Total Karma 34 and Pool 9 (GM). Bio → Resources shows the amber "Karma Pool 9 is more than the 4…" line. The player's sheet does not show it.
+- [ ] **Set Pool to 4…** → Cancel changes nothing; again → Set it: Pool 4, one 📒 line "Karma Pool corrected to Total Karma", the line goes.
+- [ ] Pool 2 on the same character: no line (burned points are normal).
+- [ ] 🛒 or a world **Virt Instr Gen.** with its "At the table" note: pick Level 7 — the price changes and the note stays. Same for a cyberware item with a level (e.g. Cerebral Booster 2) and its "In this system" note.
+- [ ] Prod, Ploder: read their 📒 Ledger, set Total Karma to what was really awarded, then use the button (TODO 410).
+

@@ -34,16 +34,16 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**90 open.** 319 done — see [TODO-DONE.md](TODO-DONE.md).
+**89 open.** 321 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 🔴 Confirmed bugs, still open | [217](#217) Ploder's Karma Pool is 9 after only 34 Karma<br>[350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number)<br>[353](#353) Picking a level drops a gear item's "At the table" note (provisional number)<br>[363](#363) The Sling Shot is thrown away when fired (provisional number)<br>[364](#364) A grenade blast does not reduce its damage against vehicles (provisional number) |
+| 🔴 Confirmed bugs, still open | [350](#350) The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number)<br>[351](#351) e2e specs leave a started combat behind when a run is killed (provisional number)<br>[363](#363) The Sling Shot is thrown away when fired (provisional number)<br>[364](#364) A grenade blast does not reduce its damage against vehicles (provisional number) |
 | 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[389](#389) Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[392](#392) Anchoring and anchor foci — split from 379 (provisional number)<br>[393](#393) Possessing — split from 379 (provisional number)<br>[394](#394) Metamagic extras — remainder of 379 (provisional number)<br>[396](#396) Giving up a geas for good (provisional number) — remainder of [#380](TODO-DONE.md#380)<br>[397](#397) The magician adept's Magical Power (provisional number) — remainder of [#380](TODO-DONE.md#380)<br>[399](#399) The thesis ordeal's formula test — remainder of 381 (provisional number)<br>[400](#400) Learning a metamagic technique by astral quest — remainder of 381 (provisional number)<br>[401](#401) Learning spells: what #382 left — the live pass and two bonuses (provisional number) — remainder of [#382](TODO-DONE.md#382)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[406](#406) A spell against a vehicle: the cast TN and area spells are not p.150's (provisional number) — found building [#386](TODO-DONE.md#386)<br>[407](#407) An elemental spell against a vehicle is not reduced (provisional number) — found building [#386](TODO-DONE.md#386)<br>[408](#408) A mana spell on an astral barrier or focus is not resisted with its Force (provisional number) — found building [#386](TODO-DONE.md#386) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[387](#387) Calendar drives astral projection and sunrise/sunset — remainder of [#371](TODO-DONE.md#371) (provisional number) |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
-| 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number) |
+| 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number) |
 | 🎨 Art & icons | [184](#184) Adept powers: a meditating figure with an aura<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[286](#286) Pack data no book in the library can verify<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[327](#327) Import one real generator export per metatype |
@@ -51,23 +51,6 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 🔴 Confirmed bugs, still open
-
-## 217. Ploder's Karma Pool is 9 after only 34 Karma — **reported on prod, 2026-10-11**
-
-**Group:** 🔴 Confirmed bugs, still open · **Systems:** karma
-
-Observed: Ploder shows **Karma Pool 9** having been awarded **34 Karma** in total. Expected (SR3 p.244:
-*"each character starts with 1 Karma Pool"*, plus every twentieth point, tenth for humans):
-**4** if human (1 + 3), **2** otherwise (1 + 1). Not investigated yet. Check Ploder's 📒 Ledger
-for where the pool points came from (awards, manual edits, import, a refresh that adds instead of
-resetting) and their `totalKarma` and metatype. This is a bug fix, so it goes on `main`.
-
-**Partly fixed, `3d218466`:** the character importer was a likely source. It never set Total Karma, so
-the system's next award re-crossed the pool threshold from 0 and granted points again; it also took
-Good Karma without spending and brought burned pool back. Fixed for new imports. **Still open:**
-confirm Ploder's actual cause from their 📒 Ledger and `totalKarma`, and set their numbers by hand;
-existing imports keep their old figures. On prod, delete the world's "Import … character" macro so
-the system recreates it with the fix.
 
 ## 350. The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number) — **found in the TODO 340 fixes round, 2026-12-04**
 
@@ -90,16 +73,6 @@ Next: run the spec at `c58b7125` itself, capture Player2's stack, and if main fa
 
 `action-ledger.spec.mjs` and `end-turn.spec.mjs` create an active, started combat and delete it only in `afterAll`. A killed or timed-out run leaves the combat behind. Its combatants point at swept `__TEST` actors, and it becomes every client's `game.combat`. Before #350's fix this silently swallowed later runs' charges.
 Leftover now: `3OwBCAfZoJ9b0FeM` (see #350). Fix: each spec's `beforeAll` deletes combats whose combatants are all missing or `__TEST` actors, and creates its own combat with `active: true` so the next spec doesn't inherit someone else's view. Then delete the leftover.
-
-## 353. Picking a level drops a gear item's "At the table" note (provisional number) — **found in the TODO 310 live check, 2026-12-04**
-
-**Group:** 🔴 Confirmed bugs, still open · **Systems:** gear
-
-On a world **Virt Instr Gen.**, the sheet's Level dropdown (Level 7) set the right price but the description lost its
-`sr3e-gear-note` ("At the table / In this system"). `ModRatings.ratingChange` replaces the description with the table row and
-calls `ModDescriptions.keepNote`, which carries only the `sr3e-mod-note` div (`NOTE_RE`, `scripts/data/mod-descriptions.mjs:20`)
-— not `sr3e-gear-note` (nor, likely, `sr3e-ware-note`). Every rated gear item whose levels carry a description is affected
-(🛒 Buy gear's `withLevel` too). Wanted: keepNote keeps any of the three notes; a unit test and a mutant. Not new with 310.
 
 ## 363. The Sling Shot is thrown away when fired (provisional number) — **found in TODO 342**
 
@@ -919,6 +892,14 @@ Unit tests, source checks and mutants only. Walk the TESTING.md step *Extended S
 **Group:** 🧪 Live checks · **Systems:** magic, vehicles
 
 Unit tests, source checks and mutants are green. Walk TESTING §148.
+
+## 410. Correct Ploder's Karma Pool on prod (provisional number) — **left from [#217](TODO-DONE.md#217)**
+
+**Group:** 🧪 Live checks · **Systems:** karma
+
+The maintainer's, on the prod world: read Ploder's 📒 Ledger for where the Pool points came from (an old import is the
+likely source; a Total Karma left at 0 then re-grants points on the next award), set Total Karma to what was really
+awarded, then use **Set Pool to N…** on Bio → Resources and check Good Karma by hand. TESTING §150.
 
 ### 🎨 Art & icons
 
