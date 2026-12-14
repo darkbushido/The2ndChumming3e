@@ -4707,3 +4707,12 @@ Setup: ammunition tracked; a character with a Sling Shot (CC projectiles) and a 
 - [ ] Throw an Offensive grenade (10S) by the car: the card shows the car's code as half Power and M, and the troll's as 10S less distance. Resist for the car: its Armor still comes off the Power.
 - [ ] Repeat with a launched mini-grenade, and with a grenade behind a wall ("the wall fell" lists the car's reduced code).
 - [ ] A blast whose code is Light (set a grenade to 10L) by the car alone: the card says "no effect — Light damage cannot affect a vehicle", with no resist button and no "No one caught".
+
+## 152. 🏹 The sling rolls Projectile Weapons; a fallen wall comes off before a vehicle halves (TODO 411, 412 — CC p.13, SR3 p.119; reload all clients, full restart for the pack)
+Setup: a character with Projectile Weapons and Throwing Weapons at different ratings, a Sling Shot added before this change and one dragged fresh from CC projectiles; a scene with a wall, a car and a PC or NPC behind it, and a thrower with grenades.
+- [ ] Roll each Sling Shot: the dice and card name Projectile Weapons, not Throwing Weapons; the range bands in the window are the shuriken's (STR × 1/2/5/7). A shuriken still rolls Throwing Weapons.
+- [ ] A character with no Projectile Weapons defaults on Strength.
+- [ ] Migration (GM): a sling already on a sheet reads "Roll it from the sheet (Projectile Weapons)" in its description after the reload; any text you added to it is kept.
+- [ ] Throw a grenade so a wall stands between the blast and the car and the character: the card lists both with the Power reaching the wall and says a vehicle halves what gets past.
+- [ ] Press 🧱 the wall fell with a Barrier Rating of 4: the car's line reads "(P − 4) ÷ 2" (Power 10 → 3, a Level down); the character's reads "P − 4". Each resist button shows the same code.
+- [ ] Repeat with an HE rocket (rating as is, then halved) and an anti-vehicle one (half the rating, no halving).

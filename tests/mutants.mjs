@@ -2814,6 +2814,24 @@ export const MUTANTS = [
     impl:   (item, cats = []) => item?.type === 'thrown' || (item?.type === 'projectile' && cats.includes(item.system?.category ?? '')),
   },
   {
+    id:     'sling-rolls-throwing',
+    suite:  'thrown-weapons',
+    module: '../scripts/data/thrown-weapons.mjs', klass: 'ThrownWeapons', method: 'skillCode',
+    was:    'shipped to 0.9.1 (TODO 411): the Sling Shot\'s shuriken range code made it roll Throwing Weapons (CC p.13)',
+    impl:   () => null,
+  },
+  {
+    id:     'wall-after-the-vehicle-halves',
+    suite:  'rocket',
+    module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'behindWall',
+    was:    'shipped to 0.9.1 (TODO 412): a vehicle behind a fallen wall took Power / 2 - rating; the maintainer: the wall first',
+    impl:   function ({ power, level }, rating, target, toVehicle) {
+      const met = this.barrierRating(rating, target.warhead);
+      const v = this.targetCode({ power, level }, target, toVehicle);
+      return { met, ...v, power: Math.max(0, v.power - met) };
+    },
+  },
+  {
     id:     'grenade-vehicle-not-reduced',
     suite:  'rocket',
     module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'targetCode',

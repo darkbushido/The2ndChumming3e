@@ -259,7 +259,8 @@ SR3 p.117 — SHOTGUN SPREAD EXAMPLE, choke 3  (each # row is 1 m of width; it w
   Reload nocks one; firing spends it. Nocked column + ↻ only with `trackAmmo`. Slings never deplete.
 - **Thrown/grenades** (`SR3EItem._isConsumable` → `ThrownWeapons.isConsumed`, `scripts/data/thrown-weapons.mjs`): `quantity` −1 per use
   (`_consumeThrown`) when tracking. ⚠ **A sling is never used up** (TODO 363): the Sling Shot shares the shuriken's `SH` code (it uses
-  its range, CC p.13), so the name decides.
+  its range, CC p.13), so the name decides. The same name gives it **Projectile Weapons** (`ThrownWeapons.skillCode`,
+  TODO 411); `SH` is only its range bands.
 - **Empty = inoperable** (tracking on): `rollWeapon` bails; the roll icon is faded/struck
   (`rollDisabled`, `SR3EActorSheet._weaponOutOfAmmo`); Reload stays active.
 - **Vehicle-mounted weapons** keep their own AV checkbox in the 🚗 dialog; no clip/reload.
@@ -321,7 +322,8 @@ Requires a scene.
   a grenade aimed behind a wall drops **just short of it**; one scattering into a wall stops there (`Blast.stopShort`,
   ¼ m on the thrower's side). A token with a wall between it and the blast is **not caught**; the card lists it with
   the Power reaching the wall and gives the GM **🧱 the wall fell** (`sr-blast-wall-btn`), which asks the Barrier
-  Rating and posts resist cards at **Power − Barrier Rating** (SR3 p.119). Whether it falls (Power vs **twice** the
+  Rating and posts resist cards at **Power − Barrier Rating** (SR3 p.119); ⚠ a vehicle then halves what is left,
+  **(Power − Barrier) ÷ 2** (`Rocket.behindWall`, the maintainer, 2026-12-14, TODO 412). Whether it falls (Power vs **twice** the
   rating, SR3 p.124) is the GM's; tooltip and dialog show both SR3 p.124 tables (`SR3EActor.barrierTablesHtml`, from
   `SR3E.barrierRatings`/`barrierEffects`, shared with Barrier Damage). ⚠ The marker still draws its full circle.
   SR3 p.119's optional half-Power roll is not implemented.
@@ -362,7 +364,8 @@ Requires a scene.
   can be its **Signature** (+2 city), replacing range.
 - A vehicle caught: **AV** keeps Power and Level and its soak halves armour; **HE/AP** are halved and a Level down
   (p.149). The anti-vehicle type goes to vehicles only. **AP** carries the flechette rules.
-- 🧱 Wall fell: AV meets **half** the Barrier Rating, AP **double** (p.120, p.116).
+- 🧱 Wall fell: AV meets **half** the Barrier Rating, AP **double** (p.120, p.116); a vehicle halves what
+  gets through, after the wall (TODO 412).
 - Said on the card, never enforced: arrival on Phase 1 of the last Initiative Pass; an AV round with no successes
   does not explode if it misses (p.280) — the GM's call.
 

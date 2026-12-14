@@ -66,6 +66,7 @@ import { CharacterFolders, PACK as CHAR_PACK } from './data/character-folders.mj
 import { ModDescriptions } from './data/mod-descriptions.mjs';
 import { SpellDescriptions } from './data/spell-descriptions.mjs';
 import { WeaponDescriptions } from './data/weapon-descriptions.mjs';
+import { ThrownWeapons } from './data/thrown-weapons.mjs';
 import { WareDescriptions } from './data/ware-descriptions.mjs';
 import { GearDescriptions } from './data/gear-descriptions.mjs';
 import { VmDescriptions } from './data/vehicle-matrix-descriptions.mjs';
@@ -1120,6 +1121,16 @@ const MIGRATIONS = [
      * contact's Essence is its recorded `essence.lost`, which this does not touch. Idempotent.
      */
     fixActorItems: actor => JohnsonGrades.migrate(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'A sling\'s description says it rolls Projectile Weapons (TODO 411, CC p.13)',
+    /**
+     * The roll itself is code and reaches owned copies already. Rule in `ThrownWeapons.fixItem` (pure, tested):
+     * only the old generated sentence moves. World items, actors and unlinked tokens. Idempotent.
+     */
+    fixItem: item => ThrownWeapons.fixItem(item),
   },
 ];
 

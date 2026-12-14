@@ -10,6 +10,7 @@
  * `intelligence` for a missile (blank = an unguided rocket).
  */
 import { AmmoStock } from './ammo-stock.mjs';
+import { Blast } from './blast.mjs';
 
 export const Rocket = {
   LAUNCHER_CLASS: 'MisLn',
@@ -72,6 +73,18 @@ export const Rocket = {
     if (warhead === 'av' || ammoType === 'antiVehicle') return { power, level, ammoType: 'antiVehicle' };
     const vd = toVehicle({ power, level }, { av: false });
     return { power: vd.damage.power, level: vd.damage.level, ammoType, noEffect: vd.noEffect };
+  },
+
+  /**
+   * One target behind a wall that fell (SR3 p.119). ⚠ **The wall first, then the vehicle** — the maintainer,
+   * 2026-12-14 (TODO 412): a vehicle resists (Power − Barrier Rating) ÷ 2, for grenades and rockets alike.
+   * `power` and `level` are the blast's at that distance, BEFORE any vehicle reduction. `met` is the rating
+   * this warhead meets.
+   * @returns {{power:number, level:string, ammoType:string|null, noEffect?:boolean, met:number}}
+   */
+  behindWall({ power, level }, rating, target, toVehicle) {
+    const met = Rocket.barrierRating(rating, target.warhead);
+    return { met, ...Rocket.targetCode({ power: Blast.pastBarrier(power, met), level }, target, toVehicle) };
   },
 
   /** What the attack card says about this warhead — the GM's to apply. */

@@ -53,7 +53,17 @@ export async function run(t) {
   t.is('an anti-vehicle round without a warhead keeps its code', Rocket.targetCode({ power: 16, level: 'D' }, { isVehicle: true, warhead: '', ammoType: 'antiVehicle' }, halve).power, 16);
   const resolver = read('scripts/documents/SR3EActor.js');
   t.ok('the blast resolution reduces every blast, not only rockets', /const asBlastTarget = \(t, actor\) => \(\{ \.\.\.t, \.\.\.Rocket\.targetCode\(/.test(resolver) && !/grenadeType !== 'rocket'/.test(resolver));
-  t.ok('…including behind a wall', /\.map\(s => asBlastTarget\(/.test(resolver));
+  // TODO 412 (maintainer, 2026-12-14): behind a fallen wall, the wall comes off first and the vehicle halves the rest.
+  const car = { isVehicle: true, warhead: '' };
+  const wall = (target, power = 10, br = 4) => Rocket.behindWall({ power, level: 'S' }, br, target, halve);
+  t.is('a vehicle behind a wall: Power 10, Barrier 4 → (10 − 4) ÷ 2 = 3', wall(car).power, 3);
+  t.is('…a Level down', wall(car).level, 'S');
+  t.is('…an HE rocket the same', wall({ isVehicle: true, warhead: 'he' }).power, 3);
+  t.is('…an AV one meets half the rating and is not halved', wall({ isVehicle: true, warhead: 'av' }).power, 8);
+  t.is('a person behind it: 10 − 4', wall({ isVehicle: false, warhead: '' }).power, 6);
+  t.is('a wall stronger than the blast leaves nothing', wall(car, 3, 12).power, 0);
+  t.ok('the card carries the unreduced code to the wall button', /\.filter\(\(\{ actor, t \}\) => t\.power > 0 && !asBlastTarget\(t, actor\)\.noEffect\);\s*const behind = reaching\.map\(r => r\.t\);/.test(resolver));
+  t.ok('…and the button reduces wall first', /Rocket\.behindWall\(\{ power: t\.power,/.test(resolver));
   t.is('AV keeps its code on a vehicle', JSON.stringify(code(true, 'av')), JSON.stringify({ power: 16, level: 'D', ammoType: 'antiVehicle' }));
   t.is('HE against a vehicle is halved, a Level down', `${code(true, 'he').power}${code(true, 'he').level}`, '8S');
   t.is('a person caught by an AV blast gets no armour piercing', code(false, 'av').ammoType, null);

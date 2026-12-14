@@ -5419,12 +5419,15 @@ _prepareCharacter(sys, attr) {
     // Behind a wall (TODO 149): Power as it reaches the wall, and the GM's button for a wall that falls.
     if (shielded.length && !state.aoeEffect) {
       const perM = Blast.rate(state.aoeBlast);
-      const behind = shielded
-        .map(s => asBlastTarget({ actorId: actorRef(s.actor), name: s.actor.name, dist: s.dist, power: Blast.power(basePower, s.dist, perM), level }, s.actor))
-        .filter(s => s.power > 0 && !s.noEffect);
+      // Carried UNREDUCED: the wall comes off before a vehicle halves it (TODO 412).
+      const reaching = shielded
+        .map(s => ({ actor: s.actor, t: { actorId: actorRef(s.actor), name: s.actor.name, dist: s.dist, power: Blast.power(basePower, s.dist, perM), level } }))
+        .filter(({ actor, t }) => t.power > 0 && !asBlastTarget(t, actor).noEffect);
+      const behind = reaching.map(r => r.t);
       if (behind.length) {
         hitLines += `<div style="font-size:11px;margin-top:4px;color:var(--sr-amber)">🧱 Behind a wall — not caught unless it falls (SR3 p.119): `
-          + behind.map(s => `<strong>${s.name}</strong> (Power ${s.power} at ${s.dist}m)`).join(', ') + '</div>';
+          + behind.map(s => `<strong>${s.name}</strong> (Power ${s.power} at ${s.dist}m)`).join(', ')
+          + (reaching.some(r => r.actor.type === 'vehicle') ? ' — a vehicle halves what gets past the wall' : '') + '</div>';
         const wallPayload = JSON.stringify({
           attackerActorId: state.attackerActorId, weaponItemId: state.weaponItemId, ammoType: state.ammoType ?? null,
           isStun, level, attackHits: successes, targets: behind, warhead: state.aoeWarhead ?? '',
@@ -9996,7 +9999,8 @@ _prepareCharacter(sys, attr) {
 
   /**
    * GM: a wall between a grenade and some targets fell (SR3 p.119). Ask the Barrier Rating — the book's
-   * table beside the input — and post each target's Resist Damage at Power − Barrier Rating, on the net
+   * table beside the input — and post each target's Resist Damage at Power − Barrier Rating (a vehicle then
+   * halves it, `Rocket.behindWall`), on the net
    * comparison with the thrower's successes like everyone the blast reached (TODO 165).
    */
   static async handleBlastWallFell(payload) {
@@ -10025,16 +10029,18 @@ _prepareCharacter(sys, attr) {
     const lines = [];
     let buttons = '';
     for (const t of (payload.targets ?? [])) {
-      // An AV warhead meets half the rating, an AP one double (SR3 p.120, p.116).
-      const met = Rocket.barrierRating(br, payload.warhead);
-      const level = t.level ?? payload.level;
-      const power = Blast.pastBarrier(t.power, met);
-      if (power <= 0) { lines.push(`${t.name}: Power ${t.power} − ${met} = 0, no damage`); continue; }
+      // An AV warhead meets half the rating, an AP one double (SR3 p.120, p.116). A vehicle halves what is left.
+      const isVehicle = actorFrom(t.actorId)?.type === 'vehicle';
+      const { met, power, level, ammoType } = Rocket.behindWall({ power: t.power, level: t.level ?? payload.level }, br,
+        { isVehicle, warhead: payload.warhead, ammoType: payload.ammoType ?? null },
+        (d, o) => SR3EItem.vehicleTargetDamage(d, o));
+      const sum = isVehicle && ammoType !== 'antiVehicle' ? `(${t.power} − ${met}) ÷ 2` : `${t.power} − ${met}`;
+      if (power <= 0) { lines.push(`${t.name}: Power ${sum} = 0, no damage`); continue; }
       const up = SR3EItem.stageDamage({ power, level, isStun: payload.isStun }, payload.attackHits ?? 0);
-      lines.push(`${t.name}: Power ${t.power} − ${met} = <strong>${power}${level}</strong>`);
+      lines.push(`${t.name}: Power ${sum} = <strong>${power}${level}</strong>`);
       buttons += SR3EActor._soakButtonHtml({
         attackerActorId: payload.attackerActorId, targetActorId: t.actorId, weaponItemId: payload.weaponItemId,
-        ammoType: t.ammoType ?? payload.ammoType, isMelee: false, stagedPower: power, stagedLevel: up.level, isStun: payload.isStun,
+        ammoType, isMelee: false, stagedPower: power, stagedLevel: up.level, isStun: payload.isStun,
         rawDamage: `${power}${level}`,
         net: { attackHits: payload.attackHits ?? 0, basePower: power, baseLevel: level },
       });

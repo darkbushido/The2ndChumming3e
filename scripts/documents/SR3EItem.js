@@ -4344,7 +4344,9 @@ _getWeaponCode() {
  */
 _getWeaponSkill() {
   // A shotgun-rules weapon (the Roomsweeper) uses Shotguns whatever its range category (SR3 p.277).
-  const code = this.type === 'firearm' ? (Shotgun.skillCode(this.system) ?? this._getWeaponCode()) : this._getWeaponCode();
+  // A sling rolls Projectile Weapons though its range code is the shuriken's (CC p.13, TODO 411).
+  const code = this.type === 'firearm' ? (Shotgun.skillCode(this.system) ?? this._getWeaponCode())
+    : (ThrownWeapons.skillCode(this) ?? this._getWeaponCode());
   return SR3EItem.weaponSkillFor(code, this.type);
 }
 

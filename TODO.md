@@ -34,11 +34,12 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**87 open.** 325 done — see [TODO-DONE.md](TODO-DONE.md).
+**87 open.** 327 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[389](#389) Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[392](#392) Anchoring and anchor foci — split from 379 (provisional number)<br>[393](#393) Possessing — split from 379 (provisional number)<br>[394](#394) Metamagic extras — remainder of 379 (provisional number)<br>[396](#396) Giving up a geas for good (provisional number) — remainder of [#380](TODO-DONE.md#380)<br>[397](#397) The magician adept's Magical Power (provisional number) — remainder of [#380](TODO-DONE.md#380)<br>[399](#399) The thesis ordeal's formula test — remainder of 381 (provisional number)<br>[400](#400) Learning a metamagic technique by astral quest — remainder of 381 (provisional number)<br>[401](#401) Learning spells: what #382 left — the live pass and two bonuses (provisional number) — remainder of [#382](TODO-DONE.md#382)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[406](#406) A spell against a vehicle: the cast TN and area spells are not p.150's (provisional number) — found building [#386](TODO-DONE.md#386)<br>[407](#407) An elemental spell against a vehicle is not reduced (provisional number) — found building [#386](TODO-DONE.md#386)<br>[408](#408) A mana spell on an astral barrier or focus is not resisted with its Force (provisional number) — found building [#386](TODO-DONE.md#386)<br>[411](#411) The Sling Shot rolls Throwing Weapons; the book lists it with the projectile weapons (provisional number)<br>[412](#412) A fallen wall takes its Barrier Rating off a vehicle's already-halved blast Power (provisional number) |
+| 🔴 Confirmed bugs, still open | [414](#414) The weakest Sling Shot is filed as Strength Minimum 2; it is the Strength 1 one (provisional number) |
+| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[238](#238) Spells on vehicles: Body and half Armor on the Object Resistance<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[389](#389) Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[392](#392) Anchoring and anchor foci — split from 379 (provisional number)<br>[393](#393) Possessing — split from 379 (provisional number)<br>[394](#394) Metamagic extras — remainder of 379 (provisional number)<br>[396](#396) Giving up a geas for good (provisional number) — remainder of [#380](TODO-DONE.md#380)<br>[397](#397) The magician adept's Magical Power (provisional number) — remainder of [#380](TODO-DONE.md#380)<br>[399](#399) The thesis ordeal's formula test — remainder of 381 (provisional number)<br>[400](#400) Learning a metamagic technique by astral quest — remainder of 381 (provisional number)<br>[401](#401) Learning spells: what #382 left — the live pass and two bonuses (provisional number) — remainder of [#382](TODO-DONE.md#382)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[406](#406) A spell against a vehicle: the cast TN and area spells are not p.150's (provisional number) — found building [#386](TODO-DONE.md#386)<br>[407](#407) An elemental spell against a vehicle is not reduced (provisional number) — found building [#386](TODO-DONE.md#386)<br>[408](#408) A mana spell on an astral barrier or focus is not resisted with its Force (provisional number) — found building [#386](TODO-DONE.md#386)<br>[413](#413) The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[387](#387) Calendar drives astral projection and sunrise/sunset — remainder of [#371](TODO-DONE.md#371) (provisional number) |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
@@ -48,6 +49,17 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[327](#327) Import one real generator export per metatype |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[130](#130) Store implant names plainly, with the rating only in the field<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
+
+### 🔴 Confirmed bugs, still open
+
+## 414. The weakest Sling Shot is filed as Strength Minimum 2; it is the Strength 1 one (provisional number) — **found in TODO 411**
+
+**Group:** 🔴 Confirmed bugs, still open · **Systems:** gear
+
+`sr3e-projectile-0031` has `strMin: 2` with 3L Stun and 5¥, which are the Strength Minimum 1 figures: CC p.13 prints
+damage as (STR Min + 2)L Stun and cost as 5¥ × STR Min, and `0032` is the real Strength 2 sling (4L, 10¥). `rawdata`
+calls it "for 1 STR" but carries "1+" for every sling. The sling's range uses the thrower's Strength, so only the
+listed minimum is wrong. A pack fix needs a world migration too.
 
 ### 📕 Rules not implemented
 
@@ -475,28 +487,14 @@ one against weapons — which applies to an elemental is the maintainer's call.
 ward targeted by a spell today gets the ordinary Resist card on an attribute it does not have. A focus cannot be targeted at all, so
 its bonder cannot defend it either; circles and lodges are not modelled as barriers (MitS p.83 warnings read wards only).
 
-## 411. The Sling Shot rolls Throwing Weapons; the book lists it with the projectile weapons (provisional number) — **found in TODO 363**
+## 413. The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number) — **found in TODO 411**
 
 **Group:** 📕 Rules not implemented · **Systems:** ranged, gear
 
-CC p.13 prints the Slingshot (and the Sling Launcher) in the **Projectile Weapons** table, and SR3 gives that skill to
-muscle-powered projectile weapons. The pack's `SH` code and `skill` field make it Throwing Weapons. The slingshot uses
-the shuriken's range, so moving it to `SL` would change its range bands. The maintainer's to confirm; a pack change needs a
-world migration.
-
-**Ruling (the maintainer, 2026-12-14):** it rolls **Projectile Weapons** and keeps the shuriken's range bands
-(CC p.13). Fix the pack and the skill, and migrate copies in worlds.
-
-## 412. A fallen wall takes its Barrier Rating off a vehicle's already-halved blast Power (provisional number) — **found in TODO 364**
-
-**Group:** 📕 Rules not implemented · **Systems:** ranged, vehicles
-
-The 🧱 "the wall fell" button works from each target's code after the vehicle reduction, so a vehicle resists
-Power ÷ 2 − rating. Reducing for the wall first and then for the vehicle gives (Power − rating) ÷ 2. The book (SR3 p.119,
-p.149) does not say which comes first. Rockets did this before grenades did. The maintainer's ruling.
-
-**Ruling (the maintainer, 2026-12-14):** the **wall first**, then the vehicle: (Power − Barrier Rating) ÷ 2, for
-grenades and rockets alike.
+CC p.13: the launcher's range is an aerodynamic grenade's (SR3 p.119) and its payload scatters the same way; two
+characters may anchor it, adding 1 to the target number and to the scatter dice, with the lowest Strength of the three
+setting range. The system gives it the `SL` bands (STR × 1/2/3/5, not from the book), rolls it as a single-target
+weapon and has no anchor option. It already rolls Projectile Weapons.
 
 ### 🪄 Spells & drugs
 
