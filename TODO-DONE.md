@@ -11293,3 +11293,9 @@ its powers off; lost-point and ordeal geasa sit on powers; a magician adept's Ka
 warning; every distinct geas counts toward Willpower; a magician adept's Magic still rises when a technique is taken.
 Checked against MitS pp.24, 33 and SR3 p.168 (PDF = printed + 2). Not checked in a live Foundry (TESTING §141).
 Left out: 396, 397.
+
+## 395. Casting at an unlinked token reads the wrong target TN — found building 379 (provisional number) — **filed 2026-12-12** ✅ fc382358
+
+`SR3EItem.rollSpell` keys `targetTNs` (and 379's shielding TN) by `t.id`, but `_postWaveCard` looks them up by `actorRef`
+(`sc.targetActorIds`). For an unlinked token the two differ, so its hits are the raw roll, not counted against its own TN (p.182),
+and two copies of one NPC share a key.

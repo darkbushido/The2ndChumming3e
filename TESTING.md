@@ -4621,7 +4621,7 @@ Two clients (a player mage and the GM). Give the mage grade 3 and the techniques
 - [ ] Spend Karma on a magician adept: the Power Point row names MitS p.24 and asks before buying. A plain adept sees no warning.
 
 ## 142. 🎯 A cast at two unlinked copies of one NPC counts each against its own TN (TODO 395 — SR3 p.182; MitS p.79; reload both clients)
-Setup: a scene with a mage and **two unlinked tokens of one NPC** (same sidebar actor, e.g. two "Goon"), Willpower 3. A second magician initiate who knows Shielding, grade 2 or more.
+Setup: a scene with a mage and **two unlinked tokens of one NPC** (same sidebar actor; name the tokens "Goon A" and "Goon B" so the cards can be told apart), Willpower 3. A second magician initiate who knows Shielding, grade 2 or more.
 - [ ] The initiate declares 2 shielding dice on **Goon A only**. Cast an area combat spell (Stunball, Force 3) over both goons: each target has its own TN, A at +2 and B at the plain one.
 - [ ] When the hit counts differ, the 🎯 line shows each goon with its own hits and TN (not the raw roll for both), and no goon is given a Resist button on dice that did not reach its TN.
 - [ ] Cast a Detection spell that asks for a row per target, with both goons ticked and *The GM rolls secretly* off: the TN window has one row per goon, and changing Goon B's row does not change Goon A's TN.
