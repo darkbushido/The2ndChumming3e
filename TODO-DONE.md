@@ -11482,3 +11482,26 @@ take it to the maintainer (the Defragged card is MDF's rules and stays).
 `SR3EItem.rollSpell` keys `targetTNs` (and 379's shielding TN) by `t.id`, but `_postWaveCard` looks them up by `actorRef`
 (`sc.targetActorIds`). For an unlinked token the two differ, so its hits are the raw roll, not counted against its own TN (p.182),
 and two copies of one NPC share a key.
+
+## 411. The Sling Shot rolls Throwing Weapons; the book lists it with the projectile weapons (provisional number) — **found in TODO 363** ✅ `4695bdfa`
+
+**Group:** 📕 Rules not implemented · **Systems:** ranged, gear
+
+CC p.13 prints the Slingshot (and the Sling Launcher) in the **Projectile Weapons** table, and SR3 gives that skill to
+muscle-powered projectile weapons. The pack's `SH` code and `skill` field make it Throwing Weapons. The slingshot uses
+the shuriken's range, so moving it to `SL` would change its range bands. The maintainer's to confirm; a pack change needs a
+world migration.
+
+**Ruling (the maintainer, 2026-12-14):** it rolls **Projectile Weapons** and keeps the shuriken's range bands
+(CC p.13). Fix the pack and the skill, and migrate copies in worlds.
+
+## 412. A fallen wall takes its Barrier Rating off a vehicle's already-halved blast Power (provisional number) — **found in TODO 364** ✅ `4695bdfa`
+
+**Group:** 📕 Rules not implemented · **Systems:** ranged, vehicles
+
+The 🧱 "the wall fell" button works from each target's code after the vehicle reduction, so a vehicle resists
+Power ÷ 2 − rating. Reducing for the wall first and then for the vehicle gives (Power − rating) ÷ 2. The book (SR3 p.119,
+p.149) does not say which comes first. Rockets did this before grenades did. The maintainer's ruling.
+
+**Ruling (the maintainer, 2026-12-14):** the **wall first**, then the vehicle: (Power − Barrier Rating) ÷ 2, for
+grenades and rockets alike.
