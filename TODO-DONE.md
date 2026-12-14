@@ -11241,6 +11241,35 @@ detection range stays 50. Decide which wins (a GM-edited token range vs the fiel
 
 TESTING §93: the GM's hide/show toggle should show a 🎭 mask, lit when hidden, kept on re-open. Nothing builds it yet.
 
+## 350. ✅ The action-ledger spec loses charges at random after the six-branch merge, and Player2 throws an `'in'` error (provisional number) — **found in the TODO 340 fixes round, 2026-12-04** (3d2f1d5f, f17b3023)
+
+**Group:** 🔴 Confirmed bugs, still open · **Systems:** e2e, initiative
+
+Every test in `tests/e2e/action-ledger.spec.mjs` passed at `18cf7d8e`. At `9357af11` and `00fbbbde` (main `c58b7125` plus the TODO 340 fix) three of the eight tests failed in each run, and a different three each time. Every failure was the same: the ledger recorded no charge (Simple or Complex = 0), and once a Manabolt was charged to the Mark instead of the Shooter.
+In the same runs Player2's page threw `Cannot use 'in' operator to search for 'turn' in undefined` several times. The `updateCombat` hooks in `scripts/sr3e.js` (`'turn' in changed`) are the candidates, but nothing in 08ce8569..c58b7125 touches them.
+Next: run the spec at `c58b7125` itself, capture Player2's stack, and if main fails too, bisect the merged branches.
+
+**Found (live, 2026-12-04):** main `c58b7125` without the 340 fix fails the same way (4 of 8), so this is not the 340 fix.
+- The `'in'` error is Foundry core's own: `CombatTracker._onRender` (foundry.mjs:139662) runs `"turn" in data` on a `renderData.find(...)` that finds nothing. That happens when the combat being updated is not the one this client views.
+- The same view mismatch drops charges: `SR3EActionLedger.activeFor` looked only at `game.combat`, so a player viewing another combat had their actions silently uncharged.
+- Fix on `claude/fix-reload-340`: with no combat given, `activeFor` tries every started combat, the viewed one first. Unit test in `action-economy`; mutant `ledger-only-viewed-combat`.
+- The leftover in the world now is combat `3OwBCAfZoJ9b0FeM` on "Low garage / chop shop · seed 1 · zone C": active, started, two Unknown Combatants, created 2026-12-04 00:46 local. It came from this spec's `--last-failed` rerun, which was force-killed, so its `afterAll` never deleted the combat. It did not exist during the first failing run, which must have met a different leftover (unconfirmed). Left in place for the maintainer; cleanup is [#351](#351).
+- Live at `3d2f1d5f`, with that leftover still in the world: all 8 tests pass (16 min). Foundry's tracker `'in'` error still prints, which is harmless.
+
+> **Closed 2026-12-14.** The charges were fixed in 3d2f1d5f. What still failed at random was the spec: "Fire both" (#49) opened a
+> second Select Target dialog and `nextRound`'s Spell Defense prompt stayed open on Player2, so later clicks hit a stale dialog
+> (f17b3023; also the gyro test's timeout). Six specs, two passes, 17/17 each.
+
+## 351. ✅ e2e specs leave a started combat behind when a run is killed (provisional number) — **found in the TODO 350 slot, 2026-12-04** (f17b3023)
+
+**Group:** 🔴 Confirmed bugs, still open · **Systems:** e2e
+
+`action-ledger.spec.mjs` and `end-turn.spec.mjs` create an active, started combat and delete it only in `afterAll`. A killed or timed-out run leaves the combat behind. Its combatants point at swept `__TEST` actors, and it becomes every client's `game.combat`. Before #350's fix this silently swallowed later runs' charges.
+Leftover now: `3OwBCAfZoJ9b0FeM` (see #350). Fix: each spec's `beforeAll` deletes combats whose combatants are all missing or `__TEST` actors, and creates its own combat with `active: true` so the next spec doesn't inherit someone else's view. Then delete the leftover.
+
+> **Done 2026-12-14** (f17b3023): `sweepTestActors`, which each spec runs before it arranges, deletes those combats; the melee specs
+> now build their own fighters (`melee-actors.mjs`). Checked live afterwards: no combats left in the world.
+
 ## 352. ✅ Virtual Instructor chips: an Instruction rating of their own — remainder of [#310](#310) (provisional number) — **requested 2026-12-04** — done de4ec7ca
 
 The maintainer's ruling on TODO 310 (2026-12-04): the chip's Instruction rating is a **separate field**, not "the Level,
