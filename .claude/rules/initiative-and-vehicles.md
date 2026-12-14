@@ -114,6 +114,22 @@ the GM via **`sr3e.action.charge`**.
   store it via `tools/fill-weapon-hands.mjs`), `system.extraHands` on actors. In hand = ready.
   ⚠ **SR3 p.112 is a class whitelist** — only pistol/SMG classes dual-wield (`DUAL_WIELD_CATEGORIES`).
   `guessGearModifiers` guesses `secondFirearm` (+2) and withdraws smartlink/goggles/laser (*"negates"*).
+- **Two weapons, the optional rules** (TODO 375, *CC pp.94-96*; only with the `cc` book on) — `data/two-weapon.mjs`:
+  - **Ambidexterity** (`system.ambidexterity`, 0-8, the GM's box beside extra hands): each 2 points remove 1 from the two
+    guns' +2s, **alternating** first/second (the maintainer's split; the book's example is 6 → +0, +1). 6+ needs no
+    Off-Hand skill in melee. ⚠ CC p.94's GM off-hand penalty (+1 to +4) is not modelled (situational box).
+  - **Two guns** (CC p.94): same action type only (`Hands.pairModes`), so FA pairs with FA as **one Complex** (the maintainer;
+    the book gives no cost), and **no magnification at all** shifts the range (`withdrawsMagnification` — scope, cybereyes,
+    helmet). No rangefinder TN is modelled, so there is nothing else to withdraw. Walking-fire waste is the first gun's only.
+  - **Two-weapon melee** (CC p.96): **attacker only** (the text names the Attack Test; the maintainer). The second weapon is
+    picked in the called-shot dialog from those in hand; the table is matched by name (`isPrimaryListed` /
+    `isSecondaryListed`, warns only; "no larger than the primary" is the table's call). Dice = primary + half the
+    `Off-Hand <skill>` (half its bonus dice); without it **half Quickness replaces that half only**, +4 TN (not stacked on a
+    defaulting primary), no Combat Pool. Else Combat Pool is capped at the primary skill's rating. Damage and Reach are
+    the primary's. **Off-hand dice or the SR3 p.121 matched-blade Power, never both** (the maintainer).
+  - ⚠ The four Off-Hand skills (CC p.105) contain their base skill's name: every weapon-skill lookup must skip
+    `TwoWeapon.isOffHandSkill`.
+  - *Quick Draw Holster* (CC p.33) is just a proper holster — the Quick Draw dialog's existing tick.
 - **Accessories and the gyro** (TODO 18, SR3 p.113, p.282):
   - `smartgun`/`laserSight` on firearms (nullable; blank reads `accessories`), via `WeaponAccessories.flag`;
     packs store them (`tools/fill-weapon-accessories.mjs`). ⚠ Read per item — a designator or laser weapon is not a laser sight.
@@ -123,7 +139,6 @@ the GM via **`sr3e.action.charge`**.
     ticked movement rows. Mutant `gyro-shared-allowance` guards against SR3 p.113's shared allowance.
   - Costs: +1/+1 armour in `armorRatings`, +4 melee TN (`gyroMeleeTN`), half Combat Pool
     (`derived.combatPoolBeforeGyro` keeps the full figure).
-- Not yet: one Simple for two guns, recoil crossover.
 
 ### GM tools — Rollable Tables sidebar
 Chase Scene, Driving Test, Session Rewards, 🍀 Refresh Karma Pools, Chunky Salsa, Barrier Damage, Falling Damage,

@@ -108,6 +108,7 @@ const MACROREF = { module: '../scripts/data/macro-refresh.mjs', klass: 'MacroRef
 const PBADGE = { module: '../scripts/data/pool-badge.mjs', klass: 'PoolBadge' };
 const GSEARCH = { module: '../scripts/data/gear-search.mjs', klass: 'GearSearch' };
 const HANDSR = { module: '../scripts/data/hands.mjs', klass: 'Hands' };
+const TWOW   = { module: '../scripts/data/two-weapon.mjs', klass: 'TwoWeapon' };
 const Hands_isBlade = i => i?.type === 'melee' && String(i?.system?.category ?? '').toUpperCase() === 'CYB';
 const READY  = { module: '../scripts/data/ready-weapon.mjs', klass: 'ReadyWeapon' };
 const SKILLRULES = { module: '../scripts/data/skill-rules.mjs', klass: 'SkillRules' };
@@ -6709,6 +6710,78 @@ export const MUTANTS = [
     module: '../scripts/data/spell-per-target.mjs', klass: 'SpellPerTarget', method: 'key',
     was:    "a cast's per-target TNs keyed by actor id: an unlinked token's own TN was never found, and two copies shared one (SR3 p.182, TODO 395)",
     impl:   target => target.id,
+  },
+  {
+    id:     'ambidex-ignored',
+    suite:  'two-weapon', ...TWOW, method: 'secondFirearmTN',
+    was:    'Ambidexterity did nothing: every gun of a pair stayed +2 (CC p.96, TODO 375)',
+    impl:   () => 2,
+  },
+  {
+    id:     'ambidex-lead-gun-first',
+    suite:  'two-weapon', ...TWOW, method: 'secondFirearmTN',
+    was:    'the reductions cleared the first gun before the second; the maintainer ruled they alternate (TODO 375)',
+    impl:   (points, ordinal = 0) => Math.max(0, 2 - Math.max(0, Math.min(2, Math.floor((Number(points) || 0) / 2) - (ordinal ? 2 : 0)))),
+  },
+  {
+    id:     'ambidex-no-skill-too-early',
+    suite:  'two-weapon', ...TWOW, method: 'noOffHandSkillNeeded',
+    was:    'only Ambidexterity 6 or 8 does without the Off-Hand skill (CC p.96)',
+    impl:   (points) => (Number(points) || 0) >= 2,
+  },
+  {
+    id:     'two-weapon-full-off-skill',
+    suite:  'two-weapon', ...TWOW, method: 'offHandDice',
+    was:    'the off hand adds HALF its skill, not all of it (CC p.96)',
+    impl:   ({ offSkill = 0 } = {}) => ({ dice: offSkill || 0, tnMod: 0, noPool: false, source: 'offhand' }),
+  },
+  {
+    id:     'two-weapon-default-free',
+    suite:  'two-weapon', ...TWOW, method: 'offHandDice',
+    was:    'without an Off-Hand skill the test is at +4 TN with no Combat Pool (CC p.96)',
+    impl:   ({ offSkill = null, quickness = 0 } = {}) => ({ dice: Math.floor((offSkill || quickness) / 2), tnMod: 0, noPool: false, source: offSkill ? 'offhand' : 'quickness' }),
+  },
+  {
+    id:     'two-weapon-pool-uncapped',
+    suite:  'two-weapon', ...TWOW, method: 'applyOffHand',
+    was:    'Combat Pool stayed capped by nothing; the primary skill rating caps it (CC p.96)',
+    impl:   (info, off) => ({ ...info, skillDice: info.skillDice + off.dice, defaultTnMod: off.tnMod }),
+  },
+  {
+    id:     'two-weapon-any-secondary',
+    suite:  'two-weapon', ...TWOW, method: 'isSecondaryListed',
+    was:    'only the Secondary column may go in the off hand (CC p.96)',
+    impl:   () => true,
+  },
+  {
+    id:     'two-weapon-off-skill-is-weapon-skill',
+    suite:  'two-weapon', ...TWOW, method: 'isOffHandSkill',
+    was:    '"Off-Hand Clubs" includes "Clubs", so a weapon rolled the Off-Hand skill as its own (TODO 375)',
+    impl:   () => false,
+  },
+  {
+    id:     'two-weapon-and-matched-blades',
+    suite:  'two-weapon', ...TWOW, method: 'bladePair',
+    was:    'off-hand dice and the matched-blade Power together; the maintainer ruled one or the other (TODO 375)',
+    impl:   ({ offered = false, ticked = false } = {}) => !!offered && !!ticked,
+  },
+  {
+    id:     'two-guns-keep-magnification',
+    suite:  'two-weapon', ...TWOW, method: 'withdrawsMagnification',
+    was:    'two guns still shifted the range band; CC p.94 gives them nothing from imaging systems',
+    impl:   () => false,
+  },
+  {
+    id:     'two-weapon-unarmed-partner',
+    suite:  'two-weapon', ...TWOW, method: 'secondaries',
+    was:    'bare fists, a horn or a stored implant was offered as the off-hand weapon (TODO 375)',
+    impl:   (items, primary) => [...items].filter(i => i.id !== primary.id).map(i => ({ id: i.id, name: i.name, listed: true })),
+  },
+  {
+    id:     'two-weapon-full-auto-never-pairs',
+    suite:  'two-weapon', ...HANDSR, method: 'pairModes',
+    was:    'full auto could not be paired; CC p.94 lets two full-auto guns fire as one Complex Action (TODO 375)',
+    impl:   (mode, partnerModes) => (mode === 'FA' ? [] : partnerModes.filter(m => m !== 'FA')),
   },
 
 ];

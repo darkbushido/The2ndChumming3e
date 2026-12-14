@@ -34,6 +34,7 @@ import { vehicleStat } from '../data/vehicle-mods.mjs';
 import { Fling } from '../data/fling.mjs';
 import { Clout } from '../data/clout.mjs';
 import { Hands } from '../data/hands.mjs';
+import { TwoWeapon } from '../data/two-weapon.mjs';
 import { SpellPoolCap } from '../data/spell-pool-cap.mjs';
 import { ActorRef, actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
 import { SpellPerTarget } from '../data/spell-per-target.mjs';
@@ -459,6 +460,15 @@ export class SR3EItem extends Item {
     const calledShot = await SR3EItem._promptCalledShot(actor, atkWeapon);
     if (!calledShot) return null;
 
+    // Two weapons (CC p.96, TODO 375): the attacker's off hand adds dice; damage and Reach stay the primary's.
+    const second = calledShot.secondary ? actor.items.get(calledShot.secondary) : null;
+    if (second) {
+      const off = SR3EItem.twoWeaponDice(actor, second);
+      Object.assign(atkInfo, TwoWeapon.applyOffHand(atkInfo, off), {
+        twoWeapon: { name: second.name, dice: off.dice, source: off.source },
+      });
+    }
+
     // ── Reach, and the election the longer-reach fighter is entitled to ──────────
     //
     // p.121: "Calculate the DIFFERENCE between the Reach Ratings of opponents. The
@@ -713,14 +723,15 @@ export class SR3EItem extends Item {
     let skill;
     if (isUnarmedContext) {
       const candidates = actor.items.filter(i =>
-        i.type === 'skill' && (i.name === skillName || i.name.includes(skillName) || /^MA:/i.test(i.name))
+        i.type === 'skill' && !TwoWeapon.isOffHandSkill(i.name)
+          && (i.name === skillName || i.name.includes(skillName) || /^MA:/i.test(i.name))
       );
       skill = candidates.length
         ? candidates.reduce((best, s) => (s.system.rating ?? 0) > (best.system.rating ?? 0) ? s : best)
         : null;
     } else {
       skill = actor.items.find(i =>
-        i.type === 'skill' && (i.name === skillName || i.name.includes(skillName))
+        i.type === 'skill' && !TwoWeapon.isOffHandSkill(i.name) && (i.name === skillName || i.name.includes(skillName))
       );
     }
 
@@ -753,6 +764,27 @@ export class SR3EItem extends Item {
     return { skillName: displayName, requiredSkill: skillName, unarmedContext: isUnarmedContext,
              skillCategory: skill?.system?.category ?? '',
              skillRating: basePool, specName, specBonus, bonusDice, skillDice, availPool, isDefault };
+  }
+
+  /**
+   * What a second melee weapon adds to the Attack Test (CC p.96, TODO 375): the actor's Off-Hand skill, the
+   * secondary's ordinary skill under Ambidexterity 6+, else half Quickness. Rule: `TwoWeapon.offHandDice`.
+   */
+  static twoWeaponDice(actor, second) {
+    const info    = SR3EItem._buildMeleePoolInfo(actor, second);
+    const offName = TwoWeapon.offHandSkillName(second, info.requiredSkill).toLowerCase();
+    const off     = actor.items.find(i => i.type === 'skill' && i.name.toLowerCase() === offName);
+    const rating  = off ? (off.system.skillRating ?? off.system.rating ?? 0) : 0;
+    const spec    = String(off?.system?.specialisation ?? '').toLowerCase();
+    const specDice = spec && second.name.toLowerCase().includes(spec) ? 2 : 0;
+    return TwoWeapon.offHandDice({
+      offSkill:    rating > 0 ? rating + specDice : null,
+      offBonus:    off ? SR3EItem._skillBonusDice(actor, off) : 0,
+      normalSkill: info.isDefault ? null : info.skillRating + info.specBonus,
+      normalBonus: info.bonusDice,
+      points:      TwoWeapon.ambidexterity(actor.system),
+      quickness:   actor.system.attributes?.quickness?.value,
+    });
   }
 
   /**
@@ -1058,7 +1090,7 @@ export class SR3EItem extends Item {
     );
 
     const skill = actor.items.find(i =>
-      i.type === 'skill' &&
+      i.type === 'skill' && !TwoWeapon.isOffHandSkill(i.name) &&
       (i.name === skillName || i.name.includes(skillName))
     );
 
@@ -1485,13 +1517,15 @@ export class SR3EItem extends Item {
       // modes are known before either gun rolls (each takes the other's recoil, `Hands.pairRecoil`).
       const _partner = options.pairedShot ? null
         : Hands.secondGun(actor.items ?? [], this, i => game.sr3e.ReadyWeapon.isReady(i));
-      const _partnerModes = _partner ? _partner._getAvailableModes().filter(m => m !== 'FA') : [];
+      // CC p.94 (optional, TODO 375): both guns in the same action type — which lets full auto pair with full auto.
+      const _ccPair = !!_partner && !!game.sr3e.SR3ESourceBooks?.optionalRuleAllowed('cc');
+      const _partnerModes = _partner ? _partner._getAvailableModes().filter(m => _ccPair || m !== 'FA') : [];
       if (options.pairedShot) {
         // The second gun of a pair: its mode was chosen with the first; it is fired in the same action (not charged again).
         const m = options.pairedShot.mode;
-        const rounds = m === 'BF' ? 3 : m === 'SA' ? 1 : 0;
+        const rounds = m === 'FA' ? options.pairedShot.rounds : m === 'BF' ? 3 : m === 'SA' ? 1 : 0;
         const comp = (actor.system.recoilCompensation ?? 0) + IntegralRC.totalComp(this.system, false);
-        const own  = SR3EItem.recoilTN({ mode: m, roundsBefore: options.pairedShot.roundsBefore, roundsThisShot: 0, totalComp: comp });
+        const own  = SR3EItem.recoilTN({ mode: m, roundsBefore: options.pairedShot.roundsBefore, roundsThisShot: rounds, totalComp: comp });
         fireModeResult = { mode: m, rounds, roundsWasted: 0, shotgunSpread: 0, weaponComp: IntegralRC.totalComp(this.system, false),
           recoilTN: Hands.pairRecoil(own, options.pairedShot.otherFresh),
           additionalTNPenalty: SR3EItem.multiTargetTN(targetPrefill.ordinal) };
@@ -1501,7 +1535,7 @@ export class SR3EItem extends Item {
           additionalTNPenalty: SR3EItem.multiTargetTN(targetPrefill.ordinal) };
       } else {
         fireModeResult = await SR3EItem._promptFireMode(availableModes, actor, this, isHeavy, isShotgun,
-          { ...targetPrefill, pair: _partnerModes.length ? { weapon: _partner, modes: _partnerModes } : null });
+          { ...targetPrefill, pair: _partnerModes.length ? { weapon: _partner, modes: _partnerModes, cc: _ccPair } : null });
         if (!fireModeResult) return null;
       }
 
@@ -1598,10 +1632,15 @@ export class SR3EItem extends Item {
       if (band.beyond) ui.notifications.warn(`${targetActor.name} is beyond ${this.name}'s extreme range.`);
       // Image magnification (SR3 p.110, TODO 276): the best device in use moves the band toward Short by its rating — the
       // dropdown starts there and stays editable. They never stack (TODO 235).
+      // CC p.94 (TODO 375): two guns get nothing from imaging systems — no scope, cybereye or helmet magnification.
+      const twoGuns = TwoWeapon.withdrawsMagnification({ pair: fireModeResult?.pair, paired: options.pairedShot,
+        cc: game.sr3e.SR3ESourceBooks?.optionalRuleAllowed('cc') });
       const mag = Magnification.best(this, actor.items);
       if (mag.rating > 0 && !band.beyond) {
         const to = Magnification.shift(band.idx, mag.rating);
-        if (to !== band.idx) rangeInfo = { ...rangeInfo, bandIdx: to, magnified: { from: band.idx, rating: mag.rating, source: mag.source } };
+        if (to !== band.idx) rangeInfo = twoGuns
+          ? { ...rangeInfo, magWithdrawn: mag.source }
+          : { ...rangeInfo, bandIdx: to, magnified: { from: band.idx, rating: mag.rating, source: mag.source } };
       }
     }
   }
@@ -1694,6 +1733,7 @@ export class SR3EItem extends Item {
     gyroLeft:     gyro.left,   // TODO 18 — offsets the Attacker movement rows (p.113)
     gyroRating:   game.sr3e.SR3EActor.gyroRating(actor),
     gyroUsed:     gyro.used,
+    pairOrdinal:  options.pairedShot ? 1 : 0,   // which of two guns — Ambidexterity's split (CC p.96)
     // A bipod / tripod on the gun (TODO 276): the GM ticks it when the shooter is stationary with it set up.
     // …and its printed bracketed RC (SR3 p.276), the GM's call per shot too (mods ruling Q13, 2026-11-07).
     pods:         [...ItemMods.pods(this), ...IntegralRC.podEntry(this.system)],
@@ -1924,7 +1964,7 @@ export class SR3EItem extends Item {
   const _rolled = await actor.rollPool(pool, tn, label, { ...options, karmaDiceCap });
   if (_pair) {
     const partner = actor.items.get(_pair.weaponId);
-    if (partner) await partner.rollWeapon({ pairedShot: { mode: _pair.mode, otherFresh: _pair.ownFresh, roundsBefore: _pair.roundsBefore } });
+    if (partner) await partner.rollWeapon({ pairedShot: { mode: _pair.mode, rounds: _pair.rounds, otherFresh: _pair.ownFresh, roundsBefore: _pair.roundsBefore } });
   }
   return _rolled;
 }
@@ -2990,6 +3030,7 @@ export class SR3EItem extends Item {
           </select>
         </label>
         <span style="font-size:11px;color:var(--sr-muted);margin-left:8px">measured ${Math.round(rangeInfo.distance)}m${rangeInfo.beyond ? ' — beyond Extreme' : ''}</span>
+        ${rangeInfo.magWithdrawn ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:2px">🔭 ${foundry.utils.escapeHTML(String(rangeInfo.magWithdrawn))} — no magnification with a gun in each hand (CC p.94)</div>` : ''}
         ${rangeInfo.magnified ? `<div style="font-size:11px;color:var(--sr-accent);margin-top:2px">🔭 ${foundry.utils.escapeHTML(String(rangeInfo.magnified.source ?? ''))} — magnification ${rangeInfo.magnified.rating}: ${rangeLabels[rangeInfo.magnified.from] ?? '?'} → ${rangeLabels[rangeInfo.bandIdx] ?? '?'} (SR3 p.110; the best device only)</div>` : ''}
       </div>` : '';
 
@@ -3156,6 +3197,14 @@ export class SR3EItem extends Item {
       calledSel?.addEventListener('change', () => {
         if (subRow) subRow.style.display = calledSel.value === 'subtarget' ? '' : 'none';
       });
+      // Two weapons OR the p.121 matched-blade Power, never both (the maintainer, TODO 375).
+      const second = el.querySelector('#sr-second-cs');
+      const blades = el.querySelector('#sr-bladepair-cs');
+      second?.addEventListener('change', () => {
+        if (!blades) return;
+        blades.disabled = !!second.value;
+        blades.checked  = !second.value;
+      });
     };
 
     // Charging Attack is Cannon Companion content (p.86), so it is offered only when that book
@@ -3177,7 +3226,12 @@ export class SR3EItem extends Item {
     const bladePairOffered = !!weapon && Hands.isImplantBlade(weapon) && Hands.hasBladePair(actor?.items ?? []);
     const bladePairBonus   = Hands.bladePairBonus(actor?.system?.attributes?.strength?.value);
 
-    let result = { calledShot: 'none', calledShotTarget: '', tnMod: 0, charging: false, killingHands: null, bladePair: false };
+    // Two-Weapon Melee · CC p.96 (TODO 375): the other weapons in hand that could go in the off hand.
+    const seconds = weapon && !weapon._unarmed && game.sr3e.SR3ESourceBooks.optionalRuleAllowed('cc')
+      ? TwoWeapon.secondaries(actor?.items ?? [], weapon, i => game.sr3e.ReadyWeapon.isReady(i), i => Hands.handsFor(i))
+      : [];
+
+    let result = { calledShot: 'none', calledShotTarget: '', tnMod: 0, charging: false, killingHands: null, bladePair: false, secondary: null };
     let cancelled = true;
     await foundry.applications.api.DialogV2.wait({
       render: (_event, dialog) => wireDialog(dialog, dialog.element),
@@ -3220,6 +3274,21 @@ export class SR3EItem extends Item {
                 <span style="color:var(--sr-muted);font-size:11px">(SR3 p.121; none on the test itself)</span></span>
             </label>
           </div>` : ''}
+          ${seconds.length ? `
+          <div style="margin-bottom:8px;padding:6px 8px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r)">
+            <label>⚔⚔ <strong>Two weapons</strong> — off hand:
+              <select id="sr-second-cs" style="margin-left:8px">
+                <option value="" selected>— one weapon —</option>
+                ${seconds.map(w => `<option value="${w.id}">${foundry.utils.escapeHTML(w.name)}${w.listed ? '' : ' ⚠ not on the table'}</option>`).join('')}
+              </select>
+            </label>
+            <div style="font-size:10px;color:var(--sr-muted);margin-top:3px">
+              Adds half your Off-Hand skill's dice (none: half Quickness, +4 TN, no Combat Pool); damage and Reach are
+              the ${foundry.utils.escapeHTML(weapon.name)}'s (CC p.96). The off-hand weapon may not be the larger one —
+              your call.${TwoWeapon.isPrimaryListed(weapon) ? '' : ' ⚠ The primary weapon is not on the Two-Weapon Melee Table.'}
+              ${bladePairOffered ? 'Instead of the matched-blade Power, not with it.' : ''}
+            </div>
+          </div>` : ''}
           ${khLevel ? `
           <div style="margin-bottom:8px;padding:6px 8px;background:var(--sr-surface);border:1px solid var(--sr-gold);border-radius:var(--r)">
             <label style="display:flex;align-items:center;gap:8px">
@@ -3251,8 +3320,10 @@ export class SR3EItem extends Item {
             const charging = html.querySelector('#sr-charging-cs')?.checked ?? false;
             const killingHands = (html.querySelector('#sr-killinghands-cs')?.checked && khLevel)
               ? khLevel : null;
-            const bladePair = bladePairOffered && !!html.querySelector('#sr-bladepair-cs')?.checked;
-            result = { calledShot, calledShotTarget, tnMod, charging, killingHands, bladePair };
+            const secondary = html.querySelector('#sr-second-cs')?.value || null;
+            const bladePair = TwoWeapon.bladePair({ offered: bladePairOffered, secondary,
+              ticked: !!html.querySelector('#sr-bladepair-cs')?.checked });
+            result = { calledShot, calledShotTarget, tnMod, charging, killingHands, bladePair, secondary };
           }
         },
         { label: 'Cancel', action: 'cancel' },
@@ -3551,6 +3622,9 @@ export class SR3EItem extends Item {
 
     // `opts.groups` narrows the rows — an elemental spell has no Gear and, cast on an area, no
     // Target (`spellModifierGroups`, TODO 131). No Gear rows, nothing to guess.
+    // Ambidexterity (CC p.96, optional) trims the second-firearm +2; which gun of the pair decides by how much.
+    const secondTN = game.sr3e.SR3ESourceBooks?.optionalRuleAllowed('cc')
+      ? TwoWeapon.secondFirearmTN(TwoWeapon.ambidexterity(ctx.attacker?.system), ctx.pairOrdinal) : 2;
     const groups  = opts.groups ?? mvpModifierGroups();
     const guessed = groups.some(g => g.key === 'gear') ? guessGearModifiers(ctx.attacker, ctx.weapon) : {};
     // Declared movement (SR3 p.108, TODO 373) — ticked, the GM free to change it.
@@ -3566,7 +3640,9 @@ export class SR3EItem extends Item {
     // the wrong column. `auto-fit` collapses to a single column on a narrow window
     // rather than squeezing, and `align-items:start` keeps rows of differing height
     // (the ones carrying notes) top-aligned instead of centred against their neighbour.
-    const renderRow = m => {
+    const renderRow = row => {
+      const m = row.key === 'secondFirearm' && secondTN !== row.mod
+        ? { ...row, mod: secondTN, note: `${row.note}; Ambidexterity applied (CC p.96)` } : row;
       // Visibility is a two-axis table lookup, not a tick: the GM picks the CONDITION
       // and which vision the attacker is using, and the modifier derives from the
       // Visibility Table. The vision is PRE-SELECTED from the attacker's metatype and
@@ -3755,6 +3831,7 @@ export class SR3EItem extends Item {
           // Same reader the Confirm callback uses — two copies of this drifted apart
           // would show the GM one target number and commit another.
           const state = SR3EItem._readGMModifierState(el, visibilityModifier);
+          state.secondFirearmTN = secondTN;   // Ambidexterity's figure for the second-firearm row
 
           // Show what the Visibility Table actually resolved to; the two dropdowns on
           // their own do not tell the GM whether they picked +2 or +8.
@@ -4726,11 +4803,15 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
   // Two guns (TODO 49): fire the other gun in hand in this same action — ticked by default.
   const pairSection = prefill.pair ? `
     <div style="margin-top:8px;padding:6px 8px;border:1px solid var(--sr-border);border-radius:var(--r);font-size:12px">
-      <label><input type="checkbox" id="sr-pair" checked/> <strong>Fire both</strong> — ${foundry.utils.escapeHTML(prefill.pair.weapon.name)} in the other hand, one Simple Action
-        <span style="font-size:11px;color:var(--sr-muted)">(SR3 p.106, p.112)</span></label>
+      <label><input type="checkbox" id="sr-pair" checked/> <strong>Fire both</strong> — ${foundry.utils.escapeHTML(prefill.pair.weapon.name)} in the other hand, one action
+        <span style="font-size:11px;color:var(--sr-muted)">(SR3 p.106, p.112${prefill.pair.cc ? '; CC p.94' : ''})</span></label>
       <label style="display:block;margin-top:4px">${foundry.utils.escapeHTML(prefill.pair.weapon.name)} fires
-        <select id="sr-pair-mode" style="margin-left:6px">${prefill.pair.modes.map(m => `<option value="${m}">${m}</option>`).join('')}</select></label>
-      <div style="font-size:11px;color:var(--sr-muted)">+2 to each gun and no smartlink / goggle / laser bonus; each gun takes the other's uncompensated recoil. Full auto cannot be paired.</div>
+        <select id="sr-pair-mode" style="margin-left:6px">${Hands.pairModes(availableModes[0], prefill.pair.modes, prefill.pair.cc).map(m => `<option value="${m}">${m}</option>`).join('')}</select></label>
+      <label id="sr-pair-rounds-row" style="display:${availableModes[0] === 'FA' ? 'block' : 'none'};margin-top:4px">Its rounds (FA):
+        <input type="number" id="sr-pair-rounds" value="3" min="3" max="10" style="width:55px;margin-left:6px"/></label>
+      <div id="sr-pair-none" style="font-size:11px;color:var(--sr-amber);display:${Hands.pairModes(availableModes[0], prefill.pair.modes, prefill.pair.cc).length ? 'none' : 'block'}">It has no mode that pairs with this one.</div>
+      <div style="font-size:11px;color:var(--sr-muted)">+2 to each gun and no smartlink / goggle / laser${prefill.pair.cc ? ' / rangefinder / imaging' : ''} bonus; each gun takes the other's uncompensated recoil.
+        ${prefill.pair.cc ? 'Full auto pairs with full auto, one Complex Action.' : 'Full auto cannot be paired.'}</div>
     </div>` : '';
 
   const fireModeTitle = `${weaponName} — Fire Mode`;
@@ -4741,6 +4822,13 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       if (event.target.name !== 'sr-fire-mode') return;
       const faEl = el.querySelector('#fa-section');
       if (faEl) faEl.style.display = event.target.value === 'FA' ? 'block' : 'none';
+      // Two guns: the other gun is offered only the modes that pair with this one.
+      const pairSel = el.querySelector('#sr-pair-mode');
+      if (!pairSel || !prefill.pair) return;
+      const modes = Hands.pairModes(event.target.value, prefill.pair.modes, prefill.pair.cc);
+      pairSel.innerHTML = modes.map(m => `<option value="${m}">${m}</option>`).join('');
+      el.querySelector('#sr-pair-rounds-row').style.display = modes.includes('FA') ? 'block' : 'none';
+      el.querySelector('#sr-pair-none').style.display = modes.length ? 'none' : 'block';
     });
 
     // Recompute the per-mode recoil previews from the current comp inputs and rounds count
@@ -4837,14 +4925,16 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
             mountComp: mComp, halve };
           // Fire both (TODO 49): the other gun's FRESH recoil (this action's rounds, its own compensation) joins this gun's,
           // and ours is carried for it. Prior rounds are the one shared count and are already in `recoilTN`.
-          if (prefill.pair && el.querySelector('#sr-pair')?.checked && mode !== 'FA') {
-            const pm = el.querySelector('#sr-pair-mode')?.value ?? prefill.pair.modes[0];
+          const pm = prefill.pair ? el.querySelector('#sr-pair-mode')?.value : '';
+          if (prefill.pair && el.querySelector('#sr-pair')?.checked && pm) {
             const partner = prefill.pair.weapon;
             const pComp = aComp + IntegralRC.totalComp(partner.system, false);
-            const otherFresh = SR3EItem.recoilTN({ mode: pm, roundsBefore: 0, roundsThisShot: 0, totalComp: pComp });
-            const ownFresh   = SR3EItem.recoilTN({ mode, roundsBefore: 0, roundsThisShot: rounds, totalComp: aComp + wComp + mComp, isHeavy, isShotgun, halve });
+            const pRounds = pm === 'FA' ? Math.min(10, Math.max(3, parseInt(el.querySelector('#sr-pair-rounds')?.value) || 3)) : 0;
+            const otherFresh = SR3EItem.recoilTN({ mode: pm, roundsBefore: 0, roundsThisShot: pRounds, totalComp: pComp });
+            const ownFresh   = SR3EItem.recoilTN({ mode, roundsBefore: 0, roundsThisShot: SR3EItem.roundsExpended({ rounds, roundsWasted }),
+              totalComp: aComp + wComp + mComp, isHeavy, isShotgun, halve });
             result.recoilTN = Hands.pairRecoil(recoilTN, otherFresh);
-            result.pair = { weaponId: partner.id, mode: pm, ownFresh, roundsBefore };
+            result.pair = { weaponId: partner.id, mode: pm, rounds: pRounds, ownFresh, roundsBefore };
           }
         },
       },

@@ -1,0 +1,41 @@
+{
+  "_key": "!items!FcHLhPj4tW6knFkY",
+  "doc": {
+    "name": "Off-Hand Edged Weapons",
+    "type": "skill",
+    "system": {
+      "category": "Combat skills",
+      "skillType": "active",
+      "skillName": "Off-Hand Edged Weapons",
+      "linkedAttribute": "strength",
+      "rating": 1,
+      "force": 0,
+      "specialisation": "",
+      "specialisations": [],
+      "description": "A second edged weapon in the off hand: half its dice, rounded down, join the primary weapon’s attack. Strength; specialise by weapon type. (CC p.96)",
+      "bookPage": "cc.105"
+    },
+    "_id": "FcHLhPj4tW6knFkY",
+    "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+    "effects": [],
+    "folder": null,
+    "ownership": {
+      "default": 0,
+      "4u3OKLGy45fqatR4": 3
+    },
+    "flags": {},
+    "_stats": {
+      "coreVersion": "14.364",
+      "systemId": "The2ndChumming3e",
+      "systemVersion": "0.9.1",
+      "createdTime": 1797120000000,
+      "modifiedTime": 1797120000000,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0
+  },
+  "embedded": {}
+}

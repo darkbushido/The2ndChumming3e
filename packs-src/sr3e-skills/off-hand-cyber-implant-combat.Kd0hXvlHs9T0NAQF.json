@@ -1,0 +1,41 @@
+{
+  "_key": "!items!Kd0hXvlHs9T0NAQF",
+  "doc": {
+    "name": "Off-Hand Cyber-Implant Combat",
+    "type": "skill",
+    "system": {
+      "category": "Combat skills",
+      "skillType": "active",
+      "skillName": "Off-Hand Cyber-Implant Combat",
+      "linkedAttribute": "strength",
+      "rating": 1,
+      "force": 0,
+      "specialisation": "",
+      "specialisations": [],
+      "description": "A second cyber-implant weapon in the off hand: half its dice, rounded down, join the primary weapon’s attack. Strength; specialise by weapon type. (CC p.96)",
+      "bookPage": "cc.105"
+    },
+    "_id": "Kd0hXvlHs9T0NAQF",
+    "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+    "effects": [],
+    "folder": null,
+    "ownership": {
+      "default": 0,
+      "4u3OKLGy45fqatR4": 3
+    },
+    "flags": {},
+    "_stats": {
+      "coreVersion": "14.364",
+      "systemId": "The2ndChumming3e",
+      "systemVersion": "0.9.1",
+      "createdTime": 1797120000000,
+      "modifiedTime": 1797120000000,
+      "lastModifiedBy": null,
+      "compendiumSource": null,
+      "duplicateSource": null,
+      "exportSource": null
+    },
+    "sort": 0
+  },
+  "embedded": {}
+}
