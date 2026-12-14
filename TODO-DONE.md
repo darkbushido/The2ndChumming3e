@@ -11293,3 +11293,11 @@ its powers off; lost-point and ordeal geasa sit on powers; a magician adept's Ka
 warning; every distinct geas counts toward Willpower; a magician adept's Magic still rises when a technique is taken.
 Checked against MitS pp.24, 33 and SR3 p.168 (PDF = printed + 2). Not checked in a live Foundry (TESTING §141).
 Left out: 396, 397.
+
+## 381. ✅ Roll the ordeals and the learning tests — **split from 228, 2026-12-11** — **DONE 2026-12-13** (commit 0971dd8c)
+
+TODO 228 leaves the tests to the table. **MitS pp.60-61, 69-70:** the meditation ordeal's three tests (Charisma vs
+Strength, Intelligence vs Quickness, Willpower vs Body; grade × 4 days ÷ successes; +2 on a Squatter/Street lifestyle),
+the astral quest's failure preparation time (Willpower vs the grade, 10 days ÷ successes), the astral signature Magic
+Test (Karma dice only), and the teacher's Magic Test (TN 8 − teacher grade; 14 days ÷ successes; fee grade × 1,000¥ a
+day). `Initiation.teachTN`, `teachDays`, `teachFee`, `signatureTN` already hold the numbers.
