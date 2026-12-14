@@ -1,7 +1,8 @@
 /**
  * Initiation, geasa and metamagic on the Magic tab · MitS pp.30-34, 57-79 (TODO 228). The rules are
  * `scripts/data/initiation.mjs` and `scripts/data/geasa.mjs`; this is the sheet block and the dialogs.
- * ⚠ Offer, never apply: the dialog adds the Karma up and writes only what the player confirms; nothing rolls here.
+ * ⚠ Offer, never apply: the dialog adds the Karma up and writes only what the player confirms; the tests
+ * around initiation are rolled in `SR3EInitiationTests.js` (TODO 381).
  */
 import { Initiation } from './data/initiation.mjs';
 import { Geasa } from './data/geasa.mjs';
@@ -10,6 +11,7 @@ import { Centering, NOTES, knows } from './data/metamagic.mjs';
 import { SR3EMagicGroups, groupList, recordBreach } from './SR3EMagicGroups.js';
 import { actorRef } from './data/actor-ref.mjs';
 import { AdeptGeasa } from './data/adept-geasa.mjs';
+import { SR3EInitiationTests } from './SR3EInitiationTests.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const PHYS = ['body', 'quickness', 'strength'];
@@ -73,6 +75,7 @@ export const SR3EInitiation = {
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
           <div style="font-size:11px;color:var(--sr-muted);text-transform:uppercase;letter-spacing:0.05em;flex:1">Initiation · Geasa · Metamagic <span title="Magic in the Shadows pp.30-34, 57-79">(MitS)</span></div>
           <button type="button" data-sr-init="initiate" title="Initiate to grade ${next}: Good Karma ${Initiation.cost(next)} alone, ${Initiation.cost(next, { ordeal: true })} with an ordeal, ${Initiation.cost(next, { group: true })} in a group, ${Initiation.cost(next, { group: true, ordeal: true })} in a group with an ordeal (MitS p.58)">✦ Initiate to grade ${next}…</button>
+          <button type="button" data-sr-init="tests" title="Meditation ordeal, astral quest preparation, astral signature and learning a technique — rolled (MitS pp.58-61, 69-70)">🎲 Initiation tests…</button>
           <button type="button" data-sr-init="loseMagicPoint" title="Lose a point of Magic, and take a geas to keep working as if you still had it (MitS p.31, p.33)">⬇ Lose a Magic point…</button>
         </div>
         <div style="font-size:12px;margin-bottom:4px">Geasa ${held} / ${wil} (unaugmented Willpower)
@@ -151,6 +154,7 @@ export const SR3EInitiation = {
     const actor = sheet.actor;
     const on = (sel, fn) => root.querySelectorAll(sel).forEach(el => el.addEventListener('click', ev => { ev.preventDefault(); fn(el); }));
     on('[data-sr-init="initiate"]', () => SR3EInitiation.initiate(actor));
+    on('[data-sr-init="tests"]', () => SR3EInitiationTests.open(actor));
     on('[data-sr-init="loseMagicPoint"]', () => SR3EInitiation.losePoint(actor));
     on('[data-sr-init="addBreach"]', el => SR3EInitiation.addBreach(actor, el.dataset.groupId));
     on('[data-sr-init="removeBreach"]', el => SR3EInitiation.removeBreach(actor, el.dataset.breachId));
@@ -382,9 +386,9 @@ export const SR3EInitiation = {
         <label>Initiating</label><select id="i-group">${opt('', 'Alone (× 3)')}${mine.map(g => opt(g.id, `In ${esc(g.name)} (× 2)${g.linked ? '' : ' — no link'}`, !g.linked)).join('')}${opt('other', 'A group not listed (× 2)')}</select>
         <label>Ordeal</label><select id="i-ordeal">${opt('', 'None')}${Initiation.ORDEALS.map(o => opt(o.key, o.label)).join('')}</select>
         <label>Option</label><select id="i-option">${Initiation.optionsFor(kind).map(o => opt(o.key, o.label, (o.key === 'technique' && !techniques.length) || (o.key === 'geas' && !shedable.length))).join('')}</select>
-        <label id="l-tech">Technique</label><select id="i-tech">${techniques.map(t => opt(t.key, `${t.label} (MitS p.${t.page})`)).join('')}</select>
+        <label id="l-tech">Technique</label><select id="i-tech">${techniques.map(t => opt(t.key, `${t.label} (MitS p.${t.page})`)).join('')}${opt('later', 'Not yet — roll the learning test (🎲 Initiation tests)')}</select>
         <label id="l-shed">Geas to shed</label><select id="i-shed">${shedable.map(g => opt(g.id, `${Geasa.label(g.kind)} ${esc(g.note)}`)).join('')}</select>
-        <label id="l-sig">Signature test</label><select id="i-sig">${opt('', `Not rolled — TN ${Initiation.signatureTN(grade + 1, failures)}, 2+ successes, Karma dice only`)}${opt('ok', 'Altered (2+ successes)')}${opt('fail', 'Failed (+1 TN next time)')}</select>
+        <label id="l-sig">Signature test</label><select id="i-sig">${opt('', `Not rolled — TN ${Initiation.signatureTN(grade + 1, failures)}, 2+ successes, Magic dice plus Karma only`)}${opt('ok', 'Altered (2+ successes)')}${opt('fail', 'Failed (+1 TN next time)')}</select>
         <label id="l-asc">Asceticism: lose 1</label><select id="i-asc">${PHYS.map(a => opt(a, a)).join('')}</select>
         <label id="l-gk">Ordeal geas</label><select id="i-gk">${Geasa.STANDARD.filter(g => adept ? !g.shamanOnly : !g.adeptOnly).map(g => opt(g.key, g.label)).join('')}</select>
         <label>Note</label><input id="i-note" placeholder="Group name, the deed…"/>
@@ -401,7 +405,7 @@ export const SR3EInitiation = {
       <div id="i-hint" style="font-size:11px;color:var(--sr-muted);margin:8px 0"></div>
       <div id="i-cost" style="font-size:13px;font-weight:600"></div>
       ${kind === 'magicianAdept' ? '<div style="font-size:11px;color:var(--sr-muted);margin-top:4px">A magician adept takes a Power Point OR a technique (any one), not both (MitS p.24). Magic rises either way.</div>' : ''}
-      <div style="font-size:11px;color:var(--sr-muted);margin-top:6px">The GM decides when a character can initiate (MitS p.58). Learning a technique needs its own test and time (pp.69-70) — played at the table; this records the result.</div>`,
+      <div style="font-size:11px;color:var(--sr-muted);margin-top:6px">The GM decides when a character can initiate (MitS p.58). Learning a technique needs its own test and time (pp.69-70): roll it with 🎲 Initiation tests, or record it here if the table already has.</div>`,
       buttons: [
         { label: 'Initiate', action: 'ok', default: true, callback: (_e, _b, d) => {
           const el = d.element; const g = id => el.querySelector(id)?.value;
@@ -486,7 +490,8 @@ export const SR3EInitiation = {
     const update = { 'system.karma': plan.afterKarma, 'system.initiateGrade': plan.grade, 'system.attributes.magic.base': plan.magic };
     const notes = [];
     if (plan.short) notes.push('Karma short — GM\'s call');
-    if (r.option === 'technique' && r.tech) {
+    if (r.option === 'technique' && r.tech === 'later') notes.push('technique still to learn');
+    else if (r.option === 'technique' && r.tech) {
       const [key, sub2 = ''] = r.tech.split(':');
       const area = sub2 === 'special' ? `special:${(r.note ?? '').trim()}` : sub2;
       const entry = { key, grade: plan.grade, via: 'initiation', area };

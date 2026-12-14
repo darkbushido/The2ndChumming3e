@@ -4619,3 +4619,18 @@ Two clients (a player mage and the GM). Give the mage grade 3 and the techniques
 - [ ] Option **Shed a geas** on an adept lists only lost-point geasa; after it, the power costs the same and works, Magic base +1. The ledger's ↺ brings the geas back on the power.
 - [ ] Magician adept (an adept with **Magical Power**): initiation offers "Gain an extra Power Point" and every technique; learning one raises Magic but not the Power Point total ("(1 traded)"), the Power Point option raises both.
 - [ ] Spend Karma on a magician adept: the Power Point row names MitS p.24 and asks before buying. A plain adept sees no warning.
+
+## 142. 🎲 Initiation tests — ordeals and learning (TODO 381 — MitS pp.58-61, 69-70; needs a FULL Foundry restart: `metamagicAttempts` is new)
+
+One Awakened PC (a mage with Karma Pool, a Street lifestyle on 💴 Upkeep, some nuyen), played from the player's client.
+
+- [ ] Magic tab → **🎲 Initiation tests…**: picking each test shows only its own rows; the info lines give the dice and TN. With the Street lifestyle the **Squatter or Street** box is ticked and the meditation TNs are Attribute + 2; ticking the wilderness box takes the 2 off.
+- [ ] **Meditation**: three rolls one after another; a TN 7+ roll with a 6 shows **💥** and the next test waits for the click. The card gives each test's days and the total, or says the cycle starts over.
+- [ ] **Quest preparation**: card says 10 ÷ successes days (rounded up), or that the book gives no time.
+- [ ] **Signature** with 1 success: card offers **Record the failed attempt** → the Magic tab shows the +1. The button is dead afterwards on every client, and after F5.
+- [ ] **Learn** (initiate teacher grade 3, not my group), success: **Record the technique** adds it to Metamagic; **Pay** takes 3 × 1,000¥ × days, with a ledger line whose ↺ returns it.
+- [ ] **Learn**, failure: **Record the failure**; reopening the window on the same technique warns (new grade first) but still rolls.
+- [ ] **Free spirit** teacher: rating reads Spirit Energy, the Karma price prefills (double for Invoking) and **Pay … Karma** takes Good Karma.
+- [ ] **🍀 dice**: 2 extra dice charge 3 Karma Pool and are added to the roll.
+- [ ] **✦ Initiate** → Learn a technique → *Not yet*: grade and Magic rise, no technique is added.
+- [ ] A second player (not the owner) sees the card's buttons disabled.

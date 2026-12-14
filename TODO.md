@@ -151,7 +151,7 @@ Unit tests, source checks and mutants are green; no live client was available. W
 Quick Draw two, matched blades, Equip = in hand) and run `tests/e2e/action-ledger.spec.mjs` and `accessories.spec.mjs`. Needs the
 0.10.0 migration to have run (a world already on it: re-run through the GM's Migrate button). Add a Playwright step for Fire both.
 
-## 381. Roll the ordeals and the learning tests — **split from 228, 2026-12-11**
+## 381. ✅ Roll the ordeals and the learning tests — **split from 228, 2026-12-11** — **DONE 2026-12-13**
 
 TODO 228 leaves the tests to the table. **MitS pp.60-61, 69-70:** the meditation ordeal's three tests (Charisma vs
 Strength, Intelligence vs Quickness, Willpower vs Body; grade × 4 days ÷ successes; +2 on a Squatter/Street lifestyle),
@@ -164,6 +164,18 @@ day). `Initiation.teachTN`, `teachDays`, `teachFee`, `signatureTN` already hold 
 The world date (TODO 318) merged beside TODO 371, which counts hours projected with a button and sends nature
 spirits away with a GM tool. Advancing the calendar could offer both: add the hours to anyone projecting, and offer
 the 🌅 list when 06:00 or 18:00 is passed (or a GM-set sunrise). Offer, never apply.
+
+## 460. The thesis ordeal's formula test — remainder of 381 (provisional number) — **filed 2026-12-13**
+
+**MitS p.61:** a thesis is a spell formula of Rating 6, written with the character's highest Active Magical Skill in a
+base 30 days (spell design, p.47 on). TODO 381 rolls the other initiation tests; this one needs the design test.
+
+## 461. Learning a metamagic technique by astral quest — remainder of 381 (provisional number) — **filed 2026-12-13**
+
+**MitS p.70:** the Quest Rating equals the techniques already known (the book adds "minimum Target Number of 2"), the
+quest takes that many days, and success teaches the technique (a failure counts like any learning test, p.69). The
+quest itself (p.92) stays at the table; offer the rating and days and record the result. `Initiation.questRating`
+returns at least 1, not 2 — check which the book means when this is built.
 
 ## 389. Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)
 

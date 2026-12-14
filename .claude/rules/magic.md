@@ -245,5 +245,14 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   A reflected spell (`spellContext.reflected`) owes no Drain and offers no Sustain. A quickened entry
   (`sustainedSpells[].quickened` = Karma) costs no TN; Karma Force to **twice Force total** (maintainer's ruling).
   Anchoring and Possessing are notes only (TODO 392, 393).
-- Not built (TODO 381, 392-397): giving up a geas, Magical Power, rolled ordeals; finding a group, resources, patrons.
+- **Initiation tests** (TODO 381, MitS pp.58-61, 69-70): rules `scripts/data/initiation-tests.mjs` (`InitiationTests`),
+  window and result cards `scripts/SR3EInitiationTests.js` (🎲 Initiation tests… on the Magic tab), follow-up
+  `initiationTest` (every roll through `rollThen`; the three meditation tests chain). Meditation: Cha vs Str, Int vs Qui,
+  Wil vs Bod, each grade × 4 days ÷ successes, all three or the cycle starts over, +2 on Street/Squatter. Quest retry:
+  Willpower vs grade, 10 days ÷ successes. Signature: Magic vs 6 + grade, only Karma dice, 2+. Learning: Magic vs
+  8 − teacher grade (free spirit: Spirit Energy), 14 days ÷ successes; fee grade × 1,000¥ a day. Failures are kept in
+  `system.metamagicAttempts` (none again until a new grade; third or all 1s is final — warned, never refused). Zero
+  successes print **no time** — never invent one. ⚠ A result only posts a card; Record and Pay are its buttons (one claim
+  each). ✦ Initiate's technique list has *Not yet* so the test records it.
+- Not built (TODO 392-397, 460, 461): giving up a geas, Magical Power; thesis test, astral-quest learning; finding a group, resources, patrons.
 
