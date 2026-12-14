@@ -74,6 +74,7 @@ import { BookCorrections092 } from './data/book-corrections-092.mjs';
 import { BeltAvailability } from './data/belt-availability.mjs';
 import { ArchetypeFixes } from './data/archetype-fixes.mjs';
 import { VirtualInstructor } from './data/virtual-instructor.mjs';
+import { JohnsonGrades } from './data/johnson-grades.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -1104,6 +1105,21 @@ const MIGRATIONS = [
     label: 'Skills get a description of what they do (TODO 377)',
     /** Owned skills are copies, so the pack text does not reach them. Fills a BLANK description only; idempotent. */
     fixItem: SkillDescriptions.fixItem,
+  },
+
+  {
+    version: '0.10.0',
+    label: "Little Black Book contacts' cyberware is alphaware / betaware as printed (TODO 294, LBB pp.40-65)",
+    /**
+     * The contacts pack shipped four contacts' graded cyberware as Standard; a contact already in a world keeps it.
+     * Rule in `JohnsonGrades` (`scripts/data/johnson-grades.mjs`, pure, tested).
+     *
+     * ⚠ **This OVERWRITES, and argues for it:** grade, Essence, cost (and betaware availability) change only while
+     * the implant holds EXACTLY what the old pack shipped, on a contact whose compendiumSource names the pack entry
+     * (else an NPC of its exact name). A GM's own grade or price is kept. World actors and unlinked tokens. The
+     * contact's Essence is its recorded `essence.lost`, which this does not touch. Idempotent.
+     */
+    fixActorItems: actor => JohnsonGrades.migrate(actor),
   },
 ];
 
