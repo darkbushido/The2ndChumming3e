@@ -167,7 +167,7 @@ export async function run(t) {
 
   const cast = item.slice(item.indexOf('async rollSpell('), item.indexOf('static spellAreaRadius('));
   t.ok('the cast asks the GM through sr3e.spell.negotiate when the spell takes the window',
-    /if \(SR3EItem\.spellTakesGMWindow\(this\.system\.range\)( \|\| isFling)?( \|\| isClout)?\)[\s\S]{0,200}asGM\('sr3e\.spell\.negotiate'/.test(cast));
+    /if \(SR3EItem\.spellTakesGMWindow\(castRange\)( \|\| isFling)?( \|\| isClout)?\)[\s\S]{0,200}asGM\('sr3e\.spell\.negotiate'/.test(cast));
   t.ok('only an ELEMENTAL area drops the Target rows — cover still counts for a Manaball (p.182)',
     /area:\s+isAoE && isElemental,/.test(cast));
   t.ok('…BEFORE the Spell Pool is committed', cast.indexOf("'sr3e.spell.negotiate'") < cast.indexOf('_promptMagicPool('));

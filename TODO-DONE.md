@@ -11337,6 +11337,20 @@ Built: the Sorcery Test ends in a card with a Learn button, Magic Background rol
 bonded foci and typed starting spirits in the tally; lodge / library and nuyen shown; **⏳ Set aside successes** on a
 Permanent cast; part turns round up (maintainer rulings, 2026-12-13). Checklist: TESTING.md §145. Remainder: #401.
 
+## 383. ✅ Extended Sense detection spells (provisional number) — split from [#230](#230) — **DONE 2026-12-13**
+
+**Built** (`detection-spells.mjs`; the maintainer: two ticks on the spell, offered on any Detection spell per p.140).
+
+**MitS p.140, p.56:** a detection spell can be learned as an **Extended Sense** version — Drain Level +1, range
+Force × Magic × 10 m — and Drain Level +1 again lets the subject be in line of sight instead of touched. Not modelled.
+
+## 384. ✅ Non-damaging spells offer "Assign Damage" after Resist Spell (provisional number) — found building [#230](#230) — **DONE 2026-12-13**
+
+**Built** (`spell-result.mjs`; the maintainer: net successes, the spell's own text, Thresholds checked).
+
+Every resisted spell that is not Elemental stages `damageBase` from the net successes, so a Control or Illusion
+spell ends in a wound button. Detection spells are fixed (they read the Results table); the others are not.
+
 ## 395. Casting at an unlinked token reads the wrong target TN — found building 379 (provisional number) — **filed 2026-12-12** ✅ fc382358
 
 `SR3EItem.rollSpell` keys `targetTNs` (and 379's shielding TN) by `t.id`, but `_postWaveCard` looks them up by `actorRef`

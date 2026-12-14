@@ -99,7 +99,7 @@ export class SR3EDetection {
       window: { title: `Secret: ${caster.name} casts ${spell.name}` },
       position: { width: 620 },
       content: `<p style="font-size:12px;margin:0 0 6px"><strong>${esc(subject.name)}</strong> gets the sense, to
-        <strong>${metres} m</strong> (p.191). Target <strong>${esc(spell.target)}</strong>, Force ${force}. Tick what is
+        <strong>${metres} m</strong> (p.191${spell.extended ? ', Extended Sense MitS p.140' : ''}). Target <strong>${esc(spell.target)}</strong>, Force ${force}. Tick what is
         compared against the test; "barrier" adds + Force, "willing" makes no Spell Resistance Test.</p>
         <div style="max-height:340px;overflow-y:auto">${list}</div>
         <div style="margin-top:6px">GM adjustment to the TN: <input type="number" name="adjust" value="0" style="width:60px"/></div>`,
@@ -139,7 +139,7 @@ export class SR3EDetection {
     const caster = game.sr3e.SR3EQuery.resolve(casterUuid);
     const subject = actorFrom(subjectRef);
     if (!caster || !subject) return { cancelled: true };
-    const metres = DetectionSpells.range(force, A.magicAttribute(caster.system.attributes));
+    const metres = DetectionSpells.range(force, A.magicAttribute(caster.system.attributes), !!spell.extended);
     const res = await SR3EDetection._promptGM(caster, subject, spell, { force, metres });
     if (!res) return { cancelled: true };
 
@@ -211,6 +211,7 @@ export class SR3EDetection {
         <div class="sr-roll-header">🔮 ${esc(sc.spellName)} [F${sc.force}] → ${esc(sc.subjectName)}</div>
         <div class="sr-roll-meta">The GM rolls the Sorcery Test in secret and says what is learned (p.182).
           The sense reaches <strong>${sc.senseRange} m</strong>.</div>
+        ${sc.senseNote ? `<div class="sr-roll-meta" style="font-size:11px;color:var(--sr-amber)">${esc(sc.senseNote)}</div>` : ''}
         <div class="sr-soak-action"><button class="sr-drain-btn" data-payload='${drain}'>⚡ ${esc(caster.name)}: Resist Drain</button></div>
         ${sustain}
       </div>`,

@@ -578,6 +578,10 @@ export class SpellData extends foundry.abstract.TypeDataModel {
        * with choices fails validation (see damageTrack above). */
       limitFetish:    new StringField({ initial: '' }),
       limitExclusive: new StringField({ initial: '' }),
+      /* A detection spell learned as Extended Sense (×10 range) and/or to reach a subject in line of sight
+       * instead of by touch — Drain Level +1 each (MitS p.140, TODO 383). Read through DetectionSpells. */
+      extendedSense: new BooleanField({ initial: false }),
+      senseLOS:      new BooleanField({ initial: false }),
       target:      new StringField({ initial: '' }),
       bookPage:    new StringField({ initial: '' }),
       description: new HTMLField({ initial: '', required: false }),

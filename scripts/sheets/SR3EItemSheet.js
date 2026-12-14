@@ -9,6 +9,7 @@ import {
   getSpecializationsForSkill,
   skillTypeForCategory,
 } from '../config.js';
+import { DetectionSpells } from '../data/detection-spells.mjs';
 import { SPIRIT_TYPES } from '../documents/SR3ESpiritSummoning.js';
 import { knownRating } from '../data/item-rating.mjs';
 import { gradeNote } from '../data/street.mjs';
@@ -1273,6 +1274,10 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
             { value: 'Physical', label: 'Physical' },
             { value: 'Stun',     label: 'Stun' },
           ])}
+          ${DetectionSpells.takesSense(s.category, this.item.name)
+            ? this._check('Extended Sense: range × 10, Drain Level +1 (MitS p.140)', 'extendedSense', s.extendedSense) : ''}
+          ${DetectionSpells.takesLOS(s.category, s.range)
+            ? this._check('Subject in line of sight, not touched: Drain Level +1 (MitS p.140)', 'senseLOS', s.senseLOS) : ''}
         </div>
         ${SpellDuration.durationExplain(s.duration, { drain: s.drain, name: this.item.name }) ? `<p class="sr-spell-duration-note" style="font-size:11px;color:var(--sr-muted);margin:4px 0">${SpellDuration.durationExplain(s.duration, { drain: s.drain, name: this.item.name })}</p>` : ''}
         <div class="notes-field">

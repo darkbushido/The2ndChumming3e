@@ -27,6 +27,28 @@ export async function run(t) {
   t.ok('out of range is still listed', rows.some(r => r.name === 'far' && r.inRange === false));
   t.ok('a directional sense ticks nothing', D.targetRows([{ distance: 5 }], 30, false).every(r => !r.ticked));
 
+  /* ==== Extended Sense and line of sight (MitS p.140, TODO 383) ==== */
+  t.is('Extended Sense is ten times the range', D.range(5, 6, true), 300);
+  const learned = (extendedSense, senseLOS, name = 'Detect Life', range = 'T/A') =>
+    ({ name, system: { category: 'Detection', range, extendedSense, senseLOS } });
+  t.ok('learned extended', D.isExtended(learned(true, false)));
+  t.ok('not learned', !D.isExtended(learned(false, true)));
+  t.ok('Combat Sense has no range to extend', !D.isExtended(learned(true, false, 'Combat Sense', 'T')));
+  t.ok('any detection spell, not only area sense', D.isExtended(learned(true, false, 'Mindprobe', 'T/D')));
+  t.ok('touch range can drop the touch', D.isLOS(learned(false, true)));
+  t.ok('Combat Sense can too', D.isLOS(learned(false, true, 'Combat Sense', 'T')));
+  t.ok('Mindlink already reaches by sight', !D.isLOS(learned(false, true, 'Mindlink', 'LOS/D')));
+  t.ok('not a detection spell', !D.takesLOS('Health', 'T'));
+  t.is('T/D cast as LOS/D', D.castRange('T/D', true), 'LOS/D');
+  t.is('unchanged without it', D.castRange('T/D', false), 'T/D');
+  t.is('(L) +1', D.drain('(L)', 1), '(M)');
+  t.is('+1(M) +2', D.drain('+1(M)', 2), '+1(D)');
+  t.is('-1(L) +1', D.drain('-1(L)', 1), '-1(M)');
+  t.is('past Deadly is +2 Power a level (p.191)', D.drain('(S)', 2), '+2(D)');
+  t.is('-1(D) +1', D.drain('-1(D)', 1), '+1(D)');
+  t.is('no steps: as printed', D.drain('+1(DL+1)', 0), '+1(DL+1)');
+  t.is('a code it cannot read is left to the table', D.drain('(F/2)S', 1), null);
+
   /* ==== the Results table ==== */
   t.ok('1 success: general', /general knowledge/.test(D.resultText(1)));
   t.ok('2: minor inaccuracies', /inaccurate/.test(D.resultText(2)));
@@ -69,5 +91,12 @@ export async function run(t) {
   t.ok('the caster card carries no dice', !/dice/.test(det.slice(det.indexOf('static async postCasterCard'), det.indexOf('static async promptReveal')).replace(/Sorcery Test/g, '')));
   t.ok('Reveal is GM-gated', /sr-detect-reveal-btn[\s\S]{0,200}isGM/.test(main));
   t.ok('a resisted detection spell reads the table, not damage', /if \(rc\.detection\) \{[\s\S]{0,200}_detectionLine/.test(actor));
+  t.ok('the cast sends the extended range to the GM', /extended: senseExtended/.test(item));
+  t.ok('the GM client uses it', /range\(force, A\.magicAttribute\(caster\.system\.attributes\), !!spell\.extended\)/.test(det));
+  t.ok('the raised drain code is what the Drain uses', /const drainStr   = raisedDrain \?\? this\.system\.drain/.test(item));
+  t.ok('a line-of-sight cast opens the cover window', /spellTakesGMWindow\(castRange\)/.test(item));
+  t.ok('the spell has both fields', /extendedSense: new BooleanField[\s\S]{0,80}senseLOS:      new BooleanField/.test(read('scripts/data/ItemDataModels.js')));
+  const sheet = read('scripts/sheets/SR3EItemSheet.js');
+  t.ok('and the sheet offers both', /'extendedSense'/.test(sheet) && /'senseLOS'/.test(sheet));
   t.ok('a willing detected target gets the table too', /resolvesUnresisted\(sc, targetId\)\) \{\s*if \(sc\.isDetection\)/.test(actor));
 }

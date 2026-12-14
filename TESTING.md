@@ -4659,3 +4659,11 @@ One Awakened PC (a mage with Karma Pool, a Street lifestyle on 💴 Upkeep, some
 - [ ] No successes: the card says days wasted (teacher still paid), no button.
 - [ ] Magic tab: Spell Points shows spells · foci · spirits. A bonded focus counts its bonding Karma; unticking it removes it. **+ Starting spirit** Force 4, 4 services = 12; the rows survive closing the sheet; 7 services, Force 7 or a 7th spirit warn. A Conjurer sees the panel too. *bought* shows 25,000¥ each.
 - [ ] Cast a Permanent spell (not Heal through the Healing window) at a target: instead of the Resist button, **⏳ Set aside successes**. Pick 2 of 4: the card says permanent after base ÷ 2 turns and the Resist button carries 2. Cancel leaves the button usable. With a Spell Defense mage in the scene, the button comes after the defense card.
+
+## 146. 🔎 Extended Sense and non-damaging spell results (TODO 383/384 — MitS p.140, SR3 p.183; needs a FULL Foundry restart: `extendedSense`, `senseLOS` are new)
+Mage (Magic 6) with *Detect Life* and *Influence*; one unwilling target with Willpower 6.
+- [ ] *Detect Life*'s sheet shows **Extended Sense** and **line of sight** ticks; *Manabolt*'s shows neither; *Mindlink* (LOS) only the first; *Combat Sense* only the second.
+- [ ] Tick both and cast at Force 4: the cast window says × 10, the range is 240 m, the result card says **Extended Sense + line of sight: Drain Level +2, +1(D)**… for a printed (L) code it reads **(S)**, and Resist Drain shows that level. A line-of-sight cast opens the GM's cover window when rolled openly.
+- [ ] Secret cast: the GM's window says 240 m; the caster card shows the Drain note.
+- [ ] Cast *Influence* and have the target **Resist Spell** with net 3 or more: the card says it takes effect, shows **Threshold 3 (half Willpower)** and the spell's own line — **no wound button**. With net 1 or 2 it says it **fails**; with none, **no effect**.
+- [ ] A willing subject of *Influence* gets the same Threshold line. *Manabolt* still ends in **Assign Damage**.

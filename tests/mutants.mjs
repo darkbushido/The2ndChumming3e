@@ -123,6 +123,7 @@ const AREAEFFECT = { module: '../scripts/data/area-effect.mjs', klass: 'AreaEffe
 const AREASHAPE = { module: '../scripts/data/area-shape.mjs', klass: 'AreaShape' };
 const SPELLTN = { module: '../scripts/data/spell-target.mjs', klass: 'SpellTarget' };
 const DETECT = { module: '../scripts/data/detection-spells.mjs', klass: 'DetectionSpells' };
+const SPELLRESULT = { module: '../scripts/data/spell-result.mjs', klass: 'SpellResult' };
 const FLING = { module: '../scripts/data/fling.mjs', klass: 'Fling' };
 const MPRONE = { module: '../scripts/data/melee-prone.mjs', klass: 'MeleeProne' };
 const WILLING = { module: '../scripts/data/willing-target.mjs', klass: 'WillingTarget' };
@@ -3789,6 +3790,34 @@ export const MUTANTS = [
     ...DETECT, method: 'revealText',
     was:    'on all ones the GM lies (SR3 p.182) — the Reveal box must not start with the table row',
     impl:   function ({ successes }) { return this.resultText(successes); },
+  },
+  {
+    id:     'detection-extended-sense-not-extended',
+    suite:  'detection-spells',
+    ...DETECT, method: 'range',
+    was:    'Extended Sense was not modelled: the range stayed Force x Magic, not x 10 (MitS p.140, TODO 383)',
+    impl:   (force, magic) => force * magic,
+  },
+  {
+    id:     'detection-drain-level-not-raised',
+    suite:  'detection-spells',
+    ...DETECT, method: 'drain',
+    was:    'Extended Sense and the line-of-sight version add +1 Drain Level each (MitS p.140, TODO 383)',
+    impl:   (code) => code,
+  },
+  {
+    id:     'spell-result-control-offers-damage',
+    suite:  'spell-result',
+    ...SPELLRESULT, method: 'isDamaging',
+    was:    'every resisted spell that was not Elemental staged damage, so a Control spell ended in a wound button (TODO 384)',
+    impl:   () => true,
+  },
+  {
+    id:     'spell-result-threshold-ignored',
+    suite:  'spell-result',
+    ...SPELLRESULT, method: 'threshold',
+    was:    'a manipulation fails below its Threshold (SR3 p.196, p.198; MitS p.142)',
+    impl:   () => ({ value: 0, label: 'none', plus: '' }),
   },
   {
     id:     'spell-detect-ignores-the-table',

@@ -25,6 +25,7 @@ import { AreaEffect } from '../data/area-effect.mjs';
 import { MiniGrenade } from '../data/mini-grenade.mjs';
 import { SpellLimits } from '../data/spell-limits.mjs';
 import { DetectionSpells } from '../data/detection-spells.mjs';
+import { SpellResult } from '../data/spell-result.mjs';
 import { SR3EDetection } from '../SR3EDetection.js';
 import { WillingTarget } from '../data/willing-target.mjs';
 import { SpellTarget } from '../data/spell-target.mjs';
@@ -5480,7 +5481,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
           <input type="checkbox" id="spell-gmroll" checked style="width:13px;height:13px;margin:0;appearance:auto;-webkit-appearance:checkbox"/>
           The GM rolls secretly (p.182)
         </label>
-        <div style="font-size:11px;color:var(--sr-muted)">The sense reaches Force × Magic ${magicAttr} metres (p.191).</div>` : ''}
+        <div style="font-size:11px;color:var(--sr-muted)">The sense reaches Force × Magic ${magicAttr}${DetectionSpells.isExtended(this) ? ' × 10 (Extended Sense, MitS p.140)' : ''} metres (p.191).</div>` : ''}
         ${isAoE ? `
         <div style="display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap">
           Withhold <input type="number" id="spell-withhold" min="0" max="${Math.max(0, allocated - 1)}"
@@ -5540,7 +5541,11 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     let committedDodgeDice = 0;
     let aoeRegionId = null, aoeMarkerId = null, aoeCenter = null;
     let senseSubject = null;
-    const senseRange = DetectionSpells.range(force, game.sr3e.SR3EActor.magicAttribute(actor.system.attributes));
+    // Extended Sense and the line-of-sight version are learned into the spell; Drain Level +1 each (MitS p.140, TODO 383).
+    const senseExtended = DetectionSpells.isExtended(this);
+    const senseLOS      = DetectionSpells.isLOS(this);
+    const castRange     = DetectionSpells.castRange(this.system.range, senseLOS);
+    const senseRange = DetectionSpells.range(force, game.sr3e.SR3EActor.magicAttribute(actor.system.attributes), senseExtended);
     // A secret roll needs a GM to make it; dice entered by hand have nothing to roll secretly.
     if (gmRolls && (options.physicalDice || !game.users.activeGM)) {
       ui.notifications.warn(`${this.name}: ${options.physicalDice ? 'physical dice' : 'no GM connected'} — rolling openly (p.182 has the GM roll in secret).`);
@@ -5548,7 +5553,8 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     }
 
     if (takesSense) {
-      // "cast on any willing subject (including the caster) … must be touched" (p.191) — touch is the table's.
+      // "cast on any willing subject (including the caster) … must be touched" (p.191) — touch, or the line
+      // of sight of a spell learned that way, is the table's.
       senseSubject = await SR3EItem._promptTarget(actor, { allowSelf: true, selfFirst: true, title: 'Who gets the sense?' });
       if (!senseSubject) return null;
       // Secret: the GM picks what is detected, on their screen — a list here would name hidden tokens.
@@ -5649,7 +5655,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
      * stays out; touch and personal spells never ask (p.182). One window per cast: its difference moves
      * every target's TN and the roll's alike. */
     const baseCastTN = tn;   // before cover and visibility: what Centering against penalties may not go below (MitS p.73)
-    if (SR3EItem.spellTakesGMWindow(this.system.range) || isFling || isClout) {   // Fling: a ranged attack, cover and visibility count
+    if (SR3EItem.spellTakesGMWindow(castRange) || isFling || isClout) {   // Fling: a ranged attack, cover and visibility count
       const negotiation = await game.sr3e.SR3EQuery.asGM('sr3e.spell.negotiate', {
         attackerUuid: actor.uuid,
         targetUuids:  targetActors.map(t => t.uuid),
@@ -5728,7 +5734,13 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       typedCode:  flingPick?.code, force, parse: SR3EItem.parseDamageCode }) : null;
     const damageBase = flingDamage ? flingDamage.base : { power: force, level, isStun };
     const rawDamage  = flingDamage ? flingDamage.raw : `${force}${level}`;
-    const drainStr   = this.system.drain ?? '';
+    const senseSteps = (senseExtended ? 1 : 0) + (senseLOS ? 1 : 0);
+    const raisedDrain = DetectionSpells.drain(this.system.drain, senseSteps);
+    const drainStr   = raisedDrain ?? this.system.drain ?? '';
+    const senseNote  = !senseSteps ? '' : `${[senseExtended ? 'Extended Sense' : '', senseLOS ? 'line of sight' : ''].filter(Boolean).join(' + ')}: ${
+      raisedDrain === null ? `raise the Drain Level by ${senseSteps} by hand — the code “${this.system.drain}” was not read`
+        : `Drain Level +${senseSteps}, ${raisedDrain}`} (MitS p.140)`;
+    if (raisedDrain === null) ui.notifications.warn(`${this.name}: ${senseNote}`);
 
     const targetNames  = targetActors.length ? targetActors.map(t => t.name).join(', ')
                        : (isAoE ? `area (${aoeRadius}m)` : '—');
@@ -5743,7 +5755,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       targetActorIds:    targetActors.map(t => actorRef(t)),
       // Targets that take no Spell Resistance Test (p.183, TODO 191); non-damaging spells only.
       willingTargetIds,
-      touch:             /^\s*T/i.test(String(this.system.range ?? '')),
+      touch:             /^\s*T/i.test(castRange),
       spellId:           this.id,
       spellName:         this.name,
       force,
@@ -5784,6 +5796,11 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       // For the 🔒 Sustain offer on the result card (Sustained and Permanent spells, p.178).
       duration:          this.system.duration ?? '',
       targetNames,
+      // No damage to stage: a resisted target gets a stated result, not a wound button (p.183, TODO 384).
+      noDamage:          !(SpellResult.isDamaging(this.system.category, this.name) || isFling || isClout),
+      category:          this.system.category,
+      bookPage:          this.system.bookPage,
+      senseNote,
       // A new sense (p.191-192, TODO 230): no damage — a range and the Results table. Not Combat Sense.
       isDetection:       takesSense,
       subjectName:       senseSubject?.name,
@@ -5794,7 +5811,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       const res = await game.sr3e.SR3EQuery.asGM('sr3e.spell.detect', {
         casterUuid: actor.uuid,
         subjectRef: actorRef(senseSubject),
-        spell:      { name: this.name, target: spellTarget, type: spellType, range: this.system.range ?? '' },
+        spell:      { name: this.name, target: spellTarget, type: spellType, range: this.system.range ?? '', extended: senseExtended },
         force, sorceryDice, magicDice,
       }, { timeout: 600_000 });
       if (!res || res.cancelled) { ui.notifications.info(`${this.name}: the GM did not roll — nothing was spent.`); return null; }
