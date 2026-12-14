@@ -5500,7 +5500,7 @@ audited; the tool compares the stat-block row and the Karma Pool line only.
 Stats and skills re-run clean (62/62 skills). Gear/cyberware/spells: 12 contacts corrected (spell Forces,
 Powerball not Powerbolt, the skill "Desert Wars" entered as gear, missing gear, an extra Biomonitor) in
 `packs-src`, the generator and a 0.9.0 migration (`JohnsonGearFixes`; the maintainer: "Full migration").
-Report `audit/johnson-gear-audit.txt`; TESTING §85. Remainders: [#294](TODO.md#294) (alphaware grade), [#295](TODO.md#295) (`--check` churn).
+Report `audit/johnson-gear-audit.txt`; TESTING §85. Remainders: [#294](#294) (alphaware grade), [#295](TODO.md#295) (`--check` churn).
 
 <a id="85"></a>
 
@@ -10595,6 +10595,22 @@ Still open: R3R pages the code cites outside pp.100-210, and checking `vehicle-m
 against the images. The other books stay on `pdftotext` unless a check finds misreads there.
 
 <a id="294"></a>
+
+## 294. Little Black Book contacts' alphaware ships as Standard grade — *LBB pp.40-67* — **found 2026-11-08 (TODO 84)** ✅ `6627ad4b`
+
+**Group:** 🔴 Confirmed bugs, still open · **Systems:** packs, cyberware
+
+The Mercenary's book cyberware is all alphaware ("Cyberware (all Alphaware):"); the Corp Bodyguard's and SWAT Team
+Member's books say alphaware too. The contacts pack ships them as Standard grade, so Essence and cost read wrong.
+TODO 84 did not audit grade. Check each against the page, fix `packs-src` and the generator, and migrate copies in
+worlds (exact old grade only).
+
+**Done:** four contacts print a grade (Mercenary p.40, Corp Bodyguard p.49, SWAT Team Member p.63 alphaware;
+Elite Black Clinic Cybersurgeon p.65 betaware, printed "betware"); no other contact or bioware line does. 26
+implants regraded with graded Essence and cost, `scripts/data/johnson-grades.mjs`, `tools/fix-johnson-grades.mjs`,
+0.10.0 migration, TESTING.md §149.
+
+<a id="295"></a>
 
 ## 296. ✅ Audit every 3e book's text layer against OCR, base books first — **requested 2026-11-08** · done 2c1a370e
 
