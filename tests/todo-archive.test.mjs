@@ -5,11 +5,13 @@
  *   · every number from 1 to the highest is in exactly one of the two (numbers are cited from
  *     code, tests, CLAUDE.md and commits, so one must never vanish or be reused);
  *   · every link to a numbered item names the file that holds it;
- *   · the files are what a run of the tool would write (the Contents table is generated).
+ *   · the files are what a run of the tool would write (the Contents table is generated);
+ *   · every open item carries a **Group:** · **Systems:** line with known values (the maintainer, 2026-12-14),
+ *     and that line — not where the item sits in the file — decides its group.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { plan, ROOT } from '../tools/todo-archive.mjs';
+import { plan, ROOT, tagsOf, tagProblems, GROUPS, SYSTEMS } from '../tools/todo-archive.mjs';
 
 export const name = 'todo-archive';
 
@@ -46,7 +48,16 @@ export async function run(t) {
   }
   t.eq('every link to an item names the file holding it', wrong, []);
 
-  const { files } = plan();
+  const { files, tagProblems: untagged } = plan();
+  t.eq('every open item has a known Group and known Systems', untagged, []);
+
+  const line = (g, s) => ['## 900. X', '', `**Group:** ${g} · **Systems:** ${s}`, '', 'body'];
+  t.eq('the tag line is read', tagsOf(line('📕 Rules not implemented', 'magic, vehicles')),
+    { group: '📕 Rules not implemented', systems: ['magic', 'vehicles'] });
+  t.eq('a tagged item has no problems', tagProblems({ n: 900, lines: line(GROUPS[0], SYSTEMS[0]) }), []);
+  t.ok('a missing tag line is a problem', tagProblems({ n: 900, lines: ['## 900. X', '', 'body'] }).length === 1);
+  t.ok('an unknown group is a problem', tagProblems({ n: 900, lines: line('🦄 Wishes', 'magic') }).some(p => /unknown group/.test(p)));
+  t.ok('an unknown system is a problem', tagProblems({ n: 900, lines: line(GROUPS[0], 'magic, sorcery') }).some(p => /unknown system "sorcery"/.test(p)));
   const stale = Object.entries(files).filter(([p, text]) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n') !== text).map(([p]) => p);
   t.eq('the files match what npm run todo:archive would write', stale, []);
 }

@@ -12,6 +12,14 @@
  * TODO.md is laid out by GROUP (`### <group>` headings, the names in GROUPS). Everything under
  * the `📌 Notes & parked` heading that is not a numbered item stays at the end of TODO.md.
  * A `## ` heading that is not numbered belongs to the item above it and travels with it.
+ *
+ * TAGS (the maintainer, 2026-12-14). Every open item carries one line right under its heading:
+ *
+ *     **Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
+ *
+ * The Group line decides where the item is listed, not where it sits in the file. Systems are the fixed SYSTEMS
+ * vocabulary below, named after the subsystem rules files, so a tag tells a worker which rules to read. `--check`
+ * (and `tests/todo-archive.test.mjs`) fails on an open item with no tag line, an unknown group or an unknown system.
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -27,12 +35,42 @@ export const GROUPS = [
   '🧙 Adept powers',
   '🪄 Spells & drugs',
   '🖥 Matrix',
+  '✨ Features & UI',
+  '🧪 Live checks',
+  '🎨 Art & icons',
   '📦 Content gaps',
   '🔧 Tooling & infrastructure',
   '🧹 Housekeeping',
   '🗂 Unsorted',
 ];
 const NOTES = '📌 Notes & parked';
+
+/** The system tags an item may carry — one per subsystem rules file or code area. */
+export const SYSTEMS = [
+  'dice', 'initiative', 'vehicles', 'ranged', 'melee', 'damage', 'magic', 'adepts', 'cyberware', 'karma',
+  'gear', 'drugs-healing', 'matrix', 'ew', 'books', 'packs', 'chat-cards', 'art', 'tooling', 'e2e',
+];
+const TAG_RE = /^\*\*Group:\*\*\s*(.+?)\s*·\s*\*\*Systems:\*\*\s*(.+?)\s*$/;
+
+/** An item's tag line, read from the first few lines under its heading: { group, systems } or null. */
+export function tagsOf(lines) {
+  for (const l of lines.slice(1, 5)) {
+    const m = TAG_RE.exec(l);
+    if (m) return { group: m[1], systems: m[2].split(',').map(s => s.trim()).filter(Boolean) };
+  }
+  return null;
+}
+
+/** Problems with an item's tags — [] when the tag line is present and every value is known. */
+export function tagProblems(item) {
+  const tags = tagsOf(item.lines);
+  if (!tags) return [`TODO ${item.n}: no **Group:** · **Systems:** line under its heading`];
+  const out = [];
+  if (!GROUPS.includes(tags.group)) out.push(`TODO ${item.n}: unknown group "${tags.group}"`);
+  if (!tags.systems.length) out.push(`TODO ${item.n}: no systems`);
+  for (const s of tags.systems) if (!SYSTEMS.includes(s)) out.push(`TODO ${item.n}: unknown system "${s}"`);
+  return out;
+}
 const DONE_GROUP = '✅ Done — kept for the record';   // the pre-split layout's heading; dropped
 
 // Items the pre-split Contents table never listed.
@@ -120,7 +158,8 @@ export function plan(root = ROOT) {
   for (const b of todo.blocks) {
     if (b.kind === 'group') { group = b.name; continue; }
     if (b.kind === 'notes') { group = NOTES; notes.push(b); continue; }
-    const g = table.byNum[b.n] ?? table.inParens[b.n] ?? FIRST_RUN_GROUP[b.n]
+    const tagged = tagsOf(b.lines)?.group;
+    const g = (GROUPS.includes(tagged) ? tagged : null) ?? table.byNum[b.n] ?? table.inParens[b.n] ?? FIRST_RUN_GROUP[b.n]
       ?? (GROUPS.includes(group) ? group : '🗂 Unsorted');
     items.push({ ...b, group: g });
   }
@@ -154,7 +193,10 @@ export function plan(root = ROOT) {
     out.push(`### ${g}`, '');
     for (const i of gi) out.push(...i.lines, '');
   }
-  for (const b of notes) out.push(...b.lines, '');
+  // One notes heading: an empty repeat of it (left by merges) is dropped.
+  const withText = notes.filter(b => b.lines.length > 1);
+  const keptNotes = withText.length ? withText : notes.slice(0, 1);
+  for (const b of keptNotes) out.push(...b.lines, '');
   const todoText = relink(out.join('\n').replace(/\n+$/, '\n'), local('TODO.md'));
 
   // ── TODO-DONE.md ──
@@ -178,14 +220,16 @@ export function plan(root = ROOT) {
       (all, head, n) => whereIs[n] ? `${head}${whereIs[n]}#${n}` : all);
     if (after !== before) files[p] = after;
   }
-  return { files, open: open.map(i => i.n), closed: closed.map(i => i.n) };
+  return { files, open: open.map(i => i.n), closed: closed.map(i => i.n), tagProblems: open.flatMap(tagProblems) };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const { files, open, closed } = plan();
+  const { files, open, closed, tagProblems: problems } = plan();
+  if (problems.length) console.error(`Untagged or mis-tagged TODOs (add **Group:** · **Systems:** under the heading):\n  ${problems.join('\n  ')}`);
   const changed = Object.entries(files).filter(([p, t]) => !existsSync(p) || readFileSync(p, 'utf8').replace(/\r\n/g, '\n') !== t);
   if (process.argv.includes('--check')) {
     if (changed.length) { console.error(`todo:archive would change: ${changed.map(([p]) => p).join(', ')}`); process.exit(1); }
+    if (problems.length) process.exit(1);
     console.log(`TODO.md is tidy — ${open.length} open, ${closed.length} done.`);
   } else {
     for (const [p, t] of changed) writeFileSync(p, t);

@@ -62,6 +62,9 @@ npm run test:e2e        # Playwright, two real clients (Foundry running)
 - **Finishing:** put ✅ in the heading with the closing commit, then `npm run todo:archive` (moves it, rewrites
   links, regenerates the Contents table — **never edit that table by hand**). `npm run todo:check` is read-only.
 - Done means ✅ in the heading. A remainder ("still open") must become a new numbered item.
+- ⚠ **Every open item is tagged** on the line under its heading: `**Group:** 📕 Rules not implemented · **Systems:**
+  magic, vehicles`. The Group line, not where the item sits in the file, decides its section. Groups are `GROUPS` and
+  systems are `SYSTEMS` in `tools/todo-archive.mjs`, and `todo:check` fails on a missing tag or an unknown value.
 - `tests/todo-archive.test.mjs` enforces all of this.
 
 ## Design ethos — read this first
