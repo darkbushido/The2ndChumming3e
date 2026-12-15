@@ -7728,6 +7728,27 @@ export const MUTANTS = [
   },
 
   {
+    id:     'weapon-focus-adds-force-when-inactive',
+    suite:  'foci-stack',
+    ...FOCI, method: 'weaponSkillDice',
+    was:    'a weapon focus adding its Force to the combat skill while it is not active; SR3 p.191: an ACTIVE weapon focus',
+    impl:   system => (system?.isFocus) ? Math.max(0, system.focusForce | 0) : 0,
+  },
+  {
+    id:     'weapon-focus-adds-nothing',
+    suite:  'foci-stack',
+    ...FOCI, method: 'weaponSkillDice',
+    was:    'a weapon focus never adding its Force to the combat skill (SR3 p.191)',
+    impl:   () => 0,
+  },
+  {
+    id:     'jacked-rigger-no-sensor-warning',
+    suite:  'rigger-projection',
+    ...RIGPROJ, method: 'interfaceWarning',
+    was:    'a jacked-in rigger casting or assensing with no word that the interface blocks it (MitS p.31)',
+    impl:   () => '',
+  },
+  {
     id:     'focus-unbonded-is-targetable',
     suite:  'focus-target',
     ...FOCI, method: 'targetable',

@@ -11692,7 +11692,7 @@ GM-adjustable, as built in 423.
 **Built (TESTING §166):** stacked foci (`system.focusStack`, `FociStack`: formula TN and days, the Enchanting TN, first bonding and re-bonding, "completely bonded"
 to work; the book's pages are **MitS pp.44-45**, not 46-47); a weapon focus adds 1 die per 2 Force to an attack on an astral object (the ward Attack dialog); the
 **controlling contest** (SR3 p.189 — `SpiritControl`, 🌀 Control a Spirit). The cast TN against a focus is unchanged. The book is silent on a tie in the contest —
-read as "nothing changes". Leftovers: #650, #651.
+read as "nothing changes". Then finished on the same branch: the weapon focus's Force on the combat skill (SR3 p.191), bonding each stacked purpose in the Spend Karma window, and the jacked-in rigger's spell/perception warning (MitS p.31). Leftovers needing a ruling: #650, #651.
 
 ## 426. ✅ Projecting while jacked in: the Willpower (10) Test and the lost rigger interface (provisional number) — 30aef010 — **found building [#424](#424)**
 
@@ -11706,4 +11706,4 @@ failure — **no Magic Loss check**, as printed.
 **Built (TESTING §167):** `RiggerProjection` — going astral while `matrixUserMode` is VR or as the VCR driver of a vehicle offers the Willpower (10) Test as a button
 (never rolled for the player) and the result card announces the lost interface. ⚠ **Needs the maintainer:** MitS p.31 (PDF p.33) puts the loss of the interface on a rigger who
 **does** project — i.e. after a success — while the ruling above says "on a failure". The code follows the book (`RiggerProjection.INTERFACE_LOST_ON = 'success'`); one constant
-flips it. Remainder (blocking sensors-targeted spells and astral perception while the interface is lost): #652.
+flips it. The interface-lost warning on spells and Assensing is built too (warn, never refuse).

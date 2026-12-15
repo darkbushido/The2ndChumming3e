@@ -34,9 +34,8 @@ export class SR3EAstralDomains {
           options.sr3eProjection = { change, hours: actor.system.astralHours ?? 0 };
           sys.astralHours = 0;
           // Going astral while jacked in (MitS p.31, TODO 426): a Willpower (10) Test is OFFERED on the card — never rolled for them.
-          const refs = [actor.id, actorRef(actor)];
           const sit = RiggerProjection.situation({ from, to: sys.astralMode, matrixUserMode: actor.system.matrixUserMode,
-            riggedVehicles: game.actors.filter(v => v.type === 'vehicle' && game.sr3e.isLiveActor(v) && VehicleSpell.isJackedRigger(v.system, refs)).map(v => v.name) });
+            riggedVehicles: SR3EAstralDomains.jackedVehicles(actor) });
           if (sit) options.sr3eJacked = sit;
         }
       }
@@ -64,6 +63,18 @@ export class SR3EAstralDomains {
       })
       : AstralProjection.returnText({ essence: essenceOf(actor), hours });
     await say(actor, `🌌 ${actor.name} — astral projection`, body);
+  }
+
+  /** The vehicles this actor is jacked into with a VCR (MitS p.31). */
+  static jackedVehicles(actor) {
+    const refs = [actor.id, actorRef(actor)];
+    return game.actors.filter(v => v.type === 'vehicle' && game.sr3e.isLiveActor(v) && VehicleSpell.isJackedRigger(v.system, refs)).map(v => v.name);
+  }
+
+  /** MitS p.31 (TODO 652): warn — never refuse — a spell or astral perception from the driver's seat. */
+  static warnInterface(actor, what) {
+    const msg = RiggerProjection.interfaceWarning(SR3EAstralDomains.jackedVehicles(actor), what);
+    if (msg) ui.notifications.warn(`${actor.name} is ${msg} — rolled anyway.`);
   }
 
   /** MitS p.31 (TODO 426): the Willpower (10) Test, as a button; the rigger's lost interface is announced with the result. */

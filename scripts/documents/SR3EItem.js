@@ -754,7 +754,9 @@ export class SR3EItem extends Item {
     // unarmed may be a martial art rather than Unarmed Combat itself. Not added when
     // defaulting: there is no skill to have improved.
     const bonusDice  = isDefault ? 0 : SR3EItem._skillBonusDice(actor, skill);
-    const skillDice  = Math.max(1, basePool + specBonus + bonusDice);
+    // An active weapon focus adds its Force to the combat skill (SR3 p.191, TODO 650) — not when defaulting: there is no skill.
+    const focusDice  = isDefault ? 0 : Foci.weaponSkillDice(weapon?.system);
+    const skillDice  = Math.max(1, basePool + specBonus + bonusDice + focusDice);
     const availPool  = isDefault ? 0 : (actor.system.derived?.availableCombatPool ?? 0);
     // Display the actual martial-art skill name when one was used instead of "Unarmed Combat".
     const displayName = (skill && skill.name !== skillName && /^MA:/i.test(skill.name)) ? skill.name : skillName;
@@ -767,7 +769,7 @@ export class SR3EItem extends Item {
     // be a martial art, whose category counts as Combat skills. See SKILL_CATEGORY_COUNTS_AS.
     return { skillName: displayName, requiredSkill: skillName, unarmedContext: isUnarmedContext,
              skillCategory: skill?.system?.category ?? '',
-             skillRating: basePool, specName, specBonus, bonusDice, skillDice, availPool, isDefault };
+             skillRating: basePool, specName, specBonus, bonusDice, focusDice, skillDice, availPool, isDefault };
   }
 
   /**
@@ -5443,6 +5445,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     const multi = options.multi ?? null;
     if (!multi?.group.charged) game.sr3e.SR3EActionLedger?.begin(actor);   // snapshot for the GM's undo (TODO 48)
     if (!actor) { ui.notifications.warn('No actor for this spell.'); return null; }
+    game.sr3e.SR3EAstralDomains?.warnInterface(actor, 'spell');   // MitS p.31, TODO 652
 
     const magicBase = actor.system.attributes?.magic?.base ?? 0;
     if (magicBase <= 0) {

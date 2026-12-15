@@ -365,7 +365,7 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   (Focus Design Table), **Enchanting TN = highest base TN + half the others (sum halved, round down — the book is silent on the rounding) + average Force (round down)**,
   first bonding = **highest First Bonding Table cost × total Force**, re-bonding = each function's standard cost separately. Worked example (power 2 / combat spell 3): 5, 90 days, 13, 35, 19.
   **Weapon focus in astral combat** · *SR3 p.176*: attacking an astral object (the ward Attack dialog's *Weapon focus* mode) adds **1 die per 2 Force, round down**
-  (`Foci.weaponAstralDice`); the Force box is blank = the focus's own (a melee item has no `focusForce` field — type it). **Controlling** · *SR3 p.189*
+  (`Foci.weaponAstralDice`); the Force box is blank = the focus's own (a melee weapon focus has `system.focusForce`, edited on its item sheet; it also adds its Force to the combat skill in `_buildMeleePoolInfo`, SR3 p.191 — `Foci.weaponSkillDice`). **Controlling** · *SR3 p.189*
   (`scripts/data/spirit-control.mjs` `SpiritControl`, `scripts/SR3EControl.js`, Magic tab 🌀 **Control a Spirit**): one `rollOpposedPair('spirit-control')`, both Conjuring vs TN = the
   spirit's Force, the **controller adds Charisma**, spirit/power focus dice asked on each side (the controller's only when the clicker owns them). Result card: controller ahead →
   one Drain button (challenger, "as if summoning"); challenger ahead → both Drain buttons + **🌀 Hand over** (one service per NET success, GM-routed `sr3e.actor.set`);
@@ -375,7 +375,7 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   while `matrixUserMode` is VR-* or the actor is the VCR driver of a vehicle (`VehicleSpell.isJackedRigger`) → a card offers the **Willpower (10) Test** (button, the player's own roll via
   `rollThen`, follow-up `riggerProjection`). ⚠ **No Magic Loss check** (the book names none; the maintainer, 2026-12-15). The book's order is test → projection → **the rigger loses control
   of the interface** (so the loss follows a SUCCESS); TODO 426's ruling worded it "on a failure" — `RiggerProjection.INTERFACE_LOST_ON` is the one switch, set to the book, flagged to the maintainer.
-  Not built: blocking spells/perception through a vehicle's sensors while the interface is lost.
+  A jacked-in rigger casting or assensing is **warned** (`SR3EAstralDomains.warnInterface`, MitS p.31) — never refused. Each purpose of a stacked focus is bonded in the Spend Karma window as `focus:<id>:fn<n>`.
 - **A mana combat spell cast AT a bonded focus** · *SR3 p.176* (TODO 423; `tests/focus-target.test.mjs`). `_promptTarget({foci:true, out})` lists a row per bonded, undestroyed focus
   (`SR3EFoci.targetRows`, id `focus|owner|item`); the pick returns the **bonder** as the target and the focus on `spellContext.focusTarget`. A focus is an **object**: the cast TN is the Object
   Resistance Table (`SpellTarget` type `focus` → kind `object`, the GM adjusts) — ⚠ the book gives no TN for a focus, so this is a ruling to confirm. Only the bonder defends it, from

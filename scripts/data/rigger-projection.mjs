@@ -36,6 +36,18 @@ export const RiggerProjection = {
     return { decking, rigging: vehicles.length > 0, vehicles };
   },
 
+  /**
+   * A jacked-in rigger's spell or astral perception (MitS p.31, TODO 652): "Magicians cannot target spells through the sensors of a
+   * vehicle or a drone, nor can characters use astral perception through a rigger interface." Said, never refused. `what` = 'spell' | 'perception'.
+   */
+  interfaceWarning(vehicles, what = 'spell') {
+    const v = (vehicles ?? []).map(String).filter(Boolean);
+    if (!v.length) return '';
+    return what === 'perception'
+      ? `jacked into ${v.join(', ')}: astral perception does not work through a rigger interface (MitS p.31)`
+      : `jacked into ${v.join(', ')}: spells cannot be targeted through a vehicle's sensors (MitS p.31)`;
+  },
+
   /** Did the Test lose the rigger the interface? (A decker has no interface to lose; the body just stays jacked in.) */
   losesInterface(sit, successes) {
     if (!sit?.rigging) return false;

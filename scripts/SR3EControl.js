@@ -28,7 +28,7 @@ export class SR3EControl {
         { label: 'Cancel', action: 'cancel' },
       ],
     });
-    const spirit = spiritId ? game.actors.get(spiritId) : null;
+    const spirit = spiritId ? actorFrom(spiritId) : null;
     if (!spirit) return null;
     return SR3EControl.contest(challenger, spirit);
   }

@@ -48,6 +48,14 @@ export async function run(t) {
   t.is('Force 6 → 3 dice', Foci.weaponAstralDice(6), 3);
   t.is('no Force → none', Foci.weaponAstralDice(0), 0);
 
+  /* ── A weapon focus adds its Force to the combat skill (SR3 p.191) ── */
+  t.is('an active weapon focus adds its Force', Foci.weaponSkillDice({ isFocus: true, focusActive: true, focusForce: 3 }), 3);
+  t.is('…not while inactive', Foci.weaponSkillDice({ isFocus: true, focusActive: false, focusForce: 3 }), 0);
+  t.is('…nor when it is no focus', Foci.weaponSkillDice({ isFocus: false, focusActive: true, focusForce: 3 }), 0);
+  t.ok('the melee pool adds it, never when defaulting', /Foci\.weaponSkillDice\(weapon\?\.system\)/.test(src('documents/SR3EItem.js')) && /isDefault \? 0 : Foci\.weaponSkillDice/.test(src('documents/SR3EItem.js')));
+  t.ok('the model declares a melee focusForce', /focusForce:\s+new NumberField/.test(src('data/ItemDataModels.js').split('export class ProjectileData')[0]));
+  t.ok('each purpose of a stacked focus is bonded in the Spend Karma window, at its own cost', /focus:\$\{it\.id\}:fn\$\{i \+ 1\}/.test(src('sheets/SR3EActorSheet.js')) && /\^fn\\d\+\$/.test(src('sheets/SR3EActorSheet.js')));
+
   /* ── The controlling contest (SR3 p.189) ── */
   t.is('both tests are against the spirit\'s Force', SpiritControl.tn(5), 5);
   t.is('the controller adds Charisma; the challenger does not', `${SpiritControl.pool({ conjuring: 4, charisma: 3, isController: true })}/${SpiritControl.pool({ conjuring: 4, charisma: 3 })}`, '7/4');

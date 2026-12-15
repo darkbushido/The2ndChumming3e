@@ -292,6 +292,12 @@ export const Foci = {
    */
   weaponAstralDice: force => Math.floor(Math.max(0, int(force)) / 2),
 
+  /**
+   * SR3 p.191: "An active weapon focus adds its Force to its owner's appropriate combat skill when wielded in combat." The dice a
+   * melee weapon (`system`: isFocus, focusActive, focusForce) adds to the Attack Test's skill; 0 when it is no focus, not active, or its Force is unknown.
+   */
+  weaponSkillDice: system => (system?.isFocus && system?.focusActive) ? Math.max(0, int(system.focusForce)) : 0,
+
   /** Price, availability and Legality for a focus of this kind and Force (SR3 p.305; Force 3+ is illegal). */
   price(kind, force, reach = 0) {
     const p = FOCUS_PRICES[kind];

@@ -18,6 +18,7 @@ import { BookPage } from '../data/book-page.mjs';
 import { CyberWeapons } from '../data/cyber-weapons.mjs';
 import { SR3ESpellLearning } from '../SR3ESpellLearning.js';
 import { SR3EFoci } from '../SR3EFoci.js';
+import { Foci } from '../data/foci.mjs';
 import { SR3EConjuring } from '../SR3EConjuring.js';
 import { GmOnlyFields } from '../data/gm-only-fields.mjs';
 import { Funds } from '../data/funds.mjs';
@@ -4692,6 +4693,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
 
   static async _onRollAssensing(ev, _target) {
     const actor       = this.actor;
+    game.sr3e.SR3EAstralDomains?.warnInterface(actor, 'perception');   // MitS p.31, TODO 652
     const physicalDice = ev.shiftKey ?? false;
     const intVal      = actor.system.attributes?.intelligence?.value ?? 1;
     const rollOptions = await SR3EActorSheet._promptRollOptions(actor, {
@@ -6618,6 +6620,12 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         const type = GK.focusType(it);
         if (!type || type.key === 'expendable') continue;
         const bonded = it.type === 'melee' ? !!it.system.focusActive : !!it.getFlag('The2ndChumming3e', 'bonded');
+        // A stacked focus's other purposes are bonded one by one, each at its own standard cost (MitS p.45, TODO 650).
+        (it.system?.focusStack ?? []).forEach((p, i) => {
+          if (p.bonded || !(p.force > 0)) return;
+          const c = GK.bondingCost(p.kind, p.force);
+          if (c !== null) magicHtml.push(row(`focus:${it.id}:fn${i + 1}`, `Bond ${it.name} — ${Foci.KINDS[p.kind]?.label ?? p.kind}`, `stacked purpose, Force ${p.force}`, c, c <= karma));
+        });
         if (bonded) continue;
         // ⚠ Weapons carry no rating, so a weapon focus's Force is usually unknown (found live,
         // 2026-10-11: a Bo Staff focus was never offered). Unknown → offered at Force 1's price, Force asked next.
@@ -6754,6 +6762,20 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       if (!focus) return;
       const isMelee = focus.type === 'melee';
       let cost = chosenCost, forceNote = '';
+      if (/^fn\d+$/.test(parts[2] ?? '')) {   // one purpose of a stacked focus (MitS p.45, TODO 650)
+        const n = Number(parts[2].slice(2));
+        const before = foundry.utils.deepClone(focus.system.focusStack ?? []);
+        const list = foundry.utils.deepClone(before);
+        if (!list[n - 1]) return;
+        const c = GK.bondingCost(list[n - 1].kind, list[n - 1].force) ?? 0;
+        if (c > karma) { ui.notifications.warn(`Not enough karma — that purpose costs ${c}.`); return; }
+        list[n - 1].bonded = true;
+        await focus.update({ 'system.focusStack': list });
+        await actor.update({ 'system.karma': karma - c }, { ledgerReason: `Bonded ${focus.name} (stacked purpose ${n + 1})`,
+          ledgerRevert: { items: [{ id: focus.id, name: focus.name, update: { 'system.focusStack': before } }] } });
+        ui.notifications.info(`${focus.name}: purpose bonded (${c} karma spent).`);
+        return;
+      }
       if (parts[2] === 'ask') {
         let force = null;
         await foundry.applications.api.DialogV2.wait({
