@@ -499,6 +499,22 @@ characters may anchor it, adding 1 to the target number and to the scatter dice,
 setting range. The system gives it the `SL` bands (STR × 1/2/3/5, not from the book), rolls it as a single-target
 weapon and has no anchor option. It already rolls Projectile Weapons.
 
+## 581. Fling and Clout against a vehicle are not reduced (provisional number) — **found in TODO 407**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
+
+Both are ranged attacks (SR3 p.197) and go down the dodge and soak path with their full code against a vehicle; p.149 halves a
+weapon's Power and drops its Level there, and Clout does Stun, which a vehicle has no track for. Neither page says how p.150 applies
+to them. The maintainer's ruling.
+
+## 582. Spells against characters inside a vehicle (provisional number) — **found in TODO 406**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
+
+SR3 p.150: passengers need the caster's line of sight (blown windows may give +4 Partial Cover), and a mana spell does not reach a
+rigger jacked in unless the caster can see them. None of it is asked or warned on a single-target cast. An area spell now reaches
+those aboard, but what cover the vehicle gives them (p.149 takes Body or Armor off an attack's Power) is left to the GM.
+
 ### 🪄 Spells & drugs
 
 ## 311. Magic-circle and lodge tiles for summoning and other magical work — **requested 2026-11-19**
@@ -884,6 +900,12 @@ Unit tests, source checks and mutants are green. Walk TESTING §148.
 The maintainer's, on the prod world: read Ploder's 📒 Ledger for where the Pool points came from (an old import is the
 likely source; a Total Karma left at 0 then re-grants points on the next award), set Total Karma to what was really
 awarded, then use **Set Pool to N…** on Bio → Resources and check Good Karma by hand. TESTING §150.
+
+## 580. Live pass for spells on vehicles — Foundry was not used when they were built (provisional number) — **from TODO 238, 406, 407**
+
+**Group:** 🧪 Live checks · **Systems:** magic, vehicles
+
+Unit tests, source checks and mutants only. Walk TESTING §153.
 
 ### 🎨 Art & icons
 

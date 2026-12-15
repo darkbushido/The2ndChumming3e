@@ -21,9 +21,14 @@
  *   Fling  "See text": "Treat the Sorcery Test as a normal Ranged Combat Test" (p.197) — the ranged
  *          base TN by range band (4 / 5 / 6 / 9, p.112); the band is the caster's / GM's to pick.
  *
+ * A spell on a **vehicle** reads neither: it is 8 + Body + half Armor (p.150, `VehicleSpell.castTN`). A fixed
+ * number stays as printed — an elemental manipulation is a Ranged Attack at its usual 4.
+ *
  * Everything here is a default the caster or GM can move (an adjustment on the cast dialog): warn,
  * never refuse. An unrecognised code falls back to Mana→Willpower / Physical→Body and says so.
  */
+
+import { VehicleSpell } from './vehicle-spell.mjs';
 
 /** The Detection Spell Target Number table · SR3 p.192. */
 export const DETECTION_ROWS = [
@@ -152,7 +157,7 @@ export const SpellTarget = {
 
   /**
    * Resolve the cast TN and the resist Attribute for one target.
-   *   target: { type, attributes }  — `type === 'vehicle'` is a non-living target (Object Resistance Table).
+   *   target: { type, attributes, body, armor }  — `type === 'vehicle'` is a non-living target (p.150: 8 + Body + ½ Armor).
    *   inputs: { row, barrier, familiar, strength, minutes, band, adjust } — what the cast dialog collected.
    * Returns { kind, tn, resistAttr, resistName, attrLabel, source, check, pending }.
    * `source` is the card's words for where the TN came from; `check` = the TN is the GM's to check.
@@ -170,8 +175,8 @@ export const SpellTarget = {
     const resist = ([a, n]) => ({ resistAttr: a, resistName: n });
     let kind = SpellTarget.kind(token, spellName);
 
-    // A non-living target is resisted by nothing: the Object Resistance Table sets the TN (p.182).
-    if (target?.type === 'vehicle' && ['attr', 'blank', 'attribute', 'reaction', 'essence', 'unknown'].includes(kind)) kind = 'object';
+    // A vehicle is not resisted by an attribute: its own Object Resistance sets the TN (p.150).
+    if (target?.type === 'vehicle' && ['attr', 'blank', 'attribute', 'reaction', 'essence', 'unknown', 'object'].includes(kind)) kind = 'vehicle';
 
     switch (kind) {
       case 'attr': {
@@ -207,7 +212,17 @@ export const SpellTarget = {
         const low = (Number(force) || 0) < minF;
         return finish({ kind, tn: or, ...resist(fb), attrLabel: 'Object Resistance',
           source: `Object Resistance Table (p.182): ${row.label.split(' (')[0].toLowerCase()} ${row.tn}${familiar ? ' −2 familiar' : ''}; `
-            + `Force must be at least ${minF} (half, rounded down)${low ? ' — ⚠ this Force is too low to affect it' : ''}${target?.type === 'vehicle' ? '; a vehicle adds its Body and half Armor to the Resistance before halving' : ''}` });
+            + `Force must be at least ${minF} (half, rounded down)${low ? ' — ⚠ this Force is too low to affect it' : ''}` });
+      }
+      case 'vehicle': {
+        const or = VehicleSpell.castTN({ body: target.body, armor: target.armor });
+        const minF = SpellTarget.objectMinForce(or);
+        const low = (Number(force) || 0) < minF;
+        const body = Math.max(0, Math.floor(Number(target.body) || 0));
+        return finish({ kind, tn: or, ...resist(fb), attrLabel: 'Vehicle',
+          source: `Object Resistance ${VehicleSpell.OBJECT_RESISTANCE} + Body ${body} + ½ Armor ${or - VehicleSpell.OBJECT_RESISTANCE - body} (p.150); `
+            + `Force must be at least ${minF} (p.182)${low ? ' — ⚠ this Force is too low to affect it' : ''}`
+            + (VehicleSpell.affects(spellType) ? '' : ' — ⚠ mana spells do not affect vehicles') });
       }
       case 'toxin':
       case 'disease': {
