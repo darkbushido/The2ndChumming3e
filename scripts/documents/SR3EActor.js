@@ -5904,6 +5904,8 @@ _prepareCharacter(sys, attr) {
     'ortho-cc':     ['SR3EActor', '_postOrthoCCResult'],
     purchase:       ['SR3EPurchase', 'onNegotiated'],   // TODO 82 — the haggle, SR3 p.273
     fence:          ['SR3EStreet', 'fenceSettled'],     // TODO 374 — Negotiation with a fence at +2, p.238
+    'astral-object': ['SR3EWard', 'objectResult'],      // TODO 651 — attacking a ward or focus in astral combat, SR3 p.176
+    'spirit-control': ['SR3EControl', 'resolved'],      // TODO 425 — contesting control of a spirit, SR3 p.189
   };
 
   /**
@@ -5923,6 +5925,8 @@ _prepareCharacter(sys, attr) {
     'miji.eccm':       ['SR3EMIJI', '_eccmRolled'],
     'miji.footprint':  ['SR3EMIJI', '_footprintRolled'],
     quickDraw:         ['SR3EItem', '_quickDrawRolled'],   // TODO 47 — Reaction (4), p.107
+    astralObjectDestroy: ['SR3EWard', 'destroyRolled'],   // TODO 651 — Charisma vs twice the original Force, SR3 p.176
+    riggerProjection:  ['SR3EAstralDomains', 'projectionRolled'],   // TODO 426 — Willpower (10) to project while jacked in, MitS p.31
     standUp:           ['SR3EActor', '_standUpRolled'],   // TODO 373 — Willpower (2), p.106
     learnSorcery:      ['SR3ESpellLearning', 'sorceryRolled'],    // TODO 382 — Sorcery Test to learn, p.180
     learnBackground:   ['SR3ESpellLearning', 'backgroundRolled'], // TODO 382 — Magic Background complementary, p.97

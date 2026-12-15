@@ -19,6 +19,13 @@ paths:
   - "tests/foci-defense.test.mjs"
   - "tests/focus-target.test.mjs"
   - "scripts/data/foci.mjs"
+  - "scripts/data/foci-stack.mjs"
+  - "scripts/data/spirit-control.mjs"
+  - "scripts/data/rigger-projection.mjs"
+  - "scripts/SR3EControl.js"
+  - "scripts/SR3EAstralDomains.js"
+  - "tests/foci-stack.test.mjs"
+  - "tests/rigger-projection.test.mjs"
   - "scripts/data/ritual-sorcery.mjs"
   - "scripts/data/conjuring-extras.mjs"
   - "scripts/data/conjuring-calls.mjs"
@@ -357,11 +364,29 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
 - **Foci in Spell Defense, Dispelling, banishing; the MitS foci; focus addiction** · *SR3 p.190; MitS pp.44-46* (TODO 419; `tests/foci-defense.test.mjs`). The dice are
   asked for at the roll with `SR3EFoci.promptDice`, never added unseen: **Spell Defense** (`handleSpellDefenseRoll`, not Reflecting) — category or power focus (never a specific spell focus);
   **Dispelling** (`rollDispel`, its dialog gained a *Spell category* menu) — a category focus only, **not** a power focus; **banishing** (`rollBanish`) — a spirit focus of that type or a power focus, as a
-  Conjuring Test (`spiritTypeKey` flag, `SR3ESpiritSummoning.TYPES`). ⚠ There is **no controlling roll** in the system yet; the spirit focus serves it once there is. MitS foci are new kinds
+  Conjuring Test (`spiritTypeKey` flag, `SR3ESpiritSummoning.TYPES`). The spirit focus also serves the **controlling contest** (TODO 425, below). MitS foci are new kinds
   `spelldefense` / `shielding` / `centering` (bond 3 / 4 / 3 × Force; MitS prints **no nuyen price**, `Foci.price` is null): a spell defense or shielding focus adds its Force **capped at the whole
   Spell Pool** (`SR3EActor.spellPoolTotal`), a centering focus **capped at the Centering skill** and pre-fills the Centering dialog's focus box — the cap is `test.cap` in `Foci.eligible`.
   **Focus addiction** (optional, `Foci.addiction`): working foci Force > 2 × Magic → a Magic Test at half the total (round down), button on the Foci block (`SR3EFoci.addictionTest`); a failure
-  offers the Magic Loss card (`MagicLoss` trigger `foci`) — never rolled for the player. Not built (TODO 425): stacked foci, weapon foci's dice in astral combat, anchoring (TODO 392).
+  offers the Magic Loss card (`MagicLoss` trigger `foci`) — never rolled for the player. Anchoring is TODO 392.
+- **Stacked foci, weapon foci vs an astral object, the controlling contest** · *MitS pp.44-45; SR3 pp.176, 189-190* (TODO 425; `tests/foci-stack.test.mjs`).
+  **Stacked** (`scripts/data/foci-stack.mjs` `FociStack`; MitS printed pp.44-45 — the TODO's "46-47" was off): the item keeps its own `focusKind`/`focusForce`/`focusFor`
+  and `system.focusStack` `[{kind, force, for, spent, bonded}]` holds the other purposes; `Foci.readAll` expands it into facets (id `<item>#n`, `stack` n, shared active/damage;
+  `itemId`). ⚠ **"Cannot be used until completely bonded"**: every facet's `bonded` is true only when ALL are (`ownBonded` = its own tick, set on the Foci block —
+  `SR3EFoci.setBonded(…, stack)`). One item is ONE active focus (`activeCount`) and ONE spell target (`targetable` ignores `stack > 0`; a stacked focus resists with its highest Force, TODO 650). Book figures for the enchanter, shown on the item sheet, never charged: formula TN = **sum** of Forces, base time = **sum** of days
+  (Focus Design Table), **Enchanting TN = highest base TN + half the others (sum halved, round down — the book is silent on the rounding) + average Force (round down)**,
+  first bonding = **highest First Bonding Table cost × total Force**, re-bonding = each function's standard cost separately. Worked example (power 2 / combat spell 3): 5, 90 days, 13, 35, 19.
+  **Astral objects attacked in astral combat** · *SR3 p.176* (TODO 651, `AstralObject.attackDice/contest/destroyTN`, `SR3EWard.attackObject/objectResult/rollDestroy`, `SR3EFoci.attack`): an Opposed Test, the attacker's **Charisma** (a spirit's Force; **+1 die per 2 weapon-focus Force, round down**, `Foci.weaponAstralDice`) at TN = the object's Force against the object's Force at TN = the attacker's rating — no pools but Karma (the old Sorcery-dice attack is gone). The winner's net comes off the loser: offered buttons (ward → Assign Damage boxes; focus → `sr3e-focus-strike-btn {reduce}`, `Foci.reduced`; attacker → `sr-object-backlash-btn`, `tempMagicLoss` / a spirit's Force); at Force 0 a Charisma Test vs **twice the original Force** (`sr-object-destroy-btn`, follow-up `astralObjectDestroy`), one success destroys. A **stacked focus** is attacked, and resists a spell, with its **highest** Force (`Foci.resistForce`, `stackMax` on its facets; the maintainer, 2026-12-15, TODO 650). **Weapon focus Force**: the Force box is blank = the focus's own (a melee weapon focus has `system.focusForce`, edited on its item sheet; it also adds its Force to the combat skill in `_buildMeleePoolInfo`, SR3 p.191 — `Foci.weaponSkillDice`). **Controlling** · *SR3 p.189*
+  (`scripts/data/spirit-control.mjs` `SpiritControl`, `scripts/SR3EControl.js`, Magic tab 🌀 **Control a Spirit**): one `rollOpposedPair('spirit-control')`, both Conjuring vs TN = the
+  spirit's Force, the **controller adds Charisma**, spirit/power focus dice asked on each side (the controller's only when the clicker owns them). Result card: controller ahead →
+  one Drain button (challenger, "as if summoning"); challenger ahead → both Drain buttons + **🌀 Hand over** (one service per NET success, GM-routed `sr3e.actor.set`);
+  neither succeeds → both Drain buttons, "uncontrolled" (elemental) / "vanishes" (nature); a tie with successes — **the book is silent**, read as "nothing changes". Never applied;
+  only a mage may try for an elemental, a shaman for a nature spirit — warned, never refused. Uncontrolled elementals (taking one by a banishing-style test) are TODO 421.
+- **Projecting while jacked in** · *MitS p.31* (TODO 426; `scripts/data/rigger-projection.mjs`, `SR3EAstralDomains._jackedCard`): `preUpdateActor` sees `astralMode` become `'astral'`
+  while `matrixUserMode` is VR-* or the actor is the VCR driver of a vehicle (`VehicleSpell.isJackedRigger`) → a card offers the **Willpower (10) Test** (button, the player's own roll via
+  `rollThen`, follow-up `riggerProjection`). ⚠ **No Magic Loss check** (the book names none; the maintainer, 2026-12-15). The book's order is test → projection → **the rigger loses control
+  of the interface** (so the loss follows a SUCCESS); TODO 426's ruling worded it "on a failure" — `RiggerProjection.INTERFACE_LOST_ON` is the one switch, set to the book, the maintainer chose the book (2026-12-15).
+  A jacked-in rigger casting or assensing is **warned** (`SR3EAstralDomains.warnInterface`, MitS p.31) — never refused. Each purpose of a stacked focus is bonded in the Spend Karma window as `focus:<id>:fn<n>`.
 - **A mana combat spell cast AT a bonded focus** · *SR3 p.176* (TODO 423; `tests/focus-target.test.mjs`). `_promptTarget({foci:true, out})` lists a row per bonded, undestroyed focus
   (`SR3EFoci.targetRows`, id `focus|owner|item`); the pick returns the **bonder** as the target and the focus on `spellContext.focusTarget`. A focus is an **object**: the cast TN is the Object
   Resistance Table (`SpellTarget` type `focus` → kind `object`, the GM adjusts) — ⚠ the book gives no TN for a focus, so this is a ruling to confirm. Only the bonder defends it, from

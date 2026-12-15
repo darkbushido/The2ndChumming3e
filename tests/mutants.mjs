@@ -136,6 +136,10 @@ const ADEPTLEVELS = { module: '../scripts/data/adept-levels.mjs', klass: 'AdeptL
 const INITASTRAL = { module: '../scripts/data/initiate-astral.mjs', klass: 'InitiateAstral' };
 const FOCI = { module: '../scripts/data/foci.mjs', klass: 'Foci' };
 const FOCI_TESTS = { specific: ['sorcery', 'drain'], category: ['sorcery', 'drain', 'defense', 'dispel'], power: ['sorcery', 'conjuring', 'drain', 'defense'], spelldefense: ['defense'], shielding: ['shielding'], centering: ['centering'] };
+const FSTACK = { module: '../scripts/data/foci-stack.mjs', klass: 'FociStack' };
+const SCONTROL = { module: '../scripts/data/spirit-control.mjs', klass: 'SpiritControl' };
+const ASTROBJ = { module: '../scripts/data/astral-object.mjs', klass: 'AstralObject' };
+const RIGPROJ = { module: '../scripts/data/rigger-projection.mjs', klass: 'RiggerProjection' };
 const RITUAL = { module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery' };
 const DESIGN = { module: '../scripts/data/spell-design.mjs', klass: 'SpellDesign' };
 const CONJCALL = { module: '../scripts/data/conjuring-calls.mjs', klass: 'ConjuringCalls' };
@@ -7582,6 +7586,240 @@ export const MUTANTS = [
     ...FOCI, method: 'currentForce',
     was:    'a focus hit earlier this turn still resisting with its full Force; SR3 p.176: each level reduces the Force by one',
     impl:   f => (!f || f.destroyed) ? 0 : (f.force | 0),
+  },
+  /* ── Stacked foci, weapon foci in astral combat, the controlling contest, projecting while jacked in (TODO 425, 426) ── */
+  {
+    id:     'stack-enchant-tn-sums-everything',
+    suite:  'foci-stack',
+    ...FSTACK, method: 'enchantTN',
+    was:    'the stacked Enchanting TN taking every function\'s full base TN; MitS p.45: the highest, plus HALF the others, plus the average Force',
+    impl:   list => { const ps = (list ?? []).filter(p => p.force > 0); const tn = { power: 8, category: 6, spirit: 6, spelldefense: 6, specific: 4 }; return ps.reduce((n, p) => n + tn[p.kind], 0) + Math.floor(ps.reduce((n, p) => n + p.force, 0) / ps.length); },
+  },
+  {
+    id:     'stack-enchant-tn-total-force-not-average',
+    suite:  'foci-stack',
+    ...FSTACK, method: 'enchantTN',
+    was:    'the TOTAL Force added to the Enchanting TN instead of the average (MitS p.45)',
+    impl:   list => { const ps = (list ?? []).filter(p => p.force > 0); const tn = { power: 8, category: 6, spirit: 6, spelldefense: 6, specific: 4 }; const t = ps.map(p => tn[p.kind]); const top = Math.max(...t); return top + Math.floor((t.reduce((a, b) => a + b, 0) - top) / 2) + ps.reduce((n, p) => n + p.force, 0); },
+  },
+  {
+    id:     'stack-formula-tn-is-highest',
+    suite:  'foci-stack',
+    ...FSTACK, method: 'formulaTN',
+    was:    'a stacked formula\'s TN taken as the biggest Force; MitS p.44: the sum of the Force ratings',
+    impl:   list => Math.max(0, ...(list ?? []).map(p => p.force | 0)),
+  },
+  {
+    id:     'stack-design-days-longest-only',
+    suite:  'foci-stack',
+    ...FSTACK, method: 'designDays',
+    was:    'a stacked focus taking only the longest base time; MitS p.44: the combined base times',
+    impl:   list => Math.max(0, ...(list ?? []).filter(p => p.force > 0).map(p => ({ power: 60, category: 30, spirit: 30 })[p.kind] ?? 0)),
+  },
+  {
+    id:     'stack-first-bonding-per-function',
+    suite:  'foci-stack',
+    ...FSTACK, method: 'firstBondingKarma',
+    was:    'first bonding charged by the highest cost times only the first function\'s Force, not the total Force (MitS p.45)',
+    impl:   list => { const ps = (list ?? []).filter(p => p.force > 0); const c = { power: 7, category: 5, spirit: 4 }; return ps.length ? Math.max(...ps.map(p => c[p.kind])) * ps[0].force : 0; },
+  },
+  {
+    id:     'stack-works-with-one-function-bonded',
+    suite:  'foci-stack',
+    ...FOCI, method: 'readAll',
+    was:    'a stacked focus working with one of its functions still unbonded; MitS p.45: it cannot be used until completely bonded',
+    impl:   (item, { bonded = false } = {}) => {
+      const first = { id: item.id, itemId: item.id, stack: 0, ownBonded: !!bonded, name: item.name, kind: item.system.focusKind, force: item.system.focusForce, target: '', bonded: !!bonded, active: !!item.system.focusActive, spent: 0, loss: 0, hurtAt: 0, destroyed: false };
+      const extras = (item.system.focusStack ?? []).map((s, i) => ({ ...first, id: `${item.id}#${i + 1}`, stack: i + 1, kind: s.kind, force: s.force, ownBonded: !!s.bonded, bonded: !!s.bonded, spent: 0 }));
+      return [first, ...extras];
+    },
+  },
+  {
+    id:     'stack-counts-each-purpose-as-an-active-focus',
+    suite:  'foci-stack',
+    ...FOCI, method: 'activeCount',
+    was:    'a two-purpose focus counting twice against the Intelligence limit; it is one focus (SR3 p.190)',
+    impl:   foci => (foci ?? []).filter(f => f?.active && f.kind !== 'weapon').length,
+  },
+  {
+    id:     'weapon-focus-astral-die-per-force',
+    suite:  'foci-stack',
+    ...FOCI, method: 'weaponAstralDice',
+    was:    'a weapon focus adding one die per point of Force in astral combat; SR3 p.176: one per 2 points, round down',
+    impl:   force => Math.max(0, force | 0),
+  },
+  {
+    id:     'weapon-focus-astral-die-rounds-up',
+    suite:  'foci-stack',
+    ...FOCI, method: 'weaponAstralDice',
+    was:    'a weapon focus\'s astral dice rounded up; SR3 p.176: round down',
+    impl:   force => Math.ceil(Math.max(0, force | 0) / 2),
+  },
+  {
+    id:     'control-challenger-adds-charisma',
+    suite:  'foci-stack',
+    ...SCONTROL, method: 'pool',
+    was:    'the challenger adding Charisma dice to the control contest; SR3 p.189: only the spirit\'s summoner does',
+    impl:   ({ conjuring = 0, charisma = 0, focusDice = 0 } = {}) => conjuring + charisma + focusDice,
+  },
+  {
+    id:     'control-controller-lacks-charisma',
+    suite:  'foci-stack',
+    ...SCONTROL, method: 'pool',
+    was:    'the controller leaving Charisma out of the control contest; SR3 p.189: the summoner adds Charisma dice',
+    impl:   ({ conjuring = 0, focusDice = 0 } = {}) => conjuring + focusDice,
+  },
+  {
+    id:     'control-tie-takes-the-spirit',
+    suite:  'foci-stack',
+    ...SCONTROL, method: 'resolve',
+    was:    'a challenger who only equals the controller taking the spirit; SR3 p.189: control changes only with MORE successes',
+    impl:   ({ challenger = 0, controller = 0 } = {}, type = 'elemental') => challenger >= controller && challenger > 0
+      ? { kind: 'taken', services: challenger - controller, challengerDrain: true, controllerDrain: true, fate: '' }
+      : controller > challenger ? { kind: 'held', services: 0, challengerDrain: true, controllerDrain: false, fate: '' }
+        : { kind: 'neither', services: 0, challengerDrain: true, controllerDrain: true, fate: type === 'elemental' ? 'uncontrolled' : 'vanishes' },
+  },
+  {
+    id:     'control-services-not-net-successes',
+    suite:  'foci-stack',
+    ...SCONTROL, method: 'resolve',
+    was:    'the new master getting a service per success instead of per NET success (SR3 p.189)',
+    impl:   ({ challenger = 0, controller = 0 } = {}, type = 'elemental') => challenger > controller
+      ? { kind: 'taken', services: challenger, challengerDrain: true, controllerDrain: true, fate: '' }
+      : challenger === 0 && controller === 0 ? { kind: 'neither', services: 0, challengerDrain: true, controllerDrain: true, fate: type === 'elemental' ? 'uncontrolled' : 'vanishes' }
+        : controller > challenger ? { kind: 'held', services: 0, challengerDrain: true, controllerDrain: false, fate: '' }
+          : { kind: 'tie', services: 0, challengerDrain: false, controllerDrain: false, fate: '' },
+  },
+  {
+    id:     'control-no-success-spirit-stays-bound',
+    suite:  'foci-stack',
+    ...SCONTROL, method: 'resolve',
+    was:    'a contest nobody wins leaving the spirit controlled; SR3 p.189: an elemental is uncontrolled, a nature spirit vanishes',
+    impl:   ({ challenger = 0, controller = 0 } = {}) => challenger === 0 && controller === 0
+      ? { kind: 'held', services: 0, challengerDrain: true, controllerDrain: true, fate: '' }
+      : controller > challenger ? { kind: 'held', services: 0, challengerDrain: true, controllerDrain: false, fate: '' }
+        : challenger > controller ? { kind: 'taken', services: challenger - controller, challengerDrain: true, controllerDrain: true, fate: '' }
+          : { kind: 'tie', services: 0, challengerDrain: false, controllerDrain: false, fate: '' },
+  },
+  {
+    id:     'jacked-projection-ar-counts',
+    suite:  'rigger-projection',
+    ...RIGPROJ, method: 'deckerJacked',
+    was:    'AR or a terminal counted as jacked in; MitS p.31 means a datajack\'s immersion (VR)',
+    impl:   mode => !!String(mode ?? ''),
+  },
+  {
+    id:     'jacked-projection-offered-on-return',
+    suite:  'rigger-projection',
+    ...RIGPROJ, method: 'situation',
+    was:    'the Willpower (10) Test offered when a jacked-in projector RETURNS to the body, not only when going astral',
+    impl:   ({ matrixUserMode = '', riggedVehicles = [] } = {}) => (/^VR/i.test(matrixUserMode) || riggedVehicles.length) ? { decking: /^VR/i.test(matrixUserMode), rigging: riggedVehicles.length > 0, vehicles: riggedVehicles } : null,
+  },
+  {
+    id:     'jacked-projection-decker-loses-interface',
+    suite:  'rigger-projection',
+    ...RIGPROJ, method: 'losesInterface',
+    was:    'a decker (no rigger interface) told they lose control of one; MitS p.31 says it of a rigger',
+    impl:   (_sit, successes) => (successes | 0) >= 1,
+  },
+  {
+    id:     'jacked-projection-interface-kept',
+    suite:  'rigger-projection',
+    ...RIGPROJ, method: 'losesInterface',
+    was:    'a rigger who projects keeping control of the vehicle interface; MitS p.31: he loses it',
+    impl:   () => false,
+  },
+
+  {
+    id:     'weapon-focus-adds-force-when-inactive',
+    suite:  'foci-stack',
+    ...FOCI, method: 'weaponSkillDice',
+    was:    'a weapon focus adding its Force to the combat skill while it is not active; SR3 p.191: an ACTIVE weapon focus',
+    impl:   system => (system?.isFocus) ? Math.max(0, system.focusForce | 0) : 0,
+  },
+  {
+    id:     'weapon-focus-adds-nothing',
+    suite:  'foci-stack',
+    ...FOCI, method: 'weaponSkillDice',
+    was:    'a weapon focus never adding its Force to the combat skill (SR3 p.191)',
+    impl:   () => 0,
+  },
+  {
+    id:     'jacked-rigger-no-sensor-warning',
+    suite:  'rigger-projection',
+    ...RIGPROJ, method: 'interfaceWarning',
+    was:    'a jacked-in rigger casting or assensing with no word that the interface blocks it (MitS p.31)',
+    impl:   () => '',
+  },
+  {
+    id:     'stack-resists-with-lowest-force',
+    suite:  'foci-stack',
+    ...FOCI, method: 'highestForce',
+    was:    'a stacked focus resisting a spell with its weakest purpose; the maintainer ruled its HIGHEST Force (TODO 650)',
+    impl:   facets => Math.min(...(facets ?? []).map(f => f.force | 0)),
+  },
+  {
+    id:     'stack-resists-with-primary-force',
+    suite:  'foci-stack',
+    ...FOCI, method: 'resistForce',
+    was:    'a stacked focus resisting with the primary purpose\'s own Force instead of its highest (TODO 650)',
+    impl:   f => (!f || f.destroyed) ? 0 : Math.max(0, (f.force | 0) - Math.max(0, f.loss | 0)),
+  },
+  {
+    id:     'astral-attack-ignores-weapon-focus',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'attackDice',
+    was:    'an astral-object attack ignoring a weapon focus\'s dice; SR3 p.176: +1 die to Charisma per 2 Force',
+    impl:   ({ charisma = 0, spiritForce = 0 } = {}) => spiritForce > 0 ? spiritForce : Math.max(1, charisma),
+  },
+  {
+    id:     'astral-attack-spirit-rolls-charisma',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'attackDice',
+    was:    'a spirit attacking an astral object with Charisma; SR3 p.176: its Force',
+    impl:   ({ charisma = 0, weaponFocusForce = 0 } = {}) => Math.max(1, charisma + Math.floor(weaponFocusForce / 2)),
+  },
+  {
+    id:     'astral-attack-loser-keeps-the-hit',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'contest',
+    was:    'the object losing Force on its OWN win; SR3 p.176: the loser\'s rating drops',
+    impl:   ({ attacker = 0, object = 0, force = 0 } = {}) => attacker === object ? { winner: 'tie', net: 0, forceAfter: force, zero: false } : { winner: attacker > object ? 'attacker' : 'object', net: Math.abs(attacker - object), forceAfter: Math.max(0, force - Math.abs(attacker - object)), zero: force - Math.abs(attacker - object) <= 0 },
+  },
+  {
+    id:     'astral-attack-tie-hurts',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'contest',
+    was:    'a tie reducing the object\'s Force; SR3 p.176: only the winner\'s net successes count',
+    impl:   ({ attacker = 0, object = 0, force = 0 } = {}) => attacker >= object ? { winner: 'attacker', net: attacker - object, forceAfter: Math.max(0, force - (attacker - object) - 1), zero: false } : { winner: 'object', net: object - attacker, forceAfter: force, zero: false },
+  },
+  {
+    id:     'astral-destroy-tn-not-doubled',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'destroyTN',
+    was:    'the destruction test at the original Force, not twice it (SR3 p.176)',
+    impl:   f => Math.max(2, f | 0),
+  },
+  {
+    id:     'astral-destroy-needs-two',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'destroyed',
+    was:    'the destruction test wanting more than one success; SR3 p.176: only one is necessary',
+    impl:   s => (s | 0) >= 2,
+  },
+  {
+    id:     'astral-focus-karma-pool-forgets-force',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'focusKarmaPool',
+    was:    'a focus\'s Karma Pool without the + Force (a Power Focus 3 is 5 + 3 = 8)',
+    impl:   (b) => b | 0,
+  },
+  {
+    id:     'focus-attack-not-cumulative',
+    suite:  'foci-stack',
+    ...FOCI, method: 'reduced',
+    was:    'Force reductions on a focus replacing, not adding to, what it already lost; SR3 p.176: cumulative until it refreshes',
+    impl:   (f, net) => { const top = f.stackMax ?? f.force; const n = Math.min(top, Math.max(0, net | 0)); return { loss: n, newLoss: n, zero: top - n <= 0 }; },
   },
   {
     id:     'focus-unbonded-is-targetable',
