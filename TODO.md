@@ -369,24 +369,6 @@ shielding foci as items (p.45); great form spirit bonuses and watcher/ally exclu
 the barrier test on a quickened spell (p.83); Sacrificing (pp.133-134) as a technique; masking wards (p.89) and masking shown on
 assensing results; applying the casting's Centering successes to quickening's second Drain test (p.78); the 379 live pass (TESTING §138 — Foundry was not used when it was built).
 
-## 396. Giving up a geas for good (provisional number) — remainder of [#380](TODO-DONE.md#380)
-
-**Group:** 📕 Rules not implemented · **Systems:** adepts, magic
-
-**MitS p.33:** a character may choose to stop obeying their lost-Magic geasa (a magician all at once, an adept a geas
-at a time, voluntary ones never). The Magic or powers are gone for good, and they can never take another geas or
-initiate again. Today ✕ only deletes the record. Wanted: a button that records it and warns on a later initiation or
-new geas.
-
-## 397. The magician adept's Magical Power (provisional number) — remainder of [#380](TODO-DONE.md#380)
-
-**Group:** 📕 Rules not implemented · **Systems:** adepts, magic
-
-**MitS pp.22, 24:** Magical Power's level is the magician adept's effective Magic for Sorcery and Conjuring; Magic
-losses come off it first (at 0, Magical Skills are lost for good); a geas on it, broken, bars every Magical Skill
-(the sheet only notes this); a power focus adds Magic for Magical Skills only. None of the effective-Magic part is
-modelled (MitS p.23 has no text layer — read it as a page image).
-
 ## 399. The thesis ordeal's formula test — remainder of 381 (provisional number) — **filed 2026-12-13**
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
@@ -469,6 +451,16 @@ down one, the vehicle's resistance test; Clout's Stun lands on the vehicle's one
 SR3 p.150: passengers need the caster's line of sight (blown windows may give +4 Partial Cover), and a mana spell does not reach a
 rigger jacked in unless the caster can see them. None of it is asked or warned on a single-target cast. An area spell now reaches
 those aboard, but what cover the vehicle gives them (p.149 takes Body or Armor off an attack's Power) is left to the GM.
+
+## 418. Bonded power foci feed a magician adept's Magical Skill Magic (provisional number) — remainder of [#397](TODO-DONE.md#397) — **filed 2026-12-15**
+
+**Group:** 📕 Rules not implemented · **Systems:** adepts, magic
+
+**MitS p.24:** a bonded power focus's Magic Attribute Points add to a magician adept's effective Magic for Magical Skills only.
+#397 reads a typed number (`system.powerFocusMagic`, Magic tab) because foci are plain gear with no bonded flag. When TODO 369
+tracks bonded foci, derive it from the bonded Power Focus items' Force instead, and drop the typed box.
+
+### 🪄 Spells & drugs
 
 ## 600. Foci: Spell Defense and Dispelling dice, banishing and controlling, the MitS foci — remainder of [#369](TODO-DONE.md#369) (provisional number)
 

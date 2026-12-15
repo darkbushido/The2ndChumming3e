@@ -82,6 +82,11 @@ export async function run(t) {
   /* ── Power focus Magic: Drain Stun/Physical and the spirit ceiling only ───── */
   t.is('only working power foci add Magic', Foci.powerMagic([power, idle, live('S', 'spirit', 4)]), 3);
   t.is('two power foci add up', Foci.powerMagic([power, live('P2', 'power', 2)]), 5);
+  t.is('a typed power-focus number wins (the GM override)', Foci.powerFocusFor(2, [power]), 2);
+  t.is('no typed number: the bonded, active power foci feed it (TODO 418)', Foci.powerFocusFor(0, [power, idle]), 3);
+  t.is('neither: nothing', Foci.powerFocusFor(0, []), 0);
+  t.ok('an adept\'s skillValue is not counted twice', /skillValue != null\) return 0/.test(readFileSync(new URL('../scripts/SR3EFoci.js', import.meta.url), 'utf8')));
+  t.ok('prepareDerivedData feeds the adept from the foci', /Foci\.powerFocusFor\(sys\.powerFocusMagic/.test(readFileSync(new URL('../scripts/documents/SR3EActor.js', import.meta.url), 'utf8')));
   t.is('Drain Magic counts the power focus', Foci.drainMagic(4, 3), 7);
   t.is('the ceiling is twice Magic including the power focus', Foci.maxSpiritForce(4, 2), 12);
   t.is('…and twice Magic with none', Foci.maxSpiritForce(4), 8);

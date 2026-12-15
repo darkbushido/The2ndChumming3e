@@ -1,3 +1,4 @@
+import { MagicalPower } from './data/magical-power.mjs';
 import { SkillDescriptions } from './data/skill-descriptions.mjs';
 import { CharacterData, NpcData, VehicleData, ICData, HostData, AgentData, WardData } from './data/ActorDataModels.js';
 import {
@@ -609,6 +610,14 @@ Hooks.on('preCreateItem', (document, _data, options) => {
   if (ModRatings.inPack(document, options)) return;
   const name = ModRatings.syncName(document.name, ModRatings.levelValue(document), document.type);
   if (name !== document.name) document.updateSource({ name });
+});
+// Magical Power can never be regained once Magic loss took it to 0 (MitS p.22, TODO 397): said, never refused.
+Hooks.on('createItem', (document, _options, userId) => {
+  if (userId !== game.user?.id || !MagicalPower.isPower(document)) return;
+  const actor = document.parent;
+  if (actor?.documentName === 'Actor' && actor.system?.magicalPowerLost) {
+    ui.notifications.warn(`${actor.name}: ${MagicalPower.regainWarning(true)}`);
+  }
 });
 Hooks.on('preUpdateItem', (document, changes, options) => {
   if (ModRatings.inPack(document, options)) return;

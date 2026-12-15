@@ -27,7 +27,11 @@ export const SR3EFoci = {
   },
 
   /** The Force a working power focus adds to Magic (Drain Stun/Physical, spirit ceiling only). */
-  powerMagic(actor) { return Foci.powerMagic(SR3EFoci.list(actor)); },
+  powerMagic(actor) {
+    // A magician adept's focus is already inside `skillValue` (TODO 418) — adding it again would count it twice.
+    if (actor.system?.attributes?.magic?.skillValue != null) return 0;
+    return Foci.powerMagic(SR3EFoci.list(actor));
+  },
 
   /** What kind of Drain test a drain payload is, for the focus prompt. */
   drainTest(payload = {}) {

@@ -312,5 +312,6 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   on the Magic tab lists spirits (flags `conjurerRef`) with a Services window — Aid Sorcery (flag `aidSorcery` on the recipient, offered at the Sorcery cast),
   Aid Study (spell flag `aidStudy`, a box in Learn a spell), Spell Sustaining (`sustainedSpells[].spiritHeld`), Physical, Remote, hand-over. ⚠ A service never
   deletes the spirit. Lodge/library/circle are gear items named for them with a rating.
-- Not built (TODO 392-397, 399, 400): giving up a geas, Magical Power; thesis test, astral-quest learning; finding a group, resources, patrons.
+- Giving up a geas and the magician adept's Magical Power (TODO 396, 397): see `adept-powers.md`. Spell Pool, Drain's Physical test and conjuring read `SR3EActor.skillMagic`, not `magicAttribute`.
+- Not built (TODO 392-395, 399, 400): thesis test, astral-quest learning; finding a group, resources, patrons.
 

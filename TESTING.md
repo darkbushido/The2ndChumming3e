@@ -4738,7 +4738,20 @@ Setup: a mage with Powerbolt (Physical), Manaball and Powerball (area), Flamethr
 - [ ] With Spell Defense on the car, roll it: the successes come off before the vehicle's buttons.
 
 
-## 155. 🔮 Foci as items — dice, Magic and sustaining (TODO 369 part 1 — SR3 pp.189-191, p.305; **full Foundry restart** — the gear model gained fields; reload all clients)
+## 155. 🔮 Giving up a geas for good; the magician adept's Magical Power (TODO 396, 397 — MitS pp.22, 24, 33; full Foundry restart for the data model, reload all clients; GM)
+Setup: a magician (Magic 5, Willpower 5) with two lost-Magic geasa and one ordeal geas; an adept with Combat Sense, Killing Hands and a loss geas on one of them; a magician adept (Magic 6, Intelligence 5, Willpower 4) with Magical Power 2. MitS p.23 is a full-page picture — the rules are on pp.22 and 24.
+- [ ] Magician: the Magic tab shows **Give up all geasa for good…** only while a geas that can go exists. Confirm: both lost-Magic geasa go at once, the ordeal geas stays, the sheet shows "⛔ Gave up a geas", a chat line is posted, Magic loses the offset.
+- [ ] Afterwards ✦ Initiate opens a confirm warning ("may never initiate") — Yes carries on, No stops; ⬇ Lose a Magic point with "take a geas" ticked warns the same way. Nothing is refused.
+- [ ] Adept: a **Give up…** button shows on the lost-Magic geas row only (none on a voluntary or an ordeal geas). Confirm: the geas row reads "given up for good", the powers under it are off and stay off (the broken tick is locked on), the other geas is untouched, the geas-given-up block appears.
+- [ ] A voluntary geas on a power (⛓): no Give up button; ✕ still offers a "remove anyway" correction.
+- [ ] ⛓ → New voluntary geas after giving one up: the warn confirm appears.
+- [ ] Magician adept: the Magic tab shows "Magic for Sorcery and Conjuring: 2 = Magical Power 2". Cast a Force 3 spell: the Drain card says Force 3 > Magic 2 — Physical. Spell Pool = ⌊(INT 5 + WIL 4 + 2) ÷ 3⌋ = 3. The adept powers still read Magic 6.
+- [ ] Type 2 in **Power focus Magic**: the line reads "= Magical Power 2 + power focus 2" (4); Spell Pool and the Drain line follow; the adept's own Magic stays 6.
+- [ ] Put a geas on Magical Power (⛓) and tick it broken: the line turns red ("no Magical Skill may be used"), Magic for the skills is 0, and a Sorcery or Conjuring roll posts a warning (it still rolls — nothing is refused).
+- [ ] ⬇ Lose a Magic point (magician adept): the dialog offers "Take the point off Magical Power (2 → 1)". Confirm: Magic 6 → 5, Magical Power level 1, the skills' Magic reads 1. Again at level 1: the label warns it is for good; confirm → Magical Power is removed, Magic for the skills reads 0, "Magical Skills lost for good" is on the sheet.
+- [ ] Drag Magical Power back on after that: a warn notification says it can never be regained (the item is still added).
+
+## 156. 🔮 Foci as items — dice, Magic and sustaining (TODO 369 part 1 — SR3 pp.189-191, p.305; **full Foundry restart** — the gear model gained fields; reload all clients)
 Setup: a mage (Magic 5, Intelligence 4, Sorcery, Conjuring, a Fireball and a Heal spell, in combat) and a second character to target. Join as the mage's player.
 - [ ] Magic tab → **Foci** block shows "0 / 4 active (Intelligence)". **+ Add a focus**: a Specific Spell Focus, Force 3, serves "Fireball". The note shows the book price (135,000¥), availability 4/48 hrs, Legality 5P-T and 3 Karma to bond; nothing is charged. A gear item appears in the list and opens with the focus fields (kind, Force, serves, active, dice spent).
 - [ ] Tick **active** before bonding: the line reads "not bonded — bond it with Karma first" and a warning appears. Cast Fireball: no focus prompt (nothing adds dice).
@@ -4752,7 +4765,7 @@ Setup: a mage (Magic 5, Intelligence 4, Sorcery, Conjuring, a Fireball and a Hea
 - [ ] **Sustaining Focus** Force 4 "Armor": sustain Armor Force 4 and tick *focus* — no warning, no TN cost. Tick it on Heal, or a Force 5 spell: the warning names the reason, the tick still stands.
 - [ ] A secret (GM-rolled) Sorcery cast skips the focus prompt.
 
-## 156. 🕯 Ritual sorcery — the team, the link, the sending and the Drain (TODO 369 part 2 — MitS pp.34-38, p.169; reload all clients)
+## 157. 🕯 Ritual sorcery — the team, the link, the sending and the Drain (TODO 369 part 2 — MitS pp.34-38, p.169; reload all clients)
 Setup: three mages (Sorcery 5, 4 and 6, the same Fireball-class spell known at Force 4 — give one a Heal-only list to see the warning), the lead with a hermetic circle (gear item named "Hermetic Circle", rating 4), a target NPC. The leader's player runs it; the others' players click only their own Drain buttons.
 - [ ] Leader's Magic tab → **🕯 Ritual sorcery**. Pick a Combat spell, Force 4, tick the two others (one as the spotter). The summary reads Ritual Pool 9 (the spotter adds none), team 3 of 4, Sending TN 6, and the materials (4,000¥, Legality 8P-T), nothing charged.
 - [ ] Untick the circle's rating (or pick Force 5): ⚠ the circle is rating 4, the Force 5. A mage who does not know the spell is named. An Elemental spell is not in the list.
@@ -4763,7 +4776,7 @@ Setup: three mages (Sorcery 5, 4 and 6, the same Fireball-class spell known at F
 - [ ] Each member's player clicks their own ⚡ Resist Drain; the normal Drain card opens with the pool share; another player's button is greyed. Physical Drain when the Force is above that member's Magic.
 - [ ] Reload mid-ritual and click the next step on the old card: it still works (the state rides in the button).
 
-## 157. 🌀 Conjuring extras — elemental services, library, circle, materials (TODO 369 part 3 — SR3 pp.166-167, 184-188; MitS p.169; **full Foundry restart** — sustained-spell entries gained a field; reload all clients)
+## 158. 🌀 Conjuring extras — elemental services, library, circle, materials (TODO 369 part 3 — SR3 pp.166-167, 184-188; MitS p.169; **full Foundry restart** — sustained-spell entries gained a field; reload all clients)
 Setup: a mage (Conjuring 5, Charisma 5, Magic 6, Sorcery, a Combat spell and a Manipulation spell). Join as the mage's player.
 - [ ] Magic tab → **Spirits and places** → *+ Add a lodge, library or circle*: add a Conjuring library rating 4 (the note reads 16,000¥, rented 400¥ an hour), a circle "(fire)" rating 4 (16¥, 4 hours, 4 m; permanent: 1,600¥ and 4 days) and a lodge (500¥ a Force). Each becomes a gear item with that rating; nothing is charged.
 - [ ] **Summon** a Fire Elemental at Force 4: a line under the dialog reads materials 4,000¥ (4/24 hrs), 4 hours, "rises from a bonfire…", and no warnings. Force 5: "library of rating 5; the sheet has 4" and a circle warning. A Water Elemental: "the sheet's circles are not for water". A nature spirit shows none of it. With Charisma-many elementals bound, ⚠ release one first. Nothing is refused.

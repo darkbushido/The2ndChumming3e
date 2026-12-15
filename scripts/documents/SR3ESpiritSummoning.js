@@ -95,7 +95,7 @@ export class SR3ESpiritSummoning {
     // "Force is greater than the summoner's Magic Attribute" — the EFFECTIVE rating (F5; it read `base`).
     // A working power focus adds its Force to Magic for Drain Stun/Physical and the spirit ceiling (SR3 p.190, TODO 369).
     const powerMagic     = game.sr3e.SR3EFoci.powerMagic(conjurer);
-    const magicBase      = (conjurer.system?.attributes?.magic?.value ?? conjurer.system?.attributes?.magic?.base ?? 0) + powerMagic;
+    const magicBase      = game.sr3e.SR3EActor.skillMagic(conjurer.system?.attributes) + powerMagic;   // a magician adept's is Magical Power's level (TODO 397); powerMagic is 0 there, its focus already in
     // Drain's level (Force vs Charisma) and its resistance read the same, EFFECTIVE Charisma — the
     // Drain card resists with `drainResistRating`, which reads `value` first.
     const charisma       = conjurer.system?.attributes?.charisma?.value ?? conjurer.system?.attributes?.charisma?.base ?? 1;

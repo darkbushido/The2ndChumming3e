@@ -11,6 +11,8 @@ import { Centering, NOTES, knows } from './data/metamagic.mjs';
 import { SR3EMagicGroups, groupList, recordBreach } from './SR3EMagicGroups.js';
 import { actorRef } from './data/actor-ref.mjs';
 import { AdeptGeasa } from './data/adept-geasa.mjs';
+import { GeasSurrender } from './data/geas-surrender.mjs';
+import { MagicalPower } from './data/magical-power.mjs';
 import { SR3EInitiationTests } from './SR3EInitiationTests.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -34,13 +36,87 @@ export const SR3EInitiation = {
       return `
       <div style="display:flex;gap:6px;align-items:center;font-size:12px;padding:2px 0">
         <label style="display:flex;gap:4px;align-items:center" title="Tick when this geas is broken: the powers under it stop working (MitS p.33). No TN penalty.">
-          <input type="checkbox" data-sr-init="togglePowerGeas" data-geas-id="${esc(g.id)}" ${g.broken ? 'checked' : ''}/> broken
+          <input type="checkbox" data-sr-init="togglePowerGeas" data-geas-id="${esc(g.id)}" ${g.broken || g.givenUp ? 'checked' : ''} ${g.givenUp ? 'disabled' : ''}/> broken
         </label>
         <strong>${esc(Geasa.label(g.kind))}</strong>
-        <span style="color:var(--sr-muted);flex:1">${esc(g.note)} — ${under.length ? esc(under.join(', ')) : 'no power yet (⛓ on a power)'} <em>(${source[g.source] ?? esc(g.source)})</em></span>
-        <a data-sr-init="removePowerGeas" data-geas-id="${esc(g.id)}" title="Remove this geas">✕</a>
+        <span style="color:var(--sr-muted);flex:1">${esc(g.note)} — ${under.length ? esc(under.join(', ')) : 'no power yet (⛓ on a power)'} <em>(${g.givenUp ? 'given up for good — those powers are off (MitS p.33)' : (source[g.source] ?? esc(g.source))})</em></span>
+        ${GeasSurrender.canGiveUp(g) && !g.givenUp ? `<button type="button" data-sr-init="giveUpPowerGeas" data-geas-id="${esc(g.id)}" title="Stop obeying this geas for good: its powers are lost with the Magic it offset, and no new geas or initiation after (MitS p.33)">Give up…</button>` : ''}
+        <a data-sr-init="removePowerGeas" data-geas-id="${esc(g.id)}" title="Remove this geas (a correction — the record only)">✕</a>
       </div>`;
     }).join('');
+  },
+
+  /** A magician adept's Magical Power line: what Sorcery and Conjuring run on, the power focus box (MitS pp.22, 24). */
+  magicalPowerHtml(actor) {
+    const sys = actor.system;
+    if ((sys.magicType ?? '') !== 'Adept') return '';
+    const mp = MagicalPower.find(actor.items);
+    if (!mp && !sys.magicalPowerLost) return '';
+    const off = !!mp && AdeptGeasa.powerOff(mp.system, sys.powerGeasa);
+    const lost = !!sys.magicalPowerLost && !mp;
+    const bad = !!MagicalPower.barredWhy({ off, lost });
+    return `
+        <div style="font-size:12px;margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="${bad ? 'sr-alert sr-alert--danger' : ''}" style="${bad ? 'padding:0 6px' : 'color:var(--sr-muted)'}">${esc(MagicalPower.note({ level: MagicalPower.level(mp), off, lost, focus: sys.powerFocusMagic }))}</span>
+          <label title="Magic Attribute Points from a bonded power focus. They add to Magical Skills only, never to adept powers, and give no Power Points (MitS p.24)">
+            Power focus Magic <input type="number" min="0" step="1" style="width:44px" data-sr-init="powerFocusMagic" value="${sys.powerFocusMagic ?? 0}"/></label>
+        </div>`;
+  },
+
+  /** Asked before a new geas or an initiation once a geas was given up — a warning, never a refusal (MitS p.33). */
+  async warnClosed(actor, what) {
+    const msg = GeasSurrender.warning(actor.system, what);
+    if (!msg) return true;
+    return !!await foundry.applications.api.DialogV2.confirm({ window: { title: 'Geas given up' }, content: `<p>${esc(msg)}</p>` });
+  },
+
+  /** A line in the chat and the date, for a geas given up. */
+  _stamp() { return new Date().toISOString().slice(0, 10); },
+
+  /** A magician gives up ALL the geasa that stand for lost Magic, at once and for good (MitS p.33). */
+  async giveUpAll(actor) {
+    const sys = actor.system;
+    const gone = GeasSurrender.allAtOnce(Geasa.list(sys.geasa));
+    if (!gone.length) { ui.notifications.warn(`${actor.name} holds no geas that can be given up (voluntary and ordeal ones never can — MitS pp.33, 60).`); return; }
+    const kept = Geasa.list(sys.geasa).filter(g => !gone.includes(g));
+    const ok = await foundry.applications.api.DialogV2.confirm({
+      window: { title: 'Give up all geasa' },
+      content: `<p>MitS p.33: giving up geasa is for good. ${esc(actor.name)} may no longer work magic as if they still had the Magic Points
+        the geasa offset (${gone.length} point${gone.length === 1 ? '' : 's'} — gone), and may <strong>never take another geas or initiate</strong>.
+        It starts them on the path to burnout (p.30). All of them go at once.${kept.length ? ` (${kept.length} ordeal geas${kept.length === 1 ? '' : 'a'} cannot be given up and stay.)` : ''}</p>
+        <p>Give up: ${esc(gone.map(g => `${Geasa.label(g.kind)}${g.note ? ` (${g.note})` : ''}`).join(', '))}.</p>`,
+    });
+    if (!ok) return;
+    const when = SR3EInitiation._stamp();
+    await actor.update({
+      'system.geasa': kept, 'system.geasClosed': true,
+      'system.geasaGivenUp': [...(sys.geasaGivenUp ?? []), ...gone.map(g => GeasSurrender.record(g, 'magician', [], when))],
+    });
+    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(actor.name)} gave up ${gone.length} geas${gone.length === 1 ? '' : 'a'} for good: the Magic is gone, no new geas, no more initiating (MitS p.33).</p>` });
+  },
+
+  /** An adept gives up ONE geas for good: the powers under it stop for good (MitS p.33). */
+  async giveUpPowerGeas(actor, id) {
+    const sys = actor.system;
+    const g = AdeptGeasa.find(sys.powerGeasa, id);
+    if (!g) return;
+    if (!GeasSurrender.canGiveUp(g)) { ui.notifications.warn(GeasSurrender.whyNot(g)); return; }
+    const under = [...actor.items].filter(i => i.type === 'adeptpower' && i.system.geasId === id);
+    const mpUnder = under.some(p => MagicalPower.isPower(p));
+    const ok = await foundry.applications.api.DialogV2.confirm({
+      window: { title: 'Give up this geas' },
+      content: `<p>MitS p.33: giving up a geas is for good. ${esc(actor.name)} may no longer use ${under.length ? esc(under.map(p => p.name).join(', ')) : 'the powers under it'},
+        the lost Magic is truly gone, and they may <strong>never take another geas or initiate</strong>. It starts them on the path to burnout (p.30).</p>
+        ${mpUnder ? '<p class="sr-alert sr-alert--danger">Magical Power is under it: no Magical Skill may ever be used again (MitS p.24).</p>' : ''}`,
+    });
+    if (!ok) return;
+    const when = SR3EInitiation._stamp();
+    await actor.update({
+      'system.powerGeasa': AdeptGeasa.list(sys.powerGeasa).map(x => x.id === id ? { ...x, givenUp: true, broken: true } : x),
+      'system.geasClosed': true,
+      'system.geasaGivenUp': [...(sys.geasaGivenUp ?? []), GeasSurrender.record(g, 'adept', under.map(p => p.name), when)],
+    });
+    ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${esc(actor.name)} gave up a ${esc(Geasa.label(g.kind))} geas for good: ${under.length ? esc(under.map(p => p.name).join(', ')) : 'its powers'} off for good, no new geas, no more initiating (MitS p.33).</p>` });
   },
 
   /** The Magic-tab block: grade, geasa, techniques, and the buttons. */
@@ -82,6 +158,10 @@ export const SR3EInitiation = {
           ${broken ? `<span class="sr-alert sr-alert--danger" style="padding:0 6px">⚠ broken: Magic −${Geasa.magicLostToBreak(geasa, magic)}, Magical Skill Tests +${Geasa.skillTN(geasa)} TN</span>` : ''}
           ${(sys.attributes?.magic?.base ?? 0) > 0 && geasa.length ? `<span style="color:var(--sr-muted)"> — kept geasa add ${Geasa.magicBonus(geasa, magic)} to Magic</span>` : ''}</div>
         ${geasRows}${powerRows}${geasRows || powerRows ? '' : '<div style="font-size:12px;color:var(--sr-dim)">No geasa.</div>'}
+        ${!isAdept && GeasSurrender.allAtOnce(geasa).length ? `<button type="button" data-sr-init="giveUpAll" title="Stop obeying ALL your lost-Magic geasa at once, for good (MitS p.33)">Give up all geasa for good…</button>` : ''}
+        ${GeasSurrender.closed(sys) ? `<div class="sr-alert sr-alert--warn" style="font-size:12px;margin-top:4px">⛔ Gave up a geas (MitS p.33): no new geas, no more initiating — on the road to burnout (p.30). ${
+          (sys.geasaGivenUp ?? []).map(x => esc(`${Geasa.label(x.kind)}${x.note ? ` (${x.note})` : ''}${x.when ? `, ${x.when}` : ''}`)).join('; ')}</div>` : ''}
+        ${SR3EInitiation.magicalPowerHtml(actor)}
         <div style="font-size:12px;margin-top:6px">Metamagic: ${techRows || '<span style="color:var(--sr-dim)">none learned</span>'}</div>
         ${SR3EInitiation.techniquesHtml(known)}
         ${(sys.signatureFailures ?? 0) ? `<div style="font-size:12px;color:var(--sr-muted)">Astral signature attempts failed: ${sys.signatureFailures} (next TN +${sys.signatureFailures})</div>` : ''}
@@ -162,6 +242,10 @@ export const SR3EInitiation = {
     on('[data-sr-init="cleanse"]', () => game.sr3e.SR3EMetamagic.openCleanse(actor));
     on('[data-sr-init="divine"]', () => game.sr3e.SR3EMetamagic.openDivine(actor));
     on('[data-sr-init="pierce"]', () => game.sr3e.SR3EMetamagic.openPierce());
+    on('[data-sr-init="giveUpAll"]', () => SR3EInitiation.giveUpAll(actor));
+    on('[data-sr-init="giveUpPowerGeas"]', el => SR3EInitiation.giveUpPowerGeas(actor, el.dataset.geasId));
+    root.querySelectorAll('input[data-sr-init="powerFocusMagic"]').forEach(el =>
+      el.addEventListener('change', () => actor.update({ 'system.powerFocusMagic': Math.max(0, Math.trunc(Number(el.value) || 0)) })));
     on('[data-sr-init="removeGeas"]', el => SR3EInitiation.removeGeas(actor, el.dataset.geasId));
     on('[data-sr-init="removeTechnique"]', el => SR3EInitiation.removeTechnique(actor, Number(el.dataset.index)));
     on('[data-sr-init="geasPower"]', el => SR3EInitiation.geasPower(actor, el.dataset.itemId));
@@ -231,6 +315,7 @@ export const SR3EInitiation = {
       ],
     });
     if (!r) return;
+    if (r.pick.startsWith('new:') && !await SR3EInitiation.warnClosed(actor, 'geas')) return;
     let list = geasa;
     let id = r.pick;
     if (r.pick.startsWith('new:')) {
@@ -253,12 +338,17 @@ export const SR3EInitiation = {
     const room = base - 1 > 0 && AdeptGeasa.room(sys, sys.attributes?.willpower?.base ?? 0);
     const free = [...actor.items].filter(i => i.type === 'adeptpower' && !AdeptGeasa.find(geasa, i.system.geasId));
     const mage = SR3EInitiation.kind(actor) === 'magicianAdept';
+    const mp = mage ? MagicalPower.find(actor.items) : null;
+    const mpLevel = MagicalPower.level(mp);
     let r = null;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${actor.name} — Lose a Magic point` },
       content: `<p style="font-size:12px">Magic ${base} → ${base - 1}. The adept gives up 1 Power Point of powers (SR3 p.168),
           unless the GM puts a geas on 1 point worth of them (MitS p.33). The geas is chosen now or never.</p>
-        ${mage ? '<p class="sr-alert sr-alert--warn">Magician adept: losses come off Magical Power before any other power (MitS p.22).</p>' : ''}
+        ${mp ? `<label style="display:block;margin:6px 0"><input type="checkbox" id="mp-take" checked/> Take the point off Magical Power
+          (level ${mpLevel} → ${mpLevel - 1}) before any other power (MitS p.22)${mpLevel <= 1 ? ' — <strong>at 0 the Magical Skills are lost for good, and Magical Power can never be regained</strong>' : ''}.
+          Not taken when a geas on powers (below) keeps the point instead.</label>` : ''}
+        ${GeasSurrender.closed(sys) ? `<p class="sr-alert sr-alert--warn">${esc(GeasSurrender.warning(sys, 'geas'))}</p>` : ''}
         <label style="display:block;margin:6px 0"><input type="checkbox" id="geas-take" ${room ? 'checked' : 'disabled'}/> Geas powers for this point${room ? '' : ' (not possible: at the Willpower limit, or Magic would reach 0)'}</label>
         <div style="max-height:160px;overflow:auto">${free.map(p => `
           <label style="display:block;font-size:12px"><input type="checkbox" class="geas-power" value="${p.id}" data-cost="${AdeptGeasa.baseCost(p.system)}"/>
@@ -271,7 +361,8 @@ export const SR3EInitiation = {
           const el = d.element;
           r = { take: !!el.querySelector('#geas-take')?.checked, kind: el.querySelector('#geas-kind')?.value,
                 note: el.querySelector('#geas-note')?.value ?? '',
-                ids: [...el.querySelectorAll('.geas-power:checked')].map(x => x.value) };
+                ids: [...el.querySelectorAll('.geas-power:checked')].map(x => x.value),
+                mp: !!el.querySelector('#mp-take')?.checked };
         } },
         { label: 'Cancel', action: 'cancel' },
       ],
@@ -285,14 +376,28 @@ export const SR3EInitiation = {
       },
     });
     if (!r) return;
+    if (r.take && room && !await SR3EInitiation.warnClosed(actor, 'geas')) return;
     let note = `Magic ${base} → ${base - 1}`;
     const update = { 'system.attributes.magic.base': base - 1 };
-    if (r.take && room) {
+    const geased = r.take && room;
+    if (geased) {
       const g = AdeptGeasa.make(r.kind, r.note, 'loss');
       update['system.powerGeasa'] = [...geasa, g];
       if (r.ids.length) await actor.updateEmbeddedDocuments('Item', r.ids.map(id => ({ _id: id, 'system.geasId': g.id })));
       note += `, took a ${Geasa.label(r.kind)} geas on ${r.ids.map(id => actor.items.get(id)?.name).filter(Boolean).join(', ') || 'no power yet'}`;
-    } else {
+    }
+    // A magician adept's point comes off Magical Power first, unless the geas keeps it (MitS pp.22, 33).
+    if (mp && r.mp && !(geased && r.ids.length)) {
+      const out = MagicalPower.loss(mpLevel, 1);
+      if (out.lost) {
+        await mp.delete();
+        update['system.magicalPowerLost'] = true;
+        note += ', Magical Power gone: the Magical Skills are lost for good (MitS p.22)';
+      } else {
+        await mp.update({ 'system.level': out.level });
+        note += `, Magical Power ${mpLevel} → ${out.level}`;
+      }
+    } else if (!geased) {
       note += ', and 1 Power Point of powers is given up (remove them from the sheet)';
     }
     await actor.update(update);
@@ -343,6 +448,7 @@ export const SR3EInitiation = {
       },
     });
     if (!result) return;
+    if (result.take && room && !await SR3EInitiation.warnClosed(actor, 'geas')) return;
     const update = { 'system.attributes.magic.base': base - 1 };
     let note = `Magic ${base} → ${base - 1}`;
     if (result.take && room && (base - 1) > 0) {
@@ -360,6 +466,7 @@ export const SR3EInitiation = {
     if (!game.sr3e.SR3EActor.hasGoodKarma(actor)) { ui.notifications.warn(`${actor.name} carries no Good Karma (NPCs don't).`); return; }
     const base = sys.attributes?.magic?.base ?? 0;
     if (!Initiation.canInitiate(base)) { ui.notifications.warn(`${actor.name} isn't Awakened — only magicians, aspected magicians and adepts initiate (MitS p.57).`); return; }
+    if (!await SR3EInitiation.warnClosed(actor, 'initiate')) return;
     const kind = SR3EInitiation.kind(actor);
     const adept = kind === 'adept' || kind === 'magicianAdept';
     const grade = sys.initiateGrade ?? 0;
@@ -372,7 +479,7 @@ export const SR3EInitiation = {
       ...(kind === 'adept' && knows(known, 'centering') ? [{ key: 'centering:special', label: 'Centering: a special skill (name it in the note)', page: 74 }] : [])];
     // Magician geasa, plus an adept's lost-point geasa on powers (voluntary and ordeal ones never come off).
     const shedable = [...geasa.filter(g => g.source !== 'ordeal'),
-      ...(adept ? AdeptGeasa.list(sys.powerGeasa).filter(g => g.source === 'loss') : [])];
+      ...(adept ? AdeptGeasa.list(sys.powerGeasa).filter(g => g.source === 'loss' && !g.givenUp) : [])];
     const failures = sys.signatureFailures ?? 0;
     const opt = (v, l, dis = false) => `<option value="${v}" ${dis ? 'disabled' : ''}>${l}</option>`;
     const ref = actorRef(actor);

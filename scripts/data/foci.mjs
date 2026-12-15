@@ -169,6 +169,9 @@ export const Foci = {
    */
   powerMagic: foci => (foci ?? []).filter(f => f?.kind === 'power' && Foci.working(f)).reduce((s, f) => s + int(f.force), 0),
 
+  /** A magician adept's power-focus Magic for Magical Skills (MitS p.24, TODO 418): the typed number is the GM's override; else the bonded, active power foci. */
+  powerFocusFor: (typed, foci) => (int(typed) > 0 ? int(typed) : Foci.powerMagic(foci)),
+
   /** The largest spirit Force that can be summoned: twice Magic (p.188), with a power focus's Force in Magic. */
   maxSpiritForce: (magic, powerMagic = 0) => 2 * (Math.max(0, int(magic)) + Math.max(0, int(powerMagic))),
 
