@@ -110,7 +110,7 @@ Sheet shows available / total.
    `SR3EItem.spellAreaRadius`, SR3 p.181 (TODO 171).
 2. Targeting — **Single**: target dialog. **AoE**: `_placeBlastTemplate` → `_actorsInRadius` auto-picks every
    live actor, vehicles included, **including the caster** (*"friend and foe alike (including the caster)"*, SR3 p.181; no
-   scatter/falloff), then `VehicleSpell.areaTargets` sorts out vehicles (p.150, below); purple Region marker (`_drawBlastArea`) with
+   scatter/falloff), then `VehicleSpell.areaTargets` sorts out vehicles (SR3 p.150, below); purple Region marker (`_drawBlastArea`) with
    🧹. Off-canvas → `_promptTargetsMulti`. Empty area still casts (Drain applies).
 3. Spell Pool dialog — ⚠ **capped at the Sorcery dice rolled** (after the Spellcasting spec and withheld area dice):
    *"No more Spell Pool dice can be added to the test than the Sorcery dice allocated"* (SR3 p.182). `SpellPoolCap`
@@ -175,7 +175,7 @@ subtypes (`Control` / `Elemental` / `Telekinetic` / `Transformation`).
 
 **Spells on vehicles** · *SR3 p.150* (TODO 238, 406, 407; `scripts/data/vehicle-spell.mjs`, `tests/spell-gaps.test.mjs`).
 - **Cast TN** = Object Resistance **8 + Body + ½ Armor** (round down, mods included) for any code that reads the target
-  (`W B I Q`, blank, `OR`, `10-E`, `ATT`, `REA`); Force ≥ half of it, rounded down (p.182, warned). A fixed number stays
+  (`W B I Q`, blank, `OR`, `10-E`, `ATT`, `REA`); Force ≥ half of it, rounded down (SR3 p.182, warned). A fixed number stays
   as printed: an **elemental manipulation is a Ranged Attack at its usual 4**, no Body or Armor (the maintainer, 2026-12-14).
 - **Mana spells do nothing to a vehicle** — warned on a single target; an area mana spell drops vehicles from its targets
   (and says so), and reaches nobody through them.
@@ -184,7 +184,7 @@ subtypes (`Control` / `Elemental` / `Telekinetic` / `Transformation`).
 - **Elemental against a vehicle** is a normal weapon (the maintainer's ruling: the weapon path in full): `elementalHit`
   (the blast's `Rocket.targetCode`) halves Power and drops a Level before staging — Light has no effect — then full
   Armor (⚠ **not** halved as against a person; `halvesImpact`), hardened deflection, and the vehicle's Damage
-  Resistance Test on the ordinary soak card (p.149).
+  Resistance Test on the ordinary soak card (SR3 p.149).
 
 **Spell Defense: vehicles and wards** (TODO 386). A vehicle can be a subject, and the defense dice are its only
 resistance (SR3 p.150): a **Combat** spell on a vehicle skips the Resist card — `_vehicleSpellHit` stages the net
