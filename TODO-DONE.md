@@ -11635,6 +11635,16 @@ to them. The maintainer's ruling.
 **Ruling (the maintainer, 2026-12-15):** both take the **elemental path** against a vehicle — Power halved, Damage Level
 down one, the vehicle's resistance test; Clout's Stun lands on the vehicle's one damage track as Physical.
 
+## 417. ✅ Spells against characters inside a vehicle (provisional number) — **found in TODO 406** `c41584d5`
+
+**Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
+
+SR3 p.150: passengers need the caster's line of sight (blown windows may give +4 Partial Cover), and a mana spell does not reach a
+rigger jacked in unless the caster can see them. None of it is asked or warned on a single-target cast. An area spell now reaches
+those aboard, but what cover the vehicle gives them (p.149 takes Body or Armor off an attack's Power) is left to the GM.
+
+**Built (TESTING §165):** `VehicleSpell.vehicleOf/sightOutcome/coverNote`; the cast asks about sight (+4 Partial Cover, warned never refused, a mana spell vs an unseen jacked-in rigger), and an area spell states p.149's cover on the card and in the GM's TN window, never applied.
+
 ## 418. ✅ 2466f1d2 Bonded power foci feed a magician adept's Magical Skill Magic — remainder of [#397](#397) — **filed 2026-12-15**
 
 **Group:** 📕 Rules not implemented · **Systems:** adepts, magic
@@ -11658,3 +11668,14 @@ destroys the enchantment, L/M/S take 1 Force back after a Combat Turn. `AstralOb
 resolves it for a `focus` target. Missing: foci are plain gear with no bonded flag and spell targets are actors, so a focus cannot be
 picked. Build it with the bonded-foci tracking of TODO 369: a target row per bonded focus, its bonder as the defender, Force damage
 kept on the item. Circles and lodges (p.176) stay unmodelled as barriers.
+
+## 424. ✅ Astral-combat disruption and the other Magic Loss triggers are not detected `c41584d5` (provisional number) — remainder of [#236](#236) — **filed 2026-12-15**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**SR3 p.176:** an astral form that takes Deadly Stun is disrupted and must check for Magic Loss. The check is offered only on the
+banishing card (the banisher's Magic at 0), the monthly drug test at Body 1, and the Magic tab's 🎲 *Magic Loss check…* card; astral combat
+damage has no hook that notices Deadly Stun. Also not triggered: a stimpatch day's Magic Test (MitS p.30 — the card is
+offered by hand), a rigger's jacked-in projection (MitS), and an astral quest's failure (MitS).
+
+**Built (TESTING §164):** Deadly Stun to a projector offers the check on the astral and spell result cards (p.176); 🧪 Stimpatch day… (MitS **p.31** — the old cites said p.30); an astral-quest trigger (MitS p.93). The book names **no** check for projecting while jacked in — filed as TODO 426.

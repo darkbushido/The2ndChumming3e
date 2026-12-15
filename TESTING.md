@@ -4836,3 +4836,20 @@ Setup: a mage (the bonder) with a **Power Focus 4**, bonded and active, on their
 - [ ] Next Combat Turn (start of the next round, in the tracker): the lost Force comes back by itself; a focus hit that same turn does not.
 - [ ] Everything resisted away: "holds — no damage gets through".
 - [ ] Circles and lodges are not modelled as barriers (filed).
+
+## 164. 🎲 Magic Loss: disruption in astral combat, a stimpatch day, an astral quest (TODO 424 — SR3 p.176; MitS pp.31, 93; reload all clients)
+Setup: an Awakened projector (Magic 4) in astral mode and a second astral being to fight; a mage with a Manabolt; a character with Magic 4.
+- [ ] Astral combat: win by enough to stage Deadly Stun (e.g. a spirit's Force-heavy attack; or hand-edit the damage code to 8D). On the projector's **Resist Damage (Astral)** result card, when the soak leaves **Deadly Stun**: the card shows "astral form … disrupted … must immediately check for Magic Loss (SR3 p.176)" and the **🎲 Magic Loss check — disrupted in astral combat** button, under the Assign button. Only that player (or the GM) can click it; nothing is rolled for them.
+- [ ] The same result left at **Serious Stun**, or **Deadly Physical** (a physical attack), shows no button. A **dual being** (perceiving, not projecting) soaking Deadly Stun shows none either.
+- [ ] A mana spell (Manabolt) at the projector that stages Deadly Stun after Spell Resistance: the resist result card offers the same button. A Magic 0 target or a spirit is not offered it.
+- [ ] Magic tab → **🧪 Stimpatch day…**: enter `4, 6`. The Magic dice roll against TN 10; with **0 successes** a card offers **🎲 Magic Loss check — stimpatch overuse (MitS p.31)**; with ≥1 success it says no check. Enter one rating (`5`): a warning says one patch calls for no test, and it rolls anyway. A Magic 0 actor is refused.
+- [ ] Magic tab → 🎲 Magic Loss check…: *disrupted on an astral quest (MitS p.93)* is in the list and posts a card with the note and button.
+- [ ] ⚠ Not built, on purpose: the book names **no Magic Loss check for projecting while jacked into a rigger interface** (MitS p.31 — a Willpower (10) Test, then control of the interface is lost); see the leftover in TODO.md.
+
+
+## 165. 🚗 A spell at someone inside a vehicle (TODO 417 — SR3 pp.149-150; reload all clients)
+Setup: a mage with a Powerbolt (physical), a Manabolt (mana), a Fireball (area) and an Ignite-type elemental manipulation; a car (Body 3, Armor 2) with a driver and a passenger aboard (Vehicle sheet → driver / passengers); a van whose driver is a **jacked-in** rigger (control mode VCR).
+- [ ] Powerbolt at the passenger: a window asks about the line of sight, naming the car. *A clear line of sight* casts as normal; *A limited one (+4 Partial Cover)* adds **+4** to the cast TN (the card's source reads "partial cover through the windows +4", and the GM's TN window starts from the raised number); *No — the vehicle hides them* warns "the spell will not work without a direct line of sight (SR3 p.150)" and **still casts**. Cancel stops the cast.
+- [ ] Manabolt at the jacked-in rigger, choosing "No": the warning adds "a mana spell has no effect on a jacked-in rigger the caster cannot see". Choosing "A clear line" casts normally.
+- [ ] An element-based manipulation at the passenger asks nothing (p.150 exempts it). A target not aboard any vehicle asks nothing. A drone's controller (not aboard) asks nothing.
+- [ ] Fireball over the car: the GM's TN window and the cast card both carry "Aboard … (Body 3, Armor 2): the higher of the two — 3 — comes off the Power … half their Combat Pool … Whether a spell gets the same is the GM's call — nothing is applied (SR3 p.149)". Over the van, the note adds the +3 Damage Resistance and no-dodge line for the jacked-in rigger. An empty car states no cover. Nothing changes any TN or damage by itself.

@@ -5184,6 +5184,38 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     });
   }
 
+  /**
+   * A single-target cast at someone inside a vehicle (SR3 p.150, TODO 417): every spell but an elemental manipulation
+   * needs a direct line of sight, and a mana spell does not reach a jacked-in rigger the caster cannot see. Asks the
+   * caster; the answer adds Partial Cover or warns. Returns null when the caster cancels, `{ tnMod: 0, note: '' }` when
+   * nothing is asked (the target is not aboard anything).
+   */
+  static async _askVehicleSight(caster, target, { spellType, isElemental }) {
+    const none = { tnMod: 0, note: '' };
+    if (!VehicleSpell.needsSight({ isElemental }) || target.type === 'vehicle') return none;
+    const refs = [actorRef(target), target.id];
+    const vehicle = VehicleSpell.vehicleOf(game.actors.filter(a => a.type === 'vehicle' && game.sr3e.isLiveActor(a)), refs);
+    if (!vehicle) return none;
+    const jacked = VehicleSpell.isJackedRigger(vehicle.system, refs);
+    const q = VehicleSpell.sightQuestion({ targetName: target.name, vehicleName: vehicle.name, jacked, spellType });
+    let choice = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `${caster.name} — ${target.name} inside ${vehicle.name}` },
+      content: `<p style="font-size:12px">${foundry.utils.escapeHTML(q)}</p>
+        <p style="font-size:12px">Does ${foundry.utils.escapeHTML(caster.name)} see ${foundry.utils.escapeHTML(target.name)}?</p>`,
+      buttons: [
+        { label: 'A clear line of sight', action: 'clear', default: true, callback: () => { choice = 'clear'; } },
+        { label: 'A limited one (+4 Partial Cover)', action: 'partial', callback: () => { choice = 'partial'; } },
+        { label: 'No — the vehicle hides them', action: 'none', callback: () => { choice = 'none'; } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+    });
+    if (!choice) return null;
+    const out = VehicleSpell.sightOutcome(choice, { targetName: target.name, jacked, spellType });
+    if (out.warn) ui.notifications.warn(out.warn);
+    return { tnMod: out.tnMod, note: out.note || out.warn };
+  }
+
   /** What `SpellTarget.resolve` reads off a target; a vehicle's Body and Armor, mods included (p.150). */
   static _spellTargetFacts(actor, asFocus = false) {
     // A bonded focus is an object: its cast TN is the Object Resistance Table (p.182), asked per cast (TODO 423).
@@ -5455,6 +5487,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     let aoeWithheld  = 0;                      // Sorcery dice held back to change the radius (p.181)
     let castCancelled = true;
     let areaNotes     = [];                    // what an area spell did about a vehicle (p.150)
+    let occupantSight = null;              // the caster's answer on seeing someone inside a vehicle (p.150, TODO 417)
     // A new sense (p.191): a subject first, then what is detected — and the GM rolls in secret (p.182).
     const takesSense  = DetectionSpells.takesSense(this.system.category, this.name);
     let gmRolls       = false;
@@ -5592,7 +5625,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       // Vehicles are caught too, with everyone aboard; a mana spell does nothing to them (p.150, TODO 406).
       const reach = caught => {
         const area = VehicleSpell.areaTargets(caught, { spellType, refOf: actorRef, find: actorFrom });
-        areaNotes = VehicleSpell.areaNotes(area);
+        areaNotes = VehicleSpell.areaNotes(area, { statsOf: v => ({ body: vehicleStat(v, 'body'), armor: vehicleStat(v, 'armor') }) });
         return area.targets;
       };
       // Nominate the area on the canvas, then auto-detect every live actor inside the radius
@@ -5625,6 +5658,13 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       if (!targetActor) return null;
       targetActors = [targetActor];
       focusTarget = pickOut.focus ?? null;
+      // A focus is not aboard anything; only a person target is asked about a vehicle's line of sight.
+      if (!focusTarget) {
+        // Someone inside a vehicle needs the caster's line of sight (SR3 p.150, TODO 417): asked, warned, never refused.
+        occupantSight = await SR3EItem._askVehicleSight(actor, targetActor, { spellType, isElemental });
+        if (occupantSight === null) return null;
+        if (occupantSight.note) areaNotes.push(occupantSight.note);
+      }
       // Combat spells are resisted (the targeted Attribute vs Force), never dodged. Elemental spells
       // ARE dodged, then soaked (p.183) — decided after the cast, in `_spellResistButton`.
     }
@@ -5693,6 +5733,12 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
      * stays out; touch and personal spells never ask (p.182). One window per cast: its difference moves
      * every target's TN and the roll's alike. */
     const baseCastTN = tn;   // before cover and visibility: what Centering against penalties may not go below (MitS p.73)
+    // A limited sight line through blown-out windows is Partial Cover, +4 on the Sorcery Test (SR3 p.150, TODO 417).
+    if (occupantSight?.tnMod) {
+      tn += occupantSight.tnMod;
+      targetTNs = Object.fromEntries(Object.entries(targetTNs).map(([id, n]) => [id, n + occupantSight.tnMod]));
+      tnSource += `; partial cover through the windows +${occupantSight.tnMod}`;
+    }
     if (SR3EItem.spellTakesGMWindow(castRange) || isFling || isClout) {   // Fling: a ranged attack, cover and visibility count
       const negotiation = await game.sr3e.SR3EQuery.asGM('sr3e.spell.negotiate', {
         attackerUuid: actor.uuid,
@@ -5706,13 +5752,13 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         // other area spell affects only targets the caster can see, so their cover still counts.
         area:         isAoE && isElemental,
         baseTN:       tn,
-        baseNote:     !isElemental
+        baseNote:     (isAoE && areaNotes.length ? `${areaNotes.join(' ')} ` : '') + (!isElemental
           ? (isAoE
             ? 'area spell (p.182) — a target completely hidden from the caster is not affected at all; partial cover and visibility raise the TN. Wounds and sustaining are added at the roll.'
             : 'the caster must see the target; cover and visibility raise the TN (p.182). Wounds and sustaining are added at the roll.')
           : isAoE
             ? 'elemental area spell, regardless of range (p.183) — visibility is the caster’s view of the centre; cover does not shelter anyone in the area (p.182). Wounds and sustaining are added at the roll.'
-            : 'elemental spell, regardless of range (p.183). Wounds and sustaining are added at the roll.',
+            : 'elemental spell, regardless of range (p.183). Wounds and sustaining are added at the roll.'),
       }, { timeout: 300_000 });
       if (negotiation === null) {              // GM cancelled the cast — nothing spent yet
         // …but the area marker was drawn when the centre was placed; a cancelled cast leaves none.

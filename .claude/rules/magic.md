@@ -219,9 +219,24 @@ no effect, full Armor, the vehicle's Damage Resistance Test. **Clout's Stun land
 Every trigger the book names offers the check as a **🎲 button — the player's roll, never rolled for them** (`.sr-magicloss-btn`,
 `MagicLoss.buttonHtml`; the handler in `sr3e.js` shares the group-oath one): **disrupted in astral combat** (p.176 — the
 banishing card when the banisher's Magic reaches 0), **drug abuse** (p.160; M&M p.109's monthly test at Body 1, Awakened only),
-**stimpatch overuse** (MitS p.30: a Magic Test against the total ratings over 24 h, no successes → the check) and **straying
-from the totem's path** (SR3 p.163, the GM's call). The Magic tab's 🎲 *Magic Loss check…* posts a card for any of them. Open:
-astral-combat Deadly Stun to an astral form (no astral damage-resolution hook offers it yet), a rigger's/cyber triggers.
+**stimpatch overuse** (MitS p.31: a Magic Test against the total ratings over 24 h, no successes → the check) and **straying
+from the totem's path** (SR3 p.163, the GM's call). The Magic tab's 🎲 *Magic Loss check…* posts a card for any of them.
+**Noticed automatically** (TODO 424): **Deadly Stun to an astral form** (SR3 p.176 — `MagicLoss.disrupts`, a projector only; a dual
+being keeps its body, a spirit has no Magic) offers the check on the damage card — the astral Resist result (`payload.astral`) and a
+spell's Resist result (`MagicLoss.disruptionOffer`); the Magic tab's 🧪 **Stimpatch day…** rolls the Magic Test against the total
+ratings (`MagicLoss.stimpatchDay`, MitS **p.31** — the old cites said p.30; follow-up `stimpatchDay` → `SR3EInitiation.stimpatchRolled`)
+and offers the check on no successes; an **astral quest** disrupted by Stun that knocks the questor out or Deadly Physical (MitS **p.93**,
+`MagicLoss.questDisrupts`) is the `quest` trigger on the Magic tab's list (quest damage itself is not modelled). ⚠ **A rigger projecting
+while jacked in has no Magic Loss check in the book** (MitS p.31: a Willpower (10) Test to project, then control of the interface is
+lost) — nothing is offered; the leftover is filed.
+
+**A spell at someone inside a vehicle** (SR3 pp.149-150, TODO 417; `VehicleSpell.vehicleOf` / `sightOutcome` / `coverNote`): on a
+single-target cast every spell but an element-based manipulation needs the caster's **direct line of sight** — the cast asks
+(`SR3EItem._askVehicleSight`): clear, a limited sight line (**+4 Partial Cover** on the cast TN, ahead of the GM's window), or hidden
+(**warned, never refused**). A **mana spell has no effect on a jacked-in rigger** (VCR driver, not a drone's) the caster cannot see —
+said in the question and the warning. An **area spell** that reaches people aboard states the cover on the card and in the GM's TN
+window (`VehicleSpell.areaNotes(area, { statsOf })`): the higher of Body and Armor off the Power, Level unchanged, half Combat Pool to
+dodge and resist, a jacked-in rigger +3 and no dodge (p.149) — a **note the GM edits, never applied**.
 
 **Several spells in one action** (SR3 p.181, TODO 370; `scripts/data/multi-cast.mjs`, `SR3EItem.castSeveral`, Magic tab
 🔮 *Cast several*): a planner splits the Sorcery dice (≥1 each, at most Sorcery-rating spells — warned, never refused);
@@ -333,7 +348,7 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   `spelldefense` / `shielding` / `centering` (bond 3 / 4 / 3 × Force; MitS prints **no nuyen price**, `Foci.price` is null): a spell defense or shielding focus adds its Force **capped at the whole
   Spell Pool** (`SR3EActor.spellPoolTotal`), a centering focus **capped at the Centering skill** and pre-fills the Centering dialog's focus box — the cap is `test.cap` in `Foci.eligible`.
   **Focus addiction** (optional, `Foci.addiction`): working foci Force > 2 × Magic → a Magic Test at half the total (round down), button on the Foci block (`SR3EFoci.addictionTest`); a failure
-  offers the Magic Loss card (`MagicLoss` trigger `foci`) — never rolled for the player. Not built (TODO 620): stacked foci, weapon foci's dice in astral combat, anchoring (TODO 392).
+  offers the Magic Loss card (`MagicLoss` trigger `foci`) — never rolled for the player. Not built (TODO 425): stacked foci, weapon foci's dice in astral combat, anchoring (TODO 392).
 - **A mana combat spell cast AT a bonded focus** · *SR3 p.176* (TODO 423; `tests/focus-target.test.mjs`). `_promptTarget({foci:true, out})` lists a row per bonded, undestroyed focus
   (`SR3EFoci.targetRows`, id `focus|owner|item`); the pick returns the **bonder** as the target and the focus on `spellContext.focusTarget`. A focus is an **object**: the cast TN is the Object
   Resistance Table (`SpellTarget` type `focus` → kind `object`, the GM adjusts) — ⚠ the book gives no TN for a focus, so this is a ruling to confirm. Only the bonder defends it, from

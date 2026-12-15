@@ -93,7 +93,7 @@ export async function run(t) {
     && /_chargeAstral\(atkActor, ctx\.atkPoolKind/.test(aroll) && /_chargeAstral\(defActor, ctx\.defPoolKind/.test(aroll));
   t.ok('…and rolls what was deducted, not what was typed',
     /\(ctx\.atkSkillDice \?\? 1\) \+ atkAstralSpent/.test(aroll) && /\(ctx\.defSkillDice \?\? 1\) \+ defAstralSpent/.test(aroll));
-  const card = src.slice(src.indexOf('async _postAstralSoakCard('), src.indexOf('async _postAstralSoakCard(') + 3000);
+  const card = src.slice(src.indexOf('async _postAstralSoakCard('), src.indexOf('async _postAstralSoakCard(') + 3400);
   t.ok('the astral soak card reads the defender\'s Mystic Armor',
     /this\.system\.derived\?\.mysticArmor/.test(card));
   t.ok('…and builds its TN through astralSoakTN',
