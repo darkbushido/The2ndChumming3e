@@ -10,7 +10,7 @@
  * The test is offered as a button where the character goes astral (`astralMode` becomes 'astral') while jacked in; it is never
  * rolled for the player, and the projection itself is never blocked (offer, never apply).
  *
- * ⚠ OPEN for the maintainer: the book's order is test → projection → interface lost. TODO 426's ruling reads "announce the lost
+ * Settled (the maintainer, 2026-12-15: keep the book): the book's order is test → projection → interface lost. TODO 426's ruling reads "announce the lost
  * interface on a failure". `INTERFACE_LOST_ON` is the one switch for it; it is set to the book's reading (success).
  */
 

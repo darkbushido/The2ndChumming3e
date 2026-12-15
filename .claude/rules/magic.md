@@ -374,7 +374,7 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
 - **Projecting while jacked in** · *MitS p.31* (TODO 426; `scripts/data/rigger-projection.mjs`, `SR3EAstralDomains._jackedCard`): `preUpdateActor` sees `astralMode` become `'astral'`
   while `matrixUserMode` is VR-* or the actor is the VCR driver of a vehicle (`VehicleSpell.isJackedRigger`) → a card offers the **Willpower (10) Test** (button, the player's own roll via
   `rollThen`, follow-up `riggerProjection`). ⚠ **No Magic Loss check** (the book names none; the maintainer, 2026-12-15). The book's order is test → projection → **the rigger loses control
-  of the interface** (so the loss follows a SUCCESS); TODO 426's ruling worded it "on a failure" — `RiggerProjection.INTERFACE_LOST_ON` is the one switch, set to the book, flagged to the maintainer.
+  of the interface** (so the loss follows a SUCCESS); TODO 426's ruling worded it "on a failure" — `RiggerProjection.INTERFACE_LOST_ON` is the one switch, set to the book, the maintainer chose the book (2026-12-15).
   A jacked-in rigger casting or assensing is **warned** (`SR3EAstralDomains.warnInterface`, MitS p.31) — never refused. Each purpose of a stacked focus is bonded in the Spend Karma window as `focus:<id>:fn<n>`.
 - **A mana combat spell cast AT a bonded focus** · *SR3 p.176* (TODO 423; `tests/focus-target.test.mjs`). `_promptTarget({foci:true, out})` lists a row per bonded, undestroyed focus
   (`SR3EFoci.targetRows`, id `focus|owner|item`); the pick returns the **bonder** as the target and the focus on `spellContext.focusTarget`. A focus is an **object**: the cast TN is the Object

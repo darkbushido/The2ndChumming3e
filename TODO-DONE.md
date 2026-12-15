@@ -11704,6 +11704,6 @@ The task that filed 424 expected a Magic Loss check when a rigger projects while
 failure — **no Magic Loss check**, as printed.
 
 **Built (TESTING §167):** `RiggerProjection` — going astral while `matrixUserMode` is VR or as the VCR driver of a vehicle offers the Willpower (10) Test as a button
-(never rolled for the player) and the result card announces the lost interface. ⚠ **Needs the maintainer:** MitS p.31 (PDF p.33) puts the loss of the interface on a rigger who
+(never rolled for the player) and the result card announces the lost interface. **Settled (the maintainer, 2026-12-15: keep the book):** MitS p.31 (PDF p.33) puts the loss of the interface on a rigger who
 **does** project — i.e. after a success — while the ruling above says "on a failure". The code follows the book (`RiggerProjection.INTERFACE_LOST_ON = 'success'`); one constant
 flips it. The interface-lost warning on spells and Assensing is built too (warn, never refuse).

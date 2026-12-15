@@ -4875,4 +4875,4 @@ Setup: an Awakened character with a **datajack** in Matrix mode *VR-Hot*; a vehi
 - [ ] Matrix mode *AR*, or no VR and no jacked-in vehicle: going astral offers no test. Perceiving (Dual) offers none; neither does coming back from astral.
 - [ ] A decker in VR (no vehicle): the card offers the test; the result never mentions an interface.
 - [ ] A jacked-in rigger (the VCR driver) casting a spell, or rolling Assensing from the Magic tab, gets a warning (*spells cannot be targeted through a vehicle's sensors* / *astral perception does not work through a rigger interface*, MitS p.31) and the roll goes ahead anyway.
-- [ ] ⚠ **For the maintainer:** TODO 426's ruling reads "announce the lost interface on a failure"; MitS p.31 says the rigger who **does** project (the test succeeded) loses control. The code follows the book (`RiggerProjection.INTERFACE_LOST_ON = 'success'`); flip that one constant to follow the ruling's wording.
+- [x] Settled by the maintainer (keep the book): the interface is lost when the rigger **does** project (MitS p.31), i.e. after a success — `RiggerProjection.INTERFACE_LOST_ON = 'success'`.
