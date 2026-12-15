@@ -7,6 +7,8 @@
  * still be holding a spell or giving dice. Dismissing is its own button, as it always was.
  */
 import { Conjuring } from './data/conjuring-extras.mjs';
+import { ConjuringCalls as Calls } from './data/conjuring-calls.mjs';
+import { RitualSorcery } from './data/ritual-sorcery.mjs';
 import { actorRef, actorFrom } from './data/actor-ref.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -20,7 +22,8 @@ export const SR3EConjuring = {
     return game.actors.filter(a => flag(a, 'isSpirit') && (flag(a, 'conjurerRef') === ref || flag(a, 'conjurerId') === conjurer.id))
       .map(a => ({ actor: a, id: a.id, name: a.name, label: flag(a, 'spiritLabel') ?? a.name, force: flag(a, 'force') ?? 0,
         services: flag(a, 'services') ?? 0, elemental: flag(a, 'spiritType') === 'elemental', remote: !!flag(a, 'remote'),
-        element: Conjuring.elementOf(flag(a, 'spiritTypeKey')) }));
+        element: Conjuring.elementOf(flag(a, 'spiritTypeKey')), present: !!flag(a, 'present'), calledAt: flag(a, 'calledAt') ?? null,
+        idleCharged: flag(a, 'idleCharged') ?? 0, vanished: !!flag(a, 'vanished') }));
   },
 
   /** How many elementals this conjurer has bound (counts toward Charisma, p.186). */
@@ -40,8 +43,11 @@ export const SR3EConjuring = {
     const cha = actor.system.attributes?.charisma?.value ?? actor.system.attributes?.charisma?.base ?? 0;
     const bound = Conjuring.boundCount(list);
     const rows = list.map(s => `<div class="item-row" data-spirit-id="${s.id}">
-        <span class="item-name">🌀 ${esc(s.name)} <span class="sr-bd-note">F${s.force} · ${s.remote ? 'on a Remote Service' : `${s.services} service${s.services === 1 ? '' : 's'} left`}</span></span>
-        <span class="item-cell"><button type="button" class="btn-xs" data-action="spiritServices" data-spirit-id="${s.id}" title="Use one of its services (SR3 p.187)">Services</button></span>
+        <span class="item-name">🌀 ${esc(s.name)} <span class="sr-bd-note">F${s.force} · ${s.remote ? 'on a Remote Service' : `${s.services} service${s.services === 1 ? '' : 's'} left`}${s.elemental ? (s.present ? ' · present' : s.vanished ? ' · vanished — call it again' : ' · on stand-by') : ''}</span></span>
+        <span class="item-cell">${s.elemental ? `${s.present
+          ? `<button type="button" class="btn-xs" data-action="spiritStandBy" data-spirit-id="${s.id}" title="Send it away until called; the hours it stood present are counted (SR3 p.187)">Stand by</button>`
+          : `<button type="button" class="btn-xs" data-action="spiritCall" data-spirit-id="${s.id}" title="Call it: an Exclusive Complex Action (SR3 p.187)">Call</button>`}
+          <button type="button" class="btn-xs" data-action="spiritUncontrolled" data-spirit-id="${s.id}" title="Its master fell while it was present: the Force (6) Test (SR3 p.186)">Uncontrolled</button>` : ''}<button type="button" class="btn-xs" data-action="spiritServices" data-spirit-id="${s.id}" title="Use one of its services (SR3 p.187)">Services</button></span>
       </div>`).join('');
     const places = SR3EConjuring.places(actor);
     const placeRows = places.map(p => `<div class="item-row"><span class="item-name">🏛 ${esc(p.name)} <span class="sr-bd-note">rating ${p.rating || '?'}</span></span>
@@ -200,6 +206,125 @@ export const SR3EConjuring = {
     return say('It materialises and uses its powers to some end (p.187); its form and what it does are the GM’s to run.');
   },
 
+  /* ── Calling, standing by, uncontrolled elementals · SR3 pp.186-187 (TODO 421) ──────────────────────────── */
+
+  /** A card with buttons that carry their payload; permission is the named character's owner or the GM (`sr-conj-btn`). */
+  btn(action, text, who, more = {}) {
+    return `<button type="button" class="sr-conj-btn" data-payload='${JSON.stringify({ action, who, ...more }).replace(/'/g, '&#39;')}'>${text}</button>`;
+  },
+  say(conjurer, title, body, buttons = '') {
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: conjurer }),
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">🌀 ${title}</div><div class="sr-roll-meta">${body}</div>${buttons ? `<div class="sr-soak-action" style="display:flex;flex-direction:column;gap:4px">${buttons}</div>` : ''}</div>` });
+  },
+
+  /** 📞 Call a bound spirit: an Exclusive Complex Action for an elemental, a Simple one for a nature spirit placed on stand-by (pp.186-187). */
+  async call(conjurer, spiritId) {
+    const s = SR3EConjuring.spirits(conjurer).find(x => x.id === spiritId);
+    if (!s) return;
+    const act = Calls.call(s.elemental ? 'elemental' : 'nature');
+    if (s.remote) ui.notifications.warn(`${s.name} is on a Remote Service — even its master cannot call it back (p.187). Recorded anyway.`);
+    if (s.services <= 0) ui.notifications.warn(`${s.name} owes no services — it cannot be called (p.187). Recorded anyway, the GM's call.`);
+    if (s.present) ui.notifications.info(`${s.name} is already present.`);
+    const others = SR3EConjuring.spirits(conjurer).filter(x => x.elemental && !x.present && x.id !== s.id && x.services > 0 && x.element === s.element);
+    game.sr3e.SR3EActionLedger?.charge(conjurer, act.action, s.name);
+    await s.actor.setFlag(FLAG, 'present', true);
+    await s.actor.setFlag(FLAG, 'calledAt', game.time.worldTime);
+    await s.actor.setFlag(FLAG, 'idleCharged', 0);
+    await s.actor.unsetFlag(FLAG, 'vanished');
+    const mag = a => conjurer.system.attributes?.[a]?.value ?? conjurer.system.attributes?.[a]?.base ?? 0;
+    const radius = Conjuring.radius(mag('willpower'), mag('charisma'), mag('magic'));
+    await SR3EConjuring.say(conjurer, `${esc(s.name)} is called`,
+      `${esc(act.label)}: <b>${act.exclusive ? 'an Exclusive Complex Action' : 'a Simple Action, not Exclusive'}</b> (${act.page}). It appears before ${esc(conjurer.name)} in <b>astral form</b>; ${esc(conjurer.name)} commands it as a Simple Action.`
+      + `<br>It stays within <b>${radius} m</b> ((Willpower + Charisma + Magic) × 10) unless sent on a Remote Service or stood by; forced out of it, any services it still owes are cancelled (p.187).`
+      + `<br>Every full <b>24 hours</b> it is present, even on another service, one more service is used — the hours are counted from now.`
+      + (others.length ? `<br>Other ${esc(s.element)} elementals bound to ${esc(conjurer.name)} (${others.map(o => esc(o.name)).join(', ')}) may answer the same call (p.187): call each in turn, one action.` : ''));
+  },
+
+  /** 💤 Send it on stand-by: the hours it stood present are counted; the extra services are offered, never taken (p.187). */
+  async standBy(conjurer, spiritId) {
+    const s = SR3EConjuring.spirits(conjurer).find(x => x.id === spiritId);
+    if (!s) return;
+    const hours = s.calledAt != null ? Calls.hoursBetween(s.calledAt, game.time.worldTime) : 0;
+    let typed = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `${s.name} on stand-by` },
+      content: `<div style="display:flex;flex-direction:column;gap:6px;padding:4px 0;font-size:12px">
+        <div style="color:var(--sr-muted)">The world clock says ${hours.toFixed(1)} hours since it was called. Change it if the table's story differs (the GM's call).</div>
+        <label>Hours present <input type="number" id="sb-h" value="${Math.round(hours * 10) / 10}" min="0" step="0.5" style="width:70px"/></label></div>`,
+      buttons: [{ label: 'Stand by', action: 'go', default: true, callback: (_e, _b, d) => { typed = Math.max(0, parseFloat(d.element.querySelector('#sb-h').value) || 0); } }, { label: 'Cancel', action: 'cancel' }],
+    });
+    if (typed == null) return;
+    const due = Calls.idleDue(typed, s.idleCharged);
+    await s.actor.setFlag(FLAG, 'present', false);
+    await s.actor.unsetFlag(FLAG, 'calledAt');
+    await SR3EConjuring.say(conjurer, `${esc(s.name)} stands by`,
+      `It leaves the physical and astral planes until called again — a master need not use all the services at once (p.187). ${typed} hour${typed === 1 ? '' : 's'} present: `
+      + (due ? `<b>${due} extra service${due === 1 ? '' : 's'}</b> used up (one per full 24 hours, p.187).` : 'no extra service used.'),
+      due ? SR3EConjuring.btn('chargeIdle', `Use up ${due} service${due === 1 ? '' : 's'} (${s.services} → ${Calls.afterIdle(s.services, due)})`, actorRef(conjurer), { spirit: s.id, due }) : '');
+  },
+
+  /** The card's button: take the idle services off the spirit — never the spirit itself. */
+  async chargeIdle(pl) {
+    const sp = actorFrom(pl.spirit);
+    if (!sp) return;
+    const left = Calls.afterIdle(flag(sp, 'services') ?? 0, pl.due);
+    await sp.setFlag(FLAG, 'services', left);
+    await sp.setFlag(FLAG, 'idleCharged', (flag(sp, 'idleCharged') ?? 0) + (parseInt(pl.due) || 0));
+    ui.notifications.info(`${sp.name}: ${left} service${left === 1 ? '' : 's'} left.`);
+  },
+
+  /** ⚠ The master fell while the elemental was present: its Force (6) Test (p.186) — a roll, then a card; nothing is removed by itself. */
+  async uncontrolled(conjurer, spiritId, { masterDead = false } = {}) {
+    const sp = actorFrom(spiritId) ?? SR3EConjuring.spirits(conjurer).find(x => x.id === spiritId)?.actor;
+    if (!sp) return;
+    const force = flag(sp, 'force') ?? 1, t = Calls.uncontrolledTest(force);
+    await game.sr3e.SR3EActor.rollThen(sp, Math.max(1, t.dice), t.tn, {
+      label: `⚠ ${sp.name} uncontrolled — Force (${t.tn}) Test`,
+      followUp: { kind: 'conjUncontrolled', ctx: { spirit: sp.id, conjurer: conjurer ? actorRef(conjurer) : null, masterDead } },
+    });
+  },
+
+  async uncontrolledRolled(ctx, res) {
+    const sp = actorFrom(ctx.spirit), master = ctx.conjurer ? actorFrom(ctx.conjurer) : null;
+    if (!sp) return;
+    const out = Calls.uncontrolledOutcome(res?.successes ?? 0, ctx.masterDead);
+    const text = out === 'flees'
+      ? 'It recognises the window of opportunity and <b>flees at once</b>, vanishing from the physical and astral planes.'
+      : out === 'attacks'
+        ? `It <b>attacks its former master</b>${master ? `, ${esc(master.name)}` : ''}, heedless of any defences that may be present.`
+        : 'Its master is dead: it <b>goes on a rampage</b>, attacking the nearest living beings, and does not stop until it is killed, banished or controlled by another mage.';
+    await SR3EConjuring.say(master ?? sp, `${esc(sp.name)}: ${res?.successes ?? 0} success${(res?.successes ?? 0) === 1 ? '' : 'es'}`, `${text} (SR3 p.186)`,
+      out === 'flees' ? SR3EConjuring.btn('dismiss', `Remove ${esc(sp.name)}`, ctx.conjurer ?? actorRef(sp), { spirit: sp.id }) : '');
+  },
+
+  /** The "Remove it" button after a flight: the one place a spirit is deleted, by a click. */
+  async dismiss(pl) {
+    const sp = actorFrom(pl.spirit);
+    if (sp) await game.sr3e.SR3ESpiritSummoning.dismissSpirit(sp);
+  },
+
+  /**
+   * Its master went down (killed or unconscious): every elemental PRESENT at that moment is offered its Force (6) Test.
+   * Called by the GM's client from the wound hook; asks once per fall (`masterDownOffered`).
+   */
+  async masterDown(actor, { dead = false } = {}) {
+    const present = SR3EConjuring.spirits(actor).filter(s => Calls.uncontrolled({ present: s.present, masterDown: true }));
+    if (!present.length || actor.getFlag(FLAG, 'masterDownOffered')) return;
+    await actor.setFlag(FLAG, 'masterDownOffered', true);
+    await SR3EConjuring.say(actor, `${esc(actor.name)} is down — uncontrolled elementals`,
+      `${esc(actor.name)} ${dead ? 'is dead' : 'is unconscious'} with ${present.map(s => esc(s.name)).join(', ')} present: each becomes uncontrolled and makes a Force (6) Test (SR3 p.186).`,
+      present.map(s => SR3EConjuring.btn('uncontrolledTest', `⚠ ${esc(s.name)}: Force (6) Test`, actorRef(actor), { spirit: s.id, masterDead: dead })).join(''));
+  },
+  async uncontrolledTest(pl) { await SR3EConjuring.uncontrolled(actorFrom(pl.who), pl.spirit, { masterDead: !!pl.masterDead }); },
+
+  /** An interrupted summoning ritual fails by itself; the Drain Resistance Test is still owed, and the materials are the GM's call (p.186). */
+  async interrupted(conjurer, { force, spiritLabel, drainPayload }) {
+    const r = Calls.ritual({ force, interrupted: true });
+    await SR3EConjuring.say(conjurer, `${esc(spiritLabel)} [F${force}] — the ritual is interrupted`,
+      `The conjuring ritual (${r.hours} hours, an Exclusive Action) was broken off: <b>it fails automatically</b> — no Conjuring Test, no elemental — and ${esc(conjurer.name)} must still resist Drain (SR3 p.186). Whether the materials are spent is not said; the GM decides.`,
+      `<button class="sr-drain-btn" data-payload='${drainPayload}'>⚡ ${esc(conjurer.name)}: Resist Drain</button>`);
+  },
+
   /* ── Aid Sorcery at the roll ─────────────────────────────────────────────── */
 
   /** Offered with the Sorcery Test: the dice an elemental aiding this actor can give for this spell category. */
@@ -218,12 +343,49 @@ export const SR3EConjuring = {
       ],
     });
     if (!want) return { dice: 0, parts: [] };
+    return SR3EConjuring.spendAid(actor, aid, want);
+  },
+
+  /** Take `want` dice from the elemental aiding `actor`; at Force 0 it vanishes and is marked so, to be called again (p.187). */
+  async spendAid(actor, aid, want) {
     const r = Conjuring.aidSpend(aid.force, want);
     if (r.vanished) {
       await actor.unsetFlag(FLAG, 'aidSorcery');
+      const sp = actorFrom(aid.spiritId);
+      if (sp) { await sp.setFlag(FLAG, 'vanished', true); await sp.setFlag(FLAG, 'present', false); }
       ui.notifications.info(`${aid.spiritName} vanishes at Force 0 — call it again with an Exclusive Complex Action to have it back at full Force (p.187).`);
     } else await actor.setFlag(FLAG, 'aidSorcery', { ...aid, force: r.left });
     return { dice: r.dice, parts: [`${aid.spiritName} +${r.dice}`] };
+  },
+
+  /**
+   * Ritual sorcery: ONE elemental may aid the whole ritual, from any member; its dice join the Ritual Pool (MitS p.36, SR3 p.187).
+   * Asked once, at the start. `members` = the team's actors.
+   */
+  async promptRitualAid(members, category) {
+    const holders = [];
+    for (const a of members) {
+      const aid = a.getFlag(FLAG, 'aidSorcery');
+      if (aid) holders.push({ holder: a, aid, spiritId: aid.spiritId, spiritName: aid.spiritName, element: aid.element, force: aid.force });
+    }
+    const cands = RitualSorcery.aidCandidates(holders, category);
+    if (!cands.length) return { dice: 0, parts: [] };
+    let pick = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: 'Aid Sorcery for the ritual' },
+      content: `<div style="display:flex;flex-direction:column;gap:6px;padding:4px 0;font-size:12px">
+        <div style="color:var(--sr-muted)">One elemental aids the whole ritual, and may belong to any member; its dice join the Ritual Pool, each costing it a point of Force (MitS p.36, SR3 p.187).</div>
+        <label>Elemental <select id="ra-who">${cands.map((c, i) => `<option value="${i}">${esc(c.spiritName)} (${esc(c.holder.name)}'s) — Force ${c.force}</option>`).join('')}</select></label>
+        <label>Dice <input type="number" id="ra-dice" value="0" min="0" style="width:60px"/></label></div>`,
+      buttons: [
+        { label: 'Add to the pool', action: 'go', default: true, callback: (_e, _b, d) => {
+            pick = { c: cands[parseInt(d.element.querySelector('#ra-who').value) || 0], n: parseInt(d.element.querySelector('#ra-dice').value) || 0 };
+          } },
+        { label: 'None', action: 'none' },
+      ],
+    });
+    if (!pick || !(pick.n > 0)) return { dice: 0, parts: [] };
+    return SR3EConjuring.spendAid(pick.c.holder, pick.c.aid, RitualSorcery.aid(pick.c, pick.n).dice);
   },
 
   /** Learning a spell used the spirit's Aid Study: it may not help with this spell again (p.187). */

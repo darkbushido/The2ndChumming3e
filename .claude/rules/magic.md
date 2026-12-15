@@ -21,6 +21,8 @@ paths:
   - "scripts/data/foci.mjs"
   - "scripts/data/ritual-sorcery.mjs"
   - "scripts/data/conjuring-extras.mjs"
+  - "scripts/data/conjuring-calls.mjs"
+  - "tests/conjuring-calls.test.mjs"
 ---
 # Magic — astral state, sustaining, Spell Pool, spellcasting, conjuring
 
@@ -358,12 +360,22 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
 - **Ritual sorcery** (`data/ritual-sorcery.mjs`, `SR3ERitual.js`, Magic tab 🕯): state rides in each card's button payload; every test is `rollThen`
   (`ritualStep`); the leader's injury only; a focus adds its dice once; Drain per member through `_postDrainCard` with the pool share; withdrawing takes the
   member's Sorcery off the pool and an empty pool aborts. The spotter adds no dice; elemental manipulation cannot be a ritual. TNs: Sending 6/6/8/8 (+2 fast, −1 area),
-  Linking 5/7/9/11 (−2 astrally active, + barrier Force, + concealing Essence). Not built: the Sorcery Test's own Spell Resistance and Spell Effect (said on the card),
-  an elemental's Aid Sorcery in the ritual, totem modifiers, Centering/shielding in the team, the astral tracking of a sending.
+  Linking 5/7/9/11 (−2 astrally active, + barrier Force, + concealing Essence).
+  **TODO 420:** the Sorcery card's 🎯 button runs MitS p.38's Spell Resistance and Spell Effect — `RitualSorcery.resistContext` builds the cast's spell context and the leader's targets
+  get the ordinary Resist Spell buttons (`_spellResistButtons`); willing ticks as in a cast; a Combat spell's Damage Level is chosen at the start and also feeds Drain. **One elemental's Aid Sorcery
+  joins the Ritual Pool** at the start (`SR3EConjuring.promptRitualAid`, from any member, only its element's category, each die −1 Force). 🔒 *Hold* spends leftover dice on a sustained entry
+  (Magic × dice hours, no TN cost); *The ritual is broken…* aborts on the leader falling or the spotter lost/outlasted (`RitualSorcery.aborts`). Not built (TODO 640-): totem/patron/Path modifiers,
+  Centering/shielding/quickening in the team, the spotter projecting, noticing and tracking a sending, a lodge's totem requirement.
 - **Conjuring extras** (`data/conjuring-extras.mjs`, `SR3EConjuring.js`): the summon dialog states library, circle and materials (warned); a **Spirits and places** block
   on the Magic tab lists spirits (flags `conjurerRef`) with a Services window — Aid Sorcery (flag `aidSorcery` on the recipient, offered at the Sorcery cast),
   Aid Study (spell flag `aidStudy`, a box in Learn a spell), Spell Sustaining (`sustainedSpells[].spiritHeld`), Physical, Remote, hand-over. ⚠ A service never
   deletes the spirit. Lodge/library/circle are gear items named for them with a rating.
+  **Conjuring in time** (SR3 pp.186-188, TODO 421; `data/conjuring-calls.mjs` `ConjuringCalls`): the summon dialog asks whether an elemental's ritual (Force hours, test at the END) *ran* or *was
+  interrupted* — an interrupted one fails by itself, owes the Drain and says the materials are the GM's call (`SR3EConjuring.interrupted`). A summoned elemental is **present** (`present`,
+  `calledAt` flags); the Spirits list has **Stand by** (counts the hours from the world clock, editable; one extra service per full 24 h is *offered* as a button), **Call** (Exclusive Complex Action
+  for an elemental, `callElemental`; Simple for a nature spirit; states the (WIL+CHA+MAG)×10 m radius) and **Uncontrolled** (Force (6) Test through `rollThen`, follow-up `conjUncontrolled`: one success
+  flees, none attacks, master dead rampages). The GM's wound hook offers that test once per fall (`masterDownOffered`) for every **present** elemental. Aid Sorcery at Force 0 flags the spirit `vanished`.
+  Not built (TODO 640-): enforcing the radius, a nature spirit's services, a bound sustaining spirit's daily Force loss, Remote Service return.
 - Giving up a geas and the magician adept's Magical Power (TODO 396, 397): see `adept-powers.md`. Spell Pool, Drain's Physical test and conjuring read `SR3EActor.skillMagic`, not `magicAttribute`.
 - Not built (TODO 392-395, 399, 400): thesis test, astral-quest learning; finding a group, resources, patrons.
 

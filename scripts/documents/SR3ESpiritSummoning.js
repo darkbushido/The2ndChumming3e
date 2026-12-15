@@ -197,6 +197,9 @@ export class SR3ESpiritSummoning {
           ⚠ ${conjurer.name}'s totem (${totem || 'none'}) is not an insect — only insect shamans summon insect spirits (MitS p.127). GM's call.
         </div>
         <div id="sr3e-prep" style="font-size:0.85em; display:none;"></div>
+        <label id="sr3e-ritual-row" style="font-size:0.85em; display:none; align-items:center; gap:6px;">The ritual
+          <select id="sr3e-ritual"><option value="done">ran its hours — roll the Conjuring Test now</option>
+            <option value="interrupted">was interrupted — it fails by itself (Drain still owed)</option></select></label>
         <div id="sr3e-ceiling-warn" style="color:var(--sr-amber,#c90); font-size:0.85em; display:none;"></div>
         <div style="font-size:0.8em; color:var(--color-text-dark-secondary,#888);">
           GM: totem modifiers &amp; spirit foci dice may be added to either test.
@@ -268,6 +271,8 @@ export class SR3ESpiritSummoning {
                 bound >= charisma ? `<span style="color:var(--sr-amber,#c90)">⚠ ${bound} elementals are bound and Charisma is ${charisma}: release one first (p.186).</span>` : ''].filter(Boolean).join('<br>');
             }
           }
+          const rrow = el.querySelector('#sr3e-ritual-row');
+          if (rrow) rrow.style.display = def?.category === 'elemental' ? 'flex' : 'none';
           const cap = el.querySelector('#sr3e-ceiling-warn');
           if (cap) { cap.style.display = f > ceil ? '' : 'none'; cap.textContent = `⚠ Force ${f} is above twice Magic (${ceil}) — a spirit that strong cannot be summoned (SR3 p.188). GM's call.`; }
           drainLbl.textContent = `Drain: ${drainName[lvl]} ${isPhys ? 'Physical' : 'Stun'} (TN ${Math.max(2, f)})`;
@@ -296,6 +301,7 @@ export class SR3ESpiritSummoning {
             result.insectForm  = fleshOk && el.querySelector('#sr3e-insect-form-sel')?.value === 'flesh' ? 'flesh' : 'true';
             result.hostRef     = result.insectForm === 'flesh' ? (el.querySelector('#sr3e-insect-host-sel')?.value || null) : null;
             result.queenHelped = result.insectForm === 'flesh' && !!el.querySelector('#sr3e-insect-queen')?.checked;
+            result.interrupted = fdef?.category === 'elemental' && el.querySelector('#sr3e-ritual')?.value === 'interrupted';
             result.heldBack = Math.min(maxHold, Math.max(0, parseInt(el.querySelector('#sr3e-summon-holdback')?.value ?? '0') || 0));
           },
         },
@@ -309,6 +315,15 @@ export class SR3ESpiritSummoning {
     if (!spiritDef) { ui.notifications.error(`Unknown spirit type: ${result.typeKey}`); return; }
 
     const { force, heldBack, typeKey } = result;
+
+    // An interrupted summoning ritual fails automatically; the Drain is still owed (SR3 p.186, TODO 421).
+    if (result.interrupted) {
+      const cc = { conjurerActorId: actorRef(conjurer), spiritTypeKey: typeKey, spiritLabel: spiritDef.label, force,
+        drainIsPhysical: force > magicBase, drainLevel: SR3ESpiritSummoning._conjuringDrainLevel(force, charisma), heldBack };
+      await game.sr3e.SR3EConjuring.interrupted(conjurer, { force, spiritLabel: spiritDef.label,
+        drainPayload: SR3ESpiritSummoning.conjuringDrainPayload(cc) });
+      return;
+    }
 
     // Conjuring Test dice = Conjuring skill minus dice held back for the Drain Resistance.
     // Spirit and power foci add dice to the Conjuring Test (SR3 p.190) — asked, never added by themselves.
@@ -398,6 +413,24 @@ export class SR3ESpiritSummoning {
   /** The spirit types by key — for a focus match on a banish/control roll (SR3 p.190, TODO 419). */
   static get TYPES() { return SPIRIT_TYPES; }
 
+  /** The Drain button's payload: level from the Force-versus-Charisma table, TN = Force, resisted with Charisma + held-back dice (SR3 p.188). */
+  static conjuringDrainPayload(cc) {
+    return JSON.stringify({
+      actorId:          cc.conjurerActorId,
+      drainTNOverride:  cc.force,
+      drainLevel:       cc.drainLevel ?? 'M',
+      drainIsPhysical:  cc.drainIsPhysical,
+      resistAttr:       'charisma',
+      centeringDrain:   cc.centeringDrain ?? 0,
+      resistName:       'Charisma',
+      bonusDice:        cc.heldBack ?? 0,
+      drainNote:        'GM: add totem modifiers / spirit foci dice as applicable.',
+      spellName:        `Conjure ${cc.spiritLabel} [F${cc.force}]`,
+      spiritKey:        cc.spiritTypeKey,   // a spirit focus serves this Drain (TODO 369)
+      spiritLabel:      cc.spiritLabel,
+    }).replace(/'/g, '&#39;');
+  }
+
   static _spiritFlag(actor, key) {
     return actor?.getFlag('The2ndChumming3e', key) ?? actor?.flags?.sr3e?.[key];
   }
@@ -466,6 +499,8 @@ export class SR3ESpiritSummoning {
           spiritCategory: spiritDef.category,
           force,
           services,
+          // An elemental stands before its summoner when it comes; the master sends it on stand-by (SR3 p.187, TODO 421).
+          ...(spiritDef.category === 'elemental' ? { present: true, calledAt: game.time.worldTime, idleCharged: 0 } : {}),
           conjurerId:     conjurer?.id ?? null,
           conjurerRef:    conjurer ? actorRef(conjurer) : null,
           powers,

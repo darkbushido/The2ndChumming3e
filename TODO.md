@@ -426,6 +426,18 @@ The Sorcery Test's own **Spell Resistance and Spell Effect** are stated on the c
 
 A summoned spirit is created at once, as before. Not modelled (SR3 pp.186-188): the **hours of the conjuring ritual** and an interrupted one failing; **calling a bound elemental** (an Exclusive Complex Action) and sending it on **stand-by**; **one extra service per 24 hours present** (`Conjuring.idleServices` exists, nothing counts the hours); the **radius** a called elemental must stay within; an elemental **uncontrolled** when its master dies or the Drain knocks them out (the Force (6) Test); **Aid Sorcery's vanish-and-recall** beyond the flag reaching 0; a **bound sustaining spirit's** daily loss of Force; a nature spirit's services. Features, on a branch.
 
+## 640. Ritual sorcery: the table-side modifiers and astral play — remainder of [#420](TODO-DONE.md#420) (provisional number)
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+What TODO 420 left: **totem / patron loa / Path of the Wheel modifiers** on the leader's tests and on each member's Drain (MitS pp.36-38); **Centering** by individual members for Drain and the leader for successes, **shielding and reflecting** the target (a reflected spell hits the whole team) and **quickening** the ritual spell with the leader paying the Karma (MitS p.36); the **spotter projecting** (a real astral state, killed or driven off) rather than a button; the **noticing** (Perception TN 10 / 8 awakened, an observer's TN 10 − Force + hours left) and **tracking** of a sending as rolled tests (MitS p.37, SR3 p.177); **requirement checks against a lodge's totem**; allies' **Spell Defense** against a sending they learn of. Each is a figure the book gives; none is built. Features, on a branch.
+
+## 641. Conjuring in time: the radius, nature-spirit services and the rest of the elemental's day — remainder of [#421](TODO-DONE.md#421) (provisional number)
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+What TODO 421 left (SR3 pp.186-188): **enforcing the radius** a called elemental must stay within (token distance to its master; forced out cancels its services — today stated, never measured); a **nature spirit's services** and its call on stand-by within the domain; a **bound sustaining spirit's daily loss of Force** (`Conjuring.boundForceAfter` exists, nothing counts the days); the **Remote Service**'s return and the master's inability to halt it; the **Charisma limit** blocking a further summoning until one is released; **commanding** as a Simple Action in the action ledger; and a summoned elemental's **materials** when the ritual is interrupted (the book is silent — a ruling for the maintainer). Features, on a branch.
+
 ## 425. Foci: stacked foci, weapon foci in astral combat, and the controlling roll — remainder of [#419](TODO-DONE.md#419) (provisional number)
 
 **Group:** 📕 Rules not implemented · **Systems:** magic

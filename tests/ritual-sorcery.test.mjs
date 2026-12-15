@@ -60,6 +60,24 @@ export async function run(t) {
   t.is('a focus adds its dice once over the whole ritual', R.focusOnce(false, 3) + '/' + R.focusOnce(true, 3), '3/0');
   t.is('the leftover pool is shared out among the members', R.drainShares(7, 3).join(), '3,2,2');
 
+  /* ── TODO 420: Spell Resistance and Effect, an elemental's aid, a broken ritual, a held spell (MitS pp.36-38) ── */
+  const sc = R.resistContext({ leaderRef: 'L', targetRefs: ['A', 'B'], willingRefs: ['B'], spell: { id: 's', name: 'Powerbolt', category: 'Combat', type: 'Physical', target: 'B' }, force: 6, level: 'S', isStun: false });
+  t.is('the Resist context names leader and targets', sc.attackerActorId + sc.targetActorIds.join(), 'LA,B');
+  t.is('Power is Force at the chosen Level', JSON.stringify(sc.damageBase) + sc.rawDamage, JSON.stringify({ power: 6, level: 'S', isStun: false }) + '6S');
+  t.ok('a Combat spell is flagged and stages damage', sc.isCombatSpell && !sc.noDamage && !sc.isElemental);
+  t.ok('a willing target is carried', sc.willingTargetIds.join() === 'B');
+  const illu = R.resistContext({ leaderRef: 'L', targetRefs: ['A'], spell: { name: 'Confusion', category: 'Illusion' }, force: 4 });
+  t.ok('an Illusion spell states a result, never damage', illu.noDamage && !illu.isCombatSpell && illu.damageBase.level === 'M');
+  t.is('a bad Level falls back to Moderate', R.resistContext({ spell: {}, force: 3, level: 'X' }).damageBase.level, 'M');
+  const held = [{ spiritId: 'f', element: 'fire', force: 5 }, { spiritId: 'a', element: 'air', force: 4 }, { spiritId: 'w', element: 'water', force: 0 }, { spiritId: 'e', element: 'earth', force: 3 }];
+  t.is('only an elemental of the spell’s category with Force left can aid', R.aidCandidates(held, 'Combat').map(h => h.spiritId).join(), 'f');
+  t.is('earth aids a Manipulation subtype', R.aidCandidates(held, 'Telekinetic').map(h => h.spiritId).join(), 'e');
+  t.is('no elemental aids Health', R.aidCandidates(held, 'Health').length, 0);
+  t.is('each die costs it a point of Force', JSON.stringify(R.aid(held[0], 3)), JSON.stringify({ dice: 3, left: 2, vanished: false }));
+  t.is('it cannot give more than its Force, and then vanishes', JSON.stringify(R.aid(held[0], 9)), JSON.stringify({ dice: 5, left: 0, vanished: true }));
+  t.ok('a ritual aborts when the leader falls or the spotter is lost or outlasted', ['leaderDown', 'spotterLost', 'spotterOutlasted'].every(R.aborts) && !R.aborts('coffee'));
+  t.is('a hold: Magic × dice hours, and never more dice than are left', JSON.stringify(R.hold(5, 4, 2)) + '|' + R.hold(5, 4, 9).dice, JSON.stringify({ dice: 2, hours: 10, left: 2 }) + '|4');
+
   /* ── The flow, at source level ─────────────────────────────────────────────── */
   const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
   const ritual = read('../scripts/SR3ERitual.js');
@@ -74,4 +92,9 @@ export async function run(t) {
   t.ok('the sheet offers it', /data-action="ritualSorcery"/.test(sheet));
   t.ok('a withdrawal empties into a Drain for everyone', /R\.lose\(ctx\.pool, m\)/.test(ritual) && /out\.aborted/.test(ritual));
   t.ok('a focus is asked for once over the ritual', /ctx\.focusUsed/.test(ritual));
+  const ritual2 = read('../scripts/SR3ERitual.js');
+  t.ok('the Sorcery card offers the Resist cards through the ordinary buttons', /_spellResistButtons\(sc, ctx\.hits\)/.test(ritual2) && /action: 'resist'/.test(ritual2));
+  t.ok('an aiding elemental is asked once, at the start, and its dice join the pool', /promptRitualAid\(/.test(ritual2) && /pool: R\.pool\(members\) \+ aid\.dice/.test(ritual2));
+  t.ok('a broken ritual and a hold are buttons', /action: 'abort'|btn\('abort'/.test(ritual2) && /action: 'hold'/.test(ritual2) && /leader\.sustainSpell\(/.test(ritual2));
+  t.ok('the chosen Level reaches the Drain card', /drainLevel: ctx\.spell\.level/.test(ritual2));
 }

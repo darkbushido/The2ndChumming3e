@@ -4853,3 +4853,21 @@ Setup: a mage with a Powerbolt (physical), a Manabolt (mana), a Fireball (area) 
 - [ ] Manabolt at the jacked-in rigger, choosing "No": the warning adds "a mana spell has no effect on a jacked-in rigger the caster cannot see". Choosing "A clear line" casts normally.
 - [ ] An element-based manipulation at the passenger asks nothing (p.150 exempts it). A target not aboard any vehicle asks nothing. A drone's controller (not aboard) asks nothing.
 - [ ] Fireball over the car: the GM's TN window and the cast card both carry "Aboard … (Body 3, Armor 2): the higher of the two — 3 — comes off the Power … half their Combat Pool … Whether a spell gets the same is the GM's call — nothing is applied (SR3 p.149)". Over the van, the note adds the +3 Damage Resistance and no-dodge line for the jacked-in rigger. An empty car states no cover. Nothing changes any TN or damage by itself.
+
+## 166. 🕯 Ritual sorcery: Spell Resistance and Effect, an elemental's aid, a broken ritual, a held spell (TODO 420 — MitS pp.36-38, SR3 p.187; reload all clients)
+Setup: a mage leader with a Powerbolt (Combat) and a second member; a third actor as the target; the mage's fire elemental bound with its Aid Sorcery recorded on the leader (Services → Aid Sorcery).
+- [ ] Magic tab → 🕯 Ritual sorcery: choosing Powerbolt shows a **Damage Level** menu; an Illusion spell hides it. **Begin the ritual** asks about the aiding elemental (it lists only one of a matching element with Force left; a Health spell never offers it). Dice added there appear in the opening card's Ritual Pool, and the elemental's Force on the Services list drops by the dice.
+- [ ] Run the Sending and Sorcery Tests. The Sorcery card shows **🎯 Spell Resistance and Effect (N successes)**; pressing it lists scene actors, ticks the targeted token, and posts the **ordinary 🔮 Resist Spell button** per target. A willing target gets the stated-effect line instead. The Resist card's net successes stage damage at the chosen Level; nothing is applied.
+- [ ] The Drain buttons use the chosen Level (a Serious Powerbolt drains as Serious).
+- [ ] **🔒 Hold the spell…** takes leftover pool dice, adds the spell to the leader's sustained list with the hours in its note and no TN cost, and drops those dice from the Drain shares.
+- [ ] *The ritual is broken…* → leader falls / spotter lost / outlasted: the card says it aborts and posts a Drain button for every member still in.
+- [ ] Reload one client (not the GM's) first — a stale GM tab will not run the new Resist step.
+
+## 167. 🌀 Conjuring in time: the ritual's hours, calling, stand-by, an uncontrolled elemental (TODO 421 — SR3 pp.186-188; **reload all clients**)
+Setup: a mage with Conjuring, a Conjuring library and a fire circle at rating ≥ the Force; a second bound elemental of the same element.
+- [ ] Summon Spirit → choose an elemental: a **The ritual …** menu appears (ran its hours / was interrupted). *Interrupted* posts a card saying it fails by itself, with a **Resist Drain** button and no Conjuring Test; the materials are left to the GM.
+- [ ] A successful summoning leaves the elemental *present* on the Magic tab's Spirits list. **Stand by** asks for the hours (default: the world clock since it was called) and posts a card; at 24 hours or more it offers a *Use up N services* button — nothing is taken until pressed. The row then reads *on stand-by* and shows **Call**.
+- [ ] **Call** charges an Exclusive Complex Action in the action ledger (the combat tracker shows it), posts the radius ((Willpower + Charisma + Magic) × 10 m), the 24-hour rule, and names other same-element elementals that may answer the same call. A nature spirit's call charges a Simple Action.
+- [ ] Aid Sorcery down to Force 0 marks the spirit *vanished — call it again*; Call clears it.
+- [ ] Knock the master unconscious (fill the Stun track): the GM's client posts **one** card offering a Force (6) Test for each present elemental; stand-by ones are not offered. Healing the master and dropping them again offers it again. **Uncontrolled** on the row runs the test by hand. One success → *flees* with a Remove button; none → attacks; the master dead → rampage.
+- [ ] Spirits are never deleted by any roll.

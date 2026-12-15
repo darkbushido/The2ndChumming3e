@@ -7,6 +7,9 @@
  *
  * Pure: plain data in, plain data out.
  */
+import { Conjuring } from './conjuring-extras.mjs';
+import { SpellResult } from './spell-result.mjs';
+
 const int = v => Math.trunc(Number(v) || 0);
 const nat = v => Math.max(0, int(v));
 
@@ -127,6 +130,48 @@ export const RitualSorcery = {
 
   /** A focus adds its dice only once over the whole ritual, not at each stage (p.36). */
   focusOnce: (alreadyUsed, force) => (alreadyUsed ? 0 : nat(force)),
+
+  /* ── TODO 420: the Sorcery Test's own resistance, an elemental's aid, a lost leader, a held spell ──────────────── */
+
+  /**
+   * The spell context the ordinary Resist Spell cards read, for the ritual's Sorcery Test (MitS p.38: "Make a standard
+   * Spell Resistance Test, if required"). Elemental manipulation cannot be a ritual, so none of the dodge paths apply.
+   * `level` is the Damage Level for a Combat spell; Power = Force. A non-damaging spell states its result, never damage.
+   */
+  resistContext({ leaderRef, targetRefs = [], willingRefs = [], spell = {}, force = 1, level = 'M', isStun = false } = {}) {
+    const f = Math.max(1, nat(force)), lvl = ['L', 'M', 'S', 'D'].includes(level) ? level : 'M';
+    const category = spell.category ?? '';
+    return {
+      attackerActorId: leaderRef, targetActorIds: [...targetRefs], willingTargetIds: [...willingRefs],
+      spellId: spell.id, spellName: spell.name ?? 'Spell', force: f, spellType: spell.type ?? '', spellTarget: spell.target ?? '',
+      isElemental: false, isFling: false, isClout: false, isCombatSpell: /^\s*combat\s*$/i.test(String(category)),
+      isDetection: /^\s*detection\s*$/i.test(String(category)),
+      noDamage: !SpellResult.isDamaging(category, spell.name), category, bookPage: spell.bookPage ?? '',
+      rawDamage: `${f}${lvl}`, damageBase: { power: f, level: lvl, isStun: !!isStun }, drainStr: spell.drain ?? '', duration: spell.duration ?? '',
+      ritual: true,
+    };
+  },
+
+  /**
+   * The elementals that could aid this ritual: one for the whole ritual, from any member (MitS p.36, SR3 p.187). `holders` =
+   * `[{ holder, spiritId, spiritName, element, force }]`; only those aiding the spell's category with Force left.
+   */
+  aidCandidates: (holders, category) => (holders ?? []).filter(h => nat(h.force) > 0 && Conjuring.aids(h.element, category)),
+
+  /** Its dice go into the Ritual Pool at the start, each costing the elemental a point of Force (SR3 p.187); one elemental only. */
+  aid: (candidate, wanted) => {
+    if (!candidate) return { dice: 0, left: 0, vanished: false };
+    return Conjuring.aidSpend(candidate.force, wanted);
+  },
+
+  /** What ends a ritual outright: the leader loses consciousness or dies; the spotter is killed or driven away; the ritual outlasts the spotter's projection (MitS p.36-37). Every member then resists Drain. */
+  aborts: event => ['leaderDown', 'spotterLost', 'spotterOutlasted'].includes(event),
+
+  /** Leftover Ritual Pool dice put on holding a Sustained spell: hours = leader's Magic × dice, never more than are left (p.38). */
+  hold(leaderMagic, leftover, dice) {
+    const d = Math.min(nat(leftover), nat(dice));
+    return { dice: d, hours: RitualSorcery.sustainHours(leaderMagic, d), left: nat(leftover) - d };
+  },
 
   /** Drain after the Sorcery Test: every member resists as if they cast it; the leader hands out the leftover pool (p.38). */
   drainShares: (leftover, memberCount) => {
