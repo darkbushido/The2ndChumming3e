@@ -293,11 +293,11 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   `system.metamagicAttempts` (none again until a new grade; third or all 1s is final — warned, never refused). Zero
   successes print **no time** — never invent one. ⚠ A result only posts a card; Record and Pay are its buttons (one claim
   each). ✦ Initiate's technique list has *Not yet* so the test records it.
-### Foci, ritual sorcery, conjuring extras  · *SR3 pp.166-167, 184-191, p.305; MitS pp.34-38, p.169* (TODO 369)
+### Foci, ritual sorcery, conjuring extras  · *SR3 pp.166-167, 184-191, SR3 p.305; MitS pp.34-38, p.169* (TODO 369)
 - **Foci are gear items** (`scripts/data/foci.mjs` `Foci`, UI `scripts/SR3EFoci.js`). `system.focusKind` (else read from the name),
   `focusForce` (else rating / name), `focusFor` (spell, category, spirit type), `focusActive`, `focusSpent`; **bonded** stays the item flag the Spend
   Karma window sets (a melee weapon focus keeps `isFocus`/`focusActive`). ⚠ A focus works only **bonded AND active**; the INT limit is shown, never enforced.
-  Dice (p.190): specific = its spell's Sorcery+Drain; category = Sorcery/Drain/Spell Defense/Dispelling of its category (Manipulation covers the subtypes);
+  Dice (SR3 p.190): specific = its spell's Sorcery+Drain; category = Sorcery/Drain/Spell Defense/Dispelling of its category (Manipulation covers the subtypes);
   spirit = Conjuring+Drain of its type; power = Sorcery/Conjuring/Drain/Spell Defense; expendable = one category, Sorcery OR Drain, used up. Spent dice are
   `system.focusSpent`, refreshed in `_endOfTurnReset` (never an expendable). Asked for in `SR3EFoci.promptDice` at the Sorcery cast, the Drain roll
   (`handleDrainRollClick`) and the summon; a secret GM roll skips it. **Power focus Magic** only feeds `drainIsPhysical({focusMagic})` and the spirit ceiling

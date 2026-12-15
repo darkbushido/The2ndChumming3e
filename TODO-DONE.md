@@ -8446,7 +8446,7 @@ limited spells (#223), willing targets (#191), touch-range spells, the missing s
 tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality Codes, Concealability searches,
 rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
 time [#229](#229), detection range [#230](#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](#238), chunky-salsa
-walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](#370)
+walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](#369) foci and conjuring, [#370](#370)
 spellcasting, [#371](#371) astral and nature spirits, [#372](#372) Matrix, [#373](#373) combat, [#374](#374) street.
 Source list: `audit/rules-check-0.6.1.md`.
 
@@ -11349,6 +11349,12 @@ grenade or mini-grenade still hits a vehicle with its full code.
 
 Every blast now takes `Rocket.targetCode`, and a code left at Light is named on the card as no effect. p.149 names only
 the Damage Level for grenades; the Power halving rests on p.150, which treats high explosives as normal weapons.
+
+## 369. ✅ Foci, ritual sorcery and conjuring extras — remainder of [#176](#176) (provisional number) — 2d7b5786, 6bc452b1, 42932264
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**Built on branch `claude/serene-swirles-4280fa`, three commits.** (1) **Foci as items** — gear with a kind, Force, what it serves, active and spent dice; bonded + active foci offer their dice at the Sorcery cast, the Drain roll and the summon, a power focus counts as Magic for Drain Stun/Physical and the spirit ceiling, a sustaining focus is checked on the focus tick; Magic-tab Foci block (SR3 pp.189-191, p.305). `scripts/data/foci.mjs`, `scripts/SR3EFoci.js`, TESTING §155. (2) **Ritual sorcery** — the team, Ritual Pool, material link, Linking/Sending/Sorcery Tests, withdrawing, per-member Drain (MitS pp.34-38, p.169). `scripts/data/ritual-sorcery.mjs`, `scripts/SR3ERitual.js`, TESTING §156. (3) **Conjuring extras** — the five elemental services, library, circle, lodge and materials (SR3 pp.166-167, 184-188; MitS p.169). `scripts/data/conjuring-extras.mjs`, `scripts/SR3EConjuring.js`, TESTING §157. Leftovers: [#600](TODO.md#600)–[#603](TODO.md#603).
 
 ## 370. Spellcasting gaps — remainder of [#176](#176) (provisional number) — ✅ closed on branch `claude/wonderful-mendeleev-cb1308`
 
