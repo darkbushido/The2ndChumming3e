@@ -51,4 +51,21 @@ export async function run(t) {
   t.is('…leaves a GM\'s own text', ThrownWeapons.fixItem(owned('Sling Shot', '<p>House rule.</p>')), null);
   t.is('…and a shuriken', ThrownWeapons.fixItem(owned('Shuriken', stale)), null);
   t.ok('the migration runs it', /fixItem: item => ThrownWeapons\.fixItem\(item\)/.test(read('scripts/SR3EMigrations.js')));
+
+  // TODO 414 (CC p.13): damage (STR Min + 2)L Stun, cost 5¥ x STR Min — one sling for each minimum.
+  t.eq('the shipped slings are Strength Minimum 1 to 12', shots.map(d => d.system.strMin).sort((a, b) => a - b),
+    Array.from({ length: 12 }, (_, i) => i + 1));
+  t.eq('each damage follows its minimum', shots.filter(d => d.system.damage !== `${d.system.strMin + 2}L Stun`).map(d => d._id), []);
+  t.eq('…and each cost', shots.filter(d => d.system.cost !== 5 * d.system.strMin).map(d => d._id), []);
+
+  const old = (over = {}, nm = 'Sling Shot') => ({ type: 'projectile', name: nm,
+    system: { category: 'SH', bookPage: 'cc.13', strMin: 2, damage: '3L Stun', cost: 5, ...over } });
+  t.eq('an owned copy of the weakest is corrected', ThrownWeapons.fixStrMin(old()), { 'system.strMin': 1 });
+  t.is('…once', ThrownWeapons.fixStrMin(old({ strMin: 1 })), null);
+  t.is('…not the real Strength 2 sling', ThrownWeapons.fixStrMin(old({ damage: '4L Stun', cost: 10 })), null);
+  t.is('…not a GM\'s own damage', ThrownWeapons.fixStrMin(old({ damage: '4L Stun' })), null);
+  t.is('…or cost', ThrownWeapons.fixStrMin(old({ cost: 8 })), null);
+  t.is('…or a sling with no book page', ThrownWeapons.fixStrMin(old({ bookPage: '' })), null);
+  t.is('…or another weapon', ThrownWeapons.fixStrMin(old({}, 'Shuriken')), null);
+  t.ok('the migration runs it', /fixItem: item => ThrownWeapons\.fixStrMin\(item\)/.test(read('scripts/SR3EMigrations.js')));
 }

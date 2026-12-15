@@ -11534,3 +11534,12 @@ p.149) does not say which comes first. Rockets did this before grenades did. The
 
 **Ruling (the maintainer, 2026-12-14):** the **wall first**, then the vehicle: (Power − Barrier Rating) ÷ 2, for
 grenades and rockets alike.
+
+## 414. The weakest Sling Shot is filed as Strength Minimum 2; it is the Strength 1 one (provisional number) — **found in TODO 411** ✅ `7cec64e3`
+
+**Group:** 🔴 Confirmed bugs, still open · **Systems:** gear
+
+`sr3e-projectile-0031` has `strMin: 2` with 3L Stun and 5¥, which are the Strength Minimum 1 figures: CC p.13 prints
+damage as (STR Min + 2)L Stun and cost as 5¥ × STR Min, and `0032` is the real Strength 2 sling (4L, 10¥). `rawdata`
+calls it "for 1 STR" but carries "1+" for every sling. The sling's range uses the thrower's Strength, so only the
+listed minimum is wrong. A pack fix needs a world migration too.

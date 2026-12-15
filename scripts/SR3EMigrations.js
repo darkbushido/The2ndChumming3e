@@ -1132,6 +1132,17 @@ const MIGRATIONS = [
      */
     fixItem: item => ThrownWeapons.fixItem(item),
   },
+
+  {
+    version: '0.10.0',
+    label: 'The weakest Sling Shot is Strength Minimum 1, not 2 (TODO 414, CC p.13)',
+    /**
+     * Rule in `ThrownWeapons.fixStrMin` (pure, tested).
+     * ⚠ **This OVERWRITES, and argues for it:** only a sling still holding exactly the shipped Strength Minimum 2,
+     * 3L Stun and 5¥ (cc.13). World items, actors and unlinked tokens. Idempotent.
+     */
+    fixItem: item => ThrownWeapons.fixStrMin(item),
+  },
 ];
 
 /**

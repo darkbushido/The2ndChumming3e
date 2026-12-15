@@ -29,6 +29,19 @@ export const ThrownWeapons = {
     return { 'system.description': desc.replace(old, 'Roll it from the sheet (Projectile Weapons)') };
   },
 
+  /**
+   * The 0.10.0 migration's delta for an owned copy of the weakest Sling Shot (TODO 414): the pack filed it
+   * as Strength Minimum 2, but 3L Stun and 5¥ are the Strength Minimum 1 sling (CC p.13: damage
+   * (STR Min + 2)L Stun, cost 5¥ × STR Min). ⚠ **It overwrites, and only** a sling holding all three shipped
+   * figures on that page — the real Strength 2 sling is 4L and 10¥, and a GM's own numbers differ somewhere. Idempotent.
+   */
+  fixStrMin(item) {
+    const s = item?.system;
+    if (!ThrownWeapons.isSling(item) || s?.bookPage !== 'cc.13') return null;
+    if (Number(s.strMin) !== 2 || s.damage !== '3L Stun' || Number(s.cost) !== 5) return null;
+    return { 'system.strMin': 1 };
+  },
+
   isConsumed(item, thrownCategories = []) {
     if (item?.type === 'thrown') return true;
     if (item?.type !== 'projectile' || ThrownWeapons.isSling(item)) return false;
