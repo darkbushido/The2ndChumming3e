@@ -11565,6 +11565,36 @@ on pp.22 and 24. `attr.magic.skillValue` feeds `SR3EActor.skillMagic` (Spell Poo
 spell defence); a lost point comes off Magical Power first and at 0 it is removed and `magicalPowerLost` set; a broken geas on
 it bars the skills (said on the roll, never refused). The power focus is a typed number on the Magic tab — see #418.
 
+## 399. ✅ The thesis ordeal's formula test — remainder of 381 (provisional number) — **filed 2026-12-13** — **DONE 2026-12-15** (`390114c2`)
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**MitS p.61:** a thesis is a spell formula of Rating 6, written with the character's highest Active Magical Skill in a
+base 30 days (spell design, p.47 on). TODO 381 rolls the other initiation tests; this one needs the design test.
+
+**Built** (`data/spell-design.mjs`, 🎲 Initiation tests → Thesis; TESTING §169): the Design Test of MitS p.48 at Force 6, base 30 days; Record writes `system.thesis`.
+
+## 400. ✅ Learning a metamagic technique by astral quest — remainder of 381 (provisional number) — **filed 2026-12-13** — **DONE 2026-12-15** (`390114c2`)
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**MitS p.70:** the Quest Rating equals the techniques already known (the book adds "minimum Target Number of 2"), the
+quest takes that many days, and success teaches the technique (a failure counts like any learning test, p.69). The
+quest itself (p.92) stays at the table; offer the rating and days and record the result. `Initiation.questRating`
+returns at least 1, not 2 — check which the book means when this is built.
+
+**Built** (TESTING §170): a teacher choice *An astral quest*; Quest Rating = techniques known (0 for a first), TN at least 2, that many days (one day shown at rating 0 — the book gives none).
+
+## 401. ✅ Learning spells: what #382 left — the live pass and two bonuses (provisional number) — remainder of [#382](#382) — **DONE 2026-12-15** (`390114c2`)
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+TESTING.md §145 has not been walked (Foundry was not used; needs a full restart). SR3 p.180 also allows totem
+modifiers (shaman) and an elemental's **Aid Study** (mage, +Force dice for one service, p.187) on the learning test,
+and Karma Pool works on any test (p.246); the roll offers none of them — only the Instruction dice field.
+
+**Built** (`spell-learning.mjs`, `data/totem-spell-dice.mjs`; TESTING §168): totem dice, Aid Study with its category check, Karma Pool. The §145 live walk stays a live-check line at the top of §168.
+
 ## 406. A spell against a vehicle: the cast TN and area spells are not p.150's (provisional number) — found building [#386](#386) — **filed 2026-12-14** ✅ `5c3d4e8f`
 
 **Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
