@@ -137,6 +137,7 @@ const INITASTRAL = { module: '../scripts/data/initiate-astral.mjs', klass: 'Init
 const FOCI = { module: '../scripts/data/foci.mjs', klass: 'Foci' };
 const FOCI_TESTS = { specific: ['sorcery', 'drain'], category: ['sorcery', 'drain', 'defense', 'dispel'], power: ['sorcery', 'conjuring', 'drain', 'defense'], spelldefense: ['defense'], shielding: ['shielding'], centering: ['centering'] };
 const RITUAL = { module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery' };
+const DESIGN = { module: '../scripts/data/spell-design.mjs', klass: 'SpellDesign' };
 const CONJCALL = { module: '../scripts/data/conjuring-calls.mjs', klass: 'ConjuringCalls' };
 const CONJEX = { module: '../scripts/data/conjuring-extras.mjs', klass: 'Conjuring' };
 const INITTESTS = { module: '../scripts/data/initiation-tests.mjs', klass: 'InitiationTests' };
@@ -7743,5 +7744,91 @@ export const MUTANTS = [
     id: 'conjuring-no-charisma-limit', suite: 'conjuring-calls', ...CONJCALL, method: 'mustRelease',
     was: 'no release when Charisma elementals are already bound; SR3 p.186',
     impl: () => false,
+  },
+
+  /* ── Spell design and the thesis (MitS p.47-48, p.61 — TODO 399), totems on study (SR3 p.180 — TODO 401), the quest (MitS p.70 — TODO 400) ── */
+  {
+    id: 'design-base-time-flat', suite: 'spell-design', ...DESIGN, method: 'baseDays',
+    was: 'every Drain Level took the same 18 days; MitS p.48: L 6, M 18, S 36, D 60',
+    impl: () => 18,
+  },
+  {
+    id: 'design-tn-ignores-magic', suite: 'spell-design', ...DESIGN, method: 'tn',
+    was: 'the Design Test TN forgot to subtract the designer\'s Magic; MitS p.48',
+    impl: function ({ force = 0, drainMod = 0, defaulting = false, translating = false, upgrading = false, mod = 0 } = {}) {
+      return Math.max(2, 2 * force + drainMod + (defaulting ? 2 : 0) + (translating ? 2 : 0) - (upgrading ? 2 : 0) + mod);
+    },
+  },
+  {
+    id: 'design-library-bonus-per-point', suite: 'spell-design', ...DESIGN, method: 'placeDice',
+    was: 'a library above the skill gave 1 die per point instead of per 2 points; MitS p.48',
+    impl: (skill, place) => (place == null ? 0 : Math.max(0, Number(place) - Number(skill))),
+  },
+  {
+    id: 'design-small-library-no-cap', suite: 'spell-design', ...DESIGN, method: 'usableSkill',
+    was: 'a library or lodge below the skill did not cap it ("only as good as his tools"); MitS p.48',
+    impl: skill => Math.max(0, Math.trunc(Number(skill)) || 0),
+  },
+  {
+    id: 'design-failed-abandons-at-full-time', suite: 'spell-design', ...DESIGN, method: 'abandonDays',
+    was: 'a failed design was abandoned only after the whole base time, not half; MitS p.48',
+    impl: base => Number(base) || 0,
+  },
+  {
+    id: 'thesis-force-four', suite: 'spell-design', ...DESIGN, method: 'thesis',
+    was: 'the thesis was designed at Force 4, not Rating 6; MitS p.61',
+    impl: function ({ skill = 0, place = null, magic = 0, aid = 0, totem = 0, karma = 0, mod = 0 } = {}) {
+      const force = 4;
+      return { force, base: 30, dice: this.dice({ skill, place, aid, totem, karma }),
+        tn: this.tn({ force, magic, mod }), warnings: this.warnings({ force, skill, place }) };
+    },
+  },
+  {
+    id: 'thesis-lowest-skill', suite: 'spell-design', ...DESIGN, method: 'highestSkill',
+    was: 'the thesis was written with the lowest Active Magical Skill, not the highest; MitS p.61',
+    impl: function (skills) { return this.magicalSkills(skills).at(-1) ?? null; },
+  },
+  {
+    id: 'thesis-any-skill', suite: 'spell-design', ...DESIGN, method: 'isMagicalSkill',
+    was: 'any skill counted as an Active Magical Skill, so Firearms could write a thesis; MitS p.61',
+    impl: () => true,
+  },
+  {
+    id: 'totem-penalty-as-bonus', suite: 'spell-design', module: '../scripts/data/totem-spell-dice.mjs', klass: 'TotemSpellDice', method: 'forCategory',
+    was: 'a totem\'s −1 die for a category was added as +1; SR3 p.180',
+    impl: function (entry, cat) {
+      const parts = this.clauses(entry).filter(c => this.covers(c.categories, cat));
+      return { dice: parts.reduce((x, p) => x + Math.abs(p.dice), 0), parts, choice: false };
+    },
+  },
+  {
+    id: 'totem-manipulation-not-subtypes', suite: 'spell-design', module: '../scripts/data/totem-spell-dice.mjs', klass: 'TotemSpellDice', method: 'covers',
+    was: 'a totem\'s Manipulation bonus did not reach Control, Elemental, Telekinetic or Transformation spells',
+    impl: (categories, spellCategory) => categories.includes(String(spellCategory ?? '').toLowerCase()),
+  },
+  {
+    id: 'learn-study-ignores-totem', suite: 'spell-learning', module: '../scripts/data/spell-learning.mjs', klass: 'SpellLearning', method: 'studyDice',
+    was: 'the learning Sorcery Test left out the shaman\'s totem modifier; SR3 p.180',
+    impl: ({ sorcery = 0, instr = 0, aid = 0, karma = 0 } = {}) => Math.max(0, sorcery + instr + aid + karma),
+  },
+  {
+    id: 'learn-aid-any-element', suite: 'spell-learning', module: '../scripts/data/spell-learning.mjs', klass: 'SpellLearning', method: 'bonusWarnings',
+    was: 'Aid Study from an elemental of the wrong category went unremarked; SR3 p.180, p.187',
+    impl: () => [],
+  },
+  {
+    id: 'quest-tn-no-floor', suite: 'initiation', module: '../scripts/data/initiation.mjs', klass: 'Initiation', method: 'questTN',
+    was: 'an astral quest for a technique had no minimum target number of 2; MitS p.70',
+    impl: (known, mod = 0) => Math.max(0, Math.trunc(Number(known) || 0) + Math.trunc(Number(mod) || 0)),
+  },
+  {
+    id: 'quest-rating-floor-one', suite: 'initiation', module: '../scripts/data/initiation.mjs', klass: 'Initiation', method: 'questRating',
+    was: 'a first astral quest was rated 1 instead of the 0 techniques known; MitS p.70',
+    impl: known => Math.max(1, Math.trunc(Number(known) || 0)),
+  },
+  {
+    id: 'quest-days-fixed', suite: 'initiation', module: '../scripts/data/initiation.mjs', klass: 'Initiation', method: 'questDays',
+    was: 'an astral quest took a fixed 14 days instead of the Quest Rating in days; MitS p.70',
+    impl: () => 14,
   },
 ];

@@ -4882,3 +4882,29 @@ Setup: a mage with Conjuring, a Conjuring library and a fire circle at rating �
 - [ ] A nature spirit's Services window is its powers: *what it does*, with a box for changed parameters (one service each); the row has **Call / Stand by** with no 24-hour charge. An elemental on a **Remote Service** shows **Task done** (free, vanishes, Remove button).
 - [ ] Summoning one elemental past the Charisma limit posts a card with a **Release** button per bound elemental. Using any service charges a Simple Action in the ledger.
 
+
+## 168. 📖 Learning a spell: totem modifiers, Aid Study and Karma Pool (TODO 401 — SR3 p.180, p.187, p.246; reload all clients)
+Shaman (Rat totem) with *Manabolt* (Combat) and *Detect Life* (Detection); Hermetic mage with a Rating 6 Sorcery library, a Force 4 fire elemental with services, and a Combat spell.
+- [ ] The earlier walk, **§145** (Spell Points foci and spirits, permanent set-aside, the learning hand-off), has still not been done in Foundry — do it first; it needs a full restart.
+- [ ] Shaman, Learn *Manabolt*: the **Totem modifier dice** field reads **−1** with the Rat's *−1 die for combat spells* beside it. For *Detect Life* it reads **+2**. Edit it to 0 and roll: the card's dice are the skill, minus nothing. Leave it at −1 and roll: one die fewer than Sorcery.
+- [ ] Mage, Learn any spell: the field is 0 and says a mage has none; typing a number there warns "Totem modifiers are a shaman's" in amber and rolls anyway.
+- [ ] Mage: Services → **Aid Study** from the fire elemental onto the Combat spell, then Learn it: **Aid Study dice** reads 4, no warning, and the roll includes those 4 dice. Do it again with an Illusion spell: the amber line says a fire elemental does not aid Illusion; it still rolls. Shaman with Aid Study typed in: "Aid Study is for a mage".
+- [ ] A **🍀 Karma Pool dice** field appears for anyone with a pool. Put 2: the pool drops by 3 (1 die costs 1, 2 cost 3) and the card shows +2 🍀; more than the base dice warns.
+- [ ] The first Aid Study use is spent: learn the same spell again with that elemental: "one spirit, one time" still warns, never refuses.
+
+## 169. 📜 The thesis ordeal's design test (TODO 399 — MitS p.61, pp.47-48; needs a FULL Foundry restart: `system.thesis` is new)
+Initiate with Sorcery 6, Conjuring 4, Firearms 7, a Rating 6 library (mage) or lodge (shaman) among her gear, Magic 6.
+- [ ] Magic tab → **🎲 Initiation tests…** → *Thesis ordeal — design the formula*: it picks **Sorcery 6** (the highest Active Magical Skill; Firearms is never offered), shows 6 dice, **TN 6** (2 × Force 6 − Magic 6), "base 30 days", and no warning. Change the library field to 4: the dice drop to 4 and an amber line says the library caps the skill. Clear it: "No lodge or Sorcery library on the sheet". Pick Conjuring: 4 dice (Sorcery not forced).
+- [ ] A mage's extra field is **Aid Study dice**, a shaman's **Totem dice** (+ or −); the TN modifier box adds to the TN.
+- [ ] Roll: the result card for 3 successes says **10 days** (30 ÷ 3), reminds that every copy destroyed costs a Magic point, and offers **Record the thesis**. 💥 explosions are clicks first, the card after.
+- [ ] No successes: the card says the design is abandoned after **15 days**, with no button; nothing is written.
+- [ ] **Record the thesis**: the Magic tab's block shows "Thesis written (10 days, Sorcery)". The button is spent after one click and an unrelated player cannot press it.
+- [ ] Reload Foundry fully: the written thesis is still there; an NPC sheet opens without errors.
+
+## 170. 🌌 Learning a metamagic technique by astral quest (TODO 400 — MitS p.70, p.69; reload all clients)
+Initiate (grade 2) who knows two techniques; a grade 1 initiate who knows none.
+- [ ] Initiation tests → *Learn a metamagic technique* → Teacher **An astral quest**: the teacher's-grade, group and Karma-price rows disappear, and the line reads **Quest Rating 2, target number 2; the quest takes 2 days**, no dice rolled.
+- [ ] With three techniques known: Quest Rating 3, TN 3, 3 days. For the character who knows none: Rating 0, **TN 2**, 1 day.
+- [ ] Roll: a card posts at once (nothing rolled), saying shaman → the totem's home metaplane, mage → a random hermetic one, with three buttons: *Quest succeeded — record the technique*, *Quest failed*, *Failed with all 1s*. Only one of them can be pressed.
+- [ ] *Quest succeeded*: the technique is added (via quest) at the current grade and its attempt record is cleared; it appears in the Metamagic list.
+- [ ] *Quest failed*: the window now warns "not again until a new grade"; a second attempt rolls anyway with the warning. After the third failure (or the all-1s button) it says it can never be learned. Learning by a teacher still works as before.

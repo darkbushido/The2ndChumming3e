@@ -213,7 +213,7 @@ export const SR3EConjuring = {
       if (!sp) return say('No spell chosen.');
       const used = sp.getFlag(FLAG, 'aidStudyUsed') ?? [];
       if (!Conjuring.aidStudyAllowed(used, s.id)) ui.notifications.warn(`${s.name} has already helped with ${sp.name}: one spirit, one time (p.187). Recorded anyway.`);
-      await sp.setFlag(FLAG, 'aidStudy', { spiritId: s.id, spiritName: s.name, dice: Conjuring.aidStudyDice(s.force) });
+      await sp.setFlag(FLAG, 'aidStudy', { spiritId: s.id, spiritName: s.name, element: s.element ?? '', dice: Conjuring.aidStudyDice(s.force) });
       return say(`<b>${Conjuring.aidStudyDice(s.force)}</b> dice for learning ${esc(sp.name)}: they fill the “Aid Study” box in the Learn a spell window (p.187).`);
     }
     if (pick.key === 'sustaining') {
