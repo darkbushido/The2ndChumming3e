@@ -467,6 +467,9 @@ Both are ranged attacks (SR3 p.197) and go down the dodge and soak path with the
 weapon's Power and drops its Level there, and Clout does Stun, which a vehicle has no track for. Neither page says how p.150 applies
 to them. The maintainer's ruling.
 
+**Ruling (the maintainer, 2026-12-15):** both take the **elemental path** against a vehicle — Power halved, Damage Level
+down one, the vehicle's resistance test; Clout's Stun lands on the vehicle's one damage track as Physical.
+
 ## 417. Spells against characters inside a vehicle (provisional number) — **found in TODO 406**
 
 **Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
