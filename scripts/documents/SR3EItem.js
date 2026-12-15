@@ -40,6 +40,7 @@ import { Hands } from '../data/hands.mjs';
 import { TwoWeapon } from '../data/two-weapon.mjs';
 import { SpellPoolCap } from '../data/spell-pool-cap.mjs';
 import { ActorRef, actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
+import { Foci } from '../data/foci.mjs';
 import { SpellPerTarget } from '../data/spell-per-target.mjs';
 
 export class SR3EItem extends Item {
@@ -4110,7 +4111,7 @@ export class SR3EItem extends Item {
    *   own wielder out of a list.
    * @returns {Promise<Actor|null>}  null when cancelled or nothing to target.
    */
-  static async _promptTarget(attacker, { allowSelf = false, selfFirst = false, title = 'Select Target' } = {}) {
+  static async _promptTarget(attacker, { allowSelf = false, selfFirst = false, title = 'Select Target', foci = false, out = null } = {}) {
     const _typeBadge = type => {
       if (type === 'npc')     return `<span style="font-size:10px;color:var(--sr-amber)"> [NPC]</span>`;
       if (type === 'vehicle') return `<span style="font-size:10px;color:var(--sr-accent)"> [Vehicle]</span>`;
@@ -4149,10 +4150,20 @@ export class SR3EItem extends Item {
         <span>${foundry.utils.escapeHTML(r.name)}${r.self ? _selfBadge : _typeBadge(r.actor.type)}</span>
       </label>`).join('');
 
+    /* A bonded focus is an astral object a mana COMBAT spell can be cast at (SR3 p.176, TODO 423): one row per bonded focus,
+     * its bonder the defender. Offered only when the caller asks (a mana combat spell, single target). */
+    const fociRows = foci ? game.sr3e.SR3EFoci.targetRows(rows.map(r => r.actor)).filter(r => !allowSelf ? r.ownerRef !== actorRef(attacker) : true) : [];
+    const fociChoices = fociRows.length ? `<div style="font-size:11px;color:var(--sr-muted);margin:6px 0 2px">Foci (astral objects — resist with Force, SR3 p.176)</div>${fociRows.map(r => `
+      <label class="sr-target-row">
+        <input type="radio" name="target-actor" value="${foundry.utils.escapeHTML(r.ref)}"
+               style="width:13px;height:13px;margin:0;accent-color:var(--sr-accent);flex-shrink:0;appearance:auto;-webkit-appearance:radio"/>
+        <span>🔮 ${foundry.utils.escapeHTML(r.name)} <span style="font-size:10px;color:var(--sr-muted)">Force ${r.force} — ${foundry.utils.escapeHTML(r.owner.name)}</span></span>
+      </label>`).join('')}` : '';
+
     let targetId = rows[0].ref;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${attacker.name} — ${title}` },
-      content: `<div class="sr-target-list">${choices}</div>`,
+      content: `<div class="sr-target-list">${choices}${fociChoices}</div>`,
       buttons: [
         {
           label: 'Confirm',
@@ -4168,6 +4179,12 @@ export class SR3EItem extends Item {
     });
 
     if (!targetId) return null;
+    const focusPick = game.sr3e.SR3EFoci.resolveTarget(targetId);
+    if (focusPick) {   // the BONDER is the defender; the focus rides on `out`
+      if (out) out.focus = { ownerRef: actorRef(focusPick.owner), itemId: focusPick.item.id, name: focusPick.item.name,
+        force: game.sr3e.SR3EFoci ? Foci.currentForce(focusPick.focus) : 0 };
+      return focusPick.owner;
+    }
     return actorFrom(targetId) ?? null;
   }
 
@@ -5162,14 +5179,15 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
   static _parseSpellTarget(spellTarget, targetActor, force, spellType, ctx = {}) {
     return SpellTarget.resolve({
       token: spellTarget, spellName: ctx.spellName ?? '', spellType, force,
-      target: SR3EItem._spellTargetFacts(targetActor),
+      target: SR3EItem._spellTargetFacts(targetActor, !!ctx.asFocus),
       inputs: ctx.inputs ?? {},
     });
   }
 
   /** What `SpellTarget.resolve` reads off a target; a vehicle's Body and Armor, mods included (p.150). */
-  static _spellTargetFacts(actor) {
-    const facts = { type: actor?.type, attributes: actor?.system?.attributes };
+  static _spellTargetFacts(actor, asFocus = false) {
+    // A bonded focus is an object: its cast TN is the Object Resistance Table (p.182), asked per cast (TODO 423).
+    const facts = { type: asFocus ? 'focus' : actor?.type, attributes: actor?.system?.attributes };
     if (actor?.type === 'vehicle') Object.assign(facts, { body: vehicleStat(actor, 'body'), armor: vehicleStat(actor, 'armor') });
     return facts;
   }
@@ -5181,19 +5199,19 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
    * GM adjustment on every TN. Every figure is a default: warn, never refuse. Resolves to
    * `{ perTarget: {id: inputs}, shared }` or `null` when the caster cancels.
    */
-  static async _promptSpellTNInputs(caster, targets, spell, force) {
+  static async _promptSpellTNInputs(caster, targets, spell, force, { asFocus = false } = {}) {
     const token = spell.system.target ?? '', name = spell.name, type = spell.system.type ?? 'Mana';
     // Every per-target map is keyed as the card looks it up (TODO 395).
     const key = t => SpellPerTarget.key(t);
     const kinds = SpellPerTarget.map(targets, t => SpellTarget.resolve({
-      token, spellName: name, spellType: type, force, target: SR3EItem._spellTargetFacts(t) }).kind);
+      token, spellName: name, spellType: type, force, target: SR3EItem._spellTargetFacts(t, asFocus) }).kind);
     const kindList = [...new Set(Object.values(kinds))];
     if (!kindList.some(k => SpellTarget.needsPrompt(k))) return { perTarget: {}, shared: {} };
     const opt = (rows, sel) => rows.map(r => `<option value="${r.key}" ${r.key === sel ? 'selected' : ''}>${r.label} — ${r.tn}</option>`).join('');
     const blocks = targets.map(t => {
       const k = kinds[key(t)];
       const resolved = SpellTarget.resolve({ token, spellName: name, spellType: type, force,
-        target: SR3EItem._spellTargetFacts(t) });
+        target: SR3EItem._spellTargetFacts(t, asFocus) });
       const tk = t.getActiveTokens?.() ?? [];
       const row = SpellTarget.defaultDetectionRow({ onCanvas: tk.length > 0, visible: tk.some(x => x.visible) });
       let inner;
@@ -5546,6 +5564,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     const spellTarget = this.system.target ?? '';
 
     let targetActors;
+    let focusTarget = null;   // a bonded focus the spell is cast at (SR3 p.176, TODO 423); its bonder is the one in `targetActors`
     let committedDodgeDice = 0;
     let aoeRegionId = null, aoeMarkerId = null, aoeCenter = null;
     let senseSubject = null;
@@ -5599,9 +5618,13 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       // allowSelf: line of sight to yourself is line of sight. Health spells in
       // particular (Heal, Increase Attribute, Increase Reflexes) are normally self-cast.
       // The GM judges whether a given spell makes sense on its caster — minimal guardrails.
-      const targetActor = await SR3EItem._promptTarget(actor, { allowSelf: true });
+      // A mana COMBAT spell may be cast at a bonded focus instead of a person (SR3 p.176, TODO 423).
+      const pickOut = {};
+      const targetActor = await SR3EItem._promptTarget(actor, { allowSelf: true,
+        foci: /mana/i.test(spellType) && /^\s*combat\s*$/i.test(String(this.system.category ?? '')), out: pickOut });
       if (!targetActor) return null;
       targetActors = [targetActor];
+      focusTarget = pickOut.focus ?? null;
       // Combat spells are resisted (the targeted Attribute vs Force), never dodged. Elemental spells
       // ARE dodged, then soaked (p.183) — decided after the cast, in `_spellResistButton`.
     }
@@ -5634,11 +5657,11 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
      * the minutes since the Deadly damage, Fling's range band) are asked here, after targeting, with a GM
      * adjustment on every TN. Every figure is a default (warn, never refuse). */
     const tnInputs = targetActors.length
-      ? await SR3EItem._promptSpellTNInputs(actor, targetActors, this, force)
+      ? await SR3EItem._promptSpellTNInputs(actor, targetActors, this, force, { asFocus: !!focusTarget })
       : { perTarget: {}, shared: {} };
     if (tnInputs === null) return null;   // cancelled — nothing spent yet
     const parseFor = t => SR3EItem._parseSpellTarget(spellTarget, t, force, spellType,
-      { spellName: this.name, inputs: tnInputs.perTarget[SpellPerTarget.key(t)] ?? {} });
+      { spellName: this.name, asFocus: !!focusTarget, inputs: tnInputs.perTarget[SpellPerTarget.key(t)] ?? {} });
     // Shielding (MitS p.79): +1 TN per die on a protected target, capped per initiate at their grade.
     // Keyed by `SpellPerTarget.key`, as the result card reads them — never by id (TODO 395).
     const shields = SpellPerTarget.map(targetActors, t => game.sr3e.SR3EActor.shieldingOn(actorRef(t)).tn);
@@ -5774,6 +5797,8 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     const spellContext = {
       attackerActorId:   actorRef(actor),
       targetActorIds:    targetActors.map(t => actorRef(t)),
+      // A bonded focus the spell was cast AT (p.176): its bonder is the defender, the focus resists with its Force (TODO 423).
+      focusTarget,
       // Targets that take no Spell Resistance Test (p.183, TODO 191); non-damaging spells only.
       willingTargetIds,
       touch:             /^\s*T/i.test(castRange),

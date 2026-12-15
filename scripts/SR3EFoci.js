@@ -4,6 +4,9 @@
  * refused — a focus that is idle, over the Intelligence limit or the wrong spell is said so and left alone.
  */
 import { Foci } from './data/foci.mjs';
+import { AstralObject } from './data/astral-object.mjs';
+import { MagicLoss } from './data/magic-loss.mjs';
+import { actorFrom, actorRef } from './data/actor-ref.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const FLAG = 'The2ndChumming3e';
@@ -45,7 +48,7 @@ export const SR3EFoci = {
    * `test` = `{ kind, spell?, spirit? }`; pass `{ test }`.
    */
   async promptDice(actor, { test }) {
-    const { usable, idle } = Foci.eligible(SR3EFoci.list(actor), test);
+    const { usable, idle } = Foci.eligible(SR3EFoci.list(actor), test);   // `test.cap` bounds a centering / spell defense / shielding focus
     if (idle.length) ui.notifications.info(`${actor.name}: ${idle.map(f => `${f.name} ${f.why}`).join('; ')}.`);
     if (!usable.length) return { dice: 0, parts: [] };
     const rows = usable.map(f => `<label style="display:flex;gap:8px;align-items:center;justify-content:space-between">
@@ -79,10 +82,91 @@ export const SR3EFoci = {
     return { dice: total, parts: usable.filter(f => alloc[f.id]).map(f => `${f.name} +${alloc[f.id]}`) };
   },
 
-  /** Start of a Combat Turn: spent dice come back (not an expendable focus's). */
+  /** Start of a Combat Turn: spent dice come back (not an expendable focus's) and Force a spell took off a focus in an earlier turn (p.176). */
   async refreshFoci(actor) {
-    const ids = Foci.toRefresh(SR3EFoci.list(actor));
-    for (const id of ids) await actor.items.get(id)?.update({ 'system.focusSpent': 0 });
+    const all = SR3EFoci.list(actor);
+    for (const id of Foci.toRefresh(all)) await actor.items.get(id)?.update({ 'system.focusSpent': 0 });
+    for (const id of Foci.toRecover(all, game.combat?.round ?? 0)) await actor.items.get(id)?.update({ 'system.focusForceLoss': 0 });
+  },
+
+  /** The bonded foci a spell can be cast at (SR3 p.176): `[{ ref, ownerRef, owner, itemId, name, force }]`, for the target dialog. */
+  targetRows(actors) {
+    const rows = [];
+    for (const a of actors ?? []) {
+      for (const f of SR3EFoci.list(a).filter(Foci.targetable)) {
+        rows.push({ ref: Foci.targetRef(actorRef(a), f.id), ownerRef: actorRef(a), owner: a, itemId: f.id,
+          name: f.name, force: Foci.currentForce(f) });
+      }
+    }
+    return rows;
+  },
+
+  /** Resolve a `focus|owner|item` ref to `{ owner, item, focus }` (null when either is gone). */
+  resolveTarget(value) {
+    const t = Foci.parseTarget(value);
+    const owner = t && actorFrom(t.ownerRef);
+    const item = owner?.items?.get(t.itemId);
+    const focus = item ? SR3EFoci.list(owner).find(f => f.id === item.id) : null;
+    return focus ? { owner, item, focus } : null;
+  },
+
+  /**
+   * SR3 p.176 — a spell's damage got through to a focus: Deadly destroys the enchantment, L/M/S take one Force. Written
+   * on the item only when the GM or owner clicks the card's button — never by the system on its own.
+   */
+  async applyStrike(owner, itemId, level) {
+    const f = SR3EFoci.list(owner).find(x => x.id === itemId);
+    const r = Foci.struck(f, level);
+    const it = owner.items.get(itemId);
+    if (!it) return r;
+    if (r.destroyed) await it.update({ 'system.focusDestroyed': true, 'system.focusActive': false, 'system.focusForceLoss': r.newLoss });
+    else if (r.loss) await it.update({ 'system.focusForceLoss': r.newLoss, 'system.focusHurtAt': game.combat?.round ?? 0 });
+    return r;
+  },
+
+  /**
+   * "Resists with Force" on a spell cast at a focus (SR3 p.176): the bonder rolls the focus's Force dice against the spell's Force —
+   * no wound or sustaining modifier, those are the bonder's, not the object's. The staged result is offered back as a button.
+   */
+  async handleResistClick(btn) {
+    const p = JSON.parse(btn.dataset.payload);
+    const hit = SR3EFoci.resolveTarget(Foci.targetRef(p.focusOwnerRef, p.focusItemId));
+    if (!hit) { ui.notifications.warn('Focus: not found — it may have been removed.'); return; }
+    btn.disabled = true;
+    btn.textContent = '⏳ Resisting…';
+    const force = Foci.currentForce(hit.focus);
+    await hit.owner.rollPool(AstralObject.dice(force), Math.max(2, Number(p.spellForce) || 2),
+      `🔮 ${hit.item.name} resists ${p.spellName ?? 'the spell'} (Force ${force})`, {
+        skipWoundMod: true, skipSustainMod: true,
+        isWardSoakRoll: true,
+        wardSoakContext: { wardActorId: p.focusOwnerRef, stagedPower: p.stagedPower, stagedLevel: p.stagedLevel, astralSpell: true,
+          focus: { ownerRef: p.focusOwnerRef, itemId: p.focusItemId, name: hit.item.name, force } },
+      });
+  },
+
+  /** The card's button: write the Force loss (or the destruction) on the item — by hand, GM or owner (p.176). */
+  async handleStrikeClick(btn) {
+    const p = JSON.parse(btn.dataset.payload);
+    const owner = actorFrom(p.ownerRef);
+    if (!owner) return;
+    const before = Foci.currentForce(SR3EFoci.list(owner).find(x => x.id === p.itemId));
+    await SR3EFoci.applyStrike(owner, p.itemId, p.level);
+    const name = owner.items.get(p.itemId)?.name ?? 'The focus';
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: owner }),
+      content: `<div class="sr-roll-card"><div class="sr-roll-meta">${esc(AstralObject.note(p.level, before, name))}</div></div>` });
+  },
+
+  /** Focus addiction (MitS pp.45-46): the Magic Test is rolled by the player; a failure offers the Magic Loss check — never rolled for them. */
+  async addictionTest(actor) {
+    const magic = actor.system?.attributes?.magic?.value ?? actor.system?.attributes?.magic?.base ?? 0;
+    const a = Foci.addiction(SR3EFoci.list(actor), magic);
+    if (!a.over) { ui.notifications.info(`${actor.name}: foci Force ${a.total} is within twice Magic (${a.limit}) — no test (MitS p.45).`); return; }
+    await actor.rollPool(Math.max(1, magic), a.tn, `🔮 ${actor.name} — focus addiction (foci Force ${a.total} > ${a.limit}) Magic Test`, { skipWoundMod: true });
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">🔮 Focus addiction — ${esc(actor.name)}</div>
+        <div class="sr-roll-meta">Foci Force ${a.total} is more than twice Magic (${a.limit}); the Magic Test above is against TN ${a.tn} (MitS p.45). No success → a check for Magic Loss; a talisman geas tied to one of the foci offsets it (MitS p.46).</div>
+        ${MagicLoss.buttonHtml('foci', actorRef(actor), esc)}</div>` });
   },
 
   /** The Magic-tab block: every focus, its Force, bonded and active ticks, and dice left. */
@@ -91,10 +175,13 @@ export const SR3EFoci = {
     const limit = Foci.activeLimit(SR3EFoci.intelligence(actor));
     const over = Foci.overLimit(foci, SR3EFoci.intelligence(actor));
     const power = Foci.powerMagic(foci);
+    const magicNow = actor.system?.attributes?.magic?.value ?? actor.system?.attributes?.magic?.base ?? 0;
+    const addict = Foci.addiction(SR3EFoci.list(actor), magicNow);
     const rows = foci.length ? foci.map(f => {
       const why = Foci.idleReason(f);
+      const hurt = f.loss > 0 && !f.destroyed ? ` · Force ${Foci.currentForce(f)}/${f.force} (hit by a spell — back after a Combat Turn, SR3 p.176)` : '';
       return `<div class="item-row" data-item-id="${f.id}">
-        <span class="item-name">🔮 ${esc(f.name)} <span class="sr-bd-note">${esc(Foci.describe(f))}${Foci.working(f) && f.kind !== 'power' && f.kind !== 'sustaining' ? ` · ${Foci.available(f)}/${f.force} dice` : ''}${why ? ` · <span style="color:var(--sr-amber)">${esc(why)}</span>` : ''}</span></span>
+        <span class="item-name">🔮 ${esc(f.name)} <span class="sr-bd-note">${esc(Foci.describe(f))}${hurt}${Foci.working(f) && f.kind !== 'power' && f.kind !== 'sustaining' ? ` · ${Foci.available(f)}/${f.force} dice` : ''}${why ? ` · <span style="color:var(--sr-amber)">${esc(why)}</span>` : ''}</span></span>
         <label class="item-cell" title="Bonded to its owner with Karma (p.189). The Spend Karma window sets it; tick by hand to correct.">
           <input type="checkbox" data-action="focusBond" data-item-id="${f.id}" ${f.bonded ? 'checked' : ''}/> bonded</label>
         <label class="item-cell" title="Activated: a Simple Action (p.190)">
@@ -107,6 +194,8 @@ export const SR3EFoci = {
         <span style="font-size:12px;color:${over ? 'var(--sr-amber)' : 'var(--sr-muted)'}">${Foci.activeCount(foci)} / ${limit} active (Intelligence)${power ? ` · power focus +${power} Magic for Drain and the spirit ceiling` : ''}</span>
       </div>
       ${over ? '<div class="sr-alert sr-alert--danger" style="margin-bottom:6px">⚠ More foci active than Intelligence (SR3 p.190) — the GM’s call.</div>' : ''}
+      ${addict.over ? `<div class="sr-alert" style="margin-bottom:6px">🔮 Focus addiction (optional, MitS p.45): working foci Force ${addict.total} is more than twice Magic (${addict.limit}).
+        <button type="button" data-action="focusAddiction">🎲 Magic Test vs TN ${addict.tn}</button></div>` : ''}
       ${rows}
       <button type="button" class="btn-add" data-action="focusAdd">+ Add a focus</button>`;
   },
@@ -125,7 +214,7 @@ export const SR3EFoci = {
       render: (_e, d) => {
         const el = d.element, upd = () => {
           const k = el.querySelector('#fc-kind').value, f = parseInt(el.querySelector('#fc-force').value) || 1, p = Foci.price(k, f);
-          el.querySelector('#fc-note').textContent = `${Foci.KINDS[k].note} Book price ${p.nuyen.toLocaleString('en-US')}¥, ${p.avail}, Legality ${p.legality}; bonding ${Foci.bondingCost(k, f)} Karma. Nothing is charged here.`;
+          el.querySelector('#fc-note').textContent = `${Foci.KINDS[k].note} ${p ? `Book price ${p.nuyen.toLocaleString('en-US')}¥, ${p.avail}, Legality ${p.legality}; ` : 'MitS prints no price; '}bonding ${Foci.bondingCost(k, f)} Karma. Nothing is charged here.`;
         };
         el.querySelector('#fc-kind').addEventListener('change', upd);
         el.querySelector('#fc-force').addEventListener('input', upd);
@@ -144,7 +233,7 @@ export const SR3EFoci = {
     const name = `${Foci.KINDS[made.kind].label}${made.forWhat ? ` (${made.forWhat})` : ''} — Force ${made.force}`;
     await actor.createEmbeddedDocuments('Item', [{ name, type: 'gear', system: {
       category: 'Magical Equipment', focusKind: made.kind, focusForce: made.force, focusFor: made.forWhat,
-      cost: p.nuyen, availability: p.avail, legality: p.legality, streetIndex: String(p.index), bookPage: 'SR3 p.305' } }]);
+      ...(p ? { cost: p.nuyen, availability: p.avail, legality: p.legality, streetIndex: String(p.index), bookPage: 'SR3 p.305' } : { bookPage: 'MitS p.45' }) } }]);
   },
 
   /** Ticks on the block. Bonded is the flag the Karma window sets; a weapon focus keeps its own tick. */

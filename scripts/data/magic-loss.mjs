@@ -21,6 +21,8 @@ const TRIGGERS = {
     note: 'Abusing the body with stimulants or other drugs (SR3 p.160); a month of an addiction with Body already at 1 (M&M p.109).' },
   stimpatch:  { label: 'stimpatch overuse', page: 'MitS p.30',
     note: 'More than one stimpatch in 24 hours: at the end of it, a Magic Test against the total of their ratings — no successes, a Magic Loss check.' },
+  foci:       { label: 'focus addiction', page: 'MitS pp.45-46',
+    note: 'An optional rule: a Combat Turn using more than twice Magic in foci Force calls for a Magic Test (TN half the Force); failing it is a check.' },
   totem:      { label: 'straying from the totem\'s path', page: 'SR3 p.160, p.163',
     note: 'A shaman who ignores the totem\'s warnings and keeps straying loses a point of Magic — the gamemaster\'s call when it is time (SR3 p.163).' },
 };

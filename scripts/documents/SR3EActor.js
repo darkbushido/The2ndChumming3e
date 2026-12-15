@@ -49,7 +49,7 @@ import { Foci } from '../data/foci.mjs';
 import { AdeptLevels } from '../data/adept-levels.mjs';
 import { ExtraDamage } from '../data/extra-damage.mjs';
 import { ShockStun, STUN_TN, STUN_STATUS, STUN_PAGE } from '../data/shock-stun.mjs';
-import { actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
+import { ActorRef, actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
 import { MagicLoss } from '../data/magic-loss.mjs';
 import { AstralObject } from '../data/astral-object.mjs';
 import { NpcCorner } from '../data/npc-corner.mjs';
@@ -4397,7 +4397,9 @@ _prepareCharacter(sys, attr) {
         // back. Surviving Level converts to condition-monitor boxes (same L/M/S/D table used
         // everywhere else in this system) and reduces the ward's Force by that many boxes.
         const wsc     = state.wardSoakContext;
-        const ward    = actorFrom(wsc.wardActorId);
+        // A spell cast at a bonded FOCUS (p.176, TODO 423) rides this path: the focus's own Force and name, never the bonder's.
+        const focusCtx = wsc.focus ?? null;
+        const ward    = focusCtx ? { name: focusCtx.name, system: { force: focusCtx.force } } : actorFrom(wsc.wardActorId);
         const STAGES  = ['L', 'M', 'S', 'D'];
         let idx       = STAGES.indexOf(wsc.stagedLevel);
         let remaining = successes;
@@ -4418,6 +4420,16 @@ _prepareCharacter(sys, attr) {
               🛡 ${successes} soak hit${successes !== 1 ? 's' : ''} — damage staged down to <strong>${wsc.stagedPower}${finalLevel}</strong>.
               ${wardOut ? `<br>${AstralObject.note(finalLevel, ward?.system?.force, wardName)}` : ''}
             </div>`;
+          if (focusCtx) {
+            // Force damage on a focus is the GM's or its bonder's to apply, by hand — never automatic (the ethos; p.176).
+            const strikePayload = JSON.stringify({ ownerRef: focusCtx.ownerRef, itemId: focusCtx.itemId, level: finalLevel }).replace(/'/g, '&#39;');
+            postRollHtml += `
+            <div class="sr-soak-action">
+              <button class="sr3e-focus-strike-btn" data-payload='${strikePayload}'>
+                🔮 ${finalLevel === 'D' ? `Destroy ${wardName}'s enchantment` : `Take 1 Force off ${wardName}`}
+              </button>
+            </div>`;
+          } else {
           const assignPayload = JSON.stringify({ wardActorId: wsc.wardActorId, boxes: wardBoxes }).replace(/'/g, '&#39;');
           postRollHtml += `
             <div class="sr-soak-action">
@@ -4425,6 +4437,7 @@ _prepareCharacter(sys, attr) {
                 🩸 Assign ${SR3EActor._woundName(finalLevel)} Damage to ${wardName}
               </button>
             </div>`;
+          }
         }
 
       } else if (state.isSpellDefenseRoll && state.spellDefenseContext) {
@@ -4434,8 +4447,10 @@ _prepareCharacter(sys, attr) {
         const defenderName = defender?.name ?? 'Defender';
         const spell        = sdc.spellContext;
         const targets      = spell.targetActorIds ?? [];
+        // The bonder of a focus the spell was cast at always covers it, wherever they are (p.176, TODO 423).
+        const coversFocus = spell.focusTarget && defender && ActorRef.same(defender, spell.focusTarget.ownerRef);
         spell.defenseReductions = SpellDefense.reduce(spell.defenseReductions,
-          { subjects: defender?.system?.spellDefenseSubjects, targetIds: targets, successes });
+          { subjects: coversFocus ? [...(defender?.system?.spellDefenseSubjects ?? []), ...targets] : defender?.system?.spellDefenseSubjects, targetIds: targets, successes });
         // The most successes any target still faces — the number the next card carries.
         const newSuccesses = targets.length
           ? Math.max(...targets.map(id => SpellDefense.left(spell.hitsByTarget?.[id] ?? spell.castSuccesses, spell.defenseReductions, id)))
@@ -11684,6 +11699,11 @@ _prepareCharacter(sys, attr) {
   // SPELL DEFENSE
   // ---------------------------------------------------------------------------
 
+  /** A mage's whole Spell Pool, spent or not — the ceiling on a spell defense / shielding focus's dice (MitS p.45). */
+  static spellPoolTotal(actor) {
+    return (SR3EActor.spellPoolFor(actor.system.attributes ?? {}) ?? 0) + (actor.system.spellPoolMod ?? 0);
+  }
+
   /**
    * Commit dice to the Spell Defense pool for this round.
    * Spell Pool dice are spent immediately; Sorcery dice are tracked separately
@@ -11983,6 +12003,9 @@ _prepareCharacter(sys, attr) {
     const metaDice = (shield ? shield.sor + shield.spl : 0) + (reflect ? reflect.sor + reflect.spl : 0);
     if (subjects === null || (!declared && sor + spl + metaDice === 0)) return null;
     await actor.setSpellDefenseSubjects(subjects);
+    // A shielding focus's dice (MitS p.45), never more than the Spell Pool — offered once, when the shielding is first declared.
+    const shieldFocus = shield && !shieldSet ? await game.sr3e.SR3EFoci.promptDice(actor, { test: { kind: 'shielding', cap: SR3EActor.spellPoolTotal(actor) } }) : { dice: 0, parts: [] };
+    if (shield) shield.sor += shieldFocus.dice;
     if (shield && shieldSet) await actor.setShielding(shieldSet, shield.subjects);
     else if (shield && shield.sor + shield.spl > 0) {
       const both = shield.subjects.filter(s => subjects.includes(s));
@@ -12039,7 +12062,9 @@ _prepareCharacter(sys, attr) {
     const tokens   = (game.scenes?.viewed ?? game.scenes?.active)?.tokens?.contents ?? [];
     const rows     = tokens.filter(t => !t.actorLink).map(t => t.actor).filter(Boolean);
     const all      = [...game.actors.contents, ...rows];
-    return all.filter(a => ((a.system.spellDefensePool ?? 0) > 0 || (a.system.reflectingPool ?? 0) > 0) && actorRef(a) !== sc.attackerActorId);
+    // A spell cast AT a focus is defended by its bonder alone, from anywhere (SR3 p.176, TODO 423).
+    const bonded   = sc.focusTarget ? a => ActorRef.same(a, sc.focusTarget.ownerRef) : () => true;
+    return all.filter(a => bonded(a) && ((a.system.spellDefensePool ?? 0) > 0 || (a.system.reflectingPool ?? 0) > 0) && actorRef(a) !== sc.attackerActorId);
   }
 
   /** The scene token of an actor, if it has one here. */
@@ -12080,7 +12105,9 @@ _prepareCharacter(sys, attr) {
   }
 
   /** The ⚠ notes under one mage's button: not protecting anyone here, or a subject out of reach. */
-  static _spellDefenseWarnings(mage, targetIds) {
+  static _spellDefenseWarnings(mage, targetIds, sc = null) {
+    // The bonder defends a focus "no matter where he is" (p.176): no subject list, range or plane to warn about.
+    if (sc?.focusTarget && ActorRef.same(mage, sc.focusTarget.ownerRef)) return [];
     const covered = SpellDefense.covered(mage.system.spellDefenseSubjects, targetIds);
     if (!targetIds.length) return [];
     if (!covered.length) return ['not protecting any target — the GM may allow it'];
@@ -12107,7 +12134,7 @@ _prepareCharacter(sys, attr) {
     }
 
     const defenderHtml = defenders.map(a => {
-      const warnings = SR3EActor._spellDefenseWarnings(a, sc.targetActorIds ?? []);
+      const warnings = SR3EActor._spellDefenseWarnings(a, sc.targetActorIds ?? [], sc);
       const rows = [['spellDefensePool', '🛡', 'Roll Spell Defense', false], ['reflectingPool', '🪞', 'Reflect', true]]
         .filter(([field]) => (a.system[field] ?? 0) > 0)
         .map(([field, icon, verb, reflect]) => {
@@ -12316,10 +12343,15 @@ _prepareCharacter(sys, attr) {
 
     await useDice(dicesToUse);
 
+    // Foci add dice to Spell Defense (SR3 p.190: a category or power focus; MitS p.45: a spell defense focus, never more than
+    // the Spell Pool) — asked at the roll, spent on the item, never added by themselves. Reflecting is not Spell Defense.
+    const focus = reflect ? { dice: 0, parts: [] } : await game.sr3e.SR3EFoci.promptDice(defender, { test: {
+      kind: 'defense', spell: { name: sc.spellName ?? '', category: sc.category ?? '' }, cap: SR3EActor.spellPoolTotal(defender) } });
+
     await defender.rollPool(
-      dicesToUse,
+      dicesToUse + focus.dice,
       force,
-      rollLabel,
+      focus.dice ? `${rollLabel} (${focus.parts.join(', ')})` : rollLabel,
       {
         isSpellDefenseRoll:   true,
         spellDefenseContext:  { defenderActorId, currentSuccesses, spellContext: sc, force },
@@ -12384,6 +12416,28 @@ _prepareCharacter(sys, attr) {
      * here, so counterspelling (which lowers `attackSuccesses` first) still applies. */
     if (VehicleSpell.damages({ targetType: tActor.type, isCombatSpell: sc.isCombatSpell })) {
       return SR3EActor._vehicleSpellHit(sc, targetId, tActor, attackSuccesses);
+    }
+    /* ── A mana combat spell cast AT a bonded focus · SR3 p.176 (TODO 423) ─────────────────────────
+     * The focus resists with its FORCE; its bonder (the "target" here) may add Spell Defense dice from anywhere.
+     * Force damage is applied by hand from the card afterwards. */
+    if (sc.focusTarget && ActorRef.same(sc.focusTarget.ownerRef, targetId)
+        && AstralObject.resistsWithForce({ targetType: 'focus', spellType: sc.spellType, isCombatSpell: sc.isCombatSpell })) {
+      const staged = SR3EItem.stageDamage(sc.damageBase, attackSuccesses);
+      const payload = JSON.stringify({
+        focusOwnerRef:   sc.focusTarget.ownerRef,
+        focusItemId:     sc.focusTarget.itemId,
+        attackerActorId: sc.attackerActorId,
+        stagedPower:     staged.power,
+        stagedLevel:     staged.level,
+        spellForce:      sc.force,
+        spellName:       sc.spellName ?? 'Spell',
+      }).replace(/'/g, '&#39;');
+      return `
+      <div class="sr-soak-action">
+        <button class="sr3e-focus-resist-btn" data-payload='${payload}'>
+          🔮 ${sc.focusTarget.name}: Resists with Force ${sc.focusTarget.force ?? '?'} (SR3 p.176)
+        </button>
+      </div>`;
     }
     if (!sc.isElemental && !sc.isFling && !sc.isClout && WillingTarget.isNonLiving(tActor.type)) {
       if (sc.isDetection) return SR3EActor._detectionLine(tActor.name, attackSuccesses);
@@ -13103,7 +13157,7 @@ _prepareCharacter(sys, attr) {
     const hasDispelSpec = /dispel/i.test(sorcerySpec);
 
     // Dialog: gather spell info
-    let force = null, originalSuccesses = null, drainCode = '', cancelled = true;
+    let force = null, originalSuccesses = null, drainCode = '', dispelCategory = '', cancelled = true;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${this.name} — Dispel Spell` },
       content: `
@@ -13122,7 +13176,10 @@ _prepareCharacter(sys, attr) {
           <input type="number" id="dispel-orig" value="1" min="0" max="99" style="width:70px"/>
           <label>Drain Code:</label>
           <input type="text" id="dispel-drain" value="" placeholder="e.g. (F/2)S" style="width:120px"/>
+          <label>Spell category:</label>
+          <select id="dispel-cat" style="width:150px"><option value="">(not stated)</option>${['Combat', 'Detection', 'Health', 'Illusion', 'Manipulation', 'Control', 'Elemental', 'Telekinetic', 'Transformation'].map(c => `<option value="${c}">${c}</option>`).join('')}</select>
         </div>
+        <div style="font-size:11px;color:var(--sr-muted);margin-top:4px">A spell category focus adds its Force in dice to Dispelling a spell of its category (SR3 p.190); a specific spell focus cannot.</div>
       `,
       buttons: [
         {
@@ -13134,6 +13191,7 @@ _prepareCharacter(sys, attr) {
             force               = Math.max(1, parseInt(dialog.element.querySelector('#dispel-force')?.value) || 1);
             originalSuccesses   = Math.max(0, parseInt(dialog.element.querySelector('#dispel-orig')?.value) || 0);
             drainCode           = dialog.element.querySelector('#dispel-drain')?.value?.trim() ?? '';
+            dispelCategory      = dialog.element.querySelector('#dispel-cat')?.value ?? '';
           }
         },
         { label: 'Cancel', action: 'cancel' },
@@ -13178,14 +13236,16 @@ _prepareCharacter(sys, attr) {
       spellDice = dispelSpent;
     }
 
-    const pool = Math.max(1, sorceryDice + spellDice);
+    // A spell category focus adds dice to Dispelling a spell of its category (SR3 p.190) — asked, spent on the item.
+    const dispelFocus = await game.sr3e.SR3EFoci.promptDice(this, { test: { kind: 'dispel', spell: { name: '', category: dispelCategory } } });
+    const pool = Math.max(1, sorceryDice + spellDice + dispelFocus.dice);
     // Remaining spell pool for drain resist (spent is now updated)
     const spellPoolForDrain = Math.max(0, spTotal - (this.system.spellPoolSpent ?? 0));
 
     const sorceryLabel = hasDispelSpec
       ? `Sorcery ${sorceryRating} (${sorceryRating + 2}) — Dispelling`
       : `Sorcery ${sorceryRating}`;
-    const label = `✦ ${this.name} — Dispel [F${force}] ${sorceryLabel}`;
+    const label = `✦ ${this.name} — Dispel [F${force}] ${sorceryLabel}${dispelFocus.dice ? ` + ${dispelFocus.parts.join(', ')}` : ''}`;
 
     // Drain is Physical if Force > the Magic ATTRIBUTE — the effective one, as casting reads it (F5)
     const drainIsPhysical = SR3EActor.drainIsPhysical(force, this.system.attributes, { focusMagic: game.sr3e.SR3EFoci.powerMagic(this) });
@@ -13291,9 +13351,14 @@ _prepareCharacter(sys, attr) {
     });
     if (cancelled) return null;
 
-    const pool  = Math.max(1, conjDice + chaDice);
+    // A spirit focus (or a power focus) adds dice to controlling and banishing that type of spirit (SR3 p.190) — a Conjuring Test.
+    const spiritKey  = game.sr3e.SR3ESpiritSummoning._spiritFlag(spirit, 'spiritTypeKey') ?? '';
+    const banishFocus = await game.sr3e.SR3EFoci.promptDice(this, { test: { kind: 'conjuring',
+      spirit: { typeKey: spiritKey, label: game.sr3e.SR3ESpiritSummoning.TYPES?.[spiritKey]?.label ?? spirit.name } } });
+    const pool  = Math.max(1, conjDice + chaDice + banishFocus.dice);
     const parts = [`Conjuring ${conjDice}`];
     if (chaDice > 0) parts.push(`CHA ${chaDice} (summoner bonus)`);
+    if (banishFocus.dice > 0) parts.push(...banishFocus.parts);
     const label = `🌀 ${this.name} — Banish ${spirit.name} [F${spiritForce}] — ${parts.join(' + ')}`;
 
     return this.rollPool(pool, spiritForce, label, {

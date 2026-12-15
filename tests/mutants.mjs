@@ -135,6 +135,7 @@ const MAGICLOSS = { module: '../scripts/data/magic-loss.mjs', klass: 'MagicLoss'
 const ADEPTLEVELS = { module: '../scripts/data/adept-levels.mjs', klass: 'AdeptLevels' };
 const INITASTRAL = { module: '../scripts/data/initiate-astral.mjs', klass: 'InitiateAstral' };
 const FOCI = { module: '../scripts/data/foci.mjs', klass: 'Foci' };
+const FOCI_TESTS = { specific: ['sorcery', 'drain'], category: ['sorcery', 'drain', 'defense', 'dispel'], power: ['sorcery', 'conjuring', 'drain', 'defense'], spelldefense: ['defense'], shielding: ['shielding'], centering: ['centering'] };
 const RITUAL = { module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery' };
 const CONJEX = { module: '../scripts/data/conjuring-extras.mjs', klass: 'Conjuring' };
 const INITTESTS = { module: '../scripts/data/initiation-tests.mjs', klass: 'InitiationTests' };
@@ -7365,6 +7366,115 @@ export const MUTANTS = [
     ...ADEPTGEASA, method: 'powerOff',
     was:    'powers under a geas the adept gave up still working; MitS p.33: they may no longer use them',
     impl:   (system = {}, geasa = []) => !!(geasa ?? []).find(g => g.id === system?.geasId)?.broken,
+  },
+
+  /* ── Foci in Spell Defense, Dispelling, banishing; the MitS foci; focus addiction (TODO 419) ──── */
+  {
+    id:     'foci-spell-defense-focus-ignores-pool-cap',
+    suite:  'foci-defense',
+    ...FOCI, method: 'eligible',
+    was:    'a spell defense / shielding / centering focus giving its whole Force past the Spell Pool or Centering skill; MitS pp.44-45',
+    impl:   (foci, test = {}) => {
+      const usable = [], idle = [];
+      for (const f of foci ?? []) {
+        if (!FOCI_TESTS[f.kind]?.includes(test.kind) || !f.bonded || !f.active) continue;
+        usable.push({ ...f, dice: Math.max(0, f.force - f.spent) });
+      }
+      return { usable, idle };
+    },
+  },
+  {
+    id:     'foci-specific-focus-helps-spell-defense',
+    suite:  'foci-defense',
+    ...FOCI, method: 'eligible',
+    was:    'a specific spell focus adding dice to Spell Defense or Dispelling; SR3 p.190: it cannot',
+    impl:   (foci, test = {}) => {
+      const usable = (foci ?? []).filter(f => f.bonded && f.active && ['specific', 'category', 'power', 'spelldefense'].includes(f.kind)
+        && ['defense', 'dispel'].includes(test.kind)).map(f => ({ ...f, dice: f.force }));
+      return { usable, idle: [] };
+    },
+  },
+  {
+    id:     'foci-power-focus-helps-dispelling',
+    suite:  'foci-defense',
+    ...FOCI, method: 'eligible',
+    was:    'a power focus adding dice to Dispelling; SR3 p.190: power foci dice are for Spell Defense, not Dispelling',
+    impl:   (foci, test = {}) => {
+      const usable = (foci ?? []).filter(f => f.bonded && f.active && f.kind === 'power' && ['defense', 'dispel'].includes(test.kind)).map(f => ({ ...f, dice: f.force }));
+      return { usable, idle: [] };
+    },
+  },
+  {
+    id:     'focus-addiction-counts-idle-foci',
+    suite:  'foci-defense',
+    ...FOCI, method: 'addiction',
+    was:    'focus addiction totalling every focus carried, not the active ones; MitS p.45: the total Force of the ACTIVE foci',
+    impl:   (foci, magic) => { const total = (foci ?? []).reduce((s, f) => s + (f.force | 0), 0); return { total, limit: 2 * magic, over: total > 2 * magic, tn: Math.max(2, Math.floor(total / 2)) }; },
+  },
+  {
+    id:     'focus-addiction-tn-is-full-force',
+    suite:  'foci-defense',
+    ...FOCI, method: 'addiction',
+    was:    'the focus addiction Magic Test at the total Force instead of half of it (rounded down); MitS p.45',
+    impl:   (foci, magic) => { const total = (foci ?? []).filter(f => f.bonded && f.active).reduce((s, f) => s + (f.force | 0), 0); return { total, limit: 2 * magic, over: total > 2 * magic, tn: Math.max(2, total) }; },
+  },
+  {
+    id:     'focus-addiction-at-twice-magic-inclusive',
+    suite:  'foci-defense',
+    ...FOCI, method: 'addiction',
+    was:    'the addiction test triggered AT twice Magic instead of above it; MitS p.45: "greater than twice his Magic"',
+    impl:   (foci, magic) => { const total = (foci ?? []).filter(f => f.bonded && f.active).reduce((s, f) => s + (f.force | 0), 0); return { total, limit: 2 * magic, over: total >= 2 * magic, tn: Math.max(2, Math.floor(total / 2)) }; },
+  },
+  {
+    id:     'spell-defense-focus-bonds-as-specific',
+    suite:  'foci-defense',
+    module: '../scripts/data/karma-uses.mjs', klass: 'GoodKarma', method: 'bondingCost',
+    was:    'a spell defense focus bonded at the Specific Spell rate (1 × Force); MitS p.45: 3 × Force, shielding 4 ×',
+    impl:   (key, force) => ({ spelldefense: 1, shielding: 1, centering: 1 })[key] * force || null,
+  },
+
+  /* ── A spell cast at a bonded focus (TODO 423) ─────────────────────────────────────────────── */
+  {
+    id:     'focus-struck-deadly-takes-one-force',
+    suite:  'focus-target',
+    ...FOCI, method: 'struck',
+    was:    'a Deadly hit on a focus taking one Force instead of destroying the enchantment; SR3 p.176',
+    impl:   (f, level) => ['L', 'M', 'S', 'D'].includes(level) ? { destroyed: false, loss: 1, newLoss: (f.loss | 0) + 1 } : { destroyed: false, loss: 0, newLoss: f.loss | 0 },
+  },
+  {
+    id:     'focus-struck-light-destroys',
+    suite:  'focus-target',
+    ...FOCI, method: 'struck',
+    was:    'a Light, Moderate or Serious hit destroying a focus; SR3 p.176: each of L, M, S takes one Force',
+    impl:   (f, level) => level ? { destroyed: true, loss: f.force | 0, newLoss: f.force | 0 } : { destroyed: false, loss: 0, newLoss: f.loss | 0 },
+  },
+  {
+    id:     'focus-force-loss-never-recovers',
+    suite:  'focus-target',
+    ...FOCI, method: 'toRecover',
+    was:    'a hurt focus never getting its Force back; SR3 p.176: it recovers in one Combat Turn with no further damage',
+    impl:   () => [],
+  },
+  {
+    id:     'focus-force-recovers-the-same-turn',
+    suite:  'focus-target',
+    ...FOCI, method: 'toRecover',
+    was:    'a focus recovering its Force in the very turn it was hit; SR3 p.176: after one Combat Turn untouched',
+    impl:   (foci) => (foci ?? []).filter(f => f && f.loss > 0 && !f.destroyed).map(f => f.id),
+  },
+  {
+    id:     'focus-hurt-resists-with-full-force',
+    suite:  'focus-target',
+    ...FOCI, method: 'currentForce',
+    was:    'a focus hit earlier this turn still resisting with its full Force; SR3 p.176: each level reduces the Force by one',
+    impl:   f => (!f || f.destroyed) ? 0 : (f.force | 0),
+  },
+  {
+    id:     'focus-unbonded-is-targetable',
+    suite:  'focus-target',
+    ...FOCI, method: 'targetable',
+    was:    'an unbonded focus offered as a spell target, with no bonder to defend it; SR3 p.176',
+    impl:   f => !!f && !f.destroyed && f.force > 0,
   },
 
 ];

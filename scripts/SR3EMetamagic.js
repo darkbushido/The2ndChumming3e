@@ -2,6 +2,7 @@
  * Metamagic techniques in play · MitS pp.70-79 (TODO 379). The arithmetic is `scripts/data/metamagic.mjs`; this is
  * the dialogs and the rolls. ⚠ Offer, never apply: every technique is a choice the player ticks.
  */
+import { Foci } from './data/foci.mjs';
 import { Centering, Cleansing, Divining, Invoking, Masking, NOTES, Quickening, knows, knownEntries } from './data/metamagic.mjs';
 import { drainLetter } from './data/sustaining.mjs';
 import { actorRef, actorFrom } from './data/actor-ref.mjs';
@@ -39,6 +40,10 @@ export const SR3EMetamagic = {
     const astral = ['dual', 'astral'].includes(actor.system.astralMode);
     let modifiers = Math.max(0, testTN - baseTN);
     let out = null;
+    // A bonded, active Centering focus fills the box (MitS p.44); the player may change it — never added unseen.
+    const focus = Foci.eligible(game.sr3e.SR3EFoci.list(actor), { kind: 'centering', cap: skill });
+    const focusDice = focus.usable.reduce((n, f) => n + f.dice, 0);
+    const focusNote = focus.usable.length ? ` — ${focus.usable.map(f => f.name).join(', ')}` : '';
     const USES = {
       success: `${Centering.USES.success.label} — TN ${testTN}${uses.includes('adept') || astral ? '' : ' (needs astral perception)'}`,
       drain:   `${Centering.USES.drain.label} — TN ${drainTN}`,
@@ -51,7 +56,7 @@ export const SR3EMetamagic = {
           <span style="color:var(--sr-muted)">Free Action; one benefit per Combat Phase; you must be able to perform your creative skill freely (MitS pp.72-74).</span></p>
         ${uses.filter(u => u !== 'adept').map((u, i) => `<label style="display:flex;gap:6px;align-items:center;margin:3px 0">
           <input type="radio" name="sr-cen-use" value="${u}" ${i === 0 ? 'checked' : ''} style="appearance:auto;-webkit-appearance:radio"/> ${USES[u]}</label>`).join('')}
-        ${input('sr-cen-focus', `Centering focus Force (capped at ${skill})`, 0, `min="0"`)}
+        ${input('sr-cen-focus', `Centering focus Force (capped at ${skill})${focusNote}`, focusDice, `min="0"`)}
         ${uses.includes('penalty') ? input('sr-cen-mods', 'Modifiers on this test (penalty use)', modifiers, 'min="0"') : ''}
         <p style="font-size:11px;color:var(--sr-muted);margin:4px 0 0">Centering ${skill} — never higher than your creative skill (p.72).</p>`,
       buttons: [

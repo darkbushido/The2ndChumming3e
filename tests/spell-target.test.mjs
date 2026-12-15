@@ -125,7 +125,7 @@ export async function run(t) {
   const heal = read('scripts/SR3EHealing.js');
   t.ok('_parseSpellTarget delegates to SpellTarget.resolve', /_parseSpellTarget\([^)]*\) \{\s*return SpellTarget\.resolve/.test(item));
   t.ok('the cast asks for the table / toxin / minutes inputs before computing the TN',
-    /_promptSpellTNInputs\(actor, targetActors, this, force\)[\s\S]{0,900}targetTNs = SpellPerTarget\.map/.test(item));
+    /_promptSpellTNInputs\(actor, targetActors, this, force[,)][\s\S]{0,900}targetTNs = SpellPerTarget\.map/.test(item));
   t.ok('a cancelled TN dialog cancels the cast', /tnInputs === null\) return null/.test(item));
   t.ok('the dialog is a DialogV2.wait', /static async _promptSpellTNInputs[\s\S]{0,9000}DialogV2\.wait/.test(item));
   t.ok('the card carries the non-simple TN source', /parsedPrimary\.source/.test(item));

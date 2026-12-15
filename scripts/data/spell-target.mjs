@@ -177,6 +177,8 @@ export const SpellTarget = {
 
     // A vehicle is not resisted by an attribute: its own Object Resistance sets the TN (p.150).
     if (target?.type === 'vehicle' && ['attr', 'blank', 'attribute', 'reaction', 'essence', 'unknown', 'object'].includes(kind)) kind = 'vehicle';
+    // A bonded focus is an astral object (p.176; TODO 423): the Object Resistance Table sets the cast TN, as for any object (p.182).
+    if (target?.type === 'focus' && ['attr', 'blank', 'attribute', 'reaction', 'essence', 'unknown'].includes(kind)) kind = 'object';
 
     switch (kind) {
       case 'attr': {
