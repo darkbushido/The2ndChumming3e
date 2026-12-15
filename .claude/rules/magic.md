@@ -224,8 +224,8 @@ from the totem's path** (SR3 p.163, the GM's call). The Magic tab's 🎲 *Magic 
 **Noticed automatically** (TODO 424): **Deadly Stun to an astral form** (SR3 p.176 — `MagicLoss.disrupts`, a projector only; a dual
 being keeps its body, a spirit has no Magic) offers the check on the damage card — the astral Resist result (`payload.astral`) and a
 spell's Resist result (`MagicLoss.disruptionOffer`); the Magic tab's 🧪 **Stimpatch day…** rolls the Magic Test against the total
-ratings (`MagicLoss.stimpatchDay`, MitS **p.31** — the old cites said p.30; follow-up `stimpatchDay` → `SR3EInitiation.stimpatchRolled`)
-and offers the check on no successes; an **astral quest** disrupted by Stun that knocks the questor out or Deadly Physical (MitS **p.93**,
+ratings (`MagicLoss.stimpatchDay`, MitS **p.31** — the old cites said MitS p.30; follow-up `stimpatchDay` → `SR3EInitiation.stimpatchRolled`)
+and offers the check on no successes; an **astral quest** disrupted by Stun that knocks the questor out or Deadly Physical (**MitS p.93**,
 `MagicLoss.questDisrupts`) is the `quest` trigger on the Magic tab's list (quest damage itself is not modelled). ⚠ **A rigger projecting
 while jacked in has no Magic Loss check in the book** (MitS p.31: a Willpower (10) Test to project, then control of the interface is
 lost) — nothing is offered; the leftover is filed.

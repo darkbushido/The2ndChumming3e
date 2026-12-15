@@ -4179,7 +4179,7 @@ export class SR3EItem extends Item {
     });
 
     if (!targetId) return null;
-    const focusPick = game.sr3e.SR3EFoci.resolveTarget(targetId);
+    const focusPick = game.sr3e?.SR3EFoci?.resolveTarget?.(targetId);
     if (focusPick) {   // the BONDER is the defender; the focus rides on `out`
       if (out) out.focus = { ownerRef: actorRef(focusPick.owner), itemId: focusPick.item.id, name: focusPick.item.name,
         force: game.sr3e.SR3EFoci ? Foci.currentForce(focusPick.focus) : 0 };
