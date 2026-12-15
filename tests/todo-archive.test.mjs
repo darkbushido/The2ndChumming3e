@@ -25,7 +25,7 @@ export async function run(t) {
   t.eq('no ✅ item left in TODO.md — run npm run todo:archive', open.filter(i => i.done).map(i => i.n), []);
   t.eq('nothing unfinished in TODO-DONE.md', closed.filter(i => !i.done).map(i => i.n), []);
 
-  const all = [...open, ...closed].map(i => i.n).filter(n => n < 600).sort((a, b) => a - b);
+  const all = [...open, ...closed].map(i => i.n).sort((a, b) => a - b);
   const max = all.at(-1);
   t.ok('some items exist', all.length > 100, String(all.length));
   t.eq('every number 1..max appears exactly once across both files',
