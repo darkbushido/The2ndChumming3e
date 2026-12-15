@@ -34,11 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**85 open.** 333 done — see [TODO-DONE.md](TODO-DONE.md).
+**84 open.** 336 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[236](#236) Magic Loss checks for the other triggers<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[389](#389) Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[392](#392) Anchoring and anchor foci — split from 379 (provisional number)<br>[393](#393) Possessing — split from 379 (provisional number)<br>[394](#394) Metamagic extras — remainder of 379 (provisional number)<br>[399](#399) The thesis ordeal's formula test — remainder of 381 (provisional number)<br>[400](#400) Learning a metamagic technique by astral quest — remainder of 381 (provisional number)<br>[401](#401) Learning spells: what #382 left — the live pass and two bonuses (provisional number) — remainder of [#382](TODO-DONE.md#382)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[408](#408) A mana spell on an astral barrier or focus is not resisted with its Force (provisional number) — found building [#386](TODO-DONE.md#386)<br>[413](#413) The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number)<br>[416](#416) Fling and Clout against a vehicle are not reduced (provisional number)<br>[417](#417) Spells against characters inside a vehicle (provisional number)<br>[418](#418) Bonded power foci feed a magician adept's Magical Skill Magic (provisional number) — remainder of [#397](TODO-DONE.md#397) |
+| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[369](#369) Foci, ritual sorcery and conjuring extras — remainder of [#176](TODO-DONE.md#176) (provisional number)<br>[389](#389) Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[392](#392) Anchoring and anchor foci — split from 379 (provisional number)<br>[393](#393) Possessing — split from 379 (provisional number)<br>[394](#394) Metamagic extras — remainder of 379 (provisional number)<br>[399](#399) The thesis ordeal's formula test — remainder of 381 (provisional number)<br>[400](#400) Learning a metamagic technique by astral quest — remainder of 381 (provisional number)<br>[401](#401) Learning spells: what #382 left — the live pass and two bonuses (provisional number) — remainder of [#382](TODO-DONE.md#382)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[413](#413) The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number)<br>[417](#417) Spells against characters inside a vehicle (provisional number)<br>[418](#418) Bonded power foci feed a magician adept's Magical Skill Magic (provisional number) — remainder of [#397](TODO-DONE.md#397)<br>[610](#610) A focus cannot be targeted by a spell, so its bonder cannot defend it (provisional number) — remainder of [#408](TODO-DONE.md#408)<br>[611](#611) Astral-combat disruption and the other Magic Loss triggers are not detected (provisional number) — remainder of [#236](TODO-DONE.md#236) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[387](#387) Calendar drives astral projection and sunrise/sunset — remainder of [#371](TODO-DONE.md#371) (provisional number) |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
@@ -148,17 +148,6 @@ rules the grenade flow already has, with missile Intelligence added.
 
 **Built, waiting on the pack build** (2026-12-08): `scripts/data/rocket.mjs`, the attack flow and the six items in
 `packs-src/`. Left: `npm run packs:build` with Foundry closed, then TESTING.md §127. Remainders are [#365](#365).
-
-## 236. Magic Loss checks for the other triggers — **found in the 0.7.0 rules check, 2026-10-19**
-
-**Group:** 📕 Rules not implemented · **Systems:** magic, adepts
-
-The Magic Loss check itself is right (2D6 at or under Magic, a 2 always loses — SR3 p.160, `MagicLoss.lost`), but
-only the healing flow (a Deadly wound, an Awakened patient treated without the +2) calls for it. The book also calls
-for it on **drug abuse**, **disruption in astral combat** (SR3 p.175, "must immediately check for Magic Loss"),
-and **straying from a totem's path** (rules check `magic/physical-adepts.md#15`). Today the banishing card and the
-drug text only say "check for Magic Loss". Wanted: each of those offers the check as a button, never rolled for the
-player.
 
 ## 239. Shock Glove charges — **found in the 0.7.0 rules check, 2026-10-19**
 
@@ -424,14 +413,6 @@ probe and scramble do not attack at all.
 **SR3 pp.221-225.** Parry attack, position attack and evade detection have no flow (the GM edits the TN or Power). Black Hammer and
 Killjoy (on the decker, as black IC) and Slow (on proactive IC) are not offered by the attack dialog.
 
-## 408. A mana spell on an astral barrier or focus is not resisted with its Force (provisional number) — found building [#386](TODO-DONE.md#386) — **filed 2026-12-14**
-
-**Group:** 📕 Rules not implemented · **Systems:** magic
-
-**SR3 p.176:** the object resists with its Force; Deadly destroys it, L/M/S take 1 Force, recovered after an undamaged Combat Turn. A
-ward targeted by a spell today gets the ordinary Resist card on an attribute it does not have. A focus cannot be targeted at all, so
-its bonder cannot defend it either; circles and lodges are not modelled as barriers (MitS p.83 warnings read wards only).
-
 ## 413. The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number) — **found in TODO 411**
 
 **Group:** 📕 Rules not implemented · **Systems:** ranged, gear
@@ -440,17 +421,6 @@ CC p.13: the launcher's range is an aerodynamic grenade's (SR3 p.119) and its pa
 characters may anchor it, adding 1 to the target number and to the scatter dice, with the lowest Strength of the three
 setting range. The system gives it the `SL` bands (STR × 1/2/3/5, not from the book), rolls it as a single-target
 weapon and has no anchor option. It already rolls Projectile Weapons.
-
-## 416. Fling and Clout against a vehicle are not reduced (provisional number) — **found in TODO 407**
-
-**Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
-
-Both are ranged attacks (SR3 p.197) and go down the dodge and soak path with their full code against a vehicle; p.149 halves a
-weapon's Power and drops its Level there, and Clout does Stun, which a vehicle has no track for. Neither page says how p.150 applies
-to them. The maintainer's ruling.
-
-**Ruling (the maintainer, 2026-12-15):** both take the **elemental path** against a vehicle — Power halved, Damage Level
-down one, the vehicle's resistance test; Clout's Stun lands on the vehicle's one damage track as Physical.
 
 ## 417. Spells against characters inside a vehicle (provisional number) — **found in TODO 406**
 
@@ -467,6 +437,25 @@ those aboard, but what cover the vehicle gives them (p.149 takes Body or Armor o
 **MitS p.24:** a bonded power focus's Magic Attribute Points add to a magician adept's effective Magic for Magical Skills only.
 #397 reads a typed number (`system.powerFocusMagic`, Magic tab) because foci are plain gear with no bonded flag. When TODO 369
 tracks bonded foci, derive it from the bonded Power Focus items' Force instead, and drop the typed box.
+
+## 610. A focus cannot be targeted by a spell, so its bonder cannot defend it (provisional number) — remainder of [#408](TODO-DONE.md#408) — **filed 2026-12-15**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**SR3 p.176:** a mana spell at a focus is resisted with the focus's Force; its bonder may add Spell Defense dice from anywhere; Deadly
+destroys the enchantment, L/M/S take 1 Force back after a Combat Turn. `AstralObject` (`scripts/data/astral-object.mjs`) already
+resolves it for a `focus` target. Missing: foci are plain gear with no bonded flag and spell targets are actors, so a focus cannot be
+picked. Build it with the bonded-foci tracking of TODO 369: a target row per bonded focus, its bonder as the defender, Force damage
+kept on the item. Circles and lodges (p.176) stay unmodelled as barriers.
+
+## 611. Astral-combat disruption and the other Magic Loss triggers are not detected (provisional number) — remainder of [#236](TODO-DONE.md#236) — **filed 2026-12-15**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**SR3 p.176:** an astral form that takes Deadly Stun is disrupted and must check for Magic Loss. The check is offered only on the
+banishing card (the banisher's Magic at 0), the monthly drug test at Body 1, and the Magic tab's 🎲 *Magic Loss check…* card; astral combat
+damage has no hook that notices Deadly Stun. Also not triggered: a stimpatch day's Magic Test (MitS p.30 — the card is
+offered by hand), a rigger's jacked-in projection (MitS), and an astral quest's failure (MitS).
 
 ### 🪄 Spells & drugs
 

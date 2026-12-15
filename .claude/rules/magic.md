@@ -212,7 +212,7 @@ Every trigger the book names offers the check as a **🎲 button — the player'
 `MagicLoss.buttonHtml`; the handler in `sr3e.js` shares the group-oath one): **disrupted in astral combat** (p.176 — the
 banishing card when the banisher's Magic reaches 0), **drug abuse** (p.160; M&M p.109's monthly test at Body 1, Awakened only),
 **stimpatch overuse** (MitS p.30: a Magic Test against the total ratings over 24 h, no successes → the check) and **straying
-from the totem's path** (p.163, the GM's call). The Magic tab's 🎲 *Magic Loss check…* posts a card for any of them. Open:
+from the totem's path** (SR3 p.163, the GM's call). The Magic tab's 🎲 *Magic Loss check…* posts a card for any of them. Open:
 astral-combat Deadly Stun to an astral form (no astral damage-resolution hook offers it yet), a rigger's/cyber triggers.
 
 **Several spells in one action** (SR3 p.181, TODO 370; `scripts/data/multi-cast.mjs`, `SR3EItem.castSeveral`, Magic tab
