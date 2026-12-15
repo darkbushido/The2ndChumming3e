@@ -54,6 +54,7 @@ import { SR3ELegwork } from './SR3ELegwork.js';
 import { SR3EMIJI } from './SR3EMIJI.js';
 import { SR3EClocks } from './SR3EClocks.js';
 import { SR3EAstralDomains } from './SR3EAstralDomains.js';
+import { SR3EControl } from './SR3EControl.js';
 import { SR3EMagicGroups, groupList, recordBreach } from './SR3EMagicGroups.js';
 import { MagicGroups } from './data/magic-group.mjs';
 import { MagicLoss } from './data/magic-loss.mjs';
@@ -175,7 +176,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic };
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
@@ -4173,6 +4174,32 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'domaincancel', i)) return;
       await SR3EAstralDomains.cancelServices(JSON.parse(btn.dataset.payload));
+    });
+  });
+
+  // 🔌 The Willpower (10) Test to project while jacked in (MitS p.31, TODO 426) — only the player rolls it.
+  html.querySelectorAll('.sr-jacked-project-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'jackedproj', i)) return;
+    const p = _payload(btn);
+    if (!_isDecider(p)) return _denyBtn(btn, 'Only this character\'s player (or the GM) rolls the test.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'jackedproj', i)) return;
+      await SR3EAstralDomains.rollJackedProjection(JSON.parse(btn.dataset.payload));
+    });
+  });
+
+  // 🌀 Control of a spirit changes hands (SR3 p.189, TODO 425) — the challenger's or the old master's owner, or the GM, clicks it.
+  html.querySelectorAll('.sr-control-take-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'ctltake', i)) return;
+    const pl = _payload(btn);
+    if (pl && !_mineAny(pl.challengerRef, pl.controllerRef)) return _denyBtn(btn, 'Only the two magicians\' owners (or the GM) hand a spirit over.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'ctltake', i)) return;
+      await SR3EControl.takeControl(JSON.parse(btn.dataset.payload));
     });
   });
 

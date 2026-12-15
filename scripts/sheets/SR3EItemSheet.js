@@ -11,6 +11,7 @@ import {
 } from '../config.js';
 import { DetectionSpells } from '../data/detection-spells.mjs';
 import { Foci } from '../data/foci.mjs';
+import { FociStack } from '../data/foci-stack.mjs';
 import { SPIRIT_TYPES } from '../documents/SR3ESpiritSummoning.js';
 import { knownRating } from '../data/item-rating.mjs';
 import { gradeNote } from '../data/street.mjs';
@@ -404,6 +405,19 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
       });
     }
 
+    // Stacked foci (TODO 425): each change writes the whole list, like the modifiers below.
+    const stackList = () => (item.system.focusStack ?? []).map(p => ({ kind: p.kind, force: Number(p.force) || 0, for: p.for ?? '', spent: Number(p.spent) || 0, bonded: p.bonded === true }));
+    const stackSave = l => item.update({ 'system.focusStack': l });
+    html.querySelector('.sr-fstack-add')?.addEventListener('click', ev => { ev.preventDefault(); stackSave([...stackList(), { kind: 'spirit', force: 1, for: '', spent: 0, bonded: false }]); });
+    html.querySelectorAll('.sr-fstack-remove').forEach(a => a.addEventListener('click', () => { const l = stackList(); l.splice(Number(a.dataset.idx), 1); stackSave(l); }));
+    for (const [cls, field, conv] of [['.sr-fstack-kind', 'kind', v => v], ['.sr-fstack-force', 'force', v => Math.max(0, parseInt(v) || 0)], ['.sr-fstack-for', 'for', v => v.trim()]]) {
+      html.querySelectorAll(cls).forEach(el => el.addEventListener('change', ev => {
+        ev.stopPropagation();
+        const l = stackList(), i = Number(el.dataset.idx);
+        if (l[i]) { l[i][field] = conv(el.value); stackSave(l); }
+      }));
+    }
+
     // ⚠ Every field of a row, `perRating` included — a row rebuilt from target and value alone would lose it on any edit.
     const list = () => (item.system.modifiers ?? []).map(m => ({ target: m.target, value: Number(m.value) || 0, perRating: m.perRating === true, whenDeployed: m.whenDeployed === true }));
     const save = mods => item.update({ 'system.modifiers': mods });
@@ -588,7 +602,33 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
       ${this._f('Dice spent this turn', 'focusSpent', s.focusSpent, 'number', 'min="0"')}
       ${this._f('Force lost to spells (SR3 p.176; back after a Combat Turn)', 'focusForceLoss', s.focusForceLoss, 'number', 'min="0"')}
       ${this._check('Enchantment destroyed (a Deadly spell, p.176)', 'focusDestroyed', s.focusDestroyed)}
+      ${this._focusStackSection(s, kind)}
       <p class="sr-mod-marking" style="grid-column:1/-1">${foundry.utils.escapeHTML(def.note)}${price ? ` Book price ${price.nuyen.toLocaleString('en-US')}¥, ${price.avail}, Legality ${price.legality} (p.305). Bonding is bought in the Spend Karma window.` : ''}</p>`;
+  }
+
+  /**
+   * Stacked foci · MitS pp.44-45 (TODO 425): the item's OTHER purposes. Rows have no `name` (the form would store them as an
+   * object), so every change writes the whole list — wired in `_onRender`. The Enchanting TN, base time and bonding Karma are the
+   * book's figures for the whole stack, shown for the enchanter; nothing is charged or refused.
+   */
+  _focusStackSection(s, kind) {
+    const edit = this.isEditable;
+    const stack = Array.isArray(s.focusStack) ? s.focusStack : [];
+    const kinds = Object.entries(Foci.KINDS).filter(([k]) => k !== 'weapon');
+    const rows = stack.map((p, i) => `<div class="sr-modifier-row">
+        <select class="sr-fstack-kind" data-idx="${i}" ${edit ? '' : 'disabled'}>${kinds.map(([k, d]) => `<option value="${k}"${k === p.kind ? ' selected' : ''}>${d.label}</option>`).join('')}</select>
+        <input type="number" class="sr-fstack-force" data-idx="${i}" value="${Number(p.force) || 0}" min="0" style="width:56px" title="Force" ${edit ? '' : 'disabled'}/>
+        <input type="text" class="sr-fstack-for" data-idx="${i}" value="${foundry.utils.escapeHTML(p.for ?? '')}" placeholder="spell, category or spirit" ${edit ? '' : 'disabled'}/>
+        ${edit ? `<a class="sr-fstack-remove" data-idx="${i}" title="Remove this purpose">✕</a>` : ''}
+      </div>`).join('');
+    const parts = [{ kind, force: Foci.forceOf(this.document, s.rating) }, ...stack.map(p => ({ kind: p.kind, force: p.force }))];
+    const sum = FociStack.summary(parts);
+    const info = sum.count > 1
+      ? `Stacked (MitS pp.44-45): formula TN ${sum.formulaTN}, ${sum.days} days; Enchanting Test TN ${sum.enchantTN} (highest + half the others + average Force; materials on top); first bonding ${sum.firstBond} Karma; re-bonding ${sum.rebond.map(r => `${Foci.KINDS[r.kind]?.label ?? r.kind} ${r.karma}`).join(' + ')} = ${sum.rebond.reduce((n, r) => n + r.karma, 0)}. Works only when every purpose is bonded (the Foci block ticks each).`
+      : 'One purpose. Add another to make a stacked focus — a spirit 4 / spell defense 3 focus (MitS p.44).';
+    return `<div style="grid-column:1/-1"><span class="field-label">Stacked purposes</span>${rows}
+      ${edit ? '<button type="button" class="sr-fstack-add">+ Add a purpose</button>' : ''}
+      <p class="sr-mod-marking">${foundry.utils.escapeHTML(info)}</p></div>`;
   }
 
   _mountField(s) {

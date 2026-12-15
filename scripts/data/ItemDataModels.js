@@ -361,6 +361,15 @@ export class GearData extends foundry.abstract.TypeDataModel {
       focusForceLoss: new NumberField({ integer: true, initial: 0, min: 0 }),
       focusHurtAt:  new NumberField({ integer: true, initial: 0 }),
       focusDestroyed: new BooleanField({ initial: false }),
+      // Stacked foci (TODO 425, MitS pp.44-45): the item's other purposes, beside its own focusKind/focusForce/focusFor. Each carries
+      // its own Force, what it serves, the dice it has spent this turn and its own bond; read through `Foci.readAll`.
+      focusStack: new ArrayField(new SchemaField({
+        kind:   new StringField({ initial: 'spirit', blank: false, choices: ['expendable', 'specific', 'category', 'spirit', 'power', 'sustaining', 'spelldefense', 'shielding', 'centering'] }),
+        force:  new NumberField({ integer: true, initial: 1, min: 0 }),
+        for:    new StringField({ initial: '', blank: true }),
+        spent:  new NumberField({ integer: true, initial: 0, min: 0 }),
+        bonded: new BooleanField({ initial: false }),
+      })),
       instruction:  new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
       cost:         new NumberField({ integer: true, initial: 0, min: 0 }),
       weight:       new NumberField({ initial: 0, min: 0 }),

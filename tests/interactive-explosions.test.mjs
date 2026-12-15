@@ -39,6 +39,8 @@ const { SR3EInitiationTests } = await import('../scripts/SR3EInitiationTests.js'
 const { SR3EStreet } = await import('../scripts/SR3EStreet.js');              // officer, ID, permit, fence (TODO 374)
 const { SR3EDeckDesigner } = await import('../scripts/SR3EDeckDesigner.js');   // the programming calculator (TODO 323)
 const { SR3ETarIC } = await import('../scripts/SR3ETarIC.js');                 // tar IC's opposed test and Tar Pit Test (TODO 372)
+const { SR3EControl } = await import('../scripts/SR3EControl.js');   // control of a spirit (TODO 425)
+const { SR3EAstralDomains } = await import('../scripts/SR3EAstralDomains.js');   // projecting while jacked in (TODO 426)
 const { SR3EItem } = await import('../scripts/documents/SR3EItem.js');   // Quick Draw's follow-up (TODO 47)
 const { openTestFirstWave, openTestExplode, openTestPending, openTestHighest } = await import('../scripts/data/open-test.mjs');
 
@@ -86,7 +88,7 @@ export async function run(t) {
   globalThis.CONST = { CHAT_MESSAGE_STYLES: { ROLL: 0, OTHER: 1 } };
   globalThis.game.messages = { get: id => messages.get(id) };
   globalThis.game.user = { id: 'gm', isGM: true };
-  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EStreet, SR3EMetamagic, SR3EInitiation, SR3EInitiationTests, SR3ESpellLearning, SR3ERitual };
+  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EStreet, SR3EMetamagic, SR3EInitiation, SR3EInitiationTests, SR3ESpellLearning, SR3ERitual, SR3EControl, SR3EAstralDomains };
   globalThis.CONFIG.queries = {};
   SR3EQuery.register();
 

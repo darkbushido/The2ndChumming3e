@@ -18,8 +18,8 @@ export const SR3EFoci = {
     for (const it of actor?.items ?? []) {
       const rating = it.type === 'melee' ? null : game.sr3e.ItemRating?.itemRating(it) ?? null;
       const bonded = it.type === 'melee' ? !!it.system.focusActive : !!it.getFlag(FLAG, 'bonded');
-      const f = Foci.read(it, { bonded, rating });
-      if (f) out.push({ ...f, item: it });
+      // A stacked focus (MitS pp.44-45, TODO 425) is several foci on one item; `Foci.readAll` expands it.
+      for (const f of Foci.readAll(it, { bonded, rating })) out.push({ ...f, item: it });
     }
     return out;
   },
@@ -74,10 +74,9 @@ export const SR3EFoci = {
     for (const f of usable) {
       const n = alloc[f.id];
       if (!n) continue;
-      const it = actor.items.get(f.id);
       // An expendable focus uses its whole Force on one test (p.190): once spent it is gone.
       const spend = f.kind === 'expendable' ? f.dice : n;
-      await it?.update({ 'system.focusSpent': (it.system.focusSpent ?? 0) + spend });
+      await SR3EFoci.setSpent(actor, f, (f.spent ?? 0) + spend);
     }
     return { dice: total, parts: usable.filter(f => alloc[f.id]).map(f => `${f.name} +${alloc[f.id]}`) };
   },
@@ -85,8 +84,19 @@ export const SR3EFoci = {
   /** Start of a Combat Turn: spent dice come back (not an expendable focus's) and Force a spell took off a focus in an earlier turn (p.176). */
   async refreshFoci(actor) {
     const all = SR3EFoci.list(actor);
-    for (const id of Foci.toRefresh(all)) await actor.items.get(id)?.update({ 'system.focusSpent': 0 });
+    for (const id of Foci.toRefresh(all)) await SR3EFoci.setSpent(actor, all.find(f => f.id === id), 0);
     for (const id of Foci.toRecover(all, game.combat?.round ?? 0)) await actor.items.get(id)?.update({ 'system.focusForceLoss': 0 });
+  },
+
+  /** Write the dice a facet has spent: the item's own, or its entry in `system.focusStack` (TODO 425). */
+  async setSpent(actor, f, value) {
+    const it = actor.items.get(f?.itemId || f?.id);
+    if (!it) return;
+    if (!f.stack) return void await it.update({ 'system.focusSpent': value });
+    const stack = foundry.utils.deepClone(it.system.focusStack ?? []);
+    if (!stack[f.stack - 1]) return;
+    stack[f.stack - 1].spent = value;
+    await it.update({ 'system.focusStack': stack });
   },
 
   /** The bonded foci a spell can be cast at (SR3 p.176): `[{ ref, ownerRef, owner, itemId, name, force }]`, for the target dialog. */
@@ -180,13 +190,13 @@ export const SR3EFoci = {
     const rows = foci.length ? foci.map(f => {
       const why = Foci.idleReason(f);
       const hurt = f.loss > 0 && !f.destroyed ? ` · Force ${Foci.currentForce(f)}/${f.force} (hit by a spell — back after a Combat Turn, SR3 p.176)` : '';
-      return `<div class="item-row" data-item-id="${f.id}">
-        <span class="item-name">🔮 ${esc(f.name)} <span class="sr-bd-note">${esc(Foci.describe(f))}${hurt}${Foci.working(f) && f.kind !== 'power' && f.kind !== 'sustaining' ? ` · ${Foci.available(f)}/${f.force} dice` : ''}${why ? ` · <span style="color:var(--sr-amber)">${esc(why)}</span>` : ''}</span></span>
+      return `<div class="item-row" data-item-id="${f.itemId}">
+        <span class="item-name">🔮 ${esc(f.name)}${f.stack ? ` <span class="sr-bd-note">▸ stacked purpose ${f.stack + 1}</span>` : ''} <span class="sr-bd-note">${esc(Foci.describe(f))}${hurt}${Foci.working(f) && f.kind !== 'power' && f.kind !== 'sustaining' ? ` · ${Foci.available(f)}/${f.force} dice` : ''}${why ? ` · <span style="color:var(--sr-amber)">${esc(why)}</span>` : ''}</span></span>
         <label class="item-cell" title="Bonded to its owner with Karma (p.189). The Spend Karma window sets it; tick by hand to correct.">
-          <input type="checkbox" data-action="focusBond" data-item-id="${f.id}" ${f.bonded ? 'checked' : ''}/> bonded</label>
+          <input type="checkbox" data-action="focusBond" data-item-id="${f.itemId}" data-stack="${f.stack}" ${f.ownBonded ? 'checked' : ''}/> bonded</label>
         <label class="item-cell" title="Activated: a Simple Action (p.190)">
-          <input type="checkbox" data-action="focusActive" data-item-id="${f.id}" ${f.active ? 'checked' : ''}/> active</label>
-        <span class="item-cell"><i class="fas fa-edit rollable" data-action="itemEdit" data-item-id="${f.id}" title="Edit"></i></span>
+          <input type="checkbox" data-action="focusActive" data-item-id="${f.itemId}" ${f.active ? 'checked' : ''}/> active</label>
+        <span class="item-cell"><i class="fas fa-edit rollable" data-action="itemEdit" data-item-id="${f.itemId}" title="Edit"></i></span>
       </div>`;
     }).join('') : '<p class="empty-list">No foci.</p>';
     return `<div style="display:flex;align-items:center;gap:16px;margin:1rem 0 6px">
@@ -237,8 +247,12 @@ export const SR3EFoci = {
   },
 
   /** Ticks on the block. Bonded is the flag the Karma window sets; a weapon focus keeps its own tick. */
-  async setBonded(actor, id, on) {
-    await actor.items.get(id)?.setFlag(FLAG, 'bonded', !!on);
+  async setBonded(actor, id, on, stack = 0) {
+    const it = actor.items.get(id);
+    if (!it) return;
+    if (!stack) return void await it.setFlag(FLAG, 'bonded', !!on);
+    const list = foundry.utils.deepClone(it.system.focusStack ?? []);   // a stacked function keeps its own bond (MitS p.45)
+    if (list[stack - 1]) { list[stack - 1].bonded = !!on; await it.update({ 'system.focusStack': list }); }
   },
   async setActive(actor, id, on) {
     const it = actor.items.get(id);

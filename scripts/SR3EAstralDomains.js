@@ -5,6 +5,8 @@
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
 import { AstralProjection } from './data/astral-projection.mjs';
 import { SpiritDomains } from './data/spirit-domains.mjs';
+import { RiggerProjection } from './data/rigger-projection.mjs';
+import { VehicleSpell } from './data/vehicle-spell.mjs';
 
 const SYS = 'The2ndChumming3e';
 
@@ -31,6 +33,11 @@ export class SR3EAstralDomains {
         if (change) {
           options.sr3eProjection = { change, hours: actor.system.astralHours ?? 0 };
           sys.astralHours = 0;
+          // Going astral while jacked in (MitS p.31, TODO 426): a Willpower (10) Test is OFFERED on the card — never rolled for them.
+          const refs = [actor.id, actorRef(actor)];
+          const sit = RiggerProjection.situation({ from, to: sys.astralMode, matrixUserMode: actor.system.matrixUserMode,
+            riggedVehicles: game.actors.filter(v => v.type === 'vehicle' && game.sr3e.isLiveActor(v) && VehicleSpell.isJackedRigger(v.system, refs)).map(v => v.name) });
+          if (sit) options.sr3eJacked = sit;
         }
       }
       if ('domain' in sys && (sys.domain ?? '') !== (actor.system.domain ?? '')) {
@@ -41,6 +48,7 @@ export class SR3EAstralDomains {
     Hooks.on('updateActor', async (actor, _changes, options, userId) => {
       if (userId !== game.user.id) return;
       if (options.sr3eProjection) await SR3EAstralDomains._projectionCard(actor, options.sr3eProjection);
+      if (options.sr3eJacked) await SR3EAstralDomains._jackedCard(actor, options.sr3eJacked);
       if (options.sr3eDomainFrom !== undefined) await SR3EAstralDomains._domainCard(actor, options.sr3eDomainFrom);
     });
   }
@@ -56,6 +64,31 @@ export class SR3EAstralDomains {
       })
       : AstralProjection.returnText({ essence: essenceOf(actor), hours });
     await say(actor, `🌌 ${actor.name} — astral projection`, body);
+  }
+
+  /** MitS p.31 (TODO 426): the Willpower (10) Test, as a button; the rigger's lost interface is announced with the result. */
+  static async _jackedCard(actor, sit) {
+    const payload = JSON.stringify({ actorId: actorRef(actor), sit }).replace(/'/g, '&#39;');
+    await say(actor, `🔌 ${actor.name} — projecting while jacked in`,
+      `${RiggerProjection.offerText(sit)}<div class="sr-soak-action"><button type="button" class="sr-jacked-project-btn" data-payload='${payload}'>🎲 Willpower (${RiggerProjection.TN}) Test</button></div>`);
+  }
+
+  /** The button: the player's own roll, with their wound modifiers; the result follows as a card. */
+  static async rollJackedProjection({ actorId, sit }) {
+    const actor = actorFrom(actorId);
+    if (!actor) return;
+    const A = game.sr3e.SR3EActor;
+    const will = actor.system.attributes?.willpower?.value ?? actor.system.attributes?.willpower?.base ?? 1;
+    const tn = RiggerProjection.TN + A.woundTN(actor);
+    await A.rollThen(actor, will, tn, { label: `🔌 ${actor.name} — project while jacked in, Willpower (${tn})`,
+      followUp: { kind: 'riggerProjection', ctx: { actorId: actorRef(actor), sit, tn } } });
+  }
+
+  static async projectionRolled(ctx, res) {
+    const actor = actorFrom(ctx.actorId);
+    if (!actor) return;
+    const n = res?.successes ?? 0;
+    await say(actor, `🔌 ${actor.name} — projecting while jacked in`, `${n} success${n === 1 ? '' : 'es'} vs ${ctx.tn}. ${RiggerProjection.resultText(ctx.sit, n)}`);
   }
 
   /** ±1 hour away from the body. Says so on a card; death is announced, never applied. */

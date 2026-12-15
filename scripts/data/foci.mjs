@@ -92,7 +92,8 @@ export const Foci = {
     if (!kind) return null;
     const force = Foci.forceOf(item, rating);
     return {
-      id: item.id ?? '', name: item.name ?? '', kind, force,
+      id: item.id ?? '', itemId: item.id ?? '', stack: 0, ownBonded: !!bonded,
+      name: item.name ?? '', kind, force,
       target: String(item.system?.focusFor ?? '').trim(),
       bonded: !!bonded,
       active: !!item.system?.focusActive,
@@ -101,6 +102,27 @@ export const Foci = {
       hurtAt: int(item.system?.focusHurtAt),                   // the Combat Turn it was last hit
       destroyed: !!item.system?.focusDestroyed,                // Deadly: the enchantment is gone
     };
+  },
+
+  /**
+   * Every purpose of an item, as separate foci (TODO 425, MitS pp.44-45): the item's own kind first (id = the item's), then each
+   * entry of `system.focusStack` (`{ kind, force, for, spent, bonded }`, id `<item>#<n>`). They share the item's active tick, damage
+   * and destruction; each carries its own dice spent and bond. "The focus cannot be used until it is completely bonded", so
+   * every facet's `bonded` is true only when ALL are — `ownBonded` keeps the function's own tick.
+   */
+  readAll(item, { bonded = false, rating = null } = {}) {
+    const first = Foci.read(item, { bonded, rating });
+    if (!first) return [];
+    const extras = (Array.isArray(item?.system?.focusStack) ? item.system.focusStack : [])
+      .map((s, i) => ({ s, i }))
+      .filter(({ s }) => FOCUS_KINDS[s?.kind] && int(s?.force) > 0)
+      .map(({ s, i }) => ({
+        ...first, id: `${first.id}#${i + 1}`, stack: i + 1, kind: s.kind, force: int(s.force), target: String(s.for ?? '').trim(),
+        spent: Math.max(0, int(s.spent)), ownBonded: !!s.bonded, bonded: false,
+      }));
+    if (!extras.length) return [first];
+    const complete = !!first.bonded && extras.every(e => e.ownBonded);
+    return [first, ...extras].map(f => ({ ...f, bonded: complete }));
   },
 
   /** The Force it has now: its Force less what a spell took off it (p.176). A destroyed focus has none. */
@@ -118,6 +140,7 @@ export const Foci = {
   idleReason(f) {
     if (!f) return '';
     if (f.destroyed) return 'its enchantment was destroyed (p.176)';
+    if (!f.bonded && f.ownBonded) return 'a function of this stacked focus is not bonded yet — it works only when completely bonded (MitS p.45)';
     if (!f.bonded) return 'not bonded — bond it with Karma first (p.189)';
     if (!f.active) return 'not active — a Simple Action to activate (p.190)';
     if (!(f.force > 0)) return 'Force unknown — set it on the item';
@@ -126,7 +149,8 @@ export const Foci = {
 
   /** How many foci can be active at once: Intelligence (p.190). Shown, never enforced. */
   activeLimit: intelligence => Math.max(0, int(intelligence)),
-  activeCount: foci => (foci ?? []).filter(f => f?.active && f.kind !== 'weapon').length,
+  // One item is one focus however many purposes it stacks (TODO 425): count the items, not the facets.
+  activeCount: foci => new Set((foci ?? []).filter(f => f?.active && f.kind !== 'weapon').map(f => f.itemId || f.id)).size,
   overLimit: (foci, intelligence) => Foci.activeCount(foci) > Foci.activeLimit(intelligence),
 
   /** Does a "for" text cover this spell category? Manipulation covers its four subtypes. */
@@ -260,7 +284,13 @@ export const Foci = {
   },
 
   /** A bonded focus a spell can be cast at (p.176): bonded, with a Force, not already destroyed. Active or not — it is an astral object either way. */
-  targetable: f => !!f && f.bonded && !f.destroyed && Foci.currentForce(f) > 0 && f.kind !== 'weapon',
+  targetable: f => !!f && !f.stack && f.bonded && !f.destroyed && Foci.currentForce(f) > 0 && f.kind !== 'weapon',
+
+  /**
+   * A weapon focus in astral combat against an astral object (SR3 p.176): "add 1 die to Charisma per 2 points of Force Rating of
+   * the focus (round down)." Offered at the roll; 0 for a Force of 0 or 1.
+   */
+  weaponAstralDice: force => Math.floor(Math.max(0, int(force)) / 2),
 
   /** Price, availability and Legality for a focus of this kind and Force (SR3 p.305; Force 3+ is illegal). */
   price(kind, force, reach = 0) {

@@ -120,6 +120,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         sustainCheck:   SR3EActorSheet._onSustainCheck,
         sustainQuicken: SR3EActorSheet._onSustainQuicken,
         banishSpirit:   SR3EActorSheet._onBanishSpirit,
+        controlSpirit:  SR3EActorSheet._onControlSpirit,
         summonSpirit:   SR3EActorSheet._onSummonSpirit,
         resetAllPools:     SR3EActorSheet._onResetAllPools,
         refreshKarmaPool:  SR3EActorSheet._onRefreshKarmaPool,
@@ -3316,6 +3317,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       <div style="display:flex;gap:6px;margin-top:4px">
         <button type="button" class="btn-add" data-action="itemCreate" data-type="summoning">+ Add Conjuring</button>
         <button type="button" class="btn-add" data-action="banishSpirit">🌀 Banish Spirit</button>
+        <button type="button" class="btn-add" data-action="controlSpirit" title="Contest control of a spirit — SR3 p.189">🌀 Control a Spirit</button>
       </div>
       ` : ''}
       `}
@@ -4531,6 +4533,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     await this.actor.rollBanish();
   }
 
+  static async _onControlSpirit(_ev, _target) {
+    await game.sr3e.SR3EControl.open(this.actor);   // SR3 p.189, TODO 425
+  }
+
   static async _onSummonSpirit(ev, target) {
     const itemId = (target ?? ev.currentTarget).closest('[data-item-id]')?.dataset.itemId
                 ?? (target ?? ev.currentTarget).dataset.itemId;
@@ -4714,7 +4720,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   static async _onSpiritServices(_ev, target) { await SR3EConjuring.open(this.actor, target.dataset.spiritId); }
   static async _onPlaceAdd() { await SR3EConjuring.addPlace(this.actor); }
   static async _onFocusAdd() { await SR3EFoci.add(this.actor); }
-  static async _onFocusBond(_ev, target) { await SR3EFoci.setBonded(this.actor, target.dataset.itemId, !!target.checked); }
+  static async _onFocusBond(_ev, target) { await SR3EFoci.setBonded(this.actor, target.dataset.itemId, !!target.checked, Number(target.dataset.stack) || 0); }
   static async _onFocusAddiction() { await SR3EFoci.addictionTest(this.actor); }   // MitS p.45
   static async _onFocusActive(_ev, target) { await SR3EFoci.setActive(this.actor, target.dataset.itemId, !!target.checked); }
 

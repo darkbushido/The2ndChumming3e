@@ -1,5 +1,6 @@
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { AstralObject } from '../data/astral-object.mjs';
+import { Foci } from '../data/foci.mjs';
 /**
  * SR3EWard — Wards (astral barriers, SR3 Core p.174 / MitS p.88-89).
  *
@@ -161,6 +162,7 @@ export class SR3EWard {
       const rowEl  = el?.querySelector?.('#wa-force-row');
       modeEl?.addEventListener('change', () => {
         rowEl.style.display = (modeEl.value === 'sorcery' || modeEl.value === 'spirit') ? '' : 'none';
+        el.querySelector('#wa-focus-row').style.display = modeEl.value === 'focus' ? '' : 'none';
       });
     };
 
@@ -184,6 +186,9 @@ export class SR3EWard {
           <label id="wa-force-row" style="font-size:12px;color:var(--sr-muted);display:none">Force (for Sorcery/Spirit modes)
             <input type="number" id="wa-force" value="${ward.system.force}" min="1" style="width:100%"/>
           </label>
+          <label id="wa-focus-row" style="font-size:12px;color:var(--sr-muted);display:none" title="SR3 p.176: an assailant using a weapon focus adds 1 die per 2 points of its Force (round down). Blank reads the focus's own Force.">Weapon focus Force (+1 die per 2, rounded down)
+            <input type="number" id="wa-focus-force" value="" min="0" placeholder="blank = the focus's own Force" style="width:100%"/>
+          </label>
         </div>`,
       buttons: [
         { label: 'Declare Attack', action: 'go', default: true, callback: (_e, _b, dialog) => {
@@ -192,6 +197,7 @@ export class SR3EWard {
             attackerActorId: el.querySelector('#wa-attacker')?.value,
             mode:             el.querySelector('#wa-mode')?.value ?? 'unarmed',
             force:            Math.max(1, parseInt(el.querySelector('#wa-force')?.value) || ward.system.force),
+            focusForce:       parseInt(el.querySelector('#wa-focus-force')?.value) || 0,
           };
         } },
         { label: 'Cancel', action: 'cancel' },
@@ -202,9 +208,11 @@ export class SR3EWard {
     const attacker = actorFrom(result.attackerActorId);
     if (!attacker) return;
 
-    let damageBase, rawDamage;
+    let damageBase, rawDamage, focusDice = 0;
     if (result.mode === 'focus') {
       const focus = SR3EWard._activeWeaponFocus(attacker);
+      // SR3 p.176 (TODO 425): a weapon focus adds 1 die per 2 points of its Force — said on the card, never hidden.
+      focusDice = Foci.weaponAstralDice(result.focusForce || Foci.forceOf(focus));
       rawDamage  = focus?.system?.damage ?? `${attacker.system.attributes?.magic?.value ?? attacker.system.attributes?.magic?.base ?? 1}M`;   // F5
       damageBase = game.sr3e.SR3EItem.parseDamageCode(rawDamage, attacker) ?? { power: 1, level: 'M', isStun: true };
     } else if (result.mode === 'sorcery') {
@@ -244,7 +252,8 @@ export class SR3EWard {
         <div style="font-size:12px;padding:4px 0">${attacker.name} is attacking ${ward.name}${creator ? ` (warded by ${creator.name})` : ''}.</div></div>`,
     });
 
-    await attacker.rollPool(Math.max(1, pool), Math.max(2, ward.system.force + tnMod), `⚔ ${attacker.name} attacks ${ward.name}`, {
+    await attacker.rollPool(Math.max(1, pool + focusDice), Math.max(2, ward.system.force + tnMod),
+      `⚔ ${attacker.name} attacks ${ward.name}${focusDice ? ` (+${focusDice} die${focusDice === 1 ? '' : 's'}, weapon focus — SR3 p.176)` : ''}`, {
       isWardAttackRoll: true,
       wardAttackContext: {
         wardActorId:      actorRef(ward),
