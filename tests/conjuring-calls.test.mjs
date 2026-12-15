@@ -42,6 +42,17 @@ export async function run(t) {
   t.is('none and the master dead: a rampage', C.uncontrolledOutcome(0, true), 'rampage');
   t.ok('a vanished elemental is called again at full Force', C.recall({ vanished: true, force: 6 }).needsCall && C.recall({ vanished: true, force: 6 }).force === 6);
 
+  /* ── TODO 641: the radius, a bound sustaining spirit, nature spirits, the Charisma limit, Remote Service ───── */
+  t.ok('inside the radius is fine; outside is not; Remote Service is exempt', C.withinRadius(100, 150) && !C.withinRadius(151, 150) && C.withinRadius(900, 150, { remote: true }));
+  t.is('days from the world clock', C.daysBetween(0, 86400 * 2.5), 2.5);
+  t.is('a bound spirit loses a point of Force each day or part of one', JSON.stringify(C.bound({ force: 5, days: 1.2 })), JSON.stringify({ force: 3, lost: 2, consumed: false, spellEnds: false }));
+  t.ok('at 0 it is consumed and the spell ends', C.bound({ force: 3, days: 3 }).consumed && C.bound({ force: 3, days: 9 }).spellEnds && C.bound({ force: 3, days: 9 }).force === 0);
+  t.is('a day not yet begun costs nothing', C.bound({ force: 4, days: 0 }).lost, 0);
+  t.is('a nature spirit’s service: one, plus one per changed parameter', C.natureCost() + '/' + C.natureCost(2), '1/3');
+  t.ok('only an elemental uses a service for 24 hours present', C.idleApplies('elemental') && !C.idleApplies('nature'));
+  t.ok('at the Charisma limit one must be released', C.mustRelease(4, 4) && !C.mustRelease(3, 4));
+  t.ok('a finished Remote Service frees and removes the spirit', C.remoteDone().free && C.remoteDone().vanishes);
+
   /* ── The flow, at source level ──────────────────────────────────────────────── */
   const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
   const conj = read('../scripts/SR3EConjuring.js'), summon = read('../scripts/documents/SR3ESpiritSummoning.js');
@@ -57,4 +68,10 @@ export async function run(t) {
   t.ok('a summoned elemental is present and clocked', /present: true, calledAt: game\.time\.worldTime/.test(summon));
   t.ok('Aid Sorcery at 0 marks the spirit vanished', /setFlag\(FLAG, 'vanished', true\)/.test(conj));
   t.ok('the sheet wires Call, Stand by and Uncontrolled', /spiritCall:/.test(sheet) && /spiritStandBy:/.test(sheet) && /spiritUncontrolled:/.test(sheet));
+  t.ok('the radius is measured and offered, never applied', /measurePath\(/.test(conj) && /btn\('cancelServices'/.test(conj));
+  t.ok('a bound spirit’s days are counted and its Force taken by a button', /boundSince/.test(conj) && /btn\('applyBound'/.test(conj) && /dropSustained\(pl\.entry\)/.test(conj));
+  t.ok('a nature spirit’s service costs by its parameters', /natureCost\(pick\.n\)/.test(conj));
+  t.ok('the Charisma limit offers releases after a summoning', /releaseOffer\(conjurer, spiritActor\.id\)/.test(summon) && /mustRelease\(others\.length, cha\)/.test(conj));
+  t.ok('a Remote Service ends by a button', /btn\('dismiss'[^]{0,200}remoteDone|remoteDone[^]{0,900}btn\('dismiss'/.test(conj));
+  t.ok('commanding is a Simple Action', /commandSpirit:\s+\{ cost: 'simple'/.test(econ) && /charge\(conjurer, 'commandSpirit'/.test(conj));
 }

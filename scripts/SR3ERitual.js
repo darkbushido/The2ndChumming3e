@@ -35,7 +35,8 @@ export const SR3ERitual = {
     const hits = actor.items.filter(i => (shaman ? /lodge/i : /circle/i).test(i.name));
     if (!hits.length) return null;
     const best = hits.reduce((a, b) => (rating(b) > rating(a) ? b : a));
-    return { kind: shaman ? 'lodge' : 'circle', rating: rating(best) };
+    const forWhat = (/\(([^)]*)\)/.exec(best.name) ?? [])[1] ?? '';   // “Shamanic Lodge (Wolf)”
+    return { kind: shaman ? 'lodge' : 'circle', rating: rating(best), forWhat };
   },
 
   /** The spell-pool dice an actor has left (the sheet's formula — the derived cache can be stale). */
@@ -92,7 +93,7 @@ export const SR3ERitual = {
           $('#rs-link').style.display = seen ? 'none' : 'flex';
           $('#rs-level-row').style.display = /^\s*combat\s*$/i.test(sp?.system.category ?? '') ? '' : 'none';
           const warn = R.warnings({ spell: { name: sp?.name, category: sp?.system.category }, force, members: team.members, place,
-            sameTradition: new Set(team.members.map(m => m.tradition).filter(Boolean)).size <= 1 });
+            sameTradition: new Set(team.members.map(m => m.tradition).filter(Boolean)).size <= 1, totem: leader.system.magicTotem ?? '' });
           const mats = R.materials(sp?.system.category, force);
           const link = seen ? null : R.linkTN({ location: $('#rs-loc').value, astralActive: $('#rs-astral').checked, barrier: int($('#rs-barrier').value), concealment: int($('#rs-conceal').value) });
           const send = R.sendingTN({ target: $('#rs-target').value, fast: $('#rs-fast').checked, area: $('#rs-area').checked });
@@ -127,11 +128,12 @@ export const SR3ERitual = {
       done: [], focusUsed: false,
     };
     const warn = R.warnings({ spell: { name: go.sp.name, category: go.sp.system.category }, force: go.force, members, place: SR3ERitual.placeOf(leader),
-      sameTradition: new Set(members.map(m => m.tradition).filter(Boolean)).size <= 1 });
+      sameTradition: new Set(members.map(m => m.tradition).filter(Boolean)).size <= 1, totem: leader.system.magicTotem ?? '' });
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: leader }), content: SR3ERitual.card(ctx, 'The ritual begins',
       `${esc(leader.name)} leads ${members.length > 1 ? `a team of ${members.length}` : 'alone'}: <b>${esc(go.sp.name)}</b> at Force ${go.force}. Ritual Pool <b>${ctx.pool}</b>${aid.dice ? ` (${aid.parts.join(', ')} Aid Sorcery included, SR3 p.187)` : ''} — it does not refresh (p.36).
        <br>The team drops any sustained spells, Spell Defense and shielding; the spotter projects. Everyone is dual-natured for the duration (p.36).
-       ${warn.map(w => `<br><span style="color:var(--sr-amber)">⚠ ${esc(w)}</span>`).join('')}`) });
+       ${warn.map(w => `<br><span style="color:var(--sr-amber)">⚠ ${esc(w)}</span>`).join('')}`,
+      `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'dual', ctx, who: ctx.leader })}'>🌗 The team goes dual-natured${members.some(m => m.spotter) ? ' and the spotter projects' : ''}</button>`) });
   },
 
   /** The team ticked in the window → `{ members }` with the leader first. */
@@ -184,10 +186,12 @@ export const SR3ERitual = {
         <div>Target number <b>${Math.max(2, tn + wound)}</b>${wound ? ` (${tn} + the leader's injury ${wound})` : ''}. Only the leader's modifiers count (p.36).</div>
         <label>Dice from the Ritual Pool (${ctx.pool} left) <input type="number" id="rt-pool" value="${ctx.pool}" min="0" max="${ctx.pool}" style="width:60px"/></label>
         ${spellLeft ? `<label>The leader's Spell Pool (${spellLeft}) <input type="number" id="rt-spell" value="0" min="0" max="${spellLeft}" style="width:60px"/></label>` : ''}
+        <label title="A totem, patron loa or Path of the Wheel modifier from the table (MitS pp.36-38) — only the leader's count">Totem / patron / Path: TN <input type="number" id="rt-tnmod" value="0" style="width:50px"/> dice <input type="number" id="rt-dicemod" value="0" style="width:50px"/></label>
         ${foci.some(f => f.kind === 'power' || f.kind === 'specific' || f.kind === 'category' || f.kind === 'expendable') && pl.step === 'sorcery' ? '<div style="color:var(--sr-muted)">Foci: a focus adds its dice only once over the whole ritual (p.36) — you are asked next.</div>' : ''}</div>`,
       buttons: [
         { label: 'Roll', action: 'go', default: true, callback: (_e, _b, d) => {
-            alloc = { pool: Math.min(ctx.pool, Math.max(0, int(d.element.querySelector('#rt-pool')?.value))), spell: Math.max(0, int(d.element.querySelector('#rt-spell')?.value)) };
+            alloc = { pool: Math.min(ctx.pool, Math.max(0, int(d.element.querySelector('#rt-pool')?.value))), spell: Math.max(0, int(d.element.querySelector('#rt-spell')?.value)),
+              tnMod: int(d.element.querySelector('#rt-tnmod')?.value), diceMod: int(d.element.querySelector('#rt-dicemod')?.value) };
           } },
         { label: 'Cancel', action: 'cancel' },
       ],
@@ -198,22 +202,38 @@ export const SR3ERitual = {
     if (pl.step === 'sorcery' && !ctx.focusUsed) {
       focus = await game.sr3e.SR3EFoci.promptDice(leader, { test: { kind: 'sorcery', spell: { name: ctx.spell.name, category: ctx.spell.category } } });
     }
-    const dice = alloc.pool + spell + focus.dice;
+    const adj = R.adjust(tn + wound, alloc.pool + spell + focus.dice, alloc);
+    const dice = adj.dice, finalTN = adj.tn;
     if (dice < 1) { ui.notifications.warn('No dice to roll.'); return; }
     const next = { ...ctx, pool: ctx.pool - alloc.pool, focusUsed: ctx.focusUsed || focus.dice > 0 };
-    const label = `🕯 ${leader.name} — ${{ link: 'Linking', send: 'Sending', sorcery: 'Sorcery' }[pl.step]} Test (TN ${Math.max(2, tn + wound)}, ${dice} dice${focus.dice ? `, ${focus.parts.join(', ')}` : ''})`;
-    await game.sr3e.SR3EActor.rollThen(leader, dice, Math.max(2, tn + wound), {
-      label, followUp: { kind: 'ritualStep', ctx: { ...next, rolling: pl.step, dice } },
-    });
+    const label = `🕯 ${leader.name} — ${{ link: 'Linking', send: 'Sending', sorcery: 'Sorcery' }[pl.step]} Test (TN ${finalTN}, ${dice} dice${focus.dice ? `, ${focus.parts.join(', ')}` : ''}${alloc.tnMod || alloc.diceMod ? `, table modifier TN ${alloc.tnMod >= 0 ? '+' : ''}${alloc.tnMod} / dice ${alloc.diceMod >= 0 ? '+' : ''}${alloc.diceMod}` : ''})`;
+    const roll = { dice, tn: finalTN, label, ctx: { ...next, rolling: pl.step, dice } };
+    // Only the LEADER centers for successes (MitS p.36): the Centering Test comes first, its half is added to a Sorcery Test that rolls any success.
+    const choice = pl.step === 'sorcery' ? await game.sr3e.SR3EMetamagic.promptCentering(leader, { uses: ['success'], testTN: finalTN, baseTN: finalTN, label }) : null;
+    if (choice) {
+      game.sr3e.SR3EActionLedger?.charge(leader, 'freeAction', 'Centering');
+      return game.sr3e.SR3EActor.rollThen(leader, choice.dice, choice.tn, { label: `🧘 ${leader.name} — Centering (ritual)`, followUp: { kind: 'ritualCentered', ctx: { mode: 'success', roll, leader: ctx.leader } } });
+    }
+    await game.sr3e.SR3EActor.rollThen(leader, roll.dice, roll.tn, { label, followUp: { kind: 'ritualStep', ctx: roll.ctx } });
+  },
+
+  /** `rollThen` follow-up of a Centering Test: the leader's goes onto the Sorcery Test that waited; a member's onto their Drain (MitS p.36). */
+  async centered(ctx, res) {
+    const n = res?.successes ?? 0;
+    if (ctx.mode === 'drain') return SR3ERitual.drain({ ...ctx.pl, centeringDrain: n });
+    const leader = actorFrom(ctx.leader);
+    if (!leader) return;
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: leader }), content: `<div class="sr-roll-card"><div class="sr-roll-meta">🧘 ${esc(leader.name)}: ${n} Centering success${n === 1 ? '' : 'es'} → <b>+${R.leaderBonus(n, 1)}</b> on the Sorcery Test if it rolls any (MitS p.73).</div></div>` });
+    await game.sr3e.SR3EActor.rollThen(leader, ctx.roll.dice, ctx.roll.tn, { label: ctx.roll.label, followUp: { kind: 'ritualStep', ctx: { ...ctx.roll.ctx, centerS: n } } });
   },
 
   /** `rollThen` follow-up: the step's result card, with the next button. */
   async rolled(ctx, res) {
     const leader = actorFrom(ctx.leader);
     if (!leader) return;
-    const s = res?.successes ?? 0;
-    const step = ctx.rolling;
-    const clean = { ...ctx, rolling: undefined, dice: undefined, done: [...ctx.done, step] };
+    const base = res?.successes ?? 0, step = ctx.rolling;
+    const s = base + (ctx.centerS ? R.leaderBonus(ctx.centerS, base) : 0);   // the leader's Centering (MitS p.36)
+    const clean = { ...ctx, rolling: undefined, dice: undefined, centerS: undefined, done: [...ctx.done, step] };
     const F = ctx.spell.force;
     const allOnes = game.sr3e.SR3EActor.isRuleOfOne(res?.ones ?? 0, res?.dice?.length ?? 0);
     let title, body, extra = '';
@@ -230,6 +250,12 @@ export const SR3ERitual = {
         body = `${what} takes <b>${h} hour${h === 1 ? '' : 's'}</b> (Force ${F} ÷ ${s}). ${step === 'send'
           ? `The target makes a Perception Test at TN ${R.noticeTN(false)} (${R.noticeTN(true)} if Awakened) to feel the sending; an astral observer's TN is ${R.observerTN(F, h)} (10 − Force + the hours left). Identifying one team member by astral signature takes ${R.signatureSuccesses(ctx.team.length)} Assensing successes (pp.36-37).`
           : 'The link needs a tissue sample, a bonded focus or an integral piece of the target (p.37).'}`;
+        if (step === 'send') {
+          const mk = (who, text) => `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'notice', ctx: { ...clean, hours: h }, who: ctx.leader, kind: who })}'>${text}</button>`;
+          extra = mk('target', `👁 The target's Perception Test (TN ${R.noticeTN(false)}, ${R.noticeTN(true)} Awakened)`)
+            + mk('observer', `🔭 An astral observer's Perception Test (TN ${R.observerTN(F, h)})`)
+            + `<div class="sr-roll-meta" style="font-size:11px">Following the thread to the team uses the Astral Tracking rules (SR3 p.177); the circle or lodge is a barrier in astral space, and a member who falls or is knocked out takes his Sorcery off the pool (MitS p.37).</div>`;
+        }
       }
     } else {
       clean.finished = true;
@@ -279,10 +305,15 @@ export const SR3ERitual = {
     });
     if (!pick) return;
     if (!pick.targets.length) { ui.notifications.warn('No target ticked.'); return; }
-    const sc = R.resistContext({ leaderRef: ctx.leader, targetRefs: pick.targets, willingRefs: pick.willing.filter(r => pick.targets.includes(r)),
+    const sc = R.resistContext({ leaderRef: ctx.leader, targetRefs: pick.targets, willingRefs: pick.willing.filter(r => pick.targets.includes(r)), team: ctx.team.filter(m => !m.out).map(m => m.ref),
       spell: { id: ctx.spell.id, name: ctx.spell.name, category: ctx.spell.category, drain: ctx.spell.drain, type: sp?.system.type ?? '', target: sp?.system.target ?? '',
         bookPage: sp?.system.bookPage ?? '', duration: sp?.system.duration ?? '' },
       force: ctx.spell.force, level: ctx.spell.level, isStun: sp ? game.sr3e.SR3EItem.spellDealsStun(sp) : false });
+    // Allies of the target may give Spell Defense if they learned of the sending in time (MitS p.38): the ordinary Spell Defense card first.
+    if (game.sr3e.SR3EActor._spellDefenders(sc).length) {
+      await game.sr3e.SR3EActor.postSpellDefenseCard({ currentSuccesses: ctx.hits, sc, force: sc.force });
+      return;
+    }
     const buttons = game.sr3e.SR3EActor._spellResistButtons(sc, ctx.hits);
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: leader }), content: `<div class="sr-roll-card">
       <div class="sr-roll-header">🕯 ${esc(ctx.spell.name)} [F${ctx.spell.force}] — Spell Resistance</div>
@@ -304,11 +335,78 @@ export const SR3ERitual = {
     if (!n) return;
     const h = R.hold(attr(leader, 'magic'), ctx.pool, n);
     if (h.dice < 1) return;
-    await leader.sustainSpell({ name: ctx.spell.name, force: ctx.spell.force, spellItemId: ctx.spell.id, target: '', focus: true,
+    const entryId = await leader.sustainSpell({ name: ctx.spell.name, force: ctx.spell.force, spellItemId: ctx.spell.id, target: '', focus: true,
       spiritHeld: `Ritual hold — ${h.dice} pool dice, ${h.hours} hours (MitS p.38)` });
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: leader }), content: SR3ERitual.card({ ...ctx, pool: h.left },
       'Held', `${esc(ctx.spell.name)} is held for <b>${h.hours} hour${h.hours === 1 ? '' : 's'}</b> by ${h.dice} pool dice, needing no further effort and costing the leader no sustaining modifier; it is on their sustained list (p.38). ${h.left} dice remain for Drain.`,
-      SR3ERitual.drainButtons({ ...ctx, pool: h.left })) });
+      SR3ERitual.drainButtons({ ...ctx, pool: h.left })
+      + `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'quicken', ctx, who: ctx.leader, entryId })}'>✦ Quicken it — the leader pays the Karma (MitS p.36)</button>`) });
+  },
+
+  /** ✦ A ritual spell may be quickened; the LEADER pays the Karma (MitS p.36): the ordinary Quickening window, on the held entry. */
+  async quicken(pl) {
+    const leader = actorFrom(pl.ctx.leader);
+    if (!leader) return;
+    const entry = (leader.system.sustainedSpells ?? []).find(e => e.id === pl.entryId) ?? (leader.system.sustainedSpells ?? []).find(e => e.spellItemId === pl.ctx.spell.id);
+    if (!entry) { ui.notifications.warn('Sustain or hold the ritual spell first — only a sustained spell can be quickened (MitS p.77).'); return; }
+    if (!game.sr3e.SR3EMetamagic.knows(leader, 'quickening')) ui.notifications.warn(`${leader.name} has no Quickening metamagic on the sheet — the GM's call (MitS p.36).`);
+    await game.sr3e.SR3EMetamagic.openQuicken(leader, entry.id);
+  },
+
+  /** 👁 The target's, or an astral observer's, Perception Test against the sending (MitS p.37). Rolled by whoever is picked; the card only says what a success means. */
+  async notice(pl) {
+    const ctx = pl.ctx, leader = actorFrom(ctx.leader);
+    const awake = game.sr3e.sceneFirst(game.actors.filter(a => (a.type === 'character' || a.type === 'npc') && game.sr3e.isLiveActor(a)));
+    let pick = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: pl.kind === 'target' ? 'The target notices?' : 'An astral observer' },
+      content: `<div style="display:flex;flex-direction:column;gap:6px;padding:4px 0;font-size:12px">
+        <label>Who rolls <select id="rn-who">${awake.map(a => `<option value="${actorRef(a)}">${esc(a.name)}</option>`).join('')}</select></label>
+        ${pl.kind === 'target' ? '<label><input type="checkbox" id="rn-awake"/> Awakened (TN 8, not 10)</label>' : ''}</div>`,
+      buttons: [{ label: 'Roll', action: 'go', default: true, callback: (_e, _b, d) => { pick = { ref: d.element.querySelector('#rn-who').value, awake: !!d.element.querySelector('#rn-awake')?.checked }; } }, { label: 'Cancel', action: 'cancel' }],
+    });
+    const who = pick && actorFrom(pick.ref);
+    if (!who) return;
+    const tn = pl.kind === 'target' ? R.noticeTN(pick.awake) : R.observerTN(ctx.spell.force, ctx.hours ?? 0);
+    const int = Math.max(1, who.system.attributes?.intelligence?.value ?? who.system.attributes?.intelligence?.base ?? 1);
+    await game.sr3e.SR3EActor.rollThen(who, int, tn, { label: `👁 ${who.name} — Perception vs the sending (TN ${tn})`,
+      followUp: { kind: 'ritualNoticed', ctx: { who: pick.ref, kind: pl.kind, spell: ctx.spell.name, leader: ctx.leader } } });
+  },
+
+  async noticed(ctx, res) {
+    const who = actorFrom(ctx.who), n = res?.successes ?? 0;
+    if (!who) return;
+    const magician = !!who.system.magicTradition || (who.system.attributes?.magic?.value ?? 0) > 0;
+    const line = ctx.kind === 'target'
+      ? R.noticeLine({ successes: n, magician })
+      : (R.noticed(n) ? 'mana building up around the target; an Assensing Test then tells more about the ritual spell and its Force' : 'nothing');
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: who }), content: `<div class="sr-roll-card"><div class="sr-roll-header">👁 ${esc(who.name)} — ${n} success${n === 1 ? '' : 'es'}</div>
+      <div class="sr-roll-meta">${esc(who.name)} notices: <b>${esc(line)}</b> (MitS p.37). Whether the team can be tracked down is the GM's, by the Astral Tracking rules (SR3 p.177).</div></div>` });
+  },
+
+  /** 🌗 The whole team is dual-natured for the ritual, and the spotter may project (MitS p.36). Prior modes are kept on each actor to put back. */
+  async dual(pl) {
+    const plan = R.dualPlan(pl.ctx.team);
+    const set = async (ref, mode) => {
+      const a = actorFrom(ref);
+      if (!a) return;
+      if (a.getFlag('The2ndChumming3e', 'ritualPrevMode') === undefined) await a.setFlag('The2ndChumming3e', 'ritualPrevMode', a.system.astralMode ?? '');
+      await (a.isOwner ? a.update({ 'system.astralMode': mode }) : game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: a.uuid, changes: { 'system.astralMode': mode } }));
+    };
+    for (const ref of plan.dual) await set(ref, 'dual');
+    if (plan.spotter) await set(plan.spotter, 'astral');
+    await ChatMessage.create({ content: SR3ERitual.card(pl.ctx, 'The team is dual-natured', `The team perceives astrally${plan.spotter ? '; the spotter is projecting and must stay on the target until the sending is done — if the ritual outlasts what they can project, it fails (MitS p.37)' : ''}. The Magic tab's astral state puts it right by hand, or ↩ below when the ritual is over.`,
+      `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'undual', ctx: pl.ctx, who: pl.ctx.leader })}'>↩ Everyone back to their own state</button>`) });
+  },
+
+  async undual(pl) {
+    for (const m of pl.ctx.team) {
+      const a = actorFrom(m.ref);
+      const prev = a?.getFlag('The2ndChumming3e', 'ritualPrevMode');
+      if (!a || prev === undefined) continue;
+      await (a.isOwner ? a.update({ 'system.astralMode': prev }) : game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: a.uuid, changes: { 'system.astralMode': prev } }));
+      await a.unsetFlag('The2ndChumming3e', 'ritualPrevMode');
+    }
   },
 
   /** The leader falls, the spotter is lost, or the ritual outlasts the spotter's projection: it aborts and every member resists Drain (MitS pp.36-37). */
@@ -340,11 +438,20 @@ export const SR3ERitual = {
     const actor = actorFrom(pl.member);
     if (!actor) return;
     const ctx = pl.ctx, force = ctx.spell.force;
+    // Every member may center to resist Drain, the leader's roll first (MitS p.36).
+    if (pl.centeringDrain === undefined && game.sr3e.SR3EMetamagic.centeringRating(actor) > 0) {
+      const tn = game.sr3e.SR3EItem.parseDrainFormula(ctx.spell.drain, force, ctx.spell.level ?? null)?.tn ?? Math.max(2, Math.floor(force / 2));
+      const choice = await game.sr3e.SR3EMetamagic.promptCentering(actor, { uses: ['drain'], testTN: tn, baseTN: tn, drainTN: tn, label: `${actor.name} — Drain of the ritual` });
+      if (choice) {
+        game.sr3e.SR3EActionLedger?.charge(actor, 'freeAction', 'Centering');
+        return game.sr3e.SR3EActor.rollThen(actor, choice.dice, choice.tn, { label: `🧘 ${actor.name} — Centering (Drain)`, followUp: { kind: 'ritualCentered', ctx: { mode: 'drain', pl } } });
+      }
+    }
     const physical = game.sr3e.SR3EActor.drainIsPhysical(force, actor.system.attributes, { astral: false, focusMagic: game.sr3e.SR3EFoci.powerMagic(actor) });
     await actor._postDrainCard({
       drainStr: ctx.spell.drain, force, sorceryRating: SR3ERitual.sorceryOf(actor).rating, drainIsPhysical: physical,
       spellName: ctx.spell.name, spellCategory: ctx.spell.category,
-      drainLevel: ctx.spell.level ?? null, bonusDice: Math.max(0, int(pl.share)), spellPoolForDrain: SR3ERitual.spellPoolLeft(actor), sustainTN: 0,
+      drainLevel: ctx.spell.level ?? null, centeringDrain: Math.max(0, int(pl.centeringDrain)), bonusDice: Math.max(0, int(pl.share)), spellPoolForDrain: SR3ERitual.spellPoolLeft(actor), sustainTN: 0,
       drainNote: `Ritual drain: unused foci and the Ritual Pool share (${int(pl.share)} dice) may help; totem and Path modifiers apply (MitS p.38). ${pl.noSorcery ? 'Left the ritual — no Ritual Pool or own Sorcery dice (p.37).' : ''}`,
     });
   },

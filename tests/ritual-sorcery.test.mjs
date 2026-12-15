@@ -78,6 +78,19 @@ export async function run(t) {
   t.ok('a ritual aborts when the leader falls or the spotter is lost or outlasted', ['leaderDown', 'spotterLost', 'spotterOutlasted'].every(R.aborts) && !R.aborts('coffee'));
   t.is('a hold: Magic × dice hours, and never more dice than are left', JSON.stringify(R.hold(5, 4, 2)) + '|' + R.hold(5, 4, 9).dice, JSON.stringify({ dice: 2, hours: 10, left: 2 }) + '|4');
 
+  /* ── TODO 640: table modifiers, Centering, the lodge's totem, noticing, the dual-natured team (MitS pp.34-38) ── */
+  t.is('a table modifier moves the TN and the dice, TN never under 2, dice never under 0', JSON.stringify(R.adjust(5, 8, { tnMod: -2, diceMod: -3 })) + JSON.stringify(R.adjust(3, 1, { tnMod: -9, diceMod: -9 })), JSON.stringify({ tn: 3, dice: 5 }) + JSON.stringify({ tn: 2, dice: 0 }));
+  t.is('the leader centers for successes and for Drain, a member only for Drain', R.centersFor('leader').join() + '|' + R.centersFor('member').join(), 'success,drain|drain');
+  t.is('half the Centering successes, only if the test rolled any', R.leaderBonus(5, 3) + '/' + R.leaderBonus(5, 0), '2/0');
+  t.is('Centering on Drain: half the successes', R.drainBonus(4, 2), 2);
+  t.ok('a lodge of another totem is warned; the leader’s own is not', R.lodgeWarning('Wolf', 'Bear') !== '' && R.lodgeWarning('Wolf', 'Wolf') === '' && R.lodgeWarning('', 'Bear') === '' && R.lodgeWarning('Wolf', '') === '');
+  t.ok('a circle is never compared with a totem', R.lodgeWarning('Wolf', 'Bear', 'circle') === '');
+  t.ok('the lodge warning reaches the warnings list', R.warnings({ spell: { name: 'X', category: 'Combat' }, force: 3, members: [], place: { kind: 'lodge', rating: 3, forWhat: 'Wolf' }, totem: 'Bear' }).some(w => /Wolf/.test(w)));
+  t.ok('one success notices the sending; none does not', R.noticed(1) && !R.noticed(0));
+  t.ok('a magician recognises it for a sending and may assense', /sending/.test(R.noticeLine({ successes: 1, magician: true })) && /Assensing/.test(R.noticeLine({ successes: 1, magician: true })) && R.noticeLine({ successes: 0 }) === 'nothing');
+  t.is('the team goes dual, the spotter projects; those who left are not touched', JSON.stringify(R.dualPlan([{ ref: 'L' }, { ref: 'M' }, { ref: 'S', spotter: true }, { ref: 'X', out: true }])), JSON.stringify({ dual: ['L', 'M'], spotter: 'S' }));
+  t.ok('a reflected ritual spell names the whole team', R.resistContext({ leaderRef: 'L', targetRefs: ['A'], team: ['L', 'M'], spell: {}, force: 3 }).ritualTeam.join() === 'L,M');
+
   /* ── The flow, at source level ─────────────────────────────────────────────── */
   const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
   const ritual = read('../scripts/SR3ERitual.js');
@@ -97,4 +110,13 @@ export async function run(t) {
   t.ok('an aiding elemental is asked once, at the start, and its dice join the pool', /promptRitualAid\(/.test(ritual2) && /pool: R\.pool\(members\) \+ aid\.dice/.test(ritual2));
   t.ok('a broken ritual and a hold are buttons', /action: 'abort'|btn\('abort'/.test(ritual2) && /action: 'hold'/.test(ritual2) && /leader\.sustainSpell\(/.test(ritual2));
   t.ok('the chosen Level reaches the Drain card', /drainLevel: ctx\.spell\.level/.test(ritual2));
+  t.ok('the Sorcery Test is centered first by the leader, and the bonus rides to the result', /promptCentering\(leader/.test(ritual2) && /centerS/.test(ritual2) && /R\.leaderBonus\(ctx\.centerS/.test(ritual2));
+  t.ok('a member may center to resist Drain', /uses: \['drain'\]/.test(ritual2) && /centeringDrain: Math\.max\(0, int\(pl\.centeringDrain\)\)/.test(ritual2));
+  t.ok('the table modifier is typed, never read from a totem list', /rt-tnmod/.test(ritual2) && /R\.adjust\(/.test(ritual2));
+  t.ok('allies’ Spell Defense is offered before the Resist cards', /_spellDefenders\(sc\)\.length[^]{0,200}postSpellDefenseCard/.test(ritual2));
+  t.ok('the ritual’s own Drain buttons replace the cast card’s', /!sc\.reflected && !sc\.ritual/.test(actor));
+  t.ok('a reflected ritual spell is aimed at the team', /sc\.ritualTeam/.test(read('../scripts/SR3EMetamagic.js')));
+  t.ok('quickening opens the ordinary window on the leader', /openQuicken\(leader, entry\.id\)/.test(ritual2));
+  t.ok('noticing rolls through rollThen and its follow-up is registered', /ritualNoticed:\s+\['SR3ERitual', 'noticed'\]/.test(actor) && /ritualCentered:\s+\['SR3ERitual', 'centered'\]/.test(actor));
+  t.ok('the dual-natured state is restored from a stored prior mode', /ritualPrevMode/.test(ritual2) && /action: 'undual'/.test(ritual2));
 }

@@ -7677,4 +7677,71 @@ export const MUTANTS = [
     was: 'an elemental whose master is dead attacking the dead; SR3 p.186: it goes on a rampage',
     impl: (n) => (n >= 1 ? 'flees' : 'attacks'),
   },
+
+  /* ── TODO 640 / 641 ──────────────────────────────────────────────────────────────────────────── */
+  {
+    id: 'ritual-adjust-ignores-tn', suite: 'ritual-sorcery', ...RITUAL, method: 'adjust',
+    was: 'a totem modifier that moves dice but not the target number',
+    impl: (tn, dice, { diceMod = 0 } = {}) => ({ tn, dice: Math.max(0, dice + diceMod) }),
+  },
+  {
+    id: 'ritual-member-centers-for-successes', suite: 'ritual-sorcery', ...RITUAL, method: 'centersFor',
+    was: 'a member centering for successes; MitS p.36: only the leader',
+    impl: () => ['success', 'drain'],
+  },
+  {
+    id: 'ritual-lodge-any-totem', suite: 'ritual-sorcery', ...RITUAL, method: 'lodgeWarning',
+    was: 'a lodge of another totem passing without a word',
+    impl: () => '',
+  },
+  {
+    id: 'ritual-notice-needs-two', suite: 'ritual-sorcery', ...RITUAL, method: 'noticed',
+    was: 'a sending noticed only on two successes; MitS p.37: a single success',
+    impl: s => s >= 2,
+  },
+  {
+    id: 'ritual-spotter-not-projecting', suite: 'ritual-sorcery', ...RITUAL, method: 'dualPlan',
+    was: 'the spotter left dual-natured with the rest; MitS p.36: they project',
+    impl: m => ({ dual: (m ?? []).map(x => x.ref), spotter: null }),
+  },
+  {
+    id: 'ritual-dual-includes-leavers', suite: 'ritual-sorcery', ...RITUAL, method: 'dualPlan',
+    was: 'members who left the ritual still set dual-natured',
+    impl: m => ({ dual: (m ?? []).filter(x => !x.spotter).map(x => x.ref), spotter: (m ?? []).find(x => x.spotter)?.ref ?? null }),
+  },
+  {
+    id: 'ritual-reflect-hits-leader-only', suite: 'ritual-sorcery', ...RITUAL, method: 'resistContext',
+    was: 'a reflected ritual spell aimed at the leader alone; MitS p.36: the whole team',
+    impl: ({ leaderRef, targetRefs = [], spell = {}, force = 1 }) => ({ attackerActorId: leaderRef, targetActorIds: targetRefs, willingTargetIds: [], force, isCombatSpell: false, noDamage: true, damageBase: { power: force, level: 'M', isStun: false }, rawDamage: `${force}M`, ritualTeam: [] }),
+  },
+  {
+    id: 'conjuring-radius-ignores-remote', suite: 'conjuring-calls', ...CONJCALL, method: 'withinRadius',
+    was: 'an elemental on a Remote Service pulled back inside the radius',
+    impl: (d, r) => d <= r,
+  },
+  {
+    id: 'conjuring-bound-loses-nothing-in-part-days', suite: 'conjuring-calls', ...CONJCALL, method: 'bound',
+    was: 'a bound spirit that lost Force only for whole days; SR3 p.187: each day or part of one',
+    impl: ({ force, days }) => ({ force: Math.max(0, force - Math.floor(days)), lost: Math.floor(days), consumed: force - Math.floor(days) <= 0, spellEnds: force - Math.floor(days) <= 0 }),
+  },
+  {
+    id: 'conjuring-bound-never-consumed', suite: 'conjuring-calls', ...CONJCALL, method: 'bound',
+    was: 'a bound spirit at Force 0 that goes on; SR3 p.187: it is consumed and the spell ends',
+    impl: ({ force, days }) => ({ force: Math.max(0, force - Math.ceil(days)), lost: Math.ceil(days), consumed: false, spellEnds: false }),
+  },
+  {
+    id: 'conjuring-nature-service-per-foe', suite: 'conjuring-calls', ...CONJCALL, method: 'natureCost',
+    was: 'a nature spirit’s service costing nothing for a changed parameter',
+    impl: () => 1,
+  },
+  {
+    id: 'conjuring-nature-idle-service', suite: 'conjuring-calls', ...CONJCALL, method: 'idleApplies',
+    was: 'a nature spirit losing a service every 24 hours; SR3 p.186: elementals only',
+    impl: () => true,
+  },
+  {
+    id: 'conjuring-no-charisma-limit', suite: 'conjuring-calls', ...CONJCALL, method: 'mustRelease',
+    was: 'no release when Charisma elementals are already bound; SR3 p.186',
+    impl: () => false,
+  },
 ];

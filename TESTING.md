@@ -4871,3 +4871,14 @@ Setup: a mage with Conjuring, a Conjuring library and a fire circle at rating �
 - [ ] Aid Sorcery down to Force 0 marks the spirit *vanished — call it again*; Call clears it.
 - [ ] Knock the master unconscious (fill the Stun track): the GM's client posts **one** card offering a Force (6) Test for each present elemental; stand-by ones are not offered. Healing the master and dropping them again offers it again. **Uncontrolled** on the row runs the test by hand. One success → *flees* with a Remove button; none → attacks; the master dead → rampage.
 - [ ] Spirits are never deleted by any roll.
+- [ ] **(TODO 640, ritual)** The Sending/Sorcery dialog has a *Totem / patron / Path* TN and dice box: typing −1 TN and +2 dice shows both in the roll label. A leader with Centering is offered it before the Sorcery Test; the card says the bonus (half the Centering successes) and the Sorcery card's count includes it only if the test rolled any. A member with Centering is offered it before their Drain; the Drain card shows the bonus.
+- [ ] The opening card's **🌗 The team goes dual-natured** sets everyone to Dual Nat. and the spotter to Astral (the astral-projection card appears for them); **↩ Everyone back** restores each one's earlier state. A player's click on a teammate's state goes through the GM.
+- [ ] The Sending card offers **👁 The target's Perception Test** (TN 10, or 8 Awakened) and **🔭 An astral observer's** (TN 10 − Force + hours left); a success posts the "creepy feeling" line, and a magician is told it is a sending and may assense.
+- [ ] A lodge named for another totem than the leader's puts a warning on the opening card. With a Spell Defense declared by an ally, 🎯 Spell Resistance posts the **Spell Defense card first**; the ritual's own Drain buttons are the only Drain (no extra leader button). With a reflector on the target, the reflected spell is rolled at the whole team.
+- [ ] After **🔒 Hold**, **✦ Quicken it** opens the Quickening window for the leader, who pays the Karma.
+
+- [ ] **(TODO 641, conjuring)** A called elemental's row shows **Radius**: with both tokens on the scene it measures the distance against (Willpower + Charisma + Magic) × 10 m and, if outside, offers *Cancel its remaining services*; with no token it just states the radius.
+- [ ] Spell Sustaining *Bound* puts **Bound days** on the row; after the world clock moves, it counts days (a part-day counts), offers *Take its Force to N*, and at 0 the spell drops from the sustained list with a Remove button.
+- [ ] A nature spirit's Services window is its powers: *what it does*, with a box for changed parameters (one service each); the row has **Call / Stand by** with no 24-hour charge. An elemental on a **Remote Service** shows **Task done** (free, vanishes, Remove button).
+- [ ] Summoning one elemental past the Charisma limit posts a card with a **Release** button per bound elemental. Using any service charges a Simple Action in the ledger.
+

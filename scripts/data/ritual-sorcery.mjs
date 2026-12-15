@@ -9,6 +9,7 @@
  */
 import { Conjuring } from './conjuring-extras.mjs';
 import { SpellResult } from './spell-result.mjs';
+import { Centering } from './metamagic.mjs';
 
 const int = v => Math.trunc(Number(v) || 0);
 const nat = v => Math.max(0, int(v));
@@ -68,7 +69,7 @@ export const RitualSorcery = {
    * `{ name, sorcery, knowsForce (the learned Force of the spell, null = does not know it), tradition, spotter }`.
    * `place` = `{ kind: 'lodge'|'circle', rating }` of the leader's.
    */
-  warnings({ spell = {}, force = 0, members = [], place = null, sameTradition = true } = {}) {
+  warnings({ spell = {}, force = 0, members = [], place = null, sameTradition = true, totem = '' } = {}) {
     const out = [];
     const f = nat(force);
     if (!RitualSorcery.allowed(spell.category)) out.push('Elemental manipulation spells cannot be cast as ritual sorcery (p.34).');
@@ -80,6 +81,8 @@ export const RitualSorcery = {
     if (RitualSorcery.overSize(members)) out.push(`The team is ${members.length}; its smallest Sorcery allows ${RitualSorcery.maxTeam(members)} (p.34).`);
     if (!place) out.push(`No lodge or circle of rating ${f} on the sheet — a shaman needs a shamanic lodge, a mage a hermetic circle, rating at least the Force (p.34).`);
     else if (nat(place.rating) < f) out.push(`The ${place.kind} is rating ${nat(place.rating)}; the Force is ${f} (p.34).`);
+    const lodge = RitualSorcery.lodgeWarning(place?.forWhat, totem, place?.kind);
+    if (lodge) out.push(lodge);
     return out;
   },
 
@@ -138,7 +141,7 @@ export const RitualSorcery = {
    * Spell Resistance Test, if required"). Elemental manipulation cannot be a ritual, so none of the dodge paths apply.
    * `level` is the Damage Level for a Combat spell; Power = Force. A non-damaging spell states its result, never damage.
    */
-  resistContext({ leaderRef, targetRefs = [], willingRefs = [], spell = {}, force = 1, level = 'M', isStun = false } = {}) {
+  resistContext({ leaderRef, targetRefs = [], willingRefs = [], team = [], spell = {}, force = 1, level = 'M', isStun = false } = {}) {
     const f = Math.max(1, nat(force)), lvl = ['L', 'M', 'S', 'D'].includes(level) ? level : 'M';
     const category = spell.category ?? '';
     return {
@@ -148,7 +151,7 @@ export const RitualSorcery = {
       isDetection: /^\s*detection\s*$/i.test(String(category)),
       noDamage: !SpellResult.isDamaging(category, spell.name), category, bookPage: spell.bookPage ?? '',
       rawDamage: `${f}${lvl}`, damageBase: { power: f, level: lvl, isStun: !!isStun }, drainStr: spell.drain ?? '', duration: spell.duration ?? '',
-      ritual: true,
+      ritual: true, ritualTeam: [...team],   // a reflected ritual spell strikes the whole team (MitS p.36)
     };
   },
 
@@ -171,6 +174,38 @@ export const RitualSorcery = {
   hold(leaderMagic, leftover, dice) {
     const d = Math.min(nat(leftover), nat(dice));
     return { dice: d, hours: RitualSorcery.sustainHours(leaderMagic, d), left: nat(leftover) - d };
+  },
+
+  /* ── TODO 640: the leader's tweaks, Centering, the noticing, the lodge's totem, the dual-natured team ─────────── */
+
+  /**
+   * A totem, patron loa or Path modifier on the leader's test (MitS pp.36-38): the data is the table's, so the leader types it —
+   * a target-number change and a dice change, applied once, never read from a totem list.
+   */
+  adjust: (tn, dice, { tnMod = 0, diceMod = 0 } = {}) => ({ tn: Math.max(2, int(tn) + int(tnMod)), dice: Math.max(0, int(dice) + int(diceMod)) }),
+
+  /** Centering: only the LEADER centers for successes; every member may center to resist Drain (MitS p.36). */
+  leaderBonus: (centering, successes) => Centering.successBonus(centering, successes),
+  drainBonus: (centering, successes) => Centering.drainBonus(centering, successes),
+  centersFor: who => ({ leader: ['success', 'drain'], member: ['drain'] }[who] ?? []),
+
+  /** A shaman's lodge belongs to a totem; the leader's must be that one (MitS p.34, p.38 "not the lodge's"). Blank = nothing to compare. */
+  lodgeWarning(lodgeFor, totem, kind = 'lodge') {
+    const l = String(lodgeFor ?? '').trim().toLowerCase(), t = String(totem ?? '').trim().toLowerCase();
+    if (kind !== 'lodge' || !l || !t) return '';
+    return l.includes(t) || t.includes(l) ? '' : `The lodge is ${lodgeFor}'s; the leader follows ${totem} — only the leader's own totem modifiers count, and a lodge serves its own totem's shamans (p.34, p.38).`;
+  },
+
+  /** The target of a sending notices on a single success (p.37); a magician or past target knows it for a sending. */
+  noticed: successes => nat(successes) >= 1,
+  noticeLine: ({ successes, magician = false, pastTarget = false } = {}) => (nat(successes) >= 1
+    ? `a "creepy feeling" of imminent danger${magician || pastTarget ? ' — recognised as a sending' : ''}${magician ? '; with astral perception an Assensing Test tells more of the spell and its Force' : ''}`
+    : 'nothing'),
+
+  /** The team goes dual-natured; the spotter projects (MitS p.36). Spotters are marked on their member record. */
+  dualPlan(members) {
+    const live = (members ?? []).filter(m => !m.out);
+    return { dual: live.filter(m => !m.spotter).map(m => m.ref), spotter: live.find(m => m.spotter)?.ref ?? null };
   },
 
   /** Drain after the Sorcery Test: every member resists as if they cast it; the leader hands out the leftover pool (p.38). */

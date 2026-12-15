@@ -383,6 +383,8 @@ export class SR3ESpiritSummoning {
       await SR3ESpiritSummoning._addSpiritToCombat(spiritActor, force, spiritDef, flesh?.asFlesh ? flesh.stats.initiative : null);
     }
 
+    if (spiritDef.category === 'elemental' && conjurer) await game.sr3e.SR3EConjuring.releaseOffer(conjurer, spiritActor.id);
+
     ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: conjurer }),
       content: `

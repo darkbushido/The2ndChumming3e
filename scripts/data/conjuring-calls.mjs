@@ -67,4 +67,29 @@ export const ConjuringCalls = {
 
   /** An elemental that vanished at Force 0 (Aid Sorcery, Spell Sustaining) is called again with another Exclusive Complex Action and returns at full Force (p.187). */
   recall: ({ vanished = false, force = 0 } = {}) => ({ needsCall: !!vanished, action: 'callElemental', force: nat(force) }),
+
+  /* ── TODO 641: the radius, a bound sustaining spirit, nature spirits, the Charisma limit ────────────────────── */
+
+  /** A called elemental stays within the radius; forced out, any services it still owes are cancelled (p.187). Remote Service and stand-by are exempt. */
+  withinRadius: (distanceM, radiusM, { remote = false } = {}) => !!remote || num(distanceM) <= nat(radiusM),
+
+  /** Days (fractional) since a spirit was bound to a spell, from the world clock in seconds. */
+  daysBetween: (fromSeconds, toSeconds) => Math.max(0, (num(toSeconds) - num(fromSeconds)) / 86400),
+
+  /** A bound sustaining spirit loses a point of Force each day or part of one, for good; at 0 it is consumed and the spell ends (p.187). */
+  bound: ({ force, days }) => {
+    const left = Math.max(0, nat(force) - Math.ceil(Math.max(0, num(days))));
+    return { force: left, lost: nat(force) - left, consumed: left <= 0, spellEnds: left <= 0 };
+  },
+
+  /** A nature spirit's service is one of its powers: continual use is one service, each changed parameter another, a fight one however many foes (p.186). */
+  natureCost: (changedParameters = 0) => 1 + nat(changedParameters),
+  /** Only an elemental present for 24 hours uses up a further service (p.186); a nature spirit does not. */
+  idleApplies: kind => kind === 'elemental',
+
+  /** A mage at the Charisma limit who conjures another releases one of the bound ones — which simply departs (p.187). */
+  mustRelease: (bound, charisma) => nat(bound) >= nat(charisma),
+
+  /** When a Remote Service is done the elemental is free of its bond and vanishes (p.187). */
+  remoteDone: () => ({ free: true, vanishes: true, services: 0 }),
 };

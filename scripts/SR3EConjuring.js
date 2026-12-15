@@ -23,7 +23,8 @@ export const SR3EConjuring = {
       .map(a => ({ actor: a, id: a.id, name: a.name, label: flag(a, 'spiritLabel') ?? a.name, force: flag(a, 'force') ?? 0,
         services: flag(a, 'services') ?? 0, elemental: flag(a, 'spiritType') === 'elemental', remote: !!flag(a, 'remote'),
         element: Conjuring.elementOf(flag(a, 'spiritTypeKey')), present: !!flag(a, 'present'), calledAt: flag(a, 'calledAt') ?? null,
-        idleCharged: flag(a, 'idleCharged') ?? 0, vanished: !!flag(a, 'vanished') }));
+        idleCharged: flag(a, 'idleCharged') ?? 0, vanished: !!flag(a, 'vanished'),
+        nature: flag(a, 'spiritType') === 'nature', boundSince: flag(a, 'boundSince') ?? null, boundForce0: flag(a, 'boundForce0') ?? null, boundEntry: flag(a, 'boundEntry') ?? null }));
   },
 
   /** How many elementals this conjurer has bound (counts toward Charisma, p.186). */
@@ -44,10 +45,7 @@ export const SR3EConjuring = {
     const bound = Conjuring.boundCount(list);
     const rows = list.map(s => `<div class="item-row" data-spirit-id="${s.id}">
         <span class="item-name">🌀 ${esc(s.name)} <span class="sr-bd-note">F${s.force} · ${s.remote ? 'on a Remote Service' : `${s.services} service${s.services === 1 ? '' : 's'} left`}${s.elemental ? (s.present ? ' · present' : s.vanished ? ' · vanished — call it again' : ' · on stand-by') : ''}</span></span>
-        <span class="item-cell">${s.elemental ? `${s.present
-          ? `<button type="button" class="btn-xs" data-action="spiritStandBy" data-spirit-id="${s.id}" title="Send it away until called; the hours it stood present are counted (SR3 p.187)">Stand by</button>`
-          : `<button type="button" class="btn-xs" data-action="spiritCall" data-spirit-id="${s.id}" title="Call it: an Exclusive Complex Action (SR3 p.187)">Call</button>`}
-          <button type="button" class="btn-xs" data-action="spiritUncontrolled" data-spirit-id="${s.id}" title="Its master fell while it was present: the Force (6) Test (SR3 p.186)">Uncontrolled</button>` : ''}<button type="button" class="btn-xs" data-action="spiritServices" data-spirit-id="${s.id}" title="Use one of its services (SR3 p.187)">Services</button></span>
+        <span class="item-cell">${SR3EConjuring.rowButtons(s)}<button type="button" class="btn-xs" data-action="spiritServices" data-spirit-id="${s.id}" title="Use one of its services (SR3 p.187)">Services</button></span>
       </div>`).join('');
     const places = SR3EConjuring.places(actor);
     const placeRows = places.map(p => `<div class="item-row"><span class="item-name">🏛 ${esc(p.name)} <span class="sr-bd-note">rating ${p.rating || '?'}</span></span>
@@ -59,6 +57,23 @@ export const SR3EConjuring = {
       ${bound > cha ? '<div class="sr-alert sr-alert--danger" style="margin-bottom:6px">⚠ More elementals bound than Charisma (SR3 p.186) — release one first, the GM’s call.</div>' : ''}
       ${rows}${placeRows}
       <button type="button" class="btn-add" data-action="placeAdd" title="A lodge, a Conjuring or Sorcery library, or a hermetic circle — SR3 pp.166-167">+ Add a lodge, library or circle</button>`;
+  },
+
+  /** The call / stand-by / uncontrolled / radius / bound / remote buttons a spirit's row offers. */
+  rowButtons(s) {
+    const b = (act, text, title) => `<button type="button" class="btn-xs" data-action="${act}" data-spirit-id="${s.id}" title="${title}">${text}</button>`;
+    const out = [];
+    if (s.remote) out.push(b('spiritRemoteDone', 'Task done', 'Its Remote Service is complete: it is free of its bond and vanishes (SR3 p.187)'));
+    else if (s.elemental || s.nature) {
+      out.push(s.present ? b('spiritStandBy', 'Stand by', 'Send it away until called; the hours it stood present are counted (SR3 p.187)')
+        : b('spiritCall', 'Call', s.elemental ? 'Call it: an Exclusive Complex Action (SR3 p.187)' : 'Call it from stand-by: a Simple Action (SR3 p.186)'));
+    }
+    if (s.elemental) {
+      out.push(b('spiritUncontrolled', 'Uncontrolled', 'Its master fell while it was present: the Force (6) Test (SR3 p.186)'));
+      if (s.present && !s.remote) out.push(b('spiritRadius', 'Radius', 'How far is it from its master? (SR3 p.187)'));
+      if (s.boundSince != null) out.push(b('spiritBound', 'Bound days', 'Count the days it has held its spell: −1 Force a day or part of one (SR3 p.187)'));
+    }
+    return out.join('');
   },
 
   /** + Add a place: the book's cost and time are shown, never charged; it becomes a gear item with a rating. */
@@ -116,7 +131,7 @@ export const SR3EConjuring = {
   async open(conjurer, spiritId) {
     const s = SR3EConjuring.spirits(conjurer).find(x => x.id === spiritId);
     if (!s) return;
-    if (!s.elemental) ui.notifications.info(`${s.name} is not an elemental: its services are its powers (SR3 p.186). The five elemental services are offered anyway.`);
+    if (!s.elemental) { await SR3EConjuring.natureService(conjurer, s); return; }
     const cat = Conjuring.aidCategory(s.element);
     const spells = conjurer.items.filter(i => i.type === 'spell' && (!cat || Conjuring.aids(s.element, i.system.category)));
     const sustained = (conjurer.system.sustainedSpells ?? []);
@@ -155,7 +170,27 @@ export const SR3EConjuring = {
     if (pick) await SR3EConjuring.useService(conjurer, s, pick);
   },
 
+  /** A nature spirit's service is one of its powers (SR3 p.186): continual use one service, each changed parameter another, a fight one however many foes. */
+  async natureService(conjurer, s) {
+    let pick = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `${s.name} — a service (${s.services} left)` },
+      content: `<div style="display:flex;flex-direction:column;gap:6px;padding:4px 0;font-size:12px">
+        <div style="color:var(--sr-muted)">A nature spirit uses one of its powers as you direct. Continual use of a power is <b>one</b> service; a changed parameter (the same power on more characters) is another; using combative powers for you is one however many foes. In astral form it can use only mana powers on astral forms or on you; to affect the physical it must take physical form (SR3 p.186).</div>
+        <label>What it does <input type="text" id="ns-what" placeholder="Concealment on the team, guard the door, …" style="width:100%"/></label>
+        <label>Changed parameters (each costs another service) <input type="number" id="ns-n" value="0" min="0" style="width:60px"/></label></div>`,
+      buttons: [{ label: 'Use the service', action: 'go', default: true, callback: (_e, _b, d) => { pick = { what: d.element.querySelector('#ns-what').value.trim(), n: parseInt(d.element.querySelector('#ns-n').value) || 0 }; } }, { label: 'Cancel', action: 'cancel' }],
+    });
+    if (!pick) return;
+    const cost = Calls.natureCost(pick.n);
+    game.sr3e.SR3EActionLedger?.charge(conjurer, 'commandSpirit', s.name);
+    const left = Math.max(0, s.services - cost);
+    await s.actor.setFlag(FLAG, 'services', left);
+    await SR3EConjuring.say(conjurer, `${esc(s.name)} — a service`, `${esc(pick.what || 'It uses one of its powers')}: <b>${cost}</b> service${cost === 1 ? '' : 's'} used, ${left} left. It vanishes with the sun at sunrise or sunset, and what is left unused is lost (SR3 p.186).`);
+  },
+
   async useService(conjurer, s, pick) {
+    game.sr3e.SR3EActionLedger?.charge(conjurer, 'commandSpirit', s.name);   // "the master may then command it as a Simple Action" (p.187)
     const spirit = s.actor;
     const left = await SR3EConjuring.charge(spirit);
     const say = body => ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: conjurer }),
@@ -188,6 +223,11 @@ export const SR3EConjuring = {
       const how = pick.mode === 'bound'
         ? `bound for ${Conjuring.boundDays(s.force)} days; each day or part of one takes 1 Force from it for good, and at 0 it is consumed. Releasing it ends the spell, and the spirit is gone for good (p.187)`
         : `${Conjuring.sustainTurns(s.force)} Combat Turns, one per point of Force; take over before it vanishes or the spell goes with it (p.187)`;
+      if (pick.mode === 'bound') {
+        await spirit.setFlag(FLAG, 'boundSince', game.time.worldTime);
+        await spirit.setFlag(FLAG, 'boundForce0', s.force);
+        await spirit.setFlag(FLAG, 'boundEntry', e.id);
+      }
       await conjurer.update({ 'system.sustainedSpells': list.map(x => (x.id === e.id ? { ...x, focus: true, spiritHeld: `${s.name} — ${how.split(';')[0]}` } : x)) });
       return say(`${esc(e.name)} is held by the spirit: no TN cost to ${esc(conjurer.name)}. ${how}. A spirit killed or banished ends the spell.`);
     }
@@ -225,7 +265,7 @@ export const SR3EConjuring = {
     if (s.remote) ui.notifications.warn(`${s.name} is on a Remote Service — even its master cannot call it back (p.187). Recorded anyway.`);
     if (s.services <= 0) ui.notifications.warn(`${s.name} owes no services — it cannot be called (p.187). Recorded anyway, the GM's call.`);
     if (s.present) ui.notifications.info(`${s.name} is already present.`);
-    const others = SR3EConjuring.spirits(conjurer).filter(x => x.elemental && !x.present && x.id !== s.id && x.services > 0 && x.element === s.element);
+    const others = !s.elemental ? [] : SR3EConjuring.spirits(conjurer).filter(x => x.elemental && !x.present && x.id !== s.id && x.services > 0 && x.element === s.element);
     game.sr3e.SR3EActionLedger?.charge(conjurer, act.action, s.name);
     await s.actor.setFlag(FLAG, 'present', true);
     await s.actor.setFlag(FLAG, 'calledAt', game.time.worldTime);
@@ -235,8 +275,8 @@ export const SR3EConjuring = {
     const radius = Conjuring.radius(mag('willpower'), mag('charisma'), mag('magic'));
     await SR3EConjuring.say(conjurer, `${esc(s.name)} is called`,
       `${esc(act.label)}: <b>${act.exclusive ? 'an Exclusive Complex Action' : 'a Simple Action, not Exclusive'}</b> (${act.page}). It appears before ${esc(conjurer.name)} in <b>astral form</b>; ${esc(conjurer.name)} commands it as a Simple Action.`
-      + `<br>It stays within <b>${radius} m</b> ((Willpower + Charisma + Magic) × 10) unless sent on a Remote Service or stood by; forced out of it, any services it still owes are cancelled (p.187).`
-      + `<br>Every full <b>24 hours</b> it is present, even on another service, one more service is used — the hours are counted from now.`
+      + (!s.elemental ? '<br>It stays in astral space until told to take physical form; it vanishes at sunrise and sunset (p.186).' : `<br>It stays within <b>${radius} m</b> ((Willpower + Charisma + Magic) × 10) unless sent on a Remote Service or stood by; forced out of it, any services it still owes are cancelled (p.187).`
+      + `<br>Every full <b>24 hours</b> it is present, even on another service, one more service is used — the hours are counted from now.`)
       + (others.length ? `<br>Other ${esc(s.element)} elementals bound to ${esc(conjurer.name)} (${others.map(o => esc(o.name)).join(', ')}) may answer the same call (p.187): call each in turn, one action.` : ''));
   },
 
@@ -254,7 +294,7 @@ export const SR3EConjuring = {
       buttons: [{ label: 'Stand by', action: 'go', default: true, callback: (_e, _b, d) => { typed = Math.max(0, parseFloat(d.element.querySelector('#sb-h').value) || 0); } }, { label: 'Cancel', action: 'cancel' }],
     });
     if (typed == null) return;
-    const due = Calls.idleDue(typed, s.idleCharged);
+    const due = Calls.idleApplies(s.elemental ? 'elemental' : 'nature') ? Calls.idleDue(typed, s.idleCharged) : 0;
     await s.actor.setFlag(FLAG, 'present', false);
     await s.actor.unsetFlag(FLAG, 'calledAt');
     await SR3EConjuring.say(conjurer, `${esc(s.name)} stands by`,
@@ -323,6 +363,60 @@ export const SR3EConjuring = {
     await SR3EConjuring.say(conjurer, `${esc(spiritLabel)} [F${force}] — the ritual is interrupted`,
       `The conjuring ritual (${r.hours} hours, an Exclusive Action) was broken off: <b>it fails automatically</b> — no Conjuring Test, no elemental — and ${esc(conjurer.name)} must still resist Drain (SR3 p.186). Whether the materials are spent is not said; the GM decides.`,
       `<button class="sr-drain-btn" data-payload='${drainPayload}'>⚡ ${esc(conjurer.name)}: Resist Drain</button>`);
+  },
+
+  /** 📏 A called elemental stays within its radius of its master; forced out, its remaining services are cancelled (p.187) — measured, offered, never applied. */
+  async radius(conjurer, spiritId) {
+    const s = SR3EConjuring.spirits(conjurer).find(x => x.id === spiritId);
+    if (!s) return;
+    const mag = a => conjurer.system.attributes?.[a]?.value ?? conjurer.system.attributes?.[a]?.base ?? 0;
+    const r = Conjuring.radius(mag('willpower'), mag('charisma'), mag('magic'));
+    const tok = a => a.getActiveTokens?.()[0] ?? null, a = tok(conjurer), b = tok(s.actor);
+    if (!a || !b || !canvas?.grid) { await SR3EConjuring.say(conjurer, `${esc(s.name)} — radius`, `Its radius is <b>${r} m</b>. One of them has no token on this scene, so the distance is the GM's to judge (SR3 p.187).`); return; }
+    const d = canvas.grid.measurePath([a.center, b.center]).distance;
+    const inside = Calls.withinRadius(d, r, { remote: s.remote });
+    await SR3EConjuring.say(conjurer, `${esc(s.name)} — radius`, `${Math.round(d)} m from ${esc(conjurer.name)}; its radius is <b>${r} m</b> ((Willpower + Charisma + Magic) × 10). ${inside ? 'Inside — nothing to do.' : 'It is <b>outside</b>: unless this is a Remote Service or it was ordered out, any services it still owes are cancelled, though it must still carry out its last command (SR3 p.187).'}`,
+      inside ? '' : SR3EConjuring.btn('cancelServices', `Cancel ${esc(s.name)}'s remaining services (${s.services})`, actorRef(conjurer), { spirit: s.id }));
+  },
+  async cancelServices(pl) { const sp = actorFrom(pl.spirit); if (sp) await sp.setFlag(FLAG, 'services', 0); },
+
+  /** ⏳ The days a spirit has held its spell: each day or part of one takes a point of Force for good; at 0 it is consumed and the spell ends (p.187). Offered. */
+  async boundDays(conjurer, spiritId) {
+    const s = SR3EConjuring.spirits(conjurer).find(x => x.id === spiritId);
+    if (!s || s.boundSince == null) return;
+    const days = Calls.daysBetween(s.boundSince, game.time.worldTime), r = Calls.bound({ force: s.boundForce0 ?? s.force, days });
+    await SR3EConjuring.say(conjurer, `${esc(s.name)} — bound to a spell`,
+      `${days.toFixed(1)} days on the world clock: it has lost <b>${r.lost}</b> Force, <b>${r.force}</b> left${r.consumed ? ' — <b>consumed</b>; the spell ends' : ''}. The master may release it early to end the spell; it then departs for good and cannot be recalled (SR3 p.187).`,
+      SR3EConjuring.btn('applyBound', r.consumed ? `Consume it and end the spell` : `Take its Force to ${r.force}`, actorRef(conjurer), { spirit: s.id, force: r.force, consumed: r.consumed, entry: s.boundEntry }));
+  },
+  async applyBound(pl) {
+    const sp = actorFrom(pl.spirit), master = actorFrom(pl.who);
+    if (!sp) return;
+    await sp.setFlag(FLAG, 'force', pl.force);
+    if (pl.consumed && master) {
+      if (pl.entry) await master.dropSustained(pl.entry);
+      await sp.setFlag(FLAG, 'services', 0);
+      await SR3EConjuring.say(master, `${esc(sp.name)} is consumed`, 'Its Force is 0 and the spell it held ends (SR3 p.187).', SR3EConjuring.btn('dismiss', `Remove ${esc(sp.name)}`, pl.who, { spirit: sp.id }));
+    }
+  },
+
+  /** A Remote Service is done: the spirit is free of its bond and vanishes (p.187). */
+  async remoteDone(conjurer, spiritId) {
+    const s = SR3EConjuring.spirits(conjurer).find(x => x.id === spiritId);
+    if (!s) return;
+    await s.actor.setFlag(FLAG, 'remote', false);
+    await s.actor.setFlag(FLAG, 'services', 0);
+    await SR3EConjuring.say(conjurer, `${esc(s.name)} — the task is done`, 'It is free of its bond and vanishes; it no longer counts toward the Charisma limit (SR3 p.187).', SR3EConjuring.btn('dismiss', `Remove ${esc(s.name)}`, actorRef(conjurer), { spirit: s.id }));
+  },
+
+  /** At the Charisma limit a further elemental needs one released (p.186-187): offered after a summoning, each a click. */
+  async releaseOffer(conjurer, newSpiritId) {
+    const cha = conjurer.system.attributes?.charisma?.value ?? conjurer.system.attributes?.charisma?.base ?? 0;
+    const others = SR3EConjuring.spirits(conjurer).filter(x => x.elemental && x.id !== newSpiritId && (x.services > 0 || x.remote));
+    if (!Calls.mustRelease(others.length, cha)) return;
+    await SR3EConjuring.say(conjurer, 'Over the Charisma limit',
+      `${esc(conjurer.name)} binds ${others.length + 1} elementals and Charisma is ${cha}: one of the others is released from its obligations and simply departs (SR3 pp.186-187). The GM may let it stand.`,
+      others.map(o => SR3EConjuring.btn('dismiss', `Release ${esc(o.name)} (${o.services} service${o.services === 1 ? '' : 's'} left)`, actorRef(conjurer), { spirit: o.id })).join(''));
   },
 
   /* ── Aid Sorcery at the roll ─────────────────────────────────────────────── */
