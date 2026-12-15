@@ -80,8 +80,8 @@ export async function run(t) {
   t.ok('a Force too low is warned about, not refused', /too low/.test(SpellTarget.resolve({ token: 'OR', spellName: 'x', force: 3,
     target: att(), inputs: { row: 'hightech' } }).source));
   const veh = SpellTarget.resolve({ token: 'W', spellName: 'Manabolt', force: 6, target: { type: 'vehicle', attributes: {} }, inputs: { row: 'hightech' } });
-  t.is('any spell on a vehicle uses the Object Resistance Table', veh.tn, 8);
-  t.is('and says so', veh.kind, 'object');
+  t.is('any spell on a vehicle starts from Object Resistance 8 (p.150)', veh.tn, 8);
+  t.is('and says so', veh.kind, 'vehicle');
   t.is('a fixed-number spell on a vehicle keeps its number', SpellTarget.resolve({ token: '4', force: 5, target: { type: 'vehicle' } }).tn, 4);
 
   /* ==== toxin Strength / disease Power ==== */

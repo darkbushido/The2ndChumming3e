@@ -13,6 +13,7 @@ import { PrimaryDrone } from '../data/primary-drone.mjs';
 import { VehicleArmor } from '../data/vehicle-armor.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
 import { Rocket } from '../data/rocket.mjs';
+import { VehicleSpell } from '../data/vehicle-spell.mjs';
 import { Shotgun, CHOKE_MIN, CHOKE_MAX } from '../data/shotgun.mjs';
 import { IntegralRC } from '../data/integral-rc.mjs';
 import { WeaponAccessories } from '../data/weapon-accessories.mjs';
@@ -5161,9 +5162,16 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
   static _parseSpellTarget(spellTarget, targetActor, force, spellType, ctx = {}) {
     return SpellTarget.resolve({
       token: spellTarget, spellName: ctx.spellName ?? '', spellType, force,
-      target: { type: targetActor?.type, attributes: targetActor?.system?.attributes },
+      target: SR3EItem._spellTargetFacts(targetActor),
       inputs: ctx.inputs ?? {},
     });
+  }
+
+  /** What `SpellTarget.resolve` reads off a target; a vehicle's Body and Armor, mods included (p.150). */
+  static _spellTargetFacts(actor) {
+    const facts = { type: actor?.type, attributes: actor?.system?.attributes };
+    if (actor?.type === 'vehicle') Object.assign(facts, { body: vehicleStat(actor, 'body'), armor: vehicleStat(actor, 'armor') });
+    return facts;
   }
 
   /**
@@ -5178,14 +5186,14 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     // Every per-target map is keyed as the card looks it up (TODO 395).
     const key = t => SpellPerTarget.key(t);
     const kinds = SpellPerTarget.map(targets, t => SpellTarget.resolve({
-      token, spellName: name, spellType: type, force, target: { type: t.type, attributes: t.system?.attributes } }).kind);
+      token, spellName: name, spellType: type, force, target: SR3EItem._spellTargetFacts(t) }).kind);
     const kindList = [...new Set(Object.values(kinds))];
     if (!kindList.some(k => SpellTarget.needsPrompt(k))) return { perTarget: {}, shared: {} };
     const opt = (rows, sel) => rows.map(r => `<option value="${r.key}" ${r.key === sel ? 'selected' : ''}>${r.label} — ${r.tn}</option>`).join('');
     const blocks = targets.map(t => {
       const k = kinds[key(t)];
       const resolved = SpellTarget.resolve({ token, spellName: name, spellType: type, force,
-        target: { type: t.type, attributes: t.system?.attributes } });
+        target: SR3EItem._spellTargetFacts(t) });
       const tk = t.getActiveTokens?.() ?? [];
       const row = SpellTarget.defaultDetectionRow({ onCanvas: tk.length > 0, visible: tk.some(x => x.visible) });
       let inner;
@@ -5201,7 +5209,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         inner = `<span style="font-size:11px;color:var(--sr-muted)">${resolved.source} → TN ${resolved.tn}</span>`;
       }
       return `<div style="margin:6px 0"><strong>${t.name}</strong>
-        ${k === 'object' && t.type === 'vehicle' ? '<span style="font-size:10px;color:var(--sr-muted)"> (non-living — Object Resistance Table, p.182)</span>' : ''}
+        ${k === 'vehicle' ? '<span style="font-size:10px;color:var(--sr-muted)"> (vehicle — p.150)</span>' : ''}
         <div>${inner}</div></div>`;
     }).join('');
     const asks = Object.fromEntries(['row', 'barrier', 'strength', 'minutes', 'band']
@@ -5293,7 +5301,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
   static async _promptTargetsMulti(attacker, spellType, spellTarget, force, spellName = '') {
     // The caster is a candidate too — an area spell catches them if they stand in it (SR3 p.181).
     // One row per token on the scene — each unlinked goon its own target (TODO 260) — else everyone (F2).
-    const ok = a => a.type !== 'vehicle' && game.sr3e.isLiveActor(a);
+    const ok = a => game.sr3e.isLiveActor(a);
     const scene = game.scenes?.viewed ?? game.scenes?.active ?? null;
     let rows = tokenRows(scene?.tokens?.contents ?? [], ok);
     if (!rows.length) rows = game.sr3e.sceneFirst(game.actors.contents.filter(ok)).map(a => ({ ref: a.id, actor: a, name: a.name }));
@@ -5428,6 +5436,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     let aoeRadius    = Math.max(1, magicAttr);
     let aoeWithheld  = 0;                      // Sorcery dice held back to change the radius (p.181)
     let castCancelled = true;
+    let areaNotes     = [];                    // what an area spell did about a vehicle (p.150)
     // A new sense (p.191): a subject first, then what is detected — and the GM rolls in secret (p.182).
     const takesSense  = DetectionSpells.takesSense(this.system.category, this.name);
     let gmRolls       = false;
@@ -5561,13 +5570,19 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         { spellName: this.name, metres: senseRange, area: DetectionSpells.isArea(this.system.range) });
       if (targetActors === null) return null;
     } else if (isAoE) {
+      // Vehicles are caught too, with everyone aboard; a mana spell does nothing to them (p.150, TODO 406).
+      const reach = caught => {
+        const area = VehicleSpell.areaTargets(caught, { spellType, refOf: actorRef, find: actorFrom });
+        areaNotes = VehicleSpell.areaNotes(area);
+        return area.targets;
+      };
       // Nominate the area on the canvas, then auto-detect every live actor inside the radius
       // (no scatter, no falloff — each target resists at full Force). Off-canvas → manual list.
       if (canvas?.ready) {
         const placed = await SR3EItem._placeBlastTemplate(actor, aoeRadius);
         if (!placed) return null;   // cancelled placement
         aoeCenter = placed.center;
-        targetActors = SR3EItem._actorsInRadius(aoeCenter, aoeRadius, actor);
+        targetActors = reach(SR3EItem._actorsInRadius(aoeCenter, aoeRadius, actor));
         const marker = await game.sr3e.SR3EActor._drawBlastArea(aoeCenter, aoeRadius, { name: `${this.name} (area)`, color: '#8030c0' });
         aoeRegionId = marker.regionId;
         aoeMarkerId = marker.markerId;
@@ -5576,8 +5591,9 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         }
       } else {
         // No scene — fall back to the manual checkbox list.
-        targetActors = await SR3EItem._promptTargetsMulti(actor, spellType, spellTarget, force, this.name);
-        if (!targetActors || targetActors.length === 0) return null;
+        const picked = await SR3EItem._promptTargetsMulti(actor, spellType, spellTarget, force, this.name);
+        if (!picked || picked.length === 0) return null;
+        targetActors = reach(picked);
       }
     } else {
       // allowSelf: line of sight to yourself is line of sight. Health spells in
@@ -5762,6 +5778,8 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       spellTarget,
       // Elemental Manipulation (p.183): each target dodges and soaks instead of resisting.
       isElemental,
+      // An area spell that met a vehicle says who else it reached, or that mana does nothing (p.150, TODO 406).
+      areaNotes,
       // Fling (p.197): a ranged attack — dodge, then Damage Resistance against the object; no Spell Resistance.
       isFling,
       // Clout (p.197): a ranged attack doing Stun, dodged, resisted on full Impact armour — TODO 123.
@@ -5923,7 +5941,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
   }
 
   /**
-   * Live actors (excluding vehicles) whose token centre is within `radiusM` metres of an
+   * Live actors, vehicles included, whose token centre is within `radiusM` metres of an
    * area-spell's centre. Returns the actor list (deduped).
    *
    * ⚠ **The caster is INCLUDED** · SR3 p.181: "Area spells affect all valid targets within the
@@ -5935,7 +5953,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     const out  = [];
     for (const tok of (canvas?.tokens?.placeables ?? [])) {
       const a = tok.actor;
-      if (!a || a.type === 'vehicle') continue;
+      if (!a) continue;
       if (!game.sr3e.isLiveActor(a)) continue;
       // By reference, not id: two unlinked goons of one NPC share an id and are two targets (TODO 260).
       if (seen.has(actorRef(a))) continue;

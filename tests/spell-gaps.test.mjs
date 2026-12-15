@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { MultiCast } from '../scripts/data/multi-cast.mjs';
 import { SpellDefense } from '../scripts/data/spell-defense.mjs';
 import { VehicleSpell } from '../scripts/data/vehicle-spell.mjs';
+import { SpellTarget } from '../scripts/data/spell-target.mjs';
 
 export const name = 'spell-gaps';
 
@@ -71,6 +72,57 @@ export async function run(t) {
 
   eq('a combat spell damages a vehicle outright', VehicleSpell.damages({ targetType: 'vehicle', isCombatSpell: true }), true);
   eq('a control spell on a vehicle does not', VehicleSpell.damages({ targetType: 'vehicle', isCombatSpell: false }), false);
+
+  // ── p.150: the cast TN (TODO 238, 406) ──
+  eq('8 + Body + half Armor — the book\'s Americar (3, 2)', VehicleSpell.castTN({ body: 3, armor: 2 }), 12);
+  eq('half Armor rounds down', VehicleSpell.castTN({ body: 3, armor: 5 }), 13);
+  eq('a bare vehicle is still 8', VehicleSpell.castTN({}), 8);
+  const car = (token, extra = {}) => SpellTarget.resolve({ token, spellType: 'Physical', force: 6,
+    target: { type: 'vehicle', attributes: {}, body: 3, armor: 2 }, ...extra });
+  eq('a Body-target spell on a vehicle uses it', car('B').tn, 12);
+  eq('…and says where it came from', /8 \+ Body 3 \+ ½ Armor 1 \(p\.150\)/.test(car('B').source), true);
+  eq('an Object Resistance spell uses it too', car('OR').tn, 12);
+  eq('the GM can move it', car('B', { inputs: { adjust: -2 } }).tn, 10);
+  eq('an elemental spell keeps its ranged base 4', car('4(RC)').tn, 4);
+  eq('Force 6 against TN 12 is enough', /too low/.test(car('B').source), false);
+  eq('Force 5 is not', /too low/.test(car('B', { force: 5 }).source), true);
+  eq('a mana spell says it does nothing', /mana spells do not affect vehicles/.test(car('W', { spellType: 'Mana' }).source), true);
+
+  // ── p.150: area spells (TODO 406) ──
+  const van = { ref: 'van', type: 'vehicle', name: 'Van', system: { driverActorId: 'drv', passengerActorIds: ['pax', 'guy'] } };
+  const guy = { ref: 'guy', type: 'npc', name: 'Guy' }, drv = { ref: 'drv', type: 'character', name: 'Driver' };
+  const pax = { ref: 'pax', type: 'character', name: 'Pax' };
+  const world = { drv, pax, guy };
+  const opts = spellType => ({ spellType, refOf: a => a.ref, find: r => world[r] ?? null });
+  const phys = VehicleSpell.areaTargets([guy, van], opts('Physical'));
+  eq('a physical area spell takes the vehicle and everyone aboard, once each', phys.targets.map(a => a.ref), ['guy', 'van', 'drv', 'pax']);
+  eq('…and names those aboard', /aboard: Driver, Pax/.test(VehicleSpell.areaNotes(phys).join(' ')), true);
+  const mana = VehicleSpell.areaTargets([guy, van], opts('Mana'));
+  eq('a mana area spell drops the vehicle and reaches nobody through it', mana.targets.map(a => a.ref), ['guy']);
+  eq('…and says so', /Van: mana spells do not affect vehicles/.test(VehicleSpell.areaNotes(mana).join(' ')), true);
+  eq('no vehicle, no note', VehicleSpell.areaNotes(VehicleSpell.areaTargets([guy], opts('Physical'))), []);
+  eq('a drone\'s rigger is not aboard', VehicleSpell.occupants({ vehicleType: 'drone', driverActorId: 'drv' }), []);
+  eq('nor a subscribed vehicle\'s driver; its passengers are',
+    VehicleSpell.occupants({ network: { subscribed: true }, driverActorId: 'drv', passengerActorIds: ['pax'] }), ['pax']);
+
+  // ── p.150: an elemental spell is a weapon against a vehicle (TODO 407) ──
+  const toVehicle = (d) => d.level === 'L'
+    ? { damage: { ...d, power: Math.floor(d.power / 2) }, noEffect: true }
+    : { damage: { ...d, power: Math.floor(d.power / 2), level: { D: 'S', S: 'M', M: 'L' }[d.level] }, noEffect: false };
+  eq('Power halved (round down), Level down one, the track kept',
+    VehicleSpell.elementalHit({ power: 7, level: 'S', isStun: false }, toVehicle), { damage: { power: 3, level: 'M', isStun: false }, noEffect: false });
+  eq('a Light spell has no effect', VehicleSpell.elementalHit({ power: 6, level: 'L' }, toVehicle).noEffect, true);
+  eq('a vehicle keeps its full Armor', VehicleSpell.halvesImpact('vehicle'), false);
+  eq('a person\'s Impact armour is still halved', VehicleSpell.halvesImpact('npc'), true);
+
+  // ── wiring ──
+  const itemSrc = src('documents/SR3EItem.js'), actorSrc = src('documents/SR3EActor.js');
+  eq('the cast reads a vehicle\'s Body and Armor with its mods', /body: vehicleStat\(actor, 'body'\), armor: vehicleStat\(actor, 'armor'\)/.test(itemSrc), true);
+  eq('area targeting keeps vehicles', /_actorsInRadius\(center, radiusM, _caster\) \{[\s\S]{0,400}a\.type === 'vehicle'/.test(itemSrc), false);
+  eq('both area paths go through reach()', (itemSrc.match(/targetActors = reach\(/g) ?? []).length, 2);
+  eq('the cast card prints the area notes', /sc\.areaNotes \?\? \[\]/.test(actorSrc), true);
+  eq('an elemental hit on a vehicle takes the weapon path', /VehicleSpell\.elementalHit\(sc\.damageBase, \(d, o\) => SR3EItem\.vehicleTargetDamage\(d, o\)\)/.test(actorSrc), true);
+  eq('the soak card asks before halving Impact', /VehicleSpell\.halvesImpact\(this\.type\)/.test(actorSrc), true);
   eq('a combat spell on a person still gets a Resistance Test', VehicleSpell.damages({ targetType: 'character', isCombatSpell: true }), false);
   eq('a Power Bolt past the armour is silent', VehicleSpell.warnings({ spellType: 'Physical', force: 6, armor: 2 }), []);
   eq('armour equal to Force: no effect', VehicleSpell.warnings({ spellType: 'Physical', force: 6, armor: 6 }).length, 1);

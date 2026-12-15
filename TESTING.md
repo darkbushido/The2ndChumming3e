@@ -4721,3 +4721,19 @@ Setup: a character with Projectile Weapons and Throwing Weapons at different rat
 Setup: before the change, drag the Sling Shot with 3L Stun and 5¥ from CC projectiles onto a character, and the 4L Stun one beside it.
 - [ ] In CC projectiles the 3L Stun sling reads Strength Minimum 1, cost 5; the 4L Stun one still reads 2 and 10.
 - [ ] Migration (GM): after the reload the owned 3L Stun sling reads Strength Minimum 1; the 4L Stun one still reads 2. A 3L Stun copy whose cost you changed first keeps its 2.
+
+## 154. 🚗 Spells on vehicles: the target number, area spells and elementals (TODO 238, 406, 407 — SR3 pp.149-150, 182; reload all clients)
+Setup: a mage with Powerbolt (Physical), Manaball and Powerball (area), Flamethrower and Fireball; a car with Body 3 Armor 2 (a second with Armor 8), a driver and a passenger set on its sheet, their tokens off to one side; an NPC standing by the car; a drone with a driver.
+- [ ] Cast Powerbolt at the car: the target number window reads "Object Resistance 8 + Body 3 + ½ Armor 1 (p.150); Force must be at least 6" → 12. A GM adjustment of −2 gives 10 on the card. Force 5 is marked too low.
+- [ ] Add an armour mod to the car: the TN follows the modded Armor.
+- [ ] Cast Flamethrower at the car: the base TN is 4 (cover and visibility in the GM window still move it).
+- [ ] Manaball over the car and the NPC: the NPC is a target; the card says mana spells do not affect the car; the driver and passenger are not targeted.
+- [ ] Powerball over the same spot: the car, the NPC, the driver and the passenger are all targets, and the card names who is aboard. Over the drone: its driver is not added.
+- [ ] Without a scene open, cast an area spell: vehicles are in the list, with the same results.
+- [ ] Flamethrower at Force 8, Serious, on the Armor 2 car: the button reads Power 4, one Level down (M before staging) and "Vehicle: Power halved". Resist Damage: Armor 2 in full (not halved), dice = Body, TN 2, and 🩸 marks the car's Condition Monitor.
+- [ ] The same on the Armor 8 car: "no effect" warning, and the soak card says hardened armour deflects it.
+- [ ] A Light Flamethrower on a car: "no effect — a Light spell drops below Light", no button.
+- [ ] A car with a jumped-in rigger (VCR, Control Pool left): the dodge is offered first, then the same soak.
+- [ ] A person hit by the same spells still resists with Impact halved.
+- [ ] With Spell Defense on the car, roll it: the successes come off before the vehicle's buttons.
+

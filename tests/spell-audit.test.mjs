@@ -62,7 +62,7 @@ export async function run(t) {
   t.ok('Clout picks a Damage Level at cast (its Drain is "(Damage Level)")', /isCombat\s*=\s*SR3EItem\.spellChoosesDamageLevel\(this\.system\.category\) \|\| isClout/.test(item));
   t.ok('the cast context carries isClout', /\n\s*isClout,\r?\n/.test(item));
   const actor = read('scripts/documents/SR3EActor.js');
-  t.ok('Clout takes the ranged dodge path, not the Spell Resistance Test', /if \(sc\.isElemental \|\| sc\.isFling \|\| sc\.isClout\) \{\r?\n\s*const staged/.test(actor));
+  t.ok('Clout takes the ranged dodge path, not the Spell Resistance Test', /if \(sc\.isElemental \|\| sc\.isFling \|\| sc\.isClout\) \{[\s\S]{0,1500}const staged/.test(actor));
   t.ok('…resisted on full Impact armour', /useImpact:\s*\(sc\.isFling \|\| sc\.isClout\) \? true : undefined/.test(actor));
 
   /* ── The sheet keeps a value its list lacks ──────────────────────────────── */

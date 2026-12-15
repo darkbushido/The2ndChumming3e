@@ -8445,7 +8445,7 @@ Triaged against the code on 2026-12-08. **Built since 0.6.1:** the Object Resist
 limited spells (#223), willing targets (#191), touch-range spells, the missing spirit types, black IC (#128/#120),
 tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality Codes, Concealability searches,
 rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
-time [#229](#229), detection range [#230](#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](TODO.md#238), chunky-salsa
+time [#229](#229), detection range [#230](#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](#238), chunky-salsa
 walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](TODO.md#369) foci and conjuring, [#370](#370)
 spellcasting, [#371](#371) astral and nature spirits, [#372](#372) Matrix, [#373](#373) combat, [#374](#374) street.
 Source list: `audit/rules-check-0.6.1.md`.
@@ -9288,6 +9288,15 @@ smartgun's price (p.282) and combo imaging scopes' (p.280), imaging scope with a
 link can use their Combat Pool dice only with the primary drone"*, and only the primary fires its weapons. VCR is
 exclusive on the actor sheet's path, but the vehicle sheet's VCR button doesn't enforce it, and a secondary drone's
 weapon roll isn't flagged (rules check `rules/drones.md#12`, `#66`). Warn, never refuse.
+
+## 238. Spells on vehicles: Body and half Armor on the Object Resistance — **found in the 0.7.0 rules check, 2026-10-19** ✅ `5c3d4e8f`
+
+**Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
+
+**SR3 p.182-183:** a spell cast on a vehicle adds the vehicle's **Body** and **half its Armor** to the Object
+Resistance target number. The Object Resistance Table is in (`SpellTarget`, 0.7.0) and the card states the Body and
+Armor, but they are not added (rules check `magic/spellcasting.md#51`). Wanted: added to the TN, shown in the breakdown,
+GM-editable.
 
 ## 241. ✅ A player can't end their own turn — **reported in play, 2026-10-23** — fixed in 7732baf9
 
@@ -11511,6 +11520,25 @@ take it to the maintainer (the Defragged card is MDF's rules and stays).
 `SR3EItem.rollSpell` keys `targetTNs` (and 379's shielding TN) by `t.id`, but `_postWaveCard` looks them up by `actorRef`
 (`sc.targetActorIds`). For an unlinked token the two differ, so its hits are the raw roll, not counted against its own TN (p.182),
 and two copies of one NPC share a key.
+
+## 406. A spell against a vehicle: the cast TN and area spells are not p.150's (provisional number) — found building [#386](#386) — **filed 2026-12-14** ✅ `5c3d4e8f`
+
+**Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
+
+**SR3 p.150:** the TN is **8 + Body + ½ Armor** (round down; elemental manipulations use the ranged base 4). The cast uses the Object
+Resistance row alone (default 8). An area spell also affects a vehicle, its passengers and cargo; `_actorsInRadius` leaves vehicles out.
+Mana spells do nothing to vehicles (today only the damage line warns).
+
+## 407. An elemental spell against a vehicle is not reduced (provisional number) — found building [#386](#386) — **filed 2026-12-14** ✅ `5c3d4e8f`
+
+**Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
+
+**SR3 p.150:** a normal weapon against the vehicle — Damage Level down one, Power halved and then less Armor, no effect at or under Armor.
+The spell's dodge/soak path does none of it. ⚠ The same page says vehicles get no Damage Resistance Test against spells, and p.149 gives
+one against weapons — which applies to an elemental is the maintainer's call.
+
+**Ruling (the maintainer, 2026-12-14):** an elemental spell against a vehicle takes the **weapon path in full** —
+Damage Level down one, Power halved, no effect at or under Armor, **and** the vehicle's Damage Resistance Test (p.149).
 
 ## 411. The Sling Shot rolls Throwing Weapons; the book lists it with the projectile weapons (provisional number) — **found in TODO 363** ✅ `4695bdfa`
 

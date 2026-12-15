@@ -4058,7 +4058,7 @@ _prepareCharacter(sys, attr) {
           stagingHtml = `
             <div class="sr-staging-result">
               🔮 ${sc.spellName ?? 'Spell'}${sc.noDamage ? '' : ` (${sc.rawDamage})`} cast — <strong>${successes} success${successes !== 1 ? 'es' : ''}</strong> vs TN ${tn}${sc.tnSource ? ` <span style="color:var(--sr-muted)">(${sc.tnSource})</span>` : ''}<br>
-              ${[sc.limitDrainNote, sc.senseNote, ...(sc.limitWarnings ?? []), sc.multiDrain ? `Several spells: Drain TN +${sc.multiDrain} (p.181)` : ''].filter(Boolean).map(n => `<span style="color:var(--sr-amber);font-size:11px">${n}</span><br>`).join('')}
+              ${[sc.limitDrainNote, sc.senseNote, ...(sc.areaNotes ?? []), ...(sc.limitWarnings ?? []), sc.multiDrain ? `Several spells: Drain TN +${sc.multiDrain} (p.181)` : ''].filter(Boolean).map(n => `<span style="color:var(--sr-amber);font-size:11px">${n}</span><br>`).join('')}
               ${sc.isDetection
                 ? `The sense of <strong>${sc.subjectName}</strong> reaches <strong>${sc.senseRange} m</strong> (p.191). Each target
                    not voluntarily detected resists with Willpower; the net successes set the result (p.192).
@@ -4094,6 +4094,7 @@ _prepareCharacter(sys, attr) {
               <div class="sr-roll-meta" style="font-size:11px">
                 🔥 Elemental: each target may <strong>dodge</strong> (p.183), then resists with
                 <strong>Body + Combat Pool</strong> against Impact armour at half (p.196).
+                A vehicle takes it as a weapon: Power halved, Level down one, full Armor (p.150).
                 Secondary effects: ${objMod === null
                   ? 'none — a Light elemental spell has no secondary effects'
                   : `roll 2D6 ≥ the Object Resistance${objMod ? ` +${objMod}` : ''} of anything left vulnerable`} (p.196).
@@ -10689,10 +10690,15 @@ _prepareCharacter(sys, attr) {
     }
     // Elemental Manipulation · SR3 p.196 — Impact at half, round down. After Mystic Armor, which is
     // Impact armour like any other, so it is halved with the rest (see `elementalImpact`).
+    // A vehicle keeps its full Armor: the spell's Power was already halved on the weapon path (p.150, TODO 407).
     if (payload.elemental === true) {
-      const halved = SR3EActor.elementalImpact({ ballistic, impact });
-      ammoNote = `Elemental spell — Impact armour at half (${impact} → ${halved}); Ballistic does not apply (p.196)`;
-      impact   = halved;
+      if (VehicleSpell.halvesImpact(this.type)) {
+        const halved = SR3EActor.elementalImpact({ ballistic, impact });
+        ammoNote = `Elemental spell — Impact armour at half (${impact} → ${halved}); Ballistic does not apply (p.196)`;
+        impact   = halved;
+      } else {
+        ammoNote = `Elemental spell against a vehicle — full Armor ${impact}; Power already halved and a Level down (p.150)`;
+      }
     }
     /* A shock weapon (SR3 p.124-125) — a stun baton, a taser, or the Shock Glove's extra code. The glove's extra
      * payload names its code (`shockCode`); any other shock weapon is found through the attack's weapon, whose main
@@ -12340,7 +12346,8 @@ _prepareCharacter(sys, attr) {
     if (!sc.isElemental && !sc.isFling && !sc.isClout && WillingTarget.isNonLiving(tActor.type)) {
       if (sc.isDetection) return SR3EActor._detectionLine(tActor.name, attackSuccesses);
       return SR3EActor._unresistedLine(sc, tActor, attackSuccesses, `🧱 ${WillingTarget.effectLine({
-        targetName: tActor.name, spellName: sc.spellName ?? 'The spell', successes: attackSuccesses, nonLiving: true })}`);
+        targetName: tActor.name, spellName: sc.spellName ?? 'The spell', successes: attackSuccesses, nonLiving: true })}${
+        tActor.type === 'vehicle' && !VehicleSpell.affects(sc.spellType) ? ' — ⚠ mana spells do not affect vehicles (SR3 p.150)' : ''}`);
     }
     if (WillingTarget.resolvesUnresisted(sc, targetId)) {
       if (sc.isDetection) return SR3EActor._detectionLine(tActor.name, attackSuccesses);
@@ -12367,7 +12374,21 @@ _prepareCharacter(sys, attr) {
      */
     // Clout (SR3 p.197) is "targeted as a normal Ranged Attack" with "Impact armor" — Fling's path (TODO 123).
     if (sc.isElemental || sc.isFling || sc.isClout) {
-      const staged       = SR3EItem.stageDamage(sc.damageBase, attackSuccesses);
+      /* An elemental spell against a vehicle is a normal weapon against it (p.150, TODO 407): the blast's
+       * vehicle path — Power halved, Level down one — before anything is staged. Armor, its hardened
+       * deflection and the Damage Resistance Test are the soak card's, as for any weapon (p.149). */
+      let base = sc.damageBase, vehicleNote = '';
+      if (sc.isElemental && tActor.type === 'vehicle') {
+        const hit = VehicleSpell.elementalHit(sc.damageBase, (d, o) => SR3EItem.vehicleTargetDamage(d, o));
+        if (hit.noEffect) return `
+      <div class="sr-soak-result">🚗 ${tActor.name}: no effect — a Light spell drops below Light against a vehicle (SR3 p.150)</div>`;
+        base = hit.damage;
+        const armor = SR3EActor.armorRatings(tActor).impact;
+        vehicleNote = VehicleArmor.deflects(base.power, armor)
+          ? `⚠ Power ${base.power} does not exceed Armor ${armor}: no effect (SR3 p.150)`
+          : `Vehicle: Power halved, Level down one (SR3 p.150)`;
+      }
+      const staged       = SR3EItem.stageDamage(base, attackSuccesses);
       const attackerName = actorFrom(sc.attackerActorId)?.name ?? 'The caster';
       const ctx = {
         attackerActorId: sc.attackerActorId,
@@ -12385,16 +12406,16 @@ _prepareCharacter(sys, attr) {
         // Clout: "Impact armor protects against the damage" (SR3 p.197) — in full, not halved.
         useImpact:       (sc.isFling || sc.isClout) ? true : undefined,
         // "treated like normal ranged attacks" (p.183) — the net comparison. TODO 165.
-        net:             { attackHits: attackSuccesses, basePower: sc.damageBase.power, baseLevel: sc.damageBase.level },
+        net:             { attackHits: attackSuccesses, basePower: base.power, baseLevel: base.level },
       };
       // A vehicle dodges only for a jumped-in rigger with Control Pool left (p.149) — else straight to resistance.
       if (tActor.type === 'vehicle') {
         const rigger = SR3EActor.vehicleRigger(tActor);
-        if (!(rigger?.cap > 0)) return SR3EActor._soakButtonHtml(ctx);
+        if (!(rigger?.cap > 0)) return SR3EActor._vehicleNoteHtml(vehicleNote) + SR3EActor._soakButtonHtml(ctx);
         ctx.actorId = actorRef(rigger.driver);
       }
       const json = JSON.stringify(ctx).replace(/'/g, '&#39;');
-      return `
+      return SR3EActor._vehicleNoteHtml(vehicleNote) + `
       <div class="sr-soak-action">
         <button class="sr-dodge-declare-btn" data-payload='${json}'>
           🎯 ${tActor.name} — ${sc.spellName ?? 'spell'}, ${attackSuccesses} hit${attackSuccesses === 1 ? '' : 's'}
@@ -12425,6 +12446,11 @@ _prepareCharacter(sys, attr) {
           🔮 ${tActor.name}: Resist Spell
         </button>
       </div>`;
+  }
+
+  static _vehicleNoteHtml(note) {
+    return note ? `
+      <div style="font-size:11px;color:var(--sr-amber)">🚗 ${note}</div>` : '';
   }
 
   /** A combat spell on a vehicle: no Resistance Test, so the damage is offered outright (SR3 p.150, TODO 386). */
