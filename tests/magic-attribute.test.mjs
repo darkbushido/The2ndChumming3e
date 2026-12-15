@@ -57,13 +57,13 @@ export async function run(t) {
   t.ok('the Drain card rolls it', /const attrVal\s*= SR3EActor\.drainResistRating\(attr2, resistAttr\)/.test(actor));
   t.ok('conjuring\'s Drain level reads the same Charisma', /charisma\?\.value \?\? conjurer\.system\?\.attributes\?\.charisma\?\.base/.test(read('scripts/documents/SR3ESpiritSummoning.js')));
   t.ok('…and counts its Spell Pool with the one formula', /SR3EActor\.spellPoolFor/.test(method('async rollDispel()')));
-  t.ok('banishing: the spirit resists against the Magic Attribute', /effectiveMagic = Math\.max\(1, SR3EActor\.magicAttribute/.test(method('async rollBanish()')));
+  t.ok('banishing: the spirit resists against the Magic Attribute', /effectiveMagic = Math\.max\(1, SR3EActor\.skillMagic/.test(method('async rollBanish()')));
   t.ok('spending Spell Pool caps at the pool the sheet shows', /SR3EActor\.spellPoolFor/.test(method('async spendSpellPool(')));
   t.ok('the Drain card\'s warning prints the Magic it compared against', /Force \(\$\{force\}\) &gt; Magic \(\$\{magicAttr\}\)/.test(actor));
   t.ok('the derivation uses the same formula', /const spellPoolBase = SR3EActor\.spellPoolFor\(attr\)/.test(actor));
 
   t.ok('casting counts its Spell Pool with the one formula', /SR3EActor\.spellPoolFor\(sAttr\)/.test(read('scripts/documents/SR3EItem.js')));
-  t.ok('conjuring\'s Physical Drain reads the effective Magic', /magic\?\.value \?\? conjurer\.system\?\.attributes\?\.magic\?\.base/.test(read('scripts/documents/SR3ESpiritSummoning.js')));
+  t.ok('conjuring\'s Physical Drain reads the effective Magic', /SR3EActor\.skillMagic\(conjurer\.system\?\.attributes\)/.test(read('scripts/documents/SR3ESpiritSummoning.js')));
   const ward = read('scripts/documents/SR3EWard.js');
   t.ok('a ward\'s Force defaults to, and is capped by, the effective Magic', /caster\.system\.attributes\?\.magic\?\.value \?\? caster/.test(ward));
   t.ok('a ward attacker\'s Magic reads effective first', !/magic\?\.base \?\? attacker\?\.system\?\.attributes\?\.magic\?\.value/.test(ward));

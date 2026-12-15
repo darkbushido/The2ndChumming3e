@@ -4,6 +4,9 @@ paths:
   - "tests/adept-powers.test.mjs"
   - "scripts/data/adept-geasa.mjs"
   - "tests/adept-geasa.test.mjs"
+  - "scripts/data/geas-surrender.mjs"
+  - "scripts/data/magical-power.mjs"
+  - "tests/magical-power.test.mjs"
   - "tests/quick-strike.test.mjs"
   - "tests/astral-soak.test.mjs"
   - "tests/magic-attribute.test.mjs"
@@ -54,6 +57,17 @@ is reference-only by design.
 - Every distinct geas counts toward unaugmented Willpower (the maintainer's ruling, 2026-12-12; warn only).
 - Magician adept = an adept with **Magical Power**: Karma Power Point warns and confirms (p.24); at
   initiation a technique (any) costs that grade's Power Point, **Magic still rises** (maintainer's ruling).
+- ⚠ **Giving up a geas for good** (MitS p.33, TODO 396 — `scripts/data/geas-surrender.mjs`): only a `loss` geas can be given up
+  (a voluntary one never; an ordeal one "cannot be removed", p.60). A magician gives up ALL at once (the records leave
+  `geasa`); an adept ONE at a time (the record stays with `givenUp: true`, which `AdeptGeasa.isBroken` reads as broken
+  forever — powers off, no Magic offset, still in the Power Point budget). Both write `geasClosed` + `geasaGivenUp`;
+  a later initiation or new geas WARNS (`SR3EInitiation.warnClosed`), never refuses. Initiation cannot shed it.
+- ⚠ **Magical Power** (MitS pp.22, 24, TODO 397 — `scripts/data/magical-power.mjs`): its LEVEL is the Magic for Sorcery and
+  Conjuring, written to `attr.magic.skillValue` in `prepareDerivedData` and read through `SR3EActor.skillMagic` (Spell Pool,
+  Drain's Physical test, conjuring Force, banishing, spell defence). `magicAttribute` stays the adept's own Magic (powers,
+  senses). A power focus (`system.powerFocusMagic`, by hand) adds to the skills only. Broken geas on it, or `magicalPowerLost`,
+  → 0 and the roll says so (a warning, not a refusal). A lost point comes off Magical Power first (the lost-point dialog's
+  offer); at 0 the item is deleted and `magicalPowerLost` set — re-adding it warns (MitS p.22). The pack's `+1MAG` Mods on it does nothing.
 
 ### Attribute Boost is ACTIVATED — never passive  · *SR3 p.168-169*
 `SR3EActor.openAttributeBoost` → `tickAttributeBoosts` → `_postAttributeBoostDrain`:

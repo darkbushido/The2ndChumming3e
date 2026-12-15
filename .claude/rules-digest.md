@@ -6,7 +6,7 @@ sections; open the cited PDF page for the rule itself (the PDFs are the authorit
 PDFs: `C:\Users\lance\Documents\Github\Shadowrun 3rd Edition PDFs`. SR3 core: PDF page = printed + 2.
 Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
-- `adept-powers.md` 113a6a7fd3c9
+- `adept-powers.md` eef5349ac25b
 - `chat-cards.md` 780db0c02726
 - `combat-resolution.md` 6ed3de9f0828
 - `data-model.md` de93bff7c4f2
@@ -16,7 +16,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `essence-and-cyberware.md` 98c7c28e7c68
 - `initiative-and-vehicles.md` 123419835da8
 - `karma-and-economy.md` 32563f8c3a9a
-- `magic.md` 1c16741ea6d5
+- `magic.md` 54efe35348a9
 - `matrix.md` 479e2cccc0c0
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
@@ -26,7 +26,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `source-books.md` 1dfbf1672a7b
 
 ## adept-powers
-- **Geasa on powers, magician adepts — TODO 380** — MITS p.33, MITS p.24, MITS p.60 — scripts/data/adept-geasa.mjs
+- **Geasa on powers, magician adepts — TODO 380** — MITS p.33, MITS p.24, MITS p.60, MITS p.22 — scripts/data/adept-geasa.mjs, scripts/data/geas-surrender.mjs, scripts/data/magical-power.mjs
 - **Attribute Boost is ACTIVATED — never passive** — SR3 p.168-169, SR3 p.245 — tests/adept-powers.test.mjs
 - **Improved Ability is capped — TODO 60, 61** — SR3 p.169
 - **Improved Reflexes does not stack with technology — TODO 64** — SR3 p.169
