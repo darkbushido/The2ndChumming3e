@@ -11738,7 +11738,7 @@ GM-adjustable, as built in 423.
 **Built (TESTING §171):** stacked foci (`system.focusStack`, `FociStack`: formula TN and days, the Enchanting TN, first bonding and re-bonding, "completely bonded"
 to work; the book's pages are **MitS pp.44-45**, not 46-47); a weapon focus adds 1 die per 2 Force to an attack on an astral object (the ward Attack dialog); the
 **controlling contest** (SR3 p.189 — `SpiritControl`, 🌀 Control a Spirit). The cast TN against a focus is unchanged. The book is silent on a tie in the contest —
-read as "nothing changes". Then finished on the same branch: the weapon focus's Force on the combat skill (SR3 p.191), bonding each stacked purpose in the Spend Karma window, and the jacked-in rigger's spell/perception warning (MitS p.31). Leftovers needing a ruling: #650, #651.
+read as "nothing changes". Then finished on the same branch: the weapon focus's Force on the combat skill (SR3 p.191), bonding each stacked purpose in the Spend Karma window, and the jacked-in rigger's spell/perception warning (MitS p.31). Leftovers needing a ruling: #427, #428.
 
 ## 426. ✅ Projecting while jacked in: the Willpower (10) Test and the lost rigger interface (provisional number) — 30aef010 — **found building [#424](#424)**
 
@@ -11754,13 +11754,13 @@ failure — **no Magic Loss check**, as printed.
 **does** project — i.e. after a success — while the ruling above says "on a failure". The code follows the book (`RiggerProjection.INTERFACE_LOST_ON = 'success'`); one constant
 flips it. The interface-lost warning on spells and Assensing is built too (warn, never refuse).
 
-## 650. ✅ Stacked foci as a spell target — what Force it resists with — remainder of [#425](#425) (provisional number) — 95b94ffc
+## 427. ✅ Stacked foci as a spell target — what Force it resists with — remainder of [#425](#425) (provisional number) — 95b94ffc
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
 
 **Ruling (the maintainer, 2026-12-15):** a stacked focus resists a spell with its **highest** Force. Built (TESTING §173). A spell cast at a focus resists with the focus's Force (SR3 p.176). A **stacked** focus (MitS pp.44-45) has several Forces; today only the item's own purpose is a target, with its own Force. The book never says which Force a stacked focus resists with (MitS speaks of "the total Force of the focus" only for exotic materials). Ruling wanted: its own purpose's Force, the highest, or the total.
 
-## 651. ✅ Attacking an astral object uses Sorcery dice where the book says Charisma — found building [#425](#425) (provisional number) — 95b94ffc
+## 428. ✅ Attacking an astral object uses Sorcery dice where the book says Charisma — found building [#425](#425) (provisional number) — 95b94ffc
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
 

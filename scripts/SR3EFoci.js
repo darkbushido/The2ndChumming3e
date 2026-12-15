@@ -20,7 +20,7 @@ export const SR3EFoci = {
       const bonded = it.type === 'melee' ? !!it.system.focusActive : !!it.getFlag(FLAG, 'bonded');
       // A stacked focus (MitS pp.44-45, TODO 425) is several foci on one item; `Foci.readAll` expands it.
       const facets = Foci.readAll(it, { bonded, rating });
-      // A stacked focus resists a spell, and is attacked, with its HIGHEST Force (TODO 650, 651).
+      // A stacked focus resists a spell, and is attacked, with its HIGHEST Force (TODO 427, 651).
       const stackMax = facets.length > 1 ? Foci.highestForce(facets) : undefined;
       for (const f of facets) out.push({ ...f, ...(stackMax !== undefined ? { stackMax } : {}), item: it });
     }
@@ -137,14 +137,14 @@ export const SR3EFoci = {
     return r;
   },
 
-  /** ⚔ An astral-combat attack on this actor's bonded focus (SR3 p.176, TODO 651). */
+  /** ⚔ An astral-combat attack on this actor's bonded focus (SR3 p.176, TODO 428). */
   async attack(actor, itemId) {
     const focus = SR3EFoci.list(actor).find(f => f.id === itemId);
     if (!focus || !Foci.targetable(focus)) return ui.notifications.warn('That focus cannot be attacked — it must be bonded and not destroyed.');
     return game.sr3e.SR3EWard.attackObject({ kind: 'focus', owner: actor, item: focus.item, focus });
   },
 
-  /** SR3 p.176 (TODO 651): an astral-combat attack's net successes come off the focus's Force — written only when the button is clicked. */
+  /** SR3 p.176 (TODO 428): an astral-combat attack's net successes come off the focus's Force — written only when the button is clicked. */
   async applyReduce(owner, itemId, net) {
     const f = SR3EFoci.list(owner).find(x => x.id === itemId);
     const r = Foci.reduced(f, net);
@@ -178,7 +178,7 @@ export const SR3EFoci = {
     const owner = actorFrom(p.ownerRef);
     if (!owner) return;
     const before = Foci.resistForce(SR3EFoci.list(owner).find(x => x.id === p.itemId));
-    if (p.reduce) await SR3EFoci.applyReduce(owner, p.itemId, p.reduce);   // an astral-combat attack's net successes (SR3 p.176, TODO 651)
+    if (p.reduce) await SR3EFoci.applyReduce(owner, p.itemId, p.reduce);   // an astral-combat attack's net successes (SR3 p.176, TODO 428)
     else await SR3EFoci.applyStrike(owner, p.itemId, p.level);
     const name = owner.items.get(p.itemId)?.name ?? 'The focus';
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: owner }),

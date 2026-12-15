@@ -754,7 +754,7 @@ export class SR3EItem extends Item {
     // unarmed may be a martial art rather than Unarmed Combat itself. Not added when
     // defaulting: there is no skill to have improved.
     const bonusDice  = isDefault ? 0 : SR3EItem._skillBonusDice(actor, skill);
-    // An active weapon focus adds its Force to the combat skill (SR3 p.191, TODO 650) — not when defaulting: there is no skill.
+    // An active weapon focus adds its Force to the combat skill (SR3 p.191, TODO 427) — not when defaulting: there is no skill.
     const focusDice  = isDefault ? 0 : Foci.weaponSkillDice(weapon?.system);
     const skillDice  = Math.max(1, basePool + specBonus + bonusDice + focusDice);
     const availPool  = isDefault ? 0 : (actor.system.derived?.availableCombatPool ?? 0);

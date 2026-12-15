@@ -71,7 +71,7 @@ export async function run(t) {
   t.ok('a mage cannot try for a nature spirit; a shaman can', !SpiritControl.mayControl('nature', 'Hermetic').ok && SpiritControl.mayControl('nature', 'Shamanic').ok);
   t.ok('an unstated tradition is never refused', SpiritControl.mayControl('nature', '').ok);
 
-  /* ── A stacked focus resists with its HIGHEST Force (the maintainer, TODO 650) ── */
+  /* ── A stacked focus resists with its HIGHEST Force (the maintainer, TODO 427) ── */
   const hi = Foci.highestForce(both);
   t.is('the highest Force of spirit 4 / spell defense 3 is 4', hi, 4);
   const primary = { ...both[0], stackMax: hi };
@@ -83,7 +83,7 @@ export async function run(t) {
   t.is('a spell\'s Light damage there takes 1 off the stacked maximum', Foci.struck({ ...primary, loss: 0 }, 'L').newLoss, 1);
   t.is('Deadly there destroys it', Foci.struck({ ...primary, loss: 0 }, 'D').destroyed, true);
 
-  /* ── Attacking an astral object in astral combat (SR3 p.176, TODO 651) ── */
+  /* ── Attacking an astral object in astral combat (SR3 p.176, TODO 428) ── */
   t.is('Charisma dice, +1 per 2 of a weapon focus\'s Force (round down)', AstralObject.attackDice({ charisma: 4, weaponFocusForce: 5 }), 6);
   t.is('a spirit rolls its Force, not Charisma', AstralObject.attackDice({ charisma: 4, spiritForce: 6 }), 6);
   t.is('never fewer than one die', AstralObject.attackDice({ charisma: 0 }), 1);

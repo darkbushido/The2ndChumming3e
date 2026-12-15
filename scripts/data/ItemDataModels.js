@@ -64,7 +64,7 @@ export class MeleeData extends foundry.abstract.TypeDataModel {
       description: new HTMLField({ initial: '', required: false }),
       isFocus:        new BooleanField({ initial: false }),
       focusActive:    new BooleanField({ initial: false }),
-      focusForce:     new NumberField({ integer: true, initial: 0, min: 0 }),   // a weapon focus's Force (SR3 p.191, TODO 650)
+      focusForce:     new NumberField({ integer: true, initial: 0, min: 0 }),   // a weapon focus's Force (SR3 p.191, TODO 427)
     };
   }
 }

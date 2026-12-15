@@ -149,13 +149,13 @@ export class SR3EWard {
   /*  2. Attacking (breaking)                                             */
   /* ------------------------------------------------------------------ */
 
-  /** Attack a ward in astral combat — SR3 p.176 (TODO 651); see `attackObject`. */
+  /** Attack a ward in astral combat — SR3 p.176 (TODO 428); see `attackObject`. */
   static async openAttackDialog(ward) {
     return SR3EWard.attackObject({ kind: 'ward', ward });
   }
 
   /**
-   * Attacking an ASTRAL OBJECT — a ward or a bonded focus — in astral combat · SR3 p.176 (TODO 651; rules in `AstralObject`).
+   * Attacking an ASTRAL OBJECT — a ward or a bonded focus — in astral combat · SR3 p.176 (TODO 428; rules in `AstralObject`).
    * An Opposed Test: the attacker's Charisma (a spirit's Force; +1 die per 2 Force of a weapon focus) at TN = the object's Force,
    * the object's Force at TN = the attacker's rating. No pools but Karma. The net successes are OFFERED on the card as buttons
    * (the object's Force down, or the attacker's Magic/Force down) — never applied. `target` = `{ kind:'ward', ward }` or

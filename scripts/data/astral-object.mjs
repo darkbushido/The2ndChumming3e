@@ -43,7 +43,7 @@ export const AstralObject = {
 };
 
 /**
- * Attacking an astral object in astral combat · *SR3 p.176* (TODO 651). Pure.
+ * Attacking an astral object in astral combat · *SR3 p.176* (TODO 428). Pure.
  *
  * > "When attacking an astral object in astral combat, the attacker pits her Charisma (or Force) in an Opposed Test against the
  * > object's Force. The net successes of the winner are used to reduce the Magic Attribute (or Force) of the attacker or the

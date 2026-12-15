@@ -7755,14 +7755,14 @@ export const MUTANTS = [
     id:     'stack-resists-with-lowest-force',
     suite:  'foci-stack',
     ...FOCI, method: 'highestForce',
-    was:    'a stacked focus resisting a spell with its weakest purpose; the maintainer ruled its HIGHEST Force (TODO 650)',
+    was:    'a stacked focus resisting a spell with its weakest purpose; the maintainer ruled its HIGHEST Force (TODO 427)',
     impl:   facets => Math.min(...(facets ?? []).map(f => f.force | 0)),
   },
   {
     id:     'stack-resists-with-primary-force',
     suite:  'foci-stack',
     ...FOCI, method: 'resistForce',
-    was:    'a stacked focus resisting with the primary purpose\'s own Force instead of its highest (TODO 650)',
+    was:    'a stacked focus resisting with the primary purpose\'s own Force instead of its highest (TODO 427)',
     impl:   f => (!f || f.destroyed) ? 0 : Math.max(0, (f.force | 0) - Math.max(0, f.loss | 0)),
   },
   {

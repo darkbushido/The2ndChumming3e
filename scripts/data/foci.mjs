@@ -129,7 +129,7 @@ export const Foci = {
   currentForce: f => (!f || f.destroyed) ? 0 : Math.max(0, int(f.force) - Math.max(0, int(f.loss))),
 
   /**
-   * What a stacked focus resists a spell with (TODO 650, the maintainer 2026-12-15): its HIGHEST Force. The primary facet carries
+   * What a stacked focus resists a spell with (TODO 427, the maintainer 2026-12-15): its HIGHEST Force. The primary facet carries
    * `stackMax` (set by `SR3EFoci.list`); a plain focus has none and resists with its own Force. Less what a spell has taken off it; none once destroyed.
    */
   highestForce: facets => Math.max(0, ...(facets ?? []).map(f => int(f?.force))),
@@ -280,7 +280,7 @@ export const Foci = {
   },
 
   /**
-   * Net successes of an astral-combat attack on a focus (SR3 p.176, TODO 651): the Force is reduced by that many (cumulative, never below 0).
+   * Net successes of an astral-combat attack on a focus (SR3 p.176, TODO 428): the Force is reduced by that many (cumulative, never below 0).
    * @returns {{ loss:number, newLoss:number, zero:boolean }} — `zero`: no Force left, so the attacker's destruction test is due.
    */
   reduced(f, net) {

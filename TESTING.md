@@ -4931,7 +4931,7 @@ Setup: an Awakened character with a **datajack** in Matrix mode *VR-Hot*; a vehi
 - [ ] A jacked-in rigger (the VCR driver) casting a spell, or rolling Assensing from the Magic tab, gets a warning (*spells cannot be targeted through a vehicle's sensors* / *astral perception does not work through a rigger interface*, MitS p.31) and the roll goes ahead anyway.
 - [x] Settled by the maintainer (keep the book): the interface is lost when the rigger **does** project (MitS p.31), i.e. after a success — `RiggerProjection.INTERFACE_LOST_ON = 'success'`.
 
-## 173. ⚔ Attacking a ward or a focus in astral combat; a stacked focus as a target (TODO 651, 650 — SR3 p.176; reload all clients)
+## 173. ⚔ Attacking a ward or a focus in astral combat; a stacked focus as a target (TODO 428, 650 — SR3 p.176; reload all clients)
 Setup: a ward (Force 4) on the scene; a mage (Charisma 5) with a bonded, active Power Focus 3; a second mage with the stacked focus from §168 (spirit 4 / spell defense 3, bonded and active); a spirit; a melee weapon focus (Force 5, active) on the attacker.
 - [ ] Ward sheet → **⚔ Attack This Ward**: the dialog asks for the **attacker** and a *Weapon focus Force* box only (no Sorcery / unarmed modes). The ward's owner and the GM get a whispered *attacked!* card.
 - [ ] One ⏳ opposed card: the attacker rolls **Charisma** (+2 dice with a Force 5 weapon focus — blank box reads the active one; a spirit rolls its **Force**) at TN = the ward's Force; the ward rolls its Force at TN = the attacker's Charisma. No pool dialogs (only Karma, p.176).

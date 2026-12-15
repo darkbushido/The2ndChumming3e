@@ -184,7 +184,7 @@ export async function run(t) {
   t.ok('Session Rewards names itself', /ledgerReason: 'Session rewards'/.test(read('scripts/sr3e.js')));
   t.ok('Award Karma names itself', /ledgerReason: 'Karma award'/.test(read('scripts/sheets/SR3EActorSheet.js')));
   // 6 attribute/skill purchases, + a Power Point, a spell and a focus (2026-10-11), + the GM's ↺ refund line (TODO 212),
-  // + the ↺ for an award (TODO 267), + bonding a stacked focus's purpose (TODO 650).
+  // + the ↺ for an award (TODO 267), + bonding a stacked focus's purpose (TODO 427).
   t.is('every Spend-calculator purchase names what it bought',
     (read('scripts/sheets/SR3EActorSheet.js').match(/ledgerReason: `/g) ?? []).length
       + (read('scripts/SR3ESpellLearning.js').match(/ledgerReason: `/g) ?? []).length, 12);   // the spell purchase lives there (TODO 382)

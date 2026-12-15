@@ -4736,7 +4736,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   static async _onPlaceAdd() { await SR3EConjuring.addPlace(this.actor); }
   static async _onFocusAdd() { await SR3EFoci.add(this.actor); }
   static async _onFocusBond(_ev, target) { await SR3EFoci.setBonded(this.actor, target.dataset.itemId, !!target.checked, Number(target.dataset.stack) || 0); }
-  static async _onFocusAttack(_ev, target) { await SR3EFoci.attack(this.actor, target.dataset.itemId); }   // SR3 p.176, TODO 651
+  static async _onFocusAttack(_ev, target) { await SR3EFoci.attack(this.actor, target.dataset.itemId); }   // SR3 p.176, TODO 428
   static async _onFocusAddiction() { await SR3EFoci.addictionTest(this.actor); }   // MitS p.45
   static async _onFocusActive(_ev, target) { await SR3EFoci.setActive(this.actor, target.dataset.itemId, !!target.checked); }
 
@@ -6634,7 +6634,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         const type = GK.focusType(it);
         if (!type || type.key === 'expendable') continue;
         const bonded = it.type === 'melee' ? !!it.system.focusActive : !!it.getFlag('The2ndChumming3e', 'bonded');
-        // A stacked focus's other purposes are bonded one by one, each at its own standard cost (MitS p.45, TODO 650).
+        // A stacked focus's other purposes are bonded one by one, each at its own standard cost (MitS p.45, TODO 427).
         (it.system?.focusStack ?? []).forEach((p, i) => {
           if (p.bonded || !(p.force > 0)) return;
           const c = GK.bondingCost(p.kind, p.force);
@@ -6776,7 +6776,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       if (!focus) return;
       const isMelee = focus.type === 'melee';
       let cost = chosenCost, forceNote = '';
-      if (/^fn\d+$/.test(parts[2] ?? '')) {   // one purpose of a stacked focus (MitS p.45, TODO 650)
+      if (/^fn\d+$/.test(parts[2] ?? '')) {   // one purpose of a stacked focus (MitS p.45, TODO 427)
         const n = Number(parts[2].slice(2));
         const before = foundry.utils.deepClone(focus.system.focusStack ?? []);
         const list = foundry.utils.deepClone(before);
