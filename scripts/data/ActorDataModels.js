@@ -45,6 +45,7 @@ function sustainedSpellsField() {
     target:      new StringField({ initial: '' }),
     focus:       new BooleanField({ initial: false }),
     quickened:   new NumberField({ integer: true, initial: 0, min: 0 }),   // Karma paid (MitS p.77, TODO 379)
+    spiritHeld:  new StringField({ initial: '' }),   // held by an elemental's Spell Sustaining service (SR3 p.187, TODO 369)
   }), { initial: () => [] });
 }
 

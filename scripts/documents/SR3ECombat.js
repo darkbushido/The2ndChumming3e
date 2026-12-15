@@ -578,6 +578,7 @@ export class SR3ECombat extends Combat {
       if (sys.hackingPoolSpent)     await actor.refreshHackingPool?.();
       // A movement declaration covers one Combat Turn (SR3 p.108, TODO 373).
       if (sys.movementMode) await actor.update({ 'system.movementMode': '' });
+      await game.sr3e.SR3EFoci?.refreshFoci(actor);   // TODO 369 — spell foci dice refresh like a pool (SR3 p.190)
       // Full Defense is a declared posture for the turn, not a standing state. The
       // updateActor hook in sr3e.js drives the status icon off this field, so clearing it
       // clears the icon too.

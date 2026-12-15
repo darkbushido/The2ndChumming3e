@@ -10,6 +10,7 @@ import {
   skillTypeForCategory,
 } from '../config.js';
 import { DetectionSpells } from '../data/detection-spells.mjs';
+import { Foci } from '../data/foci.mjs';
 import { SPIRIT_TYPES } from '../documents/SR3ESpiritSummoning.js';
 import { knownRating } from '../data/item-rating.mjs';
 import { gradeNote } from '../data/street.mjs';
@@ -556,6 +557,38 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
    * "Mount" on a weapon mod (`system.mount`, TODO 259, mods ruling Q22) — blank reads the description's "Mount:" line, which
    * the placeholder shows. Free text: Top, Under, Barrel, Internal, or two joined with "/".
    */
+  /**
+   * A focus's fields (TODO 369, SR3 pp.189-191). Shown for a gear item that is a focus by kind or by name; an
+   * ordinary gear item gets one line to make it a focus. Every number stays editable — a houserule wins.
+   */
+  _focusFields(s) {
+    const kind = Foci.kindOf(this.document);
+    if (!kind || kind === 'weapon') {
+      return `<label class="form-field">
+        <span class="field-label">Focus kind</span>
+        <select name="system.focusKind">
+          <option value="">— not a focus —</option>
+          ${Object.entries(Foci.KINDS).filter(([k]) => k !== 'weapon').map(([k, d]) => `<option value="${k}">${d.label}</option>`).join('')}
+        </select>
+      </label>`;
+    }
+    const def = Foci.KINDS[kind];
+    const forWhat = { spell: 'Spell', category: 'Spell category', spirit: 'Spirit type' }[def.by];
+    const price = Foci.price(kind, Foci.forceOf(this.document, s.rating));
+    return `<label class="form-field">
+        <span class="field-label">Focus kind</span>
+        <select name="system.focusKind">
+          <option value="" ${s.focusKind ? '' : 'selected'}>${def.label} (from the name)</option>
+          ${Object.entries(Foci.KINDS).filter(([k]) => k !== 'weapon').map(([k, d]) => `<option value="${k}" ${s.focusKind === k ? 'selected' : ''}>${d.label}</option>`).join('')}
+        </select>
+      </label>
+      ${this._f('Force', 'focusForce', s.focusForce || '', 'number', 'min="0" placeholder="rating or name"')}
+      ${forWhat ? this._f(`${forWhat} it serves`, 'focusFor', s.focusFor, 'text', 'placeholder="e.g. Fireball, Combat, water elemental"') : ''}
+      ${this._check('Active (a Simple Action, p.190)', 'focusActive', s.focusActive)}
+      ${this._f('Dice spent this turn', 'focusSpent', s.focusSpent, 'number', 'min="0"')}
+      <p class="sr-mod-marking" style="grid-column:1/-1">${foundry.utils.escapeHTML(def.note)}${price ? ` Book price ${price.nuyen.toLocaleString('en-US')}¥, ${price.avail}, Legality ${price.legality} (p.305). Bonding is bought in the Spend Karma window.` : ''}</p>`;
+  }
+
   _mountField(s) {
     if (ModFor.of(this.document) !== 'weapon') return '';
     const read = s.mount ? '' : ModMarkings.mountOf(this.document);
@@ -1303,6 +1336,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._instructionField(s)}
           ${this._modForField(s)}
           ${this._mountField(s)}
+          ${this._focusFields(s)}
           ${this._f('Quantity', 'quantity', s.quantity, 'number', 'min="0"')}
           ${this._f('Concealability', 'concealability', s.concealability)}
           ${this._f('Cost (¥)', 'cost', s.cost, 'number')}

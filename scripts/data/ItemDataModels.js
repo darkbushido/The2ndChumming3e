@@ -349,6 +349,14 @@ export class GearData extends foundry.abstract.TypeDataModel {
       // mods ruling Q22). Free text on purpose: a houserule mount is the GM's call.
       mount:        new StringField({ initial: '', blank: true }),
       // A Virtual Instructor chip's Instruction rating (TODO 352, SR3 p.95); null = the level, at most 4 (`VirtualInstructor.instructionOf`).
+      // A FOCUS (TODO 369, SR3 pp.189-191; read only through Foci, scripts/data/foci.mjs). Kind '' = read it from the name
+      // ("Power Focus (Rating 2)"). Force 0 = read the rating or the name. For = the spell, category or spirit type it serves
+      // (or the spell a sustaining focus holds). Active = the Simple Action's result; Spent = dice used since the turn began.
+      focusKind:    new StringField({ initial: '', blank: true, choices: ['', 'expendable', 'specific', 'category', 'spirit', 'power', 'sustaining'] }),
+      focusForce:   new NumberField({ integer: true, initial: 0, min: 0 }),
+      focusFor:     new StringField({ initial: '', blank: true }),
+      focusActive:  new BooleanField({ initial: false }),
+      focusSpent:   new NumberField({ integer: true, initial: 0, min: 0 }),
       instruction:  new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
       cost:         new NumberField({ integer: true, initial: 0, min: 0 }),
       weight:       new NumberField({ initial: 0, min: 0 }),

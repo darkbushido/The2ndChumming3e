@@ -45,6 +45,7 @@ import { InitiateAstral } from '../data/initiate-astral.mjs';
 import { Geasa } from '../data/geasa.mjs';
 import { AdeptGeasa } from '../data/adept-geasa.mjs';
 import { MagicalPower } from '../data/magical-power.mjs';
+import { Foci } from '../data/foci.mjs';
 import { AdeptLevels } from '../data/adept-levels.mjs';
 import { ExtraDamage } from '../data/extra-damage.mjs';
 import { ShockStun, STUN_TN, STUN_STATUS, STUN_PAGE } from '../data/shock-stun.mjs';
@@ -2739,7 +2740,7 @@ _prepareCharacter(sys, attr) {
     if (mp || sys.magicalPowerLost) {
       attr.magic.skillValue = MagicalPower.skillMagic({
         level: MagicalPower.level(mp), off: !!mp && AdeptGeasa.powerOff(mp.system, sys.powerGeasa),
-        lost: !!sys.magicalPowerLost && !mp, focus: sys.powerFocusMagic });
+        lost: !!sys.magicalPowerLost && !mp, focus: Foci.powerFocusFor(sys.powerFocusMagic, game.sr3e?.SR3EFoci?.list(this)) });   // typed number wins; else bonded power foci (TODO 418)
     }
   }
 
@@ -3317,8 +3318,9 @@ _prepareCharacter(sys, attr) {
    * The astral half was never implemented. `astral` is for CASTING only — the sentence is about
    * spells cast; dispelling and conjuring have their own Force-vs-Magic lines and pass false.
    */
-  static drainIsPhysical(force, attr, { astral = false } = {}) {
-    return !!astral || (Number(force) || 0) > SR3EActor.skillMagic(attr);
+  static drainIsPhysical(force, attr, { astral = false, focusMagic = 0 } = {}) {
+    // A power focus's Force counts as Magic for this test (SR3 p.190, TODO 369).
+    return !!astral || (Number(force) || 0) > SR3EActor.skillMagic(attr) + Math.max(0, Number(focusMagic) || 0);
   }
 
   /**
@@ -4291,6 +4293,8 @@ _prepareCharacter(sys, attr) {
           bonusDice:        cc.heldBack ?? 0,
           drainNote:        'GM: add totem modifiers / spirit foci dice as applicable.',
           spellName:        `Conjure ${cc.spiritLabel} [F${cc.force}]`,
+          spiritKey:        cc.spiritTypeKey,   // a spirit focus serves this Drain (TODO 369)
+          spiritLabel:      cc.spiritLabel,
         }).replace(/'/g, '&#39;');
         postRollHtml += `
           <div class="sr-soak-action">
@@ -5924,6 +5928,7 @@ _prepareCharacter(sys, attr) {
     programWritten:    ['SR3EDeckDesigner', 'programWritten'],   // TODO 323 — Programming vs rating, MDF p.37 / Matrix p.79        // TODO 277 — a gunsmith takes a gas vent off, CC p.79-81
     tarPit:            ['SR3ETarIC', 'pitTested'],               // TODO 372 — SR3 p.229-230
     hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
+    ritualStep:        ['SR3ERitual', 'rolled'],                  // TODO 369 — ritual sorcery's Linking / Sending / Sorcery Tests, MitS pp.36-38
     initiationTest:    ['SR3EInitiationTests', 'rolled'],        // TODO 381 — ordeal and learning tests, MitS pp.58-70
   };
 
@@ -12012,6 +12017,7 @@ _prepareCharacter(sys, attr) {
       sorceryRating:     sc.sorceryRating,
       drainIsPhysical:   sc.drainIsPhysical,
       spellName:         sc.spellName,
+      spellCategory:     sc.category ?? '',          // a category focus serves this Drain (TODO 369)
       spellPoolForDrain: sc.spellPoolForDrain ?? 0,
       sustainTN:         sc.sustainTN ?? 0,
       multiDrain:        sc.multiDrain ?? 0,         // +2 per extra spell in the action (p.181)
@@ -12662,6 +12668,9 @@ _prepareCharacter(sys, attr) {
       force,
       sorceryRating,
       spellName,
+      spellCategory:   payload.spellCategory ?? '',
+      spiritKey:       payload.spiritKey,
+      spiritLabel:     payload.spiritLabel,
       centeringDrain:  Math.max(0, Number(payload.centeringDrain) || 0),
     }).replace(/'/g, '&#39;');
 
@@ -12755,10 +12764,12 @@ _prepareCharacter(sys, attr) {
       ui.notifications.warn(
         `${actor.name} has only ${spellDice} Spell Pool left — rolling that, not ${wantSpell}.`);
     }
-    const pool = willDice + spellDice;
+    // Foci add dice to Drain Resistance too (SR3 p.190) — asked, spent on the items, never added by themselves.
+    const focus = await game.sr3e.SR3EFoci.promptDice(actor, { test: game.sr3e.SR3EFoci.drainTest(payload) });
+    const pool = willDice + spellDice + focus.dice;
 
     const effectiveTN = Math.max(2, tn);
-    const label       = `⚡ ${actor.name} resists drain`;
+    const label       = `⚡ ${actor.name} resists drain${focus.dice ? ` (${focus.parts.join(', ')})` : ''}`;
 
     let dice, ones, glitch;
     if (physicalDice) {
@@ -13148,7 +13159,7 @@ _prepareCharacter(sys, attr) {
     const label = `✦ ${this.name} — Dispel [F${force}] ${sorceryLabel}`;
 
     // Drain is Physical if Force > the Magic ATTRIBUTE — the effective one, as casting reads it (F5)
-    const drainIsPhysical = SR3EActor.drainIsPhysical(force, this.system.attributes);
+    const drainIsPhysical = SR3EActor.drainIsPhysical(force, this.system.attributes, { focusMagic: game.sr3e.SR3EFoci.powerMagic(this) });
 
     return this.rollPool(pool, force, label, {
       isDispelRoll:  true,

@@ -13,6 +13,12 @@ paths:
   - "tests/spell-damage.test.mjs"
   - "tests/e2e/spellcasting.spec.mjs"
   - "tests/e2e/astral-two-corner.spec.mjs"
+  - "scripts/SR3EFoci.js"
+  - "scripts/SR3ERitual.js"
+  - "scripts/SR3EConjuring.js"
+  - "scripts/data/foci.mjs"
+  - "scripts/data/ritual-sorcery.mjs"
+  - "scripts/data/conjuring-extras.mjs"
 ---
 # Magic — astral state, sustaining, Spell Pool, spellcasting, conjuring
 
@@ -287,6 +293,25 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   `system.metamagicAttempts` (none again until a new grade; third or all 1s is final — warned, never refused). Zero
   successes print **no time** — never invent one. ⚠ A result only posts a card; Record and Pay are its buttons (one claim
   each). ✦ Initiate's technique list has *Not yet* so the test records it.
+### Foci, ritual sorcery, conjuring extras  · *SR3 pp.166-167, 184-191, SR3 p.305; MitS pp.34-38, p.169* (TODO 369)
+- **Foci are gear items** (`scripts/data/foci.mjs` `Foci`, UI `scripts/SR3EFoci.js`). `system.focusKind` (else read from the name),
+  `focusForce` (else rating / name), `focusFor` (spell, category, spirit type), `focusActive`, `focusSpent`; **bonded** stays the item flag the Spend
+  Karma window sets (a melee weapon focus keeps `isFocus`/`focusActive`). ⚠ A focus works only **bonded AND active**; the INT limit is shown, never enforced.
+  Dice (SR3 p.190): specific = its spell's Sorcery+Drain; category = Sorcery/Drain/Spell Defense/Dispelling of its category (Manipulation covers the subtypes);
+  spirit = Conjuring+Drain of its type; power = Sorcery/Conjuring/Drain/Spell Defense; expendable = one category, Sorcery OR Drain, used up. Spent dice are
+  `system.focusSpent`, refreshed in `_endOfTurnReset` (never an expendable). Asked for in `SR3EFoci.promptDice` at the Sorcery cast, the Drain roll
+  (`handleDrainRollClick`) and the summon; a secret GM roll skips it. **Power focus Magic** feeds `drainIsPhysical({focusMagic})` and the spirit ceiling for a plain mage; a magician adept's bonded power foci go into `powerFocusMagic` (typed number = GM override, TODO 418)
+  (twice Magic) — NOT the Magic attribute (that is the magician adept's Magical Power, TODO 397). Sustaining focus: warned on the *focus* tick
+  (`Foci.sustainCheck`: bonded, active, its named spell, Force ≥ the spell's). Spell Defense / Dispelling dice from foci are in the rules, not yet offered.
+- **Ritual sorcery** (`data/ritual-sorcery.mjs`, `SR3ERitual.js`, Magic tab 🕯): state rides in each card's button payload; every test is `rollThen`
+  (`ritualStep`); the leader's injury only; a focus adds its dice once; Drain per member through `_postDrainCard` with the pool share; withdrawing takes the
+  member's Sorcery off the pool and an empty pool aborts. The spotter adds no dice; elemental manipulation cannot be a ritual. TNs: Sending 6/6/8/8 (+2 fast, −1 area),
+  Linking 5/7/9/11 (−2 astrally active, + barrier Force, + concealing Essence). Not built: the Sorcery Test's own Spell Resistance and Spell Effect (said on the card),
+  an elemental's Aid Sorcery in the ritual, totem modifiers, Centering/shielding in the team, the astral tracking of a sending.
+- **Conjuring extras** (`data/conjuring-extras.mjs`, `SR3EConjuring.js`): the summon dialog states library, circle and materials (warned); a **Spirits and places** block
+  on the Magic tab lists spirits (flags `conjurerRef`) with a Services window — Aid Sorcery (flag `aidSorcery` on the recipient, offered at the Sorcery cast),
+  Aid Study (spell flag `aidStudy`, a box in Learn a spell), Spell Sustaining (`sustainedSpells[].spiritHeld`), Physical, Remote, hand-over. ⚠ A service never
+  deletes the spirit. Lodge/library/circle are gear items named for them with a rating.
 - Giving up a geas and the magician adept's Magical Power (TODO 396, 397): see `adept-powers.md`. Spell Pool, Drain's Physical test and conjuring read `SR3EActor.skillMagic`, not `magicAttribute`.
 - Not built (TODO 392-395, 399, 400): thesis test, astral-quest learning; finding a group, resources, patrons.
 

@@ -37,6 +37,7 @@ export class SR3ESpellLearning {
         force, how, fetish: q('#sp-fetish'), exclusive: q('#sp-exclusive'),
         price: pv === '' ? SpellLearning.price(how, level, force) : (parseInt(pv) || 0),
         instr: Math.max(0, parseInt(q('#sp-instr')) || 0),
+        aid: Math.max(0, parseInt(q('#sp-aid')) || 0),
         successes: sv === '' ? null : Math.max(0, parseInt(sv) || 0),
         background: !!d.element.querySelector('#sp-bg')?.checked,
       };
@@ -76,6 +77,8 @@ export class SR3ESpellLearning {
             &nbsp;Price ¥ <input type="number" id="sp-price" min="0" style="width:80px" placeholder="suggested"/>
             <span id="sp-avail" style="color:var(--sr-muted)"></span></label>
           <div id="sp-place"></div>
+          <label>Aid Study dice (an elemental, p.187) <input type="number" id="sp-aid" value="${spell.getFlag('The2ndChumming3e', 'aidStudy')?.dice ?? 0}" min="0" style="width:44px"/>
+            <span style="color:var(--sr-muted)">its Force; one spirit, one time, per spell</span></label>
           <label>Instruction bonus dice <input type="number" id="sp-instr" value="0" min="0" style="width:44px"/>
             <span style="color:var(--sr-muted)">(teacher's Instruction Test TN 4: 1 die per 2 successes)</span></label>
           <label><input type="checkbox" id="sp-bg" ${bg ? 'checked' : 'disabled'}/> Magic Background ${bg ? `(${bg}) as a complementary skill` : '— not on this sheet'}
@@ -103,7 +106,8 @@ export class SR3ESpellLearning {
 
   /** The Sorcery Test (p.180). Injury and sustaining modifiers are priced into the one TN both rolls use. */
   static async roll(actor, ctx) {
-    const sorcery = game.sr3e.SR3EActor.sorceryRating(actor) + ctx.instr;
+    const sorcery = game.sr3e.SR3EActor.sorceryRating(actor) + ctx.instr + (ctx.aid ?? 0);
+    if (ctx.aid > 0) await game.sr3e.SR3EConjuring.consumeAidStudy(actor, ctx.spellId);   // one spirit, one time, per spell (p.187)
     const tn = Math.max(2, SpellLearning.tn(ctx.force) + game.sr3e.SR3EActor.spellTNShift(actor));
     await actor.rollPool(sorcery, tn, `Learn ${ctx.spellName} (Force ${ctx.force}) — Sorcery Test, TN ${tn} with modifiers`,
       { skipWoundMod: true, skipSustainMod: true, skipSignalMod: true, followUp: { kind: 'learnSorcery', ctx: { ...ctx, tn } } });

@@ -1,0 +1,222 @@
+/**
+ * Foci as items · *SR3 pp.189-191 (the Foci section), p.305 (prices); MitS pp.34-37 (a focus adds its dice once
+ * over a ritual)* (TODO 369, part 1).
+ *
+ * A focus is a gear item. What kind it is comes from `system.focusKind` when set, else from its name (the Focus
+ * Bonding Table's names, `GoodKarma.focusType`) — so a focus bought as plain gear still counts. Its Force is
+ * `system.focusForce`, else the item's rating, else a number in its name. What it is FOR (a spell, a category,
+ * a spirit type, the spell it sustains) is `system.focusFor`, free text. Bonded is the item flag the Karma
+ * dialog already sets; **active** is `system.focusActive`; **spent** is the dice used since the turn began.
+ *
+ * ⚠ Nothing here is refused. A focus that is not bonded, not active, over the INT limit or for another spell
+ * simply adds no dice and says why — the GM can override any number.
+ *
+ * Pure: plain data in, plain data out.
+ */
+import { GoodKarma } from './karma-uses.mjs';
+
+const int = v => Math.trunc(Number(v) || 0);
+const norm = s => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+/**
+ * The five kinds the book names and the expendable form, each with the tests it can add dice to.
+ * `tests` ⊂ sorcery · drain · conjuring · defense (Spell Defense) · dispel. Dice are lost until the next
+ * Combat Turn (spell foci, p.190) and refresh like a pool; an expendable focus never comes back.
+ */
+export const FOCUS_KINDS = {
+  expendable: { label: 'Expendable Spell Focus', tests: ['sorcery', 'drain'],                      by: 'category', refreshes: false,
+                note: 'One category; its Force goes to the Sorcery Test OR the Drain Test, not both, and it is used up (p.190).' },
+  specific:   { label: 'Specific Spell Focus',   tests: ['sorcery', 'drain'],                      by: 'spell',    refreshes: true,
+                note: 'One spell; its Force splits between that spell’s Sorcery and Drain Tests. Not Spell Defense or Dispelling (p.190).' },
+  category:   { label: 'Spell Category Focus',   tests: ['sorcery', 'drain', 'defense', 'dispel'], by: 'category', refreshes: true,
+                note: 'One category; Sorcery, Drain, Spell Defense and Dispelling against a spell of that category (p.190).' },
+  spirit:     { label: 'Spirit Focus',           tests: ['conjuring', 'drain'],                    by: 'spirit',   refreshes: true,
+                note: 'One type of spirit; Conjuring (summon, control, banish) and the Drain of it (p.190).' },
+  power:      { label: 'Power Focus',            tests: ['sorcery', 'conjuring', 'drain', 'defense'], by: null,    refreshes: true,
+                note: 'Its Force also adds to Magic for Drain Stun/Physical and the spirit Force ceiling (p.190).' },
+  sustaining: { label: 'Sustaining Focus',       tests: [],                                        by: 'spell',    refreshes: true,
+                note: 'Holds ONE named spell of its Force or lower with no TN cost (p.190).' },
+  weapon:     { label: 'Weapon Focus',           tests: [],                                        by: null,       refreshes: true,
+                note: 'A weapon; see the melee item (p.190).' },
+};
+
+/** SR3 p.305: availability, nuyen per Force, Street Index. A weapon focus is [(Reach+1) × 100,000¥] + Force × 90,000¥. */
+export const FOCUS_PRICES = {
+  expendable: { perForce: 1500,   avail: '3/26 hrs', index: 1 },
+  specific:   { perForce: 45000,  avail: '4/48 hrs', index: 2 },
+  category:   { perForce: 75000,  avail: '5/48 hrs', index: 2 },
+  spirit:     { perForce: 60000,  avail: '4/48 hrs', index: 2 },
+  power:      { perForce: 105000, avail: '6/72 hrs', index: 2 },
+  sustaining: { perForce: 15000,  avail: '2/48 hrs', index: 2 },
+  weapon:     { perForce: 90000,  avail: '8/72 hrs', index: 2, base: 100000 },
+};
+
+const SUBTYPES_OF_MANIPULATION = ['control', 'elemental', 'telekinetic', 'transformation'];
+
+export const Foci = {
+  KINDS: FOCUS_KINDS,
+  PRICES: FOCUS_PRICES,
+
+  /** The kind a focus item is, or null. `item` = `{ name, type, system }`. */
+  kindOf(item) {
+    const k = item?.system?.focusKind;
+    if (k && FOCUS_KINDS[k]) return k;
+    return GoodKarma.focusType(item)?.key ?? null;
+  },
+
+  /** A focus's Force: stored, else the item's rating (`rating`), else a number in its name; 0 when unknown. */
+  forceOf(item, rating = null) {
+    const stored = int(item?.system?.focusForce);
+    if (stored > 0) return stored;
+    return int(GoodKarma.focusForce(item, rating));
+  },
+
+  /**
+   * The focus as the rules see it. `bonded` comes from the caller (the item flag, or `focusActive` for a weapon
+   * focus, which has always been "bonded and ready" in one tick).
+   */
+  read(item, { bonded = false, rating = null } = {}) {
+    const kind = Foci.kindOf(item);
+    if (!kind) return null;
+    const force = Foci.forceOf(item, rating);
+    return {
+      id: item.id ?? '', name: item.name ?? '', kind, force,
+      target: String(item.system?.focusFor ?? '').trim(),
+      bonded: !!bonded,
+      active: !!item.system?.focusActive,
+      spent: Math.max(0, int(item.system?.focusSpent)),
+    };
+  },
+
+  /** Dice still available this turn: Force less what was spent; an expendable focus is gone once spent. */
+  available(f) {
+    return f ? Math.max(0, int(f.force) - Math.max(0, int(f.spent))) : 0;
+  },
+
+  /** Working = bonded AND active (p.189: bonded before use, activated before it works). */
+  working: f => !!f && f.bonded && f.active,
+
+  /** Why a focus is not helping, or '' when it is. */
+  idleReason(f) {
+    if (!f) return '';
+    if (!f.bonded) return 'not bonded — bond it with Karma first (p.189)';
+    if (!f.active) return 'not active — a Simple Action to activate (p.190)';
+    if (!(f.force > 0)) return 'Force unknown — set it on the item';
+    return '';
+  },
+
+  /** How many foci can be active at once: Intelligence (p.190). Shown, never enforced. */
+  activeLimit: intelligence => Math.max(0, int(intelligence)),
+  activeCount: foci => (foci ?? []).filter(f => f?.active && f.kind !== 'weapon').length,
+  overLimit: (foci, intelligence) => Foci.activeCount(foci) > Foci.activeLimit(intelligence),
+
+  /** Does a "for" text cover this spell category? Manipulation covers its four subtypes. */
+  categoryCovers(target, spellCategory) {
+    const t = norm(target), c = norm(spellCategory);
+    if (!t || !c) return false;
+    if (t.split(' ').includes(c) || t === c) return true;
+    return SUBTYPES_OF_MANIPULATION.includes(c) && t.split(' ').includes('manipulation');
+  },
+  spellMatches(target, spellName) {
+    const t = norm(target), s = norm(spellName);
+    return !!t && !!s && (t === s || t.includes(s) || s.includes(t));
+  },
+  /** A spirit focus names a type ("water elemental", "desert spirit"); match on the words either way. */
+  spiritMatches(target, spirit = {}) {
+    const t = norm(target);
+    if (!t) return false;
+    const hay = [spirit.typeKey, spirit.label].map(norm).filter(Boolean);
+    return hay.some(h => h === t || h.includes(t) || t.includes(h));
+  },
+
+  /**
+   * The foci that can add dice to `test`, each with its available dice.
+   * test = `{ kind: 'sorcery'|'drain'|'conjuring'|'defense'|'dispel', spell?: {name, category}, spirit?: {typeKey, label} }`.
+   * Only working foci count; `idle` lists the ones that would apply but are not bonded/active.
+   */
+  eligible(foci, test = {}) {
+    const out = [], idle = [];
+    for (const f of foci ?? []) {
+      const def = FOCUS_KINDS[f?.kind];
+      if (!def || !def.tests.includes(test.kind)) continue;
+      let applies;
+      if (def.by === 'spell')    applies = Foci.spellMatches(f.target, test.spell?.name);
+      else if (def.by === 'category') applies = Foci.categoryCovers(f.target, test.spell?.category);
+      else if (def.by === 'spirit')   applies = Foci.spiritMatches(f.target, test.spirit);
+      else applies = true;
+      if (!applies) continue;
+      if (!Foci.working(f)) { idle.push({ ...f, why: Foci.idleReason(f) }); continue; }
+      const dice = Foci.available(f);
+      if (dice > 0) out.push({ ...f, dice });
+    }
+    return { usable: out, idle };
+  },
+
+  /** An allocation `{ id: dice }` clamped to what each focus has, and an expendable one to a single test. */
+  clamp(usable, wanted = {}) {
+    const alloc = {};
+    let total = 0;
+    for (const f of usable ?? []) {
+      const n = Math.max(0, Math.min(int(wanted[f.id]), f.dice));
+      if (n > 0) { alloc[f.id] = n; total += n; }
+    }
+    return { alloc, total };
+  },
+
+  /**
+   * The Magic a power focus adds — for Drain Stun/Physical and the spirit Force ceiling only (p.190); it is NOT
+   * added to the Magic Attribute itself here (that is the magician adept's Magical Power, TODO 397). Working only.
+   */
+  powerMagic: foci => (foci ?? []).filter(f => f?.kind === 'power' && Foci.working(f)).reduce((s, f) => s + int(f.force), 0),
+
+  /** A magician adept's power-focus Magic for Magical Skills (MitS p.24, TODO 418): the typed number is the GM's override; else the bonded, active power foci. */
+  powerFocusFor: (typed, foci) => (int(typed) > 0 ? int(typed) : Foci.powerMagic(foci)),
+
+  /** The largest spirit Force that can be summoned: twice Magic (p.188), with a power focus's Force in Magic. */
+  maxSpiritForce: (magic, powerMagic = 0) => 2 * (Math.max(0, int(magic)) + Math.max(0, int(powerMagic))),
+
+  /** Drain is Physical when the Force is above Magic — and a power focus's Force counts as Magic (p.190). */
+  drainMagic: (magic, powerMagic = 0) => Math.max(0, int(magic)) + Math.max(0, int(powerMagic)),
+
+  /**
+   * Could an active sustaining focus hold this spell? It holds the one named spell, of its own Force or lower (p.190).
+   * Returns `{ ok, focus, reasons }`; `reasons` explains every failure so the card can say it, never refuse.
+   */
+  sustainCheck(foci, { name = '', force = 0 } = {}) {
+    const all = (foci ?? []).filter(f => f?.kind === 'sustaining');
+    if (!all.length) return { ok: false, focus: null, reasons: ['no sustaining focus on the sheet'] };
+    const named = all.filter(f => !f.target || Foci.spellMatches(f.target, name));
+    if (!named.length) return { ok: false, focus: null, reasons: [`no sustaining focus is set to ${name || 'this spell'}`] };
+    const live = named.filter(Foci.working);
+    if (!live.length) return { ok: false, focus: named[0], reasons: [`${named[0].name} is ${Foci.idleReason(named[0])}`] };
+    const strong = live.find(f => f.force >= int(force));
+    if (!strong) return { ok: false, focus: live[0], reasons: [`${live[0].name} is Force ${live[0].force}; the spell is Force ${int(force)} (p.190: its own Force or lower)`] };
+    return { ok: true, focus: strong, reasons: [] };
+  },
+
+  /** Price, availability and Legality for a focus of this kind and Force (SR3 p.305; Force 3+ is illegal). */
+  price(kind, force, reach = 0) {
+    const p = FOCUS_PRICES[kind];
+    const f = Math.max(0, int(force));
+    if (!p || !(f > 0)) return null;
+    const nuyen = (p.base ? (Math.max(0, int(reach)) + 1) * p.base : 0) + f * p.perForce;
+    return { nuyen, avail: p.avail, index: p.index, legality: f >= 3 ? `${8 - f}P-T` : 'Legal' };
+  },
+
+  /** Karma to bond: the Focus Bonding Table (p.190), `perForce` × Force. Delegates to the one table. */
+  bondingCost(kind, force, reach = 0) { return GoodKarma.bondingCost(kind, force, reach); },
+
+  /** A pooled-dice refresh: which foci to clear at the start of the next Combat Turn (an expendable one never refreshes). */
+  toRefresh(foci) {
+    return (foci ?? []).filter(f => f && f.spent > 0 && FOCUS_KINDS[f.kind]?.refreshes).map(f => f.id);
+  },
+
+  /** One line for the sheet. */
+  describe(f) {
+    if (!f) return '';
+    const def = FOCUS_KINDS[f.kind];
+    const label = def?.label ?? 'Focus';
+    const what = f.target ? ` (${f.target})` : '';
+    return `${label}${what}, Force ${f.force || '?'}`;
+  },
+};

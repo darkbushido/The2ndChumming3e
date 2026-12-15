@@ -42,6 +42,7 @@ const ALLOW = [
   [/icTargets|deployedIC/,               'IC deployed on this host (deployment is the GM\'s act)'],
   [/infiltration\?\.turnsRemaining/,    'per-round infiltration timer'],
   [/patientsFor\(game\.user/,            'filtered inside patientsFor'],
+  [/conjurerRef.*conjurerId/, 'a conjurer\'s own spirits (TODO 369) — found by their conjurer flag, never a template'],
   [/MIGRATIONS|_migrateActor|fixActor|migrate\(/, 'migration sweep — every actor, templates included'],
 ];
 

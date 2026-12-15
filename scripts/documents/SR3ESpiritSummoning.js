@@ -1,4 +1,6 @@
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
+import { Foci } from '../data/foci.mjs';
+import { Conjuring } from '../data/conjuring-extras.mjs';
 import { spiritIcon } from '../data/item-icons.mjs';
 import { NatureSpirits } from '../data/nature-spirits.mjs';
 import { InsectSpirits } from '../data/insect-spirits.mjs';
@@ -91,7 +93,9 @@ export class SR3ESpiritSummoning {
     const held = SR3EAstralDomains.heldBy(conjurer);
     game.sr3e.SR3EActionLedger?.begin(conjurer);   // snapshot for the GM's undo (TODO 48)
     // "Force is greater than the summoner's Magic Attribute" — the EFFECTIVE rating (F5; it read `base`).
-    const magicBase      = game.sr3e.SR3EActor.skillMagic(conjurer.system?.attributes);   // a magician adept's is Magical Power's level (TODO 397)
+    // A working power focus adds its Force to Magic for Drain Stun/Physical and the spirit ceiling (SR3 p.190, TODO 369).
+    const powerMagic     = game.sr3e.SR3EFoci.powerMagic(conjurer);
+    const magicBase      = game.sr3e.SR3EActor.skillMagic(conjurer.system?.attributes) + powerMagic;   // a magician adept's is Magical Power's level (TODO 397); powerMagic is 0 there, its focus already in
     // Drain's level (Force vs Charisma) and its resistance read the same, EFFECTIVE Charisma — the
     // Drain card resists with `drainResistRating`, which reads `value` first.
     const charisma       = conjurer.system?.attributes?.charisma?.value ?? conjurer.system?.attributes?.charisma?.base ?? 1;
@@ -192,6 +196,8 @@ export class SR3ESpiritSummoning {
         <div id="sr3e-insect-warn" style="color:var(--sr-amber,#c90); font-size:0.85em; display:none;">
           ⚠ ${conjurer.name}'s totem (${totem || 'none'}) is not an insect — only insect shamans summon insect spirits (MitS p.127). GM's call.
         </div>
+        <div id="sr3e-prep" style="font-size:0.85em; display:none;"></div>
+        <div id="sr3e-ceiling-warn" style="color:var(--sr-amber,#c90); font-size:0.85em; display:none;"></div>
         <div style="font-size:0.8em; color:var(--color-text-dark-secondary,#888);">
           GM: totem modifiers &amp; spirit foci dice may be added to either test.
         </div>
@@ -247,6 +253,23 @@ export class SR3ESpiritSummoning {
           const held   = Math.min(maxHold, Math.max(0, parseInt(holdIn?.value) || 0));
           const lvl    = SR3ESpiritSummoning._conjuringDrainLevel(f, charisma);
           const isPhys = f > magicBase;
+          const ceil = Foci.maxSpiritForce(magicBase - powerMagic, powerMagic);
+          // An elemental needs a Conjuring library, a circle of its kind and materials; said, never refused (SR3 p.186, TODO 369).
+          const prepEl = el.querySelector('#sr3e-prep');
+          if (prepEl) {
+            const isEl = def?.category === 'elemental';
+            prepEl.style.display = isEl ? '' : 'none';
+            if (isEl) {
+              const owned = conjurer.items.filter(i => i.type !== 'spell').map(i => ({ name: i.name, rating: game.sr3e.ItemRating?.itemRating(i) ?? 0 }));
+              const prep = Conjuring.preparation(owned, Conjuring.elementOf(typeSel.value), f);
+              const bound = game.sr3e.SR3EConjuring.boundCount(conjurer);
+              prepEl.innerHTML = [`🕯 Materials ${prep.materials.nuyen.toLocaleString('en-US')}¥ (${prep.materials.avail}), used up whatever happens; the ritual takes ${prep.hours} hour${prep.hours === 1 ? '' : 's'}; it rises from ${prep.source}.`,
+                ...prep.warn.map(w => `<span style="color:var(--sr-amber,#c90)">⚠ ${w}</span>`),
+                bound >= charisma ? `<span style="color:var(--sr-amber,#c90)">⚠ ${bound} elementals are bound and Charisma is ${charisma}: release one first (p.186).</span>` : ''].filter(Boolean).join('<br>');
+            }
+          }
+          const cap = el.querySelector('#sr3e-ceiling-warn');
+          if (cap) { cap.style.display = f > ceil ? '' : 'none'; cap.textContent = `⚠ Force ${f} is above twice Magic (${ceil}) — a spirit that strong cannot be summoned (SR3 p.188). GM's call.`; }
           drainLbl.textContent = `Drain: ${drainName[lvl]} ${isPhys ? 'Physical' : 'Stun'} (TN ${Math.max(2, f)})`;
           if (physWarn) physWarn.style.display = isPhys ? '' : 'none';
           if (poolSpan) poolSpan.textContent = held > 0 ? `(− ${held} held = ${Math.max(1, conjuringSkill - held)})` : '';
@@ -288,7 +311,9 @@ export class SR3ESpiritSummoning {
     const { force, heldBack, typeKey } = result;
 
     // Conjuring Test dice = Conjuring skill minus dice held back for the Drain Resistance.
-    const pool = Math.max(0, conjuringSkill - heldBack);
+    // Spirit and power foci add dice to the Conjuring Test (SR3 p.190) — asked, never added by themselves.
+    const focusRoll = await game.sr3e.SR3EFoci.promptDice(conjurer, { test: { kind: 'conjuring', spirit: { typeKey, label: spiritDef.label } } });
+    const pool = Math.max(0, conjuringSkill - heldBack) + focusRoll.dice;
     if (pool < 1) { ui.notifications.warn(`${conjurer.name}: no Conjuring dice left to roll — hold back fewer.`); return; }
 
     const drainIsPhysical = force > magicBase;

@@ -5537,7 +5537,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     // TODO 223) — Bones's Force 8 Fireball, limit −2, drains as Force 6 and stays Stun at Magic 6.
     const drainForce      = SpellLimits.drainForce(force, this);
     const drainIsPhysical = game.sr3e.SR3EActor.drainIsPhysical(drainForce, actor.system.attributes,
-      { astral: actor.system.astralMode === 'astral' });
+      { astral: actor.system.astralMode === 'astral', focusMagic: game.sr3e.SR3EFoci.powerMagic(actor) });   // a power focus counts as Magic (p.190)
     // Warn, never refuse: the fetish at hand and the Exclusive Action are the table's to police.
     for (const w of SpellLimits.castWarnings(this)) ui.notifications.warn(`${this.name}: ${w}`);
 
@@ -5734,7 +5734,13 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       }
     }
 
-    const pool = Math.max(1, sorceryDice + magicDice);   // a secret cast rolls its own, on the GM's client
+    // Spell, category and power foci add their Force in dice (SR3 p.190) — asked, never added by themselves. A secret
+    // (GM-rolled) cast skips the prompt: the dice roll on the GM's client.
+    const focusRoll = gmRolls ? { dice: 0, parts: [] }
+      : await game.sr3e.SR3EFoci.promptDice(actor, { test: { kind: 'sorcery', spell: { name: this.name, category: this.system.category } } });
+    // An elemental's Aid Sorcery gives dice for its element's category, each costing it a point of Force (SR3 p.187).
+    const aidRoll = gmRolls ? { dice: 0, parts: [] } : await game.sr3e.SR3EConjuring.promptAid(actor, { category: this.system.category });
+    const pool = Math.max(1, sorceryDice + magicDice + focusRoll.dice + aidRoll.dice);   // a secret cast rolls its own, on the GM's client
     const spellPoolForDrain = Math.max(0, spTotal2 - (actor.system.spellPoolSpent ?? 0));
 
 

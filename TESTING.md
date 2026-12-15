@@ -4750,3 +4750,37 @@ Setup: a magician (Magic 5, Willpower 5) with two lost-Magic geasa and one ordea
 - [ ] Put a geas on Magical Power (⛓) and tick it broken: the line turns red ("no Magical Skill may be used"), Magic for the skills is 0, and a Sorcery or Conjuring roll posts a warning (it still rolls — nothing is refused).
 - [ ] ⬇ Lose a Magic point (magician adept): the dialog offers "Take the point off Magical Power (2 → 1)". Confirm: Magic 6 → 5, Magical Power level 1, the skills' Magic reads 1. Again at level 1: the label warns it is for good; confirm → Magical Power is removed, Magic for the skills reads 0, "Magical Skills lost for good" is on the sheet.
 - [ ] Drag Magical Power back on after that: a warn notification says it can never be regained (the item is still added).
+
+## 156. 🔮 Foci as items — dice, Magic and sustaining (TODO 369 part 1 — SR3 pp.189-191, p.305; **full Foundry restart** — the gear model gained fields; reload all clients)
+Setup: a mage (Magic 5, Intelligence 4, Sorcery, Conjuring, a Fireball and a Heal spell, in combat) and a second character to target. Join as the mage's player.
+- [ ] Magic tab → **Foci** block shows "0 / 4 active (Intelligence)". **+ Add a focus**: a Specific Spell Focus, Force 3, serves "Fireball". The note shows the book price (135,000¥), availability 4/48 hrs, Legality 5P-T and 3 Karma to bond; nothing is charged. A gear item appears in the list and opens with the focus fields (kind, Force, serves, active, dice spent).
+- [ ] Tick **active** before bonding: the line reads "not bonded — bond it with Karma first" and a warning appears. Cast Fireball: no focus prompt (nothing adds dice).
+- [ ] Spend Karma → Magic lists *Bond …* for the focus; after bonding, **bonded** is ticked. Tick **active**: the line reads "3/3 dice".
+- [ ] Cast Fireball: after the Spell Pool prompt a **Focus dice** window lists the focus (3 left). Enter 2: the roll's pool is Sorcery + Spell Pool + 2. The block now shows 1/3 dice.
+- [ ] Resist the Drain: the Drain roll opens the same prompt, 1 left; add 1. The block shows 0/3.
+- [ ] Cast **Heal**: no prompt (a specific focus serves its own spell). Add a Health **category** focus and cast Heal: it offers it; **Spell Defense** can use it too.
+- [ ] Next Combat Turn: the specific focus's dice are back (3/3). An **expendable** focus (Combat) is used up on the first use and does not return.
+- [ ] A **Power Focus** Force 2, bonded and active: Summon a spirit — Force 6 against Magic 5 reads Stun (5 + 2 = 7), where it would be Physical without the focus; Force 15 warns it is above twice Magic (14). Conjuring offers the power focus's 2 dice; a Spirit focus for that spirit type offers its dice too, and not for another type.
+- [ ] Activate a 5th focus: "more foci active than Intelligence" shows, nothing is refused.
+- [ ] **Sustaining Focus** Force 4 "Armor": sustain Armor Force 4 and tick *focus* — no warning, no TN cost. Tick it on Heal, or a Force 5 spell: the warning names the reason, the tick still stands.
+- [ ] A secret (GM-rolled) Sorcery cast skips the focus prompt.
+
+## 157. 🕯 Ritual sorcery — the team, the link, the sending and the Drain (TODO 369 part 2 — MitS pp.34-38, p.169; reload all clients)
+Setup: three mages (Sorcery 5, 4 and 6, the same Fireball-class spell known at Force 4 — give one a Heal-only list to see the warning), the lead with a hermetic circle (gear item named "Hermetic Circle", rating 4), a target NPC. The leader's player runs it; the others' players click only their own Drain buttons.
+- [ ] Leader's Magic tab → **🕯 Ritual sorcery**. Pick a Combat spell, Force 4, tick the two others (one as the spotter). The summary reads Ritual Pool 9 (the spotter adds none), team 3 of 4, Sending TN 6, and the materials (4,000¥, Legality 8P-T), nothing charged.
+- [ ] Untick the circle's rating (or pick Force 5): ⚠ the circle is rating 4, the Force 5. A mage who does not know the spell is named. An Elemental spell is not in the list.
+- [ ] Tick "the leader can see the target": the Linking line disappears. Untick it; set the location to a province, astrally active, behind a Force 3 barrier: Linking TN reads 7 − 2 + 3 = 8.
+- [ ] **Begin**: a card names the team and the pool. **🔗 Linking Test**: the dialog asks for Ritual Pool dice (and the leader's Spell Pool); roll. The result card gives Force hours ÷ successes; a 0-success roll says the spell aborts and posts a Drain button for every member.
+- [ ] **📡 Sending Test** then **✦ Sorcery Test**: the sorcery asks once for focus dice, and does not ask again on a later step. The last card states Resist Spell, the area radius (leader's Magic), the leftover pool and the sustain hours; a Drain button for each member.
+- [ ] A non-leader member's **withdraws** button (under "Someone leaves the team…"): the pool drops by their Sorcery. Withdraw until the pool is empty: "the spell aborts", Drain buttons for everyone left.
+- [ ] Each member's player clicks their own ⚡ Resist Drain; the normal Drain card opens with the pool share; another player's button is greyed. Physical Drain when the Force is above that member's Magic.
+- [ ] Reload mid-ritual and click the next step on the old card: it still works (the state rides in the button).
+
+## 158. 🌀 Conjuring extras — elemental services, library, circle, materials (TODO 369 part 3 — SR3 pp.166-167, 184-188; MitS p.169; **full Foundry restart** — sustained-spell entries gained a field; reload all clients)
+Setup: a mage (Conjuring 5, Charisma 5, Magic 6, Sorcery, a Combat spell and a Manipulation spell). Join as the mage's player.
+- [ ] Magic tab → **Spirits and places** → *+ Add a lodge, library or circle*: add a Conjuring library rating 4 (the note reads 16,000¥, rented 400¥ an hour), a circle "(fire)" rating 4 (16¥, 4 hours, 4 m; permanent: 1,600¥ and 4 days) and a lodge (500¥ a Force). Each becomes a gear item with that rating; nothing is charged.
+- [ ] **Summon** a Fire Elemental at Force 4: a line under the dialog reads materials 4,000¥ (4/24 hrs), 4 hours, "rises from a bonfire…", and no warnings. Force 5: "library of rating 5; the sheet has 4" and a circle warning. A Water Elemental: "the sheet's circles are not for water". A nature spirit shows none of it. With Charisma-many elementals bound, ⚠ release one first. Nothing is refused.
+- [ ] The summoned spirit appears under **Spirits and places** with its Force and services. **Services** opens the window: Aid Sorcery to yourself — the card says up to F dice on Combat tests. Cast a Combat spell: a window offers the dice, 0–F; take 3 and the Force drops by 3 (the spirit's next use shows it); take it all and it says it vanishes and can be called again. A Detection spell is not offered the dice. A second elemental aiding the same person warns "only one at a time".
+- [ ] **Aid Study** for a Manipulation spell with an Earth elemental: the Learn a spell window shows "Aid Study dice" with its Force; roll — the Sorcery pool has them and the spirit cannot help with the same spell again (a second try warns).
+- [ ] **Spell Sustaining**: sustain a spell, then Services → Spell Sustaining: the spell row shows "held by …", no TN cost; the card states Combat Turns (Force) or, bound, days and 1 Force a day. **Remote Service**: the spirit shows "on a Remote Service", its other services forfeited, still counted toward Charisma. **Hand over**: it obeys the chosen character. **Physical**: a card only.
+- [ ] A spirit with 0 services left still opens Services with a warning; none of the services deletes the spirit.
