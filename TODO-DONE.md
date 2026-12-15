@@ -11546,7 +11546,7 @@ modelled (MitS p.23 has no text layer — read it as a page image).
 **Built** (`magical-power.mjs`; TESTING §155). Printed p.23 is a full-page illustration with no rules text — the rules are
 on pp.22 and 24. `attr.magic.skillValue` feeds `SR3EActor.skillMagic` (Spell Pool, Drain Physical, conjuring Force, banishing,
 spell defence); a lost point comes off Magical Power first and at 0 it is removed and `magicalPowerLost` set; a broken geas on
-it bars the skills (said on the roll, never refused). The power focus is a typed number on the Magic tab — see #590.
+it bars the skills (said on the roll, never refused). The power focus is a typed number on the Magic tab — see #418.
 
 ## 406. A spell against a vehicle: the cast TN and area spells are not p.150's (provisional number) — found building [#386](#386) — **filed 2026-12-14** ✅ `5c3d4e8f`
 
