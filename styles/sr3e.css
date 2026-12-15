@@ -250,6 +250,7 @@ background-color: var(--sr-surface) !important;
 .sr-rebound-btn,
 .sr-learnspell-btn,
 .sr-ritual-btn,
+.sr-conj-btn,
 .sr-setaside-btn,
 .sr-summon-confirm-btn,
 .sr-matrix-ic-resist-btn,
@@ -559,6 +560,7 @@ background-color: var(--sr-surface) !important;
 .sr-rebound-btn,
 .sr-learnspell-btn,
 .sr-ritual-btn,
+.sr-conj-btn,
 .sr-setaside-btn,
 .sr-summon-confirm-btn {
   background: linear-gradient(135deg, color-mix(in srgb, var(--sr-accent) 15%, transparent) 0%, color-mix(in srgb, var(--sr-accent) 5%, transparent) 100%);
@@ -594,6 +596,7 @@ background-color: var(--sr-surface) !important;
 .sr-rebound-btn:hover:not(:disabled),
 .sr-learnspell-btn:hover:not(:disabled),
 .sr-ritual-btn:hover:not(:disabled),
+.sr-conj-btn:hover:not(:disabled),
 .sr-setaside-btn:hover:not(:disabled),
 .sr-summon-confirm-btn:hover:not(:disabled) {
   background: color-mix(in srgb, var(--sr-accent) 25%, transparent);
@@ -656,6 +659,7 @@ background-color: var(--sr-surface) !important;
 .sr-rebound-btn:disabled,
 .sr-learnspell-btn:disabled,
 .sr-ritual-btn:disabled,
+.sr-conj-btn:disabled,
 .sr-setaside-btn:disabled,
 .sr-summon-confirm-btn:disabled,
 .sr-matrix-ic-resist-btn:disabled,

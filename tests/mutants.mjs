@@ -137,6 +137,7 @@ const INITASTRAL = { module: '../scripts/data/initiate-astral.mjs', klass: 'Init
 const FOCI = { module: '../scripts/data/foci.mjs', klass: 'Foci' };
 const FOCI_TESTS = { specific: ['sorcery', 'drain'], category: ['sorcery', 'drain', 'defense', 'dispel'], power: ['sorcery', 'conjuring', 'drain', 'defense'], spelldefense: ['defense'], shielding: ['shielding'], centering: ['centering'] };
 const RITUAL = { module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery' };
+const CONJCALL = { module: '../scripts/data/conjuring-calls.mjs', klass: 'ConjuringCalls' };
 const CONJEX = { module: '../scripts/data/conjuring-extras.mjs', klass: 'Conjuring' };
 const INITTESTS = { module: '../scripts/data/initiation-tests.mjs', klass: 'InitiationTests' };
 const INITIATION = { module: '../scripts/data/initiation.mjs', klass: 'Initiation' };
@@ -7589,4 +7590,158 @@ export const MUTANTS = [
     impl:   f => !!f && !f.destroyed && f.force > 0,
   },
 
+
+  /* ── TODO 420 / 421: ritual resistance and aid; conjuring in time · MitS pp.36-38, SR3 pp.186-187 ─────────────── */
+  {
+    id: 'ritual-resist-ignores-level', suite: 'ritual-sorcery', ...RITUAL, method: 'resistContext',
+    was: 'a ritual combat spell staged at a fixed Level; the leader chooses it and Drain reads it',
+    impl: ({ leaderRef, targetRefs = [], willingRefs = [], spell = {}, force = 1 } = {}) => ({ attackerActorId: leaderRef, targetActorIds: targetRefs, willingTargetIds: willingRefs, spellName: spell.name, force, isElemental: false, isCombatSpell: true, noDamage: false, damageBase: { power: force, level: 'M', isStun: false }, rawDamage: `${force}M`, ritualTeam: [] }),
+  },
+  {
+    id: 'ritual-resist-stages-every-spell', suite: 'ritual-sorcery', ...RITUAL, method: 'resistContext',
+    was: 'an Illusion spell given damage; only Combat spells stage damage (SR3 p.183)',
+    impl: ({ leaderRef, targetRefs = [], spell = {}, force = 1, level = 'M' } = {}) => ({ attackerActorId: leaderRef, targetActorIds: targetRefs, willingTargetIds: [], force, isCombatSpell: false, noDamage: false, damageBase: { power: force, level, isStun: false }, rawDamage: `${force}${level}`, ritualTeam: [] }),
+  },
+  {
+    id: 'ritual-aid-any-element', suite: 'ritual-sorcery', ...RITUAL, method: 'aidCandidates',
+    was: 'an elemental aiding any category; SR3 p.187: one category each, none aids Health',
+    impl: (h) => h ?? [],
+  },
+  {
+    id: 'ritual-aid-is-free', suite: 'ritual-sorcery', ...RITUAL, method: 'aid',
+    was: 'Aid Sorcery dice that cost the elemental nothing; each die takes a point of Force',
+    impl: (c, n) => ({ dice: Math.min(n, c.force), left: c.force, vanished: false }),
+  },
+  {
+    id: 'ritual-leader-cannot-fall', suite: 'ritual-sorcery', ...RITUAL, method: 'aborts',
+    was: 'a ritual that goes on with its leader down or its spotter lost; MitS pp.36-37',
+    impl: () => false,
+  },
+  {
+    id: 'ritual-hold-more-dice-than-left', suite: 'ritual-sorcery', ...RITUAL, method: 'hold',
+    was: 'a ritual hold using more dice than the pool has left',
+    impl: (m, left, dice) => ({ dice, hours: m * dice, left: Math.max(0, left - dice) }),
+  },
+  {
+    id: 'conjuring-ritual-test-at-once', suite: 'conjuring-calls', ...CONJCALL, method: 'ritual',
+    was: 'the Conjuring Test made before the ritual hours have run; SR3 p.186: at the end',
+    impl: ({ force }) => ({ hours: force, hoursLeft: 0, complete: true, testNow: true, fails: false, drain: true }),
+  },
+  {
+    id: 'conjuring-interrupted-succeeds', suite: 'conjuring-calls', ...CONJCALL, method: 'ritual',
+    was: 'an interrupted ritual that still rolls; SR3 p.186: it fails automatically',
+    impl: ({ force, hoursDone = 0 }) => ({ hours: force, hoursLeft: Math.max(0, force - hoursDone), complete: hoursDone >= force, testNow: hoursDone >= force, fails: false, drain: true }),
+  },
+  {
+    id: 'conjuring-interrupted-no-drain', suite: 'conjuring-calls', ...CONJCALL, method: 'ritual',
+    was: 'an interrupted ritual with no Drain; SR3 p.186: the summoner must still resist it',
+    impl: ({ force, interrupted }) => ({ hours: force, hoursLeft: force, complete: false, testNow: false, fails: !!interrupted, drain: !interrupted }),
+  },
+  {
+    id: 'conjuring-call-is-simple', suite: 'conjuring-calls', ...CONJCALL, method: 'call',
+    was: 'calling a bound elemental as a Simple Action; SR3 p.187: an Exclusive Complex Action',
+    impl: () => ({ cost: 'simple', exclusive: false, action: 'callElemental', label: '', page: '' }),
+  },
+  {
+    id: 'conjuring-mixed-elements-answer', suite: 'conjuring-calls', ...CONJCALL, method: 'callTogether',
+    was: 'elementals of different elements answering one call; SR3 p.187: the same element only',
+    impl: () => true,
+  },
+  {
+    id: 'conjuring-idle-charged-twice', suite: 'conjuring-calls', ...CONJCALL, method: 'idleDue',
+    was: 'idle services charged again for hours already paid',
+    impl: (h) => Math.floor(h / 24),
+  },
+  {
+    id: 'conjuring-idle-below-zero', suite: 'conjuring-calls', ...CONJCALL, method: 'afterIdle',
+    was: 'services driven below 0 by the idle charge',
+    impl: (s, d) => s - d,
+  },
+  {
+    id: 'conjuring-standby-uncontrolled', suite: 'conjuring-calls', ...CONJCALL, method: 'uncontrolled',
+    was: 'an elemental on stand-by made uncontrolled when its master falls; SR3 p.187: only one that is present',
+    impl: ({ masterDown }) => !!masterDown,
+  },
+  {
+    id: 'conjuring-uncontrolled-tn-wrong', suite: 'conjuring-calls', ...CONJCALL, method: 'uncontrolledTest',
+    was: 'the uncontrolled test at the wrong target number; SR3 p.186: Force (6)',
+    impl: (f) => ({ dice: f, tn: 4 }),
+  },
+  {
+    id: 'conjuring-uncontrolled-always-flees', suite: 'conjuring-calls', ...CONJCALL, method: 'uncontrolledOutcome',
+    was: 'a spirit that flees on no successes; SR3 p.186: it attacks, or rampages when its master is dead',
+    impl: () => 'flees',
+  },
+  {
+    id: 'conjuring-rampage-forgotten', suite: 'conjuring-calls', ...CONJCALL, method: 'uncontrolledOutcome',
+    was: 'an elemental whose master is dead attacking the dead; SR3 p.186: it goes on a rampage',
+    impl: (n) => (n >= 1 ? 'flees' : 'attacks'),
+  },
+
+  /* ── TODO 640 / 641 ──────────────────────────────────────────────────────────────────────────── */
+  {
+    id: 'ritual-adjust-ignores-tn', suite: 'ritual-sorcery', ...RITUAL, method: 'adjust',
+    was: 'a totem modifier that moves dice but not the target number',
+    impl: (tn, dice, { diceMod = 0 } = {}) => ({ tn, dice: Math.max(0, dice + diceMod) }),
+  },
+  {
+    id: 'ritual-member-centers-for-successes', suite: 'ritual-sorcery', ...RITUAL, method: 'centersFor',
+    was: 'a member centering for successes; MitS p.36: only the leader',
+    impl: () => ['success', 'drain'],
+  },
+  {
+    id: 'ritual-lodge-any-totem', suite: 'ritual-sorcery', ...RITUAL, method: 'lodgeWarning',
+    was: 'a lodge of another totem passing without a word',
+    impl: () => '',
+  },
+  {
+    id: 'ritual-notice-needs-two', suite: 'ritual-sorcery', ...RITUAL, method: 'noticed',
+    was: 'a sending noticed only on two successes; MitS p.37: a single success',
+    impl: s => s >= 2,
+  },
+  {
+    id: 'ritual-spotter-not-projecting', suite: 'ritual-sorcery', ...RITUAL, method: 'dualPlan',
+    was: 'the spotter left dual-natured with the rest; MitS p.36: they project',
+    impl: m => ({ dual: (m ?? []).map(x => x.ref), spotter: null }),
+  },
+  {
+    id: 'ritual-dual-includes-leavers', suite: 'ritual-sorcery', ...RITUAL, method: 'dualPlan',
+    was: 'members who left the ritual still set dual-natured',
+    impl: m => ({ dual: (m ?? []).filter(x => !x.spotter).map(x => x.ref), spotter: (m ?? []).find(x => x.spotter)?.ref ?? null }),
+  },
+  {
+    id: 'ritual-reflect-hits-leader-only', suite: 'ritual-sorcery', ...RITUAL, method: 'resistContext',
+    was: 'a reflected ritual spell aimed at the leader alone; MitS p.36: the whole team',
+    impl: ({ leaderRef, targetRefs = [], spell = {}, force = 1 }) => ({ attackerActorId: leaderRef, targetActorIds: targetRefs, willingTargetIds: [], force, isCombatSpell: false, noDamage: true, damageBase: { power: force, level: 'M', isStun: false }, rawDamage: `${force}M`, ritualTeam: [] }),
+  },
+  {
+    id: 'conjuring-radius-ignores-remote', suite: 'conjuring-calls', ...CONJCALL, method: 'withinRadius',
+    was: 'an elemental on a Remote Service pulled back inside the radius',
+    impl: (d, r) => d <= r,
+  },
+  {
+    id: 'conjuring-bound-loses-nothing-in-part-days', suite: 'conjuring-calls', ...CONJCALL, method: 'bound',
+    was: 'a bound spirit that lost Force only for whole days; SR3 p.187: each day or part of one',
+    impl: ({ force, days }) => ({ force: Math.max(0, force - Math.floor(days)), lost: Math.floor(days), consumed: force - Math.floor(days) <= 0, spellEnds: force - Math.floor(days) <= 0 }),
+  },
+  {
+    id: 'conjuring-bound-never-consumed', suite: 'conjuring-calls', ...CONJCALL, method: 'bound',
+    was: 'a bound spirit at Force 0 that goes on; SR3 p.187: it is consumed and the spell ends',
+    impl: ({ force, days }) => ({ force: Math.max(0, force - Math.ceil(days)), lost: Math.ceil(days), consumed: false, spellEnds: false }),
+  },
+  {
+    id: 'conjuring-nature-service-per-foe', suite: 'conjuring-calls', ...CONJCALL, method: 'natureCost',
+    was: 'a nature spirit’s service costing nothing for a changed parameter',
+    impl: () => 1,
+  },
+  {
+    id: 'conjuring-nature-idle-service', suite: 'conjuring-calls', ...CONJCALL, method: 'idleApplies',
+    was: 'a nature spirit losing a service every 24 hours; SR3 p.186: elementals only',
+    impl: () => true,
+  },
+  {
+    id: 'conjuring-no-charisma-limit', suite: 'conjuring-calls', ...CONJCALL, method: 'mustRelease',
+    was: 'no release when Charisma elementals are already bound; SR3 p.186',
+    impl: () => false,
+  },
 ];

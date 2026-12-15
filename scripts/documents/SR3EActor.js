@@ -4284,20 +4284,7 @@ _prepareCharacter(sys, attr) {
 
         // Drain — always, even on failure. Level from the Force-vs-Charisma table (computed at
         // cast); TN = Force; resisted with Charisma + any dice held back from the Conjuring Test.
-        const drainPayload = JSON.stringify({
-          actorId:          cc.conjurerActorId,
-          drainTNOverride:  cc.force,
-          drainLevel:       cc.drainLevel ?? 'M',
-          drainIsPhysical:  cc.drainIsPhysical,
-          resistAttr:       'charisma',
-          centeringDrain:   cc.centeringDrain ?? 0,
-          resistName:       'Charisma',
-          bonusDice:        cc.heldBack ?? 0,
-          drainNote:        'GM: add totem modifiers / spirit foci dice as applicable.',
-          spellName:        `Conjure ${cc.spiritLabel} [F${cc.force}]`,
-          spiritKey:        cc.spiritTypeKey,   // a spirit focus serves this Drain (TODO 369)
-          spiritLabel:      cc.spiritLabel,
-        }).replace(/'/g, '&#39;');
+        const drainPayload = game.sr3e.SR3ESpiritSummoning.conjuringDrainPayload(cc);
         postRollHtml += `
           <div class="sr-soak-action">
             <button class="sr-drain-btn" data-payload='${drainPayload}'>
@@ -5958,7 +5945,10 @@ _prepareCharacter(sys, attr) {
     programWritten:    ['SR3EDeckDesigner', 'programWritten'],   // TODO 323 — Programming vs rating, MDF p.37 / Matrix p.79        // TODO 277 — a gunsmith takes a gas vent off, CC p.79-81
     tarPit:            ['SR3ETarIC', 'pitTested'],               // TODO 372 — SR3 p.229-230
     hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
-    ritualStep:        ['SR3ERitual', 'rolled'],                  // TODO 369 — ritual sorcery's Linking / Sending / Sorcery Tests, MitS pp.36-38
+    conjUncontrolled:  ['SR3EConjuring', 'uncontrolledRolled'],   // TODO 421 — an uncontrolled elemental's Force (6) Test, SR3 p.186
+    ritualStep:        ['SR3ERitual', 'rolled'],
+    ritualCentered:    ['SR3ERitual', 'centered'],               // TODO 640 — Centering before a ritual Sorcery Test or a member's Drain, MitS p.36
+    ritualNoticed:     ['SR3ERitual', 'noticed'],                // TODO 640 — the target's / an observer's Perception Test, MitS p.37                  // TODO 369 — ritual sorcery's Linking / Sending / Sorcery Tests, MitS pp.36-38
     stimpatchDay:      ['SR3EInitiation', 'stimpatchRolled'],     // TODO 424 — a stimpatch day's Magic Test, MitS p.31
     initiationTest:    ['SR3EInitiationTests', 'rolled'],        // TODO 381 — ordeal and learning tests, MitS pp.58-70
   };
@@ -12209,7 +12199,7 @@ _prepareCharacter(sys, attr) {
 
     // Drain is always owed — except by a reflector (MitS p.78).
     const drainPayload = SR3EActor._spellDrainPayload(sc, { force: sc.drainForce ?? force });
-    if (!sc.reflected) html += `<div class="sr-soak-action">
+    if (!sc.reflected && !sc.ritual) html += `<div class="sr-soak-action">
       <button class="sr-drain-btn" data-payload='${drainPayload}'>
         ⚡ ${casterName}: Resist Drain
       </button>
