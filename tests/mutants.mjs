@@ -138,6 +138,7 @@ const FOCI = { module: '../scripts/data/foci.mjs', klass: 'Foci' };
 const FOCI_TESTS = { specific: ['sorcery', 'drain'], category: ['sorcery', 'drain', 'defense', 'dispel'], power: ['sorcery', 'conjuring', 'drain', 'defense'], spelldefense: ['defense'], shielding: ['shielding'], centering: ['centering'] };
 const FSTACK = { module: '../scripts/data/foci-stack.mjs', klass: 'FociStack' };
 const SCONTROL = { module: '../scripts/data/spirit-control.mjs', klass: 'SpiritControl' };
+const ASTROBJ = { module: '../scripts/data/astral-object.mjs', klass: 'AstralObject' };
 const RIGPROJ = { module: '../scripts/data/rigger-projection.mjs', klass: 'RiggerProjection' };
 const RITUAL = { module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery' };
 const CONJCALL = { module: '../scripts/data/conjuring-calls.mjs', klass: 'ConjuringCalls' };
@@ -7748,6 +7749,76 @@ export const MUTANTS = [
     ...RIGPROJ, method: 'interfaceWarning',
     was:    'a jacked-in rigger casting or assensing with no word that the interface blocks it (MitS p.31)',
     impl:   () => '',
+  },
+  {
+    id:     'stack-resists-with-lowest-force',
+    suite:  'foci-stack',
+    ...FOCI, method: 'highestForce',
+    was:    'a stacked focus resisting a spell with its weakest purpose; the maintainer ruled its HIGHEST Force (TODO 650)',
+    impl:   facets => Math.min(...(facets ?? []).map(f => f.force | 0)),
+  },
+  {
+    id:     'stack-resists-with-primary-force',
+    suite:  'foci-stack',
+    ...FOCI, method: 'resistForce',
+    was:    'a stacked focus resisting with the primary purpose\'s own Force instead of its highest (TODO 650)',
+    impl:   f => (!f || f.destroyed) ? 0 : Math.max(0, (f.force | 0) - Math.max(0, f.loss | 0)),
+  },
+  {
+    id:     'astral-attack-ignores-weapon-focus',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'attackDice',
+    was:    'an astral-object attack ignoring a weapon focus\'s dice; SR3 p.176: +1 die to Charisma per 2 Force',
+    impl:   ({ charisma = 0, spiritForce = 0 } = {}) => spiritForce > 0 ? spiritForce : Math.max(1, charisma),
+  },
+  {
+    id:     'astral-attack-spirit-rolls-charisma',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'attackDice',
+    was:    'a spirit attacking an astral object with Charisma; SR3 p.176: its Force',
+    impl:   ({ charisma = 0, weaponFocusForce = 0 } = {}) => Math.max(1, charisma + Math.floor(weaponFocusForce / 2)),
+  },
+  {
+    id:     'astral-attack-loser-keeps-the-hit',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'contest',
+    was:    'the object losing Force on its OWN win; SR3 p.176: the loser\'s rating drops',
+    impl:   ({ attacker = 0, object = 0, force = 0 } = {}) => attacker === object ? { winner: 'tie', net: 0, forceAfter: force, zero: false } : { winner: attacker > object ? 'attacker' : 'object', net: Math.abs(attacker - object), forceAfter: Math.max(0, force - Math.abs(attacker - object)), zero: force - Math.abs(attacker - object) <= 0 },
+  },
+  {
+    id:     'astral-attack-tie-hurts',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'contest',
+    was:    'a tie reducing the object\'s Force; SR3 p.176: only the winner\'s net successes count',
+    impl:   ({ attacker = 0, object = 0, force = 0 } = {}) => attacker >= object ? { winner: 'attacker', net: attacker - object, forceAfter: Math.max(0, force - (attacker - object) - 1), zero: false } : { winner: 'object', net: object - attacker, forceAfter: force, zero: false },
+  },
+  {
+    id:     'astral-destroy-tn-not-doubled',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'destroyTN',
+    was:    'the destruction test at the original Force, not twice it (SR3 p.176)',
+    impl:   f => Math.max(2, f | 0),
+  },
+  {
+    id:     'astral-destroy-needs-two',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'destroyed',
+    was:    'the destruction test wanting more than one success; SR3 p.176: only one is necessary',
+    impl:   s => (s | 0) >= 2,
+  },
+  {
+    id:     'astral-focus-karma-pool-forgets-force',
+    suite:  'foci-stack',
+    ...ASTROBJ, method: 'focusKarmaPool',
+    was:    'a focus\'s Karma Pool without the + Force (a Power Focus 3 is 5 + 3 = 8)',
+    impl:   (b) => b | 0,
+  },
+  {
+    id:     'focus-attack-not-cumulative',
+    suite:  'foci-stack',
+    ...FOCI, method: 'reduced',
+    was:    'Force reductions on a focus replacing, not adding to, what it already lost; SR3 p.176: cumulative until it refreshes',
+    impl:   (f, net) => { const top = f.stackMax ?? f.force; const n = Math.min(top, Math.max(0, net | 0)); return { loss: n, newLoss: n, zero: top - n <= 0 }; },
   },
   {
     id:     'focus-unbonded-is-targetable',

@@ -149,119 +149,140 @@ export class SR3EWard {
   /*  2. Attacking (breaking)                                             */
   /* ------------------------------------------------------------------ */
 
+  /** Attack a ward in astral combat — SR3 p.176 (TODO 651); see `attackObject`. */
   static async openAttackDialog(ward) {
+    return SR3EWard.attackObject({ kind: 'ward', ward });
+  }
+
+  /**
+   * Attacking an ASTRAL OBJECT — a ward or a bonded focus — in astral combat · SR3 p.176 (TODO 651; rules in `AstralObject`).
+   * An Opposed Test: the attacker's Charisma (a spirit's Force; +1 die per 2 Force of a weapon focus) at TN = the object's Force,
+   * the object's Force at TN = the attacker's rating. No pools but Karma. The net successes are OFFERED on the card as buttons
+   * (the object's Force down, or the attacker's Magic/Force down) — never applied. `target` = `{ kind:'ward', ward }` or
+   * `{ kind:'focus', owner, item, focus }`.
+   */
+  static async attackObject(target) {
+    const isFocus = target.kind === 'focus';
+    const objName = isFocus ? target.item.name : target.ward.name;
     const actorOpts = game.sr3e.sceneFirst(game.actors
       .filter(a => (a.type === 'character' || a.type === 'npc') && game.sr3e.isLiveActor(a)))   // F2
       .map(a => `<option value="${a.id}">${a.name}</option>`).join('');
-    if (!actorOpts) { ui.notifications.warn('No actors available to attack the ward.'); return; }
-
-    const title = `Attack ${ward.name}`;
-    const wireDialog = (app, html) => {
-      const el     = html?.querySelector ? html : html?.[0];
-      const modeEl = el?.querySelector?.('#wa-mode');
-      const rowEl  = el?.querySelector?.('#wa-force-row');
-      modeEl?.addEventListener('change', () => {
-        rowEl.style.display = (modeEl.value === 'sorcery' || modeEl.value === 'spirit') ? '' : 'none';
-        el.querySelector('#wa-focus-row').style.display = modeEl.value === 'focus' ? '' : 'none';
-      });
-    };
+    if (!actorOpts) { ui.notifications.warn(`No actors available to attack ${objName}.`); return; }
 
     let result = null;
     await foundry.applications.api.DialogV2.wait({
-      render: (_event, dialog) => wireDialog(dialog, dialog.element),
-      window: { title },
+      window: { title: `Attack ${objName}` },
       content: `
         <div style="display:flex;flex-direction:column;gap:8px;padding:4px 0">
+          <div style="font-size:12px;color:var(--sr-muted)">Astral combat against an astral object (SR3 p.176): an Opposed Test, the attacker's <b>Charisma</b> (a spirit's Force) against the object's Force. No pools but Karma.</div>
           <label style="font-size:12px;color:var(--sr-muted)">Attacker
             <select id="wa-attacker" style="width:100%">${actorOpts}</select>
           </label>
-          <label style="font-size:12px;color:var(--sr-muted)">Attack Mode
-            <select id="wa-mode" style="width:100%">
-              <option value="unarmed">Unarmed astral form — (Magic)M Stun</option>
-              <option value="focus">Weapon focus — focus's own damage code</option>
-              <option value="sorcery">Sorcery used offensively — (Force)M Physical</option>
-              <option value="spirit">Spirit — (Force)M Stun</option>
-            </select>
-          </label>
-          <label id="wa-force-row" style="font-size:12px;color:var(--sr-muted);display:none">Force (for Sorcery/Spirit modes)
-            <input type="number" id="wa-force" value="${ward.system.force}" min="1" style="width:100%"/>
-          </label>
-          <label id="wa-focus-row" style="font-size:12px;color:var(--sr-muted);display:none" title="SR3 p.176: an assailant using a weapon focus adds 1 die per 2 points of its Force (round down). Blank reads the focus's own Force.">Weapon focus Force (+1 die per 2, rounded down)
-            <input type="number" id="wa-focus-force" value="" min="0" placeholder="blank = the focus's own Force" style="width:100%"/>
+          <label style="font-size:12px;color:var(--sr-muted)" title="An assailant using a weapon focus adds 1 die per 2 points of its Force (round down). Blank reads the attacker's active weapon focus; 0 for none.">Weapon focus Force
+            <input type="number" id="wa-focus-force" value="" min="0" placeholder="blank = their active weapon focus" style="width:100%"/>
           </label>
         </div>`,
       buttons: [
         { label: 'Declare Attack', action: 'go', default: true, callback: (_e, _b, dialog) => {
           const el = dialog.element;
-          result = {
-            attackerActorId: el.querySelector('#wa-attacker')?.value,
-            mode:             el.querySelector('#wa-mode')?.value ?? 'unarmed',
-            force:            Math.max(1, parseInt(el.querySelector('#wa-force')?.value) || ward.system.force),
-            focusForce:       parseInt(el.querySelector('#wa-focus-force')?.value) || 0,
-          };
+          const raw = el.querySelector('#wa-focus-force')?.value ?? '';
+          result = { attackerActorId: el.querySelector('#wa-attacker')?.value, focusForce: raw === '' ? null : Math.max(0, parseInt(raw) || 0) };
         } },
         { label: 'Cancel', action: 'cancel' },
       ],
     });
     if (!result) return;
-
     const attacker = actorFrom(result.attackerActorId);
     if (!attacker) return;
 
-    let damageBase, rawDamage, focusDice = 0;
-    if (result.mode === 'focus') {
-      const focus = SR3EWard._activeWeaponFocus(attacker);
-      // SR3 p.176 (TODO 425): a weapon focus adds 1 die per 2 points of its Force — said on the card, never hidden.
-      focusDice = Foci.weaponAstralDice(result.focusForce || Foci.forceOf(focus));
-      rawDamage  = focus?.system?.damage ?? `${attacker.system.attributes?.magic?.value ?? attacker.system.attributes?.magic?.base ?? 1}M`;   // F5
-      damageBase = game.sr3e.SR3EItem.parseDamageCode(rawDamage, attacker) ?? { power: 1, level: 'M', isStun: true };
-    } else if (result.mode === 'sorcery') {
-      rawDamage  = `${result.force}M`;
-      damageBase = { power: result.force, level: 'M', isStun: false };
-    } else if (result.mode === 'spirit') {
-      rawDamage  = `${result.force}M`;
-      damageBase = { power: result.force, level: 'M', isStun: true };
+    const spirits = game.sr3e.SR3ESpiritSummoning;
+    const spiritForce = spirits?._spiritFlag(attacker, 'isSpirit') ? Number(spirits._spiritFlag(attacker, 'force')) || 0 : 0;
+    const charisma = attacker.system.attributes?.charisma?.value ?? attacker.system.attributes?.charisma?.base ?? 1;
+    const wf = SR3EWard._activeWeaponFocus(attacker);
+    const focusForce = result.focusForce ?? (wf ? Foci.forceOf(wf) : 0);
+    const atkDice = AstralObject.attackDice({ charisma, spiritForce, weaponFocusForce: focusForce });
+    const atkRating = spiritForce || charisma;
+    const force = isFocus ? Foci.resistForce(target.focus) : target.ward.system.force;
+    const owner = isFocus ? target.owner : target.ward;
+
+    // The object's owner knows at once that it is attacked (SR3 p.176) — no detection test.
+    const creator = isFocus ? target.owner : (target.ward.system.creatorActorId ? actorFrom(target.ward.system.creatorActorId) : null);
+    const whisper = new Set(game.users.filter(u => u.isGM).map(u => u.id));
+    if (creator) for (const u of game.users) if (creator.testUserPermission(u, 'OWNER')) whisper.add(u.id);
+    await ChatMessage.create({ speaker: { alias: isFocus ? 'Focus' : 'Ward' }, whisper: Array.from(whisper),
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">⚠ ${objName} attacked!</div>
+        <div style="font-size:12px;padding:4px 0">${attacker.name} is attacking ${objName}${creator ? ` (${isFocus ? 'bonded to' : 'warded by'} ${creator.name})` : ''}.</div></div>` });
+
+    const ctx = {
+      kind: target.kind, attackerRef: actorRef(attacker), ownerRef: actorRef(owner),
+      itemId: isFocus ? target.item.id : null, wardRef: isFocus ? null : actorRef(target.ward),
+      name: objName, force, originalForce: isFocus ? Number(target.focus.stackMax ?? target.focus.force) || force : (target.ward.system.maxForce ?? force),
+      attackerRating: atkRating, spirit: spiritForce > 0,
+    };
+    await game.sr3e.SR3EActor.rollOpposedPair('astral-object', ctx,
+      { actor: attacker, pool: atkDice, tn: AstralObject.attackTN(force),
+        label: `⚔ ${attacker.name} attacks ${objName}${spiritForce ? ` (Force ${spiritForce})` : ` (Charisma ${charisma}${Foci.weaponAstralDice(focusForce) ? ` +${Foci.weaponAstralDice(focusForce)} weapon focus` : ''})`}` },
+      { actor: owner, pool: Math.max(1, force), tn: AstralObject.objectTN(atkRating), label: `🛡 ${objName} resists (Force ${force})` });
+  }
+
+  /** The opposed result: the Force and Magic reductions are OFFERED as buttons; at Force 0 the destruction test is. */
+  static async objectResult(ctx, atkDice, defDice) {
+    const A = game.sr3e.SR3EActor;
+    const attacker = actorFrom(ctx.attackerRef);
+    const hits = { a: A.diceResult(atkDice).successes, o: A.diceResult(defDice).successes };
+    const r = AstralObject.contest({ attacker: hits.a, object: hits.o, force: ctx.force });
+    const pay = o => JSON.stringify(o).replace(/'/g, '&#39;');
+    let body, buttons = '';
+    if (r.winner === 'attacker') {
+      body = `${attacker?.name} wins by ${r.net}: ${ctx.name}'s Force drops by ${r.net} (to ${r.forceAfter}). Force reductions are cumulative unless the object is given a Combat Turn to refresh.`;
+      buttons = ctx.kind === 'focus'
+        ? `<button type="button" class="sr3e-focus-strike-btn" data-payload='${pay({ ownerRef: ctx.ownerRef, itemId: ctx.itemId, reduce: r.net })}'>🔮 Take ${r.net} Force off ${ctx.name}</button>`
+        : `<button type="button" class="sr-assign-damage-btn" data-payload='${pay({ wardActorId: ctx.wardRef, boxes: r.net })}'>🩸 Take ${r.net} Force off ${ctx.name}</button>`;
+      if (r.zero) buttons += `<br><button type="button" class="sr-object-destroy-btn" data-payload='${pay({ ...ctx, actorId: ctx.attackerRef })}'>💀 Charisma Test vs ${AstralObject.destroyTN(ctx.originalForce)} to destroy ${ctx.name}</button>`;
+    } else if (r.winner === 'object') {
+      body = `${ctx.name} wins by ${r.net}: ${attacker?.name}'s ${ctx.spirit ? 'Force' : 'Magic Attribute'} is reduced by ${r.net} (regained at 1 point an hour).`;
+      buttons = `<button type="button" class="sr-object-backlash-btn" data-payload='${pay({ attackerRef: ctx.attackerRef, net: r.net, spirit: ctx.spirit })}'>↘ Reduce ${attacker?.name}'s ${ctx.spirit ? 'Force' : 'Magic'} by ${r.net}</button>`;
     } else {
-      const magicBase = attacker.system.attributes?.magic?.value ?? attacker.system.attributes?.magic?.base ?? 1;   // F5
-      rawDamage  = `${magicBase}M`;
-      damageBase = { power: magicBase, level: 'M', isStun: true };
+      body = 'A tie — neither side gains ground.';
     }
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: attacker }),
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">⚔ ${ctx.name} [Force ${ctx.force}]</div>
+        <div class="sr-roll-meta">${attacker?.name}: ${hits.a} · ${ctx.name}: ${hits.o}— no pools but Karma may be used (SR3 p.176)</div>
+        <div class="sr-roll-result">${body}</div>${buttons ? `<div class="sr-soak-action">${buttons}</div>` : ''}</div>` });
+  }
 
-    const skillInfo = SR3EWard._astralSkillInfo(attacker);
-    let pool = skillInfo.skillDice, tnMod = 0;
-    if (skillInfo.isDefault) {
-      const def = await game.sr3e.SR3EItem.promptDefaultChoice(attacker, {
-        linkedAttr: 'willpower',
-        title:      `Defaulting — ${attacker.name} (attacking ${ward.name})`,
-        message:    `${attacker.name} has no <strong>Sorcery</strong> skill — choose how to default:`,
-      });
-      if (!def) return;
-      pool  = def.pool;
-      tnMod = def.tnMod;
+  /** The destruction test (SR3 p.176): Charisma (a spirit's Force) vs twice the object's original Force; one success. The player's own roll. */
+  static async rollDestroy(p) {
+    const attacker = actorFrom(p.attackerRef);
+    if (!attacker) return;
+    const A = game.sr3e.SR3EActor;
+    const tn = AstralObject.destroyTN(p.originalForce);
+    const pool = AstralObject.attackDice({ charisma: attacker.system.attributes?.charisma?.value ?? 1, spiritForce: p.spirit ? p.attackerRating : 0 });
+    await A.rollThen(attacker, pool, tn, { label: `💀 ${attacker.name} — destroy ${p.name}, Charisma vs ${tn}`,
+      followUp: { kind: 'astralObjectDestroy', ctx: { ...p } } });
+  }
+
+  static async destroyRolled(ctx, res) {
+    const ok = AstralObject.destroyed(res?.successes);
+    const pay = JSON.stringify({ ownerRef: ctx.ownerRef, itemId: ctx.itemId, level: 'D' }).replace(/'/g, '&#39;');
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: actorFrom(ctx.attackerRef) }),
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">💀 ${ctx.name}</div>
+        <div class="sr-roll-result">${res?.successes ?? 0} success${res?.successes === 1 ? '' : 'es'} vs ${AstralObject.destroyTN(ctx.originalForce)} — ${ok ? `${ctx.name} is destroyed (SR3 p.176).` : `${ctx.name} survives.`}</div>
+        ${ok && ctx.kind === 'focus' ? `<div class="sr-soak-action"><button type="button" class="sr3e-focus-strike-btn" data-payload='${pay}'>🔮 Destroy ${ctx.name}'s enchantment</button></div>` : ''}
+        ${ok && ctx.kind === 'ward' ? `<div class="sr-roll-meta">The GM removes the ward(a temporary ward is gone; a permanent one is rendered ineffective against ${actorFrom(ctx.attackerRef)?.name ?? 'the attacker'}).</div>` : ''}</div>` });
+  }
+
+  /** The backlash button: the loser's Magic (or a spirit's Force) goes down by the net successes — banishing's `tempMagicLoss` flag. GM-routed for a spirit. */
+  static async applyBacklash({ attackerRef, net, spirit }) {
+    const a = actorFrom(attackerRef);
+    if (!a) return;
+    if (spirit) {
+      const cur = Number(game.sr3e.SR3ESpiritSummoning._spiritFlag(a, 'force')) || 0;
+      await game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: a.uuid, changes: { 'flags.The2ndChumming3e.force': Math.max(0, cur - net) } });
+    } else {
+      await a.setFlag('The2ndChumming3e', 'tempMagicLoss', (a.getFlag('The2ndChumming3e', 'tempMagicLoss') ?? 0) + net);
     }
-
-    // RAW: the ward's creator is automatically alerted the moment the ward is attacked —
-    // no detection test, posted immediately (before the dice even resolve).
-    const creator = ward.system.creatorActorId ? actorFrom(ward.system.creatorActorId) : null;
-    const whisperTargets = new Set([...game.users.filter(u => u.isGM).map(u => u.id)]);
-    if (creator) for (const u of game.users) if (creator.testUserPermission(u, 'OWNER')) whisperTargets.add(u.id);
-    await ChatMessage.create({
-      speaker: { alias: 'Ward' },
-      whisper: Array.from(whisperTargets),
-      content: `<div class="sr-roll-card"><div class="sr-roll-header">⚠ ${ward.name} attacked!</div>
-        <div style="font-size:12px;padding:4px 0">${attacker.name} is attacking ${ward.name}${creator ? ` (warded by ${creator.name})` : ''}.</div></div>`,
-    });
-
-    await attacker.rollPool(Math.max(1, pool + focusDice), Math.max(2, ward.system.force + tnMod),
-      `⚔ ${attacker.name} attacks ${ward.name}${focusDice ? ` (+${focusDice} die${focusDice === 1 ? '' : 's'}, weapon focus — SR3 p.176)` : ''}`, {
-      isWardAttackRoll: true,
-      wardAttackContext: {
-        wardActorId:      actorRef(ward),
-        attackerActorId:  actorRef(attacker),
-        damageBase,
-        rawDamage,
-      },
-    });
+    ui.notifications.info(`${a.name}: ${spirit ? 'Force' : 'Magic'} −${net}.`);
   }
 
   /** "Ward Resists" button click — rolls the ward's own Force-dice soak. */

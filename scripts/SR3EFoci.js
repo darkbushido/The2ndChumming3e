@@ -19,7 +19,10 @@ export const SR3EFoci = {
       const rating = it.type === 'melee' ? null : game.sr3e.ItemRating?.itemRating(it) ?? null;
       const bonded = it.type === 'melee' ? !!it.system.focusActive : !!it.getFlag(FLAG, 'bonded');
       // A stacked focus (MitS pp.44-45, TODO 425) is several foci on one item; `Foci.readAll` expands it.
-      for (const f of Foci.readAll(it, { bonded, rating })) out.push({ ...f, item: it });
+      const facets = Foci.readAll(it, { bonded, rating });
+      // A stacked focus resists a spell, and is attacked, with its HIGHEST Force (TODO 650, 651).
+      const stackMax = facets.length > 1 ? Foci.highestForce(facets) : undefined;
+      for (const f of facets) out.push({ ...f, ...(stackMax !== undefined ? { stackMax } : {}), item: it });
     }
     return out;
   },
@@ -105,7 +108,7 @@ export const SR3EFoci = {
     for (const a of actors ?? []) {
       for (const f of SR3EFoci.list(a).filter(Foci.targetable)) {
         rows.push({ ref: Foci.targetRef(actorRef(a), f.id), ownerRef: actorRef(a), owner: a, itemId: f.id,
-          name: f.name, force: Foci.currentForce(f) });
+          name: f.name, force: Foci.resistForce(f) });
       }
     }
     return rows;
@@ -134,6 +137,21 @@ export const SR3EFoci = {
     return r;
   },
 
+  /** ⚔ An astral-combat attack on this actor's bonded focus (SR3 p.176, TODO 651). */
+  async attack(actor, itemId) {
+    const focus = SR3EFoci.list(actor).find(f => f.id === itemId);
+    if (!focus || !Foci.targetable(focus)) return ui.notifications.warn('That focus cannot be attacked — it must be bonded and not destroyed.');
+    return game.sr3e.SR3EWard.attackObject({ kind: 'focus', owner: actor, item: focus.item, focus });
+  },
+
+  /** SR3 p.176 (TODO 651): an astral-combat attack's net successes come off the focus's Force — written only when the button is clicked. */
+  async applyReduce(owner, itemId, net) {
+    const f = SR3EFoci.list(owner).find(x => x.id === itemId);
+    const r = Foci.reduced(f, net);
+    await owner.items.get(itemId)?.update({ 'system.focusForceLoss': r.newLoss, 'system.focusHurtAt': game.combat?.round ?? 0 });
+    return r;
+  },
+
   /**
    * "Resists with Force" on a spell cast at a focus (SR3 p.176): the bonder rolls the focus's Force dice against the spell's Force —
    * no wound or sustaining modifier, those are the bonder's, not the object's. The staged result is offered back as a button.
@@ -144,7 +162,7 @@ export const SR3EFoci = {
     if (!hit) { ui.notifications.warn('Focus: not found — it may have been removed.'); return; }
     btn.disabled = true;
     btn.textContent = '⏳ Resisting…';
-    const force = Foci.currentForce(hit.focus);
+    const force = Foci.resistForce(hit.focus);
     await hit.owner.rollPool(AstralObject.dice(force), Math.max(2, Number(p.spellForce) || 2),
       `🔮 ${hit.item.name} resists ${p.spellName ?? 'the spell'} (Force ${force})`, {
         skipWoundMod: true, skipSustainMod: true,
@@ -159,11 +177,12 @@ export const SR3EFoci = {
     const p = JSON.parse(btn.dataset.payload);
     const owner = actorFrom(p.ownerRef);
     if (!owner) return;
-    const before = Foci.currentForce(SR3EFoci.list(owner).find(x => x.id === p.itemId));
-    await SR3EFoci.applyStrike(owner, p.itemId, p.level);
+    const before = Foci.resistForce(SR3EFoci.list(owner).find(x => x.id === p.itemId));
+    if (p.reduce) await SR3EFoci.applyReduce(owner, p.itemId, p.reduce);   // an astral-combat attack's net successes (SR3 p.176, TODO 651)
+    else await SR3EFoci.applyStrike(owner, p.itemId, p.level);
     const name = owner.items.get(p.itemId)?.name ?? 'The focus';
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: owner }),
-      content: `<div class="sr-roll-card"><div class="sr-roll-meta">${esc(AstralObject.note(p.level, before, name))}</div></div>` });
+      content: `<div class="sr-roll-card"><div class="sr-roll-meta">${esc(p.reduce ? AstralObject.reducedNote(p.reduce, before, name) : AstralObject.note(p.level, before, name))}</div></div>` });
   },
 
   /** Focus addiction (MitS pp.45-46): the Magic Test is rolled by the player; a failure offers the Magic Loss check — never rolled for them. */
@@ -196,7 +215,7 @@ export const SR3EFoci = {
           <input type="checkbox" data-action="focusBond" data-item-id="${f.itemId}" data-stack="${f.stack}" ${f.ownBonded ? 'checked' : ''}/> bonded</label>
         <label class="item-cell" title="Activated: a Simple Action (p.190)">
           <input type="checkbox" data-action="focusActive" data-item-id="${f.itemId}" ${f.active ? 'checked' : ''}/> active</label>
-        <span class="item-cell"><i class="fas fa-edit rollable" data-action="itemEdit" data-item-id="${f.itemId}" title="Edit"></i></span>
+        <span class="item-cell">${Foci.targetable(f) ? `<i class="fas fa-bolt rollable" data-action="focusAttack" data-item-id="${f.itemId}" title="Attack this focus in astral combat (SR3 p.176)"></i> ` : ''}<i class="fas fa-edit rollable" data-action="itemEdit" data-item-id="${f.itemId}" title="Edit"></i></span>
       </div>`;
     }).join('') : '<p class="empty-list">No foci.</p>';
     return `<div style="display:flex;align-items:center;gap:16px;margin:1rem 0 6px">

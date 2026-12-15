@@ -4180,6 +4180,22 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     });
   });
 
+  // ⚔ Astral combat against a ward or a focus (SR3 p.176, TODO 651): the destruction test is the attacker's own roll; the backlash is the attacker's (or the GM's) to take.
+  [['sr-object-destroy-btn', 'objdestroy', p => _isDecider(p), 'Only the attacker\'s player (or the GM) rolls this.', p => SR3EWard.rollDestroy(p)],
+    ['sr-object-backlash-btn', 'objbacklash', p => _mineId(p.attackerRef), 'Only the attacker\'s owner (or the GM) takes this.', p => SR3EWard.applyBacklash(p)]].forEach(([cls, key, ok, why, run]) => {
+    html.querySelectorAll(`.${cls}`).forEach((btn, i) => {
+      if (!_checkBtn(btn, mid, key, i)) return;
+      const p = _payload(btn);
+      if (!p || !ok(p)) return _denyBtn(btn, why);
+      btn.addEventListener('click', async event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!_claimBtn(btn, mid, key, i)) return;
+        await run(JSON.parse(btn.dataset.payload));
+      });
+    });
+  });
+
   // 🔌 The Willpower (10) Test to project while jacked in (MitS p.31, TODO 426) — only the player rolls it.
   html.querySelectorAll('.sr-jacked-project-btn').forEach((btn, i) => {
     if (!_checkBtn(btn, mid, 'jackedproj', i)) return;

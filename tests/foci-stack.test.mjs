@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { Foci } from '../scripts/data/foci.mjs';
 import { FociStack } from '../scripts/data/foci-stack.mjs';
+import { AstralObject } from '../scripts/data/astral-object.mjs';
 import { SpiritControl } from '../scripts/data/spirit-control.mjs';
 
 export const name = 'foci-stack';
@@ -70,6 +71,38 @@ export async function run(t) {
   t.ok('a mage cannot try for a nature spirit; a shaman can', !SpiritControl.mayControl('nature', 'Hermetic').ok && SpiritControl.mayControl('nature', 'Shamanic').ok);
   t.ok('an unstated tradition is never refused', SpiritControl.mayControl('nature', '').ok);
 
+  /* ── A stacked focus resists with its HIGHEST Force (the maintainer, TODO 650) ── */
+  const hi = Foci.highestForce(both);
+  t.is('the highest Force of spirit 4 / spell defense 3 is 4', hi, 4);
+  const primary = { ...both[0], stackMax: hi };
+  t.is('it resists a spell with that, not with the primary purpose\'s own Force', Foci.resistForce({ ...both[1], stack: 1, stackMax: hi, force: 3 }), 4);
+  t.is('…less what a spell has taken off it', Foci.resistForce({ ...primary, loss: 1 }), 3);
+  t.is('a destroyed one resists with nothing', Foci.resistForce({ ...primary, destroyed: true }), 0);
+  t.is('a plain focus resists with its own Force', Foci.resistForce({ force: 3, loss: 0 }), 3);
+  t.is('a stacked focus whose primary is the weaker purpose is still a target', Foci.targetable({ ...both[0], force: 1, stackMax: 5, bonded: true, stack: 0 }), true);
+  t.is('a spell\'s Light damage there takes 1 off the stacked maximum', Foci.struck({ ...primary, loss: 0 }, 'L').newLoss, 1);
+  t.is('Deadly there destroys it', Foci.struck({ ...primary, loss: 0 }, 'D').destroyed, true);
+
+  /* ── Attacking an astral object in astral combat (SR3 p.176, TODO 651) ── */
+  t.is('Charisma dice, +1 per 2 of a weapon focus\'s Force (round down)', AstralObject.attackDice({ charisma: 4, weaponFocusForce: 5 }), 6);
+  t.is('a spirit rolls its Force, not Charisma', AstralObject.attackDice({ charisma: 4, spiritForce: 6 }), 6);
+  t.is('never fewer than one die', AstralObject.attackDice({ charisma: 0 }), 1);
+  t.is('the attacker rolls against the object\'s Force', AstralObject.attackTN(5), 5);
+  t.is('the object rolls against the attacker\'s rating', AstralObject.objectTN(4), 4);
+  const win = AstralObject.contest({ attacker: 4, object: 1, force: 3 });
+  t.is('the attacker wins: net 3 off the Force, now 0', `${win.winner}/${win.net}/${win.forceAfter}/${win.zero}`, 'attacker/3/0/true');
+  const part = AstralObject.contest({ attacker: 2, object: 1, force: 4 });
+  t.is('a smaller win leaves Force and no destruction test', `${part.net}/${part.forceAfter}/${part.zero}`, '1/3/false');
+  const lose = AstralObject.contest({ attacker: 1, object: 3, force: 4 });
+  t.is('the object wins: the attacker loses the net, the object keeps its Force', `${lose.winner}/${lose.net}/${lose.forceAfter}`, 'object/2/4');
+  t.is('a tie changes nothing', AstralObject.contest({ attacker: 2, object: 2, force: 4 }).winner, 'tie');
+  t.is('the destruction test is Charisma vs TWICE the original Force', AstralObject.destroyTN(4), 8);
+  t.ok('one success destroys; none does not', AstralObject.destroyed(1) && !AstralObject.destroyed(0));
+  t.is('a Power Focus 3\'s Karma Pool is 5 + 3', AstralObject.focusKarmaPool(5, 3), 8);
+  const f4 = { force: 4, loss: 0, stackMax: undefined };
+  t.is('net successes come off a focus\'s Force, cumulative', JSON.stringify(Foci.reduced({ ...f4, loss: 1 }, 2)), JSON.stringify({ loss: 2, newLoss: 3, zero: false }));
+  t.is('…never below zero, and zero calls for the destruction test', JSON.stringify(Foci.reduced({ ...f4, loss: 3 }, 5)), JSON.stringify({ loss: 1, newLoss: 4, zero: true }));
+
   /* ── Source-level wiring ── */
   const ctl = src('SR3EControl.js'), foci = src('SR3EFoci.js'), actor = src('documents/SR3EActor.js'), ward = src('documents/SR3EWard.js'), sr = src('sr3e.js');
   t.ok('the contest is one opposed pair, kind spirit-control', /rollOpposedPair\('spirit-control'/.test(ctl) && /'spirit-control':\s*\['SR3EControl', 'resolved'\]/.test(actor));
@@ -79,6 +112,10 @@ export async function run(t) {
   t.ok('the Drain Resistance Tests are offered as buttons, not rolled', /sr-drain-btn/.test(ctl) && !/rollPool/.test(ctl));
   t.ok('SR3EControl is on game.sr3e', /SR3EControl, SR3EAstralDomains/.test(sr));
   t.ok('a stacked facet spends its own dice on the item\'s stack', /focusStack/.test(foci) && /async setSpent/.test(foci));
-  t.ok('a weapon focus\'s astral dice are added to the ward attack and said on the card', /Foci\.weaponAstralDice/.test(ward) && /weapon focus — SR3 p\.176/.test(ward));
+  t.ok('an astral object attack is one opposed pair of Charisma against Force, no Sorcery dice', /rollOpposedPair\('astral-object'/.test(ward) && /AstralObject\.attackDice/.test(ward) && !/_astralSkillInfo\(attacker\)/.test(ward) && /'astral-object':\s*\['SR3EWard', 'objectResult'\]/.test(actor));
+  t.ok('the weapon focus\'s astral dice go into the attack', /Foci\.weaponAstralDice/.test(ward) || /weaponFocusForce: focusForce/.test(ward));
+  t.ok('reductions and destruction are buttons — nothing written by the roll', /sr3e-focus-strike-btn/.test(ward) && /sr-assign-damage-btn/.test(ward) && /sr-object-destroy-btn/.test(ward) && /sr-object-backlash-btn/.test(sr));
+  t.ok('a focus can be attacked from the Foci block', /data-action="focusAttack"/.test(foci) && /async attack\(actor, itemId\)/.test(foci));
+  t.ok('a spell at a stacked focus resists with its highest Force', /Foci\.resistForce\(hit\.focus\)/.test(foci) && /stackMax/.test(foci));
   t.ok('the item model declares the stack', /focusStack: new ArrayField/.test(src('data/ItemDataModels.js')));
 }

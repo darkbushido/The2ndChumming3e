@@ -128,6 +128,13 @@ export const Foci = {
   /** The Force it has now: its Force less what a spell took off it (p.176). A destroyed focus has none. */
   currentForce: f => (!f || f.destroyed) ? 0 : Math.max(0, int(f.force) - Math.max(0, int(f.loss))),
 
+  /**
+   * What a stacked focus resists a spell with (TODO 650, the maintainer 2026-12-15): its HIGHEST Force. The primary facet carries
+   * `stackMax` (set by `SR3EFoci.list`); a plain focus has none and resists with its own Force. Less what a spell has taken off it; none once destroyed.
+   */
+  highestForce: facets => Math.max(0, ...(facets ?? []).map(f => int(f?.force))),
+  resistForce: f => (!f || f.destroyed) ? 0 : Math.max(0, int(f.stackMax ?? f.force) - Math.max(0, int(f.loss))),
+
   /** Dice still available this turn: Force less what was spent; an expendable focus is gone once spent. */
   available(f) {
     return f ? Math.max(0, Foci.currentForce(f) - Math.max(0, int(f.spent))) : 0;
@@ -263,12 +270,23 @@ export const Foci = {
    */
   struck(f, level) {
     if (!f) return { destroyed: false, loss: 0, newLoss: 0 };
-    if (level === 'D') return { destroyed: true, loss: Foci.currentForce(f), newLoss: int(f.force) };
+    const top = int(f.stackMax ?? f.force);
+    if (level === 'D') return { destroyed: true, loss: Foci.resistForce(f), newLoss: top };
     if (level === 'L' || level === 'M' || level === 'S') {
-      const loss = Foci.currentForce(f) > 0 ? 1 : 0;
-      return { destroyed: false, loss, newLoss: Math.min(int(f.force), Math.max(0, int(f.loss)) + loss) };
+      const loss = Foci.resistForce(f) > 0 ? 1 : 0;
+      return { destroyed: false, loss, newLoss: Math.min(top, Math.max(0, int(f.loss)) + loss) };
     }
     return { destroyed: false, loss: 0, newLoss: Math.max(0, int(f.loss)) };
+  },
+
+  /**
+   * Net successes of an astral-combat attack on a focus (SR3 p.176, TODO 651): the Force is reduced by that many (cumulative, never below 0).
+   * @returns {{ loss:number, newLoss:number, zero:boolean }} — `zero`: no Force left, so the attacker's destruction test is due.
+   */
+  reduced(f, net) {
+    const top = int(f?.stackMax ?? f?.force), n = Math.max(0, int(net));
+    const newLoss = Math.min(top, Math.max(0, int(f?.loss)) + n);
+    return { loss: newLoss - Math.max(0, int(f?.loss)), newLoss, zero: top - newLoss <= 0 };
   },
 
   /** The foci whose lost Force comes back at the start of this Combat Turn: hit in an EARLIER turn (p.176). */
@@ -284,7 +302,7 @@ export const Foci = {
   },
 
   /** A bonded focus a spell can be cast at (p.176): bonded, with a Force, not already destroyed. Active or not — it is an astral object either way. */
-  targetable: f => !!f && !f.stack && f.bonded && !f.destroyed && Foci.currentForce(f) > 0 && f.kind !== 'weapon',
+  targetable: f => !!f && !f.stack && f.bonded && !f.destroyed && Foci.resistForce(f) > 0 && f.kind !== 'weapon',
 
   /**
    * A weapon focus in astral combat against an astral object (SR3 p.176): "add 1 die to Charisma per 2 points of Force Rating of
