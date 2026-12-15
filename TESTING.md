@@ -4784,3 +4784,30 @@ Setup: a mage (Conjuring 5, Charisma 5, Magic 6, Sorcery, a Combat spell and a M
 - [ ] **Aid Study** for a Manipulation spell with an Earth elemental: the Learn a spell window shows "Aid Study dice" with its Force; roll — the Sorcery pool has them and the spirit cannot help with the same spell again (a second try warns).
 - [ ] **Spell Sustaining**: sustain a spell, then Services → Spell Sustaining: the spell row shows "held by …", no TN cost; the card states Combat Turns (Force) or, bound, days and 1 Force a day. **Remote Service**: the spirit shows "on a Remote Service", its other services forfeited, still counted toward Charisma. **Hand over**: it obeys the chosen character. **Physical**: a card only.
 - [ ] A spirit with 0 services left still opens Services with a warning; none of the services deletes the spirit.
+
+## 159. 🪨 Fling and Clout against a vehicle (TODO 416 — SR3 pp.149-150, 197; the maintainer's ruling 2026-12-15; reload all clients)
+Setup: a mage with Fling and Clout; a car with Body 3 Armor 2, and a second with Armor 8.
+- [ ] Fling at the Armor 2 car with a heavy object: the button reads the object's Power halved and the Level one down (note "Vehicle: Power halved, Level down one"). Resist Damage uses Armor 2 in full, dice = the car's Body, no Impact halving.
+- [ ] Fling at the Armor 8 car: the "no effect" warning appears and the soak card says hardened armour deflects it.
+- [ ] A Light Fling on the car: "no effect — a Light spell drops below Light", no button.
+- [ ] Clout at the car: the same reductions; the damage card reads **Physical** (never Stun) and Assign Damage lands on the car's one damage track.
+- [ ] Clout at a person still does Stun on Impact armour; Fling at a person is unchanged.
+- [ ] A car with a jumped-in rigger (Control Pool left): the dodge is offered first, then the soak.
+
+## 160. 🛡 A mana spell against a ward (TODO 408 — SR3 p.176; reload all clients)
+Setup: a mage casts a ward (Force 5) and places it; a second mage with Manabolt and Stunbolt (mana) and Powerbolt (physical). The focus half of the TODO is not built (see the leftover filed in TODO.md) — don't test it.
+- [ ] Manabolt at the ward token: after the cast, the card offers **Resists with Force 5 (SR3 p.176)** — never a Resist Spell button on an attribute.
+- [ ] Click it (the ward's owner or the GM): the roll is the ward's Force dice against the **spell's Force**, and the card reads Light/Moderate/Serious → "Force −1 … recovers in one Combat Turn", with an Assign button that takes 1 box (Force 5 → 4).
+- [ ] A Deadly result: "destroyed", the Assign button takes the whole remaining Force, and the "destroyed" card follows.
+- [ ] Every damage resisted away: "holds — no damage gets through".
+- [ ] The ward's creator, from the far side of the map, adds Spell Defense dice first: the successes drop before the Resist button is offered.
+- [ ] Clear the ward's Damage by hand after a Combat Turn with no further hits — Force comes back.
+- [ ] Powerbolt (physical) at the ward is unchanged.
+
+## 161. 🎲 Magic Loss checks, offered and never rolled for you (TODO 236 — SR3 pp.160, 163, 176; MitS p.30; reload all clients)
+Setup: an Awakened player character (Magic 4) and a monthly-Body drug that reaches Body 1; a spirit to banish.
+- [ ] Banish a spirit and lose by enough that effective Magic reaches 0: the card shows the text and a **🎲 Magic Loss check — disrupted in astral combat (SR3 p.176)** button. Only that player (or the GM) can click it; it rolls 2D6 against Magic and a 2 always loses a point; a loss opens the Lose-a-Magic-point dialog.
+- [ ] Drug monthly test failed with Body already 1: the card offers **drug abuse (SR3 p.160; M&M p.109)**, only for an Awakened actor.
+- [ ] Magic tab → 🎲 Magic Loss check…: pick *straying from the totem's path*, *drug abuse*, *stimpatch overuse* or *astral disruption* — a card is posted with the note and the button; nothing is rolled by the dialog.
+- [ ] The same card posted for a Magic 0 actor is refused with "no Magic to lose".
+- [ ] Clicking the button twice (or on the second client) rolls once.

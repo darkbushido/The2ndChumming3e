@@ -3319,8 +3319,9 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     });
   });
 
-  // 🔮 A sworn member who left or was expelled checks for Magic loss (MitS p.62, SR3 p.160) — the player's roll.
-  html.querySelectorAll('.sr-group-magicloss-btn').forEach((btn, i) => {
+  // 🔮 A Magic Loss check, offered by a card (SR3 p.160): a sworn member who left (MitS p.62), drug abuse, astral disruption
+  // (p.176), straying from the totem's path (TODO 236) — always the player's own roll, never rolled for them.
+  html.querySelectorAll('.sr-group-magicloss-btn, .sr-magicloss-btn').forEach((btn, i) => {
     if (!_checkBtn(btn, mid, 'grouploss', i)) return;
     const p = _payload(btn);
     if (!_isDecider(p)) return _denyBtn(btn, 'Only this character\'s player (or the GM) rolls the check.');
@@ -3334,7 +3335,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       const roll = await new Roll('2d6').evaluate();
       const lost = MagicLoss.lost(roll.total, magic);
       await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }),
-        flavor: `Magic loss check: 2D6 ${roll.total} vs Magic ${magic} — ${lost ? 'a point is lost (take a geas or not on the Magic tab\'s dialog)' : 'no loss'}` });
+        flavor: `Magic loss check${MagicLoss.trigger(p.reason) ? ` (${MagicLoss.trigger(p.reason).label}, ${MagicLoss.trigger(p.reason).page})` : ''}: 2D6 ${roll.total} vs Magic ${magic} — ${lost ? 'a point is lost (take a geas or not on the Magic tab\'s dialog)' : 'no loss'}` });
       if (lost) await SR3EInitiation.losePoint(actor);
     });
   });

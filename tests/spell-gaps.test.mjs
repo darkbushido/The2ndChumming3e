@@ -111,6 +111,14 @@ export async function run(t) {
     : { damage: { ...d, power: Math.floor(d.power / 2), level: { D: 'S', S: 'M', M: 'L' }[d.level] }, noEffect: false };
   eq('Power halved (round down), Level down one, the track kept',
     VehicleSpell.elementalHit({ power: 7, level: 'S', isStun: false }, toVehicle), { damage: { power: 3, level: 'M', isStun: false }, noEffect: false });
+  // ── p.197 / p.150: Fling and Clout take the same path (TODO 416, the maintainer's ruling 2026-12-15) ──
+  eq('Clout\'s Stun lands on a vehicle as Physical',
+    VehicleSpell.elementalHit({ power: 6, level: 'S', isStun: true }, toVehicle).damage, { power: 3, level: 'M', isStun: false });
+  eq('Fling at a vehicle takes the weapon path', VehicleSpell.takesWeaponPath({ isFling: true, targetType: 'vehicle' }), true);
+  eq('Clout at a vehicle takes the weapon path', VehicleSpell.takesWeaponPath({ isClout: true, targetType: 'vehicle' }), true);
+  eq('an elemental spell at a vehicle still does', VehicleSpell.takesWeaponPath({ isElemental: true, targetType: 'vehicle' }), true);
+  eq('Fling at a person does not', VehicleSpell.takesWeaponPath({ isFling: true, targetType: 'character' }), false);
+  eq('a combat spell at a vehicle does not (its own path)', VehicleSpell.takesWeaponPath({ isCombatSpell: true, targetType: 'vehicle' }), false);
   eq('a Light spell has no effect', VehicleSpell.elementalHit({ power: 6, level: 'L' }, toVehicle).noEffect, true);
   eq('a vehicle keeps its full Armor', VehicleSpell.halvesImpact('vehicle'), false);
   eq('a person\'s Impact armour is still halved', VehicleSpell.halvesImpact('npc'), true);
@@ -121,7 +129,7 @@ export async function run(t) {
   eq('area targeting keeps vehicles', /_actorsInRadius\(center, radiusM, _caster\) \{[\s\S]{0,400}a\.type === 'vehicle'/.test(itemSrc), false);
   eq('both area paths go through reach()', (itemSrc.match(/targetActors = reach\(/g) ?? []).length, 2);
   eq('the cast card prints the area notes', /sc\.areaNotes \?\? \[\]/.test(actorSrc), true);
-  eq('an elemental hit on a vehicle takes the weapon path', /VehicleSpell\.elementalHit\(sc\.damageBase, \(d, o\) => SR3EItem\.vehicleTargetDamage\(d, o\)\)/.test(actorSrc), true);
+  eq('an elemental hit on a vehicle takes the weapon path', /VehicleSpell\.takesWeaponPath\(\{ \.\.\.sc, targetType: tActor\.type \}\)\) \{\s+const hit = VehicleSpell\.elementalHit\(sc\.damageBase, \(d, o\) => SR3EItem\.vehicleTargetDamage\(d, o\)\)/.test(actorSrc), true);
   eq('the soak card asks before halving Impact', /VehicleSpell\.halvesImpact\(this\.type\)/.test(actorSrc), true);
   eq('a combat spell on a person still gets a Resistance Test', VehicleSpell.damages({ targetType: 'character', isCombatSpell: true }), false);
   eq('a Power Bolt past the armour is silent', VehicleSpell.warnings({ spellType: 'Physical', force: 6, armor: 2 }), []);

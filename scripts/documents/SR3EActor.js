@@ -50,6 +50,8 @@ import { AdeptLevels } from '../data/adept-levels.mjs';
 import { ExtraDamage } from '../data/extra-damage.mjs';
 import { ShockStun, STUN_TN, STUN_STATUS, STUN_PAGE } from '../data/shock-stun.mjs';
 import { actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
+import { MagicLoss } from '../data/magic-loss.mjs';
+import { AstralObject } from '../data/astral-object.mjs';
 import { NpcCorner } from '../data/npc-corner.mjs';
 import { DumpShock } from '../data/dump-shock.mjs';
 import { IcDamage } from '../data/ic-damage.mjs';
@@ -4402,14 +4404,19 @@ _prepareCharacter(sys, attr) {
         while (remaining >= 2 && idx >= 0) { remaining -= 2; idx--; }
 
         if (idx < 0) {
-          stagingHtml = '<div class="sr-staging-result sr-soak-blocked">🛡 Ward holds — attacker bounced back! (Must win another contest to try again.)</div>';
+          stagingHtml = wsc.astralSpell
+            ? `<div class="sr-staging-result sr-soak-blocked">🛡 ${AstralObject.note(null, ward?.system?.force, ward?.name ?? 'Ward')}</div>`
+            : '<div class="sr-staging-result sr-soak-blocked">🛡 Ward holds — attacker bounced back! (Must win another contest to try again.)</div>';
         } else {
           const finalLevel = STAGES[idx];
-          const wardBoxes  = ({ L: 1, M: 3, S: 6, D: 10 })[finalLevel] ?? 1;
+          // A SPELL at an astral object (p.176): Deadly destroys it, L/M/S take one Force — not the L/M/S/D box table.
+          const wardOut    = wsc.astralSpell ? AstralObject.outcome(finalLevel, ward?.system?.force) : null;
+          const wardBoxes  = wardOut ? wardOut.forceLoss : (({ L: 1, M: 3, S: 6, D: 10 })[finalLevel] ?? 1);
           const wardName   = ward?.name ?? 'Ward';
           stagingHtml = `
             <div class="sr-staging-result">
               🛡 ${successes} soak hit${successes !== 1 ? 's' : ''} — damage staged down to <strong>${wsc.stagedPower}${finalLevel}</strong>.
+              ${wardOut ? `<br>${AstralObject.note(finalLevel, ward?.system?.force, wardName)}` : ''}
             </div>`;
           const assignPayload = JSON.stringify({ wardActorId: wsc.wardActorId, boxes: wardBoxes }).replace(/'/g, '&#39;');
           postRollHtml += `
@@ -6170,7 +6177,8 @@ _prepareCharacter(sys, attr) {
       outcomeHtml = `<div class="sr-staging-result" style="color:var(--sr-red)">
         🌀 <strong>${spiritName}</strong> wins by ${magicLost} — ${banisherName}'s effective Magic reduced by ${magicLost} for this combat (now ${Math.max(0, bc.effectiveMagic - magicLost)}).
         ${Math.max(0, bc.effectiveMagic - magicLost) === 0
-          ? `<br><strong>⚠ Magic reached 0 — ${banisherName} takes Deadly Stun damage, passes out. Spirit goes free. Check for Magic Loss!</strong>`
+          ? `<br><strong>⚠ Magic reached 0 — ${banisherName} takes Deadly Stun damage, passes out. Spirit goes free. Disrupted in astral combat: check for Magic Loss (SR3 p.176).</strong>
+             ${banisher ? MagicLoss.buttonHtml('disruption', actorRef(banisher)) : ''}`
           : ''}
       </div>
       <div style="font-size:11px;color:var(--sr-muted);margin-top:4px">
@@ -12383,6 +12391,27 @@ _prepareCharacter(sys, attr) {
         targetName: tActor.name, spellName: sc.spellName ?? 'The spell', successes: attackSuccesses, nonLiving: true })}${
         tActor.type === 'vehicle' && !VehicleSpell.affects(sc.spellType) ? ' — ⚠ mana spells do not affect vehicles (SR3 p.150)' : ''}`);
     }
+    /* ── A mana spell on an astral barrier or focus · SR3 p.176 (TODO 408) ──────────────────────────
+     * The object resists with its FORCE, not an attribute it lacks: the ward's own Resist button, its Force
+     * against the spell's Force. Its creator's Spell Defense dice have already cut the successes. */
+    if (AstralObject.resistsWithForce({ targetType: tActor.type, spellType: sc.spellType, isCombatSpell: sc.isCombatSpell })) {
+      const staged = SR3EItem.stageDamage(sc.damageBase, attackSuccesses);
+      const payload = JSON.stringify({
+        wardActorId:     actorRef(tActor),
+        attackerActorId: sc.attackerActorId,
+        stagedPower:     staged.power,
+        stagedLevel:     staged.level,
+        astralSpell:     true,
+        spellForce:      sc.force,
+        spellName:       sc.spellName ?? 'Spell',
+      }).replace(/'/g, '&#39;');
+      return `
+      <div class="sr-soak-action">
+        <button class="sr3e-ward-resist-btn" data-payload='${payload}'>
+          🛡 ${tActor.name}: Resists with Force ${tActor.system.force ?? 0} (SR3 p.176)
+        </button>
+      </div>`;
+    }
     if (WillingTarget.resolvesUnresisted(sc, targetId)) {
       if (sc.isDetection) return SR3EActor._detectionLine(tActor.name, attackSuccesses);
       return SR3EActor._unresistedLine(sc, tActor, attackSuccesses, `🤝 ${WillingTarget.effectLine({
@@ -12412,7 +12441,7 @@ _prepareCharacter(sys, attr) {
        * vehicle path — Power halved, Level down one — before anything is staged. Armor, its hardened
        * deflection and the Damage Resistance Test are the soak card's, as for any weapon (p.149). */
       let base = sc.damageBase, vehicleNote = '';
-      if (sc.isElemental && tActor.type === 'vehicle') {
+      if (VehicleSpell.takesWeaponPath({ ...sc, targetType: tActor.type })) {
         const hit = VehicleSpell.elementalHit(sc.damageBase, (d, o) => SR3EItem.vehicleTargetDamage(d, o));
         if (hit.noEffect) return `
       <div class="sr-soak-result">🚗 ${tActor.name}: no effect — a Light spell drops below Light against a vehicle (SR3 p.150)</div>`;

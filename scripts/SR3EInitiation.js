@@ -10,6 +10,7 @@ import { MagicGroups } from './data/magic-group.mjs';
 import { Centering, NOTES, knows } from './data/metamagic.mjs';
 import { SR3EMagicGroups, groupList, recordBreach } from './SR3EMagicGroups.js';
 import { actorRef } from './data/actor-ref.mjs';
+import { MagicLoss } from './data/magic-loss.mjs';
 import { AdeptGeasa } from './data/adept-geasa.mjs';
 import { GeasSurrender } from './data/geas-surrender.mjs';
 import { MagicalPower } from './data/magical-power.mjs';
@@ -152,6 +153,7 @@ export const SR3EInitiation = {
           <div style="font-size:11px;color:var(--sr-muted);text-transform:uppercase;letter-spacing:0.05em;flex:1">Initiation · Geasa · Metamagic <span title="Magic in the Shadows pp.30-34, 57-79">(MitS)</span></div>
           <button type="button" data-sr-init="initiate" title="Initiate to grade ${next}: Good Karma ${Initiation.cost(next)} alone, ${Initiation.cost(next, { ordeal: true })} with an ordeal, ${Initiation.cost(next, { group: true })} in a group, ${Initiation.cost(next, { group: true, ordeal: true })} in a group with an ordeal (MitS p.58)">✦ Initiate to grade ${next}…</button>
           <button type="button" data-sr-init="tests" title="Meditation ordeal, astral quest preparation, astral signature and learning a technique — rolled (MitS pp.58-61, 69-70)">🎲 Initiation tests…</button>
+          <button type="button" data-sr-init="magicLossCheck" title="Offer a Magic Loss check for drug abuse, stimpatch overuse, straying from the totem's path or astral disruption (SR3 p.160, p.163, p.176; MitS p.30) — a card with the player's own roll">🎲 Magic Loss check…</button>
           <button type="button" data-sr-init="loseMagicPoint" title="Lose a point of Magic, and take a geas to keep working as if you still had it (MitS p.31, p.33)">⬇ Lose a Magic point…</button>
         </div>
         <div style="font-size:12px;margin-bottom:4px">Geasa ${held} / ${wil} (unaugmented Willpower)
@@ -235,6 +237,7 @@ export const SR3EInitiation = {
     const on = (sel, fn) => root.querySelectorAll(sel).forEach(el => el.addEventListener('click', ev => { ev.preventDefault(); fn(el); }));
     on('[data-sr-init="initiate"]', () => SR3EInitiation.initiate(actor));
     on('[data-sr-init="tests"]', () => SR3EInitiationTests.open(actor));
+    on('[data-sr-init="magicLossCheck"]', () => SR3EInitiation.offerMagicLossCheck(actor));
     on('[data-sr-init="loseMagicPoint"]', () => SR3EInitiation.losePoint(actor));
     on('[data-sr-init="addBreach"]', el => SR3EInitiation.addBreach(actor, el.dataset.groupId));
     on('[data-sr-init="removeBreach"]', el => SR3EInitiation.removeBreach(actor, el.dataset.breachId));
@@ -408,6 +411,30 @@ export const SR3EInitiation = {
     const known = [...(actor.system.metamagic ?? [])];
     known.splice(i, 1);
     await actor.update({ 'system.metamagic': known });
+  },
+
+  /** Offer a Magic Loss check as a card (TODO 236): the cause is picked, the roll stays the player's (SR3 p.160). */
+  async offerMagicLossCheck(actor) {
+    if (!MagicLoss.checkable(actor.system.attributes?.magic?.base)) { ui.notifications.warn(`${actor.name} has no Magic to lose.`); return; }
+    const keys = ['stimulants', 'stimpatch', 'totem', 'disruption'];
+    let key = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `${actor.name} — Magic Loss check` },
+      content: `<p style="font-size:12px">What calls for it? A card is posted with the check as a button — the player rolls it, nothing is rolled here.</p>
+        <select id="ml-key" style="width:100%">${keys.map(k => `<option value="${k}">${esc(MagicLoss.trigger(k).label)} — ${esc(MagicLoss.trigger(k).page)}</option>`).join('')}</select>`,
+      buttons: [
+        { label: 'Post the card', action: 'ok', default: true, callback: (_e, _b, d) => { key = d.element.querySelector('#ml-key')?.value; } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+    });
+    if (!key) return;
+    const t = MagicLoss.trigger(key);
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">🔮 ${esc(actor.name)}: ${esc(t.label)}</div>
+        <div class="sr-heal-line">${esc(t.note)}</div>${MagicLoss.buttonHtml(key, actorRef(actor), esc)}</div>`,
+      style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+    });
   },
 
   /** A point of Magic is lost: the base drops one, and a geas may be taken for it (MitS p.31-33). */

@@ -1,4 +1,5 @@
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
+import { AstralObject } from '../data/astral-object.mjs';
 /**
  * SR3EWard — Wards (astral barriers, SR3 Core p.174 / MitS p.88-89).
  *
@@ -264,12 +265,17 @@ export class SR3EWard {
     btn.textContent = '⏳ Resisting…';
 
     const attackerMagic = attacker?.system?.attributes?.magic?.value ?? attacker?.system?.attributes?.magic?.base ?? 1;   // F5: effective first
-    await ward.rollPool(Math.max(1, ward.system.force), Math.max(2, attackerMagic), `🛡 ${ward.name} Resists`, {
+    // A spell at the ward (SR3 p.176, TODO 408): the Damage Resistance Test is the ward's Force against the SPELL's
+    // Force; the ward's creator's Spell Defense dice already came off the successes.
+    const vsSpell = p.astralSpell === true;
+    await ward.rollPool(AstralObject.dice(ward.system.force), Math.max(2, vsSpell ? (Number(p.spellForce) || 2) : attackerMagic),
+      `🛡 ${ward.name} Resists${vsSpell ? ` ${p.spellName ?? 'the spell'}` : ''}`, {
       isWardSoakRoll: true,
       wardSoakContext: {
         wardActorId:  actorRef(ward),
         stagedPower:  p.stagedPower,
         stagedLevel:  p.stagedLevel,
+        astralSpell:  vsSpell || undefined,
       },
     });
   }

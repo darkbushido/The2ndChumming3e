@@ -8445,7 +8445,7 @@ Triaged against the code on 2026-12-08. **Built since 0.6.1:** the Object Resist
 limited spells (#223), willing targets (#191), touch-range spells, the missing spirit types, black IC (#128/#120),
 tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality Codes, Concealability searches,
 rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
-time [#229](#229), detection range [#230](#230), Magic Loss [#236](TODO.md#236), spells on vehicles [#238](#238), chunky-salsa
+time [#229](#229), detection range [#230](#230), Magic Loss [#236](#236), spells on vehicles [#238](#238), chunky-salsa
 walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](#369) foci and conjuring, [#370](#370)
 spellcasting, [#371](#371) astral and nature spirits, [#372](#372) Matrix, [#373](#373) combat, [#374](#374) street.
 Source list: `audit/rules-check-0.6.1.md`.
@@ -9281,6 +9281,17 @@ filled as `integral` mods in the packs and by the 0.9.0 migration, the text left
 [#276](#276)'s open list:** compatibility by weapon class (revolvers no silencer, hold-outs …, SR3 pp.276-277), the internal
 smartgun's price (p.282) and combo imaging scopes' (p.280), imaging scope with a smartlink (p.280), and the printed bracketed RC
 (folding stock, integral tripod), which is still the fire dialog's tick.
+
+## 236. ✅ Magic Loss checks for the other triggers (`8a503477`) — **found in the 0.7.0 rules check, 2026-10-19**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic, adepts
+
+The Magic Loss check itself is right (2D6 at or under Magic, a 2 always loses — SR3 p.160, `MagicLoss.lost`), but
+only the healing flow (a Deadly wound, an Awakened patient treated without the +2) calls for it. The book also calls
+for it on **drug abuse**, **disruption in astral combat** (SR3 p.175, "must immediately check for Magic Loss"),
+and **straying from a totem's path** (rules check `magic/physical-adepts.md#15`). Today the banishing card and the
+drug text only say "check for Magic Loss". Wanted: each of those offers the check as a button, never rolled for the
+player.
 
 ## 237. ✅ One primary drone, and firing only from it (f50c5cd3) — **found in the 0.7.0 rules check, 2026-10-19**
 
@@ -11354,7 +11365,7 @@ the Damage Level for grenades; the Power halving rests on p.150, which treats hi
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
 
-**Built on branch `claude/serene-swirles-4280fa`, three commits.** (1) **Foci as items** — gear with a kind, Force, what it serves, active and spent dice; bonded + active foci offer their dice at the Sorcery cast, the Drain roll and the summon, a power focus counts as Magic for Drain Stun/Physical and the spirit ceiling, a sustaining focus is checked on the focus tick; Magic-tab Foci block (SR3 pp.189-191, p.305). `scripts/data/foci.mjs`, `scripts/SR3EFoci.js`, TESTING §155. (2) **Ritual sorcery** — the team, Ritual Pool, material link, Linking/Sending/Sorcery Tests, withdrawing, per-member Drain (MitS pp.34-38, p.169). `scripts/data/ritual-sorcery.mjs`, `scripts/SR3ERitual.js`, TESTING §156. (3) **Conjuring extras** — the five elemental services, library, circle, lodge and materials (SR3 pp.166-167, 184-188; MitS p.169). `scripts/data/conjuring-extras.mjs`, `scripts/SR3EConjuring.js`, TESTING §157. Leftovers: [#419](TODO.md#419)–[#422](TODO.md#422).
+**Built on branch `claude/serene-swirles-4280fa`, three commits.** (1) **Foci as items** — gear with a kind, Force, what it serves, active and spent dice; bonded + active foci offer their dice at the Sorcery cast, the Drain roll and the summon, a power focus counts as Magic for Drain Stun/Physical and the spirit ceiling, a sustaining focus is checked on the focus tick; Magic-tab Foci block (SR3 pp.189-191, p.305). `scripts/data/foci.mjs`, `scripts/SR3EFoci.js`, TESTING §156. (2) **Ritual sorcery** — the team, Ritual Pool, material link, Linking/Sending/Sorcery Tests, withdrawing, per-member Drain (MitS pp.34-38, p.169). `scripts/data/ritual-sorcery.mjs`, `scripts/SR3ERitual.js`, TESTING §157. (3) **Conjuring extras** — the five elemental services, library, circle, lodge and materials (SR3 pp.166-167, 184-188; MitS p.169). `scripts/data/conjuring-extras.mjs`, `scripts/SR3EConjuring.js`, TESTING §158. Leftovers: [#419](TODO.md#419)–[#422](TODO.md#422).
 
 ## 370. Spellcasting gaps — remainder of [#176](#176) (provisional number) — ✅ closed on branch `claude/wonderful-mendeleev-cb1308`
 
@@ -11573,6 +11584,14 @@ one against weapons — which applies to an elemental is the maintainer's call.
 **Ruling (the maintainer, 2026-12-14):** an elemental spell against a vehicle takes the **weapon path in full** —
 Damage Level down one, Power halved, no effect at or under Armor, **and** the vehicle's Damage Resistance Test (p.149).
 
+## 408. ✅ A mana spell on an astral barrier is resisted with its Force (`8a503477`) (provisional number) — found building [#386](#386) — **filed 2026-12-14**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**SR3 p.176:** the object resists with its Force; Deadly destroys it, L/M/S take 1 Force, recovered after an undamaged Combat Turn. A
+ward targeted by a spell today gets the ordinary Resist card on an attribute it does not have. A focus cannot be targeted at all, so
+its bonder cannot defend it either; circles and lodges are not modelled as barriers (MitS p.83 warnings read wards only).
+
 ## 411. The Sling Shot rolls Throwing Weapons; the book lists it with the projectile weapons (provisional number) — **found in TODO 363** ✅ `4695bdfa`
 
 **Group:** 📕 Rules not implemented · **Systems:** ranged, gear
@@ -11604,6 +11623,17 @@ grenades and rockets alike.
 damage as (STR Min + 2)L Stun and cost as 5¥ × STR Min, and `0032` is the real Strength 2 sling (4L, 10¥). `rawdata`
 calls it "for 1 STR" but carries "1+" for every sling. The sling's range uses the thrower's Strength, so only the
 listed minimum is wrong. A pack fix needs a world migration too.
+
+## 416. ✅ Fling and Clout against a vehicle are reduced (`8a503477`) (provisional number) — **found in TODO 407**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
+
+Both are ranged attacks (SR3 p.197) and go down the dodge and soak path with their full code against a vehicle; p.149 halves a
+weapon's Power and drops its Level there, and Clout does Stun, which a vehicle has no track for. Neither page says how p.150 applies
+to them. The maintainer's ruling.
+
+**Ruling (the maintainer, 2026-12-15):** both take the **elemental path** against a vehicle — Power halved, Damage Level
+down one, the vehicle's resistance test; Clout's Stun lands on the vehicle's one damage track as Physical.
 
 ## 418. ✅ 2466f1d2 Bonded power foci feed a magician adept's Magical Skill Magic — remainder of [#397](#397) — **filed 2026-12-15**
 
