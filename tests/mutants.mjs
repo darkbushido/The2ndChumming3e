@@ -134,6 +134,7 @@ const APDSM = { module: '../scripts/data/apds.mjs', klass: 'Apds' };
 const MAGICLOSS = { module: '../scripts/data/magic-loss.mjs', klass: 'MagicLoss' };
 const ADEPTLEVELS = { module: '../scripts/data/adept-levels.mjs', klass: 'AdeptLevels' };
 const INITASTRAL = { module: '../scripts/data/initiate-astral.mjs', klass: 'InitiateAstral' };
+const FOCI = { module: '../scripts/data/foci.mjs', klass: 'Foci' };
 const INITTESTS = { module: '../scripts/data/initiation-tests.mjs', klass: 'InitiationTests' };
 const INITIATION = { module: '../scripts/data/initiation.mjs', klass: 'Initiation' };
 const GEASA = { module: '../scripts/data/geasa.mjs', klass: 'Geasa' };
@@ -7084,6 +7085,71 @@ export const MUTANTS = [
       return ['karma', 'totalKarma', 'karmaPool'].filter(k => Number(a[k]) > 0)
         .map(key => ({ key, from: sys[key], to: sys[key] - a[key], delta: -a[key] }));
     },
+  },
+
+  /* ── Foci as items · SR3 pp.189-191 (TODO 369) ───────────────────────────────────────────────── */
+  {
+    id:     'foci-idle-focus-adds-dice',
+    suite:  'foci',
+    ...FOCI, method: 'working',
+    was:    'a focus that was not bonded or not activated still added its dice; SR3 p.189-190: bonded, then activated',
+    impl:   f => !!f,
+  },
+  {
+    id:     'foci-specific-covers-any-spell',
+    suite:  'foci',
+    ...FOCI, method: 'spellMatches',
+    was:    'a Specific Spell Focus that helped every spell; p.190: one spell chosen at purchase',
+    impl:   () => true,
+  },
+  {
+    id:     'foci-category-covers-any-category',
+    suite:  'foci',
+    ...FOCI, method: 'categoryCovers',
+    was:    'a Spell Category Focus that helped spells of any category; p.190: one category',
+    impl:   () => true,
+  },
+  {
+    id:     'foci-power-focus-counts-when-idle',
+    suite:  'foci',
+    ...FOCI, method: 'powerMagic',
+    was:    'a power focus adding its Force to Magic while unbonded or switched off; p.190',
+    impl:   foci => (foci ?? []).filter(f => f?.kind === 'power').reduce((s, f) => s + f.force, 0),
+  },
+  {
+    id:     'foci-spirit-ceiling-ignores-power-focus',
+    suite:  'foci',
+    ...FOCI, method: 'maxSpiritForce',
+    was:    'the spirit Force ceiling left at twice the bare Magic; p.190: a power focus raises Magic for it',
+    impl:   magic => 2 * magic,
+  },
+  {
+    id:     'foci-sustaining-holds-any-force',
+    suite:  'foci',
+    ...FOCI, method: 'sustainCheck',
+    was:    'a sustaining focus holding a spell above its own Force; p.190: its Force or lower',
+    impl:   () => ({ ok: true, focus: null, reasons: [] }),
+  },
+  {
+    id:     'foci-expendable-refreshes',
+    suite:  'foci',
+    ...FOCI, method: 'toRefresh',
+    was:    'an expendable focus whose dice came back next turn; p.190: used once, the focus is consumed',
+    impl:   foci => (foci ?? []).filter(f => f && f.spent > 0).map(f => f.id),
+  },
+  {
+    id:     'foci-weapon-price-forgets-reach',
+    suite:  'foci',
+    ...FOCI, method: 'price',
+    was:    'a weapon focus priced without its Reach; p.305: [(Reach+1) × 100,000¥] + Force × 90,000¥',
+    impl:   (kind, force) => ({ nuyen: 100000 + 90000 * force, avail: '8/72 hrs', index: 2, legality: force >= 3 ? `${8 - force}P-T` : 'Legal' }),
+  },
+  {
+    id:     'foci-active-limit-ignores-intelligence',
+    suite:  'foci',
+    ...FOCI, method: 'activeLimit',
+    was:    'the number of active foci not limited by Intelligence; p.190',
+    impl:   () => 99,
   },
 
 ];

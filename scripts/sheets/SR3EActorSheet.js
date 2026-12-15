@@ -17,6 +17,7 @@ import { ThrownWeapons } from '../data/thrown-weapons.mjs';
 import { BookPage } from '../data/book-page.mjs';
 import { CyberWeapons } from '../data/cyber-weapons.mjs';
 import { SR3ESpellLearning } from '../SR3ESpellLearning.js';
+import { SR3EFoci } from '../SR3EFoci.js';
 import { GmOnlyFields } from '../data/gm-only-fields.mjs';
 import { Funds } from '../data/funds.mjs';
 import { CombatPool } from '../data/combat-pool.mjs';
@@ -122,6 +123,9 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         refreshKarmaPool:  SR3EActorSheet._onRefreshKarmaPool,
         undoKarmaSpend:    SR3EActorSheet._onUndoKarmaSpend,
         rollAstralCombat:  SR3EActorSheet._onRollAstralCombat,
+        focusAdd:          SR3EActorSheet._onFocusAdd,
+        focusBond:         SR3EActorSheet._onFocusBond,
+        focusActive:       SR3EActorSheet._onFocusActive,
         toggleFocus:       SR3EActorSheet._onToggleFocus,
         toggleFocusActive: SR3EActorSheet._onToggleFocusActive,
         rollAssensing:     SR3EActorSheet._onRollAssensing,
@@ -3294,6 +3298,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         <button type="button" class="btn-add" data-action="spellDefense" title="Declare Spell Defense and who it protects — SR3 p.183">🛡 Spell Defense</button>
       </div>
       ${this._sustainedBlock(actor)}
+      ${SR3EFoci.blockHtml(actor)}
       ` : ''}
       ${!isSorcerer ? `
       <h3 class="section-hdr" style="margin-top:1.2rem">Conjuring</h3>
@@ -4479,6 +4484,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
               target: el.querySelector('#sus-target')?.value?.trim() ?? '',
               focus:  !!el.querySelector('#sus-focus')?.checked,
             };
+            if (entry.focus) SR3EFoci.warnSustain(this.actor, entry);
           } },
         { label: 'Cancel', action: 'cancel' },
       ],
@@ -4493,6 +4499,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
 
   /** Focus tick — a focus-held spell costs no TN. */
   static async _onSustainFocus(_ev, target) {
+    if (target.checked) {
+      const e = (this.actor.system.sustainedSpells ?? []).find(x => x.id === target.dataset.sustainId);
+      if (e) SR3EFoci.warnSustain(this.actor, e);
+    }
     await this.actor.setSustainedFocus(target.dataset.sustainId, !!target.checked);
   }
 
@@ -4689,6 +4699,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const current = item.system.isFocus ?? false;
     await item.update({ 'system.isFocus': !current, 'system.focusActive': false });
   }
+
+  /* Foci on the Magic tab · TODO 369, SR3 pp.189-191 */
+  static async _onFocusAdd() { await SR3EFoci.add(this.actor); }
+  static async _onFocusBond(_ev, target) { await SR3EFoci.setBonded(this.actor, target.dataset.itemId, !!target.checked); }
+  static async _onFocusActive(_ev, target) { await SR3EFoci.setActive(this.actor, target.dataset.itemId, !!target.checked); }
 
   static async _onToggleFocusActive(_ev, target) {
     const itemId = target.dataset.itemId;

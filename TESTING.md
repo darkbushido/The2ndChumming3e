@@ -4737,3 +4737,17 @@ Setup: a mage with Powerbolt (Physical), Manaball and Powerball (area), Flamethr
 - [ ] A person hit by the same spells still resists with Impact halved.
 - [ ] With Spell Defense on the car, roll it: the successes come off before the vehicle's buttons.
 
+
+## 155. 🔮 Foci as items — dice, Magic and sustaining (TODO 369 part 1 — SR3 pp.189-191, p.305; **full Foundry restart** — the gear model gained fields; reload all clients)
+Setup: a mage (Magic 5, Intelligence 4, Sorcery, Conjuring, a Fireball and a Heal spell, in combat) and a second character to target. Join as the mage's player.
+- [ ] Magic tab → **Foci** block shows "0 / 4 active (Intelligence)". **+ Add a focus**: a Specific Spell Focus, Force 3, serves "Fireball". The note shows the book price (135,000¥), availability 4/48 hrs, Legality 5P-T and 3 Karma to bond; nothing is charged. A gear item appears in the list and opens with the focus fields (kind, Force, serves, active, dice spent).
+- [ ] Tick **active** before bonding: the line reads "not bonded — bond it with Karma first" and a warning appears. Cast Fireball: no focus prompt (nothing adds dice).
+- [ ] Spend Karma → Magic lists *Bond …* for the focus; after bonding, **bonded** is ticked. Tick **active**: the line reads "3/3 dice".
+- [ ] Cast Fireball: after the Spell Pool prompt a **Focus dice** window lists the focus (3 left). Enter 2: the roll's pool is Sorcery + Spell Pool + 2. The block now shows 1/3 dice.
+- [ ] Resist the Drain: the Drain roll opens the same prompt, 1 left; add 1. The block shows 0/3.
+- [ ] Cast **Heal**: no prompt (a specific focus serves its own spell). Add a Health **category** focus and cast Heal: it offers it; **Spell Defense** can use it too.
+- [ ] Next Combat Turn: the specific focus's dice are back (3/3). An **expendable** focus (Combat) is used up on the first use and does not return.
+- [ ] A **Power Focus** Force 2, bonded and active: Summon a spirit — Force 6 against Magic 5 reads Stun (5 + 2 = 7), where it would be Physical without the focus; Force 15 warns it is above twice Magic (14). Conjuring offers the power focus's 2 dice; a Spirit focus for that spirit type offers its dice too, and not for another type.
+- [ ] Activate a 5th focus: "more foci active than Intelligence" shows, nothing is refused.
+- [ ] **Sustaining Focus** Force 4 "Armor": sustain Armor Force 4 and tick *focus* — no warning, no TN cost. Tick it on Heal, or a Force 5 spell: the warning names the reason, the tick still stands.
+- [ ] A secret (GM-rolled) Sorcery cast skips the focus prompt.
