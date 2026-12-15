@@ -11365,7 +11365,7 @@ the Damage Level for grenades; the Power halving rests on p.150, which treats hi
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
 
-**Built on branch `claude/serene-swirles-4280fa`, three commits.** (1) **Foci as items** — gear with a kind, Force, what it serves, active and spent dice; bonded + active foci offer their dice at the Sorcery cast, the Drain roll and the summon, a power focus counts as Magic for Drain Stun/Physical and the spirit ceiling, a sustaining focus is checked on the focus tick; Magic-tab Foci block (SR3 pp.189-191, p.305). `scripts/data/foci.mjs`, `scripts/SR3EFoci.js`, TESTING §156. (2) **Ritual sorcery** — the team, Ritual Pool, material link, Linking/Sending/Sorcery Tests, withdrawing, per-member Drain (MitS pp.34-38, p.169). `scripts/data/ritual-sorcery.mjs`, `scripts/SR3ERitual.js`, TESTING §157. (3) **Conjuring extras** — the five elemental services, library, circle, lodge and materials (SR3 pp.166-167, 184-188; MitS p.169). `scripts/data/conjuring-extras.mjs`, `scripts/SR3EConjuring.js`, TESTING §158. Leftovers: [#419](TODO.md#419)–[#422](TODO.md#422).
+**Built on branch `claude/serene-swirles-4280fa`, three commits.** (1) **Foci as items** — gear with a kind, Force, what it serves, active and spent dice; bonded + active foci offer their dice at the Sorcery cast, the Drain roll and the summon, a power focus counts as Magic for Drain Stun/Physical and the spirit ceiling, a sustaining focus is checked on the focus tick; Magic-tab Foci block (SR3 pp.189-191, p.305). `scripts/data/foci.mjs`, `scripts/SR3EFoci.js`, TESTING §156. (2) **Ritual sorcery** — the team, Ritual Pool, material link, Linking/Sending/Sorcery Tests, withdrawing, per-member Drain (MitS pp.34-38, p.169). `scripts/data/ritual-sorcery.mjs`, `scripts/SR3ERitual.js`, TESTING §157. (3) **Conjuring extras** — the five elemental services, library, circle, lodge and materials (SR3 pp.166-167, 184-188; MitS p.169). `scripts/data/conjuring-extras.mjs`, `scripts/SR3EConjuring.js`, TESTING §158. Leftovers: [#419](#419)–[#422](TODO.md#422).
 
 ## 370. Spellcasting gaps — remainder of [#176](#176) (provisional number) — ✅ closed on branch `claude/wonderful-mendeleev-cb1308`
 
@@ -11642,3 +11642,19 @@ down one, the vehicle's resistance test; Clout's Stun lands on the vehicle's one
 **MitS p.24:** a bonded power focus's Magic Attribute Points add to a magician adept's effective Magic for Magical Skills only.
 #397 reads a typed number (`system.powerFocusMagic`, Magic tab) because foci are plain gear with no bonded flag. When TODO 369
 tracks bonded foci, derive it from the bonded Power Focus items' Force instead, and drop the typed box.
+
+## 419. ✅ Foci: Spell Defense and Dispelling dice, banishing and controlling, the MitS foci — remainder of [#369](#369) (provisional number) — fff88361
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+`Foci.eligible` already knows that category foci and power foci add dice to **Spell Defense** and (category only) **Dispelling**, and that a spirit focus serves **controlling and banishing** (SR3 p.184, p.190) — but only the Sorcery cast, the Drain roll and the summon ask for them. Offer them in the Spell Defense declaration, `rollDispel`, `rollBanish` and the control contest. Also not built: the **new foci of MitS pp.45-47** (centering, shielding, spell defense, anchoring — anchoring is TODO 392), **stacked foci** and the **focus addiction** rule (a Magic check when foci exceed twice Magic, MitS p.46), and weapon foci's dice in astral combat. Features, on a branch.
+
+## 423. ✅ A focus cannot be targeted by a spell, so its bonder cannot defend it (provisional number) — remainder of [#408](#408) — fff88361 — **filed 2026-12-15**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**SR3 p.176:** a mana spell at a focus is resisted with the focus's Force; its bonder may add Spell Defense dice from anywhere; Deadly
+destroys the enchantment, L/M/S take 1 Force back after a Combat Turn. `AstralObject` (`scripts/data/astral-object.mjs`) already
+resolves it for a `focus` target. Missing: foci are plain gear with no bonded flag and spell targets are actors, so a focus cannot be
+picked. Build it with the bonded-foci tracking of TODO 369: a target row per bonded focus, its bonder as the defender, Force damage
+kept on the item. Circles and lodges (p.176) stay unmodelled as barriers.
