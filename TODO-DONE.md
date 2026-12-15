@@ -11525,12 +11525,34 @@ work through a barrier. None are modelled. Features, on a branch.
 **Built** (the maintainer's calls, 2026-12-14): warn when the line from mage to subject crosses a ward; a ward's creator gets no
 warning at all on it (p.176 over MitS p.83); a Combat spell on a vehicle offers the staged damage here. TESTING §148.
 
+## 387. ✅ Calendar drives astral projection and sunrise/sunset — remainder of [#371](#371) (provisional number) — eb7e5a09
+
+**Group:** 🪄 Spells & drugs · **Systems:** magic
+
+The world date (TODO 318) merged beside TODO 371, which counts hours projected with a button and sends nature
+spirits away with a GM tool. Advancing the calendar could offer both: add the hours to anyone projecting, and offer
+the 🌅 list when 06:00 or 18:00 is passed (or a GM-set sunrise). Offer, never apply.
+
+**Built** (eb7e5a09): `data/day-night.mjs`, world settings `sunriseHour` / `sunsetHour`; TESTING §175.
+
 ## 388. ✅ Orthodox cybercombat is not the book's: no Damage Resistance Test — **found in 372** (provisional number), fixed in `ee5b73d0`
 
 SR3 p.224-228: the attacker tests the offensive utility; the icon hit makes a **Damage Resistance Test** with its Bod (IC: the
 host's Security Value), armor off the Power. There is no opposed defence roll. The Orthodox IC-attack card instead has the decker
 roll a *Cybercombat* skill to evade, then goes straight to boxes with no resistance test. A bug against RAW; check the pages and
 take it to the maintainer (the Defragged card is MDF's rules and stays).
+
+## 389. ✅ Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number) — eb7e5a09
+
+**Group:** 📕 Rules not implemented · **Systems:** magic, karma
+
+TODO 378 built joining, founding, leaving, strictures and the stricture test. Left, **MitS pp.64-66:** finding a group
+(60 days, Etiquette (Magical), TN 12 − Magic, −1 per Awakened/talismonger/fixer contact, days ÷ successes, p.65);
+group resource levels (Street to Luxury: library/lodge ratings, ritual-material discounts) and monthly dues = lifestyle
+cost ÷ members, billed monthly (the group record only has a typed dues figure and a free-text resources note); patrons;
+and the random group tables (size, restrictions, strictures by group type, resources, pp.66).
+
+**Built** (eb7e5a09): `data/magic-group-resources.mjs`; TESTING §174. The pre-generated groups of MitS p.67 ff. were not in the item and are not built.
 
 ## 395. Casting at an unlinked token reads the wrong target TN — found building 379 (provisional number) — **filed 2026-12-12** ✅ fc382358
 
