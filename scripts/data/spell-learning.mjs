@@ -8,7 +8,10 @@
  * SPELL POINTS (pp.55, 60): 25 full / 35 aspected / none for adepts; 1 per Force; bonding a focus 1 per
  * Karma; a spirit its Force + 2 per service; extra points 25,000¥ each, 50 in all; nothing above Force 6,
  * no more than 6 spirits or 6 services.
+ * STUDY DICE (p.180, TODO 401): a shaman takes TOTEM modifiers on the test; a mage may add an elemental's Aid Study
+ * (p.187) if it is one for the spell's category; Karma Pool works on any test (p.246). Offered, never forced.
  */
+import { Conjuring } from './conjuring-extras.mjs';
 export const TEACHER_NUYEN_PER_FORCE = 1000;
 export const FORMULA_NUYEN_PER_FORCE = { L: 50, M: 100, S: 500, D: 1000 };
 export const FORMULA_DAYS = { L: 1, M: 2, S: 3, D: 7 };      // availability: Force / 24 hrs, 48, 72, 7 days
@@ -60,6 +63,21 @@ export const SpellLearning = {
     return best >= need
       ? { ok: true, best, need, text: `${what}: rating ${best} on the sheet, ${need} needed (p.180).` }
       : { ok: false, best, need, text: `⚠ Needs a ${what} of rating ${need}${best ? `; the sheet has ${best}` : '; none on the sheet'} (p.180).` };
+  },
+  /** The dice of the Sorcery Test: the skill, Instruction, Aid Study (mage), totem modifiers (shaman, signed) and Karma Pool dice. */
+  studyDice({ sorcery = 0, instr = 0, aid = 0, totem = 0, karma = 0 } = {}) {
+    return Math.max(0, Math.trunc(Number(sorcery) || 0) + n(instr) + n(aid) + Math.trunc(Number(totem) || 0) + n(karma));
+  },
+  /**
+   * Warnings about the bonus dice, said and never refused: Aid Study is a mage's and must be an elemental of the
+   * spell's category (p.180, p.187); totem modifiers are a shaman's. `element` '' = not recorded, so unchecked.
+   */
+  bonusWarnings({ tradition = '', aid = 0, element = '', category = '', totem = 0 } = {}) {
+    const shaman = /sham/i.test(String(tradition)), out = [];
+    if (n(aid) > 0 && shaman) out.push('Aid Study is for a mage (SR3 p.180) — a shaman takes totem modifiers instead.');
+    if (n(aid) > 0 && element && category && !Conjuring.aids(element, category)) out.push(`A ${element} elemental does not aid ${category} spells (SR3 p.187).`);
+    if (Math.trunc(Number(totem) || 0) !== 0 && !shaman) out.push('Totem modifiers are a shaman’s (SR3 p.180).');
+    return out;
   },
   /** Dice added to the student by the teacher's Instruction Test: 1 per 2 successes. */
   instructionDice: successes => Math.floor(n(successes) / 2),

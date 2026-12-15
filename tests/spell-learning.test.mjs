@@ -97,6 +97,17 @@ export async function run(t) {
   /* ==== source-level wiring ==== */
   t.ok('Healing reads the shared table', /PERMANENT_SPELL_TURNS = PermanentSpell\.BASE_TURNS/.test(read('scripts/SR3EHealing.js')));
   t.ok('the cast card offers the permanent time', /PermanentSpell\.isPermanent\(sc\.duration\)/.test(read('scripts/documents/SR3EActor.js')));
+  /* ==== study dice: totem, Aid Study, Karma Pool (p.180, p.187, p.246) — TODO 401 ==== */
+  t.is('study dice: skill + Instruction + Aid + totem + Karma', SpellLearning.studyDice({ sorcery: 5, instr: 2, aid: 4, totem: 2, karma: 1 }), 14);
+  t.is('a negative totem takes dice off', SpellLearning.studyDice({ sorcery: 5, totem: -1 }), 4);
+  t.is('never below 0', SpellLearning.studyDice({ sorcery: 1, totem: -3 }), 0);
+  t.ok('Aid Study for a shaman is warned', SpellLearning.bonusWarnings({ tradition: 'Shamanic', aid: 3 }).some(w => /mage/.test(w)));
+  t.ok('a fire elemental does not aid Illusion', SpellLearning.bonusWarnings({ tradition: 'Hermetic', aid: 3, element: 'fire', category: 'Illusion' }).some(w => /does not aid/.test(w)));
+  t.ok('a fire elemental aids Combat', SpellLearning.bonusWarnings({ tradition: 'Hermetic', aid: 3, element: 'fire', category: 'Combat' }).length === 0);
+  t.ok('an earth elemental aids a Telekinetic spell (Manipulation)', SpellLearning.bonusWarnings({ tradition: 'Hermetic', aid: 3, element: 'earth', category: 'Telekinetic' }).length === 0);
+  t.ok('an element not recorded is not checked', SpellLearning.bonusWarnings({ tradition: 'Hermetic', aid: 3, element: '', category: 'Illusion' }).length === 0);
+  t.ok('a totem modifier on a mage is warned', SpellLearning.bonusWarnings({ tradition: 'Hermetic', totem: 2 }).some(w => /shaman/.test(w)));
+
   const sheet = read('scripts/sheets/SR3EActorSheet.js'), flow = read('scripts/SR3ESpellLearning.js');
   t.ok('the sheet shows the Spell Points panel', /SR3ESpellLearning\.panelHtml\(actor, magicType\)/.test(sheet));
   t.ok('the sheet wires the panel', /SR3ESpellLearning\.wire\(this, this\.element\)/.test(sheet));

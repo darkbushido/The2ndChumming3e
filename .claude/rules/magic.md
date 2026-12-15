@@ -105,6 +105,10 @@ sustaining + drugs is what "all tests" sites add — see drugs.)
   (the maintainer). Not modelled: Exclusive actions forcing a drop; **counting** a Permanent spell's turns.
 - **Learning** (SR3 p.180, TODO 229/382, `SR3ESpellLearning.js`): Sorcery Test, then Magic Background as a complementary
   skill (SR3 p.97), then a card button charges the Karma. Nuyen is shown, never deducted; a missing lodge/library warns.
+- **Study dice** (SR3 p.180, p.187, p.246, TODO 401; `SpellLearning.studyDice`/`bonusWarnings`, `data/totem-spell-dice.mjs` `TotemSpellDice`): the learning Sorcery Test adds a shaman's **totem
+  modifier** (read from the totem's prose in `magicTotemData` for the spell's category and offered as an editable field — "resisting" and "during combat" clauses are not this test; a
+  "shaman's choice" clause is flagged), a mage's **Aid Study** (the box is filled by the service; the spirit's element is stored and a wrong-category elemental is warned) and **Karma Pool** dice.
+  All warn, none refuse. Spell Design (MitS p.48) uses the same totem and Aid Study rules.
 - **Spell Points panel** (SR3 pp.54-60): spells, bonded foci (untick = `notSpellPoints`) and typed `startingSpirits`; warns only.
 
 ### Spell Pool  · *SR3 p.43*
@@ -333,6 +337,13 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   `system.metamagicAttempts` (none again until a new grade; third or all 1s is final — warned, never refused). Zero
   successes print **no time** — never invent one. ⚠ A result only posts a card; Record and Pay are its buttons (one claim
   each). ✦ Initiate's technique list has *Not yet* so the test records it.
+  **By astral quest** (TODO 400, MitS p.70, p.92): a teacher choice that rolls nothing — the Quest Rating is the techniques already known (0 for a first;
+  `Initiation.questRating`), the quest's TN is that rating but **at least 2** (`questTN`), and it takes that many days (`questDays`, one day shown at rating 0 —
+  the book gives none; ruling question). The card offers success (records the technique, `via: 'quest'`), failure (counts like any learning test) and all-1s (never).
+  **Thesis** (TODO 399, MitS p.61, pp.47-48; `data/spell-design.mjs` `SpellDesign`): a 🎲 Initiation tests entry. A Rating 6 formula, written with the highest *Active
+  Magical Skill* (Sorcery, Conjuring, Enchanting, Centering, Divining, Masking — never a Knowledge skill) over a base 30 days ÷ successes; the Design Test is skill (+1 die per
+  2 the library/lodge is above it, capped by a lower one) vs TN 2×6 − Magic (no Drain modifier); a mage's Aid Study / a shaman's totem dice are one typed field. No success: abandoned
+  after 15 days. **Record the thesis** writes `system.thesis` (`written, days, successes, skill`; character and NPC). Copies and the lost Magic point on destroying every one are the table's.
 ### Foci, ritual sorcery, conjuring extras  · *SR3 pp.166-167, 184-191, SR3 p.305; MitS pp.34-38, p.169* (TODO 369)
 - **Foci are gear items** (`scripts/data/foci.mjs` `Foci`, UI `scripts/SR3EFoci.js`). `system.focusKind` (else read from the name),
   `focusForce` (else rating / name), `focusFor` (spell, category, spirit type), `focusActive`, `focusSpent`; **bonded** stays the item flag the Spend
@@ -382,5 +393,5 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   and dropping the spell at 0; a nature spirit's service is its power (`natureCost`: one plus one per changed parameter); **Task done** ends a Remote Service; a summoning past the Charisma limit offers **Release** buttons;
   every service charges a Simple `commandSpirit`. ⚠ **Open ruling:** the book does not say whether an interrupted ritual's materials are spent — the card leaves it to the GM.
 - Giving up a geas and the magician adept's Magical Power (TODO 396, 397): see `adept-powers.md`. Spell Pool, Drain's Physical test and conjuring read `SR3EActor.skillMagic`, not `magicAttribute`.
-- Not built (TODO 392-395, 399, 400): thesis test, astral-quest learning; finding a group, resources, patrons.
+- Not built (TODO 392-395): finding a group, resources, patrons.
 

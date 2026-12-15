@@ -110,6 +110,15 @@ function metamagicAttemptsField() {
     never:    new BooleanField({ initial: false }),
   }), { initial: () => [] });
 }
+/** The thesis ordeal's formula once written · MitS p.61 (TODO 399): days of work and the skill it was written with. */
+function thesisField() {
+  return new SchemaField({
+    written:   new BooleanField({ initial: false }),
+    days:      new NumberField({ integer: true, initial: 0, min: 0 }),
+    successes: new NumberField({ integer: true, initial: 0, min: 0 }),
+    skill:     new StringField({ initial: '' }),
+  });
+}
 function initiationLogField() {
   return new ArrayField(new SchemaField({
     grade:  new NumberField({ integer: true, initial: 1, min: 0 }),
@@ -350,6 +359,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       metamagic: metamagicField(),
       metamagicAttempts: metamagicAttemptsField(),
       initiationLog: initiationLogField(),
+      thesis: thesisField(),
       strictureBreaches: strictureBreachesField(),
       signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),
       ..._pools(),
@@ -477,6 +487,7 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       metamagic: metamagicField(),
       metamagicAttempts: metamagicAttemptsField(),
       initiationLog: initiationLogField(),
+      thesis: thesisField(),
       strictureBreaches: strictureBreachesField(),
       signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),
       ..._pools(),

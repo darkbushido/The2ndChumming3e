@@ -61,7 +61,8 @@ export async function run(t) {
   t.is('teacher test TN is 8 − teacher grade', Initiation.teachTN(3), 5);
   t.is('14 days ÷ successes, rounded up', [Initiation.teachDays(1), Initiation.teachDays(3), String(Initiation.teachDays(0))].join('/'), '14/5/null');
   t.is('an outside teacher: grade × 1,000¥ a day; a group teaches free', `${Initiation.teachFee(2, 5)}/${Initiation.teachFee(2, 5, { group: true })}`, '10000/0');
-  t.is('astral quest rating = techniques known, days equal it', `${Initiation.questRating(3)}/${Initiation.questDays(3)}`, '3/3');
+  t.is('astral quest rating = techniques known, days equal it, TN at least 2 (MitS p.70)', `${Initiation.questRating(3)}/${Initiation.questDays(3)}/${Initiation.questTN(3)}`, '3/3/3');
+  t.is('a first quest: rating 0, TN 2, one day shown', `${Initiation.questRating(0)}/${Initiation.questTN(0)}/${Initiation.questDays(0)}/${Initiation.questTN(1)}`, '0/2/1/2');
   t.ok('a third failure, or all 1s, is final', !Initiation.failure(0).never && !Initiation.failure(1).never && Initiation.failure(2).never && Initiation.failure(0, true).never);
 
   /* ── Geasa (pp.31-33) ──────────────────────────────────────────────────────── */

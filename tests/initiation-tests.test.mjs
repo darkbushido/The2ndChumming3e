@@ -73,6 +73,9 @@ export async function run(t) {
     /\['sr-init-record-btn'[\s\S]{0,900}_mineId\(pl\.actorId\)[\s\S]{0,300}_markActed\(mid, role, label\)/.test(main));
   t.ok('the fee is paid with a ledger line and an undo', /ledgerReason: 'Metamagic instruction/.test(ui) && /ledgerRevert: \{ actor:/.test(ui));
   t.ok('✦ Initiate can leave the technique for the test', /opt\('later'/.test(block) && /r\.tech === 'later'/.test(block));
+  t.ok('the astral quest is a teacher choice that rolls nothing here (MitS p.70, p.92)', /opt\('quest'/.test(ui) && /r\.teacher === 'quest'/.test(ui));
+  t.ok('the quest card offers success, failure and all-1s, as record buttons', /Quest succeeded/.test(ui) && /Quest failed/.test(ui) && /all 1s — can never be learned/.test(ui));
+  t.ok('a quest success is recorded via quest', /via: 'quest'/.test(ui));
   const models = read('scripts/data/ActorDataModels.js');
   t.is('the attempt record is on both character and NPC', (models.match(/metamagicAttempts: metamagicAttemptsField\(\)/g) ?? []).length, 2);
 }

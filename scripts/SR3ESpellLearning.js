@@ -5,7 +5,8 @@
  */
 import { SpellLearning, SpellPoints } from './data/spell-learning.mjs';
 import { SpellLimits } from './data/spell-limits.mjs';
-import { GoodKarma as GK } from './data/karma-uses.mjs';
+import { TotemSpellDice } from './data/totem-spell-dice.mjs';
+import { GoodKarma as GK, KarmaPool } from './data/karma-uses.mjs';
 import { ItemRating } from './data/item-rating.mjs';
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
 
@@ -20,6 +21,10 @@ export class SR3ESpellLearning {
     const was = spell.system.force;
     const tradition = actor.system.magicTradition ?? '';
     const bg = Number(skillNamed(actor, /^magic background$/i)?.system?.rating) || 0;
+    const totemEntry = game.sr3e.SR3E.magicTotemData?.[actor.system.magicTotem] ?? null;
+    const totemSug = /sham/i.test(tradition) ? TotemSpellDice.forCategory(totemEntry, spell.system.category) : { dice: 0, parts: [], choice: false };
+    const aidFlag = spell.getFlag('The2ndChumming3e', 'aidStudy');
+    const hasPool = game.sr3e.SR3EActor.hasKarmaPool(actor);
     let choice = null, rollIt = false;
     let fetish = spell.system.limitFetish ?? '', exclusive = spell.system.limitExclusive ?? '';
     const limitSel = (id, key, mod, cur) => `
@@ -38,6 +43,8 @@ export class SR3ESpellLearning {
         price: pv === '' ? SpellLearning.price(how, level, force) : (parseInt(pv) || 0),
         instr: Math.max(0, parseInt(q('#sp-instr')) || 0),
         aid: Math.max(0, parseInt(q('#sp-aid')) || 0),
+        totem: parseInt(q('#sp-totem')) || 0,
+        karma: Math.max(0, parseInt(q('#sp-karma')) || 0),
         successes: sv === '' ? null : Math.max(0, parseInt(sv) || 0),
         background: !!d.element.querySelector('#sp-bg')?.checked,
       };
@@ -60,6 +67,14 @@ export class SR3ESpellLearning {
         const avail = html.querySelector('#sp-avail');
         if (avail) avail.textContent = how === 'formula' ? `Availability ${SpellLearning.formulaAvailability(level, force)}` : '';
       };
+      const warn = () => {
+        const w = html.querySelector('#sp-bonus-warn');
+        if (!w) return;
+        w.innerHTML = SpellLearning.bonusWarnings({ tradition, aid: parseInt(html.querySelector('#sp-aid')?.value) || 0, element: aidFlag?.element ?? '',
+          category: spell.system.category, totem: parseInt(html.querySelector('#sp-totem')?.value) || 0 }).map(x => `⚠ ${x}`).join('<br>');
+      };
+      html.querySelectorAll('#sp-aid, #sp-totem').forEach(el => el.addEventListener('input', warn));
+      warn();
       html.querySelectorAll('#sp-force, #sp-how, #sp-level').forEach(el => el.addEventListener('input', update));
       update();
     };
@@ -79,6 +94,13 @@ export class SR3ESpellLearning {
           <div id="sp-place"></div>
           <label>Aid Study dice (an elemental, p.187) <input type="number" id="sp-aid" value="${spell.getFlag('The2ndChumming3e', 'aidStudy')?.dice ?? 0}" min="0" style="width:44px"/>
             <span style="color:var(--sr-muted)">its Force; one spirit, one time, per spell</span></label>
+          <label>Totem modifier dice <input type="number" id="sp-totem" value="${totemSug.dice}" style="width:44px"/>
+            <span style="color:var(--sr-muted)">${/sham/i.test(tradition)
+              ? (totemSug.parts.length ? `${totemSug.parts.map(p => attr(p.text)).join('; ')}${totemSug.choice ? " — shaman's choice, check it" : ''}` : `${attr(actor.system.magicTotem || 'no totem set')}: none for ${attr(spell.system.category || 'this spell')}`)
+              : 'a shaman’s totem (SR3 p.180) — a mage has none'}</span></label>
+          ${hasPool ? `<label>🍀 Karma Pool dice <input type="number" id="sp-karma" value="0" min="0" style="width:44px"/>
+            <span style="color:var(--sr-muted)">${KarmaPool.available(actor.system)} left (SR3 p.246)</span></label>` : ''}
+          <div id="sp-bonus-warn" style="color:var(--sr-amber)"></div>
           <label>Instruction bonus dice <input type="number" id="sp-instr" value="0" min="0" style="width:44px"/>
             <span style="color:var(--sr-muted)">(teacher's Instruction Test TN 4: 1 die per 2 successes)</span></label>
           <label><input type="checkbox" id="sp-bg" ${bg ? 'checked' : 'disabled'}/> Magic Background ${bg ? `(${bg}) as a complementary skill` : '— not on this sheet'}
@@ -106,11 +128,11 @@ export class SR3ESpellLearning {
 
   /** The Sorcery Test (p.180). Injury and sustaining modifiers are priced into the one TN both rolls use. */
   static async roll(actor, ctx) {
-    const sorcery = game.sr3e.SR3EActor.sorceryRating(actor) + ctx.instr + (ctx.aid ?? 0);
+    const sorcery = SpellLearning.studyDice({ sorcery: game.sr3e.SR3EActor.sorceryRating(actor), instr: ctx.instr, aid: ctx.aid, totem: ctx.totem });
     if (ctx.aid > 0) await game.sr3e.SR3EConjuring.consumeAidStudy(actor, ctx.spellId);   // one spirit, one time, per spell (p.187)
     const tn = Math.max(2, SpellLearning.tn(ctx.force) + game.sr3e.SR3EActor.spellTNShift(actor));
     await actor.rollPool(sorcery, tn, `Learn ${ctx.spellName} (Force ${ctx.force}) — Sorcery Test, TN ${tn} with modifiers`,
-      { skipWoundMod: true, skipSustainMod: true, skipSignalMod: true, followUp: { kind: 'learnSorcery', ctx: { ...ctx, tn } } });
+      { skipWoundMod: true, skipSustainMod: true, skipSignalMod: true, karmaDice: ctx.karma ?? 0, followUp: { kind: 'learnSorcery', ctx: { ...ctx, tn } } });
   }
 
   /** Follow-up of the Sorcery Test: Magic Background rolls only when it can count (p.97). */

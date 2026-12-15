@@ -168,6 +168,7 @@ export const SR3EInitiation = {
         <div style="font-size:12px;margin-top:6px">Metamagic: ${techRows || '<span style="color:var(--sr-dim)">none learned</span>'}</div>
         ${SR3EInitiation.techniquesHtml(known)}
         ${(sys.signatureFailures ?? 0) ? `<div style="font-size:12px;color:var(--sr-muted)">Astral signature attempts failed: ${sys.signatureFailures} (next TN +${sys.signatureFailures})</div>` : ''}
+        ${sys.thesis?.written ? `<div style="font-size:12px;color:var(--sr-muted)">Thesis written (${sys.thesis.days} day${sys.thesis.days === 1 ? '' : 's'}${sys.thesis.skill ? `, ${esc(sys.thesis.skill)}` : ''}) — guard its copies: all destroyed costs a Magic point (MitS p.61)</div>` : ''}
         ${SR3EInitiation.groupsHtml(actor)}
         ${log.length ? `<details style="font-size:12px;margin-top:4px"><summary>Initiation record (${log.length})</summary>${log.map(l =>
           `<div>Grade ${l.grade}: ${esc(Initiation.option(l.option)?.label ?? l.option)}${l.ordeal ? `, ${esc(Initiation.ordeal(l.ordeal)?.label ?? l.ordeal)}` : ''}${l.group ? ', group' : ''} — ${l.cost} Karma${l.note ? ` — ${esc(l.note)}` : ''}</div>`).join('')}</details>` : ''}

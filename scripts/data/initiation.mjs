@@ -151,9 +151,15 @@ export const Initiation = {
     return group ? 0 : Math.max(0, int(teacherGrade)) * 1000 * Math.max(0, int(days));
   },
 
-  /** Astral quest: rated by the techniques already known, TN at least 2, one day per rating point (p.70). */
-  questRating(knownCount) { return Math.max(1, int(knownCount)); },
-  questDays(knownCount) { return Initiation.questRating(knownCount); },
+  /**
+   * Learning a technique by astral quest (MitS p.70): the Quest Rating IS the number of techniques already known
+   * (a first technique is rating 0); the quest's target number is that rating but never under 2; and the quest takes
+   * a number of days equal to the rating. The book gives no time for a rating of 0, so a day is the least shown
+   * (a quest is never instant); the GM can change it.
+   */
+  questRating(knownCount) { return Math.max(0, int(knownCount)); },
+  questTN(knownCount, mod = 0) { return Math.max(2, Initiation.questRating(knownCount) + int(mod)); },
+  questDays(knownCount) { return Math.max(1, Initiation.questRating(knownCount)); },
 
   /**
    * After a failed attempt (p.69): 1st failure → retry only at the next grade, besides that grade's technique;
