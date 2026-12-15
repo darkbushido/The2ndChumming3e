@@ -4,6 +4,10 @@ paths:
   - "scripts/documents/SR3EWard.js"
   - "scripts/sheets/SR3EWardSheet.js"
   - "scripts/data/sustaining.mjs"
+  - "scripts/data/day-night.mjs"
+  - "scripts/data/magic-group-resources.mjs"
+  - "tests/day-night.test.mjs"
+  - "tests/magic-group-resources.test.mjs"
   - "tests/sustained-spells.test.mjs"
   - "tests/spell-defense.test.mjs"
   - "tests/elemental-spells.test.mjs"
@@ -70,6 +74,12 @@ Any change of `astralMode` into or out of `'astral'` charges an Exclusive Comple
 card (movement: Int × 4 m, or Magic km a turn). Hours away are `system.astralHours` (+1 h / −1 h on the Magic tab,
 cleared on return): the **body** loses 1 Essence an hour and dies at 0, back at 1 a minute. ⚠ The Essence Attribute is
 never written — the astral form keeps full Essence and Magic. Nothing is applied; spirits are left out.
+**The clock offers the hours** (TODO 387, `scripts/data/day-night.mjs`, `tests/day-night.test.mjs`): going astral stamps `system.astralSince` (world time; null on return).
+When the world clock moves forward — the 📅 tool (`SR3ECalendar.setTime`, after its due list) or core time controls / a calendar module (`updateWorldTime`,
+active GM only, skipped while the tool is moving it) — `SR3EAstralDomains.offerClock` offers every projector `AstralProjection.hoursToAdd` (whole hours since the stamp
+less the hours already counted, so part hours carry and typed hours are never doubled; no stamp = the whole hours of the advance) and, if `DayNight.crossings` passed a
+sunrise or sunset, the 🌅 list of nature spirits. ⚠ Offer, never apply: one ticked Confirm / Leave dialog; the hours box is editable. Sunrise/sunset are world settings
+`sunriseHour` (6) and `sunsetHour` (18); 🌅 tool and the offer share `departSpirits`.
 
 **Nature-spirit domains** · *SR3 pp.184, 186* (TODO 371) — `scripts/data/spirit-domains.mjs` (pure). A shaman's
 `system.domain` (Magic tab) picks the summon dialog's default and drives its warnings (wrong domain, second spirit of a
@@ -325,6 +335,16 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   modifiers of MitS p.65. A group initiation needs a **linked** group; a failed stricture test (TN 2 × grade sought, one success per
   violation) stops it with **nothing spent** (maintainer's ruling). Sacrifice is pre-ticked −1 on Award Karma and Session
   Rewards. Leaving a sworn group posts a Magic loss check button. ⚠ Offer, never apply.
+  **Finding, resources, dues, patrons, random groups** (TODO 389, MitS pp.64-66; rules `scripts/data/magic-group-resources.mjs`: `GroupFinding`, `GroupResources`,
+  `GroupDues`, `GroupGenerator`; `tests/magic-group-resources.test.mjs`): 🔎 Find a group — TN 12 − Magic (Awakened only) − 1 per useful contact (min 2), Etiquette (Magical)
+  dice, 60 days ÷ successes (**rounded up** — not printed), none wastes 60, 30-day base if a name or member is known; the GM reads the successes into the box
+  and a card is posted, nothing saved. A group has a resource `level` (Street…Luxury, costs from `upkeep.mjs` `LIFESTYLES`), library/lodge rating, ritual-material
+  discount (10/25/50%), `patron` {on, name, kind, pays, services} and `duesDueAt`. Dues = typed `dues` (> 0, GM override) else 0 under a paying patron else level cost ÷
+  total members (rounded up; High with 10 = 1,000¥). Joining charges `duesOf` and stamps the first bill date a month on; the calendar offer (`SR3ECalendar.offerDue`
+  → `SR3EMagicGroups.dueDues` / `billDues`) lists each member with a sheet, charges the ticked through the ledger and moves the date on a calendar month per bill
+  (months missed are added up, max 12; unticked members are waived). 🎲 Random group rolls the MitS p.66 tables for a type the GM chooses and opens the result in Edit
+  unsaved. ⚠ An **Always** stricture on the table is part of the group and counts toward the D6 limit; a "two limitations" restriction draws two at random.
+  The pre-generated groups of MitS p.67 ff. are not built.
 - **Metamagic techniques** (TODO 379, MitS pp.70-79): rules `scripts/data/metamagic.mjs` (`Centering`, `Shielding`,
   `Reflecting`, `Quickening`, `Masking`, `Cleansing`, `Divining`, `Invoking`, stated `NOTES`), UI `scripts/SR3EMetamagic.js`.
   ⚠ **Centering** is rolled FIRST (`rollCentered` → follow-up `centered`): magicians center Magical Skill tests (spell,
@@ -418,5 +438,5 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   and dropping the spell at 0; a nature spirit's service is its power (`natureCost`: one plus one per changed parameter); **Task done** ends a Remote Service; a summoning past the Charisma limit offers **Release** buttons;
   every service charges a Simple `commandSpirit`. ⚠ **Open ruling:** the book does not say whether an interrupted ritual's materials are spent — the card leaves it to the GM.
 - Giving up a geas and the magician adept's Magical Power (TODO 396, 397): see `adept-powers.md`. Spell Pool, Drain's Physical test and conjuring read `SR3EActor.skillMagic`, not `magicAttribute`.
-- Not built (TODO 392-395): finding a group, resources, patrons.
+- Not built (TODO 392-395): see their items.
 

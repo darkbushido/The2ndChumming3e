@@ -105,7 +105,7 @@ export async function run(t) {
   /* ── source-level: offer, never apply ── */
   const cal = src('SR3ECalendar.js'), up = src('SR3EUpkeep.js'), ord = src('SR3EOrders.js'), main = src('sr3e.js');
   t.ok('the clock is core worldTime', /game\.time\.advance/.test(cal) && /game\.time\?\.worldTime/.test(cal));
-  t.ok('moving time forward offers what came due', /if \(next > before\) await SR3ECalendar\.offerDue\(\)/.test(cal));
+  t.ok('moving time forward offers what came due', /if \(next > before\) \{\s*await SR3ECalendar\.offerDue\(\)/.test(cal));
   t.ok('the due list waits for Confirm', /Leave them waiting/.test(cal) && /let picked = null/.test(cal));
   t.ok('orders and recoveries are stamped', (ord.match(/Calendar\.stamp\(/g) ?? []).length === 2);
   t.ok('the 📦 window counts days', /dueText\(o\)/.test(ord) && /dueText\(r\)/.test(ord));

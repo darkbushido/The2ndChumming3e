@@ -156,6 +156,12 @@ const CENTERING = { module: '../scripts/data/metamagic.mjs', klass: 'Centering' 
 const SHIELDING = { module: '../scripts/data/metamagic.mjs', klass: 'Shielding' };
 const QUICKENING = { module: '../scripts/data/metamagic.mjs', klass: 'Quickening' };
 const REFLECTING = { module: '../scripts/data/metamagic.mjs', klass: 'Reflecting' };
+const DAYNIGHT = { module: '../scripts/data/day-night.mjs', klass: 'DayNight' };
+const GRES_COST = key => ({ squatter: 100, low: 1000, middle: 5000, high: 10000, luxury: 100000 })[key] ?? 0;
+const GFIND = { module: '../scripts/data/magic-group-resources.mjs', klass: 'GroupFinding' };
+const GRES = { module: '../scripts/data/magic-group-resources.mjs', klass: 'GroupResources' };
+const GDUES = { module: '../scripts/data/magic-group-resources.mjs', klass: 'GroupDues' };
+const GGEN = { module: '../scripts/data/magic-group-resources.mjs', klass: 'GroupGenerator' };
 const MGROUPS = { module: '../scripts/data/magic-group.mjs', klass: 'MagicGroups' };
 const ADEPTGEASA = { module: '../scripts/data/adept-geasa.mjs', klass: 'AdeptGeasa' };
 const MISFIRE = { module: '../scripts/data/misfire.mjs', klass: 'Misfire' };
@@ -8068,5 +8074,108 @@ export const MUTANTS = [
     id: 'quest-days-fixed', suite: 'initiation', module: '../scripts/data/initiation.mjs', klass: 'Initiation', method: 'questDays',
     was: 'an astral quest took a fixed 14 days instead of the Quest Rating in days; MitS p.70',
     impl: () => 14,
+  },
+
+  /* ── The calendar drives astral projection and sunrise/sunset (SR3 p.173, p.186, TODO 387) ─────── */
+  {
+    id: 'daynight-sunset-ignored', suite: 'day-night', ...DAYNIGHT, method: 'crossings',
+    was: 'not shipped — guards TODO 387: only a sunrise counted; nature spirits also vanish at sunset (SR3 p.186)',
+    impl: function (from, to, times = {}) {
+      const real = this._crossOrig(from, to, times);
+      return { ...real, sunset: { count: 0, last: null }, any: real.sunrise.count > 0, lastKind: real.sunrise.count ? 'sunrise' : null };
+    }, needsOriginal: '_crossOrig',
+  },
+  {
+    id: 'daynight-crossing-counts-start', suite: 'day-night', ...DAYNIGHT, method: 'crossings',
+    was: 'not shipped — guards TODO 387: a move that STARTS on the sunrise instant counted it again',
+    impl: (from, to, times = {}) => {
+      const h = { sunrise: (times.sunrise ?? 6) * 3600, sunset: (times.sunset ?? 18) * 3600 };
+      const one = off => { if (!(to > from)) return { count: 0, last: null }; const a = Math.ceil((from - off) / 86400), b = Math.floor((to - off) / 86400); return b < a ? { count: 0, last: null } : { count: b - a + 1, last: off + b * 86400 }; };
+      const rise = one(h.sunrise), set = one(h.sunset);
+      return { sunrise: rise, sunset: set, any: rise.count + set.count > 0,
+        lastKind: rise.count + set.count === 0 ? null : ((rise.last ?? -1) >= (set.last ?? -1) ? 'sunrise' : 'sunset'), lastAt: null };
+    },
+  },
+  {
+    id: 'daynight-part-hour-counts', suite: 'day-night', ...DAYNIGHT, method: 'wholeHours',
+    was: 'not shipped — guards TODO 387: a part hour counted as an hour; the body loses Essence at the END of each hour (SR3 p.173)',
+    impl: (from, to) => Math.max(0, Math.ceil(((Number(to) || 0) - (Number(from) || 0)) / 3600)),
+  },
+  {
+    id: 'projection-hours-recounted', suite: 'day-night', ...PROJECTION, method: 'hoursToAdd',
+    was: 'not shipped — guards TODO 387: hours already counted (or typed in by the GM) were added again',
+    impl: ({ since = null, now = 0, advance = 0 } = {}) => Math.max(0, Math.floor(((since !== null ? Number(now) - Number(since) : Number(advance)) || 0) / 3600)),
+  },
+
+  /* ── Magical groups: finding, resources, dues, patrons, generation (MitS pp.64-66, TODO 389) ─────── */
+  {
+    id: 'find-contacts-raise-tn', suite: 'magic-group-resources', ...GFIND, method: 'tn',
+    was: 'not shipped — guards TODO 389: a useful contact raised the finding TN; MitS p.65: −1 each',
+    impl: ({ magic = 0, contacts = 0 } = {}) => Math.max(2, 12 - magic + contacts),
+  },
+  {
+    id: 'find-tn-ignores-magic', suite: 'magic-group-resources', ...GFIND, method: 'tn',
+    was: 'not shipped — guards TODO 389: the finding TN ignored the seeker\'s Magic; MitS p.65: 12 − Magic',
+    impl: ({ contacts = 0 } = {}) => Math.max(2, 12 - contacts),
+  },
+  {
+    id: 'find-days-round-down', suite: 'magic-group-resources', ...GFIND, method: 'search',
+    was: 'not shipped — guards TODO 389: 60 days ÷ successes rounded down (the TODO\'s round-up reading)',
+    impl: (n, { known = false } = {}) => { const base = known ? 30 : 60; return n > 0 ? { found: true, days: Math.floor(base / n), base } : { found: false, days: base, base }; },
+  },
+  {
+    id: 'find-miss-costs-nothing', suite: 'magic-group-resources', ...GFIND, method: 'search',
+    was: 'not shipped — guards TODO 389: a failed search wasted no time; MitS p.65: 60 days for no result',
+    impl: (n, { known = false } = {}) => { const base = known ? 30 : 60; return n > 0 ? { found: true, days: Math.ceil(base / n), base } : { found: false, days: 0, base }; },
+  },
+  {
+    id: 'find-known-name-ignored', suite: 'magic-group-resources', ...GFIND, method: 'search',
+    was: 'not shipped — guards TODO 389: knowing the group\'s name did not cut the base time to 30 days (MitS p.65)',
+    impl: (n) => n > 0 ? { found: true, days: Math.ceil(60 / n), base: 60 } : { found: false, days: 60, base: 60 },
+  },
+  {
+    id: 'group-dues-not-shared', suite: 'magic-group-resources', ...GRES, method: 'shareOf',
+    was: 'not shipped — guards TODO 389: dues were the whole lifestyle cost, not split by members; MitS p.64',
+    impl: (key) => GRES_COST(key),
+  },
+  {
+    id: 'group-dues-patron-ignored', suite: 'magic-group-resources', ...GRES, method: 'duesOf',
+    was: 'not shipped — guards TODO 389: a patron that picks up the resources still left dues; MitS p.64',
+    impl: function (group, members) { const typed = Math.max(0, Math.trunc(Number(group?.dues) || 0)); return typed > 0 ? typed : this.shareOf(group?.level, members); },
+  },
+  {
+    id: 'group-dues-typed-ignored', suite: 'magic-group-resources', ...GRES, method: 'duesOf',
+    was: 'not shipped — guards TODO 389: a figure the GM typed was overruled by the level (the GM can always override)',
+    impl: function (group, members) { if (group?.patron?.on && group.patron.pays) return 0; return this.shareOf(group?.level, members); },
+  },
+  {
+    id: 'group-patron-chance-flat', suite: 'magic-group-resources', ...GRES, method: 'patronMax',
+    was: 'not shipped — guards TODO 389: every level had the same patron chance; MitS p.66: Low/Middle 1, High 1-2, Luxury 1-4',
+    impl: function (key) { return this.level(key) && !["street", "squatter"].includes(key) ? 1 : 0; },
+  },
+  {
+    id: 'group-ritual-discount-flat', suite: 'magic-group-resources', ...GRES, method: 'ritualPrice',
+    was: 'not shipped — guards TODO 389: ritual materials had one discount at every level; MitS p.64: 10/25/50%',
+    impl: (price) => Math.ceil(Math.max(0, Number(price) || 0) * 0.9),
+  },
+  {
+    id: 'group-dues-billed-once', suite: 'magic-group-resources', ...GDUES, method: 'monthsDue',
+    was: 'not shipped — guards TODO 389: missed months of dues were never added up',
+    impl: (dueAt, now) => (dueAt !== null && Number(dueAt) <= Number(now) ? 1 : 0),
+  },
+  {
+    id: 'group-generate-always-rolled', suite: 'magic-group-resources', ...GGEN, method: 'has',
+    was: 'not shipped — guards TODO 389: an Always stricture was rolled like the rest; MitS p.66 table',
+    impl: function (key, type, d6) { const max = this.STRICTURES[key]?.[type] ?? 0; return Math.min(max, 5) >= Math.trunc(Number(d6) || 0) && Math.trunc(Number(d6) || 0) >= 1; },
+  },
+  {
+    id: 'group-generate-size-additive', suite: 'magic-group-resources', ...GGEN, method: 'rollSize',
+    was: 'not shipped — guards TODO 389: the 2D6×5 size row added 5 instead of multiplying; MitS p.66',
+    impl: function (r, roll) { const s = this.sizeRow(r); const sum = Array.from({ length: s.dice[0] }, () => roll(s.dice[1])).reduce((a, b) => a + b, 0); return sum + s.plus + (s.mult > 1 ? s.mult : 0); },
+  },
+  {
+    id: 'group-generate-restrictions-shift', suite: 'magic-group-resources', ...GGEN, method: 'restrictions',
+    was: 'not shipped — guards TODO 389: restrictions read one row off the table; MitS p.66',
+    impl: (r) => (r <= 3 ? [] : r <= 5 ? ["biological"] : r <= 7 ? ["moral"] : r <= 9 ? ["tradition"] : ["social"]),
   },
 ];

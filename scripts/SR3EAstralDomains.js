@@ -4,6 +4,8 @@
  */
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
 import { AstralProjection } from './data/astral-projection.mjs';
+import { DayNight } from './data/day-night.mjs';
+import { Calendar } from './data/calendar.mjs';
 import { SpiritDomains } from './data/spirit-domains.mjs';
 import { RiggerProjection } from './data/rigger-projection.mjs';
 import { VehicleSpell } from './data/vehicle-spell.mjs';
@@ -33,6 +35,8 @@ export class SR3EAstralDomains {
         if (change) {
           options.sr3eProjection = { change, hours: actor.system.astralHours ?? 0 };
           sys.astralHours = 0;
+          // The clock the hours are counted from (TODO 387): stamped on leaving, cleared on return.
+          sys.astralSince = change === 'leave' ? (game.time?.worldTime ?? 0) : null;
           // Going astral while jacked in (MitS p.31, TODO 426): a Willpower (10) Test is OFFERED on the card — never rolled for them.
           const sit = RiggerProjection.situation({ from, to: sys.astralMode, matrixUserMode: actor.system.matrixUserMode,
             riggedVehicles: SR3EAstralDomains.jackedVehicles(actor) });
@@ -107,12 +111,78 @@ export class SR3EAstralDomains {
     const before = actor.system.astralHours ?? 0;
     const hours = AstralProjection.stepHours(before, delta);
     if (hours === before) return;
+    await SR3EAstralDomains.setHours(actor, hours);
+  }
+
+  static async setHours(actor, hours) {
     await actor.update({ 'system.astralHours': hours });
     const essence = essenceOf(actor);
     const dead = AstralProjection.isDead(essence, hours);
     await say(actor, `🌌 ${actor.name} — ${hours} h away from the body`,
       AstralProjection.hourText(essence, hours)
       + (dead ? '<br><b style="color:var(--sr-red)">⚠ The body is at 0 Essence — it dies (SR3 p.173). The GM decides.</b>' : ''));
+  }
+
+  /** Sunrise and sunset as the GM set them (world settings; default 06:00 and 18:00). */
+  static dayTimes() {
+    return DayNight.hours(game.settings.get(SYS, 'sunriseHour'), game.settings.get(SYS, 'sunsetHour'));
+  }
+
+  /** Everyone projecting now: live characters and NPCs in astral mode (never spirits). */
+  static projectors() {
+    return game.actors.filter(a => ['character', 'npc'].includes(a.type) && game.sr3e.isLiveActor(a)
+      && a.system.astralMode === 'astral' && !flag(a, 'isSpirit'));
+  }
+
+  /** The nature spirits a sunrise or sunset sends away. */
+  static natureSpirits() {
+    return game.actors.filter(a => game.sr3e.isLiveActor(a) && flag(a, 'isSpirit')
+      && SpiritDomains.vanishesAtSunrise(flag(a, 'spiritCategory') ?? flag(a, 'spiritType')));
+  }
+
+  /**
+   * The world clock moved forward (TODO 387): OFFER the hours projectors have been away and, if a sunrise or sunset
+   * was passed, the 🌅 list. Nothing is applied without the GM's Confirm; Leave keeps everything as it was.
+   */
+  static async offerClock(before, after) {
+    if (!game.user.isGM || !(after > before)) return;
+    const times = SR3EAstralDomains.dayTimes();
+    const adds = SR3EAstralDomains.projectors().map(actor => ({
+      actor, add: AstralProjection.hoursToAdd({ hours: actor.system.astralHours, since: actor.system.astralSince, now: after, advance: after - before }),
+    })).filter(r => r.add > 0);
+    const cross = DayNight.crossings(before, after, times);
+    const spirits = cross.any ? SR3EAstralDomains.natureSpirits() : [];
+    if (!adds.length && !spirits.length) return;
+    const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const rows = adds.map(({ actor, add }) => `<label style="display:flex;gap:6px;align-items:center">
+        <input type="checkbox" class="sr-clock-hours" data-id="${actor.id}" checked/> 🌌 ${esc(actor.name)} +
+        <input type="number" class="sr-clock-add" data-id="${actor.id}" value="${add}" min="0" style="width:56px"/> h
+        <span style="color:var(--sr-muted)">(away ${actor.system.astralHours ?? 0} h → body Essence ${AstralProjection.bodyEssence(essenceOf(actor), (actor.system.astralHours ?? 0) + add)})</span></label>`).join('');
+    const sun = spirits.map(a => `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="sr-clock-spirit" value="${a.id}" checked/> 🌅 ${esc(a.name)}</label>`).join('');
+    let pick = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: '🌌 The clock moved on' },
+      content: `<p style="font-size:12px">${esc(Calendar.format(before, { time: true }))} → ${esc(Calendar.format(after, { time: true }))}.</p>
+        ${rows ? `<p style="font-size:12px;margin:6px 0 2px">The body loses 1 Essence at the end of every hour away (SR3 p.173). Hours to add — edit or untick:</p>${rows}` : ''}
+        ${sun ? `<p style="font-size:12px;margin:6px 0 2px">Passed ${esc(DayNight.crossingText(cross))} (sunrise ${DayNight.clock(times.sunrise)}, sunset ${DayNight.clock(times.sunset)}). Nature spirits vanish at sunrise and sunset, services unused are lost (SR3 p.186):</p>${sun}` : ''}`,
+      buttons: [
+        { label: 'Confirm', action: 'ok', default: true, callback: (_e, _b, d) => {
+          const el = d.element;
+          pick = {
+            hours: [...el.querySelectorAll('.sr-clock-hours:checked')].map(c => ({
+              id: c.dataset.id, add: Math.max(0, Math.floor(Number(el.querySelector(`.sr-clock-add[data-id="${c.dataset.id}"]`)?.value) || 0)) })),
+            spirits: [...el.querySelectorAll('.sr-clock-spirit:checked')].map(c => c.value),
+          };
+        } },
+        { label: 'Leave as it is', action: 'cancel' },
+      ],
+    });
+    if (!pick) return;
+    for (const { id, add } of pick.hours) {
+      const actor = actorFrom(id);
+      if (actor && add > 0) await SR3EAstralDomains.setHours(actor, (actor.system.astralHours ?? 0) + add);
+    }
+    if (pick.spirits.length) await SR3EAstralDomains.departSpirits(pick.spirits.map(i => actorFrom(i)).filter(Boolean));
   }
 
   /** The nature (and other) spirits this conjurer holds, as `{ actor, typeKey, services }`. */
@@ -148,8 +218,7 @@ export class SR3EAstralDomains {
 
   /** 🌅 GM tool: every nature spirit departs at sunrise and sunset (SR3 p.186). Untick to keep one. */
   static async openSunrise() {
-    const spirits = game.actors.filter(a => game.sr3e.isLiveActor(a) && flag(a, 'isSpirit')
-      && SpiritDomains.vanishesAtSunrise(flag(a, 'spiritCategory') ?? flag(a, 'spiritType')));
+    const spirits = SR3EAstralDomains.natureSpirits();
     if (!spirits.length) return void ui.notifications.info('No nature spirits to send away.');
     const rows = spirits.map(a =>
       `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" value="${a.id}" checked/> ${a.name}</label>`).join('');
@@ -166,8 +235,13 @@ export class SR3EAstralDomains {
       ],
     });
     if (!ids?.length) return;
+    await SR3EAstralDomains.departSpirits(spirits.filter(a => ids.includes(a.id)));
+  }
+
+  /** Remove these nature spirits (tokens and actors) and announce it. */
+  static async departSpirits(list) {
     const names = [];
-    for (const spirit of spirits.filter(a => ids.includes(a.id))) {
+    for (const spirit of list) {
       names.push(spirit.name);
       for (const scene of game.scenes) {
         const tokens = scene.tokens.filter(tk => tk.actorId === spirit.id).map(tk => tk.id);

@@ -22,6 +22,19 @@ export const AstralProjection = {
     return Math.max(0, hoursAway(hours) + (Number(delta) || 0));
   },
 
+  /**
+   * Hours the clock moving on could ADD for someone projecting (TODO 387). With a leave stamp (`astralSince`) the total
+   * is whole hours since they left, less the hours already counted — so a part hour carries over and an hour the GM
+   * typed in by hand is never counted twice. Without one, the whole hours of this advance.
+   */
+  hoursToAdd({ hours = 0, since = null, now = 0, advance = 0 } = {}) {
+    const have = hoursAway(hours);
+    if (since !== null && since !== undefined && Number.isFinite(Number(since))) {
+      return Math.max(0, Math.floor(((Number(now) || 0) - Number(since)) / 3600) - have);
+    }
+    return Math.max(0, Math.floor((Number(advance) || 0) / 3600));
+  },
+
   /** The body's Essence after that many whole hours away. */
   bodyEssence(essence, hours) {
     return Math.max(0, round2((Number(essence) || 0) - hoursAway(hours)));

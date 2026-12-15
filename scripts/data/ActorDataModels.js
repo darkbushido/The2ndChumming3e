@@ -345,6 +345,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       linkLocked:              new BooleanField({ initial: false }),
       astralMode:              new StringField({ initial: '' }),
       astralHours:             new NumberField({ integer: true, initial: 0, min: 0 }),   // whole hours projected, SR3 p.173 (TODO 371)
+      astralSince:      new NumberField({ integer: true, initial: null, nullable: true }),   // world time the projection began (TODO 387)
       domain:                  new StringField({ initial: '' }),   // a shaman's current domain, SR3 p.184
       // A dual being's natural armour — a critter's Armor power. Reduces astral damage's Power (SR3 p.175, TODO 177).
       naturalArmor:            new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -474,6 +475,7 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       linkLocked:       new BooleanField({ initial: false }),
       astralMode:       new StringField({ initial: '' }),
       astralHours:      new NumberField({ integer: true, initial: 0, min: 0 }),   // whole hours projected, SR3 p.173 (TODO 371)
+      astralSince:      new NumberField({ integer: true, initial: null, nullable: true }),   // world time the projection began (TODO 387)
       domain:           new StringField({ initial: '' }),   // a shaman's current domain, SR3 p.184
       naturalArmor:     new NumberField({ integer: true, initial: 0, min: 0 }),   // SR3 p.175, TODO 177
       magicTradition:   new StringField({ initial: '' }),
