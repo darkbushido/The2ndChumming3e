@@ -148,6 +148,10 @@ export const KarmaPool = {
  * `isFocus`. ⚠ Order matters: "Spell Category" must be tried before "Spell".
  */
 export const FOCUS_BONDING = [
+  // MitS pp.45, 71, 169 (TODO 392): before 'expendable', whose /expendable/ would catch "Expendable Anchoring Focus".
+  // 1 × Force expendable, 3 × Force reusable — the First Bonding table (p.45) prints 2 × and 5 ×; see data/anchoring.mjs.
+  { key: 'anchorexp',  label: 'Expendable Anchoring Focus', perForce: 1, re: /expendable\s*anchor/i },
+  { key: 'anchorre',   label: 'Reusable Anchoring Focus',   perForce: 3, re: /anchor/i },
   { key: 'expendable', label: 'Expendable Spell Focus', perForce: 0, re: /expendable/i },
   { key: 'category',   label: 'Spell Category Focus',   perForce: 3, re: /spell\s*category|category\s*focus/i },
   // MitS p.45 (TODO 419) — before the Specific row, whose /spell focus/ must not catch a "Spell Defense Focus".

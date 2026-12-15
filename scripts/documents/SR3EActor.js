@@ -3465,6 +3465,8 @@ _prepareCharacter(sys, attr) {
     // A detection spell is held on the SUBJECT who has the sense (p.191), not on what it finds.
     let html = SR3EActor.sustainButton(sc.attackerActorId, {
       name: sc.spellName, force: sc.force, spellItemId: sc.spellId, target: sc.subjectName ?? sc.targetNames ?? '',
+      castCentering: sc.centeringDrain ?? 0,   // for quickening's second Drain test (MitS p.78, TODO 394)
+      focus: !!sc.anchor,                      // an anchor holds it: no TN for the owner (MitS p.72, TODO 392)
     });
     // What holding it means, in plain words — Permanent is NOT a one-shot (played 2026-11-22, SR3 p.178).
     const why = Sustaining.SpellDuration.durationExplain(sc.duration, { drain: sc.drainStr, name: sc.spellName });
@@ -5898,6 +5900,7 @@ _prepareCharacter(sys, attr) {
     miji:           ['SR3EMIJI',  '_postMIJIOpposed'],
     'ward-fool':    ['SR3EWard',  '_postFoolResult'],
     masking:        ['SR3EMetamagic', '_postMasking'],   // TODO 379
+    quickbarrier:   ['SR3EMetamagic', '_postQuickBarrier'],   // TODO 394 — a quickened spell at an astral barrier, MitS p.83
     'ortho-system': ['SR3EActor', '_postOrthoSystemResult'],
     'ortho-ic':     ['SR3EActor', '_postOrthoICAttackResult'],
     'ortho-tar':    ['SR3ETarIC', 'onOpposed'],   // TODO 372 — Tar Baby / Tar Pit, SR3 p.228
@@ -5914,6 +5917,11 @@ _prepareCharacter(sys, attr) {
     banish:           ['SR3EActor', '_postBanishFollowUp'],
     centered:          ['SR3EMetamagic', '_centered'],      // TODO 379 — Centering rolled first (MitS p.73)
     quickenHold:       ['SR3EMetamagic', '_holdRolled'],
+    maskingWard:       ['SR3EMetamagic', '_maskingWard'],   // TODO 394 — MitS p.89
+    anchorLink:        ['SR3EAnchoring', '_linkRolled'],     // TODO 392 — the Linking Test, MitS p.71
+    centeredPower:     ['SR3EMetamagic', '_centeredPower'],  // TODO 394 — an adept centers against power Drain, MitS p.74
+    tattooAlchemy:     ['SR3EMetamagic', '_tattooAlchemy'],  // TODO 394 — the ink, MitS p.78
+    tattooDraw:        ['SR3EMetamagic', '_tattooDrawn'],    // TODO 394 — the Tattooing Test, MitS p.78
     invoke:            ['SR3EMetamagic', '_invoked'],
     maskingAlone:      ['SR3EMetamagic', '_maskingAlone'],
     cleanse:           ['SR3EMetamagic', '_cleansed'],
@@ -9738,14 +9746,22 @@ _prepareCharacter(sys, attr) {
       </div>`,
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
     });
-    await actor._postDrainCard({
+    const drain = {
       drainTNOverride: drainTN,
       drainLevel,
       drainIsPhysical: false,
       spellName: `Attribute Boost (${label})`,
       force: boosted,
       sorceryRating: 0,
-    });
+    };
+    // An adept who knows Centering may center against ANY Drain from a power, this one included (MitS p.74, TODO 394) —
+    // offered on a card for the adept to click, never rolled on the GM's client.
+    if (game.sr3e.SR3EMetamagic?.canCenterPowerDrain(actor)) {
+      await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+        content: `<div class="sr-roll-card"><div class="sr-roll-meta">${actor.name} may center against this Drain first (a Free Action, MitS p.74).</div>${game.sr3e.SR3EMetamagic.powerDrainButtons(actor, drain)}</div>` });
+      return;
+    }
+    await actor._postDrainCard(drain);
   }
 
   /** Power bonus for a charge that lands (CC p.86). Pure, and deliberately not inlined. */
@@ -14075,6 +14091,7 @@ _prepareCharacter(sys, attr) {
           <div class="sr-assen-tier ${tierClass}">${tierLabel}</div>
           <div class="sr-assen-body">${bodyHtml}</div>
           ${auraBtn}
+          ${actorId && successes > 0 ? `<div class="sr-soak-action"><button class="sr-pierce-btn" data-payload='${JSON.stringify({ actorId }).replace(/'/g, '&#39;')}' title="A masked initiate's aura reads as mundane or non-initiate until the mask is seen through (MitS p.76)">🎭 The subject may be masked — see through it…</button></div>` : ''}
         </div>
       `,
     });

@@ -7831,4 +7831,227 @@ export const MUTANTS = [
     was: 'an astral quest took a fixed 14 days instead of the Quest Rating in days; MitS p.70',
     impl: () => 14,
   },
+  /* ── TODO 392: anchoring (MitS pp.70-73, 45, 169) ─────────────────────────────────────────── */
+  {
+    id: 'anchor-bond-karma-table', suite: 'anchoring', module: '../scripts/data/anchoring.mjs', klass: 'Anchoring', method: 'bondKarma',
+    was: 'an anchor was bonded at the First Bonding table\'s 2 × / 5 × Force, which the text, examples and gear table (1 × / 3 ×) all contradict; MitS pp.45, 71, 169',
+    impl: (kind, force) => ({ anchorexp: 2, anchorre: 5 }[kind] ?? null) && ({ anchorexp: 2, anchorre: 5 }[kind]) * Math.max(0, Math.trunc(force)),
+  },
+  {
+    id: 'anchor-capacity-ignores-detection', suite: 'anchoring', module: '../scripts/data/anchoring.mjs', klass: 'Anchoring', method: 'capacity',
+    was: 'a detection-spell trigger did not count against the anchor\'s Force; MitS p.71',
+    impl: (anchorForce, spellForce) => ({ total: spellForce, max: anchorForce, ok: spellForce <= anchorForce, over: Math.max(0, spellForce - anchorForce) }),
+  },
+  {
+    id: 'anchor-link-retry-no-penalty', suite: 'anchoring', module: '../scripts/data/anchoring.mjs', klass: 'Anchoring', method: 'linkTN',
+    was: 'the second Linking Test had the same target number; it is +2; MitS p.72',
+    impl: spellForce => Math.max(2, Math.trunc(spellForce)),
+  },
+  {
+    id: 'anchor-link-second-fail-no-drain', suite: 'anchoring', module: '../scripts/data/anchoring.mjs', klass: 'Anchoring', method: 'linkOutcome',
+    was: 'a second failed Linking Test owed no Drain for the spell; MitS p.72',
+    impl: ({ successes = 0, allOnes = false, attempt = 1 } = {}) => allOnes ? { linked: false, retry: false, destroyed: true, owesSpellDrain: false }
+      : successes > 0 ? { linked: true, retry: false, destroyed: false, owesSpellDrain: false }
+      : attempt < 2 ? { linked: false, retry: true, destroyed: false, owesSpellDrain: false } : { linked: false, retry: false, destroyed: false, owesSpellDrain: false },
+  },
+  {
+    id: 'anchor-linking-drain-no-half-force', suite: 'anchoring', module: '../scripts/data/anchoring.mjs', klass: 'Anchoring', method: 'linkingDrain',
+    was: 'the Linking Drain left out half the anchor\'s Force on the Drain Power; MitS p.72',
+    impl: ({ anchorForce = 0, detection = null } = {}) => detection
+      ? { tn: Math.max(2, detection.tn), level: 'S', withDetection: true } : { tn: Math.max(2, Math.floor(anchorForce / 2)), level: 'M', withDetection: false },
+  },
+  {
+    id: 'anchor-linking-drain-detection-levels', suite: 'anchoring', module: '../scripts/data/anchoring.mjs', klass: 'Anchoring', method: 'linkingDrain',
+    was: 'a detection-spell trigger added no +2 Drain Levels to the Linking Drain; MitS p.72',
+    impl: ({ anchorForce = 0, detection = null } = {}) => detection
+      ? { tn: Math.max(2, detection.tn + Math.floor(anchorForce / 2)), level: detection.level, withDetection: true } : { tn: Math.max(2, Math.floor(anchorForce / 2)), level: 'M', withDetection: false },
+  },
+  {
+    id: 'anchor-expendable-relinks', suite: 'anchoring', module: '../scripts/data/anchoring.mjs', klass: 'Anchoring', method: 'afterUse',
+    was: 'an expendable anchor was treated as reusable after it went off; it is used up; MitS p.73',
+    impl: ({ deactivated = true } = {}) => (deactivated ? { keepsSpell: false, relink: true, burnedOut: false } : { keepsSpell: true, relink: false, burnedOut: false }),
+  },
+  {
+    id: 'anchor-defeated-sustained-goes-off', suite: 'anchoring', module: '../scripts/data/anchoring.mjs', klass: 'Anchoring', method: 'whenDefeated',
+    was: 'a defeated anchor set off every linked spell, not just the instant ones; MitS p.73',
+    impl: ({ killed = false } = {}) => ({ triggers: !killed, lost: false, destroyed: !!killed }),
+  },
+  {
+    id: 'anchor-bonded-price-no-multiplier', suite: 'anchoring', module: '../scripts/data/anchoring.mjs', klass: 'Anchoring', method: 'bondedPrice',
+    was: 'a bonded anchor cost the same as an unbonded one; the base is × 5, +1,000¥ a Force of spell; MitS p.169',
+    impl: (kind, force) => ({ nuyen: (kind === 'anchorexp' ? 3000 : 30000) * force, avail: '5/48 hrs', index: 2 }),
+  },
+  {
+    id: 'anchor-trigger-dice-recomputed', suite: 'anchoring', module: '../scripts/data/anchoring.mjs', klass: 'Anchoring', method: 'triggerDice',
+    was: 'a triggered anchor rolled the spell\'s Force instead of the dice noted at linking; MitS p.72',
+    impl: anchor => Math.max(0, Math.trunc(anchor?.force ?? 0)),
+  },
+  /* ── TODO 393: possessing (MitS pp.76-77) ──────────────────────────────────────────────────── */
+  {
+    id: 'possess-hours-double', suite: 'possessing', module: '../scripts/data/possessing.mjs', klass: 'Possessing', method: 'hours',
+    was: 'a possession lasted twice the grade in hours; MitS p.77',
+    impl: grade => Math.max(0, Math.trunc(grade)) * 2,
+  },
+  {
+    id: 'possess-unwilling-no-penalty', suite: 'possessing', module: '../scripts/data/possessing.mjs', klass: 'Possessing', method: 'tnModifier',
+    was: 'an unwilling host\'s subconscious resistance (+2 to all target numbers) was forgotten; MitS p.77',
+    impl: () => 0,
+  },
+  {
+    id: 'possess-mental-from-host', suite: 'possessing', module: '../scripts/data/possessing.mjs', klass: 'Possessing', method: 'attributes',
+    was: 'the possessor used the host\'s Mental attributes; he keeps his own and takes the host\'s Physical; MitS p.77',
+    impl: (host = {}) => ({ body: host.body, quickness: host.quickness, strength: host.strength, intelligence: host.intelligence, willpower: host.willpower, charisma: host.charisma, reaction: 0, magic: 0 }),
+  },
+  {
+    id: 'possess-willing-no-drain', suite: 'possessing', module: '../scripts/data/possessing.mjs', klass: 'Possessing', method: 'departure',
+    was: 'a willing host owed no Drain when the possessor left; Power Magic + grade, Deadly Stun; MitS p.77',
+    impl: ({ stunHeld = 0 } = {}) => ({ stunHeld, hostDrain: null, remembers: false }),
+  },
+  {
+    id: 'possess-unconscious-resists', suite: 'possessing', module: '../scripts/data/possessing.mjs', klass: 'Possessing', method: 'contested',
+    was: 'an unconscious dual being got to resist; it cannot; MitS p.76',
+    impl: ({ willing = false } = {}) => !willing,
+  },
+  {
+    id: 'possess-clock-late', suite: 'possessing', module: '../scripts/data/possessing.mjs', klass: 'Possessing', method: 'clock',
+    was: 'the possession\'s hours ran out one second late (strictly greater); MitS p.77',
+    impl: ({ startedAt = 0, now = 0, hours = 0 } = {}) => {
+      const used = Math.max(0, now - startedAt), left = Math.max(0, hours * 3600 - used);
+      return { usedHours: Math.floor(used / 3600), leftHours: Math.ceil(left / 3600), leftSeconds: left, expired: used > hours * 3600 };
+    },
+  },
+  /* ── TODO 394: the metamagic extras ────────────────────────────────────────────────────────── */
+  {
+    id: 'centering-open-test-rounds-down', suite: 'metamagic', module: '../scripts/data/metamagic.mjs', klass: 'Centering', method: 'openTestBonus',
+    was: 'an adept\'s Open Test took half his Centering dice rounded DOWN; it is rounded up; MitS p.74',
+    impl: rating => Math.floor(Math.max(0, Math.trunc(rating)) / 2),
+  },
+  {
+    id: 'centering-adept-no-power-drain', suite: 'metamagic-extras', module: '../scripts/data/metamagic.mjs', klass: 'Centering', method: 'adeptCentersDrain',
+    was: 'an adept could not center against the Drain of his powers; MitS p.74',
+    impl: () => false,
+  },
+  {
+    id: 'greatform-points-round-up', suite: 'metamagic-extras', module: '../scripts/data/metamagic.mjs', klass: 'GreatForm', method: 'points',
+    was: 'a great form\'s bonus points were grade ÷ 2 rounded up; they round down; MitS p.107',
+    impl: grade => Math.ceil(Math.max(0, Math.trunc(grade)) / 2),
+  },
+  {
+    id: 'greatform-reach-costs-one', suite: 'metamagic-extras', module: '../scripts/data/metamagic.mjs', klass: 'GreatForm', method: 'allocate',
+    was: 'a Reach increase cost 1 point instead of 2; MitS p.107',
+    impl: (grade, w = {}) => { const have = Math.floor(grade / 2), spent = (w.armor | 0) + (w.body | 0) + (w.reach | 0); return { have, spent, left: have - spent, ok: spent <= have }; },
+  },
+  {
+    id: 'greatform-allies-can-invoke', suite: 'metamagic-extras', module: '../scripts/data/metamagic.mjs', klass: 'GreatForm', method: 'excluded',
+    was: 'watchers, allies and ancestor spirits were offered a great form; they have none; MitS p.75',
+    impl: () => null,
+  },
+  {
+    id: 'tattoo-radicals-round-down', suite: 'metamagic-extras', module: '../scripts/data/metamagic.mjs', klass: 'TattooQuickening', method: 'radicals',
+    was: 'a tattoo\'s inks needed 1 unit of radicals per 2 Force rounded down; MitS p.78',
+    impl: force => Math.floor(Math.max(0, Math.trunc(force)) / 2),
+  },
+  {
+    id: 'tattoo-area-not-squared', suite: 'metamagic-extras', module: '../scripts/data/metamagic.mjs', klass: 'TattooQuickening', method: 'minArea',
+    was: 'a tattoo\'s minimum size was Force × 100 cm², not Force squared × 100; MitS p.78',
+    impl: force => Math.max(0, Math.trunc(force)) * 100,
+  },
+  {
+    id: 'tattoo-dispel-not-doubled', suite: 'metamagic-extras', module: '../scripts/data/metamagic.mjs', klass: 'Quickening', method: 'dispelForce',
+    was: 'a tattoo\'s dispel Force was the Karma, not twice the Karma; MitS p.78',
+    impl: karma => Math.max(0, Math.trunc(karma)),
+  },
+  {
+    id: 'quickened-barrier-tie-passes', suite: 'metamagic-extras', module: '../scripts/data/metamagic.mjs', klass: 'Quickening', method: 'barrier',
+    was: 'a quickened spell won a tie against an astral barrier; a tie goes to the barrier; MitS p.83',
+    impl: (s, b) => ({ passes: s >= b, destroyed: !(s >= b), creatorKnows: s >= b }),
+  },
+  {
+    id: 'sacrifice-kill-full-essence', suite: 'metamagic-extras', module: '../scripts/data/metamagic.mjs', klass: 'Sacrificing', method: 'reduction',
+    was: 'a killed donor lowered the Force by his whole Essence instead of half; MitS p.133',
+    impl: ({ boxes = 0, killed = false, essence = 0 } = {}) => boxes + (killed ? Math.floor(essence) : 0),
+  },
+  {
+    id: 'sacrifice-force-can-hit-zero', suite: 'metamagic-extras', module: '../scripts/data/metamagic.mjs', klass: 'Sacrificing', method: 'effectiveForce',
+    was: 'sacrificing could take the Drain Force below 1; MitS p.133',
+    impl: (force, { boxes = 0, killed = false, essence = 0 } = {}) => Math.max(0, force - (boxes + (killed ? Math.floor(essence / 2) : 0))),
+  },
+  {
+    id: 'maskward-needs-highest-grade', suite: 'metamagic-extras', module: '../scripts/data/metamagic.mjs', klass: 'MaskingWard', method: 'needed',
+    was: 'a ward made by several initiates used the highest grade instead of the lowest; MitS p.89',
+    impl: (creators, viewer) => Math.max(1, Math.max(...(Array.isArray(creators) ? creators : [creators])) - viewer),
+  },
+  {
+    id: 'maskward-unmasked-force', suite: 'metamagic-extras', module: '../scripts/data/metamagic.mjs', klass: 'MaskingWard', method: 'masks',
+    was: 'a masking ward hid effects of any Force; only its own Force or less; MitS p.89',
+    impl: () => true,
+  },
+  {
+    id: 'maskcover-grade-not-force', suite: 'metamagic-extras', module: '../scripts/data/metamagic.mjs', klass: 'Masking', method: 'coverage',
+    was: 'a mask hid any number of foci and spells; only Force equal to the grade without a deliberate test; MitS p.76',
+    impl: () => ({ total: 0, free: 0, hidden: true, needsDeliberate: false, tn: null }),
+  },
+  {
+    id: 'sustain-offer-drops-cast-centering', suite: 'metamagic-extras',
+    source: { file: 'scripts/documents/SR3EActor.js',
+              to:   'castCentering: sc.centeringDrain ?? 0,',
+              from: 'castCentering: 0,' },
+    was: 'the sustain offer left out the cast\'s Centering successes, so quickening\'s second Drain test could not use them; MitS p.78 (TODO 394)',
+  },
+  {
+    id: 'quicken-second-drain-no-centering', suite: 'metamagic-extras',
+    source: { file: 'scripts/SR3EMetamagic.js',
+              to:   'centeringDrain: Quickening.secondDrainCentering(e.castCentering) }).replace',
+              from: '}).replace' },
+    was: 'quickening\'s second Drain test ignored the cast\'s Centering successes; MitS p.78 (TODO 394)',
+  },
+  {
+    id: 'invoke-allows-allies', suite: 'metamagic-extras',
+    source: { file: 'scripts/SR3EMetamagic.js',
+              to:   'const none = GreatForm.excluded(typeKey, label);',
+              from: 'const none = null;' },
+    was: 'invoking a watcher, ally or ancestor spirit went ahead; they have no great form; MitS p.75 (TODO 394)',
+  },
+  {
+    id: 'anchor-trigger-rolls-force', suite: 'anchoring',
+    source: { file: 'scripts/SR3EAnchoring.js',
+              to:   'Math.max(1, Anchoring.triggerDice(a))',
+              from: 'Math.max(1, a.force)' },
+    was: 'a triggered anchor rolled the spell\'s Force, not the dice noted at linking; MitS p.72 (TODO 392)',
+  },
+  {
+    id: 'boost-drain-no-adept-centering', suite: 'metamagic-extras',
+    source: { file: 'scripts/documents/SR3EActor.js',
+              to:   'game.sr3e.SR3EMetamagic?.canCenterPowerDrain(actor)',
+              from: 'false' },
+    was: 'a lapsed Attribute Boost never offered an adept Centering against its Drain; MitS p.74 (TODO 394)',
+  },
+  {
+    id: 'sacrifice-ignores-reduction', suite: 'metamagic-extras',
+    source: { file: 'scripts/SR3EMetamagic.js',
+              to:   'Sacrificing.effectiveForce(out.force, out)',
+              from: 'out.force' },
+    was: 'Sacrificing resisted Drain at the full Force; MitS p.133 (TODO 394)',
+  },
+  {
+    id: 'anchor-link-pool-unpaid', suite: 'anchoring',
+    source: { file: 'scripts/SR3EAnchoring.js',
+              to:   'const linkPool = Math.max(0, spent - Math.min(out.castPool, spent));',
+              from: 'const linkPool = out.lPool;' },
+    was: 'the Linking Test rolled Spell Pool dice that were asked for, not paid for (TODO 392)',
+  },
+  {
+    id: 'possession-clock-unhooked', suite: 'possessing',
+    source: { file: 'scripts/sr3e.js',
+              to:   "Hooks.on('updateWorldTime', () => SR3EPossession.checkClock());",
+              from: '' },
+    was: 'a possession\'s hours were never checked when the world clock moved; MitS p.77 (TODO 393)',
+  },
+  {
+    id: 'quickened-barrier-unregistered', suite: 'metamagic-extras',
+    source: { file: 'scripts/documents/SR3EActor.js',
+              to:   "quickbarrier:   ['SR3EMetamagic', '_postQuickBarrier']",
+              from: '' },
+    was: 'the quickened-spell barrier test had no result poster; MitS p.83 (TODO 394)',
+  },
 ];

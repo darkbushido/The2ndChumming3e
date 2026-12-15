@@ -45,6 +45,8 @@ function sustainedSpellsField() {
     target:      new StringField({ initial: '' }),
     focus:       new BooleanField({ initial: false }),
     quickened:   new NumberField({ integer: true, initial: 0, min: 0 }),   // Karma paid (MitS p.77, TODO 379)
+    quickenedTattoo: new BooleanField({ initial: false }),                  // a tattoo: dispel Force is twice the Karma (MitS p.78, TODO 394)
+    castCentering: new NumberField({ integer: true, initial: 0, min: 0 }),  // Centering-against-Drain successes rolled at the cast, for the second Drain test (MitS p.78, TODO 394)
     spiritHeld:  new StringField({ initial: '' }),   // held by an elemental's Spell Sustaining service (SR3 p.187, TODO 369)
   }), { initial: () => [] });
 }
@@ -100,6 +102,20 @@ function metamagicField() {
     via:   new StringField({ initial: '' }),
     area:  new StringField({ initial: '' }),   // adept centering skill area (MitS p.74, TODO 379)
   }), { initial: () => [] });
+}
+/** Possessing (MitS pp.76-77, TODO 393; rules in data/possessing.mjs): who the possessor rides, since when (world seconds), the Stun held for the host. */
+function possessionField() {
+  return new SchemaField({
+    active:     new BooleanField({ initial: false }),
+    hostRef:    new StringField({ initial: '' }),
+    hostName:   new StringField({ initial: '' }),
+    willing:    new BooleanField({ initial: false }),
+    unconscious: new BooleanField({ initial: false }),
+    startedAt:  new NumberField({ integer: true, initial: 0 }),
+    hours:      new NumberField({ integer: true, initial: 0, min: 0 }),
+    stunHeld:   new NumberField({ integer: true, initial: 0, min: 0 }),
+    warned:     new BooleanField({ initial: false }),
+  });
 }
 /** Failed tries at learning a metamagic technique · MitS p.69 (TODO 381): none again until a new grade, three is final. */
 function metamagicAttemptsField() {
@@ -357,6 +373,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       powerGeasa: powerGeasaField(),
       ...geasSurrenderFields(),
       metamagic: metamagicField(),
+      possession: possessionField(),
       metamagicAttempts: metamagicAttemptsField(),
       initiationLog: initiationLogField(),
       thesis: thesisField(),
@@ -485,6 +502,7 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       powerGeasa: powerGeasaField(),
       ...geasSurrenderFields(),
       metamagic: metamagicField(),
+      possession: possessionField(),
       metamagicAttempts: metamagicAttemptsField(),
       initiationLog: initiationLogField(),
       thesis: thesisField(),

@@ -167,6 +167,7 @@ export const SR3EInitiation = {
         ${SR3EInitiation.magicalPowerHtml(actor)}
         <div style="font-size:12px;margin-top:6px">Metamagic: ${techRows || '<span style="color:var(--sr-dim)">none learned</span>'}</div>
         ${SR3EInitiation.techniquesHtml(known)}
+        ${game.sr3e.SR3EPossession.statusHtml(actor)}
         ${(sys.signatureFailures ?? 0) ? `<div style="font-size:12px;color:var(--sr-muted)">Astral signature attempts failed: ${sys.signatureFailures} (next TN +${sys.signatureFailures})</div>` : ''}
         ${sys.thesis?.written ? `<div style="font-size:12px;color:var(--sr-muted)">Thesis written (${sys.thesis.days} day${sys.thesis.days === 1 ? '' : 's'}${sys.thesis.skill ? `, ${esc(sys.thesis.skill)}` : ''}) — guard its copies: all destroyed costs a Magic point (MitS p.61)</div>` : ''}
         ${SR3EInitiation.groupsHtml(actor)}
@@ -187,6 +188,7 @@ export const SR3EInitiation = {
     const keys = [...new Set((known ?? []).map(t => t.key))];
     const btn = (key, action, label) => (knows(known, key) ? `<button type="button" data-sr-init="${action}">${label}</button>` : '');
     const buttons = [btn('cleansing', 'cleanse', '🧹 Cleanse…'), btn('divining', 'divine', '🔮 Divine…'),
+      btn('possessing', 'possess', '🫥 Possess…'), btn('sacrificing', 'sacrifice', '🩸 Sacrifice…'), btn('tattoo', 'tattoo', '🖋 Tattoo quickening…'), btn('centering', 'opentest', '🎲 Open Test…'),
       `<button type="button" data-sr-init="pierce" title="An observer reading a masked aura (MitS p.76)">👁 See through masking…</button>`].join(' ');
     return `
       <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap">${buttons}</div>
@@ -248,6 +250,11 @@ export const SR3EInitiation = {
     on('[data-sr-init="cleanse"]', () => game.sr3e.SR3EMetamagic.openCleanse(actor));
     on('[data-sr-init="divine"]', () => game.sr3e.SR3EMetamagic.openDivine(actor));
     on('[data-sr-init="pierce"]', () => game.sr3e.SR3EMetamagic.openPierce());
+    on('[data-sr-init="possess"]', () => game.sr3e.SR3EPossession.open(actor));
+    on('[data-sr-init="endPossession"]', () => game.sr3e.SR3EPossession.end({ actorId: actorRef(actor) }));
+    on('[data-sr-init="sacrifice"]', () => game.sr3e.SR3EMetamagic.openSacrifice(actor));
+    on('[data-sr-init="opentest"]', () => game.sr3e.SR3EMetamagic.openOpenTest(actor));
+    on('[data-sr-init="tattoo"]', () => game.sr3e.SR3EMetamagic.openTattoo(actor));
     on('[data-sr-init="giveUpAll"]', () => SR3EInitiation.giveUpAll(actor));
     on('[data-sr-init="giveUpPowerGeas"]', el => SR3EInitiation.giveUpPowerGeas(actor, el.dataset.geasId));
     root.querySelectorAll('input[data-sr-init="powerFocusMagic"]').forEach(el =>

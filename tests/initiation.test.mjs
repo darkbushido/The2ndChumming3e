@@ -53,7 +53,7 @@ export async function run(t) {
   t.is('eight ordeals', Initiation.ORDEALS.length, 8);
 
   /* ── Metamagic learning (pp.69-70) ─────────────────────────────────────────── */
-  t.is('ten techniques', Initiation.TECHNIQUES.length, 10);
+  t.is('twelve techniques', Initiation.TECHNIQUES.length, 12);
   t.is('adepts learn only Centering, Divining, Masking', Initiation.TECHNIQUES.filter(x => Initiation.canLearn(x.key, 'adept')).map(x => x.key).join(), 'centering,divining,masking');
   t.ok('conjurers cannot learn Quickening or Shielding', !Initiation.canLearn('quickening', 'conjurer') && !Initiation.canLearn('shielding', 'conjurer') && Initiation.canLearn('anchoring', 'conjurer'));
   t.ok('a magician learns any', Initiation.TECHNIQUES.every(x => Initiation.canLearn(x.key, 'magician')));

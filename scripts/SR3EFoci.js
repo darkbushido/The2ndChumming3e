@@ -4,6 +4,7 @@
  * refused — a focus that is idle, over the Intelligence limit or the wrong spell is said so and left alone.
  */
 import { Foci } from './data/foci.mjs';
+import { Anchoring } from './data/anchoring.mjs';
 import { AstralObject } from './data/astral-object.mjs';
 import { MagicLoss } from './data/magic-loss.mjs';
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
@@ -187,7 +188,7 @@ export const SR3EFoci = {
         <label class="item-cell" title="Activated: a Simple Action (p.190)">
           <input type="checkbox" data-action="focusActive" data-item-id="${f.id}" ${f.active ? 'checked' : ''}/> active</label>
         <span class="item-cell"><i class="fas fa-edit rollable" data-action="itemEdit" data-item-id="${f.id}" title="Edit"></i></span>
-      </div>`;
+      </div>${Anchoring.isAnchorKind(f.kind) ? game.sr3e.SR3EAnchoring.rowHtml(f) : ''}`;
     }).join('') : '<p class="empty-list">No foci.</p>';
     return `<div style="display:flex;align-items:center;gap:16px;margin:1rem 0 6px">
         <h3 class="section-hdr" style="margin:0">Foci</h3>

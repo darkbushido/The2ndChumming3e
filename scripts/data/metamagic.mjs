@@ -2,7 +2,8 @@
  * What each metamagic technique DOES · *Magic in the Shadows pp.70-79* (TODO 379). Pure — no Foundry.
  *
  * TODO 228 records which techniques an initiate knows; this is their arithmetic. Every technique also has a stated
- * note (`NOTES`) shown on the Magic tab. **Offer, never apply.** Anchoring and Possessing are notes only (TODO 392, 393).
+ * note (`NOTES`) shown on the Magic tab. **Offer, never apply.** Anchoring is `anchoring.mjs` (TODO 392), Possessing `possessing.mjs` (TODO 393);
+ * the extras of TODO 394 (great forms, tattoo quickening, barrier test, Sacrificing, masking wards and coverage) are at the foot of this file.
  */
 const int = n => (Number.isFinite(Number(n)) ? Math.trunc(Number(n)) : 0);
 const nat = n => Math.max(0, int(n));
@@ -13,17 +14,18 @@ export const knows = (list, key) => knownEntries(list).some(e => e.key === key);
 
 /* ── Stated notes, shown on the Magic tab (paraphrased) ──────────────────── */
 export const NOTES = {
-  anchoring:  { page: '70-72', text: 'Stores a spell in an anchor focus, triggered later (with a detection spell if you like). Sorcery test vs the Force to link; the Drain of the spell is owed when it goes off. Not automated (TODO 392).' },
+  anchoring:  { page: '70-72', text: 'Stores a spell in an anchor focus, triggered later (with a detection spell if you like). Sorcery test vs the Force to link; the Drain of the spell is owed when it goes off. Built: the Foci block\'s anchors (TODO 392).' },
   centering:  { page: '72-74', text: 'A creative skill plus the Centering skill (never higher than the creative one). A Free Action before the magic test; one of: +1 success per 2 (needs astral perception), +1 Drain success per 2, or −1 TN modifier per 2. Adepts apply it to mundane skills.' },
   cleansing:  { page: '74', text: 'Removes a temporary background count (no more than your grade) after its cause is gone: Sorcery vs count × 2, each 2 successes −1, then Willpower vs (count)D Drain. 2 × count Complex Actions.' },
   divining:   { page: '74-75', text: 'Divining skill (never above the fortune-telling skill) vs a TN by how specific the question is. The GM rolls. Uses per week = your grade; the same subject again is +2 TN each time.' },
   invoking:   { page: '75-76', text: 'Conjurers only. After an ordinary summoning, a second Conjuring test (TN Force × 2 − grade) makes a great form, with a second Drain test at that Force. Great form bonuses (pp.106-107) are the GM\'s.' },
   masking:    { page: '76-77', text: 'Shows a mundane or non-initiate aura. An observer rolls Magic vs your Magic and needs successes equal to the grade difference (1 if none). Deliberate masking rolls 2 × grade dice vs your Magic; each 2 cancel one of theirs.' },
-  possessing: { page: '76-77', text: 'While projecting, beat a target in astral combat with Stun only and take the body for up to grade hours. Not automated (TODO 393).' },
-  quickening: { page: '77-78', text: 'Makes a sustained spell permanent: cast and resist Drain, Sorcery + grade vs the dice used to cast, hold for the base time ÷ successes, pay Karma (Force, up to twice), resist Drain again. Karma paid is the Force to dispel it. Tattoo quickening is a separate technique (not automated).' },
+  possessing: { page: '76-77', text: 'While projecting, beat a target in astral combat with Stun only and take the body for up to grade hours. Built: ✋ Possess… on the Magic tab (TODO 393).' },
+  quickening: { page: '77-78', text: 'Makes a sustained spell permanent: cast and resist Drain, Sorcery + grade vs the dice used to cast, hold for the base time ÷ successes, pay Karma (Force, up to twice), resist Drain again. Karma paid is the Force to dispel it. Tattoo quickening is a separate technique (below).' },
   reflecting: { page: '78-79', text: 'Allocate Sorcery and Spell Pool like Spell Defense; roll vs the spell\'s Force. Beat the caster\'s successes and the spell rebounds at the same Force, your net successes as its casting dice.' },
   shielding:  { page: '79', text: 'Allocate Sorcery and Spell Pool; protect up to grade subjects. Each adds those dice to Spell Resistance until your next Action, and spells at them are +1 TN per die (at most your grade). Initiates stack.' },
-  sacrificing:{ page: '133-134', text: 'Learned only from a group that knows it. Wounding a helpless donor lowers effective Force for Drain. Blood spirits need it. Not automated here.' },
+  sacrificing:{ page: '133-134', text: 'Learned only from a group that knows it. Wounding a helpless donor lowers effective Force for Drain. Blood spirits need it. 🩸 Sacrifice… on the Magic tab works out the effective Force.' },
+  tattoo:     { page: '78', text: 'A separate technique (Enchanting and Tattooing skills): quicken a spell into a tattoo on the wearer. Inks need radicals (1 unit per 2 Force); the tattoo is Force² × 100 cm² and takes Force² days; dispel Force is twice the Karma spent.' },
 };
 
 /* ── Centering · pp.72-74 ────────────────────────────────────────────────── */
@@ -67,6 +69,18 @@ export const Centering = {
 
   /** An Open Test: half the Centering dice, rounded up, added to the test (p.74). */
   openTestBonus(rating) { return Math.ceil(nat(rating) / 2); },
+
+  /**
+   * An adept may center against the Drain of ANY use of a power, Attribute Boost included (p.74) — even for an area of
+   * skill he has not learned, since it is Drain and not a skill. He must know the technique (any entry of it).
+   */
+  adeptCentersDrain(known) { return knownEntries(known).some(e => e.key === 'centering'); },
+
+  /**
+   * Adepts apply centering to mundane skills, so a success-centering needs no astral perception; on an OPEN Test he simply
+   * adds half his Centering dice, rounded up, to the pool — nothing is rolled for it (p.74). A focus's dice ride the rating.
+   */
+  adeptOpenTestPool(skillPool, centeringRating) { return nat(skillPool) + Centering.openTestBonus(centeringRating); },
 
   /** The Centering skill may never exceed the creative skill (p.72). */
   cappedByCreative(centeringRating, creativeRating) { return nat(centeringRating) > nat(creativeRating); },
@@ -151,6 +165,27 @@ export const Quickening = {
     return nat(successes) > 0 ? Math.max(1, Math.floor(base / nat(successes))) : base * 2;
   },
 
+  /** The Force to dispel a quickened spell: the Karma paid; twice that if it is a TATTOO (pp.77-78). */
+  dispelForce(karma, tattoo = false) { return nat(karma) * (tattoo ? 2 : 1); },
+
+  /**
+   * A quickened spell carried (by a non-projecting character or an item) through an astral barrier on the physical plane
+   * (p.83): an Opposed Test of the total Karma spent against the barrier's Force. The spell wins only with MORE successes
+   * (a tie goes to the barrier and destroys it); the barrier's creator knows a spell passed. `karma` here is the total Karma.
+   */
+  barrier(spellSuccesses, barrierSuccesses) {
+    const passes = nat(spellSuccesses) > nat(barrierSuccesses);
+    return { passes, destroyed: !passes, creatorKnows: passes };
+  },
+  /** Both sides roll their rating in dice against the other's rating as the TN (SR3's Opposed Test). */
+  barrierTN: rating => Math.max(2, nat(rating)),
+
+  /**
+   * The second Drain test (p.78): Centering successes from the Centering test AGAINST DRAIN made when first casting the
+   * spell may instead be applied here; no new Centering test is made. Carried on the sustained entry.
+   */
+  secondDrainCentering(castCentering) { return nat(castCentering); },
+
   /** Karma: the Force at least, twice the Force at most for the whole payment (maintainer's ruling, TODO 379). */
   karmaRange(force) { const f = Math.max(1, nat(force)); return { min: f, max: f * 2 }; },
   clampKarma(force, karma) {
@@ -171,6 +206,15 @@ export const Masking = {
     const need = Masking.needed(targetGrade, viewerGrade);
     return { left, need, pierced: left >= need };
   },
+};
+
+Masking.coverage = ({ grade = 0, fociForce = 0, spellForce = 0, deliberateSuccesses = null, deliberateTN = null } = {}) => {
+  const total = nat(fociForce) + nat(spellForce);
+  const free = nat(grade);
+  if (total <= free) return { total, free, hidden: true, needsDeliberate: false, tn: null };
+  const tn = deliberateTN ?? total;
+  const hidden = deliberateSuccesses != null && nat(deliberateSuccesses) > 0;
+  return { total, free, hidden, needsDeliberate: true, tn: Math.max(2, nat(tn)) };
 };
 
 /* ── Cleansing · p.74 ────────────────────────────────────────────────────── */
@@ -215,4 +259,125 @@ export const Invoking = {
   PAGE: 'MitS pp.75-76',
   /** The great form's Force for the second test and its Drain: Force × 2 − grade, never under 2. */
   force(force, grade) { return Math.max(2, nat(force) * 2 - nat(grade)); },
+};
+
+/* ── Great forms · pp.75, 106-107 (TODO 394) ─────────────────────────────── */
+export const GreatForm = {
+  PAGE: 'MitS pp.75, 106-107',
+
+  /** Spirits with NO great form (p.75): watchers, allies, ancestor spirits. Keys and words are matched. */
+  EXCLUDED: Object.freeze(['watcher', 'ally', 'ancestor']),
+  excluded(...names) {
+    const hay = names.map(n => String(n ?? '').toLowerCase()).join(' ');
+    return GreatForm.EXCLUDED.find(w => hay.includes(w)) ?? null;
+  },
+
+  /** Points the summoner has to spend on the physical bonus: grade ÷ 2, rounded down (p.107). */
+  points: grade => Math.floor(nat(grade) / 2),
+
+  /** The Great Form Physical Bonus Table (p.107): what one increase costs in points. */
+  TABLE: Object.freeze({ armor: { label: 'Armor +1', cost: 1 }, body: { label: 'Body +1', cost: 1 }, reach: { label: 'Reach +1', cost: 2 } }),
+
+  /** An allocation `{ armor, body, reach }` (increases): points spent, points left, and whether it fits. */
+  allocate(grade, wanted = {}) {
+    const have = GreatForm.points(grade);
+    const spent = Object.entries(GreatForm.TABLE).reduce((n, [k, d]) => n + nat(wanted[k]) * d.cost, 0);
+    return { have, spent, left: have - spent, ok: spent <= have };
+  },
+
+  /** The bonus as words, for the card. */
+  describeBonus(wanted = {}) {
+    const bits = Object.entries(GreatForm.TABLE).filter(([k]) => nat(wanted[k]) > 0).map(([k, d]) => `${d.label.replace('+1', `+${nat(wanted[k])}`)}`);
+    return bits.length ? bits.join(', ') : 'no physical bonus';
+  },
+
+  /**
+   * What a great form adds, by the kind of spirit (pp.106-107) — stated for the GM to mark on the spirit, never applied.
+   * `category` is the SPIRIT_TYPES category (elemental · nature · blood · insect); `domain` names a nature spirit's domain
+   * (land, sea, sky, man…); `element` marks a spirit of the elements.
+   */
+  perks({ category = '', force = 1, domain = '' } = {}) {
+    const F = nat(force), out = [];
+    const cat = String(category).toLowerCase();
+    if (['elemental', 'nature', 'blood'].includes(cat)) out.push(`uses its powers on ${F} targets at once (Force)`);
+    if (cat === 'blood') out.push('is not held to the range of sentient beings', 'gains the engulf power (a water engulf, SR3 p.263)');
+    if (cat === 'elemental') {
+      out.push(`engulf can be an area attack, radius ${F} m, and may spare friends`,
+        'in physical form, showy effects in line of sight (fire ignites, water bursts pipes, air makes Difficult Ground, earth tremors)',
+        'crosses domain lines, counts as ONE bound spirit toward the Charisma limit, and has the storm power and cleansing (its Essence for Sorcery)');
+    }
+    if (cat === 'nature') {
+      out.push('crosses domain lines and does not count toward one spirit per domain; the limit is Charisma bound spirits');
+      if (/land|sea|sky/i.test(domain)) out.push('has the storm power (p.99)');
+      if (/man/i.test(domain)) out.push('has divination (p.99) for questions about its domain');
+    }
+    return out;
+  },
+  /** Great loa (p.107): possess astrally active beings as well as houngans and serviteurs, for as long as they like; immunity to normal weapons while possessing; one more power by type. */
+  LOA: 'Great loa possess any astrally active being (not just houngans and serviteurs), for as long as they want; the host takes the loa\'s visage over the whole body; immunity to normal weapons while possessing; plus one power by type (Loa Spirit Powers, p.103).',
+};
+
+/* ── Tattoo quickening · p.78 (TODO 394) ─────────────────────────────────── */
+export const TattooQuickening = {
+  PAGE: 'MitS pp.78-79',
+  /** Radicals for the inks: 1 unit per 2 Force Points (round up) (p.78). */
+  radicals: force => Math.ceil(nat(force) / 2),
+  /** The Enchanting (Alchemy) Test mixes the ink: TN = the units, at least 2; base time 10 days (p.78). */
+  alchemyTN: force => Math.max(2, TattooQuickening.radicals(force)),
+  ALCHEMY_DAYS: 10,
+  /** The smallest tattoo: Force² × 100 square centimetres. */
+  minArea: force => nat(force) * nat(force) * 100,
+  /** The base time to draw it: Force² days; the Tattooing (4) Test divides it; no success doubles it; all 1s ruins it. */
+  TATTOOING_TN: 4,
+  baseDays: force => nat(force) * nat(force),
+  days(force, successes, allOnes = false, base = TattooQuickening.baseDays(force)) {
+    if (allOnes) return null;
+    return nat(successes) > 0 ? Math.max(1, Math.floor(base / nat(successes))) : base * 2;
+  },
+  /** Effective Force to dispel: twice the Karma paid (p.78). */
+  dispelForce: karma => nat(karma) * 2,
+};
+
+/* ── Sacrificing · pp.133-134 (TODO 394) ─────────────────────────────────── */
+export const Sacrificing = {
+  PAGE: 'MitS pp.133-134',
+  /** The melee test to wound the donor is a Melee Combat test at TN 2, part of the casting's Complex Action. */
+  MELEE_TN: 2,
+  /** Each box of Physical damage on the donor lowers the effective Force for Drain; a killed donor lowers it by half their Essence more (round down). */
+  reduction({ boxes = 0, killed = false, essence = 0 } = {}) {
+    return nat(boxes) + (killed ? Math.floor(Math.max(0, Number(essence) || 0) / 2) : 0);
+  },
+  /** The Force the Drain is worked out at — never below 1; the Sorcery and Spell Resistance Tests keep the real Force. */
+  effectiveForce(force, opts = {}) { return Math.max(1, nat(force) - Sacrificing.reduction(opts)); },
+  /** Never learned by a self-initiate; a group that already knows it must teach it (p.133). */
+  learnWarnings({ selfInitiate = false, group = true } = {}) {
+    const out = [];
+    if (selfInitiate) out.push('a self-initiate can never learn Sacrificing (p.133)');
+    else if (!group) out.push('Sacrificing cannot be learned without a group that knows it (p.133)');
+    return out;
+  },
+  /** Only sentient creatures may be donors; a spirit only if it inhabits a living body (p.134). */
+  donorProblems({ sentient = true, spirit = false, inhabitsBody = false } = {}) {
+    const out = [];
+    if (!sentient) out.push('only sentient creatures can be donors (p.134)');
+    if (spirit && !inhabitsBody) out.push('a spirit cannot be a donor unless it inhabits a living body (p.134)');
+    return out;
+  },
+};
+
+/* ── Masking wards · p.89 (TODO 394) ─────────────────────────────────────── */
+export const MaskingWard = {
+  PAGE: 'MitS p.89',
+  /** A ward masks only a magical effect of its own Force or less. */
+  masks: (wardForce, effectForce) => nat(effectForce) <= nat(wardForce),
+  /** Seeing it: a Magic Test against the ward's Force; successes must equal or beat the grade difference (creator − viewer); lowest creator grade when several made it. */
+  needed(creatorGrades, viewerGrade) {
+    const list = (Array.isArray(creatorGrades) ? creatorGrades : [creatorGrades]).map(nat);
+    const grade = list.length ? Math.min(...list) : 0;
+    return Math.max(1, grade - nat(viewerGrade));
+  },
+  tn: wardForce => Math.max(2, nat(wardForce)),
+  seen: (successes, needed) => nat(successes) >= nat(needed) && nat(successes) > 0,
+  /** Only an initiate (or a spirit with aura masking) can even try; unseen it still blocks, cannot be targeted by spells or fooled by a synchronized aura. */
+  CAN_TRY: 'an initiate or a spirit with aura masking',
 };

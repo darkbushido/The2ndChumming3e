@@ -119,6 +119,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         sustainFocus:   SR3EActorSheet._onSustainFocus,
         sustainCheck:   SR3EActorSheet._onSustainCheck,
         sustainQuicken: SR3EActorSheet._onSustainQuicken,
+        quickenBarrier: SR3EActorSheet._onQuickenBarrier,   // TODO 394 — MitS p.83
         banishSpirit:   SR3EActorSheet._onBanishSpirit,
         summonSpirit:   SR3EActorSheet._onSummonSpirit,
         resetAllPools:     SR3EActorSheet._onResetAllPools,
@@ -137,6 +138,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         focusBond:         SR3EActorSheet._onFocusBond,
         focusActive:       SR3EActorSheet._onFocusActive,
         focusAddiction:    SR3EActorSheet._onFocusAddiction,
+        anchorLink:        SR3EActorSheet._onAnchorLink,        // TODO 392 — MitS pp.70-73
+        anchorTrigger:     SR3EActorSheet._onAnchorTrigger,
+        anchorOff:         SR3EActorSheet._onAnchorOff,
+        anchorDefeated:    SR3EActorSheet._onAnchorDefeated,
         toggleFocus:       SR3EActorSheet._onToggleFocus,
         toggleFocusActive: SR3EActorSheet._onToggleFocusActive,
         rollAssensing:     SR3EActorSheet._onRollAssensing,
@@ -3774,7 +3779,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
                   title="Took damage: Sorcery vs Force ${e.force} to keep it (p.178)">🎲 Keep</button>
           <button type="button" class="btn-xs" data-action="sustainDrop" data-sustain-id="${e.id}"
                   title="Stop sustaining — a Free Action">✕</button>
-          ${e.quickened > 0 ? `<span class="sr-bd-note" title="Quickened: permanent, no TN (MitS p.77). Dispel Force ${e.quickened}.">✦ ${e.quickened}K</span>`
+          ${e.quickened > 0 ? `<span class="sr-bd-note" title="Quickened: permanent, no TN (MitS p.77). Dispel Force ${e.quickenedTattoo ? e.quickened * 2 : e.quickened}${e.quickenedTattoo ? ' (a tattoo: twice the Karma, p.78)' : ''}.">✦ ${e.quickened}K${e.quickenedTattoo ? ' 🖋' : ''}</span> <button type="button" class="btn-xs" data-action="quickenBarrier" data-sustain-id="${e.id}" title="This spell passes an astral barrier on the physical plane: an Opposed Test, Karma against the barrier's Force (MitS p.83)">🚧 Barrier</button>`
             : game.sr3e.SR3EMetamagic?.knows(actor, 'quickening') ? `<button type="button" class="btn-xs" data-action="sustainQuicken" data-sustain-id="${e.id}" title="Quicken this spell (MitS p.77)">✦ Quicken</button>` : ''}
         </span>
       </div>`).join('') : '<p class="empty-list">Not sustaining any spells.</p>';
@@ -4528,6 +4533,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     if (e) await game.sr3e.SR3EActor.rollSustainCheck({ actorId: actorRef(this.actor), name: e.name, force: e.force });
   }
 
+  static async _onQuickenBarrier(_ev, target) { await game.sr3e.SR3EMetamagic.openQuickBarrier(this.actor, target.dataset.sustainId); }
+
   /** ✦ — quicken a sustained spell (MitS p.77, TODO 379). */
   static async _onSustainQuicken(_ev, target) {
     await game.sr3e.SR3EMetamagic.openQuicken(this.actor, target.dataset.sustainId);
@@ -4728,6 +4735,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   static async _onFocusAdd() { await SR3EFoci.add(this.actor); }
   static async _onFocusBond(_ev, target) { await SR3EFoci.setBonded(this.actor, target.dataset.itemId, !!target.checked); }
   static async _onFocusAddiction() { await SR3EFoci.addictionTest(this.actor); }   // MitS p.45
+  static async _onAnchorLink(_ev, t) { await game.sr3e.SR3EAnchoring.link(this.actor, t.dataset.itemId); }
+  static async _onAnchorTrigger(_ev, t) { await game.sr3e.SR3EAnchoring.trigger(this.actor, t.dataset.itemId); }
+  static async _onAnchorOff(_ev, t) { await game.sr3e.SR3EAnchoring.turnOff(this.actor, t.dataset.itemId); }
+  static async _onAnchorDefeated(_ev, t) { await game.sr3e.SR3EAnchoring.defeated(this.actor, t.dataset.itemId); }
   static async _onFocusActive(_ev, target) { await SR3EFoci.setActive(this.actor, target.dataset.itemId, !!target.checked); }
 
   static async _onToggleFocusActive(_ev, target) {

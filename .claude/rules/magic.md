@@ -327,7 +327,30 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   `reflectingPool`), cleared with it; shielding +TN is capped **per initiate** then stacked (maintainer's ruling).
   A reflected spell (`spellContext.reflected`) owes no Drain and offers no Sustain. A quickened entry
   (`sustainedSpells[].quickened` = Karma) costs no TN; Karma Force to **twice Force total** (maintainer's ruling).
-  Anchoring and Possessing are notes only (TODO 392, 393).
+- **Anchoring and anchor foci** (TODO 392, MitS pp.70-73, 45, 169; `scripts/data/anchoring.mjs` `Anchoring`, UI `scripts/SR3EAnchoring.js`, tests `tests/anchoring.test.mjs`).
+  An anchor is a **focus item** (`focusKind` `anchorexp` / `anchorre`; `FOCUS_BONDING` rows are before `expendable`, whose regex would catch the name) that adds no dice;
+  its stored spell is `system.anchor` `{ spellName, spellId, force, dice, detection, trigger, drainStr, duration, triggered }` (`Foci.read` → `.anchor`). The Foci block's row has
+  🔗 Link · ⚡ Trigger · ⏹ Turn off · ⚔ Astral defeat. **Linking** (`link`): the cast only NOTES its dice (Sorcery + Spell Pool + foci), no Drain; then the Linking Test — Sorcery and Pool
+  left, TN = the spell's Force (+ the owner's wound/sustain shift), **+2 on the one immediate retry** (a dialog asks the dice left; giving up counts as the second failure) — follow-up `anchorLink`.
+  Success writes the anchor and posts the **Linking Drain** button: no detection spell → Power = anchor Force ÷ 2 (round down), Moderate; with one → ITS drain code, + half the anchor Force
+  on the Power, **+2 Levels** (`linkingDrain`). Two failures → both Drains (the spell's and the Linking's); all 1s → the anchor is destroyed. Spell Pool is paid on the GRANT. **Trigger**: the owner is the
+  caster (`spellContext.attackerActorId`) and rolls the NOTED dice (`skipWoundMod`), so the ordinary spell card offers the owner's Drain; the Sustain offer comes pre-ticked "held by a focus"
+  (`sc.anchor`). Expendable burns out when turned off, reusable must be re-linked; turning it off before it went off still owes the Drain. Defeated in astral combat: instant spells go off, others are
+  lost; killed: the enchantment is gone. Bonded anchors: `Anchoring.bondedPrice` (× 5, +2 hours Availability, ×2 Street Index, + 1,000¥ per Force of linked spells — the "× Force" is read as
+  the linked spells' Force). ⚠ **RULING QUESTION: bonding Karma.** The First Bonding table (MitS p.45) prints 2 × / 5 × Force; the same page's text, the MitS p.71 examples and the MitS p.169 gear table say 1 × / 3 ×.
+  1 × / 3 × is built (`TABLE_KARMA` keeps the other). ⚠ A mundane can only use a prepared anchor from the GM's / owner's sheet — the system has no "holder" actor.
+- **Possessing** (TODO 393, MitS pp.76-77; `data/possessing.mjs`, `scripts/SR3EPossession.js`, `system.possession`). 🫥 Possess… posts the attempt (the astral combat, **Stun only**, is played on the astral card) with
+  every problem as a warning; the **take-the-body** button reads the Stun boxes typed on the card, writes `system.possession` (`hostRef`, `startedAt` world seconds, `hours` = grade, `stunHeld`) and states
+  the attributes (host's Body/Quickness/Strength; own Int/Wil/Cha/Magic; Reaction from host Q + own I), +2 TN unless willing, Drain Physical on the astral form, hours. **Leaving** posts the held Stun as a button
+  and, for a willing host, its Drain (Magic + grade, D, Stun, Willpower). `updateWorldTime` (active GM) posts one "out of time" card (`checkClock`). Nothing is applied.
+- **The 394 extras** (MitS; `metamagic.mjs` `GreatForm`, `TattooQuickening`, `Sacrificing`, `MaskingWard`, `Masking.coverage`, `Quickening.barrier`, `Centering.adeptCentersDrain`/`adeptOpenTestPool`; `tests/metamagic-extras.test.mjs`).
+  An **adept** who knows Centering is offered it on a lapsed Attribute Boost's Drain (`sr-center-power-btn` on a card — never a dialog on the GM's client); 🎲 Open Test… adds half the Centering dice rounded up (MitS p.74).
+  **Invoking** asks for the physical bonus first (grade ÷ 2 points: Armor +1 / Body +1 cost 1, Reach +1 costs 2; MitS p.107) and posts the type's perks (`GreatForm.perks`); watchers, allies and ancestors get no button (MitS p.75).
+  **Tattoo quickening** is its own technique (`tattoo`): 🖋 rolls the Enchanting (Alchemy) test (TN = radicals, 1 per 2 Force) and the Tattooing (4) test; the Quicken window's "a tattoo" tick makes the dispel Force twice the
+  Karma (`quickenedTattoo`). **Barrier test** (🚧 on a quickened row): an opposed pair, Karma vs the barrier Force, a tie goes to the barrier (`quickbarrier`). **Sacrificing** (technique `sacrificing`, group-only) — 🩸 gives the
+  effective Force (boxes + half a killed donor's Essence) and a Drain button at that Force. The cast's Centering-against-Drain successes ride on the sustained entry (`castCentering`) into quickening's second Drain test.
+  **Masking wards** (MitS p.89) are a mode of 👁 See through masking… (Magic vs the ward's Force, successes ≥ grade difference, lowest creator grade); the masking card states which foci/spells (beyond grade in Force) still show; assensing cards
+  offer 🎭 to see through a mask. Not rebuilt: centering/shielding foci (419).
 - **Initiation tests** (TODO 381, MitS pp.58-61, 69-70): rules `scripts/data/initiation-tests.mjs` (`InitiationTests`),
   window and result cards `scripts/SR3EInitiationTests.js` (🎲 Initiation tests… on the Magic tab), follow-up
   `initiationTest` (every roll through `rollThen`; the three meditation tests chain). Meditation: Cha vs Str, Int vs Qui,
@@ -361,7 +384,7 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   `spelldefense` / `shielding` / `centering` (bond 3 / 4 / 3 × Force; MitS prints **no nuyen price**, `Foci.price` is null): a spell defense or shielding focus adds its Force **capped at the whole
   Spell Pool** (`SR3EActor.spellPoolTotal`), a centering focus **capped at the Centering skill** and pre-fills the Centering dialog's focus box — the cap is `test.cap` in `Foci.eligible`.
   **Focus addiction** (optional, `Foci.addiction`): working foci Force > 2 × Magic → a Magic Test at half the total (round down), button on the Foci block (`SR3EFoci.addictionTest`); a failure
-  offers the Magic Loss card (`MagicLoss` trigger `foci`) — never rolled for the player. Not built (TODO 425): stacked foci, weapon foci's dice in astral combat, anchoring (TODO 392).
+  offers the Magic Loss card (`MagicLoss` trigger `foci`) — never rolled for the player. Not built (TODO 425): stacked foci, weapon foci's dice in astral combat. Anchoring is built (TODO 392).
 - **A mana combat spell cast AT a bonded focus** · *SR3 p.176* (TODO 423; `tests/focus-target.test.mjs`). `_promptTarget({foci:true, out})` lists a row per bonded, undestroyed focus
   (`SR3EFoci.targetRows`, id `focus|owner|item`); the pick returns the **bonder** as the target and the focus on `spellContext.focusTarget`. A focus is an **object**: the cast TN is the Object
   Resistance Table (`SpellTarget` type `focus` → kind `object`, the GM adjusts) — ⚠ the book gives no TN for a focus, so this is a ruling to confirm. Only the bonder defends it, from

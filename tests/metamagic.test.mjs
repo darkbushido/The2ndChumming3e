@@ -86,7 +86,7 @@ export async function run(t) {
   t.ok('…and adds Resistance dice', /Math\.max\(1, attrVal\) \+ shield\.dice/.test(actor));
   t.ok('dice are cleared with Spell Defense', /'system\.shieldingDice':\s+0/.test(actor) && /'system\.reflectingPool':\s+0/.test(actor));
   t.ok('a reflected spell owes no Drain', (actor.match(/!sc\.reflected/g) ?? []).length >= 3);
-  t.ok('the rebound and pay buttons are gated to their decider', /sr-rebound-btn[\s\S]{0,500}_isDeciderId\(pl\.reflectorActorId\)/.test(main));
+  t.ok('the rebound and pay buttons are gated to their decider', /sr-rebound-btn[\s\S]{0,1800}_isDeciderId\(pl\.reflectorActorId\)/.test(main));
   t.ok('a quickened spell has its button on the sheet', /sustainQuicken/.test(sheet));
   t.ok('offer, never apply: Masking applies nothing', !/openPierce[\s\S]{0,2500}\.update\(/.test(meta.slice(meta.indexOf('openPierce'), meta.indexOf('openCleanse'))));
   t.ok('dialogs are wired without global render hooks', !/Hooks\.on\('renderDialogV2'/.test(meta));

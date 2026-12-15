@@ -352,7 +352,7 @@ export class GearData extends foundry.abstract.TypeDataModel {
       // A FOCUS (TODO 369, SR3 pp.189-191; read only through Foci, scripts/data/foci.mjs). Kind '' = read it from the name
       // ("Power Focus (Rating 2)"). Force 0 = read the rating or the name. For = the spell, category or spirit type it serves
       // (or the spell a sustaining focus holds). Active = the Simple Action's result; Spent = dice used since the turn began.
-      focusKind:    new StringField({ initial: '', blank: true, choices: ['', 'expendable', 'specific', 'category', 'spirit', 'power', 'sustaining', 'spelldefense', 'shielding', 'centering'] }),
+      focusKind:    new StringField({ initial: '', blank: true, choices: ['', 'expendable', 'specific', 'category', 'spirit', 'power', 'sustaining', 'spelldefense', 'shielding', 'centering', 'anchorexp', 'anchorre'] }),
       focusForce:   new NumberField({ integer: true, initial: 0, min: 0 }),
       focusFor:     new StringField({ initial: '', blank: true }),
       focusActive:  new BooleanField({ initial: false }),
@@ -361,6 +361,11 @@ export class GearData extends foundry.abstract.TypeDataModel {
       focusForceLoss: new NumberField({ integer: true, initial: 0, min: 0 }),
       focusHurtAt:  new NumberField({ integer: true, initial: 0 }),
       focusDestroyed: new BooleanField({ initial: false }),
+      // An ANCHOR focus's stored spell (MitS pp.70-73, TODO 392; rules in data/anchoring.mjs): `{ spellName, spellId, force, dice,
+      // drainStr, spellType, spellTarget, category, duration, trigger, detection:{name,force,dice,drainStr}, linkedAt, active }`.
+      // Empty = nothing linked. `anchorOwnerRef` is the bonder (the one who owes the Drain when it goes off).
+      anchor:       new ObjectField({ initial: () => ({}) }),
+      anchorOwnerRef: new StringField({ initial: '', blank: true }),
       instruction:  new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
       cost:         new NumberField({ integer: true, initial: 0, min: 0 }),
       weight:       new NumberField({ initial: 0, min: 0 }),
