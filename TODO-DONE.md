@@ -11723,3 +11723,15 @@ failure — **no Magic Loss check**, as printed.
 (never rolled for the player) and the result card announces the lost interface. **Settled (the maintainer, 2026-12-15: keep the book):** MitS p.31 (PDF p.33) puts the loss of the interface on a rigger who
 **does** project — i.e. after a success — while the ruling above says "on a failure". The code follows the book (`RiggerProjection.INTERFACE_LOST_ON = 'success'`); one constant
 flips it. The interface-lost warning on spells and Assensing is built too (warn, never refuse).
+
+## 650. ✅ Stacked foci as a spell target — what Force it resists with — remainder of [#425](#425) (provisional number) — 95b94ffc
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**Ruling (the maintainer, 2026-12-15):** a stacked focus resists a spell with its **highest** Force. Built (TESTING §168b). A spell cast at a focus resists with the focus's Force (SR3 p.176). A **stacked** focus (MitS pp.44-45) has several Forces; today only the item's own purpose is a target, with its own Force. The book never says which Force a stacked focus resists with (MitS speaks of "the total Force of the focus" only for exotic materials). Ruling wanted: its own purpose's Force, the highest, or the total.
+
+## 651. ✅ Attacking an astral object uses Sorcery dice where the book says Charisma — found building [#425](#425) (provisional number) — 95b94ffc
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**Ruling (the maintainer, 2026-12-15):** follow SR3 p.176; replace the Sorcery dice and let a focus be attacked. Built (TESTING §168b). **SR3 p.176:** attacking an astral object (a barrier or a focus) in astral combat is an Opposed Test of the attacker's **Charisma** (or Force) against the object's Force; no pools but Karma. `SR3EWard.openAttackDialog` rolls the attacker's **Sorcery** skill dice (`_astralSkillInfo`), and a **focus** cannot be attacked in astral combat at all (only a spell can hit one, TODO 423). Ruling wanted: is Sorcery a deliberate houserule, or should it be Charisma? Then add the focus as a target (its Force damage and destruction already exist, `Foci.struck`).
