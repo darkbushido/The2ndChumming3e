@@ -395,6 +395,9 @@ export class SR3ESpiritSummoning {
    * `getFlag`, because `getFlag` would throw on the very scope it is trying to rescue.
    * Safe to delete once no pre-fix spirits can plausibly remain.
    */
+  /** The spirit types by key — for a focus match on a banish/control roll (SR3 p.190, TODO 419). */
+  static get TYPES() { return SPIRIT_TYPES; }
+
   static _spiritFlag(actor, key) {
     return actor?.getFlag('The2ndChumming3e', key) ?? actor?.flags?.sr3e?.[key];
   }

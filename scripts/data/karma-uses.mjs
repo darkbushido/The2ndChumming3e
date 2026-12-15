@@ -150,6 +150,10 @@ export const KarmaPool = {
 export const FOCUS_BONDING = [
   { key: 'expendable', label: 'Expendable Spell Focus', perForce: 0, re: /expendable/i },
   { key: 'category',   label: 'Spell Category Focus',   perForce: 3, re: /spell\s*category|category\s*focus/i },
+  // MitS p.45 (TODO 419) — before the Specific row, whose /spell focus/ must not catch a "Spell Defense Focus".
+  { key: 'spelldefense', label: 'Spell Defense Focus',  perForce: 3, re: /spell\s*defen[cs]e/i },
+  { key: 'shielding',  label: 'Shielding Focus',        perForce: 4, re: /shielding/i },
+  { key: 'centering',  label: 'Centering Focus',        perForce: 3, re: /centering/i },
   { key: 'specific',   label: 'Specific Spell Focus',   perForce: 1, re: /specific\s*spell|spell\s*focus/i },
   { key: 'spirit',     label: 'Spirit Focus',           perForce: 2, re: /spirit\s*focus/i },
   { key: 'power',      label: 'Power Focus',            perForce: 5, re: /power\s*focus/i },

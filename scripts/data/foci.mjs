@@ -8,6 +8,10 @@
  * a spirit type, the spell it sustains) is `system.focusFor`, free text. Bonded is the item flag the Karma
  * dialog already sets; **active** is `system.focusActive`; **spent** is the dice used since the turn began.
  *
+ * TODO 419: Spell Defense / Dispelling / banishing-and-controlling dice, the MitS foci (spell defense, shielding,
+ * centering — pp.44-45), and the focus addiction rule (MitS p.45-46). TODO 423: Force damage on a focus a spell hit
+ * (SR3 p.176) — kept on the item, offered, never applied.
+ *
  * ⚠ Nothing here is refused. A focus that is not bonded, not active, over the INT limit or for another spell
  * simply adds no dice and says why — the GM can override any number.
  *
@@ -38,6 +42,13 @@ export const FOCUS_KINDS = {
                 note: 'Holds ONE named spell of its Force or lower with no TN cost (p.190).' },
   weapon:     { label: 'Weapon Focus',           tests: [],                                        by: null,       refreshes: true,
                 note: 'A weapon; see the melee item (p.190).' },
+  // MitS pp.44-45 (TODO 419). Each adds dice equal to its Force; the rest are bound by the caller's own cap.
+  spelldefense: { label: 'Spell Defense Focus',  tests: ['defense'],                               by: null,       refreshes: true,
+                note: 'Extra Spell Defense dice equal to its Force, never more than your Spell Pool (MitS p.45).' },
+  shielding:  { label: 'Shielding Focus',        tests: ['shielding'],                             by: null,       refreshes: true,
+                note: 'As a Spell Defense focus, but the dice are for shielding (MitS p.45).' },
+  centering:  { label: 'Centering Focus',        tests: ['centering'],                             by: null,       refreshes: true,
+                note: 'Extra Centering dice equal to its Force, never more than your Centering skill; it must be active (MitS p.44).' },
 };
 
 /** SR3 p.305: availability, nuyen per Force, Street Index. A weapon focus is [(Reach+1) × 100,000¥] + Force × 90,000¥. */
@@ -49,6 +60,7 @@ export const FOCUS_PRICES = {
   power:      { perForce: 105000, avail: '6/72 hrs', index: 2 },
   sustaining: { perForce: 15000,  avail: '2/48 hrs', index: 2 },
   weapon:     { perForce: 90000,  avail: '8/72 hrs', index: 2, base: 100000 },
+  // MitS gives these foci a Karma bonding cost only — no nuyen price, so `price()` returns null for them.
 };
 
 const SUBTYPES_OF_MANIPULATION = ['control', 'elemental', 'telekinetic', 'transformation'];
@@ -85,20 +97,27 @@ export const Foci = {
       bonded: !!bonded,
       active: !!item.system?.focusActive,
       spent: Math.max(0, int(item.system?.focusSpent)),
+      loss: Math.max(0, int(item.system?.focusForceLoss)),      // Force a spell took off it (p.176, TODO 423)
+      hurtAt: int(item.system?.focusHurtAt),                   // the Combat Turn it was last hit
+      destroyed: !!item.system?.focusDestroyed,                // Deadly: the enchantment is gone
     };
   },
 
+  /** The Force it has now: its Force less what a spell took off it (p.176). A destroyed focus has none. */
+  currentForce: f => (!f || f.destroyed) ? 0 : Math.max(0, int(f.force) - Math.max(0, int(f.loss))),
+
   /** Dice still available this turn: Force less what was spent; an expendable focus is gone once spent. */
   available(f) {
-    return f ? Math.max(0, int(f.force) - Math.max(0, int(f.spent))) : 0;
+    return f ? Math.max(0, Foci.currentForce(f) - Math.max(0, int(f.spent))) : 0;
   },
 
   /** Working = bonded AND active (p.189: bonded before use, activated before it works). */
-  working: f => !!f && f.bonded && f.active,
+  working: f => !!f && f.bonded && f.active && !f.destroyed,
 
   /** Why a focus is not helping, or '' when it is. */
   idleReason(f) {
     if (!f) return '';
+    if (f.destroyed) return 'its enchantment was destroyed (p.176)';
     if (!f.bonded) return 'not bonded — bond it with Karma first (p.189)';
     if (!f.active) return 'not active — a Simple Action to activate (p.190)';
     if (!(f.force > 0)) return 'Force unknown — set it on the item';
@@ -131,7 +150,8 @@ export const Foci = {
 
   /**
    * The foci that can add dice to `test`, each with its available dice.
-   * test = `{ kind: 'sorcery'|'drain'|'conjuring'|'defense'|'dispel', spell?: {name, category}, spirit?: {typeKey, label} }`.
+   * test = `{ kind: 'sorcery'|'drain'|'conjuring'|'defense'|'dispel'|'shielding'|'centering', spell?: {name, category}, spirit?: {typeKey, label}, cap? }`.
+   * Banishing and controlling are Conjuring Tests (p.190): pass `kind: 'conjuring'` with the spirit.
    * Only working foci count; `idle` lists the ones that would apply but are not bonded/active.
    */
   eligible(foci, test = {}) {
@@ -146,7 +166,10 @@ export const Foci = {
       else applies = true;
       if (!applies) continue;
       if (!Foci.working(f)) { idle.push({ ...f, why: Foci.idleReason(f) }); continue; }
-      const dice = Foci.available(f);
+      let dice = Foci.available(f);
+      // MitS p.44-45: a centering focus never gives more dice than the Centering skill; a spell defense or
+      // shielding focus never more than the Spell Pool. The cap comes from the caller (`test.cap`).
+      if (['centering', 'spelldefense', 'shielding'].includes(f.kind) && test.cap != null) dice = Math.min(dice, Math.max(0, int(test.cap)));
       if (dice > 0) out.push({ ...f, dice });
     }
     return { usable: out, idle };
@@ -193,6 +216,51 @@ export const Foci = {
     if (!strong) return { ok: false, focus: live[0], reasons: [`${live[0].name} is Force ${live[0].force}; the spell is Force ${int(force)} (p.190: its own Force or lower)`] };
     return { ok: true, focus: strong, reasons: [] };
   },
+
+  /**
+   * Focus addiction · MitS pp.45-46. *"Each Combat Turn in which a magician uses a total Force in foci greater than
+   * twice his Magic Attribute, make a Magic Test against a target number equal to half the total Force of the active
+   * foci (round down)."* Failing it is a Magic Loss check. Optional rule — the GM's. `total` counts working foci.
+   * @returns {{total:number, limit:number, over:boolean, tn:number}}
+   */
+  addiction(foci, magic) {
+    const total = (foci ?? []).filter(Foci.working).reduce((s, f) => s + Foci.currentForce(f), 0);
+    const limit = 2 * Math.max(0, int(magic));
+    return { total, limit, over: total > limit, tn: Math.max(2, Math.floor(total / 2)) };
+  },
+
+  /** A Magic Test with no success for the focus addiction rule calls for a Magic Loss check (p.160). */
+  addictionFailed: successes => !(int(successes) >= 1),
+
+  /**
+   * SR3 p.176: damage that gets through to a focus a spell hit. Deadly destroys the enchantment; L, M and S each take
+   * ONE Force, which it recovers in a Combat Turn with no further damage. `level` is the staged Level left after the Force test.
+   * @returns {{ destroyed:boolean, loss:number, newLoss:number }} — `newLoss` is the total Force then missing (cumulative).
+   */
+  struck(f, level) {
+    if (!f) return { destroyed: false, loss: 0, newLoss: 0 };
+    if (level === 'D') return { destroyed: true, loss: Foci.currentForce(f), newLoss: int(f.force) };
+    if (level === 'L' || level === 'M' || level === 'S') {
+      const loss = Foci.currentForce(f) > 0 ? 1 : 0;
+      return { destroyed: false, loss, newLoss: Math.min(int(f.force), Math.max(0, int(f.loss)) + loss) };
+    }
+    return { destroyed: false, loss: 0, newLoss: Math.max(0, int(f.loss)) };
+  },
+
+  /** The foci whose lost Force comes back at the start of this Combat Turn: hit in an EARLIER turn (p.176). */
+  toRecover(foci, turn) {
+    return (foci ?? []).filter(f => f && f.loss > 0 && !f.destroyed && int(f.hurtAt) < int(turn)).map(f => f.id);
+  },
+
+  /** A row id for the target dialog: `<owner ref>|<item id>`; `parseTarget` is its inverse (null when it is no focus row). */
+  targetRef: (ownerRef, itemId) => `focus|${ownerRef}|${itemId}`,
+  parseTarget(value) {
+    const m = /^focus\|(.+)\|([^|]+)$/.exec(String(value ?? ''));
+    return m ? { ownerRef: m[1], itemId: m[2] } : null;
+  },
+
+  /** A bonded focus a spell can be cast at (p.176): bonded, with a Force, not already destroyed. Active or not — it is an astral object either way. */
+  targetable: f => !!f && f.bonded && !f.destroyed && Foci.currentForce(f) > 0 && f.kind !== 'weapon',
 
   /** Price, availability and Legality for a focus of this kind and Force (SR3 p.305; Force 3+ is illegal). */
   price(kind, force, reach = 0) {

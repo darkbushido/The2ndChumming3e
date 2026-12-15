@@ -4123,6 +4123,30 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     });
   });
 
+  // A spell cast at a bonded focus (SR3 p.176, TODO 423): the focus resists with its Force; the Force loss is applied by hand.
+  html.querySelectorAll('.sr3e-focus-resist-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'focusresist', i)) return;
+    const pl = _payload(btn);
+    if (pl && !_isDeciderId(pl.focusOwnerRef)) return _denyBtn(btn, 'Only the focus\'s bonder (or the GM) rolls its resistance.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'focusresist', i)) return;
+      await SR3EFoci.handleResistClick(btn);
+    });
+  });
+  html.querySelectorAll('.sr3e-focus-strike-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'focusstrike', i)) return;
+    const pl = _payload(btn);
+    if (pl && !_mineId(pl.ownerRef)) return _denyBtn(btn, 'Only the focus\'s bonder (or the GM) applies the Force loss.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'focusstrike', i)) return;
+      await SR3EFoci.handleStrikeClick(btn);
+    });
+  });
+
   // Confirm Summoning button — creates the spirit actor
   html.querySelectorAll('.sr-summon-confirm-btn').forEach((btn, i) => {
     if (!_checkBtn(btn, mid, 'summon', i)) return;

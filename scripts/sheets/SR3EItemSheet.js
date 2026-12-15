@@ -586,6 +586,8 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
       ${forWhat ? this._f(`${forWhat} it serves`, 'focusFor', s.focusFor, 'text', 'placeholder="e.g. Fireball, Combat, water elemental"') : ''}
       ${this._check('Active (a Simple Action, p.190)', 'focusActive', s.focusActive)}
       ${this._f('Dice spent this turn', 'focusSpent', s.focusSpent, 'number', 'min="0"')}
+      ${this._f('Force lost to spells (SR3 p.176; back after a Combat Turn)', 'focusForceLoss', s.focusForceLoss, 'number', 'min="0"')}
+      ${this._check('Enchantment destroyed (a Deadly spell, p.176)', 'focusDestroyed', s.focusDestroyed)}
       <p class="sr-mod-marking" style="grid-column:1/-1">${foundry.utils.escapeHTML(def.note)}${price ? ` Book price ${price.nuyen.toLocaleString('en-US')}¥, ${price.avail}, Legality ${price.legality} (p.305). Bonding is bought in the Spend Karma window.` : ''}</p>`;
   }
 

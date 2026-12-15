@@ -16,6 +16,8 @@ paths:
   - "scripts/SR3EFoci.js"
   - "scripts/SR3ERitual.js"
   - "scripts/SR3EConjuring.js"
+  - "tests/foci-defense.test.mjs"
+  - "tests/focus-target.test.mjs"
   - "scripts/data/foci.mjs"
   - "scripts/data/ritual-sorcery.mjs"
   - "scripts/data/conjuring-extras.mjs"
@@ -323,7 +325,21 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   `system.focusSpent`, refreshed in `_endOfTurnReset` (never an expendable). Asked for in `SR3EFoci.promptDice` at the Sorcery cast, the Drain roll
   (`handleDrainRollClick`) and the summon; a secret GM roll skips it. **Power focus Magic** feeds `drainIsPhysical({focusMagic})` and the spirit ceiling for a plain mage; a magician adept's bonded power foci go into `powerFocusMagic` (typed number = GM override, TODO 418)
   (twice Magic) — NOT the Magic attribute (that is the magician adept's Magical Power, TODO 397). Sustaining focus: warned on the *focus* tick
-  (`Foci.sustainCheck`: bonded, active, its named spell, Force ≥ the spell's). Spell Defense / Dispelling dice from foci are in the rules, not yet offered.
+  (`Foci.sustainCheck`: bonded, active, its named spell, Force ≥ the spell's).
+- **Foci in Spell Defense, Dispelling, banishing; the MitS foci; focus addiction** · *SR3 p.190; MitS pp.44-46* (TODO 419; `tests/foci-defense.test.mjs`). The dice are
+  asked for at the roll with `SR3EFoci.promptDice`, never added unseen: **Spell Defense** (`handleSpellDefenseRoll`, not Reflecting) — category or power focus (never a specific spell focus);
+  **Dispelling** (`rollDispel`, its dialog gained a *Spell category* menu) — a category focus only, **not** a power focus; **banishing** (`rollBanish`) — a spirit focus of that type or a power focus, as a
+  Conjuring Test (`spiritTypeKey` flag, `SR3ESpiritSummoning.TYPES`). ⚠ There is **no controlling roll** in the system yet; the spirit focus serves it once there is. MitS foci are new kinds
+  `spelldefense` / `shielding` / `centering` (bond 3 / 4 / 3 × Force; MitS prints **no nuyen price**, `Foci.price` is null): a spell defense or shielding focus adds its Force **capped at the whole
+  Spell Pool** (`SR3EActor.spellPoolTotal`), a centering focus **capped at the Centering skill** and pre-fills the Centering dialog's focus box — the cap is `test.cap` in `Foci.eligible`.
+  **Focus addiction** (optional, `Foci.addiction`): working foci Force > 2 × Magic → a Magic Test at half the total (round down), button on the Foci block (`SR3EFoci.addictionTest`); a failure
+  offers the Magic Loss card (`MagicLoss` trigger `foci`) — never rolled for the player. Not built (TODO 620): stacked foci, weapon foci's dice in astral combat, anchoring (TODO 392).
+- **A mana combat spell cast AT a bonded focus** · *SR3 p.176* (TODO 423; `tests/focus-target.test.mjs`). `_promptTarget({foci:true, out})` lists a row per bonded, undestroyed focus
+  (`SR3EFoci.targetRows`, id `focus|owner|item`); the pick returns the **bonder** as the target and the focus on `spellContext.focusTarget`. A focus is an **object**: the cast TN is the Object
+  Resistance Table (`SpellTarget` type `focus` → kind `object`, the GM adjusts) — ⚠ the book gives no TN for a focus, so this is a ruling to confirm. Only the bonder defends it, from
+  anywhere (`_spellDefenders`, `coversFocus`). `_spellResistButton` posts `sr3e-focus-resist-btn` → `SR3EFoci.handleResistClick`: Force dice vs the spell's Force, no wound/sustain modifier,
+  through the ward soak path (`wardSoakContext.focus`). The result is a **button** (`sr3e-focus-strike-btn`, GM or bonder): Deadly destroys the enchantment (`focusDestroyed`, deactivates it), L/M/S
+  each take 1 Force (`focusForceLoss`, `focusHurtAt`; `Foci.struck`), recovered in `refreshFoci` once a later Combat Turn begins (`Foci.toRecover`). Never written by the roll.
 - **Ritual sorcery** (`data/ritual-sorcery.mjs`, `SR3ERitual.js`, Magic tab 🕯): state rides in each card's button payload; every test is `rollThen`
   (`ritualStep`); the leader's injury only; a focus adds its dice once; Drain per member through `_postDrainCard` with the pool share; withdrawing takes the
   member's Sorcery off the pool and an empty pool aborts. The spotter adds no dice; elemental manipulation cannot be a ritual. TNs: Sending 6/6/8/8 (+2 fast, −1 area),

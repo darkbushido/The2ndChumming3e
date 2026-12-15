@@ -4811,3 +4811,28 @@ Setup: an Awakened player character (Magic 4) and a monthly-Body drug that reach
 - [ ] Magic tab → 🎲 Magic Loss check…: pick *straying from the totem's path*, *drug abuse*, *stimpatch overuse* or *astral disruption* — a card is posted with the note and the button; nothing is rolled by the dialog.
 - [ ] The same card posted for a Magic 0 actor is refused with "no Magic to lose".
 - [ ] Clicking the button twice (or on the second client) rolls once.
+
+## 162. 🔮 Foci in Spell Defense, Dispelling, banishing; the MitS foci; focus addiction (TODO 419 — SR3 p.190; MitS pp.44-46; **full Foundry restart** — the gear data model gained fields and three focus kinds; reload all clients)
+Setup: a mage with Intelligence 4 and a Spell Pool; give them on the Magic tab (+ Add a focus) a **Spell Category Focus (Combat) 3**, a **Power Focus 2**, a **Specific Spell Focus (Fireball) 4**, a **Spirit Focus (water elemental) 3**, a **Spell Defense Focus 4**, a **Shielding Focus 2** and a **Centering Focus 3** — bond each (Bonded tick) and activate the ones under test. A second mage casts Fireball at the first.
+- [ ] **Spell Defense:** after the caster's Counterspelling card, click 🛡 Roll Spell Defense; after the Dice dialog a **Focus dice** dialog lists the Combat category, power and spell defense foci (not the Specific Spell Focus, not an unbonded or inactive one). Add dice; the roll label names them; the focus's *dice left* on the Magic tab drops. A **Spell Defense Focus** never offers more dice than the whole Spell Pool.
+- [ ] Reflecting is unchanged (no focus dialog).
+- [ ] **Dispelling** (Magic tab → Dispel): the dialog has a *Spell category* menu; with Combat chosen the Combat category focus is offered, **not** the Power Focus and **not** the Specific Spell Focus; with *(not stated)* nothing is.
+- [ ] **Banishing:** Banish a water elemental in combat — the Spirit Focus (water elemental) and the Power Focus are offered; a fire elemental offers the Power Focus only.
+- [ ] **Shielding:** an initiate who knows Shielding declares shielding dice — a Shielding Focus's dice are offered once, capped at the Spell Pool.
+- [ ] **Centering:** the Centering dialog's *focus Force* box is pre-filled with the Centering Focus (capped at the Centering skill), and changeable.
+- [ ] **Focus addiction** (Magic tab, Foci block): with working foci totalling more than twice Magic the block shows a 🎲 *Magic Test vs TN n* button (n = half the total, rounded down); clicking it rolls the Magic Test and posts a card with a **Magic Loss check — focus addiction** button. Nothing is rolled for you. At or under twice Magic: no button.
+- [ ] The new kinds appear in *+ Add a focus* with their bonding Karma (3 / 4 / 3 × Force) and "MitS prints no price"; a plain gear item named "Shielding Focus 2" is read as one.
+- [ ] Not built (filed): stacked foci, weapon foci's dice in astral combat, anchoring (TODO 392), and a controlling roll (there is no controlling test in the system yet).
+
+## 163. 🔮 A mana spell cast AT a bonded focus (TODO 423 — SR3 p.176; **full Foundry restart** — the gear data model gained `focusForceLoss`, `focusHurtAt`, `focusDestroyed`; reload all clients)
+Setup: a mage (the bonder) with a **Power Focus 4**, bonded and active, on their sheet; a second mage with Manabolt (mana, combat) and Powerbolt (physical). Put both tokens on the scene.
+- [ ] Cast **Manabolt**: the target dialog lists the people, then a **Foci** group with *🔮 Power Focus — Force 4 — <bonder>*. An unbonded or weapon focus is **not** listed; Powerbolt (physical) lists no foci; an area spell lists none.
+- [ ] Pick the focus: the cast asks for the Object Resistance row (the focus is an object, p.182 — the GM may adjust the TN), then the usual Spell Pool, GM TN window and Drain flow.
+- [ ] After the roll, **the bonder** (not the caster) is offered Spell Defense; the bonder's warnings do not mention range, plane or subjects ("no matter where he is"). Their successes reduce the caster's.
+- [ ] The card offers **🔮 Power Focus: Resists with Force 4 (SR3 p.176)** — only the bonder or the GM can click it. The roll is **4 dice vs the spell's Force**, with no wound or sustaining modifier from the bonder.
+- [ ] Light/Moderate/Serious result: the card reads "Force −1 … recovers in one Combat Turn" and offers **Take 1 Force off Power Focus**. **Nothing is written until the button is clicked** — check the item's *Force lost* is still 0 before; after the click the Foci block shows *Force 3/4 (hit by a spell…)* and the focus's dice left drop by one.
+- [ ] A Deadly result: the button reads **Destroy Power Focus's enchantment**; clicked, the focus is no longer active, its row says *its enchantment was destroyed (p.176)*, and it is not listed as a target again.
+- [ ] Hit twice in one turn: the losses add (Force 4 → 2).
+- [ ] Next Combat Turn (start of the next round, in the tracker): the lost Force comes back by itself; a focus hit that same turn does not.
+- [ ] Everything resisted away: "holds — no damage gets through".
+- [ ] Circles and lodges are not modelled as barriers (filed).

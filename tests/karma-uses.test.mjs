@@ -130,7 +130,7 @@ export async function run(t) {
   t.is('weapon, Reach 1: (3 + 1) × Force', GoodKarma.bondingCost('weapon', 3, 1), 12);
   t.is('weapon, Reach 0: 3 × Force — Reach is not ignored either way', GoodKarma.bondingCost('weapon', 3, 0), 9);
   t.is('no Force, no price — the GM is asked, not guessed at', GoodKarma.bondingCost('power', null), null);
-  t.is('the table has its seven rows', FOCUS_BONDING.length, 7);
+  t.is('the table has its seven SR3 rows and the three MitS ones (p.45, TODO 419)', FOCUS_BONDING.length, 10);
 
   t.is('a specialisation tops out at twice the base skill', GoodKarma.specCeiling(4), 8);
   t.is('…except a base of 1, which may carry a 3', GoodKarma.specCeiling(1), 3);

@@ -130,6 +130,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         placeAdd:          SR3EActorSheet._onPlaceAdd,
         focusBond:         SR3EActorSheet._onFocusBond,
         focusActive:       SR3EActorSheet._onFocusActive,
+        focusAddiction:    SR3EActorSheet._onFocusAddiction,
         toggleFocus:       SR3EActorSheet._onToggleFocus,
         toggleFocusActive: SR3EActorSheet._onToggleFocusActive,
         rollAssensing:     SR3EActorSheet._onRollAssensing,
@@ -4714,6 +4715,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   static async _onPlaceAdd() { await SR3EConjuring.addPlace(this.actor); }
   static async _onFocusAdd() { await SR3EFoci.add(this.actor); }
   static async _onFocusBond(_ev, target) { await SR3EFoci.setBonded(this.actor, target.dataset.itemId, !!target.checked); }
+  static async _onFocusAddiction() { await SR3EFoci.addictionTest(this.actor); }   // MitS p.45
   static async _onFocusActive(_ev, target) { await SR3EFoci.setActive(this.actor, target.dataset.itemId, !!target.checked); }
 
   static async _onToggleFocusActive(_ev, target) {
