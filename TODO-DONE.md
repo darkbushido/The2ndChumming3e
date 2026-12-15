@@ -11679,3 +11679,31 @@ damage has no hook that notices Deadly Stun. Also not triggered: a stimpatch day
 offered by hand), a rigger's jacked-in projection (MitS), and an astral quest's failure (MitS).
 
 **Built (TESTING §164):** Deadly Stun to a projector offers the check on the astral and spell result cards (p.176); 🧪 Stimpatch day… (MitS **p.31** — the old cites said p.30); an astral-quest trigger (MitS p.93). The book names **no** check for projecting while jacked in — filed as TODO 426.
+
+## 425. ✅ Foci: stacked foci, weapon foci in astral combat, and the controlling roll — remainder of [#419](#419) (provisional number) — 30aef010
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+Not built by TODO 419: **stacked foci** (one item with several purposes — a spirit 4 / spell defense 3 focus — whose Enchanting TN is the highest plus half the others plus the average Force, bonded per function, MitS p.46-47), a **weapon focus's dice in astral combat** (+1 die to Charisma per 2 Force, SR3 p.176), and a **controlling roll** for spirits (SR3 p.190 gives a spirit focus dice for it; the system has only banishing, so there is no roll to add them to). Also unconfirmed: the **cast TN against a focus** is the Object Resistance Table (p.182) because the book gives no number — a ruling for the maintainer. Features, on a branch.
+
+**Ruling (the maintainer, 2026-12-15):** a mana spell cast at a focus keeps the **Object Resistance Table** TN (SR3 p.182),
+GM-adjustable, as built in 423.
+
+**Built (TESTING §166):** stacked foci (`system.focusStack`, `FociStack`: formula TN and days, the Enchanting TN, first bonding and re-bonding, "completely bonded"
+to work; the book's pages are **MitS pp.44-45**, not 46-47); a weapon focus adds 1 die per 2 Force to an attack on an astral object (the ward Attack dialog); the
+**controlling contest** (SR3 p.189 — `SpiritControl`, 🌀 Control a Spirit). The cast TN against a focus is unchanged. The book is silent on a tie in the contest —
+read as "nothing changes". Leftovers: #650, #651.
+
+## 426. ✅ Projecting while jacked in: the Willpower (10) Test and the lost rigger interface (provisional number) — 30aef010 — **found building [#424](#424)**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
+
+The task that filed 424 expected a Magic Loss check when a rigger projects while jacked in. **MitS p.31 (PDF page 33) names none.** Under *The Awakened and Decking* a magician can try to project while jacked in, with a **Willpower (10) Test**; if it succeeds the body stays jacked in and the projection is normal. Under *The Awakened and Rigging*, a magician who projects while jacked in **loses control of the rigger interface** — dangerous whether the vehicle is stationary or moving — and a magician cannot target spells through a vehicle's sensors or use astral perception through the interface. Nothing in the system asks the Willpower (10) Test when a jacked-in rigger (VCR driver) goes astral, warns that the interface is lost, or blocks spell and perception rolls through the sensors. Warn and offer, never refuse. The maintainer's call: whether a Magic Loss check is wanted anyway — the book does not call for one.
+
+**Ruling (the maintainer, 2026-12-15):** offer the **Willpower (10) Test** as a button and announce the lost interface on a
+failure — **no Magic Loss check**, as printed.
+
+**Built (TESTING §167):** `RiggerProjection` — going astral while `matrixUserMode` is VR or as the VCR driver of a vehicle offers the Willpower (10) Test as a button
+(never rolled for the player) and the result card announces the lost interface. ⚠ **Needs the maintainer:** MitS p.31 (PDF p.33) puts the loss of the interface on a rigger who
+**does** project — i.e. after a success — while the ruling above says "on a failure". The code follows the book (`RiggerProjection.INTERFACE_LOST_ON = 'success'`); one constant
+flips it. Remainder (blocking sensors-targeted spells and astral perception while the interface is lost): #652.
