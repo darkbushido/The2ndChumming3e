@@ -2749,6 +2749,9 @@ Hooks.on('updateActor', async (actor, changes) => {
       .some(a => a.kind === 'toggle' && /pain editor/i.test(a.name ?? ''));
     const down     = physFull || (stunFull && !painEditor);
 
+    // A master who falls with an elemental present leaves it uncontrolled: offer its Force (6) Test once per fall (SR3 p.186, TODO 421).
+    if (down) await game.sr3e.SR3EConjuring.masterDown(actor, { dead });
+    else if (actor.getFlag('The2ndChumming3e', 'masterDownOffered')) await actor.unsetFlag('The2ndChumming3e', 'masterDownOffered');
     await set('dead', dead, true);                // skull overlay
     await set('unconscious', down && !dead);      // KO when down but not dead
     // An unlinked token's actor shares its sidebar actor's id, so match it by TOKEN — else one goon down marks
@@ -4528,6 +4531,20 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'ritual', i)) return;
       await SR3ERitual[pl.action]?.(pl);
+    });
+  });
+
+  // 🌀 Conjuring in time · TODO 421 (SR3 pp.186-187). A call's idle services, an uncontrolled elemental's test and its removal belong to the master.
+  html.querySelectorAll('.sr-conj-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'conj', i)) return;
+    const pl = _payload(btn);
+    if (!pl) return;
+    if (!_mineId(pl.who)) return _denyBtn(btn, 'Only the master’s owner (or the GM) can do this.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'conj', i)) return;
+      await SR3EConjuring[pl.action]?.(pl);
     });
   });
 

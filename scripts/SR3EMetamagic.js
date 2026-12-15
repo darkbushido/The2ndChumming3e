@@ -285,15 +285,17 @@ export const SR3EMetamagic = {
     const reflector = actorFrom(reflectorActorId);
     const target = actorFrom(sc.attackerActorId);
     if (!reflector || !target || net < 1) return;
+    // A reflected ritual spell strikes the whole ritual team (MitS p.36), rolled against the leader's TN.
+    const team = (sc.ritualTeam ?? []).map(r => actorFrom(r)).filter(Boolean);
     const parsed = game.sr3e.SR3EItem._parseSpellTarget(sc.spellTarget, target, sc.force, sc.spellType, { spellName: sc.spellName });
     const shield = game.sr3e.SR3EActor.shieldingOn(actorRef(target));
     const tn = Math.max(2, parsed.tn + shield.tn);
     // An area spell reflected strikes the caster only, save an area elemental manipulation (p.79).
     if (sc.isAoE && sc.isElemental) ui.notifications.warn(`${sc.spellName}: a reflected area elemental spell detonates around the caster — add those nearby by hand (MitS p.79).`);
-    const context = { ...sc, attackerActorId: actorRef(reflector), targetActorIds: [actorRef(target)], willingTargetIds: [],
+    const context = { ...sc, attackerActorId: actorRef(reflector), targetActorIds: team.length ? team.map(a => actorRef(a)) : [actorRef(target)], willingTargetIds: [],
       targetTNs: {}, castTN: tn, reflected: true, isAoE: false, aoeRegionId: null, aoeMarkerId: null, sustainTN: 0,
       multiDrain: 0, centeringDrain: 0, defenseReductions: undefined, hitsByTarget: undefined, castSuccesses: undefined,
-      targetNames: target.name, tnSource: `reflected, ${target.name}` };
+      targetNames: team.length ? team.map(a => a.name).join(', ') : target.name, tnSource: `reflected, ${target.name}${team.length ? ' and the ritual team' : ''}` };
     await reflector.rollPool(net, tn, `🪞 ${reflector.name} reflects ${sc.spellName} [F${sc.force}] → ${target.name}`, {
       isSpellRoll: true, spellContext: context, rawDamage: sc.rawDamage, damageBase: sc.damageBase,
       attackerActorId: actorRef(reflector), targetActorId: actorRef(target),

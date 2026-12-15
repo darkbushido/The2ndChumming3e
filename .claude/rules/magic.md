@@ -28,6 +28,8 @@ paths:
   - "tests/rigger-projection.test.mjs"
   - "scripts/data/ritual-sorcery.mjs"
   - "scripts/data/conjuring-extras.mjs"
+  - "scripts/data/conjuring-calls.mjs"
+  - "tests/conjuring-calls.test.mjs"
 ---
 # Magic — astral state, sustaining, Spell Pool, spellcasting, conjuring
 
@@ -385,12 +387,27 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
 - **Ritual sorcery** (`data/ritual-sorcery.mjs`, `SR3ERitual.js`, Magic tab 🕯): state rides in each card's button payload; every test is `rollThen`
   (`ritualStep`); the leader's injury only; a focus adds its dice once; Drain per member through `_postDrainCard` with the pool share; withdrawing takes the
   member's Sorcery off the pool and an empty pool aborts. The spotter adds no dice; elemental manipulation cannot be a ritual. TNs: Sending 6/6/8/8 (+2 fast, −1 area),
-  Linking 5/7/9/11 (−2 astrally active, + barrier Force, + concealing Essence). Not built: the Sorcery Test's own Spell Resistance and Spell Effect (said on the card),
-  an elemental's Aid Sorcery in the ritual, totem modifiers, Centering/shielding in the team, the astral tracking of a sending.
+  Linking 5/7/9/11 (−2 astrally active, + barrier Force, + concealing Essence).
+  **TODO 420:** the Sorcery card's 🎯 button runs MitS p.38's Spell Resistance and Spell Effect — `RitualSorcery.resistContext` builds the cast's spell context and the leader's targets
+  get the ordinary Resist Spell buttons (`_spellResistButtons`); willing ticks as in a cast; a Combat spell's Damage Level is chosen at the start and also feeds Drain. **One elemental's Aid Sorcery
+  joins the Ritual Pool** at the start (`SR3EConjuring.promptRitualAid`, from any member, only its element's category, each die −1 Force). 🔒 *Hold* spends leftover dice on a sustained entry
+  (Magic × dice hours, no TN cost); *The ritual is broken…* aborts on the leader falling or the spotter lost/outlasted (`RitualSorcery.aborts`).
+  **TODO 640:** a typed *totem / patron / Path* TN and dice (`RitualSorcery.adjust` — the system holds no totem numbers); the **leader** centers for successes (`ritualCentered`, the bonus rides as `centerS`) and **every member** for Drain
+  (`centeringDrain`); shielding already acts through the Resist cards, a **reflected** ritual spell hits `sc.ritualTeam`; *Quicken* opens the ordinary window on the held entry (the leader pays); 🌗 sets the team dual-natured and the
+  spotter projecting (`ritualPrevMode` flag restores); the sending's noticing and an astral observer are Perception rolls (`ritualNoticed`); a lodge of another totem warns; allies' Spell Defense card comes before the Resist cards,
+  and a ritual's Drain is only the members' buttons (`sc.ritual`). Tracking a sending to its source is the Astral Tracking rules, stated on the card.
 - **Conjuring extras** (`data/conjuring-extras.mjs`, `SR3EConjuring.js`): the summon dialog states library, circle and materials (warned); a **Spirits and places** block
   on the Magic tab lists spirits (flags `conjurerRef`) with a Services window — Aid Sorcery (flag `aidSorcery` on the recipient, offered at the Sorcery cast),
   Aid Study (spell flag `aidStudy`, a box in Learn a spell), Spell Sustaining (`sustainedSpells[].spiritHeld`), Physical, Remote, hand-over. ⚠ A service never
   deletes the spirit. Lodge/library/circle are gear items named for them with a rating.
+  **Conjuring in time** (SR3 pp.186-188, TODO 421; `data/conjuring-calls.mjs` `ConjuringCalls`): the summon dialog asks whether an elemental's ritual (Force hours, test at the END) *ran* or *was
+  interrupted* — an interrupted one fails by itself, owes the Drain and says the materials are the GM's call (`SR3EConjuring.interrupted`). A summoned elemental is **present** (`present`,
+  `calledAt` flags); the Spirits list has **Stand by** (counts the hours from the world clock, editable; one extra service per full 24 h is *offered* as a button), **Call** (Exclusive Complex Action
+  for an elemental, `callElemental`; Simple for a nature spirit; states the (WIL+CHA+MAG)×10 m radius) and **Uncontrolled** (Force (6) Test through `rollThen`, follow-up `conjUncontrolled`: one success
+  flees, none attacks, master dead rampages). The GM's wound hook offers that test once per fall (`masterDownOffered`) for every **present** elemental. Aid Sorcery at Force 0 flags the spirit `vanished`.
+  **TODO 641:** **Radius** measures token distance and offers to cancel services (never applies); **Bound days** counts a bound sustaining spirit's days from the world clock (`ConjuringCalls.bound`) and offers its Force loss, consuming it
+  and dropping the spell at 0; a nature spirit's service is its power (`natureCost`: one plus one per changed parameter); **Task done** ends a Remote Service; a summoning past the Charisma limit offers **Release** buttons;
+  every service charges a Simple `commandSpirit`. ⚠ **Open ruling:** the book does not say whether an interrupted ritual's materials are spent — the card leaves it to the GM.
 - Giving up a geas and the magician adept's Magical Power (TODO 396, 397): see `adept-powers.md`. Spell Pool, Drain's Physical test and conjuring read `SR3EActor.skillMagic`, not `magicAttribute`.
 - Not built (TODO 392-395, 399, 400): thesis test, astral-quest learning; finding a group, resources, patrons.
 

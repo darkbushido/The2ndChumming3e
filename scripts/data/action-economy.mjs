@@ -37,6 +37,9 @@ export const ACTIONS = {
   fireVehicleWeapon: { cost: 'complex', label: 'Fire Mounted or Vehicle Weapon', page: 'SR3 p.108' },
   astralProjection:  { cost: 'complex', label: 'Astral Projection / Return',   page: 'SR3 p.172' },   // Exclusive
   summonSpirit:      { cost: 'complex', label: 'Summon Nature Spirit',         page: 'SR3 p.108' },
+  callElemental:     { cost: 'complex', label: 'Call a Bound Elemental',       page: 'SR3 p.187' },   // Exclusive (TODO 421)
+  callNatureSpirit:  { cost: 'simple',  label: 'Call a Nature Spirit on Stand-by', page: 'SR3 p.186' },  // not Exclusive
+  commandSpirit:     { cost: 'simple',  label: 'Command a Called Spirit',      page: 'SR3 p.187' },
   useSkill:          { cost: 'complex', label: 'Use Skill',                    page: 'SR3 p.108' },
   matrixAction:      { cost: 'complex', label: 'Matrix Action',                page: 'MDF p.8' },     // "All Matrix actions are Complex actions"
   observeInDetail:   { cost: 'simple',  label: 'Observe in Detail',            page: 'SR3 p.106' },
