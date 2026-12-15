@@ -34,11 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**79 open.** 347 done — see [TODO-DONE.md](TODO-DONE.md).
+**76 open.** 350 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[389](#389) Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[392](#392) Anchoring and anchor foci — split from 379 (provisional number)<br>[393](#393) Possessing — split from 379 (provisional number)<br>[394](#394) Metamagic extras — remainder of 379 (provisional number)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[413](#413) The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number)<br>[425](#425) Foci: stacked foci, weapon foci in astral combat, and the controlling roll — remainder of [#419](TODO-DONE.md#419) (provisional number)<br>[426](#426) Projecting while jacked in: the Willpower (10) Test and the lost rigger interface (provisional number) |
+| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[389](#389) Magical groups: finding one, resources and dues, patrons — remainder of 378 (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[413](#413) The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number)<br>[425](#425) Foci: stacked foci, weapon foci in astral combat, and the controlling roll — remainder of [#419](TODO-DONE.md#419) (provisional number)<br>[426](#426) Projecting while jacked in: the Willpower (10) Test and the lost rigger interface (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work<br>[387](#387) Calendar drives astral projection and sunrise/sunset — remainder of [#371](TODO-DONE.md#371) (provisional number) |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
@@ -332,31 +332,6 @@ Athletics (Running) Quickness bonus (p.108, named in the sheet tooltip only).
 SR3 p.239, the Credstick Table: standard 5,000¥, silver 20,000¥, gold 200,000¥, platinum 1,000,000¥, ebony unlimited. The system keeps
 one nuyen figure and no notion of which stick pays. Wanted, if the maintainer wants it: a warning when a payment exceeds the best
 stick carried. Deferred at TODO 374's scoping, 2026-12-12.
-
-## 392. Anchoring and anchor foci — split from 379 (provisional number) — **filed 2026-12-12**
-
-**Group:** 📕 Rules not implemented · **Systems:** magic
-
-**MitS pp.70-72, p.45:** store a spell (with an optional detection-spell trigger) in an anchor focus: Linking test (Sorcery + Spell
-Pool, TN = Force, +2 on a retry), Linking Drain, stored dice rolled when triggered, the owner resisting that Drain then; anchors are
-dual-natured and attackable. ⚠ The First Bonding table (p.45) and pp.71-72 disagree on the Karma (2×/5× F against 1×/3× F).
-Only a stated note exists now.
-
-## 393. Possessing — split from 379 (provisional number) — **filed 2026-12-12**
-
-**Group:** 📕 Rules not implemented · **Systems:** magic
-
-**MitS pp.76-77:** while projecting, beat an astrally active target dealing only Stun and take the body for up to grade hours, with the
-host's Physical attributes. Only a stated note exists now.
-
-## 394. Metamagic extras — remainder of 379 (provisional number) — **filed 2026-12-12**
-
-**Group:** 📕 Rules not implemented · **Systems:** magic
-
-Built by 379 without these (MitS): adept Centering against Attribute Boost Drain and the Open Test half-dice (p.74); centering and
-shielding foci as items (p.45); great form spirit bonuses and watcher/ally exclusions (pp.106-107); tattoo quickening (p.78) and
-the barrier test on a quickened spell (p.83); Sacrificing (pp.133-134) as a technique; masking wards (p.89) and masking shown on
-assensing results; applying the casting's Centering successes to quickening's second Drain test (p.78); the 379 live pass (TESTING §138 — Foundry was not used when it was built).
 
 ## 403. Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)
 

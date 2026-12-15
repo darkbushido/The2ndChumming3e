@@ -11461,7 +11461,7 @@ spell permanent), reflecting, shielding (a focus at 4 × Force). Start with Cent
 **Built 2026-12-12** (maintainer's picks by grill): Centering (spell, Drain, conjuring, adept skill areas), Shielding and
 Reflecting beside Spell Defense, Quickening, Invoking, Masking, Cleansing, Divining, and a stated note for every technique.
 Rulings: shielding's +TN is capped per initiate and stacks; quickening Karma is at most twice the Force. Anchoring and
-Possessing are notes only ([#392](TODO.md#392), [#393](TODO.md#393)); the rest is [#394](TODO.md#394). Not walked live.
+Possessing are notes only ([#392](#392), [#393](#393)); the rest is [#394](#394). Not walked live.
 
 ## 380. ✅ Adept geasa on powers, and the Karma Power Point — **split from 228, 2026-12-11** — **DONE 2026-12-12** (commit d08eb541)
 
@@ -11531,6 +11531,31 @@ SR3 p.224-228: the attacker tests the offensive utility; the icon hit makes a **
 host's Security Value), armor off the Power. There is no opposed defence roll. The Orthodox IC-attack card instead has the decker
 roll a *Cybercombat* skill to evade, then goes straight to boxes with no resistance test. A bug against RAW; check the pages and
 take it to the maintainer (the Defragged card is MDF's rules and stays).
+
+## 392. ✅ Anchoring and anchor foci — split from 379 (provisional number) — **filed 2026-12-12** — closed by 7125936c
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**MitS pp.70-72, p.45:** store a spell (with an optional detection-spell trigger) in an anchor focus: Linking test (Sorcery + Spell
+Pool, TN = Force, +2 on a retry), Linking Drain, stored dice rolled when triggered, the owner resisting that Drain then; anchors are
+dual-natured and attackable. ⚠ The First Bonding table (p.45) and pp.71-72 disagree on the Karma (2×/5× F against 1×/3× F).
+Only a stated note exists now.
+
+## 393. ✅ Possessing — split from 379 (provisional number) — **filed 2026-12-12** — closed by 7125936c
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**MitS pp.76-77:** while projecting, beat an astrally active target dealing only Stun and take the body for up to grade hours, with the
+host's Physical attributes. Only a stated note exists now.
+
+## 394. ✅ Metamagic extras — remainder of 379 (provisional number) — **filed 2026-12-12** — closed by 7125936c
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+Built by 379 without these (MitS): adept Centering against Attribute Boost Drain and the Open Test half-dice (p.74); centering and
+shielding foci as items (p.45); great form spirit bonuses and watcher/ally exclusions (pp.106-107); tattoo quickening (p.78) and
+the barrier test on a quickened spell (p.83); Sacrificing (pp.133-134) as a technique; masking wards (p.89) and masking shown on
+assensing results; applying the casting's Centering successes to quickening's second Drain test (p.78); the 379 live pass (TESTING §138 — Foundry was not used when it was built).
 
 ## 395. Casting at an unlinked token reads the wrong target TN — found building 379 (provisional number) — **filed 2026-12-12** ✅ fc382358
 

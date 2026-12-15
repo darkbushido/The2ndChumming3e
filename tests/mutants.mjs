@@ -7905,7 +7905,7 @@ export const MUTANTS = [
   {
     id: 'possess-willing-no-drain', suite: 'possessing', module: '../scripts/data/possessing.mjs', klass: 'Possessing', method: 'departure',
     was: 'a willing host owed no Drain when the possessor left; Power Magic + grade, Deadly Stun; MitS p.77',
-    impl: ({ stunHeld = 0 } = {}) => ({ stunHeld, hostDrain: null, remembers: false }),
+    impl: ({ stunHeld = 0, willing = false } = {}) => ({ stunHeld, hostDrain: willing ? { tn: 0, level: 'L', stun: true } : null, remembers: false }),
   },
   {
     id: 'possess-unconscious-resists', suite: 'possessing', module: '../scripts/data/possessing.mjs', klass: 'Possessing', method: 'contested',
