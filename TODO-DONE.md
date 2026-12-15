@@ -11643,6 +11643,8 @@ SR3 p.150: passengers need the caster's line of sight (blown windows may give +4
 rigger jacked in unless the caster can see them. None of it is asked or warned on a single-target cast. An area spell now reaches
 those aboard, but what cover the vehicle gives them (p.149 takes Body or Armor off an attack's Power) is left to the GM.
 
+**Built (TESTING §163):** `VehicleSpell.vehicleOf/sightOutcome/coverNote`; the cast asks about sight (+4 Partial Cover, warned never refused, a mana spell vs an unseen jacked-in rigger), and an area spell states p.149's cover on the card and in the GM's TN window, never applied.
+
 ## 418. ✅ 2466f1d2 Bonded power foci feed a magician adept's Magical Skill Magic — remainder of [#397](#397) — **filed 2026-12-15**
 
 **Group:** 📕 Rules not implemented · **Systems:** adepts, magic
@@ -11659,3 +11661,5 @@ tracks bonded foci, derive it from the bonded Power Focus items' Force instead, 
 banishing card (the banisher's Magic at 0), the monthly drug test at Body 1, and the Magic tab's 🎲 *Magic Loss check…* card; astral combat
 damage has no hook that notices Deadly Stun. Also not triggered: a stimpatch day's Magic Test (MitS p.30 — the card is
 offered by hand), a rigger's jacked-in projection (MitS), and an astral quest's failure (MitS).
+
+**Built (TESTING §162):** Deadly Stun to a projector offers the check on the astral and spell result cards (p.176); 🧪 Stimpatch day… (MitS **p.31** — the old cites said p.30); an astral-quest trigger (MitS p.93). The book names **no** check for projecting while jacked in — filed as TODO 630.
