@@ -5,6 +5,7 @@
  * 8 + Body + half Armor (round down). An elemental manipulation is a Ranged Attack instead — its own base TN 4,
  * no Body or Armor added (the maintainer, 2026-12-14) — and is a normal weapon against the vehicle: Power halved,
  * Damage Level down one, full Armor, and the vehicle's Damage Resistance Test (the maintainer's ruling on p.149).
+ * Fling and Clout (ranged attacks, p.197) take the same path (TODO 416); a vehicle's one track takes Clout's Stun as Physical.
  *
  * A combat spell has no Damage Resistance Test: the damage is staged from the successes left after Spell Defense,
  * whose dice serve as that test, and it has no effect when the Armor Rating equals or exceeds its Force.
@@ -48,7 +49,16 @@ export const VehicleSpell = {
    */
   elementalHit(damageBase, toVehicle) {
     const { power, level, noEffect } = Rocket.targetCode(damageBase, { isVehicle: true, warhead: '' }, toVehicle);
-    return { damage: { ...damageBase, power, level }, noEffect: !!noEffect };
+    // A vehicle has one damage track (p.150): Clout's Stun lands as Physical (the maintainer, 2026-12-15, TODO 416).
+    return { damage: { ...damageBase, power, level, isStun: false }, noEffect: !!noEffect };
+  },
+
+  /**
+   * Does this spell take the elemental path against a vehicle? An elemental manipulation, and Fling and Clout —
+   * ranged attacks (p.197) the maintainer put on the same path (TODO 416). A combat spell has its own (`damages`).
+   */
+  takesWeaponPath({ isElemental, isFling, isClout, targetType }) {
+    return targetType === 'vehicle' && !!(isElemental || isFling || isClout);
   },
 
   /** Impact armour is halved against an elemental spell (p.196) — but a vehicle keeps its full Armor (p.150). */

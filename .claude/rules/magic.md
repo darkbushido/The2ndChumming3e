@@ -194,6 +194,27 @@ that beats MitS p.83). Otherwise a ward crossing the straight line mage → subj
 p.83, `SpellDefense.crossesWard`; also on shielding rows); its creator is unaffected (p.174). Circles, lodges and
 foci are not modelled as barriers or subjects.
 
+**A mana spell on an astral object** · *SR3 p.176* (TODO 408; `scripts/data/astral-object.mjs`). A mana **Combat** spell at a
+ward does not get the Resist Spell card (no attribute to resist on): `_spellResistButton` offers the ward's own Resist button,
+its **Force** dice against the **spell's Force** (`handleWardResistClick`, `astralSpell`). The creator's Spell Defense dice
+come off the successes first, as for any subject. What is left decides — **Deadly destroys it** (Assign takes the whole
+remaining Force); **Light, Moderate and Serious each take 1 Force**, back after a Combat Turn with no further damage (the
+GM clears the ward's Damage — nothing automatic). Offered through Assign Damage, never applied. Physical spells are unchanged.
+⚠ A **focus** cannot be targeted yet (leftover filed: it needs bonded-foci tracking, TODO 369) and circles and lodges are
+not barriers in the model.
+
+**Fling and Clout against a vehicle** (TODO 416, the maintainer's ruling 2026-12-15): both are ranged attacks (p.197) and take
+the elemental vehicle path above — `VehicleSpell.takesWeaponPath` → `elementalHit`: Power halved, Level down one, a Light one
+no effect, full Armor, the vehicle's Damage Resistance Test. **Clout's Stun lands as Physical** on the vehicle's one track.
+
+**Magic Loss checks** (SR3 p.160, TODO 236; `scripts/data/magic-loss.mjs`). `MagicLoss.lost` is the rule (a 2 always loses).
+Every trigger the book names offers the check as a **🎲 button — the player's roll, never rolled for them** (`.sr-magicloss-btn`,
+`MagicLoss.buttonHtml`; the handler in `sr3e.js` shares the group-oath one): **disrupted in astral combat** (p.176 — the
+banishing card when the banisher's Magic reaches 0), **drug abuse** (p.160; M&M p.109's monthly test at Body 1, Awakened only),
+**stimpatch overuse** (MitS p.30: a Magic Test against the total ratings over 24 h, no successes → the check) and **straying
+from the totem's path** (p.163, the GM's call). The Magic tab's 🎲 *Magic Loss check…* posts a card for any of them. Open:
+astral-combat Deadly Stun to an astral form (no astral damage-resolution hook offers it yet), a rigger's/cyber triggers.
+
 **Several spells in one action** (SR3 p.181, TODO 370; `scripts/data/multi-cast.mjs`, `SR3EItem.castSeveral`, Magic tab
 🔮 *Cast several*): a planner splits the Sorcery dice (≥1 each, at most Sorcery-rating spells — warned, never refused);
 each spell then runs through `rollSpell` with `options.multi` (one action charge, sustaining read once). **+2 Drain TN

@@ -13,6 +13,7 @@
  */
 import { DrugRules, ADDICTION_LABEL } from './data/drug-rules.mjs';
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
+import { MagicLoss } from './data/magic-loss.mjs';
 
 const FLAG = 'The2ndChumming3e';
 const esc  = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -167,7 +168,7 @@ export class SR3EDrugs {
         const body = actor.system.attributes?.body?.base ?? 0;
         if (body <= 1) {
           return SR3EDrugs._postAction(actor, `✖ ${actor.name}: Body is already 1`,
-            ['No further Body is lost, but the Racial Modified Limit and Attribute Maximum for Body drop by 1, and each week after: one box from the Physical or Stun Condition Monitor, or 0.25 Essence — the player\'s choice (M&M p.109). Awakened: check for Magic Loss.'], [], { color: bad });
+            ['No further Body is lost, but the Racial Modified Limit and Attribute Maximum for Body drop by 1, and each week after: one box from the Physical or Stun Condition Monitor, or 0.25 Essence — the player\'s choice (M&M p.109). Awakened: check for Magic Loss.', MagicLoss.checkable(actor.system.attributes?.magic?.base) ? MagicLoss.buttonHtml('stimulants', actorRef(actor), esc) : ''], [], { color: bad });
         }
         return SR3EDrugs._postAction(actor, `✖ ${actor.name} loses Body to ${drug}`, ['A permanent loss (M&M p.109).'],
           [{ act: 'loseBody', ownerId: actor.id, label: `✔ Lose 1 Body (${body} → ${body - 1}, permanent)` }], { color: bad });

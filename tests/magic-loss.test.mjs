@@ -18,4 +18,24 @@ export async function run(t) {
   t.ok('the healing flow routes its Magic Loss check through MagicLoss', /MagicLoss\.lost\(roll, magic\)/.test(heal));
   // Every Magic Loss check goes through the one rule: no other `<= magic` comparison on a 2D6 in the scripts.
   t.ok('the healing flow decides each roll with magicLost', /H\.magicLost\(r, magic\)/.test(heal));
+
+  // ── TODO 236: every trigger offers the check, never rolls it ──
+  for (const k of ['disruption', 'stimulants', 'stimpatch', 'totem']) {
+    const tr = MagicLoss.trigger(k);
+    t.ok(`${k} is a named trigger with a page`, !!tr?.label && /p\.\d+/.test(tr.page));
+    t.ok(`${k} offers a button carrying the actor and the reason`, MagicLoss.buttonHtml(k, 'Actor.x').includes('class="sr-magicloss-btn"') && MagicLoss.buttonHtml(k, 'Actor.x').includes(`"reason":"${k}"`));
+  }
+  t.ok('astral disruption cites SR3 p.176', /p\.176/.test(MagicLoss.trigger('disruption').page));
+  t.ok('an unknown trigger offers nothing', MagicLoss.buttonHtml('nope', 'a') === '' && MagicLoss.trigger('nope') === null);
+  t.ok('Magic 0 has nothing to check', !MagicLoss.checkable(0) && MagicLoss.checkable(1));
+  t.ok('stimpatch day: no successes means the check, one does not', MagicLoss.stimpatchNeedsCheck(0) && !MagicLoss.stimpatchNeedsCheck(1));
+
+  const banish = readFileSync(new URL('../scripts/documents/SR3EActor.js', import.meta.url), 'utf8');
+  const sr3e = readFileSync(new URL('../scripts/sr3e.js', import.meta.url), 'utf8');
+  const drugs = readFileSync(new URL('../scripts/SR3EDrugs.js', import.meta.url), 'utf8');
+  const init = readFileSync(new URL('../scripts/SR3EInitiation.js', import.meta.url), 'utf8');
+  t.ok('the banishing card offers the disruption check', /MagicLoss\.buttonHtml\('disruption'/.test(banish));
+  t.ok('the drug card offers the drug-abuse check', /MagicLoss\.buttonHtml\('stimulants'/.test(drugs));
+  t.ok('the Magic tab can post any trigger\'s card', /offerMagicLossCheck/.test(init) && /magicLossCheck/.test(init));
+  t.ok('the button is wired, decided by the player, and decided by MagicLoss.lost', /sr-magicloss-btn/.test(sr3e) && /MagicLoss\.lost\(roll\.total, magic\)/.test(sr3e));
 }
