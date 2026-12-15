@@ -7595,12 +7595,12 @@ export const MUTANTS = [
   {
     id: 'ritual-resist-ignores-level', suite: 'ritual-sorcery', ...RITUAL, method: 'resistContext',
     was: 'a ritual combat spell staged at a fixed Level; the leader chooses it and Drain reads it',
-    impl: ({ leaderRef, targetRefs = [], willingRefs = [], spell = {}, force = 1 }) => ({ attackerActorId: leaderRef, targetActorIds: targetRefs, willingTargetIds: willingRefs, spellName: spell.name, force, isElemental: false, isCombatSpell: true, noDamage: false, damageBase: { power: force, level: 'M', isStun: false }, rawDamage: `${force}M` }),
+    impl: ({ leaderRef, targetRefs = [], willingRefs = [], spell = {}, force = 1 } = {}) => ({ attackerActorId: leaderRef, targetActorIds: targetRefs, willingTargetIds: willingRefs, spellName: spell.name, force, isElemental: false, isCombatSpell: true, noDamage: false, damageBase: { power: force, level: 'M', isStun: false }, rawDamage: `${force}M`, ritualTeam: [] }),
   },
   {
     id: 'ritual-resist-stages-every-spell', suite: 'ritual-sorcery', ...RITUAL, method: 'resistContext',
     was: 'an Illusion spell given damage; only Combat spells stage damage (SR3 p.183)',
-    impl: ({ leaderRef, targetRefs = [], spell = {}, force = 1, level = 'M' }) => ({ attackerActorId: leaderRef, targetActorIds: targetRefs, willingTargetIds: [], force, isCombatSpell: false, noDamage: false, damageBase: { power: force, level, isStun: false }, rawDamage: `${force}${level}` }),
+    impl: ({ leaderRef, targetRefs = [], spell = {}, force = 1, level = 'M' } = {}) => ({ attackerActorId: leaderRef, targetActorIds: targetRefs, willingTargetIds: [], force, isCombatSpell: false, noDamage: false, damageBase: { power: force, level, isStun: false }, rawDamage: `${force}${level}`, ritualTeam: [] }),
   },
   {
     id: 'ritual-aid-any-element', suite: 'ritual-sorcery', ...RITUAL, method: 'aidCandidates',
