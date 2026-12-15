@@ -9,7 +9,7 @@ import { Geasa } from './data/geasa.mjs';
 import { MagicGroups } from './data/magic-group.mjs';
 import { Centering, NOTES, knows } from './data/metamagic.mjs';
 import { SR3EMagicGroups, groupList, recordBreach } from './SR3EMagicGroups.js';
-import { actorRef } from './data/actor-ref.mjs';
+import { actorRef, actorFrom } from './data/actor-ref.mjs';
 import { MagicLoss } from './data/magic-loss.mjs';
 import { AdeptGeasa } from './data/adept-geasa.mjs';
 import { GeasSurrender } from './data/geas-surrender.mjs';
@@ -153,7 +153,8 @@ export const SR3EInitiation = {
           <div style="font-size:11px;color:var(--sr-muted);text-transform:uppercase;letter-spacing:0.05em;flex:1">Initiation · Geasa · Metamagic <span title="Magic in the Shadows pp.30-34, 57-79">(MitS)</span></div>
           <button type="button" data-sr-init="initiate" title="Initiate to grade ${next}: Good Karma ${Initiation.cost(next)} alone, ${Initiation.cost(next, { ordeal: true })} with an ordeal, ${Initiation.cost(next, { group: true })} in a group, ${Initiation.cost(next, { group: true, ordeal: true })} in a group with an ordeal (MitS p.58)">✦ Initiate to grade ${next}…</button>
           <button type="button" data-sr-init="tests" title="Meditation ordeal, astral quest preparation, astral signature and learning a technique — rolled (MitS pp.58-61, 69-70)">🎲 Initiation tests…</button>
-          <button type="button" data-sr-init="magicLossCheck" title="Offer a Magic Loss check for drug abuse, stimpatch overuse, straying from the totem's path or astral disruption (SR3 p.160, p.163, p.176; MitS p.30) — a card with the player's own roll">🎲 Magic Loss check…</button>
+          <button type="button" data-sr-init="magicLossCheck" title="Offer a Magic Loss check for drug abuse, stimpatch overuse, straying from the totem's path or astral disruption (SR3 p.160, p.163, p.176; MitS p.31, p.93) — a card with the player's own roll">🎲 Magic Loss check…</button>
+          <button type="button" data-sr-init="stimpatchDay" title="End of a day with more than one stimpatch: the Magic Test against the total of their ratings; no successes offers the Magic Loss check (MitS p.31)">🧪 Stimpatch day…</button>
           <button type="button" data-sr-init="loseMagicPoint" title="Lose a point of Magic, and take a geas to keep working as if you still had it (MitS p.31, p.33)">⬇ Lose a Magic point…</button>
         </div>
         <div style="font-size:12px;margin-bottom:4px">Geasa ${held} / ${wil} (unaugmented Willpower)
@@ -238,6 +239,7 @@ export const SR3EInitiation = {
     on('[data-sr-init="initiate"]', () => SR3EInitiation.initiate(actor));
     on('[data-sr-init="tests"]', () => SR3EInitiationTests.open(actor));
     on('[data-sr-init="magicLossCheck"]', () => SR3EInitiation.offerMagicLossCheck(actor));
+    on('[data-sr-init="stimpatchDay"]', () => SR3EInitiation.stimpatchDay(actor));
     on('[data-sr-init="loseMagicPoint"]', () => SR3EInitiation.losePoint(actor));
     on('[data-sr-init="addBreach"]', el => SR3EInitiation.addBreach(actor, el.dataset.groupId));
     on('[data-sr-init="removeBreach"]', el => SR3EInitiation.removeBreach(actor, el.dataset.breachId));
@@ -416,7 +418,7 @@ export const SR3EInitiation = {
   /** Offer a Magic Loss check as a card (TODO 236): the cause is picked, the roll stays the player's (SR3 p.160). */
   async offerMagicLossCheck(actor) {
     if (!MagicLoss.checkable(actor.system.attributes?.magic?.base)) { ui.notifications.warn(`${actor.name} has no Magic to lose.`); return; }
-    const keys = ['stimulants', 'stimpatch', 'totem', 'disruption'];
+    const keys = ['stimulants', 'stimpatch', 'totem', 'disruption', 'quest'];
     let key = null;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${actor.name} — Magic Loss check` },
@@ -433,6 +435,50 @@ export const SR3EInitiation = {
       speaker: ChatMessage.getSpeaker({ actor }),
       content: `<div class="sr-roll-card"><div class="sr-roll-header">🔮 ${esc(actor.name)}: ${esc(t.label)}</div>
         <div class="sr-heal-line">${esc(t.note)}</div>${MagicLoss.buttonHtml(key, actorRef(actor), esc)}</div>`,
+      style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+    });
+  },
+
+  /**
+   * A stimpatch day's Magic Test (MitS p.31, TODO 424): the ratings of every patch used in 24 hours are totalled and
+   * the Magic Attribute is rolled against that total. No successes → a card offers the Magic Loss check; the check
+   * itself is the player's button, never rolled here. One patch, or none, needs no test — said, and rolled if asked.
+   */
+  async stimpatchDay(actor) {
+    if (!MagicLoss.checkable(actor.system.attributes?.magic?.base)) { ui.notifications.warn(`${actor.name} has no Magic to lose.`); return; }
+    let text = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `${actor.name} — Stimpatch day` },
+      content: `<p style="font-size:12px">The rating of each stimpatch used in the last 24 hours (MitS p.31: only a day with more than one calls for the test). The test is Magic against the total.</p>
+        <input type="text" id="sp-ratings" placeholder="e.g. 4, 6" style="width:100%" autofocus/>`,
+      buttons: [
+        { label: '🎲 Roll the Magic Test', action: 'ok', default: true, callback: (_e, _b, d) => { text = d.element.querySelector('#sp-ratings')?.value ?? ''; } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+    });
+    if (text === null) return;
+    const day = MagicLoss.stimpatchDay(MagicLoss.parseRatings(text));
+    if (!day.total) { ui.notifications.warn('Enter at least one stimpatch rating.'); return; }
+    if (!day.required) ui.notifications.warn(`${actor.name}: one stimpatch in a day calls for no test (MitS p.31) — rolled anyway.`);
+    const magic = Math.max(1, actor.system.attributes?.magic?.value ?? actor.system.attributes?.magic?.base ?? 1);
+    await game.sr3e.SR3EActor.rollThen(actor, magic, day.tn, {
+      label: `Stimpatch day — Magic Test (${actor.name}, ${magic} dice vs TN ${day.tn})`,
+      followUp: { kind: 'stimpatchDay', ctx: { actorId: actorRef(actor), total: day.total, count: day.count, tn: day.tn } },
+    });
+  },
+
+  /** `rollThen` follow-up: the Magic Test is rolled; no successes offers the Magic Loss check (never rolls it). */
+  async stimpatchRolled(ctx, res) {
+    const actor = actorFrom(ctx.actorId);
+    if (!actor) return;
+    const successes = res?.successes ?? 0;
+    const needs = MagicLoss.stimpatchNeedsCheck(successes);
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">🧪 ${esc(actor.name)}: stimpatch day, Magic Test vs ${ctx.total}</div>
+        <div class="sr-heal-line">${ctx.count} stimpatch${ctx.count === 1 ? '' : 'es'}, total rating ${ctx.total}: <strong>${successes}</strong> success${successes === 1 ? '' : 'es'} (TN ${ctx.tn}).
+        ${needs ? 'No successes — a Magic Loss check is called for (MitS p.31).' : 'The body shrugs it off — no check.'}</div>
+        ${needs ? MagicLoss.buttonHtml('stimpatch', ctx.actorId, esc) : ''}</div>`,
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
     });
   },

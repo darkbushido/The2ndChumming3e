@@ -459,6 +459,12 @@ banishing card (the banisher's Magic at 0), the monthly drug test at Body 1, and
 damage has no hook that notices Deadly Stun. Also not triggered: a stimpatch day's Magic Test (MitS p.30 — the card is
 offered by hand), a rigger's jacked-in projection (MitS), and an astral quest's failure (MitS).
 
+## 630. Projecting while jacked in: the Willpower (10) Test and the lost rigger interface (provisional number) — **found building [#424](TODO-DONE.md#424)**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
+
+The task that filed 424 expected a Magic Loss check when a rigger projects while jacked in. **MitS p.31 (PDF page 33) names none.** Under *The Awakened and Decking* a magician can try to project while jacked in, with a **Willpower (10) Test**; if it succeeds the body stays jacked in and the projection is normal. Under *The Awakened and Rigging*, a magician who projects while jacked in **loses control of the rigger interface** — dangerous whether the vehicle is stationary or moving — and a magician cannot target spells through a vehicle's sensors or use astral perception through the interface. Nothing in the system asks the Willpower (10) Test when a jacked-in rigger (VCR driver) goes astral, warns that the interface is lost, or blocks spell and perception rolls through the sensors. Warn and offer, never refuse. The maintainer's call: whether a Magic Loss check is wanted anyway — the book does not call for one.
+
 ### 🪄 Spells & drugs
 
 ## 311. Magic-circle and lodge tiles for summoning and other magical work — **requested 2026-11-19**

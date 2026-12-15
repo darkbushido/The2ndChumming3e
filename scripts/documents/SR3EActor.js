@@ -4955,13 +4955,17 @@ _prepareCharacter(sys, attr) {
         const boxes      = ({ L: 1, M: 3, S: 6, D: 10 })[staged.level] ?? 1;
         const track      = staged.isStun ? 'stun' : 'physical';
         const payload    = JSON.stringify({ actorId: rc.targetActorId, track, boxes }).replace(/'/g, '&#39;');
+        // A mana spell can reach a projector's astral form; Deadly Stun disrupts it (SR3 p.176, TODO 424).
+        const tgt        = actorFrom(rc.targetActorId);
+        const disruption = MagicLoss.disruptionOffer({ astral: tgt?.system?.astralMode === 'astral', isStun: staged.isStun,
+          level: staged.level, magicBase: tgt?.system?.attributes?.magic?.value ?? tgt?.system?.attributes?.magic?.base, ref: rc.targetActorId, name: tName });
         spellResistResultHtml = `
           <div class="sr-soak-result">🔮 net <strong>${net}</strong> success${net !== 1 ? 'es' : ''} → <strong>${staged.power}${staged.level} ${trackLabel}</strong></div>
           <div class="sr-soak-action">
             <button class="sr-assign-damage-btn" data-payload='${payload}'>
               🩸 Assign ${SR3EActor._woundName(staged.level)} ${trackLabel} Wound to ${tName}
             </button>
-          </div>`;
+          </div>${disruption}`;
       }
     }
 
@@ -5271,6 +5275,9 @@ _prepareCharacter(sys, attr) {
         ammoType:        sp.ammoType ?? null,
       }).replace(/'/g, '&#39;');
 
+      // Deadly Stun to an astral form disrupts it: offer the Magic Loss check on this card (SR3 p.176, TODO 424).
+      const disruption = MagicLoss.disruptionOffer({ astral: sp.astral, isStun: sp.isStun, level: finalLevel,
+        magicBase: actorFrom(sp.actorId)?.system?.attributes?.magic?.value ?? actorFrom(sp.actorId)?.system?.attributes?.magic?.base, ref: sp.actorId, name: soakTargetName });
       soakResultHtml = `
         <div class="sr-soak-result">🛡 ${resultLine}</div>${netLine}
         <div class="sr-soak-action">
@@ -5278,6 +5285,7 @@ _prepareCharacter(sys, attr) {
             🩸 Assign ${SR3EActor._woundName(finalLevel)} ${trackLabel} Wound to ${soakTargetName}
           </button>
         </div>
+        ${disruption}
         ${sp.noKnockdown || sp.isVehicle ? '' : `<div class="sr-soak-action">
           <button class="sr-knockdown-btn" data-payload='${kdPayload}'>
             ${finalLevel === 'D'
@@ -5936,6 +5944,7 @@ _prepareCharacter(sys, attr) {
     tarPit:            ['SR3ETarIC', 'pitTested'],               // TODO 372 — SR3 p.229-230
     hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
     ritualStep:        ['SR3ERitual', 'rolled'],                  // TODO 369 — ritual sorcery's Linking / Sending / Sorcery Tests, MitS pp.36-38
+    stimpatchDay:      ['SR3EInitiation', 'stimpatchRolled'],     // TODO 424 — a stimpatch day's Magic Test, MitS p.31
     initiationTest:    ['SR3EInitiationTests', 'rolled'],        // TODO 381 — ordeal and learning tests, MitS pp.58-70
   };
 
@@ -13823,6 +13832,8 @@ _prepareCharacter(sys, attr) {
       stagedLevel,
       isStun,
       winnerCha,
+      // Deadly Stun to an astral form disrupts it (SR3 p.176, TODO 424) — a projector only, not a dual being.
+      astral:          this.system.astralMode === 'astral',
     }).replace(/'/g, '&#39;');
 
     await ChatMessage.create({

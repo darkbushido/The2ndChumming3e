@@ -34,6 +34,7 @@ const { SR3ETraining } = await import('../scripts/SR3ETraining.js');       // Tr
 const { SR3ELegwork } = await import('../scripts/SR3ELegwork.js');           // legwork's follow-up (TODO 268)
 const { SR3EItemMods } = await import('../scripts/SR3EItemMods.js');         // a gunsmith takes a gas vent off (TODO 277)
 const { SR3EHostRun } = await import('../scripts/SR3EHostRun.js');          // Logon / Terminate Session (TODO 120)
+const { SR3EInitiation } = await import('../scripts/SR3EInitiation.js');   // a stimpatch day's Magic Test follow-up (TODO 424)
 const { SR3EInitiationTests } = await import('../scripts/SR3EInitiationTests.js');   // ordeal and learning tests (TODO 381)
 const { SR3EStreet } = await import('../scripts/SR3EStreet.js');              // officer, ID, permit, fence (TODO 374)
 const { SR3EDeckDesigner } = await import('../scripts/SR3EDeckDesigner.js');   // the programming calculator (TODO 323)
@@ -85,7 +86,7 @@ export async function run(t) {
   globalThis.CONST = { CHAT_MESSAGE_STYLES: { ROLL: 0, OTHER: 1 } };
   globalThis.game.messages = { get: id => messages.get(id) };
   globalThis.game.user = { id: 'gm', isGM: true };
-  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EStreet, SR3EMetamagic, SR3EInitiationTests, SR3ESpellLearning, SR3ERitual };
+  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EStreet, SR3EMetamagic, SR3EInitiation, SR3EInitiationTests, SR3ESpellLearning, SR3ERitual };
   globalThis.CONFIG.queries = {};
   SR3EQuery.register();
 
