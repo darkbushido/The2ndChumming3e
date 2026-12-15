@@ -11635,6 +11635,14 @@ to them. The maintainer's ruling.
 **Ruling (the maintainer, 2026-12-15):** both take the **elemental path** against a vehicle — Power halved, Damage Level
 down one, the vehicle's resistance test; Clout's Stun lands on the vehicle's one damage track as Physical.
 
+## 417. ✅ Spells against characters inside a vehicle (provisional number) — **found in TODO 406** `c41584d5`
+
+**Group:** 📕 Rules not implemented · **Systems:** magic, vehicles
+
+SR3 p.150: passengers need the caster's line of sight (blown windows may give +4 Partial Cover), and a mana spell does not reach a
+rigger jacked in unless the caster can see them. None of it is asked or warned on a single-target cast. An area spell now reaches
+those aboard, but what cover the vehicle gives them (p.149 takes Body or Armor off an attack's Power) is left to the GM.
+
 ## 418. ✅ 2466f1d2 Bonded power foci feed a magician adept's Magical Skill Magic — remainder of [#397](#397) — **filed 2026-12-15**
 
 **Group:** 📕 Rules not implemented · **Systems:** adepts, magic
@@ -11642,3 +11650,12 @@ down one, the vehicle's resistance test; Clout's Stun lands on the vehicle's one
 **MitS p.24:** a bonded power focus's Magic Attribute Points add to a magician adept's effective Magic for Magical Skills only.
 #397 reads a typed number (`system.powerFocusMagic`, Magic tab) because foci are plain gear with no bonded flag. When TODO 369
 tracks bonded foci, derive it from the bonded Power Focus items' Force instead, and drop the typed box.
+
+## 424. ✅ Astral-combat disruption and the other Magic Loss triggers are not detected `c41584d5` (provisional number) — remainder of [#236](#236) — **filed 2026-12-15**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**SR3 p.176:** an astral form that takes Deadly Stun is disrupted and must check for Magic Loss. The check is offered only on the
+banishing card (the banisher's Magic at 0), the monthly drug test at Body 1, and the Magic tab's 🎲 *Magic Loss check…* card; astral combat
+damage has no hook that notices Deadly Stun. Also not triggered: a stimpatch day's Magic Test (MitS p.30 — the card is
+offered by hand), a rigger's jacked-in projection (MitS), and an astral quest's failure (MitS).
