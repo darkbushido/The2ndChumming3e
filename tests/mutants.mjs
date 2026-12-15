@@ -7263,6 +7263,7 @@ export const MUTANTS = [
     id: 'conjuring-any-circle-will-do', suite: 'conjuring-extras', ...CONJEX, method: 'preparation',
     was: 'a summoning with no library or circle check; SR3 p.186: both rated at least the Force, the circle of the right kind',
     impl: () => ({ ok: true, library: 99, circle: 99, warn: [], materials: { nuyen: 0 }, hours: 0, source: '' }),
+  },
   {
     id:     'magical-power-loss-skips-the-power',
     suite:  'magical-power',

@@ -11604,3 +11604,11 @@ grenades and rockets alike.
 damage as (STR Min + 2)L Stun and cost as 5¥ × STR Min, and `0032` is the real Strength 2 sling (4L, 10¥). `rawdata`
 calls it "for 1 STR" but carries "1+" for every sling. The sling's range uses the thrower's Strength, so only the
 listed minimum is wrong. A pack fix needs a world migration too.
+
+## 418. ✅ 2466f1d2 Bonded power foci feed a magician adept's Magical Skill Magic — remainder of [#397](#397) — **filed 2026-12-15**
+
+**Group:** 📕 Rules not implemented · **Systems:** adepts, magic
+
+**MitS p.24:** a bonded power focus's Magic Attribute Points add to a magician adept's effective Magic for Magical Skills only.
+#397 reads a typed number (`system.powerFocusMagic`, Magic tab) because foci are plain gear with no bonded flag. When TODO 369
+tracks bonded foci, derive it from the bonded Power Focus items' Force instead, and drop the typed box.

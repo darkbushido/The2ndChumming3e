@@ -300,7 +300,7 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   Dice (SR3 p.190): specific = its spell's Sorcery+Drain; category = Sorcery/Drain/Spell Defense/Dispelling of its category (Manipulation covers the subtypes);
   spirit = Conjuring+Drain of its type; power = Sorcery/Conjuring/Drain/Spell Defense; expendable = one category, Sorcery OR Drain, used up. Spent dice are
   `system.focusSpent`, refreshed in `_endOfTurnReset` (never an expendable). Asked for in `SR3EFoci.promptDice` at the Sorcery cast, the Drain roll
-  (`handleDrainRollClick`) and the summon; a secret GM roll skips it. **Power focus Magic** only feeds `drainIsPhysical({focusMagic})` and the spirit ceiling
+  (`handleDrainRollClick`) and the summon; a secret GM roll skips it. **Power focus Magic** feeds `drainIsPhysical({focusMagic})` and the spirit ceiling for a plain mage; a magician adept's bonded power foci go into `powerFocusMagic` (typed number = GM override, TODO 418)
   (twice Magic) — NOT the Magic attribute (that is the magician adept's Magical Power, TODO 397). Sustaining focus: warned on the *focus* tick
   (`Foci.sustainCheck`: bonded, active, its named spell, Force ≥ the spell's). Spell Defense / Dispelling dice from foci are in the rules, not yet offered.
 - **Ritual sorcery** (`data/ritual-sorcery.mjs`, `SR3ERitual.js`, Magic tab 🕯): state rides in each card's button payload; every test is `rollThen`
