@@ -57,7 +57,26 @@ function powerGeasaField() {
     note:   new StringField({ initial: '' }),
     broken: new BooleanField({ initial: false }),
     source: new StringField({ initial: 'voluntary' }),
+    givenUp: new BooleanField({ initial: false }),   // chosen to obey no more, for good (MitS p.33, TODO 396)
   }), { initial: () => [] });
+}
+
+/* Giving up a geas (MitS p.33, TODO 396) and the magician adept's Magical Power (MitS pp.22-24, TODO 397); rules in
+ * data/geas-surrender.mjs and data/magical-power.mjs. Spread into the character and the NPC. */
+function geasSurrenderFields() {
+  return {
+    geasClosed:        new BooleanField({ initial: false }),   // gave up a geas: no more geasa, no more initiating
+    geasaGivenUp:      new ArrayField(new SchemaField({
+      id:     new StringField({ initial: '' }),
+      kind:   new StringField({ initial: 'other' }),
+      note:   new StringField({ initial: '' }),
+      scope:  new StringField({ initial: 'adept' }),           // 'magician' (all at once) | 'adept' (one)
+      powers: new ArrayField(new StringField({ initial: '' }), { initial: () => [] }),
+      when:   new StringField({ initial: '' }),
+    }), { initial: () => [] }),
+    magicalPowerLost:  new BooleanField({ initial: false }),   // Magic loss took Magical Power to 0 (MitS p.22)
+    powerFocusMagic:   new NumberField({ integer: true, initial: 0, min: 0 }),   // bonded power focus Force, Magical Skills only
+  };
 }
 
 /**
@@ -326,6 +345,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       initiateGrade:           new NumberField({ integer: true, initial: 0, min: 0 }),
       geasa: geasaField(),
       powerGeasa: powerGeasaField(),
+      ...geasSurrenderFields(),
       metamagic: metamagicField(),
       metamagicAttempts: metamagicAttemptsField(),
       initiationLog: initiationLogField(),
@@ -452,6 +472,7 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       initiateGrade:    new NumberField({ integer: true, initial: 0, min: 0 }),
       geasa: geasaField(),
       powerGeasa: powerGeasaField(),
+      ...geasSurrenderFields(),
       metamagic: metamagicField(),
       metamagicAttempts: metamagicAttemptsField(),
       initiationLog: initiationLogField(),

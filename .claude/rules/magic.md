@@ -287,5 +287,6 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   `system.metamagicAttempts` (none again until a new grade; third or all 1s is final — warned, never refused). Zero
   successes print **no time** — never invent one. ⚠ A result only posts a card; Record and Pay are its buttons (one claim
   each). ✦ Initiate's technique list has *Not yet* so the test records it.
-- Not built (TODO 392-397, 399, 400): giving up a geas, Magical Power; thesis test, astral-quest learning; finding a group, resources, patrons.
+- Giving up a geas and the magician adept's Magical Power (TODO 396, 397): see `adept-powers.md`. Spell Pool, Drain's Physical test and conjuring read `SR3EActor.skillMagic`, not `magicAttribute`.
+- Not built (TODO 392-395, 399, 400): thesis test, astral-quest learning; finding a group, resources, patrons.
 

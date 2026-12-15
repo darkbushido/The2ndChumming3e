@@ -91,7 +91,7 @@ export class SR3ESpiritSummoning {
     const held = SR3EAstralDomains.heldBy(conjurer);
     game.sr3e.SR3EActionLedger?.begin(conjurer);   // snapshot for the GM's undo (TODO 48)
     // "Force is greater than the summoner's Magic Attribute" — the EFFECTIVE rating (F5; it read `base`).
-    const magicBase      = conjurer.system?.attributes?.magic?.value ?? conjurer.system?.attributes?.magic?.base ?? 0;
+    const magicBase      = game.sr3e.SR3EActor.skillMagic(conjurer.system?.attributes);   // a magician adept's is Magical Power's level (TODO 397)
     // Drain's level (Force vs Charisma) and its resistance read the same, EFFECTIVE Charisma — the
     // Drain card resists with `drainResistRating`, which reads `value` first.
     const charisma       = conjurer.system?.attributes?.charisma?.value ?? conjurer.system?.attributes?.charisma?.base ?? 1;

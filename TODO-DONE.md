@@ -11521,6 +11521,33 @@ take it to the maintainer (the Defragged card is MDF's rules and stays).
 (`sc.targetActorIds`). For an unlinked token the two differ, so its hits are the raw roll, not counted against its own TN (p.182),
 and two copies of one NPC share a key.
 
+## 396. ✅ Giving up a geas for good (provisional number) — remainder of [#380](#380) — **DONE 2026-12-15** (commit 34460d9c)
+
+**Group:** 📕 Rules not implemented · **Systems:** adepts, magic
+
+**MitS p.33:** a character may choose to stop obeying their lost-Magic geasa (a magician all at once, an adept a geas
+at a time, voluntary ones never). The Magic or powers are gone for good, and they can never take another geas or
+initiate again. Today ✕ only deletes the record. Wanted: a button that records it and warns on a later initiation or
+new geas.
+
+**Built** (`geas-surrender.mjs`; TESTING §155): a confirmed **Give up…** on an adept's loss geas (one at a time; the powers
+under it stay off for good) and **Give up all geasa for good…** for a magician (all at once); a voluntary geas never, and an
+ordeal geas not either (MitS p.60). Records `geasClosed` + `geasaGivenUp`; initiation, a new geas and a lost-point geas warn.
+
+## 397. ✅ The magician adept's Magical Power (provisional number) — remainder of [#380](#380) — **DONE 2026-12-15** (commit 34460d9c)
+
+**Group:** 📕 Rules not implemented · **Systems:** adepts, magic
+
+**MitS pp.22, 24:** Magical Power's level is the magician adept's effective Magic for Sorcery and Conjuring; Magic
+losses come off it first (at 0, Magical Skills are lost for good); a geas on it, broken, bars every Magical Skill
+(the sheet only notes this); a power focus adds Magic for Magical Skills only. None of the effective-Magic part is
+modelled (MitS p.23 has no text layer — read it as a page image).
+
+**Built** (`magical-power.mjs`; TESTING §155). Printed p.23 is a full-page illustration with no rules text — the rules are
+on pp.22 and 24. `attr.magic.skillValue` feeds `SR3EActor.skillMagic` (Spell Pool, Drain Physical, conjuring Force, banishing,
+spell defence); a lost point comes off Magical Power first and at 0 it is removed and `magicalPowerLost` set; a broken geas on
+it bars the skills (said on the roll, never refused). The power focus is a typed number on the Magic tab — see #590.
+
 ## 406. A spell against a vehicle: the cast TN and area spells are not p.150's (provisional number) — found building [#386](#386) — **filed 2026-12-14** ✅ `5c3d4e8f`
 
 **Group:** 📕 Rules not implemented · **Systems:** magic, vehicles

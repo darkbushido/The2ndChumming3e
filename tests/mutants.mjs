@@ -7086,4 +7086,65 @@ export const MUTANTS = [
     },
   },
 
+  {
+    id:     'magical-power-loss-skips-the-power',
+    suite:  'magical-power',
+    module: '../scripts/data/magical-power.mjs', klass: 'MagicalPower', method: 'loss',
+    was:    'Magic loss left Magical Power alone and took the whole point off the other powers; MitS p.22: it comes off Magical Power first',
+    impl:   (level, points = 1) => ({ level: Math.max(0, Number(level) || 0), taken: 0, spill: Number(points) || 0, lost: false }),
+  },
+  {
+    id:     'magical-power-zero-is-not-lost',
+    suite:  'magical-power',
+    module: '../scripts/data/magical-power.mjs', klass: 'MagicalPower', method: 'loss',
+    was:    'Magical Power reaching 0 not losing the Magical Skills for good (MitS p.22)',
+    impl:   (level, points = 1) => {
+      const have = Math.max(0, Math.trunc(Number(level) || 0)), want = Math.max(0, Math.trunc(Number(points) || 0));
+      const taken = Math.min(have, want);
+      return { level: have - taken, taken, spill: want - taken, lost: false };
+    },
+  },
+  {
+    id:     'magical-power-broken-geas-leaves-the-skills',
+    suite:  'magical-power',
+    module: '../scripts/data/magical-power.mjs', klass: 'MagicalPower', method: 'skillMagic',
+    was:    'a broken geas on Magical Power only noted, the Magical Skills still running on its level (MitS p.24)',
+    impl:   ({ level = 0, lost = false, focus = 0 } = {}) => (lost ? 0 : Math.max(0, Number(level) || 0) + Math.max(0, Number(focus) || 0)),
+  },
+  {
+    id:     'magical-power-focus-ignored',
+    suite:  'magical-power',
+    module: '../scripts/data/magical-power.mjs', klass: 'MagicalPower', method: 'skillMagic',
+    was:    "a power focus not adding to the magician adept's Magic for Magical Skills (MitS p.24)",
+    impl:   ({ level = 0, off = false, lost = false } = {}) => (lost || off ? 0 : Math.max(0, Number(level) || 0)),
+  },
+  {
+    id:     'geas-voluntary-can-be-given-up',
+    suite:  'magical-power',
+    module: '../scripts/data/geas-surrender.mjs', klass: 'GeasSurrender', method: 'canGiveUp',
+    was:    'a voluntary (or ordeal) geas offered for giving up; MitS p.33: a voluntary geas can never be given up',
+    impl:   g => !!g,
+  },
+  {
+    id:     'geas-given-up-keeps-the-door-open',
+    suite:  'magical-power',
+    module: '../scripts/data/geas-surrender.mjs', klass: 'GeasSurrender', method: 'closed',
+    was:    'giving up a geas not closing the door on another geas and initiating (MitS p.33)',
+    impl:   () => false,
+  },
+  {
+    id:     'geas-magician-gives-up-one',
+    suite:  'magical-power',
+    module: '../scripts/data/geas-surrender.mjs', klass: 'GeasSurrender', method: 'allAtOnce',
+    was:    'a magician giving up only one geas; MitS p.33: a magician gives them all up at once',
+    impl:   geasa => (Array.isArray(geasa) ? geasa : []).filter(g => (g.source ?? 'loss') === 'loss').slice(0, 1),
+  },
+  {
+    id:     'adept-given-up-geas-keeps-its-powers',
+    suite:  'magical-power',
+    ...ADEPTGEASA, method: 'powerOff',
+    was:    'powers under a geas the adept gave up still working; MitS p.33: they may no longer use them',
+    impl:   (system = {}, geasa = []) => !!(geasa ?? []).find(g => g.id === system?.geasId)?.broken,
+  },
+
 ];

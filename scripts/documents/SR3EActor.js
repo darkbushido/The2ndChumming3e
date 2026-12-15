@@ -44,6 +44,7 @@ import { Misfire } from '../data/misfire.mjs';
 import { InitiateAstral } from '../data/initiate-astral.mjs';
 import { Geasa } from '../data/geasa.mjs';
 import { AdeptGeasa } from '../data/adept-geasa.mjs';
+import { MagicalPower } from '../data/magical-power.mjs';
 import { AdeptLevels } from '../data/adept-levels.mjs';
 import { ExtraDamage } from '../data/extra-damage.mjs';
 import { ShockStun, STUN_TN, STUN_STATUS, STUN_PAGE } from '../data/shock-stun.mjs';
@@ -2731,6 +2732,16 @@ _prepareCharacter(sys, attr) {
       + AdeptGeasa.magicBonus(this.system.powerGeasa, magicBase);   // an adept's, on powers (TODO 380)
   }
   const magicSuppressed = magicBase > 0 && effectiveMagic < magicBase;
+  /* A magician adept's Magic for Sorcery and Conjuring is the LEVEL of Magical Power (+ a power focus) — not the adept's
+   * own Magic (MitS pp.22, 24, TODO 397). `skillValue` is read by `skillMagic`; the adept powers keep `value`. */
+  if (attr.magic && (sys.magicType ?? '') === 'Adept') {
+    const mp = MagicalPower.find(this.items);
+    if (mp || sys.magicalPowerLost) {
+      attr.magic.skillValue = MagicalPower.skillMagic({
+        level: MagicalPower.level(mp), off: !!mp && AdeptGeasa.powerOff(mp.system, sys.powerGeasa),
+        lost: !!sys.magicalPowerLost && !mp, focus: sys.powerFocusMagic });
+    }
+  }
 
   /* ── Improved Ability, capped · SR3 p.169 (TODO 60) ───────────────────────────────
    *
@@ -3045,6 +3056,14 @@ _prepareCharacter(sys, attr) {
     // `rollSkill` flags the rest. Never astral combat or assensing.
     const geasMod = (options.isSpellRoll || options.isConjuringRoll || options.magicalSkill) ? Geasa.skillTN(this.system.geasa) : 0;
     if (geasMod) label = `${label} (${Geasa.note(this.system.geasa)})`;
+    // A magician adept whose Magical Power is geased-and-broken, or lost, may use no Magical Skill (MitS pp.22, 24):
+    // said on the roll, never refused.
+    if (options.isSpellRoll || options.isConjuringRoll || options.magicalSkill) {
+      const mp = this.system.magicType === 'Adept' ? MagicalPower.find(this.items) : null;
+      const bar = MagicalPower.barredWhy({ off: !!mp && AdeptGeasa.powerOff(mp.system, this.system.powerGeasa),
+        lost: !!this.system.magicalPowerLost && !mp });
+      if (bar) { label = `${label} ⚠ ${bar}`; globalThis.ui?.notifications?.warn(`${this.name}: ${bar}`); }
+    }
     let effectiveTN    = options.skipWoundMod
       ? Math.max(2, tn + signalMod + sustainMod + geasMod)
       : Math.max(2, tn - (this.system.woundMod ?? 0) + signalMod + sustainMod + geasMod);
@@ -3280,6 +3299,15 @@ _prepareCharacter(sys, attr) {
   }
 
   /**
+   * The Magic ATTRIBUTE for the Magical Skills — Sorcery and Conjuring: Spell Pool, the Drain test's Physical line,
+   * conjuring's Force limit, banishing, spell defence. For a magician adept that is Magical Power's level (plus a power
+   * focus), not the adept's own Magic (MitS pp.22, 24, TODO 397); for everyone else it is `magicAttribute`.
+   */
+  static skillMagic(attr) {
+    return attr?.magic?.skillValue ?? SR3EActor.magicAttribute(attr);
+  }
+
+  /**
    * Is a spell's Drain Physical? · SR3 p.183, both sentences of the rule:
    *
    * > "If the Force of the spell is greater than the caster's Magic Attribute, the Drain causes
@@ -3290,7 +3318,7 @@ _prepareCharacter(sys, attr) {
    * spells cast; dispelling and conjuring have their own Force-vs-Magic lines and pass false.
    */
   static drainIsPhysical(force, attr, { astral = false } = {}) {
-    return !!astral || (Number(force) || 0) > SR3EActor.magicAttribute(attr);
+    return !!astral || (Number(force) || 0) > SR3EActor.skillMagic(attr);
   }
 
   /**
@@ -3494,7 +3522,7 @@ _prepareCharacter(sys, attr) {
   static spellPoolFor(attr) {
     if (!((attr?.magic?.base ?? 0) > 0)) return null;
     const v = k => attr?.[k]?.value ?? attr?.[k]?.base ?? 0;
-    return Math.max(0, Math.floor((v('intelligence') + v('willpower') + SR3EActor.magicAttribute(attr)) / 3));
+    return Math.max(0, Math.floor((v('intelligence') + v('willpower') + SR3EActor.skillMagic(attr)) / 3));
   }
 
   /**
@@ -11911,7 +11939,7 @@ _prepareCharacter(sys, attr) {
           </label>
         </div>
         ${declared ? '<p style="margin:6px 0 0;font-size:11px;color:var(--sr-muted)">Dice are already declared this turn — only the subjects change.</p>' : ''}
-        <p style="margin:12px 0 4px;font-size:12px">Protecting (same plane, within ${SpellDefense.range(SR3EActor.magicAttribute(actor.system.attributes))} m — p.183):
+        <p style="margin:12px 0 4px;font-size:12px">Protecting (same plane, within ${SpellDefense.range(SR3EActor.skillMagic(actor.system.attributes))} m — p.183):
           <span id="sd-count" style="color:var(--sr-muted)"></span></p>
         <div class="sr-target-list" style="max-height:180px;overflow:auto">${subjectRows}</div>
         ${shieldHtml}${reflectHtml}`,
@@ -12024,7 +12052,7 @@ _prepareCharacter(sys, attr) {
     }
     const isWard = subject.type === 'ward';
     return SpellDefense.problems({
-      magic:       SR3EActor.magicAttribute(mage.system.attributes),
+      magic:       SR3EActor.skillMagic(mage.system.attributes),
       distance,
       mode:        mage.system.astralMode,
       subjectMode: subject.system.astralMode,
@@ -12619,7 +12647,7 @@ _prepareCharacter(sys, attr) {
     const attrVal    = SR3EActor.drainResistRating(attr2, resistAttr);   // effective, not base
     const bonusDice  = Math.max(0, payload.bonusDice ?? 0);
     const basePool   = Math.max(1, attrVal + bonusDice);
-    const magicAttr  = SR3EActor.magicAttribute(attr2);   // the number the Physical test used (F5)
+    const magicAttr  = SR3EActor.skillMagic(attr2);   // the number the Physical test used (F5)
 
     // Use the spell pool count computed at roll time and carried in the payload.
     // This avoids any stale-derived-cache or wrong-actor-reference issues.
@@ -13188,7 +13216,7 @@ _prepareCharacter(sys, attr) {
     const tempLoss     = this.getFlag('The2ndChumming3e', 'tempMagicLoss') ?? 0;
     // The spirit resists against the banisher's Magic ATTRIBUTE — the effective one (F5) — less
     // anything a spirit has already taken off it this combat.
-    const effectiveMagic = Math.max(1, SR3EActor.magicAttribute(this.system.attributes) - tempLoss);
+    const effectiveMagic = Math.max(1, SR3EActor.skillMagic(this.system.attributes) - tempLoss);
 
     // Conjuring skill
     const conjSkill   = this.items.find(i => i.type === 'skill' && /conjuring/i.test(i.name));

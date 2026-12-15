@@ -50,9 +50,12 @@ export const AdeptGeasa = {
     return AdeptGeasa.find(geasa, system.geasId)?.source === 'voluntary' ? AdeptGeasa.geasedCost(total) : total;
   },
 
-  /** Is this power shut off by its broken geas? */
+  /** Is a geas out of force — ticked broken, or given up for good (MitS p.33, TODO 396)? */
+  isBroken(g) { return !!g?.broken || !!g?.givenUp; },
+
+  /** Is this power shut off by its broken (or surrendered) geas? */
   powerOff(system = {}, geasa = []) {
-    return !!AdeptGeasa.find(geasa, system?.geasId)?.broken;
+    return AdeptGeasa.isBroken(AdeptGeasa.find(geasa, system?.geasId));
   },
 
   /** The items with every shut-off adept power taken out; everything else passes. */
@@ -66,7 +69,7 @@ export const AdeptGeasa = {
   /** Magic the KEPT loss/ordeal geasa put back: one each. None for the mundane. */
   magicBonus(geasa, magicBase) {
     if (num(magicBase) <= 0) return 0;
-    return AdeptGeasa.list(geasa).filter(g => AdeptGeasa.offsets(g) && !g.broken).length;
+    return AdeptGeasa.list(geasa).filter(g => AdeptGeasa.offsets(g) && !AdeptGeasa.isBroken(g)).length;
   },
 
   /**
@@ -75,7 +78,7 @@ export const AdeptGeasa = {
    */
   brokenPoints(geasa, magicBase) {
     if (num(magicBase) <= 0) return 0;
-    return AdeptGeasa.list(geasa).filter(g => AdeptGeasa.offsets(g) && g.broken).length;
+    return AdeptGeasa.list(geasa).filter(g => AdeptGeasa.offsets(g) && AdeptGeasa.isBroken(g)).length;
   },
 
   /** Geasa held, every distinct one (the maintainer's ruling: voluntary ones count toward Willpower too). */
@@ -87,7 +90,7 @@ export const AdeptGeasa = {
   /** Shed at initiation: only a loss geas. Returns the new list, or null. */
   shed(geasa, id) {
     const g = AdeptGeasa.find(geasa, id);
-    if (g?.source !== 'loss') return null;
+    if (g?.source !== 'loss' || g.givenUp) return null;
     return AdeptGeasa.list(geasa).filter(x => x.id !== id);
   },
 
