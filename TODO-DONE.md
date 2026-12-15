@@ -11659,6 +11659,18 @@ tracks bonded foci, derive it from the bonded Power Focus items' Force instead, 
 
 `Foci.eligible` already knows that category foci and power foci add dice to **Spell Defense** and (category only) **Dispelling**, and that a spirit focus serves **controlling and banishing** (SR3 p.184, p.190) — but only the Sorcery cast, the Drain roll and the summon ask for them. Offer them in the Spell Defense declaration, `rollDispel`, `rollBanish` and the control contest. Also not built: the **new foci of MitS pp.45-47** (centering, shielding, spell defense, anchoring — anchoring is TODO 392), **stacked foci** and the **focus addiction** rule (a Magic check when foci exceed twice Magic, MitS p.46), and weapon foci's dice in astral combat. Features, on a branch.
 
+## 420. ✅ Ritual sorcery: what the first flow leaves to the table — remainder of [#369](#369) (provisional number) — 0404f247 (leftover: [#640](TODO.md#640))
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+The Sorcery Test's own **Spell Resistance and Spell Effect** are stated on the card, not run (MitS p.38): route the net successes into the ordinary Resist Spell cards. Also: an **elemental's Aid Sorcery in the Ritual Pool** (one elemental for the whole ritual, p.36), **totem / patron / Path modifiers** on the leader's tests, **Centering** by individual members and **shielding/reflecting** of the target (pp.36-37), **quickening** the ritual spell, **sustaining** with leftover dice as a recorded hold, the spotter **projecting** (astral combat, killed or driven off aborts), the **noticing** and **tracking** of a sending, and **requirement checks against a lodge's totem**. Features, on a branch.
+
+## 421. ✅ Conjuring: calling, standing by, uncontrolled elementals and the summoning ritual — remainder of [#369](#369) (provisional number) — 0404f247 (leftover: [#641](TODO.md#641))
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+A summoned spirit is created at once, as before. Not modelled (SR3 pp.186-188): the **hours of the conjuring ritual** and an interrupted one failing; **calling a bound elemental** (an Exclusive Complex Action) and sending it on **stand-by**; **one extra service per 24 hours present** (`Conjuring.idleServices` exists, nothing counts the hours); the **radius** a called elemental must stay within; an elemental **uncontrolled** when its master dies or the Drain knocks them out (the Force (6) Test); **Aid Sorcery's vanish-and-recall** beyond the flag reaching 0; a **bound sustaining spirit's** daily loss of Force; a nature spirit's services. Features, on a branch.
+
 ## 423. ✅ A focus cannot be targeted by a spell, so its bonder cannot defend it (provisional number) — remainder of [#408](#408) — fff88361 — **filed 2026-12-15**
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
