@@ -5899,6 +5899,7 @@ _prepareCharacter(sys, attr) {
     programWritten:    ['SR3EDeckDesigner', 'programWritten'],   // TODO 323 — Programming vs rating, MDF p.37 / Matrix p.79        // TODO 277 — a gunsmith takes a gas vent off, CC p.79-81
     tarPit:            ['SR3ETarIC', 'pitTested'],               // TODO 372 — SR3 p.229-230
     hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
+    ritualStep:        ['SR3ERitual', 'rolled'],                  // TODO 369 — ritual sorcery's Linking / Sending / Sorcery Tests, MitS pp.36-38
     initiationTest:    ['SR3EInitiationTests', 'rolled'],        // TODO 381 — ordeal and learning tests, MitS pp.58-70
   };
 

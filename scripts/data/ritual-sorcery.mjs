@@ -1,0 +1,136 @@
+/**
+ * Ritual sorcery · *MitS pp.34-38, Magical Gear Table p.169* (TODO 369, part 2).
+ *
+ * A team pools its Sorcery into a Ritual Pool and casts one spell, hour by hour: Linking Test (when the target
+ * cannot be seen), Sending Test, Sorcery Test, Spell Resistance, Drain for every member. Rules only — the guided
+ * flow and its cards are `SR3ERitual.js`. ⚠ Offer, never apply: every figure here is shown, none is enforced.
+ *
+ * Pure: plain data in, plain data out.
+ */
+const int = v => Math.trunc(Number(v) || 0);
+const nat = v => Math.max(0, int(v));
+
+/** Sending Target Number Table (MitS p.37). */
+export const SENDING_BASE = { place: 6, person: 6, object: 8, astral: 8 };
+export const SENDING_LABELS = { place: 'A place', person: 'A person', object: 'An object', astral: 'An astral form' };
+/** …and its modifiers: a target moving faster than normal movement (plane, car, train) +2; an area spell −1. */
+export const SENDING_MODS = { fast: 2, area: -1 };
+
+/** Linking Test Table (MitS p.37): how closely the team can place the target. */
+export const LINK_BASE = { county: 5, province: 7, continent: 9, unknown: 11 };
+export const LINK_LABELS = {
+  county: 'City or county known', province: 'State, province or country known',
+  continent: 'Continent known', unknown: 'Location unknown',
+};
+/** Linking modifiers: astrally active −2; within an astral barrier + the barrier's Force; hidden by a concealment power + the critter's Essence. */
+export const LINK_ASTRAL_ACTIVE = -2;
+
+/** Ritual Sorcery Materials (MitS p.169): nuyen per Force by category; every shipped category maps to one of the five. */
+export const MATERIALS_PER_FORCE = { combat: 1000, detection: 100, health: 500, illusion: 100, manipulation: 1000 };
+const MANIPULATION_KINDS = ['control', 'elemental', 'telekinetic', 'transformation'];
+
+export const RitualSorcery = {
+  SENDING_BASE, SENDING_MODS, LINK_BASE, MATERIALS_PER_FORCE,
+
+  /** Elemental manipulation cannot be cast as ritual sorcery (p.34). Every other spell can. */
+  allowed: category => !/^\s*elemental\s*$/i.test(String(category ?? '')),
+
+  /** The team is as big as its smallest Sorcery rating (leader included): Sorcery 4 means three others (p.34). */
+  maxTeam: members => {
+    const ratings = (members ?? []).map(m => nat(m.sorcery));
+    return ratings.length ? Math.min(...ratings) : 0;
+  },
+  overSize: members => (members ?? []).length > RitualSorcery.maxTeam(members),
+
+  /**
+   * One member's dice: Sorcery, or the Ritual Sorcery specialisation (p.34 — a specialisation, +2 as dispelling
+   * counts it elsewhere in this system). The spotter adds none (p.37).
+   */
+  memberDice: m => (m?.spotter ? 0 : nat(m?.sorcery) + (m?.spec ? 2 : 0)),
+
+  /** The Ritual Pool: the members' dice combined at the start; it does not refresh (p.36). */
+  pool: members => (members ?? []).reduce((s, m) => s + RitualSorcery.memberDice(m), 0),
+
+  /**
+   * A member withdraws, dies or is knocked out: the pool loses that member's Sorcery. If that empties it the spell
+   * aborts and every member resists Drain (p.36-37). The leader can never withdraw.
+   */
+  lose(pool, member) {
+    const left = Math.max(0, nat(pool) - RitualSorcery.memberDice(member));
+    return { pool: left, aborted: left <= 0 };
+  },
+
+  /**
+   * Anything the book requires that the sheet does not show, as sentences — warned, never refused. `members` =
+   * `{ name, sorcery, knowsForce (the learned Force of the spell, null = does not know it), tradition, spotter }`.
+   * `place` = `{ kind: 'lodge'|'circle', rating }` of the leader's.
+   */
+  warnings({ spell = {}, force = 0, members = [], place = null, sameTradition = true } = {}) {
+    const out = [];
+    const f = nat(force);
+    if (!RitualSorcery.allowed(spell.category)) out.push('Elemental manipulation spells cannot be cast as ritual sorcery (p.34).');
+    for (const m of members) {
+      if (m.knowsForce == null) out.push(`${m.name} does not know ${spell.name || 'the spell'} (every member must, p.34).`);
+      else if (nat(m.knowsForce) < f) out.push(`${m.name} knows it only at Force ${nat(m.knowsForce)}; the ritual is Force ${f} (p.34).`);
+    }
+    if (!sameTradition) out.push('Members must belong to the same magical tradition — shamans of different totems may mix (p.34).');
+    if (RitualSorcery.overSize(members)) out.push(`The team is ${members.length}; its smallest Sorcery allows ${RitualSorcery.maxTeam(members)} (p.34).`);
+    if (!place) out.push(`No lodge or circle of rating ${f} on the sheet — a shaman needs a shamanic lodge, a mage a hermetic circle, rating at least the Force (p.34).`);
+    else if (nat(place.rating) < f) out.push(`The ${place.kind} is rating ${nat(place.rating)}; the Force is ${f} (p.34).`);
+    return out;
+  },
+
+  /** Ritual materials: nuyen per Force by the spell's category; used up whatever the outcome (p.34). Null = unknown category. */
+  materials(category, force) {
+    const c = String(category ?? '').trim().toLowerCase();
+    const key = MANIPULATION_KINDS.includes(c) ? 'manipulation' : c;
+    const per = MATERIALS_PER_FORCE[key];
+    if (per === undefined) return null;
+    return { nuyen: per * nat(force), perForce: per, avail: '3/24 hrs', legality: key === 'combat' ? '8P-T' : 'Legal' };
+  },
+
+  /** Target number of the Linking Test (p.37). `link` = a LINK_BASE key; modifiers as the table. */
+  linkTN({ location = 'unknown', astralActive = false, barrier = 0, concealment = 0 } = {}) {
+    const base = LINK_BASE[location] ?? LINK_BASE.unknown;
+    return Math.max(2, base + (astralActive ? LINK_ASTRAL_ACTIVE : 0) + nat(barrier) + nat(concealment));
+  },
+
+  /** Target number of the Sending Test (p.37). */
+  sendingTN({ target = 'person', fast = false, area = false } = {}) {
+    const base = SENDING_BASE[target] ?? SENDING_BASE.person;
+    return Math.max(2, base + (fast ? SENDING_MODS.fast : 0) + (area ? SENDING_MODS.area : 0));
+  },
+
+  /**
+   * Hours for the link or the sending: the Force in hours ÷ the successes, rounded up. No successes → null: the spell
+   * aborts and everyone resists Drain (p.37) — never invent a time.
+   */
+  hours(force, successes) {
+    const s = nat(successes);
+    return s > 0 ? Math.max(1, Math.ceil(nat(force) / s)) : null;
+  },
+
+  /** What a target must roll to notice the sending: Perception TN 10, or 8 if Awakened (p.37). */
+  noticeTN: awakened => (awakened ? 8 : 10),
+  /** An astral observer: TN 10 − the spell's Force + the hours left in the sending (p.37). */
+  observerTN: (force, hoursLeft) => Math.max(2, 10 - nat(force) + nat(hoursLeft)),
+  /** Naming one member from the astral signature: 5 + half the team, rounded up, in Assensing successes (p.36). */
+  signatureSuccesses: teamSize => 5 + Math.ceil(nat(teamSize) / 2),
+
+  /** The area spell's base radius is the LEADER's Magic, widened or narrowed by dice from the pool (p.38). */
+  radius: leaderMagic => nat(leaderMagic),
+  /** A Detection spell's normal range is (Force × Magic) metres, with the leader's Magic (p.38). */
+  detectionRange: (force, leaderMagic) => nat(force) * nat(leaderMagic),
+
+  /** Sustaining a ritual spell with leftover pool dice: hours = the leader's Magic × the dice allocated (p.38). */
+  sustainHours: (leaderMagic, dice) => nat(leaderMagic) * nat(dice),
+
+  /** A focus adds its dice only once over the whole ritual, not at each stage (p.36). */
+  focusOnce: (alreadyUsed, force) => (alreadyUsed ? 0 : nat(force)),
+
+  /** Drain after the Sorcery Test: every member resists as if they cast it; the leader hands out the leftover pool (p.38). */
+  drainShares: (leftover, memberCount) => {
+    const n = Math.max(1, nat(memberCount)), base = Math.floor(nat(leftover) / n), extra = nat(leftover) % n;
+    return Array.from({ length: n }, (_, i) => base + (i < extra ? 1 : 0));
+  },
+};

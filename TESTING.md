@@ -4751,3 +4751,14 @@ Setup: a mage (Magic 5, Intelligence 4, Sorcery, Conjuring, a Fireball and a Hea
 - [ ] Activate a 5th focus: "more foci active than Intelligence" shows, nothing is refused.
 - [ ] **Sustaining Focus** Force 4 "Armor": sustain Armor Force 4 and tick *focus* — no warning, no TN cost. Tick it on Heal, or a Force 5 spell: the warning names the reason, the tick still stands.
 - [ ] A secret (GM-rolled) Sorcery cast skips the focus prompt.
+
+## 156. 🕯 Ritual sorcery — the team, the link, the sending and the Drain (TODO 369 part 2 — MitS pp.34-38, p.169; reload all clients)
+Setup: three mages (Sorcery 5, 4 and 6, the same Fireball-class spell known at Force 4 — give one a Heal-only list to see the warning), the lead with a hermetic circle (gear item named "Hermetic Circle", rating 4), a target NPC. The leader's player runs it; the others' players click only their own Drain buttons.
+- [ ] Leader's Magic tab → **🕯 Ritual sorcery**. Pick a Combat spell, Force 4, tick the two others (one as the spotter). The summary reads Ritual Pool 9 (the spotter adds none), team 3 of 4, Sending TN 6, and the materials (4,000¥, Legality 8P-T), nothing charged.
+- [ ] Untick the circle's rating (or pick Force 5): ⚠ the circle is rating 4, the Force 5. A mage who does not know the spell is named. An Elemental spell is not in the list.
+- [ ] Tick "the leader can see the target": the Linking line disappears. Untick it; set the location to a province, astrally active, behind a Force 3 barrier: Linking TN reads 7 − 2 + 3 = 8.
+- [ ] **Begin**: a card names the team and the pool. **🔗 Linking Test**: the dialog asks for Ritual Pool dice (and the leader's Spell Pool); roll. The result card gives Force hours ÷ successes; a 0-success roll says the spell aborts and posts a Drain button for every member.
+- [ ] **📡 Sending Test** then **✦ Sorcery Test**: the sorcery asks once for focus dice, and does not ask again on a later step. The last card states Resist Spell, the area radius (leader's Magic), the leftover pool and the sustain hours; a Drain button for each member.
+- [ ] A non-leader member's **withdraws** button (under "Someone leaves the team…"): the pool drops by their Sorcery. Withdraw until the pool is empty: "the spell aborts", Drain buttons for everyone left.
+- [ ] Each member's player clicks their own ⚡ Resist Drain; the normal Drain card opens with the pool share; another player's button is greyed. Physical Drain when the Force is above that member's Magic.
+- [ ] Reload mid-ritual and click the next step on the old card: it still works (the state rides in the button).

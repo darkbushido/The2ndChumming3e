@@ -110,6 +110,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         healDamage:     SR3EActorSheet._onHealDamage,
         rollSpell:      SR3EActorSheet._onRollSpell,
         castSeveral:    SR3EActorSheet._onCastSeveral,
+        ritualSorcery:  SR3EActorSheet._onRitualSorcery,
         spellDefense:   SR3EActorSheet._onSpellDefense,
         dispelSpell:    SR3EActorSheet._onDispelSpell,
         sustainAdd:     SR3EActorSheet._onSustainAdd,
@@ -3295,6 +3296,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         <button type="button" class="btn-add" data-action="itemCreate" data-type="spell">+ Add Spell</button>
         <button type="button" class="btn-add" data-action="dispelSpell">✦ Dispel Spell</button>
         <button type="button" class="btn-add" data-action="castSeveral" title="Several spells with one Complex Action — SR3 p.181">🔮 Cast several</button>
+        <button type="button" class="btn-add" data-action="ritualSorcery" title="A team casts one spell over hours — MitS pp.34-38">🕯 Ritual sorcery</button>
         <button type="button" class="btn-add" data-action="spellDefense" title="Declare Spell Defense and who it protects — SR3 p.183">🛡 Spell Defense</button>
       </div>
       ${this._sustainedBlock(actor)}
@@ -4443,6 +4445,9 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   static async _onCastSeveral(ev) {
     await game.sr3e.SR3EItem.castSeveral(this.actor, { physicalDice: ev.shiftKey ?? false });
   }
+
+  /** 🕯 Ritual sorcery — MitS pp.34-38 (TODO 369). */
+  static async _onRitualSorcery() { await game.sr3e.SR3ERitual.open(this.actor); }
 
   /** Declare Spell Defense, or change who it protects — SR3 p.183 (TODO 370). */
   static async _onSpellDefense() {
