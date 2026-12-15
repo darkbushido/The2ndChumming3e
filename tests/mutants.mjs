@@ -136,6 +136,7 @@ const ADEPTLEVELS = { module: '../scripts/data/adept-levels.mjs', klass: 'AdeptL
 const INITASTRAL = { module: '../scripts/data/initiate-astral.mjs', klass: 'InitiateAstral' };
 const FOCI = { module: '../scripts/data/foci.mjs', klass: 'Foci' };
 const RITUAL = { module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery' };
+const CONJEX = { module: '../scripts/data/conjuring-extras.mjs', klass: 'Conjuring' };
 const INITTESTS = { module: '../scripts/data/initiation-tests.mjs', klass: 'InitiationTests' };
 const INITIATION = { module: '../scripts/data/initiation.mjs', klass: 'Initiation' };
 const GEASA = { module: '../scripts/data/geasa.mjs', klass: 'Geasa' };
@@ -7203,6 +7204,58 @@ export const MUTANTS = [
     id: 'ritual-focus-adds-each-stage', suite: 'ritual-sorcery', ...RITUAL, method: 'focusOnce',
     was: 'a focus adding its dice at every stage; MitS p.36: only once over the ritual',
     impl: (used, force) => force,
+  },
+
+  /* ── Conjuring extras · SR3 pp.166-167, 184-188 (TODO 369) ───────────────────────────────────── */
+  {
+    id: 'conjuring-aid-sorcery-is-free', suite: 'conjuring-extras', ...CONJEX, method: 'aidSpend',
+    was: 'Aid Sorcery dice that did not cost the elemental Force; SR3 p.187: each die reduces its Force by one',
+    impl: (force, dice) => ({ dice: Math.min(dice, force), left: force, vanished: false }),
+  },
+  {
+    id: 'conjuring-aid-covers-health', suite: 'conjuring-extras', ...CONJEX, method: 'aids',
+    was: 'an elemental aiding every spell category; SR3 p.187: one category each, and none aids Health',
+    impl: () => true,
+  },
+  {
+    id: 'conjuring-aid-study-repeats', suite: 'conjuring-extras', ...CONJEX, method: 'aidStudyAllowed',
+    was: 'the same spirit aiding the same spell twice; SR3 p.187: one spirit, one time',
+    impl: () => true,
+  },
+  {
+    id: 'conjuring-bound-sustaining-is-free', suite: 'conjuring-extras', ...CONJEX, method: 'boundForceAfter',
+    was: 'a spirit bound to a spell that kept its Force; SR3 p.187: each day or part of one costs a permanent point',
+    impl: force => force,
+  },
+  {
+    id: 'conjuring-radius-forgets-times-ten', suite: 'conjuring-extras', ...CONJEX, method: 'radius',
+    was: 'the control radius left unmultiplied; SR3 p.187: (Willpower + Charisma + Magic) × 10 m',
+    impl: (w, c, m) => w + c + m,
+  },
+  {
+    id: 'conjuring-idle-service-every-hour', suite: 'conjuring-extras', ...CONJEX, method: 'idleServices',
+    was: 'a service used up for every hour present instead of every 24; SR3 p.186',
+    impl: h => Math.floor(h),
+  },
+  {
+    id: 'conjuring-bind-limit-is-magic', suite: 'conjuring-extras', ...CONJEX, method: 'bindLimit',
+    was: 'the number of bound elementals read from the wrong Attribute; SR3 p.186: Charisma',
+    impl: () => 3,
+  },
+  {
+    id: 'conjuring-library-cost-linear', suite: 'conjuring-extras', ...CONJEX, method: 'libraryCost',
+    was: 'a library priced at rating × 1,000¥ instead of rating²; SR3 p.167',
+    impl: rating => rating * 1000,
+  },
+  {
+    id: 'conjuring-materials-ignore-force', suite: 'conjuring-extras', ...CONJEX, method: 'materials',
+    was: 'conjuring materials at a flat price; SR3 p.186, p.305: Force × 1,000¥',
+    impl: () => ({ nuyen: 1000, avail: '1/24 hrs', usedUp: true }),
+  },
+  {
+    id: 'conjuring-any-circle-will-do', suite: 'conjuring-extras', ...CONJEX, method: 'preparation',
+    was: 'a summoning with no library or circle check; SR3 p.186: both rated at least the Force, the circle of the right kind',
+    impl: () => ({ ok: true, library: 99, circle: 99, warn: [], materials: { nuyen: 0 }, hours: 0, source: '' }),
   },
 
 ];

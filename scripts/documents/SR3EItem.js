@@ -5738,7 +5738,9 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     // (GM-rolled) cast skips the prompt: the dice roll on the GM's client.
     const focusRoll = gmRolls ? { dice: 0, parts: [] }
       : await game.sr3e.SR3EFoci.promptDice(actor, { test: { kind: 'sorcery', spell: { name: this.name, category: this.system.category } } });
-    const pool = Math.max(1, sorceryDice + magicDice + focusRoll.dice);   // a secret cast rolls its own, on the GM's client
+    // An elemental's Aid Sorcery gives dice for its element's category, each costing it a point of Force (SR3 p.187).
+    const aidRoll = gmRolls ? { dice: 0, parts: [] } : await game.sr3e.SR3EConjuring.promptAid(actor, { category: this.system.category });
+    const pool = Math.max(1, sorceryDice + magicDice + focusRoll.dice + aidRoll.dice);   // a secret cast rolls its own, on the GM's client
     const spellPoolForDrain = Math.max(0, spTotal2 - (actor.system.spellPoolSpent ?? 0));
 
 

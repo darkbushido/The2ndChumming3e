@@ -18,6 +18,7 @@ import { BookPage } from '../data/book-page.mjs';
 import { CyberWeapons } from '../data/cyber-weapons.mjs';
 import { SR3ESpellLearning } from '../SR3ESpellLearning.js';
 import { SR3EFoci } from '../SR3EFoci.js';
+import { SR3EConjuring } from '../SR3EConjuring.js';
 import { GmOnlyFields } from '../data/gm-only-fields.mjs';
 import { Funds } from '../data/funds.mjs';
 import { CombatPool } from '../data/combat-pool.mjs';
@@ -125,6 +126,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         undoKarmaSpend:    SR3EActorSheet._onUndoKarmaSpend,
         rollAstralCombat:  SR3EActorSheet._onRollAstralCombat,
         focusAdd:          SR3EActorSheet._onFocusAdd,
+        spiritServices:    SR3EActorSheet._onSpiritServices,
+        placeAdd:          SR3EActorSheet._onPlaceAdd,
         focusBond:         SR3EActorSheet._onFocusBond,
         focusActive:       SR3EActorSheet._onFocusActive,
         toggleFocus:       SR3EActorSheet._onToggleFocus,
@@ -3301,6 +3304,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       </div>
       ${this._sustainedBlock(actor)}
       ${SR3EFoci.blockHtml(actor)}
+      ${SR3EConjuring.spiritsHtml(actor)}
       ` : ''}
       ${!isSorcerer ? `
       <h3 class="section-hdr" style="margin-top:1.2rem">Conjuring</h3>
@@ -3754,7 +3758,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const over    = held > limit;
     const rows = list.length ? list.map(e => `
       <div class="item-row sr-sustain-row" data-sustain-id="${e.id}">
-        <span class="item-name">🔒 ${e.name} <span class="sr-bd-note">F${e.force}${e.target ? ` → ${e.target}` : ''}</span></span>
+        <span class="item-name">🔒 ${e.name} <span class="sr-bd-note">F${e.force}${e.target ? ` → ${e.target}` : ''}${e.spiritHeld ? ` · 🌀 ${e.spiritHeld}` : ''}</span></span>
         <label class="item-cell" title="Held by a sustaining focus — no TN cost">
           <input type="checkbox" data-action="sustainFocus" data-sustain-id="${e.id}" ${e.focus ? 'checked' : ''}/> focus
         </label>
@@ -4706,6 +4710,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   }
 
   /* Foci on the Magic tab · TODO 369, SR3 pp.189-191 */
+  static async _onSpiritServices(_ev, target) { await SR3EConjuring.open(this.actor, target.dataset.spiritId); }
+  static async _onPlaceAdd() { await SR3EConjuring.addPlace(this.actor); }
   static async _onFocusAdd() { await SR3EFoci.add(this.actor); }
   static async _onFocusBond(_ev, target) { await SR3EFoci.setBonded(this.actor, target.dataset.itemId, !!target.checked); }
   static async _onFocusActive(_ev, target) { await SR3EFoci.setActive(this.actor, target.dataset.itemId, !!target.checked); }
