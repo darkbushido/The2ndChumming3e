@@ -9,6 +9,8 @@
  * - A failed breach test stops the initiation with **nothing spent** (maintainer, TODO 378).
  * - "Reducing the target number by half" on a second admission test rounds **up** (not printed).
  */
+import { GroupResources, GroupDues } from './magic-group-resources.mjs';
+
 const int = n => (Number.isFinite(Number(n)) ? Math.trunc(Number(n)) : 0);
 const arr = a => (Array.isArray(a) ? a : []);
 
@@ -52,6 +54,9 @@ export const MagicGroups = {
       traditions: Math.max(1, int(g?.traditions || 1)),
       dues: Math.max(0, int(g?.dues)),
       resources: String(g?.resources ?? ''),
+      level: GroupResources.level(g?.level) ? g.level : '',
+      patron: GroupResources.normalizePatron(g?.patron),
+      duesDueAt: Number.isFinite(Number(g?.duesDueAt)) && g?.duesDueAt !== null && g?.duesDueAt !== '' ? int(g.duesDueAt) : null,
       notes: String(g?.notes ?? ''),
       members: arr(g?.members).filter(m => m?.ref).map(m => ({ ref: String(m.ref), oath: !!m.oath })),
       others: Math.max(0, int(g?.others)),
@@ -67,6 +72,12 @@ export const MagicGroups = {
 
   /** Headcount: the actor members plus the ones who have no sheet. */
   size(group) { return arr(group?.members).length + Math.max(0, int(group?.others)); },
+
+  /** One member's monthly dues: a typed figure, else nothing under a paying patron, else the resource level ÷ members (p.64). */
+  duesOf(group) { return GroupResources.duesOf(group, MagicGroups.size(group)); },
+
+  /** What the world calendar could bill now ({ months, each, total }) or null. */
+  duesBill(group, now) { return GroupDues.bill(group, MagicGroups.size(group), now); },
 
   /* ── Joining (p.65) ───────────────────────────────────────────────── */
 

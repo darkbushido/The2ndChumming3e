@@ -472,6 +472,16 @@ Hooks.once('init', () => {
     default: [],
   });
 
+  // Sunrise and sunset (SR3 p.186, TODO 387) — when the world clock passes them the GM is offered the 🌅 list.
+  game.settings.register('The2ndChumming3e', 'sunriseHour', {
+    name: 'Sunrise (hour of the day)', hint: 'Nature spirits vanish at sunrise and sunset (SR3 p.186). 6 = 06:00, 5.5 = 05:30.',
+    scope: 'world', config: true, type: Number, default: 6, range: { min: 0, max: 23.5, step: 0.25 },
+  });
+  game.settings.register('The2ndChumming3e', 'sunsetHour', {
+    name: 'Sunset (hour of the day)', hint: 'Advancing the 📅 world date past this offers to send nature spirits away.',
+    scope: 'world', config: true, type: Number, default: 18, range: { min: 0, max: 23.5, step: 0.25 },
+  });
+
   game.settings.register('The2ndChumming3e', 'clocks', {
     scope: 'world',
     config: false,
@@ -726,7 +736,7 @@ Hooks.on('preCreateActor', (document) => {
 });
 Hooks.once('ready', () => { SR3EGenericNpc.warm(); });
 // 📅 The clock moved (our tool, core, or a calendar module): relabel the tool, re-render what counts days (TODO 318).
-Hooks.on('updateWorldTime', () => SR3ECalendar.relabel());
+Hooks.on('updateWorldTime', (worldTime, delta) => { SR3ECalendar.relabel(); SR3ECalendar.onWorldTime(worldTime, delta); });
 // 💴 A new character (an archetype, a copy, a blank) tracks the DocWagon / lifestyle gear it carries, paid until
 // today + one period (TODO 190, ruled 2026-12-04). Only the creating client writes; the NullSheen importer adds its
 // items afterwards and calls `trackCarried` itself.

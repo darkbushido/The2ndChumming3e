@@ -7,6 +7,7 @@
 import { Initiation } from './data/initiation.mjs';
 import { Geasa } from './data/geasa.mjs';
 import { MagicGroups } from './data/magic-group.mjs';
+import { GroupResources } from './data/magic-group-resources.mjs';
 import { Centering, NOTES, knows } from './data/metamagic.mjs';
 import { SR3EMagicGroups, groupList, recordBreach } from './SR3EMagicGroups.js';
 import { actorRef, actorFrom } from './data/actor-ref.mjs';
@@ -201,7 +202,7 @@ export const SR3EInitiation = {
     const rows = mine.map(g => {
       const own = MagicGroups.breaches(breaches, g.id);
       return `<div style="border-top:1px solid var(--sr-border);padding:4px 0">
-        <div><strong>${esc(g.name)}</strong> <span style="color:var(--sr-muted)">${esc(MagicGroups.TYPES.find(t => t.key === g.type)?.label)} · ${g.linked ? '🔗 linked' : 'no link'}${g.dues ? ` · dues ${g.dues}¥` : ''}</span></div>
+        <div><strong>${esc(g.name)}</strong> <span style="color:var(--sr-muted)">${esc(MagicGroups.TYPES.find(t => t.key === g.type)?.label)} · ${g.linked ? '🔗 linked' : 'no link'}${MagicGroups.duesOf(g) ? ` · dues ${MagicGroups.duesOf(g)}¥` : ''}${g.level ? ` · ${esc(GroupResources.label(g.level))} resources` : ''}${g.patron.on ? ' · 🏛 patron' : ''}</span></div>
         <div style="color:var(--sr-muted)">${g.strictures.map(k => `<span title="${esc(MagicGroups.stricture(k).hint)} (MitS p.63)">${MagicGroups.label(k)}</span>`).join(' · ') || 'No strictures'}</div>
         ${own.map(b => `<div style="color:var(--sr-red)">⚠ broke ${esc(MagicGroups.label(b.stricture))}${b.note ? ` — ${esc(b.note)}` : ''} <a data-sr-init="removeBreach" data-breach-id="${esc(b.id)}" title="Remove this entry">✕</a></div>`).join('')}
         <button type="button" data-sr-init="addBreach" data-group-id="${g.id}" title="Record a broken stricture — settled by a Magic Test at your next initiation with this group (MitS p.62)">+ Broken stricture…</button>

@@ -49,9 +49,19 @@ export class SR3ECalendar {
   static async setTime(next) {
     if (!game.user.isGM) return;
     const before = SR3ECalendar.now();
-    await game.time.advance(next - before);
+    SR3ECalendar.moving = true;   // the updateWorldTime hook below stays out of a move made here
+    try { await game.time.advance(next - before); } finally { SR3ECalendar.moving = false; }
     ui.notifications.info(`📅 ${Calendar.format(next, { time: true })}`);
-    if (next > before) await SR3ECalendar.offerDue();
+    if (next > before) {
+      await SR3ECalendar.offerDue();
+      await game.sr3e?.SR3EAstralDomains?.offerClock?.(before, next);   // 🌌 hours projected, 🌅 sunrise / sunset (TODO 387)
+    }
+  }
+
+  /** Core time controls or a calendar module moved the clock: the active GM is offered the same astral list. */
+  static async onWorldTime(worldTime, delta) {
+    if (SR3ECalendar.moving || !(delta > 0) || !game.user.isGM || game.users.activeGM?.id !== game.user.id) return;
+    await game.sr3e?.SR3EAstralDomains?.offerClock?.(worldTime - delta, worldTime);
   }
 
   /** Every upkeep row due across the live characters: [{ actor, row }]. */
@@ -66,7 +76,8 @@ export class SR3ECalendar {
     const O = game.sr3e.SR3EOrders;
     const waits = Calendar.dueWaits(O.state(), now);
     const upkeep = SR3ECalendar.dueUpkeep(now);
-    if (!waits.orders.length && !waits.recoveries.length && !upkeep.length) return;
+    const groupDues = game.sr3e?.SR3EMagicGroups?.dueDues?.(now) ?? [];   // 🔮 a magical group's monthly dues (TODO 389)
+    if (!waits.orders.length && !waits.recoveries.length && !upkeep.length && !groupDues.length) return;
     const tick = (kind, id, text, extra = '') => `<label style="display:block"><input type="checkbox" class="sr-due-pick"
       data-kind="${kind}" data-id="${esc(id)}" ${extra} checked/> ${text}</label>`;
     const up = ({ actor, row }) => {
@@ -83,7 +94,8 @@ export class SR3ECalendar {
       content: `<p>These came due. Untick any to keep it waiting.</p>
         ${waits.orders.map(o => tick('order', o.id, `📦 ${esc(o.buyerName)}: ${esc(o.name)} — ${yen(o.price)}`)).join('')}
         ${waits.recoveries.map(r => tick('recovery', r.id, `⏳ ${esc(r.patientName)}: ${esc(r.label)}`)).join('')}
-        ${upkeep.map(up).join('')}`,
+        ${upkeep.map(up).join('')}
+        ${groupDues.map(r => `<div style="margin-top:4px"><b>🔮 ${esc(r.group.name)}</b> — dues ${yen(r.bill.each)} × ${r.bill.months} month${r.bill.months === 1 ? '' : 's'} each (MitS p.64)</div>${r.actors.map(m => tick('groupdues', r.group.id, `${esc(m.actor.name)} — ${yen(r.bill.total)}`, `data-actor="${esc(m.ref)}"`)).join('')}`).join('')}`,
       buttons: [
         { label: 'Confirm', action: 'ok', default: true, callback: (_e, _b, dlg) => {
           const how = Object.fromEntries([...dlg.element.querySelectorAll('.sr-due-how')].map(s => [`${s.dataset.actor}|${s.dataset.id}`, s.value]));
@@ -93,7 +105,9 @@ export class SR3ECalendar {
         { label: 'Leave them waiting', action: 'cancel' },
       ],
     });
+    const billed = {};
     for (const p of picked ?? []) {
+      if (p.kind === 'groupdues') { (billed[p.id] ??= []).push(p.actor); continue; }
       if (p.kind === 'order') await O.deliver(p.id, { ask: false });
       else if (p.kind === 'recovery') await O.finishRecovery(p.id, { ask: false });
       else if (p.kind === 'upkeep') {
@@ -103,5 +117,6 @@ export class SR3ECalendar {
         else if (p.how === 'charge') await game.sr3e.SR3EUpkeep.charge(actor, p.id, { ask: false });
       }
     }
+    for (const [groupId, ids] of Object.entries(billed)) await game.sr3e.SR3EMagicGroups.billDues(groupId, ids, now);
   }
 }
