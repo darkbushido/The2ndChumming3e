@@ -638,6 +638,13 @@ export const SR3E_MELEE_MODIFIERS = [
     key: 'visibility', label: 'Visibility impaired', kind: 'visibility', group: 'conditions',
     note: 'Visibility Table at HALF value, rounded down \u2014 except Full Darkness',
   },
+  // TODO 357 — SR3 p.195 gives an invisible target the Blind Fire modifier (+8, p.111); melee applies visibility at half value,
+  // rounded down (p.123): +4, or +2 when ultrasound shows the target. Each side's figure lands on THAT fighter's TN, and is
+  // pre-ticked only for the fighter who cannot sense the other. The GM edits both.
+  {
+    key: 'blindFire', label: 'Blind fire — a fighter cannot sense the other', kind: 'blindFire', group: 'conditions',
+    note: 'invisible opponent (p.195), half value (p.123) — one figure per fighter',
+  },
   // WARNING: melee's situational row MUST carry a side. `sumMeleeModifiers` returns a PAIR
   // of deltas and most p.123 rows move both at once in opposite directions, so a bare number
   // has no defined meaning here - it has to say whom it lands on.
@@ -706,6 +713,7 @@ export function meleeModifierGroups() {
  * @param {string} [state.visibilityVisionAtk]  the attacker's vision (TODO 36)
  * @param {string} [state.visibilityVisionDef]  the defender's vision
  * @param {string} [state.visibilityVision]     both, when the per-side keys are absent
+ * @param {number} [state.blindFireAtk]   Blind Fire on the attacker's TN (half value, TODO 357) · `blindFireDef` likewise
  * @returns {{atk:number, def:number}}
  */
 export function sumMeleeModifiers(state = {}) {
@@ -738,6 +746,10 @@ export function sumMeleeModifiers(state = {}) {
     atk += meleeVisibilityModifier(state.visibilityCondition, state.visibilityVisionAtk ?? both);
     def += meleeVisibilityModifier(state.visibilityCondition, state.visibilityVisionDef ?? both);
   }
+
+  // Blind Fire against an invisible opponent, half value (TODO 357): one figure per fighter.
+  atk += Math.trunc(Number(state.blindFireAtk) || 0);
+  def += Math.trunc(Number(state.blindFireDef) || 0);
 
   // The GM's free situational modifier. `situationalSide` is 'atk' | 'def' | 'both';
   // anything else lands on the attacker rather than being dropped, because a number the GM

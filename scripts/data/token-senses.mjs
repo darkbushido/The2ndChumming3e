@@ -141,14 +141,17 @@ export function isWornGear(item) {
  *   `modes` are keys of VISION in preference order, always ending with `normal`.
  */
 export function mundaneSenses(actor, vision = {}) {
-  const sources = { lowLight: [], thermo: [], ultrasound: [], thermosense: [] };
+  const sources = { lowLight: [], thermo: [], ultrasound: [], thermosense: [], ultrasoundEssence: [] };
   for (const n of vision.natural ?? []) sources[n.column]?.push(n.source ?? `racial (${vision.metatype})`);
   for (const c of vision.cyber ?? []) sources[c.column]?.push(c.source);
 
   // A power shut off by its broken geas grants no sense (MitS p.33).
   for (const i of AdeptGeasa.liveItems(actor?.items, actor?.system?.powerGeasa)) {
     const name = String(i?.name ?? '');
-    if (i?.type === 'cyberware' && ULTRA.test(name)) sources.ultrasound.push(name);
+    if ((i?.type === 'cyberware' || i?.type === 'bioware') && ULTRA.test(name)) {
+      sources.ultrasound.push(name);
+      sources.ultrasoundEssence.push(name);   // bought with Essence — a mana Silence fools it (M&M p.18)
+    }
     // Adept Improved Sense (Imp. Sense: Low-Light Vision / Thermo Vision) — natural to the adept.
     if (i?.type === 'adeptpower' && /sense/i.test(name)) {
       if (LOW.test(name)) sources.lowLight.push(name);
@@ -162,7 +165,8 @@ export function mundaneSenses(actor, vision = {}) {
     if (ULTRA.test(name)) sources.ultrasound.push(name);
   }
   const modes = PREFERENCE.filter(k => k === 'normal' || sources[k]?.length);
-  return { modes, ultrasound: sources.ultrasound.length > 0, thermosense: sources.thermosense.length > 0, sources };
+  return { modes, ultrasound: sources.ultrasound.length > 0, thermosense: sources.thermosense.length > 0,
+    ultrasoundEssence: sources.ultrasoundEssence.length > 0, ultrasoundTech: sources.ultrasound.length > sources.ultrasoundEssence.length, sources };
 }
 
 /**

@@ -9,6 +9,7 @@ import { Rigging } from '../data/rigging.mjs';
 import { AstralPerception } from '../data/astral-perception.mjs';
 import { LaserSight } from '../data/laser-sight.mjs';
 import { Movement } from '../data/movement.mjs';
+import { InvisibilityRules } from '../data/invisibility.mjs';
 import { PrimaryDrone } from '../data/primary-drone.mjs';
 import { VehicleArmor } from '../data/vehicle-armor.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
@@ -3488,6 +3489,17 @@ export class SR3EItem extends Item {
               </div>
               <div style="font-size:11px;color:var(--sr-muted);margin-left:206px">${row.note}</div>
             </div>`;
+        // Blind Fire against an invisible opponent (TODO 357): a figure per fighter, pre-filled at half value (SR3 p.123)
+        // from what each one's senses can find. Typed, so the GM can change either.
+        case 'blindFire': {
+          const bf = (side, info) => `<label style="display:flex;align-items:center;gap:6px;margin:3px 0;font-size:12px">
+              <span style="min-width:200px">${side}</span>
+              <input type="number" id="gmm-blind-${side === atkName ? 'atk' : 'def'}" value="${info ? InvisibilityRules.meleeBlindFire(info.tn) : 0}" min="0" max="8" style="width:56px"/>
+              <span style="font-size:11px;color:var(--sr-muted)">${info ? 'invisible opponent' : '—'}</span>
+            </label>${info ? `<div style="font-size:10px;color:var(--sr-amber);margin-left:206px;line-height:1.25">${escapeHTML(info.note)}</div>` : ''}`;
+          return `<div style="font-size:11px;color:var(--sr-muted);margin-top:4px">${row.label} — ${row.note}</div>`
+            + bf(atkName, ctx.sight?.invisible) + bf(defName, ctx.sight?.invisibleRev);
+        }
         case 'visibility':
           // Two axes, as in the ranged window: the condition, and which vision is in use.
           // Melee then HALVES the result (rounding down) except in Full Darkness —
@@ -3557,6 +3569,8 @@ export class SR3EItem extends Item {
           visibilityCondition: el.querySelector('#gmm-vis-cond')?.value || '',
           visibilityVisionAtk: el.querySelector('#gmm-vis-type-atk')?.value || 'normal',
           visibilityVisionDef: el.querySelector('#gmm-vis-type-def')?.value || 'normal',
+          blindFireAtk:        parseInt(el.querySelector('#gmm-blind-atk')?.value) || 0,
+          blindFireDef:        parseInt(el.querySelector('#gmm-blind-def')?.value) || 0,
           situational:         parseInt(el.querySelector('#gmm-sit')?.value) || 0,
           situationalSide:     el.querySelector('#gmm-sit-side')?.value || 'atk',
         });

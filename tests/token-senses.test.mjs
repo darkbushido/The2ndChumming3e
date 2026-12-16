@@ -85,6 +85,11 @@ export async function run(t) {
   const bio = { system: {}, items: [{ type: 'bioware', name: 'Thermosense Organs', system: {} }] };
   t.is('the bioware is found', TS.mundaneSenses(bio, {}).thermosense, true);
   t.eq('…and changes no vision mode', TS.mundaneSenses(bio, {}).modes, ['normal']);
+  const ear = { system: {}, items: [{ type: 'cyberware', name: 'Eyes, Ultrasound', system: {} }, { type: 'gear', name: 'Ultrasound Goggles', system: {}, flags: { [SYS]: { worn: true } } }] };
+  const earS = TS.mundaneSenses(ear, {});
+  t.eq('cyber ultrasound is Essence-bought, worn goggles are not', [earS.ultrasoundEssence, earS.ultrasoundTech], [true, true]);
+  t.eq('goggles alone are tech only', [TS.mundaneSenses({ system: {}, items: [ear.items[1]] }, {}).ultrasoundEssence, TS.mundaneSenses({ system: {}, items: [ear.items[1]] }, {}).ultrasoundTech], [false, true]);
+  t.eq('bioware ultrasound is Essence-bought too', TS.mundaneSenses({ system: {}, items: [{ type: 'bioware', name: 'Ultrasound Eyes', system: {} }] }, {}).ultrasoundEssence, true);
   t.is('no organs, no thermosense', TS.mundaneSenses({ system: {}, items: [] }, {}).thermosense, false);
   t.is('thermographic vision is not thermosense', TS.mundaneSenses({ system: {}, items: [{ type: 'cyberware', name: 'Thermographic Vision', system: {} }] }, {}).thermosense, false);
 

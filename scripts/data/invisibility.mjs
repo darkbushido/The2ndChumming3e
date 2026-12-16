@@ -131,6 +131,65 @@ export const SENSE_SEES = Object.freeze({
 export const BLIND_FIRE = 8;
 export const BLIND_FIRE_ULTRASOUND = Math.ceil(BLIND_FIRE / 2);
 
+/* ── Silence against ultrasound · M&M p.18 (the maintainer's ruling, 2026-12-16) ──────────────────────────
+ * "Indirect illusion spells that affect sound will affect ultrasound vision": a silenced character "does not show up as an
+ * ultrasound image". Silence in SR3 (p.196) is a PHYSICAL spell and fools every ultrasound viewer; a MANA Silence fools
+ * only ultrasound "purchased with Essence" (cyber or bio). Core prints only the physical Silence; the mana kind is the
+ * maintainer's ruling from M&M's remark, and is named "Mana Silence". */
+const SILENCE_MANA = /^\s*mana\s+silence\b/i;
+const SILENCE_PHYS = /^\s*(physical\s+)?silence\b/i;
+
+/** 'physical' | 'mana' | null — from a spell's name. */
+function silenceKind(spellName) {
+  const n = String(spellName ?? '');
+  if (SILENCE_MANA.test(n)) return 'mana';
+  return SILENCE_PHYS.test(n) ? 'physical' : null;
+}
+
+/** The silence on `actorName`, from every sustainer's list — 'physical' beats 'mana'. */
+function silenceOn(actorName, sustainers) {
+  const want = String(actorName ?? '').trim().toLowerCase();
+  if (!want) return null;
+  let best = null;
+  for (const s of sustainers ?? []) {
+    for (const e of s?.sustainedSpells ?? []) {
+      const kind = InvisibilityRules.silenceKind(e?.name);
+      if (!kind) continue;
+      if (!InvisibilityRules.coveredNames(e, s.name).some(n => n.toLowerCase() === want)) continue;
+      if (kind === 'physical') return 'physical';
+      best = 'mana';
+    }
+  }
+  return best;
+}
+
+/** The statuses: `sr3e-silenced` marks any Silence; with `sr3e-silenced-physical` it is the physical spell. */
+export const SILENCED = 'sr3e-silenced';
+export const SILENCED_PHYSICAL = 'sr3e-silenced-physical';
+
+/** Which silence a token carries — 'physical', 'mana' or null (the physical status alone hides nothing). */
+function silenceOnToken(statuses) {
+  const has = id => (statuses instanceof Set ? statuses.has(id) : [...(statuses ?? [])].includes(id));
+  if (!has(SILENCED)) return null;
+  return has(SILENCED_PHYSICAL) ? 'physical' : 'mana';
+}
+
+/**
+ * Does a silenced target show on an ultrasound viewer's map? Physical Silence hides from every ultrasound; mana Silence only
+ * from ultrasound bought with Essence (`essence`).
+ * @param {'physical'|'mana'|null} silence
+ * @param {boolean} essence  the viewer's ultrasound is cyber or bio
+ */
+function ultrasoundSeesSilenced(silence, essence) {
+  if (!silence) return true;
+  return silence === 'mana' && !essence;
+}
+
+/** Melee applies Blind Fire at half value, rounded down (SR3 p.123): +8 → +4, ultrasound's +4 → +2. */
+function meleeBlindFire(tn) {
+  return Math.floor((Number(tn) || 0) / 2);
+}
+
 /** Does `sense` ('living' | 'tech' | 'ultrasound' | 'astral' | 'thermosense') see a target under a spell of `kind`? */
 function senseSees(sense, kind) {
   return !!kind && !!SENSE_SEES[sense]?.[kind];
@@ -176,10 +235,16 @@ function blindFireNote(kind, name, result) {
  */
 function viewerFacts(f = {}) {
   const ts = f.techSight ?? {};
+  // Ultrasound counts only when the target's Silence (if any) does not fool it. `ultrasoundEssence` / `ultrasoundTech`: the
+  // viewer's cyber/bio ultrasound, and worn goggles or the gun's Ultrasound Sight (neither bought with Essence).
+  const sil = f.silence ?? null;
+  const us = (!!f.ultrasoundEssence && InvisibilityRules.ultrasoundSeesSilenced(sil, true))
+    || (!!(f.ultrasoundTech || f.weaponUltrasound) && InvisibilityRules.ultrasoundSeesSilenced(sil, false))
+    || (f.ultrasoundEssence === undefined && f.ultrasoundTech === undefined && !!f.ultrasound && InvisibilityRules.ultrasoundSeesSilenced(sil, true));
   return {
     tech: !!ts.all || !!ts.thermo,
     astral: f.astralMode === 'dual' || f.astralMode === 'astral' || !!f.dualNatured,
-    ultrasound: !!f.ultrasound || !!f.weaponUltrasound,
+    ultrasound: us,
     thermosense: !!f.thermosense,
   };
 }
@@ -194,4 +259,5 @@ function weaponHasUltrasoundSight(weapon) {
 
 // Called through the object so mutants reach the inner calls.
 export const InvisibilityRules = { invisibilityKind, coveredNames, invisibilityOn, namesTouched, techSight, seesThrough, kindOnToken,
-  senseSees, blindFireAgainst, blindFireNote, viewerFacts, weaponHasUltrasoundSight };
+  senseSees, blindFireAgainst, blindFireNote, viewerFacts, weaponHasUltrasoundSight,
+  silenceKind, silenceOn, silenceOnToken, ultrasoundSeesSilenced, meleeBlindFire };

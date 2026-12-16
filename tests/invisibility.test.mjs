@@ -3,7 +3,7 @@
  * `sr3e-sustaining` on the caster; the subject's token never went invisible.
  */
 import { readFileSync } from 'node:fs';
-import { InvisibilityRules as IR, IMPROVED_INVISIBLE, BLIND_FIRE, BLIND_FIRE_ULTRASOUND } from '../scripts/data/invisibility.mjs';
+import { InvisibilityRules as IR, IMPROVED_INVISIBLE, SILENCED, SILENCED_PHYSICAL, BLIND_FIRE, BLIND_FIRE_ULTRASOUND } from '../scripts/data/invisibility.mjs';
 
 export const name = 'invisibility';
 
@@ -124,4 +124,42 @@ export async function run(t) {
   t.ok('ultrasound ignores invisibility', !/class SR3EUltrasound[\s\S]{0,500}INVISIBLE/.test(senses));
   t.ok('thermographic checks it', /class SR3EThermographic[\s\S]{0,900}SE\.INVISIBLE/.test(senses));
   t.ok('attackSight carries the invisible target', /invisible: SR3ESenses\.invisibleTo\(attacker, tt, weapon\)/.test(senses));
+
+  /* ── Silence against ultrasound (M&M p.18; the maintainer, 2026-12-16) ── */
+  t.eq('Silence is the physical spell (SR3 p.196)', IR.silenceKind('Silence'), 'physical');
+  t.eq('Physical Silence', IR.silenceKind('Physical Silence'), 'physical');
+  t.eq('Mana Silence', IR.silenceKind('Mana Silence'), 'mana');
+  t.eq('Stealth is not Silence', IR.silenceKind('Stealth'), null);
+  const quiet = (nm, tg = '') => ({ name: nm, target: tg, force: 4 });
+  t.eq('Silence on a target', IR.silenceOn('Sam', [{ name: 'Mage', sustainedSpells: [quiet('Silence', 'Sam')] }]), 'physical');
+  t.eq('a mana one', IR.silenceOn('Sam', [{ name: 'Mage', sustainedSpells: [quiet('Mana Silence', 'Sam')] }]), 'mana');
+  t.eq('physical beats mana', IR.silenceOn('Sam', [{ name: 'M', sustainedSpells: [quiet('Mana Silence', 'Sam'), quiet('Silence', 'Sam')] }]), 'physical');
+  t.eq('not the caster when cast on another', IR.silenceOn('Mage', [{ name: 'Mage', sustainedSpells: [quiet('Silence', 'Sam')] }]), null);
+  t.eq('statuses: alone is mana', IR.silenceOnToken(new Set([SILENCED])), 'mana');
+  t.eq('statuses: with the physical marker', IR.silenceOnToken(new Set([SILENCED, SILENCED_PHYSICAL])), 'physical');
+  t.eq('the physical marker alone hides nothing', IR.silenceOnToken(new Set([SILENCED_PHYSICAL])), null);
+  const US = IR.ultrasoundSeesSilenced;
+  t.eq('no silence: ultrasound sees', [US(null, true), US(null, false)], [true, true]);
+  t.eq('physical Silence fools every ultrasound', [US('physical', true), US('physical', false)], [false, false]);
+  t.eq('mana Silence fools only Essence-bought ultrasound', [US('mana', true), US('mana', false)], [false, true]);
+  const VF = IR.viewerFacts;
+  t.eq('cyber ultrasound loses a mana-silenced target', VF({ ultrasoundEssence: true, silence: 'mana' }).ultrasound, false);
+  t.eq('goggles still see a mana-silenced target', VF({ ultrasoundTech: true, silence: 'mana' }).ultrasound, true);
+  t.eq('a gun\'s Ultrasound Sight sees a mana-silenced target', VF({ weaponUltrasound: true, silence: 'mana' }).ultrasound, true);
+  t.eq('nothing sees a physically silenced one', VF({ ultrasoundEssence: true, ultrasoundTech: true, weaponUltrasound: true, silence: 'physical' }).ultrasound, false);
+  t.eq('a silenced invisible target is full Blind Fire for cyber ultrasound',
+    BF('plain', VF({ ultrasoundEssence: true, silence: 'physical' })).tn, 8);
+  t.eq('melee halves Blind Fire: +8 → +4, ultrasound +4 → +2', [IR.meleeBlindFire(8), IR.meleeBlindFire(4), IR.meleeBlindFire(0)], [4, 2, 0]);
+  const { sumMeleeModifiers, meleeModifierGroups } = await import('../scripts/SR3ECombatModifiers.js');
+  t.eq('melee: the attacker who cannot see the defender', sumMeleeModifiers({ blindFireAtk: 4 }), { atk: 4, def: 0 });
+  t.eq('melee: each fighter has their own figure', sumMeleeModifiers({ blindFireAtk: 2, blindFireDef: 4 }), { atk: 2, def: 4 });
+  t.ok('the melee window has a Blind Fire row', meleeModifierGroups().some(g => g.rows.some(r => r.key === 'blindFire')));
+  t.ok('the melee window fills it at half value from both directions', /meleeBlindFire\(info\.tn\)/.test(item) && /bf\(defName, ctx\.sight\?\.invisibleRev\)/.test(item));
+  t.ok('attackSight carries the reverse look for melee', /invisibleRev: SR3ESenses\.invisibleTo\(target, at, null\)/.test(senses));
+  t.ok('ultrasound detection reads the target\'s Silence', /class SR3EUltrasound[\s\S]{0,900}silenceOnToken/.test(senses));
+  t.ok('plan() records which ultrasound it is', /ultrasoundEssence`\] = !!senses\.ultrasoundEssence/.test(senses));
+  const sr = readFileSync(new URL('../scripts/sr3e.js', import.meta.url), 'utf8');
+  t.ok('the Silence statuses are declared', sr.includes(`id: '${SILENCED}'`) && sr.includes(`id: '${SILENCED_PHYSICAL}'`));
+  t.ok('the spell sync sets physical only for the physical spell', /phys = quiet === 'physical'/.test(sr));
+  t.ok('dropping the spell clears both', /toggleStatusEffect\(SILENCED, \{ active: false \}\)[\s\S]{0,80}SILENCED_PHYSICAL/.test(sr));
 }

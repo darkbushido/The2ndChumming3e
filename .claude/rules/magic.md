@@ -475,5 +475,14 @@ The spell hides a token via core `invisible` (+ `sr3e-improved-invisible` for Im
   modifiers, p.282, round up); none for technological sight (plain) or astral perception. Thermosense alone stays +8 (M&M p.75).
   `ctx.sight.invisible` from `SR3ESenses.invisibleTo`; the offered figure rides `data-tn` → `state.blindFireTN` →
   `BlindFireRow.figure`. ⚠ The Blind Fire row is now an `mvp` row; spell windows (`opts.groups`) do not pre-tick it.
-- ⚠ Citations: ultrasound vision is M&M **p.18** (older notes said p.20). Not modelled: Silence vs ultrasound (M&M p.18),
-  the observer's Resistance Test (p.195), melee. GM overrides everything.
+- **Melee** (the maintainer, 2026-12-16): the melee TN window has a **Blind fire** row, one figure per fighter, filled at half
+  value rounded down (SR3 p.123): +4, +2 through ultrasound, 0 for astral / technological sight. `ctx.sight.invisible` is the
+  attacker looking at the defender, `invisibleRev` the defender looking at the attacker. Typed numbers; GM overrides.
+- **Silence vs ultrasound** (M&M p.18; the maintainer): `sr3e-silenced` (+ `sr3e-silenced-physical`) from a sustained
+  Silence (SR3 p.196 — physical) or **Mana Silence** (the maintainer's ruling; core prints no mana kind, matched by name).
+  Physical fools every ultrasound; mana only ultrasound bought with Essence (cyberware/bioware — `mundaneSenses`
+  `ultrasoundEssence`; worn goggles and the gun's Ultrasound Sight are `ultrasoundTech`). Silenced tokens drop off
+  `SR3EUltrasound`, and `viewerFacts` stops counting that ultrasound for Blind Fire. Improved Invisibility does NOT fool
+  ultrasound (ruled). Silence does not hide from thermosense or astral.
+- ⚠ Citations: ultrasound vision is M&M **p.18** (older notes said page 20). Not modelled:
+  the observer's Resistance Test (p.195). GM overrides everything.

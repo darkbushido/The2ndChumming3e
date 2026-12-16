@@ -184,6 +184,14 @@ export class SR3ESenses {
         if (astralOnlyToken(target)) return false;
         const SE = CONFIG.specialStatusEffects;
         if (visionSource.object.document.hasStatusEffect(SE.BURROW)) return false;
+        // A Silence spell hides its subject from ultrasound — a physical one from all of it, a mana one from the
+        // Essence-bought kind (M&M p.18). Invisibility does not.
+        const sil = InvisibilityRules.silenceOnToken(target?.actor?.statuses);
+        const doc = visionSource.object.document;
+        const essence = !!doc.getFlag?.(SYS, 'ultrasoundEssence');
+        const tech = doc.getFlag?.(SYS, 'ultrasoundTech') ?? !essence;
+        const sees = (essence && InvisibilityRules.ultrasoundSeesSilenced(sil, true)) || (tech && InvisibilityRules.ultrasoundSeesSilenced(sil, false));
+        if (sil && !sees) return false;
         return !target.document.hasStatusEffect(SE.BURROW);
       }
       /** Walls stop it by their SOUND setting (`DetectionMode.type` is only a label, so test the sound polygon). */
@@ -300,6 +308,9 @@ export class SR3ESenses {
         color: tokenDoc?._source?.sight?.color ?? null },
       tokenDoc?.getFlag?.(SYS, 'mundaneSight') ?? null, range));
     for (const [id, m] of Object.entries(detection)) update[`detectionModes.${id}`] = m;
+    // Which kind of ultrasound this is — a mana Silence fools only the Essence-bought kind (M&M p.18).
+    update[`flags.${SYS}.ultrasoundEssence`] = !!senses.ultrasoundEssence;
+    update[`flags.${SYS}.ultrasoundTech`] = !!senses.ultrasoundTech;
     // Technological sight sees through plain Invisibility (SR3 p.195) — read at detection time.
     const vision = detectVision(actor);
     update[`flags.${SYS}.techSight`] = InvisibilityRules.techSight({
@@ -546,6 +557,8 @@ export class SR3ESenses {
       defMode: tt?.document?.sight?.visionMode ?? '',
       light:   tt ? SR3ESenses.lightAt(tt.center) : '',
       invisible: SR3ESenses.invisibleTo(attacker, tt, weapon),
+      // …and the other way, for melee: the defender looking at the attacker (TODO 357).
+      invisibleRev: SR3ESenses.invisibleTo(target, at, null),
     };
   }
 
@@ -570,8 +583,10 @@ export class SR3ESenses {
       }),
       astralMode: attacker.system?.astralMode ?? '',
       dualNatured: !!attacker.getFlag?.(SYS, 'dualNatured'),
-      ultrasound: senses.ultrasound,
+      ultrasoundEssence: senses.ultrasoundEssence,
+      ultrasoundTech: senses.ultrasoundTech,
       weaponUltrasound: InvisibilityRules.weaponHasUltrasoundSight(weapon),
+      silence: InvisibilityRules.silenceOnToken(targetToken?.actor?.statuses),
       thermosense: senses.thermosense,
     });
     const result = InvisibilityRules.blindFireAgainst(kind, viewer);
