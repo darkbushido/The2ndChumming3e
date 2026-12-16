@@ -4273,6 +4273,7 @@ _prepareCharacter(sys, attr) {
             force:           cc.force,
             services:        bound,
             ...(cc.insectForm === 'flesh' ? { insectForm: 'flesh', hostRef: cc.hostRef ?? null, queenHelped: !!cc.queenHelped } : {}),
+            ...(cc.insectSkill ? { insectSkill: cc.insectSkill } : {}),
           }).replace(/'/g, '&#39;');
           postRollHtml += `
             <div class="sr-soak-action">
