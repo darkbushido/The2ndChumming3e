@@ -253,7 +253,7 @@ Hooks.once('init', () => {
     { id: 'sr3e-vr',          name: 'Jacked In (VR)',     img: 'icons/svg/net.svg' },
     // Stunned by a shock weapon (SR3 p.124-125): +2 to all tests. Marked from the result card; counts down in combat.
     { id: 'sr3e-stunned',     name: 'Stunned (shock weapon)', img: 'icons/svg/lightning.svg' },
-    // Improved Invisibility (SR3 p.196): rides WITH core `invisible` (which does the hiding) and marks that cameras
+    // Improved Invisibility (SR3 p.195): rides WITH core `invisible` (which does the hiding) and marks that cameras
     // and other sensors are fooled too. Set by the spell; the GM may tick it by hand (data/invisibility.mjs).
     { id: 'sr3e-improved-invisible', name: 'Improved Invisibility', img: 'icons/svg/invisible.svg' },
   );
@@ -2690,7 +2690,7 @@ Hooks.on('hotbarDrop', (_hotbar, data, slot) => {
 });
 
 /**
- * Invisibility / Improved Invisibility → the core `invisible` status on whoever the spell covers · SR3 p.196,
+ * Invisibility / Improved Invisibility → the core `invisible` status on whoever the spell covers · SR3 p.195,
  * `data/invisibility.mjs`. Re-checks the caster, every name a sustained invisibility covers, and every actor
  * the SYSTEM marked before (flag `invisFromSpell`) — so a dropped spell clears its old target. A status the GM
  * set by hand (no flag) is never removed. Active GM only (called from the updateActor hook).

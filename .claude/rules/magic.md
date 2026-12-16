@@ -463,3 +463,17 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
 - Giving up a geas and the magician adept's Magical Power (TODO 396, 397): see `adept-powers.md`. Spell Pool, Drain's Physical test and conjuring read `SR3EActor.skillMagic`, not `magicAttribute`.
 - Not built (TODO 392-395): see their items.
 
+### Invisibility against every sense  · *SR3 p.195, p.111, p.282; M&M p.18, p.75, p.79* (TODO 357)
+`scripts/data/invisibility.mjs` (`SENSE_SEES`, `senseSees`, `blindFireAgainst`, `viewerFacts`) + `token-senses.mjs` + `SR3ESenses.js`.
+The spell hides a token via core `invisible` (+ `sr3e-improved-invisible` for Improved). Who sees through it:
+- **Living eyes** (natural, low-light, natural thermo, Improved Sense): neither spell. **Technological sight** (drones,
+  cameras, Cybereyes, cyber/worn thermographic): Invisibility only (the maintainer, 2026-11-18). **Ultrasound** vision
+  (M&M p.18, an outline; magic cannot target it, other actions +4), **astral perception** (the aura, p.195) and a
+  **Thermosense Organ** (M&M p.79 — "not vision-based"; own detection mode `sr3eThermosense`, 10 m, M&M p.75): both spells.
+- **Blind Fire** (p.111, p.195 "unable to see or otherwise sense"): the ranged TN window pre-ticks it for an invisible
+  target — +8; **+4** when ultrasound shows it (cyber ultrasound or an Ultrasound Sight on the gun halves invisibility
+  modifiers, p.282, round up); none for technological sight (plain) or astral perception. Thermosense alone stays +8 (M&M p.75).
+  `ctx.sight.invisible` from `SR3ESenses.invisibleTo`; the offered figure rides `data-tn` → `state.blindFireTN` →
+  `BlindFireRow.figure`. ⚠ The Blind Fire row is now an `mvp` row; spell windows (`opts.groups`) do not pre-tick it.
+- ⚠ Citations: ultrasound vision is M&M **p.18** (older notes said p.20). Not modelled: Silence vs ultrasound (M&M p.18),
+  the observer's Resistance Test (p.195), melee. GM overrides everything.

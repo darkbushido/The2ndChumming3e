@@ -5765,6 +5765,91 @@ export const MUTANTS = [
     impl:   st => ([...(st ?? [])].includes('invisible') ? 'plain' : null),
   },
   {
+    id:     'ultrasound-fooled-by-invisibility',
+    suite:  'invisibility',
+    module: '../scripts/data/invisibility.mjs', klass: 'InvisibilityRules', method: 'senseSees',
+    was:    'never shipped: ultrasound vision fooled by a sight illusion, though it builds its picture from sound (M&M p.18; TODO 357)',
+    impl:   (sense, kind) => !!kind && (sense === 'tech' ? kind === 'plain' : sense === 'astral' || sense === 'thermosense'),
+  },
+  {
+    id: 'astral-fooled-by-invisibility',
+    suite:  'invisibility',
+    module: '../scripts/data/invisibility.mjs', klass: 'InvisibilityRules', method: 'senseSees',
+    was:    'never shipped: astral perception fooled by Invisibility, though the aura is still visible (SR3 p.195; TODO 357)',
+    impl:   (sense, kind) => !!kind && (sense === 'tech' ? kind === 'plain' : sense === 'ultrasound' || sense === 'thermosense'),
+  },
+  {
+    id: 'thermosense-fooled-by-invisibility',
+    suite:  'invisibility',
+    module: '../scripts/data/invisibility.mjs', klass: 'InvisibilityRules', method: 'senseSees',
+    was:    'never shipped: a Thermosense Organ fooled by Invisibility, though it is not vision (M&M p.79; TODO 357)',
+    impl:   (sense, kind) => !!kind && (sense === 'tech' ? kind === 'plain' : sense === 'ultrasound' || sense === 'astral'),
+  },
+  {
+    id: 'tech-sees-improved-invisibility',
+    suite:  'invisibility',
+    module: '../scripts/data/invisibility.mjs', klass: 'InvisibilityRules', method: 'senseSees',
+    was:    'never shipped: technological sight seeing through Improved Invisibility (SR3 p.195; TODO 357)',
+    impl:   (sense, kind) => !!kind && (sense === 'tech' || sense === 'ultrasound' || sense === 'astral' || sense === 'thermosense'),
+  },
+  {
+    id: 'ultrasound-blind-fire-not-halved',
+    suite:  'invisibility',
+    module: '../scripts/data/invisibility.mjs', klass: 'InvisibilityRules', method: 'blindFireAgainst',
+    was:    'never shipped: the full +8 Blind Fire against an invisible target seen by ultrasound, which halves it (SR3 p.282; TODO 357)',
+    impl:   (kind, v = {}) => !kind ? { tn: 0, via: null }
+      : v.tech && kind === 'plain' ? { tn: 0, via: 'tech' } : v.astral ? { tn: 0, via: 'astral' }
+        : v.ultrasound ? { tn: 8, via: 'ultrasound' } : { tn: 8, via: v.thermosense ? 'thermosense' : null },
+  },
+  {
+    id: 'astral-attacker-blind-against-invisible',
+    suite:  'invisibility',
+    module: '../scripts/data/invisibility.mjs', klass: 'InvisibilityRules', method: 'blindFireAgainst',
+    was:    'never shipped: Blind Fire offered to an attacker who sees the aura astrally (SR3 p.195; TODO 357)',
+    impl:   (kind, v = {}) => !kind ? { tn: 0, via: null }
+      : v.tech && kind === 'plain' ? { tn: 0, via: 'tech' } : v.ultrasound ? { tn: 4, via: 'ultrasound' } : { tn: 8, via: null },
+  },
+  {
+    id: 'camera-blind-against-plain-invisible',
+    suite:  'invisibility',
+    module: '../scripts/data/invisibility.mjs', klass: 'InvisibilityRules', method: 'blindFireAgainst',
+    was:    'never shipped: Blind Fire offered to a camera or cybereyes against plain Invisibility (SR3 p.195; TODO 357)',
+    impl:   (kind, v = {}) => !kind ? { tn: 0, via: null }
+      : v.astral ? { tn: 0, via: 'astral' } : v.ultrasound ? { tn: 4, via: 'ultrasound' } : { tn: 8, via: null },
+  },
+  {
+    id: 'weapon-ultrasound-sight-ignored',
+    suite:  'invisibility',
+    module: '../scripts/data/invisibility.mjs', klass: 'InvisibilityRules', method: 'weaponHasUltrasoundSight',
+    was:    'never shipped: an Ultrasound Sight on the gun not counted, so its halving never applied (SR3 p.282; TODO 357)',
+    impl:   () => false,
+  },
+  {
+    id: 'dual-natured-not-astral-viewer',
+    suite:  'invisibility',
+    module: '../scripts/data/invisibility.mjs', klass: 'InvisibilityRules', method: 'viewerFacts',
+    was:    'never shipped: a perceiving or projecting attacker not counted as seeing the aura (SR3 p.195; TODO 357)',
+    impl:   (f = {}) => ({ tech: !!f.techSight?.all || !!f.techSight?.thermo, astral: false, ultrasound: !!f.ultrasound || !!f.weaponUltrasound, thermosense: !!f.thermosense }),
+  },
+  {
+    id: 'blind-fire-figure-ignores-ultrasound',
+    suite:  'invisibility',
+    module: '../scripts/SR3ECombatModifiers.js', klass: 'BlindFireRow', method: 'figure',
+    was:    'never shipped: the window offering +4 but the TN summing the printed +8 (TODO 357)',
+    impl:   (_offered, printed) => printed,
+  },
+  {
+    id: 'thermosense-no-detection-mode',
+    suite:  'token-senses',
+    module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'detectionModesFor',
+    was:    'never shipped: a Thermosense Organ giving no detection mode, so it never found an invisible token (M&M p.75; TODO 357)',
+    impl:   ({ modes = [], ultrasound = false, astral = '', ultrasoundRange = 50 } = {}) => [
+      ...(modes.includes('thermo') ? [{ id: 'sr3eThermographic', enabled: true, range: 100000 }] : []),
+      ...(ultrasound ? [{ id: 'sr3eUltrasound', enabled: true, range: ultrasoundRange }] : []),
+      ...(astral ? [{ id: 'sr3eAstralSight', enabled: true, range: 100000 }] : []),
+    ],
+  },
+  {
     id:     'adept-perceives-without-the-power',
     suite:  'token-senses',
     module: '../scripts/data/token-senses.mjs', klass: 'TokenSenses', method: 'astralAccess',

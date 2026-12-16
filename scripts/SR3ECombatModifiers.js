@@ -44,7 +44,10 @@ export const SR3E_RANGED_MODIFIERS = [
   { key: 'recoilBF',       label: 'Recoil, burst-fire',            mod: +3,   auto: true, group: 'attacker',   note: 'per burst that Combat Phase' },
   { key: 'recoilFA',       label: 'Recoil, full-auto',             mod: +1,   auto: true, group: 'attacker',   note: 'per round fired that Combat Phase' },
   { key: 'recoilHeavy',    label: 'Recoil, heavy weapon',          mod: null, auto: true, group: 'attacker',   note: '2 × uncompensated recoil' },
-  { key: 'blindFire',      label: 'Blind fire',                    mod: +8,               group: 'conditions' },
+  // SR3 p.111 — an attack through an opaque barrier, indirect fire at an unseen target, or a target the attacker cannot see or
+  // otherwise sense (an invisible one, p.195). Rendered since TODO 357, which pre-ticks it for an invisible target.
+  { key: 'blindFire',      label: 'Blind fire',                    mod: +8,   mvp: true,  group: 'conditions',
+    note: 'p.111 — through an opaque barrier, or a target the attacker cannot see or sense (invisible: p.195)' },
   { key: 'partialCover',   label: 'Partial cover',                 mod: +4,   mvp: true,  group: 'target',     note: 'physical obstruction; smoke/darkness use the Visibility Table' },
   // `value: true` — the state carries the RESOLVED modifier rather than a tick or a
   // count, because the number comes from a two-axis table lookup and not from this row.
@@ -527,6 +530,15 @@ export const GearRules = {
 };
 
 /**
+ * The Blind Fire row's figure · TODO 357. Printed +8 (SR3 p.111); against an invisible target the window offers the figure
+ * the attacker's senses leave (+4 through ultrasound, SR3 p.282 / M&M p.18) and the row carries it as `state.blindFireTN`.
+ * On an object so a mutant can reinstate the full +8.
+ */
+export const BlindFireRow = {
+  figure: (offered, printed) => (Number.isFinite(offered) ? offered : printed),
+};
+
+/**
  * Sum the ticked modifiers.
  *
  * A laser sight ticked with a smartlink-system row counts nothing — only the better one counts (SR3 p.281; the window
@@ -551,7 +563,8 @@ export function sumModifiers(state = {}) {
     if (m.key === 'laserSight' && SMART_ROWS.some(k => state[k])) continue;
     if (SMART_ROWS.includes(m.key) && m !== smartBest) continue;
     // Ambidexterity (CC p.96) can make the second-firearm row worth less than its printed +2 — the caller's figure.
-    const mod = m.key === 'secondFirearm' ? (state.secondFirearmTN ?? m.mod) : m.mod;
+    let mod = m.key === 'secondFirearm' ? (state.secondFirearmTN ?? m.mod) : m.mod;
+    if (m.key === 'blindFire') mod = BlindFireRow.figure(state.blindFireTN, m.mod);
     total += m.per ? m.mod * (Number(v) || 0) : mod;
   }
   return total;

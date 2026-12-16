@@ -7,7 +7,8 @@
  * `canvas/groups/visibility.mjs` testVisibility, `canvas/geometry/clockwise-sweep.mjs` _testEdgeInclusion):
  *
  * - **Vision modes** (how the map LOOKS): `sr3eLowLight`, `sr3eThermographic`, `sr3eAstral`.
- * - **Detection modes** (which tokens are SEEN): `sr3eThermographic`, `sr3eUltrasound`, `sr3eAstralSight`.
+ * - **Detection modes** (which tokens are SEEN): `sr3eThermographic`, `sr3eUltrasound`, `sr3eAstralSight`, and
+ *   `sr3eThermosense` (a heat sense out to 10 m — not vision, so no invisibility spell hides a target from it).
  * - **The sight polygon** is subclassed so that a thermographic viewer is also stopped by GLASS-flagged walls and
  *   a projecting astral form only by WARD-flagged walls. Every sight-based detection reads that polygon, so the
  *   map and the tokens agree.
@@ -116,7 +117,7 @@ export class SR3ESenses {
           coloration: { uniforms: NO_ADDED_COLOUR },
         },
       }),
-      // M&M p.20, sonar/lidar: shapes and distance out to the ultrasound range, light or dark, NEVER colour — grey, fading a little.
+      // M&M p.18, sonar/lidar: shapes and distance out to the ultrasound range, light or dark, NEVER colour — grey, fading a little.
       [VISION.ultrasound]: new VM({
         id: VISION.ultrasound,
         label: 'SR3E.Senses.Ultrasound',
@@ -177,7 +178,7 @@ export class SR3ESenses {
       static getDetectionFilter() {
         return this._detectionFilter ??= GlowOverlayFilter.create({ glowColor: [0.55, 0.75, 1, 1] });
       }
-      /** M&M p.20: not fooled by invisibility (the target is an outline — +4, the GM's). Light is irrelevant. */
+      /** M&M p.18: not fooled by invisibility (the target is an outline — +4, the GM's). Light is irrelevant. */
       _canDetect(visionSource, target) {
         if (!(target instanceof foundry.canvas.placeables.Token)) return false;
         if (astralOnlyToken(target)) return false;
@@ -203,11 +204,25 @@ export class SR3ESenses {
       // Line of sight: the sight polygon — ordinary walls when perceiving, ward walls only when projecting.
     }
 
+    /** M&M p.75, p.79: a Thermosense Organ finds life forms and heat-producing objects within 10 m. It is NOT vision, so
+     *  Invisibility (either spell) does not hide the target. The Perception Test it calls for is the GM's. */
+    class SR3EThermosense extends P.DetectionMode {
+      static getDetectionFilter() {
+        return this._detectionFilter ??= GlowOverlayFilter.create({ glowColor: [1, 0.3, 0.1, 1] });
+      }
+      _canDetect(_visionSource, target) {
+        if (!(target instanceof foundry.canvas.placeables.Token)) return false;
+        if (astralOnlyToken(target)) return false;
+        return ['character', 'npc', 'vehicle'].includes(target.actor?.type ?? '');
+      }
+    }
+
     const T = P.DetectionMode.DETECTION_TYPES;
     Object.assign(CONFIG.Canvas.detectionModes, {
       [DETECTION.thermo]: new SR3EThermographic({ id: DETECTION.thermo, label: 'SR3E.Senses.Thermographic', type: T.SIGHT }),
       [DETECTION.ultrasound]: new SR3EUltrasound({ id: DETECTION.ultrasound, label: 'SR3E.Senses.Ultrasound', type: T.SOUND, angle: false }),
       [DETECTION.astral]: new SR3EAstralSight({ id: DETECTION.astral, label: 'SR3E.Senses.Astral', type: T.OTHER }),
+      [DETECTION.thermosense]: new SR3EThermosense({ id: DETECTION.thermosense, label: 'SR3E.Senses.Thermosense', type: T.OTHER }),
     });
 
     // ── Core sight never sees an astral-only token; in astral vision it leaves auras to astral sight ──
@@ -273,7 +288,7 @@ export class SR3ESenses {
     const typed = actor.getFlag?.(SYS, 'ultrasoundRange');
     const range = typed ?? ULTRASOUND_RANGE;
     const visionMode = visionModeFor(senses.modes, astral, chosen);
-    const ours = detectionModesFor({ modes: senses.modes, ultrasound: senses.ultrasound, astral, ultrasoundRange: range,
+    const ours = detectionModesFor({ modes: senses.modes, ultrasound: senses.ultrasound, thermosense: senses.thermosense, astral, ultrasoundRange: range,
       ultrasoundSet: typed != null });
     const detection = detectionUpdate(tokenDoc?.detectionModes ?? {}, ours);
     const defaults = CONFIG.Canvas.visionModes[visionMode]?.vision?.defaults ?? {};
@@ -523,14 +538,44 @@ export class SR3ESenses {
    * target's square. Plain strings, so it travels to the GM's window. Nothing on a scene → empty strings (the window
    * then keeps the best-eyes pre-selection and no light condition).
    */
-  static attackSight(attacker, target) {
+  static attackSight(attacker, target, weapon = null) {
     const tok = a => a?.getActiveTokens?.()[0] ?? null;
     const at = tok(attacker), tt = tok(target);
     return {
       atkMode: at?.document?.sight?.visionMode ?? '',
       defMode: tt?.document?.sight?.visionMode ?? '',
       light:   tt ? SR3ESenses.lightAt(tt.center) : '',
+      invisible: SR3ESenses.invisibleTo(attacker, tt, weapon),
     };
+  }
+
+  /**
+   * An invisible target seen by an attacker's senses (TODO 357, SR3 p.195, M&M p.18 / p.75): `{ kind, tn, via, note }`
+   * for the attack windows to pre-tick Blind Fire from — or null when the target is not invisible or is not on the map.
+   * Plain data, so it travels to the GM's window.
+   */
+  static invisibleTo(attacker, targetToken, weapon = null) {
+    const kind = InvisibilityRules.kindOnToken(targetToken?.actor?.statuses);
+    if (!kind || !attacker) return null;
+    const senses = mundaneSenses(attacker, detectVision(attacker));
+    const vision = detectVision(attacker);
+    const viewer = InvisibilityRules.viewerFacts({
+      techSight: InvisibilityRules.techSight({
+        actorType: attacker.type,
+        camera: !!attacker.getFlag?.(SYS, 'camera'),
+        replacedBy: vision.replacedBy,
+        cyberThermo: (vision.cyber ?? []).some(c => c.column === 'thermo'),
+        gearThermo: [...(attacker.items ?? [])].some(i => i?.type === 'gear' && TokenSenses.isWornGear(i)
+          && TokenSenses.isVisionGear(i.name) && /thermograph|thermo\s*vision/i.test(i.name ?? '')),
+      }),
+      astralMode: attacker.system?.astralMode ?? '',
+      dualNatured: !!attacker.getFlag?.(SYS, 'dualNatured'),
+      ultrasound: senses.ultrasound,
+      weaponUltrasound: InvisibilityRules.weaponHasUltrasoundSight(weapon),
+      thermosense: senses.thermosense,
+    });
+    const result = InvisibilityRules.blindFireAgainst(kind, viewer);
+    return { kind, ...result, note: InvisibilityRules.blindFireNote(kind, targetToken.name, result) };
   }
 
   /** Glow one token for this client's viewer (TokenSenses.senseGlow, TODO 325). */

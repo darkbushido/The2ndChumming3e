@@ -6,7 +6,7 @@
  *
  * - SR3 p.112: low-light needs SOME light (Full Darkness +8/+8) — dim→bright only.
  * - Glass blocks thermographic only when the GM flags the wall (house rule; the book is silent).
- * - M&M p.20: ultrasound ignores invisibility; walls stop it by their SOUND setting; 50 m is a house default.
+ * - M&M p.18: ultrasound ignores invisibility; walls stop it by their SOUND setting; 50 m is a house default.
  * - SR3 pp.172-173: perceiving keeps ordinary walls; a projecting form is stopped only by ward walls; astral-only
  *   forms are seen only by astral sight; an aura shows Awakened/mundane and nothing more without a roll.
  */
@@ -77,6 +77,16 @@ export async function run(t) {
   t.is('ultrasound range is the 50 m house default', us[0].range, 50);
   t.is('ULTRASOUND_RANGE is 50', TS.ULTRASOUND_RANGE, 50);
   t.eq('astral adds astral sight', ids(TS.detectionModesFor({ modes: ['normal'], astral: 'perceive' })), [TS.DETECTION.astral]);
+
+  // TODO 357 — a Thermosense Organ (M&M p.75) is a heat sense out to 10 m, never a vision mode.
+  const tsense = TS.detectionModesFor({ modes: ['normal'], thermosense: true });
+  t.eq('thermosense adds its detection mode at 10 m', tsense, [{ id: TS.DETECTION.thermosense, enabled: true, range: 10 }]);
+  t.is('THERMOSENSE_RANGE is 10 (M&M p.75)', TS.THERMOSENSE_RANGE, 10);
+  const bio = { system: {}, items: [{ type: 'bioware', name: 'Thermosense Organs', system: {} }] };
+  t.is('the bioware is found', TS.mundaneSenses(bio, {}).thermosense, true);
+  t.eq('…and changes no vision mode', TS.mundaneSenses(bio, {}).modes, ['normal']);
+  t.is('no organs, no thermosense', TS.mundaneSenses({ system: {}, items: [] }, {}).thermosense, false);
+  t.is('thermographic vision is not thermosense', TS.mundaneSenses({ system: {}, items: [{ type: 'cyberware', name: 'Thermographic Vision', system: {} }] }, {}).thermosense, false);
 
   const upd = TS.detectionUpdate(
     { [TS.DETECTION.ultrasound]: { enabled: true, range: 20 }, [TS.DETECTION.astral]: { enabled: true, range: null }, basicSight: { enabled: true, range: 10 } },
