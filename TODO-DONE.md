@@ -10927,6 +10927,8 @@ shamans, see the types. A flesh-form rolls the host's Willpower against the spir
   powers for true-forms, and the Insect Potency track on the shaman.
 - **Free insect spirits** (p.132) and aura masking for good merges.
 
+**Rulings (the maintainer, 2026-12-16):** the Queen's-fall free test is **2 × Force + Spirit Energy** (changed at the merge from twice the sum); true-form summons keep skipping the host, the GM holding the spirit back for the incubation time; the three Mantid readings stay as built.
+
 ## 314. ✅ One Characters compendium — the example characters merged in, role folders — **DONE 2026-12-04** (c35e2621, live walk)
 
 **Audit 2026-12-02:** Built and shipped in 0.9.1 (ac67afd0, c8deacf8). Live check left: TESTING §99.
