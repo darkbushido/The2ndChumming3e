@@ -27,7 +27,7 @@ export async function run(t) {
   t.is('Mantid male Reaction Fx3', InsectSpirits.stats('mantid', 'male', 3).reaction, 9);
   t.is('Fly male quickness F+1 (MitS p.136 — the old scan read it as F-1)', InsectSpirits.stats('fly', 'male', 4).quickness, 5);
   t.is('Firefly quickness F+1', InsectSpirits.stats('firefly', 'male', 4).quickness, 5);
-  t.is('an unknown caste is null', InsectSpirits.stats('ant', 'queen', 4), null);
+  t.is('an unknown caste is null', InsectSpirits.stats('ant', 'mother', 4), null);
   t.ok('every row has powers and an attack', Object.values(INSECT_TABLE).every(d => Object.values(d.castes).every(r => r.powers.length && r.attack)));
   t.ok('worker and termite worker have the Skill power', ['ant', 'termite'].every(k => INSECT_TABLE[k].castes.worker.powers.includes('Skill')));
   t.is('banishing counts Force doubled (MitS p.128)', InsectSpirits.banishForce(4), 8);
@@ -84,6 +84,42 @@ export async function run(t) {
   t.is('solitary totems: Roach', InsectSpirits.colony('Roach'), 'solitary');
   t.eq('every insect totem is a config totem with a notes entry',
     InsectSpirits.totems().filter(x => !SR3E.magicTotems.includes(x) || !SR3E.magicTotemData[x]), []);
+
+  // ── Queens, Mothers, the second Firefly row, the female Mantid — MitS p.136-137 ─────────────────────
+  t.eq('Ant Queen F5 — B F+5, Q (F+6) x5, S F+6, Reaction Fx3', InsectSpirits.stats('ant', 'queen', 5),
+    { body: 10, quickness: 11, strength: 11, charisma: 5, intelligence: 5, willpower: 5, essence: 5, magic: 5, reaction: 15, initiative: 25, moveMult: 5, attack: '(STR)S' });
+  t.is('Termite Queen strength F+6', InsectSpirits.stats('termite', 'queen', 4).strength, 10);
+  t.eq('Wasp Queen F4 — B8 Q9 S9', [InsectSpirits.stats('wasp', 'queen', 4).body, InsectSpirits.stats('wasp', 'queen', 4).quickness, InsectSpirits.stats('wasp', 'queen', 4).strength], [8, 9, 9]);
+  t.eq('Fly Queen F4 — B8 Q8 S8, movement x5', [InsectSpirits.stats('fly', 'queen', 4).body, InsectSpirits.stats('fly', 'queen', 4).quickness, InsectSpirits.stats('fly', 'queen', 4).strength, InsectSpirits.stats('fly', 'queen', 4).moveMult], [8, 8, 8, 5]);
+  t.eq('Beetle Mother F4 — B6 Q6 S8, Reaction 12, movement x4', [InsectSpirits.stats('beetle', 'mother', 4).body, InsectSpirits.stats('beetle', 'mother', 4).quickness, InsectSpirits.stats('beetle', 'mother', 4).strength, InsectSpirits.stats('beetle', 'mother', 4).reaction, InsectSpirits.stats('beetle', 'mother', 4).moveMult], [6, 6, 8, 12, 4]);
+  t.eq('Cicada Mother F4 — B7 Q6 S6, Reaction 8', [InsectSpirits.stats('cicada', 'mother', 4).body, InsectSpirits.stats('cicada', 'mother', 4).quickness, InsectSpirits.stats('cicada', 'mother', 4).strength, InsectSpirits.stats('cicada', 'mother', 4).reaction], [7, 6, 6, 8]);
+  t.eq('Firefly Mother F4 — B5 Q6 S5, Moderate', [InsectSpirits.stats('firefly', 'mother', 4).body, InsectSpirits.stats('firefly', 'mother', 4).quickness, InsectSpirits.stats('firefly', 'mother', 4).strength, InsectSpirits.stats('firefly', 'mother', 4).attack], [5, 6, 5, '(STR)M']);
+  t.eq('Mosquito Mother F4 — B6 Q7 S6', [InsectSpirits.stats('mosquito', 'mother', 4).body, InsectSpirits.stats('mosquito', 'mother', 4).quickness, InsectSpirits.stats('mosquito', 'mother', 4).strength], [6, 7, 6]);
+  t.eq('Roach Mother F4 — B7 Q7 S5, Serious', [InsectSpirits.stats('roach', 'mother', 4).body, InsectSpirits.stats('roach', 'mother', 4).quickness, InsectSpirits.stats('roach', 'mother', 4).strength, InsectSpirits.stats('roach', 'mother', 4).attack], [7, 7, 5, '(STR)S']);
+  t.eq('the Firefly female shares the male row (the table prints "Male/Female")', InsectSpirits.stats('firefly', 'female', 4), InsectSpirits.stats('firefly', 'male', 4));
+  t.ok('the Beetle Mother has NO Share Minds (her table row omits it)', !InsectSpirits.powers('beetle', 'mother').includes('Share Minds') && InsectSpirits.powers('cicada', 'mother').includes('Share Minds'));
+  t.ok('every Queen and Mother has Summoning, Compulsion and her own Animal Control',
+    ['ant.queen', 'termite.queen', 'wasp.queen', 'fly.queen', 'beetle.mother', 'cicada.mother', 'firefly.mother', 'mosquito.mother', 'roach.mother']
+      .every(k => { const [ty, c] = k.split('.'); const p = InsectSpirits.powers(ty, c); return p.includes('Summoning') && p.includes('Compulsion') && p.some(x => x.startsWith('Animal Control')); }));
+  t.ok('Ant Queen has Paralyzing Touch and Venom; Termite Queen only Paralyzing Touch', InsectSpirits.powers('ant', 'queen').includes('Venom') && !InsectSpirits.powers('termite', 'queen').includes('Venom') && InsectSpirits.powers('termite', 'queen').includes('Paralyzing Touch'));
+  t.ok('Queens and Mothers are not offered a flesh-form (they always appear true-form, p.128, 132)', ['ant.queen', 'beetle.mother', 'roach.mother'].every(k => !InsectSpirits.fleshAvailable(...k.split('.'))));
+  const mf = InsectSpirits.fleshStats('mantid', 'female', 3, { body: 4, quickness: 5, strength: 3 });
+  t.eq('the female Mantid F3 on a B4 Q5 S3 host: physical = host + F, Reaction normal (Q+Int)/2, movement x4', [mf.body, mf.quickness, mf.strength, mf.reaction, mf.moveMult], [7, 8, 6, 5, 4]);
+  t.eq('…she is flesh only', InsectSpirits.formsAvailable('mantid', 'female'), { true: false, flesh: true });
+  t.eq('…a Queen is true only', InsectSpirits.formsAvailable('ant', 'queen'), { true: true, flesh: false });
+  t.eq('…a soldier is either', InsectSpirits.formsAvailable('ant', 'soldier'), { true: true, flesh: true });
+  t.eq('…her weakness is the insecticide alone and she keeps no Materialization/Venom', [InsectSpirits.weaknesses('mantid', 'female'), InsectSpirits.powers('mantid', 'female').includes('Materialization'), InsectSpirits.powers('mantid', 'female').includes('Venom')], [['Vulnerability (Insecticides)'], false, false]);
+  t.ok('…she has aura masking (p.131)', InsectSpirits.powers('mantid', 'female').includes('Aura Masking') && InsectSpirits.hasAuraMasking('mantid', 'female') && !InsectSpirits.hasAuraMasking('mantid', 'male'));
+  t.ok('Queens, Mothers and the female Mantid need Invoking; a soldier does not', InsectSpirits.needsInvoking('ant', 'queen') && InsectSpirits.needsInvoking('roach', 'mother') && InsectSpirits.needsInvoking('mantid', 'female') && !InsectSpirits.needsInvoking('ant', 'soldier'));
+  t.is('Karma Pool: a Queen/Mother has 4 (p.129)', InsectSpirits.karmaPool('true', { great: true }), 4);
+  t.eq('incubation: Force weeks', InsectSpirits.incubation('ant', 'soldier', 5), { unit: 'weeks', amount: 5, seconds: 5 * 7 * 86400 });
+  t.eq('incubation: 10 days for a Mosquito and a Roach (p.131, 132)', [InsectSpirits.incubation('mosquito', 'male', 5).amount, InsectSpirits.incubation('roach', 'male', 2).unit], [10, 'days']);
+  t.eq('incubation: a Mother\'s investiture is 10 days (p.132)', InsectSpirits.incubation('beetle', 'mother', 6), { unit: 'days', amount: 10, seconds: 864000 });
+  t.is('Mother Drain: Force + 50%, rounded up (F5 = 8, p.132)', InsectSpirits.drainForce('mother', 5), 8);
+  t.is('Mother Drain F4 = 6', InsectSpirits.drainForce('mother', 4), 6);
+  t.is('a Queen\'s Drain is at her Force', InsectSpirits.drainForce('queen', 5), 5);
+  t.ok('a summoning list entry per type + caste, Queens included', SPIRIT_TYPES.insect_ant_queen && SPIRIT_TYPES.insect_roach_mother && SPIRIT_TYPES.insect_mantid_female);
+  t.is('a hostless female Mantid summoning entry stands in on host 3 (F4: B7)', SPIRIT_TYPES.insect_mantid_female.stats(4).body, 7);
 
   // ── Wired into summoning ───────────────────────────────────────────────────────────────
   const keys = Object.keys(SPIRIT_TYPES).filter(k => SPIRIT_TYPES[k].category === 'insect');

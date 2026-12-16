@@ -4,6 +4,7 @@ import { Conjuring } from '../data/conjuring-extras.mjs';
 import { spiritIcon } from '../data/item-icons.mjs';
 import { NatureSpirits } from '../data/nature-spirits.mjs';
 import { InsectSpirits } from '../data/insect-spirits.mjs';
+import { InsectHive } from '../data/insect-hive.mjs';
 import { BloodSpirits } from '../data/blood-spirits.mjs';
 import { SpiritDomains } from '../data/spirit-domains.mjs';
 import { SR3EAstralDomains } from '../SR3EAstralDomains.js';
@@ -60,7 +61,7 @@ for (const e of InsectSpirits.list()) {
     colony:   InsectSpirits.colony(e.totem),
     insectType: e.type, insectCaste: e.caste,
     stats:    (F) => InsectSpirits.stats(e.type, e.caste, F),
-    powers:   [...InsectSpirits.powers(e.type, e.caste), ...InsectSpirits.weaknesses().map(w => `Weakness: ${w}`)],
+    powers:   [...InsectSpirits.powers(e.type, e.caste), ...InsectSpirits.weaknesses(e.type, e.caste).map(w => `Weakness: ${w}`)],
   };
 }
 
@@ -129,7 +130,10 @@ export class SR3ESpiritSummoning {
     const bloodWarn  = BloodSpirits.summonVerdict({ isGM: !!game.user?.isGM, knowsSacrificing: knowsSac }).warn;
     const bloodGroup = `<optgroup label="── Blood Spirits ──">${Object.entries(SPIRIT_TYPES).filter(([, v]) => v.category === 'blood')
       .map(([k, v]) => `<option value="${k}" ${k === defaultSpiritType ? 'selected' : ''}>${v.label}</option>`).join('')}</optgroup>`;
-    const insectGroup = insectOptions ? `<optgroup label="── Insect Spirits (true-form) ──">${insectOptions}</optgroup>` : '';
+    // Hive and nest limits, Queens, Mothers (MitS pp.129-132): said in the dialog, never enforced.
+    const hiveCtx = game.sr3e.SR3EInsectHive?.context?.(conjurer) ?? { existing: [], queen: null, potency: 0, magic: 0, willpower: 0, charisma: 0 };
+    const knowsInvoking = game.sr3e.SR3EMetamagic?.knows?.(conjurer, 'invoking') ?? true;
+    const insectGroup = insectOptions ? `<optgroup label="── Insect Spirits ──">${insectOptions}</optgroup>` : '';
 
     const holdBackField = maxHold > 0
       ? `<div style="display:grid; grid-template-columns:130px 70px 1fr; align-items:center; gap:6px;">
@@ -178,6 +182,10 @@ export class SR3ESpiritSummoning {
               <option value="flesh">Flesh-form (merges with a host)</option>
             </select>
           </div>
+          <div id="sr3e-insect-skillrow" style="display:none; grid-template-columns:130px 1fr; align-items:center; gap:6px;">
+            <label style="font-weight:bold;">Worker's skill</label>
+            <input id="sr3e-insect-skill" type="text" placeholder="Build/Repair, or any non-magical skill — rating = Force" />
+          </div>
           <div id="sr3e-insect-hostrow" style="display:none; grid-template-columns:130px 1fr; align-items:center; gap:6px;">
             <label style="font-weight:bold;">Host body</label>
             <select id="sr3e-insect-host-sel"><option value="">— none chosen (host stats 3) —</option>${hostOptions}</select>
@@ -196,6 +204,8 @@ export class SR3ESpiritSummoning {
         <div id="sr3e-insect-warn" style="color:var(--sr-amber,#c90); font-size:0.85em; display:none;">
           ⚠ ${conjurer.name}'s totem (${totem || 'none'}) is not an insect — only insect shamans summon insect spirits (MitS p.127). GM's call.
         </div>
+        <div id="sr3e-insect-hivewarn" style="color:var(--sr-amber,#c90); font-size:0.85em; display:none;"></div>
+        <div id="sr3e-insect-note" style="font-size:0.85em; display:none;"></div>
         <div id="sr3e-prep" style="font-size:0.85em; display:none;"></div>
         <label id="sr3e-ritual-row" style="font-size:0.85em; display:none; align-items:center; gap:6px;">The ritual
           <select id="sr3e-ritual"><option value="done">ran its hours — roll the Conjuring Test now</option>
@@ -230,9 +240,27 @@ export class SR3ESpiritSummoning {
         const refresh  = () => {
           const def     = SPIRIT_TYPES[typeSel.value];
           const isIns   = def?.category === 'insect';
-          const canFlesh = isIns && InsectSpirits.fleshAvailable(def.insectType, def.insectCaste);
-          if (!canFlesh) formSel.value = 'true';
+          const forms   = isIns ? InsectSpirits.formsAvailable(def.insectType, def.insectCaste) : { true: true, flesh: false };
+          const canFlesh = isIns && forms.flesh;
+          if (!forms.true) formSel.value = 'flesh'; else if (!forms.flesh) formSel.value = 'true';
+          formSel.querySelector('option[value="true"]').disabled = !forms.true;
           const flesh   = canFlesh && formSel.value === 'flesh';
+          const note    = el.querySelector('#sr3e-insect-note'), hiveWarn = el.querySelector('#sr3e-insect-hivewarn'), skillRow = el.querySelector('#sr3e-insect-skillrow');
+          if (skillRow) skillRow.style.display = isIns && def.insectCaste === 'worker' ? 'grid' : 'none';
+          if (note) {
+            const parts = [];
+            if (isIns && InsectSpirits.needsInvoking(def.insectType, def.insectCaste)) parts.push('A great form (MitS p.128): after the ordinary summoning, use ✦ Invoke on the Conjuring card (needs Invoking).');
+            if (isIns && def.insectCaste === 'mother') parts.push('Drain is worked at Force + 50%, rounded up (MitS p.132); investiture takes 10 days.');
+            if (isIns && InsectSpirits.entry(def.insectType, def.insectCaste)?.fleshOnly) parts.push('Always a flesh-form in a host of her own sex, with aura masking and the host\'s memories; no Transformation Table (MitS p.131).');
+            if (isIns && InsectSpirits.isQueenKind(def.insectCaste)) parts.push('Always a true-form, 4 Karma Pool, about 4-6 m long. Her Spirit Energy is set from the 🐛 Hive / nest tool.');
+            note.innerHTML = parts.map(x => `🐛 ${x}`).join('<br>'); note.style.display = parts.length ? '' : 'none';
+          }
+          if (hiveWarn) {
+            const w = isIns ? InsectHive.summonWarnings({ colony: def.colony, type: def.insectType, caste: def.insectCaste, form: flesh ? 'flesh' : 'true',
+              force: Math.max(1, parseInt(forceIn.value) || 1), potency: hiveCtx.potency, magic: hiveCtx.magic, willpower: hiveCtx.willpower, charisma: hiveCtx.charisma,
+              existing: hiveCtx.existing, queen: hiveCtx.queen, knowsInvoking }) : [];
+            hiveWarn.innerHTML = w.map(x => `⚠ ${x}`).join('<br>'); hiveWarn.style.display = w.length ? '' : 'none';
+          }
           if (formBox)  formBox.style.display  = canFlesh ? 'flex' : 'none';
           if (hostRow)  hostRow.style.display  = flesh ? 'grid' : 'none';
           if (queenRow) queenRow.style.display = flesh ? '' : 'none';
@@ -254,8 +282,9 @@ export class SR3ESpiritSummoning {
           if (insWarn) insWarn.style.display = SPIRIT_TYPES[typeSel.value]?.category === 'insect' && !InsectSpirits.isInsectTotem(totem) ? '' : 'none';
           const f      = parseInt(forceIn.value) || 0;
           const held   = Math.min(maxHold, Math.max(0, parseInt(holdIn?.value) || 0));
-          const lvl    = SR3ESpiritSummoning._conjuringDrainLevel(f, charisma);
-          const isPhys = f > magicBase;
+          const df     = isIns ? InsectSpirits.drainForce(def.insectCaste, f) : f;   // a Mother's Drain is at Force + 50% (MitS p.132)
+          const lvl    = SR3ESpiritSummoning._conjuringDrainLevel(df, charisma);
+          const isPhys = df > magicBase;
           const ceil = Foci.maxSpiritForce(magicBase - powerMagic, powerMagic);
           // An elemental needs a Conjuring library, a circle of its kind and materials; said, never refused (SR3 p.186, TODO 369).
           const prepEl = el.querySelector('#sr3e-prep');
@@ -275,7 +304,7 @@ export class SR3ESpiritSummoning {
           if (rrow) rrow.style.display = def?.category === 'elemental' ? 'flex' : 'none';
           const cap = el.querySelector('#sr3e-ceiling-warn');
           if (cap) { cap.style.display = f > ceil ? '' : 'none'; cap.textContent = `⚠ Force ${f} is above twice Magic (${ceil}) — a spirit that strong cannot be summoned (SR3 p.188). GM's call.`; }
-          drainLbl.textContent = `Drain: ${drainName[lvl]} ${isPhys ? 'Physical' : 'Stun'} (TN ${Math.max(2, f)})`;
+          drainLbl.textContent = `Drain: ${drainName[lvl]} ${isPhys ? 'Physical' : 'Stun'} (TN ${Math.max(2, df)}${df !== f ? `, Force ${f} counted as ${df}` : ''})`;
           if (physWarn) physWarn.style.display = isPhys ? '' : 'none';
           if (poolSpan) poolSpan.textContent = held > 0 ? `(− ${held} held = ${Math.max(1, conjuringSkill - held)})` : '';
         };
@@ -297,8 +326,10 @@ export class SR3ESpiritSummoning {
             result.typeKey  = el.querySelector('#sr3e-spirit-type').value;
             result.force    = Math.max(1, parseInt(el.querySelector('#sr3e-spirit-force').value) || 1);
             const fdef = SPIRIT_TYPES[result.typeKey];
-            const fleshOk = fdef?.category === 'insect' && InsectSpirits.fleshAvailable(fdef.insectType, fdef.insectCaste);
-            result.insectForm  = fleshOk && el.querySelector('#sr3e-insect-form-sel')?.value === 'flesh' ? 'flesh' : 'true';
+            const forms = fdef?.category === 'insect' ? InsectSpirits.formsAvailable(fdef.insectType, fdef.insectCaste) : { true: true, flesh: false };
+            const wantFlesh = el.querySelector('#sr3e-insect-form-sel')?.value === 'flesh';
+            result.insectForm  = forms.flesh && (wantFlesh || !forms.true) ? 'flesh' : 'true';
+            result.insectSkill = fdef?.insectCaste === 'worker' ? (el.querySelector('#sr3e-insect-skill')?.value ?? '').trim() : '';
             result.hostRef     = result.insectForm === 'flesh' ? (el.querySelector('#sr3e-insect-host-sel')?.value || null) : null;
             result.queenHelped = result.insectForm === 'flesh' && !!el.querySelector('#sr3e-insect-queen')?.checked;
             result.interrupted = fdef?.category === 'elemental' && el.querySelector('#sr3e-ritual')?.value === 'interrupted';
@@ -331,8 +362,10 @@ export class SR3ESpiritSummoning {
     const pool = Math.max(0, conjuringSkill - heldBack) + focusRoll.dice;
     if (pool < 1) { ui.notifications.warn(`${conjurer.name}: no Conjuring dice left to roll — hold back fewer.`); return; }
 
-    const drainIsPhysical = force > magicBase;
-    const drainLevel      = SR3ESpiritSummoning._conjuringDrainLevel(force, charisma);
+    // A Mother's Drain is worked at her Force + 50%, rounded up (MitS p.132): level, Stun/Physical and TN all read it.
+    const drainForce      = spiritDef.category === 'insect' ? InsectSpirits.drainForce(spiritDef.insectCaste, force) : force;
+    const drainIsPhysical = drainForce > magicBase;
+    const drainLevel      = SR3ESpiritSummoning._conjuringDrainLevel(drainForce, charisma);
 
     // Summon Nature Spirit — Complex, SR3 p.108 (TODO 48). Elementals take hours of ritual, not a phase.
     if (spiritDef.category === 'nature') game.sr3e.SR3EActionLedger?.charge(conjurer, 'summonSpirit', spiritDef.label);
@@ -351,6 +384,8 @@ export class SR3ESpiritSummoning {
           insectForm:      result.insectForm ?? 'true',
           hostRef:         result.hostRef ?? null,
           queenHelped:     !!result.queenHelped,
+          insectSkill:     result.insectSkill || null,
+          drainForce,
           force,
           drainIsPhysical,
           drainLevel,        // from the Force-vs-Charisma table
@@ -376,7 +411,7 @@ export class SR3ESpiritSummoning {
     let flesh = null;
     if (payload.insectForm === 'flesh') flesh = await SR3ESpiritSummoning._fleshTransformation(payload, spiritDef);
 
-    const spiritActor = await SR3ESpiritSummoning._createSpiritActor(conjurer, spiritDef, force, services, flesh);
+    const spiritActor = await SR3ESpiritSummoning._createSpiritActor(conjurer, spiritDef, force, services, flesh, { insectSkill: payload.insectSkill });
 
     // Only join a fight that's already running — never start/activate combat from a summon.
     if (game.combat?.started) {
@@ -391,6 +426,7 @@ export class SR3ESpiritSummoning {
         ✅ <b>${conjurer?.name ?? 'Conjurer'}</b> successfully summoned a <b>${flesh?.asFlesh ? `${spiritDef.label} (flesh-form)` : spiritDef.label}</b> (Force ${force}). It is bound for <b>${services} service${services !== 1 ? 's' : ''}</b>.<br>
         <i>Powers: ${(flesh?.asFlesh ? flesh.powers : spiritDef.powers).join(', ')}.</i>
         ${flesh ? `<hr>${flesh.html}` : ''}
+        ${spiritDef.category === 'insect' ? `<hr>${SR3ESpiritSummoning._insectNote(spiritDef, force, flesh)}` : ''}
         ${spiritDef.category === 'blood' ? `<hr>🩸 ${BloodSpirits.costText(force)}<br>${BloodSpirits.upkeepText(force)}` : ''}
       `,
     });
@@ -419,7 +455,7 @@ export class SR3ESpiritSummoning {
   static conjuringDrainPayload(cc) {
     return JSON.stringify({
       actorId:          cc.conjurerActorId,
-      drainTNOverride:  cc.force,
+      drainTNOverride:  cc.drainForce ?? cc.force,   // a Mother's Drain is worked at Force + 50% (MitS p.132)
       drainLevel:       cc.drainLevel ?? 'M',
       drainIsPhysical:  cc.drainIsPhysical,
       resistAttr:       'charisma',
@@ -431,6 +467,18 @@ export class SR3ESpiritSummoning {
       spiritKey:        cc.spiritTypeKey,   // a spirit focus serves this Drain (TODO 369)
       spiritLabel:      cc.spiritLabel,
     }).replace(/'/g, '&#39;');
+  }
+
+  /** The card's account of an insect spirit: incubation, powers in short, what a Queen/Mother and a worker add (MitS pp.128-133). Said, never applied. */
+  static _insectNote(spiritDef, force, flesh) {
+    const type = spiritDef.insectType, caste = spiritDef.insectCaste;
+    const inc = InsectSpirits.incubation(type, caste, force);
+    const bits = [`Incubation in its host: <b>${inc.amount} ${inc.unit === 'days' ? 'day' : 'week'}${inc.amount === 1 ? '' : 's'}</b> (the spirit is on the sheet now; the GM holds it back until then).`];
+    const shown = (flesh?.asFlesh ? flesh.powers : spiritDef.powers).filter(p => !p.startsWith('Weakness'));
+    const texts = [...new Set(shown.map(p => InsectHive.powerText(p) && `<b>${p.replace(/\s*\(.*\)$/, '')}</b> — ${InsectHive.powerText(p)}`).filter(Boolean))];
+    if (texts.length) bits.push(texts.join('<br>'));
+    if (!flesh?.asFlesh) bits.push('A true-form: it can fly (if winged), climb sheer surfaces, and be banished at double Force (MitS p.128).');
+    return bits.join('<br>');
   }
 
   static _spiritFlag(actor, key) {
@@ -448,37 +496,55 @@ export class SR3ESpiritSummoning {
     const att  = k => host?.system?.attributes?.[k]?.value ?? host?.system?.attributes?.[k]?.base ?? 3;   // no host chosen → 3
     const hostStats = { body: att('body'), quickness: att('quickness'), strength: att('strength') };
     const wp   = att('willpower');
-    const test = InsectSpirits.transformationTest({ hostWillpower: wp, force, queenHelped: !!payload.queenHelped });
+    const row  = InsectSpirits.entry(spiritDef.insectType, spiritDef.insectCaste);
     const rng  = () => (CONFIG.Dice?.randomUniform ?? Math.random)();
-    const hostHits   = InsectSpirits.rollSuccesses(test.hostDice, test.hostTN, rng);
-    const spiritHits = InsectSpirits.rollSuccesses(test.spiritDice, test.spiritTN, rng);
-    const net     = hostHits - spiritHits;
-    const outcome = InsectSpirits.transformation(net);
+    let test = null, hostHits = 0, spiritHits = 0, net = 0, outcome;
+    if (row?.fleshOnly) {
+      // The female Mantid shows no sign of the insect form (MitS p.131): no Transformation Table. She has aura masking and the host's memories.
+      outcome = { key: 'mantid-female', flesh: true, merge: true, text: 'A female Mantid is always a flesh-form: the host keeps a human form, and she has aura masking and the host\'s memories and can mimic them (MitS p.131).' };
+    } else {
+      test = InsectSpirits.transformationTest({ hostWillpower: wp, force, queenHelped: !!payload.queenHelped });
+      hostHits   = InsectSpirits.rollSuccesses(test.hostDice, test.hostTN, rng);
+      spiritHits = InsectSpirits.rollSuccesses(test.spiritDice, test.spiritTN, rng);
+      net     = hostHits - spiritHits;
+      outcome = InsectSpirits.transformation(net);
+    }
     const stats   = outcome.flesh ? InsectSpirits.fleshStats(spiritDef.insectType, spiritDef.insectCaste, force, hostStats) : null;
     const karmaPool = outcome.flesh
-      ? InsectSpirits.karmaPool('flesh', { hostKarmaPool: host?.system?.karmaPool ?? 0, merge: outcome.merge })
+      ? InsectSpirits.karmaPool('flesh', { hostKarmaPool: host?.system?.karmaPool ?? 0, merge: outcome.merge && !row?.fleshOnly, great: !!row?.fleshOnly })
       : InsectSpirits.karmaPool('true');
-    const weeks = InsectSpirits.incubationWeeks(force);
+    const inc = InsectSpirits.incubation(spiritDef.insectType, spiritDef.insectCaste, force);
     const hostName = host?.name ?? 'the host (none chosen — host stats taken as 3, edit the sheet)';
+    const hostShort = hostName.split(' (')[0];
     const html = `
       <b>🐛 Flesh-form transformation</b> — ${hostName}<br>
-      Host Willpower ${test.hostDice} dice vs TN ${test.hostTN}: <b>${hostHits}</b> · Spirit Force ${test.spiritDice} dice vs TN ${test.spiritTN}: <b>${spiritHits}</b> → host net successes <b>${net}</b>.<br>
+      ${test ? `Host Willpower ${test.hostDice} dice vs TN ${test.hostTN}: <b>${hostHits}</b> · Spirit Force ${test.spiritDice} dice vs TN ${test.spiritTN}: <b>${spiritHits}</b> → host net successes <b>${net}</b>.<br>` : ''}
       <i>${outcome.text}</i><br>
-      Incubation: <b>${weeks} week${weeks !== 1 ? 's' : ''}</b>. Karma Pool ${karmaPool}.
+      Incubation: <b>${inc.amount} ${inc.unit === 'days' ? 'day' : 'week'}${inc.amount !== 1 ? 's' : ''}</b>. Karma Pool ${karmaPool}.
       ${outcome.flesh ? 'A flesh-form cannot be banished.' : ''}
-      <br><b>${hostName.split(' (')[0]} does not survive</b> once incubation begins, even if the spirit is later banished or idled (MitS p.129) — the GM decides; nothing was changed on the host.`;
+      <br><b>${hostShort} does not survive</b> once incubation begins, even if the spirit is later banished or idled (MitS p.129) — the GM decides; nothing was changed on the host.
+      ${host ? `<div class="sr-soak-action"><button type="button" class="sr-insect-btn" data-payload='${JSON.stringify({ kind: 'hostDies', hostRef: payload.hostRef }).replace(/'/g, '&#39;')}'>💀 ${hostShort} dies (GM)</button></div>` : ''}`;
     return {
       asFlesh: outcome.flesh, outcome, net, stats, karmaPool, html, hostName: host?.name ?? null,
-      powers: [...InsectSpirits.fleshPowers(spiritDef.insectType, spiritDef.insectCaste), ...InsectSpirits.fleshWeaknesses().map(w => `Weakness: ${w}`)],
+      auraMasking: !!outcome.merge,
+      powers: [...InsectSpirits.fleshPowers(spiritDef.insectType, spiritDef.insectCaste), ...InsectSpirits.fleshWeaknesses(spiritDef.insectType, spiritDef.insectCaste).map(w => `Weakness: ${w}`)],
     };
   }
 
-  static async _createSpiritActor(conjurer, spiritDef, force, services, flesh = null) {
+  static async _createSpiritActor(conjurer, spiritDef, force, services, flesh = null, extra = {}) {
     const isFlesh = !!flesh?.asFlesh;
     const stats = isFlesh ? flesh.stats : spiritDef.stats(force);
     const powers = isFlesh ? flesh.powers : spiritDef.powers;
 
     const typeKey = Object.keys(SPIRIT_TYPES).find(k => SPIRIT_TYPES[k] === spiritDef);
+    // Insect spirits (MitS p.128-132): incubation, Karma Pool, aura masking, a worker's chosen skill, a Queen's/Mother's Spirit Energy.
+    const isInsect = spiritDef.category === 'insect';
+    const greatKind = isInsect && InsectSpirits.isQueenKind(spiritDef.insectCaste);
+    const inc = isInsect ? InsectSpirits.incubation(spiritDef.insectType, spiritDef.insectCaste, force) : null;
+    const queenCtx = isInsect && conjurer ? game.sr3e.SR3EInsectHive?.context?.(conjurer)?.queen : null;
+    const masking = isInsect && (flesh?.auraMasking || InsectSpirits.hasAuraMasking(spiritDef.insectType, spiritDef.insectCaste));
+    const maskingRating = masking ? InsectHive.maskingRating({ queenEnergy: queenCtx ? queenCtx.spiritEnergy : null, shamanGrade: conjurer?.system?.initiateGrade ?? 0 }) : null;
+    const skill = isInsect && spiritDef.insectCaste === 'worker' ? (extra.insectSkill || '') : '';
     const spirit = await Actor.create({
       name:   `${spiritDef.label}${isFlesh ? ' (flesh)' : ''} F${force} [${conjurer?.name ?? '?'}]`,
       type:   'npc',
@@ -486,15 +552,22 @@ export class SR3ESpiritSummoning {
       prototypeToken: { texture: { src: spiritIcon(spiritDef.category, typeKey) } },
       system: {
         attributes: NatureSpirits.attributeData(stats),   // Reaction via the override, so the book figure stands
-        ...(flesh ? { karmaPool: flesh.karmaPool } : {}),
+        ...(flesh ? { karmaPool: flesh.karmaPool } : isInsect ? { karmaPool: InsectSpirits.karmaPool('true', { great: greatKind }) } : {}),
         // A flesh-form is a dual being (MitS p.128).
         ...(isFlesh ? { astralMode: 'dual' } : {}),
       },
+      ...(skill ? { items: [{ name: skill, type: 'skill', system: { rating: force } }] } : {}),
       flags: {
         The2ndChumming3e: {
           isSpirit:       true,
           spiritType:     spiritDef.category === 'elemental' ? 'elemental' : spiritDef.category === 'insect' ? 'insect' : spiritDef.category === 'blood' ? 'blood' : 'nature',
-          ...(spiritDef.category === 'insect' ? { insectForm: isFlesh ? 'flesh' : 'true', insectTotem: spiritDef.totem } : {}),
+          ...(isInsect ? {
+            insectForm: isFlesh ? 'flesh' : 'true', insectTotem: spiritDef.totem, insectType: spiritDef.insectType, insectCaste: spiritDef.insectCaste, colony: spiritDef.colony,
+            incubation: { unit: inc.unit, amount: inc.amount }, incubatingUntil: (game.time?.worldTime ?? 0) + inc.seconds,
+            ...(greatKind ? { spiritEnergy: 0 } : {}),
+            ...(masking ? { auraMasking: true, maskingRating } : {}),
+            ...(skill ? { skill } : {}),
+          } : {}),
           ...(isFlesh ? { fleshHost: flesh.hostName, transformation: flesh.outcome.key, incubationWeeks: InsectSpirits.incubationWeeks(force), banishable: false, dualBeing: true, naturalArmor: 0 } : {}),
           spiritTypeKey:  typeKey,
           spiritLabel:    spiritDef.label,

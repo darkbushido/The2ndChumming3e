@@ -169,6 +169,7 @@ export const SR3EInitiation = {
         <div style="font-size:12px;margin-top:6px">Metamagic: ${techRows || '<span style="color:var(--sr-dim)">none learned</span>'}</div>
         ${SR3EInitiation.techniquesHtml(known)}
         ${game.sr3e.SR3EPossession.statusHtml(actor)}
+        ${game.sr3e.SR3EInsectHive.blockHtml(actor)}
         ${(sys.signatureFailures ?? 0) ? `<div style="font-size:12px;color:var(--sr-muted)">Astral signature attempts failed: ${sys.signatureFailures} (next TN +${sys.signatureFailures})</div>` : ''}
         ${sys.thesis?.written ? `<div style="font-size:12px;color:var(--sr-muted)">Thesis written (${sys.thesis.days} day${sys.thesis.days === 1 ? '' : 's'}${sys.thesis.skill ? `, ${esc(sys.thesis.skill)}` : ''}) — guard its copies: all destroyed costs a Magic point (MitS p.61)</div>` : ''}
         ${SR3EInitiation.groupsHtml(actor)}
@@ -251,6 +252,12 @@ export const SR3EInitiation = {
     on('[data-sr-init="cleanse"]', () => game.sr3e.SR3EMetamagic.openCleanse(actor));
     on('[data-sr-init="divine"]', () => game.sr3e.SR3EMetamagic.openDivine(actor));
     on('[data-sr-init="pierce"]', () => game.sr3e.SR3EMetamagic.openPierce());
+    on('[data-sr-init="insectHive"]', () => game.sr3e.SR3EInsectHive.openHive(actor));
+    on('[data-sr-init="insectPotencyRoll"]', () => game.sr3e.SR3EInsectHive.rollPotency(actor));
+    on('[data-sr-init="insectMosquito"]', () => game.sr3e.SR3EInsectHive.openMosquito());
+    on('[data-sr-init="insectMantid"]', () => game.sr3e.SR3EInsectHive.openMantid());
+    root.querySelectorAll('input[data-sr-init="insectPotency"]').forEach(el =>
+      el.addEventListener('change', () => actor.update({ 'system.insectPotency': Math.max(0, Math.trunc(Number(el.value) || 0)) })));
     on('[data-sr-init="possess"]', () => game.sr3e.SR3EPossession.open(actor));
     on('[data-sr-init="endPossession"]', () => game.sr3e.SR3EPossession.end({ actorId: actorRef(actor) }));
     on('[data-sr-init="sacrifice"]', () => game.sr3e.SR3EMetamagic.openSacrifice(actor));

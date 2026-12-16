@@ -378,6 +378,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       metamagicAttempts: metamagicAttemptsField(),
       initiationLog: initiationLogField(),
       thesis: thesisField(),
+      insectPotency: new NumberField({ integer: true, initial: 0, min: 0 }),   // an insect shaman's Potency (MitS p.127-128, TODO 312)
       strictureBreaches: strictureBreachesField(),
       signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),
       ..._pools(),
@@ -508,6 +509,7 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       metamagicAttempts: metamagicAttemptsField(),
       initiationLog: initiationLogField(),
       thesis: thesisField(),
+      insectPotency: new NumberField({ integer: true, initial: 0, min: 0 }),   // an insect shaman's Potency (MitS p.127-128, TODO 312)
       strictureBreaches: strictureBreachesField(),
       signatureFailures: new NumberField({ integer: true, initial: 0, min: 0 }),
       ..._pools(),

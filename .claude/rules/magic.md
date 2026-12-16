@@ -463,3 +463,27 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
 - Giving up a geas and the magician adept's Magical Power (TODO 396, 397): see `adept-powers.md`. Spell Pool, Drain's Physical test and conjuring read `SR3EActor.skillMagic`, not `magicAttribute`.
 - Not built (TODO 392-395): see their items.
 
+
+### Insect spirits and shamans · *MitS pp.127-137* (TODO 312)
+Table and flesh-form rules `scripts/data/insect-spirits.mjs` (`InsectSpirits`); hive, nest, Queen, free spirits, Mosquito, Mantid
+`scripts/data/insect-hive.mjs` (`InsectHive`); UI `scripts/SR3EInsectHive.js`; summon dialog in `SR3ESpiritSummoning.js`. Tests
+`insect-spirits`, `insect-hive` (23 mutants). TESTING.md §179.
+- **The table** has every row of pp.136-137: workers, soldiers, males, females, **Queens** (Ant, Termite, Wasp, Fly), **Mothers** (Beetle, Cicada,
+  Firefly, Mosquito, Roach), the Firefly's shared Male/Female row and the **female Mantid**. The Body column's second number is stored (`FLESH_BODY_TABLE`)
+  and **not applied** (the maintainer 2026-11-20: the p.128 prose wins; flesh Body follows the host).
+- **Forms:** Queens/Mothers always true-form (p.128, 132); the female Mantid always flesh (p.131), on the host's Attribute + Force with Reaction "normal",
+  movement x4, no Transformation Table, aura masking and the host's memories. `formsAvailable`, `needsInvoking` (Queen, Mother, female Mantid: great-form Invoking, p.128 —
+  warned in the dialog; the existing ✦ Invoke button does the second test).
+- **Drain / time:** a Mother's Drain is worked at Force + 50 % rounded up (`drainForce`; level, Stun/Physical and TN, p.132). Incubation: Force weeks; **10 days** for
+  a Mosquito, a Roach or any Mother (`incubation`). Karma Pool: flesh 1, true 2, **Queen/Mother 4** (`karmaPool(..., { great })`). The spirit is created at once; flags
+  `incubation` / `incubatingUntil` record when the host is done — held back by the GM, not by the system.
+- **Hive and nest limits** (`InsectHive.summonWarnings`, said in the dialog, never refused): before a Queen Potency x 10 true-form workers/soldiers, total Force Magic x Potency x 5, flesh-forms
+  not counted (p.129); with a Queen soldiers ≤ her Force x Charisma, workers ≤ her Force x Willpower x 10, daily points Force + Spirit Energy + Magic + Potency (soldier counts double), 2 Potency
+  per point she asks (p.130); solitary (Magic + Willpower) x Potency without a Mother, a Mother's Force + SE a day, ≤ her Force per spirit, another Mother 2 x Force days (p.132);
+  a Mantid shaman one female and Magic males ("her Magic" read as the shaman's, p.131). `system.insectPotency` (character/npc, Magic tab); Spirit Energy is a spirit flag, set in the hive tool.
+- **The Queen falls** (`SR3EInsectHive.queenFalls`): shaman mundane, Mental Flaws = her SE in points (p.130); each hive spirit rolls the free test (twice Force + SE; good merge Force + SE) and a
+  passing one gets a GM-only button (free: 1D3 powers, SE 1, no summoning, p.132). Nothing is deleted. Also the Mosquito's feeding (Force vs unaugmented Body, a box per net success, p.131) and the
+  Mantid's cycle (Force + SE of males eaten, invest twice that, male 1 / female 2 points per Force, 1 hour per point, 2D6 weeks, p.131).
+- **Powers:** `InsectHive.powerText` states Animal Control, Aura Masking, Compulsion, Share Minds, Skill, Summoning on the card; a **worker's skill** is chosen at the summon and created as a skill item at rating Force.
+- ⚠ **Ruling questions** (built the book-faithful way, flagged): (1) the free test's "twice the Queen's Force plus Spirit Energy" read as twice the SUM; (2) the female Mantid's Karma Pool 4 ("use the Queen rules");
+  (3) "a number of males equal to her Magic" read as the shaman's Magic; (4) male Mantids "always invest as true-forms" applies to the female's investing, not to a shaman's summons; (5) the Body column's second half.

@@ -3,7 +3,8 @@
  *
  * An insect shaman summons spirits that ARE their totem. Sunday scope is the **true-form** spirit that follows "all the
  * standard rules for spirits" (MitS p.128) and is summoned by the ordinary Conjuring procedure (SR3 p.186, MitS p.128,
- * any domain). Not here: flesh-forms (they need a host), Queens/Mothers, the hive and nest limits — TODO 312.
+ * any domain). Flesh-forms, Queens, Mothers and the female Mantid are here too; the hive and nest limits, the Queen's fall, free
+ * insect spirits, the Mosquito's feeding and the Mantid's cycle are in `insect-hive.mjs` (TODO 312).
  *
  * The numbers are the Insect Spirit Table (MitS p.136-137): a row per type and caste, attributes written from Force.
  * Charisma, Intelligence, Willpower and Essence are F on every row; Magic is F, as for every spirit here.
@@ -26,46 +27,61 @@ export const INSECT_TOTEMS = {
 // flesh-form's physical Attributes host-based (soldier host + Force, worker host − 1), which CONFLICTS with a fixed flesh Body — reported to the maintainer.
 // (2) Quickness "(F+q) x m": q is the attribute, m the movement multiplier — confirmed by the maintainer. (3) Reaction column is literal (Fx r) — settled.
 // The whole table is this one block — a correction is one edit. Every stat stays editable on the spirit's sheet.
-const row = (label, b, q, m, s, r, attack, powers) => ({ label, b, q, m, s, r, attack, powers });
+const row = (label, b, q, m, s, r, attack, powers, extra = {}) => ({ label, b, q, m, s, r, attack, powers, ...extra });
 const SMELL = 'Enhanced Senses (Smell)';
 const WEAK = ['Reduced Senses (Sight)', 'Vulnerability (Insecticides)'];
+/** What every Queen and Mother row shares (MitS p.136-137): her own Animal Control, Compulsion, Fear, Materialization, Smell — and Share Minds, except the Beetle Mother's row. */
+const QUEEN_POWERS = (animalControl, shareMinds = true) => [animalControl, 'Compulsion', SMELL, 'Fear', 'Materialization', ...(shareMinds ? ['Share Minds'] : []), 'Summoning'];
 
 /** type → { totem, castes: { casteKey: row } } · the Insect Spirit Table, MitS p.136-137. */
 export const INSECT_TABLE = {
   ant: { totem: 'Ant', castes: {
     soldier: row('Soldier', 1, 4, 4, 4, 2, '(STR)M', [SMELL, 'Materialization', 'Paralyzing Touch', 'Venom']),
     worker:  row('Worker', -2, 0, 3, 2, 1, '(STR)M', [SMELL, 'Materialization', 'Skill']),
+    queen:   row('Queen', 5, 6, 5, 6, 3, '(STR)S', [...QUEEN_POWERS('Animal Control (Ants)'), 'Paralyzing Touch', 'Venom']),
   } },
   termite: { totem: 'Termite', castes: {
     soldier: row('Soldier', 1, 4, 4, 5, 2, '(STR)M', [SMELL, 'Materialization', 'Paralyzing Touch', 'Venom']),
     worker:  row('Worker', -2, 0, 3, 3, 1, '(STR)M', [SMELL, 'Materialization', 'Skill']),
+    queen:   row('Queen', 5, 6, 5, 6, 3, '(STR)S', [...QUEEN_POWERS('Animal Control (Termite)'), 'Paralyzing Touch']),
   } },
   wasp: { totem: 'Wasp', castes: {
     male:   row('Male', 0, 4, 4, 3, 2, '(STR)M', [SMELL, 'Materialization', 'Paralyzing Touch', 'Venom']),
     female: row('Female', 1, 4, 4, 4, 2, '(STR)M', [SMELL, 'Materialization', 'Paralyzing Touch', 'Venom']),
+    queen:  row('Queen', 4, 5, 5, 5, 3, '(STR)S', [...QUEEN_POWERS('Animal Control (Wasp)'), 'Paralyzing Touch', 'Venom']),
   } },
   fly: { totem: 'Fly', castes: {
     male: row('Male', 0, 1, 4, 2, 2, '(STR)M', [SMELL, 'Materialization', 'Pestilence']),
+    queen: row('Queen', 4, 4, 5, 4, 3, '(STR)S', [...QUEEN_POWERS('Animal Control (Fly)'), 'Venom']),
   } },
   beetle: { totem: 'Beetle', castes: {
     male:   row('Male', 3, 1, 4, 6, 2, '(STR)S', [SMELL, 'Materialization']),
     female: row('Female', 2, 2, 3, 2, 2, '(STR)M', [SMELL, 'Materialization']),
+    mother: row('Mother', 2, 2, 4, 4, 3, '(STR)S', [...QUEEN_POWERS('Animal Control (Beetles)', false), 'Paralyzing Touch', 'Venom']),
   } },
   cicada: { totem: 'Cicada', castes: {
     male: row('Male', 2, 1, 4, 3, 1, '(STR)L', [SMELL, 'Materialization']),
+    mother: row('Mother', 3, 2, 4, 2, 2, '(STR)S', [...QUEEN_POWERS('Animal Control (Cicadas)'), 'Venom']),
   } },
   firefly: { totem: 'Firefly', castes: {
-    male: row('Male', 0, 1, 4, 1, 2, '(STR)L', [SMELL, 'Materialization']),
+    male:   row('Male', 0, 1, 4, 1, 2, '(STR)L', [SMELL, 'Materialization']),
+    female: row('Female', 0, 1, 4, 1, 2, '(STR)L', [SMELL, 'Materialization']),   // the table's "Male/Female" row (MitS p.136)
+    mother: row('Mother', 1, 2, 4, 1, 2, '(STR)M', [...QUEEN_POWERS('Animal Control (Firefly)'), 'Venom']),
   } },
   mantid: { totem: 'Mantid', castes: {
     male: row('Male', 2, 5, 4, 3, 3, '(STR)M', [SMELL, 'Venom']),
+    // Always a flesh-form, built on the HOST's Attribute + Force; Reaction "calculated normally" (MitS p.137, footnote). No Materialization, no Venom.
+    female: row('Female', 0, 0, 4, 0, null, '(STR)S', [SMELL, 'Animal Control (Mantids)', 'Compulsion', 'Fear', 'Share Minds', 'Summoning', 'Aura Masking'],
+      { fleshOnly: true, weak: ['Vulnerability (Insecticides)'] }),
   } },
   mosquito: { totem: 'Mosquito', castes: {
     male:   row('Male', 0, 3, 4, 3, 2, '(STR)M', [SMELL, 'Paralyzing Touch']),
     female: row('Female', -1, 3, 4, 2, 2, '(STR)M', [SMELL, 'Paralyzing Touch', 'Pestilence']),
+    mother: row('Mother', 2, 3, 4, 2, 2, '(STR)M', [...QUEEN_POWERS('Animal Control (Mosquito)'), 'Paralyzing Touch', 'Pestilence']),
   } },
   roach: { totem: 'Roach', castes: {
     male: row('Male', 2, 4, 4, 2, 2, '(STR)M', [SMELL, 'Venom']),
+    mother: row('Mother', 3, 3, 4, 1, 2, '(STR)S', [...QUEEN_POWERS('Animal Control (Roach)'), 'Venom']),
   } },
 };
 
@@ -74,6 +90,8 @@ export const FLESH_BODY_TABLE = {
   'ant.soldier': 'F', 'ant.worker': 'F − 3', 'termite.soldier': 'F', 'termite.worker': 'F − 3',
   'wasp.male': 'F − 1', 'wasp.female': 'F − 1', 'fly.male': 'F − 2', 'beetle.male': 'F x 2', 'beetle.female': 'F',
   'cicada.male': 'F − 2', 'firefly.male': 'F − 2', 'mantid.male': 'F + 1', 'mosquito.male': 'F', 'mosquito.female': 'F − 1', 'roach.male': 'F + 1',
+  'ant.queen': 'F', 'termite.queen': 'F', 'wasp.queen': 'F', 'fly.queen': 'F', 'beetle.mother': 'F x 2', 'cicada.mother': 'F', 'firefly.female': 'F − 2',
+  'firefly.mother': 'F', 'mosquito.mother': 'F', 'roach.mother': 'F + 2', 'mantid.female': 'F',
 };
 
 export const InsectSpirits = {
@@ -113,6 +131,8 @@ export const InsectSpirits = {
   stats(type, caste, F) {
     const r = InsectSpirits.entry(type, caste);
     if (!r) return null;
+    // The female Mantid is never a true-form: her numbers need a host (MitS p.131, 137). With none named, a host of 3 stands in — edit the sheet.
+    if (r.fleshOnly) return InsectSpirits.fleshStats(type, caste, F, { body: 3, quickness: 3, strength: 3 });
     const reaction = F * r.r;
     return {
       body: F + r.b, quickness: F + r.q, strength: F + r.s,
@@ -123,7 +143,8 @@ export const InsectSpirits = {
 
   /** Powers shown on the spirit — the row's, then its weaknesses. True-forms also get the standard spirit powers (MitS p.132). */
   powers: (type, caste) => InsectSpirits.entry(type, caste)?.powers ?? [],
-  weaknesses: () => [...WEAK],
+  /** The row's weaknesses (the female Mantid has only the insecticide vulnerability, p.137); no row = the usual two. */
+  weaknesses: (type, caste) => [...(InsectSpirits.entry(type, caste)?.weak ?? WEAK)],
 
   /** Banishing a true-form insect spirit counts its Force doubled — MitS p.128. A flesh-form cannot be banished at all. */
   banishForce: F => F * 2,
@@ -133,10 +154,23 @@ export const InsectSpirits = {
   // A flesh-form is the spirit merged with a host body (usually a metahuman; "in a pinch" an animal or paracritter).
 
   /** Which flesh-form rule a caste follows. Workers have their own; soldiers AND the solitary males/females share one (p.128).
-   *  Queens, Mothers and the female mantid (always a flesh-form, host-based) are not offered yet — TODO 312. */
+   *  Queens and Mothers have none (they always appear true-form, p.128, 132); the female Mantid is a soldier-rule flesh-form (p.131). */
   fleshRule: caste => (caste === 'worker' ? 'worker' : (caste === 'soldier' || caste === 'male' || caste === 'female') ? 'soldier' : null),
   fleshAvailable: (type, caste) => !!InsectSpirits.entry(type, caste) && InsectSpirits.fleshRule(caste) !== null,
-
+  /** Which forms a type + caste may be summoned in: Queens/Mothers true only (p.128, 132); the female Mantid flesh only (p.131). */
+  formsAvailable(type, caste) {
+    const r = InsectSpirits.entry(type, caste);
+    if (!r) return { true: false, flesh: false };
+    return { true: !r.fleshOnly, flesh: InsectSpirits.fleshAvailable(type, caste) };
+  },
+  /** Queens, Mothers and the female Mantid are summoned as great-form spirits: an initiate who knows Invoking (MitS p.128, 131). */
+  needsInvoking(type, caste) {
+    return caste === 'queen' || caste === 'mother' || !!InsectSpirits.entry(type, caste)?.fleshOnly;
+  },
+  isMother: caste => caste === 'mother',
+  isQueenKind: caste => caste === 'queen' || caste === 'mother',
+  /** Does the female Mantid (or a good merge) carry aura masking and the host's memories (p.128, 131)? */
+  hasAuraMasking: (type, caste) => !!InsectSpirits.entry(type, caste)?.fleshOnly,
   /**
    * Attributes of a flesh-form at Force `F` on `host` ({ body, quickness, strength }) — MitS p.128.
    *   worker:  physical = host − 1 each;  soldier / solitary: physical = host + F.  Mental = F; Essence and Magic F as true-form.
@@ -154,21 +188,33 @@ export const InsectSpirits = {
     return {
       body, quickness, strength,
       charisma: F, intelligence: F, willpower: F, essence: F, magic: F,
-      reaction, initiative: reaction + 10, moveMult: 1, attack: r.attack,
+      reaction, initiative: reaction + 10, moveMult: r.fleshOnly ? r.m : 1, attack: r.attack,
     };
   },
 
   /** Powers of a flesh-form: the row's, minus Materialization (already in the flesh). */
   fleshPowers: (type, caste) => InsectSpirits.powers(type, caste).filter(p => p !== 'Materialization'),
   /** Flesh-form workers and soldiers keep Reduced Senses (Sight) but NOT the insecticide vulnerability — MitS p.128. */
-  fleshWeaknesses: () => WEAK.filter(w => !w.startsWith('Vulnerability')),
+  fleshWeaknesses: (type, caste) => (InsectSpirits.entry(type, caste)?.weak ?? WEAK).filter(w => !w.startsWith('Vulnerability')),
 
   /** Karma Pool when summoned: flesh 1, true-form 2, Queen/Mother 4; a good merge is half the host's, rounded up — MitS p.129. */
-  karmaPool: (form, { hostKarmaPool = 0, merge = false } = {}) =>
-    form === 'flesh' ? (merge ? Math.ceil((Number(hostKarmaPool) || 0) / 2) : 1) : 2,
+  karmaPool: (form, { hostKarmaPool = 0, merge = false, great = false } = {}) =>
+    great ? 4 : form === 'flesh' ? (merge ? Math.ceil((Number(hostKarmaPool) || 0) / 2) : 1) : 2,
 
   /** Weeks of incubation in the host = the spirit's Force — MitS p.129. */
   incubationWeeks: F => F,
+
+  /**
+   * How long the host body is incubated before the spirit stands up — MitS p.129 (Force weeks), p.131-132 (Mosquito and Roach
+   * 10 days; a Mother's investiture 10 days). `{ unit: 'weeks'|'days', amount, seconds }`.
+   */
+  incubation(type, caste, F) {
+    const tenDays = type === 'mosquito' || type === 'roach' || caste === 'mother';
+    return tenDays ? { unit: 'days', amount: 10, seconds: 10 * 86400 } : { unit: 'weeks', amount: F, seconds: F * 7 * 86400 };
+  },
+
+  /** The Force the Drain is worked at: a Mother's is raised by half, rounded up (F5 = 8) — MitS p.132. Level, Stun/Physical and TN all read it. */
+  drainForce: (caste, F) => (caste === 'mother' ? F + Math.ceil(F / 2) : F),
 
   /**
    * The transformation Opposed Test — MitS p.129: host Willpower against the spirit's Force. Each side rolls its rating

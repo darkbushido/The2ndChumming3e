@@ -46,6 +46,7 @@ const PROJECTION = { module: '../scripts/data/astral-projection.mjs', klass: 'As
 const DOMAINS = { module: '../scripts/data/spirit-domains.mjs', klass: 'SpiritDomains' };
 const NATURESPIRITS = { module: '../scripts/data/nature-spirits.mjs', klass: 'NatureSpirits' };
 const INSECTSPIRITS = { module: '../scripts/data/insect-spirits.mjs', klass: 'InsectSpirits' };
+const INSECTHIVE = { module: '../scripts/data/insect-hive.mjs', klass: 'InsectHive' };
 const RECSHEET = { module: '../scripts/data/record-sheet.mjs', klass: 'RecordSheet' };
 const BLOODSPIRITS = { module: '../scripts/data/blood-spirits.mjs', klass: 'BloodSpirits' };
 const ARMORART = { module: '../scripts/data/armor-art.mjs', klass: 'ArmorArt' };
@@ -6062,6 +6063,141 @@ export const MUTANTS = [
     ...INSECTSPIRITS, method: 'summonVerdict',
     was:    'the GM was treated as a non-insect shaman and warned on every insect summon',
     impl:   ({ totem = '' } = {}) => ({ offered: false, warn: true, totem }),
+  },
+
+  /* ── Insect shamans, hives, Queens and Mothers (MitS p.127-137) — TODO 312 ───────────────────────────────── */
+  {
+    id:     'insect-hive-before-queen-ignores-magic',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'hiveBeforeQueen',
+    was:    'the pre-Queen Force cap ignored Magic (Magic x Potency x 5 read as Potency x 5), so a strong shaman was warned about spirits the book allows (MitS p.129)',
+    impl:   ({ potency }) => ({ maxSpirits: potency * 10, maxForce: potency * 5 }),
+  },
+  {
+    id:     'insect-hive-counts-flesh-forms',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'counted',
+    was:    'flesh-forms were counted against the pre-Queen limit; the book says they are not (MitS p.129)',
+    impl:   spirits => (spirits ?? []).filter(s => s.caste === 'worker' || s.caste === 'soldier'),
+  },
+  {
+    id:     'insect-hive-queen-points-skip-energy',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'queenDailyPoints',
+    was:    "a Queen's daily points left out her Spirit Energy (MitS p.130)",
+    impl:   ({ queenForce, magic, potency }) => queenForce + magic + potency,
+  },
+  {
+    id:     'insect-hive-soldier-costs-one',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'summonCost',
+    was:    'a soldier cost its Force in daily points, not twice it (MitS p.130)',
+    impl:   (caste, force) => force,
+  },
+  {
+    id:     'insect-hive-caps-swapped',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'hiveCaps',
+    was:    'the hive caps used Willpower for soldiers and Charisma for workers (MitS p.130)',
+    impl:   ({ queenForce, charisma, willpower }) => ({ soldiers: queenForce * willpower, workers: queenForce * charisma * 10 }),
+  },
+  {
+    id:     'insect-hive-good-merge-twice',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'freeTest',
+    was:    "a good merge's free test used the doubled target number too (MitS p.132: Force + Spirit Energy)",
+    impl:   ({ spiritForce, queenForce, queenEnergy = 0 }) => ({ dice: spiritForce, tn: 2 * (queenForce + queenEnergy) }),
+  },
+  {
+    id:     'insect-hive-queen-loss-no-flaws',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'queenLost',
+    was:    "a Queen's death left the shaman with no Mental Flaws (MitS p.130: points equal to her Spirit Energy)",
+    impl:   () => ({ shamanMundane: true, mentalFlawPoints: 0, hiveDestroyed: true }),
+  },
+  {
+    id:     'insect-hive-potency-rounds-up',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'startingPotency',
+    was:    'starting Potency rounded 1D6 / 2 up instead of down (MitS p.128)',
+    impl:   d6 => Math.ceil(d6 / 2),
+  },
+  {
+    id:     'insect-hive-nest-ignores-potency',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'nestWithoutMother',
+    was:    "a solitary shaman's limit without a Mother ignored Potency (MitS p.132: (Magic + Willpower) x Potency)",
+    impl:   ({ magic, willpower }) => magic + willpower,
+  },
+  {
+    id:     'insect-hive-mother-birth-days',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'motherBirth',
+    was:    'another Mother took her Force in days, not twice it (MitS p.132)',
+    impl:   ({ force }) => ({ days: force, force }),
+  },
+  {
+    id:     'insect-hive-mantid-invests-what-she-ate',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'mantidConsume',
+    was:    'the female Mantid could invest only the Force she consumed, not twice it (MitS p.131)',
+    impl:   ({ force, spiritEnergy = 0, males = [] }) => ({ capacity: force + spiritEnergy, consumed: Math.min(force + spiritEnergy, males.reduce((a, b) => a + b, 0)), left: [], hours: 0, invest: Math.min(force + spiritEnergy, males.reduce((a, b) => a + b, 0)) }),
+  },
+  {
+    id:     'insect-hive-mantid-female-costs-one',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'mantidInvestCost',
+    was:    'investing a female Mantid cost 1 point per Force, as a male; it is 2 (MitS p.131)',
+    impl:   (sex, newForce) => newForce,
+  },
+  {
+    id:     'insect-hive-mosquito-uses-force-as-tn',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'mosquitoSuck',
+    was:    "the Mosquito's blood test was Force against a fixed TN 4 instead of the target's unaugmented Body (MitS p.131)",
+    impl:   ({ force }) => ({ dice: force, tn: 4, targetDice: 4, targetTN: 4 }),
+  },
+  {
+    id:     'insect-hive-compulsion-reach',
+    suite:  'insect-hive',
+    ...INSECTHIVE, method: 'compulsionTest',
+    was:    "Compulsion reached a fixed 10 metres rather than the Queen's Force in metres (MitS p.132-133)",
+    impl:   ({ force, willpower }) => ({ dice: force, tn: willpower, targetDice: willpower, targetTN: force, rangeMetres: 10 }),
+  },
+  {
+    id:     'insect-mother-drain-not-raised',
+    suite:  'insect-spirits',
+    ...INSECTSPIRITS, method: 'drainForce',
+    was:    "a Mother's Drain was worked at her plain Force, not Force + 50% rounded up (MitS p.132: F5 = 8)",
+    impl:   (caste, F) => F,
+  },
+  {
+    id:     'insect-incubation-always-weeks',
+    suite:  'insect-spirits',
+    ...INSECTSPIRITS, method: 'incubation',
+    was:    'every insect incubated for Force weeks; a Mosquito, a Roach and a Mother take 10 days (MitS p.131-132)',
+    impl:   (type, caste, F) => ({ unit: 'weeks', amount: F, seconds: F * 7 * 86400 }),
+  },
+  {
+    id:     'insect-female-mantid-true-form',
+    suite:  'insect-spirits',
+    ...INSECTSPIRITS, method: 'formsAvailable',
+    was:    'the female Mantid was offered a true-form and a Queen a flesh-form (MitS p.128, 131: the Mantid is always flesh, a Queen always true)',
+    impl:   () => ({ true: true, flesh: true }),
+  },
+  {
+    id:     'insect-queen-karma-pool',
+    suite:  'insect-spirits',
+    ...INSECTSPIRITS, method: 'karmaPool',
+    was:    "a Queen/Mother started with a Karma Pool of 2, a true-form's; it is 4 (MitS p.129)",
+    impl:   (form, { hostKarmaPool = 0, merge = false } = {}) => (form === 'flesh' ? (merge ? Math.ceil(hostKarmaPool / 2) : 1) : 2),
+  },
+  {
+    id:     'insect-queen-needs-no-invoking',
+    suite:  'insect-spirits',
+    ...INSECTSPIRITS, method: 'needsInvoking',
+    was:    'a Queen was summoned with no mention that great-form Invoking is required (MitS p.128)',
+    impl:   () => false,
   },
 
   /* ── Blood spirits (MitS p.134) — TODO 315 ────────────────────────────────────────────────────────────────── */
