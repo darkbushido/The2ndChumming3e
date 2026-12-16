@@ -9,6 +9,7 @@ import { Rigging } from '../data/rigging.mjs';
 import { AstralPerception } from '../data/astral-perception.mjs';
 import { LaserSight } from '../data/laser-sight.mjs';
 import { Movement } from '../data/movement.mjs';
+import { InvisibilityRules } from '../data/invisibility.mjs';
 import { PrimaryDrone } from '../data/primary-drone.mjs';
 import { VehicleArmor } from '../data/vehicle-armor.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
@@ -1748,7 +1749,7 @@ export class SR3EItem extends Item {
     smoke:        await game.sr3e.SR3EActor.smokeOffer(actor, [targetActor]).catch(() => null),
     distance:     rangeInfo?.distance ?? null,   // the laser sight's 50 m limit (SR3 p.112, TODO 373)
     // The map's vision modes and the light on the target (TODO 325): pre-selections, never forced.
-    sight:        game.sr3e.SR3ESenses?.attackSight?.(actor, targetActor) ?? null,
+    sight:        game.sr3e.SR3ESenses?.attackSight?.(actor, targetActor, this) ?? null,
   }, { timeout: 300_000 });
 
   if (negotiation === null) return null;   // GM cancelled the attack — nothing written
@@ -3378,6 +3379,9 @@ export class SR3EItem extends Item {
     el.querySelectorAll('.sr-gm-mod-sit').forEach(n => {
       state[n.dataset.key] = Math.trunc(Number(n.value) || 0);
     });
+    // Blind Fire's figure can be halved by ultrasound against an invisible target (TODO 357, SR3 p.282) — `sumModifiers` reads it.
+    const bf = el.querySelector('.sr-gm-mod[data-key="blindFire"]');
+    if (bf?.dataset.tn) state.blindFireTN = Number(bf.dataset.tn);
     const cond = el.querySelector('.sr-gm-vis-cond')?.value ?? '';
     const vis  = el.querySelector('.sr-gm-vis-type')?.value ?? 'normal';
     state.visibility = cond ? visibilityModifier(cond, vis) : 0;
@@ -3485,6 +3489,17 @@ export class SR3EItem extends Item {
               </div>
               <div style="font-size:11px;color:var(--sr-muted);margin-left:206px">${row.note}</div>
             </div>`;
+        // Blind Fire against an invisible opponent (TODO 357): a figure per fighter, pre-filled at half value (SR3 p.123)
+        // from what each one's senses can find. Typed, so the GM can change either.
+        case 'blindFire': {
+          const bf = (side, info) => `<label style="display:flex;align-items:center;gap:6px;margin:3px 0;font-size:12px">
+              <span style="min-width:200px">${side}</span>
+              <input type="number" id="gmm-blind-${side === atkName ? 'atk' : 'def'}" value="${info ? InvisibilityRules.meleeBlindFire(info.tn) : 0}" min="0" max="8" style="width:56px"/>
+              <span style="font-size:11px;color:var(--sr-muted)">${info ? 'invisible opponent' : '—'}</span>
+            </label>${info ? `<div style="font-size:10px;color:var(--sr-amber);margin-left:206px;line-height:1.25">${escapeHTML(info.note)}</div>` : ''}`;
+          return `<div style="font-size:11px;color:var(--sr-muted);margin-top:4px">${row.label} — ${row.note}</div>`
+            + bf(atkName, ctx.sight?.invisible) + bf(defName, ctx.sight?.invisibleRev);
+        }
         case 'visibility':
           // Two axes, as in the ranged window: the condition, and which vision is in use.
           // Melee then HALVES the result (rounding down) except in Full Darkness —
@@ -3554,6 +3569,8 @@ export class SR3EItem extends Item {
           visibilityCondition: el.querySelector('#gmm-vis-cond')?.value || '',
           visibilityVisionAtk: el.querySelector('#gmm-vis-type-atk')?.value || 'normal',
           visibilityVisionDef: el.querySelector('#gmm-vis-type-def')?.value || 'normal',
+          blindFireAtk:        parseInt(el.querySelector('#gmm-blind-atk')?.value) || 0,
+          blindFireDef:        parseInt(el.querySelector('#gmm-blind-def')?.value) || 0,
           situational:         parseInt(el.querySelector('#gmm-sit')?.value) || 0,
           situationalSide:     el.querySelector('#gmm-sit-side')?.value || 'atk',
         });
@@ -3632,6 +3649,8 @@ export class SR3EItem extends Item {
     // Declared movement (SR3 p.108, TODO 373) — ticked, the GM free to change it.
     const moving = Movement.attackRows(ctx.attacker?.system?.movementMode, ctx.defender?.system?.movementMode);
     const baseTN  = Number(ctx.baseTN) || 4;
+    // The target under Invisibility / Improved Invisibility, seen through the attacker's senses (TODO 357).
+    const invisible = opts.groups ? null : (ctx.sight?.invisible ?? null);
     // What the attacker's eyes are (TODO 99), and the row pre-selected from them (TODO 36).
     // No attacker resolved → no line and no pre-selection: Normal, as before.
     const vision     = ctx.attacker ? detectVision(ctx.attacker) : null;
@@ -3643,8 +3662,13 @@ export class SR3EItem extends Item {
     // rather than squeezing, and `align-items:start` keeps rows of differing height
     // (the ones carrying notes) top-aligned instead of centred against their neighbour.
     const renderRow = row => {
-      const m = row.key === 'secondFirearm' && secondTN !== row.mod
+      let m = row.key === 'secondFirearm' && secondTN !== row.mod
         ? { ...row, mod: secondTN, note: `${row.note}; Ambidexterity applied (CC p.96)` } : row;
+      // An invisible target (TODO 357, SR3 p.195): Blind Fire is offered from what the attacker's senses can find —
+      // +8, halved by ultrasound, none for technological sight or astral perception. Ticked, never forced.
+      if (row.key === 'blindFire' && invisible) {
+        m = { ...row, mod: invisible.tn, note: escapeHTML(invisible.note) };
+      }
       // Visibility is a two-axis table lookup, not a tick: the GM picks the CONDITION
       // and which vision the attacker is using, and the modifier derives from the
       // Visibility Table. The vision is PRE-SELECTED from the attacker's metatype and
@@ -3695,18 +3719,20 @@ export class SR3EItem extends Item {
       }
 
       const declared = moving[m.key] === true;
-      const pre  = (m.gear && guessed[m.key]) || declared ? 'checked' : '';
+      const unseen   = m.key === 'blindFire' && !!invisible && invisible.tn > 0;
+      const pre  = (m.gear && guessed[m.key]) || declared || unseen ? 'checked' : '';
       const sign = m.mod > 0 ? `+${m.mod}` : `${m.mod}`;
       const hint = m.gear && guessed[m.key]
         ? ' <span style="color:var(--sr-gold);font-size:10px">detected</span>'
-        : declared ? ' <span style="color:var(--sr-gold);font-size:10px">declared</span>' : '';
+        : declared ? ' <span style="color:var(--sr-gold);font-size:10px">declared</span>'
+        : unseen ? ' <span style="color:var(--sr-gold);font-size:10px">invisible target</span>' : '';
       const note = m.note
         ? `<div style="font-size:10px;color:var(--sr-dim);margin-left:22px;line-height:1.25">${m.note}</div>`
         : '';
       const control = m.per
         ? `<input type="number" class="sr-gm-mod-per" data-key="${m.key}" value="0" min="0" max="10" style="width:44px;flex:none"/>
            <span>${m.label} <strong>${sign}</strong> each${hint}</span>`
-        : `<input type="checkbox" class="sr-gm-mod" data-key="${m.key}" ${pre} style="flex:none"/>
+        : `<input type="checkbox" class="sr-gm-mod" data-key="${m.key}" ${pre}${m.key === 'blindFire' ? ` data-tn="${m.mod}"` : ''} style="flex:none"/>
            <span>${m.label} <strong>${sign}</strong>${hint}</span>`;
       return `<div class="sr-gm-modrow" style="break-inside:avoid">
           <label style="display:flex;align-items:center;gap:8px;padding:2px 0">${control}</label>

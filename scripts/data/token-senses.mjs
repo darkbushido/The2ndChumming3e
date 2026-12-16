@@ -8,7 +8,7 @@
  *   (normal +6). So dim light reads as bright, colour is kept, and true darkness stays dark.
  * - **Thermographic** ignores light; ordinary walls block it, and so do walls the GM flags as GLASS — a house
  *   rule, opt-in per wall. The book is silent on glass; p.112 only names Thermal Smoke as a block.
- * - **Ultrasound** (M&M p.20) builds its picture from sound: it ignores light, walls block it by their SOUND
+ * - **Ultrasound** (M&M p.18) builds its picture from sound: it ignores light, walls block it by their SOUND
  *   setting, and an invisibility spell does not hide a target from it (the target shows as an outline,
  *   +4 to act against it — the GM's to apply). **No book gives it a range**; 50 m is a house default,
  *   editable per token. Like sonar it also SHOWS the room — walls and surfaces out to that range, in the dark —
@@ -38,10 +38,14 @@ export const DETECTION = Object.freeze({
   thermo: 'sr3eThermographic',
   ultrasound: 'sr3eUltrasound',
   astral: 'sr3eAstralSight',
+  thermosense: 'sr3eThermosense',
 });
 
-/** House default — M&M p.20 gives ultrasound vision no range (the maintainer, 2026-11-11). Metres. */
+/** House default — M&M p.18 gives ultrasound vision no range (the maintainer, 2026-11-11). Metres. */
 export const ULTRASOUND_RANGE = 50;
+
+/** A Thermosense Organ reaches "within 10 meters" (M&M p.75). Metres. */
+export const THERMOSENSE_RANGE = 10;
 
 /**
  * "Unlimited" range for a detection mode. Foundry v14 stores the range as a REQUIRED FINITE number
@@ -61,7 +65,7 @@ export function finiteRange(r) {
  */
 export const SENSE_TINT = Object.freeze({
   [VISION.thermo]: '#ffe9d8',      // a faint warm cast — the heat shows on the bodies (senseGlow)
-  [VISION.ultrasound]: '#d9d9d9',  // grey, never colour (M&M p.20)
+  [VISION.ultrasound]: '#d9d9d9',  // grey, never colour (M&M p.18)
   [VISION.astral]: '#d6d6e6',      // grey (SR3 p.173)
 });
 
@@ -73,7 +77,7 @@ export const SENSE_TINT = Object.freeze({
  * 0 (`common/documents/token.mjs`, `sight.range` initial 0; `sight.enabled` initial "range > 0"). Astral sight
  * now sees as far as normal sight would (range null = unlimited, the field is nullable), grey.
  * TODO 325 (2026-11-30): thermographic had the same black map — heat needs no light, so it too sees unlimited.
- * Sonar reaches its ultrasound range (M&M p.20). Each takes its pale SENSE_TINT. Leaving puts the token's own back.
+ * Sonar reaches its ultrasound range (M&M p.18). Each takes its pale SENSE_TINT. Leaving puts the token's own back.
  *
  * @param {string} visionMode   the mode being applied
  * @param {{range:number|null, enabled:boolean, color?:string|null}} current  the token's sight now
@@ -103,6 +107,7 @@ const PREFERENCE = ['thermo', 'lowLight', 'ultrasound', 'normal'];
 const LOW = /low[\s-]?light/i;
 const THERMO = /thermograph|thermo\s*vision/i;
 const ULTRA = /ultrasound/i;
+const THERMOSENSE = /thermo[\s-]?sense/i;
 /** Gear that is worn on the eyes — goggles, glasses, contacts, helmets, visors. Detectors and emitters are not. */
 const EYEWEAR = /goggle|glasses|shades|contact|helmet|visor|vision/i;
 
@@ -136,26 +141,32 @@ export function isWornGear(item) {
  *   `modes` are keys of VISION in preference order, always ending with `normal`.
  */
 export function mundaneSenses(actor, vision = {}) {
-  const sources = { lowLight: [], thermo: [], ultrasound: [] };
+  const sources = { lowLight: [], thermo: [], ultrasound: [], thermosense: [], ultrasoundEssence: [] };
   for (const n of vision.natural ?? []) sources[n.column]?.push(n.source ?? `racial (${vision.metatype})`);
   for (const c of vision.cyber ?? []) sources[c.column]?.push(c.source);
 
   // A power shut off by its broken geas grants no sense (MitS p.33).
   for (const i of AdeptGeasa.liveItems(actor?.items, actor?.system?.powerGeasa)) {
     const name = String(i?.name ?? '');
-    if (i?.type === 'cyberware' && ULTRA.test(name)) sources.ultrasound.push(name);
+    if ((i?.type === 'cyberware' || i?.type === 'bioware') && ULTRA.test(name)) {
+      sources.ultrasound.push(name);
+      sources.ultrasoundEssence.push(name);   // bought with Essence — a mana Silence fools it (M&M p.18)
+    }
     // Adept Improved Sense (Imp. Sense: Low-Light Vision / Thermo Vision) — natural to the adept.
     if (i?.type === 'adeptpower' && /sense/i.test(name)) {
       if (LOW.test(name)) sources.lowLight.push(name);
       if (THERMO.test(name)) sources.thermo.push(name);
     }
+    // A Thermosense Organ is a heat sense, not vision (M&M p.75) — it never changes the vision mode.
+    if (i?.type === 'bioware' && THERMOSENSE.test(name)) sources.thermosense.push(name);
     if (i?.type !== 'gear' || !TokenSenses.isWornGear(i) || !TokenSenses.isVisionGear(name)) continue;   // via the object: mutants reach it
     if (LOW.test(name)) sources.lowLight.push(name);
     if (THERMO.test(name)) sources.thermo.push(name);
     if (ULTRA.test(name)) sources.ultrasound.push(name);
   }
   const modes = PREFERENCE.filter(k => k === 'normal' || sources[k]?.length);
-  return { modes, ultrasound: sources.ultrasound.length > 0, sources };
+  return { modes, ultrasound: sources.ultrasound.length > 0, thermosense: sources.thermosense.length > 0,
+    ultrasoundEssence: sources.ultrasoundEssence.length > 0, ultrasoundTech: sources.ultrasound.length > sources.ultrasoundEssence.length, sources };
 }
 
 /**
@@ -184,8 +195,9 @@ export function visionModeFor(modes, astral, chosen = '') {
  * The SR3 detection modes a token should carry: `{ id, enabled, range }` (range in scene units, null =
  * unlimited — written as UNLIMITED). Core modes (lightPerception, basicSight) are left to Foundry.
  */
-export function detectionModesFor({ modes = [], ultrasound = false, astral = '', ultrasoundRange = ULTRASOUND_RANGE, ultrasoundSet = false } = {}) {
+export function detectionModesFor({ modes = [], ultrasound = false, astral = '', ultrasoundRange = ULTRASOUND_RANGE, ultrasoundSet = false, thermosense = false } = {}) {
   const out = [];
+  if (thermosense) out.push({ id: DETECTION.thermosense, enabled: true, range: THERMOSENSE_RANGE });
   if (modes.includes('thermo')) out.push({ id: DETECTION.thermo, enabled: true, range: UNLIMITED });
   // `ultrasoundSet`: the HUD's range field was used — its value then wins over the token's (TODO 347, TESTING §93).
   if (ultrasound) out.push({ id: DETECTION.ultrasound, enabled: true, range: ultrasoundRange, ...(ultrasoundSet ? { force: true } : {}) });
@@ -368,7 +380,7 @@ export const GLOW_COLORS = Object.freeze({
   heat: [1, 0.35, 0.05, 1],      // a warm body under thermographic sight
   awakened: [1, 0.8, 0.2, 1],    // an Awakened aura (SR3 p.172)
   mundane: [0.7, 0.85, 1, 1],    // a living, mundane aura
-  echo: [0.92, 0.92, 0.92, 1],   // a sonar return (M&M p.20)
+  echo: [0.92, 0.92, 0.92, 1],   // a sonar return (M&M p.18)
 });
 
 /**
@@ -402,7 +414,7 @@ export function senseGlow(viewerMode, target = {}, ultrasoundRange = ULTRASOUND_
 
 export const TokenSenses = {
   senseGlow, GLOW_COLORS,
-  VISION, DETECTION, ULTRASOUND_RANGE, FLAG_SCOPE, UNLIMITED, finiteRange, sightRangeUpdate, SENSE_TINT,
+  VISION, DETECTION, ULTRASOUND_RANGE, THERMOSENSE_RANGE, FLAG_SCOPE, UNLIMITED, finiteRange, sightRangeUpdate, SENSE_TINT,
   isVisionGear, isWornGear, mundaneSenses, astralState, visionModeFor, detectionModesFor, detectionUpdate,
   polygonSense, wallBlocks, wardForce, isAstralOnly, auraKind, dualTicked, dualTickUpdate, astralModeFromStatus, tileAura, astralAccess, paletteEntries, paletteClick,
 };

@@ -49,8 +49,8 @@ export async function run(t) {
   // The GM's free situational row lives in CONDITIONS, not Gear. Gear is captioned as
   // things the system inferred from the attacker's kit; a situational modifier is a
   // judgement the GM is making, and putting it there would mislabel it as a guess.
-  t.is('Conditions holds visibility and the GM situational row',
-    keysIn('conditions'), 'situational,visibility');
+  t.is('Conditions holds Blind Fire (TODO 357), visibility and the GM situational row',
+    keysIn('conditions'), 'blindFire,situational,visibility');
   // A second firearm joined in TODO 49 — guessed from the guns the attacker holds ready (p.112).
   t.is('Gear holds the four detectable items',
     keysIn('gear'), 'laserSight,secondFirearm,smartGoggles,smartlink,smartlinkShot');

@@ -109,7 +109,7 @@ import { Barrier } from './data/barrier.mjs';
 import { NpcAmmo } from './data/npc-ammo.mjs';
 import { SR3ESenses } from './SR3ESenses.js';
 import { TokenSenses } from './data/token-senses.mjs';
-import { InvisibilityRules, IMPROVED_INVISIBLE } from './data/invisibility.mjs';
+import { InvisibilityRules, IMPROVED_INVISIBLE, SILENCED, SILENCED_PHYSICAL } from './data/invisibility.mjs';
 
 Hooks.once('init', () => {
   console.log('SR3E | Initialising');
@@ -253,9 +253,13 @@ Hooks.once('init', () => {
     { id: 'sr3e-vr',          name: 'Jacked In (VR)',     img: 'icons/svg/net.svg' },
     // Stunned by a shock weapon (SR3 p.124-125): +2 to all tests. Marked from the result card; counts down in combat.
     { id: 'sr3e-stunned',     name: 'Stunned (shock weapon)', img: 'icons/svg/lightning.svg' },
-    // Improved Invisibility (SR3 p.196): rides WITH core `invisible` (which does the hiding) and marks that cameras
+    // Improved Invisibility (SR3 p.195): rides WITH core `invisible` (which does the hiding) and marks that cameras
     // and other sensors are fooled too. Set by the spell; the GM may tick it by hand (data/invisibility.mjs).
     { id: 'sr3e-improved-invisible', name: 'Improved Invisibility', img: 'icons/svg/invisible.svg' },
+    // Silence (SR3 p.196; M&M p.18): hides its subject from ultrasound. `sr3e-silenced-physical` rides with it for the
+    // physical spell, which fools every ultrasound; alone it is a mana Silence, which fools only Essence-bought ultrasound.
+    { id: 'sr3e-silenced', name: 'Silenced', img: 'icons/svg/silenced.svg' },
+    { id: 'sr3e-silenced-physical', name: 'Silenced (physical spell)', img: 'icons/svg/silenced.svg' },
   );
 
   // Token Status Effects (TODO 247): the GM picks which CORE statuses the Token HUD offers (default: the SR3
@@ -2690,7 +2694,7 @@ Hooks.on('hotbarDrop', (_hotbar, data, slot) => {
 });
 
 /**
- * Invisibility / Improved Invisibility → the core `invisible` status on whoever the spell covers · SR3 p.196,
+ * Invisibility / Improved Invisibility → the core `invisible` status on whoever the spell covers · SR3 p.195,
  * `data/invisibility.mjs`. Re-checks the caster, every name a sustained invisibility covers, and every actor
  * the SYSTEM marked before (flag `invisFromSpell`) — so a dropped spell clears its old target. A status the GM
  * set by hand (no flag) is never removed. Active GM only (called from the updateActor hook).
@@ -2703,7 +2707,22 @@ async function _syncInvisibility(caster) {
     .map(a => ({ name: a.name, sustainedSpells: a.system.sustainedSpells }));
   const names = new Set([caster.name, ...sustainers.flatMap(s => InvisibilityRules.namesTouched(s.sustainedSpells, s.name))]
     .map(n => String(n).toLowerCase()));
+  // Silence (M&M p.18) has its own pair of statuses, re-checked for everyone below.
   for (const a of pool) {
+    const quiet = InvisibilityRules.silenceOn(a.name, sustainers);
+    const hadQuiet = !!a.getFlag(SYS, 'silenceFromSpell');
+    if (quiet || hadQuiet) {
+      if (quiet) {
+        if (!a.statuses?.has(SILENCED)) await a.toggleStatusEffect(SILENCED, { active: true });
+        const phys = quiet === 'physical';
+        if (!!a.statuses?.has(SILENCED_PHYSICAL) !== phys) await a.toggleStatusEffect(SILENCED_PHYSICAL, { active: phys });
+        if (a.getFlag(SYS, 'silenceFromSpell') !== quiet) await a.setFlag(SYS, 'silenceFromSpell', quiet);
+      } else {
+        await a.toggleStatusEffect(SILENCED, { active: false });
+        await a.toggleStatusEffect(SILENCED_PHYSICAL, { active: false });
+        await a.unsetFlag(SYS, 'silenceFromSpell');
+      }
+    }
     const ours = !!a.getFlag(SYS, 'invisFromSpell');
     if (!ours && !names.has(String(a.name).toLowerCase())) continue;
     const kind = InvisibilityRules.invisibilityOn(a.name, sustainers);

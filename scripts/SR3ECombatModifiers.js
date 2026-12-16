@@ -44,7 +44,10 @@ export const SR3E_RANGED_MODIFIERS = [
   { key: 'recoilBF',       label: 'Recoil, burst-fire',            mod: +3,   auto: true, group: 'attacker',   note: 'per burst that Combat Phase' },
   { key: 'recoilFA',       label: 'Recoil, full-auto',             mod: +1,   auto: true, group: 'attacker',   note: 'per round fired that Combat Phase' },
   { key: 'recoilHeavy',    label: 'Recoil, heavy weapon',          mod: null, auto: true, group: 'attacker',   note: '2 × uncompensated recoil' },
-  { key: 'blindFire',      label: 'Blind fire',                    mod: +8,               group: 'conditions' },
+  // SR3 p.111 — an attack through an opaque barrier, indirect fire at an unseen target, or a target the attacker cannot see or
+  // otherwise sense (an invisible one, p.195). Rendered since TODO 357, which pre-ticks it for an invisible target.
+  { key: 'blindFire',      label: 'Blind fire',                    mod: +8,   mvp: true,  group: 'conditions',
+    note: 'p.111 — through an opaque barrier, or a target the attacker cannot see or sense (invisible: p.195)' },
   { key: 'partialCover',   label: 'Partial cover',                 mod: +4,   mvp: true,  group: 'target',     note: 'physical obstruction; smoke/darkness use the Visibility Table' },
   // `value: true` — the state carries the RESOLVED modifier rather than a tick or a
   // count, because the number comes from a two-axis table lookup and not from this row.
@@ -527,6 +530,15 @@ export const GearRules = {
 };
 
 /**
+ * The Blind Fire row's figure · TODO 357. Printed +8 (SR3 p.111); against an invisible target the window offers the figure
+ * the attacker's senses leave (+4 through ultrasound, SR3 p.282 / M&M p.18) and the row carries it as `state.blindFireTN`.
+ * On an object so a mutant can reinstate the full +8.
+ */
+export const BlindFireRow = {
+  figure: (offered, printed) => (Number.isFinite(offered) ? offered : printed),
+};
+
+/**
  * Sum the ticked modifiers.
  *
  * A laser sight ticked with a smartlink-system row counts nothing — only the better one counts (SR3 p.281; the window
@@ -551,7 +563,8 @@ export function sumModifiers(state = {}) {
     if (m.key === 'laserSight' && SMART_ROWS.some(k => state[k])) continue;
     if (SMART_ROWS.includes(m.key) && m !== smartBest) continue;
     // Ambidexterity (CC p.96) can make the second-firearm row worth less than its printed +2 — the caller's figure.
-    const mod = m.key === 'secondFirearm' ? (state.secondFirearmTN ?? m.mod) : m.mod;
+    let mod = m.key === 'secondFirearm' ? (state.secondFirearmTN ?? m.mod) : m.mod;
+    if (m.key === 'blindFire') mod = BlindFireRow.figure(state.blindFireTN, m.mod);
     total += m.per ? m.mod * (Number(v) || 0) : mod;
   }
   return total;
@@ -625,6 +638,13 @@ export const SR3E_MELEE_MODIFIERS = [
     key: 'visibility', label: 'Visibility impaired', kind: 'visibility', group: 'conditions',
     note: 'Visibility Table at HALF value, rounded down \u2014 except Full Darkness',
   },
+  // TODO 357 — SR3 p.195 gives an invisible target the Blind Fire modifier (+8, p.111); melee applies visibility at half value,
+  // rounded down (p.123): +4, or +2 when ultrasound shows the target. Each side's figure lands on THAT fighter's TN, and is
+  // pre-ticked only for the fighter who cannot sense the other. The GM edits both.
+  {
+    key: 'blindFire', label: 'Blind fire — a fighter cannot sense the other', kind: 'blindFire', group: 'conditions',
+    note: 'invisible opponent (p.195), half value (p.123) — one figure per fighter',
+  },
   // WARNING: melee's situational row MUST carry a side. `sumMeleeModifiers` returns a PAIR
   // of deltas and most p.123 rows move both at once in opposite directions, so a bare number
   // has no defined meaning here - it has to say whom it lands on.
@@ -693,6 +713,7 @@ export function meleeModifierGroups() {
  * @param {string} [state.visibilityVisionAtk]  the attacker's vision (TODO 36)
  * @param {string} [state.visibilityVisionDef]  the defender's vision
  * @param {string} [state.visibilityVision]     both, when the per-side keys are absent
+ * @param {number} [state.blindFireAtk]   Blind Fire on the attacker's TN (half value, TODO 357) · `blindFireDef` likewise
  * @returns {{atk:number, def:number}}
  */
 export function sumMeleeModifiers(state = {}) {
@@ -725,6 +746,10 @@ export function sumMeleeModifiers(state = {}) {
     atk += meleeVisibilityModifier(state.visibilityCondition, state.visibilityVisionAtk ?? both);
     def += meleeVisibilityModifier(state.visibilityCondition, state.visibilityVisionDef ?? both);
   }
+
+  // Blind Fire against an invisible opponent, half value (TODO 357): one figure per fighter.
+  atk += Math.trunc(Number(state.blindFireAtk) || 0);
+  def += Math.trunc(Number(state.blindFireDef) || 0);
 
   // The GM's free situational modifier. `situationalSide` is 'atk' | 'def' | 'both';
   // anything else lands on the attacker rather than being dropped, because a number the GM
