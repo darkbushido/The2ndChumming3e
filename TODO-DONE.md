@@ -11340,6 +11340,21 @@ test lists them. Live look: TESTING §123.
 
 **2026-12-08:** all 169 re-rendered to their footprint's shape (9d90fa18); the exemption list is empty.
 
+## 357. ✅ Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number) — **the maintainer, 2026-12-04** — fb955bbe
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+Foundry's core Invisible status hides a token from everyone without a "see invisible" detection mode. SR3's Invisibility
+(mana) fools living sight but not astral perception; Improved Invisibility (physical) also fools technological sensors;
+ultrasound and thermographic interact per spell. Verify each against the PDFs (SR3 spell entries and the Perception rules),
+then make the token-senses detection modes (TODO 299 / `TokenSenses`) see through Invisible exactly as the book says.
+
+**Done (fb955bbe).** Checked against SR3 p.195, p.111, p.282 and M&M p.18, p.75, p.79: living eyes fooled by both spells,
+technological sight sees plain only, ultrasound / astral perception / a Thermosense Organ see both. Thermosense is a new detection
+mode (10 m); Blind Fire is offered in the ranged window for an invisible target (+8, +4 through ultrasound, none for astral or
+technological sight). TESTING §179. Maintainer questions in the worker's report: does Improved Invisibility fool ultrasound
+(M&M p.18 says no); is Blind Fire the melee rule too.
+
 ## 363. The Sling Shot is thrown away when fired (provisional number) — **found in TODO 342** ✅ `2a27e960`
 
 **Group:** 🔴 Confirmed bugs, still open · **Systems:** ranged, gear
