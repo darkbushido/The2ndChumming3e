@@ -10897,6 +10897,36 @@ restricted → SI 2, Availability ≥ 10 (module only; set by hand on the item).
 book 363). Defaults taken where the book is silent, put to the maintainer: Instruction = level capped at 4 (upstream's
 "Inst4Lev7"), and the Spec chip also multiplier 3 (p.95) rather than p.296's skillsoft-specialisation 2. Live: TESTING *Virtual Instructor chips*.
 
+## 312. Insect spirits — what the first cut leaves out (MitS p.127-137) ✅ 8e8390ef — **requested 2026-11-19, provisional**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic
+
+**Done 8e8390ef:** the whole list is built — Queens and Mothers (all nine table rows), the Firefly female, the female Mantid (flesh-only, host-based), Mother Drain +50 %,
+incubation (Force weeks; 10 days for Mosquito, Roach, Mothers), Karma Pool 4, hive/nest limits as dialog warnings, Insect Potency (`system.insectPotency`), Spirit Energy,
+the Queen's fall with free-spirit tests, the Mosquito's feeding and the Mantid's cycle, worker skills, aura masking, a GM button for the host's death. Rules
+`scripts/data/insect-hive.mjs`, UI `scripts/SR3EInsectHive.js`; live steps TESTING.md §179. Ruling questions are listed in `.claude/rules/magic.md` (*Insect spirits and shamans*).
+
+0.9.1 summons **true-form and flesh-form** workers, soldiers, males and females (`scripts/data/insect-spirits.mjs`,
+MitS p.128-129, 136-137) by the ordinary Conjuring Test and Drain; insect totems are on the totem list; the GM, and insect
+shamans, see the types. A flesh-form rolls the host's Willpower against the spirit's Force and reads the Transformation Table
+(p.128); nothing is done to the host — the card says it dies and the GM decides. Left out:
+
+- **The Body pair's meaning is unconfirmed:** the maintainer's tentative reading is *true-form / flesh-form*; but p.128 makes
+  flesh Body host-based and says flesh-forms have **no natural armour** (so true-forms may have it — the second value may
+  be armour after all). Decided 2026-11-20: the prose wins; `FLESH_BODY_TABLE` is stored, unused.
+- **(superseded by the above) Confirm two table cells' meaning** (table re-read against the text-layer PDF 2026-11-20 — every number matches, and
+  Fly/Firefly Quickness is F+1, fixed): the Body column's "/y" half (read as natural armour, **not applied**; flesh-forms
+  have none, p.128) and the Reaction multiplier (stored as the table says, `Fx2`; INIT is Reaction + 10).
+- **Flesh-form leftovers:** Queens/Mothers and the Female Mantid (always a flesh-form, host-based, p.137) are not offered
+  one; no-host-chosen uses host stats 3 (edit the sheet); animal/paracritter hosts read the same Attributes; the spirit is
+  created at once, not after the Force-week incubation; the host actor is not changed or removed.
+- **Queens and Mothers** (p.128, 130-132): initiate with invoking, great-form rules, Mother Drain Force +50 %, 10-day
+  incubation, Spirit Energy, Summoning/Compulsion/Share Minds/Animal Control powers; Female Mantid rules (p.131).
+- **Hive and nest limits** (p.129-132): Potency x 10 spirits, total Force Magic x Potency x 5, Queen's daily Force points.
+- **Incubation** (Force weeks in a host; 10 days for Mosquito/Roach), Karma Pools (true-form 2), the standard spirit
+  powers for true-forms, and the Insect Potency track on the shaman.
+- **Free insect spirits** (p.132) and aura masking for good merges.
+
 ## 314. ✅ One Characters compendium — the example characters merged in, role folders — **DONE 2026-12-04** (c35e2621, live walk)
 
 **Audit 2026-12-02:** Built and shipped in 0.9.1 (ac67afd0, c8deacf8). Live check left: TESTING §99.

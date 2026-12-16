@@ -34,11 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**72 open.** 356 done — see [TODO-DONE.md](TODO-DONE.md).
+**71 open.** 357 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[312](#312) Insect spirits — what the first cut leaves out (MitS p.127-137)<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[413](#413) The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number) |
+| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[357](#357) Invisible against SR3's senses — thermographic, astral, ultrasound (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[413](#413) The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
@@ -202,31 +202,6 @@ nothing adds recoil to Handling or offers the Crash Test. Ledger unit `rules/veh
 Shape: an arc on the fixed mount (forward / back / side); firing a side mount posts the Handling penalty and
 **offers** the Crash Test (offer, never apply). Pure rule in `scripts/data/`, unit test and mutant.
 Related: vehicle-weapon recoil, [#282](#282).
-
-## 312. Insect spirits — what the first cut leaves out (MitS p.127-137) — **requested 2026-11-19, provisional**
-
-**Group:** 📕 Rules not implemented · **Systems:** magic
-
-0.9.1 summons **true-form and flesh-form** workers, soldiers, males and females (`scripts/data/insect-spirits.mjs`,
-MitS p.128-129, 136-137) by the ordinary Conjuring Test and Drain; insect totems are on the totem list; the GM, and insect
-shamans, see the types. A flesh-form rolls the host's Willpower against the spirit's Force and reads the Transformation Table
-(p.128); nothing is done to the host — the card says it dies and the GM decides. Left out:
-
-- **The Body pair's meaning is unconfirmed:** the maintainer's tentative reading is *true-form / flesh-form*; but p.128 makes
-  flesh Body host-based and says flesh-forms have **no natural armour** (so true-forms may have it — the second value may
-  be armour after all). Decided 2026-11-20: the prose wins; `FLESH_BODY_TABLE` is stored, unused.
-- **(superseded by the above) Confirm two table cells' meaning** (table re-read against the text-layer PDF 2026-11-20 — every number matches, and
-  Fly/Firefly Quickness is F+1, fixed): the Body column's "/y" half (read as natural armour, **not applied**; flesh-forms
-  have none, p.128) and the Reaction multiplier (stored as the table says, `Fx2`; INIT is Reaction + 10).
-- **Flesh-form leftovers:** Queens/Mothers and the Female Mantid (always a flesh-form, host-based, p.137) are not offered
-  one; no-host-chosen uses host stats 3 (edit the sheet); animal/paracritter hosts read the same Attributes; the spirit is
-  created at once, not after the Force-week incubation; the host actor is not changed or removed.
-- **Queens and Mothers** (p.128, 130-132): initiate with invoking, great-form rules, Mother Drain Force +50 %, 10-day
-  incubation, Spirit Energy, Summoning/Compulsion/Share Minds/Animal Control powers; Female Mantid rules (p.131).
-- **Hive and nest limits** (p.129-132): Potency x 10 spirits, total Force Magic x Potency x 5, Queen's daily Force points.
-- **Incubation** (Force weeks in a host; 10 days for Mosquito/Roach), Karma Pools (true-form 2), the standard spirit
-  powers for true-forms, and the Insect Potency track on the shaman.
-- **Free insect spirits** (p.132) and aura masking for good merges.
 
 ## 315. Blood spirits — summon them (MitS p.133-134) — **requested 2026-11-20, provisional**
 
