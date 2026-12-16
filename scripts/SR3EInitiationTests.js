@@ -10,7 +10,7 @@
 import { Initiation } from './data/initiation.mjs';
 import { SpellDesign } from './data/spell-design.mjs';
 import { InitiationTests } from './data/initiation-tests.mjs';
-import { Centering, knows } from './data/metamagic.mjs';
+import { Centering, Sacrificing, knows } from './data/metamagic.mjs';
 import { KarmaPool } from './data/karma-uses.mjs';
 import { ItemRating } from './data/item-rating.mjs';
 import { actorRef, actorFrom } from './data/actor-ref.mjs';
@@ -183,6 +183,7 @@ export const SR3EInitiationTests = {
       if (!r.tech) { ui.notifications.warn(`${actor.name} has no technique left to learn.`); return; }
       const warn = InitiationTests.attemptWarning(sys.metamagicAttempts, r.tech, grade);
       if (warn) ui.notifications.warn(`${actor.name}: ${warn}`);
+      if (r.tech === 'sacrificing') for (const w of Sacrificing.learnWarnings({ selfInitiate: true })) ui.notifications.warn(`${actor.name}: ${w}`);
       // The quest is played at the table (MitS p.92): nothing is rolled — the card offers the rating, days and the result.
       const n = (sys.metamagic ?? []).length;
       const card = SR3EInitiationTests.card(actor, { actorId: ctx.actorId, test: 'learn', quest: true, tech: r.tech, known: n, results: [] });
@@ -192,6 +193,8 @@ export const SR3EInitiationTests = {
       if (!r.tech) { ui.notifications.warn(`${actor.name} has no technique left to learn.`); return; }
       const warn = InitiationTests.attemptWarning(sys.metamagicAttempts, r.tech, grade);
       if (warn) ui.notifications.warn(`${actor.name}: ${warn}`);
+      // Sacrificing is taught only by a group that knows it, never to a self-initiate (MitS p.133) — said, never refused.
+      if (r.tech === 'sacrificing') for (const w of Sacrificing.learnWarnings({ selfInitiate: r.teacher === 'spirit', group: r.group })) ui.notifications.warn(`${actor.name}: ${w}`);
       Object.assign(ctx, { tech: r.tech, spirit: r.teacher === 'spirit', rating: r.rating, group: r.teacher !== 'spirit' && r.group, price: Math.max(0, r.price) });
       queue = [{ pool: attr(actor, 'magic'), tn: Math.max(2, Initiation.teachTN(r.rating) + r.mod), label: `📖 Learning ${SR3EInitiationTests.techLabel(r.tech)} — Magic Test` }];
     }

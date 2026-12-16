@@ -64,6 +64,8 @@ import { SR3EFoci } from './SR3EFoci.js';
 import { SR3ERitual } from './SR3ERitual.js';
 import { SR3EConjuring } from './SR3EConjuring.js';
 import { SR3EMetamagic } from './SR3EMetamagic.js';
+import { SR3EAnchoring } from './SR3EAnchoring.js';
+import { SR3EPossession } from './SR3EPossession.js';
 import { SR3ESpellLearning } from './SR3ESpellLearning.js';
 import { SR3EVehicleDesigner } from './SR3EVehicleDesigner.js';
 import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
@@ -176,7 +178,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession };
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
@@ -737,6 +739,7 @@ Hooks.on('preCreateActor', (document) => {
 Hooks.once('ready', () => { SR3EGenericNpc.warm(); });
 // 📅 The clock moved (our tool, core, or a calendar module): relabel the tool, re-render what counts days (TODO 318).
 Hooks.on('updateWorldTime', (worldTime, delta) => { SR3ECalendar.relabel(); SR3ECalendar.onWorldTime(worldTime, delta); });
+Hooks.on('updateWorldTime', () => SR3EPossession.checkClock());   // TODO 393 — a possessor whose hours are up (MitS p.77)
 // 💴 A new character (an archetype, a copy, a blank) tracks the DocWagon / lifestyle gear it carries, paid until
 // today + one period (TODO 190, ruled 2026-12-04). Only the creating client writes; the NullSheen importer adds its
 // items afterwards and calls `trackCarried` itself.
@@ -4234,7 +4237,14 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
 
   // ✦ Quickening paid and ✦ Invoking (MitS pp.75-78, TODO 379) — the actor's own choice.
   [['sr-quicken-pay-btn', 'quickenpay', p => SR3EMetamagic.pay(p)], ['sr-invoke-btn', 'invoke', p => SR3EMetamagic.invoke(p)],
-    ['sr-rebound-btn', 'rebound', p => SR3EMetamagic.rebound(p)]].forEach(([cls, key, run]) => {
+    ['sr-rebound-btn', 'rebound', p => SR3EMetamagic.rebound(p)],
+    // 🫥 Possessing (MitS pp.76-77, TODO 393) — taking the body, leaving it, and the Stun held for the host.
+    ['sr-possess-take-btn', 'possesstake', (p, b) => SR3EPossession.take(p, b)], ['sr-possess-end-btn', 'possessend', p => SR3EPossession.end(p)],
+    ['sr-possess-stun-btn', 'possessstun', p => SR3EPossession.applyStun(p)],
+    // 🩸 Sacrificing (MitS pp.133-134) and 🖋 tattoo quickening (p.78, TODO 394).
+    ['sr-sacrifice-btn', 'sacrifice', p => SR3EMetamagic.sacrificeDrain(p)],
+    ['sr-center-power-btn', 'centerpower', p => SR3EMetamagic.centerPowerDrain(p)], ['sr-power-drain-btn', 'powerdrain', p => SR3EMetamagic.powerDrainNow(p)],
+    ['sr-pierce-btn', 'pierce', () => SR3EMetamagic.openPierce()]].forEach(([cls, key, run]) => {
     html.querySelectorAll(`.${cls}`).forEach((btn, i) => {
       if (!_checkBtn(btn, mid, key, i)) return;
       const pl = _payload(btn);
@@ -4244,7 +4254,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
         event.preventDefault();
         event.stopPropagation();
         if (!_claimBtn(btn, mid, key, i)) return;
-        await run(JSON.parse(btn.dataset.payload));
+        await run(JSON.parse(btn.dataset.payload), btn);
       });
     });
   });
@@ -4311,7 +4321,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'sustain', i)) return;
       const actor = actorFrom(pl?.actorId);
       if (!actor) return;
-      await actor.sustainSpell({ name: pl.name, force: pl.force, spellItemId: pl.spellItemId, target: pl.target });
+      await actor.sustainSpell({ name: pl.name, force: pl.force, spellItemId: pl.spellItemId, target: pl.target, castCentering: pl.castCentering, focus: pl.focus });
       btn.textContent = `🔒 Sustaining ${pl.name}`;
     });
   });

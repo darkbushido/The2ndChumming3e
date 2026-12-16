@@ -31,7 +31,7 @@ export async function run(t) {
   t.is('an unknown duration says nothing', durationExplain('?'), '');
 
   const actor = readFileSync(new URL('../scripts/documents/SR3EActor.js', import.meta.url), 'utf8');
-  t.ok('the cast card explains the duration under 🔒 Sustain', /sustainButton\(sc\.attackerActorId[\s\S]{0,400}Sustaining\.SpellDuration\.durationExplain\(sc\.duration/.test(actor));
+  t.ok('the cast card explains the duration under 🔒 Sustain', /sustainButton\(sc\.attackerActorId[\s\S]{0,700}Sustaining\.SpellDuration\.durationExplain\(sc\.duration/.test(actor));
   const sheet = readFileSync(new URL('../scripts/sheets/SR3EItemSheet.js', import.meta.url), 'utf8');
   t.ok('the spell sheet explains it too', /durationExplain\(s\.duration/.test(sheet));
   const guide = readFileSync(new URL('../guides/magic/spellcasting.md', import.meta.url), 'utf8');

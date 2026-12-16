@@ -47,6 +47,11 @@ export const FOCUS_KINDS = {
                 note: 'Extra Spell Defense dice equal to its Force, never more than your Spell Pool (MitS p.45).' },
   shielding:  { label: 'Shielding Focus',        tests: ['shielding'],                             by: null,       refreshes: true,
                 note: 'As a Spell Defense focus, but the dice are for shielding (MitS p.45).' },
+  // MitS pp.45, 70-73 (TODO 392): an anchor focus stores a spell (`system.anchor`); it adds no dice to any test.
+  anchorexp:  { label: 'Expendable Anchoring Focus', tests: [],                                    by: null,       refreshes: true,
+                note: 'Stores one spell (and a detection-spell trigger) for an initiate who knows Anchoring; used up when turned off (MitS pp.45, 70-73).' },
+  anchorre:   { label: 'Reusable Anchoring Focus',   tests: [],                                    by: null,       refreshes: true,
+                note: 'Stores one spell (and a detection-spell trigger); the spell must be linked again after every use (MitS pp.45, 70-73).' },
   centering:  { label: 'Centering Focus',        tests: ['centering'],                             by: null,       refreshes: true,
                 note: 'Extra Centering dice equal to its Force, never more than your Centering skill; it must be active (MitS p.44).' },
 };
@@ -60,6 +65,9 @@ export const FOCUS_PRICES = {
   power:      { perForce: 105000, avail: '6/72 hrs', index: 2 },
   sustaining: { perForce: 15000,  avail: '2/48 hrs', index: 2 },
   weapon:     { perForce: 90000,  avail: '8/72 hrs', index: 2, base: 100000 },
+  // Anchors: p.169 (Force × 3,000¥ expendable, × 30,000¥ reusable). A BONDED anchor costs more — Anchoring.bondedPrice.
+  anchorexp:  { perForce: 3000,   avail: '4/48 hrs', index: 2 },
+  anchorre:   { perForce: 30000,  avail: '5/48 hrs', index: 2 },
   // MitS gives these foci a Karma bonding cost only — no nuyen price, so `price()` returns null for them.
 };
 
@@ -101,6 +109,7 @@ export const Foci = {
       loss: Math.max(0, int(item.system?.focusForceLoss)),      // Force a spell took off it (p.176, TODO 423)
       hurtAt: int(item.system?.focusHurtAt),                   // the Combat Turn it was last hit
       destroyed: !!item.system?.focusDestroyed,                // Deadly: the enchantment is gone
+      anchor: item.system?.anchor ?? {},                       // an anchoring focus's stored spell (MitS pp.70-73, TODO 392)
     };
   },
 

@@ -118,6 +118,9 @@ export const Initiation = {
     { key: 'quickening', label: 'Quickening', page: 77, needsSorcery: true },
     { key: 'reflecting', label: 'Reflecting', page: 78 },
     { key: 'shielding',  label: 'Shielding',  page: 79, needsSorcery: true },
+    // TODO 394: Tattoo Magic is a separate technique (MitS p.78); Sacrificing needs a group that knows it (pp.133-134).
+    { key: 'tattoo',     label: 'Tattoo quickening', page: 78, needsSorcery: true },
+    { key: 'sacrificing', label: 'Sacrificing', page: 133, groupOnly: true },
   ],
 
   technique(key) { return Initiation.TECHNIQUES.find(t => t.key === key) ?? null; },
