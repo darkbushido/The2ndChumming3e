@@ -99,7 +99,7 @@ export async function run(t) {
   t.ok('the trigger rolls the NOTED dice', /Anchoring\.triggerDice\(a\)/.test(ui));
   t.ok('the owner\'s wounds do not touch the anchor\'s cast', /skipWoundMod: true/.test(ui));
   t.ok('a second failure posts both Drains', /Resist the spell's Drain/.test(ui) && /Resist Linking Drain/.test(ui));
-  t.ok('the Foci block shows the anchor row', /SR3EAnchoring\.rowHtml\(f\)/.test(fociUi));
+  t.ok('the Foci block shows the anchor row', /SR3EAnchoring\.rowHtml\(\{ \.\.\.f, id: f\.itemId \}\)/.test(fociUi));
   t.ok('the sheet wires link, trigger, off and defeat', ['anchorLink', 'anchorTrigger', 'anchorOff', 'anchorDefeated'].every(k => new RegExp(`${k}:\\s+SR3EActorSheet`).test(sheet)));
   t.ok('an anchored cast is offered as already sustained by a focus', /focus: !!sc\.anchor/.test(actor));
   t.ok('Spell Pool is paid on the grant, not the request', /spent < wantPool/.test(ui) && /Math\.min\(out\.castPool, spent\)/.test(ui));
