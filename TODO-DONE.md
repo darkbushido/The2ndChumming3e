@@ -11672,6 +11672,8 @@ Athletics (Running) Quickness bonus (p.108, named in the sheet tooltip only).
 declaration), a spell the GM window did not adjudicate, and the sheet's skill and attribute rolls. 🏃 Sprint (Athletics (Running)) and
 🛑 Intercept (a free TN 4 melee attack, Full Defense offered) are on the Movement box. Dodge Tests are left alone (open ruling). TESTING §184.
 
+**Rulings (the maintainer, 2026-12-17):** ranged dodge takes no movement modifier of its own (the attacker's moving-target +2 covers it); the Sprint boost is stated on its card, not stored.
+
 ## 391. Credstick grades limit what a stick can pay — remainder of #374 (provisional number) ✅ 79a2531b
 
 **Group:** 📕 Rules not implemented · **Systems:** gear
@@ -11682,6 +11684,8 @@ stick carried. Deferred at TODO 374's scoping, 2026-12-12.
 
 **Done 2026-12-17.** `scripts/data/credsticks.mjs`; the 💴 Pay dialog and the paid card warn when a payment is above the best registered stick
 carried (a Certified Credstick or no stick carried: silent). Never refused. TESTING §185.
+
+**Rulings (the maintainer, 2026-12-17):** the warning stays in the purchase flow, silent with no credstick carried or a certified one.
 
 ## 392. ✅ Anchoring and anchor foci — split from 379 (provisional number) — **filed 2026-12-12** — closed by 7125936c
 
