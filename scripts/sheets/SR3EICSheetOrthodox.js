@@ -1,5 +1,6 @@
 import { actorFrom } from '../data/actor-ref.mjs';
 import { OrthodoxTarIC } from '../data/orthodox-tar-ic.mjs';
+import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';   // TODO 403 — the IC icon's monitor
 // SR3E IC Sheet — Orthodox SR3 matrix rules (SR3 Core p.212–223)
 // Registered in place of SR3EICSheet when game setting matrixRuleset === 'orthodox'.
 //
@@ -47,6 +48,8 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
     actions: {
       rollInit:        SR3EICSheetOrthodox._onRollInit,
       rollAttack:      SR3EICSheetOrthodox._onRollAttack,
+      rollManeuver:    SR3EICSheetOrthodox._onRollManeuver,
+      toggleICMatrixCM: SR3EICSheetOrthodox._onToggleMatrixCM,
       openHost:        SR3EICSheetOrthodox._onOpenHost,
       clearHost:       SR3EICSheetOrthodox._onClearHost,
       setHost:         SR3EICSheetOrthodox._onSetHost,
@@ -87,6 +90,7 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
           ${this._buildCoreStats(actor, sys)}
           ${this._buildTarTarget(sys)}
           ${this._buildHostSection(sys)}
+          ${this._buildMonitor(sys)}
           ${this._buildDerivedPanel(sys)}
           ${this._buildRollButtons(sys)}
           ${this._buildTemplateControls(actor, isTemplate, appearsInUI)}
@@ -265,7 +269,34 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
           title="${noHost ? 'Link a host first' : 'Roll IC attack'}">
           ⚔ Roll Attack
         </button>
+        <button type="button" data-action="rollManeuver" ${noHost || !(sys.orthodoxProactive ?? true) ? 'disabled' : ''}
+          style="flex:1;padding:6px;font-size:13px;background:var(--sr-surface);
+                 border:1px solid var(--sr-border);border-radius:4px;cursor:pointer;
+                 color:var(--sr-text);${noHost ? dim : ''}"
+          title="${noHost ? 'Link a host first' : 'Combat maneuver (proactive IC): Evade Detection, Parry Attack, Position Attack — SR3 pp.224-225'}">
+          🎭 Maneuver
+        </button>
       </div>`;
+  }
+
+  /** The IC icon's own Condition Monitor (SR3 p.226, TODO 403): damage from a decker's attack is recorded here. */
+  _buildMonitor(sys) {
+    const cm  = sys.orthodoxMatrixCM?.value ?? 0;
+    const pen = OrthodoxCybercombat.cmPenalty(cm);
+    const boxes = Array.from({ length: 10 }, (_, i) => {
+      const n = i + 1;
+      return `<div class="${n <= cm ? 'wound-box filled' : 'wound-box'}${cm >= 10 && n <= cm ? ' wound-box-dead' : ''}"
+        data-action="toggleICMatrixCM" data-box="${n}" style="cursor:pointer"></div>`;
+    }).join('');
+    return `
+      <section style="padding:8px 10px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:4px;">
+        <div style="font-size:11px;color:var(--sr-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">Matrix Condition Monitor</div>
+        <div class="wound-track"><div class="wound-boxes">${boxes}</div>
+          ${cm >= 10 ? '<span style="color:var(--sr-red);font-size:11px;font-weight:bold;margin-left:8px">💥 CRASHED</span>'
+            : pen ? `<span style="color:var(--sr-amber);font-size:11px;margin-left:8px">+${pen} TN to its tests</span>` : ''}</div>
+        <div style="font-size:11px;color:var(--sr-muted);margin-top:4px">IC has one damage track; its Damage Resistance Test takes no modifier (SR3 p.226).
+          10 boxes crash it. Click a box to fill or clear it.</div>
+      </section>`;
   }
 
   _buildTemplateControls(actor, isTemplate, appearsInUI) {
@@ -305,6 +336,16 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
 
   static async _onRollAttack() {
     await this.actor.rollOrthodoxICAttack();
+  }
+
+  static async _onRollManeuver() {
+    await game.sr3e.SR3EOrthoCyber.maneuver(this.actor);
+  }
+
+  static async _onToggleMatrixCM(_ev, target) {
+    const cur = this.actor.system.orthodoxMatrixCM?.value ?? 0;
+    const box = parseInt(target.dataset.box);
+    await this.actor.update({ 'system.orthodoxMatrixCM.value': Math.max(0, Math.min(10, cur >= box ? box - 1 : box)) });
   }
 
   static async _onSetHost() {

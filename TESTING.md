@@ -5092,3 +5092,26 @@ Setup: two NPCs with firearms (give one a melee weapon too), a PC with a pistol;
 - [ ] Fire a ranged attack at an NPC with **Called Shot → Specific sub-target**, component *their gun*: on a hit the card carries **🔫 GM: damage a weapon…** (the target's soak button stays). As a player the button is disabled. A component *tires* shows no such button. Do the same in melee.
 - [ ] Throw a grenade among two NPCs and a PC: the card has one **🔫 GM** button; its dialog lists each character caught with the Power that reached them, and filling Power follows the pick. Cancel hands the button back.
 - [ ] Roll the called shot with a 6 at TN 7+ and 💥: the offer is still on the final card.
+
+## 188. 💻 Orthodox cybercombat, the icon rules (TODO 403 — SR3 pp.226-227; **full Foundry restart**: the IC data model gained `orthodoxMatrixCM`; reload all clients; world set to *Orthodox*)
+Setup: an Orthodox host (Orange, Security Value 6), a decker with a deck and Attack-S 6, Armor 3, logged on to it; a deployed white or gray IC (a Killer, Rating 5); the GM and the decker's player.
+- [ ] Open the IC's sheet: a **Matrix Condition Monitor** of ten boxes. Click box 3: the badge reads **+2 TN to its tests**; box 1 reads +1, box 6 reads +3, box 10 shows 💥 CRASHED. No dump-shock card appears for the IC.
+- [ ] The decker's ⚔ Cybercombat targeting the IC: roll it. The result card has **💻 Assign N boxes to the IC's Matrix CM**; the GM clicks it and the IC's monitor fills. A player's click is refused (disabled). A Deadly result says it crashes it; clicking it fills 10 and whispers the GM that crashed IC raises the security tally (SR3 p.212).
+- [ ] Fill the IC's monitor to 3 and ⚔ Roll Attack from its sheet: the dialog's attack TN is 2 higher than with an empty monitor. Its Damage Resistance Test (the decker hitting it) has no modifier.
+- [ ] Fill the decker's own Matrix CM to box 3 and open ⚔ Cybercombat, 💻 System Test, 🎭 Maneuver: each TN is +2. The Matrix tab badge reads +2 TN (not MDF's table).
+- [ ] The IC hits the decker for damage (Light/Moderate/Serious): the result card carries **🧠 Willpower (2/3/5) vs overload**. Only the decker (or the GM) can click it; success says nothing happens, failure posts a Light Stun card with a **Fill 1 Stun box** button, which fills one Stun box on click only.
+- [ ] A Deadly result shows no overload test, only "crashes the icon outright … dump shock".
+- [ ] Black IC (Lethal) hitting the decker: no overload button.
+
+## 189. 🎭 Orthodox cybercombat maneuvers and the other offensive utilities (TODO 405 — SR3 pp.221-225; reload all clients; world set to *Orthodox*)
+Setup: as §188, plus a second decker on the same host, Cloak 2 / Lock-On 3 loaded on one decker, and Black Hammer 6, Killjoy 4, Slow 5 on the first.
+- [ ] The decker's Matrix tab has **🎭 Maneuver**; a proactive IC's sheet has one too (disabled for reactive IC). The dialog lists the other icons on the host; the TN fields follow the pick: your TN is *their Sensor − your Cloak*, theirs *your Evasion − their Lock-On* (IC: the host's Security Value), never below 2.
+- [ ] Do **Evade Detection** and win: the card says how many turns (the net), that IC re-detects it in that many turns less 1 per tally point, and offers **Record evading** — clicking it also clears any parry on either icon. Lose or tie: "the maneuver fails". Reactive IC maneuvering warns, not refuses.
+- [ ] **Parry Attack**, win by 2, record it: the next ⚔ attack *against that decker* from the opponent pre-fills **+2 TN** with a "Recorded: …" note; after that attack the flag is gone (open the dialog again: no note). An attack from a third icon does not carry it.
+- [ ] **Position Attack**, win by 1: two buttons (−1 TN, +1 Power) for the winner. Record −1 TN: the winner's next ⚔ attack dialog is 1 lower and then spent. Make the *opposing* icon win: the card's heading says it backfires and the bonus goes to them.
+- [ ] A parry survives the opponent's position attack; either icon's successful evade removes it.
+- [ ] Hacking Pool on a maneuver is capped at Evasion and spent through the pool (check the sheet's pool); the opposing decker's pool field defaults to 0.
+- [ ] ⚔ Cybercombat now lists **other deckers** beside the IC. Attack the second decker with the Attack utility: a card with their Bod / Armor / Hacking Pool corner, TN from the *Intruding* column (editable via the status select). No overload offered.
+- [ ] **Black Hammer** on the second decker: the card adds the ☠ lethal black IC block (their own Body test, Hardening off the Power, jack-out rule). **Killjoy**: the non-lethal block (Willpower, Stun). Pointed at IC instead: a warning, then an ordinary attack.
+- [ ] **Slow** on a proactive IC: a card with both sides' hits; 2 net successes = 1 action lost, text about suppressing (1 Detection Factor). On reactive IC: a warning that it does not work. Slow aimed at a persona: warns and stops.
+- [ ] Each of these costs the decker a **Simple** action in the action ledger (not Complex).

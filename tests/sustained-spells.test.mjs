@@ -132,7 +132,7 @@ export async function run(t) {
   t.ok('contested: both corners', /woundTN\(picked\) \+ SR3EActor\.standingTN\(picked\)/.test(actor)
     && /oppTN:[^\n]*standingTN\(actorFrom\(oppActId\)\)/.test(actor));
   t.ok('Orthodox System Test and attack: the decker', /utilMod \+ SR3EActor\.woundTN\(this\) \+ SR3EActor\.standingTN\(this\)/.test(actor)
-    && /targetTN\(secCode, 'legitimate'\) \+ SR3EActor\.woundTN\(this\) \+ SR3EActor\.standingTN\(this\)/.test(actor));
+    && /const own\s+= SR3EActor\.woundTN\(this\) \+ SR3EActor\.standingTN\(this\) \+ OrthodoxCybercombat\.cmPenalty/.test(actor));
   t.ok('Orthodox IC attack: the icon\'s Damage Resistance takes no spell modifier (p.178)', /defTN\s+= OrthodoxCybercombat\.resistTN\(\{ power: atkPower, armor, hardening \}\)/.test(actor));
   t.ok('knockdown', /kdWound \+ kdGel \+ SR3EActor\.standingTN\(target\)/.test(actor));
   t.ok('MIJI and every EW test — the rigger', /woundTN\(actor\) \+ game\.sr3e\.SR3EActor\.standingTN\(actor\)/.test(miji));

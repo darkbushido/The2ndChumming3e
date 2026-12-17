@@ -48,13 +48,30 @@ Attack utility's level is in its name, IC's is the IC table. Hacking Pool on the
 Armor's 1-point loss (SR3 p.222) is a button. Black IC's test on the decker still starts from the attack's own successes (SR3 p.230).
 ⚠ Defragged's cybercombat is MDF's and shares none of this.
 
+**The icon rules (TODO 403, SR3 pp.226-227).** Every icon has a Condition Monitor and it modifies the icon's own tests: Light +1, Moderate +2,
+Serious +3 (`cmPenalty`, the standard monitor of SR3 p.125 — not MDF's table); it applies to the decker's attack, System Test and maneuvers and to
+IC's attack and maneuvers, never to the Damage Resistance Test. An IC icon's boxes live on `system.orthodoxMatrixCM` (IC data model; the
+decker's result card offers a GM click to assign them; 10 crashes it — no dump shock, but a crashed IC raises the tally, SR3 p.212). **Simsense
+overload**: white or gray IC damaging a persona offers the decker a Willpower Test (2/3/5 by L/M/S, wound modifier, no Hacking Pool); a failure
+offers one Stun box (a Light wound). Deadly crashes the icon and tests nothing; black IC and a decker's own utilities cause none.
+**Orthodox cybercombat attacks and maneuvers are Simple Actions** (SR3 p.224, SR3 p.226): ledger `orthoCybercombat` / `orthoManeuver`, not MDF's Complex.
+
+**Maneuvers and the other offensive utilities (TODO 405, SR3 pp.221-225)** — `data/orthodox-maneuvers.mjs`, Foundry side `scripts/SR3EOrthoCyber.js`.
+Evade Detection / Parry Attack / Position Attack: an Opposed Test, Evasion vs the other icon's Sensor (IC: the host's Security Value); Cloak lowers
+the maneuverer's TN, Lock-On the other's; Hacking Pool may be added. The card OFFERS to record the bonus on the icon
+(`flags.The2ndChumming3e.cyberStance`: parry / position / evading); the next attack's dialog pre-fills it (editable) and spends it. Parry survives the
+opponent's position attack and ends when either icon evades; a position attack that the OPPOSING icon wins gives them the bonus. The decker's ⚔ Cybercombat
+dialog also targets another decker's persona (the icia card, `postOrthoICAttackCard`) and offers **Black Hammer** / **Killjoy** (the decker's own
+lethal / non-lethal black IC, SR3 p.221; level from the IC Damage Table) and **Slow** (proactive IC only: Security Value vs Slow Rating, 1 action per 2 net).
+⚠ The book gives Slow's Opposed Test no target numbers: both sides roll at the attack's Cybercombat TN (a ruling to confirm).
+
 ⚠ **The Orthodox IC-attack dialog configures ONE side** — `rollOrthodoxICAttack` names the decker and sets the
 IC's dice/TN/Power. The decker's Bod, Armor and `sr-icia-def-hp` live in **their** corner; the spend happens in
 `handleOrthodoxICAttackRoll` from what they submitted (`tests/e2e/orthodox-matrix.spec.mjs`).
 
 **Orthodox packs — `sr3e-sr3-odm-cyberdecks` · `sr3e-sr3-odm-programs`**, built by
 `node tools/build-odm-packs.mjs` (`--install` with Foundry closed, then `npm run sync:install -- --force`)
-from ODM-\* rawdata, **core book only**: 8 stock decks (SR3 p.207, p.304) and 22 core utilities (SR3 pp.220-222).
+from ODM-\* rawdata, **core book only**: 8 stock decks (SR3 p.207, SR3 p.304) and 22 core utilities (SR3 pp.220-222).
 Other rawdata rows (`cp`, `cd.130`, `mat`, Erosion variants) stay in rawdata. The tool **refuses to write** if
 a row disagrees with the book; `tests/odm-packs.test.mjs` diffs the packs.
 - ⚠ Tagged `flags.The2ndChumming3e.matrixRuleset: 'orthodox'` (read by `SR3ESourceBooks.rulesetAllows` in

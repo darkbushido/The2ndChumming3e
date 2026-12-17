@@ -61,7 +61,7 @@ export async function run(t) {
   t.ok('…and the opponent\'s corner starts at 4 + theirs', /oppTN:\s+4 \+ SR3EActor\.woundTN\(actorFrom\(oppActId\)\)/.test(actor));
 
   t.ok('Orthodox System Test: the decker\'s wounds in their TN', /deckerTN\s+= Math\.max\(2, subR \+ alertMod - utilMod \+ SR3EActor\.woundTN\(this\)/.test(actor));
-  t.ok('Orthodox attack: the decker\'s wounds in the attack TN', /const tnLegit\s+= OrthodoxCybercombat\.targetTN\(secCode, 'legitimate'\) \+ SR3EActor\.woundTN\(this\)/.test(actor));
+  t.ok('Orthodox attack: the decker\'s wounds in the attack TN', /const own\s+= SR3EActor\.woundTN\(this\) \+ SR3EActor\.standingTN\(this\)/.test(actor) && /tnFor\s+= \(t, status\) => OrthodoxCybercombat\.targetTN\(secCode, status\) \+ own/.test(actor));
 
   t.ok('MIJI: the intruder\'s wounds in the intruder\'s TN', /const intTN = Math\.max\(2, \(defRigger\?\.system\?\.ew\?\.deckRating \?\? 4\) \+ woundTN\(intRigger\)\)/.test(miji));
   t.ok('…the defender\'s in the defender\'s', /: \(intRigger\?\.system\?\.ew\?\.protocolModule \?\? 0\)\) \+ woundTN\(defRigger\)\)/.test(miji));

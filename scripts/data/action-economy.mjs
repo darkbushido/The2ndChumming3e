@@ -42,6 +42,8 @@ export const ACTIONS = {
   commandSpirit:     { cost: 'simple',  label: 'Command a Called Spirit',      page: 'SR3 p.187' },
   useSkill:          { cost: 'complex', label: 'Use Skill',                    page: 'SR3 p.108' },
   matrixAction:      { cost: 'complex', label: 'Matrix Action',                page: 'MDF p.8' },     // "All Matrix actions are Complex actions"
+  orthoCybercombat:  { cost: 'simple',  label: 'Cybercombat Attack',           page: 'SR3 p.226' },   // Orthodox: "All cybercombat attacks are Simple Actions" (TODO 405)
+  orthoManeuver:     { cost: 'simple',  label: 'Combat Maneuver',              page: 'SR3 p.224' },   // Orthodox: "All combat maneuvers are Simple Actions"
   observeInDetail:   { cost: 'simple',  label: 'Observe in Detail',            page: 'SR3 p.106' },
   changePosition:    { cost: 'simple',  label: 'Change Position',              page: 'SR3 p.106' },
   shiftPerception:   { cost: 'simple',  label: 'Shift Perception',             page: 'SR3 p.107' },
