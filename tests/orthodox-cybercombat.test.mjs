@@ -70,7 +70,7 @@ export async function run(t) {
   t.ok('the IC attack rolls no Cybercombat skill to evade', !/cybercombat\/i|items\.find/.test(icia));
   t.ok('…the decker\'s dice are their persona\'s Bod', /const bod\s+= deckerActor\.system\.orthodoxDeck\?\.bod \?\? 0;/.test(icia)
     && /const defSkillDice = bod;/.test(icia));
-  t.ok('…Hardening only for black IC', /const hardening\s+= OrthodoxBlackIC\.kind\(sys\.orthodoxIcType\) \?/.test(icia));
+  t.ok('…Hardening only for black IC', /const hardening\s+= OrthodoxBlackIC\.kind\(icType\) \?/.test(icia));
   t.ok('…with an Armor field in the decker\'s corner', icia.includes('class="sr-icia-def-armor"'));
   const roll = between('static async handleOrthodoxICAttackRoll', 'static _orthoBlackICHtml');
   t.ok('the resist TN is computed from the submitted Armor',
@@ -83,7 +83,7 @@ export async function run(t) {
   t.ok('the Armor button is gated to the decker', /sr-armor-degrade-btn[\s\S]{0,300}_mineId\(pl\.deckerActorId\)/.test(sr3e));
 
   const occ = between('async rollOrthodoxCybercombat()', 'async rollOrthodoxICAttack()');
-  t.ok('the decker\'s attack reads the Legitimate column', /targetTN\(secCode, 'legitimate'\)/.test(occ));
+  t.ok('the decker\'s attack reads the Legitimate column', /targetTN\(secCode, status\)/.test(occ) && /statusOf = t => \(t\.type === 'ic' \? 'legitimate'/.test(occ));
   t.ok('…and takes Power and level from the Attack utility, not MPCP or the IC table',
     occ.includes('OrthodoxCybercombat.offensivePrograms(this.items)') && !/deck\.mccp|_orthoICDmgLevel/.test(occ));
   const occPost = actor.slice(actor.indexOf('static async _postOrthoCCResult'));
