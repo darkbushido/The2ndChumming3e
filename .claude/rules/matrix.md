@@ -240,6 +240,29 @@ Tar Pit: then a **Tar Pit Test** vs MPCP + Hardening — the book names no dice;
 corrupts every copy. The program's `system.tarState` ('crashed'/'corrupted') is set only by the card's button and cleared by ↻ Reload.
 ⚠ Not in `ic-damage.mjs` / `ic-memory.mjs`: those are the MDF stat blocks, and MDF has its own Tar Baby and no Tar Pit.
 
+### Orthodox IC that does not fight like killer IC · TODO 404
+Rules `data/orthodox-ic.mjs` (`OrthodoxIC`), Foundry side `scripts/SR3EOrthoIC.js`; the IC sheet's ⚔ Roll Attack dispatches by type
+(`OrthodoxIC.kind`), and only killer, blaster, sparky and black IC reach the cybercombat attack dialog. Cards announce and offer: a tally, an
+attribute, the MPCP, a trace flag are written only on a click (`sr-orthoic-apply-btn`, the decker's owner or GM; the IC's own tests are GM-only).
+- **Probe** (SR3 p.228, reactive): a Probe Test — Rating vs the decker's Detection Factor ⌈(Masking + Sleaze) ÷ 2⌉ — each System Test; every success
+  goes on the tally. The System Test result whispers the GM a reminder when a probe is deployed on the host.
+- **Scramble** (SR3 p.228, reactive): when a decrypt fails, Rating vs the decker's Computer skill; 1 success destroys the data, none suppresses the code.
+- **Crippler / Ripper** (SR3 p.227, p.229): no damage and no resistance test. A Success Contest, the host's Attack Test (Security Value, Intruding TN +
+  the IC's monitor) vs the decker's attribute at TN = the IC's Rating; the attribute drops 1 per 2 NET successes (1 net does nothing); Armor and Hardening
+  do not help. A crippler stops at 1; a ripper may reach 0 and then tests against the MPCP. Acid Bod · binder Evasion · jammer Sensor · marker Masking
+  (`orthodoxIcAttribute`, or the type's name). The result OFFERS the lower attribute on `orthodoxDeck.<attr>`. Hacking Pool on the attribute test, capped at
+  the attribute dice — a ruling by analogy with the Bod test (maintainer, 2026-12-14); confirm.
+- **MPCP shots** (SR3 pp.228-230): blaster crashing the icon, ripper at 0, sparky crashing the persona, black IC when the decker dies — Rating vs MPCP
+  (sparky MPCP + 2), Hardening raises the TN, Armor none, MPCP −1 per 2 successes. Black IC shoots at DOUBLE its Rating and a destroyed MPCP wipes the
+  download; a decker's own Black Hammer/Killjoy does not (SR3 p.221). Sparky also jolts (Rating)M staged by the test's successes, Hardening off the Power
+  (Stun, resisted with Body as the book's example does — see the report's question).
+- **Black IC keeps the connection** when its icon goes down (SR3 p.230): the crash card says so, the IC's Rating counts +2 (the attack dialog pre-fills it),
+  and dump shock waits for the jack-out. Lethal black IC acts as non-lethal against a cold ASIST (VR-Cold, Matrix p.109).
+- **Trace** (Matrix pp.104-105): a hunt-cycle Attack Test (+1 TN per Redirect Datatrail success); the intruder tests Evasion vs the Rating; 1 net success locks
+  on — location cycle = ⌊(10 + jackpoint Trace Modifier + Carom) ÷ net⌋ turns. The card offers `flags.The2ndChumming3e.traced`: proactive IC then attack at
+  −1 TN and every System Test tally increase carries +1. A new Log On / Log Off clears it.
+- Not built, not on the sheet: Matrix data bomb, Pavlov, scout, cerebropathic and psychotropic IC (Matrix pp.103-108).
+
 ### Matrix generator · TODO 128
 Two GM buttons in the Actors directory — **🎲 Generate Host** and **🎲 Test Scenario** (`scripts/SR3EMatrixGenerator.js`,
 rules in `scripts/data/matrix-generator.mjs`, `tests/matrix-generator*.test.mjs`). A dialog shows rolled, editable numbers with
@@ -251,7 +274,7 @@ scenario spreads them over TS 1… and adds a VR-Hot decker logged in (Defragged
 `orthodoxRunState`). Everything generated carries `flags.The2ndChumming3e.generated`. **Orthodox play hosts** get IC and Trigger Steps from `data/orthodox-sheaf.mjs` (SR3 p.211-212): steps add 1D6 ÷ 2 (rounded up) + Blue +4 / Green +3 /
 Orange +2 / Red +1; no alert runs reactive IC (Probe, Scramble, Tar Baby), passive alert (the 3rd step) proactive white/gray (Crippler, Ripper,
 Blaster, Killer), active alert (the 5th) Killer/Blaster/Sparky. Counts per code and the type lists are a starting point (the book fixes neither);
-IC Rating ramps from Security Value − 2 up to the Security Value (the maintainer, 2026-11-19). The Orthodox IC sheet has no Black type yet.
+IC Rating ramps from Security Value − 2 up to the Security Value (the maintainer, 2026-11-19). Black IC is a type on the sheet (above) but the generator does not place it.
 
 ### Matrix Condition Monitor
 - 10 boxes, click-to-toggle; *"When an icon achieves 10 boxes of Overload Damage, it crashes"* (MDF p.26).

@@ -5115,3 +5115,15 @@ Setup: as §188, plus a second decker on the same host, Cloak 2 / Lock-On 3 load
 - [ ] **Black Hammer** on the second decker: the card adds the ☠ lethal black IC block (their own Body test, Hardening off the Power, jack-out rule). **Killjoy**: the non-lethal block (Willpower, Stun). Pointed at IC instead: a warning, then an ordinary attack.
 - [ ] **Slow** on a proactive IC: a card with both sides' hits; 2 net successes = 1 action lost, text about suppressing (1 Detection Factor). On reactive IC: a warning that it does not work. Slow aimed at a persona: warns and stops.
 - [ ] Each of these costs the decker a **Simple** action in the action ledger (not Complex).
+
+## 190. 🦠 Orthodox IC that does not fight like killer IC (TODO 404 — SR3 pp.227-231, Matrix pp.104-109; **full Foundry restart**: the IC data model gained `orthodoxIcAttribute`; reload all clients; world set to *Orthodox*)
+Setup: an Orthodox host (Red, Security Value 6), one decker logged on with a deck (MPCP 6, Bod 6, Evasion 6, Masking 5, Hardening 2) and a Computer skill, and one deployed IC of each type below, linked to the host.
+- [ ] **Probe:** the IC sheet's ⚔ asks for the decker; TN defaults to their Detection Factor. A System Test by the decker whispers the GM a reminder. The result offers *Raise the security tally to N*; nothing changes until clicked.
+- [ ] **Scramble:** ⚔ rolls its Rating against the decker's Computer; a success says the data is destroyed, none says suppressed. No wounds, no tally.
+- [ ] **Crippler / Marker / Ripper:** the sheet shows *Attacks the icon's:* (a Marker reads Masking). ⚔ shows both sides' dice (Security Value vs the attribute, TN = the IC's Rating), no Damage Resistance Test. 1 net success: no loss; 2: −1 (button *Lower … to N*); the button changes the decker's Matrix tab stat. A crippler stops at 1. A ripper taken to 0 posts **Ripper Test vs MPCP** (a ⏳ step); its result offers *Lower MPCP* by 1 per 2 successes, Hardening raising the TN.
+- [ ] **Blaster / Sparky:** attack as killer IC. Fill the decker's icon (assign boxes to 10): the crash card adds the **Blaster Test** / **Sparky Test** button (GM); the result offers the MPCP loss, and the sparky card adds a **Stun** jolt with a Body resist button.
+- [ ] **Black IC:** the hit card still has the decker's own resist; it now also has *Black IC's parting shot at the MPCP*. Fill the icon: the card reads **Icon Down** and says the connection stays up, with the +2 Rating; the next attack dialog pre-fills Power +2 against that decker. Set the decker to VR-Cold: a lethal hit's resist button turns into the non-lethal one.
+- [ ] A decker's own **Black Hammer** on another decker: no parting-shot button.
+- [ ] **Trace:** ⚔ asks for the jackpoint Trace Modifier and shows Carom from the decker's utilities; an IC win shows the location turns and **Record traced**. After recording: the next proactive IC attack dialog pre-fills −1 TN with "traced"; a System Test that scores tally gains 1 extra; Log Off and Log On clear it.
+- [ ] Killer IC and Tar Baby behave as before.
+
