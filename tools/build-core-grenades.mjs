@@ -42,6 +42,7 @@ import { defaultImage } from '../scripts/data/item-icons.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIR  = join(root, 'packs-src', 'sr3e-sr3-projectiles');
 const AMMO_DIR = join(root, 'packs-src', 'sr3e-sr3-ammunition');
+const CC_AMMO_DIR = join(root, 'packs-src', 'sr3e-cc-ammunition');   // TODO 365: the named rounds, CC p.28
 const CHECK = process.argv.includes('--check');
 
 /** 16 hex chars derived from a string — stable across runs (same function as patch-johnson-stats). */
@@ -246,9 +247,89 @@ function buildRocketDoc(row) {
   return { _key: `!items!${id}`, doc, embedded: {} };
 }
 
+/**
+ * The rounds the Cannon Companion's specialized launchers name — CC p.28, the second table (TODO 365). Printed
+ * rows; `Rocket.fitsLauncher` keeps each to its own launcher (`specialFor`). Legal "1-J" is as printed.
+ *
+ *                       Int  Damage    Blast    Scatter  Weight Availability  Cost    SI
+ *   Arbelast II MAW     NA   15D (HE)  -1/.5m   2D6 + 2  2.5    8/48 hrs      900¥    2
+ *   Ballista MK I       NA   14D (AV)  -7/m     2D6      2.75   12/21 days    1,000¥  4
+ *   Ballista MK II      6    14D (AV)  -7/m     2D6      2.75   14/28 days    2,000¥  4
+ *   Ballista MK III     5    14D (AV)  -7/m     2D6      2.75   18/28 days    2,500¥  4
+ *   Great Dragon ATGM   4    20D (AV)  -5/m     2D6      3      8/48 hrs      1,000¥  2
+ *   M79B1 LAW           NA   12D (HE)  -1/.5m   2D6 + 2  2.5    6/36 hrs      750¥    2
+ *   Vogeljäger Missile  5    14D (AV)  -2/m     2D6      17     18/28 days    5,000¥  4
+ *
+ * ⚠ The Vogeljäger "is less effective against ground-based targets, receiving a +4 target number modifier and
+ * inflicting only 8D damage (AV), reduced by -2 per half meter" — the SAME missile and price, so it ships twice: the
+ * anti-air profile (the printed row) and the ground one. ⚠ The Briefcase Rocket (SotA2064 p.34) "uses the same
+ * statistics as the M79B1 LAW rocket", so that round names both launchers.
+ */
+const NAMED_ROCKET_ROWS = [
+  { name: 'Arbelast II MAW Rocket', warhead: 'he', launcher: 'Arbelast II MAW', damage: '15D', intelligence: null, blast: '-1/.5m', scatterBonus: 2, weight: 2.5, avail: '8/48 hrs', cost: 900, index: '2',
+    note: 'A heavier rocket and warhead than the LAW\'s, treated as a high-explosive rocket (CC p.28).' },
+  { name: 'Ballista Mk I Rocket', warhead: 'av', launcher: 'Ballista Mis. Launcher', damage: '14D', intelligence: null, blast: '-7/m', weight: 2.75, avail: '12/21 days', cost: 1000, index: '4',
+    note: 'An armor-piercing rocket for the Ballista, fired direct or indirect (CC p.28).' },
+  { name: 'Ballista Mk II Missile', warhead: 'av', launcher: 'Ballista Mis. Launcher', damage: '14D', intelligence: 6, blast: '-7/m', weight: 2.75, avail: '14/28 days', cost: 2000, index: '4',
+    note: 'An armor-piercing, semi-smart missile for the Ballista, direct fire only (CC p.28).' },
+  { name: 'Ballista Mk III Missile', warhead: 'av', launcher: 'Ballista Mis. Launcher', damage: '14D', intelligence: 5, blast: '-7/m', weight: 2.75, avail: '18/28 days', cost: 2500, index: '4', designator: true,
+    note: 'An armor-piercing, laser-tracking missile for the Ballista, direct or indirect. It must be directed by a laser, microwave or radar designator — choose which when buying it (CC p.28).' },
+  { name: 'Great Dragon ATGM Missile', warhead: 'av', launcher: 'Great Dragon ATGM', damage: '20D', intelligence: 4, blast: '-5/m', weight: 3, avail: '8/48 hrs', cost: 1000, index: '2',
+    note: 'An anti-tank guided missile (CC p.28).' },
+  { name: 'M79B1 LAW Rocket', warhead: 'he', launcher: 'M79B1 LAW, Briefcase Rocket', damage: '12D', intelligence: null, blast: '-1/.5m', scatterBonus: 2, weight: 2.5, avail: '6/36 hrs', cost: 750, index: '2',
+    note: 'The light anti-armor rocket, considered high-explosive (CC p.28). The Briefcase Rocket\'s round uses these statistics (SotA2064 p.34).' },
+  { name: 'Vogeljager Missile (anti-air)', warhead: 'av', launcher: 'Vogeljager Man Portable', damage: '14D', intelligence: 5, blast: '-2/m', weight: 17, avail: '18/28 days', cost: 5000, index: '4',
+    note: 'Extremely effective against airborne targets (CC p.28). Against a target on the ground use the ground profile of this missile.' },
+  { name: 'Vogeljager Missile (ground target)', warhead: 'av', launcher: 'Vogeljager Man Portable', damage: '8D', intelligence: 5, blast: '-2/.5m', targetMod: 4, weight: 17, avail: '18/28 days', cost: 5000, index: '4',
+    note: 'The Vogeljager Missile fired at a target on the ground: +4 to the target number, only 8D (AV), reduced by 2 per half metre (CC p.28). The same missile and price as the anti-air profile — load whichever the shot needs.' },
+];
+
+function buildNamedRocketDoc(row) {
+  const id = idFor(`sr3e-cc-ammunition|named-rocket|${row.name}`);
+  const guided = row.intelligence > 0;
+  const kind = row.warhead === 'av' ? 'anti-vehicular (AV): divide all Barrier Ratings and vehicle armor by 2 (CC p.28)' : 'high-explosive (CC p.28)';
+  const notes = `<p>${row.note}</p><p>Fits only ${row.launcher.split(', ').join(' and ')} (CC p.28: a specialized launcher takes no other round). ${kind[0].toUpperCase()}${kind.slice(1)}.</p>`
+    + (guided ? `<p>A guided missile, Intelligence ${row.intelligence}: that many extra dice while its targeting circuits are used, and that many metres off the scatter (SR3 p.120).</p>` : '')
+    + `<p>CC p.28: ${row.damage}, Blast ${row.blast.replace('-', '–')}, scatter 2D6${row.scatterBonus ? ` + ${row.scatterBonus}` : ''} m less 1 m per success (SR3 p.120). Legality 1-J.</p>`;
+  const doc = {
+    _id: id,
+    name: row.name,
+    type: 'ammunition',
+    system: {
+      damage: row.damage,
+      ammoType: row.warhead === 'av' ? 'antiVehicle' : 'regular',
+      loadMechanism: 'b',
+      countedIn: 'rounds',
+      gunClass: 'MisLn',
+      forWeapon: '',
+      specialFor: row.launcher,
+      rounds: 1,
+      reloads: 0,
+      roundsPerReload: 0,
+      weight: row.weight,
+      availability: row.avail,
+      cost: row.cost,
+      streetIndex: row.index,
+      legality: '1-J',
+      bookPage: 'cc.28',
+      notes,
+      blast: row.blast,
+      ...(guided ? { intelligence: row.intelligence } : {}),
+      ...(row.scatterBonus ? { scatterBonus: row.scatterBonus } : {}),
+      ...(row.targetMod ? { targetMod: row.targetMod } : {}),
+      ...(row.designator ? { designator: true } : {}),
+    },
+    effects: [],
+    flags: { The2ndChumming3e: { generatedBy: 'build-core-grenades' } },
+  };
+  doc.img = defaultImage(doc);
+  return { _key: `!items!${id}`, doc, embedded: {} };
+}
+
 /** The pieces, on an object so a test (and a mutant) can reach them. */
 export const CoreGrenades = {
-  ROWS, ROCKET_ROWS, hasMini, fileNameFor,
+  ROWS, ROCKET_ROWS, NAMED_ROCKET_ROWS, hasMini, fileNameFor,
+  buildNamedRocketDoc: (...a) => { const d = buildNamedRocketDoc(...a); fillWeapon(d.doc); return d; },
   buildRocketDoc: (...a) => { const d = buildRocketDoc(...a); fillWeapon(d.doc); return d; },
   buildDoc: (...a) => { const d = buildDoc(...a); fillWeapon(d.doc); return d; },
   buildMiniDoc: (...a) => { const d = buildMiniDoc(...a); fillWeapon(d.doc); return d; },
@@ -260,6 +341,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     [DIR,      files(CoreGrenades.ROWS.map(CoreGrenades.buildDoc))],
     [AMMO_DIR, files([...CoreGrenades.ROWS.filter(CoreGrenades.hasMini).map(CoreGrenades.buildMiniDoc),
                       ...CoreGrenades.ROCKET_ROWS.map(CoreGrenades.buildRocketDoc)])],
+    [CC_AMMO_DIR, files(CoreGrenades.NAMED_ROCKET_ROWS.map(CoreGrenades.buildNamedRocketDoc))],
   ];
   let dirty = 0;
   for (const [dir, want] of packs) {

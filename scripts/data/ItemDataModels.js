@@ -267,6 +267,14 @@ export class AmmunitionData extends foundry.abstract.TypeDataModel {
       flechette:      new BooleanField({ initial: false }),
       // A missile's Intelligence (SR3 p.120, p.281); null = an unguided rocket, or not a missile (TODO 233).
       intelligence:   new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
+      // TODO 365 — the named rounds of the Cannon Companion's and SOTA 2064's launchers (CC p.28, SotA2064 p.34).
+      // `specialFor`: the launcher(s) this round alone fits (blank = a generic round); `scatterBonus`: metres added to
+      // the 2D6 scatter; `targetMod`: added to the attack's TN (the Vogeljager against the ground); `designator`:
+      // a missile that must be directed by a laser, microwave or radar designator.
+      specialFor:     new StringField({ initial: '' }),
+      scatterBonus:   new NumberField({ integer: true, initial: 0, min: 0 }),
+      targetMod:      new NumberField({ integer: true, initial: 0 }),
+      designator:     new BooleanField({ initial: false }),
       areaRadius:     new NumberField({ nullable: true, initial: null, min: 0 }),
       areaEffect:     new StringField({ initial: '' }),
       reloads:        new NumberField({ integer: true, initial: 0, min: 0 }),
