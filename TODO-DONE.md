@@ -8446,7 +8446,7 @@ limited spells (#223), willing targets (#191), touch-range spells, the missing s
 tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality Codes, Concealability searches,
 rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
 time [#229](#229), detection range [#230](#230), Magic Loss [#236](#236), spells on vehicles [#238](#238), chunky-salsa
-walls [#204](TODO.md#204)/[#209](TODO.md#209). **Still open, split by area:** [#369](#369) foci and conjuring, [#370](#370)
+walls [#204](TODO.md#204)/[#209](#209). **Still open, split by area:** [#369](#369) foci and conjuring, [#370](#370)
 spellcasting, [#371](#371) astral and nature spirits, [#372](#372) Matrix, [#373](#373) combat, [#374](#374) street.
 Source list: `audit/rules-check-0.6.1.md`.
 
@@ -8903,6 +8903,56 @@ Order the 🩹 Healing patient list with the player characters at the top
 HOSTILE). Every actor stays in the list; this only changes the order. Pairs with [#207](#207)
 (downed NPCs can't be healed). This is a request, so it is a feature and goes on a branch, separate
 from #207's fix.
+
+## 209. ✅ Barrier Ratings on map walls, and blasts that open ½-metre holes — 3ecbe527 — **requested 2026-10-11**
+
+**Group:** 📕 Rules not implemented · **Systems:** ranged, damage
+
+Map walls stop a grenade today (`SR3EActor._wallBetween`, TODO 149), but they have no Barrier
+Rating. The 🧱 "wall fell" dialog asks the GM for one each time, and nothing changes the wall
+afterwards. Wanted:
+
+- **A Barrier Rating per wall.** Store it in a system flag on the WallDocument
+  (`flags.The2ndChumming3e.barrierRating`, plus the material), with a field added to Foundry's wall
+  config dialog through its render hook. Add a bulk set: select walls, pick a material from the
+  Barrier Rating Table (SR3 p.124, `SR3E.barrierRatings`). Add a scene default for walls nobody set.
+- **Read it, don't ask.** The 🧱 "wall fell" dialog (`handleBlastWallFell`) and Chunky Salsa
+  ([#204](TODO.md#204)) take the rating from the wall that blocked the blast. It stays editable in the
+  dialog.
+- **Apply the Barrier Effect Table (SR3 p.124) to the wall, by GM click.** Offer, never apply: the
+  card offers the result and the GM clicks.
+  - Power ≥ ½ the rating: the wall is damaged. Write rating − 1 back to the wall.
+  - Power > the rating: for every increment of ½ the rating by which Power exceeds it, open a
+    **½-metre hole** and reduce the rating by 1. Make the hole by **splitting the wall segment**
+    around the impact point (the collision point `_wallBetween` returns) into two walls with a
+    gap. Don't delete or disable the whole wall. Several increments widen the one hole.
+  - Make it reversible: record the original segment on the new walls' flags so the GM can restore it.
+- Wall writes are GM-only; the 🧱 button already is.
+- Put the pure parts in `scripts/data/`: the effect-table outcome (holes, new rating), and the
+  segment split (impact point, hole width in scene units, clamping at the wall's ends, a wall
+  shorter than the hole). Unit-test them and add mutants; the live split goes in a Foundry
+  checklist step.
+- **Ask the maintainer:** whether doors and windows take a rating; what happens when the hole
+  reaches a wall's end or a wall is shorter than ½ m; and whether a hole lets later blasts and
+  line of sight through (it should, as walls are just gone there).
+
+Related: [#204](TODO.md#204) (Chunky Salsa reads map walls) and "chunky-salsa wall strength" in
+[#176](#176). This is a feature, so it goes on a branch.
+
+**Shooting a barrier — added 2026-10-18 from the 0.7.0 rules check** (`rules/weapons.md#94`, `#95`, `#97`).
+The weapon flow has no barrier target at all; the only barrier code is the GM's 🧱 Barrier Damage calculator
+(`_openBarrierDamageCalculator`, `sr3e.js`) and the grenade wall button. When a gun can target a barrier, the
+ammunition rules apply (SR3 p.116): **APDS** halves the Barrier Rating; **explosive / EX-explosive** make the
+attack TN twice the Barrier Rating and the barrier takes damage as at half its rating; **flechette** doubles
+the Barrier Rating.
+
+**Built (3ecbe527).** Rating/material/door flags on the wall (wall config + 🧱 Wall Barriers bulk tool + scene default); the
+"wall fell" dialog and Barrier Damage tool read them; the Effect Table's answer is a GM button that splits the wall and records the
+original (↩ restore); APDS / flechette / explosive and firing-through in the Barrier Damage tool (`scripts/data/wall-barrier.mjs`,
+TESTING 194). Rulings taken, for the maintainer to confirm: a door takes its rating from its material (security ×2) and is set open at
+½ / 0 (SR3 p.125); a hole that runs past a wall's end is clamped to leave one stub; a wall shorter than the hole is kept but stops
+blocking (so restore can bring it back); a hole is just gone wall, so later blasts and line of sight pass. Chunky Salsa does not read map
+walls yet (that is [#204](TODO.md#204)); it will take the rating from `SR3EWallBarrier.rating` when it does.
 
 ## 210. ✅ Throwing a grenade asks for the firearms skill — **reported in play, 2026-10-11** · fixed `3d218466`
 
@@ -9920,7 +9970,7 @@ ceil(Intelligence ÷ 2) at once, Level 2/3 contacts +1/+2 dice.
 - `scripts/data/legwork.mjs` — fee, TNs, level dice, searches, Etiquette dice and specialisation, revealed tiers,
   a table's TN. Pure. `tests/legwork.test.mjs`; 4 mutants.
 - `scripts/SR3ELegwork.js` — 🔎 Legwork on the Rollable Tables tab (GM only): runner, contact, mode, specialisation,
-  Level (the GM's pick — [#269](TODO.md#269)), TN, rushed, success table, the contact's Charisma / Intelligence from its NPC
+  Level (the GM's pick — [#269](#269)), TN, rushed, success table, the contact's Charisma / Intelligence from its NPC
   or archetype. Rolls through `rollThen` → `FOLLOW_UPS.legwork`; the card (GM-only by default) shows the successes,
   every table row reached, the fee and the 2D6 hours.
 - `sr3e-legwork-tables` — a RollTable pack (GM Only folder) with a template success table, rows 1 / 2 / 3+; the TN
@@ -9929,6 +9979,35 @@ ceil(Intelligence ÷ 2) at once, Level 2/3 contacts +1/+2 dice.
 - Guide: `guides/street/contacts.md`, *Legwork in The 2nd Chumming*.
 - Live check: TESTING.md §108 — walked 2026-12-02 on main f94d4d90 by the coordinator; two lines not walked (no Etiquette specialisation in the test world; the NPC fill).
 - **Rules re-verified against the PDF 2026-12-02** (SR3 p.253 test, TN 4, cumulative tiers; p.254 fee — optional, GM may set it —, ear to the ground +2 TN / 2D6 h, rushed meet +2 TN on the info test, Matrix: Etiquette (Matrix), no Hacking Pool, 2D6 h, ceil(Int ÷ 2) searches; p.256 Level 2/3 +1/+2 dice). All match the code. The book lets a decker trade successes for search time at no stated rate — GM call, the card shows base time.
+
+## 269. ✅ Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection — 1a0236ed — **requested 2026-10-25**
+
+**Group:** 📕 Rules not implemented · **Systems:** karma
+
+Found building [#268](#268)'s Legwork tool. SR3 rates a contact by **Level** — 1 standard contact, 2 buddy, 3 friend
+for life *(SR3 p.255-256)* — and the level is what the rules read: Level 2 gives the runner **+1 die** on Etiquette
+Tests for information, Level 3 **+2** *(p.256)*, and the Opposed Intelligence (6) / Willpower (5) / Willpower (6)
+Tests for what the contact remembers or refuses to tell about the runner are by level too. The system's `contact`
+item stores **Loyalty and Connection, 1-6** (`ContactData`), which are not SR3 fields at all — there is no Level
+anywhere. To settle with the maintainer:
+- **How Level relates to Loyalty / Connection** — a stored Level field, a Level derived from Loyalty, or Loyalty and
+  Connection retired (a migration for existing contacts either way).
+- **Which rating drives the bonus dice.** The book has one number (Level); Loyalty is the obvious analogue, but
+  Connection (how much the contact can find out) is a different question the book answers with the contact's
+  archetype and the GM's judgement *(p.255, Appropriate Contact Restrictions)*.
+- **Not every contact is an actor.** Most are bare items with no stats; only those linked to a Little Black Book
+  archetype (`archetypeUuid`, [#83](TODO.md#83)) or met as an NPC (`npcUuid`, [#262](TODO.md#262)) have Charisma,
+  Intelligence and Etiquette. The legwork fee *(C × I × 50 ÷ successes, p.254)* and the contact's own
+  ear-to-the-ground Etiquette Test need them — so the GM types them for a bare contact. Whether contacts should
+  always carry (or point at) stats may need to change.
+
+⚠ **The stopgap until then:** the Legwork dialog lets the GM pick the Level (1/2/3), defaulted from Loyalty capped at
+3 (`Legwork.levelFromLoyalty`, `scripts/data/legwork.mjs`) — the maintainer's call, 2026-10-25.
+
+**Built (1a0236ed).** `system.level` (1-3) replaces Loyalty and Connection (`scripts/data/contacts.mjs`, migration 0.10.0, TESTING 193);
+Level 2/3 give +1/+2 Etiquette dice and the card names the opposed Intelligence (6) / Willpower (5) / Willpower (6) test; a bare contact
+carries its own Charisma, Intelligence and Etiquette. Connection was dropped (the book has no such number; what a contact can find out is
+its archetype and the GM's judgement, SR3 p.255).
 
 ## 270. ✅ NPCs start with loaded guns and 3–6 reloads when ammunition is tracked — **requested in play, 2026-10-25** — closed in ceddd694
 

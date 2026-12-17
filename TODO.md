@@ -34,11 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**60 open.** 370 done — see [TODO-DONE.md](TODO-DONE.md).
+**58 open.** 372 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[232](#232) The Karma award table<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number) |
+| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[232](#232) The Karma award table<br>[239](#239) Shock Glove charges<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox<br>[430](#430) Matrix-book IC types the sheet has no type for — data bomb, Pavlov, scout, cerebropathic, psychotropic |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279))<br>[429](#429) 🎨 Walk/run ruler — colour the drag ruler by the token's movement rates |
@@ -60,48 +60,6 @@ roll gives a healing time and the wound can be lowered straight away. Handy, but
 to say *"this is the result, and it lands when that much time has gone by"* — the heal is pending
 until time passes. Pairs with [#190](TODO-DONE.md#190) (a month going by). This is a feature, so it goes on a branch.
 
-## 209. Barrier Ratings on map walls, and blasts that open ½-metre holes — **requested 2026-10-11**
-
-**Group:** 📕 Rules not implemented · **Systems:** ranged, damage
-
-Map walls stop a grenade today (`SR3EActor._wallBetween`, TODO 149), but they have no Barrier
-Rating. The 🧱 "wall fell" dialog asks the GM for one each time, and nothing changes the wall
-afterwards. Wanted:
-
-- **A Barrier Rating per wall.** Store it in a system flag on the WallDocument
-  (`flags.The2ndChumming3e.barrierRating`, plus the material), with a field added to Foundry's wall
-  config dialog through its render hook. Add a bulk set: select walls, pick a material from the
-  Barrier Rating Table (SR3 p.124, `SR3E.barrierRatings`). Add a scene default for walls nobody set.
-- **Read it, don't ask.** The 🧱 "wall fell" dialog (`handleBlastWallFell`) and Chunky Salsa
-  ([#204](#204)) take the rating from the wall that blocked the blast. It stays editable in the
-  dialog.
-- **Apply the Barrier Effect Table (SR3 p.124) to the wall, by GM click.** Offer, never apply: the
-  card offers the result and the GM clicks.
-  - Power ≥ ½ the rating: the wall is damaged. Write rating − 1 back to the wall.
-  - Power > the rating: for every increment of ½ the rating by which Power exceeds it, open a
-    **½-metre hole** and reduce the rating by 1. Make the hole by **splitting the wall segment**
-    around the impact point (the collision point `_wallBetween` returns) into two walls with a
-    gap. Don't delete or disable the whole wall. Several increments widen the one hole.
-  - Make it reversible: record the original segment on the new walls' flags so the GM can restore it.
-- Wall writes are GM-only; the 🧱 button already is.
-- Put the pure parts in `scripts/data/`: the effect-table outcome (holes, new rating), and the
-  segment split (impact point, hole width in scene units, clamping at the wall's ends, a wall
-  shorter than the hole). Unit-test them and add mutants; the live split goes in a Foundry
-  checklist step.
-- **Ask the maintainer:** whether doors and windows take a rating; what happens when the hole
-  reaches a wall's end or a wall is shorter than ½ m; and whether a hole lets later blasts and
-  line of sight through (it should, as walls are just gone there).
-
-Related: [#204](#204) (Chunky Salsa reads map walls) and "chunky-salsa wall strength" in
-[#176](TODO-DONE.md#176). This is a feature, so it goes on a branch.
-
-**Shooting a barrier — added 2026-10-18 from the 0.7.0 rules check** (`rules/weapons.md#94`, `#95`, `#97`).
-The weapon flow has no barrier target at all; the only barrier code is the GM's 🧱 Barrier Damage calculator
-(`_openBarrierDamageCalculator`, `sr3e.js`) and the grenade wall button. When a gun can target a barrier, the
-ammunition rules apply (SR3 p.116): **APDS** halves the Barrier Rating; **explosive / EX-explosive** make the
-attack TN twice the Barrier Rating and the barrier takes damage as at half its rating; **flechette** doubles
-the Barrier Rating.
-
 ## 232. The Karma award table — **found in the 0.7.0 rules check, 2026-10-18**
 
 **Group:** 📕 Rules not implemented · **Systems:** karma
@@ -121,30 +79,6 @@ actions (p.248, `#74`).
 **SR3 p.276:** the glove *"can be discharged 8 times"* and then recharges for an hour; the M&M Shock Hand recharges
 after 12 uses (M&M p.42). The stun and the extra 7S Stun are in (0.7.0); the charges are only stated (rules check
 `rules/weapons.md#143`). Wanted: a charge count on the item that a hit spends, with a warning (never a refusal) at 0.
-
-## 269. Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection — **requested 2026-10-25**
-
-**Group:** 📕 Rules not implemented · **Systems:** karma
-
-Found building [#268](TODO-DONE.md#268)'s Legwork tool. SR3 rates a contact by **Level** — 1 standard contact, 2 buddy, 3 friend
-for life *(SR3 p.255-256)* — and the level is what the rules read: Level 2 gives the runner **+1 die** on Etiquette
-Tests for information, Level 3 **+2** *(p.256)*, and the Opposed Intelligence (6) / Willpower (5) / Willpower (6)
-Tests for what the contact remembers or refuses to tell about the runner are by level too. The system's `contact`
-item stores **Loyalty and Connection, 1-6** (`ContactData`), which are not SR3 fields at all — there is no Level
-anywhere. To settle with the maintainer:
-- **How Level relates to Loyalty / Connection** — a stored Level field, a Level derived from Loyalty, or Loyalty and
-  Connection retired (a migration for existing contacts either way).
-- **Which rating drives the bonus dice.** The book has one number (Level); Loyalty is the obvious analogue, but
-  Connection (how much the contact can find out) is a different question the book answers with the contact's
-  archetype and the GM's judgement *(p.255, Appropriate Contact Restrictions)*.
-- **Not every contact is an actor.** Most are bare items with no stats; only those linked to a Little Black Book
-  archetype (`archetypeUuid`, [#83](#83)) or met as an NPC (`npcUuid`, [#262](#262)) have Charisma,
-  Intelligence and Etiquette. The legwork fee *(C × I × 50 ÷ successes, p.254)* and the contact's own
-  ear-to-the-ground Etiquette Test need them — so the GM types them for a bare contact. Whether contacts should
-  always carry (or point at) stats may need to change.
-
-⚠ **The stopgap until then:** the Legwork dialog lets the GM pick the Level (1/2/3), defaulted from Loyalty capped at
-3 (`Legwork.levelFromLoyalty`, `scripts/data/legwork.mjs`) — the maintainer's call, 2026-10-25.
 
 ## 315. Blood spirits — summon them (MitS p.133-134) — **requested 2026-11-20, provisional**
 
