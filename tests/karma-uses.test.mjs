@@ -156,7 +156,7 @@ export async function run(t) {
   t.ok('…without touching the ledger it was given', !ledger[1].reverted);
 
   t.eq('the plan: refund the spend, and set Body back', Ledger.revertPlan(spend[0]),
-    { refund: 10, actor: [{ path: 'system.attributes.body.base', value: 4 }], items: [], deleteItems: [] });
+    { refund: 10, actor: [{ path: 'system.attributes.body.base', value: 4 }], items: [], deleteItems: [], others: [] });
   t.is('an undone line has no plan', Ledger.revertPlan(marked[1]), null);
   // ⚠ Found live: Foundry expands dotted keys in update OPTIONS, so the record arrives nested.
   const nested = Ledger.entry({ kind: 'karma', delta: -20, revert: { actor: { system: { powerPointsBought: 0 } },
