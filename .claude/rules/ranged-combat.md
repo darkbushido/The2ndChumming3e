@@ -372,7 +372,8 @@ Requires a scene.
 `scripts/data/weapon-damage.mjs` (`WeaponDamage`, pure), `scripts/SR3EWeaponDamage.js`. ⚠ **The books print no rule for
 damaging a weapon** (searched SR3 and the Cannon Companion). The weapon is read as a small barrier, with the rules the books
 do give, and **the GM clicks** — nothing is applied.
-- **Rating**: the Barrier Rating Table's Heavy Material, **6** (SR3 p.124), editable per weapon; each damaging hit lowers it
+- **Rating**: the Barrier Rating Table's Heavy Material, **6** (SR3 p.124), or Average Material, **4**, for a non-metal weapon —
+  bows, crossbows, slings, clubs, whips, staves (`WeaponDamage.defaultFor`; the maintainer, 2026-12-17) — editable per weapon; each damaging hit lowers it
   (the Barrier Effect Table, `Barrier.effect`). Power is read against **twice** the rating for a ranged shot, a melee blow or
   a blast (SR3 p.119, p.125); a drop at the normal rating.
 - **Out of action** at half the starting rating or less — the regular-door rule (SR3 p.125) by analogy — marks `needsRepair`

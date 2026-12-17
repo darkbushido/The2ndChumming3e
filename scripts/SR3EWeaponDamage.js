@@ -64,7 +64,7 @@ export class SR3EWeaponDamage {
         const { weapon } = state();
         const rec = WeaponDamage.record(weapon);
         const baseIn = q('#wd-base');
-        if (baseIn && !baseIn.dataset.touched) baseIn.value = WeaponDamage.rating(rec).base;
+        if (baseIn && !baseIn.dataset.touched) baseIn.value = rec ? WeaponDamage.rating(rec).base : WeaponDamage.defaultFor(weapon);
         const a = WeaponDamage.assess({ power: q('#wd-power')?.value, cause: q('#wd-cause')?.value, record: rec, base: baseIn?.value });
         const note = q('#wd-preview');
         if (note) note.innerHTML = weapon

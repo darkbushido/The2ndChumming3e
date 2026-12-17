@@ -21,11 +21,26 @@ import { Barrier } from './barrier.mjs';
 
 /** The rating a weapon starts with: the Barrier Rating Table's "Heavy Material" (SR3 p.124). */
 const DEFAULT_RATING = 6;
+/** …and Average Material, 4, for a weapon of wood, leather or plastic (the maintainer, 2026-12-17). */
+const NONMETAL_RATING = 4;
+/** Categories made of wood, cord or leather: bows and crossbows, slings, clubs, whips and flails. */
+const NONMETAL_CATEGORIES = ['Bow', 'LCB', 'MCB', 'HCB', 'SL', 'CLB', 'WHP'];
+const NONMETAL_NAME = /\b(bow|crossbow|sling|club|staff|staves|quarterstaff|stick|bat|baton|whip|flail|cudgel|nunchaku|nunchucks|bola|bolas|truncheon)s?\b/i;
 
 const num = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
 
 export const WeaponDamage = {
   DEFAULT_RATING,
+  NONMETAL_RATING,
+
+  /**
+   * The rating an unhurt weapon starts with: 6 (Heavy Material), or 4 (Average Material) for a non-metal one — by category
+   * (bows, crossbows, slings, clubs, whips) or name (staff, bat, baton…). The maintainer, 2026-12-17; editable per weapon.
+   */
+  defaultFor(item) {
+    const cat = String(item?.system?.category ?? '');
+    return NONMETAL_CATEGORIES.includes(cat) || NONMETAL_NAME.test(String(item?.name ?? '')) ? NONMETAL_RATING : DEFAULT_RATING;
+  },
 
   /**
    * What can hurt a weapon. `attack` is the `Barrier.ATTACKS` kind its Power is read against (so ×2 for all three that

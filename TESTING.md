@@ -5065,6 +5065,7 @@ Setup: a scene with the attacker's token and room to place a blast 30+ m away; a
 
 ## 184. 🔫 Damage to a weapon (TODO 367 — SR3 p.114, p.119, p.124-125, CC p.86; reload all clients; no restart)
 Setup: two NPCs with firearms (give one a melee weapon too), a PC with a pistol; the GM logged in; a scene with a grenade thrower.
+- [ ] A bow, a club, a whip and a staff start at **Barrier Rating 4** in the dialog (Average Material); a pistol and a sword at 6; typing over it works.
 - [ ] 🧰 tools list **🔫 Weapon Damage**. Open it: pick an NPC, its pistol, *Called shot at the weapon (ranged)*, Power 5. The preview says **no effect** (Power 5 against 12). Power 6: rating 6 → 5. Power 24: out of action. Record: a card posts, the pistol shows a ⚠ chip, and its sheet shows the banner.
 - [ ] Hit it again for 6: the preview starts from 5 and ends at 4; at 3 or less the card says **out of action**, the weapon is flagged *needs repair* and rolling it warns (never refuses).
 - [ ] ✔ Repaired on the weapon's sheet (the banner, or the damaged chip): the dialog pre-fills **50% of the weapon's cost**; afterwards the chip and the banner are gone and the next preview starts at 6.

@@ -15,6 +15,22 @@ export async function run(t) {
   // The starting rating is the Barrier Rating Table's Heavy Material (SR3 p.124).
   t.is('a weapon starts at the table\'s Heavy Material', WeaponDamage.DEFAULT_RATING, SR3E.barrierRatings.find(m => m.name === 'Heavy Material').br);
 
+  // The starting rating by material (the maintainer, 2026-12-17): 6, or 4 for wood, leather and plastic.
+  const mat = SR3E.barrierRatings.find(m => m.name.startsWith('Average Material')).br;
+  t.is('non-metal weapons start at Average Material', WeaponDamage.NONMETAL_RATING, mat);
+  const starts = (type, name, category) => WeaponDamage.defaultFor({ type, name, system: { category } });
+  t.is('a pistol is 6', starts('firearm', 'Ares Predator', 'HPist'), 6);
+  t.is('a sword is 6', starts('melee', 'Katana', 'EDG'), 6);
+  t.is('a bow is 4', starts('projectile', 'Bow', 'Bow'), 4);
+  t.is('a crossbow is 4', starts('projectile', 'Heavy Crossbow', 'HCB'), 4);
+  t.is('a sling is 4', starts('projectile', 'Sling Shot', 'SH'), 4);
+  t.is('a club is 4', starts('melee', 'Club', 'CLB'), 4);
+  t.is('a whip is 4', starts('melee', 'Whip', 'WHP'), 4);
+  t.is('a staff filed under pole arms is 4', starts('melee', 'Quarterstaff', 'POL'), 4);
+  t.is('a spear is 6', starts('melee', 'Spear', 'POL'), 6);
+  t.is('a baseball bat is 4', starts('melee', 'Baseball Bat', 'other'), 4);
+  t.is('"battery" is not a bat', starts('melee', 'Battery Cosh', 'other'), 6);
+
   // The cause multipliers (p.119 blast ×2, p.125 ranged ×2, melee ×2; a drop ×1).
   t.is('a called shot reads at twice the rating', WeaponDamage.multiplier('calledShot'), 2);
   t.is('a melee blow too', WeaponDamage.multiplier('meleeShot'), 2);
@@ -40,6 +56,7 @@ export async function run(t) {
 
   // A blast reads at twice the rating too; a drop does nothing unless a Power is named.
   t.is('a blast of Power 6 against 12 hurts it', hit(6, 'blast').after, 5);
+  t.is('the tool pre-fills the material\'s rating', /rec \? WeaponDamage\.rating\(rec\)\.base : WeaponDamage\.defaultFor\(weapon\)/.test(read('scripts/SR3EWeaponDamage.js')), true);
   t.ok('a drop with no Power does no damage (CC p.86)', hit(0, 'dropped').nothing);
   t.is('a drop the GM gives a Power of 3 (half of 6) still dents it', hit(3, 'dropped').after, 5);
   t.is('a drop reads at the normal rating (Power 5 would be nothing against 12 but is not against 6)', hit(5, 'dropped').after, 5);

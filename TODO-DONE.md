@@ -11480,6 +11480,8 @@ Material, p.124); a called shot, a melee blow or a blast reads at twice it (p.11
 action at half the rating (the regular-door rule, p.125, by analogy); a drop does nothing (CC p.86, disarming). 🔫 Weapon Damage tool and
 GM-only offers on a called shot naming a weapon and on a blast; nothing applied. `WeaponDamage`, TESTING §184, mutants `weapon-damage-*`.
 
+**The maintainer's rulings (2026-12-17):** a weapon's starting Barrier Rating is 6 (Heavy Material), or **4 (Average Material) for non-metal weapons** (bows, crossbows, slings, clubs, whips, staves), by category or name, editable per weapon (`WeaponDamage.defaultFor`). Out of action at **half the rating or less**. Kept: 50% of the weapon's cost to repair, a drop does nothing (CC p.86), the called-shot offer whenever the component names a weapon, and the blast card listing everyone caught.
+
 ## 369. ✅ Foci, ritual sorcery and conjuring extras — remainder of [#176](#176) (provisional number) — 2d7b5786, 6bc452b1, 42932264
 
 **Group:** 📕 Rules not implemented · **Systems:** magic

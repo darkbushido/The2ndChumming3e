@@ -9039,4 +9039,16 @@ export const MUTANTS = [
               from: "await fromUuidSync(o.uuid)?.update(o.update);" },
     was: 'the undo wrote another actor on the clicking client, which a player may not own (TODO 219)',
   },
+  {
+    id: 'weapon-damage-wooden-weapon-is-heavy-material', suite: 'weapon-damage', ...WDMG, method: 'defaultFor',
+    was: 'a bow, a club or a whip started at Heavy Material 6 like a gun (the maintainer, 2026-12-17, TODO 367)',
+    impl: () => 6,
+  },
+  {
+    id: 'weapon-damage-tool-ignores-material', suite: 'weapon-damage',
+    source: { file: 'scripts/SR3EWeaponDamage.js',
+              to:   'rec ? WeaponDamage.rating(rec).base : WeaponDamage.defaultFor(weapon)',
+              from: 'WeaponDamage.rating(rec).base' },
+    was: 'the Weapon Damage dialog pre-filled 6 whatever the weapon was made of (TODO 367)',
+  },
 ];
