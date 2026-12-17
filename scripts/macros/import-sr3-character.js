@@ -445,8 +445,7 @@ function _contactItem(c) {
     name: _str(c.Name ?? c.name) || 'Unknown Contact',
     type: 'contact',
     system: {
-      loyalty:    level,
-      connection: level,
+      level:      Math.min(3, Math.max(1, level)),
       archetype:  _str(c.Archtype ?? c.archetype ?? c.Type ?? ''),
       notes:      (c.GeneralInfo ?? c.notes) ? `<p>${_str(c.GeneralInfo ?? c.notes)}</p>` : '',
     },

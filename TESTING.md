@@ -5145,3 +5145,12 @@ Setup: an Orthodox host (Red, Security Value 6), one decker logged on with a dec
 - [ ] **Trace:** ⚔ asks for the jackpoint Trace Modifier and shows Carom from the decker's utilities; an IC win shows the location turns and **Record traced**. After recording: the next proactive IC attack dialog pre-fills −1 TN with "traced"; a System Test that scores tally gains 1 extra; Log Off and Log On clear it.
 - [ ] Killer IC and Tar Baby behave as before.
 
+
+## 193. 📇 Contacts have a Level 1-3 (TODO 269 — SR3 p.254-256; **full Foundry restart**: the contact data model changed; reload all clients; migration 0.10.0 needs a world stamped below it)
+Setup: a character with three contacts saved before this build, with Loyalty 1, 2 and 5 (Connection anything), and one bare contact with no stats.
+- [ ] After the migration, the Contacts tab shows a **Level** column of 1, 2 and 3 dots (Loyalty 5 held to 3) — no Loyalty or Connection column. Hovering the dots reads the level's bonus dice and opposed test.
+- [ ] Open a contact: **Level (1-3)** plus Charisma / Intelligence / Etiquette fields. Level 3 shows an amber "never start at Level 3" note; 1 and 2 show none. Setting Level 4 is refused by the field (max 3).
+- [ ] 🔎 Legwork (GM tool, Rollable Tables tab) → pick the Level 2 contact: the Level box starts on **2** and the dice include +1; change the box to 3 for this test and the dice rise by one more. The result card names the Level and its opposed test (Level 1: Intelligence (6); 2: Willpower (5); 3: Willpower (6)).
+- [ ] Bare contact with Cha 4, Int 5 typed on its sheet: Legwork's fee boxes start on 4 and 5 with "The stats typed on the contact". Ear to the ground uses its Etiquette field for the contact's dice.
+- [ ] 🛒 Buy gear → Through a contact lists "(Level N)". The print and record sheets list the level.
+- [ ] Re-run `game.sr3e.SR3EMigrations.force()`: nothing changes (idempotent).

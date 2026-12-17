@@ -123,6 +123,7 @@ const KARMA  = { module: '../scripts/data/karma-uses.mjs', klass: 'KarmaPool' };
 const GOODKARMA = { module: '../scripts/data/karma-uses.mjs', klass: 'GoodKarma' };
 const CPOOL = { module: '../scripts/data/combat-pool.mjs', klass: 'CombatPool' };
 const FUNDS = { module: '../scripts/data/funds.mjs', klass: 'Funds' };
+const CONTACTS = { module: '../scripts/data/contacts.mjs', klass: 'ContactLevels' };
 const LEGWORK = { module: '../scripts/data/legwork.mjs', klass: 'Legwork' };
 const GMONLY = { module: '../scripts/data/gm-only-fields.mjs', klass: 'GmOnlyFields' };
 const SPELLLIMITS = { module: '../scripts/data/spell-limits.mjs', klass: 'SpellLimits' };
@@ -4720,6 +4721,38 @@ export const MUTANTS = [
     impl:   (cha, int, successes) => {
       const base = (Number(cha) || 0) * (Number(int) || 0) * 50, s = Math.max(0, Math.trunc(Number(successes) || 0));
       return { base, successes: s, fee: s > 0 ? base * s : null };
+    },
+  },
+  {
+    id:     'contact-level-dice-off-by-one',
+    suite:  'contacts',
+    ...CONTACTS, method: 'extraDice',
+    was:    'Level 2 gave 2 dice and Level 3 gave 3 (the level number); SR3 p.256 gives +1 and +2',
+    impl:   level => Math.min(3, Math.max(1, Math.trunc(Number(level)) || 1)) - 1 + (Number(level) >= 2 ? 1 : 0),
+  },
+  {
+    id:     'contact-opposed-test-same-for-all',
+    suite:  'contacts',
+    ...CONTACTS, method: 'opposedTest',
+    was:    'every level rolled Willpower (5); SR3 p.255-256: Level 1 Intelligence (6) to recall, Level 3 Willpower (6)',
+    impl:   () => ({ attribute: 'Willpower', tn: 5, purpose: 'refuse to answer about the runner' }),
+  },
+  {
+    id:     'contact-level-not-clamped',
+    suite:  'contacts',
+    ...CONTACTS, method: 'clamp',
+    was:    'an old Loyalty of 5 or 6 stayed a Level 5 or 6 contact; SR3 has only Levels 1-3',
+    impl:   level => Math.max(1, Math.trunc(Number(level)) || 1),
+  },
+  {
+    id:     'contact-migration-keeps-loyalty-fields',
+    suite:  'contacts',
+    ...CONTACTS, method: 'migrationDelta',
+    was:    'the migration set the Level but left Loyalty and Connection non-zero, so it re-ran on every load',
+    impl:   item => {
+      if (item?.type !== 'contact') return null;
+      const l = Math.trunc(Number(item.system?.loyalty)) || 0;
+      return l > 0 ? { 'system.level': Math.min(3, l) } : null;
     },
   },
   {

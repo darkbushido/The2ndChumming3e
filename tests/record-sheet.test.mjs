@@ -45,7 +45,7 @@ const actor = {
     item('gear', 'Medkit', { rating: 3, quantity: 1 }),
     item('spell', 'Manabolt', { force: 5, drain: '(F/2)S' }),
     item('adeptpower', 'Improved Reflexes', { hasLevels: true, level: 2, powerCost: 1.5 }),
-    item('contact', 'Fixer Joe', { archetype: 'Fixer', loyalty: 2, connection: 3 }),
+    item('contact', 'Fixer Joe', { archetype: 'Fixer', level: 2 }),
   ],
 };
 const vehicle = {
@@ -107,7 +107,7 @@ export async function run(t) {
   t.is('range override', f['weapon.3.short'], '0-2');
 
   t.is('gear', f['equipment.1'], 'Medkit R3 ×1');
-  t.is('contact', f['contact.1'], 'Fixer Joe — Fixer (Loyalty 2, Connection 3)');
+  t.is('contact', f['contact.1'], 'Fixer Joe — Fixer (Level 2)');
   t.eq('character notes', [1, 2, 3].map(i => f[`charnote.${i}`]), ['Tradition: Hermetic', 'Nuyen: 1500¥', 'Street Cred: 2']);
 
   t.is('vehicle type', f['vehicle.type'], 'Roto-drone (drone)');

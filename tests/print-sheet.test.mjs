@@ -40,7 +40,7 @@ const actor = {
     item('gear', 'Medkit', { rating: 3, quantity: 1 }),
     item('spell', 'Manabolt', { force: 5, category: 'Combat', type: 'Mana', range: 'LOS', duration: 'Instant', drain: '(F/2)S' }),
     item('adeptpower', 'Improved Reflexes', { hasLevels: true, level: 2, powerCost: 1.5 }),
-    item('contact', 'Fixer Joe', { archetype: 'Fixer', loyalty: 2, connection: 3 }),
+    item('contact', 'Fixer Joe', { archetype: 'Fixer', level: 2 }),
   ],
 };
 const vehicle = {
@@ -71,7 +71,7 @@ export async function run(t) {
   t.is('firearm notes', s.weapons.find(w => w.name === 'Ares Predator').notes, 'SA · Ammo 15(c)');
   t.is('bioware shows its Bio Index', s.ware.find(w => w.name === 'Muscle Toner').cost, 0.4);
   t.is('adept power cost × level', s.powers[0].cost, 3);
-  t.eq('contact', s.contacts[0], { name: 'Fixer Joe', archetype: 'Fixer', loyalty: 2, connection: 3 });
+  t.eq('contact', s.contacts[0], { name: 'Fixer Joe', archetype: 'Fixer', level: 2 });
   t.is('one vehicle block', s.vehicles.length, 1);
   t.is('vehicle weapon', s.vehicles[0].weapons[0].name, 'Ingram Smartgun');
   t.ok('vehicle Speed', s.vehicles[0].stats.some(x => x.label === 'Speed' && x.value === '120'));

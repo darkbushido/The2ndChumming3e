@@ -846,8 +846,17 @@ export class ContactData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     return {
       bookPage:     new StringField({ initial: '' }),   // TODO 117 — every shipped document carries a book and page
-      loyalty:    new NumberField({ integer: true, initial: 1, min: 1, max: 6 }),
-      connection: new NumberField({ integer: true, initial: 1, min: 1, max: 6 }),
+      /* The contact's LEVEL, 1-3 · SR3 p.255-256 (TODO 269). Level 2 gives +1 Etiquette die, Level 3 +2. */
+      level:      new NumberField({ integer: true, initial: 1, min: 1, max: 3 }),
+      /* ⚠ RETIRED — Loyalty and Connection were never SR3 fields. Declared only so the 0.10.0 migration can read them
+       * (a TypeDataModel drops undeclared keys); 0 = already migrated. Nothing else reads them. */
+      loyalty:    new NumberField({ integer: true, initial: 0, min: 0, max: 6 }),
+      connection: new NumberField({ integer: true, initial: 0, min: 0, max: 6 }),
+      /* A bare contact's own stats, for the legwork fee (Cha × Int × 50) and its ear-to-the-ground Etiquette test ·
+       * SR3 p.254. 0 = not set. A contact linked to an NPC or archetype reads those instead. */
+      charisma:     new NumberField({ integer: true, initial: 0, min: 0, max: 20 }),
+      intelligence: new NumberField({ integer: true, initial: 0, min: 0, max: 20 }),
+      etiquette:    new NumberField({ integer: true, initial: 0, min: 0, max: 20 }),
       archetype:  new StringField({ initial: '' }),
       /* The statted archetype this contact is built on · TODO 83.
        *

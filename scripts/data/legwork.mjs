@@ -22,15 +22,16 @@
  *  - p.256, contact levels: Level 2 — *"1 extra die for any Etiquette Tests made to acquire information"*;
  *    Level 3 — *"2 extra dice"*. Level 1 gives none.
  *
- * ⚠ **The contact LEVEL is not stored anywhere.** Contacts carry Loyalty and Connection (1-6), which are not
- *   SR3's Level 1-3 (p.255-256). Until TODO 269 settles how they relate, the Legwork dialog lets the GM pick the
- *   level, offering the Loyalty capped at 3 (`levelFromLoyalty`) — the maintainer's stopgap, 2026-10-25.
+ * ⚠ **The contact LEVEL is stored on the contact** (`system.level`, 1-3 · TODO 269, `scripts/data/contacts.mjs`); the
+ *   dialog starts on it and the GM can still change it for the one test.
  * ⚠ **Tiers are CUMULATIVE.** Three successes reveal the 1-, 2- and 3-success rows, never just the third.
  * ⚠ **The +2 for an ear to the ground is on the CONTACT's test**, and the level dice are for the RUNNER's
  *   information test only — a Matrix search has neither, and no fee.
  * ⚠ The book gives no rounding for the fee; it is rounded to the nearest nuyen. No successes → no information
  *   and no fee (there is nothing to divide by).
  */
+
+import { ContactLevels } from './contacts.mjs';
 
 export const PAGE    = 'SR3 p.253-256';
 export const BASE_TN = 4;
@@ -70,13 +71,7 @@ export const Legwork = {
   /** Extra dice for the contact's level · p.256 — the runner's information test only. */
   levelDice(level, mode = ASK) {
     if (mode !== ASK) return 0;
-    const l = int(level);
-    return l >= 3 ? 2 : l === 2 ? 1 : 0;
-  },
-
-  /** The level the dialog offers: the contact's Loyalty, held to 1-3 (a stopgap — see TODO 269). */
-  levelFromLoyalty(loyalty) {
-    return Math.min(3, Math.max(1, int(loyalty) || 1));
+    return ContactLevels.extraDice(level);
   },
 
   /** Searches a decker can run at once · p.254: half Intelligence, rounded up. */
