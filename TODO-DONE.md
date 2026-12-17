@@ -9216,6 +9216,18 @@ Rules check `rules/drones.md`: 46 units not implemented.
 - **Gear**: rigger adaptation as a requirement (SR3 p.306) and the core Remote Control ECCM (Rating × 7,500 /
   15,000 / 35,000¥, Rating 10 500,000¥ — SR3 p.306; only M&M's cranial ECCM ships).
 
+## 233. ✅ Rockets and missiles — **found in the 0.7.0 rules check, 2026-10-18** — closed by e2d3df3e (the pack is built; TESTING §127, §181)
+
+**Group:** 📕 Rules not implemented · **Systems:** ranged, gear
+
+**SR3 pp.279-281:** anti-personnel, anti-vehicle and high-explosive rockets and missiles (16D, blast −1/.5 m,
+−8/m, −1/m), missile Intelligence as targeting circuitry. None ship in the SR3 packs, and the launcher flow has no
+rocket/missile path (rules check `rules/weapons.md#101-109`). Wanted: the items, and the attack using the blast
+rules the grenade flow already has, with missile Intelligence added.
+
+**Built, waiting on the pack build** (2026-12-08): `scripts/data/rocket.mjs`, the attack flow and the six items in
+`packs-src/`. Left: `npm run packs:build` with Foundry closed, then TESTING.md §127. Remainders are [#365](#365).
+
 ## 234. ✅ Vehicle weapon mounts: hardpoints, firmpoints, fixed mounts — **found in the 0.7.0 rules check, 2026-10-18** · built `442ec55e`
 
 **Live check 2026-12-03 — `tests/e2e/vehicle-mounts.spec.mjs`:** every TESTING §78a step passes live at 08ce8569 (mount points, signature, Weapon Value, the firmpoint warning, the turret's fire-dialog line, the pintle and ring boxes, the orphaned mount, and a personal gun unchanged).
@@ -11407,6 +11419,26 @@ grenade or mini-grenade still hits a vehicle with its full code.
 
 Every blast now takes `Rocket.targetCode`, and a code left at Light is named on the card as no effect. p.149 names only
 the Damage Level for grenades; the Power halving rests on p.150, which treats high explosives as normal weapons.
+
+## 365. ✅ Rockets and missiles: what TODO 233 did not cover (provisional number) — closed by e2d3df3e (TESTING §182)
+
+**Group:** 📕 Rules not implemented · **Systems:** ranged, gear
+
+- The Cannon Companion and SOTA2064 launchers that name their own projectile (Arbelast II, Ballista, M79B1 LAW,
+  Briefcase Rocket, CC pp.28, SOTA pp.34-35) have no such items; they can load the core six or take a typed code.
+  Disposable ones print a capacity of "1" with no loading mechanism.
+- Vehicle-mounted missiles keep the vehicle weapon flow.
+- Maintainer: should speed loaders and belts be tied to one weapon like clips (SR3 p.281 says "clips")? And what
+  counts as an AV projectile's "miss" (p.280) — today the card flags only a roll with no successes.
+
+<a id="362"></a>
+
+**Built (2026-12-16):** eight CC p.28 rounds in `sr3e-cc-ammunition`; specialized launchers take only their own round; 2D6 + 2 scatter; the
+Vogeljager's ground profile (+4, 8D); Ballista Mk III designator note; launch exhaust line; disposable launchers marked spent (asked, never
+refused); Briefcase Rocket half ranges; Great Dragon and Vogeljager recategorised to MisLn. Vehicle-mounted missiles keep the vehicle weapon
+flow. Choices made for the maintainer to confirm: speed loaders and belts are NOT tied to one weapon (SR3 p.281 names clips only); an AV round
+"misses" on a roll with no successes (p.280); a mixed Ballista magazine is not modelled; the Briefcase's minimum range stays 20 m.
+
 
 ## 369. ✅ Foci, ritual sorcery and conjuring extras — remainder of [#176](#176) (provisional number) — 2d7b5786, 6bc452b1, 42932264
 
