@@ -6,6 +6,7 @@ import { Rigging } from '../data/rigging.mjs';
 import { InsectSpirits } from '../data/insect-spirits.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
 import { Rocket } from '../data/rocket.mjs';
+import { WeaponDamage } from '../data/weapon-damage.mjs';
 import * as Sustaining from '../data/sustaining.mjs';
 import { PermanentSpell } from '../data/permanent-spell.mjs';
 import { DetectionSpells } from '../data/detection-spells.mjs';
@@ -3135,7 +3136,7 @@ _prepareCharacter(sys, attr) {
         aoeBlast:            options.aoeBlast           ?? '',
         aoeWarhead: options.aoeWarhead ?? '',
         aoeIntelligence: options.aoeIntelligence ?? 0,
-        aoeScatterBonus: options.aoeScatterBonus ?? 0,
+        aoeScatterBonus: options.aoeScatterBonus ?? 0, aoeScatterDice: options.aoeScatterDice ?? 0, calledWeapon: options.calledWeapon ?? false,
         aoeRocketNotes: options.aoeRocketNotes ?? [],
         aoeImpact: options.aoeImpact ?? false,
         aoeLauncher: options.aoeLauncher ?? false,
@@ -3225,7 +3226,7 @@ _prepareCharacter(sys, attr) {
       aoeBlast:              options.aoeBlast              ?? '',
       aoeWarhead: options.aoeWarhead ?? '',
       aoeIntelligence: options.aoeIntelligence ?? 0,
-      aoeScatterBonus: options.aoeScatterBonus ?? 0,
+      aoeScatterBonus: options.aoeScatterBonus ?? 0, aoeScatterDice: options.aoeScatterDice ?? 0, calledWeapon: options.calledWeapon ?? false,
       aoeRocketNotes: options.aoeRocketNotes ?? [],
       aoeImpact: options.aoeImpact ?? false,
       aoeLauncher: options.aoeLauncher ?? false,
@@ -3781,6 +3782,17 @@ _prepareCharacter(sys, attr) {
     return doomed.length;
   }
 
+  /**
+   * 🔫 The GM's offer on a card where a weapon may have been damaged (TODO 367): a called shot at it, a blast around it.
+   * `targets` lists who was hit and with what Power; or `targetRef` + `power` for one. The dialog is the GM's — nothing here is applied.
+   */
+  static _weaponDamageOffer({ cause, power = 0, targetRef = null, targets = null }) {
+    const list = targets ?? (targetRef ? [{ actorId: targetRef, name: actorFrom(targetRef)?.name ?? 'Target', power }] : []);
+    const json = JSON.stringify({ cause, power, targets: list }).replace(/'/g, '&#39;');
+    return `<div class="sr-soak-action"><button class="sr-weapon-damage-btn" data-payload='${json}'
+      data-tooltip="The book has no rule for damage to a weapon; this treats it as a small barrier (SR3 p.114, p.119, p.125). The GM reads it and records.">🔫 GM: damage a weapon…</button></div>`;
+  }
+
   /** Markup for the chat 🧹 Clear-blast-marker button from a { regionId, markerId } pair. */
   static _clearBlastButton({ regionId, markerId } = {}) {
     if (!regionId && !markerId) return '';
@@ -3863,7 +3875,7 @@ _prepareCharacter(sys, attr) {
           const gType  = state.grenadeType ?? 'standard';
           const gCfg   = SR3E.grenadeTypes?.[gType] ?? { scatterDice: 1, scatterReduction: 2 };
           const dirRoll   = Math.ceil(Math.random() * 6);
-          const distRolls = Array.from({ length: gCfg.scatterDice ?? 1 }, () => Math.ceil(Math.random() * 6));
+          const distRolls = Array.from({ length: (gCfg.scatterDice ?? 1) + Math.max(0, Number(state.aoeScatterDice) || 0) }, () =>   /* + the Sling Launcher's anchors, CC p.13 (TODO 413) */ Math.ceil(Math.random() * 6));
           const rawDist   = Rocket.scatterDistance(distRolls, state.aoeScatterBonus);   // 2D6 + 2 for the Arbelast and the LAW (CC p.28)
           const reduction = Rocket.scatterReduction(successes, gCfg.scatterReduction ?? 2, state.aoeIntelligence);
           const scatterDist = Math.max(0, rawDist - reduction);
@@ -3978,6 +3990,9 @@ _prepareCharacter(sys, attr) {
         } else {
           const staged     = SR3EItem.stageDamage(state.damageBase, successes);
           const trackLabel = staged.isStun ? 'Stun' : 'Physical';
+          // A called shot at the target's weapon (SR3 p.114, TODO 367): the GM may rule it hit the weapon instead.
+          const weaponShot = state.calledWeapon === true ? SR3EActor._weaponDamageOffer({
+            cause: 'calledShot', power: state.damageBase.power, targetRef: state.targetActorId }) : '';
           const stagedStr  = `${staged.power}${staged.level}`;
           stagingHtml = `
             <div class="sr-staging-result">
@@ -4056,6 +4071,7 @@ _prepareCharacter(sys, attr) {
                 </button>
               </div>`;
           }
+          postRollHtml += weaponShot;
         }
       } else if (state.isWeaponRoll && !state.damageBase && !state.aoeEffect) {
         stagingHtml = '<div class="sr-staging-result sr-warn">⚠ No damage code set on this weapon</div>';
@@ -4643,7 +4659,7 @@ _prepareCharacter(sys, attr) {
         aoeBlast:           state.aoeBlast           ?? '',
         aoeWarhead: state.aoeWarhead ?? '',
         aoeIntelligence: state.aoeIntelligence ?? 0,
-        aoeScatterBonus: state.aoeScatterBonus ?? 0,
+        aoeScatterBonus: state.aoeScatterBonus ?? 0, aoeScatterDice: state.aoeScatterDice ?? 0, calledWeapon: state.calledWeapon ?? false,
         aoeRocketNotes: state.aoeRocketNotes ?? [],
         aoeImpact: state.aoeImpact ?? false,
         aoeLauncher: state.aoeLauncher ?? false,
@@ -5496,6 +5512,15 @@ _prepareCharacter(sys, attr) {
       }
     }
     const clearBtn = SR3EActor._clearBlastButton({ regionId: resultRegionId, markerId: resultMarkerId });
+    // Weapons carried by those caught: the book gives a blast Power against a barrier's rating (p.119), nothing for a gun in a
+    // hand — the GM may record it (TODO 367). Offered once, listing everyone caught with the Power that reached them.
+    if (!state.aoeEffect) {
+      const carriers = codes.map(t => ({ ...t, actor: actorFrom(t.actorId) }))
+        .filter(t => t.actor && t.actor.type !== 'vehicle' && t.power > 0);
+      if (carriers.length) {
+        postRollHtml += SR3EActor._weaponDamageOffer({ cause: 'blast', targets: carriers.map(t => ({ actorId: actorRef(t.actor), name: t.name, power: t.power })) });
+      }
+    }
     if (state.aoeEffect) {
       // A gas / smoke / flash grenade: nothing is rolled against anyone and nothing is applied — the card
       // says what the book says it does, who is inside the marked area, and leaves the rest to the GM.
@@ -7726,6 +7751,10 @@ _prepareCharacter(sys, attr) {
           : `<div class="sr-staging-result">📊 ${winnerRawDmg} + ${net} net hits${calledStage ? ' + 🎯 called shot' : ''} → <strong>${power}${finalLevel} ${trackLabel}</strong></div>`;
         if (calledSub) {
           stagingHtml += `<div class="sr-staging-result">🎯 Called shot${ctx.calledShotTarget ? `: ${ctx.calledShotTarget}` : ''} — damage applies to that component.</div>`;
+          // …at the loser's weapon (SR3 p.114, TODO 367): the GM may rule it struck the weapon instead of the person.
+          if (WeaponDamage.mentionsWeapon(ctx.calledShotTarget)) {
+            stagingHtml += SR3EActor._weaponDamageOffer({ cause: 'meleeShot', power, targetRef: actorRef(loser) });
+          }
         }
 
         // A failed charge with damage taken: the charger's Knockdown Test is at +2 INSTEAD of
