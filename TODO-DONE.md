@@ -11802,6 +11802,16 @@ or takes a box of Stun. A damaged icon's Condition Monitor modifiers apply to it
 
 **Rulings (the maintainer, 2026-12-17):** a failed simsense-overload test offers one Stun box, on a click.
 
+## 404. ✅ Orthodox IC that does not fight like killer IC — found in 388 (provisional number) — 8a6ca332
+
+**Group:** 📕 Rules not implemented · **Systems:** matrix
+
+**SR3 pp.227-229.** ⚔ Roll Attack treats every Orthodox IC but tar as dealing IC damage. Crippler and ripper lower a persona
+attribute by an opposed test instead; blaster and sparky add an MPCP test when they crash the icon (sparky also wounds the decker);
+probe and scramble do not attack at all.
+
+**Done 2026-12-17.** `data/orthodox-ic.mjs` and `scripts/SR3EOrthoIC.js`: probe, scramble, crippler/marker, ripper and trace each have their own flow; blaster, sparky and black IC attack as killer IC and add the MPCP test (and sparky's jolt) when they crash the icon; black IC keeps the connection when its icon goes down, and shoots the MPCP at double Rating when the decker dies. Lethal black IC acts as non-lethal against a cold ASIST (Matrix p.109). A trace records a traced decker (−1 TN for proactive IC, +1 per tally increase). TESTING §190.
+
 ## 405. ✅ Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number) — 9dd7b1cf
 
 **Group:** 📕 Rules not implemented · **Systems:** matrix
