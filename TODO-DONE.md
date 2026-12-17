@@ -11515,7 +11515,7 @@ betaware unavailable to starting characters. A small feature set — features, o
 character (−2 Availability), the full fencing flow, scanners in 👁 Concealment, 🔧 removal with Stress and salvage, a beta/delta note,
 and grade matching per M&M p.45 (replacing the 2026-10-27 limb warning). Belt and extra-round ammunition needed nothing: the
 book adjusts only Concealability and Availability, both already built. Not yet tried in Foundry (TESTING §138). Credstick
-limits: [#391](TODO.md#391).
+limits: [#391](#391).
 
 ## 375. ✅ Two-weapon rules beyond the core book: Cannon Companion pp.94-97 — remainder of [#49](#49) — **filed 2026-12-09** (04a7252b; live pass in [#398](TODO.md#398))
 
@@ -11659,6 +11659,29 @@ cost ÷ members, billed monthly (the group record only has a typed dues figure a
 and the random group tables (size, restrictions, strictures by group type, resources, pp.66).
 
 **Built** (eb7e5a09): `data/magic-group-resources.mjs`; TESTING §174. The pre-generated groups of MitS p.67 ff. were not in the item and are not built.
+
+## 390. Movement modifiers outside the ranged window — remainder of #373 (provisional number) ✅ 79a2531b — **filed 2026-12-12**
+
+**Group:** 📕 Rules not implemented · **Systems:** ranged, melee, initiative
+
+TODO 373 shows the movement rates and ticks the attack window's rows from the declaration. Left: p.108's +1 walking /
++4 running (+2 / +6 on rough or difficult ground) on other tests and in the melee window; interception; applying the
+Athletics (Running) Quickness bonus (p.108, named in the sheet tooltip only).
+
+**Done 2026-12-17.** p.108's +1 / +4 (+2 / +6 rough or difficult ground) now lands on the melee window (a row per fighter, preselected from the
+declaration), a spell the GM window did not adjudicate, and the sheet's skill and attribute rolls. 🏃 Sprint (Athletics (Running)) and
+🛑 Intercept (a free TN 4 melee attack, Full Defense offered) are on the Movement box. Dodge Tests are left alone (open ruling). TESTING §184.
+
+## 391. Credstick grades limit what a stick can pay — remainder of #374 (provisional number) ✅ 79a2531b
+
+**Group:** 📕 Rules not implemented · **Systems:** gear
+
+SR3 p.239, the Credstick Table: standard 5,000¥, silver 20,000¥, gold 200,000¥, platinum 1,000,000¥, ebony unlimited. The system keeps
+one nuyen figure and no notion of which stick pays. Wanted, if the maintainer wants it: a warning when a payment exceeds the best
+stick carried. Deferred at TODO 374's scoping, 2026-12-12.
+
+**Done 2026-12-17.** `scripts/data/credsticks.mjs`; the 💴 Pay dialog and the paid card warn when a payment is above the best registered stick
+carried (a Certified Credstick or no stick carried: silent). Never refused. TESTING §185.
 
 ## 392. ✅ Anchoring and anchor foci — split from 379 (provisional number) — **filed 2026-12-12** — closed by 7125936c
 

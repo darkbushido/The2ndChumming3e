@@ -11,12 +11,24 @@
  * - p.106: standing up or lying down is a Simple Action. A wounded character standing up needs Willpower (2),
  *   plus injury modifiers. Going down needs no test.
  *
+ * - p.108 Interception: a character who passes within a metre of an opponent without attacking gives the opponent a free
+ *   melee attack at TN 4 (Combat Skill if a weapon is ready, else Unarmed), the passer taken as in Full Defense (p.123);
+ *   damage taken stops the move.
+ *
  * The declaration is offered to the attack window as ticked rows; the GM decides.
+ *
+ * TODO 390 takes p.108's "any tests attempted while running" past the ranged window: the melee window (each fighter's own
+ * Target Number), spellcasting with no window, the sheet's skill and attribute rolls, Athletics (Running) and Interception.
+ * The melee table (p.123) prints no movement row of its own; p.108's general rule is what applies.
  */
 
 export const PAGE = 'SR3 p.108';
 export const POSITION_PAGE = 'SR3 p.106';
 export const STAND_TN = 2;
+export const INTERCEPT_TN = 4;
+
+/** p.108: [ordinary ground, rough or difficult ground] per mode. */
+const TEST_MOD = Object.freeze({ walk: [1, 2], run: [4, 6] });
 
 /** '' = nothing declared. */
 export const MOVE_MODES = Object.freeze({ '': '— not declared —', still: 'Stationary', walk: 'Walking', run: 'Running' });
@@ -24,7 +36,7 @@ export const MOVE_MODES = Object.freeze({ '': '— not declared —', still: 'St
 const whole = n => Math.max(0, Math.floor(Number(n) || 0));
 
 export const Movement = {
-  PAGE, POSITION_PAGE, STAND_TN, MOVE_MODES,
+  PAGE, POSITION_PAGE, STAND_TN, INTERCEPT_TN, MOVE_MODES,
 
   /** The Running Table · p.108. Only the dwarf is slower; anything unrecognised is ×3. */
   runMultiplier(metatype) {
@@ -71,6 +83,70 @@ export const Movement = {
     if (r.targetRunning) parts.push({ mod: 2,  note: 'Target running +2' });
     if (r.targetStill)   parts.push({ mod: -1, note: 'Target stationary −1' });
     return { mod: parts.reduce((a, p) => a + p.mod, 0), note: parts.map(p => p.note).join(', ') };
+  },
+
+
+  /* ── Movement on any test · p.108 (TODO 390) ─────────────────────────────── */
+
+  /** The Target Number modifier a mover takes on a Success Test: walking +1 (+2 rough), running +4 (+6 difficult). */
+  testMod(mode, rough = false) {
+    const row = TEST_MOD[mode];
+    return row ? row[rough === true ? 1 : 0] : 0;
+  },
+
+  /** What rough or difficult ground adds beyond the ordinary figure: +1 walking, +2 running. */
+  roughExtra(mode) {
+    return Movement.testMod(mode, true) - Movement.testMod(mode, false);
+  },
+
+  /** A character's own movement modifier from the declaration, and the words for it. */
+  declared(system) {
+    const mode = system?.movementMode ?? '';
+    const mod = Movement.testMod(mode);
+    return { mode, mod, note: mod ? `${mode === 'run' ? 'Running' : 'Walking'} +${mod} (SR3 p.108; +${Movement.testMod(mode, true)} on rough or difficult ground — edit the TN)` : '' };
+  },
+
+  /**
+   * The melee window's movement row: each fighter's own modifier from the mode ticked for them, plus the rough-ground
+   * extra when the ground is rough. Deltas on each fighter's own Target Number (they do not move the opponent's).
+   * @returns {{atk:number, def:number}}
+   */
+  meleeDeltas({ atk = '', def = '', rough = false } = {}) {
+    return { atk: Movement.testMod(atk, rough), def: Movement.testMod(def, rough) };
+  },
+
+  /** The same, as words — for the card when no window opened. */
+  meleeNote({ atk = '', def = '', rough = false } = {}, atkName = 'Attacker', defName = 'Defender') {
+    const d = Movement.meleeDeltas({ atk, def, rough });
+    const part = (n, mode, mod) => (mod ? `${n} ${mode === 'run' ? 'running' : 'walking'} +${mod}` : '');
+    const parts = [part(atkName, atk, d.atk), part(defName, def, d.def)].filter(Boolean);
+    return parts.length ? `${parts.join(', ')} (SR3 p.108${rough ? ', rough ground' : ''})` : '';
+  },
+
+  /**
+   * Athletics (Running) as a Complex Action · p.108: each success against TN 4 adds 1 to the character's effective
+   * Quickness for that Combat Phase. Returns the rates with the boost and what one Initiative Pass allows.
+   */
+  sprint({ successes = 0, quickness = 0, metatype = '', passes = 1 } = {}) {
+    const boost = whole(successes);
+    const q = whole(quickness) + boost;
+    const rates = Movement.rates(q, metatype);
+    return { boost, quickness: q, ...rates, perPassWalk: Movement.perPass(rates.walk, passes), perPassRun: Movement.perPass(rates.run, passes) };
+  },
+  SPRINT_TN: 4,
+
+  /**
+   * Interception · p.108: the free attack an opponent gets on a character who moves within one metre and passes by.
+   * @param {boolean} weaponReady  does the interceptor have a weapon ready?
+   */
+  interception(weaponReady) {
+    return {
+      tn: INTERCEPT_TN,
+      skill: weaponReady ? 'melee' : 'unarmed',
+      defenderFullDefense: true,
+      free: true,
+      note: 'Interception (SR3 p.108): a free melee attack at TN 4 — only Reach, movement and condition modify it — against a character taken as in Full Defense. Damage taken stops the move.',
+    };
   },
 
   /** Wounded = any box on either Condition Monitor · p.106. */

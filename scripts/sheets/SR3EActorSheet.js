@@ -193,6 +193,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
 
         toggleFullDefense:  SR3EActorSheet._onToggleFullDefense,
         changePosition:     SR3EActorSheet._onChangePosition,
+        sprintRun:          SR3EActorSheet._onSprintRun,
+        interceptPasser:    SR3EActorSheet._onInterceptPasser,
         resetRecoil:        SR3EActorSheet._onResetRecoil,
         reloadWeapon:       SR3EActorSheet._onReloadWeapon,
         unloadWeapon:       SR3EActorSheet._onUnloadWeapon,
@@ -1419,7 +1421,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       ? ` · per pass ${Movement.perPass(rates.walk, passes)} / ${Movement.perPass(rates.run, passes)} m`
       : '';
     const tip = `Walk ${rates.walk} m or run ${rates.run} m per Combat Turn (SR3 p.108). Walking is +1 to a test, running +4; `
-      + 'Athletics (Running) as a Complex Action adds 1 Quickness per success against TN 4 for that phase. '
+      + 'Athletics (Running) as a Complex Action adds 1 Quickness per success against TN 4 for that phase (the Sprint button). '
       + 'The declaration ticks the movement rows in the attack window and clears each Combat Turn.';
     const options = Object.entries(Movement.MOVE_MODES)
       .map(([v, l]) => `<option value="${v}" ${(sys.movementMode ?? '') === v ? 'selected' : ''}>${l}</option>`).join('');
@@ -1430,6 +1432,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       <select name="system.movementMode" class="sr-movement-mode">${options}</select>
       <button type="button" class="btn-xs" data-action="changePosition"
         title="Stand up or go prone — a Simple Action (SR3 p.106). A wounded character standing up makes a Willpower (2) Test.">${down ? '🧍 Stand up' : '🔻 Go prone'}</button>
+      <button type="button" class="btn-xs" data-action="sprintRun"
+        title="Athletics (Running) as a Complex Action: each success against TN 4 adds 1 Quickness for that Combat Phase (SR3 p.108). Stated on a card, never applied.">🏃 Sprint</button>
+      <button type="button" class="btn-xs" data-action="interceptPasser"
+        title="Someone passed within a metre without attacking: a free melee attack at TN 4 against a defender taken as in Full Defense (SR3 p.108). Damage taken stops the move.">🛑 Intercept</button>
     </div>`;
   }
 
@@ -5380,6 +5386,16 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     await game.sr3e.SR3EActor.changePosition(this.actor);
   }
 
+  /** Athletics (Running) — extra Quickness for a phase (SR3 p.108, TODO 390). */
+  static async _onSprintRun(_ev, _target) {
+    await game.sr3e.SR3EActor.sprint(this.actor);
+  }
+
+  /** The free melee attack on a character who passes by (SR3 p.108, TODO 390). */
+  static async _onInterceptPasser(_ev, _target) {
+    await game.sr3e.SR3EActor.intercept(this.actor);
+  }
+
   static async _onAstralHour(_ev, target) {
     await SR3EAstralDomains.stepHour(this.actor, Number(target.dataset.delta));
   }
@@ -5911,10 +5927,13 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const woundPenalty = -(actor?.system.woundMod ?? 0);
     // Sustained spells, +2 each on all tests (p.178) — pre-applied beside the wound, and `rollPool` skips both.
     const sustainTN    = game.sr3e.SR3EActor.standingTN(actor);
+    const moveTN       = Movement.declared(actor?.system);   // SR3 p.108 (TODO 390)
     const woundNote    = (woundPenalty > 0
       ? `<div class="roll-opts-wound-note">⚡ Wound TN +${woundPenalty} (pre-applied)</div>`
       : '') + (sustainTN > 0
       ? `<div class="roll-opts-wound-note">🔒 ${game.sr3e.SR3EActor.standingNote(actor)} (pre-applied)</div>`
+      : '') + (moveTN.mod
+      ? `<div class="roll-opts-wound-note">🏃 ${moveTN.note} (pre-applied)</div>`
       : '');
     const attrs = actor?.system.attributes ?? {};
 
@@ -5990,7 +6009,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             ${poolNote ? `<p class="roll-opts-note">${poolNote}</p>` : ''}
             <label class="roll-opts-label" for="sr-tn">Target Number</label>
             <span></span>
-            <input type="number" id="sr-tn" class="roll-opts-tn" value="${4 + woundPenalty + sustainTN + qtnFor(selectedKey)}" min="2" max="30" data-qtn="${qtnFor(selectedKey)}"/>
+            <input type="number" id="sr-tn" class="roll-opts-tn" value="${4 + woundPenalty + sustainTN + moveTN.mod + qtnFor(selectedKey)}" min="2" max="30" data-qtn="${qtnFor(selectedKey)}"/>
             ${woundNote}
             ${armorNote}
             <span></span>
@@ -6105,6 +6124,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const woundPenalty = -(actor?.system.woundMod ?? 0);
     // Perceiving astrally: +2 on mundane skills, none on magic ones (SR3 p.172, TODO 373).
     const percFor = sk => AstralPerception.skillTN(actor?.system, sk?.system?.skillName || sk?.name);
+    // Walking +1, running +4 on any test while moving (SR3 p.108, TODO 390): from the declared movement, pre-applied, editable.
+    const moveTN = Movement.declared(actor?.system);
     const sustainTN    = game.sr3e.SR3EActor.standingTN(actor);   // p.178, pre-applied like the wound
     // No isAdept check: skillBonusDice is only populated for actors who earned the dice,
     // so re-gating here could only drop a bonus derivation already granted. It also now
@@ -6242,11 +6263,12 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             </div>
             <div class="skill-opts-tn-row">
               <label class="skill-opts-tn-label" for="sr-tn">Target Number</label>
-              <input type="number" id="sr-tn" class="skill-opts-tn" value="${4 + woundPenalty + sustainTN + qtnFor(defSkill) + percFor(defSkill)}" min="2" max="30" data-qtn="${qtnFor(defSkill)}" data-perc="${percFor(defSkill)}"/>
+              <input type="number" id="sr-tn" class="skill-opts-tn" value="${4 + woundPenalty + sustainTN + qtnFor(defSkill) + percFor(defSkill) + moveTN.mod}" min="2" max="30" data-qtn="${qtnFor(defSkill)}" data-perc="${percFor(defSkill)}"/>
             </div>
             ${woundPenalty > 0 ? `<div style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px">⚡ Wound TN +${woundPenalty} (pre-applied)</div>` : ''}
             ${sustainTN > 0 ? `<div style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px">🔒 ${game.sr3e.SR3EActor.standingNote(actor)} (pre-applied)</div>` : ''}
             ${AstralPerception.isPerceiving(actor?.system) ? `<div id="sr-perc-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px;display:${percFor(defSkill) ? 'block' : 'none'}">👁 ${AstralPerception.note(actor.system)} (pre-applied)</div>` : ''}
+            ${moveTN.mod ? `<div class="sr-move-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px">🏃 ${moveTN.note} (pre-applied)</div>` : ''}
             ${armorQTN > 0 ? `<div id="sr-armor-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px;display:${qtnFor(defSkill) ? 'block' : 'none'}">🛡 Layered armour TN +${armorQTN} (Quickness-linked skill, SR3 p.285, pre-applied)</div>` : ''}
             <div id="sr-default-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px;display:${defS.rating ? 'none' : 'block'}">↩ No skill — you'll <strong>choose how to default</strong> (specialization / skill / attribute) when you roll.</div>
             ${game.sr3e.SR3EActor.karmaRollRow(actor)}

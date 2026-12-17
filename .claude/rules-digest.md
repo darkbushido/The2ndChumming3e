@@ -14,8 +14,8 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `drugs-and-healing.md` 442627285d0e
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` 98c7c28e7c68
-- `initiative-and-vehicles.md` 123419835da8
-- `karma-and-economy.md` 79f220e486b8
+- `initiative-and-vehicles.md` 680edb351e2a
+- `karma-and-economy.md` ceb28f3450cf
 - `magic.md` 03030b292158
 - `matrix.md` 479e2cccc0c0
 - `melee-combat.md` 73eba60f8bfb
@@ -88,6 +88,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **💥 Collision — a person, a vehicle or a barrier — TODO 189** — SR3 p.142-148, SR3 p.148, SR3 p.124, SR3 p.143, SR3 p.147, SR3 p.142 — scripts/SR3ECollision.js, scripts/data/collisions.mjs
 - **Off-road — TODO 227 (scripts/data/off-road.mjs)** — SR3 p.130-131 — scripts/data/off-road.mjs
 - **Movement, position and perception — TODO 373** — SR3 p.106-108, SR3 p.172 — data/movement.mjs, data/astral-perception.mjs
+- **Movement on every test, Athletics (Running), Interception — TODO 390** — SR3 p.108, SR3 p.123
 - **The rigger's Control Pool — TODO 373** — SR3 p.44, SR3 p.149
 
 ## karma-and-economy
@@ -95,7 +96,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **The Karma Pool in play — TODO 216 and the audit of 2026-10-11** — SR3 p.246-248, SR3 p.248, SR3 p.246, SR3 p.168, SR3 p.180-181, SR3 p.190, SR3 p.84, MITS p.58, MITS p.65, MITS p.77-78, MITS p.71, MITS p.45, MITS p.100, MITS p.98, MITS p.104, MITS p.110-112, MITS p.116, SR3 p.245, SR3 p.244, SR3 p.57 — scripts/data/karma-uses.mjs, data/hand-of-god.mjs, tests/karma-uses.test.mjs, data/spirit-karma.mjs, tests/karma.test.mjs, tests/e2e/karma.spec.mjs, sr3e.js, data/skill-rules.mjs
 - **The ledger  · TODO 79** — *(no citation: not audited)* — scripts/data/ledger.mjs, tests/ledger.test.mjs
 - **± Funds and giving money  · TODO 192** — *(no citation: not audited)* — scripts/data/funds.mjs
-- **Buying gear — TODO 82** — SR3 p.272-273, SR3 p.272, SR3 p.273, SR3 p.281, SR3 p.129, SR3 p.239-240, SR3 p.303, SR3 p.304, SR3 p.240 — scripts/data/purchasing.mjs, scripts/SR3EPurchase.js, scripts/data/gear-search.mjs, data/legality.mjs, data/legality-table.mjs, tools/fill-legality.mjs, tools/build-default-gear.mjs, scripts/data/cart.mjs, scripts/data/orders.mjs, scripts/SR3EOrders.js, scripts/data/calendar.mjs, scripts/SR3ECalendar.js, scripts/data/upkeep.mjs, scripts/SR3EUpkeep.js, tests/purchasing.test.mjs
+- **Buying gear — TODO 82** — SR3 p.272-273, SR3 p.272, SR3 p.273, SR3 p.281, SR3 p.129, SR3 p.239-240, SR3 p.303, SR3 p.304, SR3 p.240, SR3 p.239 — scripts/data/purchasing.mjs, scripts/SR3EPurchase.js, scripts/data/gear-search.mjs, data/legality.mjs, data/legality-table.mjs, tools/fill-legality.mjs, tools/build-default-gear.mjs, scripts/data/cart.mjs, scripts/data/orders.mjs, scripts/SR3EOrders.js, scripts/data/calendar.mjs, scripts/SR3ECalendar.js, scripts/data/upkeep.mjs, scripts/SR3EUpkeep.js, scripts/data/credsticks.mjs, tests/purchasing.test.mjs
 - **The street — TODO 374** — SR3 p.237-239, SR3 p.274 — scripts/data/street.mjs, scripts/SR3EStreet.js
 - **Carried load and Encumbrance — TODO 126** — SR3 p.274 — scripts/data/carried-load.mjs
 - **👁 Concealment — what a character carries that shows — TODO 195** — SR3 p.45, SR3 p.231-232, SR3 p.236-237, SR3 p.270, SR3 p.231, SR3 p.303, SR3 p.301, MM p.21, SR3 p.237, SR3 p.236, SR3 p.232 — scripts/SR3EConcealment.js, scripts/data/concealment.mjs

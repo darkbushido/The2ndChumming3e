@@ -29,6 +29,7 @@ import { ItemMods } from './data/item-mods.mjs';
 import { CyberCapacity } from './data/cyber-capacity.mjs';
 import { Shotgun } from './data/shotgun.mjs';
 import { MeleeProne } from './data/melee-prone.mjs';
+import { Movement } from './data/movement.mjs';
 
 /**
  * The full p.112 table. Reference + future automation; only `mvp:true` rows render.
@@ -634,6 +635,12 @@ export const SR3E_MELEE_MODIFIERS = [
     key: 'multiTargetAtk', label: 'Attacker striking multiple targets', kind: 'perAtk', mod: +2, group: 'fight',
     note: 'per additional target this Combat Phase',
   },
+  // SR3 p.108 (TODO 390): the melee table prints no movement row; the general rule is *"+1 walking, +4 running"* on any test, and
+  // each fighter's own. Offered from the declared movement, one mode per fighter and one ground for both.
+  {
+    key: 'movement', label: 'Movement', kind: 'movement', group: 'fight',
+    note: 'p.108 — walking +1, running +4 on that fighter\u2019s own TN; rough or difficult ground +2 / +6',
+  },
   {
     key: 'visibility', label: 'Visibility impaired', kind: 'visibility', group: 'conditions',
     note: 'Visibility Table at HALF value, rounded down \u2014 except Full Darkness',
@@ -709,6 +716,7 @@ export function meleeModifierGroups() {
  * @param {'attacker'|'defender'|null} [state.superiorPosition]
  * @param {'attacker'|'defender'|'both'|null} [state.prone]   who is DOWN
  * @param {number} [state.multiTargetAtk]     additional targets the attacker is striking
+ * @param {'walk'|'run'|''} [state.moveAtk]   the attacker's movement (p.108) · `moveDef` likewise · `moveRough` rough or difficult ground
  * @param {string} [state.visibilityCondition]
  * @param {string} [state.visibilityVisionAtk]  the attacker's vision (TODO 36)
  * @param {string} [state.visibilityVisionDef]  the defender's vision
@@ -737,6 +745,12 @@ export function sumMeleeModifiers(state = {}) {
 
   const extra = Math.max(0, Math.trunc(Number(state.multiTargetAtk) || 0));
   if (extra) atk += 2 * extra;
+
+  // Movement (p.108, TODO 390): each fighter's own mode, one ground for the fight.
+  if (state.moveAtk || state.moveDef) {
+    const mv = Movement.meleeDeltas({ atk: state.moveAtk, def: state.moveDef, rough: state.moveRough === true });
+    atk += mv.atk; def += mv.def;
+  }
 
   // Environmental: both sides are in the same murk, but each sees it through their OWN eyes —
   // the Melee Modifiers Table (p.123) sends each character to the Visibility Table. A troll's

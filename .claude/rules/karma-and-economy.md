@@ -282,7 +282,12 @@ card: delivery N, meet at N/2, price → 🤝 Negotiate (`rollOpposedPair` → `
   DocWagon shows ⛔ *expired since* (no roll — SR3 p.303 has none). New characters (`createActor`) and NullSheen imports track
   carried DocWagon/lifestyle gear, paid until today + one period, and keep the item; older characters are OFFERED it
   ("track it?"). Mutants `upkeep-*`.
-- Not modelled: the Etiquette specialisation; credstick transaction limits (TODO 391).
+- Not modelled: the Etiquette specialisation.
+- **Credstick grades** (SR3 p.239, TODO 391, `scripts/data/credsticks.mjs`): standard 5,000¥, silver 20,000¥, gold 200,000¥,
+  platinum 1,000,000¥ a transaction, ebony unlimited. The Buy gear 💴 Pay dialog and the delivery card **warn** when a payment
+  is above the best registered stick carried (gear named Standard/Silver/Gold/Platinum/Ebony Credstick, not in storage).
+  ⚠ Silent with no registered stick (cash, a bank) and with a **Certified Credstick** carried (worth what is encoded, no
+  ceiling) — never refused, nuyen still one figure. Upkeep and other writes do not check it.
   `tests/purchasing.test.mjs` pins Cheshire: 38 days, 19 days, ¥12,600, ¥10,080.
 
 ### The street  · *SR3 pp.237-239, 273-274* — TODO 374

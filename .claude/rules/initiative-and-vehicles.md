@@ -225,6 +225,24 @@ a wounded character standing up rolls Willpower (2) and is offered the clear. `d
 to or from `dual` charges Simple; perceiving is +2 on weapon, driving and non-magic skill tests, never spells, none
 with `system.dualNatured`.
 
+#### Movement on every test, Athletics (Running), Interception  · *SR3 p.108* — TODO 390
+SR3 p.108: walking is **+1** (+2 on rough ground), running **+4** (+6 on difficult ground) *"to any tests attempted while
+running"*. The melee table (SR3 p.123) prints no movement row, so this general rule is what applies there. `Movement.testMod`
+is the one figure; every flow reads the **declared** `system.movementMode`, **pre-applied and editable, never forced**:
+- **Melee window**: a `movement` row — a mode select per fighter (preselected from each one's declaration) and one *rough
+  ground* tick; `sumMeleeModifiers` takes `moveAtk` / `moveDef` / `moveRough` and each fighter's own TN moves (`Movement.meleeDeltas`).
+  With no window the flow applies the declaration itself and the card says so (`autoMoveNote`).
+- **Spellcasting**: the GM window already ticks the caster's rows; a cast the window did not adjudicate (touch, personal, window
+  skipped) takes `Movement.declared` itself. ⚠ Never both — `_windowAdjudicated` guards the double count.
+- **Sheet rolls**: the skill and attribute dialogs start their TN with the declared movement.
+- ⚠ Dodge Tests are not given the modifier (the ranged target-running +2 is the book's figure for a moving target; the melee
+  defender's own row covers a moving defender). Open ruling, in the TODO 390 report.
+- **Athletics (Running)** (🏃 Sprint, Complex / Use Skill): each success against TN 4 adds 1 Quickness for that Combat Phase;
+  `Movement.sprint` states the new walk/run and per-pass figures on a card. **Stated, never written** (defaulting: Body, +4).
+- **Interception** (🛑 Intercept): `rollMeleeAttack(actor, weapon, { intercept: true })` — a **free** melee attack (no action
+  charged, no called shot) at TN 4, the ready weapon else Unarmed; Full Defense for the passer is **offered** in a confirm.
+  The card carries the *damage stops the move* line; nothing moves a token.
+
 ### The rigger's Control Pool  · *SR3 p.44, p.149* — TODO 373
 Spent like Combat Pool (`controlPoolSpent`, `spendControlPool`), refreshed each Combat Turn (a chase turn outside a
 combat). Gunnery, Driving/Crash Tests, chase Driver Points, ram soaks, vehicle soaks and the vehicle's dodge all

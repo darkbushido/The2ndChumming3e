@@ -50,7 +50,7 @@ export async function run(t) {
   t.ok('ranged attacks go through the gate — unless a Quick Draw card fires the drawn gun',
     /if \(!options\.quickDrawn && !\(await SR3EItem\._ensureReady\(actor, this\)\)\) return null;/.test(item));
   t.ok('…and a Quick Draw shot is not charged again (Quick Draw is the draw AND the shot)', /if \(!options\.quickDrawn(?: && !options\.pairedShot)?\) \{?\s*game\.sr3e\.SR3EActionLedger\?\.charge\(actor,\s*this\._isConsumable/.test(item));
-  t.ok('melee attacks go through the gate', /rollMeleeAttack\(actor, atkWeapon\) \{[\s\S]{0,300}_ensureReady\(actor, atkWeapon\)/.test(item));
+  t.ok('melee attacks go through the gate', /rollMeleeAttack\(actor, atkWeapon, \{ intercept = false \} = \{\}\) \{[\s\S]{0,300}_ensureReady\(actor, atkWeapon\)/.test(item));
   t.ok('the gate warns and offers — Ready, Quick Draw, anyway — it never refuses', /'✋ Ready it \(Simple Action\)'[\s\S]{0,400}Quick Draw[\s\S]{0,300}'Attack anyway'/.test(item));
   t.ok('readying charges Ready Weapon; Quick Draw charges Quick Draw', /charge\(actor, 'readyWeapon', item\.name\)/.test(item) && /charge\(actor, 'quickDraw', (?:item\.name|two \? `\$\{item\.name\} \+ \$\{mate\.name\}` : item\.name)\)/.test(item));
   t.ok('Quick Draw rolls through rollThen, so its 💥 settle before the gun is drawn', /rollThen\(actor, pool, tn, \{[\s\S]{0,200}kind: 'quickDraw'/.test(item)

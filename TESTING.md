@@ -5052,3 +5052,22 @@ After `npm run packs:build` (Foundry closed) and a world migration run (0.10.0 s
 - [ ] Every card of these launchers carries the **launch exhaust** line (1 m by 12 m, 12M, −1 per metre; the **LAW** and the **Briefcase Rocket** 1 m by 10 m, 10M). Nothing is applied.
 - [ ] Fire the **M79B1 LAW**, the **Spike** or the **Briefcase Rocket**: the card says it is spent. Load or fire it again: a dialog asks *Fire it anyway?* / *Load it anyway?* — No stops, Yes puts it back in service. A reusable launcher (Lasher, Great Dragon) never asks.
 - [ ] Let the roll explode (TN 7+ missile at a Signature 7 vehicle): the card after the explosion still scatters with the bonus and shows the exhaust line.
+
+## 184. 🏃 Movement on every test, Athletics (Running), Interception (TODO 390 — SR3 p.108; reload all clients, no restart)
+Give a token Quickness 5, then walk through each step with its movement set on the sheet's **Movement** box.
+- [ ] **Skill roll:** declare *Running*, open a skill roll: the TN starts at **8** (4 + 4) with a 🏃 note; *Walking* starts at **5**; *Stationary* and *not declared* at 4. Edit the TN by hand and roll: your number is used.
+- [ ] **Attribute roll** (click an attribute): the same, 8 / 5 / 4.
+- [ ] **Melee, GM window:** the **Movement** row sits under *The fight*. Declare the attacker *Running* and the defender *Walking*: the row preselects both and the two TNs read **+4 / +1**. Tick *Rough or difficult ground*: **+6 / +2**. Set both selects to *not moving*: back to the plain TNs.
+- [ ] **Melee, no window** (NPC against NPC, or *gmApprovesTN* off): the TNs carry each declared mover's figure and the card shows a 🏃 line ending *(already in the target numbers)*.
+- [ ] **Spell, touch or personal:** declare the caster *Running* and cast: the TN note says *running +4 (p.108)*. A ranged spell with the GM window: the caster's *Attacker running* row is ticked, and the note does **not** add a second +4.
+- [ ] **Athletics (Running):** press 🏃 Sprint with a character trained in Athletics (Running): one Complex Action charged, a roll against 4 (with the wound modifier), then a card stating *Quickness +N* and the walk, run and per-pass metres. The sheet's Quickness and movement box do not change. With no Athletics skill the card header says *defaulting to Body* and the TN is 8.
+- [ ] **Interception:** press 🛑 Intercept as the one who stands still; pick the passer. A dialog offers *Declare Full Defense* (No leaves them as they are). The melee card shows the 🛑 Interception line, the attacker's TN is **4** plus Reach, movement and wounds only, and **no** Complex Action appears in the Open combat steps panel or the action ledger. Weapon ready: its skill; nothing ready: Unarmed.
+- [ ] A token that takes damage from the Interception is **not** stopped by the system (the card says so; the GM moves it).
+
+## 185. 💳 Credstick grades limit a payment (TODO 391 — SR3 p.239; reload all clients, no restart)
+Give a character a **Standard Credstick** from the gear compendium, then 🛒 Buy gear:
+- [ ] A ¥4,000 item: the 💴 Pay dialog shows no card warning. A ¥5,000 item: still none (the limit is inclusive).
+- [ ] A ¥6,000 item: the dialog says *the best credstick carried is standard (up to ¥5,000)... needs a silver stick (up to ¥20,000)* and still lets you pay; Pay works, and the paid card repeats the 💳 line.
+- [ ] Add a **Silver Credstick**: ¥6,000 and ¥20,000 pass quietly, ¥25,000 warns for gold. A **Gold** stick covers ¥150,000, not ¥250,000 (platinum). An **Ebony Credstick** never warns.
+- [ ] Put the best stick in **storage**: it stops counting. Carry a **Cert. Credstick** with a standard one: no warning at any price. A character with **no** stick is never warned.
+- [ ] A 📦 delivery (GM, in session): the paid card carries the 💳 line the same way; nothing is refused anywhere.

@@ -385,7 +385,7 @@ export class SR3EItem extends Item {
    * Melee opposed-test flow for an attacker actor + attacker weapon (a real melee Item OR a
    * synthetic object like _unarmedWeapon). Select target → adjacency warn → boxing card.
    */
-  static async rollMeleeAttack(actor, atkWeapon) {
+  static async rollMeleeAttack(actor, atkWeapon, { intercept = false } = {}) {
     if (!actor || !atkWeapon) return null;
     game.sr3e.SR3EActionLedger?.begin(actor);   // snapshot for the GM's undo (TODO 48)
     if (!(await SR3EItem._ensureReady(actor, atkWeapon))) return null;   // p.107 — TODO 47
@@ -462,7 +462,10 @@ export class SR3EItem extends Item {
 
     // Called shot (SR3 p.114) — attacker only; +4 TN to stage damage up one level or aim
     // at a sub-component. Cancelling aborts the attack.
-    const calledShot = await SR3EItem._promptCalledShot(actor, atkWeapon);
+    // An Interception (SR3 p.108, TODO 390) is a free attack at TN 4: nothing to declare, no called shot.
+    const calledShot = intercept
+      ? { calledShot: 'none', calledShotTarget: '', tnMod: 0, charging: false, killingHands: null, bladePair: false, secondary: null }
+      : await SR3EItem._promptCalledShot(actor, atkWeapon);
     if (!calledShot) return null;
 
     // Two weapons (CC p.96, TODO 375): the attacker's off hand adds dice; damage and Reach stay the primary's.
@@ -472,6 +475,16 @@ export class SR3EItem extends Item {
       Object.assign(atkInfo, TwoWeapon.applyOffHand(atkInfo, off), {
         twoWeapon: { name: second.name, dice: off.dice, source: off.source },
       });
+    }
+
+    // The passer is taken as in Full Defense (p.108 → p.123). Offered, never applied: the Combat Pool it commits is theirs.
+    if (intercept && !targetActor.system?.fullDefense) {
+      const fd = await foundry.applications.api.DialogV2.confirm({
+        window: { title: 'Interception — Full Defense' },
+        content: `<p>${Movement.interception(true).note}</p><p>Declare Full Defense for <strong>${foundry.utils.escapeHTML(targetActor.name)}</strong> now?
+          (No: the exchange runs as an ordinary defence.)</p>`,
+      });
+      if (fd) await targetActor.toggleFullDefense();
     }
 
     // ── Reach, and the election the longer-reach fighter is entitled to ──────────
@@ -586,6 +599,9 @@ export class SR3EItem extends Item {
       sight:      game.sr3e.SR3ESenses?.attackSight?.(actor, targetActor) ?? null,   // TODO 325
       atkProne,
       defProne,
+      // The declared movement (SR3 p.108, TODO 390) — the window preselects its movement row from these.
+      atkMove:    actor.system?.movementMode ?? '',
+      defMove:    targetActor.system?.movementMode ?? '',
       baseAtkTN:  dfltAtkTN,
       baseDefTN:  dfltDefTN,
       baseNote:   [reachHolder && `Reach ${reachDiff} to ${reachHolder === 'attacker' ? actor.name : targetActor.name}`, woundNote]
@@ -604,12 +620,21 @@ export class SR3EItem extends Item {
       gm.atkTN = Math.max(2, (Number(gm.atkTN) || 0) + d.atk);
       gm.defTN = Math.max(2, (Number(gm.defTN) || 0) + d.def);
     }
+    // Movement follows the same precedent (p.108, TODO 390): with no window the flow applies each fighter's declared mode itself.
+    const _mMove = gm.adjudicated === false
+      ? { atk: actor.system?.movementMode ?? '', def: targetActor.system?.movementMode ?? '', rough: false } : null;
+    const _mMoveNote = _mMove ? Movement.meleeNote(_mMove, actor.name, targetActor.name) : '';
+    if (_mMoveNote) {
+      const d = Movement.meleeDeltas(_mMove);
+      gm.atkTN = Math.max(2, (Number(gm.atkTN) || 0) + d.atk);
+      gm.defTN = Math.max(2, (Number(gm.defTN) || 0) + d.def);
+    }
     await actor.update({ 'system.targetsThisPhase': PhaseTargets.add(actor.system.targetsThisPhase, _mPhase, _mKey, tgtTok?.id ?? null, { melee: true }) });
 
     // Melee/Unarmed Attack — Complex, SR3 p.108 (TODO 48). The ATTACKER only: the defender's
     // half of the exchange is reactive and costs them nothing from their own phase. A further opponent
     // in the same phase is the SAME Complex Action (p.122, TODO 244): it used to be charged a second one.
-    if (!_mSameAction) game.sr3e.SR3EActionLedger?.charge(actor, 'meleeAttack', atkWeapon?.name ?? 'Unarmed');
+    if (!_mSameAction && !intercept) game.sr3e.SR3EActionLedger?.charge(actor, 'meleeAttack', atkWeapon?.name ?? 'Unarmed');   // an Interception is free (p.108)
 
     await game.sr3e.SR3EActor.postMeleeCard({
       attackerActorId:  actorRef(actor),
@@ -649,6 +674,9 @@ export class SR3EItem extends Item {
       // Who was down when the flow applied prone ITSELF (no window, TODO 245) — the card says so.
       // Null whenever the GM window opened: the GM's TNs already carry it.
       autoProne:        _mProne,
+      // Movement the flow applied itself (no window, p.108, TODO 390) · and an Interception's note (p.108).
+      autoMoveNote:     _mMoveNote || null,
+      interception:     intercept === true,
       calledShot:       calledShot.calledShot,
       charging:         calledShot.charging === true,
       calledShotTarget: calledShot.calledShotTarget,
@@ -3527,6 +3555,23 @@ export class SR3EItem extends Item {
           return `<div style="font-size:11px;color:var(--sr-muted);margin-top:4px">${row.label} — ${row.note}</div>`
             + bf(atkName, ctx.sight?.invisible) + bf(defName, ctx.sight?.invisibleRev);
         }
+        // Movement (SR3 p.108, TODO 390): a mode per fighter, preselected from each one's declaration, and the ground.
+        case 'movement': {
+          const modeSel = (id, who, pre) => `<label style="display:flex;align-items:center;gap:6px;margin:3px 0;font-size:12px">
+              <span style="min-width:200px">${escapeHTML(who)}</span>
+              <select id="${id}" style="flex:1">
+                <option value=""${pre ? '' : ' selected'}>— not moving / stationary —</option>
+                <option value="walk"${pre === 'walk' ? ' selected' : ''}>Walking (+1)</option>
+                <option value="run"${pre === 'run' ? ' selected' : ''}>Running (+4)</option>
+              </select></label>`;
+          return `<div style="margin:3px 0;font-size:12px">
+              <div style="font-size:11px;color:var(--sr-muted)">${row.label} — ${row.note}</div>
+              ${modeSel('gmm-move-atk', atkName, ctx.atkMove)}${modeSel('gmm-move-def', defName, ctx.defMove)}
+              <label style="display:flex;align-items:center;gap:6px;margin:3px 0"><input type="checkbox" id="gmm-move-rough"/>
+                Rough or difficult ground (walking +2, running +6 in all)</label>
+              ${(ctx.atkMove || ctx.defMove) ? `<div style="font-size:11px;color:var(--sr-muted);margin-left:206px">🏃 preselected from the declared movement — change it if they did not move</div>` : ''}
+            </div>`;
+        }
         case 'visibility':
           // Two axes, as in the ranged window: the condition, and which vision is in use.
           // Melee then HALVES the result (rounding down) except in Full Darkness —
@@ -3592,6 +3637,9 @@ export class SR3EItem extends Item {
           friends:             parseInt(el.querySelector('#gmm-friends')?.value) || 0,
           superiorPosition:    el.querySelector('#gmm-superior')?.value || null,
           prone:               el.querySelector('#gmm-prone')?.value || null,
+          moveAtk:             el.querySelector('#gmm-move-atk')?.value || '',
+          moveDef:             el.querySelector('#gmm-move-def')?.value || '',
+          moveRough:           el.querySelector('#gmm-move-rough')?.checked === true,
           multiTargetAtk:      parseInt(el.querySelector('#gmm-multi')?.value) || 0,
           visibilityCondition: el.querySelector('#gmm-vis-cond')?.value || '',
           visibilityVisionAtk: el.querySelector('#gmm-vis-type-atk')?.value || 'normal',
@@ -5795,6 +5843,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       targetTNs = Object.fromEntries(Object.entries(targetTNs).map(([id, n]) => [id, n + occupantSight.tnMod]));
       tnSource += `; partial cover through the windows +${occupantSight.tnMod}`;
     }
+    let _windowAdjudicated = false;   // did a GM look at it — the window carries the caster's declared movement (SR3 p.108, TODO 390)
     if (SR3EItem.spellTakesGMWindow(castRange) || isFling || isClout) {   // Fling: a ranged attack, cover and visibility count
       const negotiation = await game.sr3e.SR3EQuery.asGM('sr3e.spell.negotiate', {
         attackerUuid: actor.uuid,
@@ -5831,6 +5880,17 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       }
       const sit = Math.trunc(Number(negotiation?.situational) || 0);
       if (sit) tnSource += ` (incl. GM situational modifier ${sit > 0 ? '+' : ''}${sit})`;
+      _windowAdjudicated = negotiation?.adjudicated === true;
+    }
+    // A caster who is walking or running takes p.108's +1 / +4 on the Sorcery Test (TODO 390). The GM's window ticks it from the
+    // declaration and the GM may untick it; touch and personal spells, and a table that skips the window, get it here.
+    if (!_windowAdjudicated) {
+      const mv = Movement.declared(actor.system);
+      if (mv.mod) {
+        tn += mv.mod;
+        targetTNs = Object.fromEntries(Object.entries(targetTNs).map(([id, n]) => [id, n + mv.mod]));
+        tnSource += `; ${mv.mode === 'run' ? 'running' : 'walking'} +${mv.mod} (p.108)`;
+      }
     }
 
     // Step 4: Spell Pool allocation — compute from raw fields, not derived cache
