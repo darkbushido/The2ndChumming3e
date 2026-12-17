@@ -1143,6 +1143,18 @@ const MIGRATIONS = [
      */
     fixItem: item => ThrownWeapons.fixStrMin(item),
   },
+
+  {
+    version: '0.10.0',
+    label: 'The Great Dragon ATGM and the Vogeljager launcher are missile launchers that roll Launch Weapons (TODO 365, CC p.28)',
+    /**
+     * They shipped under `GATGM` and `VJMP`, which fire no missile and roll "Firearms". The pack is fixed; an owned copy is its own.
+     * The list is `WeaponCategoryFixes.FIXES` again (pure, tested), the same pass as TODO 301's.
+     * ⚠ **This OVERWRITES, and argues for it:** a field changes only while it still holds the exact wrong value we shipped,
+     * on a firearm of that exact name. Idempotent. World items, actors and unlinked tokens.
+     */
+    fixItem: WeaponCategoryFixes.fixItem,
+  },
 ];
 
 /**

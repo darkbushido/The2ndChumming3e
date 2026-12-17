@@ -40,6 +40,21 @@ export async function run(t) {
   t.is('a second run changes nothing (ballista)', fix(apply(ballista(), fix(ballista()))), null);
   t.ok('a fixed Street Sweeper is no longer a shock weapon', ShockStun.isShock(sweeper().system) && !ShockStun.isShock(apply(sweeper(), fix(sweeper())).system));
 
+  // TODO 365 — the Great Dragon ATGM and the Vogeljager launcher were no missile launchers at all (CC p.28).
+  const dragon = (system = {}) => ({ type: 'firearm', name: 'Great Dragon ATGM', system: { category: 'GATGM', skill: 'Gunnery', attribute: 'quickness', ...system } });
+  const vogel = (system = {}) => ({ type: 'firearm', name: 'Vogeljager Man Portable', system: { category: 'VJMP', skill: 'Gunnery', attribute: 'quickness', ...system } });
+  const missile = { 'system.category': 'MisLn', 'system.skill': 'Launch Weapons', 'system.attribute': 'intelligence' };
+  t.eq('Great Dragon as shipped → missile launcher, Launch Weapons/Intelligence (CC p.28)', fix(dragon()), missile);
+  t.eq('Vogeljager as shipped → the same', fix(vogel()), missile);
+  t.eq('a GM\'s own Great Dragon category is kept, the skill corrected', fix(dragon({ category: 'HvyWp' })), { 'system.skill': 'Launch Weapons', 'system.attribute': 'intelligence' });
+  t.is('a second run changes nothing (dragon)', fix(apply(dragon(), fix(dragon()))), null);
+  t.is('a second run changes nothing (vogeljager)', fix(apply(vogel(), fix(vogel()))), null);
+  const gd = pack('great-dragon-atgm.sr3e-firearm-1203.json'), vj = pack('vogeljager-man-portable.sr3e-firearm-1210.json');
+  t.eq('pack: both are missile launchers', [gd, vj].map(d => [d.system.category, d.system.skill, d.system.attribute]), [['MisLn', 'Launch Weapons', 'intelligence'], ['MisLn', 'Launch Weapons', 'intelligence']]);
+  t.is('pack: both already fixed', fix(gd) ?? fix(vj), null);
+  t.ok('a migration numbered 0.10.0 applies them to owned copies',
+    /label: 'The Great Dragon ATGM and the Vogeljager launcher[\s\S]{0,1200}fixItem: WeaponCategoryFixes\.fixItem/.test(readFileSync(join(ROOT, 'scripts/SR3EMigrations.js'), 'utf8')));
+
   t.ok('every entry names its book and page', WeaponCategoryFixes.FIXES.every(f => /CC p\.\d+/.test(f.source)));
 
   // The pack source carries the fix.

@@ -8,12 +8,26 @@
  * Each warhead is an `ammunition` item of that class: `damage` 16D, its own `blast`, `flechette` for
  * anti-personnel (the flechette rules, p.120), `ammoType: 'antiVehicle'` for anti-vehicle, and
  * `intelligence` for a missile (blank = an unguided rocket).
+ *
+ * TODO 365 — the Cannon Companion and SOTA 2064 launchers that name their own projectile (CC p.28, SotA2064 p.34):
+ * a round with `specialFor` fits only those launchers, a launcher on `SPECIALIZED` takes only such rounds
+ * (a generic one — the IWS, the Lasher, the Spike — takes the core six), `scatterBonus` is the "+2" of 2D6 + 2,
+ * `targetMod` the Vogeljager's +4 against the ground, and `designator` a Ballista Mk III that must be directed.
  */
 import { AmmoStock } from './ammo-stock.mjs';
 import { Blast } from './blast.mjs';
 
+/** A launcher's name, for comparing — no case or stray spaces. */
+const key = name => String(name ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+
 export const Rocket = {
   LAUNCHER_CLASS: 'MisLn',
+  /** CC p.28: specialized launchers "are compatible only with a specific rocket or missile type" — by shipped name. */
+  SPECIALIZED: ['Arbelast II MAW', 'Ballista Mis. Launcher', 'Great Dragon ATGM', 'M79B1 LAW', 'Vogeljager Man Portable', 'Briefcase Rocket'],
+  /** CC p.28, p.27: a single-shot disposable launcher — "useless except as an unwieldly club" once fired. */
+  DISPOSABLE: ['M79B1 LAW', 'Spike', 'Briefcase Rocket'],
+  /** SotA2064 p.34: the Briefcase Rocket's ranges are "half normal". */
+  RANGE_SCALE: { 'briefcase rocket': 0.5 },
   /** The Weapon Range Table's minimum range for a missile launcher, in metres (p.111). */
   MIN_RANGE: 20,
 
@@ -91,6 +105,76 @@ export const Rocket = {
   notes(warhead, successes) {
     const out = ['Arrives on Combat Phase 1 of the last Initiative Pass of this Combat Turn (p.120).'];
     if (warhead === 'av' && !(successes > 0)) out.push('⚠ No successes: anti-vehicle projectiles do not explode if they miss (p.280) — the GM\'s call.');
+    return out;
+  },
+
+  isSpecialized(launcherName) {
+    return Rocket.SPECIALIZED.some(n => key(n) === key(launcherName));
+  },
+
+  /** The launchers a round names (`specialFor`: one or several names split by , ; or |). */
+  roundLaunchers(ammoSystem) {
+    return String(ammoSystem?.specialFor ?? '').split(/[,;|]/).map(n => n.trim()).filter(Boolean);
+  },
+
+  /**
+   * Does this round go into the launcher called `launcherName`? · CC p.28. A round that names launchers fits those
+   * alone; one that names none fits a generic launcher, never a specialized one. No launcher name: nothing to refuse.
+   */
+  fitsLauncher(ammoSystem, launcherName) {
+    if (!key(launcherName)) return true;
+    const named = Rocket.roundLaunchers(ammoSystem);
+    if (named.length) return named.some(n => key(n) === key(launcherName));
+    return !Rocket.isSpecialized(launcherName);
+  },
+
+  /** A one-shot launcher: by name, or by the "One use ONLY" printed in its accessories (CC p.27-28). */
+  disposable(launcherName, system = null) {
+    return Rocket.DISPOSABLE.some(n => key(n) === key(launcherName))
+      || /\bone[ -]use\b/i.test(String(system?.accessories ?? ''));
+  },
+
+  /** Multiply a launcher's range bands (Briefcase Rocket: half, SotA2064 p.34). */
+  rangeBands(bands, launcherName) {
+    const f = Rocket.RANGE_SCALE[key(launcherName)] ?? 1;
+    return bands.map(b => Math.floor(b * f));
+  },
+
+  /** Metres added to the 2D6 scatter — the "2D6 + 2" of the Arbelast II and the LAW (CC p.28). */
+  scatterBonus(ammoSystem) {
+    return Math.max(0, Math.floor(Number(ammoSystem?.scatterBonus) || 0));
+  },
+
+  /** The scatter before any success or Intelligence comes off: the dice, plus the round's bonus. */
+  scatterDistance(rolls, bonus = 0) {
+    return rolls.reduce((a, b) => a + b, 0) + Math.max(0, Number(bonus) || 0);
+  },
+
+  /** A round's own target-number modifier (the Vogeljager at a ground target: +4, CC p.28). */
+  targetMod(ammoSystem) {
+    return Math.floor(Number(ammoSystem?.targetMod) || 0);
+  },
+
+  /**
+   * The launch exhaust behind the tube · CC p.28: *"Unless otherwise noted"* a launcher makes a blast zone 1 m wide
+   * and 12 m long, 12M reduced by 1 per metre; the M79B1 LAW's is 1 m by 10 m, 10M — and the Briefcase Rocket is the LAW's
+   * statistics (SotA2064 p.34).
+   */
+  exhaust(launcherName) {
+    const law = key(launcherName) === 'm79b1 law' || key(launcherName) === 'briefcase rocket';
+    return law ? { width: 1, length: 10, power: 10, level: 'M' } : { width: 1, length: 12, power: 12, level: 'M' };
+  },
+
+  /**
+   * What the attack card says about the launcher and the round — the GM's to apply, nothing is enforced.
+   * `launcher` is `{ name, system }`, `round` the loaded round's `system`.
+   */
+  fireNotes({ name, system = null } = {}, round = null) {
+    const out = [];
+    const x = Rocket.exhaust(name);
+    out.push(`Launch exhaust (CC p.28): anyone in the ${x.width} m by ${x.length} m zone behind the launcher takes ${x.power}${x.level}, −1 Power per metre from it.`);
+    if (round?.designator) out.push('This missile must be directed by a laser, microwave or radar designator (CC p.28).');
+    if (Rocket.disposable(name, system)) out.push('A disposable launcher: spent once fired, useless except as a club (CC p.28).');
     return out;
   },
 };

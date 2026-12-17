@@ -1,0 +1,38 @@
+{
+  "_key": "!items!b60c79e2074636dc",
+  "doc": {
+    "_id": "b60c79e2074636dc",
+    "name": "Arbelast II MAW Rocket",
+    "type": "ammunition",
+    "system": {
+      "damage": "15D",
+      "ammoType": "regular",
+      "loadMechanism": "b",
+      "countedIn": "rounds",
+      "gunClass": "MisLn",
+      "forWeapon": "",
+      "specialFor": "Arbelast II MAW",
+      "rounds": 1,
+      "reloads": 0,
+      "roundsPerReload": 0,
+      "weight": 2.5,
+      "availability": "8/48 hrs",
+      "cost": 900,
+      "streetIndex": "2",
+      "legality": "1-J",
+      "bookPage": "cc.28",
+      "notes": "<p>A heavier rocket and warhead than the LAW's, treated as a high-explosive rocket (CC p.28).</p><p>Fits only Arbelast II MAW (CC p.28: a specialized launcher takes no other round). High-explosive (CC p.28).</p><p>CC p.28: 15D, Blast –1/.5m, scatter 2D6 + 2 m less 1 m per success (SR3 p.120). Legality 1-J.</p>",
+      "blast": "-1/.5m",
+      "scatterBonus": 2,
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a break swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
+    },
+    "effects": [],
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-core-grenades"
+      }
+    },
+    "img": "systems/The2ndChumming3e/styles/icons/ammo-rocket.svg"
+  },
+  "embedded": {}
+}

@@ -8679,4 +8679,78 @@ export const MUTANTS = [
               from: '' },
     was: 'the quickened-spell barrier test had no result poster; MitS p.83 (TODO 394)',
   },
+
+  {
+    id:     'rocket-specialized-launcher-takes-any-round',
+    suite:  'rocket',
+    module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'fitsLauncher',
+    was:    'a Ballista, Arbelast or M79B1 loaded or bought any rocket or missile; CC p.28: a specialized launcher takes only its own (TODO 365)',
+    impl:   () => true,
+  },
+  {
+    id:     'rocket-generic-launcher-takes-named-rounds',
+    suite:  'rocket',
+    module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'fitsLauncher',
+    was:    'an IWS, Lasher or Spike was offered the Ballista\'s and Great Dragon\'s own missiles (TODO 365)',
+    impl:   function (sys, name) {
+      const named = this.roundLaunchers(sys);
+      return named.length ? named.some(n => n.toLowerCase() === String(name).trim().toLowerCase()) : true;
+    },
+  },
+  {
+    id:     'rocket-scatter-bonus-dropped',
+    suite:  'rocket',
+    module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'scatterDistance',
+    was:    'the Arbelast II and the LAW scattered 2D6 instead of 2D6 + 2 (CC p.28, TODO 365)',
+    impl:   rolls => rolls.reduce((a, b) => a + b, 0),
+  },
+  {
+    id:     'rocket-briefcase-full-range',
+    suite:  'rocket',
+    module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'rangeBands',
+    was:    'the Briefcase Rocket fired at the LAW\'s full ranges, not half (SotA2064 p.34, TODO 365)',
+    impl:   bands => bands,
+  },
+  {
+    id:     'rocket-law-exhaust-is-generic',
+    suite:  'rocket',
+    module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'exhaust',
+    was:    'the M79B1 LAW\'s launch exhaust stated as the generic 1 m by 12 m, 12M instead of 1 m by 10 m, 10M (CC p.28, TODO 365)',
+    impl:   () => ({ width: 1, length: 12, power: 12, level: 'M' }),
+  },
+  {
+    id:     'rocket-disposable-reusable',
+    suite:  'rocket',
+    module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'disposable',
+    was:    'the Spike, the LAW and the Briefcase Rocket were treated as reusable once fired (CC p.27-28, TODO 365)',
+    impl:   () => false,
+  },
+  {
+    id: 'rocket-reload-offers-any-round', suite: 'rocket',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   '(Rocket.isRocket(i.system) && Rocket.fitsLauncher(i.system, this.name))',
+              from: 'Rocket.isRocket(i.system)' },
+    was: 'reloading a specialized launcher offered every rocket in the pack (CC p.28, TODO 365)',
+  },
+  {
+    id: 'rocket-round-tn-dropped', suite: 'rocket',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   'const baseTN     = 4 + pre.mod + roundTN;',
+              from: 'const baseTN     = 4 + pre.mod;' },
+    was: 'the Vogeljager fired at the ground without its +4 target number (CC p.28, TODO 365)',
+  },
+  {
+    id: 'rocket-spent-launcher-never-marked', suite: 'rocket',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   "if (rocket && Rocket.disposable(this.name, this.system)) await this.setFlag('The2ndChumming3e', 'spent', true);",
+              from: '' },
+    was: 'a fired disposable launcher stayed in service (CC p.28, TODO 365)',
+  },
+  {
+    id: 'rocket-scatter-bonus-not-carried', suite: 'rocket',
+    source: { file: 'scripts/documents/SR3EActor.js',
+              to:   'const rawDist   = Rocket.scatterDistance(distRolls, state.aoeScatterBonus);',
+              from: 'const rawDist   = Rocket.scatterDistance(distRolls);' },
+    was: 'the resolver ignored the round\'s scatter bonus even when the item carried it (TODO 365)',
+  },
 ];

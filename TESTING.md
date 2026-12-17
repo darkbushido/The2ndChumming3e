@@ -5018,3 +5018,23 @@ Four tokens on the scene: **Mage** (casts Invisibility on **Sam**), **Sam**; vie
 - [ ] **☠ She falls…** posts a card: the shaman is mundane, Mental Flaws = her Spirit Energy in points, and each hive spirit's Force Test (TN twice Force + SE; good merges Force + SE). A passed one has a GM-only **Make it a free spirit** button: click it and the spirit gets `free`, Spirit Energy 1 and a 1D3 count of free powers (flags), plus a chat roll. Nothing is deleted.
 - [ ] **🦟 Mosquito feeding…**: pick a Mosquito spirit and a victim; the card shows Force vs unaugmented Body and the boxes (net successes). **🦗 Mantid cycle…** with Force 6 / SE 2 / males 3, 4, 4: consumed 8, males left 0, 0, 3, hours 11, may invest 16 Force, plus a 2D6-weeks roll.
 - [ ] Reload the world: the incubation (`incubation`, `incubatingUntil`) and every flag above are still on the spirit. Note anything that is not what MitS pp.127-137 say.
+
+## 181. 🚀 Rockets and missiles, closing TODO 233 (SR3 p.111, p.120, p.149, p.280-281; **full Foundry restart** after `npm run packs:build`/`packs:install` with Foundry closed; reload all clients)
+Walk **§127** (the six core rounds on the IWS Multi-Launcher) first, then:
+- [ ] The Rocket/Missile table (p.120): HE/AP rockets scatter 2D6, **AV** falls off 8 a metre; the card's blast circle for a 16D HE round is 16 m, for AV 2 m. Open the Ranged GM window for a rocket: the range row is the 150/450/1200/3000 set, TN 4/5/6/9.
+- [ ] Fire a **missile** (Intelligence 3-4) at a vehicle token inside the template: the dialog offers the vehicle by name with its Signature as the TN (+2 in a city), and the Intelligence dice tick (editable). A rocket (no Intelligence) shows neither row.
+- [ ] The card says the round arrives on **Phase 1 of the last Initiative Pass** (p.120). Nothing is applied: the GM clicks the wound boxes.
+- [ ] Soak a vehicle caught in an **HE** blast: half the Power and a Level down (p.149); an **AV** blast keeps Power and Level and halves the armour. A person caught by an AV blast resists it as any explosion.
+- [ ] 🧱 behind a wall that falls: AV meets half the Barrier Rating, AP double; a vehicle behind it takes (Power − Barrier) ÷ 2.
+
+## 182. 🚀 The named launchers and rounds (TODO 365 — CC p.27-28, SotA2064 p.34; **full Foundry restart**: the ammunition model gained `specialFor`, `scatterBonus`, `targetMod`, `designator`; reload all clients)
+After `npm run packs:build` (Foundry closed) and a world migration run (0.10.0 ships the Great Dragon / Vogeljager recategorisation).
+- [ ] Compendium *CC Ammunition* lists eight rounds: Arbelast II MAW Rocket, Ballista Mk I/II/III, Great Dragon ATGM Missile, M79B1 LAW Rocket, Vogeljager Missile (anti-air) and (ground target). Each carries its printed Damage, Blast, Weight, Availability, Cost, 1-J.
+- [ ] 🛒 **Buy ammo** on the **Ballista** offers exactly its three rounds; on the **IWS**, **Spike** or **Aztechnology Lasher** exactly the core six; on the **Arbelast** only its rocket; on the **M79B1 LAW** and the **Briefcase Rocket** the LAW rocket; on the **Great Dragon** its missile; on the **Vogeljager** its two profiles. ↻ Reload lists the same.
+- [ ] Open the **Great Dragon ATGM** and **Vogeljager Man Portable** (old copies too, after the migration): category **MisLn**, they roll **Launch Weapons** (Intelligence), and take part in the rocket flow.
+- [ ] Fire the **Arbelast** rocket (15D HE): scatter on the card reads 2D6 **+ 2** (compare several shots: the raw scatter is never below 4); fire the **M79B1** (12D, +2 too). Ballista Mk I/II/III: 14D, circle 2 m, plain 2D6; Mk II adds 6 dice, Mk III 5, and Mk III's card says it must be directed by a designator.
+- [ ] **Vogeljager (ground target)**: the dialog's TN carries **+4** with a note; 8D and a 4 m circle (−2 per half metre). **Anti-air**: 14D, 7 m circle, no modifier.
+- [ ] **Briefcase Rocket**: the range note halves (75/225/600/1500 m bands; the minimum range under 20 m is still warned).
+- [ ] Every card of these launchers carries the **launch exhaust** line (1 m by 12 m, 12M, −1 per metre; the **LAW** and the **Briefcase Rocket** 1 m by 10 m, 10M). Nothing is applied.
+- [ ] Fire the **M79B1 LAW**, the **Spike** or the **Briefcase Rocket**: the card says it is spent. Load or fire it again: a dialog asks *Fire it anyway?* / *Load it anyway?* — No stops, Yes puts it back in service. A reusable launcher (Lasher, Great Dragon) never asks.
+- [ ] Let the roll explode (TN 7+ missile at a Signature 7 vehicle): the card after the explosion still scatters with the bonus and shows the exhaust line.

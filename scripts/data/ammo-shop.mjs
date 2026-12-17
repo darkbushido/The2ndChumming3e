@@ -78,7 +78,7 @@ export const AmmoShop = {
     if (!AmmoStock.fits(sys, crit.mech, crit.classes, crit.model)) return false;
     if (!crit.accepts(sys.ammoType || 'regular')) return false;
     if (crit.launcher && !MiniGrenade.isMiniGrenade(sys)) return false;
-    if (crit.rocket && !Rocket.isRocket(sys)) return false;
+    if (crit.rocket && !(Rocket.isRocket(sys) && Rocket.fitsLauncher(sys, crit.model))) return false;   // a specialized launcher takes only its own round (CC p.28, TODO 365)
     if (AmmoStock.unit(sys) === 'reloads' && crit.magSize > 0 && Number(sys.roundsPerReload) !== crit.magSize) return false;
     return true;
   },
@@ -112,7 +112,7 @@ export const AmmoShop = {
     if (crit?.magSize) parts.push(`${crit.magSize}-round ${crit.mech ? `(${crit.mech})` : 'magazine'}`);
     if (crit?.gunClass) parts.push(`${crit.gunClass} class`);
     if (crit?.launcher) parts.push('mini-grenades only');
-    if (crit?.rocket) parts.push('rockets and missiles only');
+    if (crit?.rocket) parts.push(Rocket.isSpecialized(crit.model) ? 'its own rocket or missile only (CC p.28)' : 'rockets and missiles only');
     return `🔫 Ammunition for ${name}${parts.length ? ` — ${parts.join(', ')}` : ''} (SR3 p.279)`;
   },
 };

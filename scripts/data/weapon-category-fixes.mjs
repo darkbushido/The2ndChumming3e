@@ -11,6 +11,10 @@
  *   - **Ballista** shipped as `BlsTa` (an upstream code, rolled as nothing). CC p.28: *"the Ballista
  *     consists of a backpack mechanism that deploys a shoulder-firing missile tube"* — a missile launcher
  *     (`MisLn`, Launch Weapons/Intelligence, SR3 p.86).
+ *   - **Great Dragon ATGM** and **Vogeljager Man Portable** (TODO 365) shipped as `GATGM` and `VJMP` — codes with no
+ *     range row, no skill and no rocket flow, so each rolled "Firearms" and could not load a missile. CC p.28 puts
+ *     both among the missile launchers: *"Missile and rocket launchers use the statistics and rules on pp. 120 and
+ *     279 of SR3. A character firing a rocket or missile launcher uses the Launch Weapons skill."*
  *
  * ONE list, read by the pack source (`packs-src/sr3e-cc-firearms`, already corrected) and by the world
  * migration through `fixItem`.
@@ -31,6 +35,11 @@ export const WeaponCategoryFixes = {
     { name: 'Ballista Mis. Launcher', field: 'category',   from: 'BlsTa',    to: 'MisLn',         source: CC28 },
     { name: 'Ballista Mis. Launcher', field: 'skill',      from: 'Gunnery',  to: 'Launch Weapons', source: `${CC28}; SR3 p.86` },
     { name: 'Ballista Mis. Launcher', field: 'attribute',  from: 'quickness', to: 'intelligence', source: `${CC28}; SR3 p.86` },
+    ...['Great Dragon ATGM', 'Vogeljager Man Portable'].flatMap(name => [
+      { name, field: 'category',  from: name === 'Great Dragon ATGM' ? 'GATGM' : 'VJMP', to: 'MisLn',          source: `${CC28}: "Missile and rocket launchers use the statistics and rules on pp. 120 and 279 of SR3"` },
+      { name, field: 'skill',     from: 'Gunnery',   to: 'Launch Weapons', source: `${CC28}: "uses the Launch Weapons skill"; SR3 p.86` },
+      { name, field: 'attribute', from: 'quickness', to: 'intelligence',   source: `${CC28}; SR3 p.86` },
+    ]),
   ],
 
   /** A firearm's update delta, or null. Matched by exact name, firearms only. */

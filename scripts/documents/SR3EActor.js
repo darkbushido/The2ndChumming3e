@@ -3135,6 +3135,8 @@ _prepareCharacter(sys, attr) {
         aoeBlast:            options.aoeBlast           ?? '',
         aoeWarhead: options.aoeWarhead ?? '',
         aoeIntelligence: options.aoeIntelligence ?? 0,
+        aoeScatterBonus: options.aoeScatterBonus ?? 0,
+        aoeRocketNotes: options.aoeRocketNotes ?? [],
         aoeImpact: options.aoeImpact ?? false,
         aoeLauncher: options.aoeLauncher ?? false,
         aoeSafetyOff: options.aoeSafetyOff ?? false,
@@ -3223,6 +3225,8 @@ _prepareCharacter(sys, attr) {
       aoeBlast:              options.aoeBlast              ?? '',
       aoeWarhead: options.aoeWarhead ?? '',
       aoeIntelligence: options.aoeIntelligence ?? 0,
+      aoeScatterBonus: options.aoeScatterBonus ?? 0,
+      aoeRocketNotes: options.aoeRocketNotes ?? [],
       aoeImpact: options.aoeImpact ?? false,
       aoeLauncher: options.aoeLauncher ?? false,
       aoeSafetyOff: options.aoeSafetyOff ?? false,
@@ -3860,7 +3864,7 @@ _prepareCharacter(sys, attr) {
           const gCfg   = SR3E.grenadeTypes?.[gType] ?? { scatterDice: 1, scatterReduction: 2 };
           const dirRoll   = Math.ceil(Math.random() * 6);
           const distRolls = Array.from({ length: gCfg.scatterDice ?? 1 }, () => Math.ceil(Math.random() * 6));
-          const rawDist   = distRolls.reduce((a, b) => a + b, 0);
+          const rawDist   = Rocket.scatterDistance(distRolls, state.aoeScatterBonus);   // 2D6 + 2 for the Arbelast and the LAW (CC p.28)
           const reduction = Rocket.scatterReduction(successes, gCfg.scatterReduction ?? 2, state.aoeIntelligence);
           const scatterDist = Math.max(0, rawDist - reduction);
           const DIRS = ['', 'overthrown (long)', 'long & right', 'short & right', 'short', 'short & left', 'long & left'];
@@ -4639,6 +4643,8 @@ _prepareCharacter(sys, attr) {
         aoeBlast:           state.aoeBlast           ?? '',
         aoeWarhead: state.aoeWarhead ?? '',
         aoeIntelligence: state.aoeIntelligence ?? 0,
+        aoeScatterBonus: state.aoeScatterBonus ?? 0,
+        aoeRocketNotes: state.aoeRocketNotes ?? [],
         aoeImpact: state.aoeImpact ?? false,
         aoeLauncher: state.aoeLauncher ?? false,
         aoeSafetyOff: state.aoeSafetyOff ?? false,
@@ -5526,7 +5532,7 @@ _prepareCharacter(sys, attr) {
       }
     } else {
       const isRocket = state.grenadeType === 'rocket';
-      const rocketNotes = isRocket ? Rocket.notes(state.aoeWarhead, successes)
+      const rocketNotes = isRocket ? [...Rocket.notes(state.aoeWarhead, successes), ...(state.aoeRocketNotes ?? [])]
         .map(n => `<div style="font-size:11px;margin-top:3px;color:var(--sr-amber)">${n}</div>`).join('') : '';
       stagingHtml = `<div class="sr-staging-result">💥 ${basePower}${level}${isStun ? ' Stun' : ''} ${isRocket ? (state.aoeIntelligence > 0 ? 'missile' : 'rocket') : 'grenade'} — ${successes} hit${successes !== 1 ? 's' : ''}<div style="margin-top:3px">${scatterDesc}</div>${hitLines}${rocketNotes}${clearBtn}</div>`;
     }

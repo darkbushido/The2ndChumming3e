@@ -368,6 +368,19 @@ Requires a scene.
   gets through, after the wall (TODO 412).
 - Said on the card, never enforced: arrival on Phase 1 of the last Initiative Pass; an AV round with no successes
   does not explode if it misses (p.280) — the GM's call.
+- **Named launchers and rounds** (TODO 365 · CC p.27-28, SotA2064 p.34, `Rocket`): a launcher on `Rocket.SPECIALIZED`
+  (Arbelast II MAW, Ballista, Great Dragon, M79B1 LAW, Vogeljager, Briefcase Rocket) takes only a round whose `specialFor`
+  names it; a generic one (IWS, Lasher, Spike) takes only rounds with none (`Rocket.fitsLauncher`, in reload and 🛒). The
+  eight CC rounds live in `sr3e-cc-ammunition` (generator `tools/build-core-grenades.mjs`); the LAW round also names the
+  Briefcase Rocket (same statistics). The Vogeljager's ground use is its own profile (8D, −2/.5 m, `targetMod` +4).
+  `scatterBonus` is the "2D6 + 2" (carried as `aoeScatterBonus`); `designator` is the Mk III's card note.
+- **Disposable** launchers (M79B1 LAW, Spike, Briefcase Rocket, or "One use ONLY" in accessories) get the `spent` flag when
+  fired; firing or loading one asks, never refuses (`SR3EItem._confirmSpent`). The Briefcase Rocket's range bands are half
+  (`Rocket.rangeBands`); its minimum range is not. **Launch exhaust** (1 m x 12 m, 12M, −1/m; LAW and Briefcase 10 m, 10M)
+  is a card line only. The Great Dragon and Vogeljager launchers were `GATGM`/`VJMP` (no rocket flow, "Firearms" skill) —
+  recategorised to `MisLn` by `WeaponCategoryFixes` + a 0.10.0 migration.
+- ⚠ Not modelled: a Ballista magazine **mixing** round types (the launcher holds one loaded type); vehicle-mounted missiles keep
+  the vehicle weapon flow.
 
 ### Clouds — smoke, gas, flash  · *SR3 p.283, p.250, p.112* — TODO 164
 `scripts/data/area-effect.mjs` (`kind`, `look`, wind `shiftExpiry`, `gasToxin`, `flashMods`) and
