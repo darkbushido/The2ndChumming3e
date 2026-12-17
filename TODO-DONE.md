@@ -11439,7 +11439,6 @@ refused); Briefcase Rocket half ranges; Great Dragon and Vogeljager recategorise
 flow. Choices made for the maintainer to confirm: speed loaders and belts are NOT tied to one weapon (SR3 p.281 names clips only); an AV round
 "misses" on a roll with no successes (p.280); a mixed Ballista magazine is not modelled; the Briefcase's minimum range stays 20 m.
 
-
 ## 369. ✅ Foci, ritual sorcery and conjuring extras — remainder of [#176](#176) (provisional number) — 2d7b5786, 6bc452b1, 42932264
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
