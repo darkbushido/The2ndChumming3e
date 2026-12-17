@@ -34,11 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**65 open.** 363 done — see [TODO-DONE.md](TODO-DONE.md).
+**63 open.** 365 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[232](#232) The Karma award table<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[413](#413) The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number) |
+| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[232](#232) The Karma award table<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[413](#413) The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
@@ -145,28 +145,6 @@ anywhere. To settle with the maintainer:
 
 ⚠ **The stopgap until then:** the Legwork dialog lets the GM pick the Level (1/2/3), defaulted from Loyalty capped at
 3 (`Legwork.levelFromLoyalty`, `scripts/data/legwork.mjs`) — the maintainer's call, 2026-10-25.
-
-## 282. Vehicle weapons fire with no recoil — **found 2026-10-27**
-
-**Group:** 📕 Rules not implemented · **Systems:** ranged, vehicles
-
-Building weapon mounts (TODO 234): a firearm on a vehicle fires through the personal fire dialog and now takes its mount's recoil
-(fixed and turret halve, pintle RC 2, ring RC 6 — R3R pp.136-140). A **vehicle weapon** (autocannon, railgun, vehicle laser…)
-fires through `SR3EItem.rollVehicleWeapon`, which has no fire-mode step and no recoil at all, so a burst from a turret autocannon
-costs nothing. **Wanted:** read R3R's vehicle-weapon firing rules (modes, recoil, gunnery-recoil adjusters p.137) and give that
-roll the same recoil, mount and all. The maintainer chose to keep it out of the mounts slice (2026-10-27).
-
-## 308. Side-firing fixed mounts: recoil onto Handling and a Crash Test — **found in the 0.9.0 rules check, 2026-11-19**
-
-**Group:** 📕 Rules not implemented · **Systems:** vehicles, ranged
-
-SR3 p.307: a fixed mount fires in a fixed arc; a **side-firing** fixed mount adds its recoil to the
-vehicle's **Handling** and forces a **Crash Test**. Since 0.9.0 (TODO 234) a fixed mount halves recoil and an
-external fixed mount takes 1 off Signature, but there is no side-firing concept: no arc on the mount, so
-nothing adds recoil to Handling or offers the Crash Test. Ledger unit `rules/vehicles.md#67` (`diverges`).
-Shape: an arc on the fixed mount (forward / back / side); firing a side mount posts the Handling penalty and
-**offers** the Crash Test (offer, never apply). Pure rule in `scripts/data/`, unit test and mutant.
-Related: vehicle-weapon recoil, [#282](#282).
 
 ## 315. Blood spirits — summon them (MitS p.133-134) — **requested 2026-11-20, provisional**
 
