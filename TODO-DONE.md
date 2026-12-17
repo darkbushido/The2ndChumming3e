@@ -10314,7 +10314,7 @@ once the figure is known) and posts it; nothing deducted. The barrel extension's
 
 ## 278. ✅ Weapon damage — a destroyed barrel's repair, and the barrel extension's price — **requested 2026-10-27** — done 9398968b
 
-**Closed 2026-12-08** (9398968b): the ✔ Repaired dialog pre-fills 50% of the gun and shows CC's Barrel Extension as a reference line (15 DP, 120¥ — `ModRemoval.repairReference`, CC p.74, p.80); mutant `barrel-reference-at-design-markup`, TESTING §128. Remainder — anything else damaging a weapon: [#367](TODO.md#367).
+**Closed 2026-12-08** (9398968b): the ✔ Repaired dialog pre-fills 50% of the gun and shows CC's Barrel Extension as a reference line (15 DP, 120¥ — `ModRemoval.repairReference`, CC p.74, p.80); mutant `barrel-reference-at-design-markup`, TESTING §128. Remainder — anything else damaging a weapon: [#367](#367).
 
 The maintainer, after [#277](#277): *"we haven't done anything with weapon damage. I'd rule that it would cost the same as
 a barrel extension."* Today a failed gas-vent removal marks the gun `needsRepair` (part `barrel`); ✔ Repaired on its sheet asks the
@@ -10407,6 +10407,8 @@ Building weapon mounts (TODO 234): a firearm on a vehicle fires through the pers
 fires through `SR3EItem.rollVehicleWeapon`, which has no fire-mode step and no recoil at all, so a burst from a turret autocannon
 costs nothing. **Wanted:** read R3R's vehicle-weapon firing rules (modes, recoil, gunnery-recoil adjusters p.137) and give that
 roll the same recoil, mount and all. The maintainer chose to keep it out of the mounts slice (2026-10-27).
+
+**Maintainer's rulings, 2026-12-17:** an adjuster and a gyro are summed across the vehicle (every fixed mount and turret); the wider heavy-weapon list stays (MG types, autocannon, any cannon or naval gun); BF/FA damage staging applies to vehicle weapons; the vehicle gyro is read from a mod's name. Built in `9e454a62`.
 
 ## 283. ✅ Buy or build a modded item — its whole price before it reaches the sheet — **requested 2026-10-27** · 38f917f6
 
@@ -10916,6 +10918,8 @@ nothing adds recoil to Handling or offers the Crash Test. Ledger unit `rules/veh
 Shape: an arc on the fixed mount (forward / back / side); firing a side mount posts the Handling penalty and
 **offers** the Crash Test (offer, never apply). Pure rule in `scripts/data/`, unit test and mutant.
 Related: vehicle-weapon recoil, [#282](#282).
+
+**Maintainer's rulings, 2026-12-17:** Handling takes the shot's **final** recoil, after compensation; the card offers a **Driving Test** at the raised Handling (Rigger 3 p.136), and a failed test then offers the existing Crash Test. Both offered, never rolled automatically; the Driving Test is gated to the driver (`_isDeciderId`). Built in `9e454a62` and the follow-up commit.
 
 ## 309. ✅ Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95) — **requested 2026-11-19**
 
@@ -11489,6 +11493,21 @@ refused); Briefcase Rocket half ranges; Great Dragon and Vogeljager recategorise
 flow. Choices made for the maintainer to confirm: speed loaders and belts are NOT tied to one weapon (SR3 p.281 names clips only); an AV round
 "misses" on a roll with no successes (p.280); a mixed Ballista magazine is not modelled; the Briefcase's minimum range stays 20 m.
 
+## 367. ✅ Weapon damage beyond the gas vent — remainder of [#278](#278) (provisional number) — **filed 2026-12-08** — done a5f3954f
+
+**Group:** 📕 Rules not implemented · **Systems:** gear, ranged
+
+Only a failed gas-vent removal damages a gun today (`needsRepair`, part `barrel`). Nothing else does: dropping it, a called shot at the
+weapon, an explosion. **The maintainer's call** whether and how — then the book's rules for each (SR3 called shots p.114-115; CC).
+
+**Closed 2026-12-17** (a5f3954f). ⚠ The books print **no rule** for damaging a weapon (SR3 p.114-115, p.119, p.124-125 and the Cannon Companion
+searched). Built the most book-faithful reading, for the maintainer to rule on: a weapon is a small barrier (Barrier Rating 6, Heavy
+Material, p.124); a called shot, a melee blow or a blast reads at twice it (p.119, p.125) through the Barrier Effect Table; out of
+action at half the rating (the regular-door rule, p.125, by analogy); a drop does nothing (CC p.86, disarming). 🔫 Weapon Damage tool and
+GM-only offers on a called shot naming a weapon and on a blast; nothing applied. `WeaponDamage`, TESTING §187, mutants `weapon-damage-*`.
+
+**The maintainer's rulings (2026-12-17):** a weapon's starting Barrier Rating is 6 (Heavy Material), or **4 (Average Material) for non-metal weapons** (bows, crossbows, slings, clubs, whips, staves), by category or name, editable per weapon (`WeaponDamage.defaultFor`). Out of action at **half the rating or less**. Kept: 50% of the weapon's cost to repair, a drop does nothing (CC p.86), the called-shot offer whenever the component names a weapon, and the blast card listing everyone caught.
+
 ## 369. ✅ Foci, ritual sorcery and conjuring extras — remainder of [#176](#176) (provisional number) — 2d7b5786, 6bc452b1, 42932264
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
@@ -11846,6 +11865,19 @@ p.149) does not say which comes first. Rockets did this before grenades did. The
 
 **Ruling (the maintainer, 2026-12-14):** the **wall first**, then the vehicle: (Power − Barrier Rating) ÷ 2, for
 grenades and rockets alike.
+
+## 413. ✅ The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number) — **found in TODO 411** — done a5f3954f
+
+**Group:** 📕 Rules not implemented · **Systems:** ranged, gear
+
+CC p.13: the launcher's range is an aerodynamic grenade's (SR3 p.119) and its payload scatters the same way; two
+characters may anchor it, adding 1 to the target number and to the scatter dice, with the lowest Strength of the three
+setting range. The system gives it the `SL` bands (STR × 1/2/3/5, not from the book), rolls it as a single-target
+weapon and has no anchor option. It already rolls Projectile Weapons.
+
+**Closed 2026-12-17** (a5f3954f): the launcher takes the area path with the aerodynamic row at the lowest Strength of those holding it, scatters
+2D6, and asks the payload (a carried grenade, or any object) and the two anchors (+1 TN, +1 scatter die) first. `SlingLauncher`,
+TESTING §186, mutants `sling-*`. The Sling Shot keeps the shuriken bands.
 
 ## 414. The weakest Sling Shot is filed as Strength Minimum 2; it is the Strength 1 one (provisional number) — **found in TODO 411** ✅ `7cec64e3`
 

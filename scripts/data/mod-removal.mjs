@@ -32,6 +32,8 @@ export const PERMANENT = {
  */
 export const REPAIR = {
   barrel: { share: 0.5, as: '50% of the gun', page: "the maintainer's ruling, TODO 278", reference: 'barrelExtension' },
+  /** A weapon put out of action by a called shot, a blast or a drop (TODO 367): the barrel's share, until the maintainer rules (CC prints none). */
+  frame:  { share: 0.5, as: '50% of the weapon', page: "the barrel's ruling carried over, TODO 367" },
 };
 
 /** A gunsmith contact's rate, ¥ an hour, by contact Level · CC p.79. */

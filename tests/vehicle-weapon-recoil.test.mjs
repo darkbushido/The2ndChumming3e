@@ -84,7 +84,7 @@ export async function run(t) {
     [V.sideFire({ mount: fixedMount('side'), recoil: 3, handling: 4, vehicleType: 'hovercraft' }).against, V.sideFire({ mount: fixedMount('side'), recoil: 3, handling: 4, vehicleType: 'boat' }).against], [10, 13]);
   t.is('a forward mount posts nothing', V.sideFire({ mount: fixedMount('forward'), recoil: 3, handling: 4 }), null);
   t.is('a side shot with no recoil still calls the Crash Test (adds 0)', V.sideFire({ mount: fixedMount('side'), recoil: 0, handling: 4 }).added, 0);
-  t.ok('the card says Crash Test', /Crash Test/.test(side.note));
+  t.ok('the card says Driving Test against the raised Handling, and a failure crashes', /Driving Test against 7/.test(side.note) && /crash/.test(side.note));
 
   /* ── Wiring (source-level) ────────────────────────────────────────────────── */
   const item = readSource('scripts/documents/SR3EItem.js');
@@ -95,6 +95,15 @@ export async function run(t) {
   t.ok('…posts the side-firing card', /_postSideFireCard\(actor, vmount, vFire\.recoilTN\)/.test(body));
   const card = item.slice(item.indexOf('static async _postSideFireCard'), item.indexOf('static async _promptVehicleWeaponRollOptions'));
   t.ok('the side card OFFERS the Crash Test as a button and rolls nothing', /sr-crash-open-btn/.test(card) && !/runCrash|rollPool|runDrivingTest/.test(card));
+  t.ok('the side card also OFFERS the Driving Test at the raised Handling', /sr-side-drive-btn/.test(card) && /Driving Test vs Handling \$\{side\.against\}/.test(card));
+  const sr3e = readSource('scripts/sr3e.js');
+  const drive = sr3e.slice(sr3e.indexOf("querySelectorAll('.sr-side-drive-btn')"), sr3e.indexOf("querySelectorAll('.sr-side-drive-btn')") + 900);
+  t.ok('the Driving Test button rolls, so exactly one user decides (_isDeciderId) and it is one-shot guarded', /_isDeciderId\(btn\.dataset\.deciderId\)/.test(drive) && /_claimBtn\(btn, mid, 'sidedrive', i\)/.test(drive));
+  t.ok('…and runs the Driving Test with the side-firing figure', /runDrivingTest\(vehicle, null, \{ sideFire:/.test(drive));
+  const sheet = readSource('scripts/sheets/SR3EVehicleSheet.js');
+  t.ok('the Driving Test adds the recoil to Handling, and keeps it when the road surface changes',
+    /const handling = OffRoad\.handling\(actor\) \+ defTnMod \+ sideAdd;/.test(sheet) && /OffRoad\.handling\(actor, offEl\.value === '1'\) \+ defTnMod \+ sideAdd/.test(sheet));
+  t.ok('…and a failed Driving Test still offers the Crash Test (not rolled for them)', /crashOnFailVehicleId: actor\.id/.test(sheet));
   t.ok('the data model carries a mount arc', /arc:\s+new StringField/.test(readFileSync(new URL('../scripts/data/ItemDataModels.js', import.meta.url), 'utf8')));
   t.ok('the sheet has an arc picker wired', /sr-arc-pick/.test(readFileSync(new URL('../scripts/sheets/SR3EVehicleSheet.js', import.meta.url), 'utf8')));
 }

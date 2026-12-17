@@ -58,6 +58,8 @@ const INTEGRALRC = { module: '../scripts/data/integral-rc.mjs', klass: 'Integral
 const BARRIER = { module: '../scripts/data/barrier.mjs', klass: 'Barrier' };
 const TOKENNUDGE = { module: '../scripts/data/token-nudge.mjs', klass: 'TokenNudge' };
 const SHOTGUN = { module: '../scripts/data/shotgun.mjs', klass: 'Shotgun' };
+const WDMG = { module: '../scripts/data/weapon-damage.mjs', klass: 'WeaponDamage' };
+const SLING = { module: '../scripts/data/sling-launcher.mjs', klass: 'SlingLauncher' };
 const WCATFIX = { module: '../scripts/data/weapon-category-fixes.mjs', klass: 'WeaponCategoryFixes' };
 const MODFIX = { module: '../scripts/data/mod-book-fixes.mjs', klass: 'ModBookFixes' };
 const FAMILIES = { module: '../scripts/data/rated-families.mjs', klass: 'RatedFamilies' };
@@ -8905,6 +8907,128 @@ export const MUTANTS = [
       return Object.keys(delta).length ? delta : null;
     },
   },
+  // ── TODO 413: the Sling Launcher (CC p.13) ────────────────────────────────────────────────────────────
+  {
+    id: 'sling-anchors-add-no-target-number', suite: 'sling-launcher', ...SLING, method: 'tnMod',
+    was: 'two anchors holding the ends cost no extra target number (CC p.13, TODO 413)',
+    impl: () => 0,
+  },
+  {
+    id: 'sling-anchors-add-no-scatter-die', suite: 'sling-launcher', ...SLING, method: 'extraScatterDice',
+    was: 'two anchors held the ends and the payload scattered with the ordinary dice (CC p.13, TODO 413)',
+    impl: () => 0,
+  },
+  {
+    id: 'sling-range-at-highest-strength', suite: 'sling-launcher', ...SLING, method: 'strength',
+    was: 'range was measured from the strongest of the three, not the lowest (CC p.13, TODO 413)',
+    impl: (drawer, anchors = [], anchored = false) => {
+      const all = [drawer, ...(anchored ? anchors : [])].map(Number).filter(n => n > 0);
+      return all.length ? Math.max(...all) : null;
+    },
+  },
+  {
+    id: 'sling-anchor-under-minimum-unnoticed', suite: 'sling-launcher', ...SLING, method: 'short',
+    was: 'an anchor below the Strength Minimum was never named (CC p.13, TODO 413)',
+    impl: () => [],
+  },
+  {
+    id: 'sling-range-uses-drawers-strength', suite: 'sling-launcher',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   'Math.max(1, opts.slingStrength ?? actor?.system',
+              from: 'Math.max(1, actor?.system' },
+    was: 'the sling launcher ranged at the drawer\'s own Strength even with weaker anchors (CC p.13, TODO 413)',
+  },
+  {
+    id: 'sling-ranges-as-any-grenade', suite: 'sling-launcher',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   '.filter(([k]) => !opts.slingStrength || k === SlingLauncher.GRENADE_TYPE));',
+              from: ';' },
+    was: 'the sling launcher offered every grenade row instead of the aerodynamic grenade\'s (CC p.13, SR3 p.119, TODO 413)',
+  },
+  {
+    id: 'sling-launcher-does-not-scatter', suite: 'sling-launcher',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   'const isAoE = sling || (this.system.isAoE ?? false);',
+              from: 'const isAoE = this.system.isAoE ?? false;' },
+    was: 'the sling launcher rolled as a single-target weapon and never scattered (CC p.13, TODO 413)',
+  },
+  {
+    id: 'sling-extra-scatter-die-ignored', suite: 'sling-launcher',
+    source: { file: 'scripts/documents/SR3EActor.js',
+              to:   '(gCfg.scatterDice ?? 1) + Math.max(0, Number(state.aoeScatterDice) || 0)',
+              from: '(gCfg.scatterDice ?? 1)' },
+    was: 'the resolver rolled the ordinary scatter dice though the roll carried the anchors\' extra one (CC p.13, TODO 413)',
+  },
+  {
+    id: 'sling-grenade-not-used-up', suite: 'sling-launcher',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   'if (sling && grenade) await grenade._consumeThrown();',
+              from: '' },
+    was: 'a grenade thrown from the sling launcher stayed in the pack (CC p.13, TODO 413)',
+  },
+  // ── TODO 367: damage to a weapon (SR3 p.114, p.119, p.124-125; CC p.86) ───────────────────────────────
+  {
+    id: 'weapon-damage-shot-read-at-normal-rating', suite: 'weapon-damage', ...WDMG, method: 'assess', needsOriginal: '_orig',
+    was: 'a called shot at a weapon was read against its normal Barrier Rating, not twice it (SR3 p.125, TODO 367)',
+    impl: function (a) { return this._orig({ ...a, cause: 'dropped' }); },
+  },
+  {
+    id: 'weapon-damage-drop-hurts-with-no-power', suite: 'weapon-damage', ...WDMG, method: 'assess', needsOriginal: '_orig',
+    was: 'a dropped weapon took damage though a disarmed weapon "suffers none" (CC p.86, TODO 367)',
+    impl: function (a) { return this._orig({ ...a, power: a.cause === 'dropped' ? Math.max(6, Number(a.power) || 0) : a.power }); },
+  },
+  {
+    id: 'weapon-damage-never-out-of-action', suite: 'weapon-damage', ...WDMG, method: 'assess', needsOriginal: '_orig',
+    was: 'a weapon reduced to half its rating or less was never put out of action (SR3 p.125 by analogy, TODO 367)',
+    impl: function (a) { return { ...this._orig(a), outOfAction: false }; },
+  },
+  {
+    id: 'weapon-damage-out-of-action-only-at-zero', suite: 'weapon-damage', ...WDMG, method: 'assess', needsOriginal: '_orig',
+    was: 'a weapon was out of action only when its rating reached 0, not at half (SR3 p.125 by analogy, TODO 367)',
+    impl: function (a) { const r = this._orig(a); return { ...r, outOfAction: r.nothing ? r.outOfAction : r.after <= 0 }; },
+  },
+  {
+    id: 'weapon-damage-harmless-hit-marks', suite: 'weapon-damage', ...WDMG, method: 'assess', needsOriginal: '_orig',
+    was: 'a hit that did nothing still put a weapon at half its rating out of action (TODO 367)',
+    impl: function (a) { const r = this._orig(a); return { ...r, outOfAction: r.outOfAction || r.after <= r.base / 2 }; },
+  },
+  {
+    id: 'weapon-damage-forgets-earlier-hits', suite: 'weapon-damage', ...WDMG, method: 'assess', needsOriginal: '_orig',
+    was: 'each hit on a weapon started from its full rating, so damage never added up (TODO 367)',
+    impl: function (a) { return this._orig({ ...a, record: null }); },
+  },
+  {
+    id: 'weapon-damage-sub-word-weapon-match', suite: 'weapon-damage', ...WDMG, method: 'mentionsWeapon',
+    was: 'a called shot at the "gunner\'s seat" was offered as a shot at a weapon (TODO 367)',
+    impl: text => /gun|pistol|rifle|weapon|sword|blade/i.test(String(text ?? '')),
+  },
+  {
+    id: 'weapon-damage-repair-is-free', suite: 'weapon-damage',
+    module: '../scripts/data/mod-removal.mjs', klass: 'ModRemoval', method: 'repairCost',
+    was: 'a weapon put out of action had no repair price (TODO 367, TODO 278)',
+    impl: (gun, part = 'barrel') => (part === 'frame' ? null : Math.round(Math.max(0, Number(gun?.system?.cost) || 0) * 0.5)),
+  },
+  {
+    id: 'weapon-damage-repair-keeps-the-rating', suite: 'weapon-damage',
+    source: { file: 'scripts/SR3EItemMods.js',
+              to:   "await gun.unsetFlag('The2ndChumming3e', 'weaponDamage');",
+              from: '' },
+    was: 'a repaired weapon kept its lowered Barrier Rating (TODO 367)',
+  },
+  {
+    id: 'weapon-damage-players-may-record', suite: 'weapon-damage',
+    source: { file: 'scripts/sr3e.js',
+              to:   "if (!game.user.isGM) return _denyBtn(btn, 'Only the GM rules on damage to a weapon.');",
+              from: '' },
+    was: 'a player could record damage to a weapon from the card (TODO 367)',
+  },
+  {
+    id: 'weapon-damage-blast-never-offers', suite: 'weapon-damage',
+    source: { file: 'scripts/documents/SR3EActor.js',
+              to:   "postRollHtml += SR3EActor._weaponDamageOffer({ cause: 'blast',",
+              from: "void ({ cause: 'blast'," },
+    was: 'a blast card never offered the GM damage to the weapons of those caught (TODO 367)',
+  },
   {
     id: 'ledger-others-dropped', suite: 'spirit-karma', module: '../scripts/data/ledger.mjs', klass: 'Ledger', method: 'revertPlan',
     was: 'the undo plan forgot what the purchase wrote on other actors, so ↺ left a guard elemental guarding (TODO 219)',
@@ -9155,5 +9279,38 @@ export const MUTANTS = [
               to:   'await SR3EItem._postSideFireCard(actor, vmount, vFire.recoilTN);',
               from: 'void (actor, vmount, vFire.recoilTN);' },
     was: 'firing a side-facing fixed mount never posted the Handling penalty or offered the Crash Test (TODO 308)',
+  },
+  {
+    id: 'weapon-damage-wooden-weapon-is-heavy-material', suite: 'weapon-damage', ...WDMG, method: 'defaultFor',
+    was: 'a bow, a club or a whip started at Heavy Material 6 like a gun (the maintainer, 2026-12-17, TODO 367)',
+    impl: () => 6,
+  },
+  {
+    id: 'weapon-damage-tool-ignores-material', suite: 'weapon-damage',
+    source: { file: 'scripts/SR3EWeaponDamage.js',
+              to:   'rec ? WeaponDamage.rating(rec).base : WeaponDamage.defaultFor(weapon)',
+              from: 'WeaponDamage.rating(rec).base' },
+    was: 'the Weapon Damage dialog pre-filled 6 whatever the weapon was made of (TODO 367)',
+  },
+  {
+    id: 'vweapon-side-drive-test-plain-handling', suite: 'vehicle-weapon-recoil',
+    source: { file: 'scripts/sheets/SR3EVehicleSheet.js',
+              to:   'const handling = OffRoad.handling(actor) + defTnMod + sideAdd;',
+              from: 'const handling = OffRoad.handling(actor) + defTnMod;' },
+    was: 'the side-firing Driving Test rolled against the plain Handling — the recoil is added to it (R3 p.136, TODO 308)',
+  },
+  {
+    id: 'vweapon-side-drive-anyone-rolls', suite: 'vehicle-weapon-recoil',
+    source: { file: 'scripts/sr3e.js',
+              to:   "if (!_isDeciderId(btn.dataset.deciderId)) return _denyBtn(btn, 'Only the driver (or the GM) makes this Driving Test.');",
+              from: "if (!_mineId(btn.dataset.deciderId)) return _denyBtn(btn, 'Only the driver (or the GM) makes this Driving Test.');" },
+    was: 'every owner of the vehicle could roll the side-firing Driving Test — a button that rolls is exactly one user\'s (CLAUDE.md)',
+  },
+  {
+    id: 'vweapon-side-drive-not-offered', suite: 'vehicle-weapon-recoil',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   '<button class="sr-side-drive-btn"',
+              from: '<button class="sr-side-gone-btn"' },
+    was: 'the side-firing card offered only the Crash Test, not the Driving Test the book calls for (R3 p.136, TODO 308)',
   },
 ];

@@ -1506,7 +1506,7 @@ export const SR3E = {
     HCB:  [5, 15, 40, 60],   // Heavy Crossbow
     TK:   [1, 2, 3, 5],      // Thrown Knife
     SH:   [1, 2, 5, 7],      // Shuriken
-    SL:   [1, 2, 3, 5],      // Sling (not in book — ≈ thrown knife)
+    SL:   [1, 2, 3, 5],      // Sling Launcher: unused — it ranges as an aerodynamic grenade (CC p.13, TODO 413)
     GR:   [1, 2, 3, 5],      // Thrown grenade (STR-based; AoE grenades use the AoE flow)
     BOL:  [1, 2, 3, 5],      // Bolas (not in book — ≈ thrown knife)
     Ctrp: [1, 1, 1, 1],      // Caltrop (dropped, not really thrown)

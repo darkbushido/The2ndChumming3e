@@ -38,6 +38,8 @@ import { OffRoad } from '../data/off-road.mjs';
 import { vehicleStat } from '../data/vehicle-mods.mjs';
 import { Fling } from '../data/fling.mjs';
 import { ThrownWeapons } from '../data/thrown-weapons.mjs';
+import { SlingLauncher } from '../data/sling-launcher.mjs';
+import { WeaponDamage } from '../data/weapon-damage.mjs';
 import { Clout } from '../data/clout.mjs';
 import { Hands } from '../data/hands.mjs';
 import { TwoWeapon } from '../data/two-weapon.mjs';
@@ -1322,8 +1324,11 @@ export class SR3EItem extends Item {
   // A spent disposable launcher (CC p.28, TODO 365): said and asked, never refused.
   if (this.type === 'firearm' && Rocket.isLauncher(this.system) && !(await SR3EItem._confirmSpent(this, 'fire'))) return null;
 
-  const isAoE = this.system.isAoE ?? false;
+  // The Sling Launcher scatters its payload like an aerodynamic grenade (CC p.13, TODO 413) — whatever its AoE box says.
+  const sling = SlingLauncher.is(this);
+  const isAoE = sling || (this.system.isAoE ?? false);
   let rawDamage = Shotgun.damageCode(this.system) || '';   // normal rounds in a Roomsweeper: 9M (SR3 p.277)
+  if (sling) rawDamage = '';   // the sling's damage is "Per object": the payload's (CC p.13)
 
   if (isAoE) {
     // ── AoE path (thrown / launched) ──────────────────────────────────────────
@@ -1336,13 +1341,22 @@ export class SR3EItem extends Item {
     }
     // A launcher fires the mini-grenade it was loaded with: its Damage Code, blast and area are the
     // grenade's — "by grenade", SR3 p.283 (TODO 163). A thrown grenade is its own round.
-    const grenade    = this._loadedGrenade();
-    const round      = MiniGrenade.round(this.system, grenade?.system ?? null);
+    // A Sling Launcher throws what it is given (CC p.13, TODO 413): the payload, and who holds the ends, are asked first.
+    let slingSetup = null;
+    if (sling) {
+      slingSetup = await SR3EItem._promptSlingSetup(actor, this);
+      if (!slingSetup) return null;
+    }
+    const grenade    = sling ? slingSetup.grenade : this._loadedGrenade();
+    const round      = sling ? (grenade?.system ?? {}) : MiniGrenade.round(this.system, grenade?.system ?? null);
     const roundName  = grenade ? `${this.name} (${grenade.name})` : this.name;
-    if (grenade?.system.damage) rawDamage = grenade.system.damage;
+    if (sling) rawDamage = slingSetup.damageCode;
+    else if (grenade?.system.damage) rawDamage = grenade.system.damage;
     const parsedRaw  = SR3EItem.parseDamageCode(rawDamage, actor);
     // A gas / smoke / flash grenade has no Damage Code but still lands and marks an area (TODO 155, p.283).
-    const areaEffect = AreaEffect.of(round, parsedRaw);
+    // A sling's object with none just lands: said, with a 1 m mark, its effect the GM's.
+    const areaEffect = AreaEffect.of(round, parsedRaw)
+      ?? (sling && !parsedRaw ? { text: 'The object lands here — its effect is the GM\'s (CC p.13).', radius: 1, turns: null } : null);
     const power  = parsedRaw?.power ?? 5;
     // The blast reaches as far as its Power lasts at THIS grenade's falloff — a defensive grenade
     // (−1 per half metre) runs out at half the distance (SR3 p.119, TODO 150).
@@ -1366,6 +1380,10 @@ export class SR3EItem extends Item {
       armorQTN: this._getDefaultAttribute() === 'quickness' ? (actor.system.derived?.armorQuicknessTN ?? 0) : 0,
       perceiving: AstralPerception.mundaneTN(actor.system),
     });
+    if (sling && slingSetup.anchored) {   // two characters hold the ends: +1 TN (CC p.13)
+      pre.mod += SlingLauncher.tnMod(true);
+      pre.parts.push(`Two anchors +${SlingLauncher.tnMod(true)}`);
+    }
     const launcher   = this.type === 'firearm' && MiniGrenade.isLauncher(this.system);
     // Rockets and missiles (SR3 p.120, TODO 233): the loaded round says which, and its warhead.
     const rocket       = this.type === 'firearm' && Rocket.isLauncher(this.system);
@@ -1379,7 +1397,8 @@ export class SR3EItem extends Item {
     const aim = { max: SR3EItem.maxAim(actor, this), held: TakeAim.points(actor.system.aim, this.id) };
     aim.spans = aim.held > 0 && TakeAim.spans(actor.system.aim, game.sr3e.SR3EActionLedger?.phaseOf(actor));
     const weaponOpts = await SR3EItem._promptWeaponRollOptionsAoE(rawDamage, actor, { throwDistance, pre, launcher, aim, rocket, intelligence, vehicles,
-      launcherName: this.name, roundTN: rocket ? Rocket.targetMod(grenade?.system) : 0 });
+      launcherName: this.name, roundTN: rocket ? Rocket.targetMod(grenade?.system) : 0,
+      slingStrength: sling ? slingSetup.strength : null });
     if (!weaponOpts) return null;
 
     let   tn                 = weaponOpts.tn;
@@ -1398,7 +1417,8 @@ export class SR3EItem extends Item {
     );
 
     let pool  = 0;
-    let label = `${roundName} [${effectiveRawDamage}] — ${launcher || rocket ? 'Fire' : 'Throw'}`;
+    let label = `${roundName} [${effectiveRawDamage || 'object'}] — ${launcher || rocket || sling ? 'Fire' : 'Throw'}`;
+    if (sling) label += ` (range at Strength ${slingSetup.strength}${slingSetup.anchored ? '; two anchors: +1 TN, +1 scatter die' : ''})`;
     let defTnMod = 0, defAllowPool = false, defPoolCap = Infinity;
     if (skill) {
       // Improved Ability / augmentation dice for this weapon's skill.
@@ -1494,12 +1514,14 @@ export class SR3EItem extends Item {
     options.aoeWarhead       = rocket ? Rocket.warhead(grenade?.system) : '';   // '' = not a rocket (TODO 233)
     options.aoeIntelligence  = intelligence;   // comes off the scatter (p.120)
     options.aoeScatterBonus  = rocket ? Rocket.scatterBonus(grenade?.system) : 0;   // 2D6 + 2 (CC p.28, TODO 365)
+    options.aoeScatterDice   = sling ? SlingLauncher.extraScatterDice(slingSetup.anchored) : 0;   // +1 die with two anchors (CC p.13, TODO 413)
     options.aoeRocketNotes   = rocket ? Rocket.fireNotes(this, grenade?.system) : [];   // exhaust, designator, spent — said, never applied
     options.skipWoundMod     = true;   // pre-applied in the roll-options TN (throwPreTN)
 
     // A thrown grenade is Throw Weapon; a launcher is Fire Weapon — Simple, SR3 p.106-107 (TODO 48).
     game.sr3e.SR3EActionLedger?.charge(actor, this._isConsumable() ? 'throwWeapon' : 'fireWeapon', this.name);
     await this._consumeThrown();
+    if (sling && grenade) await grenade._consumeThrown();   // the grenade it threw (CC p.13)
     await this._spendLaunchedRound();
     if (rocket && Rocket.disposable(this.name, this.system)) await this.setFlag('The2ndChumming3e', 'spent', true);   // CC p.28 (TODO 365)
     return actor.rollPool(pool, tn, label, { ...options, karmaDiceCap });
@@ -1962,6 +1984,8 @@ export class SR3EItem extends Item {
    * because its TN is 10 minus that band's base target number. */
   options.weaponType         = this.type;
   options.rangeBandIdx       = Number.isInteger(weaponOpts?.rangeBandIdx) ? weaponOpts.rangeBandIdx : null;
+  // A called shot at the target's weapon (SR3 p.114, TODO 367): the card offers the GM the weapon's damage.
+  options.calledWeapon       = weaponOpts?.calledShot === 'subtarget' && WeaponDamage.mentionsWeapon(weaponOpts.calledShotTarget);
 
   // Commit recoil — update rounds fired counter before the roll — and who was shot at (TODO 56.2).
   {
@@ -2286,17 +2310,22 @@ export class SR3EItem extends Item {
 
   /**
    * A side-firing fixed mount was fired (SR3 p.307, R3R p.136; TODO 308): state the Handling it makes the driver test against
-   * and OFFER the Crash Test (`.sr-crash-open-btn`). Nothing is rolled or applied. No card for any other mount.
+   * and OFFER the Driving Test against it (`.sr-side-drive-btn`, R3 p.136) and the Crash Test (`.sr-crash-open-btn`). Nothing is rolled
+   * or applied here. No card for any other mount.
    */
   static async _postSideFireCard(vehicle, mount, recoil) {
     const side = VehicleWeaponRecoil.sideFire({ mount, recoil, handling: OffRoad.handling(vehicle), vehicleType: vehicle.system?.vehicleType });
     if (!side) return null;
+    // The driver rolls the Driving Test (a jumped-in rigger or the seated driver); with none, the vehicle's own decider.
+    const driver = actorFrom(vehicle.system?.driverActorId?.trim() ?? '');
+    const driverRef = actorRef(driver ?? vehicle);
     return ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: vehicle }),
       content: `<div class="sr-roll-card">
         <div class="sr-roll-header">🚗 ${foundry.utils.escapeHTML(vehicle.name)} — side-firing mount</div>
         <div class="sr-staging-result" style="color:var(--sr-amber)">${foundry.utils.escapeHTML(side.note)}</div>
         <div class="sr-soak-action">
+          <button class="sr-side-drive-btn" data-vehicle-id="${actorRef(vehicle)}" data-decider-id="${driverRef}" data-added="${side.added}">🚗 Driving Test vs Handling ${side.against}</button>
           <button class="sr-crash-open-btn" data-vehicle-id="${actorRef(vehicle)}">💥 ${foundry.utils.escapeHTML(vehicle.name)} — Crash Test</button>
         </div>
       </div>`,
@@ -3008,6 +3037,78 @@ export class SR3EItem extends Item {
     return { mod: wound + armor + perc, parts };
   }
 
+  /**
+   * The Sling Launcher's setup · CC p.13 (TODO 413): what it throws (a grenade the character carries, or any
+   * object under a kilogram), and whether two characters hold the ends. Their Strengths are typed — they are
+   * other people — and the lowest of the three sets the range. Returns
+   * `{ grenade, damageCode, anchored, anchors, strength }`, or null if cancelled.
+   */
+  static async _promptSlingSetup(actor, weapon) {
+    const esc      = foundry.utils.escapeHTML;
+    const track    = game.settings.get('The2ndChumming3e', 'trackAmmo');
+    const grenades = actor.items.filter(i => i.type === 'thrown' && (i.system.isAoE ?? false)
+      && !i.getFlag('The2ndChumming3e', 'stored') && (!track || (i.system.quantity ?? 0) > 0));
+    const own      = Math.max(1, actor.system?.attributes?.strength?.value ?? actor.system?.attributes?.strength?.base ?? 1);
+    const strMin   = Number(weapon.system?.strMin) || 5;
+    const wire = (_app, html) => {
+      const el = html?.querySelector ? html : (html?.[0] ?? null);
+      if (!el) return;
+      const pick = el.querySelector('#sr-sling-payload');
+      const dmg  = el.querySelector('#sr-sling-damage');
+      const anc  = el.querySelector('#sr-sling-anchored');
+      const note = el.querySelector('#sr-sling-note');
+      const sync = () => {
+        const g = grenades.find(i => i.id === pick?.value);
+        if (dmg) { dmg.readOnly = !!g; if (g) dmg.value = g.system.damage ?? ''; }
+        el.querySelectorAll('.sr-sling-anchor-str').forEach(n => { n.disabled = !anc?.checked; });
+        const anchors = [...el.querySelectorAll('.sr-sling-anchor-str')].map(n => Number(n.value));
+        const notes = SlingLauncher.setupNotes({ strMin, drawer: own, anchors, anchored: !!anc?.checked });
+        if (note) note.innerHTML = notes.map(n => `<div>${esc(n)}</div>`).join('');
+      };
+      pick?.addEventListener('change', sync);
+      anc?.addEventListener('change', sync);
+      el.querySelectorAll('.sr-sling-anchor-str').forEach(n => n.addEventListener('input', sync));
+      sync();
+    };
+    let result = null;
+    await foundry.applications.api.DialogV2.wait({
+      render: (_event, dialog) => wire(dialog, dialog.element),
+      window: { title: `${weapon.name} — payload and anchors` },
+      content: `
+        <div style="padding:8px 0">
+          <div style="margin-bottom:10px"><label>Payload:
+            <select id="sr-sling-payload" style="margin-left:8px"><option value="">Another object (under ${SlingLauncher.MAX_KG} kg)</option>
+              ${grenades.map(g => `<option value="${g.id}">${esc(g.name)}${track ? ` (×${g.system.quantity ?? 0})` : ''}</option>`).join('')}
+            </select></label></div>
+          <div style="margin-bottom:10px"><label>Damage Code of the object:
+            <input type="text" id="sr-sling-damage" value="" placeholder="none" style="width:80px;margin-left:8px"/></label>
+            <div style="font-size:11px;color:var(--sr-muted);margin-top:4px">Blank: it just lands where it scatters and its effect is yours to rule (CC p.13: "Per object").</div></div>
+          <div style="margin-bottom:10px"><label><input type="checkbox" id="sr-sling-anchored"/>
+            Two characters hold the ends while you draw (+1 target number, +1 scatter die)</label>
+            <div style="margin-top:4px">Their Strength:
+              <input type="number" class="sr-sling-anchor-str" value="${own}" min="1" style="width:50px;margin:0 6px" disabled/>
+              <input type="number" class="sr-sling-anchor-str" value="${own}" min="1" style="width:50px" disabled/></div></div>
+          <div id="sr-sling-note" style="font-size:11px;color:var(--sr-amber)"></div>
+          <div style="font-size:11px;color:var(--sr-muted);margin-top:6px">Range is an aerodynamic grenade's (SR3 p.119) at the lowest Strength of those holding it (your own is ${own}); it scatters the same way. Each must meet Strength ${strMin}.</div>
+        </div>`,
+      buttons: [{
+        label: 'Continue', action: 'ok', default: true,
+        callback: (_e, _b, dialog) => {
+          const el       = dialog.element;
+          const anchored = !!el.querySelector('#sr-sling-anchored')?.checked;
+          const anchors  = [...el.querySelectorAll('.sr-sling-anchor-str')].map(n => Number(n.value));
+          const grenade  = grenades.find(i => i.id === el.querySelector('#sr-sling-payload')?.value) ?? null;
+          result = {
+            grenade, anchored, anchors,
+            damageCode: grenade ? (grenade.system.damage ?? '') : (el.querySelector('#sr-sling-damage')?.value ?? '').trim(),
+            strength: SlingLauncher.strength(own, anchors, anchored) ?? own,
+          };
+        },
+      }, { label: 'Cancel', action: 'cancel' }],
+    });
+    return result;
+  }
+
   static async _promptWeaponRollOptionsAoE(rawDamage, actor, opts = {}) {
     const SR3E       = game.sr3e.SR3E;
     const throwDist  = opts.throwDistance ?? null;
@@ -3015,7 +3116,8 @@ export class SR3EItem extends Item {
     const pre        = opts.pre ?? { mod: 0, parts: [] };
     const roundTN    = Number(opts.roundTN) || 0;   // a round's own modifier — the Vogeljager at the ground, +4 (CC p.28, TODO 365)
     const baseTN     = 4 + pre.mod + roundTN;
-    const str        = Math.max(1, actor?.system?.attributes?.strength?.value
+    // The Sling Launcher ranges at the lowest Strength of those holding it (CC p.13, TODO 413).
+    const str        = Math.max(1, opts.slingStrength ?? actor?.system?.attributes?.strength?.value
                               ?? actor?.system?.attributes?.strength?.base ?? 1);
     // ⚠ GRENADES have their own target-number row — Long is 8, not 6 (SR3 p.119). This used
     // to read `rangeTN`, which is the FIREARMS row, so every long throw was two points easier
@@ -3023,7 +3125,8 @@ export class SR3EItem extends Item {
     const rangeTNarr = SR3E.grenadeRangeTN ?? [0, 1, 4, 5];
     // A missile launcher offers only the rocket row; nothing else offers it (TODO 233).
     const gTypes     = Object.fromEntries(Object.entries(SR3E.grenadeTypes ?? {})
-      .filter(([k]) => (k === 'rocket') === !!opts.rocket));
+      .filter(([k]) => (k === 'rocket') === !!opts.rocket)
+      .filter(([k]) => !opts.slingStrength || k === SlingLauncher.GRENADE_TYPE));   // a sling ranges and scatters as an aerodynamic grenade (CC p.13)
 
     // Range band for a grenade type at the throw distance → { label, tnMod, beyond } or null.
     function bandFor(type) {
@@ -3105,7 +3208,7 @@ export class SR3EItem extends Item {
             ${pre.parts.length ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚡ TN modifiers: ${pre.parts.join(", ")} (pre-applied)</div>` : ''}
             ${roundTN ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚡ This round: ${roundTN > 0 ? '+' : ''}${roundTN} to the target number (CC p.28, pre-applied)</div>` : ''}</div>
           <div style="margin-bottom:10px"><label>Damage Code:
-            <input type="text" id="sr-damage" value="${rawDamage}" style="width:80px;margin-left:8px"/></label></div>
+            <input type="text" id="sr-damage" value="${rawDamage}" ${opts.slingStrength ? 'readonly title="The payload is chosen before the throw"' : ''} style="width:80px;margin-left:8px"/></label></div>
           ${missileRows}
           ${SR3EItem._aimRow(aimCtx)}
           ${game.sr3e.SR3EActor.karmaRollRow(actor)}
@@ -3211,9 +3314,9 @@ export class SR3EItem extends Item {
         </label>
         <div id="sr-subtarget-row" style="margin-top:6px;display:none">
           <label>Component:
-            <input type="text" id="sr-subtarget" placeholder="e.g. tires, window, fuel tank" style="width:170px;margin-left:8px"/>
+            <input type="text" id="sr-subtarget" placeholder="e.g. tires, window, fuel tank, their gun" style="width:170px;margin-left:8px"/>
           </label>
-          <div style="font-size:10px;color:var(--sr-muted);margin-top:2px">Vehicle-sized or larger targets only — usually needs Moderate+ damage to destroy.</div>
+          <div style="font-size:10px;color:var(--sr-muted);margin-top:2px">Vehicle-sized or larger targets only; the GM may allow a hand-held weapon (p.114) — the card then offers its damage. Usually needs Moderate+ damage to destroy.</div>
         </div>
       </div>` : '';
 
@@ -3411,9 +3514,9 @@ export class SR3EItem extends Item {
           </div>
           <div id="sr-subtarget-row-cs" style="margin-bottom:8px;display:none">
             <label>Component:
-              <input type="text" id="sr-subtarget-cs" placeholder="e.g. tires, window, fuel tank" style="width:170px;margin-left:8px"/>
+              <input type="text" id="sr-subtarget-cs" placeholder="e.g. tires, window, fuel tank, their gun" style="width:170px;margin-left:8px"/>
             </label>
-            <div style="font-size:10px;color:var(--sr-muted);margin-top:2px">Vehicle-sized or larger targets only.</div>
+            <div style="font-size:10px;color:var(--sr-muted);margin-top:2px">Vehicle-sized or larger targets only; the GM may allow a hand-held weapon (p.114) — the card then offers its damage.</div>
           </div>
           ${chargingOffered ? `
           <div style="margin-bottom:8px;padding:6px 8px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r)">

@@ -138,7 +138,7 @@ export const VehicleWeaponRecoil = {
     return {
       added, against, factor,
       note: `${mount.mod?.name ?? 'A side-firing fixed mount'} fired: the weapon's recoil ${num(recoil)}${mult} adds ${added} to Handling ${num(handling)} — `
-        + `the driver tests against ${against} or crashes, and a Crash Test is called (${PAGES.side}).`,
+        + `the driver makes a Driving Test against ${against}, and a failure is a crash (${PAGES.side}).`,
     };
   },
 };

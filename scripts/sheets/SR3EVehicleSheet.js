@@ -1178,7 +1178,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
    * (p.141) in place of the Driving Test's. The Maneuver Score rows need both vehicles' scores, so they are one
    * "other modifiers" field for the GM to fill from the Chase Scene.
    */
-  static async runDrivingTest(actor, driverOverride = null, { crash = null, collision = null } = {}) {
+  static async runDrivingTest(actor, driverOverride = null, { crash = null, collision = null, sideFire = null } = {}) {
     const sys        = actor.system;
     const driver = driverOverride ?? actorFrom(sys.driverActorId?.trim() ?? '');
     /* A drone the rigger isn't jumped into rolls its own Pilot Rating, with no pools: a secondary
@@ -1250,7 +1250,9 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     const offAllowed = OffRoad.applies(actor);
     const offNow     = OffRoad.active(actor);
     const keepsNow   = OffRoad.keepsSpeed(actor);
-    const handling = OffRoad.handling(actor) + defTnMod;   // defaulting TN modifier baked in
+    // A side-firing fixed mount's recoil is ADDED to Handling for this test (SR3 p.307, R3 p.136; TODO 308).
+    const sideAdd  = Math.max(0, Number(sideFire?.added) || 0);
+    const handling = OffRoad.handling(actor) + defTnMod + sideAdd;   // defaulting TN modifier baked in
 
     /* Vehicle damage raises the target number of every test involving the vehicle
      * (SR3 p.145) — the book's own Crash Test example opens with "Cruiser has taken Serious
@@ -1383,6 +1385,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
           ${infoRow('Skill', poolLabel)}
           ${infoRow('Autonav', `${autonav} (added out of combat)`)}
           ${infoRow('Handling (base TN)', `<span id="drv-handling">${handling}</span>`)}
+          ${sideAdd ? infoRow('Side-firing mount', `+${sideAdd} recoil on Handling (R3 p.136)`) : ''}
           ${vcrRating ? infoRow('VCR', `Rating ${vcrRating} — Control Pool ${cpLeft} of ${controlPool} left, up to ${cpDice} on this test when rigging`) : ''}
           ${perceiveTN ? infoRow('Perceiving', AstralPerception.note(tester.system)) : ''}
         </div>
@@ -1514,7 +1517,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
           if (hint) hint.style.display = offEl.value === '0' && Number(terrEl?.value) >= 1 ? '' : 'none';
         };
         offEl?.addEventListener('change', () => {
-          const h = OffRoad.handling(actor, offEl.value === '1') + defTnMod;
+          const h = OffRoad.handling(actor, offEl.value === '1') + defTnMod + sideAdd;
           el.querySelector('#drv-tn').value = h;
           el.querySelector('#drv-handling')?.replaceChildren(document.createTextNode(h));
           offUpdate(); offHint();

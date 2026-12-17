@@ -30,6 +30,7 @@ import { ArmorMods } from '../data/armor-mods.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { SR3EItemMods } from '../SR3EItemMods.js';
 import { ModRemoval } from '../data/mod-removal.mjs';
+import { WeaponDamage } from '../data/weapon-damage.mjs';
 import { VehicleMods } from '../data/vehicle-mods.mjs';
 import { keepValueOption } from '../data/select-keep.mjs';
 
@@ -278,8 +279,9 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
   /** A gun whose barrel a failed gas-vent removal destroyed (TODO 277): the reason, and ✔ Repaired for its owner. */
   _repairBanner() {
     const r = ModRemoval.needsRepair(this.document);
-    if (!r) return '';
-    return `<p class="sr-mod-warn">⚠ ${foundry.utils.escapeHTML(r.reason ?? 'Damaged')} — needs repair.
+    const hurt = WeaponDamage.chipText(WeaponDamage.record(this.document));   // a called shot, a blast, a drop (TODO 367)
+    if (!r && !hurt) return '';
+    return `<p class="sr-mod-warn">⚠ ${foundry.utils.escapeHTML(r ? (r.reason ?? 'Damaged') : hurt)} — ${r ? 'needs repair' : 'repair it to restore the rating'}.
       ${this.isEditable ? '<a class="sr-mod-repaired" title="Clear it once the gun is repaired">✔ Repaired</a>' : ''}</p>`;
   }
 

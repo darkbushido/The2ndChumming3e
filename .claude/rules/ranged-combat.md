@@ -281,7 +281,13 @@ SR3 p.117 — SHOTGUN SPREAD EXAMPLE, choke 3  (each # row is 1 m of width; it w
   Heavy = MG types, autocannon, any cannon or naval gun.
 - **Side-firing fixed mount** (SR3 p.307, R3 p.136): a fixed mount's `system.arc` on the `vehiclemod` (forward · rear · side,
   picked on the Mods tab). Firing a **side** one posts a card adding the shot's recoil to Handling (**×2 hovercraft, ×3 boat**)
-  and **offers** the Crash Test (`.sr-crash-open-btn`); nothing is rolled or applied. Turrets, pintles and rings have no arc.
+  and **offers** a **Driving Test** at the raised Handling (`.sr-side-drive-btn`, R3 p.136; the decider is the driver's, as it
+  rolls) — the Driving Test dialog carries the added recoil and keeps it when the road surface changes. A failed test offers
+  the existing 💥 Crash Test (`crashOnFailVehicleId`); nothing is rolled or applied on its own. Turrets, pintles and rings have no arc.
+- **Maintainer's rulings, 2026-12-17** (TODO 282, 308): Handling takes the **final** recoil, after compensation; the Driving Test
+  button comes first and the Crash Test follows a failure; the wider heavy-weapon list (MG types, autocannon, any cannon) stays;
+  a recoil adjuster and a gyro are summed across the vehicle; BF/FA damage staging applies to vehicle weapons; the vehicle gyro is
+  read from a mod's name (`…gyro-stabilization…`, not the Bike gear).
 
 ### Grenade timing, arming and the optional damage rule  · *SR3 p.118-119, p.282* — TODO 373
 `scripts/data/grenade-timing.mjs`. Every thrown or launched grenade (smoke and gas too, not rockets) is **held**: the
@@ -372,6 +378,36 @@ Requires a scene.
 - **Shared blast marker**: `SR3EActor._drawBlastArea(center, radiusM, {name,color})` → `{regionId, markerId}`
   and `SR3EActor._clearBlastButton(...)` — used by grenades and **spell AoE** (purple; no scatter or falloff,
   `SR3EItem._actorsInRadius` picks targets at cast; each resists at full Force).
+
+### The Sling Launcher  · *CC p.13, SR3 p.119* — TODO 413
+`scripts/data/sling-launcher.mjs` (`SlingLauncher`, pure). A projectile on the `SL` code (or named for it) always takes the
+**area path** (`rollWeapon` — `isAoE` is forced), because *"its payload scatters in the same way"* as an aerodynamic grenade.
+- **Range**: only the `aerodynamic` Grenade Range Table row is offered (SR3 p.119: Short ×3, Medium ×5, Long ×20, Extreme ×30
+  of Strength), at the **lowest Strength of those holding it**. Scatter is that row's 2D6 less 4 m per success.
+- **Two anchors** (`_promptSlingSetup`, asked before the template is placed): two characters hold the ends while a third
+  draws — **+1 target number** (`SlingLauncher.tnMod`, added to the pre-applied modifiers) and **+1 scatter die**
+  (`aoeScatterDice`, carried through every 💥 and read in `_postWaveCard`). Their Strengths are typed; each must meet the
+  Strength Minimum 5 — said, never refused.
+- **Payload**: a grenade the character carries (its Damage Code, blast and area, and one is used up), or any object under a
+  kilogram — a typed Damage Code, or none: it just lands, marks 1 m, and its effect is the GM's (damage is "Per object").
+- The skill stays Projectile Weapons (TODO 411); the Sling Shot keeps the shuriken's `SH` bands and is not this item.
+
+### Damage to a weapon  · *SR3 p.114, p.119, p.124-125; CC p.86* — TODO 367
+`scripts/data/weapon-damage.mjs` (`WeaponDamage`, pure), `scripts/SR3EWeaponDamage.js`. ⚠ **The books print no rule for
+damaging a weapon** (searched SR3 and the Cannon Companion). The weapon is read as a small barrier, with the rules the books
+do give, and **the GM clicks** — nothing is applied.
+- **Rating**: the Barrier Rating Table's Heavy Material, **6** (SR3 p.124), or Average Material, **4**, for a non-metal weapon —
+  bows, crossbows, slings, clubs, whips, staves (`WeaponDamage.defaultFor`; the maintainer, 2026-12-17) — editable per weapon; each damaging hit lowers it
+  (the Barrier Effect Table, `Barrier.effect`). Power is read against **twice** the rating for a ranged shot, a melee blow or
+  a blast (SR3 p.119, p.125); a drop at the normal rating.
+- **Out of action** at half the starting rating or less — the regular-door rule (SR3 p.125) by analogy — marks `needsRepair`
+  (part `frame`, 50% of the weapon's cost, the barrel's ruling carried over); a hit that does nothing never marks.
+  ✔ Repaired clears both flags. Lesser damage shows as a ⚠ chip and the item sheet's banner.
+- **Dropped** does nothing by itself: a disarmed weapon "lands at his feet, but no damage is inflicted" (CC p.86) — a Power
+  is only the GM's own ruling.
+- **Offers**: a ranged or melee **called shot** whose component names a weapon (`WeaponDamage.mentionsWeapon`; SR3 p.114 leaves
+  it to the GM whether a spot is accessible) and a **blast** (every character caught, with the Power that reached them) post
+  a GM-only 🔫 button; 🧰 tools carry 🔫 Weapon Damage. `options.calledWeapon` rides every explosion.
 
 ### Rockets and missiles  · *SR3 p.111, p.120, p.149, p.280-281* — TODO 233
 `scripts/data/rocket.mjs` (`Rocket`, pure). A `MisLn` launcher fires the AoE flow above with the rocket / missile
