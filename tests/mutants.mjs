@@ -36,6 +36,7 @@ const ICDAMAGE = { module: '../scripts/data/ic-damage.mjs', klass: 'IcDamage' };
 const HOSTRUN = { module: '../scripts/data/host-run.mjs', klass: 'HostRun' };
 const BLACKIC = { module: '../scripts/data/orthodox-black-ic.mjs', klass: 'OrthodoxBlackIC' };
 const ORTHOCC = { module: '../scripts/data/orthodox-cybercombat.mjs', klass: 'OrthodoxCybercombat' };
+const ORTHOMV = { module: '../scripts/data/orthodox-maneuvers.mjs', klass: 'OrthodoxManeuvers' };
 const OPENSTEPS_M = { module: '../scripts/data/open-steps.mjs', klass: 'OpenSteps' };
 const HOSTMAP = { module: '../scripts/data/host-map.mjs', klass: 'HostMap' };
 const SHEAFRULES = { module: '../scripts/data/sheaf-rules.mjs', klass: 'SheafRules' };
@@ -9206,5 +9207,114 @@ export const MUTANTS = [
               to:   'rec ? WeaponDamage.rating(rec).base : WeaponDamage.defaultFor(weapon)',
               from: 'WeaponDamage.rating(rec).base' },
     was: 'the Weapon Damage dialog pre-filled 6 whatever the weapon was made of (TODO 367)',
+  },
+  // ── TODO 403 / 405 — Orthodox cybercombat: the icon's monitor, simsense overload, maneuvers, Slow ──
+  {
+    id: 'orthocc-monitor-modifies-nothing', suite: 'orthodox-cybercombat', ...ORTHOCC, method: 'cmPenalty',
+    was: 'a damaged icon making its tests at the undamaged target number (the attack TN ignored orthodoxMatrixCM)',
+    impl: () => 0,
+  },
+  {
+    id: 'orthocc-monitor-uses-mdf-table', suite: 'orthodox-cybercombat', ...ORTHOCC, method: 'cmPenalty',
+    was: 'the Orthodox sheet quoting MDF p.12 (+1 / +2 / +3 / +4) for the icon\'s monitor instead of the standard monitor, SR3 p.125',
+    impl: function (b) { return b >= 10 ? 4 : b >= 6 ? 3 : b >= 3 ? 2 : b >= 1 ? 1 : 0; },
+  },
+  {
+    id: 'orthocc-simsense-tn-flat', suite: 'orthodox-cybercombat', ...ORTHOCC, method: 'simsenseTN',
+    was: 'the overload Willpower Test at one number whatever level the icon took (p.226: 2 / 3 / 5)',
+    impl: () => 3,
+  },
+  {
+    id: 'orthocc-simsense-deadly-tests', suite: 'orthodox-cybercombat', ...ORTHOCC, method: 'simsenseTN',
+    was: 'Deadly damage asking for an overload test instead of crashing the icon outright (p.227)',
+    impl: l => ({ L: 2, M: 3, S: 5, D: 5 })[l] ?? null,
+  },
+  {
+    id: 'orthocc-simsense-from-black-ic', suite: 'orthodox-cybercombat', ...ORTHOCC, method: 'simsenseApplies',
+    was: 'simsense overload on top of black IC damage (p.227: "no side effect")',
+    impl: ({ attackerIsIC }) => !!attackerIsIC,
+  },
+  {
+    id: 'orthocc-simsense-from-decker-attack', suite: 'orthodox-cybercombat', ...ORTHOCC, method: 'simsenseApplies',
+    was: 'overload from another decker\'s Attack utility (only white or gray IC causes it, p.227)',
+    impl: ({ blackIC }) => !blackIC,
+  },
+  {
+    id: 'orthocc-ic-never-crashes', suite: 'orthodox-cybercombat', ...ORTHOCC, method: 'addBoxes',
+    was: 'an IC icon taking 10 boxes and not crashing',
+    impl: (cur, boxes) => ({ value: Math.min(10, (cur | 0) + (boxes | 0)), crashed: false, newlyCrashed: false }),
+  },
+  {
+    id: 'orthocc-black-hammer-is-an-attack', suite: 'orthodox-cybercombat', ...ORTHOCC, method: 'offensiveKind',
+    was: 'Black Hammer, Killjoy and Slow not told apart from the Attack utility (the dialog offered none of them)',
+    impl: n => (/^\s*attack\b/i.test(n ?? '') ? 'attack' : null),
+  },
+  {
+    id: 'orthomv-tie-succeeds', suite: 'orthodox-maneuvers', ...ORTHOMV, method: 'outcome',
+    was: 'a tied maneuver succeeding (p.224: equal or greater opposing successes fail it)',
+    impl: (a, d) => (a >= d && a > 0 ? { winner: 'mover', net: a - d } : d > a ? { winner: 'other', net: d - a } : { winner: 'none', net: 0 }),
+  },
+  {
+    id: 'orthomv-cloak-on-wrong-side', suite: 'orthodox-maneuvers', ...ORTHOMV, method: 'sides',
+    was: 'Cloak lowering the opposing icon\'s target number and Lock-On the maneuvering one\'s (p.224 has them the other way round)',
+    impl: function (m, o) { const ev = m.evasion | 0, se = o.sensor | 0; return { atkDice: ev, atkTN: Math.max(2, se - (o.lockOn | 0) + (m.cm | 0)), defDice: se, defTN: Math.max(2, ev - (m.cloak | 0) + (o.cm | 0)) }; },
+  },
+  {
+    id: 'orthomv-evade-ignores-tally', suite: 'orthodox-maneuvers', ...ORTHOMV, method: 'evadeTurns',
+    was: 'IC re-detecting an evading icon after the full net successes whatever the tally did (p.225 shortens it a turn per point)',
+    impl: net => Math.max(0, net | 0),
+  },
+  {
+    id: 'orthomv-position-drops-parry', suite: 'orthodox-maneuvers', ...ORTHOMV, method: 'withPosition',
+    was: 'the opponent\'s position attack ending a parry bonus (p.225 keeps it)',
+    impl: function (s, mode, net) { return { ...this.stance(s), parry: null, position: { mode: mode === 'power' ? 'power' : 'tn', net: net | 0 } }; },
+  },
+  {
+    id: 'orthomv-parry-spent-by-anyone', suite: 'orthodox-maneuvers', ...ORTHOMV, method: 'parryTN',
+    was: 'a parry held against one icon taxing every attacker',
+    impl: (s) => s?.parry?.net | 0,
+  },
+  {
+    id: 'orthomv-position-never-spent', suite: 'orthodox-maneuvers', ...ORTHOMV, method: 'afterAttack',
+    was: 'a position bonus lasting past the next attack (p.225: only until the next attack)',
+    impl: function (a, t) { return { attacker: this.stance(a), target: this.stance(t) }; },
+  },
+  {
+    id: 'orthomv-slow-per-success', suite: 'orthodox-maneuvers', ...ORTHOMV, method: 'slowOutcome',
+    was: 'Slow costing an action per net success instead of per 2 (p.224)',
+    impl: (s, i) => { const net = (s | 0) - (i | 0); return net > 0 ? { net, lost: net } : { net: 0, lost: 0 }; },
+  },
+  {
+    id: 'orthomv-slow-hits-reactive-ic', suite: 'orthodox-maneuvers', ...ORTHOMV, method: 'slowWorks',
+    was: 'Slow working on reactive IC (p.224: not vulnerable)',
+    impl: () => true,
+  },
+  {
+    id: 'orthocc-ic-attack-ignores-own-monitor', suite: 'orthodox-maneuvers',
+    source: { file: 'scripts/documents/SR3EActor.js',
+              to:   "const atkTN    = OrthodoxCybercombat.targetTN(code, 'intruding') + cmTN;",
+              from: "const atkTN    = OrthodoxCybercombat.targetTN(code, 'intruding');" },
+    was: 'a damaged IC attacking at the undamaged target number',
+  },
+  {
+    id: 'orthocc-attack-is-complex', suite: 'orthodox-maneuvers',
+    source: { file: 'scripts/documents/SR3EActor.js',
+              to:   "charge(this, 'orthoCybercombat', 'Cybercombat')",
+              from: "charge(this, 'matrixAction', 'Cybercombat')" },
+    was: 'an Orthodox cybercombat attack charged as a Complex Action (SR3 p.226: Simple)',
+  },
+  {
+    id: 'orthocc-no-overload-offer', suite: 'orthodox-maneuvers',
+    source: { file: 'scripts/documents/SR3EActor.js',
+              to:   '${game.sr3e.SR3EOrthoCyber.overloadButton({ ...ctx, blackIC: !!OrthodoxBlackIC.kind(ctx.icType) }, res.level)}',
+              from: '' },
+    was: 'white and gray IC damage never offering the simsense overload test',
+  },
+  {
+    id: 'orthocc-persona-target-dropped', suite: 'orthodox-maneuvers',
+    source: { file: 'scripts/documents/SR3EActor.js',
+              to:   "if (targetActor.type !== 'ic') {\n      // A persona",
+              from: "if (false) {\n      // A persona" },
+    was: 'Black Hammer, Killjoy and the decker\'s Attack utility never reaching another decker\'s persona',
   },
 ];

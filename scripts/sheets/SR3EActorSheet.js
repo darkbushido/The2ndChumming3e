@@ -31,6 +31,7 @@ import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { Initiation } from '../data/initiation.mjs';
 import { GuardSpirits, Serviteur } from '../data/spirit-karma.mjs';   // TODO 219 — Magic in the Shadows' Good Karma uses
 import { OrthodoxMode } from '../data/orthodox-mode.mjs';
+import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';   // TODO 403 — the icon's monitor modifier
 import { PainResistance } from '../data/pain-resistance.mjs';
 import { ItemMods } from '../data/item-mods.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
@@ -187,6 +188,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         clearOrthoHost:            SR3EActorSheet._onClearOrthoHost,
         rollOrthodoxSystemTest:    SR3EActorSheet._onRollOrthodoxSystemTest,
         rollOrthodoxCybercombat:   SR3EActorSheet._onRollOrthodoxCybercombat,
+        rollOrthodoxManeuver:      SR3EActorSheet._onRollOrthodoxManeuver,
         reloadProgram:             SR3EActorSheet._onReloadProgram,
         toggleOrthoMatrixCM:       SR3EActorSheet._onToggleOrthoMatrixCM,
         addOrthodoxCyberdeck:      SR3EActorSheet._onAddOrthodoxCyberdeck,
@@ -2692,8 +2694,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
                 title="Run a System Test vs a host subsystem (Computer skill vs Subsystem Rating; host counter-rolls Security Value vs Detection Factor)"
                 ${!currentHost ? 'disabled' : ''}>💻 System Test</button>
         <button type="button" class="btn-roll" data-action="rollOrthodoxCybercombat"
-                title="Attack deployed IC on the current host (attack utility vs Cybercombat TN; IC soaks with Security Value)"
+                title="Attack deployed IC or another decker's persona on the current host (attack, Black Hammer, Killjoy, Slow vs the Cybercombat TN; the target resists)"
                 ${!currentHost ? 'disabled' : ''}>⚔ Cybercombat</button>
+        <button type="button" class="btn-roll" data-action="rollOrthodoxManeuver"
+                title="Combat maneuver, a Simple Action: Evade Detection, Parry Attack or Position Attack (Evasion vs Sensor, SR3 pp.224-225)"
+                ${!currentHost ? 'disabled' : ''}>🎭 Maneuver</button>
         <button type="button" class="btn-roll" data-action="rollDumpshock"
                 style="background:var(--sr-surface);border-color:var(--sr-amber);color:var(--sr-amber)"
                 title="Dump shock — crashed off, or jacked out without a clean logoff (SR3 p.227)">⚡ Dumpshock</button>
@@ -2793,11 +2798,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         style="cursor:pointer;${filled && n === max ? 'outline:2px solid var(--sr-red);' : ''}"></div>`;
     }).join('');
 
+    // Orthodox: the standard monitor's modifiers, Light +1 / Moderate +2 / Serious +3 (SR3 p.125, p.226) — not MDF p.12's table.
+    const pen = OrthodoxCybercombat.cmPenalty(cm);
     const crashBadge = cm >= max
       ? `<span style="color:var(--sr-red);font-size:11px;font-weight:bold;margin-left:8px">⚡ CRASHED — Dumpshock!</span>`
-      : (cm >= 8 ? `<span style="color:var(--sr-amber);font-size:11px;margin-left:8px">+3 TN to all tests</span>`
-        : cm >= 6 ? `<span style="color:var(--sr-amber);font-size:11px;margin-left:8px">+2 TN to all tests</span>`
-        : cm >= 3 ? `<span style="color:var(--sr-amber);font-size:11px;margin-left:8px">+1 TN to all tests</span>` : '');
+      : (pen ? `<span style="color:var(--sr-amber);font-size:11px;margin-left:8px">+${pen} TN to its tests</span>` : '');
 
     return `
       <h3 class="section-hdr">Matrix Condition Monitor</h3>
@@ -2816,7 +2821,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         </div>
       </div>
       <div style="font-size:11px;color:var(--sr-muted);margin-bottom:10px">
-        Damage: +1 TN from box 1, +2 from 3, +3 from 6, +4 at 10 (MDF p.12); 10 boxes crashes. Click boxes or use L/M/S/D buttons to apply damage.
+        Damage: +1 TN from box 1, +2 from box 3, +3 from box 6 (SR3 p.125, p.226); 10 boxes crashes. Click boxes or use L/M/S/D buttons to apply damage.
       </div>`;
   }
 
@@ -5050,6 +5055,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
 
   static async _onRollOrthodoxCybercombat(_ev, _target) {
     await this.actor.rollOrthodoxCybercombat();
+  }
+
+  static async _onRollOrthodoxManeuver(_ev, _target) {
+    await game.sr3e.SR3EOrthoCyber.maneuver(this.actor);
   }
 
   static async _onToggleOrthoMatrixCM(_ev, target) {

@@ -40,6 +40,29 @@ export async function run(t) {
   t.eq('black IC\'s test on the decker starts from the attack\'s own successes (p.230)',
     [C.stagedUp('S', 2), C.stagedUp('S', 1), C.stagedUp('M', 9)], ['D', 'S', 'D']);
 
+  /* ── The icon's Condition Monitor, simsense overload, the other utilities (TODO 403, 405) ── */
+  t.eq('the monitor modifies the icon\'s own tests: Light +1, Moderate +2, Serious +3 (p.125, p.226)',
+    [0, 1, 2, 3, 5, 6, 9, 10].map(b => C.cmPenalty(b)), [0, 1, 1, 2, 2, 3, 3, 3]);
+  t.eq('simsense overload TN: Light 2, Moderate 3, Serious 5; Deadly crashes the icon and tests nothing (p.226-227)',
+    ['L', 'M', 'S', 'D'].map(l => C.simsenseTN(l)), [2, 3, 5, null]);
+  t.eq('overload only from white or gray IC — not black IC, not a decker\'s utility (p.227)',
+    [C.simsenseApplies({ attackerIsIC: true, blackIC: false }), C.simsenseApplies({ attackerIsIC: true, blackIC: true }),
+      C.simsenseApplies({ attackerIsIC: false, blackIC: false })], [true, false, false]);
+  t.eq('Deadly crashes outright', ['L', 'M', 'S', 'D'].map(l => C.crashesOutright(l)), [false, false, false, true]);
+  t.eq('an IC icon\'s monitor fills and crashes at 10 (p.226)',
+    [C.addBoxes(0, 3), C.addBoxes(8, 6), C.addBoxes(10, 1)],
+    [{ value: 3, crashed: false, newlyCrashed: false }, { value: 10, crashed: true, newlyCrashed: true },
+      { value: 10, crashed: true, newlyCrashed: false }]);
+  t.eq('offensive utilities are told apart by name',
+    ['Attack (Serious)', 'Black Hammer', 'Killjoy', 'Slow', 'Armor', 'Blackhammer'].map(n => C.offensiveKind(n)),
+    ['attack', 'blackHammer', 'killjoy', 'slow', null, 'blackHammer']);
+  t.eq('the attack list now includes Black Hammer, Killjoy and Slow, crashed copies left out',
+    C.offensivePrograms([prog('a', 'Attack (Light)', 4), prog('h', 'Black Hammer', 6), prog('k', 'Killjoy', 3), prog('s', 'Slow', 5),
+      prog('x', 'Slow', 9, { tarState: 'crashed' }), prog('d', 'Armor', 4)]).map(p => [p.id, p.kind]),
+    [['h', 'blackHammer'], ['s', 'slow'], ['a', 'attack'], ['k', 'killjoy']]);
+  t.eq('Black Hammer acts as lethal black IC, Killjoy as non-lethal (p.221)', [C.blackType('blackHammer'), C.blackType('killjoy'), C.blackType('attack')],
+    ['Black IC (Lethal)', 'Black IC (Non-lethal)', null]);
+
   /* ── The cards ── */
   const actor = read('scripts/documents/SR3EActor.js');
   const between = (a, b) => actor.slice(actor.indexOf(a), actor.indexOf(b, actor.indexOf(a) + a.length));
@@ -62,7 +85,7 @@ export async function run(t) {
   const occ = between('async rollOrthodoxCybercombat()', 'async rollOrthodoxICAttack()');
   t.ok('the decker\'s attack reads the Legitimate column', /targetTN\(secCode, 'legitimate'\)/.test(occ));
   t.ok('…and takes Power and level from the Attack utility, not MPCP or the IC table',
-    occ.includes('OrthodoxCybercombat.attackPrograms(this.items)') && !/deck\.mccp|_orthoICDmgLevel/.test(occ));
+    occ.includes('OrthodoxCybercombat.offensivePrograms(this.items)') && !/deck\.mccp|_orthoICDmgLevel/.test(occ));
   const occPost = actor.slice(actor.indexOf('static async _postOrthoCCResult'));
   t.ok('the IC\'s resistance stages by net successes too', occPost.includes('OrthodoxCybercombat.resolve('));
 }

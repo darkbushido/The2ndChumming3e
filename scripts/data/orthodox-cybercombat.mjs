@@ -16,6 +16,13 @@
  * The maintainer's ruling (2026-12-14): Hacking Pool may be added to a persona's Bod test, capped at Bod (p.44,
  * p.207 bar it only from the Body/Willpower tests against gray or black IC damaging the decker).
  *
+ * - **The Condition Monitor modifies the icon's own tests** (p.226, the standard monitor of p.125): Light +1, Moderate +2,
+ *   Serious +3 on the target number (TODO 403). Never on the Damage Resistance Test (p.126).
+ * - **Simsense overload** (p.226-227, TODO 403): white or gray IC that damages a persona makes the decker test Willpower
+ *   against 2 / 3 / 5 by the level the icon took; a failure is a Light Stun wound. Deadly crashes the icon outright and
+ *   black IC has no overload.
+ * - Black Hammer and Killjoy (p.221) are the decker's own black IC; Slow (p.224) works on proactive IC (TODO 405).
+ *
  * Matrix Defragged has its own cybercombat and uses none of this.
  */
 
@@ -31,11 +38,14 @@ export const TARGET_NUMBERS = {
 /** IC Damage Table (SR3 p.224). */
 export const IC_DAMAGE_LEVEL = { Blue: 'Moderate', Green: 'Moderate', Orange: 'Serious', Red: 'Serious' };
 
+/** Simsense Overload Damage Target Numbers (SR3 p.226). */
+export const SIMSENSE_TN = { L: 2, M: 3, S: 5 };
+
 const whole = n => Math.max(0, Math.floor(Number(n) || 0));
 const stagedIndex = (level, steps) => Math.min(LEVELS.length - 1, Math.max(0, LEVELS.indexOf(level)) + steps);
 
 export const OrthodoxCybercombat = {
-  LEVELS, BOXES, TARGET_NUMBERS, IC_DAMAGE_LEVEL,
+  LEVELS, BOXES, TARGET_NUMBERS, IC_DAMAGE_LEVEL, SIMSENSE_TN,
 
   /** A code off the table (Black) reads 4: the GM edits it. */
   targetTN(code, status) {
@@ -90,6 +100,64 @@ export const OrthodoxCybercombat = {
     const damaged = Math.max(0, LEVELS.indexOf(level)) + stages >= 0;
     const out = damaged ? LEVELS[stagedIndex(level, stages)] : null;
     return { hit: true, damaged, level: out, stages, boxes: out ? BOXES[out] : 0 };
+  },
+
+  /** The Condition Monitor's target-number modifier for an icon with `boxes` filled in (SR3 p.125, p.226). */
+  cmPenalty(boxes) {
+    const b = whole(boxes);
+    return b >= 6 ? 3 : b >= 3 ? 2 : b >= 1 ? 1 : 0;
+  },
+
+  /** Simsense Overload's Willpower TN by the level the icon took (SR3 p.227); null at Deadly (the icon crashes, no test). */
+  simsenseTN(level) {
+    return SIMSENSE_TN[level] ?? null;
+  },
+
+  /** Does overload apply? White or gray IC damaging a persona — not black IC, not another decker's utility (p.227). */
+  simsenseApplies({ attackerIsIC, blackIC }) {
+    return !!attackerIsIC && !blackIC;
+  },
+
+  /** An icon that takes Deadly damage crashes automatically (p.227). */
+  crashesOutright(level) {
+    return level === 'D';
+  },
+
+  /** An icon's monitor after `boxes` more are filled in → `{ value, crashed, newlyCrashed }` (10 boxes crash it, p.226). */
+  addBoxes(current, boxes) {
+    const was = Math.min(10, whole(current));
+    const value = Math.min(10, was + whole(boxes));
+    return { value, crashed: value >= 10, newlyCrashed: value >= 10 && was < 10 };
+  },
+
+  /**
+   * What kind of offensive utility a program is → 'attack' | 'blackHammer' | 'killjoy' | 'slow' | null
+   * (SR3 pp.221-224). Black Hammer and Killjoy act on a persona; Slow on proactive IC.
+   */
+  offensiveKind(name) {
+    const n = String(name ?? '');
+    if (/^\s*attack\b/i.test(n)) return 'attack';
+    if (/^\s*black[\s-]*hammer\b/i.test(n)) return 'blackHammer';
+    if (/^\s*killjoy\b/i.test(n)) return 'killjoy';
+    if (/^\s*slow\b/i.test(n)) return 'slow';
+    return null;
+  },
+
+  /** Every working offensive utility loaded, best first: `{ id, name, rating, kind, level }`. */
+  offensivePrograms(items) {
+    return [...(items ?? [])]
+      .filter(i => i.type === 'program' && !i.system?.tarState && whole(i.system?.rating) > 0 && OrthodoxCybercombat.offensiveKind(i.name))
+      .map(i => {
+        const kind = OrthodoxCybercombat.offensiveKind(i.name);
+        return { id: i.id, name: i.name, rating: whole(i.system.rating), kind,
+          level: kind === 'attack' ? (OrthodoxCybercombat.utilityLevel(i.name) ?? 'M') : null };
+      })
+      .sort((a, b) => b.rating - a.rating);
+  },
+
+  /** The black-IC type a decker's own Black Hammer or Killjoy acts as (p.221), or null. */
+  blackType(kind) {
+    return kind === 'blackHammer' ? 'Black IC (Lethal)' : kind === 'killjoy' ? 'Black IC (Non-lethal)' : null;
   },
 
   /** Armor after a hit that got through. */

@@ -99,6 +99,7 @@ import { SR3ESourceBooks } from './SR3ESourceBooks.js';
 import { SR3EStatusEffects } from './SR3EStatusEffects.js';
 import { SR3EOpenSteps } from './SR3EOpenSteps.js';
 import { SR3ETarIC } from './SR3ETarIC.js';       // TODO 372 — Orthodox tar IC
+import { SR3EOrthoCyber } from './SR3EOrthoCyber.js';   // TODO 403/405 — Orthodox maneuvers, Slow, simsense overload, the IC's monitor
 import { SR3EHostRun } from './SR3EHostRun.js';   // TODO 120 — the Defragged host run
 import { SR3EHostMap } from './SR3EHostMap.js';   // TODO 307 — the visual host map
 import { OpenSteps } from './data/open-steps.mjs';
@@ -184,6 +185,7 @@ Hooks.once('init', () => {
   game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage };
   game.sr3e.SR3ESpiritKarma = SR3ESpiritKarma;   // TODO 219 — own line, so other branches' additions do not conflict
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
+  game.sr3e.SR3EOrthoCyber = SR3EOrthoCyber;   // TODO 403/405 — Orthodox cybercombat extras
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
   game.sr3e.SR3EDroneNetwork = SR3EDroneNetwork;   // TODO 231
@@ -2493,6 +2495,7 @@ Hooks.on('preUpdateActor', (actor, changes, options) => {
 });
 Hooks.on('updateActor', async (actor, changes, options) => {
   if (!_isActiveGM() || options?.sr3eCrashCard || _matrixRuleset() !== 'orthodox') return;
+  if (actor.type === 'ic') return;   // an IC icon crashing is no dump shock (TODO 403): its card tells the GM what it does
   const now = _changed(changes, 'system.orthodoxMatrixCM.value');
   if (now === undefined || options?.sr3eOrthoCmBefore === undefined) return;
   if (!DumpShock.crossedFull(options.sr3eOrthoCmBefore, now, 10)) return;
@@ -3947,6 +3950,12 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     ['sr-tar-pit-btn',   () => game.user.isGM, btn => SR3ETarIC.rollPit(btn)],
     ['sr-tar-mark-btn',  pl => _mine(pl),      (_btn, pl) => SR3ETarIC.mark(pl)],
     ['sr-tar-spent-btn', () => game.user.isGM, (_btn, pl) => SR3ETarIC.undeploy(pl)],
+    // 🎭 Orthodox maneuvers, simsense overload and the IC's monitor (TODO 403/405): recorded or rolled only on a click, by the
+    // icon's owner (or the GM). A maneuver's bonus can be recorded by either icon's owner; the overload test is the decker's.
+    ['sr-maneuver-btn',        pl => _mineAny(pl.holderActorId),        (_btn, pl) => SR3EOrthoCyber.record(pl)],
+    ['sr-simsense-roll-btn',   pl => _isDeciderId(pl.deckerActorId),    (_btn, pl) => SR3EOrthoCyber.simsense(pl)],
+    ['sr-simsense-btn',        pl => _mineId(pl.actorId),               (_btn, pl) => SR3EOrthoCyber.applyOverload(pl)],
+    ['sr-icmonitor-btn',       pl => _mineId(pl.icActorId),             (_btn, pl) => SR3EOrthoCyber.assignICBoxes(pl)],
   ]) {
     html.querySelectorAll(`.${cls}`).forEach((btn, i) => {
       const pl = _payload(btn) ?? {};
