@@ -54,6 +54,6 @@ export async function run(t) {
   t.ok('the follow-up is registered', /modRemoval:\s+\['SR3EItemMods', 'removalRolled'\]/.test(read('scripts/documents/SR3EActor.js')));
   t.ok('firing a gun that needs repair warns, never refuses', /const repair = ModRemoval\.needsRepair\(this\);\s*if \(repair\) ui\.notifications\.warn/.test(read('scripts/documents/SR3EItem.js')));
   t.ok('the gun\'s sheet clears it with ✔ Repaired, which asks the cost', /sr-mod-repaired'\)\?\.addEventListener\('click', \(\) => SR3EItemMods\.repaired\(item\)\)/.test(read('scripts/sheets/SR3EItemSheet.js'))
-    && /async repaired\(gun\)[\s\S]{0,1500}unsetFlag\('The2ndChumming3e', 'needsRepair'\)[\s\S]{0,400}Not deducted/.test(glue));
+    && /async repaired\(gun\)[\s\S]{0,1500}unsetFlag\('The2ndChumming3e', 'needsRepair'\)[\s\S]{0,600}Not deducted/.test(glue));
   t.ok('the character sheet shows it on the gun\'s row', /SR3EActorSheet\.repairChip\(w\)/.test(read('scripts/sheets/SR3EActorSheet.js')));
 }

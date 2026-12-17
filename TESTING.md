@@ -5071,3 +5071,24 @@ Give a character a **Standard Credstick** from the gear compendium, then 🛒 Bu
 - [ ] Add a **Silver Credstick**: ¥6,000 and ¥20,000 pass quietly, ¥25,000 warns for gold. A **Gold** stick covers ¥150,000, not ¥250,000 (platinum). An **Ebony Credstick** never warns.
 - [ ] Put the best stick in **storage**: it stops counting. Carry a **Cert. Credstick** with a standard one: no warning at any price. A character with **no** stick is never warned.
 - [ ] A 📦 delivery (GM, in session): the paid card carries the 💳 line the same way; nothing is refused anywhere.
+
+## 186. 🪃 The Sling Launcher ranges and scatters as an aerodynamic grenade (TODO 413 — CC p.13, SR3 p.119; reload all clients; no restart)
+Setup: a scene with the attacker's token and room to place a blast 30+ m away; a character with Projectile Weapons, Strength 4 or more, the **Sling Launcher** (CC projectiles) and a few grenades; a second and a third character for anchors.
+- [ ] Roll the Sling Launcher from the sheet: instead of the single-target window a **payload and anchors** dialog opens, then the blast template follows the cursor.
+- [ ] Pick a grenade as the payload: the Damage Code fills and locks. After the throw the grenade's quantity is one fewer (ammunition tracked), and the card shows its blast, scattered.
+- [ ] Pick *Another object* with no Damage Code: the card says it lands where it scatters, a 1 m mark is drawn, and no one is asked to resist. With a Damage Code typed: a blast of that code.
+- [ ] The range note in the roll dialog is the **aerodynamic** row: with Strength 4, Short ≤12 m, Medium ≤20 m, Long ≤80 m, Extreme ≤120 m (not the Sling Shot's 4/8/12/20). Only the *Aerodynamic* grenade type is listed.
+- [ ] Tick **two characters hold the ends** and set their Strengths to 2 and 6: the note says the range uses Strength 2, the target number is **one higher**, and both anchors under Strength 5 are named (warned, not refused). The card label says *two anchors: +1 TN, +1 scatter die*. Roll several: the scatter shows **three** dice, not two.
+- [ ] Let a roll explode (TN 7+, a 6) and 💥 it: the final card still scatters with three dice.
+- [ ] The **Sling Shot** still rolls as before: Projectile Weapons, shuriken range bands, single target.
+
+## 187. 🔫 Damage to a weapon (TODO 367 — SR3 p.114, p.119, p.124-125, CC p.86; reload all clients; no restart)
+Setup: two NPCs with firearms (give one a melee weapon too), a PC with a pistol; the GM logged in; a scene with a grenade thrower.
+- [ ] A bow, a club, a whip and a staff start at **Barrier Rating 4** in the dialog (Average Material); a pistol and a sword at 6; typing over it works.
+- [ ] 🧰 tools list **🔫 Weapon Damage**. Open it: pick an NPC, its pistol, *Called shot at the weapon (ranged)*, Power 5. The preview says **no effect** (Power 5 against 12). Power 6: rating 6 → 5. Power 24: out of action. Record: a card posts, the pistol shows a ⚠ chip, and its sheet shows the banner.
+- [ ] Hit it again for 6: the preview starts from 5 and ends at 4; at 3 or less the card says **out of action**, the weapon is flagged *needs repair* and rolling it warns (never refuses).
+- [ ] ✔ Repaired on the weapon's sheet (the banner, or the damaged chip): the dialog pre-fills **50% of the weapon's cost**; afterwards the chip and the banner are gone and the next preview starts at 6.
+- [ ] Choose *Dropped or knocked away* with Power 0: *no damage (CC p.86)*. Type a Power: it reads at the normal rating.
+- [ ] Fire a ranged attack at an NPC with **Called Shot → Specific sub-target**, component *their gun*: on a hit the card carries **🔫 GM: damage a weapon…** (the target's soak button stays). As a player the button is disabled. A component *tires* shows no such button. Do the same in melee.
+- [ ] Throw a grenade among two NPCs and a PC: the card has one **🔫 GM** button; its dialog lists each character caught with the Power that reached them, and filling Power follows the pick. Cancel hands the button back.
+- [ ] Roll the called shot with a 6 at TN 7+ and 💥: the offer is still on the final card.

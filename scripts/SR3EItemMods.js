@@ -20,6 +20,7 @@ import { CyberCapacity } from './data/cyber-capacity.mjs';
 import { IntegralMods } from './data/integral-mods.mjs';
 import { WeaponAccessories } from './data/weapon-accessories.mjs';
 import { ModRemoval, CONTACT_RATES, REPAIR } from './data/mod-removal.mjs';
+import { WeaponDamage } from './data/weapon-damage.mjs';
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
 
 /** Open embedded sheets, keyed `hostUuid|modId`, so ✎ twice brings the same window forward. */
@@ -199,7 +200,8 @@ export const SR3EItemMods = {
    * Nothing is deducted.
    */
   async repaired(gun) {
-    const r = ModRemoval.needsRepair(gun);
+    const hurt = WeaponDamage.chipText(WeaponDamage.record(gun));   // a called shot, a blast, a drop (TODO 367)
+    const r = ModRemoval.needsRepair(gun) ?? (hurt ? { part: 'frame', reason: `Damaged — ${hurt}` } : null);
     if (!r) return false;
     const esc = v => foundry.utils.escapeHTML(String(v ?? ''));
     const part = r.part ?? 'barrel';
@@ -218,6 +220,7 @@ export const SR3EItemMods = {
     });
     if (cost === null) return false;
     await gun.unsetFlag('The2ndChumming3e', 'needsRepair');
+    await gun.unsetFlag('The2ndChumming3e', 'weaponDamage');   // the rating comes back whole (TODO 367)
     await ChatMessage.create({
       speaker: { alias: gun.parent?.name ?? gun.name },
       content: `<div class="sr-roll-card"><div class="sr-roll-header">🔧 ${esc(gun.name)} repaired</div>

@@ -37,6 +37,7 @@ import { ArmorMods } from '../data/armor-mods.mjs';
 import { ModFor } from '../data/mod-for.mjs';
 import { SR3EItemMods } from '../SR3EItemMods.js';
 import { ModRemoval } from '../data/mod-removal.mjs';
+import { WeaponDamage } from '../data/weapon-damage.mjs';
 import { ModMarkings } from '../data/mod-markings.mjs';
 import { ConditionMonitor } from '../data/condition-monitor.mjs';
 import { Movement } from '../data/movement.mjs';
@@ -653,7 +654,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   /** "⚠ needs repair" after a gun whose barrel a failed gas-vent removal destroyed (TODO 277). */
   static repairChip(item) {
     const r = ModRemoval.needsRepair(item);
-    if (!r) return '';
+    if (!r) {   // a weapon a called shot, a blast or a drop marked but did not put out of action (TODO 367)
+      const hurt = WeaponDamage.chipText(WeaponDamage.record(item));
+      return hurt ? ` <span class="sr-mod-repair" data-tooltip="${foundry.utils.escapeHTML(`${hurt}. Clear it on the weapon's sheet once it is repaired.`)}">⚠ ${foundry.utils.escapeHTML(hurt)}</span>` : '';
+    }
     return ` <span class="sr-mod-repair" data-tooltip="${foundry.utils.escapeHTML(`${r.reason ?? 'Damaged'} — needs repair. Clear it on the gun's sheet once it is repaired.`)}">⚠ needs repair</span>`;
   }
 
@@ -1610,7 +1614,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const focusTag    = isFocus ? ` <span style="color:var(--sr-accent);font-size:10px">[Focus${focusActive ? ' ✦' : ''}]</span>` : '';
     return `
     <div class="item-row ${isEquipped ? 'equipped' : ''}" data-item-id="${w.id}">
-      <span class="item-name">${w.name}${SR3EActorSheet.modsChip(w)}${isEquipped ? ' <span class="equipped-badge">✦ Equipped</span>' : ''}${focusTag}</span>
+      <span class="item-name">${w.name}${SR3EActorSheet.modsChip(w)}${SR3EActorSheet.repairChip(w)}${isEquipped ? ' <span class="equipped-badge">✦ Equipped</span>' : ''}${focusTag}</span>
       <span class="item-cell col-xs">${w.system.damage || '—'}</span>
       <span class="item-cell">Reach ${w.system.reach ?? 0}</span>
       <span class="item-cell col-xs">${w.system.concealability ?? '—'}</span>
@@ -1626,7 +1630,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const focusTag    = isFocus ? ` <span style="color:var(--sr-accent);font-size:10px">[Focus${focusActive ? ' ✦' : ''}]</span>` : '';
     return `
     <div class="item-row ${isEquipped ? 'equipped' : ''}" data-item-id="${w.id}">
-      <span class="item-name">${w.name}${SR3EActorSheet.modsChip(w)}${isEquipped ? ' <span class="equipped-badge">✦ Equipped</span>' : ''}${focusTag}</span>
+      <span class="item-name">${w.name}${SR3EActorSheet.modsChip(w)}${SR3EActorSheet.repairChip(w)}${isEquipped ? ' <span class="equipped-badge">✦ Equipped</span>' : ''}${focusTag}</span>
       <span class="item-cell col-xs">${w.system.damage || '—'}</span>
       <span class="item-cell">Reach ${w.system.reach ?? 0}</span>
       <span class="item-cell col-xs">${w.system.concealability ?? '—'}</span>
