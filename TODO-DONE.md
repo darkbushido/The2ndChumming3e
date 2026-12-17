@@ -11800,6 +11800,8 @@ or takes a box of Stun. A damaged icon's Condition Monitor modifiers apply to it
 
 **Done 2026-12-17.** `cmPenalty`, simsense overload and the IC's monitor (`orthodoxMatrixCM` on the IC model, a GM-click assign button on the card, a track on the IC sheet). `data/orthodox-cybercombat.mjs`, `scripts/SR3EOrthoCyber.js`. TESTING §188. Orthodox attacks are now a Simple Action (p.226), not MDF's Complex.
 
+**Rulings (the maintainer, 2026-12-17):** a failed simsense-overload test offers one Stun box, on a click.
+
 ## 405. ✅ Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number) — 9dd7b1cf
 
 **Group:** 📕 Rules not implemented · **Systems:** matrix
@@ -11808,6 +11810,8 @@ or takes a box of Stun. A damaged icon's Condition Monitor modifiers apply to it
 Killjoy (on the decker, as black IC) and Slow (on proactive IC) are not offered by the attack dialog.
 
 **Done 2026-12-17.** `data/orthodox-maneuvers.mjs` and `SR3EOrthoCyber`: 🎭 Maneuver on the decker's and the proactive IC's sheet, stances recorded on a click and spent by the next attack; Black Hammer / Killjoy against a persona, Slow against proactive IC, from the attack dialog. TESTING §189. Slow's test numbers are a ruling (the book names none).
+
+**Rulings (the maintainer, 2026-12-17):** Slow rolls both sides at the attack's Cybercombat TN; decker-vs-decker defaults to Intruding, Black Hammer/Killjoy take their level from the IC Damage Table, and an opposing Hacking Pool defaults to 0 — all editable in the dialog.
 
 ## 406. A spell against a vehicle: the cast TN and area spells are not p.150's (provisional number) — found building [#386](#386) — **filed 2026-12-14** ✅ `5c3d4e8f`
 
