@@ -33,8 +33,9 @@
  * ── GOOD KARMA (p.168, p.180, p.190, p.84) ──────────────────────────────────────────────────
  *
  * Power Points (20 each), learning a spell (Karma = Force), bonding a focus (the Focus Bonding
- * Table) and the specialisation ceiling (twice the base skill). Initiation, quickening, magical
- * groups, allies and the rest of Magic in the Shadows are TODO 219.
+ * Table) and the specialisation ceiling (twice the base skill). Magic in the Shadows' uses live in
+ * `data/initiation.mjs`, `data/magic-group.mjs`, `data/metamagic.mjs`, `data/anchoring.mjs`, `FirstBonding` in
+ * `data/foci-stack.mjs` and `data/spirit-karma.mjs` (TODO 219).
  */
 
 const int = n => (Number.isFinite(Number(n)) ? Math.trunc(Number(n)) : 0);

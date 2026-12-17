@@ -146,6 +146,8 @@ const RIGPROJ = { module: '../scripts/data/rigger-projection.mjs', klass: 'Rigge
 const RITUAL = { module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery' };
 const DESIGN = { module: '../scripts/data/spell-design.mjs', klass: 'SpellDesign' };
 const CONJCALL = { module: '../scripts/data/conjuring-calls.mjs', klass: 'ConjuringCalls' };
+const SPIRITK = (klass) => ({ module: '../scripts/data/spirit-karma.mjs', klass });
+const FIRSTBOND = { module: '../scripts/data/foci-stack.mjs', klass: 'FirstBonding' };
 const CONJEX = { module: '../scripts/data/conjuring-extras.mjs', klass: 'Conjuring' };
 const INITTESTS = { module: '../scripts/data/initiation-tests.mjs', klass: 'InitiationTests' };
 const INITIATION = { module: '../scripts/data/initiation.mjs', klass: 'Initiation' };
@@ -8682,6 +8684,128 @@ export const MUTANTS = [
     was: 'the quickened-spell barrier test had no result poster; MitS p.83 (TODO 394)',
   },
 
+  /* ── TODO 219: Good Karma and spirits (MitS pp.44-45, 98-100, 104, 108-116) ──────────────────────────── */
+  {
+    id: 'watcher-ignores-ritual-materials', suite: 'spirit-karma', ...SPIRITK('Watchers'), method: 'lifeSpanPayment',
+    was: 'every week paid in Karma, whatever the ritual materials on hand; MitS p.100 lets them stand in at 1,000¥ a unit',
+    impl: ({ weeks = 0 } = {}) => ({ weeks, units: 0, karma: weeks, nuyen: 0, surplus: 0 }),
+  },
+  {
+    id: 'watcher-force-rounds-down', suite: 'spirit-karma', ...SPIRITK('Watchers'), method: 'maxForce',
+    was: 'Magic ÷ 2 rounded DOWN; MitS p.100 says round up',
+    impl: magic => Math.floor((Number(magic) || 0) / 2),
+  },
+  {
+    id: 'guard-karma-is-flat', suite: 'spirit-karma', ...SPIRITK('GuardSpirits'), method: 'karma',
+    was: 'a guard elemental bound for 1 Karma whatever its Force; MitS p.98 says Karma equal to its Force',
+    impl: () => 1,
+  },
+  {
+    id: 'guard-still-counts-against-charisma', suite: 'spirit-karma', ...CONJEX, method: 'boundCount',
+    was: 'a guard elemental counted toward the bound-elementals limit; MitS p.98 says it no longer does',
+    impl: spirits => (spirits ?? []).filter(s => s.elemental && (s.services > 0 || s.remote)).length,
+  },
+  {
+    id: 'ally-force-cost-uses-new-force', suite: 'spirit-karma', ...SPIRITK('AllyKarma'), method: 'forceCost',
+    was: 'raising Force charged 5 × the NEW Force; MitS p.110 prices a step at 5 × the CURRENT Force (1→2 is 5)',
+    impl: (from, to) => { let t = 0; for (let f = Number(from) || 0; f < (Number(to) || 0); f++) t += 5 * (f + 1); return t; },
+  },
+  {
+    id: 'ally-attribute-cost-is-flat', suite: 'spirit-karma', ...SPIRITK('AllyKarma'), method: 'attributeCost',
+    was: 'each Attribute step charged the first rating; MitS p.110 charges the current rating each time (4→7 is 4+5+6)',
+    impl: (from, to) => Math.max(0, (Number(to) || 0) - (Number(from) || 0)) * (Number(from) || 0),
+  },
+  {
+    id: 'ally-complexity-rounds-up', suite: 'spirit-karma', ...SPIRITK('AllyKarma'), method: 'complexity',
+    was: 'complexity rounded UP; MitS p.111 rounds to the nearest whole number (47 ÷ 5 = 9.4 → 9)',
+    impl: karma => Math.ceil((Number(karma) || 0) / 5),
+  },
+  {
+    id: 'ally-formula-absence-costs-one-day', suite: 'spirit-karma', ...SPIRITK('AllyKarma'), method: 'formulaDaysAfterAbsence',
+    was: 'a day away added one day; MitS p.111 adds two days for every day spent away',
+    impl: ({ total = 0, worked = 0, away = 0 } = {}) => Math.max(0, total - worked) + away,
+  },
+  {
+    id: 'ally-change-tn-ignores-points', suite: 'spirit-karma', ...SPIRITK('AllyKarma'), method: 'change',
+    was: 'the ritual of change rolled at the Force; MitS p.112 adds the points the ritual adds',
+    impl: (a = {}) => { const f = Math.max(1, Number(a.force) || 1); const to = Math.max(f, Number(a.forceTo) || f);
+      let karma = 0; for (let x = f; x < to; x++) karma += 5 * x;
+      for (const r of a.attributes ?? []) for (let x = r.from; x < r.to; x++) karma += x;
+      return { karma, points: 0, poolPoints: 0, tn: to, days: to, materialsNuyen: to * 1000 }; },
+  },
+  {
+    id: 'free-ratio-mundane-is-even', suite: 'spirit-karma', ...SPIRITK('FreeSpiritKarma'), method: 'ratioFor',
+    was: 'a mundane gave Good Karma 1:1 like a magician; MitS p.116 makes it 3:1 (2:1 for aspected magicians and adepts)',
+    impl: () => 1,
+  },
+  {
+    id: 'free-ritual-improves-twice', suite: 'spirit-karma', ...SPIRITK('FreeSpiritKarma'), method: 'improvedRatio',
+    was: 'the Conjuring ritual improved the ratio by 2; MitS p.116 improves it by 1',
+    impl: (ratio, ok) => (ok ? Math.max(1, (Number(ratio) || 0) - 2) : Number(ratio) || 0),
+  },
+  {
+    id: 'free-force-raise-uses-old-force', suite: 'spirit-karma', ...SPIRITK('FreeSpiritKarma'), method: 'raiseForce',
+    was: 'raising Force charged 3 × the CURRENT Force; MitS p.116 charges 3 × the new Force (Force 5 → 6 is 18)',
+    impl: ({ force = 1, spiritEnergy = 0, karma = 0 } = {}) => { const cost = 3 * force; return { cost, short: Math.max(0, cost - karma), convert: Math.max(0, cost - karma),
+      ok: spiritEnergy >= 1, forceAfter: force + 1, spiritEnergyAfter: spiritEnergy - 1, karmaAfter: 0, karmaSpent: Math.min(cost, karma) }; },
+  },
+  {
+    id: 'free-force-raise-forgets-the-sacrificed-point', suite: 'spirit-karma', ...SPIRITK('FreeSpiritKarma'), method: 'raiseForce',
+    was: 'converting Spirit Energy to Karma ignored the point the Force raise itself sacrifices; MitS p.116 pays both',
+    impl: ({ force = 1, spiritEnergy = 0, karma = 0 } = {}) => { const cost = 3 * (force + 1); const short = Math.max(0, cost - karma);
+      return { cost, short, convert: short, ok: spiritEnergy >= short, forceAfter: force + 1, spiritEnergyAfter: Math.max(0, spiritEnergy - short), karmaAfter: 0, karmaSpent: Math.min(cost, karma) }; },
+  },
+  {
+    id: 'first-bond-uses-the-reband-table', suite: 'spirit-karma', ...FIRSTBOND, method: 'base',
+    was: 'a first bonding priced from the SR3 p.190 re-bonding table; MitS p.45 has its own First Bonding Cost Table',
+    impl: (kind, force) => { const t = { specific: 1, sustaining: 1, spirit: 2, centering: 3, category: 3, spelldefense: 3, shielding: 4, power: 5, weapon: 8, expendable: 0, homunculus: 3 };
+      return t[kind] == null ? null : t[kind] * force; },
+  },
+  {
+    id: 'first-bond-no-floor', suite: 'spirit-karma', ...FIRSTBOND, method: 'cost',
+    was: 'reductions could take a first bonding below the Force of the focus; MitS p.44 stops at that minimum',
+    impl: ({ base = 0, force = 0, virgin = false, radicalUnits = 0, radicalKinds = 0, orichalcum = 0, successes = 0 } = {}) =>
+      Math.max(0, base - ((virgin ? 2 : 0) + (radicalUnits >= force ? ({ 0: 0, 1: 1, 2: 2, 3: 4 }[Math.min(3, radicalKinds)] ?? 0) : 0) + orichalcum + Math.floor(successes / 2))),
+  },
+  {
+    id: 'first-bond-radicals-without-enough-units', suite: 'spirit-karma', ...FIRSTBOND, method: 'reduction',
+    was: 'any radicals reduced the bonding; MitS p.44 needs a number of units equal to the focus\'s Force',
+    impl: ({ virgin = false, radicalKinds = 0, orichalcum = 0, successes = 0 } = {}) => (virgin ? 2 : 0) + ({ 0: 0, 1: 1, 2: 2, 3: 4 }[Math.min(3, radicalKinds)] ?? 0) + orichalcum + Math.floor(successes / 2),
+  },
+  {
+    id: 'first-bond-success-each-point', suite: 'spirit-karma', ...FIRSTBOND, method: 'reduction',
+    was: 'every success on the extra Enchanting Test lowered the cost by 1; MitS p.44 says every 2 successes',
+    impl: ({ force = 0, virgin = false, radicalUnits = 0, radicalKinds = 0, orichalcum = 0, successes = 0 } = {}) =>
+      (virgin ? 2 : 0) + (radicalUnits >= force ? ({ 0: 0, 1: 1, 2: 2, 3: 4 }[Math.min(3, radicalKinds)] ?? 0) : 0) + orichalcum + successes,
+  },
+  {
+    id: 'spirit-karma-verb-overwrites', suite: 'spirit-karma',
+    source: { file: 'scripts/SR3EQuery.js',
+              to:   'const karma = have + Math.max(0, Math.trunc(Number(add) || 0));',
+              from: 'const karma = Math.max(0, Math.trunc(Number(add) || 0));' },
+    was: 'a gift of Good Karma replaced the spirit\'s balance instead of adding to it (TODO 219)',
+  },
+  {
+    id: 'spirit-karma-button-open-to-players', suite: 'spirit-karma',
+    source: { file: 'scripts/sr3e.js',
+              to:   "if (!game.user.isGM) return _denyBtn(btn, 'The GM spends a free spirit\\'s Good Karma.');",
+              from: '' },
+    was: 'a player could press the free spirit\'s spend button (TODO 219)',
+  },
+  {
+    id: 'spend-karma-forgets-the-donation', suite: 'spirit-karma',
+    source: { file: 'scripts/sheets/SR3EActorSheet.js',
+              to:   "magicHtml.push(row('donate',",
+              from: "magicHtml.push(row('donateX'," },
+    was: 'the Spend Karma window offered no gift of Good Karma to a free spirit (TODO 219)',
+  },
+  {
+    id: 'spirit-karma-charge-without-undo', suite: 'spirit-karma',
+    source: { file: 'scripts/SR3ESpiritKarma.js',
+              to:   '{ ledgerReason: reason, ledgerRevert: { actor: revertActor, ...(others.length ? { others } : {}) } }',
+              from: '{ ledgerReason: reason }' },
+    was: 'a spirit Karma charge could not be undone from the ledger (TODO 212, 219)',
+  },
   {
     id:     'rocket-specialized-launcher-takes-any-round',
     suite:  'rocket',
@@ -8902,5 +9026,17 @@ export const MUTANTS = [
               to:   "postRollHtml += SR3EActor._weaponDamageOffer({ cause: 'blast',",
               from: "void ({ cause: 'blast'," },
     was: 'a blast card never offered the GM damage to the weapons of those caught (TODO 367)',
+  },
+  {
+    id: 'ledger-others-dropped', suite: 'spirit-karma', module: '../scripts/data/ledger.mjs', klass: 'Ledger', method: 'revertPlan',
+    was: 'the undo plan forgot what the purchase wrote on other actors, so ↺ left a guard elemental guarding (TODO 219)',
+    impl: e => { const r = e?.revert ?? {}; return { refund: Math.abs(Number(e.delta) || 0), actor: [], items: [], deleteItems: [], others: [] }; },
+  },
+  {
+    id: 'undo-writes-other-actors-directly', suite: 'spirit-karma',
+    source: { file: 'scripts/sheets/SR3EActorSheet.js',
+              to:   "await game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: o.uuid, changes: o.update });",
+              from: "await fromUuidSync(o.uuid)?.update(o.update);" },
+    was: 'the undo wrote another actor on the clicking client, which a player may not own (TODO 219)',
   },
 ];

@@ -100,7 +100,8 @@ export const Ledger = {
    * Reported in play (2026-10-11): a GM had no way to take back a karma spend. The Spend Karma
    * calculator now writes, beside each purchase's karma line, `revert`:
    *   { actor: { path: oldValue, … }, items: [{ id, name, update: { path: oldValue } }],
-   *     deleteItems: [{ id, name }] }
+   *     deleteItems: [{ id, name }],
+   *     others: [{ uuid, name, update: { path: oldValue } }] }   ← OTHER actors the purchase wrote (a bound guard elemental's flag, TODO 219)
    * — what to set back, and anything the purchase created. The ↺ on that ledger line refunds the
    * karma and applies what the GM leaves ticked, then marks the line `reverted` so it is undone once.
    *
@@ -200,6 +201,9 @@ export const Ledger = {
       items:       (Array.isArray(r.items) ? r.items : []).filter(x => x?.id && x.update && typeof x.update === 'object')
         .map(x => ({ ...x, update: Ledger.flatten(x.update) })),
       deleteItems: (Array.isArray(r.deleteItems) ? r.deleteItems : []).filter(x => x?.id),
+      // Other actors' fields: put back through the GM-routed write (a player may not own them). Always flattened to paths.
+      others:      (Array.isArray(r.others) ? r.others : []).filter(x => x?.uuid && x.update && typeof x.update === 'object')
+        .map(x => ({ ...x, update: Ledger.flatten(x.update) })),
     };
   },
 
