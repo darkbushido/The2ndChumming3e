@@ -9281,7 +9281,7 @@ does not value. **Signature is shown, never changed** (the maintainer, 2026-10-2
 concealed pop-up), an internal mount −1 more while its weapon is out. **A firearm on a mount fires with it**: fixed mounts and
 turrets halve the uncompensated recoil, **rounded down** (the maintainer), and cancel the heavy double (the shotgun burst double
 stays); a pintle gives RC 2 (p.138), a ring RC 6 (p.139), in their own box in the fire dialog, never written back. TESTING.md §78a.
-Missile mounts and launch control systems (p.137) are not weapon mounts here. Vehicle weapons' recoil: [#282](TODO.md#282).
+Missile mounts and launch control systems (p.137) are not weapon mounts here. Vehicle weapons' recoil: [#282](#282).
 - **Reversed 2026-10-27 ([#265](#265)):** the Signature is APPLIED — the maintainer: "I was wrong, External fixed mounts
   reduce the vehicle's Signature by 1 (SR3 p.307)". The standing −1s reach the rolls through `vehicle-mods.mjs`; the conditional
   ones stay notes.
@@ -10398,6 +10398,18 @@ Win. 1300 Defender SS ("Collapsible stock") — so the 🔧 list shows an RC the
 books' RC column, or the maintainer's word that these are blank (and whether a rifle or shotgun stock gives RC at all — SR3
 p.277 says the core rifle stocks do not). `tests/printed-rc.test.mjs` lists the three.
 
+## 282. Vehicle weapons fire with no recoil ✅ `9e454a62` — **found 2026-10-27**
+
+**Group:** 📕 Rules not implemented · **Systems:** ranged, vehicles
+
+Building weapon mounts (TODO 234): a firearm on a vehicle fires through the personal fire dialog and now takes its mount's recoil
+(fixed and turret halve, pintle RC 2, ring RC 6 — R3R pp.136-140). A **vehicle weapon** (autocannon, railgun, vehicle laser…)
+fires through `SR3EItem.rollVehicleWeapon`, which has no fire-mode step and no recoil at all, so a burst from a turret autocannon
+costs nothing. **Wanted:** read R3R's vehicle-weapon firing rules (modes, recoil, gunnery-recoil adjusters p.137) and give that
+roll the same recoil, mount and all. The maintainer chose to keep it out of the mounts slice (2026-10-27).
+
+**Maintainer's rulings, 2026-12-17:** an adjuster and a gyro are summed across the vehicle (every fixed mount and turret); the wider heavy-weapon list stays (MG types, autocannon, any cannon or naval gun); BF/FA damage staging applies to vehicle weapons; the vehicle gyro is read from a mod's name. Built in `9e454a62`.
+
 ## 283. ✅ Buy or build a modded item — its whole price before it reaches the sheet — **requested 2026-10-27** · 38f917f6
 
 The maintainer, building TODO 265's priced vehicle mods: *"We may need to build a way to 'buy / build a modded item' something
@@ -10894,6 +10906,20 @@ pipeline: a prompt list per armour model (`tools/weapon-art-prompts.mjs` is the 
   (empty set), `ArmorDesignerView.pic`, `GearDesign.assembleArmor`, the page build copies `styles/armor/`; `tests/armor-art.test.mjs`,
   mutant `armor-art-import-drops-picture`. Live look: TESTING.md, *Armour pictures — TODO 306*.
   ⚠ The CC pack has mojibake twins (`Zo� "Futura" …` beside `Zoe "Futura" …`) — two slugs each; draw the `zoe-` ones and copy.
+
+## 308. Side-firing fixed mounts: recoil onto Handling and a Crash Test ✅ `9e454a62` — **found in the 0.9.0 rules check, 2026-11-19**
+
+**Group:** 📕 Rules not implemented · **Systems:** vehicles, ranged
+
+SR3 p.307: a fixed mount fires in a fixed arc; a **side-firing** fixed mount adds its recoil to the
+vehicle's **Handling** and forces a **Crash Test**. Since 0.9.0 (TODO 234) a fixed mount halves recoil and an
+external fixed mount takes 1 off Signature, but there is no side-firing concept: no arc on the mount, so
+nothing adds recoil to Handling or offers the Crash Test. Ledger unit `rules/vehicles.md#67` (`diverges`).
+Shape: an arc on the fixed mount (forward / back / side); firing a side mount posts the Handling penalty and
+**offers** the Crash Test (offer, never apply). Pure rule in `scripts/data/`, unit test and mutant.
+Related: vehicle-weapon recoil, [#282](#282).
+
+**Maintainer's rulings, 2026-12-17:** Handling takes the shot's **final** recoil, after compensation; the card offers a **Driving Test** at the raised Handling (Rigger 3 p.136), and a failed test then offers the existing Crash Test. Both offered, never rolled automatically; the Driving Test is gated to the driver (`_isDeciderId`). Built in `9e454a62` and the follow-up commit.
 
 ## 309. ✅ Train first — an optional learning roll in Spend Karma (SR3 p.245, p.95) — **requested 2026-11-19**
 

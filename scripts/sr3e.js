@@ -4797,6 +4797,21 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     });
   });
 
+  /* 🚗 A side-firing fixed mount was fired (TODO 308, R3 p.136): the Driving Test at the raised Handling. It ROLLS, so exactly one
+   * user decides (`_isDeciderId`, the driver's — the GM included). A failure offers the existing 💥 Crash Test; nothing here crashes. */
+  html.querySelectorAll('.sr-side-drive-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'sidedrive', i)) return;
+    if (!_isDeciderId(btn.dataset.deciderId)) return _denyBtn(btn, 'Only the driver (or the GM) makes this Driving Test.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const vehicle = actorFrom(btn.dataset.vehicleId);
+      if (!vehicle) { ui.notifications.warn('That vehicle no longer exists.'); return; }
+      if (!_claimBtn(btn, mid, 'sidedrive', i)) return;
+      await SR3EVehicleSheet.runDrivingTest(vehicle, null, { sideFire: { added: Number(btn.dataset.added) || 0 } });
+    });
+  });
+
   /* 💥 Collision (TODO 189). After an accident's Braking Test the GM confirms the speed the car reaches the
    * target at — a judgement (the book has no stopping-distance rule) — so the button is the GM's alone, and it
    * posts onward rather than rolling. It carries no `actorId` key, so ⏳ Waiting-on names the GM. */

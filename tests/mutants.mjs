@@ -85,6 +85,7 @@ const ITEMMODS = { module: '../scripts/data/item-mods.mjs', klass: 'ItemMods' };
 const INTEGRAL = { module: '../scripts/data/integral-mods.mjs', klass: 'IntegralMods' };
 const VBUDGET = { module: '../scripts/data/vehicle-budget.mjs', klass: 'VehicleBudget' };
 const PRC = { module: '../scripts/data/printed-rc.mjs', klass: 'PrintedRC' };
+const VWRECOIL = { module: '../scripts/data/vehicle-weapon-recoil.mjs', klass: 'VehicleWeaponRecoil' };
 const VMOUNT = { module: '../scripts/data/vehicle-mounts.mjs', klass: 'VehicleMounts' };
 const VMODS = { module: '../scripts/data/vehicle-mods.mjs', klass: 'VehicleMods' };
 const VDESIGN = { module: '../scripts/data/vehicle-design.mjs', klass: 'VehicleDesign' };
@@ -9196,6 +9197,90 @@ export const MUTANTS = [
               from: 'const stickWarn = ""; void (price, actor.items' },
     was: 'the pay dialog never mentioning that a payment is above what the stick can pay',
   },
+  /* ── Vehicle weapon recoil and side-firing mounts · TODO 282, TODO 308 ───────────────────────────────────────── */
+  {
+    id: 'vweapon-laser-recoils', suite: 'vehicle-weapon-recoil', ...VWRECOIL, method: 'profile',
+    was: 'a vehicle laser got a recoil dialog and a recoil modifier — R3R p.88: laser weapons do not generate recoil (TODO 282)',
+    impl: function (w) { const modes = this.modes(w); return { recoils: modes.some(m => m !== 'SS'), heavy: false, modes, why: '' }; },
+  },
+  {
+    id: 'vweapon-water-cannon-recoils', suite: 'vehicle-weapon-recoil', ...VWRECOIL, method: 'profile',
+    was: 'the water cannon suffered recoil — SR3 p.307: it suffers no recoil penalty (TODO 282)',
+    impl: function (w) { const modes = this.modes(w); const t = String(w?.system?.weaponType ?? '').toLowerCase();
+      return { recoils: t !== 'laser' && modes.some(m => m !== 'SS'), heavy: false, modes, why: '' }; },
+  },
+  {
+    id: 'vweapon-comp-before-halving', suite: 'vehicle-weapon-recoil', ...VWRECOIL, method: 'recoilTN',
+    was: 'compensation came off BEFORE a fixed mount halved the recoil — SR3 p.151: reduce by half before applying compensation (TODO 282)',
+    impl: ({ mode, roundsBefore = 0, roundsThisShot = 0, comp = 0, heavy = false, halve = false } = {}) => {
+      const own = mode === 'BF' ? 3 : mode === 'FA' ? roundsThisShot : 0;
+      const raw = roundsBefore + own;
+      return Math.max(0, halve ? Math.floor((raw - comp) / 2) : raw - comp) * (heavy && !halve ? 2 : 1);
+    },
+  },
+  {
+    id: 'vweapon-mount-keeps-heavy-double', suite: 'vehicle-weapon-recoil', ...VWRECOIL, method: 'recoilTN',
+    was: 'a heavy vehicle weapon on a fixed mount or turret still doubled its recoil — the mount cancels the double (SR3 p.151, TODO 282)',
+    impl: ({ mode, roundsBefore = 0, roundsThisShot = 0, comp = 0, heavy = false, halve = false } = {}) => {
+      const own = mode === 'BF' ? 3 : mode === 'FA' ? roundsThisShot : 0;
+      const raw = roundsBefore + own;
+      return Math.max(0, (halve ? Math.floor(raw / 2) : raw) - comp) * (heavy ? 2 : 1);
+    },
+  },
+  {
+    id: 'vweapon-adjuster-on-any-mount', suite: 'vehicle-weapon-recoil', ...VWRECOIL, method: 'compensation',
+    was: 'a gunnery recoil adjuster or gyro counted on a pintle or an unmounted weapon — R3R pp.137, 142: fixed mounts and turrets only (TODO 282)',
+    impl: function ({ mount = null, adjuster = 0, gyro = 0, vehicleRc = 0 } = {}) {
+      const rc = (Number(mount?.rc) || 0) + adjuster + gyro + vehicleRc;
+      return { rc, parts: [], warnings: [] };
+    },
+  },
+  {
+    id: 'vweapon-adjuster-and-gyro-unwarned', suite: 'vehicle-weapon-recoil', ...VWRECOIL, method: 'compensation',
+    was: 'a recoil adjuster beside a gyro said nothing — R3R p.137: not compatible with vehicle gyro-stabilisation (TODO 282)',
+    impl: function ({ mount = null, adjuster = 0, gyro = 0, vehicleRc = 0 } = {}) {
+      const on = !!mount?.halve;
+      const warnings = (!on && (adjuster > 0 || gyro > 0)) ? ['not counted'] : [];
+      return { rc: (Number(mount?.rc) || 0) + vehicleRc + (on ? adjuster + gyro : 0), parts: [], warnings };
+    },
+  },
+  {
+    id: 'vweapon-side-craft-factor-dropped', suite: 'vehicle-weapon-recoil', ...VWRECOIL, method: 'handlingFactor',
+    was: 'a hovercraft or watercraft added its recoil to Handling singly — R3R p.136: double for hovercraft, triple for watercraft (TODO 308)',
+    impl: () => 1,
+  },
+  {
+    id: 'vweapon-turret-side-fires', suite: 'vehicle-weapon-recoil', ...VWRECOIL, method: 'isSideFiring',
+    was: 'a turret or pintle set to "side" put its recoil on Handling — only a FIXED mount has a side-firing arc (SR3 p.307, TODO 308)',
+    impl: mount => String(mount?.mod?.system?.arc ?? '').toLowerCase() === 'side',
+  },
+  {
+    id: 'vweapon-side-forward-fires', suite: 'vehicle-weapon-recoil', ...VWRECOIL, method: 'isSideFiring',
+    was: 'every fixed mount counted as side-firing — only the side-facing ones interfere with handling (R3R p.136, TODO 308)',
+    impl: mount => mount?.kind === 'fixed',
+  },
+  {
+    id: 'vweapon-side-recoil-not-added', suite: 'vehicle-weapon-recoil', ...VWRECOIL, method: 'sideFire',
+    was: 'the side-firing card told the driver to test against the plain Handling — the weapon\'s recoil is ADDED to it (SR3 p.307, TODO 308)',
+    impl: function ({ mount, recoil = 0, handling = 0 } = {}) {
+      if (!this.isSideFiring(mount)) return null;
+      return { added: 0, against: Number(handling), factor: 1, note: 'Crash Test' };
+    },
+  },
+  {
+    id: 'vweapon-recoil-not-in-tn', suite: 'vehicle-weapon-recoil',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   'pilotSustain + pilotPerceive + vFire.recoilTN;',
+              from: 'pilotSustain + pilotPerceive;' },
+    was: 'the vehicle weapon rolled its fire-mode dialog but the recoil never reached the target number (TODO 282)',
+  },
+  {
+    id: 'vweapon-side-card-not-posted', suite: 'vehicle-weapon-recoil',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   'await SR3EItem._postSideFireCard(actor, vmount, vFire.recoilTN);',
+              from: 'void (actor, vmount, vFire.recoilTN);' },
+    was: 'firing a side-facing fixed mount never posted the Handling penalty or offered the Crash Test (TODO 308)',
+  },
   {
     id: 'weapon-damage-wooden-weapon-is-heavy-material', suite: 'weapon-damage', ...WDMG, method: 'defaultFor',
     was: 'a bow, a club or a whip started at Heavy Material 6 like a gun (the maintainer, 2026-12-17, TODO 367)',
@@ -9316,5 +9401,26 @@ export const MUTANTS = [
               to:   "if (targetActor.type !== 'ic') {\n      // A persona",
               from: "if (false) {\n      // A persona" },
     was: 'Black Hammer, Killjoy and the decker\'s Attack utility never reaching another decker\'s persona',
+  },
+  {
+    id: 'vweapon-side-drive-test-plain-handling', suite: 'vehicle-weapon-recoil',
+    source: { file: 'scripts/sheets/SR3EVehicleSheet.js',
+              to:   'const handling = OffRoad.handling(actor) + defTnMod + sideAdd;',
+              from: 'const handling = OffRoad.handling(actor) + defTnMod;' },
+    was: 'the side-firing Driving Test rolled against the plain Handling — the recoil is added to it (R3 p.136, TODO 308)',
+  },
+  {
+    id: 'vweapon-side-drive-anyone-rolls', suite: 'vehicle-weapon-recoil',
+    source: { file: 'scripts/sr3e.js',
+              to:   "if (!_isDeciderId(btn.dataset.deciderId)) return _denyBtn(btn, 'Only the driver (or the GM) makes this Driving Test.');",
+              from: "if (!_mineId(btn.dataset.deciderId)) return _denyBtn(btn, 'Only the driver (or the GM) makes this Driving Test.');" },
+    was: 'every owner of the vehicle could roll the side-firing Driving Test — a button that rolls is exactly one user\'s (CLAUDE.md)',
+  },
+  {
+    id: 'vweapon-side-drive-not-offered', suite: 'vehicle-weapon-recoil',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   '<button class="sr-side-drive-btn"',
+              from: '<button class="sr-side-gone-btn"' },
+    was: 'the side-firing card offered only the Crash Test, not the Driving Test the book calls for (R3 p.136, TODO 308)',
   },
 ];

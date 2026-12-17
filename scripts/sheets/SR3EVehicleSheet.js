@@ -3,6 +3,7 @@ import { DroneNetwork } from '../data/drone-network.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { VehicleBudget } from '../data/vehicle-budget.mjs';
 import { VehicleMounts } from '../data/vehicle-mounts.mjs';
+import { VehicleWeaponRecoil } from '../data/vehicle-weapon-recoil.mjs';
 import { VehicleMods, vehicleStat } from '../data/vehicle-mods.mjs';
 import { Rigging } from '../data/rigging.mjs';
 import { AstralPerception } from '../data/astral-perception.mjs';
@@ -98,6 +99,19 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
       event.stopPropagation();
       this.actor.items.get(sel.dataset.itemId)?.update({ 'system.mountId': sel.value });
     }));
+    // A fixed mount's firing arc (TODO 308): a side-firing mount adds its recoil to Handling and calls a Crash Test.
+    this.element.querySelectorAll('.sr-arc-pick').forEach(sel => sel.addEventListener('change', event => {
+      event.stopPropagation();
+      this.actor.items.get(sel.dataset.itemId)?.update({ 'system.arc': sel.value });
+    }));
+  }
+
+  /** The firing-arc picker on a FIXED mount's row in the Mods tab (SR3 p.307, R3R p.136) — empty for any other mod. */
+  _arcPicker(m) {
+    if (VehicleMounts.kindOf(m)?.kind !== 'fixed') return '';
+    const cur = String(m.system?.arc ?? '') || 'forward';
+    const opts = VehicleWeaponRecoil.ARCS.map(a => `<option value="${a}" ${a === cur ? 'selected' : ''}>${a === 'side' ? 'fires to the side' : a === 'rear' ? 'fires to the rear' : 'fires forward'}</option>`);
+    return `<select class="sr-arc-pick" data-item-id="${m.id}" data-tooltip="A side-firing fixed mount adds its recoil to Handling and calls a Crash Test (SR3 p.307, R3R p.136)">${opts.join('')}</select>`;
   }
 
   /** The Mount picker on a weapon row — the vehicle's mounts (R3R pp.135-141), or none. */
@@ -513,7 +527,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
 
     const rows = mods.length ? mods.map((m, i) => `
       <div class="item-row" data-item-id="${m.id}">
-        <span class="item-name">${displayName(m)}</span>
+        <span class="item-name">${displayName(m)}${this._arcPicker(m)}</span>
         <span class="item-cell">${fig(budget.rows[i].cf, '', m.system.cfCost)} / ${fig(budget.rows[i].load, ' kg', m.system.load)}</span>
         <span class="item-cell">${m.system.installEquipment || '—'}</span>
         <span class="item-cell" style="color:var(--sr-muted);font-size:11px">${m.system.installTime || '—'}</span>
@@ -1164,7 +1178,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
    * (p.141) in place of the Driving Test's. The Maneuver Score rows need both vehicles' scores, so they are one
    * "other modifiers" field for the GM to fill from the Chase Scene.
    */
-  static async runDrivingTest(actor, driverOverride = null, { crash = null, collision = null } = {}) {
+  static async runDrivingTest(actor, driverOverride = null, { crash = null, collision = null, sideFire = null } = {}) {
     const sys        = actor.system;
     const driver = driverOverride ?? actorFrom(sys.driverActorId?.trim() ?? '');
     /* A drone the rigger isn't jumped into rolls its own Pilot Rating, with no pools: a secondary
@@ -1236,7 +1250,9 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     const offAllowed = OffRoad.applies(actor);
     const offNow     = OffRoad.active(actor);
     const keepsNow   = OffRoad.keepsSpeed(actor);
-    const handling = OffRoad.handling(actor) + defTnMod;   // defaulting TN modifier baked in
+    // A side-firing fixed mount's recoil is ADDED to Handling for this test (SR3 p.307, R3 p.136; TODO 308).
+    const sideAdd  = Math.max(0, Number(sideFire?.added) || 0);
+    const handling = OffRoad.handling(actor) + defTnMod + sideAdd;   // defaulting TN modifier baked in
 
     /* Vehicle damage raises the target number of every test involving the vehicle
      * (SR3 p.145) — the book's own Crash Test example opens with "Cruiser has taken Serious
@@ -1369,6 +1385,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
           ${infoRow('Skill', poolLabel)}
           ${infoRow('Autonav', `${autonav} (added out of combat)`)}
           ${infoRow('Handling (base TN)', `<span id="drv-handling">${handling}</span>`)}
+          ${sideAdd ? infoRow('Side-firing mount', `+${sideAdd} recoil on Handling (R3 p.136)`) : ''}
           ${vcrRating ? infoRow('VCR', `Rating ${vcrRating} — Control Pool ${cpLeft} of ${controlPool} left, up to ${cpDice} on this test when rigging`) : ''}
           ${perceiveTN ? infoRow('Perceiving', AstralPerception.note(tester.system)) : ''}
         </div>
@@ -1500,7 +1517,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
           if (hint) hint.style.display = offEl.value === '0' && Number(terrEl?.value) >= 1 ? '' : 'none';
         };
         offEl?.addEventListener('change', () => {
-          const h = OffRoad.handling(actor, offEl.value === '1') + defTnMod;
+          const h = OffRoad.handling(actor, offEl.value === '1') + defTnMod + sideAdd;
           el.querySelector('#drv-tn').value = h;
           el.querySelector('#drv-handling')?.replaceChildren(document.createTextNode(h));
           offUpdate(); offHint();

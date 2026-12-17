@@ -21,7 +21,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` 6b99afb99118
+- `ranged-combat.md` 3921aeb491b5
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` 1dfbf1672a7b
 
@@ -167,6 +167,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Firearms — fire modes, recoil** — SR3 p.111, SR3 p.115, SR3 p.116 — tests/fire-modes.test.mjs, phase-targets.mjs
 - **Shotgun shot, choke and spread — TODO 57** — SR3 p.117, SR3 p.113 — scripts/data/shotgun.mjs
 - **Ammunition** — SR3 p.280, SR3 p.116, SR3 p.279, SR3 p.281, SR3 p.119, SR3 p.149, SR3 p.152, CC p.13 — scripts/data/ammo-stock.mjs, scripts/data/ammo-shop.mjs, scripts/data/thrown-weapons.mjs
+- **Vehicle weapon recoil and the side-firing fixed mount — TODO 282, TODO 308** — SR3 p.151, SR3 p.153, R3 p.136-140, R3 p.137, R3 p.142, R3 p.88, SR3 p.307, R3 p.136 — scripts/data/vehicle-weapon-recoil.mjs
 - **Grenade timing, arming and the optional damage rule — TODO 373** — SR3 p.118-119, SR3 p.282 — scripts/data/grenade-timing.mjs
 - **Laser sight limits** — SR3 p.112 — data/laser-sight.mjs
 - **Range** — SR3 p.111, SR3 p.119 — tests/tables.test.mjs

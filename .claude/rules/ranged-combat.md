@@ -16,6 +16,8 @@ paths:
   - "tests/dodge-resolution.test.mjs"
   - "tests/shotgun.test.mjs"
   - "tests/fire-modes.test.mjs"
+  - "scripts/data/vehicle-weapon-recoil.mjs"
+  - "tests/vehicle-weapon-recoil.test.mjs"
   - "tests/ammo-stock.test.mjs"
   - "tests/armor-layering.test.mjs"
   - "tests/implant-armor.test.mjs"
@@ -264,6 +266,28 @@ SR3 p.117 — SHOTGUN SPREAD EXAMPLE, choke 3  (each # row is 1 m of width; it w
 - **Empty = inoperable** (tracking on): `rollWeapon` bails; the roll icon is faded/struck
   (`rollDisabled`, `SR3EActorSheet._weaponOutOfAmmo`); Reload stays active.
 - **Vehicle-mounted weapons** keep their own AV checkbox in the 🚗 dialog; no clip/reload.
+
+### Vehicle weapon recoil and the side-firing fixed mount  · *SR3 pp.151, 153, 307* — TODO 282, TODO 308
+`rollVehicleWeapon` asks a fire-mode dialog (`SR3EItem._promptVehicleFireMode`) when the weapon recoils; rules in
+`scripts/data/vehicle-weapon-recoil.mjs` (`VehicleWeaponRecoil`), a pure twin of `SR3EItem.recoilTN` (a test diffs the two).
+- **Same table as a firearm** (SR3 p.153): SA +1 on the second shot, BF +3 per burst, FA +1 per round, heavy weapons 2 × uncompensated.
+  BF and FA also stage the damage code (`fireModeDamage`). The rounds go on the vehicle's `roundsFiredThisPhase`.
+- **Mount** (SR3 p.151; R3 pp.136-140 for the mount kinds, `VehicleMounts.recoilFor`): a fixed mount or turret halves the recoil, rounded down,
+  BEFORE compensation, and cancels the heavy double; a pintle gives RC 2, a ring RC 6.
+- **Gunnery Recoil Adjuster** (R3 p.137): each level −1 recoil, **fixed mounts and turrets only**; **vehicle gyro** (R3 p.142)
+  likewise, read from a vehicle mod named `…gyro-stabilization…` by its `rating` (the Bike gear is not it). Both at once: warned,
+  counted. The dialog's compensation box is editable.
+- **No recoil**: lasers (R3 p.88), the water cannon (SR3 p.307), mechanical tentacles; SS-only weapons have nothing to accumulate.
+  Heavy = MG types, autocannon, any cannon or naval gun.
+- **Side-firing fixed mount** (SR3 p.307, R3 p.136): a fixed mount's `system.arc` on the `vehiclemod` (forward · rear · side,
+  picked on the Mods tab). Firing a **side** one posts a card adding the shot's recoil to Handling (**×2 hovercraft, ×3 boat**)
+  and **offers** a **Driving Test** at the raised Handling (`.sr-side-drive-btn`, R3 p.136; the decider is the driver's, as it
+  rolls) — the Driving Test dialog carries the added recoil and keeps it when the road surface changes. A failed test offers
+  the existing 💥 Crash Test (`crashOnFailVehicleId`); nothing is rolled or applied on its own. Turrets, pintles and rings have no arc.
+- **Maintainer's rulings, 2026-12-17** (TODO 282, 308): Handling takes the **final** recoil, after compensation; the Driving Test
+  button comes first and the Crash Test follows a failure; the wider heavy-weapon list (MG types, autocannon, any cannon) stays;
+  a recoil adjuster and a gyro are summed across the vehicle; BF/FA damage staging applies to vehicle weapons; the vehicle gyro is
+  read from a mod's name (`…gyro-stabilization…`, not the Bike gear).
 
 ### Grenade timing, arming and the optional damage rule  · *SR3 p.118-119, p.282* — TODO 373
 `scripts/data/grenade-timing.mjs`. Every thrown or launched grenade (smoke and gas too, not rockets) is **held**: the

@@ -5115,3 +5115,21 @@ Setup: as §188, plus a second decker on the same host, Cloak 2 / Lock-On 3 load
 - [ ] **Black Hammer** on the second decker: the card adds the ☠ lethal black IC block (their own Body test, Hardening off the Power, jack-out rule). **Killjoy**: the non-lethal block (Willpower, Stun). Pointed at IC instead: a warning, then an ordinary attack.
 - [ ] **Slow** on a proactive IC: a card with both sides' hits; 2 net successes = 1 action lost, text about suppressing (1 Detection Factor). On reactive IC: a warning that it does not work. Slow aimed at a persona: warns and stops.
 - [ ] Each of these costs the decker a **Simple** action in the action ledger (not Complex).
+
+## 190. 🔫 Vehicle weapons recoil (TODO 282 — SR3 pp.151, 153; R3R pp.88, 137, 142; reload all clients, no restart)
+Open a vehicle with an **MMG or HMG** vehicle weapon (FA) and a **Small Turret**; link the weapon to the turret on the Weapons tab.
+- [ ] Roll the weapon: a **Fire Mode & Recoil** dialog opens. It says the turret halves recoil with no heavy doubling. Pick **FA, 10 rounds**: *Recoil +5*. Change compensation to 2: *+3*.
+- [ ] Fire. The target number carries the recoil and the card label says *(recoil +N)*. The FA damage code is staged (Power + rounds).
+- [ ] Fire again the same phase: the dialog says rounds already fired is 10, and recoil is larger. A new Combat Turn clears it.
+- [ ] Unlink the weapon from the turret: no halving, and the dialog warns *Heavy weapon: 2×*. Pick FA 10 with no comp: *+20*.
+- [ ] Link it to a **Pintle Mount** instead: compensation reads 2 and no halving. Add a **Gunnery Recoil Adjuster** (rating 2): not counted on the pintle, and the dialog says so; on the turret it counts.
+- [ ] A **vehicle laser** and the **Water Cannon**: no dialog, no recoil. A **railgun** (SS): no dialog.
+- [ ] Cancel the dialog: nothing is spent and no action is charged.
+
+## 191. 🚙 Side-firing fixed mounts (TODO 308 — SR3 p.307, R3R p.136; reload all clients, no restart)
+On the vehicle's **Mods** tab, an **External Hardpoint** (a fixed mount) shows a picker: fires forward / rear / side. Turrets and pintles show none.
+- [ ] Set it to **side** and link an MMG to it. Fire a burst: a card posts saying the recoil is added to Handling, with a **🚗 Driving Test vs Handling N** button and a **💥 Crash Test** button. Nothing was rolled for you.
+- [ ] Click **Driving Test**: the dialog's Handling and Final TN include the recoil (and keep it if you flip On road / Off-road). Only the driver (or the GM) can click it; another owner sees it disabled. Fail the test (0 successes): the card offers the 💥 Crash Test; pass it: none.
+- [ ] The **Crash Test** button on the side card also opens the Crash dialog for the vehicle's owner.
+- [ ] Set the vehicle type to **Hovercraft**: the added figure doubles. **Boat**: triples.
+- [ ] Set the mount to **forward** or **rear**: firing posts no card. A turret firing never posts one.
