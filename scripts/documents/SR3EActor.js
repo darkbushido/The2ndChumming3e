@@ -57,6 +57,7 @@ import { NpcCorner } from '../data/npc-corner.mjs';
 import { DumpShock } from '../data/dump-shock.mjs';
 import { IcDamage } from '../data/ic-damage.mjs';
 import { OrthodoxBlackIC } from '../data/orthodox-black-ic.mjs';
+import { OrthodoxIC } from '../data/orthodox-ic.mjs';   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
 
 export class SR3EActor extends Actor {
 
@@ -5937,6 +5938,8 @@ _prepareCharacter(sys, attr) {
     'ortho-ic':     ['SR3EActor', '_postOrthoICAttackResult'],
     'ortho-tar':    ['SR3ETarIC', 'onOpposed'],   // TODO 372 — Tar Baby / Tar Pit, SR3 p.228
     'ortho-cc':     ['SR3EActor', '_postOrthoCCResult'],
+    'ortho-cripple': ['SR3EOrthoIC', 'onCripple'],   // TODO 404 — crippler / ripper Success Contest, SR3 p.227
+    'ortho-trace':  ['SR3EOrthoIC', 'onTrace'],       // TODO 404 — trace IC's hunt cycle, Matrix p.104
     'ortho-maneuver': ['SR3EOrthoCyber', 'onManeuver'],   // TODO 405 — Evade Detection / Parry / Position Attack, SR3 pp.224-225
     'ortho-slow':   ['SR3EOrthoCyber', 'onSlow'],         // TODO 405 — the slow utility against proactive IC, SR3 p.224
     purchase:       ['SR3EPurchase', 'onNegotiated'],   // TODO 82 — the haggle, SR3 p.273
@@ -5992,6 +5995,9 @@ _prepareCharacter(sys, attr) {
     modRemoval:        ['SR3EItemMods', 'removalRolled'],
     programWritten:    ['SR3EDeckDesigner', 'programWritten'],   // TODO 323 — Programming vs rating, MDF p.37 / Matrix p.79        // TODO 277 — a gunsmith takes a gas vent off, CC p.79-81
     tarPit:            ['SR3ETarIC', 'pitTested'],               // TODO 372 — SR3 p.229-230
+    orthoProbe:        ['SR3EOrthoIC', 'onProbe'],               // TODO 404 — the Probe Test, SR3 p.228
+    orthoScramble:     ['SR3EOrthoIC', 'onScramble'],            // TODO 404 — the Scramble Test, SR3 p.228
+    orthoMpcp:         ['SR3EOrthoIC', 'onMpcp'],                // TODO 404 — ripper / blaster / sparky / black IC against the MPCP, SR3 pp.228-230
     hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
     conjUncontrolled:  ['SR3EConjuring', 'uncontrolledRolled'],   // TODO 421 — an uncontrolled elemental's Force (6) Test, SR3 p.186
     ritualStep:        ['SR3ERitual', 'rolled'],
@@ -15004,9 +15010,11 @@ _prepareCharacter(sys, attr) {
     const won   = dHits >= hHits;
 
     // Update Security Tally on decker actor if host scored any successes
+    // A traced intruder carries 1 extra on every increase (Matrix p.105, TODO 404).
+    const tallyAdd = OrthodoxIC.tracedTally(hHits, !!deckerActor?.getFlag('The2ndChumming3e', 'traced'));
     if (hHits > 0 && deckerActor) {
       const curTally = deckerActor.system.orthodoxRunState?.securityTally ?? 0;
-      await deckerActor.update({ 'system.orthodoxRunState.securityTally': curTally + hHits });
+      await deckerActor.update({ 'system.orthodoxRunState.securityTally': curTally + tallyAdd });
     }
 
     const _dice = r => r.dice.map(d =>
@@ -15017,7 +15025,7 @@ _prepareCharacter(sys, attr) {
       ? `<div class="sr-staging-result" style="color:var(--sr-green)">✓ Success — ${ctx.deckerName} wins by ${dHits - hHits} (${dHits} vs ${hHits})</div>`
       : `<div class="sr-staging-result" style="color:var(--sr-red)">✗ Failure — host wins by ${hHits - dHits} (${dHits} vs ${hHits})</div>`;
     const tallyNote = hHits > 0
-      ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚠ Security Tally +${hHits} → now ${(deckerActor?.system.orthodoxRunState?.securityTally ?? 0)}</div>`
+      ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚠ Security Tally +${tallyAdd}${tallyAdd > hHits ? ' (traced: 1 extra)' : ''} → now ${(deckerActor?.system.orthodoxRunState?.securityTally ?? 0)}</div>`
       : `<div style="font-size:11px;color:var(--sr-muted);margin-top:4px">Security Tally unchanged.</div>`;
 
     await ChatMessage.create({
@@ -15033,6 +15041,9 @@ _prepareCharacter(sys, attr) {
       </div>`,
       style: CONST.CHAT_MESSAGE_STYLES.ROLL,
     });
+    // Probe IC tests on every System Test (SR3 p.228, TODO 404) — the GM is reminded, never rolled for.
+    const hostForProbe = actorFrom(ctx.hostActorId);
+    if (deckerActor && hostForProbe) await game.sr3e.SR3EOrthoIC.probeReminder(deckerActor, hostForProbe);
   }
 
   // ── Orthodox Cybercombat ────────────────────────────────────────────────────
@@ -15271,6 +15282,8 @@ _prepareCharacter(sys, attr) {
     const sys  = this.system;
     // Tar IC does no damage: it tests against the utility the decker used (TODO 372, SR3 p.228).
     if (OrthodoxTarIC.kind(sys.orthodoxIcType)) return game.sr3e.SR3ETarIC.start(this);
+    // Probe, scramble, crippler, ripper and trace do not fight like killer IC (TODO 404, SR3 pp.227-229, Matrix p.104).
+    if (await game.sr3e.SR3EOrthoIC.start(this)) return;
     const host = sys.activeHostId ? actorFrom(sys.activeHostId) : null;
     if (!host) return void ui.notifications.warn('No host linked — open the IC sheet and use Set Host.');
 
@@ -15298,8 +15311,12 @@ _prepareCharacter(sys, attr) {
     // to the decker's corner now, so publishing them here would only tempt a re-add.
     // A recorded position or parry bonus (SR3 p.225) is pre-filled into the TN and Power fields below.
     const modsOf = a => game.sr3e.SR3EOrthoCyber.attackMods(this, a);
-    const deckerOpts = deckers.map(a => `<option value="${a.id}" data-tn="${atkTN + modsOf(a).tn}"
-      data-power="${rating + modsOf(a).power}" data-note="${foundry.utils.escapeHTML(modsOf(a).notes.join('; '))}">${a.name}</option>`).join('');
+    // A traced intruder is attacked at −1 TN by proactive IC (Matrix p.105); a black IC's Rating counts +2 against an icon that is down (SR3 p.230).
+    const tracedOf = a => !!a.getFlag('The2ndChumming3e', 'traced');
+    const downOf   = a => OrthodoxBlackIC.kind(sys.orthodoxIcType) && (a.system.orthodoxMatrixCM?.value ?? 0) >= 10;
+    const noteOf   = a => [...modsOf(a).notes, tracedOf(a) ? 'traced −1 TN' : '', downOf(a) ? 'icon down: Rating +2' : ''].filter(Boolean).join('; ');
+    const deckerOpts = deckers.map(a => `<option value="${a.id}" data-tn="${OrthodoxIC.tracedAttackTN(atkTN + modsOf(a).tn, tracedOf(a))}"
+      data-power="${OrthodoxIC.blackRating(rating, downOf(a)) + modsOf(a).power}" data-note="${foundry.utils.escapeHTML(noteOf(a))}">${a.name}</option>`).join('');
 
     let confirmed = false, targetId = null;
     let atkDiceOverride = secVal, atkTNOverride = atkTN, atkPower = rating;
@@ -15515,10 +15532,13 @@ _prepareCharacter(sys, attr) {
    * The icon's own test is the Matrix CM assign below, as against killer IC. Empty for any other IC.
    */
   static _orthoBlackICHtml(ctx, staged) {
-    const kind = OrthodoxBlackIC.kind(ctx.icType);
-    if (!kind) return '';
+    const listed = OrthodoxBlackIC.kind(ctx.icType);
+    if (!listed) return '';
     const decker = actorFrom(ctx.deckerActorId);
-    const r = OrthodoxBlackIC.deckerResist(kind, staged, decker?.system?.orthodoxDeck?.hardening ?? 0);
+    const hardening = decker?.system?.orthodoxDeck?.hardening ?? 0;
+    // Lethal black IC only kills a user on a HOT ASIST; on a cold one it acts as non-lethal (Matrix p.109).
+    const kind = OrthodoxIC.effectiveBlack(listed, decker?.system?.matrixUserMode);
+    const r = OrthodoxBlackIC.deckerResist(kind, staged, hardening);
     const soakCtx = JSON.stringify({
       attackerActorId: ctx.icActorId,
       targetActorId:   ctx.deckerActorId,
@@ -15537,7 +15557,9 @@ _prepareCharacter(sys, attr) {
         <strong>${r.power}${r.level} ${r.isStun ? 'Stun (Mental)' : 'Physical'}</strong> to ${ctx.deckerName} as well as the icon (${OrthodoxBlackIC.PAGE})</div>
       <div class="sr-roll-meta" style="font-size:11px">Jacking out now takes a Complex Action and a Willpower (${OrthodoxBlackIC.jackOutTN(ctx.icRating)}) Test,
         and the IC gets one more attack first; with the icon down its Rating counts +2.</div>
-      <div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${ctx.deckerName}: Resist the black IC (${attr})</button></div>`;
+      ${kind !== listed ? `<div class="sr-roll-meta" style="font-size:11px">${ctx.deckerName} is on a cold ASIST: lethal black IC acts as non-lethal (Matrix p.109).</div>` : ''}
+      <div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${ctx.deckerName}: Resist the black IC (${attr})</button></div>
+      ${game.sr3e.SR3EOrthoIC.blackPartingShot(ctx)}`;
   }
 
   static async _postOrthoICAttackResult(ctx, icDice, deckerDice) {
@@ -15568,6 +15590,9 @@ _prepareCharacter(sys, attr) {
           hostActorId:   ctx.hostActorId,
           dmgCode:       finalCode,
           boxes:         res.boxes,
+          // TODO 404 — what a crash adds depends on the IC (blaster, sparky, black IC)
+          icActorId:     ctx.icActorId, icName: ctx.icName, icType: ctx.icType, icRating: ctx.icRating,
+          attackerIsDecker: !!ctx.attackerIsDecker,
         }).replace(/'/g, '&#39;');
         const s_ = res.boxes !== 1 ? 'es' : '';
         outcome += `<div class="sr-staging-result" style="color:var(--sr-red)">
@@ -15653,14 +15678,19 @@ _prepareCharacter(sys, attr) {
         noArmorNote:     'Dump shock — no armour applies',
       }).replace(/'/g, '&#39;');
 
+      // What the crashing IC adds (TODO 404): a blaster's or sparky's shot at the MPCP; black IC leaves the connection UP (SR3 p.230).
+      const extras = game.sr3e.SR3EOrthoIC.crashExtras(ctx);
       await ChatMessage.create({
         speaker: { alias: 'Matrix' },
         content: `<div class="sr-roll-card">
-          <div class="sr-roll-header" style="color:var(--sr-red)">⚡ Cyberdeck Crashed — ${ctx.deckerName}</div>
+          <div class="sr-roll-header" style="color:var(--sr-red)">${extras.iconDown ? '☠ Icon Down' : '⚡ Cyberdeck Crashed'} — ${ctx.deckerName}</div>
           <div class="sr-staging-result">
-            Matrix CM full — ${ctx.deckerName} is forcibly disconnected.
-            Dump shock (${secCode} host): <strong>${ds.power}${ds.level} Stun</strong> (SR3 p.226-227)
+            ${extras.iconDown
+              ? `Matrix CM full. Dump shock (${secCode} host) waits for the moment ${ctx.deckerName} jacks out or the connection is cut:`
+              : `Matrix CM full — ${ctx.deckerName} is forcibly disconnected.
+            Dump shock (${secCode} host):`} <strong>${ds.power}${ds.level} Stun</strong> (SR3 p.226-227)
           </div>
+          ${extras.html}
           ${ds.onTable ? '' : `<div class="sr-roll-meta" style="font-size:11px;color:var(--sr-amber)">
             ${secCode} is not on the Dump Shock Damage Levels table (Blue–Red) — Serious shown; adjust by hand.</div>`}
           <div class="sr-soak-action">

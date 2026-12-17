@@ -196,14 +196,6 @@ or becomes a fix.
 - M&M's **Cyberarm Gyromount** (cyberware, its own rules) and **vehicle gyro gear** — not modelled.
 - Live: `packs:install` + full restart after merge (Foundry closed), and the shotgun-shot smartlink row (TESTING §40, TODO 57's boxes).
 
-## 404. Orthodox IC that does not fight like killer IC — found in 388 (provisional number)
-
-**Group:** 📕 Rules not implemented · **Systems:** matrix
-
-**SR3 pp.227-229.** ⚔ Roll Attack treats every Orthodox IC but tar as dealing IC damage. Crippler and ripper lower a persona
-attribute by an opposed test instead; blaster and sparky add an MPCP test when they crash the icon (sparky also wounds the decker);
-probe and scramble do not attack at all.
-
 ### 🪄 Spells & drugs
 
 ## 311. Magic-circle and lodge tiles for summoning and other magical work — **requested 2026-11-19**
@@ -229,6 +221,18 @@ the same SVG. **Drop the wall images** (the `-wall-` files, 468 of the 702). Sti
 goes with which tradition and spirit type, and whether the astral version follows the astral-signature fade.
 
 ### 🖥 Matrix
+
+## 430. Matrix-book IC types the sheet has no type for — data bomb, Pavlov, scout, cerebropathic, psychotropic — **found in 404**
+
+**Group:** 🖥 Matrix · **Systems:** matrix
+
+The Matrix book adds IC beyond the core list. TODO 404 built the core book's non-killer IC (probe, scramble,
+crippler/ripper/marker, blaster/sparky, black IC, trace), but these have no IC type on the Orthodox IC sheet, so a GM
+cannot place them. The maintainer ruled 2026-12-17 to add them.
+
+**To build:** add each as an Orthodox IC type, with its rules in `scripts/data/orthodox-ic.mjs`, checked against the
+Matrix book's pages (`pdftotext`; paraphrase only). Reuse 404's Success Contest and card machinery. Offer, never apply;
+the GM can override. Unit tests, mutants and a TESTING section, as every change.
 
 ## 307. A visual host map — Defragged first, then Orthodox — **requested 2026-11-19**
 

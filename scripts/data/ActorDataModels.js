@@ -594,6 +594,8 @@ export class ICData extends foundry.abstract.TypeDataModel {
       orthodoxProactive: new BooleanField({ initial: true }),
       // The utility type a Tar Baby / Tar Pit was set to (SR3 p.228, TODO 372); '' = not set.
       orthodoxTarTarget: new StringField({ initial: '' }),
+      // The icon attribute a crippler or ripper attacks (SR3 p.227, TODO 404); '' = read it from the IC's type, else ask.
+      orthodoxIcAttribute: new StringField({ initial: '' }),
       // The IC icon's Condition Monitor (SR3 p.226, TODO 403): one damage track, 10 boxes crash it.
       orthodoxMatrixCM: new SchemaField({
         value: new NumberField({ integer: true, initial: 0, min: 0, max: 10 }),

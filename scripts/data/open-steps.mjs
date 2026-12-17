@@ -45,6 +45,8 @@ export const STEP_BUTTONS = {
   'sr-knockdown-btn':               { icon: '💥', label: 'Knockdown test' },
   // Orthodox tar pit IC beat a utility: the GM's IC still has its Tar Pit Test to roll (TODO 372, SR3 p.229).
   'sr-tar-pit-btn':                 { icon: '🕸', label: 'Roll the Tar Pit Test' },
+  // The IC's test against the MPCP after a ripper reaches 0 or a blaster/sparky crashes the icon (TODO 404, SR3 pp.228-229).
+  'sr-orthoic-roll-btn':            { icon: '💥', label: 'Roll the IC\'s test against the MPCP' },
   // Records ITSELF, on the GM, in the same queued write as the damage (TODO 137) — see `runOnce`.
   'sr-assign-damage-btn':           { icon: '🩸', label: 'Assign the wound', recordsItself: true },
   'sr-ram-vehicle-soak-btn':        { icon: '🚗', label: 'Vehicle resists the ram' },

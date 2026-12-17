@@ -1,5 +1,6 @@
 import { actorFrom } from '../data/actor-ref.mjs';
 import { OrthodoxTarIC } from '../data/orthodox-tar-ic.mjs';
+import { OrthodoxIC } from '../data/orthodox-ic.mjs';   // TODO 404 — what each type does
 import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';   // TODO 403 — the IC icon's monitor
 // SR3E IC Sheet — Orthodox SR3 matrix rules (SR3 Core p.212–223)
 // Registered in place of SR3EICSheet when game setting matrixRuleset === 'orthodox'.
@@ -89,6 +90,8 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
         <div style="padding:12px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;flex:1;">
           ${this._buildCoreStats(actor, sys)}
           ${this._buildTarTarget(sys)}
+          ${this._buildAttribute(sys)}
+          ${this._buildTypeNote(sys)}
           ${this._buildHostSection(sys)}
           ${this._buildMonitor(sys)}
           ${this._buildDerivedPanel(sys)}
@@ -159,6 +162,39 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
         <select name="system.orthodoxTarTarget">${opts}</select>
         <span style="color:var(--sr-muted)">⚔ Roll Attack runs the Opposed Test (SR3 p.228).</span>
       </label>`;
+  }
+
+  /** A crippler or ripper attacks one icon attribute (SR3 p.227, p.229). Acid / binder / jammer / marker in the name picks it. */
+  _buildAttribute(sys) {
+    const kind = OrthodoxIC.kind(sys.orthodoxIcType);
+    if (kind !== 'crippler' && kind !== 'ripper') return '';
+    const named = OrthodoxIC.attributeOf(sys.orthodoxIcType);
+    const cur = sys.orthodoxIcAttribute || named;
+    const opts = [['', named ? `— from its type (${OrthodoxIC.ATTRIBUTES[named]}) —` : '— choose when attacking —'],
+      ...Object.entries(OrthodoxIC.ATTRIBUTES)]
+      .map(([v, l]) => `<option value="${v}" ${v === (sys.orthodoxIcAttribute ?? '') ? 'selected' : ''}>${l}</option>`).join('');
+    return `
+      <label style="font-size:12px;display:flex;align-items:center;gap:6px;">
+        Attacks the icon's:
+        <select name="system.orthodoxIcAttribute">${opts}</select>
+        <span style="color:var(--sr-muted)">acid Bod · binder Evasion · jammer Sensor · marker Masking${cur ? ` — now ${OrthodoxIC.ATTRIBUTES[cur]}` : ''}</span>
+      </label>`;
+  }
+
+  /** One line on what ⚔ Roll Attack does for this type — most are not killer IC. */
+  _buildTypeNote(sys) {
+    const kind = OrthodoxIC.kind(sys.orthodoxIcType);
+    const note = {
+      probe: 'Reactive. ⚔ runs the Probe Test (Rating vs the decker\'s Detection Factor) — after each System Test; successes go on the tally (SR3 p.228).',
+      scramble: 'Reactive. ⚔ runs the Scramble Test (Rating vs the decker\'s Computer) when a decrypt fails; a success destroys the data (SR3 p.228).',
+      crippler: 'No damage. ⚔ runs a Success Contest against one icon attribute: −1 per 2 net successes, never below 1; Armor and Hardening do not help (SR3 p.227).',
+      ripper: 'No damage. As a crippler, but an attribute at 0 also gets a Ripper Test against the MPCP (SR3 p.229).',
+      trace: 'Hunt cycle: ⚔ attacks the intruder; 1 net success starts a location cycle and the IC turns reactive (Matrix p.104).',
+      blaster: 'Attacks as killer IC. When it crashes the icon it also tests against the MPCP (SR3 p.228).',
+      sparky: 'Attacks as killer IC. When it crashes the persona it tests against the MPCP + 2 and jolts the decker (SR3 p.229).',
+      black: 'Attacks as killer IC and the decker also resists on their own track; the icon going down does not cut the connection (SR3 p.230).',
+    }[kind];
+    return note ? `<div style="font-size:11px;color:var(--sr-muted);line-height:1.4;">${note}</div>` : '';
   }
 
   _buildHostSection(sys) {
