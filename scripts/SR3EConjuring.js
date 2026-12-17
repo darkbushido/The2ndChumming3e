@@ -21,7 +21,7 @@ export const SR3EConjuring = {
     const ref = actorRef(conjurer);
     return game.actors.filter(a => flag(a, 'isSpirit') && (flag(a, 'conjurerRef') === ref || flag(a, 'conjurerId') === conjurer.id))
       .map(a => ({ actor: a, id: a.id, name: a.name, label: flag(a, 'spiritLabel') ?? a.name, force: flag(a, 'force') ?? 0,
-        services: flag(a, 'services') ?? 0, elemental: flag(a, 'spiritType') === 'elemental', remote: !!flag(a, 'remote'),
+        services: flag(a, 'services') ?? 0, elemental: flag(a, 'spiritType') === 'elemental', remote: !!flag(a, 'remote'), guard: !!flag(a, 'guard'),
         element: Conjuring.elementOf(flag(a, 'spiritTypeKey')), present: !!flag(a, 'present'), calledAt: flag(a, 'calledAt') ?? null,
         idleCharged: flag(a, 'idleCharged') ?? 0, vanished: !!flag(a, 'vanished'),
         nature: flag(a, 'spiritType') === 'nature', boundSince: flag(a, 'boundSince') ?? null, boundForce0: flag(a, 'boundForce0') ?? null, boundEntry: flag(a, 'boundEntry') ?? null }));

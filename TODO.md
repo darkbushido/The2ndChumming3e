@@ -34,11 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**68 open.** 360 done — see [TODO-DONE.md](TODO-DONE.md).
+**67 open.** 361 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[219](#219) Magic in the Shadows: the Good Karma uses<br>[232](#232) The Karma award table<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[413](#413) The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number) |
+| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[232](#232) The Karma award table<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[413](#413) The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
@@ -101,29 +101,6 @@ The weapon flow has no barrier target at all; the only barrier code is the GM's 
 ammunition rules apply (SR3 p.116): **APDS** halves the Barrier Rating; **explosive / EX-explosive** make the
 attack TN twice the Barrier Rating and the barrier takes damage as at half its rating; **flechette** doubles
 the Barrier Rating.
-
-## 219. Magic in the Shadows: the Good Karma uses — **requested 2026-10-11, from the Karma audit**
-
-**Group:** 📕 Rules not implemented · **Systems:** karma, magic
-
-The audit of 2026-10-11 (branch `feature/karma-uses`, [#220](TODO-DONE.md#220)) built the core book's Good Karma
-uses: Power Points (p.168), learning spells (p.180), bonding foci (p.190). Magic in the Shadows adds
-many more, none of them modelled. Each needs its rule checked in the MitS PDF and cited by printed
-page (the page numbers below are PDF pages, found by a text search, not yet verified):
-
-- **Initiation**: the Karma cost by grade, reduced by ordeals and by a magical group (PDF ~59-64).
-  `initiateGrade` already exists on characters and NPCs.
-- **Magical groups**: 3 Karma to join (PDF ~66).
-- **Quickening** and **anchoring** spells: Karma to make them permanent (PDF ~37, ~71-73, ~78-79).
-- **Foci beyond the core table**: enchanted first bonding, anchoring foci, shielding foci (4 × Force)
-  (PDF ~43-46).
-- **Spirits**: watchers (Karma per week), binding by paying Karma equal to Force (PDF ~89, ~99-101),
-  ally spirits (the ally formula and its Karma cost, PDF ~108-113), and Good Karma given to free
-  spirits (PDF ~115-121).
-
-They belong in the Spend Karma calculator's **Magic** section beside the core ones, with
-`ledgerRevert` so the GM's ↺ ([#212](TODO-DONE.md#212)) can undo them. Pure costs go in
-`scripts/data/karma-uses.mjs` (`GoodKarma`). This is a feature, so it goes on a branch.
 
 ## 232. The Karma award table — **found in the 0.7.0 rules check, 2026-10-18**
 

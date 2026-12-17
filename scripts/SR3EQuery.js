@@ -377,6 +377,29 @@ export class SR3EQuery {
     });
 
     /**
+     * Give a free spirit Good Karma (MitS p.116, TODO 219). Relays INTENT (`add`), never the new total: two donors paying
+     * the same spirit at once would each send an absolute and one gift would vanish. The GM adds to the live balance, and a
+     * spirit that was not yet marked free becomes one (Spirit Energy 1) — only the GM can pick such a spirit.
+     */
+    CONFIG.queries['sr3e.spirit.karma'] = async ({ rid, uuid, add }) => SR3EQuery.once(rid, async () => {
+      SR3EQuery.assertActiveGM();
+      const spirit = SR3EQuery.resolve(uuid);
+      if (!spirit) throw new Error(`SR3E | spirit.karma: unknown actor '${uuid}'`);
+      const SYS = 'The2ndChumming3e';
+      return SR3EQueue.run(spirit.uuid, async () => {
+        const have = Number(spirit.getFlag(SYS, 'spiritKarma')) || 0;
+        const karma = have + Math.max(0, Math.trunc(Number(add) || 0));
+        const changes = { [`flags.${SYS}.spiritKarma`]: karma };
+        if (!spirit.getFlag(SYS, 'free')) {
+          changes[`flags.${SYS}.free`] = true;
+          changes[`flags.${SYS}.spiritEnergy`] = Math.max(1, Number(spirit.getFlag(SYS, 'spiritEnergy')) || 0);
+        }
+        await spirit.update(changes);
+        return { karma };
+      });
+    });
+
+    /**
      * Record that someone has acted on a chat card, so the WHOLE TABLE can see it (TODO 42).
      *
      * The one-shot guard in sr3e.js (`_usedButtons` + `btn.disabled`) is per client by
