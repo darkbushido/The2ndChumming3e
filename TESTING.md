@@ -5154,3 +5154,15 @@ Setup: a character with three contacts saved before this build, with Loyalty 1, 
 - [ ] Bare contact with Cha 4, Int 5 typed on its sheet: Legwork's fee boxes start on 4 and 5 with "The stats typed on the contact". Ear to the ground uses its Etiquette field for the contact's dice.
 - [ ] 🛒 Buy gear → Through a contact lists "(Level N)". The print and record sheets list the level.
 - [ ] Re-run `game.sr3e.SR3EMigrations.force()`: nothing changes (idempotent).
+
+## 194. 🧱 Barrier Ratings on map walls and holes a blast opens (TODO 209 — SR3 p.116, p.119, p.124-125; reload all clients, no restart; GM and one player; a scene with a few walls)
+- [ ] Double-click a wall: the config has a **🧱 Barrier Rating** box (material, rating, door kind). Pick *Average Material* → rating 4; type 3 over it; save. Reopen: both stuck. A security door fills twice the material.
+- [ ] **🧱 Wall Barriers** (GM tools): select three walls on the canvas, pick *Heavy Material*, **Set selected walls** → each wall's config shows 6. **Set scene default** (Cheap Material) → a fourth, unset wall reads 3 below. **Clear selected** removes them.
+- [ ] Throw a grenade (Power 10, e.g. a fragmentation) at a spot behind a rated wall with a token behind it. The card's 🧱 button opens a dialog that already shows the wall's rating with a green "read from the wall" line; the number is still editable. Behind an unrated wall it says so and defaults to the table's first row.
+- [ ] After **Blast them**, the card has a line "🧱 The Barrier Effect Table…" and a **🧱 GM: apply to the wall** button (GM only; a player sees it disabled). Power under half the adjusted (×2) rating shows "The wall holds" and no button.
+- [ ] Click apply on a big blast (Power well over twice the rating): the wall is **split into two walls with a gap** (½ m per increment, check with the wall tool: two segments, the hole at the impact point), both with the lowered rating; walkers/line of sight now pass through the gap but not the rest. The card says **↩ restore the wall**; click it: the single original wall is back, rating as before. Click the apply button twice on a fresh card: the second click is refused (one-shot).
+- [ ] A hit near a wall end leaves one stub (no negative length); a very short wall (shorter than the hole) stops blocking and restore still brings it back.
+- [ ] A door (door kind regular) taken to half its rating by apply is set **open**; a security door stays shut until 0.
+- [ ] 🧱 Barrier Damage with ONE wall selected: the rating and material prefill with a green note. Choose **Firearm** and **APDS** on a rating-8 wall: the card says "APDS halves the Barrier Rating (8 → 4)"; **Flechette** says 16; **Explosive** says the TN is twice the rating and damage reads at half. Armour 3 and a Power 10 shot: "Power reaching them" is 10 − 3 − adjusted; tick *transparent* and the +8 Blind Fire line drops out. A rating above the Power says it stops the attack cold.
+- [ ] With the wall selected, Demolitions → the result card also offers apply.
+- [ ] Console: `game.sr3e.SR3EWallBarrier.rating(canvas.walls.placeables[0].document)` gives `{rating, material, door, source}`.

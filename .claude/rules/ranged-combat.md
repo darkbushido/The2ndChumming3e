@@ -350,6 +350,19 @@ Requires a scene.
   **(Power − Barrier) ÷ 2** (`Rocket.behindWall`, the maintainer, 2026-12-14, TODO 412). Whether it falls (Power vs **twice** the
   rating, SR3 p.124) is the GM's; tooltip and dialog show both SR3 p.124 tables (`SR3EActor.barrierTablesHtml`, from
   `SR3E.barrierRatings`/`barrierEffects`, shared with Barrier Damage). ⚠ The marker still draws its full circle.
+- ⚠ **Barrier Ratings on map walls · TODO 209** (`scripts/data/wall-barrier.mjs`, Foundry side `scripts/SR3EWallBarrier.js`).
+  A wall carries `flags.The2ndChumming3e.barrierRating` / `barrierMaterial` / `barrierDoor` — edited in Foundry's wall config
+  (`renderWallConfig`), in bulk by the 🧱 Wall Barriers GM tool (selected walls + a scene default for unset walls).
+  The 🧱 "wall fell" dialog **reads** the rating of the wall that stopped the blast (still editable) and the card carries the
+  blast's Power AT the wall; the Barrier Damage tool reads the one selected wall. ⚠ **Offer, never apply**: the card prints what the
+  Barrier Effect Table says (SR3 p.124: ≥ ½ the adjusted rating → rating −1; over it → a ½ m hole and −1 per half-rating
+  increment) and a GM-only **🧱 apply to the wall** button writes it. A hole **splits the segment** around the impact point (the
+  gap clamped at the wall's ends; a wall no longer than the hole is opened whole, kept but made non-blocking), each piece recording the original,
+  so **↩ restore the wall** puts it back. A regular door that falls to half its rating (security: 0) is set open (SR3 p.125).
+  **Shooting a barrier** (the tool's ranged kind): the rating is doubled (SR3 p.125) and ammunition changes it — **APDS halves** (round
+  down), **flechette / shot double**, **explosive / EX** make the attack TN twice the rating while the barrier takes damage as at half
+  (SR3 p.116); firing at someone behind it: +8 Blind Fire unless transparent, Power − armour − adjusted rating, stops cold
+  if the rating exceeds the Power (SR3 p.124).
   SR3 p.119's optional half-Power roll is not implemented.
 - **NPCs in one go** (TODO 249, `scripts/data/blast-batch.mjs`): `BlastBatch.split` — player characters
   (`SR3EQuery.isPlayerCharacter`, never `hasPlayerOwner`), ordinary vehicles and **player-side drones** keep their own

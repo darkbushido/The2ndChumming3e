@@ -15,13 +15,13 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` 98c7c28e7c68
 - `initiative-and-vehicles.md` 680edb351e2a
-- `karma-and-economy.md` ceb28f3450cf
+- `karma-and-economy.md` 004ad4e4d967
 - `magic.md` 03030b292158
 - `matrix.md` ee7347a2db5b
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` 3921aeb491b5
+- `ranged-combat.md` a5627cf32ec2
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` 1dfbf1672a7b
 
@@ -100,6 +100,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **The street — TODO 374** — SR3 p.237-239, SR3 p.274 — scripts/data/street.mjs, scripts/SR3EStreet.js
 - **Carried load and Encumbrance — TODO 126** — SR3 p.274 — scripts/data/carried-load.mjs
 - **👁 Concealment — what a character carries that shows — TODO 195** — SR3 p.45, SR3 p.231-232, SR3 p.236-237, SR3 p.270, SR3 p.231, SR3 p.303, SR3 p.301, MM p.21, SR3 p.237, SR3 p.236, SR3 p.232 — scripts/SR3EConcealment.js, scripts/data/concealment.mjs
+- **Contacts — SR3 Level 1-3 · TODO 269** — SR3 p.255-256, SR3 p.256, SR3 p.255, SR3 p.254 — scripts/data/contacts.mjs
 
 ## magic
 - **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.174-175, SR3 p.174, SR3 p.176, SR3 p.172-174, SR3 p.184, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/day-night.mjs, tests/day-night.test.mjs, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs
@@ -173,7 +174,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Laser sight limits** — SR3 p.112 — data/laser-sight.mjs
 - **Range** — SR3 p.111, SR3 p.119 — tests/tables.test.mjs
 - **Attacking from the canvas** — *(no citation: not audited)*
-- **AoE / grenade flow — scatter first** — SR3 p.119, SR3 p.149, SR3 p.150, SR3 p.124 — scripts/data/blast.mjs, scripts/data/blast-batch.mjs
+- **AoE / grenade flow — scatter first** — SR3 p.119, SR3 p.149, SR3 p.150, SR3 p.124, SR3 p.125, SR3 p.116 — scripts/data/blast.mjs, scripts/data/wall-barrier.mjs, scripts/SR3EWallBarrier.js, scripts/data/blast-batch.mjs
 - **The Sling Launcher — TODO 413** — CC p.13, SR3 p.119 — scripts/data/sling-launcher.mjs
 - **Damage to a weapon — TODO 367** — SR3 p.114, SR3 p.119, SR3 p.124-125, CC p.86, SR3 p.124, SR3 p.125 — scripts/data/weapon-damage.mjs, scripts/SR3EWeaponDamage.js
 - **Rockets and missiles — TODO 233** — SR3 p.111, SR3 p.120, SR3 p.149, SR3 p.280-281, ? p.116, ? p.280, CC p.27-28, SOTA2 p.34 — scripts/data/rocket.mjs, tools/build-core-grenades.mjs

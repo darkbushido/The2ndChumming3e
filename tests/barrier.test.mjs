@@ -47,9 +47,9 @@ export async function run(t) {
   const fn   = sr3e.slice(sr3e.indexOf('async function _openBarrierDamageCalculator'), sr3e.indexOf('async function _openFallingDamageCalculator'));
   t.ok('the tool lists every attack kind from Barrier.ATTACKS', /Object\.entries\(Barrier\.ATTACKS\)/.test(fn));
   t.ok('…and the door kinds from Barrier.DOORS', /Object\.entries\(Barrier\.DOORS\)/.test(fn));
-  t.ok('…resolves with the chosen kind', /Barrier\.effect\(res\.power, res\.br, res\.type\)/.test(fn));
+  t.ok('…resolves with the chosen kind', /Barrier\.effect\(res\.power, ammo\.damageAs, res\.type\)/.test(fn) && /WallBarrier\.ammo\(res\.ammo, res\.br\)/.test(fn));
   t.ok('…and hands the card the door and its undamaged rating', /door: res\.door, originalBR: res\.originalBR/.test(fn));
   const actor = read('scripts/documents/SR3EActor.js');
-  t.ok('a Demolitions roll carries the door through to the card', /\{ attack: 'demolitions', door, originalBR \}/.test(actor));
+  t.ok('a Demolitions roll carries the door through to the card', /\{ attack: 'demolitions', door, originalBR, wall:/.test(actor));
   t.ok('the card says whether the door breaks open', /Barrier\.doorOpens\(door,/.test(actor) && /The door breaks open/.test(actor));
 }

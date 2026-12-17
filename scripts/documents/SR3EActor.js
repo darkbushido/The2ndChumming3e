@@ -55,6 +55,7 @@ import { MagicLoss } from '../data/magic-loss.mjs';
 import { AstralObject } from '../data/astral-object.mjs';
 import { NpcCorner } from '../data/npc-corner.mjs';
 import { DumpShock } from '../data/dump-shock.mjs';
+import { SR3EWallBarrier } from '../SR3EWallBarrier.js';
 import { IcDamage } from '../data/ic-damage.mjs';
 import { OrthodoxBlackIC } from '../data/orthodox-black-ic.mjs';
 import { OrthodoxIC } from '../data/orthodox-ic.mjs';   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
@@ -5061,11 +5062,11 @@ _prepareCharacter(sys, attr) {
 
     // Demolitions barrier damage — apply successes to Power and post result
     if (allDone && state.barrierContext) {
-      const { basePower, currentBR, material, door, originalBR } = state.barrierContext;
+      const { basePower, currentBR, material, door, originalBR } = state.barrierContext;   // + `wall` (TODO 209), read below
       const effectivePower = basePower + successes;
       const effect = Barrier.effect(effectivePower, currentBR, 'demolitions');
       await SR3EActor._postBarrierDamageCard(effect, material, currentBR, effectivePower, successes,
-        { attack: 'demolitions', door, originalBR });
+        { attack: 'demolitions', door, originalBR, wall: state.barrierContext.wall ?? null });
     }
 
     // Escape Artist — post success (with time) or failure (with retry time)
@@ -5213,6 +5214,12 @@ _prepareCharacter(sys, attr) {
         ? `<div style="font-size:13px;margin-top:6px;color:var(--sr-green);"><strong>🚪 The door breaks open.</strong></div>`
         : `<div style="font-size:12px;margin-top:6px;color:var(--sr-muted);">🚪 The door holds — it breaks open at BR ${doorAt} or less (SR3 p.125).</div>`;
 
+    const ammoHtml = opts.ammoNote ? `<div style="font-size:11px;margin-top:4px;color:var(--sr-gold);">${opts.ammoNote}.</div>` : '';
+    const th = opts.through;
+    const throughHtml = th ? `<div style="font-size:11px;margin-top:6px;color:var(--sr-muted);">Firing at someone behind it (SR3 p.124): ${th.blindFire ? `+${th.blindFire} Blind Fire target number` : 'no Blind Fire modifier (transparent)'}${th.tn ? `; the attack's target number is ${th.tn} (explosive rounds, p.116)` : ''}. ${th.stopped ? `<strong>The adjusted rating ${th.ammo.adjusted} exceeds the Power — the barrier stops the attack cold</strong>, though it may still be damaged.` : `Power reaching them: <strong>${th.powerThrough}</strong> (Power − armour − adjusted rating ${th.ammo.adjusted}).`}</div>` : '';
+    // The map wall this was read from: offer, never apply — the GM's button writes it (TODO 209).
+    const wallHtml = opts.wall
+      ? SR3EWallBarrier.offerHtml({ wall: opts.wall, power, attack, ammoType: opts.ammoType ?? '', rating: currentBR }) : '';
     await ChatMessage.create({
       speaker: { alias: 'GM' },
       content: `
@@ -5224,7 +5231,8 @@ _prepareCharacter(sys, attr) {
               ${demNote}
             </div>
             ${resultHtml}
-            ${doorHtml}
+            ${ammoHtml}${doorHtml}${throughHtml}
+            ${wallHtml}
           </div>
         </div>`,
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
@@ -5429,7 +5437,7 @@ _prepareCharacter(sys, attr) {
       if (!tok.actor) continue;
       let dM; try { dM = canvas.grid.measurePath([center, tok.center])?.distance ?? Infinity; } catch { dM = Infinity; }
       if (dM > state.aoeRadius) continue;
-      if (SR3EActor._wallBetween(center, tok.center)) shielded.push({ actor: tok.actor, dist: Math.round(dM) });
+      if (SR3EActor._wallBetween(center, tok.center)) shielded.push({ actor: tok.actor, dist: Math.round(dM), at: tok.center });
       else hits.push({ actor: tok.actor, dist: Math.round(dM) });
     }
 
@@ -5504,9 +5512,19 @@ _prepareCharacter(sys, attr) {
         hitLines += `<div style="font-size:11px;margin-top:4px;color:var(--sr-amber)">🧱 Behind a wall — not caught unless it falls (SR3 p.119): `
           + behind.map(s => `<strong>${s.name}</strong> (Power ${s.power} at ${s.dist}m)`).join(', ')
           + (reaching.some(r => r.actor.type === 'vehicle') ? ' — a vehicle halves what gets past the wall' : '') + '</div>';
+        // The map wall that stopped it (TODO 209): its rating is read into the dialog, and the blast's Power AT the wall is what the
+        // Barrier Effect Table is compared with (SR3 p.119, p.124). The first shielded token's line decides which wall.
+        const wallHit = SR3EWallBarrier.hitBetween(center, reaching[0]?.actor && shielded.find(s => s.actor === reaching[0].actor)?.at);
+        let wallPower = null;
+        if (wallHit?.impact) {
+          let dW; try { dW = canvas.grid.measurePath([center, wallHit.impact])?.distance ?? 0; } catch { dW = 0; }
+          wallPower = Blast.power(basePower, Math.round(dW), perM);
+        }
         const wallPayload = JSON.stringify({
           attackerActorId: state.attackerActorId, weaponItemId: state.weaponItemId, ammoType: state.ammoType ?? null,
           isStun, level, attackHits: successes, targets: behind, warhead: state.aoeWarhead ?? '',
+          wall: wallHit?.wallId ? { sceneId: wallHit.sceneId, wallId: wallHit.wallId, impact: wallHit.impact } : null, wallPower,
+          wallRating: wallHit?.rating?.rating ?? null, wallMaterial: wallHit?.rating?.material ?? '', wallDoor: wallHit?.rating?.door ?? '',
         }).replace(/'/g, '&#39;');
         postRollHtml += `<div class="sr-soak-action"><button class="sr-blast-wall-btn" data-payload='${wallPayload}'
           data-tooltip-html="${SR3EActor.barrierTablesHtml().replace(/"/g, '&quot;')}">🧱 GM: the wall fell — the blast reaches them</button></div>`;
@@ -10183,13 +10201,18 @@ _prepareCharacter(sys, attr) {
   static async handleBlastWallFell(payload) {
     const S = game.sr3e.SR3E;
     let br = null;
+    // The wall's own rating, when the map wall has one (TODO 209) — read, not asked; the GM can still type over it.
+    const known = payload.wallRating != null;
+    const matIdx = known ? S.barrierRatings.findIndex(m => m.name === payload.wallMaterial) : -1;
     await foundry.applications.api.DialogV2.wait({
       window: { title: '🧱 The wall fell — Barrier Rating' },
       position: { width: 480 },
       content: `
+        ${known ? `<div style="font-size:11px;color:var(--sr-green);margin-bottom:4px">The map wall carries a Barrier Rating of ${payload.wallRating}${payload.wallMaterial ? ` (${payload.wallMaterial})` : ''} — read from the wall. Change it if the GM rules otherwise.</div>`
+          : payload.wall ? '<div style="font-size:11px;color:var(--sr-muted);margin-bottom:4px">This map wall has no Barrier Rating yet (🧱 Wall Barriers sets them) — pick one.</div>' : ''}
         <label style="display:flex;gap:8px;align-items:center;margin-bottom:6px">Material
-          <select id="sr-wall-mat">${S.barrierRatings.map(m => `<option value="${m.br}">${m.name} (${m.br})</option>`).join('')}</select>
-          Rating <input type="number" id="sr-wall-br" min="0" value="${S.barrierRatings[0].br}" style="width:60px"/>
+          <select id="sr-wall-mat">${S.barrierRatings.map((m, i) => `<option value="${m.br}"${i === matIdx ? ' selected' : ''}>${m.name} (${m.br})</option>`).join('')}</select>
+          Rating <input type="number" id="sr-wall-br" min="0" value="${known ? payload.wallRating : S.barrierRatings[0].br}" style="width:60px"/>
         </label>
         ${SR3EActor.barrierTablesHtml()}`,
       render: (_event, dialog) => {
@@ -10226,7 +10249,8 @@ _prepareCharacter(sys, attr) {
       speaker: { alias: 'GM' },
       content: `<div class="sr-roll-card"><div class="sr-roll-header">🧱 The wall fell (Barrier Rating ${br})</div>
         <div class="sr-staging-result" style="font-size:11px">The blast continues, its Power reduced by the Barrier Rating (SR3 p.119).<br>${lines.join('<br>')}</div>
-        ${buttons}</div>`,
+        ${buttons}
+        ${payload.wall && payload.wallPower > 0 ? SR3EWallBarrier.offerHtml({ wall: payload.wall, power: payload.wallPower, attack: 'blast', rating: br }) : ''}</div>`,
     });
     return true;
   }
