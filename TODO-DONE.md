@@ -8756,7 +8756,7 @@ roll gives a healing time and the wound can be lowered straight away. Handy, but
 to say *"this is the result, and it lands when that much time has gone by"* — the heal is pending
 until time passes. Pairs with [#190](#190) (a month going by). This is a feature, so it goes on a branch.
 
-**Done (e1c1635f):** every timed healing result offers ⏳ Record (lands via the 📅 calendar) and ✔ Apply now in either mode; `data/healing-time.mjs`.
+**Done (e1c1635f):** every timed healing result offers ⏳ Record (lands via the 📅 calendar) and ✔ Apply now in either mode; `data/healing-time.mjs`. TESTING §193.
 
 ## 197. ✅ Ledger entries appear on other characters — **reported 2026-09-27** · fixed `1726af72`
 
@@ -9270,6 +9270,7 @@ actions (p.248, `#74`).
 **Done (e1c1635f):** `data/karma-award.mjs` + tick-box table in Award Karma… and Session Rewards (suggests, GM overwrites); Karma Pool on extended actions
 (`karmaPoolCommitments`, refresh warns); the Open Test re-roll (`🎲 Open Test`, `OpenTest.rerollLowest`); a Good Karma between-adventures note beside the
 existing Training test. ⚠ The core book prints NO amounts for team Karma (survival / success / danger), so those three are the GM's typed numbers.
+**Maintainer's rulings, 2026-12-17:** team Karma stays as typed numbers; the batch price (1 / 3 / 6) for the Open Test re-roll is right; the 🍀 re-roll goes on EVERY Open Test — added to the adept Centering Open Test and the Chase Scene Driver Points (one shared card and button, `SR3EOpenTest.karmaHtml`). TESTING §194.
 
 ## 233. ✅ Rockets and missiles — **found in the 0.7.0 rules check, 2026-10-18** — closed by e2d3df3e (the pack is built; TESTING §127, §181)
 
@@ -11854,6 +11855,16 @@ or takes a box of Stun. A damaged icon's Condition Monitor modifiers apply to it
 **Done 2026-12-17.** `cmPenalty`, simsense overload and the IC's monitor (`orthodoxMatrixCM` on the IC model, a GM-click assign button on the card, a track on the IC sheet). `data/orthodox-cybercombat.mjs`, `scripts/SR3EOrthoCyber.js`. TESTING §188. Orthodox attacks are now a Simple Action (p.226), not MDF's Complex.
 
 **Rulings (the maintainer, 2026-12-17):** a failed simsense-overload test offers one Stun box, on a click.
+
+## 404. ✅ Orthodox IC that does not fight like killer IC — found in 388 (provisional number) — 8a6ca332
+
+**Group:** 📕 Rules not implemented · **Systems:** matrix
+
+**SR3 pp.227-229.** ⚔ Roll Attack treats every Orthodox IC but tar as dealing IC damage. Crippler and ripper lower a persona
+attribute by an opposed test instead; blaster and sparky add an MPCP test when they crash the icon (sparky also wounds the decker);
+probe and scramble do not attack at all.
+
+**Done 2026-12-17.** `data/orthodox-ic.mjs` and `scripts/SR3EOrthoIC.js`: probe, scramble, crippler/marker, ripper and trace each have their own flow; blaster, sparky and black IC attack as killer IC and add the MPCP test (and sparky's jolt) when they crash the icon; black IC keeps the connection when its icon goes down, and shoots the MPCP at double Rating when the decker dies. Lethal black IC acts as non-lethal against a cold ASIST (Matrix p.109). A trace records a traced decker (−1 TN for proactive IC, +1 per tally increase). TESTING §192.
 
 ## 405. ✅ Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number) — 9dd7b1cf
 

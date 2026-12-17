@@ -5078,13 +5078,13 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       ],
     });
     if (!chosen) return;
-    await actor.update(OrthodoxMode.logOnUpdate(chosen, chosenMode, current));
+    await actor.update({ ...OrthodoxMode.logOnUpdate(chosen, chosenMode, current), 'flags.The2ndChumming3e.-=traced': null });   // a new run is untraced (TODO 404)
   }
 
   static async _onClearOrthoHost(_ev, _target) {
     // Log off ends the run, so the mode goes with it (Defragged's does the same) — otherwise a decker out of the Matrix keeps
     // Matrix Initiative and the VR status icon.
-    await this.actor.update(OrthodoxMode.logOffUpdate());
+    await this.actor.update({ ...OrthodoxMode.logOffUpdate(), 'flags.The2ndChumming3e.-=traced': null });
   }
 
   static async _onRollOrthodoxSystemTest(_ev, _target) {

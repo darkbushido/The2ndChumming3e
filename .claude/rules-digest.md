@@ -15,9 +15,9 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` 98c7c28e7c68
 - `initiative-and-vehicles.md` 680edb351e2a
-- `karma-and-economy.md` 7691fb07001a
+- `karma-and-economy.md` f22262f5130a
 - `magic.md` 03030b292158
-- `matrix.md` 54f8140a51db
+- `matrix.md` ee7347a2db5b
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
 - `portraits.md` 9fca86734575
@@ -131,6 +131,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Orthodox Black IC · SR3 p.230 (TODO 128)** — SR3 p.230 — data/orthodox-black-ic.mjs
 - **Orthodox Hacking Pool limits · SR3 p.44 (TODO 372)** — SR3 p.44 — tests/hacking-pool.test.mjs
 - **Orthodox Tar IC · SR3 p.228-230 (TODO 372)** — SR3 p.228-230 — data/orthodox-tar-ic.mjs, scripts/SR3ETarIC.js, ic-damage.mjs, ic-memory.mjs
+- **Orthodox IC that does not fight like killer IC · TODO 404** — SR3 p.228, SR3 p.227, SR3 p.229, SR3 p.228-230, SR3 p.221, SR3 p.230, MAT p.109, MAT p.104-105, MAT p.103-108 — data/orthodox-ic.mjs, scripts/SR3EOrthoIC.js
 - **Matrix generator · TODO 128** — SR3 p.205, MDF p.24, SR3 p.211-212 — scripts/SR3EMatrixGenerator.js, scripts/data/matrix-generator.mjs, tests/matrix-generator*.test.mjs, data/orthodox-sheaf.mjs
 - **Matrix Condition Monitor** — MDF p.26, MDF p.12, MDF p.11, SR3 p.207
 - **Sys/Sec modifiers** — MDF p.14

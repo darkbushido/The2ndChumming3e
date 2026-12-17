@@ -7,6 +7,7 @@ import { Centering, Cleansing, Divining, GreatForm, Invoking, Masking, MaskingWa
 import { drainLetter } from './data/sustaining.mjs';
 import { actorRef, actorFrom } from './data/actor-ref.mjs';
 import { SPIRIT_TYPES } from './documents/SR3ESpiritSummoning.js';
+import { OpenTest } from './data/open-test.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const input = (id, label, value, extra = '') =>
@@ -510,11 +511,17 @@ export const SR3EMetamagic = {
     });
     if (!out) return;
     const total = Centering.adeptOpenTestPool(out.pool, 0) + (out.center ? bonus : 0);
-    const rolls = Array.from({ length: total }, () => { let face = 0, sum = 0; do { face = Math.floor(Math.random() * 6) + 1; sum += face; } while (face === 6); return sum; });
-    const best = rolls.length ? Math.max(...rolls) : 0;
-    await card(actor.name, `🎲 ${esc(actor.name)} — Open Test (${esc(out.skill)})`,
-      `<div class="sr-roll-meta">${out.pool} skill dice${out.center ? ` + ${bonus} from Centering (half of ${cen}, rounded up)` : ''} = ${total}: ${rolls.join(', ')} (6s already rolled again).</div>
-       <div class="sr-staging-result">Result: <strong>${best}</strong> (the highest). The GM sets the threshold.</div>`);
+    const rolls = OpenTest.rollAll(total);
+    await SR3EMetamagic.postCenteringRoll(actor, { label: out.skill, pool: out.pool, center: out.center, bonus, cen, totals: rolls, rerolls: 0 });
+  },
+
+  /** The Centering Open Test's card — also the card a 🍀 Karma Pool re-roll posts (SR3 p.246, TODO 232). */
+  async postCenteringRoll(actor, p) {
+    const best = p.totals.length ? Math.max(...p.totals) : 0;
+    const btn = game.sr3e.SR3EOpenTest.karmaHtml(actor, { kind: 'centering', label: p.label, pool: p.pool, center: p.center, bonus: p.bonus, cen: p.cen, totals: p.totals, rerolls: p.rerolls }, p.totals.length);
+    await card(actor.name, `🎲 ${esc(actor.name)} — Open Test (${esc(p.label)})${p.rerolls ? ` (re-roll ${p.rerolls})` : ''}`,
+      `<div class="sr-roll-meta">${p.pool} skill dice${p.center ? ` + ${p.bonus} from Centering (half of ${p.cen}, rounded up)` : ''} = ${p.totals.length}: ${p.totals.join(', ')} (6s already rolled again).</div>
+       <div class="sr-staging-result">Result: <strong>${best}</strong> (the highest). The GM sets the threshold.</div>${btn}`);
   },
 
   /* ── Sacrificing · pp.133-134 (TODO 394) ─────────────────────────────── */

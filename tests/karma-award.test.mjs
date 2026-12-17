@@ -3,6 +3,7 @@
  * The book prints amounts only for the individual awards; the team three are the GM's numbers.
  */
 import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 import { KarmaAward } from '../scripts/data/karma-award.mjs';
 import { KarmaPool, GoodKarma } from '../scripts/data/karma-uses.mjs';
 import { OpenTest } from '../scripts/data/open-test.mjs';
@@ -78,4 +79,19 @@ export async function run(t) {
   t.eq('a roll to the end explodes 6s', OpenTest.rollAll(2, seq([6, 3, 4])), [10, 3]);
   t.ok('the Karma Pool re-roll is wired and decider-gated', /sr-opentest-reroll-btn[\s\S]{0,400}_isDecider\(p\)/.test(read('scripts/sr3e.js')));
   t.ok('a refresh asks while an extended action holds the pool', /refreshHold/.test(read('scripts/documents/SR3EActor.js')));
+
+  /* ── The re-roll is on EVERY Open Test · SR3 p.246 (TODO 232, the maintainer 2026-12-17) ── */
+  const ot = readSource('scripts/SR3EOpenTest.js');
+  const meta = readSource('scripts/SR3EMetamagic.js');
+  const chase = readSource('scripts/SR3EVehicleChase.js');
+  t.ok('the sheet card uses the shared 🍀 markup', /karmaHtml\(actor, \{ kind: 'sheet'/.test(ot));
+  t.ok('the adept Centering Open Test offers the same button', /karmaHtml\(actor, \{ kind: 'centering'/.test(meta));
+  t.ok('the Driver Points result offers the same button', /karmaHtml\(driver, \{ kind: 'chase'/.test(chase));
+  t.ok('a Driver Points card still being exploded offers none (only the finished result)', /pending\s*\?[\s\S]{0,600}sr-explode-action[\s\S]{0,400}:\s*`[\s\S]{0,300}karmaHtml/.test(chase));
+  t.ok('the click routes a chase re-roll to the chase', /kind === 'chase'\) return game\.sr3e\.SR3EVehicleChase\.postKarmaReroll/.test(ot));
+  t.ok('the click routes a Centering re-roll to its card', /kind === 'centering'\) return game\.sr3e\.SR3EMetamagic\.postCenteringRoll/.test(ot));
+  t.ok('a chase re-roll checks the chase window BEFORE spending', /kind === 'chase' && !game\.sr3e\.SR3EVehicleChase\?\.instance\?\.rendered[\s\S]{0,200}return false;[\s\S]{0,300}spendKarmaPool/.test(ot));
+  t.ok('the price is the batch price', /KarmaPool\.openTestRerollCost\(n\)/.test(ot));
+  t.ok('one handler, decider-gated, for all three', /sr-opentest-reroll-btn[\s\S]{0,400}_isDecider\(p\)/.test(readSource('scripts/sr3e.js')));
+  t.ok('the Centering test rolls through OpenTest.rollAll', /OpenTest\.rollAll\(total\)/.test(meta));
 }

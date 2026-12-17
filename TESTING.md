@@ -5134,7 +5134,7 @@ On the vehicle's **Mods** tab, an **External Hardpoint** (a fixed mount) shows a
 - [ ] Set the vehicle type to **Hovercraft**: the added figure doubles. **Boat**: triples.
 - [ ] Set the mount to **forward** or **rear**: firing posts no card. A turret firing never posts one.
 
-## 192. ⏳ Healing takes time — record it, apply it when the time has passed (TODO 196 — SR3 pp.126-127; reload all clients, no restart)
+## 193. ⏳ Healing takes time — record it, apply it when the time has passed (TODO 196 — SR3 pp.126-127; reload all clients, no restart)
 Run a 🩹 Healing → Heal one stage (or Stun rest) roll on a hurt test character, with the world date set (GM tools 📅).
 - [ ] The result card offers **two** buttons: **⏳ Record — lands in …** and **✔ Apply now (skip the wait)**. In **⏱ In session** the record is first; in **⏱ Downtime** the apply is first. Neither is clicked for you.
 - [ ] Click **⏳ Record**: a card says when it lands; **📦 Orders** lists it under Recoveries with "due … · N days left"; the wounds did not change. The patient's Gear tab shows a **⏳ Recovering** box with the landing date.
@@ -5144,9 +5144,21 @@ Run a 🩹 Healing → Heal one stage (or Stun rest) roll on a hurt test charact
 - [ ] Hurt the patient again before it lands, then finish it: a warning says the wounds changed; the GM can still apply.
 - [ ] **✔ Apply now** on a fresh card lowers the wound at once, with nothing left waiting.
 
-## 193. 🍀 The Karma award table, extended actions and the Open Test re-roll (TODO 232 — SR3 p.242-248; **full Foundry restart**: characters gained `system.karmaPoolCommitments`; reload all clients)
+## 194. 🍀 The Karma award table, extended actions and the Open Test re-roll (TODO 232 — SR3 p.242-248; **full Foundry restart**: characters gained `system.karmaPoolCommitments`; reload all clients)
 - [ ] **Award Karma…** (Bio → Resources): the dialog has team boxes (survival, success, danger — empty, the book prints no amounts), a dropdown per individual award, and "anything more". Tick Excellent roleplaying (+2) and Guts (+1) with team 1/1/1: the Karma number reads 6. Type over it: your number stays until you change a box again. Over 10 shows an amber "amazing run" line, over 12 "highly unlikely". Award it and the Total Karma / Good Karma / Pool split is as before.
 - [ ] **🎖 Session Rewards**: the team boxes fill the share box; each character has an "Individual awards" fold with its own total and a **Did not survive** tick (no team share). The card lists each character's amount and what earned it.
 - [ ] **Spend Karma…** says Good Karma is spent between adventures and points at the Training button.
 - [ ] Sheet, Karma Pool block: **⏳ Extended action…** commits points (they count as spent) and lists the action with **✔ Done**. The GM's 🍀 Refresh (and Refresh Karma Pools) then asks first, naming the action; Done lifts the hold.
 - [ ] **🎲 Open Test** (below Success Test): roll N dice; the card shows each die (6s already rolled again) and the highest. **🍀 Re-roll with Karma Pool** with 1 die spends 1, with 2 spends 3, with 3 spends 6; it re-rolls the lowest dice and posts a new card. A different player sees the button disabled.
+- [ ] The same 🍀 button is on the **adept Centering Open Test** card (Initiation window → 🎲 Open Test…) and on the finished **Chase Scene Driver Points** card (not on a card still waiting on 💥 explosions). Re-rolling 2 dice costs 3 on each; the Centering re-roll keeps its "skill dice + Centering" line; a Driver Points re-roll updates the Driver Points shown in the chase window. With the Chase Scene window closed on that client, the Driver Points button warns and spends nothing.
+
+## 192. 🦠 Orthodox IC that does not fight like killer IC (TODO 404 — SR3 pp.227-231, Matrix pp.104-109; **full Foundry restart**: the IC data model gained `orthodoxIcAttribute`; reload all clients; world set to *Orthodox*)
+Setup: an Orthodox host (Red, Security Value 6), one decker logged on with a deck (MPCP 6, Bod 6, Evasion 6, Masking 5, Hardening 2) and a Computer skill, and one deployed IC of each type below, linked to the host.
+- [ ] **Probe:** the IC sheet's ⚔ asks for the decker; TN defaults to their Detection Factor. A System Test by the decker whispers the GM a reminder. The result offers *Raise the security tally to N*; nothing changes until clicked.
+- [ ] **Scramble:** ⚔ rolls its Rating against the decker's Computer; a success says the data is destroyed, none says suppressed. No wounds, no tally.
+- [ ] **Crippler / Marker / Ripper:** the sheet shows *Attacks the icon's:* (a Marker reads Masking). ⚔ shows both sides' dice (Security Value vs the attribute, TN = the IC's Rating), no Damage Resistance Test. 1 net success: no loss; 2: −1 (button *Lower … to N*); the button changes the decker's Matrix tab stat. A crippler stops at 1. A ripper taken to 0 posts **Ripper Test vs MPCP** (a ⏳ step); its result offers *Lower MPCP* by 1 per 2 successes, Hardening raising the TN.
+- [ ] **Blaster / Sparky:** attack as killer IC. Fill the decker's icon (assign boxes to 10): the crash card adds the **Blaster Test** / **Sparky Test** button (GM); the result offers the MPCP loss, and the sparky card adds a **Stun** jolt with a Body resist button.
+- [ ] **Black IC:** the hit card still has the decker's own resist; it now also has *Black IC's parting shot at the MPCP*. Fill the icon: the card reads **Icon Down** and says the connection stays up, with the +2 Rating; the next attack dialog pre-fills Power +2 against that decker. Set the decker to VR-Cold: a lethal hit's resist button turns into the non-lethal one.
+- [ ] A decker's own **Black Hammer** on another decker: no parting-shot button.
+- [ ] **Trace:** ⚔ asks for the jackpoint Trace Modifier and shows Carom from the decker's utilities; an IC win shows the location turns and **Record traced**. After recording: the next proactive IC attack dialog pre-fills −1 TN with "traced"; a System Test that scores tally gains 1 extra; Log Off and Log On clear it.
+- [ ] Killer IC and Tar Baby behave as before.

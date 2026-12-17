@@ -36,6 +36,7 @@ const ICDAMAGE = { module: '../scripts/data/ic-damage.mjs', klass: 'IcDamage' };
 const HOSTRUN = { module: '../scripts/data/host-run.mjs', klass: 'HostRun' };
 const BLACKIC = { module: '../scripts/data/orthodox-black-ic.mjs', klass: 'OrthodoxBlackIC' };
 const ORTHOCC = { module: '../scripts/data/orthodox-cybercombat.mjs', klass: 'OrthodoxCybercombat' };
+const ORTHOIC = { module: '../scripts/data/orthodox-ic.mjs', klass: 'OrthodoxIC' };
 const ORTHOMV = { module: '../scripts/data/orthodox-maneuvers.mjs', klass: 'OrthodoxManeuvers' };
 const OPENSTEPS_M = { module: '../scripts/data/open-steps.mjs', klass: 'OpenSteps' };
 const HOSTMAP = { module: '../scripts/data/host-map.mjs', klass: 'HostMap' };
@@ -9488,5 +9489,176 @@ export const MUTANTS = [
     id: 'heal-sheet-shows-other-patients', suite: 'healing-time', ...HEALTIME, method: 'forPatient',
     was: 'a patient\'s sheet listing everybody\'s pending recoveries',
     impl: recs => recs,
+  },
+  // ── TODO 404 — Orthodox IC that does not fight like killer IC ──
+  {
+    id: 'orthoic-crippler-is-ripper', suite: 'orthodox-ic', ...ORTHOIC, method: 'kind',
+    was: 'a crippler read as a ripper because its name contains "rip" — it would then shoot the MPCP',
+    impl: t => /crippl|rip/i.test(String(t)) ? 'ripper' : (['probe', 'scramble', 'killer', 'blaster', 'sparky', 'trace'].find(k => String(t).toLowerCase().includes(k)) ?? null),
+  },
+  {
+    id: 'orthoic-crippler-below-one', suite: 'orthodox-ic', ...ORTHOIC, method: 'cripple',
+    was: 'a crippler taking an icon attribute below 1 (SR3 p.227: it cannot)',
+    impl: ({ icHits, deckerHits, current, ripper = false }) => { const net = Math.max(0, icHits - deckerHits); const loss = Math.min(Math.floor(net / 2), current);
+      return { net, loss, value: current - loss, floor: 0, atZero: ripper && current - loss === 0 && current > 0 }; },
+  },
+  {
+    id: 'orthoic-crippler-one-net-hurts', suite: 'orthodox-ic', ...ORTHOIC, method: 'cripple',
+    was: '1 net success lowering the attribute (p.227: "1 net success does no damage")',
+    impl: ({ icHits, deckerHits, current, ripper = false }) => { const net = Math.max(0, icHits - deckerHits); const floor = ripper ? 0 : 1;
+      const loss = Math.min(Math.ceil(net / 2), Math.max(0, current - floor)); return { net, loss, value: current - loss, floor, atZero: ripper && current - loss === 0 && current > 0 }; },
+  },
+  {
+    id: 'orthoic-crippler-tie-hurts', suite: 'orthodox-ic', ...ORTHOIC, method: 'cripple',
+    was: 'the decker tying the IC\'s successes still losing a point (p.227: equal or greater and the IC does no damage)',
+    impl: ({ icHits, deckerHits, current, ripper = false }) => { const net = icHits - deckerHits + 2; const floor = ripper ? 0 : 1;
+      const loss = Math.min(Math.floor(Math.max(0, net) / 2), Math.max(0, current - floor)); return { net: Math.max(0, net), loss, value: current - loss, floor, atZero: false }; },
+  },
+  {
+    id: 'orthoic-ripper-never-zero-trigger', suite: 'orthodox-ic', ...ORTHOIC, method: 'cripple',
+    was: 'a ripper that reduces an attribute to 0 never getting its Ripper Test against the MPCP (p.229)',
+    impl: ({ icHits, deckerHits, current, ripper = false }) => { const net = Math.max(0, icHits - deckerHits); const floor = ripper ? 0 : 1;
+      const loss = Math.min(Math.floor(net / 2), Math.max(0, current - floor)); return { net, loss, value: current - loss, floor, atZero: false }; },
+  },
+  {
+    id: 'orthoic-sparky-no-plus-two', suite: 'orthodox-ic', ...ORTHOIC, method: 'mpcpShot',
+    was: 'the Sparky Test at MPCP, not MPCP + 2 (p.229)',
+    impl: (kind, { rating, mpcp, hardening = 0 }) => ({ dice: kind === 'black' ? rating * 2 : rating, tn: Math.max(2, mpcp + hardening) }),
+  },
+  {
+    id: 'orthoic-hardening-ignored-on-mpcp', suite: 'orthodox-ic', ...ORTHOIC, method: 'mpcpShot',
+    was: 'Hardening not raising the target number of the blaster / ripper / sparky test (p.228-229)',
+    impl: (kind, { rating, mpcp }) => ({ dice: kind === 'black' ? rating * 2 : rating, tn: Math.max(2, mpcp + (kind === 'sparky' ? 2 : 0)) }),
+  },
+  {
+    id: 'orthoic-black-single-rating', suite: 'orthodox-ic', ...ORTHOIC, method: 'mpcpShot',
+    was: 'black IC\'s parting shot at the MPCP at its own Rating instead of double (p.230)',
+    impl: (kind, { rating, mpcp, hardening = 0 }) => ({ dice: rating, tn: Math.max(2, mpcp + (kind === 'sparky' ? 2 : 0) + hardening) }),
+  },
+  {
+    id: 'orthoic-mpcp-loss-per-success', suite: 'orthodox-ic', ...ORTHOIC, method: 'mpcpLoss',
+    was: 'the MPCP dropping 1 per SUCCESS instead of 1 per 2 (p.228)',
+    impl: (mpcp, successes) => { const loss = Math.min(mpcp, successes); return { loss, value: mpcp - loss, destroyed: mpcp > 0 && mpcp - loss === 0 }; },
+  },
+  {
+    id: 'orthoic-sparky-damage-unstaged', suite: 'orthodox-ic', ...ORTHOIC, method: 'sparkyDamage',
+    was: 'sparky\'s jolt never staging up with the Sparky Test\'s successes (p.229)',
+    impl: ({ rating, hardening = 0 }) => ({ power: Math.max(1, rating - hardening), level: 'M', isStun: true }),
+  },
+  {
+    id: 'orthoic-sparky-damage-ignores-hardening', suite: 'orthodox-ic', ...ORTHOIC, method: 'sparkyDamage',
+    was: 'Hardening not lowering the Power of the sparky jolt (p.229)',
+    impl: ({ rating, successes }) => ({ power: rating, level: ['L', 'M', 'S', 'D'][Math.min(3, 1 + Math.floor(successes / 2))], isStun: true }),
+  },
+  {
+    id: 'orthoic-blaster-stays-quiet', suite: 'orthodox-ic', ...ORTHOIC, method: 'shootsOnCrash',
+    was: 'blaster IC that crashes the icon never testing against the MPCP (p.228)',
+    impl: kind => kind === 'sparky',
+  },
+  {
+    id: 'orthoic-black-rating-flat', suite: 'orthodox-ic', ...ORTHOIC, method: 'blackRating',
+    was: 'black IC\'s Rating not rising by 2 once the icon is down (p.230)',
+    impl: rating => rating,
+  },
+  {
+    id: 'orthoic-cold-asist-still-lethal', suite: 'orthodox-ic', ...ORTHOIC, method: 'effectiveBlack',
+    was: 'lethal black IC killing a decker on a cold ASIST (Matrix p.109: it acts as non-lethal)',
+    impl: kind => kind,
+  },
+  {
+    id: 'orthoic-location-rounds-up', suite: 'orthodox-ic', ...ORTHOIC, method: 'locationTurns',
+    was: 'the trace\'s location cycle rounded up instead of down (Matrix p.104: full Combat Turns)',
+    impl: ({ jackpointTrace = 0, carom = 0, net }) => net < 1 ? null : Math.max(1, Math.ceil((10 + jackpointTrace + carom) / net)),
+  },
+  {
+    id: 'orthoic-location-ignores-carom', suite: 'orthodox-ic', ...ORTHOIC, method: 'locationTurns',
+    was: 'the Carom utility not lengthening the location cycle (Matrix p.104)',
+    impl: ({ jackpointTrace = 0, net }) => net < 1 ? null : Math.max(1, Math.floor((10 + jackpointTrace) / net)),
+  },
+  {
+    id: 'orthoic-redirect-no-tn', suite: 'orthodox-ic', ...ORTHOIC, method: 'traceHuntTN',
+    was: 'Redirect Datatrail not making the trace harder to hit with (Matrix p.104: +1 TN each)',
+    impl: baseTN => Math.max(2, baseTN),
+  },
+  {
+    id: 'orthoic-trace-no-tally-bonus', suite: 'orthodox-ic', ...ORTHOIC, method: 'tracedTally',
+    was: 'a traced intruder\'s tally increases carrying no extra point (Matrix p.105)',
+    impl: increase => increase,
+  },
+  {
+    id: 'orthoic-trace-no-targeting-bonus', suite: 'orthodox-ic', ...ORTHOIC, method: 'tracedAttackTN',
+    was: 'a traced intruder\'s attackers not getting −1 TN (Matrix p.105)',
+    impl: baseTN => Math.max(2, baseTN),
+  },
+  {
+    id: 'orthoic-scramble-never-destroys', suite: 'orthodox-ic', ...ORTHOIC, method: 'scrambleDestroys',
+    was: 'a successful Scramble Test leaving the data intact (p.228)',
+    impl: () => false,
+  },
+  {
+    id: 'orthoic-probe-vs-flat-tn', suite: 'orthodox-ic', ...ORTHOIC, method: 'probeTest',
+    was: 'the Probe Test against a fixed target number instead of the decker\'s Detection Factor (p.228)',
+    impl: rating => ({ dice: Math.max(1, rating), tn: 4 }),
+  },
+  {
+    id: 'orthoic-detection-factor-full-masking', suite: 'orthodox-ic', ...ORTHOIC, method: 'detectionFactor',
+    was: 'Detection Factor = full Masking instead of half (p.207)',
+    impl: (masking, sleaze = 0) => sleaze > 0 ? Math.ceil((masking + sleaze) / 2) : masking,
+  },
+  {
+    id: 'orthoic-attack-goes-straight-to-killer', suite: 'orthodox-ic',
+    source: { file: 'scripts/documents/SR3EActor.js',
+              to:   'if (await game.sr3e.SR3EOrthoIC.start(this)) return;',
+              from: '' },
+    was: 'probe, scramble, crippler, ripper and trace IC all attacking as killer IC (the whole of TODO 404)',
+  },
+  {
+    id: 'orthoic-decker-black-hammer-shoots', suite: 'orthodox-ic',
+    source: { file: 'scripts/SR3EOrthoIC.js',
+              to:   'if (ctx.attackerIsDecker || !ctx.icActorId) return',
+              from: 'if (!ctx.icActorId) return' },
+    was: 'a decker\'s own Black Hammer shooting the target\'s MPCP like black IC (p.221: it lacks the blaster-like capabilities)',
+  },
+  {
+    id: 'orthoic-traced-decker-full-tn', suite: 'orthodox-ic',
+    source: { file: 'scripts/documents/SR3EActor.js',
+              to:   'data-tn="${OrthodoxIC.tracedAttackTN(atkTN + modsOf(a).tn, tracedOf(a))}"',
+              from: 'data-tn="${atkTN + modsOf(a).tn}"' },
+    was: 'proactive IC attacking a traced decker at the ordinary TN (Matrix p.105)',
+  },
+  {
+    id: 'orthoic-black-crash-dumps', suite: 'orthodox-ic',
+    source: { file: 'scripts/documents/SR3EActor.js',
+              to:   '${extras.iconDown ? \'☠ Icon Down\' : \'⚡ Cyberdeck Crashed\'}',
+              from: '⚡ Cyberdeck Crashed' },
+    was: 'a black IC that downs the icon being treated as an ordinary crash that cuts the connection (p.230)',
+  },
+  {
+    id: 'opentest-chase-no-karma-button', suite: 'karma-award',
+    source: { file: 'scripts/SR3EVehicleChase.js',
+              to:   "karmaHtml(driver, { kind: 'chase'",
+              from: "karmaHtml(driver, { kind: 'none'" },
+    was: 'the Chase Scene Driver Points Open Test offering no Karma Pool re-roll — every Open Test may (SR3 p.246, the maintainer 2026-12-17)',
+  },
+  {
+    id: 'opentest-centering-no-karma-button', suite: 'karma-award',
+    source: { file: 'scripts/SR3EMetamagic.js',
+              to:   "karmaHtml(actor, { kind: 'centering'",
+              from: "karmaHtml(actor, { kind: 'none'" },
+    was: 'the adept Centering Open Test offering no Karma Pool re-roll',
+  },
+  {
+    id: 'opentest-chase-reroll-spends-first', suite: 'karma-award',
+    source: { file: 'scripts/SR3EOpenTest.js',
+              to:   "if (kind === 'chase' && !game.sr3e.SR3EVehicleChase?.instance?.rendered)",
+              from: "if (false && !game.sr3e.SR3EVehicleChase?.instance?.rendered)" },
+    was: 'a Driver Points re-roll with no chase window open spending the Karma Pool and landing nowhere',
+  },
+  {
+    id: 'opentest-centering-reroll-posts-sheet-card', suite: 'karma-award',
+    source: { file: 'scripts/SR3EOpenTest.js',
+              to:   "if (kind === 'centering') return game.sr3e.SR3EMetamagic.postCenteringRoll(actor, next);",
+              from: "" },
+    was: 'a Centering re-roll coming back as a plain sheet card, losing the Centering dice line',
   },
 ];

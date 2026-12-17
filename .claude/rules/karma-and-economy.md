@@ -93,7 +93,7 @@ Tables: karma, nuyen, a gear note to ticked PCs) both go through `SR3EActor.karm
 - ⚠ **Karma Pool on extended actions** (*SR3 p.248*, `KarmaPool.commit / complete / refreshHold`, field `karmaPoolCommitments`): the points are
   spent when the task begins; the pool does not refresh until it is done — `refreshKarmaPool` asks (never refuses) while one is open.
 - ⚠ **Open Test re-roll** (*SR3 p.246*, `OpenTest.rerollLowest`, `SR3EOpenTest`, sheet 🎲 Open Test): 1 die costs 1, 2 cost 3, 3 cost 6
-  (`KarmaPool.openTestRerollCost`); the LOWEST dice are re-rolled. Good Karma between adventures: a note + the existing Training test (SR3 p.244-245).
+  (`KarmaPool.openTestRerollCost`); the LOWEST dice are re-rolled. On EVERY Open Test (maintainer, 2026-12-17): the sheet's, the adept Centering test and the Chase Scene Driver Points share `SR3EOpenTest.karmaHtml` / `reroll` (`kind` routes the new card). Good Karma between adventures: a note + the existing Training test (SR3 p.244-245).
 - The Pool point goes **instead of** Good Karma, not as well.
 - **↺ Undo an award (TODO 267, GM).** Both pass `ledgerRevert: { award: { karma, totalKarma, karmaPool, nuyen? } }`
   (plain keys); `Ledger.diff` puts it on the **Total Karma** line (an award can be all Pool, leaving no Good Karma line).
