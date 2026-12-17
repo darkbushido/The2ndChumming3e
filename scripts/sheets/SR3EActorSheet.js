@@ -28,6 +28,8 @@ import { SR3EInitiation } from '../SR3EInitiation.js';
 import { groupList, recordBreach } from '../SR3EMagicGroups.js';
 import { MagicGroups } from '../data/magic-group.mjs';
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
+import { Initiation } from '../data/initiation.mjs';
+import { GuardSpirits, Serviteur } from '../data/spirit-karma.mjs';   // TODO 219 — Magic in the Shadows' Good Karma uses
 import { OrthodoxMode } from '../data/orthodox-mode.mjs';
 import { PainResistance } from '../data/pain-resistance.mjs';
 import { ItemMods } from '../data/item-mods.mjs';
@@ -6661,8 +6663,41 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           ? row(`focus:${it.id}:ask`, `Bond ${it.name}`, `${type.label}, Force ? — asked next`,
               GK.bondingCost(type.key, 1, it.system?.reach ?? 0), GK.bondingCost(type.key, 1, it.system?.reach ?? 0) <= karma)
           : row(`focus:${it.id}`, `Bond ${it.name}`, `${type.label}, Force ${force}`, cost, cost <= karma));
+        // MitS p.45: the FIRST bonding of a newly enchanted focus, on its own table with its own reductions — asked next (TODO 219).
+        const fbBase = game.sr3e.SR3ESpiritKarma.firstBondBase(it, force || 1);
+        if (fbBase !== null && fbBase > 0) magicHtml.push(row(`fbond:${it.id}`, `First bonding: ${it.name}`,
+          `MitS p.45 — Force ${force ?? '?'}, reductions asked next`, fbBase, fbBase <= karma));
+      }
+      // Initiation (MitS p.58), joining a magical group (p.65) and quickening a sustained spell (p.77) have their own windows;
+      // these rows open them, so every Good Karma use is findable here. They write their own ledger lines.
+      const magicBase = attrs.magic?.base ?? 0;
+      if (Initiation.canInitiate(magicBase)) {
+        const next = (sys.initiateGrade ?? 0) + 1;
+        const iCost = Initiation.cost(next, { group: true, ordeal: true });
+        magicHtml.push(row('launch:initiate', `Initiate to grade ${next}…`,
+          `${Initiation.cost(next)} alone; ${iCost} in a group with an ordeal (MitS p.58)`, Initiation.cost(next), iCost <= karma));
+        // The group window is the GM's (TODO 378): it admits, and charges the Karma and the dues.
+        if (game.user.isGM) magicHtml.push(row('launch:group', 'Join a magical group… (GM window)', 'MitS p.65 — 3 Karma and the first month\'s dues', MagicGroups.JOIN_KARMA, MagicGroups.JOIN_KARMA <= karma));
+      }
+      if (game.sr3e.SR3EMetamagic.knows(actor, 'quickening')) {
+        for (const e of (sys.sustainedSpells ?? []).filter(x => !x.focus && !x.quickened)) {
+          const f = Math.max(1, Math.trunc(Number(e.force) || 1));
+          magicHtml.push(row(`launch:quicken:${e.id}`, `Quicken ${e.name}…`, `MitS p.77 — Force ${f} to ${2 * f} Karma, once held`, f, f <= karma));
+        }
+      }
+      // Spirits (MitS pp.88, 98, 100, 108-113) — a conjurer's Good Karma.
+      if ((sys.magicType ?? '') !== 'Adept') {
+        magicHtml.push(row('watcher', 'Watcher spirit…', 'MitS p.100 — 1 Karma a week (or 1,000¥ of materials)', 1, 1 <= karma));
+        for (const sp of game.sr3e.SR3EConjuring.spirits(actor).filter(x => x.elemental && !x.guard)) {
+          const c = GuardSpirits.karma(sp.force);
+          magicHtml.push(row(`guard:${sp.id}`, `Bind ${sp.name} as a site guard`, `MitS p.98 — Karma = Force ${sp.force}; no longer counts against Charisma`, c, c <= karma));
+        }
+        magicHtml.push(row('ally', 'Ally spirit — design or ritual of change…', 'MitS pp.110-112 — the Karma is worked out next', '1+', 1 <= karma));
       }
     }
+    // Anyone with Good Karma: a houngan's ritual (MitS p.104), and a gift to a free spirit (p.116) — a mundane pays 3 for 1.
+    if (!actor.getFlag('The2ndChumming3e', 'serviteur')) magicHtml.push(row('serviteur', 'Become a serviteur', 'MitS p.104 — a houngan\'s ritual, flat fee', Serviteur.FEE, Serviteur.FEE <= karma));
+    if (game.sr3e.SR3ESpiritKarma.freeSpirits().length) magicHtml.push(row('donate', 'Give Good Karma to a free spirit…', 'MitS p.116 — 1:1 magician, 2:1 aspected/adept, 3:1 mundane', '1+', 1 <= karma));
 
     /* p.245: "New skills can be purchased at a skill rating of 1, by paying a cost of 1 in
      * Good Karma. New skills only cost 1, whether they are Active, Knowledge, or Language
@@ -6772,6 +6807,23 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           ledgerRevert: { actor: { 'system.powerPointsBought': had } } });
       ui.notifications.info(`${actor.name}: a Power Point bought (${chosenCost} karma spent).`);
       return;
+    }
+
+    /* Magic in the Shadows' Good Karma uses (TODO 219) — `SR3ESpiritKarma` asks what each needs, charges it with a ledger line and ↺,
+     * and posts what the table must now do. Initiation, groups and quickening open the windows that already charge for themselves. */
+    if (type === 'launch') {
+      if (parts[1] === 'initiate') return SR3EInitiation.initiate(actor);
+      if (parts[1] === 'group')    return game.sr3e.SR3EMagicGroups.open();
+      if (parts[1] === 'quicken')  return game.sr3e.SR3EMetamagic.openQuicken(actor, parts[2]);
+    }
+    if (type === 'watcher')   return game.sr3e.SR3ESpiritKarma.watcher(actor);
+    if (type === 'guard')     return game.sr3e.SR3ESpiritKarma.guard(actor, actorFrom(parts[1]));
+    if (type === 'serviteur') return game.sr3e.SR3ESpiritKarma.serviteur(actor);
+    if (type === 'ally')      return game.sr3e.SR3ESpiritKarma.ally(actor);
+    if (type === 'donate')    return game.sr3e.SR3ESpiritKarma.donate(actor);
+    if (type === 'fbond') {
+      const fc = actor.items.get(parts[1]);
+      return fc ? game.sr3e.SR3ESpiritKarma.firstBond(actor, fc) : undefined;
     }
 
     /* Learning a spell · SR3 p.180 (TODO 229, 382) — dialog, roll and charge live in SR3ESpellLearning. */

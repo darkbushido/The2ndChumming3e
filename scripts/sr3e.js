@@ -67,6 +67,7 @@ import { SR3EMetamagic } from './SR3EMetamagic.js';
 import { SR3EAnchoring } from './SR3EAnchoring.js';
 import { SR3EPossession } from './SR3EPossession.js';
 import { SR3EInsectHive } from './SR3EInsectHive.js';
+import { SR3ESpiritKarma } from './SR3ESpiritKarma.js';
 import { SR3ESpellLearning } from './SR3ESpellLearning.js';
 import { SR3EVehicleDesigner } from './SR3EVehicleDesigner.js';
 import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
@@ -180,6 +181,7 @@ Hooks.once('init', () => {
   }
 
   game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive };
+  game.sr3e.SR3ESpiritKarma = SR3ESpiritKarma;   // TODO 219 — own line, so other branches' additions do not conflict
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
@@ -4288,6 +4290,18 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'insectbtn', i)) return;
       await SR3EInsectHive.press(JSON.parse(btn.dataset.payload));
+    });
+  });
+
+  // 🌀 A free spirit spends the Good Karma it was given (MitS p.116, TODO 219): the GM's to click.
+  html.querySelectorAll('.sr-spiritkarma-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'spiritkarma', i)) return;
+    if (!game.user.isGM) return _denyBtn(btn, 'The GM spends a free spirit\'s Good Karma.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'spiritkarma', i)) return;
+      await SR3ESpiritKarma.press(JSON.parse(btn.dataset.payload));
     });
   });
 

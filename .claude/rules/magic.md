@@ -1,6 +1,8 @@
 ---
 paths:
   - "scripts/documents/SR3ESpiritSummoning.js"
+  - "scripts/data/spirit-karma.mjs"
+  - "scripts/SR3ESpiritKarma.js"
   - "scripts/documents/SR3EWard.js"
   - "scripts/sheets/SR3EWardSheet.js"
   - "scripts/data/sustaining.mjs"
@@ -491,18 +493,18 @@ The spell hides a token via core `invisible` (+ `sr3e-improved-invisible` for Im
 Table and flesh-form rules `scripts/data/insect-spirits.mjs` (`InsectSpirits`); hive, nest, Queen, free spirits, Mosquito, Mantid
 `scripts/data/insect-hive.mjs` (`InsectHive`); UI `scripts/SR3EInsectHive.js`; summon dialog in `SR3ESpiritSummoning.js`. Tests
 `insect-spirits`, `insect-hive` (23 mutants). TESTING.md §180.
-- **The table** has every row of pp.136-137: workers, soldiers, males, females, **Queens** (Ant, Termite, Wasp, Fly), **Mothers** (Beetle, Cicada,
+- **The table** has every row of MitS pp.136-137: workers, soldiers, males, females, **Queens** (Ant, Termite, Wasp, Fly), **Mothers** (Beetle, Cicada,
   Firefly, Mosquito, Roach), the Firefly's shared Male/Female row and the **female Mantid**. The Body column's second number is stored (`FLESH_BODY_TABLE`)
-  and **not applied** (the maintainer 2026-11-20: the p.128 prose wins; flesh Body follows the host).
-- **Forms:** Queens/Mothers always true-form (p.128, 132); the female Mantid always flesh (p.131), on the host's Attribute + Force with Reaction "normal",
-  movement x4, no Transformation Table, aura masking and the host's memories. `formsAvailable`, `needsInvoking` (Queen, Mother, female Mantid: great-form Invoking, p.128 —
+  and **not applied** (the maintainer 2026-11-20: the MitS p.128 prose wins; flesh Body follows the host).
+- **Forms:** Queens/Mothers always true-form (MitS p.128, 132); the female Mantid always flesh (MitS p.131), on the host's Attribute + Force with Reaction "normal",
+  movement x4, no Transformation Table, aura masking and the host's memories. `formsAvailable`, `needsInvoking` (Queen, Mother, female Mantid: great-form Invoking, MitS p.128 —
   warned in the dialog; the existing ✦ Invoke button does the second test).
-- **Drain / time:** a Mother's Drain is worked at Force + 50 % rounded up (`drainForce`; level, Stun/Physical and TN, p.132). Incubation: Force weeks; **10 days** for
+- **Drain / time:** a Mother's Drain is worked at Force + 50 % rounded up (`drainForce`; level, Stun/Physical and TN, MitS p.132). Incubation: Force weeks; **10 days** for
   a Mosquito, a Roach or any Mother (`incubation`). Karma Pool: flesh 1, true 2, **Queen/Mother 4** (`karmaPool(..., { great })`). The spirit is created at once; flags
   `incubation` / `incubatingUntil` record when the host is done — held back by the GM, not by the system.
 - **Hive and nest limits** (`InsectHive.summonWarnings`, said in the dialog, never refused): before a Queen Potency x 10 true-form workers/soldiers, total Force Magic x Potency x 5, flesh-forms
-  not counted (p.129); with a Queen soldiers ≤ her Force x Charisma, workers ≤ her Force x Willpower x 10, daily points Force + Spirit Energy + Magic + Potency (soldier counts double), 2 Potency
-  per point she asks (p.130); solitary (Magic + Willpower) x Potency without a Mother, a Mother's Force + SE a day, ≤ her Force per spirit, another Mother 2 x Force days (p.132);
+  not counted (MitS p.129); with a Queen soldiers ≤ her Force x Charisma, workers ≤ her Force x Willpower x 10, daily points Force + Spirit Energy + Magic + Potency (soldier counts double), 2 Potency
+  per point she asks (MitS p.130); solitary (Magic + Willpower) x Potency without a Mother, a Mother's Force + SE a day, ≤ her Force per spirit, another Mother 2 x Force days (p.132);
   a Mantid shaman one female and Magic males ("her Magic" read as the shaman's, p.131). `system.insectPotency` (character/npc, Magic tab); Spirit Energy is a spirit flag, set in the hive tool.
 - **The Queen falls** (`SR3EInsectHive.queenFalls`): shaman mundane, Mental Flaws = her SE in points (p.130); each hive spirit rolls the free test (2 × Force + SE, the maintainer's ruling 2026-12-16; good merge Force + SE) and a
   passing one gets a GM-only button (free: 1D3 powers, SE 1, no summoning, p.132). Nothing is deleted. Also the Mosquito's feeding (Force vs unaugmented Body, a box per net success, p.131) and the
@@ -510,3 +512,22 @@ Table and flesh-form rules `scripts/data/insect-spirits.mjs` (`InsectSpirits`); 
 - **Powers:** `InsectHive.powerText` states Animal Control, Aura Masking, Compulsion, Share Minds, Skill, Summoning on the card; a **worker's skill** is chosen at the summon and created as a skill item at rating Force.
 - ⚠ **Ruling questions** (built the book-faithful way, flagged): (1) RULED 2026-12-16: the free test is 2 × Force + SE, not twice the sum; (2) the female Mantid's Karma Pool 4 ("use the Queen rules");
   (3) "a number of males equal to her Magic" read as the shaman's Magic; (4) male Mantids "always invest as true-forms" applies to the female's investing, not to a shaman's summons; (5) the Body column's second half.
+
+### Good Karma and spirits · *MitS pp.44-45, 88, 98, 100, 104, 108-116* (TODO 219)
+Pure rules `scripts/data/spirit-karma.mjs` (`Watchers`, `GuardSpirits`, `Serviteur`, `AllyKarma`, `FreeSpiritKarma`) and `FirstBonding` in `data/foci-stack.mjs`;
+the windows are `SR3ESpiritKarma` (rows in Spend Karma → Magic; the full list is under *Spending* in `karma-and-economy.md`). Offer, never apply: nothing creates a
+spirit or an ally actor, the card says what the table must now do.
+- **Watchers** (MitS p.100): Force ≤ Magic ÷ 2 rounded up; as many as Charisma; Karma = life span in weeks, or 1,000¥ units, or a mix; they only ever have 1 Karma Point.
+- **Guard elementals** (MitS pp.88, 98): Karma = Force, a year and a day (366 days), then it "no longer counts against the mage's Charisma limit" (`guard` flag, `boundCount`
+  skips it); disrupted, it returns in 28 − Force days. ⚠ The ↺ refunds the Karma but cannot clear the flag on the spirit's own actor — the GM does.
+- **Serviteur** (MitS p.104): flat 10 Karma, flag `serviteur` (the loa possession flow does not yet read it).
+- **Allies** (MitS pp.108-115): costs per design — forms (first free, +1 each), Force (5 × the current Force a step, the first point is 1 Magic), physical Attributes (the current
+  rating a step; mental ones fixed), skills (1 / ½ at creation, the current rating a step later), sense link 5, extra spells = Force, Karma Pool 1 free then the master's own Pool
+  (cap 2 × Force). Formula: Conjuring Test vs complexity (Karma ÷ 5, nearest whole), 2 × complexity days ÷ successes (none: double), +2 days per day away. Ritual of summoning:
+  Force days ÷ successes, Force × 1,000¥, Drain (Force + cumulative days)L Stun a day. Ritual of change: Conjuring TN = Force + points added (or the Force raised to).
+- **Free spirits** (MitS pp.114-118): Good Karma is given — magician 1:1, aspected/adept 2:1, mundane 3:1; a Conjuring Test at Force + SE (+2 for another) once per payment improves the ratio by 1.
+  The spirit's balance is the flag `spiritKarma`. It buys Spirit Energy (the new value, ≤ Force), Force (3 × new Force + 1 SE; short Karma converts SE 1:1), Karma Pool (10, GM's option),
+  skills and spells (usual prices). **Teaching** metamagic: at least its Spirit Energy in Karma, Invoking double (`teachingMinimum`, a price to bargain from).
+- **First bonding** (MitS pp.44-45): see `karma-and-economy.md`. ⚠ The anchoring rows keep the 1 × / 3 × ruling (the table prints 2 × / 5 ×).
+- ⚠ **Ruling questions** (built the book-faithful way, flagged): (1) fractional Karma — a Knowledge skill point costs ½, the design total is rounded UP when paid;
+  (2) a Force raise of a free spirit changes its `force` flag only — its Attributes and powers are the GM's to raise; (3) radicals reduce a first bonding only with units = Force, as for the Enchanting Test.

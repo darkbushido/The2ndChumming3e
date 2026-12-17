@@ -15,8 +15,8 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` 98c7c28e7c68
 - `initiative-and-vehicles.md` 123419835da8
-- `karma-and-economy.md` 32563f8c3a9a
-- `magic.md` ab493b8b4783
+- `karma-and-economy.md` 7687806c9595
+- `magic.md` c7f3d06c91c5
 - `matrix.md` 479e2cccc0c0
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
@@ -92,7 +92,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 ## karma-and-economy
 - **Karma & advancement (the section opens on SR3 p.242; SR3 p.243 is art)** — SR3 p.242-246, SR3 p.242, SR3 p.243, SR3 p.246, SR3 p.168, SR3 p.248 — data/token-link.mjs, data/gm-only-fields.mjs
-- **The Karma Pool in play — TODO 216 and the audit of 2026-10-11** — SR3 p.246-248, SR3 p.248, SR3 p.246, SR3 p.168, SR3 p.180-181, SR3 p.190, SR3 p.84, SR3 p.245, SR3 p.244, SR3 p.57 — scripts/data/karma-uses.mjs, data/hand-of-god.mjs, tests/karma-uses.test.mjs, tests/karma.test.mjs, tests/e2e/karma.spec.mjs, sr3e.js, data/skill-rules.mjs
+- **The Karma Pool in play — TODO 216 and the audit of 2026-10-11** — SR3 p.246-248, SR3 p.248, SR3 p.246, SR3 p.168, SR3 p.180-181, SR3 p.190, SR3 p.84, MITS p.58, MITS p.65, MITS p.77-78, MITS p.71, MITS p.45, MITS p.100, MITS p.98, MITS p.104, MITS p.110-112, MITS p.116, SR3 p.245, SR3 p.244, SR3 p.57 — scripts/data/karma-uses.mjs, data/hand-of-god.mjs, tests/karma-uses.test.mjs, data/spirit-karma.mjs, tests/karma.test.mjs, tests/e2e/karma.spec.mjs, sr3e.js, data/skill-rules.mjs
 - **The ledger  · TODO 79** — *(no citation: not audited)* — scripts/data/ledger.mjs, tests/ledger.test.mjs
 - **± Funds and giving money  · TODO 192** — *(no citation: not audited)* — scripts/data/funds.mjs
 - **Buying gear — TODO 82** — SR3 p.272-273, SR3 p.272, SR3 p.273, SR3 p.281, SR3 p.129, SR3 p.239-240, SR3 p.303, SR3 p.304, SR3 p.240 — scripts/data/purchasing.mjs, scripts/SR3EPurchase.js, scripts/data/gear-search.mjs, data/legality.mjs, data/legality-table.mjs, tools/fill-legality.mjs, tools/build-default-gear.mjs, scripts/data/cart.mjs, scripts/data/orders.mjs, scripts/SR3EOrders.js, scripts/data/calendar.mjs, scripts/SR3ECalendar.js, scripts/data/upkeep.mjs, scripts/SR3EUpkeep.js, tests/purchasing.test.mjs
@@ -109,7 +109,8 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Initiation, geasa, metamagic (TODO 228)** — MITS p.30-34, MITS p.58, MITS p.33, MITS p.61, MITS p.62-65, MITS p.65, MITS p.64-66, MITS p.66, MITS p.67, MITS p.70-79, MITS p.70-73, MITS p.45, MITS p.71, MITS p.169, MITS p.76-77, MITS p.74, MITS p.107, MITS p.75, MITS p.89, MITS p.58-61, MITS p.70, MITS p.92, MITS p.47-48 — scripts/data/initiation.mjs, scripts/data/geasa.mjs, scripts/SR3EInitiation.js, tests/initiation.test.mjs, scripts/data/magic-group.mjs, scripts/SR3EMagicGroups.js, scripts/data/magic-group-resources.mjs, tests/magic-group-resources.test.mjs, upkeep.mjs, scripts/data/metamagic.mjs, scripts/SR3EMetamagic.js, scripts/data/anchoring.mjs, scripts/SR3EAnchoring.js, tests/anchoring.test.mjs, data/possessing.mjs, scripts/SR3EPossession.js, metamagic.mjs, tests/metamagic-extras.test.mjs, scripts/data/initiation-tests.mjs, scripts/SR3EInitiationTests.js, data/spell-design.mjs
 - **Foci, ritual sorcery, conjuring extras (TODO 369)** — SR3 p.166-167, SR3 p.305, MITS p.34-38, MITS p.169, SR3 p.190, MITS p.44-46, MITS p.44-45, SR3 p.176, SR3 p.191, SR3 p.189, MITS p.31, MITS p.38, SR3 p.186-188 — scripts/data/foci.mjs, scripts/SR3EFoci.js, tests/foci-defense.test.mjs, tests/foci-stack.test.mjs, scripts/data/foci-stack.mjs, scripts/data/spirit-control.mjs, scripts/SR3EControl.js, scripts/data/rigger-projection.mjs, tests/focus-target.test.mjs, data/ritual-sorcery.mjs, SR3ERitual.js, data/conjuring-extras.mjs, SR3EConjuring.js, data/conjuring-calls.mjs
 - **Invisibility against every sense (TODO 357)** — SR3 p.195, SR3 p.111, SR3 p.282, MM p.18, MM p.75, MM p.79, SR3 p.123, SR3 p.196 — scripts/data/invisibility.mjs, token-senses.mjs, SR3ESenses.js
-- **Insect spirits and shamans (TODO 312)** — MITS p.127-137, ? p.136-137, ? p.128, ? p.131, ? p.132, ? p.129, ? p.130 — scripts/data/insect-spirits.mjs, scripts/data/insect-hive.mjs, scripts/SR3EInsectHive.js, SR3ESpiritSummoning.js
+- **Insect spirits and shamans (TODO 312)** — MITS p.127-137, MITS p.136-137, MITS p.128, MITS p.131, MITS p.132, MITS p.129, MITS p.130 — scripts/data/insect-spirits.mjs, scripts/data/insect-hive.mjs, scripts/SR3EInsectHive.js, SR3ESpiritSummoning.js
+- **Good Karma and spirits (TODO 219)** — MITS p.44-45, MITS p.100, MITS p.88, MITS p.104, MITS p.108-115, MITS p.114-118 — scripts/data/spirit-karma.mjs, data/foci-stack.mjs
 
 ## matrix
 - **Two-track Matrix system** — SR3 p.207, MDF p.11 — scripts/data/hacking-pool.mjs, tests/hacking-pool.test.mjs

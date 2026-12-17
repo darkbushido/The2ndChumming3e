@@ -1,6 +1,9 @@
 ---
 paths:
   - "scripts/data/karma-uses.mjs"
+  - "scripts/data/spirit-karma.mjs"
+  - "scripts/SR3ESpiritKarma.js"
+  - "tests/spirit-karma.test.mjs"
   - "scripts/data/concealment.mjs"
   - "scripts/SR3EConcealment.js"
   - "tests/concealment.test.mjs"
@@ -109,7 +112,18 @@ named for their type, bonded = flag `bonded`; weapon foci are melee `isFocus`, b
   flattens it back to field paths (`Ledger.flatten`; arrays stay whole values). Found live, 2026-10-11.
 - ⚠ **A weapon focus has no rating** (weapons carry none), so its Force is usually unknown: the row is
   offered at Force 1's price with "Force ? — asked next", and the Force is asked before charging.
-- Magic in the Shadows' Good Karma uses (initiation, groups, quickening, anchoring, allies, spirits) are TODO 219.
+- **Magic in the Shadows' Good Karma uses** (TODO 219) — every one is findable in the **Magic** section of this window. Built earlier
+  and opened from a row here (they charge themselves, with a ledger line and ↺): **initiation** (`Initiation.cost`, MitS p.58 — `SR3EInitiation.initiate`),
+  **joining a magical group** (3 Karma, MitS p.65 — the GM's group window), **quickening** (Force to twice Force, MitS pp.77-78 — `SR3EMetamagic.openQuicken`),
+  **bonding anchoring foci** (1 × / 3 × Force, MitS pp.71, 169 — `GoodKarma.bondingCost`), **shielding / spell defense / centering foci** (MitS p.45), **stacked purposes** (MitS p.45).
+  Built in TODO 219 (`data/spirit-karma.mjs`, `SR3ESpiritKarma`): **first bonding of a new focus** (`FirstBonding`, MitS p.45 — its own table, virgin telesma −2,
+  radicals −1/−2/−4 only with units = Force, orichalcum −1 a unit, every 2 successes −1, never below the Force; the bonded person pays what they choose and the
+  enchanter the rest); **watchers** (Karma = weeks, ritual materials 1,000¥ a unit stand in, MitS p.100); **guard elementals** (Karma = Force, MitS p.98 — flag `guard`,
+  skipped by `Conjuring.boundCount`); **serviteur** (flat 10, MitS p.104 — flag `serviteur`); **ally spirits** (design Karma, formula complexity, ritual of change,
+  MitS pp.110-112 — a plan and a charge, no actor is made); **Good Karma given to a free spirit** (1:1 / 2:1 / 3:1, the Conjuring ritual improves it by 1, MitS p.116 — the
+  `sr3e.spirit.karma` intent verb adds to the spirit's flag `spiritKarma`), and the GM's **spirit spends it** (Spirit Energy = the new value; Force = 3 × new Force
+  and 1 SE, short Karma converts SE 1:1; Karma Pool 10 a point; `SR3ESpiritKarma.spiritSpend`, from the donation card).
+  ⚠ A shortage of Karma in any of these is warned and charged anyway (the GM's call); only the Spend window's own rows refuse what they cannot afford.
 
 Pure statics on `SR3EActor` (the sheet can't be imported without Foundry): `karmaSkillCost`, `karmaSpecCost`,
 `karmaNewSkillCost`, `karmaAttributeCost`, `karmaAttributeMaximum`, `karmaMaxSpecialisations`,

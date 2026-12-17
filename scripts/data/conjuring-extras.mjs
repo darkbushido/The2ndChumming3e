@@ -107,6 +107,9 @@ export const Conjuring = {
     return { ok: !warn.length, library, circle, warn, materials: Conjuring.materials(need), hours: Conjuring.summonHours(need), source: ELEMENT_SOURCE[el] ?? '' };
   },
 
-  /** A "Binding" tally: how many elementals this conjurer has bound, from the summoned spirits' flags. */
-  boundCount: spirits => (spirits ?? []).filter(s => s.elemental && (s.services > 0 || s.remote)).length,
+  /**
+   * A "Binding" tally: how many elementals this conjurer has bound, from the summoned spirits' flags. ⚠ A guard elemental — bound to a
+   * site by paying Karma equal to its Force (MitS p.98, TODO 219) — "no longer counts against the mage's Charisma limit".
+   */
+  boundCount: spirits => (spirits ?? []).filter(s => s.elemental && !s.guard && (s.services > 0 || s.remote)).length,
 };
