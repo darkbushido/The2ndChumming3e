@@ -537,15 +537,22 @@ Pads' weights as printed (p.83).
 
 **Group:** ✨ Features & UI · **Systems:** initiative, vehicles
 
-The maintainer chose the coloured ruler (asked whether Foundry limits movement in a combat round). Foundry v14 keeps
-a per-combat movement history and the drag ruler shows the distance so far, but nothing in core warns or colours
-by speed. Colour the ruler by SR3 movement: **green** within the walking rate, **yellow** within the running rate,
-**red** beyond it — for the token's own pass (SR3 p.108: rates per Combat Turn, spread over the initiative passes;
-running rate = Quickness × the metatype's run multiplier). Read the declared `movementMode` and the existing
-`scripts/data/movement.mjs`; count distance already moved this turn from the movement history. A vehicle token uses
-its Speed/Acceleration instead (or is left uncoloured — the maintainer's call if the book is unclear). Never block a
-move (warn, never refuse); a GM setting turns it off. Check the rates against SR3 p.108 and the metatype table before
-building.
+**The maintainer's model (2026-12-17):** movement is **declared once for the whole Combat Turn** and is a budget for
+the whole round, **not per activation** — most characters get one, maybe two, passes, and the distance is shared
+across them. **Running affects every activation:** each test in each pass takes the running (or walking) modifier.
+
+What exists: the declaration is `system.movementMode` (the actor sheet's Movement selector), cleared at the end of
+each Combat Turn by `SR3ECombat` (~line 580); since TODO 390 every test window and roll reads it in every pass
+(`scripts/data/movement.mjs`). So the modifier half is done — build the declaring and the ruler:
+- **Declare at the start of the round** where people are looking: a walk/run/stand choice on the combat tracker row
+  and/or the token HUD (and a prompt when a combatant's first pass comes up with nothing declared — an offer, never forced).
+- **The ruler, coloured against the ROUND's budget:** distance moved so far this Combat Turn (Foundry's per-combat
+  movement history) plus the drag — **green** within the walking rate, **yellow** within the running rate,
+  **red** beyond it (SR3 p.108; running rate = Quickness × the metatype's run multiplier). Dragging past walking
+  while declared "walking" offers to switch the declaration to running (never automatic).
+- A vehicle token uses its Speed/Acceleration instead (or is left uncoloured — ask the maintainer if the book is unclear).
+- Never block a move (warn, never refuse); a GM setting turns it off. Check the rates against SR3 p.108 and the
+  metatype table before building.
 
 ### 🧪 Live checks
 
