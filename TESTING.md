@@ -5071,3 +5071,20 @@ Give a character a **Standard Credstick** from the gear compendium, then 🛒 Bu
 - [ ] Add a **Silver Credstick**: ¥6,000 and ¥20,000 pass quietly, ¥25,000 warns for gold. A **Gold** stick covers ¥150,000, not ¥250,000 (platinum). An **Ebony Credstick** never warns.
 - [ ] Put the best stick in **storage**: it stops counting. Carry a **Cert. Credstick** with a standard one: no warning at any price. A character with **no** stick is never warned.
 - [ ] A 📦 delivery (GM, in session): the paid card carries the 💳 line the same way; nothing is refused anywhere.
+
+## 186. 🔫 Vehicle weapons recoil (TODO 282 — SR3 pp.151, 153; R3R pp.88, 137, 142; reload all clients, no restart)
+Open a vehicle with an **MMG or HMG** vehicle weapon (FA) and a **Small Turret**; link the weapon to the turret on the Weapons tab.
+- [ ] Roll the weapon: a **Fire Mode & Recoil** dialog opens. It says the turret halves recoil with no heavy doubling. Pick **FA, 10 rounds**: *Recoil +5*. Change compensation to 2: *+3*.
+- [ ] Fire. The target number carries the recoil and the card label says *(recoil +N)*. The FA damage code is staged (Power + rounds).
+- [ ] Fire again the same phase: the dialog says rounds already fired is 10, and recoil is larger. A new Combat Turn clears it.
+- [ ] Unlink the weapon from the turret: no halving, and the dialog warns *Heavy weapon: 2×*. Pick FA 10 with no comp: *+20*.
+- [ ] Link it to a **Pintle Mount** instead: compensation reads 2 and no halving. Add a **Gunnery Recoil Adjuster** (rating 2): not counted on the pintle, and the dialog says so; on the turret it counts.
+- [ ] A **vehicle laser** and the **Water Cannon**: no dialog, no recoil. A **railgun** (SS): no dialog.
+- [ ] Cancel the dialog: nothing is spent and no action is charged.
+
+## 187. 🚙 Side-firing fixed mounts (TODO 308 — SR3 p.307, R3R p.136; reload all clients, no restart)
+On the vehicle's **Mods** tab, an **External Hardpoint** (a fixed mount) shows a picker: fires forward / rear / side. Turrets and pintles show none.
+- [ ] Set it to **side** and link an MMG to it. Fire a burst: a card posts saying the recoil is added to Handling (the car's Handling plus the shot's recoil) and a **💥 Crash Test** button. Nothing was rolled for you.
+- [ ] Click the button: the Crash dialog opens. A player who owns the vehicle may click; someone else sees it disabled.
+- [ ] Set the vehicle type to **Hovercraft**: the added figure doubles. **Boat**: triples.
+- [ ] Set the mount to **forward** or **rear**: firing posts no card. A turret firing never posts one.

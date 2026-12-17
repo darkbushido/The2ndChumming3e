@@ -33,6 +33,8 @@ import { WillingTarget } from '../data/willing-target.mjs';
 import { SpellTarget } from '../data/spell-target.mjs';
 import { RangeBands } from '../data/range-bands.mjs';
 import { VehicleMounts } from '../data/vehicle-mounts.mjs';
+import { VehicleWeaponRecoil } from '../data/vehicle-weapon-recoil.mjs';
+import { OffRoad } from '../data/off-road.mjs';
 import { vehicleStat } from '../data/vehicle-mods.mjs';
 import { Fling } from '../data/fling.mjs';
 import { ThrownWeapons } from '../data/thrown-weapons.mjs';
@@ -2027,11 +2029,28 @@ export class SR3EItem extends Item {
     if (!actor) { ui.notifications.warn('No actor for this weapon.'); return null; }
     game.sr3e.SR3EDroneNetwork?.warnIfOffNetwork(actor, this);   // TODO 231 — ⚠ only (SR3 p.156)
 
-    const rawDamage = this.system.damage || '';
+    let rawDamage = this.system.damage || '';
 
     // Step 1: Target
     const targetActor = await SR3EItem._promptTarget(actor);
     if (!targetActor) return null;
+
+    // Step 1b: Fire mode and RECOIL (SR3 p.151, p.153; TODO 282) — the mount's halving or compensation, a recoil adjuster, a gyro.
+    // A laser and the water cannon have none (R3R p.88, SR3 p.307); a weapon of single shots has nothing to accumulate.
+    const vmount   = VehicleMounts.mountOf(actor.items, this);
+    const vProfile = VehicleWeaponRecoil.profile(this);
+    const vComp    = VehicleWeaponRecoil.compensation({ mount: vmount, adjuster: VehicleWeaponRecoil.adjusterRating(actor.items),
+      gyro: VehicleWeaponRecoil.gyroRating(actor.items), vehicleRc: actor.system?.recoilCompensation ?? 0 });
+    let vFire = { mode: vProfile.modes.length === 1 ? vProfile.modes[0] : (vProfile.modes[0] ?? ''), rounds: 0, recoilTN: 0, comp: vComp.rc };
+    if (vProfile.recoils) {
+      vFire = await SR3EItem._promptVehicleFireMode(this, actor, vProfile, vComp, vmount);
+      if (!vFire) return null;
+      const parsedMode = SR3EItem.parseDamageCode(rawDamage, actor);
+      if (parsedMode && ['BF', 'FA'].includes(vFire.mode)) {
+        const staged = SR3EItem.fireModeDamage({ power: parsedMode.power, level: parsedMode.level ?? 'M', mode: vFire.mode, rounds: vFire.rounds });
+        rawDamage = `${staged.power}${staged.level}${parsedMode.isStun ? ' Stun' : ''}`;
+      }
+    }
 
     // Step 2: Resolve attacker pool
     const driverActId = actor.system.driverActorId?.trim() ?? '';
@@ -2159,12 +2178,13 @@ export class SR3EItem extends Item {
 
     // Sensor-enhanced gunnery adds half the Sensor Rating (round down) as DICE · SR3 p.152.
     const finalPool = Math.max(1, pool + controlDice + combatDice + (weaponOpts.sensorDice ?? 0));
-    const tn        = weaponOpts.tn + gunneryDefTnMod + pilotWoundMod + pilotSustain + pilotPerceive;   // defaulting + the gunner's wounds, spells and astral sight
+    const tn        = weaponOpts.tn + gunneryDefTnMod + pilotWoundMod + pilotSustain + pilotPerceive + vFire.recoilTN;   // defaulting + the gunner's wounds, spells and astral sight + recoil
     const cpNote    = (controlDice > 0 ? ` + CP${controlDice}` : '')
                     + (pilotPerceive > 0 ? ` (perceiving +${pilotPerceive})` : '')
                     + (combatDice > 0 ? ` + Combat Pool ${combatDice}` : '')
                     + (weaponOpts.sensorDice > 0 ? ` + Sensor ${weaponOpts.sensorDice}` : '');
-    const woundNote = (pilotWoundMod > 0 ? ` (${pilotActor.name} wounded +${pilotWoundMod} TN)` : '')
+    const woundNote = (vFire.recoilTN > 0 ? ` (recoil +${vFire.recoilTN})` : '')
+                    + (pilotWoundMod > 0 ? ` (${pilotActor.name} wounded +${pilotWoundMod} TN)` : '')
                     + (pilotSustain  > 0 ? ` (${game.sr3e.SR3EActor.standingNote(pilotActor)})` : '');
     const label     = `🚗 ${this.name} [${weaponOpts.damageCode}] vs ${targetActor.name} — ${poolLabel}${cpNote}${woundNote}${primaryWarn ? ` — ⚠ ${actor.name} is ${primaryWarn}` : ''}`;
 
@@ -2196,7 +2216,91 @@ export class SR3EItem extends Item {
     // vehicle and its pilot holds the Combat Phase; the ledger ignores the one that does not.
     for (const who of new Set([actor, pilotActor].filter(Boolean))) game.sr3e.SR3EActionLedger?.charge(who, 'fireVehicleWeapon', this.name);
 
+    // Commit the rounds to the phase counter (recoil accumulates, SR3 p.153) and, for a side-firing fixed mount, post the
+    // Handling penalty and OFFER the Crash Test — never rolled for them (SR3 p.307, R3R p.136; TODO 308).
+    const vRounds = VehicleWeaponRecoil.roundsFor(vFire.mode, vFire.rounds);
+    if (vRounds > 0) await actor.update({ 'system.roundsFiredThisPhase': (actor.system.roundsFiredThisPhase ?? 0) + vRounds });
+    await SR3EItem._postSideFireCard(actor, vmount, vFire.recoilTN);
+
     return actor.rollPool(finalPool, tn, label, options);
+  }
+
+  /**
+   * The vehicle weapon's fire mode and recoil dialog (TODO 282). Same recoil figure a firearm gets (`VehicleWeaponRecoil.recoilTN`,
+   * cross-checked against `SR3EItem.recoilTN`); the compensation is editable. Returns `{ mode, rounds, recoilTN, comp }` or null.
+   */
+  static async _promptVehicleFireMode(weapon, vehicle, profile, comp, mount) {
+    const halve = !!mount?.halve;
+    const before = vehicle.system?.roundsFiredThisPhase ?? 0;
+    const esc = v => foundry.utils.escapeHTML(String(v ?? ''));
+    const labels = { SS: 'SS — single shot', SA: 'SA — semi-auto', BF: 'BF — burst fire', FA: 'FA — full auto' };
+    const modeOpts = profile.modes.map(m => `<option value="${m}">${labels[m]}</option>`).join('');
+    const mountLine = mount
+      ? esc(mount.halve ? `${mount.mod.name}: recoil halved before compensation, no heavy-weapon doubling (${VehicleMounts.PAGES[mount.kind]})`
+                        : `${mount.mod.name}: +${mount.rc} compensation (${VehicleMounts.PAGES[mount.kind]})`)
+      : 'Not linked to a mount — no halving and no mount compensation; pick its mount on the Weapons tab.';
+    const partsLine = comp.parts.length ? comp.parts.map(p => `${esc(p.label)} ${p.amount} (${esc(p.page)})`).join(' · ') : 'none';
+    let result = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `${weapon.name} — Fire Mode & Recoil` },
+      render: (_event, dialog) => {
+        const el = dialog.element;
+        const out = el.querySelector('#vfm-out');
+        const upd = () => {
+          const mode = el.querySelector('#vfm-mode')?.value;
+          const fa = mode === 'FA';
+          el.querySelector('#vfm-fa-row').style.display = fa ? '' : 'none';
+          const n = parseInt(el.querySelector('#vfm-fa')?.value) || 3;
+          const c = parseInt(el.querySelector('#vfm-comp')?.value) || 0;
+          const tn = VehicleWeaponRecoil.recoilTN({ mode, roundsBefore: before, roundsThisShot: n, comp: c, heavy: profile.heavy, halve });
+          out.textContent = `Recoil +${tn} to the target number`;
+        };
+        el.querySelectorAll('#vfm-mode, #vfm-fa, #vfm-comp').forEach(x => x.addEventListener('input', upd));
+        upd();
+      },
+      content: `
+        <p style="font-size:12px;margin:0 0 6px">${mountLine}</p>
+        ${profile.heavy && !halve ? '<p style="font-size:12px;color:var(--sr-amber);margin:0 0 6px">⚠ Heavy weapon: 2× uncompensated recoil (SR3 p.153)</p>' : ''}
+        ${comp.warnings.map(w => `<p style="font-size:12px;color:var(--sr-amber);margin:0 0 6px">⚠ ${esc(w)}</p>`).join('')}
+        <p style="font-size:12px;margin:0 0 6px">Rounds already fired this phase: <strong>${before}</strong> · compensation: ${partsLine}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px">
+          <label>Mode <select id="vfm-mode">${modeOpts}</select></label>
+          <label>Compensation <input type="number" id="vfm-comp" value="${comp.rc}" min="0"/></label>
+          <label id="vfm-fa-row" style="display:none">Full-auto rounds <input type="number" id="vfm-fa" value="10" min="3" max="10"/></label>
+        </div>
+        <p id="vfm-out" style="font-weight:bold;margin:8px 0 0"></p>`,
+      buttons: [
+        { label: 'Fire', action: 'fire', default: true, callback: (_e, _b, dialog) => {
+          const el = dialog.element;
+          const mode = el.querySelector('#vfm-mode')?.value ?? 'SS';
+          const rounds = mode === 'FA' ? Math.min(10, Math.max(3, parseInt(el.querySelector('#vfm-fa')?.value) || 3)) : VehicleWeaponRecoil.roundsFor(mode);
+          const c = Math.max(0, parseInt(el.querySelector('#vfm-comp')?.value) || 0);
+          result = { mode, rounds, comp: c,
+            recoilTN: VehicleWeaponRecoil.recoilTN({ mode, roundsBefore: before, roundsThisShot: rounds, comp: c, heavy: profile.heavy, halve }) };
+        } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+    });
+    return result;
+  }
+
+  /**
+   * A side-firing fixed mount was fired (SR3 p.307, R3R p.136; TODO 308): state the Handling it makes the driver test against
+   * and OFFER the Crash Test (`.sr-crash-open-btn`). Nothing is rolled or applied. No card for any other mount.
+   */
+  static async _postSideFireCard(vehicle, mount, recoil) {
+    const side = VehicleWeaponRecoil.sideFire({ mount, recoil, handling: OffRoad.handling(vehicle), vehicleType: vehicle.system?.vehicleType });
+    if (!side) return null;
+    return ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: vehicle }),
+      content: `<div class="sr-roll-card">
+        <div class="sr-roll-header">🚗 ${foundry.utils.escapeHTML(vehicle.name)} — side-firing mount</div>
+        <div class="sr-staging-result" style="color:var(--sr-amber)">${foundry.utils.escapeHTML(side.note)}</div>
+        <div class="sr-soak-action">
+          <button class="sr-crash-open-btn" data-vehicle-id="${actorRef(vehicle)}">💥 ${foundry.utils.escapeHTML(vehicle.name)} — Crash Test</button>
+        </div>
+      </div>`,
+    });
   }
 
   /**

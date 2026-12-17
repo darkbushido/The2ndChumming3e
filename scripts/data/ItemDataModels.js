@@ -655,6 +655,9 @@ export class VehicleModData extends foundry.abstract.TypeDataModel {
       // What this mod is a mod FOR — '' (not a mod) | 'armor' | 'weapon' | 'cyberlimb' | 'vehicle' (TODO 266). The truth the
       // name tag mirrors ("Chemical Seal (Armor)"); TODO 263's attach logic warns on it. Read it with ?? ''.
       modFor:           new StringField({ initial: '', blank: true, choices: MOD_FOR_CHOICES }),
+      // A FIXED weapon mount's firing arc — '' (read as forward) | 'forward' | 'rear' | 'side'. A side-firing fixed mount adds its
+      // recoil to Handling and calls a Crash Test (SR3 p.307, R3R p.136; TODO 308). Read with ?? ''.
+      arc:              new StringField({ initial: '', blank: true, choices: ['', 'forward', 'rear', 'side'] }),
       cost:             new NumberField({ integer: true, initial: 0, min: 0 }),
       availability:     new StringField({ initial: '' }),
       legality:         new StringField({ initial: '' }),   // as printed: "Legal", "6P-V", "As Weapon" · SR3 p.273 (2026-10-25)
