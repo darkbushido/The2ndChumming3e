@@ -8800,9 +8800,10 @@ export const MUTANTS = [
   {
     id: 'spirit-karma-charge-without-undo', suite: 'spirit-karma',
     source: { file: 'scripts/SR3ESpiritKarma.js',
-              to:   '{ ledgerReason: reason, ledgerRevert: { actor: revertActor } }',
+              to:   '{ ledgerReason: reason, ledgerRevert: { actor: revertActor, ...(others.length ? { others } : {}) } }',
               from: '{ ledgerReason: reason }' },
     was: 'a spirit Karma charge could not be undone from the ledger (TODO 212, 219)',
+  },
   {
     id:     'rocket-specialized-launcher-takes-any-round',
     suite:  'rocket',
@@ -8901,5 +8902,17 @@ export const MUTANTS = [
       for (const f of this.FIXES) if (f.name === item.name && String(item.system?.[f.field] ?? '') === String(f.from)) delta[`system.${f.field}`] = f.to;
       return Object.keys(delta).length ? delta : null;
     },
+  },
+  {
+    id: 'ledger-others-dropped', suite: 'spirit-karma', module: '../scripts/data/ledger.mjs', klass: 'Ledger', method: 'revertPlan',
+    was: 'the undo plan forgot what the purchase wrote on other actors, so ↺ left a guard elemental guarding (TODO 219)',
+    impl: e => { const r = e?.revert ?? {}; return { refund: Math.abs(Number(e.delta) || 0), actor: [], items: [], deleteItems: [], others: [] }; },
+  },
+  {
+    id: 'undo-writes-other-actors-directly', suite: 'spirit-karma',
+    source: { file: 'scripts/sheets/SR3EActorSheet.js',
+              to:   "await game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: o.uuid, changes: o.update });",
+              from: "await fromUuidSync(o.uuid)?.update(o.update);" },
+    was: 'the undo wrote another actor on the clicking client, which a player may not own (TODO 219)',
   },
 ];

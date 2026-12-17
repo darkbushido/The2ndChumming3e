@@ -5,6 +5,7 @@
 import { Watchers, GuardSpirits, Serviteur, AllyKarma, FreeSpiritKarma } from '../scripts/data/spirit-karma.mjs';
 import { FirstBonding, FociStack } from '../scripts/data/foci-stack.mjs';
 import { Conjuring } from '../scripts/data/conjuring-extras.mjs';
+import { Ledger } from '../scripts/data/ledger.mjs';
 import { readSource } from './helpers/source.mjs';
 
 export const name = 'spirit-karma';
@@ -165,4 +166,16 @@ export async function run(t) {
   t.ok('spending a free spirit\'s Karma is refused to a player', /if \(!game\.user\.isGM\) \{ ui\.notifications\.warn\('Only the GM spends/.test(mod));
   t.ok('a bound guard is recorded on the spirit', /flags\.\$\{SYS\}\.guard`\]: true/.test(mod));
   t.ok('…and the conjurer\'s list reads it', /guard: !!flag\(a, 'guard'\)/.test(readSource('scripts/SR3EConjuring.js')));
+
+  /* ── The ↺ also reverses what a purchase wrote on OTHER actors (TODO 219, the maintainer's ruling) ── */
+  const guarded = Ledger.entry({ kind: 'karma', delta: -6, reason: 'Bound a guard', revert: { actor: {},
+    others: [{ uuid: 'Actor.abc', name: 'Salamander', update: { flags: { The2ndChumming3e: { guard: false } } } }, { name: 'no uuid', update: { a: 1 } }] } });
+  const plan = Ledger.revertPlan(guarded);
+  t.eq('the plan lists the other actor, flattened to field paths', plan.others,
+    [{ uuid: 'Actor.abc', name: 'Salamander', update: { 'flags.The2ndChumming3e.guard': false } }]);
+  t.eq('…and an entry with none has an empty list', Ledger.revertPlan(Ledger.entry({ kind: 'karma', delta: -1, revert: { actor: {} } })).others, []);
+  t.ok('a guard purchase records the spirit for undo', /others\.length \? \{ others \}/.test(mod) && /\[`flags\.\$\{SYS\}\.guard`\]: false/.test(mod) && /uuid: spirit\.uuid/.test(mod));
+  t.ok('the undo applies it through the GM-routed write, never a direct update',
+    /for \(const i of picked\.others\)[\s\S]{0,200}asGM\('sr3e\.actor\.set', \{ uuid: o\.uuid, changes: o\.update \}\)/.test(sheet)
+    && !/fromUuidSync\(o\.uuid\)\??\.update/.test(sheet));
 }

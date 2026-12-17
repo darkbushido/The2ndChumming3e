@@ -524,7 +524,7 @@ the windows are `SR3ESpiritKarma` (rows in Spend Karma → Magic; the full list 
 spirit or an ally actor, the card says what the table must now do.
 - **Watchers** (MitS p.100): Force ≤ Magic ÷ 2 rounded up; as many as Charisma; Karma = life span in weeks, or 1,000¥ units, or a mix; they only ever have 1 Karma Point.
 - **Guard elementals** (MitS pp.88, 98): Karma = Force, a year and a day (366 days), then it "no longer counts against the mage's Charisma limit" (`guard` flag, `boundCount`
-  skips it); disrupted, it returns in 28 − Force days. ⚠ The ↺ refunds the Karma but cannot clear the flag on the spirit's own actor — the GM does.
+  skips it); disrupted, it returns in 28 − Force days. The ↺ refunds the Karma AND clears the flag on the spirit's actor: the purchase's `ledgerRevert.others` (see `karma-and-economy.md`).
 - **Serviteur** (MitS p.104): flat 10 Karma, flag `serviteur` (the loa possession flow does not yet read it).
 - **Allies** (MitS pp.108-115): costs per design — forms (first free, +1 each), Force (5 × the current Force a step, the first point is 1 Magic), physical Attributes (the current
   rating a step; mental ones fixed), skills (1 / ½ at creation, the current rating a step later), sense link 5, extra spells = Force, Karma Pool 1 free then the master's own Pool

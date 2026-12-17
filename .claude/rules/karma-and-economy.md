@@ -108,6 +108,9 @@ named for their type, bonded = flag `bonded`; weapon foci are melee `isFocus`, b
   karma write; `recordLedger` puts it on the Good Karma line. The ↺ lists the refund and each change as
   untickable rows, refunds as a NEW line ("↺ Undid: …") and marks the original `reverted`.
   `tests/karma-uses.test.mjs` asserts every karma-spending write in the calculator carries one.
+  **Other actors (TODO 219):** a purchase that also wrote ANOTHER actor (a guard elemental's `guard` flag) records `ledgerRevert.others` =
+  `[{ uuid, name, update }]`; the ↺ lists each as a row and applies it through `sr3e.actor.set` (the GM's write — a player may not own the
+  spirit). Mutants `ledger-others-dropped`, `undo-writes-other-actors-directly`.
   ⚠ **Foundry expands dotted keys in update OPTIONS** — the record arrives nested; `Ledger.revertPlan`
   flattens it back to field paths (`Ledger.flatten`; arrays stay whole values). Found live, 2026-10-11.
 - ⚠ **A weapon focus has no rating** (weapons carry none), so its Force is usually unknown: the row is

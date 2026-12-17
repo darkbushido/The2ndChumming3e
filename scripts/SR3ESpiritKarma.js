@@ -50,11 +50,11 @@ async function askForm(title, body, { buttons = [{ action: 'ok', label: 'Pay' }]
 }
 
 /** Charge Good Karma: a ledger line with the ↺. A shortage is warned about and allowed — the GM's call. */
-async function pay(actor, karma, reason, revertActor = {}) {
+async function pay(actor, karma, reason, revertActor = {}, others = []) {
   if (!(karma > 0)) return;
   const have = actor.system.karma ?? 0;
   if (karma > have) ui.notifications.warn(`${actor.name} has ${have} Good Karma — ${karma} charged anyway, GM's call.`);
-  await actor.update({ 'system.karma': have - karma }, { ledgerReason: reason, ledgerRevert: { actor: revertActor } });
+  await actor.update({ 'system.karma': have - karma }, { ledgerReason: reason, ledgerRevert: { actor: revertActor, ...(others.length ? { others } : {}) } });
 }
 
 const gmSet = (doc, changes) => game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: doc.uuid, changes });
@@ -88,11 +88,13 @@ export const SR3ESpiritKarma = {
        <div style="color:var(--sr-muted)">It guards for one year and one day, until banished or killed in astral combat; a disrupted guard returns in ${GuardSpirits.returnDays(force)} days. It then no longer counts against your Charisma limit.</div>`,
       { buttons: [{ action: 'ok', label: `Pay ${cost} Karma` }] });
     if (!r) return;
-    await pay(actor, cost, `Bound ${spirit.name} as a site guard (${GuardSpirits.PAGE})`);
+    // The ↺ clears the guard flag on the spirit too (GM-routed), so undoing the purchase fully reverses it.
+    await pay(actor, cost, `Bound ${spirit.name} as a site guard (${GuardSpirits.PAGE})`, {},
+      [{ uuid: spirit.uuid, name: spirit.name, update: { [`flags.${SYS}.guard`]: false, [`flags.${SYS}.guardUntil`]: 0 } }]);
     const now = game.time?.worldTime ?? 0;
     await gmSet(spirit, { [`flags.${SYS}.guard`]: true, [`flags.${SYS}.guardSince`]: now, [`flags.${SYS}.guardUntil`]: now + GuardSpirits.DAYS_GUARDED * 86400 });
     await say(`<p><strong>${esc(actor.name)}</strong> binds <strong>${esc(spirit.name)}</strong> to guard a site for a year and a day (${cost} Karma). It no longer counts against the Charisma limit. `
-      + `<em>Undoing this refunds the Karma; clear the spirit's guard flag by hand.</em></p>`, actor);
+      + `<em>The ledger's ↺ refunds the Karma and clears the spirit's guard flag.</em></p>`, actor);
   },
 
   /* ── Becoming a serviteur · MitS p.104 ───────────────────────────────────────────────────── */

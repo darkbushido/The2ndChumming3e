@@ -4602,6 +4602,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           : `<label><input type="checkbox" class="undo-item" data-i="${i}" checked/> ${esc(it.name)}: ${Object.entries(it.update).map(([k, v]) => `${esc(k.split('.').pop())} → ${show(v)}`).join(', ')}</label>`;
       }),
       ...plan.deleteItems.map((it, i) => `<label><input type="checkbox" class="undo-delete" data-i="${i}" checked/> Remove ${esc(it.name)}</label>`),
+      // Another actor the purchase wrote (a bound guard elemental, TODO 219): set back by the GM-routed write.
+      ...plan.others.map((o, i) => (fromUuidSync(o.uuid)
+        ? `<label><input type="checkbox" class="undo-other" data-i="${i}" checked/> ${esc(o.name)}: ${Object.entries(o.update).map(([k, v]) => `${esc(k.split('.').pop())} → ${show(v)}`).join(', ')}</label>`
+        : `<div style="color:var(--sr-muted)"><em>${esc(o.name)} is gone — nothing to put back.</em></div>`)),
     ].join('');
     let picked = null;
     await foundry.applications.api.DialogV2.wait({
@@ -4612,7 +4616,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           const el  = d.element;
           const idx = cls => [...el.querySelectorAll(`.${cls}:checked`)].map(x => Number(x.dataset.i));
           picked = { refund: !!el.querySelector('.undo-refund')?.checked,
-                     actor: idx('undo-actor'), items: idx('undo-item'), deletes: idx('undo-delete') };
+                     actor: idx('undo-actor'), items: idx('undo-item'), deletes: idx('undo-delete'), others: idx('undo-other') };
         } },
         { label: 'Cancel', action: 'cancel' },
       ],
@@ -4622,6 +4626,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     for (const i of picked.items) {
       const it = plan.items[i];
       await actor.items.get(it.id)?.update(it.update);
+    }
+    for (const i of picked.others) {
+      const o = plan.others[i];
+      if (fromUuidSync(o.uuid)) await game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: o.uuid, changes: o.update });
     }
     const toDelete = picked.deletes.map(i => plan.deleteItems[i].id).filter(id => actor.items.get(id));
     if (toDelete.length) await actor.deleteEmbeddedDocuments('Item', toDelete);
