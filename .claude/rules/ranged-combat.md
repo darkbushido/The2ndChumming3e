@@ -368,7 +368,7 @@ Requires a scene.
   gets through, after the wall (TODO 412).
 - Said on the card, never enforced: arrival on Phase 1 of the last Initiative Pass; an AV round with no successes
   does not explode if it misses (p.280) — the GM's call.
-- **Named launchers and rounds** (TODO 365 · CC p.27-28, SotA2064 p.34, `Rocket`): a launcher on `Rocket.SPECIALIZED`
+- **Named launchers and rounds** (TODO 365 · CC p.27-28, SOTA2 p.34, `Rocket`): a launcher on `Rocket.SPECIALIZED`
   (Arbelast II MAW, Ballista, Great Dragon, M79B1 LAW, Vogeljager, Briefcase Rocket) takes only a round whose `specialFor`
   names it; a generic one (IWS, Lasher, Spike) takes only rounds with none (`Rocket.fitsLauncher`, in reload and 🛒). The
   eight CC rounds live in `sr3e-cc-ammunition` (generator `tools/build-core-grenades.mjs`); the LAW round also names the
