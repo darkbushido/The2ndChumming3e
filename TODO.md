@@ -34,13 +34,13 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**60 open.** 369 done — see [TODO-DONE.md](TODO-DONE.md).
+**60 open.** 370 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[232](#232) The Karma award table<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number) |
+| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[232](#232) The Karma award table<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work |
-| 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
+| 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox<br>[430](#430) Matrix-book IC types the sheet has no type for — data bomb, Pavlov, scout, cerebropathic, psychotropic |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279))<br>[429](#429) 🎨 Walk/run ruler — colour the drag ruler by the token's movement rates |
 | 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number)<br>[415](#415) Live pass for spells on vehicles — Foundry was not used when they were built (provisional number)<br>[422](#422) Live pass for foci, ritual sorcery and conjuring extras — Foundry was not used when they were built (provisional number) |
 | 🎨 Art & icons | [184](#184) Adept powers: a meditating figure with an aura<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306) |
@@ -222,18 +222,6 @@ goes with which tradition and spirit type, and whether the astral version follow
 
 ### 🖥 Matrix
 
-## 430. Matrix-book IC types the sheet has no type for — data bomb, Pavlov, scout, cerebropathic, psychotropic — **found in 404**
-
-**Group:** 🖥 Matrix · **Systems:** matrix
-
-The Matrix book adds IC beyond the core list. TODO 404 built the core book's non-killer IC (probe, scramble,
-crippler/ripper/marker, blaster/sparky, black IC, trace), but these have no IC type on the Orthodox IC sheet, so a GM
-cannot place them. The maintainer ruled 2026-12-17 to add them.
-
-**To build:** add each as an Orthodox IC type, with its rules in `scripts/data/orthodox-ic.mjs`, checked against the
-Matrix book's pages (`pdftotext`; paraphrase only). Reuse 404's Success Contest and card machinery. Offer, never apply;
-the GM can override. Unit tests, mutants and a TESTING section, as every change.
-
 ## 307. A visual host map — Defragged first, then Orthodox — **requested 2026-11-19**
 
 **Group:** 🖥 Matrix · **Systems:** matrix
@@ -270,6 +258,18 @@ field) is new rules work — a data model, migration and PDF check — not part 
 **Tests:** the layout as a pure module under `scripts/data/` (host + IC + deckers → drawable model),
 unit-tested and mutated; a source check that the window hooks re-render and never calls a roll; a
 TESTING.md section per phase, checked live.
+
+## 430. Matrix-book IC types the sheet has no type for — data bomb, Pavlov, scout, cerebropathic, psychotropic — **found in 404**
+
+**Group:** 🖥 Matrix · **Systems:** matrix
+
+The Matrix book adds IC beyond the core list. TODO 404 built the core book's non-killer IC (probe, scramble,
+crippler/ripper/marker, blaster/sparky, black IC, trace), but these have no IC type on the Orthodox IC sheet, so a GM
+cannot place them. The maintainer ruled 2026-12-17 to add them.
+
+**To build:** add each as an Orthodox IC type, with its rules in `scripts/data/orthodox-ic.mjs`, checked against the
+Matrix book's pages (`pdftotext`; paraphrase only). Reuse 404's Success Contest and card machinery. Offer, never apply;
+the GM can override. Unit tests, mutants and a TESTING section, as every change.
 
 ### ✨ Features & UI
 
