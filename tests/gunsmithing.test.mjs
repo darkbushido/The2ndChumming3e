@@ -49,13 +49,14 @@ export async function run(t) {
   t.is('…power 7', worked.power, 7);
   t.is('a bare frame is its DPV x 5', Gunsmithing.designCost({ frame: 'lightPistol' }).nuyen, 450);
 
-  // FCU: at base is already too much
-  const over = Gunsmithing.designCost({ frame: 'smg', options: [{ key: 'heavyBarrel' }, { key: 'recoilCompensation', level: 2 }, { key: 'increasedPower' }] });
-  t.eq('SMG FCU 1.5 fully used', over.fcu, { base: 1.5, used: 1.5, left: 0 });
-  t.ok('…at the base FCU warns (the mod cannot be made)', over.warnings.some(w => /FCU/.test(w)));
-  t.ok('…one hair under does not', !Gunsmithing.designCost({ frame: 'smg', options: [{ key: 'heavyBarrel' }, { key: 'recoilCompensation', level: 2 }] }).warnings.length);
-  t.is('fcuOverrun: at base', Gunsmithing.fcuOverrun(1.5, 1.5), true);
-  t.is('fcuOverrun: under base', Gunsmithing.fcuOverrun(1.5, 1.25), false);
+  // FCU: all of it may be used (CC p.78's Thunderer uses all 2.5); one hair over may not
+  const full = Gunsmithing.designCost({ frame: 'smg', options: [{ key: 'heavyBarrel' }, { key: 'recoilCompensation', level: 2 }, { key: 'increasedPower' }] });
+  t.eq('SMG FCU 1.5 fully used', full.fcu, { base: 1.5, used: 1.5, left: 0 });
+  t.ok('…using exactly the base does not warn (the book\'s own example does it)', !full.warnings.some(w => /FCU/.test(w)));
+  const over = Gunsmithing.designCost({ frame: 'smg', options: [{ key: 'heavyBarrel' }, { key: 'recoilCompensation', level: 2 }, { key: 'increasedPower' }, { key: 'improvedConcealability' }] });
+  t.ok('…a quarter over warns (the mod cannot be made)', over.warnings.some(w => /over the base FCU/.test(w)));
+  t.is('fcuOverrun: at base is fine', Gunsmithing.fcuOverrun(1.5, 1.5), false);
+  t.is('fcuOverrun: over base', Gunsmithing.fcuOverrun(1.5, 1.75), true);
 
   // Mounts
   const two = Gunsmithing.designCost({ frame: 'shotgun', mods: [{ key: 'gasVent', choice: 'II' }, { key: 'silencer' }] });
@@ -114,4 +115,62 @@ export async function run(t) {
   t.is('Improved Concealability raises concealability', Gunsmithing.designCost({ frame: 'holdOut', options: [{ key: 'improvedConcealability', level: 2 }] }).conceal, 10);
   t.is('a frame with no concealability stays null', Gunsmithing.designCost({ frame: 'lmg' }).conceal, null);
   t.eq('data present', [Object.keys(MODIFICATIONS).length > 25, Object.keys(DESIGN_OPTIONS).length >= 19, !!OPTIONS_BY_FRAME.sportRifle], [true, true, true]);
+
+  // ── TODO 360 ─────────────────────────────────────────────────────────────────────────────────────────
+  // The CC p.78 worked example — the Ares Thunderer, every figure the page prints (figures only, no prose).
+  const thunder = {
+    frame: 'shotgun',
+    options: [{ key: 'ammoLoading', choice: 'clip' }, { key: 'firingMode', choice: 'SA/BF' }, { key: 'heavyBarrel' }, { key: 'increasedPower', level: 2 },
+      { key: 'selectableClip' }, { key: 'metahumanDesign' }],
+  };
+  const step2 = Gunsmithing.designCost(thunder);
+  t.eq('Thunderer after the options: DPV 475, FCU .25 left, Power 10, weight 6.1, conceal 1',
+    [step2.dpv, step2.fcu.left, step2.power, step2.weight, step2.conceal], [475, 0.25, 10, 6.1, 1]);
+  t.is('…no warnings', step2.warnings.length, 0);
+  const finished = Gunsmithing.designCost({ ...thunder, options: [...thunder.options, { key: 'improvedAmmoCapacity', level: 10 }],
+    mods: [{ key: 'foregrip' }, { key: 'shockHipPads', choice: 'shock' }] });
+  t.eq('Thunderer finished: 585 DPV, ¥2,925, RC 3', [finished.dpv, finished.nuyen, finished.rc], [585, 2925, 3]);
+  t.is('…with the GM\'s Street Index 3 the book prices it at 8,775¥', finished.nuyen * 3, 8775);
+
+  // Checked against the printed page (CC p.83, rendered): Sawed-Off weight +1 as printed; shock 2.5 / hip 2; TN/time 3/2.
+  t.eq('Sawed-Off Barrel as printed: weight +1, TN 3, 2 h, DP 8, Power -1, Conceal +2', (d => [d.weight, d.tn, d.baseHours, d.dp, d.power, d.conceal])(MODIFICATIONS.sawedOff), [1, 3, 2, 8, -1, 2]);
+  t.eq('Shock/Hip Pads: shock 2.5 kg, hip 2 kg, 3/2 h, DP 40', [MODIFICATIONS.shockHipPads.choices.shock.weight, MODIFICATIONS.shockHipPads.choices.hip.weight, MODIFICATIONS.shockHipPads.tn, MODIFICATIONS.shockHipPads.baseHours, MODIFICATIONS.shockHipPads.dp], [2.5, 2, 3, 2, 40]);
+  t.ok('Full-Auto and a sawed-off barrel cannot be designed in (CC p.78)', ['fullAuto', 'sawedOff'].every(k => Gunsmithing.designCost({ frame: 'shotgun', mods: [{ key: k }] }).warnings.some(w => /cannot be built into a design/.test(w))));
+
+  // A stock gun: frame by category, FCU from installed mods, warnings per install
+  t.eq('category to frame', ['SMG', 'LPist', 'ShtG', 'Carb'].map(c => Gunsmithing.frameOfCategory(c)), ['smg', 'lightPistol', 'shotgun', null]);
+  const gun = (extra = {}, installed = []) => ({ name: 'Test Gun', system: { category: 'SMG', installed, ...extra } });
+  t.eq('a stock SMG has the SMG frame\'s 1.5 FCU, none used', (f => [f.base, f.used, f.left])(Gunsmithing.gunFcu(gun())), [1.5, 0, 1.5]);
+  t.is('the gun\'s own FCU field beats the frame', Gunsmithing.gunFcu(gun({ fcu: 3 })).base, 3);
+  t.is('an unmapped category with no field has no base', Gunsmithing.gunFcu(gun({ category: 'Carb' })).base, null);
+  const vent = { _id: 'a', name: 'Gas Vent III (Weapon)' };
+  const sil = { _id: 'b', name: 'Silencer (Weapon)' };
+  t.is('a gas vent III uses .75', Gunsmithing.gunFcu(gun({}, [vent])).used, 0.75);
+  t.is('a bolt-on silencer ("(r)") uses none', Gunsmithing.gunFcu(gun({}, [sil])).used, 0);
+  t.is('…built in it uses .25', Gunsmithing.gunFcu(gun({}, [{ ...sil, flags: { The2ndChumming3e: { gunsmith: { key: 'silencer', permanent: true } } } }])).used, 0.25);
+  t.is('an integral mod is the gun as printed — not counted', Gunsmithing.gunFcu(gun({}, [{ ...vent, flags: { The2ndChumming3e: { integral: true } } }])).used, 0);
+  t.ok('a mod it cannot name is listed, not counted', Gunsmithing.gunFcu(gun({}, [{ name: 'Mystery Box' }])).unknown.includes('Mystery Box'));
+  t.eq('Gas Vent IV by name', Gunsmithing.modOfName('Gas Vent IV (Weapon)'), { key: 'gasVent', choice: 'IV' });
+  t.ok('installing a gas vent IV (1 FCU) after a vent III (.75) in a 1.5 SMG warns', Gunsmithing.installWarnings(gun({}, [vent]), { name: 'Gas Vent IV (Weapon)' }).some(w => /FCU/.test(w)));
+  t.is('…one that fits does not', Gunsmithing.installWarnings(gun(), { name: 'Gas Vent II (Weapon)' }).length, 0);
+  t.ok('a tripod on an SMG warns', Gunsmithing.installWarnings(gun(), { name: 'Tripod (Weapon)' }).some(w => /not for the Submachine/.test(w)));
+  t.ok('a sawed-off barrel warns about the kit', Gunsmithing.installWarnings(gun({ category: 'ShtG' }), { name: 'Sawed-Off Shotgun Barrel' }).some(w => /\+1 to every target/.test(w)));
+
+  // An unlisted modification is priced DP x 8 and carries its install test
+  const up = Gunsmithing.unlistedPrice(gun(), { name: 'Voice Activation', system: { cost: 0 } });
+  t.eq('Voice Activation with no price: 50 DP x 8', [up.dp, up.nuyen], [50, 400]);
+  t.is('…a listed (priced) item is left to its own price', Gunsmithing.unlistedPrice(gun(), { name: 'Voice Activation', system: { cost: 700 } }), null);
+  t.is('…an unknown mod is not priced', Gunsmithing.unlistedPrice(gun(), { name: 'Mystery Box', system: { cost: 0 } }), null);
+  t.eq('an unlisted internal smartgun on an SMG is its frame\'s DPV (100) x 8', Gunsmithing.unlistedPrice(gun(), { name: 'Smartgun (Internal)', system: { cost: 0 } }).nuyen, 800);
+  t.eq('install test: gas vent 5 / 24 h, the gun\'s skill', (x => [x.tn, x.baseHours, x.skills])(Gunsmithing.installTest({ name: 'Gas Vent II' }, 'Submachine Guns B/R')), [5, 24, ['Submachine Guns B/R']]);
+  t.eq('…two skills means two tests', Gunsmithing.installTest({ name: 'Smartgun (Internal)' }, 'Pistols B/R').skills, ['Electronics B/R', 'Pistols B/R']);
+
+  // Design from a frame builds an item (DPV x 5)
+  const built = Gunsmithing.buildItem({ name: 'My SMG', frame: 'smg', options: [{ key: 'recoilCompensation', level: 1 }], mods: [{ key: 'laserSight', choice: 'low' }, { key: 'silencer' }] });
+  t.eq('built item: name, category, cost = DPV x 5', [built.item.name, built.item.system.category, built.item.system.cost, built.dpv * 5], ['My SMG', 'SMG', built.dpv * 5, built.dpv * 5]);
+  t.eq('…damage 6M, mode SA/BF, 20 rounds in a clip, RC 1 (the option)', [built.item.system.damage, built.item.system.mode, built.item.system.ammunition, built.item.system.recoilMod], ['6M', 'SA/BF', '20(c)', 1]);
+  t.eq('…its mods are installed as integral, tagged for FCU', built.item.system.installed.map(m => [m.flags.The2ndChumming3e.integral, m.flags.The2ndChumming3e.gunsmith.key]), [[true, 'laserSight'], [true, 'silencer']]);
+  t.ok('…laser sight flag set, FCU is the frame\'s base', built.item.system.laserSight === true && built.item.system.fcu === 1.5);
+  t.is('…and Availability / Street Index are left for the GM', built.item.system.availability + built.item.system.streetIndex, '');
+  t.is('a taser frame builds Stun damage', Gunsmithing.buildItem({ frame: 'taser' }).item.system.damage, '10S');
 }

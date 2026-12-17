@@ -5993,6 +5993,7 @@ _prepareCharacter(sys, attr) {
     streetPermit:       ['SR3EStreet', 'permitRolled'],     // TODO 374 — Etiquette vs Availability +2, p.274
     streetFence:        ['SR3EStreet', 'fenceRolled'],      // TODO 374 — finding a fence, pp.237-238
     modRemoval:        ['SR3EItemMods', 'removalRolled'],
+    modInstall:        ['SR3EItemMods', 'installRolled'],    // TODO 360 — a gunsmith installs an unlisted modification, CC p.79
     programWritten:    ['SR3EDeckDesigner', 'programWritten'],   // TODO 323 — Programming vs rating, MDF p.37 / Matrix p.79        // TODO 277 — a gunsmith takes a gas vent off, CC p.79-81
     tarPit:            ['SR3ETarIC', 'pitTested'],               // TODO 372 — SR3 p.229-230
     orthoProbe:        ['SR3EOrthoIC', 'onProbe'],               // TODO 404 — the Probe Test, SR3 p.228

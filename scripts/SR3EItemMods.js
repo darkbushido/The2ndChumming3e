@@ -20,6 +20,7 @@ import { CyberCapacity } from './data/cyber-capacity.mjs';
 import { IntegralMods } from './data/integral-mods.mjs';
 import { WeaponAccessories } from './data/weapon-accessories.mjs';
 import { ModRemoval, CONTACT_RATES, REPAIR } from './data/mod-removal.mjs';
+import { Gunsmithing } from './data/gunsmithing.mjs';
 import { WeaponDamage } from './data/weapon-damage.mjs';
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
 
@@ -44,7 +45,8 @@ export const SR3EItemMods = {
     const graded = i => game.sr3e.SR3EActor.gradedEssenceCost(game.sr3e.SR3EActor.baseEssenceCost(i), i.system?.grade);
     for (const w of [...ItemMods.warnings(host, source), ...ArmorMods.installWarnings(host, source.toObject()),
       ...CyberCapacity.installWarnings(host, source.toObject(), graded),
-      ...(host.type === 'firearm' ? WeaponAccessories.installWarnings(host, source.toObject()) : [])]) ui.notifications.warn(w);
+      ...(host.type === 'firearm' ? WeaponAccessories.installWarnings(host, source.toObject()) : []),
+      ...(host.type === 'firearm' ? Gunsmithing.installWarnings(host.toObject(), source.toObject()) : [])]) ui.notifications.warn(w);
     const data = source.toObject();
     // An internal smartgun added after manufacture is priced from the gun (mods ruling Q10) — only while its own cost is blank.
     const smartCost = host.type === 'firearm' ? WeaponAccessories.internalSmartgunCost(host, data) : null;
@@ -52,8 +54,16 @@ export const SR3EItemMods = {
       data.system.cost = smartCost;
       ui.notifications.info(`${data.name}: ${smartCost.toLocaleString()}¥ — ${/(?:2|ii)\b/i.test(data.name) ? '150' : '100'}% of ${host.name}'s price (SR3 p.281, M&M p.32).`);
     }
+    // A modification the book lists but no item prices: DP × 8, no Street Index (CC p.80; TODO 360). A listed item, and an internal
+    // smartgun (priced from the gun above), keep their own price.
+    const unlisted = host.type === 'firearm' && smartCost === null ? Gunsmithing.unlistedPrice(host.toObject(), data) : null;
+    if (unlisted) {
+      data.system.cost = unlisted.nuyen;
+      ui.notifications.info(`${data.name}: no listed price — ${unlisted.dp} DP × 8 = ${unlisted.nuyen.toLocaleString()}¥ (CC p.80).`);
+    }
     const installed = ItemMods.install(ItemMods.installed(host), data, newId);
     await host.update({ 'system.installed': installed });
+    if (unlisted) SR3EItemMods.offerInstallTest(host, data).catch(err => console.error('SR3E | install test', err));
     // Moved, not copied, when it came from the host's own actor — the scope is in the gun now, not in the bag too.
     // `sr3eModMove`: an implant moved into a limb never left the body — no Essence hole (sr3e.js's deleteItem hook).
     if (host.parent && source.parent === host.parent && source.id !== host.id) await source.delete({ sr3eModMove: true });
@@ -158,6 +168,90 @@ export const SR3EItemMods = {
     return smith.rollPool(choice.dice, choice.tn, `🔧 ${smith.name} takes ${mod.name} off ${host.name}`, {
       followUp: { kind: 'modRemoval', ctx: { hostUuid: host.uuid, modId, modName: mod.name, hostName: host.name, smithName: smith.name,
         tn: choice.tn, baseHours: choice.baseHours, rate: choice.rate } },
+    });
+  },
+
+  /* ── Putting a modification in: the install test · TODO 360 (CC pp.79-80) ──────────────────────────────── */
+
+  /**
+   * Offered after an unlisted modification goes in (never forced): a Build/Repair test against the modification's TN, the base
+   * time ÷ successes, labour by the hour. Two skills listed means two tests (CC p.80). Nothing is deducted.
+   */
+  async offerInstallTest(host, mod) {
+    const test = Gunsmithing.installTest(mod, ModRemoval.skillFor(host));
+    if (!test) return null;
+    const esc = v => foundry.utils.escapeHTML(String(v ?? ''));
+    const smiths = game.sr3e.sceneFirst(game.actors.filter(a => (a.type === 'character' || a.type === 'npc') && game.sr3e.isLiveActor(a)));
+    const own = host.parent && smiths.includes(host.parent) ? host.parent : smiths[0];
+    const dice = (actor, skill) => Number(actor?.items?.find(i => i.type === 'skill' && i.name === skill)?.system?.rating) || 0;
+    const isPC = actor => game.sr3e.SR3EQuery.isPlayerCharacter(actor);
+    const rateFor = actor => (isPC(actor) ? 0 : CONTACT_RATES[1]);
+    let choice = null;
+    const wire = (_app, el) => {
+      const q = s => el.querySelector(s);
+      const refill = () => {
+        const a = smiths.find(x => actorRef(x) === q('#gi-smith').value);
+        test.skills.forEach((sk, i) => { q(`#gi-dice-${i}`).value = String(dice(a, sk)); });
+        q('#gi-rate').value = String(rateFor(a));
+      };
+      q('#gi-smith')?.addEventListener('change', refill);
+      q('#gi-level')?.addEventListener('change', () => { q('#gi-rate').value = String(CONTACT_RATES[q('#gi-level').value] ?? 0); });
+    };
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `Install ${mod.name} in ${host.name}` },
+      content: `<div style="display:flex;flex-direction:column;gap:6px;padding:4px">
+        <p style="margin:0;font-size:11px">${esc(test.name)} is in the record. The installation is a Build/Repair test (CC p.79): base time ÷ successes${test.skills.length > 1 ? '; two skills are listed, so <strong>two tests</strong>' : ''}.
+          Tools: ${esc(test.tools)}. A gunsmith contact charges 100 / 50 / 25¥ an hour at Level 1 / 2 / 3; a player character, nothing. Skip it if the table handles this its own way.</p>
+        <label>Gunsmith <select id="gi-smith">${smiths.map(a => `<option value="${esc(actorRef(a))}"${a === own ? ' selected' : ''}>${esc(a.name)}${isPC(a) ? '' : ' (NPC)'}</option>`).join('')}</select></label>
+        ${test.skills.map((sk, i) => `<label>${esc(sk)} dice <input id="gi-dice-${i}" type="number" min="0" value="${dice(own, sk)}" style="width:56px"/></label>`).join('')}
+        <label>Target number <input id="gi-tn" type="number" min="2" value="${test.tn}" style="width:56px"/></label>
+        <label>Base time (hours) <input id="gi-hours" type="number" min="0" step="0.5" value="${test.baseHours}" style="width:64px"/></label>
+        <label>Labour ¥ / hour <input id="gi-rate" type="number" min="0" value="${rateFor(own)}" style="width:72px"/>
+          contact Level <select id="gi-level"><option value="">—</option>${Object.keys(CONTACT_RATES).map(l => `<option value="${l}">${l}</option>`).join('')}</select></label>
+      </div>`,
+      buttons: [
+        { label: '🎲 Roll the install test', action: 'roll', default: true, callback: (_e, _b, dlg) => {
+          const q = s => dlg.element.querySelector(s);
+          choice = { smith: q('#gi-smith').value, dice: test.skills.map((_, i) => Math.max(0, parseInt(q(`#gi-dice-${i}`).value) || 0)),
+            tn: Math.max(2, parseInt(q('#gi-tn').value) || test.tn), baseHours: Math.max(0, Number(q('#gi-hours').value) || test.baseHours),
+            rate: Math.max(0, Number(q('#gi-rate').value) || 0) };
+        } },
+        { label: 'Not now', action: 'cancel' },
+      ],
+      render: (_event, dialog) => wire(dialog, dialog.element),
+    });
+    if (!choice) return null;
+    const smith = actorFrom(choice.smith);
+    if (!smith) { ui.notifications.warn('Pick the gunsmith.'); return null; }
+    const ctx = { hostName: host.name, modName: mod.name, smithRef: choice.smith, smithName: smith.name, tn: choice.tn, baseHours: choice.baseHours,
+      rate: choice.rate, skills: test.skills, dice: choice.dice, step: 0, results: [] };
+    return smith.rollPool(choice.dice[0], choice.tn, `🔧 ${smith.name} installs ${mod.name} in ${host.name} (${test.skills[0]})`,
+      { followUp: { kind: 'modInstall', ctx } });
+  },
+
+  /** FOLLOW_UPS.modInstall — after the last 💥: the next skill's test, or the card (time = base ÷ the fewest successes). */
+  async installRolled(ctx, res) {
+    const esc = v => foundry.utils.escapeHTML(String(v ?? ''));
+    const results = [...(ctx.results ?? []), res?.successes ?? 0];
+    const step = (ctx.step ?? 0) + 1;
+    if (step < ctx.skills.length) {
+      const smith = actorFrom(ctx.smithRef);
+      if (smith) {
+        return smith.rollPool(ctx.dice[step], ctx.tn, `🔧 ${ctx.smithName} installs ${ctx.modName} in ${ctx.hostName} (${ctx.skills[step]})`,
+          { followUp: { kind: 'modInstall', ctx: { ...ctx, step, results } } });
+      }
+    }
+    const s = Math.min(...results);
+    const hours = ModRemoval.hours(ctx.baseHours, s);
+    const cost = ModRemoval.labour(ctx.rate, hours);
+    await ChatMessage.create({
+      speaker: { alias: ctx.smithName },
+      content: `<div class="sr-roll-card">
+        <div class="sr-roll-header">🔧 ${esc(ctx.smithName)} — ${esc(ctx.modName)} into ${esc(ctx.hostName)}</div>
+        <div class="sr-staging-result">${results.map((r, i) => `${esc(ctx.skills[i])}: ${r}`).join(' · ')} success${s === 1 ? '' : 'es'} against TN ${ctx.tn}. ${s > 0
+          ? `✅ <strong>Installed.</strong>` : '❌ <strong>No successes</strong> — the base time was spent and it did not take; the GM decides what is lost (the book prints no failure).'}</div>
+        <div style="font-size:11px;color:var(--sr-muted)">Time ${hours} h (base ${ctx.baseHours} h${s > 0 ? ` ÷ ${s}` : ''}) · labour ${cost ? `${cost.toLocaleString()}¥ (${ctx.rate}¥/h)` : 'none'} — not deducted (CC p.79)</div>
+      </div>`,
     });
   },
 

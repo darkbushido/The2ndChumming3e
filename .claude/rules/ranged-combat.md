@@ -1,5 +1,8 @@
 ---
 paths:
+  - "scripts/data/gunsmithing.mjs"
+  - "tests/gunsmithing.test.mjs"
+  - "tests/gunsmithing-play.test.mjs"
   - "scripts/SR3ECombatModifiers.js"
   - "scripts/data/shotgun.mjs"
   - "scripts/data/ammo-stock.mjs"
@@ -453,3 +456,24 @@ however the Region ends.
   named VII (older world) is noted on the card; no migration.
 - **Flash-Pak**: GM-only `.sr-flash-btn` tick list → `postFlashCard` (+4, +2 with flare compensation, +2 strobe). Both new
   owed buttons are in `STEP_BUTTONS`.
+
+### Gunsmithing — designing a gun and customising one  · *CC pp.74-84* — TODOs 279, 360
+Pure rules in `scripts/data/gunsmithing.mjs` (`Gunsmithing`); tests `tests/gunsmithing.test.mjs` (rules, incl. the CC p.78 Thunderer
+worked example as a fixture) and `tests/gunsmithing-play.test.mjs` (designer, sheet, install glue).
+- **Two prices.** A DESIGN is total DPV × 5 (CC p.78; Availability and Street Index are the GM's). A mod put into an existing gun is
+  DP × 8, no Street Index (CC p.80); a mod that is a listed accessory keeps its own price and Availability (CC p.79).
+- **FCU** (CC pp.74, 80). A gun's base is its `system.fcu` field, else its category's frame (`FRAME_OF_CATEGORY`; a medium pistol or
+  carbine has no twin, so the sheet asks). `Gunsmithing.gunFcu` reads each installed mod by name or by `flags.The2ndChumming3e.gunsmith`;
+  a "(r)" mod counts only when permanently built in (`gunsmith.permanent`); an integral mod is the gun as printed and is skipped.
+  ⚠ Using **all** of it is allowed — the Thunderer "used up all 2.5" and then added a foregrip; the rule (`fcuOverrun`) is used > base.
+  The gun's sheet and the actor-sheet chip show used / left; over is a warning, never a refusal.
+- **Installing** (`SR3EItemMods.install`): `Gunsmithing.installWarnings` (FCU left, frame lists, the kit's +1 TN on a sawed-off barrel);
+  an item with no price that the table lists is priced DP × 8 (`unlistedPrice`) — never over the internal smartgun, which a stock gun
+  prices from the gun itself (mods ruling Q10, SR3 p.281; CC's DPV figure is the design price). Then the **install test** is offered
+  (`offerInstallTest` → `modInstall` follow-up → `installRolled`): B/R skill vs the table's TN, base hours ÷ successes (CC p.79),
+  two skills = two tests (CC p.80), contact rates 100/50/25¥. Nothing is deducted; a failure's loss is the GM's (the book prints none).
+- **Designer** (`GearDesign.normaliseFrame` / `assembleFrame`, `WeaponDesignerView.frameHtml`): a link carries frame, options and mods
+  as keys only; `Gunsmithing.buildItem` makes the firearm (built-in mods installed as `integral` + `gunsmith`-tagged, price DPV × 5).
+  Full-Auto and the Sawed-Off Barrel cannot be built into a design (CC p.78) — warned. The gas vent's removal test reads
+  `MODIFICATIONS.gasVent` (one source).
+- Checked against the page images (CC p.83): Sawed-Off weight **+1 is as printed**; shock pads 2.5 kg, hip pads 2 kg.

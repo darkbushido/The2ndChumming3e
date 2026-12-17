@@ -21,7 +21,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` 3921aeb491b5
+- `ranged-combat.md` 629a712beec4
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` 1dfbf1672a7b
 
@@ -178,6 +178,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Damage to a weapon — TODO 367** — SR3 p.114, SR3 p.119, SR3 p.124-125, CC p.86, SR3 p.124, SR3 p.125 — scripts/data/weapon-damage.mjs, scripts/SR3EWeaponDamage.js
 - **Rockets and missiles — TODO 233** — SR3 p.111, SR3 p.120, SR3 p.149, SR3 p.280-281, ? p.116, ? p.280, CC p.27-28, SOTA2 p.34 — scripts/data/rocket.mjs, tools/build-core-grenades.mjs
 - **Clouds — smoke, gas, flash — TODO 164** — SR3 p.283, SR3 p.250, SR3 p.112 — scripts/data/area-effect.mjs, scripts/data/area-shape.mjs
+- **Gunsmithing — designing a gun and customising one — TODOs 279, 360** — CC p.74-84, CC p.78, CC p.80, CC p.79, CC p.74, SR3 p.281, CC p.83 — scripts/data/gunsmithing.mjs, tests/gunsmithing.test.mjs, tests/gunsmithing-play.test.mjs
 
 ## release-and-process
 - **Verifying a build — npm run preflight** — *(no citation: not audited)* — tests/preflight.test.mjs, bump-version.mjs, system.json, release-notes.mjs

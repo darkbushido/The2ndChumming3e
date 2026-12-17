@@ -139,7 +139,7 @@ export async function run(t) {
     /Hooks\.on\('createItem', \(item, options\) => \{ if \(!options\?\.sr3eModMove\) _ratchetEssenceOnInstall\(item\); \}\);/.test(read('scripts/sr3e.js'))
     && /Hooks\.on\('deleteItem', \(item, options\) => \{ if \(!options\?\.sr3eModMove\) _recordEssenceHoleOnRemoval\(item\); \}\);/.test(read('scripts/sr3e.js')));
   t.ok('install warns, never refuses: warnings go to notifications and the install goes ahead',
-    /for \(const w of \[\.\.\.ItemMods\.warnings\(host, source\), \.\.\.ArmorMods\.installWarnings\(host, source\.toObject\(\)\),\s*\.\.\.CyberCapacity\.installWarnings\(host, source\.toObject\(\), graded\),\s*\.\.\.\(host\.type === 'firearm' \? WeaponAccessories\.installWarnings\(host, source\.toObject\(\)\) : \[\]\)\]\) ui\.notifications\.warn\(w\);\s*const data = source\.toObject\(\);[\s\S]{0,700}?const installed = ItemMods\.install\(ItemMods\.installed\(host\), data, newId\)/.test(glue));
+    /for \(const w of \[\.\.\.ItemMods\.warnings\(host, source\), \.\.\.ArmorMods\.installWarnings\(host, source\.toObject\(\)\),\s*\.\.\.CyberCapacity\.installWarnings\(host, source\.toObject\(\), graded\),\s*\.\.\.\(host\.type === 'firearm' \? WeaponAccessories\.installWarnings\(host, source\.toObject\(\)\) : \[\]\),\s*\.\.\.\(host\.type === 'firearm' \? Gunsmithing\.installWarnings\(host\.toObject\(\), source\.toObject\(\)\) : \[\]\)\]\) ui\.notifications\.warn\(w\);\s*const data = source\.toObject\(\);[\s\S]{0,1600}?const installed = ItemMods\.install\(ItemMods\.installed\(host\), data, newId\)/.test(glue));
 
   const sheet = read('scripts/sheets/SR3EItemSheet.js');
   t.ok('the item sheet sends a temporary mod\'s form to its own update, not core\'s submit',

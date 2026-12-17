@@ -84,7 +84,7 @@ if (fromHash) {
       armor.step = r.design.base ? 3 : 1;
     } else {
       weapon.design = { ...r.design, system: cat.system };
-      weapon.step = r.design.base ? 4 : 1;
+      weapon.step = r.design.base ? 4 : 1;   // a frame design has one page
     }
   } catch { loadWarnings.push('The link could not be read — starting a new design.'); }
 }
@@ -114,7 +114,7 @@ document.querySelectorAll('[data-kind]').forEach(b => b.classList.toggle('active
     const el = $('#weapon-root .vd-wizard');
     el.innerHTML = WeaponDesignerView.html(weapon);
     WeaponDesignerView.wire(el, weapon, { render });
-    design.claimed = { cost: r.totals.cost, rc: r.totals.rc };
+    design.claimed = { cost: r.totals.cost, rc: r.totals.rc, ...(r.totals.dp != null ? { dp: r.totals.dp } : {}) };
     link = design;
   } else if (kind === 'deck' || kind === 'program') {
     const st = kind === 'deck' ? deck : program;
