@@ -8747,6 +8747,17 @@ Modifiers Table. The tool offers both and picks neither — the maintainer choos
 
 **Ruled 2026-10-17 by the maintainer:** a search uses the **full** Concealability plus the Physical Search Modifiers Table (SR3 p.237, table p.236); p.270's "half the Concealability" is not used and the mode is removed from the tool (`SEARCH_HALF` gone; two modes, noticing and searching). Noticing stays the whole number (p.45, p.231). Code note: `scripts/data/concealment.mjs`.
 
+## 196. ✅ Healing takes time — record the result, apply it when the time has passed — **requested 2026-09-27** — done e1c1635f
+
+**Group:** 📕 Rules not implemented · **Systems:** drugs-healing
+
+Today guided healing (`SR3EHealing`) can be done all at once: the
+roll gives a healing time and the wound can be lowered straight away. Handy, but the GM needs a way
+to say *"this is the result, and it lands when that much time has gone by"* — the heal is pending
+until time passes. Pairs with [#190](#190) (a month going by). This is a feature, so it goes on a branch.
+
+**Done (e1c1635f):** every timed healing result offers ⏳ Record (lands via the 📅 calendar) and ✔ Apply now in either mode; `data/healing-time.mjs`. TESTING §193.
+
 ## 197. ✅ Ledger entries appear on other characters — **reported 2026-09-27** · fixed `1726af72`
 
 The real cause of the report in [#193](#193): Buzzz and Velvet carried every one of each
@@ -9243,6 +9254,23 @@ Rules check `rules/drones.md`: 46 units not implemented.
   GM types the TN.
 - **Gear**: rigger adaptation as a requirement (SR3 p.306) and the core Remote Control ECCM (Rating × 7,500 /
   15,000 / 35,000¥, Rating 10 500,000¥ — SR3 p.306; only M&M's cranial ECCM ships).
+
+## 232. ✅ The Karma award table — **found in the 0.7.0 rules check, 2026-10-18** — done e1c1635f
+
+**Group:** 📕 Rules not implemented · **Systems:** karma
+
+**SR3 p.244:** team Karma (survival, success, danger) and individual awards (good roleplaying, guts, smarts,
+motivation, right place / right time, surprise, humour and drama), with the 12-point ceiling for one run. Today the
+GM types a number into Award Karma / Session Rewards (rules check `rules/karma.md#13-22`). Wanted: the table as
+tick-boxes that total a suggestion the GM can edit. Also not modelled from the same page: Good Karma is spent
+**between adventures** with training time (p.244-245, `#25`), the Open Test Karma re-roll
+(`KarmaPool.openTestRerollCost` exists, nothing calls it, p.246 `#71`), and Karma Pool committed to extended
+actions (p.248, `#74`).
+
+**Done (e1c1635f):** `data/karma-award.mjs` + tick-box table in Award Karma… and Session Rewards (suggests, GM overwrites); Karma Pool on extended actions
+(`karmaPoolCommitments`, refresh warns); the Open Test re-roll (`🎲 Open Test`, `OpenTest.rerollLowest`); a Good Karma between-adventures note beside the
+existing Training test. ⚠ The core book prints NO amounts for team Karma (survival / success / danger), so those three are the GM's typed numbers.
+**Maintainer's rulings, 2026-12-17:** team Karma stays as typed numbers; the batch price (1 / 3 / 6) for the Open Test re-roll is right; the 🍀 re-roll goes on EVERY Open Test — added to the adept Centering Open Test and the Chase Scene Driver Points (one shared card and button, `SR3EOpenTest.karmaHtml`). TESTING §194.
 
 ## 233. ✅ Rockets and missiles — **found in the 0.7.0 rules check, 2026-10-18** — closed by e2d3df3e (the pack is built; TESTING §127, §181)
 

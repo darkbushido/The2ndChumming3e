@@ -575,7 +575,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
    */
 
   /** Post one wave of a Driver Points roll; when nothing is left to explode, record the result. */
-  async _postDriverPointsWave({ pid, dice, wave = 0, header }) {
+  async _postDriverPointsWave({ pid, dice, wave = 0, header, rerolls = 0 }) {
     const p       = this._participants.find(x => x.id === pid);
     const driver  = actorFrom(p?.driverActorId);
     const pending = openTestPending(dice);
@@ -598,7 +598,8 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
          </div>`
       : `<div class="sr-roll-result" style="margin-top:8px;">
            Driver Points: <strong style="color:#3a9fd6;font-size:16px;">${highest}</strong>
-         </div>`;
+         </div>
+         ${game.sr3e?.SR3EOpenTest?.karmaHtml(driver, { kind: 'chase', pid, label: 'Driver Points', totals: dice.map(d => d.total), rerolls }, dice.length) ?? ''}`;
 
     await ChatMessage.create({
       content: `
@@ -615,6 +616,15 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
     p.driverPoints = highest;
     this._refreshScores(p);
     this.render(); // full re-render to update driver points row
+  }
+
+  /** 🍀 A Karma Pool re-roll of the Driver Points (SR3 p.246, TODO 232) — the new result is recorded on this chase. */
+  static async postKarmaReroll({ pid, totals, rerolls }) {
+    const chase = SR3EVehicleChase.instance;
+    if (!chase?.rendered) { ui.notifications.warn('Open the Chase Scene to finish this roll.'); return false; }
+    const dice = totals.map(t => ({ faces: [t], total: t, pending: false }));
+    await chase._postDriverPointsWave({ pid, dice, rerolls,
+      header: `<div style="font-size:11px;color:#7880a0;margin-bottom:6px;">🍀 Karma Pool re-roll ${rerolls}</div>` });
   }
 
   /** 💥 on a Driver Points card — this client's chase window rolls the next wave. */

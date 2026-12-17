@@ -11,11 +11,11 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `combat-resolution.md` 6ed3de9f0828
 - `data-model.md` de93bff7c4f2
 - `dice-and-defaulting.md` a75e4d4a2759
-- `drugs-and-healing.md` 442627285d0e
+- `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` 98c7c28e7c68
 - `initiative-and-vehicles.md` 680edb351e2a
-- `karma-and-economy.md` ceb28f3450cf
+- `karma-and-economy.md` f22262f5130a
 - `magic.md` 03030b292158
 - `matrix.md` ee7347a2db5b
 - `melee-combat.md` 73eba60f8bfb
@@ -61,7 +61,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 ## drugs-and-healing
 - **Drugs — TODO 124** — MM p.105-110, MM p.108, MM p.109, MM p.109-110, MM p.110, MM p.119, SR3 p.169, MM p.122, MM p.107, MM p.106 — scripts/data/drug-rules.mjs, scripts/SR3EDrugs.js, tests/drug-wiring.test.mjs, tools/fix-mm-drugs.mjs, rawdata/MM-Drugs.json
-- **Guided healing — TODO 115** — SR3 p.125-129, MM p.95, SR3 p.39, SR3 p.129, SR3 p.194, SR3 p.170, MM p.136, SR3 p.97, SR3 p.304 — scripts/SR3EHealing.js, scripts/data/patient-order.mjs, sr3e.js
+- **Guided healing — TODO 115** — SR3 p.125-129, MM p.95, SR3 p.39, SR3 p.129, SR3 p.194, SR3 p.170, MM p.136, SR3 p.97, SR3 p.304 — scripts/SR3EHealing.js, scripts/data/patient-order.mjs, data/healing-time.mjs, sr3e.js
 
 ## electronic-warfare
 
@@ -93,7 +93,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 ## karma-and-economy
 - **Karma & advancement (the section opens on SR3 p.242; SR3 p.243 is art)** — SR3 p.242-246, SR3 p.242, SR3 p.243, SR3 p.246, SR3 p.168, SR3 p.248 — data/token-link.mjs, data/gm-only-fields.mjs
-- **The Karma Pool in play — TODO 216 and the audit of 2026-10-11** — SR3 p.246-248, SR3 p.248, SR3 p.246, SR3 p.168, SR3 p.180-181, SR3 p.190, SR3 p.84, MITS p.58, MITS p.65, MITS p.77-78, MITS p.71, MITS p.45, MITS p.100, MITS p.98, MITS p.104, MITS p.110-112, MITS p.116, SR3 p.245, SR3 p.244, SR3 p.57 — scripts/data/karma-uses.mjs, data/hand-of-god.mjs, tests/karma-uses.test.mjs, data/spirit-karma.mjs, tests/karma.test.mjs, tests/e2e/karma.spec.mjs, sr3e.js, data/skill-rules.mjs
+- **The Karma Pool in play — TODO 216 and the audit of 2026-10-11** — SR3 p.246-248, SR3 p.248, SR3 p.242, SR3 p.244, SR3 p.246, SR3 p.244-245, SR3 p.168, SR3 p.180-181, SR3 p.190, SR3 p.84, MITS p.58, MITS p.65, MITS p.77-78, MITS p.71, MITS p.45, MITS p.100, MITS p.98, MITS p.104, MITS p.110-112, MITS p.116, SR3 p.245, SR3 p.57 — scripts/data/karma-uses.mjs, data/hand-of-god.mjs, data/karma-award.mjs, tests/karma-uses.test.mjs, data/spirit-karma.mjs, tests/karma.test.mjs, tests/e2e/karma.spec.mjs, sr3e.js, data/skill-rules.mjs
 - **The ledger  · TODO 79** — *(no citation: not audited)* — scripts/data/ledger.mjs, tests/ledger.test.mjs
 - **± Funds and giving money  · TODO 192** — *(no citation: not audited)* — scripts/data/funds.mjs
 - **Buying gear — TODO 82** — SR3 p.272-273, SR3 p.272, SR3 p.273, SR3 p.281, SR3 p.129, SR3 p.239-240, SR3 p.303, SR3 p.304, SR3 p.240, SR3 p.239 — scripts/data/purchasing.mjs, scripts/SR3EPurchase.js, scripts/data/gear-search.mjs, data/legality.mjs, data/legality-table.mjs, tools/fill-legality.mjs, tools/build-default-gear.mjs, scripts/data/cart.mjs, scripts/data/orders.mjs, scripts/SR3EOrders.js, scripts/data/calendar.mjs, scripts/SR3ECalendar.js, scripts/data/upkeep.mjs, scripts/SR3EUpkeep.js, scripts/data/credsticks.mjs, tests/purchasing.test.mjs

@@ -87,6 +87,9 @@ import { SR3EActionLedger } from './SR3EActionLedger.js';
 import { SR3EDroneNetwork } from './SR3EDroneNetwork.js';
 import { Ledger } from './data/ledger.mjs';
 import { KarmaPool, GoodKarma } from './data/karma-uses.mjs';
+import { KarmaAward } from './data/karma-award.mjs';
+import { SR3EKarmaAward } from './SR3EKarmaAward.js';
+import { SR3EOpenTest } from './SR3EOpenTest.js';
 import { SR3EPurchase } from './SR3EPurchase.js';
 import { SR3EStreet } from './SR3EStreet.js';
 import { SR3EModdedBuy } from './SR3EModdedBuy.js';
@@ -183,7 +186,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest };
   game.sr3e.SR3ESpiritKarma = SR3ESpiritKarma;   // TODO 219 — own line, so other branches' additions do not conflict
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EOrthoIC = SR3EOrthoIC;   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
@@ -926,26 +929,33 @@ async function _openSessionRewardDialog() {
       <input type="checkbox" data-actor-id="${a.id}"/>
       <span>${a.name}</span>
       <span style="color:var(--sr-muted);font-size:11px">(${game.sr3e.SR3EActor.hasGoodKarma(a) ? `${a.system.karma ?? 0} karma` : 'no karma — NPC'} | ¥${(a.system.nuyen ?? 0).toLocaleString()})</span>
-    </label>${sac ? `
+    </label>
+    <details class="karma-award-table" style="margin:0 0 4px 26px;font-size:11px" data-ind-for="${a.id}" data-name="${foundry.utils.escapeHTML(a.name)}"><summary>Individual awards <b class="ka-ind-total">+0</b></summary>
+      ${SR3EKarmaAward.individualHtml(a.id)}
+      <label style="display:block"><input type="checkbox" class="ka-dead"/> Did not survive (no team share, p.244)</label></details>${sac ? `
     <label style="display:block;margin:0 0 4px 26px;font-size:11px;cursor:pointer" title="Untick to let them keep the point — that breaks the stricture (MitS p.63).">
       <input type="checkbox" data-sacrifice-id="${a.id}" checked/> Sacrifice −1 (${foundry.utils.escapeHTML(sac.name)})
     </label>` : ''}`;
   }).join('');
 
   let karma = 0, nuyen = 0, gearNotes = '', selectedIds = [], proceed = false, gave = new Set(), kept = new Set();
+  const indiv = {};   // per character: the table's individual Karma (TODO 232)
 
   await foundry.applications.api.DialogV2.wait({
     window: { title: 'Session Rewards' },
     content: `
       <div style="padding:8px 0">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
-          <label>Karma reward:
+          <label>Karma reward (team share, each):
             <input type="number" id="sr-karma-reward" value="0" min="0" style="width:70px;margin-left:6px"/>
           </label>
           <label>Nuyen reward:
             <input type="number" id="sr-nuyen-reward" value="0" min="0" style="width:80px;margin-left:6px"/>
           </label>
         </div>
+        <div style="font-size:11px;color:var(--sr-muted)">The table suggests the team share (SR3 p.242, p.244); the number is yours to overwrite. Individual awards are added per character below.</div>
+        ${SR3EKarmaAward.teamHtml()}
+        <div id="sr-karma-warn"></div>
         <label style="display:block;margin-bottom:12px">Gear / notes (text only):
           <textarea id="sr-gear-notes" rows="2" style="width:100%;margin-top:4px;box-sizing:border-box;resize:vertical;"></textarea>
         </label>
@@ -957,6 +967,23 @@ async function _openSessionRewardDialog() {
     render: (_event, dialog) => {
       const all = dialog.element.querySelector('#sr-reward-all');
       const pcs = [...dialog.element.querySelectorAll('[data-actor-id]')];
+      const share = dialog.element.querySelector('#sr-karma-reward'), warn = dialog.element.querySelector('#sr-karma-warn');
+      const refresh = () => {
+        for (const d of dialog.element.querySelectorAll('[data-ind-for]')) {
+          const ind = SR3EKarmaAward.individualOf(d.querySelector('.ka-ind-box'));
+          d.querySelector('.ka-ind-total').textContent = `+${ind}`;
+        }
+        warn.innerHTML = [...dialog.element.querySelectorAll('[data-ind-for]')].map(d => {
+          const ind = SR3EKarmaAward.individualOf(d.querySelector('.ka-ind-box'));
+          const name = d.dataset.name ?? '';
+          return ind ? SR3EKarmaAward.warnHtml((parseInt(share.value) || 0) + ind).replace('⚠ ', `⚠ ${name}: `) : '';
+        }).join('');
+      };
+      dialog.element.querySelector('.ka-team-box')?.querySelectorAll('.ka-team').forEach(i => i.addEventListener('input', () => {
+        share.value = KarmaAward.team(SR3EKarmaAward.readTeam(dialog.element)); refresh();
+      }));
+      share.addEventListener('input', refresh);
+      for (const d of dialog.element.querySelectorAll('[data-ind-for]')) SR3EKarmaAward.wire(d, refresh);
       all?.addEventListener('change', () => pcs.forEach(cb => { cb.checked = all.checked; }));
       pcs.forEach(cb => cb.addEventListener('change', () => { if (all) all.checked = pcs.every(c => c.checked); }));
     },
@@ -971,6 +998,10 @@ async function _openSessionRewardDialog() {
           nuyen       = Math.max(0, parseInt(dialog.element.querySelector('#sr-nuyen-reward')?.value) || 0);
           gearNotes   = dialog.element.querySelector('#sr-gear-notes')?.value.trim() ?? '';
           selectedIds = [...dialog.element.querySelectorAll('[data-actor-id]:checked')].map(cb => cb.dataset.actorId);
+          for (const d of dialog.element.querySelectorAll('[data-ind-for]')) {
+            const ind = SR3EKarmaAward.individualOf(d.querySelector('.ka-ind-box'));
+            indiv[d.dataset.indFor] = { ind, dead: !!d.querySelector('.ka-dead')?.checked, picks: SR3EKarmaAward.readPicks(d.querySelector('.ka-ind-box')).picks };
+          }
           gave = new Set([...dialog.element.querySelectorAll('[data-sacrifice-id]:checked')].map(cb => cb.dataset.sacrificeId));
           kept = new Set([...dialog.element.querySelectorAll('[data-sacrifice-id]:not(:checked)')].map(cb => cb.dataset.sacrificeId));
         },
@@ -997,13 +1028,16 @@ async function _openSessionRewardDialog() {
   /* ⚠ A player-owned NPC is listed (it can take nuyen) but has no karma fields (TODO 83): the data
    * model dropped the write and the card named it among those awarded (Karma audit, 2026-10-25). */
   const noKarma = [];
+  // TODO 232: the team share (not for one who did not survive, p.244) plus that character's individual awards.
+  const karmaFor = a => (indiv[a.id]?.dead ? 0 : karma) + (indiv[a.id]?.ind ?? 0);
   for (const actor of targets) {
     const updates = {};
-    if (karma && !game.sr3e.SR3EActor.hasGoodKarma(actor)) noKarma.push(actor.name);
-    else if (karma) {
-      const award = gave.has(actor.id) ? MagicGroups.sacrificed(karma) : karma;
+    const mine = karmaFor(actor);
+    if (mine && !game.sr3e.SR3EActor.hasGoodKarma(actor)) noKarma.push(actor.name);
+    else if (mine) {
+      const award = gave.has(actor.id) ? MagicGroups.sacrificed(mine) : mine;
       const sac = kept.has(actor.id) ? MagicGroups.sacrificeGroup(groups, actorRef(actor)) : null;
-      if (sac) await recordBreach(actor, sac.id, 'sacrifice', `kept the Karma from a ${karma}-point award`);
+      if (sac) await recordBreach(actor, sac.id, 'sacrifice', `kept the Karma from a ${mine}-point award`);
       const r = game.sr3e.SR3EActor.karmaAward(actor.system.totalKarma ?? 0, award, actor.system.metatype);
       updates['system.karma']      = (actor.system.karma ?? 0) + r.goodKarma;
       updates['system.totalKarma'] = r.newTotal;
@@ -1024,13 +1058,16 @@ async function _openSessionRewardDialog() {
    * their Good Karma and the difference is otherwise invisible on the card. */
   const lines = targets.map(a => {
     const sp = split.find(x => x.actor === a);
-    const sacNote = sp && sp.award < karma ? ' (Sacrifice −1)' : '';
+    const sacNote = sp && sp.award < karmaFor(a) ? ' (Sacrifice −1)' : '';
+    const why = KarmaAward.describe(indiv[a.id]?.picks ?? {}).join(', ');
+    const own = karmaFor(a) !== karma || why ? ` — ${karmaFor(a)} Karma${indiv[a.id]?.dead ? ' (no team share)' : ''}${why ? `: ${why}` : ''}` : '';
     return sp && sp.poolGained
-      ? `<li>${a.name} — ${sp.goodKarma} Good Karma, +${sp.poolGained} Karma Pool${sacNote}</li>`
-      : `<li>${a.name}${sacNote}</li>`;
+      ? `<li>${a.name}${own} — ${sp.goodKarma} Good Karma, +${sp.poolGained} Karma Pool${sacNote}</li>`
+      : `<li>${a.name}${own}${sacNote}</li>`;
   }).join('');
-  const karmaLine = karma
-    ? `<div><strong>Karma:</strong> +${karma}
+  const anyKarma = karma || Object.values(indiv).some(i => i.ind);
+  const karmaLine = anyKarma
+    ? `<div><strong>Karma:</strong> ${karma ? `+${karma} team share` : 'individual awards'}
          <span style="font-size:11px;color:var(--sr-muted)">to Good Karma, less any twentieth
          point (tenth for humans) that goes to the Karma Pool instead — SR3 p.242</span></div>`
     : '';
@@ -4262,6 +4299,19 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
         if (!_claimBtn(btn, mid, key, i)) return;
         await run(JSON.parse(btn.dataset.payload));
       });
+    });
+  });
+
+  // 🍀 Re-roll an Open Test's lowest dice with Karma Pool (SR3 p.246, TODO 232) — only the roller's player (or the GM).
+  html.querySelectorAll('.sr-opentest-reroll-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'otreroll', i)) return;
+    const p = _payload(btn);
+    if (!_isDecider(p)) return _denyBtn(btn, 'Only this character\'s player (or the GM) spends their Karma Pool.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'otreroll', i)) return;
+      await SR3EOpenTest.reroll(JSON.parse(btn.dataset.payload), btn.closest('.sr-roll-card')?.querySelector('.sr-ot-k')?.value);
     });
   });
 

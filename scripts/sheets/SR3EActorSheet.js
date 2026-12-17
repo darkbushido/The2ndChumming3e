@@ -1,4 +1,6 @@
 import { AdeptGeasa } from '../data/adept-geasa.mjs';
+import { KarmaAward } from '../data/karma-award.mjs';
+import { KarmaPool } from '../data/karma-uses.mjs';
 import { Geasa } from '../data/geasa.mjs';
 import { TokenSenses } from '../data/token-senses.mjs';
 import { mismatchedParts } from '../data/street.mjs';
@@ -18,6 +20,7 @@ import { BookPage } from '../data/book-page.mjs';
 import { CyberWeapons } from '../data/cyber-weapons.mjs';
 import { SR3ESpellLearning } from '../SR3ESpellLearning.js';
 import { SR3EFoci } from '../SR3EFoci.js';
+import { SR3EKarmaAward } from '../SR3EKarmaAward.js';
 import { Foci } from '../data/foci.mjs';
 import { SR3EConjuring } from '../SR3EConjuring.js';
 import { GmOnlyFields } from '../data/gm-only-fields.mjs';
@@ -130,6 +133,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         summonSpirit:   SR3EActorSheet._onSummonSpirit,
         resetAllPools:     SR3EActorSheet._onResetAllPools,
         refreshKarmaPool:  SR3EActorSheet._onRefreshKarmaPool,
+        commitKarmaPool:   SR3EActorSheet._onCommitKarmaPool,
+        completeKarmaCommitment: SR3EActorSheet._onCompleteKarmaCommitment,
         undoKarmaSpend:    SR3EActorSheet._onUndoKarmaSpend,
         rollAstralCombat:  SR3EActorSheet._onRollAstralCombat,
         focusAdd:          SR3EActorSheet._onFocusAdd,
@@ -155,6 +160,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         castWard:          SR3EActorSheet._onCastWard,
         rollContested:     SR3EActorSheet._onRollContested,
         rollSuccessTest:   SR3EActorSheet._onRollSuccessTest,
+        rollOpenTest:      SR3EActorSheet._onRollOpenTest,
         concealment:       SR3EActorSheet._onConcealment,
         scanThreats:       SR3EActorSheet._onScanThreats,
         unlinkVehicle:     SR3EActorSheet._onUnlinkVehicle,
@@ -1313,6 +1319,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           0,
           'system.karmaPoolSpent', 'system.karmaPool',   // data-field names: the pool inputs' handler writes them through actor.update
           'Left / size. Spent comes back when the GM refreshes; burned points leave the size for ever (SR3 p.246).') : ''}
+        ${game.sr3e.SR3EActor.hasKarmaPool(this.actor) && (this.actor.isOwner || game.user.isGM) ? `
+          <div class="sr-karma-extended" style="font-size:11px">${KarmaPool.commitments(sys).map(c => `<div>⏳ ${foundry.utils.escapeHTML(c.label || 'Extended action')} — ${c.points} Karma Pool committed (holds the refresh)
+            <button type="button" class="btn-sm" data-action="completeKarmaCommitment" data-id="${c.id}">✔ Done</button></div>`).join('')}
+            <button type="button" class="btn-sm" data-action="commitKarmaPool" title="Allocate Karma Pool to a long task — it does not refresh until the task is done (SR3 p.248)">⏳ Extended action…</button></div>` : ''}
         ${game.user.isGM && (sys.karmaPoolSpent ?? 0) > 0
           ? `<button type="button" class="btn-sm" data-action="refreshKarmaPool" title="Refresh the Karma Pool — the GM's call, roughly once a scene or session (SR3 p.246)">🍀 Refresh</button>`
           : ''}
@@ -1375,6 +1385,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
               style="background:var(--sr-surface);color:var(--sr-text);border:1px solid var(--sr-border)"
               title="Roll any number of dice against a target number — for anything the sheet has no button for. Shift-click to enter successes manually">
         🎲 Success Test
+      </button>
+      <button type="button" class="btn-sm" data-action="rollOpenTest"
+              style="background:var(--sr-surface);color:var(--sr-text);border:1px solid var(--sr-border)"
+              title="An Open Test: the highest die counts, no target number (SR3 p.40) — with a Karma Pool re-roll (p.246)">
+        🎲 Open Test
       </button>
       <button type="button" class="btn-sm" data-action="rollContested"
               style="background:var(--sr-surface);color:var(--sr-text);border:1px solid var(--sr-border)">
@@ -2966,6 +2981,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     return `<div class="tab ${this._activeTab === 'gear' ? 'active' : ''}" data-tab="gear" style="overflow-y:auto">
       ${loadLine}
       ${game.sr3e.SR3EOrders?.onOrderHtml?.(actor) ?? ''}
+      ${game.sr3e.SR3EOrders?.recoveringHtml?.(actor) ?? ''}
       ${SR3EActorSheet.permitsHtml(actor)}
       ${game.sr3e.SR3EUpkeep?.sheetHtml?.(actor) ?? ''}
       <h3 class="section-hdr">Gear</h3>
@@ -4716,6 +4732,28 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     ui.notifications.info(`${actor.name}: undid the award "${entry.reason || 'karma award'}".`);
   }
 
+  /** ⏳ Allocate Karma Pool to an extended action — spell research, enchanting, a Matrix utility (SR3 p.248, TODO 232). */
+  static async _onCommitKarmaPool() {
+    const actor = this.actor;
+    let out = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `⏳ Extended action — ${actor.name}` },
+      content: `<div style="font-size:12px;display:flex;flex-direction:column;gap:6px;padding:6px">
+        <p style="margin:0">The GM may let a character use Karma Pool on a time-consuming action. The points go to the Skill Test <em>when the task begins</em>, and the pool does not refresh until it is done (SR3 p.248). ${KarmaPool.available(actor.system)} left.</p>
+        <label>What <input type="text" id="sr-ext-label" placeholder="spell research, enchanting…" style="width:100%"/></label>
+        <label>Karma Pool points <input type="number" id="sr-ext-points" min="1" value="1" style="width:60px"/></label></div>`,
+      buttons: [
+        { label: 'Commit', action: 'ok', default: true, callback: (_e, _b, d) => { out = { label: d.element.querySelector('#sr-ext-label').value.trim(), points: parseInt(d.element.querySelector('#sr-ext-points').value) || 0 }; } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+    });
+    if (out?.points > 0) await actor.commitKarmaPool(out.label, out.points);
+  }
+
+  static async _onCompleteKarmaCommitment(_ev, target) {
+    await this.actor.completeKarmaCommitment(target.dataset.id);
+  }
+
   /** GM: give back everything spent from the Karma Pool (SR3 p.246). Burned points stay burned. */
   static async _onRefreshKarmaPool(_ev, _target) {
     if (!game.user.isGM) return;
@@ -5868,6 +5906,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
    * ⚠ **Reuses `_promptRollOptions`** in its `custom` mode rather than a third dialog.
    * Open Tests (highest die, no TN) are NOT offered — `rollPool` has no such result mode.
    */
+  static async _onRollOpenTest() { await game.sr3e.SR3EOpenTest.open(this.actor); }
+
   static async _onRollSuccessTest(ev, _target) {
     const actor = this.actor;
     actor.prepareDerivedData();
@@ -6476,11 +6516,25 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const sac = MagicGroups.sacrificeGroup(groupList(), actorRef(actor));
     await foundry.applications.api.DialogV2.wait({
       window: { title: `Award Karma — ${actor.name}` },
+      render: (_event, dlg) => {
+        const root = dlg.element, amount = root.querySelector('#karma-amount'), warn = root.querySelector('#karma-award-warn');
+        const suggest = () => {
+          const total = KarmaAward.total({ team: SR3EKarmaAward.readTeam(root), ...SR3EKarmaAward.readPicks(root.querySelector('.ka-ind-box')) });
+          if (total > 0) amount.value = total;
+          warn.innerHTML = SR3EKarmaAward.warnHtml(parseInt(amount.value) || 0);
+        };
+        SR3EKarmaAward.wire(root, suggest);
+        amount.addEventListener('input', () => { warn.innerHTML = SR3EKarmaAward.warnHtml(parseInt(amount.value) || 0); });
+      },
       content: `
         <div style="padding:8px">
           <label>Karma to award:
             <input type="number" id="karma-amount" value="3" min="1" style="width:60px;margin-left:8px"/>
-          </label>${sac ? `
+          </label>
+          <div style="font-size:11px;color:var(--sr-muted);margin:2px 0">The table below suggests a total (SR3 p.244); the number above is yours to overwrite.</div>
+          ${SR3EKarmaAward.teamHtml()}
+          <fieldset class="karma-award-table" style="margin:6px 0;padding:4px 8px"><legend style="font-size:11px">Individual awards (SR3 p.244)</legend>${SR3EKarmaAward.individualHtml()}</fieldset>
+          <div id="karma-award-warn"></div>${sac ? `
           <label style="display:block;margin-top:8px;font-size:12px" title="Untick to let them keep the point — that breaks the stricture (MitS p.63).">
             <input type="checkbox" id="karma-sacrifice" checked/> Sacrifice −1 (${foundry.utils.escapeHTML(sac.name)})
           </label>` : ''}
@@ -6759,6 +6813,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       content: `
         <div style="max-height:480px;overflow-y:auto;padding:4px 8px">
           <p style="margin:4px 0 8px;color:var(--sr-gold);font-weight:600">Available karma: ${karma}</p>
+          <p style="margin:0 0 8px;font-size:11px;color:var(--sr-muted)">${game.sr3e.GoodKarma.TRAINING_NOTE} Use <em>Training</em> below to roll the test at TN 2 × the rating sought.</p>
           <h4 style="margin:6px 0 4px;color:var(--sr-accent);font-size:12px;text-transform:uppercase;letter-spacing:.05em">Attributes (2 × new rating)</h4>
           <div style="display:flex;flex-direction:column;gap:1px">${attrHtml}</div>
           <h4 style="margin:10px 0 4px;color:var(--sr-accent);font-size:12px;text-transform:uppercase;letter-spacing:.05em">Skills</h4>

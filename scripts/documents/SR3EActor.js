@@ -6882,6 +6882,23 @@ _prepareCharacter(sys, attr) {
     return k;
   }
 
+  /** ⏳ Commit `points` of the pool to an extended action (SR3 p.248, TODO 232). Over-committing warns, never refuses. */
+  async commitKarmaPool(label, points) {
+    const k = Math.max(0, parseInt(points) || 0);
+    if (!k || !SR3EActor.hasKarmaPool(this)) return 0;
+    const r = KarmaPool.commit(this.system, { id: foundry.utils.randomID(), label, points: k });
+    if (r.over) ui.notifications.warn(`${this.name}: ${k} Karma Pool is more than the ${KarmaPool.available(this.system)} left — recorded anyway.`);
+    await this.update({ 'system.karmaPoolSpent': r.update.karmaPoolSpent, 'system.karmaPoolCommitments': r.update.karmaPoolCommitments },
+      { ledgerReason: `Karma Pool committed to ${label || 'an extended action'} (SR3 p.248)` });
+    return k;
+  }
+
+  /** ✔ The extended action is done: the pool may refresh again. */
+  async completeKarmaCommitment(id) {
+    await this.update({ 'system.karmaPoolCommitments': KarmaPool.complete(this.system, id).karmaPoolCommitments },
+      { ledgerReason: 'Extended action completed — Karma Pool free to refresh' });
+  }
+
   /** Burn `n` from the pool — gone for ever (p.246). Returns what was burned. */
   async burnKarmaPool(n, reason = '') {
     const k = Math.max(0, parseInt(n) || 0);
@@ -6895,6 +6912,15 @@ _prepareCharacter(sys, attr) {
   /** The GM's refresh (p.246: "on an abstract basis, determined by the gamemaster"). */
   async refreshKarmaPool(reason = 'Karma Pool refreshed') {
     if (!SR3EActor.hasKarmaPool(this)) return;
+    // ⏳ An extended action holds the pool (SR3 p.248, TODO 232): warn and ask — the GM may still refresh.
+    const hold = KarmaPool.refreshHold(this.system);
+    if (hold.held) {
+      const ok = await foundry.applications.api.DialogV2.confirm({
+        window: { title: `Karma Pool held — ${this.name}` },
+        content: `<p>${foundry.utils.escapeHTML(this.name)}'s Karma Pool does not refresh until the extended action is completed: <strong>${hold.labels.map(foundry.utils.escapeHTML).join(', ')}</strong> (SR3 p.248).</p><p>Refresh anyway?</p>`,
+      });
+      if (!ok) return;
+    }
     await this.update({ 'system.karmaPoolSpent': KarmaPool.refresh().karmaPoolSpent }, { ledgerReason: reason });
   }
 

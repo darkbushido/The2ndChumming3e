@@ -34,11 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**60 open.** 370 done — see [TODO-DONE.md](TODO-DONE.md).
+**58 open.** 372 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[232](#232) The Karma award table<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number) |
+| 📕 Rules not implemented | [209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox<br>[430](#430) Matrix-book IC types the sheet has no type for — data bomb, Pavlov, scout, cerebropathic, psychotropic |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279))<br>[429](#429) 🎨 Walk/run ruler — colour the drag ruler by the token's movement rates |
@@ -50,15 +50,6 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
-
-## 196. Healing takes time — record the result, apply it when the time has passed — **requested 2026-09-27**
-
-**Group:** 📕 Rules not implemented · **Systems:** drugs-healing
-
-Today guided healing (`SR3EHealing`) can be done all at once: the
-roll gives a healing time and the wound can be lowered straight away. Handy, but the GM needs a way
-to say *"this is the result, and it lands when that much time has gone by"* — the heal is pending
-until time passes. Pairs with [#190](TODO-DONE.md#190) (a month going by). This is a feature, so it goes on a branch.
 
 ## 209. Barrier Ratings on map walls, and blasts that open ½-metre holes — **requested 2026-10-11**
 
@@ -101,18 +92,6 @@ The weapon flow has no barrier target at all; the only barrier code is the GM's 
 ammunition rules apply (SR3 p.116): **APDS** halves the Barrier Rating; **explosive / EX-explosive** make the
 attack TN twice the Barrier Rating and the barrier takes damage as at half its rating; **flechette** doubles
 the Barrier Rating.
-
-## 232. The Karma award table — **found in the 0.7.0 rules check, 2026-10-18**
-
-**Group:** 📕 Rules not implemented · **Systems:** karma
-
-**SR3 p.244:** team Karma (survival, success, danger) and individual awards (good roleplaying, guts, smarts,
-motivation, right place / right time, surprise, humour and drama), with the 12-point ceiling for one run. Today the
-GM types a number into Award Karma / Session Rewards (rules check `rules/karma.md#13-22`). Wanted: the table as
-tick-boxes that total a suggestion the GM can edit. Also not modelled from the same page: Good Karma is spent
-**between adventures** with training time (p.244-245, `#25`), the Open Test Karma re-roll
-(`KarmaPool.openTestRerollCost` exists, nothing calls it, p.246 `#71`), and Karma Pool committed to extended
-actions (p.248, `#74`).
 
 ## 239. Shock Glove charges — **found in the 0.7.0 rules check, 2026-10-19**
 

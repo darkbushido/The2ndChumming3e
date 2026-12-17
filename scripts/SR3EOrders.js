@@ -14,6 +14,7 @@ import { Purchasing } from './data/purchasing.mjs';
 import { Cart } from './data/cart.mjs';
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
 import { Calendar } from './data/calendar.mjs';
+import { HealingTime } from './data/healing-time.mjs';
 
 const NS = 'The2ndChumming3e';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -212,6 +213,9 @@ export class SR3EOrders extends foundry.applications.api.ApplicationV2 {
   /** ⏳ Start recovery — from a healing card in session. `op` is the healing op ('lower' | 'eraseStun'). */
   static async startRecovery(patient, { kind, label, time }) {
     const s = patient.system?.wounds ?? {};
+    // TODO 196: a second record on the same track would land the same step twice — warned, never refused.
+    const twice = HealingTime.overlaps(SR3EOrders.state().recoveries, [patient.id, actorRef(patient)], kind);
+    if (twice.length) ui.notifications.warn(`${patient.name} already has ${twice.length} recovery waiting for this — recording another anyway (drop one from 📦 Orders if it is a repeat).`);
     const rec = Calendar.stamp({
       id: foundry.utils.randomID(), patientRef: actorRef(patient), patientName: patient.name, kind,
       label, time: time ?? '', startedOn: today(),
@@ -219,7 +223,7 @@ export class SR3EOrders extends foundry.applications.api.ApplicationV2 {
     }, clock(), time ?? null);
     await game.sr3e.SR3EQuery.asGM('sr3e.orders.recover', { rec });
     return ChatMessage.create({ content: `<div class="sr-roll-card"><div class="sr-roll-result">⏳ ${esc(patient.name)}: ${esc(label)}
-      ${rec.time ? ` — ${esc(rec.time)}` : ''}${rec.dueAt !== null ? `, next roll ${esc(Calendar.format(rec.dueAt))}` : ''}. In session this takes time; the GM marks it ✅ Recovered from 📦 Orders.</div></div>` });
+      ${rec.time ? ` — ${esc(rec.time)}` : ''}${rec.dueAt !== null ? `, next roll ${esc(Calendar.format(rec.dueAt))}` : ''}. It lands when the time has passed — the 📅 calendar offers it then, or the GM marks it ✅ Recovered from 📦 Orders.</div></div>` });
   }
 
   static woundsNow(patient) {
@@ -305,6 +309,16 @@ export class SR3EOrders extends foundry.applications.api.ApplicationV2 {
       <h3>Orders</h3>${orders || '<p style="color:var(--sr-muted)">Nothing on order.</p>'}
       <h3>Recoveries</h3>${recs || '<p style="color:var(--sr-muted)">Nobody is recovering.</p>'}
       ${isGM && (s.orders.length || s.recoveries.length) ? `<p><button type="button" data-ord-act="all">📦 Deliver all / finish all…</button></p>` : ''}`;
+  }
+
+  /** The read-only ⏳ "Recovering" list on a patient's sheet (TODO 196): what was recorded and when it lands. '' when nothing is pending. */
+  static recoveringHtml(actor) {
+    const lines = HealingTime.sheetLines(SR3EOrders.state().recoveries, [actor.id, actorRef(actor)], clock());
+    if (!lines.length) return '';
+    return `<div class="sr-recovering" style="margin:6px 0;padding:4px 6px;border:1px dashed var(--sr-border)">
+      <div style="font-weight:bold">⏳ Recovering</div>
+      ${lines.map(l => `<div style="font-size:12px">${esc(l.label)}${l.landing ? ` · ${esc(l.landing)}` : ''}</div>`).join('')}
+    </div>`;
   }
 
   /** The read-only "On order" list on a buyer's Gear tab. '' when nothing is on order. */

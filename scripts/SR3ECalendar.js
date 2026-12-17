@@ -61,6 +61,7 @@ export class SR3ECalendar {
   /** Core time controls or a calendar module moved the clock: the active GM is offered the same astral list. */
   static async onWorldTime(worldTime, delta) {
     if (SR3ECalendar.moving || !(delta > 0) || !game.user.isGM || game.users.activeGM?.id !== game.user.id) return;
+    await SR3ECalendar.offerDue();   // TODO 196: time moved from core's controls or a calendar module — recoveries, orders and upkeep that came due are offered too
     await game.sr3e?.SR3EAstralDomains?.offerClock?.(worldTime - delta, worldTime);
   }
 

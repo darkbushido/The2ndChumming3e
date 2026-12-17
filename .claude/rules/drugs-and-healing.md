@@ -2,6 +2,8 @@
 paths:
   - "scripts/SR3EDrugs.js"
   - "scripts/SR3EHealing.js"
+  - "scripts/data/healing-time.mjs"
+  - "tests/healing-time.test.mjs"
   - "scripts/data/drug-rules.mjs"
   - "tools/fix-mm-drugs.mjs"
   - "rawdata/MM-Drugs.json"
@@ -65,6 +67,11 @@ until clicked.**
   hostile-disposition NPCs; owned first, then by name. Order only — nobody is dropped, and the roster stays world-wide.
 - **⏱ Time boxes** (`_timeBox`, `_roadHtml`, `recoveryRoad`, `formatTurns`; a Combat Turn is 3 s, SR3 p.39) lead
   every card; the menu shows the Healing Table road.
+- ⚠ **Healing takes time — record it, apply it later** (TODO 196, `data/healing-time.mjs`, `HealingTime`): every timed natural-healing
+  result (stage heal, Stun rest) offers BOTH **⏳ Record — lands in …** (a ⏳ recovery stamped on the world clock, TODO 288/318) and
+  **✔ Apply now (skip the wait)**; the mode (Downtime / In session) only picks which is first. The 📅 calendar offers what came due,
+  ticked — also when core's time controls or a calendar module move the clock (`SR3ECalendar.onWorldTime`). A repeat record on the same
+  track warns; the patient's Gear tab shows ⏳ Recovering (`SR3EOrders.recoveringHtml`). First aid and magic stay instant. Mutants `heal-*`.
 - **`act()` returning `false` = cancelled**: `sr3e.js` hands the one-shot button back.
 - ⚠ **Per-injury record = actor flag `healing`** `{stabilized, magicHealed, timeMultiplier, baseMultiplier}`,
   **cleared whenever Physical reaches 0** (by *Lower* or *Heal these boxes*). `magicHealed` blocks further

@@ -34,6 +34,7 @@ import { SpellTarget } from './data/spell-target.mjs';
 import { PermanentSpell } from './data/permanent-spell.mjs';
 import { actorRef } from './data/actor-ref.mjs';
 import { Orders } from './data/orders.mjs';
+import { HealingTime } from './data/healing-time.mjs';
 
 const LEVEL_NAME = { L: 'Light', M: 'Moderate', S: 'Serious', D: 'Deadly' };
 const NEXT_DOWN  = { D: 'S', S: 'M', M: 'L', L: '' };
@@ -991,10 +992,16 @@ export class SR3EHealing {
     // ⏱ In session (TODO 288), natural healing waits: the apply button becomes ⏳ Start recovery and the GM
     // marks it ✅ Recovered from 📦 Orders. First aid and magic stay instant (pp.129, 194) — they never call this.
     const inSession = game.sr3e.SR3EOrders?.waits?.() ?? false;
-    const timed = (btn, kind, time) => inSession && btn
-      ? { act: 'recover-start', ownerId: btn.ownerId, byId: btn.byId, kind, time,
-          what: btn.label.replace(/^✔\s*/, ''), label: `⏳ Start recovery — ${btn.label.replace(/^✔\s*/, '')} (${time})` }
-      : btn;
+    // TODO 196: BOTH are offered on every timed result — ⏳ record it (it lands when the time has passed) or ✔ apply it
+    // now. The mode only decides which comes first. Returns an array; `_buttons` drops nulls, so spread it into the list.
+    const timed = (btn, kind, time) => {
+      if (!btn) return [];
+      const what = btn.label.replace(/^✔\s*/, '');
+      const L = HealingTime.labels(what, time);
+      const record = { act: 'recover-start', ownerId: btn.ownerId, byId: btn.byId, kind, time, what, label: L.record };
+      const now = { ...btn, label: L.now };
+      return HealingTime.offerOrder(inSession).map(k => (k === 'record' ? record : now));
+    };
     const modeLine = `<span style="font-size:11px;color:var(--sr-muted)">${game.sr3e.SR3EOrders ? esc(Orders.modeLabel(game.sr3e.SR3EOrders.mode())) : ''}</span>`;
 
     switch (ctx.step) {
@@ -1006,7 +1013,7 @@ export class SR3EHealing {
                : H._timeBox('No recovery this rest', 'no successes — rest and roll again'),
            min ? `${n} success${n === 1 ? '' : 'es'}: <strong>1 box</strong> of Stun returns after ${H.formatHours(min / 60)}.` : '',
            'If the rest is interrupted, roll again: the new result can never be better than the first (p.126).'],
-          [min ? timed({ act: 'erase-stun', ownerId: SR3EHealing.ref(patient), label: '✔ Erase 1 Stun box' }, 'eraseStun', H.formatHours(min / 60)) : null,
+          [...(min ? timed({ act: 'erase-stun', ownerId: SR3EHealing.ref(patient), label: '✔ Erase 1 Stun box' }, 'eraseStun', H.formatHours(min / 60)) : [null]),
            s.stun > (min ? 1 : 0) ? next('stun', min ? '😴 Roll for the next box' : '😴 Rest and roll again') : null], { color: min ? good : bad });
       }
 
@@ -1089,7 +1096,7 @@ export class SR3EHealing {
           `Minimum lifestyle while healing: <strong>${cost.minLifestyle}</strong>${ctx.care === 'hospital' || ctx.care === 'icu' ? ' — met by the hospital' : ` — ${yen(cost.lifePerDay)}/day (monthly ÷ 30)`}.`,
           `Bill for ${days} day${days === 1 ? '' : 's'}: care ${yen(cost.care)}${cost.lifestyle ? `, lifestyle ${yen(cost.lifestyle)}` : ''} (p.128).`,
           'Below the minimum lifestyle the GM may add modifiers (p.127).', modeLine],
-          [timed(lower, 'lower', H.formatHours(hours)), charge(cost.care, `${ctx.care === 'icu' ? 'intensive care' : ctx.care === 'hospital' ? 'hospital' : 'doctor'}, ${days} days`),
+          [...timed(lower, 'lower', H.formatHours(hours)), charge(cost.care, `${ctx.care === 'icu' ? 'intensive care' : ctx.care === 'hospital' ? 'hospital' : 'doctor'}, ${days} days`),
            charge(cost.lifestyle, `${cost.minLifestyle} lifestyle, ${days} days`),
            NEXT_DOWN[ctx.level] ? next('stage', '🛏 Heal the next stage') : null], { color: good });
       }
