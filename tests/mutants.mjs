@@ -119,6 +119,11 @@ const Hands_isBlade = i => i?.type === 'melee' && String(i?.system?.category ?? 
 const READY  = { module: '../scripts/data/ready-weapon.mjs', klass: 'ReadyWeapon' };
 const SKILLRULES = { module: '../scripts/data/skill-rules.mjs', klass: 'SkillRules' };
 const KARMA  = { module: '../scripts/data/karma-uses.mjs', klass: 'KarmaPool' };
+const KarmaAward_team = t => ['survival', 'success', 'danger'].reduce((a, k) => a + Math.max(0, Math.trunc(Number(t?.[k])) || 0), 0);
+const KarmaAward_ind = (p, e) => ({ roleplaying: [1, 2], guts: [1, 2], smarts: [1], motivation: [1], place: [1], surprise: [1], humour: [1] }) && Object.entries(p ?? {}).reduce((a, [k, v]) => a + (v ? ({ roleplaying: [1, 2], guts: [1, 2] }[k]?.[v - 1] ?? 1) : 0), 0) + Math.max(0, Math.trunc(Number(e)) || 0);
+const KARMAAWARD = { module: '../scripts/data/karma-award.mjs', klass: 'KarmaAward' };
+const HEALTIME = { module: '../scripts/data/healing-time.mjs', klass: 'HealingTime' };
+const OPENTEST = { module: '../scripts/data/open-test.mjs', klass: 'OpenTest' };
 const GOODKARMA = { module: '../scripts/data/karma-uses.mjs', klass: 'GoodKarma' };
 const CPOOL = { module: '../scripts/data/combat-pool.mjs', klass: 'CombatPool' };
 const FUNDS = { module: '../scripts/data/funds.mjs', klass: 'Funds' };
@@ -9422,5 +9427,66 @@ export const MUTANTS = [
               to:   '<button class="sr-side-drive-btn"',
               from: '<button class="sr-side-gone-btn"' },
     was: 'the side-firing card offered only the Crash Test, not the Driving Test the book calls for (R3 p.136, TODO 308)',
+  },
+  /* ── The Karma award table, Karma Pool on extended actions, the Open Test re-roll · TODO 232 · SR3 p.242-248 ── */
+  {
+    id: 'award-team-invented-amounts', suite: 'karma-award', ...KARMAAWARD, method: 'team',
+    was: 'the team three given invented defaults — SR3 p.242/p.244 names survival, success and danger but prints no amounts; they are the GM\'s',
+    impl: () => 3,
+  },
+  {
+    id: 'award-excellent-roleplaying-is-one', suite: 'karma-award', ...KARMAAWARD, method: 'rowValue',
+    was: 'good and excellent roleplaying paying the same — SR3 p.244: 1 for mostly in character, 2 for excellent',
+    impl: (rowId, pick) => (pick ? 1 : 0),
+  },
+  {
+    id: 'award-dead-keep-the-team-share', suite: 'karma-award', ...KARMAAWARD, method: 'total',
+    was: 'a character who did not survive still getting the team share — SR3 p.244: the gamemaster awards Karma to all SURVIVING team members',
+    impl: ({ team = {}, picks = {}, extra = 0 } = {}) => KarmaAward_team(team) + KarmaAward_ind(picks, extra),
+  },
+  {
+    id: 'award-no-ceiling-warning', suite: 'karma-award', ...KARMAAWARD, method: 'warnings',
+    was: 'no word at all for an award past 12 — SR3 p.244: "greater than 12 points for a single adventure, however, is highly unlikely"',
+    impl: () => [],
+  },
+  {
+    id: 'karma-commit-spends-nothing', suite: 'karma-award', ...KARMA, method: 'commit',
+    was: 'committing Karma Pool to an extended action not spending it — SR3 p.248: the points go to the Skill Test when the task begins',
+    impl: (sys, { id, label, points }) => ({ update: { karmaPoolSpent: sys?.karmaPoolSpent ?? 0, karmaPoolCommitments: [{ id, label, points }] }, over: false }),
+  },
+  {
+    id: 'karma-refresh-ignores-extended-action', suite: 'karma-award', ...KARMA, method: 'refreshHold',
+    was: 'the Karma Pool refreshing with an extended action still open — SR3 p.248: it does not refresh until the action is completed',
+    impl: () => ({ held: false, labels: [] }),
+  },
+  {
+    id: 'karma-opentest-reroll-flat-price', suite: 'karma-award', ...KARMA, method: 'openTestRerollCost',
+    was: 'an Open Test re-roll charging a point a die — SR3 p.246: 1, then 2 more (3), then 3 more (6)',
+    impl: dice => Math.max(0, Math.trunc(Number(dice)) || 0),
+  },
+  {
+    id: 'opentest-reroll-highest-die', suite: 'karma-award', ...OPENTEST, method: 'rerollLowest',
+    was: 'the Karma re-roll taking the HIGHEST dice — the highest die is the Open Test\'s result, so the low ones are the ones to re-roll (SR3 p.246)',
+    impl: (totals, k, rng) => { const out = [...totals]; const idx = totals.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, k).map(x => x[1]); for (const i of idx) out[i] = rng(); return out; },
+  },
+  {
+    id: 'heal-record-not-offered-in-downtime', suite: 'healing-time', ...HEALTIME, method: 'offerOrder',
+    was: 'the ⏳ record offered only In session — TODO 196: the GM can record a healing result in either mode',
+    impl: waits => (waits ? ['record', 'now'] : ['now']),
+  },
+  {
+    id: 'heal-no-apply-now', suite: 'healing-time', ...HEALTIME, method: 'offerOrder',
+    was: 'the result only recordable, never appliable at once — offer both, the GM decides (TODO 196)',
+    impl: () => ['record'],
+  },
+  {
+    id: 'heal-repeat-record-unnoticed', suite: 'healing-time', ...HEALTIME, method: 'overlaps',
+    was: 'a second record on the same track not warned — it would land the same step twice',
+    impl: () => [],
+  },
+  {
+    id: 'heal-sheet-shows-other-patients', suite: 'healing-time', ...HEALTIME, method: 'forPatient',
+    was: 'a patient\'s sheet listing everybody\'s pending recoveries',
+    impl: recs => recs,
   },
 ];

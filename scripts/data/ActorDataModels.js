@@ -330,6 +330,9 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
        * Combat Pool. Before 2026-10-11 a spend lowered `karmaPool` itself, so a spent point never came
        * back. Rules: scripts/data/karma-uses.mjs (KarmaPool). */
       karmaPoolSpent:          new NumberField({ integer: true, initial: 0, min: 0 }),
+      /* Karma Pool committed to extended actions · SR3 p.248 (TODO 232): [{ id, label, points }]. While one is open the
+       * pool is held back from a refresh. Rules: scripts/data/karma-uses.mjs (KarmaPool.commit / complete / refreshHold). */
+      karmaPoolCommitments:    new ArrayField(new ObjectField(), { initial: () => [] }),
       /* The Hand of God has been used · SR3 p.248: "A character may use the Hand of God only once, ever."
        * Rules: scripts/data/hand-of-god.mjs. TODO 267. */
       handOfGodUsed:           new BooleanField({ initial: false }),

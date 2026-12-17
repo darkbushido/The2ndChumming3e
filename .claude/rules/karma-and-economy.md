@@ -8,6 +8,11 @@ paths:
   - "scripts/SR3EConcealment.js"
   - "tests/concealment.test.mjs"
   - "tests/karma-uses.test.mjs"
+  - "tests/karma-award.test.mjs"
+  - "scripts/data/open-test.mjs"
+  - "scripts/SR3EOpenTest.js"
+  - "scripts/SR3EKarmaAward.js"
+  - "scripts/data/karma-award.mjs"
   - "scripts/SR3EPurchase.js"
   - "scripts/data/ledger.mjs"
   - "scripts/data/funds.mjs"
@@ -80,6 +85,15 @@ re-roll function was never called, and a spend lowered the pool's size so the po
 
 **Awarding** — **Award Karma…** (GM, Bio → Resources, one character) and **🎖 Session Rewards** (GM, Rollable
 Tables: karma, nuyen, a gear note to ticked PCs) both go through `SR3EActor.karmaAward(totalKarma, amount, metatype)`.
+- ⚠ **The award table** (TODO 232, `data/karma-award.mjs`, `SR3EKarmaAward`; *SR3 p.242, p.244*): **team** Karma (survival, success, danger) goes
+  to each SURVIVING member, but **the book prints NO amounts for the team three** — they are the GM's typed numbers, never defaulted.
+  **Individual** (p.244): roleplaying 1/2, guts 1/2, smarts at least 1, motivation 1, right place/time 1, surprise 1, humour and drama 1.
+  Over 10 is "an amazing run", over 12 "highly unlikely" — warned, not capped. The table only SUGGESTS the number in Award Karma… and Session
+  Rewards (per-character fold, "Did not survive" drops the team share); the GM overwrites it. Mutants `award-*`.
+- ⚠ **Karma Pool on extended actions** (*SR3 p.248*, `KarmaPool.commit / complete / refreshHold`, field `karmaPoolCommitments`): the points are
+  spent when the task begins; the pool does not refresh until it is done — `refreshKarmaPool` asks (never refuses) while one is open.
+- ⚠ **Open Test re-roll** (*SR3 p.246*, `OpenTest.rerollLowest`, `SR3EOpenTest`, sheet 🎲 Open Test): 1 die costs 1, 2 cost 3, 3 cost 6
+  (`KarmaPool.openTestRerollCost`); the LOWEST dice are re-rolled. Good Karma between adventures: a note + the existing Training test (SR3 p.244-245).
 - The Pool point goes **instead of** Good Karma, not as well.
 - **↺ Undo an award (TODO 267, GM).** Both pass `ledgerRevert: { award: { karma, totalKarma, karmaPool, nuyen? } }`
   (plain keys); `Ledger.diff` puts it on the **Total Karma** line (an award can be all Pool, leaving no Good Karma line).

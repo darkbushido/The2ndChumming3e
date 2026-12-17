@@ -5133,3 +5133,20 @@ On the vehicle's **Mods** tab, an **External Hardpoint** (a fixed mount) shows a
 - [ ] The **Crash Test** button on the side card also opens the Crash dialog for the vehicle's owner.
 - [ ] Set the vehicle type to **Hovercraft**: the added figure doubles. **Boat**: triples.
 - [ ] Set the mount to **forward** or **rear**: firing posts no card. A turret firing never posts one.
+
+## 192. ⏳ Healing takes time — record it, apply it when the time has passed (TODO 196 — SR3 pp.126-127; reload all clients, no restart)
+Run a 🩹 Healing → Heal one stage (or Stun rest) roll on a hurt test character, with the world date set (GM tools 📅).
+- [ ] The result card offers **two** buttons: **⏳ Record — lands in …** and **✔ Apply now (skip the wait)**. In **⏱ In session** the record is first; in **⏱ Downtime** the apply is first. Neither is clicked for you.
+- [ ] Click **⏳ Record**: a card says when it lands; **📦 Orders** lists it under Recoveries with "due … · N days left"; the wounds did not change. The patient's Gear tab shows a **⏳ Recovering** box with the landing date.
+- [ ] Record the same step twice: a warning says one is already waiting; the second is recorded anyway.
+- [ ] 📅 **+1 day / +1 week**: when the date passes the landing, the "came due" list offers it ticked. Confirm lowers the wound (Physical goes down one level); Leave them waiting keeps it.
+- [ ] Move time with **Foundry's own time controls** (not the 📅 tool): the same due list opens for the active GM.
+- [ ] Hurt the patient again before it lands, then finish it: a warning says the wounds changed; the GM can still apply.
+- [ ] **✔ Apply now** on a fresh card lowers the wound at once, with nothing left waiting.
+
+## 193. 🍀 The Karma award table, extended actions and the Open Test re-roll (TODO 232 — SR3 p.242-248; **full Foundry restart**: characters gained `system.karmaPoolCommitments`; reload all clients)
+- [ ] **Award Karma…** (Bio → Resources): the dialog has team boxes (survival, success, danger — empty, the book prints no amounts), a dropdown per individual award, and "anything more". Tick Excellent roleplaying (+2) and Guts (+1) with team 1/1/1: the Karma number reads 6. Type over it: your number stays until you change a box again. Over 10 shows an amber "amazing run" line, over 12 "highly unlikely". Award it and the Total Karma / Good Karma / Pool split is as before.
+- [ ] **🎖 Session Rewards**: the team boxes fill the share box; each character has an "Individual awards" fold with its own total and a **Did not survive** tick (no team share). The card lists each character's amount and what earned it.
+- [ ] **Spend Karma…** says Good Karma is spent between adventures and points at the Training button.
+- [ ] Sheet, Karma Pool block: **⏳ Extended action…** commits points (they count as spent) and lists the action with **✔ Done**. The GM's 🍀 Refresh (and Refresh Karma Pools) then asks first, naming the action; Done lifts the hold.
+- [ ] **🎲 Open Test** (below Success Test): roll N dice; the card shows each die (6s already rolled again) and the highest. **🍀 Re-roll with Karma Pool** with 1 die spends 1, with 2 spends 3, with 3 spends 6; it re-rolls the lowest dice and posts a new card. A different player sees the button disabled.

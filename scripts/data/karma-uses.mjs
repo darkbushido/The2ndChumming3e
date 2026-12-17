@@ -80,6 +80,38 @@ export const KarmaPool = {
   refresh() { return { karmaPoolSpent: 0 }; },
 
   /**
+   * Extended actions (p.248, TODO 232): *"The character must allocate Karma Pool Points to the Skill Test for the
+   * action when the extended activity begins … In addition, the Karma Pool does not refresh until the action is
+   * completed."* A commitment is `{ id, label, points }`. Committing SPENDS the points now (they go into the
+   * test, so they count as spent) and notes the action; while any commitment is open the pool is HELD. Over-
+   * committing is recorded and flagged, never refused.
+   */
+  commitments(sys) {
+    return (Array.isArray(sys?.karmaPoolCommitments) ? sys.karmaPoolCommitments : [])
+      .filter(c => c && c.id).map(c => ({ id: String(c.id), label: String(c.label ?? ''), points: pos(c.points) }));
+  },
+
+  commit(sys, { id, label, points }) {
+    const k = pos(points);
+    const { spent, available } = KarmaPool.state(sys);
+    return {
+      update: { karmaPoolSpent: spent + k, karmaPoolCommitments: [...KarmaPool.commitments(sys), { id, label: String(label ?? ''), points: k }] },
+      over: k > available,
+    };
+  },
+
+  /** The action is done: the hold lifts (the points stay spent — they went into the test; the next refresh returns them). */
+  complete(sys, id) {
+    return { karmaPoolCommitments: KarmaPool.commitments(sys).filter(c => c.id !== id) };
+  },
+
+  /** Does an open extended action hold the pool back from a refresh? Words for the GM's warning, never a refusal. */
+  refreshHold(sys) {
+    const open = KarmaPool.commitments(sys);
+    return { held: open.length > 0, labels: open.map(c => c.label || 'an extended action') };
+  },
+
+  /**
    * The price of the NEXT re-roll of the same test: 1 for the first, 2 more for the second, 3 more
    * for the third (p.246, *"It costs 1 Karma Pool die to re-roll failures once, 2 Karma Pool dice
    * (for a total of 3) to re-roll failures again"*). `done` is how many re-rolls the test has had.
@@ -173,6 +205,12 @@ function forceFromName(name) {
 }
 
 export const GoodKarma = {
+  /**
+   * Between adventures, with training (p.244-245, TODO 232): Good Karma is spent between adventures, and the GM
+   * "should not allow characters to simply spend large amounts of Karma". The Training button (SR3ETraining, TODO 309)
+   * rolls the book's suggested test. Words only — warned, never enforced.
+   */
+  TRAINING_NOTE: 'Good Karma is spent between adventures, and the GM may ask for training time, a teacher, or a Skill Test first (SR3 p.244-245).',
   /** Adept Power Points bought in play (p.168): *"at a cost of 20 Good Karma Points per Power Point"*. */
   POWER_POINT_COST: 20,
   powerPointCost(n = 1) { return pos(n) * 20; },
