@@ -8753,4 +8753,30 @@ export const MUTANTS = [
               from: 'const rawDist   = Rocket.scatterDistance(distRolls);' },
     was: 'the resolver ignored the round\'s scatter bonus even when the item carried it (TODO 365)',
   },
+  {
+    id:     'rocket-briefcase-full-minimum-range',
+    suite:  'rocket',
+    module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'minRange',
+    was:    'the Briefcase Rocket\'s minimum range stayed 20 m while its other ranges were halved (SotA2064 p.34, maintainer 2026-12-16)',
+    impl:   () => 20,
+  },
+  {
+    id: 'rocket-dialog-min-range-ignores-launcher', suite: 'rocket',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   'Rocket.tooClose(throwDist, opts.launcherName)',
+              from: 'Rocket.tooClose(throwDist)' },
+    was: 'the fire dialog warned at 20 m for every launcher, the Briefcase Rocket too',
+  },
+  {
+    id:     'launcher-skill-field-stays-gunnery',
+    suite:  'weapon-category-fixes',
+    ...WCATFIX, method: 'fixItem',
+    was:    'owned Arbelast, Lasher, M79B1, Spike, Briefcase and IWS kept the Gunnery/Quickness skill fields and text (CC p.28; maintainer 2026-12-16)',
+    impl:   function (item) {
+      if (item?.type !== 'firearm' || ['Arbelast II MAW', 'Aztechnology Lasher', 'M79B1 LAW', 'Spike', 'Briefcase Rocket', 'IWS Multi-Launcher'].includes(item.name)) return null;
+      const delta = {};
+      for (const f of this.FIXES) if (f.name === item.name && String(item.system?.[f.field] ?? '') === String(f.from)) delta[`system.${f.field}`] = f.to;
+      return Object.keys(delta).length ? delta : null;
+    },
+  },
 ];

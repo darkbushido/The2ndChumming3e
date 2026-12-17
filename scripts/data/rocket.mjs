@@ -62,8 +62,13 @@ export const Rocket = {
     return Math.max(2, (Number(signature) || 0) + (urban ? 2 : 0));
   },
 
-  tooClose(metres) {
-    return metres != null && Number.isFinite(Number(metres)) && Number(metres) < Rocket.MIN_RANGE;
+  /** The minimum range for this launcher, metres: the table's 20, halved with every other range for the Briefcase Rocket (SotA2064 p.34 "all ranges to half" — the maintainer, 2026-12-16). */
+  minRange(launcherName = '') {
+    return Math.floor(Rocket.MIN_RANGE * (Rocket.RANGE_SCALE[key(launcherName)] ?? 1));
+  },
+
+  tooClose(metres, launcherName = '') {
+    return metres != null && Number.isFinite(Number(metres)) && Number(metres) < Rocket.minRange(launcherName);
   },
 
   /** The Barrier Rating this warhead meets: AV halves it, round down (p.120); AP doubles it (flechette, p.116). */

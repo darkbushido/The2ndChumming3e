@@ -5034,7 +5034,8 @@ After `npm run packs:build` (Foundry closed) and a world migration run (0.10.0 s
 - [ ] Open the **Great Dragon ATGM** and **Vogeljager Man Portable** (old copies too, after the migration): category **MisLn**, they roll **Launch Weapons** (Intelligence), and take part in the rocket flow.
 - [ ] Fire the **Arbelast** rocket (15D HE): scatter on the card reads 2D6 **+ 2** (compare several shots: the raw scatter is never below 4); fire the **M79B1** (12D, +2 too). Ballista Mk I/II/III: 14D, circle 2 m, plain 2D6; Mk II adds 6 dice, Mk III 5, and Mk III's card says it must be directed by a designator.
 - [ ] **Vogeljager (ground target)**: the dialog's TN carries **+4** with a note; 8D and a 4 m circle (−2 per half metre). **Anti-air**: 14D, 7 m circle, no modifier.
-- [ ] **Briefcase Rocket**: the range note halves (75/225/600/1500 m bands; the minimum range under 20 m is still warned).
+- [ ] **Briefcase Rocket**: the range note halves (75/225/600/1500 m bands) and so does the minimum range: the warning appears under **10 m**, not 20 (maintainer, 2026-12-16). Every other missile launcher still warns under 20 m.
+- [ ] Open the **Arbelast, Lasher, M79B1, Spike, Briefcase Rocket and IWS** items: skill **Launch Weapons**, attribute **Intelligence**, and the description names Launch Weapons (an old owned copy after the migration too).
 - [ ] Every card of these launchers carries the **launch exhaust** line (1 m by 12 m, 12M, −1 per metre; the **LAW** and the **Briefcase Rocket** 1 m by 10 m, 10M). Nothing is applied.
 - [ ] Fire the **M79B1 LAW**, the **Spike** or the **Briefcase Rocket**: the card says it is spent. Load or fire it again: a dialog asks *Fire it anyway?* / *Load it anyway?* — No stops, Yes puts it back in service. A reusable launcher (Lasher, Great Dragon) never asks.
 - [ ] Let the roll explode (TN 7+ missile at a Signature 7 vehicle): the card after the explosion still scatters with the bonus and shows the exhaust line.

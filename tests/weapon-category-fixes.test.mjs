@@ -55,6 +55,19 @@ export async function run(t) {
   t.ok('a migration numbered 0.10.0 applies them to owned copies',
     /label: 'The Great Dragon ATGM and the Vogeljager launcher[\s\S]{0,1200}fixItem: WeaponCategoryFixes\.fixItem/.test(readFileSync(join(ROOT, 'scripts/SR3EMigrations.js'), 'utf8')));
 
+  // The other launchers' skill fields (maintainer, 2026-12-16).
+  const NAMES = [['Arbelast II MAW', 'sr3e-cc-firearms', 'arbelast-ii-maw.sr3e-firearm-1199.json'], ['Aztechnology Lasher', 'sr3e-cc-firearms', 'aztechnology-lasher.sr3e-firearm-1200.json'],
+    ['M79B1 LAW', 'sr3e-cc-firearms', 'm79b1-law.sr3e-firearm-1205.json'], ['Spike', 'sr3e-cc-firearms', 'spike.sr3e-firearm-1209.json'],
+    ['Briefcase Rocket', 'sr3e-sota2-firearms', 'briefcase-rocket.sr3e-firearm-1202.json'], ['IWS Multi-Launcher', 'sr3e-sr3-firearms', 'iws-multi-launcher.sr3e-firearm-1204.json']];
+  for (const [n, pk, file] of NAMES) {
+    const gun = (d = '') => ({ type: 'firearm', name: n, system: { category: 'MisLn', skill: 'Gunnery', attribute: 'quickness', description: d } });
+    t.eq(`${n}: Gunnery/Quickness → Launch Weapons/Intelligence`, fix(gun()), { 'system.skill': 'Launch Weapons', 'system.attribute': 'intelligence' });
+    t.eq(`${n}: the generated sentence follows`, (fix(gun('<p>adds range … to the base number (Gunnery).</p>')) ?? {})['system.description'], '<p>adds range … to the base number (Launch Weapons).</p>');
+    t.is(`${n}: a GM's own skill is kept`, fix({ ...gun(), system: { category: 'MisLn', skill: 'Heavy Weapons', attribute: 'strength' } }), null);
+    const d = JSON.parse(readFileSync(join(ROOT, 'packs-src', pk, file), 'utf8')).doc;
+    t.ok(`pack: ${n} says Launch Weapons, text and all`, d.system.skill === 'Launch Weapons' && d.system.attribute === 'intelligence' && !/Gunnery/.test(d.system.description) && fix(d) === null);
+  }
+
   t.ok('every entry names its book and page', WeaponCategoryFixes.FIXES.every(f => /CC p\.\d+/.test(f.source)));
 
   // The pack source carries the fix.

@@ -2916,8 +2916,8 @@ export class SR3EItem extends Item {
     // SR3 p.118: a mini-grenade arms only after about five metres — said, never enforced.
     const armNote   = opts.launcher && !MiniGrenade.arms(throwDist)
       ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚠ Under ${MiniGrenade.ARMS_AT} m: a mini-grenade does not arm before it has travelled about ${MiniGrenade.ARMS_AT} metres, and does not detonate if it hits anything first (SR3 p.118).</div>`
-      : opts.rocket && Rocket.tooClose(throwDist)
-      ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚠ Under ${Rocket.MIN_RANGE} m, a missile launcher's minimum range (SR3 p.111).</div>`
+      : opts.rocket && Rocket.tooClose(throwDist, opts.launcherName)
+      ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚠ Under ${Rocket.minRange(opts.launcherName)} m, a missile launcher's minimum range (SR3 p.111).</div>`
       : '';
     // A missile: its Intelligence in dice, and a vehicle's Signature as the TN (SR3 p.120, TODO 233).
     const missileRows = opts.rocket && opts.intelligence > 0 ? `

@@ -131,6 +131,10 @@ export async function run(t) {
   t.ok('…the Lasher is reusable', !Rocket.disposable('Aztechnology Lasher') && !Rocket.disposable('Great Dragon ATGM'));
   t.ok('a houserule launcher printed "One use ONLY" is one-shot too', Rocket.disposable('My Tube', { accessories: 'One use ONLY' }));
   t.is('the Briefcase Rocket\'s ranges are half', Rocket.rangeBands([150, 450, 1200, 3000], 'Briefcase Rocket').join(), '75,225,600,1500');
+  t.is('the Briefcase Rocket\'s minimum range is half too: 10 m (maintainer, 2026-12-16)', Rocket.minRange('Briefcase Rocket'), 10);
+  t.is('every other launcher keeps 20 m', Rocket.minRange('M79B1 LAW'), 20);
+  t.ok('9 m is too close for the Briefcase Rocket, 10 m is not; 15 m is too close for the LAW', Rocket.tooClose(9, 'Briefcase Rocket') && !Rocket.tooClose(10, 'Briefcase Rocket') && Rocket.tooClose(15, 'M79B1 LAW'));
+  t.ok('the dialog warns with the launcher\'s own minimum', /Rocket\.tooClose\(throwDist, opts\.launcherName\)/.test(read('scripts/documents/SR3EItem.js')) && /Rocket\.minRange\(opts\.launcherName\)/.test(read('scripts/documents/SR3EItem.js')));
   t.is('every other launcher keeps the printed ranges', Rocket.rangeBands([150, 450, 1200, 3000], 'M79B1 LAW').join(), '150,450,1200,3000');
   t.is('the scatter is 2D6 plus the round\'s bonus', Rocket.scatterDistance([3, 4], 2), 9);
   t.is('…and plain 2D6 with none', Rocket.scatterDistance([3, 4]), 7);

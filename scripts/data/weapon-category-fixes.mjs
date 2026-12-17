@@ -35,6 +35,11 @@ export const WeaponCategoryFixes = {
     { name: 'Ballista Mis. Launcher', field: 'category',   from: 'BlsTa',    to: 'MisLn',         source: CC28 },
     { name: 'Ballista Mis. Launcher', field: 'skill',      from: 'Gunnery',  to: 'Launch Weapons', source: `${CC28}; SR3 p.86` },
     { name: 'Ballista Mis. Launcher', field: 'attribute',  from: 'quickness', to: 'intelligence', source: `${CC28}; SR3 p.86` },
+    // The skill field only (their category was already MisLn, which rolls Launch Weapons through the weapon map) — the maintainer, 2026-12-16.
+    ...['Arbelast II MAW', 'Aztechnology Lasher', 'M79B1 LAW', 'Spike', 'Briefcase Rocket', 'IWS Multi-Launcher'].flatMap(name => [
+      { name, field: 'skill',     from: 'Gunnery',   to: 'Launch Weapons', source: `${CC28}: "uses the Launch Weapons skill"; SR3 p.86` },
+      { name, field: 'attribute', from: 'quickness', to: 'intelligence',   source: `${CC28}; SR3 p.86` },
+    ]),
     ...['Great Dragon ATGM', 'Vogeljager Man Portable'].flatMap(name => [
       { name, field: 'category',  from: name === 'Great Dragon ATGM' ? 'GATGM' : 'VJMP', to: 'MisLn',          source: `${CC28}: "Missile and rocket launchers use the statistics and rules on pp. 120 and 279 of SR3"` },
       { name, field: 'skill',     from: 'Gunnery',   to: 'Launch Weapons', source: `${CC28}: "uses the Launch Weapons skill"; SR3 p.86` },
@@ -50,6 +55,10 @@ export const WeaponCategoryFixes = {
       if (f.name !== item.name) continue;
       const now = item.system?.[f.field] ?? '';
       if (String(now) === String(f.from)) delta[`system.${f.field}`] = f.to;
+    }
+    // The generated description names the skill ("… visibility to the base number (Gunnery)"): follow it, only that exact phrase.
+    if (delta['system.skill'] === 'Launch Weapons' && /to the base number \(Gunnery\)/.test(item.system?.description ?? '')) {
+      delta['system.description'] = item.system.description.replace('to the base number (Gunnery)', 'to the base number (Launch Weapons)');
     }
     // The picture followed the wrong category; replace it only while it is still the stock taser icon.
     if (item.name === 'Street Sweeper ShtG' && /\/icons\/firearm-taser\.svg$/.test(item.img ?? '')) {

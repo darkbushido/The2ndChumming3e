@@ -376,7 +376,7 @@ Requires a scene.
   `scatterBonus` is the "2D6 + 2" (carried as `aoeScatterBonus`); `designator` is the Mk III's card note.
 - **Disposable** launchers (M79B1 LAW, Spike, Briefcase Rocket, or "One use ONLY" in accessories) get the `spent` flag when
   fired; firing or loading one asks, never refuses (`SR3EItem._confirmSpent`). The Briefcase Rocket's range bands are half
-  (`Rocket.rangeBands`); its minimum range is not. **Launch exhaust** (1 m x 12 m, 12M, −1/m; LAW and Briefcase 10 m, 10M)
+  (`Rocket.rangeBands`); its minimum range is halved too (10 m, `Rocket.minRange`; maintainer 2026-12-16). **Launch exhaust** (1 m x 12 m, 12M, −1/m; LAW and Briefcase 10 m, 10M)
   is a card line only. The Great Dragon and Vogeljager launchers were `GATGM`/`VJMP` (no rocket flow, "Firearms" skill) —
   recategorised to `MisLn` by `WeaponCategoryFixes` + a 0.10.0 migration.
 - ⚠ Not modelled: a Ballista magazine **mixing** round types (the launcher holds one loaded type); vehicle-mounted missiles keep
