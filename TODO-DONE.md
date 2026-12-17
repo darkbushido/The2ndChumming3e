@@ -894,7 +894,7 @@ applied and nothing was written. Move the label after the successful write.
 
 ## 18. ✅ Structured gear data for weapon-accessory TN modifiers — done 9398968b
 
-**Closed 2026-12-08** (9398968b): the shooter's side now reads only what reaches them — installed cyberware, built into a limb too (`CyberCapacity.flatten`), and gear carried, never Storage (`ItemMods.passesToActor`); `tests/laser-smartlink.test.mjs`, TESTING §128. Remainder (not-modelled gyros, the shotgun-shot smartlink row, `packs:install`): [#368](TODO.md#368).
+**Closed 2026-12-08** (9398968b): the shooter's side now reads only what reaches them — installed cyberware, built into a limb too (`CyberCapacity.flatten`), and gear carried, never Storage (`ItemMods.passesToActor`); `tests/laser-smartlink.test.mjs`, TESTING §128. Remainder (not-modelled gyros, the shotgun-shot smartlink row, `packs:install`): [#368](#368).
 
 **Audit 2026-12-02:** Merged to main (f6f2f536, 90929c13). Live check left: TESTING §40. "Not modelled" list below still stands.
 **Live 2026-12-03** (`tests/e2e/accessories.spec.mjs`, branch `claude/e2e-combat-ba6c1b`): the stored pack flags, the
@@ -9349,6 +9349,16 @@ Resistance target number. The Object Resistance Table is in (`SpellTarget`, 0.7.
 Armor, but they are not added (rules check `magic/spellcasting.md#51`). Wanted: added to the TN, shown in the breakdown,
 GM-editable.
 
+## 239. Shock Glove charges ✅ `75d81c71` — **found in the 0.7.0 rules check, 2026-10-19**
+
+**Group:** 📕 Rules not implemented · **Systems:** melee, gear
+
+**Closed 2026-12-17** (75d81c71): `ShockCharges` (`scripts/data/shock-charges.mjs`) counts the glove's 8 discharges and 1-hour recharge (SR3 p.276) and the Shock Hand's 12 uses (M&M p.42). A hit that delivers the shock is one use; the melee card offers ⚡ Spend a charge; a spent glove delivers no extra (the GM can deliver it anyway); the item sheet edits the count and recharges. Tests `tests/shock-charges.test.mjs`, 0.10.0 migration for the shipped sentence, TESTING §193. Rules: `.claude/rules/melee-combat.md`.
+
+**SR3 p.276:** the glove *"can be discharged 8 times"* and then recharges for an hour; the M&M Shock Hand recharges
+after 12 uses (M&M p.42). The stun and the extra 7S Stun are in (0.7.0); the charges are only stated (rules check
+`rules/weapons.md#143`). Wanted: a charge count on the item that a hit spends, with a warning (never a refusal) at 0.
+
 ## 241. ✅ A player can't end their own turn — **reported in play, 2026-10-23** — fixed in 7732baf9
 
 Observed: a player moved their character and clicked End Turn; Foundry said they did not have permission.
@@ -11507,6 +11517,15 @@ action at half the rating (the regular-door rule, p.125, by analogy); a drop doe
 GM-only offers on a called shot naming a weapon and on a blast; nothing applied. `WeaponDamage`, TESTING §187, mutants `weapon-damage-*`.
 
 **The maintainer's rulings (2026-12-17):** a weapon's starting Barrier Rating is 6 (Heavy Material), or **4 (Average Material) for non-metal weapons** (bows, crossbows, slings, clubs, whips, staves), by category or name, editable per weapon (`WeaponDamage.defaultFor`). Out of action at **half the rating or less**. Kept: 50% of the weapon's cost to repair, a drop does nothing (CC p.86), the called-shot offer whenever the component names a weapon, and the blast card listing everyone caught.
+
+## 368. Gyros not modelled, and #18's last live steps ✅ `75d81c71` — remainder of [#18](#18) (provisional number) — **filed 2026-12-08**
+
+**Group:** 📕 Rules not implemented · **Systems:** ranged, gear
+
+**Closed 2026-12-17** (75d81c71): `Gyro` (`scripts/data/gyro.mjs`) — an installed Cyberarm Gyromount (M&M p.36, rating 3, up to an LMG) beside the worn harness, the higher counting; the **Vehicle Gyro-Stabilization** mod (R3 p.142: +1 Handling per point over Body, Body x 2, not with a recoil adjuster) in the packs, shop and designer. Tests `tests/gyro-sources.test.mjs`. #18's live leftovers (`packs:install` + restart, the shotgun-shot smartlink row) are TESTING §192. Rules: `.claude/rules/initiative-and-vehicles.md`, `ranged-combat.md`.
+
+- M&M's **Cyberarm Gyromount** (cyberware, its own rules) and **vehicle gyro gear** — not modelled.
+- Live: `packs:install` + full restart after merge (Foundry closed), and the shotgun-shot smartlink row (TESTING §40, TODO 57's boxes).
 
 ## 369. ✅ Foci, ritual sorcery and conjuring extras — remainder of [#176](#176) (provisional number) — 2d7b5786, 6bc452b1, 42932264
 
