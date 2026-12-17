@@ -92,7 +92,7 @@ export const SR3EInsectHive = {
         <div style="color:var(--sr-muted)">Limits are stated, never enforced: the GM's call.</div></div>`,
       render: (_e, dialog) => dialog.element.querySelectorAll('[data-fall]').forEach(b => b.addEventListener('click', ev => {
         ev.preventDefault();
-        const q = game.actors.get(b.dataset.fall);
+        const q = actorFrom(b.dataset.fall);
         if (q) SR3EInsectHive.queenFalls(q, shaman);
       })),
       buttons: [
@@ -103,7 +103,7 @@ export const SR3EInsectHive = {
       ],
     });
     if (!energies) return;
-    for (const [id, n] of energies) await game.actors.get(id)?.setFlag(NS, 'spiritEnergy', n);
+    for (const [id, n] of energies) await actorFrom(id)?.setFlag(NS, 'spiritEnergy', n);
     await card(shaman, '🐛 Hive / nest', lines.map(l => `<div class="sr-roll-meta">${l}</div>`).join('') || '<div class="sr-roll-meta">No limits to state.</div>');
   },
 
@@ -163,7 +163,7 @@ export const SR3EInsectHive = {
       buttons: [{ label: 'Drink', action: 'ok', default: true, callback: (_e, _b, d) => { r = { s: d.element.querySelector('#mq-s').value, t: d.element.querySelector('#mq-t').value }; } }, { label: 'Cancel', action: 'cancel' }],
     });
     if (!r) return;
-    const m = game.actors.get(r.s), v = actorFrom(r.t);
+    const m = actorFrom(r.s), v = actorFrom(r.t);
     const test = InsectHive.mosquitoSuck({ force: flag(m, 'force') ?? attr(m, 'magic'), body: v.system?.attributes?.body?.base ?? attr(v, 'body') });
     const hits = InsectSpirits.rollSuccesses(test.dice, test.tn, rng), res = InsectSpirits.rollSuccesses(test.targetDice, test.targetTN, rng);
     const boxes = InsectHive.mosquitoBoxes(hits, res);
