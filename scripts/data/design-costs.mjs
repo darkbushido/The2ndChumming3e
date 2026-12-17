@@ -38,6 +38,7 @@ export const DESIGN_COSTS = [
   ["Concealed Armor (Vehicle)","r3.132",null,"50 per level","2 per level","Body^2 x 5kg per level"],
   ["Smart Armor System (Vehicle)","r3.133",null,"250","2","Body x 50kg"],
   ["Gunnery Recoil Adjuster (Vehicle)","r3.137",null,"10 per level","",""],
+  ["Vehicle Gyro-Stabilization (Vehicle)","r3.142",null,"15 per level","1","Rating 1: 25, 2: 26, 3: 27, 4: 28, 5: 29, 6: 30, 7: 31, 8: 32, 9: 33, 10: 34, 11: 35, 12: 36"],
   ["Launch Control System(Medium) (Vehicle)","r3.137",null,"10","0.5","10kg"],
   ["Launch Control System(Heavy) (Vehicle)","r3.137",null,"25","1","10kg"],
   ["Smartlink-I (Vehicle)","r3.139",null,"25","",""],

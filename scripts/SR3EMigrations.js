@@ -67,6 +67,7 @@ import { ModDescriptions } from './data/mod-descriptions.mjs';
 import { SpellDescriptions } from './data/spell-descriptions.mjs';
 import { WeaponDescriptions } from './data/weapon-descriptions.mjs';
 import { ThrownWeapons } from './data/thrown-weapons.mjs';
+import { ShockCharges } from './data/shock-charges.mjs';
 import { WareDescriptions } from './data/ware-descriptions.mjs';
 import { GearDescriptions } from './data/gear-descriptions.mjs';
 import { VmDescriptions } from './data/vehicle-matrix-descriptions.mjs';
@@ -1156,6 +1157,18 @@ const MIGRATIONS = [
      * on a firearm of that exact name. Idempotent. World items, actors and unlinked tokens.
      */
     fixItem: WeaponCategoryFixes.fixItem,
+  },
+
+  {
+    version: '0.10.0',
+    label: 'The Shock Glove and Shock Hand count their charges (TODO 239, SR3 p.276, M&M p.42)',
+    /**
+     * The counting is code and the capacity is read by name, so an owned glove or hand works already; only the sentence that said
+     * "by hand: counting discharges / uses" (and the glove's "not tracked" note) is replaced. Rule in `ShockCharges.fixItem` (pure, tested).
+     * ⚠ **This OVERWRITES, and argues for it:** only that shipped sentence, in a melee item of that name; the rest of a GM's own text stays.
+     * World items, actors and unlinked tokens. Idempotent.
+     */
+    fixItem: item => ShockCharges.fixItem(item),
   },
 ];
 

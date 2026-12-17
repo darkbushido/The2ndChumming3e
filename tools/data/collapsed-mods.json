@@ -11302,6 +11302,62 @@
         "sr3e-vehiclemod-0055"
       ]
     },
+    "vehicle|Vehicle Gyro-Stabilization": {
+      "pack": "sr3e-r3-vehicle-mods",
+      "by": "build-mod-ratings",
+      "keep": "sr3e-vehiclemod-0309",
+      "levels": {
+        "1": {
+          "cost": 1000,
+          "load": "25kg"
+        },
+        "2": {
+          "cost": 2000,
+          "load": "26kg"
+        },
+        "3": {
+          "cost": 3000,
+          "load": "27kg"
+        },
+        "4": {
+          "cost": 4000,
+          "load": "28kg"
+        },
+        "5": {
+          "cost": 5000,
+          "load": "29kg"
+        },
+        "6": {
+          "cost": 6000,
+          "load": "30kg"
+        },
+        "7": {
+          "cost": 7000,
+          "load": "31kg"
+        },
+        "8": {
+          "cost": 8000,
+          "load": "32kg"
+        },
+        "9": {
+          "cost": 9000,
+          "load": "33kg"
+        },
+        "10": {
+          "cost": 10000,
+          "load": "34kg"
+        },
+        "11": {
+          "cost": 11000,
+          "load": "35kg"
+        },
+        "12": {
+          "cost": 12000,
+          "load": "36kg"
+        }
+      },
+      "deleted": []
+    },
     "weapon|Gas Vent": {
       "pack": "sr3e-sr3-gear",
       "by": "build-default-gear",

@@ -26,7 +26,7 @@ Every piece of gear in the system's compendium packs, one page per family — it
 | [Vehicles](vehicles/) | 211 |
 | [Drones](drones/) | 52 |
 | [Vehicle Weapons](vehicle-weapons/) | 21 |
-| [Vehicle Modifications](vehicle-mods/) | 122 |
+| [Vehicle Modifications](vehicle-mods/) | 123 |
 | [Cyberdecks (Orthodox Matrix)](decks-orthodox/) | 8 |
 | [Programs (Orthodox Matrix)](programs-orthodox/) | 22 |
 | [Cyberdecks (Matrix Defragged)](decks-defragged/) | 39 |

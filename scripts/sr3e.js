@@ -3528,6 +3528,32 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     });
   });
 
+  // Shock Glove / Shock Hand charges (TODO 239, SR3 p.276, M&M p.42). Spending a charge writes the weapon, so only its owner or the
+  // GM (_mineId); delivering a spent glove's extra anyway is the GM's call alone.
+  html.querySelectorAll('.sr-shock-charge-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'shockcharge', i)) return;
+    const pl = _payload(btn);
+    if (pl && !_mineId(pl.actorId)) return _denyBtn(btn, 'Only the weapon’s owner (or the GM) spends its charge.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'shockcharge', i)) return;
+      btn.disabled = true;
+      await SR3EActor.handleShockChargeClick(btn);
+    });
+  });
+  html.querySelectorAll('.sr-shock-override-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'shockoverride', i)) return;
+    if (!game.user.isGM) return _denyBtn(btn, 'Only the GM delivers the shock of a spent weapon.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'shockoverride', i)) return;
+      btn.disabled = true;
+      await SR3EActor.handleShockOverrideClick(btn);
+    });
+  });
+
   // Dodge roll button — triggered by player after seeing attack hits
   // Post-roll defence declaration (SR3 sequence step 4). The defender decides
   // AFTER seeing the attack successes — dodge, or save the pool for the Damage

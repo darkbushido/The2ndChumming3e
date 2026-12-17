@@ -757,6 +757,7 @@ export const LEGALITY = {
     "sr3e-vehiclemod-0071": ["Legal","r3.133"],
     "sr3e-vehiclemod-0072": ["Legal","sr3.282"],
     "sr3e-vehiclemod-0084": ["Legal","r3.137"],
+    "sr3e-vehiclemod-0309": ["Legal","sr3.282"],
     "sr3e-vehiclemod-0085": ["Legal","r3.137"],
     "sr3e-vehiclemod-0086": ["4P-N","sr3.282"],
     "sr3e-vehiclemod-0087": ["4P-N","sr3.282"],

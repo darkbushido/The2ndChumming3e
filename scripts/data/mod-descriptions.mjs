@@ -142,6 +142,7 @@ const VEHICLE = {
   'Roll Bars':             e('R3R p.133', 'Protects occupants in a rollover (+3 dice on a hard-top; removes a rag-top\'s doubled penalty). Needed for roof turrets and ring mounts on civilian vehicles.', V_NONE),
   'Smart Armor System':    e('R3R p.133', 'Each hit may be staged down one more level (2D6 against TN 3, +1 a hit already taken).', V_NONE),
   'Gunnery Recoil Adjuster': e('R3R p.137', 'Negates 1 point of recoil a level on fixed mounts and turrets.', V_NONE),
+  'Vehicle Gyro-Stabilization': e('R3R p.142', 'Gyros for weapons on fixed mounts and turrets: each level takes 1 off the combined recoil and movement modifiers (movement only on a vehicle with mechanical legs). Total over Body costs +1 Handling a point; at most Body × 2 levels; not with a gunnery recoil adjuster.', 'Automated: on a vehicle its level comes off a fixed-mount or turret weapon\'s recoil in the fire dialog, +1 Handling for each point of the total over Body, and warnings for Body × 2 and a recoil adjuster beside it. By hand: the movement half for a walker.'),
   'Launch Control System': e('R3R p.137', 'Fire one rocket or missile per Initiative Pass for each system fitted (medium on a firmpoint, heavy on a hardpoint).', V_NONE),
   'External Missile Mount': e('R3R pp.137-138', 'Carries up to Body missiles outside; Signature −1.', V_NONE),
   'Internal Missile Mount': e('R3R pp.137-138', 'Missiles carried inside, armoured; a Complex Action to arm (Signature −1 while armed).', V_NONE),

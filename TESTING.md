@@ -5133,3 +5133,34 @@ On the vehicle's **Mods** tab, an **External Hardpoint** (a fixed mount) shows a
 - [ ] The **Crash Test** button on the side card also opens the Crash dialog for the vehicle's owner.
 - [ ] Set the vehicle type to **Hovercraft**: the added figure doubles. **Boat**: triples.
 - [ ] Set the mount to **forward** or **rear**: firing posts no card. A turret firing never posts one.
+
+## 192. 🌀 Gyros: the Cyberarm Gyromount, vehicle gyro-stabilization, and #18's last live steps (TODO 368 — SR3 p.113, p.280; M&M pp.36-37; R3 p.142; **a new pack entry**: run `npm run packs:build`/`packs:install` with Foundry **closed**, then a **full Foundry restart**; reload all clients)
+**#18's two leftovers come first** (they are the maintainer's, because they need Foundry closed or a hand-built shotgun):
+- [ ] After merging 0.10.0: with Foundry **closed**, `npm run packs:install`, then restart Foundry fully. The mod shop and compendium list **Vehicle Gyro-Stabilization (Vehicle)** (R3 pack vehicle mods), rating 1-12.
+- [ ] The shotgun-shot smartlink row (TODO 57's boxes in §40): with a smartlink and a smartgun shotgun firing **shot**, the GM window pre-ticks *Smartlink, shotgun firing shot −1*, not −2; with slugs it pre-ticks −2.
+
+**The Cyberarm Gyromount (M&M p.36).** Give a character a compendium **Cyberarm (Obvious)** (cyberlimbs), then drag **Cyberarm Gyromount (Cyberlimb)** onto it so it is installed in the limb.
+- [ ] Fire an assault rifle SA twice. The second shot's roll options say **Gyro −1 of recoil (up to 3 off movement too)**. The GM window's *Gyro 3 — off movement* reads 3; tick *Attacker running*: the TN rises by 1 only (4 − 3).
+- [ ] Fire an **MMG** or **HMG**: no gyro line, and the breakdown carries *⚠ … holds a weapon up to a light machine gun — not counted*.
+- [ ] The Combat Pool is **not** halved, the soak armour has no +1, and melee has no +4: those belong to the harness, not the arm.
+- [ ] Drag a loose **Cyberarm Gyromount** onto the sheet (not into a limb): firing says *works only while it is installed in a cyberarm*, no gyro.
+- [ ] Put the cyberarm in **Storage**: the gyro goes away.
+- [ ] Add a worn **Gyro Mount (Weapon)** (5) too: the gyro is **5**, not 8, and the breakdown says only the higher counts.
+
+**Vehicle gyro-stabilization (R3 p.142).** On a vehicle with Body 4 and a **Small Turret**, add **Vehicle Gyro-Stabilization** from the Mods tab (the mod shop lists it under *Weapon mounts*).
+- [ ] Rating 4: Handling unchanged. Raise the rating to 6: the Handling shown is **+2** on-road and off-road, and the stat breakdown names the gyro.
+- [ ] Rating 9 (over Body × 2 = 8): the vehicle shows a warning. Add a **Gunnery Recoil Adjuster**: a warning says they are not compatible; nothing is refused.
+- [ ] Link an MMG to the turret and roll it: the Fire Mode & Recoil dialog's compensation includes *gyro-stabilisation N*, and a line says it works only on fixed mounts and turrets and, for a walker, off movement too. On a **Pintle Mount** it is not counted.
+- [ ] The **Bike Gyro-Stabilization Gear** changes no Handling and no recoil.
+- [ ] Designer: the mod costs 1,000¥ a level, load rating + 24 kg, design points 15 a level.
+
+## 193. ⚡ Shock Glove and Shock Hand charges (TODO 239 — SR3 pp.275-276, p.124; M&M p.42; **full Foundry restart**: the melee data model gained `chargeMax`, `chargesLeft`, `rechargeAt`, `rechargeMinutes`; reload all clients)
+Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M melee). The item sheets show *Charges*, *Charges left*, *Recharge (minutes)*, ⚡ **Recharge** and **Refill now**, and *⚡ 8 of 8 discharges left* (12 of 12 uses for the hand).
+- [ ] Win a melee exchange with the glove. The result card shows the fist code, the extra 7S Stun with its own *Resist the Shock* button, and **⚡ Shock Glove: 8 of 8 discharges left (SR3 p.276) — this hit uses one** with a **⚡ Spend a charge** button. Nothing was spent yet.
+- [ ] Click **Spend a charge** as the glove's owner: the item reads 7 of 8, a notice says so, the button disables. A *different player's* client sees the button disabled.
+- [ ] Set *Charges left* to 0 on the sheet and win again: the card shows the fist only, an amber *no shock; the GM decides* line, **no** Resist-the-Shock button, and (for the GM only) **⚡ Deliver the 7S Stun anyway (GM)**. Click it: a second card posts the staged extra with its Resist button. A player cannot click it.
+- [ ] Click ⚡ **Recharge** on the empty glove: it says it is recharging, 1 hour to go, and a win in the meantime delivers nothing. Advance the world clock an hour (`game.time.advance(3600)`): the sheet reads 8 of 8 again, with no click.
+- [ ] **Refill now** makes a recharging glove full at once. Blank *Charges left* means full.
+- [ ] The Shock Hand: win a hit — *12 of 12 uses left*, Spend works; empty it: the hit still posts its 8S Stun (the weapon's own code) with the amber warning and no spend button; ⚡ **Recharge** fills it at once (the book prints no time).
+- [ ] A **Stun Baton** has no charge fields filled and no charge line. Typing a *Charges (capacity)* of 3 on it starts counting.
+- [ ] After the 0.10.0 migration an **owned** glove's description no longer says *By hand: counting discharges*; a description a GM rewrote is untouched.

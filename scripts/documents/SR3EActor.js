@@ -41,6 +41,9 @@ import { OffRoad } from '../data/off-road.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
 import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
+import { Gyro } from '../data/gyro.mjs';
+import { ShockCharges } from '../data/shock-charges.mjs';
+import { ItemMods } from '../data/item-mods.mjs';
 import { Misfire } from '../data/misfire.mjs';
 import { InitiateAstral } from '../data/initiate-astral.mjs';
 import { Geasa } from '../data/geasa.mjs';
@@ -7741,6 +7744,85 @@ _prepareCharacter(sys, attr) {
   }
 
   /**
+   * A shock weapon's extra Damage Code on the melee card (SR3 p.275-276, p.124): staged by the same net successes as the fist, with its own
+   * Resist the Shock button (`shock`: Impact armour at half). `winner` is the actor whose weapon delivers it (a STR code reads it).
+   */
+  static _shockExtraHtml({ extraCode, winner, loser, net, winnerWeaponName, attackerActorId }) {
+    const extraBase = extraCode ? game.sr3e.SR3EItem.parseDamageCode(extraCode, winner) : null;
+    if (!extraBase) return '';
+    const loserName = loser?.name ?? 'Loser';
+    const _xs = game.sr3e.SR3EItem.stageDamage(extraBase, net, { meleeRules: true });
+    const _xTrack = extraBase.isStun ? 'Stun' : 'Physical';
+    const _xPayload = JSON.stringify({
+      attackerActorId,
+      targetActorId:   actorRef(loser),
+      isMelee:         true,
+      shock:           true,
+      shockCode:       extraCode,   // the Power printed on the shock code sets the stun (SR3 p.124-125)
+      stagedPower:     _xs.power,
+      stagedLevel:     _xs.level,
+      isStun:          extraBase.isStun,
+      rawDamage:       extraCode,
+    }).replace(/'/g, '&#39;');
+    return `
+        <div class="sr-staging-result">⚡ Extra ${extraCode} (${winnerWeaponName}) — resisted separately; net ${net} hit${net !== 1 ? 's' : ''} → <strong>${_xs.power}${_xs.level} ${_xTrack}</strong>
+          <div style="font-size:11px;color:var(--sr-muted)">Shock weapon: Impact armour counts at half, rounded down (SR3 p.124).</div></div>
+        <div class="sr-soak-action">
+          <button class="sr-soak-btn" data-payload='${_xPayload}'>
+            ⚡ ${loserName}: Resist the Shock (${extraCode})
+          </button>
+        </div>`;
+  }
+
+  /**
+   * The charge line under a shock hit (TODO 239): how many are left, a ⚡ Spend a charge button (offered, never done — the weapon's owner or
+   * the GM clicks it), and, for a spent weapon, the warning plus — for the GM only — a button to deliver the extra anyway.
+   */
+  static _shockChargeHtml({ weapon, winner, loser, net, extraCode, delivers, warning, weaponName, attackerActorId }) {
+    const now = game.time?.worldTime ?? 0;
+    const esc = v => foundry.utils.escapeHTML(String(v ?? ''));
+    const line = ShockCharges.cardLine(weapon, now);
+    const spend = JSON.stringify({ actorId: actorRef(winner), targetActorId: actorRef(winner), itemId: weapon.id }).replace(/'/g, '&#39;');
+    const over = JSON.stringify({ actorId: actorRef(winner), winnerActorId: actorRef(winner), targetActorId: actorRef(loser), attackerActorId,
+      extraCode, net, weaponName }).replace(/'/g, '&#39;');
+    return `
+        <div class="sr-staging-result" ${delivers ? '' : 'style="color:var(--sr-amber)"'}>${esc(delivers ? line : (warning || line))}</div>
+        <div class="sr-soak-action">
+          ${delivers ? `<button class="sr-shock-charge-btn" data-payload='${spend}'>⚡ Spend a charge</button>` : ''}
+          ${!delivers && extraCode ? `<button class="sr-shock-override-btn" data-payload='${over}'>⚡ Deliver the ${esc(extraCode)} anyway (GM)</button>` : ''}
+        </div>`;
+  }
+
+  /** ⚡ Spend a charge — the weapon's owner or the GM. Takes one (never below 0) and says what is left. */
+  static async handleShockChargeClick(btn) {
+    const p = JSON.parse(btn.dataset.payload ?? '{}');
+    const actor = actorFrom(p.actorId);
+    const item = actor?.items?.get?.(p.itemId);
+    if (!item) return;
+    const now = game.time?.worldTime ?? 0;
+    const { left, update } = ShockCharges.spend(item, now, 1);
+    if (!Object.keys(update).length) { ui.notifications.warn(`${item.name} has no charge left to spend.`); return; }
+    await item.update(update);
+    ui.notifications.info(`${item.name}: ${left} of ${ShockCharges.capacity(item)} ${ShockCharges.state(item, now).what} left.`);
+  }
+
+  /** ⚡ Deliver the extra anyway (GM): post the staged extra and its Resist button as if the weapon were charged. */
+  static async handleShockOverrideClick(btn) {
+    const p = JSON.parse(btn.dataset.payload ?? '{}');
+    const winner = actorFrom(p.winnerActorId);
+    const loser = actorFrom(p.targetActorId);
+    const html = SR3EActor._shockExtraHtml({ extraCode: p.extraCode, winner, loser, net: Number(p.net) || 0,
+      winnerWeaponName: p.weaponName ?? '', attackerActorId: p.attackerActorId });
+    if (!html) return;
+    await ChatMessage.create({
+      speaker: { alias: 'Melee Result' },
+      content: `<div class="sr-roll-card sr-melee-card">
+          <div class="sr-roll-header">⚡ ${winner?.name ?? ''} — shock delivered anyway (GM)</div>${html}</div>`,
+      style: CONST.CHAT_MESSAGE_STYLES.ROLL,
+    });
+  }
+
+  /**
    * Post the melee result — announces winner, staged damage, and resist button.
    */
   static async _postMeleeResult(ctx, atkDice, defDice) {
@@ -7846,31 +7928,16 @@ _prepareCharacter(sys, attr) {
     // The weapon's extra Damage Code — the Shock Glove's +7S Stun (SR3 p.275-276, p.124): its OWN Resist Damage
     // button, because a different Power and Level cannot share one test. Staged by the same net successes as the
     // fist, resisted with Impact armour at half (`shock`); the GM applies the wound.
-    let extraHtml = '';
+    // Charges (TODO 239, SR3 p.276; M&M p.42): a charged weapon delivers it and OFFERS to spend a charge; a spent one delivers none —
+    // the card says so and the GM may deliver it anyway. A weapon with no capacity is not counted.
     const extraCode = ExtraDamage.winnerExtra(ctx, _mo.winnerIsAtk);
-    const extraBase = extraCode ? game.sr3e.SR3EItem.parseDamageCode(extraCode, winner) : null;
-    if (extraBase) {
-      const _xs = game.sr3e.SR3EItem.stageDamage(extraBase, net, { meleeRules: true });
-      const _xTrack = extraBase.isStun ? 'Stun' : 'Physical';
-      const _xPayload = JSON.stringify({
-        attackerActorId: ctx.attackerActorId,
-        targetActorId:   actorRef(loser),
-        isMelee:         true,
-        shock:           true,
-        shockCode:       extraCode,   // the Power printed on the shock code sets the stun (SR3 p.124-125)
-        stagedPower:     _xs.power,
-        stagedLevel:     _xs.level,
-        isStun:          extraBase.isStun,
-        rawDamage:       extraCode,
-      }).replace(/'/g, '&#39;');
-      extraHtml = `
-        <div class="sr-staging-result">⚡ Extra ${extraCode} (${winnerWeaponName}) — resisted separately; net ${net} hit${net !== 1 ? 's' : ''} → <strong>${_xs.power}${_xs.level} ${_xTrack}</strong>
-          <div style="font-size:11px;color:var(--sr-muted)">Shock weapon: Impact armour counts at half, rounded down (SR3 p.124). Discharges: 8, then a 1-hour recharge (p.276) — not tracked.</div></div>
-        <div class="sr-soak-action">
-          <button class="sr-soak-btn" data-payload='${_xPayload}'>
-            ⚡ ${loserName}: Resist the Shock (${extraCode})
-          </button>
-        </div>`;
+    const winnerWeapon = winnerWeaponId ? winner?.items?.get?.(winnerWeaponId) ?? null : null;
+    const _charge = winnerWeapon ? ShockCharges.delivers(winnerWeapon, game.time?.worldTime ?? 0) : { delivers: true, tracked: false };
+    let extraHtml = extraCode && _charge.delivers
+      ? SR3EActor._shockExtraHtml({ extraCode, winner, loser, net, winnerWeaponName, attackerActorId: ctx.attackerActorId }) : '';
+    if (_charge.tracked) {
+      extraHtml += SR3EActor._shockChargeHtml({ weapon: winnerWeapon, winner, loser, net, extraCode, delivers: _charge.delivers,
+        warning: _charge.warning, weaponName: winnerWeaponName, attackerActorId: ctx.attackerActorId });
     }
 
     // ⚠ "Instead" is EXCLUSIVE — a charger who took damage does NOT also roll Quickness. When
@@ -9070,10 +9137,21 @@ _prepareCharacter(sys, attr) {
       && !SR3EActor._itemFlag(i, 'stored')) ?? null;
   }
 
-  /** Its rating (standard 5, deluxe 6 — the packs store it); 0 when none is worn. */
-  static gyroRating(actor) {
-    const g = SR3EActor.gyroMount(actor);
-    return g ? Math.max(0, itemRating(g) || 5) : 0;
+  /**
+   * The gyro this actor fires `weapon` with, and why (TODO 368): the worn harness (standard 5, deluxe 6, Max-Gyro 7 — the packs store it)
+   * or a Cyberarm Gyromount (M&M p.36: 3, installed in a cyberarm, a weapon up to a light machine gun), the higher of the two, never
+   * both. `{ rating, source, name, sources, warnings }` — `Gyro.pick`. No `weapon`: no size check.
+   */
+  static gyroFor(actor, weapon = null) {
+    const harness = SR3EActor.gyroMount(actor);
+    // Installed cyberware, built into a limb too — never anything in Storage (the same reach as a smartlink).
+    const cyberarms = [...CyberCapacity.flatten(actor?.items ?? [])].filter(i => Gyro.isCyberarm(i) && ItemMods.passesToActor(i));
+    return Gyro.pick({ harness, harnessRating: harness ? itemRating(harness) : 0, cyberarms, weapon });
+  }
+
+  /** The gyro's rating (0 = none) — `gyroFor`. The harness's costs (melee TN, Combat Pool, armour) still come only from `gyroMount`. */
+  static gyroRating(actor, weapon = null) {
+    return SR3EActor.gyroFor(actor, weapon).rating;
   }
 
   /** +4 to the wearer's melee target numbers (p.282). */

@@ -104,13 +104,13 @@ export async function run(t) {
 
   /* ── The wiring, source-level (needs Foundry to run) ──────────────────────── */
   const item = read('scripts/documents/SR3EItem.js'), act = read('scripts/documents/SR3EActor.js');
-  t.ok('rollWeapon spends the gyro on recoil before the TN', /gyroOnRecoil\(game\.sr3e\.SR3EActor\.gyroRating\(actor\)/.test(item)
+  t.ok('rollWeapon spends the gyro on recoil before the TN', /gyroOnRecoil\(gyroSource\.rating/.test(item)
     && /const recoilTNMod\s+= gyro\.recoil;/.test(item));
   t.ok('…and hands what is left to the GM window', /gyroLeft:\s+gyro\.left/.test(item));
   t.ok('the GM window subtracts it from the ticked movement', /clampTN\(baseTN \+ sumModifiers\(state\) - gyroOff - podOff\)/.test(item));
   t.ok('…and the movement offset is the GM\'s number, pre-filled with the full rating',
     /id="sr-gm-gyro" value="\$\{ctx\.gyroLeft \?\? 0\}" min="0" max="\$\{ctx\.gyroRating\}"/.test(item)
-    && /gyroOffset\(state, gyroLeft\)/.test(item) && /gyroRating:\s+game\.sr3e\.SR3EActor\.gyroRating\(actor\)/.test(item));
+    && /gyroOffset\(state, gyroLeft\)/.test(item) && /gyroRating:\s+gyroSource\.rating/.test(item));
   t.ok('melee adds +4 to each fighter wearing one', /A\.woundTN\(actor\) \+ A\.gyroMeleeTN\(actor\)/.test(item)
     && /A\.woundTN\(targetActor\) \+ A\.gyroMeleeTN\(targetActor\)/.test(item));
   t.ok('the Combat Pool is halved while one is worn, rounded down (data/combat-pool.mjs, TODO 213)', /CombatPool\.figure\(\{[^}]*gyro: gyroWorn \}\)/.test(act));

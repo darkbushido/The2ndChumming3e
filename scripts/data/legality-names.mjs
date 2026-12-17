@@ -1315,5 +1315,6 @@ export const LEGALITY_BY_NAME = {
   "vehiclemod|Turbocharging/Superconductive Drive (Vehicle)": "Legal",
   "vehiclemod|Valkyrie Module (Vehicle)": "Legal",
   "vehiclemod|Vehicle Armor (Vehicle)": "Legal",
+  "vehiclemod|Vehicle Gyro-Stabilization (Vehicle)": "Legal",
   "vehiclemod|White-Light (Vehicle)": "Legal",
 };

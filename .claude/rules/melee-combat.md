@@ -85,8 +85,19 @@ never a second settings list.
 `system.extraDamage` ("7S Stun") is a second code delivered with the first (`scripts/data/extra-damage.mjs`); the
 fist stays `(STR-1)M Stun` in `damage`. The melee Result posts a **second Resist button** for it (`shock: true`):
 staged by the **same net successes**, resisted separately, **Impact armour at half, rounded down** (SR3 p.124).
-Not modelled: the 8 discharges and 1-hour recharge. ⚠ Two codes with
+⚠ Two codes with
 different Power and Level cannot share one Damage Resistance Test.
+
+### Shock Glove and Shock Hand charges  · *SR3 p.276, M&M p.42* · `scripts/data/shock-charges.mjs` · TODO 239
+The glove "can be discharged 8 times before requiring a 1-hour recharge" (SR3 p.276); the Shock Hand "must be recharged after 12 uses"
+(M&M p.42, no time printed). Counted on the melee item: `chargeMax` (0 = by name: glove 8, hand 12), `chargesLeft` (null = full),
+`rechargeAt` (world-time seconds, 0 = none), `rechargeMinutes` (0 = by name: glove 60, hand instant). **A hit that delivers the shock is one use.**
+- A charged weapon delivers it and the melee card **offers** ⚡ Spend a charge (`.sr-shock-charge-btn`, owner or GM, one-shot) — never spent for you.
+- ⚠ A **spent** glove delivers **no extra** (the fist's (STR-1)M stays): the card says so and the GM alone gets ⚡ Deliver anyway
+  (`.sr-shock-override-btn`). A spent Shock Hand's code is its whole damage, so it still posts, with the warning. Never a refusal.
+- Recharge: the item sheet's ⚡ Recharge starts the glove's hour against `game.time.worldTime` (full again when the clock passes it, no click);
+  the hand is full at once. **Refill now** and the three fields are the GM's override. Owned copies keep working by name; the 0.10.0
+  migration replaces only the shipped "counting by hand" sentences (`ShockCharges.fixItem`).
 
 ### Shock weapons stun the target  · *SR3 p.124-125* · `scripts/data/shock-stun.mjs`
 *"A successful hit by a stun weapon stuns the target for a number of Combat Turns equal to the Power of the

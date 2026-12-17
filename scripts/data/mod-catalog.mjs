@@ -99,6 +99,7 @@ export const MODS = {
   'Ring Mount':                { shelf: 'weapons', blurb: 'A rotating roof ring the gunner stands in: full circle of fire.' },
   'Ring Mount(Door Mount)':    { shelf: 'weapons', blurb: 'A ring-style mount set in a door or hatch.' },
   'Gunnery Recoil Adjuster':   { shelf: 'weapons', blurb: 'Micro-actuators on a fixed mount or turret: −1 recoil a level.' },
+  'Vehicle Gyro-Stabilization': { shelf: 'weapons', blurb: 'Gyros for fixed-mount and turret weapons: 1 off recoil a level; Handling worse past Body.' },
   'Launch Control System(Medium)': { shelf: 'weapons', blurb: 'Fires one more rocket or missile per pass (uses a firmpoint).' },
   'Launch Control System(Heavy)':  { shelf: 'weapons', blurb: 'Fires one more anti-ship rocket or missile per pass (uses a hardpoint).' },
   'External Missile Mount':    { shelf: 'weapons', blurb: 'Roof rack or wing pylon for rockets and missiles; up to Body of them.' },

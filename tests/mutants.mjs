@@ -53,6 +53,8 @@ const BLOODSPIRITS = { module: '../scripts/data/blood-spirits.mjs', klass: 'Bloo
 const ARMORART = { module: '../scripts/data/armor-art.mjs', klass: 'ArmorArt' };
 const SPIRITART = { module: '../scripts/data/spirit-art.mjs', klass: 'SpiritArt' };
 const ORTHOMODE = { module: '../scripts/data/orthodox-mode.mjs', klass: 'OrthodoxMode' };
+const GYRO368 = { module: '../scripts/data/gyro.mjs', klass: 'Gyro' };
+const SHOCKCH = { module: '../scripts/data/shock-charges.mjs', klass: 'ShockCharges' };
 const SHOCKSTUN = { module: '../scripts/data/shock-stun.mjs', klass: 'ShockStun' };
 const EXTRADMG = { module: '../scripts/data/extra-damage.mjs', klass: 'ExtraDamage' };
 const INTEGRALRC = { module: '../scripts/data/integral-rc.mjs', klass: 'IntegralRC' };
@@ -9422,5 +9424,109 @@ export const MUTANTS = [
               to:   '<button class="sr-side-drive-btn"',
               from: '<button class="sr-side-gone-btn"' },
     was: 'the side-firing card offered only the Crash Test, not the Driving Test the book calls for (R3 p.136, TODO 308)',
+  },
+  /* ── TODO 368: gyros ─────────────────────────────────────────────────────────────────────────── */
+  {
+    id: 'gyro-cyberarm-and-harness-summed', suite: 'gyro-sources', ...GYRO368, method: 'pick', needsOriginal: 'pickOriginal',
+    was: 'a harness and a Cyberarm Gyromount ADDED together — a weapon is held by one mount, so the higher counts (SR3 p.280, M&M p.36; TODO 368)',
+    impl: function (p) { const r = this.pickOriginal(p); return { ...r, rating: r.sources.reduce((n, x) => n + x.rating, 0) }; },
+  },
+  {
+    id: 'gyro-cyberarm-ignores-weapon-size', suite: 'gyro-sources', ...GYRO368, method: 'tooHeavyForCyberarm',
+    was: 'the cyberarm gyromount held a heavy machine gun or an assault cannon — M&M p.36: up to and including a light machine gun (TODO 368)',
+    impl: () => false,
+  },
+  {
+    id: 'gyro-cyberarm-loose-counts', suite: 'gyro-sources', ...GYRO368, method: 'pick', needsOriginal: 'pickOriginal2',
+    was: 'a Cyberarm Gyromount sitting loose, in no limb, still gave its 3 — M&M p.36: it works only while installed in a cyberarm (TODO 368)',
+    impl: function (p) { return this.pickOriginal2({ ...p, cyberarms: (p.cyberarms ?? []).map(c => ({ ...c, builtIn: true })) }); },
+  },
+  {
+    id: 'gyro-cyberarm-rated-as-harness', suite: 'gyro-sources', ...GYRO368, method: 'cyberarmRating',
+    was: 'the cyberarm gyromount read as a standard harness 5 — M&M p.36 prints 3 points of recoil reduction (TODO 368)',
+    impl: item => (Number(item?.system?.rating) > 0 ? Number(item.system.rating) : 5),
+  },
+  {
+    id: 'gyro-vehicle-penalty-off-by-one', suite: 'gyro-sources', ...GYRO368, method: 'handlingPenalty',
+    was: 'a vehicle gyro at exactly Body already cost Handling — R3 p.142: +1 Handling for every point GREATER than Body (TODO 368)',
+    impl: (total, body) => (Number(total) >= Number(body) ? Number(total) - Number(body) + 1 : 0),
+  },
+  {
+    id: 'gyro-vehicle-handling-ignored', suite: 'gyro-sources', ...GYRO368, method: 'handlingPenalty',
+    was: 'a vehicle with gyro-stabilisation far over its Body kept its Handling — R3 p.142: +1 Handling a point over (TODO 368)',
+    impl: () => 0,
+  },
+  {
+    id: 'gyro-vehicle-max-is-body', suite: 'gyro-sources', ...GYRO368, method: 'maxLevel',
+    was: 'the most vehicle gyro levels read as Body, not Body x 2 (R3 p.142; TODO 368)',
+    impl: body => Math.max(0, Number(body) || 0),
+  },
+  {
+    id: 'gyro-actor-ignores-cyberarm', suite: 'gyro-sources', ...ACTOR, method: 'gyroFor',
+    was: 'the shooter\'s gyro read only the worn harness — an installed Cyberarm Gyromount never reduced recoil (TODO 368)',
+    impl: function (actor) { const h = this.gyroMount(actor); return { rating: h ? 5 : 0, source: h ? 'harness' : null, name: '', sources: [], warnings: [] }; },
+  },
+  {
+    id: 'gyro-weapon-not-passed', suite: 'gyro-sources',
+    source: { file: 'scripts/documents/SR3EItem.js', to: 'gyroFor(actor, this)', from: 'gyroFor(actor)' },
+    was: 'rollWeapon asked for the gyro without the weapon, so a cyberarm gyromount held a heavy machine gun (TODO 368)',
+  },
+  /* ── TODO 239: Shock Glove charges ───────────────────────────────────────────────────────────── */
+  {
+    id: 'shock-glove-ten-charges', suite: 'shock-charges', ...SHOCKCH, method: 'capacity', needsOriginal: 'capacityOriginal',
+    was: 'the Shock Glove held 10 discharges — SR3 p.276: eight (TODO 239)',
+    impl: function (item) { const c = this.capacityOriginal(item); return c === 8 ? 10 : c; },
+  },
+  {
+    id: 'shock-spend-below-zero', suite: 'shock-charges', ...SHOCKCH, method: 'spend',
+    was: 'a spent weapon went to −1 on the next spend — nothing is left to take (TODO 239)',
+    impl: function (item, now = 0, n = 1) { const left = this.left(item, now); if (left === null) return { left: null, update: {} };
+      const next = left - n; return { left: next, update: { 'system.chargesLeft': next, 'system.rechargeAt': 0 } }; },
+  },
+  {
+    id: 'shock-spent-weapon-still-delivers', suite: 'shock-charges', ...SHOCKCH, method: 'delivers',
+    was: 'a Shock Glove with no charge left still delivered its extra 7S Stun — SR3 p.276: it must recharge first (TODO 239)',
+    impl: function (item, now = 0) { return { delivers: true, tracked: this.tracked(item), state: this.state(item, now), warning: '' }; },
+  },
+  {
+    id: 'shock-recharge-always-instant', suite: 'shock-charges', ...SHOCKCH, method: 'recharge',
+    was: 'the Shock Glove was full the moment recharge was clicked — SR3 p.276: a 1-hour recharge (TODO 239)',
+    impl: (item, now = 0) => ({ instant: true, until: Number(now) || 0, update: { 'system.chargesLeft': null, 'system.rechargeAt': 0 } }),
+  },
+  {
+    id: 'shock-finished-recharge-stays-empty', suite: 'shock-charges', ...SHOCKCH, method: 'left',
+    was: 'a glove whose hour was up still read 0 — the finished recharge must give it back its charges (TODO 239)',
+    impl: function (item, now = 0) {
+      const max = this.capacity(item);
+      if (max <= 0) return null;
+      if (this.recharging(item, now)) return 0;
+      const s = item?.system?.chargesLeft;
+      return (s === null || s === undefined || s === '') ? max : Math.min(max, Math.max(0, Math.trunc(Number(s))));
+    },
+  },
+  {
+    id: 'shock-hand-recharges-in-an-hour', suite: 'shock-charges', ...SHOCKCH, method: 'rechargeSeconds', needsOriginal: 'rechargeSecondsOriginal',
+    was: 'the Shock Hand was given the glove\'s 1-hour recharge — M&M p.42 prints no time, so it is full at once (TODO 239)',
+    impl: function (item) { return this.rechargeSecondsOriginal(item) || 3600; },
+  },
+  {
+    id: 'shock-text-fix-overwrites', suite: 'shock-charges', ...SHOCKCH, method: 'fixItem',
+    was: 'the migration replaced a Shock Glove\'s whole description, a GM\'s own words included (TODO 239)',
+    impl: item => (item?.type === 'melee' && /shock (glove|hand)/i.test(item?.name ?? '') ? { 'system.description': '<p>replaced</p>' } : null),
+  },
+  {
+    id: 'shock-spent-extra-still-posted', suite: 'shock-charges',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'extraCode && _charge.delivers\n      ? SR3EActor._shockExtraHtml(', from: 'extraCode\n      ? SR3EActor._shockExtraHtml(' },
+    was: 'the melee card posted the glove\'s extra Resist button even with no charge left (TODO 239)',
+  },
+  {
+    id: 'shock-charge-anyone-spends', suite: 'shock-charges',
+    source: { file: 'scripts/sr3e.js', to: "if (pl && !_mineId(pl.actorId)) return _denyBtn(btn, 'Only the weapon’s owner (or the GM) spends its charge.');", from: "if (pl && false) return _denyBtn(btn, 'Only the weapon’s owner (or the GM) spends its charge.');" },
+    was: 'any player could spend a charge off another character\'s glove (TODO 239)',
+  },
+  {
+    id: 'shock-override-anyone', suite: 'shock-charges',
+    source: { file: 'scripts/sr3e.js', to: "if (!game.user.isGM) return _denyBtn(btn, 'Only the GM delivers the shock of a spent weapon.');", from: "if (false) return _denyBtn(btn, 'Only the GM delivers the shock of a spent weapon.');" },
+    was: 'any player could deliver a spent glove\'s shock anyway (TODO 239)',
   },
 ];

@@ -34,6 +34,7 @@ import { SpellTarget } from '../data/spell-target.mjs';
 import { RangeBands } from '../data/range-bands.mjs';
 import { VehicleMounts } from '../data/vehicle-mounts.mjs';
 import { VehicleWeaponRecoil } from '../data/vehicle-weapon-recoil.mjs';
+import { Gyro } from '../data/gyro.mjs';
 import { OffRoad } from '../data/off-road.mjs';
 import { vehicleStat } from '../data/vehicle-mods.mjs';
 import { Fling } from '../data/fling.mjs';
@@ -1734,7 +1735,9 @@ export class SR3EItem extends Item {
   // A worn gyro soaks recoil first — p.113's one allowance against recoil + movement, cumulative with
   // compensation (already inside recoilTN). Its full rating also offsets movement in the GM window — the
   // maintainer's ruling (TODO 18), CC p.34's Max-Gyro wording.
-  const gyro         = game.sr3e.SR3EActor.gyroOnRecoil(game.sr3e.SR3EActor.gyroRating(actor), fireModeResult?.recoilTN ?? 0);
+  // TODO 368: the harness or a Cyberarm Gyromount (the higher; a weapon above an LMG is not held by the arm).
+  const gyroSource   = game.sr3e.SR3EActor.gyroFor(actor, this);
+  const gyro         = game.sr3e.SR3EActor.gyroOnRecoil(gyroSource.rating, fireModeResult?.recoilTN ?? 0);
   const recoilTNMod  = gyro.recoil;
   const woundPenalty = -(actor.system.woundMod ?? 0);
   // Layered armour · SR3 p.285 (TODO 112): +N to "all skills linked to Quickness" — which most
@@ -1749,6 +1752,7 @@ export class SR3EItem extends Item {
   const tnBreakdownParts = [];
   if (recoilTNMod)                           tnBreakdownParts.push(`Recoil +${recoilTNMod}`);
   if (gyro.used)                             tnBreakdownParts.push(`Gyro −${gyro.used} of recoil (up to ${gyro.left} off movement too)`);
+  for (const w of gyroSource.warnings)       tnBreakdownParts.push(`⚠ ${w}`);
   if (fireModeResult?.additionalTNPenalty)   tnBreakdownParts.push(`Multi-target +${fireModeResult.additionalTNPenalty}`);
   if (woundPenalty > 0)                      tnBreakdownParts.push(`Wound +${woundPenalty}`);
   if (minRangeWarning)                       tnBreakdownParts.push(`⚠ ${minRangeWarning}`);
@@ -1797,7 +1801,7 @@ export class SR3EItem extends Item {
     baseTN:       _baseTNForGM,
     baseNote:     [...tnBreakdownParts, ...(_gmBase.note ? [_gmBase.note] : [])].join(' | ') || null,
     gyroLeft:     gyro.left,   // TODO 18 — offsets the Attacker movement rows (p.113)
-    gyroRating:   game.sr3e.SR3EActor.gyroRating(actor),
+    gyroRating:   gyroSource.rating,
     gyroUsed:     gyro.used,
     pairOrdinal:  options.pairedShot ? 1 : 0,   // which of two guns — Ambidexterity's split (CC p.96)
     // A bipod / tripod on the gun (TODO 276): the GM ticks it when the shooter is stationary with it set up.
@@ -2065,6 +2069,8 @@ export class SR3EItem extends Item {
     const vProfile = VehicleWeaponRecoil.profile(this);
     const vComp    = VehicleWeaponRecoil.compensation({ mount: vmount, adjuster: VehicleWeaponRecoil.adjusterRating(actor.items),
       gyro: VehicleWeaponRecoil.gyroRating(actor.items), vehicleRc: actor.system?.recoilCompensation ?? 0 });
+    // R3 p.142 (TODO 368): what the vehicle's gyros say — stated in the dialog, nothing applied here (Handling is `VehicleMods`'s).
+    vComp.notes = Gyro.vehicle({ rating: VehicleWeaponRecoil.gyroRating(actor.items), body: actor.system?.attributes?.body?.base ?? 0 }).notes;
     let vFire = { mode: vProfile.modes.length === 1 ? vProfile.modes[0] : (vProfile.modes[0] ?? ''), rounds: 0, recoilTN: 0, comp: vComp.rc };
     if (vProfile.recoils) {
       vFire = await SR3EItem._promptVehicleFireMode(this, actor, vProfile, vComp, vmount);
@@ -2286,6 +2292,7 @@ export class SR3EItem extends Item {
         <p style="font-size:12px;margin:0 0 6px">${mountLine}</p>
         ${profile.heavy && !halve ? '<p style="font-size:12px;color:var(--sr-amber);margin:0 0 6px">⚠ Heavy weapon: 2× uncompensated recoil (SR3 p.153)</p>' : ''}
         ${comp.warnings.map(w => `<p style="font-size:12px;color:var(--sr-amber);margin:0 0 6px">⚠ ${esc(w)}</p>`).join('')}
+        ${(comp.notes ?? []).map(n => `<p style="font-size:12px;color:var(--sr-muted);margin:0 0 6px">${esc(n)}</p>`).join('')}
         <p style="font-size:12px;margin:0 0 6px">Rounds already fired this phase: <strong>${before}</strong> · compensation: ${partsLine}</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px">
           <label>Mode <select id="vfm-mode">${modeOpts}</select></label>
