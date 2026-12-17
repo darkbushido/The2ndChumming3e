@@ -1289,6 +1289,9 @@ export class SR3EItem extends Item {
     }
   }
 
+  // A spent disposable launcher (CC p.28, TODO 365): said and asked, never refused.
+  if (this.type === 'firearm' && Rocket.isLauncher(this.system) && !(await SR3EItem._confirmSpent(this, 'fire'))) return null;
+
   const isAoE = this.system.isAoE ?? false;
   let rawDamage = Shotgun.damageCode(this.system) || '';   // normal rounds in a Roomsweeper: 9M (SR3 p.277)
 
@@ -1345,7 +1348,8 @@ export class SR3EItem extends Item {
     // Take Aim applies to a thrown grenade or a launcher too (SR3 p.107, TODO 341).
     const aim = { max: SR3EItem.maxAim(actor, this), held: TakeAim.points(actor.system.aim, this.id) };
     aim.spans = aim.held > 0 && TakeAim.spans(actor.system.aim, game.sr3e.SR3EActionLedger?.phaseOf(actor));
-    const weaponOpts = await SR3EItem._promptWeaponRollOptionsAoE(rawDamage, actor, { throwDistance, pre, launcher, aim, rocket, intelligence, vehicles });
+    const weaponOpts = await SR3EItem._promptWeaponRollOptionsAoE(rawDamage, actor, { throwDistance, pre, launcher, aim, rocket, intelligence, vehicles,
+      launcherName: this.name, roundTN: rocket ? Rocket.targetMod(grenade?.system) : 0 });
     if (!weaponOpts) return null;
 
     let   tn                 = weaponOpts.tn;
@@ -1459,12 +1463,15 @@ export class SR3EItem extends Item {
     options.grenadeType      = weaponOpts.grenadeType ?? 'standard';
     options.aoeWarhead       = rocket ? Rocket.warhead(grenade?.system) : '';   // '' = not a rocket (TODO 233)
     options.aoeIntelligence  = intelligence;   // comes off the scatter (p.120)
+    options.aoeScatterBonus  = rocket ? Rocket.scatterBonus(grenade?.system) : 0;   // 2D6 + 2 (CC p.28, TODO 365)
+    options.aoeRocketNotes   = rocket ? Rocket.fireNotes(this, grenade?.system) : [];   // exhaust, designator, spent — said, never applied
     options.skipWoundMod     = true;   // pre-applied in the roll-options TN (throwPreTN)
 
     // A thrown grenade is Throw Weapon; a launcher is Fire Weapon — Simple, SR3 p.106-107 (TODO 48).
     game.sr3e.SR3EActionLedger?.charge(actor, this._isConsumable() ? 'throwWeapon' : 'fireWeapon', this.name);
     await this._consumeThrown();
     await this._spendLaunchedRound();
+    if (rocket && Rocket.disposable(this.name, this.system)) await this.setFlag('The2ndChumming3e', 'spent', true);   // CC p.28 (TODO 365)
     return actor.rollPool(pool, tn, label, { ...options, karmaDiceCap });
   }
 
@@ -2489,6 +2496,22 @@ export class SR3EItem extends Item {
   }
 
   /**
+   * A disposable launcher that has fired is "useless except as an unwieldly club" (CC p.28, TODO 365). Not a refusal:
+   * the GM may rule otherwise (a houseruled reload kit), so ask — and a yes puts it back in service.
+   * Resolves true when nothing is spent, or the player says go on.
+   */
+  static async _confirmSpent(item, verb) {
+    if (!Rocket.disposable(item.name, item.system) || !item.getFlag('The2ndChumming3e', 'spent')) return true;
+    const go = await foundry.applications.api.DialogV2.confirm({
+      window: { title: `${item.name} is spent` },
+      content: `<p>${foundry.utils.escapeHTML(item.name)} is a disposable launcher and has already been fired — useless except as a club (CC p.28).</p><p>${verb === 'load' ? 'Load it' : 'Fire it'} anyway? The GM's ruling.</p>`,
+      yes: { default: false },
+    });
+    if (go) await item.unsetFlag('The2ndChumming3e', 'spent');
+    return !!go;
+  }
+
+  /**
    * Reload this firearm (or nock a bow/crossbow) from the actor's ammo stock · SR3 p.280, TODO 114.
    *
    * Magazine size comes from the gun's ammo-capacity string; compatible stock is filtered by
@@ -2503,6 +2526,7 @@ export class SR3EItem extends Item {
     if (this.type !== 'firearm' && !this._usesNockedAmmo()) return;
     const actor = this.actor;
     if (!actor) return;
+    if (this.type === 'firearm' && Rocket.isLauncher(this.system) && !(await SR3EItem._confirmSpent(this, 'load'))) return;
     game.sr3e.SR3EActionLedger?.begin(actor);   // snapshot for the GM's undo (TODO 48)
     const SR3E    = game.sr3e.SR3E;
     const trackOn = game.settings.get('The2ndChumming3e', 'trackAmmo');
@@ -2528,7 +2552,7 @@ export class SR3EItem extends Item {
       && AmmoStock.fits(i.system, gunMech, gunClasses, this.name)   // loose rounds fit any gun of their class; a clip only its own weapon (p.281)
       && SR3EItem.weaponAcceptsAmmoType(this.system, i.system.ammoType ?? 'regular')   // a flechette weapon takes no other type (TODO 161)
       && (!grenadeLauncher || MiniGrenade.isMiniGrenade(i.system))   // a launcher fires only mini-grenades (SR3 p.279, TODO 163)
-      && (!rocketLauncher || Rocket.isRocket(i.system)));   // …and a missile launcher only rockets and missiles (p.120)
+      && (!rocketLauncher || (Rocket.isRocket(i.system) && Rocket.fitsLauncher(i.system, this.name))));   // …and a missile launcher only rockets and missiles (p.120), a specialized one only its own (CC p.28, TODO 365)
     if (trackOn) stock = stock.filter(i => AmmoStock.stock(i.system).count > 0);
     if (stock.length === 0) {
       // Clips this gun would take but for their weapon — say whose they are (SR3 p.281, TODO 203).
@@ -2857,7 +2881,8 @@ export class SR3EItem extends Item {
     const throwDist  = opts.throwDistance ?? null;
     // Wound (and layered armour) — pre-applied, since the throw skips rollPool's wound modifier.
     const pre        = opts.pre ?? { mod: 0, parts: [] };
-    const baseTN     = 4 + pre.mod;
+    const roundTN    = Number(opts.roundTN) || 0;   // a round's own modifier — the Vogeljager at the ground, +4 (CC p.28, TODO 365)
+    const baseTN     = 4 + pre.mod + roundTN;
     const str        = Math.max(1, actor?.system?.attributes?.strength?.value
                               ?? actor?.system?.attributes?.strength?.base ?? 1);
     // ⚠ GRENADES have their own target-number row — Long is 8, not 6 (SR3 p.119). This used
@@ -2872,7 +2897,8 @@ export class SR3EItem extends Item {
     function bandFor(type) {
       if (throwDist == null) return null;
       const cfg = gTypes[type]; if (!cfg) return null;
-      const bands = cfg.rangeFixed ?? (cfg.rangeMult ? cfg.rangeMult.map(m => m * str) : null);
+      const bands = cfg.rangeFixed ? (opts.rocket ? Rocket.rangeBands(cfg.rangeFixed, opts.launcherName) : cfg.rangeFixed)   // the Briefcase Rocket: half (SotA2064 p.34)
+        : (cfg.rangeMult ? cfg.rangeMult.map(m => m * str) : null);
       if (!bands) return null;
       const labels = ['Short', 'Medium', 'Long', 'Extreme'];
       const tns = cfg.rangeTN ?? rangeTNarr;   // rockets use the ordinary row (p.111), grenades their own (p.119)
@@ -2890,8 +2916,8 @@ export class SR3EItem extends Item {
     // SR3 p.118: a mini-grenade arms only after about five metres — said, never enforced.
     const armNote   = opts.launcher && !MiniGrenade.arms(throwDist)
       ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚠ Under ${MiniGrenade.ARMS_AT} m: a mini-grenade does not arm before it has travelled about ${MiniGrenade.ARMS_AT} metres, and does not detonate if it hits anything first (SR3 p.118).</div>`
-      : opts.rocket && Rocket.tooClose(throwDist)
-      ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚠ Under ${Rocket.MIN_RANGE} m, a missile launcher's minimum range (SR3 p.111).</div>`
+      : opts.rocket && Rocket.tooClose(throwDist, opts.launcherName)
+      ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚠ Under ${Rocket.minRange(opts.launcherName)} m, a missile launcher's minimum range (SR3 p.111).</div>`
       : '';
     // A missile: its Intelligence in dice, and a vehicle's Signature as the TN (SR3 p.120, TODO 233).
     const missileRows = opts.rocket && opts.intelligence > 0 ? `
@@ -2917,7 +2943,7 @@ export class SR3EItem extends Item {
         // A missile at a vehicle: its Signature replaces the base 4 and the range (p.120); wounds and aim still count.
         const sig = el.querySelector('#sr-missile-vehicle')?.value;
         const target = sig
-          ? Rocket.vehicleTN(sig, el.querySelector('#sr-missile-urban')?.checked) + pre.mod
+          ? Rocket.vehicleTN(sig, el.querySelector('#sr-missile-urban')?.checked) + pre.mod + roundTN
           : baseTN + (b?.tnMod ?? 0);
         if (tnIn) tnIn.value = Math.max(2, target - aimed);
         if (note) note.textContent = b
@@ -2944,7 +2970,8 @@ export class SR3EItem extends Item {
           </div>
           <div style="margin-bottom:10px"><label>Target Number (TN):
             <input type="number" id="sr-tn" value="${defaultTN}" min="2" max="30" style="width:60px;margin-left:8px"/></label>
-            ${pre.parts.length ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚡ TN modifiers: ${pre.parts.join(", ")} (pre-applied)</div>` : ''}</div>
+            ${pre.parts.length ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚡ TN modifiers: ${pre.parts.join(", ")} (pre-applied)</div>` : ''}
+            ${roundTN ? `<div style="font-size:11px;color:var(--sr-amber);margin-top:4px">⚡ This round: ${roundTN > 0 ? '+' : ''}${roundTN} to the target number (CC p.28, pre-applied)</div>` : ''}</div>
           <div style="margin-bottom:10px"><label>Damage Code:
             <input type="text" id="sr-damage" value="${rawDamage}" style="width:80px;margin-left:8px"/></label></div>
           ${missileRows}

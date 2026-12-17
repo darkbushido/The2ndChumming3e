@@ -34,11 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**69 open.** 359 done — see [TODO-DONE.md](TODO-DONE.md).
+**67 open.** 361 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[232](#232) The Karma award table<br>[233](#233) Rockets and missiles<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[365](#365) Rockets and missiles: what TODO 233 did not cover (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[413](#413) The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number) |
+| 📕 Rules not implemented | [196](#196) Healing takes time — record the result, apply it when the time has passed<br>[209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[232](#232) The Karma award table<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[282](#282) Vehicle weapons fire with no recoil<br>[308](#308) Side-firing fixed mounts: recoil onto Handling and a Crash Test<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[367](#367) Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[390](#390) Movement modifiers outside the ranged window — remainder of #373 (provisional number)<br>[391](#391) Credstick grades limit what a stick can pay — remainder of #374 (provisional number)<br>[403](#403) Orthodox cybercombat: the icon rules 388 did not apply — remainder of #388 (provisional number)<br>[404](#404) Orthodox IC that does not fight like killer IC — found in 388 (provisional number)<br>[405](#405) Orthodox cybercombat: maneuvers and the other offensive utilities — found in 388 (provisional number)<br>[413](#413) The Sling Launcher's range is not the aerodynamic grenade's, and it does not scatter (provisional number) |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279)) |
@@ -113,18 +113,6 @@ tick-boxes that total a suggestion the GM can edit. Also not modelled from the s
 **between adventures** with training time (p.244-245, `#25`), the Open Test Karma re-roll
 (`KarmaPool.openTestRerollCost` exists, nothing calls it, p.246 `#71`), and Karma Pool committed to extended
 actions (p.248, `#74`).
-
-## 233. Rockets and missiles — **found in the 0.7.0 rules check, 2026-10-18**
-
-**Group:** 📕 Rules not implemented · **Systems:** ranged, gear
-
-**SR3 pp.279-281:** anti-personnel, anti-vehicle and high-explosive rockets and missiles (16D, blast −1/.5 m,
-−8/m, −1/m), missile Intelligence as targeting circuitry. None ship in the SR3 packs, and the launcher flow has no
-rocket/missile path (rules check `rules/weapons.md#101-109`). Wanted: the items, and the attack using the blast
-rules the grenade flow already has, with missile Intelligence added.
-
-**Built, waiting on the pack build** (2026-12-08): `scripts/data/rocket.mjs`, the attack flow and the six items in
-`packs-src/`. Left: `npm run packs:build` with Foundry closed, then TESTING.md §127. Remainders are [#365](#365).
 
 ## 239. Shock Glove charges — **found in the 0.7.0 rules check, 2026-10-19**
 
@@ -222,19 +210,6 @@ or becomes a fix.
 > 7. **Pack corrections made from the book** (reported by `tools/fix-mm-drugs.mjs`): Kamikaze 4P → 5P
 >    (the M&M item carried SR2's rating), CS Speed/Vector un-swapped, nine availabilities that were
 >    another column's value, Novocoke → Novacoke.
-
-## 365. Rockets and missiles: what TODO 233 did not cover (provisional number)
-
-**Group:** 📕 Rules not implemented · **Systems:** ranged, gear
-
-- The Cannon Companion and SOTA2064 launchers that name their own projectile (Arbelast II, Ballista, M79B1 LAW,
-  Briefcase Rocket, CC pp.28, SOTA pp.34-35) have no such items; they can load the core six or take a typed code.
-  Disposable ones print a capacity of "1" with no loading mechanism.
-- Vehicle-mounted missiles keep the vehicle weapon flow.
-- Maintainer: should speed loaders and belts be tied to one weapon like clips (SR3 p.281 says "clips")? And what
-  counts as an AV projectile's "miss" (p.280) — today the card flags only a roll with no successes.
-
-<a id="362"></a>
 
 ## 367. Weapon damage beyond the gas vent — remainder of [#278](TODO-DONE.md#278) (provisional number) — **filed 2026-12-08**
 

@@ -9,7 +9,7 @@ nav_order: 4
 # Ammunition
 {: .no_toc }
 
-Ammunition in the system's compendium packs. 418 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
+Ammunition in the system's compendium packs. 426 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
 
 | Name | Damage | Conceal | Per | Weight | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -354,9 +354,13 @@ Ammunition in the system's compendium packs. 418 entries, generated from the pac
 | Anti-Vehicle Mine | 12D | 6 | rounds | 5 | 10/1wk | 500¥ | CC p.42 | A mine using the anti-vehicle ammunition rules. |
 | Anti-Vehicle Missile | 16D |  | rounds | 3.25 | 12/14 days | 5,000¥ | SR3 p.281 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
 | Anti-Vehicle Rocket | 16D |  | rounds | 3 | 8/14 days | 2,000¥ | SR3 p.281 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
+| Arbelast II MAW Rocket | 15D |  | rounds | 2.5 | 8/48 hrs | 900¥ | CC p.28 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | Arrows | (As bow) | 3 | rounds | 0.1 | 3/36hrs | 10¥ | SR3 p.276 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | Assault Cannon Belt (100) | - | - | rounds | 0.125 | 6/3days | 4,250¥ | SR3 p.281 | This pack entry: 100 loose round(s). |
 | Assault Cannon Rnds | - | 3 | rounds | 0.125 | 5/3days | 450¥ | SR3 p.281 | This pack entry: 10 loose round(s). |
+| Ballista Mk I Rocket | 14D |  | rounds | 2.75 | 12/21 days | 1,000¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
+| Ballista Mk II Missile | 14D |  | rounds | 2.75 | 14/28 days | 2,000¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
+| Ballista Mk III Missile | 14D |  | rounds | 2.75 | 18/28 days | 2,500¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
 | Barret Model 121 Rnds | 1/2 Ballistic and Barrier Ratings | 6 | rounds | 0.075 | 14/30days | 200¥ | CC p.21 | Custom Barret rounds that work like APDS: half Ballistic armour and barrier rating. |
 | Big D (Cost 200¥) | (See Rules) | 8 | rounds | 1 | 16/14days | 200¥ | CC p.39 | A fireball shotgun shell: +2 Power at taser ranges with spread and choke, and it can set the target alight. |
 | Big D (Cost 20¥) | (See Rules) | 8 | rounds | 0.1 | 16/14days | 20¥ | CC p.39 | A fireball shotgun shell: +2 Power at taser ranges with spread and choke, and it can set the target alight. |
@@ -391,6 +395,7 @@ Ammunition in the system's compendium packs. 418 entries, generated from the pac
 | Gel Rnds | (see rules) | 8 | rounds | 0.025 | 4/48hrs | 30¥ | SR3 p.281 | Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. |
 | Glazer Rnds (1) | (See Rules) | 8 | rounds | 0.05 | 10/1wk | 8¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
 | Glazer Rnds (10) | (See Rules) | 8 | rounds | 0.05 | 10/1wk | 75¥ | CC p.38 | +2 Power, and +1 Damage Level against the unarmoured. |
+| Great Dragon ATGM Missile | 20D |  | rounds | 3 | 8/48 hrs | 1,000¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
 | Gyrojet Rockets (Plus) (10) | (See Rules) | 8 | rounds | 0.2 | 14/3wks | 120¥ | CC p.40 | 6 mm rockets for a gyrojet pistol, exploding on impact with the pistol's Damage Code. |
 | Gyrojet Rockets (Stand.)(10) | (As Weapon) | 8 | rounds | 0.175 | 4/48hrs | 80¥ | CC p.40 | 6 mm rockets for a gyrojet pistol, exploding on impact with the pistol's Damage Code. |
 | Gyrojet Seeker Heads Plus.(10) | (As Rocket) | 7 | rounds | 0.025 | 15/4.5wks | 240¥ | CC p.40 | Gyrojet heads that home on a laser, microwave or radar designator (chosen when bought), fired indirectly with 2D6 scatter. |
@@ -402,6 +407,7 @@ Ammunition in the system's compendium packs. 418 entries, generated from the pac
 | Hollow Point Rnds | (See Rules) | 8 | rounds | 0.05 | 5/48hrs | 50¥ | CC p.38 | +1 Power, or +3 against an unarmoured target. |
 | Incendiary Rnds | (See Rules) | 8 | rounds | 0.075 | 10/1wk | 150¥ | CC p.38 | Burning magnesium tracer rounds that keep burning the target each turn and can ignite materials. |
 | Incendiary Round B | (Special) | 3 | rounds | 4 | 18/2wks | 150¥ | CC p.43 | A mortar round using the incendiary grenade rules, with a 20 m radius. |
+| M79B1 LAW Rocket | 12D |  | rounds | 2.5 | 6/36 hrs | 750¥ | CC p.28 | Standard rounds — the Damage Code printed for the gun already assumes them. |
 | Mercury Rnds | (See Rules) | 8 | rounds | 0.075 | 6/48hrs | 50¥ | CC p.38 | Works like Glazer rounds but without the +2 Power. |
 | Micro Flares | 4M | 10 | rounds | 0 | Always | 75¥ | SR3 p.295 | Fired like a bullet, it bursts into sparks at the 60 m extreme range as a signal; as an attack it does 4M and may ignite the target. |
 | Net Rnds (Large) | (See Rules) | 5 | rounds | 7.5 | 4/48hrs | 3,000¥ | CC p.40 | Ammunition for a net gun; the normal size fits both sizes of gun, the large only the large gun. |
@@ -430,4 +436,6 @@ Ammunition in the system's compendium packs. 418 entries, generated from the pac
 | Tracker Rnds (Standard) | (See Rules) | 8 | rounds | 0.1 | Rating/1wk | 0¥ | CC p.38 | Lodges a transponder in the target so it can be followed. |
 | Tracker Standard | (See Rules) | 8 | rounds | 0.1 | 1/1wk | 300¥ | CC p.38 | Lodges a transponder in the target so it can be followed. |
 | Trapdoor Smart Mine | 14D | 8 | rounds | 15 | 14/21days | 10,000¥ | CC p.42 | A smart mine (Sensor 4, Pilot 2, 500 m scan) that fires one anti-vehicle submunition up to 100 m, Pilot standing in for Gunnery. |
+| Vogeljager Missile (anti-air) | 14D |  | rounds | 17 | 18/28 days | 5,000¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
+| Vogeljager Missile (ground target) | 8D |  | rounds | 17 | 18/28 days | 5,000¥ | CC p.28 | Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies. |
 | White Phosphorus Round B | 15S/12L | 3 | rounds | 4 | 18/2wks | 350¥ | CC p.43 | Works like the white phosphorus grenade with higher damage codes: a blast, then burning chemical keeps hurting. |

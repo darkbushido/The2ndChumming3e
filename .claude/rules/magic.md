@@ -509,6 +509,11 @@ Table and flesh-form rules `scripts/data/insect-spirits.mjs` (`InsectSpirits`); 
 - **The Queen falls** (`SR3EInsectHive.queenFalls`): shaman mundane, Mental Flaws = her SE in points (p.130); each hive spirit rolls the free test (2 × Force + SE, the maintainer's ruling 2026-12-16; good merge Force + SE) and a
   passing one gets a GM-only button (free: 1D3 powers, SE 1, no summoning, p.132). Nothing is deleted. Also the Mosquito's feeding (Force vs unaugmented Body, a box per net success, p.131) and the
   Mantid's cycle (Force + SE of males eaten, invest twice that, male 1 / female 2 points per Force, 1 hour per point, 2D6 weeks, p.131).
+  per point she asks (MitS p.130); solitary (Magic + Willpower) x Potency without a Mother, a Mother's Force + SE a day, ≤ her Force per spirit, another Mother 2 x Force days (MitS p.132);
+  a Mantid shaman one female and Magic males ("her Magic" read as the shaman's, MitS p.131). `system.insectPotency` (character/npc, Magic tab); Spirit Energy is a spirit flag, set in the hive tool.
+- **The Queen falls** (`SR3EInsectHive.queenFalls`): shaman mundane, Mental Flaws = her SE in points (MitS p.130); each hive spirit rolls the free test (2 × Force + SE, the maintainer's ruling 2026-12-16; good merge Force + SE) and a
+  passing one gets a GM-only button (free: 1D3 powers, SE 1, no summoning, MitS p.132). Nothing is deleted. Also the Mosquito's feeding (Force vs unaugmented Body, a box per net success, MitS p.131) and the
+  Mantid's cycle (Force + SE of males eaten, invest twice that, male 1 / female 2 points per Force, 1 hour per point, 2D6 weeks, MitS p.131).
 - **Powers:** `InsectHive.powerText` states Animal Control, Aura Masking, Compulsion, Share Minds, Skill, Summoning on the card; a **worker's skill** is chosen at the summon and created as a skill item at rating Force.
 - ⚠ **Ruling questions** (built the book-faithful way, flagged): (1) RULED 2026-12-16: the free test is 2 × Force + SE, not twice the sum; (2) the female Mantid's Karma Pool 4 ("use the Queen rules");
   (3) "a number of males equal to her Magic" read as the shaman's Magic; (4) male Mantids "always invest as true-forms" applies to the female's investing, not to a shaman's summons; (5) the Body column's second half.

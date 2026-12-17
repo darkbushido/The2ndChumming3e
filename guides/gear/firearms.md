@@ -85,7 +85,7 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | Fichetti Security 500a | LPist | 6 | 25(c) | SA | 6L | 1.25 | 3/12hrs | 550¥ | SR3 p.278 | A light pistol: concealable, light Power. |
 | Flame Thrower | Flthr | - | 10 | SS | 8M | 21 | 10/1wk | 1,000¥ | CC p.30 | Needs a Turn to warm up and a Turn to don; Spray Weapons skill at shotgun ranges. |
 | Franchi SPAS-22 | ShtG | 2(4) | 10(m) | SA/BF | 10S | 4 | 8/8days | 1,000¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
-| Great Dragon ATGM | GATGM | - | 1 | SS | (As Great Dragon AGTM Missile) | 2.75 | 8/48hrs | 1,200¥ | CC p.28 | A firearm. |
+| Great Dragon ATGM | MisLn | - | 1 | SS | (As Great Dragon AGTM Missile) | 2.75 | 8/48hrs | 1,200¥ | CC p.28 | A missile launcher: fires a missile that blasts an area. |
 | Gun Cane | HOPist | 2/9 | 1(b) | SS | 6L | 1 | 10/7days | 500¥ | CC p.31 | A hold-out pistol: tiny, easy to hide, low Power. |
 | HK G38 Assault | AsRf | 2 | 30(c) | SA/BF/FA | 8M | 3.25 | 12/1wk | 4,000¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
 | HK G38 Carbine | SptR | 2 | 32(c) | SA/BF | 7S | 3 | 12/1wk | 0¥ | CC p.22 | A sporting rifle: a long-range semi-automatic hunting weapon. |
@@ -169,7 +169,7 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | Vehement A-V Standard | AsRf | 2 | 8(c) | SA/BF | 8S | 6 | 12/7days | 8,000¥ | TSS p.6 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
 | Vigorous Assault Cannon | ACan | - | 20(c)/Belt | SS | 18D | 20 | 16/14days | 6,500¥ | SR3 p.279 | Fires shells like explosive bullets; belt capable. |
 | Vindicator Minigun | MinG | - | 50(c)/Belt | FA | 7S | 15 | 24/14days | 2,500¥ | CC p.26 | A minigun with a Turn of spin-up and a fixed 15 rounds per Complex Action; its battery lasts 10 minutes and it takes no barrel accessories. |
-| Vogeljager Man Portable | VJMP | - | 1 | SS | (As Vogeljager Missle) | 8 | 18/28days | 12,500¥ | CC p.27 | A backpack missile system (10 Turns to don, Level 2 sensor): 14D(AV) against air targets, 8D(AV) and +4 to the number against ground targets. |
+| Vogeljager Man Portable | MisLn | - | 1 | SS | (As Vogeljager Missle) | 8 | 18/28days | 12,500¥ | CC p.27 | A backpack missile system (10 Turns to don, Level 2 sensor): 14D(AV) against air targets, 8D(AV) and +4 to the number against ground targets. |
 | WW Infiltrator | HPist | 5 | 15(c) | SA | 9M | 2 | 9/1wk | 1,200¥ | CC p.19 | A heavy pistol: hard-hitting, harder to hide. |
 | Walther MA-2100 | Snip | - | 10(m) | SA | 14S | 4.5 | 12/7days | 6,500¥ | CC p.21 | A sniper rifle: a long-range, high-Power semi-automatic. |
 | Walther PB-120 | LPist | 8(6) | 10(15)(c) | SA | 6L | .75 | 6/36hrs | 700¥ | CC p.18 | A light pistol: concealable, light Power. |

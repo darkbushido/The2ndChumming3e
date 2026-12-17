@@ -16,12 +16,12 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `essence-and-cyberware.md` 98c7c28e7c68
 - `initiative-and-vehicles.md` 123419835da8
 - `karma-and-economy.md` 7687806c9595
-- `magic.md` c7f3d06c91c5
+- `magic.md` 344853084386
 - `matrix.md` 479e2cccc0c0
 - `melee-combat.md` 73eba60f8bfb
 - `packs-and-migrations.md` 470e0fd91b3a
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` ab348321ab34
+- `ranged-combat.md` b4c254b18d85
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` 1dfbf1672a7b
 
@@ -171,7 +171,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Range** — SR3 p.111, SR3 p.119 — tests/tables.test.mjs
 - **Attacking from the canvas** — *(no citation: not audited)*
 - **AoE / grenade flow — scatter first** — SR3 p.119, SR3 p.149, SR3 p.150, SR3 p.124 — scripts/data/blast.mjs, scripts/data/blast-batch.mjs
-- **Rockets and missiles — TODO 233** — SR3 p.111, SR3 p.120, SR3 p.149, SR3 p.280-281, ? p.116, ? p.280 — scripts/data/rocket.mjs, tools/build-core-grenades.mjs
+- **Rockets and missiles — TODO 233** — SR3 p.111, SR3 p.120, SR3 p.149, SR3 p.280-281, ? p.116, ? p.280, CC p.27-28, SOTA2 p.34 — scripts/data/rocket.mjs, tools/build-core-grenades.mjs
 - **Clouds — smoke, gas, flash — TODO 164** — SR3 p.283, SR3 p.250, SR3 p.112 — scripts/data/area-effect.mjs, scripts/data/area-shape.mjs
 
 ## release-and-process

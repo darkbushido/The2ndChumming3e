@@ -1,0 +1,38 @@
+{
+  "_key": "!items!e939186d10f3fc83",
+  "doc": {
+    "_id": "e939186d10f3fc83",
+    "name": "M79B1 LAW Rocket",
+    "type": "ammunition",
+    "system": {
+      "damage": "12D",
+      "ammoType": "regular",
+      "loadMechanism": "b",
+      "countedIn": "rounds",
+      "gunClass": "MisLn",
+      "forWeapon": "",
+      "specialFor": "M79B1 LAW, Briefcase Rocket",
+      "rounds": 1,
+      "reloads": 0,
+      "roundsPerReload": 0,
+      "weight": 2.5,
+      "availability": "6/36 hrs",
+      "cost": 750,
+      "streetIndex": "2",
+      "legality": "1-J",
+      "bookPage": "cc.28",
+      "notes": "<p>The light anti-armor rocket, considered high-explosive (CC p.28). The Briefcase Rocket's round uses these statistics (SotA2064 p.34).</p><p>Fits only M79B1 LAW and Briefcase Rocket (CC p.28: a specialized launcher takes no other round). High-explosive (CC p.28).</p><p>CC p.28: 12D, Blast –1/.5m, scatter 2D6 + 2 m less 1 m per success (SR3 p.120). Legality 1-J.</p>",
+      "blast": "-1/.5m",
+      "scatterBonus": 2,
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (SR3 p.116): Standard rounds — the Damage Code printed for the gun already assumes them. This pack entry: 1 loose round(s).</p><p><strong>In this system:</strong> No rule change: the weapon's own damage applies. Counted as a stock item: loading a break swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
+    },
+    "effects": [],
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-core-grenades"
+      }
+    },
+    "img": "systems/The2ndChumming3e/styles/icons/ammo-rocket.svg"
+  },
+  "embedded": {}
+}
