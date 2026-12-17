@@ -9013,6 +9013,34 @@ untouched. Check whether a player's own sheet submit could still write it (the f
 named input). Test: a source-level check that the field is GM-gated, plus a Foundry checklist
 step as a player. Related: [#217](#217) (Ploder's pool reads 9). This is a feature, so it goes on a branch.
 
+## 219. ✅ Magic in the Shadows: the Good Karma uses — **requested 2026-10-11, from the Karma audit** — closed in 88ef849b
+
+**Group:** 📕 Rules not implemented · **Systems:** karma, magic
+
+The audit of 2026-10-11 (branch `feature/karma-uses`, [#220](#220)) built the core book's Good Karma
+uses: Power Points (p.168), learning spells (p.180), bonding foci (p.190). Magic in the Shadows adds
+many more, none of them modelled. Each needs its rule checked in the MitS PDF and cited by printed
+page (the page numbers below are PDF pages, found by a text search, not yet verified):
+
+- **Initiation**: the Karma cost by grade, reduced by ordeals and by a magical group (PDF ~59-64).
+  `initiateGrade` already exists on characters and NPCs.
+- **Magical groups**: 3 Karma to join (PDF ~66).
+- **Quickening** and **anchoring** spells: Karma to make them permanent (PDF ~37, ~71-73, ~78-79).
+- **Foci beyond the core table**: enchanted first bonding, anchoring foci, shielding foci (4 × Force)
+  (PDF ~43-46).
+- **Spirits**: watchers (Karma per week), binding by paying Karma equal to Force (PDF ~89, ~99-101),
+  ally spirits (the ally formula and its Karma cost, PDF ~108-113), and Good Karma given to free
+  spirits (PDF ~115-121).
+
+They belong in the Spend Karma calculator's **Magic** section beside the core ones, with
+`ledgerRevert` so the GM's ↺ ([#212](#212)) can undo them. Pure costs go in
+`scripts/data/karma-uses.mjs` (`GoodKarma`). This is a feature, so it goes on a branch.
+
+**Built (2026-12-16):** initiation, groups, quickening, anchoring and the core-table foci were already built (`data/initiation.mjs`, `magic-group.mjs`,
+`metamagic.mjs`, `anchoring.mjs`); the Spend window now opens them. New: the **first bonding** table with its reductions, **watchers**, **guard elementals**,
+**serviteur**, **ally spirits** (design, formula, ritual of change) and **Good Karma given to free spirits** with what they spend it on —
+`data/spirit-karma.mjs`, `FirstBonding`, `SR3ESpiritKarma.js`, TESTING §181. Rulings flagged in `.claude/rules/magic.md`.
+
 ## 220. ✅ 🧪 Test in Foundry — everything on branch `feature/karma-uses` — closed in ceddd694
 
 **Audit 2026-12-02:** Steps still to walk are listed in the status above; unchanged.
@@ -9093,7 +9121,7 @@ Chumming (Foundry)" section. Build and run `node tools/linkcheck.mjs` before eac
 - **Spells** — learning (p.180), Force, Drain, categories, Spell Pool, sustaining, the core spell
   list (SR3 p.178–198); the system's cast flow.
 - **How to initiate** — grades, the Karma cost, ordeals, groups, metamagic (MitS). Pairs with
-  [#219](TODO.md#219), which builds the same rules into the system.
+  [#219](#219), which builds the same rules into the system.
 - **Weapons** — firearm classes, the Weapon Range Table, ammunition, accessories, melee (SR3
   p.276–284); some of it is already on `rules/combat.md` and `rules/reloading.md`, so link, don't repeat.
 - **Vehicles** — vehicle stats, Driving Tests, crashes, vehicle combat (SR3 p.134–150; R3).
