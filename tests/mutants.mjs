@@ -150,6 +150,7 @@ const CONJEX = { module: '../scripts/data/conjuring-extras.mjs', klass: 'Conjuri
 const INITTESTS = { module: '../scripts/data/initiation-tests.mjs', klass: 'InitiationTests' };
 const INITIATION = { module: '../scripts/data/initiation.mjs', klass: 'Initiation' };
 const GEASA = { module: '../scripts/data/geasa.mjs', klass: 'Geasa' };
+const CREDSTICK_M = { module: '../scripts/data/credsticks.mjs', klass: 'Credsticks' };
 const MOVE_M = { module: '../scripts/data/movement.mjs', klass: 'Movement' };
 const PERCEIVE_M = { module: '../scripts/data/astral-perception.mjs', klass: 'AstralPerception' };
 const NADE_M = { module: '../scripts/data/grenade-timing.mjs', klass: 'GrenadeTiming' };
@@ -8914,5 +8915,160 @@ export const MUTANTS = [
               to:   "await game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: o.uuid, changes: o.update });",
               from: "await fromUuidSync(o.uuid)?.update(o.update);" },
     was: 'the undo wrote another actor on the clicking client, which a player may not own (TODO 219)',
+  },
+  /* ── TODO 390 — movement on every test (SR3 p.108) ── */
+  {
+    id: 'walking-costs-nothing-on-a-test', suite: 'movement-everywhere', ...MOVE_M, method: 'testMod',
+    was: 'a walking or running character taking no modifier on a test outside the ranged window (SR3 p.108: +1 / +4)',
+    impl: () => 0,
+  },
+  {
+    id: 'rough-ground-ignored', suite: 'movement-everywhere', ...MOVE_M, method: 'testMod',
+    was: 'rough or difficult ground adding nothing: walking +1 and running +4 whatever the ground (p.108: +2 / +6)',
+    impl: mode => ({ walk: 1, run: 4 })[mode] ?? 0,
+  },
+  {
+    id: 'running-is-plus-two', suite: 'movement-everywhere', ...MOVE_M, method: 'testMod',
+    was: 'running at +2 (the ranged TARGET-running figure) on the mover\'s own test; p.108: +4',
+    impl: (mode, rough = false) => ({ walk: [1, 2], run: [2, 4] })[mode]?.[rough === true ? 1 : 0] ?? 0,
+  },
+  {
+    id: 'melee-movement-lands-on-attacker', suite: 'movement-everywhere', ...MOVE_M, method: 'meleeDeltas',
+    was: 'the melee window putting both fighters\' movement on the attacker\'s TN; each fighter takes their own',
+    impl: function ({ atk = '', def = '', rough = false } = {}) { return { atk: this.testMod(atk, rough) + this.testMod(def, rough), def: 0 }; },
+  },
+  {
+    id: 'melee-defender-movement-dropped', suite: 'movement-everywhere', ...MOVE_M, method: 'meleeDeltas',
+    was: 'a moving defender taking nothing on his own melee test',
+    impl: function ({ atk = '', rough = false } = {}) { return { atk: this.testMod(atk, rough), def: 0 }; },
+  },
+  {
+    id: 'sprint-adds-nothing', suite: 'movement-everywhere', ...MOVE_M, method: 'sprint',
+    was: 'Athletics (Running) successes not raising Quickness (p.108: each success adds 1)',
+    impl: function ({ quickness = 0, metatype = '', passes = 1 } = {}) {
+      const rates = this.rates(quickness, metatype);
+      return { boost: 0, quickness, ...rates, perPassWalk: this.perPass(rates.walk, passes), perPassRun: this.perPass(rates.run, passes) };
+    },
+  },
+  {
+    id: 'sprint-boost-on-walking-only', suite: 'movement-everywhere', ...MOVE_M, method: 'sprint',
+    was: 'the Running boost applied to the walking rate only, the running rate staying at the old Quickness',
+    impl: function ({ successes = 0, quickness = 0, metatype = '', passes = 1 } = {}) {
+      const q = quickness + successes;
+      const base = this.rates(quickness, metatype);
+      return { boost: successes, quickness: q, walk: q, run: base.run, perPassWalk: this.perPass(q, passes), perPassRun: this.perPass(base.run, passes) };
+    },
+  },
+  {
+    id: 'interception-target-number-five', suite: 'movement-everywhere', ...MOVE_M, method: 'interception',
+    was: 'an Interception rolled at the ordinary TN instead of the book\'s 4',
+    impl: weaponReady => ({ tn: 5, skill: weaponReady ? 'melee' : 'unarmed', defenderFullDefense: true, free: true, note: '' }),
+  },
+  {
+    id: 'interception-always-melee-skill', suite: 'movement-everywhere', ...MOVE_M, method: 'interception',
+    was: 'an interceptor with nothing ready still using the Combat Skill; p.108: Unarmed Combat',
+    impl: () => ({ tn: 4, skill: 'melee', defenderFullDefense: true, free: true, note: '' }),
+  },
+  {
+    id: 'interception-no-full-defense', suite: 'movement-everywhere', ...MOVE_M, method: 'interception',
+    was: 'the passer not taken as in Full Defense (p.108 → p.123)',
+    impl: weaponReady => ({ tn: 4, skill: weaponReady ? 'melee' : 'unarmed', defenderFullDefense: false, free: true, note: '' }),
+  },
+  {
+    id: 'spell-window-doubles-movement', suite: 'movement-everywhere',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   'if (!_windowAdjudicated) {\n      const mv = Movement.declared(actor.system);',
+              from: 'if (true) {\n      const mv = Movement.declared(actor.system);' },
+    was: 'a cast the GM already looked at taking the declared movement a second time on top of the window\'s ticked row',
+  },
+  {
+    id: 'skill-dialog-ignores-movement', suite: 'movement-everywhere',
+    source: { file: 'scripts/sheets/SR3EActorSheet.js',
+              to:   '+ percFor(defSkill) + moveTN.mod}',
+              from: '+ percFor(defSkill)}' },
+    was: 'the sheet\'s skill roll dialog leaving the Target Number at 4 for a running character',
+  },
+  {
+    id: 'attribute-dialog-ignores-movement', suite: 'movement-everywhere',
+    source: { file: 'scripts/sheets/SR3EActorSheet.js',
+              to:   'sustainTN + moveTN.mod + qtnFor(selectedKey)',
+              from: 'sustainTN + qtnFor(selectedKey)' },
+    was: 'the sheet\'s attribute roll dialog leaving the Target Number at 4 for a running character',
+  },
+  {
+    id: 'interception-charges-an-action', suite: 'movement-everywhere',
+    source: { file: 'scripts/documents/SR3EItem.js',
+              to:   '!_mSameAction && !intercept',
+              from: '!_mSameAction' },
+    was: 'an Interception costing the interceptor a Complex Action; it is a free attack (p.108)',
+  },
+
+  /* ── TODO 391 — credstick grades (SR3 p.239) ── */
+  {
+    id: 'credstick-silver-limit-wrong', suite: 'credsticks', ...CREDSTICK_M, method: 'gradeFor',
+    was: 'the lowest grade covering a payment picked by a wrong ceiling (SR3 p.239: 5,000 / 20,000 / 200,000 / 1,000,000)',
+    impl: amount => {
+      const a = Number(amount) || 0;
+      const G = ['standard', 'silver', 'gold', 'platinum', 'ebony'];
+      const L = [5000, 50000, 200000, 1000000, null];
+      const i = L.findIndex(l => l == null || a <= l);
+      return { key: G[i], label: G[i][0].toUpperCase() + G[i].slice(1), limit: L[i] };
+    },
+  },
+  {
+    id: 'credstick-limit-inclusive-off-by-one', suite: 'credsticks', ...CREDSTICK_M, method: 'warning',
+    was: 'a payment of exactly the stick\'s limit warned; the table says 1-5,000 pays 5,000',
+    impl: function (amount, items) {
+      const a = Math.round(Number(amount) || 0);
+      const { grade } = this.best(items);
+      return grade && grade.limit != null && a >= grade.limit ? 'over' : '';
+    },
+  },
+  {
+    id: 'credstick-ebony-has-a-ceiling', suite: 'credsticks', ...CREDSTICK_M, method: 'warning',
+    was: 'an ebony stick treated as limited; the table says unlimited',
+    impl: function (amount, items) {
+      const a = Math.round(Number(amount) || 0);
+      const { grade } = this.best(items);
+      return grade && a > (grade.limit ?? 1000000) ? 'over' : '';
+    },
+  },
+  {
+    id: 'credstick-warns-without-a-stick', suite: 'credsticks', ...CREDSTICK_M, method: 'warning',
+    was: 'a character carrying no registered stick warned of a limit (cash and bank transfers have none on this table)',
+    impl: amount => (Number(amount) > 5000 ? 'over' : ''),
+  },
+  {
+    id: 'credstick-best-takes-the-first', suite: 'credsticks', ...CREDSTICK_M, method: 'best',
+    was: 'the first stick carried judged, not the best one',
+    impl: function (items = []) {
+      const first = (items ?? []).map(i => this.gradeOf(i?.name)).find(Boolean) ?? null;
+      return { grade: first, certified: false, count: first ? 1 : 0 };
+    },
+  },
+  {
+    id: 'credstick-stored-stick-counts', suite: 'credsticks', ...CREDSTICK_M, method: 'best',
+    was: 'a stick left in storage counted as carried',
+    impl: function (items = []) {
+      let grade = null;
+      for (const it of items ?? []) { const g = this.gradeOf(it?.name); if (g && (!grade || this.rank(g) > this.rank(grade))) grade = g; }
+      return { grade, certified: false, count: grade ? 1 : 0 };
+    },
+  },
+  {
+    id: 'credstick-certified-still-warns', suite: 'credsticks', ...CREDSTICK_M, method: 'best',
+    was: 'a carried Certified Credstick (worth the amount encoded, no grade) not recognised, so a standard stick beside it still warned',
+    impl: function (items = []) {
+      let grade = null;
+      for (const it of items ?? []) { const g = this.gradeOf(it?.name); if (g && (!grade || this.rank(g) > this.rank(grade))) grade = g; }
+      return { grade, certified: false, count: grade ? 1 : 0 };
+    },
+  },
+  {
+    id: 'credstick-warning-in-purchase-dropped', suite: 'credsticks',
+    source: { file: 'scripts/SR3EPurchase.js',
+              to:   'const stickWarn = Credsticks.warning(price, actor.items',
+              from: 'const stickWarn = ""; void (price, actor.items' },
+    was: 'the pay dialog never mentioning that a payment is above what the stick can pay',
   },
 ];

@@ -9,6 +9,7 @@ import { AmmoShop } from './data/ammo-shop.mjs';
 import { Rocket } from './data/rocket.mjs';
 import { MiniGrenade } from './data/mini-grenade.mjs';
 import { Cart } from './data/cart.mjs';
+import { Credsticks } from './data/credsticks.mjs';
 import { Orders } from './data/orders.mjs';
 
 /**
@@ -759,12 +760,15 @@ export const SR3EPurchase = {
     if (!actor) return false;
     const price = Math.max(0, Number(payload.price) || 0);
     const have  = Number(actor.system?.nuyen) || 0;
+    // A payment above what the best credstick carried can pay (SR3 p.239, TODO 391): said, never refused.
+    const stickWarn = Credsticks.warning(price, actor.items?.contents ?? [...(actor.items ?? [])]);
 
     const ok = await foundry.applications.api.DialogV2.confirm({
       window: { title: `Pay for ${payload.name}` },
       content: `<p>Deduct <strong>¥${price.toLocaleString('en-US')}</strong> from
         ${actor.name}'s ¥${have.toLocaleString('en-US')}?</p>
         ${price > have ? '<p style="color:var(--sr-red)">They cannot cover it — the deal is off unless the GM says otherwise (p.273).</p>' : ''}
+        ${stickWarn ? `<p style="color:var(--sr-amber)">💳 ${stickWarn}</p>` : ''}
         ${Cart.linesOf(payload).some(l => l.itemUuid) ? '<p style="font-size:11px;color:var(--sr-muted)">A copy of the item will be added to the sheet.</p>' : ''}`,
     });
     if (!ok) return false;
@@ -791,6 +795,7 @@ export const SR3EPurchase = {
    */
   async receive(actor, payload, price, prefix = '') {
     const have = Number(actor.system?.nuyen) || 0;
+    const stickWarn = Credsticks.warning(price, actor.items?.contents ?? [...(actor.items ?? [])]);
     await actor.update({ 'system.nuyen': Math.max(0, have - price) },
       { ledgerReason: `${prefix ? 'Delivered' : 'Bought'} ${payload.name}` });
 
@@ -843,7 +848,8 @@ export const SR3EPurchase = {
       speaker: ChatMessage.getSpeaker({ actor }),
       content: `<div class="sr-roll-card"><div class="sr-roll-result">${esc(prefix)}💴 ${esc(actor.name)} paid
         ¥${price.toLocaleString('en-US')} for ${esc(payload.name)}${added}.
-        Nuyen ¥${have.toLocaleString('en-US')} → ¥${Math.max(0, have - price).toLocaleString('en-US')}.</div></div>`,
+        Nuyen ¥${have.toLocaleString('en-US')} → ¥${Math.max(0, have - price).toLocaleString('en-US')}.</div>
+        ${stickWarn ? `<div class="sr-credstick-warn" style="font-size:11px;color:var(--sr-amber)">💳 ${esc(stickWarn)}</div>` : ''}</div>`,
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
     });
     return true;

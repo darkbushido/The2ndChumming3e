@@ -5943,6 +5943,7 @@ _prepareCharacter(sys, attr) {
     astralObjectDestroy: ['SR3EWard', 'destroyRolled'],   // TODO 428 — Charisma vs twice the original Force, SR3 p.176
     riggerProjection:  ['SR3EAstralDomains', 'projectionRolled'],   // TODO 426 — Willpower (10) to project while jacked in, MitS p.31
     standUp:           ['SR3EActor', '_standUpRolled'],   // TODO 373 — Willpower (2), p.106
+    sprint:            ['SR3EActor', '_sprintRolled'],    // TODO 390 — Athletics (Running) against 4, p.108
     learnSorcery:      ['SR3ESpellLearning', 'sorceryRolled'],    // TODO 382 — Sorcery Test to learn, p.180
     learnBackground:   ['SR3ESpellLearning', 'backgroundRolled'], // TODO 382 — Magic Background complementary, p.97
     purchaseSourced:   ['SR3EPurchase', 'onSourced'],       // TODO 82 — Etiquette vs Availability, p.272
@@ -6150,6 +6151,57 @@ _prepareCharacter(sys, attr) {
       label: `🧍 ${actor.name} — Stand up, Willpower (${tn})`,
       followUp: { kind: 'standUp', ctx: { actorId: actorRef(actor), tn } },
     });
+  }
+
+  /**
+   * Athletics (Running) · SR3 p.108 (TODO 390): a Complex Action (Use Skill); each success against TN 4 adds 1 to the
+   * character's effective Quickness for that Combat Phase. The card states the new rates — the declaration and the
+   * metres stay the player's; nothing is written. Without the skill the test defaults to Body (+4 TN, p.99).
+   */
+  static async sprint(actor) {
+    if (!actor) return;
+    const sk = actor.items.find(i => i.type === 'skill' && /athletics/i.test(i.system?.skillName || i.name));
+    const rated = (Number(sk?.system?.rating) || 0) > 0;
+    const body = actor.system.attributes?.body?.value ?? actor.system.attributes?.body?.base ?? 1;
+    const spec = rated && /running/i.test(String(sk.system.specialisation ?? ''));
+    const pool = Math.max(1, rated ? sk.system.rating + (spec ? 2 : 0) : body);
+    const tn = Movement.SPRINT_TN + (rated ? 0 : 4) + SR3EActor.woundTN(actor) + SR3EActor.standingTN(actor);
+    game.sr3e.SR3EActionLedger?.begin(actor);
+    await game.sr3e.SR3EActionLedger?.charge(actor, 'useSkill', 'Athletics (Running)');
+    await SR3EActor.rollThen(actor, pool, tn, {
+      label: `🏃 ${actor.name} — Athletics (Running), TN ${tn}${rated ? '' : ' (defaulting to Body)'}`,
+      followUp: { kind: 'sprint', ctx: { actorId: actorRef(actor), tn } },
+    });
+  }
+
+  static async _sprintRolled(ctx, res) {
+    const actor = actorFrom(ctx.actorId);
+    if (!actor) return;
+    const q = actor.system.attributes?.quickness?.value ?? actor.system.attributes?.quickness?.base ?? 0;
+    const passes = Movement.passCount(game.combat?.flags?.The2ndChumming3e?.queue);
+    const r = Movement.sprint({ successes: res?.successes ?? 0, quickness: q, metatype: actor.system.metatype ?? actor.system.race, passes });
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `<div class="sr-roll-card">
+        <div class="sr-roll-header">🏃 ${actor.name} — Athletics (Running)</div>
+        <div class="sr-roll-result">${res?.successes ?? 0} success${res?.successes === 1 ? '' : 'es'} vs ${ctx.tn}:
+          ${r.boost ? `Quickness +${r.boost} for this Combat Phase (${r.quickness}).` : 'no extra Quickness.'}
+          Walk ${r.walk} m, run ${r.run} m a turn${passes > 1 ? ` — ${r.perPassWalk} / ${r.perPassRun} m a pass` : ''} (SR3 p.108).</div>
+        <div style="font-size:11px;color:var(--sr-muted)">Stated, not applied — the sheet's rates stay at your own Quickness.</div>
+      </div>`,
+      style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+    });
+  }
+
+  /**
+   * Interception · SR3 p.108 (TODO 390): this character is opposed by a free melee attack at TN 4 against a passer
+   * taken as in Full Defense. Pick the passer; the weapon is the one ready, else bare hands (Unarmed).
+   */
+  static async intercept(actor) {
+    if (!actor) return;
+    const SR3EItem = game.sr3e.SR3EItem;
+    const weapon = SR3EItem._getEquippedMelee(actor) ?? SR3EItem._unarmedWeapon(actor);
+    await SR3EItem.rollMeleeAttack(actor, weapon, { intercept: true });
   }
 
   static async _standUpRolled(ctx, res) {
@@ -7215,6 +7267,10 @@ _prepareCharacter(sys, attr) {
               <span style="color:var(--sr-dim)">(already in the target numbers)</span>
             </div>` : ''}
           ${SR3EActor.multiOpponentLine(ctx.multiOpponent, atk.name)}
+          ${ctx.interception ? `<div class="sr-melee-intercept-note" style="font-size:11px;color:var(--sr-amber);margin:-2px 0 6px;text-align:center">
+              🛑 ${Movement.interception(true).note}</div>` : ''}
+          ${ctx.autoMoveNote ? `<div class="sr-melee-move-note" style="font-size:11px;color:var(--sr-accent);margin:-2px 0 6px;text-align:center">
+              🏃 ${foundry.utils.escapeHTML(ctx.autoMoveNote)} <span style="color:var(--sr-dim)">(already in the target numbers)</span></div>` : ''}
           ${MeleeProne.cardNote(ctx.autoProne ?? null, atk.name, def.name) ? `
             <div class="sr-melee-prone-note" style="font-size:11px;color:var(--sr-accent);margin:-2px 0 6px;text-align:center">
               ${MeleeProne.cardNote(ctx.autoProne ?? null, atk.name, def.name)}

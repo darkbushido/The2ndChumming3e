@@ -118,7 +118,7 @@ export async function run(t) {
     /extraTNMod\s+= [^;]*\+ sustainTN(;| \+)/.test(item) && /options\.skipSustainMod\s+= true/.test(item));
   t.is('the sheet\'s attribute and skill dialogs pre-apply it and skip it in rollPool',
     (sheet.match(/skipSustainMod: true/g) ?? []).length, 2);
-  t.ok('…both pre-fill the TN with it', (sheet.match(/4 \+ woundPenalty \+ sustainTN \+ qtnFor/g) ?? []).length === 2);
+  t.ok('…both pre-fill the TN with it', (sheet.match(/4 \+ woundPenalty \+ sustainTN \+ (?:moveTN\.mod \+ )?qtnFor/g) ?? []).length === 2);
   // The maintainer's ruling, 2026-09-14: p.178's "all tests" wins over p.183's "no target modifiers
   // … except where specifically noted" — so the Spell Resistance Test takes it through rollPool.
   const resist = actor.slice(actor.indexOf('isSpellResist:      true'), actor.indexOf('isSpellResist:      true') + 900);

@@ -64,7 +64,7 @@ export async function run(t) {
   }
   t.ok('the melee flow records its opponent as melee', /PhaseTargets\.add\([^)]*\{ melee: true \}\)/.test(item));
   t.ok('…and charges the Complex Action only when it is not a further opponent',
-    /if \(!_mSameAction\) game\.sr3e\.SR3EActionLedger\?\.charge\(actor, 'meleeAttack'/.test(item));
+    /if \(!_mSameAction && !intercept\) game\.sr3e\.SR3EActionLedger\?\.charge\(actor, 'meleeAttack'/.test(item));
   t.ok('the melee card says how to attack more opponents', /SR3EActor\.multiOpponentLine\(ctx\.multiOpponent/.test(read('scripts/documents/SR3EActor.js')));
 
   t.ok('resetRecoil clears it with the full empty record', (read('scripts/documents/SR3EActor.js').match(/'system\.targetsThisPhase': \{ phase: '', targets: \[\] \}/g) ?? []).length === 2);
