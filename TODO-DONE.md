@@ -12256,6 +12256,8 @@ cannot place them. The maintainer ruled 2026-12-17 to add them.
 Matrix book's pages (`pdftotext`; paraphrase only). Reuse 404's Success Contest and card machinery. Offer, never apply;
 the GM can override. Unit tests, mutants and a TESTING section, as every change.
 
+**Maintainer's rulings, 2026-12-18:** frenzy offers Impulsive or Compulsive; the psychotropic Willpower Test defaults to the staged Damage Level, changeable; the data bomb's Bod resist stays without Hacking Pool; implants get a neurological tag so cerebropathic IC picks among neural implants (follow-up, falls back to all).
+
 ## 431. ✅ The Shadowrun Companion — a default book, and its contact rules — **the maintainer, 2026-12-17** (71a34d4c)
 
 **Group:** 📕 Rules not implemented · **Systems:** books, karma
