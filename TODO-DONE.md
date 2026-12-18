@@ -11108,7 +11108,7 @@ goes with which tradition and spirit type, and whether the astral version follow
 > circle) and a shaman's lodge is the lodge ring; any other circle is the meander; the astral tile does **not** fade (SR3 p.172: circles and lodges always keep their owner's
 > signature); the astral tile is an ordinary visible tile — the GM hides it, no per-viewer sight rule.
 
-**Maintainer's rulings, 2026-12-17:** merged as built (elemental circles by element, the lodge ring for shamans, the meander otherwise; the astral tile stays until deleted, SR3 p.172). Astral-only visibility and blocking astral movement are wanted: [#433](TODO.md#433).
+**Maintainer's rulings, 2026-12-17:** merged as built (elemental circles by element, the lodge ring for shamans, the meander otherwise; the astral tile stays until deleted, SR3 p.172). Astral-only visibility and blocking astral movement are wanted: [#433](#433).
 
 ## 312. Insect spirits — what the first cut leaves out (MitS p.127-137) ✅ 8e8390ef — **requested 2026-11-19, provisional**
 
@@ -12296,3 +12296,20 @@ depends on [#431](#431)'s book code.
 - Offer, never apply. Every Edge and Flaw stays editable. Unit tests, mutants and a TESTING section.
 
 **Maintainer's rulings, 2026-12-18:** at most 5 Edges and 5 Flaws (SRComp p.16); the misprints follow Nullsheen's generator (Bad Karma −5, the rule text; Combat Paralysis −4; College Education); migrate Ambidexterity into the Edge and remove the unused `quality` type; the Nullsheen importer creates Edge/Flaw items. The follow-up is on the 432 branch's worker.
+
+## 433. ✅ Magic circles and lodges as astral barriers — astral-only tiles, and astral movement blocked — **remainder of [#311](#311)** (ca6fada4)
+
+**Group:** 🪄 Spells & drugs · **Systems:** magic
+
+The maintainer chose both, 2026-12-17:
+- **Astral-only visibility.** The astral version of a circle or lodge tile (`SR3EMagicPlaces`) shows only to viewers whose
+  token is astrally perceiving or projecting (`astralMode`), and to the GM. Use a per-viewer refresh hook, not a per-tile edit.
+- **Blocking astral movement.** A circle or lodge is an astral barrier (SR3 and MitS: check the pages), so astral tokens
+  cannot cross it unless the book says they may. Model it as walls that only restrict astral tokens, or as a movement
+  check that warns and offers. Never block a mundane token. Honour a broken circle (311's break/mend).
+
+Unit tests, mutants and a TESTING section; the live check is part of it.
+
+**Done (ca6fada4, TESTING §204):** the astral tile is a per-client mesh refresh (GM and astral viewers only). Book: an activated lodge, and a circle while used to do magic, is an astral barrier of Force = rating; the maker passes and may let others through; anyone else must beat it in astral combat (SR3 p.174), or press through by the MitS p.83 Charisma Test vs Force (half the Force, round down, passes). Modelled as warn-and-offer on an astral/dual token's move (Press through / Let it pass / Go back); the optional `astralBarrierBlock` world setting (off) refuses a player's move only, never the GM's. Broken circle, circle "not in use" and mundane tokens are no barrier.
+
+**Maintainer's rulings, 2026-12-18:** merged as built (Force 1 needs one success; circles default to in use with a GM toggle; no allowed-list picker; refusing setting off by default).
