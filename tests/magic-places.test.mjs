@@ -121,7 +121,7 @@ export async function run(t) {
   t.ok('the mark-the-site button is the shared conjuring button (one-shot, permission-gated)', places.includes("btn('markSite'") && main.includes("'.sr-conj-btn'") && main.includes("_checkBtn(btn, mid, 'conj'") && main.includes('_mineId(pl.who)'));
   t.ok('markSite is a conjuring action', /async markSite\(pl\)/.test(conj));
   t.ok('the dialogs wire through render, not a hook', places.includes('render: (_e, d)') && !/Hooks\.on\('renderDialogV2'/.test(places));
-  t.ok('no jQuery', !/jQuery|\.on\(['"]/.test(places));
+  t.ok('no jQuery', !/jQuery|(?<!Hooks)\.on\(['"]/.test(places));
   t.ok('a skip is offered', places.includes("label: 'Skip'"));
   t.ok('nothing in the offer refuses', !/ui\.notifications\.error/.test(places));
 }

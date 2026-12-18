@@ -514,6 +514,8 @@ export class SR3ESenses {
   static _tileAura(tile) {
     const mesh = tile?.mesh;
     if (!mesh) return;
+    const place = game.sr3e?.SR3EMagicPlaces?.tileVisibility(tile);   // TODO 433 — a circle or lodge's astral tile
+    if (place) { mesh.visible = !!tile.visible && place.show; return; }
     const aura = tile.document?.flags?.[SYS]?.aura ?? '';
     const { show, glow } = tileAura(aura, { isGM: game.user.isGM, astralViewer: SR3ESenses.viewerIsAstral() });
     mesh.visible = !!tile.visible && show;

@@ -5999,6 +5999,7 @@ _prepareCharacter(sys, attr) {
     learnSorcery:      ['SR3ESpellLearning', 'sorceryRolled'],    // TODO 382 — Sorcery Test to learn, p.180
     learnBackground:   ['SR3ESpellLearning', 'backgroundRolled'], // TODO 382 — Magic Background complementary, p.97
     purchaseSourced:   ['SR3EPurchase', 'onSourced'],       // TODO 82 — Etiquette vs Availability, p.272
+    astralBarrier:     ['SR3EMagicPlaces', '_barrierOutcome'],   // TODO 433 — Charisma vs the barrier's Force, MitS p.83
     riggerDisorient:   ['SR3EActor', '_riggerDisorientOutcome'], // TODO 198 — Willpower (4), p.156
     shockStun:         ['SR3EActor', '_shockStunOutcome'],       // Body or Willpower (4) vs a shock weapon, p.124-125
     collisionBraking:  ['SR3ECollision', 'brakingRolled'],      // TODO 189 — the Braking Test, p.142

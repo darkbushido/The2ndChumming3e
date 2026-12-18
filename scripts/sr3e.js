@@ -288,6 +288,7 @@ Hooks.once('init', () => {
   // SR3 senses on the canvas — low-light, thermographic, ultrasound, astral (TODO 299). Vision and detection
   // modes, the sight polygon (glass, wards) and the 👁 Token HUD dialog: scripts/SR3ESenses.js.
   SR3ESenses.register();
+  SR3EMagicPlaces.register();   // TODO 433 — astral-only tiles, the astral barrier warning
   SR3EAstralDomains.register();   // projection cards and leaving a domain — TODO 371
 
   // Default icons for each item type (must reference paths that exist in Foundry v14)

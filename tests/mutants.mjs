@@ -196,6 +196,7 @@ const COLLISIONS = { module: '../scripts/data/collisions.mjs', klass: 'Collision
 const VTHREAT = { module: '../scripts/data/visible-threat.mjs', klass: 'VisibleThreat' };
 const CONCEAL = { module: '../scripts/data/concealment.mjs', klass: 'Concealment' };
 
+const ABARRIER = { module: '../scripts/data/astral-barrier.mjs', klass: 'AstralBarrier' };
 const MPLACES = { module: '../scripts/data/magic-places.mjs', klass: 'MagicPlaces' };
 
 export const MUTANTS = [
@@ -10249,5 +10250,92 @@ export const MUTANTS = [
     id: 'ruler-colours-scene-units', suite: 'move-budget',
     source: { file: 'scripts/SR3EMoveRuler.js', to: "const total = toMetres(movement?.history?.distance ?? 0);", from: "const total = movement?.history?.distance ?? 0;" },
     was: 'the switch offer comparing scene units straight against metre rates',
+  },
+  /* ── TODO 433: circles and lodges as astral barriers (SR3 p.166-167, p.174; MitS p.83) ── */
+  {
+    id: 'barrier-status-ignored', suite: 'astral-barrier', ...ABARRIER, method: 'isAstralToken',
+    was: 'a token carrying only the astral or dual status not counted as astral (TODO 433)',
+    impl: ({ astralMode = '', dualNatured = false } = {}) => astralMode === 'dual' || astralMode === 'astral' || dualNatured,
+  },
+  {
+    id: 'barrier-physical-mode-is-astral', suite: 'astral-barrier', ...ABARRIER, method: 'isAstralToken',
+    was: 'any astralMode, even the physical badge, counted as astrally active (TODO 433)',
+    impl: ({ astralMode = '', dualNatured = false, statuses = [] } = {}) => !!astralMode || dualNatured || [...statuses].some(s => s === 'sr3e-astral' || s === 'sr3e-dual'),
+  },
+  {
+    id: 'barrier-astral-tile-for-all', suite: 'astral-barrier', ...ABARRIER, method: 'visibleTo',
+    was: 'the astral tile of a circle or lodge shown to a mundane viewer (TODO 433)',
+    impl: () => true,
+  },
+  {
+    id: 'barrier-astral-tile-gm-hidden', suite: 'astral-barrier', ...ABARRIER, method: 'visibleTo',
+    was: 'the GM unable to see the astral tile (TODO 433)',
+    impl: (place, { astralViewer = false } = {}) => place?.plane !== 'astral' || !!astralViewer,
+  },
+  {
+    id: 'barrier-broken-still-stands', suite: 'astral-barrier', ...ABARRIER, method: 'isBarrier',
+    was: 'a broken circle still an astral barrier (SR3 p.167, TODO 433)',
+    impl: place => !!place && (place.kind === 'lodge' || place.active !== false),
+  },
+  {
+    id: 'barrier-circle-always-on', suite: 'astral-barrier', ...ABARRIER, method: 'isBarrier',
+    was: 'a hermetic circle a barrier even when not being used to do magic (SR3 p.174, TODO 433)',
+    impl: place => !!place && !place.broken,
+  },
+  {
+    id: 'barrier-maker-stopped', suite: 'astral-barrier', ...ABARRIER, method: 'lets',
+    was: 'the maker stopped by their own barrier (SR3 p.166-167, p.174, TODO 433)',
+    impl: (place, ref, same = (a, b) => !!a && a === b) => !!place && !!ref && (place.allowed ?? []).some(a => same(a, ref)),
+  },
+  {
+    id: 'barrier-allowed-ignored', suite: 'astral-barrier', ...ABARRIER, method: 'lets',
+    was: 'whoever the maker let through still stopped (SR3 p.174, TODO 433)',
+    impl: (place, ref, same = (a, b) => !!a && a === b) => !!place && !!ref && !!place.makerRef && same(place.makerRef, ref),
+  },
+  {
+    id: 'barrier-inside-move-crosses', suite: 'astral-barrier', ...ABARRIER, method: 'crosses',
+    was: 'a move wholly inside a circle counted as crossing it (TODO 433)',
+    impl: (place, a, b) => !!place && !!a && !!b && place.width > 0,
+  },
+  {
+    id: 'barrier-mundane-token-stopped', suite: 'astral-barrier', ...ABARRIER, method: 'barriersCrossed',
+    was: 'a mundane token meeting an astral barrier (TODO 433 — never a mundane token)',
+    impl(places, path, o = {}) { return this.__origBC(places, path, { ...o, astral: true }); },
+    needsOriginal: '__origBC',
+  },
+  {
+    id: 'barrier-broken-tile-one-plane', suite: 'astral-barrier', ...ABARRIER, method: 'foldPlaces',
+    was: 'a circle broken on one of its tiles still standing on the other (TODO 311 break/mend, TODO 433)',
+    impl: places => { const m = new Map(); for (const p of places ?? []) { const k = `${p.kind}|${Math.round(p.x + p.width / 2)}|${Math.round(p.y + p.height / 2)}`; if (!m.has(k)) m.set(k, { ...p }); } return [...m.values()]; },
+  },
+  {
+    id: 'barrier-press-rounds-up', suite: 'astral-barrier', ...ABARRIER, method: 'pressThrough',
+    was: 'half the barrier\'s Force rounded UP rather than down (MitS p.83, TODO 433)',
+    impl: (successes, f) => { const s = Math.trunc(Number(successes) || 0), half = Math.max(1, Math.ceil((Math.trunc(Number(f) || 0)) / 2)); return s >= half ? 'through' : s >= 1 ? 'forced' : 'disrupted'; },
+  },
+  {
+    id: 'barrier-press-no-success-forced', suite: 'astral-barrier', ...ABARRIER, method: 'pressThrough',
+    was: 'no successes treated as merely forced, not disrupted (MitS p.83, TODO 433)',
+    impl: (successes, f) => { const s = Math.trunc(Number(successes) || 0), half = Math.max(1, Math.floor((Math.trunc(Number(f) || 0)) / 2)); return s >= half ? 'through' : 'forced'; },
+  },
+  {
+    id: 'barrier-gm-blocked', suite: 'astral-barrier', ...ABARRIER, method: 'blocks',
+    was: 'the blocking mode stopping the GM\'s own move (TODO 433 — GM-overridable)',
+    impl: ({ setting = false, astral = false, crossed = 0 } = {}) => !!setting && !!astral && crossed > 0,
+  },
+  {
+    id: 'barrier-blocks-when-off', suite: 'astral-barrier', ...ABARRIER, method: 'blocks',
+    was: 'the blocking mode on although the world setting is off (TODO 433)',
+    impl: ({ isGM = false, astral = false, crossed = 0 } = {}) => !isGM && !!astral && crossed > 0,
+  },
+  {
+    id: 'barrier-block-setting-default-on', suite: 'astral-barrier',
+    source: { file: 'scripts/SR3EMagicPlaces.js', to: "scope: 'world', config: true, type: Boolean, default: false,", from: "scope: 'world', config: true, type: Boolean, default: true," },
+    was: 'blocking astral movement on by default instead of off (TODO 433)',
+  },
+  {
+    id: 'barrier-visibility-writes-the-tile', suite: 'astral-barrier',
+    source: { file: 'scripts/SR3EMagicPlaces.js', to: "if (v) mesh.visible = !!tile.visible && v.show;", from: "if (v) { mesh.visible = !!tile.visible && v.show; tile.document.update({ hidden: !v.show }); }" },
+    was: 'the per-viewer refresh writing the tile document instead of its local mesh (TODO 433)',
   },
 ];

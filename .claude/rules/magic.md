@@ -16,6 +16,8 @@ paths:
   - "tests/spirit-flags.test.mjs"
   - "tests/magic-attribute.test.mjs"
   - "tests/astral-soak.test.mjs"
+  - "tests/astral-barrier.test.mjs"
+  - "scripts/data/astral-barrier.mjs"
   - "tests/spell-damage.test.mjs"
   - "tests/e2e/spellcasting.spec.mjs"
   - "tests/e2e/astral-two-corner.spec.mjs"
@@ -51,6 +53,17 @@ ward (`flags.The2ndChumming3e.ward` = Force) — done in a subclassed **sight po
 detection agree. Projecting tokens drag through walls. ⚠ Astral-only tokens (projecting, or carrying `sr3e-astral`)
 are refused by the guarded core `lightPerception`/`basicSight`. An aura shows **Awakened/mundane only** — the rest of
 the Assensing Table stays a roll. Ward Force is a reminder, never applied.
+
+**Circles and lodges as astral barriers** · *SR3 p.166-167, p.174; MitS p.83* (TODO 433; `scripts/data/astral-barrier.mjs`, `tests/astral-barrier.test.mjs`, `SR3EMagicPlaces.register`).
+The astral tile of a circle or lodge shows only to the GM and to a viewer controlling a token that is perceiving or projecting (`astralMode`, the
+dual-natured flag, `sr3e-astral`/`sr3e-dual`): a per-client `tile.mesh.visible` refresh on tile draw, control, `astralMode` and status changes — the
+document is never written (`SR3ESenses._tileAura` defers to it). **Book:** a lodge is an astral barrier once activated, a hermetic circle only while used
+to do magic; Force = rating; it blocks astral movement, the maker passes and may let others through, anyone else must beat it in astral combat (p.174);
+MitS p.83's quick way is a Charisma Test vs the Force — successes of half the Force (round down) pass, some but fewer drop perception/project, none disrupts.
+**Model:** an intact barrier (`broken` = none; a circle's `active: false` = not in use, GM toggle on the 🗺 list) crossed by an astral/dual token's move
+(`preMoveToken`/`moveToken`, origin → waypoints → destination) **warns and offers** Press through (`rollThen` follow-up `astralBarrier`, says the outcome,
+applies nothing) / Let it pass / Go back. ⚠ Never a mundane token, never the maker or `allowed` refs. The world setting `astralBarrierBlock` (**off by default**)
+refuses a PLAYER's move only; the GM is never blocked.
 
 **Astral damage resistance** · *SR3 p.174-175* (TODO 132) — `SR3EActor.astralResistPool`: only `'astral'` is an
 astral being (**Willpower**, or a spirit's **Force**, no Combat Pool); every other mode, including none, is a

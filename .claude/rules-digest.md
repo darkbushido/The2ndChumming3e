@@ -16,7 +16,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `essence-and-cyberware.md` 98c7c28e7c68
 - `initiative-and-vehicles.md` 016d10ca0fd8
 - `karma-and-economy.md` 8218c10fc667
-- `magic.md` 557d01f79af1
+- `magic.md` 19606e1b82ea
 - `matrix.md` ee7347a2db5b
 - `melee-combat.md` fb22270d2ef4
 - `packs-and-migrations.md` 470e0fd91b3a
@@ -105,7 +105,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **The Shadowrun Companion's contact rules — SRComp pp.59-72 · TODO 431** — COMP p.59-72, COMP p.60, COMP p.62-63, COMP p.63, COMP p.63-64, COMP p.68-72 — scripts/data/companion-contacts.mjs, scripts/SR3EContactRules.js
 
 ## magic
-- **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.174-175, SR3 p.174, SR3 p.176, SR3 p.172-174, SR3 p.184, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/day-night.mjs, tests/day-night.test.mjs, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs
+- **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.166-167, SR3 p.174, MITS p.83, SR3 p.174-175, SR3 p.176, SR3 p.172-174, SR3 p.184, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/astral-barrier.mjs, tests/astral-barrier.test.mjs, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/day-night.mjs, tests/day-night.test.mjs, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs
 - **Sustained spells** — SR3 p.178, SR3 p.180, SR3 p.183, SR3 p.125, SR3 p.194, SR3 p.97, SR3 p.187, SR3 p.246, MITS p.48, SR3 p.54-60 — scripts/data/sustaining.mjs, data/sustaining.mjs, SR3ESpellLearning.js, data/totem-spell-dice.mjs
 - **Spell Pool** — SR3 p.43
 - **Spellcasting flow** — SR3 p.178, SR3 p.181, SR3 p.150, SR3 p.182, SR3 p.192, SR3 p.191, SR3 p.183, SR3 p.180-181, SR3 p.160, SR3 p.196, MITS p.56, SR3 p.197, SR3 p.182-183, SR3 p.149, ? p.176, MITS p.83, ? p.174, SR3 p.176, MM p.109, MITS p.31, SR3 p.163, MITS p.30, MITS p.93, SR3 p.149-150 — scripts/data/spell-pool-cap.mjs, scripts/data/spell-target.mjs, scripts/data/spell-limits.mjs, scripts/data/clout.mjs, scripts/data/fling.mjs, tests/fling.test.mjs, scripts/data/vehicle-spell.mjs, tests/spell-gaps.test.mjs, scripts/data/astral-object.mjs, scripts/data/magic-loss.mjs, sr3e.js, scripts/data/multi-cast.mjs, scripts/data/spell-defense.mjs, tests/spell-defense.test.mjs
