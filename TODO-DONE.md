@@ -11108,6 +11108,8 @@ goes with which tradition and spirit type, and whether the astral version follow
 > circle) and a shaman's lodge is the lodge ring; any other circle is the meander; the astral tile does **not** fade (SR3 p.172: circles and lodges always keep their owner's
 > signature); the astral tile is an ordinary visible tile — the GM hides it, no per-viewer sight rule.
 
+**Maintainer's rulings, 2026-12-17:** merged as built (elemental circles by element, the lodge ring for shamans, the meander otherwise; the astral tile stays until deleted, SR3 p.172). Astral-only visibility and blocking astral movement are wanted: [#433](TODO.md#433).
+
 ## 312. Insect spirits — what the first cut leaves out (MitS p.127-137) ✅ 8e8390ef — **requested 2026-11-19, provisional**
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
