@@ -96,7 +96,7 @@ export const EdgesFlaws = {
     const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const cite = `${entry.book === 'cc' ? 'CC' : 'SRComp'} p.${entry.page}`;
     const how = entry.wired === 'wired'
-      ? 'The system applies it where it has the hook; every value is still editable.'
+      ? `The system applies it where it has the hook${entry.also ? ` (${esc(entry.also)})` : ''}; every value is still editable.`
       : `Sheet only: ${esc(entry.why)}.`;
     return `<p>${esc(entry.summary)} <em>· ${cite}</em></p>\n<p><strong>In this system.</strong> ${how}</p>`;
   },
@@ -316,7 +316,7 @@ export const EdgesFlaws = {
     const s = {
       soakDice: 0, toxinDice: 0, woundLevel: 0, painBoxes: 0, halveCombatPool: false, overflow: 0, attributeMax: 0,
       sustainTN: 0, spellResistDice: 0, hardening: 0, willpowerResist: 0, healingTN: 0, essenceMultiplier: 1,
-      ambidexterity: 0, cursedKarma: false, attributePoints: [], attributeLimits: [], count: 0,
+      ambidexterity: 0, diseaseDice: 0, sustainLimitPlus: null, cursedKarma: false, attributePoints: [], attributeLimits: [], count: 0,
     };
     for (const r of rows ?? []) {
       const e = r.entry;
@@ -342,6 +342,8 @@ export const EdgesFlaws = {
           case 'healingTN': s.healingTN += int(d.value); break;
           case 'essenceMultiplier': s.essenceMultiplier = Math.max(s.essenceMultiplier, int(d.value)); break;
           case 'ambidexterity': s.ambidexterity += Math.abs(r.points); break;
+          case 'diseaseDice': s.diseaseDice += int(d.value); break;
+          case 'sustainLimit': s.sustainLimitPlus = Math.max(s.sustainLimitPlus ?? 0, int(d.plus)); break;
           case 'cursedKarma': s.cursedKarma = true; break;
           case 'attributePoint': if (r.target) s.attributePoints.push(norm(r.target)); break;
           case 'attributeLimit': if (r.target) s.attributeLimits.push(norm(r.target)); break;
@@ -394,9 +396,9 @@ export const EdgesFlaws = {
   /** Extra Spell Resistance dice (Magic Resistance, SRComp p.28). */
   spellResistDice: summary => Math.max(0, int(summary?.spellResistDice)),
 
-  /** Spell Pool etc. are untouched. Ambidexterity points: the sheet's field and the Edge, whichever is higher (CC p.96). */
-  ambidexterityPoints(fieldValue, summary) {
-    return Math.max(0, Math.min(8, Math.max(int(fieldValue), int(summary?.ambidexterity))));
+  /** Ambidexterity points: the Edge only (CC p.96). The old sheet field was migrated into the Edge in 0.10.0 (TODO 434). */
+  ambidexterityPoints(summary) {
+    return Math.max(0, Math.min(8, int(summary?.ambidexterity)));
   },
 
   /**
@@ -432,6 +434,169 @@ export const EdgesFlaws = {
     const bonus = (summary?.attributePoints ?? []).includes(a);
     if (bonus) notes.push('Bonus Attribute Point: one point above the limit at creation (SRComp p.17)');
     return { limit, max, creationCeiling: limit + (bonus ? 1 : 0), notes };
+  },
+
+  // ---- Senses: Perception and visibility · SRComp pp.19-20 · TODO 434 -------------------------------------------------
+  /** The Visibility Table rows Night Blindness answers to (SRComp p.20). */
+  DARK_CONDITIONS: Object.freeze(['full darkness', 'minimal light']),
+
+  /**
+   * What Blind, Deaf, Color Blind and Night Blindness add to a Perception Test of one sense, as rows the dialog offers: each
+   * `{ key, name, value, checked, page, label }`. Blind and Deaf and Night Blindness (in the dark) start ticked; Color Blind
+   * is offered unticked, since it counts only when colours matter. `sense`: 'sight' | 'sound'. `condition`: a Visibility Table row.
+   * Never applied unasked: the GM can untick, and the TN stays editable.
+   */
+  senseOffers(rows, { sense = 'sight', condition = '' } = {}) {
+    const dark = EdgesFlaws.DARK_CONDITIONS.includes(norm(condition));
+    const out = [];
+    for (const r of rows ?? []) {
+      for (const d of r.entry?.effects ?? []) {
+        if (d.k !== 'senseTN' || d.sense !== sense) continue;
+        if (d.dark && !dark) continue;
+        const value = int(d.value);
+        out.push({ key: r.key, name: r.name, value, checked: !d.offer, page: r.entry.page,
+          label: `${r.name} ${value > 0 ? '+' : '−'}${Math.abs(value)}${d.offer ? ' (when colours matter)' : ''}` });
+      }
+    }
+    return out;
+  },
+
+  /** The sum of the offers that are ticked. */
+  senseTotal: offers => (offers ?? []).filter(o => o.checked).reduce((n, o) => n + o.value, 0),
+
+  /** Warning lines for any window that shows the character's eyes and ears (the ranged GM window, the vision reminder). */
+  senseNotes(rows, sense = '') {
+    const out = [];
+    for (const r of rows ?? []) {
+      for (const d of r.entry?.effects ?? []) {
+        if (d.k !== 'senseTN' || (sense && d.sense !== sense)) continue;
+        const what = d.sense === 'sound' ? 'hearing' : 'vision';
+        out.push(`${r.name}: ${int(d.value) > 0 ? '+' : '−'}${Math.abs(int(d.value))} to ${what}-based tests${d.dark ? ' in Full Darkness or Minimal Light, on top of the usual darkness modifier' : ''}${d.offer ? ' when colours matter' : ''} (SRComp p.${r.entry.page})`);
+      }
+    }
+    return out;
+  },
+
+  /** Night Vision gives a human metahuman low-light vision (SRComp p.20; SR3 p.232): true when this actor has it and is not a metahuman with it already. */
+  hasLowLight: rows => (rows ?? []).some(r => (r.entry?.effects ?? []).some(d => d.k === 'lowLight')),
+
+  // ---- The Surprise Test · SR3 p.109 · Lightning Reflexes, Combat Paralysis, Deaf -----------------------------------
+  /** SR3 p.109: Reaction dice against TN 4; ambushers who delayed their actions get -2. */
+  SURPRISE_TN: 4,
+  SURPRISE_AMBUSH: -2,
+
+  /** What the Edges and Flaws add to a Surprise Test: Reaction (Lightning Reflexes) and target numbers (Combat Paralysis, Deaf). */
+  surpriseMods(rows) {
+    let reaction = 0, tn = 0;
+    const parts = [];
+    for (const r of rows ?? []) {
+      for (const d of r.entry?.effects ?? []) {
+        if (d.k === 'surpriseReaction') {
+          const v = Math.min(d.cap ?? Infinity, Math.floor(Math.abs(r.points) / (d.perPoints || 2)));
+          if (v) { reaction += v; parts.push({ name: r.name, kind: 'reaction', value: v, page: r.entry.page }); }
+        } else if (d.k === 'surpriseTN') {
+          tn += int(d.value);
+          parts.push({ name: r.name, kind: 'tn', value: int(d.value), page: r.entry.page });
+        }
+      }
+    }
+    return { reaction, tn, parts };
+  },
+
+  /** The whole Surprise Test: dice = Reaction + Lightning Reflexes (+ the roller's own); TN 4, -2 for an ambush, + Combat Paralysis / Deaf; never below 2. */
+  surpriseTest(rows, { reaction = 0, ambusher = false, extraDice = 0, extraTN = 0 } = {}) {
+    const m = EdgesFlaws.surpriseMods(rows);
+    const tn = Math.max(2, EdgesFlaws.SURPRISE_TN + (ambusher ? EdgesFlaws.SURPRISE_AMBUSH : 0) + m.tn + int(extraTN));
+    const dice = Math.max(0, int(reaction) + m.reaction + int(extraDice));
+    return { dice, tn, mods: m,
+      note: m.parts.map(p => `${p.name} ${p.kind === 'reaction' ? `+${p.value} Reaction` : `${p.value > 0 ? '+' : '−'}${Math.abs(p.value)} TN`}`).join(', ') };
+  },
+
+  // ---- Disease and toxins · SRComp pp.20-21 -------------------------------------------------------------------------
+  /** Resistance to Pathogens / Weak Immune System as a situational bonus the Body roll OFFERS (ticked by the roller, disease only), or null. */
+  diseaseBonus(summary) {
+    const dice = int(summary?.diseaseDice);
+    if (!dice) return null;
+    return { label: `${dice > 0 ? 'Resistance to Pathogens' : 'Weak Immune System'} (disease only, SRComp p.21)`, situation: 'toxin', dice, tn: 0, pool: 0 };
+  },
+
+  /**
+   * Natural Immunity (SRComp p.20): lines for a drug or toxin card when the substance is the one the Edge names. A name match only
+   * (either way round, any case): the GM decides, nothing is struck off. `body` sets "one dose per Body / 2 days is harmless".
+   */
+  immunityNotes(rows, substance, body = 1) {
+    const sub = norm(substance);
+    if (!sub) return [];
+    const out = [];
+    for (const r of rows ?? []) {
+      if (!(r.entry?.effects ?? []).some(d => d.k === 'immunity')) continue;
+      const t = norm(r.target);
+      if (!t || !(sub.includes(t) || t.includes(sub))) continue;
+      const days = Math.max(1, Math.floor(Math.max(1, int(body)) / 2));
+      out.push(`Natural Immunity (${r.target}): immune to this (SRComp p.20); one dose every ${days} day${days === 1 ? '' : 's'} is harmless. `
+        + (Math.abs(r.points) >= 3 ? 'The GM rules it.' : 'A 1-point immunity covers natural diseases and toxins only; the GM rules whether this counts.'));
+    }
+    return out;
+  },
+
+  // ---- Sustaining · Focused Concentration · SRComp p.28 ---------------------------------------------------------------
+  /** How many spells a character may sustain: the Sorcery rating (SR3 p.178), or Intelligence + 1 with Focused Concentration. */
+  sustainLimit(sorcery, intelligence, summary) {
+    return summary?.sustainLimitPlus != null ? int(intelligence) + int(summary.sustainLimitPlus) : Math.max(0, int(sorcery));
+  },
+
+  // ---- The Matrix · Codeslinger, Cracker, Codeblock, Choker · SRComp p.28 --------------------------------------------
+  /**
+   * Dice from Codeslinger / Cracker (+1) and Codeblock / Choker (−1) on a System Test or hacking action: the item's target names a
+   * subsystem (Access, Control...) or an operation, and matches the one being rolled. `ctx`: `{ subsystem, operation }`.
+   * @returns {{dice:number, parts:{name:string, value:number}[]}}
+   */
+  matrixDice(rows, { subsystem = '', operation = '' } = {}) {
+    const sub = norm(subsystem), op = norm(operation);
+    const parts = [];
+    for (const r of rows ?? []) {
+      for (const d of r.entry?.effects ?? []) {
+        if (d.k !== 'matrixDice') continue;
+        const t = norm(r.target);
+        if (!t) continue;
+        const hit = (sub && (sub === t || sub.includes(t) || t.includes(sub))) || (op && (op === t || op.includes(t)));
+        if (hit) parts.push({ name: r.name, value: int(d.value) });
+      }
+    }
+    return { dice: parts.reduce((n, p) => n + p.value, 0), parts };
+  },
+
+  /** "Cracker +1 die" for a roll card. */
+  matrixNote: m => (m?.parts ?? []).map(p => `${p.name} ${p.value > 0 ? '+' : '−'}${Math.abs(p.value)} die`).join(', '),
+
+  // ---- A line on the roll card, no number · Water Sprite -------------------------------------------------------------------
+  /** Lines for a roll of `ctx.skill` from the entries that carry a `note` effect (Water Sprite on a swimming roll). */
+  rollNotes(rows, ctx = {}) {
+    const out = [];
+    for (const r of rows ?? []) {
+      for (const d of r.entry?.effects ?? []) {
+        if (d.k === 'note' && d.scope === 'swimming' && /swim|athletic/i.test(String(ctx.skill ?? ''))) out.push(`${d.text} (SRComp p.${r.entry.page})`);
+      }
+    }
+    return out;
+  },
+
+  // ---- Vehicle Empathy · SRComp p.32 ----------------------------------------------------------------------------------
+  /** The change to a vehicle's Handling for a driver or rigger: −1 with Vehicle Empathy (in contact: manual controls or jacked in). */
+  handlingMod(rows) {
+    let value = 0;
+    const parts = [];
+    for (const r of rows ?? []) {
+      for (const d of r.entry?.effects ?? []) if (d.k === 'handling') { value += int(d.value); parts.push(`${r.name} ${int(d.value) > 0 ? '+' : '−'}${Math.abs(int(d.value))} (SRComp p.${r.entry.page})`); }
+    }
+    return { value, note: parts.join(', ') };
+  },
+
+  // ---- Daredevil · SRComp p.29 ---------------------------------------------------------------------------------------------
+  /** The Daredevil point: `{ has, used }` — `used` is the row's Active box ("used this session"); the GM clears it for the next session. */
+  daredevil(rows) {
+    const r = (rows ?? []).find(x => (x.entry?.effects ?? []).some(d => d.k === 'daredevil'));
+    return { has: !!r, used: !!r?.active, id: r?.id ?? null };
   },
 
   // ---- The sheet's summary lines ---------------------------------------------------------------------------------------

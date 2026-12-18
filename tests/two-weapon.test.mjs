@@ -15,7 +15,9 @@ export async function run(t) {
   const W = TwoWeapon;
 
   /* ── Ambidexterity (CC p.96) — reductions alternate between the guns ───────── */
-  t.eq('the Edge is 0 to 8 points', [W.ambidexterity({}), W.ambidexterity({ ambidexterity: 6 }), W.ambidexterity({ ambidexterity: 12 })], [0, 6, 8]);
+  const edgeOf = n => ({ derived: { edgeFlaw: { ambidexterity: n } } });
+  t.eq('the Edge is 0 to 8 points', [W.ambidexterity({}), W.ambidexterity(edgeOf(6)), W.ambidexterity(edgeOf(12))], [0, 6, 8]);
+  t.is('the retired sheet field no longer counts (0.10.0: it became the Edge)', W.ambidexterity({ ambidexterity: 6 }), 0);
   t.eq('first gun, at 0 / 2 / 4 / 6 / 8', [0, 2, 4, 6, 8].map(p => W.secondFirearmTN(p, 0)), [2, 1, 1, 0, 0]);
   t.eq('second gun, at 0 / 2 / 4 / 6 / 8', [0, 2, 4, 6, 8].map(p => W.secondFirearmTN(p, 1)), [2, 2, 1, 1, 0]);
   t.is('…never below no penalty', W.secondFirearmTN(20, 0), 0);
@@ -95,6 +97,7 @@ export async function run(t) {
     && /pairOrdinal:\s+options\.pairedShot \? 1 : 0/.test(item) && /state\.secondFirearmTN = secondTN/.test(item));
   t.ok('the second gun is handed its own full-auto rounds', /rounds: _pair\.rounds/.test(item) && /m === 'FA' \? options\.pairedShot\.rounds/.test(item));
   t.ok('magnification is withdrawn by the rule', /TwoWeapon\.withdrawsMagnification\(\{ pair: fireModeResult\?\.pair, paired: options\.pairedShot/.test(item));
-  t.ok('the Edge box is on the actor and the sheet', /ambidexterity:\s+new NumberField/.test(read('scripts/data/ActorDataModels.js'))
-    && /name="system\.ambidexterity"/.test(read('scripts/sheets/SR3EActorSheet.js')));
+  t.ok('Ambidexterity reads the Edge\'s summary and nothing else', /const edge = Math\.trunc\(Number\(sys\?\.derived\?\.edgeFlaw\?\.ambidexterity\) \|\| 0\);/.test(read('scripts/data/two-weapon.mjs')));
+  t.ok('the Edge is read on the sheet, and the old box and field are gone (0.10.0)', /TwoWeapon\.ambidexterity\(actor\.system\)/.test(read('scripts/sheets/SR3EActorSheet.js'))
+    && !/name="system\.ambidexterity"/.test(read('scripts/sheets/SR3EActorSheet.js')) && !/\n\s+ambidexterity:\s+new NumberField/.test(read('scripts/data/ActorDataModels.js')));
 }

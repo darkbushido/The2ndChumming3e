@@ -23,6 +23,7 @@
  * obstruction only.
  */
 import { Hands } from './data/hands.mjs';
+import { EdgesFlaws } from './data/edges-flaws.mjs';   // ⚖ Night Vision, Blind, Night Blindness (TODO 434)
 import { ReadyWeapon } from './data/ready-weapon.mjs';
 import { WeaponAccessories } from './data/weapon-accessories.mjs';
 import { ItemMods } from './data/item-mods.mjs';
@@ -261,7 +262,12 @@ export function detectVision(actor) {
     }
   }
   if (racial && !replacedBy) natural.unshift({ column: racial, source: null });
-  return { metatype, racial, replacedBy, natural, cyber };
+  // ⚖ Night Vision (SRComp p.20, TODO 434): a human sees as a metahuman with low-light eyes — natural, so lost with replaced eyes (SR3 p.299).
+  const efRows = EdgesFlaws.rows(items);
+  if (!replacedBy && EdgesFlaws.hasLowLight(efRows) && !natural.some(n => n.column === 'lowLight')) natural.push({ column: 'lowLight', source: 'Night Vision (Edge)' });
+  // Blind, Color Blind and Night Blindness say what they add to the TN, for the windows that show the eyes.
+  const notes = EdgesFlaws.senseNotes(efRows, 'sight');
+  return { metatype, racial, replacedBy, natural, cyber, notes };
 }
 
 /**
@@ -288,6 +294,7 @@ export function visionReminder(name, v) {
   } else if (v.racial && v.cyber.length) {
     line += ' · no eye replacement on the sheet, so racial vision is kept (retinal modification, p.299)';
   }
+  for (const n of v.notes ?? []) line += ` · ⚖ ${n}`;   // Blind / Color Blind / Night Blindness (SRComp pp.19-20, TODO 434)
   // The open question from TODO 36, surfaced rather than silently settled.
   if (v.cyber.length && !v.replacedBy) {
     line += ' · implants are pre-selected as cybernetic; if they are retinal mods, the column is the GM\'s call (p.111)';

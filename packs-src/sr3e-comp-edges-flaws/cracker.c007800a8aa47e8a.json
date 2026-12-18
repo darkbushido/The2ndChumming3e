@@ -27,7 +27,7 @@
       "severity": "",
       "gmApproved": false,
       "gainedFor": "",
-      "description": "<p>A decker only, never an otaku. One chosen kind of System Test (Access, Control and so on, SR3 p.209): an extra die whenever an operation needs it. Not with Codeslinger. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> Sheet only: the system test is rolled from the Matrix actions, which do not name the test to match the die against.</p>"
+      "description": "<p>A decker only, never an otaku. One chosen kind of System Test (Access, Control and so on, SR3 p.209): an extra die whenever an operation needs it. Not with Codeslinger. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
     }
   },
   "embedded": {}

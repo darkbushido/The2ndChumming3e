@@ -1,0 +1,14 @@
+{
+  "edges": [
+    { "id": "lightning-reflexes", "name": "Lightning Reflexes", "cost": 4 },
+    { "id": "good-looking-knows-it", "name": "Good Looking and Knows It", "cost": 1 },
+    { "id": "aptitude", "name": "Aptitude", "cost": 4, "skill": "Pistols" },
+    { "id": "home-brewed-edge", "name": "Home Brewed Edge", "cost": 2 }
+  ],
+  "flaws": [
+    { "id": "combat-paralysis", "name": "Combat Paralysis", "cost": -4 },
+    { "id": "bad-karma", "name": "Bad Karma", "cost": 5 },
+    { "id": "", "name": "Uncouth", "cost": -2 },
+    { "id": "mystery", "name": "Mystery Flaw", "cost": -3 }
+  ]
+}

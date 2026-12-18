@@ -18,8 +18,7 @@
       "category": "misc",
       "points": -5,
       "options": [
-        -5,
-        -6
+        -5
       ],
       "origin": "creation",
       "active": false,
@@ -28,7 +27,7 @@
       "severity": "",
       "gmApproved": false,
       "gainedFor": "",
-      "description": "<p>A black mark on the soul: he must earn double the Karma to raise his Karma Pool. (The entry says -5; the Flaws Table says -6.) <em>· SRComp p.29</em></p>\n<p><strong>In this system.</strong> Sheet only: the Karma Pool is derived from Total Karma by a fixed table; doubling it is the GM's call.</p>"
+      "description": "<p>A black mark on the soul: he must earn double the Karma to raise his Karma Pool. (The entry's rule text says -5, which is the value used; the Flaws Table prints -6, a misprint.) <em>· SRComp p.29</em></p>\n<p><strong>In this system.</strong> Sheet only: the Karma Pool is derived from Total Karma by a fixed table; doubling it is the GM's call.</p>"
     }
   },
   "embedded": {}

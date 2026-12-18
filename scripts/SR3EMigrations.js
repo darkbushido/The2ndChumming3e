@@ -78,6 +78,8 @@ import { ArchetypeFixes } from './data/archetype-fixes.mjs';
 import { VirtualInstructor } from './data/virtual-instructor.mjs';
 import { JohnsonGrades } from './data/johnson-grades.mjs';
 import { ContactLevels } from './data/contacts.mjs';
+import { AmbidexterityMigration } from './data/ambidexterity-migration.mjs';
+import { QualityMigration } from './data/quality-migration.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -1185,6 +1187,31 @@ const MIGRATIONS = [
      */
     fixItem: item => ShockCharges.fixItem(item),
   },
+
+  {
+    version: '0.10.0',
+    label: 'Ambidexterity is an Edge item: the sheet\'s old Ambidexterity box becomes the Ambidexterity Edge (CC p.96; TODO 434)',
+    /**
+     * The box is gone; `TwoWeapon.ambidexterity` reads only the Edge. Rule in `AmbidexterityMigration`
+     * (`scripts/data/ambidexterity-migration.mjs`, pure, tested). A character or NPC whose old value was above 0 and who has no
+     * Ambidexterity Edge gets one, made from the catalogue's own `sr3e-cc-edges-flaws` entry at the matching points (taken
+     * "in play", so no creation balance is disturbed). ⚠ Fill, never overwrite: an actor that already has the Edge keeps it.
+     * The old value is then put away (`fixActor`: the holder goes to 0; the stale stored key is inert, the model drops it). World actors and unlinked tokens; idempotent.
+     */
+    fixActorItems: actor => AmbidexterityMigration.migrate(actor),
+    fixActor: actor => AmbidexterityMigration.clearDelta(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Any hand-made `quality` item becomes an Edge or Flaw (the type is retired; TODO 434)',
+    /**
+     * Foundry holds a document whose type no longer exists as an INVALID one. This finds them in the world's items, its actors and
+     * unlinked tokens, makes an `edgeflaw` from each (`QualityMigration.toEdgeFlaw`) and removes the old one; one with nothing in it
+     * (a default name, no text, no cost) is just removed. No shipped pack held a quality. Idempotent: once gone there is nothing left.
+     */
+    fixWorld: () => SR3EMigrations._convertQualities(),
+  },
 ];
 
 /**
@@ -1384,6 +1411,39 @@ export const SR3EMigrations = {
     await game.settings.set(SYSTEM, SETTING, game.system.version);
     ui.notifications?.info(`SR3E: forced migration touched ${total} document(s).`);
     return total;
+  },
+
+  /**
+   * Retired `quality` items (TODO 434) → `edgeflaw` (or gone, if empty). A removed type leaves INVALID documents, which Foundry
+   * keeps in each collection's `invalidDocumentIds`; their source is read with `getInvalid`. Rule in `QualityMigration` (pure, tested).
+   * Never throws: one that cannot be replaced is logged and left. Returns the count.
+   */
+  async _convertQualities() {
+    let n = 0;
+    const log = (where, e) => console.warn(`SR3E | 0.10.0 quality conversion: ${where}`, e);
+    const each = async (coll, apply) => {
+      for (const id of [...(coll?.invalidDocumentIds ?? [])]) {
+        try {
+          const doc = coll.getInvalid?.(id);
+          const plan = QualityMigration.plan(doc?._source ?? doc?.toObject?.());
+          if (plan) { await apply(id, plan); n++; }
+        } catch (e) { log(`${id}`, e); }
+      }
+    };
+    await each(game.items, async (id, plan) => {
+      if (plan.create) await Item.create(plan.create);
+      await Item.deleteDocuments([id]);
+    });
+    const actorsOf = [...game.actors];
+    for (const scene of game.scenes) for (const t of scene.tokens) if (!t.actorLink && t.actor) actorsOf.push(t.actor);
+    for (const actor of actorsOf) {
+      await each(actor.items, async (id, plan) => {
+        if (plan.create) await actor.createEmbeddedDocuments('Item', [plan.create]);
+        await actor.deleteEmbeddedDocuments('Item', [id]);
+      });
+    }
+    if (n) console.log(`SR3E | 0.10.0: retired quality items converted — ${n}`);
+    return n;
   },
 
   /**

@@ -529,7 +529,15 @@ const nuyen = Math.max(0, _int(cj.chargenCash) - _int(cj.cashSpent)) + _int(cj.c
 const tradObj = cj.magicalTradition;
 const trad    = typeof tradObj === 'string' ? tradObj : (_str(tradObj?.name));
 
-const notesText = (cj.notes ? `<p>${cj.notes}</p>` : '') + _edgesFlawsNotes(cj);
+/* Edges and Flaws (TODO 434): real `edgeflaw` items, matched by id then name against the catalogue (the one list the two Edge/Flaw
+ * packs are generated from), with Nullsheen's cost kept as the points; anything unmatched is a custom one, with a warning. The
+ * rule is system code (`NullsheenEdges`, scripts/data/nullsheen-edges.mjs) so a fix reaches worlds with an old macro copy. If the
+ * helper or the list cannot be read, the old notes line is the fallback — nothing is lost. */
+let _efImport = null;
+try { _efImport = game.sr3e.NullsheenEdges?.items(cj) ?? null; }
+catch (e) { console.warn('SR3 Import — the Edge/Flaw list could not be read; writing the Notes line instead.', e); }
+
+const notesText = (cj.notes ? `<p>${cj.notes}</p>` : '') + (_efImport ? '' : _edgesFlawsNotes(cj));
 
 /* Karma · SR3 p.244-246 (TODO 217, reported on prod 2026-10-11: a Karma Pool of 9 after 34 Karma).
  * The generator keeps `karma` as everything EARNED into Good Karma, spending in `karmaSpent`, the
@@ -602,6 +610,7 @@ items.push(..._gearItems(cj.gear, cj.weapons));
 items.push(..._weaponItems(cj.weapons));
 for (const sp of cj.spells  ?? []) items.push(_spellItem(sp));
 for (const c of cj.contacts ?? []) items.push(_contactItem(c));
+if (_efImport) items.push(..._efImport.items);
 
 for (const c of cj.cyberware ?? []) {
   // ⚠ The generator exports GRADED Essence and cost (an alpha implant's EssCost is already ×.8).
@@ -749,8 +758,12 @@ ui.notifications.info(
   `${count('cyberware')} cyber · ${count('bioware')} bio · ` +
   `${count('spell')} spells · ${count('adeptpower')} powers · ` +
   `${count('contact')} contacts` +
+  (_efImport ? ` · ${_efImport.edges} edges · ${_efImport.flaws} flaws` : '') +
   (vehicleCount ? ` · ${vehicleCount} vehicles/drones` : '')
 );
+
+/* Edges and Flaws that are not in the Companion list were made as custom ones — say which, so the GM can check them. */
+for (const w of _efImport?.warnings ?? []) ui.notifications.warn(`"${actor.name}": ${w}`);
 
 /* Say what the racial step did, so a GM can check it against the generator's sheet. */
 const _ABBR = { body: 'BOD', quickness: 'QCK', strength: 'STR',

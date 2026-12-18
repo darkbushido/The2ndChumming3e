@@ -93,16 +93,20 @@ or becomes a fix.
 >    (the M&M item carried SR2's rating), CS Speed/Vector un-swapped, nine availabilities that were
 >    another column's value, Novocoke → Novacoke.
 
-## 434. Edges and Flaws left sheet-only — the ones that could get a hook — **remainder of [#432](TODO-DONE.md#432)**
+## 434. ✅ Edges and Flaws left sheet-only — the ones that could get a hook — **remainder of [#432](TODO-DONE.md#432)** (COMMIT434)
 
 **Group:** 📕 Rules not implemented · **Systems:** karma, initiative, matrix
 
-[#432](TODO-DONE.md#432) wired 32 entries and left the rest as sheet-only, each with its reason in
-`scripts/data/edges-flaws-catalog.mjs`. Candidates that have a hook in the system and could be wired next:
-Lightning Reflexes and Daredevil (Initiative), Night Vision and Night Blindness (visibility), Focused Concentration's
-"Intelligence + 1 sustained spells" limit, Natural Immunity and Resistance to Pathogens (disease/toxin cards), Water Sprite,
-Blind/Deaf/Color Blind (Perception and visibility), and the Matrix Edges and Flaws once Overwatch and Trigger Steps (TODO 128) exist.
-Each needs its rule read from the page first; filter the catalogue on `wired !== 'wired'`.
+Wired 18 more entries (Lightning Reflexes through a new Surprise Test, Daredevil, Night Vision, Night Blindness, Blind, Deaf, Color Blind,
+Focused Concentration's limit, Natural Immunity, Resistance to Pathogens, Weak Immune System, Water Sprite, Combat Paralysis, Simsense Vertigo,
+Codeslinger, Cracker, Codeblock, Choker, and Vehicle Empathy, whose rule turned up on SRComp p.32). Jack Itch and Scorched stay sheet-only: [#435](#435).
+
+## 435. Edges and Flaws still sheet-only — Jack Itch and Scorched
+
+**Group:** 📕 Rules not implemented · **Systems:** matrix
+
+**Remainder of [#434](TODO-DONE.md#434).** Jack Itch is the GM's clock (no rule to hook). Scorched withholds the Willpower Test to ignore psychotropic Black IC; wire it when
+psychotropic IC exists ([#430](#430)). Also open: Simsense Vertigo's -1 Initiative and Combat Paralysis's first-Initiative reading stay the GM's.
 
 ### 🖥 Matrix
 

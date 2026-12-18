@@ -10344,8 +10344,8 @@ export const MUTANTS = [
   },
   {
     id: 'ef-ambidexterity-edge-ignored', suite: 'edges-flaws',
-    source: { file: 'scripts/data/two-weapon.mjs', to: 'Math.max(field, edge)', from: 'field' },
-    was: 'the Ambidexterity Edge was ignored by the two-weapon rules; only the sheet field counted (CC p.96)',
+    source: { file: 'scripts/data/two-weapon.mjs', to: 'Math.min(AMBIDEXTERITY_MAX, edge)', from: 'Math.min(AMBIDEXTERITY_MAX, 0)' },
+    was: 'the Ambidexterity Edge was ignored by the two-weapon rules (CC p.96)',
   },
   {
     id: 'ef-hardening-edge-ignored', suite: 'edges-flaws',
@@ -10460,3 +10460,171 @@ export const MUTANTS = [
     was: 'the per-viewer refresh writing the tile document instead of its local mesh (TODO 433)',
   },
 ];
+
+/* ═══ TODO 434 — the Edges and Flaws that got a hook, the 0.10.0 migrations, the Nullsheen importer ═══ */
+const AMBIMIG = { module: '../scripts/data/ambidexterity-migration.mjs', klass: 'AmbidexterityMigration' };
+const QUALMIG = { module: '../scripts/data/quality-migration.mjs', klass: 'QualityMigration' };
+const NSEDGES = { module: '../scripts/data/nullsheen-edges.mjs', klass: 'NullsheenEdges' };
+const EF434 = 'edges-flaws-hooks';
+MUTANTS.push(
+  {
+    id: 'ef434-night-blindness-always', suite: EF434, ...EDGEFLAW, method: 'senseOffers',
+    was: 'Night Blindness added +2 in every light, not only Full Darkness and Minimal Light (SRComp p.20)',
+    impl(rows, { sense = 'sight' } = {}) {
+      const out = [];
+      for (const r of rows ?? []) for (const d of r.entry?.effects ?? []) {
+        if (d.k !== 'senseTN' || d.sense !== sense) continue;
+        out.push({ key: r.key, name: r.name, value: d.value, checked: !d.offer, page: r.entry.page, label: r.name });
+      }
+      return out;
+    },
+  },
+  {
+    id: 'ef434-color-blind-forced', suite: EF434, ...EDGEFLAW, method: 'senseOffers', needsOriginal: 'senseOffersOriginal',
+    was: 'Color Blind was applied to every sight test instead of offered for the ones where colour matters (SRComp p.19)',
+    impl(rows, o) { return this.senseOffersOriginal(rows, o).map(x => ({ ...x, checked: true })); },
+  },
+  {
+    id: 'ef434-sense-total-unticked', suite: EF434, ...EDGEFLAW, method: 'senseTotal',
+    was: 'the Perception Test added the offers the roller had unticked',
+    impl: offers => (offers ?? []).reduce((n, o) => n + o.value, 0),
+  },
+  {
+    id: 'ef434-lightning-reflexes-per-point', suite: EF434, ...EDGEFLAW, method: 'surpriseMods', needsOriginal: 'surpriseModsOriginal',
+    was: 'Lightning Reflexes gave +1 Reaction per point instead of per two points (SRComp p.20)',
+    impl(rows) {
+      const m = this.surpriseModsOriginal(rows);
+      const pts = (rows ?? []).filter(r => r.key === 'lightning-reflexes').reduce((n, r) => n + Math.abs(r.points), 0);
+      return pts ? { ...m, reaction: Math.min(3, pts) } : m;
+    },
+  },
+  {
+    id: 'ef434-surprise-ambush-worse', suite: EF434, ...EDGEFLAW, method: 'surpriseTest', needsOriginal: 'surpriseTestOriginal',
+    was: 'an ambusher who delayed got +2 on the Surprise Test instead of -2 (SR3 p.109)',
+    impl(rows, o = {}) { const r = this.surpriseTestOriginal(rows, { ...o, ambusher: false }); return o.ambusher ? { ...r, tn: r.tn + 2 } : r; },
+  },
+  {
+    id: 'ef434-surprise-tn-no-floor', suite: EF434, ...EDGEFLAW, method: 'surpriseTest', needsOriginal: 'surpriseTestOriginal',
+    was: 'the Surprise Test TN fell below 2',
+    impl(rows, o = {}) { const r = this.surpriseTestOriginal(rows, o); return { ...r, tn: 4 + (o.ambusher ? -2 : 0) + r.mods.tn + (Math.trunc(Number(o.extraTN)) || 0) }; },
+  },
+  {
+    id: 'ef434-disease-sign-lost', suite: EF434, ...EDGEFLAW, method: 'diseaseBonus', needsOriginal: 'diseaseBonusOriginal',
+    was: 'Weak Immune System gave a Body die instead of taking one (SRComp p.21)',
+    impl(summary) { const b = this.diseaseBonusOriginal(summary); return b ? { ...b, dice: Math.abs(b.dice) } : b; },
+  },
+  {
+    id: 'ef434-immunity-any-substance', suite: EF434, ...EDGEFLAW, method: 'immunityNotes', needsOriginal: 'immunityNotesOriginal',
+    was: 'Natural Immunity was said on every drug card, not only for the substance it names (SRComp p.20)',
+    impl(rows, substance, body) { return this.immunityNotesOriginal((rows ?? []).map(r => ({ ...r, target: substance })), substance, body); },
+  },
+  {
+    id: 'ef434-focused-limit-added', suite: EF434, ...EDGEFLAW, method: 'sustainLimit',
+    was: 'Focused Concentration added 1 to the Sorcery limit instead of making it Intelligence + 1 (SRComp p.28)',
+    impl: (sorcery, intelligence, summary) => (summary?.sustainLimitPlus != null ? (Math.trunc(Number(sorcery)) || 0) + summary.sustainLimitPlus : Math.max(0, Math.trunc(Number(sorcery)) || 0)),
+  },
+  {
+    id: 'ef434-cracker-any-subsystem', suite: EF434, ...EDGEFLAW, method: 'matrixDice',
+    was: 'Cracker added its die to every System Test, not the kind it names (SRComp p.28)',
+    impl(rows) {
+      const parts = [];
+      for (const r of rows ?? []) for (const d of r.entry?.effects ?? []) if (d.k === 'matrixDice' && r.target) parts.push({ name: r.name, value: d.value });
+      return { dice: parts.reduce((n, p) => n + p.value, 0), parts };
+    },
+  },
+  {
+    id: 'ef434-codeblock-adds', suite: EF434, ...EDGEFLAW, method: 'matrixDice', needsOriginal: 'matrixDiceOriginal',
+    was: 'Codeblock and Choker added a die instead of taking one (SRComp p.28)',
+    impl(rows, ctx) { const m = this.matrixDiceOriginal(rows, ctx); return { dice: m.parts.reduce((n, p) => n + Math.abs(p.value), 0), parts: m.parts }; },
+  },
+  {
+    id: 'ef434-water-sprite-every-roll', suite: EF434, ...EDGEFLAW, method: 'rollNotes',
+    was: 'Water Sprite left its line on every roll, not only swimming ones',
+    impl(rows) { return (rows ?? []).flatMap(r => (r.entry?.effects ?? []).filter(d => d.k === 'note').map(d => d.text)); },
+  },
+  {
+    id: 'ef434-vehicle-empathy-worse', suite: EF434, ...EDGEFLAW, method: 'handlingMod',
+    was: 'Vehicle Empathy raised the Handling instead of lowering it (SRComp p.32)',
+    impl: rows => ({ value: (rows ?? []).some(r => r.key === 'vehicle-empathy') ? 1 : 0, note: '' }),
+  },
+  {
+    id: 'ef434-daredevil-never-used', suite: EF434, ...EDGEFLAW, method: 'daredevil', needsOriginal: 'daredevilOriginal',
+    was: 'the Daredevil point read as unused after it was spent (SRComp p.29: once a session)',
+    impl(rows) { return { ...this.daredevilOriginal(rows), used: false }; },
+  },
+  {
+    id: 'ef434-ambidexterity-rounds-down', suite: EF434, ...AMBIMIG, method: 'points',
+    was: 'an odd old Ambidexterity value rounded down a point, so 1 became no Edge at all',
+    impl: legacy => { const v = Math.trunc(Number(legacy) || 0); return v <= 0 ? 0 : Math.min(8, v - (v % 2)); },
+  },
+  {
+    id: 'ef434-ambidexterity-duplicates', suite: EF434, ...AMBIMIG, method: 'hasEdge',
+    was: 'the migration did not notice an existing Ambidexterity Edge and made a second one',
+    impl: () => false,
+  },
+  {
+    id: 'ef434-quality-flaw-positive', suite: EF434, ...QUALMIG, method: 'toEdgeFlaw', needsOriginal: 'toEdgeFlawOriginal',
+    was: 'a negative quality came across as an Edge, not a Flaw',
+    impl(src) { const r = this.toEdgeFlawOriginal(src); return { ...r, system: { ...r.system, points: Math.abs(r.system.points) } }; },
+  },
+  {
+    id: 'ef434-quality-deletes-content', suite: EF434, ...QUALMIG, method: 'isEmpty',
+    was: 'a quality with a description was deleted as if it were empty',
+    impl: () => true,
+  },
+  {
+    id: 'ef434-nullsheen-flaw-keeps-sign', suite: EF434, ...NSEDGES, method: 'points',
+    was: 'a Flaw Nullsheen exported with a positive cost imported as an Edge',
+    impl: (cost, kind, fallback = 0) => { const n = parseInt(cost); return Number.isNaN(n) || n === 0 ? fallback : n; },
+  },
+  {
+    id: 'ef434-nullsheen-no-alias', suite: EF434,
+    source: { file: 'scripts/data/nullsheen-edges.mjs', to: 'EdgesFlaws.entry(ALIASES[id] ?? id)', from: 'EdgesFlaws.entry(id)' },
+    was: 'Good Looking and Knows It (Nullsheen\'s own spelling of the id) imported as a custom Edge',
+  },
+  {
+    id: 'ef434-nullsheen-name-fallback-off', suite: EF434,
+    source: { file: 'scripts/data/nullsheen-edges.mjs', to: 'return EdgesFlaws.CATALOG.find(e => norm(e.name) === name) ?? null;', from: 'return null;' },
+    was: 'an entry with no id was never matched by its name',
+  },
+  {
+    id: 'ef434-night-vision-ignored', suite: EF434,
+    source: { file: 'scripts/SR3ECombatModifiers.js', to: 'EdgesFlaws.hasLowLight(efRows) &&', from: 'false &&' },
+    was: 'Night Vision gave a human no low-light vision on the Visibility Table (SRComp p.20)',
+  },
+  {
+    id: 'ef434-two-weapon-reads-field', suite: 'two-weapon',
+    source: { file: 'scripts/data/two-weapon.mjs', to: 'const edge = Math.trunc(Number(sys?.derived?.edgeFlaw?.ambidexterity) || 0);', from: 'const edge = Math.trunc(Number(sys?.ambidexterity) || 0);' },
+    was: 'Ambidexterity read the retired sheet field instead of the Edge (CC p.96, 0.10.0)',
+  },
+  {
+    id: 'ef434-disease-offer-dropped', suite: EF434,
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'const dz = EdgesFlaws.diseaseBonus(edgeFlaw); if (dz) situationalBonuses.push(dz);', from: 'const dz = null; if (dz) situationalBonuses.push(dz);' },
+    was: 'Resistance to Pathogens and Weak Immune System never reached the Body roll',
+  },
+  {
+    id: 'ef434-perception-offers-unsummed', suite: EF434,
+    source: { file: 'scripts/SR3EPerception.js', to: ' + EdgesFlaws.senseTotal(offers) });', from: ' + 0 });' },
+    was: 'the Perception Test showed Blind and Deaf but did not add them to the target number',
+  },
+  {
+    id: 'ef434-system-test-ignores-cracker', suite: EF434,
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'deckerDice = Math.max(1, deckerDice + efMatrix.dice);', from: 'deckerDice = Math.max(1, deckerDice);' },
+    was: 'the Orthodox System Test ignored Cracker, Choker and the other Matrix Edges',
+  },
+  {
+    id: 'ef434-sustain-warns-by-sorcery', suite: EF434,
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'Sustaining.overLimit(next, SR3EActor.sustainLimit(this))', from: 'Sustaining.overLimit(next, SR3EActor.sorceryRating(this))' },
+    was: 'Focused Concentration still warned at the Sorcery limit',
+  },
+  {
+    id: 'ef434-driving-handling-ignores-empathy', suite: EF434,
+    source: { file: 'scripts/sheets/SR3EVehicleSheet.js', to: 'const handling = OffRoad.handling(actor) + defTnMod + sideAdd + efHandling.value;', from: 'const handling = OffRoad.handling(actor) + defTnMod + sideAdd;' },
+    was: 'the Driving Test kept the full Handling for a driver with Vehicle Empathy',
+  },
+  {
+    id: 'ef434-surprise-applies-edges-twice', suite: EF434,
+    source: { file: 'scripts/SR3EEdgesFlaws.js', to: 'skipEdgeFlaw: true,   // the Edges', from: 'skipEdgeFlaw: false,   // the Edges' },
+    was: 'the Surprise Test rolled with the Edge numbers in the dialog AND again in rollPool',
+  },
+);

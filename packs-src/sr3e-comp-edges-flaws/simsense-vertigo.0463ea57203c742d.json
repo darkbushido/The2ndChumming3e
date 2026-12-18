@@ -28,7 +28,7 @@
       "severity": "",
       "gmApproved": false,
       "gainedFor": "",
-      "description": "<p>Disorientation with simsense gear (decks, rigs, smartlinks, links): +1 to all tests and -1 to Initiative while using it. Worth -4 to a rigger or decker. <em>· SRComp p.25</em></p>\n<p><strong>In this system.</strong> Sheet only: which gear counts is the GM's call (tick Active while using it).</p>"
+      "description": "<p>Disorientation with simsense gear (decks, rigs, smartlinks, links): +1 to all tests and -1 to Initiative while using it. Worth -4 to a rigger or decker. The system adds the +1 while Active is ticked; the -1 to Initiative is the GM's. <em>· SRComp p.25</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook (the -1 to Initiative is the GM's to apply); every value is still editable.</p>"
     }
   },
   "embedded": {}

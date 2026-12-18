@@ -53,8 +53,74 @@ export class SR3EEdgesFlaws {
   static tnFor(actor, options = {}) {
     const rows = SR3EEdgesFlaws.rows(actor);
     if (!rows.length) return { value: 0, note: '' };
-    const mod = EdgesFlaws.tnMod(rows, SR3EEdgesFlaws.contextOf(options));
-    return { value: mod.value, note: EdgesFlaws.tnNote(mod) };
+    const ctx = SR3EEdgesFlaws.contextOf(options);
+    const mod = EdgesFlaws.tnMod(rows, ctx);
+    // A line with no number (Water Sprite on a swimming roll, TODO 434) rides the same label.
+    return { value: mod.value, note: [EdgesFlaws.tnNote(mod), ...EdgesFlaws.rollNotes(rows, ctx)].filter(Boolean).join('; ') };
+  }
+
+  /** Dice from Codeslinger / Cracker / Codeblock / Choker on a System Test or hacking action (SRComp p.28, TODO 434). `{ dice, note }`. */
+  static matrixFor(actor, ctx = {}) {
+    const m = EdgesFlaws.matrixDice(SR3EEdgesFlaws.rows(actor), ctx);
+    return { dice: m.dice, note: EdgesFlaws.matrixNote(m) };
+  }
+
+  /**
+   * ⚡ The Surprise Test (SR3 p.109): Reaction dice against TN 4 (-2 for an ambusher who waited), with Lightning Reflexes' Reaction,
+   * Combat Paralysis' +2 and Deaf's +4 (SRComp pp.20, 22, 19) and any adept Surprise bonus. Every number is editable; the card says what
+   * more successes than an opponent means, and the GM rules the rest.
+   */
+  static async surpriseTest(actor) {
+    if (!actor) return null;
+    const rows = SR3EEdgesFlaws.rows(actor);
+    const re = actor.system?.attributes?.reaction;
+    const reaction = Math.max(re?.value ?? 0, re?.base ?? 0);
+    const adept = game.sr3e.SR3EActor.situationalBonus(actor.system?.derived?.situationalBonuses ?? [], 'surprise');
+    const base = EdgesFlaws.surpriseTest(rows, { reaction, extraDice: adept.dice, extraTN: adept.tn });
+    let pick = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `⚡ Surprise Test — ${actor.name}` },
+      content: `<p style="font-size:12px">Reaction dice against Target Number 4 (SR3 p.109); an ambusher who delayed to lie in wait gets −2. More successes than an opponent
+          means ${esc(actor.name)} can act against him; the same or fewer, no.</p>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="sr-su-amb"/> Ambusher (delayed actions) −2</label>
+        ${base.note || adept.labels.length ? `<p style="font-size:12px;color:var(--sr-gold)">⚖ ${esc([base.note, ...adept.labels].filter(Boolean).join('; '))}</p>` : ''}
+        <label>Dice <input type="number" id="sr-su-dice" value="${base.dice}" min="0" max="40" style="width:56px"/></label>
+        <label style="margin-left:10px">Target Number <input type="number" id="sr-su-tn" value="${base.tn}" min="2" max="30" style="width:56px"/></label>`,
+      buttons: [
+        { label: '🎲 Roll', action: 'roll', default: true, callback: (_e, _b, d) => {
+          const q = s => d.element.querySelector(s);
+          pick = { dice: Math.max(0, parseInt(q('#sr-su-dice').value) || 0), tn: Math.max(2, parseInt(q('#sr-su-tn').value) || 4) };
+        } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+      render: (_event, dialog) => {
+        const root = dialog.element;
+        root.querySelector('#sr-su-amb')?.addEventListener('change', ev => {
+          const t = EdgesFlaws.surpriseTest(rows, { reaction, ambusher: ev.target.checked, extraDice: adept.dice, extraTN: adept.tn });
+          root.querySelector('#sr-su-tn').value = t.tn;
+        });
+      },
+    });
+    if (!pick) return null;
+    return actor.rollPool(pick.dice, pick.tn, `⚡ ${actor.name} — Surprise Test (SR3 p.109)`, {
+      skipEdgeFlaw: true,   // the Edges and Flaws are already in the dice and the TN above
+      footerNote: '{successes} successes — compare with each opponent: more successes than he rolled, and you can act against him (SR3 p.109).',
+    });
+  }
+
+  /**
+   * 🎲 Daredevil (SRComp p.29): the extra Karma Pool point, once a session, only for a heroic risk, never burned. The sheet ticks it
+   * used and a card says so; the GM adds the point to the Pool (nothing is applied). Clearing the box on the row is the next session.
+   */
+  static async useDaredevil(item) {
+    const actor = item?.actor;
+    if (!actor) return false;
+    if (item.system.active) { ui.notifications.warn(`${actor.name}'s Daredevil point is already used this session (clear "Used this session" for the next).`); return false; }
+    await item.update({ 'system.active': true });
+    await say(actor, `<div class="sr-roll-header">🎲 ${esc(actor.name)} — Daredevil</div>
+      <div class="sr-roll-result">One extra Karma Pool point for this heroic risk. It is gone for the session and can never be burned (SRComp p.29).</div>
+      <div class="sr-roll-meta">The GM adds the point to this roll; the Karma Pool on the sheet is unchanged.</div>`);
+    return true;
   }
 
   /** 🎲 Cursed Karma (SRComp p.29): each Karma Pool point spent rolls 1D6; a 1 turns on him. Said on a card, never applied. */
@@ -359,6 +425,7 @@ export class SR3EEdgesFlaws {
         case 'open': item?.sheet?.render(true); break;
         case 'delete': if (item) await item.delete(); break;
         case 'buyOff': if (item) await SR3EEdgesFlaws.buyOff(item); break;
+        case 'daredevil': if (item) await SR3EEdgesFlaws.useDaredevil(item); break;
         default: break;
       }
     });

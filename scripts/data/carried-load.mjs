@@ -29,7 +29,7 @@ export const PAGE = 'SR3 p.274';
 /** Item types whose `weight` is for ONE of them and whose `quantity` says how many are carried. */
 const STACKED = ['thrown', 'projectile', 'gear', 'medical', 'drug', 'ammunition'];
 /** Installed, not carried. */
-const WEIGHTLESS = ['cyberware', 'bioware', 'adeptpower', 'spell', 'skill', 'quality', 'contact', 'lifestyle'];
+const WEIGHTLESS = ['cyberware', 'bioware', 'adeptpower', 'spell', 'skill', 'edgeflaw', 'contact', 'lifestyle'];
 
 const r3 = n => Math.round((Number(n) || 0) * 1000) / 1000;
 

@@ -5297,3 +5297,18 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] The circle's **maker** (token of the actor the circle was drawn for) crosses with no warning. A **mundane** token crosses freely. Move within the circle without leaving: no warning.
 - [ ] GM list (🗺): **Break** the circle — crossing no longer warns; **Mend** — it warns again. **Not in use** on a circle — no warning (a circle is a barrier only while used to do magic, p.174); **In use** restores it. A lodge has no such button and always warns.
 - [ ] System settings → **Astral barriers stop a player's astral token** (default off). On: the player's astral token is refused at the edge with a notice; the GM drags the same token across freely; a mundane token still crosses. Off again: back to warning only.
+
+## 205. ⚖ Edges and Flaws, the hooks — Surprise Test, Perception offers, Night Vision, disease, Matrix dice, Daredevil, and the 0.10.0 migrations (TODO 434 — SRComp pp.19-32, SR3 p.109; **full Foundry restart**: the actor models changed (`ambidexterity` retired) and the `quality` item type is gone; reload all clients; test world, passwordless users)
+
+- [ ] **⚡ Surprise** (beside Street on the sheet): Reaction 5 → 5 dice, TN 4. Tick *ambusher who delayed*: TN 2. Add **Lightning Reflexes 4**: 7 dice, the card says *+2 Reaction*. **Combat Paralysis** makes the TN 6, **Deaf** 8. Nothing is rolled until you press Roll.
+- [ ] **Perception**: **Blind** ticks +6; **Deaf** on a sound test ticks +4; **Color Blind** is listed UNTICKED (tick it: +4); **Night Blindness** appears only in Minimal Light or Full Darkness. The TN follows the ticks.
+- [ ] **Night Vision** on a human: the ranged visibility window treats the dark like a low-light metahuman; with **Cybereyes** installed it does not. A **Blind** character's vision note shows *⚖ Blind: +6*.
+- [ ] **Focused Concentration** on a mage with Sorcery 3, Intelligence 5: the sheet says *Intelligence + 1* (6); the sustain warning appears at the 7th spell, not the 4th.
+- [ ] **Resistance to Pathogens**: the Body roll offers a *disease only* die, unticked; **Weak Immune System** offers -1. **Natural Immunity (Kamikaze)**: a resist card for Kamikaze says it; for Jazz it does not.
+- [ ] **Matrix**: a **Cracker (Access)** decker's Access System Test gets +1 die and the card says so; a Control test does not. **Choker** takes one die off its subsystem. Hacking actions the same.
+- [ ] **Vehicle Empathy**: the driving dialog's Handling is 1 lower for that driver. **Water Sprite**: an Athletics (swim) card carries the note; a Pistols card does not. **Simsense Vertigo**: +1 only while Active.
+- [ ] **Daredevil**: the row's box reads *Used this session*; **🎲 Use the point** ticks it and posts a card; the Karma Pool is NOT changed; the button is gone afterwards.
+- [ ] **Ambidexterity migration**: on an old world, a character with the old field at 4 and no Edge gets an **Ambidexterity 4** Edge after the restart, the two-weapon TN uses it, and the Attributes box now just shows the value (read-only). A second restart makes no second Edge. An NPC the same.
+- [ ] **Quality items**: a hand-made `quality` item (invalid after the restart) becomes an Edge or Flaw of the same name; an empty one is deleted; the world loads either way.
+- [ ] **Importer**: import a Nullsheen export: the ⚖ tab shows one row per edge and flaw at Nullsheen's cost (a Flaw exported as +5 is -5); an unknown one is a custom row and the summary warns. A character with Bad Karma shows -5.
+- [ ] **Bad Karma** in the compendium is -5 only; **Police Record** mentions the parole officer; **Vehicle Empathy** quotes SRComp p.32.

@@ -121,8 +121,8 @@ export async function run(t) {
   t.is('Infirm leaves Charisma alone', EdgesFlaws.attributeLimits('charisma', 6, { attributeMax: 4 }).max, 9);
   t.is('Bonus Attribute Point lifts the creation ceiling by one', EdgesFlaws.attributeLimits('charisma', 6, s).creationCeiling, 7);
 
-  /* ── Ambidexterity folds into the existing field (CC p.96) ───────────────────── */
-  t.eq('the Edge and the field: the larger counts', [TwoWeapon.ambidexterity({ ambidexterity: 2, derived: { edgeFlaw: { ambidexterity: 6 } } }), TwoWeapon.ambidexterity({ ambidexterity: 4 }), TwoWeapon.ambidexterity({ ambidexterity: 0, derived: { edgeFlaw: { ambidexterity: 99 } } })], [6, 4, 8]);
+  /* ── Ambidexterity is the Edge alone (CC p.96; the sheet field was migrated into it in 0.10.0, TODO 434) ──────── */
+  t.eq('the Edge counts, the old field does not', [TwoWeapon.ambidexterity({ ambidexterity: 2, derived: { edgeFlaw: { ambidexterity: 6 } } }), TwoWeapon.ambidexterity({ ambidexterity: 4 }), TwoWeapon.ambidexterity({ derived: { edgeFlaw: { ambidexterity: 99 } } })], [6, 0, 8]);
   t.is('the summary caps it at 8', EdgesFlaws.summarize(rows(row('ambidexterity', 8), row('ambidexterity', 8))).ambidexterity, 8);
 
   /* ── Gains in play ───────────────────────────────────────────────────────────── */
@@ -153,7 +153,7 @@ export async function run(t) {
   t.ok('Will to Live reaches both death checks', /deathThreshold\(body, sys\.derived\?\.edgeFlaw\)/.test(read('scripts/sheets/SR3EActorSheet.js')) && /deathThreshold\(body, actor\.system\.derived\?\.edgeFlaw\)/.test(sr3e));
   t.ok('Quick Healer is applied to both Healing Tests', (read('scripts/SR3EHealing.js').match(/H\.quickHealer\(patient/g) ?? []).length === 2);
   t.ok('Natural Hardening stacks with the deck\'s own', /orthodoxDeck\?\.hardening \?\? 0\) \+ \(decker\?\.system\?\.derived\?\.edgeFlaw\?\.hardening \?\? 0\)/.test(actor));
-  t.ok('the two-weapon Ambidexterity is the larger of the field and the Edge', /Math\.max\(field, edge\)/.test(read('scripts/data/two-weapon.mjs')));
+  t.ok('the two-weapon Ambidexterity reads only the Edge', /derived\?\.edgeFlaw\?\.ambidexterity/.test(read('scripts/data/two-weapon.mjs')) && !/sys\?\.ambidexterity\b/.test(read('scripts/data/two-weapon.mjs')));
   t.ok('Magic Resistance adds to the spell-resist pool', /EdgesFlaws\.spellResistDice\(this\.system\.derived\?\.edgeFlaw\)/.test(actor));
   t.ok('Natural Hardening is added wherever Hardening is read', (actor.match(/SR3EActor\.hardeningOf\(/g) ?? []).length >= 2 && /hardeningOf\(decker\)/.test(read('scripts/SR3EOrthoIC.js')));
   t.ok('Cursed Karma rolls when Karma Pool is spent', /edgeFlaw\?\.cursedKarma\) await game\.sr3e\.SR3EEdgesFlaws\.cursedKarma/.test(actor));

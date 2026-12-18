@@ -401,15 +401,33 @@ packs are **generated from the catalogue** by `tools/build-edges-flaws.mjs` (`sr
   situational one (Allergy, Phobia, Adrenaline Surge, Home Ground...) counts only while its **Active** box is ticked.
 - **Balance** (SRComp p.16): `origin: 'creation'` entries only; the priority system wants Edges and Flaws to sum to zero (at most five of each, ten in all), Build
   Points no more than 6 either way. `actor.system.edgeFlawMode` says which. Warnings, never refusals.
-- **Wired** (32 entries) through `system.derived.edgeFlaw` (`EdgesFlaws.summarize`, built in `_prepareCharacter`): target numbers in `rollPool` (Aptitude,
+- **Wired** (50 entries; the first 32 from TODO 432, the rest TODO 434 — see *The hooks of TODO 434* below) through `system.derived.edgeFlaw` (`EdgesFlaws.summarize`, built in `_prepareCharacter`): target numbers in `rollPool` (Aptitude,
   Incompetence, Computer Illiterate, the Social ones, Perceptive/Oblivious, Adrenaline Surge, Allergy, Phobia); Toughness, Resistance to Toxins, Spike Resistance and
   Sensitive Neural Structure in `_postSoakCard`; High and Low Pain Tolerance in the wound modifier; Paraplegic halves the Combat Pool (once, even under a gyro);
   Will to Live adds boxes to the death threshold; Quick Healer in both Healing Tests; Focused Concentration (+1 per sustained spell); Magic Resistance (Spell
   Resistance dice); Natural Hardening (`SR3EActor.hardeningOf`); Cursed Karma (a d6 per Karma Pool point, said on a card, never applied); Exceptional
   Attribute and Infirm (`SR3EActor.racialLimitOf`); Sensitive System (doubles the Essence an install records) and Bio-Rejection (a warning).
-  **Everything else is sheet-only and says why** (`why` in the catalogue). Ambidexterity is the CC Edge folded in: `TwoWeapon.ambidexterity` takes the larger of the sheet's field and the Edge.
+  **Everything else is sheet-only and says why** (`why` in the catalogue). Ambidexterity is the CC Edge folded in: `TwoWeapon.ambidexterity` reads **only** the Edge (the old sheet field is retired; see the 0.10.0 migration below).
 - **Buying off** (SRComp p.16): a Flaw costs 10 Good Karma per point; the GM approves (a player's click posts a request card with a `.sr-edgeflaw-btn`); Karma goes through
   the Ledger and the Flaw is deleted. **Gained in play**: Hung Out to Dry, Bad Reputation (contact neglect, `SR3EContactRules`) and the insect Queen's Mental
   Flaws (`SR3EInsectHive.queenFalls`) are OFFERED in a dialog the GM confirms; they are added with `origin: 'play'`, so they never disturb the creation balance.
-- **Rulings recorded in the catalogue**: Bad Karma is -5 in its entry and -6 in the Flaws Table (both allowed); the Combat Paralysis table's "4" is -4; "University
-  Education" in the intro is the "College Education" of the entry and table; Vehicle Empathy has a table line only; Police Record's text is cut off at the end of SRComp p.30.
+- **Rulings recorded in the catalogue**: Bad Karma is **-5 only** (maintainer, 2026-12-18: the Table's -6 is a misprint, as Nullsheen reads it); the Combat Paralysis table's "4" is -4; "University
+  Education" in the intro is the "College Education" of the entry and table; Vehicle Empathy's rule is on SRComp p.32 (-1 Handling); Police Record continues onto p.32 (parole officer, the swap for Hung Out to Dry and the like).
+
+### The hooks of TODO 434 — what each one does (all warn and offer; nothing is applied unasked)
+- **Surprise Test** (SR3 p.109): the sheet's **⚡ Surprise** button (`SR3EEdgesFlaws.surpriseTest`, `EdgesFlaws.surpriseTest`): Reaction dice against TN 4, -2 for an ambusher who
+  delayed, never below 2; dice and TN editable in the dialog. **Lightning Reflexes** (+1 Reaction per 2 points, at most 3; the book says Surprise only, *not* Initiative, so the TODO's
+  word "Initiative" was read as this), **Combat Paralysis** +2 TN, **Deaf** +4 TN.
+- **Perception dialog**: `EdgesFlaws.senseOffers/senseTotal` — Blind +6, Deaf +4 (sound), Night Blindness +2 only in Full Darkness or Minimal Light are ticked; **Color Blind +4 is offered unticked**.
+  The vision reminder and ranged window carry the same as a `⚖` note (they do not change the window's numbers). **Night Vision** adds natural low-light in `detectVision` unless the eyes are replaced.
+- **Disease**: Resistance to Pathogens (+1 die) and Weak Immune System (-1) ride the Body roll's toxin checkbox, labelled "disease only". **Natural Immunity** is said on a drug/toxin
+  resist card whose substance matches the item's target (`immunityNotes`).
+- **Focused Concentration**: the sustain limit is **Intelligence + 1, replacing the Sorcery limit** (`EdgesFlaws.sustainLimit`, `SR3EActor.sustainLimit`); shown and warned, never enforced.
+- **Matrix**: Codeslinger/Cracker +1 die, Codeblock/Choker -1 die on the subsystem or operation the item's target names (`matrixDice`), on the Orthodox System Test and `rollHackingAction`.
+  **Jack Itch** (the GM's clock) and **Scorched** (psychotropic IC is TODO 430) stay sheet-only.
+- **Others**: Water Sprite is a line on Athletics rolls (no swimming rules exist); Vehicle Empathy -1 Handling on the driving dialog; Simsense Vertigo +1 to all tests while Active (its -1 Initiative is the GM's);
+  **Daredevil** is tracked through its Active box ("Used this session") and a **🎲 Use the point** button posts a card — the GM adds the Karma Pool point.
+- **0.10.0 migrations**: Ambidexterity's old actor field is carried (`legacyAmbidexterity`, via `migrateData`) and becomes the Edge (`AmbidexterityMigration`, `origin:'play'`, odd values up to 2/4/6/8,
+  idempotent); the retired **`quality`** item type is converted to `edgeflaw` or dropped only if empty (`QualityMigration`, `SR3EMigrations._convertQualities` via the invalid-document lists).
+- **Nullsheen importer** (`scripts/data/nullsheen-edges.mjs`, `NullsheenEdges`): matches by id (with the one alias `good-looking-knows-it`), then name; keeps Nullsheen's cost, the sign set by edge/flaw;
+  an unmatched entry is a custom `edgeflaw` with a warning. The Notes line is only the fallback.

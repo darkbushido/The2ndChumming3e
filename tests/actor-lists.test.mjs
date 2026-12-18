@@ -43,6 +43,7 @@ const ALLOW = [
   [/infiltration\?\.turnsRemaining/,    'per-round infiltration timer'],
   [/patientsFor\(game\.user/,            'filtered inside patientsFor'],
   [/conjurerRef.*conjurerId/, 'a conjurer\'s own spirits (TODO 369) — found by their conjurer flag, never a template'],
+  [/actorsOf = \[\.\.\.game\.actors\]/, 'the retired-quality sweep (TODO 434) — every actor, templates included'],
   [/MIGRATIONS|_migrateActor|fixActor|migrate\(/, 'migration sweep — every actor, templates included'],
 ];
 

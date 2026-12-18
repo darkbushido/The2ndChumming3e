@@ -48,6 +48,7 @@ import { ModMarkings } from '../data/mod-markings.mjs';
 import { ConditionMonitor } from '../data/condition-monitor.mjs';
 import { Movement } from '../data/movement.mjs';
 import { AstralPerception } from '../data/astral-perception.mjs';
+import { TwoWeapon } from '../data/two-weapon.mjs';
 
 /**
  * SR3EActorSheet — V2 Application framework (Foundry v13+).
@@ -114,6 +115,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       cdsCheck:         SR3EActorSheet._onCdsCheck,           // TODO 111
       openHealing:    SR3EActorSheet._onOpenHealing,
       openPerception: SR3EActorSheet._onOpenPerception,
+      openSurprise:   SR3EActorSheet._onOpenSurprise,   // TODO 434
       equipArmor:     SR3EActorSheet._onEquipArmor,
       wearGear:       SR3EActorSheet._onWearGear,
       equipMelee:     SR3EActorSheet._onEquipMelee,
@@ -887,6 +889,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             <button type="button" class="btn-sm" data-action="buyGear"
                     title="Buy gear — legal items at the store, the rest through a contact; the system routes it (SR3 pp.272-273)">🛒 Buy gear…</button>
             <button type="button" class="btn-sm" data-action="street" title="Officer check and fines, ID check, permits, fencing (SR3 pp.237-239, 273-274)">⚖ Street</button>
+            <button type="button" class="btn-sm" data-action="openSurprise"
+                    title="Surprise Test: Reaction dice against TN 4, −2 for an ambusher; Lightning Reflexes, Combat Paralysis and Deaf are applied (SR3 p.109)">⚡ Surprise</button>
             <span class="wound-mod-display">
               Stim: <input type="number" name="system.stimBonus" value="${sys.stimBonus ?? 0}" min="0"
                 style="width:36px;text-align:center;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r);color:var(--sr-text);padding:1px 2px;font-size:12px;"
@@ -3814,7 +3818,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const list    = actor.system.sustainedSpells ?? [];
     const tn      = A.sustainingTN(actor);
     const held    = list.filter(e => !e.focus).length;
-    const limit   = A.sorceryRating(actor);
+    const limit   = A.sustainLimit(actor);   // Sorcery, or Intelligence + 1 with Focused Concentration (SRComp p.28)
     const over    = held > limit;
     const rows = list.length ? list.map(e => `
       <div class="item-row sr-sustain-row" data-sustain-id="${e.id}">
@@ -3835,7 +3839,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       <div style="display:flex;align-items:center;gap:16px;margin:1rem 0 6px">
         <h3 class="section-hdr" style="margin:0">Sustained Spells</h3>
         <span style="font-size:12px;color:${over ? 'var(--sr-amber)' : 'var(--sr-muted)'}">
-          ${held} / ${limit} (Sorcery)${tn ? ` · <strong>+${tn} TN</strong> on every test, Drain included — not Damage Resistance` : ''}
+          ${held} / ${limit} (${actor.system.derived?.edgeFlaw?.sustainLimitPlus != null ? 'Intelligence + 1' : 'Sorcery'})${tn ? ` · <strong>+${tn} TN</strong> on every test, Drain included — not Damage Resistance` : ''}
         </span>
       </div>
       ${over ? `<div class="sr-alert sr-alert--danger" style="margin-bottom:6px">⚠ Sustaining more spells than the Sorcery rating allows (SR3 p.178) — the GM's call.</div>` : ''}
@@ -3940,7 +3944,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     return `<div class="sr-hands-line${u.over ? ' is-over' : ''}" title="In hand = readied (✋). SR3 p.112: only pistol- or SMG-class guns one in each hand.">
       ✋ In hand: <strong>${u.used}</strong> of ${u.have} hands — ${held}${u.over ? ' — more than the character has; put something away' : ''}
       <span class="sr-hands-extra">extra hands <input type="number" ${gm ? 'name="system.extraHands"' : 'disabled'} value="${actor.system.extraHands ?? 0}" min="0" max="4" style="width:36px" title="Extra cyber-limbs — the GM's call"/>
-      ${game.sr3e.SR3ESourceBooks?.optionalRuleAllowed('cc') ? `Ambidexterity <input type="number" ${gm ? 'name="system.ambidexterity"' : 'disabled'} value="${actor.system.ambidexterity ?? 0}" min="0" max="8" step="2" style="width:36px" title="The Ambidexterity Edge: 0, 2, 4, 6 or 8 points (CC p.96) — the GM's call"/>` : ''}</span>
+      ${game.sr3e.SR3ESourceBooks?.optionalRuleAllowed('cc') ? `Ambidexterity <strong title="The Ambidexterity Edge: 0, 2, 4, 6 or 8 points (CC p.96). Add or change it on the ⚖ Edges/Flaws tab.">${TwoWeapon.ambidexterity(actor.system)}</strong>` : ''}</span>
     </div>`;
   }
 
@@ -4309,6 +4313,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   /** 👁 Perception Test (TODO 304) — SR3 p.231-232; the dice, never the verdict. */
   static async _onOpenPerception(_event, _target) {
     await game.sr3e.SR3EPerception.open(this.actor);
+  }
+
+  /** ⚡ Surprise Test (SR3 p.109, TODO 434) — Reaction dice; the Edges and Flaws that touch it are in the numbers. */
+  static async _onOpenSurprise(_event, _target) {
+    await game.sr3e.SR3EEdgesFlaws.surpriseTest(this.actor);
   }
 
   /** 🩹 Healing (TODO 115) — the guided flow, one card per roll. */

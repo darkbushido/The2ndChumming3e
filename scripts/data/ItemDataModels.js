@@ -437,17 +437,6 @@ export class SkillData extends foundry.abstract.TypeDataModel {
   }
 }
 
-export class QualityData extends foundry.abstract.TypeDataModel {
-  static defineSchema() {
-    return {
-      bookPage:     new StringField({ initial: '' }),   // TODO 117 — every shipped document carries a book and page
-      qualityType:  new StringField({ initial: 'positive' }),
-      karmaCost:    new NumberField({ integer: true, initial: 0 }),
-      description:  new HTMLField({ initial: '', required: false }),
-    };
-  }
-}
-
 /**
  * An Edge or a Flaw · TODO 432, SRComp pp.15-31. One type with a sign: `points` > 0 is an Edge, < 0 a Flaw. What it DOES is looked
  * up from `key` in `scripts/data/edges-flaws-catalog.mjs` (a custom one has no key and is sheet-only). Every field stays editable.

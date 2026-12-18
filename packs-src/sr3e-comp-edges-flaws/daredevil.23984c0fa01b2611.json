@@ -27,7 +27,7 @@
       "severity": "",
       "gmApproved": false,
       "gainedFor": "",
-      "description": "<p>One extra Karma Pool point each session, usable only for a heroic risk; once used it is gone for the session and can never be burned. <em>· SRComp p.29</em></p>\n<p><strong>In this system.</strong> Sheet only: a per-session slot the Karma Pool has no place for; the GM grants the point by the Karma Pool modifier on the Attributes tab.</p>"
+      "description": "<p>One extra Karma Pool point each session, usable only for a heroic risk; once used it is gone for the session and can never be burned. <em>· SRComp p.29</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook (the sheet ticks it used and says so; the GM adds the point); every value is still editable.</p>"
     }
   },
   "embedded": {}

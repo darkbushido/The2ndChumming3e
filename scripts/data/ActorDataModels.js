@@ -311,8 +311,9 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       cybermancy:              new ObjectField(),
       // Hands beyond the two everyone has — extra cyber-limbs (TODO 49; SR3 core has no rule, the GM sets it).
       extraHands:              new NumberField({ integer: true, initial: 0, min: 0 }),
-      // Ambidexterity Edge points, 0 / 2 / 4 / 6 / 8 · CC p.96 (TODO 375) — the GM sets it.
-      ambidexterity:           new NumberField({ integer: true, initial: 0, min: 0, max: 8 }),
+      // ⚠ Migration-only (0.10.0): the old sheet field `ambidexterity` (CC p.96) is gone — Ambidexterity is an `edgeflaw` item now.
+      // A world's old value is carried here by `migrateData` so the 0.10.0 migration can make the Edge from it, then clears it.
+      legacyAmbidexterity:     new NumberField({ integer: true, initial: 0, min: 0, max: 8 }),
       // How Edges and Flaws were bought: 'priority' (sum to zero) or 'build' (Build Points) — SRComp p.16, TODO 432.
       edgeFlawMode:            new StringField({ initial: 'priority' }),
       sustainedSpells:         sustainedSpellsField(),
@@ -457,6 +458,12 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       }),
     };
   }
+
+  /** Carry the retired `ambidexterity` field to `legacyAmbidexterity` so the 0.10.0 migration can make the Edge (the model drops undeclared keys). */
+  static migrateData(source) {
+    if (source && Number(source.ambidexterity) > 0 && !(Number(source.legacyAmbidexterity) > 0)) source.legacyAmbidexterity = source.ambidexterity;
+    return super.migrateData(source);
+  }
 }
 
 // ── NPC ───────────────────────────────────────────────────────────────────────
@@ -478,7 +485,7 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       tlex:             new ObjectField(),   // TODO 110 — see CharacterData
       cybermancy:       new ObjectField(),   // TODO 111 — see CharacterData
       extraHands:       new NumberField({ integer: true, initial: 0, min: 0 }),   // TODO 49
-      ambidexterity:    new NumberField({ integer: true, initial: 0, min: 0, max: 8 }),   // TODO 375
+      legacyAmbidexterity: new NumberField({ integer: true, initial: 0, min: 0, max: 8 }),   // migration-only — see CharacterData
       edgeFlawMode:     new StringField({ initial: 'priority' }),   // TODO 432 — see CharacterData
       sustainedSpells:  sustainedSpellsField(),
       nuyen:           new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -573,6 +580,12 @@ export class NpcData extends foundry.abstract.TypeDataModel {
         value: new NumberField({ integer: true, initial: 0, min: 0, max: 10 }),
       }),
     };
+  }
+
+  /** Carry the retired `ambidexterity` field to `legacyAmbidexterity` so the 0.10.0 migration can make the Edge (the model drops undeclared keys). */
+  static migrateData(source) {
+    if (source && Number(source.ambidexterity) > 0 && !(Number(source.legacyAmbidexterity) > 0)) source.legacyAmbidexterity = source.ambidexterity;
+    return super.migrateData(source);
   }
 }
 

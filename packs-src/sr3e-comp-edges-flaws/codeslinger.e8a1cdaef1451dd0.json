@@ -27,7 +27,7 @@
       "severity": "",
       "gmApproved": false,
       "gainedFor": "",
-      "description": "<p>A decker only. One chosen system operation (SR3 p.215): an extra die on its System Test. Once. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> Sheet only: the system test is rolled from the Matrix actions, which do not name the operation to match the die against.</p>"
+      "description": "<p>A decker only. One chosen system operation (SR3 p.215): an extra die on its System Test. Once. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
     }
   },
   "embedded": {}

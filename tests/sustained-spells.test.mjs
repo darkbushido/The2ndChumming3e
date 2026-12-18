@@ -150,5 +150,5 @@ export async function run(t) {
   t.ok('taking damage while sustaining posts the Sorcery Test card (p.178)',
     /preUpdateActor[\s\S]{0,300}Sustaining\.woundsRose/.test(main) && /sr3eSustainCheck && userId === game\.user\.id/.test(main));
   t.ok('the token shows the Sustaining status', /set\('sr3e-sustaining'/.test(main));
-  t.ok('the Magic tab shows the list, the cost and the Sorcery limit', /_sustainedBlock\(actor\)/.test(sheet) && /\(Sorcery\)/.test(sheet));
+  t.ok('the Magic tab shows the list, the cost and the Sorcery limit', /_sustainedBlock\(actor\)/.test(sheet) && /'Sorcery'/.test(sheet));
 }

@@ -7,6 +7,7 @@
  * Rules: `scripts/data/perception.mjs`. Visibility and the character's eyes: `SR3ECombatModifiers.js`.
  */
 import { Perception, SENSES, PERCEPTION_MODIFIERS } from './data/perception.mjs';
+import { EdgesFlaws } from './data/edges-flaws.mjs';   // ⚖ Blind, Deaf, Color Blind, Night Blindness (SRComp pp.19-20, TODO 434)
 import { SR3E_VISIBILITY_TABLE, SR3E_VISION_TYPES, detectVision, visionOptions, bestVisionKey, visibilityModifier } from './SR3ECombatModifiers.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -34,10 +35,17 @@ export class SR3EPerception {
         ${m.mod == null ? '<input type="number" class="pc-sound-rating" min="0" max="10" value="0" style="width:40px" title="The enhancement\'s rating; 0 = −2"/>' : ''}
       </label>`).join('');
 
+    // ⚖ What Blind, Deaf, Color Blind and Night Blindness add (SRComp pp.19-20, TODO 434): offered as boxes, never forced. A box the
+    // roller has ticked or cleared keeps that state as the sense or the light changes.
+    const efRows = EdgesFlaws.rows(actor.items);
+    const efTouched = new Map();
+
     const wireDialog = (_app, html) => {
       const el = html?.querySelector ? html : null;
       if (!el) return;
       const q = s => el.querySelector(s);
+      const offersNow = () => EdgesFlaws.senseOffers(efRows, { sense: q('#pc-sense').value, condition: q('#pc-sense').value === 'sight' ? q('#pc-cond').value : '' })
+        .map(o => ({ ...o, checked: efTouched.has(o.key) ? efTouched.get(o.key) : o.checked }));
       const read = () => {
         const sense = q('#pc-sense').value;
         const cond = q('#pc-cond').value;
@@ -50,8 +58,14 @@ export class SR3EPerception {
         const { sense, picks, vis } = read();
         el.querySelectorAll('.pc-row').forEach(r => { r.style.display = r.dataset.sense === 'any' || r.dataset.sense === sense ? '' : 'none'; });
         q('#pc-sight').style.display = sense === 'sight' ? '' : 'none';
+        const offers = offersNow();
+        const box = q('#pc-ef');
+        if (box) {
+          box.innerHTML = offers.map(o => `<label style="display:flex;align-items:center;gap:6px;font-size:12px"><input type="checkbox" class="pc-ef" data-key="${esc(o.key)}"${o.checked ? ' checked' : ''}/> ⚖ ${esc(o.label)} <span style="color:var(--sr-muted)">(SRComp p.${o.page})</span></label>`).join('');
+          box.querySelectorAll('.pc-ef').forEach(c => c.addEventListener('change', () => { efTouched.set(c.dataset.key, c.checked); draw(); }));
+        }
         const tn = Perception.targetNumber({ base: q('#pc-base').value, picks, visibility: vis,
-          soundRating: q('.pc-sound-rating')?.value, extra: q('#pc-extra').value });
+          soundRating: q('.pc-sound-rating')?.value, extra: (parseInt(q('#pc-extra').value) || 0) + EdgesFlaws.senseTotal(offers) });
         q('#pc-tn').value = tn;
         const dice = Perception.dicePool({ intelligence: q('#pc-int').value, situational: q('#pc-sit').value, extra: q('#pc-dx').value });
         q('#pc-out').textContent = `${dice} dice against TN ${tn}${vis ? ` (visibility ${vis >= 0 ? '+' : ''}${vis})` : ''} — the wound modifier is added when rolled.`;
@@ -83,6 +97,7 @@ export class SR3EPerception {
           <label style="${FIELD}">Visibility (p.111) <select id="pc-cond"><option value="">Clear</option>${Object.keys(SR3E_VISIBILITY_TABLE).map(k => `<option value="${esc(k)}">${esc(k)}</option>`).join('')}</select></label>
           <label style="${FIELD}">Seeing with <select id="pc-vision">${st.visions.map(k => `<option value="${k}">${esc(visionLabel(k))}</option>`).join('')}</select></label>
         </div>
+        <div id="pc-ef" style="margin-top:6px"></div>
         <div style="margin:8px 0 2px;font-size:12px;color:var(--sr-muted)">Perception Test Modifiers (p.232):</div>
         <div style="max-height:200px;overflow:auto">${rows}</div>
         <label style="${FIELD};margin-top:6px">Target number (the GM's call — overrides the sum)

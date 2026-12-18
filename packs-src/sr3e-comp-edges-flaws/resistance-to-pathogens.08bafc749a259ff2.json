@@ -27,7 +27,7 @@
       "severity": "",
       "gmApproved": false,
       "gainedFor": "",
-      "description": "<p>+1 Body die when resisting disease. <em>· SRComp p.21</em></p>\n<p><strong>In this system.</strong> Sheet only: the system has no disease rules to add the die to.</p>"
+      "description": "<p>+1 Body die when resisting disease. <em>· SRComp p.21</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
     }
   },
   "embedded": {}
