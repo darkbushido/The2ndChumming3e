@@ -10132,7 +10132,7 @@ export const MUTANTS = [
   },
   {
     id: 'comp-book-default-off', suite: 'companion-contacts',
-    source: { file: 'scripts/config.js', to: "edition: 'SR3', enabled: true, note: 'Rules only", from: "edition: 'SR3', enabled: false, note: 'Rules only" },
+    source: { file: 'scripts/config.js', to: "edition: 'SR3', enabled: true, note: 'Edges and Flaws", from: "edition: 'SR3', enabled: false, note: 'Edges and Flaws" },
     was: 'the Companion shipped switched off; the maintainer wants it on by default (TODO 431)',
   },
   {
