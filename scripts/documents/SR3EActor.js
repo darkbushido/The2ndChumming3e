@@ -1063,10 +1063,12 @@ export class SR3EActor extends Actor {
     if (hackSpent !== hackPoolDice) {
       ui.notifications.warn(`${this.name}: only ${hackSpent} of ${hackPoolDice} Hacking Pool dice were available.`);
     }
-    const pool = hackRating + hackSpent;
+    // ⚖ Codeslinger / Cracker +1, Codeblock / Choker −1 on the operation they name (SRComp p.28, TODO 434).
+    const efMatrix = game.sr3e.SR3EEdgesFlaws.matrixFor(this, { operation: actionName });
+    const pool = Math.max(hackRating + hackSpent > 0 ? 1 : 0, hackRating + hackSpent + efMatrix.dice);
     if (pool < 1) { ui.notifications.warn('Hacking pool is 0.'); return; }
 
-    await this.rollPool(pool, tn, `${this.name}: ${actionName}${nodeTag}`, {
+    await this.rollPool(pool, tn, `${this.name}: ${actionName}${nodeTag}${efMatrix.note ? ` (${efMatrix.note})` : ''}`, {
       isHackingActionRoll:  true,
       hackingActionContext: {
         attackerActorId: actorRef(this),
@@ -2222,6 +2224,8 @@ _prepareCharacter(sys, attr) {
    * the matching bonuses; everything else offers them as a checkbox.
    */
   const situationalBonuses = [];
+  // ⚖ Resistance to Pathogens / Weak Immune System (SRComp p.21, TODO 434): a Body die for or against DISEASE, offered (unticked) on the Body roll.
+  { const dz = EdgesFlaws.diseaseBonus(edgeFlaw); if (dz) situationalBonuses.push(dz); }
   /** Triggered cyber/bioware — every one the actor owns, active or not (TODO 30). */
   const triggeredAugs = [];
   /** Adept powers whose rule the system states but cannot resolve — surfaced on the sheet. */
@@ -3472,8 +3476,8 @@ _prepareCharacter(sys, attr) {
     const id   = foundry.utils.randomID();
     const next = Sustaining.addSustained(this.system.sustainedSpells, entry, id);
     await this.update({ 'system.sustainedSpells': next });
-    if (Sustaining.overLimit(next, SR3EActor.sorceryRating(this))) {
-      ui.notifications.warn(`${this.name} is sustaining more spells than their Sorcery rating (p.178) — the GM's call.`);
+    if (Sustaining.overLimit(next, SR3EActor.sustainLimit(this))) {
+      ui.notifications.warn(`${this.name} is sustaining more spells than ${SR3EActor.sustainLimitSaid(this)} — the GM's call.`);
     }
     return id;
   }
@@ -3486,6 +3490,21 @@ _prepareCharacter(sys, attr) {
   /** Mark a spell as held by a sustaining focus (no TN cost) or back by concentration. */
   async setSustainedFocus(id, focus) {
     await this.update({ 'system.sustainedSpells': Sustaining.setSustainedFocus(this.system.sustainedSpells, id, focus) });
+  }
+
+  /**
+   * How many spells the character may sustain: the Sorcery rating (SR3 p.178) — or Intelligence + 1 with Focused Concentration
+   * (SRComp p.28, TODO 434). Shown and warned, never enforced.
+   */
+  static sustainLimit(actor) {
+    const int = actor?.system?.attributes?.intelligence;
+    return EdgesFlaws.sustainLimit(SR3EActor.sorceryRating(actor), Math.max(int?.value ?? 0, int?.base ?? 0), actor?.system?.derived?.edgeFlaw);
+  }
+
+  /** The limit in words for a warning or the sheet line: "their Sorcery rating (p.178)" or "Intelligence + 1 (Focused Concentration, SRComp p.28)". */
+  static sustainLimitSaid(actor) {
+    return actor?.system?.derived?.edgeFlaw?.sustainLimitPlus != null
+      ? 'Intelligence + 1 (Focused Concentration, SRComp p.28)' : 'their Sorcery rating (p.178)';
   }
 
   /** The Sorcery skill rating, 0 without one — the sustaining limit (p.178). */
@@ -9098,7 +9117,7 @@ _prepareCharacter(sys, attr) {
     const b = SR3EActor.situationalBonus(bonuses, 'toxin');
     return {
       dice:  b.dice,
-      label: b.dice ? `Resisting disease or toxin: +${b.dice} (${b.labels.join(' + ')})` : '',
+      label: b.dice ? `Resisting disease or toxin: ${b.dice > 0 ? '+' : ''}${b.dice} (${b.labels.join(' + ')})` : '',
     };
   }
 
@@ -10940,6 +10959,8 @@ _prepareCharacter(sys, attr) {
     if (efs && resistAttr === 'body' && efs.soakDice) { efDice += efs.soakDice; efNotes.push(`Toughness +${efs.soakDice} Body die (SRComp p.21)`); }
     if (efs && resistAttr === 'body' && payload.resistKind === 'toxin' && efs.toxinDice) { efDice += efs.toxinDice; efNotes.push(`Resistance to Toxins +${efs.toxinDice} die (SRComp p.21)`); }
     const baseResist = Math.max(bodyAttr?.value ?? 0, bodyAttr?.base ?? 0, 1);
+    // Natural Immunity (SRComp p.20, TODO 434): said when the drug or toxin is the one the Edge names; the GM rules it, nothing is struck off.
+    if (resistAttr === 'body' && payload.resistKind === 'toxin' && payload.substance) efNotes.push(...EdgesFlaws.immunityNotes(EdgesFlaws.rows(this.items), payload.substance, baseResist));
     if (efs && resistAttr === 'willpower' && efs.willpowerResist) {
       const w = EdgesFlaws.willpowerWith(baseResist, efs);
       efDice += w - baseResist;
@@ -15069,7 +15090,7 @@ _prepareCharacter(sys, attr) {
       ['slave',   'Slave',   subs.slave   ?? 0],
     ].map(([v, l, r]) => `<option value="${v}" data-rating="${r}">${l} (Rating ${r}${alertMod ? ` +${alertMod} alert` : ''})</option>`).join('');
 
-    let confirmed = false, subsystem = 'access', opName = 'System Test', deckerDice = compRating, deckerTN = 0, utilMod = 0, hpAlloc = 0;
+    let confirmed = false, subsystem = 'access', opName = 'System Test', deckerDice = compRating, deckerTN = 0, utilMod = 0, hpAlloc = 0, efMatrix = { dice: 0, note: '' };
 
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${this.name}: System Test` },
@@ -15109,6 +15130,9 @@ _prepareCharacter(sys, attr) {
             utilMod    = Math.max(0, parseInt(dlg.element.querySelector('#ost-util')?.value) || 0);
             hpAlloc    = HackingPool.cap(parseInt(dlg.element.querySelector('#ost-hp')?.value) || 0, hpMax);
             deckerDice = compRating + hpAlloc;
+            // ⚖ Codeslinger / Cracker +1, Codeblock / Choker −1 on the subsystem or operation they name (SRComp p.28, TODO 434).
+            efMatrix   = game.sr3e.SR3EEdgesFlaws.matrixFor(this, { subsystem, operation: opName });
+            deckerDice = Math.max(1, deckerDice + efMatrix.dice);
             // The decker's own wounds (SR3 p.125 — every test but resisting or avoiding damage).
             deckerTN   = Math.max(2, subR + alertMod - utilMod + SR3EActor.woundTN(this) + SR3EActor.standingTN(this) + OrthodoxCybercombat.cmPenalty(this.system.orthodoxMatrixCM?.value));
           },
@@ -15132,7 +15156,7 @@ _prepareCharacter(sys, attr) {
       deckerTN,
       hostDice:      Math.max(1, secVal),
       hostTN:        Math.max(2, detectFactor),
-      compLabel,
+      compLabel: efMatrix.note ? `${compLabel} (${efMatrix.note})` : compLabel,
       secVal,
     };
     const payload = JSON.stringify(ctx).replace(/'/g, '&#39;');
@@ -15156,7 +15180,7 @@ _prepareCharacter(sys, attr) {
           ${hpAlloc > 0 ? ` &nbsp;|&nbsp; HP spent: ${hpAlloc}` : ''}
         </div>
         <div class="sr-melee-boxing">
-          ${_corner(this.name, compLabel, ctx.deckerDice, ctx.deckerTN,
+          ${_corner(this.name, ctx.compLabel, ctx.deckerDice, ctx.deckerTN,
                     'TN (subsys.)', 'sr-ost-decker-dice', 'sr-ost-decker-tn', 'decker', this.id)}
           <div class="sr-melee-vs">VS</div>
           ${_corner(host.name, `Sec.Value ${secVal} dice`, ctx.hostDice, ctx.hostTN,

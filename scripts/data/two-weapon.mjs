@@ -13,7 +13,7 @@
  *  - two guns withdraw ALL image magnification.
  */
 
-/** The Ambidexterity Edge comes in 2, 4, 6 and 8 points (CC p.96). Stored on the actor, the GM's to type. */
+/** The Ambidexterity Edge comes in 2, 4, 6 and 8 points (CC p.96). It is an `edgeflaw` item on the actor. */
 export const AMBIDEXTERITY_MAX = 8;
 
 /* The Two-Weapon Melee Table (CC p.96), matched by name — no weapon carries the column as data.
@@ -31,11 +31,10 @@ const SECONDARY = [
 const half = n => Math.floor(Math.max(0, Number(n) || 0) / 2);
 
 export const TwoWeapon = {
-  /** The actor's Ambidexterity points, 0-8. */
+  /** The actor's Ambidexterity points, 0-8: the Ambidexterity Edge only (CC p.96). The old sheet field was migrated into the Edge in 0.10.0. */
   ambidexterity(sys) {
-    // The sheet's field and the Ambidexterity Edge (CC p.96, TODO 432) are the same thing, said twice: the larger counts.
-    const field = Math.trunc(Number(sys?.ambidexterity) || 0), edge = Math.trunc(Number(sys?.derived?.edgeFlaw?.ambidexterity) || 0);
-    return Math.max(0, Math.min(AMBIDEXTERITY_MAX, Math.max(field, edge)));
+    const edge = Math.trunc(Number(sys?.derived?.edgeFlaw?.ambidexterity) || 0);
+    return Math.max(0, Math.min(AMBIDEXTERITY_MAX, edge));
   },
 
   /**

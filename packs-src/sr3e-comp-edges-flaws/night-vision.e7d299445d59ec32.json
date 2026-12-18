@@ -28,7 +28,7 @@
       "severity": "",
       "gmApproved": false,
       "gainedFor": "",
-      "description": "<p>A human gets metahuman low-light vision (SR3 p.232). Worth 1 point to a rigger or decker, whose sensors already adjust brightness. <em>· SRComp p.20</em></p>\n<p><strong>In this system.</strong> Sheet only: low-light vision is a vision mode the GM applies to the visibility modifier.</p>"
+      "description": "<p>A human gets metahuman low-light vision (SR3 p.232). Worth 1 point to a rigger or decker, whose sensors already adjust brightness. <em>· SRComp p.20</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
     }
   },
   "embedded": {}

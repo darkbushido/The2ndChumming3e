@@ -500,7 +500,6 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
       armor:        'Armor',
       gear:         'Gear',
       skill:        'Skill',
-      quality:      'Quality',
       edgeflaw:     'Edge / Flaw',
       cyberware:    'Cyberware',
       bioware:      'Bioware',
@@ -1346,16 +1345,6 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           <textarea name="system.description" class="bio-text">${s.description ?? ''}</textarea>
         </div>`;
       }
-
-      case 'quality':
-        return `<div class="form-grid">
-          ${this._sel('Type', 'qualityType', s.qualityType, ['positive', 'negative'])}
-          ${this._f('Karma Cost', 'karmaCost', s.karmaCost, 'number')}
-        </div>
-        <div class="notes-field">
-          <label class="bio-label">Description</label>
-          <textarea name="system.description" class="bio-text">${s.description ?? ''}</textarea>
-        </div>`;
 
       case 'cyberware':
       case 'bioware': {

@@ -13,7 +13,7 @@
       }
     },
     "system": {
-      "bookPage": "comp.31",
+      "bookPage": "comp.32",
       "key": "vehicle-empathy",
       "category": "misc",
       "points": 2,
@@ -27,7 +27,7 @@
       "severity": "",
       "gmApproved": false,
       "gainedFor": "",
-      "description": "<p>Listed on the Edges Table at 2 points. The chapter's pages give no description of it. <em>· SRComp p.31</em></p>\n<p><strong>In this system.</strong> Sheet only: the book prints no rule for it.</p>"
+      "description": "<p>Seems to understand vehicles and coax better performance out of them: in physical contact with a vehicle (manual controls, or jacked in) the vehicle's Handling is 1 lower. (The Edges Table on p.31 lists it; the rule is on p.32.) <em>· SRComp p.32</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
     }
   },
   "embedded": {}

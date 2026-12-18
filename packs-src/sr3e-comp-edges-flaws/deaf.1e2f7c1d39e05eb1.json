@@ -28,7 +28,7 @@
       "severity": "",
       "gmApproved": false,
       "gainedFor": "",
-      "description": "<p>Cannot hear: no Hearing Tests and +4 when hearing matters (Surprise Tests). Not curable by cyberware. Worth -1 if it leaves rigging and the Matrix alone. <em>· SRComp p.19</em></p>\n<p><strong>In this system.</strong> Sheet only: which tests turn on hearing is the GM's call.</p>"
+      "description": "<p>Cannot hear: no Hearing Tests and +4 when hearing matters (Surprise Tests). Not curable by cyberware. Worth -1 if it leaves rigging and the Matrix alone. <em>· SRComp p.19</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook (it is added to Perception (sound) and Surprise Tests; the GM rules what else needs hearing); every value is still editable.</p>"
     }
   },
   "embedded": {}

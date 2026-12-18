@@ -136,11 +136,6 @@
           "description"
         ]
       },
-      "quality": {
-        "htmlFields": [
-          "description"
-        ]
-      },
       "edgeflaw": {
         "htmlFields": [
           "description"

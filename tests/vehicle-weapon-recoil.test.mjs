@@ -102,7 +102,7 @@ export async function run(t) {
   t.ok('…and runs the Driving Test with the side-firing figure', /runDrivingTest\(vehicle, null, \{ sideFire:/.test(drive));
   const sheet = readSource('scripts/sheets/SR3EVehicleSheet.js');
   t.ok('the Driving Test adds the recoil to Handling, and keeps it when the road surface changes',
-    /const handling = OffRoad\.handling\(actor\) \+ defTnMod \+ sideAdd;/.test(sheet) && /OffRoad\.handling\(actor, offEl\.value === '1'\) \+ defTnMod \+ sideAdd/.test(sheet));
+    /const handling = OffRoad\.handling\(actor\) \+ defTnMod \+ sideAdd/.test(sheet) && /OffRoad\.handling\(actor, offEl\.value === '1'\) \+ defTnMod \+ sideAdd/.test(sheet));
   t.ok('…and a failed Driving Test still offers the Crash Test (not rolled for them)', /crashOnFailVehicleId: actor\.id/.test(sheet));
   t.ok('the data model carries a mount arc', /arc:\s+new StringField/.test(readFileSync(new URL('../scripts/data/ItemDataModels.js', import.meta.url), 'utf8')));
   t.ok('the sheet has an arc picker wired', /sr-arc-pick/.test(readFileSync(new URL('../scripts/sheets/SR3EVehicleSheet.js', import.meta.url), 'utf8')));

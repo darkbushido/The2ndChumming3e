@@ -3,7 +3,7 @@ import { SkillDescriptions } from './data/skill-descriptions.mjs';
 import { CharacterData, NpcData, VehicleData, ICData, HostData, AgentData, WardData } from './data/ActorDataModels.js';
 import {
   MeleeData, ProjectileData, ThrownData, FirearmData, AmmunitionData,
-  ArmorData, GearData, SkillData, QualityData, CyberwareData, BiowareData,
+  ArmorData, GearData, SkillData, CyberwareData, BiowareData,
   SpellData, ComplexFormData, SummoningData, AdeptPowerData, VehicleWeaponData, VehicleModData, ProgramData, CyberdeckData, ContactData,
   DrugData, MedicalData, EdgeFlawData,
 } from './data/ItemDataModels.js';
@@ -80,6 +80,7 @@ import { SR3ECalendar } from './SR3ECalendar.js';   // 📅 TODO 318
 import { SR3EUpkeep } from './SR3EUpkeep.js';       // 💴 TODO 190
 import { SR3EEdgesFlaws } from './SR3EEdgesFlaws.js';   // ⚖ TODO 432 — Edges and Flaws (SRComp pp.15-31)
 import { EdgesFlaws } from './data/edges-flaws.mjs';
+import { NullsheenEdges } from './data/nullsheen-edges.mjs';   // TODO 434 — the importer makes real Edge and Flaw items
 import { SR3EContactRules } from './SR3EContactRules.js';   // 🤝 TODO 431 — the Companion's contact upkeep, raising, Wrong Party, enemies
 import { SR3EMeetContact } from './SR3EMeetContact.js';
 import { SR3EGenericNpc } from './SR3EGenericNpc.js';
@@ -194,7 +195,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EMagicPlaces, SR3EContactRules, SR3EMoveRuler, SR3EEdgesFlaws, EdgesFlaws, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest, SR3EWallBarrier };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EMagicPlaces, SR3EContactRules, SR3EMoveRuler, SR3EEdgesFlaws, EdgesFlaws, NullsheenEdges, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest, SR3EWallBarrier };
   game.sr3e.SR3ESpiritKarma = SR3ESpiritKarma;   // TODO 219 — own line, so other branches' additions do not conflict
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EOrthoIC = SR3EOrthoIC;   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
@@ -243,7 +244,6 @@ Hooks.once('init', () => {
   CONFIG.Item.dataModels.drug         = DrugData;
   CONFIG.Item.dataModels.medical      = MedicalData;
   CONFIG.Item.dataModels.skill        = SkillData;
-  CONFIG.Item.dataModels.quality      = QualityData;
   CONFIG.Item.dataModels.cyberware    = CyberwareData;
   CONFIG.Item.dataModels.bioware      = BiowareData;
   CONFIG.Item.dataModels.spell        = SpellData;
@@ -304,7 +304,6 @@ Hooks.once('init', () => {
     armor:        'icons/svg/shield.svg',
     gear:         'icons/svg/chest.svg',
     skill:        'icons/svg/book.svg',
-    quality:      'icons/svg/aura.svg',
     cyberware:    'icons/svg/upgrade.svg',
     bioware:      'icons/svg/biohazard.svg',
     spell:        'icons/svg/fire.svg',

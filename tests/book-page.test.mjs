@@ -70,7 +70,7 @@ export async function run(t) {
   const actors = read('scripts/data/ActorDataModels.js');
   const declares = (src, cls, next) => { const i = src.indexOf(`class ${cls} `); const j = next ? src.indexOf(`class ${next} `, i) : src.length;
     return /\bbookPage:\s+new StringField/.test(src.slice(i, j)); };
-  for (const [cls, next] of [['SkillData', 'QualityData'], ['QualityData', 'CyberwareData'], ['SummoningData', 'ComplexFormData'],
+  for (const [cls, next] of [['SkillData', 'CyberwareData'], ['SummoningData', 'ComplexFormData'],
     ['ComplexFormData', 'ProgramData'], ['ProgramData', 'CyberdeckData'], ['CyberdeckData', null], ['ContactData', 'DrugData']]) {
     t.ok(`${cls} declares bookPage (a TypeDataModel drops undeclared keys)`, declares(items, cls, next));
   }

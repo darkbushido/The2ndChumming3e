@@ -28,7 +28,9 @@ export const EdgesFlawsView = {
     const suggestNote = suggest !== null && suggest !== row.points
       ? `<span style="font-size:10px;color:var(--sr-amber)" title="The book's value for this condition and severity">⚠ book value ${suggest}</span>` : '';
     const active = e?.situational
-      ? `<label title="The effect counts only while this is ticked: the symptoms, the home turf, the trigger" style="font-size:11px"><input type="checkbox" class="sr-ef-input" data-ef-field="active"${row.active ? ' checked' : ''}${dis}/> Active</label>` : '';
+      ? `<label title="${e.activeLabel ? 'Ticked when this session\'s point is spent; clear it for the next session' : 'The effect counts only while this is ticked: the symptoms, the home turf, the trigger'}" style="font-size:11px"><input type="checkbox" class="sr-ef-input" data-ef-field="active"${row.active ? ' checked' : ''}${dis}/> ${esc(e.activeLabel ?? 'Active')}</label>` : '';
+    const daredevil = e?.effects?.some(d => d.k === 'daredevil') && !row.active
+      ? `<button type="button" class="btn-sm" data-ef-act="daredevil" title="Spend the extra Karma Pool point for a heroic risk: once a session, never burned (SRComp p.29)">🎲 Use the point</button>` : '';
     const approve = `<label title="The GM approves every Edge and Flaw (SRComp p.16)" style="font-size:11px"><input type="checkbox" class="sr-ef-input" data-ef-field="gmApproved"${row.approved ? ' checked' : ''}${gm && editable ? '' : ' disabled'}/> ✔ GM</label>`;
     const buyOff = row.points < 0
       ? `<button type="button" class="btn-sm" data-ef-act="buyOff" title="Eliminate this Flaw: ${EdgesFlaws.buyOffCost(row.points)} Good Karma and what the GM requires (SRComp p.16)">🪙 Buy off (${EdgesFlaws.buyOffCost(row.points)})</button>` : '';
@@ -38,7 +40,7 @@ export const EdgesFlawsView = {
       <input type="number" class="sr-ef-input" data-ef-field="points" value="${row.points}" step="1" style="width:46px" title="Point value (signed: Edge +, Flaw −)"${dis}/>
       ${target}${sev}${suggestNote}${active}${approve}
       <span style="font-size:10px">${how}</span>
-      ${editable ? `${buyOff}<button type="button" class="btn-sm" data-ef-act="open" title="Open the entry">✎</button>
+      ${editable ? `${daredevil}${buyOff}<button type="button" class="btn-sm" data-ef-act="open" title="Open the entry">✎</button>
       <button type="button" class="btn-sm" data-ef-act="delete" title="Remove it (nothing refunded)">🗑</button>` : ''}
     </div>`;
   },

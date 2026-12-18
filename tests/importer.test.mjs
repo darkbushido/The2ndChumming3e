@@ -187,4 +187,25 @@ export async function run(t) {
   t.is('no Force in the export stays null, never 0 (Heal)', byName('Heal')?.force, null);
   t.is('a Force written in the name is read ("Armor (F3)")', byName('Armor (F3)')?.force, 3);
   t.is('importedSpellForce reads a capitalised Force too', SR3EActor.importedSpellForce({ Force: '6' }), 6);
+  /* ── Edges and Flaws are real items (TODO 434) — matched by id, then name, against the catalogue ───────────────────────── */
+  const { NullsheenEdges } = await import('../scripts/data/nullsheen-edges.mjs');
+  const efFixture = JSON.parse(readFileSync(new URL('./fixtures/nullsheen-edges-flaws.json', import.meta.url), 'utf8'));
+  globalThis.game.sr3e.NullsheenEdges = NullsheenEdges;
+  const withEf = await runImport({ ...troll, ...efFixture });
+  const efItems = withEf.embedded.filter(i => i.type === 'edgeflaw');
+  t.is('every Edge and Flaw in the export becomes an item', efItems.length, 8);
+  const byKey = k => efItems.find(i => i.system.key === k)?.system;
+  t.eq('an id match keeps Nullsheen\'s cost as the points', [byKey('lightning-reflexes')?.points, byKey('combat-paralysis')?.points], [4, -4]);
+  t.is('a Nullsheen id spelled differently is aliased (good-looking-knows-it)', byKey('good-looking-and-knows-it')?.points, 1);
+  t.is('a Flaw exported with a positive cost is still a Flaw (-5)', byKey('bad-karma')?.points, -5);
+  t.is('a name match works when the id is blank (Uncouth)', byKey('uncouth')?.points, -2);
+  t.is('the skill Nullsheen names rides along as the target', byKey('aptitude')?.target, 'Pistols');
+  const custom = efItems.filter(i => !i.system.key);
+  t.eq('the two it cannot find are custom Edges and Flaws, signed by their list', custom.map(i => [i.name, i.system.points]), [['Home Brewed Edge', 2], ['Mystery Flaw', -3]]);
+  t.ok('each unmatched one is warned about in the import summary', withEf.notes.filter(([l, m]) => l === 'warn' && /not in the Shadowrun Companion list/.test(m)).length === 2);
+  t.ok('the summary counts them', withEf.notes.some(([, m]) => /4 edges · 4 flaws/.test(m)));
+  t.ok('the Notes no longer carry the one-line Edges and Flaws', !/Edges:|Flaws:/.test(withEf.created.system.notes ?? ''));
+  delete globalThis.game.sr3e.NullsheenEdges;
+  const fallback = await runImport({ ...troll, ...efFixture });
+  t.ok('without the helper the old Notes line is the fallback, and no items are made', /Edges:/.test(fallback.created.system.notes ?? '') && !fallback.embedded.some(i => i.type === 'edgeflaw'));
 }
