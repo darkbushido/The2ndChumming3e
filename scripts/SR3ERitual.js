@@ -33,10 +33,13 @@ export const SR3ERitual = {
     const rating = it => game.sr3e.ItemRating?.itemRating(it) ?? 0;
     const shaman = /sham/i.test(String(actor.system.magicTradition ?? ''));
     const hits = actor.items.filter(i => (shaman ? /lodge/i : /circle/i).test(i.name));
-    if (!hits.length) return null;
+    // A lodge or circle drawn on the scene that the leader's token stands in counts too (TODO 311); the higher rating is read.
+    const drawn = game.sr3e?.SR3EMagicPlaces?.placeFor(actor, shaman ? 'lodge' : 'circle') ?? null;
+    if (!hits.length) return drawn;
     const best = hits.reduce((a, b) => (rating(b) > rating(a) ? b : a));
     const forWhat = (/\(([^)]*)\)/.exec(best.name) ?? [])[1] ?? '';   // “Shamanic Lodge (Wolf)”
-    return { kind: shaman ? 'lodge' : 'circle', rating: rating(best), forWhat };
+    const own = { kind: shaman ? 'lodge' : 'circle', rating: rating(best), forWhat };
+    return drawn && drawn.rating > own.rating ? drawn : own;
   },
 
   /** The spell-pool dice an actor has left (the sheet's formula — the derived cache can be stale). */
@@ -100,6 +103,8 @@ export const SR3ERitual = {
           $('#rs-sum').innerHTML = `Ritual Pool <b>${R.pool(team.members)}</b> · team ${team.members.length} of ${R.maxTeam(team.members)}${link ? ` · Linking TN <b>${link}</b>` : ''} · Sending TN <b>${send}</b>
             ${mats ? `<br>Materials ${mats.nuyen.toLocaleString('en-US')}¥ (${mats.avail}${mats.legality !== 'Legal' ? `, Legality ${mats.legality}` : ''}), used up whatever happens (p.34).` : ''}
             ${warn.map(w => `<br><span style="color:var(--sr-amber)">⚠ ${esc(w)}</span>`).join('')}`;
+          const here = game.sr3e.SR3EMagicPlaces.standingHtml(leader, { force, totem: leader.system.magicTotem ?? '' });   // TODO 311: the tile the leader stands in
+          if (here) $('#rs-sum').insertAdjacentHTML('beforeend', `<br>${here}`);
         };
         el.addEventListener('input', e => { if (e.target.id === 'rs-force') e.target.dataset.touched = '1'; refresh(); });
         el.addEventListener('change', refresh);

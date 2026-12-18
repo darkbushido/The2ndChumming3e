@@ -644,6 +644,24 @@ export class SR3EQuery {
       });
 
     /**
+     * Draw a circle or lodge tile on a scene · TODO 311. A base Player lacks TILE_CREATE, so the tiles ride to the GM's client.
+     * ⚠ A WHITELIST: only tiles carrying a `magicPlace` flag, at most four, only on the requester's own actor (or any, for a GM) —
+     * the verb cannot become a general Tile writer.
+     */
+    CONFIG.queries['sr3e.tile.place'] = async ({ rid, sceneId, actorRef: ref, tiles, _requesterId }) => SR3EQuery.once(rid, async () => {
+      SR3EQuery.assertActiveGM();
+      const scene = game.scenes.get(sceneId);
+      if (!scene) throw new Error(`SR3E | tile.place: unknown scene '${sceneId}'`);
+      const who = game.users.get(_requesterId);
+      const actor = actorFrom(ref);
+      if (!who || (!who.isGM && !(actor && actor.testUserPermission(who, 'OWNER')))) throw new Error('SR3E | tile.place: requester does not own that actor');
+      const list = (Array.isArray(tiles) ? tiles : []).slice(0, 4).filter(t => t?.flags?.The2ndChumming3e?.magicPlace);
+      if (!list.length) throw new Error('SR3E | tile.place: no magic-place tile to draw');
+      const made = await scene.createEmbeddedDocuments('Tile', list);
+      return { ok: true, ids: made.map(t => t.id) };
+    });
+
+    /**
      * Nudge a token's x/y on the GM's client · TODO 313. Relays an absolute destination, so it is idempotent.
      * ⚠ Writes ONLY `x`/`y` — never `rotation`: the point of the move is that the token is not turned.
      * Refused unless the requester owns the token (or is a GM), because this runs with GM rights.

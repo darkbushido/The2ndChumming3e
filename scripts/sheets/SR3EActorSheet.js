@@ -148,6 +148,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         spiritBound:       SR3EActorSheet._onSpiritBound,
         spiritRemoteDone:  SR3EActorSheet._onSpiritRemoteDone,
         placeAdd:          SR3EActorSheet._onPlaceAdd,
+        placeDraw:         SR3EActorSheet._onPlaceDraw,         // TODO 311
+        placesOnScene:     SR3EActorSheet._onPlacesOnScene,
         focusBond:         SR3EActorSheet._onFocusBond,
         focusActive:       SR3EActorSheet._onFocusActive,
         focusAddiction:    SR3EActorSheet._onFocusAddiction,
@@ -4806,6 +4808,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   static async _onSpiritBound(_ev, target) { await SR3EConjuring.boundDays(this.actor, target.dataset.spiritId); }
   static async _onSpiritRemoteDone(_ev, target) { await SR3EConjuring.remoteDone(this.actor, target.dataset.spiritId); }
   static async _onPlaceAdd() { await SR3EConjuring.addPlace(this.actor); }
+  static async _onPlaceDraw() { await game.sr3e.SR3EMagicPlaces.offer(this.actor, {}); }
+  static async _onPlacesOnScene() { await game.sr3e.SR3EMagicPlaces.manage(); }
   static async _onFocusAdd() { await SR3EFoci.add(this.actor); }
   static async _onFocusBond(_ev, target) { await SR3EFoci.setBonded(this.actor, target.dataset.itemId, !!target.checked, Number(target.dataset.stack) || 0); }
   static async _onFocusAttack(_ev, target) { await SR3EFoci.attack(this.actor, target.dataset.itemId); }   // SR3 p.176, TODO 428

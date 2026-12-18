@@ -187,7 +187,68 @@ const COLLISIONS = { module: '../scripts/data/collisions.mjs', klass: 'Collision
 const VTHREAT = { module: '../scripts/data/visible-threat.mjs', klass: 'VisibleThreat' };
 const CONCEAL = { module: '../scripts/data/concealment.mjs', klass: 'Concealment' };
 
+const MPLACES = { module: '../scripts/data/magic-places.mjs', klass: 'MagicPlaces' };
+
 export const MUTANTS = [
+  {
+    id: 'place-circle-under-its-rating', suite: 'magic-places', ...MPLACES, method: 'sizeMeters',
+    was: 'a circle drawn narrower than its rating — the book makes it at least the rating in metres (SR3 p.167, TODO 311)',
+    impl: ({ kind, size } = {}) => (kind === 'lodge' ? Math.max(3, Number(size) || 0) : Math.max(2, Number(size) || 0)),
+  },
+  {
+    id: 'place-lodge-under-3m', suite: 'magic-places', ...MPLACES, method: 'sizeMeters',
+    was: 'a lodge smaller than the book\'s 3 × 3 m (SR3 p.166, TODO 311)',
+    impl: ({ kind, rating, size } = {}) => Math.max(kind === 'lodge' ? 2 : Math.max(2, Math.trunc(Number(rating) || 0)), Number(size) || 0),
+  },
+  {
+    id: 'place-circle-is-a-square', suite: 'magic-places', ...MPLACES, method: 'inside',
+    was: 'a circle holding everyone in its bounding square, corners included (TODO 311)',
+    impl: (place, point) => !!place && !!point && Math.abs(point.x - (place.x + place.width / 2)) <= place.width / 2 && Math.abs(point.y - (place.y + place.height / 2)) <= place.height / 2,
+  },
+  {
+    id: 'place-element-ignored', suite: 'magic-places', ...MPLACES, method: 'warnings',
+    was: 'a fire circle used for a water summoning without a word (SR3 p.167, TODO 311)',
+    impl(place, need = {}) { return this.__origWarn(place, { ...need, element: '' }); },
+    needsOriginal: '__origWarn',
+  },
+  {
+    id: 'place-lodge-totem-ignored', suite: 'magic-places', ...MPLACES, method: 'warnings',
+    was: 'a shaman using another totem\'s lodge without a word (SR3 p.166, TODO 311)',
+    impl(place, need = {}) { return this.__origWarn2(place, { ...need, totem: '' }); },
+    needsOriginal: '__origWarn2',
+  },
+  {
+    id: 'place-signature-fades', suite: 'magic-places', ...MPLACES, method: 'signature',
+    was: 'a circle or lodge losing its owner\'s astral signature after Force hours; the book says it always keeps it (SR3 p.172, TODO 311)',
+    impl: (kind, force = 0) => ({ retained: false, hours: Math.max(0, Math.trunc(Number(force) || 0)), text: '' }),
+  },
+  {
+    id: 'place-lodge-takes-the-element-design', suite: 'magic-places', ...MPLACES, method: 'designFor',
+    was: 'a lodge drawn as an elemental circle (TODO 311)',
+    impl: ({ element } = {}) => (['fire', 'water', 'air', 'earth'].includes(String(element ?? '').toLowerCase()) ? String(element).toLowerCase() : 'meander'),
+  },
+  {
+    id: 'place-two-planes-count-twice', suite: 'magic-places', ...MPLACES, method: 'standingIn',
+    was: 'a place with a mundane and an astral tile listed twice (TODO 311)',
+    impl: (places, point) => (places ?? []).filter(p => p && p.width > 0 && ((p.kind === 'lodge' ? Math.abs(point.x - (p.x + p.width / 2)) <= p.width / 2 && Math.abs(point.y - (p.y + p.height / 2)) <= p.height / 2 : (point.x - (p.x + p.width / 2)) ** 2 + (point.y - (p.y + p.height / 2)) ** 2 <= (p.width / 2) ** 2))),
+  },
+  {
+    id: 'place-astral-tile-takes-the-material-tint', suite: 'magic-places', ...MPLACES, method: 'tileData',
+    was: 'the astral glow tile tinted like the chalk or brass, so the violet glow is lost (TODO 311)',
+    impl(place, plane, ctx) { const d = this.__origTile(place, plane, ctx); d.texture.tint = '#c8a040'; return d; },
+    needsOriginal: '__origTile',
+  },
+  {
+    id: 'place-broken-circle-silent', suite: 'magic-places', ...MPLACES, method: 'warnings',
+    was: 'working in a circle whose pattern is broken without a word (SR3 p.167, TODO 311)',
+    impl(place, need) { return this.__origWarn3(place ? { ...place, broken: false } : place, need); },
+    needsOriginal: '__origWarn3',
+  },
+  {
+    id: 'place-shaman-draws-a-circle', suite: 'magic-places', ...MPLACES, method: 'kindForTradition',
+    was: 'a shaman offered a hermetic circle instead of a lodge (SR3 pp.166-167, TODO 311)',
+    impl: () => 'circle',
+  },
   {
     id:     'group-join-ignores-grade',
     suite:  'magic-group',

@@ -207,6 +207,7 @@ export class SR3ESpiritSummoning {
         <div id="sr3e-insect-hivewarn" style="color:var(--sr-amber,#c90); font-size:0.85em; display:none;"></div>
         <div id="sr3e-insect-note" style="font-size:0.85em; display:none;"></div>
         <div id="sr3e-prep" style="font-size:0.85em; display:none;"></div>
+        <div id="sr3e-place" style="font-size:0.85em; display:none;"></div>
         <label id="sr3e-ritual-row" style="font-size:0.85em; display:none; align-items:center; gap:6px;">The ritual
           <select id="sr3e-ritual"><option value="done">ran its hours — roll the Conjuring Test now</option>
             <option value="interrupted">was interrupted — it fails by itself (Drain still owed)</option></select></label>
@@ -292,13 +293,21 @@ export class SR3ESpiritSummoning {
             const isEl = def?.category === 'elemental';
             prepEl.style.display = isEl ? '' : 'none';
             if (isEl) {
-              const owned = conjurer.items.filter(i => i.type !== 'spell').map(i => ({ name: i.name, rating: game.sr3e.ItemRating?.itemRating(i) ?? 0 }));
+              const owned = conjurer.items.filter(i => i.type !== 'spell').map(i => ({ name: i.name, rating: game.sr3e.ItemRating?.itemRating(i) ?? 0 }))
+                .concat(game.sr3e.SR3EMagicPlaces?.ownedFor(conjurer) ?? []);   // a circle drawn on the scene counts (TODO 311)
               const prep = Conjuring.preparation(owned, Conjuring.elementOf(typeSel.value), f);
               const bound = game.sr3e.SR3EConjuring.boundCount(conjurer);
               prepEl.innerHTML = [`🕯 Materials ${prep.materials.nuyen.toLocaleString('en-US')}¥ (${prep.materials.avail}), used up whatever happens; the ritual takes ${prep.hours} hour${prep.hours === 1 ? '' : 's'}; it rises from ${prep.source}.`,
                 ...prep.warn.map(w => `<span style="color:var(--sr-amber,#c90)">⚠ ${w}</span>`),
                 bound >= charisma ? `<span style="color:var(--sr-amber,#c90)">⚠ ${bound} elementals are bound and Charisma is ${charisma}: release one first (p.186).</span>` : ''].filter(Boolean).join('<br>');
             }
+          }
+          // The circle or lodge tile the conjurer's token stands in: its rating, element, totem and who is inside it (TODO 311).
+          const placeEl = el.querySelector('#sr3e-place');
+          if (placeEl) {
+            const html = game.sr3e.SR3EMagicPlaces?.standingHtml(conjurer, { force: f, element: Conjuring.elementOf(typeSel.value), totem }) ?? '';
+            placeEl.innerHTML = html;
+            placeEl.style.display = html ? '' : 'none';
           }
           const rrow = el.querySelector('#sr3e-ritual-row');
           if (rrow) rrow.style.display = def?.category === 'elemental' ? 'flex' : 'none';
@@ -419,6 +428,7 @@ export class SR3ESpiritSummoning {
     }
 
     if (spiritDef.category === 'elemental' && conjurer) await game.sr3e.SR3EConjuring.releaseOffer(conjurer, spiritActor.id);
+    if (conjurer) await game.sr3e.SR3EMagicPlaces?.offerAfterSummon(conjurer, { spiritTypeKey, force, category: spiritDef.category });   // TODO 311
 
     ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: conjurer }),

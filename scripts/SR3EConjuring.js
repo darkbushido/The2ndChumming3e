@@ -56,7 +56,9 @@ export const SR3EConjuring = {
       </div>
       ${bound > cha ? '<div class="sr-alert sr-alert--danger" style="margin-bottom:6px">⚠ More elementals bound than Charisma (SR3 p.186) — release one first, the GM’s call.</div>' : ''}
       ${rows}${placeRows}
-      <button type="button" class="btn-add" data-action="placeAdd" title="A lodge, a Conjuring or Sorcery library, or a hermetic circle — SR3 pp.166-167">+ Add a lodge, library or circle</button>`;
+      <button type="button" class="btn-add" data-action="placeAdd" title="A lodge, a Conjuring or Sorcery library, or a hermetic circle — SR3 pp.166-167">+ Add a lodge, library or circle</button>
+      <button type="button" class="btn-add" data-action="placeDraw" title="Draw a hermetic circle or shamanic lodge tile at this character's token (mundane, astral or both) — SR3 pp.166-167, p.172">🗺 Draw a circle or lodge on the scene</button>
+      ${game.user?.isGM ? '<button type="button" class="btn-add" data-action="placesOnScene" title="Show, hide, break or delete the circle and lodge tiles on this scene">🗺 Places on the scene</button>' : ''}`;
   },
 
   /** The call / stand-by / uncontrolled / radius / bound / remote buttons a spirit's row offers. */
@@ -116,7 +118,12 @@ export const SR3EConjuring = {
       : k === 'circle' ? `Hermetic Circle${made.forWhat ? ` (${made.forWhat})` : ''}${made.perm ? ' — permanent' : ''}` : `Shamanic Lodge${made.forWhat ? ` (${made.forWhat})` : ''}`;
     const cost = k.startsWith('library') ? Conjuring.libraryCost(r) : k === 'circle' ? Conjuring.circle(r, made.perm).nuyen : Conjuring.lodge(r).nuyen;
     await actor.createEmbeddedDocuments('Item', [{ name, type: 'gear', system: { category: 'Magical Equipment', rating: r, cost, quantity: 1, bookPage: 'SR3 pp.166-167' } }]);
+    // A circle or lodge can also be drawn on the scene (TODO 311): offered, Skip is as good.
+    if (k === 'circle' || k === 'lodge') await game.sr3e.SR3EMagicPlaces.offer(actor, { kind: k, rating: r, forWhat: made.forWhat, element: Conjuring.elementOf(`${made.forWhat}_elemental`) || (/^(fire|water|air|earth)$/i.test(made.forWhat) ? made.forWhat.toLowerCase() : ''), totem: k === 'lodge' ? made.forWhat : '', permanent: made.perm });
   },
+
+  /** The card button after a summoning: draw the site on the scene (TODO 311). */
+  async markSite(pl) { await game.sr3e.SR3EMagicPlaces.markSite(pl); },
 
   /* ── Services ────────────────────────────────────────────────────────────── */
 

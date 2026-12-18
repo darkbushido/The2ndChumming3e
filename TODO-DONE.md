@@ -11080,6 +11080,34 @@ restricted → SI 2, Availability ≥ 10 (module only; set by hand on the item).
 book 363). Defaults taken where the book is silent, put to the maintainer: Instruction = level capped at 4 (upstream's
 "Inst4Lev7"), and the Spec chip also multiplier 3 (p.95) rather than p.296's skillsoft-specialisation 2. Live: TESTING *Virtual Instructor chips*.
 
+## 311. ✅ Magic-circle and lodge tiles for summoning and other magical work — **requested 2026-11-19** — 69f89ac3
+
+**Group:** 🪄 Spells & drugs · **Systems:** magic, art
+
+The maintainer's map project (`foundry-maps-shadowrun`, `module/generated-maps/maps/magic/`) has top-down tiles:
+elemental, fire, meander and lodge-ring circles at 2–3 m in brass, chalk, ochre, stone and marble, each with a
+**mundane** and an **astral** version (`macros/build-magic-placeables.js` places them). He uses them on maps as
+mystic clues: where something was summoned, a ritual site.
+
+Bring them into the system: when a conjurer summons (`SR3ESpiritSummoning`) or builds a hermetic circle or
+medicine lodge, **offer** (never apply) to drop the matching tile at the conjurer's token, mundane or astral to
+match what the viewer perceives. A tile left on the scene is the astral signature a later Assensing can find.
+Open questions for the maintainer: ship the art in the system or depend on the maps module; which circle per
+tradition and spirit type; whether the astral version follows the astral-signature fade.
+
+**Rulings (maintainer, 2026-12-14):** ship it **in the system**. The maps module is only extras for the maintainer's own game.
+The art must be **SVG**. The maps project's art is raster: 702 `.webp` files across 38 floor designs (aztec, druidic, geometry,
+greek, hermetic, native), 2 size/material variants each, each with a mundane, an astral and a thumb file. So the system needs
+**new SVGs drawn for the floor designs**. Material is a colour, not a separate file; the astral version is a glow treatment of
+the same SVG. **Drop the wall images** (the `-wall-` files, 468 of the 702). Still open for the worker to ask: which circle
+goes with which tradition and spirit type, and whether the astral version follows the astral-signature fade.
+
+> **Built (branch `worktree-agent-ac971e2322363844d`, 69f89ac3):** six SVG designs (fire, water, air, earth, meander, lodge ring) × mundane/astral in `styles/magic-places/`
+> (`tools/build-circle-art.mjs`; material is the tile tint); `data/magic-places.mjs`; `SR3EMagicPlaces.js`; GM verb `sr3e.tile.place`. Summon and ritual windows read the tile
+> the conjurer stands in; a summoning offers the site; the Magic tab draws one. TESTING §200. **Rulings built (maintainer to confirm):** design follows the element (a mage's
+> circle) and a shaman's lodge is the lodge ring; any other circle is the meander; the astral tile does **not** fade (SR3 p.172: circles and lodges always keep their owner's
+> signature); the astral tile is an ordinary visible tile — the GM hides it, no per-viewer sight rule.
+
 ## 312. Insect spirits — what the first cut leaves out (MitS p.127-137) ✅ 8e8390ef — **requested 2026-11-19, provisional**
 
 **Group:** 📕 Rules not implemented · **Systems:** magic
