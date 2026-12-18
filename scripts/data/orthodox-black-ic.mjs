@@ -23,6 +23,8 @@ export const OrthodoxBlackIC = {
   /** Is this Orthodox IC type black IC? → 'lethal' | 'nonlethal' | null */
   kind(type) {
     const t = String(type ?? '').toLowerCase();
+    // Cerebropathic and psychotropic IC are variants of NON-lethal black IC (Matrix pp.107-108) — TODO 430.
+    if (/cerebropathic|psychotropic/.test(t)) return 'nonlethal';
     if (!t.includes('black')) return null;
     return /non[\s-]?lethal/.test(t) ? 'nonlethal' : 'lethal';
   },
