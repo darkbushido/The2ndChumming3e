@@ -12243,3 +12243,23 @@ holds upkeep, raising, FOF, Wrong Party, Contact Knowledge, Spilling the Beans, 
 6. The Edge/Flaw consequences (Hung Out to Dry, Bad Reputation) wait for TODO 432; they are named in warnings only.
 
 **Maintainer's rulings, 2026-12-18:** upkeep runs by the world calendar year; the Friends of a Friend table wins over the p.63 example; the other readings stay as built.
+
+## 432. ✅ Edges and Flaws — **the maintainer, 2026-12-17** (b9c9b98e)
+
+**Group:** 📕 Rules not implemented · **Systems:** karma, books
+
+Edges and Flaws are not implemented. Only a stray Ambidexterity Edge field exists (CC p.96). They come from the
+**Shadowrun Companion** pp.15-31 (no text layer; read the page images), with more in other books (CC, MitS, M&M), so this
+depends on [#431](#431)'s book code.
+
+**To build:**
+- An `edge`/`flaw` item type (or one `quality` type with a sign). It carries the point value (some ranged), the book and
+  page, and its mechanical effect where one exists.
+- A compendium of every Edge and Flaw in the default books, paraphrased.
+- Character creation: the point balance against the Companion's limits (p.16).
+- The mechanical ones wired where the system already has the hook: Attribute and Skill Edges, Physical Edges and Flaws
+  (for example Toughness, Allergy), Mental Flaws (for example Combat Monster), Magical and Matrix Edges and Flaws.
+  Purely roleplaying ones show on the sheet only.
+- Buying off a Flaw with Karma, and gaining one in play (Hung Out to Dry, Bad Reputation, from 431's upkeep; MitS
+  Queen-lost Mental Flaws, `insect-hive.mjs`).
+- Offer, never apply. Every Edge and Flaw stays editable. Unit tests, mutants and a TESTING section.
