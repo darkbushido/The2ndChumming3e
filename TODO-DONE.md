@@ -7679,7 +7679,7 @@ for the spellcasting helper for the maintainer to review before anything is buil
 ## 124. ✅ Drug rules — addiction, tolerance and effects — **DONE 2026-12-03** (2e162d85, live walk)
 
 **Audit 2026-12-02:** Built (d3d89a21, bc3ec330, e31c6db1). Live check left: TESTING §39. The book-vs-book questions above are still unanswered.
-**Live 2026-12-03:** every TESTING §39 box walked by `tests/e2e/drugs.spec.mjs` (Cram dose → addiction → crash → forced withdrawal → kicking → relapse, Edge at five doses, Jazz's 🩸 soak, a second player refused). The book-vs-book questions below moved to [#343](TODO.md#343).
+**Live 2026-12-03:** every TESTING §39 box walked by `tests/e2e/drugs.spec.mjs` (Cram dose → addiction → crash → forced withdrawal → kicking → relapse, Edge at five doses, Jazz's 🩸 soak, a second player refused). The book-vs-book questions below moved to [#343](#343).
 
 > **Built** (0.6 feature, not yet merged). See CLAUDE.md → *Drugs*. Addiction, tolerance, Edge,
 > fixes, the monthly test, kicking, withdrawal/forced/recovery and relapse (M&M pp.108-110); effects
@@ -11473,6 +11473,34 @@ charged. Design notes are in #48's "Take Aim" section. A feature: on a branch.
 
 Readying throwing weapons in batches (½ Quickness per action, SR3 p.107) is only a tooltip: the stack is one item.
 Quick-drawing two guns (+2 each) is tracked on [#49](#49).
+
+## 343. ✅ Drug rules — the book-vs-book questions for the maintainer (provisional number) — **split from #124, 2026-12-03** (3a52d516)
+
+**Group:** 📕 Rules not implemented · **Systems:** drugs-healing
+
+[#124](#124)'s build is walked live (`tests/e2e/drugs.spec.mjs`); these calls it made where M&M pp.108-123
+disagree with itself or are silent remain the maintainer's. Each is implemented as stated; a ruling either confirms it
+or becomes a fix.
+
+> **For the maintainer — the book disagrees with itself or is silent:**
+> 1. **Voluntary withdrawal's example vs its rule (p.110).** The rule drops the rating 1 per two
+>    days *to the base*; the example gives Twitch (13, base 4) *"26 days (2 x 13)"*. The rule is
+>    implemented (18 days); the forced example (14 − 4 = 10) agrees with it.
+> 2. **Kicking with two addictions (p.109).** "+4 if both" names one Addiction Rating; Jazz has two
+>    (4M/5P). The higher is used; the card's TN is editable.
+> 3. **Withdrawal's "+2 to all his target numbers" (p.110)** is given sustaining's scope — every test
+>    but Damage Resistance. The book does not say whether the soak takes it.
+> 4. **Drug pain resistance with the adept power** takes the larger, not the sum (unstated).
+>
+> **Ruled 2026-12-06 (maintainer): 1–4 confirmed as implemented.** 5–7 still await a ruling.
+> 5. **Cram's crash, "Moderate Stun damage for an equivalent duration" (p.122)**, is modelled as a
+>    Moderate wound's modifier that ends with the crash, not boxes ticked on the track.
+> 6. **Addiction tests take no wound or sustaining modifier** — the TN is the rating p.108 names.
+> 7. **Pack corrections made from the book** (reported by `tools/fix-mm-drugs.mjs`): Kamikaze 4P → 5P
+>    (the M&M item carried SR2's rating), CS Speed/Vector un-swapped, nine availabilities that were
+>    another column's value, Novocoke → Novacoke.
+
+**Ruled 2026-12-18 (maintainer): 5–7 confirmed as implemented** — Cram's crash stays a Moderate Stun modifier for the crash's duration; addiction tests take no wound or sustaining modifier; the pack corrections stand (Kamikaze 5P, CS Speed/Vector, the nine availabilities, Novacoke). Nothing left to build.
 
 ## 345. ✅ An existing world keeps the old character-pack folders after 0.9.1 — **DONE 2026-12-04** (c35e2621, live walk)
 
