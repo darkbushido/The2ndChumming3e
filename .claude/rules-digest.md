@@ -15,7 +15,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` 98c7c28e7c68
 - `initiative-and-vehicles.md` e263d8497bc2
-- `karma-and-economy.md` 411c81784f88
+- `karma-and-economy.md` 8218c10fc667
 - `magic.md` 557d01f79af1
 - `matrix.md` ee7347a2db5b
 - `melee-combat.md` fb22270d2ef4
@@ -23,7 +23,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `portraits.md` 9fca86734575
 - `ranged-combat.md` 48d6493d4e2e
 - `release-and-process.md` 0d9e9521c16a
-- `source-books.md` 1dfbf1672a7b
+- `source-books.md` ebf6dd300b37
 
 ## adept-powers
 - **Geasa on powers, magician adepts — TODO 380** — MITS p.33, MITS p.24, MITS p.60, MITS p.22 — scripts/data/adept-geasa.mjs, scripts/data/geas-surrender.mjs, scripts/data/magical-power.mjs
@@ -101,6 +101,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Carried load and Encumbrance — TODO 126** — SR3 p.274 — scripts/data/carried-load.mjs
 - **👁 Concealment — what a character carries that shows — TODO 195** — SR3 p.45, SR3 p.231-232, SR3 p.236-237, SR3 p.270, SR3 p.231, SR3 p.303, SR3 p.301, MM p.21, SR3 p.237, SR3 p.236, SR3 p.232 — scripts/SR3EConcealment.js, scripts/data/concealment.mjs
 - **Contacts — SR3 Level 1-3 · TODO 269** — SR3 p.255-256, SR3 p.256, SR3 p.255, SR3 p.254 — scripts/data/contacts.mjs
+- **The Shadowrun Companion's contact rules — SRComp pp.59-72 · TODO 431** — COMP p.59-72, COMP p.60, COMP p.62-63, COMP p.63, COMP p.63-64, COMP p.68-72 — scripts/data/companion-contacts.mjs, scripts/SR3EContactRules.js
 
 ## magic
 - **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.174-175, SR3 p.174, SR3 p.176, SR3 p.172-174, SR3 p.184, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/day-night.mjs, tests/day-night.test.mjs, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs
@@ -192,6 +193,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **The GM-only journal — sr3e-gm-sixth-world (2026-10-11)** — *(no citation: not audited)* — tools/build-gm-sixth-world.mjs, tests/gm-sixth-world.test.mjs
 - **⚠ SR2 is PARKED — 25 packs in archive/sr2/ (TODO 158)** — *(no citation: not audited)* — system.json, config.js, tools/build-default-gear.mjs, Books.json, tests/default-gear.test.mjs
 - **The core book's sample characters — sr3e-sr3-archetypes (TODO 274)** — SR3 p.64, SR3 p.80, SR3 p.65-80, SR3 p.326-329, SR3 p.56, MM p.62 — tools/build-core-archetypes.mjs, tools/data/core-archetypes.mjs, tests/core-archetypes.test.mjs
+- **The Shadowrun Companion (comp) — a default book since 2026-12-17 · TODO 431** — COMP p.60, COMP p.15-31 — tools/rules-digest.mjs
 - **How filtering works** — *(no citation: not audited)*
 - **Default-book gear — tools/build-default-gear.mjs  (TODO 91/92)** — SR3 p.281 — tools/build-default-gear.mjs, rawdata/SRCG-*-Gear.json
 - **The archive — archive/non-sr3-content/** — *(no citation: not audited)* — tools/archive-fan-content.mjs, sr3e-sr2-firearms.json, tests/fan-content.test.mjs

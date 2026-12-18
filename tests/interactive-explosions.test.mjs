@@ -33,7 +33,8 @@ const { SR3EConcealment } = await import('../scripts/SR3EConcealment.js');   // 
 const { SR3EVisibleThreat } = await import('../scripts/SR3EVisibleThreat.js');   // the threat scan's follow-up (TODO 321)
 const { SR3EPerception } = await import('../scripts/SR3EPerception.js');
 const { SR3ETraining } = await import('../scripts/SR3ETraining.js');       // Train first (TODO 309)     // the sheet's Perception Test (TODO 304)
-const { SR3ELegwork } = await import('../scripts/SR3ELegwork.js');           // legwork's follow-up (TODO 268)
+const { SR3ELegwork } = await import('../scripts/SR3ELegwork.js');
+const { SR3EContactRules } = await import('../scripts/SR3EContactRules.js');   // the Wrong Party follow-up (TODO 431)           // legwork's follow-up (TODO 268)
 const { SR3EItemMods } = await import('../scripts/SR3EItemMods.js');         // a gunsmith takes a gas vent off (TODO 277)
 const { SR3EHostRun } = await import('../scripts/SR3EHostRun.js');          // Logon / Terminate Session (TODO 120)
 const { SR3EInitiation } = await import('../scripts/SR3EInitiation.js');   // a stimpatch day's Magic Test follow-up (TODO 424)
@@ -92,7 +93,7 @@ export async function run(t) {
   globalThis.CONST = { CHAT_MESSAGE_STYLES: { ROLL: 0, OTHER: 1 } };
   globalThis.game.messages = { get: id => messages.get(id) };
   globalThis.game.user = { id: 'gm', isGM: true };
-  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EOrthoIC, SR3EOrthoCyber, SR3EStreet, SR3EMetamagic, SR3EAnchoring, SR3EInitiation, SR3EInitiationTests, SR3ESpellLearning, SR3ERitual, SR3EControl, SR3EAstralDomains, SR3EConjuring };
+  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EContactRules, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EOrthoIC, SR3EOrthoCyber, SR3EStreet, SR3EMetamagic, SR3EAnchoring, SR3EInitiation, SR3EInitiationTests, SR3ESpellLearning, SR3ERitual, SR3EControl, SR3EAstralDomains, SR3EConjuring };
   globalThis.CONFIG.queries = {};
   SR3EQuery.register();
 

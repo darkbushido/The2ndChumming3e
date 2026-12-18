@@ -307,6 +307,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     SR3EDroneNetwork.wire(this, this.element);   // TODO 231
     SR3ESpellLearning.wire(this, this.element);   // TODO 382
     game.sr3e.SR3EUpkeep?.wire?.(this.element, this.document);   // 💴 TODO 190
+    game.sr3e.SR3EContactRules?.wire?.(this.element, this.document);   // 👤 TODO 431
     if (this.element) SR3EInitiation.wire(this, this.element);   // TODO 228
   }
 
@@ -3402,6 +3403,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   }
 
   _tabContacts(actor) {
+    const companion = game.sr3e?.SR3ESourceBooks?.optionalRuleAllowed?.('comp') ?? true;   // TODO 431 — the Companion's upkeep and enemies
     const contacts = actor.items.filter(i => i.type === 'contact').sort((a, b) => a.name.localeCompare(b.name));
 
     const rows = contacts.length ? contacts.map(c => {
@@ -3450,6 +3452,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       </div>
       ${rows}
       <button type="button" class="btn-add" data-action="itemCreate" data-type="contact">+ Add Contact</button>
+      ${companion ? game.sr3e.SR3EContactRules?.upkeepSummaryHtml?.(actor) ?? '' : ''}
+      ${companion ? game.sr3e.SR3EContactRules?.enemiesHtml?.(actor) ?? '' : ''}
     </div>`;
   }
 

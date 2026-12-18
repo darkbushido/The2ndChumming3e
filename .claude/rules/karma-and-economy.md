@@ -1,5 +1,8 @@
 ---
 paths:
+  - "scripts/data/companion-contacts.mjs"
+  - "scripts/SR3EContactRules.js"
+  - "tests/companion-contacts.test.mjs"
   - "scripts/data/karma-uses.mjs"
   - "scripts/data/spirit-karma.mjs"
   - "scripts/SR3ESpiritKarma.js"
@@ -360,3 +363,25 @@ character's Attributes tab). Rules and the heuristic: `scripts/data/concealment.
   dropped. The migration (0.10.0) sets Level = old Loyalty held to 1-3 and zeroes both retired fields (still declared so it can read them).
 - A bare contact carries its own `charisma`/`intelligence`/`etiquette` (0 = unset) for the legwork fee and its ear-to-the-ground
   test (SR3 p.254); a linked NPC/archetype wins (`ContactStats.resolve`). The 🔎 Legwork dialog starts on the stored level; the GM can still change it.
+
+### The Shadowrun Companion's contact rules — SRComp pp.59-72 · TODO 431
+Pure rules in `scripts/data/companion-contacts.mjs`; play in `scripts/SR3EContactRules.js` and the Legwork dialog. All behind
+`optionalRuleAllowed('comp')`; every figure is **warned, never refused, offered, never applied**.
+- **Upkeep** (*SRComp p.60*): 500¥ / 3,000¥ / 7,000¥ a year by Level (`ContactUpkeep.cost`); the GM may type the year's cost
+  (`system.upkeepCost`, 0 = the table). The contact keeps `upkeepYear`, `upkeepSpent`, `upkeepLog`; a year short of its cost, or a
+  skipped year, is a **lapse** — a warning on the sheet and the Contacts tab. The GM's ⬇ drops a Level (L1 is *lost*: the book's
+  three options are listed, none applied). 💴 Pay records value (drinks and favours count) and takes nuyen through the Ledger only if ticked.
+- **Raising** (*SRComp p.60*): ⬆ costs Karma = **2 × the NEW Level** (1→2 = 4, 2→3 = 6), one Level at a time, **GM approves**:
+  a GM confirms in a dialog, a player posts a request card whose ✅ (`sr-contact-raise-btn`) is GM-only. Karma goes through the Ledger.
+- **Friends of a Friend** (*SRComp pp.62-63*): `FriendsOfAFriend.chain(levels)` — Level 1 TN +6 / ×3 / Wrong Party −2, Level 2 +4 / ×2 / −1,
+  Level 3 +2 / GM / 0, **each FOF after the first +2 TN and −2 Wrong Party**, asking around −3. Fixers and Mr. Johnsons know **two per
+  Level** (`perLevel`). The Legwork dialog adds the TN modifier, the card shows the fee × multiplier and the waiting-time rule.
+  ⚠ SRComp p.63's example calls Tony a Level 2 FOF but applies the Level 1 row; the table is followed.
+- **Wrong Party Test** (*SRComp pp.63-64*): a GM-only button on the Legwork card rolls **one die per person** (runners + contact +
+  each FOF) at TN 6 + the FOF Wrong Party modifiers; **successes accumulate over a line of inquiry** (`prior` rides the next button)
+  and the card names the Wrong Party Table tier (1-4 / 5-8 / 9-12 / 13+). What a tier does is the GM's.
+- **Also mechanical**: Contact Knowledge Table TNs (GM line on the card; −2 specialty, −3 fixer/Johnson), the Spilling the Beans
+  contest modifiers (`ContactContest`, a GM line), International Contacts Table and the −1-TN-per-10% rule, Shadowland (Level 2,
+  −2 TN on a Matrix search, never improved).
+- **Enemies** (*SRComp pp.68-72*): `system.enemies` on a character: Rating 0-6 buys 0/4/6/8/11/14/17 Characteristic Points over
+  Power, Motivation, Knowledge (0-6 each); the Contacts tab lists them with a warning when the points do not match.

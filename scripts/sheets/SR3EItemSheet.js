@@ -63,6 +63,9 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
       buyAmmo:            SR3EItemSheet._onBuyAmmo,
       shockRecharge:      SR3EItemSheet._onShockRecharge,
       shockRefill:        SR3EItemSheet._onShockRefill,
+      contactPayUpkeep:   SR3EItemSheet._onContactPay,     // TODO 431 — SRComp p.60
+      contactRaise:       SR3EItemSheet._onContactRaise,
+      contactDrop:        SR3EItemSheet._onContactDrop,
     }
   };
 
@@ -747,6 +750,10 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
     const { update } = ShockCharges.recharge(item, game.time?.worldTime ?? 0);
     await item.update(update);
   }
+
+  static async _onContactPay(ev) { ev?.preventDefault?.(); await game.sr3e.SR3EContactRules.payUpkeep(this.document); }
+  static async _onContactRaise(ev) { ev?.preventDefault?.(); await game.sr3e.SR3EContactRules.raise(this.document); }
+  static async _onContactDrop(ev) { ev?.preventDefault?.(); await game.sr3e.SR3EContactRules.dropLevel(this.document); }
 
   static async _onShockRefill(ev) {
     ev?.preventDefault?.();
@@ -1597,6 +1604,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
         <div style="font-size:11px;color:var(--sr-muted);margin:4px 0">${ContactLevels.summary(s.level)}.
           Charisma, Intelligence and Etiquette are for a contact with no linked NPC or archetype — they set the legwork fee (Cha × Int × 50 ÷ successes) and its ear-to-the-ground test (SR3 p.254). 0 = not set.</div>
         ${ContactLevels.warnings({ level: s.level }).map(w => `<div style="font-size:11px;color:var(--sr-amber)">⚠ ${w}</div>`).join('')}
+        ${SR3EItemSheet._bookAllowed('comp') ? game.sr3e?.SR3EContactRules?.itemHtml(this.item) ?? '' : ''}
         ${this._notes(s.notes)}`;
 
       case 'adeptpower': {

@@ -45,7 +45,7 @@ generator's gear data (`mm.064`, `sr3.304`) — not its `Books.json`.
 | | Codes |
 |---|---|
 | SR2, on by default | `sr2` (core) `ct` `ssc` `st` `fof` `pna` |
-| SR3, on by default | `sr3` (core) `cc` `mm` `mits` `r3` `mat` `matrix-defragged` |
+| SR3, on by default | `sr3` (core) `cc` `mm` `mits` `r3` `comp` `mat` `matrix-defragged` |
 | Off by default | `sota` `sota2` `tal` `twl` `fra` `ger` `ssg` `tss` (tss is a fan publication) |
 
 `tests/default-gear.test.mjs` pins the default-on set against `SOURCE_BOOKS`.
@@ -67,6 +67,15 @@ character pages (SR3 pp.65-80) and record sheets (SR3 pp.326-329). **Generated**
   (−.08) and Drone Rigger (−.04) do not, and the suite names them.
 - ⚠ Book inconsistency, kept: Street Samurai Strength prints 5 (7) but Strength Enhancement 3 is +3.
 - Book-gated (`book: sr3`), in the sidebar under Reference → Sample Characters. Read/Write is a separate language skill.
+
+### The Shadowrun Companion (`comp`) — a default book since 2026-12-17 · TODO 431
+`Shadowrun 3e - Shadowrun Companion {FASA7905} [no-text].pdf` (Supplements folder) has **no text layer**: render pages with
+`pdftoppm -r 90 -f N -l N -png` and read the PNGs; **PDF page = printed page + 1**. **Cite it `SRComp p.NN`** (code `comp`,
+`BookPage.format('comp.60')` → "SRComp p.60"; the digest checker maps `SRComp`/`COMP` to the PDF; `tools/rules-digest.mjs`
+`BOOKS.COMP`). It ships **no packs yet** (rules only; `SOURCE_BOOKS.comp.note` says so), so its checkbox is a rules switch:
+`SR3ESourceBooks.optionalRuleAllowed('comp')` gates the contact sheet's upkeep section, the Contacts tab's upkeep summary
+and Enemies, and the Legwork dialog's Companion section. Worlds that saved their book choices before it existed get it **on**
+(`SR3ESourceBooks.allowed` merges the defaults under the stored map), so no migration. Edges and Flaws (SRComp pp.15-31, TODO 432) cite it too.
 
 ### How filtering works
 `SR3ESourceBooks.packAllowed(pack)` is the single predicate, used in exactly two places:

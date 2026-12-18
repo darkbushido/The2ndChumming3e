@@ -882,6 +882,13 @@ export class ContactData extends foundry.abstract.TypeDataModel {
       /* The NPC the GM made from it with Meet the contact · TODO 262 — a world actor uuid, '' until then.
        * The contact's own name and picture show the result to its player; this lets the GM open the NPC. */
       npcUuid:    new StringField({ initial: '' }),
+      /* Upkeep record · SRComp p.60 (TODO 431). `upkeepCost` 0 = the table's yearly figure for the Level; a GM who values a
+       * favour or a friendship can type the year's cost. `upkeepYear` is the game year `upkeepSpent` counts (0 = never
+       * tracked); `upkeepLog` is every payment: { when, year, amount, note }. Warn only — the GM decides any drop. */
+      upkeepCost:  new NumberField({ integer: true, initial: 0, min: 0 }),
+      upkeepYear:  new NumberField({ integer: true, initial: 0, min: 0 }),
+      upkeepSpent: new NumberField({ integer: true, initial: 0, min: 0 }),
+      upkeepLog:   new ArrayField(new ObjectField(), { initial: () => [] }),
       notes:      new HTMLField({ initial: '', required: false }),
     };
   }

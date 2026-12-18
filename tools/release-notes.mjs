@@ -63,7 +63,7 @@ for (const c of log) {
   if (todo) todoNumbers.add(Number(todo[1]));
   if (/^(fix|bug)\b|^fix:/i.test(s))                     buckets.fix.push(c);
   else if (/^TODO\s+\d+/i.test(s))                       buckets.feature.push(c);
-  else if (/\b(SR3|M&M|MITS|CC|R3|MDF)\s*p\.\d+/i.test(s)) buckets.rules.push(c);
+  else if (/\b(SR3|M&M|MITS|CC|R3|MDF|SRComp)\s*p\.\d+/i.test(s)) buckets.rules.push(c);
   else if (/^(TESTING|tests?|e2e)\b/i.test(s))           buckets.tests.push(c);
   else if (/^(docs?|CLAUDE|README|guides)\b/i.test(s))   buckets.docs.push(c);
   else if (/^(tools?|build|packs?|release|ci)\b/i.test(s)) buckets.tooling.push(c);

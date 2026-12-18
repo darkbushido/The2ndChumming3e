@@ -76,7 +76,7 @@ export const GENERATOR = 'build-default-gear';
 
 /** Default-on books per edition — `SOURCE_BOOKS` with `enabled: true` (asserted by a test). */
 export const EDITION_BOOKS = {
-  SR3: ['sr3', 'cc', 'mm', 'mits', 'r3', 'mat', 'matrix-defragged'],
+  SR3: ['sr3', 'cc', 'mm', 'mits', 'r3', 'comp', 'mat', 'matrix-defragged'],
   SR2: ['sr2', 'ct', 'ssc', 'st', 'fof', 'pna'],
 };
 const SOURCES = [

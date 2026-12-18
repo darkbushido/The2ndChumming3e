@@ -78,6 +78,7 @@ import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
 import { SR3EOrders } from './SR3EOrders.js';
 import { SR3ECalendar } from './SR3ECalendar.js';   // 📅 TODO 318
 import { SR3EUpkeep } from './SR3EUpkeep.js';       // 💴 TODO 190
+import { SR3EContactRules } from './SR3EContactRules.js';   // 🤝 TODO 431 — the Companion's contact upkeep, raising, Wrong Party, enemies
 import { SR3EMeetContact } from './SR3EMeetContact.js';
 import { SR3EGenericNpc } from './SR3EGenericNpc.js';
 import { TokenScale } from './data/token-scale.mjs';
@@ -190,7 +191,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EMagicPlaces, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest, SR3EWallBarrier };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EMagicPlaces, SR3EContactRules, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest, SR3EWallBarrier };
   game.sr3e.SR3ESpiritKarma = SR3ESpiritKarma;   // TODO 219 — own line, so other branches' additions do not conflict
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EOrthoIC = SR3EOrthoIC;   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
@@ -2437,6 +2438,29 @@ Hooks.on('renderChatMessageHTML', (message, html) => {
         html.querySelectorAll(sel).forEach(b => { b.disabled = true; });
         const ok = await run(pl, btn);
         if (ok === false) { _usedButtons.delete(`${mid}|${key}|0`); html.querySelectorAll(sel).forEach(b => { b.disabled = false; }); }
+      });
+    });
+  }
+});
+
+// 👂 Wrong Party Test (a GM rolls it) and ⬆ approve a contact raise (the GM approves) — the Companion, TODO 431 (SRComp pp.60, 63).
+Hooks.on('renderChatMessageHTML', (message, html) => {
+  const mid = message.id;
+  for (const [sel, key, deny, run] of [
+    ['.sr-wrongparty-btn', 'wrongparty', 'Only the GM rolls the Wrong Party Test.', pl => game.sr3e.SR3EContactRules.rollWrongParty(pl)],
+    ['.sr-contact-raise-btn', 'contactraise', 'The GM approves a raise.', pl => game.sr3e.SR3EContactRules.approveRaise(pl)],
+  ]) {
+    html.querySelectorAll(sel).forEach((btn, i) => {
+      if (!_checkBtn(btn, mid, key, i)) return;
+      const pl = _payload(btn);
+      if (!pl) return;
+      if (!game.user.isGM) return _denyBtn(btn, deny);
+      btn.addEventListener('click', async event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!_claimBtn(btn, mid, key, i)) return;
+        const ok = await run(pl);
+        if (ok === false) { _usedButtons.delete(`${mid}|${key}|${i}`); btn.disabled = false; }   // declined or out of date: leave it pressable
       });
     });
   }
