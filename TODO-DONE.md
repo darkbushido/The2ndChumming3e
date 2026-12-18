@@ -12313,3 +12313,11 @@ Unit tests, mutants and a TESTING section; the live check is part of it.
 **Done (ca6fada4, TESTING §204):** the astral tile is a per-client mesh refresh (GM and astral viewers only). Book: an activated lodge, and a circle while used to do magic, is an astral barrier of Force = rating; the maker passes and may let others through; anyone else must beat it in astral combat (SR3 p.174), or press through by the MitS p.83 Charisma Test vs Force (half the Force, round down, passes). Modelled as warn-and-offer on an astral/dual token's move (Press through / Let it pass / Go back); the optional `astralBarrierBlock` world setting (off) refuses a player's move only, never the GM's. Broken circle, circle "not in use" and mundane tokens are no barrier.
 
 **Maintainer's rulings, 2026-12-18:** merged as built (Force 1 needs one success; circles default to in use with a GM toggle; no allowed-list picker; refusing setting off by default).
+
+## 434. ✅ Edges and Flaws left sheet-only — the ones that could get a hook — **remainder of [#432](#432)** (0e673b86)
+
+**Group:** 📕 Rules not implemented · **Systems:** karma, initiative, matrix
+
+Wired 18 more entries (Lightning Reflexes through a new Surprise Test, Daredevil, Night Vision, Night Blindness, Blind, Deaf, Color Blind,
+Focused Concentration's limit, Natural Immunity, Resistance to Pathogens, Weak Immune System, Water Sprite, Combat Paralysis, Simsense Vertigo,
+Codeslinger, Cracker, Codeblock, Choker, and Vehicle Empathy, whose rule turned up on SRComp p.32). Jack Itch and Scorched stay sheet-only: [#435](TODO.md#435).
