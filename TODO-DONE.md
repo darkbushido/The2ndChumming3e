@@ -12182,3 +12182,32 @@ flips it. The interface-lost warning on spells and Assensing is built too (warn,
 **Group:** 📕 Rules not implemented · **Systems:** magic
 
 **Ruling (the maintainer, 2026-12-15):** follow SR3 p.176; replace the Sorcery dice and let a focus be attacked. Built (TESTING §173). **SR3 p.176:** attacking an astral object (a barrier or a focus) in astral combat is an Opposed Test of the attacker's **Charisma** (or Force) against the object's Force; no pools but Karma. `SR3EWard.openAttackDialog` rolls the attacker's **Sorcery** skill dice (`_astralSkillInfo`), and a **focus** cannot be attacked in astral combat at all (only a spell can hit one, TODO 423). Ruling wanted: is Sorcery a deliberate houserule, or should it be Charisma? Then add the focus as a target (its Force damage and destruction already exist, `Foci.struck`).
+
+## 431. ✅ The Shadowrun Companion — a default book, and its contact rules — **the maintainer, 2026-12-17** (71a34d4c)
+
+**Group:** 📕 Rules not implemented · **Systems:** books, karma
+
+The maintainer wants the **Shadowrun Companion** (FASA7905) **on by default**. The system has no book code for it yet.
+The PDF has **no text layer**, so read its pages as images (`pdftoppm -r 90`; PDF page = printed page + 1) and paraphrase.
+
+**To build:**
+- **The book.** Add a `SOURCE_BOOKS` entry in `scripts/config.js` (`enabled: true`), its code in
+  `.claude/rules/source-books.md` and the rules-digest citation check, so `SRComp p.NN` citations pass.
+- **Contact upkeep (Companion p.60).** A yearly cost by Level (500¥ / 3,000¥ / 7,000¥), and a contact can drop a Level
+  when it isn't paid or kept up. Track the year's upkeep spent per contact. Warn; the GM decides any drop.
+- **Raising a contact (p.60).** One Level at a time for Karma equal to 2 × the new Level, with the GM's approval, through
+  the Karma ledger. A Level 3 needs the GM's say.
+- **Friends of a Friend (pp.62-63).** On the Legwork card, an FOF's Level gives its Etiquette TN modifier, cost/time
+  multiplier and Wrong Party modifier. Each FOF after the first adds +2. Fixers and Mr. Johnsons know two contacts at each Level.
+- Read pp.63-64 ("The Walls Have Ears", special contacts) and pp.68-72 (Enemies), and build what is mechanical.
+- Offer, never apply. Unit tests, mutants and a TESTING section, as every change.
+
+**Built (SRComp, book code `comp`, TESTING §200):** the book is on by default (rules only; no packs); `scripts/data/companion-contacts.mjs`
+holds upkeep, raising, FOF, Wrong Party, Contact Knowledge, Spilling the Beans, International, Shadowland and Enemies; play is in
+`SR3EContactRules.js`, the Legwork dialog and the contact and actor sheets. Rulings still open (the most book-faithful choice is built):
+1. The Wrong Party Table's *consequence* of each tier is shown, never applied.
+2. SRComp p.63 calls Tony a Level 2 FOF but applies the Level 1 row (−2); the table is followed.
+3. Contact upkeep is tracked per calendar year; the book says "game year".
+4. A negative Essence in the Success Contest table ("negative Essence − 2, rounded down") is read as dropping the fraction.
+5. A Level 3 FOF's multiplier, and a chain's, is the GM's ("see text"); the card shows the numeric steps.
+6. The Edge/Flaw consequences (Hung Out to Dry, Bad Reputation) wait for TODO 432; they are named in warnings only.

@@ -34,11 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**55 open.** 377 done — see [TODO-DONE.md](TODO-DONE.md).
+**54 open.** 378 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[431](#431) The Shadowrun Companion — a default book, and its contact rules<br>[432](#432) Edges and Flaws |
+| 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[432](#432) Edges and Flaws |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox<br>[430](#430) Matrix-book IC types the sheet has no type for — data bomb, Pavlov, scout, cerebropathic, psychotropic |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[429](#429) 🎨 Walk/run ruler — colour the drag ruler by the token's movement rates |
@@ -94,32 +94,13 @@ or becomes a fix.
 >    (the M&M item carried SR2's rating), CS Speed/Vector un-swapped, nine availabilities that were
 >    another column's value, Novocoke → Novacoke.
 
-## 431. The Shadowrun Companion — a default book, and its contact rules — **the maintainer, 2026-12-17**
-
-**Group:** 📕 Rules not implemented · **Systems:** books, karma
-
-The maintainer wants the **Shadowrun Companion** (FASA7905) **on by default**. The system has no book code for it yet.
-The PDF has **no text layer**, so read its pages as images (`pdftoppm -r 90`; PDF page = printed page + 1) and paraphrase.
-
-**To build:**
-- **The book.** Add a `SOURCE_BOOKS` entry in `scripts/config.js` (`enabled: true`), its code in
-  `.claude/rules/source-books.md` and the rules-digest citation check, so `SRComp p.NN` citations pass.
-- **Contact upkeep (Companion p.60).** A yearly cost by Level (500¥ / 3,000¥ / 7,000¥), and a contact can drop a Level
-  when it isn't paid or kept up. Track the year's upkeep spent per contact. Warn; the GM decides any drop.
-- **Raising a contact (p.60).** One Level at a time for Karma equal to 2 × the new Level, with the GM's approval, through
-  the Karma ledger. A Level 3 needs the GM's say.
-- **Friends of a Friend (pp.62-63).** On the Legwork card, an FOF's Level gives its Etiquette TN modifier, cost/time
-  multiplier and Wrong Party modifier. Each FOF after the first adds +2. Fixers and Mr. Johnsons know two contacts at each Level.
-- Read pp.63-64 ("The Walls Have Ears", special contacts) and pp.68-72 (Enemies), and build what is mechanical.
-- Offer, never apply. Unit tests, mutants and a TESTING section, as every change.
-
 ## 432. Edges and Flaws — **the maintainer, 2026-12-17**
 
 **Group:** 📕 Rules not implemented · **Systems:** karma, books
 
 Edges and Flaws are not implemented. Only a stray Ambidexterity Edge field exists (CC p.96). They come from the
 **Shadowrun Companion** pp.15-31 (no text layer; read the page images), with more in other books (CC, MitS, M&M), so this
-depends on [#431](#431)'s book code.
+depends on [#431](TODO-DONE.md#431)'s book code.
 
 **To build:**
 - An `edge`/`flaw` item type (or one `quality` type with a sign). It carries the point value (some ranged), the book and
