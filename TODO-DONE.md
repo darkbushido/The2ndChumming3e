@@ -12244,6 +12244,18 @@ each Combat Turn by `SR3ECombat` (~line 580); since TODO 390 every test window a
   own combatant, which is who is asked.
 - Colour comes from measured distance, not terrain cost.
 
+## 430. ✅ Matrix-book IC types the sheet has no type for — data bomb, Pavlov, scout, cerebropathic, psychotropic — **found in 404** (a2ae44a8)
+
+**Group:** 🖥 Matrix · **Systems:** matrix
+
+The Matrix book adds IC beyond the core list. TODO 404 built the core book's non-killer IC (probe, scramble,
+crippler/ripper/marker, blaster/sparky, black IC, trace), but these have no IC type on the Orthodox IC sheet, so a GM
+cannot place them. The maintainer ruled 2026-12-17 to add them.
+
+**To build:** add each as an Orthodox IC type, with its rules in `scripts/data/orthodox-ic.mjs`, checked against the
+Matrix book's pages (`pdftotext`; paraphrase only). Reuse 404's Success Contest and card machinery. Offer, never apply;
+the GM can override. Unit tests, mutants and a TESTING section, as every change.
+
 ## 431. ✅ The Shadowrun Companion — a default book, and its contact rules — **the maintainer, 2026-12-17** (71a34d4c)
 
 **Group:** 📕 Rules not implemented · **Systems:** books, karma
