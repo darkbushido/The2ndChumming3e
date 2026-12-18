@@ -5253,3 +5253,21 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] *Keep an ear to the ground*: the Wrong Party button reads TN 3 (asking around −3). *Search the Matrix*: tick **Shadowland**: −2 TN; the card gives 3D6 days / 1D6 days / 2D6 hours.
 - [ ] Tick **The FOF is abroad** and *Smuggling Class C*: +5 TN; set *Extra 10% of the fee* to 2: −2. Tick **Spilling the Beans** with *Planned actions harmful* on a Level 2 contact: the card shows a −1 modifier for the contact's side.
 - [ ] **Enemies** (Contacts tab of a character): **+ Add an enemy… → Rating 1 — 4 points**; type Power 0, Motivation 3, Knowledge 1: no warning. Set Motivation 6: an amber warning about 4 points. Reload: it persisted. Delete works. A player sees and edits their own.
+
+## 202. 🏃 The walk/run ruler — declare once a round, colour the drag against the round's budget (TODO 429 — SR3 p.108, p.132; JS only, **reload all clients**, no restart; GM and one player in a started combat on a gridded scene, 1 square = 1 m (the units step uses feet); a character with Quickness 6 (walk 6 / run 18), a vehicle with Speed 20)
+- [ ] **World setting** "Walk/run movement ruler" exists (System settings), default on.
+- [ ] Begin an encounter. At the Quickness 6 character's **first activation** the owner gets a "Movement this Combat Turn" dialog (Stationary / Walking / Running / Skip) naming walk 6 m, run 18 m. **Skip**: no declaration, and it does **not** ask again at that token's later passes this round. Next round it asks again.
+- [ ] The GM seeing the NPC's first activation gets the same dialog for an NPC (and a player's character prompts the **player**, not the GM).
+- [ ] Combat tracker row: a small **Move…** select on rows you own (none on others'); choosing Walking sets the sheet's Movement field. Re-render the tracker twice (next turn): still one select per row.
+- [ ] Token HUD (token in combat): a running-man button; click opens the same dialog. Not shown for tokens out of combat or for vehicles.
+- [ ] **Drag the token** 4 m: the ruler line, the grid squares and the waypoint dot are **green**; the label reads "4 m / walk 6 · run 18". Drag 10 m: green to 6 m, then **yellow**. Drag 25 m: yellow to 18 m, then **red**. The drop is never refused.
+- [ ] **Whole-round budget:** declare Walking. Move 4 m and release; at the next activation (pass 2) drag 4 m more: the ruler is green to 6 m **total** (2 m left) and yellow after — the 4 m already moved counts. The first move's history is still there (not cleared by the turn change).
+- [ ] While declared **Walking**, release a move that ends past 6 m: a dialog "Switch to running?" appears. **Leave it** keeps Walking and nothing else happens; repeat past 6 m next move: it does not nag again this round. Accepting switches the sheet to Running (+4 on tests).
+- [ ] Declared **Running**: moving 10 m offers nothing; moving 25 m offers nothing (red ruler only).
+- [ ] Nothing declared and you move: offered to declare Walking (within 6 m) or Running.
+- [ ] Next Combat Turn: the declaration is cleared (as before), the ruler restarts at 0 m, and the movement history is gone.
+- [ ] The Speed 20 vehicle token: ruler green to 20 m, yellow to 30 m, red beyond; label "Speed 20 · max 30". No declaration prompt for it.
+- [ ] GM turns the setting **off**, reload: the plain player-coloured Foundry ruler, no prompts or offers, and Foundry's own per-turn history clear is back.
+- [ ] Out of combat (or before Begin Encounter) the ruler is the plain one.
+- [ ] **Units:** set the scene's grid to 5 ft per square (units ft) and drag a Quickness 6 character 6 squares (30 ft = 9.1 m): the ruler is **yellow** (past 6 m walking), the label reads metres ("9.14 m / walk 6 · run 18"), not 30. Set the grid back to metres afterwards.
+- [ ] **Reload memory:** skip the first-activation prompt, press F5 on that client, and take the next pass: no second prompt this Combat Turn. Decline a "Switch to running?" offer, reload, move again: not asked again. Next round both ask afresh.

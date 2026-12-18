@@ -12213,6 +12213,37 @@ flips it. The interface-lost warning on spells and Assensing is built too (warn,
 
 **Ruling (the maintainer, 2026-12-15):** follow SR3 p.176; replace the Sorcery dice and let a focus be attacked. Built (TESTING §173). **SR3 p.176:** attacking an astral object (a barrier or a focus) in astral combat is an Opposed Test of the attacker's **Charisma** (or Force) against the object's Force; no pools but Karma. `SR3EWard.openAttackDialog` rolls the attacker's **Sorcery** skill dice (`_astralSkillInfo`), and a **focus** cannot be attacked in astral combat at all (only a spell can hit one, TODO 423). Ruling wanted: is Sorcery a deliberate houserule, or should it be Charisma? Then add the focus as a target (its Force damage and destruction already exist, `Foci.struck`).
 
+## 429. ✅ 🎨 Walk/run ruler — colour the drag ruler by the token's movement rates — **the maintainer, 2026-12-17** — 9d3feb59
+
+**Group:** ✨ Features & UI · **Systems:** initiative, vehicles
+
+**The maintainer's model (2026-12-17):** movement is **declared once for the whole Combat Turn** and is a budget for
+the whole round, **not per activation** — most characters get one, maybe two, passes, and the distance is shared
+across them. **Running affects every activation:** each test in each pass takes the running (or walking) modifier.
+
+What exists: the declaration is `system.movementMode` (the actor sheet's Movement selector), cleared at the end of
+each Combat Turn by `SR3ECombat` (~line 580); since TODO 390 every test window and roll reads it in every pass
+(`scripts/data/movement.mjs`). So the modifier half is done — build the declaring and the ruler:
+- **Declare at the start of the round** where people are looking: a walk/run/stand choice on the combat tracker row
+  and/or the token HUD (and a prompt when a combatant's first pass comes up with nothing declared — an offer, never forced).
+- **The ruler, coloured against the ROUND's budget:** distance moved so far this Combat Turn (Foundry's per-combat
+  movement history) plus the drag — **green** within the walking rate, **yellow** within the running rate,
+  **red** beyond it (SR3 p.108; running rate = Quickness × the metatype's run multiplier). Dragging past walking
+  while declared "walking" offers to switch the declaration to running (never automatic).
+- A vehicle token uses its Speed/Acceleration instead (or is left uncoloured — ask the maintainer if the book is unclear).
+- Never block a move (warn, never refuse); a GM setting turns it off. Check the rates against SR3 p.108 and the
+  metatype table before building.
+
+**Built (TESTING §202; `scripts/SR3EMoveRuler.js`, `data/move-budget.mjs`, `rules/initiative-and-vehicles.md`).**
+**Rulings (the maintainer, 2026-12-18):**
+- Vehicles: **green to Speed, yellow to 1.5 × Speed** (SR3 p.132), red beyond, no declaration — as built.
+- Distances are converted **from the scene's grid units to metres** (ft, yd, km, mi, cm, in, m) before they meet a rate;
+  unrecognised unit text counts one unit as a metre. The ruler label shows metres.
+- The "already asked this Combat Turn" memory (first-activation prompt and the switch-to-running offer) is the **combatant
+  flag `moveAsked`** (`{round, keys}`), so a reload does not ask again; `_endOfTurnReset` clears it. An owner writes their
+  own combatant, which is who is asked.
+- Colour comes from measured distance, not terrain cost.
+
 ## 431. ✅ The Shadowrun Companion — a default book, and its contact rules — **the maintainer, 2026-12-17** (71a34d4c)
 
 **Group:** 📕 Rules not implemented · **Systems:** books, karma

@@ -104,6 +104,7 @@ import { VehicleMods } from './data/vehicle-mods.mjs';
 import { Hands } from './data/hands.mjs';
 import { SR3ESourceBooks } from './SR3ESourceBooks.js';
 import { SR3EStatusEffects } from './SR3EStatusEffects.js';
+import { SR3EMoveRuler } from './SR3EMoveRuler.js';   // TODO 429 — the walk/run ruler
 import { SR3EOpenSteps } from './SR3EOpenSteps.js';
 import { SR3ETarIC } from './SR3ETarIC.js';       // TODO 372 — Orthodox tar IC
 import { SR3EOrthoIC } from './SR3EOrthoIC.js';   // TODO 404 — Orthodox IC that does not fight like killer IC
@@ -191,7 +192,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EMagicPlaces, SR3EContactRules, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest, SR3EWallBarrier };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EMagicPlaces, SR3EContactRules, SR3EMoveRuler, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest, SR3EWallBarrier };
   game.sr3e.SR3ESpiritKarma = SR3ESpiritKarma;   // TODO 219 — own line, so other branches' additions do not conflict
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EOrthoIC = SR3EOrthoIC;   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
@@ -282,6 +283,7 @@ Hooks.once('init', () => {
   // set in data/status-effects.mjs). Hidden = `hud: false`, never removed — toggleStatusEffect and
   // specialStatusEffects keep working, and a token already carrying one can still clear it. Live, no reload.
   SR3EStatusEffects.register();
+  SR3EMoveRuler.register();   // TODO 429 — world setting + the coloured TokenRuler
 
   // SR3 senses on the canvas — low-light, thermographic, ultrasound, astral (TODO 299). Vision and detection
   // modes, the sight polygon (glass, wards) and the 👁 Token HUD dialog: scripts/SR3ESenses.js.
@@ -1923,6 +1925,7 @@ async function _openEscapeArtistCalculator() {
 // Vehicle Chase button + drone/VCR labels in the combat tracker sidebar
 Hooks.on('renderCombatTracker', (_app, html) => {
   const el  = html instanceof HTMLElement ? html : html[0];
+  SR3EMoveRuler.decorateTracker(el);   // TODO 429 — Walk / Run / Stationary per row (guarded per row)
 
   // Label drone and jumped-in combatants
   const combat = game.combat;
@@ -2666,6 +2669,13 @@ Hooks.on('renderTokenHUD', (_hud, html) => {
   const left = el?.querySelector('.col.left');
   if (toggle && left) left.appendChild(toggle);
 });
+
+// Token HUD: the movement declaration (TODO 429) — one per Combat Turn, offered here and on the tracker row.
+Hooks.on('renderTokenHUD', (hud, html) => SR3EMoveRuler.decorateHUD(hud, html instanceof HTMLElement ? html : html?.[0]));
+
+// The walk/run ruler's two offers (TODO 429): switch a walker who passed the walking rate; declare at a first activation.
+Hooks.on('moveToken', (doc, movement, operation, user) => { SR3EMoveRuler.onMoveToken(doc, movement, operation, user).catch(e => console.warn('SR3E | move offer failed', e)); });
+Hooks.on('updateCombat', combat => { SR3EMoveRuler.onActivation(combat).catch(e => console.warn('SR3E | move prompt failed', e)); });
 
 // Token HUD: add an Attack button on owned character/npc tokens.
 Hooks.on('renderTokenHUD', (hud, html) => {
