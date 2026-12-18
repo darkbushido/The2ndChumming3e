@@ -34,12 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**53 open.** 380 done — see [TODO-DONE.md](TODO-DONE.md).
+**52 open.** 381 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[432](#432) Edges and Flaws |
-| 🪄 Spells & drugs | [433](#433) Magic circles and lodges as astral barriers — astral-only tiles, and astral movement blocked |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox<br>[430](#430) Matrix-book IC types the sheet has no type for — data bomb, Pavlov, scout, cerebropathic, psychotropic |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number) |
 | 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number)<br>[415](#415) Live pass for spells on vehicles — Foundry was not used when they were built (provisional number)<br>[422](#422) Live pass for foci, ritual sorcery and conjuring extras — Foundry was not used when they were built (provisional number) |
@@ -113,21 +112,6 @@ depends on [#431](TODO-DONE.md#431)'s book code.
 - Buying off a Flaw with Karma, and gaining one in play (Hung Out to Dry, Bad Reputation, from 431's upkeep; MitS
   Queen-lost Mental Flaws, `insect-hive.mjs`).
 - Offer, never apply. Every Edge and Flaw stays editable. Unit tests, mutants and a TESTING section.
-
-### 🪄 Spells & drugs
-
-## 433. Magic circles and lodges as astral barriers — astral-only tiles, and astral movement blocked — **remainder of [#311](TODO-DONE.md#311)**
-
-**Group:** 🪄 Spells & drugs · **Systems:** magic
-
-The maintainer chose both, 2026-12-17:
-- **Astral-only visibility.** The astral version of a circle or lodge tile (`SR3EMagicPlaces`) shows only to viewers whose
-  token is astrally perceiving or projecting (`astralMode`), and to the GM. Use a per-viewer refresh hook, not a per-tile edit.
-- **Blocking astral movement.** A circle or lodge is an astral barrier (SR3 and MitS: check the pages), so astral tokens
-  cannot cross it unless the book says they may. Model it as walls that only restrict astral tokens, or as a movement
-  check that warns and offers. Never block a mundane token. Honour a broken circle (311's break/mend).
-
-Unit tests, mutants and a TESTING section; the live check is part of it.
 
 ### 🖥 Matrix
 
