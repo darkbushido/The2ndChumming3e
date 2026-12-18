@@ -5225,3 +5225,19 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] Take a gas vent off (⏏): the removal dialog still offers TN 5, 24 h (now read from the gunsmithing table).
 - [ ] Sawed-off barrel on a shotgun: the warning about +1 to target numbers when installed with a kit.
 
+
+## 200. 🏃 The walk/run ruler — declare once a round, colour the drag against the round's budget (TODO 429 — SR3 p.108, p.132; JS only, **reload all clients**, no restart; GM and one player in a started combat on a gridded scene, 1 square = 1 m; a character with Quickness 6 (walk 6 / run 18), a vehicle with Speed 20)
+- [ ] **World setting** "Walk/run movement ruler" exists (System settings), default on.
+- [ ] Begin an encounter. At the Quickness 6 character's **first activation** the owner gets a "Movement this Combat Turn" dialog (Stationary / Walking / Running / Skip) naming walk 6 m, run 18 m. **Skip**: no declaration, and it does **not** ask again at that token's later passes this round. Next round it asks again.
+- [ ] The GM seeing the NPC's first activation gets the same dialog for an NPC (and a player's character prompts the **player**, not the GM).
+- [ ] Combat tracker row: a small **Move…** select on rows you own (none on others'); choosing Walking sets the sheet's Movement field. Re-render the tracker twice (next turn): still one select per row.
+- [ ] Token HUD (token in combat): a running-man button; click opens the same dialog. Not shown for tokens out of combat or for vehicles.
+- [ ] **Drag the token** 4 m: the ruler line, the grid squares and the waypoint dot are **green**; the label reads "4 m / walk 6 · run 18". Drag 10 m: green to 6 m, then **yellow**. Drag 25 m: yellow to 18 m, then **red**. The drop is never refused.
+- [ ] **Whole-round budget:** declare Walking. Move 4 m and release; at the next activation (pass 2) drag 4 m more: the ruler is green to 6 m **total** (2 m left) and yellow after — the 4 m already moved counts. The first move's history is still there (not cleared by the turn change).
+- [ ] While declared **Walking**, release a move that ends past 6 m: a dialog "Switch to running?" appears. **Leave it** keeps Walking and nothing else happens; repeat past 6 m next move: it does not nag again this round. Accepting switches the sheet to Running (+4 on tests).
+- [ ] Declared **Running**: moving 10 m offers nothing; moving 25 m offers nothing (red ruler only).
+- [ ] Nothing declared and you move: offered to declare Walking (within 6 m) or Running.
+- [ ] Next Combat Turn: the declaration is cleared (as before), the ruler restarts at 0 m, and the movement history is gone.
+- [ ] The Speed 20 vehicle token: ruler green to 20 m, yellow to 30 m, red beyond; label "Speed 20 · max 30". No declaration prompt for it.
+- [ ] GM turns the setting **off**, reload: the plain player-coloured Foundry ruler, no prompts or offers, and Foundry's own per-turn history clear is back.
+- [ ] Out of combat (or before Begin Encounter) the ruler is the plain one.

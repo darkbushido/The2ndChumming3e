@@ -229,6 +229,26 @@ a wounded character standing up rolls Willpower (2) and is offered the clear. `d
 to or from `dual` charges Simple; perceiving is +2 on weapon, driving and non-magic skill tests, never spells, none
 with `system.dualNatured`.
 
+#### The walk/run ruler  · *SR3 p.108, p.132* — TODO 429
+The maintainer's model: movement is **declared once per Combat Turn** (`system.movementMode`, cleared by `_endOfTurnReset`)
+and its distance is a **budget for the whole round**, shared across a token's activations; running still modifies every
+test in every pass (`Movement.testMod`). `data/move-budget.mjs` is the arithmetic (`rates`, `band`, `colour`, `remaining`,
+`offer`, `needsPrompt`); `SR3EMoveRuler.js` is the Foundry side:
+- **Ruler**: `SR3ETokenRuler` (`CONFIG.Token.rulerClass`, a `TokenRuler` subclass) colours segments, grid squares and
+  waypoint dots by `waypoint.measurement.distance` — already cumulative **including the token's movement history**.
+  **green** ≤ walking rate (Quickness), **yellow** ≤ running rate (Quickness x the race's modifier), **red** beyond. The label
+  gains "walk n · run n". A vehicle token: green ≤ Speed, yellow ≤ 1.5 x Speed (p.132), red beyond; no declaration.
+- ⚠ **History is the budget.** Core clears every token's history at each combatant's turn start
+  (`_clearMovementHistoryOnStartTurn`); `SR3ECombat` overrides it to keep it while the setting is on and clears it in
+  `_endOfTurnReset` with the rest of the Combat Turn upkeep.
+- **Offers, never forced**: after a move (`moveToken`, the mover's own client) a declared walker past the walking rate is
+  offered running; nothing-declared/stationary movers are offered a declaration; the first activation of a Combat Turn
+  prompts the token's `deciderFor` user (Skip is final for the turn; in-memory, resets on reload). Declare also from a
+  **combat tracker row** select and a **Token HUD** button, both guarded against double insertion, owners only.
+- **Never blocks a move** (no `preMoveToken`). GM world setting `moveRuler` (default on) turns it all off.
+- Not modelled: a Sprint's phase Quickness boost, off-road halving of a vehicle's Speed, the per-pass share (p.108: "divided
+  evenly between Initiative Passes") — the whole-round total is the maintainer's design.
+
 #### Movement on every test, Athletics (Running), Interception  · *SR3 p.108* — TODO 390
 SR3 p.108: walking is **+1** (+2 on rough ground), running **+4** (+6 on difficult ground) *"to any tests attempted while
 running"*. The melee table (SR3 p.123) prints no movement row, so this general rule is what applies there. `Movement.testMod`

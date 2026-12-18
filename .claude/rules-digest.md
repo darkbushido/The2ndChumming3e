@@ -14,7 +14,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` 98c7c28e7c68
-- `initiative-and-vehicles.md` e263d8497bc2
+- `initiative-and-vehicles.md` 0dc241e92089
 - `karma-and-economy.md` 411c81784f88
 - `magic.md` 03030b292158
 - `matrix.md` ee7347a2db5b
@@ -88,6 +88,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **💥 Collision — a person, a vehicle or a barrier — TODO 189** — SR3 p.142-148, SR3 p.148, SR3 p.124, SR3 p.143, SR3 p.147, SR3 p.142 — scripts/SR3ECollision.js, scripts/data/collisions.mjs
 - **Off-road — TODO 227 (scripts/data/off-road.mjs)** — SR3 p.130-131 — scripts/data/off-road.mjs
 - **Movement, position and perception — TODO 373** — SR3 p.106-108, SR3 p.172 — data/movement.mjs, data/astral-perception.mjs
+- **The walk/run ruler — TODO 429** — SR3 p.108, SR3 p.132 — data/move-budget.mjs, SR3EMoveRuler.js
 - **Movement on every test, Athletics (Running), Interception — TODO 390** — SR3 p.108, SR3 p.123
 - **The rigger's Control Pool — TODO 373** — SR3 p.44, SR3 p.149
 

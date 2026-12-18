@@ -562,7 +562,20 @@ export class SR3ECombat extends Combat {
     }
   }
 
+  /**
+   * TODO 429: movement is a budget for the whole Combat Turn, shared across a token's activations. Core clears EVERY
+   * token's movement history each time any combatant's turn starts; keeping it lets the ruler add the round's distance.
+   * `_endOfTurnReset` clears it with the rest of the Combat Turn upkeep. With the walk/run ruler off, core's behaviour stands.
+   * @override
+   */
+  async _clearMovementHistoryOnStartTurn(combatant, context) {
+    if (globalThis.game?.sr3e?.SR3EMoveRuler?.enabled) return;
+    return super._clearMovementHistoryOnStartTurn(combatant, context);
+  }
+
   async _endOfTurnReset() {
+    // A new Combat Turn: the round's movement budget starts over (TODO 429).
+    await this.clearMovementHistories?.();
     for (const c of this.combatants.contents) {
       const actor = c.actor;
       if (!actor) continue;

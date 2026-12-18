@@ -9963,4 +9963,66 @@ export const MUTANTS = [
     source: { file: 'scripts/sr3e.js', to: "if (!game.user.isGM) return _denyBtn(btn, 'Only the GM delivers the shock of a spent weapon.');", from: "if (false) return _denyBtn(btn, 'Only the GM delivers the shock of a spent weapon.');" },
     was: 'any player could deliver a spent glove\'s shock anyway (TODO 239)',
   },
+
+  /* ── TODO 429 — the walk/run ruler (SR3 p.108, p.132) ── */
+  {
+    id: 'ruler-walk-boundary-exclusive', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'band',
+    was: 'the walking rate itself coloured yellow (< instead of <=): a character who moved exactly their Quickness was shown as running',
+    impl: (d, r) => (d <= 0 ? 'none' : d < r.walk ? 'walk' : d <= r.run ? 'run' : 'over'),
+  },
+  {
+    id: 'ruler-run-boundary-exclusive', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'band',
+    was: 'the running rate itself coloured red',
+    impl: (d, r) => (d <= 0 ? 'none' : d <= r.walk ? 'walk' : d < r.run ? 'run' : 'over'),
+  },
+  {
+    id: 'ruler-never-red', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'band',
+    was: 'a move past the running rate staying yellow — the ruler never warned',
+    impl: (d, r) => (d <= 0 ? 'none' : d <= r.walk ? 'walk' : 'run'),
+  },
+  {
+    id: 'ruler-vehicle-no-overspeed', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'rates',
+    was: 'a vehicle given no 1.5 x Speed margin (p.132), so any overspeed was red',
+    impl: ({ vehicle = false, speed = 0 } = {}) => (vehicle ? { walk: speed, run: speed, vehicle: true } : { walk: 0, run: 0, vehicle: false }),
+  },
+  {
+    id: 'ruler-round-budget-per-activation', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'remaining',
+    was: 'the budget counted as if nothing had been moved yet — the round\'s earlier activations forgotten (the maintainer: the budget is for the whole round)',
+    impl: (_moved, r) => ({ walk: r.walk, run: r.run }),
+  },
+  {
+    id: 'ruler-switch-offered-to-runner', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'offer',
+    was: 'a character already running offered "switch to running" on every move',
+    impl: (mode, d, r) => (d > r.walk ? { to: 'run', why: 'x' } : null),
+  },
+  {
+    id: 'ruler-switch-not-offered-to-walker', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'offer',
+    was: 'a declared walker who passed the walking rate never offered running',
+    impl: () => null,
+  },
+  {
+    id: 'ruler-vehicle-asked-to-declare', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'needsPrompt',
+    was: 'a vehicle prompted for a walk/run declaration at its activation',
+    impl: (mode, { asked = false } = {}) => !asked && !(mode ?? ''),
+  },
+  {
+    id: 'ruler-prompt-repeats', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'needsPrompt',
+    was: 'a skipped prompt asked again at every activation',
+    impl: (mode, { vehicle = false } = {}) => !vehicle && !(mode ?? ''),
+  },
+  {
+    id: 'ruler-history-cleared-each-activation', suite: 'move-budget',
+    source: { file: 'scripts/documents/SR3ECombat.js', to: "if (globalThis.game?.sr3e?.SR3EMoveRuler?.enabled) return;", from: "if (false) return;" },
+    was: 'core\'s per-turn movement-history clear kept: the ruler forgot the distance moved in an earlier activation of the same round',
+  },
+  {
+    id: 'ruler-switch-applied-without-asking', suite: 'move-budget',
+    source: { file: 'scripts/SR3EMoveRuler.js', to: "if (yes) await actor.update({ 'system.movementMode': offer.to });", from: "await actor.update({ 'system.movementMode': offer.to });" },
+    was: 'the walker\'s declaration switched to running even when the player declined (never automatic)',
+  },
+  {
+    id: 'ruler-prompt-to-everyone', suite: 'move-budget',
+    source: { file: 'scripts/SR3EMoveRuler.js', to: "if (game.sr3e.SR3EQuery.deciderFor(actor) !== game.user.id) return;", from: "" },
+    was: 'every client opened the first-activation prompt for every token',
+  },
 ];
