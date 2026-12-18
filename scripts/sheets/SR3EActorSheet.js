@@ -41,6 +41,7 @@ import { ItemMods } from '../data/item-mods.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
 import { ModFor } from '../data/mod-for.mjs';
 import { SR3EItemMods } from '../SR3EItemMods.js';
+import { Gunsmithing } from '../data/gunsmithing.mjs';
 import { ModRemoval } from '../data/mod-removal.mjs';
 import { WeaponDamage } from '../data/weapon-damage.mjs';
 import { ModMarkings } from '../data/mod-markings.mjs';
@@ -676,7 +677,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const lines = rows.map(r => `${r.mount ? `<em>${esc(r.mount)}</em> · ` : ''}${esc(r.name)}${r.changes ? ` — ${esc(r.changes)}` : ''}`);
     const eff = ItemMods.effective(item);
     const total = Object.keys(eff).map(t => esc(ItemMods.describe(t, eff[t]))).join('<br>');
-    return `<strong>Installed mods</strong><br>${lines.join('<br>')}${total ? `<hr>${total}` : ''}<br><small>Open ${esc(item.name)} to change them.</small>`;
+    // A gun's FCU (CC p.80, TODO 360): what the mods use, what is left, in amber when over.
+    const fcu = item.type === 'firearm' ? Gunsmithing.gunFcu(item.toObject?.() ?? item) : null;
+    const fcuLine = fcu && fcu.base !== null ? `<br>FCU ${fcu.used} used · ${fcu.left} left of ${fcu.base}${Gunsmithing.fcuOverrun(fcu.base, fcu.used) ? ' ⚠ over' : ''}` : '';
+    return `<strong>Installed mods</strong><br>${lines.join('<br>')}${total ? `<hr>${total}` : ''}${fcuLine}<br><small>Open ${esc(item.name)} to change them.</small>`;
   }
 
   async _onDrop(event) {

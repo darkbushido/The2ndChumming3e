@@ -10472,7 +10472,7 @@ customisation is an installed mod with a DP price and an FCU cost.
 the frames table checked on the rendered page). `scripts/data/gunsmithing.mjs` holds every frame (p.75), design option (pp.74-78) and
 which frames take it (pp.76-77; the Sport Rifle row's caps are blurry — flagged), every modification (pp.80-84); design cost DPV × 5
 (p.78), customisation DP × 8 (p.80), FCU/mount budget as warnings (p.80), install hours, parts search (pp.79-80). Tests
-`tests/gunsmithing.test.mjs`, five mutants. Availability and Street Index of a design are the GM's (p.78). The rest is [#360](TODO.md#360).
+`tests/gunsmithing.test.mjs`, five mutants. Availability and Street Index of a design are the GM's (p.78). The rest is [#360](#360).
 
 ## 280. ✅ 21 shipped firearms carry RC 0 where the book prints their integral accessories' RC — **found 2026-10-27** · fixed `d00a2cb0`
 
@@ -11569,6 +11569,30 @@ technological sight sees plain only, ultrasound / astral perception / a Thermose
 mode (10 m); Blind Fire is offered in the ranged window for an invisible target (+8, +4 through ultrasound, none for astral or
 technological sight). TESTING §179. Maintainer questions in the worker's report: does Improved Invisibility fool ultrasound
 (M&M p.18 says no); is Blind Fire the melee rule too.
+
+## 360. ✅ Gunsmithing in play — designer, sheet and FCU (remainder of [#279](#279)) — **filed 2026-12-07** · `67725bcc`
+
+**Group:** ✨ Features & UI · **Systems:** gear, ranged
+
+`Gunsmithing` (`scripts/data/gunsmithing.mjs`) is rules only. Open: (1) a "design from a frame" path in the web weapon designer that
+builds an item (design options, built-in mods, DPV × 5); (2) the gun's sheet shows FCU used/left and warns per `ItemMods` install (a
+stock gun's FCU is not printed — the maintainer's call: map its category to a frame, or a field); (3) installing a mod with no listed
+item prices DP × 8 and offers the install test (B/R skill vs TN, base ÷ successes, contact rates); (4) replace the gas-vent figures in
+`ModRemoval.PERMANENT` with `MODIFICATIONS`; (5) the internal smartgun's DP (frame DPV / ×1.5) vs #276's price; (6) the CC p.78 worked
+example (585 DP → 2,925¥) as a fixture — the current test builds its own 585 DP gun. Check: Sawed-Off weight "+1" and Shock/Hip
+Pads' weights as printed (p.83).
+
+**Done (2026-12-17, branch worker; live checks are TESTING §199):** (1) the web weapon designer's **🛠 Design from a frame** —
+`GearDesign.normaliseFrame` / `assembleFrame`, `Gunsmithing.buildItem` (options built into the figures, mods installed as `integral`,
+DPV × 5), the link/import path unchanged. (2) The gun's sheet and the actor chip show FCU used / left; a stock gun's base is the new
+`system.fcu` field, else its category's frame (`FRAME_OF_CATEGORY`); each install warns (`Gunsmithing.installWarnings`).
+(3) An unlisted mod prices DP × 8 on install and offers the install test (two skills = two tests). (4) `ModRemoval.PERMANENT` reads
+`MODIFICATIONS.gasVent`. (5) The internal smartgun: a stock gun keeps #276's gun-price rule (SR3 p.281, ruled Q10); CC's frame-DPV
+figure is the design price (the install path never overrides it). (6) The CC p.78 Thunderer is a fixture (475 DP, then 585 DP,
+2,925¥, RC 3). Checked against the page images: Sawed-Off weight **+1 is as printed** (CC p.83); shock 2.5 kg / hip 2 kg.
+⚠ **Rules finding:** the code warned when FCU used *equalled* the base, but the book's own Thunderer "used up all 2.5" — now only
+*over* the base warns. The Thunderer's last FCU step (improved ammo capacity) is not reproducible from the printed per-round rule
+(the book's arithmetic); the fixture pins DP, price, RC, power, weight and the 475-DP stage's FCU.
 
 ## 363. The Sling Shot is thrown away when fired (provisional number) — **found in TODO 342** ✅ `2a27e960`
 

@@ -31,6 +31,7 @@ import { ArmorMods } from '../data/armor-mods.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { SR3EItemMods } from '../SR3EItemMods.js';
 import { ModRemoval } from '../data/mod-removal.mjs';
+import { Gunsmithing } from '../data/gunsmithing.mjs';
 import { WeaponDamage } from '../data/weapon-damage.mjs';
 import { VehicleMods } from '../data/vehicle-mods.mjs';
 import { ShockCharges } from '../data/shock-charges.mjs';
@@ -328,9 +329,25 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
       ${body}
       ${summary ? `<div class="sr-mods-summary">From mods and built in: ${summary}</div>` : ''}
       ${item.type === 'armor' ? this._armorWithMods(item) : ''}
+      ${item.type === 'firearm' ? this._gunFcu(item) : ''}
       ${CyberCapacity.kind(item) ? this._capacityLine(item) : ''}
       ${edit ? '<p class="sr-mod-hint">Drop a mod here to install it. One accessory per weapon mount (SR3 p.280) — you are warned, never stopped.</p>' : ''}
     </div>`;
+  }
+
+  /**
+   * A gun's FCU — used and left of the base (CC pp.74, 80; TODO 360) — and a warning when the mods take more than it has. The
+   * base is the gun's own Base FCU field, else its category's frame; the sheet says which, and asks when neither is known.
+   */
+  _gunFcu(item) {
+    const esc = v => foundry.utils.escapeHTML(String(v ?? ''));
+    if (!ItemMods.installed(item).length && Gunsmithing.gunFcu(item).base === null) return '';
+    const f = Gunsmithing.gunFcu(item.toObject());
+    if (f.base === null) return '<p class="sr-mod-hint">FCU: this gun\'s category has no frame twin — type its Base FCU above to count the space its mods take (CC p.80).</p>';
+    const over = Gunsmithing.fcuOverrun(f.base, f.used);
+    return `<div class="sr-mods-summary" data-tooltip="Firearm Construction Units (CC p.80): the mods in the gun use ${f.used}; its base is ${f.base} (from ${esc(f.source)}). A (r) mod uses FCU only when built in. Integral mods are the gun as printed.">FCU ${f.used} used · ${f.left} left of ${f.base}</div>
+      ${over ? `<p class="sr-mod-warn">⚠ The mods use ${f.used} FCU of ${f.base} — over what the gun has (CC p.80: take something out, or the GM's call).</p>` : ''}
+      ${f.unknown.length ? `<p class="sr-mod-hint">Not counted (no FCU on file): ${f.unknown.map(esc).join(', ')}.</p>` : ''}`;
   }
 
   /**
@@ -975,6 +992,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._f('Mode', 'mode', s.mode, 'text', 'placeholder="SA/BF/FA"')}
           ${this._f('Damage', 'damage', s.damage, 'text', 'placeholder="9M"')}
           ${this._f('Recoil Comp', 'recoilMod', s.recoilMod ?? 0, 'number', 'min="0" max="20" title="Recoil compensation from gas vents, bipods, shock pads etc. mounted on this weapon"')}
+          ${this._f('Base FCU', 'fcu', s.fcu ?? '', 'number', 'min="0" step="0.25" title="Firearm Construction Units — the gun\'s internal space (CC p.74). Blank: read from the gun\'s category frame (CC p.75). A stock gun\'s FCU is not printed, so type it if the frame is not its twin."')}
           ${this._f('Recoil Comp (integral)', 'recoilModIntegral', s.recoilModIntegral ?? '', 'number', 'min="0" max="20" title="The RC printed in parentheses: the total when every integral accessory (folding or detachable stock, tripod) is in use, SR3 p.276. Blank if the weapon has none."')}
           ${this._f('Range Override', 'rangeOverride', s.rangeOverride ?? '', 'text', 'placeholder="5/15/30/50" title="Short/Medium/Long/Extreme max range in metres. Leave blank to use the category default."')}
           ${this._f('Weight (kg)', 'weight', s.weight, 'number', 'min="0" step="0.1"')}

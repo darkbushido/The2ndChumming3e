@@ -18,6 +18,7 @@
  *     claimed: { cost: 1250 } }
  */
 import { ItemMods } from './item-mods.mjs';
+import { Gunsmithing, FRAMES, DESIGN_OPTIONS, MODIFICATIONS, AMMO_LOADINGS } from './gunsmithing.mjs';
 import { ModRatings } from './mod-ratings.mjs';
 import { WeaponAccessories } from './weapon-accessories.mjs';
 import { VehicleDesign, CLASSES } from './vehicle-design.mjs';
@@ -93,6 +94,11 @@ export const GearDesign = {
     design.name = String(raw.name ?? '').replace(/[<>]/g, '').slice(0, LIMITS.name).trim();
     if (raw.base && !GearDesign.parseRef(raw.base)) warnings.push('The base weapon reference is malformed.');
     design.base = GearDesign.parseRef(raw.base) ? raw.base : '';
+    // A gun DESIGNED from a frame (CC pp.74-78, TODO 360): choices only — frame, options, mods — priced by `Gunsmithing`.
+    if (design.kind === 'weapon' && raw.frame) {
+      const f = GearDesign.normaliseFrame(raw.frame, warnings);
+      if (f) { design.frame = f; design.base = ''; }
+    }
     const list = (key, cap, shape) => {
       const src = Array.isArray(raw[key]) ? raw[key] : [];
       if (src.length > cap) warnings.push(`${src.length} ${key} — only the first ${cap} are read.`);
@@ -111,6 +117,49 @@ export const GearDesign = {
     const claimed = raw.claimed && typeof raw.claimed === 'object' ? raw.claimed : {};
     design.claimed = Object.fromEntries(['cost', 'rc', 'dp', 'conceal'].filter(k => Number.isFinite(Number(claimed[k]))).map(k => [k, Number(claimed[k])]));
     return { design, warnings };
+  },
+
+  /**
+   * A frame design's choices (`{ frame, options, mods }`), cleaned: a frame the table knows, options and modifications by
+   * key with clamped levels/rounds, a choice only from the table's own. Typed figures are never read — `Gunsmithing`
+   * recomputes everything. Null when the frame is unknown.
+   */
+  normaliseFrame(raw, warnings = []) {
+    const r = raw && typeof raw === 'object' ? raw : {};
+    if (!FRAMES[r.frame]) { warnings.push(`Unknown frame "${String(r.frame ?? '').slice(0, 30)}" — the frame design is ignored.`); return null; }
+    const out = { frame: r.frame, options: [], mods: [] };
+    const modes = new Set(['SS', 'SA', 'BF', 'FA']);
+    for (const o of (Array.isArray(r.options) ? r.options : []).slice(0, LIMITS.options)) {
+      if (!DESIGN_OPTIONS[o?.key]) { warnings.push(`Unknown design option "${String(o?.key ?? '').slice(0, 30)}" — skipped.`); continue; }
+      const e = { key: o.key };
+      if (o.level != null) e.level = clampInt(o.level, 1, 60);
+      if (o.key === 'ammoLoading') e.choice = AMMO_LOADINGS[o.choice] ? o.choice : 'clip';
+      if (o.key === 'firingMode') { const m = String(o.choice ?? '').split('/').filter(x => modes.has(x)); e.choice = m.length ? m.join('/') : FRAMES[r.frame].modes.join('/'); }
+      out.options.push(e);
+    }
+    for (const m of (Array.isArray(r.mods) ? r.mods : []).slice(0, LIMITS.mods)) {
+      const def = MODIFICATIONS[m?.key];
+      if (!def) { warnings.push(`Unknown modification "${String(m?.key ?? '').slice(0, 30)}" — skipped.`); continue; }
+      const e = { key: m.key };
+      if (def.choices) e.choice = Object.hasOwn(def.choices, m.choice) ? m.choice : Object.keys(def.choices)[0];
+      if (def.dpPerRound) e.rounds = clampInt(m.rounds ?? 0, 0, 200);
+      if (m.permanent === false) e.permanent = false;
+      out.mods.push(e);
+    }
+    return out;
+  },
+
+  /**
+   * A gun designed from a frame as the same `{ weapon, ammo, warnings, unknown, totals }` `assemble` returns — so the page,
+   * the preview and the importer need no second path. DPV × 5 (CC p.78); its mods are built in (`Gunsmithing.buildItem`).
+   */
+  assembleFrame(design, { newId = defaultId } = {}) {
+    const built = Gunsmithing.buildItem({ ...design.frame, name: design.name }, { newId });
+    const weapon = built.item;
+    const totals = { cost: built.nuyen, dp: built.dpv, rc: built.rc, conceal: built.conceal, fcu: built.fcu,
+      smartgun: !!weapon?.system?.smartgun, laserSight: !!weapon?.system?.laserSight,
+      mounts: weapon ? ItemMods.mountsInUse(ItemMods.installed(weapon)) : {} };
+    return { weapon, ammo: [], warnings: [...new Set(built.warnings)], unknown: [], totals };
   },
 
   /** A deck design's choices, clamped (MDF p.13: MPCP up to 14 is plenty; over a limit is DeckDesign's warning, not a cut). */
@@ -352,6 +401,7 @@ export const GearDesign = {
    * `newId` makes an installed mod's `_id`.
    */
   async assemble(design, lookup, { newId = defaultId } = {}) {
+    if (design.frame?.frame) return GearDesign.assembleFrame(design, { newId });
     const warnings = [], unknown = [];
     const get = async ref => {
       const data = await lookup(ref);

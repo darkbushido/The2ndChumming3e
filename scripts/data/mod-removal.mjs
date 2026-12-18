@@ -18,11 +18,12 @@
  *     work charges nothing. The card states the cost; nothing is deducted (offer, never apply).
  */
 import { ModRatings } from './mod-ratings.mjs';
-import { DESIGN_OPTIONS, CUSTOM_MARKUP } from './gunsmithing.mjs';
+import { DESIGN_OPTIONS, MODIFICATIONS, CUSTOM_MARKUP } from './gunsmithing.mjs';
 
 /** Mods that cannot simply be taken off: `kind|name` → the test. */
 export const PERMANENT = {
-  'weapon|Gas Vent': { tn: 5, baseHours: 24, page: 'SR3 p.281; CC p.81' },
+  // The test is the gas vent's own table row (CC p.81, TODO 360) — one source with the install test, not a copy of its figures.
+  'weapon|Gas Vent': { tn: MODIFICATIONS.gasVent.tn, baseHours: MODIFICATIONS.gasVent.baseHours, page: 'SR3 p.281; CC p.81' },
 };
 
 /**

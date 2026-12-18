@@ -149,10 +149,10 @@ export const MODIFICATIONS = {
   smartgunInternal:  M('Smartgun (Internal)',      [E, W], 5, 24, 'none', 'shop', 0.5, -0.5, 0, { dpFromFrame: { standard: 1, sl2: 1.5 }, choices: { standard: {}, sl2: {} } }),
   voiceActivation:   M('Voice Activation',         [E],    6, 24, 'none', 'shop', 0.1, -0.25, 50),
   biometricSafety:   M('Biometric Safety',         [W],    6, 24, 'none', 'shop', 0.1, -0.25, 450),
-  bipod:             M('Bipod',                    [W],    3, 8,  'under', 'kit', 2, 0, 80, { rc: 2, notFrames: ['smg'] }),
+  bipod:             M('Bipod',                    [W],    3, 8,  'under', 'kit', 2, 0, 80, { rc: 2, pod: true, notFrames: ['smg'] }),
   extendedClip:      M('Extended Clip',            [W],    3, 8,  'none', 'shop', 0, 0, 0, { dpPerRound: 2, maxRounds: 50 }),
   foregrip:          M('Foregrip',                 [W],    3, 36, 'under', 'kit', 0.5, 0, 50, { rc: 1 }),
-  fullAuto:          M('Full-Auto',                [W],    9, 72, 'none', 'kit', 0, -1, 120, { r: true }),
+  fullAuto:          M('Full-Auto',                [W],    9, 72, 'none', 'kit', 0, -1, 120, { r: true, notInDesign: true }),
   imagingSystems:    M('Imaging Systems',          [E],    4, 24, 'top|under', 'kit', 0.25, -0.25, 0, { r: true,
     choices: { flashlight: C(25), gunCam: C(400), lowLight: C(300), mag1: C(100), mag2: C(160), mag3: C(240), thermo: C(300) } }),
   laserSight:        M('Laser Sight',              [E],    4, 24, 'top|under', 'kit', 0.25, -0.25, 0, { r: true, choices: { low: C(100), high: C(280) } }),
@@ -161,14 +161,15 @@ export const MODIFICATIONS = {
   rangeFinder:       M('Range Finder',             [E],    4, 24, 'top|under', 'kit', 0.1, -0.25, 30, { r: true }),
   removeSafety:      M('Remove Safety',            [W],    5, 18, 'none', 'kit', 0, 0, 30),
   removeTrigger:     M('Remove Trigger',           [E],    5, 24, 'none', 'shop', 0, -0.5, 50, { r: true }),
-  // weight +1 as printed on the page (the gun gets heavier by the table's figure); recheck sign against the PDF
-  sawedOff:          M('Sawed-Off Shotgun Barrel', [W],    3, 2,  'barrel', 'kit|shop', 1, 0, 8, { onlyFrames: ['shotgun'] }),
+  // Weight +1 is AS PRINTED (CC p.83, checked against the rendered page, TODO 360) — the book says +1 though cutting a barrel
+  // down plainly lightens a gun; kept as printed, the GM edits it. Power -1, Concealability +2; a kit adds +1 to every TN.
+  sawedOff:          M('Sawed-Off Shotgun Barrel', [W],    3, 2,  'barrel', 'kit|shop', 1, 0, 8, { onlyFrames: ['shotgun'], notInDesign: true, power: -1, conceal: 2, kitTnPenalty: 1 }),
   shockHipPads:      M('Shock/Hip Pads',           [W],    3, 2,  'none', 'kit', 2.5, 0, 40, { rc: 1, choices: { shock: C(40, 2.5), hip: C(40, 2) } }),
   silencer:          M('Silencer',                 [W],    4, 24, 'barrel', 'kit', 0.2, -0.25, 100, { r: true }),
   smartgunExternal:  M('Smartgun (External)',      [E],    4, 2,  'top|under', 'kit', 1, -0.25, 0, { r: true, choices: { standard: C(120, 1), sl2: C(160, 0.75) } }),
   soundSuppressor:   M('Sound Suppressor',         [W],    4, 24, 'barrel', 'kit', 0.5, -0.25, 150, { r: true }),
   stocks:            M('Stocks',                   [W],    4, 36, 'none', 'kit', 0.5, 0, 40, { rc: 1, notFrames: ['sportRifle', 'assaultRifle', 'sniperRifle', 'shotgun'] }),
-  tripod:            M('Tripod',                   [W],    3, 12, 'under', 'kit', 8, 0, 120, { rc: 6, onlyFrames: ['lmg', 'mmg', 'hmg', 'assaultCannon'] }),
+  tripod:            M('Tripod',                   [W],    3, 12, 'under', 'kit', 8, 0, 120, { rc: 6, pod: true, onlyFrames: ['lmg', 'mmg', 'hmg', 'assaultCannon'] }),
   ultrasoundSight:   M('Ultrasound Sight',         [E],    4, 24, 'top|under', 'kit', 0.25, -0.25, 260, { r: true }),
   underbarrelWeapon: M('Underbarrel Weapon',       [W],    4, 24, 'under', 'kit', 0, -0.25, 0, { r: true,
     choices: { bayonet: C(10, 0.75), grapple: C(100, 2), gl: C(360, 2), flamer: C(240, 0) } }),
@@ -295,9 +296,14 @@ export const Gunsmithing = {
     return Gunsmithing.dpOf(mod, { ...ctx, choice }) * CUSTOM_MARKUP;
   },
 
-  /** FCU at or over the base: the mod cannot be made (CC p.80) — a warning here, never a refusal. */
+  /**
+   * More FCU used than the base has: the modification cannot be made (CC p.80) — a warning here, never a refusal. ⚠ Using
+   * exactly ALL of it is allowed: the book's own worked example (CC p.78) "used up all 2.5 of his FCU" on the Thunderer and
+   * goes on to add a foregrip and shock pads. (TODO 360 — until then this warned at "equal to the base".) The page's "equal
+   * to (or higher than, in some cases)" is about adding something that NEEDS FCU when none is left, which is `used > base`.
+   */
   fcuOverrun(base, used) {
-    return used >= base;
+    return r2(used) > r2(base);
   },
 
   /** Hours the install takes: base ÷ successes, to a tenth (CC p.79); the base when it failed. */
@@ -322,13 +328,13 @@ export const Gunsmithing = {
     const frameKey = design?.frame;
     const frame = FRAMES[frameKey];
     const warnings = [];
-    if (!frame) return { dpv: 0, nuyen: 0, fcu: { base: 0, used: 0, left: 0 }, weight: 0, conceal: null, power: 0, warnings: [`Unknown frame "${frameKey}".`] };
+    if (!frame) return { dpv: 0, nuyen: 0, fcu: { base: 0, used: 0, left: 0 }, weight: 0, conceal: null, power: 0, rc: 0, warnings: [`Unknown frame "${frameKey}".`] };
     const options = design.options ?? [];
     const mods = design.mods ?? [];
     const keys = new Set(options.map(o => o.key));
     const modKeys = new Set(mods.map(asKey));
 
-    let dp = frame.dpv, weight = frame.weight, power = frame.power;
+    let dp = frame.dpv, weight = frame.weight, power = frame.power, rc = 0;
     let conceal = frame.conceal;
     let gain = frame.fcu, used = 0;
     const take = f => { if (f > 0) gain += f; else used -= f; };
@@ -338,7 +344,7 @@ export const Gunsmithing = {
       const ok = Gunsmithing.optionAllowed(frameKey, o.key, o.key === 'improvedAmmoCapacity' ? 1 : lvl, o.choice);
       if (ok.warn) warnings.push(ok.warn);
       const e = Gunsmithing.optionEffect(frameKey, o);
-      dp += e.dp; weight += e.weight; power += e.power;
+      dp += e.dp; weight += e.weight; power += e.power; rc += o.key === 'recoilCompensation' ? Math.max(1, Math.trunc(num(lvl))) : num(DESIGN_OPTIONS[o.key]?.rc);   // 1 point per level, CC p.77
       if (conceal != null) conceal += e.conceal;
       take(e.fcu);
       const opt = DESIGN_OPTIONS[o.key];
@@ -378,6 +384,8 @@ export const Gunsmithing = {
       dp += Gunsmithing.dpOf(m, { frame: frameKey });
       take(Gunsmithing.fcuOf(m, { permanent }));
       weight += num(choiceOf(def, m.choice)?.weight ?? def.weight);
+      if (!def.pod) rc += num(def.rc);   // a bipod or tripod counts only when set up — the GM's TN window
+      if (def.notInDesign) warnings.push(`${def.name} cannot be built into a design — it is made after (CC p.78).`);
       if (def.onlyFrames && !def.onlyFrames.includes(frameKey)) warnings.push(`${def.name} is not for the ${frame.name} (CC pp.80-84).`);
       if (def.notFrames?.includes(frameKey)) warnings.push(`${def.name} cannot go on the ${frame.name}.`);
       if (def.maxRounds && num(m.rounds) > def.maxRounds) warnings.push(`${def.name} is over its ${def.maxRounds}-round maximum.`);
@@ -397,7 +405,7 @@ export const Gunsmithing = {
     if (has('rangeFinder') && has('imagingSystems')) warnings.push('A range finder cannot go with an imaging system.');
 
     // FCU: used must stay BELOW base (CC p.80)
-    if (Gunsmithing.fcuOverrun(gain, used)) warnings.push(`FCU used (${r2(used)}) is at or over the base FCU (${r2(gain)}): the modification cannot be made (CC p.80).`);
+    if (Gunsmithing.fcuOverrun(gain, used)) warnings.push(`FCU used (${r2(used)}) is over the base FCU (${r2(gain)}): the modification cannot be made (CC p.80).`);
 
     dp = Math.round(dp);
     return {
@@ -407,7 +415,162 @@ export const Gunsmithing = {
       weight: r2(weight),
       conceal,
       power,
+      rc,
       warnings,
     };
   },
+
+  /* ── A stock gun and its FCU · TODO 360 ───────────────────────────────────────────────────────────────── */
+
+  /** The frame a firearm category stands for (CC p.75) — null when no frame is its twin (a medium pistol, a carbine). */
+  frameOfCategory(category) {
+    return FRAME_OF_CATEGORY[String(category ?? '')] ?? null;
+  },
+
+  /**
+   * A mod by its item name ("Silencer (Weapon)", "Gas Vent III", "Laser Sight") as `{ key, choice }`, or null. Names are the
+   * book's (CC pp.80-84, SR3 p.280); a level or choice is read from the name's roman numeral / words. A name the table does
+   * not know is simply not counted — the GM's FCU is their own to edit.
+   */
+  modOfName(name) {
+    const n = String(name ?? '').replace(/\s*\[\d+\]\s*$/, '').replace(/\s*\((?:Weapon|Armor|Cyberlimb|Vehicle)\)\s*$/i, '').trim().toLowerCase();
+    if (!n) return null;
+    for (const [re, key, pick] of NAME_RULES) {
+      const m = re.exec(n);
+      if (m) return { key, ...(pick ? { choice: pick(m, n) } : {}) };
+    }
+    const hit = Object.entries(MODIFICATIONS).find(([, d]) => d.name.toLowerCase() === n);
+    return hit ? { key: hit[0] } : null;
+  },
+
+  /**
+   * The gun's FCU bookkeeping: `{ base, used, left, rows, source, unknown }`. `base` is the gun's own `system.fcu` when set,
+   * else its category's frame (CC p.75) — null when neither (the sheet then asks for it). Each installed mod is read by name
+   * (`modOfName`) or by `flags.The2ndChumming3e.gunsmith`; a "(r)" mod counts only when `flags…gunsmith.permanent` (built in
+   * rather than bolted on, CC pp.80-84). An integral mod is the gun as printed (already in its figures) and is skipped.
+   */
+  gunFcu(gun) {
+    const own = Number(gun?.system?.fcu);
+    const frame = FRAMES[Gunsmithing.frameOfCategory(gun?.system?.category)];
+    const base = Number.isFinite(own) && own > 0 ? own : (frame?.fcu ?? null);
+    const rows = [], unknown = [];
+    let used = 0;
+    for (const m of gun?.system?.installed ?? []) {
+      if (m?.flags?.The2ndChumming3e?.integral === true) continue;
+      const tag = m?.flags?.The2ndChumming3e?.gunsmith;
+      const ref = tag?.key ? { key: tag.key, choice: tag.choice } : Gunsmithing.modOfName(m?.name);
+      if (!ref) { unknown.push(m?.name ?? '?'); continue; }
+      const fcu = Gunsmithing.fcuOf(ref, { permanent: tag?.permanent === true });
+      used -= Math.min(0, fcu);
+      rows.push({ id: m?._id ?? null, name: m?.name ?? '?', fcu });
+    }
+    used = r2(used);
+    return { base, used, left: base === null ? null : r2(base - used), rows, unknown, source: Number.isFinite(own) && own > 0 ? 'gun' : frame ? `the ${frame.name} frame` : '' };
+  },
+
+  /** Warnings for installing `mod` (item data) into `gun` — FCU left, the frame's mounts and lists; never a refusal. */
+  installWarnings(gun, mod) {
+    const ref = mod?.flags?.The2ndChumming3e?.gunsmith?.key ? mod.flags.The2ndChumming3e.gunsmith : Gunsmithing.modOfName(mod?.name);
+    if (!ref) return [];
+    const def = MODIFICATIONS[ref.key];
+    const out = [];
+    const f = Gunsmithing.gunFcu(gun);
+    const cost = -Math.min(0, Gunsmithing.fcuOf(ref, { permanent: ref.permanent === true }));
+    if (f.base !== null && cost > 0 && Gunsmithing.fcuOverrun(f.base, f.used + cost)) {
+      out.push(`${def.name} needs ${r2(cost)} FCU; ${gun?.name ?? 'the gun'} has ${r2(f.left)} left of ${r2(f.base)} (CC p.80: there must be enough FCU, or something comes off).`);
+    }
+    const frameKey = Gunsmithing.frameOfCategory(gun?.system?.category);
+    if (frameKey && def.onlyFrames && !def.onlyFrames.includes(frameKey)) out.push(`${def.name} is not for the ${FRAMES[frameKey].name} (CC pp.80-84).`);
+    if (frameKey && def.notFrames?.includes(frameKey)) out.push(`${def.name} cannot go on the ${FRAMES[frameKey].name} (CC pp.80-84).`);
+    if (def.kitTnPenalty) out.push(`${def.name}: if a kit was used instead of a shop, +${def.kitTnPenalty} to every target number with the gun (CC p.83).`);
+    return out;
+  },
+
+  /**
+   * What putting `mod` into a stock gun costs when the item has NO price of its own — the unlisted modification: DP × 8, no
+   * Street Index (CC p.80; a listed accessory uses its own price, CC p.79). Null when the mod is priced or unknown.
+   * `{ nuyen, dp, def, ref }`.
+   */
+  unlistedPrice(gun, mod) {
+    if (num(mod?.system?.cost) > 0) return null;
+    const ref = mod?.flags?.The2ndChumming3e?.gunsmith?.key ? mod.flags.The2ndChumming3e.gunsmith : Gunsmithing.modOfName(mod?.name);
+    if (!ref) return null;
+    const frameKey = Gunsmithing.frameOfCategory(gun?.system?.category) ?? 'smg';
+    const dp = Gunsmithing.dpOf(ref, { choice: ref.choice, frame: frameKey, rounds: ref.rounds });
+    return { nuyen: dp * CUSTOM_MARKUP, dp, def: MODIFICATIONS[ref.key], ref };
+  },
+
+  /**
+   * The install test for a mod: `{ skills, tn, baseHours, shop }` from the table (CC p.79). `shop` is the parts-search side.
+   * The B/R skill: "(Weapon) B/R" resolves to the gun's own (`ModRemoval.skillFor`, the caller passes it as `weaponSkill`);
+   * two skills listed means two tests (CC p.80) — both are returned.
+   */
+  installTest(mod, weaponSkill = '') {
+    const ref = mod?.flags?.The2ndChumming3e?.gunsmith?.key ? mod.flags.The2ndChumming3e.gunsmith : Gunsmithing.modOfName(mod?.name);
+    const def = ref && MODIFICATIONS[ref.key];
+    if (!def) return null;
+    return { key: ref.key, name: def.name, skills: def.skills.map(k => (k === 'Weapon B/R' ? (weaponSkill || 'Weapon B/R') : `${k} B/R`.replace(' B/R B/R', ' B/R'))),
+      tn: def.tn, baseHours: def.baseHours, tools: def.tools };
+  },
+
+  /**
+   * The design as the item a gun is made of: `{ system, installed[], name }` plain data (no Foundry). Options are built into
+   * the figures (power, mode, concealability, weight, RC, ammo); each design modification becomes an installed entry flagged
+   * `integral` (shown, never counted — the figures already include it) and `gunsmith` (its key, for FCU). Price is DPV × 5
+   * (CC p.78); Availability and Street Index are the GM's (CC p.78), so they are left blank.
+   */
+  buildItem(design, { newId } = {}) {
+    const r = Gunsmithing.designCost(design);
+    const frame = FRAMES[design?.frame];
+    if (!frame) return { item: null, ...r };
+    const modeOpt = (design.options ?? []).find(o => o.key === 'firingMode');
+    const loadOpt = (design.options ?? []).find(o => o.key === 'ammoLoading');
+    const modes = modeOpt?.choice ? modeList(modeOpt.choice) : frame.modes;
+    const load = loadOpt?.choice ?? LOAD_OF[frame.load];
+    const loadCode = { belt: 'belt', break: 'b', clip: 'c', cylinder: 'cy', magazine: 'm' }[load] ?? 'c';
+    const extra = num((design.options ?? []).find(o => o.key === 'improvedAmmoCapacity')?.level);
+    const cap = load === 'break' ? 1 : (frame.ammo === 0 ? 0 : (loadOpt && load !== LOAD_OF[frame.load] && load !== 'belt' ? 4 : frame.ammo)) + extra;
+    const mods = design.mods ?? [];
+    const has = k => mods.some(m => asKey(m) === k);
+    const installed = mods.map((m, i) => {
+      const def = modOf(m);
+      const ch = choiceOf(def, m.choice);
+      const mount = { barrel: 'Barrel', under: 'Under', 'top|under': 'Top/Under' }[def?.mount] ?? '';
+      return { _id: newId ? newId() : `gs${i}`, name: `${def?.name ?? asKey(m)}${ch && m.choice ? ` (${m.choice})` : ''} (Weapon)`, type: 'gear', img: 'icons/svg/item-bag.svg',
+        system: { modFor: 'weapon', mount, weight: num(ch?.weight ?? def?.weight), cost: Gunsmithing.dpOf(m, { frame: design.frame }) * DESIGN_MARKUP, rating: null, bookPage: 'cc.80', modifiers: [] },
+        flags: { The2ndChumming3e: { integral: true, gunsmith: { key: asKey(m), ...(m.choice ? { choice: m.choice } : {}), ...(m.rounds ? { rounds: m.rounds } : {}), permanent: m.permanent ?? true } } } };
+    });
+    const item = {
+      name: design.name || `Custom ${frame.name}`, type: 'firearm', img: 'icons/svg/item-bag.svg',
+      system: { category: Object.entries(FRAME_OF_CATEGORY).find(([, k]) => k === design.frame)?.[0] ?? '',
+        damage: `${r.power}${frame.stun ? 'S' : frame.damage}`, mode: modes.join('/'), concealability: r.conceal == null ? '' : String(r.conceal),
+        ammunition: `${cap}(${loadCode})`, weight: r.weight, cost: r.nuyen, availability: '', streetIndex: '', legality: '',
+        recoilMod: r.rc, smartgun: has('smartgunInternal') || has('smartgunExternal'), laserSight: has('laserSight'),
+        fcu: r.fcu.base, installed, bookPage: 'cc.78',
+        notes: `Designed from the ${frame.name} frame: ${r.dpv} DPV × ${DESIGN_MARKUP} (CC p.78). Availability and Street Index are the GM's.` },
+    };
+    return { item, ...r };
+  },
 };
+
+/** A firearm category code → its frame (CC p.75); only the clear twins. */
+export const FRAME_OF_CATEGORY = {
+  HOPist: 'holdOut', LPist: 'lightPistol', MaPist: 'machinePistol', HPist: 'heavyPistol', VHP: 'heavyPistol', SMG: 'smg', ShtG: 'shotgun',
+  Tasr: 'taser', SptR: 'sportRifle', AsRf: 'assaultRifle', Snip: 'sniperRifle', LMG: 'lmg', MMG: 'mmg', HMG: 'hmg', ACan: 'assaultCannon',
+};
+const ROMAN = { i: 'II', ii: 'II', iii: 'III', iv: 'IV', 2: 'II', 3: 'III', 4: 'IV' };
+/** Item name → mod: `[regex on the lower-cased name, key, choice picker]`. */
+const NAME_RULES = [
+  [/^gas vent\s*(iv|iii|ii|[2-4])?\b/, 'gasVent', m => ROMAN[m[1]] ?? 'II'],
+  [/^laser sight/, 'laserSight', (m, n) => (/high/.test(n) ? 'high' : 'low')],
+  [/^smartgun.*internal|^smartlink.*internal|^internal smart/, 'smartgunInternal', (m, n) => (/(?:2|ii)\b/.test(n) ? 'sl2' : 'standard')],
+  [/^smartgun.*external|^smartlink.*external|^external smart/, 'smartgunExternal', (m, n) => (/(?:2|ii)\b/.test(n) ? 'sl2' : 'standard')],
+  [/^sound suppress/, 'soundSuppressor', null],
+  [/^silencer/, 'silencer', null],
+  [/^bipod/, 'bipod', null], [/^tripod/, 'tripod', null],
+  [/^fore\s*grip/, 'foregrip', null],
+  [/^shock (?:pads?|\/hip)|^hip pad/, 'shockHipPads', (m, n) => (/hip/.test(n) ? 'hip' : 'shock')],
+  [/^range\s*finder/, 'rangeFinder', null],
+  [/^ultrasound/, 'ultrasoundSight', null],
+  [/^stock/, 'stocks', null],
+];
