@@ -24,7 +24,7 @@ export async function run(t) {
   t.ok('charging goes through actor.update with a ledgerReason', /'system\.nuyen'[^]*?ledgerReason/.test(win));
   t.ok('the card buttons are the GM\'s', /\.sr3e-deck-create-btn[^]*?if \(!game\.user\.isGM\) return _denyBtn/.test(main));
   t.ok('…behind the one-shot guard', /_checkBtn\(btn, mid, key, 0\)[^]*?_claimBtn\(btn, mid, key, 0\)/.test(main));
-  t.ok('registered on game.sr3e', /SR3EVehicleDesigner, SR3EDeckDesigner,/.test(main));
+  t.ok('registered on game.sr3e', /game\.sr3e = \{[^}]*\bSR3EDeckDesigner\b/.test(main));
   t.ok('Actors directory header buttons, guarded against re-render', /querySelector\('\.sr3e-design-deck-btn'\)\) return/.test(main));
   t.ok('a managed macro', /'scripts\/macros\/deck-designer\.js'/.test(main));
   t.ok('the Matrix tab opens both, prefilled with this actor',

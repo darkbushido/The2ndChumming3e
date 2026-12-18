@@ -72,6 +72,6 @@ export async function run(t) {
   t.ok('the TN field is editable (GM override)', /id="pc-tn" type="number"/.test(dlg));
   t.ok('it decides nothing — no document writes', !/\.update\(|createEmbeddedDocuments/.test(dlg));
   t.ok('FOLLOW_UPS.perception is registered', /perception:\s*\['SR3EPerception', 'rolled'\]/.test(read('scripts/documents/SR3EActor.js')));
-  t.ok('SR3EPerception on game.sr3e', /SR3EHealing, SR3EPerception,/.test(read('scripts/sr3e.js')));
+  t.ok('SR3EPerception on game.sr3e', /game\.sr3e = \{[^}]*\bSR3EPerception\b/.test(read('scripts/sr3e.js')));
   t.ok('Concealment reads the same success table', /perceptionLine\(successes\) \{ return Perception\.successLine/.test(read('scripts/SR3EConcealment.js')));
 }

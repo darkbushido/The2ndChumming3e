@@ -66,7 +66,7 @@ export async function run(t) {
   t.ok('the Magic tab offers the tests window', /data-sr-init="tests"/.test(block) && /SR3EInitiationTests\.open\(actor\)/.test(block));
   t.ok('every test rolls through rollThen, so explosions are clicks', /rollThen\(actor, pool, head\.tn/.test(ui) && !/_rollWave/.test(ui));
   t.ok('the follow-up and the class are registered',
-    /initiationTest:\s*\['SR3EInitiationTests', 'rolled'\]/.test(actor) && /SR3EInitiation, SR3EInitiationTests,/.test(main));
+    /initiationTest:\s*\['SR3EInitiationTests', 'rolled'\]/.test(actor) && /game\.sr3e = \{[^}]*\bSR3EInitiationTests\b/.test(main));
   t.ok('the window wires through the render option', /render: \(_e, d\)/.test(ui) && !/renderDialogV2/.test(ui));
   t.ok('a result writes nothing by itself', !/\.update\(/.test(ui.slice(ui.indexOf('async rolled('), ui.indexOf('async record('))));
   t.ok('the card buttons are gated to the owner and claimed once',

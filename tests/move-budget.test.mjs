@@ -100,7 +100,7 @@ export async function run(t) {
   t.ok('the dialog never blocks a move (no preMoveToken)', !/preMoveToken/.test(ruler) && !/preMoveToken/.test(main));
   t.ok('the dialog uses DialogV2.wait, never the old Dialog', /DialogV2\.wait/.test(ruler) && !/new Dialog\(/.test(ruler));
   t.ok('sr3e.js registers it, and the hooks', /SR3EMoveRuler\.register\(\)/.test(main) && /Hooks\.on\('moveToken'/.test(main) && /SR3EMoveRuler\.decorateTracker\(el\)/.test(main) && /SR3EMoveRuler\.decorateHUD\(/.test(main));
-  t.ok('…and exposes it on game.sr3e (SR3ECombat reads the setting there)', /SR3EStatusEffects, SR3EMoveRuler,/.test(main));
+  t.ok('…and exposes it on game.sr3e (SR3ECombat reads the setting there)', /game\.sr3e = \{[^}]*\bSR3EMoveRuler\b/.test(main));
   t.ok('the combat keeps the round\'s movement history instead of core\'s per-turn clear', /_clearMovementHistoryOnStartTurn\(combatant, context\)[^]{0,160}SR3EMoveRuler\?\.enabled\) return/.test(combat));
   t.ok('…and clears it with the Combat Turn upkeep', /_endOfTurnReset\(\) \{[^]{0,200}clearMovementHistories/.test(combat));
 }
