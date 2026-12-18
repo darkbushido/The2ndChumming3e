@@ -33,6 +33,7 @@ import { SR3EItemMods } from '../SR3EItemMods.js';
 import { ModRemoval } from '../data/mod-removal.mjs';
 import { WeaponDamage } from '../data/weapon-damage.mjs';
 import { VehicleMods } from '../data/vehicle-mods.mjs';
+import { ShockCharges } from '../data/shock-charges.mjs';
 import { keepValueOption } from '../data/select-keep.mjs';
 
 /** Where a spell's fetish or exclusive limit was taken · SR3 p.180 (TODO 223). Blank = the spell has no such limit. */
@@ -59,6 +60,8 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
       skillChange:        SR3EItemSheet._onSkillChange,
       pickFromCompendium: SR3EItemSheet._onPickFromCompendium,
       buyAmmo:            SR3EItemSheet._onBuyAmmo,
+      shockRecharge:      SR3EItemSheet._onShockRecharge,
+      shockRefill:        SR3EItemSheet._onShockRefill,
     }
   };
 
@@ -699,6 +702,40 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
     return '<button type="button" class="btn-compendium-pick" data-action="buyAmmo" title="Buy ammunition this weapon loads">🛒 Buy ammo</button>';
   }
 
+  /**
+   * A shock weapon's charges (TODO 239): the capacity, what is left, the recharge time, and the buttons. The Shock Glove (8, an hour) and the
+   * Shock Hand (12) are counted by name; set a capacity to count any other. A blank "left" is full. The GM can always edit these.
+   */
+  _shockChargeFields(s) {
+    const item = this.document;
+    const now = game.time?.worldTime ?? 0;
+    const st = ShockCharges.state(item, now);
+    if (!st.tracked && !s.shock) return '';
+    const buttons = this.isEditable && st.tracked ? `
+          <div class="form-field">
+            <button type="button" class="btn-compendium-pick" data-action="shockRecharge" title="${ShockCharges.rechargeSeconds(item) ? `Starts the ${ShockCharges.duration(ShockCharges.rechargeSeconds(item))} recharge — empty until the world clock reaches it` : 'Full again at once (the book gives no recharge time)'}">⚡ Recharge</button>
+            <button type="button" class="btn-compendium-pick" data-action="shockRefill" title="GM override: full now, whatever the clock says">Refill now</button>
+          </div>` : '';
+    return `
+          ${this._f('Charges (capacity)', 'chargeMax', s.chargeMax || '', 'number', `min="0" step="1" placeholder="${st.max || 0}" title="How many hits a charge lasts. Blank = by name: Shock Glove 8 (SR3 p.276), Shock Hand 12 (M&M p.42). 0 and not a glove or hand = not counted."`)}
+          ${this._f('Charges left', 'chargesLeft', s.chargesLeft ?? '', 'number', `min="0" step="1" placeholder="${st.max || ''}" title="Blank = full. A card offers to spend one when a charged weapon hits."`)}
+          ${this._f('Recharge (minutes)', 'rechargeMinutes', s.rechargeMinutes || '', 'number', 'min="0" step="1" placeholder="0" title="Blank = by name: the Shock Glove an hour (SR3 p.276). The Shock Hand\'s book prints no time."')}
+          ${st.tracked ? `<p class="sr-mod-price" style="grid-column:1/-1">⚡ ${foundry.utils.escapeHTML(st.line)}</p>` : ''}
+          ${buttons}`;
+  }
+
+  static async _onShockRecharge(ev) {
+    ev?.preventDefault?.();
+    const item = this.document;
+    const { update } = ShockCharges.recharge(item, game.time?.worldTime ?? 0);
+    await item.update(update);
+  }
+
+  static async _onShockRefill(ev) {
+    ev?.preventDefault?.();
+    await this.document.update(ShockCharges.refill());
+  }
+
   static async _onBuyAmmo(ev) {
     ev?.preventDefault?.();
     const actor = this.item.actor;
@@ -831,6 +868,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._bookPageField(s)}
           ${this._check('Legal', 'legal', s.legal)}
           ${this._check('Shock weapon (p.124-125; a hit stuns the target)', 'shock', s.shock)}
+          ${this._shockChargeFields(s)}
         </div>
         ${this._description(s.description)}
         ${this._notes(s.notes)}`;

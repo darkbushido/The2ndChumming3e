@@ -9,7 +9,7 @@ nav_order: 15
 # Vehicle Modifications
 {: .no_toc }
 
-Vehicle Modifications in the system's compendium packs. 122 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
+Vehicle Modifications in the system's compendium packs. 123 entries, generated from the packs; the Book column is the book and printed page each one comes from, using the abbreviations on [Sources](../../sources/). A summary is the system's own paraphrase; a blank one has not been written yet.
 
 | Name | Rating | CF | Load | Install | Time | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -134,4 +134,5 @@ Vehicle Modifications in the system's compendium packs. 122 entries, generated f
 | VAUBAN Vehicle A.T. (Vehicle) | 1 | Upgrade | 0 | Sensor +1 | 0/0 | 1/? | 80,000¥ | France p.141 | From the France sourcebook, which is not in the maintainer's library — description not checked. |
 | Valkyrie Module (Vehicle) |  | 15 | 500kg | Vehicle Shop, Electronics Shop | 5 days/Vehicle B/R(5) Electronics B/R(5) | 10/2weeks | 1,000,000¥ | R3 p.155 | A one-patient teleoperated medical module (rigger adaptation, remote control, uplink and Pilot 5 included). |
 | Vehicle Armor (Vehicle) | 1 | 0 | Body^2*5kg | Vehicle Facility | 8 hrs/Vehicle B/R(1) | 6/12days | 1,250¥ | R3 p.131 | +1 Armor a level; every 6 points added worsen Handling by 1. |
+| Vehicle Gyro-Stabilization (Vehicle) | 1 | 1 | 25kg | Vehicle Kit | 24 hrs/Vehicle B/R(4) | 8/72hrs | 1,000¥ | R3 p.142 | Gyros for weapons on fixed mounts and turrets: each level takes 1 off the combined recoil and movement modifiers (movement only on a vehicle with mechanical legs). |
 | White-Light (Vehicle) |  | 0 |  | Vehicle Shop | 24 hrs/Vehicle B/R(4) | 4/96hrs | 600¥ | R3 p.154 | A white spotlight to 600 m. |

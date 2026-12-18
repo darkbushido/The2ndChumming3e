@@ -3,7 +3,7 @@ const e = (book, does, sys = '') => ({ book, does, sys });
 
 export const CORE_EFFECTS = {
   'melee|Monofilament Whip': e('SR3 p.275', 'Does 10S whatever the wielder\'s Strength, Reach 2. Impact armour counts half against it and barriers double. A bad miss calls for a TN 6 Whip Test; failing it, the wielder resists 10S himself.', 'By hand: the Whip Test on a bad miss.'),
-  'melee|Shock Glove': e('SR3 pp.275-276, p.124', 'The fist drops to (STR−1)M Stun and each hit adds an extra 7S Stun; 8 discharges, then an hour to recharge. Halves Impact armour against the shock.', 'Automated: the extra 7S Stun posts its own Resist button, and a hit stuns the target. By hand: counting discharges.'),
+  'melee|Shock Glove': e('SR3 pp.275-276, p.124', 'The fist drops to (STR−1)M Stun and each hit adds an extra 7S Stun; 8 discharges, then an hour to recharge. Halves Impact armour against the shock.', 'Automated: the extra 7S Stun posts its own Resist button, and a hit stuns the target. Charges: a charged glove delivers the extra and the card offers to spend one; a spent glove delivers none (the GM can deliver it anyway) and takes an hour to recharge.'),
   'melee|Stun Baton': e('SR3 pp.275-276, p.124', 'A riot stick doing 6S Stun; a hit also stuns the target for turns equal to Power less half Impact armour and Body/Will successes, with +2 to its target numbers while stunned.', 'Automated: the stun on a hit.'),
   'melee|Forearm Snap Blades': e('SR3 p.275', 'A three-blade cyberspur in a forearm sheath, extended and retracted at will.'),
   'melee|Combat Axe Thrusting Point': e('SR3 p.275', 'A spring-loaded point hidden in the axe haft: (STR+2)L, Concealability 12.'),
@@ -17,7 +17,7 @@ export const CORE_EFFECTS = {
   'melee|Oral Gun': e('M&M p.17', 'A hold-out pistol built into the mouth: 4 shots, Oral Gun skill.'),
   'melee|Oral Slasher': e('M&M p.17', 'An extending bladed baton in the tongue with 1 m reach, used with Oral Strike; it can hurt the user like a monofilament whip.'),
   'melee|Retract. Climbing Claws': e('M&M p.31', 'Retractable claws: −2 to Climbing and Clinging tests, and a (STR−1)L attack.'),
-  'melee|Shock Hand': e('M&M pp.42-43', 'Palm or knuckle pads doing 8S Stun; they recharge after 12 uses.', 'Automated: a hit stuns the target. By hand: counting uses.'),
+  'melee|Shock Hand': e('M&M pp.42-43', 'Palm or knuckle pads doing 8S Stun; they recharge after 12 uses.', 'Automated: a hit stuns the target. Charges: it holds 12 uses; the card offers to spend one on a hit and warns when it is spent.'),
   'melee|Venom Sack': e('M&M pp.42-43', 'A 2-dose reservoir that coats a cyber blade or dart; one dose a hit, refilled with Biotech (6). It has no damage of its own.', 'By hand: the toxin.'),
   'melee|Fangs': e('M&M pp.42-43', 'Implanted fangs for biting; −1 Reach, and an extendable version hides better.'),
   'melee|Horn Implants': e('M&M pp.42-43', 'Implanted horns for butting; −1 Reach, and a retractable version hides better.'),

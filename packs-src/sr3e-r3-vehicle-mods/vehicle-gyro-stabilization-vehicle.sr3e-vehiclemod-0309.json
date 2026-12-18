@@ -1,0 +1,28 @@
+{
+  "_key": "!items!sr3e-vehiclemod-0309",
+  "doc": {
+    "_id": "sr3e-vehiclemod-0309",
+    "name": "Vehicle Gyro-Stabilization (Vehicle)",
+    "type": "vehiclemod",
+    "img": "systems/The2ndChumming3e/styles/textures/vehicles-default.webp",
+    "system": {
+      "cost": 1000,
+      "availability": "8/72hrs",
+      "streetIndex": "1.5",
+      "installEquipment": "Vehicle Kit",
+      "installTime": "24 hrs/Vehicle B/R(4)",
+      "cfCost": "1",
+      "load": "25kg",
+      "bookPage": "r3.142",
+      "description": "<div class=\"sr3e-mod-note\"><p><strong>At the table</strong> (R3R p.142): Gyros for weapons on fixed mounts and turrets: each level takes 1 off the combined recoil and movement modifiers (movement only on a vehicle with mechanical legs). Total over Body costs +1 Handling a point; at most Body × 2 levels; not with a gunnery recoil adjuster.</p><p><strong>In this system:</strong> Automated: on a vehicle its level comes off a fixed-mount or turret weapon's recoil in the fire dialog, +1 Handling for each point of the total over Body, and warnings for Body × 2 and a recoil adjuster beside it. By hand: the movement half for a walker.</p></div>",
+      "rating": 1,
+      "modFor": "vehicle",
+      "legality": "Legal",
+      "designCost": "15 per level",
+      "designCf": "1",
+      "designLoad": "Rating 1: 25, 2: 26, 3: 27, 4: 28, 5: 29, 6: 30, 7: 31, 8: 32, 9: 33, 10: 34, 11: 35, 12: 36"
+    },
+    "effects": []
+  },
+  "embedded": {}
+}

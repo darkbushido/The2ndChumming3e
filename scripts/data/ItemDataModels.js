@@ -50,6 +50,13 @@ export class MeleeData extends foundry.abstract.TypeDataModel {
       // A shock weapon — a stun baton, the Shock Glove (SR3 p.124-125): a hit stuns the target for Power − half
       // Impact − the Body/Willpower Test's successes Combat Turns. Read through ShockStun.isShock.
       shock:          new BooleanField({ initial: false }),
+      // Charges of a shock weapon (TODO 239, SR3 p.276, M&M p.42) — read through ShockCharges (scripts/data/shock-charges.mjs).
+      // `chargeMax` 0 = by name (the Shock Glove 8, the Shock Hand 12); `chargesLeft` null = full; `rechargeAt` = world time, in
+      // seconds, when a started recharge is done (0 = none); `rechargeMinutes` 0 = by name (the glove's hour).
+      chargeMax:       new NumberField({ integer: true, initial: 0, min: 0 }),
+      chargesLeft:     new NumberField({ integer: true, nullable: true, initial: null, min: 0 }),
+      rechargeAt:      new NumberField({ initial: 0, min: 0 }),
+      rechargeMinutes: new NumberField({ integer: true, initial: 0, min: 0 }),
       weight:         new NumberField({ initial: 0, min: 0 }),
       availability:   new StringField({ initial: '' }),
       legality:       new StringField({ initial: '' }),   // as printed: "Legal", "6P-V", "As Weapon" · SR3 p.273 (2026-10-25)

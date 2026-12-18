@@ -274,6 +274,10 @@ SR3 p.117 — SHOTGUN SPREAD EXAMPLE, choke 3  (each # row is 1 m of width; it w
   BF and FA also stage the damage code (`fireModeDamage`). The rounds go on the vehicle's `roundsFiredThisPhase`.
 - **Mount** (SR3 p.151; R3 pp.136-140 for the mount kinds, `VehicleMounts.recoilFor`): a fixed mount or turret halves the recoil, rounded down,
   BEFORE compensation, and cancels the heavy double; a pintle gives RC 2, a ring RC 6.
+- **Vehicle gyro-stabilization** (R3 p.142, TODO 368): a rated vehicle mod, **Vehicle Gyro-Stabilization (Vehicle)** (rating 1-12; parts cost 1,000¥ a level,
+  Load rating + 24 kg, 15 design points a level, CF 1). `VehicleMods` (`kind: 'gyro'`) adds **+1 Handling per point of the total over Body**, on-road and
+  off-road, and warns past Body x 2 and beside a Gunnery Recoil Adjuster (`Gyro.vehicle`, `scripts/data/gyro.mjs`); the recoil half is the weapon's (below).
+  The movement half is only for a vehicle on mechanical legs: stated in the fire dialog, never applied.
 - **Gunnery Recoil Adjuster** (R3 p.137): each level −1 recoil, **fixed mounts and turrets only**; **vehicle gyro** (R3 p.142)
   likewise, read from a vehicle mod named `…gyro-stabilization…` by its `rating` (the Bike gear is not it). Both at once: warned,
   counted. The dialog's compensation box is editable.

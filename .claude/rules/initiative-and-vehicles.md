@@ -137,6 +137,10 @@ the GM via **`sr3e.action.charge`**.
   - ⚠ **Full rating on EACH of recoil and movement** (the maintainer's ruling, CC p.34). `gyroOnRecoil`
     in `rollWeapon`; the rating goes to the GM window as `gyroLeft`, where `gyroOffset` takes it off the
     ticked movement rows. Mutant `gyro-shared-allowance` guards against SR3 p.113's shared allowance.
+  - ⚠ **Which gyro** (TODO 368): `SR3EActor.gyroFor(actor, weapon)` → `Gyro.pick` (`scripts/data/gyro.mjs`): the worn harness **or** an installed
+    **Cyberarm Gyromount** (M&M p.36: rating 3, built into a cyberarm — loose counts for nothing — any weapon up to an LMG, so MMG/HMG/MinG/ACan/MisLn
+    are not held), **the higher, never the sum** (warned). The cyberarm gives the same full rating to recoil and to movement (the ruling above,
+    "works like a standard gyromount") but none of the harness's costs. The SR3 harness text is on **SR3 p.280**; the prices on p.282.
   - Costs: +1/+1 armour in `armorRatings`, +4 melee TN (`gyroMeleeTN`), half Combat Pool
     (`derived.combatPoolBeforeGyro` keeps the full figure).
 
