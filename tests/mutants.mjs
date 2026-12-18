@@ -196,6 +196,7 @@ const COLLISIONS = { module: '../scripts/data/collisions.mjs', klass: 'Collision
 const VTHREAT = { module: '../scripts/data/visible-threat.mjs', klass: 'VisibleThreat' };
 const CONCEAL = { module: '../scripts/data/concealment.mjs', klass: 'Concealment' };
 
+const EDGEFLAW = { module: '../scripts/data/edges-flaws.mjs', klass: 'EdgesFlaws' };
 const MPLACES = { module: '../scripts/data/magic-places.mjs', klass: 'MagicPlaces' };
 
 export const MUTANTS = [
@@ -10131,7 +10132,7 @@ export const MUTANTS = [
   },
   {
     id: 'comp-book-default-off', suite: 'companion-contacts',
-    source: { file: 'scripts/config.js', to: "edition: 'SR3', enabled: true, note: 'Rules only", from: "edition: 'SR3', enabled: false, note: 'Rules only" },
+    source: { file: 'scripts/config.js', to: "edition: 'SR3', enabled: true, note: 'Edges and Flaws", from: "edition: 'SR3', enabled: false, note: 'Edges and Flaws" },
     was: 'the Companion shipped switched off; the maintainer wants it on by default (TODO 431)',
   },
   {
@@ -10249,5 +10250,125 @@ export const MUTANTS = [
     id: 'ruler-colours-scene-units', suite: 'move-budget',
     source: { file: 'scripts/SR3EMoveRuler.js', to: "const total = toMetres(movement?.history?.distance ?? 0);", from: "const total = movement?.history?.distance ?? 0;" },
     was: 'the switch offer comparing scene units straight against metre rates',
+  },
+  /* ── Edges and Flaws · TODO 432 ─────────────────────────────────────────────── */
+  {
+    id: 'ef-buyoff-flat-ten', suite: 'edges-flaws', ...EDGEFLAW, method: 'buyOffCost',
+    was: 'a Flaw cost a flat 10 Good Karma; SRComp p.16 charges 10 per point of the Flaw',
+    impl: points => (Math.trunc(Number(points)) < 0 ? 10 : null),
+  },
+  {
+    id: 'ef-buyoff-edge-allowed', suite: 'edges-flaws', ...EDGEFLAW, method: 'buyOffCost',
+    was: 'an Edge could be bought off like a Flaw; only Flaws are eliminated (SRComp p.16)',
+    impl: points => Math.abs(Math.trunc(Number(points)) || 0) * 10,
+  },
+  {
+    id: 'ef-balance-counts-play', suite: 'edges-flaws', ...EDGEFLAW, method: 'balance',
+    was: 'a Flaw gained in play counted toward the character-creation balance (SRComp p.16 is about creation)',
+    impl: (rows, { mode = 'priority' } = {}) => {
+      const edges = rows.filter(r => r.points > 0).reduce((n, r) => n + r.points, 0), flaws = rows.filter(r => r.points < 0).reduce((n, r) => n + r.points, 0);
+      return { edges, flaws, net: edges + flaws, edgeCount: 0, flawCount: 0, buildPoints: -(edges + flaws), mode, warnings: [] };
+    },
+  },
+  {
+    id: 'ef-aptitude-while-defaulting', suite: 'edges-flaws', ...EDGEFLAW, method: 'scopeMatches',
+    was: 'Aptitude applied while defaulting to the skill; it is a talent in the skill itself (SRComp p.18)',
+    impl: (scope, row, ctx = {}) => (scope === 'skill' ? !!row.target && String(ctx.skill ?? '').toLowerCase().includes(String(row.target).toLowerCase())
+      : scope === 'all' ? true : scope === 'social' ? !!ctx.social : scope === 'perception' ? !!ctx.perception : scope === 'combat' ? !!ctx.combat : false),
+  },
+  {
+    id: 'ef-bad-reputation-uncapped', suite: 'edges-flaws', ...EDGEFLAW, method: 'tnValue',
+    was: 'Bad Reputation was +1 per point with no cap; SRComp p.25 stops at +4',
+    impl: (desc, row) => (desc.bySeverity ? (desc.bySeverity[row.severity] ?? 0) : desc.perPoint !== undefined ? desc.perPoint * Math.abs(row.points) : Number(desc.value) || 0),
+  },
+  {
+    id: 'ef-spike-resistance-per-point', suite: 'edges-flaws', ...EDGEFLAW, method: 'summarize', needsOriginal: 'summarizeOriginal',
+    was: 'Spike Resistance gave +1 Willpower per point; SRComp p.25 gives +1 per TWO points',
+    impl(rows) {
+      const s = this.summarizeOriginal(rows);
+      const sr = (rows ?? []).find(r => r.key === 'spike-resistance');
+      if (sr) s.willpowerResist = Math.abs(sr.points);
+      return s;
+    },
+  },
+  {
+    id: 'ef-will-to-live-not-added', suite: 'edges-flaws', ...EDGEFLAW, method: 'deathThreshold',
+    was: 'Will to Live did not move the death threshold (SRComp p.22)',
+    impl: body => Math.trunc(Number(body)) || 0,
+  },
+  {
+    id: 'ef-low-pain-uncapped', suite: 'edges-flaws', ...EDGEFLAW, method: 'bumpWoundMod',
+    was: 'Low Pain Tolerance pushed a Serious wound past Serious (the modifier tops out at +3, SR3 p.125)',
+    impl: (mod, summary) => (Math.trunc(Number(mod)) > 0 ? Math.trunc(Number(mod)) + (summary?.woundLevel ?? 0) : Math.trunc(Number(mod)) || 0),
+  },
+  {
+    id: 'ef-quick-healer-below-2', suite: 'edges-flaws', ...EDGEFLAW, method: 'healingTarget',
+    was: 'Quick Healer could take the Healing TN below 2 (SRComp p.16: target numbers never fall below 2)',
+    impl: (tn, summary) => (Math.trunc(Number(tn)) || 0) + (summary?.healingTN ?? 0),
+  },
+  {
+    id: 'ef-sensitive-system-single', suite: 'edges-flaws', ...EDGEFLAW, method: 'essenceLoss',
+    was: 'Sensitive System left the Essence cost of cyberware as it was; SRComp p.21 doubles it',
+    impl: cost => Math.round(Number(cost || 0) * 1000) / 1000,
+  },
+  {
+    id: 'ef-paraplegic-halves-twice', suite: 'edges-flaws', ...EDGEFLAW, method: 'combatPoolWith',
+    was: 'a Paraplegic in a gyro harness had the Combat Pool halved twice',
+    impl: (pool, summary) => (summary?.halveCombatPool ? Math.floor(Math.max(0, Math.trunc(Number(pool)) || 0) / 2) : Math.max(0, Math.trunc(Number(pool)) || 0)),
+  },
+  {
+    id: 'ef-focused-concentration-ignored', suite: 'edges-flaws', ...EDGEFLAW, method: 'sustainPerSpell',
+    was: 'Focused Concentration did not make sustaining +1 per spell (SRComp p.28)',
+    impl: () => 2,
+  },
+  {
+    id: 'ef-infirm-leaves-limit', suite: 'edges-flaws', ...EDGEFLAW, method: 'attributeLimits',
+    was: 'Infirm lowered the maximum but not the limit when it fell below it (SRComp p.20)',
+    impl: (attribute, baseLimit, summary) => {
+      const a = String(attribute).toLowerCase();
+      let limit = Math.trunc(baseLimit) + ((summary?.attributeLimits ?? []).includes(a) ? 1 : 0);
+      let max = Math.round(limit * 1.5);
+      if (['body', 'quickness', 'strength'].includes(a)) max -= summary?.attributeMax ?? 0;
+      return { limit, max, creationCeiling: limit + ((summary?.attributePoints ?? []).includes(a) ? 1 : 0), notes: [] };
+    },
+  },
+  {
+    id: 'ef-buyoff-refused-when-short', suite: 'edges-flaws', ...EDGEFLAW, method: 'buyOff',
+    was: 'buying a Flaw off with too little Karma was refused; the system warns, never refuses',
+    impl: ({ points, karma = 0 } = {}) => {
+      const cost = Math.trunc(points) < 0 ? Math.abs(Math.trunc(points)) * 10 : null;
+      return cost == null ? { ok: false, cost: null, short: false, warnings: ['Only a Flaw can be bought off.'] }
+        : { ok: Math.trunc(karma) >= cost, cost, short: Math.trunc(karma) < cost, warnings: ['x'] };
+    },
+  },
+  {
+    id: 'ef-ambidexterity-edge-ignored', suite: 'edges-flaws',
+    source: { file: 'scripts/data/two-weapon.mjs', to: 'Math.max(field, edge)', from: 'field' },
+    was: 'the Ambidexterity Edge was ignored by the two-weapon rules; only the sheet field counted (CC p.96)',
+  },
+  {
+    id: 'ef-hardening-edge-ignored', suite: 'edges-flaws',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "return (decker?.system?.orthodoxDeck?.hardening ?? 0) + (decker?.system?.derived?.edgeFlaw?.hardening ?? 0);", from: "return (decker?.system?.orthodoxDeck?.hardening ?? 0);" },
+    was: 'Natural Hardening was never added to the deck\'s Hardening (SRComp p.29)',
+  },
+  {
+    id: 'ef-buyoff-karma-not-spent', suite: 'edges-flaws',
+    source: { file: 'scripts/SR3EEdgesFlaws.js', to: "await actor.update({ 'system.karma': have - a.cost },", from: "await actor.update({ 'system.karma': have },"},
+    was: 'an approved buy-off removed the Flaw but never took the Good Karma (SRComp p.16)',
+  },
+  {
+    id: 'ef-buyoff-anyone-approves', suite: 'edges-flaws',
+    source: { file: 'scripts/sr3e.js', to: "['.sr-edgeflaw-btn', 'edgeflaw',", from: "['.sr-edgeflaw-btn-x', 'edgeflaw'," },
+    was: 'the buy-off approval button was not registered, so no one could approve it (TODO 432)',
+  },
+  {
+    id: 'ef-toughness-not-in-soak', suite: 'edges-flaws',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "if (efs && resistAttr === 'body' && efs.soakDice)", from: "if (false && efs.soakDice)" },
+    was: 'Toughness never reached the Damage Resistance pool (SRComp p.21)',
+  },
+  {
+    id: 'ef-roll-ignores-edges', suite: 'edges-flaws',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "+ geasMod + edgeMod)", from: "+ geasMod)" },
+    was: 'rollPool computed the Edge/Flaw target number but never added it',
   },
 ];

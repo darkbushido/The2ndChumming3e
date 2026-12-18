@@ -111,7 +111,7 @@ export class SR3ETarIC {
 
     const pit = OrthodoxTarIC.kind(ctx.icType) === 'pit';
     const deck = actorFrom(ctx.deckerActorId)?.system?.orthodoxDeck ?? {};
-    const test = OrthodoxTarIC.pitTest(ctx.icRating, deck.mccp, deck.hardening);
+    const test = OrthodoxTarIC.pitTest(ctx.icRating, deck.mccp, game.sr3e.SR3EActor.hardeningOf(actorFrom(ctx.deckerActorId)));
     await ChatMessage.create({
       content: `<div class="sr-roll-card">
         <div class="sr-roll-header">🕸 ${esc(ctx.icType)} — ${esc(ctx.programName)} crashes</div>

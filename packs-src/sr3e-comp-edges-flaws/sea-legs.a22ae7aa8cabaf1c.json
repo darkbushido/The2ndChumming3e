@@ -1,0 +1,34 @@
+{
+  "_key": "!items!a22ae7aa8cabaf1c",
+  "doc": {
+    "_id": "a22ae7aa8cabaf1c",
+    "name": "Sea Legs",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.24",
+      "key": "sea-legs",
+      "category": "mental",
+      "points": -2,
+      "options": [
+        -2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>After 24 hours on land he needs a Willpower (4) Test with 2 successes or he must return to a boat, +1 to all tests per failure; repeating every Intelligence hours. Only for characters who live on the water (pirates, smugglers). A Sea King shaman has it free (MitS). <em>· SRComp p.24</em></p>\n<p><strong>In this system.</strong> Sheet only: a timed Willpower test the GM runs.</p>"
+    }
+  },
+  "embedded": {}
+}

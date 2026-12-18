@@ -1,0 +1,34 @@
+{
+  "_key": "!items!31db85e723b4af23",
+  "doc": {
+    "_id": "31db85e723b4af23",
+    "name": "Common Sense",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.22",
+      "key": "common-sense",
+      "category": "mental",
+      "points": 2,
+      "options": [
+        2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>A sharp sense of practicality: the GM warns the player (\"you might want to reconsider that\") before the character does something foolish. <em>· SRComp p.22</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying: the GM speaks, no roll or modifier.</p>"
+    }
+  },
+  "embedded": {}
+}

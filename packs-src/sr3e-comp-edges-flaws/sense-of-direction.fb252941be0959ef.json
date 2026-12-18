@@ -1,0 +1,34 @@
+{
+  "_key": "!items!fb252941be0959ef",
+  "doc": {
+    "_id": "fb252941be0959ef",
+    "name": "Sense of Direction",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.24",
+      "key": "sense-of-direction",
+      "category": "mental",
+      "points": 1,
+      "options": [
+        1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Always knows where true north is and can retrace his path; it does not help when moved while unconscious or when he cannot sense his surroundings. <em>· SRComp p.24</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying: no roll.</p>"
+    }
+  },
+  "embedded": {}
+}

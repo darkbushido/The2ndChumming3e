@@ -1,0 +1,385 @@
+/**
+ * Edges and Flaws on a character · TODO 432, SRComp pp.15-31 (and Ambidexterity, CC p.96).
+ *
+ * The rules are `scripts/data/edges-flaws.mjs`; the markup is `edges-flaws-view.mjs`; this file is the Foundry side: the sheet's
+ * tab and its wiring, adding from the catalogue or a dropped compendium entry, buying a Flaw off with Good Karma through the
+ * Ledger, and the offers play makes (Hung Out to Dry, Bad Reputation, the insect Queen's Mental Flaws).
+ *
+ * ⚠ Warn, never refuse; offer, never apply. A Flaw the book hands out in play is OFFERED to the GM in a dialog and added only on
+ * Confirm; a player's buy-off is a request card the GM answers; every value stays editable on the item.
+ */
+import { EdgesFlaws } from './data/edges-flaws.mjs';
+import { EdgesFlawsView } from './data/edges-flaws-view.mjs';
+import { actorFrom, actorRef } from './data/actor-ref.mjs';
+
+const NS = 'The2ndChumming3e';
+const esc = s => foundry.utils.escapeHTML(String(s ?? ''));
+const payloadAttr = o => JSON.stringify(o).replace(/'/g, '&#39;');
+const say = (actor, html) => ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+  content: `<div class="sr-roll-card">${html}</div>` });
+
+export class SR3EEdgesFlaws {
+  /* ── What the rest of the system reads ─────────────────────────────────────────────────────────────────── */
+
+  /** The facts the book's price variants and restrictions turn on. */
+  static facts(actor) {
+    const sys = actor?.system ?? {};
+    const magic = sys.attributes?.magic?.base ?? sys.attributes?.magic?.value ?? 0;
+    return {
+      awakened: !!sys.magicType && magic > 0,
+      rigger: !!sys.derived?.vcrActive,
+      decker: [...(actor?.items ?? [])].some(i => i.type === 'cyberdeck'),
+      metatype: sys.metatype ?? '',
+    };
+  }
+
+  static rows(actor) { return EdgesFlaws.rows(actor?.items); }
+
+  /** The summary `prepareDerivedData` stores on `system.derived.edgeFlaw`, computed fresh when asked cold. */
+  static summary(actor) {
+    return actor?.system?.derived?.edgeFlaw ?? EdgesFlaws.summarize(SR3EEdgesFlaws.rows(actor));
+  }
+
+  /** A roll's context, from the options `rollSkill` and the other flows pass to `rollPool`. */
+  static contextOf(options = {}) {
+    return {
+      skill: options.edgeSkill ?? options.skillName ?? '', category: options.skillCategory ?? '', skillType: options.skillType ?? '',
+      defaulting: !!options.defaulting, perception: !!options.perceptionTest || !!options.isAssensingRoll,
+      combat: !!options.isWeaponRoll || !!options.isMelee || !!options.combatTest, social: !!options.socialTest, computer: !!options.computerTest,
+    };
+  }
+
+  /** The target-number change for one roll, and its note — called from `rollPool`. */
+  static tnFor(actor, options = {}) {
+    const rows = SR3EEdgesFlaws.rows(actor);
+    if (!rows.length) return { value: 0, note: '' };
+    const mod = EdgesFlaws.tnMod(rows, SR3EEdgesFlaws.contextOf(options));
+    return { value: mod.value, note: EdgesFlaws.tnNote(mod) };
+  }
+
+  /** 🎲 Cursed Karma (SRComp p.29): each Karma Pool point spent rolls 1D6; a 1 turns on him. Said on a card, never applied. */
+  static async cursedKarma(actor, points, reason = '') {
+    const k = Math.max(0, Math.trunc(Number(points) || 0));
+    if (!k) return null;
+    const roll = await new Roll(`${k}d6`).evaluate();
+    const faces = roll.dice[0]?.results?.map(r => r.result) ?? [];
+    const out = EdgesFlaws.cursedKarmaOutcome(faces);
+    await say(actor, `<div class="sr-roll-header">🎲 ${esc(actor.name)} — Cursed Karma</div>
+      <div class="sr-roll-result" style="color:var(${out.ones ? '--sr-red' : '--sr-green'})">${faces.join(', ')} — ${esc(out.line)}</div>
+      <div class="sr-roll-meta">${esc(reason)} (SRComp p.29)</div>`);
+    return out;
+  }
+
+  /* ── The tab ───────────────────────────────────────────────────────────────────────────────────────────── */
+
+  /** Attribute limit lines for the Edges and Infirm that change them. */
+  static limits(actor, summary) {
+    const SR3EActor = game.sr3e.SR3EActor;
+    const labels = { body: 'Body', quickness: 'Quickness', strength: 'Strength', charisma: 'Charisma', intelligence: 'Intelligence', willpower: 'Willpower' };
+    const keys = new Set([...(summary.attributeLimits ?? []), ...(summary.attributePoints ?? []), ...(summary.attributeMax ? ['body', 'quickness', 'strength'] : [])]);
+    return [...keys].filter(k => labels[k]).map(k => ({ label: labels[k], ...EdgesFlaws.attributeLimits(k, SR3EActor.racialLimit(actor.system.metatype, k), summary) }));
+  }
+
+  /** The tab's HTML — called by the actor sheet. */
+  static tabHtml(actor, { active = false } = {}) {
+    const rows = SR3EEdgesFlaws.rows(actor);
+    const mode = actor.system.edgeFlawMode === 'build' ? 'build' : 'priority';
+    const summary = EdgesFlaws.summarize(rows);
+    return EdgesFlawsView.tabHtml({
+      rows, mode, active, gm: game.user.isGM, editable: actor.isOwner,
+      balance: EdgesFlaws.balance(rows, { mode }),
+      checks: EdgesFlaws.checks(rows, SR3EEdgesFlaws.facts(actor)),
+      limits: SR3EEdgesFlaws.limits(actor, summary),
+    });
+  }
+
+  /* ── Adding ────────────────────────────────────────────────────────────────────────────────────────────── */
+
+  /** Create an Edge or Flaw on an actor from a catalogue entry. */
+  static async add(actor, entry, opts = {}) {
+    const data = EdgesFlaws.itemData(entry, { facts: SR3EEdgesFlaws.facts(actor), ...opts });
+    const [item] = await actor.createEmbeddedDocuments('Item', [data]);
+    return item;
+  }
+
+  /** The browse dialog: every entry in the default books, filterable. Resolves once the player picks (or null). */
+  static async browse(actor) {
+    const facts = SR3EEdgesFlaws.facts(actor);
+    const rowHtml = e => {
+      const price = EdgesFlaws.priceFor(e, facts);
+      const opts = e.options.map(o => `<option value="${o}"${o === price ? ' selected' : ''}>${o > 0 ? '+' : ''}${o}</option>`).join('');
+      return `<div class="sr-ef-pick" data-key="${e.key}" data-text="${esc(`${e.name} ${e.category} ${e.summary}`.toLowerCase())}" data-cat="${e.category}"
+          style="padding:3px 4px;border-bottom:1px solid var(--sr-border);cursor:pointer">
+        <label style="display:flex;gap:6px;align-items:flex-start"><input type="radio" name="sr-ef-pick" value="${e.key}"/>
+          <span style="flex:1"><strong>${esc(e.name)}</strong> <span style="font-size:10px;color:var(--sr-muted)">${esc(EdgesFlaws.CATEGORIES[e.category])} · ${e.book === 'cc' ? 'CC' : 'SRComp'} p.${e.page}${e.wired === 'wired' ? ' · ⚙' : ''}</span><br/>
+          <span style="font-size:11px;color:var(--sr-muted)">${esc(e.summary)}</span></span>
+          <select data-pts="${e.key}" style="width:54px">${opts}</select></label></div>`;
+    };
+    let result = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: '⚖ Add an Edge or Flaw', resizable: true },
+      position: { width: 640 },
+      content: `<div style="display:flex;gap:6px;margin-bottom:6px">
+          <input type="text" id="sr-ef-filter" placeholder="Filter…" style="flex:1"/>
+          <select id="sr-ef-cat"><option value="">All</option>${Object.entries(EdgesFlaws.CATEGORIES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div>
+        <div id="sr-ef-list" style="max-height:340px;overflow-y:auto">${EdgesFlaws.CATALOG.map(rowHtml).join('')}</div>
+        <label style="display:block;margin-top:6px;font-size:12px"><input type="checkbox" id="sr-ef-play"/> Gained in play (it does not count toward the character-creation balance, SRComp p.16)</label>
+        <label style="display:block;margin-top:2px;font-size:12px"><input type="checkbox" id="sr-ef-approved"${game.user.isGM ? ' checked' : ''}${game.user.isGM ? '' : ' disabled'}/> The GM has approved it</label>`,
+      buttons: [
+        { label: 'Add', action: 'add', default: true, callback: (_e, _b, dialog) => {
+          const root = dialog.element;
+          const key = root.querySelector('input[name="sr-ef-pick"]:checked')?.value;
+          if (!key) return;
+          result = { key, points: parseInt(root.querySelector(`select[data-pts="${key}"]`)?.value),
+            origin: root.querySelector('#sr-ef-play')?.checked ? 'play' : 'creation', gmApproved: !!root.querySelector('#sr-ef-approved')?.checked };
+        } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+      render: (_event, dialog) => {
+        const root = dialog.element;
+        const filter = () => {
+          const q = root.querySelector('#sr-ef-filter').value.trim().toLowerCase(), cat = root.querySelector('#sr-ef-cat').value;
+          root.querySelectorAll('.sr-ef-pick').forEach(el => { el.hidden = !!((q && !el.dataset.text.includes(q)) || (cat && el.dataset.cat !== cat)); });
+        };
+        const input = root.querySelector('#sr-ef-filter');
+        input.addEventListener('input', filter);
+        input.addEventListener('keydown', ev => { if (ev.key === 'Enter') ev.preventDefault(); });   // Enter must not press the default button
+        root.querySelector('#sr-ef-cat').addEventListener('change', filter);
+        root.querySelectorAll('.sr-ef-pick').forEach(el => el.addEventListener('click', ev => {
+          if (ev.target.closest('select')) return;
+          const r = el.querySelector('input[type=radio]'); if (r) r.checked = true;
+        }));
+      },
+    });
+    return result;
+  }
+
+  /** "+ Add an Edge or Flaw…" */
+  static async addFromBrowse(actor) {
+    const pick = await SR3EEdgesFlaws.browse(actor);
+    const entry = pick && EdgesFlaws.entry(pick.key);
+    if (!entry) return null;
+    return SR3EEdgesFlaws.add(actor, entry, { points: pick.points, origin: pick.origin, gmApproved: pick.gmApproved });
+  }
+
+  /** "+ Custom…" — a name and a value, no automatic effect (design your own, SRComp p.16). */
+  static async addCustom(actor) {
+    let out = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: 'Custom Edge or Flaw' },
+      content: `<p style="font-size:12px">Design your own (SRComp p.16): no Edge above 6 points, no Flaw below −6; the GM approves it. It has no automatic effect.</p>
+        <label>Name <input type="text" id="sr-efc-name" style="width:100%"/></label>
+        <label>Points (negative for a Flaw) <input type="number" id="sr-efc-pts" value="1" step="1" style="width:60px"/></label>
+        <label style="display:block">What it does <textarea id="sr-efc-text" rows="3" style="width:100%"></textarea></label>`,
+      buttons: [
+        { label: 'Add', action: 'add', default: true, callback: (_e, _b, d) => {
+          const q = s => d.element.querySelector(s);
+          const name = q('#sr-efc-name')?.value?.trim();
+          if (name) out = { name, points: parseInt(q('#sr-efc-pts')?.value) || 0, text: q('#sr-efc-text')?.value ?? '' };
+        } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+    });
+    if (!out) return null;
+    const [item] = await actor.createEmbeddedDocuments('Item', [{ name: out.name, type: 'edgeflaw', img: 'icons/svg/aura.svg',
+      system: { key: '', category: 'misc', points: out.points, gmApproved: game.user.isGM, description: `<p>${esc(out.text)}</p>` } }]);
+    return item;
+  }
+
+  /* ── Offers: a Flaw gained in play · SRComp pp.25, 27, 60 · MitS p.130 ───────────────────────────────────── */
+
+  /**
+   * The GM is offered the Flaw(s) a reason hands out, and adds them on Confirm. `reason`: a key of `EdgesFlaws.GAINED`.
+   * Resolves to the created items (or []). A player never sees this: the GM decides.
+   */
+  static async offerGain(actor, reason, { why = '' } = {}) {
+    if (!game.user.isGM) { ui.notifications.warn('The GM decides about a Flaw gained in play.'); return []; }
+    const g = EdgesFlaws.GAINED[reason];
+    const entries = (g?.keys ?? []).map(k => EdgesFlaws.entry(k)).filter(Boolean);
+    if (!actor || !entries.length) return [];
+    const have = new Set(SR3EEdgesFlaws.rows(actor).map(r => r.key));
+    const rows = entries.map(e => `<label style="display:block"><input type="checkbox" class="sr-ef-gain" value="${e.key}" checked/> <strong>${esc(e.name)}</strong> (${e.options[0]}, SRComp p.${e.page})${have.has(e.key) ? ' — already has it' : ''}</label>`).join('');
+    let chosen = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `⚖ ${actor.name}: a Flaw gained` },
+      content: `<p style="font-size:12px">${esc(g.text)}</p>${rows}<p style="font-size:11px;color:var(--sr-muted)">Added as taken in play: it does not count toward the creation balance. You can edit or remove it afterwards.</p>`,
+      buttons: [
+        { label: 'Add the Flaw', action: 'add', default: true, callback: (_e, _b, d) => { chosen = [...d.element.querySelectorAll('.sr-ef-gain:checked')].map(i => i.value); } },
+        { label: 'Not now', action: 'no' },
+      ],
+    });
+    const made = [];
+    for (const key of chosen ?? []) {
+      const e = EdgesFlaws.entry(key);
+      if (e) made.push(await SR3EEdgesFlaws.add(actor, e, { points: e.options[0], origin: 'play', gmApproved: true, gainedFor: why || g.text }));
+    }
+    if (made.length) await say(actor, `<div class="sr-roll-result">⚖ ${esc(actor.name)} gains ${made.map(m => `<strong>${esc(m.name)}</strong> (${m.system.points})`).join(', ')} — ${esc(why || g.text)}</div>`);
+    return made;
+  }
+
+  /**
+   * An insect Queen is lost: the shaman takes Mental Flaws worth her Spirit Energy (MitS p.130). The GM picks them from the book's
+   * Mental Flaws, with a suggestion pre-ticked; the total is shown against the debt as the boxes change.
+   */
+  static async offerMentalFlaws(actor, points) {
+    if (!game.user.isGM) { ui.notifications.warn('The GM decides about a Flaw gained in play.'); return []; }
+    const debt = Math.max(0, Math.trunc(Number(points) || 0));
+    const sugg = EdgesFlaws.suggestMentalFlaws(debt);
+    const pre = new Map(sugg.keys.map(k => [k.key, Math.abs(k.points)]));
+    const choices = EdgesFlaws.mentalFlawChoices();
+    const rows = choices.map(c => `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="sr-ef-mf" value="${c.key}"${pre.has(c.key) ? ' checked' : ''}/>
+        <span style="flex:1">${esc(c.name)}</span>
+        <select class="sr-ef-mf-pts" data-for="${c.key}">${c.options.map(o => `<option value="${o}"${Math.abs(o) === (pre.get(c.key) ?? Math.abs(c.points)) ? ' selected' : ''}>${o}</option>`).join('')}</select></label>`).join('');
+    let chosen = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `⚖ ${actor.name}: Mental Flaws` },
+      content: `<p style="font-size:12px">The Queen is gone: ${esc(actor.name)} takes Mental Flaws worth <strong>${debt}</strong> point${debt === 1 ? '' : 's'} (MitS p.130). Pick them from the book's Mental Flaws.</p>
+        <div style="max-height:260px;overflow-y:auto">${rows}</div>
+        <p id="sr-ef-total" style="font-size:12px">Chosen: 0 of ${debt}</p>`,
+      buttons: [
+        { label: 'Add the Flaws', action: 'add', default: true, callback: (_e, _b, d) => {
+          chosen = [...d.element.querySelectorAll('.sr-ef-mf:checked')].map(i => ({ key: i.value, points: parseInt(d.element.querySelector(`.sr-ef-mf-pts[data-for="${i.value}"]`)?.value) }));
+        } },
+        { label: 'Not now', action: 'no' },
+      ],
+      render: (_event, dialog) => {
+        const root = dialog.element;
+        const draw = () => {
+          const n = [...root.querySelectorAll('.sr-ef-mf:checked')].reduce((t, i) => t + Math.abs(parseInt(root.querySelector(`.sr-ef-mf-pts[data-for="${i.value}"]`)?.value) || 0), 0);
+          const el = root.querySelector('#sr-ef-total');
+          el.textContent = `Chosen: ${n} of ${debt}${n === debt ? '' : ' — the book says equal in points'}`;
+          el.style.color = n === debt ? '' : 'var(--sr-amber)';
+        };
+        root.querySelectorAll('input, select').forEach(el => el.addEventListener('change', draw));
+        draw();
+      },
+    });
+    const made = [];
+    for (const c of chosen ?? []) {
+      const e = EdgesFlaws.entry(c.key);
+      if (e) made.push(await SR3EEdgesFlaws.add(actor, e, { points: c.points, origin: 'play', gmApproved: true, gainedFor: 'Insect Queen lost (MitS p.130)' }));
+    }
+    if (made.length) await say(actor, `<div class="sr-roll-result">⚖ ${esc(actor.name)} takes ${made.map(m => `<strong>${esc(m.name)}</strong> (${m.system.points})`).join(', ')} — the Queen is lost (MitS p.130).</div>`);
+    return made;
+  }
+
+  /* ── Buying a Flaw off · SRComp p.16 ─────────────────────────────────────────────────────────────────── */
+
+  /** 🪙 The owner asks (a card the GM answers); the GM does it from the sheet after a confirm. Good Karma goes through the Ledger. */
+  static async buyOff(item) {
+    const actor = item?.actor;
+    if (!actor) return false;
+    const a = EdgesFlaws.buyOff({ points: item.system.points, karma: actor.system?.karma ?? 0 });
+    if (!a.ok) { ui.notifications.info(a.warnings[0]); return false; }
+    const pl = { kind: 'buyOff', actorId: actorRef(actor), itemId: item.id, cost: a.cost };
+    if (game.user.isGM) return SR3EEdgesFlaws.approveBuyOff(pl, { confirm: true });
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }), style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">🪙 ${esc(actor.name)} asks to buy off ${esc(item.name)}</div>
+        <div class="sr-roll-result">${a.cost} Good Karma (10 × ${Math.abs(item.system.points)}, SRComp p.16) — ${esc(actor.name)} has ${actor.system?.karma ?? 0}.</div>
+        ${a.warnings.map(w => `<div class="sr-roll-meta" style="color:var(--sr-amber)">⚠ ${esc(w)}</div>`).join('')}
+        <button type="button" class="sr-edgeflaw-btn" data-payload='${payloadAttr(pl)}'>✅ Approve and spend the Karma (GM)</button>
+        <div class="sr-roll-meta" style="font-size:11px">The GM approves every buy-off, and sets what the character must do first; nothing is spent until this is pressed.</div></div>` });
+    ui.notifications.info('The GM has been asked to approve.');
+    return true;
+  }
+
+  /** The GM's approval: Good Karma through the Ledger, then the Flaw is gone. `confirm` asks first. */
+  static async approveBuyOff(pl, { confirm = false } = {}) {
+    const actor = actorFrom(pl.actorId);
+    const item = actor?.items?.get(pl.itemId);
+    if (!actor || !item) { ui.notifications.warn('That Flaw is gone.'); return false; }
+    const a = EdgesFlaws.buyOff({ points: item.system.points, karma: actor.system?.karma ?? 0 });
+    if (!a.ok) { ui.notifications.info(a.warnings[0]); return false; }
+    if (confirm || a.short) {
+      const ok = await foundry.applications.api.DialogV2.confirm({
+        window: { title: `🪙 ${item.name}` },
+        content: `<p>Eliminate <strong>${esc(item.name)}</strong> for <strong>${a.cost} Good Karma</strong> from ${esc(actor.name)} (has ${actor.system?.karma ?? 0})?</p>
+          ${a.warnings.map(w => `<p style="color:var(--sr-amber);font-size:12px">⚠ ${esc(w)}</p>`).join('')}
+          <p style="font-size:11px;color:var(--sr-muted)">The Flaw is removed from the sheet; the Karma is a Ledger line.</p>` });
+      if (!ok) return false;
+    }
+    const have = actor.system?.karma ?? 0;
+    await actor.update({ 'system.karma': have - a.cost },
+      { ledgerReason: `Bought off ${item.name} (SRComp p.16)`, ledgerRevert: { actor: { 'system.karma': have } } });
+    await item.delete();
+    await say(actor, `<div class="sr-roll-result">🪙 ${esc(actor.name)} is rid of <strong>${esc(item.name)}</strong> — ${a.cost} Good Karma spent (SRComp p.16).</div>`);
+    return true;
+  }
+
+  /** A chat button, after the GM-only gate in `sr3e.js`. */
+  static async press(p) {
+    if (p.kind === 'buyOff') return SR3EEdgesFlaws.approveBuyOff(p);
+    if (p.kind === 'gain') {
+      const actor = actorFrom(p.actorId);
+      if (!actor) { ui.notifications.warn('The character is gone.'); return false; }
+      if (p.reason === 'queenLost') return (await SR3EEdgesFlaws.offerMentalFlaws(actor, p.points)).length > 0;
+      return (await SR3EEdgesFlaws.offerGain(actor, p.reason, { why: p.why })).length > 0;
+    }
+    return false;
+  }
+
+  /** The button a card carries to offer a gained Flaw (the GM-only gate is in `sr3e.js`). */
+  static gainButton(payload, label) {
+    return `<button type="button" class="sr-edgeflaw-btn" data-payload='${payloadAttr({ kind: 'gain', ...payload })}'>${label}</button>`;
+  }
+
+  /* ── Wiring · delegated, called from the actor sheet's `_onRender` ──────────────────────────────────────── */
+
+  static wire(root, actor) {
+    if (!root) return;
+    const stop = ev => ev.stopPropagation();   // keep the sheet's submitOnChange off these inputs
+    SR3EEdgesFlaws._wireDrop(root, actor);
+    if (root.dataset.efWired) return;          // the delegated listeners live on the sheet's own element: once
+    root.dataset.efWired = '1';
+    root.addEventListener('change', async ev => {
+      const el = ev.target;
+      if (el.matches?.('[data-ef-mode]')) { stop(ev); await actor.update({ 'system.edgeFlawMode': el.value }); return; }
+      const field = el.dataset?.efField;
+      const id = el.closest?.('.sr-ef-row')?.dataset.itemId;
+      if (!field || !id) return;
+      stop(ev);
+      const item = actor.items.get(id);
+      if (!item) return;
+      const value = el.type === 'checkbox' ? el.checked : el.type === 'number' ? Math.trunc(Number(el.value) || 0) : el.value;
+      await item.update({ [`system.${field}`]: value });
+    });
+    root.addEventListener('input', ev => { if (ev.target.dataset?.efField) stop(ev); });
+    root.addEventListener('click', async ev => {
+      const gain = ev.target.closest?.('[data-ef-gain]');
+      if (gain) { ev.preventDefault(); stop(ev); await SR3EEdgesFlaws.offerGain(actor, gain.dataset.efGain); return; }
+      const b = ev.target.closest?.('[data-ef-act]');
+      if (!b) return;
+      ev.preventDefault(); stop(ev);
+      const id = b.closest('.sr-ef-row')?.dataset.itemId;
+      const item = id ? actor.items.get(id) : null;
+      switch (b.dataset.efAct) {
+        case 'add': await SR3EEdgesFlaws.addFromBrowse(actor); break;
+        case 'addCustom': await SR3EEdgesFlaws.addCustom(actor); break;
+        case 'open': item?.sheet?.render(true); break;
+        case 'delete': if (item) await item.delete(); break;
+        case 'buyOff': if (item) await SR3EEdgesFlaws.buyOff(item); break;
+        default: break;
+      }
+    });
+  }
+
+  /** The drop zone is re-created on every render, so it is wired on every render. */
+  static _wireDrop(root, actor) {
+    // A dropped compendium Edge or Flaw: the drop zone, anywhere on the tab. (Core's drop handling would also catch it elsewhere on
+    // the sheet; this one says it is taken at character creation, and does not double-create.)
+    const zone = root.querySelector?.('.sr-ef-drop');
+    if (zone && !zone.dataset.wired) {
+      zone.dataset.wired = '1';
+      zone.addEventListener('dragover', ev => ev.preventDefault());
+      zone.addEventListener('drop', async ev => {
+        ev.preventDefault(); ev.stopPropagation();
+        let data = null;
+        try { data = JSON.parse(ev.dataTransfer.getData('text/plain')); } catch { return; }
+        const doc = data?.type === 'Item' ? await fromUuid(data.uuid) : null;
+        if (!doc || doc.type !== 'edgeflaw') { ui.notifications.warn('Only an Edge or Flaw can be dropped here.'); return; }
+        await actor.createEmbeddedDocuments('Item', [doc.toObject()]);
+      });
+    }
+  }
+}

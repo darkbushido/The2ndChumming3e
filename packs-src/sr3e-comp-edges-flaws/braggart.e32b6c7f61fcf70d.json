@@ -1,0 +1,34 @@
+{
+  "_key": "!items!e32b6c7f61fcf70d",
+  "doc": {
+    "_id": "e32b6c7f61fcf70d",
+    "name": "Braggart",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.25",
+      "key": "braggart",
+      "category": "social",
+      "points": -1,
+      "options": [
+        -1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Always claims to have done better, and one-ups others even by lying; backing down takes Intelligence (6) with at least 2 successes. <em>· SRComp p.25</em></p>\n<p><strong>In this system.</strong> Sheet only: a test the GM calls.</p>"
+    }
+  },
+  "embedded": {}
+}

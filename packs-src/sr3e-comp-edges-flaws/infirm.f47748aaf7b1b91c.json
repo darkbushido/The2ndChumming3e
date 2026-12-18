@@ -1,0 +1,38 @@
+{
+  "_key": "!items!f47748aaf7b1b91c",
+  "doc": {
+    "_id": "f47748aaf7b1b91c",
+    "name": "Infirm",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.20",
+      "key": "infirm",
+      "category": "physical",
+      "points": -1,
+      "options": [
+        -1,
+        -2,
+        -3,
+        -4,
+        -5
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Declining fitness: each point lowers the maximum of the Physical Attributes by 1; if that falls below the racial limit it becomes the limit too. <em>· SRComp p.20</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

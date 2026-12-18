@@ -34,11 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**53 open.** 380 done — see [TODO-DONE.md](TODO-DONE.md).
+**53 open.** 381 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[432](#432) Edges and Flaws |
+| 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[434](#434) Edges and Flaws left sheet-only — the ones that could get a hook |
 | 🪄 Spells & drugs | [433](#433) Magic circles and lodges as astral barriers — astral-only tiles, and astral movement blocked |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox<br>[430](#430) Matrix-book IC types the sheet has no type for — data bomb, Pavlov, scout, cerebropathic, psychotropic |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number) |
@@ -94,25 +94,16 @@ or becomes a fix.
 >    (the M&M item carried SR2's rating), CS Speed/Vector un-swapped, nine availabilities that were
 >    another column's value, Novocoke → Novacoke.
 
-## 432. Edges and Flaws — **the maintainer, 2026-12-17**
+## 434. Edges and Flaws left sheet-only — the ones that could get a hook — **remainder of [#432](TODO-DONE.md#432)**
 
-**Group:** 📕 Rules not implemented · **Systems:** karma, books
+**Group:** 📕 Rules not implemented · **Systems:** karma, initiative, matrix
 
-Edges and Flaws are not implemented. Only a stray Ambidexterity Edge field exists (CC p.96). They come from the
-**Shadowrun Companion** pp.15-31 (no text layer; read the page images), with more in other books (CC, MitS, M&M), so this
-depends on [#431](TODO-DONE.md#431)'s book code.
-
-**To build:**
-- An `edge`/`flaw` item type (or one `quality` type with a sign). It carries the point value (some ranged), the book and
-  page, and its mechanical effect where one exists.
-- A compendium of every Edge and Flaw in the default books, paraphrased.
-- Character creation: the point balance against the Companion's limits (p.16).
-- The mechanical ones wired where the system already has the hook: Attribute and Skill Edges, Physical Edges and Flaws
-  (for example Toughness, Allergy), Mental Flaws (for example Combat Monster), Magical and Matrix Edges and Flaws.
-  Purely roleplaying ones show on the sheet only.
-- Buying off a Flaw with Karma, and gaining one in play (Hung Out to Dry, Bad Reputation, from 431's upkeep; MitS
-  Queen-lost Mental Flaws, `insect-hive.mjs`).
-- Offer, never apply. Every Edge and Flaw stays editable. Unit tests, mutants and a TESTING section.
+[#432](TODO-DONE.md#432) wired 32 entries and left the rest as sheet-only, each with its reason in
+`scripts/data/edges-flaws-catalog.mjs`. Candidates that have a hook in the system and could be wired next:
+Lightning Reflexes and Daredevil (Initiative), Night Vision and Night Blindness (visibility), Focused Concentration's
+"Intelligence + 1 sustained spells" limit, Natural Immunity and Resistance to Pathogens (disease/toxin cards), Water Sprite,
+Blind/Deaf/Color Blind (Perception and visibility), and the Matrix Edges and Flaws once Overwatch and Trigger Steps (TODO 128) exist.
+Each needs its rule read from the page first; filter the catalogue on `wired !== 'wired'`.
 
 ### 🪄 Spells & drugs
 

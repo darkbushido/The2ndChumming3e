@@ -1,0 +1,34 @@
+{
+  "_key": "!items!2814aef3a0f59667",
+  "doc": {
+    "_id": "2814aef3a0f59667",
+    "name": "Spirit Bane",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.28",
+      "key": "spirit-bane",
+      "category": "magical",
+      "points": -2,
+      "options": [
+        -2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>One kind of nature spirit dislikes him: they harass him in their domain, balk at favours, and attack him first if ordered at his party. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying.</p>"
+    }
+  },
+  "embedded": {}
+}

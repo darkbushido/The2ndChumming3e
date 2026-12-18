@@ -1,0 +1,34 @@
+{
+  "_key": "!items!1027d6954983cec3",
+  "doc": {
+    "_id": "1027d6954983cec3",
+    "name": "Weak Immune System",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.21",
+      "key": "weak-immune-system",
+      "category": "physical",
+      "points": -1,
+      "options": [
+        -1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>-1 Body die when resisting disease (never below 1), usually from cyberware immuno-suppression. <em>· SRComp p.21</em></p>\n<p><strong>In this system.</strong> Sheet only: the system has no disease rules to subtract the die from.</p>"
+    }
+  },
+  "embedded": {}
+}

@@ -1,0 +1,34 @@
+{
+  "_key": "!items!5bfa843ad2627a70",
+  "doc": {
+    "_id": "5bfa843ad2627a70",
+    "name": "Low Pain Tolerance",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.20",
+      "key": "low-pain-tolerance",
+      "category": "physical",
+      "points": -4,
+      "options": [
+        -4
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Wounds count one level higher when working out wound target-number modifiers. <em>· SRComp p.20</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

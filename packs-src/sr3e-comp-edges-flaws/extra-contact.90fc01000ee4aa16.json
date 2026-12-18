@@ -1,0 +1,34 @@
+{
+  "_key": "!items!90fc01000ee4aa16",
+  "doc": {
+    "_id": "90fc01000ee4aa16",
+    "name": "Extra Contact",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.26",
+      "key": "extra-contact",
+      "category": "social",
+      "points": 1,
+      "options": [
+        1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>One extra Level 1 contact at character creation. <em>· SRComp p.26</em></p>\n<p><strong>In this system.</strong> Sheet only: add the contact on the Contacts tab.</p>"
+    }
+  },
+  "embedded": {}
+}

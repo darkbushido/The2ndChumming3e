@@ -15,7 +15,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` 98c7c28e7c68
 - `initiative-and-vehicles.md` 016d10ca0fd8
-- `karma-and-economy.md` 8218c10fc667
+- `karma-and-economy.md` c3876fe5d992
 - `magic.md` 557d01f79af1
 - `matrix.md` ee7347a2db5b
 - `melee-combat.md` fb22270d2ef4
@@ -23,7 +23,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `portraits.md` 9fca86734575
 - `ranged-combat.md` 48d6493d4e2e
 - `release-and-process.md` 0d9e9521c16a
-- `source-books.md` ebf6dd300b37
+- `source-books.md` c18952291565
 
 ## adept-powers
 - **Geasa on powers, magician adepts — TODO 380** — MITS p.33, MITS p.24, MITS p.60, MITS p.22 — scripts/data/adept-geasa.mjs, scripts/data/geas-surrender.mjs, scripts/data/magical-power.mjs
@@ -103,6 +103,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **👁 Concealment — what a character carries that shows — TODO 195** — SR3 p.45, SR3 p.231-232, SR3 p.236-237, SR3 p.270, SR3 p.231, SR3 p.303, SR3 p.301, MM p.21, SR3 p.237, SR3 p.236, SR3 p.232 — scripts/SR3EConcealment.js, scripts/data/concealment.mjs
 - **Contacts — SR3 Level 1-3 · TODO 269** — SR3 p.255-256, SR3 p.256, SR3 p.255, SR3 p.254 — scripts/data/contacts.mjs
 - **The Shadowrun Companion's contact rules — SRComp pp.59-72 · TODO 431** — COMP p.59-72, COMP p.60, COMP p.62-63, COMP p.63, COMP p.63-64, COMP p.68-72 — scripts/data/companion-contacts.mjs, scripts/SR3EContactRules.js
+- **Edges and Flaws — SRComp pp.15-31 (and Ambidexterity, CC pp.96-97) · TODO 432** — COMP p.15-31, CC p.96-97, COMP p.16, COMP p.30 — scripts/data/edges-flaws-catalog.mjs, scripts/data/edges-flaws.mjs, edges-flaws-view.mjs, scripts/SR3EEdgesFlaws.js, tools/build-edges-flaws.mjs
 
 ## magic
 - **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.174-175, SR3 p.174, SR3 p.176, SR3 p.172-174, SR3 p.184, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/day-night.mjs, tests/day-night.test.mjs, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs

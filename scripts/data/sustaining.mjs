@@ -26,8 +26,8 @@ export const SUSTAIN_TN_PER_SPELL = 2;
 export const concentrating = entries => (entries ?? []).filter(e => !e?.focus && !(e?.quickened > 0));
 
 /** The TN modifier for sustaining — +2 per spell the character concentrates on. */
-export function sustainingTN(entries) {
-  return SUSTAIN_TN_PER_SPELL * concentrating(entries).length;
+export function sustainingTN(entries, perSpell = SUSTAIN_TN_PER_SPELL) {
+  return perSpell * concentrating(entries).length;   // `perSpell`: +1 with Focused Concentration (SRComp p.28, TODO 432)
 }
 
 /** Sustained and Permanent spells are held; Instant ones are over when cast (p.178). */
@@ -70,9 +70,9 @@ export function woundsRose(before, change) {
 }
 
 /** A short line for a TN breakdown, or '' when there is nothing to say. */
-export function sustainingNote(entries) {
+export function sustainingNote(entries, perSpell = SUSTAIN_TN_PER_SPELL) {
   const n = concentrating(entries).length;
-  return n ? `Sustaining ${n} spell${n !== 1 ? 's' : ''} +${sustainingTN(entries)}` : '';
+  return n ? `Sustaining ${n} spell${n !== 1 ? 's' : ''} +${sustainingTN(entries, perSpell)}${perSpell !== SUSTAIN_TN_PER_SPELL ? ' (Focused Concentration)' : ''}` : '';
 }
 
 /**

@@ -501,6 +501,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
       gear:         'Gear',
       skill:        'Skill',
       quality:      'Quality',
+      edgeflaw:     'Edge / Flaw',
       cyberware:    'Cyberware',
       bioware:      'Bioware',
       spell:        'Spell',
@@ -1318,6 +1319,32 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
             <textarea name="system.description" class="bio-text">${s.description ?? ''}</textarea>
           </div>
         `;
+      }
+
+      case 'edgeflaw': {
+        const EF = game.sr3e.EdgesFlaws;
+        const entry = EF.entry(s.key);
+        const checks = EF.checks(EF.rows([{ type: 'edgeflaw', id: this.item.id, name: this.item.name, system: s }]), game.sr3e.SR3EEdgesFlaws.facts(this.item.actor));
+        return `<div class="form-grid">
+          ${this._f('Points (signed)', 'points', s.points ?? 0, 'number', 'step="1"')}
+          ${this._sel('Category', 'category', s.category || 'misc', Object.keys(EF.CATEGORIES))}
+          ${this._sel('Taken', 'origin', s.origin || 'creation', ['creation', 'play'])}
+          ${this._f('Aimed at (skill / Attribute / subject)', 'target', s.target ?? '')}
+          ${this._sel('Condition', 'condition', s.condition ?? '', ['', 'uncommon', 'common'])}
+          ${this._sel('Severity', 'severity', s.severity ?? '', ['', 'mild', 'moderate', 'severe'])}
+          ${this._check('Active now (a situational one counts only while on)', 'active', s.active)}
+          ${this._check('GM approved', 'gmApproved', s.gmApproved)}
+          ${this._f('Catalogue key', 'key', s.key ?? '')}
+          ${this._f('Gained because', 'gainedFor', s.gainedFor ?? '')}
+        </div>
+        <div style="font-size:11px;color:var(--sr-muted);margin:4px 0">${entry
+          ? `${entry.wired === 'wired' ? '⚙ The system applies this where it has the hook.' : `📝 Sheet only: ${entry.why}.`} Book values: ${entry.options.map(o => (o > 0 ? '+' : '') + o).join(', ')}.`
+          : 'Custom: no automatic effect.'}</div>
+        ${checks.map(w => `<div style="font-size:11px;color:var(--sr-amber)">⚠ ${w}</div>`).join('')}
+        <div class="notes-field">
+          <label class="bio-label">Description</label>
+          <textarea name="system.description" class="bio-text">${s.description ?? ''}</textarea>
+        </div>`;
       }
 
       case 'quality':

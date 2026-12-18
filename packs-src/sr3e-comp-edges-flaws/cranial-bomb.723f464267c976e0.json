@@ -1,0 +1,34 @@
+{
+  "_key": "!items!723f464267c976e0",
+  "doc": {
+    "_id": "723f464267c976e0",
+    "name": "Cranial Bomb",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.29",
+      "key": "cranial-bomb",
+      "category": "misc",
+      "points": -6,
+      "options": [
+        -6
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Someone has planted a cranial bomb (SR3 p.298); the GM chooses who and why. It costs the player no Resources. If it is disarmed the GM may swap it for other Flaws of equal points. <em>· SRComp p.29</em></p>\n<p><strong>In this system.</strong> Sheet only: the bomb and its trigger are the GM's.</p>"
+    }
+  },
+  "embedded": {}
+}

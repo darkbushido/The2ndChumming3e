@@ -53,7 +53,7 @@ export const CombatPool = {
    * @returns {{base:number, mod:number, sense:number, armour:number, gyro:boolean, gyroName:string,
    *   full:number, total:number, spent:number, available:number, reduced:boolean, lines:string[], note:string}}
    */
-  breakdown({ base = 0, mod = 0, sense = 0, armour = 0, gyro = false, gyroName = '', spent = 0, parts = '' } = {}) {
+  breakdown({ base = 0, mod = 0, sense = 0, armour = 0, gyro = false, gyroName = '', spent = 0, parts = '', paraplegic = false } = {}) {
     const b = int(base), m = Math.trunc(Number(mod) || 0), s = int(sense), a = int(armour), sp = int(spent);
     const { full, total } = CombatPool.figure({ base: b, mod: m, sense: s, armour: a, gyro });
     const available = Math.max(0, total - sp);
@@ -62,9 +62,10 @@ export const CombatPool = {
     if (m) lines.push(`Manual modifier ${signed(m)}`);
     if (a) lines.push(`Armour ${signed(-a)} (worn armour vs Quickness, SR3 p.285)`);
     if (s || m || a) lines.push(`= ${full}${full === 0 && b + m + s - a < 0 ? ' (never below 0)' : ''}`);
-    if (gyro) lines.push(`Gyro harness${gyroName ? ` (${gyroName})` : ''}: only half the pool, rounded down — ⌊${full} ÷ 2⌋ = ${total} (SR3 p.282; put it in Storage to stop wearing it)`);
+    if (paraplegic) lines.push(`Paraplegic Flaw: only half the pool, rounded down — ⌊${full} ÷ 2⌋ = ${total} (SRComp p.21; it halves once, even under a gyro harness)`);
+    else if (gyro) lines.push(`Gyro harness${gyroName ? ` (${gyroName})` : ''}: only half the pool, rounded down — ⌊${full} ÷ 2⌋ = ${total} (SR3 p.282; put it in Storage to stop wearing it)`);
     if (sp) lines.push(`Spent ${sp} → ${available} left of ${total}`);
-    const note = gyro ? `${full} halved by gyro${gyroName ? ` · ${gyroName}` : ''}`
+    const note = paraplegic ? `${full} halved (Paraplegic)` : gyro ? `${full} halved by gyro${gyroName ? ` · ${gyroName}` : ''}`
       : a ? `${a} less for armour (p.285)` : '';
     return { base: b, mod: m, sense: s, armour: a, gyro: !!gyro, gyroName: gyro ? String(gyroName ?? '') : '',
       full, total, spent: sp, available, reduced: !!gyro || a > 0, lines, note };

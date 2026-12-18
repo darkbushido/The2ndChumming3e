@@ -1,0 +1,35 @@
+{
+  "_key": "!items!1e2f7c1d39e05eb1",
+  "doc": {
+    "_id": "1e2f7c1d39e05eb1",
+    "name": "Deaf",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.19",
+      "key": "deaf",
+      "category": "physical",
+      "points": -3,
+      "options": [
+        -3,
+        -1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Cannot hear: no Hearing Tests and +4 when hearing matters (Surprise Tests). Not curable by cyberware. Worth -1 if it leaves rigging and the Matrix alone. <em>· SRComp p.19</em></p>\n<p><strong>In this system.</strong> Sheet only: which tests turn on hearing is the GM's call.</p>"
+    }
+  },
+  "embedded": {}
+}

@@ -141,6 +141,11 @@
           "description"
         ]
       },
+      "edgeflaw": {
+        "htmlFields": [
+          "description"
+        ]
+      },
       "cyberware": {
         "htmlFields": [
           "description"
@@ -250,6 +255,44 @@
           "itemTypes": [
             "skill"
           ]
+        }
+      }
+    },
+    {
+      "name": "sr3e-comp-edges-flaws",
+      "label": "Shadowrun Companion",
+      "path": "packs/sr3e-comp-edges-flaws",
+      "type": "Item",
+      "system": "The2ndChumming3e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "The2ndChumming3e": {
+          "itemTypes": [
+            "edgeflaw"
+          ],
+          "book": "comp"
+        }
+      }
+    },
+    {
+      "name": "sr3e-cc-edges-flaws",
+      "label": "Cannon Companion",
+      "path": "packs/sr3e-cc-edges-flaws",
+      "type": "Item",
+      "system": "The2ndChumming3e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {
+        "The2ndChumming3e": {
+          "itemTypes": [
+            "edgeflaw"
+          ],
+          "book": "cc"
         }
       }
     },
@@ -1800,6 +1843,14 @@
             "sr3e-sr3-medical"
           ]
         }
+      ]
+    },
+    {
+      "name": "Edges & Flaws",
+      "sorting": "a",
+      "packs": [
+        "sr3e-cc-edges-flaws",
+        "sr3e-comp-edges-flaws"
       ]
     },
     {

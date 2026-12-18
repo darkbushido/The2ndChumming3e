@@ -1,0 +1,34 @@
+{
+  "_key": "!items!96d9c1bce851a8de",
+  "doc": {
+    "_id": "96d9c1bce851a8de",
+    "name": "Computer Illiterate",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.18",
+      "key": "computer-illiterate",
+      "category": "skill",
+      "points": -3,
+      "options": [
+        -3
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Hopeless with computers and electronic devices: +1 to every test that involves one. The GM may also call for a Success Test (4) at ordinary tasks. <em>· SRComp p.18</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

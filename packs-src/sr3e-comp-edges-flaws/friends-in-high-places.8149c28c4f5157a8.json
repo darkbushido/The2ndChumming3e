@@ -1,0 +1,34 @@
+{
+  "_key": "!items!8149c28c4f5157a8",
+  "doc": {
+    "_id": "8149c28c4f5157a8",
+    "name": "Friends in High Places",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.27",
+      "key": "friends-in-high-places",
+      "category": "social",
+      "points": 2,
+      "options": [
+        2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Level 2 contacts (megacorp VPs, officials) who help a lot but will not risk their position; abuse them and the Edge is gone. <em>· SRComp p.27</em></p>\n<p><strong>In this system.</strong> Sheet only: add the contacts on the Contacts tab.</p>"
+    }
+  },
+  "embedded": {}
+}

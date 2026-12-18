@@ -1,0 +1,34 @@
+{
+  "_key": "!items!e8a1cdaef1451dd0",
+  "doc": {
+    "_id": "e8a1cdaef1451dd0",
+    "name": "Codeslinger",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.28",
+      "key": "codeslinger",
+      "category": "matrix",
+      "points": 2,
+      "options": [
+        2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>A decker only. One chosen system operation (SR3 p.215): an extra die on its System Test. Once. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> Sheet only: the system test is rolled from the Matrix actions, which do not name the operation to match the die against.</p>"
+    }
+  },
+  "embedded": {}
+}

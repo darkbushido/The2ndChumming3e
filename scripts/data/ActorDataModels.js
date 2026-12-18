@@ -313,6 +313,8 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       extraHands:              new NumberField({ integer: true, initial: 0, min: 0 }),
       // Ambidexterity Edge points, 0 / 2 / 4 / 6 / 8 · CC p.96 (TODO 375) — the GM sets it.
       ambidexterity:           new NumberField({ integer: true, initial: 0, min: 0, max: 8 }),
+      // How Edges and Flaws were bought: 'priority' (sum to zero) or 'build' (Build Points) — SRComp p.16, TODO 432.
+      edgeFlawMode:            new StringField({ initial: 'priority' }),
       sustainedSpells:         sustainedSpellsField(),
       gender:                 new StringField({ initial: '' }),
       age:                     new StringField({ initial: '' }),
@@ -477,6 +479,7 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       cybermancy:       new ObjectField(),   // TODO 111 — see CharacterData
       extraHands:       new NumberField({ integer: true, initial: 0, min: 0 }),   // TODO 49
       ambidexterity:    new NumberField({ integer: true, initial: 0, min: 0, max: 8 }),   // TODO 375
+      edgeFlawMode:     new StringField({ initial: 'priority' }),   // TODO 432 — see CharacterData
       sustainedSpells:  sustainedSpellsField(),
       nuyen:           new NumberField({ integer: true, initial: 0, min: 0 }),
       /* Karma Pool · SR3 p.248: "NPCs use dice pools just like player characters… Karma Pool is the

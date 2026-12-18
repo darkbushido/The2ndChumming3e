@@ -1,0 +1,34 @@
+{
+  "_key": "!items!ba4cdf0002b5b9ea",
+  "doc": {
+    "_id": "ba4cdf0002b5b9ea",
+    "name": "Bravery",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.22",
+      "key": "bravery",
+      "category": "mental",
+      "points": 1,
+      "options": [
+        1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>-1 to tests that resist fear and intimidation, including Fear spells and critter powers. <em>· SRComp p.22</em></p>\n<p><strong>In this system.</strong> Sheet only: which tests resist fear is the GM's call (tick Active for the scene).</p>"
+    }
+  },
+  "embedded": {}
+}

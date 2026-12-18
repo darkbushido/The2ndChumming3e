@@ -1,0 +1,34 @@
+{
+  "_key": "!items!c9c4b19870b4854a",
+  "doc": {
+    "_id": "c9c4b19870b4854a",
+    "name": "Double Jointed",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.20",
+      "key": "double-jointed",
+      "category": "physical",
+      "points": 1,
+      "options": [
+        1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Unusually flexible: -1 to Athletics (Escape Artist) tests, and the GM may let the character through gaps others cannot pass. <em>· SRComp p.20</em></p>\n<p><strong>In this system.</strong> Sheet only: it applies to one specialisation (Athletics, Escape Artist); the sheet shows it for the GM to apply.</p>"
+    }
+  },
+  "embedded": {}
+}

@@ -1,0 +1,34 @@
+{
+  "_key": "!items!094b375aaf767c3a",
+  "doc": {
+    "_id": "094b375aaf767c3a",
+    "name": "Quick Healer",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.21",
+      "key": "quick-healer",
+      "category": "physical",
+      "points": 2,
+      "options": [
+        2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Heals faster: -2 to the target number of the Healing Test after all other modifiers (never below 2). <em>· SRComp p.21</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

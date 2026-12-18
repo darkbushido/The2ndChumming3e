@@ -1,0 +1,34 @@
+{
+  "_key": "!items!5cb1307afe908008",
+  "doc": {
+    "_id": "5cb1307afe908008",
+    "name": "Bonus Attribute Point",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.17",
+      "key": "bonus-attribute-point",
+      "category": "attribute",
+      "points": 2,
+      "options": [
+        2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>One extra point on a Mental or Physical Attribute, which may take it above the racial limit. One Attribute only, and only the one point. <em>· SRComp p.17</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

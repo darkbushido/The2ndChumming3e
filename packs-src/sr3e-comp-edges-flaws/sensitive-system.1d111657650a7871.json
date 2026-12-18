@@ -1,0 +1,35 @@
+{
+  "_key": "!items!1d111657650a7871",
+  "doc": {
+    "_id": "1d111657650a7871",
+    "name": "Sensitive System",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.21",
+      "key": "sensitive-system",
+      "category": "physical",
+      "points": -3,
+      "options": [
+        -3,
+        -2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Immune-system trouble with implants, milder than Bio-Rejection: all Essence lost to cyberware is doubled (and a magically active character loses the same from Magic). -2 if magically active. Not with Bio-Rejection. <em>· SRComp p.21</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

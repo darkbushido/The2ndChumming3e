@@ -448,6 +448,30 @@ export class QualityData extends foundry.abstract.TypeDataModel {
   }
 }
 
+/**
+ * An Edge or a Flaw · TODO 432, SRComp pp.15-31. One type with a sign: `points` > 0 is an Edge, < 0 a Flaw. What it DOES is looked
+ * up from `key` in `scripts/data/edges-flaws-catalog.mjs` (a custom one has no key and is sheet-only). Every field stays editable.
+ */
+export class EdgeFlawData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      bookPage:    new StringField({ initial: '' }),
+      key:         new StringField({ initial: '' }),               // the catalogue entry; '' = a custom Edge or Flaw
+      category:    new StringField({ initial: 'misc' }),           // attribute|skill|physical|mental|social|magical|matrix|misc
+      points:      new NumberField({ integer: true, initial: 0 }), // signed: Edge +, Flaw −
+      options:     new ArrayField(new NumberField({ integer: true }), { initial: () => [] }),   // the values the book allows (shown, never enforced)
+      origin:      new StringField({ initial: 'creation' }),       // 'creation' (counts toward the balance) | 'play'
+      active:      new BooleanField({ initial: false }),           // a situational one: the symptoms, the home turf, the trigger
+      target:      new StringField({ initial: '' }),               // the skill, Attribute or substance it is aimed at
+      condition:   new StringField({ initial: '' }),               // Allergy/Phobia: uncommon | common
+      severity:    new StringField({ initial: '' }),               // Allergy/Phobia: mild | moderate | severe
+      gmApproved:  new BooleanField({ initial: false }),           // the GM has approved it (SRComp p.16)
+      gainedFor:   new StringField({ initial: '' }),               // why, when it was gained in play
+      description: new HTMLField({ initial: '', required: false }),
+    };
+  }
+}
+
 // ── Cyberware / Bioware ───────────────────────────────────────────────────────
 
 export class CyberwareData extends foundry.abstract.TypeDataModel {

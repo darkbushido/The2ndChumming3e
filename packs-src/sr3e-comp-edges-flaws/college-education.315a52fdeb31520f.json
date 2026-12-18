@@ -1,0 +1,34 @@
+{
+  "_key": "!items!315a52fdeb31520f",
+  "doc": {
+    "_id": "315a52fdeb31520f",
+    "name": "College Education",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.22",
+      "key": "college-education",
+      "category": "mental",
+      "points": 1,
+      "options": [
+        1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Defaulting on Academic Knowledge Skill tests costs only +1 for a skill, +2 for a specialisation, +3 for the Attribute. Combines with Technical School Education. (The chapter's opening calls it University Education.) <em>· SRComp p.22</em></p>\n<p><strong>In this system.</strong> Sheet only: the Default Table is a dialog the GM prompts; the sheet shows the lower modifiers for the GM to apply.</p>"
+    }
+  },
+  "embedded": {}
+}

@@ -1,0 +1,34 @@
+{
+  "_key": "!items!1e79fc7f20f6b5bb",
+  "doc": {
+    "_id": "1e79fc7f20f6b5bb",
+    "name": "Flashbacks",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.22",
+      "key": "flashbacks",
+      "category": "mental",
+      "points": -4,
+      "options": [
+        -4
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Vivid sensory flashbacks set off by a specific trigger agreed with the GM. At each possible trigger: Willpower (6) Test; on a failure he is incapacitated 1D6 minutes. <em>· SRComp p.22</em></p>\n<p><strong>In this system.</strong> Sheet only: the trigger is the GM's; the test is rolled from the Willpower attribute.</p>"
+    }
+  },
+  "embedded": {}
+}

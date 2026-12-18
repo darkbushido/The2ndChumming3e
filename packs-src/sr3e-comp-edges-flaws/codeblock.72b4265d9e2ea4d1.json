@@ -1,0 +1,34 @@
+{
+  "_key": "!items!72b4265d9e2ea4d1",
+  "doc": {
+    "_id": "72b4265d9e2ea4d1",
+    "name": "Codeblock",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.28",
+      "key": "codeblock",
+      "category": "matrix",
+      "points": -1,
+      "options": [
+        -1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>A decker only. Trouble with one chosen system operation: -1 die on every test it needs. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> Sheet only: the system test is rolled from the Matrix actions, which do not name the operation to match the die against.</p>"
+    }
+  },
+  "embedded": {}
+}

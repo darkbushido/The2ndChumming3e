@@ -1,0 +1,34 @@
+{
+  "_key": "!items!827d54b0c25af848",
+  "doc": {
+    "_id": "827d54b0c25af848",
+    "name": "Resistance to Toxins",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.21",
+      "key": "resistance-to-toxins",
+      "category": "physical",
+      "points": 1,
+      "options": [
+        1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>+1 Body die when resisting drugs and toxins. <em>· SRComp p.21</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

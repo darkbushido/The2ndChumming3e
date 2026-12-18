@@ -1,0 +1,39 @@
+{
+  "_key": "!items!ca5b8c964a83f47c",
+  "doc": {
+    "_id": "ca5b8c964a83f47c",
+    "name": "Compulsive",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.22",
+      "key": "compulsive",
+      "category": "mental",
+      "points": -1,
+      "options": [
+        -1,
+        -2,
+        -3,
+        -4,
+        -5,
+        -6
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>A compulsion he can hardly resist. The GM sets the value by the danger: an untidy streak is -1, breaking into corporate hosts -3. <em>· SRComp p.22</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying: the GM sets the value.</p>"
+    }
+  },
+  "embedded": {}
+}

@@ -1,0 +1,34 @@
+{
+  "_key": "!items!5805b6fa4ca90fcc",
+  "doc": {
+    "_id": "5805b6fa4ca90fcc",
+    "name": "Home Ground",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.18",
+      "key": "home-ground",
+      "category": "skill",
+      "points": 2,
+      "options": [
+        2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Intimate knowledge of one fixed place: -1 to Active Skill tests there, -2 to Knowledge Skill tests that use it. A decker may take a host. Lost if the place is destroyed. Tick Active while on it. <em>· SRComp p.18</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

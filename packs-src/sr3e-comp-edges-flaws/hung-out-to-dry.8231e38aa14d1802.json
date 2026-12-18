@@ -1,0 +1,34 @@
+{
+  "_key": "!items!8231e38aa14d1802",
+  "doc": {
+    "_id": "8231e38aa14d1802",
+    "name": "Hung Out to Dry",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.27",
+      "key": "hung-out-to-dry",
+      "category": "social",
+      "points": -4,
+      "options": [
+        -4
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>For a reason the GM picks, every contact dries up: no one will talk to him. Resolved by roleplaying; a campaign's worth of story if wanted. Gained when a runner loses all contacts (SRComp p.60). <em>· SRComp p.27</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying: contacts are the GM's to withdraw.</p>"
+    }
+  },
+  "embedded": {}
+}

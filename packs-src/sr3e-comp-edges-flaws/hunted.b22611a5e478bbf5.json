@@ -1,0 +1,36 @@
+{
+  "_key": "!items!b22611a5e478bbf5",
+  "doc": {
+    "_id": "b22611a5e478bbf5",
+    "name": "Hunted",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.30",
+      "key": "hunted",
+      "category": "misc",
+      "points": -2,
+      "options": [
+        -2,
+        -4,
+        -6
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>His Enemies hunt him: -2 a Rank 3 Enemy (or +1 on an existing one), -4 a Rank 4 (or +2), -6 a Rank 5 or 6 (GM approval; or +3). If the Enemy dies a new one takes his place at the same rank. <em>· SRComp p.30</em></p>\n<p><strong>In this system.</strong> Sheet only: add the enemy on the Contacts tab.</p>"
+    }
+  },
+  "embedded": {}
+}

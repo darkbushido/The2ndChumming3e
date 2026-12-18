@@ -1,0 +1,37 @@
+{
+  "_key": "!items!0a5e922753c6a7b7",
+  "doc": {
+    "_id": "0a5e922753c6a7b7",
+    "name": "Ambidexterity",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "cc.96",
+      "key": "ambidexterity",
+      "category": "physical",
+      "points": 2,
+      "options": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Uses the off hand almost as well as the main one: the off-hand penalty is cut by half the value, and every 2 points remove 1 of the +2 for a second firearm. Optional (CC two-weapon rules). <em>· CC p.96</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

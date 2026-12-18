@@ -1,0 +1,34 @@
+{
+  "_key": "!items!5821eab7ef53edd7",
+  "doc": {
+    "_id": "5821eab7ef53edd7",
+    "name": "Paraplegic",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.20",
+      "key": "paraplegic",
+      "category": "physical",
+      "points": -3,
+      "options": [
+        -3
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Paralysed from the waist down; moves by wheelchair. Combat Pool is halved (round down). No effect on the Matrix or astral space (Hacking and Astral Combat Pools stay whole). Not with Quadriplegic. <em>· SRComp p.20</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

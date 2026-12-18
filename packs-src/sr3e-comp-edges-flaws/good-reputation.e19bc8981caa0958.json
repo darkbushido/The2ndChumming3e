@@ -1,0 +1,35 @@
+{
+  "_key": "!items!e19bc8981caa0958",
+  "doc": {
+    "_id": "e19bc8981caa0958",
+    "name": "Good Reputation",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.27",
+      "key": "good-reputation",
+      "category": "social",
+      "points": 1,
+      "options": [
+        1,
+        2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>-1 to Social Skill Tests for each point. <em>· SRComp p.27</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

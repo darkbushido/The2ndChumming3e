@@ -1,0 +1,34 @@
+{
+  "_key": "!items!f8a7e47fa8101061",
+  "doc": {
+    "_id": "f8a7e47fa8101061",
+    "name": "Pirate Family",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.30",
+      "key": "pirate-family",
+      "category": "misc",
+      "points": 3,
+      "options": [
+        3
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Born to the pirate life: relatives in ports worldwide who are Friends of a Friend, not contacts. The GM may make it a Flaw, or cut the cost to 1, if the family causes trouble. <em>· SRComp p.30</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying: the family is a story hook.</p>"
+    }
+  },
+  "embedded": {}
+}

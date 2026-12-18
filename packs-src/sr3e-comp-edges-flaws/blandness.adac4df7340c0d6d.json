@@ -1,0 +1,34 @@
+{
+  "_key": "!items!adac4df7340c0d6d",
+  "doc": {
+    "_id": "adac4df7340c0d6d",
+    "name": "Blandness",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.25",
+      "key": "blandness",
+      "category": "social",
+      "points": 2,
+      "options": [
+        2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Blends into any crowd; witnesses describe him as \"kinda average\". +1 to the tests of anyone tracking or locating him physically (not magical or Matrix searches). <em>· SRComp p.25</em></p>\n<p><strong>In this system.</strong> Sheet only: the +1 is on someone else's tracking test: the GM adds it.</p>"
+    }
+  },
+  "embedded": {}
+}

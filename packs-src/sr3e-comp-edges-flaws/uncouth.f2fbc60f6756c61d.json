@@ -1,0 +1,34 @@
+{
+  "_key": "!items!f2fbc60f6756c61d",
+  "doc": {
+    "_id": "f2fbc60f6756c61d",
+    "name": "Uncouth",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.27",
+      "key": "uncouth",
+      "category": "social",
+      "points": -2,
+      "options": [
+        -2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>+2 to every Social Skill Test, Negotiation and Etiquette included; common among street muscle and the mark of an amateur. <em>· SRComp p.27</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

@@ -1,0 +1,34 @@
+{
+  "_key": "!items!593efd61ba2598ad",
+  "doc": {
+    "_id": "593efd61ba2598ad",
+    "name": "Astral Chameleon",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.28",
+      "key": "astral-chameleon",
+      "category": "magical",
+      "points": 2,
+      "options": [
+        2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Awakened only. His astral signature fades fast (treated as one Force lower) and is harder to read: +2 to others' attempts to assense it. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> Sheet only: the astral signature code does not take an Awakened character's own modifiers yet; shown for the GM.</p>"
+    }
+  },
+  "embedded": {}
+}

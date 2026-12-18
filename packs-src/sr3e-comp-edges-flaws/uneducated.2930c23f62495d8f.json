@@ -1,0 +1,34 @@
+{
+  "_key": "!items!2930c23f62495d8f",
+  "doc": {
+    "_id": "2930c23f62495d8f",
+    "name": "Uneducated",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.25",
+      "key": "uneducated",
+      "category": "mental",
+      "points": -2,
+      "options": [
+        -2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Only rudimentary schooling: Knowledge Skill points Intelligence x 3, no Academic or Background Knowledge at the start, one language; learning needs an instructor and the first new Academic or Background skill costs double. Not with any education Edge. <em>· SRComp p.25</em></p>\n<p><strong>In this system.</strong> Sheet only: the character-creation limits are the GM's.</p>"
+    }
+  },
+  "embedded": {}
+}

@@ -1,0 +1,34 @@
+{
+  "_key": "!items!eeffd1cc77a32eac",
+  "doc": {
+    "_id": "eeffd1cc77a32eac",
+    "name": "Animal Empathy",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.25",
+      "key": "animal-empathy",
+      "category": "social",
+      "points": 2,
+      "options": [
+        2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>-1 to tests that influence or control an animal, riding included; reluctant to harm animals. Not sentient creatures such as dragons. Tick Active when dealing with the animal. <em>· SRComp p.25</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

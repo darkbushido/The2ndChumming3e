@@ -1,0 +1,34 @@
+{
+  "_key": "!items!134421e395e7ce21",
+  "doc": {
+    "_id": "134421e395e7ce21",
+    "name": "Aptitude",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.18",
+      "key": "aptitude",
+      "category": "skill",
+      "points": 4,
+      "options": [
+        4
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Talent in one skill: -1 to the target number of every test with it. Not when defaulting. Once per skill; the book warns against Combat, Magical and Computer skills. <em>· SRComp p.18</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

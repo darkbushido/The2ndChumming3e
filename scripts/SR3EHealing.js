@@ -35,6 +35,7 @@ import { PermanentSpell } from './data/permanent-spell.mjs';
 import { actorRef } from './data/actor-ref.mjs';
 import { Orders } from './data/orders.mjs';
 import { HealingTime } from './data/healing-time.mjs';
+import { EdgesFlaws } from './data/edges-flaws.mjs';   // ⚖ Quick Healer (SRComp p.21, TODO 432)
 
 const LEVEL_NAME = { L: 'Light', M: 'Moderate', S: 'Serious', D: 'Deadly' };
 const NEXT_DOWN  = { D: 'S', S: 'M', M: 'L', L: '' };
@@ -192,6 +193,11 @@ export class SR3EHealing {
 
   /** A 2D6 at or below current Magic loses a point, and a roll of 2 always does (SR3 p.160) — the rule is MagicLoss. */
   static magicLost(roll, magic) { return MagicLoss.lost(roll, magic); }
+
+  /** Quick Healer (SRComp p.21): −2 on the Healing Test, after every other modifier, never below 2. */
+  static quickHealer(patient, tn) {
+    return tn == null ? tn : EdgesFlaws.healingTarget(tn, patient?.system?.derived?.edgeFlaw);
+  }
 
   /** Does it need a doctor? Body (natural) vs the Wound Table (p.126); Deadly always does (p.127). */
   static attentionTN(level, { stabilizationUnit = false } = {}) {
@@ -725,11 +731,12 @@ export class SR3EHealing {
           ${LEVEL_NAME[s.level]} = TN ${H.WOUND_TEST_TN[s.level]} (p.126). Taken in combat, it costs the next Combat Turn.</div>
           ${chk('unit', 'In a stabilization unit (−2)', !!unit, unit ? `(${esc(unit.name)})` : '')}`);
         if (!f) return;
-        const tn = H.attentionTN(s.level, { stabilizationUnit: f.unit });
+        const tn0 = H.attentionTN(s.level, { stabilizationUnit: f.unit });
+        const tn = H.quickHealer(patient, tn0);
         return H._post(patient, {
           step, rollerId: SR3EHealing.ref(patient), pool: s.bodyNatural + hd.dice, tn, skipWoundMod: true, level: s.level,
           title: `🩺 Does it need a doctor? — ${patient.name}`, rollLabel: 'Roll natural Body',
-          lines: [`Natural Body ${s.bodyNatural}${hdText} vs TN <strong>${tn}</strong>${f.unit ? ' (stabilization unit −2)' : ''}`,
+          lines: [`Natural Body ${s.bodyNatural}${hdText} vs TN <strong>${tn}</strong>${f.unit ? ' (stabilization unit −2)' : ''}${tn !== tn0 ? ' (Quick Healer −2, SRComp p.21)' : ''}`,
                   'Any success: heals without medical attention. None: needs medical attention to heal at all.'],
         });
       }
@@ -758,7 +765,8 @@ export class SR3EHealing {
         const dm = doctor ? H.doctoringModifier({ intensiveCare: f.care === 'icu', magicalCare: f.magicalCare,
           conditions: f.care === 'hospital' || f.care === 'icu' ? 'hospital' : f.conditions,
           magician: s.awakened, body: s.bodyNatural, willpower: s.willNatural }) : { mod: 0, parts: [] };
-        const tn = H.stageTN(lvl, { doctorMod: dm.mod, stabilizationUnit: f.unit });
+        const tn0 = H.stageTN(lvl, { doctorMod: dm.mod, stabilizationUnit: f.unit });
+        const tn = H.quickHealer(patient, tn0);
         return H._post(patient, {
           step, rollerId: SR3EHealing.ref(patient), pool: s.bodyNatural + hd.dice, tn, skipWoundMod: true, level: lvl, care: f.care,
           baseMultiplier: s.record.baseMultiplier ?? 1, timeMultiplier: s.record.timeMultiplier ?? 1,
@@ -769,7 +777,7 @@ export class SR3EHealing {
                       `for ${LEVEL_NAME[lvl]} → ${LEVEL_NAME[NEXT_DOWN[lvl]] ?? 'healed'} · 1 success is the longest; more successes shorten it to the minimum (p.127)`);
                   })(),
                   `Natural Body ${s.bodyNatural}${hdText} vs TN <strong>${tn}</strong>: Healing Table ${H.HEALING_TABLE[lvl].tn}`
-                    + dm.parts.map(([l, v]) => `, ${l} ${v > 0 ? '+' : ''}${v}`).join('') + (f.unit ? ', stabilization unit −2' : ''),
+                    + dm.parts.map(([l, v]) => `, ${l} ${v > 0 ? '+' : ''}${v}`).join('') + (f.unit ? ', stabilization unit −2' : '') + (tn !== tn0 ? ', Quick Healer −2 (SRComp p.21)' : ''),
                   `Base ${H.formatHours(H.HEALING_TABLE[lvl].base)} ÷ successes, never under ${H.formatHours(H.HEALING_TABLE[lvl].min)}.`],
         });
       }

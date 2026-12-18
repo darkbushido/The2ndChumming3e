@@ -1,0 +1,34 @@
+{
+  "_key": "!items!4fd4b60998b71b79",
+  "doc": {
+    "_id": "4fd4b60998b71b79",
+    "name": "Distinctive Style",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.26",
+      "key": "distinctive-style",
+      "category": "social",
+      "points": -1,
+      "options": [
+        -1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>A flair that makes him easy to remember (a green mohawk, a Soviet jacket): -1 on the tests of anyone tracking or locating him physically, not magical or Matrix searches. <em>· SRComp p.26</em></p>\n<p><strong>In this system.</strong> Sheet only: the modifier is on someone else's test: the GM adds it.</p>"
+    }
+  },
+  "embedded": {}
+}

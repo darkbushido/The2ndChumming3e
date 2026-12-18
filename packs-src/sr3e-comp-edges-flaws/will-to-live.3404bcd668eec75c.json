@@ -1,0 +1,36 @@
+{
+  "_key": "!items!3404bcd668eec75c",
+  "doc": {
+    "_id": "3404bcd668eec75c",
+    "name": "Will to Live",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.22",
+      "key": "will-to-live",
+      "category": "physical",
+      "points": 1,
+      "options": [
+        1,
+        2,
+        3
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>One extra Damage Overflow box per point. They only delay dying: they do not move the unconscious threshold or any modifier. <em>· SRComp p.22</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

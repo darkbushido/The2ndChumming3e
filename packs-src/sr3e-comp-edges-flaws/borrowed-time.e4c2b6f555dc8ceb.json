@@ -1,0 +1,34 @@
+{
+  "_key": "!items!e4c2b6f555dc8ceb",
+  "doc": {
+    "_id": "e4c2b6f555dc8ceb",
+    "name": "Borrowed Time",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.19",
+      "key": "borrowed-time",
+      "category": "physical",
+      "points": -6,
+      "options": [
+        -6
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>The character will die in a number of game months the GM rolls in secret (3D6): a fatal illness, a slow poison, a cortex bomb. The player may buy it off with another -6 of Flaws, at the GM's choice. <em>· SRComp p.19</em></p>\n<p><strong>In this system.</strong> Sheet only: the secret roll and the death scene are the GM's.</p>"
+    }
+  },
+  "embedded": {}
+}

@@ -1,0 +1,34 @@
+{
+  "_key": "!items!5892cab4304ce0a8",
+  "doc": {
+    "_id": "5892cab4304ce0a8",
+    "name": "Vindictive",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.25",
+      "key": "vindictive",
+      "category": "mental",
+      "points": -2,
+      "options": [
+        -2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Goes out of his way to avenge every slight, in proportion to it; carries the grudge for ever. <em>· SRComp p.25</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying.</p>"
+    }
+  },
+  "embedded": {}
+}
