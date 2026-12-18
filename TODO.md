@@ -34,14 +34,14 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**55 open.** 377 done — see [TODO-DONE.md](TODO-DONE.md).
+**54 open.** 378 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[431](#431) The Shadowrun Companion — a default book, and its contact rules<br>[432](#432) Edges and Flaws |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox<br>[430](#430) Matrix-book IC types the sheet has no type for — data bomb, Pavlov, scout, cerebropathic, psychotropic |
-| ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[429](#429) 🎨 Walk/run ruler — colour the drag ruler by the token's movement rates |
+| ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number) |
 | 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number)<br>[415](#415) Live pass for spells on vehicles — Foundry was not used when they were built (provisional number)<br>[422](#422) Live pass for foci, ritual sorcery and conjuring extras — Foundry was not used when they were built (provisional number) |
 | 🎨 Art & icons | [184](#184) Adept powers: a meditating figure with an aura<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[286](#286) Pack data no book in the library can verify<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
@@ -408,27 +408,6 @@ Show a chase visually inside the existing chase tracker (`SR3EVehicleChase.js`),
 vehicle with its token picture, the range band between each pursuer and its quarry, vehicle damage and who holds the lead.
 Display only — it reads what the tracker already holds; the GM still decides every outcome. Before building, check the SR3
 chase rules (Rigger 3 / core vehicle combat) for how range is tracked and quote the page. Feature: own branch, after 0.10.0.
-
-## 429. 🎨 Walk/run ruler — colour the drag ruler by the token's movement rates — **the maintainer, 2026-12-17**
-
-**Group:** ✨ Features & UI · **Systems:** initiative, vehicles
-
-**The maintainer's model (2026-12-17):** movement is **declared once for the whole Combat Turn** and is a budget for
-the whole round, **not per activation** — most characters get one, maybe two, passes, and the distance is shared
-across them. **Running affects every activation:** each test in each pass takes the running (or walking) modifier.
-
-What exists: the declaration is `system.movementMode` (the actor sheet's Movement selector), cleared at the end of
-each Combat Turn by `SR3ECombat` (~line 580); since TODO 390 every test window and roll reads it in every pass
-(`scripts/data/movement.mjs`). So the modifier half is done — build the declaring and the ruler:
-- **Declare at the start of the round** where people are looking: a walk/run/stand choice on the combat tracker row
-  and/or the token HUD (and a prompt when a combatant's first pass comes up with nothing declared — an offer, never forced).
-- **The ruler, coloured against the ROUND's budget:** distance moved so far this Combat Turn (Foundry's per-combat
-  movement history) plus the drag — **green** within the walking rate, **yellow** within the running rate,
-  **red** beyond it (SR3 p.108; running rate = Quickness × the metatype's run multiplier). Dragging past walking
-  while declared "walking" offers to switch the declaration to running (never automatic).
-- A vehicle token uses its Speed/Acceleration instead (or is left uncoloured — ask the maintainer if the book is unclear).
-- Never block a move (warn, never refuse); a GM setting turns it off. Check the rates against SR3 p.108 and the
-  metatype table before building.
 
 ### 🧪 Live checks
 
