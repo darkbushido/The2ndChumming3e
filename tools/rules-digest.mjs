@@ -31,10 +31,11 @@ export const BOOKS = {
   MITS: { pdf: 'Shadowrun 3e - Magic in the Shadows.pdf', offset: 1 },
   R3:   { pdf: 'Shadowrun 3e - Rigger 3 Revised {FanPro10662}.pdf', offset: 2 },
   MM:   { pdf: 'Shadowrun 3e - Man and Machine Cyberware {FASA7126}.pdf', offset: 2 },
+  COMP: { pdf: 'Shadowrun 3e - Shadowrun Companion {FASA7905} [no-text].pdf', offset: 1 },
   MAT:  { pdf: 'Shadowrun 3e - Matrix.pdf', offset: 1 },
 };
-const PAGE_RE = /(?:\b(SR3|MDF|CC|MitS|MITS|R3|SOTA2|M&M|MM|Matrix|Cannon Companion)\s+|(?<![A-Za-z0-9&]))pp?\.\s?(\d+)(?:\s?[-–]\s?(\d+))?/g;
-const norm = code => ({ MitS: 'MITS', 'M&M': 'MM', Matrix: 'MAT', 'Cannon Companion': 'CC' }[code] ?? code);
+const PAGE_RE = /(?:\b(SR3|MDF|CC|MitS|MITS|R3|SOTA2|M&M|MM|Matrix|Cannon Companion|SRComp|COMP)\s+|(?<![A-Za-z0-9&]))pp?\.\s?(\d+)(?:\s?[-–]\s?(\d+))?/g;
+const norm = code => ({ MitS: 'MITS', 'M&M': 'MM', Matrix: 'MAT', SRComp: 'COMP', 'Cannon Companion': 'CC' }[code] ?? code);
 
 const read = p => readFileSync(p, 'utf8').replace(/\r\n/g, '\n');
 export const rulesFiles = () => readdirSync(RULES_DIR).filter(f => f.endsWith('.md')).sort();

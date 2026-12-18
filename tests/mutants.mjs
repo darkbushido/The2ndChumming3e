@@ -131,6 +131,15 @@ const GOODKARMA = { module: '../scripts/data/karma-uses.mjs', klass: 'GoodKarma'
 const CPOOL = { module: '../scripts/data/combat-pool.mjs', klass: 'CombatPool' };
 const FUNDS = { module: '../scripts/data/funds.mjs', klass: 'Funds' };
 const CONTACTS = { module: '../scripts/data/contacts.mjs', klass: 'ContactLevels' };
+const CC_MOD = '../scripts/data/companion-contacts.mjs';
+const CC_UPKEEP = { module: CC_MOD, klass: 'ContactUpkeep' };
+const CC_RAISE  = { module: CC_MOD, klass: 'ContactRaise' };
+const CC_FOF    = { module: CC_MOD, klass: 'FriendsOfAFriend' };
+const CC_WP     = { module: CC_MOD, klass: 'WrongParty' };
+const CC_KNOW   = { module: CC_MOD, klass: 'ContactKnowledge' };
+const CC_CONTEST = { module: CC_MOD, klass: 'ContactContest' };
+const CC_ENEMY  = { module: CC_MOD, klass: 'Enemies' };
+const CC_INTL   = { module: CC_MOD, klass: 'InternationalContacts' };
 const WALLBARRIER = { module: '../scripts/data/wall-barrier.mjs', klass: 'WallBarrier' };
 const LEGWORK = { module: '../scripts/data/legwork.mjs', klass: 'Legwork' };
 const GMONLY = { module: '../scripts/data/gm-only-fields.mjs', klass: 'GmOnlyFields' };
@@ -9962,5 +9971,121 @@ export const MUTANTS = [
     id: 'shock-override-anyone', suite: 'shock-charges',
     source: { file: 'scripts/sr3e.js', to: "if (!game.user.isGM) return _denyBtn(btn, 'Only the GM delivers the shock of a spent weapon.');", from: "if (false) return _denyBtn(btn, 'Only the GM delivers the shock of a spent weapon.');" },
     was: 'any player could deliver a spent glove\'s shock anyway (TODO 239)',
+  },
+  /* ── TODO 431 — the Shadowrun Companion's contacts and enemies (SRComp pp.59-72) ── */
+  {
+    id: 'comp-upkeep-flat-cost', suite: 'companion-contacts', ...CC_UPKEEP, method: 'cost',
+    was: 'every contact cost the Level 1 figure (500¥) a year; the Contact Upkeep Table is 500 / 3,000 / 7,000 (SRComp p.60)',
+    impl: () => 500,
+  },
+  {
+    id: 'comp-upkeep-skipped-years-forgiven', suite: 'companion-contacts', ...CC_UPKEEP, method: 'status', needsOriginal: 'statusOriginal',
+    was: 'a year with no payment at all was not counted as a lapse, only a short one (SRComp p.60: the Level drops when the cost is not spent)',
+    impl: function (sys, wt) { const r = this.statusOriginal(sys, wt); const rec = Math.trunc(Number(sys?.upkeepYear)) || 0; return { ...r, lapsedYears: rec > 0 && rec < r.year ? ((Math.trunc(Number(sys.upkeepSpent)) || 0) < r.due ? 1 : 0) : 0 }; },
+  },
+  {
+    id: 'comp-level-1-drops-to-0', suite: 'companion-contacts', ...CC_UPKEEP, method: 'drop',
+    was: 'a Level 1 contact "dropped a Level" instead of being lost (its three options: gone, an enemy, Bad Reputation) (SRComp p.60)',
+    impl: level => ({ level: Math.max(0, (Number(level) || 1) - 1), lost: false }),
+  },
+  {
+    id: 'comp-raise-cost-old-level', suite: 'companion-contacts', ...CC_RAISE, method: 'cost',
+    was: 'a raise cost twice the CURRENT Level (2 / 4) instead of twice the new one (4 / 6) (SRComp p.60)',
+    impl: level => { const l = Math.min(3, Math.max(1, Math.trunc(Number(level)) || 1)); return l >= 3 ? null : 2 * l; },
+  },
+  {
+    id: 'comp-raise-past-level-3', suite: 'companion-contacts', ...CC_RAISE, method: 'cost',
+    was: 'a Level 3 contact could be raised to Level 4 (SRComp p.60: contacts go to Level 3)',
+    impl: level => 2 * ((Math.min(3, Math.max(1, Math.trunc(Number(level)) || 1))) + 1),
+  },
+  {
+    id: 'comp-fof-levels-reversed', suite: 'companion-contacts', ...CC_FOF, method: 'row',
+    was: 'the FOF table was read bottom-up: Level 1 got the Level 3 row (+2) and Level 3 the +6 (SRComp p.62)',
+    impl: level => ({ 1: { tn: 2, multiplier: null, wrongParty: 0 }, 2: { tn: 4, multiplier: 2, wrongParty: -1 }, 3: { tn: 6, multiplier: 3, wrongParty: -2 } })[Math.min(3, Math.max(1, Math.trunc(Number(level)) || 1))],
+  },
+  {
+    id: 'comp-fof-after-first-ignored', suite: 'companion-contacts', ...CC_FOF, method: 'chain',
+    was: 'a second FOF added only its own row, not the "each FOF after the first" +2 TN and −2 Wrong Party (SRComp p.62)',
+    impl: (levels, { askingAround = false } = {}) => {
+      const T = { 1: [6, 3, -2], 2: [4, 2, -1], 3: [2, null, 0] };
+      const list = (levels ?? []).map(l => Math.min(3, Math.max(1, Math.trunc(Number(l)) || 1)));
+      let tn = 0, wp = 0, multiplier = 1, gmDecides = false;
+      for (const l of list) { tn += T[l][0]; wp += T[l][2]; if (T[l][1] == null) gmDecides = true; else multiplier *= T[l][1]; }
+      if (askingAround) wp -= 3;
+      return { count: list.length, levels: list, tn, wrongParty: wp, multiplier: list.length ? multiplier : 1, gmDecides };
+    },
+  },
+  {
+    id: 'comp-fixer-one-fof-per-level', suite: 'companion-contacts', ...CC_FOF, method: 'perLevel',
+    was: 'a fixer or Mr. Johnson knew one contact per Level like anyone else; the book gives them two (SRComp p.62)',
+    impl: () => 1,
+  },
+  {
+    id: 'comp-wrong-party-one-die', suite: 'companion-contacts', ...CC_WP, method: 'people',
+    was: 'the Wrong Party Test counted only the runners, not the contact and each FOF (SRComp p.63: everyone involved)',
+    impl: ({ runners = 1, extra = 0 } = {}) => Math.max(1, Math.trunc(Number(runners)) || 1) + Math.max(0, Math.trunc(Number(extra)) || 0),
+  },
+  {
+    id: 'comp-wrong-party-base-tn-5', suite: 'companion-contacts', ...CC_WP, method: 'targetNumber',
+    was: 'the Wrong Party base target number was 5; SRComp p.63 gives 6',
+    impl: ({ base = 5, fofModifier = 0, other = 0 } = {}) => Math.max(2, (Math.trunc(Number(base)) || 5) + (Math.trunc(Number(fofModifier)) || 0) + (Math.trunc(Number(other)) || 0)),
+  },
+  {
+    id: 'comp-wrong-party-fof-raises-tn', suite: 'companion-contacts', ...CC_WP, method: 'targetNumber',
+    was: 'the FOF Wrong Party modifier raised the target number instead of lowering it ("these are negative modifiers", SRComp p.63)',
+    impl: ({ base = 6, fofModifier = 0, other = 0 } = {}) => Math.max(2, (Math.trunc(Number(base)) || 6) - (Math.trunc(Number(fofModifier)) || 0) + (Math.trunc(Number(other)) || 0)),
+  },
+  {
+    id: 'comp-wrong-party-tiers-shifted', suite: 'companion-contacts', ...CC_WP, method: 'consequence', needsOriginal: 'consequenceOriginal',
+    was: 'the Wrong Party Table tiers were read 1-5 / 6-10 / 11-15 / 16+ instead of 1-4 / 5-8 / 9-12 / 13+ (SRComp p.64)',
+    impl: function (n) { const s = Math.trunc(Number(n)) || 0; return s < 1 ? null : this.consequenceOriginal(s <= 5 ? 1 : s <= 10 ? 5 : s <= 15 ? 9 : 13); },
+  },
+  {
+    id: 'comp-knowledge-fixer-minus-2', suite: 'companion-contacts', ...CC_KNOW, method: 'targetNumber',
+    was: 'a fixer or Mr. Johnson got the specialty −2 instead of the −3 the Contact Knowledge Table gives (SRComp p.67)',
+    impl: (key, { specialty = false, fixerOrJohnson = false } = {}) => {
+      const T = { general: 2, details: 4, more: 6, specific: 8, notyet: 12, beyond: 14 };
+      return T[key] == null ? null : Math.max(2, T[key] - (specialty ? 2 : 0) - (fixerOrJohnson ? 2 : 0));
+    },
+  },
+  {
+    id: 'comp-contest-ignores-level', suite: 'companion-contacts', ...CC_CONTEST, method: 'modifier', needsOriginal: 'modifierOriginal',
+    was: 'the Success Contest ignored the contact\'s own Level (+1 / +2) (SRComp p.68)',
+    impl: function (o = {}) { return this.modifierOriginal({ ...o, level: 1 }); },
+  },
+  {
+    id: 'comp-intl-fee-no-floor', suite: 'companion-contacts', ...CC_INTL, method: 'tnWithExtraFee',
+    was: 'paying extra could take an international test below TN 2 (SRComp p.65: to a minimum of 2)',
+    impl: (tn, tenths) => Math.trunc(Number(tn)) - Math.max(0, Math.trunc(Number(tenths)) || 0),
+  },
+  {
+    id: 'comp-enemy-points-per-rating', suite: 'companion-contacts', ...CC_ENEMY, method: 'points',
+    was: 'Characteristic Points were 3 per Rating; the Enemy Rating Table gives 0 / 4 / 6 / 8 / 11 / 14 / 17 (SRComp p.69)',
+    impl: rating => 3 * Math.min(6, Math.max(0, Math.trunc(Number(rating)) || 0)),
+  },
+  {
+    id: 'comp-enemy-lost-contact-no-rise', suite: 'companion-contacts', ...CC_ENEMY, method: 'raiseAll',
+    was: 'losing every contact left the enemies\' Ratings alone; SRComp p.60 raises every enemy\'s Priority by 1',
+    impl: list => (list ?? []).map(e => ({ ...e })),
+  },
+  {
+    id: 'comp-book-default-off', suite: 'companion-contacts',
+    source: { file: 'scripts/config.js', to: "edition: 'SR3', enabled: true, note: 'Rules only", from: "edition: 'SR3', enabled: false, note: 'Rules only" },
+    was: 'the Companion shipped switched off; the maintainer wants it on by default (TODO 431)',
+  },
+  {
+    id: 'comp-wrong-party-anyone-rolls', suite: 'companion-contacts',
+    source: { file: 'scripts/sr3e.js', to: "if (!game.user.isGM) return _denyBtn(btn, deny);", from: "if (false) return _denyBtn(btn, deny);" },
+    was: 'any player could press the GM\'s Wrong Party Test (or approve a Karma raise) (TODO 431)',
+  },
+  {
+    id: 'comp-raise-karma-not-spent', suite: 'companion-contacts',
+    source: { file: 'scripts/SR3EContactRules.js', to: "await actor.update({ 'system.karma': have - a.cost },", from: "await actor.update({ 'system.karma': have },"},
+    was: 'an approved raise changed the Level but never took the Karma (SRComp p.60)',
+  },
+  {
+    id: 'comp-legwork-fof-tn-dropped', suite: 'companion-contacts',
+    source: { file: 'scripts/SR3ELegwork.js', to: "other: choice.other + (choice.comp?.tnMod ?? 0) });", from: "other: choice.other });" },
+    was: 'the Legwork roll ignored the Friends-of-a-Friend target number modifier the dialog showed (SRComp p.62)',
   },
 ];

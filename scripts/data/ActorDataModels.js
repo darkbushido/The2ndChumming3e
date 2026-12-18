@@ -286,6 +286,9 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       sin:                     new StringField({ initial: '' }),
       // 📄 Permits held · SR3 pp.273-274: [{ name, type: 'possess'|'transport' }], matched to items by name.
       permits:                 new ArrayField(new ObjectField(), { initial: () => [] }),
+      // 👤 Enemies · SRComp pp.68-72 (TODO 431): [{ id, name, rating 0-6, power, motivation, knowledge 0-6, notes }].
+      // Rules in scripts/data/companion-contacts.mjs. The GM may change any number at any time.
+      enemies:                 new ArrayField(new ObjectField(), { initial: () => [] }),
       upkeep:                  new ArrayField(new SchemaField({
         id:        new StringField({ initial: '' }),
         kind:      new StringField({ initial: 'other', choices: ['lifestyle', 'docwagon', 'other'] }),
