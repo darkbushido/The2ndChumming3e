@@ -34,11 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**58 open.** 372 done — see [TODO-DONE.md](TODO-DONE.md).
+**58 open.** 374 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [209](#209) Barrier Ratings on map walls, and blasts that open ½-metre holes<br>[239](#239) Shock Glove charges<br>[269](#269) Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number) |
+| 📕 Rules not implemented | [239](#239) Shock Glove charges<br>[315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[368](#368) Gyros not modelled, and #18's last live steps — remainder of [#18](TODO-DONE.md#18) (provisional number)<br>[431](#431) The Shadowrun Companion — a default book, and its contact rules<br>[432](#432) Edges and Flaws |
 | 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox<br>[430](#430) Matrix-book IC types the sheet has no type for — data bomb, Pavlov, scout, cerebropathic, psychotropic |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[360](#360) Gunsmithing in play — designer, sheet and FCU (remainder of [#279](TODO-DONE.md#279))<br>[429](#429) 🎨 Walk/run ruler — colour the drag ruler by the token's movement rates |
@@ -50,48 +50,6 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
 ### 📕 Rules not implemented
-
-## 209. Barrier Ratings on map walls, and blasts that open ½-metre holes — **requested 2026-10-11**
-
-**Group:** 📕 Rules not implemented · **Systems:** ranged, damage
-
-Map walls stop a grenade today (`SR3EActor._wallBetween`, TODO 149), but they have no Barrier
-Rating. The 🧱 "wall fell" dialog asks the GM for one each time, and nothing changes the wall
-afterwards. Wanted:
-
-- **A Barrier Rating per wall.** Store it in a system flag on the WallDocument
-  (`flags.The2ndChumming3e.barrierRating`, plus the material), with a field added to Foundry's wall
-  config dialog through its render hook. Add a bulk set: select walls, pick a material from the
-  Barrier Rating Table (SR3 p.124, `SR3E.barrierRatings`). Add a scene default for walls nobody set.
-- **Read it, don't ask.** The 🧱 "wall fell" dialog (`handleBlastWallFell`) and Chunky Salsa
-  ([#204](#204)) take the rating from the wall that blocked the blast. It stays editable in the
-  dialog.
-- **Apply the Barrier Effect Table (SR3 p.124) to the wall, by GM click.** Offer, never apply: the
-  card offers the result and the GM clicks.
-  - Power ≥ ½ the rating: the wall is damaged. Write rating − 1 back to the wall.
-  - Power > the rating: for every increment of ½ the rating by which Power exceeds it, open a
-    **½-metre hole** and reduce the rating by 1. Make the hole by **splitting the wall segment**
-    around the impact point (the collision point `_wallBetween` returns) into two walls with a
-    gap. Don't delete or disable the whole wall. Several increments widen the one hole.
-  - Make it reversible: record the original segment on the new walls' flags so the GM can restore it.
-- Wall writes are GM-only; the 🧱 button already is.
-- Put the pure parts in `scripts/data/`: the effect-table outcome (holes, new rating), and the
-  segment split (impact point, hole width in scene units, clamping at the wall's ends, a wall
-  shorter than the hole). Unit-test them and add mutants; the live split goes in a Foundry
-  checklist step.
-- **Ask the maintainer:** whether doors and windows take a rating; what happens when the hole
-  reaches a wall's end or a wall is shorter than ½ m; and whether a hole lets later blasts and
-  line of sight through (it should, as walls are just gone there).
-
-Related: [#204](#204) (Chunky Salsa reads map walls) and "chunky-salsa wall strength" in
-[#176](TODO-DONE.md#176). This is a feature, so it goes on a branch.
-
-**Shooting a barrier — added 2026-10-18 from the 0.7.0 rules check** (`rules/weapons.md#94`, `#95`, `#97`).
-The weapon flow has no barrier target at all; the only barrier code is the GM's 🧱 Barrier Damage calculator
-(`_openBarrierDamageCalculator`, `sr3e.js`) and the grenade wall button. When a gun can target a barrier, the
-ammunition rules apply (SR3 p.116): **APDS** halves the Barrier Rating; **explosive / EX-explosive** make the
-attack TN twice the Barrier Rating and the barrier takes damage as at half its rating; **flechette** doubles
-the Barrier Rating.
 
 ## 239. Shock Glove charges — **found in the 0.7.0 rules check, 2026-10-19**
 
@@ -150,6 +108,45 @@ or becomes a fix.
 
 - M&M's **Cyberarm Gyromount** (cyberware, its own rules) and **vehicle gyro gear** — not modelled.
 - Live: `packs:install` + full restart after merge (Foundry closed), and the shotgun-shot smartlink row (TESTING §40, TODO 57's boxes).
+
+## 431. The Shadowrun Companion — a default book, and its contact rules — **the maintainer, 2026-12-17**
+
+**Group:** 📕 Rules not implemented · **Systems:** books, karma
+
+The maintainer wants the **Shadowrun Companion** (FASA7905) **on by default**. The system has no book code for it yet.
+The PDF has **no text layer**, so read its pages as images (`pdftoppm -r 90`; PDF page = printed page + 1) and paraphrase.
+
+**To build:**
+- **The book.** Add a `SOURCE_BOOKS` entry in `scripts/config.js` (`enabled: true`), its code in
+  `.claude/rules/source-books.md` and the rules-digest citation check, so `SRComp p.NN` citations pass.
+- **Contact upkeep (Companion p.60).** A yearly cost by Level (500¥ / 3,000¥ / 7,000¥), and a contact can drop a Level
+  when it isn't paid or kept up. Track the year's upkeep spent per contact. Warn; the GM decides any drop.
+- **Raising a contact (p.60).** One Level at a time for Karma equal to 2 × the new Level, with the GM's approval, through
+  the Karma ledger. A Level 3 needs the GM's say.
+- **Friends of a Friend (pp.62-63).** On the Legwork card, an FOF's Level gives its Etiquette TN modifier, cost/time
+  multiplier and Wrong Party modifier. Each FOF after the first adds +2. Fixers and Mr. Johnsons know two contacts at each Level.
+- Read pp.63-64 ("The Walls Have Ears", special contacts) and pp.68-72 (Enemies), and build what is mechanical.
+- Offer, never apply. Unit tests, mutants and a TESTING section, as every change.
+
+## 432. Edges and Flaws — **the maintainer, 2026-12-17**
+
+**Group:** 📕 Rules not implemented · **Systems:** karma, books
+
+Edges and Flaws are not implemented. Only a stray Ambidexterity Edge field exists (CC p.96). They come from the
+**Shadowrun Companion** pp.15-31 (no text layer; read the page images), with more in other books (CC, MitS, M&M), so this
+depends on [#431](#431)'s book code.
+
+**To build:**
+- An `edge`/`flaw` item type (or one `quality` type with a sign). It carries the point value (some ranged), the book and
+  page, and its mechanical effect where one exists.
+- A compendium of every Edge and Flaw in the default books, paraphrased.
+- Character creation: the point balance against the Companion's limits (p.16).
+- The mechanical ones wired where the system already has the hook: Attribute and Skill Edges, Physical Edges and Flaws
+  (for example Toughness, Allergy), Mental Flaws (for example Combat Monster), Magical and Matrix Edges and Flaws.
+  Purely roleplaying ones show on the sheet only.
+- Buying off a Flaw with Karma, and gaining one in play (Hung Out to Dry, Bad Reputation, from 431's upkeep; MitS
+  Queen-lost Mental Flaws, `insect-hive.mjs`).
+- Offer, never apply. Every Edge and Flaw stays editable. Unit tests, mutants and a TESTING section.
 
 ### 🪄 Spells & drugs
 
