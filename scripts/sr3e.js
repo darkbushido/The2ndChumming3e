@@ -4102,6 +4102,9 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     ['sr-orthoic-roll-btn',    () => game.user.isGM,                    (_btn, pl) => SR3EOrthoIC.rollShot(pl)],
     ['sr-orthoic-opt-btn',     () => game.user.isGM,                    (_btn, pl) => SR3EOrthoIC.rollShot(pl)],
     ['sr-orthoic-apply-btn',   pl => _mineId(pl.actorId),               (_btn, pl) => SR3EOrthoIC.apply(pl)],
+    // 💣🧠 TODO 430: the decker resists a data bomb and takes the psychotropic Willpower Test (the decker's own roll); the cerebropathic shot and the
+    // conditioning Edge/Flaw offer are the GM's. `deckerActorId` is passed explicitly: it is not one of `_payloadActorId`'s keys.
+    ['sr-orthoic-cond-btn',    pl => (pl.test === 'bomb' || pl.test === 'will') ? _isDeciderId(pl.deckerActorId) : game.user.isGM, (_btn, pl) => SR3EOrthoIC.conditioning(pl)],
   ]) {
     html.querySelectorAll(`.${cls}`).forEach((btn, i) => {
       const pl = _payload(btn) ?? {};

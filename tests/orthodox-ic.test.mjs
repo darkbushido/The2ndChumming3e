@@ -1,5 +1,6 @@
 /** Orthodox IC that does not fight like killer IC · SR3 pp.227-231, Matrix pp.104-109 · TODO 404. Pure rules, plus the wiring. */
-import { OrthodoxIC as IC } from '../scripts/data/orthodox-ic.mjs';
+import { OrthodoxIC as IC, PSYCHO_EFFECTS } from '../scripts/data/orthodox-ic.mjs';
+import { OrthodoxBlackIC } from '../scripts/data/orthodox-black-ic.mjs';
 import { readSource as read } from './helpers/source.mjs';
 
 export const name = 'orthodox-ic';
@@ -12,7 +13,7 @@ export async function run(t) {
     ['probe', 'trace', 'blaster', 'crippler', 'tar', 'tar', 'scramble', 'killer', 'ripper', 'crippler', 'sparky', 'black', 'black']);
   t.eq('"Crippler" is not a ripper though it contains "rip"; the book\'s ripper nicknames are', ['Crippler', 'Acid-Rip', 'mark-rip', 'Bind-Rip'].map(x => IC.kind(x)),
     ['crippler', 'ripper', 'ripper', 'ripper']);
-  t.is('an unknown type reads null (the GM edits)', IC.kind('Pavlov'), null);
+  t.is('an unknown type reads null (the GM edits)', IC.kind('Fluffy'), null);
   t.eq('probe, scramble and tar are reactive; the attackers are not', ['probe', 'scramble', 'tar', 'killer', 'crippler', 'trace'].map(k => IC.isReactive(k)),
     [true, true, true, false, false, false]);
   t.eq('the five that do not attack like killer IC', ['probe', 'scramble', 'crippler', 'ripper', 'trace', 'killer', 'blaster', 'sparky', 'black'].map(k => IC.specialAttack(k)),
@@ -101,4 +102,79 @@ export async function run(t) {
   t.ok('the IC sheet offers the attribute and explains what each type does',
     read('scripts/sheets/SR3EICSheetOrthodox.js').includes('system.orthodoxIcAttribute') && read('scripts/sheets/SR3EICSheetOrthodox.js').includes('_buildTypeNote'));
   t.ok('the IC model has the attribute field', /orthodoxIcAttribute:\s*new StringField/.test(read('scripts/data/ActorDataModels.js')));
+
+  /* ── TODO 430 — the Matrix book's new IC (Matrix pp.103-109) ── */
+  t.eq('the five new types name their behaviour; cerebropathic and psychotropic are named before "black"',
+    ['Data Bomb', 'data-bomb', 'Pavlov', 'Scout', 'Cerebropathic Black IC', 'Psychotropic Black IC'].map(x => IC.kind(x)),
+    ['databomb', 'databomb', 'pavlov', 'scout', 'cerebropathic', 'psychotropic']);
+  t.eq('bombs are reactive, scout is not; black IC and its two variants are black',
+    [IC.isReactive('databomb'), IC.isReactive('pavlov'), IC.isReactive('scout'), IC.isBlack('black'), IC.isBlack('cerebropathic'), IC.isBlack('psychotropic'), IC.isBlack('killer')],
+    [true, true, false, true, true, true, false]);
+  t.eq('bombs and scout have their own flow', ['databomb', 'pavlov', 'scout', 'cerebropathic'].map(k => IC.specialAttack(k)), [true, true, true, false]);
+  t.eq('the book pages are cited', [IC.PAGES.databomb, IC.PAGES.pavlov, IC.PAGES.scout, IC.PAGES.cerebropathic, IC.PAGES.psychotropic],
+    ['Matrix p.103', 'Matrix p.104', 'Matrix p.104', 'Matrix p.107', 'Matrix pp.108-109']);
+
+  /* Data bomb: Scaramouche's rating-6 bomb (p.103-104) */
+  t.eq('a successful System Test sets it off; a failed one does not',
+    [IC.bombExplodes({ kind: 'databomb', systemHits: 1 }), IC.bombExplodes({ kind: 'databomb', systemHits: 0 })], [true, false]);
+  t.is('attacking it sets it off whether or not the attack hits', IC.bombExplodes({ kind: 'databomb', attacked: true, systemHits: 0 }), true);
+  t.is('a defused bomb does nothing, even when accessed', IC.bombExplodes({ kind: 'databomb', systemHits: 3, defused: true }), false);
+  t.eq('Pavlov needs MORE than half its Rating (rounded down): rating 6 → threshold 3',
+    [IC.pavlovThreshold(6), IC.pavlovThreshold(5), IC.pavlovAccess(3, 6), IC.pavlovAccess(4, 6)], [3, 2, false, true]);
+  t.eq('…so a Pavlov explodes only past the threshold', [IC.bombExplodes({ kind: 'pavlov', systemHits: 3, rating: 6 }), IC.bombExplodes({ kind: 'pavlov', systemHits: 4, rating: 6 })], [false, true]);
+  t.eq('a data bomb does (Rating)D, Pavlov (Rating)M', [IC.bombDamage({ kind: 'databomb', rating: 6 }), IC.bombDamage({ kind: 'pavlov', rating: 6 })],
+    [{ power: 6, level: 'D' }, { power: 6, level: 'M' }]);
+  t.is('Scaramouche: armor-4 takes the 6D to Power 2 → TN 2', IC.bombResistTN({ rating: 6, armor: 4 }), 2);
+  t.is('the TN never falls below 2', IC.bombResistTN({ rating: 3, armor: 9 }), 2);
+  t.eq('Scaramouche\'s 6 successes stage the 6D down three levels to L; 2 successes make it S; 8 wash it away',
+    [IC.bombStaged({ kind: 'databomb', successes: 6 }), IC.bombStaged({ kind: 'databomb', successes: 2 }), IC.bombStaged({ kind: 'databomb', successes: 8 })],
+    [{ level: 'L', boxes: 1, damaged: true }, { level: 'S', boxes: 6, damaged: true }, { level: null, boxes: 0, damaged: false }]);
+  t.is('Pavlov staged: 4 successes take M to nothing, 0 leave M', [IC.bombStaged({ kind: 'pavlov', successes: 4 }).damaged, IC.bombStaged({ kind: 'pavlov', successes: 0 }).level].join(), 'false,M');
+  t.eq('the bomb crashes: its Rating goes on the tally unless suppressed; Pavlov never does; a trace adds 1',
+    [IC.bombTally({ kind: 'databomb', rating: 6 }), IC.bombTally({ kind: 'databomb', rating: 6, suppressed: true }), IC.bombTally({ kind: 'pavlov', rating: 6 }), IC.bombTally({ kind: 'databomb', rating: 6, traced: true })],
+    [6, 0, 0, 7]);
+
+  /* Scout: Grid Reaper's 4 successes add 4 dice, capped by the Rating (p.104) */
+  t.eq('probing adds the successes, then cumulates, up to the Rating', [IC.scoutBonus(0, 4, 6), IC.scoutBonus(4, 4, 6), IC.scoutBonus(2, 0, 6)], [4, 6, 2]);
+  t.is('the killer IC rolls Security Value + the bonus: 6 + 4 = 10', IC.scoutAttackDice(6, 4), 10);
+
+  /* Cerebropathic (p.107) */
+  t.eq('double the Rating against the higher of Willpower and Intelligence', IC.brainTest({ rating: 5, willpower: 4, intelligence: 6 }), { dice: 10, tn: 6 });
+  t.eq('1 Stress Point per success; a cold ASIST is immune; an ICCM filter halves',
+    [IC.brainStress({ successes: 5 }), IC.brainStress({ successes: 5, cold: true }), IC.brainStress({ successes: 5, iccm: true })],
+    [{ points: 5, immune: false, halved: false }, { points: 0, immune: true, halved: false }, { points: 2, immune: false, halved: true }]);
+  t.eq('the Effects Table: 1-3 Intelligence, 4 Willpower, 5-6 implant', [1, 3, 4, 5, 6].map(d => IC.brainStressTarget(d)), ['intelligence', 'intelligence', 'willpower', 'implant', 'implant']);
+
+  /* Psychotropic (pp.108-109) */
+  t.eq('the Willpower TN: Rating + 1 Light, 2 Moderate, 3 Serious, 4 Deadly', ['L', 'M', 'S', 'D'].map(l => IC.psychoTN({ rating: 5, level: l })), [6, 7, 8, 9]);
+  t.is('a cold ASIST takes 2 off, never below 2', [IC.psychoTN({ rating: 5, level: 'M', cold: true }), IC.psychoTN({ rating: 1, level: 'L', cold: true })].join(), '5,2');
+  t.eq('one success shrugs it off; none implants it', [IC.psychoImplanted(1), IC.psychoImplanted(0)], [false, true]);
+  t.eq('cyberphobia adds the Rating to the TNs; the later tests use the Rating as TN; positive conditioning is +2',
+    [IC.phobiaPenalty(6), IC.psychoEffectTN(6), IC.conditioningPenalty()], [6, 6, 2]);
+  t.eq('frenzy is calmed by tranq patches equal to the Rating, or Control Emotions of that Force, for 24 hours', IC.frenzyCalm(5), { patches: 5, spellForce: 5, hours: 24 });
+  t.eq('care: detect vs Willpower less the PAB, Rating hours; a month\'s test at the Rating; therapy Rating × 2 hours; Mind Probe 5 successes',
+    IC.psychoCare({ rating: 6, willpower: 5, pab: 2 }), { detectTN: 3, detectHours: 6, monthlyTN: 6, therapyHours: 12, mindProbeSuccesses: 5 });
+  t.eq('the four effects and the Companion Flaw each is offered', Object.entries(PSYCHO_EFFECTS).map(([k, e]) => `${k}:${e.flaws.join('+')}`),
+    ['cyberphobia:phobia', 'judas:compulsive', 'frenzy:impulsive+compulsive', 'positive:compulsive']);
+  t.ok('every offered Flaw exists in the Edges and Flaws packs',
+    Object.values(PSYCHO_EFFECTS).flatMap(e => e.flaws).every(k => ['phobia', 'compulsive', 'impulsive'].includes(k)
+      && read('scripts/data/edges-flaws-catalog.mjs').includes(`'${k}'`)));
+  t.is('black IC kind: cerebropathic and psychotropic are non-lethal', [OrthodoxBlackIC.kind('Cerebropathic Black IC'), OrthodoxBlackIC.kind('Psychotropic Black IC'), OrthodoxBlackIC.kind('Black IC (Lethal)')].join(), 'nonlethal,nonlethal,lethal');
+
+  /* The wiring */
+  t.ok('the sheet offers the five types and explains them', ['Data Bomb', 'Pavlov', 'Scout', 'Cerebropathic Black IC', 'Psychotropic Black IC'].every(x => read('scripts/sheets/SR3EICSheetOrthodox.js').includes(`'${x}'`))
+    && ['databomb:', 'pavlov:', 'scout:', 'cerebropathic:', 'psychotropic:'].every(x => read('scripts/sheets/SR3EICSheetOrthodox.js').includes(x)));
+  t.ok('⚔ routes bombs and scout to their flows; scout can fall back to the cybercombat attack',
+    flow.includes("kind === 'databomb' || kind === 'pavlov'") && flow.includes("if (kind === 'scout') return SR3EOrthoIC.scout(ic)") && flow.includes("if (got.mode === 'fight') return false;"));
+  t.ok('the new cards are registered', ['orthoBomb:', 'orthoScout:', 'orthoPsycho:', 'orthoBrain:'].every(s => actor.includes(s)));
+  t.ok('the conditioning button is the decker\'s for the bomb and the Willpower Test, the GM\'s for the brain shot and the Flaw offer, and names deckerActorId itself',
+    /'sr-orthoic-cond-btn',\s+pl => \(pl\.test === 'bomb' \|\| pl\.test === 'will'\) \? _isDeciderId\(pl\.deckerActorId\) : game\.user\.isGM/.test(main));
+  t.ok('the Flaw is added through the Edges and Flaws API, as taken in play, only from the GM\'s click',
+    /static async offerFlaw[\s\S]*?if \(!game\.user\.isGM\) return false;[\s\S]*?SR3EEdgesFlaws\.add\(actor, entry, \{[^}]*origin: 'play'/.test(flow));
+  t.ok('psychotropic and cerebropathic hits go through the black-IC card; a scout\'s dice are pre-filled and spent',
+    actor.includes('SR3EOrthoIC.variantHtml(ctx, staged)') && actor.includes('OrthodoxIC.scoutAttackDice(secVal, scoutOf(a))') && actor.includes("unsetFlag('The2ndChumming3e', 'scoutDice')"));
+  t.ok('a new run clears the scout dice too', read('scripts/sheets/SR3EActorSheet.js').includes("'flags.The2ndChumming3e.-=scoutDice': null"));
+  t.ok('variants that down the icon keep the link like black IC', flow.includes('if (IC.isBlack(kind)) {') && flow.includes("IC.kind(ctx.icType) === 'cerebropathic'"));
+  t.ok('the black-IC kind reads the two variants as non-lethal', read('scripts/data/orthodox-black-ic.mjs').includes("if (/cerebropathic|psychotropic/.test(t)) return 'nonlethal';"));
+  t.ok('the stress and implant writes are click-only', /action === 'attrStress'/.test(flow) && /action === 'implantStress'/.test(flow));
 }

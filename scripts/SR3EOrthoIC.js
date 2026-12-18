@@ -6,7 +6,7 @@
  * Cards announce and offer: a tally, an attribute, the MPCP, a trace flag are written only on a click.
  */
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
-import { OrthodoxIC as IC } from './data/orthodox-ic.mjs';
+import { OrthodoxIC as IC, PSYCHO_EFFECTS } from './data/orthodox-ic.mjs';
 import { OrthodoxCybercombat as CC } from './data/orthodox-cybercombat.mjs';
 import { OrthodoxBlackIC } from './data/orthodox-black-ic.mjs';
 import { HackingPool } from './data/hacking-pool.mjs';
@@ -21,6 +21,8 @@ const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 /** The owner writes; anyone else asks the GM (`sr3e.actor.set`). */
 const setActor = (actor, changes) => (actor.isOwner ? actor.update(changes)
   : game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: actor.uuid, changes }));
+/** An implant on the actor the button's owner (or the GM) is allowed to write. */
+const setItem = (item, changes) => item.update(changes);
 
 export class SR3EOrthoIC {
 
@@ -80,6 +82,8 @@ export class SR3EOrthoIC {
     if (kind === 'scramble') { await SR3EOrthoIC.scramble(ic); return true; }
     if (kind === 'crippler' || kind === 'ripper') { await SR3EOrthoIC.cripple(ic, kind); return true; }
     if (kind === 'trace') { await SR3EOrthoIC.trace(ic); return true; }
+    if (kind === 'databomb' || kind === 'pavlov') { await SR3EOrthoIC.bomb(ic, kind); return true; }
+    if (kind === 'scout') return SR3EOrthoIC.scout(ic);   // false → it fights as killer IC (cybercombat)
     return false;
   }
 
@@ -351,7 +355,7 @@ export class SR3EOrthoIC {
           ${sparky ? 'persona' : 'icon'} lets it shoot the MPCP${sparky ? ' (MPCP + 2) and jolt the decker' : ''} (${IC.PAGES[kind]}).</div>
         ${SR3EOrthoIC.rollButton({ ...pl, kind }, `🎲 ${sparky ? 'Sparky' : 'Blaster'} Test vs MPCP (GM)`)}` };
     }
-    if (kind === 'black') {
+    if (IC.isBlack(kind)) {
       return { iconDown: true, html: `<div class="sr-staging-result" style="color:var(--sr-red)">☠ ${esc(ctx.deckerName)}'s icon is DOWN, but the Matrix connection stays up
           (${IC.PAGES.black}): the IC takes control of the icon bandwidth, its Rating counts +2 (${IC.blackRating(ctx.icRating ?? 0, true)}), and the decker can only try to
           jack out — a Complex Action and Willpower (${IC.blackRating(ctx.icRating ?? 0, true)}) Test, with one more attack first.</div>` };
@@ -362,6 +366,13 @@ export class SR3EOrthoIC {
   /** Black IC's parting shot at the MPCP when the decker dies or is knocked out (SR3 p.230) — offered on every black hit card. */
   static blackPartingShot(ctx) {
     if (ctx.attackerIsDecker || !ctx.icActorId) return '';
+    // Cerebropathic IC's last shot is at the brain, not the MPCP (Matrix p.107).
+    if (IC.kind(ctx.icType) === 'cerebropathic') {
+      return `<div class="sr-roll-meta" style="font-size:11px">If this knocks ${esc(ctx.deckerName)} unconscious, the IC takes one last shot at the brain instead of the deck:
+        double its Rating against the higher of Willpower and Intelligence, 1 Stress Point per success (${IC.PAGES.cerebropathic}).</div>
+        ${SR3EOrthoIC.condButton({ test: 'brain', icActorId: ctx.icActorId, deckerActorId: ctx.deckerActorId, icName: ctx.icName, deckerName: ctx.deckerName,
+          rating: ctx.icRating ?? 1 }, `🧠 Cerebropathic last shot at ${esc(ctx.deckerName)}'s brain (GM)`)}`;
+    }
     return `<div class="sr-roll-meta" style="font-size:11px">If this kills ${esc(ctx.deckerName)} (or knocks them out, for non-lethal), the connection drops — but not before the IC
       shoots the MPCP as if it were blaster IC at DOUBLE its Rating, and a destroyed MPCP deletes the downloaded data (${IC.PAGES.black}).</div>
       ${SR3EOrthoIC.optButton({ test: 'mpcp', kind: 'black', icActorId: ctx.icActorId, deckerActorId: ctx.deckerActorId }, `☠ Black IC's parting shot at the MPCP (GM)`)}`;
@@ -446,6 +457,323 @@ export class SR3EOrthoIC {
     });
   }
 
+  /* ── Data bomb and Pavlov (Matrix pp.103-104) ──────────────────────────────────────────── */
+
+  static async bomb(ic, kind) {
+    const sc = SR3EOrthoIC.scene(ic);
+    if (!sc) return;
+    const rating = ic.system.rating ?? 1;
+    const pav = kind === 'pavlov';
+    const got = await SR3EOrthoIC.ask({
+      title: `${ic.name}: ${pav ? 'Pavlov IC' : 'Data bomb'}`,
+      label: 'Post',
+      content: `<p style="margin:0;font-size:12px">${pav ? 'Pavlov IC is a data bomb that stays armed' : 'A data bomb is reactive IC on a file or remote device'}: it goes off when an icon
+          ACCESSES what it guards (a successful System Test) or attacks it in cybercombat, never on the tally. ${pav
+            ? `It does (${rating})M and needs MORE than ${IC.pavlovThreshold(rating)} System Test successes or the access fails.`
+            : `It does (${rating})D and crashes.`} (${IC.PAGES[kind]})</p>
+        ${SR3EOrthoIC.deckerSelect(sc.deckers, a => ({ armor: CC.armorProgram(a.items)?.rating ?? 0 }))}
+        <label>What happened: <select id="oic-trig" style="width:100%">
+          <option value="access">The decker accessed the file or device (System Test)</option>
+          <option value="attacked">The decker attacked the bomb in cybercombat</option>
+          <option value="defused">The decker defused it (passcode or Disarm Data Bomb)</option></select></label>
+        ${SR3EOrthoIC.field('oic-sys', 'System Test successes', 1, { min: 0 })}`,
+      read: el => ({ deckerId: el.querySelector('#oic-decker').value, trig: el.querySelector('#oic-trig').value,
+        sys: parseInt(el.querySelector('#oic-sys').value) || 0 }),
+    });
+    if (!got) return;
+    const decker = actorFrom(got.deckerId);
+    if (!decker) return;
+    const ex = IC.bombExplodes({ kind, systemHits: got.sys, attacked: got.trig === 'attacked', defused: got.trig === 'defused', rating });
+    let body;
+    if (!ex) {
+      const why = got.trig === 'defused' ? `${decker.name} defused it: the character may access the file or device once; it is not defused for anyone else, and defusing is not a crash, so no tally (${IC.PAGES.databomb}).`
+        : got.sys < 1 ? `The System Test failed, so the ${pav ? 'Pavlov IC' : 'bomb'} stays quiet (${IC.PAGES.databomb}).`
+        : `${plural(got.sys, 'success', 'successes')} does not exceed Pavlov's threshold of ${IC.pavlovThreshold(rating)}: the operation fails and nothing explodes (${IC.PAGES.pavlov}).`;
+      body = `<div class="sr-staging-result" style="color:var(--sr-green)">✓ ${esc(why)}</div>`;
+    } else {
+      const dmg = IC.bombDamage({ kind, rating });
+      const armorProg = CC.armorProgram(decker.items);
+      const armor = armorProg?.rating ?? 0;
+      const traced = !!decker.getFlag?.(SYS, 'traced');
+      const add = IC.bombTally({ kind, rating, traced });
+      const tally = decker.system?.orthodoxRunState?.securityTally ?? 0;
+      const pl = { test: 'bomb', icActorId: actorRef(ic), deckerActorId: actorRef(decker), hostActorId: actorRef(sc.host), icName: ic.name, icType: ic.system.orthodoxIcType ?? '',
+        icRating: rating, deckerName: decker.name, kind, power: dmg.power, level: dmg.level, armor, armorProgramId: armorProg?.id ?? '',
+        tn: IC.bombResistTN({ rating, armor }) };
+      body = `<div class="sr-staging-result" style="color:var(--sr-red)">💥 ${got.trig === 'attacked' ? 'Attacked in cybercombat, it explodes at once' : 'It explodes in the decker\'s face'}:
+          <strong>${dmg.power}${dmg.level}</strong> to ${esc(decker.name)}'s icon, automatically (no Attack Test). Armor ${armor} takes the Power to ${Math.max(0, dmg.power - armor)}
+          (${IC.PAGES[kind]}).</div>
+        ${SR3EOrthoIC.condButton(pl, `🛡 ${esc(decker.name)}: Resist the blast — Bod vs TN ${pl.tn}`)}
+        ${add ? `<div class="sr-roll-meta" style="font-size:11px">${pav ? '' : `The explosion crashes the bomb: its Rating${traced ? ' (+1, traced)' : ''} goes on the tally unless the decker suppresses it (a Detection Factor point or a Hacking Pool die).`}</div>
+          ${SR3EOrthoIC.applyButton({ action: 'tally', actorId: pl.deckerActorId, to: tally + add }, `📈 Raise ${esc(decker.name)}'s security tally to ${tally + add}`)}`
+          : `<div class="sr-roll-meta" style="font-size:11px">${pav ? 'Pavlov IC does not crash: it stays armed and adds nothing to the tally; the next access sets it off again.' : ''}</div>`}`;
+    }
+    await ChatMessage.create({
+      speaker: { alias: 'Matrix' },
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">💣 ${pav ? 'Pavlov IC' : 'Data bomb'} — ${esc(ic.name)} and ${esc(decker.name)}</div>${body}</div>`,
+      style: CONST.CHAT_MESSAGE_STYLES.ROLL,
+    });
+  }
+
+  /** The decker's click: the icon's Damage Resistance Test (Bod), Armor off the Power. */
+  static async rollBomb(pl) {
+    const decker = actorFrom(pl.deckerActorId);
+    if (!decker) return void ui.notifications.warn('That decker is gone.');
+    const bod = Math.max(1, SR3EOrthoIC.deck(decker).bod ?? 0);
+    await game.sr3e.SR3EActor.rollThen(decker, bod, pl.tn, {
+      label: `🛡 ${decker.name} resists the ${pl.kind === 'pavlov' ? 'Pavlov IC' : 'data bomb'} (Bod ${bod} vs TN ${pl.tn})`,
+      followUp: { kind: 'orthoBomb', ctx: pl },
+    });
+  }
+
+  static async onBomb(ctx, res) {
+    const st = IC.bombStaged({ kind: ctx.kind, successes: res.successes });
+    let body;
+    if (!st.damaged) {
+      body = `<div class="sr-staging-result" style="color:var(--sr-green)">✓ ${plural(res.successes, 'success', 'successes')} stage it all away: ${esc(ctx.deckerName)}'s icon takes no damage.</div>`;
+    } else {
+      const code = `${ctx.power}${st.level}`;
+      const assign = { deckerActorId: ctx.deckerActorId, deckerName: ctx.deckerName, hostActorId: ctx.hostActorId, dmgCode: code, boxes: st.boxes,
+        icActorId: ctx.icActorId, icName: ctx.icName, icType: ctx.icType, icRating: ctx.icRating, attackerIsDecker: false };
+      const armor = ctx.armorProgramId && ctx.armor > 0 ? { deckerActorId: ctx.deckerActorId, programId: ctx.armorProgramId } : null;
+      body = `<div class="sr-staging-result" style="color:var(--sr-red)">✗ ${plural(res.successes, 'success', 'successes')}: <strong>${code}</strong> gets through (${st.boxes} ${st.boxes === 1 ? 'box' : 'boxes'}).</div>
+        ${game.sr3e.SR3EOrthoCyber.overloadButton({ ...ctx, blackIC: false }, st.level)}
+        <div class="sr-soak-action"><button class="sr-icia-assign-btn" data-payload='${json(assign)}'>💻 Assign ${st.boxes} ${st.boxes === 1 ? 'box' : 'boxes'} to ${esc(ctx.deckerName)}'s Matrix CM</button></div>
+        ${armor ? `<div class="sr-soak-action"><button class="sr-armor-degrade-btn" data-payload='${json(armor)}'>🛡 Lower ${esc(ctx.deckerName)}'s Armor utility by 1 (SR3 p.222)</button></div>` : ''}`;
+    }
+    await ChatMessage.create({
+      speaker: { alias: 'Cybercombat' },
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">🛡 ${esc(ctx.deckerName)} resists ${esc(ctx.icName)} — ${plural(res.successes, 'success', 'successes')}</div>${body}</div>`,
+      style: CONST.CHAT_MESSAGE_STYLES.ROLL,
+    });
+  }
+
+  /* ── Scout (Matrix p.104) ──────────────────────────────────────────────────────────────── */
+
+  /** → false when the GM chooses to fight (the IC then attacks as killer IC); true when this flow handled it. */
+  static async scout(ic) {
+    const sc = SR3EOrthoIC.scene(ic);
+    if (!sc) return true;
+    const rating = ic.system.rating ?? 1;
+    const dataOf = a => ({ df: IC.detectionFactor(SR3EOrthoIC.deck(a).masking, SR3EOrthoIC.deck(a).sleazeRating), tn: SR3EOrthoIC.icTN(ic, sc.code, a) });
+    const got = await SR3EOrthoIC.ask({
+      title: `${ic.name}: Scout IC`,
+      content: `<p style="margin:0;font-size:12px">Scout IC is a proactive probe (${IC.PAGES.scout}). Until an alert or an attack it acts as reactive probe IC (Rating vs Detection Factor
+          after a System Test, successes on the tally). Once attacked, or in a passive or active alert, it fights in cybercombat AND makes probing Attack Tests: no damage, but each
+          success adds 1 die to the Security Value of the next proactive IC's attack on the intruder, up to its Rating (${rating}).</p>
+        <label>Mode: <select id="oic-mode" style="width:100%"><option value="probe">Reactive: Probe Test</option>
+          <option value="probing">Proactive: probing Attack Test</option><option value="fight">Proactive: fight in cybercombat (standard attack)</option></select></label>
+        ${SR3EOrthoIC.deckerSelect(sc.deckers, dataOf)}
+        <div style="display:flex;gap:10px">${SR3EOrthoIC.field('oic-dice', 'Dice', rating, { min: 1 })}${SR3EOrthoIC.field('oic-tn', 'TN', 2, { min: 2, max: 30 })}</div>`,
+      wire: el => {
+        const q = s => el.querySelector(s);
+        const sync = () => {
+          const t = q('#oic-decker').selectedOptions[0], m = q('#oic-mode').value;
+          q('#oic-dice').value = m === 'probe' ? rating : Math.max(1, sc.sv);
+          q('#oic-tn').value = Math.max(2, parseInt(m === 'probe' ? t.dataset.df : t.dataset.tn) || 0);
+        };
+        q('#oic-decker').addEventListener('change', sync); q('#oic-mode').addEventListener('change', sync); sync();
+      },
+      read: el => ({ mode: el.querySelector('#oic-mode').value, deckerId: el.querySelector('#oic-decker').value,
+        dice: parseInt(el.querySelector('#oic-dice').value) || 1, tn: parseInt(el.querySelector('#oic-tn').value) || 2 }),
+    });
+    if (!got) return true;
+    if (got.mode === 'fight') return false;
+    const decker = actorFrom(got.deckerId);
+    if (!decker) return true;
+    if (got.mode === 'probe') {
+      await game.sr3e.SR3EActor.rollThen(ic, Math.max(1, got.dice), Math.max(2, got.tn), {
+        label: `🔎 ${ic.name} — scout acts as probe IC vs Detection Factor ${got.tn}`,
+        followUp: { kind: 'orthoProbe', ctx: { icName: ic.name, deckerActorId: actorRef(decker), deckerName: decker.name } },
+      });
+      return true;
+    }
+    await game.sr3e.SR3EActor.rollThen(ic, Math.max(1, got.dice), Math.max(2, got.tn), {
+      label: `🔭 ${ic.name} — scout's probing Attack Test on ${decker.name} (TN ${got.tn})`,
+      followUp: { kind: 'orthoScout', ctx: { icName: ic.name, deckerActorId: actorRef(decker), deckerName: decker.name, rating, sv: sc.sv,
+        current: decker.getFlag?.(SYS, 'scoutDice')?.dice ?? 0 } },
+    });
+    return true;
+  }
+
+  static async onScout(ctx, res) {
+    const bonus = IC.scoutBonus(ctx.current, res.successes, ctx.rating);
+    const next = IC.scoutAttackDice(ctx.sv, bonus);
+    await ChatMessage.create({
+      speaker: { alias: 'Matrix' },
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">🔭 Scout — ${esc(ctx.icName)} probes ${esc(ctx.deckerName)}</div>
+        <div class="sr-staging-result" style="color:var(--sr-${res.successes ? 'amber' : 'green'})">${res.successes
+          ? `⚠ ${plural(res.successes, 'success', 'successes')}: no damage, but the next proactive IC attack on ${esc(ctx.deckerName)} rolls <strong>${plural(bonus, 'extra die', 'extra dice')}</strong>
+              (Security Value ${ctx.sv} → ${next}); probing adds up, never past the scout's Rating ${ctx.rating} (${IC.PAGES.scout}).`
+          : '✓ No successes — the probe finds nothing to exploit.'}</div>
+        ${res.successes && bonus !== ctx.current ? SR3EOrthoIC.applyButton({ action: 'scout', actorId: ctx.deckerActorId, dice: bonus, icName: ctx.icName },
+          `🔭 Record +${bonus} Security Value dice on ${esc(ctx.deckerName)} (pre-fills the next IC attack)`) : ''}
+      </div>`,
+      style: CONST.CHAT_MESSAGE_STYLES.ROLL,
+    });
+  }
+
+  /* ── Cerebropathic and psychotropic black IC (Matrix pp.107-109) ───────────────────────── */
+
+  /** What a hit by a black-IC variant adds to the card: psychotropic's Willpower Test. `staged`: { level } (the attack's level). */
+  static variantHtml(ctx, staged) {
+    if (IC.kind(ctx.icType) !== 'psychotropic' || ctx.attackerIsDecker || !ctx.icActorId) return '';
+    const pl = { test: 'will', icActorId: ctx.icActorId, deckerActorId: ctx.deckerActorId, icName: ctx.icName, deckerName: ctx.deckerName,
+      rating: ctx.icRating ?? 1, level: staged?.level ?? 'M' };
+    return `<div class="sr-roll-meta" style="font-size:11px">Psychotropic IC: each time ${esc(ctx.deckerName)} takes damage from it they test Willpower against its Rating plus the
+        Damage Level suffered (+1 Light, +2 Moderate, +3 Serious, +4 Deadly), −2 on a cold ASIST. Success: nothing. Failure: a conditioning is implanted — the character
+        will not know (${IC.PAGES.psychotropic}).</div>
+      ${SR3EOrthoIC.condButton(pl, `🧠 ${esc(ctx.deckerName)}: Willpower Test vs psychotropic IC`)}`;
+  }
+
+  static async conditioning(pl) {
+    if (pl.test === 'bomb') return SR3EOrthoIC.rollBomb(pl);
+    if (pl.test === 'will') return SR3EOrthoIC.rollWill(pl);
+    if (pl.test === 'brain') return SR3EOrthoIC.rollBrain(pl);
+    if (pl.test === 'flaw') return SR3EOrthoIC.offerFlaw(pl);
+    return false;
+  }
+
+  static async rollWill(pl) {
+    const decker = actorFrom(pl.deckerActorId);
+    if (!decker) return void ui.notifications.warn('That decker is gone.');
+    const will = decker.system.attributes?.willpower?.value ?? 1;
+    const levels = { L: 'Light', M: 'Moderate', S: 'Serious', D: 'Deadly' };
+    const got = await SR3EOrthoIC.ask({
+      title: `${decker.name}: Willpower vs psychotropic IC`,
+      content: `<p style="margin:0;font-size:12px">Willpower against the IC's Rating (${pl.rating}) plus the Damage Level actually suffered, −2 on a cold ASIST (${IC.PAGES.psychotropic}).</p>
+        <label>Damage Level taken: <select id="oic-lvl">${Object.entries(levels).map(([k, v]) => `<option value="${k}" ${k === pl.level ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+        <label><input type="checkbox" id="oic-cold" ${decker.system.matrixUserMode === 'VR-Cold' ? 'checked' : ''}> Cold ASIST</label>`,
+      read: el => ({ level: el.querySelector('#oic-lvl').value, cold: el.querySelector('#oic-cold').checked }),
+    });
+    if (!got) return false;
+    const tnv = IC.psychoTN({ rating: pl.rating, level: got.level, cold: got.cold });
+    await game.sr3e.SR3EActor.rollThen(decker, Math.max(1, will), tnv, {
+      label: `🧠 ${decker.name} — Willpower vs psychotropic IC (TN ${tnv})`,
+      followUp: { kind: 'orthoPsycho', ctx: { ...pl, level: got.level, tn: tnv } },
+    });
+  }
+
+  static async onPsycho(ctx, res) {
+    const implanted = IC.psychoImplanted(res.successes);
+    const care = IC.psychoCare({ rating: ctx.rating, willpower: actorFrom(ctx.deckerActorId)?.system?.attributes?.willpower?.value ?? 0 });
+    const body = implanted
+      ? `<div class="sr-staging-result" style="color:var(--sr-red)">✗ No successes: ${esc(ctx.icName)} implants its effect in ${esc(ctx.deckerName)}'s mind, and they are not aware of it —
+          they rationalise it until someone points it out (${IC.PAGES.psychotropic}). The GM picks the variant:</div>
+        <ul style="margin:2px 0 4px 16px;font-size:11px;padding:0">
+          <li><strong>Cyberphobia:</strong> a Willpower (${ctx.rating}) Test before jacking in, and +${IC.phobiaPenalty(ctx.rating)} on the TN of every test touching computers, simsense or the Matrix.</li>
+          <li><strong>Judas syndrome:</strong> a secret Willpower (${ctx.rating}) Test whenever a chance to betray themselves or others comes up; fail and they do it.</li>
+          <li><strong>Frenzy:</strong> maniacal rage until killed or knocked out. Calmed for 24 hours by ${IC.frenzyCalm(ctx.rating).patches} tranq patches or a Control Emotions spell of Force ${IC.frenzyCalm(ctx.rating).spellForce}+.</li>
+          <li><strong>Positive conditioning:</strong> to act against the company needs Willpower (${ctx.rating}); pass and it is +${IC.conditioningPenalty()} on every such action, fail and they cannot.</li></ul>
+        <div class="sr-roll-meta" style="font-size:11px">Detect: Biotech (medical shop) or Psychology vs Willpower (TN ${care.detectTN}), ${plural(care.detectHours, 'hour')}; a Mind Probe with ${care.mindProbeSuccesses}+ successes finds it.
+          Cure: Willpower (${care.monthlyTN}) each month, or psychotherapy / a PAB session of ${care.therapyHours} hours (${IC.PAGES.psychotropic}).</div>
+        ${SR3EOrthoIC.condButton({ test: 'flaw', deckerActorId: ctx.deckerActorId, deckerName: ctx.deckerName, rating: ctx.rating, icName: ctx.icName },
+          `⚖ Offer the matching Edge or Flaw for ${esc(ctx.deckerName)} (GM)`)}`
+      : `<div class="sr-staging-result" style="color:var(--sr-green)">✓ ${plural(res.successes, 'success', 'successes')} against TN ${ctx.tn}: ${esc(ctx.deckerName)} shrugs it off — no psychological effect.</div>`;
+    await ChatMessage.create({
+      speaker: { alias: 'Matrix' },
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">🧠 Psychotropic IC — ${esc(ctx.deckerName)}'s Willpower Test</div>${body}</div>`,
+      style: CONST.CHAT_MESSAGE_STYLES.ROLL,
+    });
+  }
+
+  /** The GM is offered the Edge or Flaw the conditioning most resembles; nothing is added until Add. */
+  static async offerFlaw(pl) {
+    if (!game.user.isGM) return false;
+    const actor = actorFrom(pl.deckerActorId);
+    const EF = game.sr3e.EdgesFlaws;
+    if (!actor || !EF) { ui.notifications.warn('That character, or the Edges and Flaws, are not available.'); return false; }
+    const effects = Object.entries(PSYCHO_EFFECTS);
+    const fl = k => EF.entry(k);
+    const got = await SR3EOrthoIC.ask({
+      title: `⚖ ${actor.name}: conditioning`,
+      label: 'Add',
+      content: `<p style="margin:0;font-size:12px">Psychotropic conditioning has no Edge or Flaw of its own. Pick the effect and the closest Flaw; it is added as taken in play (it does not count toward the creation balance), and you can edit it afterwards.</p>
+        <label>Effect: <select id="oic-eff" style="width:100%">${effects.map(([k, e]) => `<option value="${k}">${e.label}</option>`).join('')}</select></label>
+        <label>Flaw: <select id="oic-flaw" style="width:100%"></select></label>
+        <label>Points: <select id="oic-pts"></select></label>`,
+      wire: el => {
+        const q = s => el.querySelector(s);
+        const fillFlaws = () => {
+          const e = PSYCHO_EFFECTS[q('#oic-eff').value];
+          q('#oic-flaw').innerHTML = e.flaws.map(k => fl(k)).filter(Boolean).map(f => `<option value="${f.key}">${esc(f.name)}</option>`).join('');
+          fillPts();
+        };
+        const fillPts = () => {
+          const f = fl(q('#oic-flaw').value);
+          q('#oic-pts').innerHTML = (f?.options ?? []).map(o => `<option value="${o}">${o}</option>`).join('');
+        };
+        q('#oic-eff').addEventListener('change', fillFlaws); q('#oic-flaw').addEventListener('change', fillPts); fillFlaws();
+      },
+      read: el => ({ eff: el.querySelector('#oic-eff').value, flaw: el.querySelector('#oic-flaw').value, pts: parseInt(el.querySelector('#oic-pts').value) }),
+    });
+    if (!got) return false;
+    const entry = fl(got.flaw);
+    if (!entry) return false;
+    const e = PSYCHO_EFFECTS[got.eff];
+    await game.sr3e.SR3EEdgesFlaws.add(actor, entry, { points: Number.isFinite(got.pts) ? got.pts : entry.options[0], origin: 'play', gmApproved: true,
+      target: e.target, gainedFor: `${e.label} from ${pl.icName} (psychotropic IC ${pl.rating}, ${IC.PAGES.psychotropic})` });
+    ui.notifications.info(`${actor.name}: ${entry.name} added.`);
+  }
+
+  static async rollBrain(pl) {
+    const decker = actorFrom(pl.deckerActorId), ic = actorFrom(pl.icActorId);
+    if (!decker || !ic) return void ui.notifications.warn('That IC or decker is gone.');
+    const a = decker.system.attributes ?? {};
+    const t = IC.brainTest({ rating: pl.rating, willpower: a.willpower?.value, intelligence: a.intelligence?.value });
+    const got = await SR3EOrthoIC.ask({
+      title: `${ic.name}: the last shot at ${decker.name}'s brain`,
+      content: `<p style="margin:0;font-size:12px">Double the IC's Rating against the higher of Willpower and Intelligence. Each success is 1 Stress Point; a cold ASIST is immune, an ICCM filter halves it
+          (${IC.PAGES.cerebropathic}).</p>
+        <div style="display:flex;gap:10px">${SR3EOrthoIC.field('oic-dice', 'Dice (2 × Rating)', t.dice, { min: 1, max: 80 })}${SR3EOrthoIC.field('oic-tn', 'TN', t.tn, { min: 2, max: 30 })}</div>
+        <label><input type="checkbox" id="oic-cold" ${decker.system.matrixUserMode === 'VR-Cold' ? 'checked' : ''}> Cold ASIST (immune)</label>
+        <label><input type="checkbox" id="oic-iccm" ${decker.items.some(i => /iccm/i.test(i.name)) ? 'checked' : ''}> ICCM biofeedback filter (half)</label>`,
+      read: el => ({ dice: parseInt(el.querySelector('#oic-dice').value) || 1, tn: parseInt(el.querySelector('#oic-tn').value) || 2,
+        cold: el.querySelector('#oic-cold').checked, iccm: el.querySelector('#oic-iccm').checked }),
+    });
+    if (!got) return false;
+    await game.sr3e.SR3EActor.rollThen(ic, Math.max(1, got.dice), Math.max(2, got.tn), {
+      label: `🧠 ${ic.name} — cerebropathic shot at ${decker.name}'s brain (TN ${got.tn})`,
+      followUp: { kind: 'orthoBrain', ctx: { icName: ic.name, deckerActorId: pl.deckerActorId, deckerName: decker.name, cold: got.cold, iccm: got.iccm } },
+    });
+  }
+
+  static async onBrain(ctx, res) {
+    const st = IC.brainStress({ successes: res.successes, cold: ctx.cold, iccm: ctx.iccm });
+    const decker = actorFrom(ctx.deckerActorId);
+    let body;
+    if (st.immune) {
+      body = `<div class="sr-staging-result" style="color:var(--sr-green)">✓ ${esc(ctx.deckerName)} runs a cold ASIST: immune to the Stress of cerebropathic IC (${IC.PAGES.cerebropathic}).</div>`;
+    } else if (!st.points) {
+      body = `<div class="sr-staging-result" style="color:var(--sr-green)">✓ ${ctx.iccm && res.successes ? 'The ICCM filter turns the hit aside' : 'No successes'}: no Stress Points.</div>`;
+    } else {
+      const roll = await new Roll(`${st.points}d6`).evaluate();
+      const dice = roll.dice[0].results.map(r => r.result);
+      const where = { intelligence: 0, willpower: 0, implant: 0 };
+      for (const d of dice) where[IC.brainStressTarget(d)]++;
+      const pool = (decker?.items ?? []).filter(i => i.type === 'cyberware' || i.type === 'bioware');
+      const hits = {};
+      for (let k = 0; k < where.implant && pool.length; k++) {
+        const it = pool[Math.floor(CONFIG.Dice.randomUniform() * pool.length)];
+        hits[it.id] = (hits[it.id] ?? 0) + 1;
+      }
+      const names = Object.entries(hits).map(([id, n]) => `${esc(decker.items.get(id).name)} +${n}`).join(', ');
+      const btns = [];
+      for (const attr of ['intelligence', 'willpower']) if (where[attr]) btns.push(SR3EOrthoIC.applyButton({ action: 'attrStress', actorId: ctx.deckerActorId, attr, add: where[attr] },
+        `🧠 ${esc(ctx.deckerName)}: +${where[attr]} Stress on ${attr[0].toUpperCase()}${attr.slice(1)}`));
+      if (names) btns.push(SR3EOrthoIC.applyButton({ action: 'implantStress', actorId: ctx.deckerActorId, items: hits }, `🦾 Add the implant Stress: ${names}`));
+      body = `<div class="sr-staging-result" style="color:var(--sr-red)">✗ <strong>${plural(st.points, 'Stress Point')}</strong>${st.halved ? ' (ICCM filter: 1 per 2 successes)' : ''}. The Cerebropathic Effects Table (1D6: ${dice.join(', ')}):
+          Intelligence ${where.intelligence}, Willpower ${where.willpower}, an implant ${where.implant} (${IC.PAGES.cerebropathic}).</div>
+        <div class="sr-roll-meta" style="font-size:11px">An implant point goes to a cyberware or bioware implant wired into the nervous system; this offer picked among all ${pool.length} at random, so change it on the item if it is not one. The effects of Stress are on M&amp;M p.124.</div>
+        ${btns.join('')}`;
+    }
+    await ChatMessage.create({
+      speaker: { alias: 'Matrix' },
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">🧠 Cerebropathic IC — ${esc(ctx.icName)} vs ${esc(ctx.deckerName)}</div>${body}</div>`,
+      style: CONST.CHAT_MESSAGE_STYLES.ROLL,
+    });
+  }
+
   /* ── Buttons and what a click writes ───────────────────────────────────────────────────── */
 
   static applyButton(pl, label) {
@@ -453,6 +781,10 @@ export class SR3EOrthoIC {
   }
   static rollButton(pl, label) {
     return `<div class="sr-soak-action"><button class="sr-orthoic-roll-btn" data-payload='${json(pl)}'>${label}</button></div>`;
+  }
+  /** Data bomb resist, psychotropic Willpower Test, cerebropathic shot, conditioning Flaw offer (`pl.test` says which; the gate is in `sr3e.js`). */
+  static condButton(pl, label) {
+    return `<div class="sr-soak-action"><button class="sr-orthoic-cond-btn" data-payload='${json(pl)}'>${label}</button></div>`;
   }
   static optButton(pl, label) {
     return `<div class="sr-soak-action"><button class="sr-orthoic-opt-btn" data-payload='${json(pl)}'>${label}</button></div>`;
@@ -468,6 +800,15 @@ export class SR3EOrthoIC {
       await setActor(actor, { [`system.orthodoxDeck.${pl.attr}`]: Math.max(0, pl.to) });
     } else if (pl.action === 'mpcp') {
       await setActor(actor, { 'system.orthodoxDeck.mccp': Math.max(0, pl.to) });
+    } else if (pl.action === 'scout') {
+      await setActor(actor, { [`flags.${SYS}.scoutDice`]: { dice: pl.dice, by: pl.icName } });
+    } else if (pl.action === 'attrStress') {
+      await setActor(actor, { [`system.attributeStress.${pl.attr}`]: (actor.system.attributeStress?.[pl.attr] ?? 0) + Math.max(0, pl.add) });
+    } else if (pl.action === 'implantStress') {
+      for (const [id, n] of Object.entries(pl.items ?? {})) {
+        const it = actor.items.get(id);
+        if (it) await setItem(it, { 'system.stress': (it.system.stress ?? 0) + n });
+      }
     } else if (pl.action === 'traced') {
       await setActor(actor, { [`flags.${SYS}.traced`]: { turns: pl.turns, by: pl.icName } });
     }

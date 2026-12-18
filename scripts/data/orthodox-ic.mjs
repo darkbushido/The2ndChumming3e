@@ -22,13 +22,42 @@
  *   locks on. The location cycle takes (10 + jackpoint Trace Modifier + Carom) ÷ net successes turns, rounded down. A traced
  *   intruder takes −1 on every proactive IC's attack TN and +1 on every tally increase.
  *
+ * - **Data bomb** (reactive, Matrix p.103) and **Pavlov** (p.104): not set off by the tally but by any icon that ACCESSES the file or device
+ *   (a successful System Test), or attacks the IC. (Rating)D damage (Pavlov (Rating)M), resisted with Bod, Armor off the Power. A data bomb
+ *   crashes (Rating on the tally unless suppressed); Pavlov stays armed and needs MORE than half its Rating in System Test successes.
+ * - **Scout** (proactive probe, p.104): a probe until an alert or an attack, then it fights and makes probing Attack Tests whose successes
+ *   add dice (up to its Rating) to the Security Value of the next proactive IC's attack.
+ * - **Cerebropathic** (p.107): non-lethal black IC whose last shot at an unconscious decker is at the brain — double Rating vs the higher of
+ *   Willpower and Intelligence, 1 Stress Point per success (none on a cold ASIST, half with an ICCM filter), placed on the 1D6 table.
+ * - **Psychotropic** (pp.108-109): non-lethal black IC; each hit is a Willpower Test (Rating + Damage Level, −2 cold) or the victim carries a
+ *   conditioning (cyberphobia, Judas syndrome, frenzy, positive conditioning), with the book's detection and cure rules.
+ *
  * Nothing here changes an actor: the cards announce and offer.
  */
 
 export const PAGES = {
   probe: 'SR3 p.228', scramble: 'SR3 p.228', crippler: 'SR3 pp.227-228', ripper: 'SR3 p.229', blaster: 'SR3 p.228',
   sparky: 'SR3 p.229', black: 'SR3 p.230', trace: 'Matrix pp.104-105',
+  // TODO 430 — the Matrix book's new IC (Matrix pp.103-109)
+  databomb: 'Matrix p.103', pavlov: 'Matrix p.104', scout: 'Matrix p.104', cerebropathic: 'Matrix p.107', psychotropic: 'Matrix pp.108-109',
 };
+
+/** Damage Levels in order, and the Condition Monitor boxes each fills (SR3 p.226). Local copies keep this module free of imports. */
+const LEVELS = ['L', 'M', 'S', 'D'];
+const BOXES = { L: 1, M: 3, S: 6, D: 10 };
+/** Psychotropic IC's Willpower Test TN rises with the Damage Level the character took (Matrix p.108). */
+const LEVEL_TN = { L: 1, M: 2, S: 3, D: 4 };
+
+/**
+ * The four psychotropic effects the book names (Matrix p.108-109) and the Edge/Flaw each most resembles — OFFERED to the GM, never
+ * applied. Frenzy has no good match in the Companion, so Impulsive and Compulsive are offered; the GM may add any other.
+ */
+export const PSYCHO_EFFECTS = Object.freeze({
+  cyberphobia: { label: 'Cyberphobia', flaws: ['phobia'], target: 'the Matrix, VR, simsense, cyberterminals and decking' },
+  judas: { label: 'Judas syndrome', flaws: ['compulsive'], target: 'betraying himself and his colleagues' },
+  frenzy: { label: 'Frenzy', flaws: ['impulsive', 'compulsive'], target: 'rage' },
+  positive: { label: 'Positive conditioning', flaws: ['compulsive'], target: 'loyalty to the company that deployed the IC' },
+});
 
 /** The icon attributes a crippler or ripper can strike (SR3 p.227). */
 export const ATTRIBUTES = { bod: 'Bod', evasion: 'Evasion', sensor: 'Sensor', masking: 'Masking' };
@@ -53,6 +82,12 @@ export const OrthodoxIC = {
   kind(type) {
     const t = String(type ?? '').toLowerCase();
     if (!t.trim()) return null;
+    // The Matrix book's new IC (TODO 430). Cerebropathic and psychotropic are black IC variants: name them before "black".
+    if (t.includes('cerebropathic')) return 'cerebropathic';
+    if (t.includes('psychotropic')) return 'psychotropic';
+    if (/data[\s-]*bomb/.test(t)) return 'databomb';
+    if (t.includes('pavlov')) return 'pavlov';
+    if (t.includes('scout')) return 'scout';
     if (t.includes('black')) return 'black';
     if (/\btar\b/.test(t)) return 'tar';
     if (/(^|[^a-z])rip(per)?($|[^a-z])/.test(t)) return 'ripper';
@@ -62,7 +97,10 @@ export const OrthodoxIC = {
   },
 
   /** Reactive types act on a trigger rather than on their own turn (SR3 pp.227-229). */
-  isReactive(kind) { return ['probe', 'scramble', 'tar'].includes(kind); },
+  isReactive(kind) { return ['probe', 'scramble', 'tar', 'databomb', 'pavlov'].includes(kind); },
+
+  /** Black IC and its two Matrix-book variants all act on the decker as non-lethal black IC does (Matrix pp.107-108). */
+  isBlack(kind) { return ['black', 'cerebropathic', 'psychotropic'].includes(kind); },
 
   /** The attribute a crippler or ripper TYPE names on its own ("Marker" → masking), else '' — the GM picks. */
   attributeOf(type) {
@@ -72,7 +110,7 @@ export const OrthodoxIC = {
   },
 
   /** Does the type do its own thing instead of (or beside) a killer-style attack? */
-  specialAttack(kind) { return ['probe', 'scramble', 'crippler', 'ripper', 'trace'].includes(kind); },
+  specialAttack(kind) { return ['probe', 'scramble', 'crippler', 'ripper', 'trace', 'databomb', 'pavlov', 'scout'].includes(kind); },
 
   /* ── Probe (p.228) ─────────────────────────────────────────────────────────────────────── */
 
@@ -186,4 +224,123 @@ export const OrthodoxIC = {
   /** A traced intruder: proactive IC attacks at −1 TN, and every tally increase carries 1 extra (Matrix p.105). */
   tracedAttackTN(baseTN, traced) { return tn(whole(baseTN) - (traced ? 1 : 0)); },
   tracedTally(increase, traced) { const n = whole(increase); return n > 0 && traced ? n + 1 : n; },
+
+  /* ── Data bomb and Pavlov (Matrix pp.103-104) ──────────────────────────────────────────── */
+
+  /**
+   * Does the bomb go off? Attacking it in cybercombat sets it off at once, whether or not the attack hits. Otherwise it goes off only
+   * when the System Test to access the file or device SUCCEEDS; Pavlov IC also needs more successes than half its Rating (rounded
+   * down) or the operation simply fails. `defused`: the right passcode or a successful Disarm Data Bomb — it does nothing.
+   */
+  bombExplodes({ kind, systemHits = 0, attacked = false, defused = false, rating = 0 }) {
+    if (defused) return false;
+    if (attacked) return true;
+    const hits = whole(systemHits);
+    if (hits < 1) return false;
+    return kind === 'pavlov' ? IC_.pavlovAccess(hits, rating) : true;
+  },
+
+  /** Pavlov IC's threshold: half its Rating, rounded down (Matrix p.104). */
+  pavlovThreshold(rating) { return Math.floor(whole(rating) / 2); },
+
+  /** The System Test to access a Pavlov-guarded icon must EXCEED the threshold or the operation fails. */
+  pavlovAccess(successes, rating) { return whole(successes) > Math.floor(whole(rating) / 2); },
+
+  /** A data bomb does (Rating)D, Pavlov IC only (Rating)M; Armor takes off the Power as usual (Matrix p.103-104). */
+  bombDamage({ kind, rating }) { return { power: Math.max(1, whole(rating)), level: kind === 'pavlov' ? 'M' : 'D' }; },
+
+  /** The icon's Damage Resistance Test TN: the Power less the Armor utility, never below 2 (SR3 p.226). */
+  bombResistTN({ rating, armor = 0 }) { return tn(whole(rating) - whole(armor)); },
+
+  /**
+   * The damage after the icon resists: the level steps down 1 per 2 successes on the Bod test; past Light nothing is left.
+   * → { level, boxes, damaged } (level null when it all washes out). Armor and Hardening are already in the TN / Power.
+   */
+  bombStaged({ kind, successes }) {
+    const base = LEVELS.indexOf(kind === 'pavlov' ? 'M' : 'D');
+    const i = base - Math.floor(whole(successes) / 2);
+    return i < 0 ? { level: null, boxes: 0, damaged: false } : { level: LEVELS[i], boxes: BOXES[LEVELS[i]], damaged: true };
+  },
+
+  /**
+   * What the blast adds to the security tally. A data bomb CRASHES when it explodes, so its Rating goes on the tally unless the decker
+   * suppresses it; a Pavlov stays armed and adds nothing; defusing is not crashing, so nothing either (Matrix pp.103-104).
+   * A traced intruder carries one extra point (Matrix p.105).
+   */
+  bombTally({ kind, rating, suppressed = false, traced = false }) {
+    if (kind !== 'databomb' || suppressed) return 0;
+    return IC_.tracedTally(whole(rating), traced);
+  },
+
+  /* ── Scout (Matrix p.104) ──────────────────────────────────────────────────────────────── */
+
+  /**
+   * A probing Attack Test's successes add dice to the Security Value of the next proactive IC's attack against the intruder. Further
+   * probing adds cumulatively, up to the scout's Rating. → the new bonus.
+   */
+  scoutBonus(current, successes, rating) { return Math.min(whole(rating), whole(current) + whole(successes)); },
+
+  /** The Security Value dice for the next attack on a probed intruder. */
+  scoutAttackDice(securityValue, bonus) { return whole(securityValue) + whole(bonus); },
+
+  /* ── Cerebropathic black IC (Matrix p.107) ─────────────────────────────────────────────── */
+
+  /** The last shot at the brain: DOUBLE the Rating in dice against the higher of Willpower and Intelligence. */
+  brainTest({ rating, willpower, intelligence }) {
+    return { dice: Math.max(1, whole(rating) * 2), tn: tn(Math.max(whole(willpower), whole(intelligence))) };
+  },
+
+  /**
+   * Stress Points from the shot, 1 per success; a cold ASIST is immune; an ICCM filter halves the successes (1 per 2, rounded down).
+   * → { points, immune, halved }
+   */
+  brainStress({ successes, cold = false, iccm = false }) {
+    if (cold) return { points: 0, immune: true, halved: false };
+    const n = whole(successes);
+    return { points: iccm ? Math.floor(n / 2) : n, immune: false, halved: !!iccm };
+  },
+
+  /** The Cerebropathic Effects Table, 1D6: 1-3 Intelligence, 4 Willpower, 5-6 an implant (Matrix p.107). */
+  brainStressTarget(d6) {
+    const d = Math.min(6, Math.max(1, whole(d6)));
+    return d <= 3 ? 'intelligence' : d === 4 ? 'willpower' : 'implant';
+  },
+
+  /* ── Psychotropic black IC (Matrix pp.108-109) ─────────────────────────────────────────── */
+
+  /**
+   * The Willpower Test after each hit: TN = the IC's Rating + 1 Light / 2 Moderate / 3 Serious / 4 Deadly, −2 on a cold ASIST (never
+   * below 2). A success (even one) and nothing is implanted; a failure and the effect is.
+   */
+  psychoTN({ rating, level, cold = false }) {
+    return tn(whole(rating) + (LEVEL_TN[level] ?? 0) - (cold ? 2 : 0));
+  },
+
+  /** A victim who FAILS the test carries the effect; one success is enough to shrug it off. */
+  psychoImplanted(successes) { return whole(successes) < 1; },
+
+  /** The effect's later Willpower tests all use the IC's Rating as the TN: Judas, positive conditioning, the monthly shrug-off. */
+  psychoEffectTN(rating) { return tn(rating); },
+
+  /** Cyberphobia adds the IC's Rating to the TN of every test that touches computers, simsense or the Matrix (Matrix p.108). */
+  phobiaPenalty(rating) { return whole(rating); },
+
+  /** Positive conditioning: acting against the company needs a Willpower (Rating) Test, then +2 on every such action. */
+  conditioningPenalty() { return 2; },
+
+  /** Frenzy: tranq patches equal to the Rating (or a Control Emotions spell of at least that Force) calm it for 24 hours. */
+  frenzyCalm(rating) { return { patches: whole(rating), spellForce: whole(rating), hours: 24 }; },
+
+  /**
+   * Detecting and curing it (Matrix p.109). Detection: a Biotech (medical shop) or Psychology Test against the victim's Willpower,
+   * taking the Rating in hours (a PAB's rating comes off the TN); a Mind Probe with 5+ successes finds it. Cure: Willpower (Rating)
+   * each month on its own; psychotherapy or a PAB takes Rating × 2 hours.
+   */
+  psychoCare({ rating, willpower = 0, pab = 0 }) {
+    const r = whole(rating);
+    return { detectTN: tn(whole(willpower) - whole(pab)), detectHours: r, monthlyTN: tn(r), therapyHours: r * 2, mindProbeSuccesses: 5 };
+  },
 };
+
+/** The object itself, for the methods that call one another (so a mutant on one reaches the other). */
+const IC_ = OrthodoxIC;

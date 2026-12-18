@@ -6054,6 +6054,10 @@ _prepareCharacter(sys, attr) {
     tarPit:            ['SR3ETarIC', 'pitTested'],               // TODO 372 — SR3 p.229-230
     orthoProbe:        ['SR3EOrthoIC', 'onProbe'],               // TODO 404 — the Probe Test, SR3 p.228
     orthoScramble:     ['SR3EOrthoIC', 'onScramble'],            // TODO 404 — the Scramble Test, SR3 p.228
+    orthoBomb:         ['SR3EOrthoIC', 'onBomb'],                // TODO 430 — the icon resists a data bomb / Pavlov IC, Matrix pp.103-104
+    orthoScout:        ['SR3EOrthoIC', 'onScout'],               // TODO 430 — scout IC's probing Attack Test, Matrix p.104
+    orthoPsycho:       ['SR3EOrthoIC', 'onPsycho'],              // TODO 430 — the Willpower Test against psychotropic IC, Matrix p.108
+    orthoBrain:        ['SR3EOrthoIC', 'onBrain'],               // TODO 430 — cerebropathic IC's last shot at the brain, Matrix p.107
     orthoMpcp:         ['SR3EOrthoIC', 'onMpcp'],                // TODO 404 — ripper / blaster / sparky / black IC against the MPCP, SR3 pp.228-230
     hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
     conjUncontrolled:  ['SR3EConjuring', 'uncontrolledRolled'],   // TODO 421 — an uncontrolled elemental's Force (6) Test, SR3 p.186
@@ -15504,9 +15508,11 @@ _prepareCharacter(sys, attr) {
     // A traced intruder is attacked at −1 TN by proactive IC (Matrix p.105); a black IC's Rating counts +2 against an icon that is down (SR3 p.230).
     const tracedOf = a => !!a.getFlag('The2ndChumming3e', 'traced');
     const downOf   = a => OrthodoxBlackIC.kind(sys.orthodoxIcType) && (a.system.orthodoxMatrixCM?.value ?? 0) >= 10;
-    const noteOf   = a => [...modsOf(a).notes, tracedOf(a) ? 'traced −1 TN' : '', downOf(a) ? 'icon down: Rating +2' : ''].filter(Boolean).join('; ');
+    // A scout IC's probing successes add dice to the next proactive attack on that intruder (Matrix p.104, TODO 430).
+    const scoutOf  = a => a.getFlag('The2ndChumming3e', 'scoutDice')?.dice ?? 0;
+    const noteOf   = a => [...modsOf(a).notes, tracedOf(a) ? 'traced −1 TN' : '', downOf(a) ? 'icon down: Rating +2' : '', scoutOf(a) ? `scouted: +${scoutOf(a)} dice` : ''].filter(Boolean).join('; ');
     const deckerOpts = deckers.map(a => `<option value="${a.id}" data-tn="${OrthodoxIC.tracedAttackTN(atkTN + modsOf(a).tn, tracedOf(a))}"
-      data-power="${OrthodoxIC.blackRating(rating, downOf(a)) + modsOf(a).power}" data-note="${foundry.utils.escapeHTML(noteOf(a))}">${a.name}</option>`).join('');
+      data-power="${OrthodoxIC.blackRating(rating, downOf(a)) + modsOf(a).power}" data-dice="${OrthodoxIC.scoutAttackDice(secVal, scoutOf(a))}" data-note="${foundry.utils.escapeHTML(noteOf(a))}">${a.name}</option>`).join('');
 
     let confirmed = false, targetId = null;
     let atkDiceOverride = secVal, atkTNOverride = atkTN, atkPower = rating;
@@ -15552,6 +15558,7 @@ _prepareCharacter(sys, attr) {
           const opt = q('#icia-target').selectedOptions[0];
           q('#icia-atk-tn').value = opt.dataset.tn;
           q('#icia-pwr').value = opt.dataset.power;
+          q('#icia-atk-dice').value = opt.dataset.dice;
           q('#icia-note').textContent = [cmTN ? `Matrix CM +${cmTN}` : '', opt.dataset.note ? `Recorded: ${opt.dataset.note}` : ''].filter(Boolean).join(' · ');
         };
         q('#icia-target').addEventListener('change', fill);
@@ -15575,6 +15582,7 @@ _prepareCharacter(sys, attr) {
 
     const deckerActor = actorFrom(targetId);
     if (!deckerActor) return;
+    if (deckerActor.getFlag('The2ndChumming3e', 'scoutDice')) await deckerActor.unsetFlag('The2ndChumming3e', 'scoutDice');   // the scout's extra dice are spent on this attack
     await game.sr3e.SR3EOrthoCyber.spendStances(this, deckerActor);   // an IC's position bonus and the decker's parry are spent (p.225)
     await SR3EActor.postOrthoICAttackCard(this, host, deckerActor, {
       code, dmgLevel, atkPower, atkDice: atkDiceOverride, atkTN: atkTNOverride,
@@ -15749,6 +15757,7 @@ _prepareCharacter(sys, attr) {
         and the IC gets one more attack first; with the icon down its Rating counts +2.</div>
       ${kind !== listed ? `<div class="sr-roll-meta" style="font-size:11px">${ctx.deckerName} is on a cold ASIST: lethal black IC acts as non-lethal (Matrix p.109).</div>` : ''}
       <div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${ctx.deckerName}: Resist the black IC (${attr})</button></div>
+      ${game.sr3e.SR3EOrthoIC.variantHtml(ctx, staged)}
       ${game.sr3e.SR3EOrthoIC.blackPartingShot(ctx)}`;
   }
 

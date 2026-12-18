@@ -261,7 +261,22 @@ attribute, the MPCP, a trace flag are written only on a click (`sr-orthoic-apply
 - **Trace** (Matrix pp.104-105): a hunt-cycle Attack Test (+1 TN per Redirect Datatrail success); the intruder tests Evasion vs the Rating; 1 net success locks
   on — location cycle = ⌊(10 + jackpoint Trace Modifier + Carom) ÷ net⌋ turns. The card offers `flags.The2ndChumming3e.traced`: proactive IC then attack at
   −1 TN and every System Test tally increase carries +1. A new Log On / Log Off clears it.
-- Not built, not on the sheet: Matrix data bomb, Pavlov, scout, cerebropathic and psychotropic IC (Matrix pp.103-108).
+- **The Matrix book's new IC** (TODO 430, Matrix pp.103-109; all in `data/orthodox-ic.mjs`, flows in `SR3EOrthoIC.js`; the `Data Bomb`, `Pavlov`, `Scout`,
+  `Cerebropathic Black IC`, `Psychotropic Black IC` types are on the sheet — the Orthodox IC has no pack):
+  - **Data bomb / Pavlov** (Matrix pp.103-104): reactive, on a file or remote device; set off by a successful System Test to access it (or by attacking it in
+    cybercombat, hit or miss), never by the tally. ⚔ asks what happened (accessed / attacked / defused). (Rating)D — Pavlov (Rating)M — damage with no Attack Test,
+    Armor off the Power; the decker's own **🛡 Bod** click stages it down 1 per 2 successes, then the usual Matrix CM assign button. A data bomb crashes: its Rating
+    on the tally (button; the decker may suppress it, +1 if traced). Pavlov stays armed, adds nothing, and needs MORE than ⌊Rating ÷ 2⌋ System Test successes or
+    the access fails (no blast). Defusing (passcode / Disarm Data Bomb, Matrix p.98) does nothing and is not a crash. Only one bomb per icon (not enforced).
+  - **Scout** (Matrix p.104): ⚔ offers a Probe Test (as probe IC), a **probing Attack Test** (Security Value dice; no damage, successes add dice up to its Rating) or a normal
+    attack. The recorded bonus (`flags.The2ndChumming3e.scoutDice`, cleared on Log On/Off) pre-fills the next IC attack dialog's dice and is spent by it.
+  - **Cerebropathic** (Matrix p.107) and **psychotropic** (Matrix p.108) are NON-lethal black IC variants (`OrthodoxBlackIC.kind` → nonlethal; the icon-down rules apply).
+    Cerebropathic: when it knocks the decker out, the parting shot is at the brain instead of the MPCP — 2 × Rating vs the higher of Willpower and Intelligence, 1
+    Stress Point per success (cold ASIST immune, ICCM filter half), each point placed on 1D6 (1-3 Int, 4 Will, 5-6 implant); buttons add the attribute Stress
+    (`attributeStress`) or a random cyberware/bioware item's `stress`. Psychotropic: each hit offers the victim a Willpower Test vs Rating + Damage Level (+1 L … +4 D),
+    −2 cold; a failure lists the four effects (cyberphobia, Judas, frenzy, positive conditioning), the detection and cure rules (Matrix p.109), and the GM-only
+    **⚖ Offer the matching Edge or Flaw** (Phobia / Compulsive / Impulsive, via `SR3EEdgesFlaws.add`, origin `play`). Offered, never applied.
+  - `sr-orthoic-cond-btn` carries `pl.test`: `bomb` and `will` are the decker's (`_isDeciderId`), `brain` and `flaw` the GM's.
 
 ### Matrix generator · TODO 128
 Two GM buttons in the Actors directory — **🎲 Generate Host** and **🎲 Test Scenario** (`scripts/SR3EMatrixGenerator.js`,

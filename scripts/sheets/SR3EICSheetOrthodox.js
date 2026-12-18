@@ -29,6 +29,8 @@ const TN_VS_INTRUDER = { Blue: 6, Green: 5, Orange: 4, Red: 3 };
 const ORTH_IC_TYPES = [
   'Probe', 'Trace', 'Blaster', 'Crippler', 'Tar Baby', 'Tar Pit',
   'Scramble', 'Killer', 'Ripper', 'Marker', 'Sparky',
+  // The Matrix book's new IC (Matrix pp.103-109, TODO 430)
+  'Data Bomb', 'Pavlov', 'Scout', 'Cerebropathic Black IC', 'Psychotropic Black IC',
   // SR3 p.230 — the decker resists a hit twice, Hardening off the Power (data/orthodox-black-ic.mjs, TODO 128).
   'Black IC (Lethal)', 'Black IC (Non-lethal)',
 ];
@@ -192,6 +194,11 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
       trace: 'Hunt cycle: ⚔ attacks the intruder; 1 net success starts a location cycle and the IC turns reactive (Matrix p.104).',
       blaster: 'Attacks as killer IC. When it crashes the icon it also tests against the MPCP (SR3 p.228).',
       sparky: 'Attacks as killer IC. When it crashes the persona it tests against the MPCP + 2 and jolts the decker (SR3 p.229).',
+      databomb: 'Reactive. ⚔ posts what happens when an icon accesses the file or device: (Rating)D damage with no Attack Test, resisted with Bod; it crashes, so its Rating goes on the tally unless suppressed (Matrix p.103).',
+      pavlov: 'Reactive. As a data bomb but (Rating)M, it stays armed, and the System Test to access needs MORE than half its Rating in successes (Matrix p.104).',
+      scout: 'Proactive probe. ⚔ runs a Probe Test, a probing Attack Test (its successes add Security Value dice, up to its Rating, to the next IC attack on the intruder) or a normal attack (Matrix p.104).',
+      cerebropathic: 'Attacks as non-lethal black IC. Knocking the decker out earns a last shot at the brain: double Rating vs Willpower or Intelligence, 1 Stress Point per success (Matrix p.107).',
+      psychotropic: 'Attacks as non-lethal black IC. Each hit also needs a Willpower Test or a conditioning is implanted: cyberphobia, Judas, frenzy, positive conditioning (Matrix pp.108-109).',
       black: 'Attacks as killer IC and the decker also resists on their own track; the icon going down does not cut the connection (SR3 p.230).',
     }[kind];
     return note ? `<div style="font-size:11px;color:var(--sr-muted);line-height:1.4;">${note}</div>` : '';
