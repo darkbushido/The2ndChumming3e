@@ -292,7 +292,7 @@ export class SR3EOrthoIC {
     const d = SR3EOrthoIC.deck(decker);
     const down = (decker.system.orthodoxMatrixCM?.value ?? 0) >= 10;
     const rating = pl.kind === 'black' ? IC.blackRating(ic.system.rating ?? 1, down) : (ic.system.rating ?? 1);
-    return { ic, decker, rating, mpcp: d.mccp ?? 0, hardening: d.hardening ?? 0, ...IC.mpcpShot(pl.kind, { rating, mpcp: d.mccp ?? 0, hardening: d.hardening ?? 0 }) };
+    return { ic, decker, rating, mpcp: d.mccp ?? 0, hardening: game.sr3e.SR3EActor.hardeningOf(decker), ...IC.mpcpShot(pl.kind, { rating, mpcp: d.mccp ?? 0, hardening: game.sr3e.SR3EActor.hardeningOf(decker) }) };
   }
 
   /** The GM's click on a roll button. */

@@ -1,0 +1,36 @@
+{
+  "_key": "!items!2a81423e64095722",
+  "doc": {
+    "_id": "2a81423e64095722",
+    "name": "Lightning Reflexes",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.20",
+      "key": "lightning-reflexes",
+      "category": "physical",
+      "points": 2,
+      "options": [
+        2,
+        4,
+        6
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>+1 Reaction for every two points (at most +3), but only on Surprise Tests; it stacks with ware and magic there and is not combined with Combat Sense. Not used for Initiative. <em>· SRComp p.20</em></p>\n<p><strong>In this system.</strong> Sheet only: the system has no Surprise Test to attach a Reaction bonus to.</p>"
+    }
+  },
+  "embedded": {}
+}

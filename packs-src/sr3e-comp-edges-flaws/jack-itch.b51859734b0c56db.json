@@ -1,0 +1,34 @@
+{
+  "_key": "!items!b51859734b0c56db",
+  "doc": {
+    "_id": "b51859734b0c56db",
+    "name": "Jack Itch",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.28",
+      "key": "jack-itch",
+      "category": "matrix",
+      "points": -1,
+      "options": [
+        -1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>A psychosomatic itch while jacked in: after Willpower minutes +1 to all tests, then +1 more for every further Willpower minutes, until at +8 he frenzies and jacks out screaming; it fades by 1 every (Willpower / 2) minutes after. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> Sheet only: the minutes are the GM's clock; tick Active and edit the modifier by hand.</p>"
+    }
+  },
+  "embedded": {}
+}

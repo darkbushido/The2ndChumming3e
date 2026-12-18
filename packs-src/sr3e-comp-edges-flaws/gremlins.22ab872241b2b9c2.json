@@ -1,0 +1,37 @@
+{
+  "_key": "!items!22ab872241b2b9c2",
+  "doc": {
+    "_id": "22ab872241b2b9c2",
+    "name": "Gremlins",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.29",
+      "key": "gremlins",
+      "category": "misc",
+      "points": -1,
+      "options": [
+        -1,
+        -2,
+        -3,
+        -4
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Equipment he touches misbehaves: roll 2D6 on handling any item; a 2 makes it fail. By value: -1 the item is at +1/-1 against him until a Simple Action bangs it back; -2 it will not work until jolted; -3 a +2/-2 malfunction needing repair (cost x 0.2); -4 it breaks down (repair x 0.5). Not cyberware or magical gear. <em>· SRComp p.29</em></p>\n<p><strong>In this system.</strong> Sheet only: every item roll would need the GM's 2D6; the system does not make it.</p>"
+    }
+  },
+  "embedded": {}
+}

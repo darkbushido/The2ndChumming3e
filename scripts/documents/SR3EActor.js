@@ -30,6 +30,7 @@ import { OrthodoxTarIC } from '../data/orthodox-tar-ic.mjs';
 import { HackingPool } from '../data/hacking-pool.mjs';
 import { KarmaPool } from '../data/karma-uses.mjs';
 import { CombatPool } from '../data/combat-pool.mjs';
+import { EdgesFlaws } from '../data/edges-flaws.mjs';   // ⚖ TODO 432
 import { Collisions } from '../data/collisions.mjs';
 import { Apds } from '../data/apds.mjs';
 import { VehicleArmor } from '../data/vehicle-armor.mjs';
@@ -2160,6 +2161,8 @@ _prepareVehicle(sys, attr) {
 
 _prepareCharacter(sys, attr) {
   let wm        = sys.woundMod ?? 0;
+  // ⚖ Edges and Flaws (SRComp pp.15-31, TODO 432) — summed once; what each hook reads is `sys.derived.edgeFlaw`.
+  const edgeFlaw = EdgesFlaws.summarize(EdgesFlaws.rows(this.items));
   const isAdept = (sys.magicType ?? '') === 'Adept';
 
   /**
@@ -2528,11 +2531,22 @@ _prepareCharacter(sys, attr) {
    * forced withdrawal's "persistent Moderate mental wound" (p.110), Cram's crash (p.122) — added to
    * the Stun boxes the LOOKUP reads. The track itself is never touched. */
   const drugs = DrugRules.totals(sys.substances);
-  const woundOffset = Math.max(painResistance, drugs.painResistance, damageCompensators);
+  // High Pain Tolerance (SRComp p.20) is the Pain Resistance power by another name: the larger one counts, never the sum.
+  const woundOffset = Math.max(painResistance, drugs.painResistance, damageCompensators, edgeFlaw.painBoxes);
   if (woundOffset > 0 || drugs.stunBoxes > 0) {
     const stunBoxes = SR3EActor.painAdjustedBoxes((sys.wounds?.stun?.value ?? 0) + drugs.stunBoxes, woundOffset);
     const physBoxes = SR3EActor.painAdjustedBoxes(sys.wounds?.physical?.value ?? 0, woundOffset);
     const raw = -(SR3EActor._trackMod(stunBoxes) + SR3EActor._trackMod(physBoxes));
+    sys.rawWoundMod = raw;
+    sys.woundMod    = Math.min(0, raw + (sys.stimBonus ?? 0));
+    wm = sys.woundMod;
+  }
+  // Low Pain Tolerance (SRComp p.20): wounds count one level higher for the wound modifier — each track separately.
+  if (edgeFlaw.woundLevel > 0) {
+    const stunBoxes = SR3EActor.painAdjustedBoxes((sys.wounds?.stun?.value ?? 0) + (drugs.stunBoxes ?? 0), woundOffset);
+    const physBoxes = SR3EActor.painAdjustedBoxes(sys.wounds?.physical?.value ?? 0, woundOffset);
+    const bump = m => EdgesFlaws.bumpWoundMod(m, edgeFlaw);
+    const raw = -(bump(SR3EActor._trackMod(stunBoxes)) + bump(SR3EActor._trackMod(physBoxes)));
     sys.rawWoundMod = raw;
     sys.woundMod    = Math.min(0, raw + (sys.stimBonus ?? 0));
     wm = sys.woundMod;
@@ -2579,7 +2593,7 @@ _prepareCharacter(sys, attr) {
     const b = boostState[key];
     if (!attr[key] || !b || (b.turns ?? 0) <= 0 || (b.level ?? 0) <= 0) continue;
     if (boostsOff.has(key) && !boostsOn.has(key)) continue;   // the power's geas is broken
-    const limit  = SR3EActor.racialLimit(sys.metatype, key);
+    const limit  = EdgesFlaws.attributeLimits(key, SR3EActor.racialLimit(sys.metatype, key), edgeFlaw).limit;   // Exceptional Attribute / Infirm (SRComp pp.17, 20)
     const capped = Math.min(attr[key].value + b.level, SR3EActor.attributeBoostCap(limit));
     boostActive[key] = {
       level:   b.level,
@@ -2856,12 +2870,14 @@ _prepareCharacter(sys, attr) {
   const gyroItem            = SR3EActor.gyroMount(this);
   const gyroWorn            = !!gyroItem;
   // TODO 213: the figure comes from the pure module, which also explains it (shown on the sheet).
+  // A Paraplegic's Combat Pool is halved (SRComp p.21) — once, even under a gyro harness that halves it as well.
+  const paraHalf = edgeFlaw.halveCombatPool;
   const { full: combatPoolFull, total: combatPool } = CombatPool.figure({
-    base: combatPoolBase, mod: sys.combatPoolMod ?? 0, sense: adeptCombatPool, armour: armorPoolPenalty, gyro: gyroWorn });
+    base: combatPoolBase, mod: sys.combatPoolMod ?? 0, sense: adeptCombatPool, armour: armorPoolPenalty, gyro: gyroWorn || paraHalf });
   const combatPoolSpent     = sys.combatPoolSpent ?? 0;
   const combatPoolBreakdown = CombatPool.breakdown({
     base: combatPoolBase, mod: sys.combatPoolMod ?? 0, sense: adeptCombatPool, armour: armorPoolPenalty,
-    gyro: gyroWorn, gyroName: gyroItem?.name ?? '', spent: combatPoolSpent,
+    gyro: gyroWorn || paraHalf, gyroName: gyroItem?.name ?? '', paraplegic: paraHalf, spent: combatPoolSpent,
     parts: `QUI ${attr.quickness?.value ?? 0} + INT ${attr.intelligence?.value ?? 0} + WIL ${attr.willpower?.value ?? 0}` });
   const availableCombatPool = Math.max(0, combatPool - combatPoolSpent);
 
@@ -2898,6 +2914,7 @@ _prepareCharacter(sys, attr) {
   const vcrRating = vcrLevelOf(vcrItem);
 
   sys.derived = {
+    edgeFlaw,   // ⚖ TODO 432 — what Edges and Flaws change (EdgesFlaws.summarize)
     initiative:         (attr.reaction?.value ?? 0) + wm,
     /* Reaction with the bonuses that do not apply to rigging or decking removed · M&M p.66.
      *
@@ -3065,6 +3082,17 @@ _prepareCharacter(sys, attr) {
     // `rollSkill` flags the rest. Never astral combat or assensing.
     const geasMod = (options.isSpellRoll || options.isConjuringRoll || options.magicalSkill) ? Geasa.skillTN(this.system.geasa) : 0;
     if (geasMod) label = `${label} (${Geasa.note(this.system.geasa)})`;
+    // ⚖ Edges and Flaws (SRComp pp.15-31, TODO 432): Aptitude, Bad Reputation, Perceptive and the rest that move a TN. Their own
+    // opt-out; never on a Damage Resistance or Spell Resistance Test, which the book's modifiers do not touch.
+    let edgeMod = 0;
+    if (!options.skipEdgeFlaw && !options.isSoakRoll && !options.isVehicleSoakRoll && !options.isMatrixSoakRoll
+        && !options.isDeckerMatrixSoakRoll && !options.isSpellResist && !options.isWardSoakRoll && !options.isAstralSoakRoll) {
+      const o = !options.skillName && options.weaponItemId
+        ? { ...options, skillName: this.items.get(options.weaponItemId)?._getWeaponSkill?.() ?? '' } : options;
+      const ef = game.sr3e?.SR3EEdgesFlaws?.tnFor(this, o) ?? { value: 0, note: '' };
+      edgeMod = ef.value;
+      if (ef.note) label = `${label} (${ef.note})`;
+    }
     // A magician adept whose Magical Power is geased-and-broken, or lost, may use no Magical Skill (MitS pp.22, 24):
     // said on the roll, never refused.
     if (options.isSpellRoll || options.isConjuringRoll || options.magicalSkill) {
@@ -3074,9 +3102,9 @@ _prepareCharacter(sys, attr) {
       if (bar) { label = `${label} ⚠ ${bar}`; globalThis.ui?.notifications?.warn(`${this.name}: ${bar}`); }
     }
     let effectiveTN    = options.skipWoundMod
-      ? Math.max(2, tn + signalMod + sustainMod + geasMod)
-      : Math.max(2, tn - (this.system.woundMod ?? 0) + signalMod + sustainMod + geasMod);
-    const woundDisplay = (options.skipWoundMod ? 0 : -(this.system.woundMod ?? 0)) + signalMod + sustainMod + geasMod;
+      ? Math.max(2, tn + signalMod + sustainMod + geasMod + edgeMod)
+      : Math.max(2, tn - (this.system.woundMod ?? 0) + signalMod + sustainMod + geasMod + edgeMod);
+    const woundDisplay = (options.skipWoundMod ? 0 : -(this.system.woundMod ?? 0)) + signalMod + sustainMod + geasMod + edgeMod;
 
     /* 🍀 Karma Pool before the roll (p.246, p.248), from the roll dialog's row. Charged here, once,
      * whichever dialog asked — the dialogs only collect the numbers. */
@@ -3364,7 +3392,12 @@ _prepareCharacter(sys, attr) {
    * takes no wound modifier; the Damage Resistance soak and the Spell Resistance Test take neither.
    */
   static sustainingTN(actor) {
-    return Sustaining.sustainingTN(actor?.system?.sustainedSpells);
+    return Sustaining.sustainingTN(actor?.system?.sustainedSpells, EdgesFlaws.sustainPerSpell(actor?.system?.derived?.edgeFlaw));   // Focused Concentration: +1 each (SRComp p.28)
+  }
+
+  /** The Hardening a decker has: the cyberdeck's plus Natural Hardening, which stacks with it (SRComp p.29, TODO 432). */
+  static hardeningOf(decker) {
+    return (decker?.system?.orthodoxDeck?.hardening ?? 0) + (decker?.system?.derived?.edgeFlaw?.hardening ?? 0);
   }
 
   /** Sustained or Permanent — a spell that can be held (p.178). */
@@ -3374,7 +3407,7 @@ _prepareCharacter(sys, attr) {
 
   /** "Sustaining 2 spells +4", or '' — for a TN breakdown. */
   static sustainingNote(actor) {
-    return Sustaining.sustainingNote(actor?.system?.sustainedSpells);
+    return Sustaining.sustainingNote(actor?.system?.sustainedSpells, EdgesFlaws.sustainPerSpell(actor?.system?.derived?.edgeFlaw));
   }
 
   /**
@@ -6902,6 +6935,8 @@ _prepareCharacter(sys, attr) {
     const r = KarmaPool.spend(this.system, k);
     if (r.over) ui.notifications.warn(`${this.name}: ${k} Karma Pool is more than the ${KarmaPool.available(this.system)} left — recorded anyway.`);
     await this.update({ 'system.karmaPoolSpent': r.update.karmaPoolSpent }, { ledgerReason: reason });
+    // Cursed Karma (SRComp p.29, TODO 432): each point rolls a die; a 1 turns on him.
+    if (this.system.derived?.edgeFlaw?.cursedKarma) await game.sr3e.SR3EEdgesFlaws.cursedKarma(this, k, reason);
     return k;
   }
 
@@ -9016,6 +9051,14 @@ _prepareCharacter(sys, attr) {
   }
 
   /**
+   * An actor's Racial Modified Limit for one attribute: the table's figure with Exceptional Attribute (+1) and Infirm (a lower
+   * maximum pulls the limit down) — SRComp pp.17, 20 (TODO 432). Everything about an ACTOR's limit asks this, not `racialLimit`.
+   */
+  static racialLimitOf(actor, attribute) {
+    return EdgesFlaws.attributeLimits(attribute, SR3EActor.racialLimit(actor?.system?.metatype, attribute), actor?.system?.derived?.edgeFlaw).limit;
+  }
+
+  /**
    * Racial Attribute Maximum — *"equal to their Racial Modified Limit times 1.5"* (p.244).
    *
    * ⚠ Rounds HALF UP, which is what reproduces every printed cell of the Racial Attribute
@@ -9684,7 +9727,7 @@ _prepareCharacter(sys, attr) {
     if (magic < 1) { ui.notifications.warn('SR3E: no Magic dice to roll.'); return; }
 
     const level = item.system?.hasLevels ? (item.system?.level ?? 1) : 1;
-    const limit = SR3EActor.racialLimit(actor.system.metatype, attribute);
+    const limit = SR3EActor.racialLimitOf(actor, attribute);
     const cap   = SR3EActor.attributeBoostCap(limit);
     // ⚠ TN off the BASE rating (p.168 says "unaugmented"); the Drain TN below is off the
     // BOOSTED value (p.169). Two different numbers, one page apart.
@@ -9932,7 +9975,7 @@ _prepareCharacter(sys, attr) {
         }
         // Last turn — snapshot what it reached, THEN clear.
         const boosted = actor.system.attributes?.[attribute]?.value ?? 0;
-        const limit   = SR3EActor.racialLimit(actor.system.metatype, attribute);
+        const limit   = SR3EActor.racialLimitOf(actor, attribute);
         lapsed.push({
           attribute, boosted, limit,
           drainTN:    SR3EActor.attributeBoostDrainTN(boosted),
@@ -10883,7 +10926,21 @@ _prepareCharacter(sys, attr) {
     const resistName = resistAttr === 'willpower' ? 'Willpower' : 'Body';
     const bodyAttr = this.system.attributes?.[resistAttr];
     const bodyOf   = k => Math.max(this.system.attributes?.[k]?.value ?? 0, this.system.attributes?.[k]?.base ?? 0);
-    const body     = Math.max(bodyAttr?.value ?? 0, bodyAttr?.base ?? 0, 1);
+    // ⚖ Edges and Flaws (SRComp pp.21, 24, 25; TODO 432): Toughness adds a Body die to every Damage Resistance Test;
+    // Resistance to Toxins one more against a drug or toxin; Spike Resistance and Sensitive Neural Structure move the Willpower
+    // a dump shock, black IC or BTL is resisted with. Said on the card; the number stays editable.
+    const efs = this.system.derived?.edgeFlaw;
+    const efNotes = [];
+    let efDice = 0;
+    if (efs && resistAttr === 'body' && efs.soakDice) { efDice += efs.soakDice; efNotes.push(`Toughness +${efs.soakDice} Body die (SRComp p.21)`); }
+    if (efs && resistAttr === 'body' && payload.resistKind === 'toxin' && efs.toxinDice) { efDice += efs.toxinDice; efNotes.push(`Resistance to Toxins +${efs.toxinDice} die (SRComp p.21)`); }
+    const baseResist = Math.max(bodyAttr?.value ?? 0, bodyAttr?.base ?? 0, 1);
+    if (efs && resistAttr === 'willpower' && efs.willpowerResist) {
+      const w = EdgesFlaws.willpowerWith(baseResist, efs);
+      efDice += w - baseResist;
+      efNotes.push(`${efs.willpowerResist > 0 ? 'Spike Resistance' : 'Sensitive Neural Structure'} ${w - baseResist > 0 ? '+' : ''}${w - baseResist} Willpower (SRComp ${efs.willpowerResist > 0 ? 'p.25' : 'p.24'})`);
+    }
+    const body     = baseResist + efDice;
 
     // Body dice are free; Combat Pool dice are not, so they are separate fields — one merged
     // number made it impossible to tell which dice had to be charged (TODO 43).
@@ -10937,7 +10994,7 @@ _prepareCharacter(sys, attr) {
       ? { armorEffect: 'flechette', levelBaked: true }
       : (game.sr3e.SR3E.ammoTypes[payload.ammoType] ?? {});
     let ammoNote = '';
-    const adeptArmorNotes = [];
+    const adeptArmorNotes = [...efNotes];
     // Implant armour is not an adept power, but it is the same kind of note: armour the card
     // added on top of what is worn, named so nobody has to wonder where a point came from.
     for (const src of armorR.implants.sources) {
@@ -12852,7 +12909,9 @@ _prepareCharacter(sys, attr) {
                  ?? this.system.attributes?.[resistAttr]?.base
                  ?? 1;
     const shield = SR3EActor.shieldingOn(actorRef(this));   // MitS p.79
-    const pool   = Math.max(1, attrVal) + shield.dice;
+    // Magic Resistance (SRComp p.28, TODO 432): extra Spell Resistance dice against every spell, helpful or harmful.
+    const magicRes = EdgesFlaws.spellResistDice(this.system.derived?.edgeFlaw);
+    const pool   = Math.max(1, attrVal) + shield.dice + magicRes;
     const tn     = Math.max(2, force);
 
     const resistPayload = JSON.stringify({
@@ -12880,7 +12939,7 @@ _prepareCharacter(sys, attr) {
           </div>
           <div class="sr-soak-fields">
             <label class="sr-soak-label">
-              Resist Pool (${resistName} ${attrVal}${shield.dice ? ` + ${shield.dice} shielding` : ''}):
+              Resist Pool (${resistName} ${attrVal}${shield.dice ? ` + ${shield.dice} shielding` : ''}${magicRes ? ` + ${magicRes} Magic Resistance` : ''}):
               <input type="number" class="sr-soak-pool" value="${pool}" min="1" max="30" style="width:55px"/>
             </label>
             <label class="sr-soak-label">
@@ -15548,7 +15607,7 @@ _prepareCharacter(sys, attr) {
     const bod          = deckerActor.system.orthodoxDeck?.bod ?? 0;
     const armorProg    = OrthodoxCybercombat.armorProgram(deckerActor.items);
     const armor        = armorProg?.rating ?? 0;
-    const hardening    = OrthodoxBlackIC.kind(icType) ? (deckerActor.system.orthodoxDeck?.hardening ?? 0) : 0;
+    const hardening    = OrthodoxBlackIC.kind(icType) ? SR3EActor.hardeningOf(deckerActor) : 0;
     const totalDefDice = Math.max(1, bod);
     const defSkillDice = bod;
     const defHpAvail   = HackingPool.cap(deckerActor.system.derived?.availableHackingPool ?? 0, defSkillDice);
@@ -15665,7 +15724,7 @@ _prepareCharacter(sys, attr) {
     const listed = OrthodoxBlackIC.kind(ctx.icType);
     if (!listed) return '';
     const decker = actorFrom(ctx.deckerActorId);
-    const hardening = decker?.system?.orthodoxDeck?.hardening ?? 0;
+    const hardening = SR3EActor.hardeningOf(decker);
     // Lethal black IC only kills a user on a HOT ASIST; on a cold one it acts as non-lethal (Matrix p.109).
     const kind = OrthodoxIC.effectiveBlack(listed, decker?.system?.matrixUserMode);
     const r = OrthodoxBlackIC.deckerResist(kind, staged, hardening);

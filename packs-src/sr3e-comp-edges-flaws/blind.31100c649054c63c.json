@@ -1,0 +1,35 @@
+{
+  "_key": "!items!31100c649054c63c",
+  "doc": {
+    "_id": "31100c649054c63c",
+    "name": "Blind",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.19",
+      "key": "blind",
+      "category": "physical",
+      "points": -6,
+      "options": [
+        -6,
+        -2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>+6 to every vision-based test; cyber-eyes cannot fix it. A magically active character still has astral perception (+2 on physical visual tests) and pays only -2. Worth -2 if it leaves rigging and the Matrix alone. Not with Color Blind or Night Blindness. <em>· SRComp p.19</em></p>\n<p><strong>In this system.</strong> Sheet only: which tests are visual is the GM's call; the sheet shows the +6.</p>"
+    }
+  },
+  "embedded": {}
+}

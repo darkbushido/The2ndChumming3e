@@ -17,7 +17,7 @@ paths:
 
 One pack per source book, `sr3e-<book>-<type>`, each declaring `flags.The2ndChumming3e.book` in `system.json`.
 Packs without the flag are system content (exactly three: `sr3e-skills`,
-`sr3e-mr-johnsons-contacts`, and the GM-only journal `sr3e-gm-sixth-world`). **82 packs ship**, all SR3 or system (the core book's sample characters, `sr3e-sr3-archetypes`, carry `book: sr3`, the core book, which is never switchable).
+`sr3e-mr-johnsons-contacts`, and the GM-only journal `sr3e-gm-sixth-world`). **84 packs ship**, all SR3 or system (the core book's sample characters, `sr3e-sr3-archetypes`, carry `book: sr3`, the core book, which is never switchable).
 
 ### The GM-only journal — `sr3e-gm-sixth-world` (2026-10-11)
 The public guide's World pages (`guides/world/`) stop at **October 2059**, the maintainer's campaign date; what
@@ -50,8 +50,8 @@ generator's gear data (`mm.064`, `sr3.304`) — not its `Books.json`.
 
 `tests/default-gear.test.mjs` pins the default-on set against `SOURCE_BOOKS`.
 
-Packs per book: `sr3` 16 · `sr2` 11 · `mm` 9 · `tss` 9 · `cc` 7 · `sota2` 7 · `matrix-defragged` 5 · `twl` 5 ·
-`fof` 4 · `fra` 4 · `r3` 4 · `ssc` 4 · `mits` 3 · `sota` 3 · `st` 3 · `ct` 2 · `ger` 1 · `pna` 1 · `ssg` 1 · `tal` 1
+Packs per book: `sr3` 16 · `sr2` 11 · `mm` 9 · `tss` 9 · `cc` 8 · `sota2` 7 · `matrix-defragged` 5 · `twl` 5 ·
+`fof` 4 · `fra` 4 · `r3` 4 · `ssc` 4 · `comp` 1 · `mits` 3 · `sota` 3 · `st` 3 · `ct` 2 · `ger` 1 · `pna` 1 · `ssg` 1 · `tal` 1
 
 ### The core book's sample characters — `sr3e-sr3-archetypes` (TODO 274)
 **16** generated Actor documents (plus four hand-kept opposition NPCs — Corporate Security, Mercenary, Parasecurity Expert, Security Rigger — merged in from the old `sr3e-example-characters` pack in 0.9.1, TODO 311, same `_id`s; the builder removes only what it generated, and writes the six role folders) — the book prints sixteen (SR3 p.64), not fifteen; the Weapons Specialist is SR3 p.80 — from the
@@ -72,7 +72,7 @@ character pages (SR3 pp.65-80) and record sheets (SR3 pp.326-329). **Generated**
 `Shadowrun 3e - Shadowrun Companion {FASA7905} [no-text].pdf` (Supplements folder) has **no text layer**: render pages with
 `pdftoppm -r 90 -f N -l N -png` and read the PNGs; **PDF page = printed page + 1**. **Cite it `SRComp p.NN`** (code `comp`,
 `BookPage.format('comp.60')` → "SRComp p.60"; the digest checker maps `SRComp`/`COMP` to the PDF; `tools/rules-digest.mjs`
-`BOOKS.COMP`). It ships **no packs yet** (rules only; `SOURCE_BOOKS.comp.note` says so), so its checkbox is a rules switch:
+`BOOKS.COMP`). It ships ONE pack, `sr3e-comp-edges-flaws` (TODO 432; the Cannon Companion's Ambidexterity Edge is `sr3e-cc-edges-flaws`), and its checkbox is also a rules switch:
 `SR3ESourceBooks.optionalRuleAllowed('comp')` gates the contact sheet's upkeep section, the Contacts tab's upkeep summary
 and Enemies, and the Legwork dialog's Companion section. Worlds that saved their book choices before it existed get it **on**
 (`SR3ESourceBooks.allowed` merges the defaults under the stored map), so no migration. Edges and Flaws (SRComp pp.15-31, TODO 432) cite it too.

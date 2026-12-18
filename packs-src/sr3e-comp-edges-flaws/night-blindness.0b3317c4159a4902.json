@@ -1,0 +1,35 @@
+{
+  "_key": "!items!0b3317c4159a4902",
+  "doc": {
+    "_id": "0b3317c4159a4902",
+    "name": "Night Blindness",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.20",
+      "key": "night-blindness",
+      "category": "physical",
+      "points": -2,
+      "options": [
+        -2,
+        -1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Effectively blind at night: +2 to vision tests in Full Darkness or Minimal Light, on top of the usual darkness modifier. Worth -1 to a rigger or decker, whose sensors adjust. Not with Blind. <em>· SRComp p.20</em></p>\n<p><strong>In this system.</strong> Sheet only: the darkness level is the GM's call; the sheet shows the +2.</p>"
+    }
+  },
+  "embedded": {}
+}

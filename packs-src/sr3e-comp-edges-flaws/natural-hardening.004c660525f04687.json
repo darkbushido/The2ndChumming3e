@@ -1,0 +1,34 @@
+{
+  "_key": "!items!004c660525f04687",
+  "doc": {
+    "_id": "004c660525f04687",
+    "name": "Natural Hardening",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.29",
+      "key": "natural-hardening",
+      "category": "matrix",
+      "points": 4,
+      "options": [
+        4
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>His neural structure resists feedback: +1 Hardening, stacking with the cyberdeck's. <em>· SRComp p.29</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

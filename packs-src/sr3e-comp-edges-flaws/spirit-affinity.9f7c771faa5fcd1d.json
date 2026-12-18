@@ -1,0 +1,34 @@
+{
+  "_key": "!items!9f7c771faa5fcd1d",
+  "doc": {
+    "_id": "9f7c771faa5fcd1d",
+    "name": "Spirit Affinity",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.28",
+      "key": "spirit-affinity",
+      "category": "magical",
+      "points": 2,
+      "options": [
+        2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>A natural affinity with one kind of nature spirit: they favour him, do small favours unasked, and avoid attacking him. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying.</p>"
+    }
+  },
+  "embedded": {}
+}

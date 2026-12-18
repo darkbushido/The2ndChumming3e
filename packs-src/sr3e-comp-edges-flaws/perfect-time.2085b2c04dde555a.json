@@ -1,0 +1,34 @@
+{
+  "_key": "!items!2085b2c04dde555a",
+  "doc": {
+    "_id": "2085b2c04dde555a",
+    "name": "Perfect Time",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.23",
+      "key": "perfect-time",
+      "category": "mental",
+      "points": 1,
+      "options": [
+        1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Always knows the time to the minute; isolation, unconsciousness or mind-benders throw it off briefly. <em>· SRComp p.23</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying: no mechanical effect.</p>"
+    }
+  },
+  "embedded": {}
+}

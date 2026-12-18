@@ -126,6 +126,7 @@ export const SR3EInsectHive = {
         : '→ destroyed with her'}</div>`;
     }).join('');
     await card(queen, `☠ ${esc(queen.name)} falls`, `<div class="sr-roll-meta">${shaman ? `<b>${esc(shaman.name)}</b> is mundane for good` : 'Her shaman is mundane for good'} and takes Mental Flaws worth <b>${lost.mentalFlawPoints}</b> point${lost.mentalFlawPoints === 1 ? '' : 's'} — her Spirit Energy (MitS p.130). The GM applies both.</div>
+      ${shaman && lost.mentalFlawPoints ? game.sr3e.SR3EEdgesFlaws.gainButton({ actorId: actorRef(shaman), reason: 'queenLost', points: lost.mentalFlawPoints }, '⚖ Pick the Mental Flaws (GM)') : ''}
       <div class="sr-roll-meta">Every spirit of her hive is destroyed unless it goes free: a Force Test at ${r.spiritEnergy || r.force ? `twice her Force + Spirit Energy (${2 * r.force + r.spiritEnergy}); a good merge at ${r.force + r.spiritEnergy}` : 'her rating'} (p.132). Nothing was deleted — the GM clears them.</div>${rows || '<div class="sr-roll-meta">No other spirits of this hive found.</div>'}`);
   },
 

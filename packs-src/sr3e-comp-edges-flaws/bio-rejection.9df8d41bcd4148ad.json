@@ -1,0 +1,35 @@
+{
+  "_key": "!items!9df8d41bcd4148ad",
+  "doc": {
+    "_id": "9df8d41bcd4148ad",
+    "name": "Bio-Rejection",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.19",
+      "key": "bio-rejection",
+      "category": "physical",
+      "points": -5,
+      "options": [
+        -5,
+        -2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>The body rejects all cyberware; replacement organs and limbs must be cloned from his own cells. Costs -2 if magically active. Not with Sensitive System, and not for Eagle or Unicorn shamans. <em>· SRComp p.19</em></p>\n<p><strong>In this system.</strong> Sheet only: it forbids cyberware, so the sheet warns when ware is installed (the install is never refused).</p>"
+    }
+  },
+  "embedded": {}
+}

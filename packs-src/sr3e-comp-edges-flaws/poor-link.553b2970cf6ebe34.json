@@ -1,0 +1,34 @@
+{
+  "_key": "!items!553b2970cf6ebe34",
+  "doc": {
+    "_id": "553b2970cf6ebe34",
+    "name": "Poor Link",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.28",
+      "key": "poor-link",
+      "category": "magical",
+      "points": 2,
+      "options": [
+        2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>+2 to the Link Test of any ritual sorcery against him (it can help friendly rituals too). <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> Sheet only: the Link Test belongs to the ritualist; the GM adds the +2.</p>"
+    }
+  },
+  "embedded": {}
+}

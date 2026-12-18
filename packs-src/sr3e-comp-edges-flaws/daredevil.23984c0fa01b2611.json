@@ -1,0 +1,34 @@
+{
+  "_key": "!items!23984c0fa01b2611",
+  "doc": {
+    "_id": "23984c0fa01b2611",
+    "name": "Daredevil",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.29",
+      "key": "daredevil",
+      "category": "misc",
+      "points": 3,
+      "options": [
+        3
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>One extra Karma Pool point each session, usable only for a heroic risk; once used it is gone for the session and can never be burned. <em>· SRComp p.29</em></p>\n<p><strong>In this system.</strong> Sheet only: a per-session slot the Karma Pool has no place for; the GM grants the point by the Karma Pool modifier on the Attributes tab.</p>"
+    }
+  },
+  "embedded": {}
+}

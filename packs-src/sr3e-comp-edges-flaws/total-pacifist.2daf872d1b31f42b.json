@@ -1,0 +1,34 @@
+{
+  "_key": "!items!2daf872d1b31f42b",
+  "doc": {
+    "_id": "2daf872d1b31f42b",
+    "name": "Total Pacifist",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.25",
+      "key": "total-pacifist",
+      "category": "mental",
+      "points": -5,
+      "options": [
+        -5
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Cannot kill anything more intelligent than an insect, whatever the provocation; if he does he suffers regret and depression for 2D6 weeks. Not with Pacifist. <em>· SRComp p.25</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying: it forbids a choice, not a number.</p>"
+    }
+  },
+  "embedded": {}
+}

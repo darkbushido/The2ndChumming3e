@@ -1,0 +1,35 @@
+{
+  "_key": "!items!0463ea57203c742d",
+  "doc": {
+    "_id": "0463ea57203c742d",
+    "name": "Simsense Vertigo",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.25",
+      "key": "simsense-vertigo",
+      "category": "mental",
+      "points": -2,
+      "options": [
+        -2,
+        -4
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Disorientation with simsense gear (decks, rigs, smartlinks, links): +1 to all tests and -1 to Initiative while using it. Worth -4 to a rigger or decker. <em>· SRComp p.25</em></p>\n<p><strong>In this system.</strong> Sheet only: which gear counts is the GM's call (tick Active while using it).</p>"
+    }
+  },
+  "embedded": {}
+}

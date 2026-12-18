@@ -1,0 +1,34 @@
+{
+  "_key": "!items!c007800a8aa47e8a",
+  "doc": {
+    "_id": "c007800a8aa47e8a",
+    "name": "Cracker",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.28",
+      "key": "cracker",
+      "category": "matrix",
+      "points": 4,
+      "options": [
+        4
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>A decker only, never an otaku. One chosen kind of System Test (Access, Control and so on, SR3 p.209): an extra die whenever an operation needs it. Not with Codeslinger. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> Sheet only: the system test is rolled from the Matrix actions, which do not name the test to match the die against.</p>"
+    }
+  },
+  "embedded": {}
+}

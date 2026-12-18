@@ -1,0 +1,34 @@
+{
+  "_key": "!items!ae753eefb0ae9799",
+  "doc": {
+    "_id": "ae753eefb0ae9799",
+    "name": "Choker",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.28",
+      "key": "choker",
+      "category": "matrix",
+      "points": -2,
+      "options": [
+        -2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>A decker only. Chokes on one chosen kind of System Test: -1 die whenever an operation needs it. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> Sheet only: the system test is rolled from the Matrix actions, which do not name the test to match the die against.</p>"
+    }
+  },
+  "embedded": {}
+}

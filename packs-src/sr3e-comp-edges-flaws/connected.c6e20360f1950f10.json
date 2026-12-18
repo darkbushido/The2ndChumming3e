@@ -1,0 +1,35 @@
+{
+  "_key": "!items!c6e20360f1950f10",
+  "doc": {
+    "_id": "c6e20360f1950f10",
+    "name": "Connected",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.26",
+      "key": "connected",
+      "category": "social",
+      "points": 3,
+      "options": [
+        3,
+        5
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>One contact buys or sells one kind of merchandise at a price that always favours the runner: 3 points one way, 5 both ways. Buying price is Street Value, selling has no Street Index markup. <em>· SRComp p.26</em></p>\n<p><strong>In this system.</strong> Sheet only: it prices one purchase at the GM's table; the Buy window states the price rule.</p>"
+    }
+  },
+  "embedded": {}
+}

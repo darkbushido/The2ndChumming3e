@@ -103,6 +103,7 @@ export class SR3EPerception {
     if (!choice) return;
     await actor.rollPool(choice.dice, choice.tn, `👁 ${actor.name} — Perception (${choice.sense})`, {
       followUp: { kind: 'perception', ctx: { name: actor.name, tn: choice.tn, sense: choice.sense } },
+      perceptionTest: true,   // ⚖ Perceptive / Oblivious (SRComp pp.23, TODO 432)
     });
   }
 

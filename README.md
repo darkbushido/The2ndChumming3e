@@ -182,7 +182,7 @@ You don't have to open the character sheet to fire:
 ---
 
 ## Compendiums
-Compendiums for weapons, spells, cyberware, bioware, adept powers, melee, armour and matrix programs are bundled with the system — **82 packs, one per source book per item type**, named `sr3e-<book>-<type>` (e.g. `sr3e-mm-cyberware`, `sr3e-r3-vehicles`). Two packs are system content with no book of their own: `sr3e-skills`, `sr3e-mr-johnsons-contacts` (the Characters pack, `sr3e-sr3-archetypes`, holds the core book's sample characters plus four opposition NPCs, in role folders).
+Compendiums for weapons, spells, cyberware, bioware, adept powers, melee, armour and matrix programs are bundled with the system — **84 packs, one per source book per item type**, named `sr3e-<book>-<type>` (e.g. `sr3e-mm-cyberware`, `sr3e-r3-vehicles`). Two packs are system content with no book of their own: `sr3e-skills`, `sr3e-mr-johnsons-contacts` (the Characters pack, `sr3e-sr3-archetypes`, holds the core book's sample characters plus four opposition NPCs, in role folders).
 
 ### Source books — turn off what you don't own
 **Configure Settings → System → Configure Source Books** lists every book the packs come from and lets the GM switch each one on or off. Hidden books disappear from the compendium sidebar *and* stop offering their gear in the item pickers, so a table playing core-only never sees Cannon Companion cyberware in a dropdown.
@@ -288,7 +288,7 @@ The2ndChumming3e/
 ├── system.json                    ← Foundry manifest (v14) + documentTypes + 82 pack declarations
 ├── lang/en.json                   ← Localisation strings
 ├── styles/sr3e.css                ← All styles, CSS custom properties
-├── packs/                         ← 82 compendium packs (committed LevelDB), sr3e-<book>-<type>
+├── packs/                         ← 84 compendium packs (committed LevelDB), sr3e-<book>-<type>
 ├── archive/non-sr3-content/       ← 1,703 documents split out of the packs, parked for future modules
 ├── rawdata/                       ← Source JSON used to build compendiums (not loaded by Foundry)
 ├── tools/manifest-branch.mjs      ← Stamps system.json's url/manifest/download to a branch

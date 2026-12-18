@@ -1,0 +1,34 @@
+{
+  "_key": "!items!e06086bb47549549",
+  "doc": {
+    "_id": "e06086bb47549549",
+    "name": "Quadriplegic",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.21",
+      "key": "quadriplegic",
+      "category": "physical",
+      "points": -6,
+      "options": [
+        -6
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Paralysed from the neck down: no physical tasks; needs a Hospitalized lifestyle and attendants or drones. Attributes and Mental Skills are unaffected; Physical Attributes still give Reaction. No effect on the Matrix or astral space. Not with Paraplegic. <em>· SRComp p.21</em></p>\n<p><strong>In this system.</strong> Sheet only: what it forbids is a table ruling, not a modifier.</p>"
+    }
+  },
+  "embedded": {}
+}

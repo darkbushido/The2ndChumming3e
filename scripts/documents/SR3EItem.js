@@ -177,7 +177,9 @@ export class SR3EItem extends Item {
     // TN modifier from defaulting is baked in here.
     game.sr3e.SR3EActionLedger?.charge(actor, 'useSkill', this.name);   // Use Skill — Complex, SR3 p.108 (TODO 48)
     // A Magical Skill takes the broken-geas penalty (MitS p.33, TODO 228).
-    const next = { pool, tn: tn + defTnMod, label, options: { ...options, magicalSkill: Geasa.appliesToCategory(this.system.category) } };
+    // ⚖ The skill, for Aptitude, Incompetence and the Social, Computer and Active/Knowledge Edges and Flaws (SRComp, TODO 432).
+    const next = { pool, tn: tn + defTnMod, label, options: { ...options, magicalSkill: Geasa.appliesToCategory(this.system.category),
+      skillName: this.name, skillCategory: this.system.category, skillType: SR3EItem._skillTypeOf(this), defaulting: isDefaulting } };
     const magical = next.options.magicalSkill;
     /* Centering (MitS pp.72-74, TODO 379): magicians center Magical Skills, adepts the areas they learned. */
     const Meta = game.sr3e.SR3EMetamagic;

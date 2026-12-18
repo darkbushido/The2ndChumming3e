@@ -1,0 +1,34 @@
+{
+  "_key": "!items!8f67e40ab8d4d3fe",
+  "doc": {
+    "_id": "8f67e40ab8d4d3fe",
+    "name": "Combat Monster",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.22",
+      "key": "combat-monster",
+      "category": "mental",
+      "points": -1,
+      "options": [
+        -1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Irrationally vicious in a fight: it takes at least 3 Combat Turns to break off. A Willpower (6) Test cuts a Turn per success (minimum 1); otherwise he stops only when every opponent is dead or down. Not with Combat Paralysis. <em>· SRComp p.22</em></p>\n<p><strong>In this system.</strong> Sheet only: a Willpower test the GM calls when the fight turns; the sheet shows the rule.</p>"
+    }
+  },
+  "embedded": {}
+}

@@ -1,0 +1,36 @@
+{
+  "_key": "!items!c53cca0673afc4d8",
+  "doc": {
+    "_id": "c53cca0673afc4d8",
+    "name": "High Pain Tolerance",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.20",
+      "key": "high-pain-tolerance",
+      "category": "physical",
+      "points": 2,
+      "options": [
+        2,
+        4,
+        6
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Resists damage: for every two points, ignore one box of Physical or Stun damage for wound modifiers, starting at Light — the Pain Resistance adept power (SR3 p.170). <em>· SRComp p.20</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

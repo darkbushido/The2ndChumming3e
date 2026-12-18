@@ -1,0 +1,34 @@
+{
+  "_key": "!items!03dfc5f884042f0e",
+  "doc": {
+    "_id": "03dfc5f884042f0e",
+    "name": "Friends Abroad",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.27",
+      "key": "friends-abroad",
+      "category": "social",
+      "points": 3,
+      "options": [
+        3
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>An extra contact who lives in a foreign land (or another major city, at the GM's option) and the character must keep up; new contacts abroad too, kept up as contact upkeep. <em>· SRComp p.27</em></p>\n<p><strong>In this system.</strong> Sheet only: add the contact on the Contacts tab; upkeep is its own rule.</p>"
+    }
+  },
+  "embedded": {}
+}

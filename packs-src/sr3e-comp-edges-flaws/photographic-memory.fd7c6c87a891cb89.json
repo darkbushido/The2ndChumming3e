@@ -1,0 +1,34 @@
+{
+  "_key": "!items!fd7c6c87a891cb89",
+  "doc": {
+    "_id": "fd7c6c87a891cb89",
+    "name": "Photographic Memory",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.24",
+      "key": "photographic-memory",
+      "category": "mental",
+      "points": 3,
+      "options": [
+        3
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Never forgets what he has experienced; the GM supplies anything the player forgets. Handy for deckers with long codes. <em>· SRComp p.24</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying: the GM supplies the detail.</p>"
+    }
+  },
+  "embedded": {}
+}

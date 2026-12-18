@@ -1,0 +1,34 @@
+{
+  "_key": "!items!4f83c0e56da1b119",
+  "doc": {
+    "_id": "4f83c0e56da1b119",
+    "name": "Impulsive",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.23",
+      "key": "impulsive",
+      "category": "mental",
+      "points": -2,
+      "options": [
+        -2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Jumps into danger without thinking; a Willpower (6) Test to avoid it. <em>· SRComp p.23</em></p>\n<p><strong>In this system.</strong> Sheet only: a Willpower test the GM calls.</p>"
+    }
+  },
+  "embedded": {}
+}

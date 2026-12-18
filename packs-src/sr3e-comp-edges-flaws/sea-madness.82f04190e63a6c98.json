@@ -1,0 +1,34 @@
+{
+  "_key": "!items!82f04190e63a6c98",
+  "doc": {
+    "_id": "82f04190e63a6c98",
+    "name": "Sea Madness",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.24",
+      "key": "sea-madness",
+      "category": "mental",
+      "points": -4,
+      "options": [
+        -4
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>After 24 hours at sea with no land in sight he needs a Willpower (4) Test with 2 successes or begins to go mad, repeating each Intelligence hours with growing penalties; it ends when he sees land. Only for characters who live on the water. <em>· SRComp p.24</em></p>\n<p><strong>In this system.</strong> Sheet only: a timed Willpower test the GM runs.</p>"
+    }
+  },
+  "embedded": {}
+}

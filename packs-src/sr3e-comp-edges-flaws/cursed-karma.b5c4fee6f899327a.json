@@ -1,0 +1,34 @@
+{
+  "_key": "!items!b5c4fee6f899327a",
+  "doc": {
+    "_id": "b5c4fee6f899327a",
+    "name": "Cursed Karma",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.29",
+      "key": "cursed-karma",
+      "category": "misc",
+      "points": -6,
+      "options": [
+        -6
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>His luck turns on him: each Karma Pool point he spends rolls 1D6, and on a 1 it is spent with the opposite effect (an extra die becomes a lost one). <em>· SRComp p.29</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

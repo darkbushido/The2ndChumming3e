@@ -1,0 +1,34 @@
+{
+  "_key": "!items!f092bd1ac200eca6",
+  "doc": {
+    "_id": "f092bd1ac200eca6",
+    "name": "Human-Looking",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.27",
+      "key": "human-looking",
+      "category": "social",
+      "points": 1,
+      "options": [
+        1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>An elf, dwarf or ork who can pass for human: Neutral attitudes on Social tests and no Racism roll from human NPCs at a distance. Not for metahuman variants. Surgery can give it (M&amp;M p.148). <em>· SRComp p.27</em></p>\n<p><strong>In this system.</strong> Sheet only: attitude and racism rolls are the GM's.</p>"
+    }
+  },
+  "embedded": {}
+}

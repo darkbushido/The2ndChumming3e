@@ -1,0 +1,34 @@
+{
+  "_key": "!items!ac6c063715909b89",
+  "doc": {
+    "_id": "ac6c063715909b89",
+    "name": "Police Record",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.30",
+      "key": "police-record",
+      "category": "misc",
+      "points": -6,
+      "options": [
+        -6
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>He has fought the law and lost: only street-level contacts, corporate security holds his face, prints and cyberware, Lone Star has his file and harasses him, and he has a criminal SIN and parole to keep. (The printed entry is cut off at the end of the page.) <em>· SRComp p.30</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying and SIN status; the Bio tab holds the SIN field.</p>"
+    }
+  },
+  "embedded": {}
+}

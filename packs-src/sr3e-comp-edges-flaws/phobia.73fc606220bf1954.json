@@ -1,0 +1,37 @@
+{
+  "_key": "!items!73fc606220bf1954",
+  "doc": {
+    "_id": "73fc606220bf1954",
+    "name": "Phobia",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.23",
+      "key": "phobia",
+      "category": "mental",
+      "points": -2,
+      "options": [
+        -2,
+        -3,
+        -4,
+        -5
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Fear of a trigger. Value = how common the trigger is (Uncommon -1, Common -2) + how bad the reaction is (Mild -1, Moderate -2, Severe -3). Mild +1 to all tests while it lasts; Moderate +2, and a Willpower (4) Test to face it; Severe: he flees or collapses unless Willpower (6), then +2 to all tests. Tick Active while it is happening. <em>· SRComp p.23</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

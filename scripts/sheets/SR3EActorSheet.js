@@ -308,6 +308,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     SR3ESpellLearning.wire(this, this.element);   // TODO 382
     game.sr3e.SR3EUpkeep?.wire?.(this.element, this.document);   // 💴 TODO 190
     game.sr3e.SR3EContactRules?.wire?.(this.element, this.document);   // 👤 TODO 431
+    game.sr3e.SR3EEdgesFlaws?.wire?.(this.element, this.document);   // ⚖ TODO 432
     if (this.element) SR3EInitiation.wire(this, this.element);   // TODO 228
   }
 
@@ -770,6 +771,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           ${this._tabMagic(actor, sys)}
           ${this._tabGear(actor)}
           ${this._tabContacts(actor)}
+          ${game.sr3e.SR3EEdgesFlaws.tabHtml(actor, { active: this._activeTab === 'edges' })}
           ${this._tabVehicles(actor)}
           ${this._tabCyber(actor, sys)}
           ${this._tabMatrix(actor, sys)}
@@ -804,7 +806,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
 
     const body         = sys.attributes?.body?.value ?? 0;
     const overflowVal  = w.overflow?.value ?? 0;
-    const isDead       = game.sr3e.SR3EActor.deadFromOverflow(overflowVal, body);
+    const isDead       = game.sr3e.SR3EActor.deadFromOverflow(overflowVal, game.sr3e.EdgesFlaws.deathThreshold(body, sys.derived?.edgeFlaw));   // Will to Live adds boxes (SRComp p.22)
     // ⚠ TODO 138: the wound row's text that comes and goes with damage (☠ DEAD, "unconscious",
     // the TN/Init modifier) is rendered LAST in the row, after 🩹 Healing, Stim and Carry. Placed
     // before them, it pushed the Healing button sideways every time a character was hurt.
@@ -1067,6 +1069,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       ['matrix',      'Matrix'],
       ['stored',      'Storage'],
       ['contacts',    'Contacts'],
+      ['edges',       '⚖ Edges/Flaws'],
       ['ledger',      '📒 Ledger'],
     ];
     return `<nav class="sheet-tabs">
@@ -6668,7 +6671,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const attrHtml = IMPROVABLE_ATTRS.map(a => {
       const cur   = attrs[a.key]?.base ?? 0;
       const next  = cur + 1;
-      const limit = game.sr3e.SR3EActor.racialLimit(metatype, a.key);
+      const limit = game.sr3e.SR3EActor.racialLimitOf(this.actor, a.key);
       const cost  = game.sr3e.SR3EActor.karmaAttributeCost(next, limit);
       const max   = game.sr3e.SR3EActor.karmaAttributeMaximum(limit);
       const note  = next > max   ? ` <span style="color:var(--sr-red)">past max ${max}</span>`

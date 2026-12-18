@@ -1,0 +1,37 @@
+{
+  "_key": "!items!6cbdcdafe073bcc9",
+  "doc": {
+    "_id": "6cbdcdafe073bcc9",
+    "name": "Allergy",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.18",
+      "key": "allergy",
+      "category": "physical",
+      "points": -2,
+      "options": [
+        -2,
+        -3,
+        -4,
+        -5
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Allergic to a substance or condition. Value = how common it is (Uncommon -1, Common -2) + how bad the symptoms are (Mild -1, Moderate -2, Severe -3). Mild: +1 to all tests while he has symptoms. Moderate: +2 Power on weapons of that substance against him. Severe: a Light wound per minute of exposure and +2 Power. Tick Active during symptoms. <em>· SRComp p.18</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

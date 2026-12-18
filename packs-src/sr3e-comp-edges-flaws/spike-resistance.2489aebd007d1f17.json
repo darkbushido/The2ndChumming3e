@@ -1,0 +1,35 @@
+{
+  "_key": "!items!2489aebd007d1f17",
+  "doc": {
+    "_id": "2489aebd007d1f17",
+    "name": "Spike Resistance",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.25",
+      "key": "spike-resistance",
+      "category": "mental",
+      "points": 2,
+      "options": [
+        2,
+        4
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Riggers and deckers only. +1 effective Willpower for every two points against ASIST spikes, black IC and rigger dump shock. <em>· SRComp p.25</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}

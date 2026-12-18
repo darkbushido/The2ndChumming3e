@@ -7,6 +7,11 @@ paths:
   - "scripts/data/spirit-karma.mjs"
   - "scripts/SR3ESpiritKarma.js"
   - "tests/spirit-karma.test.mjs"
+  - "scripts/data/edges-flaws.mjs"
+  - "scripts/data/edges-flaws-catalog.mjs"
+  - "scripts/data/edges-flaws-view.mjs"
+  - "scripts/SR3EEdgesFlaws.js"
+  - "tests/edges-flaws.test.mjs"
   - "scripts/data/concealment.mjs"
   - "scripts/SR3EConcealment.js"
   - "tests/concealment.test.mjs"
@@ -385,3 +390,26 @@ Pure rules in `scripts/data/companion-contacts.mjs`; play in `scripts/SR3EContac
   −2 TN on a Matrix search, never improved).
 - **Enemies** (*SRComp pp.68-72*): `system.enemies` on a character: Rating 0-6 buys 0/4/6/8/11/14/17 Characteristic Points over
   Power, Motivation, Knowledge (0-6 each); the Contacts tab lists them with a warning when the points do not match.
+
+## Edges and Flaws — SRComp pp.15-31 (and Ambidexterity, CC pp.96-97) · TODO 432
+
+An `edgeflaw` item (one type; signed `system.points`: positive an Edge, negative a Flaw) on a character, shown on the **⚖ Edges/Flaws**
+tab. The one list is `scripts/data/edges-flaws-catalog.mjs` (104 entries, paraphrased, each with its printed page); the rules are
+`scripts/data/edges-flaws.mjs` (`EdgesFlaws`), the markup `edges-flaws-view.mjs`, the Foundry side `scripts/SR3EEdgesFlaws.js`. Two
+packs are **generated from the catalogue** by `tools/build-edges-flaws.mjs` (`sr3e-comp-edges-flaws`, `sr3e-cc-edges-flaws`), never hand-edited.
+- ⚠ **An entry's mechanics are looked up by `system.key`** in the catalogue, not copied onto the item: a custom entry (no key) is sheet-only. A
+  situational one (Allergy, Phobia, Adrenaline Surge, Home Ground...) counts only while its **Active** box is ticked.
+- **Balance** (SRComp p.16): `origin: 'creation'` entries only; the priority system wants Edges and Flaws to sum to zero (at most five of each, ten in all), Build
+  Points no more than 6 either way. `actor.system.edgeFlawMode` says which. Warnings, never refusals.
+- **Wired** (32 entries) through `system.derived.edgeFlaw` (`EdgesFlaws.summarize`, built in `_prepareCharacter`): target numbers in `rollPool` (Aptitude,
+  Incompetence, Computer Illiterate, the Social ones, Perceptive/Oblivious, Adrenaline Surge, Allergy, Phobia); Toughness, Resistance to Toxins, Spike Resistance and
+  Sensitive Neural Structure in `_postSoakCard`; High and Low Pain Tolerance in the wound modifier; Paraplegic halves the Combat Pool (once, even under a gyro);
+  Will to Live adds boxes to the death threshold; Quick Healer in both Healing Tests; Focused Concentration (+1 per sustained spell); Magic Resistance (Spell
+  Resistance dice); Natural Hardening (`SR3EActor.hardeningOf`); Cursed Karma (a d6 per Karma Pool point, said on a card, never applied); Exceptional
+  Attribute and Infirm (`SR3EActor.racialLimitOf`); Sensitive System (doubles the Essence an install records) and Bio-Rejection (a warning).
+  **Everything else is sheet-only and says why** (`why` in the catalogue). Ambidexterity is the CC Edge folded in: `TwoWeapon.ambidexterity` takes the larger of the sheet's field and the Edge.
+- **Buying off** (SRComp p.16): a Flaw costs 10 Good Karma per point; the GM approves (a player's click posts a request card with a `.sr-edgeflaw-btn`); Karma goes through
+  the Ledger and the Flaw is deleted. **Gained in play**: Hung Out to Dry, Bad Reputation (contact neglect, `SR3EContactRules`) and the insect Queen's Mental
+  Flaws (`SR3EInsectHive.queenFalls`) are OFFERED in a dialog the GM confirms; they are added with `origin: 'play'`, so they never disturb the creation balance.
+- **Rulings recorded in the catalogue**: Bad Karma is -5 in its entry and -6 in the Flaws Table (both allowed); the Combat Paralysis table's "4" is -4; "University
+  Education" in the intro is the "College Education" of the entry and table; Vehicle Empathy has a table line only; Police Record's text is cut off at the end of SRComp p.30.

@@ -110,7 +110,8 @@ export class SR3EContactRules {
     if (!ok) return false;
     if (!d.lost) await item.update({ 'system.level': d.level });
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: item.actor }), style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-      content: `<div class="sr-roll-card"><div class="sr-roll-result">⬇ ${esc(item.name)} ${d.lost ? 'is lost to neglect' : `drops to Level ${d.level}`} (SRComp p.60).</div></div>` });
+      content: `<div class="sr-roll-card"><div class="sr-roll-result">⬇ ${esc(item.name)} ${d.lost ? 'is lost to neglect' : `drops to Level ${d.level}`} (SRComp p.60).</div>
+        ${d.lost && item.actor ? game.sr3e.SR3EEdgesFlaws.gainButton({ actorId: actorRef(item.actor), reason: 'contactLost', why: `${item.name} was lost to neglect (SRComp p.60)` }, '⚖ Offer the Bad Reputation Flaw (GM)') : ''}</div>` });
     return true;
   }
 
@@ -245,7 +246,8 @@ export class SR3EContactRules {
     const lost = lapsed.length === contacts.length && contacts.length > 0;
     return `<div style="font-size:11px;color:var(--sr-muted);margin:4px 0">Upkeep ${sts[0].st.year}: ${yen(owed)} still to spend across ${contacts.length} contact${contacts.length === 1 ? '' : 's'}.
       ${lapsed.map(x => `<span style="color:var(--sr-amber)">⚠ ${esc(x.c.name)} lapsed</span>`).join(' · ')}
-      ${lost ? `<div style="color:var(--sr-amber)">⚠ ${esc(ContactUpkeep.ALL_LOST)}</div>` : ''}</div>`;
+      ${lost ? `<div style="color:var(--sr-amber)">⚠ ${esc(ContactUpkeep.ALL_LOST)}
+        ${game.user.isGM ? `<button type="button" data-ef-gain="allContactsLost" style="margin-left:6px">⚖ Offer Hung Out to Dry and Bad Reputation…</button>` : ''}</div>` : ''}</div>`;
   }
 
   /** Delegated listeners for the enemies list; called from the actor sheet's `_onRender`. */

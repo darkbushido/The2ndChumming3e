@@ -1,0 +1,37 @@
+{
+  "_key": "!items!af910e398e36bd89",
+  "doc": {
+    "_id": "af910e398e36bd89",
+    "name": "Amnesia",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.22",
+      "key": "amnesia",
+      "category": "mental",
+      "points": -2,
+      "options": [
+        -2,
+        -3,
+        -4,
+        -5
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Memory loss. At -2 he cannot recall who he is or his past; at -5 he has none, skills and abilities included, and the GM keeps his sheet until they show. <em>· SRComp p.22</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying: the GM may hide the sheet.</p>"
+    }
+  },
+  "embedded": {}
+}

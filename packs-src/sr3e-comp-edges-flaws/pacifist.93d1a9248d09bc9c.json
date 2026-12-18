@@ -1,0 +1,34 @@
+{
+  "_key": "!items!93d1a9248d09bc9c",
+  "doc": {
+    "_id": "93d1a9248d09bc9c",
+    "name": "Pacifist",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.23",
+      "key": "pacifist",
+      "category": "mental",
+      "points": -2,
+      "options": [
+        -2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Will not kill except in self-defence, and then as humanely as possible; no premeditated murder; talks the team out of needless killing. Not with Total Pacifist. <em>· SRComp p.23</em></p>\n<p><strong>In this system.</strong> Sheet only: roleplaying: it forbids a choice, not a number.</p>"
+    }
+  },
+  "embedded": {}
+}

@@ -5,7 +5,7 @@ import {
   MeleeData, ProjectileData, ThrownData, FirearmData, AmmunitionData,
   ArmorData, GearData, SkillData, QualityData, CyberwareData, BiowareData,
   SpellData, ComplexFormData, SummoningData, AdeptPowerData, VehicleWeaponData, VehicleModData, ProgramData, CyberdeckData, ContactData,
-  DrugData, MedicalData,
+  DrugData, MedicalData, EdgeFlawData,
 } from './data/ItemDataModels.js';
 import { SR3EActor } from './documents/SR3EActor.js';
 import { SR3EMigrations } from './SR3EMigrations.js';
@@ -78,6 +78,8 @@ import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
 import { SR3EOrders } from './SR3EOrders.js';
 import { SR3ECalendar } from './SR3ECalendar.js';   // 📅 TODO 318
 import { SR3EUpkeep } from './SR3EUpkeep.js';       // 💴 TODO 190
+import { SR3EEdgesFlaws } from './SR3EEdgesFlaws.js';   // ⚖ TODO 432 — Edges and Flaws (SRComp pp.15-31)
+import { EdgesFlaws } from './data/edges-flaws.mjs';
 import { SR3EContactRules } from './SR3EContactRules.js';   // 🤝 TODO 431 — the Companion's contact upkeep, raising, Wrong Party, enemies
 import { SR3EMeetContact } from './SR3EMeetContact.js';
 import { SR3EGenericNpc } from './SR3EGenericNpc.js';
@@ -191,7 +193,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EMagicPlaces, SR3EContactRules, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest, SR3EWallBarrier };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EMagicPlaces, SR3EContactRules, SR3EEdgesFlaws, EdgesFlaws, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest, SR3EWallBarrier };
   game.sr3e.SR3ESpiritKarma = SR3ESpiritKarma;   // TODO 219 — own line, so other branches' additions do not conflict
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EOrthoIC = SR3EOrthoIC;   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
@@ -254,6 +256,7 @@ Hooks.once('init', () => {
   CONFIG.Item.dataModels.program      = ProgramData;
   CONFIG.Item.dataModels.cyberdeck    = CyberdeckData;
   CONFIG.Item.dataModels.contact      = ContactData;
+  CONFIG.Item.dataModels.edgeflaw     = EdgeFlawData;   // TODO 432
 
   // Foundry's own status ids, captured BEFORE ours go in — the setting below only ever hides these (TODO 247).
   SR3EStatusEffects.captureCore();
@@ -310,6 +313,7 @@ Hooks.once('init', () => {
     program:      'icons/svg/net.svg',
     cyberdeck:    'icons/svg/portal.svg',
     contact:      'icons/svg/mystery-man.svg',
+    edgeflaw:     'icons/svg/aura.svg',
   };
 
   CONFIG.Actor.documentClass = SR3EActor;
@@ -2449,6 +2453,7 @@ Hooks.on('renderChatMessageHTML', (message, html) => {
   for (const [sel, key, deny, run] of [
     ['.sr-wrongparty-btn', 'wrongparty', 'Only the GM rolls the Wrong Party Test.', pl => game.sr3e.SR3EContactRules.rollWrongParty(pl)],
     ['.sr-contact-raise-btn', 'contactraise', 'The GM approves a raise.', pl => game.sr3e.SR3EContactRules.approveRaise(pl)],
+    ['.sr-edgeflaw-btn', 'edgeflaw', 'The GM decides about Edges and Flaws.', pl => game.sr3e.SR3EEdgesFlaws.press(pl)],   // ⚖ TODO 432
   ]) {
     html.querySelectorAll(sel).forEach((btn, i) => {
       if (!_checkBtn(btn, mid, key, i)) return;
@@ -2868,7 +2873,7 @@ Hooks.on('updateActor', async (actor, changes) => {
     const body     = actor.system.attributes?.body?.value ?? actor.system.attributes?.body?.base ?? 6;
     const physFull = (w.physical?.value ?? 0) >= (w.physical?.max ?? 10);
     const stunFull = (w.stun?.value ?? 0) >= (w.stun?.max ?? 10);
-    const dead     = physFull && game.sr3e.SR3EActor.deadFromOverflow(w.overflow?.value, body);
+    const dead     = physFull && game.sr3e.SR3EActor.deadFromOverflow(w.overflow?.value, EdgesFlaws.deathThreshold(body, actor.system.derived?.edgeFlaw));   // Will to Live (SRComp p.22)
 
     /* ⚠ An engaged Pain Editor prevents a Stun knockout · M&M p.71 — "The character will not
      * be rendered unconscious from Stun damage, though he might fall unconscious if he
@@ -3252,6 +3257,10 @@ function _ratchetEssenceOnInstall(item) {
   if (item.type !== 'cyberware') return;
   if (actor.type !== 'character' && actor.type !== 'npc') return;
 
+  // Bio-Rejection (SRComp p.19, TODO 432): the body rejects all cyberware. Said, never refused.
+  if (EdgesFlaws.rows(actor.items).some(r => r.key === 'bio-rejection')) {
+    ui.notifications?.warn(`${actor.name} has the Bio-Rejection Flaw: cyberware is rejected, and replacement parts must be cloned from their own cells (SRComp p.19).`);
+  }
   let cost = parseFloat(item.system?.essenceCost ?? 0);
   if (!Number.isFinite(cost) || cost <= 0) return;
 
@@ -3284,7 +3293,10 @@ function _ratchetEssenceOnInstall(item) {
   const recorded        = actor.system?.attributes?.essence?.lost;
   const lost            = (recorded === null || recorded === undefined) ? 0 : recorded;
 
-  const next = parseFloat((Math.max(lost, installedBefore) + cost).toFixed(2));
+  // Sensitive System (SRComp p.21, TODO 432): all Essence lost to cyberware is doubled. The install's own cost above is
+  // unchanged, so `installedBefore` stays right; only what is RECORDED as lost is multiplied.
+  const efSummary = EdgesFlaws.summarize(EdgesFlaws.rows(actor.items));
+  const next = parseFloat((Math.max(lost, installedBefore) + EdgesFlaws.essenceLoss(cost, efSummary)).toFixed(2));
   if (next <= lost) return;
 
   const changes = { 'system.attributes.essence.lost': next };

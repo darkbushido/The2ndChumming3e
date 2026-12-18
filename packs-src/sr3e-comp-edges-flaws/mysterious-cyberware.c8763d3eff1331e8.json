@@ -1,0 +1,34 @@
+{
+  "_key": "!items!c8763d3eff1331e8",
+  "doc": {
+    "_id": "c8763d3eff1331e8",
+    "name": "Mysterious Cyberware",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.30",
+      "key": "mysterious-cyberware",
+      "category": "misc",
+      "points": -3,
+      "options": [
+        -3
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>A piece of cyberware he does not know about, chosen by the GM, revealed at a bad moment. When found and removed the GM may swap the Flaw for others of equal points. <em>· SRComp p.30</em></p>\n<p><strong>In this system.</strong> Sheet only: the GM's secret.</p>"
+    }
+  },
+  "embedded": {}
+}

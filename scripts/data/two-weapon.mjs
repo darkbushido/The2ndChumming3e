@@ -33,7 +33,9 @@ const half = n => Math.floor(Math.max(0, Number(n) || 0) / 2);
 export const TwoWeapon = {
   /** The actor's Ambidexterity points, 0-8. */
   ambidexterity(sys) {
-    return Math.max(0, Math.min(AMBIDEXTERITY_MAX, Math.trunc(Number(sys?.ambidexterity) || 0)));
+    // The sheet's field and the Ambidexterity Edge (CC p.96, TODO 432) are the same thing, said twice: the larger counts.
+    const field = Math.trunc(Number(sys?.ambidexterity) || 0), edge = Math.trunc(Number(sys?.derived?.edgeFlaw?.ambidexterity) || 0);
+    return Math.max(0, Math.min(AMBIDEXTERITY_MAX, Math.max(field, edge)));
   },
 
   /**

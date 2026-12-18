@@ -214,7 +214,8 @@ export class SR3EDrugs {
         const d = game.sr3e.SR3EItem.parseDamageCode(p.damage);
         if (!d?.power) return false;
         await actor._postSoakCard({ stagedPower: d.power, stagedLevel: d.level, isStun: d.isStun, rawDamage: p.damage,
-          targetActorId: actorRef(actor), noArmor: true, noArmorNote: `${p.what} — resisted with Body; armour does not apply (M&M p.106)` });
+          targetActorId: actorRef(actor), noArmor: true, noArmorNote: `${p.what} — resisted with Body; armour does not apply (M&M p.106)`,
+          resistKind: 'toxin' });   // ⚖ Resistance to Toxins (SRComp p.21, TODO 432)
         return true;
       }
       default: return false;

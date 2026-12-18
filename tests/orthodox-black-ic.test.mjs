@@ -25,5 +25,5 @@ export async function run(t) {
   const actor = read('scripts/documents/SR3EActor.js');
   t.ok('the IC attack carries its type and rating', /icType:\s+sys\.orthodoxIcType/.test(actor) && /icRating:\s+rating/.test(actor));
   t.ok('a hit adds the black IC resistance card before the icon assign', actor.includes('SR3EActor._orthoBlackICHtml(ctx, { power: ctx.atkPower, level: OrthodoxCybercombat.stagedUp('));
-  t.ok('the black IC soak reads Hardening from the Orthodox deck', /_orthoBlackICHtml[\s\S]{0,400}orthodoxDeck\?\.hardening/.test(actor));
+  t.ok('the black IC soak reads Hardening from the Orthodox deck', /_orthoBlackICHtml[\s\S]{0,400}(?:orthodoxDeck\?\.hardening|hardeningOf\()/.test(actor));
 }

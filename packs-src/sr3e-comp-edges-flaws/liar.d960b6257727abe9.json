@@ -1,0 +1,34 @@
+{
+  "_key": "!items!d960b6257727abe9",
+  "doc": {
+    "_id": "d960b6257727abe9",
+    "name": "Liar",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.27",
+      "key": "liar",
+      "category": "social",
+      "points": -2,
+      "options": [
+        -2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Sounds insincere even telling the truth: each time he speaks the GM rolls 1D6, and a 1 means they think he lies; caught once, the chance grows by 1 each meeting, and at 1-6 the person deals with him no more. <em>· SRComp p.27</em></p>\n<p><strong>In this system.</strong> Sheet only: a secret roll the GM makes.</p>"
+    }
+  },
+  "embedded": {}
+}

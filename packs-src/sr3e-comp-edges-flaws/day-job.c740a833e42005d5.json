@@ -1,0 +1,36 @@
+{
+  "_key": "!items!c740a833e42005d5",
+  "doc": {
+    "_id": "c740a833e42005d5",
+    "name": "Day Job",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.26",
+      "key": "day-job",
+      "category": "social",
+      "points": -1,
+      "options": [
+        -1,
+        -2,
+        -3
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>A legitimate job besides running: -1 pays 1,000 nuyen a month for 10 hours a week; -2 pays 2,500 for 20 hours; -3 pays 5,000+ for 40 hours. Gives a cover, a laundry and a non-shadow network. <em>· SRComp p.26</em></p>\n<p><strong>In this system.</strong> Sheet only: the salary is paid by the GM; there is no calendar to pay it.</p>"
+    }
+  },
+  "embedded": {}
+}

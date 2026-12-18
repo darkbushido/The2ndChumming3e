@@ -138,7 +138,7 @@ export async function run(t) {
   t.ok('config.js ships the Companion switched on', /comp:\s+\{ label: 'Shadowrun Companion',\s+edition: 'SR3', enabled: true,/.test(read('scripts/config.js')));
   t.ok('an approved raise takes the Karma', /'system\.karma': have - a\.cost/.test(rules));
   t.ok('the follow-up is registered', /wrongParty:\s+\['SR3EContactRules', 'wrongPartyRolled'\]/.test(read('scripts/documents/SR3EActor.js')));
-  t.ok('SR3EContactRules is on game.sr3e', /SR3EUpkeep, SR3EContactRules,/.test(sr3e));
+  t.ok('SR3EContactRules is on game.sr3e', /\bSR3EContactRules,/.test(sr3e));
   const sheet = read('scripts/sheets/SR3EItemSheet.js');
   t.ok('the contact sheet offers the section only with the Companion on', /_bookAllowed\('comp'\) \? game\.sr3e\?\.SR3EContactRules\?\.itemHtml/.test(sheet));
   t.ok('the three sheet actions are registered', ['contactPayUpkeep', 'contactRaise', 'contactDrop'].every(a => new RegExp(`${a}:\\s+SR3EItemSheet`).test(sheet)));

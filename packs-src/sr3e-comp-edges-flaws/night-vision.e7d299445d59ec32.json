@@ -1,0 +1,35 @@
+{
+  "_key": "!items!e7d299445d59ec32",
+  "doc": {
+    "_id": "e7d299445d59ec32",
+    "name": "Night Vision",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.20",
+      "key": "night-vision",
+      "category": "physical",
+      "points": 2,
+      "options": [
+        2,
+        1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>A human gets metahuman low-light vision (SR3 p.232). Worth 1 point to a rigger or decker, whose sensors already adjust brightness. <em>· SRComp p.20</em></p>\n<p><strong>In this system.</strong> Sheet only: low-light vision is a vision mode the GM applies to the visibility modifier.</p>"
+    }
+  },
+  "embedded": {}
+}

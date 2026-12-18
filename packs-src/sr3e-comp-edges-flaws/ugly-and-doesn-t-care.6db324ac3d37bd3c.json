@@ -1,0 +1,34 @@
+{
+  "_key": "!items!6db324ac3d37bd3c",
+  "doc": {
+    "_id": "6db324ac3d37bd3c",
+    "name": "Ugly and Doesn't Care",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.17",
+      "key": "ugly-and-doesnt-care",
+      "category": "social",
+      "points": -1,
+      "options": [
+        -1
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>The book's worked example, the reverse of Good Looking and Knows It: +2 to Social and Etiquette tests with the opposite sex (+1 same sex), and a Suspicious first attitude. A model for design your own. <em>· SRComp p.17</em></p>\n<p><strong>In this system.</strong> Sheet only: a worked example: it depends on who meets whom.</p>"
+    }
+  },
+  "embedded": {}
+}

@@ -1,0 +1,34 @@
+{
+  "_key": "!items!f90bb35e10cf9312",
+  "doc": {
+    "_id": "f90bb35e10cf9312",
+    "name": "Focused Concentration",
+    "type": "edgeflaw",
+    "img": "icons/svg/aura.svg",
+    "effects": [],
+    "folder": null,
+    "flags": {
+      "The2ndChumming3e": {
+        "generatedBy": "build-edges-flaws"
+      }
+    },
+    "system": {
+      "bookPage": "comp.28",
+      "key": "focused-concentration",
+      "category": "magical",
+      "points": 2,
+      "options": [
+        2
+      ],
+      "origin": "creation",
+      "active": false,
+      "target": "",
+      "condition": "",
+      "severity": "",
+      "gmApproved": false,
+      "gainedFor": "",
+      "description": "<p>Awakened magician only. Each sustained spell costs +1 instead of +2, and he can sustain a number of spells equal to his Intelligence + 1. No Exclusive Actions while sustaining, and no sustaining an Exclusive spell while doing something else. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook; every value is still editable.</p>"
+    }
+  },
+  "embedded": {}
+}
