@@ -76,7 +76,7 @@ export async function run(t) {
 
   /* ── The roll ─────────────────────────────────────────────────────────────────── */
   const calls = [];
-  const contact = { id: 'c1', type: 'contact', name: 'Mama Lou', system: { loyalty: 1, connection: 1 } };
+  const contact = { id: 'c1', type: 'contact', name: 'Mama Lou', system: { level: 1 } };
   const runner = makeActor({ id: 'r1', name: 'Twitch', attributes: { intelligence: 5 }, items: [contact], system: { woundMod: -2 } });
   const npc = makeActor({ id: 'n1', name: 'Mama Lou (NPC)' });
   installGame({ actors: [runner, npc], sr3e: { SR3EActor: { rollThen: async (...a) => { calls.push(a); } } } });
@@ -113,7 +113,7 @@ export async function run(t) {
   t.ok('runners are named by actorRef / actorFrom (an unlinked token is its own actor, TODO 260)', /value="\$\{actorRef\(a\)\}"/.test(tool) && /actorFrom\(choice\.runnerRef\)/.test(tool));
   t.ok('the tool is GM-only', /if \(!game\.user\.isGM\) \{ ui\.notifications\.warn\('Legwork is a GM tool/.test(tool));
   t.ok('the test rolls through rollThen, so 💥 waits', /SR3EActor\.rollThen\(/.test(tool) && /legwork: *\['SR3ELegwork', 'rolled'\]/.test(actor));
-  t.ok('the GM picks the contact Level (1/2/3), offered from Loyalty', /id="lw-level"/.test(tool) && /levelFromLoyalty\(c\?\.system\?\.loyalty\)/.test(tool));
+  t.ok('the GM can change the contact Level (1/2/3), which starts on the stored level', /id="lw-level"/.test(tool) && /ContactLevels\.clamp\(c\?\.system\?\.level\)/.test(tool));
   t.ok('stats come from the linked NPC, then the archetype', /\[contact\?\.system\?\.npcUuid, contact\?\.system\?\.archetypeUuid\]/.test(tool));
   t.ok('the button sits with the GM tools, GM-only', /mk\('sr3e-legwork-btn', '🔎 Legwork',\s+\(\) => SR3ELegwork\.open\(\),\s+true\)/.test(sr3e));
   t.ok('…next to Escape Artist', /sr3e-escape-btn[^\n]*\n\s*mk\('sr3e-legwork-btn'/.test(sr3e));

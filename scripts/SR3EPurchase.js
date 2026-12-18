@@ -1,6 +1,7 @@
 import { Purchasing } from './data/purchasing.mjs';
 import { GearSearch } from './data/gear-search.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
+import { ContactLevels } from './data/contacts.mjs';
 import { ModRatings } from './data/mod-ratings.mjs';
 import { VirtualInstructor } from './data/virtual-instructor.mjs';
 import { Legality } from './data/legality.mjs';
@@ -135,8 +136,7 @@ export const SR3EPurchase = {
     return (actor?.items ?? []).filter(i => i.type === 'contact').map(i => ({
       id: i.id, name: i.name,
       archetype:  String(i.system?.archetype ?? ''),
-      connection: Math.max(1, Number(i.system?.connection) || 1),
-      loyalty:    Math.max(1, Number(i.system?.loyalty) || 1),
+      level:      ContactLevels.clamp(i.system?.level),
     }));
   },
 
@@ -185,7 +185,7 @@ export const SR3EPurchase = {
       ? cons.map(c => {
         const aff = Purchasing.affinity(c.archetype, type);
         const mark = aff.rating === 'good' ? ' ✓' : aff.rating === 'poor' ? ' ⚠' : '';
-        return `<option value="${c.id}" data-affinity="${aff.rating}">${esc(c.name)}${c.archetype ? ` — ${esc(c.archetype)}` : ''} (Connection ${c.connection})${mark}</option>`;
+        return `<option value="${c.id}" data-affinity="${aff.rating}">${esc(c.name)}${c.archetype ? ` — ${esc(c.archetype)}` : ''} (Level ${c.level})${mark}</option>`;
       }).join('')
       : '<option value="">— no contacts on this character —</option>';
 

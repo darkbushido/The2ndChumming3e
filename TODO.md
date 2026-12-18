@@ -101,30 +101,6 @@ the Barrier Rating.
 after 12 uses (M&M p.42). The stun and the extra 7S Stun are in (0.7.0); the charges are only stated (rules check
 `rules/weapons.md#143`). Wanted: a charge count on the item that a hit spends, with a warning (never a refusal) at 0.
 
-## 269. Go over contacts — SR3's Level 1-3 against the system's Loyalty and Connection — **requested 2026-10-25**
-
-**Group:** 📕 Rules not implemented · **Systems:** karma
-
-Found building [#268](TODO-DONE.md#268)'s Legwork tool. SR3 rates a contact by **Level** — 1 standard contact, 2 buddy, 3 friend
-for life *(SR3 p.255-256)* — and the level is what the rules read: Level 2 gives the runner **+1 die** on Etiquette
-Tests for information, Level 3 **+2** *(p.256)*, and the Opposed Intelligence (6) / Willpower (5) / Willpower (6)
-Tests for what the contact remembers or refuses to tell about the runner are by level too. The system's `contact`
-item stores **Loyalty and Connection, 1-6** (`ContactData`), which are not SR3 fields at all — there is no Level
-anywhere. To settle with the maintainer:
-- **How Level relates to Loyalty / Connection** — a stored Level field, a Level derived from Loyalty, or Loyalty and
-  Connection retired (a migration for existing contacts either way).
-- **Which rating drives the bonus dice.** The book has one number (Level); Loyalty is the obvious analogue, but
-  Connection (how much the contact can find out) is a different question the book answers with the contact's
-  archetype and the GM's judgement *(p.255, Appropriate Contact Restrictions)*.
-- **Not every contact is an actor.** Most are bare items with no stats; only those linked to a Little Black Book
-  archetype (`archetypeUuid`, [#83](#83)) or met as an NPC (`npcUuid`, [#262](#262)) have Charisma,
-  Intelligence and Etiquette. The legwork fee *(C × I × 50 ÷ successes, p.254)* and the contact's own
-  ear-to-the-ground Etiquette Test need them — so the GM types them for a bare contact. Whether contacts should
-  always carry (or point at) stats may need to change.
-
-⚠ **The stopgap until then:** the Legwork dialog lets the GM pick the Level (1/2/3), defaulted from Loyalty capped at
-3 (`Legwork.levelFromLoyalty`, `scripts/data/legwork.mjs`) — the maintainer's call, 2026-10-25.
-
 ## 315. Blood spirits — summon them (MitS p.133-134) — **requested 2026-11-20, provisional**
 
 **Group:** 📕 Rules not implemented · **Systems:** magic

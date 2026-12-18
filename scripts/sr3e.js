@@ -47,6 +47,8 @@ import { SR3EWard } from './documents/SR3EWard.js';
 import { SR3EVehicleChase } from './SR3EVehicleChase.js';
 import { SR3ECollision } from './SR3ECollision.js';
 import { SR3EWeaponDamage } from './SR3EWeaponDamage.js';
+import { SR3EWallBarrier } from './SR3EWallBarrier.js';
+import { WallBarrier } from './data/wall-barrier.mjs';
 import { SR3EConcealment } from './SR3EConcealment.js';
 import { SR3EVisibleThreat, THREAT_FLAG } from './SR3EVisibleThreat.js';
 import { SR3EItemMods } from './SR3EItemMods.js';
@@ -126,6 +128,7 @@ Hooks.once('init', () => {
   // than `ready`: a fast click during world load must not reach a verb that
   // nobody is listening for.
   SR3EQuery.register();
+  SR3EWallBarrier.register();   // the wall config's Barrier Rating fields (TODO 209)
   SR3EActionLedger.register();   // sr3e.action.charge — TODO 48
   SR3ECombat.registerQuickStrike();   // sr3e.combat.quickStrike — TODO 78
   SR3ECombat.registerNextTurn();      // sr3e.combat.nextTurn — a player's End Turn, TODO 241
@@ -186,7 +189,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest, SR3EWallBarrier };
   game.sr3e.SR3ESpiritKarma = SR3ESpiritKarma;   // TODO 219 — own line, so other branches' additions do not conflict
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EOrthoIC = SR3EOrthoIC;   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
@@ -1480,6 +1483,11 @@ async function _openBarrierDamageCalculator() {
             <span style="color:var(--sr-muted)">· BR ×${a.mult}, ${a.page}</span>
           </label>`).join('');
   const doorOpts = Object.entries(Barrier.DOORS).map(([key, d]) => `<option value="${key}">${d.label}</option>`).join('');
+  // A wall selected on the canvas supplies its own Barrier Rating (TODO 209) — read, not asked; still editable here.
+  const selWall  = canvas?.walls?.controlled?.length === 1 ? canvas.walls.controlled[0].document : null;
+  const selRead  = selWall ? SR3EWallBarrier.rating(selWall) : null;
+  const selIdx   = selRead?.rating != null ? Math.max(0, MATERIALS.findIndex(m => m.name === selRead.material)) : 0;
+  const ammoOpts = Object.entries(game.sr3e.SR3E.ammoTypes).map(([k, a]) => `<option value="${k}">${a.label}</option>`).join('');
 
   const TITLE = '🧱 Barrier Damage';
   const wireDialog = (app, html) => {
@@ -1511,6 +1519,7 @@ async function _openBarrierDamageCalculator() {
     el.addEventListener('change', e => {
       if (e.target.name === 'br-attack') {
         const isDemo = e.target.value === 'demolitions';
+        el.querySelector('#br-ranged-row').style.display = e.target.value === 'ranged' ? '' : 'none';
         el.querySelector('#br-power-row').style.display = isDemo ? 'none' : '';
         el.querySelector('#br-demo-rows').style.display = isDemo ? '' : 'none';
       }
@@ -1528,10 +1537,10 @@ async function _openBarrierDamageCalculator() {
       <div style="padding:4px 0">
         <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:6px;">
           <label style="font-size:12px;">Material:
-            <select id="br-material" style="width:100%;margin-top:2px;">${matOpts}</select>
+            <select id="br-material" style="width:100%;margin-top:2px;">${matOpts.replace(`value="${selIdx}"`, `value="${selIdx}" selected`)}</select>
           </label>
           <label style="font-size:12px;">Current BR:
-            <input type="number" id="br-current" value="2" min="0" max="200" style="width:60px;margin-top:2px;"/>
+            <input type="number" id="br-current" value="${selRead?.rating ?? 2}" min="0" max="200" style="width:60px;margin-top:2px;"/>
           </label>
         </div>
         <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:6px;">
@@ -1539,11 +1548,21 @@ async function _openBarrierDamageCalculator() {
             <select id="br-door" style="width:100%;margin-top:2px;">${doorOpts}</select>
           </label>
           <label id="br-door-row" style="font-size:12px;display:none;">Undamaged BR:
-            <input type="number" id="br-original" value="2" min="0" max="200" style="width:60px;margin-top:2px;"/>
+            <input type="number" id="br-original" value="${selRead?.rating ?? 2}" min="0" max="200" style="width:60px;margin-top:2px;"/>
           </label>
         </div>
+        <div style="font-size:11px;color:${selRead?.rating != null ? 'var(--sr-green)' : 'var(--sr-muted)'};margin-bottom:4px;">${selRead?.rating != null
+          ? `🧱 Using the selected wall: rating ${selRead.rating}${selRead.source === 'scene' ? ' (the scene default)' : ''} — change it below if the GM rules otherwise. The card will offer to write the result back.`
+          : 'Select one map wall on the canvas to read its Barrier Rating (🧱 Wall Barriers sets them).'}</div>
         <div id="br-eff-label" style="font-size:11px;color:var(--sr-muted);margin-bottom:10px;"></div>
         <div style="margin-bottom:10px;">${attackRadios}
+        </div>
+        <div id="br-ranged-row" style="display:none;margin-bottom:6px;font-size:12px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end">
+            <label>Ammunition (SR3 p.116):<select id="br-ammo" style="width:100%;margin-top:2px;">${ammoOpts}</select></label>
+            <label>Armour of a target behind it:<input type="number" id="br-armor" value="0" min="0" style="width:60px;margin-left:6px;"/></label>
+          </div>
+          <label style="display:flex;gap:6px;align-items:center;margin-top:4px"><input type="checkbox" id="br-transparent"/> The barrier is transparent (no +8 Blind Fire; SR3 p.124)</label>
         </div>
         <div id="br-power-row" style="margin-bottom:6px;">
           <label style="font-size:12px;">Power (a blast's after distance reduction):
@@ -1574,12 +1593,14 @@ async function _openBarrierDamageCalculator() {
           const door = el.querySelector('#br-door')?.value ?? '';
           const originalBR = door ? (parseInt(el.querySelector('#br-original')?.value) || 0) : br;
           if (att !== 'demolitions') {
-            res = { type: att, power: parseInt(el.querySelector('#br-power')?.value) || 0, br, mat, door, originalBR };
+            res = { type: att, power: parseInt(el.querySelector('#br-power')?.value) || 0, br, mat, door, originalBR,
+              ammo: att === 'ranged' ? (el.querySelector('#br-ammo')?.value ?? '') : '',
+              armor: parseInt(el.querySelector('#br-armor')?.value) || 0, transparent: !!el.querySelector('#br-transparent')?.checked };
           } else {
             res = { type: 'demolitions', basePower: parseInt(el.querySelector('#br-demo-power')?.value) || 0,
               pool: parseInt(el.querySelector('#br-demo-pool')?.value) || 1,
               tn:   parseInt(el.querySelector('#br-demo-tn')?.value) || 2,
-              actorId: el.querySelector('#br-demo-actor')?.value, br, mat, door, originalBR };
+              actorId: el.querySelector('#br-demo-actor')?.value, br, mat, door, originalBR, ammo: '' };
           }
         }
       },
@@ -1590,14 +1611,20 @@ async function _openBarrierDamageCalculator() {
   if (!res) return;
 
   if (res.type !== 'demolitions') {
-    const effect = Barrier.effect(res.power, res.br, res.type);
+    // Ammunition against a barrier (SR3 p.116): APDS halves it, flechette doubles it, explosive reads the table at half its rating.
+    const ammo   = res.type === 'ranged' ? WallBarrier.ammo(res.ammo, res.br) : { damageAs: res.br, note: '' };
+    const effect = Barrier.effect(res.power, ammo.damageAs, res.type);
+    const through = res.type === 'ranged'
+      ? WallBarrier.firingThrough({ power: res.power, armor: res.armor, br: res.br, ammoType: res.ammo, transparent: res.transparent }) : null;
     await game.sr3e.SR3EActor._postBarrierDamageCard(effect, res.mat, res.br, res.power, 0,
-      { attack: res.type, door: res.door, originalBR: res.originalBR });
+      { attack: res.type, door: res.door, originalBR: res.originalBR, ammoType: res.ammo, ammoNote: ammo.note, through,
+        wall: selWall ? { sceneId: selWall.parent.id, wallId: selWall.id, impact: SR3EWallBarrier.centreOf(selWall) } : null });
   } else {
     const actor = actorFrom(res.actorId);
     if (!actor) { ui.notifications.warn('Select an actor to roll demolitions.'); return; }
     await actor.rollPool(res.pool, res.tn, 'Demolitions Test', {
-      barrierContext: { basePower: res.basePower, currentBR: res.br, material: res.mat, door: res.door, originalBR: res.originalBR },
+      barrierContext: { basePower: res.basePower, currentBR: res.br, material: res.mat, door: res.door, originalBR: res.originalBR,
+        wall: selWall ? { sceneId: selWall.parent.id, wallId: selWall.id, impact: SR3EWallBarrier.centreOf(selWall) } : null },
     });
   }
 }
@@ -2465,6 +2492,7 @@ Hooks.on('renderRollTableDirectory', (_app, html) => {
   mk('sr3e-karma-refresh-btn', '🍀 Refresh Karma Pools', _openKarmaRefreshDialog, true);
   mk('sr3e-salsa-btn',   '💥 Chunky Salsa',    _openChunkySalsaCalculator,   true);
   mk('sr3e-barrier-btn', '🧱 Barrier Damage',  _openBarrierDamageCalculator, true);
+  mk('sr3e-wallbarrier-btn', '🧱 Wall Barriers', () => SR3EWallBarrier.openTool(), true);   // TODO 209
   mk('sr3e-weapon-damage-btn', '🔫 Weapon Damage', () => SR3EWeaponDamage.open({}), true);   // TODO 367
   mk('sr3e-falling-btn', '🪂 Falling Damage',  _openFallingDamageCalculator, true);
   mk('sr3e-escape-btn',  '🔓 Escape Artist',   _openEscapeArtistCalculator,  true);
@@ -4030,6 +4058,27 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       }
     });
   });
+
+  // 🧱 Apply the Barrier Effect Table's answer to the map wall, or put a breached wall back (SR3 p.124, TODO 209).
+  // GM only: offered by the card, written only when the GM clicks. A cancelled or refused write hands the button back.
+  for (const [cls, key, run, why] of [
+    ['.sr-wall-apply-btn',   'wallapply',   p => SR3EWallBarrier.apply(p),   'Only the GM changes a map wall.'],
+    ['.sr-wall-restore-btn', 'wallrestore', p => SR3EWallBarrier.restore(p), 'Only the GM changes a map wall.'],
+  ]) {
+    html.querySelectorAll(cls).forEach((btn, i) => {
+      if (!game.user.isGM) return _denyBtn(btn, why);
+      if (!_checkBtn(btn, mid, key, i)) return;
+      btn.addEventListener('click', async event => {
+        event.preventDefault();
+        event.stopPropagation();
+        if (!_claimBtn(btn, mid, key, i)) return;
+        if (await run(_payload(btn) ?? {}) === false) {
+          _usedButtons.delete(`${mid}|${key}|${i}`);
+          btn.disabled = false;
+        }
+      });
+    });
+  }
 
   // 🔫 A weapon a called shot, a blast or a drop may have damaged (SR3 p.114, p.119, p.125; TODO 367). GM only —
   // the book has no rule for it; the dialog is the GM's to read and record. Cancelling hands the button back.

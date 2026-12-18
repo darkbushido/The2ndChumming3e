@@ -30,7 +30,7 @@ test.describe('Character Record Sheet PDF', () => {
         { name: 'Pistols', type: 'skill', system: { rating: 5, skillType: 'active', linkedAttribute: 'quickness' } },
         { name: 'Ares Predator', type: 'firearm', system: { damage: '9M', mode: 'SA', category: 'HPist', ammunition: '15(c)' } },
         { name: 'Armor Jacket', type: 'armor', system: { ballistic: 5, impact: 3, worn: true } },
-        { name: 'Fixer Joe', type: 'contact', system: { archetype: 'Fixer', loyalty: 2, connection: 3 } },
+        { name: 'Fixer Joe', type: 'contact', system: { archetype: 'Fixer', level: 2 } },
       ],
     });
     created = [a.id];

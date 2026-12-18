@@ -128,6 +128,8 @@ const OPENTEST = { module: '../scripts/data/open-test.mjs', klass: 'OpenTest' };
 const GOODKARMA = { module: '../scripts/data/karma-uses.mjs', klass: 'GoodKarma' };
 const CPOOL = { module: '../scripts/data/combat-pool.mjs', klass: 'CombatPool' };
 const FUNDS = { module: '../scripts/data/funds.mjs', klass: 'Funds' };
+const CONTACTS = { module: '../scripts/data/contacts.mjs', klass: 'ContactLevels' };
+const WALLBARRIER = { module: '../scripts/data/wall-barrier.mjs', klass: 'WallBarrier' };
 const LEGWORK = { module: '../scripts/data/legwork.mjs', klass: 'Legwork' };
 const GMONLY = { module: '../scripts/data/gm-only-fields.mjs', klass: 'GmOnlyFields' };
 const SPELLLIMITS = { module: '../scripts/data/spell-limits.mjs', klass: 'SpellLimits' };
@@ -4726,6 +4728,104 @@ export const MUTANTS = [
       const base = (Number(cha) || 0) * (Number(int) || 0) * 50, s = Math.max(0, Math.trunc(Number(successes) || 0));
       return { base, successes: s, fee: s > 0 ? base * s : null };
     },
+  },
+  {
+    id:     'contact-level-dice-off-by-one',
+    suite:  'contacts',
+    ...CONTACTS, method: 'extraDice',
+    was:    'Level 2 gave 2 dice and Level 3 gave 3 (the level number); SR3 p.256 gives +1 and +2',
+    impl:   level => Math.min(3, Math.max(1, Math.trunc(Number(level)) || 1)) - 1 + (Number(level) >= 2 ? 1 : 0),
+  },
+  {
+    id:     'contact-opposed-test-same-for-all',
+    suite:  'contacts',
+    ...CONTACTS, method: 'opposedTest',
+    was:    'every level rolled Willpower (5); SR3 p.255-256: Level 1 Intelligence (6) to recall, Level 3 Willpower (6)',
+    impl:   () => ({ attribute: 'Willpower', tn: 5, purpose: 'refuse to answer about the runner' }),
+  },
+  {
+    id:     'contact-level-not-clamped',
+    suite:  'contacts',
+    ...CONTACTS, method: 'clamp',
+    was:    'an old Loyalty of 5 or 6 stayed a Level 5 or 6 contact; SR3 has only Levels 1-3',
+    impl:   level => Math.max(1, Math.trunc(Number(level)) || 1),
+  },
+  {
+    id:     'contact-migration-keeps-loyalty-fields',
+    suite:  'contacts',
+    ...CONTACTS, method: 'migrationDelta',
+    was:    'the migration set the Level but left Loyalty and Connection non-zero, so it re-ran on every load',
+    impl:   item => {
+      if (item?.type !== 'contact') return null;
+      const l = Math.trunc(Number(item.system?.loyalty)) || 0;
+      return l > 0 ? { 'system.level': Math.min(3, l) } : null;
+    },
+  },
+  {
+    id:     'wall-apds-rounds-up',
+    suite:  'wall-barrier',
+    ...WALLBARRIER, method: 'ammo',
+    was:    'APDS halved the Barrier Rating rounding UP (7 → 4); SR3 p.116 says round down (7 → 3)',
+    impl:   (ammoType, br) => {
+      const b = Math.max(0, Math.trunc(Number(br) || 0)), a = String(ammoType ?? '').toLowerCase();
+      if (a === 'apds') { const h = Math.ceil(b / 2); return { adjusted: h, damageAs: h, tnRating: null, note: 'x' }; }
+      if (a === 'flechette' || a === 'shot') return { adjusted: b * 2, damageAs: b * 2, tnRating: null, note: 'x' };
+      if (a === 'explosive' || a === 'exexplosive') return { adjusted: b, damageAs: Math.floor(b / 2), tnRating: b * 2, note: 'x' };
+      return { adjusted: b, damageAs: b, tnRating: null, note: '' };
+    },
+  },
+  {
+    id:     'wall-explosive-full-rating',
+    suite:  'wall-barrier',
+    ...WALLBARRIER, method: 'ammo',
+    was:    'explosive rounds took the barrier damage at its full rating; SR3 p.116 reads it at half, and makes the attack TN twice the rating',
+    impl:   (ammoType, br) => {
+      const b = Math.max(0, Math.trunc(Number(br) || 0)), a = String(ammoType ?? '').toLowerCase();
+      if (a === 'apds') { const h = Math.floor(b / 2); return { adjusted: h, damageAs: h, tnRating: null, note: 'x' }; }
+      if (a === 'flechette' || a === 'shot') return { adjusted: b * 2, damageAs: b * 2, tnRating: null, note: 'x' };
+      if (a === 'explosive' || a === 'exexplosive') return { adjusted: b, damageAs: b, tnRating: b * 2, note: 'x' };
+      return { adjusted: b, damageAs: b, tnRating: null, note: '' };
+    },
+  },
+  {
+    id:     'wall-blindfire-through-glass',
+    suite:  'wall-barrier',
+    ...WALLBARRIER, method: 'firingThrough',
+    was:    'the +8 Blind Fire modifier was applied through a transparent barrier; SR3 p.124 exempts it',
+    impl:   ({ power, armor = 0, br, ammoType = '' } = {}) => {
+      const ammo = { adjusted: Math.max(0, Math.trunc(Number(br) || 0)), tnRating: null };
+      return { ammo, blindFire: 8, stopped: ammo.adjusted > Math.trunc(Number(power) || 0), powerThrough: Math.max(0, (Math.trunc(Number(power) || 0)) - Math.max(0, Math.trunc(Number(armor) || 0)) - ammo.adjusted), tn: ammo.tnRating };
+    },
+  },
+  {
+    id:     'wall-hole-not-clamped',
+    suite:  'wall-barrier',
+    ...WALLBARRIER, method: 'split',
+    was:    'a hole near a wall end ran past it (a piece with a negative length) instead of being clamped to the end',
+    impl:   (c, impact, widthPx) => {
+      const [x0, y0, x1, y1] = c; const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
+      const along = ((impact.x - x0) * dx + (impact.y - y0) * dy) / L;
+      const g0 = along - widthPx / 2, g1 = along + widthPx / 2;
+      const at = d => [x0 + dx * (d / L), y0 + dy * (d / L)];
+      const pieces = [];
+      if (g0 > 1e-6) pieces.push([x0, y0, ...at(g0)]);
+      if (L - g1 > 1e-6) pieces.push([...at(g1), x1, y1]);
+      return { kind: pieces.length === 2 ? 'split' : 'trimmed', pieces, gap: [g0, g1], length: L };
+    },
+  },
+  {
+    id:     'wall-hole-deletes-whole-wall',
+    suite:  'wall-barrier',
+    ...WALLBARRIER, method: 'split',
+    was:    'a hole removed the whole wall segment instead of splitting it around the impact point (TODO 209: "Don\'t delete or disable the whole wall")',
+    impl:   (c) => ({ kind: 'whole', pieces: [], gap: [0, 0], length: Math.hypot(c[2] - c[0], c[3] - c[1]) }),
+  },
+  {
+    id:     'wall-restore-keeps-latest-original',
+    suite:  'wall-barrier',
+    ...WALLBARRIER, method: 'pieceFlags',
+    was:    'a second blast overwrote the recorded original with the already-damaged wall, so Restore could not bring back the first',
+    impl:   (flags, newRating, original, group) => ({ ...(flags ?? {}), barrierRating: Math.max(0, Math.trunc(Number(newRating) || 0)), barrierOriginal: original, holeGroup: group }),
   },
   {
     id:     'legwork-level-dice-everywhere',

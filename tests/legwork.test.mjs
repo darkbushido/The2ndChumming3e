@@ -39,9 +39,7 @@ export async function run(t) {
   t.is('Level 3 adds 2 dice', L.levelDice(3, ASK), 2);
   t.is("the level dice are the runner's — none on the contact's ear-to-the-ground test", L.levelDice(3, EAR), 0);
   t.is('…and none on a Matrix search', L.levelDice(3, MATRIX), 0);
-  t.is('the dialog offers the Loyalty as the level, capped at 3', L.levelFromLoyalty(5), 3);
-  t.is('…Loyalty 2 → Level 2', L.levelFromLoyalty(2), 2);
-  t.is('…and never below 1', L.levelFromLoyalty(0), 1);
+  t.is('a level above 3 still gives the Level 3 bonus', L.levelDice(5, ASK), 2);
 
   /* ── The Matrix · p.254 ─────────────────────────────────────────────────────── */
   t.is('Intelligence 5 → 3 searches at once (half, rounded UP)', L.maxSearches(5), 3);

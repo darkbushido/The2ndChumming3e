@@ -347,3 +347,16 @@ character's Attributes tab). Rules and the heuristic: `scripts/data/concealment.
   NOT used. Two modes (`NOTICE`, `SEARCH_FULL`). A 6-10 minute strip search finds the weapon, no roll.
 - The roll is `rollPool` + `FOLLOW_UPS.concealPerception`, which reads the Perception Success Table (SR3 p.232). Nothing is
   written back to an item; typed Concealability numbers affect that card only.
+
+## Contacts — SR3 Level 1-3 · TODO 269
+
+- ⚠ **A contact has a LEVEL (1-3), not Loyalty and Connection** (SR3 p.255-256). `system.level`; `scripts/data/contacts.mjs`
+  (`ContactLevels`, `ContactStats`). Level 2 = **+1 die** on Etiquette Tests for information, Level 3 = **+2** (SR3 p.256); the GM may
+  roll an Opposed **Intelligence (6)** for a Level 1 contact to recall the runner (SR3 p.255; a Level 1 contact that cannot recall
+  truly cannot, it has no loyalty to lie), **Willpower (5)** for a Level 2 and **Willpower (6)** for a Level 3 to refuse to
+  answer about the runner (SR3 p.256). New contacts start at Level 1, rarely 2, **never 3**; 2 free at creation (SR3 p.255) — the item
+  sheet only notes these, **warn, never refuse**.
+- What a contact can find out comes from its archetype and the GM (SR3 p.255, Appropriate Contact Restrictions), so Connection was
+  dropped. The migration (0.10.0) sets Level = old Loyalty held to 1-3 and zeroes both retired fields (still declared so it can read them).
+- A bare contact carries its own `charisma`/`intelligence`/`etiquette` (0 = unset) for the legwork fee and its ear-to-the-ground
+  test (SR3 p.254); a linked NPC/archetype wins (`ContactStats.resolve`). The 🔎 Legwork dialog starts on the stored level; the GM can still change it.

@@ -8,6 +8,7 @@ import { AstralProjection } from '../data/astral-projection.mjs';
 import { SpiritDomains } from '../data/spirit-domains.mjs';
 import { SR3EAstralDomains } from '../SR3EAstralDomains.js';
 import { TakeAim } from '../data/take-aim.mjs';
+import { ContactLevels } from '../data/contacts.mjs';
 import { SR3EDroneNetwork } from '../SR3EDroneNetwork.js';
 import { SR3E, getSpecializationsForSkill, skillTypeForCategory } from '../config.js';
 import { SkillDescriptions } from '../data/skill-descriptions.mjs';
@@ -3398,10 +3399,9 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const contacts = actor.items.filter(i => i.type === 'contact').sort((a, b) => a.name.localeCompare(b.name));
 
     const rows = contacts.length ? contacts.map(c => {
-      const loyalty    = c.system.loyalty ?? 1;
-      const connection = c.system.connection ?? 1;
+      const level      = ContactLevels.clamp(c.system.level);
       const archetype  = c.system.archetype || '—';
-      const dots = (val, max = 6) => Array.from({ length: max }, (_, i) =>
+      const dots = (val, max = 3) => Array.from({ length: max }, (_, i) =>
         `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 1px;background:${i < val ? 'var(--sr-gold,#c8a040)' : 'var(--sr-border)'};"></span>`
       ).join('');
       /* ⚠ The 📖 opens the LINKED STAT BLOCK, and is only shown when one is linked. The
@@ -3429,8 +3429,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
               style="cursor:pointer;text-decoration:underline dotted"
               title="Link this contact to a statted archetype">${archetype}</span>
           </span>
-          <span class="item-cell" title="Loyalty ${loyalty}/6">${dots(loyalty)}</span>
-          <span class="item-cell" title="Connection ${connection}/6">${dots(connection)}</span>
+          <span class="item-cell" title="${ContactLevels.summary(level)}">${dots(level)}</span>
           ${this._itemControls(c.id, false)}
         </div>`;
     }).join('') : '<p class="empty-list">No contacts. Add some below.</p>';
@@ -3440,8 +3439,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       <div class="list-header">
         <span>Name</span>
         <span>Archetype</span>
-        <span>Loyalty</span>
-        <span>Connection</span>
+        <span>Level</span>
         <span></span>
       </div>
       ${rows}

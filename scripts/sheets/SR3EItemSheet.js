@@ -11,6 +11,7 @@ import {
 } from '../config.js';
 import { DetectionSpells } from '../data/detection-spells.mjs';
 import { Foci } from '../data/foci.mjs';
+import { ContactLevels } from '../data/contacts.mjs';
 import { FociStack } from '../data/foci-stack.mjs';
 import { SPIRIT_TYPES } from '../documents/SR3ESpiritSummoning.js';
 import { knownRating } from '../data/item-rating.mjs';
@@ -1532,9 +1533,14 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
       case 'contact':
         return `<div class="form-grid">
           ${this._f('Archetype', 'archetype', s.archetype, 'text', 'placeholder="Fixer, Street Doc, Cop…"')}
-          ${this._f('Loyalty (1–6)', 'loyalty', s.loyalty ?? 1, 'number', 'min="1" max="6"')}
-          ${this._f('Connection (1–6)', 'connection', s.connection ?? 1, 'number', 'min="1" max="6"')}
+          ${this._f('Level (1–3)', 'level', s.level ?? 1, 'number', 'min="1" max="3"')}
+          ${this._f('Charisma', 'charisma', s.charisma ?? 0, 'number', 'min="0" max="20"')}
+          ${this._f('Intelligence', 'intelligence', s.intelligence ?? 0, 'number', 'min="0" max="20"')}
+          ${this._f('Etiquette', 'etiquette', s.etiquette ?? 0, 'number', 'min="0" max="20"')}
         </div>
+        <div style="font-size:11px;color:var(--sr-muted);margin:4px 0">${ContactLevels.summary(s.level)}.
+          Charisma, Intelligence and Etiquette are for a contact with no linked NPC or archetype — they set the legwork fee (Cha × Int × 50 ÷ successes) and its ear-to-the-ground test (SR3 p.254). 0 = not set.</div>
+        ${ContactLevels.warnings({ level: s.level }).map(w => `<div style="font-size:11px;color:var(--sr-amber)">⚠ ${w}</div>`).join('')}
         ${this._notes(s.notes)}`;
 
       case 'adeptpower': {

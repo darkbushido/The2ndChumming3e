@@ -178,7 +178,7 @@ export function fields(actor, vehicles = [], opts = {}) {
   ROWS.equipment, k => `+${k} more items`);
   for (let i = 0; i < ROWS.equipment; i++) put(`equipment.${i + 1}`, gear[i]);
 
-  const contacts = fit(snap.contacts.map(c => `${c.name}${c.archetype ? ` — ${c.archetype}` : ''} (Loyalty ${c.loyalty}, Connection ${c.connection})`),
+  const contacts = fit(snap.contacts.map(c => `${c.name}${c.archetype ? ` — ${c.archetype}` : ''} (Level ${c.level})`),
     ROWS.contact, k => `+${k} more contacts`);
   for (let i = 0; i < ROWS.contact; i++) put(`contact.${i + 1}`, contacts[i]);
 

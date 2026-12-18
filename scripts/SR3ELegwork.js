@@ -1,5 +1,6 @@
 import { Legwork, ASK, EAR, MATRIX, BASE_TN, MODES, PAGE } from './data/legwork.mjs';
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
+import { ContactLevels, ContactStats } from './data/contacts.mjs';
 
 /**
  * 🔎 Legwork — asking a contact, keeping an ear to the ground, searching the Matrix · SR3 pp.253-256 (TODO 268).
@@ -10,10 +11,10 @@ import { actorFrom, actorRef } from './data/actor-ref.mjs';
  * every success-table row they reach (cumulative, p.253) and the fee (p.254). The rules are in
  * `scripts/data/legwork.mjs`, with the book's wording.
  *
- * ⚠ **The contact Level is the GM's pick in the dialog**, offered from Loyalty capped at 3 — contacts store
- *   Loyalty and Connection, not SR3's Level 1-3. A stopgap until TODO 269 goes over contacts.
- * ⚠ **The contact's Charisma and Intelligence come from its linked NPC or archetype** (`npcUuid`, then
- *   `archetypeUuid`); most contacts are bare items, so the GM can type them.
+ * ⚠ **The contact Level is stored on the contact** (`system.level`, TODO 269); the dialog starts on it and the GM can
+ *   change it for the one test.
+ * ⚠ **The contact's Charisma, Intelligence and Etiquette come from its linked NPC or archetype** (`npcUuid`, then
+ *   `archetypeUuid`), else the contact's own fields (`ContactStats.resolve`); the GM can still type over them.
  * ⚠ **Offer, never apply**: the fee is shown, never charged — the GM adjusts it and Negotiation sets the price.
  * ⚠ The follow-up can run on a player's client (they click the 💥 on their runner's card), so the success
  *   table is read there by uuid; a player who cannot see the table gets a pointer to it instead of its rows.
@@ -132,16 +133,18 @@ export class SR3ELegwork {
         const c = contact();
         if (c && !stats.has(c.id)) {
           const a = await SR3ELegwork.contactActor(c);
-          stats.set(c.id, { actor: a, cha: SR3ELegwork.attr(a, 'charisma'), int: SR3ELegwork.attr(a, 'intelligence'), etiquette: SR3ELegwork.etiquette(a) });
+          const own = ContactStats.resolve({ cha: SR3ELegwork.attr(a, 'charisma'), int: SR3ELegwork.attr(a, 'intelligence'), etiquette: SR3ELegwork.etiquette(a) }, c.system);
+          stats.set(c.id, { actor: a, ...own });
         }
         const st = stats.get(c?.id);
         q('#lw-cha').value = st?.cha ?? '';
         q('#lw-int').value = st?.int ?? '';
         q('#lw-stats-note').textContent = !c ? '' : st?.actor
           ? `From ${st.actor.name}${st.actor.pack ? ' (archetype)' : ''}.`
-          : 'This contact links to no stat block — type them in, or leave blank and set the fee by hand.';
-        q('#lw-level').value = String(Legwork.levelFromLoyalty(c?.system?.loyalty));
-        q('#lw-level-note').textContent = c ? `Loyalty ${c.system?.loyalty ?? 1} · Connection ${c.system?.connection ?? 1}` : '';
+          : st?.source === 'own' ? 'The stats typed on the contact.'
+          : 'This contact links to no stat block and has no stats — type them in, or leave blank and set the fee by hand.';
+        q('#lw-level').value = String(ContactLevels.clamp(c?.system?.level));
+        q('#lw-level-note').textContent = c ? ContactLevels.of(c.system?.level).name : '';
         fillSpecs();
         recompute();
       };
@@ -194,7 +197,7 @@ export class SR3ELegwork {
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 10px;align-items:end;margin-top:6px">
           <label style="${FIELD};grid-column:1/3">Specialisation
             <select id="lw-spec"></select></label>
-          <label id="lw-level-row" style="${FIELD}" title="SR3 p.256: Level 2 gives 1 extra die, Level 3 gives 2. Contacts store Loyalty and Connection, not a Level — pick it (TODO 269).">Contact Level
+          <label id="lw-level-row" style="${FIELD}" title="SR3 p.256: Level 2 gives 1 extra die, Level 3 gives 2. Starts on the level stored on the contact; change it for this test if the GM rules otherwise.">Contact Level
             <select id="lw-level"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select>
             <span id="lw-level-note" style="font-size:10px"></span></label>
           <label style="${FIELD};grid-column:1/-1">Success table (optional — a world Rollable Table)
@@ -312,6 +315,9 @@ export class SR3ELegwork {
         lines.push(`<div class="sr-roll-meta">Fee: the contact's Charisma × Intelligence × 50 ÷ ${s} — no stats were given (SR3 p.254).</div>`);
       }
     }
+
+    // The contact's opposed test about the runner — the GM may roll it; offered, never applied · SR3 p.255-256.
+    if (ctx.mode === ASK && ctx.level) lines.push(`<div class="sr-roll-meta" style="font-size:11px">${esc(ContactLevels.summary(ctx.level))}.</div>`);
 
     lines.push(await SR3ELegwork.tiersHtml(ctx, s));
 

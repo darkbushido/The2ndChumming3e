@@ -76,6 +76,7 @@ import { BeltAvailability } from './data/belt-availability.mjs';
 import { ArchetypeFixes } from './data/archetype-fixes.mjs';
 import { VirtualInstructor } from './data/virtual-instructor.mjs';
 import { JohnsonGrades } from './data/johnson-grades.mjs';
+import { ContactLevels } from './data/contacts.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -1156,6 +1157,20 @@ const MIGRATIONS = [
      * on a firearm of that exact name. Idempotent. World items, actors and unlinked tokens.
      */
     fixItem: WeaponCategoryFixes.fixItem,
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Contacts have an SR3 Level 1-3 instead of Loyalty and Connection (TODO 269)',
+    /**
+     * SR3 rates a contact by Level (core rulebook p.255-256); Loyalty and Connection were never book fields. Rule in
+     * `ContactLevels.migrationDelta` (`scripts/data/contacts.mjs`, pure, tested): Level = the old Loyalty held to 1-3,
+     * then both old fields are zeroed (they stay declared only so this can read them). Connection is dropped.
+     * ⚠ **This OVERWRITES `system.level`, and argues for it:** only on a contact that still carries a non-zero Loyalty or
+     * Connection, i.e. one that has not been migrated; a Level a GM sets afterwards is never touched. Idempotent.
+     * World items, every actor's items and unlinked tokens.
+     */
+    fixItem: item => ContactLevels.migrationDelta(item),
   },
 ];
 

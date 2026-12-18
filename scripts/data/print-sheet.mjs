@@ -98,7 +98,7 @@ function powerRows(items, geasa) {
 
 function contactRows(items) {
   return items.filter(i => i.type === 'contact').map(i => ({
-    name: i.name, archetype: sys(i).archetype || '', loyalty: num(sys(i).loyalty, 1), connection: num(sys(i).connection, 1),
+    name: i.name, archetype: sys(i).archetype || '', level: Math.min(3, Math.max(1, num(sys(i).level, 1))),
   })).sort(byName);
 }
 
@@ -228,7 +228,7 @@ ${section('Gear', table(['Item', 'Rating', 'Qty'], snap.gear.map(g => [g.name, g
 ${section('Spells', table(['Spell', 'Force', 'Category', 'Type', 'Range', 'Duration', 'Drain'],
     snap.spells.map(s => [s.name, s.force ?? '', s.category, s.type, s.range, s.duration, s.drain])))}
 ${section('Adept powers', table(['Power', 'Level', 'Power Points'], snap.powers.map(p => [p.name, p.level ?? '', p.cost])))}
-${section('Contacts', table(['Contact', 'Archetype', 'Loyalty', 'Connection'], snap.contacts.map(c => [c.name, c.archetype, c.loyalty, c.connection])))}
+${section('Contacts', table(['Contact', 'Archetype', 'Level'], snap.contacts.map(c => [c.name, c.archetype, c.level])))}
 ${vehicles ? `<h2 class="group">Vehicles &amp; drones</h2>${vehicles}` : ''}
 <footer>${esc(generated)}</footer>`;
 

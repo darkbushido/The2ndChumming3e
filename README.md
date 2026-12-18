@@ -273,7 +273,7 @@ Player role by default — so this is normally a GM job.)
 - Cyberware and bioware
 - Spells (category, type, range, drain all mapped from Nullsheen codes)
 - Adept powers
-- Contacts (imported as contact items with loyalty/connection from Level)
+- Contacts (imported as contact items with their Level (held to 1-3))
 - Edges and flaws appended to the actor's Notes field
 - Magical tradition name
 
