@@ -5239,7 +5239,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] Leave a circle on the scene, advance the world clock a week, and use Assensing (astral perception) on it: the astral tile is still there — a circle or lodge always keeps its owner's astral signature (SR3 p.172); nothing fades by itself.
 - [ ] Check the tile in the Tile config sheet: texture is the SVG, `flags.The2ndChumming3e.magicPlace` records kind, rating, element, maker and time.
 
-## 201. 🏃 The walk/run ruler — declare once a round, colour the drag against the round's budget (TODO 429 — SR3 p.108, p.132; JS only, **reload all clients**, no restart; GM and one player in a started combat on a gridded scene, 1 square = 1 m; a character with Quickness 6 (walk 6 / run 18), a vehicle with Speed 20)
+## 201. 🏃 The walk/run ruler — declare once a round, colour the drag against the round's budget (TODO 429 — SR3 p.108, p.132; JS only, **reload all clients**, no restart; GM and one player in a started combat on a gridded scene, 1 square = 1 m (the units step uses feet); a character with Quickness 6 (walk 6 / run 18), a vehicle with Speed 20)
 - [ ] **World setting** "Walk/run movement ruler" exists (System settings), default on.
 - [ ] Begin an encounter. At the Quickness 6 character's **first activation** the owner gets a "Movement this Combat Turn" dialog (Stationary / Walking / Running / Skip) naming walk 6 m, run 18 m. **Skip**: no declaration, and it does **not** ask again at that token's later passes this round. Next round it asks again.
 - [ ] The GM seeing the NPC's first activation gets the same dialog for an NPC (and a player's character prompts the **player**, not the GM).
@@ -5254,3 +5254,5 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] The Speed 20 vehicle token: ruler green to 20 m, yellow to 30 m, red beyond; label "Speed 20 · max 30". No declaration prompt for it.
 - [ ] GM turns the setting **off**, reload: the plain player-coloured Foundry ruler, no prompts or offers, and Foundry's own per-turn history clear is back.
 - [ ] Out of combat (or before Begin Encounter) the ruler is the plain one.
+- [ ] **Units:** set the scene's grid to 5 ft per square (units ft) and drag a Quickness 6 character 6 squares (30 ft = 9.1 m): the ruler is **yellow** (past 6 m walking), the label reads metres ("9.14 m / walk 6 · run 18"), not 30. Set the grid back to metres afterwards.
+- [ ] **Reload memory:** skip the first-activation prompt, press F5 on that client, and take the next pass: no second prompt this Combat Turn. Decline a "Switch to running?" offer, reload, move again: not asked again. Next round both ask afresh.

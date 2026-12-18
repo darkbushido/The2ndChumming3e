@@ -10086,4 +10086,44 @@ export const MUTANTS = [
     source: { file: 'scripts/SR3EMoveRuler.js', to: "if (game.sr3e.SR3EQuery.deciderFor(actor) !== game.user.id) return;", from: "" },
     was: 'every client opened the first-activation prompt for every token',
   },
+  {
+    id: 'ruler-units-treated-as-metres', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'unitMetres',
+    was: 'a scene in feet measured against metre rates — 30 ft read as 30 m (maintainer, 2026-12-18)',
+    impl: () => 1,
+  },
+  {
+    id: 'ruler-feet-factor-wrong', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'unitMetres',
+    was: 'feet converted at 0.3 and yards at 0.9 — close enough to pass by eye, wrong at the boundaries',
+    impl: u => (/^(ft|feet)$/i.test(String(u).trim()) ? 0.3 : /^yd/i.test(String(u).trim()) ? 0.9 : /^km/i.test(String(u).trim()) ? 1000 : /^mi/i.test(String(u).trim()) ? 1609.344 : 1),
+  },
+  {
+    id: 'ruler-asked-forgets-round', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'asked',
+    was: 'the asked memory ignoring the round, so a skip carried into the next Combat Turn and nobody was asked again',
+    impl: (flag, _round, key) => Array.isArray(flag?.keys) && flag.keys.includes(key),
+  },
+  {
+    id: 'ruler-asked-never-remembered', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'asked',
+    was: 'the asked memory never true — the prompt repeated at every activation',
+    impl: () => false,
+  },
+  {
+    id: 'ruler-mark-drops-earlier-question', suite: 'move-budget', module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'mark',
+    was: 'recording one question erasing the other (the switch offer forgetting the first-activation prompt)',
+    impl: (_flag, round, key) => ({ round, keys: [key] }),
+  },
+  {
+    id: 'ruler-asked-memory-in-session-only', suite: 'move-budget',
+    source: { file: 'scripts/SR3EMoveRuler.js', to: "try { await combatant.setFlag(SYS, FLAG, MoveBudget.mark(flag, round, key)); }", from: "try { /* session only */ }" },
+    was: 'the asked memory kept only in the browser session, so a reload asked again',
+  },
+  {
+    id: 'ruler-asked-memory-survives-the-turn', suite: 'move-budget',
+    source: { file: 'scripts/documents/SR3ECombat.js', to: "await c.unsetFlag('The2ndChumming3e', 'moveAsked');", from: "" },
+    was: 'the asked memory not cleared with the Combat Turn reset',
+  },
+  {
+    id: 'ruler-colours-scene-units', suite: 'move-budget',
+    source: { file: 'scripts/SR3EMoveRuler.js', to: "const total = toMetres(movement?.history?.distance ?? 0);", from: "const total = movement?.history?.distance ?? 0;" },
+    was: 'the switch offer comparing scene units straight against metre rates',
+  },
 ];

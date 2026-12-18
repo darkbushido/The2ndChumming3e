@@ -243,8 +243,12 @@ test in every pass (`Movement.testMod`). `data/move-budget.mjs` is the arithmeti
   `_endOfTurnReset` with the rest of the Combat Turn upkeep.
 - **Offers, never forced**: after a move (`moveToken`, the mover's own client) a declared walker past the walking rate is
   offered running; nothing-declared/stationary movers are offered a declaration; the first activation of a Combat Turn
-  prompts the token's `deciderFor` user (Skip is final for the turn; in-memory, resets on reload). Declare also from a
+  prompts the token's `deciderFor` user (Skip is final for the turn). ⚠ "Already asked" is the **combatant flag `moveAsked`**
+  (`{round, keys}`, `MoveBudget.asked/mark`), so a reload does not ask again; `_endOfTurnReset` clears it. Declare also from a
   **combat tracker row** select and a **Token HUD** button, both guarded against double insertion, owners only.
+- ⚠ **Distances are scene units**: `waypoint.measurement.distance` and `movement.history.distance` are converted to **metres**
+  with `MoveBudget.toMetres(d, canvas.scene.grid.units)` (ft, yd, km, mi, cm, in, m) before meeting a rate; unknown unit text
+  counts one unit as a metre. The label shows metres.
 - **Never blocks a move** (no `preMoveToken`). GM world setting `moveRuler` (default on) turns it all off.
 - Not modelled: a Sprint's phase Quickness boost, off-road halving of a vehicle's Speed, the per-pass share (p.108: "divided
   evenly between Initiative Passes") — the whole-round total is the maintainer's design.

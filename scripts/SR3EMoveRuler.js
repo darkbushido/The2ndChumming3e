@@ -21,9 +21,32 @@ import { vehicleStat } from './data/vehicle-mods.mjs';
 const SYS = 'The2ndChumming3e';
 const SETTING = 'moveRuler';
 
-/** Prompts and offers already made this session — keyed so a skipped one is not repeated. Resets on reload, on purpose. */
-const _asked = new Set();
-const _claim = key => (_asked.has(key) ? false : (_asked.add(key), true));
+const FLAG = 'moveAsked';
+/** Claims made this session while the flag write is in flight — so two quick events cannot both ask. */
+const _inFlight = new Set();
+
+/**
+ * Has this combatant already been asked `key` this Combat Turn? Claims it if not. The memory is the combatant flag
+ * `moveAsked` ({ round, keys }), so a reload does not ask again; `_endOfTurnReset` clears it. A combatant's owner may
+ * write it (core's own rule for a combatant), which is who is asked. If the write is refused it still holds for this session.
+ */
+async function _claim(combatant, key) {
+  const combat = combatant?.parent;
+  if (!combat) return false;
+  const round = combat.round;
+  const mem = `${combatant.id}|${round}|${key}`;
+  if (_inFlight.has(mem)) return false;
+  const flag = combatant.getFlag(SYS, FLAG);
+  if (MoveBudget.asked(flag, round, key)) return false;
+  _inFlight.add(mem);
+  try { await combatant.setFlag(SYS, FLAG, MoveBudget.mark(flag, round, key)); }
+  catch (err) { console.warn('SR3E | could not record the movement prompt on the combatant', err); }
+  return true;
+}
+
+/** Scene distance units -> metres. A scene in feet, yards or km is converted; unknown text counts one unit as a metre. */
+const sceneUnits = () => globalThis.canvas?.scene?.grid?.units ?? globalThis.canvas?.grid?.units ?? '';
+const toMetres = d => MoveBudget.toMetres(d, sceneUnits());
 
 export class SR3EMoveRuler {
   static get enabled() {
@@ -107,12 +130,11 @@ export class SR3EMoveRuler {
     const actor = tokenDoc.actor;
     const rates = SR3EMoveRuler.tracked(tokenDoc);
     if (!actor || !rates || rates.vehicle) return;
-    const total = movement?.history?.distance ?? 0;
+    const total = toMetres(movement?.history?.distance ?? 0);   // scene units -> metres
     const mode = actor.system?.movementMode ?? '';
     const offer = MoveBudget.offer(mode, total, rates);
     if (!offer) return;
-    const combat = tokenDoc.combatant.parent;
-    if (!_claim(`offer|${combat.id}|${combat.round}|${tokenDoc.id}|${offer.to}`)) return;
+    if (!await _claim(tokenDoc.combatant, `offer:${offer.to}`)) return;
     const name = offer.to === 'run' ? 'running' : 'walking';
     let yes = false;
     await foundry.applications.api.DialogV2.wait({
@@ -137,7 +159,7 @@ export class SR3EMoveRuler {
     if (!actor || cbt.defeated) return;
     if (game.sr3e.SR3EQuery.deciderFor(actor) !== game.user.id) return;
     if (!MoveBudget.needsPrompt(actor.system?.movementMode, { vehicle: actor.type !== 'character' && actor.type !== 'npc' })) return;
-    if (!_claim(`ask|${combat.id}|${combat.round}|${cbt.id}`)) return;
+    if (!await _claim(cbt, 'ask')) return;
     await SR3EMoveRuler.declareDialog(actor, { reason: `${actor.name}'s first activation this Combat Turn.` });
   }
 
@@ -200,7 +222,7 @@ class SR3ETokenRuler extends foundry.canvas.placeables.tokens.TokenRuler {
     const style = super._getSegmentStyle(waypoint);
     const rates = this.#rates();
     if (!rates || !style?.width) return style;
-    return { ...style, color: MoveBudget.colour(waypoint.measurement?.distance ?? 0, rates) };
+    return { ...style, color: MoveBudget.colour(toMetres(waypoint.measurement?.distance ?? 0), rates) };
   }
 
   /** @override */
@@ -208,7 +230,7 @@ class SR3ETokenRuler extends foundry.canvas.placeables.tokens.TokenRuler {
     const style = super._getGridHighlightStyle(waypoint, offset);
     const rates = this.#rates();
     if (!rates || !(style?.alpha > 0)) return style;
-    return { ...style, color: MoveBudget.colour(waypoint.measurement?.distance ?? 0, rates) };
+    return { ...style, color: MoveBudget.colour(toMetres(waypoint.measurement?.distance ?? 0), rates) };
   }
 
   /** @override */
@@ -216,7 +238,7 @@ class SR3ETokenRuler extends foundry.canvas.placeables.tokens.TokenRuler {
     const style = super._getWaypointStyle(waypoint);
     const rates = this.#rates();
     if (!rates || !(style?.radius > 0)) return style;
-    return { ...style, color: MoveBudget.colour(waypoint.measurement?.distance ?? 0, rates) };
+    return { ...style, color: MoveBudget.colour(toMetres(waypoint.measurement?.distance ?? 0), rates) };
   }
 
   /** @override */
@@ -225,8 +247,17 @@ class SR3ETokenRuler extends foundry.canvas.placeables.tokens.TokenRuler {
     const rates = this.#rates();
     if (!context || !rates) return context;
     const tail = rates.vehicle ? `Speed ${rates.walk} · max ${rates.run}` : `walk ${rates.walk} · run ${rates.run}`;
-    const unit = (context.cost?.units ?? context.units ?? 'm');
-    if (context.cost) context.cost.units = `${unit} / ${tail}`; else context.units = `${unit} / ${tail}`;
+    // The label speaks metres whatever the scene's units are (the rates are metres), so convert the totals too.
+    const fmt = n => (Math.round(n * 100) / 100).toLocaleString(game.i18n.lang);
+    const d = toMetres(waypoint.measurement?.distance ?? 0);
+    if (context.cost) {
+      context.cost.total = fmt(d);
+      if (context.cost.delta !== undefined) context.cost.delta = `${toMetres(waypoint.measurement?.backward?.distance ?? 0) >= 0 ? '+' : ''}${fmt(toMetres(waypoint.measurement?.backward?.distance ?? 0))}`;
+      context.cost.units = `m / ${tail}`;
+    } else {
+      context.distance.total = fmt(d);
+      context.units = `m / ${tail}`;
+    }
     return context;
   }
 }

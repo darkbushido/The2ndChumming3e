@@ -55,6 +55,28 @@ export async function run(t) {
   t.ok('…not for a vehicle', MoveBudget.needsPrompt('', { vehicle: true }) === false);
   t.ok('words name the band', /running/.test(MoveBudget.describe(10, elf)) && /walk 6, run 18/.test(MoveBudget.describe(10, elf)));
 
+  /* ── Scene units -> metres (SR3 rates are metres) ── */
+  t.is('metres are metres', MoveBudget.toMetres(10, 'm'), 10);
+  t.ok('feet convert', Math.abs(MoveBudget.toMetres(10, 'ft') - 3.048) < 1e-9);
+  t.ok('yards convert', Math.abs(MoveBudget.toMetres(10, 'yd') - 9.144) < 1e-9);
+  t.is('kilometres convert', MoveBudget.toMetres(2, 'km'), 2000);
+  t.ok('miles convert', Math.abs(MoveBudget.toMetres(1, 'mi') - 1609.344) < 1e-9);
+  t.is('the unit text is read loosely', MoveBudget.unitMetres(' Meters '), 1);
+  t.is('unknown or empty units count one unit as a metre', MoveBudget.unitMetres('sq'), 1);
+  t.is('…and none', MoveBudget.unitMetres(undefined), 1);
+  t.is('a 30 ft move is 9.144 m — walking for Quickness 10, not "30"', MoveBudget.band(MoveBudget.toMetres(30, 'ft'), MoveBudget.rates({ quickness: 10 })), 'walk');
+
+  /* ── The memory of what was asked lives on the combatant flag, per Combat Turn ── */
+  t.ok('nothing asked on a fresh combatant', MoveBudget.asked(undefined, 1, 'ask') === false);
+  const f1 = MoveBudget.mark(undefined, 1, 'ask');
+  t.ok('asked once is remembered', MoveBudget.asked(f1, 1, 'ask') === true);
+  t.ok('…per question', MoveBudget.asked(f1, 1, 'offer:run') === false);
+  t.ok('…and a different Combat Turn starts clean', MoveBudget.asked(f1, 2, 'ask') === false);
+  const f2 = MoveBudget.mark(f1, 1, 'offer:run');
+  t.ok('a second question keeps the first', MoveBudget.asked(f2, 1, 'ask') && MoveBudget.asked(f2, 1, 'offer:run'));
+  t.is('marking twice does not duplicate', MoveBudget.mark(f2, 1, 'ask').keys.length, 2);
+  t.is('marking in a new round drops the old round\'s keys', MoveBudget.mark(f2, 2, 'ask').keys.length, 1);
+
   /* ── Source level: the wiring that cannot be imported without Foundry ── */
   const ruler = readSource('scripts/SR3EMoveRuler.js');
   const combat = readSource('scripts/documents/SR3ECombat.js');
@@ -68,7 +90,11 @@ export async function run(t) {
   t.ok('the round\'s distance is Foundry\'s own history total', /movement\?\.history\?\.distance/.test(ruler));
   t.ok('the switch is a dialog the user answers — it only writes on Yes', /if \(yes\) await actor\.update\(\{ 'system\.movementMode': offer\.to \}\)/.test(ruler));
   t.ok('the prompt is for the one who decides for the token', /deciderFor\(actor\) !== game\.user\.id\) return/.test(ruler));
-  t.ok('…once per token per Combat Turn, a skip included', /_claim\(`ask\|\$\{combat\.id\}\|\$\{combat\.round\}\|\$\{cbt\.id\}`\)/.test(ruler));
+  t.ok('…once per token per Combat Turn, a skip included, remembered on the combatant', /await _claim\(cbt, 'ask'\)/.test(ruler) && /combatant\.setFlag\(SYS, FLAG,/.test(ruler) && /FLAG = 'moveAsked'/.test(ruler));
+  t.ok('…the switch offer is remembered the same way', /_claim\(tokenDoc\.combatant, `offer:\$\{offer\.to\}`\)/.test(ruler));
+  t.ok('…and the memory is cleared with the Combat Turn upkeep', /unsetFlag\('The2ndChumming3e', 'moveAsked'\)/.test(combat));
+  t.ok('measured distance is converted from the scene units to metres before it meets a rate', /toMetres\(movement\?\.history\?\.distance/.test(ruler) && (ruler.match(/toMetres\(waypoint\.measurement\?\.distance/g) ?? []).length >= 3);
+  t.ok('…the label speaks metres', /context\.cost\.units = `m \//.test(ruler));
   t.ok('the tracker row and the HUD are guarded against double insertion', /row\.querySelector\('\.sr3e-move-declare'\)/.test(ruler) && /el\.querySelector\('\.sr3e-move-hud'\)/.test(ruler));
   t.ok('…and only for owners', (ruler.match(/actor\.isOwner/g) ?? []).length >= 2);
   t.ok('the dialog never blocks a move (no preMoveToken)', !/preMoveToken/.test(ruler) && !/preMoveToken/.test(main));

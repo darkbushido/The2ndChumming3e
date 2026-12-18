@@ -12231,3 +12231,13 @@ each Combat Turn by `SR3ECombat` (~line 580); since TODO 390 every test window a
 - A vehicle token uses its Speed/Acceleration instead (or is left uncoloured — ask the maintainer if the book is unclear).
 - Never block a move (warn, never refuse); a GM setting turns it off. Check the rates against SR3 p.108 and the
   metatype table before building.
+
+**Built (TESTING §201; `scripts/SR3EMoveRuler.js`, `data/move-budget.mjs`, `rules/initiative-and-vehicles.md`).**
+**Rulings (the maintainer, 2026-12-18):**
+- Vehicles: **green to Speed, yellow to 1.5 × Speed** (SR3 p.132), red beyond, no declaration — as built.
+- Distances are converted **from the scene's grid units to metres** (ft, yd, km, mi, cm, in, m) before they meet a rate;
+  unrecognised unit text counts one unit as a metre. The ruler label shows metres.
+- The "already asked this Combat Turn" memory (first-activation prompt and the switch-to-running offer) is the **combatant
+  flag `moveAsked`** (`{round, keys}`), so a reload does not ask again; `_endOfTurnReset` clears it. An owner writes their
+  own combatant, which is who is asked.
+- Colour comes from measured distance, not terrain cost.

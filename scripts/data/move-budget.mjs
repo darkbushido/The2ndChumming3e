@@ -26,8 +26,44 @@ export const CSS = Object.freeze({ walk: '#3fae5a', run: '#e0b93a', over: '#d245
 
 const num = n => Math.max(0, Number(n) || 0);
 
+/** Metres in one scene distance unit, by the unit text a scene may carry. Unrecognised text (or none) = 1: one unit is a metre. */
+const UNIT_METRES = [
+  [/^(m|mt|mts|meters?|metres?)$/i, 1],
+  [/^(cm|centimeters?|centimetres?)$/i, 0.01],
+  [/^(km|kilometers?|kilometres?)$/i, 1000],
+  [/^(ft|feet|foot|')$/i, 0.3048],
+  [/^(in|inch|inches|")$/i, 0.0254],
+  [/^(yd|yds|yards?)$/i, 0.9144],
+  [/^(mi|miles?)$/i, 1609.344],
+];
+
 export const MoveBudget = {
   PAGE, VEHICLE_PAGE, VEHICLE_EXCEED, COLOURS, CSS,
+
+  /** Metres in one scene distance unit (`canvas.grid.units`). Rates are in metres, so measured distance is converted first. */
+  unitMetres(units) {
+    const u = String(units ?? '').trim();
+    return UNIT_METRES.find(([re]) => re.test(u))?.[1] ?? 1;
+  },
+
+  /** A distance measured in the scene's units, in metres. */
+  toMetres(distance, units) {
+    return num(distance) * MoveBudget.unitMetres(units);
+  },
+
+  /**
+   * "Already asked this Combat Turn" memory, kept on the combatant flag so a reload does not ask again. The flag is
+   * `{ round, keys: [] }`; a flag from another round counts as empty, so it can never leak into the next Combat Turn.
+   */
+  asked(flag, round, key) {
+    return flag?.round === round && Array.isArray(flag.keys) && flag.keys.includes(key);
+  },
+
+  /** The flag value after recording `key` for `round`. */
+  mark(flag, round, key) {
+    const keys = flag?.round === round && Array.isArray(flag.keys) ? flag.keys : [];
+    return { round, keys: keys.includes(key) ? [...keys] : [...keys, key] };
+  },
 
   /**
    * The two thresholds, in metres for the whole Combat Turn.

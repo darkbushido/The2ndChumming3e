@@ -576,6 +576,10 @@ export class SR3ECombat extends Combat {
   async _endOfTurnReset() {
     // A new Combat Turn: the round's movement budget starts over (TODO 429).
     await this.clearMovementHistories?.();
+    // …and so does the "already asked about movement" memory kept on each combatant (TODO 429).
+    for (const c of this.combatants.contents) {
+      if (c.getFlag?.('The2ndChumming3e', 'moveAsked')) await c.unsetFlag('The2ndChumming3e', 'moveAsked');
+    }
     for (const c of this.combatants.contents) {
       const actor = c.actor;
       if (!actor) continue;
