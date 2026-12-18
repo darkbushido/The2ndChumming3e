@@ -9681,8 +9681,8 @@ export const MUTANTS = [
   {
     id: 'vweapon-side-drive-test-plain-handling', suite: 'vehicle-weapon-recoil',
     source: { file: 'scripts/sheets/SR3EVehicleSheet.js',
-              to:   'const handling = OffRoad.handling(actor) + defTnMod + sideAdd;',
-              from: 'const handling = OffRoad.handling(actor) + defTnMod;' },
+              to:   'const handling = OffRoad.handling(actor) + defTnMod + sideAdd',
+              from: 'const handling = OffRoad.handling(actor) + defTnMod' },
     was: 'the side-firing Driving Test rolled against the plain Handling — the recoil is added to it (R3 p.136, TODO 308)',
   },
   {
