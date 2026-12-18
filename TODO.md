@@ -34,12 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**55 open.** 377 done — see [TODO-DONE.md](TODO-DONE.md).
+**54 open.** 378 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[343](#343) Drug rules — the book-vs-book questions for the maintainer (provisional number)<br>[431](#431) The Shadowrun Companion — a default book, and its contact rules<br>[432](#432) Edges and Flaws |
-| 🪄 Spells & drugs | [311](#311) Magic-circle and lodge tiles for summoning and other magical work |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox<br>[430](#430) Matrix-book IC types the sheet has no type for — data bomb, Pavlov, scout, cerebropathic, psychotropic |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number)<br>[429](#429) 🎨 Walk/run ruler — colour the drag ruler by the token's movement rates |
 | 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number)<br>[415](#415) Live pass for spells on vehicles — Foundry was not used when they were built (provisional number)<br>[422](#422) Live pass for foci, ritual sorcery and conjuring extras — Foundry was not used when they were built (provisional number) |
@@ -132,30 +131,6 @@ depends on [#431](#431)'s book code.
 - Buying off a Flaw with Karma, and gaining one in play (Hung Out to Dry, Bad Reputation, from 431's upkeep; MitS
   Queen-lost Mental Flaws, `insect-hive.mjs`).
 - Offer, never apply. Every Edge and Flaw stays editable. Unit tests, mutants and a TESTING section.
-
-### 🪄 Spells & drugs
-
-## 311. Magic-circle and lodge tiles for summoning and other magical work — **requested 2026-11-19**
-
-**Group:** 🪄 Spells & drugs · **Systems:** magic, art
-
-The maintainer's map project (`foundry-maps-shadowrun`, `module/generated-maps/maps/magic/`) has top-down tiles:
-elemental, fire, meander and lodge-ring circles at 2–3 m in brass, chalk, ochre, stone and marble, each with a
-**mundane** and an **astral** version (`macros/build-magic-placeables.js` places them). He uses them on maps as
-mystic clues: where something was summoned, a ritual site.
-
-Bring them into the system: when a conjurer summons (`SR3ESpiritSummoning`) or builds a hermetic circle or
-medicine lodge, **offer** (never apply) to drop the matching tile at the conjurer's token, mundane or astral to
-match what the viewer perceives. A tile left on the scene is the astral signature a later Assensing can find.
-Open questions for the maintainer: ship the art in the system or depend on the maps module; which circle per
-tradition and spirit type; whether the astral version follows the astral-signature fade.
-
-**Rulings (maintainer, 2026-12-14):** ship it **in the system**. The maps module is only extras for the maintainer's own game.
-The art must be **SVG**. The maps project's art is raster: 702 `.webp` files across 38 floor designs (aztec, druidic, geometry,
-greek, hermetic, native), 2 size/material variants each, each with a mundane, an astral and a thumb file. So the system needs
-**new SVGs drawn for the floor designs**. Material is a colour, not a separate file; the astral version is a glow treatment of
-the same SVG. **Drop the wall images** (the `-wall-` files, 468 of the 702). Still open for the worker to ask: which circle
-goes with which tradition and spirit type, and whether the astral version follows the astral-signature fade.
 
 ### 🖥 Matrix
 
