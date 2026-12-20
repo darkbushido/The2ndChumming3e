@@ -621,6 +621,14 @@ export class SR3EOrthoIC {
     if (IC.kind(ctx.icType) !== 'psychotropic' || ctx.attackerIsDecker || !ctx.icActorId) return '';
     const pl = { test: 'will', icActorId: ctx.icActorId, deckerActorId: ctx.deckerActorId, icName: ctx.icName, deckerName: ctx.deckerName,
       rating: ctx.icRating ?? 1, level: staged?.level ?? 'M' };
+    // Scorched (SRComp p.29, TODO 435): no Willpower Test to ignore the conditioning. Said, and the Flaw offered; the GM may still roll it.
+    if (!IC.psychoTestOffered({ scorched: SR3EOrthoIC.isScorched(actorFrom(ctx.deckerActorId)) })) {
+      return `<div class="sr-roll-meta" style="font-size:11px;color:var(--sr-amber)">⚠ ${esc(ctx.deckerName)} is <strong>Scorched</strong>: no Willpower Test to ignore psychotropic IC (SRComp p.29), so ${esc(ctx.icName)}
+          implants its effect (${IC.PAGES.psychotropic}). The GM picks the variant; the Willpower Test is offered below only as the GM's call.</div>
+        ${SR3EOrthoIC.condButton({ test: 'flaw', deckerActorId: ctx.deckerActorId, deckerName: ctx.deckerName, rating: pl.rating, icName: ctx.icName },
+          `⚖ Offer the matching Edge or Flaw for ${esc(ctx.deckerName)} (GM)`)}
+        ${SR3EOrthoIC.condButton({ ...pl, test: 'willGM' }, `🧠 Roll the Willpower Test anyway (GM)`)}`;
+    }
     return `<div class="sr-roll-meta" style="font-size:11px">Psychotropic IC: each time ${esc(ctx.deckerName)} takes damage from it they test Willpower against its Rating plus the
         Damage Level suffered (+1 Light, +2 Moderate, +3 Serious, +4 Deadly), −2 on a cold ASIST. Success: nothing. Failure: a conditioning is implanted — the character
         will not know (${IC.PAGES.psychotropic}).</div>
@@ -629,10 +637,16 @@ export class SR3EOrthoIC {
 
   static async conditioning(pl) {
     if (pl.test === 'bomb') return SR3EOrthoIC.rollBomb(pl);
-    if (pl.test === 'will') return SR3EOrthoIC.rollWill(pl);
+    if (pl.test === 'will' || pl.test === 'willGM') return SR3EOrthoIC.rollWill(pl);
     if (pl.test === 'brain') return SR3EOrthoIC.rollBrain(pl);
     if (pl.test === 'flaw') return SR3EOrthoIC.offerFlaw(pl);
     return false;
+  }
+
+  /** Does the character carry the Scorched Flaw (SRComp p.29)? Guarded: the Edges module may not be on `game.sr3e` in a bare test. */
+  static isScorched(actor) {
+    const EF = game.sr3e?.EdgesFlaws;
+    return !!EF?.scorched(EF.rows(actor?.items)).has;
   }
 
   static async rollWill(pl) {
@@ -656,10 +670,12 @@ export class SR3EOrthoIC {
   }
 
   static async onPsycho(ctx, res) {
-    const implanted = IC.psychoImplanted(res.successes);
-    const care = IC.psychoCare({ rating: ctx.rating, willpower: actorFrom(ctx.deckerActorId)?.system?.attributes?.willpower?.value ?? 0 });
+    const decker = actorFrom(ctx.deckerActorId);
+    const scorched = SR3EOrthoIC.isScorched(decker);
+    const implanted = IC.psychoImplantedFor({ successes: res.successes, scorched });
+    const care = IC.psychoCare({ rating: ctx.rating, willpower: decker?.system?.attributes?.willpower?.value ?? 0, scorched });
     const body = implanted
-      ? `<div class="sr-staging-result" style="color:var(--sr-red)">✗ No successes: ${esc(ctx.icName)} implants its effect in ${esc(ctx.deckerName)}'s mind, and they are not aware of it —
+      ? `<div class="sr-staging-result" style="color:var(--sr-red)">✗ ${scorched ? `Scorched (SRComp p.29): the test does not count — ` : 'No successes: '}${esc(ctx.icName)} implants its effect in ${esc(ctx.deckerName)}'s mind, and they are not aware of it —
           they rationalise it until someone points it out (${IC.PAGES.psychotropic}). The GM picks the variant:</div>
         <ul style="margin:2px 0 4px 16px;font-size:11px;padding:0">
           <li><strong>Cyberphobia:</strong> a Willpower (${ctx.rating}) Test before jacking in, and +${IC.phobiaPenalty(ctx.rating)} on the TN of every test touching computers, simsense or the Matrix.</li>
@@ -667,7 +683,7 @@ export class SR3EOrthoIC {
           <li><strong>Frenzy:</strong> maniacal rage until killed or knocked out. Calmed for 24 hours by ${IC.frenzyCalm(ctx.rating).patches} tranq patches or a Control Emotions spell of Force ${IC.frenzyCalm(ctx.rating).spellForce}+.</li>
           <li><strong>Positive conditioning:</strong> to act against the company needs Willpower (${ctx.rating}); pass and it is +${IC.conditioningPenalty()} on every such action, fail and they cannot.</li></ul>
         <div class="sr-roll-meta" style="font-size:11px">Detect: Biotech (medical shop) or Psychology vs Willpower (TN ${care.detectTN}), ${plural(care.detectHours, 'hour')}; a Mind Probe with ${care.mindProbeSuccesses}+ successes finds it.
-          Cure: Willpower (${care.monthlyTN}) each month, or psychotherapy / a PAB session of ${care.therapyHours} hours (${IC.PAGES.psychotropic}).</div>
+          Cure: ${care.monthlyTN === null ? 'no monthly Willpower shrug-off (Scorched)' : `Willpower (${care.monthlyTN}) each month`}, or psychotherapy / a PAB session of ${care.therapyHours} hours (${IC.PAGES.psychotropic}).</div>
         ${SR3EOrthoIC.condButton({ test: 'flaw', deckerActorId: ctx.deckerActorId, deckerName: ctx.deckerName, rating: ctx.rating, icName: ctx.icName },
           `⚖ Offer the matching Edge or Flaw for ${esc(ctx.deckerName)} (GM)`)}`
       : `<div class="sr-staging-result" style="color:var(--sr-green)">✓ ${plural(res.successes, 'success', 'successes')} against TN ${ctx.tn}: ${esc(ctx.deckerName)} shrugs it off — no psychological effect.</div>`;

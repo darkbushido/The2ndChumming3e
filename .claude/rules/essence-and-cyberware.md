@@ -54,6 +54,11 @@ paths:
 - **Sheet:** the Essence box writes the derived field; `SR3EActor._preUpdate` translates that into `lost`.
   Beneath it, `lost` itself is editable (placeholder = installed total); **↺** resets it to `null`, never `0`.
 
+**The neurological tag** (TODO 430 follow-up, `scripts/data/neuro-implants.mjs`): `system.neurological` on cyberware and bioware marks an implant wired into the brain or nervous system
+(Matrix p.107 sends cerebropathic IC's implant Stress there). `NeuroImplants.classify` is the book's call by category and name (M&M p.8: most cyberware is; p.38: most cyberlimb devices are not
+unless fitted with a DNI; p.71: cultured bioware is "neural bioware"); `packs-src` ships it set, the item sheet has the box, `NeuroImplants.pool` is what the IC draws from (fall-back to all, with a
+warning), and a 0.10.0 migration ticks owned copies (sets only). Read it `?? false`. Judgement calls are listed in the TODO 430 record; the box is the GM's to change.
+
 **The Essence hole** (TODO 53, `scripts/data/essence-holes.mjs`): one pooled number, `system.essenceHole`.
 Removing cyberware adds its graded cost — ⚠ **never touching `essence.lost`** — and an implant with
 `essenceSlot` ticked fills it down at install (M&M p.150's opt-in Essence Slot surgery option, +2

@@ -156,6 +156,50 @@ export class SR3EEdgesFlaws {
     return true;
   }
 
+  /**
+   * 🧠 Jack Itch (SRComp pp.28-29, TODO 435): the GM's clock, worked out. Minutes jacked in → the itch (+1 per Willpower minutes, to every target
+   * number); minutes since unjacking fade it (-1 per Willpower ÷ 2). Confirm stores the level on the Edge and ticks it active, so `tnMod` adds it to
+   * every test; +8 is a WARNING of the frenzy and jacking out (said on a card, never applied). Nothing is written until Confirm.
+   */
+  static async jackItch(item) {
+    const actor = item?.actor;
+    if (!actor) return false;
+    const will = Math.max(1, Math.trunc(Number(actor.system?.attributes?.willpower?.value ?? actor.system?.attributes?.willpower?.base ?? 1)) || 1);
+    const was = Math.max(0, Math.trunc(Number(item.system.level) || 0));
+    let out = null;
+    const calc = root => {
+      const jacked = Number(root.querySelector('#sr-ji-min')?.value) || 0, since = Number(root.querySelector('#sr-ji-since')?.value) || 0;
+      const peak = EdgesFlaws.jackItch({ willpower: will, jacked });
+      const level = since > 0 ? EdgesFlaws.jackItchFade({ willpower: will, level: peak.level, minutes: since }) : peak.level;
+      return { jacked, since, peak, level };
+    };
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `🧠 ${item.name} — ${actor.name}` },
+      content: `<p style="margin:0;font-size:12px">+1 to every target number once Willpower (${will}) minutes have passed jacked in, +1 more for each further ${will} minutes; at +8 he frenzies and jacks out screaming. After unjacking it fades by 1 every ${will / 2} minutes (SRComp p.29).</p>
+        <label style="display:block;margin-top:6px">Minutes jacked in: <input type="number" id="sr-ji-min" value="${was * will}" min="0" step="1" style="width:70px"/></label>
+        <label style="display:block">Minutes since unjacking (0 while still jacked in): <input type="number" id="sr-ji-since" value="0" min="0" step="1" style="width:70px"/></label>
+        <p id="sr-ji-out" style="font-weight:bold"></p>`,
+      buttons: [
+        { label: 'Set the itch', action: 'ok', default: true, callback: (_e, _b, d) => { out = calc(d.element); } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+      render: (_ev, dialog) => {
+        const root = dialog.element, show = () => {
+          const c = calc(root);
+          root.querySelector('#sr-ji-out').innerHTML = `Itch: <strong>+${c.level}</strong> to every target number${c.peak.frenzy && !c.since ? ' <span style="color:var(--sr-red)">⚠ +8: frenzy, and he jacks out screaming</span>' : c.peak.minutesToNext !== null && !c.since ? ` <span style="font-size:11px;color:var(--sr-muted)">(+${c.level + 1} in ${c.peak.minutesToNext} min)</span>` : ''}`;
+        };
+        root.querySelectorAll('input').forEach(i => i.addEventListener('input', show));
+        show();
+      },
+    });
+    if (!out) return false;
+    await item.update({ 'system.level': out.level, 'system.active': out.level > 0 });
+    await say(actor, `<div class="sr-roll-header">🧠 ${esc(actor.name)} — Jack Itch</div>
+      <div class="sr-roll-result">${out.level ? `+${out.level} to every target number` : 'No itch'}${out.since ? ` (fading, ${out.since} min since unjacking)` : ` after ${out.jacked} minutes jacked in`} (SRComp p.29).</div>
+      ${out.peak.frenzy && !out.since ? `<div class="sr-roll-meta" style="color:var(--sr-red)">⚠ At +8 the character frenzies and jacks out screaming. The GM decides what that means; nothing is applied.</div>` : ''}`);
+    return true;
+  }
+
   /** 🎲 Cursed Karma (SRComp p.29): each Karma Pool point spent rolls 1D6; a 1 turns on him. Said on a card, never applied. */
   static async cursedKarma(actor, points, reason = '') {
     const k = Math.max(0, Math.trunc(Number(points) || 0));
@@ -461,6 +505,7 @@ export class SR3EEdgesFlaws {
         case 'delete': if (item) await item.delete(); break;
         case 'buyOff': if (item) await SR3EEdgesFlaws.buyOff(item); break;
         case 'daredevil': if (item) await SR3EEdgesFlaws.useDaredevil(item); break;
+        case 'jackItch': if (item) await SR3EEdgesFlaws.jackItch(item); break;
         default: break;
       }
     });

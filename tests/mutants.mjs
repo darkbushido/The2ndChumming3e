@@ -10871,3 +10871,65 @@ MUTANTS.push(
     was: 'the GM\'s ✅ ticked the box but wrote the Pool unchanged',
   },
 );
+
+/* ═══ TODO 435 — Jack Itch and Scorched (SRComp pp.28-29) ═══ */
+MUTANTS.push(
+  {
+    id: 'ef435-jack-itch-starts-at-once', suite: EF434, ...EDGEFLAW, method: 'jackItch',
+    was: 'Jack Itch started at +1 the first minute instead of after Willpower minutes (SRComp p.29)',
+    impl({ willpower = 1, jacked = 0 } = {}) {
+      const w = Math.max(1, Math.trunc(willpower)), level = Math.min(8, Math.floor(jacked / w) + (jacked > 0 ? 1 : 0));
+      return { level, frenzy: level >= 8, minutesToNext: level >= 8 ? null : (level + 1) * w - jacked };
+    },
+  },
+  {
+    id: 'ef435-jack-itch-no-cap', suite: EF434, ...EDGEFLAW, method: 'jackItch',
+    was: 'Jack Itch climbed past +8 instead of stopping at the frenzy',
+    impl({ willpower = 1, jacked = 0 } = {}) {
+      const w = Math.max(1, Math.trunc(willpower)), level = Math.floor(jacked / w);
+      return { level, frenzy: level >= 8, minutesToNext: (level + 1) * w - jacked };
+    },
+  },
+  {
+    id: 'ef435-jack-itch-frenzy-late', suite: EF434, ...EDGEFLAW, method: 'jackItch', needsOriginal: 'jackItchOriginal',
+    was: 'the frenzy warning waited for +9 instead of +8',
+    impl(o) { const r = this.jackItchOriginal(o); return { ...r, frenzy: false }; },
+  },
+  {
+    id: 'ef435-jack-itch-fade-per-willpower', suite: EF434, ...EDGEFLAW, method: 'jackItchFade',
+    was: 'the ghost itch faded by 1 every Willpower minutes instead of every Willpower ÷ 2',
+    impl({ willpower = 1, level = 0, minutes = 0 } = {}) { return Math.max(0, Math.trunc(level) - Math.floor(minutes / Math.max(1, Math.trunc(willpower)))); },
+  },
+  {
+    id: 'ef435-jack-itch-ignores-level', suite: EF434, ...EDGEFLAW, method: 'tnValue', needsOriginal: 'tnValueOriginal',
+    was: 'Jack Itch added nothing to the target numbers, whatever its level',
+    impl(desc, row) { return desc.fromLevel ? 0 : this.tnValueOriginal(desc, row); },
+  },
+  {
+    id: 'ef435-scorched-still-tests', suite: 'orthodox-ic', ...ORTHOIC, method: 'psychoTestOffered',
+    was: 'a Scorched decker was still offered the Willpower Test to ignore psychotropic IC (SRComp p.29)',
+    impl: () => true,
+  },
+  {
+    id: 'ef435-scorched-test-counts', suite: 'orthodox-ic', ...ORTHOIC, method: 'psychoImplantedFor',
+    was: 'a Scorched decker who rolled the test anyway and passed shrugged the conditioning off',
+    impl({ successes } = {}) { return Math.trunc(successes) < 1; },
+  },
+  {
+    id: 'ef435-scorched-keeps-monthly', suite: 'orthodox-ic', ...ORTHOIC, method: 'psychoCare', needsOriginal: 'psychoCareOriginal',
+    was: 'a Scorched decker was still given the monthly Willpower shrug-off',
+    impl(o) { return this.psychoCareOriginal({ ...o, scorched: false }); },
+  },
+  {
+    id: 'ef435-scorched-flaw-ignored', suite: EF434, ...EDGEFLAW, method: 'scorched',
+    was: 'the Scorched Flaw was never found on the character',
+    impl: () => ({ has: false, id: null }),
+  },
+);
+MUTANTS.push(
+  {
+    id: 'ef435-scorched-never-looked-up', suite: EF434,
+    source: { file: 'scripts/SR3EOrthoIC.js', to: 'IC.psychoTestOffered({ scorched: SR3EOrthoIC.isScorched(', from: 'IC.psychoTestOffered({ scorched: false && SR3EOrthoIC.isScorched(' },
+    was: 'psychotropic IC never asked whether the decker was Scorched',
+  },
+);

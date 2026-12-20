@@ -29,7 +29,7 @@ export async function run(t) {
   }
   t.ok('every entry still wired has no leftover "why"', EdgesFlaws.CATALOG.filter(e => e.wired === 'wired').every(e => e.why === ''));
   t.ok('what is left sheet-only is roleplaying, a GM\'s call, or has no test in the system', sheetOnly.length < 60 && sheetOnly.every(k => EdgesFlaws.entry(k).why.length > 3));
-  t.ok('Jack Itch and Scorched stay sheet-only and say why', ['jack-itch', 'scorched'].every(k => sheetOnly.includes(k)));
+  t.ok('Jack Itch and Scorched are wired now (TODO 435), no longer sheet-only', ['jack-itch', 'scorched'].every(k => !sheetOnly.includes(k) && EdgesFlaws.entry(k).wired === 'wired' && EdgesFlaws.entry(k).effects.length > 0));
   t.eq('Bad Karma is -5 only (the rule text on SRComp p.29); the table\'s -6 is a misprint', EdgesFlaws.entry('bad-karma').options, [-5]);
   t.eq('Combat Paralysis is -4 and College Education +1', [EdgesFlaws.entry('combat-paralysis').options, EdgesFlaws.entry('college-education').options], [[-4], [1]]);
   t.ok('Police Record carries the parole and the swap, not "cut off"', /parole officer/.test(EdgesFlaws.entry('police-record').summary) && !/cut off at the end/.test(EdgesFlaws.entry('police-record').summary));
@@ -106,6 +106,20 @@ export async function run(t) {
   t.eq('Daredevil ✅: an unused point adds 1 to the Pool; a used one adds nothing and says so', [EdgesFlaws.daredevilGrant({ used: false, pool: 3 }), EdgesFlaws.daredevilGrant({ used: true, pool: 3 }).ok, EdgesFlaws.daredevilGrant({ used: true, pool: 3 }).to],
     [{ ok: true, from: 3, to: 4, warnings: [] }, false, 3]);
   t.eq('Daredevil ↺: a used point comes off the Pool, never below 0; an unused one, or an empty Pool, is said', [EdgesFlaws.daredevilTakeBack({ used: true, pool: 4 }).to, EdgesFlaws.daredevilTakeBack({ used: true, pool: 0 }).ok, EdgesFlaws.daredevilTakeBack({ used: false, pool: 4 }).ok, EdgesFlaws.daredevilTakeBack({ used: false, pool: 4 }).warnings.length], [3, false, false, 1]);
+  /* ── Jack Itch and Scorched · TODO 435 — SRComp pp.28-29 ──────────────────────────────────────────── */
+  // Fixtures differ between readings: Willpower 4 → +1 at 4 minutes (not at 1), +2 at 8; the cap is +8 and it frenzies THERE; the fade is per (Willpower ÷ 2).
+  t.eq('Jack Itch: nothing before Willpower minutes, +1 at Willpower, +2 at twice that', [3, 4, 7, 8, 11].map(m => EdgesFlaws.jackItch({ willpower: 4, jacked: m }).level), [0, 1, 1, 2, 2]);
+  t.eq('…+8 is the cap, and the frenzy warning starts there (at 32 minutes for Willpower 4), not before', [EdgesFlaws.jackItch({ willpower: 4, jacked: 28 }), EdgesFlaws.jackItch({ willpower: 4, jacked: 32 }).frenzy, EdgesFlaws.jackItch({ willpower: 4, jacked: 90 }).level],
+    [{ level: 7, frenzy: false, minutesToNext: 4 }, true, 8]);
+  t.eq('Jack Itch fades by 1 every Willpower ÷ 2 minutes after unjacking, never below 0', [EdgesFlaws.jackItchFade({ willpower: 4, level: 5, minutes: 1 }), EdgesFlaws.jackItchFade({ willpower: 4, level: 5, minutes: 4 }), EdgesFlaws.jackItchFade({ willpower: 4, level: 5, minutes: 99 })], [5, 3, 0]);
+  t.eq('Jack Itch adds its stored level to every test only while Active, and says so', [EdgesFlaws.tnMod(rows(row('jack-itch', -1, { active: true, level: 3 })), {}).value, EdgesFlaws.tnMod(rows(row('jack-itch', -1, { active: false, level: 3 })), {}).value, EdgesFlaws.tnMod(rows(row('jack-itch', -1, { active: true, level: 0 })), {}).value], [3, 0, 0]);
+  t.eq('Scorched: found on the character, absent on another', [EdgesFlaws.scorched(rows(row('scorched', -1))).has, EdgesFlaws.scorched(rows(row('phobia', -1))).has], [true, false]);
+  const efv = read('scripts/data/edges-flaws-view.mjs'), efSrc = read('scripts/SR3EEdgesFlaws.js');
+  t.ok('the row has a 🧠 Itch button, the dialog stores the level and ticks Active, and the +8 frenzy is only said', /data-ef-act="jackItch"/.test(efv) && /case 'jackItch':/.test(efSrc)
+    && /'system\.level': out\.level, 'system\.active': out\.level > 0/.test(efSrc) && /nothing is applied/.test(efSrc) && /render: \(_ev, dialog\)/.test(efSrc));
+  t.ok('the item model stores the itch', /level:\s+new NumberField\(\{ integer: true, initial: 0, min: 0 \}\)/.test(read('scripts/data/ItemDataModels.js').slice(read('scripts/data/ItemDataModels.js').indexOf('class EdgeFlawData'))));
+  t.ok('psychotropic IC checks Scorched: no Willpower Test offered, the Flaw offered instead, a GM override, and the monthly shrug-off dropped', /IC\.psychoTestOffered\(\{ scorched: SR3EOrthoIC\.isScorched/.test(read('scripts/SR3EOrthoIC.js'))
+    && /test: 'willGM'/.test(read('scripts/SR3EOrthoIC.js')) && /IC\.psychoImplantedFor\(\{ successes: res\.successes, scorched \}\)/.test(read('scripts/SR3EOrthoIC.js')) && /psychoCare\(\{[^}]*scorched \}\)/.test(read('scripts/SR3EOrthoIC.js')));
   t.is('Simsense Vertigo adds +1 to every test only while Active is ticked', [EdgesFlaws.tnMod(rows(row('simsense-vertigo', -2)), {}).value, EdgesFlaws.tnMod(rows(row('simsense-vertigo', -2, { active: true })), {}).value].join(), '0,1');
 
   /* ── Ambidexterity is the Edge alone, and the migration that carried the old box over ───────────────── */
