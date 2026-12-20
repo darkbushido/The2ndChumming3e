@@ -10792,3 +10792,53 @@ MUTANTS.push(
     was: 'the Surprise Test rolled with the Edge numbers in the dialog AND again in rollPool',
   },
 );
+
+/* ═══ TODO 430 follow-up — the neurological tag on implants (Matrix p.107) ═══ */
+const NEURO = { module: '../scripts/data/neuro-implants.mjs', klass: 'NeuroImplants' };
+const NEUROSUITE = 'neuro-implants';
+MUTANTS.push(
+  {
+    id: 'neuro-pool-ignores-tag', suite: NEUROSUITE, ...NEURO, method: 'pool',
+    was: 'cerebropathic IC still picked among every implant, ticked or not (Matrix p.107)',
+    impl(implants) {
+      const all = [...(implants ?? [])].filter(i => i && (i.type === 'cyberware' || i.type === 'bioware'));
+      return { items: all, fellBack: false };
+    },
+  },
+  {
+    id: 'neuro-pool-no-fallback', suite: NEUROSUITE, ...NEURO, method: 'pool',
+    was: 'a character with no ticked implant got no implant Stress target at all instead of every implant with a warning',
+    impl(implants) {
+      const all = [...(implants ?? [])].filter(i => i && (i.type === 'cyberware' || i.type === 'bioware'));
+      return { items: all.filter(i => i.system?.neurological === true), fellBack: false };
+    },
+  },
+  {
+    id: 'neuro-pool-silent-fallback', suite: NEUROSUITE, ...NEURO, method: 'pool', needsOriginal: 'poolOriginal',
+    was: 'the fall-back to every implant came without the warning',
+    impl(implants) { return { ...this.poolOriginal(implants), fellBack: false }; },
+  },
+  {
+    id: 'neuro-migration-clears-ticks', suite: NEUROSUITE, ...NEURO, method: 'fixItem',
+    was: 'the migration un-ticked a box the GM had ticked by hand',
+    impl(item) {
+      if (!item || (item.type !== 'cyberware' && item.type !== 'bioware')) return null;
+      return this.classify(item) === (item.system?.neurological === true) ? null : { 'system.neurological': this.classify(item) };
+    },
+  },
+  {
+    id: 'neuro-migration-never-sets', suite: NEUROSUITE, ...NEURO, method: 'fixItem',
+    was: 'the migration set nothing, so owned copies stayed untagged and cerebropathic IC always fell back',
+    impl: () => null,
+  },
+  {
+    id: 'neuro-cyberlimb-mods-wired', suite: NEUROSUITE, ...NEURO, method: 'classify', needsOriginal: 'classifyOriginal',
+    was: 'every cyberlimb mod counted as wired, though most have no neural connection (M&M p.38)',
+    impl(item) { return item?.system?.cyberwareCategory === 'Cyberlimb Mods' ? true : this.classifyOriginal(item); },
+  },
+  {
+    id: 'neuro-standard-bioware-wired', suite: NEUROSUITE, ...NEURO, method: 'classify', needsOriginal: 'classifyOriginal',
+    was: 'standard bioware (a Muscle Toner) counted as neural bioware; only cultured is (M&M p.71)',
+    impl(item) { return item?.type === 'bioware' ? true : this.classifyOriginal(item); },
+  },
+);

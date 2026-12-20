@@ -20,7 +20,8 @@
       "bonusQui": 1,
       "bonusStr": 1,
       "bonusRea": 1,
-      "legality": "6P-Q"
+      "legality": "6P-Q",
+      "neurological": false
     },
     "effects": []
   },

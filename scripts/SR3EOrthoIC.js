@@ -9,6 +9,7 @@ import { actorFrom, actorRef } from './data/actor-ref.mjs';
 import { OrthodoxIC as IC, PSYCHO_EFFECTS } from './data/orthodox-ic.mjs';
 import { OrthodoxCybercombat as CC } from './data/orthodox-cybercombat.mjs';
 import { OrthodoxBlackIC } from './data/orthodox-black-ic.mjs';
+import { NeuroImplants } from './data/neuro-implants.mjs';
 import { HackingPool } from './data/hacking-pool.mjs';
 import { utilityRating } from './data/orthodox-maneuvers.mjs';
 
@@ -751,7 +752,7 @@ export class SR3EOrthoIC {
       const dice = roll.dice[0].results.map(r => r.result);
       const where = { intelligence: 0, willpower: 0, implant: 0 };
       for (const d of dice) where[IC.brainStressTarget(d)]++;
-      const pool = (decker?.items ?? []).filter(i => i.type === 'cyberware' || i.type === 'bioware');
+      const { items: pool, fellBack } = NeuroImplants.pool(decker?.items);
       const hits = {};
       for (let k = 0; k < where.implant && pool.length; k++) {
         const it = pool[Math.floor(CONFIG.Dice.randomUniform() * pool.length)];
@@ -764,7 +765,9 @@ export class SR3EOrthoIC {
       if (names) btns.push(SR3EOrthoIC.applyButton({ action: 'implantStress', actorId: ctx.deckerActorId, items: hits }, `🦾 Add the implant Stress: ${names}`));
       body = `<div class="sr-staging-result" style="color:var(--sr-red)">✗ <strong>${plural(st.points, 'Stress Point')}</strong>${st.halved ? ' (ICCM filter: 1 per 2 successes)' : ''}. The Cerebropathic Effects Table (1D6: ${dice.join(', ')}):
           Intelligence ${where.intelligence}, Willpower ${where.willpower}, an implant ${where.implant} (${IC.PAGES.cerebropathic}).</div>
-        <div class="sr-roll-meta" style="font-size:11px">An implant point goes to a cyberware or bioware implant wired into the nervous system; this offer picked among all ${pool.length} at random, so change it on the item if it is not one. The effects of Stress are on M&amp;M p.124.</div>
+        <div class="sr-roll-meta" style="font-size:11px">${where.implant ? (fellBack
+          ? `⚠ ${esc(ctx.deckerName)} has no implant ticked as wired into the nervous system (an item's "Wired into the nervous system" box), so this offer picked among all ${pool.length} at random — change it on the item if it is not one.`
+          : `An implant point goes to a cyberware or bioware implant wired into the nervous system (${NeuroImplants.PAGES}); this offer picked among the ${pool.length} ticked as such, at random.`) + ' ' : ''}The effects of Stress are on M&amp;M p.124.</div>
         ${btns.join('')}`;
     }
     await ChatMessage.create({

@@ -80,6 +80,7 @@ import { JohnsonGrades } from './data/johnson-grades.mjs';
 import { ContactLevels } from './data/contacts.mjs';
 import { AmbidexterityMigration } from './data/ambidexterity-migration.mjs';
 import { QualityMigration } from './data/quality-migration.mjs';
+import { NeuroImplants } from './data/neuro-implants.mjs';
 
 const SYSTEM = 'The2ndChumming3e';
 const SETTING = 'systemMigrationVersion';
@@ -1211,6 +1212,17 @@ const MIGRATIONS = [
      * (a default name, no text, no cost) is just removed. No shipped pack held a quality. Idempotent: once gone there is nothing left.
      */
     fixWorld: () => SR3EMigrations._convertQualities(),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Implants wired into the nervous system carry the neurological tag, for cerebropathic IC (Matrix p.107; TODO 430 follow-up)',
+    /**
+     * `system.neurological` is new on cyberware and bioware, and the packs ship it set; this sets it on the copies a world already owns,
+     * by category and name (`NeuroImplants.fixItem`, pure, tested). ⚠ **Sets only, never clears:** a box a GM ticked stays ticked, and the
+     * migration touches only an implant the book calls wired whose box is clear. World items, actors and unlinked tokens; idempotent.
+     */
+    fixItem: item => NeuroImplants.fixItem(item),
   },
 ];
 

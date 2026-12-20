@@ -502,6 +502,9 @@ export class CyberwareData extends foundry.abstract.TypeDataModel {
       // What it TAKES built into a cyberlimb: ECU (M&M p.36). Null = the table's figure (CyberCapacity.ecuOf).
       ecu:               new NumberField({ nullable: true, initial: null, min: 0 }),
       cyberwareCategory: new StringField({ initial: '' }),
+      // Wired into the nervous system — what cerebropathic IC's implant Stress may reach (Matrix p.107; TODO 430 follow-up).
+      // Set from the book by category and name (`scripts/data/neuro-implants.mjs`); the GM ticks it on the item sheet. Read `?? false`.
+      neurological:     new BooleanField({ initial: false }),
       isReplacement:     new BooleanField({ initial: false }),
       installed:         installedField(),
       modifiers:         modifiersField(),
@@ -572,6 +575,9 @@ export class BiowareData extends foundry.abstract.TypeDataModel {
       streetIndex:      new NumberField({ initial: 0, min: 0 }),
       mods:             new StringField({ initial: '' }),
       biowareCategory:  new StringField({ initial: '' }),
+      // Wired into the nervous system — what cerebropathic IC's implant Stress may reach (Matrix p.107; TODO 430 follow-up).
+      // Set from the book by category and name (`scripts/data/neuro-implants.mjs`); the GM ticks it on the item sheet. Read `?? false`.
+      neurological:     new BooleanField({ initial: false }),
       modifiers:         modifiersField(),
       bookPage:         new StringField({ initial: '' }),
       description:      new HTMLField({ initial: '', required: false }),

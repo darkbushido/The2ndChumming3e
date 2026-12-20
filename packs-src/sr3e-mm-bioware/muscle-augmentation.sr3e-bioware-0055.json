@@ -17,7 +17,8 @@
       "rating": 1,
       "description": "+1STR\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Grown tissue or an engineered organ grafted into the body. It costs Bio Index rather than full Essence — cheaper on the soul but still counted — and is invisible to a scanner that looks for metal. <em>(M&amp;M p.67)</em></p><p><strong>In this system:</strong> Automated: Bio Index 0.4 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); it adds +1 Strength to the character automatically while installed (the sheet's attribute totals show it); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
       "bonusStr": 1,
-      "legality": "4P-Q"
+      "legality": "4P-Q",
+      "neurological": false
     },
     "effects": []
   },

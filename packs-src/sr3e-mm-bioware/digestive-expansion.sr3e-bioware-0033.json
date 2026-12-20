@@ -16,7 +16,8 @@
       "bookPage": "mm.065",
       "rating": null,
       "description": "-20% lifestyle cost, can eat anything organic, ingested toxin power halved, -1 die taste Perception\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Grown tissue or an engineered organ grafted into the body. It costs Bio Index rather than full Essence — cheaper on the soul but still counted — and is invisible to a scanner that looks for metal. <em>(M&amp;M p.65)</em></p><p><strong>In this system:</strong> Automated: Bio Index 1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); flag DGX is recorded for the GM; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
-      "legality": "Legal"
+      "legality": "Legal",
+      "neurological": false
     },
     "effects": []
   },

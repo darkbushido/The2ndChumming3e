@@ -16,7 +16,8 @@
       "bookPage": "mm.075",
       "rating": null,
       "description": "-1 box Stun wounds, shift 1 box of Physical wounds to Stun\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Engineered tissue that adds a specific function — a gland, a booster, a filter, a damper or a tougher organ. See its book entry for the exact effect. <em>(M&amp;M p.75)</em></p><p><strong>In this system:</strong> Automated: Bio Index 0.4 (Cultured grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
-      "legality": "6P-N"
+      "legality": "6P-N",
+      "neurological": true
     },
     "effects": []
   },

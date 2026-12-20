@@ -19,7 +19,8 @@
       "improvedSkillCategory": "Combat skills, Physical skills, Technical skills, Build/Repair skills, Vehicle skills",
       "improvedSkillDice": 1,
       "bonusRea": 1,
-      "legality": "Legal"
+      "legality": "Legal",
+      "neurological": false
     },
     "effects": []
   },
