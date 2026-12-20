@@ -12286,6 +12286,9 @@ the GM can override. Unit tests, mutants and a TESTING section, as every change.
 
 **Maintainer's rulings, 2026-12-18:** frenzy offers Impulsive or Compulsive; the psychotropic Willpower Test defaults to the staged Damage Level, changeable; the data bomb's Bod resist stays without Hacking Pool; implants get a neurological tag so cerebropathic IC picks among neural implants (follow-up, falls back to all).
 
+**Follow-up built (2026-12-20):** `system.neurological` on cyberware and bioware (item sheet checkbox, `?? false`), set in `packs-src` by `data/neuro-implants.mjs` (207 of 441 implants), ticked on owned copies by a 0.10.0 migration (sets only). Cerebropathic IC picks among the ticked implants and falls back to all of them with a warning. TESTING §207.
+**Judgement calls (the box is the GM's to change):** by M&M p.8 most cyberware is wired, p.38 cyberlimb devices are not without a DNI, p.71 cultured bioware is "neural bioware". Tagged: headware, eyeware, earware, senseware, Matrixware, rigger gear; bodyware that is reflexes, Move-by-Wire, skillwires, smartlinks, range finders, reaction enhancers, muscle replacement, balance tails, Jolt-Alert, Eye Display, SPUs; whole cyberlimbs and their Strength/Quickness enhancements; the Direct Neural Interface; all cultured bioware. Untagged: Communications gear (radios, commlinks, voice modulators), cyberweapons, nanoware, standard and genetech bioware, armour, lacing, filters, compartments, cranial bombs, cosmetic eyes and ears, cyberlimb mods (except the DNI).
+
 ## 431. ✅ The Shadowrun Companion — a default book, and its contact rules — **the maintainer, 2026-12-17** (71a34d4c)
 
 **Group:** 📕 Rules not implemented · **Systems:** books, karma
@@ -12362,6 +12365,16 @@ Unit tests, mutants and a TESTING section; the live check is part of it.
 
 Wired 18 more entries (Lightning Reflexes through a new Surprise Test, Daredevil, Night Vision, Night Blindness, Blind, Deaf, Color Blind,
 Focused Concentration's limit, Natural Immunity, Resistance to Pathogens, Weak Immune System, Water Sprite, Combat Paralysis, Simsense Vertigo,
-Codeslinger, Cracker, Codeblock, Choker, and Vehicle Empathy, whose rule turned up on SRComp p.32). Jack Itch and Scorched stay sheet-only: [#435](TODO.md#435).
+Codeslinger, Cracker, Codeblock, Choker, and Vehicle Empathy, whose rule turned up on SRComp p.32). Jack Itch and Scorched stay sheet-only: [#435](#435).
+
+**Follow-up built (Daredevil, 2026-12-20):** the 🎲 Use the point button now posts a request card; its GM-only ✅ adds 1 Karma Pool point through the Ledger and ticks the box, and the result card's GM ↺ takes it back (`EdgesFlaws.daredevilGrant` / `daredevilTakeBack`, TESTING §208). The point is the session's, so the GM takes it off the Pool at session end.
 
 **Maintainer's rulings, 2026-12-18:** Lightning Reflexes is Surprise Tests only (as the book says); Daredevil's Karma Pool point is added by a GM-confirmed click (follow-up); Focused Concentration's Intelligence + 1 and the sight Flaws stay warn-only as built.
+
+## 435. ✅ Edges and Flaws still sheet-only — Jack Itch and Scorched (22fc43b5)
+
+**Group:** 📕 Rules not implemented · **Systems:** matrix
+
+**Remainder of [#434](#434).** Both are wired now (SRComp pp.28-29). **Jack Itch:** the row's 🧠 Itch dialog turns the minutes jacked in into the itch (+1 per Willpower minutes, +8 a frenzy
+warning; -1 per Willpower ÷ 2 minutes after unjacking), stores it on the Edge's `level`, and `tnMod` adds it to every test while Active; the minutes stay the GM's clock. **Scorched:** Orthodox psychotropic IC
+(#430) offers no Willpower Test, the card offers the Flaw and a GM-only "roll it anyway", and the monthly shrug-off is dropped. TESTING §209. The two readings that stay the GM's go on as [#436](TODO.md#436).
