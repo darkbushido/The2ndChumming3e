@@ -109,17 +109,50 @@ export class SR3EEdgesFlaws {
   }
 
   /**
-   * 🎲 Daredevil (SRComp p.29): the extra Karma Pool point, once a session, only for a heroic risk, never burned. The sheet ticks it
-   * used and a card says so; the GM adds the point to the Pool (nothing is applied). Clearing the box on the row is the next session.
+   * 🎲 Daredevil (SRComp p.29): the extra Karma Pool point, once a session, only for a heroic risk, never burned. **Use the point** only
+   * posts a request card; the GM's ✅ on it adds the point to the Karma Pool (a Ledger line) and ticks "Used this session" (TODO 434's follow-up,
+   * the maintainer 2026-12-18). Nothing is written without that click, and its result card carries a GM ↺ that takes the point back.
    */
   static async useDaredevil(item) {
     const actor = item?.actor;
     if (!actor) return false;
-    if (item.system.active) { ui.notifications.warn(`${actor.name}'s Daredevil point is already used this session (clear "Used this session" for the next).`); return false; }
+    const g = EdgesFlaws.daredevilGrant({ used: !!item.system.active, pool: actor.system?.karmaPool ?? 0 });
+    if (!g.ok) { ui.notifications.warn(`${actor.name}: ${g.warnings[0]}`); return false; }
+    const pl = { kind: 'daredevil', actorId: actorRef(actor), itemId: item.id };
+    await say(actor, `<div class="sr-roll-header">🎲 ${esc(actor.name)} — Daredevil</div>
+      <div class="sr-roll-result">Asks for the extra Karma Pool point, for a heroic risk. It is gone for the session and can never be burned (SRComp p.29).</div>
+      <button type="button" class="sr-edgeflaw-btn" data-payload='${payloadAttr(pl)}'>✅ Add 1 Karma Pool point and mark it used (GM)</button>
+      <div class="sr-roll-meta" style="font-size:11px">The Pool is ${g.from} now. Nothing changes until the GM presses this; the GM decides whether the risk is heroic enough.</div>`);
+    ui.notifications.info('The GM has been asked to confirm the point.');
+    return true;
+  }
+
+  /** The GM's ✅: +1 Karma Pool through the Ledger, the box ticked, and a card with the ↺. Stale clicks re-read the actor. */
+  static async grantDaredevil(pl) {
+    const actor = actorFrom(pl.actorId);
+    const item = actor?.items?.get(pl.itemId);
+    if (!actor || !item) { ui.notifications.warn('That Daredevil Edge is gone.'); return false; }
+    const g = EdgesFlaws.daredevilGrant({ used: !!item.system.active, pool: actor.system?.karmaPool ?? 0 });
+    if (!g.ok) { ui.notifications.warn(`${actor.name}: ${g.warnings[0]}`); return false; }
+    await actor.update({ 'system.karmaPool': g.to }, { ledgerReason: 'Daredevil: the session\'s extra Karma Pool point (SRComp p.29)' });
     await item.update({ 'system.active': true });
     await say(actor, `<div class="sr-roll-header">🎲 ${esc(actor.name)} — Daredevil</div>
-      <div class="sr-roll-result">One extra Karma Pool point for this heroic risk. It is gone for the session and can never be burned (SRComp p.29).</div>
-      <div class="sr-roll-meta">The GM adds the point to this roll; the Karma Pool on the sheet is unchanged.</div>`);
+      <div class="sr-roll-result">+1 Karma Pool point (${g.from} → ${g.to}), for this heroic risk (SRComp p.29). It is marked used for the session and can never be burned.</div>
+      <button type="button" class="sr-edgeflaw-btn" data-payload='${payloadAttr({ kind: 'daredevilUndo', actorId: pl.actorId, itemId: pl.itemId })}'>↺ Take the point back (GM)</button>
+      <div class="sr-roll-meta" style="font-size:11px">The point is a Ledger line on the 📒. It lasts this session only: at the end of it take it off the Pool (↺ here, if it was never spent) and clear "Used this session".</div>`);
+    return true;
+  }
+
+  /** The GM's ↺: the point comes back off the Pool and the box is cleared, as one more Ledger line. */
+  static async takeBackDaredevil(pl) {
+    const actor = actorFrom(pl.actorId);
+    const item = actor?.items?.get(pl.itemId);
+    if (!actor || !item) { ui.notifications.warn('That Daredevil Edge is gone.'); return false; }
+    const g = EdgesFlaws.daredevilTakeBack({ used: !!item.system.active, pool: actor.system?.karmaPool ?? 0 });
+    if (!g.ok) { ui.notifications.warn(`${actor.name}: ${g.warnings[0]}`); return false; }
+    await actor.update({ 'system.karmaPool': g.to }, { ledgerReason: 'Daredevil point taken back (SRComp p.29)' });
+    await item.update({ 'system.active': false });
+    await say(actor, `<div class="sr-roll-result">↺ ${esc(actor.name)}'s Daredevil point is taken back: Karma Pool ${g.from} → ${g.to}, "Used this session" cleared.</div>`);
     return true;
   }
 
@@ -376,6 +409,8 @@ export class SR3EEdgesFlaws {
   /** A chat button, after the GM-only gate in `sr3e.js`. */
   static async press(p) {
     if (p.kind === 'buyOff') return SR3EEdgesFlaws.approveBuyOff(p);
+    if (p.kind === 'daredevil') return SR3EEdgesFlaws.grantDaredevil(p);
+    if (p.kind === 'daredevilUndo') return SR3EEdgesFlaws.takeBackDaredevil(p);
     if (p.kind === 'gain') {
       const actor = actorFrom(p.actorId);
       if (!actor) { ui.notifications.warn('The character is gone.'); return false; }

@@ -599,6 +599,23 @@ export const EdgesFlaws = {
     return { has: !!r, used: !!r?.active, id: r?.id ?? null };
   },
 
+  /**
+   * The GM's ✅ on Daredevil's card (SRComp p.29, the maintainer 2026-12-18): one extra Karma Pool point, once a session. → `{ ok, from, to,
+   * warnings }`; `to` is the Pool after it. A point already used this session is NOT granted (said, never refused for the GM to override by hand).
+   */
+  daredevilGrant({ used = false, pool = 0 } = {}) {
+    const from = Math.max(0, Math.trunc(Number(pool) || 0));
+    if (used) return { ok: false, from, to: from, warnings: ['Its Karma Pool point is already used this session (clear "Used this session" for the next).'] };
+    return { ok: true, from, to: from + 1, warnings: [] };
+  },
+
+  /** The ↺ on the result card: the point comes back off the Pool (never below 0) and the box is cleared. */
+  daredevilTakeBack({ used = false, pool = 0 } = {}) {
+    const from = Math.max(0, Math.trunc(Number(pool) || 0));
+    const to = Math.max(0, from - 1);
+    return { ok: used && from > 0, from, to, warnings: [!used ? 'The point is not marked used, so there is nothing to take back.' : from < 1 ? 'The Karma Pool is already empty.' : ''].filter(Boolean) };
+  },
+
   // ---- The sheet's summary lines ---------------------------------------------------------------------------------------
   /** The one-line balance for the tab header. */
   balanceLine(b) {

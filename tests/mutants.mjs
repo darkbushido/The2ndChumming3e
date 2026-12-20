@@ -10842,3 +10842,32 @@ MUTANTS.push(
     impl(item) { return item?.type === 'bioware' ? true : this.classifyOriginal(item); },
   },
 );
+
+/* ═══ TODO 434's follow-up — Daredevil's Karma Pool point by a GM-confirmed click (SRComp p.29) ═══ */
+MUTANTS.push(
+  {
+    id: 'ef434-daredevil-grant-adds-nothing', suite: EF434, ...EDGEFLAW, method: 'daredevilGrant',
+    was: 'the GM\'s ✅ on Daredevil did not add the Karma Pool point',
+    impl({ used = false, pool = 0 } = {}) { return { ok: !used, from: pool, to: pool, warnings: used ? ['used'] : [] }; },
+  },
+  {
+    id: 'ef434-daredevil-grant-twice', suite: EF434, ...EDGEFLAW, method: 'daredevilGrant',
+    was: 'Daredevil gave a second point in a session once its box was ticked (SRComp p.29: one a session)',
+    impl({ pool = 0 } = {}) { return { ok: true, from: pool, to: pool + 1, warnings: [] }; },
+  },
+  {
+    id: 'ef434-daredevil-takeback-below-zero', suite: EF434, ...EDGEFLAW, method: 'daredevilTakeBack',
+    was: 'taking the Daredevil point back could push the Karma Pool below 0',
+    impl({ used = false, pool = 0 } = {}) { return { ok: used, from: pool, to: pool - 1, warnings: [] }; },
+  },
+  {
+    id: 'ef434-daredevil-click-applies-at-once', suite: EF434,
+    source: { file: 'scripts/SR3EEdgesFlaws.js', to: "const pl = { kind: 'daredevil', actorId: actorRef(actor), itemId: item.id };", from: "const pl = { kind: 'daredevil', actorId: actorRef(actor), itemId: item.id }; await actor.update({ 'system.karmaPool': g.to }); await item.update({ 'system.active': true });" },
+    was: 'the Use the point button added the Pool point itself, before any GM click',
+  },
+  {
+    id: 'ef434-daredevil-confirm-ignores-pool', suite: EF434,
+    source: { file: 'scripts/SR3EEdgesFlaws.js', to: "await actor.update({ 'system.karmaPool': g.to }, { ledgerReason: 'Daredevil: the session", from: "await actor.update({ 'system.karmaPool': g.from }, { ledgerReason: 'Daredevil: the session" },
+    was: 'the GM\'s ✅ ticked the box but wrote the Pool unchanged',
+  },
+);

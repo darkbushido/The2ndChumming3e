@@ -361,7 +361,7 @@ export const CATALOG = [
 
   /* ═══ MISCELLANEOUS · pp.29-31 ═══ */
   wired(E('daredevil', 'Daredevil', 'misc', 3, 29,
-    'One extra Karma Pool point each session, usable only for a heroic risk; once used it is gone for the session and can never be burned.', { situational: true, activeLabel: 'Used this session' , also: 'the sheet ticks it used and says so; the GM adds the point' }),
+    'One extra Karma Pool point each session, usable only for a heroic risk; once used it is gone for the session and can never be burned.', { situational: true, activeLabel: 'Used this session' , also: 'the Use the point button asks the GM, whose confirm adds the Karma Pool point (a Ledger line) and ticks it used' }),
     [{ k: 'daredevil' }]),
   only(E('pirate-family', 'Pirate Family', 'misc', 3, 30,
     'Born to the pirate life: relatives in ports worldwide who are Friends of a Friend, not contacts. The GM may make it a Flaw, or cut the cost to 1, if the family causes trouble.', { variable: true }),

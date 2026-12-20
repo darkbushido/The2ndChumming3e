@@ -103,6 +103,9 @@ export async function run(t) {
   t.eq('Vehicle Empathy lowers Handling by 1', [EdgesFlaws.handlingMod(rows(row('vehicle-empathy', 2))).value, EdgesFlaws.handlingMod(rows()).value], [-1, 0]);
   t.eq('Daredevil: has it, not yet used / used', [EdgesFlaws.daredevil(rows(row('daredevil', 3))), EdgesFlaws.daredevil(rows(row('daredevil', 3, { active: true }))).used], [{ has: true, used: false, id: 'daredevil' }, true]);
   t.is('no Daredevil, no point', EdgesFlaws.daredevil(rows(row('toughness', 3))).has, false);
+  t.eq('Daredevil ✅: an unused point adds 1 to the Pool; a used one adds nothing and says so', [EdgesFlaws.daredevilGrant({ used: false, pool: 3 }), EdgesFlaws.daredevilGrant({ used: true, pool: 3 }).ok, EdgesFlaws.daredevilGrant({ used: true, pool: 3 }).to],
+    [{ ok: true, from: 3, to: 4, warnings: [] }, false, 3]);
+  t.eq('Daredevil ↺: a used point comes off the Pool, never below 0; an unused one, or an empty Pool, is said', [EdgesFlaws.daredevilTakeBack({ used: true, pool: 4 }).to, EdgesFlaws.daredevilTakeBack({ used: true, pool: 0 }).ok, EdgesFlaws.daredevilTakeBack({ used: false, pool: 4 }).ok, EdgesFlaws.daredevilTakeBack({ used: false, pool: 4 }).warnings.length], [3, false, false, 1]);
   t.is('Simsense Vertigo adds +1 to every test only while Active is ticked', [EdgesFlaws.tnMod(rows(row('simsense-vertigo', -2)), {}).value, EdgesFlaws.tnMod(rows(row('simsense-vertigo', -2, { active: true })), {}).value].join(), '0,1');
 
   /* ── Ambidexterity is the Edge alone, and the migration that carried the old box over ───────────────── */
@@ -160,7 +163,13 @@ export async function run(t) {
   t.ok('both Matrix rolls add the Edge dice', (actor.match(/SR3EEdgesFlaws\.matrixFor\(this,/g) ?? []).length === 2 && /deckerDice = Math\.max\(1, deckerDice \+ efMatrix\.dice\);/.test(actor) && /hackRating \+ hackSpent \+ efMatrix\.dice/.test(actor));
   t.ok('a swimming roll carries the Water Sprite line', /EdgesFlaws\.rollNotes\(rows, ctx\)/.test(ef));
   t.ok('the Driving Test uses Vehicle Empathy for the Handling, and again when the road changes', /EdgesFlaws\.handlingMod\(EdgesFlaws\.rows\(tester\?\.items\)\)/.test(read('scripts/sheets/SR3EVehicleSheet.js')) && /defTnMod \+ sideAdd \+ efHandling\.value;/.test(read('scripts/sheets/SR3EVehicleSheet.js')) && (read('scripts/sheets/SR3EVehicleSheet.js').match(/\+ efHandling\.value;/g) ?? []).length === 2);
-  t.ok('Daredevil\'s button is a sheet action that ticks the box and posts a card, never touching the Karma Pool', /case 'daredevil':/.test(ef) && /'system\.active': true/.test(ef) && !/karmaPool/.test(ef.slice(ef.indexOf('static async useDaredevil'), ef.indexOf('static async useDaredevil') + 900)));
+  const dd = ef.slice(ef.indexOf('static async useDaredevil'), ef.indexOf('/** 🎲 Cursed Karma'));
+  t.ok('Daredevil\'s button only posts a request card: the Pool and the box are written by the GM\'s ✅ alone', /case 'daredevil':/.test(ef)
+    && !/\.update\(/.test(dd.slice(0, dd.indexOf('static async grantDaredevil')))
+    && /sr-edgeflaw-btn/.test(dd.slice(0, dd.indexOf('static async grantDaredevil'))));
+  t.ok('the ✅ adds the Pool point through a Ledger reason and ticks the box; its card carries a GM ↺', /'system\.karmaPool': g\.to \}, \{ ledgerReason: 'Daredevil: the session/.test(dd) && /'system\.active': true/.test(dd) && /daredevilUndo/.test(dd)
+    && /p\.kind === 'daredevil'\) return SR3EEdgesFlaws\.grantDaredevil/.test(ef) && /p\.kind === 'daredevilUndo'\) return SR3EEdgesFlaws\.takeBackDaredevil/.test(ef));
+  t.ok('both Daredevil buttons ride the GM-only one-shot Edge/Flaw button', /'\.sr-edgeflaw-btn', 'edgeflaw', 'The GM decides about Edges and Flaws\.'/.test(sr3e));
   t.ok('the migrations: Ambidexterity into the Edge, and the retired quality', /fixActorItems: actor => AmbidexterityMigration\.migrate\(actor\)/.test(mig) && /fixWorld: \(\) => SR3EMigrations\._convertQualities\(\)/.test(mig));
   t.ok('the quality conversion walks the invalid documents of items, actors and unlinked tokens, and never throws', /invalidDocumentIds/.test(mig) && /getInvalid/.test(mig) && /t\.actorLink/.test(mig) && /catch \(e\) \{ log\(/.test(mig));
   t.ok('the old field is gone from both actor models, and a holder carries the value to the migration', !/\n\s+ambidexterity:\s+new NumberField/.test(models) && (models.match(/legacyAmbidexterity:/g) ?? []).length === 2 && (models.match(/static migrateData\(source\)/g) ?? []).length === 2);
