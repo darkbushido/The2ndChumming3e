@@ -9576,8 +9576,42 @@ cyberlimb (category `Cyberlimb Mods`; SR3 p.303, M&M p.36), which is correct for
   symptom). It now also reads the weapons among `Cyberlimb Mods` by name (`LIMB_WEAPON`); mutant
   `limb-weapon-is-no-weapon`.
 
-⚠ Copies characters already own keep the old numbers until the 0.7.1 migration, which rides with [#256](TODO.md#256)
+⚠ Copies characters already own keep the old numbers until the 0.7.1 migration, which rides with [#256](#256)
 (agreed with the maintainer 2026-10-23: main stays green, and the migration lands with the release).
+
+## 256. ✅ Show which cyberware goes inside a cyberlimb — **requested 2026-10-23**
+
+**Closed 2026-12-20 (556f4f69, 153bb072):** a limb's row on the Cyberware tab shows how full it is (`CyberCapacity.fill`, amber when over, a warning only); live check TESTING §208.
+
+**Group:** ✨ Features & UI · **Systems:** cyberware
+
+**Audit 2026-12-02:** The 2026-11-07 "still open" is done: the built-in price is in the purchase dialog (`modded-buy.mjs` `CyberCapacity.builtInCost`, `tests/modded-buy.test.mjs`) and #255's corrections reach owned copies (0.8.0 migration, `SR3EMigrations.js` `ModBookFixes.fixItem`). Live check left: TESTING.md cyberlimb section.
+
+82 `Cyberlimb Mods` entries share a name with the ordinary implant (`Smartlink II` at .25 and at .5), and
+nothing in the compendium, on the item or on the sheet says which is which. The maintainer chose all four
+markings, and a book-dependent price for built-in gear. A feature, on branch `feature/cyberlimb-mods-marked`.
+
+- **Rename** to `<name> (Cyberlimb) [N]` (the suffix before the rating, so TODO 130's later `[N]` strip leaves a
+  clean name), after moving any name-keyed reader to a stem (`CyberWeapons.weaponName`, `CYBERWARE_NAMES`,
+  `item-icons.mjs`, the Johnson alias tools).
+- **A "Built into a cyberlimb" folder** in `sr3e-sr3-cyberware`, `sr3e-mm-cyberware` and `sr3e-cc-cyberware`.
+- **A first line in the description** citing SR3 p.303 and M&M pp.35–36.
+- **A 🦾 chip on the actor sheet's cyberware row**, read from the category, so owned copies show it at once.
+- **Built-in gear price** (the 14 comm units, memory chips and pocket secretary): SR3 p.303 prices a built-in
+  device at **4 × normal cost**; M&M pp.35–36 gives capacity units and no multiplier. The maintainer: ×4 when
+  *Man & Machine* is off, the normal price when it is on (`optionalRuleAllowed('mm')`), in the purchase dialog.
+- **Migration 0.8.0**: [#255](#255)'s corrections onto owned copies (only while a field still holds the old
+  value), the rename (only an untouched name), the flag and the description line. Three populations.
+
+**Status 2026-10-27:** branch `feature/cyberlimb-mods-marked` was never started. [#276](#276)'s cyberlimb slice built what the
+markings are for — a limb holds its built-ins (`system.installed`, ECU capacity, `scripts/data/cyber-capacity.mjs`) and shows
+their built-in price **on the limb**, ×4 with Man & Machine off (`CyberCapacity.builtInCost`, the ruling above). **Still to
+build:** all four markings (the rename, the folders, the description line, the 🦾 chip), the price in the purchase dialog, and
+the migration (now 0.9.0 or later — 0.8.0 has shipped).
+
+**Status 2026-11-07** (mods ruling Q22, [#276](#276)): the maintainer chose only the cheap parts — the 🦾 chip and the description
+line are built (shown from the category, so no migration). **Dropped:** the rename and the folders. **Still open:** the built-in
+price in the purchase dialog (now [#283](#283)'s one dialog) and [#255](#255)'s corrections onto owned copies.
 
 ## 257. ✅ Top-down token art for every vehicle and drone — **requested 2026-10-24, branch `claude/inspiring-wright-vggxfj`** — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #333)**
 
@@ -9639,7 +9673,7 @@ generated, so the corrections are `ACCESSORY_FIXES` in `tools/build-default-gear
 
 **Closed 2026-12-08** (5cb8baf9, 074106d3): `system.mount` filled from the book's Mount column on 108 shipped weapon mods (`ItemMods.mountFill`, `tools/fill-mod-mounts.mjs`, and the gear builder so a regeneration keeps it; imaging scopes and the rangefinder Top/Under per Q3). Blanks only; owned copies need no migration — a blank field reads the same "Mount:" line. `tests/mod-markings.test.mjs`, mutant `mount-fill-overwrites-typed`. Packs rebuilt. Live check: [#366](TODO.md#366).
 
-The maintainer, after [#256](TODO.md#256): "we should also do something similar for weapon mods". Decided 2026-10-23
+The maintainer, after [#256](#256): "we should also do something similar for weapon mods". Decided 2026-10-23
 (`audit/weapon-mods-audit.md`): a **`mount` field** on gear (Top / Under / Barrel / Top-Under / Internal / none),
 filled from the book's Mount column, **and** the same four markings as #256 — the book's variant names
 (Gyro Mount, Standard / Deluxe; Max-Gyro; Imaging Scope, Magnification 1-3; Smartgun, external; Smartlink-2
@@ -10365,7 +10399,7 @@ value today; none settled by picking a side):
   the Cargo warning already reads it (mutant `vehicle-seats-include-driver`).
 - ✔ **Scope of [#283](#283)** (Q21) → ruled 2026-11-07: **one dialog for every host type** (gun, armour, cyberware, vehicle) on the
   shared `ItemMods` price. Recorded on #283; not built.
-- ✔ **The markings of [#256](TODO.md#256) / [#259](#259)** (Q22) → ruled 2026-11-07: **only the cheap, high-value parts** — no renames, no
+- ✔ **The markings of [#256](#256) / [#259](#259)** (Q22) → ruled 2026-11-07: **only the cheap, high-value parts** — no renames, no
   pack folders (a rename changes generated ids and needs a migration). Built (`scripts/data/mod-markings.mjs`, read from the item's
   own data, so owned copies show them without a migration):
   - a **🦾 chip** on a cyberware row built into a cyberlimb (`ModFor.of` → cyberlimb), and a **mount chip** ("Top/Under", "Barrel",
@@ -11141,6 +11175,23 @@ shamans, see the types. A flesh-form rolls the host's Willpower against the spir
 - **Free insect spirits** (p.132) and aura masking for good merges.
 
 **Rulings (the maintainer, 2026-12-16):** the Queen's-fall free test is **2 × Force + Spirit Energy** (changed at the merge from twice the sum); true-form summons keep skipping the host, the GM holding the spirit back for the incubation time; the three Mantid readings stay as built.
+
+## 313. ✅ Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124) — **requested 2026-11-19**
+
+**Closed 2026-12-20 (556f4f69, 153bb072):** the push stops at the first movement-blocking wall (open doors pass) and warns, naming the book's +2 TN for a target that cannot step back (SR3 p.124, not applied); live check TESTING §207.
+
+**Group:** ✨ Features & UI · **Systems:** damage, melee
+
+**Audit 2026-12-02:** Built (efbd9d67 — its subject says "TODO 311"). Live check left: TESTING "Knockdown push-back".
+
+A Knockdown Test with some successes but below the threshold says the target is "driven back about a metre",
+but dragging the token to do it also turns it (Foundry and modules such as About Face face the move).
+Built on `claude/pushback-move-384343`: the result card's **↩ Move <name> back 1 m** (owner or GM, one-shot, not an
+Open-steps step) and a Token HUD **Step 1 m** open one dialog — direction (directly away from the attacker, or eight
+compass points) and a distance in scene units — and write **x/y only**, never `rotation`
+(`scripts/SR3ETokenNudge.js`, geometry in `scripts/data/token-nudge.mjs`, GM verb `sr3e.token.nudge`).
+Still to check live: TESTING.md → *Knockdown push-back*. About Face has no standard suppress option; the update
+carries `sr3eNudge: true` for any module that wants to skip it.
 
 ## 314. ✅ One Characters compendium — the example characters merged in, role folders — **DONE 2026-12-04** (c35e2621, live walk)
 
