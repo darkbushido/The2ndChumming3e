@@ -138,4 +138,15 @@ export async function run(t) {
   t.eq('Direct Neural Interface 4,500¥, .1 Essence', [dni.cost, dni.essenceCost], [4500, 0.1]);
   t.is('….25 ECU', CyberCapacity.ecuOf(mod('Direct Neural Interface (Cyberlimb)')), 0.25);
   t.is('DNI adaptation: ×150% of the device', CyberCapacity.builtInCost(1000, { mmOn: true, dni: true }), 1500);
+
+  /* ── The actor sheet's row: how full a limb is (TODO 256) ─────────────────── */
+  const g0 = () => 0;
+  const hand = cw('Cyber Hand', { installed: [mod('Smartlink (Internal)', { ecu: 0.5 })] });
+  const f1 = CyberCapacity.fill(hand, g0);
+  t.ok('a cyber hand with a .5 ECU smartlink: 0.5 / 2 ECU, not over', f1 && f1.used === 0.5 && f1.cap === 2 && !f1.over && f1.text === '0.5 / 2 ECU');
+  const over = CyberCapacity.fill(cw('Cyber Hand', { installed: [mod('Foot Anchor', { ecu: 4 })] }), g0);
+  t.ok('a Foot Anchor (4 ECU) in a 2 ECU hand reads over — a warning, nothing refused', over.over && over.used === 4);
+  t.is('a plain implant holds nothing', CyberCapacity.fill({ type: 'cyberware', name: 'Datajack', system: { cyberwareCategory: 'Headware' } }, g0), null);
+  t.ok('an eye shows its free Essence', CyberCapacity.fill(eyes, () => 0.2).unit === 'Essence free');
+  t.ok('the actor sheet row shows the fill', /CyberCapacity\.fill\(/.test(read('scripts/sheets/SR3EActorSheet.js')));
 }

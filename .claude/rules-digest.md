@@ -8,12 +8,12 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 - `adept-powers.md` eef5349ac25b
 - `chat-cards.md` 780db0c02726
-- `combat-resolution.md` 6ed3de9f0828
+- `combat-resolution.md` 480cf59a143d
 - `data-model.md` de93bff7c4f2
 - `dice-and-defaulting.md` a75e4d4a2759
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` c0eb3d490caa
-- `essence-and-cyberware.md` 98c7c28e7c68
+- `essence-and-cyberware.md` 8b55f148a703
 - `initiative-and-vehicles.md` 016d10ca0fd8
 - `karma-and-economy.md` 3db099d5622e
 - `magic.md` 19606e1b82ea
@@ -66,7 +66,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 ## electronic-warfare
 
 ## essence-and-cyberware
-- **Essence is permanent** — MM p.147, MM p.60, MM p.150, MM p.127, SR3 p.55, MM p.50, MM p.54 — scripts/data/essence-holes.mjs
+- **Essence is permanent** — MM p.147, MM p.60, MM p.150, MM p.127, MM p.37, SR3 p.55, MM p.50, MM p.54 — scripts/data/essence-holes.mjs
 - **Cyberzombies — TODO 111** — MM p.50-59, MM p.59 — scripts/data/cyberzombie.mjs
 - **Cyberware/bioware bonuses — the Mods field** — *(no citation: not audited)* — scripts/SR3EMods.js, tools/build-mods-bonuses.mjs, scripts/data/srcg-bonuses.js
 - **Skill bonus dice — two channels, NOT interchangeable** — MM p.66, CC p.87

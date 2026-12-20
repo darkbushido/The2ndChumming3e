@@ -63,6 +63,9 @@ bookkeeping only; nothing else regains Essence. Player writes are dropped (`stri
 delete / create, and both Essence hooks skip it. Options already charged as loose items and then moved into an eye are
 **not refunded** (the maintainer, 2026-10-27) — the GM lowers `lost` by hand.
 ⚠ **Not the Essence *slots* of M&M p.127** (installed cyberware; see *Cybersystem damage*).
+⚠ **A limb's row shows how full it is** (TODO 256): `CyberCapacity.fill(host, graded)` → `{ used, cap, unit, over, text }`, shown by
+`SR3EActorSheet.modsChip` beside the 🔧 count and in its tooltip; `over` is amber and a warning only — never a refusal (M&M p.37).
+
 ⚠ **Built-in implants have no document** (TODO 276): any reader of "the character's cyberware" goes through
 `CyberCapacity.flatten` (ids are paths, `"<limb>.<mod>[.<mod>]"`; a stored limb's built-ins carry `stored`). Write one back
 with `CyberCapacity.locate` + `patched` into the top item's `system.installed` — never `actor.items.get(path)`. Already

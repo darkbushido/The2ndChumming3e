@@ -4259,6 +4259,43 @@ export const MUTANTS = [
     },
   },
   {
+    id:     'cyberlimb-fill-never-over',
+    suite:  'cyber-capacity',
+    ...CYBERCAP, method: 'fill',
+    was:    'the actor sheet\x27s limb row never flagged a limb over its ECU (TODO 256: warn when the capacity is exceeded)',
+    impl:   function (host) {
+      const ecu = host?.system?.cyberwareCategory === 'Cyberlimbs';
+      if (!ecu) return null;
+      const cap = Number(host.system.capacity) || 2;
+      const used = (host.system.installed ?? []).reduce((a, m) => a + (Number(m?.system?.ecu) || 0), 0);
+      return { used, cap, unit: 'ECU', over: false, text: `${used} / ${cap} ECU` };
+    },
+  },
+  {
+    id:     'pushback-ignores-walls',
+    suite:  'token-nudge',
+    ...TOKENNUDGE, method: 'wallHit',
+    was:    'the driven-back push never looked at walls, so a knocked-down target was shoved through a wall (TODO 313: it stops at a wall and warns)',
+    impl:   () => null,
+  },
+  {
+    id:     'pushback-wall-hit-from-behind',
+    suite:  'token-nudge',
+    ...TOKENNUDGE, method: 'wallHit',
+    was:    'the wall test accepted a crossing at a negative fraction (a wall BEHIND the token), so a token against a wall it was pushed away from was held in place',
+    impl:   (from, to, walls = []) => {
+      const rx = to.x - from.x, ry = to.y - from.y; let best = null;
+      for (const w of walls) {
+        const c = w.c, sx = c[2] - c[0], sy = c[3] - c[1], den = rx * sy - ry * sx;
+        if (den === 0) continue;
+        const qx = c[0] - from.x, qy = c[1] - from.y;
+        const tt = (qx * sy - qy * sx) / den, u = (qx * ry - qy * rx) / den;
+        if (Math.abs(tt) <= 1 && u >= 0 && u <= 1 && (best === null || tt < best)) best = tt;
+      }
+      return best;
+    },
+  },
+  {
     id:     'roomsweeper-ignores-shotgun-rules-flag',
     suite:  'roomsweeper',
     ...SHOTGUN, method: 'usesRules',

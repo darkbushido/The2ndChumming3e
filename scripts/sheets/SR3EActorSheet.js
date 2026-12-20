@@ -38,6 +38,7 @@ import { OrthodoxMode } from '../data/orthodox-mode.mjs';
 import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';   // TODO 403 — the icon's monitor modifier
 import { PainResistance } from '../data/pain-resistance.mjs';
 import { ItemMods } from '../data/item-mods.mjs';
+import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
 import { ModFor } from '../data/mod-for.mjs';
 import { SR3EItemMods } from '../SR3EItemMods.js';
@@ -656,8 +657,12 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
    */
   static modsChip(item) {
     const rows = SR3EItemMods.rows(item);
-    if (!rows.length) return '';
-    return ` <span class="sr-mod-count" data-tooltip="${foundry.utils.escapeHTML(SR3EActorSheet.modsTooltip(item, rows))}" data-tooltip-direction="UP">🔧${rows.length}</span>`;
+    // A cyberlimb or eye shows how full it is on its row, amber when over — a warning, never a refusal (TODO 256, M&M p.37).
+    const graded = i => game.sr3e.SR3EActor.gradedEssenceCost(game.sr3e.SR3EActor.baseEssenceCost(i), i.system?.grade);
+    const fill = CyberCapacity.fill(item.toObject?.() ?? item, graded);
+    if (!rows.length && !fill) return '';
+    const fillText = fill ? ` <span style="${fill.over ? 'color:var(--sr-amber)' : 'color:var(--sr-dim)'};font-size:10px">${fill.over ? '⚠ ' : ''}${foundry.utils.escapeHTML(fill.text)}</span>` : '';
+    return ` <span class="sr-mod-count" data-tooltip="${foundry.utils.escapeHTML(SR3EActorSheet.modsTooltip(item, rows))}" data-tooltip-direction="UP">🔧${rows.length}</span>${fillText}`;
   }
 
   /** "🦾" after cyberware built into a cyberlimb, "Top/Under" after a weapon mod (TODOs 256/259, mods ruling Q22). */
@@ -686,7 +691,10 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     // A gun's FCU (CC p.80, TODO 360): what the mods use, what is left, in amber when over.
     const fcu = item.type === 'firearm' ? Gunsmithing.gunFcu(item.toObject?.() ?? item) : null;
     const fcuLine = fcu && fcu.base !== null ? `<br>FCU ${fcu.used} used · ${fcu.left} left of ${fcu.base}${Gunsmithing.fcuOverrun(fcu.base, fcu.used) ? ' ⚠ over' : ''}` : '';
-    return `<strong>Installed mods</strong><br>${lines.join('<br>')}${total ? `<hr>${total}` : ''}${fcuLine}<br><small>Open ${esc(item.name)} to change them.</small>`;
+    const graded = i => game.sr3e.SR3EActor.gradedEssenceCost(game.sr3e.SR3EActor.baseEssenceCost(i), i.system?.grade);
+    const cap = item.type === 'cyberware' ? CyberCapacity.fill(item.toObject?.() ?? item, graded) : null;
+    const capLine = cap ? `<br>Holds ${esc(cap.text)}${cap.over ? ' ⚠ over capacity (M&M p.37)' : ''}` : '';
+    return `<strong>${rows.length ? 'Installed mods' : 'Nothing installed'}</strong><br>${lines.join('<br>')}${capLine}${total ? `<hr>${total}` : ''}${fcuLine}<br><small>Open ${esc(item.name)} to change them.</small>`;
   }
 
   async _onDrop(event) {
