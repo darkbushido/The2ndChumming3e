@@ -145,8 +145,8 @@ export async function run(t) {
   const f1 = CyberCapacity.fill(hand, g0);
   t.ok('a cyber hand with a .5 ECU smartlink: 0.5 / 2 ECU, not over', f1 && f1.used === 0.5 && f1.cap === 2 && !f1.over && f1.text === '0.5 / 2 ECU');
   const over = CyberCapacity.fill(cw('Cyber Hand', { installed: [mod('Foot Anchor', { ecu: 4 })] }), g0);
-  t.ok('a Foot Anchor (4 ECU) in a 2 ECU hand reads over — a warning, nothing refused', over.over && over.used === 4);
+  t.ok('a Foot Anchor (4 ECU) in a 2 ECU hand reads over — a warning, nothing refused', over?.over && over?.used === 4);
   t.is('a plain implant holds nothing', CyberCapacity.fill({ type: 'cyberware', name: 'Datajack', system: { cyberwareCategory: 'Headware' } }, g0), null);
-  t.ok('an eye shows its free Essence', CyberCapacity.fill(eyes, () => 0.2).unit === 'Essence free');
+  t.ok('an eye shows its free Essence', CyberCapacity.fill(eyes, () => 0.2)?.unit === 'Essence free');
   t.ok('the actor sheet row shows the fill', /CyberCapacity\.fill\(/.test(read('scripts/sheets/SR3EActorSheet.js')));
 }
