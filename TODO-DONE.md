@@ -11048,6 +11048,27 @@ Found while TODO 300's weapon art was checked against the Cannon Companion. In `
 value), `tests/weapon-category-fixes.test.mjs`, mutants `street-sweeper-filed-as-taser` /
 `ballista-filed-as-blowgun`, TESTING §71.
 
+## 303. ✅ Export a character to Nullsheen JSON — **requested 2026-11-17** (6c543df0)
+
+**Group:** ✨ Features & UI · **Systems:** tooling
+
+Split from [#302](TODO.md#302). Today the Nullsheen importer (`scripts/macros/import-sr3-character.js`) is
+one-way and keeps no copy of the pasted JSON. Nullsheen publishes no schema, so an export means
+inverting the importer's mappings and testing by round-tripping a real Nullsheen file through both.
+Foundry-side state (wounds, ledger, edited items, mods) has no obvious home there — decide what is
+carried before building. A feature, so it goes on a branch.
+
+**Built.** `scripts/data/nullsheen-export.mjs` (`NullsheenExport.build(actor)` → `{ json, skipped }`) inverts the importer; the 📤 **Export Nullsheen JSON**
+header control (owner-gated, beside 🖨) downloads `<name>.json`. `tests/nullsheen-export.test.mjs` runs the real importer on the troll export and on
+`tests/fixtures/nullsheen-full-export.json`, exports, and re-imports: the character and every item come back identical. 16 mutants; TESTING §217.
+
+- **Carried:** attributes (allocation and racial part apart, SR3 p.56), skills, gear, weapons, armour, ammunition, drugs, cyberware at its graded
+  Essence and cost, bioware, spells (with Force), adept powers, contacts, Edges and Flaws, nuyen, Good Karma, Total Karma, Karma Pool, bought Power Points.
+- **Left out on purpose:** wounds, the Karma ledger, edited mods, flags, pools in use, linked vehicles and drones, items with no Nullsheen home (listed in a warning).
+- **Does not survive a round trip:** skill `cost` (build points); Reaction and Initiative; the racial `Notes`; the exact Karma spent/burned (Good Karma is
+  exported net, with none spent or burned); Magic type below Full/Adept (Aspected, Sorcerer...) comes back as Full; a plain-gear row's Type, Mount and
+  Concealability and a cyberware row's Type (the importer drops them on the way in); catalogue Edge and Flaw descriptions (the importer re-reads the book's).
+
 ## 304. ✅ 👁 Perception Test button on the character sheet — **requested 2026-11-17** — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #336)**
 
 **Audit 2026-12-02:** Built (ef37d4d2, 5d124afb). Live check left: TESTING §89.
