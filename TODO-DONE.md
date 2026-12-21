@@ -11728,6 +11728,19 @@ mode (10 m); Blind Fire is offered in the ranged window for an invisible target 
 technological sight). TESTING §179. Maintainer questions in the worker's report: does Improved Invisibility fool ultrasound
 (M&M p.18 says no); is Blind Fire the melee rule too.
 
+## 358. ✅ 🏁 Chase tracker: a range-band strip — **the maintainer, 2026-12-07** (0c60b05b)
+
+**Group:** ✨ Features & UI · **Systems:** vehicles, chat-cards
+
+Show a chase visually inside the existing chase tracker (`SR3EVehicleChase.js`), not as tokens on the canvas: one lane per
+vehicle with its token picture, the range band between each pursuer and its quarry, vehicle damage and who holds the lead.
+Display only — it reads what the tracker already holds; the GM still decides every outcome. Before building, check the SR3
+chase rules (Rigger 3 / core vehicle combat) for how range is tracked and quote the page. Feature: own branch, after 0.10.0.
+
+**Built 2026-12-21.** SR3 has no named range bands: distances are metres, set at the start (SR3 p.140 step 1) and recalculated from the new speeds each turn (p.140 step 7; p.142's worked turn); Rigger 3 Revised adds none. The strip (`scripts/data/chase-strip.mjs`, `_buildStrip` in `SR3EVehicleChase.js`) shows one lane per vehicle, metres behind/ahead of the quarry, closing/opening, the ramming reach (distance less than Acceleration, SR3 p.142), a damage bar and 👑 on the front-most vehicle. Tests `tests/chase-strip.test.mjs`, 12 mutants, TESTING §218. **Question for the maintainer:** name bands (e.g. by weapon range category) or keep metres plus the ramming reach?
+
+**Maintainer's rulings, 2026-12-21:** keep metres plus the ramming reach (no named bands); the chase window's own Initiative roll applies Vertigo too (follow-up).
+
 ## 360. ✅ Gunsmithing in play — designer, sheet and FCU (remainder of [#279](#279)) — **filed 2026-12-07** · `67725bcc`
 
 **Group:** ✨ Features & UI · **Systems:** gear, ranged
@@ -12486,4 +12499,5 @@ warning; -1 per Willpower ÷ 2 minutes after unjacking), stores it on the Edge's
 Left to the GM when [#434](#434) wired the Edges and Flaws: Simsense Vertigo's -1 Initiative while using simsense gear (SRComp p.25) and Combat Paralysis's first-Initiative reading (SRComp p.20).
 Both are Initiative rules, so they need a decision on where the modifier enters the Initiative formula (and whether it is offered or applied); read the two entries and the Initiative rules before building.
 
-**Built 2026-12-20, ruled by the maintainer: applied to the roll.** Simsense Vertigo's -1 is part of the Initiative score while the Flaw is Active (`EdgesFlaws.initiativeMod`, shown in the card's breakdown); Combat Paralysis OFFERS the minimum (every die a 1, `EdgesFlaws.paralysisMinimum`) on a combatant's first Initiative roll of a combat (SRComp p.22 — the book page is 22, not 20), taken or declined in a confirm. Character/NPC rolls only: a vehicle's Initiative copied from its rigger does not carry Vertigo. TESTING §214.
+**Built 2026-12-20, ruled by the maintainer: applied to the roll.** Simsense Vertigo's -1 is part of the Initiative score while the Flaw is Active (`EdgesFlaws.initiativeMod`, shown in the card's breakdown); Combat Paralysis OFFERS the minimum (every die a 1, `EdgesFlaws.paralysisMinimum`) on a combatant's first Initiative roll of a combat (SRComp p.22 — the book page is 22, not 20), taken or declined in a confirm. Character/NPC rolls only: TESTING §214.
+**Ruled 2026-12-21: a vehicle's Initiative copied from its rigger DOES carry Vertigo** — both the jumped-in VCR roll and the remote-control (RCD) roll add the rigger's `EdgesFlaws.initiativeMod` and show it in the card's breakdown. Mutants `ef436-vehicle-vcr-drops-vertigo`, `ef436-vehicle-rcd-drops-vertigo`.

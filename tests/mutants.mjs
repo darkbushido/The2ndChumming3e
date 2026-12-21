@@ -74,6 +74,7 @@ const PACKFIX = { module: '../scripts/data/pack-corrections-0-7-0.mjs', klass: '
 const ACTOR = { module: '../scripts/documents/SR3EActor.js', klass: 'SR3EActor' };
 const ITEM  = { module: '../scripts/documents/SR3EItem.js',  klass: 'SR3EItem'  };
 const VARM  = { module: '../scripts/data/vehicle-armor.mjs', klass: 'VehicleArmor' };
+const CHASESTRIP = { module: '../scripts/data/chase-strip.mjs', klass: 'ChaseStrip' };
 const STALL = { module: '../scripts/data/stall-speed.mjs', klass: 'StallSpeed' };
 const MIJI  = { module: '../scripts/SR3EMIJI.js',            klass: 'SR3EMIJI'  };
 const PORTRAITS = { module: '../scripts/data/portraits.mjs', klass: 'Portraits' };
@@ -10977,6 +10978,16 @@ MUTANTS.push(
     impl(a = {}) { return this.paralysisMinimumOriginal({ ...a, first: true }); },
   },
   {
+    id: 'ef436-vehicle-vcr-drops-vertigo', suite: EF434,
+    source: { file: 'scripts/documents/SR3EActor.js', to: "Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam + vertigo.value;\n            const dice = Rigging.vcrInitiativeDice(vcrLevel);\n\n            const rolls", from: "Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam;\n            const dice = Rigging.vcrInitiativeDice(vcrLevel);\n\n            const rolls" },
+    was: 'a vehicle\'s VCR Initiative from a jumped-in rigger dropped the rigger\'s Simsense Vertigo -1',
+  },
+  {
+    id: 'ef436-vehicle-rcd-drops-vertigo', suite: EF434,
+    source: { file: 'scripts/documents/SR3EActor.js', to: "+ (rigger.system.woundMod ?? 0) + vertigo.value;\n            const dice = d.initiativeDice", from: "+ (rigger.system.woundMod ?? 0);\n            const dice = d.initiativeDice" },
+    was: 'a vehicle\'s remote-control Initiative dropped the rigger\'s Simsense Vertigo -1',
+  },
+  {
     id: 'ef436-combat-never-says-first', suite: EF434,
     source: { file: 'scripts/documents/SR3ECombat.js', to: "rollInitiative({ firstOfCombat: c.initiative == null })", from: "rollInitiative()" },
     was: 'the combat never told the roll it was a combatant\'s first, so Combat Paralysis was never offered',
@@ -11204,5 +11215,69 @@ MUTANTS.push(
     id: 'nsexport-race-lowercase', suite: 'nullsheen-export', ...NSEXPORT, method: 'raceName',
     was: 'the metatype was exported lowercase, which the generator\'s race list does not match',
     impl: metatype => String(metatype || 'human'),
+  },
+);
+
+/* ═══ TODO 358 — the chase tracker's range-band strip (SR3 pp.140-142) ═══ */
+MUTANTS.push(
+  {
+    id: 'chase-strip-swaps-ahead-and-behind', suite: 'chase-strip', ...CHASESTRIP, method: 'place',
+    was: 'a pursuer was drawn AHEAD of the quarry (positive distance is behind, p.140 step 7)',
+    impl(distance) { const d = Math.round(Number(distance) || 0); return d > 0 ? { side: 'ahead', metres: d, text: `${d} m ahead` } : d < 0 ? { side: 'behind', metres: -d, text: `${-d} m behind` } : { side: 'alongside', metres: 0, text: 'alongside' }; },
+  },
+  {
+    id: 'chase-strip-ram-reach-inclusive', suite: 'chase-strip', ...CHASESTRIP, method: 'band',
+    was: 'the ramming reach included a distance EQUAL to the Acceleration Rating; the book says LESS than it (p.142)',
+    impl(distance, accel) { const m = Math.abs(Math.round(Number(distance) || 0)); return m === 0 ? 'alongside' : m <= (Number(accel) || 0) ? 'ram' : 'open'; },
+  },
+  {
+    id: 'chase-strip-ram-reach-one-side-only', suite: 'chase-strip', ...CHASESTRIP, method: 'band',
+    was: 'a vehicle AHEAD of the quarry (negative distance) was never in ramming reach',
+    impl(distance, accel) { const d = Math.round(Number(distance) || 0); return d === 0 ? 'alongside' : d > 0 && d < (Number(accel) || 0) ? 'ram' : 'open'; },
+  },
+  {
+    id: 'chase-strip-trend-reversed', suite: 'chase-strip', ...CHASESTRIP, method: 'trend',
+    was: 'a faster pursuer was shown opening the gap and a slower one closing it',
+    impl(p, q) { const rate = Math.round(Number(q) - Number(p)); return { kind: rate > 0 ? 'closing' : rate < 0 ? 'opening' : 'holding', rate: Math.abs(rate) }; },
+  },
+  {
+    id: 'chase-strip-damage-over-body', suite: 'chase-strip', ...CHASESTRIP, method: 'damageFill',
+    was: 'the damage bar filled at Body, not at twice Body where the tracker calls the vehicle destroyed',
+    impl(damage, body) { return Math.min(1, Math.max(0, (Number(damage) || 0) / Math.max(1, Number(body) || 4))); },
+  },
+  {
+    id: 'chase-strip-lead-goes-to-the-rear', suite: 'chase-strip', ...CHASESTRIP, method: 'layout', needsOriginal: 'layoutOriginal',
+    was: 'the lead was given to the rearmost vehicle',
+    impl(rows) { const L = this.layoutOriginal(rows); if (L.leadId) { for (const l of L.lanes) l.lead = false; const last = L.lanes[L.lanes.length - 1]; last.lead = true; L.leadId = last.id; } return L; },
+  },
+  {
+    id: 'chase-strip-tie-still-leads', suite: 'chase-strip', ...CHASESTRIP, method: 'layout', needsOriginal: 'layoutOriginal',
+    was: 'two vehicles side by side at the front still gave the lead to one of them',
+    impl(rows) { const L = this.layoutOriginal(rows); if (L.tiedLead) { L.lanes[0].lead = true; L.leadId = L.lanes[0].id; L.tiedLead = false; } return L; },
+  },
+  {
+    id: 'chase-strip-positions-flipped', suite: 'chase-strip', ...CHASESTRIP, method: 'layout', needsOriginal: 'layoutOriginal',
+    was: 'the strip put the front of the chase on the left and the rear on the right',
+    impl(rows) { const L = this.layoutOriginal(rows); if (L.hasQuarry) for (const l of L.lanes) l.pos = 1 - l.pos; return L; },
+  },
+  {
+    id: 'chase-strip-quarry-keeps-typed-distance', suite: 'chase-strip', ...CHASESTRIP, method: 'distanceOf',
+    was: 'the quarry was laid out at whatever distance was typed in its box, not 0',
+    impl: r => Math.round(Number(r?.distance) || 0),
+  },
+  {
+    id: 'chase-strip-lays-out-without-a-quarry', suite: 'chase-strip', ...CHASESTRIP, method: 'layout', needsOriginal: 'layoutOriginal',
+    was: 'with no quarry the strip still ranked the vehicles as if the first one were the reference',
+    impl(rows) { const r = (rows ?? []).filter(x => x && x.id); return this.layoutOriginal(r.length && !r.some(x => x.isQuarry) ? r.map((x, i) => ({ ...x, isQuarry: i === 0 })) : rows); },
+  },
+  {
+    id: 'chase-strip-distance-edit-not-redrawn', suite: 'chase-strip',
+    source: { file: 'scripts/SR3EVehicleChase.js', to: "p.distance = parseInt(ev.target.value) || 0;\n      this._refreshStrip();", from: "p.distance = parseInt(ev.target.value) || 0;" },
+    was: 'typing a distance left the strip showing the old range until the next full render',
+  },
+  {
+    id: 'chase-strip-not-in-the-window', suite: 'chase-strip',
+    source: { file: 'scripts/SR3EVehicleChase.js', to: '<div class="chase-strip" id="chase-strip">${this._buildStrip()}</div>', from: '' },
+    was: 'the strip was built but never put in the chase window',
   },
 );

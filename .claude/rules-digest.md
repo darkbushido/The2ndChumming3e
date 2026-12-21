@@ -14,7 +14,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` a7e3fbf4b112
-- `initiative-and-vehicles.md` 79e118d30d5c
+- `initiative-and-vehicles.md` b71e81cbed7e
 - `karma-and-economy.md` 11bb65dcd50d
 - `magic.md` 19606e1b82ea
 - `matrix.md` cc8305b88f42
@@ -84,7 +84,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Action economy — the action ledger — TODO 48** — SR3 p.105-108, SR3 p.107, SR3 p.112, CC p.94-96, CC p.94, CC p.96, SR3 p.121, CC p.105, CC p.33, SR3 p.113, SR3 p.282, CC p.34, MM p.36, SR3 p.280 — scripts/data/action-economy.mjs, scripts/SR3EActionLedger.js, ready-weapon.mjs, take-aim.mjs, tools/fill-weapon-hands.mjs, data/two-weapon.mjs, tools/fill-weapon-accessories.mjs, scripts/data/gyro.mjs
 - **GM tools — Rollable Tables sidebar** — SR3 p.119, SR3 p.124-125 — scripts/data/barrier.mjs
 - **Driving Test — runDrivingTest** — SR3 p.134, SR3 p.135, SR3 p.141-146, SR3 p.44, SR3 p.147, SR3 p.141, SR3 p.306, SR3 p.148 — scripts/data/rigging.mjs
-- **Chase quarry & auto-distance  (SR3EVehicleChase.js)** — *(no citation: not audited)* — SR3EVehicleChase.js
+- **Chase quarry & auto-distance  (SR3EVehicleChase.js)** — SR3 p.140, SR3 p.142 — SR3EVehicleChase.js, scripts/data/chase-strip.mjs
 - **💥 Collision — a person, a vehicle or a barrier — TODO 189** — SR3 p.142-148, SR3 p.148, SR3 p.124, SR3 p.143, SR3 p.147, SR3 p.142 — scripts/SR3ECollision.js, scripts/data/collisions.mjs
 - **Off-road — TODO 227 (scripts/data/off-road.mjs)** — SR3 p.130-131 — scripts/data/off-road.mjs
 - **Movement, position and perception — TODO 373** — SR3 p.106-108, SR3 p.172 — data/movement.mjs, data/astral-perception.mjs

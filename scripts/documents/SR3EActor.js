@@ -13253,7 +13253,9 @@ _prepareCharacter(sys, attr) {
             // Simsense jamming on this drone lowers the jacked rigger's initiative (wound-like) —
             // only when jumped into it.
             const jam = jumpedIn ? SR3EActor._vehicleSimsenseMod(this) : 0;
-            const base = Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam;
+            // Simsense Vertigo's -1 travels with the rigger's Initiative to the vehicle (the maintainer, 2026-12-21; SRComp p.25).
+            const vertigo = EdgesFlaws.initiativeMod(EdgesFlaws.rows(rigger.items));
+            const base = Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam + vertigo.value;
             const dice = Rigging.vcrInitiativeDice(vcrLevel);
 
             const rolls    = Array.from({ length: dice }, () => Math.floor(Math.random() * 6) + 1);
@@ -13263,6 +13265,7 @@ _prepareCharacter(sys, attr) {
             const wmPart  = wm !== 0 ? ` + wound (${wm})` : '';
             const vcrPart = ` + VCR ${vcrLevel} (+${2 * vcrLevel})`;
             const jamPart = jam ? ` − Simsense jam (${jam})` : '';
+            const vertPart = vertigo.value ? ` ${vertigo.value} ${vertigo.note}` : '';
             await ChatMessage.create({
               speaker: ChatMessage.getSpeaker({ actor: this }),
               content: `
@@ -13270,7 +13273,7 @@ _prepareCharacter(sys, attr) {
                   <div class="sr-roll-header">⚡ Initiative — ${this.name}
                     <span style="font-size:11px;font-weight:normal;color:var(--sr-accent)"> ${jumpedIn ? 'VCR' : "RCD (captain's chair), VCR"}: ${rigger.name}</span>
                   </div>
-                  <div class="sr-roll-meta">REA base ${reactionBase}${vcrPart}${wmPart}${jamPart} = ${base} base (${rigger.name}) + ${dice}d6</div>
+                  <div class="sr-roll-meta">REA base ${reactionBase}${vcrPart}${wmPart}${jamPart}${vertPart} = ${base} base (${rigger.name}) + ${dice}d6</div>
                   <div class="sr-roll-dice">${diceHtml}</div>
                   <div class="sr-roll-result">Score: <strong>${score}</strong>
                     <span style="font-size:11px;color:var(--sr-muted)">(${base} + ${rolled})</span>
@@ -13284,8 +13287,9 @@ _prepareCharacter(sys, attr) {
             // ⚠ This is RIGGING, so Enhanced Articulation's +1 Reaction does not apply
             // (M&M p.66). Jumped-in VCR above already avoids it by reading reaction.BASE;
             // remote control reads the derived value, so it needs the corrected one.
+            const vertigo = EdgesFlaws.initiativeMod(EdgesFlaws.rows(rigger.items));   // travels with the rigger's Initiative (the maintainer, 2026-12-21; SRComp p.25)
             const base = (d.reactionNoRigDeck ?? d.initiative ?? 0)
-                       + (rigger.system.woundMod ?? 0);
+                       + (rigger.system.woundMod ?? 0) + vertigo.value;
             const dice = d.initiativeDice ?? 1;
 
             const rolls    = Array.from({ length: dice }, () => Math.floor(Math.random() * 6) + 1);
@@ -13302,7 +13306,7 @@ _prepareCharacter(sys, attr) {
                   <div class="sr-roll-header">⚡ Initiative — ${this.name}
                     <span style="font-size:11px;font-weight:normal;color:var(--sr-green)"> RCD: ${rigger.name}</span>
                   </div>
-                  <div class="sr-roll-meta">REA ${reaVal}${wmPart} = ${base} base (${rigger.name}) + ${dice}d6</div>
+                  <div class="sr-roll-meta">REA ${reaVal}${wmPart}${vertigo.value ? ` ${vertigo.value} ${vertigo.note}` : ''} = ${base} base (${rigger.name}) + ${dice}d6</div>
                   <div class="sr-roll-dice">${diceHtml}</div>
                   <div class="sr-roll-result">Score: <strong>${score}</strong>
                     <span style="font-size:11px;color:var(--sr-muted)">(${base} + ${rolled})</span>

@@ -6,6 +6,7 @@ import { openTestFirstWave, openTestExplode, openTestPending, openTestHighest } 
 import { actorFrom } from './data/actor-ref.mjs';
 import { vehicleStat } from './data/vehicle-mods.mjs';
 import { OffRoad } from './data/off-road.mjs';
+import { ChaseStrip } from './data/chase-strip.mjs';
 
 const VEHICLE_TYPES = [
   { key: 'car',          label: 'Car',                        score:   0 },
@@ -172,6 +173,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
     el.querySelector(`#p-${pid}-speed`)?.addEventListener('input', ev => {
       p.speed = (parseFloat(ev.target.value) || 0) / 1.2; // store as km/ct
       this._refreshScores(p);
+      this._refreshStrip();
     });
     // …and once the GM has finished typing it: an aircraft that has dropped below its stall speed (SR3 p.132).
     el.querySelector(`#p-${pid}-speed`)?.addEventListener('change', () => this._checkStall(p));
@@ -187,6 +189,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
     // Distance → just store
     el.querySelector(`#p-${pid}-distance`)?.addEventListener('input', ev => {
       p.distance = parseInt(ev.target.value) || 0;
+      this._refreshStrip();
     });
 
     // Quarry → exclusive reference point; others' distances are relative to it (0 itself).
@@ -316,6 +319,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
           <button id="chase-roll-all-driver" type="button" class="btn-sm">Roll All Driver Points</button>
           <button id="chase-roll-all-init"   type="button" class="btn-sm">Roll All Initiative</button>
         </div>
+        <div class="chase-strip" id="chase-strip">${this._buildStrip()}</div>
         <div class="chase-participants">
           ${this._participants.map(p => this._buildParticipant(p)).join('')}
           <button id="chase-add-vehicle" type="button" class="btn-add" style="margin-top:8px;">+ Add Vehicle</button>
@@ -335,6 +339,56 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
           <button id="chase-end"       type="button" class="btn-sm chase-end-btn">End Chase</button>
         </div>
       </div>`;
+  }
+
+  /**
+   * 🏁 The range-band strip (TODO 358): display only. One lane per vehicle (token picture, name), the quarry as the reference line, the metres
+   * between each pursuer and the quarry, closing/opening, ramming reach (SR3 p.142), damage and who holds the lead. Rules: `data/chase-strip.mjs`.
+   */
+  _buildStrip() {
+    const rows = this._participants.filter(p => p.vehicleActorId).map(p => {
+      const v = actorFrom(p.vehicleActorId);
+      const info = this._vehicleDamageInfo(p.vehicleActorId);
+      return {
+        id: p.id, name: v?.name ?? 'Vehicle', img: v?.prototypeToken?.texture?.src || v?.img || '',
+        isQuarry: !!p.isQuarry, distance: p.distance, speed: p.speed, accel: v ? vehicleStat(v, 'accel') : 0,
+        damage: v?.system?.damage?.value ?? 0, body: v?.system?.attributes?.body?.base ?? 4,
+        condition: info.condition, label: info.label,
+      };
+    });
+    if (!rows.length) return '<div class="chase-strip-empty">Add vehicles to see the chase laid out.</div>';
+    const L = ChaseStrip.layout(rows);
+    const esc = s => foundry.utils.escapeHTML(String(s ?? ''));
+    const note = !L.hasQuarry ? 'No quarry set — tick Quarry on one vehicle to lay the others out against it.'
+      : L.tiedLead ? 'Side by side at the front — nobody holds the lead.' : '';
+    const lanes = L.lanes.map(l => {
+      const x = `calc(var(--chase-strip-pad) + ${l.pos} * (100% - 2 * var(--chase-strip-pad)))`;
+      const q = L.quarry;
+      let gap = '';
+      if (L.hasQuarry && !l.isQuarry && q) {
+        const lo = Math.min(l.pos, q.pos), w = Math.abs(l.pos - q.pos);
+        gap = `<span class="chase-strip-gap chase-strip-gap-${l.band}" style="left:calc(var(--chase-strip-pad) + ${lo} * (100% - 2 * var(--chase-strip-pad)));width:calc(${w} * (100% - 2 * var(--chase-strip-pad)))"></span>`;
+      }
+      const tr = l.trend ? ` · ${l.trend.kind}${l.trend.rate ? ` ${l.trend.rate} m/turn` : ''}` : '';
+      const band = l.band === 'ram' ? ' · in ramming reach' : '';
+      const where = l.isQuarry ? 'Quarry' : l.place.text;
+      const dmg = l.condition === 'none' ? '' : ` · ${esc(l.label)}`;
+      return `<div class="chase-strip-lane${l.lead ? ' chase-strip-lead' : ''}${l.isQuarry ? ' chase-strip-quarry' : ''} chase-strip-dmg-${l.condition}" data-pid="${esc(l.id)}">
+        <div class="chase-strip-name" title="${esc(l.name)}">${l.lead ? '👑 ' : ''}${esc(l.name)}</div>
+        <div class="chase-strip-track">${gap}
+          <img class="chase-strip-token" src="${esc(l.img)}" alt="${esc(l.name)}" style="left:${x}"/>
+        </div>
+        <div class="chase-strip-info"><span>${esc(where)}${tr}${band}${dmg}</span>
+          <span class="chase-strip-dmgbar" title="Vehicle damage"><i style="width:${Math.round(l.damageFill * 100)}%"></i></span></div>
+      </div>`;
+    }).join('');
+    return `${note ? `<div class="chase-strip-note">${esc(note)}</div>` : ''}${lanes}`;
+  }
+
+  /** Redraw just the strip (a typed distance must not re-render the window and steal focus). */
+  _refreshStrip() {
+    const box = this.element?.querySelector('#chase-strip');
+    if (box) box.innerHTML = this._buildStrip();
   }
 
   _buildParticipant(p) {
