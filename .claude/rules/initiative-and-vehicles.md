@@ -192,6 +192,13 @@ relative: **positive = behind, negative = ahead**. `speed` is metres/Combat Turn
 `_nextTurn` each pursuer gets `newDist = oldDist − (pursuerSpeed − quarrySpeed)` and the card reports
 closing/opening. No quarry → the card says distances weren't updated. State is in-memory (`isQuarry`).
 
+**🏁 Range-band strip (TODO 358)** — display only, above the participants in the chase window (`_buildStrip`, `_refreshStrip`; pure
+layout in `scripts/data/chase-strip.mjs`). SR3 has **no named range bands**: the GM sets starting distances in metres (SR3 p.140, Vehicle
+Combat step 1) and recalculates them from the new speeds each turn (SR3 p.140 step 7; the worked turn on SR3 p.142 closes 31 m on 300 m); Rigger 3 Revised adds
+no chase range rules. So the strip shows one lane per vehicle (token picture, metres behind/ahead of the quarry, closing/opening, damage bar), marks
+the **ramming reach** (distance LESS than the vehicle's Acceleration Rating, SR3 p.142) and puts 👑 on the front-most vehicle (none when two share
+the front). No quarry → nothing is relative, no strip layout. It reads the tracker's state and writes nothing.
+
 ### 💥 Collision — a person, a vehicle or a barrier  · *SR3 p.142-148* — TODO 189
 `SR3ECollision.open` (`scripts/SR3ECollision.js`) from the vehicle sheet, the Vehicle Tools HUD menu, the Chase
 Scene (💥 Collision; its Ramming dialog also takes a **pedestrian** target) and the 💥 Crash tool (🧍 Hit a

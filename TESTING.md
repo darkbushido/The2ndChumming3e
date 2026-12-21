@@ -5391,3 +5391,13 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] A **door** set open, or a wall made non-blocking (movement None), is NOT in the list. A wall the 🧱 flow broke (hole made) shows as the two pieces with the lowered rating; a door that fell is gone.
 - [ ] A scene with no walls near the blast: the dialog shows "No walls" and the targets, as before. The sidebar **💥 Chunky Salsa** tool still opens the blank sketch with its ring of actors and no wall rows seeded.
 - [ ] A **defensive** grenade (−1 per half metre) offers only walls within its shorter reach.
+
+## 217. 🏁 The chase tracker's range-band strip (TODO 358 — SR3 pp.140-142; JS and CSS only, **reload all clients**; a vehicle chase window with three vehicles that have token pictures, one with damage)
+
+- [ ] Open 🚗 Vehicle Chase and add a Mach 6-style car, two cruisers. With **no quarry** ticked the strip says to tick one and shows each vehicle in its own lane, centred, with no lead crown.
+- [ ] Tick **Quarry** on the car: its lane gets a solid gold line and 👑; type 120 in one cruiser's Distance and 300 in the other. The strip redraws as you type (no focus loss): the cruisers sit left of the car in the order 120, 300, with a bar between each cruiser and the car and "120 m behind".
+- [ ] Set the cruisers' speed above the car's: "closing N m/turn"; below: "opening"; equal: "holding". Press **Next Turn**: the distances update and so does the strip.
+- [ ] Type a Distance below the cruiser's Acceleration Rating (e.g. 5 with Acceleration 10): its bar turns red and says "in ramming reach"; equal to the Acceleration it does not.
+- [ ] Type a negative Distance (-50): that vehicle jumps to the front, gets the 👑, and reads "50 m ahead". Put another vehicle at -50 too: "Side by side at the front" and no crown.
+- [ ] Damage a vehicle (Light, then Serious): its token ring turns amber then red, the label shows in its row and the small bar fills.
+- [ ] The strip is above the participant cards, scrolls if there are many vehicles, and nothing in it rolls, posts to chat or changes a distance.
