@@ -58,13 +58,14 @@ export async function run(t) {
   const ALLOWED = {
     'scripts/documents/SR3ESpiritSummoning.js': 'a Combatant document\'s actorId field',
     'scripts/documents/SR3EWard.js':            'casterActorId / creatorActorId stored on the ward actor',
+    'scripts/macros/import-sr3-character.js':   'driverActorId — the stored link on a vehicle the importer makes for the new (linked) character',
     'scripts/sheets/SR3EActorSheet.js':         'driverActorId — the stored vehicle-driver link (sr3e.actor.create / sr3e.vehicle.link)',
   };
   const hits = execSync('git grep -nE "[A-Za-z]*[aA]ctorId\\s*:\\s*[A-Za-z_$][A-Za-z0-9_$.?]*\\?*\\.id\\b" -- scripts', {
     cwd: new URL('..', import.meta.url), encoding: 'utf8' }).split('\n').filter(Boolean);
   const stray = hits.filter(h => !ALLOWED[h.split(':')[0]] || !/driverActorId|casterActorId|creatorActorId|'Combatant'/.test(h));
   t.eq('no card payload names an actor by bare id (use actorRef) — only the stored links above', stray, []);
-  t.ok('…and those are few: 7 lines', hits.length <= 7);
+  t.ok('…and those are few: 8 lines', hits.length <= 8);
   // The same bug as an assignment — `options.targetActorId = targetActor.id` in rollWeapon put every unlinked
   // goon's ranged wound on the sidebar NPC and its copies (found by tests/e2e/unlinked-goons.spec.mjs).
   const ASSIGN_OK = [
