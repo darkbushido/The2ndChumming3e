@@ -207,7 +207,7 @@ export const VEHICLE_ART = {
   "Northrup YellowJacket PRC44B": ["heli-light-yellow.svg",8,9],
   "Northrup YellowJacket PRC44F": ["heli-light-grey.svg",8,9],
   "Pontiac Stratocruiser": ["sedan-orange.svg",2,5],
-  "Pratt & Whitney Sundowner": ["ductfan-bone.svg",1.5,1.5],
+  "Pratt & Whitney Sundowner": ["ductfan-graphite.svg",1.5,1.5],
   "Renault-Fiat Eurovan(Camper)": ["van-teal.svg",2,5],
   "Renault-Fiat Eurovan(Cov. Bed)": ["pickup-cover-silver.svg",2,5.5],
   "Renault-Fiat Eurovan(Pickup)": ["pickup-yellow.svg",2,5.5],

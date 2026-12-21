@@ -32,7 +32,7 @@
     },
     "MCT Hachiman": "anthro",
     "Mesametric Kodiak": "tracked-drone",
-    "Pratt & Whitney Sundowner": "ductfan",
+    "Pratt & Whitney Sundowner": { "archetype": "ductfan", "paint": "graphite" },
     "Renraku Arachnoid Mini-drone": "crawler",
     "Saab-Thyssen Bloodhound": "ground",
     "Shiawase Kanmushi Crawler": "crawler",
