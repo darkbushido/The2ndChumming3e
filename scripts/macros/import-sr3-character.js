@@ -4,7 +4,7 @@
 //  Supports: attributes, skills, gear, weapons, armor, ammo, cyberware,
 //            bioware, spells, adept powers, contacts, drugs.
 //  Weapon mods: gas-vent recoil compensation auto-applied; all mods noted.
-//  Edges/flaws appended to actor notes. Vehicles noted but not imported.
+//  Edges/flaws become items. Vehicles and drones become linked actors; the Karma/nuyen log becomes the ledger.
 // ════════════════════════════════════════════════════════════════════════════
 
 // ── Lookup tables ─────────────────────────────────────────────────────────────
@@ -588,13 +588,28 @@ const actorData = {
   },
 };
 
-// Awakened / Adept flags
-if (cj.magical && (a.Magic ?? 0) > 0) {
-  actorData.system.magicTradition = trad;
-  actorData.system.magicType      = 'Full';
-} else if (cj.adept && (a.Magic ?? 0) > 0) {
-  actorData.system.magicType = 'Adept';
+/* Magic Type (TODO 303). Nullsheen names it in `magicalChoice` ("Full Magician" / "Physical Adept" / "Aspected" …) and, for an aspected
+ * magician, in the tradition's name (Shamanist, Conjurer, Elementalist, Sorcerer). The rule is system code (`NullsheenMagic`,
+ * scripts/data/nullsheen-map.mjs) so the exporter reads the same names. ⚠ It used to write the type 'Full', which is no Magic Type here
+ * (SR3E.magicTypes says 'Full Magician'), so a Full Magician's spell points, astral access and donor kind never matched. The fallback
+ * below is the old flag reading, for a world whose helper cannot be read. */
+const _magic = game.sr3e.NullsheenMagic?.fromNullsheen(cj, a.Magic ?? 0) ?? null;
+if (_magic) {
+  actorData.system.magicType      = _magic.magicType;
+  actorData.system.magicTradition = _magic.magicTradition;
+  if (_magic.magicTotem)   actorData.system.magicTotem   = _magic.magicTotem;
+  if (_magic.magicElement) actorData.system.magicElement = _magic.magicElement;
+} else if (!game.sr3e.NullsheenMagic) {
+  if (cj.magical && (a.Magic ?? 0) > 0) {
+    actorData.system.magicTradition = trad;
+    actorData.system.magicType      = 'Full Magician';
+  } else if (cj.adept && (a.Magic ?? 0) > 0) {
+    actorData.system.magicType = 'Adept';
+  }
 }
+// The Karma / nuyen log → the ledger (TODO 303): an addKarma is a Total Karma line, an addNuyen a Nuyen line.
+const _ledger = game.sr3e.NullsheenLog?.toLedger(cj.log, { total: _totalKarma, nuyen }) ?? [];
+if (_ledger.length) actorData.system.ledger = _ledger;
 
 // ── Create actor ──────────────────────────────────────────────────────────────
 
@@ -704,14 +719,17 @@ function _vehicleActorData(v, isDrone) {
   const [cargo, load]           = _pair('Cargo/Load');
 
   const seatStr = _str(v.Seating ?? v.seating);
-  // If seating string ends in 'm' it's a motorcycle seat
-  const vehicleType = isDrone ? 'drone' : (/m$/i.test(seatStr.trim()) ? 'bike' : 'car');
+  // The generator's `Category` names the type (TODO 303); without one, a seating string ending in 'm' is a motorcycle seat.
+  const vehicleType = game.sr3e.NullsheenVehicles?.typeOf(v, isDrone)
+    ?? (isDrone ? 'drone' : (/m$/i.test(seatStr.trim()) ? 'bike' : 'car'));
 
   return {
     name: _str(v.name ?? v.Name),
     type: 'vehicle',
     system: {
       vehicleType,
+      // Driven by the imported character (the link lives on the vehicle), so a round trip through the exporter finds it again.
+      driverActorId: actor.id ?? '',
       seating:      parseInt(seatStr) || 0,
       cost:         _int(v['$Cost'] ?? v.Cost),
       streetIndex:  _num(v['Street Index']),
@@ -761,6 +779,8 @@ ui.notifications.info(
   (_efImport ? ` · ${_efImport.edges} edges · ${_efImport.flaws} flaws` : '') +
   (vehicleCount ? ` · ${vehicleCount} vehicles/drones` : '')
 );
+
+for (const w of _magic?.warnings ?? []) ui.notifications.warn(`"${actor.name}": ${w}`);
 
 /* Edges and Flaws that are not in the Companion list were made as custom ones — say which, so the GM can check them. */
 for (const w of _efImport?.warnings ?? []) ui.notifications.warn(`"${actor.name}": ${w}`);

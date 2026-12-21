@@ -50,6 +50,9 @@ const NATURESPIRITS = { module: '../scripts/data/nature-spirits.mjs', klass: 'Na
 const INSECTSPIRITS = { module: '../scripts/data/insect-spirits.mjs', klass: 'InsectSpirits' };
 const INSECTHIVE = { module: '../scripts/data/insect-hive.mjs', klass: 'InsectHive' };
 const NSEXPORT = { module: '../scripts/data/nullsheen-export.mjs', klass: 'NullsheenExport' };
+const NSMAGIC = { module: '../scripts/data/nullsheen-map.mjs', klass: 'NullsheenMagic' };
+const NSVEH = { module: '../scripts/data/nullsheen-map.mjs', klass: 'NullsheenVehicles' };
+const NSLOG = { module: '../scripts/data/nullsheen-map.mjs', klass: 'NullsheenLog' };
 const RECSHEET = { module: '../scripts/data/record-sheet.mjs', klass: 'RecordSheet' };
 const BLOODSPIRITS = { module: '../scripts/data/blood-spirits.mjs', klass: 'BloodSpirits' };
 const ARMORART = { module: '../scripts/data/armor-art.mjs', klass: 'ArmorArt' };
@@ -11204,5 +11207,89 @@ MUTANTS.push(
     id: 'nsexport-race-lowercase', suite: 'nullsheen-export', ...NSEXPORT, method: 'raceName',
     was: 'the metatype was exported lowercase, which the generator\'s race list does not match',
     impl: metatype => String(metatype || 'human'),
+  },
+);
+
+/* 📤 Nullsheen magic types, vehicles and the Karma log · TODO 303 rulings, 2026-12-21. `needsOriginal` keeps the real rule reachable as `this._orig`. */
+MUTANTS.push(
+  {
+    id: 'nsmagic-aspected-flattened', suite: 'nullsheen-export', ...NSMAGIC, method: 'toNullsheen', needsOriginal: '_orig',
+    was: 'an aspected magician (Conjurer, Sorcerer, Elementalist, Shamanist) was exported as a Full Magician, so it came back Full',
+    impl(sys) { const r = this._orig(sys); return r.magicalChoice === 'Aspected' ? { ...r, magicalChoice: 'Full Magician', magicalTradition: false } : r; },
+  },
+  {
+    id: 'nsmagic-adept-as-full', suite: 'nullsheen-export', ...NSMAGIC, method: 'toNullsheen', needsOriginal: '_orig',
+    was: 'an Adept was exported as a Full Magician (the generator\'s own magical flag is true for an adept too)',
+    impl(sys) { const r = this._orig(sys); return r.magicalChoice === 'Physical Adept' ? { ...r, magical: true, adept: false, magicalChoice: 'Full Magician' } : r; },
+  },
+  {
+    id: 'nsmagic-import-ignores-choice', suite: 'nullsheen-export', ...NSMAGIC, method: 'fromNullsheen', needsOriginal: '_orig',
+    was: 'the importer read only the magical / adept flags, so the generator\'s Physical Adept and every Aspected type came in as a Full Magician',
+    impl(cj, magic) { return this._orig({ ...cj, magicalChoice: '' }, magic) ?? { magicType: '', magicTradition: '', magicTotem: '', magicElement: '', warnings: [] }; },
+  },
+  {
+    id: 'nsmagic-import-writes-full', suite: 'nullsheen-export', ...NSMAGIC, method: 'fromNullsheen', needsOriginal: '_orig',
+    was: 'the importer wrote Magic Type "Full", which is no Magic Type here, so spell points, astral access and donor kind never matched',
+    impl(cj, magic) { const r = this._orig(cj, magic); return r?.magicType === 'Full Magician' ? { ...r, magicType: 'Full' } : r; },
+  },
+  {
+    id: 'nsmagic-element-dropped', suite: 'nullsheen-export', ...NSMAGIC, method: 'fromNullsheen', needsOriginal: '_orig',
+    was: 'an Elementalist\'s element was not read back',
+    impl(cj, magic) { const r = this._orig(cj, magic); return r ? { ...r, magicElement: '' } : r; },
+  },
+  {
+    id: 'nsmagic-totem-dropped', suite: 'nullsheen-export', ...NSMAGIC, method: 'fromNullsheen', needsOriginal: '_orig',
+    was: 'a shaman\'s totem was not read back',
+    impl(cj, magic) { const r = this._orig(cj, magic); return r ? { ...r, magicTotem: '' } : r; },
+  },
+  {
+    id: 'nsmagic-tradition-unmapped', suite: 'nullsheen-export', ...NSMAGIC, method: 'traditionIn',
+    was: 'the generator\'s tradition names (Mage, Shaman) were stored as written, so the Tradition select showed nothing',
+    impl: name => String(name ?? '').trim(),
+  },
+  {
+    id: 'nsvehicle-category-ignored', suite: 'nullsheen-export', ...NSVEH, method: 'typeOf',
+    was: 'a vehicle\'s Category was ignored, so a boat, truck or aircraft came in as a car',
+    impl: (row, isDrone) => (isDrone ? 'drone' : /m$/i.test(String(row?.Seating ?? '')) ? 'bike' : 'car'),
+  },
+  {
+    id: 'nsvehicle-link-ignored', suite: 'nullsheen-export', ...NSVEH, method: 'linked',
+    was: 'every world vehicle was exported with the character, not only the ones they drive',
+    impl: actors => [...(actors ?? [])].filter(a => a?.type === 'vehicle'),
+  },
+  {
+    id: 'nslog-carried-over-dropped', suite: 'nullsheen-export', ...NSLOG, method: 'fromLedger', needsOriginal: '_orig',
+    was: 'a ledger short of Total Karma exported without the balancing entry, so Total Karma came back too small',
+    impl(l, o) { const r = this._orig(l, o); return { ...r, log: r.log.filter(e => e.Notes !== 'Carried over from Foundry (before this log)') }; },
+  },
+  {
+    id: 'nslog-order-grouped', suite: 'nullsheen-export', ...NSLOG, method: 'fromLedger', needsOriginal: '_orig',
+    was: 'the log listed every Karma award before every nuyen one, so the history read out of order',
+    impl(l, o) { const r = this._orig(l, o); return { ...r, log: [...r.log].sort((a, b) => a.Type.localeCompare(b.Type)) }; },
+  },
+  {
+    id: 'nslog-purse-all-cash', suite: 'nullsheen-export', ...NSLOG, method: 'fromLedger', needsOriginal: '_orig',
+    was: 'the whole purse went out as `cash` beside a log that already counted part of it, so the generator\'s own sum disagreed',
+    impl(l, o) { const r = this._orig(l, o); return { ...r, money: { chargenCash: 0, cashSpent: 0, cash: Math.max(0, Math.trunc(o.nuyen)) } }; },
+  },
+  {
+    id: 'nslog-ledger-from-zero', suite: 'nullsheen-export', ...NSLOG, method: 'toLedger', needsOriginal: '_orig',
+    was: 'imported ledger lines started every running figure at 0, so the last line did not land on the character\'s totals',
+    impl(l, e, o) { return this._orig(l, e, o).map(x => ({ ...x, from: 0, to: x.delta })); },
+  },
+  {
+    id: 'nsexport-drone-with-category', suite: 'nullsheen-export', ...NSEXPORT, method: 'vehicleRow', needsOriginal: '_orig',
+    was: 'a drone row carried a vehicle Category',
+    impl(a) { return { ...this._orig(a), Category: 'Other' }; },
+  },
+  {
+    id: 'nsexport-bike-seat-without-m', suite: 'nullsheen-export', ...NSEXPORT, method: 'vehicleRow', needsOriginal: '_orig',
+    was: 'a motorcycle\'s seating lost its trailing m, the generator\'s own marker',
+    impl(a) { const r = this._orig(a); return { ...r, Seating: String(r.Seating).replace(/m$/, '') }; },
+  },
+  {
+    id: 'nsexport-vehicles-dropped', suite: 'nullsheen-export', ...NSEXPORT, method: 'build', needsOriginal: '_orig',
+    was: 'linked vehicles and drones were left out of the export',
+    impl(actor, o) { return this._orig(actor, { ...o, vehicles: [] }); },
   },
 );

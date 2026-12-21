@@ -7,8 +7,9 @@
  *
  * What is carried is what Nullsheen has a home for: attributes (as the allocation plus the racial part, SR3 p.56),
  * skills, gear, weapons, armour, ammunition, drugs, cyberware, bioware, spells, adept powers, contacts, Edges and
- * Flaws, nuyen and Karma totals. Foundry-only state (wounds, the Karma ledger, edited mods, flags, pools in use,
- * vehicles as actors) is deliberately left out.
+ * Flaws, nuyen and Karma totals, the Magic Type (every one the system has) and — rulings of 2026-12-21 — the actor's linked
+ * vehicles and drones and its Total Karma / nuyen ledger as the generator's `log`. Foundry-only state (wounds, Good Karma and Pool
+ * ledger lines, edited mods, flags, pools in use, a vehicle's own gear and damage) is deliberately left out.
  *
  * ⚠ Warn, never refuse: an item type with no Nullsheen home is listed in `skipped`, not an error.
  *
@@ -16,6 +17,7 @@
  * need no Foundry.
  */
 import { ALIASES } from './nullsheen-edges.mjs';
+import { NullsheenMagic, NullsheenVehicles, NullsheenLog } from './nullsheen-map.mjs';
 
 /** Our attribute key → Nullsheen's three-letter code (the importer's `ATTR_MAP`, inverted). */
 export const ATTR_CODES = Object.freeze({
@@ -106,26 +108,27 @@ export const NullsheenExport = {
     return { attributes: allocation, raceBonuses };
   },
 
-  /** Karma and nuyen. Good Karma comes across as earned-with-nothing-spent, so the importer's own sum returns it. */
-  money(system) {
+  /**
+   * Karma and nuyen. Good Karma comes across as earned-with-nothing-spent, so the importer's own sum returns it. The ledger's Total Karma and
+   * Nuyen lines are the generator's `log` (`NullsheenLog.fromLedger`); the purse is split so the generator's own sum (`cash`) matches them.
+   */
+  money(system, { now } = {}) {
     const total = Math.max(0, int(system?.totalKarma));
+    const { log, money } = NullsheenLog.fromLedger(system?.ledger, { totalKarma: total, nuyen: Math.max(0, int(system?.nuyen)), now });
     return {
-      chargenCash: 0, cashSpent: 0, cash: Math.max(0, int(system?.nuyen)),
+      ...money,
       karma: int(system?.karma), karmaSpent: 0,
       karmaPool: Math.max(0, int(system?.karmaPool, 1)), karmaPoolBurned: 0,
       purchasedPowerPoints: Math.max(0, int(system?.powerPointsBought)),
-      // The importer sums the awards in `log` to Total Karma; one entry carries the whole total.
-      log: [{ Type: 'addKarma', Amount: String(total) }],
+      log,
     };
   },
 
-  /** The magic block: Full → `magical`, Adept → `adept`. The tradition rides in `magicalTradition`. */
-  magic(system) {
-    const type = str(system?.magicType).trim();
-    const adept = type === 'Adept';
-    const magical = !!type && type !== 'None' && !adept;
-    return { magical, adept, magicalTradition: magical && str(system?.magicTradition).trim() ? str(system.magicTradition) : false };
-  },
+  /**
+   * The magic block (`NullsheenMagic.toNullsheen`): `magical` for every awakened type but the adept, `adept` for the adept, the
+   * generator's `magicalChoice` for the type, the tradition (or aspected type) as an object, and the totem.
+   */
+  magic(system) { return NullsheenMagic.toNullsheen(system); },
 
   /** A skill item → the generator's `{ name, rating, attribute, specialization, type, cost }`. */
   skill(item) {
@@ -297,6 +300,32 @@ export const NullsheenExport = {
     return { kind: points < 0 ? 'flaw' : 'edge', entry };
   },
 
+  /**
+   * A vehicle or drone actor → the generator's vehicle row, the inverse of the importer's `_vehicleActorData`: the slash pairs
+   * (`Handling` = handling/off-road, `Speed/Accel`, `Body/Armor`, `Sig/Autonav`, `Pilot/Sensor`, `Cargo/Load`), Seating (a bike's ends in
+   * `m`), cost, Street Index, Availability, Book.Page, Notes, and the `Category` that names the type (a drone has none).
+   */
+  vehicleRow(actor) {
+    const s = actor?.system ?? {};
+    const a = s.attributes ?? {};
+    const v = k => int(a[k]?.base ?? a[k]?.value);
+    const type = str(s.vehicleType) || 'car';
+    const seats = Math.max(0, int(s.seating));
+    const row = {
+      name: str(actor?.name),
+      ...(type === 'drone' ? {} : { Category: NullsheenVehicles.categoryOf(type) }),
+      Handling: `${v('handling')}/${v('handlingOffRoad')}`,
+      'Speed/Accel': `${v('speed')}/${v('accel')}`, 'Body/Armor': `${v('body')}/${v('armor')}`,
+      'Sig/Autonav': `${v('sig')}/${v('autonav')}`, 'Pilot/Sensor': `${v('pilot')}/${v('sensor')}`,
+      'Cargo/Load': `${v('cargo')}/${v('load')}`,
+      Seating: seats ? `${seats}${type === 'bike' ? 'm' : ''}` : '-',
+      $Cost: String(int(s.cost)), Availability: str(s.availability), 'Street Index': txt(s.streetIndex), 'Book.Page': str(s.bookPage),
+    };
+    const notes = NullsheenExport.unwrap(s.notes);
+    if (notes) row.Notes = notes;
+    return row;
+  },
+
   /** `Troll Hunter` → `Troll_Hunter.json`; characters the file system refuses are replaced. */
   fileName(name) {
     const base = str(name).replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_').replace(/\s+/g, ' ').trim().replace(/^\.+/, '');
@@ -307,7 +336,7 @@ export const NullsheenExport = {
    * The whole export. Returns `{ json, skipped }`: `json` is the Nullsheen object; `skipped` lists items of a type
    * Nullsheen has no home for (`[{ name, type }]`), so the sheet can say so.
    */
-  build(actor, { table } = {}) {
+  build(actor, { table, vehicles = [], now } = {}) {
     const system = actor?.system ?? {};
     const items = [...(actor?.items?.contents ?? actor?.items ?? [])];
     const { attributes, raceBonuses } = NullsheenExport.attributes(system, table);
@@ -320,12 +349,18 @@ export const NullsheenExport = {
       description: NullsheenExport.unwrap(system.biography),
       notes: NullsheenExport.unwrap(system.notes),
       attributes, raceBonuses,
-      ...NullsheenExport.money(system),
+      ...NullsheenExport.money(system, { now }),
       ...NullsheenExport.magic(system),
       skills: [], gear: [], weapons: [], cyberware: [], bioware: [], spells: [], powers: [],
       contacts: [], edges: [], flaws: [], vehicles: [], drones: [],
     };
     const skipped = [];
+    // Linked vehicles and drones (the sheet passes `NullsheenVehicles.linked(game.actors, actor)`). Their own gear, mods, damage and
+    // electronic-warfare state have no home in the generator's vehicle row, so each is listed.
+    for (const veh of vehicles) {
+      (veh?.system?.vehicleType === 'drone' ? out.drones : out.vehicles).push(NullsheenExport.vehicleRow(veh));
+      for (const it of [...(veh?.items?.contents ?? veh?.items ?? [])]) skipped.push({ name: `${veh.name}: ${it.name}`, type: it.type });
+    }
     for (const it of items) {
       switch (it.type) {
         case 'skill': out.skills.push(NullsheenExport.skill(it)); break;

@@ -15,7 +15,8 @@ const { SR3EActor } = await import('../scripts/documents/SR3EActor.js');
 const { AmmoStock } = await import('../scripts/data/ammo-stock.mjs');
 const { NullsheenEdges } = await import('../scripts/data/nullsheen-edges.mjs');
 const { NullsheenExport } = await import('../scripts/data/nullsheen-export.mjs');
-globalThis.game.sr3e = { ...(globalThis.game.sr3e ?? {}), SR3E, SR3EActor, AmmoStock, NullsheenEdges };
+const { NullsheenMagic, NullsheenVehicles, NullsheenLog } = await import('../scripts/data/nullsheen-map.mjs');
+globalThis.game.sr3e = { ...(globalThis.game.sr3e ?? {}), SR3E, SR3EActor, AmmoStock, NullsheenEdges, NullsheenMagic, NullsheenVehicles, NullsheenLog };
 globalThis.game.user = { isGM: true };
 
 export const name = 'nullsheen-export';
@@ -23,9 +24,9 @@ export const name = 'nullsheen-export';
 async function runImport(exportJson) {
   const text = JSON.stringify(exportJson);
   globalThis.ui = { notifications: { info() {}, warn() {}, error() {} } };
-  let created = null; const embedded = [];
+  let created = null; const embedded = []; const vehicles = [];
   globalThis.Actor = { create: async data => {
-    if (data.type !== 'character') return { id: 'veh' };
+    if (data.type !== 'character') { vehicles.push(data); return { id: 'veh' }; }
     created = data;
     return { id: 'A1', name: data.name, items: [],
       createEmbeddedDocuments: async (_t, docs) => { embedded.push(...docs); return docs.map((d, i) => ({ ...d, id: `i${i}` })); },
@@ -37,7 +38,7 @@ async function runImport(exportJson) {
   const src = readFileSync(new URL('../scripts/macros/import-sr3-character.js', import.meta.url), 'utf8');
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
   await new AsyncFunction(src)();
-  return { created, embedded };
+  return { created, embedded, vehicles };
 }
 
 /** What a created character would look like to the exporter: `{ name, system, items }`. */
@@ -69,6 +70,7 @@ export async function run(t) {
     const first = await runImport(src);
     const { json, skipped } = NullsheenExport.build(asActor(first));
     const second = await runImport(JSON.parse(JSON.stringify(json)));
+    t.eq(`${label}: the ledger comes back the same`, second.created.system.ledger, first.created.system.ledger);
     t.eq(`${label}: the character comes back the same`, second.created, first.created);
     t.eq(`${label}: every item comes back the same`, sortItems(second.embedded), sortItems(first.embedded));
     t.eq(`${label}: nothing is skipped`, skipped, []);
@@ -98,10 +100,13 @@ export async function run(t) {
   const fr = await runImport(full);
   const fx = NullsheenExport.build(asActor(fr)).json;
   t.eq('elf allocation = base − racial (Q 5−1... Quickness 5, Charisma 7−2=5)', [fx.attributes.Quickness, fx.attributes.Charisma, fx.attributes.Magic], [4, 5, 6]);
-  t.is('Karma: Total Karma rides one addKarma award', fx.log[0]?.Amount, '34');
+  t.eq('Karma: the generator\'s log goes back as the same entries', fx.log.map(l => [l.Type, l.Amount]), [['addKarma', '20'], ['addNuyen', '500'], ['addKarma', '14']]);
+  t.eq('…and imports as ledger lines that end on the totals', fr.created.system.ledger.map(e => [e.kind, e.delta, e.from, e.to]), [['total', 20, 0, 20], ['nuyen', 500, 3250, 3750], ['total', 14, 20, 34]]);
+  t.eq('…the purse is split so the generator\'s own sum (cash) is the log', [fx.chargenCash, fx.cashSpent, fx.cash], [3250, 0, 500]);
   t.eq('Karma: Good Karma, pool and nothing spent or burned', [fx.karma, fx.karmaSpent, fx.karmaPool, fx.karmaPoolBurned], [25, 0, 3, 0]);
-  t.is('nuyen is `cash` with no chargen cash left', `${fx.chargenCash}/${fx.cashSpent}/${fx.cash}`, `0/0/${fr.created.system.nuyen}`);
-  t.eq('magic: a Full magician with a tradition', [fx.magical, fx.adept, fx.magicalTradition], [true, false, 'Hermetic']);
+  t.is('nuyen: the log\'s earnings are `cash`, the rest of the purse is chargenCash', `${fx.chargenCash}/${fx.cashSpent}/${fx.cash}`, `${fr.created.system.nuyen - 500}/0/500`);
+  t.eq('magic: a Full magician — choice, and the tradition as the generator names it', [fx.magical, fx.adept, fx.magicalChoice, fx.magicalTradition], [true, false, 'Full Magician', { name: 'Mage' }]);
+  t.is('…imported as the Magic Type the system knows (not "Full")', fr.created.system.magicType, 'Full Magician');
   t.eq('bought Power Points', fx.purchasedPowerPoints, 1);
   const sp = Object.fromEntries(fx.spells.map(s => [s.Name, s]));
   t.eq('a spell: Class / Type / Duration go back to codes, Force to Rating', [sp.Stunbolt.Class, sp.Stunbolt.Type, sp.Stunbolt.Duration, sp.Stunbolt.Rating], ['C', 'M', 'I', 4]);
@@ -132,6 +137,100 @@ export async function run(t) {
   t.eq('Flaws: negative points, whatever sign Nullsheen wrote', fx.flaws.map(f => f.cost), [-4, -5, -2, -3]);
   t.is('an Aptitude carries its skill as the target', fx.edges.find(e => e.id === 'aptitude').target, 'Pistols');
 
+  /* ── Magic Types, both ways (rulings 2026-12-21) ──────────────────────────────────────────── */
+  const asNs = (sys) => ({ magicType: '', magicTradition: '', magicTotem: '', magicElement: '', ...sys });
+  const back = (nsJson) => NullsheenMagic.fromNullsheen(nsJson, 4);
+  for (const [type, tradition, extra] of [
+    ['Full Magician', 'Hermetic', {}], ['Full Magician', 'Shamanic', { magicTotem: 'Bear' }],
+    ['Adept', '', {}],
+    ['Shamanist', 'Shamanic', { magicTotem: 'Wolf' }], ['Elementalist', 'Hermetic', { magicElement: 'Fire' }],
+    ['Sorcerer', 'Hermetic', {}], ['Sorcerer', 'Shamanic', {}], ['Conjurer', 'Hermetic', {}], ['Conjurer', 'Shamanic', {}],
+  ]) {
+    const sys = asNs({ magicType: type, magicTradition: tradition, ...extra });
+    const ns = NullsheenMagic.toNullsheen(sys);
+    const r = back(JSON.parse(JSON.stringify(ns)));
+    t.eq(`magic round trip: ${type}${tradition ? ` / ${tradition}` : ''}${extra.magicTotem ? ' + totem' : ''}${extra.magicElement ? ' + element' : ''}`,
+      [r.magicType, r.magicTradition, r.magicTotem, r.magicElement],
+      [sys.magicType, sys.magicTradition, sys.magicTotem, sys.magicElement]);
+  }
+  t.eq('Aspected is the generator\'s choice, the type its tradition name', (n => [n.magicalChoice, n.magicalTradition.name, n.magical, n.adept])(NullsheenMagic.toNullsheen(asNs({ magicType: 'Conjurer', magicTradition: 'Hermetic' }))), ['Aspected', 'Conjurer', true, false]);
+  t.eq('a Physical Adept: choice, flag', (n => [n.magicalChoice, n.adept, n.magical])(NullsheenMagic.toNullsheen(asNs({ magicType: 'Adept' }))), ['Physical Adept', true, false]);
+  t.eq('a mundane exports no magic', NullsheenMagic.toNullsheen(asNs({})).magicalChoice, 'None');
+  t.eq('the generator\'s own Physical Adept (magical: true) is an Adept, not a Full Magician', back({ magical: true, magicalChoice: 'Physical Adept', magicalTradition: false }).magicType, 'Adept');
+  t.eq('Magic-Mage-Priority names: Human Shamanist / Metahuman Sorcerer / Human Full Magician',
+    ['Human Shamanist', 'Metahuman Sorcerer', 'Metahuman Full Magician'].map(c => back({ magical: true, magicalChoice: c, magicalTradition: { name: 'Mage' } }).magicType), ['Shamanist', 'Sorcerer', 'Full Magician']);
+  t.eq('Mage is Hermetic, Shaman is Shamanic', [NullsheenMagic.traditionIn('Mage'), NullsheenMagic.traditionIn('Shaman'), NullsheenMagic.traditionIn('Psionicist')], ['Hermetic', 'Shamanic', 'Psionicist']);
+  const wu = back({ magical: true, magicalChoice: 'Aspected', magicalTradition: { name: 'WuFa' } });
+  t.eq('Wu Fa has no type here: an Elementalist, with a warning', [wu.magicType, wu.warnings.length], ['Elementalist', 1]);
+  t.is('an aspected magician with an unknown tradition is left blank, with a warning', (r => `${r.magicType}|${r.warnings.length}`)(back({ magicalChoice: 'Aspected', magicalTradition: false })), '|1');
+  t.is('Magic 0 imports no type', NullsheenMagic.fromNullsheen({ magical: true, magicalChoice: 'Full Magician' }, 0), null);
+  t.is('an old export with only the flags still reads (magical → Full Magician, adept → Adept)', `${back({ magical: true }).magicType}/${back({ adept: true }).magicType}`, 'Full Magician/Adept');
+  t.is('the old importer\'s "Full" exports as a Full Magician', NullsheenMagic.toNullsheen(asNs({ magicType: 'Full' })).magicalChoice, 'Full Magician');
+
+  /* ── Aspected characters through the REAL importer ─────────────────────────────────────── */
+  for (const [type, trad, el] of [['Shamanist', 'Shamanic', ''], ['Elementalist', 'Hermetic', 'Water'], ['Sorcerer', 'Shamanic', ''], ['Conjurer', 'Hermetic', '']]) {
+    const src = { ...JSON.parse(JSON.stringify(full)), adept: false, magical: true, ...NullsheenMagic.toNullsheen(asNs({ magicType: type, magicTradition: trad, magicElement: el })) };
+    const one = await runImport(src);
+    const out = NullsheenExport.build(asActor(one)).json;
+    const two = await runImport(JSON.parse(JSON.stringify(out)));
+    t.eq(`${type} through the importer and back`, [one.created.system.magicType, one.created.system.magicTradition, one.created.system.magicElement ?? ''], [type, trad, el]);
+    t.eq(`${type}: import → export → import is unchanged`, two.created, one.created);
+  }
+
+  /* ── Linked vehicles and drones ──────────────────────────────────────────────────────────── */
+  const withVeh = JSON.parse(JSON.stringify(full));
+  withVeh.vehicles = [
+    { name: 'Dodge Scoot', Category: 'Motorcycles', Handling: '3/4', 'Speed/Accel': '60/3', 'Body/Armor': '2/0', 'Sig/Autonav': '5/0', 'Pilot/Sensor': '-/0', 'Cargo/Load': '1/10', Seating: '1m', $Cost: '5900', Availability: '2/24hrs', 'Street Index': '.50', Notes: 'Gridlink', 'Book.Page': 'sr2.308' },
+    { name: 'Sendako Marlin', Category: 'Boats', Handling: '3', 'Speed/Accel': '30/3', 'Body/Armor': '3/0', 'Sig/Autonav': '6/0', 'Pilot/Sensor': '-/1', 'Cargo/Load': '12/150', Seating: '2+1b', $Cost: '18750', Availability: '2/24hrs', 'Street Index': '1', 'Book.Page': 'sr2.309' },
+    { name: 'Ford-Canada Bison', Category: 'Off-Road & Utility', Handling: '4/3', 'Speed/Accel': '135/6', 'Body/Armor': '4/4', 'Sig/Autonav': '2/3', 'Pilot/Sensor': '-/1', 'Cargo/Load': '67/1918', Seating: '2+5b', $Cost: '145000', Availability: '8/8days', 'Street Index': '1', 'Book.Page': 'sr2.310' },
+  ];
+  withVeh.drones = [{ name: 'MCT-Nissan Roto-Drone', Handling: '4', 'Speed/Accel': '70/6', 'Body/Armor': '2/0', 'Sig/Autonav': '4/0', 'Pilot/Sensor': '1/1', 'Cargo/Load': '4/150', Seating: '-', $Cost: '10500', Availability: '2/24hrs', 'Street Index': '1', Notes: 'Rigger Adaptation', 'Book.Page': 'sr2.312' }];
+  const v1 = await runImport(withVeh);
+  t.eq('the importer reads the Category as the type, and links each to the character', v1.vehicles.map(v => [v.system.vehicleType, v.system.driverActorId]), [['bike', 'A1'], ['boat', 'A1'], ['car', 'A1'], ['drone', 'A1']]);
+  const asVeh = d => ({ name: d.name, type: 'vehicle', system: d.system, items: [] });
+  const ex = NullsheenExport.build(asActor(v1), { vehicles: v1.vehicles.map(asVeh) });
+  t.eq('exported: three vehicles, one drone', [ex.json.vehicles.length, ex.json.drones.length], [3, 1]);
+  const v2 = await runImport(JSON.parse(JSON.stringify(ex.json)));
+  t.eq('vehicles and the drone come back the same', v2.vehicles, v1.vehicles);
+  t.eq('a bike\'s seating ends in m; a drone has no Category', [ex.json.vehicles[0]?.Seating, 'Category' in (ex.json.drones[0] ?? {})], ['1m', false]);
+  for (const type of ['car', 'bike', 'truck', 'van', 'boat', 'hovercraft', 'aircraft', 'other']) {
+    t.is(`vehicle type ${type} survives the Category`, NullsheenVehicles.typeOf({ Category: NullsheenVehicles.categoryOf(type) }, false), type);
+  }
+  t.eq('only the vehicles this character drives are exported', NullsheenVehicles.linked([{ id: 'v1', type: 'vehicle', system: { driverActorId: 'A1' } }, { id: 'v2', type: 'vehicle', system: { driverActorId: 'B' } }, { id: 'c', type: 'character', system: { driverActorId: 'A1' } }], { id: 'A1' }).map(a => a.id), ['v1']);
+  t.eq('a template vehicle is left out', NullsheenVehicles.linked([{ id: 'v1', type: 'vehicle', system: { driverActorId: 'A1' } }], { id: 'A1' }, () => false), []);
+  t.eq('a vehicle\'s own items are listed as not exported', NullsheenExport.build({ name: 'X', system: {}, items: [] }, { vehicles: [{ name: 'Bulldog', system: { vehicleType: 'van' }, items: [{ name: 'Minigun', type: 'firearm' }] }] }).skipped, [{ name: 'Bulldog: Minigun', type: 'firearm' }]);
+
+  /* ── The Karma / nuyen log ───────────────────────────────────────────────────────────────── */
+  const led = [
+    { when: 1000, kind: 'total', delta: 10, from: 0, to: 10, reason: 'Run 1', by: 'GM' },
+    { when: 1500, kind: 'karma', delta: 8, from: 0, to: 8, reason: 'Run 1', by: 'GM' },
+    { when: 2000, kind: 'nuyen', delta: 4000, from: 0, to: 4000, reason: 'Pay', by: 'GM' },
+    { when: 3000, kind: 'nuyen', delta: -1500, from: 4000, to: 2500, reason: 'Armour', by: 'Ann' },
+    { when: 4000, kind: 'total', delta: -2, from: 10, to: 8, reason: 'GM fix', by: 'GM' },
+  ];
+  const lg = NullsheenLog.fromLedger(led, { totalKarma: 20, nuyen: 3000 });
+  t.eq('log: Total Karma and Nuyen lines become addKarma / addNuyen with Date, Amount (a string) and Notes',
+    lg.log, [{ Type: 'addKarma', Date: 1000, Amount: '12', Notes: NullsheenLog.CARRIED_OVER }, { Type: 'addKarma', Date: 1000, Amount: '10', Notes: 'Run 1' },
+      { Type: 'addNuyen', Date: 2000, Amount: '4000', Notes: 'Pay' }, { Type: 'addNuyen', Date: 3000, Amount: '-1500', Notes: 'Armour' }, { Type: 'addKarma', Date: 4000, Amount: '-2', Notes: 'GM fix' }]);
+  t.eq('…Good Karma and Pool lines have no home and are not exported', lg.log.some(l => l.Notes === 'Run 1' && l.Amount === '8'), false);
+  t.eq('…a ledger short of Total Karma gets one "carried over" entry so the sum is exact', lg.log.filter(l => l.Type === 'addKarma').reduce((s, l) => s + Number(l.Amount), 0), 20);
+  t.eq('…the purse: what the log does not explain is chargenCash', lg.money, { chargenCash: 500, cashSpent: 0, cash: 2500 });
+  t.eq('a purse smaller than the log\'s earnings goes out whole as cash', NullsheenLog.fromLedger(led, { totalKarma: 20, nuyen: 100 }).money, { chargenCash: 0, cashSpent: 0, cash: 100 });
+  t.eq('no ledger: one addKarma carries the total, nuyen is cash', (r => [r.log.length, r.log[0]?.Amount, r.money])(NullsheenLog.fromLedger([], { totalKarma: 34, nuyen: 900, now: 5 })), [1, '34', { chargenCash: 0, cashSpent: 0, cash: 900 }]);
+  const back2 = NullsheenLog.toLedger(lg.log, { total: 20, nuyen: 3000 }, { now: 9 });
+  t.eq('importing the log: lines end on the totals, nobody named, Total Karma and Nuyen kinds',
+    back2.map(e => [e.kind, e.delta, e.from, e.to, e.by]), [['total', 12, 0, 12, ''], ['total', 10, 12, 22, ''], ['nuyen', 4000, 500, 4500, ''], ['nuyen', -1500, 4500, 3000, ''], ['total', -2, 22, 20, '']]);
+  t.eq('a log entry with no Date takes the import time; a zero amount is no line', NullsheenLog.toLedger([{ Type: 'addKarma', Amount: '5' }, { Type: 'addKarma', Amount: '0', Date: 3 }], { total: 5 }, { now: 77 }).map(e => [e.when, e.delta]), [[77, 5]]);
+  t.eq('the ledger keeps its newest 500 lines', NullsheenLog.toLedger(Array.from({ length: 502 }, (_, i) => ({ Type: 'addKarma', Amount: '1', Date: i + 1 })), { total: 502 }).length, 500);
+  // A character made in Foundry, with a real ledger, survives export → import.
+  const mine = { name: 'Ann', system: { metatype: 'human', totalKarma: 20, karma: 12, karmaPool: 3, nuyen: 3000, ledger: led, attributes: { body: { base: 3 }, magic: { base: 0 } } }, items: [] };
+  const mj = NullsheenExport.build(mine).json;
+  const mi = await runImport(mj);
+  t.eq('a Foundry ledger: Total Karma and nuyen survive', [mi.created.system.totalKarma, mi.created.system.nuyen], [20, 3000]);
+  t.eq('…and the Total Karma and Nuyen lines come back as ledger lines', (mi.created.system.ledger ?? []).map(e => [e.kind, e.delta]), [['total', 12], ['total', 10], ['nuyen', 4000], ['nuyen', -1500], ['total', -2]]);
+  const mj2 = NullsheenExport.build(asActor(mi)).json;
+  t.eq('…and exporting that again gives the same log', mj2.log.map(l => [l.Type, l.Date, l.Amount, l.Notes]), mj.log.map(l => [l.Type, l.Date, l.Amount, l.Notes]));
+
   /* ── Smaller rules ──────────────────────────────────────────────────────────────────────── */
   t.eq('unwrap takes one <p> off, leaves richer HTML', [NullsheenExport.unwrap('<p>hi</p>'), NullsheenExport.unwrap('<p>a</p><p>b</p>'), NullsheenExport.unwrap('')], ['hi', '<p>a</p><p>b</p>', '']);
   t.eq('splitQuantity', [NullsheenExport.splitQuantity('Jazz ×3'), NullsheenExport.splitQuantity('Jazz')], [{ name: 'Jazz', qty: 3 }, { name: 'Jazz', qty: 1 }]);
@@ -156,6 +255,12 @@ export async function run(t) {
 
   /* ── Source-level: the sheet control ───────────────────────────────────────────────────── */
   const sheet = readFileSync(new URL('../scripts/sheets/SR3EActorSheet.js', import.meta.url), 'utf8');
+  const imp = readFileSync(new URL('../scripts/macros/import-sr3-character.js', import.meta.url), 'utf8');
+  const sr3e = readFileSync(new URL('../scripts/sr3e.js', import.meta.url), 'utf8');
+  t.ok('the shared Nullsheen rules are registered on game.sr3e by name', /game\.sr3e = \{[^}]*\bNullsheenMagic\b[^}]*\bNullsheenVehicles\b[^}]*\bNullsheenLog\b/.test(sr3e));
+  t.ok('the importer reads them guarded with ?.', /game\.sr3e\.NullsheenMagic\?\./.test(imp) && /game\.sr3e\.NullsheenLog\?\./.test(imp) && /game\.sr3e\.NullsheenVehicles\?\./.test(imp));
+  t.ok('the importer never writes the non-type "Full"', !/magicType\s*=\s*'Full'/.test(imp));
+  t.ok('the sheet passes the linked vehicles the user can see', /NullsheenVehicles\?\.linked\(game\.actors[^]*?OBSERVER[^]*?NullsheenExport\.build\(actor, \{[^}]*vehicles/.test(sheet));
   t.ok('header control sits beside Print, owner-gated', /_getHeaderControls\(\)[^]*?isOwner[^]*?action: 'recordSheet'[^]*?action: 'exportNullsheen'/.test(sheet));
   t.ok('action wired', /exportNullsheen:\s+SR3EActorSheet\._onExportNullsheen/.test(sheet));
   t.ok('the handler re-checks ownership and downloads <name>.json',

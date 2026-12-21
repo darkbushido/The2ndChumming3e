@@ -11064,10 +11064,24 @@ header control (owner-gated, beside 🖨) downloads `<name>.json`. `tests/nullsh
 
 - **Carried:** attributes (allocation and racial part apart, SR3 p.56), skills, gear, weapons, armour, ammunition, drugs, cyberware at its graded
   Essence and cost, bioware, spells (with Force), adept powers, contacts, Edges and Flaws, nuyen, Good Karma, Total Karma, Karma Pool, bought Power Points.
-- **Left out on purpose:** wounds, the Karma ledger, edited mods, flags, pools in use, linked vehicles and drones, items with no Nullsheen home (listed in a warning).
+- **Left out on purpose:** wounds, Good Karma and Pool ledger lines, edited mods, flags, pools in use, a vehicle's own gear and damage, items with no Nullsheen home (listed in a warning).
 - **Does not survive a round trip:** skill `cost` (build points); Reaction and Initiative; the racial `Notes`; the exact Karma spent/burned (Good Karma is
-  exported net, with none spent or burned); Magic type below Full/Adept (Aspected, Sorcerer...) comes back as Full; a plain-gear row's Type, Mount and
+  exported net, with none spent or burned); a plain-gear row's Type, Mount and
   Concealability and a cyberware row's Type (the importer drops them on the way in); catalogue Edge and Flaw descriptions (the importer re-reads the book's).
+
+**Maintainer rulings, 2026-12-21 (all three built; `scripts/data/nullsheen-map.mjs`, TESTING §218, 19 more mutants).** Names are from the generator's own bundle.
+- **Linked vehicles and drones** go out in `vehicles` / `drones` (a vehicle actor whose `driverActorId` is the character, that the user can observe, not a template).
+  Row = the importer's own shape: `Handling` h/off-road, `Speed/Accel`, `Body/Armor`, `Sig/Autonav`, `Pilot/Sensor`, `Cargo/Load`, `Seating` (a bike's ends in `m`, `-` for none),
+  `$Cost`, `Street Index`, `Availability`, `Book.Page`, `Notes`, and the generator's `Category` (a drone has none). The importer now reads `Category` (car, bike, truck, van, boat,
+  hovercraft, aircraft, other all survive) and LINKS what it makes to the imported character. Lost: seating text beyond the count (`2+1b`), damage, EW state, a vehicle's own items (each listed in the warning).
+- **The Karma ledger is the generator's `log`.** Nullsheen holds only `{ Type: addKarma|addNuyen, Date, Amount (string), Notes }`: Total Karma and Nuyen lines go out in order, with a leading
+  "carried over" entry when the ledger is short of Total Karma (the importer sums the log to Total Karma). Nuyen: the log's net is `cash`, the rest of the purse `chargenCash`. The importer turns
+  log entries into ledger lines (Total Karma / Nuyen, running figures ending on the totals). **Nullsheen's log cannot hold:** Good Karma and Pool lines, who made an entry, from/to, the ↺ undo record.
+- **Magic types map exactly.** The generator's `magicalChoice` ("Full Magician", "Physical Adept", "Aspected", and the Magic-Mage-Priority forms "Human Shamanist", "Metahuman Sorcerer" …) and tradition
+  name (Mage/Shaman for a full magician; Shamanist, Conjurer, Elementalist, Sorcerer, WuFa for an aspected one) now map to every Magic Type here, both ways, with the totem. A Conjurer or Sorcerer's tradition
+  and an Elementalist's element have no Nullsheen field and ride as extra keys (`tradition`, `element`) on the tradition object. WuFa imports as an Elementalist with a warning.
+  ⚠ **Bug found and fixed:** the importer wrote Magic Type `Full`, which is no type here (the sheet says `Full Magician`), so imported full magicians missed spell-point allowance, astral access and donor kind;
+  and it read the generator's Physical Adept (which sets `magical: true`) as a Full Magician. Worlds already imported keep `Full` until a GM re-picks the type (no migration written; one is the maintainer's call).
 
 ## 304. ✅ 👁 Perception Test button on the character sheet — **requested 2026-11-17** — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #336)**
 

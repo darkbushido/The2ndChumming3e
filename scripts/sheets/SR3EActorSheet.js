@@ -282,7 +282,9 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const actor = this.actor;
     if (!actor.isOwner) return;
     const { NullsheenExport } = await import('../data/nullsheen-export.mjs');
-    const { json, skipped } = NullsheenExport.build(actor, { table: game.sr3e.SR3E?.racialModifiers });
+    const vehicles = (game.sr3e.NullsheenVehicles?.linked(game.actors, actor, game.sr3e.isLiveActor) ?? [])
+      .filter(v => v.testUserPermission(game.user, 'OBSERVER'));
+    const { json, skipped } = NullsheenExport.build(actor, { table: game.sr3e.SR3E?.racialModifiers, vehicles });
     const blob = new Blob([JSON.stringify(json, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
