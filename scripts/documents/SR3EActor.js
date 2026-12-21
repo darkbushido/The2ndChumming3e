@@ -13254,7 +13254,7 @@ _prepareCharacter(sys, attr) {
             // only when jumped into it.
             const jam = jumpedIn ? SR3EActor._vehicleSimsenseMod(this) : 0;
             // Simsense Vertigo's -1 travels with the rigger's Initiative to the vehicle (the maintainer, 2026-12-21; SRComp p.25).
-            const vertigo = EdgesFlaws.initiativeMod(EdgesFlaws.rows(rigger.items));
+            const vertigo = EdgesFlaws.initiativeModOf(rigger.items);
             const base = Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam + vertigo.value;
             const dice = Rigging.vcrInitiativeDice(vcrLevel);
 
@@ -13287,7 +13287,7 @@ _prepareCharacter(sys, attr) {
             // ⚠ This is RIGGING, so Enhanced Articulation's +1 Reaction does not apply
             // (M&M p.66). Jumped-in VCR above already avoids it by reading reaction.BASE;
             // remote control reads the derived value, so it needs the corrected one.
-            const vertigo = EdgesFlaws.initiativeMod(EdgesFlaws.rows(rigger.items));   // travels with the rigger's Initiative (the maintainer, 2026-12-21; SRComp p.25)
+            const vertigo = EdgesFlaws.initiativeModOf(rigger.items);   // travels with the rigger's Initiative (the maintainer, 2026-12-21; SRComp p.25)
             const base = (d.reactionNoRigDeck ?? d.initiative ?? 0)
                        + (rigger.system.woundMod ?? 0) + vertigo.value;
             const dice = d.initiativeDice ?? 1;

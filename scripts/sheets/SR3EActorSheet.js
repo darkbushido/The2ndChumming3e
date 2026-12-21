@@ -49,6 +49,7 @@ import { ModMarkings } from '../data/mod-markings.mjs';
 import { ConditionMonitor } from '../data/condition-monitor.mjs';
 import { Movement } from '../data/movement.mjs';
 import { AstralPerception } from '../data/astral-perception.mjs';
+import { WuFa } from '../data/wu-fa.mjs';
 import { TwoWeapon } from '../data/two-weapon.mjs';
 
 /**
@@ -521,6 +522,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const typeSel      = html.querySelector('#sr-magic-type');
     const totemWrap    = html.querySelector('.sr-magic-totem-wrap');
     const elementWrap  = html.querySelector('.sr-magic-element-wrap');
+    const stemWrap     = html.querySelector('.sr-magic-stem-wrap');
 
     if (traditionSel) {
       const updateMagicUI = () => {
@@ -543,6 +545,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
 
         if (totemWrap)   totemWrap.style.display   = trad === 'Shamanic' ? 'flex' : 'none';
         if (elementWrap) elementWrap.style.display  = typeSel?.value === 'Elementalist' ? 'flex' : 'none';
+        if (stemWrap)    stemWrap.style.display     = typeSel?.value === 'Wu Fa' ? 'flex' : 'none';
       };
 
       traditionSel.addEventListener('change', updateMagicUI);
@@ -3110,6 +3113,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const magicType   = sys.magicType      ?? '';
     const magicTotem  = sys.magicTotem     ?? '';
     const magicElement = sys.magicElement  ?? '';
+    const magicStem    = sys.magicStem     ?? '';
+    const traditionName = sys.magicTraditionName ?? '';
 
     const typeEntry  = SR3E.magicTypes.find(t => t.name === magicType);
     // No type set → no restriction; otherwise derive from astral field
@@ -3158,6 +3163,17 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
               <select name="system.magicTotem" id="sr-magic-totem" style="font-size:12px">
                 <option value="">—</option>
                 ${totemOptions}
+              </select>
+            </label>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px" title="The tradition as the book or generator names it (Aztec Magic, Voodoo …); the Tradition select holds its Hermetic / Shamanic base.">Tradition name
+            <input type="text" name="system.magicTraditionName" value="${foundry.utils.escapeHTML?.(traditionName) ?? traditionName}" style="width:130px;font-size:12px"/>
+          </label>
+          <div class="sr-magic-stem-wrap" style="display:${magicType === 'Wu Fa' ? 'flex' : 'none'};align-items:center">
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px" title="A Wu Fa casts only its stem's spell category and conjures only its stem's spirits (MitS p.19).">Stem
+              <select name="system.magicStem" id="sr-magic-stem" style="font-size:12px">
+                <option value="">—</option>
+                ${WuFa.STEM_NAMES.map(e => `<option value="${e}" ${magicStem === e ? 'selected' : ''}>${e} — ${WuFa.STEMS[e].category.toLowerCase()}</option>`).join('')}
               </select>
             </label>
           </div>
@@ -3415,17 +3431,22 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       </div>
       ` : ''}
       `}
-      ${this._magicNotesCard(magicType, magicTotem, magicElement)}
+      ${this._magicNotesCard(magicType, magicTotem, magicElement, magicStem)}
     </div>`;
   }
 
-  _magicNotesCard(magicType, totem, element) {
+  _magicNotesCard(magicType, totem, element, stem = '') {
     let entry = null;
     let label = '';
 
     if (totem) {
       entry = SR3E.magicLoaData[totem] ?? SR3E.magicTotemData[totem] ?? null;
       label = totem;
+    } else if (magicType === 'Wu Fa' && WuFa.stemName(stem)) {
+      const st = WuFa.stemName(stem);
+      entry = { environment: 'Anywhere', advantages: `Casts ${WuFa.STEMS[st].category.toLowerCase()} spells and conjures ${WuFa.STEMS[st].spirit}.`,
+        disadvantages: 'Cannot cast other spell categories or conjure other spirits; cannot summon or control elementals (MitS p.19).' };
+      label = `${st} Wu Fa`;
     } else if (magicType === 'Elementalist' && element) {
       entry = SR3E.magicElementData[element] ?? null;
       label = `${element} Elementalist`;

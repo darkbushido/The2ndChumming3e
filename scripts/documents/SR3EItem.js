@@ -48,6 +48,7 @@ import { SpellPoolCap } from '../data/spell-pool-cap.mjs';
 import { ActorRef, actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
 import { Foci } from '../data/foci.mjs';
 import { SpellPerTarget } from '../data/spell-per-target.mjs';
+import { WuFa } from '../data/wu-fa.mjs';
 
 export class SR3EItem extends Item {
 
@@ -5769,6 +5770,10 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       ui.notifications.warn(`${actor.name} is not Awakened (Magic attribute is 0).`);
       return null;
     }
+
+    // A Wu Fa casts only its stem's spell category (MitS p.19) — a warning, never a refusal.
+    const wuFaSaid = WuFa.spellWarning(actor.system, this.system.category);
+    if (wuFaSaid) ui.notifications.warn(`${actor.name}: ${wuFaSaid}`);
 
     // Find Sorcery skill
     const sorcerySkill       = actor.items.find(i => i.type === 'skill' && /sorcery/i.test(i.name));

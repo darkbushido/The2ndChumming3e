@@ -8,7 +8,7 @@
  *  - **Magic.** The character carries `magicalChoice` — `"Full Magician"`, `"Physical Adept"`, `"Aspected"`, or the
  *    Magic-Mage-Priority forms (`"Human Shamanist"`, `"Metahuman Sorcerer"`, `"Human Full Magician"` …) — and
  *    `magicalTradition`, an object whose `name` is the tradition: `Mage` / `Shaman` / `Psionicist` … for a full magician,
- *    `Shamanist` / `Conjurer` / `Elementalist` / `Sorcerer` / `WuFa` for an aspected one. A shaman's totem is `magicalTotem`.
+ *    `Shamanist` / `Conjurer` / `Elementalist` / `Sorcerer` / `WuFa` for an aspected one (a Wu Fa's stem rides as an extra `stem` key). A shaman's totem is `magicalTotem`.
  *    The generator sets `magical: true` for every awakened choice, an adept included.
  *  - **Vehicles** carry a `Category` (`"Motorcycles"`, `"Boats"` …).
  *  - **The log** holds `{ Type: 'addKarma' | 'addNuyen', Date: <ms>, Amount: '<string>', Notes }`, nothing else.
@@ -20,22 +20,64 @@ const int = (v, d = 0) => { const n = parseInt(v); return Number.isFinite(n) ? n
 /* ── Magic ────────────────────────────────────────────────────────────────────────────────────── */
 
 /** Our aspected Magic Types (`SR3E.magicTypes`) — Nullsheen files each under `magicalChoice: "Aspected"` with the type as the tradition's name. */
-export const ASPECTED_TYPES = Object.freeze(['Conjurer', 'Sorcerer', 'Elementalist', 'Shamanist']);
-/** The generator's tradition names → our Tradition (`SR3E.magicTraditions`). Anything else it lists (Psionicist, Aboriginal Magic …) is kept as written. */
+export const ASPECTED_TYPES = Object.freeze(['Conjurer', 'Sorcerer', 'Elementalist', 'Shamanist', 'Wu Fa']);
+/** The generator's name for the Wu Fa aspected tradition; the importer also takes 'Wu Fa' and 'Wufa'. */
+const WU_FA_NAME = 'WuFa';
+/** The generator's tradition names → our Tradition (`SR3E.magicTraditions`). Anything else it lists is looked up in `TRADITION_BASE`. */
 export const TRADITION_IN = Object.freeze({ mage: 'Hermetic', hermetic: 'Hermetic', shaman: 'Shamanic', shamanic: 'Shamanic', somatic: 'Somatic' });
 export const TRADITION_OUT = Object.freeze({ Hermetic: 'Mage', Shamanic: 'Shaman' });
+/**
+ * The generator's other full-magician traditions → the base tradition its source book gives (`SR3E.magicTraditions`) and the page.
+ * ⚠ A tradition is kept by NAME in `magicTraditionName` (the Tradition select only holds Hermetic / Shamanic / Somatic). `base: ''`
+ * is a tradition the book does not settle, so the select stays blank rather than guess: Black Magic, Druid Magic and Witchcraft are
+ * "hermetic or shamanic" depending on the practitioner (MitS pp.24-26), Wujen use "both hermetic and shamanic elements"
+ * (MitS p.17), and a Psionicist is "a form of full magician" with no tradition (MitS p.27).
+ */
+export const TRADITION_BASE = Object.freeze({
+  'Aboriginal Magic':  { base: 'Shamanic', page: 'MitS p.24' },
+  'Aztec Magic':       { base: 'Shamanic', page: 'MitS p.24' },
+  'Black Magic':       { base: '',         page: 'MitS p.24' },
+  'Chaos Magic':       { base: 'Hermetic', page: 'MitS p.24' },
+  'Christian Magic':   { base: 'Hermetic', page: 'MitS p.24' },
+  'Druid Magic':       { base: '',         page: 'MitS p.25' },
+  'Egyptian Magic':    { base: 'Shamanic', page: 'MitS p.25' },
+  'Gypsy Magic':       { base: 'Shamanic', page: 'MitS p.25' },
+  "Hawai'ian Magic":   { base: 'Shamanic', page: 'MitS p.25' },
+  'Hindu Magic':       { base: 'Shamanic', page: 'MitS p.25' },
+  'Islamic Magic':     { base: 'Hermetic', page: 'MitS p.25' },
+  'Norse Magic':       { base: 'Shamanic', page: 'MitS p.26' },
+  'Qabbalistic Magic': { base: 'Hermetic', page: 'MitS p.26' },
+  'Rastafarian Magic': { base: 'Shamanic', page: 'MitS p.26' },
+  'Shinto Magic':      { base: 'Shamanic', page: 'MitS p.26' },
+  'Witchcraft':        { base: '',         page: 'MitS p.26' },
+  'Voodoo':            { base: 'Shamanic', page: 'MitS p.19' },
+  'Elemental Mage':    { base: 'Hermetic', page: 'MitS p.17' },
+  'Wujen':             { base: '',         page: 'MitS p.17' },
+  'Psionicist':        { base: '',         page: 'MitS p.27' },
+});
+const BASE_KEYS = Object.freeze(Object.fromEntries(Object.keys(TRADITION_BASE).map(k => [k.toLowerCase(), k])));
 /** A type with a tradition fixed by its definition (MitS p.22: a Shamanist is a shaman, an Elementalist a mage). */
 const FIXED_TRADITION = Object.freeze({ Shamanist: 'Shamanic', Elementalist: 'Hermetic' });
 const ELEMENTS = Object.freeze(['Earth', 'Air', 'Fire', 'Water']);
+const STEMS = Object.freeze(['Wood', 'Fire', 'Earth', 'Metal', 'Water']);
 
 export const NullsheenMagic = {
-  ASPECTED_TYPES, TRADITION_IN, TRADITION_OUT,
+  ASPECTED_TYPES, TRADITION_IN, TRADITION_OUT, TRADITION_BASE,
 
   /** The tradition's name from a string or `{ name }` — and false/null/'' as ''. */
   traditionName(t) { return typeof t === 'string' ? t.trim() : str(t?.name).trim(); },
 
-  /** `Mage` → `Hermetic`, `Shaman` → `Shamanic`; a name outside our list is returned as written. */
-  traditionIn(name) { const n = str(name).trim(); return TRADITION_IN[n.toLowerCase()] ?? n; },
+  /** `Mage` → `Hermetic`, `Shaman` → `Shamanic`, `Aztec Magic` → `Shamanic` (MitS p.24); a name no book places is ''. */
+  traditionIn(name) {
+    const n = str(name).trim();
+    const own = TRADITION_IN[n.toLowerCase()];
+    if (own) return own;
+    const key = BASE_KEYS[n.toLowerCase()];
+    return key ? TRADITION_BASE[key].base : '';
+  },
+
+  /** The generator's name for a tradition beyond Mage / Shaman, in the generator's spelling; '' for Mage, Shaman, None or a name it does not list. */
+  traditionNameOf(name) { return BASE_KEYS[str(name).trim().toLowerCase()] ?? ''; },
 
   /**
    * The Foundry fields for a Nullsheen character: `{ magicType, magicTradition, magicTotem, magicElement, warnings }`, or `null`
@@ -56,10 +98,8 @@ export const NullsheenMagic = {
     else if (/aspected/i.test(choice)) {
       const hit = ASPECTED_TYPES.find(t => t.toLowerCase() === tradName.toLowerCase());
       if (hit) magicType = hit;
-      else if (/^wu\s*fa$/i.test(tradName)) {
-        magicType = 'Elementalist';
-        warnings.push('Wu Fa (the Wuxing aspected magician) has no type here; imported as an Elementalist — pick the type and element by hand.');
-      } else warnings.push(`Aspected magician with ${tradName ? `an unknown tradition "${tradName}"` : 'no tradition'}; the Magic Type is left blank.`);
+      else if (/^wu\s*fa$/i.test(tradName)) magicType = 'Wu Fa';
+      else warnings.push(`Aspected magician with ${tradName ? `an unknown tradition "${tradName}"` : 'no tradition'}; the Magic Type is left blank.`);
     } else if (/full magician/i.test(choice)) magicType = 'Full Magician';
     else if (cj?.adept && !cj?.magical) magicType = 'Adept';
     else if (cj?.magical) magicType = 'Full Magician';
@@ -67,17 +107,28 @@ export const NullsheenMagic = {
     else return null;
 
     let magicTradition = '';
+    let magicTraditionName = '';
     if (magicType === 'Adept') magicTradition = '';
     else if (FIXED_TRADITION[magicType]) magicTradition = FIXED_TRADITION[magicType];
-    else if (magicType === 'Full Magician') magicTradition = NullsheenMagic.traditionIn(tradName);
+    else if (magicType === 'Full Magician') {
+      magicTradition = NullsheenMagic.traditionIn(tradName);
+      magicTraditionName = NullsheenMagic.traditionNameOf(tradName);
+      if (tradName && !magicTradition && !magicTraditionName && !/^none$/i.test(tradName)) {
+        warnings.push(`The tradition "${tradName}" is not one the generator lists; the Tradition is left blank.`);
+        magicTraditionName = tradName;
+      }
+    }
     else {
-      // A Conjurer or Sorcerer may be of either tradition (SR3E.magicTypes); the generator has no field for it.
+      // A Conjurer, Sorcerer or Wu Fa may be of either tradition (SR3E.magicTypes); the generator has no field for it.
       const extra = NullsheenMagic.traditionIn(cj?.magicalTradition?.tradition);
       magicTradition = extra || (totem ? 'Shamanic' : '');
     }
     const el = str(cj?.magicalTradition?.element).trim();
     const magicElement = magicType === 'Elementalist' ? (ELEMENTS.find(e => e.toLowerCase() === el.toLowerCase()) ?? '') : '';
-    return { magicType, magicTradition, magicTotem: totem, magicElement, warnings };
+    const stem = str(cj?.magicalTradition?.stem).trim();
+    const magicStem = magicType === 'Wu Fa' ? (STEMS.find(e => e.toLowerCase() === stem.toLowerCase()) ?? '') : '';
+    if (magicType === 'Wu Fa' && !magicStem) warnings.push('Wu Fa has no stem in the file; pick the wuxing stem on the Magic tab (MitS p.19).');
+    return { magicType, magicTradition, magicTraditionName, magicTotem: totem, magicElement, magicStem, warnings };
   },
 
   /**
@@ -95,14 +146,20 @@ export const NullsheenMagic = {
     const totemObj = totem ? { name: totem } : false;
     if (type === 'Adept') return { ...none, adept: true, magicalChoice: 'Physical Adept' };
     if (ASPECTED_TYPES.includes(type)) {
-      const obj = { name: type };
-      if (type === 'Conjurer' || type === 'Sorcerer') { if (tradition) obj.tradition = TRADITION_OUT[tradition] ?? tradition; }
+      const obj = { name: type === 'Wu Fa' ? WU_FA_NAME : type };
+      if (type === 'Conjurer' || type === 'Sorcerer' || type === 'Wu Fa') { if (tradition) obj.tradition = TRADITION_OUT[tradition] ?? tradition; }
       if (type === 'Elementalist' && str(system?.magicElement).trim()) obj.element = str(system.magicElement).trim();
+      if (type === 'Wu Fa' && str(system?.magicStem).trim()) obj.stem = str(system.magicStem).trim();
       return { magical: true, adept: false, magicalChoice: 'Aspected', magicalTradition: obj, magicalTotem: totemObj };
     }
     // 'Full Magician' — and the old importer's 'Full', or any unlisted type, which stays a full magician as before.
+    // A named tradition (Aztec Magic …) goes out as its name only while its book base still matches the Tradition select; else Mage / Shaman.
+    const named = str(system?.magicTraditionName).trim();
+    const key = NullsheenMagic.traditionNameOf(named);
+    const keep = key && (TRADITION_BASE[key].base === tradition);
+    const tradName = keep ? key : (tradition ? (TRADITION_OUT[tradition] ?? tradition) : '');
     return { magical: true, adept: false, magicalChoice: 'Full Magician',
-      magicalTradition: tradition ? { name: TRADITION_OUT[tradition] ?? tradition } : false, magicalTotem: totemObj };
+      magicalTradition: tradName ? { name: tradName } : false, magicalTotem: totemObj };
   },
 };
 

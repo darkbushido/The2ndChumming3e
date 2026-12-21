@@ -11085,6 +11085,11 @@ header control (owner-gated, beside 🖨) downloads `<name>.json`. `tests/nullsh
 
 **Maintainer's rulings, 2026-12-21 (follow-ups):** merged; a 0.10.0 migration maps imported magic type `Full` to `Full Magician` (follow-up).
 
+**Built (follow-ups, TESTING §220-§221):**
+- **0.10.0 migration** (`MagicTypeFix`, `scripts/data/magic-type-fix.mjs`, a step in the existing 0.10.0 list): `system.magicType` is rewritten to `Full Magician` only when it is exactly `Full` (any case); world actors, NPCs and unlinked tokens; idempotent. A Physical Adept the old importer also wrote as `Full` cannot be told apart and becomes a Full Magician: the GM changes the Type.
+- **Wu Fa** (MitS p.19): a new aspected Magic Type with a Stem (`system.magicStem`: Wood, Fire, Earth, Metal, Water). Rules in `scripts/data/wu-fa.mjs`: wood casts detection, fire combat, earth health, metal manipulation, water illusion, and conjures that stem's spirit of the element (the book names wood and metal's sylphs; the other three are the matching spirit on MitS p.105). Warned, never refused, when a spell is cast or a spirit summoned outside the stem. The importer and exporter map it exactly (`WuFa` + an extra `stem` key); the old Elementalist-with-warning fallback is gone.
+- **The generator's other traditions** map to the base their book gives (`NullsheenMagic.TRADITION_BASE`) and the name is kept in the new `system.magicTraditionName` (a text field on the Magic tab): Shamanic: Aboriginal, Aztec, Egyptian, Gypsy, Hawai'ian, Hindu, Norse, Rastafarian, Shinto, Voodoo; Hermetic: Chaos, Christian, Islamic, Qabbalistic, Elemental Mage. **Left blank, as the books do not settle them:** Black Magic, Druid Magic and Witchcraft (hermetic or shamanic by practitioner, MitS pp.24-26), Wujen (both, MitS p.17) and Psionicist (no tradition, MitS p.27). All round-trip.
+
 ## 304. ✅ 👁 Perception Test button on the character sheet — **requested 2026-11-17** — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #336)**
 
 **Audit 2026-12-02:** Built (ef37d4d2, 5d124afb). Live check left: TESTING §89.
@@ -11756,6 +11761,7 @@ chase rules (Rigger 3 / core vehicle combat) for how range is tracked and quote 
 **Built 2026-12-21.** SR3 has no named range bands: distances are metres, set at the start (SR3 p.140 step 1) and recalculated from the new speeds each turn (p.140 step 7; p.142's worked turn); Rigger 3 Revised adds none. The strip (`scripts/data/chase-strip.mjs`, `_buildStrip` in `SR3EVehicleChase.js`) shows one lane per vehicle, metres behind/ahead of the quarry, closing/opening, the ramming reach (distance less than Acceleration, SR3 p.142), a damage bar and 👑 on the front-most vehicle. Tests `tests/chase-strip.test.mjs`, 12 mutants, TESTING §218. **Question for the maintainer:** name bands (e.g. by weapon range category) or keep metres plus the ramming reach?
 
 **Maintainer's rulings, 2026-12-21:** keep metres plus the ramming reach (no named bands); the chase window's own Initiative roll applies Vertigo too (follow-up).
+**Built (follow-up, TESTING §220):** `_rollInitiative` in `SR3EVehicleChase.js` now adds each crew member's own Simsense Vertigo -1 (SRComp p.25, TODO 436) to the score and names it in the row, through the same `EdgesFlaws.initiativeModOf(items)` the sheet's vehicle Initiative uses (jumped-in and remote control). Test `tests/wu-fa.test.mjs`, mutants `chase-init-drops-vertigo`, `chase-init-vertigo-unshown`, `ef-initiative-mod-of-ignores-items`.
 
 ## 360. ✅ Gunsmithing in play — designer, sheet and FCU (remainder of [#279](#279)) — **filed 2026-12-07** · `67725bcc`
 

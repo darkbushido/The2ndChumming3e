@@ -378,6 +378,8 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
       magicType:               new StringField({ initial: '' }),
       magicTotem:              new StringField({ initial: '' }),
       magicElement:            new StringField({ initial: '' }),
+      magicStem:               new StringField({ initial: '' }),   // a Wu Fa's wuxing stem, MitS p.19
+      magicTraditionName:      new StringField({ initial: '' }),   // the tradition as named (Aztec Magic, Voodoo …) when it is more than Hermetic/Shamanic
       initiateGrade:           new NumberField({ integer: true, initial: 0, min: 0 }),
       geasa: geasaField(),
       powerGeasa: powerGeasaField(),
@@ -516,6 +518,8 @@ export class NpcData extends foundry.abstract.TypeDataModel {
       magicType:        new StringField({ initial: '' }),
       magicTotem:       new StringField({ initial: '' }),
       magicElement:     new StringField({ initial: '' }),
+      magicStem:        new StringField({ initial: '' }),
+      magicTraditionName: new StringField({ initial: '' }),
       initiateGrade:    new NumberField({ integer: true, initial: 0, min: 0 }),
       geasa: geasaField(),
       powerGeasa: powerGeasaField(),

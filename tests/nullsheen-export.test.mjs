@@ -138,20 +138,24 @@ export async function run(t) {
   t.is('an Aptitude carries its skill as the target', fx.edges.find(e => e.id === 'aptitude').target, 'Pistols');
 
   /* ── Magic Types, both ways (rulings 2026-12-21) ──────────────────────────────────────────── */
-  const asNs = (sys) => ({ magicType: '', magicTradition: '', magicTotem: '', magicElement: '', ...sys });
+  const asNs = (sys) => ({ magicType: '', magicTradition: '', magicTotem: '', magicElement: '', magicStem: '', magicTraditionName: '', ...sys });
   const back = (nsJson) => NullsheenMagic.fromNullsheen(nsJson, 4);
   for (const [type, tradition, extra] of [
     ['Full Magician', 'Hermetic', {}], ['Full Magician', 'Shamanic', { magicTotem: 'Bear' }],
     ['Adept', '', {}],
     ['Shamanist', 'Shamanic', { magicTotem: 'Wolf' }], ['Elementalist', 'Hermetic', { magicElement: 'Fire' }],
     ['Sorcerer', 'Hermetic', {}], ['Sorcerer', 'Shamanic', {}], ['Conjurer', 'Hermetic', {}], ['Conjurer', 'Shamanic', {}],
+    ['Wu Fa', 'Hermetic', { magicStem: 'Wood' }], ['Wu Fa', 'Shamanic', { magicStem: 'Metal', magicTotem: 'Dragon' }],
+    ['Full Magician', 'Shamanic', { magicTraditionName: 'Aztec Magic' }], ['Full Magician', 'Hermetic', { magicTraditionName: 'Qabbalistic Magic' }],
+    ['Full Magician', '', { magicTraditionName: 'Psionicist' }], ['Full Magician', '', { magicTraditionName: 'Wujen' }],
+    ['Full Magician', '', { magicTraditionName: 'Druid Magic' }],
   ]) {
     const sys = asNs({ magicType: type, magicTradition: tradition, ...extra });
     const ns = NullsheenMagic.toNullsheen(sys);
     const r = back(JSON.parse(JSON.stringify(ns)));
-    t.eq(`magic round trip: ${type}${tradition ? ` / ${tradition}` : ''}${extra.magicTotem ? ' + totem' : ''}${extra.magicElement ? ' + element' : ''}`,
-      [r.magicType, r.magicTradition, r.magicTotem, r.magicElement],
-      [sys.magicType, sys.magicTradition, sys.magicTotem, sys.magicElement]);
+    t.eq(`magic round trip: ${type}${tradition ? ` / ${tradition}` : ''}${extra.magicTotem ? ' + totem' : ''}${extra.magicElement ? ' + element' : ''}${extra.magicStem ? ` + ${extra.magicStem} stem` : ''}${extra.magicTraditionName ? ` + ${extra.magicTraditionName}` : ''}`,
+      [r.magicType, r.magicTradition, r.magicTotem, r.magicElement, r.magicStem, r.magicTraditionName],
+      [sys.magicType, sys.magicTradition, sys.magicTotem, sys.magicElement, sys.magicStem ?? '', sys.magicTraditionName ?? '']);
   }
   t.eq('Aspected is the generator\'s choice, the type its tradition name', (n => [n.magicalChoice, n.magicalTradition.name, n.magical, n.adept])(NullsheenMagic.toNullsheen(asNs({ magicType: 'Conjurer', magicTradition: 'Hermetic' }))), ['Aspected', 'Conjurer', true, false]);
   t.eq('a Physical Adept: choice, flag', (n => [n.magicalChoice, n.adept, n.magical])(NullsheenMagic.toNullsheen(asNs({ magicType: 'Adept' }))), ['Physical Adept', true, false]);
@@ -159,22 +163,52 @@ export async function run(t) {
   t.eq('the generator\'s own Physical Adept (magical: true) is an Adept, not a Full Magician', back({ magical: true, magicalChoice: 'Physical Adept', magicalTradition: false }).magicType, 'Adept');
   t.eq('Magic-Mage-Priority names: Human Shamanist / Metahuman Sorcerer / Human Full Magician',
     ['Human Shamanist', 'Metahuman Sorcerer', 'Metahuman Full Magician'].map(c => back({ magical: true, magicalChoice: c, magicalTradition: { name: 'Mage' } }).magicType), ['Shamanist', 'Sorcerer', 'Full Magician']);
-  t.eq('Mage is Hermetic, Shaman is Shamanic', [NullsheenMagic.traditionIn('Mage'), NullsheenMagic.traditionIn('Shaman'), NullsheenMagic.traditionIn('Psionicist')], ['Hermetic', 'Shamanic', 'Psionicist']);
-  const wu = back({ magical: true, magicalChoice: 'Aspected', magicalTradition: { name: 'WuFa' } });
-  t.eq('Wu Fa has no type here: an Elementalist, with a warning', [wu.magicType, wu.warnings.length], ['Elementalist', 1]);
+  t.eq('Mage is Hermetic, Shaman is Shamanic', [NullsheenMagic.traditionIn('Mage'), NullsheenMagic.traditionIn('Shaman')], ['Hermetic', 'Shamanic']);
+  const wu = back({ magical: true, magicalChoice: 'Aspected', magicalTradition: { name: 'WuFa', stem: 'metal' } });
+  t.eq('Wu Fa is its own type with its stem (MitS p.19), no warning', [wu.magicType, wu.magicStem, wu.warnings.length], ['Wu Fa', 'Metal', 0]);
+  t.eq('…a Wu Fa file with no stem warns once and leaves the stem blank', (r => [r.magicType, r.magicStem, r.warnings.length])(back({ magicalChoice: 'Aspected', magicalTradition: { name: 'WuFa' } })), ['Wu Fa', '', 1]);
+  t.eq('…and a Wu Fa exports under the generator\'s own name WuFa, with the stem as an extra key', (n => [n.magicalChoice, n.magicalTradition.name, n.magicalTradition.stem])(NullsheenMagic.toNullsheen(asNs({ magicType: 'Wu Fa', magicStem: 'Fire' }))), ['Aspected', 'WuFa', 'Fire']);
+
+  /* ── The generator's other traditions, each to the base its book gives ────────────────────── */
+  t.eq('every tradition the generator lists is in the table (20 of them: Psionicist … Wujen)', Object.keys(NullsheenMagic.TRADITION_BASE).length, 20);
+  t.eq('Shamanic by the book: Aboriginal, Aztec, Egyptian, Gypsy, Hawai\'ian, Hindu, Norse, Rastafarian, Shinto, Voodoo',
+    ['Aboriginal Magic', 'Aztec Magic', 'Egyptian Magic', 'Gypsy Magic', "Hawai'ian Magic", 'Hindu Magic', 'Norse Magic', 'Rastafarian Magic', 'Shinto Magic', 'Voodoo'].map(n => NullsheenMagic.traditionIn(n)), Array(10).fill('Shamanic'));
+  t.eq('Hermetic by the book: Chaos, Christian, Islamic, Qabbalistic, Elemental Mage',
+    ['Chaos Magic', 'Christian Magic', 'Islamic Magic', 'Qabbalistic Magic', 'Elemental Mage'].map(n => NullsheenMagic.traditionIn(n)), Array(5).fill('Hermetic'));
+  t.eq('the book does not settle Black Magic, Druid Magic, Witchcraft, Wujen or a Psionicist: blank, never guessed',
+    ['Black Magic', 'Druid Magic', 'Witchcraft', 'Wujen', 'Psionicist'].map(n => NullsheenMagic.traditionIn(n)), Array(5).fill(''));
+  t.eq('a tradition name is matched without regard to case', [NullsheenMagic.traditionIn('aztec magic'), NullsheenMagic.traditionNameOf('AZTEC MAGIC')], ['Shamanic', 'Aztec Magic']);
+  const az = back({ magical: true, magicalChoice: 'Full Magician', magicalTradition: { name: 'Aztec Magic' } });
+  t.eq('importing Aztec Magic: the Shamanic base and the name kept', [az.magicTradition, az.magicTraditionName, az.warnings.length], ['Shamanic', 'Aztec Magic', 0]);
+  const ps = back({ magical: true, magicalChoice: 'Full Magician', magicalTradition: { name: 'Psionicist' } });
+  t.eq('importing a Psionicist: no base tradition, the name kept, no warning', [ps.magicTradition, ps.magicTraditionName, ps.warnings.length], ['', 'Psionicist', 0]);
+  t.eq('a name the generator never listed is kept, with a warning', (r => [r.magicTradition, r.magicTraditionName, r.warnings.length])(back({ magical: true, magicalChoice: 'Full Magician', magicalTradition: { name: 'Zen Magic' } })), ['', 'Zen Magic', 1]);
+  t.eq('Mage / Shaman need no name', [back({ magical: true, magicalChoice: 'Full Magician', magicalTradition: { name: 'Mage' } }).magicTraditionName, back({ magical: true, magicalChoice: 'Full Magician', magicalTradition: { name: 'Shaman' } }).magicTraditionName], ['', '']);
+  t.eq('exported, the name goes out as the generator spells it', NullsheenMagic.toNullsheen(asNs({ magicType: 'Full Magician', magicTradition: 'Shamanic', magicTraditionName: 'Aztec Magic' })).magicalTradition, { name: 'Aztec Magic' });
+  t.eq('…but a GM who switched the Tradition select away from its book base gets Mage / Shaman', NullsheenMagic.toNullsheen(asNs({ magicType: 'Full Magician', magicTradition: 'Hermetic', magicTraditionName: 'Aztec Magic' })).magicalTradition, { name: 'Mage' });
   t.is('an aspected magician with an unknown tradition is left blank, with a warning', (r => `${r.magicType}|${r.warnings.length}`)(back({ magicalChoice: 'Aspected', magicalTradition: false })), '|1');
   t.is('Magic 0 imports no type', NullsheenMagic.fromNullsheen({ magical: true, magicalChoice: 'Full Magician' }, 0), null);
   t.is('an old export with only the flags still reads (magical → Full Magician, adept → Adept)', `${back({ magical: true }).magicType}/${back({ adept: true }).magicType}`, 'Full Magician/Adept');
   t.is('the old importer\'s "Full" exports as a Full Magician', NullsheenMagic.toNullsheen(asNs({ magicType: 'Full' })).magicalChoice, 'Full Magician');
 
   /* ── Aspected characters through the REAL importer ─────────────────────────────────────── */
-  for (const [type, trad, el] of [['Shamanist', 'Shamanic', ''], ['Elementalist', 'Hermetic', 'Water'], ['Sorcerer', 'Shamanic', ''], ['Conjurer', 'Hermetic', '']]) {
-    const src = { ...JSON.parse(JSON.stringify(full)), adept: false, magical: true, ...NullsheenMagic.toNullsheen(asNs({ magicType: type, magicTradition: trad, magicElement: el })) };
+  for (const [type, trad, el, stem] of [['Shamanist', 'Shamanic', '', ''], ['Elementalist', 'Hermetic', 'Water', ''], ['Sorcerer', 'Shamanic', '', ''], ['Conjurer', 'Hermetic', '', ''], ['Wu Fa', 'Hermetic', '', 'Earth']]) {
+    const src = { ...JSON.parse(JSON.stringify(full)), adept: false, magical: true, ...NullsheenMagic.toNullsheen(asNs({ magicType: type, magicTradition: trad, magicElement: el, magicStem: stem })) };
     const one = await runImport(src);
     const out = NullsheenExport.build(asActor(one)).json;
     const two = await runImport(JSON.parse(JSON.stringify(out)));
-    t.eq(`${type} through the importer and back`, [one.created.system.magicType, one.created.system.magicTradition, one.created.system.magicElement ?? ''], [type, trad, el]);
+    t.eq(`${type} through the importer and back`, [one.created.system.magicType, one.created.system.magicTradition, one.created.system.magicElement ?? '', one.created.system.magicStem ?? ''], [type, trad, el, stem]);
     t.eq(`${type}: import → export → import is unchanged`, two.created, one.created);
+  }
+  // A full magician of a named tradition through the real importer (MitS p.24), and the one the books leave open.
+  for (const [named, base] of [['Aztec Magic', 'Shamanic'], ['Islamic Magic', 'Hermetic'], ['Psionicist', '']]) {
+    const src = { ...JSON.parse(JSON.stringify(full)), adept: false, magical: true, magicalChoice: 'Full Magician', magicalTradition: { name: named } };
+    const one = await runImport(src);
+    const out = NullsheenExport.build(asActor(one)).json;
+    const two = await runImport(JSON.parse(JSON.stringify(out)));
+    t.eq(`${named} through the importer`, [one.created.system.magicType, one.created.system.magicTradition, one.created.system.magicTraditionName], ['Full Magician', base, named]);
+    t.eq(`${named}: exported under its own name`, out.magicalTradition?.name, named);
+    t.eq(`${named}: import → export → import is unchanged`, two.created, one.created);
   }
 
   /* ── Linked vehicles and drones ──────────────────────────────────────────────────────────── */

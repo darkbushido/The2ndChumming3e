@@ -154,7 +154,7 @@ export function snapshot(actor, vehicles = []) {
     reputation: [['Street Cred', s.streetCred], ['Notoriety', s.notoriety], ['Public Awareness', s.reputation]]
       .filter(([, v]) => num(v)).map(([label, value]) => ({ label, value: num(value) })),
     magicInfo: magic ? [['Tradition', s.magicTradition], ['Type', s.magicType], ['Totem', s.magicTotem],
-      ['Element', s.magicElement], ['Initiate grade', num(s.initiateGrade) || '']]
+      ['Element', s.magicElement], ['Stem', s.magicStem], ['Initiate grade', num(s.initiateGrade) || '']]
       .filter(([, v]) => v).map(([label, value]) => ({ label, value })) : [],
     skills: skillRows(items),
     weapons: weaponRows(items),

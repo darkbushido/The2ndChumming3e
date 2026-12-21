@@ -54,6 +54,7 @@ import { PrintedRC } from './data/printed-rc.mjs';
 import { DesignCosts } from './data/design-costs.mjs';
 import { IcBookFixes } from './data/ic-book-fixes.mjs';
 import { IcDamage } from './data/ic-damage.mjs';
+import { MagicTypeFix } from './data/magic-type-fix.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
 import { WeaponCategoryFixes } from './data/weapon-category-fixes.mjs';
 import { convergenceDelta } from './data/sheaf-steps.mjs';
@@ -1000,6 +1001,17 @@ const MIGRATIONS = [
      * unlinked tokens; idempotent. The notes text is not touched (a GM may have written in it).
      */
     fixActor: actor => IcDamage.fixActor(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Magic Type "Full" becomes "Full Magician" — what the old Nullsheen importer wrote (TODO 303)',
+    /**
+     * The importer wrote `system.magicType = 'Full'`, which is no Magic Type here, so those magicians missed their spell points,
+     * astral projection and donor kind. Rule in `MagicTypeFix.fixActor` (`scripts/data/magic-type-fix.mjs`, pure, tested).
+     * ⚠ **OVERWRITES** one value, argued there: only the exact string "Full". World actors and unlinked tokens; idempotent.
+     */
+    fixActor: actor => MagicTypeFix.fixActor(actor),
   },
 
   {

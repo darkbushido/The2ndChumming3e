@@ -7,6 +7,7 @@ import { InsectSpirits } from '../data/insect-spirits.mjs';
 import { InsectHive } from '../data/insect-hive.mjs';
 import { BloodSpirits } from '../data/blood-spirits.mjs';
 import { SpiritDomains } from '../data/spirit-domains.mjs';
+import { WuFa } from '../data/wu-fa.mjs';
 import { SR3EAstralDomains } from '../SR3EAstralDomains.js';
 /**
  * SR3ESpiritSummoning
@@ -211,6 +212,7 @@ export class SR3ESpiritSummoning {
         <label id="sr3e-ritual-row" style="font-size:0.85em; display:none; align-items:center; gap:6px;">The ritual
           <select id="sr3e-ritual"><option value="done">ran its hours — roll the Conjuring Test now</option>
             <option value="interrupted">was interrupted — it fails by itself (Drain still owed)</option></select></label>
+        <div id="sr3e-wufa-warn" style="color:var(--sr-amber,#c90); font-size:0.85em; display:none;"></div>
         <div id="sr3e-ceiling-warn" style="color:var(--sr-amber,#c90); font-size:0.85em; display:none;"></div>
         <div style="font-size:0.8em; color:var(--color-text-dark-secondary,#888);">
           GM: totem modifiers &amp; spirit foci dice may be added to either test.
@@ -311,6 +313,9 @@ export class SR3ESpiritSummoning {
           }
           const rrow = el.querySelector('#sr3e-ritual-row');
           if (rrow) rrow.style.display = def?.category === 'elemental' ? 'flex' : 'none';
+          // A Wu Fa conjures only its stem's spirits (MitS p.19) — said, never refused.
+          const wuEl = el.querySelector('#sr3e-wufa-warn');
+          if (wuEl) { const w = WuFa.spiritWarning(conjurer.system, def?.category); wuEl.textContent = w ? `⚠ ${w}` : ''; wuEl.style.display = w ? '' : 'none'; }
           const cap = el.querySelector('#sr3e-ceiling-warn');
           if (cap) { cap.style.display = f > ceil ? '' : 'none'; cap.textContent = `⚠ Force ${f} is above twice Magic (${ceil}) — a spirit that strong cannot be summoned (SR3 p.188). GM's call.`; }
           drainLbl.textContent = `Drain: ${drainName[lvl]} ${isPhys ? 'Physical' : 'Stun'} (TN ${Math.max(2, df)}${df !== f ? `, Force ${f} counted as ${df}` : ''})`;

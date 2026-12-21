@@ -7,6 +7,7 @@ import { actorFrom } from './data/actor-ref.mjs';
 import { vehicleStat } from './data/vehicle-mods.mjs';
 import { OffRoad } from './data/off-road.mjs';
 import { ChaseStrip } from './data/chase-strip.mjs';
+import { EdgesFlaws } from './data/edges-flaws.mjs';
 
 const VEHICLE_TYPES = [
   { key: 'car',          label: 'Car',                        score:   0 },
@@ -797,16 +798,19 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
         ? Rigging.vcrInitiativeDice(vcrLevel)
         : (actor.system.derived?.initiativeDice ?? 1);
 
+      // Simsense Vertigo's -1 is part of the Initiative score, here as on the sheet's own roll (SRComp p.25, TODO 436; the maintainer, 2026-12-21).
+      const vertigo = EdgesFlaws.initiativeModOf(actor.items);
       const rolls  = Array.from({ length: dice }, () => Math.ceil(Math.random() * 6));
-      const total  = base + rolls.reduce((s, r) => s + r, 0) - dmgPenalty;
+      const total  = base + vertigo.value + rolls.reduce((s, r) => s + r, 0) - dmgPenalty;
       p.initiatives[aid] = total;
       const role = isDriver ? 'Driver' : 'Passenger';
       const vcrNote = vcrLevel
         ? `<small style="color:var(--sr-accent)"> VCR Lv${vcrLevel}: +${2 * vcrLevel} REA, +${vcrLevel}d6</small>`
         : '';
+      const vertNote = vertigo.value ? `<small style="color:var(--sr-amber)"> ${vertigo.value} ${vertigo.note}</small>` : '';
       lines.push(`
         <div class="chase-init-row">
-          <span>${actor.name} <small class="chase-role">(${role})</small>${vcrNote}</span>
+          <span>${actor.name} <small class="chase-role">(${role})</small>${vcrNote}${vertNote}</span>
           <strong>${total}</strong>
         </div>`);
     }

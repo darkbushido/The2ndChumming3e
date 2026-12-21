@@ -194,7 +194,7 @@ export const FreeSpiritKarma = {
     const t = String(magicType ?? '').trim();
     if (t === 'Full Magician') return 'magician';
     if (t === 'Adept') return 'adept';
-    if (['Conjurer', 'Sorcerer', 'Elementalist', 'Shamanist'].includes(t)) return 'aspected';
+    if (['Conjurer', 'Sorcerer', 'Elementalist', 'Shamanist', 'Wu Fa'].includes(t)) return 'aspected';
     return 'mundane';
   },
 

@@ -1627,6 +1627,7 @@ export const SR3E = {
     { name: 'Sorcerer',      traditions: ['Shamanic', 'Hermetic'], astral: 'perception' },
     { name: 'Elementalist',  traditions: ['Hermetic'],             astral: 'perception' },
     { name: 'Shamanist',     traditions: ['Shamanic'],             astral: 'perception' },
+    { name: 'Wu Fa',         traditions: ['Shamanic', 'Hermetic'], astral: 'perception' },   // MitS p.19: a wuxing aspected magician, one stem
     { name: 'Adept',         traditions: ['Somatic'],              astral: 'perception' },
   ],
 

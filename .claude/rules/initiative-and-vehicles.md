@@ -48,7 +48,7 @@ Both end the round and prompt the GM to re-roll.
 - VR-Hot: `reaction.base + woundMod + Response×2` + `(1 + Response)`d6 (no cyber bonuses)
 - Astral Projection: `Intelligence + 20` + 1d6 — **plus the initiate's grade** (Astral Reaction bonus, MitS p.58; `InitiateAstral.initiativeBase`)
 - Physical / Dual Natured: default
-- **Edges and Flaws on the score** (TODO 436, character/NPC path only): Simsense Vertigo -1 while Active (SRComp p.25), added to `base` and shown on the card; Combat Paralysis's first-roll minimum (every die a 1, SRComp p.22) is offered in a confirm when `firstOfCombat` (`EdgesFlaws.initiativeMod` / `paralysisMinimum`).
+- **Edges and Flaws on the score** (TODO 436; a vehicle's roll from its rigger and the chase window's `_rollInitiative` carry Simsense Vertigo too, through `EdgesFlaws.initiativeModOf(items)`, the maintainer 2026-12-21): Simsense Vertigo -1 while Active (SRComp p.25), added to `base` and shown on the card; Combat Paralysis's first-roll minimum (every die a 1, SRComp p.22) is offered in a confirm when `firstOfCombat` (`EdgesFlaws.initiativeMod` / `paralysisMinimum`).
 
 **Vehicle initiative** (`system.vcrMode`, `system.controlledBy`):
 - VCR (jumped in): rigger's `reaction.base + 2 × vcrLevel + woundMod` + `(1 + vcrLevel)`d6 —
