@@ -158,7 +158,7 @@ function generic(a, it) {
       // Cyberears — not a row in the shipped packs. Numbers from SR3 p.62's worked example: alphaware ears cost .24 Essence
       // (.3 base) and 8,000¥ (4,000¥ base) and take up to .5 Essence of mods free; the table (p.299) is the authority.
       return { name: it.n, type: 'cyberware', system: { cyberwareCategory: 'Earware', essenceCost: 0.3, cost: 4000, availability: '', streetIndex: 1, legalCode: 'Legal', mods: '',
-          capacity: 0.5, isReplacement: true, bookPage: 'sr3.299', grade: 'Standard', rating: null, description: 'Replaces the ears; holds .5 Essence of ear mods free' }, generic: true };
+          capacity: 0.5, isReplacement: true, bookPage: 'sr3.299', grade: 'Standard', rating: null, description: 'Replaces the ears; holds .5 Essence of ear mods free', neurological: true }, generic: true };
     case 'sp':
       return { name: it.n, type: 'spell', system: { category: '', type: '', duration: '', range: '', drain: '', target: '', bookPage: '', damage: '', description: '' }, generic: true };
     default:

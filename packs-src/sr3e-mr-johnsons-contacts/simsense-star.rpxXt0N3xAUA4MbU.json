@@ -452,7 +452,8 @@
         "bookPage": "sr3.302",
         "grade": "Standard",
         "rating": 1,
-        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A simsense rig records or plays full sensory simsense, and lets its owner feel a recording or a rigged vehicle's view. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0.6 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A simsense rig records or plays full sensory simsense, and lets its owner feel a recording or a rigged vehicle's view. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0.6 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -567,7 +568,8 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": null,
-        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": false
       },
       "effects": [],
       "folder": null,
@@ -606,7 +608,8 @@
         "bookPage": "sr3.302",
         "grade": "Standard",
         "rating": null,
-        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A simsense rig records or plays full sensory simsense, and lets its owner feel a recording or a rigged vehicle's view. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A simsense rig records or plays full sensory simsense, and lets its owner feel a recording or a rigged vehicle's view. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -747,7 +750,8 @@
         "mods": "",
         "bookPage": "mm.076",
         "rating": null,
-        "description": "Can't gain weight\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Bioware that changes how the body looks or smells rather than how it performs. It carries a small Bio Index. <em>(M&amp;M p.76)</em></p><p><strong>In this system:</strong> Automated: Bio Index 0.2 (Exotic grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+        "description": "Can't gain weight\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Bioware that changes how the body looks or smells rather than how it performs. It carries a small Bio Index. <em>(M&amp;M p.76)</em></p><p><strong>In this system:</strong> Automated: Bio Index 0.2 (Exotic grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": false
       },
       "effects": [],
       "folder": null,
@@ -783,7 +787,8 @@
         "mods": "",
         "bookPage": "mm.076",
         "rating": null,
-        "description": "No BO or unpleasant gasses\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Bioware that changes how the body looks or smells rather than how it performs. It carries a small Bio Index. <em>(M&amp;M p.76)</em></p><p><strong>In this system:</strong> Automated: Bio Index 0.2 (Exotic grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+        "description": "No BO or unpleasant gasses\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Bioware that changes how the body looks or smells rather than how it performs. It carries a small Bio Index. <em>(M&amp;M p.76)</em></p><p><strong>In this system:</strong> Automated: Bio Index 0.2 (Exotic grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": false
       },
       "effects": [],
       "folder": null,

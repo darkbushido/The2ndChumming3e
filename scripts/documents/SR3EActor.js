@@ -63,6 +63,7 @@ import { SR3EWallBarrier } from '../SR3EWallBarrier.js';
 import { IcDamage } from '../data/ic-damage.mjs';
 import { OrthodoxBlackIC } from '../data/orthodox-black-ic.mjs';
 import { OrthodoxIC } from '../data/orthodox-ic.mjs';   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
+import { TokenNudge } from '../data/token-nudge.mjs';   // TODO 313 — the cornered +2 (SR3 p.124)
 
 export class SR3EActor extends Actor {
 
@@ -3096,6 +3097,11 @@ _prepareCharacter(sys, attr) {
       const ef = game.sr3e?.SR3EEdgesFlaws?.tnFor(this, o) ?? { value: 0, note: '' };
       edgeMod = ef.value;
       if (ef.note) label = `${label} (${ef.note})`;
+    }
+    // 🧱 A target that cannot step back (a wall) fights at +2 until it moves (SR3 p.124) — set by the GM's/owner's click on the push's card.
+    if (!options.isSoakRoll && !options.isVehicleSoakRoll && !options.isMatrixSoakRoll && !options.isDeckerMatrixSoakRoll && !options.isSpellResist && !options.isWardSoakRoll && !options.isAstralSoakRoll) {
+      const cm = TokenNudge.corneredMod(this.getFlag?.('The2ndChumming3e', TokenNudge.CORNERED_FLAG));
+      if (cm) { edgeMod += cm; label = `${label} (cornered +${cm}, SR3 p.124)`; }
     }
     // A magician adept whose Magical Power is geased-and-broken, or lost, may use no Magical Skill (MitS pp.22, 24):
     // said on the roll, never refused.
@@ -7004,6 +7010,8 @@ _prepareCharacter(sys, attr) {
       if (!ok) return;
     }
     await this.update({ 'system.karmaPoolSpent': KarmaPool.refresh().karmaPoolSpent }, { ledgerReason: reason });
+    // 🎲 Daredevil's point lasts one session (SRComp p.29): the refresh ends it — Pool -1 as a Ledger line, the box cleared.
+    await game.sr3e?.SR3EEdgesFlaws?.endDaredevilSession(this, { why: 'Karma Pool refreshed' });
   }
 
   /**
@@ -13411,6 +13419,21 @@ _prepareCharacter(sys, attr) {
       ? `<div class="sr-roll-meta" style="color:var(--sr-amber)">Wound −${-woundMod}: reaction ${base - woundMod} → ${base} base</div>`
       : '';
 
+    // ⚖ Edges and Flaws on the Initiative score (TODO 436, the maintainer 2026-12-20: applied to the roll): Simsense Vertigo's -1 while Active
+    // is part of the formula (SRComp p.25); Combat Paralysis OFFERS the minimum on the first roll of a combat (SRComp p.22).
+    const efRows = EdgesFlaws.rows(this.items);
+    const vertigo = EdgesFlaws.initiativeMod(efRows);
+    let efNote = '';
+    if (vertigo.value) { base += vertigo.value; efNote = `<div class="sr-roll-meta" style="color:var(--sr-amber)">⚖ ${vertigo.note} → ${base} base</div>`; }
+    const para = EdgesFlaws.paralysisMinimum({ rows: efRows, first: !!options.firstOfCombat, base, dice });
+    let takeMinimum = false;
+    if (para.offer && !options.physicalDice) {
+      takeMinimum = !!(await foundry.applications.api.DialogV2.confirm({
+        window: { title: `Combat Paralysis — ${this.name}` },
+        content: `<p>${foundry.utils.escapeHTML(this.name)} freezes up on the first Initiative roll of this combat: the result is the lowest the dice allow (every die a 1), <strong>${para.score}</strong> (SRComp p.22).</p><p>Take the minimum? (No rolls the dice normally.)</p>`,
+      }));
+    }
+
     let score;
     let cardContent;
 
@@ -13441,13 +13464,15 @@ _prepareCharacter(sys, attr) {
           <div class="sr-roll-meta">${base} base + ${dice}d6</div>
           ${woundNote}
           ${modeNote}
+          ${efNote}
           <div class="sr-roll-dice"><span class="sr-die sr-hit" title="Physical dice">📋 ${score}</span></div>
           <div class="sr-roll-result">Score: <strong>${score}</strong></div>
         </div>`;
     } else {
-      const rolls = Array.from({ length: dice }, () => Math.floor(Math.random() * 6) + 1);
+      const rolls = takeMinimum ? para.dice : Array.from({ length: dice }, () => Math.floor(Math.random() * 6) + 1);
       const initiativeRoll = rolls.reduce((sum, r) => sum + r, 0);
       score = base + initiativeRoll;
+      if (takeMinimum) efNote += `<div class="sr-roll-meta" style="color:var(--sr-amber)">🥶 Combat Paralysis: the minimum the dice allow (SRComp p.22)</div>`;
       const diceHtml = rolls.map(r =>
         `<span class="sr-die ${r === 6 ? 'sr-hit' : ''}" title="${r}">${r}</span>`
       ).join('');
@@ -13457,6 +13482,7 @@ _prepareCharacter(sys, attr) {
           <div class="sr-roll-meta">${base} base + ${dice}d6</div>
           ${woundNote}
           ${modeNote}
+          ${efNote}
           <div class="sr-roll-dice">${diceHtml}</div>
           <div class="sr-roll-result">
             Score: <strong>${score}</strong>

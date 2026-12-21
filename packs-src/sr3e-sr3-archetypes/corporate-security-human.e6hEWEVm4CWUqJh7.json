@@ -483,7 +483,8 @@
         "bonusInitDice": 0,
         "essenceCostBase": 0,
         "costBase": 0,
-        "availabilityBase": ""
+        "availabilityBase": "",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -612,7 +613,8 @@
         "bonusInitDice": 1,
         "essenceCostBase": 0,
         "costBase": 0,
-        "availabilityBase": ""
+        "availabilityBase": "",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -952,7 +954,8 @@
         "bonusInitDice": 0,
         "essenceCostBase": 0,
         "costBase": 0,
-        "availabilityBase": ""
+        "availabilityBase": "",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -1072,7 +1075,8 @@
         "bonusInitDice": 0,
         "essenceCostBase": 0,
         "costBase": 0,
-        "availabilityBase": ""
+        "availabilityBase": "",
+        "neurological": true
       },
       "effects": [],
       "folder": null,

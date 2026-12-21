@@ -11,7 +11,9 @@
  * Geometry is the pure `scripts/data/token-nudge.mjs`.
  */
 import { TokenNudge } from './data/token-nudge.mjs';
-import { actorFrom } from './data/actor-ref.mjs';
+import { actorFrom, actorRef } from './data/actor-ref.mjs';
+
+const NS = 'The2ndChumming3e';
 
 export class SR3ETokenNudge {
   /** The TokenDocument on the viewed scene that stands for an actor (a token actor's own, else its first). */
@@ -111,6 +113,35 @@ export class SR3ETokenNudge {
     return { ...r, x: r.x - ox, y: r.y - oy };
   }
 
+  /** The card after a blocked push: a button that puts "+2 TN, can't step back" on the target until it moves (SR3 p.124). */
+  static async offerCornered(doc, at) {
+    const actor = doc?.actor;
+    if (!actor) return null;
+    const pl = { kind: 'cornered', actorId: actorRef(actor), tokenUuid: doc.uuid, at };
+    return ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }), style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+      content: `<div class="sr-roll-card"><div class="sr-roll-header">🧱 ${foundry.utils.escapeHTML(doc.name)} — against a wall</div>
+        <div class="sr-roll-result">The push stopped at a wall. A target that cannot step back fights at +2 to its target numbers until it can move away (SR3 p.124).</div>
+        <button type="button" class="sr-cornered-btn" data-payload='${JSON.stringify(pl).replace(/'/g, '&#39;')}'>+2 TN, can't step back</button>
+        <div class="sr-roll-meta" style="font-size:11px">Nothing changes until it is pressed. The +2 rides the target's own tests and ends the next time its token moves.</div></div>`,
+    });
+  }
+
+  /** The click: set the flag, but only if the token is still where the push left it (a stale card does nothing). */
+  static async applyCornered(pl) {
+    const actor = actorFrom(pl.actorId);
+    if (!actor) { ui.notifications?.warn('SR3E | That target is gone.'); return false; }
+    const doc = pl.tokenUuid ? await fromUuid(pl.tokenUuid) : SR3ETokenNudge.tokenDocFor(actor);
+    if (doc && pl.at && (Math.round(doc.x) !== Math.round(pl.at.x) || Math.round(doc.y) !== Math.round(pl.at.y))) {
+      ui.notifications?.warn(`SR3E | ${actor.name} has moved since — the +2 no longer applies.`);
+      return false;
+    }
+    await actor.setFlag(NS, TokenNudge.CORNERED_FLAG, true);
+    await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+      content: `<div class="sr-roll-card"><div class="sr-roll-result">🧱 ${foundry.utils.escapeHTML(actor.name)} cannot step back: +2 to its target numbers until it moves (SR3 p.124).</div></div>` });
+    return true;
+  }
+
   /** Move a token by a vector × distance. x/y only; routed through the GM if the user cannot update it. */
   static async move(doc, vector, distance) {
     const grid = (doc.parent ?? canvas.scene)?.grid ?? {};
@@ -124,6 +155,9 @@ export class SR3ETokenNudge {
       ui.notifications?.warn(stop.moved
         ? `SR3E | ${doc.name} stops at a wall — pushed back less than asked. A target that cannot step back fights at +2 to its target numbers until it can move away (SR3 p.124) — your call.`
         : `SR3E | ${doc.name} is against a wall — not moved. A target that cannot step back fights at +2 to its target numbers until it can move away (SR3 p.124) — your call.`);
+      // Offered, never applied: the +2 TN waits on a click (SR3 p.124, maintainer 2026-12-20). `at` is where the token stands after this push.
+      const at = stop.moved ? { x: stop.x, y: stop.y } : { x: doc.x, y: doc.y };
+      await SR3ETokenNudge.offerCornered(doc, at);
       if (!stop.moved) return null;
       dest.x = stop.x; dest.y = stop.y;
     }

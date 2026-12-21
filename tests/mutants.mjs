@@ -4272,6 +4272,21 @@ export const MUTANTS = [
     },
   },
   {
+    id:     'cornered-flag-never-ends', suite: 'token-nudge', ...TOKENNUDGE, method: 'movesAway',
+    was:    'a target who stepped away from the wall kept the +2 TN, can\'t step back (SR3 p.124: it lasts until he can move)',
+    impl:   () => false,
+  },
+  {
+    id:     'cornered-gives-nothing', suite: 'token-nudge', ...TOKENNUDGE, method: 'corneredMod',
+    was:    'the cornered flag added no +2 to the target\'s target numbers (SR3 p.124)',
+    impl:   () => 0,
+  },
+  {
+    id:     'cornered-click-ungated', suite: 'token-nudge',
+    source: { file: 'scripts/sr3e.js', to: "if (!_mine(JSON.parse(btn.dataset.payload ?? '{}'))) return _denyBtn(btn, 'Only the target’s owner (or the GM) can say so.');", from: "" },
+    was:    'anyone could press +2 TN, can\'t step back on someone else\'s target',
+  },
+  {
     id:     'pushback-ignores-walls',
     suite:  'token-nudge',
     ...TOKENNUDGE, method: 'wallHit',
@@ -10869,6 +10884,16 @@ MUTANTS.push(
     impl: () => null,
   },
   {
+    id: 'neuro-communications-not-wired', suite: NEUROSUITE, ...NEURO, method: 'classify', needsOriginal: 'classifyOriginal',
+    was: 'commlinks, radios and other communications implants were left untagged (the maintainer, 2026-12-20: M&M p.8, most cyberware is wired)',
+    impl(item) { return item?.system?.cyberwareCategory === 'Communications' ? false : this.classifyOriginal(item); },
+  },
+  {
+    id: 'neuro-cyberweapons-not-wired', suite: NEUROSUITE, ...NEURO, method: 'classify', needsOriginal: 'classifyOriginal',
+    was: 'hand blades, spurs and razors were left untagged (the maintainer, 2026-12-20)',
+    impl(item) { return item?.system?.cyberwareCategory === 'Cyberweapons' ? false : this.classifyOriginal(item); },
+  },
+  {
     id: 'neuro-cyberlimb-mods-wired', suite: NEUROSUITE, ...NEURO, method: 'classify', needsOriginal: 'classifyOriginal',
     was: 'every cyberlimb mod counted as wired, though most have no neural connection (M&M p.38)',
     impl(item) { return item?.system?.cyberwareCategory === 'Cyberlimb Mods' ? true : this.classifyOriginal(item); },
@@ -10906,6 +10931,53 @@ MUTANTS.push(
     id: 'ef434-daredevil-confirm-ignores-pool', suite: EF434,
     source: { file: 'scripts/SR3EEdgesFlaws.js', to: "await actor.update({ 'system.karmaPool': g.to }, { ledgerReason: 'Daredevil: the session", from: "await actor.update({ 'system.karmaPool': g.from }, { ledgerReason: 'Daredevil: the session" },
     was: 'the GM\'s ✅ ticked the box but wrote the Pool unchanged',
+  },
+);
+
+MUTANTS.push(
+  {
+    id: 'ef436-daredevil-session-end-keeps-the-point', suite: EF434, ...EDGEFLAW, method: 'daredevilSessionEnd',
+    was: 'the Karma Pool refresh left Daredevil\'s session point on the Pool (SRComp p.29: it lasts one session)',
+    impl({ used = false, pool = 0 } = {}) { return { ok: used, from: pool, to: pool, clearBox: used, warnings: [] }; },
+  },
+  {
+    id: 'ef436-daredevil-session-end-unused-costs-a-point', suite: EF434, ...EDGEFLAW, method: 'daredevilSessionEnd',
+    was: 'ending the session took a Pool point from a character who never used Daredevil',
+    impl({ pool = 0 } = {}) { return { ok: pool > 0, from: pool, to: Math.max(0, pool - 1), clearBox: true, warnings: [] }; },
+  },
+  {
+    id: 'ef436-refresh-forgets-daredevil', suite: EF434,
+    source: { file: 'scripts/documents/SR3EActor.js', to: "await game.sr3e?.SR3EEdgesFlaws?.endDaredevilSession(this, { why: 'Karma Pool refreshed' });", from: "" },
+    was: 'Refresh Karma Pools never ended Daredevil\'s session point',
+  },
+);
+
+/* ═══ TODO 436 — Initiative: Simsense Vertigo and Combat Paralysis (SRComp pp.25, 22) ═══ */
+MUTANTS.push(
+  {
+    id: 'ef436-vertigo-ignores-active-box', suite: EF434, ...EDGEFLAW, method: 'initiativeMod',
+    was: 'Simsense Vertigo cut Initiative even when its "while using simsense gear" box was clear',
+    impl(rows) { const r = (rows ?? []).find(x => x.key === 'simsense-vertigo'); return r ? { value: -1, note: 'Simsense Vertigo -1 (SRComp p.25)' } : { value: 0, note: '' }; },
+  },
+  {
+    id: 'ef436-vertigo-no-initiative-penalty', suite: EF434, ...EDGEFLAW, method: 'initiativeMod',
+    was: 'Simsense Vertigo\'s -1 Initiative was left to the GM again',
+    impl() { return { value: 0, note: '' }; },
+  },
+  {
+    id: 'ef436-paralysis-minimum-one-die', suite: EF434, ...EDGEFLAW, method: 'paralysisMinimum',
+    was: 'Combat Paralysis took base + 1 instead of base + one per Initiative die',
+    impl({ rows, first = false, base = 0, dice = 1 } = {}) { return { offer: !!first && this.combatParalysis(rows).has, score: base + 1, dice: Array.from({ length: Math.max(1, dice) }, () => 1) }; },
+  },
+  {
+    id: 'ef436-paralysis-offered-every-roll', suite: EF434, ...EDGEFLAW, method: 'paralysisMinimum', needsOriginal: 'paralysisMinimumOriginal',
+    was: 'Combat Paralysis offered the minimum on every Initiative roll, not just the first of a combat',
+    impl(a = {}) { return this.paralysisMinimumOriginal({ ...a, first: true }); },
+  },
+  {
+    id: 'ef436-combat-never-says-first', suite: EF434,
+    source: { file: 'scripts/documents/SR3ECombat.js', to: "rollInitiative({ firstOfCombat: c.initiative == null })", from: "rollInitiative()" },
+    was: 'the combat never told the roll it was a combatant\'s first, so Combat Paralysis was never offered',
   },
 );
 

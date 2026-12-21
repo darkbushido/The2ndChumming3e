@@ -40,7 +40,8 @@ export class SR3ECombat extends Combat {
       if (vehiclesToSync.has(c.id)) continue; // initiative will be copied from rigger below
 
       // Roll initiative using actor's method
-      const score = await c.actor.rollInitiative();
+      // `firstOfCombat`: this combatant has no Initiative yet — Combat Paralysis's first roll of the combat (SRComp p.22, TODO 436).
+      const score = await c.actor.rollInitiative({ firstOfCombat: c.initiative == null });
 
       // Store base initiative and calculate passes
       await c.update({

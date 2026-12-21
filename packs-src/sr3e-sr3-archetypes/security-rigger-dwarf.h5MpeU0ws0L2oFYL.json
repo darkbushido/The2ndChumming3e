@@ -301,7 +301,8 @@
         "essenceCostBase": 0,
         "costBase": 0,
         "availabilityBase": "",
-        "srcgName": "Vehicle Ctrl Rig [3]"
+        "srcgName": "Vehicle Ctrl Rig [3]",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -492,7 +493,8 @@
         "essenceCostBase": 0,
         "costBase": 0,
         "availabilityBase": "",
-        "srcgName": "Eyes, Flare Comp"
+        "srcgName": "Eyes, Flare Comp",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -654,7 +656,8 @@
         "bonusInitDice": 0,
         "essenceCostBase": 0,
         "costBase": 0,
-        "availabilityBase": ""
+        "availabilityBase": "",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -917,7 +920,8 @@
         "essenceCostBase": 0,
         "costBase": 0,
         "availabilityBase": "",
-        "modFor": "cyberlimb"
+        "modFor": "cyberlimb",
+        "neurological": false
       },
       "effects": [],
       "folder": null,
@@ -1095,7 +1099,8 @@
         "essenceCostBase": 0,
         "costBase": 0,
         "availabilityBase": "",
-        "modFor": "cyberlimb"
+        "modFor": "cyberlimb",
+        "neurological": false
       },
       "effects": [],
       "folder": null,

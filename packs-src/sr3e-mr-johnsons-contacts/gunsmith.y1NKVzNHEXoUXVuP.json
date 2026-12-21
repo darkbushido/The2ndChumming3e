@@ -474,7 +474,8 @@
         "rating": 1,
         "description": "+2RCT, +1INI\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Reflex or speed enhancement: extra Reaction and extra Initiative dice while active. It does not stack with other reflex systems. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); it adds +2 Reaction, +1 Initiative dice to the character automatically while installed (the sheet's attribute totals show it); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "bonusRea": 2,
-        "bonusInitDice": 1
+        "bonusInitDice": 1,
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -513,7 +514,8 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": null,
-        "description": "Low-light vision\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+        "description": "Low-light vision\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -700,7 +702,8 @@
             "value": 1,
             "perRating": true
           }
-        ]
+        ],
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -809,7 +812,8 @@
         "bookPage": "sr3.299",
         "grade": "Standard",
         "rating": 5,
-        "description": "+5 die to sound Perception, 10x against white noise\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An implant that changes or protects hearing — filters, amplification, other frequencies, recording. It costs Essence. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+        "description": "+5 die to sound Perception, 10x against white noise\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An implant that changes or protects hearing — filters, amplification, other frequencies, recording. It costs Essence. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -883,7 +887,8 @@
         "bookPage": "mm.31",
         "grade": "Standard",
         "rating": null,
-        "description": "-2 to TNs for firing a Smartlink-II weapon, +2 Called Shot modifier\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An internal smartgun link: with a smartgun, −2 to Firearms target numbers (a Smartlink-2 does a little more). It works only with a compatible gun. <em>(M&amp;M p.31)</em></p><p><strong>In this system:</strong> Automated: Essence 0.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+        "description": "-2 to TNs for firing a Smartlink-II weapon, +2 Called Shot modifier\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An internal smartgun link: with a smartgun, −2 to Firearms target numbers (a Smartlink-2 does a little more). It works only with a compatible gun. <em>(M&amp;M p.31)</em></p><p><strong>In this system:</strong> Automated: Essence 0.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -923,7 +928,8 @@
         "grade": "Standard",
         "rating": null,
         "description": "Holds .5 Essence of ear mods free of Essence cost\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An implant that changes or protects hearing — filters, amplification, other frequencies, recording. It costs Essence. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.3 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); capacity 0.5; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
-        "srcgName": "Ears Cyber Repl"
+        "srcgName": "Ears Cyber Repl",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -997,7 +1003,8 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": null,
-        "description": "Holds .5 Essence of eye mods free of Essence cost\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); capacity 0.5; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+        "description": "Holds .5 Essence of eye mods free of Essence cost\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); capacity 0.5; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -1240,7 +1247,8 @@
         "bookPage": "sr3.299",
         "grade": "Standard",
         "rating": null,
-        "description": "Protect against loud/damaging sound\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An ear implant that changes or protects hearing — dampening loud noise, amplifying or shifting frequencies, or recording what is heard. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+        "description": "Protect against loud/damaging sound\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An ear implant that changes or protects hearing — dampening loud noise, amplifying or shifting frequencies, or recording what is heard. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -1451,7 +1459,8 @@
         "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": null,
-        "description": "Display text in field of vision\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+        "description": "Display text in field of vision\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
       },
       "effects": [],
       "folder": null,

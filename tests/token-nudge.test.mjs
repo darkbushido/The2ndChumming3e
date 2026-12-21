@@ -3,12 +3,13 @@
  * The geometry is pure; the source-level checks pin what the Foundry side must never do.
  */
 import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 const { TokenNudge } = await import('../scripts/data/token-nudge.mjs');
 const { SR3ETokenNudge } = await import('../scripts/SR3ETokenNudge.js');
 
 export const name = 'token-nudge';
 
-const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+const read = p => readSource(p);
 const close = (a, b) => Math.abs(a - b) < 1e-9;
 
 export async function run(t) {
@@ -97,5 +98,12 @@ export async function run(t) {
   t.ok('on a grid it stops on a whole square short of the wall', gridStop.x === 200 && gridStop.blocked && gridStop.moved);
   const pinned = TokenNudge.stopAtWall({ x: 100, y: 0 }, { x: 200, y: 0 }, [{ c: [101, -500, 101, 500] }], { gridSize: 100 });
   t.ok('a wall right there: blocked and not moved', pinned.blocked && !pinned.moved && pinned.x === 100);
+  /* ── A blocked push offers +2 TN, can't step back (SR3 p.124; maintainer 2026-12-20) ─────────── */
+  t.eq('the flag gives +2 while set and nothing otherwise', [TokenNudge.corneredMod(true), TokenNudge.corneredMod(undefined), TokenNudge.corneredMod(false)], [2, 0, 0]);
+  t.eq('the flag ends when the token moves (x or y changes), not on an unrelated update', [TokenNudge.movesAway({ x: 5 }), TokenNudge.movesAway({ y: 0 }), TokenNudge.movesAway({ name: 'x' }), TokenNudge.movesAway(null)], [true, true, false, false]);
+  t.ok('a push that stops at a wall offers the click (the warning stays; nothing is applied)', /offerCornered\(doc, at\)/.test(nudge) && /sr-cornered-btn/.test(nudge) && /Nothing changes until it is pressed/.test(nudge));
+  t.ok('the click sets the flag only while the token still stands where the push left it', /applyCornered/.test(nudge) && /setFlag\(NS, TokenNudge\.CORNERED_FLAG, true\)/.test(nudge) && /pl\.at/.test(nudge));
+  t.ok('the button is permission-gated (owner or GM) and one-shot guarded', /sr-cornered-btn'\)\.forEach[\s\S]{0,260}?_mine\(JSON\.parse[\s\S]{0,200}?addEventListener[\s\S]*?_claimBtn\(btn, mid, 'cornered', i\)/.test(hooks));
+  t.ok('the token\'s next move clears the flag, and rollPool adds the +2 to its tests', /Hooks\.on\('updateToken'[\s\S]*?unsetFlag\('The2ndChumming3e', TokenNudge\.CORNERED_FLAG\)/.test(hooks) && /TokenNudge\.corneredMod\(this\.getFlag/.test(actor));
   t.ok('the Foundry side warns and skips open doors', /stops at a wall/.test(nudge) && /WALL_DOOR_STATES/.test(nudge) && /clipToWalls/.test(nudge));
 }

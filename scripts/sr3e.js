@@ -89,6 +89,7 @@ import { SR3EHealing } from './SR3EHealing.js';
 import { SR3EPerception } from './SR3EPerception.js';
 import { SR3ETraining } from './SR3ETraining.js';
 import { SR3ETokenNudge } from './SR3ETokenNudge.js';
+import { TokenNudge } from './data/token-nudge.mjs';
 import { SR3EDrugs } from './SR3EDrugs.js';
 import { SR3EActionLedger } from './SR3EActionLedger.js';
 import { SR3EDroneNetwork } from './SR3EDroneNetwork.js';
@@ -2589,6 +2590,20 @@ Hooks.on('updateItem', async (item, changes, options) => {
     why: `Matrix Condition Monitor full (MDF p.26).${host ? '' : ' No host is linked, so Power is read as 6 — correct it if the host that dumped them rates differently.'}`,
   });
 });
+// 🎲 Daredevil's "Used this session" box cleared by hand ends the session's point (SRComp p.29, the maintainer 2026-12-20). The module's own writes
+// carry `sr3eDaredevil` so the point is not taken twice. Only the one client that made the change acts (Ledger lines are GM-routed by the actor update).
+Hooks.on('updateItem', async (item, changes, options, userId) => {
+  if (userId !== game.user?.id || options?.sr3eDaredevil || _changed(changes, 'system.active') !== false) return;
+  const actor = item.parent;
+  if (!actor || actor.documentName !== 'Actor' || !game.sr3e?.EdgesFlaws?.daredevil(game.sr3e.EdgesFlaws.rows([item])).has) return;
+  await game.sr3e.SR3EEdgesFlaws.endDaredevilSession(actor, { boxAlreadyClear: true, why: '"Used this session" cleared' });
+});
+// 🧱 The cornered +2 ends when the token next moves (SR3 p.124). The nudge that set it moved the token BEFORE the flag, so it is not undone by itself.
+Hooks.on('updateToken', async (doc, changes, _options, userId) => {
+  if (userId !== game.user?.id || !TokenNudge.movesAway(changes)) return;
+  const actor = doc.actor;
+  if (actor?.getFlag?.('The2ndChumming3e', TokenNudge.CORNERED_FLAG)) await actor.unsetFlag('The2ndChumming3e', TokenNudge.CORNERED_FLAG);
+});
 Hooks.on('preUpdateActor', (actor, changes, options) => {
   if (_changed(changes, 'system.orthodoxMatrixCM.value') === undefined) return;
   options.sr3eOrthoCmBefore = actor.system.orthodoxMatrixCM?.value ?? 0;
@@ -3786,6 +3801,23 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       catch (err) { console.error('SR3E | token nudge failed', err); ui.notifications?.error(err.message); }
       // Cancelled or failed → usable again, and the claim released so it can be pressed.
       if (SR3ETokenNudge.settleButton(btn, moved)) _usedButtons.delete(`${mid}|pushback|${i}`);
+    });
+  });
+
+  // 🧱 +2 TN, can't step back — offered by a push that stopped at a wall (SR3 p.124). Owner or GM; one click.
+  html.querySelectorAll('.sr-cornered-btn').forEach((btn, i) => {
+    if (!_checkBtn(btn, mid, 'cornered', i)) return;
+    try {
+      if (!_mine(JSON.parse(btn.dataset.payload ?? '{}'))) return _denyBtn(btn, 'Only the target’s owner (or the GM) can say so.');
+    } catch { /* unreadable payload — leave the button alone */ }
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'cornered', i)) return;
+      let ok = false;
+      try { ok = await SR3ETokenNudge.applyCornered(JSON.parse(btn.dataset.payload ?? '{}')); }
+      catch (err) { console.error('SR3E | cornered failed', err); ui.notifications?.error(err.message); }
+      if (ok) { btn.disabled = true; btn.textContent = '🧱 +2 TN applied'; } else _usedButtons.delete(`${mid}|cornered|${i}`);
     });
   });
 

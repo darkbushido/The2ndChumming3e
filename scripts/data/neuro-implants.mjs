@@ -9,14 +9,18 @@
  * (M&M p.8), but "most devices installed in a cyberlimb do not have a direct neural connection to the brain" unless they are fitted
  * with a direct neural interface (M&M pp.38, 41); and cultured bioware is "known collectively as neural bioware… usually attached to the
  * brain or neural pathways" (M&M p.71). `classify` is that judgement by category and name, used to set the flag in `packs-src` and by the
- * 0.10.0 migration for copies a world already owns. ⚠ It only ever SETS the flag: a GM who ticked a box by hand is never undone, and
+ * 0.10.0 migration for copies a world already owns. (Communications implants and cyberweapons are tagged too — the maintainer, 2026-12-20.) ⚠ It only ever SETS the flag: a GM who ticked a box by hand is never undone, and
  * one who unticked it keeps a clear box only until the next release's migration, which this deliberately does not repeat.
  */
 
 const lower = v => String(v ?? '').toLowerCase();
 
 /** Categories whose implants are wired to the brain or nerves by the book. */
-const NEURAL_CATEGORIES = new Set(['headware', 'eyeware', 'earware', 'senseware', 'matrixware', 'rigger']);
+const NEURAL_CATEGORIES = new Set(['headware', 'eyeware', 'earware', 'senseware', 'matrixware', 'rigger',
+  // The maintainer's ruling of 2026-12-20, reading M&M p.8 ("most cyberware" is wired to the nerves) wide: communications implants (commlinks, radios,
+  // transducers, voice modulators) and cyberweapons (hand blades, spurs, razors, cyberguns) are tagged too. A cyberlimb's built-in weapon or comm
+  // unit is a Cyberlimb Mod and stays clear (M&M pp.38, 41).
+  'communications', 'cyberweapons']);
 
 /** Within these, the exceptions: nothing in them is wired (a bomb in the skull, a cosmetic eye, a tooth). */
 const NOT_WIRED = /cosmetic|protective cover|cranial bomb|tooth compartment|compartment|bone lac|dermal|filter:|autoinject|air tank|tracheal|lockpick|scanner|fingerprint|body plating/i;

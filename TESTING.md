@@ -5357,3 +5357,27 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] Drag the Foot Anchor (4 ECU) onto the same hand: a warning appears, it is installed, and the row turns amber **⚠ 4.5 / 2 ECU**, the tooltip adds *over capacity*. Drag the Foot Anchor onto the Obvious Cyberarm instead (it is the same actor, so it MOVES): the hand goes back to 0.5 / 2 and the arm shows 4 / 10; Essence is unchanged by the move.
 - [ ] Eyes, Cyber Replacement with two .2 options reads **.4 / .5 Essence free**; a third turns it amber.
 - [ ] An implant that holds nothing (a Datajack) shows no capacity text.
+
+## 212. 🎲 Daredevil's point ends with the session (TODO 434 ruling — SRComp p.29; JS only, **reload all clients**; a character with Daredevil and a Karma Pool of 3, GM client)
+
+- [ ] Use the point and press the GM ✅: the Pool reads 4 and the box is ticked. On the character's sheet press **🍀 Refresh** (or GM tools **Refresh Karma Pools**): the Pool is back to 3, the box is clear, a card says the point ends with the session, and the 📒 Ledger has a **Karma Pool** line "Daredevil's point ends with the session — Karma Pool refreshed".
+- [ ] Press ✅ again, then clear the **Used this session** box by hand: the Pool drops by 1 once (no second drop), with a Ledger line "… \"Used this session\" cleared".
+- [ ] With the box clear (never used) a Refresh changes the Pool by nothing. With the Pool at 0 and the box ticked, a Refresh clears the box and the Pool stays 0.
+
+## 213. 🧠 Communications implants and cyberweapons carry the neurological tag (maintainer ruling 2026-12-20 — M&M p.8; **full Foundry restart** (packs rebuilt); a world with a character who owns a Commlink, a Radio, a Hand Blade and a Datajack)
+
+- [ ] In the Cyberware compendiums, a **Commlink**, **Radio**, **Voice Modulator**, **Hand Blade**, **Spur** and **Hand Razors** show the item sheet's *Neurological* box ticked; a **Cyberlimb Mod** such as *Personal Comm Unit (Cyberlimb)* is clear.
+- [ ] After the 0.10.0 migration an owned Commlink and Hand Blade are ticked; one a GM unticked by hand stays unticked on a later run only if it was ticked-then-cleared after the migration (the migration only sets, never clears).
+- [ ] Archetype characters (Street Samurai, The Face) import with their commlinks and blades ticked.
+
+## 214. ⚡ Simsense Vertigo and Combat Paralysis reach the Initiative roll (TODO 436 — SRComp pp.25, 22; JS only, **reload all clients**; a character with Reaction 5 and 1d6, a second with 3 dice of wired reflexes, in an encounter)
+
+- [ ] Give the first the **Simsense Vertigo** Flaw, box clear: Initiative is the usual 5 + 1d6. Tick **Active**: the card shows "⚖ Simsense Vertigo -1 (SRComp p.25) → 4 base" and the score is 4 + the die. A Shift-click physical-dice roll shows the same base.
+- [ ] Give the second **Combat Paralysis** and Begin Encounter: a dialog offers the minimum (base + 3, every die a 1). Yes: three 1s, the card says Combat Paralysis took the minimum. No: it rolls normally. Next round it does NOT ask. A combatant added mid-combat is asked on its first roll only.
+- [ ] A character with neither Edge/Flaw rolls exactly as before.
+
+## 215. 🧱 A push stopped at a wall offers +2 TN, can't step back (TODO 313 ruling — SR3 p.124; JS only, **reload all clients**; as §210 plus Player2 owning the target)
+
+- [ ] After a ↩ push stops at a wall (or is against one), a chat card appears with **+2 TN, can't step back**; nothing is changed yet and a skill roll by the target has no cornered note.
+- [ ] Player2 (owner) and the GM can press it; the other player sees it greyed with the reason. It cannot be pressed twice. A card pressed after the token has moved warns "has moved since" and does nothing.
+- [ ] Pressed: a card says +2, and the target's next skill/attack rolls show "(cornered +2, SR3 p.124)" and a TN two higher; a Damage Resistance roll is unchanged. Move the token (drag or ↩ Step): the next roll has no +2 and the actor's `cornered` flag is gone.

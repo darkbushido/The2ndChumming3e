@@ -143,6 +143,23 @@ export class SR3EEdgesFlaws {
     return true;
   }
 
+  /**
+   * The session ends (SRComp p.29, the maintainer 2026-12-20): the GM's Refresh Karma Pools, or a cleared "Used this session" box, takes the
+   * session's point off the Pool as a Ledger line. `boxAlreadyClear` is the hand-cleared case (the hook); otherwise the box is cleared here.
+   * Never below 0; nothing happens for an Edge never used. Called by whoever performs the GM action, so it needs no GM routing of its own.
+   */
+  static async endDaredevilSession(actor, { boxAlreadyClear = false, why = 'the session ended' } = {}) {
+    const dd = EdgesFlaws.daredevil(SR3EEdgesFlaws.rows(actor));
+    if (!dd.has) return false;
+    const item = actor.items.find(i => i.id === dd.id) ?? [...actor.items].find(i => EdgesFlaws.daredevil(EdgesFlaws.rows([i])).has);
+    const g = EdgesFlaws.daredevilSessionEnd({ has: true, used: boxAlreadyClear || dd.used, pool: actor.system?.karmaPool ?? 0 });
+    if (!g.clearBox) return false;
+    if (g.ok) await actor.update({ 'system.karmaPool': g.to }, { ledgerReason: `Daredevil's point ends with the session — ${why} (SRComp p.29)` });
+    if (item && item.system.active) await item.update({ 'system.active': false }, { sr3eDaredevil: true });
+    if (g.ok) await say(actor, `<div class="sr-roll-result">🎲 ${esc(actor.name)}'s Daredevil point ends with the session: Karma Pool ${g.from} → ${g.to}.</div>`);
+    return g.ok;
+  }
+
   /** The GM's ↺: the point comes back off the Pool and the box is cleared, as one more Ledger line. */
   static async takeBackDaredevil(pl) {
     const actor = actorFrom(pl.actorId);
@@ -151,7 +168,7 @@ export class SR3EEdgesFlaws {
     const g = EdgesFlaws.daredevilTakeBack({ used: !!item.system.active, pool: actor.system?.karmaPool ?? 0 });
     if (!g.ok) { ui.notifications.warn(`${actor.name}: ${g.warnings[0]}`); return false; }
     await actor.update({ 'system.karmaPool': g.to }, { ledgerReason: 'Daredevil point taken back (SRComp p.29)' });
-    await item.update({ 'system.active': false });
+    await item.update({ 'system.active': false }, { sr3eDaredevil: true });
     await say(actor, `<div class="sr-roll-result">↺ ${esc(actor.name)}'s Daredevil point is taken back: Karma Pool ${g.from} → ${g.to}, "Used this session" cleared.</div>`);
     return true;
   }
