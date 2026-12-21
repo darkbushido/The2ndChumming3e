@@ -5499,7 +5499,7 @@ _prepareCharacter(sys, attr) {
       let dM; try { dM = canvas.grid.measurePath([center, tok.center])?.distance ?? Infinity; } catch { dM = Infinity; }
       if (dM > state.aoeRadius) continue;
       if (SR3EActor._wallBetween(center, tok.center)) shielded.push({ actor: tok.actor, dist: Math.round(dM), at: tok.center });
-      else hits.push({ actor: tok.actor, dist: Math.round(dM) });
+      else hits.push({ actor: tok.actor, dist: Math.round(dM), at: tok.center });
     }
 
     // Per-target codes: Chunky Salsa GUI (confined) or open-air power − distance.
@@ -5510,6 +5510,9 @@ _prepareCharacter(sys, attr) {
       codes = (await game.sr3e.openChunkySalsa({
         power: basePower, level, actorIds: hits.map(h => h.actor.id), returnOnly: true,
         falloff: Blast.rate(state.aoeBlast),   // its own falloff (#159)
+        // TODO 204: where the grenade landed, who stands where, and the scene's walls — the tool reads the map instead of asking.
+        scene: { centre: { x: center.x, y: center.y }, pxPerMetre: SR3EWallBarrier.pxPerMetre(),
+          targets: hits.map(h => ({ ref: actorRef(h.actor), at: h.at })) },
       })) ?? [];
     } else {
       const perM = Blast.rate(state.aoeBlast);   // its own falloff, p.119 (TODO 150)
@@ -5558,7 +5561,7 @@ _prepareCharacter(sys, attr) {
     }
 
     let hitLines = codes.length
-      ? codes.map(t => `<div style="font-size:11px;margin-top:2px"><strong>${t.name}</strong>: ${t.power}${t.level}${t.dist != null ? ` <span style="color:var(--sr-muted)">(${t.dist}m)</span>` : ''}${t.staged ? ` <span style="color:var(--sr-gold)">(staged up by ${successes} hit${successes !== 1 ? 's' : ''}, p.119)</span>` : ''}</div>`).join('')
+      ? codes.map(t => `<div style="font-size:11px;margin-top:2px"><strong>${t.name}</strong>: ${t.power}${t.level}${t.dist != null ? ` <span style="color:var(--sr-muted)">(${t.dist}m)</span>` : ''}${t.staged ? ` <span style="color:var(--sr-gold)">(staged up by ${successes} hit${successes !== 1 ? 's' : ''}, p.119)</span>` : ''}${t.waves?.length > 1 ? ` <span style="color:var(--sr-muted)">(${t.waves.map(w => w.power).join(' + ')}: ${t.waves.length} waves, p.119)</span>` : ''}</div>`).join('')
       : unharmed.length ? '' : '<div style="font-size:11px;color:var(--sr-muted)">No one caught in the blast.</div>';
     hitLines += unharmed.map(t => `<div style="font-size:11px;margin-top:2px;color:var(--sr-muted)"><strong>${t.name}</strong>: no effect — Light damage cannot affect a vehicle (SR3 p.149)</div>`).join('');
     // Behind a wall (TODO 149): Power as it reaches the wall, and the GM's button for a wall that falls.

@@ -58,9 +58,11 @@ export async function run(t) {
   // TODO 159 — the Chunky Salsa calculator takes the same falloff, direct wave and rebounds alike.
   const sr3e = read('scripts/sr3e.js');
   t.ok('the confined-space calculator is handed the grenade\'s falloff', /falloff: Blast\.rate\(state\.aoeBlast\)/.test(actor));
-  const calc = sr3e.slice(sr3e.indexOf('function calcBlastM'), sr3e.indexOf('function calcBlastM') + 1400);
-  t.is('every wave it computes goes through Blast.power', (calc.match(/Blast\.power\(power, [^)]*, FALLOFF\)/g) ?? []).length, 4);
+  // TODO 204 moved the waves into scripts/data/chunky-salsa.mjs: the direct wave, each rebound and the Power at a wall.
+  const calc = read('scripts/data/chunky-salsa.mjs');
+  t.is('every wave it computes goes through Blast.power', (calc.match(/Blast\.power\(power, [^)]*, perMetre\)/g) ?? []).length, 3);
   t.ok('…and none is a bare power − distance', !/=\s*power - /.test(calc));
+  t.ok('…the tool hands its falloff to them', /calcBlastM = \(amx, amy, ws, pw\) => ChunkySalsa\.waves\(amx, amy, ws, pw, FALLOFF\)/.test(sr3e));
   t.ok('a wave reaches half as far at −1/.5m: 10 − 2·(2·2) = 2, not 6',
     Blast.power(10, 2 * 2, def) === 2 && Blast.power(10, 2 * 2, off) === 6);
 

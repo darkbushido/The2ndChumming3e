@@ -173,6 +173,29 @@ export class SR3EWallBarrier {
     return { sceneId: scene.id, wallId: wall.id, impact: pt, rating: SR3EWallBarrier.rating(wall) };
   }
 
+  /**
+   * The scene's walls a blast can meet, as plain data for the Chunky Salsa tool (TODO 204): movement-blocking walls that are not
+   * an open door — the walls `hitBetween` and `_wallSegments` stop a grenade at — each with its Barrier Rating. A wall the 🧱 flow
+   * opened (a door set open, a whole segment made non-blocking) is therefore not offered and cannot reflect.
+   * `radiusPx` limits it to walls whose box meets the circle about `centre`.
+   * @returns {{id:string, c:number[], rating:number|null, material:string, door:string}[]}
+   */
+  static blastWalls(centre, radiusPx = Infinity, scene = canvas?.scene) {
+    if (!scene || !centre) return [];
+    const NONE = CONST.WALL_MOVEMENT_TYPES?.NONE ?? 0;
+    const OPEN = CONST.WALL_DOOR_STATES?.OPEN ?? 1;
+    const out = [];
+    for (const w of scene.walls ?? []) {
+      if (w.move === NONE || w.ds === OPEN) continue;
+      const [x0, y0, x1, y1] = w.c;
+      if (Math.max(x0, x1) < centre.x - radiusPx || Math.min(x0, x1) > centre.x + radiusPx
+       || Math.max(y0, y1) < centre.y - radiusPx || Math.min(y0, y1) > centre.y + radiusPx) continue;
+      const r = SR3EWallBarrier.rating(w);
+      out.push({ id: w.id, c: [x0, y0, x1, y1], rating: r.rating, material: r.material, door: r.door });
+    }
+    return out;
+  }
+
   /* ------------------------------------------------------------------ */
   /*  The offer card and its two buttons                                 */
   /* ------------------------------------------------------------------ */

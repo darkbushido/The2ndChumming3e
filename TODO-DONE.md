@@ -8446,7 +8446,7 @@ limited spells (#223), willing targets (#191), touch-range spells, the missing s
 tortoise immunity and cold/hot ASIST (#292), crossbow Strength Minimum, Legality Codes, Concealability searches,
 rigger-adapted drones (#231), spare clips (#203), rigger damage (#199). **Already tracked elsewhere:** permanent-spell
 time [#229](#229), detection range [#230](#230), Magic Loss [#236](#236), spells on vehicles [#238](#238), chunky-salsa
-walls [#204](TODO.md#204)/[#209](#209). **Still open, split by area:** [#369](#369) foci and conjuring, [#370](#370)
+walls [#204](#204)/[#209](#209). **Still open, split by area:** [#369](#369) foci and conjuring, [#370](#370)
 spellcasting, [#371](#371) astral and nature spirits, [#372](#372) Matrix, [#373](#373) combat, [#374](#374) street.
 Source list: `audit/rules-check-0.6.1.md`.
 
@@ -8884,6 +8884,32 @@ offers only that weapon's clips, and a clip's capacity is its weapon's. Loose ro
 (p.279). This needs an item link and the purchase and reload flows, so it's a feature and goes on a branch,
 with a migration for existing clips (unkeyed clips fit anything until they're assigned).
 
+## 204. ✅ Chunky Salsa ignores the map — asks the GM to draw walls the scene already has — **reported in play, 2026-10-11** (680422a4, ccff9e22)
+
+**Group:** ✨ Features & UI · **Systems:** ranged, damage
+
+A grenade thrown in a confined space opens the Chunky Salsa tool, which then asks the GM to draw the
+walls even though the scene has them. The cause: `_openChunkySalsaCalculator` (`scripts/sr3e.js`)
+is a standalone sketchpad that never reads the canvas.
+- **Walls start empty** (`const walls = []`); the only way to add one is clicking on its own
+  420×420 canvas (25 px/m). It never reads the scene's wall documents.
+- **Actors are placed in a ring 3 m from the centre**, not at their token positions, so they have
+  to be dragged into place too.
+- **The blast centre is not where the grenade landed.** The grenade flow
+  (`SR3EActor._postWaveCard`, the `state.aoeChunky` branch) passes only `power`, `level`,
+  `actorIds`, `returnOnly` and `falloff`. It does not pass the scatter point, the token positions
+  or the walls, even though it knows them.
+
+Wanted: when opened from a grenade on a scene, seed the tool from the canvas. Use the scatter
+point as the centre, put the actors at their token offsets in metres, and pre-fill the scene walls
+within the blast radius. All of it stays draggable and deletable (the stats stay editable, per the
+ethos). Opened from the sidebar with no grenade, it keeps working as today. Put the
+scene-to-metres conversion and the wall clipping in a pure module under `scripts/data/` so they can
+be tested. Decide with the maintainer which wall types count (doors, windows, terrain walls).
+Related: "chunky-salsa wall strength" in [#176](#176). The tool has walls but no barrier ratings.
+
+**Maintainer's ruling, 2026-12-21:** keep as built — a wall falls only when breached (Power over twice its rating); a damaged wall still reflects; the GM can flip any wall.
+
 ## 205. ✅ Chunky Salsa's Power box shows 10 instead of the grenade's Power — **reported in play, 2026-10-11** · fixed `3d218466`
 
 The `#cs-power` input in `_openChunkySalsaCalculator` (`scripts/sr3e.js`) is hard-coded
@@ -8928,7 +8954,7 @@ afterwards. Wanted:
   config dialog through its render hook. Add a bulk set: select walls, pick a material from the
   Barrier Rating Table (SR3 p.124, `SR3E.barrierRatings`). Add a scene default for walls nobody set.
 - **Read it, don't ask.** The 🧱 "wall fell" dialog (`handleBlastWallFell`) and Chunky Salsa
-  ([#204](TODO.md#204)) take the rating from the wall that blocked the blast. It stays editable in the
+  ([#204](#204)) take the rating from the wall that blocked the blast. It stays editable in the
   dialog.
 - **Apply the Barrier Effect Table (SR3 p.124) to the wall, by GM click.** Offer, never apply: the
   card offers the result and the GM clicks.
@@ -8947,7 +8973,7 @@ afterwards. Wanted:
   reaches a wall's end or a wall is shorter than ½ m; and whether a hole lets later blasts and
   line of sight through (it should, as walls are just gone there).
 
-Related: [#204](TODO.md#204) (Chunky Salsa reads map walls) and "chunky-salsa wall strength" in
+Related: [#204](#204) (Chunky Salsa reads map walls) and "chunky-salsa wall strength" in
 [#176](#176). This is a feature, so it goes on a branch.
 
 **Shooting a barrier — added 2026-10-18 from the 0.7.0 rules check** (`rules/weapons.md#94`, `#95`, `#97`).
@@ -8963,7 +8989,7 @@ original (↩ restore); APDS / flechette / explosive and firing-through in the B
 TESTING 194). Rulings taken, for the maintainer to confirm: a door takes its rating from its material (security ×2) and is set open at
 ½ / 0 (SR3 p.125); a hole that runs past a wall's end is clamped to leave one stub; a wall shorter than the hole is kept but stops
 blocking (so restore can bring it back); a hole is just gone wall, so later blasts and line of sight pass. Chunky Salsa does not read map
-walls yet (that is [#204](TODO.md#204)); it will take the rating from `SR3EWallBarrier.rating` when it does.
+walls yet (that is [#204](#204)); it will take the rating from `SR3EWallBarrier.rating` when it does.
 
 ## 210. ✅ Throwing a grenade asks for the firearms skill — **reported in play, 2026-10-11** · fixed `3d218466`
 
