@@ -11707,6 +11707,17 @@ mode (10 m); Blind Fire is offered in the ranged window for an invisible target 
 technological sight). TESTING §179. Maintainer questions in the worker's report: does Improved Invisibility fool ultrasound
 (M&M p.18 says no); is Blind Fire the melee rule too.
 
+## 358. ✅ 🏁 Chase tracker: a range-band strip — **the maintainer, 2026-12-07** (0c60b05b)
+
+**Group:** ✨ Features & UI · **Systems:** vehicles, chat-cards
+
+Show a chase visually inside the existing chase tracker (`SR3EVehicleChase.js`), not as tokens on the canvas: one lane per
+vehicle with its token picture, the range band between each pursuer and its quarry, vehicle damage and who holds the lead.
+Display only — it reads what the tracker already holds; the GM still decides every outcome. Before building, check the SR3
+chase rules (Rigger 3 / core vehicle combat) for how range is tracked and quote the page. Feature: own branch, after 0.10.0.
+
+**Built 2026-12-21.** SR3 has no named range bands: distances are metres, set at the start (SR3 p.140 step 1) and recalculated from the new speeds each turn (p.140 step 7; p.142's worked turn); Rigger 3 Revised adds none. The strip (`scripts/data/chase-strip.mjs`, `_buildStrip` in `SR3EVehicleChase.js`) shows one lane per vehicle, metres behind/ahead of the quarry, closing/opening, the ramming reach (distance less than Acceleration, SR3 p.142), a damage bar and 👑 on the front-most vehicle. Tests `tests/chase-strip.test.mjs`, 12 mutants, TESTING §217. **Question for the maintainer:** name bands (e.g. by weapon range category) or keep metres plus the ramming reach?
+
 ## 360. ✅ Gunsmithing in play — designer, sheet and FCU (remainder of [#279](#279)) — **filed 2026-12-07** · `67725bcc`
 
 **Group:** ✨ Features & UI · **Systems:** gear, ranged
