@@ -34,7 +34,7 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**47 open.** 389 done — see [TODO-DONE.md](TODO-DONE.md).
+**46 open.** 390 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
