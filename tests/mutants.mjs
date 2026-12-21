@@ -140,6 +140,7 @@ const CC_KNOW   = { module: CC_MOD, klass: 'ContactKnowledge' };
 const CC_CONTEST = { module: CC_MOD, klass: 'ContactContest' };
 const CC_ENEMY  = { module: CC_MOD, klass: 'Enemies' };
 const CC_INTL   = { module: CC_MOD, klass: 'InternationalContacts' };
+const SALSA = { module: '../scripts/data/chunky-salsa.mjs', klass: 'ChunkySalsa' };
 const WALLBARRIER = { module: '../scripts/data/wall-barrier.mjs', klass: 'WallBarrier' };
 const LEGWORK = { module: '../scripts/data/legwork.mjs', klass: 'Legwork' };
 const GMONLY = { module: '../scripts/data/gm-only-fields.mjs', klass: 'GmOnlyFields' };
@@ -10968,5 +10969,71 @@ MUTANTS.push(
     id: 'ef435-scorched-never-looked-up', suite: EF434,
     source: { file: 'scripts/SR3EOrthoIC.js', to: 'IC.psychoTestOffered({ scorched: SR3EOrthoIC.isScorched(', from: 'IC.psychoTestOffered({ scorched: false && SR3EOrthoIC.isScorched(' },
     was: 'psychotropic IC never asked whether the decker was Scorched',
+  },
+);
+
+MUTANTS.push(
+  {
+    id: 'salsa-wall-falls-on-damage', suite: 'chunky-salsa', ...SALSA, method: 'holdsAt',
+    was: 'a wall that was only damaged (Power over half the doubled rating but short of a breach) was treated as fallen and stopped reflecting; SR3 p.119/p.124 — only a breach brings it down',
+    impl(p, r) { const v = { holds: false, unrated: false, result: 'damage', effectiveBR: 0 }; return r == null ? { holds: true, unrated: true, result: null, effectiveBR: null } : (p < Number(r) ? { ...v, holds: true } : v); },
+  },
+  {
+    id: 'salsa-wall-single-rating', suite: 'chunky-salsa', ...SALSA, method: 'holdsAt', needsOriginal: 'holdsAtOriginal',
+    was: 'the blast was compared with the Barrier Rating itself, not TWICE it (SR3 p.119: "twice the Barrier Rating")',
+    impl(p, r) { return r == null ? this.holdsAtOriginal(p, r) : this.holdsAtOriginal(p * 0.5, r); },
+  },
+  {
+    id: 'salsa-unrated-falls', suite: 'chunky-salsa', ...SALSA, method: 'holdsAt', needsOriginal: 'holdsAtOriginal',
+    was: 'a wall nobody had rated was assumed to fall, so a map full of unrated walls never reflected anything',
+    impl(p, r) { const v = this.holdsAtOriginal(p, r); return v.unrated ? { ...v, holds: false } : v; },
+  },
+  {
+    id: 'salsa-fallen-wall-reflects', suite: 'chunky-salsa', ...SALSA, method: 'waves', needsOriginal: 'wavesOriginal',
+    was: 'a wall that had fallen still reflected the shock wave back',
+    impl(x, y, walls, power, f) { return this.wavesOriginal(x, y, (walls ?? []).map(w => ({ ...w, holds: true })), power, f); },
+  },
+  {
+    id: 'salsa-fallen-wall-no-reduction', suite: 'chunky-salsa', ...SALSA, method: 'waves', needsOriginal: 'wavesOriginal',
+    was: 'a wave that came through a fallen wall kept its full Power instead of losing the wall\'s original Barrier Rating (SR3 p.119)',
+    impl(x, y, walls, power, f) { return this.wavesOriginal(x, y, (walls ?? []).map(w => w.holds === false ? { ...w, rating: 0 } : w), power, f); },
+  },
+  {
+    id: 'salsa-rebound-behind-adds-distance', suite: 'chunky-salsa', ...SALSA, method: 'waves', needsOriginal: 'wavesOriginal',
+    was: 'a rebound off a wall beyond the actor travelled 2W + D (as if the actor were on the other side) instead of 2W − D',
+    impl(x, y, walls, power, f) {
+      const out = this.wavesOriginal(x, y, walls, power, f); const D = Math.hypot(x, y);
+      return out.map(w => w.wall != null && /behind/.test(w.label) ? { ...w, path: w.path + 2 * D, power: Math.max(0, w.power - 2 * D * (f ?? 1)) } : w).filter(w => w.power > 0);
+    },
+  },
+  {
+    id: 'salsa-total-takes-largest', suite: 'chunky-salsa', ...SALSA, method: 'total',
+    was: 'a character struck twice took only the stronger wave, not the combined Power (SR3 p.119: 6 + 2 = 8)',
+    impl: waves => Math.round(Math.max(0, ...(waves ?? []).map(w => Number(w.power) || 0))),
+  },
+  {
+    id: 'salsa-reach-ignores-falloff', suite: 'chunky-salsa', ...SALSA, method: 'reach',
+    was: 'the blast reached Power metres whatever the grenade, so a defensive grenade (-2/m) offered walls it never touches',
+    impl: power => Math.max(0, Number(power) || 0),
+  },
+  {
+    id: 'salsa-offers-spent-walls', suite: 'chunky-salsa', ...SALSA, method: 'seed', needsOriginal: 'seedOriginal',
+    was: 'a wall where the blast had already run out (Power 0 at the wall) was still offered',
+    impl(p) { return this.seedOriginal({ ...p, power: Number(p.power) + 0.001 }); },
+  },
+  {
+    id: 'salsa-metres-not-scaled', suite: 'chunky-salsa', ...SALSA, method: 'toMetres',
+    was: 'token offsets were left in scene pixels, not converted to metres by the grid scale',
+    impl: (pt, centre) => ({ x: (Number(pt?.x) || 0) - (Number(centre?.x) || 0), y: (Number(pt?.y) || 0) - (Number(centre?.y) || 0) }),
+  },
+  {
+    id: 'salsa-override-lost', suite: 'chunky-salsa', ...SALSA, method: 'resuggest', needsOriginal: 'resuggestOriginal',
+    was: 'changing a rating threw away the verdict the GM had set by hand',
+    impl(w, power, f) { return this.resuggestOriginal({ ...w, overridden: false }, power, f); },
+  },
+  {
+    id: 'salsa-crosses-any-wall', suite: 'chunky-salsa', ...SALSA, method: 'crosses',
+    was: 'a fallen wall beyond the actor, or behind the blast, was counted as in the way',
+    impl: () => true,
   },
 );

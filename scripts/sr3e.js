@@ -121,6 +121,7 @@ import { SR3ECompendiumDirectory } from './SR3ECompendiumDirectory.js';
 import { SR3EQuery, SR3EQueue, SR3EGMUnavailable } from './SR3EQuery.js';
 import * as Sustaining from './data/sustaining.mjs';
 import { Blast } from './data/blast.mjs';
+import { ChunkySalsa } from './data/chunky-salsa.mjs';
 import { Barrier } from './data/barrier.mjs';
 import { NpcAmmo } from './data/npc-ammo.mjs';
 import { SR3ESenses } from './SR3ESenses.js';
@@ -1130,49 +1131,41 @@ async function _openChunkySalsaCalculator(opts = {}) {
     return hypot(px - (ax + t * dx), py - (ay + t * dy));
   }
 
-  // ── Blast physics (all in metres, blast at origin) ─────────────────────────
-  function calcBlastM(amx, amy, walls, power) {
-    const D = hypot(amx, amy);
-    const waves = [];
-    const direct = Blast.power(power, D, FALLOFF);
-    if (direct > 0) waves.push({ label: `Direct (${D.toFixed(1)}m)`, power: direct });
-    for (const w of walls) {
-      const W = distPtSeg(0, 0, w.x1, w.y1, w.x2, w.y2);
-      if (W < 0.05) continue;
-      let wp, label;
-      if (D < 0.05) {
-        wp = Blast.power(power, 2 * W, FALLOFF);
-        label = `Wall @${W.toFixed(1)}m`;
-      } else {
-        const proj = (amx / D) * (w.x1 + w.x2) / 2 + (amy / D) * (w.y1 + w.y2) / 2;
-        if (proj > D) {
-          wp    = Blast.power(power, 2 * W - D, FALLOFF);
-          label = `Behind @${W.toFixed(1)}m`;
-        } else {
-          wp    = Blast.power(power, 2 * W + D, FALLOFF);
-          label = `Opp. @${W.toFixed(1)}m`;
-        }
-      }
-      if (wp > 0) waves.push({ label, power: wp });
-    }
-    return waves;
-  }
+  // ── Blast physics (all in metres, blast at origin) — the rules live in scripts/data/chunky-salsa.mjs (TODO 204)
+  const calcBlastM = (amx, amy, ws, pw) => ChunkySalsa.waves(amx, amy, ws, pw, FALLOFF);
 
   // ── Mutable state ──────────────────────────────────────────────────────────
-  let eligible = game.actors.filter(a => (a.type === 'character' || a.type === 'npc') && game.sr3e.isLiveActor(a));
-  // The blast's own list when the grenade flow opened it; otherwise whoever is on the scene (F2).
-  eligible = opts.actorIds?.length ? eligible.filter(a => opts.actorIds.includes(a.id)) : game.sr3e.sceneFirst(eligible);
-  const actors   = eligible.map((a, i) => {
-    const angle = (2 * Math.PI * i / Math.max(eligible.length, 1)) - Math.PI / 2;
-    /* TODO 96 — opened from the Rollable Tables tab the list is everyone on the scene (everyone
-     * at all with no tokens down), so it starts unticked and the GM opts in the people actually
-     * near the blast. Opened by the grenade
-     * flow with `actorIds`, the list is already the actors the blast caught, so they start
-     * ticked. */
-    return { id: a.id, name: a.name, color: ACTOR_COLORS[i % ACTOR_COLORS.length],
-             mx: 3 * Math.cos(angle), my: 3 * Math.sin(angle), checked: !!opts.actorIds?.length };
-  });
-  const walls = [];
+  /* TODO 204 — opened by the grenade flow on a scene, the tool is seeded from the map: the blast centre is where the grenade
+   * landed, each target stands at its token's offset in metres, and the movement walls within the blast's reach come in with their
+   * Barrier Ratings. All of it stays draggable/editable. `opts.scene` = { centre, pxPerMetre, targets:[{ref, at}] }. */
+  const scene = opts.scene?.centre ? opts.scene : null;
+  const seed = scene ? ChunkySalsa.seed({
+    centre: scene.centre, pxPerMetre: scene.pxPerMetre, power: opts.power ?? 10, falloff: FALLOFF,
+    walls: SR3EWallBarrier.blastWalls(scene.centre, ChunkySalsa.reach(opts.power ?? 10, FALLOFF) * scene.pxPerMetre),
+    actors: scene.targets ?? [],
+  }) : null;
+  let actors;
+  if (seed && seed.actors.length) {
+    // One row per TOKEN, keyed by actorRef: two unlinked goons share an actor id but not a token (TODO 260).
+    actors = seed.actors.map((t, i) => {
+      const a = actorFrom(t.ref);
+      return a ? { id: t.ref, ref: t.ref, name: a.name, color: ACTOR_COLORS[i % ACTOR_COLORS.length], mx: t.mx, my: t.my, checked: true } : null;
+    }).filter(Boolean);
+  } else {
+    let eligible = game.actors.filter(a => (a.type === 'character' || a.type === 'npc') && game.sr3e.isLiveActor(a));
+    // The blast's own list when the grenade flow opened it; otherwise whoever is on the scene (F2).
+    eligible = opts.actorIds?.length ? eligible.filter(a => opts.actorIds.includes(a.id)) : game.sr3e.sceneFirst(eligible);
+    actors = eligible.map((a, i) => {
+      const angle = (2 * Math.PI * i / Math.max(eligible.length, 1)) - Math.PI / 2;
+      /* TODO 96 — opened from the Rollable Tables tab the list is everyone on the scene (everyone
+       * at all with no tokens down), so it starts unticked and the GM opts in the people actually
+       * near the blast. Opened by the grenade flow with `actorIds`, the list is already the actors
+       * the blast caught, so they start ticked. */
+      return { id: a.id, ref: actorRef(a), name: a.name, color: ACTOR_COLORS[i % ACTOR_COLORS.length],
+               mx: 3 * Math.cos(angle), my: 3 * Math.sin(angle), checked: !!opts.actorIds?.length };
+    });
+  }
+  const walls = seed ? seed.walls : [];
   let power = opts.power ?? 10, level = opts.level ?? 'S';
   let mode = 'idle'; // idle | draw_wall | drag_actor | drag_wall_end | drag_wall_mid
   let drag = null, wallStart = null, prevPx = 0, prevPy = 0;
@@ -1225,8 +1218,11 @@ async function _openChunkySalsaCalculator(opts = {}) {
     for (const w of walls) {
       const px1 = toPx(w.x1), py1 = toPy(w.y1), px2 = toPx(w.x2), py2 = toPy(w.y2);
       const mpx = (px1 + px2) / 2, mpy = (py1 + py2) / 2;
-      ctx.strokeStyle = '#8888cc'; ctx.lineWidth = 3;
+      // A wall that FALLS reflects nothing (TODO 204): drawn red and dashed.
+      ctx.strokeStyle = w.holds === false ? '#d05050' : '#8888cc'; ctx.lineWidth = 3;
+      ctx.setLineDash(w.holds === false ? [5, 4] : []);
       ctx.beginPath(); ctx.moveTo(px1, py1); ctx.lineTo(px2, py2); ctx.stroke();
+      ctx.setLineDash([]);
       // Endpoint handles
       ctx.fillStyle = '#aaaaee';
       for (const [ex, ey] of [[px1, py1], [px2, py2]]) { ctx.beginPath(); ctx.arc(ex, ey, 5, 0, 2 * Math.PI); ctx.fill(); }
@@ -1283,7 +1279,7 @@ async function _openChunkySalsaCalculator(opts = {}) {
 
       // Damage label below disc
       const waves  = calcBlastM(ac.mx, ac.my, walls, power);
-      const totalP = Math.round(waves.reduce((s, w) => s + w.power, 0));
+      const totalP = ChunkySalsa.total(waves);
       const dmgStr = waves.length ? `${totalP}${level}` : '—';
       const short  = ac.name.length > 11 ? ac.name.slice(0, 10) + '…' : ac.name;
       ctx.font = '9px monospace';
@@ -1320,13 +1316,14 @@ async function _openChunkySalsaCalculator(opts = {}) {
     if (e.button === 2) {
       e.preventDefault();
       if (mode === 'draw_wall') { mode = 'idle'; wallStart = null; }
-      else { const w = hitWall(px, py); if (w) walls.splice(walls.indexOf(w), 1); }
+      else { const w = hitWall(px, py); if (w) { walls.splice(walls.indexOf(w), 1); refreshWalls(); } }
       draw(canvas); return;
     }
 
     if (mode === 'draw_wall') {
       if (wallStart) {
-        walls.push({ x1: wallStart.mx, y1: wallStart.my, x2: toMx(px), y2: toMy(py) });
+        walls.push({ id: null, x1: wallStart.mx, y1: wallStart.my, x2: toMx(px), y2: toMy(py), rating: null, holds: true, unrated: true, overridden: false });
+        refreshWalls();
         mode = 'idle'; wallStart = null;
       }
       draw(canvas); return;
@@ -1363,12 +1360,53 @@ async function _openChunkySalsaCalculator(opts = {}) {
 
   function onUp(e, canvas) {
     if (mode === 'drag_actor' || mode === 'drag_wall_end' || mode === 'drag_wall_mid') {
-      mode = 'idle'; drag = null; draw(canvas);
+      const wasWall = mode !== 'drag_actor';
+      mode = 'idle'; drag = null;
+      if (wasWall) refreshWalls();
+      draw(canvas);
     }
   }
 
   // ── Dialog ─────────────────────────────────────────────────────────────────
   let proceed = false, finalPower = 0, finalLevel = 'S', finalTargets = [];
+
+  // ── Walls panel (TODO 204): each wall's rating and its holds/falls verdict, editable ─────────────────────
+  // Re-suggest the verdicts after the blast or a wall moved; a verdict the GM flipped by hand is kept.
+  function refreshWalls() {
+    walls.forEach((w, i) => { walls[i] = Object.assign(w, ChunkySalsa.resuggest(w, power, FALLOFF)); });
+    const host = document.getElementById('cs-walls');
+    if (host) host._render?.();
+  }
+  const wireWallRows = (el, canvas) => {
+    const host = el.querySelector('#cs-walls');
+    if (!host) return;
+    host._render = () => {
+      if (!walls.length) { host.innerHTML = '<div style="font-size:11px;color:var(--sr-muted)">No walls. Click the sketch to draw one.</div>'; return; }
+      host.innerHTML = walls.map((w, i) => `
+        <div style="display:flex;gap:6px;align-items:center;font-size:11px;margin-top:2px;flex-wrap:wrap" data-i="${i}">
+          <span style="min-width:150px">${w.id ? '🧱' : '✏'} Wall ${i + 1} · ${Number(w.distance ?? distPtSeg(0, 0, w.x1, w.y1, w.x2, w.y2)).toFixed(1)} m · Power there ${Math.round(w.atWall ?? 0)}</span>
+          <label>BR <input type="number" class="cs-wall-br" min="0" step="1" value="${w.rating ?? ''}" placeholder="—" style="width:46px"/></label>
+          <select class="cs-wall-holds" title="Suggested from the Barrier Effect Table (SR3 p.119, p.124): the wall falls when the blast breaches it. Yours to change.">
+            <option value="1"${w.holds !== false ? ' selected' : ''}>holds — reflects</option>
+            <option value="0"${w.holds === false ? ' selected' : ''}>falls — no rebound</option>
+          </select>
+          ${w.unrated ? '<span style="color:var(--sr-amber)" title="No Barrier Rating on this wall — set one with 🧱 Wall Barriers, or type one here">⚠ unrated, assumed to hold</span>'
+            : w.holds === false ? '<span style="color:var(--sr-red)">falls (' + (w.result ?? '') + ')</span>' : ''}
+          ${w.overridden ? '<span style="color:var(--sr-gold)">your call</span>' : ''}
+        </div>`).join('');
+      host.querySelectorAll('[data-i]').forEach(row => {
+        const w = walls[Number(row.dataset.i)];
+        row.querySelector('.cs-wall-br').addEventListener('change', e => {
+          const v = e.target.value === '' ? null : Math.max(0, parseInt(e.target.value) || 0);
+          w.rating = v; refreshWalls(); draw(canvas);
+        });
+        row.querySelector('.cs-wall-holds').addEventListener('change', e => {
+          w.holds = e.target.value === '1'; w.overridden = true; host._render(); draw(canvas);
+        });
+      });
+    };
+    host._render();
+  };
 
   const SALSA_TITLE = '💥 Chunky Salsa — Confined Space Blast';
   const wireSalsa = (app, html) => {
@@ -1382,7 +1420,7 @@ async function _openChunkySalsaCalculator(opts = {}) {
     canvas.height = CH;
     canvas.style.cssText = 'display:block;cursor:crosshair;border:1px solid var(--sr-border);border-radius:var(--r);';
     container.appendChild(canvas);
-    el.querySelector('#cs-power')?.addEventListener('input',  e => { power = Math.max(1, parseInt(e.target.value) || 1); draw(canvas); });
+    el.querySelector('#cs-power')?.addEventListener('input',  e => { power = Math.max(1, parseInt(e.target.value) || 1); refreshWalls(); draw(canvas); });
     el.querySelector('#cs-level')?.addEventListener('change', e => { level = e.target.value; draw(canvas); });
     el.querySelectorAll('.cs-actor-toggle').forEach(cb => cb.addEventListener('change', e => {
       const a = actors.find(a => a.id === e.target.dataset.id);
@@ -1392,6 +1430,7 @@ async function _openChunkySalsaCalculator(opts = {}) {
     canvas.addEventListener('mousemove',   e => onMove(e, canvas));
     canvas.addEventListener('mouseup',     e => onUp(e, canvas));
     canvas.addEventListener('contextmenu', e => e.preventDefault());
+    wireWallRows(el, canvas);
     draw(canvas);
   };
 
@@ -1415,6 +1454,8 @@ async function _openChunkySalsaCalculator(opts = {}) {
           <span style="font-size:10px;color:var(--sr-muted);line-height:1.3;">Drag actors · click to draw walls<br/>Right-click wall to delete</span>
         </div>
         <div id="cs-canvas-container"></div>
+        ${scene ? `<div style="font-size:10px;color:var(--sr-muted);margin-top:4px">Seeded from the scene (TODO 204): blast at where the grenade landed, targets at their tokens, ${walls.length} wall${walls.length === 1 ? '' : 's'} within the blast's ${seed.reach.toFixed(1)} m reach${seed.dropped ? ` (${seed.dropped} farther wall${seed.dropped === 1 ? '' : 's'} left out)` : ''}. A wall that holds reflects the blast back (SR3 p.119); one that falls does not, and takes its Barrier Rating off the Power that gets through.</div>` : ''}
+        <div id="cs-walls" style="margin-top:6px"></div>
         ${actors.length ? `<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:5px 14px;">
           ${actors.map(a => `<label style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;">
             <input type="checkbox" class="cs-actor-toggle" data-id="${a.id}" ${a.checked ? 'checked' : ''}/>
@@ -1430,7 +1471,7 @@ async function _openChunkySalsaCalculator(opts = {}) {
           finalTargets = actors.filter(a => a.checked).flatMap(a => {
             const waves = calcBlastM(a.mx, a.my, walls, power);
             if (!waves.length) return [];
-            return [{ actorId: actorRef(a), name: a.name, level, power: Math.round(waves.reduce((s, w) => s + w.power, 0)), waves: waves.map(w => ({ ...w, power: Math.round(w.power) })) }];
+            return [{ actorId: a.ref, name: a.name, level, power: ChunkySalsa.total(waves), waves: waves.map(w => ({ ...w, power: Math.round(w.power) })) }];
           });
         }
       },

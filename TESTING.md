@@ -5357,3 +5357,13 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] Drag the Foot Anchor (4 ECU) onto the same hand: a warning appears, it is installed, and the row turns amber **⚠ 4.5 / 2 ECU**, the tooltip adds *over capacity*. Drag the Foot Anchor onto the Obvious Cyberarm instead (it is the same actor, so it MOVES): the hand goes back to 0.5 / 2 and the arm shows 4 / 10; Essence is unchanged by the move.
 - [ ] Eyes, Cyber Replacement with two .2 options reads **.4 / .5 Essence free**; a third turns it amber.
 - [ ] An implant that holds nothing (a Datajack) shows no capacity text.
+
+## 212. 💥 Chunky Salsa reads the map (TODO 204 — SR3 p.119; JS only, **reload all clients**, no restart; GM and one player, a gridded scene (1 m a square) with a closed room of four walls about 6 m across, two target tokens inside and a grenade thrower; walls rated through the 🧱 Wall Barriers tool)
+
+- [ ] Rate the room's walls **Average Material (BR 4)**. Throw a **confined** grenade (Chunky Salsa ticked) so it lands inside: the 💥 dialog opens with the blast centre where it landed, each target at its token's offset (not on a ring), and one row per wall (🧱) with its distance, the Power there, its BR and **holds — reflects**. The note names the scene seeding and the blast's reach.
+- [ ] A wall 2 m off with Power 8 there and BR 4 reads **holds**; set its BR to **2** in the row: it flips to **falls — no rebound**, drawn red and dashed, and the targets' totals drop by its rebound. Flip it back with the select: it says **your call** and a later BR edit leaves your choice.
+- [ ] An unrated wall shows **⚠ unrated, assumed to hold**. Drag a target or a wall endpoint: the numbers and verdicts update; right-click deletes a wall and its row; click-drawing a new wall adds an unrated row. Raise the Power: a wall that held may now fall.
+- [ ] Post: the grenade card lists each caught target with a combined Power and "(a + b: n waves, p.119)". A target beside a wall that fell takes only the direct wave, less that wall's rating if it stood between.
+- [ ] A **door** set open, or a wall made non-blocking (movement None), is NOT in the list. A wall the 🧱 flow broke (hole made) shows as the two pieces with the lowered rating; a door that fell is gone.
+- [ ] A scene with no walls near the blast: the dialog shows "No walls" and the targets, as before. The sidebar **💥 Chunky Salsa** tool still opens the blank sketch with its ring of actors and no wall rows seeded.
+- [ ] A **defensive** grenade (−1 per half metre) offers only walls within its shorter reach.

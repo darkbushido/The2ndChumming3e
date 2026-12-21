@@ -395,6 +395,17 @@ Requires a scene.
   spell's marker still means something), and **targets behind a wall**: the marker is only visual, so it may clear
   before a 🧱 "the wall fell" target resists, and that button keeps working afterwards (the maintainer, 2026-10-24).
 - `_openChunkySalsaCalculator(opts)` posts soak cards itself unless `returnOnly`.
+- ⚠ **Chunky Salsa reads the map · TODO 204** (`scripts/data/chunky-salsa.mjs`, `ChunkySalsa`; SR3 p.119 "Blast against Barriers" and
+  "Blast in a Confined Space"). Opened by a grenade on a scene, `_postWaveCard` passes `opts.scene = { centre, pxPerMetre, targets:[{ref, at}] }`:
+  the blast centre is where it landed, each caught token stands at its offset in metres (rows keyed by `actorRef`, so two unlinked goons stay two),
+  and `SR3EWallBarrier.blastWalls` supplies the movement walls that are not an open door (so a wall the 🧱 flow opened, a door set open or a
+  hole cannot reflect) with `SR3EWallBarrier.rating`; `ChunkySalsa.seed` clips them to the blast's reach (`Power ÷ falloff`), drops any the blast has
+  run out before, sorts nearest first (24 at most). Per wall: **holds** (reflects) or **falls** — suggested by the Barrier Effect Table at the Power
+  that reaches the wall against TWICE the rating (`holdsAt`: falls only on a **breach**; damage-only holds; no rating holds, flagged ⚠). The dialog
+  lists each wall with an editable BR and a holds/falls select; the GM's flip is kept (`overridden`) when a rating or the Power changes. A fallen
+  wall reflects nothing and takes its original rating off a wave that passed through it (`waves`). Waves are COMBINED per actor (6 + 2 = 8).
+  Sidebar-opened (no `scene`) = the old blank sketch. ⚠ Open question for the maintainer: the book gives no binary "falls" — the breach reading is a
+  choice. Rebound geometry is the old tool's (`2W`, `2W − D`, `2W + D`), now classified by the wall's nearest point, not its midpoint.
 - **Shared blast marker**: `SR3EActor._drawBlastArea(center, radiusM, {name,color})` → `{regionId, markerId}`
   and `SR3EActor._clearBlastButton(...)` — used by grenades and **spell AoE** (purple; no scatter or falloff,
   `SR3EItem._actorsInRadius` picks targets at cast; each resists at full Force).
