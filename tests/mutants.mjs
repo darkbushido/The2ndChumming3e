@@ -10872,6 +10872,24 @@ MUTANTS.push(
   },
 );
 
+MUTANTS.push(
+  {
+    id: 'ef436-daredevil-session-end-keeps-the-point', suite: EF434, ...EDGEFLAW, method: 'daredevilSessionEnd',
+    was: 'the Karma Pool refresh left Daredevil\'s session point on the Pool (SRComp p.29: it lasts one session)',
+    impl({ used = false, pool = 0 } = {}) { return { ok: used, from: pool, to: pool, clearBox: used, warnings: [] }; },
+  },
+  {
+    id: 'ef436-daredevil-session-end-unused-costs-a-point', suite: EF434, ...EDGEFLAW, method: 'daredevilSessionEnd',
+    was: 'ending the session took a Pool point from a character who never used Daredevil',
+    impl({ pool = 0 } = {}) { return { ok: pool > 0, from: pool, to: Math.max(0, pool - 1), clearBox: true, warnings: [] }; },
+  },
+  {
+    id: 'ef436-refresh-forgets-daredevil', suite: EF434,
+    source: { file: 'scripts/documents/SR3EActor.js', to: "await game.sr3e?.SR3EEdgesFlaws?.endDaredevilSession(this, { why: 'Karma Pool refreshed' });", from: "" },
+    was: 'Refresh Karma Pools never ended Daredevil\'s session point',
+  },
+);
+
 /* ═══ TODO 435 — Jack Itch and Scorched (SRComp pp.28-29) ═══ */
 MUTANTS.push(
   {

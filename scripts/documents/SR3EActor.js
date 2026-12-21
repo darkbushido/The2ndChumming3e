@@ -7004,6 +7004,8 @@ _prepareCharacter(sys, attr) {
       if (!ok) return;
     }
     await this.update({ 'system.karmaPoolSpent': KarmaPool.refresh().karmaPoolSpent }, { ledgerReason: reason });
+    // 🎲 Daredevil's point lasts one session (SRComp p.29): the refresh ends it — Pool -1 as a Ledger line, the box cleared.
+    await game.sr3e?.SR3EEdgesFlaws?.endDaredevilSession(this, { why: 'Karma Pool refreshed' });
   }
 
   /**

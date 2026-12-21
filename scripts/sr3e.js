@@ -2589,6 +2589,14 @@ Hooks.on('updateItem', async (item, changes, options) => {
     why: `Matrix Condition Monitor full (MDF p.26).${host ? '' : ' No host is linked, so Power is read as 6 — correct it if the host that dumped them rates differently.'}`,
   });
 });
+// 🎲 Daredevil's "Used this session" box cleared by hand ends the session's point (SRComp p.29, the maintainer 2026-12-20). The module's own writes
+// carry `sr3eDaredevil` so the point is not taken twice. Only the one client that made the change acts (Ledger lines are GM-routed by the actor update).
+Hooks.on('updateItem', async (item, changes, options, userId) => {
+  if (userId !== game.user?.id || options?.sr3eDaredevil || _changed(changes, 'system.active') !== false) return;
+  const actor = item.parent;
+  if (!actor || actor.documentName !== 'Actor' || !game.sr3e?.EdgesFlaws?.daredevil(game.sr3e.EdgesFlaws.rows([item])).has) return;
+  await game.sr3e.SR3EEdgesFlaws.endDaredevilSession(actor, { boxAlreadyClear: true, why: '"Used this session" cleared' });
+});
 Hooks.on('preUpdateActor', (actor, changes, options) => {
   if (_changed(changes, 'system.orthodoxMatrixCM.value') === undefined) return;
   options.sr3eOrthoCmBefore = actor.system.orthodoxMatrixCM?.value ?? 0;

@@ -617,6 +617,18 @@ export const EdgesFlaws = {
     return { ok: used && from > 0, from, to, warnings: [!used ? 'The point is not marked used, so there is nothing to take back.' : from < 1 ? 'The Karma Pool is already empty.' : ''].filter(Boolean) };
   },
 
+  /**
+   * The session ends (SRComp p.29: the extra point "lasts one session"; the maintainer, 2026-12-20): when the GM refreshes the Karma Pool, or clears
+   * "Used this session", a point that was granted comes back off the Pool (never below 0), as a Ledger line the caller writes. `used` is whether the
+   * point was marked used when the session ended — an Edge never used has no point to take. A hand-cleared box passes `used: true` itself.
+   * @returns {{ ok:boolean, from:number, to:number, clearBox:boolean, warnings:string[] }}
+   */
+  daredevilSessionEnd({ has = true, used = false, pool = 0 } = {}) {
+    if (!has || !used) return { ok: false, from: Math.max(0, Math.trunc(Number(pool) || 0)), to: Math.max(0, Math.trunc(Number(pool) || 0)), clearBox: false, warnings: [] };
+    const t = EdgesFlaws.daredevilTakeBack({ used: true, pool });
+    return { ok: t.ok, from: t.from, to: t.to, clearBox: true, warnings: t.warnings };
+  },
+
   // ---- Scorched · SRComp p.29 ---------------------------------------------------------------------------------------------
   /** Does the character carry the Scorched Flaw (no Willpower Test to ignore psychotropic IC's conditioning)? `{ has, id }`. */
   scorched(rows) {

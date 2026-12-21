@@ -106,6 +106,13 @@ export async function run(t) {
   t.eq('Daredevil ✅: an unused point adds 1 to the Pool; a used one adds nothing and says so', [EdgesFlaws.daredevilGrant({ used: false, pool: 3 }), EdgesFlaws.daredevilGrant({ used: true, pool: 3 }).ok, EdgesFlaws.daredevilGrant({ used: true, pool: 3 }).to],
     [{ ok: true, from: 3, to: 4, warnings: [] }, false, 3]);
   t.eq('Daredevil ↺: a used point comes off the Pool, never below 0; an unused one, or an empty Pool, is said', [EdgesFlaws.daredevilTakeBack({ used: true, pool: 4 }).to, EdgesFlaws.daredevilTakeBack({ used: true, pool: 0 }).ok, EdgesFlaws.daredevilTakeBack({ used: false, pool: 4 }).ok, EdgesFlaws.daredevilTakeBack({ used: false, pool: 4 }).warnings.length], [3, false, false, 1]);
+  t.eq('Daredevil session end: a used point comes off the Pool (never below 0) and the box clears; an unused Edge, or none, changes nothing', [
+    EdgesFlaws.daredevilSessionEnd({ used: true, pool: 5 }), EdgesFlaws.daredevilSessionEnd({ used: true, pool: 0 }).to, EdgesFlaws.daredevilSessionEnd({ used: true, pool: 0 }).clearBox,
+    EdgesFlaws.daredevilSessionEnd({ used: false, pool: 5 }), EdgesFlaws.daredevilSessionEnd({ has: false, used: true, pool: 5 }).ok],
+    [{ ok: true, from: 5, to: 4, clearBox: true, warnings: [] }, 0, true, { ok: false, from: 5, to: 5, clearBox: false, warnings: [] }, false]);
+  { const ef = read('scripts/SR3EEdgesFlaws.js'), ac = read('scripts/documents/SR3EActor.js'), main = read('scripts/sr3e.js');
+    t.ok('the GM\'s Refresh ends Daredevil\'s session point, and a hand-cleared box does too, each as a Ledger line', /async refreshKarmaPool[\s\S]*?endDaredevilSession\(this/.test(ac)
+      && /endDaredevilSession\(actor, \{ boxAlreadyClear: true/.test(main) && /Daredevil's point ends with the session/.test(ef) && /sr3eDaredevil: true/.test(ef) && /options\?\.sr3eDaredevil/.test(main)); }
   /* ── Jack Itch and Scorched · TODO 435 — SRComp pp.28-29 ──────────────────────────────────────────── */
   // Fixtures differ between readings: Willpower 4 → +1 at 4 minutes (not at 1), +2 at 8; the cap is +8 and it frenzies THERE; the fade is per (Willpower ÷ 2).
   t.eq('Jack Itch: nothing before Willpower minutes, +1 at Willpower, +2 at twice that', [3, 4, 7, 8, 11].map(m => EdgesFlaws.jackItch({ willpower: 4, jacked: m }).level), [0, 1, 1, 2, 2]);
