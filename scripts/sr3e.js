@@ -1149,7 +1149,7 @@ async function _openChunkySalsaCalculator(opts = {}) {
     // One row per TOKEN, keyed by actorRef: two unlinked goons share an actor id but not a token (TODO 260).
     actors = seed.actors.map((t, i) => {
       const a = actorFrom(t.ref);
-      return a ? { id: t.ref, ref: t.ref, name: a.name, color: ACTOR_COLORS[i % ACTOR_COLORS.length], mx: t.mx, my: t.my, checked: true } : null;
+      return a ? { id: t.ref, ref: t.ref, name: a.name, color: ACTOR_COLORS[i % ACTOR_COLORS.length], mx: t.mx, my: t.my, checked: !!scene } : null;
     }).filter(Boolean);
   } else {
     let eligible = game.actors.filter(a => (a.type === 'character' || a.type === 'npc') && game.sr3e.isLiveActor(a));
@@ -1377,7 +1377,7 @@ async function _openChunkySalsaCalculator(opts = {}) {
     const host = document.getElementById('cs-walls');
     if (host) host._render?.();
   }
-  const wireWallRows = (el, canvas) => {
+  const bindWallRows = (el, canvas) => {
     const host = el.querySelector('#cs-walls');
     if (!host) return;
     host._render = () => {
@@ -1430,7 +1430,7 @@ async function _openChunkySalsaCalculator(opts = {}) {
     canvas.addEventListener('mousemove',   e => onMove(e, canvas));
     canvas.addEventListener('mouseup',     e => onUp(e, canvas));
     canvas.addEventListener('contextmenu', e => e.preventDefault());
-    wireWallRows(el, canvas);
+    bindWallRows(el, canvas);
     draw(canvas);
   };
 
