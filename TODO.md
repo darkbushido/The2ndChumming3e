@@ -34,13 +34,13 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**48 open.** 388 done — see [TODO-DONE.md](TODO-DONE.md).
+**47 open.** 389 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[436](#436) Simsense Vertigo's -1 Initiative and Combat Paralysis's first-Initiative reading |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
-| ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number) |
+| ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number) |
 | 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number)<br>[415](#415) Live pass for spells on vehicles — Foundry was not used when they were built (provisional number)<br>[422](#422) Live pass for foci, ritual sorcery and conjuring extras — Foundry was not used when they were built (provisional number) |
 | 🎨 Art & icons | [184](#184) Adept powers: a meditating figure with an aura<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[286](#286) Pack data no book in the library can verify<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
@@ -144,30 +144,6 @@ Related: TODO 104 (vehicle art and top-down tokens) — riders sit on the token,
 matters there too.
 
 <a id="106"></a>
-
-## 204. Chunky Salsa ignores the map — asks the GM to draw walls the scene already has — **reported in play, 2026-10-11**
-
-**Group:** ✨ Features & UI · **Systems:** ranged, damage
-
-A grenade thrown in a confined space opens the Chunky Salsa tool, which then asks the GM to draw the
-walls even though the scene has them. The cause: `_openChunkySalsaCalculator` (`scripts/sr3e.js`)
-is a standalone sketchpad that never reads the canvas.
-- **Walls start empty** (`const walls = []`); the only way to add one is clicking on its own
-  420×420 canvas (25 px/m). It never reads the scene's wall documents.
-- **Actors are placed in a ring 3 m from the centre**, not at their token positions, so they have
-  to be dragged into place too.
-- **The blast centre is not where the grenade landed.** The grenade flow
-  (`SR3EActor._postWaveCard`, the `state.aoeChunky` branch) passes only `power`, `level`,
-  `actorIds`, `returnOnly` and `falloff`. It does not pass the scatter point, the token positions
-  or the walls, even though it knows them.
-
-Wanted: when opened from a grenade on a scene, seed the tool from the canvas. Use the scatter
-point as the centre, put the actors at their token offsets in metres, and pre-fill the scene walls
-within the blast radius. All of it stays draggable and deletable (the stats stay editable, per the
-ethos). Opened from the sidebar with no grenade, it keeps working as today. Put the
-scene-to-metres conversion and the wall clipping in a pure module under `scripts/data/` so they can
-be tested. Decide with the maintainer which wall types count (doors, windows, terrain walls).
-Related: "chunky-salsa wall strength" in [#176](TODO-DONE.md#176). The tool has walls but no barrier ratings.
 
 ## 262. Meet the contact — a name and a face for a Little Black Book archetype — **requested 2026-10-24**
 
