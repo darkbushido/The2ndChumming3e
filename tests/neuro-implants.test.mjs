@@ -22,6 +22,13 @@ export async function run(t) {
     cy('Datajack', 'Headware'), cy('Eyes, Low-Light', 'Eyeware'), cy('Ear Recorder', 'Earware'), cy('Olfactory Boost', 'Senseware'),
     cy('ASIST (Datajack Modification)', 'Matrixware'), cy('Vehicle Control Rig', 'Rigger'),
   ].map(i => NeuroImplants.classify(i)), [true, true, true, true, true, true]);
+  t.eq('communications implants and cyberweapons are wired too (maintainer, 2026-12-20), but the same thing built into a cyberlimb is not (M&M p.38)', [
+    cy('Commlink [3](Radio/Phone)', 'Communications'), cy('Radio', 'Communications'), cy('Voice Modulator, Tonal Shift', 'Communications'),
+    cy('Hand Blade,(CYB)', 'Cyberweapons'), cy('Spur(CYB)', 'Cyberweapons'), cy('Hand Razors(CYB)', 'Cyberweapons'),
+    cy('Personal Comm Unit (Cyberlimb)', 'Cyberlimb Mods'), cy('CyGun Light(LPist)(CYB) (Cyberlimb)', 'Cyberlimb Mods'),
+  ].map(i => NeuroImplants.classify(i)), [true, true, true, true, true, true, false, false]);
+  t.eq('the migration ticks an owned commlink and hand blade', [NeuroImplants.fixItem(cy('Commlink', 'Communications')), NeuroImplants.fixItem(cy('Hand Blade,(CYB)', 'Cyberweapons'))],
+    [{ 'system.neurological': true }, { 'system.neurological': true }]);
   t.eq('wired and boosted reflexes, move-by-wire, skillwires and smartlinks are wired bodyware', [
     cy('Wired Reflexes [2](step)', 'Bodyware'), cy('Boosted Reflexes', 'Bodyware'), cy('Move-by-Wire', 'Bodyware'),
     cy('Skillwires [3] MP 27', 'Bodyware'), cy('Smartlink', 'Bodyware'),

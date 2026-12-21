@@ -514,7 +514,8 @@
         "essenceCostBase": 0,
         "costBase": 0,
         "availabilityBase": "",
-        "srcgName": "Muscle Replac. [2]"
+        "srcgName": "Muscle Replac. [2]",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -778,7 +779,8 @@
         "bonusInitDice": 0,
         "essenceCostBase": 0,
         "costBase": 0,
-        "availabilityBase": ""
+        "availabilityBase": "",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -908,7 +910,8 @@
         "essenceCostBase": 0,
         "costBase": 0,
         "availabilityBase": "",
-        "srcgName": "Eyes, Flare Comp"
+        "srcgName": "Eyes, Flare Comp",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -993,7 +996,8 @@
         "bonusInitDice": 0,
         "essenceCostBase": 0.5,
         "costBase": 7500,
-        "availabilityBase": "5/14 days"
+        "availabilityBase": "5/14 days",
+        "neurological": false
       },
       "effects": [],
       "folder": null,
@@ -1113,7 +1117,8 @@
         "bonusInitDice": 2,
         "essenceCostBase": 0,
         "costBase": 0,
-        "availabilityBase": ""
+        "availabilityBase": "",
+        "neurological": true
       },
       "effects": [],
       "folder": null,

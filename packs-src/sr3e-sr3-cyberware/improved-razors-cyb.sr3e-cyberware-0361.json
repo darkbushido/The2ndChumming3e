@@ -19,7 +19,7 @@
       "grade": "Standard",
       "rating": null,
       "description": "Must be added to either the razors or retractable razors, (STR+2)L\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A weapon that extends from the hand or forearm, or sits fixed in place. It cannot be disarmed and is hard to spot until it is drawn. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
-      "neurological": false
+      "neurological": true
     },
     "effects": []
   },

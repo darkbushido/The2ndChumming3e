@@ -395,7 +395,8 @@
         "grade": "Standard",
         "rating": null,
         "description": "Unarmed = (STR+2)M Stun, +1BOD\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Armour or reinforcement worn inside the body. Its ballistic/impact rating stacks with worn armour in the normal layering, and bone lacing also adds to unarmed damage. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); it adds +1 Body to the character automatically while installed (the sheet's attribute totals show it); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
-        "bonusBod": 1
+        "bonusBod": 1,
+        "neurological": false
       },
       "effects": [],
       "folder": null,
@@ -471,7 +472,8 @@
         "description": "+2QCK, +2STR\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Implanted hardware in the torso or limbs that improves the body — armour, reflexes, filters, muscle or built-in tools. It costs Essence permanently (the grade scales that). <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); it adds +2 Quickness, +2 Strength to the character automatically while installed (the sheet's attribute totals show it); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "bonusQui": 2,
         "bonusStr": 2,
-        "srcgName": "Muscle Replac. [2]"
+        "srcgName": "Muscle Replac. [2]",
+        "neurological": true
       },
       "_stats": {
         "coreVersion": "14",
@@ -871,7 +873,8 @@
         "bookPage": "mm.31",
         "grade": "Standard",
         "rating": null,
-        "description": "-2 to TNs for firing a Smartlink-II weapon, +2 Called Shot modifier\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An internal smartgun link: with a smartgun, −2 to Firearms target numbers (a Smartlink-2 does a little more). It works only with a compatible gun. <em>(M&amp;M p.31)</em></p><p><strong>In this system:</strong> Automated: Essence 0.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+        "description": "-2 to TNs for firing a Smartlink-II weapon, +2 Called Shot modifier\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An internal smartgun link: with a smartgun, −2 to Firearms target numbers (a Smartlink-2 does a little more). It works only with a compatible gun. <em>(M&amp;M p.31)</em></p><p><strong>In this system:</strong> Automated: Essence 0.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -945,7 +948,8 @@
         "bookPage": "sr3.298",
         "grade": "Standard",
         "rating": null,
-        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> The brain's socket for chips and data: a datajack links to computers and decks by cable; a chipjack seats skill and knowsoft chips; memory stores data in the head (rated in megapulses); a data lock is the code that protects it. <em>(SR3 p.298)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); flag DJK is recorded for the GM; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> The brain's socket for chips and data: a datajack links to computers and decks by cable; a chipjack seats skill and knowsoft chips; memory stores data in the head (rated in megapulses); a data lock is the code that protects it. <em>(SR3 p.298)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); flag DJK is recorded for the GM; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+        "neurological": true
       },
       "effects": [],
       "folder": null,
@@ -1126,7 +1130,8 @@
         "grade": "Standard",
         "rating": null,
         "description": "(STR)M\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A weapon that extends from the hand or forearm, or sits fixed in place. It cannot be disarmed and is hard to spot until it is drawn. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
-        "srcgName": "Spur, Retract"
+        "srcgName": "Spur, Retract",
+        "neurological": false
       },
       "effects": [],
       "folder": null,
@@ -1236,7 +1241,8 @@
         "grade": "Standard",
         "rating": 1,
         "description": "+1INI\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Reflex or speed enhancement: extra Reaction and extra Initiative dice while active. It does not stack with other reflex systems. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0.5 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); it adds +1 Initiative dice to the character automatically while installed (the sheet's attribute totals show it); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
-        "bonusInitDice": 1
+        "bonusInitDice": 1,
+        "neurological": true
       },
       "effects": [],
       "folder": null,

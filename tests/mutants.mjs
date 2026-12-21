@@ -10832,6 +10832,16 @@ MUTANTS.push(
     impl: () => null,
   },
   {
+    id: 'neuro-communications-not-wired', suite: NEUROSUITE, ...NEURO, method: 'classify', needsOriginal: 'classifyOriginal',
+    was: 'commlinks, radios and other communications implants were left untagged (the maintainer, 2026-12-20: M&M p.8, most cyberware is wired)',
+    impl(item) { return item?.system?.cyberwareCategory === 'Communications' ? false : this.classifyOriginal(item); },
+  },
+  {
+    id: 'neuro-cyberweapons-not-wired', suite: NEUROSUITE, ...NEURO, method: 'classify', needsOriginal: 'classifyOriginal',
+    was: 'hand blades, spurs and razors were left untagged (the maintainer, 2026-12-20)',
+    impl(item) { return item?.system?.cyberwareCategory === 'Cyberweapons' ? false : this.classifyOriginal(item); },
+  },
+  {
     id: 'neuro-cyberlimb-mods-wired', suite: NEUROSUITE, ...NEURO, method: 'classify', needsOriginal: 'classifyOriginal',
     was: 'every cyberlimb mod counted as wired, though most have no neural connection (M&M p.38)',
     impl(item) { return item?.system?.cyberwareCategory === 'Cyberlimb Mods' ? true : this.classifyOriginal(item); },
