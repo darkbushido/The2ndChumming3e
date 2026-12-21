@@ -47,7 +47,7 @@ Body test; `SR3EActor.knockdownOutcome` / `knockdownTN`.
 ⚠ **The driven-back step is a nudge, offered from the card, never automatic** (TODO 313): `SR3ETokenNudge.move` writes only x/y
 and stops at the first movement-blocking wall that is not an open door (`TokenNudge.wallHit` / `stopAtWall`, pure), snapping back to
 a whole square and warning. SR3 p.124: a target that cannot step back (a wall) fights at +2 to target numbers until it can move —
-not applied, the GM's call.
+**offered** (maintainer 2026-12-20): a push stopped by a wall posts a card with **+2 TN, can't step back** (owner or GM, one-shot); the click sets the actor flag `cornered`, `rollPool` adds +2 (not on soak/resist rolls) and the token's next move clears it (`TokenNudge.corneredMod` / `movesAway`, `SR3ETokenNudge.offerCornered`).
 - ⚠ Deadly **skips** the test (NA, not 5). ⚠ Zero is specifically prone (staggering needs `successes > 0`).
 - ⚠ **TN**: ranged = ⌊attack **Power** ÷ 2⌋ (armour ignored); melee = the opponent's **Strength attribute**;
   gel rounds = the **full** Power (SR3 p.116).

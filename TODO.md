@@ -34,11 +34,11 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**48 open.** 388 done — see [TODO-DONE.md](TODO-DONE.md).
+**47 open.** 389 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[436](#436) Simsense Vertigo's -1 Initiative and Combat Paralysis's first-Initiative reading |
+| 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134) |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number) |
 | 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number)<br>[415](#415) Live pass for spells on vehicles — Foundry was not used when they were built (provisional number)<br>[422](#422) Live pass for foci, ritual sorcery and conjuring extras — Foundry was not used when they were built (provisional number) |
@@ -66,13 +66,6 @@ the ✅ card — nothing is applied. Live steps: TESTING.md, *Blood spirits*. Le
 - **No Force cap is checked** against the sacrifice — the dialog states the table; the GM rules. No victim picker.
 - **Sacrificing is not a field** (metamagics are free text) — detected by an item name or the notes.
 - **Essence upkeep and Essence Drain** are not tracked on the spirit; free blood spirits not modelled.
-
-## 436. Simsense Vertigo's -1 Initiative and Combat Paralysis's first-Initiative reading — **remainder of [#435](TODO-DONE.md#435)**
-
-**Group:** 📕 Rules not implemented · **Systems:** initiative
-
-Left to the GM when [#434](TODO-DONE.md#434) wired the Edges and Flaws: Simsense Vertigo's -1 Initiative while using simsense gear (SRComp p.25) and Combat Paralysis's first-Initiative reading (SRComp p.20).
-Both are Initiative rules, so they need a decision on where the modifier enters the Initiative formula (and whether it is offered or applied); read the two entries and the Initiative rules before building.
 
 ### 🖥 Matrix
 

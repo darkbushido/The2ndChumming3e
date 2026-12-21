@@ -8,14 +8,14 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 - `adept-powers.md` eef5349ac25b
 - `chat-cards.md` 780db0c02726
-- `combat-resolution.md` 480cf59a143d
+- `combat-resolution.md` 52b342156697
 - `data-model.md` de93bff7c4f2
 - `dice-and-defaulting.md` a75e4d4a2759
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` c0eb3d490caa
-- `essence-and-cyberware.md` c0e6edb59ad3
-- `initiative-and-vehicles.md` 016d10ca0fd8
-- `karma-and-economy.md` 5d04fa963c7c
+- `essence-and-cyberware.md` a7e3fbf4b112
+- `initiative-and-vehicles.md` 79e118d30d5c
+- `karma-and-economy.md` 11bb65dcd50d
 - `magic.md` 19606e1b82ea
 - `matrix.md` cc8305b88f42
 - `melee-combat.md` fb22270d2ef4
@@ -80,7 +80,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Where an attribute's modifiers come from — derived.attributeSources · TODO 100** — *(no citation: not audited)* — tests/attribute-sources.test.mjs
 
 ## initiative-and-vehicles
-- **Initiative** — SR3 p.103-104, MDF p.10, MITS p.58, SR3 p.301, SR3 p.140, SR3 p.154, SR3 p.156, SR3 p.306, SR3 p.156-157, SR3 p.137, SR3 p.92, SR3 p.157, SR3 p.136 — scripts/data/round-queue.mjs, data/drone-network.mjs, SR3EDroneNetwork.js
+- **Initiative** — SR3 p.103-104, MDF p.10, MITS p.58, COMP p.25, COMP p.22, SR3 p.301, SR3 p.140, SR3 p.154, SR3 p.156, SR3 p.306, SR3 p.156-157, SR3 p.137, SR3 p.92, SR3 p.157, SR3 p.136 — scripts/data/round-queue.mjs, data/drone-network.mjs, SR3EDroneNetwork.js
 - **Action economy — the action ledger — TODO 48** — SR3 p.105-108, SR3 p.107, SR3 p.112, CC p.94-96, CC p.94, CC p.96, SR3 p.121, CC p.105, CC p.33, SR3 p.113, SR3 p.282, CC p.34, MM p.36, SR3 p.280 — scripts/data/action-economy.mjs, scripts/SR3EActionLedger.js, ready-weapon.mjs, take-aim.mjs, tools/fill-weapon-hands.mjs, data/two-weapon.mjs, tools/fill-weapon-accessories.mjs, scripts/data/gyro.mjs
 - **GM tools — Rollable Tables sidebar** — SR3 p.119, SR3 p.124-125 — scripts/data/barrier.mjs
 - **Driving Test — runDrivingTest** — SR3 p.134, SR3 p.135, SR3 p.141-146, SR3 p.44, SR3 p.147, SR3 p.141, SR3 p.306, SR3 p.148 — scripts/data/rigging.mjs
@@ -104,7 +104,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Contacts — SR3 Level 1-3 · TODO 269** — SR3 p.255-256, SR3 p.256, SR3 p.255, SR3 p.254 — scripts/data/contacts.mjs
 - **The Shadowrun Companion's contact rules — SRComp pp.59-72 · TODO 431** — COMP p.59-72, COMP p.60, COMP p.62-63, COMP p.63, COMP p.63-64, COMP p.68-72 — scripts/data/companion-contacts.mjs, scripts/SR3EContactRules.js
 - **Edges and Flaws — SRComp pp.15-31 (and Ambidexterity, CC pp.96-97) · TODO 432** — COMP p.15-31, CC p.96-97, COMP p.16, COMP p.32 — scripts/data/edges-flaws-catalog.mjs, scripts/data/edges-flaws.mjs, edges-flaws-view.mjs, scripts/SR3EEdgesFlaws.js, tools/build-edges-flaws.mjs
-- **The hooks of TODO 434 — what each one does (all warn and offer; nothing is applied unasked)** — SR3 p.109, COMP p.28-29, COMP p.29 — scripts/data/nullsheen-edges.mjs
+- **The hooks of TODO 434 — what each one does (all warn and offer; nothing is applied unasked)** — SR3 p.109, COMP p.28-29, COMP p.25, COMP p.22, COMP p.29 — scripts/data/nullsheen-edges.mjs
 
 ## magic
 - **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.166-167, SR3 p.174, MITS p.83, SR3 p.174-175, SR3 p.176, SR3 p.172-174, SR3 p.184, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/astral-barrier.mjs, tests/astral-barrier.test.mjs, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/day-night.mjs, tests/day-night.test.mjs, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs

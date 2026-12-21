@@ -11193,7 +11193,7 @@ compass points) and a distance in scene units — and write **x/y only**, never 
 Still to check live: TESTING.md → *Knockdown push-back*. About Face has no standard suppress option; the update
 carries `sr3eNudge: true` for any module that wants to skip it.
 
-**Maintainer's ruling, 2026-12-20:** a blocked push offers '+2 TN, can't step back' as a click until the target moves (follow-up).
+**Maintainer's ruling, 2026-12-20, built:** a blocked push offers '+2 TN, can't step back' as a click (owner or GM, one-shot). It sets the actor flag `cornered`, which `rollPool` adds as +2 (not on soak/resist rolls) and the token's next move clears (`TokenNudge.corneredMod` / `movesAway`, `SR3ETokenNudge.offerCornered` / `applyCornered`). TESTING §215.
 
 ## 314. ✅ One Characters compendium — the example characters merged in, role folders — **DONE 2026-12-04** (c35e2621, live walk)
 
@@ -12420,7 +12420,7 @@ Wired 18 more entries (Lightning Reflexes through a new Surprise Test, Daredevil
 Focused Concentration's limit, Natural Immunity, Resistance to Pathogens, Weak Immune System, Water Sprite, Combat Paralysis, Simsense Vertigo,
 Codeslinger, Cracker, Codeblock, Choker, and Vehicle Empathy, whose rule turned up on SRComp p.32). Jack Itch and Scorched stay sheet-only: [#435](#435).
 
-**Follow-up built (Daredevil, 2026-12-20):** the 🎲 Use the point button now posts a request card; its GM-only ✅ adds 1 Karma Pool point through the Ledger and ticks the box, and the result card's GM ↺ takes it back (`EdgesFlaws.daredevilGrant` / `daredevilTakeBack`, TESTING §208). The point is the session's, so the GM takes it off the Pool at session end.
+**Follow-up built (Daredevil, 2026-12-20):** the 🎲 Use the point button now posts a request card; its GM-only ✅ adds 1 Karma Pool point through the Ledger and ticks the box, and the result card's GM ↺ takes it back (`EdgesFlaws.daredevilGrant` / `daredevilTakeBack`, TESTING §208). The point is the session's: **ruled 2026-12-20 and built** — the GM's Refresh Karma Pools, or clearing "Used this session", takes it off the Pool as a Ledger line (`EdgesFlaws.daredevilSessionEnd`, `SR3EEdgesFlaws.endDaredevilSession`, TESTING §212).
 
 **Maintainer's rulings, 2026-12-18:** Lightning Reflexes is Surprise Tests only (as the book says); Daredevil's Karma Pool point is added by a GM-confirmed click (follow-up); Focused Concentration's Intelligence + 1 and the sight Flaws stay warn-only as built.
 
@@ -12430,4 +12430,13 @@ Codeslinger, Cracker, Codeblock, Choker, and Vehicle Empathy, whose rule turned 
 
 **Remainder of [#434](#434).** Both are wired now (SRComp pp.28-29). **Jack Itch:** the row's 🧠 Itch dialog turns the minutes jacked in into the itch (+1 per Willpower minutes, +8 a frenzy
 warning; -1 per Willpower ÷ 2 minutes after unjacking), stores it on the Edge's `level`, and `tnMod` adds it to every test while Active; the minutes stay the GM's clock. **Scorched:** Orthodox psychotropic IC
-(#430) offers no Willpower Test, the card offers the Flaw and a GM-only "roll it anyway", and the monthly shrug-off is dropped. TESTING §209. The two readings that stay the GM's go on as [#436](TODO.md#436).
+(#430) offers no Willpower Test, the card offers the Flaw and a GM-only "roll it anyway", and the monthly shrug-off is dropped. TESTING §209. The two readings that stay the GM's go on as [#436](#436) (built: the maintainer ruled them applied to the roll, 2026-12-20). Also ruled 2026-12-20: communications implants and cyberweapons carry the neurological tag too (TESTING §213).
+
+## 436. ✅ Simsense Vertigo's -1 Initiative and Combat Paralysis's first-Initiative reading — **remainder of [#435](#435)** (56a78567)
+
+**Group:** 📕 Rules not implemented · **Systems:** initiative
+
+Left to the GM when [#434](#434) wired the Edges and Flaws: Simsense Vertigo's -1 Initiative while using simsense gear (SRComp p.25) and Combat Paralysis's first-Initiative reading (SRComp p.20).
+Both are Initiative rules, so they need a decision on where the modifier enters the Initiative formula (and whether it is offered or applied); read the two entries and the Initiative rules before building.
+
+**Built 2026-12-20, ruled by the maintainer: applied to the roll.** Simsense Vertigo's -1 is part of the Initiative score while the Flaw is Active (`EdgesFlaws.initiativeMod`, shown in the card's breakdown); Combat Paralysis OFFERS the minimum (every die a 1, `EdgesFlaws.paralysisMinimum`) on a combatant's first Initiative roll of a combat (SRComp p.22 — the book page is 22, not 20), taken or declined in a confirm. Character/NPC rolls only: a vehicle's Initiative copied from its rigger does not carry Vertigo. TESTING §214.
