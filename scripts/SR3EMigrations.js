@@ -41,6 +41,7 @@ import { DrugIcons } from './data/drug-icons.mjs';
 import { SpellIcons } from './data/spell-icons.mjs';
 import { VehicleIcons } from './data/vehicle-icons.mjs';
 import { PackFixes070 } from './data/pack-corrections-0-7-0.mjs';
+import { PackFixes0100 } from './data/pack-corrections-0-10-0.mjs';
 import { SpellBookFixes } from './data/spell-book-fixes.mjs';
 import { ReadyWeapon } from './data/ready-weapon.mjs';
 import { VehicleArt } from './data/vehicle-art.mjs';
@@ -933,6 +934,20 @@ const MIGRATIONS = [
      * and unlinked tokens; idempotent.
      */
     fixItem: item => GearDescriptions.fillDelta(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Rigger 3 vehicles: six truncated names restored and six craft given the right chassis type (TODO 240)',
+    /**
+     * "A", "P", "Lockheed", "Aeroquip", "Biohm" and "Harland" get the printed model names; two Lockheeds and the Grande Concorde
+     * become fixed-wing, the N-C Bergen road train becomes a ground vehicle, the Electronaut a submarine. Rule and table in
+     * `PackFixes0100` (`scripts/data/pack-corrections-0-10-0.mjs`, pure, tested). ⚠ **OVERWRITES, and argues for it:** a copy
+     * changes only while it still holds the shipped name, book page and type, and its generated note is rebuilt only while it
+     * is still the pack's own. Runs BEFORE the vehicle-description entry below, which then describes the corrected type.
+     * Vehicles and drones are actors; world actors and unlinked tokens; idempotent.
+     */
+    fixActor: actor => PackFixes0100.fixActor(actor),
   },
 
   {
