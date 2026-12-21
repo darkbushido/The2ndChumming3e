@@ -34,7 +34,7 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**44 open.** 392 done — see [TODO-DONE.md](TODO-DONE.md).
+**43 open.** 393 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
@@ -43,7 +43,7 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302)) |
 | 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number)<br>[415](#415) Live pass for spells on vehicles — Foundry was not used when they were built (provisional number)<br>[422](#422) Live pass for foci, ritual sorcery and conjuring extras — Foundry was not used when they were built (provisional number) |
 | 🎨 Art & icons | [184](#184) Adept powers: a meditating figure with an aura<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306) |
-| 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[286](#286) Pack data no book in the library can verify<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
+| 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[286](#286) Pack data no book in the library can verify<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
 | 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[327](#327) Import one real generator export per metatype |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[130](#130) Store implant names plainly, with the rating only in the field<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
@@ -994,18 +994,6 @@ text is copyrighted; write each in our own words, with the book code and printed
 patch tool goes through `packs-src` (CLAUDE.md, *Compendium packs*) and needs a migration only if owned
 copies should be filled (fill blanks, never overwrite). Related: [#91](#91), [#92](#92), [#117](#117).
 
-## 240. Pack clean-up: truncated vehicle names, aircraft typed as cars — **found 2026-10-18**
-
-**Group:** 📦 Content gaps · **Systems:** packs, vehicles
-
-Found while adding stall speeds: three Rigger 3 vehicles are named just **"A"** (r3.192), **"P"** (r3.176) and
-**"Lockheed"** (r3.178), and three aircraft are typed **car** (the Lockheed C-260 Transport, "Lockheed", "A"). Read
-the R3 rows for the full names and types, fix the pack (`packs-src/sr3e-r3-vehicles/`) and its source data, with a
-migration that renames owned copies still carrying the short names.
-
-**Also found 2026-10-24 (TODO 257):** the **N-C Bergen (tractor)** and **(trailer)** (r3.192) are a road train typed
-**fixedwing**, and the **Vulkan Electronaut** is a minisub typed **ship**. Check both against the R3 rows.
-
 ## 286. Pack data no book in the library can verify — **surveyed 2026-10-27**
 
 **Group:** 📦 Content gaps · **Systems:** packs, books
@@ -1111,6 +1099,8 @@ migration too (`.claude/rules/packs-and-migrations.md`).
 ## 359. Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320)
 
 **Group:** 📦 Content gaps · **Systems:** packs, vehicles
+
+**Checked 2026-12-21 (TODO 240's worker):** still unanswerable — no France book is in the library, and the OCR set has no text for these names (Shadows of Europe is `[no-text]` and has none of them). Left flagged in each item's note.
 
 Lure Ammo AM-56, VAUBAN Missile A.T. and VAUBAN Vehicle A.T. cite FRA p.141. The France sourcebook is not in the
 maintainer's library, so their note says it was not checked. Needs the book (or the maintainer's ruling on the text), then
