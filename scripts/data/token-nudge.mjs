@@ -24,6 +24,17 @@ export class TokenNudge {
     NW: { dx: -DIAG, dy: -DIAG, label: 'North-west' },
   });
 
+  /** SR3 p.124: a target that cannot step back (a wall) fights at +2 to its target numbers until it can move away. */
+  static CORNERED_TN = 2;
+  /** The actor flag (module namespace) the offer's click sets; the next move of the token clears it. */
+  static CORNERED_FLAG = 'cornered';
+
+  /** The TN modifier a `cornered` flag value gives: +2 while it is set, else 0. */
+  static corneredMod(flag) { return flag ? TokenNudge.CORNERED_TN : 0; }
+
+  /** Does a token update move the token (so the cornered flag ends)? x or y in the change set — the token has stepped away. */
+  static movesAway(changes) { return !!changes && ('x' in changes || 'y' in changes); }
+
   /** The special choice that points away from the attacker. */
   static AWAY = 'away';
 

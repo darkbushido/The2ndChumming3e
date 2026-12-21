@@ -4272,6 +4272,21 @@ export const MUTANTS = [
     },
   },
   {
+    id:     'cornered-flag-never-ends', suite: 'token-nudge', ...TOKENNUDGE, method: 'movesAway',
+    was:    'a target who stepped away from the wall kept the +2 TN, can\'t step back (SR3 p.124: it lasts until he can move)',
+    impl:   () => false,
+  },
+  {
+    id:     'cornered-gives-nothing', suite: 'token-nudge', ...TOKENNUDGE, method: 'corneredMod',
+    was:    'the cornered flag added no +2 to the target\'s target numbers (SR3 p.124)',
+    impl:   () => 0,
+  },
+  {
+    id:     'cornered-click-ungated', suite: 'token-nudge',
+    source: { file: 'scripts/sr3e.js', to: "if (!_mine(JSON.parse(btn.dataset.payload ?? '{}'))) return _denyBtn(btn, 'Only the target’s owner (or the GM) can say so.');", from: "" },
+    was:    'anyone could press +2 TN, can\'t step back on someone else\'s target',
+  },
+  {
     id:     'pushback-ignores-walls',
     suite:  'token-nudge',
     ...TOKENNUDGE, method: 'wallHit',

@@ -63,6 +63,7 @@ import { SR3EWallBarrier } from '../SR3EWallBarrier.js';
 import { IcDamage } from '../data/ic-damage.mjs';
 import { OrthodoxBlackIC } from '../data/orthodox-black-ic.mjs';
 import { OrthodoxIC } from '../data/orthodox-ic.mjs';   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
+import { TokenNudge } from '../data/token-nudge.mjs';   // TODO 313 — the cornered +2 (SR3 p.124)
 
 export class SR3EActor extends Actor {
 
@@ -3096,6 +3097,11 @@ _prepareCharacter(sys, attr) {
       const ef = game.sr3e?.SR3EEdgesFlaws?.tnFor(this, o) ?? { value: 0, note: '' };
       edgeMod = ef.value;
       if (ef.note) label = `${label} (${ef.note})`;
+    }
+    // 🧱 A target that cannot step back (a wall) fights at +2 until it moves (SR3 p.124) — set by the GM's/owner's click on the push's card.
+    if (!options.isSoakRoll && !options.isVehicleSoakRoll && !options.isMatrixSoakRoll && !options.isDeckerMatrixSoakRoll && !options.isSpellResist && !options.isWardSoakRoll && !options.isAstralSoakRoll) {
+      const cm = TokenNudge.corneredMod(this.getFlag?.('The2ndChumming3e', TokenNudge.CORNERED_FLAG));
+      if (cm) { edgeMod += cm; label = `${label} (cornered +${cm}, SR3 p.124)`; }
     }
     // A magician adept whose Magical Power is geased-and-broken, or lost, may use no Magical Skill (MitS pp.22, 24):
     // said on the roll, never refused.
