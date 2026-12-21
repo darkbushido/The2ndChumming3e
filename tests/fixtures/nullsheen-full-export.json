@@ -1,0 +1,521 @@
+{
+  "age": "27",
+  "bookTogglesSR3": {
+    "cc": true,
+    "mits": true,
+    "sr3": true,
+    "mm": true,
+    "mat": true,
+    "r3": true
+  },
+  "bookTogglesSR2": {
+    "sr2": true
+  },
+  "allowedBooks": [
+    "cc",
+    "mits",
+    "sr3",
+    "mm",
+    "mat",
+    "r3"
+  ],
+  "edition": "SR3",
+  "cgmethod": "priorities",
+  "step": "chargen",
+  "plevel": 1,
+  "priorities": {
+    "Skills": "A",
+    "Attributes": "B",
+    "Race": "C",
+    "Resources": "D",
+    "Magic": "E"
+  },
+  "maxSkillPoints": 30,
+  "maxAttributePoints": 21,
+  "pointbuySkillPoints": 1,
+  "pointbuyAttributePoints": 1,
+  "pointbuyExtraForce": 0,
+  "pointsRemaining": 0,
+  "name": "",
+  "street_name": "Velvet",
+  "availableRaces": [
+    "Troll",
+    "Elf"
+  ],
+  "availableMagics": [
+    "None"
+  ],
+  "magicalChoice": "None",
+  "maxSpellPoints": 35,
+  "purchasedSpellPoints": 0,
+  "race": "Elf",
+  "bodyIndex": 2,
+  "magicalAttributeBonuses": {
+    "Body": 0,
+    "Quickness": 0,
+    "Strength": 0,
+    "Charisma": 0,
+    "Willpower": 0,
+    "Intelligence": 0,
+    "Reaction": 0,
+    "Initative": 0,
+    "Impact": 0,
+    "Ballastic": 0
+  },
+  "cyberAttributeBonuses": {
+    "Body": 0,
+    "Quickness": 0,
+    "Strength": 0,
+    "Charisma": 0,
+    "Willpower": 0,
+    "Intelligence": 0,
+    "Reaction": 0,
+    "Initative": 0
+  },
+  "raceBonuses": {
+    "Body": 0,
+    "Quickness": 1,
+    "Strength": 0,
+    "Charisma": 2,
+    "Willpower": 0,
+    "Intelligence": 0,
+    "Notes": "Low-light"
+  },
+  "attributes": {
+    "Body": 3,
+    "Quickness": 4,
+    "Strength": 2,
+    "Charisma": 5,
+    "Willpower": 5,
+    "Intelligence": 5,
+    "Essence": 6,
+    "Initative": 1,
+    "Magic": 6
+  },
+  "characterTabs": {
+    "Magic": false,
+    "Decking": false,
+    "Otaku": false,
+    "Rigger": false,
+    "VehicleDesigner": false,
+    "WeaponDesigner": false,
+    "CyberdeckDesigner": false,
+    "ProgrammingCalculator": false
+  },
+  "inventory": [],
+  "weapons": [
+    {
+      "Name": "Katana",
+      "Type": "melee",
+      "Category": "Edged",
+      "Concealability": "4",
+      "Reach": 1,
+      "Damage": "(STR+3)M",
+      "Weight": "1",
+      "Availability": "4/8days",
+      "Cost": "1000",
+      "Street Index": "1.5",
+      "BookPage": "sr3.267"
+    }
+  ],
+  "vehicles": [],
+  "drones": [],
+  "contacts": [
+    {
+      "Name": "Dodger",
+      "Type": "free",
+      "Archtype": "Fixer",
+      "Level": 2,
+      "GeneralInfo": "Helps with gear"
+    }
+  ],
+  "mods": [],
+  "decks": [],
+  "agents": [],
+  "selectedDeckIndex": false,
+  "cyberware": [
+    {
+      "Name": "Datajack",
+      "BookPage": "sr3.298",
+      "Availability": "2/4days",
+      "EssCost": 0.16,
+      "Cost": 1000,
+      "Mods": "",
+      "LegalCode": "6-N",
+      "Capacity": "",
+      "Category": "Headware",
+      "StreetIndex": "1.00",
+      "Notes": "",
+      "Grade": "delta",
+      "Type": "CYBERWARE"
+    },
+    {
+      "Name": "Smartlink",
+      "BookPage": "sr3.298",
+      "Availability": "4/48hrs",
+      "EssCost": 0.5,
+      "Cost": 2500,
+      "Mods": "",
+      "LegalCode": "5-N",
+      "Capacity": "0.5",
+      "Category": "Bodyware",
+      "StreetIndex": "1.50",
+      "Notes": "Link",
+      "Grade": "",
+      "Type": "CYBERWARE"
+    }
+  ],
+  "bioware": [
+    {
+      "Name": "Muscle Augmentation [2]",
+      "BookPage": "mm.77",
+      "Availability": "4/12days",
+      "BioIndex": 0.4,
+      "Cost": 20000,
+      "Mods": "+2 Strength",
+      "Category": "Bioware",
+      "StreetIndex": "2",
+      "Grade": "Standard"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Gunnery",
+      "cost": 7,
+      "rating": 4,
+      "attribute": "INT",
+      "specialization": "",
+      "type": "Active"
+    },
+    {
+      "name": "Shotguns",
+      "cost": 8,
+      "rating": 6,
+      "attribute": "QCK",
+      "specialization": "",
+      "type": "Active"
+    },
+    {
+      "name": "Car",
+      "cost": 3,
+      "rating": 3,
+      "attribute": "REA",
+      "specialization": "",
+      "type": "Active"
+    },
+    {
+      "name": "Sorcery",
+      "cost": 6,
+      "rating": 6,
+      "attribute": "WIL",
+      "specialization": "Spell Defense",
+      "type": "Active"
+    },
+    {
+      "name": "AC:Magical Theory",
+      "cost": 3,
+      "rating": 3,
+      "attribute": "INT",
+      "specialization": "",
+      "type": "Knowledge"
+    },
+    {
+      "name": "English",
+      "cost": 2,
+      "rating": 2,
+      "attribute": "INT",
+      "specialization": "",
+      "type": "Language"
+    }
+  ],
+  "gear": [
+    {
+      "Name": "Armor Jacket",
+      "Concealability": "6",
+      "Ballistic": "5",
+      "Impact": "3",
+      "Weight": "2",
+      "Availability": "3/36hrs",
+      "Cost": "900",
+      "Street Index": ".75",
+      "BookPage": "sr3.284",
+      "Type": "Clothing and Armor",
+      "Amount": 1
+    },
+    {
+      "Name": "10-Rnd Clip (Explosive)",
+      "Concealability": "8",
+      "Damage": "-",
+      "Weight": "1.5",
+      "Availability": "3/36hrs",
+      "Cost": "55",
+      "Street Index": ".8",
+      "BookPage": "sr3.281",
+      "Amount": 2,
+      "Type": "Ammunition"
+    },
+    {
+      "Name": "Ares Thunderer (ShtG)",
+      "Concealability": "0",
+      "Ammunition": "10(c)/10(c)",
+      "Mode": "SA/BF",
+      "Damage": "10S",
+      "Weight": "6.1",
+      "Availability": "8/1month",
+      "Cost": "2925",
+      "Street Index": "3",
+      "Accessories": "Troll Designed, Heavy Barrel(1RC), Shock Pads(1RC), Foregrip(1RC)",
+      "BookPage": "cc.78",
+      "Type": "Firearms",
+      "Amount": 1,
+      "weaponMods": [
+        {
+          "id": "gas-vent-2",
+          "label": "Gas Vent 2",
+          "cost": 300
+        }
+      ]
+    },
+    {
+      "Name": "Wrist Phone",
+      "Concealability": "8",
+      "Weight": "-",
+      "Availability": "Always",
+      "Cost": "100",
+      "Street Index": ".75",
+      "BookPage": "sr3.287",
+      "Type": "Lifestyle Extras",
+      "Amount": 1
+    },
+    {
+      "Name": "Cert. Credstick[1]>>",
+      "Concealability": "-",
+      "Rating": "1",
+      "Weight": "-",
+      "Availability": "1/24hrs",
+      "Cost": "1000",
+      "Street Index": "1",
+      "BookPage": "sr3.239",
+      "Type": "Credstick",
+      "Amount": 1
+    },
+    {
+      "Name": "Fragmentation Grenade",
+      "Concealability": "10",
+      "Damage": "10S",
+      "Weight": "0.5",
+      "Availability": "4/8days",
+      "Cost": "100",
+      "Street Index": "1.5",
+      "BookPage": "sr3.282",
+      "Type": "Grenades",
+      "Amount": 3
+    },
+    {
+      "Name": "Mitsuhama Bow (Bow)",
+      "Concealability": "2",
+      "Damage": "7M",
+      "Weight": "2",
+      "Availability": "Always",
+      "Cost": "300",
+      "Street Index": "1",
+      "BookPage": "cc.80",
+      "Type": "Bow and crossbow",
+      "Amount": 1
+    },
+    {
+      "Name": "10 Bolts",
+      "Concealability": "7",
+      "Damage": "(As crossbow)",
+      "Weight": "1",
+      "Availability": "Always",
+      "Cost": "50",
+      "Street Index": "1",
+      "BookPage": "cc.81",
+      "Type": "Bow and crossbow",
+      "Amount": 2
+    },
+    {
+      "Name": "Jazz",
+      "Addiction": "Moderate",
+      "Tolerance": "1",
+      "Edge": "+2 Quickness for 20 min",
+      "Availability": "4/8hrs",
+      "Cost": "75",
+      "Street Index": "1.5",
+      "BookPage": "mm.140",
+      "Type": "Drugs",
+      "Amount": 2,
+      "Notes": "Street dose"
+    },
+    {
+      "Name": "Medkit [6]",
+      "Rating": "-",
+      "Weight": "4",
+      "Availability": "Always",
+      "Cost": "320",
+      "Street Index": "1",
+      "BookPage": "mm.138",
+      "Type": "Biotech",
+      "Amount": 1
+    }
+  ],
+  "isOtaku": false,
+  "isGhoul": false,
+  "isMetaVariant": false,
+  "metaVariantType": "",
+  "otakuPath": "Technoshaman",
+  "complexForms": [],
+  "sprites": [],
+  "stunDamage": 0,
+  "physicalDamage": 0,
+  "karma": 31,
+  "karmaPool": 4,
+  "karmaSpent": 6,
+  "karmaPoolBurned": 1,
+  "purchasedPowerPoints": 1,
+  "magical": true,
+  "initation": false,
+  "submerison": false,
+  "submersionGrade": 0,
+  "submersions": [],
+  "otakuTribe": null,
+  "initiateGrade": 0,
+  "initiations": [],
+  "magicalGroup": null,
+  "magicalTradition": "Hermetic",
+  "magicalTotem": false,
+  "moreMetahumansOption": false,
+  "foci": [],
+  "spells": [
+    {
+      "Name": "Stunbolt",
+      "BookPage": "sr3.195",
+      "Type": "M",
+      "Target": "W(R)",
+      "Duration": "I",
+      "Range": "LOS",
+      "Drain": "(D)",
+      "Class": "C",
+      "Notes": "",
+      "Rating": 4
+    },
+    {
+      "Name": "Heal",
+      "BookPage": "sr3.197",
+      "Type": "M",
+      "Target": "10-Essence",
+      "Duration": "P",
+      "Range": "T",
+      "Drain": "(DL)",
+      "Class": "H",
+      "Notes": "Mends wounds"
+    },
+    {
+      "Name": "Levitate",
+      "BookPage": "sr3.205",
+      "Type": "P",
+      "Target": "Weight",
+      "Duration": "S",
+      "Range": "LOS",
+      "Drain": "(M)",
+      "Class": "M",
+      "Rating": 3
+    }
+  ],
+  "powers": [
+    {
+      "Name": "Improved Reflexes",
+      "Cost": 2.5,
+      "HasLevels": true,
+      "Rating": 1,
+      "Mods": "+1 Reaction",
+      "BookPage": "sr3.172",
+      "Notes": ""
+    }
+  ],
+  "chargenCash": 10000,
+  "cashSpent": 6500,
+  "cash": 250,
+  "log": [
+    {
+      "Type": "addKarma",
+      "Amount": "20"
+    },
+    {
+      "Type": "addNuyen",
+      "Amount": "500"
+    },
+    {
+      "Type": "addKarma",
+      "Amount": "14"
+    }
+  ],
+  "description": "Smoky voice, silver rings.",
+  "notes": "Owes a favour to the fixer.",
+  "edges": [
+    {
+      "id": "lightning-reflexes",
+      "name": "Lightning Reflexes",
+      "cost": 4
+    },
+    {
+      "id": "good-looking-knows-it",
+      "name": "Good Looking and Knows It",
+      "cost": 1
+    },
+    {
+      "id": "aptitude",
+      "name": "Aptitude",
+      "cost": 4,
+      "skill": "Pistols"
+    },
+    {
+      "id": "home-brewed-edge",
+      "name": "Home Brewed Edge",
+      "cost": 2
+    }
+  ],
+  "flaws": [
+    {
+      "id": "combat-paralysis",
+      "name": "Combat Paralysis",
+      "cost": -4
+    },
+    {
+      "id": "bad-karma",
+      "name": "Bad Karma",
+      "cost": 5
+    },
+    {
+      "id": "",
+      "name": "Uncouth",
+      "cost": -2
+    },
+    {
+      "id": "mystery",
+      "name": "Mystery Flaw",
+      "cost": -3
+    }
+  ],
+  "ally": null,
+  "rcd": {
+    "maxFlux": "",
+    "currentFlux": "",
+    "eccm": "",
+    "encryptionModule": "",
+    "decryptionModule": "",
+    "protocolEmulation": "",
+    "rating": "",
+    "flux": "",
+    "ivisMaster": false,
+    "fddmMaster": false,
+    "subscribedCurrent": "",
+    "maxActive": "",
+    "maxSubscribed": "",
+    "networkNotes": "",
+    "damage": {},
+    "droneExtras": []
+  },
+  "Edition": "SR3"
+}

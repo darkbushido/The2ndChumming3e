@@ -5391,3 +5391,12 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] A **door** set open, or a wall made non-blocking (movement None), is NOT in the list. A wall the 🧱 flow broke (hole made) shows as the two pieces with the lowered rating; a door that fell is gone.
 - [ ] A scene with no walls near the blast: the dialog shows "No walls" and the targets, as before. The sidebar **💥 Chunky Salsa** tool still opens the blank sketch with its ring of actors and no wall rows seeded.
 - [ ] A **defensive** grenade (−1 per half metre) offers only walls within its shorter reach.
+
+## 217. 📤 Export a character to Nullsheen JSON (TODO 303 — JS only, **reload all clients**, no restart; a character with a race, skills, a firearm with a gas vent, a clip, a grenade, a drug, an implant, a spell and an Edge or Flaw; join as the owning player, then as the GM)
+
+- [ ] The character sheet's window header shows **Export Nullsheen JSON** (file icon) beside **Print sheet**. A player who does NOT own the character sees neither; the GM sees both.
+- [ ] Click it: the browser downloads `<character name>.json` (a name with `/` or `:` in it comes out with `_`). An info toast names the file. A character with a cyberdeck or other item type Nullsheen has no place for also shows a **warn** naming those items.
+- [ ] Open the file: `street_name`, `race` (capitalised), `attributes` is the ALLOCATION (a troll's Body 10 reads 5) with `raceBonuses.Body` 5, `cash` is the nuyen, `karma` is Good Karma, one `log` entry carries Total Karma, `skills` carry their `ATT` code and `type`.
+- [ ] **Round trip in the world:** run the **Import Nullsheen** macro on that file and paste the JSON. The new character matches the original: same attributes, skills, gear (a clip counted in reloads, a grenade with its quantity), implants at their graded Essence, spells with Force, Edges and Flaws as items (no "not in the Companion list" warnings except for custom ones).
+- [ ] What is NOT carried: wounds, the Karma ledger, edited mods, Foundry flags, linked vehicles and drones, the Reaction and Initiative attributes. Confirm none of those appear in the file.
+- [ ] Optional: load the file into nullsheen.com (the generator's own import) and confirm it opens. Nullsheen publishes no schema, so this is the only real check of the shape.
