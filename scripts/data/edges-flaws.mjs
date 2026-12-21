@@ -629,6 +629,30 @@ export const EdgesFlaws = {
     return { ok: t.ok, from: t.from, to: t.to, clearBox: true, warnings: t.warnings };
   },
 
+  // ---- Initiative · Simsense Vertigo (SRComp p.25) and Combat Paralysis (SRComp p.22) · TODO 436 ----------------------------
+  /**
+   * What the Edges and Flaws add to the Initiative SCORE: Simsense Vertigo's -1 while the Flaw is Active ("while using simsense gear",
+   * the row's Active box), part of the formula and shown in the breakdown (the maintainer, 2026-12-20: applied to the roll).
+   * @returns {{ value:number, note:string }}
+   */
+  initiativeMod(rows) {
+    const r = (rows ?? []).find(x => x.key === 'simsense-vertigo' && x.active);
+    return r ? { value: -1, note: 'Simsense Vertigo -1 (SRComp p.25)' } : { value: 0, note: '' };
+  },
+
+  /** Combat Paralysis: `{ has }` — he freezes on his first Initiative roll of a combat (SRComp p.22). */
+  combatParalysis(rows) { return { has: (rows ?? []).some(x => x.key === 'combat-paralysis') }; },
+
+  /**
+   * The first Initiative roll of a combat for Combat Paralysis (SRComp p.22: "the lowest his Initiative dice allow"): every die shows a 1, so the
+   * score is the base plus one per die. Offered, never forced — `offer` is true only on the first roll of a combat (`first`) for a character who has it.
+   * @returns {{ offer:boolean, score:number, dice:number[] }}
+   */
+  paralysisMinimum({ rows, first = false, base = 0, dice = 1 } = {}) {
+    const n = Math.max(1, int(dice));
+    return { offer: !!first && EdgesFlaws.combatParalysis(rows).has, score: int(base) + n, dice: Array.from({ length: n }, () => 1) };
+  },
+
   // ---- Scorched · SRComp p.29 ---------------------------------------------------------------------------------------------
   /** Does the character carry the Scorched Flaw (no Willpower Test to ignore psychotropic IC's conditioning)? `{ has, id }`. */
   scorched(rows) {

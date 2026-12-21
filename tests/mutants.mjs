@@ -10952,6 +10952,35 @@ MUTANTS.push(
   },
 );
 
+/* ═══ TODO 436 — Initiative: Simsense Vertigo and Combat Paralysis (SRComp pp.25, 22) ═══ */
+MUTANTS.push(
+  {
+    id: 'ef436-vertigo-ignores-active-box', suite: EF434, ...EDGEFLAW, method: 'initiativeMod',
+    was: 'Simsense Vertigo cut Initiative even when its "while using simsense gear" box was clear',
+    impl(rows) { const r = (rows ?? []).find(x => x.key === 'simsense-vertigo'); return r ? { value: -1, note: 'Simsense Vertigo -1 (SRComp p.25)' } : { value: 0, note: '' }; },
+  },
+  {
+    id: 'ef436-vertigo-no-initiative-penalty', suite: EF434, ...EDGEFLAW, method: 'initiativeMod',
+    was: 'Simsense Vertigo\'s -1 Initiative was left to the GM again',
+    impl() { return { value: 0, note: '' }; },
+  },
+  {
+    id: 'ef436-paralysis-minimum-one-die', suite: EF434, ...EDGEFLAW, method: 'paralysisMinimum',
+    was: 'Combat Paralysis took base + 1 instead of base + one per Initiative die',
+    impl({ rows, first = false, base = 0, dice = 1 } = {}) { return { offer: !!first && this.combatParalysis(rows).has, score: base + 1, dice: Array.from({ length: Math.max(1, dice) }, () => 1) }; },
+  },
+  {
+    id: 'ef436-paralysis-offered-every-roll', suite: EF434, ...EDGEFLAW, method: 'paralysisMinimum', needsOriginal: 'paralysisMinimumOriginal',
+    was: 'Combat Paralysis offered the minimum on every Initiative roll, not just the first of a combat',
+    impl(a = {}) { return this.paralysisMinimumOriginal({ ...a, first: true }); },
+  },
+  {
+    id: 'ef436-combat-never-says-first', suite: EF434,
+    source: { file: 'scripts/documents/SR3ECombat.js', to: "rollInitiative({ firstOfCombat: c.initiative == null })", from: "rollInitiative()" },
+    was: 'the combat never told the roll it was a combatant\'s first, so Combat Paralysis was never offered',
+  },
+);
+
 /* ═══ TODO 435 — Jack Itch and Scorched (SRComp pp.28-29) ═══ */
 MUTANTS.push(
   {
