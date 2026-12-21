@@ -5340,3 +5340,20 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] On the Jack Itch row press **🧠 Itch**: the dialog shows Willpower 4. Minutes jacked in 3 → +0; 4 → +1; 8 → +2; 28 → +7 (and "+8 in 4 min"); 32 → +8 with a red **frenzy** warning. Minutes since unjacking 4 from +5 → +3. Cancel writes nothing.
 - [ ] Set the itch at +3 (12 minutes): the row ticks Active and reads **🧠 Itch +3**, a card says "+3 to every target number", and a skill roll's card now shows the Jack Itch +3 TN note; unticking Active removes it. At +8 the card warns of the frenzy and applies nothing.
 - [ ] A **Scorched** decker hit by the Psychotropic IC: the attack card says Scorched, offers **⚖ Offer the matching Edge or Flaw** and a GM-only **🧠 Roll the Willpower Test anyway**, and NO decker Willpower Test. Rolling it anyway with successes still says the conditioning is implanted, and the cure line says there is no monthly shrug-off. A decker without Scorched sees the usual Willpower button.
+
+## 210. ↩ Driven back stops at a wall (TODO 313 — SR3 p.124; JS only, **reload all clients**, no restart; GM and one player, a gridded scene with a wall, a target token and an attacker token)
+
+- [ ] Draw a normal wall one square east of the target. Knockdown result "driven back" on that target → **↩ Move back 1 m** with the attacker west of it: with a 1 m grid square and 1 m asked, the token moves up to the wall and no further; a 3 m ask with the wall one square away leaves it one square short and the warning says **stops at a wall**.
+- [ ] A wall directly against the token (the push would cross it at once): nothing moves, the warning says the token **is against a wall — not moved**. (The book's +2 to target numbers while it cannot step back is the GM's call; nothing is applied.)
+- [ ] Open the door in that wall (a door set to *open*): the push goes through. Close it: blocked. A wall that blocks only sight/sound (movement *None*) does not stop it.
+- [ ] A wall BEHIND the token (away from the push) never blocks it.
+- [ ] As **Player2** on a token they own, and as a player routed through the GM client (`sr3e.token.nudge`): the same stop. The token's rotation is unchanged in every case.
+- [ ] The Token HUD **Step 1 m** stops at a wall the same way.
+
+## 211. 🦾 How full a cyberlimb is, on its row (TODO 256 — M&M pp.36-37, SR3 p.299; JS only, **reload all clients**; a character with a Cyber Hand, an Obvious Cyberarm and Eyes, Cyber Replacement, plus a Smartlink (Cyberlimb) and a Foot Anchor loose)
+
+- [ ] The Cyberware tab row of the Cyber Hand reads **0 / 2 ECU** (grey) and a hover tooltip says *Nothing installed*, then *Holds 0 / 2 ECU*.
+- [ ] Drag the Smartlink (Cyberlimb) onto the hand's row: the row reads **🔧1 0.5 / 2 ECU**; the tooltip lists the smartlink under *Installed mods* with the same line.
+- [ ] Drag the Foot Anchor (4 ECU) onto the same hand: a warning appears, it is installed, and the row turns amber **⚠ 4.5 / 2 ECU**, the tooltip adds *over capacity*. Drag the Foot Anchor onto the Obvious Cyberarm instead (it is the same actor, so it MOVES): the hand goes back to 0.5 / 2 and the arm shows 4 / 10; Essence is unchanged by the move.
+- [ ] Eyes, Cyber Replacement with two .2 options reads **.4 / .5 Essence free**; a third turns it amber.
+- [ ] An implant that holds nothing (a Datajack) shows no capacity text.

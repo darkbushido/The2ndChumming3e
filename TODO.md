@@ -34,13 +34,13 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**50 open.** 386 done — see [TODO-DONE.md](TODO-DONE.md).
+**48 open.** 388 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[436](#436) Simsense Vertigo's -1 Initiative and Combat Paralysis's first-Initiative reading |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
-| ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[256](#256) Show which cyberware goes inside a cyberlimb<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[313](#313) Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124)<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number) |
+| ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[204](#204) Chunky Salsa ignores the map — asks the GM to draw walls the scene already has<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[303](#303) Export a character to Nullsheen JSON<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[358](#358) 🏁 Chase tracker: a range-band strip (provisional number) |
 | 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number)<br>[415](#415) Live pass for spells on vehicles — Foundry was not used when they were built (provisional number)<br>[422](#422) Live pass for foci, ritual sorcery and conjuring extras — Foundry was not used when they were built (provisional number) |
 | 🎨 Art & icons | [184](#184) Adept powers: a meditating figure with an aura<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[240](#240) Pack clean-up: truncated vehicle names, aircraft typed as cars<br>[286](#286) Pack data no book in the library can verify<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
@@ -169,38 +169,6 @@ scene-to-metres conversion and the wall clipping in a pure module under `scripts
 be tested. Decide with the maintainer which wall types count (doors, windows, terrain walls).
 Related: "chunky-salsa wall strength" in [#176](TODO-DONE.md#176). The tool has walls but no barrier ratings.
 
-## 256. Show which cyberware goes inside a cyberlimb — **requested 2026-10-23**
-
-**Group:** ✨ Features & UI · **Systems:** cyberware
-
-**Audit 2026-12-02:** The 2026-11-07 "still open" is done: the built-in price is in the purchase dialog (`modded-buy.mjs` `CyberCapacity.builtInCost`, `tests/modded-buy.test.mjs`) and #255's corrections reach owned copies (0.8.0 migration, `SR3EMigrations.js` `ModBookFixes.fixItem`). Live check left: TESTING.md cyberlimb section.
-
-82 `Cyberlimb Mods` entries share a name with the ordinary implant (`Smartlink II` at .25 and at .5), and
-nothing in the compendium, on the item or on the sheet says which is which. The maintainer chose all four
-markings, and a book-dependent price for built-in gear. A feature, on branch `feature/cyberlimb-mods-marked`.
-
-- **Rename** to `<name> (Cyberlimb) [N]` (the suffix before the rating, so TODO 130's later `[N]` strip leaves a
-  clean name), after moving any name-keyed reader to a stem (`CyberWeapons.weaponName`, `CYBERWARE_NAMES`,
-  `item-icons.mjs`, the Johnson alias tools).
-- **A "Built into a cyberlimb" folder** in `sr3e-sr3-cyberware`, `sr3e-mm-cyberware` and `sr3e-cc-cyberware`.
-- **A first line in the description** citing SR3 p.303 and M&M pp.35–36.
-- **A 🦾 chip on the actor sheet's cyberware row**, read from the category, so owned copies show it at once.
-- **Built-in gear price** (the 14 comm units, memory chips and pocket secretary): SR3 p.303 prices a built-in
-  device at **4 × normal cost**; M&M pp.35–36 gives capacity units and no multiplier. The maintainer: ×4 when
-  *Man & Machine* is off, the normal price when it is on (`optionalRuleAllowed('mm')`), in the purchase dialog.
-- **Migration 0.8.0**: [#255](TODO-DONE.md#255)'s corrections onto owned copies (only while a field still holds the old
-  value), the rename (only an untouched name), the flag and the description line. Three populations.
-
-**Status 2026-10-27:** branch `feature/cyberlimb-mods-marked` was never started. [#276](TODO-DONE.md#276)'s cyberlimb slice built what the
-markings are for — a limb holds its built-ins (`system.installed`, ECU capacity, `scripts/data/cyber-capacity.mjs`) and shows
-their built-in price **on the limb**, ×4 with Man & Machine off (`CyberCapacity.builtInCost`, the ruling above). **Still to
-build:** all four markings (the rename, the folders, the description line, the 🦾 chip), the price in the purchase dialog, and
-the migration (now 0.9.0 or later — 0.8.0 has shipped).
-
-**Status 2026-11-07** (mods ruling Q22, [#276](TODO-DONE.md#276)): the maintainer chose only the cheap parts — the 🦾 chip and the description
-line are built (shown from the category, so no migration). **Dropped:** the rename and the folders. **Still open:** the built-in
-price in the purchase dialog (now [#283](TODO-DONE.md#283)'s one dialog) and [#255](TODO-DONE.md#255)'s corrections onto owned copies.
-
 ## 262. Meet the contact — a name and a face for a Little Black Book archetype — **requested 2026-10-24**
 
 **Group:** ✨ Features & UI · **Systems:** art
@@ -272,21 +240,6 @@ one-way and keeps no copy of the pasted JSON. Nullsheen publishes no schema, so 
 inverting the importer's mappings and testing by round-tripping a real Nullsheen file through both.
 Foundry-side state (wounds, ledger, edited items, mods) has no obvious home there — decide what is
 carried before building. A feature, so it goes on a branch.
-
-## 313. Knockdown "driven back" — a one-click move that does not turn the token (SR3 p.124) — **requested 2026-11-19**
-
-**Group:** ✨ Features & UI · **Systems:** damage, melee
-
-**Audit 2026-12-02:** Built (efbd9d67 — its subject says "TODO 311"). Live check left: TESTING "Knockdown push-back".
-
-A Knockdown Test with some successes but below the threshold says the target is "driven back about a metre",
-but dragging the token to do it also turns it (Foundry and modules such as About Face face the move).
-Built on `claude/pushback-move-384343`: the result card's **↩ Move <name> back 1 m** (owner or GM, one-shot, not an
-Open-steps step) and a Token HUD **Step 1 m** open one dialog — direction (directly away from the attacker, or eight
-compass points) and a distance in scene units — and write **x/y only**, never `rotation`
-(`scripts/SR3ETokenNudge.js`, geometry in `scripts/data/token-nudge.mjs`, GM verb `sr3e.token.nudge`).
-Still to check live: TESTING.md → *Knockdown push-back*. About Face has no standard suppress option; the update
-carries `sr3eNudge: true` for any module that wants to skip it.
 
 ## 355. 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302)) — **requested 2026-12-03**
 
