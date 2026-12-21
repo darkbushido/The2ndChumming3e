@@ -96,12 +96,37 @@ export class SR3ETokenNudge {
     return true;
   }
 
+  /** Walls that stop a walking token: movement-blocking and not an open door. */
+  static blockingWalls(scene) {
+    const none = globalThis.CONST?.WALL_MOVEMENT_TYPES?.NONE ?? 0;
+    const open = globalThis.CONST?.WALL_DOOR_STATES?.OPEN ?? 1;
+    return (scene?.walls?.contents ?? []).filter(w => w.move !== none && !(w.door > 0 && w.ds === open));
+  }
+
+  /** Clip a destination (top-left px) against the scene's walls; returns the TokenNudge.stopAtWall result in top-left terms. */
+  static clipToWalls(doc, dest, grid = {}) {
+    const g = grid.size ?? 100, ox = (doc.width ?? 1) * g / 2, oy = (doc.height ?? 1) * g / 2;
+    const r = TokenNudge.stopAtWall({ x: doc.x + ox, y: doc.y + oy }, { x: dest.x + ox, y: dest.y + oy },
+      SR3ETokenNudge.blockingWalls(doc.parent ?? canvas.scene), { gridSize: grid.type !== 0 ? grid.size : 0 });
+    return { ...r, x: r.x - ox, y: r.y - oy };
+  }
+
   /** Move a token by a vector × distance. x/y only; routed through the GM if the user cannot update it. */
   static async move(doc, vector, distance) {
     const grid = (doc.parent ?? canvas.scene)?.grid ?? {};
     const dest = TokenNudge.destination({ x: doc.x, y: doc.y }, vector, distance,
       { gridDistance: grid.distance, gridSize: grid.size, snap: !!grid.size && grid.type !== 0 });
     if (!dest) { ui.notifications?.warn('SR3E | No direction or distance to move.'); return null; }
+    // Walls: stop short of the first one in the way, and say so (TODO 313). Never refuse the whole step
+    // silently — if the wall is right there the token stays and the warning explains why.
+    const stop = SR3ETokenNudge.clipToWalls(doc, dest, grid);
+    if (stop.blocked) {
+      ui.notifications?.warn(stop.moved
+        ? `SR3E | ${doc.name} stops at a wall — pushed back less than asked. A target that cannot step back fights at +2 to its target numbers until it can move away (SR3 p.124) — your call.`
+        : `SR3E | ${doc.name} is against a wall — not moved. A target that cannot step back fights at +2 to its target numbers until it can move away (SR3 p.124) — your call.`);
+      if (!stop.moved) return null;
+      dest.x = stop.x; dest.y = stop.y;
+    }
     if (doc.canUserModify(game.user, 'update')) {
       await doc.update({ x: dest.x, y: dest.y }, { animate: true, sr3eNudge: true });
     } else {

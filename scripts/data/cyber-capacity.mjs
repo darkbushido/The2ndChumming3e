@@ -239,6 +239,20 @@ export const CyberCapacity = {
     return patch(ItemMods.installed(top), path);
   },
 
+  /**
+   * How full a host is, for the actor sheet's row (TODO 256): `{ used, cap, unit, over, text }`, or null for an item that holds
+   * nothing. `text` reads "3 / 4 ECU" (a limb) or ".4 / .5 Essence free" (an eye). `over` is a warning only — the sheet never
+   * refuses a fit (M&M p.37).
+   */
+  fill(host, graded) {
+    const kind = CyberCapacity.kind(host);
+    if (!kind) return null;
+    const cap = CyberCapacity.capacity(host);
+    const { used } = CyberCapacity.used(host, graded);
+    const unit = kind === 'ecu' ? 'ECU' : 'Essence free';
+    return { used, cap, unit, over: used > cap, text: `${used} / ${cap} ${unit}` };
+  },
+
   /** Warnings for installing `mod` into a capacity host — over capacity, unknown size, another grade. Never a refusal. */
   installWarnings(host, mod, graded) {
     const kind = CyberCapacity.kind(host);

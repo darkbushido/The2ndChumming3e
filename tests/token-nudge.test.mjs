@@ -81,4 +81,21 @@ export async function run(t) {
   t.is('a move keeps the claim', SR3ETokenNudge.settleButton(moved, { x: 1, y: 2 }), false);
   t.ok('…and the button is spent', moved.disabled && moved.textContent === '↩ Moved');
   t.ok('the push-back handler settles through settleButton', /SR3ETokenNudge\.settleButton\(btn, moved\)/.test(hooks));
+
+  /* ── Walls: the push stops at one and warns (TODO 313) ──────────────────────── */
+  const wallAt50 = [{ c: [150, -500, 150, 500] }];     // a vertical wall at x = 150
+  t.ok('a wall across the path is hit', TokenNudge.wallHit({ x: 100, y: 0 }, { x: 200, y: 0 }, wallAt50) === 0.5);
+  t.is('no wall, no hit', TokenNudge.wallHit({ x: 100, y: 0 }, { x: 200, y: 0 }, []), null);
+  t.is('a wall behind the token is not hit', TokenNudge.wallHit({ x: 200, y: 0 }, { x: 300, y: 0 }, wallAt50), null);
+  t.is('a wall beside the path is not hit', TokenNudge.wallHit({ x: 100, y: 0 }, { x: 200, y: 0 }, [{ c: [150, 10, 150, 500] }]), null);
+  t.is('a wall parallel to the path is ignored', TokenNudge.wallHit({ x: 100, y: 0 }, { x: 200, y: 0 }, [{ c: [0, 5, 500, 5] }]), null);
+  const clear = TokenNudge.stopAtWall({ x: 100, y: 0 }, { x: 200, y: 0 }, []);
+  t.ok('no wall: the full move, not blocked', clear.x === 200 && !clear.blocked && clear.moved);
+  const stopped = TokenNudge.stopAtWall({ x: 100, y: 0 }, { x: 200, y: 0 }, wallAt50);
+  t.ok('a wall: stops short of it and says blocked', stopped.blocked && stopped.x < 150 && stopped.x >= 100);
+  const gridStop = TokenNudge.stopAtWall({ x: 100, y: 0 }, { x: 300, y: 0 }, [{ c: [250, -500, 250, 500] }], { gridSize: 100 });
+  t.ok('on a grid it stops on a whole square short of the wall', gridStop.x === 200 && gridStop.blocked && gridStop.moved);
+  const pinned = TokenNudge.stopAtWall({ x: 100, y: 0 }, { x: 200, y: 0 }, [{ c: [101, -500, 101, 500] }], { gridSize: 100 });
+  t.ok('a wall right there: blocked and not moved', pinned.blocked && !pinned.moved && pinned.x === 100);
+  t.ok('the Foundry side warns and skips open doors', /stops at a wall/.test(nudge) && /WALL_DOOR_STATES/.test(nudge) && /clipToWalls/.test(nudge));
 }

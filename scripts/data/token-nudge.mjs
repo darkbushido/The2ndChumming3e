@@ -92,4 +92,42 @@ export class TokenNudge {
     if (snap) ({ dx, dy } = TokenNudge.snapDelta(dx, dy, gridSize));
     return { x: Math.round(x + dx), y: Math.round(y + dy) };
   }
+  /**
+   * Where a wall first crosses the segment from `from` to `to` (both centres, canvas pixels).
+   * Returns the fraction t in (0,1] along the segment, or null when no wall is in the way. A wall is
+   * `{ c: [x1, y1, x2, y2] }` (a Foundry WallDocument's `c`). Parallel walls are ignored.
+   */
+  static wallHit(from, to, walls = []) {
+    const rx = to.x - from.x, ry = to.y - from.y;
+    let best = null;
+    for (const w of walls ?? []) {
+      const c = w?.c;
+      if (!Array.isArray(c) || c.length < 4) continue;
+      const sx = c[2] - c[0], sy = c[3] - c[1];
+      const den = rx * sy - ry * sx;
+      if (den === 0) continue;
+      const qx = c[0] - from.x, qy = c[1] - from.y;
+      const t = (qx * sy - qy * sx) / den;
+      const u = (qx * ry - qy * rx) / den;
+      if (t > 0 && t <= 1 && u >= 0 && u <= 1 && (best === null || t < best)) best = t;
+    }
+    return best;
+  }
+
+  /**
+   * Shorten a push so it stops at a wall (TODO 313: "respects walls — stops at a wall and warns").
+   * `from`/`to` are the token's centre before and after; the token stops `margin` px short of the wall, and
+   * on a grid snaps back toward the start by whole squares so it never ends up on the wall's far side.
+   * @returns {{x:number,y:number,blocked:boolean,moved:boolean}} the new centre; blocked = a wall was hit;
+   *          moved = it still moves at all (false: the wall is right there).
+   */
+  static stopAtWall(from, to, walls, { margin = 2, gridSize = 0 } = {}) {
+    const t = TokenNudge.wallHit(from, to, walls);
+    if (t === null) return { x: to.x, y: to.y, blocked: false, moved: true };
+    const len = Math.hypot(to.x - from.x, to.y - from.y);
+    const keep = Math.max(0, t * len - margin) / (len || 1);
+    let dx = (to.x - from.x) * keep, dy = (to.y - from.y) * keep;
+    if (gridSize > 0) { dx = Math.trunc(dx / gridSize) * gridSize; dy = Math.trunc(dy / gridSize) * gridSize; }
+    return { x: Math.round(from.x + dx), y: Math.round(from.y + dy), blocked: true, moved: dx !== 0 || dy !== 0 };
+  }
 }
