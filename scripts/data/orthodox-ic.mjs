@@ -319,6 +319,13 @@ export const OrthodoxIC = {
   /** A victim who FAILS the test carries the effect; one success is enough to shrug it off. */
   psychoImplanted(successes) { return whole(successes) < 1; },
 
+  /**
+   * Scorched (SRComp p.29, TODO 435): a character with this Flaw does not get the Willpower Test to ignore psychotropic conditioning — so the
+   * test is not offered, and the effect is implanted whatever dice a GM rolls anyway. Never refused: the GM can still roll it.
+   */
+  psychoTestOffered({ scorched = false } = {}) { return !scorched; },
+  psychoImplantedFor({ successes, scorched = false } = {}) { return !!scorched || IC_.psychoImplanted(successes); },
+
   /** The effect's later Willpower tests all use the IC's Rating as the TN: Judas, positive conditioning, the monthly shrug-off. */
   psychoEffectTN(rating) { return tn(rating); },
 
@@ -336,9 +343,10 @@ export const OrthodoxIC = {
    * taking the Rating in hours (a PAB's rating comes off the TN); a Mind Probe with 5+ successes finds it. Cure: Willpower (Rating)
    * each month on its own; psychotherapy or a PAB takes Rating × 2 hours.
    */
-  psychoCare({ rating, willpower = 0, pab = 0 }) {
+  psychoCare({ rating, willpower = 0, pab = 0, scorched = false }) {
     const r = whole(rating);
-    return { detectTN: tn(whole(willpower) - whole(pab)), detectHours: r, monthlyTN: tn(r), therapyHours: r * 2, mindProbeSuccesses: 5 };
+    // A Scorched character has no Willpower Test to ignore the conditioning (SRComp p.29): the monthly shrug-off is not his, only therapy or a PAB.
+    return { detectTN: tn(whole(willpower) - whole(pab)), detectHours: r, monthlyTN: scorched ? null : tn(r), therapyHours: r * 2, mindProbeSuccesses: 5 };
   },
 };
 

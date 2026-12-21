@@ -20,7 +20,8 @@
       "rating": 2,
       "description": "+4RCT, +2INI Stepped Reflex Trigger\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Reflex or speed enhancement: extra Reaction and extra Initiative dice while active. It does not stack with other reflex systems. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 3.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); it adds +4 Reaction, +2 Initiative dice to the character automatically while installed (the sheet's attribute totals show it); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
       "bonusRea": 4,
-      "bonusInitDice": 2
+      "bonusInitDice": 2,
+      "neurological": true
     },
     "effects": []
   },

@@ -36,7 +36,7 @@ const only = (e, why) => ({ ...e, wired: 'sheet-only', why });
 
 /** The effect vocabulary — what an `effects` descriptor may say (documented here, enforced by tests). */
 export const EFFECT_KINDS = Object.freeze({
-  tn:            'Target-number change on tests in `scope`; `value` per use, or `perPoint` x the item\'s points, or `bySeverity`',
+  tn:            'Target-number change on tests in `scope`; `value` per use, or `perPoint` x the item\'s points, or `bySeverity`, or `fromLevel` (the item\'s stored `level`: Jack Itch)',
   soakDice:      'Extra dice on the Damage Resistance (Body) Test',
   toxinDice:     'Extra dice resisting a drug or toxin (a Body Resistance Test the drug card posts)',
   woundLevel:    'Wounds count as one Damage Level higher for the wound modifier',
@@ -63,6 +63,7 @@ export const EFFECT_KINDS = Object.freeze({
   matrixDice:    'Dice added (or taken away) on a System Test or hacking action whose subsystem or operation the item\'s target names',
   handling:      'Change to a vehicle\'s Handling (its Driving Test base TN) while the character drives or rigs it',
   note:          'A line on the roll card when `scope` (swimming) matches; no number',
+  scorched:      'No Willpower Test to ignore psychotropic IC\'s conditioning: Orthodox psychotropic IC does not offer it (TODO 435)',
   daredevil:     'One extra Karma Pool point a session for a heroic risk; the sheet tracks whether it is used',
   cursedKarma:   'Each Karma Pool point spent rolls a die; a 1 spends it with the opposite effect',
 });
@@ -353,15 +354,18 @@ export const CATALOG = [
   wired(E('choker', 'Choker', 'matrix', -2, 28,
     'A decker only. Chokes on one chosen kind of System Test: -1 die whenever an operation needs it.', { target: 'text', deckerOnly: true }),
     [{ k: 'matrixDice', value: -1 }]),
-  only(E('jack-itch', 'Jack Itch', 'matrix', -1, 28,
-    'A psychosomatic itch while jacked in: after Willpower minutes +1 to all tests, then +1 more for every further Willpower minutes, until at +8 he frenzies and jacks out screaming; it fades by 1 every (Willpower / 2) minutes after.', { situational: true }),
-    'the minutes are the GM\'s clock; tick Active and edit the modifier by hand'),
-  only(E('scorched', 'Scorched', 'matrix', -1, 29,
-    'Scarred by psychotropic Black IC: he never gets the Willpower Test to ignore its conditioning.'), 'the system has no psychotropic IC yet (TODO 430), so there is no Willpower test to withhold'),
+  wired(E('jack-itch', 'Jack Itch', 'matrix', -1, 28,
+    'A psychosomatic itch while jacked in: after Willpower minutes +1 to all tests, then +1 more for every further Willpower minutes, until at +8 he frenzies and jacks out screaming; it fades by 1 every (Willpower / 2) minutes after.',
+    { situational: true, also: 'the 🧠 Itch button works the number out from the minutes jacked in (and the minutes since); the minutes themselves are the GM\'s clock, and +8 is a warning of the frenzy, never applied' }),
+    [{ k: 'tn', scope: 'all', fromLevel: true }]),
+  wired(E('scorched', 'Scorched', 'matrix', -1, 29,
+    'Scarred by psychotropic Black IC: he never gets the Willpower Test to ignore its conditioning.',
+    { also: 'psychotropic IC does not offer him the Willpower Test (the GM may still roll it), and the monthly shrug-off is not his' }),
+    [{ k: 'scorched' }]),
 
   /* ═══ MISCELLANEOUS · pp.29-31 ═══ */
   wired(E('daredevil', 'Daredevil', 'misc', 3, 29,
-    'One extra Karma Pool point each session, usable only for a heroic risk; once used it is gone for the session and can never be burned.', { situational: true, activeLabel: 'Used this session' , also: 'the sheet ticks it used and says so; the GM adds the point' }),
+    'One extra Karma Pool point each session, usable only for a heroic risk; once used it is gone for the session and can never be burned.', { situational: true, activeLabel: 'Used this session' , also: 'the Use the point button asks the GM, whose confirm adds the Karma Pool point (a Ledger line) and ticks it used' }),
     [{ k: 'daredevil' }]),
   only(E('pirate-family', 'Pirate Family', 'misc', 3, 30,
     'Born to the pirate life: relatives in ports worldwide who are Friends of a Friend, not contacts. The GM may make it a Flaw, or cut the cost to 1, if the family causes trouble.', { variable: true }),

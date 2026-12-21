@@ -109,17 +109,94 @@ export class SR3EEdgesFlaws {
   }
 
   /**
-   * 🎲 Daredevil (SRComp p.29): the extra Karma Pool point, once a session, only for a heroic risk, never burned. The sheet ticks it
-   * used and a card says so; the GM adds the point to the Pool (nothing is applied). Clearing the box on the row is the next session.
+   * 🎲 Daredevil (SRComp p.29): the extra Karma Pool point, once a session, only for a heroic risk, never burned. **Use the point** only
+   * posts a request card; the GM's ✅ on it adds the point to the Karma Pool (a Ledger line) and ticks "Used this session" (TODO 434's follow-up,
+   * the maintainer 2026-12-18). Nothing is written without that click, and its result card carries a GM ↺ that takes the point back.
    */
   static async useDaredevil(item) {
     const actor = item?.actor;
     if (!actor) return false;
-    if (item.system.active) { ui.notifications.warn(`${actor.name}'s Daredevil point is already used this session (clear "Used this session" for the next).`); return false; }
+    const g = EdgesFlaws.daredevilGrant({ used: !!item.system.active, pool: actor.system?.karmaPool ?? 0 });
+    if (!g.ok) { ui.notifications.warn(`${actor.name}: ${g.warnings[0]}`); return false; }
+    const pl = { kind: 'daredevil', actorId: actorRef(actor), itemId: item.id };
+    await say(actor, `<div class="sr-roll-header">🎲 ${esc(actor.name)} — Daredevil</div>
+      <div class="sr-roll-result">Asks for the extra Karma Pool point, for a heroic risk. It is gone for the session and can never be burned (SRComp p.29).</div>
+      <button type="button" class="sr-edgeflaw-btn" data-payload='${payloadAttr(pl)}'>✅ Add 1 Karma Pool point and mark it used (GM)</button>
+      <div class="sr-roll-meta" style="font-size:11px">The Pool is ${g.from} now. Nothing changes until the GM presses this; the GM decides whether the risk is heroic enough.</div>`);
+    ui.notifications.info('The GM has been asked to confirm the point.');
+    return true;
+  }
+
+  /** The GM's ✅: +1 Karma Pool through the Ledger, the box ticked, and a card with the ↺. Stale clicks re-read the actor. */
+  static async grantDaredevil(pl) {
+    const actor = actorFrom(pl.actorId);
+    const item = actor?.items?.get(pl.itemId);
+    if (!actor || !item) { ui.notifications.warn('That Daredevil Edge is gone.'); return false; }
+    const g = EdgesFlaws.daredevilGrant({ used: !!item.system.active, pool: actor.system?.karmaPool ?? 0 });
+    if (!g.ok) { ui.notifications.warn(`${actor.name}: ${g.warnings[0]}`); return false; }
+    await actor.update({ 'system.karmaPool': g.to }, { ledgerReason: 'Daredevil: the session\'s extra Karma Pool point (SRComp p.29)' });
     await item.update({ 'system.active': true });
     await say(actor, `<div class="sr-roll-header">🎲 ${esc(actor.name)} — Daredevil</div>
-      <div class="sr-roll-result">One extra Karma Pool point for this heroic risk. It is gone for the session and can never be burned (SRComp p.29).</div>
-      <div class="sr-roll-meta">The GM adds the point to this roll; the Karma Pool on the sheet is unchanged.</div>`);
+      <div class="sr-roll-result">+1 Karma Pool point (${g.from} → ${g.to}), for this heroic risk (SRComp p.29). It is marked used for the session and can never be burned.</div>
+      <button type="button" class="sr-edgeflaw-btn" data-payload='${payloadAttr({ kind: 'daredevilUndo', actorId: pl.actorId, itemId: pl.itemId })}'>↺ Take the point back (GM)</button>
+      <div class="sr-roll-meta" style="font-size:11px">The point is a Ledger line on the 📒. It lasts this session only: at the end of it take it off the Pool (↺ here, if it was never spent) and clear "Used this session".</div>`);
+    return true;
+  }
+
+  /** The GM's ↺: the point comes back off the Pool and the box is cleared, as one more Ledger line. */
+  static async takeBackDaredevil(pl) {
+    const actor = actorFrom(pl.actorId);
+    const item = actor?.items?.get(pl.itemId);
+    if (!actor || !item) { ui.notifications.warn('That Daredevil Edge is gone.'); return false; }
+    const g = EdgesFlaws.daredevilTakeBack({ used: !!item.system.active, pool: actor.system?.karmaPool ?? 0 });
+    if (!g.ok) { ui.notifications.warn(`${actor.name}: ${g.warnings[0]}`); return false; }
+    await actor.update({ 'system.karmaPool': g.to }, { ledgerReason: 'Daredevil point taken back (SRComp p.29)' });
+    await item.update({ 'system.active': false });
+    await say(actor, `<div class="sr-roll-result">↺ ${esc(actor.name)}'s Daredevil point is taken back: Karma Pool ${g.from} → ${g.to}, "Used this session" cleared.</div>`);
+    return true;
+  }
+
+  /**
+   * 🧠 Jack Itch (SRComp pp.28-29, TODO 435): the GM's clock, worked out. Minutes jacked in → the itch (+1 per Willpower minutes, to every target
+   * number); minutes since unjacking fade it (-1 per Willpower ÷ 2). Confirm stores the level on the Edge and ticks it active, so `tnMod` adds it to
+   * every test; +8 is a WARNING of the frenzy and jacking out (said on a card, never applied). Nothing is written until Confirm.
+   */
+  static async jackItch(item) {
+    const actor = item?.actor;
+    if (!actor) return false;
+    const will = Math.max(1, Math.trunc(Number(actor.system?.attributes?.willpower?.value ?? actor.system?.attributes?.willpower?.base ?? 1)) || 1);
+    const was = Math.max(0, Math.trunc(Number(item.system.level) || 0));
+    let out = null;
+    const calc = root => {
+      const jacked = Number(root.querySelector('#sr-ji-min')?.value) || 0, since = Number(root.querySelector('#sr-ji-since')?.value) || 0;
+      const peak = EdgesFlaws.jackItch({ willpower: will, jacked });
+      const level = since > 0 ? EdgesFlaws.jackItchFade({ willpower: will, level: peak.level, minutes: since }) : peak.level;
+      return { jacked, since, peak, level };
+    };
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `🧠 ${item.name} — ${actor.name}` },
+      content: `<p style="margin:0;font-size:12px">+1 to every target number once Willpower (${will}) minutes have passed jacked in, +1 more for each further ${will} minutes; at +8 he frenzies and jacks out screaming. After unjacking it fades by 1 every ${will / 2} minutes (SRComp p.29).</p>
+        <label style="display:block;margin-top:6px">Minutes jacked in: <input type="number" id="sr-ji-min" value="${was * will}" min="0" step="1" style="width:70px"/></label>
+        <label style="display:block">Minutes since unjacking (0 while still jacked in): <input type="number" id="sr-ji-since" value="0" min="0" step="1" style="width:70px"/></label>
+        <p id="sr-ji-out" style="font-weight:bold"></p>`,
+      buttons: [
+        { label: 'Set the itch', action: 'ok', default: true, callback: (_e, _b, d) => { out = calc(d.element); } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+      render: (_ev, dialog) => {
+        const root = dialog.element, show = () => {
+          const c = calc(root);
+          root.querySelector('#sr-ji-out').innerHTML = `Itch: <strong>+${c.level}</strong> to every target number${c.peak.frenzy && !c.since ? ' <span style="color:var(--sr-red)">⚠ +8: frenzy, and he jacks out screaming</span>' : c.peak.minutesToNext !== null && !c.since ? ` <span style="font-size:11px;color:var(--sr-muted)">(+${c.level + 1} in ${c.peak.minutesToNext} min)</span>` : ''}`;
+        };
+        root.querySelectorAll('input').forEach(i => i.addEventListener('input', show));
+        show();
+      },
+    });
+    if (!out) return false;
+    await item.update({ 'system.level': out.level, 'system.active': out.level > 0 });
+    await say(actor, `<div class="sr-roll-header">🧠 ${esc(actor.name)} — Jack Itch</div>
+      <div class="sr-roll-result">${out.level ? `+${out.level} to every target number` : 'No itch'}${out.since ? ` (fading, ${out.since} min since unjacking)` : ` after ${out.jacked} minutes jacked in`} (SRComp p.29).</div>
+      ${out.peak.frenzy && !out.since ? `<div class="sr-roll-meta" style="color:var(--sr-red)">⚠ At +8 the character frenzies and jacks out screaming. The GM decides what that means; nothing is applied.</div>` : ''}`);
     return true;
   }
 
@@ -376,6 +453,8 @@ export class SR3EEdgesFlaws {
   /** A chat button, after the GM-only gate in `sr3e.js`. */
   static async press(p) {
     if (p.kind === 'buyOff') return SR3EEdgesFlaws.approveBuyOff(p);
+    if (p.kind === 'daredevil') return SR3EEdgesFlaws.grantDaredevil(p);
+    if (p.kind === 'daredevilUndo') return SR3EEdgesFlaws.takeBackDaredevil(p);
     if (p.kind === 'gain') {
       const actor = actorFrom(p.actorId);
       if (!actor) { ui.notifications.warn('The character is gone.'); return false; }
@@ -426,6 +505,7 @@ export class SR3EEdgesFlaws {
         case 'delete': if (item) await item.delete(); break;
         case 'buyOff': if (item) await SR3EEdgesFlaws.buyOff(item); break;
         case 'daredevil': if (item) await SR3EEdgesFlaws.useDaredevil(item); break;
+        case 'jackItch': if (item) await SR3EEdgesFlaws.jackItch(item); break;
         default: break;
       }
     });

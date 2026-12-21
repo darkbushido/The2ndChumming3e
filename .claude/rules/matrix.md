@@ -273,10 +273,12 @@ attribute, the MPCP, a trace flag are written only on a click (`sr-orthoic-apply
   - **Cerebropathic** (Matrix p.107) and **psychotropic** (Matrix p.108) are NON-lethal black IC variants (`OrthodoxBlackIC.kind` → nonlethal; the icon-down rules apply).
     Cerebropathic: when it knocks the decker out, the parting shot is at the brain instead of the MPCP — 2 × Rating vs the higher of Willpower and Intelligence, 1
     Stress Point per success (cold ASIST immune, ICCM filter half), each point placed on 1D6 (1-3 Int, 4 Will, 5-6 implant); buttons add the attribute Stress
-    (`attributeStress`) or a random cyberware/bioware item's `stress`. Psychotropic: each hit offers the victim a Willpower Test vs Rating + Damage Level (+1 L … +4 D),
+    (`attributeStress`) or a random cyberware/bioware item's `stress` — chosen among the implants ticked **neurological** (`system.neurological`, `data/neuro-implants.mjs`, M&M p.8/p.38/p.71: wired to the brain or nerves; cultured bioware; not armour, lacing, filters, cyberlimb mods but the DNI), falling back to every implant WITH a warning when none is ticked; the GM edits the box on the item sheet, and the 0.10.0 migration ticks owned copies by name (sets only, never clears). Psychotropic: each hit offers the victim a Willpower Test vs Rating + Damage Level (+1 L … +4 D),
     −2 cold; a failure lists the four effects (cyberphobia, Judas, frenzy, positive conditioning), the detection and cure rules (Matrix p.109), and the GM-only
     **⚖ Offer the matching Edge or Flaw** (Phobia / Compulsive / Impulsive, via `SR3EEdgesFlaws.add`, origin `play`). Offered, never applied.
-  - `sr-orthoic-cond-btn` carries `pl.test`: `bomb` and `will` are the decker's (`_isDeciderId`), `brain` and `flaw` the GM's.
+    **Scorched** (SRComp p.29, TODO 435): a decker with that Flaw is NOT offered the Willpower Test (`OrthodoxIC.psychoTestOffered`); the card says so, offers the Flaw button and a GM-only **🧠 Roll the Willpower Test anyway**
+    (`pl.test: 'willGM'`), `psychoImplantedFor` implants whatever that roll gives, and `psychoCare` drops the monthly shrug-off (`monthlyTN: null`).
+  - `sr-orthoic-cond-btn` carries `pl.test`: `bomb` and `will` are the decker's (`_isDeciderId`), `brain`, `flaw` and `willGM` the GM's.
 
 ### Matrix generator · TODO 128
 Two GM buttons in the Actors directory — **🎲 Generate Host** and **🎲 Test Scenario** (`scripts/SR3EMatrixGenerator.js`,

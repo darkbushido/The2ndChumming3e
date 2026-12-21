@@ -424,9 +424,13 @@ packs are **generated from the catalogue** by `tools/build-edges-flaws.mjs` (`sr
   resist card whose substance matches the item's target (`immunityNotes`).
 - **Focused Concentration**: the sustain limit is **Intelligence + 1, replacing the Sorcery limit** (`EdgesFlaws.sustainLimit`, `SR3EActor.sustainLimit`); shown and warned, never enforced.
 - **Matrix**: Codeslinger/Cracker +1 die, Codeblock/Choker -1 die on the subsystem or operation the item's target names (`matrixDice`), on the Orthodox System Test and `rollHackingAction`.
-  **Jack Itch** (the GM's clock) and **Scorched** (psychotropic IC is TODO 430) stay sheet-only.
+  **Jack Itch** (TODO 435, SRComp pp.28-29): the row's **🧠 Itch** dialog turns minutes jacked in into the itch (`EdgesFlaws.jackItch`: +1 per Willpower minutes, capped at +8 where the frenzy WARNING shows;
+  `jackItchFade`: -1 per Willpower ÷ 2 minutes after unjacking), stores it on `system.level` and ticks Active; `tnMod` then adds `level` to every test (`tnValue` `fromLevel`). The minutes are still the GM's clock;
+  the +8 frenzy is said, never applied. **Scorched** (`EdgesFlaws.scorched`): Orthodox psychotropic IC offers no Willpower Test (see matrix.md), the monthly shrug-off is dropped; the GM may still roll it.
 - **Others**: Water Sprite is a line on Athletics rolls (no swimming rules exist); Vehicle Empathy -1 Handling on the driving dialog; Simsense Vertigo +1 to all tests while Active (its -1 Initiative is the GM's);
-  **Daredevil** is tracked through its Active box ("Used this session") and a **🎲 Use the point** button posts a card — the GM adds the Karma Pool point.
+  **Daredevil** is tracked through its Active box ("Used this session") and a **🎲 Use the point** button posts a REQUEST card only; its GM-only ✅ (`sr-edgeflaw-btn`, `kind: 'daredevil'`) adds 1 to `system.karmaPool` through the Ledger (reason "Daredevil: …", a 'pool' line) and ticks the box
+  (`EdgesFlaws.daredevilGrant`, one a session — SRComp p.29); the result card's GM ↺ (`daredevilUndo`, `daredevilTakeBack`) lowers the Pool by 1 (never below 0) and clears the box. The point is the SESSION's:
+  the GM takes it off the Pool at session end (the ↺ does it).
 - **0.10.0 migrations**: Ambidexterity's old actor field is carried (`legacyAmbidexterity`, via `migrateData`) and becomes the Edge (`AmbidexterityMigration`, `origin:'play'`, odd values up to 2/4/6/8,
   idempotent); the retired **`quality`** item type is converted to `edgeflaw` or dropped only if empty (`QualityMigration`, `SR3EMigrations._convertQualities` via the invalid-document lists).
 - **Nullsheen importer** (`scripts/data/nullsheen-edges.mjs`, `NullsheenEdges`): matches by id (with the one alias `good-looking-knows-it`), then name; keeps Nullsheen's cost, the sign set by edge/flaw;

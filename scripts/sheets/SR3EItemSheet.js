@@ -1370,6 +1370,7 @@ export class SR3EItemSheet extends foundry.applications.sheets.ItemSheetV2 {
           ${this._sel('Grade', 'grade', grade, SR3E.cyberwareGrades, 'grade-select')}
           ${gradeNote(grade) ? `<p class="sr-grade-warn" style="grid-column:1/-1;font-size:11px;color:var(--sr-amber);margin:0">⚠ ${gradeNote(grade)}</p>` : ''}
           ${isBio ? '' : this._check(`Essence Slot (+${game.sr3e.EssenceHoles.THRESHOLD_MOD} Threshold)`, 'essenceSlot', s.essenceSlot)}
+          ${this._check('Wired into the nervous system (cerebropathic IC, Matrix p.107)', 'neurological', s.neurological ?? false)}
           ${this._modRatingField(s)}
           ${isBio ? '' : this._modForField(s)}
           ${isBio ? '' : this._capacityFields(s)}

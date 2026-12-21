@@ -19,7 +19,8 @@
       "grade": "Standard",
       "rating": null,
       "description": "4L\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An add-on built into a cyberlimb. It uses the limb's capacity instead of costing Essence, and works only while it is installed in one. <em>(M&amp;M p.41)</em></p><p><strong>In this system:</strong> Automated: Essence 0 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
-      "modFor": "cyberlimb"
+      "modFor": "cyberlimb",
+      "neurological": false
     },
     "effects": []
   },

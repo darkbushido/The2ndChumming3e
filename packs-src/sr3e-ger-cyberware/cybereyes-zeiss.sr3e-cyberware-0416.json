@@ -18,7 +18,8 @@
       "bookPage": "ger.184",
       "grade": "Standard",
       "rating": 1,
-      "description": ""
+      "description": "",
+      "neurological": true
     },
     "effects": []
   },

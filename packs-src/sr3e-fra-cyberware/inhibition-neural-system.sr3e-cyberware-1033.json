@@ -18,7 +18,8 @@
       "bookPage": "fra.141",
       "grade": "Standard",
       "rating": null,
-      "description": ""
+      "description": "",
+      "neurological": true
     },
     "effects": []
   },

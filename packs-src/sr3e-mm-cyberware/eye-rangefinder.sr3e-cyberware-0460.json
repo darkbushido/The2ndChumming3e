@@ -18,7 +18,8 @@
       "bookPage": "mm.31",
       "grade": "Standard",
       "rating": null,
-      "description": "Shows range to target.w/SM2 -1 TN to targets at Long range and -2 TN at Extreme range. Not compatible with other vision magnifications.\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An implant in or replacing the eye — vision modes, magnification, links, protection. It costs Essence; modes can be combined in one set of eyes up to its capacity. <em>(M&amp;M p.31)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>"
+      "description": "Shows range to target.w/SM2 -1 TN to targets at Long range and -2 TN at Extreme range. Not compatible with other vision magnifications.\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An implant in or replacing the eye — vision modes, magnification, links, protection. It costs Essence; modes can be combined in one set of eyes up to its capacity. <em>(M&amp;M p.31)</em></p><p><strong>In this system:</strong> Automated: Essence 0.1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
+      "neurological": true
     },
     "effects": []
   },

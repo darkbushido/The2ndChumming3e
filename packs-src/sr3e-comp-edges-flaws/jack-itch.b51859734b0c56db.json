@@ -27,7 +27,7 @@
       "severity": "",
       "gmApproved": false,
       "gainedFor": "",
-      "description": "<p>A psychosomatic itch while jacked in: after Willpower minutes +1 to all tests, then +1 more for every further Willpower minutes, until at +8 he frenzies and jacks out screaming; it fades by 1 every (Willpower / 2) minutes after. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> Sheet only: the minutes are the GM's clock; tick Active and edit the modifier by hand.</p>"
+      "description": "<p>A psychosomatic itch while jacked in: after Willpower minutes +1 to all tests, then +1 more for every further Willpower minutes, until at +8 he frenzies and jacks out screaming; it fades by 1 every (Willpower / 2) minutes after. <em>· SRComp p.28</em></p>\n<p><strong>In this system.</strong> The system applies it where it has the hook (the 🧠 Itch button works the number out from the minutes jacked in (and the minutes since); the minutes themselves are the GM's clock, and +8 is a warning of the frenzy, never applied); every value is still editable.</p>"
     }
   },
   "embedded": {}

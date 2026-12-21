@@ -149,6 +149,9 @@ export async function run(t) {
   t.eq('the Willpower TN: Rating + 1 Light, 2 Moderate, 3 Serious, 4 Deadly', ['L', 'M', 'S', 'D'].map(l => IC.psychoTN({ rating: 5, level: l })), [6, 7, 8, 9]);
   t.is('a cold ASIST takes 2 off, never below 2', [IC.psychoTN({ rating: 5, level: 'M', cold: true }), IC.psychoTN({ rating: 1, level: 'L', cold: true })].join(), '5,2');
   t.eq('one success shrugs it off; none implants it', [IC.psychoImplanted(1), IC.psychoImplanted(0)], [false, true]);
+  // Scorched (SRComp p.29, TODO 435): no Willpower Test to ignore the conditioning.
+  t.eq('Scorched: the test is not offered, and three successes still implant it', [IC.psychoTestOffered({ scorched: true }), IC.psychoTestOffered({}), IC.psychoImplantedFor({ successes: 3, scorched: true }), IC.psychoImplantedFor({ successes: 3 }), IC.psychoImplantedFor({ successes: 0 })], [false, true, true, false, true]);
+  t.eq('Scorched has no monthly Willpower shrug-off; everyone else keeps it', [IC.psychoCare({ rating: 6, willpower: 5, scorched: true }).monthlyTN, IC.psychoCare({ rating: 6, willpower: 5 }).monthlyTN], [null, 6]);
   t.eq('cyberphobia adds the Rating to the TNs; the later tests use the Rating as TN; positive conditioning is +2',
     [IC.phobiaPenalty(6), IC.psychoEffectTN(6), IC.conditioningPenalty()], [6, 6, 2]);
   t.eq('frenzy is calmed by tranq patches equal to the Rating, or Control Emotions of that Force, for 24 hours', IC.frenzyCalm(5), { patches: 5, spellForce: 5, hours: 24 });

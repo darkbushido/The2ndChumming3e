@@ -10792,3 +10792,144 @@ MUTANTS.push(
     was: 'the Surprise Test rolled with the Edge numbers in the dialog AND again in rollPool',
   },
 );
+
+/* ═══ TODO 430 follow-up — the neurological tag on implants (Matrix p.107) ═══ */
+const NEURO = { module: '../scripts/data/neuro-implants.mjs', klass: 'NeuroImplants' };
+const NEUROSUITE = 'neuro-implants';
+MUTANTS.push(
+  {
+    id: 'neuro-pool-ignores-tag', suite: NEUROSUITE, ...NEURO, method: 'pool',
+    was: 'cerebropathic IC still picked among every implant, ticked or not (Matrix p.107)',
+    impl(implants) {
+      const all = [...(implants ?? [])].filter(i => i && (i.type === 'cyberware' || i.type === 'bioware'));
+      return { items: all, fellBack: false };
+    },
+  },
+  {
+    id: 'neuro-pool-no-fallback', suite: NEUROSUITE, ...NEURO, method: 'pool',
+    was: 'a character with no ticked implant got no implant Stress target at all instead of every implant with a warning',
+    impl(implants) {
+      const all = [...(implants ?? [])].filter(i => i && (i.type === 'cyberware' || i.type === 'bioware'));
+      return { items: all.filter(i => i.system?.neurological === true), fellBack: false };
+    },
+  },
+  {
+    id: 'neuro-pool-silent-fallback', suite: NEUROSUITE, ...NEURO, method: 'pool', needsOriginal: 'poolOriginal',
+    was: 'the fall-back to every implant came without the warning',
+    impl(implants) { return { ...this.poolOriginal(implants), fellBack: false }; },
+  },
+  {
+    id: 'neuro-migration-clears-ticks', suite: NEUROSUITE, ...NEURO, method: 'fixItem',
+    was: 'the migration un-ticked a box the GM had ticked by hand',
+    impl(item) {
+      if (!item || (item.type !== 'cyberware' && item.type !== 'bioware')) return null;
+      return this.classify(item) === (item.system?.neurological === true) ? null : { 'system.neurological': this.classify(item) };
+    },
+  },
+  {
+    id: 'neuro-migration-never-sets', suite: NEUROSUITE, ...NEURO, method: 'fixItem',
+    was: 'the migration set nothing, so owned copies stayed untagged and cerebropathic IC always fell back',
+    impl: () => null,
+  },
+  {
+    id: 'neuro-cyberlimb-mods-wired', suite: NEUROSUITE, ...NEURO, method: 'classify', needsOriginal: 'classifyOriginal',
+    was: 'every cyberlimb mod counted as wired, though most have no neural connection (M&M p.38)',
+    impl(item) { return item?.system?.cyberwareCategory === 'Cyberlimb Mods' ? true : this.classifyOriginal(item); },
+  },
+  {
+    id: 'neuro-standard-bioware-wired', suite: NEUROSUITE, ...NEURO, method: 'classify', needsOriginal: 'classifyOriginal',
+    was: 'standard bioware (a Muscle Toner) counted as neural bioware; only cultured is (M&M p.71)',
+    impl(item) { return item?.type === 'bioware' ? true : this.classifyOriginal(item); },
+  },
+);
+
+/* ═══ TODO 434's follow-up — Daredevil's Karma Pool point by a GM-confirmed click (SRComp p.29) ═══ */
+MUTANTS.push(
+  {
+    id: 'ef434-daredevil-grant-adds-nothing', suite: EF434, ...EDGEFLAW, method: 'daredevilGrant',
+    was: 'the GM\'s ✅ on Daredevil did not add the Karma Pool point',
+    impl({ used = false, pool = 0 } = {}) { return { ok: !used, from: pool, to: pool, warnings: used ? ['used'] : [] }; },
+  },
+  {
+    id: 'ef434-daredevil-grant-twice', suite: EF434, ...EDGEFLAW, method: 'daredevilGrant',
+    was: 'Daredevil gave a second point in a session once its box was ticked (SRComp p.29: one a session)',
+    impl({ pool = 0 } = {}) { return { ok: true, from: pool, to: pool + 1, warnings: [] }; },
+  },
+  {
+    id: 'ef434-daredevil-takeback-below-zero', suite: EF434, ...EDGEFLAW, method: 'daredevilTakeBack',
+    was: 'taking the Daredevil point back could push the Karma Pool below 0',
+    impl({ used = false, pool = 0 } = {}) { return { ok: used, from: pool, to: pool - 1, warnings: [] }; },
+  },
+  {
+    id: 'ef434-daredevil-click-applies-at-once', suite: EF434,
+    source: { file: 'scripts/SR3EEdgesFlaws.js', to: "const pl = { kind: 'daredevil', actorId: actorRef(actor), itemId: item.id };", from: "const pl = { kind: 'daredevil', actorId: actorRef(actor), itemId: item.id }; await actor.update({ 'system.karmaPool': g.to }); await item.update({ 'system.active': true });" },
+    was: 'the Use the point button added the Pool point itself, before any GM click',
+  },
+  {
+    id: 'ef434-daredevil-confirm-ignores-pool', suite: EF434,
+    source: { file: 'scripts/SR3EEdgesFlaws.js', to: "await actor.update({ 'system.karmaPool': g.to }, { ledgerReason: 'Daredevil: the session", from: "await actor.update({ 'system.karmaPool': g.from }, { ledgerReason: 'Daredevil: the session" },
+    was: 'the GM\'s ✅ ticked the box but wrote the Pool unchanged',
+  },
+);
+
+/* ═══ TODO 435 — Jack Itch and Scorched (SRComp pp.28-29) ═══ */
+MUTANTS.push(
+  {
+    id: 'ef435-jack-itch-starts-at-once', suite: EF434, ...EDGEFLAW, method: 'jackItch',
+    was: 'Jack Itch started at +1 the first minute instead of after Willpower minutes (SRComp p.29)',
+    impl({ willpower = 1, jacked = 0 } = {}) {
+      const w = Math.max(1, Math.trunc(willpower)), level = Math.min(8, Math.floor(jacked / w) + (jacked > 0 ? 1 : 0));
+      return { level, frenzy: level >= 8, minutesToNext: level >= 8 ? null : (level + 1) * w - jacked };
+    },
+  },
+  {
+    id: 'ef435-jack-itch-no-cap', suite: EF434, ...EDGEFLAW, method: 'jackItch',
+    was: 'Jack Itch climbed past +8 instead of stopping at the frenzy',
+    impl({ willpower = 1, jacked = 0 } = {}) {
+      const w = Math.max(1, Math.trunc(willpower)), level = Math.floor(jacked / w);
+      return { level, frenzy: level >= 8, minutesToNext: (level + 1) * w - jacked };
+    },
+  },
+  {
+    id: 'ef435-jack-itch-frenzy-late', suite: EF434, ...EDGEFLAW, method: 'jackItch', needsOriginal: 'jackItchOriginal',
+    was: 'the frenzy warning waited for +9 instead of +8',
+    impl(o) { const r = this.jackItchOriginal(o); return { ...r, frenzy: false }; },
+  },
+  {
+    id: 'ef435-jack-itch-fade-per-willpower', suite: EF434, ...EDGEFLAW, method: 'jackItchFade',
+    was: 'the ghost itch faded by 1 every Willpower minutes instead of every Willpower ÷ 2',
+    impl({ willpower = 1, level = 0, minutes = 0 } = {}) { return Math.max(0, Math.trunc(level) - Math.floor(minutes / Math.max(1, Math.trunc(willpower)))); },
+  },
+  {
+    id: 'ef435-jack-itch-ignores-level', suite: EF434, ...EDGEFLAW, method: 'tnValue', needsOriginal: 'tnValueOriginal',
+    was: 'Jack Itch added nothing to the target numbers, whatever its level',
+    impl(desc, row) { return desc.fromLevel ? 0 : this.tnValueOriginal(desc, row); },
+  },
+  {
+    id: 'ef435-scorched-still-tests', suite: 'orthodox-ic', ...ORTHOIC, method: 'psychoTestOffered',
+    was: 'a Scorched decker was still offered the Willpower Test to ignore psychotropic IC (SRComp p.29)',
+    impl: () => true,
+  },
+  {
+    id: 'ef435-scorched-test-counts', suite: 'orthodox-ic', ...ORTHOIC, method: 'psychoImplantedFor',
+    was: 'a Scorched decker who rolled the test anyway and passed shrugged the conditioning off',
+    impl({ successes } = {}) { return Math.trunc(successes) < 1; },
+  },
+  {
+    id: 'ef435-scorched-keeps-monthly', suite: 'orthodox-ic', ...ORTHOIC, method: 'psychoCare', needsOriginal: 'psychoCareOriginal',
+    was: 'a Scorched decker was still given the monthly Willpower shrug-off',
+    impl(o) { return this.psychoCareOriginal({ ...o, scorched: false }); },
+  },
+  {
+    id: 'ef435-scorched-flaw-ignored', suite: EF434, ...EDGEFLAW, method: 'scorched',
+    was: 'the Scorched Flaw was never found on the character',
+    impl: () => ({ has: false, id: null }),
+  },
+);
+MUTANTS.push(
+  {
+    id: 'ef435-scorched-never-looked-up', suite: EF434,
+    source: { file: 'scripts/SR3EOrthoIC.js', to: 'IC.psychoTestOffered({ scorched: SR3EOrthoIC.isScorched(', from: 'IC.psychoTestOffered({ scorched: false && SR3EOrthoIC.isScorched(' },
+    was: 'psychotropic IC never asked whether the decker was Scorched',
+  },
+);

@@ -19,7 +19,8 @@
       "grade": "Standard",
       "rating": null,
       "description": "",
-      "bonusInitDice": 1
+      "bonusInitDice": 1,
+      "neurological": false
     },
     "effects": []
   },

@@ -13,11 +13,11 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `dice-and-defaulting.md` a75e4d4a2759
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` c0eb3d490caa
-- `essence-and-cyberware.md` 98c7c28e7c68
+- `essence-and-cyberware.md` a245ca878a58
 - `initiative-and-vehicles.md` 016d10ca0fd8
-- `karma-and-economy.md` 3db099d5622e
+- `karma-and-economy.md` 5d04fa963c7c
 - `magic.md` 19606e1b82ea
-- `matrix.md` 423c7506fa20
+- `matrix.md` cc8305b88f42
 - `melee-combat.md` fb22270d2ef4
 - `packs-and-migrations.md` 470e0fd91b3a
 - `portraits.md` 9fca86734575
@@ -66,7 +66,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 ## electronic-warfare
 
 ## essence-and-cyberware
-- **Essence is permanent** — MM p.147, MM p.60, MM p.150, MM p.127, SR3 p.55, MM p.50, MM p.54 — scripts/data/essence-holes.mjs
+- **Essence is permanent** — MM p.147, MM p.60, MAT p.107, MM p.8, MM p.38, MM p.71, MM p.150, MM p.127, SR3 p.55, MM p.50, MM p.54 — scripts/data/neuro-implants.mjs, scripts/data/essence-holes.mjs
 - **Cyberzombies — TODO 111** — MM p.50-59, MM p.59 — scripts/data/cyberzombie.mjs
 - **Cyberware/bioware bonuses — the Mods field** — *(no citation: not audited)* — scripts/SR3EMods.js, tools/build-mods-bonuses.mjs, scripts/data/srcg-bonuses.js
 - **Skill bonus dice — two channels, NOT interchangeable** — MM p.66, CC p.87
@@ -104,7 +104,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Contacts — SR3 Level 1-3 · TODO 269** — SR3 p.255-256, SR3 p.256, SR3 p.255, SR3 p.254 — scripts/data/contacts.mjs
 - **The Shadowrun Companion's contact rules — SRComp pp.59-72 · TODO 431** — COMP p.59-72, COMP p.60, COMP p.62-63, COMP p.63, COMP p.63-64, COMP p.68-72 — scripts/data/companion-contacts.mjs, scripts/SR3EContactRules.js
 - **Edges and Flaws — SRComp pp.15-31 (and Ambidexterity, CC pp.96-97) · TODO 432** — COMP p.15-31, CC p.96-97, COMP p.16, COMP p.32 — scripts/data/edges-flaws-catalog.mjs, scripts/data/edges-flaws.mjs, edges-flaws-view.mjs, scripts/SR3EEdgesFlaws.js, tools/build-edges-flaws.mjs
-- **The hooks of TODO 434 — what each one does (all warn and offer; nothing is applied unasked)** — SR3 p.109 — scripts/data/nullsheen-edges.mjs
+- **The hooks of TODO 434 — what each one does (all warn and offer; nothing is applied unasked)** — SR3 p.109, COMP p.28-29, COMP p.29 — scripts/data/nullsheen-edges.mjs
 
 ## magic
 - **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.166-167, SR3 p.174, MITS p.83, SR3 p.174-175, SR3 p.176, SR3 p.172-174, SR3 p.184, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/astral-barrier.mjs, tests/astral-barrier.test.mjs, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/day-night.mjs, tests/day-night.test.mjs, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs
@@ -136,7 +136,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Orthodox Black IC · SR3 p.230 (TODO 128)** — SR3 p.230 — data/orthodox-black-ic.mjs
 - **Orthodox Hacking Pool limits · SR3 p.44 (TODO 372)** — SR3 p.44 — tests/hacking-pool.test.mjs
 - **Orthodox Tar IC · SR3 p.228-230 (TODO 372)** — SR3 p.228-230 — data/orthodox-tar-ic.mjs, scripts/SR3ETarIC.js, ic-damage.mjs, ic-memory.mjs
-- **Orthodox IC that does not fight like killer IC · TODO 404** — SR3 p.228, SR3 p.227, SR3 p.229, SR3 p.228-230, SR3 p.221, SR3 p.230, MAT p.109, MAT p.104-105, MAT p.103-109, MAT p.103-104, MAT p.98, MAT p.104, MAT p.107, MAT p.108 — data/orthodox-ic.mjs, scripts/SR3EOrthoIC.js, SR3EOrthoIC.js
+- **Orthodox IC that does not fight like killer IC · TODO 404** — SR3 p.228, SR3 p.227, SR3 p.229, SR3 p.228-230, SR3 p.221, SR3 p.230, MAT p.109, MAT p.104-105, MAT p.103-109, MAT p.103-104, MAT p.98, MAT p.104, MAT p.107, MAT p.108, MM p.8, MM p.38, MM p.71, COMP p.29 — data/orthodox-ic.mjs, scripts/SR3EOrthoIC.js, SR3EOrthoIC.js, data/neuro-implants.mjs
 - **Matrix generator · TODO 128** — SR3 p.205, MDF p.24, SR3 p.211-212 — scripts/SR3EMatrixGenerator.js, scripts/data/matrix-generator.mjs, tests/matrix-generator*.test.mjs, data/orthodox-sheaf.mjs
 - **Matrix Condition Monitor** — MDF p.26, MDF p.12, MDF p.11, SR3 p.207
 - **Sys/Sec modifiers** — MDF p.14

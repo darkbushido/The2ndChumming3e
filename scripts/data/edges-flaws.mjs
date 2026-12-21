@@ -81,7 +81,7 @@ export const EdgesFlaws = {
         points, kind: EdgesFlaws.kindOf(points), category: s.category || entry?.category || 'misc',
         origin: s.origin === 'play' ? 'play' : 'creation', active: s.active === true,
         target: String(s.target ?? ''), severity: norm(s.severity), condition: norm(s.condition),
-        approved: s.gmApproved === true,
+        approved: s.gmApproved === true, level: Math.max(0, int(s.level)),
       });
     }
     return out;
@@ -273,6 +273,7 @@ export const EdgesFlaws = {
 
   /** A TN descriptor's value for a row: a flat `value`, `perPoint` x |points| (capped), or by the row's severity. */
   tnValue(desc, row) {
+    if (desc.fromLevel) return Math.max(0, int(row.level));   // Jack Itch: the itch the row last stored
     if (desc.bySeverity) return desc.bySeverity[row.severity] ?? 0;
     if (desc.perPoint !== undefined) {
       const n = Math.min(desc.cap ?? Infinity, Math.abs(row.points));
@@ -597,6 +598,52 @@ export const EdgesFlaws = {
   daredevil(rows) {
     const r = (rows ?? []).find(x => (x.entry?.effects ?? []).some(d => d.k === 'daredevil'));
     return { has: !!r, used: !!r?.active, id: r?.id ?? null };
+  },
+
+  /**
+   * The GM's ✅ on Daredevil's card (SRComp p.29, the maintainer 2026-12-18): one extra Karma Pool point, once a session. → `{ ok, from, to,
+   * warnings }`; `to` is the Pool after it. A point already used this session is NOT granted (said, never refused for the GM to override by hand).
+   */
+  daredevilGrant({ used = false, pool = 0 } = {}) {
+    const from = Math.max(0, Math.trunc(Number(pool) || 0));
+    if (used) return { ok: false, from, to: from, warnings: ['Its Karma Pool point is already used this session (clear "Used this session" for the next).'] };
+    return { ok: true, from, to: from + 1, warnings: [] };
+  },
+
+  /** The ↺ on the result card: the point comes back off the Pool (never below 0) and the box is cleared. */
+  daredevilTakeBack({ used = false, pool = 0 } = {}) {
+    const from = Math.max(0, Math.trunc(Number(pool) || 0));
+    const to = Math.max(0, from - 1);
+    return { ok: used && from > 0, from, to, warnings: [!used ? 'The point is not marked used, so there is nothing to take back.' : from < 1 ? 'The Karma Pool is already empty.' : ''].filter(Boolean) };
+  },
+
+  // ---- Scorched · SRComp p.29 ---------------------------------------------------------------------------------------------
+  /** Does the character carry the Scorched Flaw (no Willpower Test to ignore psychotropic IC's conditioning)? `{ has, id }`. */
+  scorched(rows) {
+    const r = (rows ?? []).find(x => x.key === 'scorched');
+    return { has: !!r, id: r?.id ?? null };
+  },
+
+  // ---- Jack Itch · SRComp p.28-29 ------------------------------------------------------------------------------------------
+  /** The most the itch can reach: at +8 the character frenzies and jacks out screaming. */
+  JACK_ITCH_MAX: 8,
+
+  /**
+   * The itch from the minutes the character has been jacked in: +1 once Willpower minutes have passed and +1 more for every further Willpower
+   * minutes, to all tests (a target number). At +8 he frenzies and jacks out screaming — `frenzy`, a warning, never a refusal.
+   * `jacked` and `sinceUnjack` are minutes; `willpower` is the character's (at least 1). Pure; the Edge's row stores the result.
+   * @returns {{ level:number, frenzy:boolean, minutesToNext:number|null }}
+   */
+  jackItch({ willpower = 1, jacked = 0 } = {}) {
+    const w = Math.max(1, int(willpower)), m = Math.max(0, Number(jacked) || 0);
+    const level = Math.min(EdgesFlaws.JACK_ITCH_MAX, Math.floor(m / w));
+    return { level, frenzy: level >= EdgesFlaws.JACK_ITCH_MAX, minutesToNext: level >= EdgesFlaws.JACK_ITCH_MAX ? null : (level + 1) * w - m };
+  },
+
+  /** After he unjacks the ghost itch fades: the modifier drops by 1 every (Willpower ÷ 2) minutes (SRComp p.29). Never below 0. */
+  jackItchFade({ willpower = 1, level = 0, minutes = 0 } = {}) {
+    const every = Math.max(1, int(willpower)) / 2;
+    return Math.max(0, int(level) - Math.floor(Math.max(0, Number(minutes) || 0) / every));
   },
 
   // ---- The sheet's summary lines ---------------------------------------------------------------------------------------

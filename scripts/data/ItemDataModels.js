@@ -451,6 +451,7 @@ export class EdgeFlawData extends foundry.abstract.TypeDataModel {
       options:     new ArrayField(new NumberField({ integer: true }), { initial: () => [] }),   // the values the book allows (shown, never enforced)
       origin:      new StringField({ initial: 'creation' }),       // 'creation' (counts toward the balance) | 'play'
       active:      new BooleanField({ initial: false }),           // a situational one: the symptoms, the home turf, the trigger
+      level:       new NumberField({ integer: true, initial: 0, min: 0 }),   // Jack Itch: the itch (+N to every target number) the 🧠 Itch dialog last worked out (TODO 435)
       target:      new StringField({ initial: '' }),               // the skill, Attribute or substance it is aimed at
       condition:   new StringField({ initial: '' }),               // Allergy/Phobia: uncommon | common
       severity:    new StringField({ initial: '' }),               // Allergy/Phobia: mild | moderate | severe
@@ -502,6 +503,9 @@ export class CyberwareData extends foundry.abstract.TypeDataModel {
       // What it TAKES built into a cyberlimb: ECU (M&M p.36). Null = the table's figure (CyberCapacity.ecuOf).
       ecu:               new NumberField({ nullable: true, initial: null, min: 0 }),
       cyberwareCategory: new StringField({ initial: '' }),
+      // Wired into the nervous system — what cerebropathic IC's implant Stress may reach (Matrix p.107; TODO 430 follow-up).
+      // Set from the book by category and name (`scripts/data/neuro-implants.mjs`); the GM ticks it on the item sheet. Read `?? false`.
+      neurological:     new BooleanField({ initial: false }),
       isReplacement:     new BooleanField({ initial: false }),
       installed:         installedField(),
       modifiers:         modifiersField(),
@@ -572,6 +576,9 @@ export class BiowareData extends foundry.abstract.TypeDataModel {
       streetIndex:      new NumberField({ initial: 0, min: 0 }),
       mods:             new StringField({ initial: '' }),
       biowareCategory:  new StringField({ initial: '' }),
+      // Wired into the nervous system — what cerebropathic IC's implant Stress may reach (Matrix p.107; TODO 430 follow-up).
+      // Set from the book by category and name (`scripts/data/neuro-implants.mjs`); the GM ticks it on the item sheet. Read `?? false`.
+      neurological:     new BooleanField({ initial: false }),
       modifiers:         modifiersField(),
       bookPage:         new StringField({ initial: '' }),
       description:      new HTMLField({ initial: '', required: false }),
