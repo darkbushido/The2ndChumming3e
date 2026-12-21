@@ -227,6 +227,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         removeMatrixMark:        SR3EActorSheet._onRemoveMatrixMark,
         addMatrixMark:           SR3EActorSheet._onAddMatrixMark,
         recordSheet:             SR3EActorSheet._onRecordSheet,    // TODO 302 / 355
+        exportNullsheen:         SR3EActorSheet._onExportNullsheen, // TODO 303
     }
   };
 
@@ -235,6 +236,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const controls = super._getHeaderControls();
     if (this.actor.isOwner && ['character', 'npc'].includes(this.actor.type)) {
       controls.push({ icon: 'fa-solid fa-print', label: 'Print sheet', action: 'recordSheet' });
+      controls.push({ icon: 'fa-solid fa-file-export', label: 'Export Nullsheen JSON', action: 'exportNullsheen' });
     }
     return controls;
   }
@@ -269,6 +271,27 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       ui.notifications.info('The print window was blocked, so the sheet was downloaded instead.');
     }
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  }
+
+  /**
+   * Export this character as Nullsheen JSON · TODO 303. The inverse of the import macro; the mapping is
+   * scripts/data/nullsheen-export.mjs. Downloads `<name>.json`. What has no Nullsheen home (wounds, the Karma
+   * ledger, vehicles as actors, items of other types) is left out, and the unmatched items are named in a warning.
+   */
+  static async _onExportNullsheen() {
+    const actor = this.actor;
+    if (!actor.isOwner) return;
+    const { NullsheenExport } = await import('../data/nullsheen-export.mjs');
+    const { json, skipped } = NullsheenExport.build(actor, { table: game.sr3e.SR3E?.racialModifiers });
+    const blob = new Blob([JSON.stringify(json, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = NullsheenExport.fileName(actor.name);
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    ui.notifications.info(`Exported ${actor.name} as Nullsheen JSON (${a.download}).`);
+    if (skipped.length) ui.notifications.warn(`Not exported — Nullsheen has no place for: ${skipped.map(s => `${s.name} (${s.type})`).join(', ')}.`);
   }
 
   /* ------------------------------------------------------------------ */

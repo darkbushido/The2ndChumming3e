@@ -49,6 +49,7 @@ const DOMAINS = { module: '../scripts/data/spirit-domains.mjs', klass: 'SpiritDo
 const NATURESPIRITS = { module: '../scripts/data/nature-spirits.mjs', klass: 'NatureSpirits' };
 const INSECTSPIRITS = { module: '../scripts/data/insect-spirits.mjs', klass: 'InsectSpirits' };
 const INSECTHIVE = { module: '../scripts/data/insect-hive.mjs', klass: 'InsectHive' };
+const NSEXPORT = { module: '../scripts/data/nullsheen-export.mjs', klass: 'NullsheenExport' };
 const RECSHEET = { module: '../scripts/data/record-sheet.mjs', klass: 'RecordSheet' };
 const BLOODSPIRITS = { module: '../scripts/data/blood-spirits.mjs', klass: 'BloodSpirits' };
 const ARMORART = { module: '../scripts/data/armor-art.mjs', klass: 'ArmorArt' };
@@ -11107,5 +11108,101 @@ MUTANTS.push(
     id: 'salsa-crosses-any-wall', suite: 'chunky-salsa', ...SALSA, method: 'crosses',
     was: 'a fallen wall beyond the actor, or behind the blast, was counted as in the way',
     impl: () => true,
+  },
+);
+
+/* 📤 Export a character to Nullsheen JSON · TODO 303 — one mutant per mapping rule (no shipped bug yet: each is a way the
+   export would not survive the importer). */
+MUTANTS.push(
+  {
+    id: 'nsexport-race-not-subtracted', suite: 'nullsheen-export', ...NSEXPORT, method: 'attributes',
+    was: 'the finished rating was exported as the allocation, so the importer added the racial modifier a second time (a troll Body 10 came back 15)',
+    impl: system => ({ attributes: Object.fromEntries(['body', 'quickness', 'strength', 'charisma', 'willpower', 'intelligence']
+      .map(k => [k[0].toUpperCase() + k.slice(1), Number(system?.attributes?.[k]?.base) || 0])), raceBonuses: {} }),
+  },
+  {
+    id: 'nsexport-total-karma-dropped', suite: 'nullsheen-export', ...NSEXPORT, method: 'money',
+    was: 'Total Karma was left out of the award log, so the importer rebuilt it from Good Karma and the next award re-granted Pool points',
+    impl: system => ({ chargenCash: 0, cashSpent: 0, cash: Number(system?.nuyen) || 0, karma: Number(system?.karma) || 0, karmaSpent: 0,
+      karmaPool: Number(system?.karmaPool) || 0, karmaPoolBurned: 0, purchasedPowerPoints: Number(system?.powerPointsBought) || 0, log: [] }),
+  },
+  {
+    id: 'nsexport-language-as-active', suite: 'nullsheen-export', ...NSEXPORT, method: 'skill',
+    was: 'every skill was typed Active, so a language came back rated against Intelligence and filed under a skill category',
+    impl: item => ({ name: item.name, cost: 0, rating: Number(item.system?.rating) || 0, attribute: 'INT', specialization: item.system?.specialisation ?? '', type: 'Active' }),
+  },
+  {
+    id: 'nsexport-knowledge-prefix-lost', suite: 'nullsheen-export', ...NSEXPORT, method: 'skill',
+    was: 'a knowledge skill made in Foundry was exported without its category prefix, so it re-imported as Academic knowledge',
+    impl: item => ({ name: item.name, cost: 0, rating: Number(item.system?.rating) || 0, attribute: 'INT', specialization: item.system?.specialisation ?? '',
+      type: item.system?.skillType === 'language' ? 'Language' : item.system?.skillType === 'knowledge' ? 'Knowledge' : 'Active' }),
+  },
+  {
+    id: 'nsexport-quantity-kept-in-name', suite: 'nullsheen-export', ...NSEXPORT, method: 'splitQuantity',
+    was: 'the importer\'s " ×3" suffix was exported as part of the name, so a re-import named it "Grenade ×3 ×3"',
+    impl: name => ({ name: String(name ?? ''), qty: 1 }),
+  },
+  {
+    id: 'nsexport-ammo-in-rounds', suite: 'nullsheen-export', ...NSEXPORT, method: 'ammoRow',
+    was: 'a clip counted in reloads was exported with its rounds as the Amount (20 clips instead of 2)',
+    impl: item => ({ Name: item.name, Concealability: item.system?.concealability ?? '', Damage: '-', Weight: String(item.system?.weight ?? 0),
+      Availability: item.system?.availability ?? '', Cost: String(item.system?.cost ?? 0), 'Street Index': item.system?.streetIndex ?? '',
+      BookPage: item.system?.bookPage ?? '', Type: 'Ammunition', Amount: (Number(item.system?.reloads) || 1) * (Number(item.system?.roundsPerReload) || 1) }),
+  },
+  {
+    id: 'nsexport-melee-in-gear', suite: 'nullsheen-export', ...NSEXPORT, method: 'meleeRow',
+    was: 'a melee weapon lost its Reach, so the importer read it as a firearm',
+    impl: item => ({ Name: item.name, Damage: item.system?.damage ?? '', Weight: String(item.system?.weight ?? 0),
+      Cost: String(item.system?.cost ?? 0), Availability: item.system?.availability ?? '', BookPage: item.system?.bookPage ?? '' }),
+  },
+  {
+    id: 'nsexport-cyberware-base-cost', suite: 'nullsheen-export', ...NSEXPORT, method: 'cyberwareRow',
+    was: 'cyberware was exported at its BASE Essence, so the importer graded it again (alpha 0.88 came back 0.70)',
+    impl: item => ({ Name: item.name, BookPage: item.system?.bookPage ?? '', Availability: item.system?.availability ?? '',
+      EssCost: Number(item.system?.essenceCostBase) || Number(item.system?.essenceCost) || 0, Cost: Number(item.system?.cost) || 0,
+      Mods: item.system?.mods ?? '', LegalCode: item.system?.legalCode ?? '', Capacity: '', Category: item.system?.cyberwareCategory ?? '',
+      StreetIndex: String(item.system?.streetIndex ?? ''), Notes: '', Grade: String(item.system?.grade ?? '').toLowerCase() }),
+  },
+  {
+    id: 'nsexport-spell-codes-spelled-out', suite: 'nullsheen-export', ...NSEXPORT, method: 'spellRow',
+    was: 'a spell was exported with its full words (Combat / Mana) where the generator writes codes, and the Force was dropped',
+    impl: item => ({ Name: item.name, Class: item.system?.category, Type: item.system?.type, Duration: item.system?.duration,
+      Range: item.system?.range ?? '', Target: item.system?.target ?? '', Drain: item.system?.drain ?? '', BookPage: item.system?.bookPage ?? '', Notes: '' }),
+  },
+  {
+    id: 'nsexport-flaw-positive', suite: 'nullsheen-export', ...NSEXPORT, method: 'edgeFlawRow',
+    was: 'every Edge and Flaw went into the `edges` list, so a Flaw re-imported as an Edge worth points',
+    impl: item => ({ kind: 'edge', entry: { id: item.system?.key ?? '', name: item.name, cost: Number(item.system?.points) || 0 } }),
+  },
+  {
+    id: 'nsexport-id-alias-lost', suite: 'nullsheen-export', ...NSEXPORT, method: 'edgeFlawRow',
+    was: 'the one Nullsheen id spelled differently from our key (good-looking-knows-it) was exported under our key, which Nullsheen does not know',
+    impl: item => ({ kind: Number(item.system?.points) < 0 ? 'flaw' : 'edge', entry: { id: item.system?.key ?? '', name: item.name, cost: Number(item.system?.points) || 0,
+      ...(item.system?.target ? { target: item.system.target } : {}) } }),
+  },
+  {
+    id: 'nsexport-adept-as-magician', suite: 'nullsheen-export', ...NSEXPORT, method: 'magic',
+    was: 'an adept was exported as a full magician, so the importer gave it a tradition and no Power Points',
+    impl: system => ({ magical: !!system?.magicType && system.magicType !== 'None', adept: false, magicalTradition: system?.magicTradition || false }),
+  },
+  {
+    id: 'nsexport-weapon-mods-dropped', suite: 'nullsheen-export', ...NSEXPORT, method: 'weaponMods',
+    was: 'a firearm\'s gas vent was not exported, so its recoil compensation and mod notes were lost',
+    impl: () => [],
+  },
+  {
+    id: 'nsexport-filename-unsafe', suite: 'nullsheen-export', ...NSEXPORT, method: 'fileName',
+    was: 'the download was named with the character\'s raw name, so a slash or colon made the browser refuse or rename it',
+    impl: name => `${String(name ?? '').trim() || 'character'}.json`,
+  },
+  {
+    id: 'nsexport-notes-double-wrapped', suite: 'nullsheen-export', ...NSEXPORT, method: 'unwrap',
+    was: 'notes kept the importer\'s <p> wrapper, so each export-import cycle wrapped them in another paragraph',
+    impl: html => String(html ?? ''),
+  },
+  {
+    id: 'nsexport-race-lowercase', suite: 'nullsheen-export', ...NSEXPORT, method: 'raceName',
+    was: 'the metatype was exported lowercase, which the generator\'s race list does not match',
+    impl: metatype => String(metatype || 'human'),
   },
 );
