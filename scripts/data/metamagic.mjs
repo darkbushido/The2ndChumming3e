@@ -295,17 +295,17 @@ export const GreatForm = {
   /**
    * What a great form adds, by the kind of spirit (pp.106-107) — stated for the GM to mark on the spirit, never applied.
    * `category` is the SPIRIT_TYPES category (elemental · nature · element · blood · insect), where `element` is a spirit of the
-   * elements; `domain` names a nature spirit's domain (land, sea, sky, man…).
+   * elements; `cls` is a nature spirit's CLASS (`SPIRIT_TYPES[key].spiritClass`: man, land, sky, waters), never its environment
+   * (Forest, Home): the book gives storm to spirits of the land, sea and sky and divination to spirits of man (p.107).
    */
-  perks({ category = '', force = 1, domain = '' } = {}) {
+  perks({ category = '', force = 1, cls = '' } = {}) {
     const F = nat(force), out = [];
     const cat = String(category).toLowerCase();
     if (['elemental', 'nature', 'blood'].includes(cat)) out.push(`uses its powers on ${F} targets at once (Force)`);
     if (cat === 'blood') out.push('is not held to the range of sentient beings', 'gains the engulf power (a water engulf, SR3 p.263)');
     if (cat === 'elemental') {
       out.push(`engulf can be an area attack, radius ${F} m, and may spare friends`,
-        'in physical form, showy effects in line of sight (fire ignites, water bursts pipes, air makes Difficult Ground, earth tremors)',
-        'crosses domain lines, counts as ONE bound spirit toward the Charisma limit, and has the storm power and cleansing (its Essence for Sorcery)');
+        'in physical form, showy effects in line of sight (fire ignites, water bursts pipes, air makes Difficult Ground, earth tremors)');
     }
     if (cat === 'element') {
       out.push('crosses domain lines as a great nature spirit does, and counts as one bound spirit toward the Charisma limit',
@@ -313,8 +313,8 @@ export const GreatForm = {
     }
     if (cat === 'nature') {
       out.push('crosses domain lines and does not count toward one spirit per domain; the limit is Charisma bound spirits');
-      if (/land|sea|sky/i.test(domain)) out.push('has the storm power (p.99)');
-      if (/man/i.test(domain)) out.push('has divination (p.99) for questions about its domain');
+      if (['land', 'sky', 'waters'].includes(cls)) out.push('has the storm power (p.99)');
+      if (cls === 'man') out.push('has divination (p.99) for questions about its domain');
     }
     return out;
   },

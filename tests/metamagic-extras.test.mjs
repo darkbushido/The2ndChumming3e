@@ -4,6 +4,7 @@
 import { readSource } from './helpers/source.mjs';
 const M = await import('../scripts/data/metamagic.mjs');
 const { Initiation } = await import('../scripts/data/initiation.mjs');
+const { NatureSpirits } = await import('../scripts/data/nature-spirits.mjs');
 const { addSustained } = await import('../scripts/data/sustaining.mjs');
 
 export const name = 'metamagic-extras';
@@ -37,9 +38,15 @@ export async function run(t) {
   t.ok('a great elemental hits Force targets at once', G.perks({ category: 'elemental', force: 6 }).some(x => /6 targets/.test(x)));
   t.ok('an elemental\'s area engulf has a Force-metre radius', G.perks({ category: 'elemental', force: 6 }).some(x => /radius 6 m/.test(x)));
   t.ok('a blood spirit gains engulf', G.perks({ category: 'blood', force: 3 }).some(x => /engulf/.test(x)));
-  t.ok('a nature spirit of the sea has the storm power', G.perks({ category: 'nature', force: 4, domain: 'sea' }).some(x => /storm/.test(x)));
-  t.ok('a spirit of man has divination', G.perks({ category: 'nature', force: 4, domain: 'man' }).some(x => /divination/.test(x)));
-  t.ok('a nature spirit of the land has no divination', !G.perks({ category: 'nature', force: 4, domain: 'land' }).some(x => /divination/.test(x)));
+  t.ok('a nature spirit of the sea has the storm power', G.perks({ category: 'nature', force: 4, cls: 'waters' }).some(x => /storm/.test(x)));
+  t.ok('a spirit of man has divination', G.perks({ category: 'nature', force: 4, cls: 'man' }).some(x => /divination/.test(x)));
+  t.eq('by the real SPIRIT_TYPES classes: every land, sky and water spirit has storm, every spirit of man divination (they were matched on Forest, Home… until 2026-12-22; p.107)',
+    Object.entries(NatureSpirits.TYPES).filter(([, s]) => {
+      const p = G.perks({ category: 'nature', force: 4, cls: s.cls }).join(' ');
+      return /storm power/.test(p) !== (s.cls !== 'man') || /divination/.test(p) !== (s.cls === 'man');
+    }).map(([k]) => k), []);
+  t.ok('a great ELEMENTAL is not given domain crossing, storm or cleansing: those are the spirits of the elements\' (p.107)', !/domain|storm|cleansing/.test(G.perks({ category: 'elemental', force: 4 }).join(' ')));
+  t.ok('a nature spirit of the land has no divination', !G.perks({ category: 'nature', force: 4, cls: 'land' }).some(x => /divination/.test(x)));
 
   /* Tattoo quickening (p.78) */
   t.is('radicals: 1 per 2 Force, round up (Force 5 → 3)', T.radicals(5), 3);
@@ -106,6 +113,7 @@ export async function run(t) {
   t.ok('…and still posts the Drain for everyone else', /await actor\._postDrainCard\(drain\);/.test(actor));
   t.ok('Centering against it is a follow-up that feeds the Drain card', /centeredPower:\s+\['SR3EMetamagic'/.test(actor) && /centeringDrain: result\.successes/.test(meta));
   t.ok('the Open Test adds half the Centering dice, rolled for nothing', /Centering\.adeptOpenTestPool\(out\.pool, 0\)/.test(meta));
+  t.ok('invoking passes the spirit\'s class', /GreatForm\.perks\(\{ category: SPIRIT_TYPES\[ctx\.typeKey\]\?\.category, force: ctx\.force, cls: SPIRIT_TYPES\[ctx\.typeKey\]\?\.spiritClass \}\)/.test(meta));
   t.ok('invoking states the bonus before the test', /GreatForm\.allocate\(grade\(actor\), bonus\)/.test(meta));
   t.ok('a watcher, ally or ancestor spirit is not offered invoking', /GreatForm\.excluded\(conjuring\.spiritTypeKey/.test(meta) && /GreatForm\.excluded\(typeKey, label\)/.test(meta));
   t.ok('quickening takes the cast\'s Centering into its second Drain', /secondDrainCentering\(e\.castCentering\)/.test(meta));

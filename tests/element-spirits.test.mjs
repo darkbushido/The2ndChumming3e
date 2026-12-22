@@ -120,7 +120,7 @@ export async function run(t) {
   t.eq('moving to another domain strands it', SpiritDomains.stranded([{ typeKey: 'gnome', services: 1 }], 'Ground', 'Home').length, 1);
 
   /* ── Great form (MitS p.107) ─────────────────────────────────────────────────── */
-  const perks = GreatForm.perks({ category: 'element', force: 5, domain: 'Ground' }).join(' | ');
+  const perks = GreatForm.perks({ category: 'element', force: 5 }).join(' | ');
   t.ok('a great spirit of the elements crosses domains, counts as one, has storm and cleansing', /domain/.test(perks) && /Charisma/.test(perks) && /storm/.test(perks) && /cleansing/.test(perks));
 
   /* ── The Summon Spirit dialog ────────────────────────────────────────────────── */
@@ -137,6 +137,14 @@ export async function run(t) {
   const byMage = await dialog(mage, 'undine');
   t.ok('a mage is warned and can still go on', /Wuxing/.test(byMage.el('#sr3e-element-warn').textContent) && byMage.error === null);
   t.is('a mage keeps the elemental default', (await dialog(mage, undefined)).selected, 'earth_elemental');
+
+  /* ── A full wujen (p.18): spirits of the elements and spirits of man, nothing else ── */
+  const wujen = { magicType: 'Full Magician', magicTradition: '', magicTraditionName: 'Wujen' };
+  const said = (sys, key) => ElementSpirits.wujenWarning(sys, SPIRIT_TYPES[key].category, SPIRIT_TYPES[key].spiritClass);
+  t.eq('a wujen is warned off elementals and spirits of land, sky and water, not off spirits of man or the elements (p.18)',
+    ['fire_elemental', 'forest_spirit', 'storm_spirit', 'lake_spirit', 'city_spirit', 'gnome'].map(k => said(wujen, k) !== ''), [true, true, true, true, false, false]);
+  t.eq('…a shaman and a Wu Fa (who has their own line) are not', [said({ magicType: 'Full Magician', magicTradition: 'Shamanic' }, 'forest_spirit'), said(wu('Metal'), 'fire_elemental')], ['', '']);
+  t.ok('…and the dialog says it', /wujen/.test((await dialog(wujen, 'fire_elemental')).el('#sr3e-wufa-warn').textContent));
 
   /* ── Wiring (source checks) ──────────────────────────────────────────────────── */
   const summ = readSource('scripts/documents/SR3ESpiritSummoning.js');

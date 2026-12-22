@@ -94,6 +94,16 @@ export const ElementSpirits = {
     return str(sys?.magicTradition) === 'Shamanic' && str(sys?.magicType) !== 'Shamanist';
   },
 
+  /**
+   * A full wujen or wujen conjurer summons spirits of the elements and spirits of man, and nothing else: no elementals, no spirits
+   * of the land, sky or waters (p.18). `category`/`cls` are the SPIRIT_TYPES ones. '' for a Wu Fa (`WuFa.spiritWarning` speaks) or anyone else.
+   */
+  wujenWarning(sys, category, cls = '') {
+    if (!ElementSpirits.wuxing(sys) || str(sys?.magicType) === 'Wu Fa') return '';
+    const what = category === 'elemental' ? 'elementals' : category === 'nature' && cls !== 'man' ? 'spirits of the land, sky or waters' : '';
+    return what ? `A wujen cannot summon ${what}: only spirits of the elements and spirits of man (MitS p.18). GM's call.` : '';
+  },
+
   /** What the summon dialog says about who is summoning, or ''. */
   summonerWarning(sys) {
     if (ElementSpirits.wuxing(sys) || /\bbard\b|\br[ií]gh\b/i.test(str(sys?.magicTraditionName))) return '';

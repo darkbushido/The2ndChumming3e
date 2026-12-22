@@ -251,7 +251,7 @@ export const SR3EMetamagic = {
       centeringDrain: ctx.centeringDrain }).replace(/'/g, '&#39;');
     await card('Invoking', `✦ ${esc(ctx.label)} — great form`,
       `<div class="sr-staging-result">${result.successes > 0
-        ? `The great form answers. Physical bonus: <strong>${GreatForm.describeBonus(ctx.bonus)}</strong>. It ${GreatForm.perks({ category: SPIRIT_TYPES[ctx.typeKey]?.category, force: ctx.force, domain: SPIRIT_TYPES[ctx.typeKey]?.domain }).map(esc).join('; ') || 'has no further powers listed'}. Mark them on the spirit (MitS pp.106-107).`
+        ? `The great form answers. Physical bonus: <strong>${GreatForm.describeBonus(ctx.bonus)}</strong>. It ${GreatForm.perks({ category: SPIRIT_TYPES[ctx.typeKey]?.category, force: ctx.force, cls: SPIRIT_TYPES[ctx.typeKey]?.spiritClass }).map(esc).join('; ') || 'has no further powers listed'}. Mark them on the spirit (MitS pp.106-107).`
         : 'No success: the spirit stays an ordinary one and is uncontrolled.'}</div>
        <div class="sr-soak-action"><button class="sr-drain-btn" data-payload='${drain}'>⚡ ${esc(actor.name)}: second Drain (Force ${ctx.great})</button></div>`);
   },

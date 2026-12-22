@@ -341,7 +341,7 @@ export class SR3ESpiritSummoning {
           if (rrow) rrow.style.display = def?.category === 'elemental' ? 'flex' : 'none';
           // A Wu Fa conjures only its stem's spirits (MitS p.19) — said, never refused.
           const wuEl = el.querySelector('#sr3e-wufa-warn');
-          if (wuEl) { const w = WuFa.spiritWarning(conjurer.system, def?.category, typeSel.value); wuEl.textContent = w ? `⚠ ${w}` : ''; wuEl.style.display = w ? '' : 'none'; }
+          if (wuEl) { const w = WuFa.spiritWarning(conjurer.system, def?.category, typeSel.value) || ElementSpirits.wujenWarning(conjurer.system, def?.category, def?.spiritClass); wuEl.textContent = w ? `⚠ ${w}` : ''; wuEl.style.display = w ? '' : 'none'; }
           // Spirits of the elements: what the domain asks, and who the book gives them to (MitS pp.105-106).
           const isElem = def?.category === 'element';
           const elNote = el.querySelector('#sr3e-element-note'), elWarn = el.querySelector('#sr3e-element-warn');
