@@ -5443,3 +5443,12 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] **Types:** open the Lockheed C-260 Transport, Lockheed Arrow HSCT and Grande Concorde. The Type reads Fixed-wing and the Stall speed field is filled. The N-C Bergen tractor and trailer read as ground vehicles (car); the Vulkan Electronaut reads Submarine. Each one's "At the table" note names its real kind (aircraft, submarine), not "a wheeled road vehicle".
 - [ ] **Migration:** in a world with old copies of those eight actors (drag an old-pack copy in, or edit a copy back to the old name/type and set Book Page to the old page), run `game.sr3e.SR3EMigrations.force()` as the GM. Each is renamed and retyped, the text typed above the note is kept, and the note is rebuilt for the new type. A second `force()` changes nothing.
 - [ ] **A GM's edits are left:** rename a copy, or change its Type by hand, then `force()`: it stays as typed. A copy whose note you edited keeps your note.
+
+## 223. 📇 The Little Black Book's compound gear stubs, split (TODO 326 — LBB pp.38-61; compendium pack fix plus a 0.10.0 world migration; **reload all clients**, packs rebuilt; a world that holds copies of these contacts made before this build)
+
+- [ ] **Pack:** open Mr. Johnson's Contacts. No contact has a "Metamagic [...]" gear line. The Antiquities and Oddities Dealer's Magic tab shows Initiate Grade 3 with Divining, Masking, Shielding; the Hermetic Academic Grade 2 with "Centering: Incantations" and Psychometry (its tooltip says SotA2063 p.49); the Lorekeeper Grade 2 with "Centering: Ancient Languages" and Masking; the Artificer/Enchanter Grade 1 Anchoring; the Talislegger Grade 1 Invoking.
+- [ ] **Guard:** the Corporate Security Guard has one Light Security Armor (6/4) and a Security Helmet (1/2). Mark both worn: the armour total reads 7/6.
+- [ ] **Trid Pirate:** "CMT Avatar (with vidlink display)" is a cyberdeck with its stats, and there is an Electronic Shop.
+- [ ] **Categories:** Cult Regalia, Firearms Accessories and the Lorekeeper's scrolls are still gear, each with a GM note.
+- [ ] **Migration:** with old copies of those contacts in the world (and one unlinked token), run `game.sr3e.SR3EMigrations.force()` as the GM. Each ends as above. A second `force()` changes nothing.
+- [ ] **A GM's edits are left:** on fresh old copies, give a stub a description or a price, wear one of the Guard's suits, or set the Dealer's Initiate Grade to 1; `force()` leaves those as they are.

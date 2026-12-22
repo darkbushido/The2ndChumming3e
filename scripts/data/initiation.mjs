@@ -123,7 +123,15 @@ export const Initiation = {
     { key: 'sacrificing', label: 'Sacrificing', page: 133, groupOnly: true },
   ],
 
-  technique(key) { return Initiation.TECHNIQUES.find(t => t.key === key) ?? null; },
+  /**
+   * Techniques from other books that a sheet can record but this system does not teach: not offered by the learn
+   * dialog. Psychometry is *State of the Art 2063* p.49 (TODO 326: the Little Black Book's Hermetic Academic has it).
+   */
+  RECORD_ONLY: [
+    { key: 'psychometry', label: 'Psychometry', book: 'SotA2063', page: 49 },
+  ],
+
+  technique(key) { return [...Initiation.TECHNIQUES, ...Initiation.RECORD_ONLY].find(t => t.key === key) ?? null; },
 
   /**
    * May this kind of character learn it? Adepts only Centering, Divining, Masking; Quickening and Shielding need

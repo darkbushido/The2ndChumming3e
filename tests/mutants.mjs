@@ -24,6 +24,7 @@
  * mutants will silently survive — which this harness will then report, correctly.
  */
 
+const { STUB_FIXES: STUBS_FOR_MUTANT } = await import('../scripts/data/johnson-stubs.mjs');
 const { LEGALITY: LEGALITY_TABLE } = await import('../scripts/data/legality-table.mjs');
 const { SPELL_CORRECTIONS: SPELL_FIXES_FOR_MUTANT } = await import('../scripts/data/spell-book-fixes.mjs');
 const GEAR_DESC_FOR_MUTANT = await import('../scripts/data/gear-descriptions.mjs');
@@ -7828,6 +7829,66 @@ export const MUTANTS = [
     module: '../scripts/data/sustaining.mjs', klass: 'SpellDuration', method: 'permanentTurns',
     was:    'the spell explanation rounding a part turn down while Healing rounded it up (maintainer ruling, TODO 382)',
     impl:   (level, { successesOnTime = 0 } = {}) => Math.max(1, Math.floor(({ L: 5, M: 10, S: 15, D: 20 })[level] / Math.max(1, successesOnTime || 1))),
+  },
+
+  {
+    id:     'johnson-stubs-edited-removed', suite: 'johnson-stubs',
+    module: '../scripts/data/johnson-stubs.mjs', klass: 'JohnsonStubs', method: 'untouched',
+    was:    'a compound stub matched by name and type alone would delete one a GM had priced, described, worn or re-pictured (TODO 326)',
+    impl:   (item, want) => item?.name === want.name && item.type === (want.type ?? 'gear'),
+  },
+  {
+    id:     'johnson-stubs-grade-overwritten', suite: 'johnson-stubs',
+    module: '../scripts/data/johnson-stubs.mjs', klass: 'JohnsonStubs', method: 'initiation',
+    was:    'the metamagic stub wrote its Initiate Grade and techniques over ones already on the sheet (TODO 326)',
+    impl:   (actor, fix) => ({ update: { 'system.initiateGrade': fix.grade,
+      'system.metamagic': fix.techniques.map(t => ({ key: t.key, grade: 0, via: '', area: t.area ?? '' })) } }),
+  },
+  {
+    id:     'johnson-stubs-half-suit', suite: 'johnson-stubs',
+    module: '../scripts/data/johnson-stubs.mjs', klass: 'JohnsonStubs', method: 'complete',
+    was:    'splitting removed the untouched half of a suit a GM had edited (TODO 326)',
+    impl:   found => found.some(Boolean),
+  },
+  {
+    id:     'johnson-stubs-equipped-removed', suite: 'johnson-stubs',
+    module: '../scripts/data/johnson-stubs.mjs', klass: 'JohnsonStubs', method: 'equippedId',
+    was:    'a suit worn through the old equippedArmor field was deleted (TODO 326)',
+    impl:   () => null,
+  },
+  {
+    id:     'johnson-stubs-half-run-stranded', suite: 'johnson-stubs',
+    module: '../scripts/data/johnson-stubs.mjs', klass: 'JohnsonStubs', method: 'recorded',
+    was:    'a grade already written by a failed run left its stub behind for ever (TODO 326)',
+    impl:   () => false,
+  },
+  {
+    id:     'johnson-stubs-removes-without-replacement', suite: 'johnson-stubs',
+    module: '../scripts/data/johnson-stubs.mjs', klass: 'JohnsonStubs', method: 'copies',
+    was:    'the migration removed stubs although the pack lacked a replacement (TODO 326)',
+    impl:   (src, names) => [...(src?.items ?? [])].filter(i => names.includes(i.name)),
+  },
+  {
+    id:     'johnson-stubs-ungated', suite: 'johnson-stubs',
+    module: '../scripts/data/johnson-stubs.mjs', klass: 'JohnsonStubs', method: 'entryFor',
+    was:    'a player character sharing a contact’s name would be rewritten (TODO 326)',
+    impl:   function (actor) { return STUBS_FOR_MUTANT.find(c => c.contact === actor?.name) ?? STUBS_FOR_MUTANT.find(c => String(actor?._stats?.compendiumSource ?? '').endsWith(c.id)) ?? null; },
+  },
+  {
+    id:     'johnson-stubs-note-overwrites', suite: 'johnson-stubs',
+    module: '../scripts/data/johnson-stubs.mjs', klass: 'JohnsonStubs', method: 'noteStub',
+    was:    'the category note was written over a GM’s own text (TODO 326)',
+    impl:   (list, name) => list.find(i => i.name === name),
+  },
+  {
+    id:     'johnson-stubs-record-only-unnamed', suite: 'johnson-stubs',
+    source: { file: 'scripts/SR3EInitiation.js', to: "?.book ?? 'MitS'} p.", from: "?.page && 'MitS'} p." },
+    was:    'Psychometry’s chip cited Magic in the Shadows (TODO 326)',
+  },
+  {
+    id:     'patch-johnson-stats-check-churns', suite: 'pack-churn',
+    source: { file: 'tools/patch-johnson-stats.mjs', to: 'ClassicLevel(copy ? copy.dir : PACK,', from: 'ClassicLevel(PACK,' },
+    was:    '--check opened the checkout’s own contacts pack and rewrote its log and MANIFEST (TODO 295)',
   },
 
   {

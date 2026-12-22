@@ -92,7 +92,7 @@
       "magicType": "",
       "magicTotem": "",
       "magicElement": "",
-      "initiateGrade": 0,
+      "initiateGrade": 1,
       "combatPoolSpent": 0,
       "combatPoolMod": 0,
       "spellPoolSpent": 0,
@@ -152,7 +152,15 @@
         "value": 0
       },
       "professionalRating": 2,
-      "bookPage": "lbb.60"
+      "bookPage": "lbb.60",
+      "metamagic": [
+        {
+          "key": "invoking",
+          "grade": 0,
+          "via": "",
+          "area": ""
+        }
+      ]
     },
     "_id": "9BdiJphXIGFuZs8e",
     "img": "icons/svg/mystery-man.svg",
@@ -249,7 +257,6 @@
       "prependAdjective": false
     },
     "items": [
-      "RkEFiD4fhtw5TtBS",
       "LyziONXZLh8rs2ui",
       "cCr3fRpYRqjofeDm",
       "XP7rd4rrUJrumD3q",
@@ -935,38 +942,6 @@
       },
       "_id": "R4KGPrEUuuxsAMqO",
       "img": "systems/The2ndChumming3e/styles/icons/armor-jacket.svg",
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0,
-        "ge55aFMax5sNd2Ho": 3
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.364",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": "0.4.5",
-        "createdTime": 1784690543575,
-        "modifiedTime": 1784690543575,
-        "lastModifiedBy": "ge55aFMax5sNd2Ho",
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
-      }
-    },
-    "!actors.items!9BdiJphXIGFuZs8e.RkEFiD4fhtw5TtBS": {
-      "name": "Metamagic [Initiate Grade 1]: Invoking",
-      "type": "gear",
-      "system": {
-        "quantity": 1,
-        "cost": 0,
-        "weight": 0,
-        "description": "",
-        "rating": null
-      },
-      "_id": "RkEFiD4fhtw5TtBS",
-      "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
       "effects": [],
       "folder": null,
       "sort": 0,

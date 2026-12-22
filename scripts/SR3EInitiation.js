@@ -141,7 +141,7 @@ export const SR3EInitiation = {
       </div>`).join('');
     const techRows = known.map((t, i) => `
       <span style="display:inline-flex;gap:4px;align-items:center;padding:1px 6px;border:1px solid var(--sr-border);border-radius:var(--r);font-size:12px"
-            title="${esc(Initiation.technique(t.key)?.label ?? t.key)} — MitS p.${Initiation.technique(t.key)?.page ?? '?'}${t.grade ? `, grade ${t.grade}` : ''}">
+            title="${esc(Initiation.technique(t.key)?.label ?? t.key)} — ${Initiation.technique(t.key)?.book ?? 'MitS'} p.${Initiation.technique(t.key)?.page ?? '?'}${t.grade ? `, grade ${t.grade}` : ''}">
         ${esc(SR3EInitiation.techniqueLabel(t))}<a data-sr-init="removeTechnique" data-index="${i}" title="Remove">✕</a>
       </span>`).join(' ');
     const next = (sys.initiateGrade ?? 0) + 1;
@@ -195,7 +195,7 @@ export const SR3EInitiation = {
     return `
       <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap">${buttons}</div>
       ${keys.length ? `<details style="font-size:12px;margin-top:4px"><summary>What the techniques do</summary>${keys.map(k => NOTES[k]
-        ? `<div style="margin:3px 0"><strong>${esc(Initiation.technique(k)?.label ?? k)}</strong> <span style="color:var(--sr-muted)">(MitS p.${NOTES[k].page})</span> — ${esc(NOTES[k].text)}</div>` : '').join('')}</details>` : ''}`;
+        ? `<div style="margin:3px 0"><strong>${esc(Initiation.technique(k)?.label ?? k)}</strong> <span style="color:var(--sr-muted)">(${NOTES[k].book ?? 'MitS'} p.${NOTES[k].page})</span> — ${esc(NOTES[k].text)}</div>` : '').join('')}</details>` : ''}`;
   },
 
   /** The character's magical groups and broken strictures (MitS pp.62-63). Groups are the GM's to edit. */

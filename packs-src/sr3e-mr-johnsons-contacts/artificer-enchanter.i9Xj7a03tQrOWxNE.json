@@ -92,7 +92,7 @@
       "magicType": "",
       "magicTotem": "",
       "magicElement": "",
-      "initiateGrade": 0,
+      "initiateGrade": 1,
       "combatPoolSpent": 0,
       "combatPoolMod": 0,
       "spellPoolSpent": 0,
@@ -152,7 +152,15 @@
         "value": 0
       },
       "professionalRating": 2,
-      "bookPage": "lbb.60"
+      "bookPage": "lbb.60",
+      "metamagic": [
+        {
+          "key": "anchoring",
+          "grade": 0,
+          "via": "",
+          "area": ""
+        }
+      ]
     },
     "_id": "i9Xj7a03tQrOWxNE",
     "img": "icons/svg/mystery-man.svg",
@@ -264,7 +272,6 @@
       "cd5WiLTeg7SyIyIm",
       "pXbDCj94RaUiNviJ",
       "78WdqsyTwrrQmXe5",
-      "4U0W5S5n2jA5hoPB",
       "f92e7f6c497ad180",
       "07958ae2c04053f8",
       "327daee4e6234492",
@@ -518,38 +525,6 @@
         "createdTime": 1788319811926,
         "modifiedTime": 1788319811926,
         "lastModifiedBy": null
-      }
-    },
-    "!actors.items!i9Xj7a03tQrOWxNE.4U0W5S5n2jA5hoPB": {
-      "name": "Metamagic [Initiate Grade 1]: Anchoring",
-      "type": "gear",
-      "system": {
-        "quantity": 1,
-        "cost": 0,
-        "weight": 0,
-        "description": "",
-        "rating": null
-      },
-      "_id": "4U0W5S5n2jA5hoPB",
-      "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0,
-        "ge55aFMax5sNd2Ho": 3
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.364",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": "0.4.5",
-        "createdTime": 1784690543557,
-        "modifiedTime": 1784690543557,
-        "lastModifiedBy": "ge55aFMax5sNd2Ho",
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
       }
     },
     "!actors.items!i9Xj7a03tQrOWxNE.52b4858a669f0b92": {
