@@ -13,9 +13,9 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 
 | Name | Type | Handling | Speed | Accel | Body | Armor | Sig | Autonav | Pilot | Sensor | Seats | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| A | car | 6 | 1000 | 50 | 2 | 1 | 2 | 4 | 4 | 4 | 156 | - | 75,000,000¥ | R3 p.192 |  |
 | A-M Hoplite (F) | motorcycle | 0 | 65 | 5 | 2 | 4 | 4 | 0 | 0 | 0 | 1 | 2/24hrs | 23,600¥ | Target: Wastelands p.133 |  |
 | A-M Hoplite (G) | motorcycle | 0 | 90 | 6 | 2 | 4 | 1 | 0 | 0 | 0 | 1 | 2/24hrs | 12,600¥ | Target: Wastelands p.133 |  |
+| A/S-K Grande Concorde Semiballistic | fixedwing | 6 | 1000 | 50 | 2 | 1 | 2 | 4 | 4 | 4 | 156 | - | 75,000,000¥ | R3 p.192 |  |
 | Agusta-Clerva Plutocrat | helicopter | 4 | 290 | 17 | 4 | 2 | 3 | 4 | 0 | 1 | 3 | 26/26 Days | 421,000¥ | R3 p.184 |  |
 | Agusta-Clerva Plutocrat (S) | helicopter | 4 | 290 | 17 | 4 | 2 | 3 | 4 | 0 | 1 | 3 | - | 517,000¥ | R3 p.184 |  |
 | Airbus A1570 HSCT | fixedwing | 6 | 3000 | 80 | 10 | 0 | 2 | 4 | 0 | 4 | 124 | NA | 8,040,000¥ | R3 p.178 |  |
@@ -42,7 +42,7 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | BAE Agincourt APC | military | 4 | 80 | 6 | 7 | 6 | 5 | 3 | 0 | 0 | 4 | 13/13days | 256,700¥ | SOTA 2063 p.78 |  |
 | BMW Blitzen 2050 | motorcycle | 3 | 220 | 13 | 2 | 2 | 1 | 2 | 0 | 0 | 2 | 2/48hrs | 26,300¥ | R3 p.158 |  |
 | Bac-Dessault-MBB EFA Variants | fixedwing | 4 | 2000 | 150 | 7 | 6 | 5 | 3 | 0 | 7 | 1 | NA | 2,137,500¥ | R3 p.179 |  |
-| Biohm | boat | 4 | 75 | 4 | 5 | 9 | 1 | 3 | 0 | 1 | 3 | 19/19days | 260,000¥ | R3 p.161 |  |
+| Blohm & Voss River Commander | boat | 4 | 75 | 4 | 5 | 9 | 1 | 3 | 0 | 1 | 3 | 19/19days | 260,000¥ | R3 p.161 |  |
 | CASA J-239 Raven | fixedwing | 3 | 400 | 30 | 6 | 0 | 3 | 1 | 0 | 4 | 2 | 17/17 days | 331,000¥ | R3 p.180 |  |
 | CAT Snowbear Science | car | 5 | 40 | 1 | 6 | 0 | 2 | 0 | 0 | 0 | 3 | 10/10days | 407,445¥ | Target: Wastelands p.133 |  |
 | CAT Snowbear Standard | car | 5 | 40 | 1 | 6 | 0 | 2 | 0 | 0 | 0 | 3 | 10/10days | 186,300¥ | Target: Wastelands p.133 |  |
@@ -114,7 +114,7 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Gaz-Willys Nomad | car | 3 | 100 | 9 | 4 | 0 | 2 | 2 | 0 | 0 | 3 | 2/48hrs | 34,500¥ | R3 p.166 |  |
 | General Products COP | car | 4 | 90 | 6 | 3 | 1 | 4 | 1 | 0 | 0 | 2 | 8/8days | 34,800¥ | R3 p.165 |  |
 | Goodyear Commuter-47 | airship | 3 | 250 | 15 | 8 | 1 | 3 | 2 | 0 | 1 | 9 | 18/18 days | 360,000¥ | R3 p.191 |  |
-| Harland | boat | 5 | 45 | 4 | 8 | 0 | 2 | 2 | 0 | 1 | 2 | 15/15days | 207,500¥ | R3 p.162 |  |
+| Harland & Wolff Classique | boat | 5 | 45 | 4 | 8 | 0 | 2 | 2 | 0 | 1 | 2 | 15/15days | 207,500¥ | R3 p.162 |  |
 | Harley-Davidson Electroglide | motorcycle | 3 | 225 | 13 | 2 | 2 | 1 | 1 | 0 | 0 | 1 | 10/10days | 70,000¥ | R3 p.158 |  |
 | Harley-Davidson Scorpion | motorcycle | 4 | 120 | 6 | 2 | 1 | 2 | 2 | 0 | 0 | 2 | 2/24hrs | 13,500¥ | SR3 p.308 · R3 p.158 |  |
 | Hawker-Ridley HS-895 Skytruck | fixedwing | 5 | 320 | 22 | 9 | 0 | 3 | 3 | 0 | 1 | 42 | - | 1,131,250¥ | R3 p.178 |  |
@@ -144,8 +144,8 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Leyland-Rover Trans(G Pickup) | car | 4 | 105 | 8 | 4 | 0 | 2 | 2 | 0 | 0 | 3 | 3/72hrs | 51,000¥ | R3 p.170 |  |
 | Leyland-Zil Tsarina(E) | car | 4 | 60 | 4 | 3 | 0 | 5 | 1 | 0 | 0 | 2 | 2/24hrs | 16,000¥ | R3 p.168 |  |
 | Leyland-Zil Tsarina(M) | car | 4 | 100 | 6 | 3 | 0 | 4 | 1 | 0 | 0 | 2 | 2/24hrs | 12,500¥ | R3 p.168 |  |
-| Lockheed | car | 6 | 2500 | 60 | 10 | 0 | 2 | 4 | 0 | 3 | 204 | NA | 8,275,000¥ | R3 p.178 |  |
-| Lockheed C-260 Transport | car | 6 | 600 | 35 | 9 | 12 | 2 | 3 | 0 | 1 | 5 | - | 5,876,500¥ | R3 p.178 |  |
+| Lockheed Arrow HSCT | fixedwing | 6 | 2500 | 60 | 10 | 0 | 2 | 4 | 0 | 3 | 204 | NA | 8,275,000¥ | R3 p.178 |  |
+| Lockheed C-260 Transport | fixedwing | 6 | 600 | 35 | 9 | 12 | 2 | 3 | 0 | 1 | 5 | - | 5,876,500¥ | R3 p.178 |  |
 | Lockheed-Chenowth LSV | car | 4 | 90 | 8 | 2 | 0 | 3 | 0 | 0 | 0 | 4 | 8/8days | 12,300¥ | R3 p.165 |  |
 | Lone Star Black Mariah USPTV | military | 4 | 100 | 4 | 4 | 9 | 2 | 2 | 0 | 0 | 3 | 12/12days | 115,000¥ | R3 p.170 |  |
 | Lone Star Ford Americar | car | 4 | 105 | 8 | 3 | 3 | 2 | 2 | 0 | 1 | 4 | 8/8days | 38,500¥ | R3 p.165 |  |
@@ -165,8 +165,8 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Moonlight Aerospace Avenger | fixedwing | 4 | 200 | 21 | 2 | 4 | 6 | 2 | 0 | 1 | 1 | 3/72 hrs | 50,000¥ | R3 p.181 |  |
 | Mostrans KVP-14T(passenger) | hovercraft | 4 | 180 | 9 | 4 | 0 | 2 | 1 | 0 | 0 | 11 | 8/8 days | 143,000¥ | R3 p.182 |  |
 | Mostrans KVP-14T(standard) | hovercraft | 4 | 180 | 9 | 4 | 0 | 2 | 1 | 0 | 0 | 2 | 7/7 days | 124,000¥ | R3 p.182 |  |
-| N-C Bergen(tractor) | fixedwing | 3 | 90 | 2 | 8 | 6 | 1 | 4 | 0 | 2 | 6 | 38/38 days | 750,000¥ | R3 p.192 |  |
-| N-C Bergen(trailer) | fixedwing | 0 | 0 | 0 | 8 | 3 | 3 | 0 | 0 | 0 | 2 | 10/10 days | 227,000¥ | R3 p.192 |  |
+| N-C Bergen(tractor) | car | 3 | 90 | 2 | 8 | 6 | 1 | 4 | 0 | 2 | 6 | 38/38 days | 750,000¥ | R3 p.192 |  |
+| N-C Bergen(trailer) | car | 0 | 0 | 0 | 8 | 3 | 3 | 0 | 0 | 0 | 2 | 10/10 days | 227,000¥ | R3 p.192 |  |
 | NT Vodianoi Assault Craft | boat | 4 | 150 | 10 | 5 | 6 | 4 | 3 | 0 | 4 | 7 | 25/25days | 489,600¥ | SOTA 2063 p.78 |  |
 | NT Vodianoi Personnel Carrier | boat | 4 | 150 | 10 | 5 | 6 | 4 | 3 | 0 | 4 | 7 | 24/24days | 468,600¥ | SOTA 2063 p.78 |  |
 | Nissan-Holden Brumby | car | 4 | 100 | 7 | 4 | 0 | 2 | 2 | 0 | 0 | 3 | 2/48hrs | 19,000¥ | R3 p.166 |  |
@@ -219,7 +219,7 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Volkswagen Mayfly | car | 3 | 75 | 3 | 3 | 0 | 6 | 1 | 0 | 0 | 2 | 2/24hrs | 6,000¥ | TSS p.6 |  |
 | Vulkan Delphin RQ7(patrol) | boat | 5 | 50 | 3 | 6 | 9 | 0 | 5 | 0 | 5 | 4 | - | 1,262,000¥ | R3 p.188 |  |
 | Vulkan Delphin RQ7(standard) | boat | 4 | 50 | 3 | 6 | 2 | 0 | 6 | 0 | 1 | 4 | 27/27 days | 546,000¥ | R3 p.188 |  |
-| Vulkan Electronaut | ship | 3 | 15 | 4 | 4 | 0 | 8 | 2 | 0 | 0 | 2 | 3/3 days | 45,000¥ | R3 p.188 |  |
+| Vulkan Electronaut | submarine | 3 | 15 | 4 | 4 | 0 | 8 | 2 | 0 | 0 | 2 | 3/3 days | 45,000¥ | R3 p.188 |  |
 | Yamaha Rapier | motorcycle | 3 | 195 | 10 | 2 | 0 | 2 | 1 | 0 | 0 | 1 | 2/24hrs | 14,200¥ | SR3 p.308 · R3 p.159 |  |
 | Zemlya Poltava Swordsman(AME) | boat | 4 | 30 | 3 | 5 | 0 | 5 | 2 | 0 | 1 | 5 | 3/72hrs | 58,375¥ | R3 p.161 |  |
 | Zemlya Poltava Swordsman(P.O.) | boat | 4 | 90 | 6 | 5 | 0 | 3 | 2 | 0 | 1 | 5 | 2/48hrs | 37,000¥ | R3 p.161 |  |

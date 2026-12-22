@@ -15,7 +15,7 @@ Drones in the system's compendium packs. 52 entries, generated from the packs; t
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | A.S. Condor LDSD-23 | drone | 4 | 60 | 3 | 2 | 0 | 10 | 0 | 1 | 1 | 0 | 2/24hrs | 9,000¥ | R3 p.174 |  |
 | A.S. Condor LDSD-41 | drone | 4 | 75 | 5 | 2 | 3 | 10 | 0 | 3 | 1 | 0 | 2/48hrs | 33,650¥ | R3 p.174 |  |
-| Aeroquip | drone | 4 | 300 | 35 | 3 | 0 | 5 | 0 | 2 | 3 | 0 | 4/4days | 85,000¥ | R3 p.177 |  |
+| Aeroquip Redback Express | drone | 4 | 300 | 35 | 3 | 0 | 5 | 0 | 2 | 3 | 0 | 4/4days | 85,000¥ | R3 p.177 |  |
 | Ares Arms Sentry II | drone | 0 | 0 | 0 | 2 | 0 | 7 | 0 | 4 | 4 | 0 | 9/9 days | 43,500¥ | R3 p.175 |  |
 | Ares Felix the SynthCat | drone | 4 | 15 | 0 | 1 | 0 | 8 | 0 | 1 | 1 | 0 | 2/24hrs | 9,500¥ | SSG p.122 |  |
 | Ares Guardian Drone | drone | 4 | 60 | 6 | 2 | 12 | 7 | 0 | 3 | 4 | 0 | 11/11days | 99,000¥ | R3 p.177 |  |
@@ -53,7 +53,7 @@ Drones in the system's compendium packs. 52 entries, generated from the packs; t
 | Mesametric Kodiak | drone | 5 | 20 | 2 | 4 | 12 | 3 | 0 | 2 | 3 | 0 | 4/4days | 75,500¥ | R3 p.163 |  |
 | Mitsuhama Butlerbot | drone | 4 | 10 | 2 | 2 | 0 | 7 | 0 | 2 | 2 | 0 | 2/24hrs | 25,000¥ | SSG p.122 |  |
 | Moonlight Aerospace Gossamer | drone | 5 | 0 | 0 | 1 | 0 | 16 | 0 | 3 | 3 | 0 | 3/72hrs | 120,000¥ | TSS p.6 |  |
-| P | drone | 4 | 105 | 30 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 2/48hrs | 34,250¥ | R3 p.176 |  |
+| Pratt & Whitney Sundowner | drone | 4 | 105 | 30 | 2 | 0 | 6 | 0 | 2 | 1 | 0 | 2/48hrs | 34,250¥ | R3 p.176 |  |
 | Renraku Arachnoid Mini-drone | drone | 3 | 2 | 0 | 0 | 0 | 12 | 0 | 1 | 1 | 0 | 2/24hrs | 12,375¥ | R3 p.177 |  |
 | Renraku Barback | drone | 3 | 10 | 0 | 2 | 0 | 6 | 0 | 2 | 2 | 0 | 3/72hrs | 44,000¥ | SSG p.122 |  |
 | Renraku Scorpion | drone | 4 | 180 | 18 | 3 | 9 | 2 | 3 | 2 | 4 | 0 | 4/24hrs | 25,000¥ | TSS p.6 |  |

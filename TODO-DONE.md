@@ -9463,6 +9463,24 @@ GM-editable.
 after 12 uses (M&M p.42). The stun and the extra 7S Stun are in (0.7.0); the charges are only stated (rules check
 `rules/weapons.md#143`). Wanted: a charge count on the item that a hit spends, with a warning (never a refusal) at 0.
 
+## 240. ✅ Pack clean-up: truncated vehicle names, aircraft typed as cars — **found 2026-10-18** (be960ff3)
+
+**Group:** 📦 Content gaps · **Systems:** packs, vehicles
+
+Found while adding stall speeds: three Rigger 3 vehicles are named just **"A"** (r3.192), **"P"** (r3.176) and
+**"Lockheed"** (r3.178), and three aircraft are typed **car** (the Lockheed C-260 Transport, "Lockheed", "A"). Read
+the R3 rows for the full names and types, fix the pack (`packs-src/sr3e-r3-vehicles/`) and its source data, with a
+migration that renames owned copies still carrying the short names.
+
+**Also found 2026-10-24 (TODO 257):** the **N-C Bergen (tractor)** and **(trailer)** (r3.192) are a road train typed
+**fixedwing**, and the **Vulkan Electronaut** is a minisub typed **ship**. Check both against the R3 rows.
+
+**Done 2026-12-21 (be960ff3):** read against the Rigger 3 Vehicle List. "A" is the A/S-K Grande Concorde Semiballistic (R3 Revised
+p.193), "Lockheed" the Lockheed Arrow HSCT, "P" the Pratt & Whitney Sundowner aerial sprayer drone; the same sweep found
+"Aeroquip" (Redback Express resupply drone), "Biohm" (Blohm & Voss River Commander) and "Harland" (Harland & Wolff Classique) cut short
+the same way. The Lockheed C-260, Lockheed Arrow and Grande Concorde are fixed-wing; the Bergen road train ("Loco., Non-Rail") is a
+ground vehicle; the Electronaut is a mini-sub (submarine). 0.10.0 migration `PackFixes0100`; `tests/r3-vehicle-names.test.mjs`.
+
 ## 241. ✅ A player can't end their own turn — **reported in play, 2026-10-23** — fixed in 7732baf9
 
 Observed: a player moved their character and clicked End Turn; Foundry said they did not have permission.
@@ -9660,7 +9678,7 @@ fails on an unmapped entry, a missing or drifted SVG, an orphan, or a token size
   size only while still 1 × 1. Drones are not migrated (the maintainer, 2026-10-24: *"for vehicals yes"*).
   ⚠ `tests/migrations.test.mjs` fails ("0.8.0 is not newer than 0.7.0") until the 0.8.0 release bumps
   `system.json` — the same as the 0.7.0 migration did before its release.
-- Misfiled entries ([#240](TODO.md#240)) are mapped to what they ARE: "A" and "Lockheed" → `airliner`, the
+- Misfiled entries ([#240](#240)) are mapped to what they ARE: "A" and "Lockheed" → `airliner`, the
   Lockheed C-260 → `transport` (all typed car); the N-C Bergen tractor and trailer → `truck` / `trailer`
   (typed fixedwing); the Vulkan Electronaut → `minisub` (typed ship).
 - Ships are their real size (the Akihito carrier is 75 × 330 squares); big hulls get a coarser texture
@@ -11089,6 +11107,8 @@ header control (owner-gated, beside 🖨) downloads `<name>.json`. `tests/nullsh
 - **0.10.0 migration** (`MagicTypeFix`, `scripts/data/magic-type-fix.mjs`, a step in the existing 0.10.0 list): `system.magicType` is rewritten to `Full Magician` only when it is exactly `Full` (any case); world actors, NPCs and unlinked tokens; idempotent. A Physical Adept the old importer also wrote as `Full` cannot be told apart and becomes a Full Magician: the GM changes the Type.
 - **Wu Fa** (MitS p.19): a new aspected Magic Type with a Stem (`system.magicStem`: Wood, Fire, Earth, Metal, Water). Rules in `scripts/data/wu-fa.mjs`: wood casts detection, fire combat, earth health, metal manipulation, water illusion, and conjures that stem's spirit of the element (the book names wood and metal's sylphs; the other three are the matching spirit on MitS p.105). Warned, never refused, when a spell is cast or a spirit summoned outside the stem. The importer and exporter map it exactly (`WuFa` + an extra `stem` key); the old Elementalist-with-warning fallback is gone.
 - **The generator's other traditions** map to the base their book gives (`NullsheenMagic.TRADITION_BASE`) and the name is kept in the new `system.magicTraditionName` (a text field on the Magic tab): Shamanic: Aboriginal, Aztec, Egyptian, Gypsy, Hawai'ian, Hindu, Norse, Rastafarian, Shinto, Voodoo; Hermetic: Chaos, Christian, Islamic, Qabbalistic, Elemental Mage. **Left blank, as the books do not settle them:** Black Magic, Druid Magic and Witchcraft (hermetic or shamanic by practitioner, MitS pp.24-26), Wujen (both, MitS p.17) and Psionicist (no tradition, MitS p.27). All round-trip.
+
+**Maintainer's rulings, 2026-12-21 (magic types):** forest spirits count as a wood Wu Fa's spirits, and fire, earth, water and metal match the fire, earth, water and air elementals (follow-up); Black Magic, Druid Magic, Witchcraft, Wujen and Psionicist keep a blank base for the GM to pick.
 
 ## 304. ✅ 👁 Perception Test button on the character sheet — **requested 2026-11-17** — **DONE 2026-12-03 (d004f7d5, e2e visual specs; remainder #336)**
 

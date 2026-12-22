@@ -5436,3 +5436,10 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] Add a vehicle with that driver to 🚗 Vehicle Chase and press its **Roll Initiative**. The driver's row ends in an amber "-1 Simsense Vertigo -1 (SRComp p.25)" and the score is one lower than the same roll with Active unticked (roll a few times; repeat with the driver jumped in).
 - [ ] A passenger with the Flaw gets the same note on their own row; a passenger without it shows none. With Active unticked nobody shows it.
 - [ ] The vehicle's own Initiative roll from its sheet (jumped in or remote control) still shows the -1 as before.
+
+## 222. 🛩️ Rigger 3 vehicle names and chassis types (TODO 240 — R3 Vehicle List; compendium pack fix plus a 0.10.0 world migration; **reload all clients**, packs rebuilt; a world that holds old copies of the six names, e.g. made on 0.9.1)
+
+- [ ] **Pack:** open the Rigger 3 Vehicles and Drones compendiums. There is no entry named just "A", "P", "Lockheed", "Aeroquip", "Biohm" or "Harland". In their place: A/S-K Grande Concorde Semiballistic, Lockheed Arrow HSCT, Pratt & Whitney Sundowner (a drone), Aeroquip Redback Express (a drone), Blohm & Voss River Commander, Harland & Wolff Classique. Each opens with the stats it had.
+- [ ] **Types:** open the Lockheed C-260 Transport, Lockheed Arrow HSCT and Grande Concorde. The Type reads Fixed-wing and the Stall speed field is filled. The N-C Bergen tractor and trailer read as ground vehicles (car); the Vulkan Electronaut reads Submarine. Each one's "At the table" note names its real kind (aircraft, submarine), not "a wheeled road vehicle".
+- [ ] **Migration:** in a world with old copies of those eight actors (drag an old-pack copy in, or edit a copy back to the old name/type and set Book Page to the old page), run `game.sr3e.SR3EMigrations.force()` as the GM. Each is renamed and retyped, the text typed above the note is kept, and the note is rebuilt for the new type. A second `force()` changes nothing.
+- [ ] **A GM's edits are left:** rename a copy, or change its Type by hand, then `force()`: it stays as typed. A copy whose note you edited keeps your note.

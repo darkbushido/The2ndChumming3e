@@ -11370,6 +11370,24 @@ MUTANTS.push(
     was: 'linked vehicles and drones were left out of the export',
     impl(actor, o) { return this._orig(actor, { ...o, vehicles: [] }); },
   },
+  {
+    id: 'r3-name-fix-ignores-book-page', suite: 'r3-vehicle-names',
+    module: '../scripts/data/pack-corrections-0-10-0.mjs', klass: 'PackFixes0100', method: 'fixActor',
+    was: 'TODO 240: the migration renamed any actor called "A" or "P", not just the Rigger 3 entries it was meant for',
+    impl: a => (a?.type === 'vehicle' && ['A', 'P'].includes(a.name) ? { name: 'Pratt & Whitney Sundowner' } : null),
+  },
+  {
+    id: 'r3-name-fix-retypes-regardless', suite: 'r3-vehicle-names',
+    module: '../scripts/data/pack-corrections-0-10-0.mjs', klass: 'PackFixes0100', method: 'fixActor',
+    was: 'TODO 240: the migration set the type even on a copy the GM had already retyped (it must match the shipped type)',
+    impl: a => (a?.type === 'vehicle' && a.name === 'A' ? { name: 'A/S-K Grande Concorde Semiballistic', 'system.vehicleType': 'fixedwing' } : null),
+  },
+  {
+    id: 'r3-name-fix-keeps-stale-note', suite: 'r3-vehicle-names',
+    module: '../scripts/data/pack-corrections-0-10-0.mjs', klass: 'PackFixes0100', method: 'fixActor', needsOriginal: '_orig',
+    was: 'TODO 240: the migration retyped an aircraft but left its note saying "A wheeled road vehicle"',
+    impl(a) { const d = this._orig(a); if (d) delete d['system.notes']; return d; },
+  },
 );
 
 /* 🧙 Wu Fa, the "Full" magic-type migration, the chase Initiative's Simsense Vertigo, and the generator's traditions · TODO 303 follow-ups, 2026-12-21. */
