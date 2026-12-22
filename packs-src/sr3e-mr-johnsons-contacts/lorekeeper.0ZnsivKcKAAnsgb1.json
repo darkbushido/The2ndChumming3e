@@ -92,7 +92,7 @@
       "magicType": "",
       "magicTotem": "",
       "magicElement": "",
-      "initiateGrade": 0,
+      "initiateGrade": 2,
       "combatPoolSpent": 0,
       "combatPoolMod": 0,
       "spellPoolSpent": 0,
@@ -152,7 +152,21 @@
         "value": 0
       },
       "professionalRating": 2,
-      "bookPage": "lbb.59"
+      "bookPage": "lbb.59",
+      "metamagic": [
+        {
+          "key": "centering",
+          "grade": 0,
+          "via": "",
+          "area": "special:Ancient Languages"
+        },
+        {
+          "key": "masking",
+          "grade": 0,
+          "via": "",
+          "area": ""
+        }
+      ]
     },
     "_id": "0ZnsivKcKAAnsgb1",
     "img": "icons/svg/mystery-man.svg",
@@ -249,7 +263,6 @@
       "prependAdjective": false
     },
     "items": [
-      "OAU5lzWbKIyo9TUe",
       "nRDQXACakJrL7itp",
       "h9ndt1lFCROBdB9z",
       "F0P4HHfhkEBzwrfw",
@@ -797,38 +810,6 @@
         "lastModifiedBy": null
       }
     },
-    "!actors.items!0ZnsivKcKAAnsgb1.OAU5lzWbKIyo9TUe": {
-      "name": "Metamagic [Initiate Grade 2]: Centering (Ancient Languages), Masking",
-      "type": "gear",
-      "system": {
-        "quantity": 1,
-        "cost": 0,
-        "weight": 0,
-        "description": "",
-        "rating": null
-      },
-      "_id": "OAU5lzWbKIyo9TUe",
-      "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0,
-        "ge55aFMax5sNd2Ho": 3
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.364",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": "0.4.5",
-        "createdTime": 1784690543526,
-        "modifiedTime": 1784690543526,
-        "lastModifiedBy": "ge55aFMax5sNd2Ho",
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
-      }
-    },
     "!actors.items!0ZnsivKcKAAnsgb1.VEPMSKLyXdbasTtd": {
       "_id": "VEPMSKLyXdbasTtd",
       "name": "Magic Fingers (F4)",
@@ -1124,7 +1105,7 @@
         "quantity": 1,
         "cost": 0,
         "weight": 0,
-        "description": "",
+        "description": "<p>GM note (Little Black Book p.59): A category, not one item. Choose the scrolls and books, and what they are good for.</p>",
         "rating": null
       },
       "_id": "obWCsSDCStMoIyjO",

@@ -25,6 +25,7 @@ export const NOTES = {
   reflecting: { page: '78-79', text: 'Allocate Sorcery and Spell Pool like Spell Defense; roll vs the spell\'s Force. Beat the caster\'s successes and the spell rebounds at the same Force, your net successes as its casting dice.' },
   shielding:  { page: '79', text: 'Allocate Sorcery and Spell Pool; protect up to grade subjects. Each adds those dice to Spell Resistance until your next Action, and spells at them are +1 TN per die (at most your grade). Initiates stack.' },
   sacrificing:{ page: '133-134', text: 'Learned only from a group that knows it. Wounding a helpless donor lowers effective Force for Drain. Blood spirits need it. 🩸 Sacrifice… on the Magic tab works out the effective Force.' },
+  psychometry:{ book: 'SotA2063', page: '49-51', text: 'Touch a thing, place or person while astrally perceiving and roll Aura Reading against a target set by the age of the impression, to learn what was left on it. The GM judges what is learned; no button.' },
   tattoo:     { page: '78', text: 'A separate technique (Enchanting and Tattooing skills): quicken a spell into a tattoo on the wearer. Inks need radicals (1 unit per 2 Force); the tattoo is Force² × 100 cm² and takes Force² days; dispel Force is twice the Karma spent.' },
 };
 

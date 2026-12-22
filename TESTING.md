@@ -5458,3 +5458,12 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] As the hermetic mage pick Undine: an amber line says who summons spirits of the elements; Drain preview and Summon work. As a Hermetic mage try **Control a Spirit** on the Wu Fa's sylph: it warns, and still rolls. As the shaman the line says it is one learned type.
 - [ ] GM tool 🌅 lists the sylph with the nature spirits and removes it when ticked. The Magic tab's Domain list offers Wood, Flames, Ground, Winds and Waves.
 - [ ] A shaman opening Summon Spirit: the warnings, Drain preview and domain line appear (they did not before this build; the browser console shows no "Cannot access 'held' before initialization").
+
+## 224. 📇 The Little Black Book's compound gear stubs, split (TODO 326 — LBB pp.38-61; compendium pack fix plus a 0.10.0 world migration; **reload all clients**, packs rebuilt; a world that holds copies of these contacts made before this build)
+
+- [ ] **Pack:** open Mr. Johnson's Contacts. No contact has a "Metamagic [...]" gear line. The Antiquities and Oddities Dealer's Magic tab shows Initiate Grade 3 with Divining, Masking, Shielding; the Hermetic Academic Grade 2 with "Centering: Incantations" and Psychometry (its tooltip says SotA2063 p.49); the Lorekeeper Grade 2 with "Centering: Ancient Languages" and Masking; the Artificer/Enchanter Grade 1 Anchoring; the Talislegger Grade 1 Invoking.
+- [ ] **Guard:** the Corporate Security Guard has one Light Security Armor (6/4) and a Security Helmet (1/2). Mark both worn: the armour total reads 7/6.
+- [ ] **Trid Pirate:** "CMT Avatar (with vidlink display)" is a cyberdeck with its stats, and there is an Electronic Shop.
+- [ ] **Categories:** Cult Regalia, Firearms Accessories and the Lorekeeper's scrolls are still gear, each with a GM note.
+- [ ] **Migration:** with old copies of those contacts in the world (and one unlinked token), run `game.sr3e.SR3EMigrations.force()` as the GM. Each ends as above. A second `force()` changes nothing.
+- [ ] **A GM's edits are left:** on fresh old copies, give a stub a description or a price, wear one of the Guard's suits, or set the Dealer's Initiate Grade to 1; `force()` leaves those as they are.

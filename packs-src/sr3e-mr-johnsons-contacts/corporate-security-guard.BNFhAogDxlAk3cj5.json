@@ -250,8 +250,6 @@
       "prependAdjective": false
     },
     "items": [
-      "rUH05hXWSEc8Rz13",
-      "nzC9lz0RavZBxYAW",
       "GILhqXcGm9YhzPNK",
       "3CEz0DTLF1FlVLHp",
       "fxDJOJhrtqlt20oR",
@@ -278,7 +276,9 @@
       "f2918eaf818b416d",
       "14fb9ef49d306eb0",
       "0e8dfd7271f852d2",
-      "46c42a7a6397b8da"
+      "46c42a7a6397b8da",
+      "d58edf367028f9b8",
+      "4f12864632883302"
     ],
     "effects": [],
     "folder": "20e4db2a3174fd08",
@@ -636,6 +636,43 @@
         "createdTime": 1788319811567,
         "modifiedTime": 1788319811567,
         "lastModifiedBy": null
+      }
+    },
+    "!actors.items!BNFhAogDxlAk3cj5.4f12864632883302": {
+      "img": "systems/The2ndChumming3e/styles/icons/armor-helmet.svg",
+      "_id": "4f12864632883302",
+      "name": "Security Helmet",
+      "type": "armor",
+      "system": {
+        "concealability": "-",
+        "ballistic": 1,
+        "impact": 2,
+        "weight": 0,
+        "availability": "12/14days",
+        "cost": 250,
+        "streetIndex": "2",
+        "bookPage": "sr3.284",
+        "notes": "Ballistic +1 (additive modifier) | Impact +2 (additive modifier)\n<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): A helmet: Ballistic 1 / Impact 2. It adds to body armour in full and does not count as layering.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
+        "legality": "(-1)P-L"
+      },
+      "effects": [],
+      "folder": null,
+      "flags": {},
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": "0.4.5",
+        "createdTime": 1784690542953,
+        "modifiedTime": 1788492295839,
+        "lastModifiedBy": "ge55aFMax5sNd2Ho",
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-armor.Item.sr3e-armor-0241",
+        "duplicateSource": null,
+        "exportSource": null
       }
     },
     "!actors.items!BNFhAogDxlAk3cj5.546d3f2f27c66f6b": {
@@ -1060,6 +1097,43 @@
         "lastModifiedBy": null
       }
     },
+    "!actors.items!BNFhAogDxlAk3cj5.d58edf367028f9b8": {
+      "img": "systems/The2ndChumming3e/styles/icons/armor-plate.svg",
+      "_id": "d58edf367028f9b8",
+      "name": "Light Security Armor",
+      "type": "armor",
+      "system": {
+        "concealability": "-",
+        "ballistic": 6,
+        "impact": 4,
+        "weight": 0,
+        "availability": "12/10days",
+        "cost": 7500,
+        "streetIndex": "2",
+        "bookPage": "sr3.284",
+        "notes": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.284): Heavy protective armour: Ballistic 6 / Impact 4.</p><p><strong>In this system:</strong> Automated: the Ballistic and Impact ratings feed the soak card (Body + armour, TN = Power − armour) once the piece is marked worn. Several body pieces layer by the best-plus-half rule (SR3 p.285): the best piece counts in full, the next at half, a third adds nothing; helmets and shields add in full. Armour heavier than Quickness costs Combat Pool dice, and layering raises Quickness TNs. By hand: movement penalties and anything else the book describes.</p></div>",
+        "legality": "4P-L"
+      },
+      "effects": [],
+      "folder": null,
+      "flags": {},
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": "0.4.5",
+        "createdTime": 1784690542953,
+        "modifiedTime": 1788492295839,
+        "lastModifiedBy": "ge55aFMax5sNd2Ho",
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-armor.Item.sr3e-armor-0238",
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
     "!actors.items!BNFhAogDxlAk3cj5.d9dcad9f53f3191f": {
       "_id": "d9dcad9f53f3191f",
       "name": "Unarmed Combat",
@@ -1237,42 +1311,6 @@
         "exportSource": null
       }
     },
-    "!actors.items!BNFhAogDxlAk3cj5.nzC9lz0RavZBxYAW": {
-      "name": "Light Security Armor",
-      "type": "armor",
-      "system": {
-        "ballistic": 7,
-        "impact": 6,
-        "concealability": "",
-        "cost": 0,
-        "weight": 0,
-        "availability": "",
-        "streetIndex": "",
-        "bookPage": "",
-        "notes": ""
-      },
-      "_id": "nzC9lz0RavZBxYAW",
-      "img": "systems/The2ndChumming3e/styles/icons/armor-plate.svg",
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0,
-        "ge55aFMax5sNd2Ho": 3
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.364",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": "0.4.5",
-        "createdTime": 1784690542953,
-        "modifiedTime": 1784690542953,
-        "lastModifiedBy": "ge55aFMax5sNd2Ho",
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
-      }
-    },
     "!actors.items!BNFhAogDxlAk3cj5.qjuEbMJ9gf9VqRtf": {
       "name": "Passkey (authorized areas of corp facility)",
       "type": "gear",
@@ -1301,42 +1339,6 @@
         "modifiedTime": 1784690542953,
         "lastModifiedBy": "ge55aFMax5sNd2Ho",
         "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
-      }
-    },
-    "!actors.items!BNFhAogDxlAk3cj5.rUH05hXWSEc8Rz13": {
-      "name": "Light Security Armor [helmeted 7/6, unhelmeted 6/4]",
-      "type": "armor",
-      "system": {
-        "concealability": "-",
-        "ballistic": 6,
-        "impact": 4,
-        "weight": 0,
-        "availability": "12/10days",
-        "cost": 7500,
-        "streetIndex": "2",
-        "bookPage": "sr3.284",
-        "notes": ""
-      },
-      "_id": "rUH05hXWSEc8Rz13",
-      "img": "systems/The2ndChumming3e/styles/icons/armor-helmet.svg",
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0,
-        "ge55aFMax5sNd2Ho": 3
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.364",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": "0.4.5",
-        "createdTime": 1784690542953,
-        "modifiedTime": 1788492295839,
-        "lastModifiedBy": "ge55aFMax5sNd2Ho",
-        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-armor.Item.sr3e-armor-0238",
         "duplicateSource": null,
         "exportSource": null
       }

@@ -29,6 +29,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { parseGenerator } from './lib/johnson-generator.mjs';
+import { copyPacks } from './lib/pack-copy.mjs';
 import { parseSpecialisations } from '../scripts/data/skill-rules.mjs';
 
 const HERE    = dirname(fileURLToPath(import.meta.url));
@@ -56,7 +57,9 @@ console.log(`Generator: ${gen.size} contacts`);
 console.log(`Skills:    ${SKILLS ? 'REBUILT from the generator' : 'untouched (pass --skills)'}`);
 console.log(CHECK ? 'Mode:      --check (nothing will be written)\n' : 'Mode:      apply\n');
 
-const db = new ClassicLevel(PACK, { valueEncoding: 'json' });
+/* ⚠ Opening a LevelDB rewrites its log and MANIFEST even for a read (TODO 295), so --check opens a throwaway copy. */
+const copy = CHECK ? copyPacks(PACK) : null;
+const db = new ClassicLevel(copy ? copy.dir : PACK, { valueEncoding: 'json' });
 try {
   await db.open();
 } catch (err) {
@@ -243,6 +246,7 @@ for await (const [key, doc] of db.iterator()) {
 }
 
 await db.close();
+copy?.cleanup();
 
 console.log(`\n${CHECK ? 'Would change' : 'Changed'}: ${changed}`);
 console.log(`Already correct:  ${already}`);

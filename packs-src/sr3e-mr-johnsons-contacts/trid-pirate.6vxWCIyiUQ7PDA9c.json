@@ -250,7 +250,6 @@
       "prependAdjective": false
     },
     "items": [
-      "dB71e520e3IzQ8eg",
       "2bNZ8waFBKCAaUsz",
       "qtZ56p145wxnYeX4",
       "LT1T3blNcwIKRcJx",
@@ -275,7 +274,9 @@
       "d7ecda42399607ee",
       "d5e7fcbef8333556",
       "c3fd0273b5985733",
-      "6568406d4c16905f"
+      "6568406d4c16905f",
+      "1a0cb2665e7913fe",
+      "ce5bb913acf45a0b"
     ],
     "effects": [],
     "folder": "f9e325c54986605b",
@@ -335,6 +336,61 @@
         "createdTime": 1788319811510,
         "modifiedTime": 1788319811510,
         "lastModifiedBy": null
+      }
+    },
+    "!actors.items!6vxWCIyiUQ7PDA9c.1a0cb2665e7913fe": {
+      "_id": "1a0cb2665e7913fe",
+      "name": "CMT Avatar (with vidlink display)",
+      "type": "cyberdeck",
+      "img": "systems/The2ndChumming3e/styles/icons/matrix/friendly/cyberdeck.svg",
+      "system": {
+        "cost": 250000,
+        "availability": "6/7days",
+        "streetIndex": 1,
+        "bookPage": "sr3.207,sr3.304",
+        "notes": "<p>Stock cyberdeck — SR3 p.207 (stats), p.304 (availability, cost). MPCP 7, Hardening 4, Active Memory 700 Mp, Storage 1400 Mp, I/O 300 Mp/turn, Response Increase 1.</p><p>Orthodox Matrix: load it from the Matrix tab's cyberdeck picker.</p>\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (SR3 p.207 · SR3 p.304, Orthodox ruleset): A stock Orthodox cyberdeck: MPCP 7, Hardening 4, Active Memory 700 Mp, Storage 1400 Mp, I/O 300 Mp per turn, Response Increase 1. Cost 250,000¥, availability 6/7days. Its MPCP sets the decker's Hacking Pool: ⌊(Intelligence + MPCP) ÷ 3⌋ (SR3 p.207).</p><p><strong>In this system:</strong> Automated: Orthodox ruleset only — load it from the Matrix tab's cyberdeck picker; the sheet derives the Hacking Pool from its MPCP, tracks Loaded Programs against Active Memory and a 10-box Matrix Condition Monitor. By hand: Response Increase and I/O in play.</p></div>",
+        "modules": [
+          {
+            "_odmType": "orthodox",
+            "hardening": 4,
+            "storageMemory": 1400,
+            "responseIncrease": 1
+          }
+        ],
+        "attributes": {
+          "mpcp": {
+            "base": 7,
+            "value": 7
+          },
+          "memory": {
+            "total": 700,
+            "used": 0,
+            "unit": "Mp"
+          },
+          "dataTransferRate": {
+            "value": 300,
+            "unit": "Mp per Combat Turn"
+          }
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "flags": {},
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": "0.4.5",
+        "createdTime": 1784690543079,
+        "modifiedTime": 1784690543079,
+        "lastModifiedBy": "ge55aFMax5sNd2Ho",
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-odm-cyberdecks.Item.4395bb98525735fa",
+        "duplicateSource": null,
+        "exportSource": null
       }
     },
     "!actors.items!6vxWCIyiUQ7PDA9c.2bNZ8waFBKCAaUsz": {
@@ -997,6 +1053,44 @@
         "lastModifiedBy": null
       }
     },
+    "!actors.items!6vxWCIyiUQ7PDA9c.ce5bb913acf45a0b": {
+      "_id": "ce5bb913acf45a0b",
+      "name": "Electronic Shop",
+      "type": "gear",
+      "img": "systems/The2ndChumming3e/styles/icons/gear-camera.svg",
+      "effects": [],
+      "system": {
+        "quantity": 1,
+        "category": "Surveillance and Security",
+        "concealability": "-",
+        "rating": null,
+        "cost": 15000,
+        "weight": 0,
+        "availability": "8/72hrs",
+        "streetIndex": "3",
+        "bookPage": "sr3.288",
+        "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.288): Tools for a Build/Repair skill. A kit lets a character work on the job, a shop works faster with a smaller target-number penalty, and a facility is the full setup. Each step up cuts the penalty and the time.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality are tracked, and carried weight counts toward the Encumbrance readout. By hand: everything it does at the table — the GM applies it.</p></div>",
+        "legality": "Legal"
+      },
+      "folder": null,
+      "flags": {},
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": "0.4.5",
+        "createdTime": 1784690543079,
+        "modifiedTime": 1784690543079,
+        "lastModifiedBy": "ge55aFMax5sNd2Ho",
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-gear.Item.917a5af8359533e6",
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
     "!actors.items!6vxWCIyiUQ7PDA9c.d5e7fcbef8333556": {
       "_id": "d5e7fcbef8333556",
       "name": "Datajack",
@@ -1075,38 +1169,6 @@
         "createdTime": 1788537621568,
         "modifiedTime": 1788537621568,
         "lastModifiedBy": null
-      }
-    },
-    "!actors.items!6vxWCIyiUQ7PDA9c.dB71e520e3IzQ8eg": {
-      "name": "CMT Avatar (with vidlink display, electronics tools)",
-      "type": "gear",
-      "system": {
-        "quantity": 1,
-        "cost": 0,
-        "weight": 0,
-        "description": "",
-        "rating": null
-      },
-      "_id": "dB71e520e3IzQ8eg",
-      "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0,
-        "ge55aFMax5sNd2Ho": 3
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.364",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": "0.4.5",
-        "createdTime": 1784690543079,
-        "modifiedTime": 1784690543079,
-        "lastModifiedBy": "ge55aFMax5sNd2Ho",
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
       }
     },
     "!actors.items!6vxWCIyiUQ7PDA9c.e2297d4fc5463d4d": {

@@ -79,6 +79,7 @@ import { BeltAvailability } from './data/belt-availability.mjs';
 import { ArchetypeFixes } from './data/archetype-fixes.mjs';
 import { VirtualInstructor } from './data/virtual-instructor.mjs';
 import { JohnsonGrades } from './data/johnson-grades.mjs';
+import { JohnsonStubs } from './data/johnson-stubs.mjs';
 import { ContactLevels } from './data/contacts.mjs';
 import { AmbidexterityMigration } from './data/ambidexterity-migration.mjs';
 import { QualityMigration } from './data/quality-migration.mjs';
@@ -1250,6 +1251,21 @@ const MIGRATIONS = [
      * migration touches only an implant the book calls wired whose box is clear. World items, actors and unlinked tokens; idempotent.
      */
     fixItem: item => NeuroImplants.fixItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: "Little Black Book contacts' compound gear stubs are split into real items, initiate records and GM notes (TODO 326)",
+    /**
+     * Rule and table in `JohnsonStubs` (`scripts/data/johnson-stubs.mjs`, pure, tested): the metamagic "gear" becomes the
+     * actor's Initiate Grade and metamagic list, the Security Guard's armour and the Trid Pirate's deck become pack copies,
+     * and the three category lines get a GM note.
+     *
+     * ⚠ **This OVERWRITES and removes, and argues for it:** only a stub still exactly as the old pack shipped it (worn,
+     * stored or edited keeps it), on a contact whose compendiumSource names the pack entry (else an NPC of its exact name),
+     * and a grade or metamagic already set is never overwritten. World actors and unlinked tokens. Idempotent.
+     */
+    fixActorItems: actor => JohnsonStubs.migrate(actor),
   },
 ];
 

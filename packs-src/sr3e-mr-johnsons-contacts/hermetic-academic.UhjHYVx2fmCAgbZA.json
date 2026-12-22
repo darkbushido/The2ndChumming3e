@@ -92,7 +92,7 @@
       "magicType": "",
       "magicTotem": "",
       "magicElement": "",
-      "initiateGrade": 0,
+      "initiateGrade": 2,
       "combatPoolSpent": 0,
       "combatPoolMod": 0,
       "spellPoolSpent": 0,
@@ -152,7 +152,21 @@
         "value": 0
       },
       "professionalRating": 1,
-      "bookPage": "lbb.61"
+      "bookPage": "lbb.61",
+      "metamagic": [
+        {
+          "key": "centering",
+          "grade": 0,
+          "via": "",
+          "area": "special:Incantations"
+        },
+        {
+          "key": "psychometry",
+          "grade": 0,
+          "via": "",
+          "area": ""
+        }
+      ]
     },
     "_id": "UhjHYVx2fmCAgbZA",
     "img": "icons/svg/mystery-man.svg",
@@ -249,7 +263,6 @@
       "prependAdjective": false
     },
     "items": [
-      "uYqO4zTc50l4HIKO",
       "RSFtgBQys310dRD2",
       "vRxYnDPlPMjCTDyS",
       "Y3x8sJ1BWIeV4YXi",
@@ -1067,38 +1080,6 @@
         "rating": null
       },
       "_id": "tvPB4KtxM5YOLTvN",
-      "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0,
-        "ge55aFMax5sNd2Ho": 3
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.364",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": "0.4.5",
-        "createdTime": 1784690543604,
-        "modifiedTime": 1784690543604,
-        "lastModifiedBy": "ge55aFMax5sNd2Ho",
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
-      }
-    },
-    "!actors.items!UhjHYVx2fmCAgbZA.uYqO4zTc50l4HIKO": {
-      "name": "Metamagic [Initiate Grade 2]: Centering (Incantations), Psychometry",
-      "type": "gear",
-      "system": {
-        "quantity": 1,
-        "cost": 0,
-        "weight": 0,
-        "description": "",
-        "rating": null
-      },
-      "_id": "uYqO4zTc50l4HIKO",
       "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
       "effects": [],
       "folder": null,

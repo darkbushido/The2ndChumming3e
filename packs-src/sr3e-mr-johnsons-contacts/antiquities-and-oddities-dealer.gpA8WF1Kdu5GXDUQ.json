@@ -92,7 +92,7 @@
       "magicType": "",
       "magicTotem": "",
       "magicElement": "",
-      "initiateGrade": 0,
+      "initiateGrade": 3,
       "combatPoolSpent": 0,
       "combatPoolMod": 0,
       "spellPoolSpent": 0,
@@ -152,7 +152,27 @@
         "value": 0
       },
       "professionalRating": 4,
-      "bookPage": "lbb.59"
+      "bookPage": "lbb.59",
+      "metamagic": [
+        {
+          "key": "divining",
+          "grade": 0,
+          "via": "",
+          "area": ""
+        },
+        {
+          "key": "masking",
+          "grade": 0,
+          "via": "",
+          "area": ""
+        },
+        {
+          "key": "shielding",
+          "grade": 0,
+          "via": "",
+          "area": ""
+        }
+      ]
     },
     "_id": "gpA8WF1Kdu5GXDUQ",
     "img": "icons/svg/mystery-man.svg",
@@ -250,7 +270,6 @@
     },
     "items": [
       "g0XF63oXnDOSONUC",
-      "MrB14XgBizR48sqb",
       "SHZO5fGtarHePvsf",
       "V859hZXW9aKgLl9C",
       "vBGI43ErX7NKXnXL",
@@ -839,38 +858,6 @@
         "modifiedTime": 1788492295842,
         "lastModifiedBy": "ge55aFMax5sNd2Ho",
         "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-firearms.Item.sr3e-firearm-0088",
-        "duplicateSource": null,
-        "exportSource": null
-      }
-    },
-    "!actors.items!gpA8WF1Kdu5GXDUQ.MrB14XgBizR48sqb": {
-      "name": "Metamagic [Initiate Grade 3]: Divining, Masking, Shielding",
-      "type": "gear",
-      "system": {
-        "quantity": 1,
-        "cost": 0,
-        "weight": 0,
-        "description": "",
-        "rating": null
-      },
-      "_id": "MrB14XgBizR48sqb",
-      "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0,
-        "ge55aFMax5sNd2Ho": 3
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.364",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": "0.4.5",
-        "createdTime": 1784690543541,
-        "modifiedTime": 1784690543541,
-        "lastModifiedBy": "ge55aFMax5sNd2Ho",
-        "compendiumSource": null,
         "duplicateSource": null,
         "exportSource": null
       }

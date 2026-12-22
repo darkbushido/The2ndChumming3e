@@ -5500,11 +5500,11 @@ audited; the tool compares the stat-block row and the Karma Pool line only.
 Stats and skills re-run clean (62/62 skills). Gear/cyberware/spells: 12 contacts corrected (spell Forces,
 Powerball not Powerbolt, the skill "Desert Wars" entered as gear, missing gear, an extra Biomonitor) in
 `packs-src`, the generator and a 0.9.0 migration (`JohnsonGearFixes`; the maintainer: "Full migration").
-Report `audit/johnson-gear-audit.txt`; TESTING §85. Remainders: [#294](#294) (alphaware grade), [#295](TODO.md#295) (`--check` churn).
+Report `audit/johnson-gear-audit.txt`; TESTING §85. Remainders: [#294](#294) (alphaware grade), [#295](#295) (`--check` churn).
 
 <a id="85"></a>
 
-## 86. ✅ The Little Black Book contacts' cyberware does nothing — **DONE 2026-12-02**; the 12 compound stubs left are [#326](TODO.md#326)
+## 86. ✅ The Little Black Book contacts' cyberware does nothing — **DONE 2026-12-02**; the 12 compound stubs left are [#326](#326)
 
 **Found 2026-09-01, going through [#84](#84) record by record.** Every implant a contact owns is
 consolidated into **one item that is a name and an Essence cost**, with every bonus field at
@@ -10903,6 +10903,14 @@ implants regraded with graded Essence and cost, `scripts/data/johnson-grades.mjs
 
 <a id="295"></a>
 
+## 295. ✅ `patch-johnson-stats.mjs --check` churns the checkout's LevelDB — **found 2026-11-08 (TODO 84)** · **DONE 2026-12-22** (5137dadb)
+
+**Group:** 🔧 Tooling & infrastructure · **Systems:** tooling, packs
+
+Even with `--check`, `tools/patch-johnson-stats.mjs` opens `packs/sr3e-mr-johnsons-contacts` directly, which rewrites its
+log and MANIFEST. Read through `tools/lib/pack-copy.mjs` instead (the packs-and-migrations rule) and add it to
+`tests/pack-churn.test.mjs`.
+
 ## 296. ✅ Audit every 3e book's text layer against OCR, base books first — **requested 2026-11-08** · done 2c1a370e
 
 The maintainer asked for this after [#293](#293) found R3R's text layer garbled. Order: Core Rules (SR3), then Magic in the
@@ -11541,6 +11549,30 @@ the maintainer (grilling, 2026-11-30/12-01):
   pre-selected eyes.
 - Everything stays an editable default; nothing is applied.
 - Rules in `scripts/data/` (pure, tested, mutated); a TESTING.md checklist for the canvas look and the dialogs.
+
+## 326. ✅ Split or retype the Little Black Book's 12 compound gear stubs — **found closing #86, 2026-12-02** · **DONE 2026-12-22** (ee275109)
+
+**Group:** 📦 Content gaps · **Systems:** packs, gear
+
+[#86](#86) left these in `sr3e-mr-johnsons-contacts`: one item naming several things. Split the
+real gear into pack items (Goggles, CMT Avatar), and leave category placeholders as plain GM notes.
+
+- Antiquities and Oddities Dealer — `Metamagic [Initiate Grade 3]: Divining, Masking, Shielding`
+- Corporate Security Guard — `Goggles (low-light, thermographic)`; `Light Security Armor [helmeted 7/6, unhelmeted 6/4]`
+- Cult Member — `Cult Regalia (clothes, badges of membership, etc.)`
+- Gunsmith — `Firearms Accessories (scopes, barrels, etc.)`
+- Hermetic Academic — `Metamagic [Initiate Grade 2]: Centering (Incantations), Psychometry`
+- Lorekeeper — `Metamagic [Initiate Grade 2]: Centering (Ancient Languages), Masking`; `Various Magical Scrolls, Tomes and Writings`
+- Trid Pirate — `CMT Avatar (with vidlink display, electronics tools)`
+
+(`Bone Lace, Plastic` and `Spur, Retractable` are single pack names, not lists.) A pack change needs a world
+migration too (`.claude/rules/packs-and-migrations.md`).
+
+**Done:** `JohnsonStubs` (`scripts/data/johnson-stubs.mjs`), used by `tools/split-johnson-stubs.mjs` and a 0.10.0
+migration. Metamagic (nine stubs' list missed the Artificer/Enchanter's and Talislegger's, done the same way) is the
+actor's Initiate Grade and techniques; the Guard's armour is Light Security Armor plus Security Helmet (SR3 p.284); the
+Trid Pirate's line is the CMT Avatar deck and an Electronic Shop (LBB p.42); the three categories are gear with a GM
+note. The Goggles were already one pack item (#86). Psychometry (SotA2063 p.49) is recorded, not offered to learn.
 
 ## 329. ✅ The sample Combat Decker ships with no deck equipped — **found by the e2e visual specs, 2026-12-03** — `7bcff27a`
 

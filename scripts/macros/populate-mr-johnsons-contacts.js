@@ -126,6 +126,11 @@ function armor(name, ballistic, impact, concealability = '', cost = 0) {
   return { name, type: 'armor', system: { ballistic, impact, concealability, cost } };
 }
 
+/** A category the book leaves open: plain gear with a note for the GM (TODO 326). */
+function gmNote(name, page, text) {
+  return { name, type: 'gear', system: { quantity: 1, cost: 0, description: `<p>GM note (Little Black Book p.${page}): ${text}</p>` } };
+}
+
 function ammo(name, cost = 0) {
   return { name, type: 'ammunition', system: { cost } };
 }
@@ -166,6 +171,7 @@ function baseActor(name, page, {
   metatype = 'human', pr = null, karma = null,
   body = 3, quickness = 3, strength = 3, charisma = 3, intelligence = 3, willpower = 3,
   essence = 6, magic = 0, reflex = noBonus(), karmaPool = null,
+  grade = 0, metamagic = [],
 } = {}) {
   return {
     name,
@@ -185,6 +191,9 @@ function baseActor(name, page, {
        * `professionalRating`, added for TODO 83. The citation still carries it as prose so
        * the note stays a faithful transcription of the book's line. */
       professionalRating: pr ?? 0,
+      // Initiate Grade and techniques (MitS; TODO 326) are the actor's own fields, not gear.
+      initiateGrade: grade,
+      metamagic: metamagic.map(([key, area = '']) => ({ key, grade: 0, via: '', area: area && `special:${area}` })),
       notes: cite(page, pr, karma),
       attributes: {
         body: attr(body),
@@ -241,8 +250,9 @@ const CONTACTS = [
       cyberware('Headware Radio [Rating 3]', 0),
       cyberware('Smartlink 2', 0),
       cyberware('Subvocal Microphone', 1.85),
-      gear('Light Security Armor [helmeted 7/6, unhelmeted 6/4]'),
-      armor('Light Security Armor', 7, 6),
+      // "7/6 with helmet, 6/4 without" — the suit and its helmet (SR3 p.284).
+      armor('Light Security Armor', 6, 4),
+      armor('Security Helmet', 1, 2),
       gear('Browning Max-Power'),
       gear('Goggles (low-light, thermographic)'),
       gear('Plastic Restraints'),
@@ -513,7 +523,8 @@ const CONTACTS = [
       cyberware('Datajack', 0.2, 'Standard', 'Headware'),
       cyberware('Headware Memory [150 Mp]', 0.15, 'Standard', 'Headware'),
       cyberware('Headware Telephone', 0),
-      gear('CMT Avatar (with vidlink display, electronics tools)'),
+      gear('CMT Avatar (with vidlink display)'),
+      gear('Electronic Shop'),
       gear('Trideo Camera'),
       gear('Duplication Equipment'),
       gear('Trideo Editing Setup'),
@@ -737,7 +748,7 @@ const CONTACTS = [
       gear('Propaganda Chips'),
       gear('Wrist Phone'),
       gear('Audio Player'),
-      gear('Cult Regalia (clothes, badges of membership, etc.)'),
+      gmNote('Cult Regalia (clothes, badges of membership, etc.)', 46, 'A category, not one item. Choose the clothes and badges that mark this cult.'),
       gear('Pocket Secretary'),
     ],
   },
@@ -1513,7 +1524,7 @@ const CONTACTS = [
       gear('Gunsmith Shop'),
       gear('Various Working and Nonworking Firearms'),
       gear('Cleaning Supplies'),
-      gear('Firearms Accessories (scopes, barrels, etc.)'),
+      gmNote('Firearms Accessories (scopes, barrels, etc.)', 58, 'A category, not one item. Add real accessories from the packs as the job needs them.'),
       gear('NRA Hat'),
     ],
   },
@@ -1553,6 +1564,7 @@ const CONTACTS = [
       metatype: 'elf', pr: 2, karma: 4,
       body: 2, quickness: 5, strength: 2, charisma: 6, intelligence: 6, willpower: 5,
       magic: 8,
+      grade: 2, metamagic: [['centering', 'Ancient Languages'], ['masking']],
     }),
     items: [
       skill('Aura Reading', 4, 'intelligence'),
@@ -1568,7 +1580,6 @@ const CONTACTS = [
       skill('Magic Theory', 6, 'intelligence', 'knowledge'),
       skill('Metaplanes', 4, 'intelligence', 'knowledge'),
       skill('Spell Design', 5, 'intelligence', 'knowledge'),
-      gear('Metamagic [Initiate Grade 2]: Centering (Ancient Languages), Masking'),
       spell('Analyze Magic (F4)'),
       spell('Catalog (F5)'),
       spell('Clairaudience (F5)'),
@@ -1577,7 +1588,7 @@ const CONTACTS = [
       spell('Magic Fingers (F4)'),
       spell('Silence (F3)'),
       spell('Lock (F3)'),   // LBB p.59 — TODO 84
-      gear('Various Magical Scrolls, Tomes and Writings'),
+      gmNote('Various Magical Scrolls, Tomes and Writings', 59, 'A category, not one item. Choose the scrolls and books, and what they are good for.'),
       gear('Hermetic Library/Shamanic Lodge/Hounfour (Rating 8)'),
     ],
   },
@@ -1586,6 +1597,7 @@ const CONTACTS = [
       metatype: 'dwarf', pr: 4, karma: 6,
       body: 3, quickness: 4, strength: 3, charisma: 3, intelligence: 6, willpower: 6,
       magic: 9,
+      grade: 3, metamagic: [['divining'], ['masking'], ['shielding']],
     }),
     items: [
       skill('Athletics', 4, 'body'),
@@ -1605,7 +1617,6 @@ const CONTACTS = [
       skill('Latin', 4, 'lan', 'knowledge'),
       skill('Mythology', 5, 'intelligence', 'knowledge'),
       skill('Parazoology', 4, 'intelligence', 'knowledge'),
-      gear('Metamagic [Initiate Grade 3]: Divining, Masking, Shielding'),
       spell('Analyze Truth (F4)'),
       spell('Antidote (F4)'),
       spell('Calm Pack (F4)'),
@@ -1631,6 +1642,7 @@ const CONTACTS = [
       metatype: 'human', pr: 2, karma: 3,
       body: 4, quickness: 3, strength: 3, charisma: 4, intelligence: 5, willpower: 6,
       magic: 7,
+      grade: 1, metamagic: [['anchoring']],
     }),
     items: [
       skill('Aura Reading', 4, 'intelligence'),
@@ -1646,7 +1658,6 @@ const CONTACTS = [
       skill('Metallurgy', 5, 'intelligence', 'knowledge'),
       skill('Smithing', 6, 'intelligence', 'knowledge'),
       skill('Talismongering', 7, 'intelligence', 'knowledge'),
-      gear('Metamagic [Initiate Grade 1]: Anchoring'),
       spell('Alter Temperature (F6)'),
       spell('Analyze Device (F4)'),
       spell('Animate (F3)'),
@@ -1669,6 +1680,7 @@ const CONTACTS = [
       metatype: 'elf', pr: 2, karma: 4,
       body: 3, quickness: 5, strength: 3, charisma: 5, intelligence: 4, willpower: 4,
       magic: 7,
+      grade: 1, metamagic: [['invoking']],
     }),
     items: [
       skill('Aura Reading', 3, 'intelligence'),
@@ -1688,7 +1700,6 @@ const CONTACTS = [
       skill('Parazoology', 5, 'intelligence', 'knowledge'),
       skill('Smugglers', 4, 'intelligence', 'knowledge'),
       skill('Smuggling Routes', 4, 'intelligence', 'knowledge'),
-      gear('Metamagic [Initiate Grade 1]: Invoking'),
       spell('Clean Water (F4)'),
       spell('Create Food (F3)'),
       spell('Gecko Crawl (F5)'),
@@ -1750,6 +1761,7 @@ const CONTACTS = [
       metatype: 'human', pr: 1, karma: 2,
       body: 3, quickness: 4, strength: 2, charisma: 4, intelligence: 6, willpower: 6,
       magic: 8,
+      grade: 2, metamagic: [['centering', 'Incantations'], ['psychometry']],
     }),
     items: [
       skill('Aura Reading', 4, 'intelligence'),
@@ -1762,7 +1774,6 @@ const CONTACTS = [
       skill('Library Research', 5, 'intelligence', 'knowledge'),
       skill('Magic Esoterica', 5, 'intelligence', 'knowledge'),
       skill('Magic Theory', 6, 'intelligence', 'knowledge'),
-      gear('Metamagic [Initiate Grade 2]: Centering (Incantations), Psychometry'),
       spell('Alter Memory (F4)'),
       spell('Awaken (F3)'),
       spell('Compel Truth (F5)'),
