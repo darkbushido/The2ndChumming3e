@@ -3434,8 +3434,9 @@ function _rearmHost(item, changes) {
 // ⚠ Not for an implant MOVED into or out of a cyberlimb / eye (TODO 276, `SR3EItemMods` marks it `sr3eModMove`): it never
 // left the body, so it is neither a new install nor a removal. Seen live 2026-10-27 (§77g): a smartlink put into an arm
 // was recorded as an Essence hole.
-Hooks.on('createItem', (item, options) => { if (!options?.sr3eModMove) _ratchetEssenceOnInstall(item); });
-Hooks.on('deleteItem', (item, options) => { if (!options?.sr3eModMove) _recordEssenceHoleOnRemoval(item); });
+// Nor for `sr3eDataFix`, a migration correcting what a contact was shipped with (the Trid Pirate, LBB p.42).
+Hooks.on('createItem', (item, options) => { if (!options?.sr3eModMove && !options?.sr3eDataFix) _ratchetEssenceOnInstall(item); });
+Hooks.on('deleteItem', (item, options) => { if (!options?.sr3eModMove && !options?.sr3eDataFix) _recordEssenceHoleOnRemoval(item); });
 Hooks.on('createItem', (item) => _armImplant(item));
 Hooks.on('deleteItem', (item) => _disarmImplant(item));
 Hooks.on('updateItem', (item, changes) => _rearmHost(item, changes));

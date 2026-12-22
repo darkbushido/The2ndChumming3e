@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The Little Black Book contacts' compound gear stubs, split or retyped · TODO 326.
+ * The Little Black Book contacts' compound gear stubs, split or retyped, and their magic fields · TODO 326.
  *
  *   node tools/split-johnson-stubs.mjs           correct packs-src, then run: npm run packs:build
  *   node tools/split-johnson-stubs.mjs --check   exit 1 if anything would change — changes nothing
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { readSourceDir, writeSourceDir } from './lib/pack-source.mjs';
 import { idFor } from './fix-johnson-gear.mjs';
-import { JohnsonStubs, REPLACEMENTS } from '../scripts/data/johnson-stubs.mjs';
+import { JohnsonStubs, REPLACEMENTS, noteHtml } from '../scripts/data/johnson-stubs.mjs';
 import { CONTACTS_PACK } from '../scripts/data/johnson-gear-fixes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', 'packs-src');
@@ -22,8 +22,9 @@ const SRC = join(ROOT, CONTACTS_PACK);
 
 /** A replacement as this contact's own item: the pack entry, its id derived from the contact and name. */
 export function replacement(actor, name, stubSibling, packEntry) {
-  const { pack, id } = REPLACEMENTS[name];
+  const { pack, id, note } = REPLACEMENTS[name];
   const doc = structuredClone(packEntry);
+  if (note) doc.system.description = `${doc.system.description ?? ''}\n${noteHtml(note, note.text)}`;
   delete doc.folder;
   delete doc.flags;
   return {
@@ -65,7 +66,7 @@ export function splitEntries(entries, lookup, log = () => {}) {
     a.items = a.items.filter(id => !p.deletes.includes(id)).concat(adds.map(i => i._id));
     changed++;
     log(`  ${a.name}: ${p.deletes.length} stub(s) replaced, ${adds.length} item(s) added, ${p.updates.length} note(s)`
-      + `${p.actorUpdate ? `, grade ${p.actorUpdate['system.initiateGrade']}` : ''}`);
+      + `${p.actorUpdate ? `, ${JSON.stringify(p.actorUpdate)}` : ''}`);
   }
   return changed;
 }

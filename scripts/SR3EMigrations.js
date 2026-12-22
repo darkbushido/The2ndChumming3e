@@ -1255,15 +1255,17 @@ const MIGRATIONS = [
 
   {
     version: '0.10.0',
-    label: "Little Black Book contacts' compound gear stubs are split into real items, initiate records and GM notes (TODO 326)",
+    label: "Little Black Book contacts: compound gear split into real items, initiate records and GM notes; Trid Pirate cyberware; magic types (TODO 326)",
     /**
      * Rule and table in `JohnsonStubs` (`scripts/data/johnson-stubs.mjs`, pure, tested): the metamagic "gear" becomes the
      * actor's Initiate Grade and metamagic list, the Security Guard's armour and the Trid Pirate's deck become pack copies,
-     * and the three category lines get a GM note.
+     * and the three category lines get a GM note. The Trid Pirate's cyberears become the printed cybereyes and cyberarm
+     * (LBB p.42), and blank Magic Type / tradition / totem fields are filled where the entry says them (pp.39, 54, 61, 66).
      *
      * ⚠ **This OVERWRITES and removes, and argues for it:** only a stub still exactly as the old pack shipped it (worn,
      * stored or edited keeps it), on a contact whose compendiumSource names the pack entry (else an NPC of its exact name),
-     * and a grade or metamagic already set is never overwritten. World actors and unlinked tokens. Idempotent.
+     * and a grade, metamagic or magic field already set is never overwritten. The cyberware swap changes no recorded
+     * Essence and needs one (`sr3eDataFix`). World actors and unlinked tokens. Idempotent.
      */
     fixActorItems: actor => JohnsonStubs.migrate(actor),
   },
@@ -1389,11 +1391,12 @@ export const SR3EMigrations = {
     }
     // `fixActorItems` (TODO 84) renames, deletes AND adds embedded items — returns `{updates, deletes, creates}`
     // or null, possibly async (a create copies an item out of a compendium). Must argue its case at the call site.
+    // `options` goes to the delete and the create: `sr3eDataFix` keeps the Essence hooks out of a data correction.
     if (m.fixActorItems) {
       const p = await m.fixActorItems(actor);
       if (p?.updates?.length) await actor.updateEmbeddedDocuments('Item', p.updates);
-      if (p?.deletes?.length) await actor.deleteEmbeddedDocuments('Item', p.deletes);
-      if (p?.creates?.length) await actor.createEmbeddedDocuments('Item', p.creates);
+      if (p?.deletes?.length) await actor.deleteEmbeddedDocuments('Item', p.deletes, p.options);
+      if (p?.creates?.length) await actor.createEmbeddedDocuments('Item', p.creates, p.options);
       const n = (p?.updates?.length ?? 0) + (p?.deletes?.length ?? 0) + (p?.creates?.length ?? 0);
       if (n) { count += n; console.log(`SR3E | ${m.version}: ${label} — ${n} item change(s)`); }
     }

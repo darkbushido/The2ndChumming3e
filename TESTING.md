@@ -5467,3 +5467,10 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] **Categories:** Cult Regalia, Firearms Accessories and the Lorekeeper's scrolls are still gear, each with a GM note.
 - [ ] **Migration:** with old copies of those contacts in the world (and one unlinked token), run `game.sr3e.SR3EMigrations.force()` as the GM. Each ends as above. A second `force()` changes nothing.
 - [ ] **A GM's edits are left:** on fresh old copies, give a stub a description or a price, wear one of the Guard's suits, or set the Dealer's Initiate Grade to 1; `force()` leaves those as they are.
+
+## 225. 📇 Little Black Book: the Trid Pirate's cyberware and the contacts' Magic Types (TODO 326 follow-up, LBB pp.39, 42, 54, 61, 66; JS, compendium pack and the 0.10.0 world migration; **reload all clients**, no restart; packs rebuilt, so install them with Foundry closed; a world holding old copies of these contacts)
+
+- [ ] **Pack:** the Trid Pirate has "Eyes, Cyber Replacement" and an "Obvious Cyberarm" (its description has a GM note about electronics tools), no cyberears, and Essence 3.
+- [ ] **Magic tab, from the pack:** Parasecurity Expert is a Conjurer; Triad Member Somatic / Adept; Paramed Shaman Shamanic with totem Bear and no type; Hermetic Academic Hermetic with no type.
+- [ ] **Migration:** with old copies in the world (one already split by section 224, one unlinked token), run `game.sr3e.SR3EMigrations.force()` as the GM. The same results; Essence stays 3 and the Essence hole stays 0; no "Essence hole" notification. A second `force()` changes nothing.
+- [ ] **A GM's edits are left:** on fresh old copies, set the Pirate's cyberears to Alphaware, or the Paramed Shaman's totem to Rat; `force()` leaves them.

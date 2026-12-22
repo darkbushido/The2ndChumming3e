@@ -8,7 +8,13 @@
  *  · `metamagic` — the stub is not gear: the actor's `initiateGrade` and `metamagic` list are how this system
  *    records it (MitS techniques; Psychometry is State of the Art 2063 p.49).
  *  · `split`     — real gear, replaced by copies of the system's own pack entries.
+ *                  A contact may have several; each is all or nothing on its own.
  *  · `note`      — a category, not an item: it stays plain `gear` with a short GM note.
+ *  · `magic`     — Magic Type, tradition and totem, only where the printed entry says them. BLANK fields only.
+ *
+ * The Trid Pirate's cyberware (LBB p.42) is Cybereyes, not cyberears, plus a cyberarm. Swapping it changes no
+ * Essence: only a contact with a RECORDED `essence.lost` is touched, and the writes carry `sr3eDataFix`, so
+ * sr3e.js neither deepens that figure nor records an Essence hole.
  *
  * Goggles (low-light, thermographic) is NOT here: TODO 86 already made it the pack's single item (SR3 p.290).
  *
@@ -28,7 +34,15 @@ export const REPLACEMENTS = {
   'Security Helmet':      { pack: 'sr3e-sr3-armor', id: 'sr3e-armor-0241' },
   'CMT Avatar (with vidlink display)': { pack: 'sr3e-sr3-odm-cyberdecks', id: '4395bb98525735fa' },
   'Electronic Shop':      { pack: 'sr3e-sr3-gear', id: '917a5af8359533e6' },
+  'Eyes, Cyber Replacement': { pack: 'sr3e-sr3-cyberware', id: 'sr3e-cyberware-0410' },
+  // `note` is added to the contact's copy: the book's words for this arm, not a separate item.
+  'Obvious Cyberarm':     { pack: 'sr3e-sr3-cyberware', id: 'sr3e-cyberware-0635',
+    note: { page: 'LBB p.42', text: 'The book lists this cyberarm with electronics tools built in.' } },
 };
+
+/** What the old pack shipped on the Trid Pirate where the book prints cybereyes. */
+const PIRATE_EARS = { name: 'Ears Cyber Replacement', type: 'cyberware', essenceCost: 0.3, cost: 4000, capacity: 0.5,
+  availability: '2/24 hours', bookPage: 'sr3.299', text: 'Holds .5 Essence of ear mods free of Essence cost' };
 
 /** The initiate records. `area` is stored as the sheet stores a centering skill ("Centering: …"). */
 const meta = (stub, grade, ...techniques) => ({ stub, grade, techniques });
@@ -39,6 +53,7 @@ export const STUB_FIXES = [
     metamagic: meta('Metamagic [Initiate Grade 3]: Divining, Masking, Shielding', 3,
       { key: 'divining' }, { key: 'masking' }, { key: 'shielding' }) },
   { contact: 'Hermetic Academic', id: 'UhjHYVx2fmCAgbZA', page: 'LBB p.61',
+    magic: { magicTradition: 'Hermetic' },
     metamagic: meta('Metamagic [Initiate Grade 2]: Centering (Incantations), Psychometry', 2,
       centering('Incantations'), { key: 'psychometry' }) },
   { contact: 'Lorekeeper', id: '0ZnsivKcKAAnsgb1', page: 'LBB p.59',
@@ -67,19 +82,29 @@ export const STUB_FIXES = [
       ],
       add: ['Light Security Armor', 'Security Helmet'],
     } },
-  // The book's gear line: "CMT Avatar with vidlink display, electronics shop".
+  // The book's gear line: "CMT Avatar with vidlink display, electronics shop". Its cyberware line: "Cyberarm with
+  // electronics tools, Cybereyes (…)".
   { contact: 'Trid Pirate', id: '6vxWCIyiUQ7PDA9c', page: 'LBB p.42',
-    split: {
+    split: [{
       remove: [{ name: 'CMT Avatar (with vidlink display, electronics tools)', type: 'gear' }],
       add: ['CMT Avatar (with vidlink display)', 'Electronic Shop'],
-    } },
+    }, {
+      essence: true,
+      remove: [PIRATE_EARS],
+      add: ['Eyes, Cyber Replacement', 'Obvious Cyberarm'],
+    }] },
+  { contact: 'Parasecurity Expert', id: 'JaY2wBr97Xu1JdNC', page: 'LBB p.39', magic: { magicType: 'Conjurer' } },
+  { contact: 'Triad Member', id: 'TljlYTW1J7Yzv8yO', page: 'LBB p.54',
+    magic: { magicType: 'Adept', magicTradition: 'Somatic' } },
+  { contact: 'Paramed Shaman', id: 'k7VeWlTwyxBNtoSJ', page: 'LBB p.66',
+    magic: { magicTradition: 'Shamanic', magicTotem: 'Bear' } },
 ];
 
 export const noteHtml = (fix, text) => `<p>GM note (${fix.page.replace('LBB', 'Little Black Book')}): ${text}</p>`;
 
 /** Text the GM or the pack wrote, with the system's own generated notes and the markup taken out. */
 const ownText = html => String(html ?? '')
-  .replace(/<div class="sr3e-(?:gear|vm)-note">[\s\S]*?<\/div>/g, '')
+  .replace(/<div class="sr3e-(?:gear|vm|ware)-note">[\s\S]*?<\/div>/g, '')
   .replace(/<[^>]*>|&nbsp;/g, '').trim();
 
 const blank = v => v === undefined || v === null || v === '';
@@ -102,7 +127,9 @@ export const JohnsonStubs = {
     if (!isStockImage(item.img)) return false;
     if (Object.keys(item.flags?.[SYS] ?? {}).some(k => item.flags[SYS][k])) return false;   // worn, stored…
     if ([...(item.effects ?? [])].length) return false;
-    if (ownText(s.description) || ownText(s.notes) || !zero(s.rating) || !zero(s.weight) || !blank(s.modFor)) return false;
+    if (![want.text ?? '', ''].includes(ownText(s.description)) || ownText(s.notes)) return false;
+    if (!zero(s.rating) || !zero(s.weight) || !blank(s.modFor)) return false;
+    if (item.type === 'cyberware') return JohnsonStubs.stockImplant(s, want);
     if (item.type === 'armor') {
       return ['ballistic', 'impact', 'cost'].every(k => Number(s[k] ?? 0) === want[k])
         && ['availability', 'streetIndex', 'bookPage', 'concealability'].every(k => String(s[k] ?? '') === want[k])
@@ -111,6 +138,37 @@ export const JohnsonStubs = {
     return Number(s.quantity ?? 1) === 1 && zero(s.cost) && zero(s.focusForce)
       && ['category', 'concealability', 'availability', 'legality', 'streetIndex', 'bookPage', 'mount', 'focusKind', 'focusFor']
         .every(k => blank(s[k]));
+  },
+
+  /** An implant's own numbers as shipped: not regraded, worn, stressed, filled or given a bonus. */
+  stockImplant(s, want) {
+    return ['essenceCost', 'cost', 'capacity'].every(k => Number(s[k] ?? 0) === want[k])
+      && ['availability', 'bookPage'].every(k => String(s[k] ?? '') === want[k])
+      && ['', 'Standard'].includes(s.grade ?? '') && !s.essenceSlot && zero(s.stress) && zero(s.integrity)
+      && [...(s.installed ?? [])].length === 0 && [...(s.modifiers ?? [])].length === 0
+      && ['mods', 'improvedSkillName', 'improvedSkillCategory', 'bonusImpact', 'bonusBallistic'].every(k => blank(s[k]))
+      && ['Bod', 'Qui', 'Str', 'Cha', 'Int', 'Wil', 'Rea', 'InitDice'].every(k => zero(s[`bonus${k}`]));
+  },
+
+  /** Is the contact's Essence a recorded figure? Without one it is summed from the implants, which a swap would change. */
+  essenceRecorded(actor) {
+    const lost = actor?.system?.attributes?.essence?.lost;
+    return lost !== undefined && lost !== null;
+  },
+
+  /** Would adding `name` double something there? Any full cyberarm counts for the arm. */
+  has(list, name) {
+    const arm = /(obvious|synthetic) cyberarm/i;
+    return list.some(i => i.name === name || (arm.test(name) && arm.test(i.name)));
+  },
+
+  /** The magic fields to fill, or null. One field the GM set differently leaves them all. */
+  magicUpdate(actor, magic) {
+    const sys = actor?.system ?? {};
+    const fields = Object.entries(magic ?? {});
+    if (fields.some(([k, v]) => !blank(sys[k]) && sys[k] !== v)) return null;
+    const out = Object.fromEntries(fields.filter(([k]) => blank(sys[k])).map(([k, v]) => [`system.${k}`, v]));
+    return Object.keys(out).length ? out : null;
   },
 
   /** Armour worn through the old single-piece field is in use, so it is not removed. */
@@ -176,14 +234,17 @@ export const JohnsonStubs = {
         deletes.push(idOf(stub));
       }
     }
-    if (e.split) {
-      const found = e.split.remove.map(w => list.find(i => idOf(i) !== equipped && JohnsonStubs.untouched(i, w)));
+    for (const split of [e.split ?? []].flat()) {
+      if (split.essence && !JohnsonStubs.essenceRecorded(actor)) continue;
+      const found = split.remove.map(w => list.find(i => idOf(i) !== equipped && JohnsonStubs.untouched(i, w)));
       if (JohnsonStubs.complete(found)) {
         deletes.push(...found.filter(Boolean).map(idOf));
         const kept = list.filter(i => !deletes.includes(idOf(i)));
-        adds.push(...e.split.add.filter(n => !kept.some(i => i.name === n)));
+        adds.push(...split.add.filter(n => !JohnsonStubs.has(kept, n)));
       }
     }
+    const magic = JohnsonStubs.magicUpdate(actor, e.magic);
+    if (magic) actorUpdate = { ...actorUpdate, ...magic };
     if (e.note) {
       const stub = JohnsonStubs.noteStub(list, e.note.name);
       if (stub) updates.push({ _id: idOf(stub), 'system.description': noteHtml(e, e.note.text) });
@@ -193,8 +254,8 @@ export const JohnsonStubs = {
   },
 
   /**
-   * The migration's `fixActorItems` hook: writes the Initiate Grade and metamagic itself (so a stub is never removed
-   * before they are recorded), then returns `{ updates, deletes, creates }` or null. Replacements are copied from the
+   * The migration's `fixActorItems` hook: writes the actor's fields itself (so a stub is never removed before its
+   * Initiate Grade is recorded), then returns `{ updates, deletes, creates, options }` or null. Replacements are copied from the
    * corrected pack contact; if any is missing, that contact's stubs are all left. Idempotent.
    */
   async migrate(actor, fetchPackActor = id => globalThis.game?.packs?.get(`${SYS}.${CONTACTS_PACK}`)?.getDocument(id)) {
@@ -204,8 +265,9 @@ export const JohnsonStubs = {
       ? JohnsonStubs.copies(await fetchPackActor(JohnsonStubs.entryFor(actor).id), p.adds) : [];
     if (!creates) return null;
     if (p.actorUpdate) {
-      await actor.update(p.actorUpdate, { ledgerReason: 'Migration 0.10.0: Little Black Book metamagic (TODO 326)' });
+      await actor.update(p.actorUpdate, { ledgerReason: 'Migration 0.10.0: Little Black Book contact corrections (TODO 326)' });
     }
-    return { updates: p.updates, deletes: p.deletes, creates };
+    // `sr3eDataFix`: a data correction, not surgery — no Essence ratchet and no Essence hole (sr3e.js's item hooks).
+    return { updates: p.updates, deletes: p.deletes, creates, options: { sr3eDataFix: true } };
   },
 };

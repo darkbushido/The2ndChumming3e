@@ -63,5 +63,5 @@ export async function run(t) {
   // Wiring.
   const mig = src('scripts/SR3EMigrations.js');
   t.ok('0.9.0 migration uses JohnsonGearFixes.migrate', /fixActorItems:\s*actor => JohnsonGearFixes\.migrate\(actor\)/.test(mig));
-  t.ok('_apply runs fixActorItems', /!m\.fixActorItems\) return count/.test(mig) && /createEmbeddedDocuments\('Item', p\.creates\)/.test(mig));
+  t.ok('_apply runs fixActorItems', /!m\.fixActorItems\) return count/.test(mig) && /createEmbeddedDocuments\('Item', p\.creates, p\.options\)/.test(mig));
 }

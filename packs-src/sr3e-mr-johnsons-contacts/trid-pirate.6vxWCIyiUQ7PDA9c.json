@@ -268,7 +268,6 @@
       "35616fb1ac5d76af",
       "ede72f153d434e11",
       "66325ad57b868f7f",
-      "e2297d4fc5463d4d",
       "3cfc6c275999a9a5",
       "a76a409cf5f6dc02",
       "d7ecda42399607ee",
@@ -276,7 +275,9 @@
       "c3fd0273b5985733",
       "6568406d4c16905f",
       "1a0cb2665e7913fe",
-      "ce5bb913acf45a0b"
+      "ce5bb913acf45a0b",
+      "eb56d6b23e7fa500",
+      "1ea04be10109fb27"
     ],
     "effects": [],
     "folder": "f9e325c54986605b",
@@ -391,6 +392,47 @@
         "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-odm-cyberdecks.Item.4395bb98525735fa",
         "duplicateSource": null,
         "exportSource": null
+      }
+    },
+    "!actors.items!6vxWCIyiUQ7PDA9c.1ea04be10109fb27": {
+      "_id": "1ea04be10109fb27",
+      "name": "Obvious Cyberarm",
+      "type": "cyberware",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-arm.svg",
+      "system": {
+        "cyberwareCategory": "Cyberlimbs",
+        "essenceCost": 1,
+        "cost": 75000,
+        "availability": "4/4 days",
+        "streetIndex": 1,
+        "legalCode": "Legal",
+        "mods": "",
+        "capacity": 0,
+        "isReplacement": false,
+        "bookPage": "sr3.303",
+        "grade": "Standard",
+        "rating": null,
+        "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A whole replacement arm or leg (or part of one). \"Obvious\" ones are chrome and cheap; \"synthetic\" ones pass for flesh and cost more Essence-equivalent in nuyen. The limb has its own Strength, Quickness and Body and a capacity for built-in gear. <em>(SR3 p.303)</em></p><p><strong>In this system:</strong> Automated: Essence 1 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>\n<p>GM note (Little Black Book p.42): The book lists this cyberarm with electronics tools built in.</p>",
+        "srcgName": "Obv. CyberArm",
+        "neurological": true
+      },
+      "effects": [],
+      "folder": null,
+      "flags": {},
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "_stats": {
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-cyberware.Item.sr3e-cyberware-0635",
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788537621568,
+        "modifiedTime": 1788537621568,
+        "lastModifiedBy": null
       }
     },
     "!actors.items!6vxWCIyiUQ7PDA9c.2bNZ8waFBKCAaUsz": {
@@ -1171,38 +1213,37 @@
         "lastModifiedBy": null
       }
     },
-    "!actors.items!6vxWCIyiUQ7PDA9c.e2297d4fc5463d4d": {
-      "_id": "e2297d4fc5463d4d",
-      "name": "Ears Cyber Replacement",
+    "!actors.items!6vxWCIyiUQ7PDA9c.eb56d6b23e7fa500": {
+      "_id": "eb56d6b23e7fa500",
+      "name": "Eyes, Cyber Replacement",
       "type": "cyberware",
-      "img": "systems/The2ndChumming3e/styles/icons/cyber-ear.svg",
+      "img": "systems/The2ndChumming3e/styles/icons/cyber-eye.svg",
       "system": {
-        "cyberwareCategory": "Earware",
-        "essenceCost": 0.3,
-        "cost": 4000,
+        "cyberwareCategory": "Eyeware",
+        "essenceCost": 0.2,
+        "cost": 5000,
         "availability": "2/24 hours",
         "streetIndex": 0.75,
         "legalCode": "Legal",
         "mods": "",
         "capacity": 0.5,
-        "isReplacement": false,
-        "bookPage": "sr3.299",
+        "isReplacement": true,
+        "bookPage": "sr3.300",
         "grade": "Standard",
         "rating": null,
-        "description": "Holds .5 Essence of ear mods free of Essence cost\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> An implant that changes or protects hearing — filters, amplification, other frequencies, recording. It costs Essence. <em>(SR3 p.299)</em></p><p><strong>In this system:</strong> Automated: Essence 0.3 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); capacity 0.5; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
-        "srcgName": "Ears Cyber Repl",
+        "description": "Holds .5 Essence of eye mods free of Essence cost\n<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> Cybereyes or a module in them. Each mode (low-light, thermographic, magnification, flare compensation) gives the user that vision; the visibility modifiers are the GM's call from what the eyes can see. <em>(SR3 p.300)</em></p><p><strong>In this system:</strong> Automated: Essence 0.2 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); capacity 0.5; Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "neurological": true
       },
       "effects": [],
       "folder": null,
+      "flags": {},
       "sort": 0,
       "ownership": {
         "default": 0,
         "ge55aFMax5sNd2Ho": 3
       },
-      "flags": {},
       "_stats": {
-        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-cyberware.Item.sr3e-cyberware-0397",
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-cyberware.Item.sr3e-cyberware-0410",
         "duplicateSource": null,
         "coreVersion": "14",
         "systemId": "The2ndChumming3e",
