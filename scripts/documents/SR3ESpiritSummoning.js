@@ -284,7 +284,7 @@ export class SR3ESpiritSummoning {
           }
           if (insWarn) insWarn.style.display = SPIRIT_TYPES[typeSel.value]?.category === 'insect' && !InsectSpirits.isInsectTotem(totem) ? '' : 'none';
           const f      = parseInt(forceIn.value) || 0;
-          const held   = Math.min(maxHold, Math.max(0, parseInt(holdIn?.value) || 0));
+          const saved  = Math.min(maxHold, Math.max(0, parseInt(holdIn?.value) || 0));
           const df     = isIns ? InsectSpirits.drainForce(def.insectCaste, f) : f;   // a Mother's Drain is at Force + 50% (MitS p.132)
           const lvl    = SR3ESpiritSummoning._conjuringDrainLevel(df, charisma);
           const isPhys = df > magicBase;
@@ -320,7 +320,7 @@ export class SR3ESpiritSummoning {
           if (cap) { cap.style.display = f > ceil ? '' : 'none'; cap.textContent = `⚠ Force ${f} is above twice Magic (${ceil}) — a spirit that strong cannot be summoned (SR3 p.188). GM's call.`; }
           drainLbl.textContent = `Drain: ${drainName[lvl]} ${isPhys ? 'Physical' : 'Stun'} (TN ${Math.max(2, df)}${df !== f ? `, Force ${f} counted as ${df}` : ''})`;
           if (physWarn) physWarn.style.display = isPhys ? '' : 'none';
-          if (poolSpan) poolSpan.textContent = held > 0 ? `(− ${held} held = ${Math.max(1, conjuringSkill - held)})` : '';
+          if (poolSpan) poolSpan.textContent = saved > 0 ? `(− ${saved} held = ${Math.max(1, conjuringSkill - saved)})` : '';
         };
         forceIn.addEventListener('input', refresh);
         typeSel.addEventListener('change', refresh);
