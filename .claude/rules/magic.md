@@ -2,6 +2,8 @@
 paths:
   - "scripts/documents/SR3ESpiritSummoning.js"
   - "scripts/data/spirit-karma.mjs"
+  - "scripts/data/wu-fa.mjs"
+  - "scripts/data/magic-type-fix.mjs"
   - "scripts/SR3ESpiritKarma.js"
   - "scripts/documents/SR3EWard.js"
   - "scripts/sheets/SR3EWardSheet.js"
@@ -559,3 +561,17 @@ spirit or an ally actor, the card says what the table must now do.
 - **First bonding** (MitS pp.44-45): see `karma-and-economy.md`. ⚠ The anchoring rows keep the 1 × / 3 × ruling (the table prints 2 × / 5 ×).
 - ⚠ **Ruling questions** (built the book-faithful way, flagged): (1) fractional Karma — a Knowledge skill point costs ½, the design total is rounded UP when paid;
   (2) a Force raise of a free spirit changes its `force` flag only — its Attributes and powers are the GM's to raise; (3) radicals reduce a first bonding only with units = Force, as for the Enchanting Test.
+
+## Wu Fa and the generator's traditions (TODO 303 follow-ups, 2026-12-21)
+- **Wu Fa** (MitS p.19) is an aspected Magic Type (`SR3E.magicTypes`, perceives astrally, Hermetic or Shamanic, 35 spell points, 2:1 donor) with a **Stem** (`system.magicStem`: Wood, Fire, Earth, Metal, Water),
+  the way an Elementalist has an element. Rules in `scripts/data/wu-fa.mjs` (`WuFa`): the stem owns one spell category (wood detection, fire combat, earth health, metal manipulation, water illusion) and
+  conjures only that stem's spirit of the element (the book names wood and metal's sylphs; flames, ground and waves are the matching spirits on MitS p.105). A wujen cannot summon or control elementals.
+  ⚠ Warn, never refuse: `rollSpell` warns outside the stem and the Summon Spirit dialog shows an amber line; this system has no spirits of the elements yet, so every spirit it lists warns for a Wu Fa.
+  The Magic tab shows the Stem select for the type and a notes card.
+- **Tradition name** (`system.magicTraditionName`): the Tradition select holds only Hermetic / Shamanic / Somatic, so a named tradition (Aztec Magic, Voodoo …) is kept as text beside it.
+- **Nullsheen mapping** (`nullsheen-map.mjs`): `WuFa` ⇄ Wu Fa with the stem as an extra `stem` key on the tradition object. `TRADITION_BASE` gives each generator tradition its book base: Shamanic —
+  Aboriginal, Aztec (MitS p.24), Egyptian, Gypsy, Hawai'ian, Hindu (MitS p.25), Norse, Rastafarian, Shinto (MitS p.26), Voodoo (MitS p.19); Hermetic — Chaos, Christian (MitS p.24), Islamic (MitS p.25), Qabbalistic (MitS p.26), Elemental Mage (MitS p.17);
+  **left blank because the book gives none:** Black Magic (MitS p.24), Druid Magic (MitS p.25), Witchcraft (MitS p.26) are hermetic or shamanic by practitioner, Wujen use both (MitS p.17), a Psionicist has no tradition (MitS p.27).
+  An exported name goes out only while its base still matches the Tradition select, else Mage / Shaman.
+- **0.10.0 migration** `MagicTypeFix` (`scripts/data/magic-type-fix.mjs`): the old importer's Magic Type `Full` becomes `Full Magician` — the exact value only; characters, NPCs and unlinked tokens; idempotent.
+

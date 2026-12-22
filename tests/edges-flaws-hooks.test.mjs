@@ -126,7 +126,7 @@ export async function run(t) {
     t.ok('the combat flags a combatant with no Initiative yet as the first roll', /rollInitiative\(\{ firstOfCombat: c\.initiative == null \}\)/.test(cb)); }
   { const ac = read('scripts/documents/SR3EActor.js');
     t.ok('a vehicle\'s Initiative from its rigger carries Simsense Vertigo, in the VCR roll and the RCD roll, and shows it in the breakdown (maintainer 2026-12-21)',
-      /vcrReaction\(reactionBase, vcrLevel\) \+ wm - jam \+ vertigo\.value/.test(ac) && /\+ \(rigger\.system\.woundMod \?\? 0\) \+ vertigo\.value/.test(ac) && (ac.match(/EdgesFlaws\.initiativeMod\(EdgesFlaws\.rows\(rigger\.items\)\)/g) ?? []).length === 2 && /\$\{vertPart\}/.test(ac)); }
+      /vcrReaction\(reactionBase, vcrLevel\) \+ wm - jam \+ vertigo\.value/.test(ac) && /\+ \(rigger\.system\.woundMod \?\? 0\) \+ vertigo\.value/.test(ac) && (ac.match(/EdgesFlaws\.initiativeModOf\(rigger\.items\)/g) ?? []).length === 2 && /\$\{vertPart\}/.test(ac)); }
   /* ── Jack Itch and Scorched · TODO 435 — SRComp pp.28-29 ──────────────────────────────────────────── */
   // Fixtures differ between readings: Willpower 4 → +1 at 4 minutes (not at 1), +2 at 8; the cap is +8 and it frenzies THERE; the fade is per (Willpower ÷ 2).
   t.eq('Jack Itch: nothing before Willpower minutes, +1 at Willpower, +2 at twice that', [3, 4, 7, 8, 11].map(m => EdgesFlaws.jackItch({ willpower: 4, jacked: m }).level), [0, 1, 1, 2, 2]);

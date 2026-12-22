@@ -640,6 +640,9 @@ export const EdgesFlaws = {
     return r ? { value: -1, note: 'Simsense Vertigo -1 (SRComp p.25)' } : { value: 0, note: '' };
   },
 
+  /** `initiativeMod` for an actor's items — the one call every Initiative roll makes, so a rigger's vehicle and the chase window carry it too. */
+  initiativeModOf(items) { return EdgesFlaws.initiativeMod(EdgesFlaws.rows(items)); },
+
   /** Combat Paralysis: `{ has }` — he freezes on his first Initiative roll of a combat (SRComp p.22). */
   combatParalysis(rows) { return { has: (rows ?? []).some(x => x.key === 'combat-paralysis') }; },
 

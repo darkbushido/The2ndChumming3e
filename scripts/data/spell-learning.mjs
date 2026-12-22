@@ -21,7 +21,7 @@ export const FORCE_CAP = 6;
 export const SPIRIT_CAP = 6;
 export const SERVICE_CAP = 6;
 export const SPELL_POINTS = { full: 25, aspected: 35, adept: 0 };
-const ASPECTED = ['Conjurer', 'Sorcerer', 'Elementalist', 'Shamanist'];
+const ASPECTED = ['Conjurer', 'Sorcerer', 'Elementalist', 'Shamanist', 'Wu Fa'];
 
 const n = v => Math.max(0, Math.floor(Number(v) || 0));
 const lv = l => String(l ?? '').toUpperCase();

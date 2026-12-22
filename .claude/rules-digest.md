@@ -14,9 +14,9 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` a7e3fbf4b112
-- `initiative-and-vehicles.md` b71e81cbed7e
+- `initiative-and-vehicles.md` a391db7462b7
 - `karma-and-economy.md` 11bb65dcd50d
-- `magic.md` 19606e1b82ea
+- `magic.md` 29ac83b1f219
 - `matrix.md` cc8305b88f42
 - `melee-combat.md` fb22270d2ef4
 - `packs-and-migrations.md` 470e0fd91b3a
@@ -117,6 +117,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Invisibility against every sense (TODO 357)** — SR3 p.195, SR3 p.111, SR3 p.282, MM p.18, MM p.75, MM p.79, SR3 p.123, SR3 p.196 — scripts/data/invisibility.mjs, token-senses.mjs, SR3ESenses.js
 - **Insect spirits and shamans (TODO 312)** — MITS p.127-137, MITS p.136-137, MITS p.128, MITS p.131, MITS p.132, MITS p.129, MITS p.130 — scripts/data/insect-spirits.mjs, scripts/data/insect-hive.mjs, scripts/SR3EInsectHive.js, SR3ESpiritSummoning.js
 - **Good Karma and spirits (TODO 219)** — MITS p.44-45, MITS p.100, MITS p.88, MITS p.104, MITS p.108-115, MITS p.114-118 — scripts/data/spirit-karma.mjs, data/foci-stack.mjs
+- **Wu Fa and the generator's traditions (TODO 303 follow-ups, 2026-12-21)** — MITS p.19, MITS p.105, MITS p.24, MITS p.25, MITS p.26, MITS p.17, MITS p.27 — scripts/data/wu-fa.mjs, nullsheen-map.mjs, scripts/data/magic-type-fix.mjs
 
 ## matrix
 - **Two-track Matrix system** — SR3 p.207, MDF p.11 — scripts/data/hacking-pool.mjs, tests/hacking-pool.test.mjs

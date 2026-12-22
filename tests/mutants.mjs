@@ -51,6 +51,9 @@ const INSECTSPIRITS = { module: '../scripts/data/insect-spirits.mjs', klass: 'In
 const INSECTHIVE = { module: '../scripts/data/insect-hive.mjs', klass: 'InsectHive' };
 const NSEXPORT = { module: '../scripts/data/nullsheen-export.mjs', klass: 'NullsheenExport' };
 const NSMAGIC = { module: '../scripts/data/nullsheen-map.mjs', klass: 'NullsheenMagic' };
+const WUFA = { module: '../scripts/data/wu-fa.mjs', klass: 'WuFa' };
+const MAGICFIX = { module: '../scripts/data/magic-type-fix.mjs', klass: 'MagicTypeFix' };
+const EFLAWS = { module: '../scripts/data/edges-flaws.mjs', klass: 'EdgesFlaws' };
 const NSVEH = { module: '../scripts/data/nullsheen-map.mjs', klass: 'NullsheenVehicles' };
 const NSLOG = { module: '../scripts/data/nullsheen-map.mjs', klass: 'NullsheenLog' };
 const RECSHEET = { module: '../scripts/data/record-sheet.mjs', klass: 'RecordSheet' };
@@ -11368,3 +11371,113 @@ MUTANTS.push(
     impl(actor, o) { return this._orig(actor, { ...o, vehicles: [] }); },
   },
 );
+
+/* 🧙 Wu Fa, the "Full" magic-type migration, the chase Initiative's Simsense Vertigo, and the generator's traditions · TODO 303 follow-ups, 2026-12-21. */
+MUTANTS.push(
+  {
+    id: 'magicfix-overwrites-real-type', suite: 'wu-fa', ...MAGICFIX, method: 'fixActor',
+    was: 'the migration rewrote every set Magic Type to Full Magician, so a GM\'s Adept, Elementalist or Shamanist was lost — only the old importer\'s "Full" is wrong',
+    impl: actor => ((actor?.type === 'character' || actor?.type === 'npc') && actor.system?.magicType && actor.system.magicType !== 'Full Magician' ? { 'system.magicType': 'Full Magician' } : null),
+  },
+  {
+    id: 'magicfix-never-fires', suite: 'wu-fa', ...MAGICFIX, method: 'fixActor',
+    was: 'the migration matched a different old value than the importer wrote, so no world ever changed',
+    impl: actor => ((actor?.type === 'character' || actor?.type === 'npc') && String(actor.system?.magicType ?? '').trim() === 'Full ' ? { 'system.magicType': 'Full Magician' } : null),
+  },
+  {
+    id: 'magicfix-skips-npcs', suite: 'wu-fa', ...MAGICFIX, method: 'fixActor',
+    was: 'the migration fixed player characters only, so imported NPCs stayed "Full"',
+    impl: actor => (actor?.type === 'character' && String(actor.system?.magicType ?? '').trim().toLowerCase() === 'full' ? { 'system.magicType': 'Full Magician' } : null),
+  },
+  {
+    id: 'magicfix-not-registered', suite: 'wu-fa',
+    source: { file: 'scripts/SR3EMigrations.js', to: 'fixActor: actor => MagicTypeFix.fixActor(actor),', from: '' },
+    was: 'the rule was written but the 0.10.0 migration never called it',
+  },
+  {
+    id: 'wufa-any-spell-fine', suite: 'wu-fa', ...WUFA, method: 'spellWarning',
+    was: 'a Wu Fa was never told it was casting outside its stem',
+    impl: () => '',
+  },
+  {
+    id: 'wufa-every-spell-warned', suite: 'wu-fa', ...WUFA, method: 'spellWarning', needsOriginal: '_orig',
+    was: 'a Wu Fa was warned even for its own stem\'s spells',
+    impl(sys, cat) { return WuFa_isWu(sys) ? this._orig(sys, '__other__') : ''; },
+  },
+  {
+    id: 'wufa-stem-category-swapped', suite: 'wu-fa', ...WUFA, method: 'spellWarning', needsOriginal: '_orig',
+    was: 'the stems were matched to the wrong categories (wood to combat, fire to detection)',
+    impl(sys, cat) { const swap = { Detection: 'Combat', Combat: 'Detection' }; return this._orig(sys, swap[cat] ?? cat); },
+  },
+  {
+    id: 'wufa-spirits-never-warned', suite: 'wu-fa', ...WUFA, method: 'spiritWarning',
+    was: 'a Wu Fa could summon any spirit with no word of its stem',
+    impl: () => '',
+  },
+  {
+    id: 'wufa-wrong-spirit-named', suite: 'wu-fa', ...WUFA, method: 'spiritWarning', needsOriginal: '_orig',
+    was: 'a Wu Fa\'s spirit warning blamed everyone, an Elementalist included',
+    impl(sys, cat) { return this._orig({ ...sys, magicType: 'Wu Fa' }, cat) || ''; },
+  },
+  {
+    id: 'ef-initiative-mod-of-ignores-items', suite: 'wu-fa', ...EFLAWS, method: 'initiativeModOf',
+    was: 'the shared Initiative helper read no items, so Simsense Vertigo never reached the chase roll or a vehicle',
+    impl: () => ({ value: 0, note: '' }),
+  },
+  {
+    id: 'chase-init-drops-vertigo', suite: 'wu-fa',
+    source: { file: 'scripts/SR3EVehicleChase.js', to: 'base + vertigo.value + rolls.reduce((s, r) => s + r, 0) - dmgPenalty', from: 'base + rolls.reduce((s, r) => s + r, 0) - dmgPenalty' },
+    was: 'the chase window\'s Initiative roll ignored Simsense Vertigo (the maintainer, 2026-12-21)',
+  },
+  {
+    id: 'chase-init-vertigo-unshown', suite: 'wu-fa',
+    source: { file: 'scripts/SR3EVehicleChase.js', to: '${vcrNote}${vertNote}</span>', from: '${vcrNote}</span>' },
+    was: 'the chase card applied Vertigo but did not say so in the breakdown',
+  },
+  {
+    id: 'wufa-sheet-no-stem-select', suite: 'wu-fa',
+    source: { file: 'scripts/sheets/SR3EActorSheet.js', to: 'name="system.magicStem"', from: 'name="system.magicStemX"' },
+    was: 'the Magic tab had no Stem field, so a Wu Fa could not say which stem it followed',
+  },
+  {
+    id: 'wufa-spell-cast-unwarned', suite: 'wu-fa',
+    source: { file: 'scripts/documents/SR3EItem.js', to: 'if (wuFaSaid) ui.notifications.warn(`${actor.name}: ${wuFaSaid}`);', from: '' },
+    was: 'casting a spell outside a Wu Fa\'s stem raised no warning',
+  },
+  {
+    id: 'nsmagic-wufa-as-elementalist', suite: 'nullsheen-export', ...NSMAGIC, method: 'fromNullsheen', needsOriginal: '_orig',
+    was: 'a Wu Fa came in as an Elementalist with a warning, the old fallback, losing its stem',
+    impl(cj, magic) { const r = this._orig(cj, magic); return r?.magicType === 'Wu Fa' ? { ...r, magicType: 'Elementalist', magicStem: '', warnings: ['Wu Fa has no type here'] } : r; },
+  },
+  {
+    id: 'nsmagic-wufa-stem-dropped', suite: 'nullsheen-export', ...NSMAGIC, method: 'fromNullsheen', needsOriginal: '_orig',
+    was: 'a Wu Fa\'s stem was not read back',
+    impl(cj, magic) { const r = this._orig(cj, magic); return r ? { ...r, magicStem: '' } : r; },
+  },
+  {
+    id: 'nsmagic-wufa-stem-not-exported', suite: 'nullsheen-export', ...NSMAGIC, method: 'toNullsheen', needsOriginal: '_orig',
+    was: 'a Wu Fa\'s stem was not written to the export',
+    impl(sys) { const r = this._orig(sys); if (r.magicalTradition?.stem) { const { stem: _s, ...rest } = r.magicalTradition; return { ...r, magicalTradition: rest }; } return r; },
+  },
+  {
+    id: 'nsmagic-tradition-name-dropped', suite: 'nullsheen-export', ...NSMAGIC, method: 'fromNullsheen', needsOriginal: '_orig',
+    was: 'Aztec Magic, Psionicist and the rest came in as a blank Tradition with no name kept',
+    impl(cj, magic) { const r = this._orig(cj, magic); return r ? { ...r, magicTraditionName: '' } : r; },
+  },
+  {
+    id: 'nsmagic-tradition-name-not-exported', suite: 'nullsheen-export', ...NSMAGIC, method: 'toNullsheen', needsOriginal: '_orig',
+    was: 'a named tradition went out as plain Mage / Shaman, so the name was lost on a round trip',
+    impl(sys) { return this._orig({ ...sys, magicTraditionName: '' }); },
+  },
+  {
+    id: 'nsmagic-tradition-base-guessed', suite: 'nullsheen-export', ...NSMAGIC, method: 'traditionIn',
+    was: 'a tradition the books leave open (Druid, Witchcraft, Wujen, Psionicist) was given a base tradition anyway',
+    impl: name => ({ mage: 'Hermetic', shaman: 'Shamanic', 'druid magic': 'Hermetic', witchcraft: 'Hermetic', wujen: 'Hermetic', psionicist: 'Hermetic' })[String(name ?? '').trim().toLowerCase()] ?? '',
+  },
+  {
+    id: 'nsmagic-tradition-base-unmapped', suite: 'nullsheen-export', ...NSMAGIC, method: 'traditionIn',
+    was: 'the generator\'s other traditions (Aztec Magic, Islamic Magic …) were not mapped to their book base, so the Tradition select stayed blank',
+    impl: name => ({ mage: 'Hermetic', shaman: 'Shamanic' })[String(name ?? '').trim().toLowerCase()] ?? '',
+  },
+);
+function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

@@ -599,6 +599,8 @@ if (_magic) {
   actorData.system.magicTradition = _magic.magicTradition;
   if (_magic.magicTotem)   actorData.system.magicTotem   = _magic.magicTotem;
   if (_magic.magicElement) actorData.system.magicElement = _magic.magicElement;
+  if (_magic.magicStem)    actorData.system.magicStem    = _magic.magicStem;
+  if (_magic.magicTraditionName) actorData.system.magicTraditionName = _magic.magicTraditionName;
 } else if (!game.sr3e.NullsheenMagic) {
   if (cj.magical && (a.Magic ?? 0) > 0) {
     actorData.system.magicTradition = trad;
