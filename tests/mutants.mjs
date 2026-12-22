@@ -11493,6 +11493,21 @@ MUTANTS.push(
     impl: name => ({ mage: 'Hermetic', shaman: 'Shamanic', 'druid magic': 'Hermetic', witchcraft: 'Hermetic', wujen: 'Hermetic', psionicist: 'Hermetic' })[String(name ?? '').trim().toLowerCase()] ?? '',
   },
   {
+    id: 'chase-strip-no-quarry-crash', suite: 'chase-strip', ...CHASESTRIP, method: 'where',
+    was: 'with no quarry a lane has no place, and the chase window crashed on the first vehicle picked',
+    impl: lane => (lane.isQuarry ? 'Quarry' : lane.place?.text),
+  },
+  {
+    id: 'chase-strip-trend-ignores-side', suite: 'chase-strip', ...CHASESTRIP, method: 'trend',
+    was: 'a faster vehicle AHEAD of the quarry read as closing, when it is pulling away',
+    impl: (p, q) => { const r = Math.round(p - q); return { kind: r > 0 ? 'closing' : r < 0 ? 'opening' : 'holding', rate: Math.abs(r) }; },
+  },
+  {
+    id: 'essence-install-ungraded', suite: 'essence', ...ACTOR, method: 'installEssenceCharge',
+    was: 'installing alpha, beta or delta ware recorded the full ungraded Essence cost as lost for good',
+    impl: item => (item?.type === 'cyberware' ? Number(item.system?.essenceCost) || 0 : 0),
+  },
+  {
     id: 'nsmagic-tradition-base-unmapped', suite: 'nullsheen-export', ...NSMAGIC, method: 'traditionIn',
     was: 'the generator\'s other traditions (Aztec Magic, Islamic Magic …) were not mapped to their book base, so the Tradition select stayed blank',
     impl: name => ({ mage: 'Hermetic', shaman: 'Shamanic' })[String(name ?? '').trim().toLowerCase()] ?? '',

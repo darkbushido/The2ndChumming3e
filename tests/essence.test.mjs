@@ -39,6 +39,7 @@
  * Permanence is about removal not refunding automatically — not about overruling the GM.
  */
 import { installGlobals, installGame } from './helpers/foundry.mjs';
+import { readSource } from './helpers/source.mjs';
 installGlobals();
 const { SR3E } = await import('../scripts/config.js');
 installGame({ sr3e: { SR3E } });
@@ -96,6 +97,15 @@ export async function run(t) {
   // Having BOTH ratchet would double-count a GM who is mid-correction.
   t.is('a recorded loss is trusted even when more hardware is fitted than it accounts for',
     ess({ base: 6, lost: 2, installed: 3.25 }), 4);
+
+  // ── What an install records ───────────────────────────────────────────────
+  const chrome = (essenceCost, grade, extra = {}) => ({ type: 'cyberware', system: { essenceCost, grade, ...extra } });
+  t.eq('an install records the GRADED cost (M&M p.45): standard 1, alpha .8, beta .6, delta .5; found live 2026-12-22',
+    ['Standard', 'Alpha', 'Beta', 'Delta'].map(g => SR3EActor.installEssenceCharge(chrome('1', g))), [1, 0.8, 0.6, 0.5]);
+  t.eq('…from the base cost when the stored one is already reduced, and it always matches what is then counted as installed',
+    [SR3EActor.installEssenceCharge(chrome(0.8, 'Alpha', { essenceCostBase: 1 })), SR3EActor.installedEssenceCost([chrome('1', 'Alpha')])], [0.8, 0.8]);
+  t.eq('…nothing for bioware or a free implant', [SR3EActor.installEssenceCharge({ type: 'bioware', system: { essenceCost: 1 } }), SR3EActor.installEssenceCharge(chrome(0, 'Alpha'))], [0, 0]);
+  t.ok('the install hook charges it', /let cost = SR3EActor\.installEssenceCharge\(item\);/.test(readSource('scripts/sr3e.js')));
 
   // ── Migration: actors saved before `lost` existed ─────────────────────────
   // They all carry lost: 0 with chrome fitted. Reading from `installed` alone keeps them

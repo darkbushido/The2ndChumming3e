@@ -11487,6 +11487,14 @@ _prepareCharacter(sys, attr) {
    *
    * Bioware is excluded on purpose: M&M charges it against the Bio Index, not Essence.
    */
+  /**
+   * What installing this implant costs in Essence: its own cost after its grade (M&M p.45). **Pure.** The install hook read the
+   * ungraded `essenceCost` until 2026-12-22, so a 1.0 alphaware implant recorded 1.0 instead of 0.8 for good.
+   */
+  static installEssenceCharge(item) {
+    return item?.type === 'cyberware' ? SR3EActor.gradedEssenceCost(SR3EActor.baseEssenceCost(item), item.system?.grade) : 0;
+  }
+
   static installedEssenceCost(items) {
     let total = 0;
     const graded = i => (i?.type === 'cyberware' ? SR3EActor.gradedEssenceCost(SR3EActor.baseEssenceCost(i), i.system?.grade) : 0);

@@ -3328,8 +3328,8 @@ function _ratchetEssenceOnInstall(item) {
   if (EdgesFlaws.rows(actor.items).some(r => r.key === 'bio-rejection')) {
     ui.notifications?.warn(`${actor.name} has the Bio-Rejection Flaw: cyberware is rejected, and replacement parts must be cloned from their own cells (SRComp p.19).`);
   }
-  let cost = parseFloat(item.system?.essenceCost ?? 0);
-  if (!Number.isFinite(cost) || cost <= 0) return;
+  let cost = SR3EActor.installEssenceCharge(item);   // after the grade (M&M p.45), as installedEssenceCost counts it
+  if (!(cost > 0)) return;
 
   // M&M p.150's Essence Slot (TODO 53): this implant was fitted into the hole an earlier one left, so
   // that hole's Essence comes off its cost. ⚠ Opt-in per implant, and the hole is consumed whole.

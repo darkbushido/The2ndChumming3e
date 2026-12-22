@@ -26,6 +26,11 @@ export async function run(t) {
     ChaseStrip.trend(275, 250), ChaseStrip.trend(240, 250), ChaseStrip.trend(250, 250)],
     [{ kind: 'closing', rate: 25 }, { kind: 'opening', rate: 10 }, { kind: 'holding', rate: 0 }]);
 
+  t.eq('trend AHEAD of the quarry is the other way round, and from alongside any difference opens (found live 2026-12-22)', [
+    ChaseStrip.trend(275, 250, -50), ChaseStrip.trend(240, 250, -50), ChaseStrip.trend(275, 250, 0), ChaseStrip.trend(240, 250, 0), ChaseStrip.trend(250, 250, -50).kind],
+    [{ kind: 'opening', rate: 25 }, { kind: 'closing', rate: 10 }, { kind: 'opening', rate: 25 }, { kind: 'opening', rate: 10 }, 'holding']);
+  t.eq('…and the layout passes the distance through', ChaseStrip.layout([row('Q', { isQuarry: true, speed: 100 }), row('A', { distance: -50, speed: 130 })]).lanes[0].trend, { kind: 'opening', rate: 30 });
+
   t.eq('damage fill: damage over twice Body, clamped 0..1', [ChaseStrip.damageFill(0, 4), ChaseStrip.damageFill(4, 4), ChaseStrip.damageFill(99, 4), ChaseStrip.damageFill(-2, 4)], [0, 0.5, 1, 0]);
 
   // The book's chase (p.142): Rigger X's Mach 6 is the quarry at 250, two cruisers pursue at 275, 300 m and 301 m behind… then 269 m after turn one.
@@ -49,6 +54,8 @@ export async function run(t) {
 
   const none = ChaseStrip.layout([row('B', { distance: 40 }), row('A', { distance: 10 })]);
   t.eq('no quarry: nothing is relative — input order, centred, no gaps and no lead', [none.hasQuarry, none.lanes.map(l => l.id), none.lanes.map(l => l.pos), none.leadId, none.lanes.map(l => l.place)], [false, ['B', 'A'], [0.5, 0.5], null, [null, null]]);
+  t.eq('no quarry: every lane still has a caption (the window crashed on the first vehicle picked, found live 2026-12-22)', none.lanes.map(l => ChaseStrip.where(l)), ['no quarry set', 'no quarry set']);
+  t.eq('…with a quarry the caption is Quarry, or the metres', L.lanes.map(l => ChaseStrip.where(l)), ['Quarry', '120 m behind', '300 m behind']);
   t.eq('rows with no id are skipped, and an empty chase lays out nothing', [ChaseStrip.layout([{ name: 'x' }]).lanes.length, ChaseStrip.layout(undefined).lanes.length], [0, 0]);
 
   const dmg = ChaseStrip.layout([row('Q', { isQuarry: true, damage: 6, body: 4, condition: 'serious', label: 'Serious' })]).lanes[0];
@@ -60,6 +67,7 @@ export async function run(t) {
   t.ok('a typed distance or speed redraws only the strip (no focus-stealing re-render)', /p\.distance = parseInt\(ev\.target\.value\) \|\| 0;\s*this\._refreshStrip\(\);/.test(src) && /store as km\/ct\s*this\._refreshScores\(p\);\s*this\._refreshStrip\(\);/.test(src));
   t.ok('the strip reads the tracker\'s own state — token picture, Acceleration, damage and the damage info — and writes nothing', /prototypeToken\?\.texture\?\.src/.test(src) && /vehicleStat\(v, 'accel'\)/.test(src) && /this\._vehicleDamageInfo\(p\.vehicleActorId\)/.test(src)
     && !/_buildStrip\(\) \{[\s\S]*?(\.update\(|ChatMessage\.create|p\.distance =)[\s\S]*?\n  \}\n\n  \/\*\* Redraw/.test(src));
+  t.ok('the window takes each caption from ChaseStrip.where, never from a place that may be null', /const where = ChaseStrip\.where\(l\);/.test(src) && !/\bl\.place\./.test(src));
   t.ok('names are escaped before they reach the markup', /foundry\.utils\.escapeHTML\(String\(s \?\? ''\)\)/.test(src));
   const css = read('styles/sr3e.css');
   t.ok('the strip is styled through the sheet\'s custom properties, not fixed colours', /\.chase-strip-lead \.chase-strip-name \{ color: var\(--sr-gold\)/.test(css) && !/\.chase-strip[^{]*\{[^}]*#[0-9a-f]{3,6}/i.test(css));

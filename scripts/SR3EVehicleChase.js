@@ -372,7 +372,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
       }
       const tr = l.trend ? ` · ${l.trend.kind}${l.trend.rate ? ` ${l.trend.rate} m/turn` : ''}` : '';
       const band = l.band === 'ram' ? ' · in ramming reach' : '';
-      const where = l.isQuarry ? 'Quarry' : l.place.text;
+      const where = ChaseStrip.where(l);
       const dmg = l.condition === 'none' ? '' : ` · ${esc(l.label)}`;
       return `<div class="chase-strip-lane${l.lead ? ' chase-strip-lead' : ''}${l.isQuarry ? ' chase-strip-quarry' : ''} chase-strip-dmg-${l.condition}" data-pid="${esc(l.id)}">
         <div class="chase-strip-name" title="${esc(l.name)}">${l.lead ? '👑 ' : ''}${esc(l.name)}</div>

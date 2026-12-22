@@ -5273,13 +5273,14 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] **Reload memory:** skip the first-activation prompt, press F5 on that client, and take the next pass: no second prompt this Combat Turn. Decline a "Switch to running?" offer, reload, move again: not asked again. Next round both ask afresh.
 
 ## 203. ⚖ Edges and Flaws — the tab, the compendium, buying off, and what is wired (TODO 432 — SRComp pp.15-31; CC pp.96-97; **full Foundry restart**: a new item type `edgeflaw`, two new packs, `system.edgeFlawMode` on characters; run `npm run packs:build` with Foundry CLOSED (never `packs:install`); reload all clients)
+*Live 2026-12-22 (mcp-api, driven from the console): ticked steps pass. Also seen working: dragging Toughness on, Low and High Pain Tolerance, Will to Live, Sensitive System, buying off as GM, the limits lines; the rest of those steps is still to do.*
 - [ ] Open the **Shadowrun Companion** compendium (Edges & Flaws folder): 103 entries, each with points, its category and a paraphrase ending in an SRComp page. The Cannon Companion pack holds Ambidexterity only. Untick the Companion in Configure Source Books: its pack hides.
-- [ ] A character's sheet has a **⚖ Edges/Flaws** tab. Drag **Toughness** from the pack onto its drop zone: a +3 row appears. Add **Uncouth** from **+ Add an Edge or Flaw…** (filter, pick, value menu): the balance reads *Edges +3 · Flaws -3 · net 0* with no warning. Add **Quick Healer**: an amber warning says they must add up to zero. Switch *Built with* to **Build Points**: the warning changes to the six-point limit. Reload: all of it persisted.
+- [ ] A character's sheet has a **⚖ Edges/Flaws** tab. Drag **Toughness** from the pack onto its drop zone: a +3 row appears. Add **Bad Reputation -3** from **+ Add an Edge or Flaw…** (filter, pick, value menu): the balance reads *Edges +3 · Flaws -3 · net 0* with no warning. Add **Quick Healer**: an amber warning says they must add up to zero. Switch *Built with* to **Build Points**: the warning changes to the six-point limit. Reload: all of it persisted.
 - [ ] Tick **Gained in play** when adding one: it does not change the balance. A **custom** entry (+ Custom...) has no automatic effect.
-- [ ] Add **Focused Concentration** to a mundane character: a warning says it is for Awakened characters only. Add **College Education** and **Illiterate**: a conflict warning. Nothing was refused.
+- [x] Add **Focused Concentration** to a mundane character: a warning says it is for Awakened characters only. Add **College Education** and **Illiterate**: a conflict warning. Nothing was refused.
 - [ ] **Toughness**: a Damage Resistance card for that character shows *Toughness +1 Body die*. **Resistance to Toxins** with a drug's resist button also says so. **Spike Resistance 4** on a rigger: a dump-shock resist shows +2 Willpower.
-- [ ] **Aptitude (Pistols)**: roll Pistols: the card says *Aptitude -1* and the TN is one lower. Roll Rifles: no change. Roll Pistols while defaulting: no change. **Bad Reputation -3**: a Social Skill roll is +3. **Perceptive**: the Perception button's TN is 1 lower.
-- [ ] **Allergy (Mild)** with Active unticked: no change; tick Active: every roll is +1.
+- [x] **Aptitude (Pistols)**: roll Pistols: the card says *Aptitude -1* and the TN is one lower. Roll Rifles: no change. Roll Pistols while defaulting: no change. **Bad Reputation -3**: a Social Skill roll is +3. **Perceptive**: the Perception button's TN is 1 lower.
+- [x] **Allergy (Mild)** with Active unticked: no change; tick Active: every roll is +1.
 - [ ] **Paraplegic**: the Combat Pool shows half (rounded down); wearing a gyro as well still halves only once. **Low Pain Tolerance**: one Light box gives the wound modifier of Moderate (-2). **High Pain Tolerance +4**: two boxes are ignored.
 - [ ] **Will to Live 2**: fill the Physical track and overflow past Body: not dead until overflow is more than Body + 2. **Quick Healer**: the Healing Test TN is 2 lower on the card (never below 2).
 - [ ] **Exceptional Attribute (Body)**: the Body limit on the Karma-spend dialog is one higher. **Infirm -2**: the Physical maximum is two lower. The tab's limits panel says both.
@@ -5351,18 +5352,20 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] The Token HUD **Step 1 m** stops at a wall the same way.
 
 ## 211. 🦾 How full a cyberlimb is, on its row (TODO 256 — M&M pp.36-37, SR3 p.299; JS only, **reload all clients**; a character with a Cyber Hand, an Obvious Cyberarm and Eyes, Cyber Replacement, plus a Smartlink (Cyberlimb) and a Foot Anchor loose)
+*Live 2026-12-22 (mcp-api, driven from the console): installed through SR3EItemMods.install rather than a mouse drag, and a Cyberarm Gyromount (4 ECU) stood in for the Foot Anchor.*
 
-- [ ] The Cyberware tab row of the Cyber Hand reads **0 / 2 ECU** (grey) and a hover tooltip says *Nothing installed*, then *Holds 0 / 2 ECU*.
-- [ ] Drag the Smartlink (Cyberlimb) onto the hand's row: the row reads **🔧1 0.5 / 2 ECU**; the tooltip lists the smartlink under *Installed mods* with the same line.
-- [ ] Drag the Foot Anchor (4 ECU) onto the same hand: a warning appears, it is installed, and the row turns amber **⚠ 4.5 / 2 ECU**, the tooltip adds *over capacity*. Drag the Foot Anchor onto the Obvious Cyberarm instead (it is the same actor, so it MOVES): the hand goes back to 0.5 / 2 and the arm shows 4 / 10; Essence is unchanged by the move.
-- [ ] Eyes, Cyber Replacement with two .2 options reads **.4 / .5 Essence free**; a third turns it amber.
-- [ ] An implant that holds nothing (a Datajack) shows no capacity text.
+- [x] The Cyberware tab row of the Cyber Hand reads **0 / 2 ECU** (grey) and a hover tooltip says *Nothing installed*, then *Holds 0 / 2 ECU*.
+- [x] Drag the Smartlink (Cyberlimb) onto the hand's row: the row reads **🔧1 0.5 / 2 ECU**; the tooltip lists the smartlink under *Installed mods* with the same line.
+- [x] Drag the Foot Anchor (4 ECU) onto the same hand: a warning appears, it is installed, and the row turns amber **⚠ 4.5 / 2 ECU**, the tooltip adds *over capacity*. Drag the Foot Anchor onto the Obvious Cyberarm instead (it is the same actor, so it MOVES): the hand goes back to 0.5 / 2 and the arm shows 4 / 10; Essence is unchanged by the move.
+- [x] Eyes, Cyber Replacement with two .2 options reads **.4 / .5 Essence free**; a third turns it amber.
+- [x] An implant that holds nothing (a Datajack) shows no capacity text.
 
 ## 212. 🎲 Daredevil's point ends with the session (TODO 434 ruling — SRComp p.29; JS only, **reload all clients**; a character with Daredevil and a Karma Pool of 3, GM client)
+*Live 2026-12-22 (mcp-api, driven from the console): all pass.*
 
-- [ ] Use the point and press the GM ✅: the Pool reads 4 and the box is ticked. On the character's sheet press **🍀 Refresh** (or GM tools **Refresh Karma Pools**): the Pool is back to 3, the box is clear, a card says the point ends with the session, and the 📒 Ledger has a **Karma Pool** line "Daredevil's point ends with the session — Karma Pool refreshed".
-- [ ] Press ✅ again, then clear the **Used this session** box by hand: the Pool drops by 1 once (no second drop), with a Ledger line "… \"Used this session\" cleared".
-- [ ] With the box clear (never used) a Refresh changes the Pool by nothing. With the Pool at 0 and the box ticked, a Refresh clears the box and the Pool stays 0.
+- [x] Use the point and press the GM ✅: the Pool reads 4 and the box is ticked. On the character's sheet press **🍀 Refresh** (or GM tools **Refresh Karma Pools**): the Pool is back to 3, the box is clear, a card says the point ends with the session, and the 📒 Ledger has a **Karma Pool** line "Daredevil's point ends with the session — Karma Pool refreshed".
+- [x] Press ✅ again, then clear the **Used this session** box by hand: the Pool drops by 1 once (no second drop), with a Ledger line "… \"Used this session\" cleared".
+- [x] With the box clear (never used) a Refresh changes the Pool by nothing. With the Pool at 0 and the box ticked, a Refresh clears the box and the Pool stays 0.
 
 ## 213. 🧠 Communications implants and cyberweapons carry the neurological tag (maintainer ruling 2026-12-20 — M&M p.8; **full Foundry restart** (packs rebuilt); a world with a character who owns a Commlink, a Radio, a Hand Blade and a Datajack)
 
@@ -5371,10 +5374,11 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] Archetype characters (Street Samurai, The Face) import with their commlinks and blades ticked.
 
 ## 214. ⚡ Simsense Vertigo and Combat Paralysis reach the Initiative roll (TODO 436 — SRComp pp.25, 22; JS only, **reload all clients**; a character with Reaction 5 and 1d6, a second with 3 dice of wired reflexes, in an encounter)
+*Live 2026-12-22 (mcp-api, driven from the console): the -1, the paralysis minimum, No, and not asking twice all pass for a one-die character; three dice and a Shift-click are still to do.*
 
 - [ ] Give the first the **Simsense Vertigo** Flaw, box clear: Initiative is the usual 5 + 1d6. Tick **Active**: the card shows "⚖ Simsense Vertigo -1 (SRComp p.25) → 4 base" and the score is 4 + the die. A Shift-click physical-dice roll shows the same base.
 - [ ] Give the second **Combat Paralysis** and Begin Encounter: a dialog offers the minimum (base + 3, every die a 1). Yes: three 1s, the card says Combat Paralysis took the minimum. No: it rolls normally. Next round it does NOT ask. A combatant added mid-combat is asked on its first roll only.
-- [ ] A character with neither Edge/Flaw rolls exactly as before.
+- [x] A character with neither Edge/Flaw rolls exactly as before.
 
 ## 215. 🧱 A push stopped at a wall offers +2 TN, can't step back (TODO 313 ruling — SR3 p.124; JS only, **reload all clients**; as §210 plus Player2 owning the target)
 
@@ -5402,12 +5406,13 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] Optional: load the file into nullsheen.com (the generator's own import) and confirm it opens. Nullsheen publishes no schema, so this is the only real check of the shape.
 
 ## 218. 🏁 The chase tracker's range-band strip (TODO 358 — SR3 pp.140-142; JS and CSS only, **reload all clients**; a vehicle chase window with three vehicles that have token pictures, one with damage)
+*Live 2026-12-22 (mcp-api, driven from the console): found and fixed: the window crashed on the first vehicle picked with no quarry, and a faster vehicle ahead read as closing.*
 
-- [ ] Open 🚗 Vehicle Chase and add a Mach 6-style car, two cruisers. With **no quarry** ticked the strip says to tick one and shows each vehicle in its own lane, centred, with no lead crown.
-- [ ] Tick **Quarry** on the car: its lane gets a solid gold line and 👑; type 120 in one cruiser's Distance and 300 in the other. The strip redraws as you type (no focus loss): the cruisers sit left of the car in the order 120, 300, with a bar between each cruiser and the car and "120 m behind".
+- [x] Open 🚗 Vehicle Chase and add a Mach 6-style car, two cruisers. With **no quarry** ticked the strip says to tick one and shows each vehicle in its own lane, centred, with no lead crown.
+- [x] Tick **Quarry** on the car: its lane gets a solid gold line and 👑; type 120 in one cruiser's Distance and 300 in the other. The strip redraws as you type (no focus loss): the cruisers sit left of the car in the order 120, 300, with a bar between each cruiser and the car and "120 m behind".
 - [ ] Set the cruisers' speed above the car's: "closing N m/turn"; below: "opening"; equal: "holding". Press **Next Turn**: the distances update and so does the strip.
 - [ ] Type a Distance below the cruiser's Acceleration Rating (e.g. 5 with Acceleration 10): its bar turns red and says "in ramming reach"; equal to the Acceleration it does not.
-- [ ] Type a negative Distance (-50): that vehicle jumps to the front, gets the 👑, and reads "50 m ahead". Put another vehicle at -50 too: "Side by side at the front" and no crown.
+- [x] Type a negative Distance (-50): that vehicle jumps to the front, gets the 👑, and reads "50 m ahead". Put another vehicle at -50 too: "Side by side at the front" and no crown.
 - [ ] Damage a vehicle (Light, then Serious): its token ring turns amber then red, the label shows in its row and the small bar fills.
 - [ ] The strip is above the participant cards, scrolls if there are many vehicles, and nothing in it rolls, posts to chat or changes a distance.
 

@@ -21,6 +21,9 @@ export const ChaseStrip = {
     return { side: 'alongside', metres: 0, text: 'alongside' };
   },
 
+  /** A lane's position caption. With no quarry there is nothing to measure from (`place` is null), so it says that. */
+  where(lane) { return lane?.isQuarry ? 'Quarry' : lane?.place?.text ?? 'no quarry set'; },
+
   /**
    * The ramming reach (SR3 p.142): `alongside` at 0 m; `ram` while the distance is LESS than the vehicle's Acceleration Rating
    * (it can ram on its next action); `open` beyond. A vehicle with no Acceleration has no ram band, only alongside.
@@ -34,9 +37,11 @@ export const ChaseStrip = {
   /** A row's distance from the quarry: the quarry is the reference, so always 0 whatever is typed in its box. */
   distanceOf(r) { return r?.isQuarry ? 0 : Math.round(num(r?.distance)); },
 
-  /** What the speeds do to the gap this turn (metres/turn, the tracker's own unit): `{ kind, rate }`. A pursuer faster than the quarry closes. */
-  trend(pursuerSpeed, quarrySpeed) {
-    const rate = Math.round(num(pursuerSpeed) - num(quarrySpeed));
+  /** What the speeds do to the gap this turn (metres/turn, the tracker's own unit): `{ kind, rate }`. A pursuer faster than the quarry closes;
+   *  a vehicle AHEAD of it (negative distance) closes by being slower, and from alongside any difference opens the gap. */
+  trend(pursuerSpeed, quarrySpeed, distance = 1) {
+    const faster = Math.round(num(pursuerSpeed) - num(quarrySpeed)), d = Math.round(num(distance));
+    const rate = d > 0 ? faster : d < 0 ? -faster : -Math.abs(faster);
     return { kind: rate > 0 ? 'closing' : rate < 0 ? 'opening' : 'holding', rate: Math.abs(rate) };
   },
 
@@ -62,7 +67,7 @@ export const ChaseStrip = {
       distance: hasQuarry ? d(r) : null,
       place: hasQuarry ? ChaseStrip.place(d(r)) : null,
       band: hasQuarry ? (r.isQuarry ? null : ChaseStrip.band(d(r), r.accel)) : null,
-      trend: hasQuarry && !r.isQuarry ? ChaseStrip.trend(r.speed, quarryRow.speed) : null,
+      trend: hasQuarry && !r.isQuarry ? ChaseStrip.trend(r.speed, quarryRow.speed, d(r)) : null,
       speed: num(r.speed), condition: r.condition ?? 'none', label: r.label ?? '',
       damageFill: ChaseStrip.damageFill(r.damage, r.body),
       pos: 0.5, lead: false,
