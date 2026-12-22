@@ -36,14 +36,14 @@ export class SR3EControl {
   static async contest(challenger, spirit) {
     const S = game.sr3e.SR3ESpiritSummoning;
     const force = Number(flag(spirit, 'force')) || 1;
-    const type = flag(spirit, 'spiritType') === 'elemental' ? 'elemental' : 'nature';
+    const type = flag(spirit, 'spiritCategory') === 'element' ? 'element' : flag(spirit, 'spiritType') === 'elemental' ? 'elemental' : 'nature';
     const controller = actorFrom(flag(spirit, 'conjurerRef') ?? flag(spirit, 'conjurerId'));
     if (!controller) {
       ui.notifications.warn(`${spirit.name} has no controller — it is uncontrolled. An uncontrolled elemental is taken by a banishing-style test (SR3 p.189, TODO 421).`);
       return null;
     }
     if (controller.id === challenger.id) { ui.notifications.warn(`${challenger.name} already controls ${spirit.name}.`); return null; }
-    const mayNote = SpiritControl.mayControl(type, challenger.system?.magicTradition);
+    const mayNote = SpiritControl.mayControl(type, challenger.system?.magicTradition, challenger.system, flag(spirit, 'spiritTypeKey') ?? '');
     if (!mayNote.ok) ui.notifications.warn(`${challenger.name}: ${mayNote.why} — rolled anyway.`);
 
     const test = { kind: 'conjuring', spirit: { typeKey: flag(spirit, 'spiritTypeKey') ?? '', label: S.TYPES?.[flag(spirit, 'spiritTypeKey')]?.label ?? spirit.name } };

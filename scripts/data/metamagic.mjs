@@ -293,8 +293,8 @@ export const GreatForm = {
 
   /**
    * What a great form adds, by the kind of spirit (pp.106-107) — stated for the GM to mark on the spirit, never applied.
-   * `category` is the SPIRIT_TYPES category (elemental · nature · blood · insect); `domain` names a nature spirit's domain
-   * (land, sea, sky, man…); `element` marks a spirit of the elements.
+   * `category` is the SPIRIT_TYPES category (elemental · nature · element · blood · insect), where `element` is a spirit of the
+   * elements; `domain` names a nature spirit's domain (land, sea, sky, man…).
    */
   perks({ category = '', force = 1, domain = '' } = {}) {
     const F = nat(force), out = [];
@@ -305,6 +305,10 @@ export const GreatForm = {
       out.push(`engulf can be an area attack, radius ${F} m, and may spare friends`,
         'in physical form, showy effects in line of sight (fire ignites, water bursts pipes, air makes Difficult Ground, earth tremors)',
         'crosses domain lines, counts as ONE bound spirit toward the Charisma limit, and has the storm power and cleansing (its Essence for Sorcery)');
+    }
+    if (cat === 'element') {
+      out.push('crosses domain lines as a great nature spirit does, and counts as one bound spirit toward the Charisma limit',
+        'has the storm power (p.99) and cleansing (as the metamagic, its Essence in place of Sorcery)');
     }
     if (cat === 'nature') {
       out.push('crosses domain lines and does not count toward one spirit per domain; the limit is Charisma bound spirits');

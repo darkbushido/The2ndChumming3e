@@ -40,7 +40,7 @@ export async function run(t) {
   t.ok('a spell with no category is warned too', WuFa.spellWarning(wu('Earth'), '') !== '');
   t.ok('a wu fa summoning a nature spirit or an elemental is warned (MitS p.19: no elementals)', WuFa.spiritWarning(wu('Earth'), 'nature') !== '' && WuFa.spiritWarning(wu('Earth'), 'elemental') !== '');
   t.ok('…naming its stem\'s spirit', /gnomes/.test(WuFa.spiritWarning(wu('Earth'), 'nature')));
-  t.eq('a spirit of the elements raises no warning', WuFa.spiritWarning(wu('Earth'), 'element'), '');
+  t.eq('its own stem\'s spirit of the element raises no warning', WuFa.spiritWarning(wu('Earth'), 'element', 'gnome'), '');
   t.eq('anyone else summons what they like', WuFa.spiritWarning({ magicType: 'Shamanist' }, 'nature'), '');
 
   /* ── The type is registered like the other aspected types ───────────────────────────────── */
@@ -57,7 +57,7 @@ export async function run(t) {
   t.ok('the Magic notes card describes a Wu Fa\'s stem', /Wu Fa' && WuFa\.stemName\(stem\)/.test(sheet));
   t.ok('a spell cast warns for a Wu Fa', /WuFa\.spellWarning\(actor\.system, this\.system\.category\)/.test(read('scripts/documents/SR3EItem.js')) && /ui\.notifications\.warn\(`\$\{actor\.name\}: \$\{wuFaSaid\}`\)/.test(read('scripts/documents/SR3EItem.js')));
   const summ = read('scripts/documents/SR3ESpiritSummoning.js');
-  t.ok('the summoning dialog warns for a Wu Fa and still lets the GM go ahead', /WuFa\.spiritWarning\(conjurer\.system, def\?\.category\)/.test(summ) && /id="sr3e-wufa-warn"/.test(summ));
+  t.ok('the summoning dialog warns for a Wu Fa and still lets the GM go ahead', /WuFa\.spiritWarning\(conjurer\.system, def\?\.category, typeSel\.value\)/.test(summ) && /id="sr3e-wufa-warn"/.test(summ));
   t.ok('the importer reads the stem and the tradition name', /actorData\.system\.magicStem\s+= _magic\.magicStem/.test(read('scripts/macros/import-sr3-character.js')) && /actorData\.system\.magicTraditionName = _magic\.magicTraditionName/.test(read('scripts/macros/import-sr3-character.js')));
 
   /* ── 0.10.0: Magic Type "Full" → "Full Magician" ────────────────────────────────────────── */

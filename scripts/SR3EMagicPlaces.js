@@ -7,6 +7,7 @@
  * too small, for another element or another totem is said, never refused. The GM can place, hide, show or delete a tile by hand
  * (the 🗺 list). A player may not create a Tile, so placing goes through `sr3e.tile.place` on the GM's client.
  */
+import { ElementSpirits } from './data/element-spirits.mjs';
 import * as P from './data/magic-places.mjs';
 import * as MA from './data/magic-circle-art.mjs';
 import { Conjuring } from './data/conjuring-extras.mjs';
@@ -131,7 +132,8 @@ export const SR3EMagicPlaces = {
   /** After a summoning: say where it happened and offer the tile — unless the conjurer already stands in a circle of the right kind. */
   async offerAfterSummon(conjurer, { spiritTypeKey, force, category }) {
     if (!globalThis.canvas?.ready || !canvas.scene) return;
-    const kind = category === 'elemental' ? 'circle' : P.kindForTradition(conjurer.system?.magicTradition);
+    // Wujen work from circles, not lodges (MitS p.18).
+    const kind = category === 'elemental' || ElementSpirits.wuxing(conjurer.system) ? 'circle' : P.kindForTradition(conjurer.system?.magicTradition);
     const element = Conjuring.elementOf(spiritTypeKey) ?? '';
     const here = SR3EMagicPlaces.standingIn(conjurer).filter(p => p.kind === kind && (!element || !p.element || p.element === element));
     if (here.length) return;   // the site is already marked
