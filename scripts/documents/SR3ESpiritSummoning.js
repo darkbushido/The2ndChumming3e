@@ -6,6 +6,7 @@ import { NatureSpirits } from '../data/nature-spirits.mjs';
 import { InsectSpirits } from '../data/insect-spirits.mjs';
 import { InsectHive } from '../data/insect-hive.mjs';
 import { BloodSpirits } from '../data/blood-spirits.mjs';
+import { ElementSpirits } from '../data/element-spirits.mjs';
 import { SpiritDomains } from '../data/spirit-domains.mjs';
 import { WuFa } from '../data/wu-fa.mjs';
 import { SR3EAstralDomains } from '../SR3EAstralDomains.js';
@@ -53,6 +54,20 @@ for (const [key, t] of Object.entries(NatureSpirits.TYPES)) {
   };
 }
 
+// ---- Spirits of the elements (MitS pp.105-106; rules in data/element-spirits.mjs) --------------------------
+for (const [key, t] of Object.entries(ElementSpirits.TYPES)) {
+  SPIRIT_TYPES[key] = {
+    label:    t.label,
+    category: ElementSpirits.CATEGORY,
+    domain:   t.domain,
+    stem:     t.stem,
+    get attack()   { return ElementSpirits.attack(key); },
+    get weakness() { return ElementSpirits.weakness(key); },
+    stats:    (F) => ElementSpirits.stats(key, F),
+    get powers()   { return ElementSpirits.powers(key); },
+  };
+}
+
 // ---- Insect spirits, true-form (MitS p.127-137; rules in data/insect-spirits.mjs) ----------------------------
 for (const e of InsectSpirits.list()) {
   SPIRIT_TYPES[e.key] = {
@@ -87,6 +102,9 @@ export class SR3ESpiritSummoning {
    * @param {string} [defaultSpiritType]  Pre-select this spirit type key.
    */
   static async openSummonDialog(conjurer, defaultSpiritType = 'earth_elemental') {
+    // A Wu Fa is offered their own stem's spirit of the element rather than an elemental they cannot summon (MitS p.19).
+    const stemType = ElementSpirits.typeFor(WuFa.stemOf(conjurer.system));
+    if (stemType && SPIRIT_TYPES[defaultSpiritType]?.category === 'elemental') defaultSpiritType = stemType;
     // A shaman who has named a domain is offered its spirit rather than an elemental (SR3 p.184, TODO 371).
     const domain = conjurer.system?.domain ?? '';
     if (domain && conjurer.system?.magicTradition === 'Shamanic' && SPIRIT_TYPES[defaultSpiritType]?.category === 'elemental') {
@@ -113,6 +131,11 @@ export class SR3ESpiritSummoning {
     const natureOptions = Object.entries(SPIRIT_TYPES)
       .filter(([, v]) => v.category === 'nature')
       .map(([k, v]) => `<option value="${k}" ${k === defaultSpiritType ? 'selected' : ''}>${v.label} — ${v.domain}</option>`)
+      .join('');
+
+    const elementOptions = Object.entries(SPIRIT_TYPES)
+      .filter(([, v]) => v.category === 'element')
+      .map(([k, v]) => `<option value="${k}" ${k === defaultSpiritType ? 'selected' : ''}>${v.label} (${v.stem}) — ${v.domain}</option>`)
       .join('');
 
     // Insect spirits (MitS p.127): offered to the GM and to insect-totem shamans; anyone else is warned, never refused.
@@ -151,6 +174,7 @@ export class SR3ESpiritSummoning {
           <select id="sr3e-spirit-type">
             <optgroup label="── Elementals ──">${elementalOptions}</optgroup>
             <optgroup label="── Nature Spirits ──">${natureOptions}</optgroup>
+            <optgroup label="── Spirits of the Elements ──">${elementOptions}</optgroup>
             ${insectGroup}
             ${bloodGroup}
           </select>
@@ -213,6 +237,8 @@ export class SR3ESpiritSummoning {
           <select id="sr3e-ritual"><option value="done">ran its hours — roll the Conjuring Test now</option>
             <option value="interrupted">was interrupted — it fails by itself (Drain still owed)</option></select></label>
         <div id="sr3e-wufa-warn" style="color:var(--sr-amber,#c90); font-size:0.85em; display:none;"></div>
+        <div id="sr3e-element-note" style="font-size:0.85em; display:none;"></div>
+        <div id="sr3e-element-warn" style="color:var(--sr-amber,#c90); font-size:0.85em; display:none;"></div>
         <div id="sr3e-ceiling-warn" style="color:var(--sr-amber,#c90); font-size:0.85em; display:none;"></div>
         <div style="font-size:0.8em; color:var(--color-text-dark-secondary,#888);">
           GM: totem modifiers &amp; spirit foci dice may be added to either test.
@@ -284,7 +310,7 @@ export class SR3ESpiritSummoning {
           }
           if (insWarn) insWarn.style.display = SPIRIT_TYPES[typeSel.value]?.category === 'insect' && !InsectSpirits.isInsectTotem(totem) ? '' : 'none';
           const f      = parseInt(forceIn.value) || 0;
-          const held   = Math.min(maxHold, Math.max(0, parseInt(holdIn?.value) || 0));
+          const saved  = Math.min(maxHold, Math.max(0, parseInt(holdIn?.value) || 0));
           const df     = isIns ? InsectSpirits.drainForce(def.insectCaste, f) : f;   // a Mother's Drain is at Force + 50% (MitS p.132)
           const lvl    = SR3ESpiritSummoning._conjuringDrainLevel(df, charisma);
           const isPhys = df > magicBase;
@@ -315,12 +341,20 @@ export class SR3ESpiritSummoning {
           if (rrow) rrow.style.display = def?.category === 'elemental' ? 'flex' : 'none';
           // A Wu Fa conjures only its stem's spirits (MitS p.19) — said, never refused.
           const wuEl = el.querySelector('#sr3e-wufa-warn');
-          if (wuEl) { const w = WuFa.spiritWarning(conjurer.system, def?.category); wuEl.textContent = w ? `⚠ ${w}` : ''; wuEl.style.display = w ? '' : 'none'; }
+          if (wuEl) { const w = WuFa.spiritWarning(conjurer.system, def?.category, typeSel.value); wuEl.textContent = w ? `⚠ ${w}` : ''; wuEl.style.display = w ? '' : 'none'; }
+          // Spirits of the elements: what the domain asks, and who the book gives them to (MitS pp.105-106).
+          const isElem = def?.category === 'element';
+          const elNote = el.querySelector('#sr3e-element-note'), elWarn = el.querySelector('#sr3e-element-warn');
+          if (elNote) {
+            elNote.textContent = isElem ? `🌿 Summoned as a nature spirit is (SR3 p.186): no materials or circle. Its domain is ${ElementSpirits.TYPES[typeSel.value].hint}, natural in origin; you need line of sight to it, not to stand in it (MitS p.105).` : '';
+            elNote.style.display = isElem ? '' : 'none';
+          }
+          if (elWarn) { const w = isElem ? ElementSpirits.summonerWarning(conjurer.system) : ''; elWarn.textContent = w ? `⚠ ${w}` : ''; elWarn.style.display = w ? '' : 'none'; }
           const cap = el.querySelector('#sr3e-ceiling-warn');
           if (cap) { cap.style.display = f > ceil ? '' : 'none'; cap.textContent = `⚠ Force ${f} is above twice Magic (${ceil}) — a spirit that strong cannot be summoned (SR3 p.188). GM's call.`; }
           drainLbl.textContent = `Drain: ${drainName[lvl]} ${isPhys ? 'Physical' : 'Stun'} (TN ${Math.max(2, df)}${df !== f ? `, Force ${f} counted as ${df}` : ''})`;
           if (physWarn) physWarn.style.display = isPhys ? '' : 'none';
-          if (poolSpan) poolSpan.textContent = held > 0 ? `(− ${held} held = ${Math.max(1, conjuringSkill - held)})` : '';
+          if (poolSpan) poolSpan.textContent = saved > 0 ? `(− ${saved} held = ${Math.max(1, conjuringSkill - saved)})` : '';
         };
         forceIn.addEventListener('input', refresh);
         typeSel.addEventListener('change', refresh);
@@ -382,7 +416,7 @@ export class SR3ESpiritSummoning {
     const drainLevel      = SR3ESpiritSummoning._conjuringDrainLevel(drainForce, charisma);
 
     // Summon Nature Spirit — Complex, SR3 p.108 (TODO 48). Elementals take hours of ritual, not a phase.
-    if (spiritDef.category === 'nature') game.sr3e.SR3EActionLedger?.charge(conjurer, 'summonSpirit', spiritDef.label);
+    if (spiritDef.category === 'nature' || spiritDef.category === 'element') game.sr3e.SR3EActionLedger?.charge(conjurer, 'summonSpirit', spiritDef.label);
 
     const shift = game.sr3e.SR3EActor.spellTNShift(conjurer);
     await game.sr3e.SR3EMetamagic.rollCentered(conjurer, {
@@ -442,6 +476,7 @@ export class SR3ESpiritSummoning {
         <i>Powers: ${(flesh?.asFlesh ? flesh.powers : spiritDef.powers).join(', ')}.</i>
         ${flesh ? `<hr>${flesh.html}` : ''}
         ${spiritDef.category === 'insect' ? `<hr>${SR3ESpiritSummoning._insectNote(spiritDef, force, flesh)}` : ''}
+        ${spiritDef.category === 'element' ? `<hr>🌿 Its domain is ${spiritDef.domain.toLowerCase()}: it cannot leave it (about ${ElementSpirits.radius(force)} m from where it was summoned, MitS p.105), and you are now in it. It prefers astral space and hates toxic spirits.` : ''}
         ${spiritDef.category === 'blood' ? `<hr>🩸 ${BloodSpirits.costText(force)}<br>${BloodSpirits.upkeepText(force)}` : ''}
       `,
     });
@@ -575,6 +610,7 @@ export class SR3ESpiritSummoning {
       flags: {
         The2ndChumming3e: {
           isSpirit:       true,
+          // A spirit of the elements is a type of nature spirit (MitS p.105): it is called, stood by and dismissed as one.
           spiritType:     spiritDef.category === 'elemental' ? 'elemental' : spiritDef.category === 'insect' ? 'insect' : spiritDef.category === 'blood' ? 'blood' : 'nature',
           ...(isInsect ? {
             insectForm: isFlesh ? 'flesh' : 'true', insectTotem: spiritDef.totem, insectType: spiritDef.insectType, insectCaste: spiritDef.insectCaste, colony: spiritDef.colony,

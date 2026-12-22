@@ -7,6 +7,7 @@
  * fa casts manipulation spells and conjures spirits of the wind (sylphs). The book gives those two examples; the other three
  * spirits are the matching spirit of the element named on MitS p.105 (flames, ground, waves). A wu fa may be a conjurer-style or
  * sorcerer-style wujen too, but the book gives no separate rule — the type here covers both.
+ * The five spirits themselves are `data/element-spirits.mjs` (MitS pp.105-106).
  *
  * ⚠ Warn, never refuse: every check returns a sentence for the GM, or '' when the cast or summoning is within the stem.
  */
@@ -15,11 +16,11 @@ export const TYPE = 'Wu Fa';
 
 /** The five stems in the book's order: the spell category and the spirit of the element each owns. */
 export const STEMS = Object.freeze({
-  Wood:  { category: 'Detection',    spirit: 'manitous (spirits of wood)' },
-  Fire:  { category: 'Combat',       spirit: 'salamanders (spirits of the flames)' },
-  Earth: { category: 'Health',       spirit: 'gnomes (spirits of the ground)' },
-  Metal: { category: 'Manipulation', spirit: 'sylphs (spirits of the winds)' },
-  Water: { category: 'Illusion',     spirit: 'undines (spirits of the waves)' },
+  Wood:  { category: 'Detection',    spirit: 'manitous (spirits of wood)',        type: 'manitou' },
+  Fire:  { category: 'Combat',       spirit: 'salamanders (spirits of the flames)', type: 'salamander' },
+  Earth: { category: 'Health',       spirit: 'gnomes (spirits of the ground)',    type: 'gnome' },
+  Metal: { category: 'Manipulation', spirit: 'sylphs (spirits of the winds)',     type: 'sylph' },
+  Water: { category: 'Illusion',     spirit: 'undines (spirits of the waves)',    type: 'undine' },
 });
 export const STEM_NAMES = Object.freeze(Object.keys(STEMS));
 
@@ -51,15 +52,14 @@ export const WuFa = {
   },
 
   /**
-   * A warning for conjuring the spirit of `category` ('elemental', 'nature', 'element' for a spirit of the elements …), or ''.
-   * A wu fa conjures only the spirit of its stem's element; this system's spirit list has no spirits of the elements yet, so
-   * every other kind warns (an elemental is what a wujen "cannot summon or control", MitS p.19).
+   * A warning for conjuring a spirit of `category` and `typeKey` (the `SPIRIT_TYPES` key), or ''. A wu fa conjures only its
+   * stem's spirit of the element (MitS p.19); every other spirit warns, another stem's and the elementals included.
    */
-  spiritWarning(sys, category) {
+  spiritWarning(sys, category, typeKey = '') {
     if (!WuFa.is(sys)) return '';
     const stem = WuFa.stemOf(sys);
     if (!stem) return 'A Wu Fa follows one wuxing stem and conjures only that stem\'s spirits — set the Stem on the Magic tab (MitS p.19). GM\'s call.';
-    if (str(category) === 'element') return '';
+    if (str(category) === 'element' && str(typeKey) === STEMS[stem].type) return '';
     return `A ${stem} wu fa conjures only ${STEMS[stem].spirit} (MitS p.19, p.105); this spirit is not one. GM's call.`;
   },
 };

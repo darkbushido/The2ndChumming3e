@@ -52,6 +52,8 @@ const INSECTHIVE = { module: '../scripts/data/insect-hive.mjs', klass: 'InsectHi
 const NSEXPORT = { module: '../scripts/data/nullsheen-export.mjs', klass: 'NullsheenExport' };
 const NSMAGIC = { module: '../scripts/data/nullsheen-map.mjs', klass: 'NullsheenMagic' };
 const WUFA = { module: '../scripts/data/wu-fa.mjs', klass: 'WuFa' };
+const GREATFORM = { module: '../scripts/data/metamagic.mjs', klass: 'GreatForm' };
+const ELEMSPIRITS = { module: '../scripts/data/element-spirits.mjs', klass: 'ElementSpirits' };
 const MAGICFIX = { module: '../scripts/data/magic-type-fix.mjs', klass: 'MagicTypeFix' };
 const EFLAWS = { module: '../scripts/data/edges-flaws.mjs', klass: 'EdgesFlaws' };
 const NSVEH = { module: '../scripts/data/nullsheen-map.mjs', klass: 'NullsheenVehicles' };
@@ -6650,7 +6652,6 @@ export const MUTANTS = [
     impl:   function (m, c, ctx) { return this._customOriginal(m, c, ctx) / 8 * 5; },
   },
 
-
   /* ── Gunsmithing in play (TODO 360) ─────────────────────────────────────────────────────────────────── */
   {
     id:     'gunsmith-rc-not-summed',
@@ -6912,7 +6913,6 @@ export const MUTANTS = [
     impl:   doc => (doc?.type === 'melee' && doc.name === 'Spur' ? { 'system.description': `${doc.system?.description ?? ''}<p>again</p>` } : null),
   },
 
-
   {
     id:     'book-correction-overwrites-gm-edit',
     suite:  'book-corrections-092',
@@ -6949,7 +6949,6 @@ export const MUTANTS = [
       return Object.keys(out).length ? out : null;
     },
   },
-
 
   // ── IC damage from the stat blocks (TODO 292, MDF pp.40-44, p.26) ──
   {
@@ -8455,7 +8454,6 @@ export const MUTANTS = [
     was:    'an unbonded focus offered as a spell target, with no bonder to defend it; SR3 p.176',
     impl:   f => !!f && !f.destroyed && f.force > 0,
   },
-
 
   /* ── TODO 420 / 421: ritual resistance and aid; conjuring in time · MitS pp.36-38, SR3 pp.186-187 ─────────────── */
   {
@@ -11435,7 +11433,7 @@ MUTANTS.push(
   {
     id: 'wufa-wrong-spirit-named', suite: 'wu-fa', ...WUFA, method: 'spiritWarning', needsOriginal: '_orig',
     was: 'a Wu Fa\'s spirit warning blamed everyone, an Elementalist included',
-    impl(sys, cat) { return this._orig({ ...sys, magicType: 'Wu Fa' }, cat) || ''; },
+    impl(sys, cat, key) { return this._orig({ ...sys, magicType: 'Wu Fa' }, cat, key) || ''; },
   },
   {
     id: 'ef-initiative-mod-of-ignores-items', suite: 'wu-fa', ...EFLAWS, method: 'initiativeModOf',
@@ -11511,6 +11509,131 @@ MUTANTS.push(
     id: 'nsmagic-tradition-base-unmapped', suite: 'nullsheen-export', ...NSMAGIC, method: 'traditionIn',
     was: 'the generator\'s other traditions (Aztec Magic, Islamic Magic …) were not mapped to their book base, so the Tradition select stayed blank',
     impl: name => ({ mage: 'Hermetic', shaman: 'Shamanic' })[String(name ?? '').trim().toLowerCase()] ?? '',
+  },
+  {
+    id: 'element-manitou-stat-line-wrong', suite: 'element-spirits', ...ELEMSPIRITS, method: 'stats', needsOriginal: '_orig',
+    was: 'the manitou was built with a wrong stat line instead of its printed one (MitS pp.105-106)',
+    impl(key, F) { const s = this._orig(key, F); return key === 'manitou' ? { ...s, body: F, quickness: F, strength: F, reaction: F, initiativePhysical: F + 20 } : s; },
+  },
+  {
+    id: 'element-salamander-stat-line-wrong', suite: 'element-spirits', ...ELEMSPIRITS, method: 'stats', needsOriginal: '_orig',
+    was: 'the salamander was built with a wrong stat line instead of its printed one (MitS pp.105-106)',
+    impl(key, F) { const s = this._orig(key, F); return key === 'salamander' ? { ...s, body: F, quickness: F, strength: F, reaction: F, initiativePhysical: F + 20 } : s; },
+  },
+  {
+    id: 'element-gnome-stat-line-wrong', suite: 'element-spirits', ...ELEMSPIRITS, method: 'stats', needsOriginal: '_orig',
+    was: 'the gnome was built with a wrong stat line instead of its printed one (MitS pp.105-106)',
+    impl(key, F) { const s = this._orig(key, F); return key === 'gnome' ? { ...s, body: F, quickness: F, strength: F, reaction: F, initiativePhysical: F + 20 } : s; },
+  },
+  {
+    id: 'element-sylph-stat-line-wrong', suite: 'element-spirits', ...ELEMSPIRITS, method: 'stats', needsOriginal: '_orig',
+    was: 'the sylph was built with a wrong stat line instead of its printed one (MitS pp.105-106)',
+    impl(key, F) { const s = this._orig(key, F); return key === 'sylph' ? { ...s, body: F, quickness: F, strength: F, reaction: F, initiativePhysical: F + 20 } : s; },
+  },
+  {
+    id: 'element-undine-stat-line-wrong', suite: 'element-spirits', ...ELEMSPIRITS, method: 'stats', needsOriginal: '_orig',
+    was: 'the undine was built with a wrong stat line instead of its printed one (MitS pp.105-106)',
+    impl(key, F) { const s = this._orig(key, F); return key === 'undine' ? { ...s, body: F, quickness: F, strength: F, reaction: F, initiativePhysical: F + 20 } : s; },
+  },
+  {
+    id: 'element-group-not-listed', suite: 'element-spirits', 
+    source: { file: 'scripts/documents/SR3ESpiritSummoning.js', to: '<optgroup label="── Spirits of the Elements ──">${elementOptions}</optgroup>', from: '' },
+    was: 'the Summon Spirit list had no spirits of the elements, so a wujen had nothing to summon',
+  },
+  {
+    id: 'element-wufa-type-not-passed', suite: 'element-spirits', 
+    source: { file: 'scripts/documents/SR3ESpiritSummoning.js', to: 'def?.category, typeSel.value)', from: 'def?.category)' },
+    was: 'the dialog did not say which spirit was picked, so a Wu Fa was warned about their own',
+  },
+  {
+    id: 'element-dialog-held-shadowed', suite: 'element-spirits', 
+    source: { file: 'scripts/documents/SR3ESpiritSummoning.js', to: 'const saved  = Math.min', from: 'const held   = Math.min' },
+    was: 'the hold-back count shadowed the spirits held: the dialog refresh threw and every warning stayed hidden',
+  },
+  {
+    id: 'element-summon-not-charged', suite: 'element-spirits', 
+    source: { file: 'scripts/documents/SR3ESpiritSummoning.js', to: " || spiritDef.category === 'element') game.sr3e.SR3EActionLedger", from: ') game.sr3e.SR3EActionLedger' },
+    was: 'summoning a spirit of the elements cost no action',
+  },
+  {
+    id: 'element-control-read-as-nature', suite: 'element-spirits', 
+    source: { file: 'scripts/SR3EControl.js', to: "flag(spirit, 'spiritCategory') === 'element' ? 'element'", from: "flag(spirit, 'spiritCategory') === '' ? 'element'" },
+    was: 'the control contest took a spirit of the elements for a shaman-only nature spirit',
+  },
+  {
+    id: 'element-wujen-offered-lodge', suite: 'element-spirits', 
+    source: { file: 'scripts/SR3EMagicPlaces.js', to: " || ElementSpirits.wuxing(conjurer.system) ? 'circle'", from: " ? 'circle'" },
+    was: 'a Shamanic-base wujen was offered a lodge; they use circles (MitS p.18)',
+  },
+  {
+    id: 'element-anyone-may-conjure', suite: 'element-spirits', ...ELEMSPIRITS, method: 'canConjure',
+    was: 'any magician could summon and control spirits of the elements with no word',
+    impl: () => true,
+  },
+  {
+    id: 'element-summoner-never-warned', suite: 'element-spirits', ...ELEMSPIRITS, method: 'summonerWarning',
+    was: 'a hermetic mage was never told the book does not give them these spirits',
+    impl: () => '',
+  },
+  {
+    id: 'element-radius-wrong', suite: 'element-spirits', ...ELEMSPIRITS, method: 'radius',
+    was: 'the domain radius was not Force x 10 m',
+    impl: f => f,
+  },
+  {
+    id: 'element-wrong-stem-type', suite: 'element-spirits', ...ELEMSPIRITS, method: 'typeFor',
+    was: 'every Wu Fa was offered a manitou, whatever the stem',
+    impl: () => 'manitou',
+  },
+  {
+    id: 'element-wufa-category-only', suite: 'element-spirits', ...WUFA, method: 'spiritWarning', needsOriginal: '_orig',
+    was: 'any spirit of the elements passed for a Wu Fa, another stem\'s included',
+    impl(sys, cat, key) { return cat === 'element' ? '' : this._orig(sys, cat, key); },
+  },
+  {
+    id: 'element-control-anyone', suite: 'element-spirits', ...SCONTROL, method: 'mayControl', needsOriginal: '_orig',
+    was: 'a mage was not told only a summoner of them may control a spirit of the elements',
+    impl(type, trad, sys, key) { return type === 'element' ? { ok: true, why: '' } : this._orig(type, trad, sys, key); },
+  },
+  {
+    id: 'element-no-domain', suite: 'element-spirits', ...DOMAINS, method: 'domainOf', needsOriginal: '_orig',
+    was: 'spirits of the elements had no domain',
+    impl(key) { return ['manitou','salamander','gnome','sylph','undine'].includes(key) ? null : this._orig(key); },
+  },
+  {
+    id: 'element-outlives-sunrise', suite: 'element-spirits', ...DOMAINS, method: 'vanishesAtSunrise',
+    was: 'a spirit of the elements stayed past sunrise, unlike the nature spirits it is one of',
+    impl: c => c === 'nature',
+  },
+  {
+    id: 'element-leaving-domain-unsaid', suite: 'element-spirits', ...DOMAINS, method: 'summonWarnings', needsOriginal: '_orig',
+    was: 'nothing said that summoning another spirit leaves a spirit of the elements\' domain',
+    impl(o) { return this._orig({ ...o, held: (o.held ?? []).filter(s => !['manitou','salamander','gnome','sylph','undine'].includes(s.typeKey)) }); },
+  },
+  {
+    id: 'element-great-form-unstated', suite: 'element-spirits', ...GREATFORM, method: 'perks', needsOriginal: '_orig',
+    was: 'a great spirit of the elements was offered none of its powers (MitS p.107)',
+    impl(o) { return this._orig(o?.category === 'element' ? { ...o, category: '' } : o); },
+  },
+  {
+    id: 'element-attack-stun-lost', suite: 'element-spirits', ...ELEMSPIRITS, method: 'attack', needsOriginal: '_orig',
+    was: 'the sylph and undine did Physical damage instead of Stun',
+    impl(key) { return this._orig(key).replace(' Stun', ''); },
+  },
+  {
+    id: 'element-gnome-reach-lost', suite: 'element-spirits', ...ELEMSPIRITS, method: 'attack', needsOriginal: '_orig',
+    was: 'the gnome lost its +1 Reach',
+    impl(key) { return this._orig(key).replace(', +1 Reach', ''); },
+  },
+  {
+    id: 'element-weakness-unlisted', suite: 'element-spirits', ...ELEMSPIRITS, method: 'weakness', needsOriginal: '_orig',
+    was: 'a spirit of the elements did not list its Vulnerability',
+    impl() { return null; },
+  },
+  {
+    id: 'element-manitou-engulf-footnote-lost', suite: 'element-spirits', ...ELEMSPIRITS, method: 'powers', needsOriginal: '_orig',
+    was: 'the manitou lost the printed (Force)S Stun of its Engulf',
+    impl(key) { return this._orig(key).map(p => p.startsWith('Engulf') ? 'Engulf' : p); },
   },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

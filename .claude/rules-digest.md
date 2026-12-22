@@ -16,7 +16,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `essence-and-cyberware.md` a7e3fbf4b112
 - `initiative-and-vehicles.md` a391db7462b7
 - `karma-and-economy.md` 11bb65dcd50d
-- `magic.md` 29ac83b1f219
+- `magic.md` b28d31f918d7
 - `matrix.md` cc8305b88f42
 - `melee-combat.md` fb22270d2ef4
 - `packs-and-migrations.md` 470e0fd91b3a
@@ -107,7 +107,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **The hooks of TODO 434 — what each one does (all warn and offer; nothing is applied unasked)** — SR3 p.109, COMP p.28-29, COMP p.25, COMP p.22, COMP p.29 — scripts/data/nullsheen-edges.mjs
 
 ## magic
-- **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.166-167, SR3 p.174, MITS p.83, SR3 p.174-175, SR3 p.176, SR3 p.172-174, SR3 p.184, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/astral-barrier.mjs, tests/astral-barrier.test.mjs, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/day-night.mjs, tests/day-night.test.mjs, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs
+- **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.166-167, SR3 p.174, MITS p.83, SR3 p.174-175, SR3 p.176, SR3 p.172-174, SR3 p.184, MITS p.105, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/astral-barrier.mjs, tests/astral-barrier.test.mjs, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/day-night.mjs, tests/day-night.test.mjs, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs
 - **Sustained spells** — SR3 p.178, SR3 p.180, SR3 p.183, SR3 p.125, SR3 p.194, SR3 p.97, SR3 p.187, SR3 p.246, MITS p.48, SR3 p.54-60 — scripts/data/sustaining.mjs, data/sustaining.mjs, SR3ESpellLearning.js, data/totem-spell-dice.mjs
 - **Spell Pool** — SR3 p.43
 - **Spellcasting flow** — SR3 p.178, SR3 p.181, SR3 p.150, SR3 p.182, SR3 p.192, SR3 p.191, SR3 p.183, SR3 p.180-181, SR3 p.160, SR3 p.196, MITS p.56, SR3 p.197, SR3 p.182-183, SR3 p.149, ? p.176, MITS p.83, ? p.174, SR3 p.176, MM p.109, MITS p.31, SR3 p.163, MITS p.30, MITS p.93, SR3 p.149-150 — scripts/data/spell-pool-cap.mjs, scripts/data/spell-target.mjs, scripts/data/spell-limits.mjs, scripts/data/clout.mjs, scripts/data/fling.mjs, tests/fling.test.mjs, scripts/data/vehicle-spell.mjs, tests/spell-gaps.test.mjs, scripts/data/astral-object.mjs, scripts/data/magic-loss.mjs, sr3e.js, scripts/data/multi-cast.mjs, scripts/data/spell-defense.mjs, tests/spell-defense.test.mjs
@@ -117,7 +117,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Invisibility against every sense (TODO 357)** — SR3 p.195, SR3 p.111, SR3 p.282, MM p.18, MM p.75, MM p.79, SR3 p.123, SR3 p.196 — scripts/data/invisibility.mjs, token-senses.mjs, SR3ESenses.js
 - **Insect spirits and shamans (TODO 312)** — MITS p.127-137, MITS p.136-137, MITS p.128, MITS p.131, MITS p.132, MITS p.129, MITS p.130 — scripts/data/insect-spirits.mjs, scripts/data/insect-hive.mjs, scripts/SR3EInsectHive.js, SR3ESpiritSummoning.js
 - **Good Karma and spirits (TODO 219)** — MITS p.44-45, MITS p.100, MITS p.88, MITS p.104, MITS p.108-115, MITS p.114-118 — scripts/data/spirit-karma.mjs, data/foci-stack.mjs
-- **Wu Fa and the generator's traditions (TODO 303 follow-ups, 2026-12-21)** — MITS p.19, MITS p.105, MITS p.24, MITS p.25, MITS p.26, MITS p.17, MITS p.27 — scripts/data/wu-fa.mjs, nullsheen-map.mjs, scripts/data/magic-type-fix.mjs
+- **Wu Fa and the generator's traditions (TODO 303 follow-ups, 2026-12-21)** — MITS p.19, MITS p.105, MITS p.18, MITS p.105-106, SR3 p.186, MITS p.16, MITS p.107, MITS p.24, MITS p.25, MITS p.26, MITS p.17, MITS p.27 — scripts/data/wu-fa.mjs, scripts/data/element-spirits.mjs, tests/element-spirits.test.mjs, nullsheen-map.mjs, scripts/data/magic-type-fix.mjs
 
 ## matrix
 - **Two-track Matrix system** — SR3 p.207, MDF p.11 — scripts/data/hacking-pool.mjs, tests/hacking-pool.test.mjs

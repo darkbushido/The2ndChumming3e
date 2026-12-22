@@ -13,6 +13,9 @@
  * changes and the card says the book is silent — the GM decides, and can run another contest.
  */
 
+import { ElementSpirits } from './element-spirits.mjs';
+import { WuFa } from './wu-fa.mjs';
+
 const int = v => Math.trunc(Number(v) || 0);
 
 export const SpiritControl = {
@@ -28,7 +31,13 @@ export const SpiritControl = {
   },
 
   /** "Only a shaman can try to control a nature spirit; only a mage can try to control an elemental." Said, never refused. */
-  mayControl(spiritType, tradition) {
+  mayControl(spiritType, tradition, sys = null, typeKey = '') {
+    // "Only a magician who can summon spirits of the elements can attempt to control one" (MitS p.105); a wu fa only their stem's.
+    if (spiritType === 'element') {
+      if (!ElementSpirits.canConjure(sys)) return { ok: false, why: 'only a magician who can summon spirits of the elements can try to control one (MitS p.105)' };
+      const stem = WuFa.spiritWarning(sys, 'element', typeKey);
+      return stem ? { ok: false, why: stem } : { ok: true, why: '' };
+    }
     const t = String(tradition ?? '').toLowerCase();
     if (!t) return { ok: true, why: '' };
     const shaman = /shaman/.test(t), mage = /mage|hermetic/.test(t);

@@ -3,6 +3,8 @@ paths:
   - "scripts/documents/SR3ESpiritSummoning.js"
   - "scripts/data/spirit-karma.mjs"
   - "scripts/data/wu-fa.mjs"
+  - "scripts/data/element-spirits.mjs"
+  - "tests/element-spirits.test.mjs"
   - "scripts/data/magic-type-fix.mjs"
   - "scripts/SR3ESpiritKarma.js"
   - "scripts/documents/SR3EWard.js"
@@ -102,7 +104,7 @@ sunrise or sunset, the 🌅 list of nature spirits. ⚠ Offer, never apply: one 
 `system.domain` (Magic tab) picks the summon dialog's default and drives its warnings (wrong domain, second spirit of a
 domain, conjuring while projecting — warned, never refused). Changing it posts a card with **Cancel remaining
 services** (sets 0, keeps the spirit: a service already asked for is finished — the maintainer). Sunrise and sunset:
-GM tool 🌅 lists nature spirits only and removes the ticked ones. Great form (MitS p.107) is not modelled.
+GM tool 🌅 lists nature spirits and spirits of the elements (MitS p.105) and removes the ticked ones. Great form (MitS p.107) is not modelled.
 `tests/astral-domains.test.mjs`.
 
 ### Sustained spells  · *SR3 p.178, p.180, p.183*
@@ -565,9 +567,16 @@ spirit or an ally actor, the card says what the table must now do.
 ## Wu Fa and the generator's traditions (TODO 303 follow-ups, 2026-12-21)
 - **Wu Fa** (MitS p.19) is an aspected Magic Type (`SR3E.magicTypes`, perceives astrally, Hermetic or Shamanic, 35 spell points, 2:1 donor) with a **Stem** (`system.magicStem`: Wood, Fire, Earth, Metal, Water),
   the way an Elementalist has an element. Rules in `scripts/data/wu-fa.mjs` (`WuFa`): the stem owns one spell category (wood detection, fire combat, earth health, metal manipulation, water illusion) and
-  conjures only that stem's spirit of the element (the book names wood and metal's sylphs; flames, ground and waves are the matching spirits on MitS p.105). A wujen cannot summon or control elementals.
-  ⚠ Warn, never refuse: `rollSpell` warns outside the stem and the Summon Spirit dialog shows an amber line; this system has no spirits of the elements yet, so every spirit it lists warns for a Wu Fa.
+  conjures only that stem's spirit of the elements (MitS p.19: wood manitou, metal sylph; fire salamander, earth gnome, water undine by MitS p.105). A wujen cannot summon or control elementals (MitS p.18).
+  ⚠ Warn, never refuse: `rollSpell` warns outside the stem and the Summon Spirit dialog shows an amber line for any spirit but the stem's own (compared by type key, not category).
   The Magic tab shows the Stem select for the type and a notes card.
+- **Spirits of the elements** (MitS pp.105-106; `scripts/data/element-spirits.mjs` `ElementSpirits`, `tests/element-spirits.test.mjs`): `SPIRIT_TYPES` category `element`, their own group in Summon Spirit. Stat lines, attack,
+  powers (the manitou's Engulf is (Force)S Stun), weakness (none for the manitou) and domains as printed; astral Initiative F + 20. Summoned as nature spirits are (SR3 p.186): no materials, ritual or circle, a Complex Action, services = successes.
+  - A created spirit has flag `spiritType: 'nature'` (called / stood by / serviced / never counted against Charisma as a bound elemental) and `spiritCategory: 'element'` (its icon, its control rule); it departs at sunrise and sunset.
+  - **Domains** (`SpiritDomains`): Wood, Flames, Ground, Winds, Waves, natural in origin, radius Force x 10 m (stated, not measured). Line of sight is enough to summon (no wrong-domain warning); one per domain; summoning one leaves other domains and summoning any other spirit leaves its domain (warned).
+  - **Who** (`canConjure` / `summonerWarning`, MitS pp.16, 19, 105): wuxing followers, Path of the Bard and Righ (by tradition name), shamans who learned one type (noted); others are warned. Control (`SpiritControl.mayControl`) needs the same, a Wu Fa only their stem's; banishing is the standard rule; an uncontrolled one vanishes.
+  - **Great form** (MitS p.107): `GreatForm.perks` states cross-domain, one bound spirit toward Charisma, storm and cleansing. Wujen are offered a circle, not a lodge, to mark the site (MitS p.18).
+  - Not modelled: a shaman's one learned type and the loss of spirits of man; a wujen's other limits (no spirits of land, sky or waters); portraits (they use the `spirit-element` icon).
 - **Tradition name** (`system.magicTraditionName`): the Tradition select holds only Hermetic / Shamanic / Somatic, so a named tradition (Aztec Magic, Voodoo …) is kept as text beside it.
 - **Nullsheen mapping** (`nullsheen-map.mjs`): `WuFa` ⇄ Wu Fa with the stem as an extra `stem` key on the tradition object. `TRADITION_BASE` gives each generator tradition its book base: Shamanic —
   Aboriginal, Aztec (MitS p.24), Egyptian, Gypsy, Hawai'ian, Hindu (MitS p.25), Norse, Rastafarian, Shinto (MitS p.26), Voodoo (MitS p.19); Hermetic — Chaos, Christian (MitS p.24), Islamic (MitS p.25), Qabbalistic (MitS p.26), Elemental Mage (MitS p.17);

@@ -253,6 +253,12 @@ ${[38, 64, 90].map((x, i) => `<rect x="${x - 6}" y="${58 - (i % 2) * 12}" width=
 <path d="M22 46 Q24 20 52 16 Q54 42 22 46 Z"/>
 <path d="M76 28 Q100 20 108 44 Q84 54 76 28 Z" ${lit(NEON.medical)}/>
 <path d="M62 112 V60 M62 84 Q40 80 30 58 Q54 56 62 76" ${line(NEON.medical, 3)}/>`],
+  // A spirit of the elements (MitS p.105): the five wuxing stems around a core.
+  'spirit-element': [NEON.magic, `
+<circle cx="64" cy="64" r="20"/>
+${[0, 72, 144, 216, 288].map(a => `<circle cx="${Math.round(64 + 40 * Math.sin(a * Math.PI / 180))}" cy="${Math.round(64 - 40 * Math.cos(a * Math.PI / 180))}" r="11"/>`).join('')}
+<circle cx="64" cy="64" r="9" ${lit(NEON.magic)}/>
+<path d="M64 24 L87.5 96.4 L26 51.6 H102 L40.5 96.4 Z" ${line(NEON.magic, 3)}/>`],
   'spirit-insect': [NEON.boom, `
 <ellipse cx="64" cy="80" rx="18" ry="28"/>
 <circle cx="64" cy="44" r="12"/>
