@@ -10,6 +10,7 @@ import { readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFil
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { copyPacks } from '../tools/lib/pack-copy.mjs';
+import { readSource } from './helpers/source.mjs';
 
 export const name = 'pack-churn';
 
@@ -44,7 +45,7 @@ export async function run(t) {
    * here until it is removed from the list. */
   const KNOWN_OFFENDERS = new Set([
     'fix-johnson-reflex.mjs', 'folder-johnson-contacts.mjs', 'patch-enhanced-articulation.mjs',
-    'patch-johnson-contacts.mjs', 'patch-johnson-stats.mjs', 'patch-pack-bonuses.mjs',
+    'patch-johnson-contacts.mjs', 'patch-pack-bonuses.mjs',
     'rename-cyberware.mjs',
   ]);
   const toolsDir = new URL('../tools/', import.meta.url);
@@ -55,6 +56,12 @@ export async function run(t) {
     if (KNOWN_OFFENDERS.has(f)) t.ok(`tools/${f} is still a known offender (remove it from the list once fixed)`, !copies);
     else t.ok(`tools/${f} --check opens packs through copyPacks, not the checkout's own`, copies);
   }
+
+  /* patch-johnson-stats (TODO 295): its --check opens a copy of the one pack, and removes it afterwards. */
+  const stats = readSource('tools/patch-johnson-stats.mjs');
+  t.ok('patch-johnson-stats --check opens a copy of the contacts pack',
+    /const copy = CHECK \? copyPacks\(PACK\) : null;\s*const db = new ClassicLevel\(copy \? copy\.dir : PACK,/.test(stats));
+  t.ok('…and removes the copy', /copy\?\.cleanup\(\)/.test(stats));
 
   /* import-johnson-gear: the index ALWAYS from a copy, the contacts from a copy under --check. */
   const gear = read('tools/import-johnson-gear.mjs');
