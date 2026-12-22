@@ -34,7 +34,7 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**43 open.** 393 done — see [TODO-DONE.md](TODO-DONE.md).
+**41 open.** 395 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
@@ -43,8 +43,8 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 | ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302)) |
 | 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number)<br>[415](#415) Live pass for spells on vehicles — Foundry was not used when they were built (provisional number)<br>[422](#422) Live pass for foci, ritual sorcery and conjuring extras — Foundry was not used when they were built (provisional number) |
 | 🎨 Art & icons | [184](#184) Adept powers: a meditating figure with an aura<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306) |
-| 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[286](#286) Pack data no book in the library can verify<br>[326](#326) Split or retype the Little Black Book's 12 compound gear stubs<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
-| 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[295](#295) `patch-johnson-stats.mjs --check` churns the checkout's LevelDB<br>[327](#327) Import one real generator export per metatype |
+| 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[286](#286) Pack data no book in the library can verify<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
+| 🔧 Tooling & infrastructure | [7](#7) Expand test coverage for combat, initiative and pools<br>[121](#121) Check the code's rules against *sr3-guides* on every version bump<br>[327](#327) Import one real generator export per metatype |
 | 🧹 Housekeeping | [6](#6) Open upstream bugs and PRs for the pushed non-Shadowfork branches<br>[85](#85) Review `devdrawdiy/sr3e` for functionality we lack<br>[130](#130) Store implant names plainly, with the rating only in the field<br>[344](#344) The one-off GM tool that clears what sidebar NPCs collected — keep, ship, or drop? (provisional number) |
 | 📌 Notes & parked | combat-audit questions · known drift · ODM/MDF |
 
@@ -1078,24 +1078,6 @@ install's stale copies removed — and is a **feature-branch** change, not a fix
 **Maintainer's decision (2026-10-27): option 1 — archive, like SR2** — and the 28 `tss` skills in
 `sr3e-skills` go the same way as the packs. To do on a feature branch.
 
-## 326. Split or retype the Little Black Book's 12 compound gear stubs — **found closing #86, 2026-12-02**
-
-**Group:** 📦 Content gaps · **Systems:** packs, gear
-
-[#86](TODO-DONE.md#86) left these in `sr3e-mr-johnsons-contacts`: one item naming several things. Split the
-real gear into pack items (Goggles, CMT Avatar), and leave category placeholders as plain GM notes.
-
-- Antiquities and Oddities Dealer — `Metamagic [Initiate Grade 3]: Divining, Masking, Shielding`
-- Corporate Security Guard — `Goggles (low-light, thermographic)`; `Light Security Armor [helmeted 7/6, unhelmeted 6/4]`
-- Cult Member — `Cult Regalia (clothes, badges of membership, etc.)`
-- Gunsmith — `Firearms Accessories (scopes, barrels, etc.)`
-- Hermetic Academic — `Metamagic [Initiate Grade 2]: Centering (Incantations), Psychometry`
-- Lorekeeper — `Metamagic [Initiate Grade 2]: Centering (Ancient Languages), Masking`; `Various Magical Scrolls, Tomes and Writings`
-- Trid Pirate — `CMT Avatar (with vidlink display, electronics tools)`
-
-(`Bone Lace, Plastic` and `Spur, Retractable` are single pack names, not lists.) A pack change needs a world
-migration too (`.claude/rules/packs-and-migrations.md`).
-
 ## 359. Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320)
 
 **Group:** 📦 Content gaps · **Systems:** packs, vehicles
@@ -1221,14 +1203,6 @@ grenades (the Grenade Range Table, SR3 p.119), cyberware grades (TODO 86, M&M p.
 ranged sequence, dodge, staging).
 
 <a id="122"></a>
-
-## 295. `patch-johnson-stats.mjs --check` churns the checkout's LevelDB — **found 2026-11-08 (TODO 84)**
-
-**Group:** 🔧 Tooling & infrastructure · **Systems:** tooling, packs
-
-Even with `--check`, `tools/patch-johnson-stats.mjs` opens `packs/sr3e-mr-johnsons-contacts` directly, which rewrites its
-log and MANIFEST. Read through `tools/lib/pack-copy.mjs` instead (the packs-and-migrations rule) and add it to
-`tests/pack-churn.test.mjs`.
 
 ## 327. Import one real generator export per metatype — **left from #93, 2026-12-02**
 
