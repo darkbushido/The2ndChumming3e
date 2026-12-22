@@ -83,6 +83,7 @@ const PACKFIX = { module: '../scripts/data/pack-corrections-0-7-0.mjs', klass: '
 const ACTOR = { module: '../scripts/documents/SR3EActor.js', klass: 'SR3EActor' };
 const ITEM  = { module: '../scripts/documents/SR3EItem.js',  klass: 'SR3EItem'  };
 const VARM  = { module: '../scripts/data/vehicle-armor.mjs', klass: 'VehicleArmor' };
+const VEHTYPES = { module: '../scripts/data/vehicle-types.mjs', klass: 'VehicleTypes' };
 const CHASESTRIP = { module: '../scripts/data/chase-strip.mjs', klass: 'ChaseStrip' };
 const STALL = { module: '../scripts/data/stall-speed.mjs', klass: 'StallSpeed' };
 const MIJI  = { module: '../scripts/SR3EMIJI.js',            klass: 'SR3EMIJI'  };
@@ -11387,7 +11388,7 @@ MUTANTS.push(
   {
     id: 'nsvehicle-category-ignored', suite: 'nullsheen-export', ...NSVEH, method: 'typeOf',
     was: 'a vehicle\'s Category was ignored, so a boat, truck or aircraft came in as a car',
-    impl: (row, isDrone) => (isDrone ? 'drone' : /m$/i.test(String(row?.Seating ?? '')) ? 'bike' : 'car'),
+    impl: (row, isDrone) => (isDrone ? 'drone' : /m$/i.test(String(row?.Seating ?? '')) ? 'motorcycle' : 'car'),
   },
   {
     id: 'nsvehicle-link-ignored', suite: 'nullsheen-export', ...NSVEH, method: 'linked',
@@ -11552,6 +11553,22 @@ MUTANTS.push(
     impl: name => ({ mage: 'Hermetic', shaman: 'Shamanic', 'druid magic': 'Hermetic', witchcraft: 'Hermetic', wujen: 'Hermetic', psionicist: 'Hermetic' })[String(name ?? '').trim().toLowerCase()] ?? '',
   },
   {
+    id: 'vehicle-type-unlisted-becomes-car', suite: 'vehicle-types', ...VEHTYPES, method: 'options',
+    was: 'the sheet had no option for motorcycle, helicopter, fixedwing …, so any edit saved the vehicle as a car',
+    impl: current => [['car', 'Car'], ['bike', 'Motorcycle'], ['truck', 'Truck'], ['van', 'Van'], ['drone', 'Drone'], ['boat', 'Boat'],
+      ['hovercraft', 'Hovercraft'], ['aircraft', 'Aircraft'], ['other', 'Other']].map(([v, l]) => [v, l, v === current]),
+  },
+  {
+    id: 'vehicle-skill-substring', suite: 'vehicle-types', ...VEHTYPES, method: 'drives',
+    was: 'the driving skill matched on part of a name, so Card Games or Car B/R drove a car',
+    impl: (type, name) => type === 'car' && String(name).toLowerCase().includes('car'),
+  },
+  {
+    id: 'vehicle-type-alias-lost', suite: 'vehicle-types', ...VEHTYPES, method: 'norm',
+    was: 'a vehicle stored under the old name `bike` was no type at all',
+    impl: type => String(type ?? '').trim().toLowerCase() || 'car',
+  },
+  {
     id: 'chase-strip-no-quarry-crash', suite: 'chase-strip', ...CHASESTRIP, method: 'where',
     was: 'with no quarry a lane has no place, and the chase window crashed on the first vehicle picked',
     impl: lane => (lane.isQuarry ? 'Quarry' : lane.place?.text),
@@ -11670,6 +11687,26 @@ MUTANTS.push(
     id: 'element-leaving-domain-unsaid', suite: 'element-spirits', ...DOMAINS, method: 'summonWarnings', needsOriginal: '_orig',
     was: 'nothing said that summoning another spirit leaves a spirit of the elements\' domain',
     impl(o) { return this._orig({ ...o, held: (o.held ?? []).filter(s => !['manitou','salamander','gnome','sylph','undine'].includes(s.typeKey)) }); },
+  },
+  {
+    id: 'element-wujen-unwarned', suite: 'element-spirits', ...ELEMSPIRITS, method: 'wujenWarning',
+    was: 'a full wujen summoned elementals and spirits of land, sky and water with nothing said (MitS p.18)',
+    impl: () => '',
+  },
+  {
+    id: 'element-wujen-man-warned', suite: 'element-spirits', ...ELEMSPIRITS, method: 'wujenWarning', needsOriginal: '_orig',
+    was: 'a wujen was warned off spirits of man, which the book allows (MitS p.18)',
+    impl(sys, category, _cls) { return this._orig(sys, category, 'land'); },
+  },
+  {
+    id: 'greatform-nature-by-environment', suite: 'metamagic-extras', ...GREATFORM, method: 'perks', needsOriginal: '_orig',
+    was: 'great nature spirits were matched on Forest or Home, not their class, so all but sea spirits lost storm and spirits of man lost divination',
+    impl(o) { return this._orig({ ...o, cls: '' }); },
+  },
+  {
+    id: 'greatform-elemental-extra-powers', suite: 'metamagic-extras', ...GREATFORM, method: 'perks', needsOriginal: '_orig',
+    was: 'a great elemental was credited with domain crossing, storm and cleansing, which belong to spirits of the elements (MitS p.107)',
+    impl(o) { return this._orig(o).concat(o?.category === 'elemental' ? ['has the storm power and cleansing'] : []); },
   },
   {
     id: 'element-great-form-unstated', suite: 'element-spirits', ...GREATFORM, method: 'perks', needsOriginal: '_orig',

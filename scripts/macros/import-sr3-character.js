@@ -723,7 +723,7 @@ function _vehicleActorData(v, isDrone) {
   const seatStr = _str(v.Seating ?? v.seating);
   // The generator's `Category` names the type (TODO 303); without one, a seating string ending in 'm' is a motorcycle seat.
   const vehicleType = game.sr3e.NullsheenVehicles?.typeOf(v, isDrone)
-    ?? (isDrone ? 'drone' : (/m$/i.test(seatStr.trim()) ? 'bike' : 'car'));
+    ?? (isDrone ? 'drone' : (/m$/i.test(seatStr.trim()) ? 'motorcycle' : 'car'));
 
   return {
     name: _str(v.name ?? v.Name),

@@ -23,6 +23,8 @@
 
 const whole = n => Math.max(0, Math.floor(Number(n) || 0));
 
+import { VehicleTypes } from './vehicle-types.mjs';
+
 export class Rigging {
   /** Reaction while jacked in: base + 2 per VCR level (p.301). */
   static vcrReaction(reactionBase, vcrLevel) {
@@ -44,26 +46,11 @@ export class Rigging {
     return Math.min(whole(available), whole(skillDice));
   }
 
-  /** The Vehicle Skills that drive each vehicle type, matched against a skill's name. */
-  static VEHICLE_SKILL_KEYWORDS = {
-    car:        ['car', 'automobile'],
-    van:        ['car', 'automobile', 'van'],
-    bike:       ['motorcycle', 'bike', 'cycle'],
-    truck:      ['truck'],
-    drone:      ['rpv', 'remotely piloted', 'drone'],
-    boat:       ['boat', 'watercraft'],
-    hovercraft: ['hovercraft'],
-    aircraft:   ['aircraft', 'rotorcraft', 'fixed-wing', 'vectored'],
-    other:      [],
-  };
-
   /** The driver's rating in the skill for this vehicle type — 0 with none (the cap on Control Pool dice, p.44). */
   static drivingSkillDice(items, vehicleType) {
-    const keywords = Rigging.VEHICLE_SKILL_KEYWORDS[vehicleType ?? 'car'] ?? [];
     for (const i of items ?? []) {
       if (i.type !== 'skill') continue;
-      const name = String(i.system?.skillName || i.name || '').toLowerCase();
-      if (keywords.some(k => name.includes(k))) return whole(i.system?.skillRating || i.system?.rating);
+      if (VehicleTypes.drives(vehicleType, i.system?.skillName || i.name)) return whole(i.system?.skillRating || i.system?.rating);
     }
     return 0;
   }

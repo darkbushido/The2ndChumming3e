@@ -14,10 +14,10 @@ export const FLAG = 'design';
 /** Where an embedded mod records the compendium entry it came from — a flag, because a player may not write `_stats`. */
 export const SOURCE_FLAG = 'designSource';
 
-/** Chassis category → the vehicle sheet's type list (a drone chassis is a drone). */
+/** Chassis category → the vehicle type (`data/vehicle-types.mjs`) (a drone chassis is a drone). */
 export const TYPE_FOR = {
-  bike: 'bike', boat: 'boat', car: 'car', fixedwing: 'aircraft', hover: 'hovercraft', rotor: 'aircraft',
-  ship: 'boat', sub: 'boat', vectored: 'aircraft', special: 'other',
+  bike: 'motorcycle', boat: 'boat', car: 'car', fixedwing: 'fixedwing', hover: 'hovercraft', rotor: 'helicopter',
+  ship: 'ship', sub: 'submarine', vectored: 'fixedwing', special: 'other',
 };
 
 /** The fields a design writes, with a label for the re-save offer. Attributes write base AND value. */

@@ -13,6 +13,7 @@ const { SR3E } = await import('../scripts/config.js');
 installGame({ sr3e: { SR3E } });
 const { SR3EActor } = await import('../scripts/documents/SR3EActor.js');
 const { AmmoStock } = await import('../scripts/data/ammo-stock.mjs');
+const { TYPES: VEHICLE_TYPE_ROWS } = await import('../scripts/data/vehicle-types.mjs');
 const { NullsheenEdges } = await import('../scripts/data/nullsheen-edges.mjs');
 const { NullsheenExport } = await import('../scripts/data/nullsheen-export.mjs');
 const { NullsheenMagic, NullsheenVehicles, NullsheenLog } = await import('../scripts/data/nullsheen-map.mjs');
@@ -220,16 +221,17 @@ export async function run(t) {
   ];
   withVeh.drones = [{ name: 'MCT-Nissan Roto-Drone', Handling: '4', 'Speed/Accel': '70/6', 'Body/Armor': '2/0', 'Sig/Autonav': '4/0', 'Pilot/Sensor': '1/1', 'Cargo/Load': '4/150', Seating: '-', $Cost: '10500', Availability: '2/24hrs', 'Street Index': '1', Notes: 'Rigger Adaptation', 'Book.Page': 'sr2.312' }];
   const v1 = await runImport(withVeh);
-  t.eq('the importer reads the Category as the type, and links each to the character', v1.vehicles.map(v => [v.system.vehicleType, v.system.driverActorId]), [['bike', 'A1'], ['boat', 'A1'], ['car', 'A1'], ['drone', 'A1']]);
+  t.eq('the importer reads the Category as the type, and links each to the character', v1.vehicles.map(v => [v.system.vehicleType, v.system.driverActorId]), [['motorcycle', 'A1'], ['boat', 'A1'], ['car', 'A1'], ['drone', 'A1']]);
   const asVeh = d => ({ name: d.name, type: 'vehicle', system: d.system, items: [] });
   const ex = NullsheenExport.build(asActor(v1), { vehicles: v1.vehicles.map(asVeh) });
   t.eq('exported: three vehicles, one drone', [ex.json.vehicles.length, ex.json.drones.length], [3, 1]);
   const v2 = await runImport(JSON.parse(JSON.stringify(ex.json)));
   t.eq('vehicles and the drone come back the same', v2.vehicles, v1.vehicles);
   t.eq('a bike\'s seating ends in m; a drone has no Category', [ex.json.vehicles[0]?.Seating, 'Category' in (ex.json.drones[0] ?? {})], ['1m', false]);
-  for (const type of ['car', 'bike', 'truck', 'van', 'boat', 'hovercraft', 'aircraft', 'other']) {
+  for (const [type] of VEHICLE_TYPE_ROWS.filter(([v]) => v !== 'drone')) {
     t.is(`vehicle type ${type} survives the Category`, NullsheenVehicles.typeOf({ Category: NullsheenVehicles.categoryOf(type) }, false), type);
   }
+  t.is('a vehicle still stored as the old `bike` goes out as a motorcycle', NullsheenVehicles.categoryOf('bike'), 'Motorcycles');
   t.eq('only the vehicles this character drives are exported', NullsheenVehicles.linked([{ id: 'v1', type: 'vehicle', system: { driverActorId: 'A1' } }, { id: 'v2', type: 'vehicle', system: { driverActorId: 'B' } }, { id: 'c', type: 'character', system: { driverActorId: 'A1' } }], { id: 'A1' }).map(a => a.id), ['v1']);
   t.eq('a template vehicle is left out', NullsheenVehicles.linked([{ id: 'v1', type: 'vehicle', system: { driverActorId: 'A1' } }], { id: 'A1' }, () => false), []);
   t.eq('a vehicle\'s own items are listed as not exported', NullsheenExport.build({ name: 'X', system: {}, items: [] }, { vehicles: [{ name: 'Bulldog', system: { vehicleType: 'van' }, items: [{ name: 'Minigun', type: 'firearm' }] }] }).skipped, [{ name: 'Bulldog: Minigun', type: 'firearm' }]);

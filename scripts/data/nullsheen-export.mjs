@@ -16,6 +16,7 @@
  * `actor` is anything shaped like one — `{ name, system, items: [{ name, type, system }] }` — so the unit tests
  * need no Foundry.
  */
+import { VehicleTypes } from './vehicle-types.mjs';
 import { ALIASES } from './nullsheen-edges.mjs';
 import { NullsheenMagic, NullsheenVehicles, NullsheenLog } from './nullsheen-map.mjs';
 
@@ -318,7 +319,7 @@ export const NullsheenExport = {
       'Speed/Accel': `${v('speed')}/${v('accel')}`, 'Body/Armor': `${v('body')}/${v('armor')}`,
       'Sig/Autonav': `${v('sig')}/${v('autonav')}`, 'Pilot/Sensor': `${v('pilot')}/${v('sensor')}`,
       'Cargo/Load': `${v('cargo')}/${v('load')}`,
-      Seating: seats ? `${seats}${type === 'bike' ? 'm' : ''}` : '-',
+      Seating: seats ? `${seats}${VehicleTypes.norm(type) === 'motorcycle' ? 'm' : ''}` : '-',
       $Cost: String(int(s.cost)), Availability: str(s.availability), 'Street Index': txt(s.streetIndex), 'Book.Page': str(s.bookPage),
     };
     const notes = NullsheenExport.unwrap(s.notes);

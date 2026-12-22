@@ -14,6 +14,8 @@
  *  - **The log** holds `{ Type: 'addKarma' | 'addNuyen', Date: <ms>, Amount: '<string>', Notes }`, nothing else.
  */
 
+import { VehicleTypes } from './vehicle-types.mjs';
+
 const str = v => (v == null ? '' : String(v));
 const int = (v, d = 0) => { const n = parseInt(v); return Number.isFinite(n) ? n : d; };
 
@@ -167,17 +169,18 @@ export const NullsheenMagic = {
 
 /** The generator's vehicle `Category` → our `vehicleType`. */
 export const CATEGORY_TYPE = Object.freeze({
-  'Motorcycles': 'bike', 'Boats': 'boat', 'Ships': 'boat', 'Submarines': 'boat', 'Hovercraft': 'hovercraft',
-  'Fixed-Wing Aircraft': 'aircraft', 'Military Aircraft & LAVs': 'aircraft', 'Rotorcraft & VTOL': 'aircraft',
-  'Airships': 'aircraft', 'Semiballistic & Suborbital': 'aircraft',
+  'Motorcycles': 'motorcycle', 'Boats': 'boat', 'Ships': 'ship', 'Submarines': 'submarine', 'Hovercraft': 'hovercraft',
+  'Fixed-Wing Aircraft': 'fixedwing', 'Military Aircraft & LAVs': 'aircraft', 'Rotorcraft & VTOL': 'helicopter',
+  'Airships': 'airship', 'Semiballistic & Suborbital': 'fixedwing',
   'Trucks & Buses': 'truck', 'Vans & Pickups': 'van',
   'Cars & Sedans': 'car', 'Limousines': 'car', 'Sports Cars': 'car', 'Subcompacts & Economy Cars': 'car',
-  'Military Ground Vehicles': 'car', 'Off-Road & Utility': 'car', 'Other': 'other',
+  'Military Ground Vehicles': 'military', 'Off-Road & Utility': 'car', 'Other': 'other',
 });
 /** One generator Category per type, for export. */
 export const TYPE_CATEGORY = Object.freeze({
-  car: 'Cars & Sedans', bike: 'Motorcycles', truck: 'Trucks & Buses', van: 'Vans & Pickups', boat: 'Boats',
-  hovercraft: 'Hovercraft', aircraft: 'Fixed-Wing Aircraft', other: 'Other',
+  car: 'Cars & Sedans', motorcycle: 'Motorcycles', truck: 'Trucks & Buses', van: 'Vans & Pickups', boat: 'Boats', ship: 'Ships',
+  submarine: 'Submarines', military: 'Military Ground Vehicles', helicopter: 'Rotorcraft & VTOL', fixedwing: 'Fixed-Wing Aircraft',
+  airship: 'Airships', hovercraft: 'Hovercraft', aircraft: 'Military Aircraft & LAVs', other: 'Other',
 });
 
 export const NullsheenVehicles = {
@@ -188,11 +191,11 @@ export const NullsheenVehicles = {
     if (isDrone) return 'drone';
     const cat = CATEGORY_TYPE[str(row?.Category).trim()];
     if (cat) return cat;
-    return /m$/i.test(str(row?.Seating ?? row?.seating).trim()) ? 'bike' : 'car';
+    return /m$/i.test(str(row?.Seating ?? row?.seating).trim()) ? 'motorcycle' : 'car';
   },
 
   /** The Category to write for a type (a drone has none). */
-  categoryOf(type) { return TYPE_CATEGORY[str(type)] ?? 'Other'; },
+  categoryOf(type) { return TYPE_CATEGORY[VehicleTypes.norm(type)] ?? 'Other'; },
 
   /** The vehicles in `actors` that `driver` is the driver of — the link lives on the vehicle (`system.driverActorId`). */
   linked(actors, driver, isLive = () => true) {

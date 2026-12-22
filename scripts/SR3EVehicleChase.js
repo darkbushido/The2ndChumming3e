@@ -6,6 +6,7 @@ import { openTestFirstWave, openTestExplode, openTestPending, openTestHighest } 
 import { actorFrom } from './data/actor-ref.mjs';
 import { vehicleStat } from './data/vehicle-mods.mjs';
 import { OffRoad } from './data/off-road.mjs';
+import { VehicleTypes } from './data/vehicle-types.mjs';
 import { ChaseStrip } from './data/chase-strip.mjs';
 import { EdgesFlaws } from './data/edges-flaws.mjs';
 
@@ -34,12 +35,18 @@ const TERRAIN_TYPES = [
 // Map vehicle actor vehicleType → default chase type key
 const ACTOR_TYPE_DEFAULT = {
   car:        'car',
-  bike:       'motorcycle',
+  motorcycle: 'motorcycle',
+  military:   'heavy_truck',
   truck:      'heavy_truck',
   van:        'limousine',
   drone:      'car',
   boat:       'car',
   hovercraft: 'hovercraft',
+  ship:       'car',
+  submarine:  'car',
+  helicopter: 'helicopter',
+  fixedwing:  'large_airplane',
+  airship:    'lta',
   aircraft:   'helicopter',
   other:      'car',
 };
@@ -152,7 +159,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
     el.querySelector(`#p-${pid}-vehicle`)?.addEventListener('change', ev => {
       p.vehicleActorId = ev.target.value;
       const vActor = actorFrom(p.vehicleActorId);
-      if (vActor) p.chaseVehicleType = ACTOR_TYPE_DEFAULT[vActor.system.vehicleType] ?? 'car';
+      if (vActor) p.chaseVehicleType = ACTOR_TYPE_DEFAULT[VehicleTypes.norm(vActor.system.vehicleType)] ?? 'car';
       // Start from the vehicle's own passenger list (TODO 74), so the chase and the vehicle
       // sheet stop keeping two unrelated rosters. Only into an empty list — never over names
       // the GM already added here.

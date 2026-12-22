@@ -11,6 +11,7 @@ import { PrimaryDrone } from '../data/primary-drone.mjs';
 import { StallSpeed } from '../data/stall-speed.mjs';
 import { ActorRef, actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { ConditionMonitor } from '../data/condition-monitor.mjs';
+import { VehicleTypes } from '../data/vehicle-types.mjs';
 import { VehicleIcons } from '../data/vehicle-icons.mjs';
 import { OffRoad } from '../data/off-road.mjs';
 import { EdgesFlaws } from '../data/edges-flaws.mjs';   // ⚖ Vehicle Empathy (TODO 434)
@@ -169,13 +170,8 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     const isTemplate  = actor.getFlag('The2ndChumming3e', 'isTemplate');
     const appearsInUI = game.sr3e.isLiveActor(actor);
 
-    const VEHICLE_TYPES = [
-      ['car', 'Car'], ['bike', 'Motorcycle'], ['truck', 'Truck'], ['van', 'Van'],
-      ['drone', 'Drone'], ['boat', 'Boat'], ['hovercraft', 'Hovercraft'],
-      ['aircraft', 'Aircraft'], ['other', 'Other'],
-    ];
-    const typeOpts = VEHICLE_TYPES.map(([v, l]) =>
-      `<option value="${v}" ${sys.vehicleType === v ? 'selected' : ''}>${l}</option>`
+    const typeOpts = VehicleTypes.options(sys.vehicleType).map(([v, l, on]) =>
+      `<option value="${v}" ${on ? 'selected' : ''}>${l}</option>`
     ).join('');
 
     const _driverActorId = sys.driverActorId?.trim() ?? '';
@@ -1195,17 +1191,14 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
     }
     const tester = droneRolls ? actor : driver;
 
-    // Map vehicle type → skill name keywords
     const vType    = sys.vehicleType ?? 'car';
-    const keywords = Rigging.VEHICLE_SKILL_KEYWORDS[vType] ?? [];
     const skills   = droneRolls ? [] : driver.items.filter(i => i.type === 'skill');
 
     let matchedSkill     = null;
     let useSpecialisation = false;
 
     for (const skill of skills) {
-      const sName = (skill.system.skillName || skill.name || '').toLowerCase();
-      if (keywords.some(kw => sName.includes(kw))) {
+      if (VehicleTypes.drives(vType, skill.system.skillName || skill.name)) {
         matchedSkill = skill;
         const spec = (skill.system.specialisation || '').toLowerCase();
         if (spec && actor.name.toLowerCase().includes(spec)) useSpecialisation = true;

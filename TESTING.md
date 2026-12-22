@@ -5311,8 +5311,9 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] A **Killer** IC and a **Trace** IC still behave as before (§192).
 
 ## 206. ⚖ Edges and Flaws, the hooks — Surprise Test, Perception offers, Night Vision, disease, Matrix dice, Daredevil, and the 0.10.0 migrations (TODO 434 — SRComp pp.19-32, SR3 p.109; **full Foundry restart**: the actor models changed (`ambidexterity` retired) and the `quality` item type is gone; reload all clients; test world, passwordless users)
+*Live 2026-12-22 (mcp-api, driven from the console): the Surprise Test passes.*
 
-- [ ] **⚡ Surprise** (beside Street on the sheet): Reaction 5 → 5 dice, TN 4. Tick *ambusher who delayed*: TN 2. Add **Lightning Reflexes 4**: 7 dice, the card says *+2 Reaction*. **Combat Paralysis** makes the TN 6, **Deaf** 8. Nothing is rolled until you press Roll.
+- [x] **⚡ Surprise** (beside Street on the sheet): Reaction 5 → 5 dice, TN 4. Tick *ambusher who delayed*: TN 2. Add **Lightning Reflexes 4**: 7 dice, the card says *+2 Reaction*. **Combat Paralysis** makes the TN 6, **Deaf** 8. Nothing is rolled until you press Roll.
 - [ ] **Perception**: **Blind** ticks +6; **Deaf** on a sound test ticks +4; **Color Blind** is listed UNTICKED (tick it: +4); **Night Blindness** appears only in Minimal Light or Full Darkness. The TN follows the ticks.
 - [ ] **Night Vision** on a human: the ranged visibility window treats the dark like a low-light metahuman; with **Cybereyes** installed it does not. A **Blind** character's vision note shows *⚖ Blind: +6*.
 - [ ] **Focused Concentration** on a mage with Sorcery 3, Intelligence 5: the sheet says *Intelligence + 1* (6); the sustain warning appears at the 7th spell, not the 4th.
@@ -5338,16 +5339,18 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] With the box already ticked, **Use the point** (if shown) and any stale ✅ only warn "already used"; nothing is added.
 
 ## 209. 🧠 Jack Itch and Scorched are wired (TODO 435 — SRComp pp.28-29; **full Foundry restart** (the Edge/Flaw item model gained `level`; rebuilt pack), reload all clients; a decker with Willpower 4 and the Jack Itch and Scorched Flaws; an Orthodox host with a Psychotropic Black IC)
-- [ ] On the Jack Itch row press **🧠 Itch**: the dialog shows Willpower 4. Minutes jacked in 3 → +0; 4 → +1; 8 → +2; 28 → +7 (and "+8 in 4 min"); 32 → +8 with a red **frenzy** warning. Minutes since unjacking 4 from +5 → +3. Cancel writes nothing.
+*Live 2026-12-22 (mcp-api, driven from the console): setting the itch, clearing it and the +8 warning also pass; the Scorched steps are still to do.*
+- [x] On the Jack Itch row press **🧠 Itch**: the dialog shows Willpower 4. Minutes jacked in 3 → +0; 4 → +1; 8 → +2; 28 → +7 (and "+8 in 4 min"); 32 → +8 with a red **frenzy** warning. Minutes since unjacking 4 from +5 → +3. Cancel writes nothing.
 - [ ] Set the itch at +3 (12 minutes): the row ticks Active and reads **🧠 Itch +3**, a card says "+3 to every target number", and a skill roll's card now shows the Jack Itch +3 TN note; unticking Active removes it. At +8 the card warns of the frenzy and applies nothing.
 - [ ] A **Scorched** decker hit by the Psychotropic IC: the attack card says Scorched, offers **⚖ Offer the matching Edge or Flaw** and a GM-only **🧠 Roll the Willpower Test anyway**, and NO decker Willpower Test. Rolling it anyway with successes still says the conditioning is implanted, and the cure line says there is no monthly shrug-off. A decker without Scorched sees the usual Willpower button.
 
 ## 210. ↩ Driven back stops at a wall (TODO 313 — SR3 p.124; JS only, **reload all clients**, no restart; GM and one player, a gridded scene with a wall, a target token and an attacker token)
+*Live 2026-12-22 (mcp-api, driven from the console): driven through SR3ETokenNudge.move on a temporary scene; also not moved when against the wall. The dialog, the player route and the Token HUD are still to do.*
 
-- [ ] Draw a normal wall one square east of the target. Knockdown result "driven back" on that target → **↩ Move back 1 m** with the attacker west of it: with a 1 m grid square and 1 m asked, the token moves up to the wall and no further; a 3 m ask with the wall one square away leaves it one square short and the warning says **stops at a wall**.
+- [x] Draw a normal wall one square east of the target. Knockdown result "driven back" on that target → **↩ Move back 1 m** with the attacker west of it: with a 1 m grid square and 1 m asked, the token moves up to the wall and no further; a 3 m ask with the wall one square away leaves it one square short and the warning says **stops at a wall**.
 - [ ] A wall directly against the token (the push would cross it at once): nothing moves, the warning says the token **is against a wall — not moved**. (The book's +2 to target numbers while it cannot step back is the GM's call; nothing is applied.)
-- [ ] Open the door in that wall (a door set to *open*): the push goes through. Close it: blocked. A wall that blocks only sight/sound (movement *None*) does not stop it.
-- [ ] A wall BEHIND the token (away from the push) never blocks it.
+- [x] Open the door in that wall (a door set to *open*): the push goes through. Close it: blocked. A wall that blocks only sight/sound (movement *None*) does not stop it.
+- [x] A wall BEHIND the token (away from the push) never blocks it.
 - [ ] As **Player2** on a token they own, and as a player routed through the GM client (`sr3e.token.nudge`): the same stop. The token's rotation is unchanged in every case.
 - [ ] The Token HUD **Step 1 m** stops at a wall the same way.
 
@@ -5397,10 +5400,11 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] A **defensive** grenade (−1 per half metre) offers only walls within its shorter reach.
 
 ## 217. 📤 Export a character to Nullsheen JSON (TODO 303 — JS only, **reload all clients**, no restart; a character with a race, skills, a firearm with a gas vent, a clip, a grenade, a drug, an implant, a spell and an Edge or Flaw; join as the owning player, then as the GM)
+*Live 2026-12-22 (mcp-api, driven from the console): the round trip matches for a troll with a skill, a firearm, a spell, an implant, armour and an Edge; the header button and the download were not pressed.*
 
 - [ ] The character sheet's window header shows **Export Nullsheen JSON** (file icon) beside **Print sheet**. A player who does NOT own the character sees neither; the GM sees both.
 - [ ] Click it: the browser downloads `<character name>.json` (a name with `/` or `:` in it comes out with `_`). An info toast names the file. A character with a cyberdeck or other item type Nullsheen has no place for also shows a **warn** naming those items.
-- [ ] Open the file: `street_name`, `race` (capitalised), `attributes` is the ALLOCATION (a troll's Body 10 reads 5) with `raceBonuses.Body` 5, `cash` is the nuyen, `karma` is Good Karma, one `log` entry carries Total Karma, `skills` carry their `ATT` code and `type`.
+- [x] Open the file: `street_name`, `race` (capitalised), `attributes` is the ALLOCATION (a troll's Body 10 reads 5) with `raceBonuses.Body` 5, `cash` is the nuyen, `karma` is Good Karma, one `log` entry carries Total Karma, `skills` carry their `ATT` code and `type`.
 - [ ] **Round trip in the world:** run the **Import Nullsheen** macro on that file and paste the JSON. The new character matches the original: same attributes, skills, gear (a clip counted in reloads, a grenade with its quantity), implants at their graded Essence, spells with Force, Edges and Flaws as items (no "not in the Companion list" warnings except for custom ones).
 - [ ] What is NOT carried: wounds, Good Karma and Pool ledger lines, edited mods, Foundry flags, the Reaction and Initiative attributes. Confirm none of those appear in the file. (Vehicles, drones, the Karma ledger and the magic type ARE carried since §218.)
 - [ ] Optional: load the file into nullsheen.com (the generator's own import) and confirm it opens. Nullsheen publishes no schema, so this is the only real check of the shape.
@@ -5450,14 +5454,17 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] **A GM's edits are left:** rename a copy, or change its Type by hand, then `force()`: it stays as typed. A copy whose note you edited keeps your note.
 
 ## 223. 🌿 Spirits of the elements (MitS pp.105-106; JS and one new icon, **reload all clients**, no restart; a Wu Fa with Conjuring and the Metal stem, a hermetic mage with Conjuring, a shaman with Conjuring, a token on a scene)
+*Live 2026-12-22 (mcp-api, driven from the console): summoning, the created sylph, Services and the mage's and shaman's lines also pass; the action charge, Control a Spirit and the sunrise list are still to do.*
 
-- [ ] As the Metal Wu Fa open Summon Spirit: **Sylph** is preselected and a group **Spirits of the Elements** lists Manitou, Salamander, Gnome, Sylph and Undine. The Drain line, a note on the sylph's domain (strong natural wind currents, line of sight) and no amber warning show; change Force and the Drain updates.
-- [ ] Pick Gnome, then an air elemental, then a city spirit: each shows the amber Wu Fa line naming sylphs. Summon still works.
+- [x] As the Metal Wu Fa open Summon Spirit: **Sylph** is preselected and a group **Spirits of the Elements** lists Manitou, Salamander, Gnome, Sylph and Undine. The Drain line, a note on the sylph's domain (strong natural wind currents, line of sight) and no amber warning show; change Force and the Drain updates.
+- [x] Pick Gnome, then an air elemental, then a city spirit: each shows the amber Wu Fa line naming sylphs. Summon still works.
 - [ ] Summon a sylph: no materials or ritual rows; one Complex Action is charged; Confirm creates **Sylph F4** with B 2, Q 7, S 1, Reaction 6, the printed powers plus its weakness, the spirit icon with five dots, and the card states the winds domain and 40 m. Its Magic tab row offers Call / Stand by and **Services** opens the nature-spirit window.
-- [ ] With that sylph still owing services, open the dialog again: Sylph warns one per domain; another spirit warns that you leave the winds domain and the sylph's services lapse.
+- [x] With that sylph still owing services, open the dialog again: Sylph warns one per domain; another spirit warns that you leave the winds domain and the sylph's services lapse.
 - [ ] As the hermetic mage pick Undine: an amber line says who summons spirits of the elements; Drain preview and Summon work. As a Hermetic mage try **Control a Spirit** on the Wu Fa's sylph: it warns, and still rolls. As the shaman the line says it is one learned type.
+- [x] A **full wujen** (Tradition name *Wujen*): an elemental or a forest, storm or lake spirit shows an amber line; a city spirit or a gnome shows none.
+- [x] **Invoke** a great form (an initiate with Invoking): a forest, storm or lake spirit's card lists the storm power, a city spirit's lists divination, and an elemental's lists neither storm nor cleansing.
 - [ ] GM tool 🌅 lists the sylph with the nature spirits and removes it when ticked. The Magic tab's Domain list offers Wood, Flames, Ground, Winds and Waves.
-- [ ] A shaman opening Summon Spirit: the warnings, Drain preview and domain line appear (they did not before this build; the browser console shows no "Cannot access 'held' before initialization").
+- [x] A shaman opening Summon Spirit: the warnings, Drain preview and domain line appear (they did not before this build; the browser console shows no "Cannot access 'held' before initialization").
 
 ## 224. 📇 The Little Black Book's compound gear stubs, split (TODO 326 — LBB pp.38-61; compendium pack fix plus a 0.10.0 world migration; **reload all clients**, packs rebuilt; a world that holds copies of these contacts made before this build)
 
@@ -5467,3 +5474,11 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] **Categories:** Cult Regalia, Firearms Accessories and the Lorekeeper's scrolls are still gear, each with a GM note.
 - [ ] **Migration:** with old copies of those contacts in the world (and one unlinked token), run `game.sr3e.SR3EMigrations.force()` as the GM. Each ends as above. A second `force()` changes nothing.
 - [ ] **A GM's edits are left:** on fresh old copies, give a stub a description or a price, wear one of the Guard's suits, or set the Dealer's Initiate Grade to 1; `force()` leaves those as they are.
+
+## 226. 🚗 One list of vehicle types (found live 2026-12-22 — SR3 pp.44, 88-89; JS only, **reload all clients**; a motorcycle, a helicopter and a ship from the Vehicles packs, a rigger with a VCR and a Bike skill)
+*Live 2026-12-22 (mcp-api, driven from the console): the sheet and the chase pass for five types.*
+
+- [x] Open the motorcycle's sheet: **Type** reads *Motorcycle*. Change its name or any stat: the Type is still Motorcycle (it used to become Car). The same for the helicopter and the ship.
+- [x] Add the motorcycle to 🚗 Vehicle Chase: its Chase Type starts as *Motorcycle / Motorbike*; the helicopter starts as *Helicopter*.
+- [ ] The rigger drives the motorcycle: **Driving Test** finds the Bike skill, and a Control Pool field caps at its rating. A character with *Card Games* and *Car B/R* but no Car gets no driving skill for a car.
+- [ ] Export a character who drives the motorcycle to Nullsheen JSON and import it: the vehicle comes back as a motorcycle.

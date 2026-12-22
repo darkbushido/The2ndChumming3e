@@ -122,7 +122,7 @@ export const VehicleWeaponRecoil = {
   /** Recoil on Handling is doubled for hovercraft and tripled for watercraft (R3R p.136). */
   handlingFactor(vehicleType) {
     const t = norm(vehicleType);
-    return t === 'hovercraft' ? 2 : (t === 'boat' || t === 'watercraft') ? 3 : 1;
+    return t === 'hovercraft' ? 2 : ['boat', 'ship', 'submarine', 'watercraft'].includes(t) ? 3 : 1;
   },
 
   /**
