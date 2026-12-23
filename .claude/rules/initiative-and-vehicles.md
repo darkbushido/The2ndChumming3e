@@ -33,6 +33,10 @@ Both end the round and prompt the GM to re-roll.
 - **Removing a combatant mid-round** (TODO 251, `scripts/data/round-queue.mjs`): a `deleteCombatant` hook (active
   GM) prunes its slots from the stored queue, holding position; if it was acting, the next one acts now.
   `nextTurn` prunes too, as a backstop. ⚠ Stale slots made the next combatant act twice and gave the top row extra turns.
+- ⚠ **`turn` is a row number, and three things used to put it on the wrong fighter** (simulated play, 2026-12-23): core stamps every
+  combatant update with the acting row at SEND time and applies it on arrival (`SR3ECombatant` drops the stamp unless the update re-sorts
+  the rows, `data/combatant-order.mjs`); `_applySlot` must look its row up after its own write; and `rollInitiative` sets
+  `rollingInitiative` so the `updateCombatant` hook does not rebuild the queue once per score.
 - **The defeated get no turns** (TODO 252): `buildRoundQueue` and `_assignTieBreaks` skip `isDefeated` (a full
   track sets it, `updateActor` in sr3e.js), and the round's whole-combat re-roll skips them. They stay on the
   tracker; healed, they act again from the next round. Knocked out mid-round, they keep that round's slots.

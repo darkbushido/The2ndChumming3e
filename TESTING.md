@@ -5497,3 +5497,14 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] The rigger drives the motorcycle: **Driving Test** finds the Bike skill, and a Control Pool field caps at its rating. A character with *Card Games* and *Car B/R* but no Car gets no driving skill for a car.
 - [ ] Export a character who drives the motorcycle to Nullsheen JSON and import it: the vehicle comes back as a motorcycle.
 - [x] *(live 2026-12-23, the restore function run on its own, not the whole `force()`)* **Migration:** set a book motorcycle's Type to Car (one dragged from the pack, one unlinked token), plus a real car and a home-made one. Run `game.sr3e.SR3EMigrations.force()`: the first two read Motorcycle again, the others stay Car, and a second run changes nothing. A renamed one stays Car (its pack link is empty).
+
+## 227. 🎯 The tracker stays on the right fighter (found by simulated play 2026-12-23; JS only, **reload all clients**; GM and two players in a started combat, the movement ruler on)
+
+- [ ] Click through ten rounds, *Next Turn* and *Next Round*, with the movement prompts coming up: the highlighted row is always the fighter whose action it is, on every client.
+- [ ] A spell or shot straight after a new round fills that fighter's action pips.
+- [ ] Edit an initiative score in the tracker mid-round: the rows re-sort and the same fighter stays highlighted.
+
+## 228. 🚗 Vehicles face the way they drive (2026-12-23; 171 top views turned round, art only, **reload all clients**)
+
+- [ ] Drag a sedan, a truck, a tank and a jet onto a scene: at rotation 0 each one's front points down the screen.
+- [ ] With Foundry's *Automatic Token Rotation* on, drive one across the map: it leads with its front.

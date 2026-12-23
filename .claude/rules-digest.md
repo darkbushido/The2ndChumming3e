@@ -14,7 +14,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` a7e3fbf4b112
-- `initiative-and-vehicles.md` a391db7462b7
+- `initiative-and-vehicles.md` 659ece00ef9f
 - `karma-and-economy.md` 11bb65dcd50d
 - `magic.md` b28d31f918d7
 - `matrix.md` cc8305b88f42
@@ -80,7 +80,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Where an attribute's modifiers come from — derived.attributeSources · TODO 100** — *(no citation: not audited)* — tests/attribute-sources.test.mjs
 
 ## initiative-and-vehicles
-- **Initiative** — SR3 p.103-104, MDF p.10, MITS p.58, COMP p.25, COMP p.22, SR3 p.301, SR3 p.140, SR3 p.154, SR3 p.156, SR3 p.306, SR3 p.156-157, SR3 p.137, SR3 p.92, SR3 p.157, SR3 p.136 — scripts/data/round-queue.mjs, data/drone-network.mjs, SR3EDroneNetwork.js
+- **Initiative** — SR3 p.103-104, MDF p.10, MITS p.58, COMP p.25, COMP p.22, SR3 p.301, SR3 p.140, SR3 p.154, SR3 p.156, SR3 p.306, SR3 p.156-157, SR3 p.137, SR3 p.92, SR3 p.157, SR3 p.136 — scripts/data/round-queue.mjs, data/combatant-order.mjs, data/drone-network.mjs, SR3EDroneNetwork.js
 - **Action economy — the action ledger — TODO 48** — SR3 p.105-108, SR3 p.107, SR3 p.112, CC p.94-96, CC p.94, CC p.96, SR3 p.121, CC p.105, CC p.33, SR3 p.113, SR3 p.282, CC p.34, MM p.36, SR3 p.280 — scripts/data/action-economy.mjs, scripts/SR3EActionLedger.js, ready-weapon.mjs, take-aim.mjs, tools/fill-weapon-hands.mjs, data/two-weapon.mjs, tools/fill-weapon-accessories.mjs, scripts/data/gyro.mjs
 - **GM tools — Rollable Tables sidebar** — SR3 p.119, SR3 p.124-125 — scripts/data/barrier.mjs
 - **Driving Test — runDrivingTest** — SR3 p.134, SR3 p.135, SR3 p.141-146, SR3 p.44, SR3 p.147, SR3 p.141, SR3 p.306, SR3 p.148 — scripts/data/rigging.mjs

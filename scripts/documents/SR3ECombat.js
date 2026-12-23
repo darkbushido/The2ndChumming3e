@@ -13,11 +13,34 @@ export class SR3ECombat extends Combat {
    * Roll initiative for all combatants
    * @override
    */
-  async rollInitiative(ids, options = {}) {
+  async rollInitiative(ids, _options = {}) {
     // The whole-combat roll (each new round) skips the defeated — unconscious or dead — who get no turns this
     // round (TODO 252, see buildRoundQueue). Asked for by id, anyone still rolls: the GM decides.
     const combatants = ids?.length ? ids.map(id => this.combatants.get(id)) : this.combatants.contents.filter(c => !c.isDefeated);
 
+    // While the scores land, the `updateCombatant` hook leaves the queue alone (`rollingInitiative`): it is rebuilt once, below. The hook's
+    // own rebuilds, one per score and not awaited, finished late and pointed the tracker at the wrong fighter (2026-12-23). ⚠ Only the
+    // scores: the Spell Defense prompt at the end waits for people, and a score the GM edits meanwhile must still re-sort the round.
+    this.rollingInitiative = (this.rollingInitiative ?? 0) + 1;
+    try { await this._rollScores(combatants); }
+    finally { this.rollingInitiative -= 1; }
+
+    // Rebuild the action queue against the new scores and point the tracker back at its
+    // head. Previously only the SR2 queue was invalidated and the SR3 pass state was left
+    // alone, so a mid-combat re-roll updated the numbers while the turn pointer stayed on
+    // the previously-active combatant — every combatant ordered above them was then skipped
+    // for the rest of that round.
+    const queue = await this.rebuildQueue({ resetIndex: true });
+    if (this.started && queue.length) await this._applySlot(queue, 0);
+
+    // Prompt Spell Defense declaration for Sorcery-capable actors
+    await game.sr3e.SR3EActor.promptSpellDefenseDeclaration(combatants);
+
+    return this;
+  }
+
+  /** @private Roll and write every score (and copy a rigger's onto the vehicle). Only through `rollInitiative`. */
+  async _rollScores(combatants) {
     // Clear Spell Defense from the previous round — Sorcery dice return, Spell Pool stays spent
     for (const c of combatants) {
       if (c.actor) await c.actor.clearSpellDefense();
@@ -111,19 +134,6 @@ export class SR3ECombat extends Combat {
         });
       }
     }
-
-    // Rebuild the action queue against the new scores and point the tracker back at its
-    // head. Previously only the SR2 queue was invalidated and the SR3 pass state was left
-    // alone, so a mid-combat re-roll updated the numbers while the turn pointer stayed on
-    // the previously-active combatant — every combatant ordered above them was then skipped
-    // for the rest of that round.
-    const queue = await this.rebuildQueue({ resetIndex: true });
-    if (this.started && queue.length) await this._applySlot(queue, 0);
-
-    // Prompt Spell Defense declaration for Sorcery-capable actors
-    await game.sr3e.SR3EActor.promptSpellDefenseDeclaration(combatants);
-
-    return this;
   }
 
   /**
@@ -427,8 +437,7 @@ export class SR3ECombat extends Combat {
   }
 
   async _applySlot(queue, index) {
-    const slot      = queue[index];
-    const turnIndex = this.turns.findIndex(t => t.id === slot.id);
+    const slot = queue[index];
 
     // Display-only echo. Nothing reads these to decide order.
     const c = this.combatants.get(slot.id);
@@ -440,6 +449,9 @@ export class SR3ECombat extends Combat {
       } } });
     }
 
+    // ⚠ The row is looked up HERE, after the write above: the rows can re-sort while it is awaited (another fighter's initiative or
+    // tie-break landing), and a row number read before it pointed the tracker at the wrong fighter (simulated play, 2026-12-23).
+    const turnIndex = this.turns.findIndex(t => t.id === slot.id);
     await this.update({ turn: Math.max(0, turnIndex), flags: { The2ndChumming3e: { queueIndex: index } } });
     if (ui.combat) ui.combat.render();
   }

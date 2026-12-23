@@ -4451,6 +4451,20 @@ export const MUTANTS = [
     impl:   () => false,
   },
   {
+    id:     'combatant-flag-moves-the-turn',
+    suite:  'combatant-order',
+    module: '../scripts/data/combatant-order.mjs', klass: 'CombatantOrder', method: 'dropsStamp',
+    was:    'a flag saved on a combatant as the turn moved on put the tracker back on the wrong fighter (simulated play, 2026-12-23)',
+    impl:   () => false,
+  },
+  {
+    id:     'combatant-resort-loses-the-turn',
+    suite:  'combatant-order',
+    module: '../scripts/data/combatant-order.mjs', klass: 'CombatantOrder', method: 'changes',
+    was:    'a re-sort without core\'s stamp would leave the turn on the row number, not on the fighter',
+    impl:   () => false,
+  },
+  {
     id:     'round-queue-keeps-removed',
     suite:  'round-queue',
     module: '../scripts/data/round-queue.mjs', klass: 'RoundQueue', method: 'prune',

@@ -42,6 +42,7 @@ import { SR3EWardSheet } from './sheets/SR3EWardSheet.js';
 import { SR3EAgentSheet } from './sheets/SR3EAgentSheet.js';
 import { SR3E } from './config.js';
 import { SR3ECombat } from './documents/SR3ECombat.js';
+import { SR3ECombatant } from './documents/SR3ECombatant.js';
 import { SR3ESpiritSummoning } from './documents/SR3ESpiritSummoning.js';
 import { SR3EWard } from './documents/SR3EWard.js';
 import { SR3EVehicleChase } from './SR3EVehicleChase.js';
@@ -324,6 +325,7 @@ Hooks.once('init', () => {
   CONFIG.Actor.documentClass = SR3EActor;
   CONFIG.Item.documentClass = SR3EItem;
   CONFIG.Combat.documentClass = SR3ECombat;
+  CONFIG.Combatant.documentClass = SR3ECombatant;
 
   // Source books — which books' compendium content is in play. Hidden books are
   // filtered out of the sidebar (via the CompendiumDirectory subclass below) and out
@@ -2331,6 +2333,7 @@ Hooks.on('updateCombatant', (combatant, changed) => {
   if (!game.users?.activeGM?.isSelf) return;
   const combat = combatant.parent;
   if (!combat?.started || typeof combat.rebuildQueue !== 'function') return;
+  if (combat.rollingInitiative) return;   // the roll rebuilds the queue itself when every score is in
   // Re-point `turn` at the acting slot afterwards: the tie-break writes re-sort the tracker's rows (TODO 242,
   // `_sortCombatants`), and `turn` is a row index.
   combat.rebuildQueue().then(async queue => {

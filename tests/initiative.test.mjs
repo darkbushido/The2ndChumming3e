@@ -279,6 +279,33 @@ export async function run(t) {
     await combat.startCombat();
     t.eq('starting combat points the tracker at the first slot of the queue', applied, ['first']);
   }
+  {
+    // Simulated play, 2026-12-23: the rows re-sorted while the slot's display write was awaited, and the row number read before it was used.
+    const combat = Object.create(SR3ECombat.prototype);
+    let rows = [{ id: 'b' }, { id: 'a' }], wrote = null;
+    Object.defineProperty(combat, 'turns', { get: () => rows });
+    combat.combatants = { get: id => ({ id, update: async () => { rows = [{ id: 'a' }, { id: 'b' }]; } }) };
+    combat.update = async d => { wrote = d; };
+    await combat._applySlot([{ id: 'a', score: 9, pass: 1 }], 0);
+    t.is('the acting row is looked up after the rows have re-sorted', wrote.turn, 0);
+  }
+  {
+    const combat = Object.create(SR3ECombat.prototype);
+    const seen = [];
+    const prevGame = globalThis.game;
+    globalThis.game = { ...prevGame, sr3e: { ...prevGame?.sr3e, SR3EActor: { promptSpellDefenseDeclaration: async () => { seen.push(['prompt', combat.rollingInitiative]); } } } };
+    combat.combatants = { contents: [] };
+    combat._rollScores = async () => { seen.push(['scores', combat.rollingInitiative]); };
+    combat.rebuildQueue = async () => { seen.push(['rebuild', combat.rollingInitiative]); return []; };
+    await combat.rollInitiative();
+    combat._rollScores = async () => { throw new Error('x'); };
+    await combat.rollInitiative().catch(() => {});
+    globalThis.game = prevGame;
+    t.eq('the hook is told to wait only while the scores land, never during the Spell Defense prompt', seen, [['scores', 1], ['rebuild', 0], ['prompt', 0]]);
+    t.is('…and a failed roll does not leave it waiting', combat.rollingInitiative, 0);
+  }
+  t.ok('the hook leaves a roll in progress alone', /if \(combat\.rollingInitiative\) return;/.test(
+    (await import('node:fs')).readFileSync(new URL('../scripts/sr3e.js', import.meta.url), 'utf8')));
   t.ok('a GM\'s initiative edit re-points the turn after the re-sort',
     /Hooks\.on\('updateCombatant'[\s\S]{0,900}rebuildQueue\(\)[\s\S]{0,300}_applySlot\(queue, index\)/.test(
       (await import('node:fs')).readFileSync(new URL('../scripts/sr3e.js', import.meta.url), 'utf8')));
