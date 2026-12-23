@@ -179,9 +179,9 @@ export function resolveImplant(name, mods = []) {
  * ⚠ **It falls back to the OTHER host's map, and then to `resolveImplant`.** Both fallbacks
  * exist because the book's own data needs them, not for tidiness:
  *
- *   · **Trid Pirate (p.42) lists `Cyberear (Display Link, Image Link, Opticam)`** — three
- *     *vision* mods on an ear. Almost certainly "Cybereyes" in the source; either way the mods
- *     are real and resolvable, so trying the eye map recovers them.
+ *   · **The Trid Pirate was transcribed as `Cyberear` with `Display Link, Image Link, Opticam`** — three
+ *     *vision* mods on an ear. The book (p.42) prints Cybereyes; the pack was corrected. The fallback
+ *     still resolves a mod written under the wrong host.
  *   · **Mercenary (p.40) has a MISPLACED CLOSING PAREN**:
  *     `Cybereyes (Thermographic, Flare Compensation, Muscle Replacement 2, Smartlink 2,
  *     Wired Reflexes 2)` — the last three are separate implants that ended up inside the

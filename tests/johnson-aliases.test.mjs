@@ -80,7 +80,7 @@ export async function run(t) {
     resolveMod('Hearing Amplification', 'ear'), 'Ear Hearing Amplification');
 
   /* ⚠ **Two fallbacks, each for a real fault in the book's own data.** */
-  t.is('Trid Pirate p.42: vision mods listed on an EAR still resolve',
+  t.is('a vision mod listed on an EAR still resolves',
     resolveMod('Opticam', 'ear'), 'Eyes, Opticam');
   t.is('Mercenary p.40: a misplaced paren puts an IMPLANT inside the eye mods',
     resolveMod('Smartlink 2', 'eye'), 'Smartlink II');

@@ -136,8 +136,8 @@ export async function run(t) {
   t.ok('an implant moved into a host, or ⏏ out of one, is marked sr3eModMove',
     /await source\.delete\(\{ sr3eModMove: true \}\)/.test(glue) && /createEmbeddedDocuments\('Item', \[data\], \{ sr3eModMove: true \}\)/.test(glue));
   t.ok('…and the Essence hooks skip it (neither a hole nor a ratchet)',
-    /Hooks\.on\('createItem', \(item, options\) => \{ if \(!options\?\.sr3eModMove\) _ratchetEssenceOnInstall\(item\); \}\);/.test(read('scripts/sr3e.js'))
-    && /Hooks\.on\('deleteItem', \(item, options\) => \{ if \(!options\?\.sr3eModMove\) _recordEssenceHoleOnRemoval\(item\); \}\);/.test(read('scripts/sr3e.js')));
+    /Hooks\.on\('createItem', \(item, options\) => \{ if \(!options\?\.sr3eModMove && !options\?\.sr3eDataFix\) _ratchetEssenceOnInstall\(item\); \}\);/.test(read('scripts/sr3e.js'))
+    && /Hooks\.on\('deleteItem', \(item, options\) => \{ if \(!options\?\.sr3eModMove && !options\?\.sr3eDataFix\) _recordEssenceHoleOnRemoval\(item\); \}\);/.test(read('scripts/sr3e.js')));
   t.ok('install warns, never refuses: warnings go to notifications and the install goes ahead',
     /for \(const w of \[\.\.\.ItemMods\.warnings\(host, source\), \.\.\.ArmorMods\.installWarnings\(host, source\.toObject\(\)\),\s*\.\.\.CyberCapacity\.installWarnings\(host, source\.toObject\(\), graded\),\s*\.\.\.\(host\.type === 'firearm' \? WeaponAccessories\.installWarnings\(host, source\.toObject\(\)\) : \[\]\),\s*\.\.\.\(host\.type === 'firearm' \? Gunsmithing\.installWarnings\(host\.toObject\(\), source\.toObject\(\)\) : \[\]\)\]\) ui\.notifications\.warn\(w\);\s*const data = source\.toObject\(\);[\s\S]{0,1600}?const installed = ItemMods\.install\(ItemMods\.installed\(host\), data, newId\)/.test(glue));
 

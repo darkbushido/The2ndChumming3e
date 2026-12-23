@@ -7845,6 +7845,30 @@ export const MUTANTS = [
       'system.metamagic': fix.techniques.map(t => ({ key: t.key, grade: 0, via: '', area: t.area ?? '' })) } }),
   },
   {
+    id:     'johnson-stubs-magic-overwritten', suite: 'johnson-stubs',
+    module: '../scripts/data/johnson-stubs.mjs', klass: 'JohnsonStubs', method: 'magicUpdate',
+    was:    'the printed Magic Type, tradition and totem written over ones a GM had already chosen (TODO 326)',
+    impl:   (_actor, magic) => (magic ? Object.fromEntries(Object.entries(magic).map(([k, v]) => [`system.${k}`, v])) : null),
+  },
+  {
+    id:     'johnson-stubs-essence-summed', suite: 'johnson-stubs',
+    module: '../scripts/data/johnson-stubs.mjs', klass: 'JohnsonStubs', method: 'essenceRecorded',
+    was:    'the Trid Pirate cyberware swapped on a copy with no recorded Essence, moving the summed figure (LBB p.42)',
+    impl:   () => true,
+  },
+  {
+    id:     'johnson-stubs-second-cyberarm', suite: 'johnson-stubs',
+    module: '../scripts/data/johnson-stubs.mjs', klass: 'JohnsonStubs', method: 'has',
+    was:    'a cyberarm added beside the one a GM had already fitted (LBB p.42)',
+    impl:   (list, name) => list.some(i => i.name === name),
+  },
+  {
+    id:     'johnson-stubs-regraded-implant', suite: 'johnson-stubs',
+    module: '../scripts/data/johnson-stubs.mjs', klass: 'JohnsonStubs', method: 'stockImplant',
+    was:    'cyberears a GM had regraded, stressed or filled with mods were deleted (LBB p.42)',
+    impl:   () => true,
+  },
+  {
     id:     'johnson-stubs-half-suit', suite: 'johnson-stubs',
     module: '../scripts/data/johnson-stubs.mjs', klass: 'JohnsonStubs', method: 'complete',
     was:    'splitting removed the untouched half of a suit a GM had edited (TODO 326)',

@@ -172,6 +172,7 @@ function baseActor(name, page, {
   body = 3, quickness = 3, strength = 3, charisma = 3, intelligence = 3, willpower = 3,
   essence = 6, magic = 0, reflex = noBonus(), karmaPool = null,
   grade = 0, metamagic = [],
+  magicType = '', magicTradition = '', magicTotem = '',
 } = {}) {
   return {
     name,
@@ -192,6 +193,8 @@ function baseActor(name, page, {
        * the note stays a faithful transcription of the book's line. */
       professionalRating: pr ?? 0,
       // Initiate Grade and techniques (MitS; TODO 326) are the actor's own fields, not gear.
+      // Only what the printed entry says (TODO 326); blank otherwise.
+      magicType, magicTradition, magicTotem,
       initiateGrade: grade,
       metamagic: metamagic.map(([key, area = '']) => ({ key, grade: 0, via: '', area: area && `special:${area}` })),
       notes: cite(page, pr, karma),
@@ -291,6 +294,7 @@ const CONTACTS = [
       metatype: 'elf', pr: 3, karma: 4,
       body: 3, quickness: 5, strength: 3, charisma: 6, intelligence: 5, willpower: 5,
       magic: 6,
+      magicType: 'Conjurer',   // "an aspected conjurer"
     }),
     items: [
       skill('Athletics', 3, 'body'),
@@ -516,7 +520,8 @@ const CONTACTS = [
       skill('Trideography', 4, 'intelligence', 'knowledge'),
       skill('Zombie Sims', 4, 'intelligence', 'knowledge'),
       cyberware('Commlink 4', 0),
-      cyberware('Cyberear', 0),
+      cyberware('Obvious Cyberarm', 0),   // the book: "Cyberarm with electronics tools"
+      cyberware('Cybereyes', 0),
       cyberware('Display Link', 0),
       cyberware('Image Link', 0),
       cyberware('Opticam', 0),
@@ -1250,6 +1255,7 @@ const CONTACTS = [
       metatype: 'ork', pr: 4, karma: 2,
       body: 5, quickness: 6, strength: 6, charisma: 3, intelligence: 3, willpower: 3,
       magic: 6,
+      magicType: 'Adept', magicTradition: 'Somatic',   // "a somatic adept"
     }),
     items: [
       skill('Athletics', 6, 'body'),
@@ -1762,6 +1768,7 @@ const CONTACTS = [
       body: 3, quickness: 4, strength: 2, charisma: 4, intelligence: 6, willpower: 6,
       magic: 8,
       grade: 2, metamagic: [['centering', 'Incantations'], ['psychometry']],
+      magicTradition: 'Hermetic',
     }),
     items: [
       skill('Aura Reading', 4, 'intelligence'),
@@ -2055,6 +2062,7 @@ const CONTACTS = [
       metatype: 'dwarf', pr: 3, karma: 3,
       body: 4, quickness: 4, strength: 3, charisma: 4, intelligence: 5, willpower: 7,
       magic: 6,
+      magicTradition: 'Shamanic', magicTotem: 'Bear',
     }),
     items: [
       skill('Aura Reading', 4, 'intelligence', 'active', 'Auras 6'),
