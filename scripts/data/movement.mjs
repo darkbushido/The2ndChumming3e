@@ -115,6 +115,15 @@ export const Movement = {
     return { atk: Movement.testMod(atk, rough), def: Movement.testMod(def, rough) };
   },
 
+  /**
+   * What the melee window adds to an INTERCEPTOR's target number · SR3 p.108: Reach, movement and the attacker's own condition are the only
+   * modifiers, and Reach and wounds are already in the base. So: their movement, and whatever the GM typed on purpose — never the light,
+   * friends in the melee, superior position, a prone opponent or a further target.
+   */
+  interceptorDelta({ move = '', rough = false, situational = 0 } = {}) {
+    return Movement.testMod(move, rough) + (Math.trunc(Number(situational)) || 0);
+  },
+
   /** The same, as words — for the card when no window opened. */
   meleeNote({ atk = '', def = '', rough = false } = {}, atkName = 'Attacker', defName = 'Defender') {
     const d = Movement.meleeDeltas({ atk, def, rough });

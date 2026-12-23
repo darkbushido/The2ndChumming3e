@@ -59,7 +59,7 @@ paths:
    - **The map decides first** (TODO 325): `ctx.sight` (`SR3ESenses.attackSight` — each token's `sight.visionMode`, the light
      on the target's square) → `preVisionKey(v, cond, mode)`: the token's mode wins (natural column if the character has a
      natural source, else cyber; ultrasound/astral → Normal + a GM's-call note); no token → `bestVisionKey`. The condition
-     starts at `lightCondition` (dark → Full Darkness, dim → Partial Light), or the worse of it and smoke (`preCondition`).
+     starts at `lightCondition` (dark → Full Darkness, dim → Partial Light; nothing on a scene with token vision off), or the worse of it and smoke (`preCondition`).
    - **👁 Vision reminder** (TODO 99, `detectVision`/`visionReminder` in `SR3ECombatModifiers.js`).
      ⚠ Replaced eyes lose racial vision (SR3 p.299) — only an actual replacement item or **Cat's Eyes** counts.
      ⚠ **Cat's Eyes are NATURAL** (M&M p.64). ⚠ Thermosense Organs are not vision (M&M p.75).

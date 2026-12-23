@@ -35,6 +35,26 @@ export const CHAT_LOG = '#chat';
 /** System id — used for flag reads. */
 export const SYSTEM = 'The2ndChumming3e';
 
+const movementPrompt = page => page.locator('dialog.application, .application.dialog')
+  .filter({ has: page.locator('.window-title', { hasText: /Movement this Combat Turn/ }) }).first();
+
+/**
+ * The movement prompt (TODO 429) opens at a fighter's first activation, over whatever the script has just opened: skip it, as a player
+ * would, before the next click. On for every seat; a spec about the prompt itself turns it off (and on again: seats are shared).
+ * ⚠ Pressed in the page and never waited for: an open sheet may cover the button and the prompt may be closing already; a handler that
+ * waits stalls the whole test.
+ */
+export async function skipMovementPrompt(page, on = true) {
+  const prompt = movementPrompt(page);
+  await page.removeLocatorHandler(prompt);
+  if (!on) return;
+  await page.addLocatorHandler(prompt, () => page.evaluate(() => {
+    for (const d of document.querySelectorAll('.application.dialog')) {
+      if (/Movement this Combat Turn/.test(d.querySelector('.window-title')?.textContent ?? '')) d.querySelector('button[data-action="skip"]')?.click();
+    }
+  }), { noWaitAfter: true });
+}
+
 /**
  * Join the world as `userName` in its own context.
  *
@@ -44,6 +64,7 @@ export const SYSTEM = 'The2ndChumming3e';
 export async function joinAs(browser, userName) {
   const context = await browser.newContext({ viewport: { width: 1400, height: 900 } });
   const page    = await context.newPage();
+  await skipMovementPrompt(page);
 
   await page.goto(BASE, { waitUntil: 'domcontentloaded' });
 

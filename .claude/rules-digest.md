@@ -18,10 +18,10 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `karma-and-economy.md` 11bb65dcd50d
 - `magic.md` b28d31f918d7
 - `matrix.md` cc8305b88f42
-- `melee-combat.md` fb22270d2ef4
+- `melee-combat.md` 05a1a890918f
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` 38fe61b94062
+- `ranged-combat.md` a4739ac500f8
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` c18952291565
 
@@ -146,7 +146,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 ## melee-combat
 - **Melee combat flow** — SR3 p.121-123, SR3 p.122
-- **The GM's melee TN window** — SR3 p.122, SR3 p.123 — scripts/data/melee-prone.mjs
+- **The GM's melee TN window** — SR3 p.122, SR3 p.123, SR3 p.108 — scripts/data/melee-prone.mjs
 - **⚠ Reach is a DIFFERENTIAL, and applying it is the fighter's CHOICE** — SR3 p.121
 - **The melee tie goes to the ATTACKER** — SR3 p.122
 - **Full Defense** — SR3 p.123-124, SR3 p.108, SR3 p.124, SR3 p.113 — tests/full-defense.test.mjs

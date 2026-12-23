@@ -119,6 +119,10 @@ export async function run(t) {
   t.ok('the first gun charges ONE action for the pair, by Hands.pairAction', /Hands\.pairAction\(fireModeResult\?\.mode, _pair\.mode\)/.test(itemSrc));
   t.ok('the second gun of a pair is not charged', /!options\.quickDrawn && !options\.pairedShot/.test(itemSrc));
   t.ok('the fire dialog adds the other gun recoil with Hands.pairRecoil', /Hands\.pairRecoil\(recoilTN, otherFresh\)/.test(itemSrc));
+  // 2026-12-23: a nearly empty clip redid the recoil without the other gun, and the second gun counted the first one's rounds twice.
+  t.ok('a short burst keeps the other gun\'s recoil', /fireModeResult\.recoilTN = Hands\.pairRecoil\(again\(_roundsBefore\), _otherRecoil\)/.test(itemSrc));
+  t.ok('…counts from before the first gun fired', /_roundsBefore = options\.pairedShot\?\.roundsBefore \?\?/.test(itemSrc));
+  t.ok('…and hands the second gun its shorter kick', /fireModeResult\.pair\.ownFresh = again\(0\)/.test(itemSrc));
   t.ok('the second gun adds the first one recoil', /Hands\.pairRecoil\(own, options\.pairedShot\.otherFresh\)/.test(itemSrc));
   t.ok('Quick Draw rolls one test per gun at +2 when two are drawn', /RW\.quickDrawTN\(\{ holstered: choice\.holstered, two \}\)/.test(itemSrc) && /for \(const gun of two \? \[item, mate\] : \[item\]\)/.test(itemSrc));
   t.ok('the melee flow adds the matched-blade bonus to Power for either fighter', /Hands\.bladePairBonus\(fighter\.system\?\.attributes\?\.strength\?\.value\)/.test(itemSrc) && /_defPair/.test(itemSrc));

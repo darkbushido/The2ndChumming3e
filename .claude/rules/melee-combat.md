@@ -41,6 +41,8 @@ paths:
   (`MeleeProne.side`, with **both** — each has a prone opponent, −2/−2) and shows a 🔻 hint. Never locked. With no
   window the flow applies `MeleeProne.deltas` itself, like the +2s above, and the boxing card says so
   (`ctx.autoProne` → `MeleeProne.cardNote`; null when the window opened — the maintainer, 2026-10-23).
+- **Interception** (SR3 p.108): the interceptor's TN 4 takes only Reach, movement and their own condition, so with `interception` set `sumMeleeModifiers`
+  gives the attacker `Movement.interceptorDelta` (movement plus the GM's typed number) and nothing else; the passer's side is an ordinary defence.
 - ⚠ **Visibility halves in melee** (SR3 p.123: half, round down, except Full Darkness) — `meleeVisibilityModifier`.
 
 #### ⚠ Reach is a DIFFERENTIAL, and applying it is the fighter's CHOICE  · *SR3 p.121*

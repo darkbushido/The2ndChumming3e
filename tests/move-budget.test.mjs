@@ -87,13 +87,15 @@ export async function run(t) {
   t.ok('…and is installed as CONFIG.Token.rulerClass', /CONFIG\.Token\.rulerClass = SR3ETokenRuler/.test(ruler));
   t.ok('the feature has a GM world setting', /scope: 'world'[^]{0,80}config: true[^]{0,60}Boolean/.test(ruler) && /SETTING = 'moveRuler'/.test(ruler));
   t.ok('…and turning it off falls straight through to the core ruler', /if \(!rates \|\| !style\?\.width\) return style/.test(ruler));
-  t.ok('the round\'s distance is Foundry\'s own history total', /movement\?\.history\?\.distance/.test(ruler));
+  t.ok('the round\'s distance is Foundry\'s own history total', /MoveBudget\.roundDistance\(movement\)/.test(ruler));
+  const R = m => MoveBudget.roundDistance(m);
+  t.eq('…the path before this move and the move itself: the first dash counts, a second adds up', [R({ history: { distance: 0 }, passed: { distance: 10 } }), R({ history: { distance: 4 }, passed: { distance: 4 } }), R(undefined)], [10, 8, 0]);
   t.ok('the switch is a dialog the user answers — it only writes on Yes', /if \(yes\) await actor\.update\(\{ 'system\.movementMode': offer\.to \}\)/.test(ruler));
   t.ok('the prompt is for the one who decides for the token', /deciderFor\(actor\) !== game\.user\.id\) return/.test(ruler));
   t.ok('…once per token per Combat Turn, a skip included, remembered on the combatant', /await _claim\(cbt, 'ask'\)/.test(ruler) && /combatant\.setFlag\(SYS, FLAG,/.test(ruler) && /FLAG = 'moveAsked'/.test(ruler));
   t.ok('…the switch offer is remembered the same way', /_claim\(tokenDoc\.combatant, `offer:\$\{offer\.to\}`\)/.test(ruler));
   t.ok('…and the memory is cleared with the Combat Turn upkeep', /unsetFlag\('The2ndChumming3e', 'moveAsked'\)/.test(combat));
-  t.ok('measured distance is converted from the scene units to metres before it meets a rate', /toMetres\(movement\?\.history\?\.distance/.test(ruler) && (ruler.match(/toMetres\(waypoint\.measurement\?\.distance/g) ?? []).length >= 3);
+  t.ok('measured distance is converted from the scene units to metres before it meets a rate', /toMetres\(MoveBudget\.roundDistance\(movement/.test(ruler) && (ruler.match(/toMetres\(waypoint\.measurement\?\.distance/g) ?? []).length >= 3);
   t.ok('…the label speaks metres', /context\.cost\.units = `m \//.test(ruler));
   t.ok('the tracker row and the HUD are guarded against double insertion', /row\.querySelector\('\.sr3e-move-declare'\)/.test(ruler) && /el\.querySelector\('\.sr3e-move-hud'\)/.test(ruler));
   t.ok('…and only for owners', (ruler.match(/actor\.isOwner/g) ?? []).length >= 2);

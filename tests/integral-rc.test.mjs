@@ -69,6 +69,7 @@ export async function run(t) {
   const saTN = SR3EItem.recoilTN(sa);
   t.is('…a bipod (RC 2) on a second SA shot saves only the recoil there is', SR3EItem.podSaving({ ...sa, tn: saTN }, 2), saTN);
   t.is('…no recoil this shot: nothing', SR3EItem.podSaving({ mode: 'SS', roundsBefore: 0, roundsThisShot: 1, totalComp: 0, tn: 0 }, 6), 0);
+  t.is('…the other gun\'s recoil (p.112) is not this gun\'s to save', SR3EItem.podSaving({ mode: 'BF', roundsBefore: 0, totalComp: 0, tn: 6, other: 3 }, 2), 2);
   t.is('…no fire-mode data (a bow): nothing', SR3EItem.podSaving(null, 6), 0);
 
   const item = read('scripts/documents/SR3EItem.js');

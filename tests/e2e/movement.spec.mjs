@@ -1,0 +1,164 @@
+/**
+ * Movement: the once-a-round declaration, the round's budget and the figures on tests — TESTING.md §184 (TODO 390) and §202 (TODO 429).
+ *
+ * Player2 owns the runner (Quickness 6: walk 6 m, run 18 m); a second fighter is the GM's. The scene has 1 m squares. Not covered: the
+ * ruler's colours while a mouse drags (unit-tested in move-budget; a look in the browser).
+ * ⚠ The seats normally skip the movement prompt by themselves (`skipMovementPrompt`); it is off here.
+ */
+import { test, expect } from './fixtures.mjs';
+import { fireAndForget, deleteActors, sweepTestActors, clearChatAll, closeDialogs, skipMovementPrompt } from './foundry.mjs';
+
+const RUNNER = '__TEST Move Runner';
+const OTHER = '__TEST Move Other';
+const SCENE = '__TEST Move Scene';
+
+const titled = (page, re) => page.locator('.application.dialog, dialog[open]').filter({ has: page.locator('.window-title', { hasText: re }) }).first();
+const PROMPT = /Movement this Combat Turn/;
+const press = (page, re, action) => titled(page, re).locator(`button[data-action="${action}"]`).evaluate(b => b.click());
+
+test.describe('movement (TODO 390 / 429)', () => {
+  test.describe.configure({ timeout: 240_000 });
+  let ids = [], combatId = null, prev = null;
+
+  test.beforeEach(async ({ janitor, player2 }) => {
+    for (const p of [janitor.page, player2.page]) await skipMovementPrompt(p, false);
+    const page = janitor.page;
+    await clearChatAll(page);
+    await sweepTestActors(page);
+    const r = await page.evaluate(async ({ RUNNER, OTHER, SCENE }) => {
+      await game.scenes.getName(SCENE)?.delete();
+      const scene = await Scene.create({ name: SCENE, width: 3000, height: 1500, padding: 0, grid: { type: 1, size: 50, distance: 1, units: 'm' }, tokenVision: false });
+      const attributes = { body: { base: 4 }, quickness: { base: 6 }, strength: { base: 4 }, charisma: { base: 3 }, intelligence: { base: 4 }, willpower: { base: 4 } };
+      const items = [{ name: 'Athletics', type: 'skill', system: { rating: 4, linkedAttribute: 'body', category: 'Active' } }];
+      const u = game.users.getName('Player2');
+      const a = await Actor.create({ name: RUNNER, type: 'character', ownership: { default: 0, [u.id]: 3 }, system: { attributes } });
+      await a.createEmbeddedDocuments('Item', items);
+      const b = await Actor.create({ name: OTHER, type: 'npc', system: { attributes } });
+      const toks = await scene.createEmbeddedDocuments('Token', [
+        (await a.getTokenDocument({ x: 100, y: 200 })).toObject(), (await b.getTokenDocument({ x: 100, y: 800 })).toObject()]);
+      const prev = canvas.scene?.id ?? null;
+      await scene.view();
+      const c = await Combat.create({ active: true });   // no scene: Player2 looks at another one, and their tracker must still show it
+      await c.createEmbeddedDocuments('Combatant', [a, b].map((x, i) =>
+        ({ actorId: x.id, tokenId: toks.find(t => t.name === x.name).id, sceneId: scene.id, initiative: 25 - i })));
+      return { ids: [a.id, b.id], combatId: c.id, prev };
+    }, { RUNNER, OTHER, SCENE });
+    ({ ids, combatId, prev } = r);
+  });
+
+  test.afterEach(async ({ janitor, player2 }) => {
+    for (const p of [janitor.page, player2.page]) await skipMovementPrompt(p);
+    await closeDialogs(player2.page, janitor.page);
+    await janitor.page.evaluate(async ({ combatId, prev, SCENE }) => {
+      await game.combats.get(combatId)?.delete();
+      if (prev) await game.scenes.get(prev)?.view();
+      await game.scenes.getName(SCENE)?.delete();
+    }, { combatId, prev, SCENE });
+    await deleteActors(janitor.page, ids);
+    await sweepTestActors(janitor.page);
+    await clearChatAll(janitor.page);
+  });
+
+  const mode = page => page.evaluate(n => game.actors.getName(n).system.movementMode, RUNNER);
+  const start = page => page.evaluate(id => game.combats.get(id).startCombat(), combatId);
+  const step = (page, m) => page.evaluate(async ({ m, SCENE, n }) => {
+    const t = game.scenes.getName(SCENE).tokens.find(x => x.name === n);
+    await t.update({ x: t.x + m * 50 });
+  }, { m, SCENE, n: RUNNER });
+  const next = page => page.evaluate(id => game.combats.get(id).nextTurn(), combatId);
+  const acting = page => page.evaluate(id => game.combats.get(id).combatant.name, combatId);
+
+  test('asked once a round, on the right client; skipped is not asked again; a new round asks afresh', async ({ janitor, player2 }) => {
+    await start(janitor.page);
+    const p2 = titled(player2.page, PROMPT);
+    await p2.waitFor({ state: 'visible', timeout: 20_000 });
+    await expect(p2).toContainText(/walking up to 6 m .*running up to 18 m/i);
+    expect(await titled(janitor.page, PROMPT).count(), 'the player answers for the player\'s character').toBe(0);
+    await press(player2.page, PROMPT, 'skip');
+    expect(await mode(player2.page)).toBe('');
+    await next(janitor.page);
+    await titled(janitor.page, PROMPT).waitFor({ state: 'visible', timeout: 20_000 });      // the NPC: the GM
+    await press(janitor.page, PROMPT, 'walk');
+    await next(janitor.page);                                                                // the runner's second pass
+    await expect.poll(() => acting(janitor.page), { timeout: 15_000 }).toBe(RUNNER);
+    await player2.page.waitForTimeout(1500);
+    expect(await titled(player2.page, PROMPT).count(), 'skipped once, not asked again this Combat Turn').toBe(0);
+
+    // One Move… select on each row the player owns, none on the others, however often the tracker draws.
+    await player2.page.evaluate(async () => { await ui.combat.render(true); await ui.combat.render(true); });
+    await expect(player2.page.locator('#combat .sr3e-move-declare')).toHaveCount(1);
+
+    await janitor.page.evaluate(id => game.combats.get(id).nextRound(), combatId);
+    expect(await janitor.page.evaluate(n => game.actors.getName(n).system.movementMode, OTHER), 'a declaration lasts one Combat Turn').toBe('');
+    // Whoever acts first is asked; bring the runner up if the dice put them second.
+    if (await acting(janitor.page) !== RUNNER) await next(janitor.page);
+    await titled(player2.page, PROMPT).waitFor({ state: 'visible', timeout: 20_000 });
+    await press(player2.page, PROMPT, 'run');
+    await expect.poll(() => mode(janitor.page)).toBe('run');
+  });
+
+  test('the budget is the whole round\'s; running is offered once and never applied', async ({ janitor, player2 }) => {
+    const page = janitor.page;   // the mover: an owner whose client shows the scene
+    await start(page);
+    await titled(player2.page, PROMPT).waitFor({ state: 'visible', timeout: 20_000 });
+    await press(player2.page, PROMPT, 'walk');
+    await expect.poll(() => mode(page)).toBe('walk');
+    const SWITCH = /switch to running/i;
+    await step(page, 4);
+    await page.waitForTimeout(800);
+    expect(await titled(page, SWITCH).count(), '4 m is within the walk').toBe(0);
+    await next(page);
+    await titled(page, PROMPT).waitFor({ state: 'visible', timeout: 20_000 });
+    await press(page, PROMPT, 'skip');
+    await next(page);                                                                         // the runner's second pass
+    await step(page, 4);                                                                      // 8 m in all
+    await titled(page, SWITCH).waitFor({ state: 'visible', timeout: 15_000 });
+    await expect(titled(page, SWITCH)).toContainText('8 m');
+    await press(page, SWITCH, 'no');
+    expect(await mode(page), 'offered, not applied').toBe('walk');
+    await step(page, 1);
+    await page.waitForTimeout(800);
+    expect(await titled(page, SWITCH).count(), 'declined once, no nagging').toBe(0);
+
+    // What the ruler works from: the rates, and the round's distance so far.
+    const look = await page.evaluate(({ SCENE, n }) => {
+      const t = game.scenes.getName(SCENE).tokens.find(x => x.name === n);
+      const tr = game.sr3e.SR3EMoveRuler.tracked(t);
+      return { tr, moved: Math.round(t.measureMovementPath(t.movementHistory).distance) };
+    }, { SCENE, n: RUNNER });
+    expect([look.tr.walk, look.tr.run, look.moved], 'walk, run, moved this round').toEqual([6, 18, 9]);
+
+    await page.evaluate(id => game.combats.get(id).nextRound(), combatId);
+    expect(await page.evaluate(({ SCENE, n }) => game.scenes.getName(SCENE).tokens.find(x => x.name === n).movementHistory.length, { SCENE, n: RUNNER }),
+      'a new Combat Turn starts at 0 m').toBe(0);
+  });
+
+  test('running and walking on a skill, an attribute and a sprint (SR3 p.108)', async ({ player2 }) => {
+    const page = player2.page;
+    const tn = async (fn, sel) => {
+      await fireAndForget(page, fn);
+      const box = page.locator(sel).last();
+      await box.waitFor({ state: 'visible', timeout: 15_000 });
+      const v = await box.inputValue();
+      await closeDialogs(page);
+      return Number(v);
+    };
+    const out = {};
+    for (const m of ['', 'still', 'walk', 'run']) {
+      await page.evaluate(({ n, m }) => game.actors.getName(n).update({ 'system.movementMode': m }), { n: RUNNER, m });
+      await page.evaluate(n => game.actors.getName(n).sheet.render({ force: true }), RUNNER);
+      const sheet = `const s = game.actors.getName(${JSON.stringify(RUNNER)}).sheet; await new Promise(r => setTimeout(r, 300));`;
+      out[m] = [
+        await tn(`${sheet} s.element.querySelector('[data-action="rollSkill"]').click();`, '#sr-tn'),
+        await tn(`${sheet} s.element.querySelector('[data-action="rollAttr"]').click();`, '#sr-tn'),
+      ];
+    }
+    expect(out).toEqual({ '': [4, 4], still: [4, 4], walk: [5, 5], run: [8, 8] });
+
+    const before = await page.evaluate(n => { const s = game.actors.getName(n).system; return [s.attributes.quickness.value, s.movementMode]; }, RUNNER);
+    await page.evaluate(async n => { await game.sr3e.SR3EActor.sprint(game.actors.getName(n)); }, RUNNER);
+    await expect.poll(() => page.evaluate(() => game.messages.contents.some(m => /Athletics \(Running\)/.test(m.content) && /Walk \d+ m, run \d+ m a turn/.test(m.content))),
+      { timeout: 20_000 }).toBe(true);
+    expect(await page.evaluate(n => { const s = game.actors.getName(n).system; return [s.attributes.quickness.value, s.movementMode]; }, RUNNER), 'stated, not applied').toEqual(before);
+  });
+});

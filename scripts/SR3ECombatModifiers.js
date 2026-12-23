@@ -729,6 +729,7 @@ export function meleeModifierGroups() {
  * @param {string} [state.visibilityVisionDef]  the defender's vision
  * @param {string} [state.visibilityVision]     both, when the per-side keys are absent
  * @param {number} [state.blindFireAtk]   Blind Fire on the attacker's TN (half value, TODO 357) · `blindFireDef` likewise
+ * @param {boolean} [state.interception]  the attacker is intercepting a passer-by (p.108)
  * @returns {{atk:number, def:number}}
  */
 export function sumMeleeModifiers(state = {}) {
@@ -781,6 +782,11 @@ export function sumMeleeModifiers(state = {}) {
     if (side === 'def')       def += sit;
     else if (side === 'both') { atk += sit; def += sit; }
     else                      atk += sit;
+  }
+
+  // Interception (p.108): the interceptor's TN 4 takes movement alone from this window. The passer's side is an ordinary defence.
+  if (state.interception === true) {
+    atk = Movement.interceptorDelta({ move: state.moveAtk, rough: state.moveRough === true, situational: state.situationalSide === 'def' ? 0 : sit });
   }
 
   return { atk, def };

@@ -527,10 +527,11 @@ export class SR3ESenses {
 
   /**
    * The light on a point of the canvas: 'bright', 'dim' or 'dark' (TODO 325) — the strongest band of any active,
-   * visible light source whose lit shape holds the point (the scene's global light counts). '' with no canvas.
+   * visible light source whose lit shape holds the point (the scene's global light counts). '' with no canvas, or on a scene that does not use token vision.
    */
   static lightAt(point) {
     if (!canvas?.ready || !point) return '';
+    if (canvas.scene?.tokenVision === false) return '';   // the scene shows everything to everyone, so its lights say nothing (found 2026-12-23)
     let best = 0;
     const sources = [...(canvas.effects?.lightSources ?? [])];
     const global = canvas.environment?.globalLightSource;

@@ -7419,7 +7419,7 @@ _prepareCharacter(sys, attr) {
                 : `— ${atk.name}`}
               <span style="color:var(--sr-dim)">(already in the target numbers)</span>
             </div>` : ''}
-          ${SR3EActor.multiOpponentLine(ctx.multiOpponent, atk.name)}
+          ${ctx.interception ? '' : SR3EActor.multiOpponentLine(ctx.multiOpponent, atk.name)}
           ${ctx.interception ? `<div class="sr-melee-intercept-note" style="font-size:11px;color:var(--sr-amber);margin:-2px 0 6px;text-align:center">
               🛑 ${Movement.interception(true).note}</div>` : ''}
           ${ctx.autoMoveNote ? `<div class="sr-melee-move-note" style="font-size:11px;color:var(--sr-accent);margin:-2px 0 6px;text-align:center">

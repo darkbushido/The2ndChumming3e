@@ -4451,6 +4451,31 @@ export const MUTANTS = [
     impl:   () => false,
   },
   {
+    id:     'interceptor-pays-for-the-dark',
+    suite:  'melee-modifiers',
+    module: '../scripts/data/movement.mjs', klass: 'Movement', method: 'interceptorDelta',
+    was:    'an Interception took the whole melee window (darkness, friends, position) instead of movement alone (SR3 p.108, found 2026-12-23)',
+    impl:   ({ situational = 0 } = {}) => 8 + (Number(situational) || 0),
+  },
+  {
+    id:     'move-offer-one-move-late',
+    suite:  'move-budget',
+    module: '../scripts/data/move-budget.mjs', klass: 'MoveBudget', method: 'roundDistance',
+    was:    'core\'s movement history stops before the move just made, so a 10 m dash while walking offered nothing (found 2026-12-23)',
+    impl:   m => Number(m?.history?.distance) || 0,
+  },
+  {
+    id:     'pod-saves-the-other-guns-recoil',
+    suite:  'integral-rc',
+    module: '../scripts/documents/SR3EItem.js', klass: 'SR3EItem', method: 'podSaving',
+    was:    'of two guns, a pod on one took the other gun\'s recoil off too (SR3 p.112; found 2026-12-23)',
+    impl:   function (recoil, extraRC) {
+      const rc = Math.max(0, Number(extraRC) || 0);
+      if (!recoil || !rc) return 0;
+      return Math.max(0, (Number(recoil.tn) || 0) - this.recoilTN({ ...recoil, totalComp: (Number(recoil.totalComp) || 0) + rc }));
+    },
+  },
+  {
     id:     'combatant-flag-moves-the-turn',
     suite:  'combatant-order',
     module: '../scripts/data/combatant-order.mjs', klass: 'CombatantOrder', method: 'dropsStamp',
@@ -10572,7 +10597,7 @@ export const MUTANTS = [
   },
   {
     id: 'ruler-colours-scene-units', suite: 'move-budget',
-    source: { file: 'scripts/SR3EMoveRuler.js', to: "const total = toMetres(movement?.history?.distance ?? 0);", from: "const total = movement?.history?.distance ?? 0;" },
+    source: { file: 'scripts/SR3EMoveRuler.js', to: "const total = toMetres(MoveBudget.roundDistance(movement));", from: "const total = MoveBudget.roundDistance(movement);" },
     was: 'the switch offer comparing scene units straight against metre rates',
   },
   /* ── Edges and Flaws · TODO 432 ─────────────────────────────────────────────── */

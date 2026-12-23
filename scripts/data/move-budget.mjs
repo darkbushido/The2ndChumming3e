@@ -103,6 +103,12 @@ export const MoveBudget = {
   },
 
   /**
+   * How far a token has moved this Combat Turn, in scene units, from the operation the `moveToken` hook is given. ⚠ Core's `history` is the
+   * path BEFORE this movement; what was just moved is `passed`. Reading the history alone made every offer one move late (found 2026-12-23).
+   */
+  roundDistance(movement) { return num(movement?.history?.distance) + num(movement?.passed?.distance); },
+
+  /**
    * What to OFFER (never apply) once the round's movement is known.
    *  - declared walking, moved past the walking rate but within the running rate  -> offer running;
    *  - nothing declared (or Stationary), and the token moved at all                -> offer to declare what it did.

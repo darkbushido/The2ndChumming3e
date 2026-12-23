@@ -2583,14 +2583,14 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
       sheet shows its Hands (a compendium rifle 2, a pistol 1). — ✅ 2026-12-03, `tests/e2e/action-ledger.spec.mjs` (Hands read by `Hands.handsFor`, not off the item sheet)
 - [x] Two ready pistols, fire one → the GM window's Gear group pre-ticks "Using a second firearm +2" and
       does NOT tick smartlink/laser; holster the second → neither. Two assault rifles → never ticked. — ✅ 2026-12-03, `tests/e2e/accessories.spec.mjs` (the GM window opened directly with that weapon)
-- [ ] **Two guns, one action (TODO 49, SR3 p.106, p.112).** Ready two pistols (or a pistol and an SMG) on a PC in a started
+- [x] *(live 2026-12-23, `tests/e2e/two-guns.spec.mjs`)* **Two guns, one action (TODO 49, SR3 p.106, p.112).** Ready two pistols (or a pistol and an SMG) on a PC in a started
       combat; fire one → the fire dialog shows **Fire both** (ticked) and the other gun's mode. Confirm with SA + SA → two
       attack tests, one per gun, and exactly **one** Simple pip filled (the ledger reads "Pistol (SA) + Pistol (SA)"); the
       GM's TN window offers *second firearm* (+2) pre-ticked on both. Untick **Fire both** → one gun, one Simple.
-- [ ] **Recoil crosses over (p.112).** Both guns on BF, no compensation → each gun's recoil row reads **+6** (own +3, other's +3);
+- [x] *(live 2026-12-23, `tests/e2e/two-guns.spec.mjs`; two bursts, also with one clip nearly empty; the RC 3 and SS cases are unit-tested only)* **Recoil crosses over (p.112).** Both guns on BF, no compensation → each gun's recoil row reads **+6** (own +3, other's +3);
       give one gun RC 3 → that gun's own +0 but the other's +3 still lands on it. A pistol on SS with a gun on BF: the SS gun takes +3.
-- [ ] **Full auto with the `cc` book OFF cannot be paired:** with FA chosen the Fire-both box does nothing and the shot is one gun, one Complex. (With it on, §142.)
-- [ ] **Quick-drawing two (p.107).** Both guns holstered → the not-ready dialog offers **Draw both**; ticked → two Reaction (6) tests
+- [x] *(live 2026-12-23, `tests/e2e/two-guns.spec.mjs`)* **Full auto with the `cc` book OFF cannot be paired:** with FA chosen the Fire-both box does nothing and the shot is one gun, one Complex. (With it on, §142.)
+- [x] *(live 2026-12-23, `tests/e2e/two-guns.spec.mjs`)* **Quick-drawing two (p.107).** Both guns holstered → the not-ready dialog offers **Draw both**; ticked → two Reaction (6) tests
       (4 +2 each; holstered), one Quick Draw charged; a test that clears readies and offers 🎯 Fire for that gun, a fumble can't fire.
 - [ ] **Matched implant blades (p.121).** A character with two Spurs (or Spur + Hand Razors), Strength 6: the melee called-shot dialog
       shows "Matched implant blades +3 Power", ticked; the boxing card's attacker code reads 9M (6M +3). Unticked → 6M. The defender
@@ -5057,12 +5057,12 @@ After `npm run packs:build` (Foundry closed) and a world migration run (0.10.0 s
 
 ## 184. 🏃 Movement on every test, Athletics (Running), Interception (TODO 390 — SR3 p.108; reload all clients, no restart)
 Give a token Quickness 5, then walk through each step with its movement set on the sheet's **Movement** box.
-- [ ] **Skill roll:** declare *Running*, open a skill roll: the TN starts at **8** (4 + 4) with a 🏃 note; *Walking* starts at **5**; *Stationary* and *not declared* at 4. Edit the TN by hand and roll: your number is used.
-- [ ] **Attribute roll** (click an attribute): the same, 8 / 5 / 4.
+- [x] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`; the 🏃 note and the hand-edited number not checked)* **Skill roll:** declare *Running*, open a skill roll: the TN starts at **8** (4 + 4) with a 🏃 note; *Walking* starts at **5**; *Stationary* and *not declared* at 4. Edit the TN by hand and roll: your number is used.
+- [x] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`)* **Attribute roll** (click an attribute): the same, 8 / 5 / 4.
 - [ ] **Melee, GM window:** the **Movement** row sits under *The fight*. Declare the attacker *Running* and the defender *Walking*: the row preselects both and the two TNs read **+4 / +1**. Tick *Rough or difficult ground*: **+6 / +2**. Set both selects to *not moving*: back to the plain TNs.
 - [ ] **Melee, no window** (NPC against NPC, or *gmApprovesTN* off): the TNs carry each declared mover's figure and the card shows a 🏃 line ending *(already in the target numbers)*.
 - [ ] **Spell, touch or personal:** declare the caster *Running* and cast: the TN note says *running +4 (p.108)*. A ranged spell with the GM window: the caster's *Attacker running* row is ticked, and the note does **not** add a second +4.
-- [ ] **Athletics (Running):** press 🏃 Sprint with a character trained in Athletics (Running): one Complex Action charged, a roll against 4 (with the wound modifier), then a card stating *Quickness +N* and the walk, run and per-pass metres. The sheet's Quickness and movement box do not change. With no Athletics skill the card header says *defaulting to Body* and the TN is 8.
+- [ ] *(partly: `tests/e2e/movement.spec.mjs`, 2026-12-23, started from code with a trained character — the card appears and the sheet's Quickness and movement do not change; the button, the Complex Action charge and defaulting not checked)* **Athletics (Running):** press 🏃 Sprint with a character trained in Athletics (Running): one Complex Action charged, a roll against 4 (with the wound modifier), then a card stating *Quickness +N* and the walk, run and per-pass metres. The sheet's Quickness and movement box do not change. With no Athletics skill the card header says *defaulting to Body* and the TN is 8.
 - [ ] **Interception:** press 🛑 Intercept as the one who stands still; pick the passer. A dialog offers *Declare Full Defense* (No leaves them as they are). The melee card shows the 🛑 Interception line, the attacker's TN is **4** plus Reach, movement and wounds only, and **no** Complex Action appears in the Open combat steps panel or the action ledger. Weapon ready: its skill; nothing ready: Unarmed.
 - [ ] A token that takes damage from the Interception is **not** stopped by the system (the card says so; the GM moves it).
 
@@ -5258,13 +5258,13 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 ## 202. 🏃 The walk/run ruler — declare once a round, colour the drag against the round's budget (TODO 429 — SR3 p.108, p.132; JS only, **reload all clients**, no restart; GM and one player in a started combat on a gridded scene, 1 square = 1 m (the units step uses feet); a character with Quickness 6 (walk 6 / run 18), a vehicle with Speed 20)
 - [ ] **World setting** "Walk/run movement ruler" exists (System settings), default on.
-- [ ] Begin an encounter. At the Quickness 6 character's **first activation** the owner gets a "Movement this Combat Turn" dialog (Stationary / Walking / Running / Skip) naming walk 6 m, run 18 m. **Skip**: no declaration, and it does **not** ask again at that token's later passes this round. Next round it asks again.
-- [ ] The GM seeing the NPC's first activation gets the same dialog for an NPC (and a player's character prompts the **player**, not the GM).
-- [ ] Combat tracker row: a small **Move…** select on rows you own (none on others'); choosing Walking sets the sheet's Movement field. Re-render the tracker twice (next turn): still one select per row.
+- [x] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`)* Begin an encounter. At the Quickness 6 character's **first activation** the owner gets a "Movement this Combat Turn" dialog (Stationary / Walking / Running / Skip) naming walk 6 m, run 18 m. **Skip**: no declaration, and it does **not** ask again at that token's later passes this round. Next round it asks again.
+- [x] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`)* The GM seeing the NPC's first activation gets the same dialog for an NPC (and a player's character prompts the **player**, not the GM).
+- [x] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`; choosing from the menu not driven)* Combat tracker row: a small **Move…** select on rows you own (none on others'); choosing Walking sets the sheet's Movement field. Re-render the tracker twice (next turn): still one select per row.
 - [ ] Token HUD (token in combat): a running-man button; click opens the same dialog. Not shown for tokens out of combat or for vehicles.
 - [ ] **Drag the token** 4 m: the ruler line, the grid squares and the waypoint dot are **green**; the label reads "4 m / walk 6 · run 18". Drag 10 m: green to 6 m, then **yellow**. Drag 25 m: yellow to 18 m, then **red**. The drop is never refused.
 - [ ] **Whole-round budget:** declare Walking. Move 4 m and release; at the next activation (pass 2) drag 4 m more: the ruler is green to 6 m **total** (2 m left) and yellow after — the 4 m already moved counts. The first move's history is still there (not cleared by the turn change).
-- [ ] While declared **Walking**, release a move that ends past 6 m: a dialog "Switch to running?" appears. **Leave it** keeps Walking and nothing else happens; repeat past 6 m next move: it does not nag again this round. Accepting switches the sheet to Running (+4 on tests).
+- [x] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`; accepting not driven)* While declared **Walking**, release a move that ends past 6 m: a dialog "Switch to running?" appears. **Leave it** keeps Walking and nothing else happens; repeat past 6 m next move: it does not nag again this round. Accepting switches the sheet to Running (+4 on tests).
 - [ ] Declared **Running**: moving 10 m offers nothing; moving 25 m offers nothing (red ruler only).
 - [ ] Nothing declared and you move: offered to declare Walking (within 6 m) or Running.
 - [ ] Next Combat Turn: the declaration is cleared (as before), the ruler restarts at 0 m, and the movement history is gone.
@@ -5508,3 +5508,8 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 - [ ] Drag a sedan, a truck, a tank and a jet onto a scene: at rotation 0 each one's front points down the screen.
 - [ ] With Foundry's *Automatic Token Rotation* on, drive one across the map: it leads with its front.
+
+## 229. 🛑 Interception, the light and the offer to run (2026-12-23; JS only, **reload all clients**; GM, two fighters on a scene)
+- [ ] Intercept in a dark scene with friends in the melee: the interceptor's TN stays **4** (5 walking, 8 running); the passer's takes every row. The window says so, and the card offers no further opponents (SR3 p.108).
+- [ ] A scene with **token vision off** and no light sources: the attack window's visibility starts at *not impaired*. With token vision on and no light it starts at *Full Darkness*.
+- [ ] Declared *Walking* at Quickness 6: the move that takes you past 6 m in all brings *Switch to running?* at once, not on the move after it.

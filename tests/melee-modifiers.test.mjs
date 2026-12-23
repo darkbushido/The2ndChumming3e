@@ -31,6 +31,20 @@ export async function run(t) {
   t.is('and so is an explicitly zeroed one',
     pair({ friends: 0, multiTargetAtk: 0, superiorPosition: null, prone: null }), '0/0');
 
+  /* ---- Interception (p.108): the interceptor's TN takes movement and nothing else of this window ---- */
+  const murk = { interception: true, visibilityCondition: 'Full Darkness', friends: 2, superiorPosition: 'attacker', prone: 'defender', multiTargetAtk: 1, blindFireAtk: 4 };
+  t.is('Interception: darkness, friends, position, a prone or further opponent leave the interceptor alone', sum(murk).atk, 0);
+  t.is('…movement does not', sum({ ...murk, moveAtk: 'run' }).atk, 4);
+  t.is('…rough ground with it', sum({ ...murk, moveAtk: 'walk', moveRough: true }).atk, 2);
+  t.is('…nor what the GM typed for them', [sum({ ...murk, situational: 2 }).atk, sum({ ...murk, situational: 2, situationalSide: 'both' }).atk, sum({ ...murk, situational: 2, situationalSide: 'def' }).atk].join(), '2,2,0');
+  t.is('…and the passer defends as usual', sum(murk).def, sum({ ...murk, interception: false }).def);
+  const { readFileSync } = await import('node:fs');
+  const src = f => readFileSync(new URL(`../scripts/${f}`, import.meta.url), 'utf8');
+  t.ok('the flow tells the window it is an Interception', /interception: intercept === true,\n\s+multiPrefill/.test(src('documents/SR3EItem.js')) && /interception:\s+ctx\.interception === true/.test(src('documents/SR3EItem.js')));
+  t.ok('…and with no window skips the extra-target and prone modifiers', /_mExtra\s+= intercept \? 0 :/.test(src('documents/SR3EItem.js')) && /\(intercept \? 0 : d\.atk\)/.test(src('documents/SR3EItem.js')));
+  t.ok('…and the card does not offer an interceptor more opponents', /\$\{ctx\.interception \? '' : SR3EActor\.multiOpponentLine\(/.test(src('documents/SR3EActor.js')));
+  t.ok('a scene without token vision offers no light condition', /tokenVision === false\) return '';/.test(src('SR3ESenses.js')));
+
   /* ---- friends in melee: ONE fact, BOTH sides, opposite signs ----
    * "The side with the greater number of friends gets a -1 target number modifier for
    *  each friend more than their opponents have, to a maximum of -4. The side with the

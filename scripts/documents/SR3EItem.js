@@ -590,10 +590,11 @@ export class SR3EItem extends Item {
     const _mPhase   = game.combat ? game.sr3e.SR3EActionLedger?.phase(game.combat) ?? 'none' : 'none';
     const _mKey     = tgtTok?.id ?? targetActor.id;
     const _mEngaged = PhaseTargets.current(actor.system.targetsThisPhase, _mPhase);
-    const _mExtra   = PhaseTargets.ordinal(_mEngaged, _mKey) - 1;
+    const _mExtra   = intercept ? 0 : PhaseTargets.ordinal(_mEngaged, _mKey) - 1;   // an Interception takes no such modifier (p.108)
     // Another opponent in the same Complex Action (p.122, TODO 244) — charged nothing further below.
     const _mSameAction = !!game.combat?.started && PhaseTargets.sameMeleeAction(_mEngaged, _mKey);
     const gm = await game.sr3e.SR3EQuery.asGM('sr3e.melee.negotiate', {
+      interception: intercept === true,
       multiPrefill: _mExtra,
       atkName:    actor.name,
       defName:    targetActor.name,
@@ -625,7 +626,7 @@ export class SR3EItem extends Item {
     const _mProne = gm.adjudicated === false ? MeleeProne.side(atkProne, defProne) : null;
     if (_mProne) {
       const d = MeleeProne.deltas(_mProne);
-      gm.atkTN = Math.max(2, (Number(gm.atkTN) || 0) + d.atk);
+      gm.atkTN = Math.max(2, (Number(gm.atkTN) || 0) + (intercept ? 0 : d.atk));
       gm.defTN = Math.max(2, (Number(gm.defTN) || 0) + d.def);
     }
     // Movement follows the same precedent (p.108, TODO 390): with no window the flow applies each fighter's declared mode itself.
@@ -1619,6 +1620,8 @@ export class SR3EItem extends Item {
       // Only meaningful while `trackAmmo` is on — otherwise the clip is not modelled, the
       // available count is null, and every burst is a full burst exactly as before.
       let shortBurst = false;
+      const _roundsBefore = options.pairedShot?.roundsBefore ?? actor.system.roundsFiredThisPhase ?? 0;
+      const _otherRecoil  = options.pairedShot?.otherFresh ?? fireModeResult.pair?.otherFresh ?? 0;
       if (fireModeResult.mode === 'BF' && game.settings.get('The2ndChumming3e', 'trackAmmo')) {
         const burst = SR3EItem.resolveBurst(this.system.loadedRounds ?? 0);
         shortBurst  = burst.shortBurst;
@@ -1626,15 +1629,18 @@ export class SR3EItem extends Item {
           fireModeResult.mode   = burst.mode;
           fireModeResult.rounds = burst.rounds;
           // Recoil was computed in the dialog for a FULL burst, so it has to be redone once
-          // the clip has had its say. Same pure function the dialog used.
-          fireModeResult.recoilTN = SR3EItem.recoilTN({
+          // the clip has had its say. Same pure function the dialog used. ⚠ Of two guns, each keeps the OTHER gun's
+          // recoil (p.112), and the second gun counts from before the first one fired (2026-12-23: both were lost here).
+          const again = roundsBefore => SR3EItem.recoilTN({
             mode:           burst.mode,
-            roundsBefore:   actor.system.roundsFiredThisPhase ?? 0,
+            roundsBefore,
             roundsThisShot: SR3EItem.roundsExpended({ ...fireModeResult, rounds: burst.rounds }),
             totalComp:      (actor.system.recoilCompensation ?? 0) + (fireModeResult.weaponComp ?? IntegralRC.totalComp(this.system, false))
               + (fireModeResult.mountComp ?? 0),
             isHeavy, isShotgun, shortBurst, halve: !!fireModeResult.halve,
           });
+          fireModeResult.recoilTN = Hands.pairRecoil(again(_roundsBefore), _otherRecoil);
+          if (fireModeResult.pair) fireModeResult.pair.ownFresh = again(0);
           ui.notifications.warn(burst.mode === 'SS'
             ? `${this.name} has 1 round left — resolving as a single shot, not a burst.`
             : `${this.name} has only 2 rounds left — SHORT BURST: +2 Power, no level increase.`);
@@ -1645,7 +1651,7 @@ export class SR3EItem extends Item {
       // the phase cap, recoil and the magazine. Only damage uses `rounds` alone. See
       // roundsExpended for why the three used to disagree.
       fireModeRounds = SR3EItem.roundsExpended(fireModeResult);
-      recoilCtx = { mode: fireModeResult.mode, roundsBefore: actor.system.roundsFiredThisPhase ?? 0, roundsThisShot: fireModeRounds,
+      recoilCtx = { mode: fireModeResult.mode, roundsBefore: _roundsBefore, roundsThisShot: fireModeRounds, other: _otherRecoil,
         totalComp: (actor.system.recoilCompensation ?? 0) + (fireModeResult.weaponComp ?? IntegralRC.totalComp(this.system, false))
           + (fireModeResult.mountComp ?? 0),
         isHeavy, isShotgun, shortBurst, halve: !!fireModeResult.halve, tn: fireModeResult.recoilTN ?? 0 };
@@ -3831,6 +3837,7 @@ export class SR3EItem extends Item {
         <div style="padding:4px 0;min-width:520px">
           <div style="font-size:11px;color:var(--sr-muted);margin-bottom:4px">
             Base target numbers already include reach, defaulting and any called shot.
+            ${ctx.interception ? `<br>🛑 Interception (SR3 p.108): ${escapeHTML(atkName)}'s target number takes only Reach, movement and wounds; the other rows change ${escapeHTML(defName)}'s alone.` : ''}
             ${ctx.baseNote ? `<br>${ctx.baseNote}` : ''}
           </div>
           ${groupHtml}
@@ -3851,6 +3858,7 @@ export class SR3EItem extends Item {
       render: (_event, dialog) => {
         const el   = dialog.element;
         const read = () => ({
+          interception:        ctx.interception === true,
           friends:             parseInt(el.querySelector('#gmm-friends')?.value) || 0,
           superiorPosition:    el.querySelector('#gmm-superior')?.value || null,
           prone:               el.querySelector('#gmm-prone')?.value || null,
@@ -3893,7 +3901,7 @@ export class SR3EItem extends Item {
             ? meleeVisibilityModifier(st.visibilityCondition, st.visibilityVisionDef) : null;
           el.querySelector('#gmm-note').textContent =
             `Δ ${sign(d.atk)} / ${sign(d.def)}`
-            + (visA === null ? '' : ` · visibility halves to ${sign(visA)} / ${sign(visD)}`);
+            + (visA === null ? '' : ` · visibility halves to ${ctx.interception ? '—' : sign(visA)} / ${sign(visD)}`);
         };
         el.querySelectorAll('input, select').forEach(i => {
           i.addEventListener('input',  refresh);
@@ -5000,13 +5008,13 @@ static fireModeDamage({ power, level = 'M', mode, rounds = 0, isTracer = false,
 /**
  * What a bipod / tripod the GM ticked takes off this shot's recoil (TODO 276, SR3 p.280): the shot's recoil TN again with
  * the pod's RC added to its compensation, against what it was. Comp comes off BEFORE the heavy-weapon doubling, so an MG's
- * tripod saves up to twice its RC. 0 with no recoil to offset. Pure.
+ * tripod saves up to twice its RC. 0 with no recoil to offset. The other gun's recoil (`other`, two guns, p.112) is not this gun's to save. Pure.
  */
 static podSaving(recoil, extraRC) {
   const rc = Math.max(0, Number(extraRC) || 0);
   if (!recoil || !rc) return 0;
   const after = SR3EItem.recoilTN({ ...recoil, totalComp: (Number(recoil.totalComp) || 0) + rc });
-  return Math.max(0, (Number(recoil.tn) || 0) - after);
+  return Math.max(0, (Number(recoil.tn) || 0) - (Number(recoil.other) || 0) - after);
 }
 
 static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isShotgun = false, prefill = {}) {
@@ -5268,11 +5276,14 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
             const partner = prefill.pair.weapon;
             const pComp = aComp + IntegralRC.totalComp(partner.system, false);
             const pRounds = pm === 'FA' ? Math.min(10, Math.max(3, parseInt(el.querySelector('#sr-pair-rounds')?.value) || 3)) : 0;
-            const otherFresh = SR3EItem.recoilTN({ mode: pm, roundsBefore: 0, roundsThisShot: pRounds, totalComp: pComp });
+            // A nearly empty clip shortens its burst (p.115), so it kicks less.
+            const burst = pm === 'BF' && game.settings.get('The2ndChumming3e', 'trackAmmo')
+              ? SR3EItem.resolveBurst(partner.system.loadedRounds ?? 0) : { mode: pm, shortBurst: false };
+            const otherFresh = SR3EItem.recoilTN({ mode: burst.mode, shortBurst: burst.shortBurst, roundsBefore: 0, roundsThisShot: pRounds, totalComp: pComp });
             const ownFresh   = SR3EItem.recoilTN({ mode, roundsBefore: 0, roundsThisShot: SR3EItem.roundsExpended({ rounds, roundsWasted }),
               totalComp: aComp + wComp + mComp, isHeavy, isShotgun, halve });
             result.recoilTN = Hands.pairRecoil(recoilTN, otherFresh);
-            result.pair = { weaponId: partner.id, mode: pm, rounds: pRounds, ownFresh, roundsBefore };
+            result.pair = { weaponId: partner.id, mode: pm, rounds: pRounds, ownFresh, otherFresh, roundsBefore };
           }
         },
       },

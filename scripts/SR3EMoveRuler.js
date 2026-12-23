@@ -130,7 +130,7 @@ export class SR3EMoveRuler {
     const actor = tokenDoc.actor;
     const rates = SR3EMoveRuler.tracked(tokenDoc);
     if (!actor || !rates || rates.vehicle) return;
-    const total = toMetres(movement?.history?.distance ?? 0);   // scene units -> metres
+    const total = toMetres(MoveBudget.roundDistance(movement));   // scene units -> metres
     const mode = actor.system?.movementMode ?? '';
     const offer = MoveBudget.offer(mode, total, rates);
     if (!offer) return;
