@@ -24,6 +24,7 @@
  * existing Knockdown Test simply gets harder. Running both punishes one failure twice.
  */
 import { installGlobals, installGame } from './helpers/foundry.mjs';
+import { readSource } from './helpers/source.mjs';
 installGlobals();
 const { SR3E } = await import('../scripts/config.js');
 installGame({ sr3e: { SR3E } });
@@ -89,4 +90,16 @@ export async function run(t) {
   t.is('melee knockdown TN is the opponent Strength', base, 5);
   t.is('…and a failed charge makes it 7',
     base + f({ attackFailed: true, knockdownRequired: true }).knockdownTNMod, 7);
+
+  /* ==== Against Full Defense: "the defender wins OR DODGES" — it posts its own card (SR3 p.123-124) ==== */
+  const card = SR3EActor._chargeFailedHtml({ name: 'Ann' }, 'a1', false);
+  t.ok('the card asks the charger for a Quickness (5) Test', card.includes('Quickness (5) Test') && card.includes('"actorId":"a1"'));
+  t.ok('…and with a Knockdown Test already due, only its +2',
+    /\+2/.test(SR3EActor._chargeFailedHtml({}, 'a1', true)) && !SR3EActor._chargeFailedHtml({}, 'a1', true).includes('sr-charge-quickness-btn'));
+  const src = await readSource('scripts/documents/SR3EActor.js');
+  t.ok('blocked by Full Defense: the failed charge is on the card',
+    src.includes("${ctx.charging ? SR3EActor._chargeFailedHtml(atk, ctx.attackerActorId, false) : ''}"));
+  t.ok('dodged clean: the same', src.includes("${fc.charging ? SR3EActor._chargeFailedHtml(actorFrom(fc.attackerActorId), fc.attackerActorId, false) : ''}"));
+  t.ok('the Dodge Test button carries the charge', src.includes('charging:        ctx.charging === true,'));
+  t.ok('and a charge that gets through has its +1 Power', src.includes('fc.atkDamageBase.power + SR3EActor.chargingPowerBonus(fc.charging)'));
 }

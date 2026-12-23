@@ -81,6 +81,8 @@ never a second settings list.
 | Charge fails, damage taken | **+2 to the charger's Knockdown TN — INSTEAD** |
 
 - ⚠ **"Instead" is exclusive** — `SR3EActor.chargingFailure`, with a mutant.
+- Fails means **the defender wins or dodges**: a Full Defense block or clean miss costs the Quickness (5) Test too, and a charge
+  that gets through its dodge keeps the +1 Power (`_chargeFailedHtml`; both were missing up to 0.9.1).
 - ⚠ Movement continuity (2+ m across passes) is **declared**, not measured.
 
 ### A weapon's extra Damage Code — the Shock Glove  · *SR3 p.275-276, p.124*

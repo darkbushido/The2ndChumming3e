@@ -4855,9 +4855,10 @@ _prepareCharacter(sys, attr) {
           <div class="sr-dodge-result sr-dodge-success">
             ✅ Clean miss — ${successes} dodge hit${successes !== 1 ? 's' : ''}
             exceeded the attacker's ${fc.net} net. No damage.
-          </div>`;
+          </div>${fc.charging ? SR3EActor._chargeFailedHtml(actorFrom(fc.attackerActorId), fc.attackerActorId, false) : ''}`;
       } else {
-        const base = fc.atkDamageBase;
+        const base = fc.atkDamageBase
+          ? { ...fc.atkDamageBase, power: fc.atkDamageBase.power + SR3EActor.chargingPowerBonus(fc.charging) } : null;
         let html = `
           <div class="sr-dodge-result sr-dodge-fail">
             ❌ ${successes} dodge hit${successes !== 1 ? 's' : ''} vs ${fc.net} net —
@@ -4876,7 +4877,7 @@ _prepareCharacter(sys, attr) {
             rawDamage:       fc.atkRawDamage,
           }).replace(/'/g, '&#39;');
           html += `
-            <div class="sr-staging-result">📊 ${fc.atkRawDamage} + ${fd.remaining} → <strong>${st.power}${st.level} ${st.isStun ? 'Stun' : 'Physical'}</strong></div>
+            <div class="sr-staging-result">📊 ${fc.atkRawDamage}${fc.charging ? ' + 🏃 charge (+1 Power, CC p.86)' : ''} + ${fd.remaining} → <strong>${st.power}${st.level} ${st.isStun ? 'Stun' : 'Physical'}</strong></div>
             <div class="sr-soak-action">
               <button class="sr-soak-btn" data-payload='${soakPayload}'>
                 🛡 ${dfn?.name ?? 'Defender'}: Resist Damage
@@ -7748,6 +7749,25 @@ _prepareCharacter(sys, attr) {
     if (!opposed) await SR3EActor._postMeleeResult(meleeCtx, atkDice, defDice);
   }
 
+  /** What a failed charge costs, on the card (CC p.86). `hurt`: the defender's blow already forces a Knockdown Test. */
+  static _chargeFailedHtml(atk, attackerActorId, hurt) {
+    const cf = SR3EActor.chargingFailure({ attackFailed: true, knockdownRequired: hurt });
+    return cf.quicknessTN !== null
+      ? `<div class="sr-melee-result sr-melee-tie">
+           🏃 Charge failed — ${atk?.name ?? 'The attacker'} must make a
+           <strong>Quickness (${cf.quicknessTN}) Test</strong> or fall prone.
+           <div class="sr-soak-action">
+             <button class="sr-charge-quickness-btn" data-payload='${JSON.stringify({
+               actorId: attackerActorId, targetActorId: attackerActorId, tn: cf.quicknessTN,
+             }).replace(/'/g, '&#39;')}'>🏃 Quickness (${cf.quicknessTN}) Test</button>
+           </div>
+         </div>`
+      : `<div class="sr-melee-result sr-melee-tie">
+           🏃 Charge failed — the Knockdown Test below is at <strong>+${cf.knockdownTNMod}</strong>
+           instead of a separate Quickness Test (CC p.86).
+         </div>`;
+  }
+
   /**
    * Full Defense resolution — the pool-free skill compare, then the optional Dodge Test.
    *  · *SR3 p.123-124*
@@ -7775,7 +7795,7 @@ _prepareCharacter(sys, attr) {
         <div class="sr-melee-result sr-melee-tie">
           ✅ Attack <strong>blocked</strong> — the defender had more successes.
           ${def?.name ?? 'The defender'} deals no damage (Full Defense).
-        </div>`;
+        </div>${ctx.charging ? SR3EActor._chargeFailedHtml(atk, ctx.attackerActorId, false) : ''}`;
       await ChatMessage.create({ content: `<div class="sr-roll-card">${header}${body}</div>`,
         style: CONST.CHAT_MESSAGE_STYLES.OTHER });
       await def?.clearFullDefense();
@@ -7796,6 +7816,7 @@ _prepareCharacter(sys, attr) {
       // The Melee Modifiers Table applies to this dodge (p.124), and the defender's own TN
       // already carries them from the GM window — so it is reused rather than recomputed.
       defTN:           ctx.defTN ?? 4,
+      charging:        ctx.charging === true,   // CC p.86: +1 Power if it lands, a Quickness Test if it is dodged
     }).replace(/'/g, '&#39;');
 
     body = `
@@ -8075,21 +8096,7 @@ _prepareCharacter(sys, attr) {
       if (winnerIsAtk) {
         chargeHtml = `<div class="sr-staging-result">🏃 Charging Attack — <strong>+1 Power</strong> (CC p.86)</div>`;
       } else {
-        const cf = SR3EActor.chargingFailure({ attackFailed: true, knockdownRequired: !!winnerDmgBase });
-        chargeHtml = cf.quicknessTN !== null
-          ? `<div class="sr-melee-result sr-melee-tie">
-               🏃 Charge failed — ${atk?.name ?? 'The attacker'} must make a
-               <strong>Quickness (${cf.quicknessTN}) Test</strong> or fall prone.
-               <div class="sr-soak-action">
-                 <button class="sr-charge-quickness-btn" data-payload='${JSON.stringify({
-                   actorId: ctx.attackerActorId, targetActorId: ctx.attackerActorId, tn: cf.quicknessTN,
-                 }).replace(/'/g, '&#39;')}'>🏃 Quickness (${cf.quicknessTN}) Test</button>
-               </div>
-             </div>`
-          : `<div class="sr-melee-result sr-melee-tie">
-               🏃 Charge failed — the Knockdown Test below is at <strong>+${cf.knockdownTNMod}</strong>
-               instead of a separate Quickness Test (CC p.86).
-             </div>`;
+        chargeHtml = SR3EActor._chargeFailedHtml(atk, ctx.attackerActorId, !!winnerDmgBase);
       }
     }
 

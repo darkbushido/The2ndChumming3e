@@ -1800,6 +1800,11 @@ export const MUTANTS = [
   },
 
   {
+    id: 'charge-into-full-defense-costs-nothing', suite: 'charging',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "${ctx.charging ? SR3EActor._chargeFailedHtml(atk, ctx.attackerActorId, false) : ''}", from: "${''}" },
+    was: 'a charge blocked by Full Defense never cost the charger the Quickness (5) Test (CC p.86)',
+  },
+  {
     id:     'charging-failure-does-both-tests',
     suite:  'charging',
     module: '../scripts/documents/SR3EActor.js',

@@ -5537,3 +5537,8 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* **Aid Sorcery** lent to another player's mage is recorded on them; they draw its dice, and at Force 0 the spirit is marked vanished though they do not own it.
 - [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* **Hand over** an elemental: the new master's player owns it and sees it under Spirits and places.
 - [ ] A GM's mage banishes a player's spirit and loses: the player's client rolls, and the mage's Magic is down for the fight. The same for a ward's backlash.
+
+## 234. 🏃 A charge into Full Defense (found by simulated play 2026-12-23, CC p.86; JS only, **reload all clients**)
+- [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`; also the unhurt/hurt split: +2 on the Knockdown Test when the counter-blow lands)* A fighter on Full Defense blocks a charging attacker: the card says *Charge failed* and gives the attacker, and only them, a **Quickness (5) Test**. Before the fix nothing followed.
+- [ ] The defender does not block but dodges clean: the same button on the dodge's card.
+- [ ] The dodge is not enough: the Damage Code staged on that card has the charge's **+1 Power**.

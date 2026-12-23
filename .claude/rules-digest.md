@@ -18,7 +18,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `karma-and-economy.md` 11bb65dcd50d
 - `magic.md` ce1015e52f9a
 - `matrix.md` cc8305b88f42
-- `melee-combat.md` 05a1a890918f
+- `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
 - `ranged-combat.md` a4739ac500f8

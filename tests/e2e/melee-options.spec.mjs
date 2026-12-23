@@ -187,4 +187,40 @@ test.describe('melee declarations', () => {
     await hold(player2.page, ['Knife']);
     expect(await player2.page.evaluate(n => game.actors.getName(n).items.getName('Katana').system.reach, ATK), 'drawn and put away').toBe(1);
   });
+
+  test('a failed charge: hurt, the Knockdown Test is at +2; unhurt, a Quickness (5) Test instead (CC p.86)', async ({ player2, player3, janitor }) => {
+    const page = player2.page;
+    const charge = async () => {
+      await clearChatAll(janitor.page);
+      await hold(page, ['Knife']);
+      const d = await declare(page, 'Knife');
+      await d.locator('#sr-charging-cs').check();
+      await d.getByRole('button', { name: /confirm/i }).click();
+      const { sel } = await card(page);
+      await player3.page.locator(sel).waitFor({ timeout: 20_000 });
+      await setCardField(page, sel, 'sr-melee-atk-tn', 30);
+      await clickCardButton(page, sel, '.sr-corner-submit-btn[data-role="attacker"]');
+      await setCardField(player3.page, sel, 'sr-melee-def-tn', 2);
+      await clickCardButton(player3.page, sel, '.sr-corner-submit-btn[data-role="defender"]');
+      // A 6 against TN 30 explodes: roll each wave out until the exchange settles.
+      const settled = page.locator(CHAT_LOG).getByText('Charge failed');
+      for (let i = 0; i < 40 && !(await settled.count()); i++) {
+        await page.evaluate(() => [...document.querySelectorAll('#chat .sr-explode-btn')].filter(b => !b.disabled).pop()?.click());
+        await page.waitForTimeout(700);
+      }
+      await expect(page.locator(CHAT_LOG)).toContainText('Charge failed');
+    };
+    await charge();
+    await expect(page.locator(CHAT_LOG)).toContainText('Knockdown Test below is at +2');
+    expect(await page.evaluate(() => JSON.parse([...document.querySelectorAll('#chat .sr-soak-btn')].pop().dataset.payload).knockdownTNMod)).toBe(2);
+    expect(await page.locator(`${CHAT_LOG} .sr-charge-quickness-btn`).count(), 'never both').toBe(0);
+
+    await janitor.page.evaluate(async n => { await game.actors.getName(n).update({ 'system.fullDefense': true }); }, DEF);
+    await charge();
+    const quick = page.locator(`${CHAT_LOG} .sr-charge-quickness-btn`).last();
+    await expect(quick).toContainText('Quickness (5) Test');
+    await expect(player3.page.locator(`${CHAT_LOG} .sr-charge-quickness-btn`).last(), 'the charger\'s own').toBeDisabled();
+    await quick.evaluate(b => b.click());
+    await expect(page.locator(CHAT_LOG)).toContainText(/falls prone|keeps their feet/, { timeout: 20_000 });
+  });
 });
