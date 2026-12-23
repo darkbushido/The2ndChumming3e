@@ -19,7 +19,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `magic.md` b28d31f918d7
 - `matrix.md` cc8305b88f42
 - `melee-combat.md` fb22270d2ef4
-- `packs-and-migrations.md` 470e0fd91b3a
+- `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
 - `ranged-combat.md` 38fe61b94062
 - `release-and-process.md` 0d9e9521c16a
