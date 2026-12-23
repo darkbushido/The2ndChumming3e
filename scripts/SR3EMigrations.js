@@ -41,6 +41,7 @@ import { DrugIcons } from './data/drug-icons.mjs';
 import { SpellIcons } from './data/spell-icons.mjs';
 import { VehicleIcons } from './data/vehicle-icons.mjs';
 import { PackFixes070 } from './data/pack-corrections-0-7-0.mjs';
+import { VehicleTypes } from './data/vehicle-types.mjs';
 import { PackFixes0100 } from './data/pack-corrections-0-10-0.mjs';
 import { SpellBookFixes } from './data/spell-book-fixes.mjs';
 import { ReadyWeapon } from './data/ready-weapon.mjs';
@@ -954,6 +955,19 @@ const MIGRATIONS = [
 
   {
     version: '0.10.0',
+    label: 'Book vehicles the sheet had turned into cars get their type back (motorcycle, helicopter, fixed-wing, ship …)',
+    /**
+     * Until 2026-12-22 the vehicle sheet had no option for those types, so any edit saved the vehicle as a car. Rule in
+     * `VehicleTypes.restoredType` (`scripts/data/vehicle-types.mjs`, pure, tested).
+     * ⚠ **This OVERWRITES, and argues for it:** only a vehicle typed 'car' whose compendium entry (its link, else its exact name and book page) says otherwise. A GM who chose
+     * 'car' on purpose is indistinguishable and is changed too — the maintainer accepted that (2026-12-22). World actors and unlinked
+     * tokens; idempotent. Runs after the name fix above and before the "At the table" notes below, which read the type.
+     */
+    fixWorld: () => SR3EMigrations._restoreVehicleTypes(),
+  },
+
+  {
+    version: '0.10.0',
     label: 'Vehicles, drones, cyberdecks, programs, agents, IC and hosts explain what they are at the table and in this system (TODO NNN)',
     /**
      * Rule in `VmDescriptions` (`scripts/data/vehicle-matrix-descriptions.mjs`, pure, tested). APPENDS only: the existing
@@ -1498,6 +1512,31 @@ export const SR3EMigrations = {
       });
     }
     if (n) console.log(`SR3E | 0.10.0: retired quality items converted — ${n}`);
+    return n;
+  },
+
+  /** Put back the types the vehicle sheet had overwritten with 'car'. Foundry-side only: the decision is `VehicleTypes.restoredType`. */
+  async _restoreVehicleTypes() {
+    const actors = [...game.actors];
+    for (const scene of game.scenes) for (const t of scene.tokens) if (!t.actorLink && t.actor) actors.push(t.actor);
+    const cars = actors.filter(a => a.type === 'vehicle' && a.system?.vehicleType === 'car');
+    if (!cars.length) return 0;
+    const entries = [];
+    for (const pack of game.packs) {
+      if (pack.documentName !== 'Actor' || pack.metadata?.packageName !== SYSTEM) continue;
+      const index = await pack.getIndex({ fields: ['system.vehicleType', 'system.bookPage'] });
+      for (const e of index) {
+        if (e.type === 'vehicle') entries.push({ uuid: e.uuid, name: e.name, bookPage: e.system?.bookPage, type: e.system?.vehicleType });
+      }
+    }
+    let n = 0;
+    for (const actor of cars) {
+      const type = VehicleTypes.restoredType(actor, entries);
+      if (!type) continue;
+      await actor.update({ 'system.vehicleType': type });
+      console.log(`SR3E | 0.10.0: ${actor.name} — car back to ${type}`);
+      n++;
+    }
     return n;
   },
 

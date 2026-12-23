@@ -5482,3 +5482,4 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [x] Add the motorcycle to 🚗 Vehicle Chase: its Chase Type starts as *Motorcycle / Motorbike*; the helicopter starts as *Helicopter*.
 - [ ] The rigger drives the motorcycle: **Driving Test** finds the Bike skill, and a Control Pool field caps at its rating. A character with *Card Games* and *Car B/R* but no Car gets no driving skill for a car.
 - [ ] Export a character who drives the motorcycle to Nullsheen JSON and import it: the vehicle comes back as a motorcycle.
+- [x] *(live 2026-12-23, the restore function run on its own, not the whole `force()`)* **Migration:** set a book motorcycle's Type to Car (one dragged from the pack, one unlinked token), plus a real car and a home-made one. Run `game.sr3e.SR3EMigrations.force()`: the first two read Motorcycle again, the others stay Car, and a second run changes nothing. A renamed one stays Car (its pack link is empty).

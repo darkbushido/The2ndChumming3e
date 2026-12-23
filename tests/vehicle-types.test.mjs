@@ -31,6 +31,20 @@ export async function run(t) {
   const sheet = readSource('scripts/sheets/SR3EVehicleSheet.js');
   t.ok('the vehicle sheet builds its select from the list', /VehicleTypes\.options\(sys\.vehicleType\)/.test(sheet) && !/\['bike', 'Motorcycle'\]/.test(sheet));
 
+  /* ── Putting back what the sheet overwrote (0.10.0) ── */
+  const entries = [{ uuid: 'C.v.Actor.1', name: 'Dodge Scoot', bookPage: 'sr3.308', type: 'motorcycle' }, { uuid: 'C.v.Actor.2', name: 'Westwind', bookPage: 'sr3.309', type: 'car' },
+    { uuid: 'C.v.Actor.3', name: 'Twin', bookPage: 'r3.1', type: 'boat' }, { uuid: 'C.v.Actor.4', name: 'Twin', bookPage: 'r3.1', type: 'ship' }];
+  const veh = (name, bookPage, compendiumSource, vehicleType = 'car') => ({ type: 'vehicle', name, system: { vehicleType, bookPage }, _stats: { compendiumSource } });
+  const back = (...a) => VehicleTypes.restoredType(veh(...a), entries);
+  t.eq('a "car" goes back to its own entry\'s type, renamed or not', [back('Dodge Scoot', 'sr3.308', 'C.v.Actor.1'), back('My ride', '', 'C.v.Actor.1')], ['motorcycle', 'motorcycle']);
+  t.is('a copy with no source is matched by exact name and book page', back('Dodge Scoot', 'sr3.308', null), 'motorcycle');
+  t.eq('…not by name alone, and not when the entries disagree', [back('Dodge Scoot', '', null), back('Dodge Scoot', 'r3.5', null), back('Twin', 'r3.1', null)], ['', '', '']);
+  t.eq('a real car, a type the GM chose, and a non-vehicle are left alone', [back('Westwind', 'sr3.309', 'C.v.Actor.2'), back('Dodge Scoot', 'sr3.308', 'C.v.Actor.1', 'truck'),
+    VehicleTypes.restoredType({ type: 'npc', name: 'Dodge Scoot', system: {} }, entries)], ['', '', '']);
+  const mig = readSource('scripts/SR3EMigrations.js');
+  t.ok('the migration runs after the name fix and before the notes that read the type', mig.indexOf('PackFixes0100.fixActor(actor)') < mig.indexOf('fixWorld: () => SR3EMigrations._restoreVehicleTypes()')
+    && mig.indexOf('fixWorld: () => SR3EMigrations._restoreVehicleTypes()') < mig.indexOf('VmDescriptions.fillDelta(actor)'));
+
   /* ── Every other writer uses a listed type ── */
   t.eq('the designer and the Nullsheen importer write listed types', [...Object.values(TYPE_FOR), ...Object.values(CATEGORY_TYPE)].filter(v => !known.includes(v)), []);
   t.eq('every type but a drone has a Nullsheen Category', known.filter(v => v !== 'drone' && !TYPE_CATEGORY[v]), []);

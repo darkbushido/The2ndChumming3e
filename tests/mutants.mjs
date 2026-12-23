@@ -11559,6 +11559,16 @@ MUTANTS.push(
       ['hovercraft', 'Hovercraft'], ['aircraft', 'Aircraft'], ['other', 'Other']].map(([v, l]) => [v, l, v === current]),
   },
   {
+    id: 'vehicle-type-restore-by-name-only', suite: 'vehicle-types', ...VEHTYPES, method: 'restoredType',
+    was: 'a home-made car that shares a book vehicle\'s name would be retyped',
+    impl: (actor, entries) => entries.find(e => e.name === actor.name && e.type !== 'car')?.type ?? '',
+  },
+  {
+    id: 'vehicle-type-never-restored', suite: 'vehicle-types', ...VEHTYPES, method: 'restoredType',
+    was: 'vehicles the sheet had saved as cars stayed cars',
+    impl: () => '',
+  },
+  {
     id: 'vehicle-skill-substring', suite: 'vehicle-types', ...VEHTYPES, method: 'drives',
     was: 'the driving skill matched on part of a name, so Card Games or Car B/R drove a car',
     impl: (type, name) => type === 'car' && String(name).toLowerCase().includes('car'),

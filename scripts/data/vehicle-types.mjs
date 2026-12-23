@@ -48,6 +48,22 @@ export const VehicleTypes = {
     return rows.map(([v, l]) => [v, l, v === now]);
   },
 
+  /**
+   * The type to put back on a vehicle the sheet wrongly saved as a car, or '' (the 0.10.0 migration; the maintainer, 2026-12-22).
+   * `entries` = `[{ uuid, name, bookPage, type }]` from the vehicle packs. Its own entry (`compendiumSource`) decides when there is one.
+   * ⚠ Most copies have none: the vehicle packs' hand-kept ids give Foundry no uuid (see `legality.mjs`), so the entries of its exact name
+   * AND book page decide, if they all agree. A renamed copy without a source cannot be told and stays. Only a 'car' is ever touched.
+   */
+  restoredType(actor, entries) {
+    if (actor?.type !== 'vehicle' || str(actor.system?.vehicleType) !== 'car') return '';
+    const source = str(actor._stats?.compendiumSource);
+    const page = str(actor.system?.bookPage);
+    const own = source ? entries.filter(e => e.uuid === source) : [];
+    const from = own.length ? own : page ? entries.filter(e => e.name === actor.name && str(e.bookPage) === page) : [];
+    const types = [...new Set(from.map(e => str(e.type)))];
+    return types.length === 1 && types[0] !== 'car' ? types[0] : '';
+  },
+
   /** Does the skill named `skillName` drive this type? Whole words only, and never a Build/Repair skill: "Car", not "Card Games" or "Car B/R". */
   drives(type, skillName) {
     const name = str(skillName).toLowerCase();
