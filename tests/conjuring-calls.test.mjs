@@ -66,7 +66,7 @@ export async function run(t) {
   t.ok('a fallen master is offered the test once per fall', /masterDown\(actor/.test(main) && /masterDownOffered/.test(conj));
   t.ok('the interrupted ritual skips the roll and keeps the Drain', /result\.interrupted/.test(summon) && /SR3EConjuring\.interrupted|game\.sr3e\.SR3EConjuring\.interrupted/.test(summon) && /Resist Drain/.test(conj));
   t.ok('a summoned elemental is present and clocked', /present: true, calledAt: game\.time\.worldTime/.test(summon));
-  t.ok('Aid Sorcery at 0 marks the spirit vanished', /setFlag\(FLAG, 'vanished', true\)/.test(conj));
+  t.ok('Aid Sorcery at 0 marks the spirit vanished', /\[`flags\.\$\{FLAG\}\.vanished`\]: true/.test(conj));
   t.ok('the sheet wires Call, Stand by and Uncontrolled', /spiritCall:/.test(sheet) && /spiritStandBy:/.test(sheet) && /spiritUncontrolled:/.test(sheet));
   t.ok('the radius is measured and offered, never applied', /measurePath\(/.test(conj) && /btn\('cancelServices'/.test(conj));
   t.ok('a bound spirit’s days are counted and its Force taken by a button', /boundSince/.test(conj) && /btn\('applyBound'/.test(conj) && /dropSustained\(pl\.entry\)/.test(conj));

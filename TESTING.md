@@ -4534,11 +4534,11 @@ Use a car with Handling 3, Off-road Handling 5, Speed 100, a driver with the Car
 
 ## 134. 🔎 Detection spells (TODO 230 — SR3 pp.182, 191-192; two clients: a player mage and the GM; reload both)
 Player mage (Magic 6) with *Detect Life* [F4], one ally token and one enemy token within 24 m, one token 40 m off, one hidden token nearby.
-- [ ] Cast: the Force dialog shows **The GM rolls secretly**, ticked, and "Force × Magic 6 metres". Then **Who gets the sense?** with the caster first.
-- [ ] The GM's window lists every other token with its distance: in range ticked, the 40 m one unticked with ⚠, the hidden one marked (hidden) and "out of sight". The player sees no list.
-- [ ] GM **Cancel the cast**: the player is told, and no Spell Pool was spent.
-- [ ] Cast again and **Roll secretly**: the GM gets a whispered card (dice, TN, per target hits / resistance / net and the table row). The player sees only the range card with **Resist Drain** and **🔒 Sustain** — no dice, no target names.
-- [ ] GM **📣 Reveal…**: the box holds the table line, can be edited; Post shows only those words to everyone; the button is then spent. Cancel leaves it usable. A player cannot press it.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* Cast: the Force dialog shows **The GM rolls secretly**, ticked, and "Force × Magic 6 metres". Then **Who gets the sense?** with the caster first.
+- [ ] *(the hidden token's mark and row live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`; the token beyond range not checked)* The GM's window lists every other token with its distance: in range ticked, the 40 m one unticked with ⚠, the hidden one marked (hidden) and "out of sight". The player sees no list.
+- [ ] *(no Pool spent and no Drain, live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`; the message to the player not checked)* GM **Cancel the cast**: the player is told, and no Spell Pool was spent.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* Cast again and **Roll secretly**: the GM gets a whispered card (dice, TN, per target hits / resistance / net and the table row). The player sees only the range card with **Resist Drain** and **🔒 Sustain** — no dice, no target names.
+- [ ] *(edit, Post and no button for a player live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`; Cancel and the spent button not checked)* GM **📣 Reveal…**: the box holds the table line, can be edited; Post shows only those words to everyone; the button is then spent. Cancel leaves it usable. A player cannot press it.
 - [ ] Untick the secret box and cast: the caster ticks visible tokens only; the dice card shows the range; **Resist Spell** on the enemy ends in a 🔎 table line — **no Assign Damage button**. A willing ally gets the table line without resisting.
 - [ ] *Clairvoyance*, secret, nothing ticked: one line vs TN 6. *Combat Sense* casts as before (no checkbox).
 
@@ -4728,13 +4728,13 @@ Setup: before the change, drag the Sling Shot with 3L Stun and 5¥ from CC proje
 Setup: a mage with Powerbolt (Physical), Manaball and Powerball (area), Flamethrower and Fireball; a car with Body 3 Armor 2 (a second with Armor 8), a driver and a passenger set on its sheet, their tokens off to one side; an NPC standing by the car; a drone with a driver.
 - [ ] Cast Powerbolt at the car: the target number window reads "Object Resistance 8 + Body 3 + ½ Armor 1 (p.150); Force must be at least 6" → 12. A GM adjustment of −2 gives 10 on the card. Force 5 is marked too low.
 - [ ] Add an armour mod to the car: the TN follows the modded Armor.
-- [ ] Cast Flamethrower at the car: the base TN is 4 (cover and visibility in the GM window still move it).
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* Cast Flamethrower at the car: the base TN is 4 (cover and visibility in the GM window still move it).
 - [ ] Manaball over the car and the NPC: the NPC is a target; the card says mana spells do not affect the car; the driver and passenger are not targeted.
 - [ ] Powerball over the same spot: the car, the NPC, the driver and the passenger are all targets, and the card names who is aboard. Over the drone: its driver is not added.
 - [ ] Without a scene open, cast an area spell: vehicles are in the list, with the same results.
-- [ ] Flamethrower at Force 8, Serious, on the Armor 2 car: the button reads Power 4, one Level down (M before staging) and "Vehicle: Power halved". Resist Damage: Armor 2 in full (not halved), dice = Body, TN 2, and 🩸 marks the car's Condition Monitor.
+- [ ] *(code, full Armor and TN 2 live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`; the dice and 🩸 not checked)* Flamethrower at Force 8, Serious, on the Armor 2 car: the button reads Power 4, one Level down (M before staging) and "Vehicle: Power halved". Resist Damage: Armor 2 in full (not halved), dice = Body, TN 2, and 🩸 marks the car's Condition Monitor.
 - [ ] The same on the Armor 8 car: "no effect" warning, and the soak card says hardened armour deflects it.
-- [ ] A Light Flamethrower on a car: "no effect — a Light spell drops below Light", no button.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* A Light Flamethrower on a car: "no effect — a Light spell drops below Light", no button.
 - [ ] A car with a jumped-in rigger (VCR, Control Pool left): the dodge is offered first, then the same soak.
 - [ ] A person hit by the same spells still resists with Impact halved.
 - [ ] With Spell Defense on the car, roll it: the successes come off before the vehicle's buttons.
@@ -4773,9 +4773,9 @@ Setup: three mages (Sorcery 5, 4 and 6, the same Fireball-class spell known at F
 - [ ] Untick the circle's rating (or pick Force 5): ⚠ the circle is rating 4, the Force 5. A mage who does not know the spell is named. An Elemental spell is not in the list.
 - [ ] Tick "the leader can see the target": the Linking line disappears. Untick it; set the location to a province, astrally active, behind a Force 3 barrier: Linking TN reads 7 − 2 + 3 = 8.
 - [ ] **Begin**: a card names the team and the pool. **🔗 Linking Test**: the dialog asks for Ritual Pool dice (and the leader's Spell Pool); roll. The result card gives Force hours ÷ successes; a 0-success roll says the spell aborts and posts a Drain button for every member.
-- [ ] **📡 Sending Test** then **✦ Sorcery Test**: the sorcery asks once for focus dice, and does not ask again on a later step. The last card states Resist Spell, the area radius (leader's Magic), the leftover pool and the sustain hours; a Drain button for each member.
+- [ ] *(the whole chain Linking → Sending → Sorcery → Drain live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`, without foci)* **📡 Sending Test** then **✦ Sorcery Test**: the sorcery asks once for focus dice, and does not ask again on a later step. The last card states Resist Spell, the area radius (leader's Magic), the leftover pool and the sustain hours; a Drain button for each member.
 - [ ] A non-leader member's **withdraws** button (under "Someone leaves the team…"): the pool drops by their Sorcery. Withdraw until the pool is empty: "the spell aborts", Drain buttons for everyone left.
-- [ ] Each member's player clicks their own ⚡ Resist Drain; the normal Drain card opens with the pool share; another player's button is greyed. Physical Drain when the Force is above that member's Magic.
+- [ ] *(own button only, and the Drain card, live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`; Physical Drain not checked)* Each member's player clicks their own ⚡ Resist Drain; the normal Drain card opens with the pool share; another player's button is greyed. Physical Drain when the Force is above that member's Magic.
 - [ ] Reload mid-ritual and click the next step on the old card: it still works (the state rides in the button).
 
 ## 158. 🌀 Conjuring extras — elemental services, library, circle, materials (TODO 369 part 3 — SR3 pp.166-167, 184-188; MitS p.169; **full Foundry restart** — sustained-spell entries gained a field; reload all clients)
@@ -5531,3 +5531,9 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 ## 232. ⚔ A melee weapon keeps its Reach (found 2026-12-23; **full Foundry restart** — the item model and a 0.10.0 migration)
 - [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`)* Drag a Katana from the compendium onto a character: Reach **1**. Draw it and put it away: still 1. Before the fix it read 0 from the moment it landed, in every release up to 0.9.1.
 - [ ] A 0.9.1 world after the update: weapons characters already carry have their printed Reach back (a Staff 2, a Sword 1); a Reach typed by hand other than 0 is untouched.
+
+## 233. 🤝 Magic that writes on someone else's character (found 2026-12-23; reload every client, the GM's too)
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* A player leads a ritual with another player's mage and an NPC spotter: **The team goes dual-natured** sets all three, and **Everyone back to their own state** returns all three. Before the fix the button died at the first teammate.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* **Aid Sorcery** lent to another player's mage is recorded on them; they draw its dice, and at Force 0 the spirit is marked vanished though they do not own it.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* **Hand over** an elemental: the new master's player owns it and sees it under Spirits and places.
+- [ ] A GM's mage banishes a player's spirit and loses: the player's client rolls, and the mage's Magic is down for the fight. The same for a ward's backlash.

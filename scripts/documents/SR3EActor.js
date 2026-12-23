@@ -6386,7 +6386,7 @@ _prepareCharacter(sys, attr) {
       // Spirit wins — temporary Magic loss for banisher
       const magicLost = Math.abs(net);
       const prev      = banisher ? (banisher.getFlag('The2ndChumming3e', 'tempMagicLoss') ?? 0) : 0;
-      await banisher?.setFlag('The2ndChumming3e', 'tempMagicLoss', prev + magicLost);
+      if (banisher) await game.sr3e.SR3EQuery.setActor(banisher, { 'flags.The2ndChumming3e.tempMagicLoss': prev + magicLost });   // the spirit's side may be the one clicking
       outcomeHtml = `<div class="sr-staging-result" style="color:var(--sr-red)">
         🌀 <strong>${spiritName}</strong> wins by ${magicLost} — ${banisherName}'s effective Magic reduced by ${magicLost} for this combat (now ${Math.max(0, bc.effectiveMagic - magicLost)}).
         ${Math.max(0, bc.effectiveMagic - magicLost) === 0

@@ -395,8 +395,8 @@ export const SR3ERitual = {
     const set = async (ref, mode) => {
       const a = actorFrom(ref);
       if (!a) return;
-      if (a.getFlag('The2ndChumming3e', 'ritualPrevMode') === undefined) await a.setFlag('The2ndChumming3e', 'ritualPrevMode', a.system.astralMode ?? '');
-      await (a.isOwner ? a.update({ 'system.astralMode': mode }) : game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: a.uuid, changes: { 'system.astralMode': mode } }));
+      const kept = a.getFlag('The2ndChumming3e', 'ritualPrevMode') != null;   // pressed twice: the first state is the one to go back to
+      await game.sr3e.SR3EQuery.setActor(a, { 'system.astralMode': mode, ...(kept ? {} : { 'flags.The2ndChumming3e.ritualPrevMode': a.system.astralMode ?? '' }) });
     };
     for (const ref of plan.dual) await set(ref, 'dual');
     if (plan.spotter) await set(plan.spotter, 'astral');
@@ -408,9 +408,8 @@ export const SR3ERitual = {
     for (const m of pl.ctx.team) {
       const a = actorFrom(m.ref);
       const prev = a?.getFlag('The2ndChumming3e', 'ritualPrevMode');
-      if (!a || prev === undefined) continue;
-      await (a.isOwner ? a.update({ 'system.astralMode': prev }) : game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: a.uuid, changes: { 'system.astralMode': prev } }));
-      await a.unsetFlag('The2ndChumming3e', 'ritualPrevMode');
+      if (!a || prev == null) continue;
+      await game.sr3e.SR3EQuery.setActor(a, { 'system.astralMode': prev, 'flags.The2ndChumming3e.ritualPrevMode': null });
     }
   },
 

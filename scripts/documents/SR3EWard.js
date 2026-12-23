@@ -298,7 +298,7 @@ export class SR3EWard {
       const cur = Number(game.sr3e.SR3ESpiritSummoning._spiritFlag(a, 'force')) || 0;
       await game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: a.uuid, changes: { 'flags.The2ndChumming3e.force': Math.max(0, cur - net) } });
     } else {
-      await a.setFlag('The2ndChumming3e', 'tempMagicLoss', (a.getFlag('The2ndChumming3e', 'tempMagicLoss') ?? 0) + net);
+      await game.sr3e.SR3EQuery.setActor(a, { 'flags.The2ndChumming3e.tempMagicLoss': (a.getFlag('The2ndChumming3e', 'tempMagicLoss') ?? 0) + net });
     }
     ui.notifications.info(`${a.name}: ${spirit ? 'Force' : 'Magic'} −${net}.`);
   }

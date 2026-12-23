@@ -22,6 +22,7 @@
  * what is checked. Same reasoning as `explosion-carry.test.mjs` and `pool-spend.test.mjs`.
  */
 import fs from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 
 export const name = 'gm-writes';
 
@@ -178,4 +179,9 @@ export async function run(t) {
   for (const rel of ['documents/SR3EActor.js', 'sheets/SR3EActorSheet.js', 'SR3EMIJI.js']) {
     t.ok(`${rel} never writes a spirit, host or target vehicle directly`, !direct.test(read(rel)));
   }
+  // A teammate in a ritual, the one a spirit aids, a banisher who loses: another player's character more often than not.
+  const mates = [['SR3ERitual.js', /\ba\.(?:update|setFlag|unsetFlag)\(/], ['SR3EConjuring.js', /\bto\.(?:update|setFlag)\(|await (?:actor|sp)\.(?:setFlag|unsetFlag)\(FLAG, '(?:aidSorcery|vanished)'/],
+    ['documents/SR3EActor.js', /\bbanisher\??\.(?:update|setFlag)\(/], ['documents/SR3EWard.js', /\ba\.setFlag\(/]];
+  for (const [rel, re] of mates) t.ok(`${rel}: someone else's character is written through setActor`, !re.test(readSource(`scripts/${rel}`)));
+  t.ok('a spirit handed over is owned by its new master\'s player', /pick\.key === 'give'[\s\S]{0,500}ownership: GrantedOwnership\.of\(to\)/.test(read('SR3EConjuring.js')));
 }

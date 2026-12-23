@@ -4451,6 +4451,11 @@ export const MUTANTS = [
     impl:   () => false,
   },
   {
+    id:     'ritual-team-written-directly', suite: 'gm-writes',
+    was:    'a player leading a ritual wrote their teammates\' state themselves: refused for anyone else\'s character, and the button died half-way',
+    source: { file: 'scripts/SR3ERitual.js', to: 'await game.sr3e.SR3EQuery.setActor(a, {', from: 'await a.update({' },
+  },
+  {
     id:     'melee-reach-wiped-by-any-edit', suite: 'melee-reach',
     module: '../scripts/data/melee-reach.mjs', klass: 'MeleeReach', method: 'clean',
     was:    'a change without a Reach was read as Reach 0, so drawing, putting away or dropping a weapon on a character wiped it (to 0.9.1)',

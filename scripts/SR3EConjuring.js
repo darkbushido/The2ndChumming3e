@@ -10,6 +10,7 @@ import { Conjuring } from './data/conjuring-extras.mjs';
 import { ConjuringCalls as Calls } from './data/conjuring-calls.mjs';
 import { RitualSorcery } from './data/ritual-sorcery.mjs';
 import { actorRef, actorFrom } from './data/actor-ref.mjs';
+import { GrantedOwnership } from './data/granted-ownership.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const FLAG = 'The2ndChumming3e';
@@ -212,7 +213,7 @@ export const SR3EConjuring = {
       if (!cat) ui.notifications.warn(`${s.name} aids no spell category${s.element ? '' : ' (not an elemental)'} — nothing recorded.`);
       const old = to.getFlag(FLAG, 'aidSorcery');
       if (old?.force > 0 && old.spiritId !== s.id) ui.notifications.warn(`${to.name} already has ${old.spiritName} aiding — only one elemental at a time (p.187). Replaced.`);
-      if (cat) await to.setFlag(FLAG, 'aidSorcery', { spiritId: s.id, spiritName: s.name, element: s.element, category: cat, force: s.force });
+      if (cat) await game.sr3e.SR3EQuery.setActor(to, { [`flags.${FLAG}.aidSorcery`]: { spiritId: s.id, spiritName: s.name, element: s.element, category: cat, force: s.force } });   // often a teammate's
       return say(`${esc(to.name)} may draw up to <b>${s.force}</b> extra dice on ${esc(cat ?? 'no')} Sorcery Tests, each die taking a point of its Force; at 0 it vanishes and can be called again at full Force (p.187). The dice are offered at the next cast; for Spell Defense or Dispelling add them by hand.`);
     }
     if (pick.key === 'aidStudy') {
@@ -246,8 +247,9 @@ export const SR3EConjuring = {
     if (pick.key === 'give') {
       const to = actorFrom(pick.who);
       if (!to) return say('No new master chosen.');
-      await spirit.setFlag(FLAG, 'conjurerRef', actorRef(to));
-      await spirit.setFlag(FLAG, 'conjurerId', to.id);
+      // Through the GM: the new master's player must own the spirit, or every button on it is refused.
+      await game.sr3e.SR3EQuery.asGM('sr3e.actor.set', { uuid: spirit.uuid, changes: {
+        [`flags.${FLAG}.conjurerRef`]: actorRef(to), [`flags.${FLAG}.conjurerId`]: to.id, ownership: GrantedOwnership.of(to) } });
       return say(`It now obeys <b>${esc(to.name)}</b> as its master. A mundane may be master but cannot use elementals to cast spells (p.187).`);
     }
     return say('It materialises and uses its powers to some end (p.187); its form and what it does are the GM’s to run.');
@@ -450,12 +452,13 @@ export const SR3EConjuring = {
   /** Take `want` dice from the elemental aiding `actor`; at Force 0 it vanishes and is marked so, to be called again (p.187). */
   async spendAid(actor, aid, want) {
     const r = Conjuring.aidSpend(aid.force, want);
+    const { setActor } = game.sr3e.SR3EQuery;   // the spirit, and in a ritual the holder, may be another player's
     if (r.vanished) {
-      await actor.unsetFlag(FLAG, 'aidSorcery');
+      await setActor(actor, { [`flags.${FLAG}.aidSorcery`]: null });
       const sp = actorFrom(aid.spiritId);
-      if (sp) { await sp.setFlag(FLAG, 'vanished', true); await sp.setFlag(FLAG, 'present', false); }
+      if (sp) await setActor(sp, { [`flags.${FLAG}.vanished`]: true, [`flags.${FLAG}.present`]: false });
       ui.notifications.info(`${aid.spiritName} vanishes at Force 0 — call it again with an Exclusive Complex Action to have it back at full Force (p.187).`);
-    } else await actor.setFlag(FLAG, 'aidSorcery', { ...aid, force: r.left });
+    } else await setActor(actor, { [`flags.${FLAG}.aidSorcery`]: { ...aid, force: r.left } });
     return { dice: r.dice, parts: [`${aid.spiritName} +${r.dice}`] };
   },
 
