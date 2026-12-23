@@ -235,4 +235,75 @@ test.describe('magic between seats', () => {
     await cast('L', /no effect — a Light spell drops below Light/);
     expect(await gm.locator(`${CHAT_LOG} .sr-soak-btn`).count(), 'nothing to resist').toBe(0);
   });
+
+  test('an area spell over a car: a player aims it on the map; a mana one spares the car and its crew, a physical one takes them all (SR3 p.150)', async ({ janitor, player2 }) => {
+    test.slow();
+    const page = player2.page, gm = janitor.page, CAR = '__TEST Car';
+    const px = await gm.evaluate(() => canvas.dimensions.size / canvas.dimensions.distance);
+    const far = 1900 - 10 * px;      // the crew's own tokens, outside the 6 m
+    const area = type => ({ type, target: type === 'Mana' ? 'W' : 'B', range: 'LOS (A)', drain: '(DL+1)', duration: 'Instant', force: 6 });
+    await make(gm, { name: LEAD, ownerUserName: 'Player2', x: far, y: 1500, items: [sorcery(20), spell('Manaball', 'Combat', area('Mana')), spell('Powerball', 'Combat', area('Physical'))] });
+    const car = await make(gm, { name: CAR, type: 'vehicle', x: 1900, y: 1700, system: { attributes: { body: { base: 3, value: 3 }, armor: { base: 2, value: 2 } } } });
+    await make(gm, { name: GOON, type: 'npc', x: 1900 + px, y: 1700 });
+    const driver = await make(gm, { name: MATE, type: 'npc', x: far, y: 1700 }), rider = await make(gm, { name: SPOT, type: 'npc', x: far, y: 1900 });
+    await gm.evaluate(async ({ car, d, r }) => { await game.actors.get(car).update({ 'system.vehicleType': 'car', 'system.driverActorId': d, 'system.passengerActorIds': [r] }); }, { car: car.id, d: driver.id, r: rider.id });
+
+    const cast = async name => {
+      await clearChatAll(gm);
+      await fireAndForget(page, `await game.actors.getName(${JSON.stringify(LEAD)}).items.getName('${name}').rollSpell();`);
+      const dlg = titled(page, new RegExp(`Cast ${name}`, 'i'));
+      await dlg.waitFor({ state: 'visible', timeout: 20_000 });
+      await expect(dlg.locator('#spell-radius-out')).toHaveText('6 m');
+      await dlg.getByRole('button', { name: /^next$/i }).click();
+      await dlg.waitFor({ state: 'hidden', timeout: 15_000 });
+      const at = await page.evaluate(async id => {
+        // Foundry opens a player's own configuration window while they have no character: it would take the click.
+        for (const w of foundry.applications.instances.values()) if (w.constructor.name === 'UserConfig') await w.close();
+        const c = canvas.tokens.get(id).center;
+        await canvas.animatePan({ x: c.x, y: c.y, scale: 0.5, duration: 0 });
+        return canvas.clientCoordinatesFromCanvas(c);
+      }, car.tokenId);
+      await page.waitForTimeout(500);
+      await page.mouse.move(at.x + 5, at.y + 5, { steps: 4 });
+      await page.mouse.move(at.x, at.y, { steps: 4 });
+      await page.mouse.down(); await page.mouse.up();
+      const tn = titled(gm, /^GM — /), pool = titled(page, /Spell Pool/i), willing = titled(page, /willing targets\?/i), own = titled(page, /: target number/i);
+      let said = '';
+      const soak = page.locator(`${CHAT_LOG} .sr-spell-soak-btn`);
+      for (let i = 0; i < 60 && !(await soak.count()); i++) {
+        if (await willing.isVisible()) await willing.getByRole('button', { name: /^cast$/i }).click({ timeout: 3000 }).catch(() => {});
+        else if (await tn.isVisible()) {
+          await tn.locator('#sr-gm-tn').fill('2', { timeout: 1000 }).catch(() => {});
+          await tn.getByRole('button', { name: /set target number/i }).click({ timeout: 3000 }).catch(() => {});
+        } else if (await pool.isVisible()) await pool.getByRole('button', { name: /confirm/i }).click({ timeout: 3000 }).catch(() => {});
+        else if (await own.isVisible()) {      // one line a target; the adjustment brings the car's 12 down to a sure hit
+          said ||= (await own.innerText().catch(() => '')).replace(/\s+/g, ' ');
+          await own.locator('input[type="number"]').fill('-10', { timeout: 1000 }).catch(() => {});
+          await own.getByRole('button', { name: /^cast$/i }).click({ timeout: 3000 }).catch(() => {});
+        }
+        await page.waitForTimeout(250);
+      }
+      const out = await gm.evaluate(ns => {
+        const on = sel => [...document.querySelectorAll(`#chat ${sel}`)].map(b => b.textContent).join('|');
+        const soak = on('.sr-spell-soak-btn');
+        return { resist: ns.filter(n => soak.includes(n)), car: on('.sr-assign-damage-btn').includes('__TEST Car') };
+      }, [GOON, MATE, SPOT]);
+      return { ...out, said, log: await gm.locator(CHAT_LOG).innerText(), regions: await gm.evaluate(() => canvas.scene.regions.filter(r => r.getFlag('The2ndChumming3e', 'blastResult')).map(r => r.id)) };
+    };
+    const old = await gm.evaluate(() => canvas.scene.regions.map(r => r.id));
+    try {
+      const mana = await cast('Manaball');
+      expect([mana.resist, mana.car]).toEqual([[GOON], false]);
+      expect(mana.log).toContain(`${CAR}: mana spells do not affect vehicles`);
+      expect(mana.regions.filter(r => !old.includes(r)).length, 'the GM sees the player\'s area').toBe(1);
+      const power = await cast('Powerball');
+      expect([power.resist, power.car]).toEqual([[GOON, MATE, SPOT], true]);
+      expect(power.said).toMatch(/Object Resistance 8 \+ Body 3 \+ ½ Armor 1 .*TN 12/);
+      expect(power.log).toMatch(new RegExp(`aboard: ${MATE}, ${SPOT}`));
+      await clickNewestChatButton(page, '.sr-clear-blast-btn');
+      await expect.poll(() => gm.evaluate(o => canvas.scene.regions.filter(r => !o.includes(r.id)).length, old), { timeout: 10_000 }).toBe(1);   // the caster clears their own
+    } finally {
+      await gm.evaluate(async o => { await canvas.scene.deleteEmbeddedDocuments('Region', canvas.scene.regions.filter(r => !o.includes(r.id)).map(r => r.id)); }, old);
+    }
+  });
 });

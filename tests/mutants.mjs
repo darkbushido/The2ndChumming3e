@@ -1800,6 +1800,11 @@ export const MUTANTS = [
   },
 
   {
+    id: 'ruler-setting-throws', suite: 'move-budget',
+    source: { file: 'scripts/SR3EMoveRuler.js', to: 't.renderFlags.set({ refreshRuler: true })', from: 't.ruler?.refresh?.()' },
+    was: 'switching the movement ruler setting raised an error on every client with a token on screen',
+  },
+  {
     id: 'charge-into-full-defense-costs-nothing', suite: 'charging',
     source: { file: 'scripts/documents/SR3EActor.js', to: "${ctx.charging ? SR3EActor._chargeFailedHtml(atk, ctx.attackerActorId, false) : ''}", from: "${''}" },
     was: 'a charge blocked by Full Defense never cost the charger the Quickness (5) Test (CC p.86)',

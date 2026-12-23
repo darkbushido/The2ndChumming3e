@@ -105,4 +105,5 @@ export async function run(t) {
   t.ok('…and exposes it on game.sr3e (SR3ECombat reads the setting there)', /game\.sr3e = \{[^}]*\bSR3EMoveRuler\b/.test(main));
   t.ok('the combat keeps the round\'s movement history instead of core\'s per-turn clear', /_clearMovementHistoryOnStartTurn\(combatant, context\)[^]{0,160}SR3EMoveRuler\?\.enabled\) return/.test(combat));
   t.ok('…and clears it with the Combat Turn upkeep', /_endOfTurnReset\(\) \{[^]{0,200}clearMovementHistories/.test(combat));
+  t.ok('switching the setting redraws through the token — `ruler.refresh()` alone throws', /onChange:[^\n]*renderFlags\.set\(\{ refreshRuler: true \}\)/.test(ruler));
 }

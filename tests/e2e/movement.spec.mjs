@@ -181,4 +181,65 @@ test.describe('movement (TODO 390 / 429)', () => {
     expect(await hud(OTHER), 'out of the fight: no button').toBe(0);
     await page.evaluate(() => canvas.tokens.hud.close());
   });
+
+  test('dragged by the mouse: green, yellow, red against the round, and running is taken when offered (TODO 429)', async ({ janitor }) => {
+    const page = janitor.page;
+    await start(page);
+    const at = await page.evaluate(async ({ SCENE, n }) => {
+      const t = canvas.tokens.get(game.scenes.getName(SCENE).tokens.find(x => x.name === n).id);
+      await canvas.animatePan({ x: t.center.x + 500, y: t.center.y + 100, scale: 0.6, duration: 0 });
+      canvas.tokens.activate();
+      // What Foundry asks our ruler for while the mouse moves, by the distance it asks about.
+      const P = Object.getPrototypeOf(t.ruler), seg = P._getSegmentStyle, lab = P._getWaypointLabelContext;
+      window.__ruler = { seg: {}, lab: {} };
+      P._getSegmentStyle = function (w) { const s = seg.call(this, w); window.__ruler.seg[Math.round(w.measurement?.distance ?? 0)] = Number(s?.color); return s; };
+      P._getWaypointLabelContext = function (w, st) { const c = lab.call(this, w, st); if (c) window.__ruler.lab[Math.round(w.measurement?.distance ?? 0)] = `${c.cost?.total ?? c.distance?.total} ${c.cost?.units ?? c.units}`; return c; };
+      const MIM = foundry.canvas.interaction.MouseInteractionManager, press = MIM.LONG_PRESS_DURATION_MS;
+      MIM.LONG_PRESS_DURATION_MS = 60_000;      // a button held still for half a second pings the map and ends the drag
+      window.__rulerBack = () => { MIM.LONG_PRESS_DURATION_MS = press; P._getSegmentStyle = seg; P._getWaypointLabelContext = lab; };
+      const c = canvas.clientCoordinatesFromCanvas(t.center);
+      return { x: c.x, y: c.y, m: 50 * 0.6 };
+    }, { SCENE, n: RUNNER });
+    await page.waitForTimeout(500);
+    try {
+      // Slowly: the software renderer draws a couple of frames a second, and Foundry hovers, grabs and drags a frame at a time.
+      await page.mouse.move(at.x - 60, at.y - 60);
+      await page.waitForTimeout(800);
+      const drag = async (from, to) => {
+        const put = async m => { await page.mouse.move(at.x + m * at.m, at.y); await page.waitForTimeout(800); };
+        await put(from - 0.1); await put(from);
+        await page.mouse.down();
+        for (const m of to) { await put(m - 0.1); await put(m); }
+        await page.mouse.up();
+      };
+      await drag(0, [1, 2, 4, 10, 25, 10]);
+      const got = await page.evaluate(async () => {
+        const { MoveBudget } = await import('/systems/The2ndChumming3e/scripts/data/move-budget.mjs');
+        const r = { walk: 6, run: 18 }, name = { [MoveBudget.colour(1, r)]: 'green', [MoveBudget.colour(10, r)]: 'yellow', [MoveBudget.colour(30, r)]: 'red' };
+        return { seg: Object.fromEntries(Object.entries(window.__ruler.seg).map(([d, c]) => [d, name[c] ?? c])), lab: window.__ruler.lab };
+      });
+      expect([got.seg[4], got.seg[10], got.seg[25]], JSON.stringify(got.seg)).toEqual(['green', 'yellow', 'red']);
+      expect(got.lab[10]).toMatch(/^10 m \/ walk 6 · run 18/);
+      // Nothing was declared: past the walk, running is offered, and taken here.
+      const SWITCH = /switch to running/i;
+      await titled(page, SWITCH).waitFor({ state: 'visible', timeout: 15_000 });
+      await press(page, SWITCH, 'yes');
+      await expect.poll(() => mode(page)).toBe('run');
+      expect(await page.evaluate(({ SCENE, n }) => game.scenes.getName(SCENE).tokens.find(x => x.name === n)._source.x, { SCENE, n: RUNNER }), 'the drop is never refused').toBe(600);
+      // The distance is the whole round's: 5 m more makes 15, and a runner is not asked again.
+      await drag(10, [12, 15]);
+      await expect.poll(() => page.evaluate(({ SCENE, n }) => game.scenes.getName(SCENE).tokens.find(x => x.name === n)._source.x, { SCENE, n: RUNNER })).toBe(850);
+      expect(await page.evaluate(() => window.__ruler.lab[15])).toMatch(/^15 m \/ walk 6 · run 18/);
+      expect(await titled(page, SWITCH).count(), 'no second offer').toBe(0);
+      // The setting off and on again, with tokens on screen: no error, and off means Foundry's plain ruler.
+      const more = await page.evaluate(async ({ SCENE, n }) => {
+        const t = game.scenes.getName(SCENE).tokens.find(x => x.name === n), ruler = canvas.tokens.get(t.id).ruler;
+        const own = () => ruler._getSegmentStyle({ stage: 'planned', previous: {}, actionConfig: { visualize: true }, measurement: { distance: 25 }, userId: game.user.id, action: 'walk' })?.color;
+        const on = Number(own());
+        try { await game.settings.set('The2ndChumming3e', 'moveRuler', false); return { on, off: Number(own()) }; }
+        finally { await game.settings.set('The2ndChumming3e', 'moveRuler', true); }
+      }, { SCENE, n: RUNNER });
+      expect(more.off, JSON.stringify(more)).not.toBe(more.on);
+    } finally { await page.evaluate(() => window.__rulerBack?.()); }
+  });
 });

@@ -119,7 +119,8 @@ export class SR3EMoveRuler {
       name: 'Walk/run movement ruler',
       hint: 'In combat, colour a token\'s drag ruler against its whole-round movement budget — green within its walking rate, yellow within its running rate, red beyond (SR3 p.108; a vehicle\'s Speed, p.132) — offer to switch a walker to running, and ask each combatant how they are moving at their first activation. Never blocks a move. Turn off to get the plain ruler back.',
       scope: 'world', config: true, type: Boolean, default: true,
-      onChange: () => canvas?.tokens?.placeables?.forEach(t => t.ruler?.refresh?.()),
+      // Through the token: `ruler.refresh()` needs the waypoints only the token knows, and throws without them.
+      onChange: () => canvas?.tokens?.placeables?.forEach(t => t.renderFlags.set({ refreshRuler: true })),
     });
     CONFIG.Token.rulerClass = SR3ETokenRuler;
   }
