@@ -4686,11 +4686,12 @@ Setup: a combat with two mages, a scene with a car (Armor 2) and one ally.
 - [ ] Mage A creates a ward: their own ward never warns them. Tick the ward itself as a subject, stand more than Magic × 100 m away, with another ward between: no warning. Mage B ticking A's ward does get the range and barrier warnings.
 
 ## 149. 🦾 Little Black Book contacts' alphaware and betaware (TODO 294 — LBB p.40, p.49, p.63, p.65; full Foundry restart for the packs)
+*Live 2026-12-23 (mcp-api): grades, Essence and prices match; the update regrades an old copy and keeps a re-priced implant. An unlinked token's copy was not tried.*
 Needs `npm run packs:install` (Foundry closed) and a world that already holds one of the four contacts.
-- [ ] Drag **Mercenary**, **Corp Bodyguard** and **SWAT Team Member** from Mr. Johnson's contacts: every cyberware row reads grade **Alpha**; **Wired Reflexes [2]** shows Essence 2.4 and 330,000¥. Their Essence totals are the book's (0.42, 1.76, 4.96).
-- [ ] Drag the **Elite Black Clinic Cybersurgeon**: cybereyes, Datajack and Memory read **Beta** (Datajack 0.12, 4,000¥); the bioware is unchanged. Essence 5.16.
+- [x] Drag **Mercenary**, **Corp Bodyguard** and **SWAT Team Member** from Mr. Johnson's contacts: every cyberware row reads grade **Alpha**; **Wired Reflexes [2]** shows Essence 2.4 and 330,000¥. Their Essence totals are the book's (0.42, 1.76, 4.96).
+- [x] Drag the **Elite Black Clinic Cybersurgeon**: cybereyes, Datajack and Memory read **Beta** (Datajack 0.12, 4,000¥); the bioware is unchanged. Essence 5.16.
 - [ ] A copy already in the world is regraded on the first GM load of 0.10.0 (before the release: `await game.sr3e.SR3EMigrations.force()`), including an unlinked token's. An implant you re-priced or re-graded by hand keeps your value.
-- [ ] Change one implant's grade to Standard on its sheet and back to Alpha: Essence and cost return to the figures above (not discounted twice).
+- [x] Change one implant's grade to Standard on its sheet and back to Alpha: Essence and cost return to the figures above (not discounted twice).
 
 ## 150. 🍀 Karma Pool correction, award undo, gear notes (TODO 217, 353 — SR3 pp.244, 246; reload all clients; GM + player)
 Setup: a human player character with Total Karma 0, Karma Pool 1.
@@ -4718,9 +4719,10 @@ Setup: a character with Projectile Weapons and Throwing Weapons at different rat
 - [ ] Repeat with an HE rocket (rating as is, then halved) and an anti-vehicle one (half the rating, no halving).
 
 ## 153. 🏹 The weakest Sling Shot is Strength Minimum 1 (TODO 414 — CC p.13; full Foundry restart for the pack; GM)
+*Live 2026-12-23 (mcp-api): all steps pass.*
 Setup: before the change, drag the Sling Shot with 3L Stun and 5¥ from CC projectiles onto a character, and the 4L Stun one beside it.
-- [ ] In CC projectiles the 3L Stun sling reads Strength Minimum 1, cost 5; the 4L Stun one still reads 2 and 10.
-- [ ] Migration (GM): after the reload the owned 3L Stun sling reads Strength Minimum 1; the 4L Stun one still reads 2. A 3L Stun copy whose cost you changed first keeps its 2.
+- [x] In CC projectiles the 3L Stun sling reads Strength Minimum 1, cost 5; the 4L Stun one still reads 2 and 10.
+- [x] Migration (GM): after the reload the owned 3L Stun sling reads Strength Minimum 1; the 4L Stun one still reads 2. A 3L Stun copy whose cost you changed first keeps its 2.
 
 ## 154. 🚗 Spells on vehicles: the target number, area spells and elementals (TODO 238, 406, 407 — SR3 pp.149-150, 182; reload all clients)
 Setup: a mage with Powerbolt (Physical), Manaball and Powerball (area), Flamethrower and Fireball; a car with Body 3 Armor 2 (a second with Armor 8), a driver and a passenger set on its sheet, their tokens off to one side; an NPC standing by the car; a drone with a driver.
@@ -5327,7 +5329,8 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] **Bad Karma** in the compendium is -5 only; **Police Record** mentions the parole officer; **Vehicle Empathy** quotes SRComp p.32.
 
 ## 207. 🧠 The neurological tag on implants — cerebropathic IC picks among wired implants (TODO 430's follow-up — Matrix p.107, M&M pp.8, 38, 71; **full Foundry restart** (item data models changed; rebuilt packs), reload all clients; an Orthodox host with a Cerebropathic Black IC, a decker with a Datajack, Dermal Plating and Cerebral Booster)
-- [ ] Open a **Datajack** from the compendium (or the decker's copy): the Cyberware sheet shows a ticked **Wired into the nervous system (cerebropathic IC, Matrix p.107)** box, editable. **Dermal Plating**, **Bone Lace**, a **Cranial Bomb**, a cosmetic eye and any cyberlimb *mod* (except the Direct Neural Interface) are unticked. A **Cerebral Booster** and a **Synaptic Accelerator** (bioware) are ticked; a **Muscle Toner** is not.
+*Live 2026-12-23 (mcp-api): read from the compendium data, not each sheet; the one ticked cyberlimb mod is the Direct Neural Interface. An owned Datajack is ticked by the update and a hand-ticked Dermal Plating stays.*
+- [x] Open a **Datajack** from the compendium (or the decker's copy): the Cyberware sheet shows a ticked **Wired into the nervous system (cerebropathic IC, Matrix p.107)** box, editable. **Dermal Plating**, **Bone Lace**, a **Cranial Bomb**, a cosmetic eye and any cyberlimb *mod* (except the Direct Neural Interface) are unticked. A **Cerebral Booster** and a **Synaptic Accelerator** (bioware) are ticked; a **Muscle Toner** is not.
 - [ ] On an **old world** (owned copies made before the field): after the restart a decker's Datajack, Wired Reflexes and Smartlink are ticked and the Dermal Plating is not. Untick the Datajack by hand, restart again: the migration runs only once per world (0.10.0), so it stays unticked. A hand-ticked Dermal Plating stays ticked.
 - [ ] Knock the decker out with the cerebropathic IC and press its parting-shot button until the Effects Table gives an **implant** point (5 or 6; roll as GM until it does): the card offers Stress only to the ticked implants and says "picked among the N ticked as such". Never the Dermal Plating.
 - [ ] Untick every implant on that decker and repeat: the card says **⚠ … has no implant ticked as wired into the nervous system … picked among all N**. A decker with no implants at all gets no implant button and no warning.
@@ -5371,8 +5374,9 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [x] With the box clear (never used) a Refresh changes the Pool by nothing. With the Pool at 0 and the box ticked, a Refresh clears the box and the Pool stays 0.
 
 ## 213. 🧠 Communications implants and cyberweapons carry the neurological tag (maintainer ruling 2026-12-20 — M&M p.8; **full Foundry restart** (packs rebuilt); a world with a character who owns a Commlink, a Radio, a Hand Blade and a Datajack)
+*Live 2026-12-23 (mcp-api): owned Commlink and Hand Blade are ticked by the update. The Street Samurai's spurs are the Cyberlimb versions, so clear, and The Face has no such implant.*
 
-- [ ] In the Cyberware compendiums, a **Commlink**, **Radio**, **Voice Modulator**, **Hand Blade**, **Spur** and **Hand Razors** show the item sheet's *Neurological* box ticked; a **Cyberlimb Mod** such as *Personal Comm Unit (Cyberlimb)* is clear.
+- [x] In the Cyberware compendiums, a **Commlink**, **Radio**, **Voice Modulator**, **Hand Blade**, **Spur** and **Hand Razors** show the item sheet's *Neurological* box ticked; a **Cyberlimb Mod** such as *Personal Comm Unit (Cyberlimb)* is clear.
 - [ ] After the 0.10.0 migration an owned Commlink and Hand Blade are ticked; one a GM unticked by hand stays unticked on a later run only if it was ticked-then-cleared after the migration (the migration only sets, never clears).
 - [ ] Archetype characters (Street Samurai, The Face) import with their commlinks and blades ticked.
 
@@ -5447,11 +5451,12 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] The vehicle's own Initiative roll from its sheet (jumped in or remote control) still shows the -1 as before.
 
 ## 222. 🛩️ Rigger 3 vehicle names and chassis types (TODO 240 — R3 Vehicle List; compendium pack fix plus a 0.10.0 world migration; **reload all clients**, packs rebuilt; a world that holds old copies of the six names, e.g. made on 0.9.1)
+*Live 2026-12-23 (mcp-api): all steps pass; read from the data, not each sheet.*
 
-- [ ] **Pack:** open the Rigger 3 Vehicles and Drones compendiums. There is no entry named just "A", "P", "Lockheed", "Aeroquip", "Biohm" or "Harland". In their place: A/S-K Grande Concorde Semiballistic, Lockheed Arrow HSCT, Pratt & Whitney Sundowner (a drone), Aeroquip Redback Express (a drone), Blohm & Voss River Commander, Harland & Wolff Classique. Each opens with the stats it had.
-- [ ] **Types:** open the Lockheed C-260 Transport, Lockheed Arrow HSCT and Grande Concorde. The Type reads Fixed-wing and the Stall speed field is filled. The N-C Bergen tractor and trailer read as ground vehicles (car); the Vulkan Electronaut reads Submarine. Each one's "At the table" note names its real kind (aircraft, submarine), not "a wheeled road vehicle".
-- [ ] **Migration:** in a world with old copies of those eight actors (drag an old-pack copy in, or edit a copy back to the old name/type and set Book Page to the old page), run `game.sr3e.SR3EMigrations.force()` as the GM. Each is renamed and retyped, the text typed above the note is kept, and the note is rebuilt for the new type. A second `force()` changes nothing.
-- [ ] **A GM's edits are left:** rename a copy, or change its Type by hand, then `force()`: it stays as typed. A copy whose note you edited keeps your note.
+- [x] **Pack:** open the Rigger 3 Vehicles and Drones compendiums. There is no entry named just "A", "P", "Lockheed", "Aeroquip", "Biohm" or "Harland". In their place: A/S-K Grande Concorde Semiballistic, Lockheed Arrow HSCT, Pratt & Whitney Sundowner (a drone), Aeroquip Redback Express (a drone), Blohm & Voss River Commander, Harland & Wolff Classique. Each opens with the stats it had.
+- [x] **Types:** open the Lockheed C-260 Transport, Lockheed Arrow HSCT and Grande Concorde. The Type reads Fixed-wing and the Stall speed field is filled. The N-C Bergen tractor and trailer read as ground vehicles (car); the Vulkan Electronaut reads Submarine. Each one's "At the table" note names its real kind (aircraft, submarine), not "a wheeled road vehicle".
+- [x] **Migration:** in a world with old copies of those eight actors (drag an old-pack copy in, or edit a copy back to the old name/type and set Book Page to the old page), run `game.sr3e.SR3EMigrations.force()` as the GM. Each is renamed and retyped, the text typed above the note is kept, and the note is rebuilt for the new type. A second `force()` changes nothing.
+- [x] **A GM's edits are left:** rename a copy, or change its Type by hand, then `force()`: it stays as typed. A copy whose note you edited keeps your note.
 
 ## 223. 🌿 Spirits of the elements (MitS pp.105-106; JS and one new icon, **reload all clients**, no restart; a Wu Fa with Conjuring and the Metal stem, a hermetic mage with Conjuring, a shaman with Conjuring, a token on a scene)
 *Live 2026-12-22 (mcp-api, driven from the console): summoning, the created sylph, Services and the mage's and shaman's lines also pass; the action charge, Control a Spirit and the sunrise list are still to do.*
@@ -5467,20 +5472,22 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [x] A shaman opening Summon Spirit: the warnings, Drain preview and domain line appear (they did not before this build; the browser console shows no "Cannot access 'held' before initialization").
 
 ## 224. 📇 The Little Black Book's compound gear stubs, split (TODO 326 — LBB pp.38-61; compendium pack fix plus a 0.10.0 world migration; **reload all clients**, packs rebuilt; a world that holds copies of these contacts made before this build)
+*Live 2026-12-23 (mcp-api, the installed pack and `force()` on copies made from the old pack): all steps pass; a second run touched 0 documents.*
 
-- [ ] **Pack:** open Mr. Johnson's Contacts. No contact has a "Metamagic [...]" gear line. The Antiquities and Oddities Dealer's Magic tab shows Initiate Grade 3 with Divining, Masking, Shielding; the Hermetic Academic Grade 2 with "Centering: Incantations" and Psychometry (its tooltip says SotA2063 p.49); the Lorekeeper Grade 2 with "Centering: Ancient Languages" and Masking; the Artificer/Enchanter Grade 1 Anchoring; the Talislegger Grade 1 Invoking.
-- [ ] **Guard:** the Corporate Security Guard has one Light Security Armor (6/4) and a Security Helmet (1/2). Mark both worn: the armour total reads 7/6.
-- [ ] **Trid Pirate:** "CMT Avatar (with vidlink display)" is a cyberdeck with its stats, and there is an Electronic Shop.
-- [ ] **Categories:** Cult Regalia, Firearms Accessories and the Lorekeeper's scrolls are still gear, each with a GM note.
-- [ ] **Migration:** with old copies of those contacts in the world (and one unlinked token), run `game.sr3e.SR3EMigrations.force()` as the GM. Each ends as above. A second `force()` changes nothing.
-- [ ] **A GM's edits are left:** on fresh old copies, give a stub a description or a price, wear one of the Guard's suits, or set the Dealer's Initiate Grade to 1; `force()` leaves those as they are.
+- [x] **Pack:** open Mr. Johnson's Contacts. No contact has a "Metamagic [...]" gear line. The Antiquities and Oddities Dealer's Magic tab shows Initiate Grade 3 with Divining, Masking, Shielding; the Hermetic Academic Grade 2 with "Centering: Incantations" and Psychometry (its tooltip says SotA2063 p.49); the Lorekeeper Grade 2 with "Centering: Ancient Languages" and Masking; the Artificer/Enchanter Grade 1 Anchoring; the Talislegger Grade 1 Invoking.
+- [x] **Guard:** the Corporate Security Guard has one Light Security Armor (6/4) and a Security Helmet (1/2). Mark both worn: the armour total reads 7/6.
+- [x] **Trid Pirate:** "CMT Avatar (with vidlink display)" is a cyberdeck with its stats, and there is an Electronic Shop.
+- [x] **Categories:** Cult Regalia, Firearms Accessories and the Lorekeeper's scrolls are still gear, each with a GM note.
+- [x] **Migration:** with old copies of those contacts in the world (and one unlinked token), run `game.sr3e.SR3EMigrations.force()` as the GM. Each ends as above. A second `force()` changes nothing.
+- [x] **A GM's edits are left:** on fresh old copies, give a stub a description or a price, wear one of the Guard's suits, or set the Dealer's Initiate Grade to 1; `force()` leaves those as they are.
 
 ## 225. 📇 Little Black Book: the Trid Pirate's cyberware and the contacts' Magic Types (TODO 326 follow-up, LBB pp.39, 42, 54, 61, 66; JS, compendium pack and the 0.10.0 world migration; **reload all clients**, no restart; packs rebuilt, so install them with Foundry closed; a world holding old copies of these contacts)
+*Live 2026-12-23 (mcp-api, the installed pack and `force()` on copies made from the old pack): all steps pass; a second run touched 0 documents.*
 
-- [ ] **Pack:** the Trid Pirate has "Eyes, Cyber Replacement" and an "Obvious Cyberarm" (its description has a GM note about electronics tools), no cyberears, and Essence 3.
-- [ ] **Magic tab, from the pack:** Parasecurity Expert is a Conjurer; Triad Member Somatic / Adept; Paramed Shaman Shamanic with totem Bear and no type; Hermetic Academic Hermetic with no type.
-- [ ] **Migration:** with old copies in the world (one already split by section 224, one unlinked token), run `game.sr3e.SR3EMigrations.force()` as the GM. The same results; Essence stays 3 and the Essence hole stays 0; no "Essence hole" notification. A second `force()` changes nothing.
-- [ ] **A GM's edits are left:** on fresh old copies, set the Pirate's cyberears to Alphaware, or the Paramed Shaman's totem to Rat; `force()` leaves them.
+- [x] **Pack:** the Trid Pirate has "Eyes, Cyber Replacement" and an "Obvious Cyberarm" (its description has a GM note about electronics tools), no cyberears, and Essence 3.
+- [x] **Magic tab, from the pack:** Parasecurity Expert is a Conjurer; Triad Member Somatic / Adept; Paramed Shaman Shamanic with totem Bear and no type; Hermetic Academic Hermetic with no type.
+- [x] **Migration:** with old copies in the world (one already split by section 224, one unlinked token), run `game.sr3e.SR3EMigrations.force()` as the GM. The same results; Essence stays 3 and the Essence hole stays 0; no "Essence hole" notification. A second `force()` changes nothing.
+- [x] **A GM's edits are left:** on fresh old copies, set the Pirate's cyberears to Alphaware, or the Paramed Shaman's totem to Rat; `force()` leaves them.
 
 ## 226. 🚗 One list of vehicle types (found live 2026-12-22 — SR3 pp.44, 88-89; JS only, **reload all clients**; a motorcycle, a helicopter and a ship from the Vehicles packs, a rigger with a VCR and a Bike skill)
 *Live 2026-12-22 (mcp-api, driven from the console): the sheet and the chase pass for five types.*

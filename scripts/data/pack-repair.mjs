@@ -8,6 +8,10 @@
  * update does not replace an existing pack database, so they stay for good. They crash core's
  * compendium search (see `search-entries.mjs`) and duplicate a properly keyed document.
  *
+ * ⚠ **They also come back.** Seen live 2026-12-23 on 14.365: after a clean `packs:install` and a world launch there was one in each of
+ * exactly the 61 packs whose documents have hand-kept ids (`sr3e-armor-0238`, not 16 letters and digits), and in no other pack; a page reload
+ * brings none. So Foundry makes them when it opens such a pack, an old build is not needed. No real entry was missing.
+ *
  * ⚠ **Only a PROVABLE duplicate is removable** — the same rule `tools/check-packs.mjs --fix` uses: a
  * broken entry goes only when a properly keyed entry of the same name and type sits in the same pack.
  * Anything else is reported and left alone; the GM's data is never guessed at.

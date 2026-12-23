@@ -88,7 +88,8 @@ correction needs **both** the pack change and a migration.
   (TODO 162, `scripts/SR3EPackRepair.js`, `data/pack-repair.mjs`). At `ready` the active GM's client removes an
   older build's `!items!null` entry over the socket (`modifyDocument` delete, id `'null'`), **only when an
   identical properly keyed twin exists** (the `--fix` rule), re-locking the pack in a `finally`. Runs every load,
-  never blocks the world (`tests/pack-repair.test.mjs`).
+  never blocks the world (`tests/pack-repair.test.mjs`). Foundry makes a new one at each world launch in every pack with hand-kept
+  ids (61 packs, seen 2026-12-23), so the cleanup is routine and logs to the console only.
 - Changed **setting defaults** go in `SR3EMigrations.DEFAULT_CHANGES` (Foundry stores only set values).
 - Gated to `game.users.activeGM`. `game.sr3e.SR3EMigrations.force()` re-runs everything (safe by rule 1 — and an overwriting
   `fixActor` that recognises an old default must skip a value the 📒 Ledger shows was written, `Ledger.touched`:

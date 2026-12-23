@@ -46,6 +46,7 @@ export async function run(t) {
   t.ok('a delete happens only for a pack the planner says is removable', /if \(!plan\.removable\.length\) continue;/.test(src));
   t.ok('the lock is restored in a finally, on every path', /finally \{\s*if \(wasLocked\)/.test(src));
   t.ok('a failure is a warning, never a throw out of the runner', /catch \(err\) \{\s*console\.warn/.test(src));
+  t.ok('a routine cleanup goes to the console, not to the GM as a notification at every launch', /console\.log\(`SR3E \| Removed/.test(src) && !/ui\.notifications/.test(src));
   const main = read('scripts/sr3e.js');
   t.ok('it runs at ready, after the migrations', main.indexOf('SR3EMigrations.migrate()') < main.indexOf('SR3EPackRepair.run()'));
   t.ok('…and a failure there cannot stop the world loading', /try \{ await SR3EPackRepair\.run\(\); \} catch/.test(main));

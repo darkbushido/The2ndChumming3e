@@ -7,8 +7,8 @@ const SYSTEM = 'The2ndChumming3e';
  * (TODO 145). See `data/pack-repair.mjs` for what they are and why only provable duplicates go.
  *
  * ⚠ **Packs are otherwise never migrated** (SR3EMigrations: they ship as files). This is the exception
- * because the SHIPPED files are clean — the damage is in installed copies, which a Foundry update does not
- * replace — and a GM without filesystem access has no other way to clean them.
+ * because the SHIPPED files are clean — the damage is in installed copies — and a GM without filesystem access
+ * has no other way to clean them.
  *
  * ⚠ **Runs on every load, not once per version.** A scan of the indexes is cheap and writes nothing when
  * there is nothing to remove, and the records can come back with an old pack database, so a version stamp
@@ -56,9 +56,9 @@ export const SR3EPackRepair = {
       }
     }
 
+    // Console only: this is routine at a world launch, not news for the GM (see `data/pack-repair.mjs`).
     if (result.removed) {
       console.log(`SR3E | Removed ${result.removed} broken compendium entr${result.removed === 1 ? 'y' : 'ies'} (_id: null).`);
-      ui.notifications?.info(`SR3E: cleaned ${result.removed} broken compendium entr${result.removed === 1 ? 'y' : 'ies'} left by an older version.`);
     }
     if (result.kept.length) console.warn('SR3E | Broken compendium entries left alone (no identical twin):', result.kept);
     if (result.failed.length) console.warn('SR3E | Compendium cleanup could not finish:', result.failed);
