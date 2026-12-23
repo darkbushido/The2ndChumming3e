@@ -1,10 +1,9 @@
 /**
  * 🖨 Print sheet — TODO 302, TESTING §88, from Player2's seat.
  *
- * Data: the header control is there for an owner and not for an observer; the printed page reads the
- * augmented attributes as "value (base)", fills wound boxes to the damage, shows Karma totals only (no
- * ledger, notes or biography) and a stat block for the linked vehicle with its weapon; a blocked popup
- * downloads the .html instead.
+ * Data: the header control is there for an owner and not for an observer; the printed PDF (TODO 355) reads the
+ * augmented attributes with their base, fills wound boxes to the damage, holds no ledger, notes or biography, and
+ * shows the linked vehicle with its weapon; a blocked popup downloads the PDF instead.
  */
 import { test, expect } from './fixtures.mjs';
 import { createTestActor, deleteActors, sweepTestActors } from './foundry.mjs';
@@ -74,49 +73,44 @@ test.describe('🖨 print a character sheet (TODO 302)', () => {
     expect(await labels(janitor.page, NPC)).toContain('Print sheet');
   });
 
-  test('the print window: contents and look', async ({ player2 }) => {
-    const page = player2.page;
-    const [popup] = await Promise.all([
-      page.context().waitForEvent('page'),
-      page.evaluate(n => {
-        const s = game.actors.getName(n).sheet;
-        s.options.actions.printSheet.call(s);
-      }, PC),
-    ]);
-    // The page calls window.print() on load; headless Chromium treats it as a no-op.
-    await popup.waitForLoadState('load');
-    await popup.setViewportSize({ width: 900, height: 1200 });
-    const text = await popup.locator('body').innerText();
-    expect(text).not.toMatch(/SECRET-(BIO|NOTES|LEDGER)/);
-    expect(text.toUpperCase()).toContain(CAR.toUpperCase());  // headings print in capitals
-    expect(text).toContain('Ingram Valiant');
-    expect(text).toContain('Ares Predator');
-    expect(text).toContain('Fixer Sam');
-    // Augmented reads "value (base)": Muscle Replacement 1 lifts Strength 3 to 4.
-    expect(text).toMatch(/Strength\s*4 \(3\)/);
-    expect(text).toMatch(/Quickness\s*6 \(5\)/);
-    // Wound boxes filled to the damage.
-    const filled = await popup.evaluate(() => [...document.querySelectorAll('.track')]
-      .map(t => t.querySelectorAll('.box.on').length));
-    expect(filled).toEqual([2, 3]);
-    // No screenshot: the print layout is being reworked to look like the book's record sheet (coordinator, 2026-12-03).
-    await popup.close();
+  /** Run the sheet's print action as this user with the popup stubbed; the PDF's fields, or what was downloaded. */
+  const print = (page, blocked) => page.evaluate(async ({ n, blocked }) => {
+    const open = window.open, click = HTMLAnchorElement.prototype.click;
+    let url = null, download = null;
+    window.open = u => { url = u; return blocked ? null : {}; };
+    HTMLAnchorElement.prototype.click = function () { if (this.download) download = this.download; else click.call(this); };
+    try {
+      const s = game.actors.getName(n).sheet;
+      await s.options.actions.recordSheet.call(s);
+    } finally { window.open = open; HTMLAnchorElement.prototype.click = click; }
+    const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
+    const PDFLib = await import(`/systems/${game.system.id}/scripts/lib/pdf-lib/pdf-lib.min.mjs`);
+    const fields = {};
+    for (const f of (await PDFLib.PDFDocument.load(bytes)).getForm().getFields()) {
+      fields[f.getName()] = f instanceof PDFLib.PDFCheckBox ? f.isChecked() : (f.getText() ?? '');
+    }
+    return { download, fields };
+  }, { n: PC, blocked });
+
+  // The sheet is a filled PDF since TODO 355; its layout and the other fields are record-sheet.spec.mjs.
+  test('the owner\'s printed sheet: augmented values, wounds, their vehicle, and nothing private', async ({ player2 }) => {
+    const { fields: f, download } = await print(player2.page, false);
+    expect(download, 'opened, not downloaded').toBeNull();
+    const all = Object.values(f).join(' ');
+    expect(all).not.toMatch(/SECRET-(BIO|NOTES|LEDGER)/);
+    expect(f['vehicle.type']).toContain(CAR);
+    expect(all).toContain('Ingram Valiant');
+    expect(f['weapon.1.name']).toBe('Ares Predator');
+    expect(all).toContain('Fixer Sam');
+    // Muscle Replacement 1 lifts Strength 3 to 4 and Quickness 5 to 6.
+    expect(f['attr.strength']).toMatch(/^4\b.*3/);
+    expect(f['attr.quickness']).toMatch(/^6\b.*5/);
+    expect([f['stun.2'], f['stun.3'], f['physical.3'], f['physical.4']]).toEqual([true, false, true, false]);
   });
 
-  test('popup blocked: the .html downloads and a notice says so', async ({ player2 }) => {
-    const page = player2.page;
-    const [download] = await Promise.all([
-      page.waitForEvent('download'),
-      page.evaluate(n => {
-        const open = window.open;
-        window.open = () => null;
-        try {
-          const s = game.actors.getName(n).sheet;
-          s.options.actions.printSheet.call(s);
-        } finally { window.open = open; }
-      }, PC),
-    ]);
-    expect(download.suggestedFilename()).toBe('__TEST_Print_PC-sheet.html');
-    await expect(page.locator('#notifications')).toContainText('print window was blocked');
+  test('popup blocked: the PDF downloads and a notice says so', async ({ player2 }) => {
+    const { download } = await print(player2.page, true);
+    expect(download).toBe('__TEST_Print_PC-record-sheet.pdf');
+    await expect(player2.page.locator('#notifications')).toContainText('print window was blocked');
   });
 });

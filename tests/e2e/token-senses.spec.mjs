@@ -147,7 +147,7 @@ test.describe('token senses (TODO 299, TESTING §93)', () => {
       const app = wall.sheet;
       await app.render(true);
       await new Promise(res => setTimeout(res, 400));
-      const fs = [...app.element.querySelectorAll('fieldset')].find(f => /SR3/i.test(f.querySelector('legend')?.textContent ?? ''));
+      const fs = [...app.element.querySelectorAll('fieldset')].find(f => /SR3 senses/i.test(f.querySelector('legend')?.textContent ?? ''));
       const inputs = fs ? [...fs.querySelectorAll('input')].map(i => i.name) : [];
       await app.close();
       return { has: !!fs, inputs };

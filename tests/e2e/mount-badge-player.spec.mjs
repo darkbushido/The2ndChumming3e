@@ -21,7 +21,7 @@ test.describe('a player links a weapon to a mount (TODO 332, §122)', () => {
   test('the badge appears, and goes again on unlink', async ({ player2, janitor }) => {
     const p = player2.page;
     ({ id } = await createTestActor(janitor.page, { name: CAR, type: 'vehicle', ownerUserName: 'Player2', withToken: false }));
-    const turret = await packRef(janitor.page, ['sr3e-r3-vehicle-mods', 'sr3e-sr3-vehicle-mods'], '/^Small Turret \(Vehicle\)$/');
+    const turret = await packRef(janitor.page, ['sr3e-r3-vehicle-mods', 'sr3e-sr3-vehicle-mods'], '/^Small Turret \\(Vehicle\\)$/');
     await expect.poll(() => p.evaluate(n => !!game.actors.getName(n)?.isOwner, CAR)).toBe(true);
 
     const ids = await p.evaluate(async ({ n, u }) => {
