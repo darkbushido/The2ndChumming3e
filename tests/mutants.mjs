@@ -4451,6 +4451,12 @@ export const MUTANTS = [
     impl:   () => false,
   },
   {
+    id:     'melee-reach-wiped-by-any-edit', suite: 'melee-reach',
+    module: '../scripts/data/melee-reach.mjs', klass: 'MeleeReach', method: 'clean',
+    was:    'a change without a Reach was read as Reach 0, so drawing, putting away or dropping a weapon on a character wiped it (to 0.9.1)',
+    impl:   source => { if (source.reach == null || typeof source.reach !== 'number') source.reach = parseInt(source.reach) || 0; return source; },
+  },
+  {
     id:     'spell-defense-never-reduced', suite: 'explosion-carry',
     source: { file: 'scripts/documents/SR3EActor.js', to: 'isSpellDefenseRoll: options.isSpellDefenseRoll ?? false,', from: '' },
     was:    'rollPool left isSpellDefenseRoll out of the state it starts a roll from: the dice were spent and the spell never reduced (to 0.9.1)',

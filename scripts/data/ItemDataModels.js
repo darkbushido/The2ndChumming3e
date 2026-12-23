@@ -1,5 +1,6 @@
 import { CHARGEN_SPEC_GAP } from './skill-rules.mjs';
 import { MOD_FOR_CHOICES } from './mod-for.mjs';
+import { MeleeReach } from './melee-reach.mjs';
 const {
   StringField, NumberField, BooleanField,
   SchemaField, ArrayField, HTMLField, ObjectField,
@@ -23,9 +24,7 @@ const modifiersField = () => new ArrayField(new SchemaField({
 
 export class MeleeData extends foundry.abstract.TypeDataModel {
   static migrateData(source) {
-    if (source.reach == null || typeof source.reach !== 'number') {
-      source.reach = parseInt(source.reach) || 0;
-    }
+    MeleeReach.clean(source);   // ⚠ this runs on partial changes too — never fill in what is not there
     if (source.weight != null && typeof source.weight !== 'number') {
       source.weight = parseFloat(source.weight) || 0;
     }

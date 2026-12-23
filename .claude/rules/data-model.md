@@ -103,3 +103,6 @@ CYB/UNA → Unarmed Combat
 - `endCombat()` — silently refreshes pools, clears Spell Defense / `tempMagicLoss`
 
 ---
+
+⚠ **`migrateData` runs on partial changes too** (every `update` / `updateSource`), so it may only convert a field that is THERE. A step that
+filled in a missing one wiped every drawn weapon's Reach up to 0.9.1 (`MeleeReach.clean`; `tests/melee-reach.test.mjs` checks every model).

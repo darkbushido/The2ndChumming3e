@@ -81,6 +81,7 @@ import { ArchetypeFixes } from './data/archetype-fixes.mjs';
 import { VirtualInstructor } from './data/virtual-instructor.mjs';
 import { JohnsonGrades } from './data/johnson-grades.mjs';
 import { JohnsonStubs } from './data/johnson-stubs.mjs';
+import { MeleeReach } from './data/melee-reach.mjs';
 import { ContactLevels } from './data/contacts.mjs';
 import { AmbidexterityMigration } from './data/ambidexterity-migration.mjs';
 import { QualityMigration } from './data/quality-migration.mjs';
@@ -1282,6 +1283,17 @@ const MIGRATIONS = [
      * Essence and needs one (`sr3eDataFix`). World actors and unlinked tokens. Idempotent.
      */
     fixActorItems: actor => JohnsonStubs.migrate(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Melee weapons get back the Reach that drawing them or putting them away had wiped (SR3 p.121)',
+    /**
+     * Rule and table in `MeleeReach` (`scripts/data/melee-reach.mjs`, pure, tested): a weapon at Reach 0 whose compendium entry, name or
+     * implant prints more. ⚠ **It overwrites a 0:** the bug left the same 0 a GM might have typed, on nearly every melee weapon a character
+     * drew, so the printed figure wins; a houseruled 0 has to be set again. World items, actors and unlinked tokens; idempotent.
+     */
+    fixItem: item => MeleeReach.fixItem(item),
   },
 ];
 

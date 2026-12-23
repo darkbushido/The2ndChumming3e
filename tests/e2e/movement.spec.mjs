@@ -161,4 +161,24 @@ test.describe('movement (TODO 390 / 429)', () => {
       { timeout: 20_000 }).toBe(true);
     expect(await page.evaluate(n => { const s = game.actors.getName(n).system; return [s.attributes.quickness.value, s.movementMode]; }, RUNNER), 'stated, not applied').toEqual(before);
   });
+
+  test('the Token HUD\'s running man declares it, for a token in the fight only (TODO 429)', async ({ janitor }) => {
+    const page = janitor.page;
+    await start(page);
+    const hud = name => page.evaluate(async ({ SCENE, name }) => {
+      const scene = game.scenes.getName(SCENE);
+      const tok = canvas.tokens.get(scene.tokens.find(x => x.name === name).id);
+      await canvas.tokens.hud.bind(tok);
+      for (let i = 0; i < 20 && !canvas.tokens.hud.element?.isConnected; i++) await new Promise(r => setTimeout(r, 100));
+      return canvas.tokens.hud.element.querySelectorAll('.sr3e-move-hud').length;
+    }, { SCENE, name });
+    expect(await hud(RUNNER)).toBe(1);
+    await page.locator('#token-hud .sr3e-move-hud').evaluate(b => b.click());
+    await titled(page, PROMPT).waitFor({ state: 'visible', timeout: 15_000 });
+    await press(page, PROMPT, 'run');
+    await expect.poll(() => mode(page)).toBe('run');
+    await page.evaluate(async ({ id, n }) => { const c = game.combats.get(id); await c.combatants.find(x => x.name === n).delete(); }, { id: combatId, n: OTHER });
+    expect(await hud(OTHER), 'out of the fight: no button').toBe(0);
+    await page.evaluate(() => canvas.tokens.hud.close());
+  });
 });

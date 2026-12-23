@@ -9,7 +9,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `adept-powers.md` eef5349ac25b
 - `chat-cards.md` 780db0c02726
 - `combat-resolution.md` 52b342156697
-- `data-model.md` de93bff7c4f2
+- `data-model.md` 872552db1eb7
 - `dice-and-defaulting.md` a75e4d4a2759
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` c0eb3d490caa
@@ -53,7 +53,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Key methods reference** — *(no citation: not audited)*
 - **SR3EActor** — *(no citation: not audited)*
 - **SR3EItem** — *(no citation: not audited)*
-- **SR3ECombat** — *(no citation: not audited)*
+- **SR3ECombat** — *(no citation: not audited)* — tests/melee-reach.test.mjs
 
 ## dice-and-defaulting
 - **Dice rolling — Rule of Six & Rule of One** — SR3 p.38-39, SR3 p.38, SR3 p.39 — tests/opposed-explosions.test.mjs, tests/interactive-explosions.test.mjs, scripts/data/open-test.mjs

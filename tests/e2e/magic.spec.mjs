@@ -256,6 +256,38 @@ test.describe('everyday magic', () => {
     await expect(page.locator(CHAT_LOG)).toContainText(/is destroyed/i);
   });
 
+  /** The foe's spell, cast by the GM, until the Counterspelling card is up. `setTN` is typed into the GM's window; returns what the window said. */
+  const foeCasts = async (gm, { spell = 'Manabolt', force = 4, target = MAGE, setTN = null } = {}) => {
+    let said = '';
+    const soon = { timeout: 3000 };   // a window may be closing as it is looked at: then look again
+    await fireAndForget(gm, `await game.actors.getName('__TEST Foe').items.getName(${JSON.stringify(spell)}).rollSpell();`);
+    const cast = titled(gm, new RegExp(`Cast ${spell}`, 'i'));
+    await cast.waitFor({ state: 'visible', timeout: 20_000 });
+    await cast.locator('#spell-force').fill(String(force));
+    await cast.getByRole('button', { name: /^next$/i }).click();
+    await selectTarget(gm, target);
+    const sd = gm.locator(`${CHAT_LOG} .sr-spell-defense-btn`);
+    const willing = titled(gm, /willing targets\?/i), tn = titled(gm, /^GM — /), pool = titled(gm, /Spell Pool/i), own = titled(gm, /: target number/i);
+    for (let i = 0; i < 80 && !(await sd.count()); i++) {
+      if (await willing.isVisible()) await willing.getByRole('button', { name: /^cast$/i }).click(soon).catch(() => {});
+      else if (await tn.isVisible()) {
+        const text = (await tn.innerText()).replace(/\s+/g, ' ');
+        said += text;
+        if (setTN) await tn.locator('#sr-gm-tn').fill(String(setTN));
+        await tn.getByRole('button', { name: /set target number/i }).click(soon).catch(() => {});
+      }
+      else if (await own.isVisible()) {   // a vehicle: its own figures, with an adjustment (p.150)
+        const text = (await own.innerText()).replace(/\s+/g, ' ');
+        said += text;
+        if (setTN) await own.locator('input[type="number"]').fill(String(setTN - Number(text.match(/TN (\d+)/)[1])));
+        await own.getByRole('button', { name: /^cast$/i }).click(soon).catch(() => {});
+      }
+      else if (await pool.isVisible()) await pool.getByRole('button', { name: /confirm/i }).click(soon).catch(() => {});
+      await gm.waitForTimeout(250);
+    }
+    return said;
+  };
+
   test('Spell Defense: declared for a friend, offered to the defender alone, spent when rolled (SR3 p.183)', async ({ janitor, player2, player3 }) => {
     const attributes = { body: { base: 4 }, quickness: { base: 4 }, strength: { base: 3 }, charisma: { base: 4 }, intelligence: { base: 5 }, willpower: { base: 5 }, magic: { base: 6 } };
     const sorcery = rating => ({ name: 'Sorcery', type: 'skill', system: { rating, linkedAttribute: 'willpower' } });
@@ -276,20 +308,8 @@ test.describe('everyday magic', () => {
     await expect.poll(guardian, { timeout: 15_000 }).toEqual([4, 1, 2]);
 
     const gm = janitor.page;
-    await fireAndForget(gm, `await game.actors.getName('__TEST Foe').items.find(i => i.type === 'spell').rollSpell();`);
-    const cast = titled(gm, /Cast Manabolt/i);
-    await cast.waitFor({ state: 'visible', timeout: 20_000 });
-    await cast.locator('#spell-force').fill('4');
-    await cast.getByRole('button', { name: /^next$/i }).click();
-    await selectTarget(gm, MAGE);
+    await foeCasts(gm);
     const sd = page => page.locator(`${CHAT_LOG} .sr-spell-defense-btn`).last();
-    const willing = titled(gm, /willing targets\?/i), tn = titled(gm, /^GM — /), pool = titled(gm, /Spell Pool/i);
-    for (let i = 0; i < 80 && !(await sd(gm).count()); i++) {
-      if (await willing.isVisible()) await willing.getByRole('button', { name: /^cast$/i }).click();
-      else if (await tn.isVisible()) await tn.getByRole('button', { name: /set target number/i }).click();
-      else if (await pool.isVisible()) await pool.getByRole('button', { name: /confirm/i }).click();
-      await gm.waitForTimeout(250);
-    }
     await sd(p3).waitFor({ timeout: 15_000 });
     await expect(sd(p3), 'the defending mage\'s player rolls it').toBeEnabled();
     await expect(sd(player2.page), 'the one protected does not').toBeDisabled();
@@ -305,5 +325,99 @@ test.describe('everyday magic', () => {
     await clickNewestChatButton(gm, '.sr-spell-defense-proceed-btn');
     await player2.page.locator(`${CHAT_LOG} .sr-spell-soak-btn`).last().waitFor({ timeout: 25_000 });
     await expect(player2.page.locator(`${CHAT_LOG} .sr-spell-soak-btn`).last(), 'the target resists what is left').toBeEnabled();
+  });
+
+  test('Reflecting: the declared dice beat the caster and throw the spell back (MitS p.78)', async ({ janitor, player2, player3 }) => {
+    const attributes = { body: { base: 4 }, quickness: { base: 4 }, strength: { base: 3 }, charisma: { base: 4 }, intelligence: { base: 5 }, willpower: { base: 5 }, magic: { base: 6 } };
+    const sorcery = rating => ({ name: 'Sorcery', type: 'skill', system: { rating, linkedAttribute: 'willpower' } });
+    const guard = await createTestActor(janitor.page, { name: '__TEST Guardian', ownerUserName: 'Player3', x: 1600, y: 1700, items: [sorcery(40)],
+      system: { attributes, initiateGrade: 2, metamagic: [{ key: 'reflecting' }] } });
+    const foe = await createTestActor(janitor.page, { name: '__TEST Foe', type: 'npc', system: { attributes }, x: 1700, y: 1700, items: [sorcery(10),
+      { name: 'Manabolt', type: 'spell', system: { category: 'Combat', type: 'Mana', target: 'W', drain: '(DL+1)', range: 'LOS', duration: 'Instant' } }] });
+    created.push(guard.id, foe.id);
+    await janitor.page.evaluate(async n => { await game.actors.getName(n).update({ 'system.attributes.willpower.base': 2 }); }, MAGE);   // the caster scores, the 40 dice beat it
+
+    const p3 = player3.page, gm = janitor.page;
+    await fireAndForget(p3, `await game.sr3e.SR3EActor.promptSpellDefenseFor(game.actors.getName('__TEST Guardian'));`);
+    const declare = titled(p3, /Declare Spell Defense/i);
+    await declare.waitFor({ state: 'visible', timeout: 20_000 });
+    await declare.locator('#rf-sor').fill('40');
+    await declare.locator('.sr-target-row', { hasText: MAGE }).locator('.sd-subject').check();
+    await declare.getByRole('button', { name: /^commit$/i }).click();
+    const pool = () => gm.evaluate(() => game.actors.getName('__TEST Guardian').system.reflectingPool);
+    await expect.poll(pool, { timeout: 15_000 }).toBe(40);
+
+    await foeCasts(gm);
+    const reflect = p3.locator(`${CHAT_LOG} .sr-spell-defense-btn`).last();
+    await expect(reflect).toContainText('Reflect (40 dice');
+    await clickNewestChatButton(p3, '.sr-spell-defense-btn');
+    const dice = titled(p3, /Guardian — Spell Defense/i);
+    await dice.waitFor({ state: 'visible', timeout: 15_000 });
+    await dice.getByRole('button', { name: /^roll$/i }).click();
+    await expect.poll(pool, { timeout: 15_000 }).toBe(0);
+    await expect(p3.locator(CHAT_LOG)).toContainText(/\d+ reflecting hits/, { timeout: 15_000 });
+    await p3.locator(`${CHAT_LOG} .sr-rebound-btn`).last().waitFor({ timeout: 15_000 });
+    await expect(player2.page.locator(`${CHAT_LOG} .sr-rebound-btn`).last(), 'the reflector alone throws it').toBeDisabled();
+    await clickNewestChatButton(p3, '.sr-rebound-btn');
+    await expect(gm.locator(`${CHAT_LOG} .sr-roll-header`, { hasText: /reflects Manabolt \[F4\] → __TEST Foe/ }).first()).toBeVisible({ timeout: 20_000 });
+  });
+
+  test('banishing an insect spirit: Force doubled for the contest, its real Force saved (MitS p.128)', async ({ janitor, player2 }) => {
+    const spirit = await createTestActor(janitor.page, { name: '__TEST Mantis', type: 'npc', x: 1700, y: 1800, system: {} });
+    created.push(spirit.id);
+    await janitor.page.evaluate(async id => { await game.actors.get(id).update({ 'flags.The2ndChumming3e': { isSpirit: true, spiritType: 'insect', insectForm: 'true', force: 6 } }); }, spirit.id);
+    await fight(janitor.page, [MAGE, '__TEST Mantis']);
+    const page = player2.page;
+    await page.waitForFunction(({ c, s }) => game.combat?.id === c && game.combat.combatants.some(x => x.actor?.name === s), { c: combatId, s: '__TEST Mantis' }, { timeout: 15_000 });
+    const dialogSays = async tn => {
+      await fireAndForget(page, `await game.actors.getName(${JSON.stringify(MAGE)}).rollBanish();`);
+      const dlg = titled(page, /Banish /i);
+      await dlg.waitFor({ state: 'visible', timeout: 20_000 });
+      await expect(dlg).toContainText(`TN = Force (${tn})`);
+      await dlg.getByRole('button', { name: /cancel/i }).click();
+      await dlg.waitFor({ state: 'hidden' });
+    };
+    await dialogSays(12);
+    // The hits are given, not rolled: two net at TN 12 is not something a test can wait for.
+    const html = await page.evaluate(({ n }) => { const s = game.combat.combatants.find(x => x.actor?.name === '__TEST Mantis').actor;
+      return game.sr3e.SR3EActor._banishOutcomeHtml({ banisherActorId: game.actors.getName(n).id, spiritActorId: s.isToken ? s.uuid : s.id, spiritForce: 12, doubled: true, effectiveMagic: 6, banisherHits: 2 }, { successes: 0 }); }, { n: MAGE });
+    expect(html).toMatch(/reduced to <strong>5</);
+    await dialogSays(10);
+  });
+
+  test('Spell Defense on a car: no Resistance Test, the wound is offered (SR3 p.150)', async ({ janitor, player3 }) => {
+    test.slow();   // three clients and a full cast
+    const attributes = { body: { base: 4 }, quickness: { base: 4 }, strength: { base: 3 }, charisma: { base: 4 }, intelligence: { base: 5 }, willpower: { base: 5 }, magic: { base: 6 } };
+    const sorcery = rating => ({ name: 'Sorcery', type: 'skill', system: { rating, linkedAttribute: 'willpower' } });
+    const guard = await createTestActor(janitor.page, { name: '__TEST Guardian', ownerUserName: 'Player3', system: { attributes }, x: 1600, y: 1700, items: [sorcery(6)] });
+    const foe = await createTestActor(janitor.page, { name: '__TEST Foe', type: 'npc', system: { attributes }, x: 1700, y: 1700, items: [sorcery(20),
+      { name: 'Powerbolt', type: 'spell', system: { category: 'Combat', type: 'Physical', target: 'B', drain: '(DL+1)', range: 'LOS', duration: 'Instant' } }] });
+    const car = await createTestActor(janitor.page, { name: '__TEST Car', type: 'vehicle', x: 1800, y: 1700,
+      system: { attributes: { body: { base: 3, value: 3 }, armor: { base: 2, value: 2 } } } });
+    created.push(guard.id, foe.id, car.id);
+    const p3 = player3.page, gm = janitor.page;
+    const wounds = () => gm.evaluate(() => JSON.stringify(game.actors.getName('__TEST Car').toObject().system));
+    const before = await wounds();
+    await fireAndForget(p3, `await game.sr3e.SR3EActor.promptSpellDefenseFor(game.actors.getName('__TEST Guardian'));`);
+    const declare = titled(p3, /Declare Spell Defense/i);
+    await declare.waitFor({ state: 'visible', timeout: 20_000 });
+    await declare.locator('#sd-sor').fill('2');
+    await declare.locator('.sr-target-row', { hasText: '__TEST Car' }).locator('.sd-subject').check();
+    await declare.getByRole('button', { name: /^commit$/i }).click();
+    await expect.poll(() => gm.evaluate(() => game.actors.getName('__TEST Guardian').system.spellDefensePool), { timeout: 15_000 }).toBe(2);
+
+    const said = await foeCasts(gm, { spell: 'Powerbolt', force: 6, target: '__TEST Car', setTN: 2 });   // TN 2: a hit is certain, the defense is under test
+    expect(said).toMatch(/Object Resistance 8 \+ Body 3 \+ ½ Armor 1/);
+    await clickNewestChatButton(p3, '.sr-spell-defense-btn');
+    const dice = titled(p3, /Guardian — Spell Defense/i);
+    await dice.waitFor({ state: 'visible', timeout: 15_000 });
+    await dice.getByRole('button', { name: /^roll$/i }).click();
+    const wound = gm.locator(`${CHAT_LOG} .sr-assign-damage-btn`, { hasText: '__TEST Car' }).last();
+    await wound.waitFor({ timeout: 25_000 });
+    await expect(gm.locator(CHAT_LOG)).toContainText('no Resistance Test, SR3 p.150');
+    expect(await gm.locator(`${CHAT_LOG} .sr-spell-soak-btn`).count(), 'nothing to resist').toBe(0);
+    expect(await wounds(), 'offered, not applied').toBe(before);
+    await clickNewestChatButton(gm, '.sr-assign-damage-btn');
+    await expect.poll(wounds, { timeout: 15_000 }).not.toBe(before);
   });
 });

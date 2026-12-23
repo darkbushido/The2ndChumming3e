@@ -237,4 +237,27 @@ test.describe('MIJI two-corner card', () => {
     await expect.poll(async () => int.page.locator(`${CHAT_LOG} .message`).count(),
       { timeout: 25_000 }).toBeGreaterThan(before);
   });
+
+  test('a player\'s breach is written on a vehicle they do not own (R3 p.36)', async ({ janitor, player2 }) => {
+    await janitor.page.evaluate(async ({ i, d }) => {
+      const a = game.actors.getName(i);
+      await a.items.find(x => x.name === 'Electronics').update({ 'system.rating': 22 });   // TN 5 and 22+ dice: a breach is certain enough
+      await game.actors.getName(d).update({ 'system.ew.deckRating': 4 });
+    }, { i: INT_RIGGER, d: DEF_RIGGER });
+    const page = player2.page;
+    await expect.poll(() => page.evaluate(n => game.actors.getName(n).system.ew.deckRating, DEF_RIGGER)).toBe(4);
+    expect(await page.evaluate(n => game.actors.getName(n).isOwner, DEF_DRONE)).toBe(false);
+    await fireAndForget(page, `await game.sr3e.SR3EMIJI.openInfiltration(game.actors.getName(${JSON.stringify(DEF_DRONE)}));`);
+    const dialog = re => page.locator('.application.dialog, dialog[open]').filter({ has: page.locator('.window-title', { hasText: re }) }).first();
+    const pick = dialog(/Infiltration — target/i);
+    await pick.waitFor({ state: 'visible', timeout: 20_000 });
+    await pick.locator('#inf-intruder').selectOption({ label: INT_DRONE });
+    await pick.getByRole('button', { name: /^roll$/i }).click();
+    const share = dialog(/Infiltration — \d+ success/i);
+    await share.waitFor({ state: 'visible', timeout: 25_000 });
+    await share.locator('.inf-ch[value="command"]').check();
+    await share.getByRole('button', { name: /establish/i }).click();
+    await expect.poll(() => janitor.page.evaluate(n => { const f = game.actors.getName(n).system.infiltration; return [f.command, f.simsense, f.turnsRemaining]; }, DEF_DRONE), { timeout: 15_000 }).toEqual([true, false, 10]);
+    await expect(page.locator(CHAT_LOG)).toContainText(DEF_DRONE);
+  });
 });
