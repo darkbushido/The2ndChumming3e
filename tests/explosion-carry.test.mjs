@@ -31,11 +31,11 @@
  * would need a live roll per field at TN ≥ 7 — far more machinery, catching less.
  */
 import fs from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 
 export const name = 'explosion-carry';
 
-const SRC   = fs.readFileSync(new URL('../scripts/documents/SR3EActor.js', import.meta.url), 'utf8');
-const LINES = SRC.split('\n');
+let SRC = '', LINES = [];   // read inside run(): the mutation harness sets its source mutant after the import
 
 /** Extract the balanced `{ … }` literal beginning at (1-based) `startLine`. */
 function objectAt(startLine) {
@@ -76,6 +76,41 @@ function postWaveCardBody() {
     if (started && depth <= 0) return LINES.slice(start - 1, i + 1).join('\n');
   }
   throw new Error('_postWaveCard body did not close');
+}
+
+/** Every top-level key of the object literal opening at `text[open]`. */
+function topKeys(text, open) {
+  const src = text.slice(open).replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, ' ');
+  let depth = 0, flat = '';
+  for (const ch of src) {
+    if ('}])'.includes(ch)) { depth--; if (!depth) break; }
+    if (depth === 1) flat += ch;
+    if ('{[('.includes(ch)) depth++;
+  }
+  return new Set(flat.split(',').map(x => x.trim().match(/^([A-Za-z_$][\w$]*)\s*(?::|$)/)?.[1]).filter(Boolean));
+}
+
+/** The two hand-written states `rollPool` starts a roll from: physical dice, and rolled dice. */
+function startingStates() {
+  const from = SRC.indexOf('  async rollPool(pool, tn = 4');
+  const body = SRC.slice(from, SRC.indexOf('\n  }\n', from));
+  return [...body.matchAll(/this\._postWaveCard\(\{/g)].map(m => topKeys(body, m.index + m[0].length - 1));
+}
+
+/** Every option name a caller hands `rollPool` in a literal, across scripts/ → the files that do. */
+function passedOptions() {
+  const root = new URL('../scripts/', import.meta.url), out = new Map();
+  for (const f of fs.readdirSync(root, { recursive: true }).filter(n => /\.m?js$/.test(n))) {
+    const text = readSource(`scripts/${String(f).replaceAll('\\', '/')}`);
+    for (const m of text.matchAll(/\.rollPool\(/g)) {
+      let depth = 1, i = m.index + m[0].length;
+      for (; i < text.length && depth > 0; i++) {
+        if (text[i] === '{' && depth === 1) for (const k of topKeys(text, i)) out.set(k, [...(out.get(k) ?? []), String(f)]);
+        if ('{[('.includes(text[i])) depth++; else if ('}])'.includes(text[i])) depth--;
+      }
+    }
+  }
+  return out;
 }
 
 /** The explosion carry payload, found by its own comment rather than by line number. */
@@ -119,6 +154,8 @@ const NESTED = new Map([
 ]);
 
 export async function run(t) {
+  SRC = readSource('scripts/documents/SR3EActor.js');
+  LINES = SRC.split('\n');
   const body  = postWaveCardBody();
   const carry = declaredKeys(carryPayload());
 
@@ -144,6 +181,18 @@ export async function run(t) {
         + 'them to the payload, or to EXEMPT/NESTED in this file with a reason'
       : 'every field read off state survives an explosion wave',
     missing.length, 0);
+
+  // ── …and the roll must START with it ──────────────────────────────────────
+  // `rollPool` copies its options into the state by hand too. isSpellDefenseRoll was on neither list, so Spell Defense
+  // spent its dice and never reduced a spell, in every release up to 0.9.1 (found live 2026-12-23).
+  const starts = startingStates(), passed = passedOptions();
+  t.is('both Spell Defense rolls say whether they reflect (MitS p.78)', (SRC.match(/spellDefenseContext:\s*\{ defenderActorId, currentSuccesses, spellContext: sc, force, reflect: !!reflect \}/g) ?? []).length, 2);
+  t.is('rollPool starts a roll from two states', starts.length, 2);
+  t.ok('the callers were found', passed.size > 40 && passed.has('isSpellDefenseRoll'));
+  for (const [i, kind] of ['physical dice', 'rolled dice'].entries()) {
+    const lost = [...passed.keys()].filter(k => reads.has(k) && !starts[i]?.has(k) && !(i === 1 && EXEMPT.has(k)));
+    t.is(`${kind}: every state field a caller hands rollPool reaches the card${lost.length ? ` — lost: ${lost.map(k => `${k} (${passed.get(k)[0]})`).join(', ')}` : ''}`, lost.length, 0);
+  }
 
   // ── The seven the audit found, named so a regression says which ───────────
   for (const k of ['ammoType', 'isDodgeRoll', 'dodgePayload', 'isSpellDefenseRoll',

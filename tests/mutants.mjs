@@ -4451,6 +4451,18 @@ export const MUTANTS = [
     impl:   () => false,
   },
   {
+    id:     'spell-defense-never-reduced', suite: 'explosion-carry',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'isSpellDefenseRoll: options.isSpellDefenseRoll ?? false,', from: '' },
+    was:    'rollPool left isSpellDefenseRoll out of the state it starts a roll from: the dice were spent and the spell never reduced (to 0.9.1)',
+  },
+  {
+    id:     'banished-insect-spirit-grows',
+    suite:  'insect-spirits',
+    module: '../scripts/data/insect-spirits.mjs', klass: 'InsectSpirits', method: 'banished',
+    was:    'the doubled banishing Force was saved as the spirit\'s Force: a Force 6 insect spirit that lost by 2 stood at 10 (MitS p.128)',
+    impl:   (fought, net) => ({ left: Math.max(0, fought - net), force: Math.max(0, fought - net) }),
+  },
+  {
     id:     'summoned-spirit-belongs-to-the-gm',
     suite:  'gm-writes',
     module: '../scripts/data/granted-ownership.mjs', klass: 'GrantedOwnership', method: 'of',

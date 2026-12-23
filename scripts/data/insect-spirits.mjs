@@ -147,7 +147,12 @@ export const InsectSpirits = {
   weaknesses: (type, caste) => [...(InsectSpirits.entry(type, caste)?.weak ?? WEAK)],
 
   /** Banishing a true-form insect spirit counts its Force doubled — MitS p.128. A flesh-form cannot be banished at all. */
-  banishForce: F => F * 2,
+  banishForce: (F, left = null) => (left != null && Math.ceil(left / 2) === F ? left : F * 2),
+  /** What a banishing's net successes leave: `left` on the scale it was fought at, `force` the spirit's real Force (half of a doubled one, rounded up). */
+  banished: (fought, net, doubled = false) => {
+    const left = Math.max(0, fought - Math.max(0, net));
+    return { left, force: doubled ? Math.ceil(left / 2) : left };
+  },
   banishable: form => form !== 'flesh',
 
   // ---- Flesh-form · MitS p.128-129 ---------------------------------------------------------------------------------

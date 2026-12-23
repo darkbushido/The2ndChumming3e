@@ -19,7 +19,7 @@ const focus = (name, focusKind, focusForce, focusFor = '') => ({
 });
 
 test.describe('everyday magic', () => {
-  let created = [];
+  let created = [], combatId = null;
 
   test.beforeEach(async ({ janitor }) => {
     await clearChatAll(janitor.page);
@@ -42,8 +42,10 @@ test.describe('everyday magic', () => {
     created = [m.id];
   });
 
-  test.afterEach(async ({ janitor, player2 }) => {
-    await closeDialogs(player2.page, janitor.page);
+  test.afterEach(async ({ janitor, player2, player3 }) => {
+    await closeDialogs(player2.page, player3.page, janitor.page);
+    if (combatId) await janitor.page.evaluate(async id => { await game.combats.get(id)?.delete(); }, combatId);
+    combatId = null;
     await janitor.page.evaluate(async ids => {
       for (const a of game.actors.filter(x => ids.includes(x.getFlag('The2ndChumming3e', 'conjurerId')))) await a.delete();
     }, created);
@@ -206,5 +208,102 @@ test.describe('everyday magic', () => {
       return [w.type, w.system.maxForce, w.system.weeksRemaining, w.testUserPermission(game.users.getName('Player2'), 'OWNER'), game.scenes.active.tokens.filter(t => t.actorId === id).length];
     }, id);
     expect(ward, 'type, Force, weeks, the player owns it, one token').toEqual(['ward', 4, 2, true, 1]);
+  });
+
+  /** A running fight with these actors' tokens in it, on the active scene; its id is kept for the teardown. */
+  const fight = async (gm, names) => {
+    combatId = await gm.evaluate(async names => {
+      const c = await Combat.create({ active: true });
+      const rows = names.map((n, i) => { const t = game.scenes.active.tokens.find(x => x.name === n); return { tokenId: t.id, actorId: t.actorId, sceneId: game.scenes.active.id, initiative: 15 - i }; });
+      await c.createEmbeddedDocuments('Combatant', rows);
+      await c.startCombat();
+      return c.id;
+    }, names);
+  };
+
+  test('a spirit summoned in a running fight joins it, for its player to run', async ({ janitor, player2 }) => {
+    await fight(janitor.page, [MAGE]);
+    await player2.page.waitForFunction(id => game.combat?.id === id && game.combat.started, combatId, { timeout: 15_000 });
+    await fireAndForget(player2.page, `await game.sr3e.SR3ESpiritSummoning.confirmSummoning({ conjurerActorId: ${JSON.stringify(created[0])}, spiritTypeKey: 'city_spirit', force: 4, services: 2 });`);
+    const row = () => janitor.page.evaluate(id => {
+      const c = game.combats.get(id)?.combatants.find(x => x.actor?.getFlag('The2ndChumming3e', 'isSpirit'));
+      return c ? { id: c.actorId, rolled: Number(c.initiative) > 0, runs: c.testUserPermission(game.users.getName('Player2'), 'OWNER') } : null;
+    }, combatId);
+    await expect.poll(async () => (await row())?.rolled ?? false, { timeout: 20_000 }).toBe(true);
+    const r = await row();
+    created.push(r.id);
+    expect(r.runs).toBe(true);
+    await player2.page.evaluate(async id => { await game.sr3e.SR3ESpiritSummoning.dismissSpirit(game.actors.get(id)); }, r.id);
+    await expect.poll(row, { timeout: 15_000 }).toBeNull();
+  });
+
+  test('a player banishes an enemy spirit they do not own (SR3 p.189)', async ({ janitor, player2 }) => {
+    await fight(janitor.page, [MAGE]);
+    const spirit = await janitor.page.evaluate(async combatId => (await game.sr3e.SR3EQuery.asGM('sr3e.spirit.summon',
+      { conjurerRef: null, spiritTypeKey: 'earth_elemental', force: 2, services: 1, flesh: null, insectSkill: '', combatId })).id, combatId);
+    created.push(spirit);
+    const page = player2.page;
+    await page.waitForFunction(({ c, s }) => game.combat?.id === c && game.combat.combatants.some(x => x.actorId === s), { c: combatId, s: spirit }, { timeout: 15_000 });
+    expect(await page.evaluate(id => game.actors.get(id).isOwner, spirit), 'the enemy\'s').toBe(false);
+    await fireAndForget(page, `await game.actors.getName(${JSON.stringify(MAGE)}).rollBanish();`);
+    const dlg = titled(page, /Banish /i);
+    await dlg.waitFor({ state: 'visible', timeout: 20_000 });
+    await expect(dlg).toContainText('TN = Force (2)');
+    await expect(dlg).toContainText('your Magic (6)');
+    await dlg.locator('#ban-conj').fill('30');       // enough that two spirit dice cannot win: the write is under test, not the odds
+    await dlg.getByRole('button', { name: /roll banish/i }).click();
+    await expect.poll(() => janitor.page.evaluate(id => game.actors.get(id).getFlag('The2ndChumming3e', 'force'), spirit), { timeout: 25_000 }).toBe(0);
+    await expect(page.locator(CHAT_LOG)).toContainText(/is destroyed/i);
+  });
+
+  test('Spell Defense: declared for a friend, offered to the defender alone, spent when rolled (SR3 p.183)', async ({ janitor, player2, player3 }) => {
+    const attributes = { body: { base: 4 }, quickness: { base: 4 }, strength: { base: 3 }, charisma: { base: 4 }, intelligence: { base: 5 }, willpower: { base: 5 }, magic: { base: 6 } };
+    const sorcery = rating => ({ name: 'Sorcery', type: 'skill', system: { rating, linkedAttribute: 'willpower' } });
+    const guard = await createTestActor(janitor.page, { name: '__TEST Guardian', ownerUserName: 'Player3', system: { attributes }, x: 1600, y: 1700, items: [sorcery(6)] });
+    const foe = await createTestActor(janitor.page, { name: '__TEST Foe', type: 'npc', system: { attributes }, x: 1700, y: 1700, items: [sorcery(24),
+      { name: 'Manabolt', type: 'spell', system: { category: 'Combat', type: 'Mana', target: 'W', drain: '(DL+1)', range: 'LOS', duration: 'Instant' } }] });
+    created.push(guard.id, foe.id);
+
+    const p3 = player3.page;
+    await fireAndForget(p3, `await game.sr3e.SR3EActor.promptSpellDefenseFor(game.actors.getName('__TEST Guardian'));`);
+    const declare = titled(p3, /Declare Spell Defense/i);
+    await declare.waitFor({ state: 'visible', timeout: 20_000 });
+    await declare.locator('#sd-sor').fill('3');
+    await declare.locator('#sd-spl').fill('1');
+    await declare.locator('.sr-target-row', { hasText: MAGE }).locator('.sd-subject').check();
+    await declare.getByRole('button', { name: /^commit$/i }).click();
+    const guardian = () => janitor.page.evaluate(() => { const a = game.actors.getName('__TEST Guardian'); return [a.system.spellDefensePool, a.system.spellPoolSpent, a.system.spellDefenseSubjects.length]; });
+    await expect.poll(guardian, { timeout: 15_000 }).toEqual([4, 1, 2]);
+
+    const gm = janitor.page;
+    await fireAndForget(gm, `await game.actors.getName('__TEST Foe').items.find(i => i.type === 'spell').rollSpell();`);
+    const cast = titled(gm, /Cast Manabolt/i);
+    await cast.waitFor({ state: 'visible', timeout: 20_000 });
+    await cast.locator('#spell-force').fill('4');
+    await cast.getByRole('button', { name: /^next$/i }).click();
+    await selectTarget(gm, MAGE);
+    const sd = page => page.locator(`${CHAT_LOG} .sr-spell-defense-btn`).last();
+    const willing = titled(gm, /willing targets\?/i), tn = titled(gm, /^GM — /), pool = titled(gm, /Spell Pool/i);
+    for (let i = 0; i < 80 && !(await sd(gm).count()); i++) {
+      if (await willing.isVisible()) await willing.getByRole('button', { name: /^cast$/i }).click();
+      else if (await tn.isVisible()) await tn.getByRole('button', { name: /set target number/i }).click();
+      else if (await pool.isVisible()) await pool.getByRole('button', { name: /confirm/i }).click();
+      await gm.waitForTimeout(250);
+    }
+    await sd(p3).waitFor({ timeout: 15_000 });
+    await expect(sd(p3), 'the defending mage\'s player rolls it').toBeEnabled();
+    await expect(sd(player2.page), 'the one protected does not').toBeDisabled();
+    await clickNewestChatButton(p3, '.sr-spell-defense-btn');
+    const dice = titled(p3, /Guardian — Spell Defense/i);
+    await dice.waitFor({ state: 'visible', timeout: 15_000 });
+    await dice.locator('#sd-dice').fill('3');
+    await dice.getByRole('button', { name: /^roll$/i }).click();
+    await expect.poll(guardian, { timeout: 15_000 }).toEqual([1, 1, 2]);
+    await expect(gm.locator(CHAT_LOG)).toContainText(/Guardian: \d defense hits?\s*— caster successes \d+ → \d+/, { timeout: 20_000 });
+    // One die is left, so it is offered again; the caster's side moves on without it.
+    await expect(gm.locator(`${CHAT_LOG} .sr-spell-defense-btn`).last()).toContainText('(1 die vs TN', { timeout: 20_000 });
+    await clickNewestChatButton(gm, '.sr-spell-defense-proceed-btn');
+    await player2.page.locator(`${CHAT_LOG} .sr-spell-soak-btn`).last().waitFor({ timeout: 25_000 });
+    await expect(player2.page.locator(`${CHAT_LOG} .sr-spell-soak-btn`).last(), 'the target resists what is left').toBeEnabled();
   });
 });

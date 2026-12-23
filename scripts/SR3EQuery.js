@@ -138,6 +138,14 @@ export class SR3EQuery {
     }
   }
 
+  /**
+   * Write an actor the clicker may not own — an enemy spirit being banished, a host, another rigger's vehicle: an owner writes directly,
+   * anyone else through the GM. For plain values only: what accumulates (wounds, spent pools) has its own intent verb, and `actor.set` refuses it.
+   */
+  static async setActor(actor, changes) {
+    return actor.isOwner ? actor.update(changes) : SR3EQuery.asGM('sr3e.actor.set', { uuid: actor.uuid, changes });
+  }
+
   /** An actor the GM's client just made, once this client has it too: the answer to a query can arrive before the new document does. */
   static async whenHere(id, tries = 100) {
     if (!id) return null;

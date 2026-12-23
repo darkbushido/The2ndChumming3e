@@ -5519,3 +5519,11 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] Spend its last service, or dismiss it, as the player: the actor, its tokens and its tracker row go.
 - [ ] As the player, cast a ward and click a place for it: the ward and its token appear and the player owns it.
 - [ ] With no GM connected, Confirm Summoning says so (*is a GM connected?*).
+
+## 231. 🌀 A player's result on someone else's actor (found 2026-12-23; JS only, **reload all clients, the GM's first**; a player who owns neither the spirit, the host nor the vehicle)
+- [x] *(live 2026-12-23, `tests/e2e/magic.spec.mjs`)* **Banishing:** a player's mage banishes an enemy elemental in the tracker. The result card appears and the spirit's Force drops. Before the fix the roll ended with no result.
+- [ ] **Insect spirit** (true-form, Force 6): the dialog says TN 12. Losing by 2 leaves it at Force **5**, not 10 (MitS p.128).
+- [ ] **Matrix (Defragged):** a player's decker connects to a GM-owned host and is listed in its users; disconnecting takes them off. A failed hack raises the host's Overwatch.
+- [ ] **MIJI:** a player's rigger infiltrates an enemy vehicle's network: the breach is written on the enemy vehicle and the card appears.
+- [ ] *(rolled dice seen live 2026-12-23, `tests/e2e/magic.spec.mjs`; typed hits not yet)* **Spell Defense counts** (🔴 it spent the dice and never reduced a spell, in every release up to 0.9.1): a mage declares dice covering a friend; an enemy casts at the friend. The mage rolls: the card says "caster successes 8 → 5", the next card offers the dice left, *Proceed* gives the friend their Spell Resistance button. Type the hits instead of rolling (physical dice): the same.
+- [ ] **Reflecting** (MitS p.78, a mage who knows it): the roll's card says *reflecting hits*; beating the caster's successes offers *throw it back*.

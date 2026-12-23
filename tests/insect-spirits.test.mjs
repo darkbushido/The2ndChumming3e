@@ -31,6 +31,10 @@ export async function run(t) {
   t.ok('every row has powers and an attack', Object.values(INSECT_TABLE).every(d => Object.values(d.castes).every(r => r.powers.length && r.attack)));
   t.ok('worker and termite worker have the Skill power', ['ant', 'termite'].every(k => INSECT_TABLE[k].castes.worker.powers.includes('Skill')));
   t.is('banishing counts Force doubled (MitS p.128)', InsectSpirits.banishForce(4), 8);
+  t.eq('losing a banishing by 2 takes a Force 6 insect spirit to 5, never up', InsectSpirits.banished(12, 2, true), { left: 10, force: 5 });
+  t.eq('an odd point is kept for the next exchange', [InsectSpirits.banished(12, 1, true), InsectSpirits.banishForce(6, 11), InsectSpirits.banished(11, 1, true)], [{ left: 11, force: 6 }, 11, { left: 10, force: 5 }]);
+  t.is('…and forgotten once its Force was changed by hand', InsectSpirits.banishForce(4, 11), 8);
+  t.eq('any other spirit loses the net successes', [InsectSpirits.banished(5, 2), InsectSpirits.banished(2, 7)], [{ left: 3, force: 3 }, { left: 0, force: 0 }]);
 
   // ── Flesh-form, MitS p.128-129 ─────────────────────────────────────────────────────────
   const host = { body: 5, quickness: 4, strength: 3 };

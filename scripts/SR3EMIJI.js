@@ -562,7 +562,7 @@ export class SR3EMIJI {
       'system.infiltration.simsense': alloc.channels.includes('simsense'),
       'system.infiltration.system':   alloc.channels.includes('system'),
     };
-    await targetVehicle.update(update);
+    await game.sr3e.SR3EQuery.setActor(targetVehicle, update);
 
     const breachedLabels = alloc.channels.map(k => channels.find(c => c.key === k)?.label).join(', ') || 'none';
     await ChatMessage.create({
@@ -791,7 +791,7 @@ export class SR3EMIJI {
     const cur     = targetVehicle.system?.signalMonitor?.[channel] ?? 0;
     const removed = Math.min(cur, res.successes);
     const newVal  = Math.max(0, cur - removed);
-    await targetVehicle.update({ [`system.signalMonitor.${channel}`]: newVal });
+    await game.sr3e.SR3EQuery.setActor(targetVehicle, { [`system.signalMonitor.${channel}`]: newVal });
 
     const chanLabel = this._cfg.channels.find(c => c.key === channel)?.label ?? channel;
     await ChatMessage.create({
@@ -828,7 +828,7 @@ export class SR3EMIJI {
     const newFlux = Math.max(0, (ew.fluxRating ?? 0) - res.successes);
     const rew     = rigger?.system?.ew ?? {};
     const newFp   = Math.round(((rew.fluxRating ?? 0) + newFlux + vehicleStat(targetVehicle, 'ecm')) / 10);
-    await targetVehicle.update({ 'system.ew.fluxRating': newFlux, 'system.ew.footprint': newFp });
+    await game.sr3e.SR3EQuery.setActor(targetVehicle, { 'system.ew.fluxRating': newFlux, 'system.ew.footprint': newFp });
 
     await ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: roller }),

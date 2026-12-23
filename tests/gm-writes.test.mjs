@@ -169,4 +169,13 @@ export async function run(t) {
   const owns = (a, u) => a.ownership[u.id] === 3;
   t.eq('who may ask: a GM, an owner, nobody else', [G.allowed({ id: 'gm', isGM: true }, null, owns), G.allowed({ id: 'pat' }, mage, owns), G.allowed({ id: 'watcher' }, mage, owns), G.allowed({ id: 'pat' }, null, owns), G.allowed(null, mage, owns)],
     [true, true, false, false, false]);
+
+  /* ── Results written on someone else's actor (found 2026-12-23) ──────────────────────────── */
+
+  /* A player's roll that lowers an enemy spirit's Force, or marks a host, runs on the player's client. */
+  t.ok('setActor: an owner writes, anyone else asks the GM', /static async setActor\(actor, changes\) \{\s*return actor\.isOwner \? actor\.update\(changes\) : SR3EQuery\.asGM\('sr3e\.actor\.set'/.test(QUERY));
+  const direct = /\b(?:spirit|host|hostActor|oldHost|targetVehicle)\??\.(?:update|setFlag)\(/;
+  for (const rel of ['documents/SR3EActor.js', 'sheets/SR3EActorSheet.js', 'SR3EMIJI.js']) {
+    t.ok(`${rel} never writes a spirit, host or target vehicle directly`, !direct.test(read(rel)));
+  }
 }

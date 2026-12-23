@@ -1606,7 +1606,7 @@ export class SR3EActor extends Actor {
     if (!hostActor) return;
     const current = hostActor.system.overwatchCurrent ?? 0;
     const newOW   = Math.min(10, current + 1);
-    await hostActor.update({ 'system.overwatchCurrent': newOW });
+    await game.sr3e.SR3EQuery.setActor(hostActor, { 'system.overwatchCurrent': newOW });
 
     await ChatMessage.create({
       content: `
@@ -1690,7 +1690,7 @@ export class SR3EActor extends Actor {
       const userEntry   = activeUsers.find(u => u.actorId === actorId);
       if (userEntry) {
         userEntry.marks = [...new Set([...(userEntry.marks ?? []), nodeId])];
-        await host.update({ 'system.activeUsers': activeUsers });
+        await game.sr3e.SR3EQuery.setActor(host, { 'system.activeUsers': activeUsers });
       }
     }
 
@@ -3205,6 +3205,8 @@ _prepareCharacter(sys, attr) {
         centeringBonus:      options.centeringBonus      ?? 0,
         isAttributeBoostRoll: options.isAttributeBoostRoll ?? false,
         attributeBoostContext: options.attributeBoostContext ?? null,
+        isSpellDefenseRoll: options.isSpellDefenseRoll ?? false,
+        spellDefenseContext: options.spellDefenseContext ?? null,
         isBanishingRoll:     options.isBanishingRoll    ?? false,
         banishContext:       options.banishContext       ?? null,
         isWardCastRoll:      options.isWardCastRoll     ?? false,
@@ -3295,6 +3297,8 @@ _prepareCharacter(sys, attr) {
       centeringBonus:        options.centeringBonus        ?? 0,
       isAttributeBoostRoll:  options.isAttributeBoostRoll  ?? false,
       attributeBoostContext: options.attributeBoostContext ?? null,
+      isSpellDefenseRoll: options.isSpellDefenseRoll ?? false,
+      spellDefenseContext: options.spellDefenseContext ?? null,
       isBanishingRoll:       options.isBanishingRoll       ?? false,
       banishContext:         options.banishContext         ?? null,
       isWardCastRoll:        options.isWardCastRoll        ?? false,
@@ -6362,8 +6366,9 @@ _prepareCharacter(sys, attr) {
     let outcomeHtml;
     if (net > 0) {
       // Banisher wins — reduce spirit's Force
-      const newForce = Math.max(0, spiritForce - net);
-      await spirit?.setFlag('The2ndChumming3e', 'force', newForce);
+      // An insect spirit's Force counts double for banishing only (MitS p.128): its real Force is what is saved, with the odd point kept.
+      const { force: newForce, left } = InsectSpirits.banished(spiritForce, net, bc.doubled === true);
+      if (spirit) await game.sr3e.SR3EQuery.setActor(spirit, { 'flags.The2ndChumming3e.force': newForce, ...(bc.doubled ? { 'flags.The2ndChumming3e.banishLeft': left } : {}) });
       if (newForce === 0) {
         outcomeHtml = `<div class="sr-staging-result" style="color:var(--sr-green)">
           💀 <strong>${spiritName}</strong> is destroyed — Force reduced to 0.
@@ -12706,7 +12711,7 @@ _prepareCharacter(sys, attr) {
       focus.dice ? `${rollLabel} (${focus.parts.join(', ')})` : rollLabel,
       {
         isSpellDefenseRoll:   true,
-        spellDefenseContext:  { defenderActorId, currentSuccesses, spellContext: sc, force },
+        spellDefenseContext:  { defenderActorId, currentSuccesses, spellContext: sc, force, reflect: !!reflect },
       }
     );
   }
@@ -13686,8 +13691,8 @@ _prepareCharacter(sys, attr) {
 
     // A true-form insect spirit counts its Force doubled for banishing (MitS p.128).
     const rawForce     = game.sr3e.SR3ESpiritSummoning._spiritFlag(spirit, 'force') ?? 4;
-    const spiritForce  = game.sr3e.SR3ESpiritSummoning._spiritFlag(spirit, 'spiritType') === 'insect'
-      ? InsectSpirits.banishForce(rawForce) : rawForce;
+    const doubled      = game.sr3e.SR3ESpiritSummoning._spiritFlag(spirit, 'spiritType') === 'insect';
+    const spiritForce  = doubled ? InsectSpirits.banishForce(rawForce, game.sr3e.SR3ESpiritSummoning._spiritFlag(spirit, 'banishLeft')) : rawForce;
     const isSummoner   = game.sr3e.SR3ESpiritSummoning._spiritFlag(spirit, 'conjurerId') === this.id;
     const tempLoss     = this.getFlag('The2ndChumming3e', 'tempMagicLoss') ?? 0;
     // The spirit resists against the banisher's Magic ATTRIBUTE — the effective one (F5) — less
@@ -13744,6 +13749,7 @@ _prepareCharacter(sys, attr) {
         spiritActorId:   actorRef(spirit),
         spiritLabel:     spirit.name,
         spiritForce,
+        doubled,
         effectiveMagic,
         isSummoner,
       },

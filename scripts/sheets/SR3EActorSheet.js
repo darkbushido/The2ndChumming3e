@@ -5403,7 +5403,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         const oldHost = actorFrom(oldHostId);
         if (oldHost) {
           const users = (oldHost.system.activeUsers ?? []).filter(u => u.actorId !== actor.id);
-          await oldHost.update({ 'system.activeUsers': users });
+          await game.sr3e.SR3EQuery.setActor(oldHost, { 'system.activeUsers': users });
         }
       }
       await actor.update({ 'system.matrixUserMode': '', 'system.activeHostId': '' });
@@ -5472,7 +5472,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       const oldHost = actorFrom(oldHostId);
       if (oldHost) {
         const users = (oldHost.system.activeUsers ?? []).filter(u => u.actorId !== actor.id);
-        await oldHost.update({ 'system.activeUsers': users });
+        await game.sr3e.SR3EQuery.setActor(oldHost, { 'system.activeUsers': users });
       }
     }
 
@@ -5484,7 +5484,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       if (host) {
         const existing = host.system.activeUsers ?? [];
         if (!existing.some(u => u.actorId === actor.id)) {
-          await host.update({
+          await game.sr3e.SR3EQuery.setActor(host, {
             'system.activeUsers': [...existing, {
               actorId: actorRef(actor), name: actor.name,
               iconType: 'icon', currentNodeId: null,

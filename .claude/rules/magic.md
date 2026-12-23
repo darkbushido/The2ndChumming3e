@@ -291,6 +291,9 @@ protected (≤ Sorcery rating, same plane, within Magic × 100 m), editable from
 target / out of range / other plane (maintainer), and successes come off **only the protected targets** (maintainer;
 `spellContext.defenseReductions`). A mage protecting none who blocks anyway takes it off every target.
 
+⚠ **`rollPool` copies its options into the roll's state by hand, in two lists** (physical and rolled dice). `isSpellDefenseRoll` was on neither, so
+up to 0.9.1 the dice were spent and no spell was ever reduced. `tests/explosion-carry.test.mjs` now checks every option a caller passes.
+
 **Spell Defense is declared per mage, on that mage's client.** `rollInitiative()` ends with
 `SR3EActor.promptSpellDefenseDeclaration(combatants)`: one `sr3e.spelldefense.declare` per Sorcery-capable
 actor to `SR3EQuery.deciderFor(actor)`; the handler opens `promptSpellDefenseFor`, commits
@@ -302,6 +305,8 @@ actor to `SR3EQuery.deciderFor(actor)`; the handler opens `promptSpellDefenseFor
 ### Conjuring  (`SR3ESpiritSummoning.js`)
 - ⚠ **Creating, dismissing and warding run on the GM's client** (`sr3e.spirit.summon`, `sr3e.spirit.dismiss`, `sr3e.ward.place`): a base Player may neither
   create nor delete an Actor. The maker's explicit owners own the result (`GrantedOwnership`); each verb refuses a requester who does not own the mage.
+- **Banishing** writes the spirit's Force with `SR3EQuery.setActor` (an owner directly, anyone else through the GM — use it for any result on an actor the
+  roller may not own). An insect spirit's Force is doubled for the contest only (MitS p.128): `InsectSpirits.banished` saves the real Force and keeps the odd point in `banishLeft`.
 1. `openSummonDialog`: spirit type, Force, **hold-back dice** (0 … Conjuring−1, for the Drain). Live preview of
    Drain level and Stun/Physical.
 2. **Conjuring Test** (`rollPool`, `isConjuringRoll`): Conjuring − held back vs **TN = Force**; each success =
