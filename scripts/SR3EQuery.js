@@ -32,6 +32,7 @@
 import { Funds } from './data/funds.mjs';
 import { actorFrom } from './data/actor-ref.mjs';
 import { Movement } from './data/movement.mjs';
+import { GrantedOwnership } from './data/granted-ownership.mjs';
 
 /** Tagged so callers can distinguish "no GM connected" from a handler failure. */
 export class SR3EGMUnavailable extends Error {
@@ -135,6 +136,15 @@ export class SR3EQuery {
     if (!game.users.activeGM?.isSelf) {
       throw new SR3EGMUnavailable('SR3E | write refused: this client is not the active GM.');
     }
+  }
+
+  /** An actor the GM's client just made, once this client has it too: the answer to a query can arrive before the new document does. */
+  static async whenHere(id, tries = 100) {
+    if (!id) return null;
+    for (let i = 0; i < tries && !game.actors.get(id); i++) {
+      await new Promise(resolve => { setTimeout(resolve, 50); });
+    }
+    return game.actors.get(id) ?? null;
   }
 
   /**
@@ -659,6 +669,36 @@ export class SR3EQuery {
       if (!list.length) throw new Error('SR3E | tile.place: no magic-place tile to draw');
       const made = await scene.createEmbeddedDocuments('Tile', list);
       return { ok: true, ids: made.map(t => t.id) };
+    });
+
+    /**
+     * Summon and dismiss a spirit, place a ward (found by simulated play 2026-12-23). Creating or deleting an Actor needs a permission
+     * the base Player role lacks, so a player's Confirm Summoning made nothing. ⚠ Each verb builds its own document — it never takes actor
+     * data from the caller — and refuses a requester who does not own the conjurer (or, to dismiss, the spirit).
+     */
+    const mayUse = (requesterId, actor) => GrantedOwnership.allowed(game.users.get(requesterId), actor, (a, u) => a.testUserPermission(u, 'OWNER'));
+    CONFIG.queries['sr3e.spirit.summon'] = async ({ rid, conjurerRef, spiritTypeKey, force, services, flesh, insectSkill, combatId, _requesterId }) => SR3EQuery.once(rid, async () => {
+      SR3EQuery.assertActiveGM();
+      const conjurer = actorFrom(conjurerRef);
+      if (!mayUse(_requesterId, conjurer)) throw new Error('SR3E | spirit.summon: requester does not own the conjurer');
+      const spirit = await game.sr3e.SR3ESpiritSummoning._summonAsGM({ conjurer, spiritTypeKey, force, services, flesh, insectSkill, combatId, requesterId: _requesterId });
+      return { id: spirit.id };
+    });
+    CONFIG.queries['sr3e.spirit.dismiss'] = async ({ rid, spiritRef, _requesterId }) => SR3EQuery.once(rid, async () => {
+      SR3EQuery.assertActiveGM();
+      const spirit = actorFrom(spiritRef);
+      if (!spirit) return { ok: true };   // already gone
+      if (!game.sr3e.SR3ESpiritSummoning._spiritFlag(spirit, 'isSpirit')) throw new Error('SR3E | spirit.dismiss: that actor is not a summoned spirit');
+      if (!mayUse(_requesterId, spirit)) throw new Error('SR3E | spirit.dismiss: requester does not own that spirit');
+      await game.sr3e.SR3ESpiritSummoning._dismissAsGM(spirit);
+      return { ok: true };
+    });
+    CONFIG.queries['sr3e.ward.place'] = async ({ rid, casterRef, sceneId, center, force, wardType, isPermanent, weeks, areaRadius, _requesterId }) => SR3EQuery.once(rid, async () => {
+      SR3EQuery.assertActiveGM();
+      const caster = actorFrom(casterRef);
+      if (!caster || !mayUse(_requesterId, caster)) throw new Error('SR3E | ward.place: requester does not own the caster');
+      const ward = await game.sr3e.SR3EWard._placeAsGM({ caster, requesterId: _requesterId, sceneId, center, force, wardType, isPermanent, weeks, areaRadius });
+      return { id: ward?.id ?? null };
     });
 
     /**

@@ -9,6 +9,7 @@ import { BloodSpirits } from '../data/blood-spirits.mjs';
 import { ElementSpirits } from '../data/element-spirits.mjs';
 import { SpiritDomains } from '../data/spirit-domains.mjs';
 import { WuFa } from '../data/wu-fa.mjs';
+import { GrantedOwnership } from '../data/granted-ownership.mjs';
 import { SR3EAstralDomains } from '../SR3EAstralDomains.js';
 /**
  * SR3ESpiritSummoning
@@ -459,12 +460,18 @@ export class SR3ESpiritSummoning {
     let flesh = null;
     if (payload.insectForm === 'flesh') flesh = await SR3ESpiritSummoning._fleshTransformation(payload, spiritDef);
 
-    const spiritActor = await SR3ESpiritSummoning._createSpiritActor(conjurer, spiritDef, force, services, flesh, { insectSkill: payload.insectSkill });
-
-    // Only join a fight that's already running — never start/activate combat from a summon.
-    if (game.combat?.started) {
-      await SR3ESpiritSummoning._addSpiritToCombat(spiritActor, force, spiritDef, flesh?.asFlesh ? flesh.stats.initiative : null);
+    // A base Player may not create an Actor, so the GM's client makes the spirit and hands it to the conjurer's player.
+    let made = null;
+    try {
+      made = await game.sr3e.SR3EQuery.asGM('sr3e.spirit.summon', { conjurerRef: conjurerActorId, spiritTypeKey, force, services, flesh,
+        insectSkill: payload.insectSkill ?? '', combatId: game.combat?.started ? game.combat.id : null });
+    } catch (err) {
+      console.error('SR3E | summoning failed:', err);
+      ui.notifications.error('Could not create the spirit — is a GM connected?');
+      return;
     }
+    const spiritActor = await game.sr3e.SR3EQuery.whenHere(made?.id);
+    if (!spiritActor) return;
 
     if (spiritDef.category === 'elemental' && conjurer) await game.sr3e.SR3EConjuring.releaseOffer(conjurer, spiritActor.id);
     if (conjurer) await game.sr3e.SR3EMagicPlaces?.offerAfterSummon(conjurer, { spiritTypeKey, force, category: spiritDef.category });   // TODO 311
@@ -596,6 +603,7 @@ export class SR3ESpiritSummoning {
     const maskingRating = masking ? InsectHive.maskingRating({ queenEnergy: queenCtx ? queenCtx.spiritEnergy : null, shamanGrade: conjurer?.system?.initiateGrade ?? 0 }) : null;
     const skill = isInsect && spiritDef.insectCaste === 'worker' ? (extra.insectSkill || '') : '';
     const spirit = await Actor.create({
+      ownership: extra.ownership ?? { default: 0 },
       name:   `${spiritDef.label}${isFlesh ? ' (flesh)' : ''} F${force} [${conjurer?.name ?? '?'}]`,
       type:   'npc',
       img:    spiritIcon(spiritDef.category, typeKey),
@@ -644,8 +652,7 @@ export class SR3ESpiritSummoning {
   // ---------------------------------------------------------------------------
   // Add the spirit to active combat.
   // ---------------------------------------------------------------------------
-  static async _addSpiritToCombat(spiritActor, force, spiritDef, initOverride = null) {
-    const combat = game.combat;
+  static async _addSpiritToCombat(spiritActor, force, spiritDef, initOverride = null, combat = game.combat) {
     if (!combat?.started) return;   // don't create/activate combat from a summon
 
     await combat.createEmbeddedDocuments('Combatant', [{ actorId: spiritActor.id, hidden: false }]);
@@ -729,11 +736,41 @@ export class SR3ESpiritSummoning {
   // Dismiss / banish: remove from combat then delete.
   // ---------------------------------------------------------------------------
   static async dismissSpirit(spiritActor) {
-    if (game.combat) {
-      const combatant = game.combat.combatants.find(c => c.actorId === spiritActor.id);
-      if (combatant) await game.combat.deleteEmbeddedDocuments('Combatant', [combatant.id]);
+    // Only a GM may delete an Actor, so the GM's client does it; the verb checks that the asker runs this spirit.
+    const name = spiritActor.name;
+    try {
+      await game.sr3e.SR3EQuery.asGM('sr3e.spirit.dismiss', { spiritRef: spiritActor.id });
+    } catch (err) {
+      console.error('SR3E | dismissing a spirit failed:', err);
+      ui.notifications.error(`Could not remove ${name} — is a GM connected?`);
+      return;
+    }
+    ui.notifications.info(`${name} has departed.`);
+  }
+
+  /** GM side of a summoning (`sr3e.spirit.summon`): the actor, who runs it, and its place in a running fight. */
+  static async _summonAsGM({ conjurer, spiritTypeKey, force, services, flesh, insectSkill, combatId, requesterId }) {
+    const spiritDef = SPIRIT_TYPES[spiritTypeKey];
+    if (!spiritDef) throw new Error(`SR3E | spirit.summon: unknown spirit type '${spiritTypeKey}'`);
+    const f = Math.max(1, Math.trunc(Number(force)) || 1);
+    const spirit = await SR3ESpiritSummoning._createSpiritActor(conjurer, spiritDef, f, Math.max(0, Math.trunc(Number(services)) || 0), flesh ?? null,
+      { insectSkill, ownership: GrantedOwnership.of(conjurer, game.users.get(requesterId)) });
+    // Only join a fight that's already running — never start/activate combat from a summon.
+    const combat = combatId ? game.combats.get(combatId) : null;
+    if (combat?.started) await SR3ESpiritSummoning._addSpiritToCombat(spirit, f, spiritDef, flesh?.asFlesh ? flesh.stats.initiative : null, combat);
+    return spirit;
+  }
+
+  /** GM side of a dismissal (`sr3e.spirit.dismiss`): its combat rows, its tokens, then the actor. */
+  static async _dismissAsGM(spiritActor) {
+    for (const combat of game.combats) {
+      const rows = combat.combatants.filter(c => c.actorId === spiritActor.id).map(c => c.id);
+      if (rows.length) await combat.deleteEmbeddedDocuments('Combatant', rows);
+    }
+    for (const scene of game.scenes) {
+      const tokens = scene.tokens.filter(t => t.actorId === spiritActor.id).map(t => t.id);
+      if (tokens.length) await scene.deleteEmbeddedDocuments('Token', tokens);
     }
     await spiritActor.delete();
-    ui.notifications.info(`${spiritActor.name} has departed.`);
   }
 }

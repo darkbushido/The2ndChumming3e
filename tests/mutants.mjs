@@ -4451,6 +4451,13 @@ export const MUTANTS = [
     impl:   () => false,
   },
   {
+    id:     'summoned-spirit-belongs-to-the-gm',
+    suite:  'gm-writes',
+    module: '../scripts/data/granted-ownership.mjs', klass: 'GrantedOwnership', method: 'of',
+    was:    'a spirit made on the GM\'s client without ownership: it appears and the conjurer\'s player cannot use it',
+    impl:   () => ({ default: 0 }),
+  },
+  {
     id:     'interceptor-pays-for-the-dark',
     suite:  'melee-modifiers',
     module: '../scripts/data/movement.mjs', klass: 'Movement', method: 'interceptorDelta',

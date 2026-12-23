@@ -126,4 +126,47 @@ export async function run(t) {
   t.is('the vehicle dialog uses no inline event attributes',
     (flow.match(/\son(?:change|click|input)\s*=\s*"/g) ?? []).length, 0);
   t.ok('…wiring through DialogV2\'s render option instead', /render:\s*\(/.test(flow));
+
+  /* ── Summoning, dismissing, wards (found by simulated play 2026-12-23) ─────────────────── */
+
+  /* A player's Confirm Summoning made nothing: `Actor.create` ran on their client. The check above read two sheets only, so
+   * every script is read here. What is allowed to create an Actor directly is named, with the reason. */
+  const MAY_CREATE = {
+    'SR3EQuery.js': 'the GM-side verb itself',
+    'documents/SR3ESpiritSummoning.js': '_createSpiritActor, reached only from the sr3e.spirit.summon verb',
+    'documents/SR3EWard.js': '_placeAsGM, reached only from the sr3e.ward.place verb',
+    'sheets/SR3EAgentSheet.js': 'deploying a GM-owned template',
+    'sheets/SR3EHostSheet.js': 'deploying a GM-owned template',
+    'sheets/SR3EICSheet.js': 'deploying a GM-owned template',
+    'SR3EMatrixGenerator.js': 'a GM tool',
+    'macros/generate-chrome-threat.js': 'a GM macro',
+    'macros/import-sr3-character.js': 'an import macro',
+    'macros/populate-mr-johnsons-contacts.js': 'a GM macro',
+  };
+  const root = new URL('../scripts/', import.meta.url);
+  const files = fs.readdirSync(root, { recursive: true }).map(f => String(f).replaceAll('\\', '/')).filter(f => /\.m?js$/.test(f));
+  const creators = files.filter(f => /\bActor(?:\.implementation)?\.create\s*\(/.test(read(f).replace(/^\s*(?:\*|\/\/).*$/gm, '')));
+  t.eq('only these files create an Actor directly', creators.sort(), Object.keys(MAY_CREATE).sort());
+
+  const summon = read('documents/SR3ESpiritSummoning.js'), ward = read('documents/SR3EWard.js');
+  t.is('the spirit is made in one place', (summon.match(/\._createSpiritActor\(/g) ?? []).length, 1);
+  t.ok('…on the GM\'s side', summon.indexOf('._createSpiritActor(') > summon.indexOf('static async _summonAsGM'));
+  t.ok('Confirm Summoning asks the GM', /asGM\('sr3e\.spirit\.summon'/.test(summon));
+  t.ok('a dismissal asks the GM', /asGM\('sr3e\.spirit\.dismiss'/.test(summon));
+  t.is('…and the spirit is deleted in one place', (summon.match(/spiritActor\.delete\(\)/g) ?? []).length, 1);
+  t.ok('placing a ward asks the GM', /asGM\('sr3e\.ward\.place'/.test(ward));
+  for (const verb of ['sr3e.spirit.summon', 'sr3e.spirit.dismiss', 'sr3e.ward.place']) {
+    const body = handlerBody(verb);
+    t.ok(`${verb}: once, on the active GM, for an owner`, /SR3EQuery\.once\(rid/.test(body) && /assertActiveGM\(\)/.test(body) && /mayUse\(_requesterId/.test(body));
+  }
+  t.ok('only a summoned spirit can be dismissed that way', /_spiritFlag\(spirit, 'isSpirit'\)\) throw/.test(handlerBody('sr3e.spirit.dismiss')));
+
+  const { GrantedOwnership: G } = await import('../scripts/data/granted-ownership.mjs');
+  const mage = { ownership: { default: 3, pat: 3, watcher: 2 } };
+  t.eq('the conjurer\'s owners run the spirit, the table default does not travel', G.of(mage, { id: 'pat' }), { default: 0, pat: 3 });
+  t.eq('…also when the GM confirms it', G.of(mage, { id: 'gm', isGM: true }), { default: 0, pat: 3 });
+  t.eq('the player who asked runs it', G.of({ ownership: { default: 3 } }, { id: 'sam' }), { default: 0, sam: 3 });
+  const owns = (a, u) => a.ownership[u.id] === 3;
+  t.eq('who may ask: a GM, an owner, nobody else', [G.allowed({ id: 'gm', isGM: true }, null, owns), G.allowed({ id: 'pat' }, mage, owns), G.allowed({ id: 'watcher' }, mage, owns), G.allowed({ id: 'pat' }, null, owns), G.allowed(null, mage, owns)],
+    [true, true, false, false, false]);
 }

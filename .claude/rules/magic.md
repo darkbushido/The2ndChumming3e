@@ -300,6 +300,8 @@ actor to `SR3EQuery.deciderFor(actor)`; the handler opens `promptSpellDefenseFor
 - `tests/spell-defense.test.mjs`.
 
 ### Conjuring  (`SR3ESpiritSummoning.js`)
+- ⚠ **Creating, dismissing and warding run on the GM's client** (`sr3e.spirit.summon`, `sr3e.spirit.dismiss`, `sr3e.ward.place`): a base Player may neither
+  create nor delete an Actor. The maker's explicit owners own the result (`GrantedOwnership`); each verb refuses a requester who does not own the mage.
 1. `openSummonDialog`: spirit type, Force, **hold-back dice** (0 … Conjuring−1, for the Drain). Live preview of
    Drain level and Stun/Physical.
 2. **Conjuring Test** (`rollPool`, `isConjuringRoll`): Conjuring − held back vs **TN = Force**; each success =

@@ -1,0 +1,210 @@
+/**
+ * The everyday magic a table uses, played from a player's seat: summon a spirit and resist its Drain, sustain a spell, dispel one, and add
+ * focus dice (SR3 pp.178, 184-190). `spellcasting.spec.mjs` covers who may click what; this covers the numbers the player is shown.
+ */
+import { test, expect } from './fixtures.mjs';
+import {
+  CHAT_LOG, fireAndForget, answerDialog, selectTarget, createTestActor, deleteActors, sweepTestActors,
+  clearChatAll, clickNewestChatButton, closeDialogs,
+} from './foundry.mjs';
+
+const MAGE = '__TEST Magic Mage';   // Player2's
+const DIALOG = '.application.dialog, dialog[open]';
+const titled = (page, re) => page.locator(DIALOG).filter({ has: page.locator('.window-title', { hasText: re }) }).first();
+const newestField = (page, cls) => page.locator(`${CHAT_LOG} .${cls}`).last();
+const on = (page, fn, arg) => page.evaluate(fn, { n: MAGE, ...arg });
+
+const focus = (name, focusKind, focusForce, focusFor = '') => ({
+  name, type: 'gear', system: { focusKind, focusForce, focusFor, focusActive: true }, flags: { The2ndChumming3e: { bonded: true } },
+});
+
+test.describe('everyday magic', () => {
+  let created = [];
+
+  test.beforeEach(async ({ janitor }) => {
+    await clearChatAll(janitor.page);
+    await sweepTestActors(janitor.page);
+    const m = await createTestActor(janitor.page, {
+      name: MAGE, ownerUserName: 'Player2', x: 1500, y: 1700,
+      system: { attributes: {
+        body: { base: 4 }, quickness: { base: 4 }, strength: { base: 3 },
+        charisma: { base: 4 }, intelligence: { base: 5 }, willpower: { base: 5 }, magic: { base: 6 },
+      } },
+      items: [
+        { name: 'Sorcery', type: 'skill', system: { rating: 6, linkedAttribute: 'willpower' } },
+        { name: 'Conjuring', type: 'skill', system: { rating: 6, linkedAttribute: 'willpower' } },
+        { name: 'Stealth', type: 'skill', system: { rating: 4, linkedAttribute: 'quickness' } },
+        { name: 'Armor', type: 'spell', system: { category: 'Manipulation', type: 'Physical', target: '4', drain: '(F/2)M', range: 'LOS', duration: 'Sustained' } },
+        focus('Combat Focus', 'category', 3, 'Combat'),
+        focus('City Focus', 'spirit', 2, 'City Spirit'),
+      ],
+    });
+    created = [m.id];
+  });
+
+  test.afterEach(async ({ janitor, player2 }) => {
+    await closeDialogs(player2.page, janitor.page);
+    await janitor.page.evaluate(async ids => {
+      for (const a of game.actors.filter(x => ids.includes(x.getFlag('The2ndChumming3e', 'conjurerId')))) await a.delete();
+    }, created);
+    await deleteActors(janitor.page, created);
+    await sweepTestActors(janitor.page);
+    await clearChatAll(janitor.page);
+    created = [];
+  });
+
+  test('summoning: the Drain preview, held-back dice, a spirit focus, services, and the Drain card (SR3 pp.187-188)', async ({ janitor, player2, player3 }) => {
+    const page = player2.page;
+    const before = await janitor.page.evaluate(() => game.actors.map(a => a.id));
+    await fireAndForget(page, `await game.sr3e.SR3ESpiritSummoning.openSummonDialog(game.actors.getName(${JSON.stringify(MAGE)}), 'city_spirit');`);
+    const dlg = titled(page, /Summon Spirit/i);
+    await dlg.waitFor({ state: 'visible', timeout: 20_000 });
+    const seen = {};
+    for (const f of [2, 4, 6, 7]) {
+      await dlg.locator('#sr3e-spirit-force').fill(String(f));
+      seen[f] = (await dlg.locator('#sr3e-drain-preview').textContent()).trim();
+    }
+    // Charisma 4, Magic 6: half or less, Charisma or less, above it, above one and a half times it (and above Magic: Physical).
+    expect(seen).toEqual({ 2: 'Drain: Light Stun (TN 2)', 4: 'Drain: Moderate Stun (TN 4)', 6: 'Drain: Serious Stun (TN 6)', 7: 'Drain: Deadly Physical (TN 7)' });
+
+    await dlg.locator('#sr3e-spirit-force').fill('2');
+    await dlg.locator('#sr3e-summon-holdback').fill('2');
+    await dlg.getByRole('button', { name: /^summon$/i }).click();
+    const foci = titled(page, /Focus dice/i);
+    await foci.waitFor({ state: 'visible', timeout: 15_000 });
+    await expect(foci).toContainText('City Focus');
+    await expect(foci).not.toContainText('Combat Focus');
+    await foci.locator('.sr-focus-dice').first().fill('2');
+    await foci.getByRole('button', { name: /add to the roll/i }).click();
+
+    // 6 Conjuring - 2 held + 2 focus = 6 dice against Force 2.
+    const confirm = page.locator(`${CHAT_LOG} .sr-summon-confirm-btn`).last();
+    await confirm.waitFor({ state: 'visible', timeout: 20_000 });
+    const said = await page.evaluate(() => JSON.parse([...document.querySelectorAll('#chat .sr-summon-confirm-btn')].pop().dataset.payload));
+    expect(said.force).toBe(2);
+    expect(said.services, 'one service a success, never more than the dice').toBeGreaterThan(0);
+    expect(said.services).toBeLessThanOrEqual(6);
+    await expect(player3.page.locator(`${CHAT_LOG} .sr-summon-confirm-btn`).last(), 'nobody else confirms it').toBeDisabled();
+
+    await clickNewestChatButton(page, '.sr-summon-confirm-btn');
+    const find = () => janitor.page.evaluate(old => {
+      const a = game.actors.find(x => !old.includes(x.id));
+      return a ? { id: a.id, services: a.getFlag('The2ndChumming3e', 'services'), owner: a.testUserPermission(game.users.getName('Player2'), 'OWNER') } : null;
+    }, before);
+    await expect.poll(find, { timeout: 20_000 }).not.toBeNull();
+    const spirit = await find();
+    created.push(spirit.id);
+    expect(spirit.services).toBe(said.services);
+    expect(spirit.owner, 'the conjurer\'s player runs the spirit').toBe(true);
+
+    // Drain: Charisma 4 + the 2 dice held back, against the Force; no Spell Pool for conjuring (p.43).
+    await clickNewestChatButton(page, '.sr-drain-btn');
+    await newestField(page, 'sr-drain-pool').waitFor({ timeout: 15_000 });
+    expect(await newestField(page, 'sr-drain-pool').inputValue()).toBe('6');
+    expect(await newestField(page, 'sr-drain-tn').inputValue()).toBe('2');
+    expect(await page.locator(`${CHAT_LOG} .sr-drain-spell-pool`).count(), 'no Spell Pool against conjuring Drain').toBe(0);
+
+    // The player lets it go: only a GM may delete an actor, so this rides to the GM too.
+    await page.evaluate(async id => { await game.sr3e.SR3ESpiritSummoning.dismissSpirit(game.actors.get(id)); }, spirit.id);
+    await expect.poll(() => janitor.page.evaluate(id => !!game.actors.get(id), spirit.id), { timeout: 15_000 }).toBe(false);
+  });
+
+  test('a sustained spell: offered after the cast, +2 on other tests, not on its own Drain, and dropped (SR3 p.178)', async ({ janitor, player2 }) => {
+    const page = player2.page;
+    await fireAndForget(page, `await game.actors.getName(${JSON.stringify(MAGE)}).items.find(i => i.type === 'spell').rollSpell();`);
+    await answerDialog(page, /Cast Armor/i, /^next$/i);
+    await selectTarget(page, MAGE);
+    // Whatever the flow asks next (willing target, the GM's window, the pool) is answered with its own default.
+    const willing = titled(page, /willing targets\?/i), gm = titled(janitor.page, /^GM — /), pool = titled(page, /Spell Pool/i);
+    const sustain = page.locator(`${CHAT_LOG} .sr-sustain-btn`).last();
+    for (let i = 0; i < 80 && !(await sustain.count()); i++) {
+      if (await willing.isVisible()) await willing.getByRole('button', { name: /^cast$/i }).click();
+      else if (await gm.isVisible()) await gm.getByRole('button', { name: /set target number/i }).click();
+      else if (await pool.isVisible()) {
+        await pool.locator('input[type="number"]').first().fill('4');
+        await pool.getByRole('button', { name: /confirm/i }).click();
+      }
+      await page.waitForTimeout(250);
+    }
+    await sustain.waitFor({ state: 'visible', timeout: 10_000 });
+    await clickNewestChatButton(page, '.sr-sustain-btn');
+    await expect.poll(() => on(page, ({ n }) => game.actors.getName(n).system.sustainedSpells.map(s => s.name)), { timeout: 15_000 }).toEqual(['Armor']);
+
+    // The Drain of the very spell just sustained is not raised by it.
+    await clickNewestChatButton(page, '.sr-drain-btn');
+    await newestField(page, 'sr-drain-tn').waitFor({ timeout: 15_000 });
+    const force = await on(page, ({ n }) => game.actors.getName(n).system.sustainedSpells[0].force);
+    expect(await newestField(page, 'sr-drain-tn').inputValue(), `Force ${force}`).toBe(String(Math.max(2, Math.floor(force / 2))));
+
+    const skillTN = async () => {
+      await on(page, async ({ n }) => { await game.actors.getName(n).sheet.render({ force: true }); });
+      await page.waitForTimeout(400);
+      await fireAndForget(page, `
+        const s = game.actors.getName(${JSON.stringify(MAGE)});
+        const id = s.items.find(i => i.name === 'Stealth').id;
+        const row = s.sheet.element.querySelector('[data-item-id="' + id + '"]');
+        (row.matches('[data-action="rollSkill"]') ? row : row.querySelector('[data-action="rollSkill"]')).click();`);
+      const box = page.locator('#sr-tn').last();
+      await box.waitFor({ state: 'visible', timeout: 15_000 });
+      const v = Number(await box.inputValue());
+      const text = await page.locator(DIALOG).last().innerText();
+      await closeDialogs(page);
+      return { v, text };
+    };
+    const held = await skillTN();
+    expect(held.text, 'the dialog says why').toMatch(/sustain/i);
+    await on(page, async ({ n }) => { const a = game.actors.getName(n); await a.dropSustained(a.system.sustainedSpells[0].id); });
+    const free = await skillTN();
+    expect(free.v, 'the sheet offers the plain number either way or two less').toBeLessThanOrEqual(held.v);
+    expect(free.text).not.toMatch(/sustain/i);
+  });
+
+  test('dispelling: the pool, the focus of its category, successes removed and the Drain (SR3 pp.184, 190)', async ({ player2 }) => {
+    const page = player2.page;
+    await fireAndForget(page, `await game.actors.getName(${JSON.stringify(MAGE)}).rollDispel();`);
+    const dlg = titled(page, /Dispel Spell/i);
+    await dlg.waitFor({ state: 'visible', timeout: 20_000 });
+    await dlg.locator('#dispel-force').fill('4');
+    await dlg.locator('#dispel-orig').fill('2');
+    await dlg.locator('#dispel-drain').fill('(F/2)S');
+    await dlg.locator('#dispel-cat').selectOption({ label: 'Combat' });
+    await dlg.getByRole('button', { name: /roll dispel/i }).click();
+    const pool = titled(page, /Spell Pool \(Dispel\)/i);
+    await pool.waitFor({ state: 'visible', timeout: 15_000 });
+    await pool.locator('#dispel-spell-dice').fill('2');
+    await pool.getByRole('button', { name: /confirm/i }).click();
+    const foci = titled(page, /Focus dice/i);
+    await foci.waitFor({ state: 'visible', timeout: 15_000 });
+    await expect(foci).toContainText('Combat Focus');
+    await expect(foci).not.toContainText('City Focus');
+    await foci.locator('.sr-focus-dice').first().fill('3');
+    await foci.getByRole('button', { name: /add to the roll/i }).click();
+
+    await page.locator(`${CHAT_LOG} .sr-drain-btn`).last().waitFor({ timeout: 20_000 });
+    const card = await page.locator(`${CHAT_LOG} .message`).last().innerText();
+    expect(card).toMatch(/of 2 successes dispelled/);
+    expect(await on(page, ({ n }) => { const a = game.actors.getName(n); return [a.system.spellPoolSpent, a.items.getName('Combat Focus').system.focusSpent]; }),
+      'the pool dice and the focus dice are spent').toEqual([2, 3]);
+    await clickNewestChatButton(page, '.sr-drain-btn');
+    await newestField(page, 'sr-drain-tn').waitFor({ timeout: 15_000 });
+    expect(await newestField(page, 'sr-drain-tn').inputValue(), 'half of Force 4').toBe('2');
+  });
+
+  test('a player places a ward through the GM, and cannot act for a mage they do not own (SR3 p.174)', async ({ janitor, player2, player3 }) => {
+    const ask = (page, force) => page.evaluate(async ({ id, force }) => {
+      const scene = game.scenes.active;
+      try {
+        const r = await game.sr3e.SR3EQuery.asGM('sr3e.ward.place', { casterRef: id, sceneId: scene.id, center: { x: 1500, y: 1700 }, force, wardType: 'standard', isPermanent: false, weeks: 2, areaRadius: 3 });
+        return r.id;
+      } catch { return 'refused'; }
+    }, { id: created[0], force });
+    expect(await ask(player3.page, 9)).toBe('refused');
+    const id = await ask(player2.page, 4);
+    created.push(id);
+    const ward = await janitor.page.evaluate(id => {
+      const w = game.actors.get(id);
+      return [w.type, w.system.maxForce, w.system.weeksRemaining, w.testUserPermission(game.users.getName('Player2'), 'OWNER'), game.scenes.active.tokens.filter(t => t.actorId === id).length];
+    }, id);
+    expect(ward, 'type, Force, weeks, the player owns it, one token').toEqual(['ward', 4, 2, true, 1]);
+  });
+});

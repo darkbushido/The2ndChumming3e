@@ -5513,3 +5513,9 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] Intercept in a dark scene with friends in the melee: the interceptor's TN stays **4** (5 walking, 8 running); the passer's takes every row. The window says so, and the card offers no further opponents (SR3 p.108).
 - [ ] A scene with **token vision off** and no light sources: the attack window's visibility starts at *not impaired*. With token vision on and no light it starts at *Full Darkness*.
 - [ ] Declared *Walking* at Quickness 6: the move that takes you past 6 m in all brings *Switch to running?* at once, not on the move after it.
+
+## 230. 👻 A player summons, dismisses and wards (found by simulated play 2026-12-23; JS only, **reload all clients, the GM's first**; a player with a Conjuring mage)
+- [ ] As the **player**: Magic tab → summon a spirit, then **Confirm Summoning**. The spirit appears in the directory, the player can open and run it, and in a running fight it joins the tracker. Before the fix nothing appeared.
+- [ ] Spend its last service, or dismiss it, as the player: the actor, its tokens and its tracker row go.
+- [ ] As the player, cast a ward and click a place for it: the ward and its token appear and the player owns it.
+- [ ] With no GM connected, Confirm Summoning says so (*is a GM connected?*).

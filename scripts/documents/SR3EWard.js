@@ -1,6 +1,7 @@
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { AstralObject } from '../data/astral-object.mjs';
 import { Foci } from '../data/foci.mjs';
+import { GrantedOwnership } from '../data/granted-ownership.mjs';
 /**
  * SR3EWard — Wards (astral barriers, SR3 Core p.174 / MitS p.88-89).
  *
@@ -107,6 +108,31 @@ export class SR3EWard {
     });
   }
 
+  /** GM side of a placed ward (`sr3e.ward.place`): the actor, owned by the caster's player, and its token. */
+  static async _placeAsGM({ caster, requesterId, sceneId, center, force, wardType, isPermanent, weeks, areaRadius }) {
+    const ward = await Actor.create({
+      name: `${caster.name}'s Ward`,
+      type: 'ward',
+      ownership: GrantedOwnership.of(caster, game.users.get(requesterId)),
+      system: {
+        maxForce:       force,
+        damage:         0,
+        wardType,
+        isPermanent,
+        weeksRemaining: isPermanent ? 0 : (weeks ?? 0),
+        areaRadius,
+        creatorActorId: caster.id,
+      },
+    }, { renderSheet: false });
+    const scene = game.scenes.get(sceneId);
+    if (ward && scene && center) {
+      const half = scene.grid.size / 2;
+      const tokenDoc = await ward.getTokenDocument({ x: center.x - half, y: center.y - half });
+      await scene.createEmbeddedDocuments('Token', [tokenDoc.toObject()]);
+    }
+    return ward;
+  }
+
   /** "Place Ward on Canvas" button click — aim, create the Actor + Token, draw the boundary. */
   static async confirmPlaceWard(payload) {
     const caster = actorFrom(payload.casterActorId);
@@ -115,26 +141,18 @@ export class SR3EWard {
     const placed = await game.sr3e.SR3EItem._placeBlastTemplate(caster, payload.areaRadius);
     if (!placed) { ui.notifications.info('Ward placement cancelled.'); return; }
 
-    const ward = await Actor.create({
-      name: `${caster.name}'s Ward`,
-      type: 'ward',
-      system: {
-        maxForce:       payload.force,
-        damage:         0,
-        wardType:       payload.wardType,
-        isPermanent:    payload.isPermanent,
-        weeksRemaining: payload.isPermanent ? 0 : (payload.weeks ?? 0),
-        areaRadius:     payload.areaRadius,
-        creatorActorId: caster.id,
-      },
-    }, { renderSheet: false });
+    // A base Player may create neither an Actor nor a Token, so the GM's client makes both and hands the ward to the caster's player.
+    let made = null;
+    try {
+      made = await game.sr3e.SR3EQuery.asGM('sr3e.ward.place', { casterRef: payload.casterActorId, sceneId: canvas.scene?.id ?? null, center: placed.center,
+        force: payload.force, wardType: payload.wardType, isPermanent: !!payload.isPermanent, weeks: payload.weeks ?? 0, areaRadius: payload.areaRadius });
+    } catch (err) {
+      console.error('SR3E | placing a ward failed:', err);
+      ui.notifications.error('Could not place the ward — is a GM connected?');
+      return;
+    }
+    const ward = await game.sr3e.SR3EQuery.whenHere(made?.id);
     if (!ward) return;
-
-    const tokenDoc = await ward.getTokenDocument({
-      x: placed.center.x - (canvas.grid.size / 2),
-      y: placed.center.y - (canvas.grid.size / 2),
-    });
-    await canvas.scene?.createEmbeddedDocuments('Token', [tokenDoc.toObject()]);
 
     const { regionId, markerId } = await game.sr3e.SR3EActor._drawBlastArea(placed.center, payload.areaRadius, {
       name: `${ward.name} (boundary)`,
