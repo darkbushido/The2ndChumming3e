@@ -4,7 +4,7 @@
  * that scene's grid distance — a 9 m truck is 9 squares on a 1 m grid and 3 on a 3 m one.
  *
  * Footprints: the designer's chassis families below (real-world sizes of the kind of vehicle each drawing shows, rounded), and
- * the pack vehicles' own metres (`VEHICLE_ART`, TODO 257). Width × length; tokens are drawn nose up, so length is the height.
+ * the pack vehicles' own metres (`VEHICLE_ART`, TODO 257). Width × length; tokens are drawn front down, so length is the height.
  * Pure — no Foundry.
  */
 import { VehicleArt } from './vehicle-art.mjs';
@@ -49,7 +49,7 @@ export class TokenScale {
     return Math.max(MIN_SQUARES, n);
   }
 
-  /** [width m, length m] → { width, height } in squares (nose up: length is the height). */
+  /** [width m, length m] → { width, height } in squares (front down: length is the height). */
   static size(footprint, grid) {
     const [w, l] = footprint;
     return { width: TokenScale.squares(w, grid), height: TokenScale.squares(l, grid) };

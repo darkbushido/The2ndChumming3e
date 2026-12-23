@@ -14,6 +14,7 @@ import { SHOT, packDocs, hideInterface, GPU } from './visual.mjs';
 test.use(GPU);
 
 const DIR = 'systems/The2ndChumming3e/styles/textures/vehicles/';
+const ICONS = 'systems/The2ndChumming3e/styles/icons/drone-';
 const PACKS = ['sr3e-sr3-vehicles', 'sr3e-r3-vehicles', 'sr3e-sota-vehicles', 'sr3e-sota2-vehicles', 'sr3e-tss-vehicles',
   'sr3e-twl-vehicles', 'sr3e-sr3-drones', 'sr3e-r3-drones', 'sr3e-sota2-drones', 'sr3e-ssg-drones', 'sr3e-tss-drones'];
 const SCENE = '__TEST Vehicle Art';
@@ -42,8 +43,10 @@ test.describe('vehicle and drone token art (TODO 257)', () => {
     const page = janitor.page;
     const all = await allVehicles(page);
     expect(all.length, 'vehicles and drones installed').toBeGreaterThanOrEqual(263);
-    const topDown = d => d.token.src === d.img || d.token.src === d.img.replace(/\.webp$/, '-top.webp');
-    const bad = all.filter(d => !d.img.startsWith(DIR) || !d.token.src.startsWith(DIR) || !topDown(d)
+    // A drone's portrait is a drawn icon since TODO 183; its token keeps the chassis art.
+    const droneIcon = d => d.pack.endsWith('-drones') && d.img.startsWith(ICONS);
+    const topDown = d => droneIcon(d) || d.token.src === d.img || d.token.src === d.img.replace(/\.webp$/, '-top.webp');
+    const bad = all.filter(d => !(d.img.startsWith(DIR) || droneIcon(d)) || !d.token.src.startsWith(DIR) || !topDown(d)
       || (d.token.w * 2) % 1 || (d.token.h * 2) % 1 || d.token.w <= 0 || d.token.h <= 0)
       .map(d => `${d.pack}/${d.name}: img ${d.img}, token ${d.token.src} ${d.token.w}×${d.token.h}`);
     expect(bad).toEqual([]);

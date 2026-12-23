@@ -5,6 +5,7 @@
  * A new or replaced picture: `python tools/measure-vehicle-tops.py`, then take its name off the list below.
  * `node tools/vehicle-top-report.mjs` prints the shape each one should be.
  */
+import { readFileSync } from 'node:fs';
 import { vehicleTops, toScale, fits, webpSize } from '../tools/lib/vehicle-tops.mjs';
 
 export const name = 'vehicle-top-aspect';
@@ -24,6 +25,10 @@ export async function run(t) {
     tops.filter(v => !toScale(v) && !exempt.has(v.slug)).map(v => v.slug), []);
   t.eq('nothing listed for a re-render already fits (take it off the list)',
     tops.filter(v => toScale(v) && exempt.has(v.slug)).map(v => v.slug), []);
+  // Seen in the simulated play, 2026-12-23: the re-render drew most fronts up, so vehicles drove backwards.
+  const shapes = JSON.parse(readFileSync(new URL('../tools/data/vehicle-top-shapes.json', import.meta.url), 'utf8'));
+  t.eq('somebody looked at every top view: its front points down, Foundry\'s rotation 0 (measure-vehicle-tops.py --fronts-south)',
+    Object.entries(shapes).filter(([, v]) => v.front !== 'south').map(([k]) => k), []);
   const slugs = new Set(tops.map(v => v.slug));
   t.eq('nothing listed for a re-render is missing', [...exempt].filter(s => !slugs.has(s)), []);
 
