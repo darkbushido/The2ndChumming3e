@@ -139,6 +139,10 @@ export async function run(t) {
   t.is('an Aptitude carries its skill as the target', fx.edges.find(e => e.id === 'aptitude').target, 'Pistols');
 
   /* ── Magic Types, both ways (rulings 2026-12-21) ──────────────────────────────────────────── */
+  // MitS p.22: a magician adept is of the shamanic or hermetic tradition, and the generator cannot say which.
+  const way = name => NullsheenMagic.fromNullsheen({ magicalChoice: 'Physical Adept', adept: true, magicalTradition: { name } }, 6);
+  t.eq("a Magician's Way adept is told to pick the tradition", [way("Magician's Way").magicType, way("Magician's Way").magicTradition, /pick it on the Magic tab/.test(way("Magician's Way").warnings.join())], ['Adept', '', true]);
+  t.eq('any other Way is not', way("Warrior's Way").warnings, []);
   const asNs = (sys) => ({ magicType: '', magicTradition: '', magicTotem: '', magicElement: '', magicStem: '', magicTraditionName: '', ...sys });
   const back = (nsJson) => NullsheenMagic.fromNullsheen(nsJson, 4);
   for (const [type, tradition, extra] of [

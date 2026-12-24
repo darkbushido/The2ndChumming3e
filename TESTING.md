@@ -3186,9 +3186,9 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 
 **Prerequisites:** an adept with Magic 2 (base). Add from the packs: Imp. Reflexes Level 3, Combat Sense +1, Attribute Boost(STR) at level 3, Imp. Sense: Vision Mag 3.
 
-- [ ] The Magic tab's Adept Powers shows a red "Above Magic" alert naming **Imp. Reflexes Level 3 (level 3)** and **Attribute Boost(STR) (level 3)**; not Combat Sense +1, not Vision Mag 3 (a magnification, not a level).
-- [ ] Raise Magic to 3: Imp. Reflexes drops off the alert; Attribute Boost stays until Magic 3 too, then the alert disappears. Nothing is clamped or refused.
-- [ ] Power Points still turn red when the total passes Magic.
+- [x] *(live 2026-12-24, `tests/e2e/geas-surrender.spec.mjs`; the pack's one Imp. Reflexes at level 3, "Imp. Reflexes [3]")* The Magic tab's Adept Powers shows a red "Above Magic" alert naming **Imp. Reflexes Level 3 (level 3)** and **Attribute Boost(STR) (level 3)**; not Combat Sense +1, not Vision Mag 3 (a magnification, not a level).
+- [x] *(live 2026-12-24, `tests/e2e/geas-surrender.spec.mjs`)* Raise Magic to 3: Imp. Reflexes drops off the alert; Attribute Boost stays until Magic 3 too, then the alert disappears. Nothing is clamped or refused.
+- [x] *(live 2026-12-24, `tests/e2e/geas-surrender.spec.mjs`)* Power Points still turn red when the total passes Magic.
 
 ## 61. The initiate's Astral Pool and Astral Reaction (rules check 0.7.0, Magic in the Shadows p.58)
 
@@ -4742,18 +4742,18 @@ Setup: a mage with Powerbolt (Physical), Manaball and Powerball (area), Flamethr
 
 ## 155. 🔮 Giving up a geas for good; the magician adept's Magical Power (TODO 396, 397 — MitS pp.22, 24, 33; full Foundry restart for the data model, reload all clients; GM)
 Setup: a magician (Magic 5, Willpower 5) with two lost-Magic geasa and one ordeal geas; an adept with Combat Sense, Killing Hands and a loss geas on one of them; a magician adept (Magic 6, Intelligence 5, Willpower 4) with Magical Power 2. MitS p.23 is a full-page picture — the rules are on pp.22 and 24.
-- [ ] Magician: the Magic tab shows **Give up all geasa for good…** only while a geas that can go exists. Confirm: both lost-Magic geasa go at once, the ordeal geas stays, the sheet shows "⛔ Gave up a geas", a chat line is posted, Magic loses the offset.
-- [ ] Afterwards ✦ Initiate opens a confirm warning ("may never initiate") — Yes carries on, No stops; ⬇ Lose a Magic point with "take a geas" ticked warns the same way. Nothing is refused.
-- [ ] Adept: a **Give up…** button shows on the lost-Magic geas row only (none on a voluntary or an ordeal geas). Confirm: the geas row reads "given up for good", the powers under it are off and stay off (the broken tick is locked on), the other geas is untouched, the geas-given-up block appears.
-- [ ] A voluntary geas on a power (⛓): no Give up button; ✕ still offers a "remove anyway" correction.
-- [ ] ⛓ → New voluntary geas after giving one up: the warn confirm appears.
+- [x] *(live 2026-12-24, `tests/e2e/geas-surrender.spec.mjs`)* Magician: the Magic tab shows **Give up all geasa for good…** only while a geas that can go exists. Confirm: both lost-Magic geasa go at once, the ordeal geas stays, the sheet shows "⛔ Gave up a geas", a chat line is posted, Magic loses the offset.
+- [x] *(live 2026-12-24, `tests/e2e/geas-surrender.spec.mjs`)* Afterwards ✦ Initiate opens a confirm warning ("may never initiate") — Yes carries on, No stops; ⬇ Lose a Magic point with "take a geas" ticked warns the same way. Nothing is refused.
+- [x] *(live 2026-12-24, `tests/e2e/geas-surrender.spec.mjs`; the ordeal geas only on the magician)* Adept: a **Give up…** button shows on the lost-Magic geas row only (none on a voluntary or an ordeal geas). Confirm: the geas row reads "given up for good", the powers under it are off and stay off (the broken tick is locked on), the other geas is untouched, the geas-given-up block appears.
+- [x] *(live 2026-12-24, `tests/e2e/geas-surrender.spec.mjs`)* A voluntary geas on a power (⛓): no Give up button; ✕ still offers a "remove anyway" correction.
+- [x] *(live 2026-12-24, `tests/e2e/geas-surrender.spec.mjs`)* ⛓ → New voluntary geas after giving one up: the warn confirm appears.
 - [x] *(live 2026-12-24, `tests/e2e/magician-adept.spec.mjs`)* Magician adept: the Magic tab shows "Magic for Sorcery and Conjuring: 2 = Magical Power 2". Cast a Force 3 spell: the Drain card says Force 3 > Magic 2 — Physical. Spell Pool = ⌊(INT 5 + WIL 4 + 2) ÷ 3⌋ = 3. The adept powers still read Magic 6.
 - [x] *(live 2026-12-24, `tests/e2e/magician-adept.spec.mjs`)* Type 2 in **Power focus Magic**: the line reads "= Magical Power 2 + power focus 2" (4); Spell Pool and the Drain line follow; the adept's own Magic stays 6.
 - [x] *(live 2026-12-24, `tests/e2e/magician-adept.spec.mjs`; a Sorcery cast; a Conjuring roll not pressed)* Put a geas on Magical Power (⛓) and tick it broken: the line turns red ("no Magical Skill may be used"), Magic for the skills is 0, and a Sorcery or Conjuring roll posts a warning (it still rolls — nothing is refused).
 - [x] *(live 2026-12-24, `tests/e2e/magician-adept.spec.mjs`)* ⬇ Lose a Magic point (magician adept): the dialog offers "Take the point off Magical Power (2 → 1)". Confirm: Magic 6 → 5, Magical Power level 1, the skills' Magic reads 1. Again at level 1: the label warns it is for good; confirm → Magical Power is removed, Magic for the skills reads 0, "Magical Skills lost for good" is on the sheet.
 - [x] *(live 2026-12-24, `tests/e2e/magician-adept.spec.mjs`; added from code, not dragged)* Drag Magical Power back on after that: a warn notification says it can never be regained (the item is still added).
 - [x] *(live 2026-12-24, `tests/e2e/magician-adept.spec.mjs`)* Magician adept: under the Adept Powers the Magic tab has the spells with **Cast**, Sustained Spells, Foci and Conjuring, and *Spell Points n / 12* (6 per level of Magical Power, MitS p.22). Picking **Hermetic** or **Shamanic** keeps the type Adept. An adept without Magical Power, and with no spell on the sheet, shows none of it.
-- [ ] Magician adept: Spend Karma → Magic lists *Watcher spirit…* and *Ally spirit…*; importing a Nullsheen *Magician's Way* file says to pick the tradition.
+- [x] *(live 2026-12-24, `tests/e2e/geas-surrender.spec.mjs`; the import's warning is a unit test, not seen live)* Magician adept: Spend Karma → Magic lists *Watcher spirit…* and *Ally spirit…*; importing a Nullsheen *Magician's Way* file says to pick the tradition.
 
 ## 156. 🔮 Foci as items — dice, Magic and sustaining (TODO 369 part 1 — SR3 pp.189-191, p.305; **full Foundry restart** — the gear model gained fields; reload all clients)
 Setup: a mage (Magic 5, Intelligence 4, Sorcery, Conjuring, a Fireball and a Heal spell, in combat) and a second character to target. Join as the mage's player.

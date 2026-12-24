@@ -11954,5 +11954,10 @@ MUTANTS.push(
     was: 'the Resist Spell card showed plain Force to a target sustaining a spell; the +2 came only at the roll, unsaid (SR3 p.178)',
     source: { file: 'scripts/documents/SR3EActor.js', to: '${SR3EActor.standingNote(this)} — added when you roll (p.178)', from: '' },
   },
+  {
+    id: 'nullsheen-magician-way-silent', suite: 'nullsheen-export', ...NSMAGIC, method: 'fromNullsheen', needsOriginal: '_orig',
+    was: 'an imported Magician\'s Way adept has no tradition, and nothing said so (MitS p.22)',
+    impl(cj, magic) { const r = this._orig(cj, magic); return r && { ...r, warnings: r.warnings.filter(w => !/magician adept/.test(w)) }; },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
