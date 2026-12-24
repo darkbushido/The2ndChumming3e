@@ -2729,20 +2729,20 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
 **Prerequisites:** F5 after merging. `gmApprovesTN` on `player` (default). A mage PC with Flamethrower
 (LOS) and Fireball (LOS(A)), an NPC target on the scene.
 
-- [ ] Player casts Flamethrower at the NPC → after the target, **before** the Spell Pool prompt, the GM
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* Player casts Flamethrower at the NPC → after the target, **before** the Spell Pool prompt, the GM
       gets the window titled with the spell. Groups: Target, Attacker, Conditions — **no Gear**. Base TN 4,
       and the note says "regardless of range".
-- [ ] GM ticks Partial cover and picks Thermal Smoke → the TN follows; ✓ → the cast card rolls at that TN
+- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; partial cover; not the smoke)* GM ticks Partial cover and picks Thermal Smoke → the TN follows; ✓ → the cast card rolls at that TN
       and its TN source reads "GM +N cover/visibility".
-- [ ] GM presses **Cancel attack** → nothing is cast, no Spell Pool spent.
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* GM presses **Cancel attack** → nothing is cast, no Spell Pool spent.
 - [ ] Fireball → the window shows Attacker and Conditions only (no Target); on Cancel the purple area
       marker is removed.
-- [ ] A touch-range elemental spell → no window. A personal-range spell → no window.
-- [ ] **0.6.2 — every spell asks** (p.182, rules check 0.6.2): a **Manabolt** at the NPC → the window opens,
+- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; a touch Health spell; not an elemental or a personal one)* A touch-range elemental spell → no window. A personal-range spell → no window.
+- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; Manabolt; not Manaball)* **0.6.2 — every spell asks** (p.182, rules check 0.6.2): a **Manabolt** at the NPC → the window opens,
       Target/Attacker/Conditions, and the note says the caster must see the target; Partial cover moves the
       roll's TN. A **Manaball** → the window **keeps Target** (only an elemental area drops it), and its note
       says a target completely hidden is not affected.
-- [ ] GM casts at an NPC with `gmApprovesTN` on `player` → no window (NPC vs NPC); set `always` → it opens.
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* GM casts at an NPC with `gmApprovesTN` on `player` → no window (NPC vs NPC); set `always` → it opens.
 
 ## 42. Weapon icons by kind (TODO 182, unreleased 0.6.2)
 
@@ -2776,17 +2776,17 @@ reserved). One client is enough; repeat once with the pop-up and the chat log bo
 **Prerequisites:** a full Foundry restart is NOT needed (new spell fields default to blank). An Awakened character
 with Magic 6, Sorcery, and a Fireball (Combat, Drain `(DL+1)`) with some Good Karma.
 
-- [ ] **Spend Karma → Learn a spell** (Fireball): the dialog has a **Fetish (−1)** and an **Exclusive (−2)** select,
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; with Manabolt)* **Spend Karma → Learn a spell** (Fireball): the dialog has a **Fetish (−1)** and an **Exclusive (−2)** select,
       each None / Taken off the Karma cost / Taken off the Force for Drain. Pick Force 8 and Exclusive → **off the
       Karma cost**: it costs **6**, the ledger line says "limit: exclusive −2 (learning)", and the spell's sheet shows
       Exclusive limit = "Off the Karma cost to learn".
-- [ ] Learn it again (or edit the spell sheet) with Exclusive → **off the Force for Drain**: it costs the full **8**.
-- [ ] Cast it at Force 8 (Magic 6) with the limit off **Drain**: warnings pop up (Exclusive Action, p.160); the cast
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* Learn it again (or edit the spell sheet) with Exclusive → **off the Force for Drain**: it costs the full **8**.
+- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; warnings, the card line and Stun; not the Drain TN or the target's roll)* Cast it at Force 8 (Magic 6) with the limit off **Drain**: warnings pop up (Exclusive Action, p.160); the cast
       card shows "Limit −2: drains as Force 6 (cast at 8)"; **Resist Drain** reads **Stun**, formula F=6 (TN 3 for
       `(DL+1)`), with no "Force > Magic" warning. The target still resists at Force 8.
-- [ ] Same spell with the limit off the **cost**: Drain is **Physical**, F=8, TN 4.
-- [ ] A fetish-limited spell warns that the fetish must be touching the caster; casting is never refused.
-- [ ] The GM's ↺ on the "Learned Fireball" ledger line puts the spell's Force **and both limits** back.
+- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; Physical; not the TN)* Same spell with the limit off the **cost**: Drain is **Physical**, F=8, TN 4.
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* A fetish-limited spell warns that the fetish must be touching the caster; casting is never refused.
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* The GM's ↺ on the "Learned Fireball" ledger line puts the spell's Force **and both limits** back.
 
 ## 45. Table QoL (TODO 211, 208, 154 — `feature/table-qol`)
 
@@ -2910,25 +2910,25 @@ the seats first if running Playwright.
 **Prerequisites:** an Awakened character (Sorcery) with a non-damaging spell (Increase Reflexes or Invisibility)
 and a Combat spell (Manabolt), and a second actor on the scene. No restart needed (no new data fields).
 
-- [ ] Cast **Increase Reflexes** and pick **yourself**: a "willing targets?" dialog follows the target pick, with
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* Cast **Increase Reflexes** and pick **yourself**: a "willing targets?" dialog follows the target pick, with
       yourself **ticked** ("the caster"). Cast. The card shows the success count and **no Resist Spell button**:
       a line says "is willing — no Spell Resistance Test (p.183). All N successes set the effect". The Drain
       button is still there.
-- [ ] Cast the same spell at another **player's character** (or a Friendly-disposition token): ticked by default.
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* Cast the same spell at another **player's character** (or a Friendly-disposition token): ticked by default.
       Cast it at a hostile NPC: **unticked**; tick it by hand and it skips the test; untick yourself and it
       resists as before.
-- [ ] A cast with **zero successes** on a willing subject says the spell fails; Drain is still owed.
-- [ ] A **touch** spell on a willing subject adds "No Unarmed Combat Test is needed" (p.178).
-- [ ] **Manabolt** (Combat) cast at an ally: the willing dialog appears with **nobody ticked** (not even yourself) and a
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* A cast with **zero successes** on a willing subject says the spell fails; Drain is still owed.
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; a permanent spell shows it only after the set-aside choice)* A **touch** spell on a willing subject adds "No Unarmed Combat Test is needed" (p.178).
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* **Manabolt** (Combat) cast at an ally: the willing dialog appears with **nobody ticked** (not even yourself) and a
       line saying a Combat spell is meant to hurt. Leave it unticked: the usual Resist Spell flow runs. Tick the ally:
       no Resist button, a line says every success sets the effect (0.7.0 ruling, SR3 p.183).
-- [ ] An **Elemental** spell (Fireball) cast at an ally: **no** willing dialog; the dodge / soak flow runs.
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; Flamethrower: no willing dialog)* An **Elemental** spell (Fireball) cast at an ally: **no** willing dialog; the dodge / soak flow runs.
 - [ ] A buff (Increase Reflexes, Invisibility, Heal) cast at a player-owned ally, a Friendly-disposition NPC token, and as an
       **area** over several of them: each is ticked by default and none gets a Resist Spell button. An NPC with neutral
       or hostile disposition is unticked.
-- [ ] Any non-Elemental spell cast at a **vehicle**: no Resist Spell button, a line says it is not living (p.183).
+- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; no Resist button; the line itself not asserted)* Any non-Elemental spell cast at a **vehicle**: no Resist Spell button, a line says it is not living (p.183).
 - [ ] An **area** non-damaging spell lists every target in the radius (the caster included) with its own tick.
-- [ ] Press **Cancel** or Esc on the willing dialog: the cast is cancelled and no Spell Pool is spent.
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* Press **Cancel** or Esc on the willing dialog: the cast is cancelled and no Spell Pool is spent.
 
 ## 49. Smoke, gas and flash clouds (TODO 164, SR3 p.112, p.249-250, p.283)
 
@@ -3110,28 +3110,28 @@ packs), a copy of the **DocWagon Paramedic** contact, a second character with an
 carries the normalised tokens); a second character with a known Essence; a vehicle actor; a token on the scene.
 No restart (JS only). Every dialog has a **GM adjustment** field: type +2 once and the card says "GM +2".
 
-- [ ] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; Heal at Essence 6; 5.5 and Treat not yet)* **Heal** / **Treat** at a target with Essence 6: after the target pick, a "target number" dialog shows
+- [x] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs` and `cast-windows.spec.mjs`)* **Heal** / **Treat** at a target with Essence 6: after the target pick, a "target number" dialog shows
       "10 − Essence 6 (p.193) → TN 4"; Cast. The card's TN source reads the same. Essence 5.5 gives TN 5 (rounds up).
-- [ ] **Decrease Attribute (Body)**: TN 10 − Essence; the target's Resist Spell button rolls **Body** (the Attribute affected).
-- [ ] **Detect Life** (or any Detect): the dialog lists the Detection table rows (in sight 4 / out of sight 6 / different plane
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* **Decrease Attribute (Body)**: TN 10 − Essence; the target's Resist Spell button rolls **Body** (the Attribute affected).
+- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; not the off-scene default)* **Detect Life** (or any Detect): the dialog lists the Detection table rows (in sight 4 / out of sight 6 / different plane
       10) with a "behind an astral barrier (+ Force)" tick. The default is **in sight** for a visible token on the scene,
       **out of sight** for an off-scene target. Pick "different plane": TN 10. Tick the barrier at Force 5 on "in sight": 9.
-- [ ] **Analyze Device**: the dialog lists the Object Resistance Table (3 / 5 / 8 / 10) with a familiarity (−2) tick; the card
+- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; rows, familiarity; not the Force-too-low warning)* **Analyze Device**: the dialog lists the Object Resistance Table (3 / 5 / 8 / 10) with a familiarity (−2) tick; the card
       states the Force needed (half the Resistance, rounded down) and warns, never refuses, when Force is below it.
-- [ ] A **Physical** spell cast at a **vehicle** actor: the dialog offers the Object Resistance rows (vehicles add Body and
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; Body and half Armor are now applied: 8 + 3 + 1 = TN 12)* A **Physical** spell cast at a **vehicle** actor: the dialog offers the Object Resistance rows (vehicles add Body and
       half Armor — stated, not applied).
-- [ ] **Detox**, **Antidote**, **Cure Disease**: a number field for the toxin Strength / disease Power. Leave it blank: TN 2 and the
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; Detox and Cure Disease)* **Detox**, **Antidote**, **Cure Disease**: a number field for the toxin Strength / disease Power. Leave it blank: TN 2 and the
       card says it was not entered. Enter 6: TN 6.
-- [ ] **Increase Attribute (Strength)** / Cybered / **Increase Reaction** / **Increase Reflexes**: TN is the target's rating in that
+- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; Strength and Reaction)* **Increase Attribute (Strength)** / Cybered / **Increase Reaction** / **Increase Reflexes**: TN is the target's rating in that
       Attribute / Reaction, shown on the card; no dialog beyond the adjustment.
-- [ ] **Stabilize**: minutes field; 3 minutes gives TN 7.
-- [ ] **Fling** (a ranged attack, SR3 p.197): the cast dialog offers the object flung (a thrown weapon from the caster's items, or "another
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* **Stabilize**: minutes field; 3 minutes gives TN 7.
+- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; object, bands, window, dodge on Impact; not "another object" or the soak)* **Fling** (a ranged attack, SR3 p.197): the cast dialog offers the object flung (a thrown weapon from the caster's items, or "another
       object" with a Damage Code field, the GM's call) and the range band (4/5/6/9); with a thrown weapon chosen each band shows its
       metres at Strength = Force and the band pre-selects from the token distance. The GM's cover/visibility window opens. On a hit the
       target gets the **dodge** declaration (not Resist Spell), then Resist Damage against the object's code on **Impact** armour
       (not Ballistic, and not halved);
       no willing-subject prompt; Drain is still +1(M).
-- [ ] A spell whose Target the system cannot read (edit a spell's Target to "ZZ"): Willpower fallback and the card says the GM is
+- [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* A spell whose Target the system cannot read (edit a spell's Target to "ZZ"): Willpower fallback and the card says the GM is
       to check the TN.
 
 ## 55. Ranged weapons — range, heavy recoil, minimum range (rules check 0.7.0, SR3 p.110-111, p.118)
