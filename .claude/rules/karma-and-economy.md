@@ -434,4 +434,8 @@ packs are **generated from the catalogue** by `tools/build-edges-flaws.mjs` (`sr
 - **0.10.0 migrations**: Ambidexterity's old actor field is carried (`legacyAmbidexterity`, via `migrateData`) and becomes the Edge (`AmbidexterityMigration`, `origin:'play'`, odd values up to 2/4/6/8,
   idempotent); the retired **`quality`** item type is converted to `edgeflaw` or dropped only if empty (`QualityMigration`, `SR3EMigrations._convertQualities` via the invalid-document lists).
 - **Nullsheen importer** (`scripts/data/nullsheen-edges.mjs`, `NullsheenEdges`): matches by id (with the one alias `good-looking-knows-it`), then name; keeps Nullsheen's cost, the sign set by edge/flaw;
+- **What an import brings** (`scripts/data/nullsheen-chargen.mjs`, `NullsheenChargen`; found 2026-12-24 with real exports): the generator leaves `cashSpent` at 0, so `purse` adds up what
+  was bought (contacts by the book, SR3 pp.61-62: two Level 1 free, Extra Contact / Friends in High Places pay for theirs) and only SAYS the p.63 leftover rule; `augment` turns an implant's
+  or power's `Mods` into real `bonus*` fields and its name's level into the level field (nothing reads the string for those); `foci`; `spell` (`SpellCategories`, the Manipulation subtypes by
+  name). Our own export marks its purse `purseIsNet`. ⚠ `repairItem` is the 0.10.0 migration for characters imported before.
   an unmatched entry is a custom `edgeflaw` with a warning. The Notes line is only the fallback.

@@ -71,7 +71,7 @@ export const Upkeep = {
       for (const lv of ['Super-Platinum', 'Platinum', 'Gold', 'Basic']) if (n.includes(norm(lv))) return Upkeep.preset('docwagon', lv);
       return null;
     }
-    if (n.includes('lifestyle')) {
+    if (n.includes('lifestyle') || /^\s*\w+\s*-\s*\d+\s*months?\b/i.test(String(itemName ?? ''))) {   // the generator's gear says "Low - 1 Month"
       for (const { level } of LIFESTYLES) if (n.includes(norm(level))) return Upkeep.preset('lifestyle', level);
     }
     return null;

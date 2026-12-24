@@ -126,6 +126,7 @@ function _parseWeaponMods(mods) {
 // ── Item builders ─────────────────────────────────────────────────────────────
 
 function _skillItem(s) {
+  s = { ...s, name: game.sr3e.NullsheenChargen?.skillName(s.name) ?? s.name };   // "Unarmed Combat-SR3" is our Unarmed Combat
   const nsType  = _str(s.type);  // 'Active' | 'Knowledge' | 'Language'
   const typeOf  = cat => game.sr3e?.SR3E?.skillTypeForCategory?.(cat);
   const wanted  = nsType === 'Active' ? 'active' : nsType === 'Language' ? 'language' : 'knowledge';
@@ -144,7 +145,7 @@ function _skillItem(s) {
   } else if (nsType !== 'Active' && KNOWLEDGE_PREFIX[prefix]) {
     category = KNOWLEDGE_PREFIX[prefix];                 // "ST:Arms Dealers" → Street knowledge
   } else {
-    category = nsType === 'Active' ? 'Technical skills' : 'Academic skills';
+    category = nsType !== 'Active' ? 'Academic skills' : / B\/R$/.test(_str(s.name)) ? 'Build/Repair skills' : 'Technical skills';
   }
 
   // skillType must be written explicitly — the schema defaults it to 'active', so leaving
@@ -208,9 +209,12 @@ function _gearItems(gear, weapons = []) {
     const impStr   = _str(g.Impact);
     const hasBal   = balStr !== '' && balStr !== '-' && !isNaN(parseFloat(balStr));
 
+    // Two of a gun, a coat or a bow are two items: each is readied, loaded, modded and damaged on its own.
+    const each = doc => { for (let n = 0; n < Math.min(qty, 20); n++) items.push(structuredClone(doc)); };
+
     if (type === 'Firearms') {
       const { recoilMod, notes } = _parseWeaponMods(g.weaponMods);
-      items.push({
+      each({
         name: g.Name,
         type: 'firearm',
         system: {
@@ -231,7 +235,7 @@ function _gearItems(gear, weapons = []) {
       });
 
     } else if (type === 'Clothing and Armor' && hasBal) {
-      items.push({
+      each({
         name: g.Name,
         type: 'armor',
         system: {
@@ -278,7 +282,7 @@ function _gearItems(gear, weapons = []) {
       // Real damage code starts with a digit ("7M"); ammo references start with "(" ("(As crossbow)")
       if (/^\d/.test(dmg)) {
         // Weapon — bow or crossbow
-        items.push({
+        each({
           name: g.Name,
           type: 'projectile',
           system: {
@@ -421,7 +425,7 @@ function _spellItem(sp) {
   const classCode    = _str(sp.Class    ?? sp.class    ?? sp.category ?? '').trim();
   const typeCode     = _str(sp.Type     ?? sp.type     ?? '').trim();
   const durationCode = _str(sp.Duration ?? sp.duration ?? '').trim();
-  return {
+  const doc = {
     name: _str(sp.Name ?? sp.name),
     type: 'spell',
     system: {
@@ -437,6 +441,7 @@ function _spellItem(sp) {
       description: (sp.Notes ?? sp.notes) ? `<p>${_str(sp.Notes ?? sp.notes)}</p>` : '',
     },
   };
+  return game.sr3e.NullsheenChargen?.spell(doc, classCode) ?? doc;   // the Manipulation subtypes, and the packs' corrections
 }
 
 function _contactItem(c) {
@@ -523,7 +528,10 @@ const racial = game.sr3e.SR3EActor.racialAttributes({
   allocation: a, race: cj.race, raceBonuses: cj.raceBonuses,
 });
 const ra = racial.attributes;
-const nuyen = Math.max(0, _int(cj.chargenCash) - _int(cj.cashSpent)) + _int(cj.cash);
+/* ⚠ The generator leaves `cashSpent` at 0, so what was bought is added up from its lists (`NullsheenChargen`, scripts/data/nullsheen-chargen.mjs)
+ * — without that every character arrives with the whole starting sum AND the gear. The old sum is the fallback for a missing helper. */
+const _purse = game.sr3e.NullsheenChargen?.purse(cj) ?? null;
+const nuyen = _purse?.nuyen ?? (Math.max(0, _int(cj.chargenCash) - _int(cj.cashSpent)) + _int(cj.cash));
 
 // magicalTradition may be a plain string or an object { name, description, ... }
 const tradObj = cj.magicalTradition;
@@ -627,7 +635,11 @@ items.push(..._gearItems(cj.gear, cj.weapons));
 items.push(..._weaponItems(cj.weapons));
 for (const sp of cj.spells  ?? []) items.push(_spellItem(sp));
 for (const c of cj.contacts ?? []) items.push(_contactItem(c));
+items.push(...(game.sr3e.NullsheenChargen?.foci(cj, game.system.id) ?? []));   // bonded foci bought at creation (SR3 p.60)
 if (_efImport) items.push(..._efImport.items);
+
+// An implant's or power's `Mods` string as real bonuses, and its level (`NullsheenChargen.augment`).
+const _augment = doc => game.sr3e.NullsheenChargen?.augment(doc) ?? doc;
 
 for (const c of cj.cyberware ?? []) {
   // ⚠ The generator exports GRADED Essence and cost (an alpha implant's EssCost is already ×.8).
@@ -635,7 +647,7 @@ for (const c of cj.cyberware ?? []) {
   // (TODO 101). The rule lives in system code so a fix reaches worlds with an old macro copy.
   const graded = game.sr3e.SR3EActor.importedCyberwareCosts({
     essCost: _num(c.EssCost ?? c.essCost, 0.5), cost: _int(c.Cost), grade: _str(c.Grade) });
-  items.push({
+  items.push(_augment({
     name: c.Name,
     type: 'cyberware',
     system: {
@@ -653,11 +665,11 @@ for (const c of cj.cyberware ?? []) {
       bookPage:          _str(c.BookPage),
       description:       c.Notes ? `<p>${_str(c.Notes)}</p>` : '',
     },
-  });
+  }));
 }
 
 for (const b of cj.bioware ?? []) {
-  items.push({
+  items.push(_augment({
     name: b.Name,
     type: 'bioware',
     system: {
@@ -670,11 +682,11 @@ for (const b of cj.bioware ?? []) {
       biowareCategory:  _str(b.Category),
       bookPage:         _str(b.BookPage),
     },
-  });
+  }));
 }
 
 for (const pw of cj.powers ?? []) {
-  items.push({
+  items.push(_augment({
     name: _str(pw.Name ?? pw.name),
     type: 'adeptpower',
     system: {
@@ -685,7 +697,7 @@ for (const pw of cj.powers ?? []) {
       bookPage:    _str(pw.BookPage ?? pw.bookPage),
       description: (pw.Notes ?? pw.notes) ? `<p>${_str(pw.Notes ?? pw.notes)}</p>` : '',
     },
-  });
+  }));
 }
 
 // ── Embed items ───────────────────────────────────────────────────────────────
@@ -781,6 +793,8 @@ ui.notifications.info(
   (_efImport ? ` · ${_efImport.edges} edges · ${_efImport.flaws} flaws` : '') +
   (vehicleCount ? ` · ${vehicleCount} vehicles/drones` : '')
 );
+
+if (_purse?.counted) ui.notifications[_purse.over ? 'warn' : 'info'](`"${actor.name}": ${_purse.note}`, { permanent: true });
 
 for (const w of _magic?.warnings ?? []) ui.notifications.warn(`"${actor.name}": ${w}`);
 

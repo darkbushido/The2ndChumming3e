@@ -11909,5 +11909,35 @@ MUTANTS.push(
     was: 'the manitou lost the printed (Force)S Stun of its Engulf',
     impl(key) { return this._orig(key).map(p => p.startsWith('Engulf') ? 'Engulf' : p); },
   },
+  {
+    id: 'import-purse-ignores-gear', suite: 'importer', module: '../scripts/data/nullsheen-chargen.mjs', klass: 'NullsheenChargen', method: 'purse',
+    was: 'the generator leaves cashSpent at 0, so every new character arrived with the whole starting sum as well as the gear',
+    impl: cj => ({ nuyen: Math.max(0, (Number(cj.chargenCash) || 0) - (Number(cj.cashSpent) || 0)) + (Number(cj.cash) || 0), counted: false, over: 0, note: '' }),
+  },
+  {
+    id: 'import-contacts-by-hidden-type', suite: 'importer', module: '../scripts/data/nullsheen-chargen.mjs', klass: 'NullsheenChargen', method: 'contacts',
+    was: 'contacts were priced by the row\'s hidden Type, and a Level 2 always cost 10,000, so the two free ones could be charged (SR3 p.61)',
+    impl: list => ({ cost: (list ?? []).reduce((s, c) => s + (c.Level === 1 ? (c.Type === 'free' ? 0 : 5000) : c.Level === 2 ? 10000 : 200000), 0), free: 0, paid: 0 }),
+  },
+  {
+    id: 'import-foci-dropped', suite: 'importer', module: '../scripts/data/nullsheen-chargen.mjs', klass: 'NullsheenChargen', method: 'foci',
+    was: 'foci bought at creation were not imported at all',
+    impl: () => [],
+  },
+  {
+    id: 'import-augment-no-bonus', suite: 'importer', module: '../scripts/data/nullsheen-chargen.mjs', klass: 'NullsheenChargen', method: 'augment',
+    was: 'imported Wired Reflexes, Improved Reflexes and Muscle Replacement kept their Mods string but gave no Reaction, Initiative or Strength',
+    impl: doc => doc,
+  },
+  {
+    id: 'import-spell-category-letter', suite: 'importer', module: '../scripts/data/spell-categories.mjs', klass: 'SpellCategories', method: 'fromExport',
+    was: 'Fireball imported as a Combat spell and Armor as "Other", so no elemental dodge and soak, and no focus, totem or spirit aid matched',
+    impl: code => ({ C: 'Combat', E: 'Combat', D: 'Detection', H: 'Health', I: 'Illusion', N: 'Illusion', M: 'Manipulation', T: 'Manipulation', Z: 'Other' }[code] ?? code),
+  },
+  {
+    id: 'import-repair-overwrites', suite: 'importer', module: '../scripts/data/nullsheen-chargen.mjs', klass: 'NullsheenChargen', method: 'repairItem', needsOriginal: '_orig',
+    was: 'the repair of old imports wrote over a bonus the GM had typed',
+    impl(item) { return this._orig({ ...item, system: { ...item.system, bonusRea: 0, bonusInitDice: 0 } }); },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

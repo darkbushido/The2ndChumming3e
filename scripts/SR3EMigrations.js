@@ -34,6 +34,7 @@ import { Ledger } from './data/ledger.mjs';
 import { knownRating } from './data/item-rating.mjs';
 import { AmmoStock } from './data/ammo-stock.mjs';
 import { restockImage, restockActorImage } from './data/item-icons.mjs';
+import { NullsheenChargen } from './data/nullsheen-chargen.mjs';
 import { ZoeArmor } from './data/zoe-armor.mjs';
 import { ImplantIcons } from './data/implant-icons.mjs';
 import { FirearmIcons } from './data/firearm-icons.mjs';
@@ -1294,6 +1295,16 @@ const MIGRATIONS = [
      * drew, so the printed figure wins; a houseruled 0 has to be set again. World items, actors and unlinked tokens; idempotent.
      */
     fixItem: item => MeleeReach.fixItem(item),
+  },
+  {
+    version: '0.10.0',
+    label: 'Imported characters get the Attribute, Reaction and Initiative bonuses and spell categories the Nullsheen importer left off',
+    /**
+     * The importer kept an implant's or adept power's `Mods` string but not its bonuses, so imported Wired Reflexes gave no Reaction, and it
+     * filed Fireball under Combat and Armor under "Other" (found 2026-12-24 with the maintainer's own table). Only an item whose every bonus
+     * field is still 0, and only a category the old import could have written — a GM's own number or category stays.
+     */
+    fixItem: item => NullsheenChargen.repairItem(item),
   },
 ];
 

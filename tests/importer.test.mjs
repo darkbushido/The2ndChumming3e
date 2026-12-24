@@ -208,4 +208,70 @@ export async function run(t) {
   delete globalThis.game.sr3e.NullsheenEdges;
   const fallback = await runImport({ ...troll, ...efFixture });
   t.ok('without the helper the old Notes line is the fallback, and no items are made', /Edges:/.test(fallback.created.system.notes ?? '') && !fallback.embedded.some(i => i.type === 'edgeflaw'));
+
+  /* ── What was spent, and the foci (found with the maintainer's own table's exports, 2026-12-24) ───────────────────────── */
+  const { NullsheenChargen: NC } = await import('../scripts/data/nullsheen-chargen.mjs');
+  globalThis.game.sr3e.NullsheenChargen = NC;
+  const row = (Name, Cost, Type, more = {}) => ({ Name, Cost, Type, Amount: 1, ...more });
+  const con = (Type, Level) => ({ Name: `${Type} ${Level}`, Type, Level });
+  const face = { ...troll, chargenCash: 20000, cashSpent: 0, cash: 0, purchasedSpellPoints: 0, weapons: [], cyberware: [], bioware: [], vehicles: [], drones: [], decks: [],
+    gear: [row('Beretta Model 70 (SMG)', '900', 'Firearms', { Amount: '2' }), row('Lined Coat', '700', 'Clothing and Armor', { Ballistic: '4', Impact: '2' }), row('Odd', '-', 'Misc')],
+    contacts: [con('free', 1), con('purchased', 1)], edges: [], flaws: [],
+    foci: [{ Name: 'Sustaining Spell Focus lvl 5', Force: 5, Cost: 1500, KarmaCost: 5, Bound: 'Yes', Extra: '', SustainedSpell: 'Armor' },
+      { Name: 'Anchoring Focus, Expendable lvl 2', Force: 2, Cost: 1000, Bound: 'No', Extra: '' }] };
+  const lux = await runImport(face);
+  t.ok('the import still runs with the helper', !lux.threw);
+  t.is('the gear comes off the starting money though the export says 0 spent', lux.created.system.nuyen, 20000 - 1800 - 700 - 2500);
+  t.ok('the GM is told what was spent, and the p.63 tenth', lux.notes.some(([l, m]) => l === 'info' && /spent 5,000¥ of 20,000¥/.test(m) && /1,500¥\) plus 3D6 × 100¥ \(SR3 p\.63\)/.test(m)));
+  t.is('two of a gun are two guns', lux.embedded.filter(i => i.type === 'firearm').length, 2);
+  const foc = lux.embedded.filter(i => i.system.focusKind);
+  t.eq('the foci come across: kind, Force, what it holds', foc.map(i => [i.system.focusKind, i.system.focusForce, i.system.focusFor]), [['sustaining', 5, 'Armor'], ['anchorexp', 2, '']]);
+  t.eq('…and the bond', foc.map(i => !!i.flags?.[globalThis.game.system.id]?.bonded), [true, false]);
+  const over = await runImport({ ...face, chargenCash: 4000 });
+  t.ok('over the starting money: 0 nuyen and a warning with the sum', over.created.system.nuyen === 0 && over.notes.some(([l, m]) => l === 'warn' && /1,000¥ over the starting money/.test(m)));
+
+  // Contacts by the book (SR3 pp.61-62), whatever the generator's hidden Type says.
+  const four = [con('free', 1), con('free', 2), con('purchased', 1), con('purchased', 1)];
+  t.eq('two Level 1 are free; the third costs 5,000 and a Level 2 10,000', [NC.contacts(four).cost, NC.contacts(four).free], [15000, 2]);
+  t.is('Extra Contact and Friends in High Places pay for theirs', NC.contacts(four, [{ id: 'extra-contact' }, { name: 'Friends in High Places' }]).cost, 0);
+  t.is('a Level 3 is 200,000', NC.contacts([con('free', 3)]).cost, 200000);
+  t.is('two re-added rows typed "purchased" are still the free two', NC.contacts([con('purchased', 1), con('purchased', 1)]).cost, 0);
+  t.is('bought Spell Points are 25,000 each', NC.spent({ purchasedSpellPoints: 2 }).total, 50000);
+  t.is('a file that says what it spent is taken at its word', NC.purse({ chargenCash: 10000, cashSpent: 6500, cash: 250, gear: face.gear }).nuyen, 3750);
+  t.is('money earned since is added', NC.purse({ chargenCash: 100, cash: 700 }).nuyen, 800);
+  const { NullsheenExport } = await import('../scripts/data/nullsheen-export.mjs');
+  const back = NullsheenExport.build({ name: 'X', system: { nuyen: 1200, attributes: {}, metatype: 'human' }, items: [{ type: 'gear', name: 'Rope', system: { cost: 900, quantity: 1 } }] }, { table: {} }).json;
+  t.is('our own export comes back with the same nuyen — its gear is not taken off twice', NC.purse(back).nuyen, 1200);
+  t.eq('every focus the generator sells has a kind, a weapon focus none', ['Power Focus lvl 1', 'Spirit Focus lvl 2', 'Spell Category Focus lvl 1', 'Specific Spell Focus lvl 1', 'Expendable Spell Focus lvl 1',
+    'Spell Defense Focus lvl 1', 'Shielding Focus lvl 1', 'Centering Focus lvl 1', 'Anchoring Focus, Reusable lvl 1', 'Weapon Focus lvl 1'].map(n => NC.focusKind(n)),
+  ['power', 'spirit', 'category', 'specific', 'expendable', 'spelldefense', 'shielding', 'centering', 'anchorre', '']);
+
+  /* ── What an implant or power DOES comes across, and the spell's category ───────────────────────────────────────────── */
+  const pw = (Name, Mods, HasLevels = false, Rating = undefined) => ({ Name, Mods, HasLevels, Cost: '1', Rating });
+  const adept = await runImport({ ...face, gear: [], foci: [], powers: [pw('Imp. Reflexes Level 2', '+4RCT,+2INI'), pw('Imp. Physical Attr.(STR)*', '+1STR', true, 2)],
+    cyberware: [{ Name: 'Wired Reflexes [1]', Mods: '+2RCT,+1INI,', EssCost: 2, Cost: 55000, Grade: 'Standard' }], bioware: [{ Name: 'Muscle Augmentation [1]', Mods: '+1QCK,+1STR,', BioIndex: 0.8, Cost: 1 }],
+    spells: [{ Name: 'Fireball', Class: 'E', Type: 'P' }, { Name: 'Armor', Class: 'Z' }, { Name: 'Levitate', Class: 'T' }, { Name: 'Clout', Class: 'T', BookPage: 'sr3.197' }, { Name: 'Stunbolt', Class: 'C' }, { Name: 'Zip', Class: 'Z' }],
+    skills: [{ name: 'Unarmed Combat-SR3', type: 'Active', rating: 6, attribute: 'STR' }, { name: 'Tracks B/R', type: 'Active', rating: 2, attribute: 'INT' }],
+    edges: [{ id: 'aptitude', cost: 4, name: 'Aptitude', note: 'Sorcery' }] });
+  const got = n => adept.embedded.find(i => i.name.startsWith(n));
+  t.eq('Improved Reflexes 2 gives +4 Reaction and 2 dice, at level 2', [got('Imp. Reflexes').system.bonusRea, got('Imp. Reflexes').system.bonusInitDice, got('Imp. Reflexes').system.level], [4, 2, 2]);
+  t.eq('a levelled power keeps its per-level bonus and its level', [got('Imp. Physical').system.bonusStr, got('Imp. Physical').system.level], [1, 2]);
+  t.eq('Wired Reflexes too', [got('Wired').system.bonusRea, got('Wired').system.bonusInitDice], [2, 1]);
+  t.eq('bioware too', [got('Muscle').system.bonusQui, got('Muscle').system.bonusStr], [1, 1]);
+  t.eq('spell categories: ours, not the letter\'s', ['Fireball', 'Armor', 'Levitate', 'Stunbolt', 'Zip'].map(n => got(n).system.category), ['Elemental', 'Transformation', 'Telekinetic', 'Combat', 'Manipulation']);
+  t.is('Clout is Stun, as the pack has it', got('Clout').system.damageTrack, 'Stun');
+  t.eq('Unarmed Combat has our name and category', [got('Unarmed').name, got('Unarmed').system.category], ['Unarmed Combat', 'Combat skills']);
+  t.is('an unlisted B/R skill is Build/Repair', got('Tracks').system.category, 'Build/Repair skills');
+  const { NullsheenEdges: NE } = await import('../scripts/data/nullsheen-edges.mjs');
+  t.is('what an Edge names comes from the generator\'s `note`', NE.targetOf({ note: 'Sorcery' }), 'Sorcery');
+  const { Upkeep } = await import('../scripts/data/upkeep.mjs');
+  t.is('"Low - 1 Month" is a Low Lifestyle for Upkeep', Upkeep.fromName('Low - 1 Month')?.level, 'Low');
+  t.is('…an Ordinary Clothing is not', Upkeep.fromName('Ordinary Clothing'), null);
+
+  // Characters imported before the fix (world migration).
+  t.eq('repair: the bonuses are filled', NC.repairItem({ type: 'cyberware', name: 'X', system: { mods: '+2RCT,+1INI', bonusRea: 0, bonusInitDice: 0 } }), { 'system.bonusRea': 2, 'system.bonusInitDice': 1 });
+  t.is('repair: a GM\'s own number stays', NC.repairItem({ type: 'cyberware', name: 'X', system: { mods: '+2RCT,+1INI', bonusRea: 1 } }), null);
+  t.eq('repair: "Other" and an elemental filed under Combat', ['Armor|Other', 'Fireball|Combat'].map(x => { const [name, category] = x.split('|'); return NC.repairItem({ type: 'spell', name, system: { category } })?.['system.category']; }), ['Transformation', 'Elemental']);
+  t.is('repair: a category the import could not have written stays', NC.repairItem({ type: 'spell', name: 'Armor', system: { category: 'Health' } }), null);
+  delete globalThis.game.sr3e.NullsheenChargen;
 }

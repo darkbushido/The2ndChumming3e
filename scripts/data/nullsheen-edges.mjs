@@ -43,9 +43,9 @@ export const NullsheenEdges = {
     return kind === 'edge' ? Math.abs(n) : -Math.abs(n);
   },
 
-  /** What the entry names, if the export said (a skill for Aptitude, an Attribute for Exceptional Attribute...) — best effort. */
+  /** What the entry names (a skill for Aptitude, an Attribute for Exceptional Attribute...): the generator's own field is `note`; the rest are best effort. */
   targetOf(entry) {
-    for (const k of ['target', 'skill', 'attribute', 'subject', 'specify', 'option']) if (typeof entry?.[k] === 'string' && entry[k].trim()) return entry[k].trim();
+    for (const k of ['note', 'target', 'skill', 'attribute', 'subject', 'specify', 'option']) if (typeof entry?.[k] === 'string' && entry[k].trim()) return entry[k].trim();
     return '';
   },
 

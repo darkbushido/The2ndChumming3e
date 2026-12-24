@@ -35,7 +35,8 @@ export const KNOWLEDGE_PREFIXES = Object.freeze({
 
 /** Our spell category → the Class code the importer reads (one canonical code each). */
 export const SPELL_CLASS_CODES = Object.freeze({
-  Combat: 'C', Detection: 'D', Health: 'H', Illusion: 'I', Manipulation: 'M', Other: 'Z',
+  Combat: 'C', Detection: 'D', Health: 'H', Illusion: 'I', Elemental: 'E', Control: 'M', Telekinetic: 'T', Transformation: 'Z', Other: 'Z',
+  Manipulation: 'M',   // the importer goes by the spell's name first (SpellCategories), so ours come back as Manipulation
 });
 export const SPELL_TYPE_CODES = Object.freeze({ Physical: 'P', Mana: 'M' });
 export const SPELL_DURATION_CODES = Object.freeze({ Instant: 'I', Sustained: 'S', Permanent: 'P', Limited: 'L', Task: 'T' });
@@ -118,6 +119,7 @@ export const NullsheenExport = {
     const { log, money } = NullsheenLog.fromLedger(system?.ledger, { totalKarma: total, nuyen: Math.max(0, int(system?.nuyen)), now });
     return {
       ...money,
+      purseIsNet: true,   // `chargenCash` here is what is in the purse NOW — the importer must not take the gear off it (NullsheenChargen.purse)
       karma: int(system?.karma), karmaSpent: 0,
       karmaPool: Math.max(0, int(system?.karmaPool, 1)), karmaPoolBurned: 0,
       purchasedPowerPoints: Math.max(0, int(system?.powerPointsBought)),

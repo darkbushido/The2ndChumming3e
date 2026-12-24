@@ -27,6 +27,13 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 - ⚠ **Belted ammunition adds rounds/100 to Availability** (SR3 p.281 footnote): the AV Assault Cannon Belt (100) is 17/2wks.
 - ⚠ **Northrup Wasp Load is 72** (R3 p.184), following the later book over SR3 p.311's 68.
 
+### The character importer (Nullsheen)
+
+- ⚠ **Imported cyberware, bioware and adept powers now do something.** Their Attribute, Reaction and Initiative bonuses were left off, so an imported Wired Reflexes or Improved Reflexes gave nothing. **The migration fills them in on characters already imported** — only where every bonus is still blank — so check those characters' Reaction and Initiative after updating, and take out any bonus you had added by hand to the Attribute itself.
+- **Money**: a new character arrives with what they had left, not their whole starting money plus the gear. The GM is told what was spent, any overspend, and the SR3 p.63 rule for leftover cash. Contacts are priced by the book (two Level 1 free, SR3 p.61), whatever the generator charged.
+- **Spells** get their real category: Fireball is Elemental (it was filed under Combat, so it had no dodge or soak card), Armor is Transformation. Characters already imported are corrected.
+- **Foci, a second copy of a weapon or armour, a month of lifestyle and the skill an Aptitude names** come across; they were dropped.
+
 ### Compendium corrections (the 0.9.2 rules check)
 
 Every guide page was checked against the rulebooks; where the compendium disagreed with the printed table, it now follows the book. **The migration corrects owned copies only where they still hold the value we shipped** — anything a GM edited is left alone.
