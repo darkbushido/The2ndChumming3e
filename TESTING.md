@@ -1154,8 +1154,8 @@ Keep (the focus-held spell is not tested); 🔒 on a cast card added a third (+4
 card pre-filled **TN 7** (3 + 4, said on the card); dropping all cleared the status.
 - [ ] Cast a Sustained spell (Armor) for real → the result card offers **🔒 Sustain**; an Instant one (Manabolt) does not; the Resist Drain that follows is NOT raised by the spell just sustained.
 - [ ] Player-seat: a player sees 🔒 and 🎲 Keep enabled for their own caster, disabled on someone else's.
-- [ ] Sustaining one spell: the melee GM window shows *"… sustaining +2"*, a dodge prompt's TN includes it, and a **soak card's TN does not** change.
-- [ ] A target sustaining one spell resists a combat spell → the resist card's TN is Force **+2** (the maintainer's ruling, 2026-09-14).
+- [ ] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; the melee window; the dodge by its rule only, the soak card not yet)* Sustaining one spell: the melee GM window shows *"… sustaining +2"*, a dodge prompt's TN includes it, and a **soak card's TN does not** change.
+- [x] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; the card shows Force with a 🔒 note, the roll adds the +2)* A target sustaining one spell resists a combat spell → the resist card's TN is Force **+2** (the maintainer's ruling, 2026-09-14).
 - [ ] A decker sustaining one spell: cybercombat corner +2 whether attacking or defending; a rigger's MIJI corner and EW tests +2.
 - [ ] Sustain more than the Sorcery rating → an amber warning on the Magic tab and a notification; nothing is refused.
 
@@ -3110,7 +3110,7 @@ packs), a copy of the **DocWagon Paramedic** contact, a second character with an
 carries the normalised tokens); a second character with a known Essence; a vehicle actor; a token on the scene.
 No restart (JS only). Every dialog has a **GM adjustment** field: type +2 once and the card says "GM +2".
 
-- [ ] **Heal** / **Treat** at a target with Essence 6: after the target pick, a "target number" dialog shows
+- [ ] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; Heal at Essence 6; 5.5 and Treat not yet)* **Heal** / **Treat** at a target with Essence 6: after the target pick, a "target number" dialog shows
       "10 − Essence 6 (p.193) → TN 4"; Cast. The card's TN source reads the same. Essence 5.5 gives TN 5 (rounds up).
 - [ ] **Decrease Attribute (Body)**: TN 10 − Essence; the target's Resist Spell button rolls **Body** (the Attribute affected).
 - [ ] **Detect Life** (or any Detect): the dialog lists the Detection table rows (in sight 4 / out of sight 6 / different plane
@@ -4658,7 +4658,7 @@ One Awakened PC (a mage with Karma Pool, a Street lifestyle on 💴 Upkeep, some
 - [ ] Press it: Karma and Force change, the ledger line and GM ↺ work, nuyen is unchanged. With too little Karma it warns and the button stays usable. Another player cannot press it.
 - [ ] No successes: the card says days wasted (teacher still paid), no button.
 - [ ] Magic tab: Spell Points shows spells · foci · spirits. A bonded focus counts its bonding Karma; unticking it removes it. **+ Starting spirit** Force 4, 4 services = 12; the rows survive closing the sheet; 7 services, Force 7 or a 7th spirit warn. A Conjurer sees the panel too. *bought* shows 25,000¥ each.
-- [ ] Cast a Permanent spell (not Heal through the Healing window) at a target: instead of the Resist button, **⏳ Set aside successes**. Pick 2 of 4: the card says permanent after base ÷ 2 turns and the Resist button carries 2. Cancel leaves the button usable. With a Spell Defense mage in the scene, the button comes after the defense card.
+- [ ] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; with Heal cast from the sheet, 1 set aside, Cancel; Spell Defense not yet)* Cast a Permanent spell (not Heal through the Healing window) at a target: instead of the Resist button, **⏳ Set aside successes**. Pick 2 of 4: the card says permanent after base ÷ 2 turns and the Resist button carries 2. Cancel leaves the button usable. With a Spell Defense mage in the scene, the button comes after the defense card.
 
 ## 146. 🔎 Extended Sense and non-damaging spell results (TODO 383/384 — MitS p.140, SR3 p.183; needs a FULL Foundry restart: `extendedSense`, `senseLOS` are new)
 Mage (Magic 6) with *Detect Life* and *Influence*; one unwilling target with Willpower 6.
@@ -5003,11 +5003,11 @@ Four tokens on the scene: **Mage** (casts Invisibility on **Sam**), **Sam**; vie
 - [ ] As the **Dual Natured** viewer (astral vision): Sam shows as an aura under **both** spells (the aura is still visible, p.195). A drone or vehicle under Improved Invisibility has no aura, so astral sight does not show it.
 - [ ] As the **Ultrasound** viewer (within 50 m): Sam shows under **both** spells (M&M p.18 — the spell fools sight, ultrasound builds the picture from sound).
 - [ ] As the **Thermosense** viewer: Sam shows within **10 m** under both spells (M&M p.79 — not vision) and not beyond; the token config lists a *Thermosense (SR3)* detection mode with range 10 that you can edit.
-- [ ] Attack Sam from the **Troll** with a ranged weapon: the GM's TN window has a **Blind fire** row, **ticked**, **+8**, tagged "invisible target", its note naming Sam and the spell. Untick it: the TN drops by 8 (the GM can always override).
-- [ ] Attack Sam from the **drone's** or the **Cybereyes** samurai's gun under plain Invisibility: Blind fire is **not** ticked (note: technological sight sees through it). Under Improved: ticked, +8.
-- [ ] Attack Sam as the **Ultrasound** viewer: the row is ticked at **+4** (halved), and the TN field moves by 4, not 8. Same with a weapon carrying an **Ultrasound Sight** mod. As the Dual Natured viewer: not ticked. As the Thermosense viewer alone: +8.
-- [ ] Attack someone who is **not** invisible: the Blind fire row is present but unticked at +8; casting a spell at Sam shows no pre-tick.
-- [ ] **Melee:** with Sam invisible, a melee attack from the **Troll** opens the melee window with a **Blind fire** group: the attacker's figure is **4** (half of +8, p.123), the defender's 0; the TNs move with the typed figures. From the **Ultrasound** viewer the figure is **2**. Not filled for a Cybereyes/drone fighter under plain Invisibility, nor for a Dual Natured one. If Sam attacks the Troll, Sam's own figure is 0 and the Troll's is 4. Change either number: the TN follows.
+- [x] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`)* Attack Sam from the **Troll** with a ranged weapon: the GM's TN window has a **Blind fire** row, **ticked**, **+8**, tagged "invisible target", its note naming Sam and the spell. Untick it: the TN drops by 8 (the GM can always override).
+- [x] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; cybereyes)* Attack Sam from the **drone's** or the **Cybereyes** samurai's gun under plain Invisibility: Blind fire is **not** ticked (note: technological sight sees through it). Under Improved: ticked, +8.
+- [ ] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; Eyes, Ultrasound and astral sight; the sight mod and Thermosense not yet)* Attack Sam as the **Ultrasound** viewer: the row is ticked at **+4** (halved), and the TN field moves by 4, not 8. Same with a weapon carrying an **Ultrasound Sight** mod. As the Dual Natured viewer: not ticked. As the Thermosense viewer alone: +8.
+- [ ] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; the shot; the spell not yet)* Attack someone who is **not** invisible: the Blind fire row is present but unticked at +8; casting a spell at Sam shows no pre-tick.
+- [ ] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; the Troll both ways; ultrasound, cybereyes and astral not yet)* **Melee:** with Sam invisible, a melee attack from the **Troll** opens the melee window with a **Blind fire** group: the attacker's figure is **4** (half of +8, p.123), the defender's 0; the TNs move with the typed figures. From the **Ultrasound** viewer the figure is **2**. Not filled for a Cybereyes/drone fighter under plain Invisibility, nor for a Dual Natured one. If Sam attacks the Troll, Sam's own figure is 0 and the Troll's is 4. Change either number: the TN follows.
 - [ ] **Silence:** sustain **Silence** (the SR3 physical spell) on Sam: Sam gets the *Silenced* and *Silenced (physical spell)* statuses. The **Ultrasound** viewer with *Eyes, Ultrasound*, and the one with worn *Ultrasound Goggles*, both **lose** Sam. Drop it: both statuses clear and Sam shows again. Repeat with **Mana Silence** (a spell you add by name): only *Silenced* appears; the Eyes, Ultrasound viewer loses Sam, the goggles viewer **still sees** Sam. Under Silence + Invisibility, an attack from the Eyes, Ultrasound viewer is +8 Blind Fire (no ultrasound), while the goggles viewer under mana Silence is +4.
 
 ## 180. 🐛 Insect spirits, complete (TODO 312 — MitS pp.127-137; **full Foundry restart**: character/NPC gained `system.insectPotency`; reload all clients)

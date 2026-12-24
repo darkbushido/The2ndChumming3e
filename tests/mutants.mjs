@@ -11949,5 +11949,10 @@ MUTANTS.push(
     was: 'a magician adept had 0 starting Spell Points instead of 6 per level of Magical Power (MitS p.22)',
     impl: magicType => ({ 'Full Magician': 25, Adept: 0, '': 0 }[magicType] ?? 35),
   },
+  {
+    id: 'spell-resist-card-hides-sustaining', suite: 'magical-power',
+    was: 'the Resist Spell card showed plain Force to a target sustaining a spell; the +2 came only at the roll, unsaid (SR3 p.178)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: '${SR3EActor.standingNote(this)} — added when you roll (p.178)', from: '' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

@@ -111,6 +111,9 @@ export async function run(t) {
   t.ok('the tab asks the rule', tabSrc.includes("${MagicalPower.showsSkills(magicType, actor.items) ? `"));
   t.ok('the over-limit line names the limit in force', tabSrc.includes('Sustaining more spells than ${A.sustainLimitSaid(actor)}'));
 
+  const resist = readSource('scripts/documents/SR3EActor.js').split('async _postSpellSoakCard(')[1].split('static async handleSpellResistRoll')[0];
+  t.ok('the Resist Spell card says the sustaining +2 is added at the roll, so nobody adds it twice (SR3 p.178)', /standingNote\(this\)\} — added when you roll/.test(resist));
+
   /* ── Source-level: the wiring ── */
   const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');
   const ui = read('../scripts/SR3EInitiation.js');

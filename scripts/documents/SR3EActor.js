@@ -13012,6 +13012,7 @@ _prepareCharacter(sys, attr) {
               <input type="number" class="sr-soak-tn" value="${tn}" min="2" max="30" style="width:55px"/>
             </label>
           </div>
+          ${SR3EActor.standingTN(this) ? `<div class="sr-roll-meta" style="font-size:11px">🔒 ${SR3EActor.standingNote(this)} — added when you roll (p.178)</div>` : ''}
           <div class="sr-soak-action">
             <button class="sr-spell-resist-roll-btn" data-payload='${resistPayload}'>
               🎲 ${this.name}: Roll to Resist
