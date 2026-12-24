@@ -90,6 +90,15 @@ export async function run(t) {
   const c = character({}, 4); c.prepareDerivedData();
   t.is('no geasa: unchanged', c.system.attributes.magic.value, 4);
 
+  /* ── A grade's Magic is on top of what Essence allows (MitS p.58; SR3 p.160) ── */
+  const magicOf = (base, essence, initiateGrade) => { const x = character({ initiateGrade }, base); x.system.attributes.essence = { base: essence, value: essence }; x.prepareDerivedData(); return x.system.attributes.magic.value; };
+  t.is('Bandi: Magic 8 at grade 2 is 8, not capped at Essence 6', Initiation.magicFromEssence(8, 6, 2), 8);
+  t.is('a grade-0 magician is still capped by Essence (4.5 → 4)', Initiation.magicFromEssence(6, 4.5, 0), 4);
+  t.is('an initiate loses the point Essence costs, and keeps the grades', Initiation.magicFromEssence(8, 5.8, 2), 7);
+  t.is('a grade adds nothing to a Magic typed lower', Initiation.magicFromEssence(5, 6, 2), 5);
+  t.is('derived: Magic 7 at grade 1 is 7', magicOf(7, 6, 1), 7);
+  t.is('derived: Magic 6 without a grade is 6', magicOf(6, 6, 0), 6);
+
   /* ── Source-level: the wiring ──────────────────────────────────────────────── */
   const actorSrc = readFileSync(new URL('../scripts/documents/SR3EActor.js', import.meta.url), 'utf8');
   t.ok('rollPool adds the broken-geas TN for spell, conjuring and Magical Skill rolls',

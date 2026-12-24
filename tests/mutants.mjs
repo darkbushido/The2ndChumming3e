@@ -8883,6 +8883,16 @@ export const MUTANTS = [
     impl: () => [],
   },
   {
+    id: 'initiate-magic-capped-at-essence', suite: 'initiation', module: '../scripts/data/initiation.mjs', klass: 'Initiation', method: 'magicFromEssence',
+    was: 'an initiate\'s Magic was capped at Essence, so it never rose past 6 and an adept got no Power Point (MitS p.58; found in play 2026-12-23)',
+    impl: (base, effective) => Math.min(Math.trunc(base), Math.floor(effective)),
+  },
+  {
+    id: 'intercept-ignores-held-weapon', suite: 'ready-weapon', module: '../scripts/data/ready-weapon.mjs', klass: 'ReadyWeapon', method: 'interceptWeapon',
+    was: 'an Interception used only the equipped weapon, so a knife in hand was passed over for a spur or bare hands (SR3 p.108; found in play 2026-12-23)',
+    impl: (items, id) => (items ?? []).find(i => id && i.id === id) ?? null,
+  },
+  {
     id: 'quest-tn-no-floor', suite: 'initiation', module: '../scripts/data/initiation.mjs', klass: 'Initiation', method: 'questTN',
     was: 'an astral quest for a technique had no minimum target number of 2; MitS p.70',
     impl: (known, mod = 0) => Math.max(0, Math.trunc(Number(known) || 0) + Math.trunc(Number(mod) || 0)),

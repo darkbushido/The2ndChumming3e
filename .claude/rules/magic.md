@@ -347,6 +347,8 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
 (the Magic-tab block, the ✦ Initiate and ⬇ Lose-a-point dialogs). Fields on character and NPC: `geasa`, `metamagic`,
 `initiationLog`, `signatureFailures` (beside `initiateGrade`). `tests/initiation.test.mjs`, ten mutants.
 - ⚠ **Cost** = (5 + new grade) × 3 / 2.5 / 2 / 1.5, **rounded down** (MitS p.58); an ordeal is −0.5 on the multiplier.
+- ⚠ **Essence caps Magic at floor(Essence − bio/2) + the initiate grade** (`Initiation.magicFromEssence`; SR3 p.160, MitS p.58):
+  each grade's point sits on top, so an initiate's Magic passes 6 and an adept's Power Points follow it.
 - ⚠ **Geasa model**: `magic.base` is what is left after losses; while **every** geas is kept, effective Magic
   (`magic.value`) is base + one per geas (`Geasa.magicBonus`, in `prepareDerivedData`). A broken geas (the player's tick)
   drops the bonus and adds **+1 TN per geas** to Magical Skill Tests — `rollPool` reads `Geasa.skillTN` for spell,

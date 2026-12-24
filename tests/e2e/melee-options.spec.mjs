@@ -152,6 +152,22 @@ test.describe('melee declarations', () => {
     expect(c.text).toContain('🛑');
     expect(await ledger(page), 'free').toEqual([]);
     await expect.poll(() => player3.page.evaluate(n => game.actors.getName(n).system.fullDefense, DEF), { timeout: 15_000 }).toBe(true);
+    expect(c.text, 'nothing in hand').toContain('Unarmed Combat');
+  });
+
+  test('Interception with a knife in hand uses the knife (SR3 p.108)', async ({ player2, player3 }) => {
+    const page = player2.page;
+    await hold(page, ['Knife']);
+    await press(page, 'interceptPasser');
+    await selectTarget(page, DEF);
+    const fd = titled(page, /Interception — Full Defense/i);
+    await fd.waitFor({ state: 'visible', timeout: 20_000 });
+    await fd.locator('button[data-action="no"]').click();
+    const c = await card(page);
+    expect(c.atkTN).toBe(4);
+    expect(c.text).toContain('Knife');
+    expect(await ledger(page), 'free').toEqual([]);
+    expect(await player3.page.evaluate(n => game.actors.getName(n).system.fullDefense, DEF), 'No leaves them as they are').toBe(false);
   });
 
   test('Sprint from the sheet: one Complex Action; untrained is Body at +4 (SR3 p.108)', async ({ player2 }) => {

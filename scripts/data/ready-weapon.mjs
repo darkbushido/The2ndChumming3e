@@ -40,6 +40,17 @@ export const ReadyWeapon = {
     return item?.system?.ready !== false;
   },
 
+  /**
+   * The weapon an Interception is made with (SR3 p.108): one that is READY. The equipped one if it is in hand, else any
+   * held melee weapon — not only the slot that says what defends. Null when nothing is held (body weapons, bare hands).
+   */
+  interceptWeapon(items, equippedId) {
+    const held = (items ?? []).filter(i => i.type === 'melee' && !ReadyWeapon.isBodyWeapon(i) && ReadyWeapon.isReady(i));
+    // An equipped cyber-weapon is the player's own choice, and always ready.
+    const own = (items ?? []).find(i => i.type === 'melee' && equippedId && i.id === equippedId && ReadyWeapon.isReady(i));
+    return own ?? held[0] ?? null;
+  },
+
   /** Concealability as a number — the leading figure of a cell like "5" or "4/6"; 0 if none. */
   concealability(sys) {
     const m = /\d+/.exec(String(sys?.concealability ?? ''));

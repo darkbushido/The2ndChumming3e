@@ -48,6 +48,8 @@ import { ItemMods } from '../data/item-mods.mjs';
 import { Misfire } from '../data/misfire.mjs';
 import { InitiateAstral } from '../data/initiate-astral.mjs';
 import { Geasa } from '../data/geasa.mjs';
+import { Initiation } from '../data/initiation.mjs';
+import { ReadyWeapon } from '../data/ready-weapon.mjs';
 import { AdeptGeasa } from '../data/adept-geasa.mjs';
 import { MagicalPower } from '../data/magical-power.mjs';
 import { Foci } from '../data/foci.mjs';
@@ -2751,12 +2753,14 @@ _prepareCharacter(sys, attr) {
   const bioIndexCapacity = Math.round(((attr.essence?.value ?? 6) + 3) * 100) / 100;
   const bioIndexOver     = totalBioIndex > bioIndexCapacity;
 
-  // Magic — capped by effective magic (Essence − bioIndex÷2), then add adept force
+  // Magic — capped by effective magic (Essence − bioIndex÷2, plus a point per initiate grade, MitS p.58), then adept force
   const magicBase     = attr.magic?.base ?? 0;
   const essenceVal    = attr.essence?.value ?? 6;
-  const effectiveMagic = Math.max(0, essenceVal - (totalBioIndex / 2));
+  const essenceMagic  = Math.max(0, essenceVal - (totalBioIndex / 2));
+  const magicGrades   = Math.max(0, sys.initiateGrade ?? 0);
+  const effectiveMagic = essenceMagic + magicGrades;
   if (attr.magic && magicBase > 0) {
-    attr.magic.value = Math.min(magicBase, Math.floor(effectiveMagic))
+    attr.magic.value = Initiation.magicFromEssence(magicBase, essenceMagic, magicGrades)
       + adeptBonus.mag
       + Geasa.magicBonus(this.system.geasa, magicBase)    // kept geasa put the lost points back — MitS p.33 (TODO 228)
       + AdeptGeasa.magicBonus(this.system.powerGeasa, magicBase);   // an adept's, on powers (TODO 380)
@@ -6332,7 +6336,8 @@ _prepareCharacter(sys, attr) {
   static async intercept(actor) {
     if (!actor) return;
     const SR3EItem = game.sr3e.SR3EItem;
-    const weapon = SR3EItem._getEquippedMelee(actor) ?? SR3EItem._unarmedWeapon(actor);
+    const weapon = ReadyWeapon.interceptWeapon([...actor.items], actor.system.equippedMelee)
+      ?? SR3EItem._getEquippedMelee(actor) ?? SR3EItem._unarmedWeapon(actor);
     await SR3EItem.rollMeleeAttack(actor, weapon, { intercept: true });
   }
 

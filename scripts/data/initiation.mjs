@@ -40,6 +40,14 @@ export const Initiation = {
    */
   powerPointsForgone(kind, option) { return kind === 'magicianAdept' && option === 'technique' ? 1 : 0; },
 
+  /**
+   * Magic as Essence leaves it. Essence caps the Magic a character was BORN with (SR3 p.160); each grade's point is on
+   * top and "can increase above 6 in this manner" (MitS p.58) — so the cap rises by the grade.
+   */
+  magicFromEssence(base, effective, grade = 0) {
+    return Math.min(int(base), Math.floor(Math.max(0, Number(effective) || 0)) + Math.max(0, int(grade)));
+  },
+
   /** Base cost: 5 + the grade sought (p.58). */
   baseCost(newGrade) { return 5 + Math.max(1, int(newGrade)); },
 

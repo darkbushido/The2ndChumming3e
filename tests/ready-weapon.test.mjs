@@ -18,6 +18,15 @@ export async function run(t) {
     && RW.isReady({ type: 'melee', system: { ready: false, category: 'CYB' } }));
   t.ok('non-weapons are not gated', RW.isReady({ type: 'gear', system: { ready: false } }));
 
+  /* ── The weapon an Interception uses · SR3 p.108 ── */
+  const blade = (id, ready, category = 'EDG') => ({ id, type: 'melee', system: { ready, category } });
+  const spur = blade('spur', true, 'CYB');
+  t.is('a knife in hand is used though it is not the equipped one', RW.interceptWeapon([spur, blade('knife', true)], '')?.id, 'knife');
+  t.is('…the equipped one comes first', RW.interceptWeapon([blade('knife', true), blade('axe', true)], 'axe')?.id, 'axe');
+  t.is('…an equipped spur is the player\'s choice', RW.interceptWeapon([blade('knife', true), spur], 'spur')?.id, 'spur');
+  t.is('…a knife put away is not', RW.interceptWeapon([spur, blade('knife', false)], ''), null);
+  t.ok('…and the flow asks it', /ReadyWeapon\.interceptWeapon\(\[\.\.\.actor\.items\], actor\.system\.equippedMelee\)/.test(read('scripts/documents/SR3EActor.js')));
+
   /* ── Nothing arrives in hand · TODO 135/136 ───────────────────────────────── */
   const grenade = { type: 'thrown', system: { ready: true, category: 'Gren' } };
   t.ok('a grenade created on a character starts put away', RW.putAwayOnCreate(grenade, 'character'));
