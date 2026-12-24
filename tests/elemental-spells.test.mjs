@@ -178,6 +178,7 @@ export async function run(t) {
   t.ok('…and the card says so', /tnSource \+= `; GM/.test(cast));
   t.ok('a failed cast says where its TN came from, as a successful one does',
     /0 successes vs TN \$\{tn\}\$\{tnWhy\}/.test(readSource('scripts/documents/SR3EActor.js')));
+  t.ok('a failed cast says what raised its Drain too', /no effect\$\{drainWhy\.length/.test(readSource('scripts/documents/SR3EActor.js')));
   t.ok('a GM cancel stops the cast', /if \(negotiation === null\) \{[\s\S]{0,400}return null;/.test(cast));
 
   const query = read('scripts/SR3EQuery.js');

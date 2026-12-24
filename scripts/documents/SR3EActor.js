@@ -4170,8 +4170,11 @@ _prepareCharacter(sys, attr) {
 
         // Where the TN came from — said on a failed cast too, where the caster most wants to know.
         const tnWhy = sc.tnSource ? ` <span style="color:var(--sr-muted)">(${sc.tnSource})</span>` : '';
+        // What changes the Drain is owed on a failed cast as well (SR3 p.183), so both cards say it.
+        const amber = n => `<span style="color:var(--sr-amber);font-size:11px">${n}</span><br>`;
+        const drainWhy = [sc.limitDrainNote, sc.senseNote, sc.multiDrain ? `Several spells: Drain TN +${sc.multiDrain} (p.181)` : ''].filter(Boolean);
         if (bestHits === 0) {
-          stagingHtml = `<div class="sr-staging-result">0 successes vs TN ${tn}${tnWhy} — spell fails (targets resist automatically), no effect</div>`;
+          stagingHtml = `<div class="sr-staging-result">0 successes vs TN ${tn}${tnWhy} — spell fails (targets resist automatically), no effect${drainWhy.length ? `<br>${drainWhy.map(amber).join('')}` : ''}</div>`;
         } else {
           // SR3 opposed test: caster's successes are carried to each target's resistance
           // roll (Willpower/Body vs Force). Net successes there stage the base damage — no
@@ -4187,7 +4190,7 @@ _prepareCharacter(sys, attr) {
           stagingHtml = `
             <div class="sr-staging-result">
               🔮 ${sc.spellName ?? 'Spell'}${sc.noDamage ? '' : ` (${sc.rawDamage})`} cast — <strong>${successes} success${successes !== 1 ? 'es' : ''}</strong> vs TN ${tn}${tnWhy}<br>
-              ${[sc.limitDrainNote, sc.senseNote, ...(sc.areaNotes ?? []), ...(sc.limitWarnings ?? []), sc.multiDrain ? `Several spells: Drain TN +${sc.multiDrain} (p.181)` : ''].filter(Boolean).map(n => `<span style="color:var(--sr-amber);font-size:11px">${n}</span><br>`).join('')}
+              ${[...drainWhy, ...(sc.areaNotes ?? []), ...(sc.limitWarnings ?? [])].filter(Boolean).map(amber).join('')}
               ${sc.isDetection
                 ? `The sense of <strong>${sc.subjectName}</strong> reaches <strong>${sc.senseRange} m</strong> (p.191). Each target
                    not voluntarily detected resists with Willpower; the net successes set the result (p.192).
@@ -13058,6 +13061,7 @@ _prepareCharacter(sys, attr) {
         rawDamage:       payload.rawDamage,
         detection:       payload.detection,
         noDamage:        payload.noDamage,
+        spellName:       payload.spellName,
         category:        payload.category,
         bookPage:        payload.bookPage,
       },

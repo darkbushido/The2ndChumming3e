@@ -54,6 +54,6 @@ export async function run(t) {
   const actor = read('scripts/documents/SR3EActor.js');
   t.ok('the cast flags a spell that stages no damage', /noDamage: +!\(SpellResult\.isDamaging/.test(item));
   t.ok('the resist result states it before the wound button', /\} else if \(rc\.noDamage\) \{[\s\S]{0,300}SpellResult\.html/.test(actor));
-  t.ok('the flag reaches the roll', /noDamage: +payload\.noDamage,\s*category: +payload\.category,\s*bookPage: +payload\.bookPage,\s*\},\s*skipWoundMod/.test(actor));
+  t.ok('the flag and the name reach the roll', /noDamage: +payload\.noDamage,\s*spellName: +payload\.spellName,\s*category: +payload\.category,\s*bookPage: +payload\.bookPage,\s*\},\s*skipWoundMod/.test(actor));
   t.ok('a willing target is checked too', /_unresistedLine\(sc, tActor, attackSuccesses, `🤝/.test(actor));
 }

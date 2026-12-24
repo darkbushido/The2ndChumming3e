@@ -3180,7 +3180,7 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 
 **Prerequisites:** an Awakened patient with Magic 1 (set the base by hand), a Deadly physical wound, a medic. Open 🩹 Healing, the Deadly-wound Magic loss step.
 
-- [ ] The Magic loss card rolls 2D6 and, on a total of **2**, reports a point lost even at Magic 1; a total above Magic is "no loss"; a total at or below Magic loses one.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* The Magic loss card rolls 2D6 and, on a total of **2**, reports a point lost even at Magic 1; a total above Magic is "no loss"; a total at or below Magic loses one.
       (To force a 2, stub `game.sr3e.SR3EHealing._d` to return `{ total: 2 }`; with Magic 1, a 3 must be "no loss".)
 
 ## 60. Adept powers above Magic (rules check 0.7.0, SR3 p.168)
@@ -4664,11 +4664,11 @@ One Awakened PC (a mage with Karma Pool, a Street lifestyle on 💴 Upkeep, some
 
 ## 146. 🔎 Extended Sense and non-damaging spell results (TODO 383/384 — MitS p.140, SR3 p.183; needs a FULL Foundry restart: `extendedSense`, `senseLOS` are new)
 Mage (Magic 6) with *Detect Life* and *Influence*; one unwilling target with Willpower 6.
-- [ ] *Detect Life*'s sheet shows **Extended Sense** and **line of sight** ticks; *Manabolt*'s shows neither; *Mindlink* (LOS) only the first; *Combat Sense* only the second.
-- [ ] Tick both and cast at Force 4: the cast window says × 10, the range is 240 m, the result card says **Extended Sense + line of sight: Drain Level +2, +1(D)**… for a printed (L) code it reads **(S)**, and Resist Drain shows that level. A line-of-sight cast opens the GM's cover window when rolled openly.
-- [ ] Secret cast: the GM's window says 240 m; the caster card shows the Drain note.
-- [ ] Cast *Influence* and have the target **Resist Spell** with net 3 or more: the card says it takes effect, shows **Threshold 3 (half Willpower)** and the spell's own line — **no wound button**. With net 1 or 2 it says it **fails**; with none, **no effect**.
-- [ ] A willing subject of *Influence* gets the same Threshold line. *Manabolt* still ends in **Assign Damage**.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* *Detect Life*'s sheet shows **Extended Sense** and **line of sight** ticks; *Manabolt*'s shows neither; *Mindlink* (LOS) only the first; *Combat Sense* only the second.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; the printed (L) code)* Tick both and cast at Force 4: the cast window says × 10, the range is 240 m, the result card says **Extended Sense + line of sight: Drain Level +2, +1(D)**… for a printed (L) code it reads **(S)**, and Resist Drain shows that level. A line-of-sight cast opens the GM's cover window when rolled openly.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Secret cast: the GM's window says 240 m; the caster card shows the Drain note.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; a permanent spell, so its successes on time are asked first; the spell's name and line were missing until this day)* Cast *Influence* and have the target **Resist Spell** with net 3 or more: the card says it takes effect, shows **Threshold 3 (half Willpower)** and the spell's own line — **no wound button**. With net 1 or 2 it says it **fails**; with none, **no effect**.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* A willing subject of *Influence* gets the same Threshold line. *Manabolt* still ends in **Assign Damage**.
 
 ## 147. 💻 Orthodox cybercombat: Damage Resistance, no evasion (TODO 388 — SR3 pp.221-227; Orthodox world; player + GM)
 Setup: an Orthodox host (Green, Security Value 6), a logged-on decker with **Bod 5**, **Armor** utility 3 and **Attack (Serious)** 6 loaded, and a deployed **Killer** IC (Rating 6).
@@ -4802,21 +4802,21 @@ Setup: a mage with Fling and Clout; a car with Body 3 Armor 2, and a second with
 
 ## 160. 🛡 A mana spell against a ward (TODO 408 — SR3 p.176; reload all clients)
 Setup: a mage casts a ward (Force 5) and places it; a second mage with Manabolt and Stunbolt (mana) and Powerbolt (physical). The focus half of the TODO is not built (see the leftover filed in TODO.md) — don't test it.
-- [ ] Manabolt at the ward token: after the cast, the card offers **Resists with Force 5 (SR3 p.176)** — never a Resist Spell button on an attribute.
-- [ ] Click it (the ward's owner or the GM): the roll is the ward's Force dice against the **spell's Force**, and the card reads Light/Moderate/Serious → "Force −1 … recovers in one Combat Turn", with an Assign button that takes 1 box (Force 5 → 4).
-- [ ] A Deadly result: "destroyed", the Assign button takes the whole remaining Force, and the "destroyed" card follows.
-- [ ] Every damage resisted away: "holds — no damage gets through".
-- [ ] The ward's creator, from the far side of the map, adds Spell Defense dice first: the successes drop before the Resist button is offered.
-- [ ] Clear the ward's Damage by hand after a Combat Turn with no further hits — Force comes back.
-- [ ] Powerbolt (physical) at the ward is unchanged.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Manabolt at the ward token: after the cast, the card offers **Resists with Force 5 (SR3 p.176)** — never a Resist Spell button on an attribute.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; the owner, with Serious; not Light or Moderate)* Click it (the ward's owner or the GM): the roll is the ward's Force dice against the **spell's Force**, and the card reads Light/Moderate/Serious → "Force −1 … recovers in one Combat Turn", with an Assign button that takes 1 box (Force 5 → 4).
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* A Deadly result: "destroyed", the Assign button takes the whole remaining Force, and the "destroyed" card follows.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Every damage resisted away: "holds — no damage gets through".
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* The ward's creator, from the far side of the map, adds Spell Defense dice first: the successes drop before the Resist button is offered.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Clear the ward's Damage by hand after a Combat Turn with no further hits — Force comes back.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; only that the Force button is not offered)* Powerbolt (physical) at the ward is unchanged.
 
 ## 161. 🎲 Magic Loss checks, offered and never rolled for you (TODO 236 — SR3 pp.160, 163, 176; MitS p.30; reload all clients)
 Setup: an Awakened player character (Magic 4) and a monthly-Body drug that reaches Body 1; a spirit to banish.
-- [ ] Banish a spirit and lose by enough that effective Magic reaches 0: the card shows the text and a **🎲 Magic Loss check — disrupted in astral combat (SR3 p.176)** button. Only that player (or the GM) can click it; it rolls 2D6 against Magic and a 2 always loses a point; a loss opens the Lose-a-Magic-point dialog.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; the result card from given hits, not a rolled contest)* Banish a spirit and lose by enough that effective Magic reaches 0: the card shows the text and a **🎲 Magic Loss check — disrupted in astral combat (SR3 p.176)** button. Only that player (or the GM) can click it; it rolls 2D6 against Magic and a 2 always loses a point; a loss opens the Lose-a-Magic-point dialog.
 - [ ] Drug monthly test failed with Body already 1: the card offers **drug abuse (SR3 p.160; M&M p.109)**, only for an Awakened actor.
-- [ ] Magic tab → 🎲 Magic Loss check…: pick *straying from the totem's path*, *drug abuse*, *stimpatch overuse* or *astral disruption* — a card is posted with the note and the button; nothing is rolled by the dialog.
-- [ ] The same card posted for a Magic 0 actor is refused with "no Magic to lose".
-- [ ] Clicking the button twice (or on the second client) rolls once.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; the dialog opened from code, not its button)* Magic tab → 🎲 Magic Loss check…: pick *straying from the totem's path*, *drug abuse*, *stimpatch overuse* or *astral disruption* — a card is posted with the note and the button; nothing is rolled by the dialog.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* The same card posted for a Magic 0 actor is refused with "no Magic to lose".
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; twice on one client, not on a second)* Clicking the button twice (or on the second client) rolls once.
 
 ## 162. 🔮 Foci in Spell Defense, Dispelling, banishing; the MitS foci; focus addiction (TODO 419 — SR3 p.190; MitS pp.44-46; **full Foundry restart** — the gear data model gained fields and three focus kinds; reload all clients)
 Setup: a mage with Intelligence 4 and a Spell Pool; give them on the Magic tab (+ Add a focus) a **Spell Category Focus (Combat) 3**, a **Power Focus 2**, a **Specific Spell Focus (Fireball) 4**, a **Spirit Focus (water elemental) 3**, a **Spell Defense Focus 4**, a **Shielding Focus 2** and a **Centering Focus 3** — bond each (Bonded tick) and activate the ones under test. A second mage casts Fireball at the first.
@@ -4855,10 +4855,10 @@ Setup: an Awakened projector (Magic 4) in astral mode and a second astral being 
 
 ## 165. 🚗 A spell at someone inside a vehicle (TODO 417 — SR3 pp.149-150; reload all clients)
 Setup: a mage with a Powerbolt (physical), a Manabolt (mana), a Fireball (area) and an Ignite-type elemental manipulation; a car (Body 3, Armor 2) with a driver and a passenger aboard (Vehicle sheet → driver / passengers); a van whose driver is a **jacked-in** rigger (control mode VCR).
-- [ ] Powerbolt at the passenger: a window asks about the line of sight, naming the car. *A clear line of sight* casts as normal; *A limited one (+4 Partial Cover)* adds **+4** to the cast TN (the card's source reads "partial cover through the windows +4", and the GM's TN window starts from the raised number); *No — the vehicle hides them* warns "the spell will not work without a direct line of sight (SR3 p.150)" and **still casts**. Cancel stops the cast.
-- [ ] Manabolt at the jacked-in rigger, choosing "No": the warning adds "a mana spell has no effect on a jacked-in rigger the caster cannot see". Choosing "A clear line" casts normally.
-- [ ] An element-based manipulation at the passenger asks nothing (p.150 exempts it). A target not aboard any vehicle asks nothing. A drone's controller (not aboard) asks nothing.
-- [ ] Fireball over the car: the GM's TN window and the cast card both carry "Aboard … (Body 3, Armor 2): the higher of the two — 3 — comes off the Power … half their Combat Pool … Whether a spell gets the same is the GM's call — nothing is applied (SR3 p.149)". Over the van, the note adds the +3 Damage Resistance and no-dodge line for the jacked-in rigger. An empty car states no cover. Nothing changes any TN or damage by itself.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Powerbolt at the passenger: a window asks about the line of sight, naming the car. *A clear line of sight* casts as normal; *A limited one (+4 Partial Cover)* adds **+4** to the cast TN (the card's source reads "partial cover through the windows +4", and the GM's TN window starts from the raised number); *No — the vehicle hides them* warns "the spell will not work without a direct line of sight (SR3 p.150)" and **still casts**. Cancel stops the cast.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Manabolt at the jacked-in rigger, choosing "No": the warning adds "a mana spell has no effect on a jacked-in rigger the caster cannot see". Choosing "A clear line" casts normally.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* An element-based manipulation at the passenger asks nothing (p.150 exempts it). A target not aboard any vehicle asks nothing. A drone's controller (not aboard) asks nothing.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; a goon aboard and in the area was hit twice, now once)* Fireball over the car: the GM's TN window and the cast card both carry "Aboard … (Body 3, Armor 2): the higher of the two — 3 — comes off the Power … half their Combat Pool … Whether a spell gets the same is the GM's call — nothing is applied (SR3 p.149)". Over the van, the note adds the +3 Damage Resistance and no-dodge line for the jacked-in rigger. An empty car states no cover. Nothing changes any TN or damage by itself.
 
 ## 166. 🕯 Ritual sorcery: Spell Resistance and Effect, an elemental's aid, a broken ritual, a held spell (TODO 420 — MitS pp.36-38, SR3 p.187; reload all clients)
 Setup: a mage leader with a Powerbolt (Combat) and a second member; a third actor as the target; the mage's fire elemental bound with its Aid Sorcery recorded on the leader (Services → Aid Sorcery).

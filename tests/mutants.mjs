@@ -12035,5 +12035,26 @@ MUTANTS.push(
     was: 'The other vehicle in a collision soaked with 4 dice whatever its Body, and could be the striking vehicle itself (found 2026-12-24)',
     source: { file: 'scripts/SR3ECollision.js', to: "refreshAboard(); refreshOther(); refreshKind();", from: 'refreshAboard(); refreshKind();' },
   },
+  {
+    id: 'area-spell-goon-aboard-twice', suite: 'spell-gaps',
+    was: 'An unlinked goon aboard a car and standing in the area was a target twice (found 2026-12-24)',
+    module: '../scripts/data/vehicle-spell.mjs', klass: 'VehicleSpell', method: 'areaTargets',
+    impl: function (caught, { spellType, refOf, find }) {
+      if (!this.affects(spellType)) return { targets: caught.filter(a => a.type !== 'vehicle'), unaffected: caught.filter(a => a.type === 'vehicle'), aboard: [] };
+      const seen = new Set(caught.map(refOf)), aboard = [];
+      for (const v of caught.filter(a => a.type === 'vehicle')) for (const ref of this.occupants(v.system)) { const a = find(ref); if (a && !seen.has(refOf(a))) { seen.add(refOf(a)); aboard.push(a); } }
+      return { targets: [...caught, ...aboard], unaffected: [], aboard };
+    },
+  },
+  {
+    id: 'failed-cast-hides-its-drain', suite: 'elemental-spells',
+    was: 'A cast with no successes never said its limit or Extended Sense raised the Drain it still owes (found 2026-12-24)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "no effect${drainWhy.length ? `<br>${drainWhy.map(amber).join('')}` : ''}", from: 'no effect' },
+  },
+  {
+    id: 'resisted-spell-loses-its-name', suite: 'spell-result',
+    was: 'A resisted spell with no damage lost its name on the roll, so a Body Threshold and the spell text were never stated (found 2026-12-24)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "        noDamage:        payload.noDamage,\n        spellName:       payload.spellName,", from: "        noDamage:        payload.noDamage," },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

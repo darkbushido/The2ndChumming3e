@@ -79,7 +79,7 @@ export const VehicleSpell = {
   /**
    * An area spell's targets (p.150). `caught` are the actors in the area, vehicles included. A mana spell drops the
    * vehicles (and reaches nobody through them); a physical one adds everyone aboard. `refOf` / `find` are
-   * `actorRef` / `actorFrom`.
+   * `actorRef` / `actorFrom`. A crew list names a goon's sidebar actor; its token in the area is that same goon, caught once.
    * @returns {{targets: object[], unaffected: object[], aboard: object[]}}
    */
   areaTargets(caught, { spellType, refOf, find }) {
@@ -92,7 +92,7 @@ export const VehicleSpell = {
     for (const v of vehicles) {
       for (const ref of VehicleSpell.occupants(v.system)) {
         const a = find(ref);
-        if (!a || seen.has(refOf(a))) continue;
+        if (!a || seen.has(refOf(a)) || (a.id && refOf(a) === a.id && caught.some(c => c.id === a.id))) continue;
         seen.add(refOf(a));
         aboard.push(a);
       }

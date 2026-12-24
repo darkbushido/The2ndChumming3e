@@ -23,6 +23,9 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 - **An implant dropped straight into a cyberlimb or a cybereye costs its Essence.** Dragged from a compendium onto the limb's sheet, it was never recorded, so the character kept the Essence. Options that fit in an eye's free .5 still cost nothing (SR3 p.299). For characters built this way before, check Essence by hand.
 - ⚠ **Neuro-Stun gas does Stun damage** (SR3 p.250). The card said 6S Stun, but the test it opened put the boxes on the Physical track.
 - **💥 Collision reads the other vehicle.** Its soak dice are its own Body (they were always 4), its speed comes from the Chase Scene, and a vehicle can no longer be picked as its own target.
+- **An area spell hits a goon in a car once.** One whose token stood in the area as well was listed twice, and resisted twice.
+- ⚠ **A resisted Petrify, Ignite or Transform keeps its Threshold** (half the target's Body). The result card had lost the spell's name, and with it that check and the spell's own line; it said only "The spell takes effect".
+- **A failed spell says what raised its Drain** — a limit, Extended Sense, several spells at once. Only a successful one did.
 - **👁 Scan's red rings are for the character who looked.** Every other player saw them on their map too.
 - **Cancelling no longer uses up a card's button.** Closing the Flash-Pak list, or a crash passenger's seat-belt question, marked the step done, and it could never be answered.
 - **One grenade or throwing knife can be thrown.** Bought singly or dragged from a compendium, it arrived with a quantity of 0 and the throw was refused. "10 Throwing Knifes" now arrive as ten.

@@ -97,6 +97,12 @@ export async function run(t) {
   const phys = VehicleSpell.areaTargets([guy, van], opts('Physical'));
   eq('a physical area spell takes the vehicle and everyone aboard, once each', phys.targets.map(a => a.ref), ['guy', 'van', 'drv', 'pax']);
   eq('…and names those aboard', /aboard: Driver, Pax/.test(VehicleSpell.areaNotes(phys).join(' ')), true);
+  // An unlinked goon: the crew list has the sidebar actor's id, the area its token. Two goons of one actor named by token stay two.
+  const goon = { id: 'g', ref: 'Scene.s.Token.1.Actor.g', type: 'npc' }, other = { id: 'g', ref: 'Scene.s.Token.2.Actor.g', type: 'npc' };
+  const by = { spellType: 'Physical', refOf: a => a.ref ?? a.id, find: r => [{ id: 'g', type: 'npc' }, goon, other].find(a => (a.ref ?? a.id) === r) };
+  const bus = crew => ({ id: 'bus', type: 'vehicle', system: { passengerActorIds: crew } });
+  eq('a goon in the car and in the area is hit once', VehicleSpell.areaTargets([goon, bus(['g'])], by).targets.length, 2);
+  eq('its twin aboard is another goon', VehicleSpell.areaTargets([goon, bus([other.ref])], by).targets.length, 3);
   const mana = VehicleSpell.areaTargets([guy, van], opts('Mana'));
   eq('a mana area spell drops the vehicle and reaches nobody through it', mana.targets.map(a => a.ref), ['guy']);
   eq('…and says so', /Van: mana spells do not affect vehicles/.test(VehicleSpell.areaNotes(mana).join(' ')), true);
