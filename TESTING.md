@@ -4704,19 +4704,19 @@ Setup: a human player character with Total Karma 0, Karma Pool 1.
 
 ## 151. 🪨 A sling is kept, and a grenade is reduced against a vehicle (TODO 363/364 — CC p.13, SR3 pp.149-150; reload all clients)
 Setup: ammunition tracked; a character with a Sling Shot (CC projectiles) and a shuriken stack; a scene with a car, a troll NPC and a PC with grenades.
-- [ ] The Sling Shot is listed with the bows, with no ×quantity. Fire it twice: it is still on the sheet, its quantity unchanged, and it is still offered by 🎯 quick attack at quantity 0. The shuriken stack still counts down.
-- [ ] Throw an Offensive grenade (10S) by the car: the card shows the car's code as half Power and M, and the troll's as 10S less distance. Resist for the car: its Armor still comes off the Power.
-- [ ] Repeat with a launched mini-grenade, and with a grenade behind a wall ("the wall fell" lists the car's reduced code).
-- [ ] A blast whose code is Light (set a grenade to 10L) by the car alone: the card says "no effect — Light damage cannot affect a vehicle", with no resist button and no "No one caught".
+- [ ] *(partly live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`; still to see: 🎯 quick attack at quantity 0)* The Sling Shot is listed with the bows, with no ×quantity. Fire it twice: it is still on the sheet, its quantity unchanged, and it is still offered by 🎯 quick attack at quantity 0. The shuriken stack still counts down.
+- [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: the blast entered at the roll; the car's resist card shows its Armor, the test itself not rolled)* Throw an Offensive grenade (10S) by the car: the card shows the car's code as half Power and M, and the troll's as 10S less distance. Resist for the car: its Armor still comes off the Power.
+- [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: behind a wall the card now gives the Power reaching the wall and says a vehicle halves the rest (§152))* Repeat with a launched mini-grenade, and with a grenade behind a wall ("the wall fell" lists the car's reduced code).
+- [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`)* A blast whose code is Light (set a grenade to 10L) by the car alone: the card says "no effect — Light damage cannot affect a vehicle", with no resist button and no "No one caught".
 
 ## 152. 🏹 The sling rolls Projectile Weapons; a fallen wall comes off before a vehicle halves (TODO 411, 412 — CC p.13, SR3 p.119; reload all clients, full restart for the pack)
 Setup: a character with Projectile Weapons and Throwing Weapons at different ratings, a Sling Shot added before this change and one dragged fresh from CC projectiles; a scene with a wall, a car and a PC or NPC behind it, and a thrower with grenades.
-- [ ] Roll each Sling Shot: the dice and card name Projectile Weapons, not Throwing Weapons; the range bands in the window are the shuriken's (STR × 1/2/5/7). A shuriken still rolls Throwing Weapons.
+- [ ] *(partly live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: a fresh one from the pack and a shuriken; still to see: a sling added before the change, the range bands)* Roll each Sling Shot: the dice and card name Projectile Weapons, not Throwing Weapons; the range bands in the window are the shuriken's (STR × 1/2/5/7). A shuriken still rolls Throwing Weapons.
 - [ ] A character with no Projectile Weapons defaults on Strength.
 - [ ] Migration (GM): a sling already on a sheet reads "Roll it from the sheet (Projectile Weapons)" in its description after the reload; any text you added to it is kept.
-- [ ] Throw a grenade so a wall stands between the blast and the car and the character: the card lists both with the Power reaching the wall and says a vehicle halves what gets past.
-- [ ] Press 🧱 the wall fell with a Barrier Rating of 4: the car's line reads "(P − 4) ÷ 2" (Power 10 → 3, a Level down); the character's reads "P − 4". Each resist button shows the same code.
-- [ ] Repeat with an HE rocket (rating as is, then halved) and an anti-vehicle one (half the rating, no halving).
+- [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: the blast entered at the roll)* Throw a grenade so a wall stands between the blast and the car and the character: the card lists both with the Power reaching the wall and says a vehicle halves what gets past.
+- [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: Power 12 at the centre)* Press 🧱 the wall fell with a Barrier Rating of 4: the car's line reads "(P − 4) ÷ 2" (Power 10 → 3, a Level down); the character's reads "P − 4". Each resist button shows the same code.
+- [x] *(live 2026-12-23, `tests/e2e/blast-vehicle-sling.spec.mjs`: the warheads entered at the roll)* Repeat with an HE rocket (rating as is, then halved) and an anti-vehicle one (half the rating, no halving).
 
 ## 153. 🏹 The weakest Sling Shot is Strength Minimum 1 (TODO 414 — CC p.13; full Foundry restart for the pack; GM)
 *Live 2026-12-23 (mcp-api): all steps pass.*
