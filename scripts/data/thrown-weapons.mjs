@@ -42,6 +42,18 @@ export const ThrownWeapons = {
     return { 'system.strMin': 1 };
   },
 
+  /**
+   * How many a NEW thrown weapon starts with. The packs store no quantity, so one knife or grenade bought or dragged
+   * from a compendium read 0 and the throw was refused ("No … left to throw", found live 2026-12-24). One, or the
+   * count its name leads with ("10 Throwing Knifes"), whose printed price is for them all. Null = leave it alone:
+   * a count is recorded, or it is not used up.
+   */
+  starting(item, thrownCategories = []) {
+    if (!ThrownWeapons.isConsumed(item, thrownCategories) || Number(item.system?.quantity) > 0) return null;
+    const n = Math.max(1, parseInt(/^(\d+)\s/.exec(String(item.name ?? ''))?.[1] ?? '1') || 1);
+    return n > 1 ? { quantity: n, cost: Math.round((Number(item.system?.cost) || 0) / n) } : { quantity: 1 };
+  },
+
   isConsumed(item, thrownCategories = []) {
     if (item?.type === 'thrown') return true;
     if (item?.type !== 'projectile' || ThrownWeapons.isSling(item)) return false;

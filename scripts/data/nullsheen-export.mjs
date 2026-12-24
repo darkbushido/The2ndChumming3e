@@ -193,7 +193,7 @@ export const NullsheenExport = {
       case 'thrown': {
         const { name } = NullsheenExport.splitQuantity(item.name);
         const qty = Math.max(1, int(s.quantity, 1));
-        return { Name: name, Concealability: str(s.concealability), Damage: str(s.damage), Weight: txt(num(s.weight) / qty),
+        return { Name: name, Concealability: str(s.concealability), Damage: str(s.damage), Weight: txt(s.weight),
           ...common(), Type: 'Grenades', Amount: qty };
       }
       case 'drug': {
@@ -206,7 +206,7 @@ export const NullsheenExport = {
         const { name } = NullsheenExport.splitQuantity(item.name);
         const qty = Math.max(1, int(s.quantity, 1));
         const rating = int(s.rating);
-        return { Name: name, Rating: rating > 0 ? String(rating) : '-', Weight: txt(num(s.weight) / qty),
+        return { Name: name, Rating: rating > 0 ? String(rating) : '-', Weight: txt(s.weight),
           ...common(), Type: 'Misc', Amount: qty };
       }
       default: return null;
@@ -223,13 +223,13 @@ export const NullsheenExport = {
     if (s.countedIn === 'reloads') {
       const reloads = Math.max(1, int(s.reloads, 1));
       return { Name: item.name, Concealability: str(s.concealability), Damage: str(s.damage) || '-',
-        Weight: txt(num(s.weight) / reloads), ...base, Type: 'Ammunition', Amount: reloads };
+        Weight: txt(s.weight), ...base, Type: 'Ammunition', Amount: reloads };
     }
     if (s.loadMechanism === 'bolt' || s.loadMechanism === 'arrow') {
       const rounds = Math.max(1, int(s.rounds, 1));
       const lead = /^(\d+)\s/.exec(str(item.name));
       const amount = lead ? Math.max(1, Math.round(rounds / Math.max(1, int(lead[1])))) : rounds;
-      return { Name: item.name, Damage: '(ammo)', Weight: txt(num(s.weight) / amount), ...base, Type: 'Bow and crossbow', Amount: amount };
+      return { Name: item.name, Damage: '(ammo)', Weight: txt(Math.round(num(s.weight) * (lead ? Math.max(1, int(lead[1])) : 1) * 1000) / 1000), ...base, Type: 'Bow and crossbow', Amount: amount };
     }
     return { Name: item.name, Concealability: str(s.concealability), Damage: str(s.damage) || '-', Weight: txt(s.weight),
       ...base, Type: 'Ammunition', Amount: 1 };

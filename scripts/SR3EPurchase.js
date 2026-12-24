@@ -10,6 +10,7 @@ import { AmmoShop } from './data/ammo-shop.mjs';
 import { Rocket } from './data/rocket.mjs';
 import { MiniGrenade } from './data/mini-grenade.mjs';
 import { Cart } from './data/cart.mjs';
+import { ThrownWeapons } from './data/thrown-weapons.mjs';
 import { Credsticks } from './data/credsticks.mjs';
 import { Orders } from './data/orders.mjs';
 
@@ -832,6 +833,9 @@ export const SR3EPurchase = {
       const forGun = data.type === 'ammunition' ? AmmoShop.stampWeapon(data.system, { model: line.gunModel }) : null;
       if (forGun) data.system = { ...data.system, forWeapon: forGun };
       // N of one thing stacks: one box of N reloads, one stack, or N copies (TODO 284).
+      // A thrown weapon's pack entry has no count: it is one, or the ten its name says — times the quantity bought.
+      const start = ThrownWeapons.starting(data, game.sr3e.SR3E.thrownCategories);
+      if (start) data.system = { ...data.system, ...start };
       toCreate.push(...Cart.deliver(data, line.quantity));
     }
     // Betaware / deltaware bought: say what the book says about starting characters (M&M p.45, TODO 374). Never refused.

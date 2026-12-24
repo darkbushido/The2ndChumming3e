@@ -6,6 +6,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ThrownWeapons } from '../scripts/data/thrown-weapons.mjs';
 import { SR3E } from '../scripts/config.js';
+import { readSource } from './helpers/source.mjs';
 import { readSourceDir } from '../tools/lib/pack-source.mjs';
 import { installGlobals, installGame } from './helpers/foundry.mjs';
 installGlobals();
@@ -25,6 +26,17 @@ export async function run(t) {
   t.ok('…nor "Slingshot", nor the imported name', !used('projectile', 'Slingshot', 'SH') && !used('projectile', 'Sling Shot (for 3 STR)(SH)', 'SH'));
   t.ok('a bow is not', !used('projectile', 'Bow', 'Bow'));
   t.ok('a sling stone is', used('projectile', 'Sling Stones', 'other'));
+
+  /* ── A new one can be thrown (found live 2026-12-24) ── */
+  const start = (type, nm, category, more = {}) => ThrownWeapons.starting({ type, name: nm, system: { category, ...more } }, SR3E.thrownCategories);
+  t.eq('one knife from a compendium is one', start('projectile', 'Throwing Knife', 'TK', { quantity: 0, cost: 20 }), { quantity: 1 });
+  t.eq('…and one grenade, with no quantity stored at all', start('projectile', 'Gas Grenade (Neuro-Stun VIII)', 'GR'), { quantity: 1 });
+  t.eq('"10 Throwing Knifes" are ten, at a tenth of the price each', start('projectile', '10 Throwing Knifes', 'TK', { cost: 200 }), { quantity: 10, cost: 20 });
+  t.is('a recorded count is left alone', start('thrown', 'Knife', 'TK', { quantity: 4 }), null);
+  t.is('a bow is not counted', start('projectile', 'Standard Bow', 'Bow'), null);
+  t.is('nor a sling', start('projectile', 'Sling Shot', 'SH'), null);
+  t.ok('a purchase asks it before the stack is multiplied', /ThrownWeapons\.starting\(data[\s\S]{0,160}Cart\.deliver\(data, line\.quantity\)/.test(readSource('scripts/SR3EPurchase.js')));
+  t.ok('…and so does an item dropped on an actor', /parentType \? ThrownWeapons\.starting\(document, SR3E\.thrownCategories\)/.test(readSource('scripts/sr3e.js')));
 
   // Every sling the packs ship is kept in the hand.
   const slings = [...readSourceDir(join(ROOT, 'packs-src', 'sr3e-cc-projectiles')).values()].filter(d => /sling/i.test(d.name));

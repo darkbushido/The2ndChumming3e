@@ -11985,5 +11985,30 @@ MUTANTS.push(
     was: 'A cyberarm taken on with a smartlink already in it cost only the arm',
     impl(item) { return item?.type === 'cyberware' ? this.gradedEssenceCost(this.baseEssenceCost(item), item.system?.grade) : 0; },
   },
+  {
+    id: 'one-knife-is-none', suite: 'thrown-weapons', module: '../scripts/data/thrown-weapons.mjs', klass: 'ThrownWeapons', method: 'starting',
+    was: 'One knife or grenade dragged from a compendium arrived with a quantity of 0 and could not be thrown (found live 2026-12-24)',
+    impl: () => null,
+  },
+  {
+    id: 'one-bought-knife-is-none', suite: 'thrown-weapons',
+    was: 'Buying one grenade delivered a quantity of 0; buying two or more worked',
+    source: { file: 'scripts/SR3EPurchase.js', to: 'ThrownWeapons.starting(data, game.sr3e.SR3E.thrownCategories)', from: 'null' },
+  },
+  {
+    id: 'import-gear-weighed-twice', suite: 'importer',
+    was: 'The importer stored the weight of the whole stack and the load multiplied it by the quantity again: three 5 kg medkits weighed 45 kg',
+    source: { file: 'scripts/macros/import-sr3-character.js', to: 'weight:       _num(g.Weight),', from: 'weight:       _num(g.Weight) * qty,' },
+  },
+  {
+    id: 'import-clips-weighed-twice', suite: 'importer',
+    was: 'Eight imported 1 kg clips weighed 64 kg',
+    source: { file: 'scripts/macros/import-sr3-character.js', to: 'reload.roundsPerReload) : _num(g.Weight),', from: 'reload.roundsPerReload) : _num(g.Weight) * qty,' },
+  },
+  {
+    id: 'import-knives-as-arrows', suite: 'importer',
+    was: 'A throwing knife or shuriken "(STR)L" was imported as a stack of arrows',
+    source: { file: 'scripts/macros/import-sr3-character.js', to: "if (/^\\((STR|Body)\\)/i.test(dmg)) {", from: 'if (false) {' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

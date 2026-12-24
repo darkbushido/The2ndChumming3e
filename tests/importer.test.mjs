@@ -17,6 +17,7 @@
  * Each suite runs in its own process (tests/run.mjs), so stubbing globals here cannot leak.
  */
 import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 import { installGlobals, installGame } from './helpers/foundry.mjs';
 installGlobals();
 const { SR3E } = await import('../scripts/config.js');
@@ -50,7 +51,7 @@ async function runImport(exportJson) {
       .callback(null, null, { element: { querySelector: () => ({ value: text }) } });
   } } } };
 
-  const src = readFileSync(new URL('../scripts/macros/import-sr3-character.js', import.meta.url), 'utf8');
+  const src = readSource('scripts/macros/import-sr3-character.js');
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
   let threw = null;
   try { await new AsyncFunction(src)(); } catch (e) { threw = e; }
@@ -103,6 +104,26 @@ export async function run(t) {
   t.is('a Medkit [6] whose Rating is "-" takes 6 from its name', g('Medkit [6]')?.rating, 6);
   t.is('a numeric Rating is used as-is', g('Medkit Rating 4')?.rating, 4);
   t.is('no rating anywhere: 0', g('Wrist Phone')?.rating, 0);
+
+  /* ── Weight is of ONE: the load multiplies by how many (TODO 126; found 2026-12-24) ──── */
+  const { CarriedLoad } = await import('../scripts/data/carried-load.mjs');
+  const pack = await runImport({ ...troll, gear: [
+    ...troll.gear.filter(x => x.Type === 'Firearms'),
+    { Name: 'Medkit Rating 5', Rating: '5', Weight: '5', Type: 'Biotech', Amount: '3' },
+    { Name: '10-Rnd Clip (APDS)', Damage: '-', Weight: '1', Type: 'Ammunition', Amount: 8 },
+    { Name: 'Gas Grenade', Damage: 'Special', Weight: '.5', Type: 'Grenades', Amount: '4' },
+    { Name: '10 Bolts', Damage: '(As crossbow)', Weight: '.5', Type: 'Bow and crossbow', Amount: '2' },
+    { Name: 'Throwing Knife(TK)', Damage: '(STR)L', Weight: '.25', Cost: '20', Type: 'Bow and crossbow', Amount: '3' },
+    { Name: '10 Shurikens(SH)', Damage: '(STR)L', Weight: '.25', Cost: '300', Type: 'Bow and crossbow', Amount: '1' },
+  ] });
+  const kg = re => CarriedLoad.itemWeight(pack.embedded.find(i => re.test(i.name)));
+  t.is('three 5 kg medkits weigh 15 kg, not 45', kg(/^Medkit/), 15);
+  t.is('eight 1 kg clips weigh 8 kg', kg(/APDS/), 8);
+  t.is('four half-kilo grenades weigh 2 kg', kg(/^Gas Grenade/), 2);
+  t.is('twenty bolts, .5 kg the ten, weigh 1 kg', kg(/Bolts/), 1);
+  const thrown = re => { const i = pack.embedded.find(x => re.test(x.name)); return [i?.type, i?.system.category, i?.system.quantity, i?.system.cost]; };
+  t.eq('three throwing knives are three knives, not arrows', thrown(/Throwing Knife/), ['projectile', 'TK', 3, 20]);
+  t.eq('"10 Shurikens" are ten, 30¥ each', thrown(/Shurikens/), ['projectile', 'SH', 10, 30]);
 
   /* ── Pre-filled clips are counted in reloads — TODO 114 ───────────────────────────── */
   const ex = r.embedded.find(i => i.type === 'ammunition' && /Explosive/.test(i.name));

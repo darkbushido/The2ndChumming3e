@@ -699,6 +699,9 @@ Hooks.on('preCreateItem', (document) => {
   if (parentType && document.type === 'armor' && document.getFlag('The2ndChumming3e', 'worn')) {
     document.updateSource({ 'flags.The2ndChumming3e.worn': false });
   }
+  // One knife or grenade dragged onto a character is one to throw, not none.
+  const start = parentType ? ThrownWeapons.starting(document, SR3E.thrownCategories) : null;
+  if (start) document.updateSource({ system: start });
 });
 
 /* No Foundry white icons (2026-09-26): an item created with a stock picture — Foundry's item bag, or

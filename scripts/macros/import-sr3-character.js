@@ -65,6 +65,8 @@ const SPELL_DURATION_MAP = { I: 'Instant', S: 'Sustained', P: 'Permanent', L: 'L
 function _num(v, fallback = 0)  { const n = parseFloat(v); return isNaN(n) ? fallback : n; }
 function _int(v, fallback = 0)  { const n = parseInt(v);   return isNaN(n) ? fallback : n; }
 function _str(v)                { return v != null ? String(v) : ''; }
+/** The weight of one of the `n` a package holds, in kg to the gram. */
+function _each(weight, n)        { return Math.round(_num(weight) / Math.max(1, n) * 1000) / 1000; }
 
 /** Pull the firearm category code out of a name like "Morrissey Alta (HPist)" */
 function _fireCat(name) {
@@ -269,7 +271,7 @@ function _gearItems(gear, weapons = []) {
                                     : { reloads: qty, roundsPerReload: reload.roundsPerReload }) } : {}),
           concealability: _str(g.Concealability),
           damage:         _str(g.Damage),
-          weight:         _num(g.Weight) * qty,
+          weight:         byHand ? _each(g.Weight, reload.roundsPerReload) : _num(g.Weight),   // of one reload, or one loose round
           availability:   _str(g.Availability),
           cost:           _int(g.Cost),
           streetIndex:    _str(g['Street Index']),
@@ -280,7 +282,25 @@ function _gearItems(gear, weapons = []) {
     } else if (type === 'Bow and crossbow') {
       const dmg = _str(g.Damage);
       // Real damage code starts with a digit ("7M"); ammo references start with "(" ("(As crossbow)")
-      if (/^\d/.test(dmg)) {
+      // ⚠ …but "(STR)L" is a thrown weapon: a knife or shuriken used to arrive as arrows.
+      if (/^\((STR|Body)\)/i.test(dmg)) {
+        const lead = Math.max(1, _int(/^(\d+)\s/.exec(_str(g.Name))?.[1], 1));   // "10 Throwing Knifes", priced for the ten
+        items.push({
+          name: g.Name,
+          type: 'projectile',
+          system: {
+            category:       _fireCat(g.Name) || 'TK',
+            concealability: _str(g.Concealability),
+            damage:         dmg,
+            weight:         /^\(Body/i.test(dmg) ? _each(g.Weight, lead) : _num(g.Weight),   // ten caltrops are weighed together, ten knives are not
+            quantity:       qty * lead,
+            availability:   _str(g.Availability),
+            cost:           Math.round(_int(g.Cost) / lead),
+            streetIndex:    _str(g['Street Index']),
+            bookPage:       _str(g.BookPage),
+          },
+        });
+      } else if (/^\d/.test(dmg)) {
         // Weapon — bow or crossbow
         each({
           name: g.Name,
@@ -309,7 +329,7 @@ function _gearItems(gear, weapons = []) {
             ammoType:      'regular',
             loadMechanism:  mech,
             rounds,
-            weight:         _num(g.Weight) * qty,
+            weight:         _each(g.Weight, countM ? _int(countM[1]) : 1),   // of one bolt or arrow
             availability:   _str(g.Availability),
             cost:           _int(g.Cost),
             streetIndex:    _str(g['Street Index']),
@@ -326,7 +346,7 @@ function _gearItems(gear, weapons = []) {
           category:       'Grenade',
           concealability: _str(g.Concealability),
           damage:         _str(g.Damage),
-          weight:         _num(g.Weight) * qty,
+          weight:         _num(g.Weight),   // of one: the load multiplies by the quantity (TODO 126)
           quantity:       qty,
           availability:   _str(g.Availability),
           cost:           _int(g.Cost),
@@ -362,7 +382,7 @@ function _gearItems(gear, weapons = []) {
           quantity:     qty,
           rating:       _gearRating(g),
           cost:         _int(g.Cost),
-          weight:       _num(g.Weight) * qty,
+          weight:       _num(g.Weight),   // of one: the load multiplies by the quantity (TODO 126)
           availability: _str(g.Availability),
           streetIndex:  _str(g['Street Index']),
           bookPage:     _str(g.BookPage),

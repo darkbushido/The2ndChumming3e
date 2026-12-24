@@ -2764,12 +2764,12 @@ already on a character (the migration reaches those), and a fresh drag from each
 **Prerequisites:** a world with an attacker and a target that has **Full Defense** on (🛡 on its sheet, pool
 reserved). One client is enough; repeat once with the pop-up and the chat log both showing.
 
-- [ ] Attack the Full Defense target. The attack card is followed by **one** "🛡 … Full Defense (N dice
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`)* Attack the Full Defense target. The attack card is followed by **one** "🛡 … Full Defense (N dice
       auto-committed)" card and **one** "🎯 … dodges" card — not two of each.
-- [ ] The target's Combat Pool is charged N once, and Full Defense is switched off afterwards.
-- [ ] The attack card's button reads spent/"already acted" in both the pop-up and the log; clicking it again as GM
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`)* The target's Combat Pool is charged N once, and Full Defense is switched off afterwards.
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; a second click on the GM's copy posts nothing and charges nothing; the button text was not read)* The attack card's button reads spent/"already acted" in both the pop-up and the log; clicking it again as GM
       does nothing and posts nothing ("✓ Defence already declared").
-- [ ] Only one soak button follows the dodge.
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; at most one)* Only one soak button follows the dodge.
 
 ## 44. Limited spells (TODO 223, SR3 p.180-181)
 
@@ -3138,10 +3138,10 @@ No restart (JS only). Every dialog has a **GM adjustment** field: type +2 once a
 
 **Prerequisites:** a character with Strength 2 and a token on a scene with a grid; a target token. No restart (JS only).
 
-- [ ] **Bow range from the bow's Strength Minimum.** Give the character a Standard Bow with Str Min 5. At 3 m the fire dialog's
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`)* **Bow range from the bow's Strength Minimum.** Give the character a Standard Bow with Str Min 5. At 3 m the fire dialog's
       range reads **Short**; at 40 m **Medium** (bands 5/50/150/300). Raise the character's Strength to 9: the bands do not change.
-- [ ] **Crossbow.** A Medium Crossbow (Str Min 4): Short to 12 m, Medium to 48 m. A Heavy Crossbow with Str Min blank still uses 5.
-- [ ] **A thrown knife** still scales with the thrower's Strength.
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`)* **Crossbow.** A Medium Crossbow (Str Min 4): Short to 12 m, Medium to 48 m. A Heavy Crossbow with Str Min blank still uses 5.
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; at 3 m Medium at Strength 2, Short at 9)* **A thrown knife** still scales with the thrower's Strength.
 - [ ] **Assault cannon.** The Vigorous Assault Cannon at 80 m reads Short (0-100), at 250 m Medium; its fire dialog's recoil
       preview doubles uncompensated recoil (10 rounds, 6 comp = +8).
 - [ ] **Minimum range.** Fire a grenade launcher at a target 3 m away: a warning toast and a "Minimum range" line in the TN
@@ -3157,10 +3157,10 @@ No restart (JS only). Every dialog has a **GM adjustment** field: type +2 once a
 **Prerequisites:** a character with a firearm loaded with Explosive (or EX Explosive) rounds. To force it, use the physical-dice
 roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and roll until the die is a 1, or stub `Math.random`.
 
-- [ ] Every attack die a 1 with explosive loaded: the result card says the round **MISFIRES**, the shot misses, and offers
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; Explosive, a Predator's 9M)* Every attack die a 1 with explosive loaded: the result card says the round **MISFIRES**, the shot misses, and offers
       "Resist the misfire (9M, no Combat Pool)" with the weapon's **normal** code (no +1 Power). Click it: a soak card for the
       **shooter**, no Combat Pool field ("Explosive round misfired…"), normal-ammo armour. Nothing is applied until the GM clicks the wound boxes.
-- [ ] The same Rule of One with ordinary ammunition: no misfire button.
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`)* The same Rule of One with ordinary ammunition: no misfire button.
 
 ## 58. Attribute Maximum and specialisations in Spend Karma (rules check 0.7.0, SR3 p.244-245, p.84)
 
@@ -3243,13 +3243,13 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 
 **Prerequisites:** a character with Pistols, a fresh Rmngton Roomsweeper ShG from the Firearms pack, a copy owned before this change, a target token, and (Items) Shotgun-class shot ammunition (an Ammunition item, Ammo Type Shot) plus ordinary heavy-pistol rounds.
 
-- [ ] **Item sheet.** The Roomsweeper shows **Shotgun rules (p.117; implied for category Shotgun)** ticked; category is still Heavy Pistol, Damage 9S(f). An ordinary Ares Predator is unticked.
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the two ticks)* **Item sheet.** The Roomsweeper shows **Shotgun rules (p.117; implied for category Shotgun)** ticked; category is still Heavy Pistol, Damage 9S(f). An ordinary Ares Predator is unticked.
 - [ ] **Migration.** The copy owned before this change gains the tick on load (or `game.sr3e.SR3EMigrations.force()`). Untick it by hand and force again: it is set again (the shipped value was wrong); a ShtG keeps working with the box unticked.
-- [ ] **Shot, by default.** With nothing loaded, fire at a token 12 m away: the fire dialog shows **Choke** and the spread box, the recoil line says "Shotgun: 2x uncompensated recoil in Burst Fire", the damage code is **9S(f)** less one Power per spread. Range band is the **heavy pistol** range table (not a shotgun's).
-- [ ] **Ammunition.** ↻ Reload offers both the heavy-pistol rounds and the shot box (not rifle rounds). Load the **normal rounds**: fire again: no choke row ("Slugs loaded"), damage code **9M**, the soak card applies no flechette rule. Load the **shot**: 9S(f), choke row back.
-- [ ] A Gel or APDS box is not offered for the Roomsweeper.
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the shot was loaded from a box, not an empty gun; 12 m = 2 spreads, 7S)* **Shot, by default.** With nothing loaded, fire at a token 12 m away: the fire dialog shows **Choke** and the spread box, the recoil line says "Shotgun: 2x uncompensated recoil in Burst Fire", the damage code is **9S(f)** less one Power per spread. Range band is the **heavy pistol** range table (not a shotgun's).
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the soak card not looked at)* **Ammunition.** ↻ Reload offers both the heavy-pistol rounds and the shot box (not rifle rounds). Load the **normal rounds**: fire again: no choke row ("Slugs loaded"), damage code **9M**, the soak card applies no flechette rule. Load the **shot**: 9S(f), choke row back.
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`)* A Gel or APDS box is not offered for the Roomsweeper.
 - [ ] **Gear.** Give the Roomsweeper a laser sight: the GM's TN window does not pre-tick the laser sight (shotguns get none, p.117).
-- [ ] **Skill.** The Roomsweeper's attack pool uses the **Shotguns** skill (not Pistols); a character with only Pistols defaults (Quickness). The range bands stay heavy-pistol. The owned copy's skill label reads Shotguns after the migration.
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the default for a character with only Pistols and the migrated label not checked)* **Skill.** The Roomsweeper's attack pool uses the **Shotguns** skill (not Pistols); a character with only Pistols defaults (Quickness). The range bands stay heavy-pistol. The owned copy's skill label reads Shotguns after the migration.
 
 ## 66. The Shock Glove's extra 7S Stun (rules check 0.7.0, SR3 p.275-276, p.124)
 
@@ -3270,7 +3270,7 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 
 **Prerequisites:** a character, a fresh Heckler & Koch HK227 (RC 2, bracketed 3), an Ultimax MMG (bracketed 6), an Ares Predator, an HK227 copied from the old pack, a target token.
 
-- [ ] **Item sheet.** The HK227 shows Recoil Comp `2` and **Recoil Comp (integral)** `3`; the Ultimax `0` / `6`; the Predator's integral field is blank. The old HK227 gains 3 on load (or after `game.sr3e.SR3EMigrations.force()`); type 9 there first and it stays 9.
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the fields; the old copy's migration not checked)* **Item sheet.** The HK227 shows Recoil Comp `2` and **Recoil Comp (integral)** `3`; the Ultimax `0` / `6`; the Predator's integral field is blank. The old HK227 gains 3 on load (or after `game.sr3e.SR3EMigrations.force()`); type 9 there first and it stays 9.
 - [x] *(superseded by §77m: the tick is in the GM's window now, not this dialog)* **Fire dialog, HK227.** Its Recoil comp bar has the tick "Integral accessories in use (stock folded out / tripod set up) - RC 2 → 3", **unticked**, Weapon comp 2. Tick it: Weapon becomes 3 (not 5), the Total and every mode's recoil preview drop by 1. Untick: back to 2.
 - [x] *(superseded by §77m: the GM rules each shot, nothing is remembered)* **Remembered.** Tick it and confirm; fire again: the tick is already on. Untick and confirm: next time it is off.
 - [ ] **Typed override.** Tick, type 4 over the Weapon figure and confirm: the sheet's integral field now reads 4 and the plain Recoil Comp is still 2.
@@ -5561,3 +5561,11 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] *(live 2026-12-24, `tests/e2e/nullsheen-import.spec.mjs`; the category seen, the cast not yet)* Import a character with Fireball: it is an Elemental spell, and casting it offers the gunshot dodge and soak.
 - [x] *(live 2026-12-24, `tests/e2e/nullsheen-import.spec.mjs`; built by the sheet's exporter, not downloaded)* Export a character from the sheet and import the file: the same nuyen, not less the gear.
 - [ ] *(live 2026-12-24, `tests/e2e/nullsheen-import.spec.mjs`; the repair run on one item each, not the whole world migration)* A world updated from 0.9.1 with imported characters: their ware and powers have their bonuses, and Fireball is Elemental. A bonus or category the GM typed is untouched.
+
+## 237. One grenade can be thrown, and imported gear weighs once (bug fixes, 2026-12-24)
+
+No restart (JS only).
+
+- [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`)* Drag **one Throwing Knife** from the compendium onto a character: Quantity 1, and it opens the target list. "10 Throwing Knifes" arrive as 10 at 20¥.
+- [ ] **Buy one grenade** (🛒 Buy gear, quantity 1), pay: it arrives with Quantity 1 and can be thrown. Buy three: 3.
+- [ ] **Import a character** that carries several medkits or clips: the Gear tab's ⚖ Carried counts each one once (three 5 kg medkits = 15 kg), and throwing knives arrive under Weapons, not as arrows.
