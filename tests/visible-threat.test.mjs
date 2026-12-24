@@ -3,12 +3,12 @@
  * Rules are pure (`scripts/data/visible-threat.mjs`); the sheet and canvas wiring are source-level invariants,
  * backed by TESTING.md §99.
  */
-import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 const { VisibleThreat: V } = await import('../scripts/data/visible-threat.mjs');
 const { Concealment } = await import('../scripts/data/concealment.mjs');
 
 export const name = 'visible-threat';
-const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
+const read = readSource;
 const item = (type, nm, system = {}, flags) => ({ id: nm.toLowerCase().replace(/\W+/g, '-'), type, name: nm, system, flags });
 
 export async function run(t) {
@@ -74,5 +74,6 @@ export async function run(t) {
   t.ok('the scan is a registered follow-up', /visibleThreat:\s+\['SR3EVisibleThreat', 'rolled'\]/.test(read('scripts/documents/SR3EActor.js')));
   const main = read('scripts/sr3e.js');
   t.ok('rings are drawn from the whispered message and cleared on teardown', /createChatMessage[\s\S]{0,200}SR3EVisibleThreat\.draw/.test(main) && /canvasTearDown[\s\S]{0,80}clear\(\)/.test(main));
+  t.ok('only a client that may read the whisper draws them', /if \(scan && message\.isContentVisible\) SR3EVisibleThreat\.draw\(scan\)/.test(main));
   t.ok('the class is registered on game.sr3e', /game\.sr3e = \{[^}]*\bSR3EVisibleThreat\b/.test(main));
 }

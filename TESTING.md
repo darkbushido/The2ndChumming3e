@@ -2629,14 +2629,14 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
   - [ ] With a smartlink and a smartgun shotgun firing shot, the GM window pre-ticks "Smartlink, shotgun
         firing shot −1", not −2.
   - [ ] Choke 2 at 20 m against a 6-Power gun stops with "ineffective".
-- [ ] **Smartgun walking fire (TODO 56.1):** Fire FA from a compendium smartgun (e.g. an Ares Alpha).
+- [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* **Smartgun walking fire (TODO 56.1):** Fire FA from a compendium smartgun (e.g. an Ares Alpha).
       The Smartgun box is ticked, and metres 2 wastes nothing: the recoil preview does not change.
       Untick it and the preview rises by 2.
 - [ ] **Who was shot at (TODO 56.2):** in combat, shoot token A with SA, then target token B.
-  - [ ] The fire dialog selects "2nd (+2 TN)" and says one target was already shot at.
-  - [ ] In FA, the metres box holds the measured A-to-B distance.
-  - [ ] Target A again: back to 1st.
-  - [ ] Next phase: 1st again.
+  - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* The fire dialog selects "2nd (+2 TN)" and says one target was already shot at.
+  - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* In FA, the metres box holds the measured A-to-B distance.
+  - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* Target A again: back to 1st.
+  - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* Next phase: 1st again.
   - [ ] GM ↺ on B's shot lists "targetsThisPhase: 2 targets shot at → 1 target shot at".
 - [ ] **Quick Strike (TODO 78):**
   - [ ] Give an adept the MITS Quick Strike power and start combat with two faster combatants.
@@ -2704,15 +2704,15 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
   - [ ] A player sees their own ledger; from the console, `actor.update({'system.ledger': []})`
         as a player is refused with a notice, and as the GM is allowed.
   - [ ] Full restart first — the data model changed.
-- [ ] **Cybersystem damage (TODO 129):**
-  - [ ] Cyber tab → 🎲 Wound effects… (GM only — a player does not see it). 6 boxes, highest die 3
+- [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* **Cybersystem damage (TODO 129):**
+  - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* Cyber tab → 🎲 Wound effects… (GM only — a player does not see it). 6 boxes, highest die 3
         → the card says 3 wound effects.
-  - [ ] Each line names its kind and, for a cybersystem hit, the slot and the implants in it.
-  - [ ] A hit on a half-full slot says so as a percentage chance, not as a certain hit.
-  - [ ] An empty slot says the effect is ignored, and offers no button.
-  - [ ] ⚙ Apply Stress — <implant> opens the Stress dialog with that implant already chosen.
-  - [ ] Tick Electrical: every effect is a cybersystem one, and some carry the ⚡ spread note.
-  - [ ] A character with no bioware never gets a bioware hit — those lines read "ignored".
+  - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* Each line names its kind and, for a cybersystem hit, the slot and the implants in it.
+  - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* A hit on a half-full slot says so as a percentage chance, not as a certain hit.
+  - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* An empty slot says the effect is ignored, and offers no button.
+  - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* ⚙ Apply Stress — <implant> opens the Stress dialog with that implant already chosen.
+  - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* Tick Electrical: every effect is a cybersystem one, and some carry the ⚡ spread note.
+  - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* A character with no bioware never gets a bioware hit — those lines read "ignored".
 - [x] **Cyberzombies (TODO 111):**
   - [x] On a character with Essence 0, the Cyber tab offers ＋ mark cyberzombie (GM only).
   - [x] Marked: set Essence loss to 8 on a base of 6 — the box now shows −2 and the block says
@@ -3061,21 +3061,21 @@ looker. Log in as the GM; F5 once (new follow-up kind and button class).
 
 - [ ] The **Rollable Tables** tab has **👁 Concealment** (GM only — a player does not see it). The character's
       Attributes tab has **👁 Concealment** beside Success Test (GM only).
-- [ ] The dialog lists, **least concealed first**: the weapon in hand ("in hand") and the Obvious Cyberarm ("obvious")
+- [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`)* The dialog lists, **least concealed first**: the weapon in hand ("in hand") and the Obvious Cyberarm ("obvious")
       at the top with their number box greyed; then ascending by number (the Synthetic Cyberarm is **8**, with a note
       about clothing +3); the GM's-call rows ("Eyes, Cyber Replacement") after the rated; unrated rows last.
       **Not listed:** the unworn jacket, fists, the Wired Reflexes, anything in storage.
-- [ ] Changing the actor dropdown redraws the list. Unticking a row and **📣 Post to chat** posts a card "What <name> is
+- [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`)* Changing the actor dropdown redraws the list. Unticking a row and **📣 Post to chat** posts a card "What <name> is
       carrying" without it; changing a number changes the card only — the item is unchanged.
-- [ ] The card tells the table that a lower number is easier to spot. A player sees the 🔍 Test buttons **greyed**.
-- [ ] 🔍 (in the dialog, or on the card as GM) opens a Perception dialog: observer, dice = their Intelligence, the
+- [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`)* The card tells the table that a lower number is easier to spot. A player sees the 🔍 Test buttons **greyed**.
+- [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`; from the card)* 🔍 (in the dialog, or on the card as GM) opens a Perception dialog: observer, dice = their Intelligence, the
       Concealability, **two readings** — Noticing (full) and A search (p.237: the full Concealability + the Physical
       Search table). There is **no** half-rating option (p.270's was ruled out 2026-10-17). The "Target number" line
       updates live; Concealability 7 searches at 7 (+ the table); nothing goes below 2.
-- [ ] The search reading shows the three search selects; **Strip search (6-10 minutes)** rolls nothing and posts "finds
+- [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`; no 💥 forced)* The search reading shows the three search selects; **Strip search (6-10 minutes)** rolls nothing and posts "finds
       the weapon". Otherwise **Roll** makes the roll and, after any 💥, a card gives the successes against the TN and the
       **Perception Success Table** line (1: "Something is there" … 4+: "knows what it is, but no specifics").
-- [ ] Nothing is written to any item in any of the above.
+- [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`)* Nothing is written to any item in any of the above.
 
 ## 53. Compendium data corrections and their migration (rules check 0.7.0 — melee, bows, spells, firing modes, vehicles, drones, DocWagon medkit)
 
@@ -3144,8 +3144,9 @@ No restart (JS only). Every dialog has a **GM adjustment** field: type +2 once a
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; at 3 m Medium at Strength 2, Short at 9)* **A thrown knife** still scales with the thrower's Strength.
 - [ ] **Assault cannon.** The Vigorous Assault Cannon at 80 m reads Short (0-100), at 250 m Medium; its fire dialog's recoil
       preview doubles uncompensated recoil (10 rounds, 6 comp = +8).
-- [ ] **Minimum range.** Fire a grenade launcher at a target 3 m away: a warning toast and a "Minimum range" line in the TN
-      breakdown; the shot is still allowed. Fire a missile launcher at 12 m: same, 20 m. At 25 m: nothing.
+- [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`; at 30 m rather than 25)* **Minimum range, missile launcher.** At 12 m its roll window warns "Under 20 m", and the shot is still
+      allowed. At 25 m: nothing.
+- [ ] **Minimum range, grenade launcher.** At 3 m its roll window warns that a mini-grenade does not arm under 5 m; the shot is still allowed.
 
 ## 56. APDS against a vehicle or drone (rules check 0.7.0, SR3 p.116)
 
@@ -4180,16 +4181,16 @@ The facing half of step 3 is walked (rotation 45° kept); **About Face** and the
 **Prerequisites:** two NPCs and a PC on one scene: one with a stowed Katana (Concealability 3) and a Knife (8), one with a
 weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (new class, follow-up kind, hooks).
 
-- [ ] Every character/NPC sheet header shows a badge: the lowest-Concealability carried weapon ("Katana — Concealability 3"); a
+- [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`; fists not on this one)* Every character/NPC sheet header shows a badge: the lowest-Concealability carried weapon ("Katana — Concealability 3"); a
       readied weapon wins over any number ("— drawn, plain sight"); nothing carried reads "No weapon carried". Armour, fists and
       stashed weapons do not count. Toggling the weapon's ready state or storing it changes the badge on re-render.
-- [ ] As Player2 (owner) the badge is on their own sheet; an observer-only sheet shows none.
-- [ ] **Scan** (beside the badge) opens a dialog: dice = Intelligence (+Enhanced Perception), a modifiers box, the token count.
+- [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`)* As Player2 (owner) the badge is on their own sheet; an observer-only sheet shows none.
+- [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`; without Enhanced Perception or a 💥)* **Scan** (beside the badge) opens a dialog: dice = Intelligence (+Enhanced Perception), a modifiers box, the token count.
       Roll: after any explosion a whispered card lists each noticed token with its successes against its own TN; the drawn-weapon
       token is "in plain sight"; the unarmed token is never listed.
-- [ ] A red ring appears on the noticed tokens for the observer's owners and the GM, not for a non-owner player (check with
+- [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`; every player used to get them: fixed. The next scan and a scene change clearing them not checked)* A red ring appears on the noticed tokens for the observer's owners and the GM, not for a non-owner player (check with
       Player3 when not the owner). **Clear rings** removes it on that client; so does a new scan and a scene change.
-- [ ] Nothing is written to any item, token or actor.
+- [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`)* Nothing is written to any item, token or actor.
 
 ## 100. 🩸 Condition Monitor like the record sheet (TODO 324, SR3 p.125-126)
 
@@ -5568,5 +5569,5 @@ No restart (JS only).
 
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`)* Drag **one Throwing Knife** from the compendium onto a character: Quantity 1, and it opens the target list. "10 Throwing Knifes" arrive as 10 at 20¥.
 - [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; the throw itself not made with the bought one)* **Buy one grenade** (🛒 Buy gear, quantity 1), pay: it arrives with Quantity 1 and can be thrown. Buy three: 3.
-- [ ] **Import a character** that carries several medkits or clips: the Gear tab's ⚖ Carried counts each one once (three 5 kg medkits = 15 kg), and throwing knives arrive under Weapons, not as arrows.
-- [ ] **A crash passenger's seat belt** (2026-12-24): press *Occupant resists the crash* and Cancel the question. The button is still live, the ⏳ panel still lists the step, and answering it rolls once.
+- [x] *(live 2026-12-24, `tests/e2e/nullsheen-import.spec.mjs`)* **Import a character** that carries several medkits or clips: the Gear tab's ⚖ Carried counts each one once (three 5 kg medkits = 15 kg), and throwing knives arrive under Weapons, not as arrows.
+- [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`)* **A crash passenger's seat belt** (2026-12-24): press *Occupant resists the crash* and Cancel the question. The button is still live, the ⏳ panel still lists the step, and answering it rolls once.

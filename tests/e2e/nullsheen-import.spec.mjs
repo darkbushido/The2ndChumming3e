@@ -82,6 +82,15 @@ test.describe('nullsheen import', () => {
     expect(third.notes.join('\n')).toMatch(/warn: .*6,200¥ over the starting money/);
   });
 
+  test('what is carried weighs once each, and knives arrive as weapons to throw (SR3 p.274)', async ({ janitor }) => {
+    const gm = janitor.page, each = (Name, Type, Amount, Weight, more = {}) => ({ Name, Type, Amount, Weight, Cost: '10', ...more });
+    const { id } = await runImport(gm, { ...EXPORT, gear: [each('Medkit', 'Biotech', '3', '5'), each('Throwing Knife', 'Bow and crossbow', '4', '.25', { Damage: '(STR)L' }), each('10-Rnd Clip (Regular)', 'Ammunition', '2', '.5'), each('Smoke Grenade', 'Grenades', '3', '.25')] });
+    const got = await gm.evaluate(async i => { const a = game.actors.get(i); await a.sheet.render({ force: true }); await new Promise(r => setTimeout(r, 1000));
+      const k = a.items.find(x => /Throwing Knife/.test(x.name)), q = n => a.items.find(x => x.name.startsWith(n))?.system.quantity;
+      return { carried: [...a.sheet.element.querySelectorAll('.sr-carried-line strong')].map(e => e.textContent), knife: [k?.type, k?.system.quantity], kits: q('Medkit'), smoke: q('Smoke Grenade') }; }, id);
+    expect(got).toEqual({ carried: ['17.75 kg'], knife: ['projectile', 4], kits: 3, smoke: 3 });   // 15 + 1 + 1 + .75
+  });
+
   test('a character imported before the fix is repaired, a GM\'s own numbers are not', async ({ janitor }) => {
     const gm = janitor.page;
     const { id } = await runImport(gm, EXPORT);

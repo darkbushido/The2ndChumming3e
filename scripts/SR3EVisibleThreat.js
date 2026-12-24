@@ -12,7 +12,7 @@ import { SR3EPerception } from './SR3EPerception.js';
  * (`VisibleThreat.scan`); a red ring goes on the tokens that read as armed. Rules: `scripts/data/visible-threat.mjs`.
  *
  * ⚠ Information, never an outcome. The rings are local to the observer's owners and the GM (the card is whispered
- * to them; each client draws its own), cleared by the card's button, the next scan or a scene change. A token
+ * to them; each client that may read it draws its own), cleared by the card's button, the next scan or a scene change. A token
  * with no ring is NOT confirmed unarmed — nothing was noticed.
  */
 

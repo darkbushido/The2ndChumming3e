@@ -3485,10 +3485,11 @@ Hooks.on('renderSettingsConfig', (_app, html) => {
 // item sheet or when bought, so the stored level of a collapsed document means nothing in a list. (A
 // `renderCompendium` hook used to append it; it is gone on purpose — tests/mod-ratings.test.mjs.)
 
-// 👁 Scan for threats (TODO 321): the whispered scan card draws its rings on THIS client (owners + GM only receive it).
+// 👁 Scan for threats (TODO 321): the whispered scan card draws its rings on THIS client.
+// ⚠ Every client RECEIVES a whisper — Foundry only hides its text — so ask whether this user may read it.
 Hooks.on('createChatMessage', message => {
   const scan = message.getFlag('The2ndChumming3e', THREAT_FLAG);
-  if (scan) SR3EVisibleThreat.draw(scan);
+  if (scan && message.isContentVisible) SR3EVisibleThreat.draw(scan);
 });
 Hooks.on('canvasTearDown', () => SR3EVisibleThreat.clear());
 Hooks.on('renderChatMessageHTML', (message, html, _data) => {

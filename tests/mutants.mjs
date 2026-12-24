@@ -12025,5 +12025,10 @@ MUTANTS.push(
     was: 'Cancelling the Flash-Pak list or a crash passenger\'s seat-belt question marked the step done for good: nobody could answer it again (found live 2026-12-24)',
     impl: cls => ['sr-blast-npc-btn', 'sr-assign-damage-btn'].includes(cls),
   },
+  {
+    id: 'threat-rings-for-everyone', suite: 'visible-threat',
+    was: 'Every player at the table got the red rings of one player\'s scan: a whisper reaches every client (found live 2026-12-24)',
+    source: { file: 'scripts/sr3e.js', to: 'if (scan && message.isContentVisible) SR3EVisibleThreat', from: 'if (scan) SR3EVisibleThreat' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
