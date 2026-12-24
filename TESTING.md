@@ -3271,12 +3271,12 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 **Prerequisites:** a character, a fresh Heckler & Koch HK227 (RC 2, bracketed 3), an Ultimax MMG (bracketed 6), an Ares Predator, an HK227 copied from the old pack, a target token.
 
 - [ ] **Item sheet.** The HK227 shows Recoil Comp `2` and **Recoil Comp (integral)** `3`; the Ultimax `0` / `6`; the Predator's integral field is blank. The old HK227 gains 3 on load (or after `game.sr3e.SR3EMigrations.force()`); type 9 there first and it stays 9.
-- [ ] **Fire dialog, HK227.** Its Recoil comp bar has the tick "Integral accessories in use (stock folded out / tripod set up) - RC 2 → 3", **unticked**, Weapon comp 2. Tick it: Weapon becomes 3 (not 5), the Total and every mode's recoil preview drop by 1. Untick: back to 2.
-- [ ] **Remembered.** Tick it and confirm; fire again: the tick is already on. Untick and confirm: next time it is off.
+- [x] *(superseded by §77m: the tick is in the GM's window now, not this dialog)* **Fire dialog, HK227.** Its Recoil comp bar has the tick "Integral accessories in use (stock folded out / tripod set up) - RC 2 → 3", **unticked**, Weapon comp 2. Tick it: Weapon becomes 3 (not 5), the Total and every mode's recoil preview drop by 1. Untick: back to 2.
+- [x] *(superseded by §77m: the GM rules each shot, nothing is remembered)* **Remembered.** Tick it and confirm; fire again: the tick is already on. Untick and confirm: next time it is off.
 - [ ] **Typed override.** Tick, type 4 over the Weapon figure and confirm: the sheet's integral field now reads 4 and the plain Recoil Comp is still 2.
-- [ ] **Ultimax tripod.** FA, 10 rounds, with the tripod ticked: the recoil preview is **+8**; unticked **+20** (SR3 p.115's worked MMG example).
+- [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`; the tripod is ticked in the GM's window and takes 12 off, +20 to +8)* **Ultimax tripod.** FA, 10 rounds, with the tripod ticked: the recoil preview is **+8**; unticked **+20** (SR3 p.115's worked MMG example).
 - [ ] The Ares Predator's dialog has **no** tick.
-- [ ] A short burst on a nearly empty clip (trackAmmo on) recomputes recoil with the ticked figure.
+- [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`; two rounds left, the dialog's RC 2, no recoil)* A short burst on a nearly empty clip (trackAmmo on) recomputes recoil with the ticked figure.
 
 ## 68. Shock weapons stun the target (rules check 0.7.0, SR3 p.124-125)
 
@@ -3693,9 +3693,9 @@ JS only — F5 is enough. Every one of these installs; only the shotgun stock is
 
 JS only — F5 is enough.
 
-- [ ] **Fire dialog:** fire an HK227 (RC 2(3)) in burst → no "Integral accessories in use" tick; the Weapon box reads 2 and a line
+- [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`)* **Fire dialog:** fire an HK227 (RC 2(3)) in burst → no "Integral accessories in use" tick; the Weapon box reads 2 and a line
       says "RC 2 → 3 — the GM decides whether they are in use, in the GM's window".
-- [ ] **GM's TN window:** the same shot → a row "Integral accessories (stock folded out / tripod set up) in use (RC +1 …)". Tick it →
+- [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`)* **GM's TN window:** the same shot → a row "Integral accessories (stock folded out / tripod set up) in use (RC +1 …)". Tick it →
       the TN drops by what one more point of RC saves; the note under it says the recoil saved.
 - [ ] **RPK HMG (6):** its row offers RC +6 (with a tripod mod installed as well, both rows show).
 
@@ -5089,11 +5089,11 @@ Setup: a scene with the attacker's token and room to place a blast 30+ m away; a
 ## 187. 🔫 Damage to a weapon (TODO 367 — SR3 p.114, p.119, p.124-125, CC p.86; reload all clients; no restart)
 Setup: two NPCs with firearms (give one a melee weapon too), a PC with a pistol; the GM logged in; a scene with a grenade thrower.
 - [ ] A bow, a club, a whip and a staff start at **Barrier Rating 4** in the dialog (Average Material); a pistol and a sword at 6; typing over it works.
-- [ ] 🧰 tools list **🔫 Weapon Damage**. Open it: pick an NPC, its pistol, *Called shot at the weapon (ranged)*, Power 5. The preview says **no effect** (Power 5 against 12). Power 6: rating 6 → 5. Power 24: out of action. Record: a card posts, the pistol shows a ⚠ chip, and its sheet shows the banner.
-- [ ] Hit it again for 6: the preview starts from 5 and ends at 4; at 3 or less the card says **out of action**, the weapon is flagged *needs repair* and rolling it warns (never refuses).
-- [ ] ✔ Repaired on the weapon's sheet (the banner, or the damaged chip): the dialog pre-fills **50% of the weapon's cost**; afterwards the chip and the banner are gone and the next preview starts at 6.
-- [ ] Choose *Dropped or knocked away* with Power 0: *no damage (CC p.86)*. Type a Power: it reads at the normal rating.
-- [ ] Fire a ranged attack at an NPC with **Called Shot → Specific sub-target**, component *their gun*: on a hit the card carries **🔫 GM: damage a weapon…** (the target's soak button stays). As a player the button is disabled. A component *tires* shows no such button. Do the same in melee.
+- [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`; opened by its code, not from the 🧰 list)* 🧰 tools list **🔫 Weapon Damage**. Open it: pick an NPC, its pistol, *Called shot at the weapon (ranged)*, Power 5. The preview says **no effect** (Power 5 against 12). Power 6: rating 6 → 5. Power 24: out of action. Record: a card posts, the pistol shows a ⚠ chip, and its sheet shows the banner.
+- [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`; the "rolling it warns" part is not checked)* Hit it again for 6: the preview starts from 5 and ends at 4; at 3 or less the card says **out of action**, the weapon is flagged *needs repair* and rolling it warns (never refuses).
+- [x] *(live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`; from the banner)* ✔ Repaired on the weapon's sheet (the banner, or the damaged chip): the dialog pre-fills **50% of the weapon's cost**; afterwards the chip and the banner are gone and the next preview starts at 6.
+- [ ] *(partly live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`: Power 0; a typed Power is not checked)* Choose *Dropped or knocked away* with Power 0: *no damage (CC p.86)*. Type a Power: it reads at the normal rating.
+- [ ] *(partly live 2026-12-24, `tests/e2e/bursts-weapon-damage.spec.mjs`: ranged, the player's disabled button, "tires" and Cancel; not melee or the soak button)* Fire a ranged attack at an NPC with **Called Shot → Specific sub-target**, component *their gun*: on a hit the card carries **🔫 GM: damage a weapon…** (the target's soak button stays). As a player the button is disabled. A component *tires* shows no such button. Do the same in melee.
 - [ ] Throw a grenade among two NPCs and a PC: the card has one **🔫 GM** button; its dialog lists each character caught with the Power that reached them, and filling Power follows the pick. Cancel hands the button back.
 - [ ] Roll the called shot with a 6 at TN 7+ and 💥: the offer is still on the final card.
 
