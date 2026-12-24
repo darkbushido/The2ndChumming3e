@@ -148,6 +148,10 @@ export async function run(t) {
   t.is('a troll Body maximum is 17 (11 × 1.5 rounded up; table prints "11 (17)")', SR3EActor.karmaAttributeMaximum(11), 17);
   t.is('limit 7 → 11, 9 → 14 (the printed table)', [7, 9].map(SR3EActor.karmaAttributeMaximum).join(','), '11,14');
   t.is('Spend Karma and racialMax agree', SR3EActor.karmaAttributeMaximum(9), SR3EActor.racialMax(9));
+  // Infirm takes its points off the MAXIMUM of the Physical Attributes, whatever the limit does (SRComp p.20).
+  const infirm = { system: { metatype: 'human', derived: { edgeFlaw: { attributeMax: 2 } } } };
+  t.eq('Infirm -2: a human Strength maximum is 7, the limit still 6, Willpower untouched',
+    [SR3EActor.attributeMaximumOf(infirm, 'strength'), SR3EActor.racialLimitOf(infirm, 'strength'), SR3EActor.attributeMaximumOf(infirm, 'willpower')], [7, 6, 9]);
   t.ok('a purchase past the maximum is still PRICED, not refused',
     attrCost(20, 6) === 60);
 

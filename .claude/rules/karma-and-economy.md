@@ -406,7 +406,7 @@ packs are **generated from the catalogue** by `tools/build-edges-flaws.mjs` (`sr
   Sensitive Neural Structure in `_postSoakCard`; High and Low Pain Tolerance in the wound modifier; Paraplegic halves the Combat Pool (once, even under a gyro);
   Will to Live adds boxes to the death threshold; Quick Healer in both Healing Tests; Focused Concentration (+1 per sustained spell); Magic Resistance (Spell
   Resistance dice); Natural Hardening (`SR3EActor.hardeningOf`); Cursed Karma (a d6 per Karma Pool point, said on a card, never applied); Exceptional
-  Attribute and Infirm (`SR3EActor.racialLimitOf`); Sensitive System (doubles the Essence an install records) and Bio-Rejection (a warning).
+  Attribute and Infirm (`SR3EActor.racialLimitOf`, and `attributeMaximumOf` for the maximum); Sensitive System (doubles the Essence an install records) and Bio-Rejection (a warning).
   **Everything else is sheet-only and says why** (`why` in the catalogue). Ambidexterity is the CC Edge folded in: `TwoWeapon.ambidexterity` reads **only** the Edge (the old sheet field is retired; see the 0.10.0 migration below).
 - **Buying off** (SRComp p.16): a Flaw costs 10 Good Karma per point; the GM approves (a player's click posts a request card with a `.sr-edgeflaw-btn`); Karma goes through
   the Ledger and the Flaw is deleted. **Gained in play**: Hung Out to Dry, Bad Reputation (contact neglect, `SR3EContactRules`) and the insect Queen's Mental

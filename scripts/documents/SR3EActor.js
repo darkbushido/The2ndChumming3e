@@ -9115,6 +9115,14 @@ _prepareCharacter(sys, attr) {
   }
 
   /**
+   * …and the maximum that goes with it: limit × 1.5, less Infirm's points on a Physical Attribute (SRComp p.20). ⚠ Not
+   * `karmaAttributeMaximum(racialLimitOf(…))` — Infirm lowers the maximum without touching the limit until it falls below it.
+   */
+  static attributeMaximumOf(actor, attribute) {
+    return EdgesFlaws.attributeLimits(attribute, SR3EActor.racialLimit(actor?.system?.metatype, attribute), actor?.system?.derived?.edgeFlaw).max;
+  }
+
+  /**
    * Racial Attribute Maximum — *"equal to their Racial Modified Limit times 1.5"* (p.244).
    *
    * ⚠ Rounds HALF UP, which is what reproduces every printed cell of the Racial Attribute

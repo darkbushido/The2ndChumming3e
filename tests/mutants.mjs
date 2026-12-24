@@ -11959,5 +11959,10 @@ MUTANTS.push(
     was: 'an imported Magician\'s Way adept has no tradition, and nothing said so (MitS p.22)',
     impl(cj, magic) { const r = this._orig(cj, magic); return r && { ...r, warnings: r.warnings.filter(w => !/magician adept/.test(w)) }; },
   },
+  {
+    id: 'infirm-maximum-ignored', suite: 'karma', ...ACTOR, method: 'attributeMaximumOf', needsOriginal: '_orig',
+    was: 'Spend Karma worked the maximum out from the limit alone, so Infirm -2 still allowed Strength 8 and 9 (SRComp p.20)',
+    impl(actor, attribute) { return this.karmaAttributeMaximum(this.racialLimitOf(actor, attribute)); },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

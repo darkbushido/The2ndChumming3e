@@ -6763,7 +6763,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       const next  = cur + 1;
       const limit = game.sr3e.SR3EActor.racialLimitOf(this.actor, a.key);
       const cost  = game.sr3e.SR3EActor.karmaAttributeCost(next, limit);
-      const max   = game.sr3e.SR3EActor.karmaAttributeMaximum(limit);
+      const max   = game.sr3e.SR3EActor.attributeMaximumOf(this.actor, a.key);   // with Infirm (SRComp p.20)
       const note  = next > max   ? ` <span style="color:var(--sr-red)">past max ${max}</span>`
                   : next > limit ? ` <span style="color:var(--sr-amber)">above limit ${limit} — 3×</span>`
                   : '';

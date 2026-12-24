@@ -158,6 +158,7 @@ export async function run(t) {
   t.ok('Natural Hardening is added wherever Hardening is read', (actor.match(/SR3EActor\.hardeningOf\(/g) ?? []).length >= 2 && /hardeningOf\(decker\)/.test(read('scripts/SR3EOrthoIC.js')));
   t.ok('Cursed Karma rolls when Karma Pool is spent', /edgeFlaw\?\.cursedKarma\) await game\.sr3e\.SR3EEdgesFlaws\.cursedKarma/.test(actor));
   t.ok('Exceptional Attribute and Infirm reach every racial-limit read', (actor.match(/SR3EActor\.racialLimitOf\(actor, attribute\)/g) ?? []).length === 2 && /racialLimitOf\(this\.actor, a\.key\)/.test(read('scripts/sheets/SR3EActorSheet.js')));
+  t.ok('Spend Karma reads the maximum Infirm lowers', /const max {3}= game\.sr3e\.SR3EActor\.attributeMaximumOf\(this\.actor, a\.key\)/.test(read('scripts/sheets/SR3EActorSheet.js')));
   t.ok('Sensitive System doubles the Essence an install records, only as a recorded value', /EdgesFlaws\.essenceLoss\(cost,/.test(sr3e));
 
   /* ── Source-level: chat buttons, ledger, sheet, offers ───────────────────────── */
