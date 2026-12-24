@@ -3835,14 +3835,14 @@ export const MUTANTS = [
     ...AREAEFFECT, method: 'gasToxin',
     was:    'the card quietly uses VIII for an older copy still named VII (the p.283 table row prints VII; p.250/p.283 text say VIII) '
           + 'and the discrepancy should be NOTED on that card, not picked silently',
-    impl:   () => ({ name: 'Neuro-Stun VIII', damage: '6S', speed: 'the end of the following Combat Turn', disorientation: 2, labelled: '', discrepancy: '' }),
+    impl:   () => ({ name: 'Neuro-Stun VIII', damage: '6S Stun', speed: 'the end of the following Combat Turn', disorientation: 2, labelled: '', discrepancy: '' }),
   },
   {
     id:     'gas-forgets-the-disorientation',
     suite:  'area-cloud',
     ...AREAEFFECT, method: 'gasToxin',
     was:    'the toxin card omits the +2 disorientation that follows even a resisted dose (SR3 p.250)',
-    impl:   () => ({ name: 'Neuro-Stun VIII', damage: '6S', speed: 'the end of the following Combat Turn', disorientation: 0, labelled: 'VII', discrepancy: 'p.250 VIII' }),
+    impl:   () => ({ name: 'Neuro-Stun VIII', damage: '6S Stun', speed: 'the end of the following Combat Turn', disorientation: 0, labelled: 'VII', discrepancy: 'p.250 VIII' }),
   },
   {
     id:     'flare-compensation-changes-nothing',
@@ -12009,6 +12009,21 @@ MUTANTS.push(
     id: 'import-knives-as-arrows', suite: 'importer',
     was: 'A throwing knife or shuriken "(STR)L" was imported as a stack of arrows',
     source: { file: 'scripts/macros/import-sr3-character.js', to: "if (/^\\((STR|Body)\\)/i.test(dmg)) {", from: 'if (false) {' },
+  },
+  {
+    id: 'gas-grenade-physical', suite: 'area-cloud', module: '../scripts/data/area-effect.mjs', klass: 'AreaEffect', method: 'gasToxin', needsOriginal: '_orig',
+    was: 'A gas grenade was resisted as 6S Physical: the toxin carried no "Stun", though its card said so (SR3 p.250; found 2026-12-24)',
+    impl(n) { return { ...this._orig(n), damage: '6S' }; },
+  },
+  {
+    id: 'cancelled-step-button-dead', suite: 'area-cloud',
+    was: 'A cancelled window re-enabled a button on a card already redrawn; the one on screen stayed dead',
+    source: { file: 'scripts/sr3e.js', to: '_reviveBtn(btn, mid);', from: 'btn.disabled = false;' },
+  },
+  {
+    id: 'cancelled-step-counts-as-done', suite: 'area-cloud', module: '../scripts/data/open-steps.mjs', klass: 'OpenSteps', method: 'recordsItself',
+    was: 'Cancelling the Flash-Pak list or a crash passenger\'s seat-belt question marked the step done for good: nobody could answer it again (found live 2026-12-24)',
+    impl: cls => ['sr-blast-npc-btn', 'sr-assign-damage-btn'].includes(cls),
   },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

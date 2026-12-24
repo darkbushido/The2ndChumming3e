@@ -52,14 +52,16 @@ export const STEP_BUTTONS = {
   'sr-ram-vehicle-soak-btn':        { icon: '🚗', label: 'Vehicle resists the ram' },
   // The GM owes it: whether the car stopped in time is theirs to judge (TODO 189, SR3 p.142).
   'sr-collision-resolve-btn':       { icon: '💥', label: 'Resolve the collision' },
-  'sr-ram-passenger-resist-btn':    { icon: '🚗', label: 'Occupant resists the crash' },
+  // Records ITSELF: the seat-belt question can be cancelled, and a step marked at the press could never be taken (2026-12-24).
+  'sr-ram-passenger-resist-btn':    { icon: '🚗', label: 'Occupant resists the crash', recordsItself: true },
   'sr-matrix-ic-resist-btn':        { icon: '💻', label: 'Resist Matrix damage' },
   'sr-matrix-ic-resist-roll-btn':   { icon: '💻', label: 'Roll Matrix damage resistance' },
   'sr-matrix-decker-resist-btn':    { icon: '💻', label: 'Resist Matrix damage' },
   'sr-matrix-decker-resist-roll-btn': { icon: '💻', label: 'Roll Matrix damage resistance' },
   // A gas cloud's resistance card (SR3 p.250, TODO 164) and the GM's "who was facing the flash" tick list (p.283).
   'sr-gas-resist-btn':              { icon: '☣', label: 'Resist the gas' },
-  'sr-flash-btn':                   { icon: '⚡', label: 'Say who was facing the flash' },
+  // The Flash-Pak list can be cancelled, so it records ITSELF once answered.
+  'sr-flash-btn':                   { icon: '⚡', label: 'Say who was facing the flash', recordsItself: true },
   // A roll held for Karma Pool (SR3 p.246): nothing resolves until the roller decides. Any 🍀 choice
   // on the card records this step too (sr3e.js), since a re-roll or a buy moves on to a new card.
   // The Security Sheaf's GM card (MDF p.23): 📢 Public / 🔇 Silent / ✗ No — ONE decision, so any of the three

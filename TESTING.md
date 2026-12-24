@@ -2939,42 +2939,42 @@ The texture files are `styles/regions/*.svg`; if a cloud shows only the coloured
 could not be laid) — the Region still works.
 
 **Marker, expiry, 🧹 (items 0 and 1)**
-- [ ] Throw a **Smoke Grenade** in the open: a grey **textured** cloud (a Drawing under a grey Region outline), 10 m
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`)* Throw a **Smoke Grenade** in the open: a grey **textured** cloud (a Drawing under a grey Region outline), 10 m
       radius, on every client. Advance **two rounds**: both the Region and the texture disappear.
-- [ ] Throw another and press **🧹 Clear blast marker**: both go at once. Delete the Region by hand from the
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`)* Throw another and press **🧹 Clear blast marker**: both go at once. Delete the Region by hand from the
       Regions layer: the texture goes too.
-- [ ] Throw it with a **wall** 3-4 m from the blast point: the cloud **stops at the wall** (a clipped polygon, not
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; gas, thrown inside four walls)* Throw it with a **wall** 3-4 m from the blast point: the cloud **stops at the wall** (a clipped polygon, not
       a circle) and the card says "The cloud stops at the walls". A token behind the wall is not listed in the area.
-- [ ] Throw it in a **small closed room**: the cloud fills the room only. **Open the door**, throw again: the cloud
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; gas)* Throw it in a **small closed room**: the cloud fills the room only. **Open the door**, throw again: the cloud
       passes through the doorway. Close it: it does not.
-- [ ] Players who can't see the spot still see the marker (the Region is visible to all).
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; the Region reaches every client, not looked at on screen)* Players who can't see the spot still see the marker (the Region is visible to all).
 
 **Looks (item 2)**
 - [ ] Smoke is grey and dense, **Smoke (IR)** reads rose/warm, **Gas** a thin green haze, **Flash-Pak** a bright white
       wash with strobe spokes. Check each on a busy map and on both a light and a dark scene.
 
 **Wind (items 2 and 6)**
-- [ ] As **GM**, the smoke card has **🌬 GM wind: −1 Combat Turn** and **+1**. −1 on a fresh 2-turn cloud: the
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; a second −1, to nothing, not pressed)* As **GM**, the smoke card has **🌬 GM wind: −1 Combat Turn** and **+1**. −1 on a fresh 2-turn cloud: the
       Region's name now says "1 Combat Turn left", a chat line announces it, and it vanishes one round sooner.
       −1 again on a cloud with one turn left: it is blown away. +1 extends it by a round.
-- [ ] A **player's** view of the same card shows no wind buttons.
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`)* A **player's** view of the same card shows no wind buttons.
 
 **Smoke visibility (item 3)**
-- [ ] A player inside a smoke cloud attacks a token outside it (or the reverse). The GM's TN window opens with
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; the target inside, the shooter outside)* A player inside a smoke cloud attacks a token outside it (or the reverse). The GM's TN window opens with
       **Heavy Smoke/Fog/Rain** preselected, an amber line "… stands in smoke — … offered", and the TN already
       includes it. The GM can change or clear the row.
-- [ ] Same inside **Smoke (IR)**: **Thermal Smoke** is offered; a thermographic attacker's modifier is +8/+6.
-- [ ] Both fighters outside any cloud: nothing is preselected. A cast spell shows the same offer.
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; the row is offered, a thermographic viewer's figure not checked)* Same inside **Smoke (IR)**: **Thermal Smoke** is offered; a thermographic attacker's modifier is +8/+6.
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; a cast spell not checked)* Both fighters outside any cloud: nothing is preselected. A cast spell shows the same offer.
 
 **Gas (item 4)**
-- [ ] Drag the **Gas Grenade (Neuro-Stun VIII)** from the Projectiles pack (and the Gas Mini-grenade from Ammunition): both are named VIII (maintainer ruling 2026-10-17; the p.283 table row prints VII). Throw the **Gas Grenade**: each token inside (not behind a wall) gets its own "☣ in the cloud" card with
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; the thrown grenade, not the mini-grenade. The soak was 6S Physical until this was played: it is Stun now)* Drag the **Gas Grenade (Neuro-Stun VIII)** from the Projectiles pack (and the Gas Mini-grenade from Ammunition): both are named VIII (maintainer ruling 2026-10-17; the p.283 table row prints VII). Throw the **Gas Grenade**: each token inside (not behind a wall) gets its own "☣ in the cloud" card with
       **Resist Neuro-Stun VIII (6S)**, the speed, the +2 disorientation and the repeat-test-at-+4 rule, and no VII/VIII
       note on a grenade named VIII (an older world copy still named VII shows the amber note). Only the
       character's owner (or the GM) can press it; it opens a Body soak card with **no armour**, Power 6.
 - [ ] The Waiting-on panel lists the gas buttons as steps; ✕ clears one.
 
 **Flash-Pak (item 5)**
-- [ ] Throw a **Flash-Pak**: the GM sees **⚡ GM: who was facing the flash?**; players see it disabled. It lists
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; the +2 with flare compensation is stated as +4 in all. Cancelling used to kill the button for good: fixed)* Throw a **Flash-Pak**: the GM sees **⚡ GM: who was facing the flash?**; players see it disabled. It lists
       every token, nearest first, with flare compensation pre-ticked for anyone carrying a Flare Comp item.
       Tick two and post: each gets a card with **+4 (+2 with flare compensation)** and the pak's **+2** strobe,
       total +6 (+4), and "nothing is applied". Cancel / tick no one: the button comes back.
@@ -3149,7 +3149,7 @@ No restart (JS only). Every dialog has a **GM adjustment** field: type +2 once a
 
 ## 56. APDS against a vehicle or drone (rules check 0.7.0, SR3 p.116)
 
-- [ ] Shoot a drone (or vehicle) with an APDS-loaded weapon. On its soak card the Armor is **not** halved and the note reads
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`)* Shoot a drone (or vehicle) with an APDS-loaded weapon. On its soak card the Armor is **not** halved and the note reads
       "APDS is not anti-vehicular: treated as normal ammunition". Shoot a person with the same weapon: Ballistic is halved.
 
 ## 57. Explosive-round misfire (rules check 0.7.0, SR3 p.116)
@@ -5567,5 +5567,6 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 No restart (JS only).
 
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`)* Drag **one Throwing Knife** from the compendium onto a character: Quantity 1, and it opens the target list. "10 Throwing Knifes" arrive as 10 at 20¥.
-- [ ] **Buy one grenade** (🛒 Buy gear, quantity 1), pay: it arrives with Quantity 1 and can be thrown. Buy three: 3.
+- [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; the throw itself not made with the bought one)* **Buy one grenade** (🛒 Buy gear, quantity 1), pay: it arrives with Quantity 1 and can be thrown. Buy three: 3.
 - [ ] **Import a character** that carries several medkits or clips: the Gear tab's ⚖ Carried counts each one once (three 5 kg medkits = 15 kg), and throwing knives arrive under Weapons, not as arrows.
+- [ ] **A crash passenger's seat belt** (2026-12-24): press *Occupant resists the crash* and Cancel the question. The button is still live, the ⏳ panel still lists the step, and answering it rolls once.

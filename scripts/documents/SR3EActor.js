@@ -10300,7 +10300,7 @@ _prepareCharacter(sys, attr) {
       content: `<div class="sr-roll-card">
         <div class="sr-roll-header">☣ ${actor.name} — in the ${grenadeName} cloud</div>
         <div class="sr-roll-meta" style="font-size:11px">
-          <strong>${toxin.name}</strong> — ${toxin.damage} Stun (SR3 p.250). <strong>Body Test</strong> at TN = the Power;
+          <strong>${toxin.name}</strong> — ${toxin.damage} (SR3 p.250). <strong>Body Test</strong> at TN = the Power;
           every 2 successes lower the Damage Level (p.250). It takes effect at ${toxin.speed}.
           Even if resisted, <strong>disorientation: +${toxin.disorientation} to all target numbers</strong> for about an hour (p.250).
           Still in the gas when the period comes round again: another Body Test at +4 (p.249).

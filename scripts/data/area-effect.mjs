@@ -129,7 +129,7 @@ export const AreaEffect = {
     const m = /neuro-?\s*stun\s+(VIII|VII|IX|X)\b/i.exec(String(itemName ?? ''));
     const labelled = m ? m[1].toUpperCase() : '';
     return {
-      name: 'Neuro-Stun VIII', damage: '6S', speed: 'the end of the following Combat Turn',
+      name: 'Neuro-Stun VIII', damage: '6S Stun', speed: 'the end of the following Combat Turn',
       disorientation: 2, labelled,
       discrepancy: labelled && labelled !== 'VIII'
         ? `This grenade is labelled Neuro-Stun ${labelled} (the p.283 table row prints VII; an older copy), but p.283's own text and the toxin entry on p.250 are Neuro-Stun VIII — the only one the core book gives numbers for. The card uses VIII's 6S; change the Power if your table rules otherwise.`

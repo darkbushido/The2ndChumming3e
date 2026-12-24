@@ -16,8 +16,9 @@
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { AreaEffect } from '../scripts/data/area-effect.mjs';
+import { readSource } from './helpers/source.mjs';
 import { AreaShape } from '../scripts/data/area-shape.mjs';
-import { STEP_BUTTONS } from '../scripts/data/open-steps.mjs';
+import { STEP_BUTTONS, OpenSteps } from '../scripts/data/open-steps.mjs';
 
 export const name = 'area-cloud';
 const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
@@ -114,7 +115,7 @@ export async function run(t) {
 
   /* ══ 4 · gas: Neuro-Stun, VII or VIII ══════════════════════════════════════════════════ */
   const g7 = AreaEffect.gasToxin('Gas Grenade (Neuro-Stun VII)');
-  t.is('the toxin the book gives numbers for is VIII: 6S (p.250)', [g7.name, g7.damage].join(' '), 'Neuro-Stun VIII 6S');
+  t.is('the toxin the book gives numbers for is VIII: 6S Stun, not Physical (p.250)', [g7.name, g7.damage].join(' '), 'Neuro-Stun VIII 6S Stun');
   t.is('disorientation +2 to all target numbers', g7.disorientation, 2);
   t.ok('the grenade labelled VII says so — the p.283 row against the p.250 entry', /VII/.test(g7.discrepancy) && /p\.250/.test(g7.discrepancy) && /VIII/.test(g7.discrepancy));
   t.is('a grenade labelled VIII has no discrepancy to note', AreaEffect.gasToxin('Gas Grenade (Neuro-Stun VIII)').discrepancy, '');
@@ -146,5 +147,14 @@ export async function run(t) {
   t.ok('the Flash-Pak\'s tick list is GM only', /sr-flash-btn[\s\S]{0,200}!game\.user\.isGM\) return _denyBtn/.test(sr3e));
   t.ok('…its dialog is a DialogV2.wait', /handleFlashTick[\s\S]{0,2500}DialogV2\.wait/.test(actor));
   t.ok('…and posts +4 (+2) and +2 per ticked token, quoting nothing applied', /AreaEffect\.flashMods\(flare\)/.test(actor) && /Nothing is applied/.test(actor));
+  // A step button's press marks the message, which redraws the card under its open window: a cancel must redraw it again.
+  const main = readSource('scripts/sr3e.js');
+  t.ok('a cancelled button is handed back on the card that is on screen', /function _reviveBtn\(btn, mid\) \{[\s\S]{0,200}btn\.isConnected \? null : game\.messages\.get\(mid\);[\s\S]{0,80}ui\.chat\?\.updateMessage/.test(main));
+  t.eq('…every one of them, not just the discarded node', main.match(/_usedButtons\.delete\([^\n]*\n?\s*btn\.disabled = false/g) ?? [], []);
+  // The ⏳ panel marks a step at the press; one whose window can be cancelled marks itself when answered.
+  for (const [cls, key] of [['sr-flash-btn', 'flashtick'], ['sr-ram-passenger-resist-btn', 'rampassenger']]) {
+    t.ok(`${cls}: a cancelled window does not count as done`, OpenSteps.recordsItself(cls));
+    t.ok('…and an answered one does', new RegExp(`'${key}'[\\s\\S]{0,900}SR3EOpenSteps\\.mark\\(mid, OpenSteps\\.key\\('${cls}', i\\)`).test(main));
+  }
   t.ok('both new owed buttons are open combat steps', 'sr-gas-resist-btn' in STEP_BUTTONS && 'sr-flash-btn' in STEP_BUTTONS);
 }

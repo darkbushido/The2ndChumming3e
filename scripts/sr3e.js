@@ -2518,7 +2518,7 @@ Hooks.on('renderChatMessageHTML', (message, html) => {
         event.stopPropagation();
         if (!_claimBtn(btn, mid, key, i)) return;
         const ok = await run(pl);
-        if (ok === false) { _usedButtons.delete(`${mid}|${key}|${i}`); btn.disabled = false; }   // declined or out of date: leave it pressable
+        if (ok === false) { _usedButtons.delete(`${mid}|${key}|${i}`); _reviveBtn(btn, mid); }   // declined or out of date: leave it pressable
       });
     });
   }
@@ -3090,6 +3090,18 @@ function _claimBtn(btn, mid, cls, idx) {
   return true;
 }
 
+/**
+ * Hand a button back after its window was cancelled (release the claim FIRST). ⚠ Not just `btn.disabled = false`: anything that
+ * marks the message meanwhile redraws the card — `btn` is then a discarded node, and the one on screen was drawn spent, with no
+ * click handler. So a card that was redrawn is drawn once more. ⚠ A ⏳ step whose window can be cancelled must also be
+ * `recordsItself` in open-steps.mjs, or the press alone marks it done for good (found live 2026-12-24).
+ */
+function _reviveBtn(btn, mid) {
+  btn.disabled = false;
+  const message = btn.isConnected ? null : game.messages.get(mid);
+  if (message) ui.chat?.updateMessage?.(message);
+}
+
 /* ── Shared "who has acted" state (TODO 42) ──────────────────────────────────
  *
  * `_usedButtons` above is per client and always will be — it exists to stop ONE
@@ -3543,7 +3555,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'trainpay', i)) return;
       btn.disabled = true;
       // Cancelled → the button comes back (the claim is released by a reload only, so re-enable it here).
-      if (!await game.sr3e.SR3ETraining.pay(p)) { btn.disabled = false; _usedButtons.delete(`${mid}|trainpay|${i}`); }
+      if (!await game.sr3e.SR3ETraining.pay(p)) { _usedButtons.delete(`${mid}|trainpay|${i}`); _reviveBtn(btn, mid); }
     });
   });
 
@@ -3641,7 +3653,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!game.sr3e.SR3EVehicleChase.instance?.rendered) {
         ui.notifications.warn('Open the Chase Scene to finish this roll.');
         _usedButtons.delete(`${mid}|chaseexplode|${i}`);
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
         return;
       }
       btn.textContent = '⏳ Rolling…';
@@ -4217,7 +4229,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       const done = await SR3EActor.handleBlastWallFell(_payload(btn) ?? {});
       if (done === false) {
         _usedButtons.delete(`${mid}|blastwall|${i}`);
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
       }
     });
   });
@@ -4237,7 +4249,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
         if (!_claimBtn(btn, mid, key, i)) return;
         if (await run(_payload(btn) ?? {}) === false) {
           _usedButtons.delete(`${mid}|${key}|${i}`);
-          btn.disabled = false;
+          _reviveBtn(btn, mid);
         }
       });
     });
@@ -4254,7 +4266,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'weapondamage', i)) return;
       if (await SR3EWeaponDamage.fromCard(btn) === false) {
         _usedButtons.delete(`${mid}|weapondamage|${i}`);
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
       }
     });
   });
@@ -4284,7 +4296,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'blastnpc', i)) return;
       if (await SR3EActor.handleBlastBatch(mid, _payload(btn) ?? {}) === false) {
         _usedButtons.delete(`${mid}|blastnpc|${i}`);
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
       }
     });
   });
@@ -4319,7 +4331,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'gasresist', i)) return;
       if (await SR3EActor.handleGasResist(btn) === false) {
         _usedButtons.delete(`${mid}|gasresist|${i}`);
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
       }
     });
   });
@@ -4335,8 +4347,8 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'flashtick', i)) return;
       if (await SR3EActor.handleFlashTick(btn) === false) {
         _usedButtons.delete(`${mid}|flashtick|${i}`);
-        btn.disabled = false;
-      }
+        _reviveBtn(btn, mid);
+      } else await SR3EOpenSteps.mark(mid, OpenSteps.key('sr-flash-btn', i), 'Say who was facing the flash');
     });
   });
 
@@ -4615,7 +4627,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       // Refused for Karma: give the button back, so it works once the Karma is there.
       if (!actor || !(await SR3ESpellLearning.apply(actor, p))) {
         _usedButtons.delete(`${mid}|learnspell|${i}`);
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
       }
     });
   });
@@ -4631,7 +4643,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'setaside', i)) return;
       if (!(await SR3EActor.handleSetAside(JSON.parse(btn.dataset.payload)))) {
         _usedButtons.delete(`${mid}|setaside|${i}`);
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
       }
     });
   });
@@ -4855,7 +4867,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       const done = await SR3EPurchase.negotiate(pl, { claim: buyClaim(Purchasing.CARD_ROLES.negotiate, 'haggled') });
       if (done === false && !Purchasing.cardButtons(_actedOn(game.messages.get(mid))).negotiate) {
         _usedButtons.delete(`${mid}|buyneg|${i}`);   // cancelled — the haggle is still there to be had
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
       }
     });
   });
@@ -4875,7 +4887,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
         : await SR3EPurchase.pay(pl, { claim: buyClaim(Purchasing.CARD_ROLES.pay, 'paid') });
       if (done === false && !Purchasing.cardButtons(_actedOn(game.messages.get(mid))).pay) {
         _usedButtons.delete(`${mid}|buypay|${i}`);   // the confirm was cancelled — still payable
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
       }
     });
   });
@@ -4939,7 +4951,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'permitpay', i)) return;
       if (await SR3EStreet.payPermit(pl, { claim: buyClaim('street:permit', 'paid') }) === false && !_actedOn(game.messages.get(mid))?.['street:permit']) {
         _usedButtons.delete(`${mid}|permitpay|${i}`);
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
       }
     });
   });
@@ -4955,7 +4967,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'fencemeet', i)) return;
       if (await SR3EStreet.meet(pl, { claim: buyClaim('street:meet', 'met') }) === false && !_actedOn(game.messages.get(mid))?.['street:meet']) {
         _usedButtons.delete(`${mid}|fencemeet|${i}`);
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
       }
     });
   });
@@ -4983,7 +4995,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'fencesell', i)) return;
       if (await SR3EStreet.sell(pl, { claim: buyClaim('street:sell', 'sold') }) === false && !_actedOn(game.messages.get(mid))?.['street:sell']) {
         _usedButtons.delete(`${mid}|fencesell|${i}`);
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
       }
     });
   });
@@ -5010,7 +5022,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'drugact', i)) return;
       if (await SR3EDrugs.act(btn, pl) === false) {
         _usedButtons.delete(`${mid}|drugact|${i}`);
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
       }
     });
   });
@@ -5045,7 +5057,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       // A cancelled confirmation (Charge) or set-up dialog (Next) hands the button back.
       if (await SR3EHealing.act(btn, pl) === false) {
         _usedButtons.delete(`${mid}|healact|${i}`);
-        btn.disabled = false;
+        _reviveBtn(btn, mid);
       }
     });
   });
@@ -5134,6 +5146,8 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       const choice = await SR3EActor.promptCollisionResist(_payload(btn) ?? {});
       if (!choice) return;
       if (!_claimBtn(btn, mid, 'rampassenger', i)) return;
+      const who = actorFrom((_payload(btn) ?? {}).passengerActorId)?.name;
+      await SR3EOpenSteps.mark(mid, OpenSteps.key('sr-ram-passenger-resist-btn', i), who ? `Occupant resists the crash — ${who}` : 'Occupant resists the crash');
       await SR3EActor.handleRamPassengerResist(btn, shift, choice);
     });
   });
