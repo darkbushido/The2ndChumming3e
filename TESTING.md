@@ -3217,10 +3217,10 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 
 **Prerequisites:** a vehicle with Armor 3 (e.g. an actor with `Armor` set to 3), a character with an Uzi III (6M, SA/BF/FA) and a target the vehicle.
 
-- [ ] Fire a **single shot** at the vehicle: after the hits, the Resist Damage card's gold note says the Power (3) does not exceed armour 3, hardened armour deflects it, no damage (p.132, p.149).
-- [ ] Fire a **burst** (BF, Power +3 → 9, halved 4): the staged Incoming reads 4, but the card **still** says it is deflected (the unaugmented 6 halves to 3). Before this fix the burst beat the armour.
-- [ ] Fire a **full-auto** burst at Armor 3: same, deflected.
-- [ ] Raise the weapon's code by hand to 8M (retype the Damage Code in the dialog): Power 4 beats Armor 3, no deflection note.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* Fire a **single shot** at the vehicle: after the hits, the Resist Damage card's gold note says the Power (3) does not exceed armour 3, hardened armour deflects it, no damage (p.132, p.149).
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* Fire a **burst** (BF, Power +3 → 9, halved 4): the staged Incoming reads 4, but the card **still** says it is deflected (the unaugmented 6 halves to 3). Before this fix the burst beat the armour.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* Fire a **full-auto** burst at Armor 3: same, deflected.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* Raise the weapon's code by hand to 8M (retype the Damage Code in the dialog): Power 4 beats Armor 3, no deflection note.
 - [ ] An **AV munition** against Armor 6 (halved to 3): a Power 3 AV hit is deflected, a Power 4 is not.
 
 ## 64. Aircraft have a stall speed (rules check 0.7.0, SR3 p.132; Rigger 3 Revised, Running Out of Gas)
@@ -3460,50 +3460,50 @@ the gear compendium; a second user (Player2) owning the character.
       ⏏ back to the inventory; 🗑 through the confirm; the gun copied to another actor keeps its mods; a GM-only world item's
       mod not owned and its sheet not editable by Player2, whose install returns false. **Still by hand:** the 🔧 chip and
       tooltips, the fire dialog, Vision climbs, the world-item / unlinked-token copies, dragging a gun over a gun.
-- [ ] **Install from the compendium:** open the Predator's sheet; **Installed mods** says "Nothing installed". Drag Gas Vent II
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Install from the compendium:** open the Predator's sheet; **Installed mods** says "Nothing installed". Drag Gas Vent II
       from the compendium onto that section → it is listed (mount **Barrel**), the inventory does NOT gain a Gas Vent.
-- [ ] **Changes:** ✎ the Gas Vent → its sheet says "🔧 Installed in Ares Predator". **+ Add a change** → Recoil Compensation 2.
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the sheet's "Installed in" line and the RC chip; not "+ Add a change")* **Changes:** ✎ the Gas Vent → its sheet says "🔧 Installed in Ares Predator". **+ Add a change** → Recoil Compensation 2.
       Close it: the Predator's row shows **RC 2** in Changes, the summary chip "RC 2" (tooltip "RC 2: Gas Vent II +2").
-- [ ] **The fire dialog:** fire the Predator SA → Recoil comp → Weapon reads **2** (tooltip names the Gas Vent). Type 3 over it,
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: a Level 3 vent reads 3, 4 typed saves 1; not the tooltip)* **The fire dialog:** fire the Predator SA → Recoil comp → Weapon reads **2** (tooltip names the Gas Vent). Type 3 over it,
       fire: reopen the gun's sheet — its own RC is **1**, not 3 (the vent's 2 is never baked in).
-- [ ] **Move, not copy:** drag a Smartgun, external from the compendium into the character's inventory, then drag it from the
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: dropped on the gun's row, moved, 🔧2; not the pre-ticked Smartgun box)* **Move, not copy:** drag a Smartgun, external from the compendium into the character's inventory, then drag it from the
       inventory onto the **Predator's row** on the Combat tab → it is installed and gone from the inventory; the row shows 🔧2.
       Give it a change "Smartgun system" (ticked) → the fire dialog's Smartgun box is pre-ticked.
-- [ ] **Mount warning, never a refusal:** install a second barrel accessory (a Silencer) → a warning "The barrel mount already
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Mount warning, never a refusal:** install a second barrel accessory (a Silencer) → a warning "The barrel mount already
       holds Gas Vent II…", and it is installed anyway. Its row's mount reads amber **⚠ Barrel** (tooltip: wants the barrel mount,
       which already holds the Gas Vent) — not "—" / "No weapon mount" (fixed 2026-10-27).
-- [ ] **A Level picked on an installed mod sets its price:** ✎ the Gas Vent, Level 3 → 700¥, Conceal (-2), 0.75 kg on its sheet
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the mod's own sheet; not the figures in the gun's list)* **A Level picked on an installed mod sets its price:** ✎ the Gas Vent, Level 3 → 700¥, Conceal (-2), 0.75 kg on its sheet
       AND in the gun's Installed mods (it kept level 1's 250¥ before the 2026-10-27 fix — the form's own submit put it back).
 - [ ] **Wrong kind warns:** drop an armour mod (Chemical Seal (Armor)) on the Predator → "is a mod for armour, not a weapon", installed.
-- [ ] **⏏ Take out:** ⏏ the Silencer → it is in the inventory again, gone from the gun. **🗑** the Chemical Seal → confirm → gone entirely.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`; the 🗑 in `mods-installed.spec.mjs`)* **⏏ Take out:** ⏏ the Silencer → it is in the inventory again, gone from the gun. **🗑** the Chemical Seal → confirm → gone entirely.
 - [ ] **It travels:** drag the Predator to another actor → its mods are there. Drag it to the Items sidebar → the world item
       shows the same mods. An unlinked token of an NPC with a modded gun: install in the token's copy; the sidebar NPC's gun is unchanged.
 - [ ] **Vision climbs:** on the Cybereyes' sheet, drop any gear item into Installed mods, ✎ it, add a change **Thermographic
       vision**. Fire at a target in darkness: the GM window's vision reminder / pre-selected vision offers **thermo** from
       "Cybereyes (…)". Move the Cybereyes to Storage → it is gone.
 - [ ] **Player2** (owning the character, not the GM): installs, ✎ edits, ⏏ and 🗑 all work. Player2 opening a GM-only item's mod sees it read-only.
-- [ ] **Dragging a gun over a gun** on the Combat tab still only sorts — nothing is installed.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Dragging a gun over a gun** on the Combat tab still only sorts — nothing is installed.
 
 ### 77b. Armour with mods (TODO 276, armour slice — the maintainer's rulings of 2026-10-27; CC pp.51-54)
 
 **Full restart** (ArmorData gained `hardened`, modifiers gained `perRating`). Use an Armor Jacket (5/3, 900¥, 3/36hrs, SI .75,
 Conceal 6, 2 kg) on a character with Quickness 3; from the Cannon Companion gear compendium Fire Resistance, Insulation, Gel Packs.
 
-- [ ] **Rated mod:** drop Fire Resistance on the jacket's sheet (Installed mods), ✎ it, Level 3 → its Changes row reads "Power − vs fire", 1, **per level** ticked
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the jacket's "With mods" line; not the per-level tick)* **Rated mod:** drop Fire Resistance on the jacket's sheet (Installed mods), ✎ it, Level 3 → its Changes row reads "Power − vs fire", 1, **per level** ticked
       (untick and re-tick it: it stays a per-level change); the jacket reads "With mods: 5B / 3I · Conceal 6 · 2 kg · 1,200¥ · Avail 4/48hrs · SI 1 · mod points 3 / 8".
-- [ ] **Insulation [3]:** Conceal 5, weight 3.5 kg, Avail 5/60hrs (each mod once), mod points 6 / 8.
-- [ ] **Caps warn, never refuse:** set Fire Resistance to 6 → amber "one mod may be at most 5"; add more to pass 8 total → "at most 8".
-- [ ] **Gel packs:** install → "hardened", Conceal halved (5 → 2), weight +25%, cost 4,500¥ + the other mods, Avail TN ×2 / time ×4,
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Insulation [3]:** Conceal 5, weight 3.5 kg, Avail 5/60hrs (each mod once), mod points 6 / 8.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Caps warn, never refuse:** set Fire Resistance to 6 → amber "one mod may be at most 5"; add more to pass 8 total → "at most 8".
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: hardened, Conceal, mod points and both warnings; not weight, cost or Avail)* **Gel packs:** install → "hardened", Conceal halved (5 → 2), weight +25%, cost 4,500¥ + the other mods, Avail TN ×2 / time ×4,
       mod points unchanged. Install a second set → warned. Drop gel on a Form-fitting Shirt / Diving Armor → warned, installed.
-- [ ] **Wearing it:** Combat tab → Currently Worn says "(hardened — CC p.51)" and "Protects: Fire res. −3 · Insulation −3";
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: hardened, Protects and the Lined Coat warning; not the Combat Pool loss or a helmet)* **Wearing it:** Combat tab → Currently Worn says "(hardened — CC p.51)" and "Protects: Fire res. −3 · Insulation −3";
       Combat Pool loss reads the gel figures (7/4 vs Quickness 3 → −2) — the jacket alone was −1. Wear a Lined Coat too → amber
       "nothing layers with it". A helmet with it → no warning.
-- [ ] **Soak — deflected:** shoot the wearer with a 6M pistol SA → the soak card says "🛡 Deflected (hardened): Power 6 … does not
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: Power 5 stopped, 6 not, the burst compared at 5, the protections note; not APDS)* **Soak — deflected:** shoot the wearer with a 6M pistol SA → the soak card says "🛡 Deflected (hardened): Power 6 … does not
       exceed the hardened armour's … — no damage" only when the Power ≤ 5; a burst (6M + 3) still compares 6, not 9. APDS: compared
       to half (2). Nothing is applied — the GM still decides. The protections note lists Fire / Insulation for the GM.
 - [ ] **Knockdown** with gel armour: the dialog says "Includes gel-packed armour +2 (CC p.54)".
-- [ ] **Military armour:** the CC compendium's Heavy Military Armor has Hardened ticked; worn alone, a 9M ranged shot reads deflected.
-- [ ] **Host warnings:** Fire Resistance on a Secure Jacket → "SecureTech armour clothing takes no modifications", installed anyway;
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Military armour:** the CC compendium's Heavy Military Armor has Hardened ticked; worn alone, a 9M ranged shot reads deflected.
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the Secure Jacket and the helmet; not the Signal Locator)* **Host warnings:** Fire Resistance on a Secure Jacket → "SecureTech armour clothing takes no modifications", installed anyway;
       on a Security Helmet → helmets warning. A Signal Locator (Armor) on the jacket → "SR3 p.284 prints it as an option for security
       armour and helmets"; on the helmet → nothing.
 - [ ] **Migration:** in a 0.8.0 world, an owned Fire Resistance (Armor) / Gas Vent II with no Changes gains them on load; one a GM
@@ -3522,10 +3522,10 @@ Conceal 6, 2 kg) on a character with Quickness 3; from the Cannon Companion gear
       level 4 still shows 4 selected.
 - [ ] **Migration:** in a 0.8.0 world, an owned "Gas Vent II (Weapon)" becomes "Gas Vent (Weapon) [2]", level 2, linked to the
       new document (its sheet's compendium link opens it); an owned "Gas Vent IV (Weapon)" becomes "Gas Vent (Weapon) [4]".
-- [ ] **No stock on a rifle:** drop "Stock (Rigid (Weapon)" on an assault rifle's Installed mods (or its row) → a red
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the AK-97 refused and the Uzi III; a shotgun has been refused too since §77l)* **No stock on a rifle:** drop "Stock (Rigid (Weapon)" on an assault rifle's Installed mods (or its row) → a red
       "cannot go on …: a rifle has its own stock (SR3 p.277)", nothing installed, the stock stays in the inventory. On an SMG it installs.
       On a shotgun it still installs (not ruled).
-- [ ] **The 🔧 tooltip:** hover the 🔧1 after a modded gun's name on the Combat tab → a Foundry tooltip: "Installed mods",
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: its text; not the hover)* **The 🔧 tooltip:** hover the 🔧1 after a modded gun's name on the Combat tab → a Foundry tooltip: "Installed mods",
       "Barrel · Gas Vent (Weapon) [2] — RC +2", then "RC 2: …", "Open … to change them." No bare "?" cursor. The Installed mods
       section's mount and summary chips show tooltips the same way.
 
@@ -3533,33 +3533,33 @@ Conceal 6, 2 kg) on a character with Quickness 3; from the Cannon Companion gear
 
 **F5 is enough** (no data-model change). An Ares Predator with "Gas Vent (Weapon)" installed (level 2); a character with Pistols B/R.
 
-- [ ] **⏏ on the vent** opens "Take Gas Vent (Weapon) off Ares Predator": gunsmith list (the scene's characters first, NPCs marked),
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: a player's own gunsmith, and contact Level 2; not an NPC or Level 3)* **⏏ on the vent** opens "Take Gas Vent (Weapon) off Ares Predator": gunsmith list (the scene's characters first, NPCs marked),
       Pistols B/R dice pre-filled from the chosen gunsmith, TN 5, base 24 h, labour 0 for a player character; picking an NPC sets
       100¥/h; contact Level 2 → 50, 3 → 25.
-- [ ] The dialog's text says a failure destroys **the barrel, and the vent with it** (it said "the vent stays" until 2026-10-27).
-- [ ] **Success** (≥1): the card says the vent is off and **destroyed** — it is gone from Installed mods and NOT in the inventory;
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* The dialog's text says a failure destroys **the barrel, and the vent with it** (it said "the vent stays" until 2026-10-27).
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Success** (≥1): the card says the vent is off and **destroyed** — it is gone from Installed mods and NOT in the inventory;
       time = 24 ÷ successes; labour shown, nothing deducted.
-- [ ] **Failure** (0 successes — set the TN high): the card says the **barrel is destroyed, and the vent with it** — the vent is
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: everything but firing the broken gun)* **Failure** (0 successes — set the TN high): the card says the **barrel is destroyed, and the vent with it** — the vent is
       gone from Installed mods (and not in the inventory); the Combat tab row shows "⚠ needs repair" (tooltip says why); firing it
       warns but still fires; the gun's sheet shows the banner with **✔ Repaired** → a dialog with the repair cost pre-filled at
       **50% of the gun's own cost** (a 450¥ Predator → 225¥; editable — the interim ruling, TODO 278/279) → a card "repaired for N¥ … Not deducted", and the mark is gone.
 - [ ] **An explosion** (TN 7+, a 6): the result card waits for the last 💥, then resolves as above.
-- [ ] **Player2 as the gunsmith on their own gun** works start to finish; an NPC gunsmith's 💥 is the GM's to click.
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: Player2 start to finish; not an NPC's 💥)* **Player2 as the gunsmith on their own gun** works start to finish; an NPC gunsmith's 💥 is the GM's to click.
 - [ ] **🗑 on the vent** asks for confirmation and says it only corrects the record.
 
 ### 77e. Image magnification (TODO 276, SR3 p.110 — the highest device counts, TODO 235)
 
 **Full restart** (packs). A rifle with an Imaging Scope installed (Level 2), a target measured at Long range.
 
-- [ ] **Scope:** attack → the roll dialog's Range is **Short** (TN 4), with "🔭 … magnification 2: Long → Short (SR3 p.110; the best
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the shift and its line; not picking Long by hand)* **Scope:** attack → the roll dialog's Range is **Short** (TN 4), with "🔭 … magnification 2: Long → Short (SR3 p.110; the best
       device only)"; pick Long by hand → TN 6 (still editable).
 - [ ] **Never below Short:** a Level 3 scope at Medium → Short.
 - [ ] **Helmet:** no scope; wear a Security Helmet with Electronic Magnification (Armor) installed → shifted 3. Take it off → no shift.
 - [ ] **Cybereyes:** Eyes, Vision Magnification, Electronic at Level 2 → shifted 2.
-- [ ] **No stacking:** scope 2 + helmet 3 → shifted **3**, not 5; the note names the helmet.
-- [ ] **The helmet is worn by its Wear toggle** (the `worn` flag) — before the 2026-10-27 fix a worn helmet's magnification and
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **No stacking:** scope 2 + helmet 3 → shifted **3**, not 5; the note names the helmet.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **The helmet is worn by its Wear toggle** (the `worn` flag) — before the 2026-10-27 fix a worn helmet's magnification and
       vision never reached the character (`passesToActor` read a `system.worn` nothing writes).
-- [ ] **Beyond Extreme:** no shift, the usual warning.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Beyond Extreme:** no shift, the usual warning.
 
 ### 77f. Bipod and tripod — the GM's call per shot (TODO 276, SR3 p.280; the maintainer, 2026-10-27)
 
