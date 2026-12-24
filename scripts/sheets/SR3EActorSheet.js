@@ -417,10 +417,24 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     this._vehicleDeleteHookId = Hooks.on('deleteActor', (deleted) => {
       if (deleted.type === 'vehicle') this.render();
     });
+
+    // Spirit hooks — the Magic tab's rows read the summoned spirits' own flags (services left, present, on a Remote Service)
+    this._dropSpiritHooks();
+    const redraw = spirit => {
+      const shown = [...(this.element?.querySelectorAll('.item-row[data-spirit-id]') ?? [])].map(r => r.dataset.spiritId);
+      if (game.sr3e.SR3EConjuring.redraws(this.actor, spirit, shown)) this.render();
+    };
+    this._spiritHooks = ['createActor', 'updateActor', 'deleteActor'].map(hook => [hook, Hooks.on(hook, redraw)]);
+  }
+
+  _dropSpiritHooks() {
+    for (const [hook, id] of this._spiritHooks ?? []) Hooks.off(hook, id);
+    this._spiritHooks = null;
   }
 
   _onClose(options) {
     super._onClose?.(options);
+    this._dropSpiritHooks();
     if (this._vehicleUpdateHookId) { Hooks.off('updateActor', this._vehicleUpdateHookId); this._vehicleUpdateHookId = null; }
     if (this._vehicleDeleteHookId) { Hooks.off('deleteActor', this._vehicleDeleteHookId); this._vehicleDeleteHookId = null; }
     if (this._hostUpdateHookId)    { Hooks.off('updateActor', this._hostUpdateHookId);    this._hostUpdateHookId    = null; }

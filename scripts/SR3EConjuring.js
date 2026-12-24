@@ -28,6 +28,15 @@ export const SR3EConjuring = {
         nature: flag(a, 'spiritType') === 'nature', boundSince: flag(a, 'boundSince') ?? null, boundForce0: flag(a, 'boundForce0') ?? null, boundEntry: flag(a, 'boundEntry') ?? null }));
   },
 
+  /**
+   * Must this conjurer's open sheet be drawn again when `spirit` changes? Its row reads the SPIRIT's flags, and Foundry redraws a sheet only
+   * for its own actor. Theirs now, or still listed (`shown`, the spirit ids on the sheet): handed over, it has to leave the old master's.
+   */
+  redraws(conjurer, spirit, shown = []) {
+    if (shown.includes(spirit?.id)) return true;
+    return !!flag(spirit, 'isSpirit') && (flag(spirit, 'conjurerRef') === actorRef(conjurer) || flag(spirit, 'conjurerId') === conjurer.id);
+  },
+
   /** How many elementals this conjurer has bound (counts toward Charisma, p.186). */
   boundCount(conjurer) { return Conjuring.boundCount(SR3EConjuring.spirits(conjurer)); },
 

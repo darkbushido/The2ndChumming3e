@@ -323,4 +323,95 @@ test.describe('magic between seats', () => {
     await player2.page.evaluate(m => game.sr3e.SR3EWard.applyBacklash({ attackerRef: m, net: 2, spirit: false }), mage.id);
     await expect.poll(down, { timeout: 15_000 }).toBe(5);
   });
+
+  test('an elemental\'s other services, from its window: sustaining, study, remote, none left; and a library (SR3 pp.167, 187)', async ({ janitor, player2 }) => {
+    const page = player2.page, gm = janitor.page;
+    await make(gm, { name: LEAD, ownerUserName: 'Player2', x: 1500, y: 1700, items: [sorcery(6), spell('Flame', 'Manipulation'), spell('Ignite', 'Combat', { duration: 'Instant' })] });
+    const id = await gm.evaluate(async lead => {
+      const L = game.actors.getName(lead);
+      await L.update({ 'system.sustainedSpells': [{ id: 'aaaaaaaaaaaaaaaa', name: 'Flame', force: 4 }] });
+      return (await Actor.create({ name: '__TEST Fire Elemental', type: 'npc', ownership: { default: 0, [game.users.getName('Player2').id]: 3 },
+        flags: { The2ndChumming3e: { isSpirit: true, spiritType: 'elemental', spiritTypeKey: 'fire_elemental', force: 4, services: 3, present: true, conjurerId: L.id, conjurerRef: L.id } } })).id;
+    }, LEAD);
+    created.push(id);
+    await page.evaluate(async n => {
+      window.__warns = []; const w = ui.notifications.warn.bind(ui.notifications); ui.notifications.warn = (m, o) => { window.__warns.push(String(m)); return w(m, o); };
+      const s = game.actors.getName(n).sheet; s._activeTab = 'magic'; await s.render({ force: true });
+    }, LEAD);
+    const sheet = () => page.evaluate(n => game.actors.getName(n).sheet.element.textContent.replace(/\s+/g, ' '), LEAD);
+    const use = async (key, more = async () => {}) => {
+      await clearChatAll(gm);
+      await page.evaluate(({ n, id }) => game.actors.getName(n).sheet.element.querySelector(`[data-action="spiritServices"][data-spirit-id="${id}"]`).click(), { n: LEAD, id });
+      const w = titled(page, /a service \(/);
+      await w.waitFor({ state: 'visible', timeout: 15_000 });
+      await w.locator('#sv-key').selectOption(key);
+      await more(w);
+      await w.getByRole('button', { name: /use the service/i }).click();
+      await page.locator(`${CHAT_LOG} .message`).first().waitFor({ timeout: 15_000 });
+      return (await page.locator(CHAT_LOG).innerText()).replace(/\s+/g, ' ');
+    };
+    const services = () => gm.evaluate(id => game.actors.get(id).getFlag('The2ndChumming3e', 'services'), id);
+
+    expect(await use('sustaining', async w => { await w.locator('#sv-mode').selectOption('turns'); })).toMatch(/Flame is held by the spirit: no TN cost.*4 Combat Turns/);
+    expect(await gm.evaluate(n => { const e = game.actors.getName(n).system.sustainedSpells[0]; return [e.focus, /Fire Elemental/.test(e.spiritHeld)]; }, LEAD)).toEqual([true, true]);
+    await expect.poll(sheet, { timeout: 10_000 }).toMatch(/2 services left/);
+
+    let spells = [];
+    expect(await use('aidStudy', async w => { spells = await w.locator('#sv-spell option').allInnerTexts(); })).toMatch(/4 dice for learning Ignite/);
+    expect(spells, 'fire aids Combat spells only').toEqual(['Ignite (Combat)']);
+    expect(await services()).toBe(1);
+
+    expect(await use('remote')).toMatch(/even its master cannot halt it/);
+    expect(await services(), 'the rest are forfeited').toBe(0);
+    await expect.poll(sheet, { timeout: 10_000 }).toMatch(/on a Remote Service/);
+    expect(await sheet(), 'it still counts').toMatch(/1 \/ 4 elementals bound/);
+    await use('physical');
+    expect(await page.evaluate(() => window.__warns.join('|'))).toContain('has no services left');
+    expect(await gm.evaluate(id => !!game.actors.get(id), id), 'never deleted').toBe(true);
+
+    await page.evaluate(n => game.actors.getName(n).sheet.element.querySelector('[data-action="placeAdd"]').click(), LEAD);
+    const w = titled(page, /Add a place/);
+    await w.waitFor({ state: 'visible', timeout: 15_000 });
+    await w.locator('#pl-rating').fill('4');
+    await expect(w.locator('#pl-note')).toContainText('16,000¥; rented 400¥ an hour');
+    await w.locator('#pl-kind').selectOption('circle');
+    await expect(w.locator('#pl-note')).toContainText('4 hours, 4 m across');
+    await w.locator('#pl-kind').selectOption('library-conj');
+    await w.getByRole('button', { name: /^add$/i }).click();
+    await expect.poll(sheet, { timeout: 10_000 }).toMatch(/Hermetic Library \(Conjuring\) \[4\] rating 4/);
+    await gm.evaluate(id => game.actors.get(id).delete(), id);
+    await expect.poll(() => page.evaluate(n => game.actors.getName(n).sheet.element.querySelectorAll('[data-spirit-id]').length, LEAD), { timeout: 10_000, message: 'its row leaves the open sheet with it' }).toBe(0);
+  });
+
+  test('Spell Defense says when a ward stands between, and not for the mage\'s own (MitS p.83, SR3 p.174)', async ({ janitor, player2 }) => {
+    const page = player2.page, gm = janitor.page;
+    const lead = await make(gm, { name: LEAD, ownerUserName: 'Player2', x: 1300, y: 1700, items: [sorcery(6)] });
+    const other = await make(gm, { name: SPOT, type: 'npc', x: 1300, y: 2300 });
+    const mate = await make(gm, { name: MATE, ownerUserName: 'Player3', x: 2100, y: 1700 });
+    const ward = who => gm.evaluate(async who => (await game.sr3e.SR3EQuery.asGM('sr3e.ward.place',
+      { casterRef: who, sceneId: game.scenes.active.id, center: { x: 1750, y: 1750 }, force: 4, wardType: 'standard', isPermanent: false, weeks: 2, areaRadius: 3 })).id, who);
+    const id = await ward(other.id);
+    created.push(id);
+    const row = async () => {
+      await page.waitForTimeout(800);
+      await fireAndForget(page, `await game.sr3e.SR3EActor.promptSpellDefenseFor(game.actors.getName(${JSON.stringify(LEAD)}));`);
+      const d = titled(page, /Declare Spell Defense/i);
+      await d.waitFor({ state: 'visible', timeout: 20_000 });
+      const t = await d.locator('.sr-target-row', { hasText: MATE }).first().innerText();
+      await closeDialogs(page);
+      return t;
+    };
+    const at = (x, y) => gm.evaluate(({ id, x, y }) => game.scenes.active.tokens.get(id).update({ x, y }, { animate: false, teleport: true }), { id: mate.tokenId, x, y });
+    expect(await row(), 'between them').toContain('through a barrier');
+    await at(1700, 1700);
+    expect(await row(), 'the friend inside').toContain('through a barrier');
+    await at(1300, 2000);
+    expect(await row(), 'a clear line').not.toContain('⚠');
+    await at(2100, 1700);
+    await gm.evaluate(id => game.actors.get(id).update({ 'system.damage': 4 }), id);
+    expect(await row(), 'broken').not.toContain('⚠');
+    await gm.evaluate(async id => { for (const t of game.scenes.active.tokens.filter(t => t.actorId === id)) await t.delete(); await game.actors.get(id).delete(); }, id);
+    created.push(await ward(lead.id));
+    expect(await row(), 'the mage\'s own').not.toContain('⚠');
+  });
 });

@@ -354,6 +354,17 @@ export async function run(t) {
     combat.combatants.contents.find(c => c.id === 'ko').isDefeated = false;
     t.ok('…and once healed (no longer defeated), acts again', combat.buildRoundQueue().some(s => s.id === 'ko'));
   }
+
+  /* ---- IC triggered in pass 2 (MDF p.23) joins the pass under way, and only for that round ---- */
+  {
+    const { combat } = makeCombat([['a', 25], ['b', 15], ['ice', 12]]);
+    combat.round = 1;
+    combat.combatants.contents.find(c => c.id === 'ice').flags.The2ndChumming3e.fromPass = { round: 1, pass: 2 };
+    const at = () => combat.buildRoundQueue().map(s => `${s.id}${s.pass}`);
+    t.eq('IC triggered in pass 2 has no pass 1 slot, and takes its turns from pass 2', at(), ['a1', 'b1', 'a2', 'ice2', 'b2', 'a3', 'ice3']);
+    combat.round = 2;
+    t.eq('…the next round it starts at pass 1 like everyone', at(), ['a1', 'b1', 'ice1', 'a2', 'b2', 'ice2', 'a3']);
+  }
   {
     const { combat, written } = makeCombat([['x', 12, 3], ['ko', 12, 3]]);
     combat.combatants.contents.find(c => c.id === 'ko').isDefeated = true;

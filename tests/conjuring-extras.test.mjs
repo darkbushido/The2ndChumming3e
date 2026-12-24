@@ -3,7 +3,9 @@
  * Aid Sorcery / Aid Study prompts and the sustained-spell record are checked at source level.
  */
 import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 
+const { SR3EConjuring } = await import('../scripts/SR3EConjuring.js');
 const { Conjuring: C } = await import('../scripts/data/conjuring-extras.mjs');
 
 export const name = 'conjuring-extras';
@@ -71,5 +73,20 @@ export async function run(t) {
   t.ok('learning takes Aid Study dice', /sp-aid/.test(learn) && /ctx\.aid/.test(learn));
   t.ok('the sheet lists the summoned spirits', /SR3EConjuring\.spiritsHtml/.test(sheet_));
   t.ok('a service does not delete the spirit it is performed by', !/dismissSpirit/.test(ui.slice(ui.indexOf('async useService'), ui.indexOf('async useService') + 3000)));
+
+  /* ── The open sheet follows the spirit's own flags (found in simulated play, 2026-12-23) ─────────────────── */
+  {
+    const prev = globalThis.game;
+    globalThis.game = { sr3e: { SR3ESpiritSummoning: { _spiritFlag: (a, k) => a?.f?.[k] } } };
+    const mage = { id: 'mage' }, of = who => ({ id: 'sp', f: { isSpirit: true, conjurerRef: who, conjurerId: who } });
+    t.ok('a change to their own spirit redraws the conjurer\'s sheet', SR3EConjuring.redraws(mage, of('mage')));
+    t.ok('somebody else\'s spirit does not', !SR3EConjuring.redraws(mage, of('other')));
+    t.ok('nor does an ordinary actor', !SR3EConjuring.redraws(mage, { id: 'x', f: {} }));
+    t.ok('a spirit handed over leaves the old master\'s sheet', SR3EConjuring.redraws(mage, of('other'), ['sp']));
+    globalThis.game = prev;
+    const sheet = readSource('scripts/sheets/SR3EActorSheet.js');
+    t.ok('the sheet listens for spirits made, changed and removed', /\['createActor', 'updateActor', 'deleteActor'\]\.map\(hook => \[hook, Hooks\.on\(hook, redraw\)\]\)/.test(sheet));
+    t.ok('…and stops listening when it closes', /_onClose\(options\) \{\s*super\._onClose\?\.\(options\);\s*this\._dropSpiritHooks\(\)/.test(sheet));
+  }
   t.ok('the dialog is wired through wait()’s render option, not a hook', !/Hooks\.on\('renderDialogV2'/.test(ui));
 }

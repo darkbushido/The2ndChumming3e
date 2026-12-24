@@ -80,4 +80,42 @@ test.describe('the tracker keeps its place', () => {
     await next(gm);
     expect(await agree(pages), 'then pass 2').toMatch(/2$/);
   });
+
+  test('IC triggered in pass 2 acts in pass 2, and from pass 1 the round after (MDF p.23)', async ({ janitor, player2, player3 }) => {
+    const gm = janitor.page, pages = [gm, player2.page, player3.page], IC = '__TEST Track Ice';
+    for (let i = 0; i < 3; i++) await next(gm);
+    expect(await agree(pages)).toBe('Ann2');
+    const ice = await createTestActor(gm, { name: IC, type: 'npc', x: 1800, y: 1700, system: { attributes: { quickness: { base: 12 }, intelligence: { base: 12 } } } });
+    created.push(ice);
+    const mark = await gm.evaluate(async ({ id, ice }) => {
+      const c = game.combats.get(id);
+      const [d] = await c.createEmbeddedDocuments('Combatant', [{ actorId: ice.id, tokenId: ice.tokenId, sceneId: game.scenes.active.id }]);
+      await game.sr3e.SR3EActor._rollICInitiativeWith(c, [d], -10);      // the Sheaf card's own figure for one pass gone by
+      return c.combatants.get(d.id).initiative;
+    }, { id: combatId, ice });
+    await gm.waitForTimeout(1500);
+    expect(await agree(pages), 'whoever is acting still is').toBe('Ann2');
+    const left = () => gm.evaluate(id => { const c = game.combats.get(id), f = c.flags.The2ndChumming3e; return f.queue.slice(f.queueIndex).map(s => `${c.combatants.get(s.id).name.slice(13)}${s.pass}`); }, combatId);
+    const ices = (await left()).filter(s => s.startsWith('Ice'));
+    expect(ices[0], `Initiative ${mark}`).toBe('Ice2');
+    expect(ices.length, 'one action, and one more a full 10').toBe(Math.ceil(mark / 10));
+    for (let i = (await left()).length; i > 0; i--) { await agree(pages); await next(gm); }
+    await expect.poll(() => gm.evaluate(id => game.combats.get(id).round, combatId), { timeout: 20_000 }).toBe(2);
+    expect((await left()).filter(s => s.startsWith('Ice'))[0], 'a round of its own').toBe('Ice1');
+  });
+
+  test('begun with no scores, the dice typed in one fighter at a time: the highest goes first', async ({ janitor, player2, player3 }) => {
+    const gm = janitor.page, pages = [gm, player2.page, player3.page];
+    combatId = await gm.evaluate(async ({ old, rows }) => {
+      await game.combats.get(old).delete();
+      const sceneId = game.scenes.active.id, c = await Combat.create({ scene: sceneId, active: true });
+      await c.createEmbeddedDocuments('Combatant', rows.map(r => ({ actorId: r.id, tokenId: r.tokenId, sceneId })));
+      await c.startCombat();
+      return c.id;
+    }, { old: combatId, rows: created });
+    for (const [n, v] of [[2, 8], [1, 15], [0, 25]]) { await score(gm, NAMES[n], v); await gm.waitForTimeout(1200); }
+    expect(await agree(pages)).toBe('Ann1');
+    await next(gm);
+    expect(await agree(pages)).toBe('Bob1');
+  });
 });

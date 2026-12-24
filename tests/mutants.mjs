@@ -8174,6 +8174,22 @@ export const MUTANTS = [
 
   /* ── Conjuring extras · SR3 pp.166-167, 184-188 (TODO 369) ───────────────────────────────────── */
   {
+    id: 'conjurer-sheet-keeps-old-services', suite: 'conjuring-extras',
+    was: 'a Remote Service, a call or a stand-by left the conjurer\'s open sheet showing the old services: only the spirit had changed (2026-12-23)',
+    source: { file: 'scripts/sheets/SR3EActorSheet.js', to: "['createActor', 'updateActor', 'deleteActor'].map(hook => [hook, Hooks.on(hook, redraw)])", from: "[]" },
+  },
+  {
+    id: 'triggered-ic-starts-at-pass-one', suite: 'initiative',
+    module: '../scripts/documents/SR3ECombat.js', klass: 'SR3ECombat', proto: true, method: 'buildRoundQueue',
+    was: 'IC triggered in pass 2 was queued from pass 1, already over, so it lost its turn (MDF p.23)',
+    impl: function () {
+      const sr3 = game.settings.get('The2ndChumming3e', 'initiativeMode') === 'sr3', live = this.combatants.contents.filter(c => !c.isDefeated);
+      const rank = new Map(live.map(c => [c.id, c.flags?.The2ndChumming3e?.tieBreak ?? 0])), out = [];
+      for (const c of live) for (let s = Number(c.initiative) || 0, p = 1; s > 0; s -= 10, p++) out.push({ id: c.id, score: s, pass: p });
+      return out.sort((a, b) => (sr3 ? a.pass - b.pass : 0) || (b.score - a.score) || (rank.get(a.id) - rank.get(b.id)) || (a.id > b.id ? 1 : -1));
+    },
+  },
+  {
     id: 'conjuring-aid-sorcery-is-free', suite: 'conjuring-extras', ...CONJEX, method: 'aidSpend',
     was: 'Aid Sorcery dice that did not cost the elemental Force; SR3 p.187: each die reduces its Force by one',
     impl: (force, dice) => ({ dice: Math.min(dice, force), left: force, vanished: false }),

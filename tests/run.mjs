@@ -36,7 +36,7 @@ if (process.env.SR3E_SUITE) {
     if (m.source) {
       globalThis.__SR3E_SOURCE_MUTANT = m.source;
     } else {
-    const target = (await import(m.module))[m.klass];
+    const owner = (await import(m.module))[m.klass], target = m.proto ? owner.prototype : owner;   // proto: an instance method
     if (typeof target?.[m.method] !== 'function') {
       console.error(`mutant ${m.id}: ${m.klass}.${m.method} is not a function`);
       process.exit(2);
