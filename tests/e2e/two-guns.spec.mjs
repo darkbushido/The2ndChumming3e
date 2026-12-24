@@ -177,4 +177,23 @@ test.describe('two guns, one action (TODO 49 / 375)', () => {
     }, SHOOTER);
     for (const s of state) expect([s.ready, s.button], 'only a gun that cleared is in hand and may fire').toEqual([s.drawn, s.drawn]);
   });
+
+  test('Ambidexterity trims the second-firearm modifier, the first gun first (CC p.96)', async ({ player2, player3, janitor }) => {
+    test.slow();
+    const ctx = { player2, player3, janitor };
+    books = await setBook(janitor.page, true);
+    const at = async n => {
+      await janitor.page.evaluate(async ({ s, n, sys }) => {
+        const { AmbidexterityMigration: M } = await import(`/systems/${sys}/scripts/data/ambidexterity-migration.mjs`);
+        const a = game.actors.getName(s);
+        await a.deleteEmbeddedDocuments('Item', a.items.filter(i => i.type === 'edgeflaw').map(i => i.id));
+        await a.createEmbeddedDocuments('Item', [M.edgeData(n)]);      // the Edge is where the points live
+      }, { s: SHOOTER, n, sys: SYSTEM });
+      return (await fire(ctx, { mode: 'SA', other: 'SA' })).shots;
+    };
+    const mods = rows => rows.map(r => Number(r.match(/[+−-]?\d+/)[0].replace('−', '-')));
+    const got = {};
+    for (const n of [2, 4, 6, 8]) { const shots = await at(n); got[n] = mods(shots.map(s => s.row)); expect(shots[0].text, 'the GM is told why').toContain('Ambidexterity applied'); }
+    expect(got).toEqual({ 2: [1, 2], 4: [1, 1], 6: [0, 1], 8: [0, 0] });
+  });
 });
