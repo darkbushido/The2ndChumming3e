@@ -6,7 +6,7 @@ sections; open the cited PDF page for the rule itself (the PDFs are the authorit
 PDFs: `C:\Users\lance\Documents\Github\Shadowrun 3rd Edition PDFs`. SR3 core: PDF page = printed + 2.
 Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
-- `adept-powers.md` eef5349ac25b
+- `adept-powers.md` f4f3c66584ff
 - `chat-cards.md` 780db0c02726
 - `combat-resolution.md` 52b342156697
 - `data-model.md` 872552db1eb7

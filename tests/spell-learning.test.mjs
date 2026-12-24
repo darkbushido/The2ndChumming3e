@@ -74,6 +74,10 @@ export async function run(t) {
   t.is('no tradition: either', SpellLearning.placeCheck(gear, '', 4).ok, true);
   t.ok('a warning names the rating needed', /rating 5; the sheet has 4/.test(SpellLearning.placeCheck(gear, 'Hermetic', 5).text));
 
+  t.is('a magician adept: 6 Spell Points per level of Magical Power (MitS p.22)', SpellPoints.tally({ magicType: 'Adept', magicalPower: 5 }).total, 30);
+  t.ok('…over them warns', /Spent 6 of 0/.test(SpellPoints.tally({ magicType: 'Adept', spells: [{ force: 6 }] }).warnings.join()) && !SpellPoints.tally({ magicType: 'Adept', magicalPower: 1, spells: [{ force: 6 }] }).warnings.length);
+  t.is('a magician gains nothing from it', SpellPoints.allowance('Full Magician', 3), 25);
+
   /* ==== TODO 382: the whole tally ==== */
   const tally = SpellPoints.tally({ magicType: 'Full Magician', spells: [{ force: 5, limitOff: 0 }, { force: 4, limitOff: 2 }],
     foci: [{ cost: 6, force: 2 }, { cost: null, force: null }], spirits: [{ force: 4, services: 4 }] });

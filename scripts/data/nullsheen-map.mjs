@@ -110,7 +110,10 @@ export const NullsheenMagic = {
 
     let magicTradition = '';
     let magicTraditionName = '';
-    if (magicType === 'Adept') magicTradition = '';
+    if (magicType === 'Adept') {
+      magicTradition = '';
+      if (/magician/i.test(tradName)) warnings.push('A magician adept follows a shamanic or hermetic tradition (MitS p.22); the generator has no field for it — pick it on the Magic tab.');
+    }
     else if (FIXED_TRADITION[magicType]) magicTradition = FIXED_TRADITION[magicType];
     else if (magicType === 'Full Magician') {
       magicTradition = NullsheenMagic.traditionIn(tradName);

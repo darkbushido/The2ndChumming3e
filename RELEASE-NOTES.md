@@ -19,6 +19,7 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 - ⚠ **Personal Thermostat has range LOS**, as printed (TWL p.119), not Personal. Owned copies are corrected by the migration.
 - ⚠ **An initiate's Magic rises past 6** (MitS p.58). It was held at Essence, so each grade above it gave no Magic and an adept no Power Point. Each grade now sits on top of what Essence allows; check your initiates' Magic after updating.
 - **An NPC's Shielding and Spell Defense count once** when its own token is on the scene; the target number rose by double.
+- ⚠ **A magician adept can cast and conjure from the sheet** (MitS p.22). The Magic tab hid spells, foci, sustained spells and Conjuring from every adept; with Magical Power they now show below the powers. Shamanic or Hermetic can be picked for an adept, and starting Spell Points are 6 per level of Magical Power.
 - **The cast card names the foci and elemental** that added dice to a spell.
 - **Force an elemental spends on Aid Sorcery stays spent** (SR3 p.187). Asking it for another service used to refill it; now it is back at full Force only once it has vanished and been called again.
 - **An Interception uses the melee weapon in hand** (SR3 p.108), even when another is marked as the one you defend with.

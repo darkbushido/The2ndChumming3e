@@ -4747,11 +4747,13 @@ Setup: a magician (Magic 5, Willpower 5) with two lost-Magic geasa and one ordea
 - [ ] Adept: a **Give up…** button shows on the lost-Magic geas row only (none on a voluntary or an ordeal geas). Confirm: the geas row reads "given up for good", the powers under it are off and stay off (the broken tick is locked on), the other geas is untouched, the geas-given-up block appears.
 - [ ] A voluntary geas on a power (⛓): no Give up button; ✕ still offers a "remove anyway" correction.
 - [ ] ⛓ → New voluntary geas after giving one up: the warn confirm appears.
-- [ ] Magician adept: the Magic tab shows "Magic for Sorcery and Conjuring: 2 = Magical Power 2". Cast a Force 3 spell: the Drain card says Force 3 > Magic 2 — Physical. Spell Pool = ⌊(INT 5 + WIL 4 + 2) ÷ 3⌋ = 3. The adept powers still read Magic 6.
-- [ ] Type 2 in **Power focus Magic**: the line reads "= Magical Power 2 + power focus 2" (4); Spell Pool and the Drain line follow; the adept's own Magic stays 6.
-- [ ] Put a geas on Magical Power (⛓) and tick it broken: the line turns red ("no Magical Skill may be used"), Magic for the skills is 0, and a Sorcery or Conjuring roll posts a warning (it still rolls — nothing is refused).
-- [ ] ⬇ Lose a Magic point (magician adept): the dialog offers "Take the point off Magical Power (2 → 1)". Confirm: Magic 6 → 5, Magical Power level 1, the skills' Magic reads 1. Again at level 1: the label warns it is for good; confirm → Magical Power is removed, Magic for the skills reads 0, "Magical Skills lost for good" is on the sheet.
-- [ ] Drag Magical Power back on after that: a warn notification says it can never be regained (the item is still added).
+- [x] *(live 2026-12-24, `tests/e2e/magician-adept.spec.mjs`)* Magician adept: the Magic tab shows "Magic for Sorcery and Conjuring: 2 = Magical Power 2". Cast a Force 3 spell: the Drain card says Force 3 > Magic 2 — Physical. Spell Pool = ⌊(INT 5 + WIL 4 + 2) ÷ 3⌋ = 3. The adept powers still read Magic 6.
+- [x] *(live 2026-12-24, `tests/e2e/magician-adept.spec.mjs`)* Type 2 in **Power focus Magic**: the line reads "= Magical Power 2 + power focus 2" (4); Spell Pool and the Drain line follow; the adept's own Magic stays 6.
+- [x] *(live 2026-12-24, `tests/e2e/magician-adept.spec.mjs`; a Sorcery cast; a Conjuring roll not pressed)* Put a geas on Magical Power (⛓) and tick it broken: the line turns red ("no Magical Skill may be used"), Magic for the skills is 0, and a Sorcery or Conjuring roll posts a warning (it still rolls — nothing is refused).
+- [x] *(live 2026-12-24, `tests/e2e/magician-adept.spec.mjs`)* ⬇ Lose a Magic point (magician adept): the dialog offers "Take the point off Magical Power (2 → 1)". Confirm: Magic 6 → 5, Magical Power level 1, the skills' Magic reads 1. Again at level 1: the label warns it is for good; confirm → Magical Power is removed, Magic for the skills reads 0, "Magical Skills lost for good" is on the sheet.
+- [x] *(live 2026-12-24, `tests/e2e/magician-adept.spec.mjs`; added from code, not dragged)* Drag Magical Power back on after that: a warn notification says it can never be regained (the item is still added).
+- [x] *(live 2026-12-24, `tests/e2e/magician-adept.spec.mjs`)* Magician adept: under the Adept Powers the Magic tab has the spells with **Cast**, Sustained Spells, Foci and Conjuring, and *Spell Points n / 12* (6 per level of Magical Power, MitS p.22). Picking **Hermetic** or **Shamanic** keeps the type Adept. An adept without Magical Power, and with no spell on the sheet, shows none of it.
+- [ ] Magician adept: Spend Karma → Magic lists *Watcher spirit…* and *Ally spirit…*; importing a Nullsheen *Magician's Way* file says to pick the tradition.
 
 ## 156. 🔮 Foci as items — dice, Magic and sustaining (TODO 369 part 1 — SR3 pp.189-191, p.305; **full Foundry restart** — the gear model gained fields; reload all clients)
 Setup: a mage (Magic 5, Intelligence 4, Sorcery, Conjuring, a Fireball and a Heal spell, in combat) and a second character to target. Join as the mage's player.
@@ -5318,10 +5320,10 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [x] **⚡ Surprise** (beside Street on the sheet): Reaction 5 → 5 dice, TN 4. Tick *ambusher who delayed*: TN 2. Add **Lightning Reflexes 4**: 7 dice, the card says *+2 Reaction*. **Combat Paralysis** makes the TN 6, **Deaf** 8. Nothing is rolled until you press Roll.
 - [ ] **Perception**: **Blind** ticks +6; **Deaf** on a sound test ticks +4; **Color Blind** is listed UNTICKED (tick it: +4); **Night Blindness** appears only in Minimal Light or Full Darkness. The TN follows the ticks.
 - [ ] **Night Vision** on a human: the ranged visibility window treats the dark like a low-light metahuman; with **Cybereyes** installed it does not. A **Blind** character's vision note shows *⚖ Blind: +6*.
-- [ ] **Focused Concentration** on a mage with Sorcery 3, Intelligence 5: the sheet says *Intelligence + 1* (6); the sustain warning appears at the 7th spell, not the 4th.
+- [x] *(live 2026-12-24, `tests/e2e/magician-adept.spec.mjs`; on a magician adept)* **Focused Concentration** on a mage with Sorcery 3, Intelligence 5: the sheet says *Intelligence + 1* (6); the sustain warning appears at the 7th spell, not the 4th.
 - [ ] **Resistance to Pathogens**: the Body roll offers a *disease only* die, unticked; **Weak Immune System** offers -1. **Natural Immunity (Kamikaze)**: a resist card for Kamikaze says it; for Jazz it does not.
 - [ ] **Matrix**: a **Cracker (Access)** decker's Access System Test gets +1 die and the card says so; a Control test does not. **Choker** takes one die off its subsystem. Hacking actions the same.
-- [ ] **Vehicle Empathy**: the driving dialog's Handling is 1 lower for that driver. **Water Sprite**: an Athletics (swim) card carries the note; a Pistols card does not. **Simsense Vertigo**: +1 only while Active.
+- [ ] *(live 2026-12-24, `tests/e2e/edges-initiative.spec.mjs`; the Handling and the Vertigo half; Water Sprite not yet)* **Vehicle Empathy**: the driving dialog's Handling is 1 lower for that driver. **Water Sprite**: an Athletics (swim) card carries the note; a Pistols card does not. **Simsense Vertigo**: +1 only while Active.
 - [ ] **Daredevil**: the row's box reads *Used this session*; **🎲 Use the point** posts a request card and the GM's ✅ does the rest (see §208).
 - [ ] **Ambidexterity migration**: on an old world, a character with the old field at 4 and no Edge gets an **Ambidexterity 4** Edge after the restart, the two-weapon TN uses it, and the Attributes box now just shows the value (read-only). A second restart makes no second Edge. An NPC the same.
 - [ ] **Quality items**: a hand-made `quality` item (invalid after the restart) becomes an Edge or Flaw of the same name; an empty one is deleted; the world loads either way.
@@ -5383,8 +5385,8 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 ## 214. ⚡ Simsense Vertigo and Combat Paralysis reach the Initiative roll (TODO 436 — SRComp pp.25, 22; JS only, **reload all clients**; a character with Reaction 5 and 1d6, a second with 3 dice of wired reflexes, in an encounter)
 *Live 2026-12-22 (mcp-api, driven from the console): the -1, the paralysis minimum, No, and not asking twice all pass for a one-die character; three dice and a Shift-click are still to do.*
 
-- [ ] Give the first the **Simsense Vertigo** Flaw, box clear: Initiative is the usual 5 + 1d6. Tick **Active**: the card shows "⚖ Simsense Vertigo -1 (SRComp p.25) → 4 base" and the score is 4 + the die. A Shift-click physical-dice roll shows the same base.
-- [ ] Give the second **Combat Paralysis** and Begin Encounter: a dialog offers the minimum (base + 3, every die a 1). Yes: three 1s, the card says Combat Paralysis took the minimum. No: it rolls normally. Next round it does NOT ask. A combatant added mid-combat is asked on its first roll only.
+- [x] *(live 2026-12-24, `tests/e2e/edges-initiative.spec.mjs`)* Give the first the **Simsense Vertigo** Flaw, box clear: Initiative is the usual 5 + 1d6. Tick **Active**: the card shows "⚖ Simsense Vertigo -1 (SRComp p.25) → 4 base" and the score is 4 + the die. A Shift-click physical-dice roll shows the same base.
+- [x] *(live 2026-12-24, `tests/e2e/edges-initiative.spec.mjs`; three dice, rolled from the combatant, not Begin Encounter)* Give the second **Combat Paralysis** and Begin Encounter: a dialog offers the minimum (base + 3, every die a 1). Yes: three 1s, the card says Combat Paralysis took the minimum. No: it rolls normally. Next round it does NOT ask. A combatant added mid-combat is asked on its first roll only.
 - [x] A character with neither Edge/Flaw rolls exactly as before.
 
 ## 215. 🧱 A push stopped at a wall offers +2 TN, can't step back (TODO 313 ruling — SR3 p.124; JS only, **reload all clients**; as §210 plus Player2 owning the target)
@@ -5446,7 +5448,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 ## 221. 🏁 The chase window's Initiative carries Simsense Vertigo (TODO 358 follow-up, SRComp p.25; JS only, **reload all clients**; a vehicle chase with a rigger or driver who has the Simsense Vertigo Flaw, Active ticked)
 
-- [ ] Add a vehicle with that driver to 🚗 Vehicle Chase and press its **Roll Initiative**. The driver's row ends in an amber "-1 Simsense Vertigo -1 (SRComp p.25)" and the score is one lower than the same roll with Active unticked (roll a few times; repeat with the driver jumped in).
+- [ ] *(live 2026-12-24, `tests/e2e/edges-initiative.spec.mjs`; driver at the wheel, not jumped in)* Add a vehicle with that driver to 🚗 Vehicle Chase and press its **Roll Initiative**. The driver's row ends in an amber "-1 Simsense Vertigo -1 (SRComp p.25)" and the score is one lower than the same roll with Active unticked (roll a few times; repeat with the driver jumped in).
 - [ ] A passenger with the Flaw gets the same note on their own row; a passenger without it shows none. With Active unticked nobody shows it.
 - [ ] The vehicle's own Initiative roll from its sheet (jumped in or remote control) still shows the -1 as before.
 

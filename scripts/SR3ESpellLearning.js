@@ -4,6 +4,7 @@
  * and Karma is only charged by a button the player presses.
  */
 import { SpellLearning, SpellPoints } from './data/spell-learning.mjs';
+import { MagicalPower } from './data/magical-power.mjs';
 import { SpellLimits } from './data/spell-limits.mjs';
 import { TotemSpellDice } from './data/totem-spell-dice.mjs';
 import { GoodKarma as GK, KarmaPool } from './data/karma-uses.mjs';
@@ -218,7 +219,7 @@ export class SR3ESpellLearning {
       .map(i => ({ force: i.system.force, limitOff: SpellLimits.learningReduction(i) }));
     const foci = SR3ESpellLearning.bondedFoci(actor);
     const spirits = isCharacter ? (sys.startingSpirits ?? []) : [];
-    const t = SpellPoints.tally({ magicType, bought, spells, foci: foci.filter(f => !f.out), spirits });
+    const t = SpellPoints.tally({ magicType, magicalPower: MagicalPower.level(MagicalPower.find(actor.items)), bought, spells, foci: foci.filter(f => !f.out), spirits });
     const fociRows = foci.map(f => `<label style="display:flex;gap:6px;align-items:center">
         <input type="checkbox" class="sr-sp-focus" data-item-id="${f.id}" ${f.out ? '' : 'checked'} title="Untick a focus bonded later with Karma"/>
         <span>${attr(f.name)} — ${f.cost === null ? 'Force ? (not counted)' : `${f.cost} point${f.cost === 1 ? '' : 's'}`}</span></label>`).join('');
@@ -229,7 +230,7 @@ export class SR3ESpellLearning {
         <button type="button" class="btn-xs sr-sp-spirit-del" data-index="${i}" title="Remove">✕</button></div>`).join('');
     return `
       <div style="margin-bottom:8px;font-size:12px;color:${t.warnings.length ? 'var(--sr-amber)' : 'var(--sr-muted)'}"
-           title="Creation only (SR3 pp.54-60): 25 full / 35 aspected; spells 1 per Force, foci 1 per bonding Karma, spirits Force + 2 per service; extra points 25,000¥ each, 50 in all; Force 6 at most.">
+           title="Creation only (SR3 pp.54-60): 25 full / 35 aspected / 6 per level of Magical Power (MitS p.22); spells 1 per Force, foci 1 per bonding Karma, spirits Force + 2 per service; extra points 25,000¥ each, 50 in all; Force 6 at most.">
         Spell Points: <strong>${t.spent} / ${t.total}</strong>
         <span style="color:var(--sr-muted)">(spells ${t.spells} · foci ${t.foci} · spirits ${t.spirits})</span>
         <label style="margin-left:6px">bought <input type="number" name="system.spellPointsBought" value="${bought}" min="0" style="width:44px"/></label>

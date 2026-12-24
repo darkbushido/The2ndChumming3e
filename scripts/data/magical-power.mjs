@@ -30,6 +30,14 @@ export const MagicalPower = {
   /** The Magical Power item among an actor's items, or null. */
   find(items) { return [...(items ?? [])].find(i => MagicalPower.isPower(i)) ?? null; },
 
+  /**
+   * Does the Magic tab show the Sorcery and Conjuring blocks? Every magician, and a magician adept, who follows the standard rules for
+   * both (p.22). An adept without Magical Power sees them only while a spell or conjuring entry is on the sheet, so nothing owned is hidden.
+   */
+  showsSkills(magicType, items) {
+    return magicType !== 'Adept' || [...(items ?? [])].some(i => MagicalPower.isPower(i) || i?.type === 'spell' || i?.type === 'summoning');
+  },
+
   /** Its level: a levelled power's `level` (at least 1 as bought). */
   level(item) {
     if (!item) return 0;

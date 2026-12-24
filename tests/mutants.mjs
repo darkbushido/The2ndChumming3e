@@ -11939,5 +11939,15 @@ MUTANTS.push(
     was: 'the repair of old imports wrote over a bonus the GM had typed',
     impl(item) { return this._orig({ ...item, system: { ...item.system, bonusRea: 0, bonusInitDice: 0 } }); },
   },
+  {
+    id: 'magician-adept-no-spells-shown', suite: 'magical-power', module: '../scripts/data/magical-power.mjs', klass: 'MagicalPower', method: 'showsSkills',
+    was: 'the Magic tab hid spells, Cast, sustained spells, foci and Conjuring from every adept, so a magician adept could not cast from the sheet (MitS p.22)',
+    impl: magicType => magicType !== 'Adept',
+  },
+  {
+    id: 'magician-adept-no-spell-points', suite: 'spell-learning', module: '../scripts/data/spell-learning.mjs', klass: 'SpellPoints', method: 'allowance',
+    was: 'a magician adept had 0 starting Spell Points instead of 6 per level of Magical Power (MitS p.22)',
+    impl: magicType => ({ 'Full Magician': 25, Adept: 0, '': 0 }[magicType] ?? 35),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

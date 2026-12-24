@@ -20,7 +20,7 @@ export const POINT_CAP = 50;
 export const FORCE_CAP = 6;
 export const SPIRIT_CAP = 6;
 export const SERVICE_CAP = 6;
-export const SPELL_POINTS = { full: 25, aspected: 35, adept: 0 };
+export const SPELL_POINTS = { full: 25, aspected: 35, adept: 0, perMagicalPower: 6 };
 const ASPECTED = ['Conjurer', 'Sorcerer', 'Elementalist', 'Shamanist', 'Wu Fa'];
 
 const n = v => Math.max(0, Math.floor(Number(v) || 0));
@@ -94,14 +94,14 @@ export const SpellLearning = {
 };
 
 export const SpellPoints = {
-  /** Free points by the actor's Magic Type name ('Full Magician', an aspected type, 'Adept', or other). */
-  allowance(magicType) {
+  /** Free points by the actor's Magic Type name; a magician adept has 6 per level of Magical Power (MitS p.22). */
+  allowance(magicType, magicalPower = 0) {
     if (magicType === 'Full Magician') return SPELL_POINTS.full;
     if (ASPECTED.includes(magicType)) return SPELL_POINTS.aspected;
-    return SPELL_POINTS.adept;
+    return SPELL_POINTS.adept + (magicType === 'Adept' ? SPELL_POINTS.perMagicalPower * n(magicalPower) : 0);
   },
   /** Free plus purchased, held to the cap of 50 (a warning, never a refusal — see `warnings`). */
-  total(magicType, bought = 0) { return SpellPoints.allowance(magicType) + n(bought); },
+  total(magicType, bought = 0, magicalPower = 0) { return SpellPoints.allowance(magicType, magicalPower) + n(bought); },
   /** 1 point per Force; a limit taken off the cost (p.60 examples) comes off. */
   spellCost: (force, limitOff = 0) => Math.max(0, n(force) - n(limitOff)),
   /** Bonding a focus: 1 point per Karma of its bonding cost. */
@@ -112,21 +112,21 @@ export const SpellPoints = {
    * The whole creation tally (pp.54-60). `spells` are `{ force, limitOff }`, `foci` `{ cost, force }` (bonding
    * Karma), `spirits` `{ force, services }`. A focus of unknown cost counts as nothing.
    */
-  tally({ magicType = '', bought = 0, spells = [], foci = [], spirits = [] } = {}) {
+  tally({ magicType = '', magicalPower = 0, bought = 0, spells = [], foci = [], spirits = [] } = {}) {
     const sum = list => list.reduce((t, x) => t + x, 0);
     const spellPts = sum(spells.map(s => SpellPoints.spellCost(s.force, s.limitOff)));
     const fociPts = sum(foci.map(f => SpellPoints.focusCost(f.cost)));
     const spiritPts = sum(spirits.map(s => SpellPoints.spiritCost(s.force, s.services)));
     const spent = spellPts + fociPts + spiritPts;
-    const warnings = SpellPoints.warnings({ magicType, bought, spent, spirits,
+    const warnings = SpellPoints.warnings({ magicType, magicalPower, bought, spent, spirits,
       forces: [...spells.map(s => s.force), ...foci.map(f => f.force)] });
-    return { spells: spellPts, foci: fociPts, spirits: spiritPts, spent, total: SpellPoints.total(magicType, bought), warnings };
+    return { spells: spellPts, foci: fociPts, spirits: spiritPts, spent, total: SpellPoints.total(magicType, bought, magicalPower), warnings };
   },
   /** Nuyen for `bought` extra points. */
   nuyenFor: bought => n(bought) * POINTS_PER_EXTRA_NUYEN,
   /** Warnings only: over the allowance, over 50 in all, or a Force above 6. */
-  warnings({ magicType = '', bought = 0, spent = 0, forces = [], spirits = [] } = {}) {
-    const out = [], free = SpellPoints.allowance(magicType), total = free + n(bought);
+  warnings({ magicType = '', magicalPower = 0, bought = 0, spent = 0, forces = [], spirits = [] } = {}) {
+    const out = [], free = SpellPoints.allowance(magicType, magicalPower), total = free + n(bought);
     if (n(bought) && free === 0) out.push('Only full and aspected magicians may buy Spell Points.');
     if (total > POINT_CAP) out.push(`Free plus bought Spell Points (${total}) pass the creation cap of ${POINT_CAP}.`);
     if (n(spent) > total) out.push(`Spent ${n(spent)} of ${total} Spell Points.`);

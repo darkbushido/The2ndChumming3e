@@ -4,6 +4,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { installGlobals, installGame } from './helpers/foundry.mjs';
+import { readSource } from './helpers/source.mjs';
 installGlobals();
 const { SR3E, adeptPowerKind, attributeBoostTarget } = await import('../scripts/config.js');
 installGame({ sr3e: { SR3E: { ...SR3E, adeptPowerKind, attributeBoostTarget } } });
@@ -99,6 +100,16 @@ export async function run(t) {
   t.is('lost for good: 0 with no item', adept([], { magic: 6, lost: true }).system.attributes.magic.skillValue, 0);
   t.is('a plain adept has none: reads Magic', SR3EActor.skillMagic(adept([power('Killing Hands', {})], { magic: 5 }).system.attributes), 5);
   t.is('a non-adept is untouched', SR3EActor.skillMagic({ magic: { base: 4, value: 4 } }), 4);
+
+  /* ── The Magic tab: a magician adept has the Sorcery and Conjuring blocks (they were hidden from every adept) ── */
+  t.ok('a magician adept sees them', MagicalPower.showsSkills('Adept', [MP(2)]));
+  t.ok('a plain adept does not', !MagicalPower.showsSkills('Adept', [power('Killing Hands', {})]));
+  t.ok('…unless a spell on the sheet would be hidden', MagicalPower.showsSkills('Adept', [{ type: 'spell', name: 'Heal' }]));
+  t.ok('a magician always does', MagicalPower.showsSkills('Full Magician', []) && MagicalPower.showsSkills('', []));
+  t.ok('an adept may pick the tradition a magician adept must (p.22)', ['Shamanic', 'Hermetic', 'Somatic'].every(x => SR3E.magicTypes.find(m => m.name === 'Adept').traditions.includes(x)));
+  const tabSrc = readSource('scripts/sheets/SR3EActorSheet.js');
+  t.ok('the tab asks the rule', tabSrc.includes("${MagicalPower.showsSkills(magicType, actor.items) ? `"));
+  t.ok('the over-limit line names the limit in force', tabSrc.includes('Sustaining more spells than ${A.sustainLimitSaid(actor)}'));
 
   /* ── Source-level: the wiring ── */
   const read = p => readFileSync(new URL(p, import.meta.url), 'utf8');

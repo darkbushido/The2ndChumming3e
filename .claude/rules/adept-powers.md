@@ -62,6 +62,8 @@ is reference-only by design.
   `geasa`); an adept ONE at a time (the record stays with `givenUp: true`, which `AdeptGeasa.isBroken` reads as broken
   forever — powers off, no Magic offset, still in the Power Point budget). Both write `geasClosed` + `geasaGivenUp`;
   a later initiation or new geas WARNS (`SR3EInitiation.warnClosed`), never refuses. Initiation cannot shed it.
+- The Magic tab shows Sorcery, foci and Conjuring for an adept when `MagicalPower.showsSkills` says so (Magical Power, or a spell on the
+  sheet); a tradition is Shamanic or Hermetic, and starting Spell Points are 6 per level (MitS p.22).
 - ⚠ **Magical Power** (MitS pp.22, 24, TODO 397 — `scripts/data/magical-power.mjs`): its LEVEL is the Magic for Sorcery and
   Conjuring, written to `attr.magic.skillValue` in `prepareDerivedData` and read through `SR3EActor.skillMagic` (Spell Pool,
   Drain's Physical test, conjuring Force, banishing, spell defence). `magicAttribute` stays the adept's own Magic (powers,

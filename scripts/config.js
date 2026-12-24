@@ -1628,7 +1628,7 @@ export const SR3E = {
     { name: 'Elementalist',  traditions: ['Hermetic'],             astral: 'perception' },
     { name: 'Shamanist',     traditions: ['Shamanic'],             astral: 'perception' },
     { name: 'Wu Fa',         traditions: ['Shamanic', 'Hermetic'], astral: 'perception' },   // MitS p.19: a wuxing aspected magician, one stem
-    { name: 'Adept',         traditions: ['Somatic'],              astral: 'perception' },
+    { name: 'Adept',         traditions: ['Somatic', 'Shamanic', 'Hermetic'], astral: 'perception' },   // a magician adept picks shamanic or hermetic (MitS p.22)
   ],
 
   // Full TOTEMS list (core + expanded/MITS), sorted alphabetically

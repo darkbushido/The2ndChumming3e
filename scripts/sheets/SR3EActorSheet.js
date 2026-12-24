@@ -1,4 +1,5 @@
 import { AdeptGeasa } from '../data/adept-geasa.mjs';
+import { MagicalPower } from '../data/magical-power.mjs';
 import { KarmaAward } from '../data/karma-award.mjs';
 import { KarmaPool } from '../data/karma-uses.mjs';
 import { Geasa } from '../data/geasa.mjs';
@@ -3410,7 +3411,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         </div>
         ${pwRows}
         <button type="button" class="btn-add" data-action="itemCreate" data-type="adeptpower">+ Add Power</button>`;
-      })() : `
+      })() : ''}
+      ${MagicalPower.showsSkills(magicType, actor.items) ? `
       ${SR3ESpellLearning.panelHtml(actor, magicType)}
       ${!isConjurer ? `
       <div style="display:flex;align-items:center;gap:16px;margin-bottom:8px">
@@ -3455,7 +3457,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         <button type="button" class="btn-add" data-action="controlSpirit" title="Contest control of a spirit — SR3 p.189">🌀 Control a Spirit</button>
       </div>
       ` : ''}
-      `}
+      ` : ''}
       ${this._magicNotesCard(magicType, magicTotem, magicElement, magicStem)}
     </div>`;
   }
@@ -3921,7 +3923,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           ${held} / ${limit} (${actor.system.derived?.edgeFlaw?.sustainLimitPlus != null ? 'Intelligence + 1' : 'Sorcery'})${tn ? ` · <strong>+${tn} TN</strong> on every test, Drain included — not Damage Resistance` : ''}
         </span>
       </div>
-      ${over ? `<div class="sr-alert sr-alert--danger" style="margin-bottom:6px">⚠ Sustaining more spells than the Sorcery rating allows (SR3 p.178) — the GM's call.</div>` : ''}
+      ${over ? `<div class="sr-alert sr-alert--danger" style="margin-bottom:6px">⚠ Sustaining more spells than ${A.sustainLimitSaid(actor)} — the GM's call.</div>` : ''}
       ${rows}
       <button type="button" class="btn-add" data-action="sustainAdd">+ Sustain a spell</button>`;
   }
@@ -6884,7 +6886,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         }
       }
       // Spirits (MitS pp.88, 98, 100, 108-113) — a conjurer's Good Karma.
-      if ((sys.magicType ?? '') !== 'Adept') {
+      if ((sys.magicType ?? '') !== 'Adept' || AdeptGeasa.isMagicianAdept(sys.magicType, actor.items)) {
         magicHtml.push(row('watcher', 'Watcher spirit…', 'MitS p.100 — 1 Karma a week (or 1,000¥ of materials)', 1, 1 <= karma));
         for (const sp of game.sr3e.SR3EConjuring.spirits(actor).filter(x => x.elemental && !x.guard)) {
           const c = GuardSpirits.karma(sp.force);
