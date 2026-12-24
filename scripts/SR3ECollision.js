@@ -390,6 +390,18 @@ export class SR3ECollision {
         q('#cl-soak').value = v?.system?.attributes?.body?.base ?? 4;
         if (chaseSpeeds[v?.id] != null) q('#cl-kmh').value = chaseSpeeds[v.id];
       };
+      // The other vehicle: never the striking one, with its own Body dice and its chase speed.
+      const fillOther = () => {
+        const o = actorFrom(q('#cl-other').value);
+        q('#cl-osoak').value = o?.system?.attributes?.body?.base ?? 4;
+        if (chaseSpeeds[o?.id] != null) q('#cl-okmh').value = chaseSpeeds[o.id];
+      };
+      const refreshOther = () => {
+        const was = q('#cl-other').value, self = q('#cl-vehicle').value;
+        q('#cl-other').innerHTML = optV(vehicles.filter(a => a.id !== self));
+        if (was && was !== self) q('#cl-other').value = was;
+        fillOther();
+      };
       const refreshKind = () => {
         const k = el.querySelector('input[name="cl-kind"]:checked')?.value;
         for (const s of ['pedestrian', 'vehicle', 'barrier']) q(`#cl-sec-${s}`).style.display = s === k ? '' : 'none';
@@ -421,13 +433,14 @@ export class SR3ECollision {
         }
         q('#cl-preview').textContent = text;
       };
-      q('#cl-vehicle').addEventListener('change', () => { refreshAboard(); preview(); });
+      q('#cl-vehicle').addEventListener('change', () => { refreshAboard(); refreshOther(); preview(); });
+      q('#cl-other').addEventListener('change', () => { fillOther(); preview(); });
       el.querySelectorAll('input[name="cl-kind"]').forEach(r => r.addEventListener('change', () => { refreshKind(); preview(); }));
       el.querySelectorAll('input[name="cl-how"]').forEach(r => r.addEventListener('change', refreshHow));
       q('#cl-material').addEventListener('change', () => { q('#cl-br').value = SR3E.barrierRatings[parseInt(q('#cl-material').value)]?.br ?? 0; preview(); });
       q('#cl-beat').addEventListener('input', () => { q('#cl-beat').dataset.touched = '1'; });
       ['#cl-kmh', '#cl-okmh', '#cl-br'].forEach(s => q(s).addEventListener('input', preview));
-      refreshAboard(); refreshKind(); refreshHow(); preview();
+      refreshAboard(); refreshOther(); refreshKind(); refreshHow(); preview();
     };
 
     const read = (el, mode) => {
@@ -495,7 +508,7 @@ export class SR3ECollision {
         </div>
         <div id="cl-sec-vehicle" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 10px;align-items:end">
           <label style="${FIELD};grid-column:1/-1">Which vehicle
-            <select id="cl-other">${optV(vehicles.filter(a => a.id !== start.id))}</select></label>
+            <select id="cl-other"></select></label>
           <label style="${FIELD}" title="A head-on collision: enter its speed as a negative number, so the difference is the sum.">Its speed (km/h)
             <input id="cl-okmh" type="number" step="1" value="0"/></label>
           <label style="${FIELD}">Its soak dice

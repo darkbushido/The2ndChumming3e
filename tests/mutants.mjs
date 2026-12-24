@@ -12030,5 +12030,10 @@ MUTANTS.push(
     was: 'Every player at the table got the red rings of one player\'s scan: a whisper reaches every client (found live 2026-12-24)',
     source: { file: 'scripts/sr3e.js', to: 'if (scan && message.isContentVisible) SR3EVisibleThreat', from: 'if (scan) SR3EVisibleThreat' },
   },
+  {
+    id: 'collision-other-vehicle-four-dice', suite: 'collisions',
+    was: 'The other vehicle in a collision soaked with 4 dice whatever its Body, and could be the striking vehicle itself (found 2026-12-24)',
+    source: { file: 'scripts/SR3ECollision.js', to: "refreshAboard(); refreshOther(); refreshKind();", from: 'refreshAboard(); refreshKind();' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

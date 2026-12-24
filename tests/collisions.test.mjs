@@ -6,7 +6,7 @@
  * The dialog, the buttons and the entry points live in code that cannot be imported without Foundry, so
  * those are SOURCE-LEVEL invariants, backed by TESTING.md §51 in a live world.
  */
-import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 import { installGlobals, installGame, makeActor } from './helpers/foundry.mjs';
 installGlobals();
 globalThis.foundry.utils.escapeHTML ??= s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -18,7 +18,7 @@ const { SR3ECollision } = await import('../scripts/SR3ECollision.js');
 
 export const name = 'collisions';
 
-const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
+const read = readSource;
 const table = SR3EActor.crashDamage;                       // the ONE Impact Damage Levels Table
 const code  = x => (x.level ? `${x.power}${x.level}` : 'none');
 
@@ -208,6 +208,9 @@ export async function run(t) {
   t.ok('the Braking Test is a follow-up registered on SR3EActor.FOLLOW_UPS', /collisionBraking:\s+\['SR3ECollision', 'brakingRolled'\]/.test(actorSrc));
   t.ok('…and rollPool hands `followUp` to the wave card', (actorSrc.match(/followUp:\s+options\.followUp\s+\?\? null/g) ?? []).length === 2);
   t.ok('the class is registered on game.sr3e', /SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet,/.test(sr3e));
+  t.ok('the other vehicle brings its own Body dice and speed, and is never the striking one',
+    /refreshAboard\(\); refreshOther\(\); refreshKind\(\)/.test(coll) && /filter\(a => a\.id !== self\)/.test(coll)
+    && /#cl-osoak'\)\.value = o\?\.system\?\.attributes\?\.body\?\.base/.test(coll));
   t.ok('the resolve button is GM-only and one-shot', /sr-collision-resolve-btn[\s\S]{0,400}!game\.user\.isGM\) return _denyBtn[\s\S]{0,400}_claimBtn\(btn, mid, 'collisionresolve', i\)/.test(sr3e));
   t.ok('…the barrier button too', /sr-collision-barrier-btn[\s\S]{0,400}!game\.user\.isGM\) return _denyBtn[\s\S]{0,400}_claimBtn\(btn, mid, 'collisionbarrier', i\)/.test(sr3e));
   t.ok('…and the GM owes the resolve step (no actor key in its payload)', !/(actorId|vehicleActorId)/.test(
