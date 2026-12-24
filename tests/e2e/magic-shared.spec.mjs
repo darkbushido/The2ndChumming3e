@@ -468,4 +468,110 @@ test.describe('magic between seats', () => {
     await cast('.sr-soak-btn');
     expect(await gm.locator(`${CHAT_LOG} .sr-dodge-declare-btn`).count(), 'nothing left to dodge with').toBe(0);
   });
+
+  test('projection: the button, the hours and the return are each one card, and the turn is charged (SR3 pp.172-174)', async ({ janitor, player2 }) => {
+    const page = player2.page, gm = janitor.page;
+    const m = await make(gm, { name: LEAD, ownerUserName: 'Player2', x: 1500, y: 1700, system: { attributes, magicType: 'Full Magician', magicTradition: 'Shamanic' } });
+    const combatId = await gm.evaluate(async t => {
+      const c = await Combat.create({ scene: game.scenes.active.id, active: true });
+      await c.createEmbeddedDocuments('Combatant', [{ tokenId: t, sceneId: game.scenes.active.id, actorId: game.scenes.active.tokens.get(t).actorId, initiative: 15 }]);
+      await c.startCombat();
+      return c.id;
+    }, m.tokenId);
+    try {
+      const complex = () => gm.evaluate(id => game.sr3e.SR3EActionLedger.ledgerOf(game.combats.get(id).combatants.contents[0]).complex ?? 0, combatId);
+      const click = sel => page.evaluate(({ n, sel }) => game.actors.getName(n).sheet.element.querySelector(sel).click(), { n: LEAD, sel });
+      const last = page.locator(`${CHAT_LOG} .chat-message`).last(), cards = page.locator(`${CHAT_LOG} .chat-message`);
+      const away = () => page.evaluate(n => game.actors.getName(n).sheet.element.querySelector('.sr-astral-away span')?.textContent ?? '', LEAD);
+      await page.evaluate(async n => { const a = game.actors.getName(n); a.sheet._activeTab = 'magic'; await a.sheet.render({ force: true }); }, LEAD);
+      await clearChatAll(gm);
+      const before = await complex();
+      await click('[data-action="setAstralMode"][data-mode="astral"]');
+      await expect(last).toContainText('Exclusive Complex Action', { timeout: 20_000 });
+      await expect(last).toContainText('1 Essence at the end of each hour');
+      await expect.poll(complex, { timeout: 20_000 }).toBe(before + 1);
+      expect(await cards.count(), 'one card').toBe(1);
+      const figures = () => page.evaluate(n => { const s = game.actors.getName(n).system; return [s.attributes.essence.value, s.attributes.magic.value]; }, LEAD);
+      const was = await figures();
+      for (let h = 1; h <= 6; h++) { await click('[data-action="astralHour"][data-delta="1"]'); await expect.poll(away, { timeout: 15_000 }).toContain(`Body Essence ${6 - h} / 6`); }
+      await expect(last).toContainText('it dies');
+      await click('[data-action="astralHour"][data-delta="-1"]');
+      await expect.poll(away, { timeout: 15_000 }).toContain('Body Essence 1 / 6');
+      expect(await figures(), 'Essence and Magic themselves are untouched').toEqual(was);
+      await click('[data-action="setAstralMode"][data-mode="astral"]');
+      await expect(last).toContainText('Returns to the body', { timeout: 20_000 });
+      await expect(last).toContainText("5 Essence");
+      await expect.poll(() => page.evaluate(n => { const s = game.actors.getName(n).system; return [s.astralMode === 'astral', s.astralHours]; }, LEAD), { timeout: 15_000 }).toEqual([false, 0]);
+    } finally { await gm.evaluate(id => game.combats.get(id)?.delete(), combatId); }
+  });
+
+  test('domains: the summon window warns, leaving one offers to cancel, and sunrise sends the nature spirits away (SR3 pp.184, 186)', async ({ janitor, player2, player3 }) => {
+    const page = player2.page, gm = janitor.page, FOREST = '__TEST Forest Spirit', CITY = '__TEST City Spirit', FIRE = '__TEST Fire Elemental';
+    const lead = await make(gm, { name: LEAD, ownerUserName: 'Player2', x: 1500, y: 1700, system: { attributes, magicType: 'Full Magician', magicTradition: 'Shamanic' },
+      items: [{ name: 'Conjuring', type: 'skill', system: { rating: 6, linkedAttribute: 'willpower' } }] });
+    const spirits = {};
+    for (const [name, cat, key] of [[FOREST, 'nature', 'forest_spirit'], [CITY, 'nature', 'city_spirit'], [FIRE, 'elemental', 'fire_elemental']]) {
+      spirits[name] = await make(gm, { name, type: 'npc', x: 1700, y: 1700 });
+      await gm.evaluate(async ({ id, L, cat, key }) => { await game.actors.get(id).update({ flags: { The2ndChumming3e: { isSpirit: true, spiritType: cat, spiritCategory: cat, spiritTypeKey: key, force: 3, services: key === 'city_spirit' ? 0 : 3, present: true, conjurerId: L, conjurerRef: L } } }); },
+        { id: spirits[name].id, L: lead.id, cat, key });
+    }
+    await page.evaluate(async n => { const a = game.actors.getName(n); a.sheet._activeTab = 'magic'; await a.sheet.render({ force: true }); }, LEAD);
+    const domain = d => page.evaluate(({ n, d }) => { const s = game.actors.getName(n).sheet.element.querySelector('select[name="system.domain"]'); s.value = d; s.dispatchEvent(new Event('change', { bubbles: true })); }, { n: LEAD, d });
+    const now = () => gm.evaluate(n => game.actors.getName(n).system.domain, LEAD);
+    await domain('Forest');
+    await expect.poll(now, { timeout: 15_000 }).toBe('Forest');
+
+    const open = async () => {
+      await fireAndForget(page, `await game.sr3e.SR3ESpiritSummoning.openSummonDialog(game.actors.getName(${JSON.stringify(LEAD)}));`);
+      const d = titled(page, /Summon Spirit/i);
+      await d.waitFor({ state: 'visible', timeout: 20_000 });
+      return d;
+    };
+    let d = await open();
+    expect(await d.locator('#sr3e-spirit-type').inputValue(), 'the domain picks the spirit').toBe('forest_spirit');
+    await expect(d.locator('#sr3e-domain-warn')).toContainText('one per domain');
+    await d.locator('#sr3e-spirit-type').selectOption('hearth_spirit');
+    await expect(d.locator('#sr3e-domain-warn')).toContainText("This spirit's domain is Home; you are in Forest");
+    await closeDialogs(page);
+    await gm.evaluate(n => game.actors.getName(n).update({ 'system.astralMode': 'astral' }), LEAD);
+    d = await open();
+    await expect(d.locator('#sr3e-domain-warn')).toContainText('not possible while astrally projecting');
+    await d.locator('#sr3e-spirit-force').fill('1');
+    await d.getByRole('button', { name: /^summon$/i }).click();
+    await expect(page.locator(CHAT_LOG), 'warned, never refused').toContainText(/Conjuring|Summon/i, { timeout: 20_000 });
+    await gm.evaluate(n => game.actors.getName(n).update({ 'system.astralMode': 'physical' }), LEAD);
+
+    await clearChatAll(gm);
+    await domain('Home');
+    const card = page.locator(`${CHAT_LOG} .chat-message`).filter({ hasText: /cancels its remaining services/ });
+    await card.waitFor({ timeout: 20_000 });
+    await expect(card).toContainText(FOREST); await page.waitForTimeout(1500);
+    await expect(card, 'one card').toHaveCount(1);
+    await expect(card).not.toContainText(CITY); await expect(card).not.toContainText(FIRE);
+    await expect(player3.page.locator(`${CHAT_LOG} .sr-domain-cancel-btn`).last(), 'not their shaman').toBeDisabled();
+    await clickNewestChatButton(page, '.sr-domain-cancel-btn');
+    await expect.poll(() => flagOf(gm, FOREST, 'services'), { timeout: 15_000 }).toBe(0);
+
+    const combatId = await gm.evaluate(async t => {
+      const c = await Combat.create({ scene: game.scenes.active.id, active: true });
+      await c.createEmbeddedDocuments('Combatant', [{ tokenId: t, sceneId: game.scenes.active.id, actorId: game.scenes.active.tokens.get(t).actorId, initiative: 9 }]);
+      return c.id;
+    }, spirits[FOREST].tokenId);
+    try {
+      await clearChatAll(gm);
+      await fireAndForget(gm, `await (await import('/systems/The2ndChumming3e/scripts/SR3EAstralDomains.js')).SR3EAstralDomains.openSunrise();`);
+      const w = titled(gm, /Sunrise \/ Sunset/);
+      await w.waitFor({ state: 'visible', timeout: 20_000 });
+      await expect(w).toContainText(FOREST); await expect(w).toContainText(CITY); await expect(w).not.toContainText(FIRE);
+      const boxes = w.locator('input[type="checkbox"]');
+      for (let i = 0; i < await boxes.count(); i++) expect(await boxes.nth(i).isChecked()).toBe(true);
+      await w.locator('label', { hasText: CITY }).locator('input').uncheck();
+      await w.getByRole('button', { name: /they depart/i }).click();
+      await expect.poll(() => gm.evaluate(({ ids, combatId }) => [ids.map(id => !!game.actors.get(id)), game.scenes.active.tokens.filter(t => t.actorId === ids[0]).length, game.combats.get(combatId)?.combatants.size ?? 0],
+        { ids: [FOREST, CITY, FIRE].map(n => spirits[n].id), combatId }), { timeout: 20_000 }).toEqual([[false, true, true], 0, 0]);
+      const vanish = page.locator(`${CHAT_LOG} .chat-message`).filter({ hasText: /The nature spirits vanish/ });
+      await expect(vanish).toHaveCount(1);
+      await expect(vanish).toContainText(FOREST); await expect(vanish).not.toContainText(CITY);
+    } finally { await gm.evaluate(id => game.combats.get(id)?.delete(), combatId); }
+  });
 });

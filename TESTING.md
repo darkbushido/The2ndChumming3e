@@ -4555,11 +4555,11 @@ Player mage (Magic 6) with *Detect Life* [F4], one ally token and one enemy toke
 
 ## 136. 🌌 Astral projection and spirit domains (TODO 371 — SR3 pp.172-174, 184, 186; needs a FULL Foundry restart: data model changed)
 
-- [ ] A Full Magician in combat presses **Astral Plane**: a card (Exclusive Complex Action, 1 Essence an hour, both movement rates) and the tracker pips fill. Pressing it again posts the return card.
-- [ ] While projecting: **+1 h / −1 h** move "Body Essence x / y" and post a card; at 0 the card says the body dies. The Essence attribute and Magic do not change. Returning clears the hours.
-- [ ] A Shamanic character has **Current domain** on the Magic tab and it survives a reload. With Forest set, the summon dialog preselects the Forest Spirit; choosing a Hearth Spirit, a second Forest Spirit, or summoning while projecting warns and still lets you roll.
-- [ ] With a Forest Spirit holding services, change the domain: a card lists it. Player2 (not the owner) cannot press **Cancel remaining services**; the owner can, the spirit goes to 0 services and stays.
-- [ ] GM → Rollable Tables → **🌅 Sunrise / Sunset**: lists nature spirits only (no elemental), all ticked; untick one, confirm — the others' actors, tokens and combatants are gone and one card is posted.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`: the Complex Action read from the ledger, not the pips)* A Full Magician in combat presses **Astral Plane**: a card (Exclusive Complex Action, 1 Essence an hour, both movement rates) and the tracker pips fill. Pressing it again posts the return card.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* While projecting: **+1 h / −1 h** move "Body Essence x / y" and post a card; at 0 the card says the body dies. The Essence attribute and Magic do not change. Returning clears the hours.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`: saved to the actor; not reloaded)* A Shamanic character has **Current domain** on the Magic tab and it survives a reload. With Forest set, the summon dialog preselects the Forest Spirit; choosing a Hearth Spirit, a second Forest Spirit, or summoning while projecting warns and still lets you roll.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`: refused to Player3)* With a Forest Spirit holding services, change the domain: a card lists it. Player2 (not the owner) cannot press **Cancel remaining services**; the owner can, the spirit goes to 0 services and stays.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`: opened from code, not from the sidebar button)* GM → Rollable Tables → **🌅 Sunrise / Sunset**: lists nature spirits only (no elemental), all ticked; untick one, confirm — the others' actors, tokens and combatants are gone and one card is posted.
 
 ## 137. 🔮 Magical groups and strictures (TODO 378 — MitS pp.62-65; needs a FULL Foundry restart: new actor fields)
 1. As GM: Rollable Tables → **🔮 Magical Groups**. New group "Order", strictures Sacrifice, Geasa, Oath; 7 other members; dues 500¥; link ticked. A player sees no button.

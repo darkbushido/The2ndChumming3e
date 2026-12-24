@@ -8174,6 +8174,11 @@ export const MUTANTS = [
 
   /* ── Conjuring extras · SR3 pp.166-167, 184-188 (TODO 369) ───────────────────────────────────── */
   {
+    id: 'sheet-edit-saved-twice-at-once', suite: 'astral-domains',
+    was: 'one edit on the character sheet was saved by the field and by the form at the same moment, so changing the domain posted two cards (2026-12-23)',
+    source: { file: 'scripts/sheets/SR3EActorSheet.js', to: 'try { await saving; }', from: 'try { void saving; }' },
+  },
+  {
     id: 'failed-cast-hides-its-tn', suite: 'elemental-spells',
     was: 'a failed cast gave its TN without the reasons (running +4, the GM\'s modifier); only a successful one showed them (2026-12-23)',
     source: { file: 'scripts/documents/SR3EActor.js', to: '0 successes vs TN ${tn}${tnWhy} — spell fails', from: '0 successes — spell fails' },

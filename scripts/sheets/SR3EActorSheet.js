@@ -455,7 +455,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     if (!this.isEditable) return;
 
     html.querySelectorAll('input, select, textarea').forEach(el =>
-      el.addEventListener('change', ev => this._onFieldChange(ev))
+      el.addEventListener('change', ev => { this._fieldSave = this._onFieldChange(ev); })
     );
 
     // Matrix tab: make program rows draggable
@@ -1023,6 +1023,17 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
    */
   _prepareSubmitData(event, form, formData, updateData) {
     return GmOnlyFields.strip(super._prepareSubmitData(event, form, formData, updateData), game.user.isGM);
+  }
+
+  /**
+   * One edit reaches the actor twice: `_onFieldChange` saves the field, then `submitOnChange` sends the whole form. Sent together,
+   * both compared against the OLD actor, so a rule that reacts to a change fired twice (two "leaving a domain" cards, 2026-12-23).
+   * The form waits for the field's own save, and then differs only in what that save did not cover.
+   */
+  async _processSubmitData(event, form, submitData, options) {
+    const saving = this._fieldSave;
+    try { await saving; } catch { /* reported by its own save */ }
+    return super._processSubmitData(event, form, submitData, options);
   }
 
  /**

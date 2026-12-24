@@ -1,6 +1,7 @@
 /**
  * Astral projection and nature-spirit domains · SR3 pp.172-174, 184, 186. TODO 371.
  */
+import { readSource } from './helpers/source.mjs';
 import { readFileSync } from 'node:fs';
 import { AstralProjection } from '../scripts/data/astral-projection.mjs';
 import { SpiritDomains } from '../scripts/data/spirit-domains.mjs';
@@ -83,4 +84,10 @@ export async function run(t) {
   t.ok('cancelling writes through the GM', ui.includes("asGM('sr3e.actor.set'"));
   t.ok('the Essence Attribute is never written', !/system\.attributes\.essence/.test(ui));
   t.ok('the summon dialog shows the warnings', summon.includes('SpiritDomains.summonWarnings'));
+
+  /* One edit on the sheet is one change: the form's save waits for the field's own (two identical domain cards, 2026-12-23). */
+  const sheetSrc = readSource('scripts/sheets/SR3EActorSheet.js');
+  t.ok('the field\'s save is kept', /this\._fieldSave = this\._onFieldChange\(ev\)/.test(sheetSrc));
+  t.ok('the form\'s save waits for it',
+    /async _processSubmitData\([^)]*\) \{\s*const saving = this\._fieldSave;\s*try \{ await saving; \}[^\n]*\n\s*return super\._processSubmitData/.test(sheetSrc));
 }
