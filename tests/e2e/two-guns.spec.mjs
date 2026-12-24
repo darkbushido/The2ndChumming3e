@@ -5,6 +5,7 @@
  * (the recoil and the second-firearm row) and the action ledger off the combatant flag.
  */
 import { test, expect } from './fixtures.mjs';
+import { MOD_EFFECTS } from '../../scripts/data/mod-effects.mjs';
 import {
   fireAndForget, selectTarget, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs, SYSTEM,
 } from './foundry.mjs';
@@ -54,6 +55,7 @@ test.describe('two guns, one action (TODO 49 / 375)', () => {
 
   test.afterEach(async ({ janitor, player2, player3 }) => {
     await closeDialogs(player2.page, player3.page, janitor.page);
+    await janitor.page.evaluate(async () => { const sc = game.scenes.active; if (sc.grid.distance !== 1) await sc.update({ 'grid.distance': 1 }); });
     await janitor.page.evaluate(id => game.combats.get(id)?.delete(), combatId).catch(() => {});
     if (books) await janitor.page.evaluate(({ sys, b }) => game.settings.set(sys, b.key, b.was), { sys: SYSTEM, b: books });
     books = null;
@@ -82,6 +84,7 @@ test.describe('two guns, one action (TODO 49 / 375)', () => {
     await w.getByRole('button', { name: /set target number/i }).click();
     const opts = dlg(player2.page, /Weapon Roll Options/i);
     await opts.waitFor({ state: 'visible', timeout: 30_000 });
+    seen.range = await opts.locator('#sr-range option:checked').innerText();
     seen.opts = (await opts.innerText()).replace(/\s+/g, ' ');
     await opts.locator('#sr-pool').fill('0');
     await opts.getByRole('button', { name: /confirm|roll/i }).first().click();
@@ -156,6 +159,30 @@ test.describe('two guns, one action (TODO 49 / 375)', () => {
     expect(r.shots).toHaveLength(2);
     await expect.poll(async () => (await log(janitor.page)).at(-1).label, { timeout: 15_000 }).toMatch(/Gun L \(FA\) \+ Gun R \(FA\)/);
     expect((await log(janitor.page)).at(-1).action).toMatch(/auto/i);
+  });
+
+  test('SA beside a full-auto gun offers no full auto; two guns withdraw the scope (CC p.94)', async ({ player2, player3, janitor }) => {
+    const ctx = { player2, player3, janitor }, page = player2.page;
+    books = await setBook(janitor.page, true);
+    await gear(page, { 'Gun L': { 'system.mode': 'SA/BF/FA' }, 'Gun R': { 'system.mode': 'SA/BF/FA' } });
+    await page.evaluate(({ n, eyes }) => game.actors.getName(n).createEmbeddedDocuments('Item', [eyes]), { n: SHOOTER,
+      eyes: { name: 'Eyes, Vision Magnification, Electronic', type: 'cyberware', system: { rating: 1, modifiers: MOD_EFFECTS['cyberware|Eyes, Vision Magnification, Electronic'] } } });
+    // Heavy pistol bands 5 / 20 / 40 / 60 m: the mark at Long.
+    // The test scene is 23 m wide, so its squares count 10 m for this shot.
+    await janitor.page.evaluate(async ({ s, m }) => {
+      const sc = game.scenes.active, t = n => sc.tokens.find(x => x.name === n);
+      await sc.update({ 'grid.distance': 10 });
+      await sc.updateEmbeddedDocuments('Token', [{ _id: t(s).id, x: 500, y: 500 }, { _id: t(m).id, x: 500, y: 800 }], { animate: false, teleport: true });
+    }, { s: SHOOTER, m: MARK });
+    await expect.poll(() => page.evaluate(([s, m]) => { const c = n => canvas.tokens.placeables.find(t => t.name === n); return Math.round(game.sr3e.SR3EItem._measureDistance(c(s), c(m))); }, [SHOOTER, MARK]), { timeout: 30_000 }).toBe(30);   // the token glides there on this client
+    const r = await fire(ctx, { mode: 'SA', other: 'SA' });
+    expect(r.modes).toContain('BF');
+    expect(r.modes, 'full auto pairs only with full auto').not.toContain('FA');
+    expect(r.shots[0].range).toMatch(/^Long/);
+    expect(r.shots[0].opts).toMatch(/no magnification with a gun in each hand/);
+    const one = await fire(ctx, { mode: 'SA', both: false });
+    expect(one.shots[0].range, 'one gun: a step nearer').toMatch(/^Medium/);
+    expect(one.shots[0].opts).toMatch(/magnification 1/);
   });
 
   test('drawing two guns at once: one Quick Draw, two tests at TN 6 (p.107)', async ({ player2, janitor }) => {

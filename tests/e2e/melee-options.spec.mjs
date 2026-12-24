@@ -110,6 +110,36 @@ test.describe('melee declarations', () => {
     expect(c.atkTN, '+4, and +2 a further attack this phase where the flow counts one').toBeGreaterThanOrEqual(7);
   });
 
+  test('Ambidexterity 6: half the ordinary skill and no +4; a defender with two blades gets nothing (CC p.96)', async ({ player2, player3, janitor }) => {
+    const page = player2.page;
+    await hold(page, ['Katana', 'Knife']);
+    await janitor.page.evaluate(async ({ atk, def, sys, items }) => {
+      const { AmbidexterityMigration: M } = await import(`/systems/${sys}/scripts/data/ambidexterity-migration.mjs`);
+      const a = game.actors.getName(atk), d = game.actors.getName(def);
+      await a.items.getName('Off-Hand Edged Weapons').delete();
+      await a.createEmbeddedDocuments('Item', [M.edgeData(6)]);
+      const made = await d.createEmbeddedDocuments('Item', items);
+      await d.updateEmbeddedDocuments('Item', made.filter(i => i.type === 'melee').map(i => ({ _id: i.id, 'system.ready': true })));
+      await d.update({ 'system.equippedMelee': made.find(i => i.name === 'Sword').id });
+    }, { atk: ATK, def: DEF, sys: SYSTEM, items: [skill('Edged Weapons', 5), skill('Off-Hand Edged Weapons', 4), blade('Sword', 'EDG', 1), blade('Dagger Knife', 'EDG')] });
+    await expect.poll(() => page.evaluate(n => game.actors.getName(n).system.derived?.edgeFlaw?.ambidexterity, ATK)).toBe(6);
+    const d = await declare(page, 'Katana');
+    await d.locator('#sr-second-cs').selectOption({ label: 'Knife' });
+    await d.getByRole('button', { name: /confirm/i }).click();
+    const c = await card(page);
+    expect([c.atkTN, c.dice, c.poolMax], 'Reach even; 5 + half of 5; the Pool allowed').toEqual([4, 7, 5]);
+    expect(c.text).toContain('Katana + Knife');
+    expect(c.text).not.toContain('Sword +');
+    expect(await page.evaluate(sel => Number(document.querySelector(sel).querySelector('.sr-melee-def-skill-dice').value), c.sel), 'the defender: Edged Weapons alone').toBe(5);
+
+    // The Weapons tab shows the points, and hides them with the book off.
+    const line = () => janitor.page.evaluate(async n => { const s = game.actors.getName(n).sheet; s._activeTab = 'weapons'; await s.render({ force: true }); await new Promise(r => setTimeout(r, 300));
+      return s.element.querySelector('.sr-hands-line').textContent.replace(/\s+/g, ' '); }, ATK);
+    expect(await line()).toMatch(/Ambidexterity 6/);
+    await janitor.page.evaluate(async ({ sys, b }) => game.settings.set(sys, 'allowedBooks', { ...b, cc: false }), { sys: SYSTEM, b: was.books });
+    expect(await line()).not.toContain('Ambidexterity');
+  });
+
   test('two spurs: the matched blades, or a second weapon, never both (SR3 p.121)', async ({ player2 }) => {
     const page = player2.page;
     await hold(page, ['Spur', 'Second Spur']);

@@ -4575,10 +4575,10 @@ Player mage (Magic 6) with *Detect Life* [F4], one ally token and one enemy toke
 
 Start a combat with a character, a wounded NPC, a vehicle with a VCR rigger (control mode VCR) and a grenade thrower.
 
-- [ ] Sheet: walk and run rates show by the Initiative block (a dwarf runs ×2). Declare **Running** on one and **Stationary** on another, then attack: the GM window has those rows ticked and marked "declared". The next Combat Turn clears the declaration.
+- [x] *(live 2026-12-23, `tests/e2e/gm-window-declared.spec.mjs`)* Sheet: walk and run rates show by the Initiative block (a dwarf runs ×2). Declare **Running** on one and **Stationary** on another, then attack: the GM window has those rows ticked and marked "declared". The next Combat Turn clears the declaration.
 - [x] *(live 2026-12-23, `tests/e2e/grenades-prone.spec.mjs`: the sheet button; the token HUD's not pressed)* **Go prone / Stand up** (sheet and token HUD): spends a Simple Action. A wounded character standing up rolls Willpower (2); a success offers the button that clears Prone.
-- [ ] Astral mode **Dual**: spends a Simple Action, and a firearm, Driving or Stealth test shows +2. Tick **Dual-natured by nature**: no +2. Spellcasting never takes it.
-- [ ] Laser sight at over 50 m, or in Heavy Smoke: the −1 stays ticked and a warning line shows.
+- [x] *(live 2026-12-23, `tests/e2e/gm-window-declared.spec.mjs`: a rifle shot and Stealth; Driving not checked)* Astral mode **Dual**: spends a Simple Action, and a firearm, Driving or Stealth test shows +2. Tick **Dual-natured by nature**: no +2. Spellcasting never takes it.
+- [x] *(live 2026-12-23, `tests/e2e/gm-window-declared.spec.mjs`)* Laser sight at over 50 m, or in Heavy Smoke: the −1 stays ticked and a warning line shows.
 - [x] *(live 2026-12-23, `tests/e2e/grenades-prone.spec.mjs`: aimed and thrown by a player)* Throw a grenade: the card says when it goes off and no soak cards appear until the GM presses **💥 Detonate**. Tick **explodes on impact**: it resolves at once. A player sees the button disabled.
 - [x] *(live 2026-12-23, `tests/e2e/grenades-prone.spec.mjs`: launched from code; the tick on the launcher's own sheet not used)* Launch a mini-grenade at under 5 m: the card says it did not arm, with a GM override. Tick **safety disabled** on the launcher: it arms.
 - [x] *(live 2026-12-23, `tests/e2e/grenades-prone.spec.mjs`)* System settings → optional grenade damage rule on: the detonation rolls half the Power (rounded up) against TN 4 to stage.
@@ -4628,14 +4628,14 @@ Setup: a scene with a mage and **two unlinked tokens of one NPC** (same sidebar 
 - [ ] Declare 1 Spell Defense die on Goon B: only B's successes drop on the Resist card.
 
 ## 143. ⚔⚔ Two weapons, the Cannon Companion rules (TODO 375 — CC pp.94-96; needs a FULL Foundry restart and `npm run packs:install`: `ambidexterity` is a new actor field, four Off-Hand skills are new pack entries; turn the `cc` source book ON)
-- [ ] Weapons tab, hands line: with `cc` on there is an **Ambidexterity** box (GM only, 0-8); with `cc` off it is gone, and none of the steps below applies (two guns behave as §40).
+- [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`; the points are shown, not typed: they come from the Edge since TODO 434)* Weapons tab, hands line: with `cc` on there is an **Ambidexterity** box (GM only, 0-8); with `cc` off it is gone, and none of the steps below applies (two guns behave as §40).
 - [x] *(live 2026-12-23, `tests/e2e/two-guns.spec.mjs`; the points are the Ambidexterity Edge's since TODO 432)* Two ready pistols, **Fire both**, Ambidexterity 0 → the GM window shows "Using a second firearm +2" on each. At 2: +1 on the first gun, +2 on the second; at 4: +1 and +1; at 6: 0 and +1; at 8: 0 and 0 (the note says Ambidexterity applied).
-- [ ] Two full-auto guns (SMGs): choose FA on one → the other's list shows only FA and a rounds box; Confirm → one **Complex** action in the ledger, two attack tests, each with the other's recoil added. Choose SA → the other offers SA/BF only.
-- [ ] A gun with an imaging scope (or a shooter with Vision Magnification) at Long range, **Fire both** → the range box stays at Long with "🔭 … no magnification with a gun in each hand"; untick Fire both → it shifts as before.
-- [ ] Drag **Off-Hand Edged Weapons** from the Skills compendium (rating 4). Ready a katana and a knife, attack with the katana → the called-shot dialog offers **Two weapons** (Knife; a pole arm or fists are not listed). Choose it → the card reads "Katana + Knife", skill dice +2, "half the Off-Hand skill", Pool max = the Edged Weapons rating, damage and Reach the katana's.
-- [ ] Without the Off-Hand skill: dice + half Quickness, +4 on the attack TN, Pool max 0, typed pool dice are refused back to 0 with a note. With Ambidexterity 6: half the knife's ordinary skill, no +4.
+- [x] *(live 2026-12-23, `tests/e2e/two-guns.spec.mjs`)* Two full-auto guns (SMGs): choose FA on one → the other's list shows only FA and a rounds box; Confirm → one **Complex** action in the ledger, two attack tests, each with the other's recoil added. Choose SA → the other offers SA/BF only.
+- [x] *(live 2026-12-23, `tests/e2e/two-guns.spec.mjs`: cybereyes with Vision Magnification 1; not a scope on the gun)* A gun with an imaging scope (or a shooter with Vision Magnification) at Long range, **Fire both** → the range box stays at Long with "🔭 … no magnification with a gun in each hand"; untick Fire both → it shifts as before.
+- [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`: the skill made on the actor, not dragged from the compendium)* Drag **Off-Hand Edged Weapons** from the Skills compendium (rating 4). Ready a katana and a knife, attack with the katana → the called-shot dialog offers **Two weapons** (Knife; a pole arm or fists are not listed). Choose it → the card reads "Katana + Knife", skill dice +2, "half the Off-Hand skill", Pool max = the Edged Weapons rating, damage and Reach the katana's.
+- [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`; typing dice back to 0 not checked)* Without the Off-Hand skill: dice + half Quickness, +4 on the attack TN, Pool max 0, typed pool dice are refused back to 0 with a note. With Ambidexterity 6: half the knife's ordinary skill, no +4.
 - [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`)* Two spurs: the dialog shows the matched-blade box; picking a second weapon unticks and greys it, "— one weapon —" ticks it again.
-- [ ] The defender holding two blades gets no off-hand dice.
+- [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`)* The defender holding two blades gets no off-hand dice.
 
 ## 144. 🎲 Initiation tests — ordeals and learning (TODO 381 — MitS pp.58-61, 69-70; needs a FULL Foundry restart: `metamagicAttempts` is new)
 
