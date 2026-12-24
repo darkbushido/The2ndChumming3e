@@ -182,9 +182,8 @@ test.describe('movement (TODO 390 / 429)', () => {
     await page.evaluate(() => canvas.tokens.hud.close());
   });
 
-  test('dragged by the mouse: green, yellow, red against the round, and running is taken when offered (TODO 429)', async ({ janitor }) => {
-    const page = janitor.page;
-    await start(page);
+  /** Drag a token with the mouse, by metres from where it stood, and keep what Foundry asked our ruler for by the distance it asked about. */
+  async function grab(page, name) {
     const at = await page.evaluate(async ({ SCENE, n }) => {
       const t = canvas.tokens.get(game.scenes.getName(SCENE).tokens.find(x => x.name === n).id);
       await canvas.animatePan({ x: t.center.x + 500, y: t.center.y + 100, scale: 0.6, duration: 0 });
@@ -199,25 +198,33 @@ test.describe('movement (TODO 390 / 429)', () => {
       window.__rulerBack = () => { MIM.LONG_PRESS_DURATION_MS = press; P._getSegmentStyle = seg; P._getWaypointLabelContext = lab; };
       const c = canvas.clientCoordinatesFromCanvas(t.center);
       return { x: c.x, y: c.y, m: 50 * 0.6 };
-    }, { SCENE, n: RUNNER });
+    }, { SCENE, n: name });
     await page.waitForTimeout(500);
+    // Slowly: the software renderer draws a couple of frames a second, and Foundry hovers, grabs and drags a frame at a time.
+    await page.mouse.move(at.x - 60, at.y - 60);
+    await page.waitForTimeout(800);
+    const drag = async (from, to) => {
+      const put = async m => { await page.mouse.move(at.x + m * at.m, at.y); await page.waitForTimeout(800); };
+      await put(from - 0.1); await put(from);
+      await page.mouse.down();
+      for (const m of to) { await put(m - 0.1); await put(m); }
+      await page.mouse.up();
+    };
+    const seen = rates => page.evaluate(async r => {
+      const { MoveBudget } = await import('/systems/The2ndChumming3e/scripts/data/move-budget.mjs');
+      const name = { [MoveBudget.colour(1, r)]: 'green', [MoveBudget.colour(r.walk + 1, r)]: 'yellow', [MoveBudget.colour(r.run + 1, r)]: 'red' };
+      return { seg: Object.fromEntries(Object.entries(window.__ruler.seg).map(([d, c]) => [d, name[c] ?? c])), lab: window.__ruler.lab };
+    }, rates);
+    return { drag, seen };
+  }
+
+  test('dragged by the mouse: green, yellow, red against the round, and running is taken when offered (TODO 429)', async ({ janitor }) => {
+    const page = janitor.page;
+    await start(page);
+    const { drag, seen } = await grab(page, RUNNER);
     try {
-      // Slowly: the software renderer draws a couple of frames a second, and Foundry hovers, grabs and drags a frame at a time.
-      await page.mouse.move(at.x - 60, at.y - 60);
-      await page.waitForTimeout(800);
-      const drag = async (from, to) => {
-        const put = async m => { await page.mouse.move(at.x + m * at.m, at.y); await page.waitForTimeout(800); };
-        await put(from - 0.1); await put(from);
-        await page.mouse.down();
-        for (const m of to) { await put(m - 0.1); await put(m); }
-        await page.mouse.up();
-      };
       await drag(0, [1, 2, 4, 10, 25, 10]);
-      const got = await page.evaluate(async () => {
-        const { MoveBudget } = await import('/systems/The2ndChumming3e/scripts/data/move-budget.mjs');
-        const r = { walk: 6, run: 18 }, name = { [MoveBudget.colour(1, r)]: 'green', [MoveBudget.colour(10, r)]: 'yellow', [MoveBudget.colour(30, r)]: 'red' };
-        return { seg: Object.fromEntries(Object.entries(window.__ruler.seg).map(([d, c]) => [d, name[c] ?? c])), lab: window.__ruler.lab };
-      });
+      const got = await seen({ walk: 6, run: 18 });
       expect([got.seg[4], got.seg[10], got.seg[25]], JSON.stringify(got.seg)).toEqual(['green', 'yellow', 'red']);
       expect(got.lab[10]).toMatch(/^10 m \/ walk 6 · run 18/);
       // Nothing was declared: past the walk, running is offered, and taken here.
@@ -240,6 +247,28 @@ test.describe('movement (TODO 390 / 429)', () => {
         finally { await game.settings.set('The2ndChumming3e', 'moveRuler', true); }
       }, { SCENE, n: RUNNER });
       expect(more.off, JSON.stringify(more)).not.toBe(more.on);
+    } finally { await page.evaluate(() => window.__rulerBack?.()); }
+  });
+
+  test('a vehicle\'s ruler: green to its Speed, yellow to 1.5 times, and no question asked (SR3 p.132)', async ({ janitor }) => {
+    const page = janitor.page, CAR = '__TEST Move Car';
+    ids.push(await page.evaluate(async ({ CAR, SCENE, id }) => {
+      const scene = game.scenes.getName(SCENE), a = await Actor.create({ name: CAR, type: 'vehicle', system: { attributes: { speed: { base: 20, value: 20 } } } });
+      const [t] = await scene.createEmbeddedDocuments('Token', [(await a.getTokenDocument({ x: 100, y: 500 })).toObject()]);
+      await game.combats.get(id).createEmbeddedDocuments('Combatant', [{ actorId: a.id, tokenId: t.id, sceneId: scene.id, initiative: 30 }]);
+      return a.id;
+    }, { CAR, SCENE, id: combatId }));
+    await start(page);
+    expect(await acting(page)).toBe(CAR);
+    const { drag, seen } = await grab(page, CAR);
+    try {
+      await drag(0, [2, 10, 25, 35]);
+      const got = await seen({ walk: 20, run: 30 });
+      expect([got.seg[10], got.seg[25], got.seg[35]], JSON.stringify(got.seg)).toEqual(['green', 'yellow', 'red']);
+      expect(got.lab[25]).toMatch(/^25 m \/ Speed 20 · max 30/);
+      await page.waitForTimeout(1500);
+      expect(await titled(page, PROMPT).count(), 'nothing to declare').toBe(0);
+      expect(await titled(page, /switch to running/i).count()).toBe(0);
     } finally { await page.evaluate(() => window.__rulerBack?.()); }
   });
 });

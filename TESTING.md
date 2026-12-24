@@ -5268,7 +5268,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] Declared **Running**: moving 10 m offers nothing; moving 25 m offers nothing (red ruler only).
 - [ ] Nothing declared and you move: offered to declare Walking (within 6 m) or Running.
 - [ ] Next Combat Turn: the declaration is cleared (as before), the ruler restarts at 0 m, and the movement history is gone.
-- [ ] The Speed 20 vehicle token: ruler green to 20 m, yellow to 30 m, red beyond; label "Speed 20 · max 30". No declaration prompt for it.
+- [x] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`, a real mouse drag)* The Speed 20 vehicle token: ruler green to 20 m, yellow to 30 m, red beyond; label "Speed 20 · max 30". No declaration prompt for it.
 - [ ] GM turns the setting **off**, reload: the plain player-coloured Foundry ruler, no prompts or offers, and Foundry's own per-turn history clear is back.
 - [ ] Out of combat (or before Begin Encounter) the ruler is the plain one.
 - [ ] **Units:** set the scene's grid to 5 ft per square (units ft) and drag a Quickness 6 character 6 squares (30 ft = 9.1 m): the ruler is **yellow** (past 6 m walking), the label reads metres ("9.14 m / walk 6 · run 18"), not 30. Set the grid back to metres afterwards.
@@ -5536,9 +5536,9 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* A player leads a ritual with another player's mage and an NPC spotter: **The team goes dual-natured** sets all three, and **Everyone back to their own state** returns all three. Before the fix the button died at the first teammate.
 - [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* **Aid Sorcery** lent to another player's mage is recorded on them; they draw its dice, and at Force 0 the spirit is marked vanished though they do not own it.
 - [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* **Hand over** an elemental: the new master's player owns it and sees it under Spirits and places.
-- [ ] A GM's mage banishes a player's spirit and loses: the player's client rolls, and the mage's Magic is down for the fight. The same for a ward's backlash.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`; the hits were given, not rolled)* A GM's mage banishes a player's spirit and loses: the player's client rolls, and the mage's Magic is down for the fight. The same for a ward's backlash.
 
 ## 234. 🏃 A charge into Full Defense (found by simulated play 2026-12-23, CC p.86; JS only, **reload all clients**)
 - [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`; also the unhurt/hurt split: +2 on the Knockdown Test when the counter-blow lands)* A fighter on Full Defense blocks a charging attacker: the card says *Charge failed* and gives the attacker, and only them, a **Quickness (5) Test**. Before the fix nothing followed.
-- [ ] The defender does not block but dodges clean: the same button on the dodge's card.
-- [ ] The dodge is not enough: the Damage Code staged on that card has the charge's **+1 Power**.
+- [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`; the dodge's figures were set, not rolled)* The defender does not block but dodges clean: the same button on the dodge's card.
+- [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`)* The dodge is not enough: the Damage Code staged on that card has the charge's **+1 Power**.

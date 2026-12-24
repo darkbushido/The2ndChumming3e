@@ -223,4 +223,47 @@ test.describe('melee declarations', () => {
     await quick.evaluate(b => b.click());
     await expect(page.locator(CHAT_LOG)).toContainText(/falls prone|keeps their feet/, { timeout: 20_000 });
   });
+
+  test('a charge into Full Defense that is not blocked: dodged clean costs the Quickness Test, getting through keeps +1 Power (SR3 p.124, CC p.86)', async ({ player2, player3, janitor }) => {
+    const page = player2.page, foe = player3.page;
+    /** Neither side hits at TN 30, a tie is no block. The dodge's figures are set on its button, so the dice do not decide. */
+    const dodge = async (change, action) => {
+      await clearChatAll(janitor.page);
+      await janitor.page.evaluate(async n => { await game.actors.getName(n).update({ 'system.fullDefense': true }); }, DEF);
+      await hold(page, ['Knife']);
+      const d = await declare(page, 'Knife');
+      await d.locator('#sr-charging-cs').check();
+      await d.getByRole('button', { name: /confirm/i }).click();
+      const { sel } = await card(page);
+      await foe.locator(sel).waitFor({ timeout: 20_000 });
+      await setCardField(page, sel, 'sr-melee-atk-tn', 30);
+      await clickCardButton(page, sel, '.sr-corner-submit-btn[data-role="attacker"]');
+      await setCardField(foe, sel, 'sr-melee-def-tn', 30);
+      await clickCardButton(foe, sel, '.sr-corner-submit-btn[data-role="defender"]');
+      const btn = foe.locator(`${CHAT_LOG} .sr-fd-dodge-btn`);
+      for (let i = 0; i < 40 && !(await btn.count()); i++) {
+        for (const p of [page, foe]) await p.evaluate(() => [...document.querySelectorAll('#chat .sr-explode-btn')].filter(b => !b.disabled).pop()?.click());
+        await foe.waitForTimeout(600);
+      }
+      expect(await btn.evaluate(b => JSON.parse(b.dataset.payload).charging)).toBe(true);
+      await btn.evaluate((b, change) => { b.dataset.payload = JSON.stringify({ ...JSON.parse(b.dataset.payload), ...change }); b.click(); }, change);
+      const w = titled(foe, /Full Defense Dodge/);
+      await w.waitFor({ state: 'visible', timeout: 15_000 });
+      if (action === 'go') await w.locator('#fd-dodge').fill('8');
+      await w.locator(`button[data-action="${action}"]`).click();
+    };
+    await dodge({ net: 0, defTN: 2 }, 'go');
+    await expect(page.locator(CHAT_LOG)).toContainText('Clean miss', { timeout: 20_000 });
+    const quick = page.locator(`${CHAT_LOG} .sr-charge-quickness-btn`);
+    await expect(quick).toContainText('Quickness (5) Test');
+    await expect(quick).toBeEnabled();
+    await expect(foe.locator(`${CHAT_LOG} .sr-charge-quickness-btn`), 'the charger\'s own').toBeDisabled();
+
+    await dodge({ net: 2 }, 'skip');
+    await expect(page.locator(CHAT_LOG)).toContainText('charge (+1 Power, CC p.86)', { timeout: 20_000 });
+    const soak = await foe.evaluate(() => JSON.parse([...document.querySelectorAll('#chat .sr-soak-btn')].pop().dataset.payload));
+    expect([soak.stagedPower, soak.stagedLevel], 'Strength 6 + 2 + 1, M up one').toEqual([9, 'S']);
+    expect(await quick.count(), 'it landed').toBe(0);
+    expect(await janitor.page.evaluate(n => game.actors.getName(n).system.fullDefense, DEF), 'spent').toBe(false);
+  });
 });
