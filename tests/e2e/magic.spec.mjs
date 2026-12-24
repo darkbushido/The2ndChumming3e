@@ -481,5 +481,11 @@ test.describe('everyday magic', () => {
       expect(said, spell).toMatch(says);
       expect(said, spell).not.toMatch(not);
     }
+    // An armour mod counts: Armor 2 + 2 is a half of 2, one more on the target number. An adjustment lands on the card.
+    await clearChatAll(gm);
+    await gm.evaluate(() => game.actors.getName('__TEST Car').createEmbeddedDocuments('Item', [{ name: 'Vehicle Armor (Vehicle)', type: 'vehiclemod', system: { rating: 2 } }]));
+    const own = await foeCasts(gm, { spell: 'Powerbolt', force: 6, target: '__TEST Car', setTN: 4 });
+    expect(own).toMatch(/Object Resistance 8 \+ Body 3 \+ ½ Armor 2 .*TN 13/);
+    expect(await gm.locator(CHAT_LOG).innerText()).toMatch(/vs TN 4\b/);
   });
 });

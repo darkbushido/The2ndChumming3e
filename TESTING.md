@@ -4726,18 +4726,18 @@ Setup: before the change, drag the Sling Shot with 3L Stun and 5¥ from CC proje
 
 ## 154. 🚗 Spells on vehicles: the target number, area spells and elementals (TODO 238, 406, 407 — SR3 pp.149-150, 182; reload all clients)
 Setup: a mage with Powerbolt (Physical), Manaball and Powerball (area), Flamethrower and Fireball; a car with Body 3 Armor 2 (a second with Armor 8), a driver and a passenger set on its sheet, their tokens off to one side; an NPC standing by the car; a drone with a driver.
-- [ ] Cast Powerbolt at the car: the target number window reads "Object Resistance 8 + Body 3 + ½ Armor 1 (p.150); Force must be at least 6" → 12. A GM adjustment of −2 gives 10 on the card. Force 5 is marked too low.
-- [ ] Add an armour mod to the car: the TN follows the modded Armor.
+- [x] *(live 2026-12-23, `tests/e2e/magic.spec.mjs`: the 12, an adjustment on the card and Force 2 warned; Force 5 itself not cast)* Cast Powerbolt at the car: the target number window reads "Object Resistance 8 + Body 3 + ½ Armor 1 (p.150); Force must be at least 6" → 12. A GM adjustment of −2 gives 10 on the card. Force 5 is marked too low.
+- [x] *(live 2026-12-23, `tests/e2e/magic.spec.mjs`: 2 points give 13)* Add an armour mod to the car: the TN follows the modded Armor.
 - [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* Cast Flamethrower at the car: the base TN is 4 (cover and visibility in the GM window still move it).
 - [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`; the area aimed on the map by a player)* Manaball over the car and the NPC: the NPC is a target; the card says mana spells do not affect the car; the driver and passenger are not targeted.
 - [ ] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`; the drone not checked)* Powerball over the same spot: the car, the NPC, the driver and the passenger are all targets, and the card names who is aboard. Over the drone: its driver is not added.
 - [ ] Without a scene open, cast an area spell: vehicles are in the list, with the same results.
-- [ ] *(code, full Armor and TN 2 live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`; the dice and 🩸 not checked)* Flamethrower at Force 8, Serious, on the Armor 2 car: the button reads Power 4, one Level down (M before staging) and "Vehicle: Power halved". Resist Damage: Armor 2 in full (not halved), dice = Body, TN 2, and 🩸 marks the car's Condition Monitor.
-- [ ] The same on the Armor 8 car: "no effect" warning, and the soak card says hardened armour deflects it.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* Flamethrower at Force 8, Serious, on the Armor 2 car: the button reads Power 4, one Level down (M before staging) and "Vehicle: Power halved". Resist Damage: Armor 2 in full (not halved), dice = Body, TN 2, and 🩸 marks the car's Condition Monitor.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* The same on the Armor 8 car: "no effect" warning, and the soak card says hardened armour deflects it.
 - [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* A Light Flamethrower on a car: "no effect — a Light spell drops below Light", no button.
 - [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`: also with no Control Pool left, which goes straight to the soak)* A car with a jumped-in rigger (VCR, Control Pool left): the dodge is offered first, then the same soak.
-- [ ] A person hit by the same spells still resists with Impact halved.
-- [ ] With Spell Defense on the car, roll it: the successes come off before the vehicle's buttons.
+- [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`: Impact 5 counts as 2; the Flamethrower only)* A person hit by the same spells still resists with Impact halved.
+- [x] *(live 2026-12-23, `tests/e2e/magic.spec.mjs`: against a Powerbolt)* With Spell Defense on the car, roll it: the successes come off before the vehicle's buttons.
 
 
 ## 155. 🔮 Giving up a geas for good; the magician adept's Magical Power (TODO 396, 397 — MitS pp.22, 24, 33; full Foundry restart for the data model, reload all clients; GM)

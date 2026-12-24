@@ -201,14 +201,14 @@ test.describe('magic between seats', () => {
     const gm = janitor.page;
     await make(gm, { name: GOON, type: 'npc', x: 1700, y: 1700, items: [sorcery(20), spell('Flamethrower', 'Elemental', { type: 'Physical', target: '4(RC)', drain: '+1(DL+1)', duration: 'Instant', force: 8 })] });
     await make(gm, { name: '__TEST Car', type: 'vehicle', x: 1900, y: 1700, system: { attributes: { body: { base: 3, value: 3 }, armor: { base: 2, value: 2 } } } });
-    const cast = async (level, done) => {
+    const cast = async (level, done, target = '__TEST Car') => {
       await fireAndForget(gm, `await game.actors.getName(${JSON.stringify(GOON)}).items.getName('Flamethrower').rollSpell();`);
       const dlg = titled(gm, /Cast Flamethrower/i);
       await dlg.waitFor({ state: 'visible', timeout: 20_000 });
       await dlg.locator('#spell-force').fill('8');
       await dlg.locator('#spell-damage').selectOption(level);
       await dlg.getByRole('button', { name: /^next$/i }).click();
-      await selectTarget(gm, '__TEST Car');
+      await selectTarget(gm, target);
       const tn = titled(gm, /^GM — |: target number/i), pool = titled(gm, /Spell Pool/i), log = gm.locator(CHAT_LOG);
       let said = '';
       for (let i = 0; i < 100 && !done.test(await log.innerText()); i++) {
@@ -230,6 +230,30 @@ test.describe('magic between seats', () => {
     const tnField = gm.locator(`${CHAT_LOG} .sr-soak-tn`).last();
     await tnField.waitFor({ timeout: 20_000 });
     expect(await tnField.inputValue(), 'Power 4 - Armor 2, not half of it').toBe('2');
+    expect(await gm.locator(`${CHAT_LOG} .sr-soak-body`).last().inputValue(), 'its Body in dice').toBe('3');
+    await gm.locator(`${CHAT_LOG} .sr-soak-body`).last().fill('1');          // one die cannot stage some twenty hits away
+    await clickNewestChatButton(gm, '.sr-soak-roll-btn');
+    await gm.locator(`${CHAT_LOG} .sr-assign-damage-btn`, { hasText: '__TEST Car' }).last().waitFor({ timeout: 25_000 });
+    await clickNewestChatButton(gm, '.sr-assign-damage-btn');
+    await expect.poll(() => gm.evaluate(() => game.actors.getName('__TEST Car').system.damage.value), { timeout: 15_000 }).toBeGreaterThan(0);
+
+    // Armor 8 stops Power 4 altogether (p.149); a person resists the same spell at half Impact, Power whole (p.196).
+    await clearChatAll(gm);
+    await gm.evaluate(() => game.actors.getName('__TEST Car').update({ 'system.attributes.armor.base': 8, 'system.attributes.armor.value': 8 }));
+    await cast('S', /Power 4 does not exceed Armor 8: no effect/);
+    await clickNewestChatButton(gm, '.sr-soak-btn');
+    await expect(gm.locator(CHAT_LOG)).toContainText('hardened armour deflects it', { timeout: 20_000 });
+    await clearChatAll(gm);
+    await make(gm, { name: MATE, type: 'npc', x: 1900, y: 1900, items: [{ name: '__TEST Jacket', type: 'armor', system: { ballistic: 5, impact: 5 } }] });
+    await gm.evaluate(n => game.actors.getName(n).items.getName('__TEST Jacket').setFlag('The2ndChumming3e', 'worn', true), MATE);   // armour arrives put away
+    await cast('S', /Dodge or take it/, MATE);
+    const hurt = await gm.evaluate(() => JSON.parse([...document.querySelectorAll('#chat .sr-dodge-declare-btn')].pop().dataset.payload));
+    expect(hurt.net).toMatchObject({ basePower: 8, baseLevel: 'S' });
+    const ask = titled(gm, /Declare Response/);
+    await ask.waitFor({ state: 'visible', timeout: 20_000 });
+    await ask.locator('footer button, .form-footer button').first().click();      // no dodge is the default
+    await gm.locator(`${CHAT_LOG} .sr-soak-tn`).last().waitFor({ timeout: 25_000 });
+    expect(await gm.locator(`${CHAT_LOG} .sr-soak-tn`).last().inputValue(), 'Power 8 - half of Impact 5').toBe('6');
 
     await clearChatAll(gm);
     await cast('L', /no effect — a Light spell drops below Light/);
