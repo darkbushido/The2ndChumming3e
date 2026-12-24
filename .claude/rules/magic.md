@@ -378,6 +378,7 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   ⚠ **Centering** is rolled FIRST (`rollCentered` → follow-up `centered`): magicians center Magical Skill tests (spell,
   conjure, skills); adepts only their areas (`adeptCovers`; an area is a `metamagic` entry `{key:'centering', area}`).
   Bonus rides as `centeringBonus` (explosion carry), Drain centering as `centeringDrain` on the Drain payload.
+  Whoever holds declared dice is listed by `holders` (`actor-ref.mjs`): an NPC with unlinked tokens on the scene counts as its tokens, never also as the sidebar actor.
   ⚠ **Shielding** and **reflecting** dice are declared in the Spell Defense dialog (`shieldingDice`/`shieldingSubjects`,
   `reflectingPool`), cleared with it; shielding +TN is capped **per initiate** then stacked (maintainer's ruling).
   A reflected spell (`spellContext.reflected`) owes no Drain and offers no Sustain. A quickened entry

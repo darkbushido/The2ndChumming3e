@@ -7,12 +7,19 @@
  * that id and buttons looked it up in `game.actors`.
  */
 import { execSync } from 'node:child_process';
-import { ActorRef, tokenRows, actorFrom } from '../scripts/data/actor-ref.mjs';
+import { ActorRef, tokenRows, actorFrom, holders } from '../scripts/data/actor-ref.mjs';
 import { readSource as read } from './helpers/source.mjs';
 
 export const name = 'actor-ref';
 
 export async function run(t) {
+  /* ── Shielding and Spell Defense: a declaration counts once (found in play 2026-12-24) ── */
+  const npc = { id: 'n' }, hero = { id: 'p' }, own = { id: 'n', isToken: true };
+  t.eq('an NPC with its own token here counts as the token, not twice', holders([npc, hero], [{ actorId: 'n', actorLink: false, actor: own }]), [hero, own]);
+  t.eq('a linked token is its sidebar actor', holders([hero], [{ actorId: 'p', actorLink: true, actor: hero }]), [hero]);
+  t.eq('an NPC with no token here still counts', holders([npc], []), [npc]);
+  const act = read('scripts/documents/SR3EActor.js');
+  t.ok('shielding and Spell Defense both list holders()', /const all = holders\(\(game\.actors/.test(act) && /: holders\(game\.actors\.contents, tokens\)/.test(act));
   const R = ActorRef;
   const base  = { id: 'GOON', name: 'SWAT', documentName: 'Actor', isToken: false };
   const goonA = { id: 'GOON', name: 'SWAT', documentName: 'Actor', isToken: true, uuid: 'Scene.S.Token.A.Actor.GOON' };

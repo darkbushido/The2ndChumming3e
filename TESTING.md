@@ -4503,24 +4503,24 @@ A scene with a shooter, an NPC, a vehicle and a wall; an IWS Multi-Launcher; six
 
 ## 131. 🛻 Off-road Handling and Speed (TODO 227 — SR3 p.130-131; needs a FULL Foundry restart: new vehicle fields)
 Use a car with Handling 3, Off-road Handling 5, Speed 100, a driver with the Car skill.
-- [ ] Stats tab: an **Off-road Handling** box, an **Off-road** tickbox and a Speed select (Auto (half) / Full / Half). A helicopter or boat shows none of them.
-- [ ] **Driving Test** (also the Fix: before it, Handling read 0): Base TN 3. Pick Off-road → Base TN and the Handling line read 5. Roll; reopen → still Off-road (saved on the vehicle).
-- [ ] Choose Tight terrain with On road → "is this off-road?" shows; nothing is ticked.
-- [ ] **Crash Test** and **Collision → Ramming / Braking**: same Road surface choice; at 90 m/turn, off-road flips "exceeds its Speed Rating (50)" to Yes; ticking "keeps full Speed" flips it back to No (100).
-- [ ] Drop **Off-Road Suspension** on the car: "keeps full Speed" starts ticked, Auto reads (full); off-road Handling moves by its level.
-- [ ] **Chase Scene**: each ground vehicle has an Off-road tickbox; ticking it changes the actions' Handling and Max Speed, not the typed current speed. Restricted terrain shows the hint.
-- [ ] As a player who owns the driver but not the vehicle, tick it in the Chase Scene: it saves (through the GM).
+- [x] *(live 2026-12-23, `tests/e2e/off-road.spec.mjs`)* Stats tab: an **Off-road Handling** box, an **Off-road** tickbox and a Speed select (Auto (half) / Full / Half). A helicopter or boat shows none of them.
+- [x] *(live 2026-12-23, `tests/e2e/off-road.spec.mjs`)* **Driving Test** (also the Fix: before it, Handling read 0): Base TN 3. Pick Off-road → Base TN and the Handling line read 5. Roll; reopen → still Off-road (saved on the vehicle).
+- [x] *(live 2026-12-23, `tests/e2e/off-road.spec.mjs`)* Choose Tight terrain with On road → "is this off-road?" shows; nothing is ticked.
+- [x] *(live 2026-12-23, `tests/e2e/off-road.spec.mjs`; the flip in the Ramming and Braking Tests, the saved road surface in the Crash Test)* **Crash Test** and **Collision → Ramming / Braking**: same Road surface choice; at 90 m/turn, off-road flips "exceeds its Speed Rating (50)" to Yes; ticking "keeps full Speed" flips it back to No (100).
+- [x] *(live 2026-12-23, `tests/e2e/off-road.spec.mjs`; the Handling moving by its level not checked)* Drop **Off-Road Suspension** on the car: "keeps full Speed" starts ticked, Auto reads (full); off-road Handling moves by its level.
+- [x] *(live 2026-12-23, `tests/e2e/off-road.spec.mjs`)* **Chase Scene**: each ground vehicle has an Off-road tickbox; ticking it changes the actions' Handling and Max Speed, not the typed current speed. Restricted terrain shows the hint.
+- [x] *(live 2026-12-23, `tests/e2e/off-road.spec.mjs`)* As a player who owns the driver but not the vehicle, tick it in the Chase Scene: it saves (through the GM).
 
 ## 132. ✦ Initiation, geasa and metamagic (TODO 228 — MitS pp.30-34, 57-79; Magic tab → Initiation · Geasa · Metamagic)
-- [ ] On a full magician with Good Karma 40 and Magic 5: **✦ Initiate to grade 1…** shows 18 alone, and the live line follows the ordeal and group choices (15, 12, 9). Confirm "learn technique → Centering": Good Karma 22, grade 1, Magic 6, Centering listed, a ledger line, and a chat card.
-- [ ] The ledger's ↺ on that line restores Karma, grade, Magic and clears the technique.
-- [ ] With Karma short, the dialog warns in red but still lets you confirm.
-- [ ] On an **adept** the technique list offers only Centering, Divining, Masking; the Power Point total rises by one with Magic.
-- [ ] **⬇ Lose a Magic point…** with "Take a geas" ticked (Gesture): Magic base 6 → 5, a geas row appears and the derived Magic still reads 6. Tick **broken**: Magic reads 5 and the red banner shows +1 TN.
-- [ ] Roll Sorcery or cast a spell with a geas broken: the roll's breakdown names "Broken geas +1" and the TN is one higher. An Astral Combat or Assensing roll is unchanged.
-- [ ] With two geasa broken: −2 Magic, +2 TN. Untick: back to normal.
-- [ ] Initiate with the **Geas** ordeal: a geas that shows "(ordeal — can never be removed)". With **Asceticism**, the chosen Physical Attribute drops by one.
-- [ ] Option **Shed a geas**: the geas disappears, the base rises by one, derived Magic does not change.
+- [x] *(live 2026-12-23, `tests/e2e/initiation.spec.mjs`)* On a full magician with Good Karma 40 and Magic 5: **✦ Initiate to grade 1…** shows 18 alone, and the live line follows the ordeal and group choices (15, 12, 9). Confirm "learn technique → Centering": Good Karma 22, grade 1, Magic 6, Centering listed, a ledger line, and a chat card.
+- [x] *(live 2026-12-23, `tests/e2e/initiation.spec.mjs`)* The ledger's ↺ on that line restores Karma, grade, Magic and clears the technique.
+- [x] *(live 2026-12-23, `tests/e2e/initiation.spec.mjs`)* With Karma short, the dialog warns in red but still lets you confirm.
+- [x] *(live 2026-12-23, `tests/e2e/initiation.spec.mjs`)* On an **adept** the technique list offers only Centering, Divining, Masking; the Power Point total rises by one with Magic.
+- [x] *(live 2026-12-23, `tests/e2e/initiation.spec.mjs`)* **⬇ Lose a Magic point…** with "Take a geas" ticked (Gesture): Magic base 6 → 5, a geas row appears and the derived Magic still reads 6. Tick **broken**: Magic reads 5 and the red banner shows +1 TN.
+- [x] *(live 2026-12-23, `tests/e2e/initiation.spec.mjs`, a cast; Astral Combat and Assensing not checked)* Roll Sorcery or cast a spell with a geas broken: the roll's breakdown names "Broken geas +1" and the TN is one higher. An Astral Combat or Assensing roll is unchanged.
+- [x] *(live 2026-12-23, `tests/e2e/initiation.spec.mjs`)* With two geasa broken: −2 Magic, +2 TN. Untick: back to normal.
+- [x] *(live 2026-12-23, `tests/e2e/initiation.spec.mjs`)* Initiate with the **Geas** ordeal: a geas that shows "(ordeal — can never be removed)". With **Asceticism**, the chosen Physical Attribute drops by one.
+- [x] *(live 2026-12-23, `tests/e2e/initiation.spec.mjs`)* Option **Shed a geas**: the geas disappears, the base rises by one, derived Magic does not change.
 
 ## 133. 📖 Learning spells, Spell Points, permanent spells (TODO 229 — needs a FULL Foundry restart: `spellPointsBought` is new)
 
@@ -4622,10 +4622,10 @@ Two clients (a player mage and the GM). Give the mage grade 3 and the techniques
 
 ## 142. 🎯 A cast at two unlinked copies of one NPC counts each against its own TN (TODO 395 — SR3 p.182; MitS p.79; reload both clients)
 Setup: a scene with a mage and **two unlinked tokens of one NPC** (same sidebar actor; name the tokens "Goon A" and "Goon B" so the cards can be told apart), Willpower 3. A second magician initiate who knows Shielding, grade 2 or more.
-- [ ] The initiate declares 2 shielding dice on **Goon A only**. Cast an area combat spell (Stunball, Force 3) over both goons: each target has its own TN, A at +2 and B at the plain one.
-- [ ] When the hit counts differ, the 🎯 line shows each goon with its own hits and TN (not the raw roll for both), and no goon is given a Resist button on dice that did not reach its TN.
-- [ ] Cast a Detection spell that asks for a row per target, with both goons ticked and *The GM rolls secretly* off: the TN window has one row per goon, and changing Goon B's row does not change Goon A's TN.
-- [ ] Declare 1 Spell Defense die on Goon B: only B's successes drop on the Resist card.
+- [x] *(live 2026-12-24, `tests/e2e/goon-cast.spec.mjs`, after a fix: the +2 was doubled for a sidebar NPC)* The initiate declares 2 shielding dice on **Goon A only**. Cast an area combat spell (Stunball, Force 3) over both goons: each target has its own TN, A at +2 and B at the plain one.
+- [x] *(live 2026-12-24, `tests/e2e/goon-cast.spec.mjs`)* When the hit counts differ, the 🎯 line shows each goon with its own hits and TN (not the raw roll for both), and no goon is given a Resist button on dice that did not reach its TN.
+- [x] *(live 2026-12-24, `tests/e2e/goon-cast.spec.mjs`)* Cast a Detection spell that asks for a row per target, with both goons ticked and *The GM rolls secretly* off: the TN window has one row per goon, and changing Goon B's row does not change Goon A's TN.
+- [x] *(live 2026-12-24, `tests/e2e/goon-cast.spec.mjs`)* Declare 1 Spell Defense die on Goon B: only B's successes drop on the Resist card.
 
 ## 143. ⚔⚔ Two weapons, the Cannon Companion rules (TODO 375 — CC pp.94-96; needs a FULL Foundry restart and `npm run packs:install`: `ambidexterity` is a new actor field, four Off-Hand skills are new pack entries; turn the `cc` source book ON)
 - [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`; the points are shown, not typed: they come from the Edge since TODO 434)* Weapons tab, hands line: with `cc` on there is an **Ambidexterity** box (GM only, 0-8); with `cc` off it is gone, and none of the steps below applies (two guns behave as §40).

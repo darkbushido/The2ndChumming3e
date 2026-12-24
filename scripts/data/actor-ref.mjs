@@ -79,6 +79,17 @@ export function tokenRows(tokens, keep = () => true) {
   return rows;
 }
 
+/**
+ * Everyone who can hold something declared, counted ONCE: the world's actors and the scene's unlinked token actors. A sidebar NPC
+ * whose own unlinked tokens stand on the scene is left out — each token inherits what was declared on it, so both would count.
+ * `tokens` are `{ actorId, actorLink, actor }`.
+ */
+export function holders(actors, tokens) {
+  const own = [...(tokens ?? [])].filter(t => t && !t.actorLink && t.actor);
+  const onScene = new Set(own.map(t => t.actorId));
+  return [...[...(actors ?? [])].filter(a => !onScene.has(a.id)), ...own.map(t => t.actor)];
+}
+
 /** The reference to write on a card (Foundry-side shorthand for `ActorRef.of`). */
 export const actorRef = actor => ActorRef.of(actor);
 

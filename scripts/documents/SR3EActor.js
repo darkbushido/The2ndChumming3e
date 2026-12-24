@@ -56,7 +56,7 @@ import { Foci } from '../data/foci.mjs';
 import { AdeptLevels } from '../data/adept-levels.mjs';
 import { ExtraDamage } from '../data/extra-damage.mjs';
 import { ShockStun, STUN_TN, STUN_STATUS, STUN_PAGE } from '../data/shock-stun.mjs';
-import { ActorRef, actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
+import { ActorRef, actorFrom, actorRef, holders, tokenRows } from '../data/actor-ref.mjs';
 import { MagicLoss } from '../data/magic-loss.mjs';
 import { AstralObject } from '../data/astral-object.mjs';
 import { NpcCorner } from '../data/npc-corner.mjs';
@@ -12181,7 +12181,7 @@ _prepareCharacter(sys, attr) {
   /** Everyone shielding this subject (scene tokens and sidebar actors) and what it gets (MitS p.79). */
   static shieldingOn(targetRef) {
     const tokens = (game.scenes?.viewed ?? game.scenes?.active)?.tokens?.contents ?? [];
-    const all = [...(game.actors?.contents ?? []).filter(a => game.sr3e.isLiveActor(a)), ...tokens.filter(t => !t.actorLink).map(t => t.actor).filter(Boolean)];
+    const all = holders((game.actors?.contents ?? []).filter(a => game.sr3e.isLiveActor(a)), tokens);
     return Shielding.onSubject(all.filter(a => (a.system.shieldingDice ?? 0) > 0 && (a.system.shieldingSubjects ?? []).includes(targetRef))
       .map(a => ({ dice: a.system.shieldingDice, grade: a.system.initiateGrade })));
   }
@@ -12433,9 +12433,8 @@ _prepareCharacter(sys, attr) {
   /** Who holds Spell Defense dice — sidebar actors and unlinked scene tokens, never the caster. */
   static _spellDefenders(sc) {
     const tokens   = (game.scenes?.viewed ?? game.scenes?.active)?.tokens?.contents ?? [];
-    const rows     = tokens.filter(t => !t.actorLink).map(t => t.actor).filter(Boolean);
-    const all      = [...game.actors.contents, ...rows];
-    // A spell cast AT a focus is defended by its bonder alone, from anywhere (SR3 p.176, TODO 423).
+    // A spell cast AT a focus is defended by its bonder alone, from anywhere (SR3 p.176, TODO 423) — the one the card names.
+    const all      = sc.focusTarget ? [...game.actors.contents, ...holders([], tokens)] : holders(game.actors.contents, tokens);
     const bonded   = sc.focusTarget ? a => ActorRef.same(a, sc.focusTarget.ownerRef) : () => true;
     return all.filter(a => bonded(a) && ((a.system.spellDefensePool ?? 0) > 0 || (a.system.reflectingPool ?? 0) > 0) && actorRef(a) !== sc.attackerActorId);
   }

@@ -8205,6 +8205,11 @@ export const MUTANTS = [
     },
   },
   {
+    id: 'shielding-counts-token-twice', suite: 'actor-ref',
+    was: 'dice declared on a sidebar NPC counted again on its unlinked token: Shielding raised the TN by double (MitS p.79; found in play 2026-12-24)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'const all = holders((game.actors', from: 'const all = both((game.actors' },
+  },
+  {
     id: 'cast-card-hides-bonus-dice', suite: 'conjuring-extras',
     was: 'the cast card rolled focus and elemental dice without saying where they came from (found in play 2026-12-23)',
     source: { file: 'scripts/documents/SR3EItem.js', to: "${helped.length ? ` + ${helped.join(', ')}` : ''}", from: '' },
