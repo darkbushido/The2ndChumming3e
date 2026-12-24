@@ -18,6 +18,8 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 - ⚠ **Fashion drains +1(L)**, as printed (MitS p.147), not +1(M). Owned copies are corrected by the migration.
 - ⚠ **Personal Thermostat has range LOS**, as printed (TWL p.119), not Personal. Owned copies are corrected by the migration.
 - ⚠ **An initiate's Magic rises past 6** (MitS p.58). It was held at Essence, so each grade above it gave no Magic and an adept no Power Point. Each grade now sits on top of what Essence allows; check your initiates' Magic after updating.
+- **The cast card names the foci and elemental** that added dice to a spell.
+- **Force an elemental spends on Aid Sorcery stays spent** (SR3 p.187). Asking it for another service used to refill it; now it is back at full Force only once it has vanished and been called again.
 - **An Interception uses the melee weapon in hand** (SR3 p.108), even when another is marked as the one you defend with.
 - **A Forged Credstick is paid half up front** (SR3 p.239): the Source-found card says so.
 - ⚠ **Prepacked clips lose 1 Concealability per 10 rounds over 10** (SR3 p.281 footnote): a 20-round clip is 1 worse than the 10-round clip, a 50-round clip 4 worse. 161 clips changed.

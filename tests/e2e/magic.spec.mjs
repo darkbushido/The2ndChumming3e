@@ -402,12 +402,14 @@ test.describe('everyday magic', () => {
     const declare = titled(p3, /Declare Spell Defense/i);
     await declare.waitFor({ state: 'visible', timeout: 20_000 });
     await declare.locator('#sd-sor').fill('2');
+    expect(await declare.locator('.sh-subject').evaluateAll(cs => cs.map(c => c.closest('label').innerText).filter(t => /Car/.test(t))), 'Shielding is for people').toEqual([]);
     await declare.locator('.sr-target-row', { hasText: '__TEST Car' }).locator('.sd-subject').check();
     await declare.getByRole('button', { name: /^commit$/i }).click();
     await expect.poll(() => gm.evaluate(() => game.actors.getName('__TEST Guardian').system.spellDefensePool), { timeout: 15_000 }).toBe(2);
 
     const said = await foeCasts(gm, { spell: 'Powerbolt', force: 6, target: '__TEST Car', setTN: 2 });   // TN 2: a hit is certain, the defense is under test
     expect(said).toMatch(/Object Resistance 8 \+ Body 3 \+ ½ Armor 1/);
+    expect(await p3.locator(`${CHAT_LOG} .sr-spell-defense-btn`).last().innerText(), 'nothing stands between').not.toContain('⚠');
     await clickNewestChatButton(p3, '.sr-spell-defense-btn');
     const dice = titled(p3, /Guardian — Spell Defense/i);
     await dice.waitFor({ state: 'visible', timeout: 15_000 });

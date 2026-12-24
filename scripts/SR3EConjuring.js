@@ -21,7 +21,7 @@ export const SR3EConjuring = {
   spirits(conjurer) {
     const ref = actorRef(conjurer);
     return game.actors.filter(a => flag(a, 'isSpirit') && (flag(a, 'conjurerRef') === ref || flag(a, 'conjurerId') === conjurer.id))
-      .map(a => ({ actor: a, id: a.id, name: a.name, label: flag(a, 'spiritLabel') ?? a.name, force: flag(a, 'force') ?? 0,
+      .map(a => ({ actor: a, id: a.id, name: a.name, label: flag(a, 'spiritLabel') ?? a.name, force: Conjuring.forceNow(flag(a, 'force'), flag(a, 'aidSpent')),
         services: flag(a, 'services') ?? 0, elemental: flag(a, 'spiritType') === 'elemental', remote: !!flag(a, 'remote'), guard: !!flag(a, 'guard'),
         element: Conjuring.elementOf(flag(a, 'spiritTypeKey')), present: !!flag(a, 'present'), calledAt: flag(a, 'calledAt') ?? null,
         idleCharged: flag(a, 'idleCharged') ?? 0, vanished: !!flag(a, 'vanished'),
@@ -215,6 +215,7 @@ export const SR3EConjuring = {
         <div class="sr-roll-meta">${body}<br><span style="color:var(--sr-muted)">${left} service${left === 1 ? '' : 's'} left. It does one service at a time (p.187).</span></div></div>` });
     const warnNone = () => ui.notifications.warn(`${s.name} has no services left — recorded anyway (the GM's call).`);
     if (s.services <= 0) warnNone();
+    if (s.vanished) ui.notifications.warn(`${s.name} has vanished at Force 0 — 📞 Call it again first, to have it back at full Force (p.187).`);
 
     if (pick.key === 'aidSorcery') {
       const to = actorFrom(pick.who) ?? conjurer;
@@ -243,6 +244,10 @@ export const SR3EConjuring = {
       if (pick.mode === 'bound') {
         await spirit.setFlag(FLAG, 'boundSince', game.time.worldTime);
         await spirit.setFlag(FLAG, 'boundForce0', s.force);
+        if (flag(spirit, 'aidSpent')) {   // bound, its Force is what it has left, and only falls from there
+          await spirit.setFlag(FLAG, 'force', s.force);
+          await spirit.unsetFlag(FLAG, 'aidSpent');
+        }
         await spirit.setFlag(FLAG, 'boundEntry', e.id);
       }
       await conjurer.update({ 'system.sustainedSpells': list.map(x => (x.id === e.id ? { ...x, focus: true, spiritHeld: `${s.name} — ${how.split(';')[0]}` } : x)) });
@@ -288,6 +293,7 @@ export const SR3EConjuring = {
     await s.actor.setFlag(FLAG, 'present', true);
     await s.actor.setFlag(FLAG, 'calledAt', game.time.worldTime);
     await s.actor.setFlag(FLAG, 'idleCharged', 0);
+    if (s.vanished) await s.actor.unsetFlag(FLAG, 'aidSpent');   // back at full Force
     await s.actor.unsetFlag(FLAG, 'vanished');
     const mag = a => conjurer.system.attributes?.[a]?.value ?? conjurer.system.attributes?.[a]?.base ?? 0;
     const radius = Conjuring.radius(mag('willpower'), mag('charisma'), mag('magic'));
@@ -462,9 +468,10 @@ export const SR3EConjuring = {
   async spendAid(actor, aid, want) {
     const r = Conjuring.aidSpend(aid.force, want);
     const { setActor } = game.sr3e.SR3EQuery;   // the spirit, and in a ritual the holder, may be another player's
+    const sp = actorFrom(aid.spiritId);
+    if (sp) await setActor(sp, { [`flags.${FLAG}.aidSpent`]: (flag(sp, 'aidSpent') ?? 0) + r.dice });   // the Force stays gone
     if (r.vanished) {
       await setActor(actor, { [`flags.${FLAG}.aidSorcery`]: null });
-      const sp = actorFrom(aid.spiritId);
       if (sp) await setActor(sp, { [`flags.${FLAG}.vanished`]: true, [`flags.${FLAG}.present`]: false });
       ui.notifications.info(`${aid.spiritName} vanishes at Force 0 — call it again with an Exclusive Complex Action to have it back at full Force (p.187).`);
     } else await setActor(actor, { [`flags.${FLAG}.aidSorcery`]: { ...aid, force: r.left } });

@@ -8205,6 +8205,16 @@ export const MUTANTS = [
     },
   },
   {
+    id: 'cast-card-hides-bonus-dice', suite: 'conjuring-extras',
+    was: 'the cast card rolled focus and elemental dice without saying where they came from (found in play 2026-12-23)',
+    source: { file: 'scripts/documents/SR3EItem.js', to: "${helped.length ? ` + ${helped.join(', ')}` : ''}", from: '' },
+  },
+  {
+    id: 'conjuring-aid-force-refills', suite: 'conjuring-extras', ...CONJEX, method: 'forceNow',
+    was: 'an elemental that had given Aid Sorcery dice was at full Force again for its next service (SR3 p.187; found in play 2026-12-23)',
+    impl: force => force,
+  },
+  {
     id: 'conjuring-aid-sorcery-is-free', suite: 'conjuring-extras', ...CONJEX, method: 'aidSpend',
     was: 'Aid Sorcery dice that did not cost the elemental Force; SR3 p.187: each die reduces its Force by one',
     impl: (force, dice) => ({ dice: Math.min(dice, force), left: force, vanished: false }),

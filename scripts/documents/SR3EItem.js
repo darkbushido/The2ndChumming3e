@@ -6185,7 +6185,8 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     const sorceryLabel = hasSpellcastingSpec
       ? `Sorcery ${sorceryRating} (${sorceryRating + 2}) — Spellcasting`
       : `Sorcery ${sorceryRating}`;
-    const label        = `🔮 ${this.name} [F${force}] ${sorceryLabel} → ${targetNames}`
+    const helped       = [...focusRoll.parts, ...aidRoll.parts];   // foci and an elemental's dice are named, as on the Drain card
+    const label        = `🔮 ${this.name} [F${force}] ${sorceryLabel}${helped.length ? ` + ${helped.join(', ')}` : ''} → ${targetNames}`
       + (multi ? ` (spell ${multi.index + 1} of ${multi.count}, ${allocated} Sorcery)` : '');
 
     const spellContext = {

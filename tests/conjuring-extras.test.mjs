@@ -22,6 +22,9 @@ export async function run(t) {
   t.is('asking for 4 dice of Force 6 leaves 2', JSON.stringify(C.aidSpend(6, 4)), JSON.stringify({ dice: 4, left: 2, vanished: false }));
   t.is('it cannot give more than its Force', C.aidSpend(3, 9).dice, 3);
   t.ok('at Force 0 it vanishes', C.aidSpend(3, 3).vanished);
+  t.is('the Force spent stays spent: 4 less 3 is 1 for the next service', C.forceNow(4, 3), 1);
+  t.is('…never below 0', C.forceNow(4, 9), 0);
+  t.is('…and an untouched one is whole', C.forceNow(4), 4);
 
   /* ── Aid Study (p.187) ─────────────────────────────────────────────────────── */
   t.is('its Force in dice', C.aidStudyDice(5), 5);
@@ -62,11 +65,12 @@ export async function run(t) {
   /* ── The wiring, at source level ───────────────────────────────────────────── */
   const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
   const ui = read('../scripts/SR3EConjuring.js');
-  const item = read('../scripts/documents/SR3EItem.js');
+  const item = readSource('scripts/documents/SR3EItem.js');
   const summon = read('../scripts/documents/SR3ESpiritSummoning.js');
   const models = read('../scripts/data/ActorDataModels.js');
   const sheet_ = read('../scripts/sheets/SR3EActorSheet.js');
   const learn = read('../scripts/SR3ESpellLearning.js');
+  t.ok('the cast card names the foci and the elemental that added dice', /helped {7}= \[\.\.\.focusRoll\.parts, \.\.\.aidRoll\.parts\]/.test(item) && item.includes("helped.length ? ` + ${helped.join(', ')}`"));
   t.ok('the Sorcery cast offers an elemental’s Aid Sorcery dice', /SR3EConjuring\.promptAid\(actor/.test(item));
   t.ok('the summon dialog states the preparation', /Conjuring\.preparation/.test(summon));
   t.ok('a sustained spell records the spirit that holds it (a model drops undeclared keys)', /spiritHeld:/.test(models));

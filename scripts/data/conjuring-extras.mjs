@@ -49,6 +49,12 @@ export const Conjuring = {
     return { dice: d, left: f - d, vanished: f - d <= 0 };
   },
 
+  /**
+   * The Force an elemental has NOW: what Aid Sorcery took stays gone — a second service does not refill it. Only vanishing
+   * at 0 and being called again brings it back to full (p.187).
+   */
+  forceNow: (force, spent = 0) => Math.max(0, nat(force) - nat(spent)),
+
   /** Aid Study: the spirit's Force in dice (p.187). */
   aidStudyDice: force => nat(force),
   /** One spirit, one time, for a given spell (p.187). `used` = the ids that already helped with it. */
