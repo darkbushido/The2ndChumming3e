@@ -4164,8 +4164,10 @@ _prepareCharacter(sys, attr) {
         sc.hitsByTarget = hitsByTarget;
         sc.castSuccesses = bestHits;
 
+        // Where the TN came from — said on a failed cast too, where the caster most wants to know.
+        const tnWhy = sc.tnSource ? ` <span style="color:var(--sr-muted)">(${sc.tnSource})</span>` : '';
         if (bestHits === 0) {
-          stagingHtml = '<div class="sr-staging-result">0 successes — spell fails (targets resist automatically), no effect</div>';
+          stagingHtml = `<div class="sr-staging-result">0 successes vs TN ${tn}${tnWhy} — spell fails (targets resist automatically), no effect</div>`;
         } else {
           // SR3 opposed test: caster's successes are carried to each target's resistance
           // roll (Willpower/Body vs Force). Net successes there stage the base damage — no
@@ -4180,7 +4182,7 @@ _prepareCharacter(sys, attr) {
             : `${hitsTxt} — no stage up. <strong>${sc.rawDamage}</strong>`;
           stagingHtml = `
             <div class="sr-staging-result">
-              🔮 ${sc.spellName ?? 'Spell'}${sc.noDamage ? '' : ` (${sc.rawDamage})`} cast — <strong>${successes} success${successes !== 1 ? 'es' : ''}</strong> vs TN ${tn}${sc.tnSource ? ` <span style="color:var(--sr-muted)">(${sc.tnSource})</span>` : ''}<br>
+              🔮 ${sc.spellName ?? 'Spell'}${sc.noDamage ? '' : ` (${sc.rawDamage})`} cast — <strong>${successes} success${successes !== 1 ? 'es' : ''}</strong> vs TN ${tn}${tnWhy}<br>
               ${[sc.limitDrainNote, sc.senseNote, ...(sc.areaNotes ?? []), ...(sc.limitWarnings ?? []), sc.multiDrain ? `Several spells: Drain TN +${sc.multiDrain} (p.181)` : ''].filter(Boolean).map(n => `<span style="color:var(--sr-amber);font-size:11px">${n}</span><br>`).join('')}
               ${sc.isDetection
                 ? `The sense of <strong>${sc.subjectName}</strong> reaches <strong>${sc.senseRange} m</strong> (p.191). Each target

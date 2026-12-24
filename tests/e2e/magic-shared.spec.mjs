@@ -414,4 +414,58 @@ test.describe('magic between seats', () => {
     created.push(await ward(lead.id));
     expect(await row(), 'the mage\'s own').not.toContain('⚠');
   });
+
+  test('an elemental spell at a car with a rigger jumped in: their player dodges, then the car resists; no Control Pool, no dodge (SR3 pp.149-150)', async ({ janitor, player3 }) => {
+    test.slow();
+    const gm = janitor.page, p3 = player3.page, CAR = '__TEST Car';
+    await make(gm, { name: GOON, type: 'npc', x: 1700, y: 1700, items: [sorcery(20), spell('Flamethrower', 'Elemental', { type: 'Physical', target: '4(RC)', drain: '+1(DL+1)', duration: 'Instant', force: 8 })] });
+    const rig = await make(gm, { name: MATE, ownerUserName: 'Player3', x: 1300, y: 1700, items: [
+      { name: 'Car', type: 'skill', system: { rating: 5, linkedAttribute: 'reaction' } }, { name: 'Vehicle Control Rig', type: 'cyberware', system: { rating: 2 } }] });
+    const car = await make(gm, { name: CAR, type: 'vehicle', x: 1900, y: 1700, system: { attributes: { body: { base: 3, value: 3 }, armor: { base: 2, value: 2 } } } });
+    await gm.evaluate(async ({ car, rig }) => {
+      const r = game.actors.get(rig);
+      await r.update({ 'system.activeVCRItemId': r.items.find(i => i.type === 'cyberware').id });
+      await game.actors.get(car).update({ 'system.vehicleType': 'car', 'system.driverActorId': rig, 'system.controlMode': 'vcr' });
+    }, { car: car.id, rig: rig.id });
+    const pool = () => gm.evaluate(id => game.actors.get(id).system.derived.availableControlPool, rig.id);
+    const total = await pool();
+    expect(total, 'a rig gives a Control Pool').toBeGreaterThan(2);
+    const cast = async want => {
+      await clearChatAll(gm);
+      await fireAndForget(gm, `await game.actors.getName(${JSON.stringify(GOON)}).items.getName('Flamethrower').rollSpell();`);
+      const dlg = titled(gm, /Cast Flamethrower/i);
+      await dlg.waitFor({ state: 'visible', timeout: 20_000 });
+      await dlg.locator('#spell-force').fill('8');
+      await dlg.locator('#spell-damage').selectOption('S');
+      await dlg.getByRole('button', { name: /^next$/i }).click();
+      await selectTarget(gm, CAR);
+      const tn = titled(gm, /^GM — |: target number/i), sp = titled(gm, /Spell Pool/i), btn = gm.locator(`${CHAT_LOG} ${want}`);
+      for (let i = 0; i < 80 && !(await btn.count()); i++) {
+        if (await tn.isVisible()) { await tn.locator('#sr-gm-tn').fill('2', { timeout: 1000 }).catch(() => {}); await tn.getByRole('button', { name: /set target number|^cast$/i }).click({ timeout: 3000 }).catch(() => {}); }
+        else if (await sp.isVisible()) await sp.getByRole('button', { name: /confirm/i }).click({ timeout: 3000 }).catch(() => {});
+        await gm.waitForTimeout(250);
+      }
+      expect(await btn.count(), want).toBeGreaterThan(0);
+    };
+    await cast('.sr-dodge-declare-btn');
+    expect(await gm.locator(`${CHAT_LOG} .sr-soak-btn`).count(), 'the dodge comes first').toBe(0);
+    const w = p3.locator(DIALOG).filter({ hasText: /Control Pool instead/i }).first();
+    await w.waitFor({ state: 'visible', timeout: 20_000 });       // it opens by itself for the rigger's player
+    expect(await gm.locator(DIALOG).filter({ hasText: /Control Pool instead/i }).count(), 'not on the GM\'s screen').toBe(0);
+    await expect(w).toContainText('Handling');
+    await w.locator('#rig-dice').fill('2');
+    await w.getByRole('button', { name: /^confirm$/i }).click();
+    const soak = gm.locator(`${CHAT_LOG} .sr-soak-btn, ${CHAT_LOG} .sr-soak-roll-btn`);
+    for (let i = 0; i < 40 && !(await soak.count()); i++) {      // two dice against some twenty hits cannot clear it
+      for (const p of [gm, p3]) await p.evaluate(() => [...document.querySelectorAll('#chat .sr-explode-btn')].filter(b => !b.disabled).pop()?.click());
+      await gm.waitForTimeout(500);
+    }
+    expect(await soak.count(), 'then the car resists').toBeGreaterThan(0);
+    await expect(gm.locator(CHAT_LOG)).toContainText(`dodges with ${CAR}`);
+    await expect.poll(pool, { timeout: 10_000 }).toBe(total - 2);
+
+    await gm.evaluate(async ({ id, n }) => { await game.actors.get(id).update({ 'system.controlPoolSpent': n }); }, { id: rig.id, n: total });
+    await cast('.sr-soak-btn');
+    expect(await gm.locator(`${CHAT_LOG} .sr-dodge-declare-btn`).count(), 'nothing left to dodge with').toBe(0);
+  });
 });

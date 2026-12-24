@@ -8174,6 +8174,11 @@ export const MUTANTS = [
 
   /* ── Conjuring extras · SR3 pp.166-167, 184-188 (TODO 369) ───────────────────────────────────── */
   {
+    id: 'failed-cast-hides-its-tn', suite: 'elemental-spells',
+    was: 'a failed cast gave its TN without the reasons (running +4, the GM\'s modifier); only a successful one showed them (2026-12-23)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: '0 successes vs TN ${tn}${tnWhy} — spell fails', from: '0 successes — spell fails' },
+  },
+  {
     id: 'ward-placed-by-detonating', suite: 'astral-object',
     was: 'placing a ward told the player to aim a blast and "left-click to detonate" (2026-12-23)',
     source: { file: 'scripts/documents/SR3EWard.js', to: "`Click where the ward's centre goes", from: "`Aim the blast — left-click to detonate" },

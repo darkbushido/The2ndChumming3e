@@ -21,6 +21,7 @@
  * `_postWaveCard`, `_spellResistButton` and `_postSoakCard`, which need Foundry, so it is checked
  * at source level — each check pins code that carries behaviour, not merely a name.
  */
+import { readSource } from './helpers/source.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { installGlobals, installGame } from './helpers/foundry.mjs';
 installGlobals();
@@ -175,6 +176,8 @@ export async function run(t) {
   t.ok('the GM\'s difference moves the roll\'s TN', /tn\s+= Math\.max\(2, tn \+ gmDelta\)/.test(cast));
   t.ok('…and every target\'s own TN', /targetTNs = Object\.fromEntries\([^\n]*n \+ gmDelta/.test(cast));
   t.ok('…and the card says so', /tnSource \+= `; GM/.test(cast));
+  t.ok('a failed cast says where its TN came from, as a successful one does',
+    /0 successes vs TN \$\{tn\}\$\{tnWhy\}/.test(readSource('scripts/documents/SR3EActor.js')));
   t.ok('a GM cancel stops the cast', /if \(negotiation === null\) \{[\s\S]{0,400}return null;/.test(cast));
 
   const query = read('scripts/SR3EQuery.js');
