@@ -11964,5 +11964,11 @@ MUTANTS.push(
     was: 'Spend Karma worked the maximum out from the limit alone, so Infirm -2 still allowed Strength 8 and 9 (SRComp p.20)',
     impl(actor, attribute) { return this.karmaAttributeMaximum(this.racialLimitOf(actor, attribute)); },
   },
+  {
+    id: 'end-combat-resets-before-asking', suite: 'pools',
+    module: '../scripts/documents/SR3ECombat.js', klass: 'SR3ECombat', proto: true, method: 'endCombat',
+    was: 'End Combat reset pools, stuns, aim and Spell Defense before the GM answered "End this combat?", so No wiped them mid-fight',
+    impl: async function () { await this._endOfTurnReset(); await foundry.applications.api.DialogV2.confirm({}); return this; },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

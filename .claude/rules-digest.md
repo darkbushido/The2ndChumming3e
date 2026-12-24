@@ -8,7 +8,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 - `adept-powers.md` f4f3c66584ff
 - `chat-cards.md` 780db0c02726
-- `combat-resolution.md` 52b342156697
+- `combat-resolution.md` 8ef5b9d1741d
 - `data-model.md` 872552db1eb7
 - `dice-and-defaulting.md` a75e4d4a2759
 - `drugs-and-healing.md` d72c8e559bb3

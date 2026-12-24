@@ -86,12 +86,20 @@ export async function run(t) {
     });
     const combat = Object.create(SR3ECombat.prototype);
     combat.combatants = { contents: [{ actor: mkActor('mage') }, { actor: mkActor('sam') }] };
-    // The parent's endCombat is not reachable here; stub what `super.endCombat()` would return.
-    Object.setPrototypeOf(combat, new Proxy(SR3ECombat.prototype, {}));
+    let answer = false, deleted = 0;
+    combat.delete = async () => { deleted++; };
+    const wasFoundry = globalThis.foundry, wasGame = globalThis.game;
+    globalThis.foundry = { ...wasFoundry, applications: { ...wasFoundry?.applications, api: { ...wasFoundry?.applications?.api, DialogV2: { confirm: async () => answer } } } };
+    globalThis.game = { ...wasGame, i18n: { localize: k => k } };
     globalThis.ui = { notifications: { info: m => seen.info.push(m), warn: () => {} } };
 
-    let threw = null;
-    try { await SR3ECombat.prototype.endCombat.call(combat); } catch (e) { threw = e; }
+    // ⚠ The reset used to run before the GM answered core's "End this combat?" (found 2026-12-24): No, or Esc (null), must touch nothing.
+    for (answer of [false, null]) await SR3ECombat.prototype.endCombat.call(combat);
+    t.eq('answering No to "End this combat?" resets nothing and keeps the fight',
+      [seen.reset, seen.cleared.length, seen.unset.length, seen.info.length, deleted], [0, 0, 0, 0, 0]);
+    answer = true;
+    await SR3ECombat.prototype.endCombat.call(combat);
+    globalThis.foundry = wasFoundry; globalThis.game = wasGame;
 
     t.is('every combatant\'s pools refresh when the fight ends', seen.reset, 2);
     t.eq('…Spell Defense is cleared for everyone', seen.cleared.sort(), ['mage', 'sam']);
@@ -100,8 +108,7 @@ export async function run(t) {
     t.eq('…and tempMagicLoss is unset for everyone', seen.unset.sort(), ['mage:tempMagicLoss', 'sam:tempMagicLoss']);
     t.ok('…with no prompt — it is a tidy-up, not a question (2026-08-11)',
       seen.info.some(m => /refreshed/i.test(m)));
-    t.ok('reaching super.endCombat is the only thing that can fail here',
-      threw === null || /super|endCombat/i.test(String(threw?.message ?? '')));
+    t.is('…and Yes ends the combat', deleted, 1);
   }
 
   /* ── tempMagicLoss while it is set ────────────────────────────────────────── */
@@ -120,7 +127,7 @@ export async function run(t) {
   /* ── Where the clears live, source-level ──────────────────────────────────── */
   const { readFileSync } = await import('node:fs');
   const src = readFileSync(new URL('../scripts/documents/SR3ECombat.js', import.meta.url), 'utf8');
-  const body = src.slice(src.indexOf('async endCombat()'), src.indexOf('async endCombat()') + 900);
+  const body = src.slice(src.indexOf('async endCombat()'), src.indexOf('async endCombat()') + 1200);
   t.ok('endCombat runs the turn reset first', /_endOfTurnReset\(\)/.test(body));
   // ⚠ These two must NOT drift into _endOfTurnReset: Spell Defense is committed for a whole turn,
   //   so clearing it per turn would erase a mage's declaration the moment the round ticked over.

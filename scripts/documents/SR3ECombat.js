@@ -689,9 +689,19 @@ export class SR3ECombat extends Combat {
    *
    * `_endOfTurnReset()` is dirty-checked per field, so an actor that spent nothing is not
    * written at all — this costs no `updateActor` hooks on a clean table.
+   *
+   * ⚠ **Ask first, reset after.** Core's own `endCombat` is the "End this combat?" question and the delete in one, so
+   * calling it last reset everything BEFORE the GM answered: a No left the fight running with pools refreshed and
+   * stuns, aim and Spell Defense gone. So the question is asked here, with core's own wording.
    * @override
    */
   async endCombat() {
+    const yes = await foundry.applications.api.DialogV2.confirm({
+      window:  { icon: 'fa-solid fa-xmark', title: 'COMBAT.EndTitle' },
+      content: `<p>${game.i18n.localize('COMBAT.EndConfirmation')}</p>`,
+      modal:   true,
+    });
+    if (yes !== true) return this;
     await this._endOfTurnReset();
 
     // Two pieces of state that outlive a Combat Turn but not the fight, so they belong
@@ -709,6 +719,7 @@ export class SR3ECombat extends Combat {
     }
 
     ui.notifications.info('Combat ended — pools refreshed.');
-    return super.endCombat();
+    await this.delete();
+    return this;
   }
 }
