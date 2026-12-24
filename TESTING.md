@@ -2794,12 +2794,12 @@ with Magic 6, Sorcery, and a Fireball (Combat, Drain `(DL+1)`) with some Good Ka
 
 **Prerequisites:** a started combat with a combatant active. One client as GM, one as a player.
 
-- [ ] On the active combatant's row the pips read **[Complex] or [Simple][Simple]  + Free ●** — the Free pip sits
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* On the active combatant's row the pips read **[Complex] or [Simple][Simple]  + Free ●** — the Free pip sits
       apart, behind a divider; no longer four pips in a row.
-- [ ] The GM's buttons read **Complex  or  Simple Simple  ↺**.
-- [ ] Click Simple: the first Simple pip fills. Click the second: both fill and the turn ends, as before. A Complex
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* The GM's buttons read **Complex  or  Simple Simple  ↺**.
+- [ ] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; both Simples; not a Complex or the ↺ list)* Click Simple: the first Simple pip fills. Click the second: both fill and the turn ends, as before. A Complex
       still ends the turn. ↺ still opens the undo list.
-- [ ] A player's client shows the pips with the same grouping and no buttons.
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* A player's client shows the pips with the same grouping and no buttons.
 - [ ] Narrow the sidebar: the row wraps without overlapping the combatant name.
 
 ### Healing patient list order (TODO 208)
@@ -2807,29 +2807,29 @@ with Magic 6, Sorcery, and a Fireball (Combat, Drain `(DL+1)`) with some Good Ka
 **Prerequisites:** a scene with a player character, a friendly or neutral NPC token, and a hostile NPC token
 (token disposition Hostile, ideally unlinked); the player character's name sorts last alphabetically.
 
-- [ ] GM tools → 🩹 Healing: the "who is hurt?" list shows the **player characters first**, then the other NPCs,
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; an unlinked NPC has two rows, its sidebar self and the copy on the scene)* GM tools → 🩹 Healing: the "who is hurt?" list shows the **player characters first**, then the other NPCs,
       and the **hostile NPC last** — even though the alphabetical order would put them elsewhere.
-- [ ] The hostile NPC is still listed and can be picked and treated.
-- [ ] Turn the hostile token to Neutral and reopen: it moves up into the NPC group.
-- [ ] As a player, "Treat someone else…": your own character and the other players' characters lead the list.
+- [ ] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; picked; not treated)* The hostile NPC is still listed and can be picked and treated.
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Turn the hostile token to Neutral and reopen: it moves up into the NPC group.
+- [ ] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; a player character is first; not every one)* As a player, "Treat someone else…": your own character and the other players' characters lead the list.
 
 ### Buy gear: search the compendium, or drag an item in (TODO 154)
 
 **Prerequisites:** a character with a contact and Etiquette; Configure Source Books with core (`sr3`) on and one
 book (say `sota2`) switched OFF. Open **🛒 Buy gear…** from the Bio tab with no item.
 
-- [ ] A **🔎 Search the gear compendiums** box sits above the Item field. Type `predator`: after "Reading the
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* A **🔎 Search the gear compendiums** box sits above the Item field. Type `predator`: after "Reading the
       compendiums…" a list of matches appears (name · type · Availability · book page), best match first.
-- [ ] Type `ares viper` (two words): only names containing both appear. Clear the box: the list empties.
-- [ ] Click a hit: Item, Availability TN/time/unit, Base cost and Street Index fill in, the preview line updates,
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Type `ares viper` (two words): only names containing both appear. Clear the box: the list empties.
+- [ ] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; the fields; not the contact turning amber)* Click a hit: Item, Availability TN/time/unit, Base cost and Street Index fill in, the preview line updates,
       and a contact poor for that type turns amber. Every field stays editable.
-- [ ] **Press Enter in the search box** with hits showing: the top hit is taken and the dialog does NOT submit.
-- [ ] Search for something that exists only in the switched-off book: **no hit**, "Nothing in the allowed books
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* **Press Enter in the search box** with hits showing: the top hit is taken and the dialog does NOT submit.
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; with Cannon Companion off)* Search for something that exists only in the switched-off book: **no hit**, "Nothing in the allowed books
       matches". Switch the book on in Configure Source Books and reopen: it is found.
-- [ ] Open the Compendium sidebar and drag a gear item onto the open dialog: the same fields fill in.
-- [ ] Drag a **spell** onto the dialog: a warning names the type ("not normally bought here — filled in anyway") and the
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; the drop event with a pack item, not a mouse drag)* Open the Compendium sidebar and drag a gear item onto the open dialog: the same fields fill in.
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Drag a **spell** onto the dialog: a warning names the type ("not normally bought here — filled in anyway") and the
       form **still fills** (ruled 2026-10-17). Drag an **Actor** or a scene: nothing changes.
-- [ ] With the book off, its packs are hidden in the sidebar; if one is still reachable (an item's link in a
+- [ ] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; the drop and its warning; not the sidebar)* With the book off, its packs are hidden in the sidebar; if one is still reachable (an item's link in a
       journal), dragging it warns "from a book that is switched off … filled in anyway" and **fills the form**.
 - [ ] Find a source for a searched item, negotiate and **💴 Pay**: the item lands on the sheet, price in the ledger.
 - [ ] Open Buy gear from an item's own row: it still pre-fills from that item; searching replaces it.
@@ -2860,23 +2860,23 @@ nuyen; a second live character owned by Player3. JS/CSS only — reload the tabs
 
 ### Karma fields are the GM's (TODO 218)
 
-- [ ] As **Player2**: on the sheet, Good Karma and Total Karma (Bio → Resources) and both Karma Pool boxes
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* As **Player2**: on the sheet, Good Karma and Total Karma (Bio → Resources) and both Karma Pool boxes
       (Attributes) are greyed and cannot be typed into; the tooltip says only the GM edits them.
-- [ ] Still as Player2: edit **Nuyen** → it saves and the 📒 Ledger line appears (the sheet submit still works,
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Still as Player2: edit **Nuyen** → it saves and the 📒 Ledger line appears (the sheet submit still works,
       and Good Karma / Karma Pool did not change).
 - [ ] Roll a skill, tick **Use Karma Pool**, add a die → the pool's "left" box drops and the roll gets the die.
-- [ ] As the **GM** on the same sheet all four boxes are editable; type a Karma Pool → it saves.
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* As the **GM** on the same sheet all four boxes are editable; type a Karma Pool → it saves.
 
 ### Why Combat Pool is lower (TODO 213)
 
-- [ ] Character with Quickness 4, Intelligence 4, Willpower 2 and **no** armour or gyro: Attributes → Combat Pool
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Character with Quickness 4, Intelligence 4, Willpower 2 and **no** armour or gyro: Attributes → Combat Pool
       shows 5 / 5, no note; the hover text starts "Base ⌊(Quickness + Intelligence + Willpower) ÷ 2⌋ … = 5".
-- [ ] Add a **Gyro Mount** (Gear tab, not in Storage): the pool reads 2 / 2 and the block says **"5 halved by gyro ·
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Add a **Gyro Mount** (Gear tab, not in Storage): the pool reads 2 / 2 and the block says **"5 halved by gyro ·
       Gyro Mount"**; the hover text has "Gyro harness (Gyro Mount): only half the pool … ⌊5 ÷ 2⌋ = 2 (SR3 p.282…)".
-- [ ] Send the Gyro Mount to **Storage**: back to 5 / 5, note gone.
-- [ ] Wear armour heavy enough to cost dice (SR3 p.285): the note reads "N lost to armour (…)" and the hover
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Send the Gyro Mount to **Storage**: back to 5 / 5, note gone.
+- [ ] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; armour alone; not with the gyro as well)* Wear armour heavy enough to cost dice (SR3 p.285): the note reads "N lost to armour (…)" and the hover
       text has an "Armour −N" line. With both, the hover shows armour then the gyro halving.
-- [ ] Spend some pool (type a lower left value): hover text ends "Spent N → M left of T".
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Spend some pool (type a lower left value): hover text ends "Spent N → M left of T".
 - [ ] An adept with Combat Sense +3: a "Combat Sense +3 (SR3 p.169)" line. The number itself is unchanged from before.
 
 ### ± Funds and giving money (TODO 192)
@@ -2884,25 +2884,25 @@ nuyen; a second live character owned by Player3. JS/CSS only — reload the tabs
 **Prerequisites:** Player2 owns *Alpha* (¥1,000), Player3 owns *Bravo* (¥200). GM may be a third client. Release
 the seats first if running Playwright.
 
-- [ ] Alpha's **Bio → Resources** has a **± Funds…** button beside Nuyen.
-- [ ] As Player2: ± Funds → **Add nuyen**, amount `¥250`, reason "sold a car" → Confirm. Nuyen reads 1,250; the
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Alpha's **Bio → Resources** has a **± Funds…** button beside Nuyen.
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* As Player2: ± Funds → **Add nuyen**, amount `¥250`, reason "sold a car" → Confirm. Nuyen reads 1,250; the
       📒 Ledger line is +¥250, From 1,000 → To 1,250, Why "sold a car", By Player2.
-- [ ] **Take away** `400` with no reason → 850; the Ledger "Why" reads **By hand**.
-- [ ] **Take away** `5000`: while typing, the dialog shows "only ¥850 available — it stops at ¥0" in red; Confirm →
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* **Take away** `400` with no reason → 850; the Ledger "Why" reads **By hand**.
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* **Take away** `5000`: while typing, the dialog shows "only ¥850 available — it stops at ¥0" in red; Confirm →
       a warning toast, Nuyen 0, nothing refused. Put some back with Add.
-- [ ] **Give to another player character** lists Bravo (and other live PLAYER characters), NOT Alpha, vehicles,
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; an NPC absent; no template tried)* **Give to another player character** lists Bravo (and other live PLAYER characters), NOT Alpha, vehicles,
       NPCs (any character no player owns or has assigned) or templates (check an NPC and a template exist and are absent). Give Bravo `300` "cut of the run" → toast; Alpha 550,
       Bravo (on Player3's sheet, no refresh needed) 500. Alpha's Ledger: "Gave to Bravo: cut of the run" −¥300;
       Bravo's: "Received from Alpha: cut of the run" +¥300, By Player2. A whispered 💴 chat line shows to the owners and GM.
-- [ ] **Blocked gifts (ruled 2026-10-17):** Alpha (¥550) gives Bravo `900` → the dialog shows a red "you cannot give
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* **Blocked gifts (ruled 2026-10-17):** Alpha (¥550) gives Bravo `900` → the dialog shows a red "you cannot give
       more than you have" and **Confirm is disabled**; nothing moves. The same for `-50` ("negative"), `0`, and `2.5`
       ("whole number"). `550` exactly is allowed (Alpha 0, Bravo +550). From the console
       `game.sr3e.SR3EQuery.asGM('sr3e.money.give', {payerUuid: <Alpha>, recipientUuid: <Bravo>, amount: 9999})` and `amount: -5` are
       rejected by the GM verb; so is a recipient that is an NPC.
-- [ ] An **NPC's** sheet: ± Funds → the Give option is disabled ("only player characters can give").
-- [ ] As **GM**, give from Alpha to Bravo works the same; with the GM tab closed and a player giving, the
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* An **NPC's** sheet: ± Funds → the Give option is disabled ("only player characters can give").
+- [ ] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; the GM's gift; not with the GM tab closed)* As **GM**, give from Alpha to Bravo works the same; with the GM tab closed and a player giving, the
       toast reads a "no GM connected" error and nobody's nuyen changed.
-- [ ] Player3 cannot give *from* Alpha (the button isn't on a sheet they cannot edit; from the console
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Player3 cannot give *from* Alpha (the button isn't on a sheet they cannot edit; from the console
       `game.sr3e.SR3EQuery.asGM('sr3e.money.give', {payerUuid: <Alpha>, recipientUuid: <Bravo>, amount: 5})` is rejected: "does not own").
 
 ## 48. Spells on a willing subject (TODO 191, SR3 p.178, p.183)
@@ -5162,7 +5162,7 @@ Run a 🩹 Healing → Heal one stage (or Stun rest) roll on a hurt test charact
 
 ## 194. 🍀 The Karma award table, extended actions and the Open Test re-roll (TODO 232 — SR3 p.242-248; **full Foundry restart**: characters gained `system.karmaPoolCommitments`; reload all clients)
 - [x] *(live 2026-12-24, `tests/e2e/edges-tab.spec.mjs`)* **Award Karma…** (Bio → Resources): the dialog has team boxes (survival, success, danger — empty, the book prints no amounts), a dropdown per individual award, and "anything more". Tick Excellent roleplaying (+2) and Guts (+1) with team 1/1/1: the Karma number reads 6. Type over it: your number stays until you change a box again. Over 10 shows an amber "amazing run" line, over 12 "highly unlikely". Award it and the Total Karma / Good Karma / Pool split is as before.
-- [ ] **🎖 Session Rewards**: the team boxes fill the share box; each character has an "Individual awards" fold with its own total and a **Did not survive** tick (no team share). The card lists each character's amount and what earned it.
+- [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* **🎖 Session Rewards**: the team boxes fill the share box; each character has an "Individual awards" fold with its own total and a **Did not survive** tick (no team share). The card lists each character's amount and what earned it.
 - [ ] **Spend Karma…** says Good Karma is spent between adventures and points at the Training button.
 - [x] *(live 2026-12-24, `tests/e2e/karma-edges.spec.mjs`; the single refresh, not Refresh Karma Pools for everyone)* Sheet, Karma Pool block: **⏳ Extended action…** commits points (they count as spent) and lists the action with **✔ Done**. The GM's 🍀 Refresh (and Refresh Karma Pools) then asks first, naming the action; Done lifts the hold.
 - [x] *(live 2026-12-24, `tests/e2e/karma-edges.spec.mjs`)* **🎲 Open Test** (below Success Test): roll N dice; the card shows each die (6s already rolled again) and the highest. **🍀 Re-roll with Karma Pool** with 1 die spends 1, with 2 spends 3, with 3 spends 6; it re-rolls the lowest dice and posts a new card. A different player sees the button disabled.
