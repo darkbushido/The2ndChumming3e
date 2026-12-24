@@ -30,8 +30,10 @@ export class SR3ECombat extends Combat {
     // alone, so a mid-combat re-roll updated the numbers while the turn pointer stayed on
     // the previously-active combatant — every combatant ordered above them was then skipped
     // for the rest of that round.
-    const queue = await this.rebuildQueue({ resetIndex: true });
-    if (this.started && queue.length) await this._applySlot(queue, 0);
+    // ⚠ One latecomer rolling mid-round is not a re-roll: going back to the head gave everyone who had acted a second turn (2026-12-23).
+    const partial = !!this.started && !!ids?.length && ids.length < this.combatants.size;
+    const queue = await this.rebuildQueue({ resetIndex: !partial });
+    if (this.started && queue.length) await this._applySlot(queue, partial ? Math.min(this.flags?.The2ndChumming3e?.queueIndex ?? 0, queue.length - 1) : 0);
 
     // Prompt Spell Defense declaration for Sorcery-capable actors
     await game.sr3e.SR3EActor.promptSpellDefenseDeclaration(combatants);
@@ -212,7 +214,9 @@ export class SR3ECombat extends Combat {
       const base = Number(c.initiative);
       if (!Number.isFinite(base) || base <= 0) continue;
       rank.set(c.id, c.flags?.The2ndChumming3e?.tieBreak ?? 0);
-      let pass = 1;
+      // Triggered IC joins in the pass under way, its score already lowered for the ones gone by (MDF p.23).
+      const from = c.flags?.The2ndChumming3e?.fromPass;
+      let pass = from && from.round === this.round ? from.pass : 1;
       for (let score = base; score > 0; score -= 10, pass++) slots.push({ id: c.id, score, pass });
     }
 
@@ -319,14 +323,18 @@ export class SR3ECombat extends Combat {
    * Rebuild the stored queue from current initiative values.
    *
    * Called on start, after any initiative roll, and whenever a GM edits an initiative
-   * value in the tracker. Without `resetIndex` it tries to hold position: the pointer is
-   * clamped into the new queue so an edit mid-round does not restart the round.
+   * value in the tracker. Without `resetIndex` everyone's turn is kept (`RoundQueue.hold`): those who have
+   * acted stay acted, whoever is acting still is. While the FIRST slot is up nobody has finished, so the
+   * highest score simply goes first — a table typing its dice in one by one after Begin Encounter.
    */
   async rebuildQueue({ resetIndex = false } = {}) {
     await this._assignTieBreaks();
-    const queue = this.buildRoundQueue();
-    const prev  = resetIndex ? 0 : (this.flags?.The2ndChumming3e?.queueIndex ?? 0);
-    const index = Math.min(Math.max(0, prev), queue.length);
+    const fresh = this.buildRoundQueue();
+    const flags = this.flags?.The2ndChumming3e ?? {};
+    const prev  = resetIndex || !flags.queue?.length ? 0 : (flags.queueIndex ?? 0);
+    const { queue, index } = prev > 0
+      ? RoundQueue.hold(flags.queue, prev, fresh, game.settings.get('The2ndChumming3e', 'initiativeMode'))
+      : { queue: fresh, index: 0 };
     await this.update({ flags: { The2ndChumming3e: { queue, queueIndex: index, sr2Queue: null, sr2QueueIndex: 0 } } });
     return queue;
   }

@@ -4755,15 +4755,15 @@ Setup: a magician (Magic 5, Willpower 5) with two lost-Magic geasa and one ordea
 
 ## 156. 🔮 Foci as items — dice, Magic and sustaining (TODO 369 part 1 — SR3 pp.189-191, p.305; **full Foundry restart** — the gear model gained fields; reload all clients)
 Setup: a mage (Magic 5, Intelligence 4, Sorcery, Conjuring, a Fireball and a Heal spell, in combat) and a second character to target. Join as the mage's player.
-- [ ] Magic tab → **Foci** block shows "0 / 4 active (Intelligence)". **+ Add a focus**: a Specific Spell Focus, Force 3, serves "Fireball". The note shows the book price (135,000¥), availability 4/48 hrs, Legality 5P-T and 3 Karma to bond; nothing is charged. A gear item appears in the list and opens with the focus fields (kind, Force, serves, active, dice spent).
-- [ ] Tick **active** before bonding: the line reads "not bonded — bond it with Karma first" and a warning appears. Cast Fireball: no focus prompt (nothing adds dice).
-- [ ] Spend Karma → Magic lists *Bond …* for the focus; after bonding, **bonded** is ticked. Tick **active**: the line reads "3/3 dice".
-- [ ] Cast Fireball: after the Spell Pool prompt a **Focus dice** window lists the focus (3 left). Enter 2: the roll's pool is Sorcery + Spell Pool + 2. The block now shows 1/3 dice.
-- [ ] Resist the Drain: the Drain roll opens the same prompt, 1 left; add 1. The block shows 0/3.
-- [ ] Cast **Heal**: no prompt (a specific focus serves its own spell). Add a Health **category** focus and cast Heal: it offers it; **Spell Defense** can use it too.
-- [ ] Next Combat Turn: the specific focus's dice are back (3/3). An **expendable** focus (Combat) is used up on the first use and does not return.
+- [ ] *(live 2026-12-23, `tests/e2e/foci.spec.mjs`; the item's own sheet not opened)* Magic tab → **Foci** block shows "0 / 4 active (Intelligence)". **+ Add a focus**: a Specific Spell Focus, Force 3, serves "Fireball". The note shows the book price (135,000¥), availability 4/48 hrs, Legality 5P-T and 3 Karma to bond; nothing is charged. A gear item appears in the list and opens with the focus fields (kind, Force, serves, active, dice spent).
+- [x] *(live 2026-12-23, `tests/e2e/foci.spec.mjs`)* Tick **active** before bonding: the line reads "not bonded — bond it with Karma first" and a warning appears. Cast Fireball: no focus prompt (nothing adds dice).
+- [ ] *(live 2026-12-23, `tests/e2e/foci.spec.mjs`: the bonded tick by hand; the Karma window not used)* Spend Karma → Magic lists *Bond …* for the focus; after bonding, **bonded** is ticked. Tick **active**: the line reads "3/3 dice".
+- [x] *(live 2026-12-23, `tests/e2e/foci.spec.mjs`)* Cast Fireball: after the Spell Pool prompt a **Focus dice** window lists the focus (3 left). Enter 2: the roll's pool is Sorcery + Spell Pool + 2. The block now shows 1/3 dice.
+- [x] *(live 2026-12-23, `tests/e2e/foci.spec.mjs`)* Resist the Drain: the Drain roll opens the same prompt, 1 left; add 1. The block shows 0/3.
+- [ ] *(live 2026-12-23, `tests/e2e/foci.spec.mjs`: the specific half; a category focus and Spell Defense not checked)* Cast **Heal**: no prompt (a specific focus serves its own spell). Add a Health **category** focus and cast Heal: it offers it; **Spell Defense** can use it too.
+- [ ] *(live 2026-12-23, `tests/e2e/foci.spec.mjs`; the expendable half not checked)* Next Combat Turn: the specific focus's dice are back (3/3). An **expendable** focus (Combat) is used up on the first use and does not return.
 - [ ] A **Power Focus** Force 2, bonded and active: Summon a spirit — Force 6 against Magic 5 reads Stun (5 + 2 = 7), where it would be Physical without the focus; Force 15 warns it is above twice Magic (14). Conjuring offers the power focus's 2 dice; a Spirit focus for that spirit type offers its dice too, and not for another type.
-- [ ] Activate a 5th focus: "more foci active than Intelligence" shows, nothing is refused.
+- [x] *(live 2026-12-23, `tests/e2e/foci.spec.mjs`)* Activate a 5th focus: "more foci active than Intelligence" shows, nothing is refused.
 - [ ] **Sustaining Focus** Force 4 "Armor": sustain Armor Force 4 and tick *focus* — no warning, no TN cost. Tick it on Heal, or a Force 5 spell: the warning names the reason, the tick still stands.
 - [ ] A secret (GM-rolled) Sorcery cast skips the focus prompt.
 
@@ -5059,7 +5059,7 @@ After `npm run packs:build` (Foundry closed) and a world migration run (0.10.0 s
 Give a token Quickness 5, then walk through each step with its movement set on the sheet's **Movement** box.
 - [x] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`; the 🏃 note and the hand-edited number not checked)* **Skill roll:** declare *Running*, open a skill roll: the TN starts at **8** (4 + 4) with a 🏃 note; *Walking* starts at **5**; *Stationary* and *not declared* at 4. Edit the TN by hand and roll: your number is used.
 - [x] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`)* **Attribute roll** (click an attribute): the same, 8 / 5 / 4.
-- [ ] **Melee, GM window:** the **Movement** row sits under *The fight*. Declare the attacker *Running* and the defender *Walking*: the row preselects both and the two TNs read **+4 / +1**. Tick *Rough or difficult ground*: **+6 / +2**. Set both selects to *not moving*: back to the plain TNs.
+- [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`; the changes read, not the +4 / +1 text)* **Melee, GM window:** the **Movement** row sits under *The fight*. Declare the attacker *Running* and the defender *Walking*: the row preselects both and the two TNs read **+4 / +1**. Tick *Rough or difficult ground*: **+6 / +2**. Set both selects to *not moving*: back to the plain TNs.
 - [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`, with *gmApprovesTN* off)* **Melee, no window** (NPC against NPC, or *gmApprovesTN* off): the TNs carry each declared mover's figure and the card shows a 🏃 line ending *(already in the target numbers)*.
 - [ ] **Spell, touch or personal:** declare the caster *Running* and cast: the TN note says *running +4 (p.108)*. A ranged spell with the GM window: the caster's *Attacker running* row is ticked, and the note does **not** add a second +4.
 - [ ] *(partly: `tests/e2e/movement.spec.mjs`, 2026-12-23, started from code with a trained character — the card appears and the sheet's Quickness and movement do not change; the button, the Complex Action charge and defaulting not checked)* **Athletics (Running):** press 🏃 Sprint with a character trained in Athletics (Running): one Complex Action charged, a roll against 4 (with the wound modifier), then a card stating *Quickness +N* and the walk, run and per-pass metres. The sheet's Quickness and movement box do not change. With no Athletics skill the card header says *defaulting to Body* and the TN is 8.
@@ -5500,9 +5500,9 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 ## 227. 🎯 The tracker stays on the right fighter (found by simulated play 2026-12-23; JS only, **reload all clients**; GM and two players in a started combat, the movement ruler on)
 
-- [ ] Click through ten rounds, *Next Turn* and *Next Round*, with the movement prompts coming up: the highlighted row is always the fighter whose action it is, on every client.
+- [ ] *(live 2026-12-23, `tests/e2e/tracker.spec.mjs`: four rounds on three screens, the movement prompts skipped)* Click through ten rounds, *Next Turn* and *Next Round*, with the movement prompts coming up: the highlighted row is always the fighter whose action it is, on every client.
 - [ ] A spell or shot straight after a new round fills that fighter's action pips.
-- [ ] Edit an initiative score in the tracker mid-round: the rows re-sort and the same fighter stays highlighted.
+- [x] *(live 2026-12-23, `tests/e2e/tracker.spec.mjs`; the score set from code)* Edit an initiative score in the tracker mid-round: the rows re-sort and the same fighter stays highlighted.
 
 ## 228. 🚗 Vehicles face the way they drive (2026-12-23; 171 top views turned round, art only, **reload all clients**)
 
@@ -5542,3 +5542,9 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`; also the unhurt/hurt split: +2 on the Knockdown Test when the counter-blow lands)* A fighter on Full Defense blocks a charging attacker: the card says *Charge failed* and gives the attacker, and only them, a **Quickness (5) Test**. Before the fix nothing followed.
 - [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`; the dodge's figures were set, not rolled)* The defender does not block but dodges clean: the same button on the dodge's card.
 - [x] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`)* The dodge is not enough: the Damage Code staged on that card has the charge's **+1 Power**.
+
+## 235. ⏱ A score changed or a fighter added mid-round (found 2026-12-23, SR3 p.104; JS only, **reload all clients, the GM's first**; three fighters at 25, 15 and 8 in a started combat)
+- [x] *(live 2026-12-23, `tests/e2e/tracker.spec.mjs`)* The 15 is acting: raise the 8 to 30. The 15 is still highlighted on every screen, the raised fighter is next, and the 25 does not go again before pass 2. In every release up to 0.9.1 the 25 went twice and the raised fighter lost their turn.
+- [x] *(live 2026-12-23, `tests/e2e/tracker.spec.mjs`)* Add a fighter mid-round and roll only their initiative: whoever is acting still is, and nobody who has acted goes again. It used to restart the round.
+- [ ] Begin Encounter, then shift-click the dice in one fighter at a time: the highest is highlighted when all are in.
+- [ ] Trigger IC in pass 2 (Matrix): it acts in pass 2, after those already due, and rolls normally next round.

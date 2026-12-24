@@ -36,4 +36,31 @@ export const RoundQueue = {
     const actingRemoved = !!acting && !live.has(acting.id);
     return { queue: kept, index: before, changed: kept.length !== q.length, actingRemoved, removedSlot: actingRemoved ? acting : null };
   },
+
+  /**
+   * The scores changed mid-round (the GM edits one, or someone joins and rolls): the new order, with everyone's turn kept.
+   *
+   * The index used to be held as a NUMBER. Raise a slow fighter above the one acting and every row slid down one: the number then named
+   * somebody who had already acted, who went again, and the raised fighter's turn was behind it, lost (simulated play, 2026-12-23).
+   * - Slots already played stay played, in the order they were.
+   * - Whoever is acting stays acting, even if the new score has no slot for this pass.
+   * - The rest follow in the new order. A slot for a pass that is over (in SR2 order, a score already counted past) is gone.
+   *
+   * @param {Array<{id: string, score: number, pass: number}>} queue - the round so far
+   * @param {number} index
+   * @param {Array<{id: string, score: number, pass: number}>} fresh - the whole round, built from the new scores
+   * @param {'sr3'|'sr2'} [mode]
+   * @returns {{ queue: Array, index: number }}
+   */
+  hold(queue, index, fresh, mode = 'sr3') {
+    const q = Array.isArray(queue) ? queue : [];
+    const at = Math.min(Math.max(0, Number(index) || 0), q.length);
+    const same = (a, b) => a.id === b.id && a.pass === b.pass;
+    const done = q.slice(0, at);
+    const old = q[at] ?? null;
+    const acting = old ? fresh.find(s => same(s, old)) ?? old : null;
+    const played = acting ? [...done, acting] : done;
+    const past = s => !!acting && (mode === 'sr2' ? s.score > acting.score : s.pass < acting.pass);
+    return { queue: [...played, ...fresh.filter(s => !past(s) && !played.some(d => same(d, s)))], index: at };
+  },
 };

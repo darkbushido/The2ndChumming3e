@@ -1,0 +1,83 @@
+/**
+ * The tracker's turn order on three screens: every round through, an initiative changed mid-round and a latecomer — TESTING.md §227, §235.
+ */
+import { test, expect } from './fixtures.mjs';
+import { createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';
+
+const NAMES = ['__TEST Track Ann', '__TEST Track Bob', '__TEST Track Cy'];
+
+test.describe('the tracker keeps its place', () => {
+  test.describe.configure({ timeout: 240_000 });
+  let created = [], combatId = null;
+
+  test.beforeEach(async ({ janitor }) => {
+    const page = janitor.page;
+    await clearChatAll(page); await sweepTestActors(page);
+    created = [];
+    for (const [i, name] of NAMES.entries()) created.push(await createTestActor(page, { name, type: i === 2 ? 'npc' : 'character', ownerUserName: i === 2 ? undefined : `Player${i + 2}`,
+      x: 1500 + i * 100, y: 1700, system: { attributes: { quickness: { base: 5 }, intelligence: { base: 5 } } } }));
+    combatId = await page.evaluate(async ({ rows }) => {
+      const sceneId = game.scenes.active.id, c = await Combat.create({ scene: sceneId, active: true });
+      await c.createEmbeddedDocuments('Combatant', rows.map((r, i) => ({ actorId: r.id, tokenId: r.tokenId, sceneId, initiative: [25, 15, 8][i] })));
+      await c.startCombat();
+      return c.id;
+    }, { rows: created });
+  });
+
+  test.afterEach(async ({ janitor, player2, player3 }) => {
+    await closeDialogs(player2.page, player3.page, janitor.page);
+    await janitor.page.evaluate(async id => { await game.combats.get(id)?.delete(); }, combatId);
+    await deleteActors(janitor.page, created.map(c => c.id));
+    await sweepTestActors(janitor.page); await clearChatAll(janitor.page);
+  });
+
+  /** Who should act (the stored queue), and whose row each screen lights. */
+  const slot = page => page.evaluate(id => { const c = game.combats.get(id), f = c.flags.The2ndChumming3e, s = f.queue[f.queueIndex]; return `${c.combatants.get(s.id).name.slice(13)}${s.pass}`; }, combatId);
+  const lit = page => page.evaluate(id => { const c = game.combats.get(id);
+    const rows = [...document.querySelectorAll('#combat .combatant.active, .combat-sidebar .combatant.active')].map(r => c.combatants.get(r.dataset.combatantId)?.name.slice(13));
+    return [...new Set([c.combatant?.name.slice(13), ...rows])].join('/'); }, combatId);
+  const agree = async pages => {
+    const who = await slot(pages[0]);
+    for (const p of pages) await expect.poll(() => lit(p), { timeout: 10_000 }).toBe(who.slice(0, -1));
+    return who;
+  };
+  const next = page => page.evaluate(async id => { await game.combats.get(id).nextTurn(); }, combatId);
+  const score = (page, name, n) => page.evaluate(async ({ id, name, n }) => { await game.combats.get(id).combatants.find(c => c.name === name).update({ initiative: n }); }, { id: combatId, name, n });
+
+  test('four rounds: every slot once, in order, the same row lit on every screen', async ({ janitor, player2, player3 }) => {
+    const pages = [janitor.page, player2.page, player3.page];
+    for (let r = 1; r <= 4; r++) {
+      const due = await janitor.page.evaluate(id => { const c = game.combats.get(id); return c.flags.The2ndChumming3e.queue.map(s => `${c.combatants.get(s.id).name.slice(13)}${s.pass}`); }, combatId);
+      if (r === 1) expect(due).toEqual(['Ann1', 'Bob1', 'Cy1', 'Ann2', 'Bob2', 'Ann3']);
+      const acted = [];
+      for (let i = 0; i < due.length; i++) { acted.push(await agree(pages)); await next(janitor.page); }
+      expect(acted, `round ${r}`).toEqual(due);
+      await expect.poll(() => janitor.page.evaluate(id => game.combats.get(id).round, combatId), { timeout: 20_000 }).toBe(r + 1);
+      await closeDialogs(...pages);
+    }
+  });
+
+  test('a score raised mid-round, and a latecomer: nobody acts twice and nobody is skipped', async ({ janitor, player2, player3 }) => {
+    const gm = janitor.page, pages = [gm, player2.page, player3.page];
+    await next(gm);
+    expect(await agree(pages)).toBe('Bob1');
+    await score(gm, NAMES[2], 30);
+    await gm.waitForTimeout(1500);
+    expect(await agree(pages), 'Bob is still acting').toBe('Bob1');
+    // Dee joins and rolls while Bob acts.
+    const dee = await createTestActor(gm, { name: '__TEST Track Dee', type: 'npc', x: 1800, y: 1700, system: { attributes: { quickness: { base: 6 }, intelligence: { base: 6 } } } });
+    created.push(dee);
+    await gm.evaluate(async ({ id, dee }) => {
+      const c = game.combats.get(id);
+      const [d] = await c.createEmbeddedDocuments('Combatant', [{ actorId: dee.id, tokenId: dee.tokenId, sceneId: game.scenes.active.id }]);
+      await c.rollInitiative([d.id]);
+    }, { id: combatId, dee });
+    await closeDialogs(gm);
+    expect(await agree(pages), 'and still').toBe('Bob1');
+    const rest = [];
+    for (let i = 0; i < 2; i++) { await next(gm); rest.push(await agree(pages)); }
+    expect(rest.sort(), 'the two who have not acted this pass').toEqual(['Cy1', 'Dee1']);
+    await next(gm);
+    expect(await agree(pages), 'then pass 2').toMatch(/2$/);
+  });
+});

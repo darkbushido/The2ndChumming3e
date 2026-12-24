@@ -266,4 +266,24 @@ test.describe('melee declarations', () => {
     expect(await quick.count(), 'it landed').toBe(0);
     expect(await janitor.page.evaluate(n => game.actors.getName(n).system.fullDefense, DEF), 'spent').toBe(false);
   });
+
+  test('the GM\'s melee window: the Movement row is preselected, moves both numbers, and rough ground adds (SR3 p.108)', async ({ player2, janitor }) => {
+    const gm = janitor.page;
+    await gm.evaluate(sys => game.settings.set(sys, 'gmApprovesTN', 'always'), SYSTEM);   // put back after the test
+    await move(gm, ATK, 'run'); await move(gm, DEF, 'walk');
+    await hold(player2.page, ['Knife']);
+    const d = await declare(player2.page, 'Knife');
+    await d.getByRole('button', { name: /confirm/i }).click();
+    const w = titled(gm, /^GM — /);
+    await w.waitFor({ state: 'visible', timeout: 30_000 });
+    const tns = () => w.evaluate(el => ['atk', 'def'].map(k => Number(el.querySelector(`#gmm-${k}-tn`).value)));
+    expect([await w.locator('#gmm-move-atk').inputValue(), await w.locator('#gmm-move-def').inputValue()]).toEqual(['run', 'walk']);
+    const moving = await tns();
+    await w.locator('#gmm-move-rough').check();
+    await expect.poll(async () => (await tns()).map((n, i) => n - moving[i]), 'rough: 6 and 2 in all').toEqual([2, 1]);
+    await w.locator('#gmm-move-rough').uncheck();
+    await w.locator('#gmm-move-atk').selectOption(''); await w.locator('#gmm-move-def').selectOption('');
+    await expect.poll(async () => (await tns()).map((n, i) => moving[i] - n), 'running 4, walking 1').toEqual([4, 1]);
+    await w.getByRole('button', { name: /cancel exchange/i }).click();
+  });
 });

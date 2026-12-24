@@ -2008,11 +2008,13 @@ export class SR3EActor extends Actor {
 
   /** Roll each triggered IC's Initiative, add `offset` (never below 1), and rebuild the queue. */
   static async _rollICInitiativeWith(combat, combatants, offset) {
+    const cf = combat.flags?.The2ndChumming3e ?? {};
+    const fromPass = { round: combat.round, pass: cf.queue?.[cf.queueIndex ?? 0]?.pass ?? 1 };
     for (const c of combatants) {
       if (!c.actor) continue;
       const rolled = await c.actor.rollInitiative();
       const score = Math.max(1, rolled + offset);
-      await c.update({ initiative: score, flags: { The2ndChumming3e: { baseInitiative: score, currentInitiative: score,
+      await c.update({ initiative: score, flags: { The2ndChumming3e: { baseInitiative: score, currentInitiative: score, fromPass,
         passesRemaining: Math.ceil(score / 10) } } });
     }
     await combat.rebuildQueue();

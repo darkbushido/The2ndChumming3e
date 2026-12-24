@@ -4530,6 +4530,13 @@ export const MUTANTS = [
     impl:   () => false,
   },
   {
+    id:     'round-queue-holds-a-row-number',
+    suite:  'round-queue',
+    module: '../scripts/data/round-queue.mjs', klass: 'RoundQueue', method: 'hold',
+    was:    'an initiative raised mid-round slid the rows under a held index: a fighter who had acted went again and the raised one lost their turn',
+    impl:   (queue, index, fresh) => ({ queue: fresh, index: Math.min(index, fresh.length) }),
+  },
+  {
     id:     'round-queue-keeps-removed',
     suite:  'round-queue',
     module: '../scripts/data/round-queue.mjs', klass: 'RoundQueue', method: 'prune',

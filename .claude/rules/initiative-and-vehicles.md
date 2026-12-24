@@ -37,6 +37,9 @@ Both end the round and prompt the GM to re-roll.
   combatant update with the acting row at SEND time and applies it on arrival (`SR3ECombatant` drops the stamp unless the update re-sorts
   the rows, `data/combatant-order.mjs`); `_applySlot` must look its row up after its own write; and `rollInitiative` sets
   `rollingInitiative` so the `updateCombatant` hook does not rebuild the queue once per score.
+- **A score edited, or a latecomer rolled, mid-round keeps everyone's turn** (`RoundQueue.hold`): acted stays acted, the one acting still
+  acts, the rest follow in the new order; a pass that is over is over. ⚠ The index alone used to be held (a fighter went twice, another
+  lost a turn), and one latecomer's roll restarted the round (up to 0.9.1). While the first slot is up, the highest simply goes first.
 - **The defeated get no turns** (TODO 252): `buildRoundQueue` and `_assignTieBreaks` skip `isDefeated` (a full
   track sets it, `updateActor` in sr3e.js), and the round's whole-combat re-roll skips them. They stay on the
   tracker; healed, they act again from the next round. Knocked out mid-round, they keep that round's slots.
