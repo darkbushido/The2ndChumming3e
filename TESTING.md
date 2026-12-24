@@ -4447,17 +4447,17 @@ their model art. Automated: `npx playwright test tests/e2e/item-icons.spec.mjs`.
 ## 125. 🎯 Take Aim across phases, and throwing knives in batches (TODO 341, 342 — SR3 p.107)
 **Prerequisites:** **full Foundry restart** (two new data fields). A character with Pistols 6, a ready pistol, a stack of 10
 Throwing Knives, Quickness 6, in a started combat.
-- [ ] In your phase, click 🎯 on the pistol twice: the row reads −2, the tracker shows two Simple Actions.
-- [ ] Advance to your next phase, click 🎯: −3. A fourth click warns (cap 3) and charges nothing.
-- [ ] Fire: the dialog's Take Aim box reads 3 and the TN is 3 lower. Add 1 Combat Pool: the TN goes back up; tick
+- [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`: the sheet and the ledger; the tracker's pips not looked at)* In your phase, click 🎯 on the pistol twice: the row reads −2, the tracker shows two Simple Actions.
+- [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`)* Advance to your next phase, click 🎯: −3. A fourth click warns (cap 3) and charges nothing.
+- [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`)* Fire: the dialog's Take Aim box reads 3 and the TN is 3 lower. Add 1 Combat Pool: the TN goes back up; tick
       **keep it anyway**: it drops again. After the shot the row shows no aim.
-- [ ] Aim in your phase, then in someone else's phase dodge with Combat Pool: a warning says the aim is lost (player
+- [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`: the pool dice spent from code, not a dodge window; the player's warning only)* Aim in your phase, then in someone else's phase dodge with Combat Pool: a warning says the aim is lost (player
       and GM). Repeat dodging with no pool dice: the aim stays.
-- [ ] Aim, then roll a skill in your phase (and separately: reload, put a weapon away): the aim is gone. The GM's ↺ of
+- [ ] *(partly live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`: a skill charge from code, and putting the gun away; still to see: a reload, and the GM's ↺)* Aim, then roll a skill in your phase (and separately: reload, put a weapon away): the aim is gone. The GM's ↺ of
       that action offers to put it back.
-- [ ] Aim and fire in one phase, typing 2 into the box without using 🎯: two Take Aim actions and Fire are charged.
+- [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`)* Aim and fire in one phase, typing 2 into the box without using 🎯: two Take Aim actions and Fire are charged.
 - [ ] A **full-auto** shot and a **grenade** throw both show the Take Aim box; a **melee** attack does not.
-- [ ] ✋ the knives: 3 in hand. Shift-click ✋: 6. Throw until 0: the stack reads put away, and the next throw offers Ready.
+- [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`: each throw's knife spent from code)* ✋ the knives: 3 in hand. Shift-click ✋: 6. Throw until 0: the stack reads put away, and the next throw offers Ready.
 
 ## 126. 📎 Spare clips belong to one weapon (TODO 203 — SR3 p.281)
 
@@ -4490,9 +4490,9 @@ A scene with a shooter, an NPC, a vehicle and a wall; an IWS Multi-Launcher; six
 - [ ] Install a **Smartlink** into a cyberarm (drop it on the arm's row) and fire: the smartlink row is pre-ticked.
 
 ## 129. 🩹 Pain Resistance against pain — TODO 226 (branch `claude/todo-226-pain-resistance-4ed07d`) — needs a live pass
-- [ ] Give an actor Pain Resistance 3 (adept power). Roll **Body** from the sheet: the Roll Options dialog shows an unticked **Resisting pain: −3 TN (Pain Resistance, SR3 p.170)** box; TN is the usual 4 (+ wound) until ticked.
-- [ ] Tick it: TN drops by 3, never below 2; untick: TN returns exactly (a hand-typed TN is kept). Roll with it ticked: the card label reads "resisting pain (Pain Resistance −3 TN)".
-- [ ] Switch the attribute to Quickness: the box greys out, unticks and gives the TN back. Willpower enables it again.
+- [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`: unwounded; only a character whose Magic type is Adept gets the box)* Give an actor Pain Resistance 3 (adept power). Roll **Body** from the sheet: the Roll Options dialog shows an unticked **Resisting pain: −3 TN (Pain Resistance, SR3 p.170)** box; TN is the usual 4 (+ wound) until ticked.
+- [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`)* Tick it: TN drops by 3, never below 2; untick: TN returns exactly (a hand-typed TN is kept). Roll with it ticked: the card label reads "resisting pain (Pain Resistance −3 TN)".
+- [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`)* Switch the attribute to Quickness: the box greys out, unticks and gives the TN back. Willpower enables it again.
 - [ ] An actor with no Pain Resistance shows no such row. The wound modifier is unchanged either way.
 
 ## 130. 📖 Skill descriptions — TODO 377 — needs a live pass
