@@ -20,6 +20,8 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 - ⚠ **An initiate's Magic rises past 6** (MitS p.58). It was held at Essence, so each grade above it gave no Magic and an adept no Power Point. Each grade now sits on top of what Essence allows; check your initiates' Magic after updating.
 - **An NPC's Shielding and Spell Defense count once** when its own token is on the scene; the target number rose by double.
 - **End Combat waits for your answer.** Answering No used to refresh pools and clear stuns, aim and Spell Defense anyway, with the fight still running.
+- **An implant dropped straight into a cyberlimb or a cybereye costs its Essence.** Dragged from a compendium onto the limb's sheet, it was never recorded, so the character kept the Essence. Options that fit in an eye's free .5 still cost nothing (SR3 p.299). For characters built this way before, check Essence by hand.
+- **Cyberguns, a foot anchor, a shock hand and rigger modules built into a cyberlimb take their printed ECU** (M&M p.36). They read "ECU not known" and were left out of the limb's total.
 - **Spend Karma knows the Infirm Flaw** (SRComp p.20). It said "past max" only above the usual maximum; now each point of Infirm lowers it, as the ⚖ Edges/Flaws tab already said.
 - ⚠ **A magician adept can cast and conjure from the sheet** (MitS p.22). The Magic tab hid spells, foci, sustained spells and Conjuring from every adept; with Magical Power they now show below the powers. Shamanic or Hermetic can be picked for an adept, and starting Spell Points are 6 per level of Magical Power.
 - **The Resist Spell card says when a sustained spell's +2 is coming**; it is added at the roll, so leave the target number alone.

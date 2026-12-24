@@ -43,6 +43,8 @@ paths:
 > "Cyberware that is removed **does not restore the character's lost Essence**." — *M&M p.147*
 > (SR3 core M&M p.60 only covers install.)
 
+- An implant fitted **straight into a limb or eye** (never loose on this body) is recorded too: `SR3EItemMods.install` sends
+  `CyberCapacity.installCharge` with the update, and the GM's `updateItem` hook ratchets it. Until 2026-12-24 it cost nothing.
 - ⚠ **A recorded number wins outright — never `max`ed against installed hardware**, so a GM can correct
   a mistaken install. Permanence means removal doesn't refund *by itself*, not that the GM is overruled.
 - ⚠ **`lost` ACCUMULATES on install**: `lost = max(lost, installedBefore) + cost`. The `max` only seeds

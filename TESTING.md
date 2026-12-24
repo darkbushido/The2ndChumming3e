@@ -3566,12 +3566,12 @@ Conceal 6, 2 kg) on a character with Quickness 3; from the Cannon Companion gear
 **Full restart** (packs, and the modifier gained `whenDeployed`). An Ultimax (or any MG) with a Bipod and a Tripod installed; the
 GM approves target numbers (`gmApprovesTN` on).
 
-- [ ] The gun's Installed mods: Bipod "RC +2 (set up)" and "GM: when set up" (no tick); the summary RC leaves them out.
-- [ ] **Fire dialog:** no pod tick — a line says the GM decides; the Weapon comp leaves the pods out.
-- [ ] **GM's window:** "Bipod (Weapon) set up — shooter stationary (RC 2…)" and "Tripod … (RC 6…, prone or seated)", unticked.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* The gun's Installed mods: Bipod "RC +2 (set up)" and "GM: when set up" (no tick); the summary RC leaves them out.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Fire dialog:** no pod tick — a line says the GM decides; the Weapon comp leaves the pods out.
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: all but the SS shot)* **GM's window:** "Bipod (Weapon) set up — shooter stationary (RC 2…)" and "Tripod … (RC 6…, prone or seated)", unticked.
       Fire 10 rounds FA: the base note shows the recoil; tick the tripod → "−12 recoil" and the TN drops by 12 (heavy: 20 → 8).
       Tick nothing → no change. An SS shot (no recoil) → ticking saves nothing.
-- [ ] Next shot: both unticked again (nothing remembered).
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* Next shot: both unticked again (nothing remembered).
 - [ ] **Changes editor:** a Bipod's row has "when deployed" ticked; editing its value keeps the tick.
 
 ### 77g. Cyberlimbs and cybereyes — what they hold (TODO 276, M&M pp.36-37, SR3 p.299, p.303)
@@ -3580,17 +3580,17 @@ GM approves target numbers (`gmApprovesTN` on).
 and eye options (loose).
 
 - [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: the eyes hold .5 (Standard) / .25 (Delta); two options use .4 / .2.
-- [ ] **The arm's sheet:** "Holds (ECU)" blank with placeholder 10; Installed mods empty, "Holds 0 / 10 ECU". A Synthetic arm → 5;
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: all but the synthetic arm and the pair)* **The arm's sheet:** "Holds (ECU)" blank with placeholder 10; Installed mods empty, "Holds 0 / 10 ECU". A Synthetic arm → 5;
       a Pair of arms → 20.
-- [ ] **Install** a Smartlink (Internal) (Cyberlimb) from the inventory into the arm → "Holds .5 / 10 ECU"; its sheet's "Takes (ECU)"
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: as Player2 with the GM on line)* **Install** a Smartlink (Internal) (Cyberlimb) from the inventory into the arm → "Holds .5 / 10 ECU"; its sheet's "Takes (ECU)"
       placeholder .5. Essence on the Attributes tab rises by its .25 (it did before, as a loose item — unchanged), nothing double.
       **No "adds … to the Essence hole" notice**, and ⏏ it back out → Essence and the hole unchanged (fixed 2026-10-27: the move
       was recorded as a removal). As **Player2** with the GM on line, the same — the GM's hook reads the move's `sr3eModMove` option.
-- [ ] **Over capacity:** fill a Cyber Hand (2 ECU) with a Foot Anchor (4) → warned, installed; the line shows over.
-- [ ] **Unknown size:** install something not on the table → "ECU not known", set "Takes (ECU)" on it → counted.
-- [ ] **Grade:** make the arm Alpha → "Holds … / 8 ECU (Alpha …)"; install a Standard smartlink → "match their host" warning.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Over capacity:** fill a Cyber Hand (2 ECU) with a Foot Anchor (4) → warned, installed; the line shows over.
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the warning; typing the size not walked)* **Unknown size:** install something not on the table → "ECU not known", set "Takes (ECU)" on it → counted.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: 9 / 8 / 7.5 by grade since ruling Q15; no "match their host" warning in a limb since the ruling of 2026-12-12, M&M p.45)* **Grade:** make the arm Alpha → "Holds … / 8 ECU (Alpha …)"; install a Standard smartlink → "match their host" warning.
 - [ ] **Strength Enhancement** installed in the arm still raises Strength (Attributes tab source tooltip names it).
-- [ ] **Eyes:** install Low-Light and Thermographic (.2 each) into the replacement → "Holds .4 / .5 Essence free"; the character's
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: all but the Delta eye. Found and fixed: a new implant dropped straight into a host never cost its Essence)* **Eyes:** install Low-Light and Thermographic (.2 each) into the replacement → "Holds .4 / .5 Essence free"; the character's
       Essence counts only the eyes' .2 (it counted .6 with them loose). Add a third .2 option → ".1 Essence over, charged".
       A Delta eye: holds .25, delta options at half — the same number fit.
 - [ ] **Vision:** a "Low-Light" module inside the eyes still shows as cyber low-light in the GM window's vision reminder.
@@ -3607,7 +3607,7 @@ works, and the same implant **built in** now does it too.
 - [ ] **Spur built in:** install a Spur (Cyberlimb Mods) into the arm → the Weapons tab gains "Spur" (melee, CYB) with no ⚔ offer
       row. ⏏ it out → the entry from inside the arm goes, the loose spur's own entry comes back. Delete the arm with the spur in it
       → its spur entry goes. Store the arm → the entry stays (storage is not removal).
-- [ ] **Cybergun built in:** a CyGun Heavy (HPist) in the arm → a firearm entry, 10(m), fires through the ranged flow.
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the entry and its 10(m); the shot itself not fired)* **Cybergun built in:** a CyGun Heavy (HPist) in the arm → a firearm entry, 10(m), fires through the ranged flow.
 - [ ] **An entry made before step a** (or one deleted by hand): the ⚔ offer row reads "built into Obvious Cyberarm"; clicking it arms it.
 - [ ] **Stress** (M&M p.126): the target list shows "Smartlink (Internal) (in Obvious Cyberarm)"; apply 2 → its card; the arm's
       Installed list (open the smartlink's sheet) shows Stress 2. The arm itself is unchanged apart from that.
@@ -3627,28 +3627,28 @@ works, and the same implant **built in** now does it too.
 
 - [ ] **Compendium:** open the Ares Crusader (CC Firearms) → Installed mods: "Laser Sight (Weapon)" on Top, "Gas Vent (Weapon)"
       on Barrel, each tagged **integral**, their change in brackets "(Laser sight)", "(RC +2)". The Accessories text unchanged.
-- [ ] **Not counted:** fire the Crusader from a character → the fire dialog's RC is the printed figure, not +2 on top. The 🔧
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Not counted:** fire the Crusader from a character → the fire dialog's RC is the printed figure, not +2 on top. The 🔧
       chip's totals show no RC from the vent.
 - [ ] **An owned copy** made before this build (a character's gun from an older import): after the load it holds the same
       integral mods. Reload again → nothing doubles.
-- [ ] **Mounts:** the Ranger Arms SM-3 (gas vent + silencer, both Barrel) shows both on Barrel, no ⚠. Drop a Sound Suppresser on
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: all but the scope going Under)* **Mounts:** the Ranger Arms SM-3 (gas vent + silencer, both Barrel) shows both on Barrel, no ⚠. Drop a Sound Suppresser on
       it → warned, "the barrel mount already holds Gas Vent". A Laser Sight onto a gun with an integral top scope → goes Under.
 - [ ] **Pods:** the RPK HMG's integral tripod is NOT offered in the GM's TN window (its RC is the bracketed RC — the fire
       dialog's integral tick). A tripod the GM installs IS.
-- [ ] **⏏ an integral laser sight** → an ordinary Laser Sight in the inventory (no "integral" tag), and a warning "…its
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the ⏏ half, on a TZ-115)* **⏏ an integral laser sight** → an ordinary Laser Sight in the inventory (no "integral" tag), and a warning "…its
       laser-sight flag still includes it". 🗑 the gas vent → "…its RC still includes it". Reload → they do not come back.
-- [ ] **Left as text:** the Colt M22A2's "Grenade Launcher 6(m)", the Ballista's "Laser Designator" — no mod for either.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Left as text:** the Colt M22A2's "Grenade Launcher 6(m)", the Ballista's "Laser Designator" — no mod for either.
       (The Panther is two documents now, §77j — each holds its own bipod or hip brace.)
 
 ### 77j. Each gun's printed RC (TODO 280 — CC pp.116-118, p.78; SR3 pp.278-279)
 
 **Foundry CLOSED first: `npm run packs:install`**, then start it. The 0.9.0 migration fills owned copies on load.
 
-- [ ] **Compendium:** CC Firearms → the Ares Crusader's RC reads **2**; the Colt Cobra TZ-110 **2**, its bracketed RC **3**; the
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Compendium:** CC Firearms → the Ares Crusader's RC reads **2**; the Colt Cobra TZ-110 **2**, its bracketed RC **3**; the
       Sandler TMP RC 0, bracketed **1**; the Ares Thunderer **3**.
-- [ ] **Fire it:** the Crusader from a character, burst fire → the fire dialog counts RC 2 (its integral gas vent is shown in 🔧,
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the Crusader; brackets are now the GM's tick, §77m)* **Fire it:** the Crusader from a character, burst fire → the fire dialog counts RC 2 (its integral gas vent is shown in 🔧,
       not added again — §77i). The TZ-110 with "Integral accessories in use" ticked → RC 3; unticked → 2.
-- [ ] **The Panther:** CC Firearms lists **Panther Assault Cannon [Bipod]** (bracketed RC 2, a Bipod mod) and **[Shoulder Strap
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: all but the Legality)* **The Panther:** CC Firearms lists **Panther Assault Cannon [Bipod]** (bracketed RC 2, a Bipod mod) and **[Shoulder Strap
       Hip-Brace]** (bracketed RC 1, a Hip Pad Bracing System mod); no plain "Panther Assault Cannon". Both read Legality 2-H.
 - [ ] **An owned copy** of the Crusader with RC 0 (from an older import) → RC 2 after the load. One with RC typed as 1 → still 1.
       Reload → nothing changes.
@@ -3663,11 +3663,11 @@ JS only — F5 is enough.
 
 - [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: a Laser Sight on a Predator II warns "can't be used together (SR3
       p.281)"; a Bipod on a Remington 750 warns no underbarrel. The TN-window ticks are still by hand.
-- [ ] **Install:** drop a Laser Sight onto a smartgun (an Ares Predator II) → a warning "…can't be used together (SR3 p.281) — only
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the first half)* **Install:** drop a Laser Sight onto a smartgun (an Ares Predator II) → a warning "…can't be used together (SR3 p.281) — only
       the smartlink's −2 counts"; it installs anyway. Drop a Smartgun, external onto a gun with a laser sight → the same warning.
-- [ ] **The GM's TN window:** a smartlinked shooter fires that Predator → Gear has **Smartlink** ticked, **Laser sight** not. Tick
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **The GM's TN window:** a smartlinked shooter fires that Predator → Gear has **Smartlink** ticked, **Laser sight** not. Tick
       Laser sight → Smartlink unticks and the TN goes up by 1; tick Smartlink → Laser sight unticks. Never both ticked.
-- [ ] **No receptor:** a shooter with no smartlink or goggles fires it → Laser sight is pre-ticked (the smartgun is dead weight).
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **No receptor:** a shooter with no smartlink or goggles fires it → Laser sight is pre-ticked (the smartgun is dead weight).
 - [ ] **No underbarrel** (SR3 pp.278-279, ruled the same day): drop a Bipod onto a Remington 750 → warned "…has no underbarrel mount
       (SR3 pp.278-279)", and it installs. The same on a Defiance T-250. A Laser Sight (Top/Under) on the 750 → no warning (top).
 
@@ -3682,7 +3682,7 @@ JS only — F5 is enough. Every one of these installs; only the shotgun stock is
 - [ ] **Pistol:** a Bipod onto an Ares Predator → warned "…no underbarrel". A Laser Sight onto it → no warning (goes on top).
 - [ ] **Revolver:** a Silencer onto a Ruger Super Warhawk → warned "Revolvers cannot use silencers or sound suppressers".
 - [ ] **SMG / shotgun:** a Silencer onto an Uzi III → warned; a Sound Suppresser onto it → nothing. Either onto an Enfield AS7 → warned.
-- [ ] **Fore grip** onto a Ranger Arms SM-3 → warned (CC p.34); onto an AK-97 → nothing.
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the SM-3 half)* **Fore grip** onto a Ranger Arms SM-3 → warned (CC p.34); onto an AK-97 → nothing.
 - [ ] **Stock on a shotgun:** a Stock onto an Enfield AS7 → refused, red, "Rifles and shotguns may not have this modification (CC p.83)".
 - [ ] **Internal smartgun:** make a gear item "Smartgun, internal (Weapon)", Cost 0, and drop it on an Ares Predator (450¥) → "450¥ —
       100% of Ares Predator's price"; its Cost is 450. Named "Smartlink-2 Modification, Internal (Weapon)" → 675¥. With a Cost typed
@@ -3705,17 +3705,17 @@ JS only — F5 is enough.
 JS only — F5 is enough. A character with an obvious full cyberarm (10 ECU at standard grade).
 
 - [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: arm capacity 10 / 9 / 8 / 7.5 by grade; the Delta eye (§77g line).
-- [ ] **Grade:** set the arm's Grade to Alpha → its capacity reads 9; Beta → 8; Delta → 7.5. Back to Standard → 10.
-- [ ] **A mod's size is not graded:** with the arm at Delta, install a smartgun link → it still takes its printed ECU.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Grade:** set the arm's Grade to Alpha → its capacity reads 9; Beta → 8; Delta → 7.5. Back to Standard → 10.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **A mod's size is not graded:** with the arm at Delta, install a smartgun link → it still takes its printed ECU.
 - [ ] **Eyes keep the old ruling:** a Delta cybereye → its options still fit as many as a Standard eye's.
 
 ### 77o. Cyberlimb mods and weapon mods are marked (TODOs 256/259 — mods ruling Q22 of 2026-11-07)
 
 ⚠ **Full Foundry restart** — `GearData` gained `mount`, and two gear items were added (`npm run packs:install`, Foundry CLOSED).
 
-- [ ] **🦾:** give a character "Smartlink II" from Cyberlimb Mods and "Smartlink II" from Headware → only the first shows 🦾 on the
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the rows; the opened sheet's line not read)* **🦾:** give a character "Smartlink II" from Cyberlimb Mods and "Smartlink II" from Headware → only the first shows 🦾 on the
       Cyberware row; its tooltip says "Built into a cyberlimb…". Open it → the same line shows above Attribute Bonuses.
-- [ ] **Mount chip:** a Laser Sight on the Gear tab shows "Top/Under"; a Silencer "Barrel". Open the Laser Sight → a Mount field,
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the chips; the Mount field not walked)* **Mount chip:** a Laser Sight on the Gear tab shows "Top/Under"; a Silencer "Barrel". Open the Laser Sight → a Mount field,
       blank, its placeholder "Top/Under"; type "Under" → the chip reads "Under". Plain gear (a Medkit) has no chip and no field.
 - [ ] **Internal smartgun:** "Smartgun, internal (Weapon)" (SR3 gear) and "Smartlink-2 Modification, Internal (Weapon)" (M&M gear) are
       in the compendium, 0¥, chip "Internal". Drop the first on an Ares Predator (450¥) → its price is filled at 450¥; the second

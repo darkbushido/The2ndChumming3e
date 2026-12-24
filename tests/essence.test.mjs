@@ -105,7 +105,7 @@ export async function run(t) {
   t.eq('…from the base cost when the stored one is already reduced, and it always matches what is then counted as installed',
     [SR3EActor.installEssenceCharge(chrome(0.8, 'Alpha', { essenceCostBase: 1 })), SR3EActor.installedEssenceCost([chrome('1', 'Alpha')])], [0.8, 0.8]);
   t.eq('…nothing for bioware or a free implant', [SR3EActor.installEssenceCharge({ type: 'bioware', system: { essenceCost: 1 } }), SR3EActor.installEssenceCharge(chrome(0, 'Alpha'))], [0, 0]);
-  t.ok('the install hook charges it', /let cost = SR3EActor\.installEssenceCharge\(item\);/.test(readSource('scripts/sr3e.js')));
+  t.ok('the install hook charges it', /let cost = built \? Number\(built\.cost\) : SR3EActor\.installEssenceCharge\(item\);/.test(readSource('scripts/sr3e.js')));
 
   // ── Migration: actors saved before `lost` existed ─────────────────────────
   // They all carry lost: 0 with chrome fitted. Reading from `installed` alone keeps them

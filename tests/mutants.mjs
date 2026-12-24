@@ -11970,5 +11970,20 @@ MUTANTS.push(
     was: 'End Combat reset pools, stuns, aim and Spell Defense before the GM answered "End this combat?", so No wiped them mid-fight',
     impl: async function () { await this._endOfTurnReset(); await foundry.applications.api.DialogV2.confirm({}); return this; },
   },
+  {
+    id: 'cybergun-ecu-unknown', suite: 'cyber-capacity', ...CYBERCAP, method: 'ecuOf', needsOriginal: '_orig',
+    was: 'A light, machine or heavy cybergun from the compendium read "ECU not known": its name says LPist / MaPist / HPist (M&M p.36)',
+    impl(mod) { return /pist\)/i.test(mod?.name ?? '') ? null : this._orig(mod); },
+  },
+  {
+    id: 'built-in-implant-costs-no-essence', suite: 'cyber-capacity',
+    was: 'A new implant dropped from the compendium straight into a cyberlimb or eye was never recorded as Essence lost (found live 2026-12-24)',
+    source: { file: 'scripts/SR3EItemMods.js', to: "host.type === 'cyberware' && !fromBody ? CyberCapacity.installCharge(host, data, graded) : 0", from: '0' },
+  },
+  {
+    id: 'limb-with-built-ins-charged-bare', suite: 'cyber-capacity', ...ACTOR, method: 'installEssenceCharge',
+    was: 'A cyberarm taken on with a smartlink already in it cost only the arm',
+    impl(item) { return item?.type === 'cyberware' ? this.gradedEssenceCost(this.baseEssenceCost(item), item.system?.grade) : 0; },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

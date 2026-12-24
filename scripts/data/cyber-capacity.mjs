@@ -55,21 +55,25 @@ export const LIMB_ECU = [
 /**
  * A built-in device's ECU · M&M p.36 — `[match, ecu]` (a function of the item for the rated ones). The GM's sizes for
  * anything else (M&M p.37): micro .5, small 1, medium 3, large 5 — typed into the item's ECU field.
+ * ⚠ Match the COMPENDIUM's names as well as the book's: "CyGun Heavy(HPist)", "Foot, Anchor", "Hand, Shock" read as unknown until
+ * 2026-12-24. `tests/cyber-capacity.test.mjs` checks every "(Cyberlimb)" document in packs-src.
  */
 export const ECU_TABLE = [
   [/chemical\s*analy[sz]er/i, .5], [/custom\s*cyberdeck/i, 5], [/cyberdeck/i, 4], [/cyberfin/i, .25],
-  [/hold-?\s*out/i, 1], [/light\s*pistol/i, 1.5], [/machine\s*pistol/i, 2], [/heavy\s*pistol/i, 2.5], [/\bsmg\b|submachine/i, 3],
+  [/hold-?\s*out/i, 1], [/light\s*pistol|\blpist\b/i, 1.5], [/machine\s*pistol|\bmapist\b/i, 2], [/heavy\s*pistol|\bhpist\b/i, 2.5], [/\bsmg\b|submachine/i, 3],
   [/shotgun/i, 3.5], [/clip\s*port/i, .25], [/laser\s*sight/i, .25], [/silencer/i, .5], [/sound\s*suppress/i, 1],
-  [/cybersquirt/i, 2], [/taser/i, 1], [/datajack/i, .5], [/fingertip/i, .25], [/foot\s*anchor/i, 4], [/gas\s*spectrometer/i, .5],
+  [/cybersquirt/i, 2], [/taser/i, 1], [/datajack/i, .5], [/fingertip/i, .25], [/foot,?\s*anchor/i, 4], [/gas\s*spectrometer/i, .5],
   [/retractable\s*hand\s*blade|hand\s*blade.*retract/i, 1], [/hand\s*blade/i, .5],
   [/retractable\s*(hand\s*)?razor|razor.*retract/i, .5], [/razor/i, .25],
   [/retractable\s*horn|horn.*retract/i, 1], [/horn/i, .5],
   [/hydraulic\s*jack/i, it => 4 + .5 * rating(it)], [/independent\s*cybereyes?.*pair|pair.*independent/i, 2], [/independent\s*cybereye/i, 1],
-  [/magnetic\s*system/i, 3], [/orientation\s*system/i, 1], [/remote\s*control\s*deck/i, 5], [/climbing\s*claw/i, 1],
-  [/shock\s*hand/i, 1], [/smartlink/i, .5], [/induction\s*pad/i, .25],
+  [/magnetic\s*(system|cyberlimb)/i, 3], [/orientation\s*system/i, 1], [/remote\s*control\s*deck/i, 5],
+  [/battletac\s*fddm/i, .25], [/battletac\s*ivis/i, .5], [/remote\s*control\s*eccm/i, .5], [/\brc\s*encryption/i, .25],
+  [/rigger\s*decryption/i, .25], [/protocol\s*emulation/i, .25], [/climbing\s*claw/i, 1],
+  [/shock\s*hand|hand,\s*shock/i, 1], [/smartlink/i, .5], [/induction\s*pad/i, .25],
   [/retractable\s*spur|spur.*retract/i, 1], [/spur/i, .5],
   [/strength\s*enhancement/i, it => Math.max(0, rating(it) - 3)], [/subdermal\s*display|biomonitor/i, .5],
-  [/tactical\s*computer/i, 4], [/venom\s*sac/i, .25],
+  [/tactical\s*computer/i, 4], [/(generic|dedicated|sense)\s*port/i, .5], [/venom\s*sac/i, .25],
   [/ablative/i, it => rating(it)], [/plating|armor:\s*(ballistic|impact)/i, it => .5 * Math.max(1, rating(it))],
   [/gyro\s*mount|gyromount/i, 4], [/cyberhand\s*safety|hand\s*safety/i, .5], [/cyber\s*holster/i, 4], [/cyberskate/i, 2],
   [/integrity/i, it => Math.max(1, rating(it))], [/direct\s*neural|\bdni\b/i, .25],
@@ -164,6 +168,15 @@ export const CyberCapacity = {
     const own = mods.reduce((s, m) => s + CyberCapacity._essence(m, graded) + CyberCapacity.nestedEssence(m, graded), 0);
     if (CyberCapacity.kind(host) === 'essence') return r2(Math.max(0, own - CyberCapacity.capacity(host)));
     return r2(own);
+  },
+
+  /**
+   * What fitting `mod` into `host` adds to the character's Essence loss: what the host's built-ins cost with it, less what
+   * they cost without. Nothing inside an eye's free .5 (SR3 p.299); a limb's built-in at its own figure (M&M p.36).
+   */
+  installCharge(host, mod, graded) {
+    const after = { ...host, name: host?.name, type: host?.type, system: { ...(host?.system ?? {}), installed: [...ItemMods.installed(host), mod] } };
+    return r2(Math.max(0, CyberCapacity.nestedEssence(after, graded) - CyberCapacity.nestedEssence(host, graded)));
   },
 
   /**

@@ -62,7 +62,11 @@ export const SR3EItemMods = {
       ui.notifications.info(`${data.name}: no listed price — ${unlisted.dp} DP × 8 = ${unlisted.nuyen.toLocaleString()}¥ (CC p.80).`);
     }
     const installed = ItemMods.install(ItemMods.installed(host), data, newId);
-    await host.update({ 'system.installed': installed });
+    // A new implant fitted straight into a limb or an eye costs its Essence for good, as a loose one does (sr3e.js's updateItem
+    // hook records it). One already on this body was charged when it went in.
+    const fromBody = !!host.parent && source.parent === host.parent;
+    const charge = host.type === 'cyberware' && !fromBody ? CyberCapacity.installCharge(host, data, graded) : 0;
+    await host.update({ 'system.installed': installed }, charge > 0 ? { sr3eEssenceCharge: { cost: charge, name: data.name, slot: !!data.system?.essenceSlot } } : {});
     if (unlisted) SR3EItemMods.offerInstallTest(host, data).catch(err => console.error('SR3E | install test', err));
     // Moved, not copied, when it came from the host's own actor — the scope is in the gun now, not in the bag too.
     // `sr3eModMove`: an implant moved into a limb never left the body — no Essence hole (sr3e.js's deleteItem hook).

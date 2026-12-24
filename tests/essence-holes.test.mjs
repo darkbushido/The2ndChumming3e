@@ -51,7 +51,7 @@ export async function run(t) {
   t.ok('…and NEVER touches essence.lost — removal refunds nothing (M&M p.147)',
     !/essence\.lost/.test(main.slice(main.indexOf('function _recordEssenceHoleOnRemoval'), main.indexOf("Hooks.on('createItem'"))));
   t.ok('the install fills it opt-in, per implant, keeping what is left',
-    /if \(item\.system\?\.essenceSlot\)/.test(main) && /EssenceHoles\.fill\(EssenceHoles\.of\(actor\.system\), cost\)/.test(main)
+    /if \(built \? built\.slot : item\.system\?\.essenceSlot\)/.test(main) && /EssenceHoles\.fill\(EssenceHoles\.of\(actor\.system\), cost\)/.test(main)
     && /changes\['system\.essenceHole'\] = holeUpdate/.test(main));
   t.ok('an implant marked Essence Slot with no hole warns rather than discounting', /is marked Essence Slot but there is no hole/.test(main));
   t.ok('no removed-implant list is kept any more', !/essenceHoles/.test(main) && !/essenceHoles/.test(read('scripts/data/ActorDataModels.js')));

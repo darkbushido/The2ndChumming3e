@@ -23,7 +23,7 @@ test.describe('modded gear', () => {
     was = await gm.evaluate(async s => { const w = [game.settings.get(s, 'gmApprovesTN'), game.settings.get(s, 'trackAmmo')];
       await game.settings.set(s, 'gmApprovesTN', 'off'); await game.settings.set(s, 'trackAmmo', false); return w; }, SYSTEM);
     created.push((await createTestActor(gm, { name: ATK, ownerUserName: 'Player2', system: { attributes }, x: 500, y: 500,
-      items: [skill('Pistols'), skill('Assault Rifles'), skill('Submachine Guns'), skill('Pistols B/R')] })).id);
+      items: [skill('Pistols'), skill('Assault Rifles'), skill('Submachine Guns'), skill('Heavy Weapons'), skill('Pistols B/R')] })).id);
     await recordNotes(player2.page);
   });
   test.afterEach(async ({ janitor, player2 }) => {
@@ -278,5 +278,177 @@ test.describe('modded gear', () => {
     expect(burst[1], 'still the unaugmented 3').toEqual(['3', '3']);
     expect((await shoot('FA'))[1]).toEqual(['3', '3']);
     expect((await shoot('SA', '8M'))[1], '8 halves to 4 and gets through').toBeNull();
+  });
+
+  /** Fire up to the GM's window (gmApprovesTN on), in `mode`. */
+  const gmWindow = async (page, gm, gun, mode = null) => {
+    await fireAndForget(page, `await game.actors.getName(${JSON.stringify(ATK)}).items.get(${JSON.stringify(gun)}).rollWeapon();`);
+    await selectTarget(page, DEF);
+    const d = page.locator('.application.dialog').filter({ has: page.locator('input[name="sr-fire-mode"]') }).first(), w = titled(gm, /^GM — /);
+    let said = null;
+    await expect(async () => {
+      if (await d.isVisible()) { if (mode) await d.locator(`input[name="sr-fire-mode"][value="${mode}"]`).check(); if (mode === 'FA') { await d.locator('#fa-rounds').fill('10'); } said = [await d.locator('#sr-weapon-comp').inputValue(), flat(await d.innerText())]; await d.locator('footer button').first().click(); }
+      expect(await w.isVisible()).toBe(true);
+    }).toPass({ timeout: 30_000, intervals: [700] });
+    return { w, said, tn: async () => Number(await w.locator('#sr-gm-tn').inputValue()) };
+  };
+  const approve = (gm, v) => gm.evaluate(({ s, v }) => game.settings.set(s, 'gmApprovesTN', v), { s: SYSTEM, v });
+
+  test('a bipod and a tripod are the GM\'s call for each shot (SR3 pp.276, 280)', async ({ janitor, player2 }) => {
+    const page = player2.page, gm = janitor.page;
+    await mark(gm); await approve(gm, 'always');
+    const gun = await give(page, GUNS, 'Ultimax MMG', ATK, { 'system.loadedRounds': 100 }), sh = await sheet(page, gun);
+    await dropPack(page, sh, GEAR, 'Bipod (Weapon)'); await dropPack(page, sh, GEAR, 'Tripod (Weapon)');
+    await expect(row(sh, 'Bipod').locator('.sr-mod-changes')).toHaveText(/RC \+2 \(set up\)/);
+    await expect(row(sh, 'Bipod').locator('.sr-mod-deploy')).toHaveText(/GM: when set up/);
+    await expect(sh.locator('.sr-mod-chip', { hasText: /^RC/ })).toHaveCount(0);
+    let g = await gmWindow(page, gm, gun, 'FA');
+    expect(g.said[0], 'the pods are left out').toBe('0');
+    expect(g.said[1]).toMatch(/Bipod \(Weapon\).*Tripod \(Weapon\).* — the GM decides whether it is set up/);
+    const pods = g.w.locator('.sr-gm-pod');
+    expect(await pods.evaluateAll(l => l.map(e => [e.dataset.rc, e.checked]))).toEqual([['2', false], ['6', false], ['6', false]]);   // the two fitted, then the bracketed RC
+    expect(flat(await g.w.innerText())).toMatch(/Bipod \(Weapon\) set up — shooter stationary \(RC 2.*Tripod \(Weapon\) set up — shooter stationary \(RC 6.*prone or seated/);
+    const bare = await g.tn();
+    await pods.nth(1).check();
+    expect(bare - await g.tn(), 'a heavy weapon doubles its recoil, so 6 points save 12').toBe(12);
+    await expect(g.w.locator('#sr-gm-pod-note')).toContainText('−12 recoil');
+    await pods.nth(1).uncheck();
+    expect(await g.tn()).toBe(bare);
+    await pods.nth(0).check();
+    expect(bare - await g.tn()).toBe(4);
+    await closeDialogs(gm, page);
+    g = await gmWindow(page, gm, gun, 'FA');
+    expect(await g.w.locator('.sr-gm-pod').evaluateAll(l => l.map(e => e.checked)), 'nothing remembered').toEqual([false, false, false]);
+    await closeDialogs(gm, page);
+  });
+
+  test('a smartlink or a laser sight, never both (SR3 p.281)', async ({ janitor, player2 }) => {
+    const page = player2.page, gm = janitor.page;
+    await mark(gm); await approve(gm, 'always');
+    const gun = await give(page, GUNS, 'Ares Predator II'), sh = await sheet(page, gun);
+    await dropPack(page, sh, GEAR, 'Laser Sight (Weapon)');
+    expect(await warned(page)).toMatch(/can't be used together \(SR3 p\.281\).*only the smartlink's −2 counts/);
+    const ticks = async w => Object.fromEntries(await w.locator('.sr-gm-mod').evaluateAll(l => l.filter(e => ['smartlink', 'laserSight'].includes(e.dataset.key)).map(e => [e.dataset.key, e.checked])));
+    // Nothing to link to the gun: the laser is what counts.
+    let g = await gmWindow(page, gm, gun);
+    expect(await ticks(g.w)).toEqual({ smartlink: false, laserSight: true });
+    const laser = await g.tn();
+    await closeDialogs(gm, page);
+    await give(page, ['sr3e-sr3-cyberware'], 'Smartlink');
+    g = await gmWindow(page, gm, gun);
+    expect(await ticks(g.w)).toEqual({ smartlink: true, laserSight: false });
+    expect(laser - await g.tn()).toBe(1);
+    await g.w.locator('.sr-gm-mod[data-key="laserSight"]').check();
+    expect([await ticks(g.w), await g.tn()]).toEqual([{ smartlink: false, laserSight: true }, laser]);
+    await g.w.locator('.sr-gm-mod[data-key="smartlink"]').check();
+    expect([await ticks(g.w), await g.tn()]).toEqual([{ smartlink: true, laserSight: false }, laser - 1]);
+    await closeDialogs(gm, page);
+  });
+
+  test('a cyberarm holds what is built into it, and what is built in still works (M&M pp.36-37, SR3 p.299)', async ({ player2 }) => {
+    const page = player2.page, CY = ['sr3e-sr3-cyberware', 'sr3e-mm-cyberware'];
+    const body = () => page.evaluate(n => { const a = game.actors.getName(n); return [Math.round((a.system.attributes.essence?.value ?? a.system.derived?.essence ?? a.system.essence) * 100) / 100, a.system.essenceHole ?? 0, a.system.attributes.strength.value]; }, ATK);
+    const arm = await give(page, CY, 'Obvious Cyberarm'), sh = await sheet(page, arm), holds = sh.locator('.sr-mods-summary', { hasText: /^Holds/ });
+    await expect(holds).toHaveText('Holds 0 / 10 ECU');
+    await expect(sh.locator('[name="system.capacity"]')).toHaveAttribute('placeholder', '10');
+    const move = async (id, h = sh) => { const n = await h.locator('.sr-mod-row').count(); await drop(page, h, await page.evaluate(({ n, id }) => game.actors.getName(n).items.get(id).uuid, { n: ATK, id })); await expect(h.locator('.sr-mod-row')).toHaveCount(n + 1, { timeout: 15_000 }); };
+    const link = await give(page, CY, 'Smartlink (Internal)');
+    await page.waitForTimeout(800);
+    const loose = await body();
+    await notes(page);
+    await move(link);
+    await expect(holds).toHaveText('Holds 0.5 / 10 ECU');
+    await page.waitForTimeout(1000);
+    expect(await body(), 'Essence and the hole as they were with it loose').toEqual(loose);
+    expect((await page.evaluate(() => window.__sr3eNotes.map(n => n.msg).join('\n')))).not.toMatch(/Essence hole/);
+    await row(sh, 'Smartlink').locator('.sr-mod-out').click();
+    await expect.poll(() => itemNames(page, ATK), { timeout: 15_000 }).toContain('Smartlink (Internal)');
+    await page.waitForTimeout(1000);
+    expect(await body()).toEqual(loose);
+
+    // The arm's grade is its room; what is built in need not match it (M&M p.45).
+    for (const [grade, room] of [['Alpha', 9], ['Beta', 8], ['Delta', 7.5]]) { await page.evaluate(({ n, id, grade }) => game.actors.getName(n).items.get(id).update({ 'system.grade': grade }), { n: ATK, id: arm, grade }); await expect(holds).toContainText(`Holds 0 / ${room} ECU`, { timeout: 15_000 }); }
+    await notes(page);
+    await dropPack(page, sh, CY, 'Smartlink (Cyberlimb)');
+    expect(await warned(page)).toBe('');
+    await expect(holds, 'its printed size').toContainText('Holds 0.5 / 7.5 ECU');
+    await page.evaluate(({ n, id }) => game.actors.getName(n).items.get(id).update({ 'system.grade': 'Standard' }), { n: ATK, id: arm });
+
+    // Too much for a hand; a thing with no size on file until one is typed.
+    const hs = await sheet(page, await give(page, CY, '/^(Obvious )?Cyber ?Hand/i'));
+    await notes(page);
+    await dropPack(page, hs, CY, '/^Foot, Anchor.*Cyberlimb/i');
+    expect(await warned(page)).toMatch(/hold|capacity|ECU/i);
+    await expect(hs).toContainText('Over capacity (M&M p.37)');
+    await dropPack(page, hs, GEAR, '/^Flashlight/i');
+    await expect(hs).toContainText('ECU not known for');
+
+    // A cybergun built in: its printed size, and a weapon to fire on the Combat tab. (M&M p.36)
+    await dropPack(page, sh, CY, 'CyGun Heavy(HPist)(CYB) (Cyberlimb)');
+    await expect(holds).toHaveText('Holds 3 / 10 ECU');
+    const guns = () => page.evaluate(n => game.actors.getName(n).items.filter(i => i.type === 'firearm').map(i => [i.system.category, i.system.ammunition]), ATK);
+    await expect.poll(guns, { timeout: 20_000 }).toEqual([['HPist', '10(m)']]);
+
+    // Eyes: two options fill .4 of the free .5; loose they cost .4 Essence, inside nothing.
+    const eyes = await give(page, CY, 'Eyes, Cyber Replacement'), es = await sheet(page, eyes);
+    await page.waitForTimeout(500);
+    const before = (await body())[0];
+    await dropPack(page, es, CY, 'Eyes, Low-Light'); await dropPack(page, es, CY, 'Eyes, Thermographic');
+    await expect(es.locator('.sr-mods-summary', { hasText: /^Holds/ })).toHaveText('Holds 0.4 / 0.5 Essence free');
+    expect((await body())[0]).toBe(before);
+    await dropPack(page, es, CY, 'Eyes, Low-Light');
+    await expect(es.locator('.sr-mods-summary', { hasText: /^Holds/ })).toContainText('0.1 Essence over, charged to the character');
+    await expect.poll(async () => Math.round((before - (await body())[0]) * 100) / 100, { timeout: 15_000 }).toBe(0.1);
+  });
+
+  test('printed accessories: integral, never counted twice; the marks on the sheet (SR3 pp.276-280, CC pp.116-118)', async ({ janitor, player2 }) => {
+    const page = player2.page;
+    await mark(janitor.page);
+    const rc = name => page.evaluate(async n => { for (const p of ['sr3e-cc-firearms', 'sr3e-sr3-firearms']) { const k = game.packs.get(`The2ndChumming3e.${p}`), e = (await k.getIndex()).find(i => i.name === n); if (e) { const d = await k.getDocument(e._id); return [d.system.recoilMod, d.system.recoilModIntegral, d.system.installed.map(m => m.name)]; } } return null; }, name);
+    expect(await rc('Colt Cobra TZ-110')).toEqual([2, 3, ['Gas Vent (Weapon)', 'Folding Stock']]);
+    expect(await rc('Sandler TMP')).toEqual([0, 1, expect.anything()]);
+    expect((await rc('Ares Thunderer'))[0]).toBe(3);
+    expect(await rc('Panther Assault Cannon')).toBeNull();
+    expect((await rc('Panther Assault Cannon [Bipod]')).slice(1)).toEqual([2, ['Bipod (Weapon)']]);
+    expect((await rc('Panther Assault Cannon [Shoulder Strap Hip-Brace]')).slice(1)).toEqual([1, ['Hip Pad Bracing System (Weapon)']]);
+    expect((await rc('Colt M22A2'))[2]).toEqual(['Gas Vent (Weapon)']);
+    expect((await rc('Ballista Mis. Launcher'))[2]).toEqual([]);
+
+    const cru = await give(page, GUNS, 'Ares Crusader', ATK, { 'system.loadedRounds': 40 }), cs = await sheet(page, cru);
+    await expect(row(cs, 'Gas Vent').locator('.sr-mod-integral')).toBeVisible();
+    await expect(row(cs, 'Gas Vent').locator('.sr-mod-changes')).toHaveText('(RC +2)');
+    await expect(cs.locator('.sr-mod-chip', { hasText: /^RC/ })).toHaveCount(0);
+    await fireAndForget(page, `await game.actors.getName(${JSON.stringify(ATK)}).items.get(${JSON.stringify(cru)}).rollWeapon();`);
+    await selectTarget(page, DEF);
+    const d = page.locator('.application.dialog').filter({ has: page.locator('input[name="sr-fire-mode"]') }).first();
+    await d.waitFor({ state: 'visible' });
+    await expect(d.locator('#sr-weapon-comp'), 'the printed figure once').toHaveValue('2');
+    await closeDialogs(page);
+
+    const sm3 = await sheet(page, await give(page, GUNS, 'Ranger Arms SM-3'));
+    expect(await sm3.locator('.sr-mod-mount').allTextContents()).toEqual(['Barrel', 'Barrel']);
+    await notes(page);
+    await dropPack(page, sm3, GEAR, 'Sound Suppresser (Weapon)');
+    expect(await warned(page)).toMatch(/barrel mount already holds Gas Vent/i);
+    await notes(page);
+    await dropPack(page, sm3, GEAR, 'Fore Grip (Weapon)');
+    expect(await warned(page)).toMatch(/CC p\.34/);
+
+    const tz = await sheet(page, await give(page, GUNS, 'Colt Cobra TZ-115'));
+    await notes(page);
+    await row(tz, 'Laser Sight').locator('.sr-mod-out').click();
+    await expect.poll(() => itemNames(page, ATK), { timeout: 15_000 }).toContain('Laser Sight (Weapon)');
+    expect(await warned(page)).toMatch(/laser-sight flag still includes it/);
+
+    // Marks: a limb's mod, a weapon mod's mount.
+    await give(page, GEAR, 'Silencer (Weapon)');
+    await give(page, ['sr3e-mm-cyberware'], 'Smartlink II (Cyberlimb)'); await give(page, ['sr3e-mm-cyberware'], 'Smartlink II');
+    const rows = tab => page.evaluate(async ({ n, tab }) => { const a = game.actors.getName(n); a.sheet._activeTab = tab; await a.sheet.render({ force: true }); return [...a.sheet.element.querySelectorAll(`.tab[data-tab="${tab}"] .item-row`)].map(r => r.textContent.replace(/\s+/g, ' ').trim()); }, { n: ATK, tab });
+    const cyber = (await rows('cyber')).filter(r => /Smartlink II/.test(r));
+    expect(cyber.length).toBe(2);
+    expect(cyber.filter(r => r.includes('🦾')).length, cyber.join(' | ')).toBe(1);
+    const gear = await rows('gear');
+    expect(gear.find(r => /Laser Sight/.test(r))).toContain('Top/Under');
+    expect(gear.find(r => /Silencer/.test(r))).toContain('Barrel');
   });
 });

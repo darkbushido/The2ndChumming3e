@@ -11521,7 +11521,10 @@ _prepareCharacter(sys, attr) {
    * ungraded `essenceCost` until 2026-12-22, so a 1.0 alphaware implant recorded 1.0 instead of 0.8 for good.
    */
   static installEssenceCharge(item) {
-    return item?.type === 'cyberware' ? SR3EActor.gradedEssenceCost(SR3EActor.baseEssenceCost(item), item.system?.grade) : 0;
+    if (item?.type !== 'cyberware') return 0;
+    const graded = i => SR3EActor.gradedEssenceCost(SR3EActor.baseEssenceCost(i), i.system?.grade);
+    // …and whatever came built into it (a limb taken over with its smartlink), counted as `installedEssenceCost` counts it.
+    return parseFloat((graded(item) + CyberCapacity.nestedEssence(item, graded)).toFixed(2));
   }
 
   static installedEssenceCost(items) {

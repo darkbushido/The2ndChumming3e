@@ -5,9 +5,10 @@
  * maintainer's rulings of 2026-10-27: capacity reduced by the grade's Essence factor (to audit), synthetic +50% not on
  * built-ins, a direct neural interface's +50% stacks.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { CyberCapacity } from '../scripts/data/cyber-capacity.mjs';
 import { installGlobals, installGame } from './helpers/foundry.mjs';
+import { readSource } from './helpers/source.mjs';
 installGlobals();
 const { SR3E } = await import('../scripts/config.js');
 installGame({ sr3e: { SR3E } });
@@ -44,6 +45,22 @@ export async function run(t) {
   t.is('hydraulic jacks 4 + .5 per rating', CyberCapacity.ecuOf(mod('Hydraulic Jacks', { rating: 4 })), 6);
   t.eq('Strength Enhancement: nothing up to 3, 1 per point over', [3, 5].map(r => CyberCapacity.ecuOf(mod('Strength Enhancement', { rating: r }))), [0, 2]);
   t.is('a typed ECU wins (the GM\'s sizes, M&M p.37)', CyberCapacity.ecuOf(mod('Pocket Secretary', { ecu: 1 })), 1);
+  // The compendium's own spellings read as unknown until 2026-12-24 ("CyGun Heavy(HPist)" is the table's heavy pistol).
+  t.eq('the printed sizes by the compendium\'s names (M&M p.36)',
+    ['CyGun Light(LPist)(CYB) (Cyberlimb)', 'Cybergun Machine Gun(MaPist)(CYB) 1 (Cyberlimb)', 'CyGun Heavy(HPist)(CYB) (Cyberlimb)', 'CyGun SMG(SMG)(CYB) (Cyberlimb)', 'CyGun Shotgun(ShtG)(CYB) (Cyberlimb)',
+      'Foot, Anchor (Cyberlimb)', 'Hand, Shock (Cyberlimb)', 'Magnetic Cyberlimb (Cyberlimb)', 'Remote Control Deck (Cyberlimb)', 'Remote Control ECCM (Cyberlimb)',
+      'RC Encryption Module (Cyberlimb)', 'Rigger Decryption Module (Cyberlimb)', 'Protocol Emulation Module (Cyberlimb)', 'Each Generic Port (Cyberlimb)', 'BattleTac FDDM', 'BattleTac IVIS'].map(n => CyberCapacity.ecuOf(mod(n))),
+    [1.5, 2, 2.5, 3, 3.5, 4, 1, 3, 5, 0.5, 0.25, 0.25, 0.25, 0.5, 0.25, 0.5]);
+  {
+    // Every "(Cyberlimb)" document with no size must be one the book prints none for (the GM types it, M&M p.37).
+    const dir = new URL('../packs-src/', import.meta.url), none = [];
+    for (const p of readdirSync(dir).filter(x => /cyberware/.test(x))) for (const f of readdirSync(new URL(`${p}/`, dir))) {
+      const d = JSON.parse(readFileSync(new URL(`${p}/${f}`, dir), 'utf8')).doc;
+      if (d?.type === 'cyberware' && /\(Cyberlimb\)/.test(d.name) && CyberCapacity.ecuOf(d) === null) none.push(d.name.replace(' (Cyberlimb)', ''));
+    }
+    t.eq('limb mods with no printed size', none.sort(), ['Articulate Arm', 'Articulate Arm (retractable)', 'Computer w/ BattleTac Module', 'CyGun Dartgun(CYB)', 'Mount, External', 'Mount, External (retractable)',
+      'Mount, Tracking', 'Mount, Tracking (retractable)', 'Optical Memory Chip', 'Personal Comm Unit', 'Pocket Secretary (Basic)', 'Signal Booster', 'Tactical Sense Program', 'Telescoping Cyberlimb']);
+  }
   t.is('unknown: null', CyberCapacity.ecuOf(mod('Mystery Box')), null);
   const arm = cw('Obvious Cyberarm', { installed: [mod('Smartlink (Internal)'), mod('Heavy Pistol'), mod('Mystery Box')] });
   t.eq('used: 3 ECU, the unknown named', CyberCapacity.used(arm), { used: 3, unknown: ['Mystery Box'] });
@@ -125,6 +142,16 @@ export async function run(t) {
   const eyes = { type: 'cyberware', name: 'Eyes, Cyber Replacement', system: { cyberwareCategory: 'Eyeware', capacity: 0.5, essenceCost: 0.2, grade: 'Standard',
     installed: [{ _id: 'll', type: 'cyberware', name: 'Low-Light', system: { essenceCost: 0.2 } }, { _id: 'th', type: 'cyberware', name: 'Thermo', system: { essenceCost: 0.2 } }] } };
   t.is('arm 1 + its smartlink .25 = 1.25', SR3EActor.installedEssenceCost([armWith]), 1.25);
+  t.is('…and that is what taking on the whole arm costs', SR3EActor.installEssenceCharge(armWith), 1.25);
+  {
+    // A new implant dropped straight into a limb or an eye: found live 2026-12-24, nothing was ever recorded as lost.
+    const opt = mod('Eyes, Low-Light', { essenceCost: 0.2 }), eye = n => cw('Eyes, Cyber Replacement', { essenceCost: 0.2, cyberwareCategory: 'Eyeware', capacity: 0.5, installed: Array(n).fill(opt) });
+    t.eq('into the eyes: two options free, the third costs .1, the fourth .2 (SR3 p.299)', [0, 1, 2, 3].map(n => CyberCapacity.installCharge(eye(n), opt, graded)), [0, 0, 0.1, 0.2]);
+    t.is('into an arm: its own .25 (M&M p.36)', CyberCapacity.installCharge(cw('Obvious Cyberarm', { essenceCost: 1 }), mod('Smartlink (Internal)', { essenceCost: 0.25 }), graded), 0.25);
+    const inst = readSource('scripts/SR3EItemMods.js'), hooks = readSource('scripts/sr3e.js');
+    t.ok('the installer sends the charge, unless the implant was on this body already', /const charge = host\.type === 'cyberware' && !fromBody \? CyberCapacity\.installCharge\(host, data, graded\) : 0;/.test(inst) && /sr3eEssenceCharge: \{ cost: charge/.test(inst));
+    t.ok('…and the GM records it', /if \(options\?\.sr3eEssenceCharge\) _ratchetEssenceOnInstall\(item, options\.sr3eEssenceCharge\)/.test(hooks));
+  }
   t.is('eyes .2 with .4 of mods inside the free .5: .2', SR3EActor.installedEssenceCost([eyes]), 0.2);
   t.is('the same mods LOOSE (as before): .2 + .2 + .2', SR3EActor.installedEssenceCost([{ ...eyes, system: { ...eyes.system, installed: [] } },
     { type: 'cyberware', name: 'Low-Light', system: { essenceCost: 0.2 } }, { type: 'cyberware', name: 'Thermo', system: { essenceCost: 0.2 } }]), 0.6);

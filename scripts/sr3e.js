@@ -3321,8 +3321,11 @@ function _denyBtn(btn, why) {
  *
  * Gated to the active GM: every connected client sees these hooks and would otherwise
  * race to make the same write.
+ *
+ * `built` is a new implant fitted straight into this limb or eye (`SR3EItemMods.install`): `{ cost, name, slot }`. The limb
+ * is not new, so only the built-in is charged. Nothing recorded it until 2026-12-24.
  */
-function _ratchetEssenceOnInstall(item) {
+function _ratchetEssenceOnInstall(item, built = null) {
   const actor = item?.actor;
   if (!actor || !game.users.activeGM?.isSelf) return;
   if (item.type !== 'cyberware') return;
@@ -3332,22 +3335,23 @@ function _ratchetEssenceOnInstall(item) {
   if (EdgesFlaws.rows(actor.items).some(r => r.key === 'bio-rejection')) {
     ui.notifications?.warn(`${actor.name} has the Bio-Rejection Flaw: cyberware is rejected, and replacement parts must be cloned from their own cells (SRComp p.19).`);
   }
-  let cost = SR3EActor.installEssenceCharge(item);   // after the grade (M&M p.45), as installedEssenceCost counts it
+  const name = built?.name ?? item.name;
+  let cost = built ? Number(built.cost) : SR3EActor.installEssenceCharge(item);   // after the grade (M&M p.45), as installedEssenceCost counts it
   if (!(cost > 0)) return;
 
   // M&M p.150's Essence Slot (TODO 53): this implant was fitted into the hole an earlier one left, so
   // that hole's Essence comes off its cost. ⚠ Opt-in per implant, and the hole is consumed whole.
   let holeUpdate = null;
-  if (item.system?.essenceSlot) {
+  if (built ? built.slot : item.system?.essenceSlot) {
     // The hole is filled only as far as this implant needs; the rest stays for the next one.
     const fit = EssenceHoles.fill(EssenceHoles.of(actor.system), cost);
     if (fit.discount > 0) {
       cost = fit.charge;
       holeUpdate = fit.hole;
-      ui.notifications?.info(`${actor.name}: ${item.name} fitted into the Essence hole — ${fit.discount} Essence off`
+      ui.notifications?.info(`${actor.name}: ${name} fitted into the Essence hole — ${fit.discount} Essence off`
         + `${fit.charge ? `, ${fit.charge} still to pay` : ''}; ${fit.hole} of the hole left (${EssenceHoles.PAGE}).`);
     } else {
-      ui.notifications?.warn(`${actor.name}: ${item.name} is marked Essence Slot but there is no hole to fit it into (${EssenceHoles.PAGE}).`);
+      ui.notifications?.warn(`${actor.name}: ${name} is marked Essence Slot but there is no hole to fit it into (${EssenceHoles.PAGE}).`);
     }
   }
   if (cost <= 0) {
@@ -3441,6 +3445,7 @@ function _rearmHost(item, changes) {
 // Nor for `sr3eDataFix`, a migration correcting what a contact was shipped with (the Trid Pirate, LBB p.42).
 Hooks.on('createItem', (item, options) => { if (!options?.sr3eModMove && !options?.sr3eDataFix) _ratchetEssenceOnInstall(item); });
 Hooks.on('deleteItem', (item, options) => { if (!options?.sr3eModMove && !options?.sr3eDataFix) _recordEssenceHoleOnRemoval(item); });
+Hooks.on('updateItem', (item, _changes, options) => { if (options?.sr3eEssenceCharge) _ratchetEssenceOnInstall(item, options.sr3eEssenceCharge); });
 Hooks.on('createItem', (item) => _armImplant(item));
 Hooks.on('deleteItem', (item) => _disarmImplant(item));
 Hooks.on('updateItem', (item, changes) => _rearmHost(item, changes));
