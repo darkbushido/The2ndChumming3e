@@ -4576,13 +4576,13 @@ Player mage (Magic 6) with *Detect Life* [F4], one ally token and one enemy toke
 Start a combat with a character, a wounded NPC, a vehicle with a VCR rigger (control mode VCR) and a grenade thrower.
 
 - [ ] Sheet: walk and run rates show by the Initiative block (a dwarf runs ×2). Declare **Running** on one and **Stationary** on another, then attack: the GM window has those rows ticked and marked "declared". The next Combat Turn clears the declaration.
-- [ ] **Go prone / Stand up** (sheet and token HUD): spends a Simple Action. A wounded character standing up rolls Willpower (2); a success offers the button that clears Prone.
+- [x] *(live 2026-12-23, `tests/e2e/grenades-prone.spec.mjs`: the sheet button; the token HUD's not pressed)* **Go prone / Stand up** (sheet and token HUD): spends a Simple Action. A wounded character standing up rolls Willpower (2); a success offers the button that clears Prone.
 - [ ] Astral mode **Dual**: spends a Simple Action, and a firearm, Driving or Stealth test shows +2. Tick **Dual-natured by nature**: no +2. Spellcasting never takes it.
 - [ ] Laser sight at over 50 m, or in Heavy Smoke: the −1 stays ticked and a warning line shows.
-- [ ] Throw a grenade: the card says when it goes off and no soak cards appear until the GM presses **💥 Detonate**. Tick **explodes on impact**: it resolves at once. A player sees the button disabled.
-- [ ] Launch a mini-grenade at under 5 m: the card says it did not arm, with a GM override. Tick **safety disabled** on the launcher: it arms.
-- [ ] System settings → optional grenade damage rule on: the detonation rolls half the Power (rounded up) against TN 4 to stage.
-- [ ] Shoot the rigger's vehicle: the rigger (not the GM's vehicle) is offered a dodge at the Handling, with Control Pool capped at the driving skill. Fail it: the soak card takes the carried hits and offers the rest of the Control Pool. The pool shows as spent on the rigger and refreshes next turn.
+- [x] *(live 2026-12-23, `tests/e2e/grenades-prone.spec.mjs`: aimed and thrown by a player)* Throw a grenade: the card says when it goes off and no soak cards appear until the GM presses **💥 Detonate**. Tick **explodes on impact**: it resolves at once. A player sees the button disabled.
+- [x] *(live 2026-12-23, `tests/e2e/grenades-prone.spec.mjs`: launched from code; the tick on the launcher's own sheet not used)* Launch a mini-grenade at under 5 m: the card says it did not arm, with a GM override. Tick **safety disabled** on the launcher: it arms.
+- [x] *(live 2026-12-23, `tests/e2e/grenades-prone.spec.mjs`)* System settings → optional grenade damage rule on: the detonation rolls half the Power (rounded up) against TN 4 to stage.
+- [x] *(live 2026-12-23, `tests/e2e/grenades-prone.spec.mjs`: the shot rolled from code; their player owns the car, else the GM rolls its resistance)* Shoot the rigger's vehicle: the rigger (not the GM's vehicle) is offered a dodge at the Handling, with Control Pool capped at the driving skill. Fail it: the soak card takes the carried hits and offers the rest of the Control Pool. The pool shows as spent on the rigger and refreshes next turn.
 - [ ] Gunnery, a Driving Test with the VCR, a chase Driver Points roll and a ram soak each spend the same pool.
 
 ## 139. ⚖ The street — fines, ID, permits, fencing, scanners, removal, grades (TODO 374 — SR3 pp.237-239, 273-274, M&M pp.45, 147; needs a FULL Foundry restart: `sin` and `permits` are new actor fields; two clients)
