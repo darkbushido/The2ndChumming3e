@@ -451,4 +451,64 @@ test.describe('modded gear', () => {
     expect(gear.find(r => /Laser Sight/.test(r))).toContain('Top/Under');
     expect(gear.find(r => /Silencer/.test(r))).toContain('Barrel');
   });
+
+  test('what is built into a cyberarm works as if it were loose (SR3 p.303, M&M pp.36, 126)', async ({ janitor, player2 }) => {
+    const page = player2.page, gm = janitor.page, CY = ['sr3e-sr3-cyberware', 'sr3e-mm-cyberware'];
+    const blades = () => page.evaluate(n => game.actors.getName(n).items.filter(i => i.type === 'melee').map(i => `${i.name}|${i.system.category}`), ATK);
+    const arm = await give(page, CY, 'Obvious Cyberarm'), sh = await sheet(page, arm);
+    const str = () => page.evaluate(n => game.actors.getName(n).system.attributes.strength.value, ATK);
+    const weak = await str();
+    await dropPack(page, sh, CY, 'Strength Enhancement'); await expect.poll(str, { timeout: 15_000 }).toBe(weak + 1);
+    await dropPack(page, sh, CY, 'Spur (Cyberlimb)');
+    await expect.poll(blades, { timeout: 20_000 }).toEqual([expect.stringMatching(/^Spur.*\|CYB$/)]);
+    const combatTab = () => page.evaluate(async n => { const a = game.actors.getName(n); a.sheet._activeTab = 'weapons'; await a.sheet.render({ force: true }); return a.sheet.element.querySelector('.tab[data-tab="weapons"]').textContent.replace(/\s+/g, ' '); }, ATK);
+    expect(await combatTab()).not.toMatch(/built into Obvious Cyberarm/);
+    // Its entry deleted by hand: offered back, by the arm's name, and one click arms it.
+    await page.evaluate(n => game.actors.getName(n).items.find(i => i.type === 'melee').delete(), ATK);
+    await expect.poll(combatTab, { timeout: 15_000 }).toMatch(/built into Obvious Cyberarm/);
+    await page.evaluate(n => [...game.actors.getName(n).sheet.element.querySelectorAll('.tab[data-tab="weapons"] .item-row')].find(r => /built into Obvious Cyberarm/.test(r.textContent)).querySelector('button, [data-action]').click(), ATK);
+    await expect.poll(async () => (await blades()).length, { timeout: 15_000 }).toBe(1);
+    // Out of the arm and back.
+    await page.evaluate(n => game.actors.getName(n).sheet.close(), ATK);
+    await row(sh, 'Spur').locator('.sr-mod-out').click();
+    await expect.poll(() => itemNames(page, ATK), { timeout: 15_000 }).toContain('Spur (Cyberlimb)');
+    await page.waitForTimeout(1500);
+    expect((await blades()).length, 'the loose one has its own, and only that').toBe(1);
+    await drop(page, sh, await page.evaluate(n => game.actors.getName(n).items.find(i => i.type === 'cyberware' && /^Spur/.test(i.name)).uuid, ATK));
+    await expect(row(sh, 'Spur')).toBeVisible({ timeout: 15_000 });
+    await page.waitForTimeout(1500);
+    expect((await blades()).length).toBe(1);
+
+    // Stress: named by its place, and kept on the built-in alone.
+    await dropPack(page, sh, CY, 'Smartlink (Internal)');
+    await gm.waitForTimeout(500);
+    await fireAndForget(gm, `await game.sr3e.SR3EStress.open(game.actors.getName(${JSON.stringify(ATK)}));`);
+    const st = titled(gm, /Apply Stress/);
+    await st.waitFor({ state: 'visible', timeout: 15_000 });
+    const opt = st.locator('#sr-stress-target option', { hasText: 'Smartlink (Internal) (in Obvious Cyberarm)' });
+    await st.locator('#sr-stress-target').selectOption(await opt.getAttribute('value'));
+    await st.locator('#sr-stress-source').selectOption('fixed'); await st.locator('#sr-stress-points').fill('2');
+    await st.getByRole('button', { name: /^apply$/i }).click();
+    const stress = () => page.evaluate(({ n, id }) => { const i = game.actors.getName(n).items.get(id); return [i.system.stress ?? 0, i.system.installed.find(m => /^Smartlink/.test(m.name)).system.stress]; }, { n: ATK, id: arm });
+    await expect.poll(stress, { timeout: 15_000 }).toEqual([0, 2]);
+    await expect(gm.locator(CHAT_LOG)).toContainText('Smartlink (Internal) (in Obvious Cyberarm)');
+
+    // The Concealment view, and the rig in a skull.
+    const hand = await give(page, CY, '/^Obvious Cyber ?Hand/i'); await dropPack(page, await sheet(page, hand), CY, 'Datajack');
+    const seen = () => gm.evaluate(n => game.sr3e.SR3EConcealment.rowsFor(game.actors.getName(n)).map(r => `${r.name}|${r.note ?? ''}`).join('\n'), ATK);
+    await expect.poll(seen, { timeout: 15_000 }).toMatch(/Datajack \(in Obvious.*\)\|.*Built into/);
+    const store = (id, on) => page.evaluate(({ n, id, on }) => game.actors.getName(n).items.get(id).setFlag('The2ndChumming3e', 'stored', on), { n: ATK, id, on });
+    await store(hand, true);
+    await expect.poll(seen, { timeout: 15_000 }).not.toMatch(/Datajack/);
+    const skull = await give(page, CY, 'Obvious Cyberskull'); await dropPack(page, await sheet(page, skull), CY, 'Vehicle Control Rig');
+    expect(await page.evaluate(async n => (await import('/systems/The2ndChumming3e/scripts/data/cyber-capacity.mjs')).CyberCapacity.findVcr(game.actors.getName(n).items)?.hostName, ATK)).toBe('Obvious Cyberskull');
+
+    // Stored, the spur keeps its entry; the arm gone, it goes. The hole is the arm's own cost.
+    await store(arm, true); await page.waitForTimeout(1000);
+    expect((await blades()).length).toBe(1);
+    const hole = () => page.evaluate(n => game.actors.getName(n).system.essenceHole ?? 0, ATK), was = await hole();
+    await page.evaluate(({ n, id }) => game.actors.getName(n).items.get(id).delete(), { n: ATK, id: arm });
+    await expect.poll(async () => (await blades()).length, { timeout: 15_000 }).toBe(0);
+    await expect.poll(async () => Math.round((await hole() - was) * 100) / 100, { timeout: 15_000 }).toBe(1);
+  });
 });

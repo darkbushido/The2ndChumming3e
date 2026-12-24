@@ -3589,7 +3589,7 @@ and eye options (loose).
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Over capacity:** fill a Cyber Hand (2 ECU) with a Foot Anchor (4) → warned, installed; the line shows over.
 - [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the warning; typing the size not walked)* **Unknown size:** install something not on the table → "ECU not known", set "Takes (ECU)" on it → counted.
 - [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: 9 / 8 / 7.5 by grade since ruling Q15; no "match their host" warning in a limb since the ruling of 2026-12-12, M&M p.45)* **Grade:** make the arm Alpha → "Holds … / 8 ECU (Alpha …)"; install a Standard smartlink → "match their host" warning.
-- [ ] **Strength Enhancement** installed in the arm still raises Strength (Attributes tab source tooltip names it).
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the raise; the tooltip not read)* **Strength Enhancement** installed in the arm still raises Strength (Attributes tab source tooltip names it).
 - [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: all but the Delta eye. Found and fixed: a new implant dropped straight into a host never cost its Essence)* **Eyes:** install Low-Light and Thermographic (.2 each) into the replacement → "Holds .4 / .5 Essence free"; the character's
       Essence counts only the eyes' .2 (it counted .6 with them loose). Add a third .2 option → ".1 Essence over, charged".
       A Delta eye: holds .25, delta options at half — the same number fit.
@@ -3604,21 +3604,21 @@ works, and the same implant **built in** now does it too.
 
 - [x] **Automated — `tests/e2e/mods-installed.spec.mjs`**: a Spur built into an Obvious Cyberarm gets a melee CYB entry; ⏏ leaves
       at most one. The other bullets are still by hand.
-- [ ] **Spur built in:** install a Spur (Cyberlimb Mods) into the arm → the Weapons tab gains "Spur" (melee, CYB) with no ⚔ offer
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Spur built in:** install a Spur (Cyberlimb Mods) into the arm → the Weapons tab gains "Spur" (melee, CYB) with no ⚔ offer
       row. ⏏ it out → the entry from inside the arm goes, the loose spur's own entry comes back. Delete the arm with the spur in it
       → its spur entry goes. Store the arm → the entry stays (storage is not removal).
 - [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the entry and its 10(m); the shot itself not fired)* **Cybergun built in:** a CyGun Heavy (HPist) in the arm → a firearm entry, 10(m), fires through the ranged flow.
-- [ ] **An entry made before step a** (or one deleted by hand): the ⚔ offer row reads "built into Obvious Cyberarm"; clicking it arms it.
-- [ ] **Stress** (M&M p.126): the target list shows "Smartlink (Internal) (in Obvious Cyberarm)"; apply 2 → its card; the arm's
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **An entry made before step a** (or one deleted by hand): the ⚔ offer row reads "built into Obvious Cyberarm"; clicking it arms it.
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: Stress read from the item's data, not its sheet)* **Stress** (M&M p.126): the target list shows "Smartlink (Internal) (in Obvious Cyberarm)"; apply 2 → its card; the arm's
       Installed list (open the smartlink's sheet) shows Stress 2. The arm itself is unchanged apart from that.
 - [ ] **Cybersystem slots:** the arm and its smartlink are separate entries; an eye's options do not appear on their own — the eye's
       entry grows only by Essence over its .5.
-- [ ] **Concealment** (GM tool): a Datajack built into a cyberhand appears as "Datajack (in …)", note "Built into …"; storing the
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Concealment** (GM tool): a Datajack built into a cyberhand appears as "Datajack (in …)", note "Built into …"; storing the
       hand removes it.
-- [ ] **VCR:** a Vehicle Control Rig [2] installed into a Cyberskull (no loose VCR) → the vehicle sheet's Driving Test shows VCR 2
+- [ ] *(partly live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`: the rig is found in the skull; the vehicle sheet and the chase not opened)* **VCR:** a Vehicle Control Rig [2] installed into a Cyberskull (no loose VCR) → the vehicle sheet's Driving Test shows VCR 2
       and its Control Pool; the chase's driver row, too.
 - [ ] **Healing:** Dermal Plating 2 built into the arm (unusual, but a GM's call) counts in the permanent-damage test's dermal armour.
-- [ ] **Removing the limb:** delete the arm with built-ins → its weapon entries go; the Essence hole grows by the arm's own cost only
+- [x] *(live 2026-12-24, `tests/e2e/modded-gear.spec.mjs`)* **Removing the limb:** delete the arm with built-ins → its weapon entries go; the Essence hole grows by the arm's own cost only
       (open question in TODO 276 — note what the maintainer rules).
 
 ### 77i. Printed accessories as integral mods (TODO 276, step b — the maintainer's rulings of 2026-10-27)
@@ -4870,22 +4870,22 @@ Setup: a mage leader with a Powerbolt (Combat) and a second member; a third acto
 
 ## 167. 🌀 Conjuring in time: the ritual's hours, calling, stand-by, an uncontrolled elemental (TODO 421 — SR3 pp.186-188; **reload all clients**)
 Setup: a mage with Conjuring, a Conjuring library and a fire circle at rating ≥ the Force; a second bound elemental of the same element.
-- [ ] Summon Spirit → choose an elemental: a **The ritual …** menu appears (ran its hours / was interrupted). *Interrupted* posts a card saying it fails by itself, with a **Resist Drain** button and no Conjuring Test; the materials are left to the GM.
-- [ ] A successful summoning leaves the elemental *present* on the Magic tab's Spirits list. **Stand by** asks for the hours (default: the world clock since it was called) and posts a card; at 24 hours or more it offers a *Use up N services* button — nothing is taken until pressed. The row then reads *on stand-by* and shows **Call**.
-- [ ] **Call** charges an Exclusive Complex Action in the action ledger (the combat tracker shows it), posts the radius ((Willpower + Charisma + Magic) × 10 m), the 24-hour rule, and names other same-element elementals that may answer the same call. A nature spirit's call charges a Simple Action.
-- [ ] Aid Sorcery down to Force 0 marks the spirit *vanished — call it again*; Call clears it.
-- [ ] Knock the master unconscious (fill the Stun track): the GM's client posts **one** card offering a Force (6) Test for each present elemental; stand-by ones are not offered. Healing the master and dropping them again offers it again. **Uncontrolled** on the row runs the test by hand. One success → *flees* with a Remove button; none → attacks; the master dead → rampage.
-- [ ] Spirits are never deleted by any roll.
+- [x] *(live 2026-12-24, `tests/e2e/elementals.spec.mjs`: the interrupted half)* Summon Spirit → choose an elemental: a **The ritual …** menu appears (ran its hours / was interrupted). *Interrupted* posts a card saying it fails by itself, with a **Resist Drain** button and no Conjuring Test; the materials are left to the GM.
+- [x] *(live 2026-12-24, `tests/e2e/elementals.spec.mjs`: time set by moving when it was called, not the world clock)* A successful summoning leaves the elemental *present* on the Magic tab's Spirits list. **Stand by** asks for the hours (default: the world clock since it was called) and posts a card; at 24 hours or more it offers a *Use up N services* button — nothing is taken until pressed. The row then reads *on stand-by* and shows **Call**.
+- [x] *(live 2026-12-24, `tests/e2e/elementals.spec.mjs`: the nature spirit's charge read from its card, not the ledger)* **Call** charges an Exclusive Complex Action in the action ledger (the combat tracker shows it), posts the radius ((Willpower + Charisma + Magic) × 10 m), the 24-hour rule, and names other same-element elementals that may answer the same call. A nature spirit's call charges a Simple Action.
+- [x] *(live 2026-12-24, `tests/e2e/elementals.spec.mjs`)* Aid Sorcery down to Force 0 marks the spirit *vanished — call it again*; Call clears it.
+- [x] *(live 2026-12-24, `tests/e2e/elementals.spec.mjs`: the three outcomes from given successes, not the dice; the row's own Uncontrolled button not pressed)* Knock the master unconscious (fill the Stun track): the GM's client posts **one** card offering a Force (6) Test for each present elemental; stand-by ones are not offered. Healing the master and dropping them again offers it again. **Uncontrolled** on the row runs the test by hand. One success → *flees* with a Remove button; none → attacks; the master dead → rampage.
+- [x] *(live 2026-12-24, `tests/e2e/elementals.spec.mjs`)* Spirits are never deleted by any roll.
 - [ ] **(TODO 640, ritual)** The Sending/Sorcery dialog has a *Totem / patron / Path* TN and dice box: typing −1 TN and +2 dice shows both in the roll label. A leader with Centering is offered it before the Sorcery Test; the card says the bonus (half the Centering successes) and the Sorcery card's count includes it only if the test rolled any. A member with Centering is offered it before their Drain; the Drain card shows the bonus.
 - [ ] The opening card's **🌗 The team goes dual-natured** sets everyone to Dual Nat. and the spotter to Astral (the astral-projection card appears for them); **↩ Everyone back** restores each one's earlier state. A player's click on a teammate's state goes through the GM.
 - [ ] The Sending card offers **👁 The target's Perception Test** (TN 10, or 8 Awakened) and **🔭 An astral observer's** (TN 10 − Force + hours left); a success posts the "creepy feeling" line, and a magician is told it is a sending and may assense.
 - [ ] A lodge named for another totem than the leader's puts a warning on the opening card. With a Spell Defense declared by an ally, 🎯 Spell Resistance posts the **Spell Defense card first**; the ritual's own Drain buttons are the only Drain (no extra leader button). With a reflector on the target, the reflected spell is rolled at the whole team.
 - [ ] After **🔒 Hold**, **✦ Quicken it** opens the Quickening window for the leader, who pays the Karma.
 
-- [ ] **(TODO 641, conjuring)** A called elemental's row shows **Radius**: with both tokens on the scene it measures the distance against (Willpower + Charisma + Magic) × 10 m and, if outside, offers *Cancel its remaining services*; with no token it just states the radius.
-- [ ] Spell Sustaining *Bound* puts **Bound days** on the row; after the world clock moves, it counts days (a part-day counts), offers *Take its Force to N*, and at 0 the spell drops from the sustained list with a Remove button.
-- [ ] A nature spirit's Services window is its powers: *what it does*, with a box for changed parameters (one service each); the row has **Call / Stand by** with no 24-hour charge. An elemental on a **Remote Service** shows **Task done** (free, vanishes, Remove button).
-- [ ] Summoning one elemental past the Charisma limit posts a card with a **Release** button per bound elemental. Using any service charges a Simple Action in the ledger.
+- [x] *(live 2026-12-24, `tests/e2e/elementals.spec.mjs`)* **(TODO 641, conjuring)** A called elemental's row shows **Radius**: with both tokens on the scene it measures the distance against (Willpower + Charisma + Magic) × 10 m and, if outside, offers *Cancel its remaining services*; with no token it just states the radius.
+- [x] *(live 2026-12-24, `tests/e2e/elementals.spec.mjs`)* Spell Sustaining *Bound* puts **Bound days** on the row; after the world clock moves, it counts days (a part-day counts), offers *Take its Force to N*, and at 0 the spell drops from the sustained list with a Remove button.
+- [x] *(live 2026-12-24, `tests/e2e/elementals.spec.mjs`)* A nature spirit's Services window is its powers: *what it does*, with a box for changed parameters (one service each); the row has **Call / Stand by** with no 24-hour charge. An elemental on a **Remote Service** shows **Task done** (free, vanishes, Remove button).
+- [x] *(live 2026-12-24, `tests/e2e/elementals.spec.mjs`)* Summoning one elemental past the Charisma limit posts a card with a **Release** button per bound elemental. Using any service charges a Simple Action in the ledger.
 
 
 ## 168. 📖 Learning a spell: totem modifiers, Aid Study and Karma Pool (TODO 401 — SR3 p.180, p.187, p.246; reload all clients)
