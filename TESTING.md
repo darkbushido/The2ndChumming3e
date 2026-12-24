@@ -2841,16 +2841,16 @@ book (say `sota2`) switched OFF. Open **🛒 Buy gear…** from the Bio tab with
 **Prerequisites:** a character with more than 8 ledger entries (change nuyen or karma by hand a few times),
 owned by Player2. JS only — reload the tab, no restart.
 
-- [ ] The sheet has a **📒 Ledger** tab at the end of the tab bar. It lists **every** entry, newest first,
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* The sheet has a **📒 Ledger** tab at the end of the tab bar. It lists **every** entry, newest first,
       with date and time, From → To and By.
-- [ ] Type a new Nuyen value in the box → its row's **Why** reads **By hand**, never a dash (both tabs).
-- [ ] The **Bio** tab shows only the latest **8**, then "… and N older — see the 📒 Ledger tab"; the link
+- [ ] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`; the Ledger tab's row; Bio's not read)* Type a new Nuyen value in the box → its row's **Why** reads **By hand**, never a dash (both tabs).
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* The **Bio** tab shows only the latest **8**, then "… and N older — see the 📒 Ledger tab"; the link
       switches to the tab.
-- [ ] As the **GM**, each row on the Ledger tab has a ✕. Click one → a confirm names the change, its reason
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* As the **GM**, each row on the Ledger tab has a ✕. Click one → a confirm names the change, its reason
       and who made it, and says the totals stay. Confirm → the row is gone; **Nuyen / Good Karma unchanged**.
-- [ ] Cancel the confirm → nothing changes.
-- [ ] As **Player2** on the same sheet: the Ledger tab shows the rows **without** ✕.
-- [ ] Stale click: GM opens the Ledger tab, Player2 then changes their nuyen, GM clicks ✕ on a row before the
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Cancel the confirm → nothing changes.
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* As **Player2** on the same sheet: the Ledger tab shows the rows **without** ✕.
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`; a click carrying the row as it was drawn before the write)* Stale click: GM opens the Ledger tab, Player2 then changes their nuyen, GM clicks ✕ on a row before the
       sheet redraws → "The ledger changed since the sheet was drawn — nothing was removed."
 
 ## 47. Sheet quality of life (TODO 218, 213, 192 — `feature/sheet-qol`)
@@ -2984,13 +2984,13 @@ could not be laid) — the Region still works.
 **Prerequisites:** a character with a Gyro Mount worn (not in Storage) and a Combat Pool base of 5
 (Quickness 4, Intelligence 4, Willpower 2), no armour. As GM. JS only — reload the tab.
 
-- [ ] The Combat Pool box shows **2** and the note says it is halved by the gyro.
-- [ ] Type **4** into the total box: after the sheet re-renders it still reads **4** (not 3), and the
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* The Combat Pool box shows **2** and the note says it is halved by the gyro.
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Type **4** into the total box: after the sheet re-renders it still reads **4** (not 3), and the
       tooltip's "Manual modifier" line reads **+3**.
-- [ ] Type **2**, then **0**: each reads back exactly.
-- [ ] Put the gyro in Storage: the box shows the full pool; type **4** and it reads **4** with a modifier of
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Type **2**, then **0**: each reads back exactly.
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Put the gyro in Storage: the box shows the full pool; type **4** and it reads **4** with a modifier of
       the plain difference (base 5 → −1) — behaviour without a gyro is unchanged.
-- [ ] Karma Pool and Spell Pool total boxes still accept a typed total as before.
+- [ ] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`; Karma Pool; not Spell Pool)* Karma Pool and Spell Pool total boxes still accept a typed total as before.
 
 ## 51. Vehicle collisions (TODO 189, SR3 p.142-148)
 
@@ -3166,14 +3166,14 @@ roll is not enough (it has no dice): set the pool to 1 die with a TN of 2 and ro
 
 **Prerequisites:** a character with Good Karma ~60, a skill (say Pistols 3, Quickness 4) with one specialisation at base +2 (rolls 5).
 
-- [ ] **Attribute Maximum.** Spend Karma for a troll's Body (limit 11): the row says "past max" only above **17**, not above 16.
-- [ ] **A base raise leaves the specialisation where it was.** Spend Karma, raise Pistols 3 → 4. The skill's specialisation still
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* **Attribute Maximum.** Spend Karma for a troll's Body (limit 11): the row says "past max" only above **17**, not above 16.
+- [ ] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`; the stored bonus; not the dice pool dialog)* **A base raise leaves the specialisation where it was.** Spend Karma, raise Pistols 3 → 4. The skill's specialisation still
       rolls **5** (its bonus drops from +2 to +1); the dice pool dialog's Specialization tier reads 5 dice, not 6.
-- [ ] Raise Pistols again to 5: the specialisation rolls 5 (bonus +0, "Lv0" on the item sheet). Raise it to 6: still +0, still listed.
-- [ ] **↺ Undo** the base raises (GM): rating and specialisation come back together as they were.
-- [ ] **A third improvement works.** Improve the specialisation three times in a row; no validation error, each costs the NEW
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Raise Pistols again to 5: the specialisation rolls 5 (bonus +0, "Lv0" on the item sheet). Raise it to 6: still +0, still listed.
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* **↺ Undo** the base raises (GM): rating and specialisation come back together as they were.
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* **A third improvement works.** Improve the specialisation three times in a row; no validation error, each costs the NEW
       specialisation rating x the table multiplier; one over twice the base shows the amber "over N" warning but still buys.
-- [ ] Edit the skill's Rating by hand on its item sheet: the specialisation's dice stay the same (the bonus moves the other way).
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Edit the skill's Rating by hand on its item sheet: the specialisation's dice stay the same (the bonus moves the other way).
 
 ## 59. The Magic Loss check — a roll of 2 always loses (rules check 0.7.0, SR3 p.160)
 
@@ -4696,10 +4696,10 @@ Needs `npm run packs:install` (Foundry closed) and a world that already holds on
 
 ## 150. 🍀 Karma Pool correction, award undo, gear notes (TODO 217, 353 — SR3 pp.244, 246; reload all clients; GM + player)
 Setup: a human player character with Total Karma 0, Karma Pool 1.
-- [ ] Award 5, then 5 again: Pool 2, Good Karma 9. In 📒 Ledger, ↺ the FIRST award: Good Karma takes back 4 and the Pool 1, each marked "not this award's own split"; after it Total 5, Pool 1, Good 5. Award 5: Pool 2 (not 3).
-- [ ] Type Total Karma 34 and Pool 9 (GM). Bio → Resources shows the amber "Karma Pool 9 is more than the 4…" line. The player's sheet does not show it.
-- [ ] **Set Pool to 4…** → Cancel changes nothing; again → Set it: Pool 4, one 📒 line "Karma Pool corrected to Total Karma", the line goes.
-- [ ] Pool 2 on the same character: no line (burned points are normal).
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Award 5, then 5 again: Pool 2, Good Karma 9. In 📒 Ledger, ↺ the FIRST award: Good Karma takes back 4 and the Pool 1, each marked "not this award's own split"; after it Total 5, Pool 1, Good 5. Award 5: Pool 2 (not 3).
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Type Total Karma 34 and Pool 9 (GM). Bio → Resources shows the amber "Karma Pool 9 is more than the 4…" line. The player's sheet does not show it.
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* **Set Pool to 4…** → Cancel changes nothing; again → Set it: Pool 4, one 📒 line "Karma Pool corrected to Total Karma", the line goes.
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Pool 2 on the same character: no line (burned points are normal).
 - [ ] 🛒 or a world **Virt Instr Gen.** with its "At the table" note: pick Level 7 — the price changes and the note stays. Same for a cyberware item with a level (e.g. Cerebral Booster 2) and its "In this system" note.
 - [ ] Prod, Ploder: read their 📒 Ledger, set Total Karma to what was really awarded, then use the button (TODO 410).
 
@@ -5170,10 +5170,10 @@ Run a 🩹 Healing → Heal one stage (or Stun rest) roll on a hurt test charact
 
 ## 195. 📇 Contacts have a Level 1-3 (TODO 269 — SR3 p.254-256; **full Foundry restart**: the contact data model changed; reload all clients; migration 0.10.0 needs a world stamped below it)
 Setup: a character with three contacts saved before this build, with Loyalty 1, 2 and 5 (Connection anything), and one bare contact with no stats.
-- [ ] After the migration, the Contacts tab shows a **Level** column of 1, 2 and 3 dots (Loyalty 5 held to 3) — no Loyalty or Connection column. Hovering the dots reads the level's bonus dice and opposed test.
-- [ ] Open a contact: **Level (1-3)** plus Charisma / Intelligence / Etiquette fields. Level 3 shows an amber "never start at Level 3" note; 1 and 2 show none. Setting Level 4 is refused by the field (max 3).
-- [ ] 🔎 Legwork (GM tool, Rollable Tables tab) → pick the Level 2 contact: the Level box starts on **2** and the dice include +1; change the box to 3 for this test and the dice rise by one more. The result card names the Level and its opposed test (Level 1: Intelligence (6); 2: Willpower (5); 3: Willpower (6)).
-- [ ] Bare contact with Cha 4, Int 5 typed on its sheet: Legwork's fee boxes start on 4 and 5 with "The stats typed on the contact". Ear to the ground uses its Etiquette field for the contact's dice.
+- [ ] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`; the dots, the hover and no old columns; not a migrated contact)* After the migration, the Contacts tab shows a **Level** column of 1, 2 and 3 dots (Loyalty 5 held to 3) — no Loyalty or Connection column. Hovering the dots reads the level's bonus dice and opposed test.
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Open a contact: **Level (1-3)** plus Charisma / Intelligence / Etiquette fields. Level 3 shows an amber "never start at Level 3" note; 1 and 2 show none. Setting Level 4 is refused by the field (max 3).
+- [ ] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`; the card for Level 2; not Levels 1 and 3)* 🔎 Legwork (GM tool, Rollable Tables tab) → pick the Level 2 contact: the Level box starts on **2** and the dice include +1; change the box to 3 for this test and the dice rise by one more. The result card names the Level and its opposed test (Level 1: Intelligence (6); 2: Willpower (5); 3: Willpower (6)).
+- [x] *(live 2026-12-24, `tests/e2e/karma-ledger-contacts.spec.mjs`)* Bare contact with Cha 4, Int 5 typed on its sheet: Legwork's fee boxes start on 4 and 5 with "The stats typed on the contact". Ear to the ground uses its Etiquette field for the contact's dice.
 - [ ] 🛒 Buy gear → Through a contact lists "(Level N)". The print and record sheets list the level.
 - [ ] Re-run `game.sr3e.SR3EMigrations.force()`: nothing changes (idempotent).
 
