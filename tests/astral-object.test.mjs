@@ -1,5 +1,6 @@
 /** TODO 408: a mana spell against an astral object resists with Force (SR3 p.176). */
 import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 import { AstralObject } from '../scripts/data/astral-object.mjs';
 
 export const name = 'astral-object';
@@ -22,6 +23,7 @@ export async function run(t) {
   t.ok('the note names destruction', /destroyed/.test(AstralObject.note('D', 4, 'Ward')));
 
   const actor = src('documents/SR3EActor.js'), ward = src('documents/SR3EWard.js');
+  t.ok('placing a ward asks for its centre, not to detonate a blast', /_placeBlastTemplate\(caster, payload\.areaRadius,\s*`Click where the ward's centre goes/.test(readSource('scripts/documents/SR3EWard.js')));
   t.ok('a spell at a ward takes the Force resist button', /AstralObject\.resistsWithForce\(/.test(actor));
   t.ok('the ward resists the spell on its Force against the spell\'s Force', /spellForce/.test(ward) && /astralSpell/.test(ward));
   t.ok('the result is the p.176 outcome, offered through Assign Damage', /AstralObject\.outcome\(/.test(actor));

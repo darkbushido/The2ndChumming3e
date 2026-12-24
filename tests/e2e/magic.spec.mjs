@@ -266,7 +266,7 @@ test.describe('everyday magic', () => {
     await cast.locator('#spell-force').fill(String(force));
     await cast.getByRole('button', { name: /^next$/i }).click();
     await selectTarget(gm, target);
-    const sd = gm.locator(`${CHAT_LOG} .sr-spell-defense-btn`);
+    const sd = gm.locator(`${CHAT_LOG} .sr-spell-defense-btn, ${CHAT_LOG} .sr-assign-damage-btn`);   // or, undefended, the car's damage
     const willing = titled(gm, /willing targets\?/i), tn = titled(gm, /^GM — /), pool = titled(gm, /Spell Pool/i), own = titled(gm, /: target number/i);
     for (let i = 0; i < 80 && !(await sd.count()); i++) {
       if (await willing.isVisible()) await willing.getByRole('button', { name: /^cast$/i }).click(soon).catch(() => {});
@@ -419,5 +419,67 @@ test.describe('everyday magic', () => {
     expect(await wounds(), 'offered, not applied').toBe(before);
     await clickNewestChatButton(gm, '.sr-assign-damage-btn');
     await expect.poll(wounds, { timeout: 15_000 }).not.toBe(before);
+  });
+
+  test('a player casts a ward and places it with the mouse; its boundary goes with it (SR3 p.174)', async ({ janitor, player2 }) => {
+    test.slow();
+    const page = player2.page, gm = janitor.page;
+    const regions = () => gm.evaluate(() => game.scenes.active.regions.size);
+    const before = await regions();
+    await page.evaluate(async () => { for (const a of foundry.applications.instances.values()) if (a.constructor.name === 'UserConfig') await a.close(); });
+    await fireAndForget(page, `await game.actors.getName(${JSON.stringify(MAGE)}).sheet.options.actions.castWard.call({ actor: game.actors.getName(${JSON.stringify(MAGE)}) }, null, {});`);
+    const w = titled(page, /Cast Ward/);
+    await w.waitFor({ state: 'visible', timeout: 20_000 });
+    expect(await w.locator('#ward-force').inputValue(), 'at most their Magic').toBe('6');
+    await w.locator('#ward-force').fill('2');
+    await w.locator('#ward-radius').fill('3');
+    await w.getByRole('button', { name: /^cast$/i }).click();
+    const place = page.locator(`${CHAT_LOG} .sr3e-place-ward-btn`).last();
+    await place.waitFor({ timeout: 20_000 });      // six dice against 2
+    const weeks = await place.evaluate(b => JSON.parse(b.dataset.payload).weeks);
+    const at = await page.evaluate(async () => {
+      await canvas.animatePan({ x: 1850, y: 1750, scale: 0.5, duration: 0 });
+      return canvas.clientCoordinatesFromCanvas({ x: 1850, y: 1750 });
+    });
+    await clickNewestChatButton(page, '.sr3e-place-ward-btn');
+    await page.waitForTimeout(800);
+    expect(await page.evaluate(() => [...document.querySelectorAll('.notification')].map(n => n.textContent).join('|'))).not.toMatch(/detonate/);
+    await page.mouse.move(at.x + 5, at.y + 5, { steps: 4 });
+    await page.mouse.move(at.x, at.y, { steps: 4 });
+    await page.waitForTimeout(500);
+    await page.mouse.down(); await page.mouse.up();
+    const ward = () => gm.evaluate(caster => {
+      const a = game.actors.find(x => x.type === 'ward' && x.system.creatorActorId === caster);
+      const t = a && game.scenes.active.tokens.find(t => t.actorId === a.id);
+      return t && a.system.regionId ? { id: a.id, force: a.system.maxForce, weeks: a.system.weeksRemaining, r: a.system.areaRadius, x: t.x, y: t.y,
+        mine: a.testUserPermission(game.users.getName('Player2'), 'OWNER'), marked: !!game.scenes.active.regions.get(a.system.regionId) } : null;
+    }, created[0]);
+    await expect.poll(ward, { timeout: 20_000 }).not.toBeNull();
+    const { id, ...is } = await ward();
+    created.push(id);
+    expect(is).toEqual({ force: 2, weeks, r: 3, x: 1800, y: 1700, mine: true, marked: true });
+    await page.locator(`${CHAT_LOG} .sr-drain-btn`).last().waitFor({ timeout: 10_000 });
+    await gm.evaluate(id => game.actors.get(id).delete(), id);
+    await expect.poll(regions, { timeout: 10_000, message: 'the boundary mark goes with the ward' }).toBe(before);
+  });
+
+  test('a weak spell and a mana spell at a car: warned, never refused (SR3 p.150)', async ({ janitor }) => {
+    test.slow();
+    const gm = janitor.page;
+    const attributes = { body: { base: 4 }, quickness: { base: 4 }, strength: { base: 3 }, charisma: { base: 4 }, intelligence: { base: 5 }, willpower: { base: 5 }, magic: { base: 6 } };
+    const bolt = (name, type) => ({ name, type: 'spell', system: { category: 'Combat', type, target: type === 'Mana' ? 'W' : 'B', drain: '(DL+1)', range: 'LOS', duration: 'Instant' } });
+    const foe = await createTestActor(gm, { name: '__TEST Foe', type: 'npc', system: { attributes }, x: 1700, y: 1700,
+      items: [{ name: 'Sorcery', type: 'skill', system: { rating: 20, linkedAttribute: 'willpower' } }, bolt('Powerbolt', 'Physical'), bolt('Manabolt', 'Mana')] });
+    const car = await createTestActor(gm, { name: '__TEST Car', type: 'vehicle', x: 1800, y: 1700,
+      system: { attributes: { body: { base: 3, value: 3 }, armor: { base: 2, value: 2 } } } });
+    created.push(foe.id, car.id);
+    for (const [spell, force, says, not] of [['Powerbolt', 2, /Armor 2 is at least Force 2: no effect/, /mana spells do not affect/], ['Manabolt', 6, /mana spells do not affect vehicles/, /is at least Force/]]) {
+      await clearChatAll(gm);
+      await foeCasts(gm, { spell, force, target: '__TEST Car', setTN: 2 });
+      await gm.locator(`${CHAT_LOG} .sr-assign-damage-btn`, { hasText: '__TEST Car' }).last().waitFor({ timeout: 20_000 });
+      const said = await gm.locator(CHAT_LOG).innerText();
+      expect(said, spell).toMatch(says);
+      expect(said, spell).not.toMatch(not);
+    }
   });
 });

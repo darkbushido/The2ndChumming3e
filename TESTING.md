@@ -4681,7 +4681,7 @@ Setup: an Orthodox host (Green, Security Value 6), a logged-on decker with **Bod
 Setup: a combat with two mages, a scene with a car (Armor 2) and one ally.
 - [ ] Mage A's 🛡 Spell Defense prompt lists the car; tick it (it counts against the Sorcery-rating subjects). The Shielding list does not offer the car.
 - [ ] Mage B casts a Powerbolt (Force 6) at the car: A's block button has no warning; after the block the car line shows the net successes, the staged damage and **Assign … Wound** (no Resist button). Assigning fills the car's Condition Monitor. With no defense declared, the same line appears on the cast card.
-- [ ] Cast the Powerbolt at Force 2, then a Manabolt, at the car: ⚠ "Armor 2 is at least Force 2" and ⚠ "mana spells do not affect vehicles"; the button is still there.
+- [x] *(live 2026-12-23, `tests/e2e/magic.spec.mjs`)* Cast the Powerbolt at Force 2, then a Manabolt, at the car: ⚠ "Armor 2 is at least Force 2" and ⚠ "mana spells do not affect vehicles"; the button is still there.
 - [ ] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`: the prompt, a ward between, the ally inside, a clear line, Force 0; the block button and both inside not checked)* Place a ward so it stands between mage A and the protected ally (both outside it), then with the ally inside it: the prompt and the block button show ⚠ "through a barrier". Move both inside, or clear the line: no warning. A broken ward (Force 0) does not warn.
 - [ ] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`: the first sentence; the ward itself as a subject not checked)* Mage A creates a ward: their own ward never warns them. Tick the ward itself as a subject, stand more than Magic × 100 m away, with another ward between: no warning. Mage B ticking A's ward does get the range and barrier warnings.
 
@@ -5510,14 +5510,14 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] With Foundry's *Automatic Token Rotation* on, drive one across the map: it leads with its front.
 
 ## 229. 🛑 Interception, the light and the offer to run (2026-12-23; JS only, **reload all clients**; GM, two fighters on a scene)
-- [ ] Intercept in a dark scene with friends in the melee: the interceptor's TN stays **4** (5 walking, 8 running); the passer's takes every row. The window says so, and the card offers no further opponents (SR3 p.108).
+- [ ] *(live 2026-12-23, `tests/e2e/melee-options.spec.mjs`: Full Darkness picked in the GM's window, the TN at 4, 5 and 8; the friends not checked)* Intercept in a dark scene with friends in the melee: the interceptor's TN stays **4** (5 walking, 8 running); the passer's takes every row. The window says so, and the card offers no further opponents (SR3 p.108).
 - [ ] A scene with **token vision off** and no light sources: the attack window's visibility starts at *not impaired*. With token vision on and no light it starts at *Full Darkness*.
 - [ ] Declared *Walking* at Quickness 6: the move that takes you past 6 m in all brings *Switch to running?* at once, not on the move after it.
 
 ## 230. 👻 A player summons, dismisses and wards (found by simulated play 2026-12-23; JS only, **reload all clients, the GM's first**; a player with a Conjuring mage)
-- [ ] As the **player**: Magic tab → summon a spirit, then **Confirm Summoning**. The spirit appears in the directory, the player can open and run it, and in a running fight it joins the tracker. Before the fix nothing appeared.
+- [x] *(live 2026-12-23, `tests/e2e/magic.spec.mjs`)* As the **player**: Magic tab → summon a spirit, then **Confirm Summoning**. The spirit appears in the directory, the player can open and run it, and in a running fight it joins the tracker. Before the fix nothing appeared.
 - [ ] Spend its last service, or dismiss it, as the player: the actor, its tokens and its tracker row go.
-- [ ] As the player, cast a ward and click a place for it: the ward and its token appear and the player owns it.
+- [x] *(live 2026-12-23, `tests/e2e/magic.spec.mjs`, a real click)* As the player, cast a ward and click a place for it: the ward and its token appear and the player owns it. The prompt says to click where its centre goes, not to detonate a blast.
 - [ ] With no GM connected, Confirm Summoning says so (*is a GM connected?*).
 
 ## 231. 🌀 A player's result on someone else's actor (found 2026-12-23; JS only, **reload all clients, the GM's first**; a player who owns neither the spirit, the host nor the vehicle)

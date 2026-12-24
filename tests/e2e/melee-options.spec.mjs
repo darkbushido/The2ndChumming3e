@@ -286,4 +286,31 @@ test.describe('melee declarations', () => {
     await expect.poll(async () => (await tns()).map((n, i) => moving[i] - n), 'running 4, walking 1').toEqual([4, 1]);
     await w.getByRole('button', { name: /cancel exchange/i }).click();
   });
+
+  test('Interception in the dark: the interceptor\'s number takes movement alone, the passer\'s takes the dark (SR3 p.108)', async ({ player2, janitor }) => {
+    const gm = janitor.page, page = player2.page;
+    await gm.evaluate(sys => game.settings.set(sys, 'gmApprovesTN', 'always'), SYSTEM);   // put back after the test
+    await hold(page, []);
+    await press(page, 'interceptPasser');
+    await selectTarget(page, DEF);
+    const fd = titled(page, /Interception — Full Defense/i);
+    await fd.waitFor({ state: 'visible', timeout: 20_000 });
+    await fd.locator('button[data-action="no"]').click();
+    const w = titled(gm, /^GM — /);
+    await w.waitFor({ state: 'visible', timeout: 30_000 });
+    await expect(w).toContainText('takes only Reach, movement and wounds');
+    const tns = () => w.evaluate(el => ['atk', 'def'].map(k => Number(el.querySelector(`#gmm-${k}-tn`).value)));
+    await w.locator('#gmm-vis-cond').selectOption('');
+    const [, light] = await tns();
+    await w.locator('#gmm-vis-cond').selectOption('Full Darkness');
+    await expect.poll(async () => (await tns())[1], 'the passer fights in the dark').toBeGreaterThan(light);
+    expect((await tns())[0]).toBe(4);
+    for (const [mode, tn] of [['walk', 5], ['run', 8]]) { await w.locator('#gmm-move-atk').selectOption(mode); await expect.poll(async () => (await tns())[0], mode).toBe(tn); }
+    await w.locator('#gmm-move-atk').selectOption('');
+    await w.getByRole('button', { name: /set target number/i }).click();
+    const c = await card(page);
+    expect(c.atkTN).toBe(4);
+    expect(c.text, 'nobody else counts against a passer').not.toMatch(/more opponents/i);
+    expect(await ledger(page), 'free').toEqual([]);
+  });
 });

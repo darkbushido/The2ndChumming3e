@@ -2958,7 +2958,7 @@ export class SR3EItem extends Item {
    * v14, merged into Region) — so nothing here emits a compatibility warning. Left-click
    * detonates, right-click / Esc cancels. Returns { center, radius } (scene coords) or null.
    */
-  static async _placeBlastTemplate(actor, radius) {
+  static async _placeBlastTemplate(actor, radius, hint = `Aim the ${radius}m blast — left-click to detonate, right-click or Esc to cancel.`) {
     if (!canvas?.ready) return null;
     const aToken = actor.getActiveTokens?.()[0] ?? null;
     const origin = aToken
@@ -2991,7 +2991,7 @@ export class SR3EItem extends Item {
     let cx = origin.x, cy = origin.y;
     draw(cx, cy);
 
-    ui.notifications.info(`Aim the ${radius}m blast — left-click to detonate, right-click or Esc to cancel.`);
+    ui.notifications.info(hint);
 
     return await new Promise(resolve => {
       const cleanup = () => {

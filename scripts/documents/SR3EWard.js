@@ -138,7 +138,8 @@ export class SR3EWard {
     const caster = actorFrom(payload.casterActorId);
     if (!caster) { ui.notifications.warn('Ward: caster actor not found.'); return; }
 
-    const placed = await game.sr3e.SR3EItem._placeBlastTemplate(caster, payload.areaRadius);
+    const placed = await game.sr3e.SR3EItem._placeBlastTemplate(caster, payload.areaRadius,
+      `Click where the ward's centre goes (${payload.areaRadius} m around it) — right-click or Esc to cancel.`);
     if (!placed) { ui.notifications.info('Ward placement cancelled.'); return; }
 
     // A base Player may create neither an Actor nor a Token, so the GM's client makes both and hands the ward to the caster's player.
