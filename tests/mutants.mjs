@@ -12251,5 +12251,15 @@ MUTANTS.push(
     was: 'Closing the Quickening window left the ritual card\'s button dead (found 2026-12-25)',
     source: { file: 'scripts/SR3ERitual.js', to: 'return game.sr3e.SR3EMetamagic.openQuicken(leader, entry.id);', from: 'await game.sr3e.SR3EMetamagic.openQuicken(leader, entry.id);' },
   },
+  {
+    id: 'status-sync-runs-at-once', suite: 'in-turn',
+    was: 'Two quick spell changes ran the status sync at once, and the Invisible status was lost while the spell was held (found live 2026-12-25)',
+    source: { file: 'scripts/sr3e.js', to: 'return _statusTurn(() => _syncStatuses(actor, sys));', from: 'return _syncStatuses(actor, sys);' },
+  },
+  {
+    id: 'in-turn-does-not-wait', suite: 'in-turn',
+    was: 'The queue started each job without waiting for the one before',
+    module: '../scripts/data/in-turn.mjs', klass: 'InTurn', method: 'queue', impl: () => job => Promise.resolve().then(job),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

@@ -85,6 +85,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Automatic statuses:** changing two things quickly, such as dropping one Invisibility and casting another, no longer leaves a token without the status it should have.
 - **Quickening:** the second Drain test is now Physical when the spell's Force is above the caster's Magic, like any other Drain.
 - **Anchoring foci:** turning an anchor off, or losing it in astral combat, now really empties it, so a reusable anchor must be linked again before it fires again; an anchor destroyed before it ever went off still leaves its owner the stored spell's Drain, and giving up on a failed link now owes both Drains.
 - **The ledger's ↺** on something paid in both Karma and nuyen, such as joining a magical group, now gives back the nuyen that was paid instead of restoring the old balance.

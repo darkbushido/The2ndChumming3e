@@ -73,29 +73,31 @@ test.describe('spells in fights', () => {
     expect(await blind(gm, page), 'the aura shows').toMatchObject({ ticked: false });
   });
 
+  /** A blow up to the GM's window: each fighter's blind figure and TN. */
+  const fight = async (gm, client, who, whom) => {
+    await clearChatAll(gm);
+    await fireAndForget(client, `const a = game.actors.getName(${JSON.stringify(who)}); await game.sr3e.SR3EItem.rollMeleeAttack(a, game.sr3e.SR3EItem._unarmedWeapon(a));`);
+    await selectTarget(client, whom);
+    const d = titled(client, /Called Shot/i), w = titled(gm, /^GM — .* vs /);
+    await expect(async () => { if (await d.isVisible()) await d.getByRole('button', { name: /confirm/i }).click({ timeout: 3000 }).catch(() => {}); expect(await w.isVisible()).toBe(true); }).toPass({ timeout: 30_000, intervals: [500] });
+    const v = async s => Number(await w.locator(s).inputValue());
+    const out = { atk: await v('#gmm-blind-atk'), def: await v('#gmm-blind-def'), atkTN: await v('#gmm-atk-tn'), defTN: await v('#gmm-def-tn'), text: (await w.innerText()).replace(/\s+/g, ' ') };
+    await w.locator('#gmm-blind-atk').fill('1');
+    out.moved = await v('#gmm-atk-tn') - out.atkTN;
+    await closeDialogs(gm, client);
+    return out;
+  };
+
   test('melee: half Blind Fire for whoever cannot see the other, and +2 a sustained spell on each side (SR3 pp.123, 178)', async ({ janitor, player2 }) => {
     const gm = janitor.page, page = player2.page;
-    const fight = async (client, who, whom) => {
-      await clearChatAll(gm);
-      await fireAndForget(client, `const a = game.actors.getName(${JSON.stringify(who)}); await game.sr3e.SR3EItem.rollMeleeAttack(a, game.sr3e.SR3EItem._unarmedWeapon(a));`);
-      await selectTarget(client, whom);
-      const d = titled(client, /Called Shot/i), w = titled(gm, /^GM — .* vs /);
-      await expect(async () => { if (await d.isVisible()) await d.getByRole('button', { name: /confirm/i }).click(); expect(await w.isVisible()).toBe(true); }).toPass({ timeout: 30_000, intervals: [500] });
-      const v = async s => Number(await w.locator(s).inputValue());
-      const out = { atk: await v('#gmm-blind-atk'), def: await v('#gmm-blind-def'), atkTN: await v('#gmm-atk-tn'), defTN: await v('#gmm-def-tn'), text: (await w.innerText()).replace(/\s+/g, ' ') };
-      await w.locator('#gmm-blind-atk').fill('1');
-      out.moved = await v('#gmm-atk-tn') - out.atkTN;
-      await closeDialogs(gm, client);
-      return out;
-    };
-    const plain = await fight(page, ATK, DEF);
+    const plain = await fight(gm, page, ATK, DEF);
     expect([plain.atk, plain.def]).toEqual([0, 0]);
     await hold(gm, DEF, ['Invisibility']);
-    const a = await fight(page, ATK, DEF);
+    const a = await fight(gm, page, ATK, DEF);
     expect([a.atk, a.def, a.moved], 'the troll cannot see them; typing 1 for 4 drops it by 3').toEqual([4, 0, -3]);
     expect([a.atkTN - plain.atkTN, a.defTN - plain.defTN], 'Blind Fire on the one, sustaining on the other').toEqual([4, 2]);
     expect(a.text).toMatch(/sustaining.*\+2/i);
-    const b = await fight(gm, DEF, ATK);
+    const b = await fight(gm, gm, DEF, ATK);
     expect([b.atk, b.def], 'the other way round').toEqual([0, 4]);
   });
 
@@ -113,7 +115,7 @@ test.describe('spells in fights', () => {
     for (let i = 0; i < 100 && !(await drain.count()); i++) {
       if (await willing.isVisible()) { const c = willing.locator('input[type="checkbox"]').first(); if (spell === 'Heal') await c.check(); await willing.getByRole('button', { name: /^cast$/i }).click({ timeout: 3000 }).catch(() => {}); }
       else if (await tn.isVisible()) { said.tn = (await tn.innerText()).replace(/\s+/g, ' '); await tn.getByRole('button', { name: /^cast$/i }).click({ timeout: 3000 }).catch(() => {}); }
-      else if (await w.isVisible()) await w.getByRole('button', { name: /set target number/i }).click({ timeout: 3000 }).catch(() => {});
+      else if (await w.isVisible()) { said.blind ??= await w.evaluate(e => e.querySelector('.sr-gm-mod[data-key="blindFire"]')?.checked ?? null).catch(() => null); await w.getByRole('button', { name: /set target number/i }).click({ timeout: 3000 }).catch(() => {}); }
       else if (await pool.isVisible()) await pool.getByRole('button', { name: /confirm/i }).click({ timeout: 3000 }).catch(() => {});
       await page.waitForTimeout(250);
     }
@@ -121,6 +123,17 @@ test.describe('spells in fights', () => {
     said.card = (await page.locator(`${CHAT_LOG} .message`).filter({ has: page.locator('.sr-drain-btn') }).last().evaluate(e => e.textContent)).replace(/\s+/g, ' ');
     return said;
   };
+
+  test('the other senses: an Ultrasound Sight, Thermosense, both Silences; blows by ear, cybereye and aura; a spell pre-ticks nothing (SR3 pp.123, 195, 282; M&M pp.18, 75)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page; const drop = id => gm.evaluate(async ({ n, id }) => { await game.actors.getName(n).items.get(id).delete(); }, { n: ATK, id }), mode = m => gm.evaluate(async ({ n, m }) => { await game.actors.getName(n).update({ 'system.astralMode': m }); }, { n: ATK, m }), sight = t => gm.evaluate(async ({ n, t }) => { await game.actors.getName(n).items.getName('Test Rifle').update({ 'system.accessories': t }); }, { n: ATK, t }), figures = async () => { const f = await fight(gm, page, ATK, DEF); return [f.atk, f.def]; };
+    await hold(gm, DEF, ['Improved Invisibility']); await sight('Ultrasound Sight'); expect(await blind(gm, page), 'the gun hears').toMatchObject({ ticked: true, by: 4 }); await sight('');
+    const heat = await item(gm, { name: 'Thermosense Organs', type: 'bioware', system: {} }); expect(await blind(gm, page), 'heat alone').toMatchObject({ ticked: true, by: 8 }); await drop(heat);
+    const us = await item(gm, { name: 'Eyes, Ultrasound', type: 'cyberware', system: { essenceCost: 0.5 } }); expect(await figures(), 'by ear: a quarter').toEqual([2, 0]);
+    await hold(gm, DEF, ['Improved Invisibility', 'Silence']); expect(await blind(gm, page), 'silenced: no echo').toMatchObject({ ticked: true, by: 8 }); await drop(us);
+    const gog = await gm.evaluate(async ({ n, s }) => { const [i] = await game.actors.getName(n).createEmbeddedDocuments('Item', [{ name: 'Ultrasound Goggles', type: 'gear', flags: { [s]: { worn: true } } }]); return i.id; }, { n: ATK, s: SYSTEM }); await hold(gm, DEF, ['Improved Invisibility', 'Mana Silence']); await expect.poll(() => gm.evaluate(n => game.actors.getName(n).statuses.has('sr3e-silenced-physical'), DEF)).toBe(false); expect(await blind(gm, page), 'a mana Silence does not fool goggles').toMatchObject({ ticked: true, by: 4 }); await drop(gog);
+    await hold(gm, DEF, ['Invisibility']); const eyes = await item(gm, { name: 'Cybereyes', type: 'cyberware', system: { essenceCost: 0.2 } }); expect(await figures(), 'cybereyes see a mana illusion').toEqual([0, 0]); await drop(eyes); await mode('dual'); expect(await figures(), 'the aura shows').toEqual([0, 0]); await mode('');
+    const said = await cast(gm, page, 'Manabolt', 3); console.log('SPELLROW', JSON.stringify(said.blind)); expect(said.blind ?? false, 'no pre-tick for a spell').toBe(false);
+  });
 
   test('a target sustaining a spell resists at Force + 2, added at the roll, and dodges at + 2 (SR3 p.178)', async ({ janitor, player2, player3 }) => {
     const gm = janitor.page, page = player2.page;

@@ -130,6 +130,7 @@ import { Barrier } from './data/barrier.mjs';
 import { NpcAmmo } from './data/npc-ammo.mjs';
 import { SR3ESenses } from './SR3ESenses.js';
 import { TokenSenses } from './data/token-senses.mjs';
+import { InTurn } from './data/in-turn.mjs';
 import { InvisibilityRules, IMPROVED_INVISIBLE, SILENCED, SILENCED_PHYSICAL } from './data/invisibility.mjs';
 
 Hooks.once('init', () => {
@@ -2920,10 +2921,16 @@ async function _syncInvisibility(caster) {
 
 // Auto-sync token status icons from system state, and auto-mark combatants defeated when down.
 // Runs only on the active GM's client to avoid every client racing to apply effects.
-Hooks.on('updateActor', async (actor, changes) => {
+// One change at a time: Foundry does not wait for an async hook, and two at once lost a status (data/in-turn.mjs).
+const _statusTurn = InTurn.queue();
+Hooks.on('updateActor', (actor, changes) => {
   if (!game.users.activeGM?.isSelf) return;
   const sys = changes.system;
   if (!sys) return;
+  return _statusTurn(() => _syncStatuses(actor, sys));
+});
+
+async function _syncStatuses(actor, sys) {
   const set = (id, active, overlay = false) => actor.toggleStatusEffect(id, { active, overlay });
 
   if ('astralMode' in sys) {
@@ -2972,7 +2979,7 @@ Hooks.on('updateActor', async (actor, changes) => {
       if (cbt.isDefeated !== down) await cbt.update({ defeated: down });
     }
   }
-});
+}
 
 
 // The GM takes the Stunned status off a token by hand (SR3 p.124-125) → the count ends with it, so the +2 stops.
