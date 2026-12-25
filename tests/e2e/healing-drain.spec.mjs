@@ -13,10 +13,10 @@ const ok = d => d.locator('button[data-action="confirm"], button[data-action="ca
 test.describe('healing spells and the gun in the other hand', () => {
   test.describe.configure({ timeout: 240_000 });
   let created = [];
-  test.beforeEach(async ({ janitor, player2, player3 }) => {
+  test.beforeEach(async ({ janitor, player2 }) => {
     const gm = janitor.page;
     for (const p of [gm, player2.page]) p.setDefaultTimeout(20_000);
-    await closeDialogs(player2.page, player3.page, gm); await clearChatAll(gm); await sweepTestActors(gm); created = [];
+    await closeDialogs(player2.page, gm); await clearChatAll(gm); await sweepTestActors(gm); created = [];
     await gm.evaluate(s => game.settings.set(s, 'gmApprovesTN', 'off'), SYSTEM);
     const attributes = { body: { base: 4 }, quickness: { base: 5 }, strength: { base: 3 }, charisma: { base: 4 }, intelligence: { base: 5 }, willpower: { base: 6 }, magic: { base: 6 } };
     const spell = (name, drain, target) => ({ name, type: 'spell', system: { category: 'Health', type: 'M', target, duration: 'Permanent', range: 'T', drain, force: 4 } });
@@ -24,16 +24,17 @@ test.describe('healing spells and the gun in the other hand', () => {
     for (const o of [
       { name: MAGE, ownerUserName: 'Player2', x: 1500, y: 1700, system: { attributes, magicType: 'Full Magician', magicTradition: 'Hermetic' }, items: [
         { name: 'Sorcery', type: 'skill', system: { rating: 6, linkedAttribute: 'willpower', category: 'Magical skills' } }, { name: 'Pistols', type: 'skill', system: { rating: 4, linkedAttribute: 'quickness', category: 'Combat skills' } },
-        { name: 'Aptitude', type: 'edgeflaw', system: { key: 'aptitude', points: 4, target: 'Sorcery' } }, spell('Heal', '(DL)', '10-Essence'), spell('Antidote', '(TOX DL)', '4'), gun('Test Gun A', 10), gun('Test Gun B', 0)] },
-      { name: HURT, ownerUserName: 'Player3', x: 1600, y: 1700, system: { attributes } }]) created.push((await createTestActor(gm, o)).id);
+        { name: 'Aptitude', type: 'edgeflaw', system: { key: 'aptitude', points: 4, target: 'Sorcery' } }, spell('Heal', '(DL)', '10-Essence'), spell('Antidote', '(TOX DL)', '4'), spell('Treat', '-1(DL)', '10-Essence'), spell('Nutrition', '+1(M)', '4'),
+        { name: 'Conjuring', type: 'skill', system: { rating: 5, linkedAttribute: 'willpower', category: 'Magical skills' } }, gun('Test Gun A', 10), gun('Test Gun B', 0)] },
+      { name: HURT, x: 1600, y: 1700, system: { attributes } }]) created.push((await createTestActor(gm, o)).id);
     await gm.evaluate(n => game.actors.getName(n).update({ 'system.wounds.physical.value': 3 }), HURT);
     await gm.evaluate(async n => { const a = game.actors.getName(n); await a.updateEmbeddedDocuments('Item', a.items.filter(i => i.type === 'firearm').map(i => ({ _id: i.id, 'system.ready': true, 'system.loadedRounds': i.name.endsWith('A') ? 10 : 0 }))); }, MAGE);
     await player2.page.waitForFunction(n => game.actors.getName(n)?.system.wounds.physical.value === 3, HURT);
   });
-  test.afterEach(async ({ janitor, player2, player3 }) => {
+  test.afterEach(async ({ janitor, player2 }) => {
     const gm = janitor.page;
     await gm.evaluate(s => game.settings.set(s, 'gmApprovesTN', 'always'), SYSTEM);
-    await closeDialogs(player2.page, player3.page, gm); await deleteActors(gm, created); await sweepTestActors(gm); await clearChatAll(gm);
+    await closeDialogs(player2.page, gm); await deleteActors(gm, created); await sweepTestActors(gm); await clearChatAll(gm);
   });
 
   /** Cast, answering every window; `level` picks the Drain Level. Returns what that picker offered and the Drain card's words. */
@@ -71,5 +72,29 @@ test.describe('healing spells and the gun in the other hand', () => {
     await gm.evaluate(n => game.actors.getName(n).items.getName('Test Gun B').update({ 'system.loadedRounds': 10 }), MAGE);
     await page.waitForFunction(n => game.actors.getName(n).items.getName('Test Gun B').system.loadedRounds === 10, MAGE);
     expect(await mode(), 'loaded: Fire both').toBe(1);
+  });
+
+  test('Treat takes half the time, "+1(M)" is Moderate; the Edges follow Conjuring and Incompetence', async ({ janitor, player2 }) => {
+    const page = player2.page, gm = janitor.page;
+    await page.evaluate(() => { window.__random = Math.random; Math.random = function () { return (new Error().stack ?? '').includes('_rollWave') ? 0.9 : window.__random.call(Math); }; });   // sixes: every spell takes effect
+    try {
+      const edge = (key, name, target) => gm.evaluate(async ({ n, key, name, target }) => { const i = game.actors.getName(n).items.find(x => x.type === 'edgeflaw'); await i.update({ name, 'system.key': key, 'system.target': target }); }, { n: MAGE, key, name, target });
+      await gm.evaluate(n => game.actors.getName(n).update({ 'system.wounds.physical.value': 1 }), HURT);
+      await page.waitForFunction(n => game.actors.getName(n).system.wounds.physical.value === 1, HURT);
+      await edge('incompetence', 'Incompetence', 'Sorcery'); await page.waitForFunction(n => game.actors.getName(n).items.getName('Incompetence'), MAGE);
+      const treat = await cast(page, 'Treat'); console.log('TREAT', treat.text.slice(0, 900), '|', treat.drain.slice(0, 130));
+      expect(treat.text).toMatch(/Incompetence \+1/); expect(treat.drain).toMatch(/Drain: L Stun/);
+      expect(treat.text).toMatch(/Permanent after 2 Combat Turns sustained \(L Drain, half the time for Treat/);
+      await clearChatAll(gm);
+      const food = await cast(page, 'Nutrition'); expect(food.offered, 'its own level, nothing to ask').toEqual([]);
+      expect(food.text).toMatch(/Permanent after 10 Combat Turns sustained \(M Drain\)/); expect(food.drain).toMatch(/Drain: M Stun/);
+
+      await closeDialogs(page); await clearChatAll(gm);
+      await edge('aptitude', 'Aptitude', 'Conjuring'); await page.waitForFunction(n => game.actors.getName(n).items.getName('Aptitude'), MAGE);
+      await fireAndForget(page, `await game.sr3e.SR3ESpiritSummoning.openSummonDialog(game.actors.getName('${MAGE}'), 'fire_elemental');`);
+      const card = page.locator(`${CHAT_LOG} .message`, { hasText: /Conjure .*Fire Elemental/ }).last();
+      await expect.poll(async () => { if (await card.count()) return true; const d = page.locator('.application.dialog, dialog[open]').last(); if (await d.count()) await ok(d).catch(() => {}); return false; }, { timeout: 30_000 }).toBe(true);
+      const conj = flat(await card.innerText()); console.log('CONJURE', conj.slice(0, 240)); expect(conj).toMatch(/Aptitude −1/);
+    } finally { await page.evaluate(() => { if (window.__random) Math.random = window.__random; delete window.__random; }).catch(() => {}); }
   });
 });

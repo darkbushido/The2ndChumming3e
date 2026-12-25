@@ -5598,9 +5598,10 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-24, `tests/e2e/healing-drain.spec.mjs`)* Heal on a patient with 3 boxes (Moderate): the Force window has a **Drain Level** picker set to "the patient's wound level"; the Drain card says M. Picking Deadly by hand makes it D (SR3 p.194).
 - [x] *(live 2026-12-24, same play)* Antidote: the picker has only L, M, S and D (the poison's Damage Level), and the Drain card uses it (SR3 p.193).
 - [x] *(live 2026-12-24, same play)* Aptitude in Sorcery: the cast card says "Aptitude −1" and the target number is one lower (SRComp p.18).
-- [ ] The same Edge in Conjuring on a summoning and a banishing; Incompetence on a cast (+1).
+- [x] *(live 2026-12-25, `tests/e2e/healing-drain.spec.mjs`)* The same Edge in Conjuring on a summoning; Incompetence in Sorcery on a cast (+1).
+- [ ] Aptitude in Conjuring on a banishing.
 - [x] *(live 2026-12-24, same play)* Two pistols in hand, the other one empty: the Fire Mode window has no *Fire both*. Load it: *Fire both* is back.
-- [ ] Treat on a Light wound: the card says it is permanent after 2 Combat Turns (half of 5, rounded down, SR3 p.194). A spell with "+1(M)" Drain, such as Nutrition: 10.
+- [x] *(live 2026-12-25, same play)* Treat on a Light wound: the card says it is permanent after 2 Combat Turns (half of 5, rounded down, SR3 p.194). A spell with "+1(M)" Drain, such as Nutrition: 10.
 
 ## 240. Hollow point rounds (CC p.38, 2026-12-24; **reload all clients**; the pack entries need `npm run packs:install` with Foundry closed)
 - [x] *(live 2026-12-24, `tests/e2e/hollow-point.spec.mjs`)* Load a pistol from a clip named "10-Rnd Clip (Hollow Point)": the reload window and the gun say Hollow Point, and the attack's Damage Code is 1 Power higher.
