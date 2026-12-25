@@ -63,4 +63,29 @@ test.describe('hollow point rounds', () => {
     const clad = await shoot(CLAD);
     expect(clad.text).toMatch(/Ballistic 5 \+ Impact 3 = 8/); expect(clad).toMatchObject({ tn: 2, carried: 10 });
   });
+
+  test("the compendium's clip dragged onto a sheet and loaded; an owned Regular one is corrected, its own notes kept", async ({ janitor, player2 }) => {
+    const page = player2.page, gm = janitor.page;
+    const pack = await gm.evaluate(async () => { const d = (await game.packs.get('The2ndChumming3e.sr3e-cc-ammunition').getDocuments()).filter(i => /hollow/i.test(i.name));
+      return { n: d.length, wrong: d.filter(i => i.system.ammoType !== 'hollowPoint' || !/hollowPoint\.svg$/.test(i.img)).map(i => i.name), missing: (await Promise.all([...new Set(d.map(i => i.img))].map(async u => ((await fetch('/' + u)).ok ? null : u)))).filter(Boolean) }; });
+    console.log('PACK', JSON.stringify(pack)); expect(pack).toEqual({ n: 25, wrong: [], missing: [] });
+
+    // Only the pack's clip on the sheet: dragged on by its player.
+    await gm.evaluate(n => { const a = game.actors.getName(n); return a.deleteEmbeddedDocuments('Item', a.items.filter(i => i.type === 'ammunition').map(i => i.id)); }, GUN);
+    await page.waitForFunction(n => !game.actors.getName(n).items.some(i => i.type === 'ammunition'), GUN);
+    await page.evaluate(async n => { const p = game.packs.get('The2ndChumming3e.sr3e-cc-ammunition'), e = p.index.find(x => x.name === '10-Rnd Clip (Hollow Point)'), a = game.actors.getName(n);
+      await a.sheet.render({ force: true }); const dt = new DataTransfer(); dt.setData('text/plain', JSON.stringify({ type: 'Item', uuid: `Compendium.${p.collection}.Item.${e._id}` }));
+      a.sheet.element.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt })); }, GUN);
+    await expect.poll(() => page.evaluate(n => game.actors.getName(n).items.filter(i => i.type === 'ammunition').map(i => [i.name, i.system.ammoType]), GUN), { timeout: 15_000 }).toEqual([['10-Rnd Clip (Hollow Point)', 'hollowPoint']]);
+    await fireAndForget(page, `await game.actors.getName('${GUN}').items.getName('Test Pistol').reload();`);
+    const reload = page.locator('.application.dialog, dialog[open]').filter({ has: page.locator('#reload-select') }).last(); await reload.waitFor();
+    console.log('RELOAD', flat(await reload.innerText()).slice(0, 200));
+    await reload.locator('button').filter({ hasText: /reload/i }).last().evaluate(e => e.click());
+    await page.waitForFunction(n => { const s = game.actors.getName(n).items.getName('Test Pistol').system; return s.loadedRounds === 10 && s.loadedAmmoType === 'hollowPoint'; }, GUN);
+
+    // One owned from before the type existed.
+    await gm.evaluate(n => game.actors.getName(n).createEmbeddedDocuments('Item', [{ name: '12-Rnd Clip (Hollow Point)', type: 'ammunition', system: { ammoType: 'regular', loadMechanism: 'c', reloads: 1, roundsPerReload: 12, notes: '<p>From the Stuffer Shack job.</p>' } }]), GUN);
+    await gm.evaluate(() => game.sr3e.SR3EMigrations.force());
+    await expect.poll(() => page.evaluate(n => { const s = game.actors.getName(n).items.getName('12-Rnd Clip (Hollow Point)').system; return [s.ammoType, s.notes]; }, GUN), { timeout: 15_000 }).toEqual(['hollowPoint', '<p>From the Stuffer Shack job.</p>']);
+  });
 });

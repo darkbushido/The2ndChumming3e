@@ -5607,5 +5607,5 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-24, `tests/e2e/hollow-point.spec.mjs`)* Load a pistol from a clip named "10-Rnd Clip (Hollow Point)": the reload window and the gun say Hollow Point, and the attack's Damage Code is 1 Power higher.
 - [x] *(live 2026-12-24, `tests/e2e/hollow-point.spec.mjs`; the resistance roll carries the Power, Knockdown not played)* An unarmoured target's soak card: 2 more Power (3 in all), the note says why, and Roll to Resist and any Knockdown use that Power.
 - [x] *(live 2026-12-24, `tests/e2e/hollow-point.spec.mjs`)* A target in armour 5/3: the armour reads 8 either way, the target number is Power − 8.
-- [ ] After the update, a hollow point clip owned before it says Hollow Point on the sheet; its own notes are kept.
-- [ ] The compendium's hollow point clips have orange tips and arrive as Hollow Point.
+- [x] *(live 2026-12-25, `tests/e2e/hollow-point.spec.mjs`)* After the update, a hollow point clip owned before it says Hollow Point on the sheet; its own notes are kept.
+- [x] *(live 2026-12-25, `tests/e2e/hollow-point.spec.mjs`)* The compendium's hollow point clips have orange tips and arrive as Hollow Point.
