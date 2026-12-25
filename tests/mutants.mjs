@@ -12164,5 +12164,10 @@ MUTANTS.push(
     was: 'the raised Power shown on the soak card has to be the one the resistance roll carries',
     source: { file: 'scripts/documents/SR3EActor.js', to: 'const { resistAttr, stagedPower, ballistic', from: 'const { stagedPower } = payload; const { resistAttr, ballistic' },
   },
+  {
+    id: 'edge-notes-lost-without-armour', suite: 'edges-flaws',
+    was: 'a drug or dump shock card counted Resistance to Toxins or Spike Resistance but no longer said so, nor Natural Immunity (found live 2026-12-25)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'adeptArmorNotes.splice(0, Infinity, ...efNotes);', from: 'adeptArmorNotes.length = 0;' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

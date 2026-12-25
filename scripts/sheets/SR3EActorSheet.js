@@ -4196,7 +4196,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     if (rollOptions) {
       const selectedAttr = rollOptions.selectedAttr ?? attr;
       const label = selectedAttr.charAt(0).toUpperCase() + selectedAttr.slice(1)
-        + (rollOptions.toxinDice ? ` — resisting disease or toxin (+${rollOptions.toxinDice})` : '')
+        + game.sr3e.SR3EActor.toxinRollNote(rollOptions.toxinDice)
         + (rollOptions.painResistanceTN ? ` — resisting pain (Pain Resistance −${rollOptions.painResistanceTN} TN)` : '');
       await actor.rollPool(rollOptions.pool ?? val, rollOptions.tn, label, rollOptions);
     }
@@ -6033,7 +6033,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       ? (attrName ? `${typed} (${attrName})` : typed)
       : (attrName || 'Success Test');
     await actor.rollPool(r.pool, r.tn, label
-      + (r.toxinDice ? ` — resisting disease or toxin (+${r.toxinDice})` : ''), r);
+      + game.sr3e.SR3EActor.toxinRollNote(r.toxinDice), r);
   }
 
   static async _onRollContested(ev, _target) {

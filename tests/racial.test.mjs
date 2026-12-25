@@ -208,6 +208,10 @@ export async function run(t) {
   t.is('nothing to offer a human: empty label, so no checkbox is rendered',
     SR3EActor.toxinResistanceOffer(derive('human', 4).d.situationalBonuses).label, '');
 
+  t.is('the roll card: a plus', SR3EActor.toxinRollNote(3), ' — resisting disease or toxin (+3)');
+  t.is('Weak Immune System: a minus, not "+-1"', SR3EActor.toxinRollNote(-1), ' — resisting disease or toxin (−1)');
+  t.is('no dice, no words', SR3EActor.toxinRollNote(0), '');
+
   /* The config table must never be mutated through a derivation's copy. */
   const firstCopy = SR3EActor.racialSituational('dwarf')[0];
   if (firstCopy) firstCopy.dice = 99;

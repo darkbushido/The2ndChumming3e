@@ -9184,8 +9184,14 @@ _prepareCharacter(sys, attr) {
     const b = SR3EActor.situationalBonus(bonuses, 'toxin');
     return {
       dice:  b.dice,
-      label: b.dice ? `Resisting disease or toxin: ${b.dice > 0 ? '+' : ''}${b.dice} (${b.labels.join(' + ')})` : '',
+      label: b.dice ? `Resisting disease or toxin: ${b.dice > 0 ? '+' : '−'}${Math.abs(b.dice)} (${b.labels.join(' + ')})` : '',
     };
+  }
+
+  /** The roll card's words for those dice: " — resisting disease or toxin (+2)", with a real minus for Weak Immune System; '' at 0. */
+  static toxinRollNote(dice) {
+    const n = Math.trunc(Number(dice) || 0);
+    return n ? ` — resisting disease or toxin (${n > 0 ? '+' : '−'}${Math.abs(n)})` : '';
   }
 
   /**
@@ -11177,7 +11183,7 @@ _prepareCharacter(sys, attr) {
     if (payload.noArmor) {
       ballistic = 0;
       impact    = 0;
-      adeptArmorNotes.length = 0;
+      adeptArmorNotes.splice(0, Infinity, ...efNotes);   // the armour's notes go; what an Edge or Flaw did to the dice stays said
       ammoNote  = payload.noArmorNote ?? 'No armour applies — this is not an attack';
     }
 

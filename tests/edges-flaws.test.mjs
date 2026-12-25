@@ -149,6 +149,7 @@ export async function run(t) {
   t.ok('Low Pain Tolerance bumps each track', /bumpWoundMod\(m, edgeFlaw\)/.test(actor));
   t.ok('the Combat Pool is halved for a Paraplegic', /gyro: gyroWorn \|\| paraHalf/.test(actor));
   t.ok('Toughness, toxins and Willpower go into the soak pool', /if \(efs && resistAttr === 'body' && efs\.soakDice\)/.test(actor) && /efs\.toxinDice/.test(actor) && /willpowerWith\(baseResist, efs\)/.test(actor));
+  t.ok('…and a test no armour resists (a drug, a dump shock) still says which Edge moved the dice', /adeptArmorNotes\.splice\(0, Infinity, \.\.\.efNotes\)/.test(actor) && !/adeptArmorNotes\.length = 0/.test(actor));
   t.ok('a drug resist card says it is a toxin', /resistKind: 'toxin'/.test(read('scripts/SR3EDrugs.js')));
   t.ok('Will to Live reaches both death checks', /deathThreshold\(body, sys\.derived\?\.edgeFlaw\)/.test(read('scripts/sheets/SR3EActorSheet.js')) && /deathThreshold\(body, actor\.system\.derived\?\.edgeFlaw\)/.test(sr3e));
   t.ok('Quick Healer is applied to both Healing Tests', (read('scripts/SR3EHealing.js').match(/H\.quickHealer\(patient/g) ?? []).length === 2);
