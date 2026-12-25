@@ -116,4 +116,30 @@ test.describe('Knockdown push-back (TODO 313)', () => {
     expect(after.rotation, 'facing is never changed').toBe(before.rotation);
     await p2.evaluate(() => canvas.hud.token.close()).catch(() => {});
   });
+
+  test('a wall stops the step: against it nothing moves, by the card and the HUD; a stranger is refused (SR3 p.124)', async ({ player2, player3, janitor }) => {
+    const gm = janitor.page, p2 = player2.page, p3 = player3.page, id = target.tokenId;
+    for (const p of [p2, p3]) await p.evaluate(() => { window.__w = []; const o = ui.notifications.warn; ui.notifications.warn = function (m, ...r) { window.__w.push(m); return o.call(this, m, ...r); }; });
+    const said = p => p.evaluate(() => window.__w.splice(0).join(' | '));
+    const { x, y } = await tokenState(gm, id), walls = [];
+    const wall = async c => { const w = await gm.evaluate(async c => (await game.scenes.active.createEmbeddedDocuments('Wall', [{ c }]))[0].id, c); walls.push(w); for (const p of [p2, p3]) await p.waitForFunction(w => !!game.scenes.active.walls.get(w), w); };
+    const clear = () => gm.evaluate(ids => game.scenes.active.deleteEmbeddedDocuments('Wall', ids.filter(i => game.scenes.active.walls.has(i))), walls);
+    try {
+      await wall([x + 100, y - 200, x + 100, y + 300]); await wall([x - 200, y, x + 300, y]);   // hard against its east and north sides
+      const mid = await postResult(gm, { staggered: true }), sel = `#chat .message[data-message-id="${mid}"] .sr-pushback-btn`; await p2.locator(sel).last().waitFor({ state: 'attached' });
+      await domClick(p2, sel); await nudgeDialog(p2).waitFor(); await nudgeDialog(p2).getByRole('button', { name: /^Move$/ }).click();
+      await expect.poll(() => said(p2)).toMatch(/is against a wall — not moved/); expect(await tokenState(gm, id)).toEqual({ x, y, rotation: 45 });
+      await expect(p2.locator(sel).last(), 'not moved: the button is not spent').toBeEnabled();
+
+      await p2.evaluate(t => { const tok = canvas.tokens.get(t); tok.control({ releaseOthers: true }); return canvas.hud.token.bind(tok); }, id); await p2.waitForFunction(() => !!document.querySelector('#token-hud .sr3e-nudge-hud'));
+      const step = async (dir, d) => { await domClick(p2, '#token-hud .sr3e-nudge-hud'); await nudgeDialog(p2).waitFor(); await nudgeDialog(p2).locator('#nudge-dir').selectOption(dir); await nudgeDialog(p2).locator('#nudge-dist').fill(String(d)); await nudgeDialog(p2).getByRole('button', { name: /^Move$/ }).click(); };
+      await step('N', 1); await expect.poll(() => said(p2)).toMatch(/against a wall — not moved/); expect(await tokenState(gm, id)).toEqual({ x, y, rotation: 45 });
+      await wall([x - 200, y + 200, x + 300, y + 200]); await step('S', 3); await expect.poll(() => said(p2)).toMatch(/stops at a wall/); await expect.poll(() => tokenState(gm, id)).toEqual({ x, y: y + 100, rotation: 45 });
+      await p2.evaluate(() => canvas.hud.token.close()).catch(() => {});
+
+      // Someone who does not own it: the GM's client refuses to move it for them, wall or no wall.
+      const refused = await p3.evaluate(async t => { const { SR3ETokenNudge } = await import('/systems/The2ndChumming3e/scripts/SR3ETokenNudge.js'); return SR3ETokenNudge.move(game.scenes.active.tokens.get(t), { x: 0, y: -1 }, 0.5).then(() => '', e => e.message); }, id);
+      expect(refused).toMatch(/requester does not own that token/); expect(await tokenState(gm, id)).toEqual({ x, y: y + 100, rotation: 45 });
+    } finally { await clear(); await gm.evaluate(() => ChatMessage.deleteDocuments(game.messages.filter(m => /against a wall/.test(m.content)).map(m => m.id))); }
+  });
 });

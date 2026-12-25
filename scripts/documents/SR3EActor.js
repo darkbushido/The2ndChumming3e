@@ -1746,7 +1746,8 @@ export class SR3EActor extends Actor {
   /*  Matrix combat — IC/Agent initiates cybercombat against a decker   */
   /* ------------------------------------------------------------------ */
 
-  async rollICAttack() {
+  /** `bio`: open on the Biofeedback attack (the host run card's own button for it). */
+  async rollICAttack({ bio = false } = {}) {
     const targets = SR3EActor._getMatrixCombatTargets(this.id);
     if (!targets.length) {
       const hostId = this.system.activeHostId ?? '';
@@ -1789,7 +1790,7 @@ export class SR3EActor extends Actor {
           ${bioCode ? `<label style="display:block;margin-top:8px">Attack (MDF p.26):
             <select id="ic-attack-kind" style="width:100%;margin-top:4px">
               <option value="overload">Attack — ${atk.damageCode} Overload (Matrix Condition Monitor)</option>
-              <option value="bio">Attack: ${bioName} — ${bioCode} Biofeedback (the user's own track)</option>
+              <option value="bio"${bio ? ' selected' : ''}>Attack: ${bioName} — ${bioCode} Biofeedback (the user's own track)</option>
             </select></label>` : ''}
         </div>`,
       buttons: [

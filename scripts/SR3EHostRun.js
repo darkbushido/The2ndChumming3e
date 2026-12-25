@@ -158,7 +158,7 @@ export class SR3EHostRun {
     }
     if (kind === 'hack') return actor.rollHackingAction();
     if (kind === 'cybercombat') return actor.rollCybercombat();
-    if (kind === 'attack' || kind === 'attack-bio') return actor.rollICAttack();
+    if (kind === 'attack' || kind === 'attack-bio') return actor.rollICAttack({ bio: kind === 'attack-bio' });
     if (kind === 'move') return SR3EHostRun.move(actor, host, arg);
     if (kind === 'ability') return SR3EHostRun.postAbility(actor, Number(arg));
     if (kind === 'logon' || kind === 'logoff') return SR3EHostRun.rollTest(actor, host, kind);

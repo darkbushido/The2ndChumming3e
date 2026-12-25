@@ -7097,6 +7097,11 @@ export const MUTANTS = [
     impl:   (which, successes) => ((Number(successes) || 0) >= 1 ? (which === 'logon' ? 'enter' : 'leave') : 'retry'),
   },
   {
+    id: 'host-run-killjoy-opens-on-overload', suite: 'host-run-wiring',
+    was: "the IC card's Attack: Killjoy button opened the dialog on the ordinary Overload attack (found live 2026-12-25)",
+    source: { file: 'scripts/SR3EHostRun.js', to: "rollICAttack({ bio: kind === 'attack-bio' })", from: 'rollICAttack()' },
+  },
+  {
     id:     'open-steps-sheaf-each-button',
     suite:  'host-run-wiring',
     ...OPENSTEPS_M, method: 'isDone',

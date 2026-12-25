@@ -1274,15 +1274,15 @@ setting changed and a full restart).
 
 **Ten-row sheaf (Defragged · MDF p.23-24)**
 - [ ] A host with no sheaf → Security Sheaf tab → *Add Default Security Sheaf (9 steps + Convergence)* → ten rows; the tenth reads **C**, has a gold edge and the Convergence text (dumped + Dumpshock, Overwatch Division, security team).
-- [ ] 🎲 Generate Host (Defragged) → its sheaf already has the ten rows.
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; the generator called, not its window)* 🎲 Generate Host (Defragged) → its sheaf already has the ten rows.
 - [ ] An existing host with nine rows (or an untouched *TS 10*) → after a reload (migration 0.9.0) → the tenth row is Convergence; a host whose tenth row you had typed in keeps your text; a second reload changes nothing.
-- [ ] Fill the host's Overwatch to 10 (failed Hacking tests, or the 💥 crashed button ten times) → a GM-only whispered Convergence card lists the three options, then a public **Convergence Dumpshock** card for the decker.
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; from nine, by one failed test)* Fill the host's Overwatch to 10 (failed Hacking tests, or the 💥 crashed button ten times) → a GM-only whispered Convergence card lists the three options, then a public **Convergence Dumpshock** card for the decker.
 
 **Dumpshock (MDF p.26-27)**
-- [ ] A decker in **VR-Hot**, linked to a host of System Rating 7 → fill their cyberdeck's Matrix Condition Monitor to 10 → one card, *Persona crashed — Dumpshock*: **7S Physical**, a Resist (Willpower) button, and the "+2 to all target numbers for 10 minutes" line. Resist rolls; no damage is applied by itself.
-- [ ] Same in **VR-Cold** → **Stun**. In **Tortoise** or **AR** → the card says the user is immune and offers no roll (the +2 line remains).
-- [ ] Untick a box and tick it again to 10 → a new crash card; clicking a box that is already full, or saving with the monitor at 10, posts nothing.
-- [ ] A decker with no host linked → Power reads 6 and the card says so.
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* A decker in **VR-Hot**, linked to a host of System Rating 7 → fill their cyberdeck's Matrix Condition Monitor to 10 → one card, *Persona crashed — Dumpshock*: **7S Physical**, a Resist (Willpower) button, and the "+2 to all target numbers for 10 minutes" line. Resist rolls; no damage is applied by itself.
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* Same in **VR-Cold** → **Stun**. In **Tortoise** or **AR** → the card says the user is immune and offers no roll (the +2 line remains).
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; the monitor set, not clicked)* Untick a box and tick it again to 10 → a new crash card; clicking a box that is already full, or saving with the monitor at 10, posts nothing.
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* A decker with no host linked → Power reads 6 and the card says so.
 - [ ] The manual ⚡ Dumpshock button on a Tortoise decker → immune, not Stun (this was wrong before).
 - [ ] **Orthodox world:** fill a decker's Matrix Condition Monitor to 10 by hand → one Orthodox dump shock card (Stun, Power = the host's Security Value, level by code). Assign IC damage that fills it → still exactly **one** crash card (the IC handler's own).
 
@@ -4210,36 +4210,36 @@ weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (ne
       `system.damage.value` as before (L adds 1, M 3, S 6, D 10); ⚠ DESTROYED at 10.
 - [ ] The visible-threat badge (TODO 321) is where it was.
 ## 101. 💻 IC damage from the stat blocks (TODO 292, branch `claude/defragged-host-run-f1c54a` — MDF pp.40-44, p.26; Defragged world; FULL restart: a data-model field)
-- [ ] Open a Killer, a Ripper and a Sparky from **sr3e-mdf-ic**: Damage Code reads 6S / 6L / 6L; the new **Biofeedback** field reads — / 6L / 6S; the notes' first line is the stat block (utilities, specials, page).
+- [ ] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; the pack's data, not the open sheets)* Open a Killer, a Ripper and a Sparky from **sr3e-mdf-ic**: Damage Code reads 6S / 6L / 6L; the new **Biofeedback** field reads — / 6L / 6S; the notes' first line is the stat block (utilities, specials, page).
 - [ ] An IC copied into the world before 0.10.0 still holding "6S Stun" (Blaster) shows **6L** after the migration; one a GM edited (e.g. 7S) is untouched.
-- [ ] A deployed Blaster attacks a VR-Cold decker: the dialog says **6L Overload**, has no attack choice; the result card stages to "… **Overload**" (not Stun/Physical) and offers the MPCP resist as before.
-- [ ] A deployed Sparky attacks: the dialog offers **Attack — 6L Overload** or **Attack: Killjoy — 6S Biofeedback**. Pick Killjoy and win:
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; a VR-Hot decker)* A deployed Blaster attacks a VR-Cold decker: the dialog says **6L Overload**, has no attack choice; the result card stages to "… **Overload**" (not Stun/Physical) and offers the MPCP resist as before.
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* A deployed Sparky attacks: the dialog offers **Attack — 6L Overload** or **Attack: Killjoy — 6S Biofeedback**. Pick Killjoy and win:
   VR-Hot target → "… Physical Biofeedback" and **🛡 Resist Biofeedback (Willpower)**, no armour; VR-Cold → Stun Biofeedback; AR → "immune to Biofeedback (MDF p.27)", no button.
 
 ## 102. 💻 The Defragged host run (TODO 120, branch `claude/defragged-host-run-f1c54a` — MDF p.8, pp.15-17, p.23-24, p.26-27; Defragged world)
 Setup: 🎲 Test Scenario (a host, IC in Trigger Steps, a VR-Hot decker logged on); a second decker in **AR** logged on to the same host;
 deploy one IC from the host sheet. Reload the active GM's tab first.
-- [ ] Host sheet header (GM): **▶ Start host run**. Both deckers and the deployed IC join the combat (one is created if none) and roll
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* Host sheet header (GM): **▶ Start host run**. Both deckers and the deployed IC join the combat (one is created if none) and roll
   Initiative; a "💻 Host run" card names who joined; the header now shows **HOST RUN ■ End run**. A player never sees the buttons.
-- [ ] Begin combat. On the VR-Hot decker's turn a **run card** appears for that player and the GM only: their node, Hacking Pool
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* Begin combat. On the VR-Hot decker's turn a **run card** appears for that player and the GM only: their node, Hacking Pool
   (available / total), user mode, and buttons — the node's prompts, ⌨ Hacking action, ⚔ Cybercombat, ➜ Move to … (one per
   adjacent node), ⏏ Terminate Session. Hovering a button shows its test. The AR decker gets the same card on their own turn.
-- [ ] As the player: ▶ a prompt → the existing node-prompt dialog; ⌨ → the Hacking action dialog; ⚔ → the cybercombat dialog. Once one action
+- [ ] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; hacking and cybercombat opened, both warnings; not a node prompt nor the greyed buttons)* As the player: ▶ a prompt → the existing node-prompt dialog; ⌨ → the Hacking action dialog; ⚔ → the cybercombat dialog. Once one action
   is taken (a Move, or a roll confirmed), a second button the same pass warns "already took its Matrix action" and still works; clicking the AR decker's card on the VR-Hot decker's
   turn warns "not this icon's turn". The other player's card buttons are greyed ("Not your icon").
-- [ ] ➜ Move to an unmarked node: the node changes on the Matrix tab, a "moves to" card shows ⚠ no mark (Access Node, MDF p.16).
+- [ ] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; not a blocked pathway)* ➜ Move to an unmarked node: the node changes on the Matrix tab, a "moves to" card shows ⚠ no mark (Access Node, MDF p.16).
   Block a pathway on the host sheet: its Move button shows ⚠ blocked, and still moves.
-- [ ] ⏏ Terminate Session: Computer vs 4 rolls; success → **⏏ Leave** button; clicking it clears the host on the Matrix tab and drops the
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* ⏏ Terminate Session: Computer vs 4 rolls; success → **⏏ Leave** button; clicking it clears the host on the Matrix tab and drops the
   decker from Active Users. Tick Link-Locked first (the decker's Matrix tab, or 🔒 beside them in the host's Active Users) → Willpower vs 10. A failure offers **⚡ Dumpshock** → the existing Dumpshock card.
-- [ ] Set a decker's mode with no host (in the Matrix, nowhere): on their turn the card offers only **🔌 Logon to System**
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* Set a decker's mode with no host (in the Matrix, nowhere): on their turn the card offers only **🔌 Logon to System**
   (Computer vs System Rating); success → **🔌 Enter** puts them on the host at the I/O node and in Active Users.
-- [ ] The IC's turn: a GM-only run card — ⚔ Attack (Sparky: also ⚔ Attack: Killjoy), its special ability (Looper: ✦ Instance, with
+- [ ] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; Killjoy opens on Killjoy; not Looper's ✦)* The IC's turn: a GM-only run card — ⚔ Attack (Sparky: also ⚔ Attack: Killjoy), its special ability (Looper: ✦ Instance, with
   its test), ➜ Move. The plain "IC acts" card does NOT also appear. ✦ posts the ability for the GM; ⚔ opens the IC attack dialog.
-- [ ] Fail a Hacking test: Overwatch +1 as before; the **Security Sheaf** card shows "Initiative offset for the triggered IC" prefilled
+- [ ] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; the −5 typed and applied in the first phase; not a later phase nor the ⏳ count)* Fail a Hacking test: Overwatch +1 as before; the **Security Sheaf** card shows "Initiative offset for the triggered IC" prefilled
   with −10 × phases past (0 in pass 1); change it to −5 and 📢 Public → the IC join with rolled Initiative − 5, no extra dialog.
   The ⏳ panel lists the Sheaf card as one GM step until any of its three buttons is clicked, then none.
 - [ ] Host sheet Overview → Memory: "Stocked IC: n, X Mp of Y Mp"; untick Mainframe Support with a Gray IC stocked → the Gray/Black ⚠ line.
-- [ ] **■ End run**: the header goes back to ▶; the next turns post no run cards; nobody left the combat or logged off.
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* **■ End run**: the header goes back to ▶; the next turns post no run cards; nobody left the combat or logged off.
 - [ ] Orthodox world: ▶ Start host run warns "Matrix Defragged only" (the Orthodox host sheet has no button).
 
 ## 103. ☠ Orthodox Black IC (TODO 128, SR3 p.230; Orthodox world)
@@ -4249,17 +4249,17 @@ deploy one IC from the host sheet. Reload the active GM's tab first.
   Matrix CM assign for the icon. Non-lethal → Willpower and Stun (Mental).
 
 ## 104. 🗺 The visual host map, Defragged phase (TODO 307, branch `claude/defragged-host-run-f1c54a`; Defragged world)
-- [ ] Host sheet header (GM): **🗺 Map** opens one window per host (clicking again focuses it): the host's nodes on the same layout as the
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; the ten boxes' colours not looked at)* Host sheet header (GM): **🗺 Map** opens one window per host (clicking again focuses it): the host's nodes on the same layout as the
   sheet's map, pathways (a blocked one dashed red), "Name · Sys/Sec" in the tier colour, the alert state, and "Overwatch n/10" with ten
   boxes (green → amber → red, the tenth gold-edged: Convergence).
-- [ ] Deployed IC sit as red diamonds beside their node (two on one node don't overlap); stocked IC appear only in the IC list as
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`; not a stocked one)* Deployed IC sit as red diamonds beside their node (two on one node don't overlap); stocked IC appear only in the IC list as
   "stocked"; a logged-on decker is a blue dot with name and mode on hover and in the list. A deployed IC with no node is named under
   "⚠ Not on a node".
-- [ ] Live: with the map open, Move a decker (host run), deploy an IC, fail a hack (+1 Overwatch), log a decker off — each redraws
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* Live: with the map open, Move a decker (host run), deploy an IC, fail a hack (+1 Overwatch), log a decker off — each redraws
   the map without reopening it.
-- [ ] Click an IC (diamond or list name) → its sheet opens. GM: ⚔ beside a deployed IC → that IC's own attack dialog; nothing rolls
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* Click an IC (diamond or list name) → its sheet opens. GM: ⚔ beside a deployed IC → that IC's own attack dialog; nothing rolls
   until it is confirmed. The map itself never posts a chat card or changes a document.
-- [ ] **📢 Show map** posts a card; a player (Player2) clicks 🗺 Open the host map and sees the same map (no ⚔ buttons).
+- [x] *(live 2026-12-25, `tests/e2e/host-run.spec.mjs`)* **📢 Show map** posts a card; a player (Player2) clicks 🗺 Open the host map and sees the same map (no ⚔ buttons).
 
 ## 105. 👁 Senses that don't hide the map (TODO 325)
 
@@ -5357,11 +5357,11 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 *Live 2026-12-22 (mcp-api, driven from the console): driven through SR3ETokenNudge.move on a temporary scene; also not moved when against the wall. The dialog, the player route and the Token HUD are still to do.*
 
 - [x] Draw a normal wall one square east of the target. Knockdown result "driven back" on that target → **↩ Move back 1 m** with the attacker west of it: with a 1 m grid square and 1 m asked, the token moves up to the wall and no further; a 3 m ask with the wall one square away leaves it one square short and the warning says **stops at a wall**.
-- [ ] A wall directly against the token (the push would cross it at once): nothing moves, the warning says the token **is against a wall — not moved**. (The book's +2 to target numbers while it cannot step back is the GM's call; nothing is applied.)
+- [x] *(live 2026-12-25, `tests/e2e/knockdown-pushback.spec.mjs`)* A wall directly against the token (the push would cross it at once): nothing moves, the warning says the token **is against a wall — not moved**. (The book's +2 to target numbers while it cannot step back is the GM's call; nothing is applied.)
 - [x] Open the door in that wall (a door set to *open*): the push goes through. Close it: blocked. A wall that blocks only sight/sound (movement *None*) does not stop it.
 - [x] A wall BEHIND the token (away from the push) never blocks it.
-- [ ] As **Player2** on a token they own, and as a player routed through the GM client (`sr3e.token.nudge`): the same stop. The token's rotation is unchanged in every case.
-- [ ] The Token HUD **Step 1 m** stops at a wall the same way.
+- [x] *(live 2026-12-25, `tests/e2e/knockdown-pushback.spec.mjs`; the owner's own client moves it; someone who does not own it is refused)* As **Player2** on a token they own, and as a player routed through the GM client (`sr3e.token.nudge`): the same stop. The token's rotation is unchanged in every case.
+- [x] *(live 2026-12-25, `tests/e2e/knockdown-pushback.spec.mjs`)* The Token HUD **Step 1 m** stops at a wall the same way.
 
 ## 211. 🦾 How full a cyberlimb is, on its row (TODO 256 — M&M pp.36-37, SR3 p.299; JS only, **reload all clients**; a character with a Cyber Hand, an Obvious Cyberarm and Eyes, Cyber Replacement, plus a Smartlink (Cyberlimb) and a Foot Anchor loose)
 *Live 2026-12-22 (mcp-api, driven from the console): installed through SR3EItemMods.install rather than a mouse drag, and a Cyberarm Gyromount (4 ECU) stood in for the Foot Anchor.*

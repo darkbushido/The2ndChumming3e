@@ -71,7 +71,7 @@ export async function run(t) {
   const mig = read('scripts/SR3EMigrations.js');
   t.ok('a migration runs IcDamage.fixActor', mig.includes('IcDamage.fixActor(actor)'));
   const actor = read('scripts/documents/SR3EActor.js');
-  const atk = actor.slice(actor.indexOf('async rollICAttack()'), actor.indexOf('async rollICAttack()') + 6000);
+  const atk = actor.slice(actor.indexOf('async rollICAttack('), actor.indexOf('async rollICAttack(') + 6000);
   t.ok('the IC attack dialog offers the Biofeedback attack', atk.includes('ic-attack-kind') && atk.includes('atkBiofeedback'));
   t.ok('a Biofeedback hit offers a Willpower soak, no armour', /_biofeedbackSoakHtml[\s\S]{0,1600}resistAttr:\s+'willpower'[\s\S]{0,80}noArmor:\s+true/.test(actor));
   t.ok('a plain cybercombat hit is labelled Overload, not Stun/Physical', actor.includes(": 'Overload';"));

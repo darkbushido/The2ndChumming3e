@@ -1,9 +1,9 @@
 /** The host run's Foundry wiring (TODO 120) — source-level: the sheet, cards and hooks can't be imported without Foundry. */
-import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 import { OpenSteps, STEP_BUTTONS } from '../scripts/data/open-steps.mjs';
 
 export const name = 'host-run-wiring';
-const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
+const read = readSource;
 
 export async function run(t) {
   const hr = read('scripts/SR3EHostRun.js');
@@ -14,6 +14,9 @@ export async function run(t) {
   // Registered, reachable.
   t.ok('SR3EHostRun is on game.sr3e', /game\.sr3e\.SR3EHostRun = SR3EHostRun;/.test(sr));
   t.ok('the Logon / Terminate Session follow-up is registered', /hostRunTest:\s+\['SR3EHostRun', 'testRolled'\]/.test(actor));
+
+  // Found live 2026-12-25: the IC card's "Attack: Killjoy" opened on the ordinary attack.
+  t.ok('the Biofeedback button opens the dialog on the Biofeedback attack', hr.includes("rollICAttack({ bio: kind === 'attack-bio' })") && actor.includes(`<option value="bio"\${bio ? ' selected' : ''}>`));
 
   // Defragged only; the GM starts and ends it.
   t.ok('start refuses nothing but warns under Orthodox', /isDefragged\(\)[\s\S]{0,40}ui\.notifications\.warn\('The host run is Matrix Defragged only/.test(hr));
@@ -37,7 +40,7 @@ export async function run(t) {
   t.ok('a decker\'s action rolls → exactly one user (_isDecider); IC → GM', runBlock.includes('_isDecider(p)') && runBlock.includes('game.user.isGM'));
 
   // Offer, never apply: actions start the existing flows; Move and outcomes are clicks.
-  t.ok('actions reuse the existing rolls', ['rollNodePrompt(', 'rollHackingAction()', 'rollCybercombat()', 'rollICAttack()'].every(f => hr.includes(f)));
+  t.ok('actions reuse the existing rolls', ['rollNodePrompt(', 'rollHackingAction()', 'rollCybercombat()', 'rollICAttack({ bio'].every(f => hr.includes(f)));
   t.ok('every run action charges the Complex Matrix action', (hr.match(/charge\(actor, 'matrixAction'/g) ?? []).length >= 2);
   t.ok('a failed log off OFFERS Dumpshock (posts the card, applies nothing)', /'dumpshock'[\s\S]{0,200}_postDefraggedDumpshock/.test(hr));
   t.ok('the roll never writes the host — only the clicked outcome does', !/static async testRolled[\s\S]*?update\(/.test(hr.slice(hr.indexOf('static async testRolled'), hr.indexOf('static async after'))));

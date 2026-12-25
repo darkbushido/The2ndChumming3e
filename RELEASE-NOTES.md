@@ -85,6 +85,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Sparky's Killjoy and Ripper's Nosebleed buttons open on that attack.** On a host run the dialog opened on the ordinary attack.
 - **Dual nature and astral sight no longer black out the map.** The astral view sees at unlimited range, and the token's own sight comes back when it leaves astral (sonar too).
 - **Spell durations in plain words** on the cast card and the spell sheet: a Permanent spell must be held 5/10/15/20 turns by Drain Level (SR3 p.178), or it fades — a Heal dropped early heals nothing (SR3 pp.193-194).
 - **Combat Pool dice left** are a bold badge in every roll dialog.
