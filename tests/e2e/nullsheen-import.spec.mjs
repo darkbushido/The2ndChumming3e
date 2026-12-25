@@ -91,6 +91,29 @@ test.describe('nullsheen import', () => {
     expect(got).toEqual({ carried: ['17.75 kg'], knife: ['projectile', 4], kits: 3, smoke: 3 });   // 15 + 1 + 1 + .75
   });
 
+  test('each Edge and Flaw a row at its cost, an unknown one kept and said; exported from the header and back the same (SRComp p.16)', async ({ janitor, player2 }) => {
+    test.slow();
+    const gm = janitor.page;
+    const { id, notes } = await runImport(gm, { ...EXPORT, edges: base.edges, flaws: base.flaws });
+    const rows = i => gm.evaluate(async i => { const a = game.actors.get(i), s = a.sheet; s._activeTab = 'edges'; await s.render({ force: true }); await new Promise(r => setTimeout(r, 800));
+      return { items: a.items.filter(x => x.type === 'edgeflaw').map(x => `${x.name} ${x.system.points}`).sort(), tab: s.element.querySelector('.tab[data-tab="edges"]').textContent.replace(/\s+/g, ' ') }; }, i);
+    const got = await rows(id); console.log('EDGES', JSON.stringify(got.items), notes.filter(n => /edge|flaw|Companion/i.test(n)).join(' | ').slice(0, 600));
+    for (const e of ['Bad Karma -5', 'Combat Paralysis -4', 'Lightning Reflexes 4', 'Mystery Flaw -3', 'Uncouth -2', 'Home Brewed Edge 2']) { expect(got.items).toContain(e); expect(got.tab).toContain(e.replace(/ -?\d$/, '')); }
+    expect(got.items).toHaveLength(8); expect(got.items.some(i => /^Aptitude/.test(i))).toBe(true);
+    expect(notes.join('|')).toMatch(/Home Brewed Edge/); expect(notes.join('|')).toMatch(/Mystery Flaw/);
+
+    // Out through the button in the window's header; somebody else's player has no such button.
+    const label = 'Export Nullsheen JSON', has = p => p.evaluate(({ i, label }) => game.actors.get(i).sheet._getHeaderControls().some(c => c.label === label), { i: id, label });
+    expect([await has(gm), await has(player2.page)]).toEqual([true, false]);
+    const [file] = await Promise.all([gm.waitForEvent('download'), gm.evaluate(i => { const s = game.actors.get(i).sheet, h = s.options.actions.exportNullsheen; return (h.handler ?? h).call(s); }, id)]);
+    expect(file.suggestedFilename()).toBe(`${NAME}.json`);
+    const json = JSON.parse(readFileSync(await file.path(), 'utf8'));
+    for (const k of ['wounds', 'ledger', 'flags', 'Reaction', 'Initiative']) expect(JSON.stringify(json), k).not.toContain(`"${k}"`);
+    const again = await runImport(gm, json); expect((await rows(again.id)).items).toEqual(got.items);
+    const all = i => gm.evaluate(i => { const a = game.actors.get(i), s = a.system; return { at: Object.fromEntries(Object.entries(s.attributes).map(([k, v]) => [k, v.value])), items: a.items.map(x => `${x.type}|${x.name}|${x.system.rating ?? ''}|${x.system.force ?? ''}|${x.system.quantity ?? ''}|${x.system.points ?? ''}`).sort(), nuyen: s.nuyen }; }, i);
+    expect(await all(again.id)).toEqual(await all(id));
+  });
+
   test('a character imported before the fix is repaired, a GM\'s own numbers are not', async ({ janitor }) => {
     const gm = janitor.page;
     const { id } = await runImport(gm, EXPORT);

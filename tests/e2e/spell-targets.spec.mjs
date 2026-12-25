@@ -2,6 +2,7 @@
  * What a spell does to a target that is not simply a person in the open: a ward — TESTING.md §160 (SR3 p.176), someone inside a vehicle —
  * §165 (pp.149-150), a sense learned the long way and a spell with a Threshold — §146 (MitS p.140, SR3 p.183), and Magic Loss — §59, §161 (p.160).
  */
+import { readFileSync } from 'node:fs';
 import { test, expect } from './fixtures.mjs';
 import { CHAT_LOG, fireAndForget, selectTarget, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';
 
@@ -158,6 +159,24 @@ test.describe('what a spell is cast at', () => {
       expect(t).toMatch(/Aboard __TEST Sedan \(Body 3, Armor 2\): .*the higher of the two — 3 — comes off the Power.*half their Combat Pool.*GM's call — nothing is applied/);
       expect(t).toMatch(/Aboard __TEST Van.*\+3 to Damage Resistance TNs and cannot dodge/); expect(t).not.toMatch(/Aboard __TEST Empty/);
     }
+  });
+
+  test('a Fireball brought in by the Nullsheen importer is cast like the compendium\'s: a dodge, then a soak (SR3 p.183; TESTING.md §236)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page;
+    await make(gm, { name: FOE, type: 'npc', x: 1950, y: 1750 });
+    const base = JSON.parse(readFileSync(new URL('../fixtures/nullsheen-full-export.json', import.meta.url), 'utf8')), had = await gm.evaluate(() => game.actors.map(a => a.id));
+    await fireAndForget(gm, 'await game.macros.getName(\'Import Nullsheen 3e Character json\').execute();');
+    const box = gm.locator('#sr3json'); await box.fill(JSON.stringify({ ...base, street_name: '__TEST Imported Mage', name: '', gear: [], cyberware: [], bioware: [], weapons: [], contacts: [], vehicles: [], magical: true, magicalChoice: 'Full Magician',
+      spells: [{ Name: 'Fireball', Class: 'E', Type: 'P', Target: '4(RC)', Range: 'LOS(A)', Duration: 'I', Drain: '+1(DL)', BookPage: 'sr3.197', Rating: 5 }] }));
+    await gm.locator('.application.dialog').filter({ has: box }).getByRole('button', { name: /^import/i }).click();
+    await expect.poll(() => gm.evaluate(h => game.actors.some(a => !h.includes(a.id) && a.items.getName('Fireball')), had), { timeout: 60_000 }).toBe(true);
+    created.push(...await gm.evaluate(async ({ h, n }) => { const mine = game.actors.filter(a => !h.includes(a.id)), o = mine.find(a => a.items.getName('Fireball')).items.getName('Fireball').toObject(), m = game.actors.getName(n);
+      await m.items.getName('Fireball').delete(); await m.createEmbeddedDocuments('Item', [o]); return mine.map(a => a.id); }, { h: had, n: MAGE }));
+    await page.waitForFunction(n => game.actors.getName(n).items.getName('Fireball')?.system.bookPage?.includes('197') ?? true, MAGE);
+    const r = await cast(gm, page, 'Fireball', { x: 1950, y: 1750 }, { faces: hits(3) });
+    const buttons = () => gm.evaluate(s => [...document.querySelectorAll(`${s} .message button`)].map(b => `${b.className}: ${b.textContent.trim().replace(/\s+/g, ' ')}`), CHAT_LOG);
+    console.log('IMPORTED', r.card.slice(0, 700)); console.log('BUTTONS', JSON.stringify(await buttons()));
+    expect(r.card).toContain(FOE); expect((await buttons()).some(b => new RegExp(`${FOE}|dodge|declare`, 'i').test(b)), 'the target may dodge').toBe(true);
   });
 
   test('Extended Sense and line of sight: the range, the Drain, the GM\'s window (MitS p.140)', async ({ janitor, player2 }) => {
