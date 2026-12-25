@@ -7,7 +7,7 @@ import { test, expect } from './fixtures.mjs';
 import { CHAT_LOG, fireAndForget, selectTarget, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';
 
 const MAGE = '__TEST Caster', KEEPER = '__TEST Keeper', FOE = '__TEST Foe', RIDER = '__TEST Fare', RIGGER = '__TEST Rigger', SEDAN = '__TEST Sedan', VAN = '__TEST Van', EMPTY = '__TEST Empty Car';
-const PACK = ['Manabolt', 'Powerbolt', 'Flamethrower', 'Fireball', 'Detect Life', 'Mindlink', 'Combat Sense', 'Influence', 'Stunbolt', 'Armor', 'Clairvoyance'];
+const PACK = ['Manabolt', 'Powerbolt', 'Flamethrower', 'Fireball', 'Detect Life', 'Mindlink', 'Combat Sense', 'Influence', 'Stunbolt', 'Armor', 'Clairvoyance', 'Fling', 'Clout'];
 const attributes = { body: { base: 4 }, quickness: { base: 4 }, strength: { base: 3 }, charisma: { base: 4 }, intelligence: { base: 5 }, willpower: { base: 6 }, magic: { base: 6 } };
 const titled = (page, re) => page.locator('.application.dialog, dialog[open]').filter({ has: page.locator('.window-title', { hasText: re }) }).first();
 const flat = s => s.replace(/\s+/g, ' ').trim();
@@ -43,7 +43,7 @@ test.describe('what a spell is cast at', () => {
    * Player2's mage casts, showing `faces`. `whom` is a name, or `{ x, y }` for an area. `tn` is what the GM sets. Returns each window's words, the
    * TN the GM's window opened on, the warnings, and the cast card's text.
    */
-  const cast = async (gm, page, spell, whom, { force = 6, level = 'M', faces = [], tn = null, sight = null, willing = null, sense = null } = {}) => {
+  const cast = async (gm, page, spell, whom, { force = 6, level = 'M', faces = [], tn = null, sight = null, willing = null, sense = null, fling = null } = {}) => {
     await clearChatAll(gm);
     await page.evaluate(() => { window.__w = []; if (!window.__warned) { window.__warned = true; const o = ui.notifications.warn; ui.notifications.warn = function (m, ...r) { window.__w?.push(m); return o.call(this, m, ...r); }; } });
     const out = { order: [], text: {}, gmTN: null };
@@ -74,6 +74,7 @@ test.describe('what a spell is cast at', () => {
         out.order.push(k); out.text[k] = flat(await w.innerText());
         if (k === 'sight') { await press(w.getByRole('button', { name: sight })); if (/cancel/i.test(String(sight))) { await page.waitForTimeout(1500); out.card = ''; out.cards = await gm.evaluate(() => game.messages.size); return out; } break; }
         if (k === 'willing' && willing !== null) await w.locator('input[name="willing"]').first().setChecked(willing);
+        if (k === 'tn' && fling) await w.locator('[name="flingCode"]').fill(fling);
         if (k === 'gm') { out.gmTN = Number(await w.locator('#sr-gm-tn').inputValue()); if (tn) await w.locator('#sr-gm-tn').fill(String(tn)); }
         await press(w.getByRole('button', { name: ok })); break;
       }
@@ -159,6 +160,34 @@ test.describe('what a spell is cast at', () => {
       expect(t).toMatch(/Aboard __TEST Sedan \(Body 3, Armor 2\): .*the higher of the two — 3 — comes off the Power.*half their Combat Pool.*GM's call — nothing is applied/);
       expect(t).toMatch(/Aboard __TEST Van.*\+3 to Damage Resistance TNs and cannot dodge/); expect(t).not.toMatch(/Aboard __TEST Empty/);
     }
+  });
+
+  test('Fling and Clout: at a vehicle Power is halved and the Level drops; a person takes them whole; a jumped-in rigger dodges first (SR3 pp.149-150, 197)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page, st = v => ({ base: v, value: v });
+    const foe = await make(gm, { name: FOE, type: 'npc', x: 1700, y: 1700, items: [{ name: 'Vest', type: 'armor', system: { ballistic: 4, impact: 2 } }], system: { attributes, combatPoolSpent: 30 } });
+    await gm.evaluate(({ id }) => game.actors.get(id).items.getName('Vest').setFlag('The2ndChumming3e', 'worn', true), { id: foe.id });
+    const rigger = await make(gm, { name: RIGGER, type: 'npc', withToken: false, items: [{ name: 'Vehicle Control Rig', type: 'cyberware', system: { rating: 2 } }, { name: 'Car', type: 'skill', system: { rating: 4, linkedAttribute: 'reaction' } }] });
+    await gm.evaluate(async id => { const r = game.actors.get(id); await r.update({ 'system.activeVCRItemId': r.items.find(i => i.type === 'cyberware').id }); }, rigger.id);
+    const car = (name, y, armor, o = {}) => make(gm, { name, type: 'vehicle', x: 1800, y, system: { vehicleType: 'car', attributes: { handling: st(3), body: st(3), armor: st(armor) }, ...o } });
+    const light = await car(SEDAN, 1500, 2); await car(VAN, 1700, 8); await car('__TEST Rigged', 1900, 2, { driverActorId: rigger.id, controlMode: 'vcr' });
+    const soak = async () => { for (let i = 0; i < 40; i++) { const c = gm.locator(`${CHAT_LOG} .message`, { hasText: /Incoming:/ }).last(); if (await c.count()) return { c, text: flat(await c.innerText()), tn: Number(await c.locator('.sr-soak-tn').inputValue()) };
+      await gm.locator(`${CHAT_LOG} .sr-soak-btn:not([disabled]), ${CHAT_LOG} .sr-dodge-declare-btn:not([disabled])`).last().evaluate(e => e.click(), null, { timeout: 1000 }).catch(() => {});
+      const d = gm.locator('.application.dialog, dialog[open]').last(); if (await d.count()) await d.locator('button[data-action="confirm"], button[data-action="roll"], button.default, button[autofocus]').last().evaluate(e => e.click(), null, { timeout: 1000 }).catch(() => {}); await gm.waitForTimeout(400); } throw new Error('no soak card'); };
+    const take = async s => { await forceFaces(gm, Array(20).fill(1)); await press(s.c.locator('.sr-soak-roll-btn')); const b = last(gm, '.sr-assign-damage-btn'); await b.waitFor({ state: 'attached' }); const said = flat(await b.innerText()), card = flat(await gm.locator(`${CHAT_LOG} .message`).last().innerText()); await press(b); return `${said} ${card}`; };
+
+    let r = await cast(gm, page, 'Fling', SEDAN, { fling: '10S', faces: hits(2), tn: 4 }); console.log('FLING', r.card.slice(-500)); expect(r.card).toMatch(/Vehicle: Power halved, Level down one/); expect(r.card).not.toMatch(/Dodge or take it/);
+    let s = await soak(); console.log('SOAK', s.text.slice(0, 600)); expect(s.text).toMatch(/5S/); expect(s.tn, 'Power 5, all of Armor 2').toBe(3); await expect(s.c.locator('.sr-soak-pool, input[type="number"]').first()).toHaveValue('3');
+    await take(s); await expect.poll(() => gm.evaluate(id => game.actors.get(id).system.damage.value, light.id)).toBe(6);
+    r = await cast(gm, page, 'Fling', VAN, { fling: '10S', faces: hits(2), tn: 4 }); expect(r.card).toMatch(/Power 5 does not exceed Armor 8: no effect/); s = await soak(); expect(s.text).toMatch(/hardened armour deflects it/);
+    r = await cast(gm, page, 'Fling', SEDAN, { fling: '10L', faces: hits(1), tn: 4 }); expect(r.card).toMatch(/no effect — a Light spell drops below Light/); expect(await gm.locator(`${CHAT_LOG} .sr-soak-btn, ${CHAT_LOG} .sr-dodge-declare-btn`).count()).toBe(0);
+    await gm.evaluate(id => game.actors.get(id).update({ 'system.damage.value': 0 }), light.id);
+    r = await cast(gm, page, 'Clout', SEDAN, { force: 6, level: 'S', faces: hits(1), tn: 4 }); console.log('CLOUT', r.card.slice(-400)); expect(r.card).toMatch(/Vehicle: Power halved, Level down one/); s = await soak(); expect(s.text).toMatch(/3M/);
+    const said = await take(s); console.log('CLOUTDMG', said.slice(0, 500)); expect(said).toMatch(/Physical/); expect(said).not.toMatch(/Stun/); await expect.poll(() => gm.evaluate(id => game.actors.get(id).system.damage.value, light.id)).toBe(3);
+    r = await cast(gm, page, 'Fling', '__TEST Rigged', { fling: '10S', faces: hits(1), tn: 4 }); expect(r.card).toMatch(/Dodge or take it/); s = await soak(); expect(s.text).toMatch(/5M/);
+
+    r = await cast(gm, page, 'Clout', FOE, { force: 6, level: 'M', faces: hits(1), tn: 4 }); expect(r.card).not.toMatch(/halved/); s = await soak(); console.log('MAN', s.text.slice(0, 400)); expect(s.tn, 'Impact 2 off Force 6').toBe(4); await take(s);
+    await expect.poll(() => gm.evaluate(id => { const w = canvas.tokens.placeables.find(t => t.document.actorId === id).actor.system.wounds; return [w.stun.value, w.physical.value]; }, foe.id)).toEqual([3, 0]);
+    r = await cast(gm, page, 'Fling', FOE, { fling: '10M', faces: hits(1), tn: 4 }); s = await soak(); expect(s.text).toMatch(/10M/); expect(s.tn).toBeGreaterThanOrEqual(8);
   });
 
   test('a Fireball brought in by the Nullsheen importer is cast like the compendium\'s: a dodge, then a soak (SR3 p.183; TESTING.md §236)', async ({ janitor, player2 }) => {

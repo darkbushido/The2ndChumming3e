@@ -4793,12 +4793,12 @@ Setup: a mage (Conjuring 5, Charisma 5, Magic 6, Sorcery, a Combat spell and a M
 
 ## 159. 🪨 Fling and Clout against a vehicle (TODO 416 — SR3 pp.149-150, 197; the maintainer's ruling 2026-12-15; reload all clients)
 Setup: a mage with Fling and Clout; a car with Body 3 Armor 2, and a second with Armor 8.
-- [ ] Fling at the Armor 2 car with a heavy object: the button reads the object's Power halved and the Level one down (note "Vehicle: Power halved, Level down one"). Resist Damage uses Armor 2 in full, dice = the car's Body, no Impact halving.
-- [ ] Fling at the Armor 8 car: the "no effect" warning appears and the soak card says hardened armour deflects it.
-- [ ] A Light Fling on the car: "no effect — a Light spell drops below Light", no button.
-- [ ] Clout at the car: the same reductions; the damage card reads **Physical** (never Stun) and Assign Damage lands on the car's one damage track.
-- [ ] Clout at a person still does Stun on Impact armour; Fling at a person is unchanged.
-- [ ] A car with a jumped-in rigger (Control Pool left): the dodge is offered first, then the soak.
+- [x] *(live 2026-12-25, `tests/e2e/spell-targets.spec.mjs`)* Fling at the Armor 2 car with a heavy object: the button reads the object's Power halved and the Level one down (note "Vehicle: Power halved, Level down one"). Resist Damage uses Armor 2 in full, dice = the car's Body, no Impact halving.
+- [x] *(live 2026-12-25, `tests/e2e/spell-targets.spec.mjs`)* Fling at the Armor 8 car: the "no effect" warning appears and the soak card says hardened armour deflects it.
+- [x] *(live 2026-12-25, `tests/e2e/spell-targets.spec.mjs`)* A Light Fling on the car: "no effect — a Light spell drops below Light", no button.
+- [x] *(live 2026-12-25, `tests/e2e/spell-targets.spec.mjs`)* Clout at the car: the same reductions; the damage card reads **Physical** (never Stun) and Assign Damage lands on the car's one damage track.
+- [x] *(live 2026-12-25, `tests/e2e/spell-targets.spec.mjs`)* Clout at a person still does Stun on Impact armour; Fling at a person is unchanged.
+- [x] *(live 2026-12-25, `tests/e2e/spell-targets.spec.mjs`)* A car with a jumped-in rigger (Control Pool left): the dodge is offered first, then the soak.
 
 ## 160. 🛡 A mana spell against a ward (TODO 408 — SR3 p.176; reload all clients)
 Setup: a mage casts a ward (Force 5) and places it; a second mage with Manabolt and Stunbolt (mana) and Powerbolt (physical). The focus half of the TODO is not built (see the leftover filed in TODO.md) — don't test it.
@@ -5195,21 +5195,21 @@ Setup: a character with three contacts saved before this build, with Loyalty 1, 
 ## 197. 🌀 Gyros: the Cyberarm Gyromount, vehicle gyro-stabilization, and #18's last live steps (TODO 368 — SR3 p.113, p.280; M&M pp.36-37; R3 p.142; **a new pack entry**: run `npm run packs:build`/`packs:install` with Foundry **closed**, then a **full Foundry restart**; reload all clients)
 **#18's two leftovers come first** (they are the maintainer's, because they need Foundry closed or a hand-built shotgun):
 - [ ] After merging 0.10.0: with Foundry **closed**, `npm run packs:install`, then restart Foundry fully. The mod shop and compendium list **Vehicle Gyro-Stabilization (Vehicle)** (R3 pack vehicle mods), rating 1-12.
-- [ ] The shotgun-shot smartlink row (TODO 57's boxes in §40): with a smartlink and a smartgun shotgun firing **shot**, the GM window pre-ticks *Smartlink, shotgun firing shot −1*, not −2; with slugs it pre-ticks −2.
+- [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`)* The shotgun-shot smartlink row (TODO 57's boxes in §40): with a smartlink and a smartgun shotgun firing **shot**, the GM window pre-ticks *Smartlink, shotgun firing shot −1*, not −2; with slugs it pre-ticks −2.
 
 **The Cyberarm Gyromount (M&M p.36).** Give a character a compendium **Cyberarm (Obvious)** (cyberlimbs), then drag **Cyberarm Gyromount (Cyberlimb)** onto it so it is installed in the limb.
-- [ ] Fire an assault rifle SA twice. The second shot's roll options say **Gyro −1 of recoil (up to 3 off movement too)**. The GM window's *Gyro 3 — off movement* reads 3; tick *Attacker running*: the TN rises by 1 only (4 − 3).
-- [ ] Fire an **MMG** or **HMG**: no gyro line, and the breakdown carries *⚠ … holds a weapon up to a light machine gun — not counted*.
-- [ ] The Combat Pool is **not** halved, the soak armour has no +1, and melee has no +4: those belong to the harness, not the arm.
-- [ ] Drag a loose **Cyberarm Gyromount** onto the sheet (not into a limb): firing says *works only while it is installed in a cyberarm*, no gyro.
-- [ ] Put the cyberarm in **Storage**: the gyro goes away.
-- [ ] Add a worn **Gyro Mount (Weapon)** (5) too: the gyro is **5**, not 8, and the breakdown says only the higher counts.
+- [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`; the phase's first shot set by hand)* Fire an assault rifle SA twice. The second shot's roll options say **Gyro −1 of recoil (up to 3 off movement too)**. The GM window's *Gyro 3 — off movement* reads 3; tick *Attacker running*: the TN rises by 1 only (4 − 3).
+- [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`; the MMG)* Fire an **MMG** or **HMG**: no gyro line, and the breakdown carries *⚠ … holds a weapon up to a light machine gun — not counted*.
+- [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`)* The Combat Pool is **not** halved, the soak armour has no +1, and melee has no +4: those belong to the harness, not the arm.
+- [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`; put on the sheet, not dragged)* Drag a loose **Cyberarm Gyromount** onto the sheet (not into a limb): firing says *works only while it is installed in a cyberarm*, no gyro.
+- [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`)* Put the cyberarm in **Storage**: the gyro goes away.
+- [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`)* Add a worn **Gyro Mount (Weapon)** (5) too: the gyro is **5**, not 8, and the breakdown says only the higher counts.
 
 **Vehicle gyro-stabilization (R3 p.142).** On a vehicle with Body 4 and a **Small Turret**, add **Vehicle Gyro-Stabilization** from the Mods tab (the mod shop lists it under *Weapon mounts*).
-- [ ] Rating 4: Handling unchanged. Raise the rating to 6: the Handling shown is **+2** on-road and off-road, and the stat breakdown names the gyro.
-- [ ] Rating 9 (over Body × 2 = 8): the vehicle shows a warning. Add a **Gunnery Recoil Adjuster**: a warning says they are not compatible; nothing is refused.
-- [ ] Link an MMG to the turret and roll it: the Fire Mode & Recoil dialog's compensation includes *gyro-stabilisation N*, and a line says it works only on fixed mounts and turrets and, for a walker, off movement too. On a **Pintle Mount** it is not counted.
-- [ ] The **Bike Gyro-Stabilization Gear** changes no Handling and no recoil.
+- [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`)* Rating 4: Handling unchanged. Raise the rating to 6: the Handling shown is **+2** on-road and off-road, and the stat breakdown names the gyro.
+- [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`)* Rating 9 (over Body × 2 = 8): the vehicle shows a warning. Add a **Gunnery Recoil Adjuster**: a warning says they are not compatible; nothing is refused.
+- [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`; a minigun; not a walker)* Link an MMG to the turret and roll it: the Fire Mode & Recoil dialog's compensation includes *gyro-stabilisation N*, and a line says it works only on fixed mounts and turrets and, for a walker, off movement too. On a **Pintle Mount** it is not counted.
+- [x] *(live 2026-12-25, `tests/e2e/gyros.spec.mjs`)* The **Bike Gyro-Stabilization Gear** changes no Handling and no recoil.
 - [ ] Designer: the mod costs 1,000¥ a level, load rating + 24 kg, design points 15 a level.
 
 ## 198. ⚡ Shock Glove and Shock Hand charges (TODO 239 — SR3 pp.275-276, p.124; M&M p.42; **full Foundry restart**: the melee data model gained `chargeMax`, `chargesLeft`, `rechargeAt`, `rechargeMinutes`; reload all clients)
