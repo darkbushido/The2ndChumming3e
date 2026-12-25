@@ -208,6 +208,12 @@ export const RitualSorcery = {
     return { dual: live.filter(m => !m.spotter).map(m => m.ref), spotter: live.find(m => m.spotter)?.ref ?? null };
   },
 
+  /** Who still owes Drain at the end: everyone but those who left, who resisted theirs on leaving, with no share of the pool (p.37). */
+  drainTeam: team => (team ?? []).filter(m => !m.out),
+
+  /** Leftover dice hold a SUSTAINED spell (p.38): an instant or permanent one has nothing to hold. A blank duration is offered. */
+  holdable: duration => !/^\s*[ip]/i.test(String(duration ?? '')),
+
   /** Drain after the Sorcery Test: every member resists as if they cast it; the leader hands out the leftover pool (p.38). */
   drainShares: (leftover, memberCount) => {
     const n = Math.max(1, nat(memberCount)), base = Math.floor(nat(leftover) / n), extra = nat(leftover) % n;

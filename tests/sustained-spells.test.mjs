@@ -9,6 +9,7 @@
  * applied and where it is deliberately not, and the flow that starts and ends a sustain.
  */
 import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 import { installGlobals, installGame } from './helpers/foundry.mjs';
 installGlobals();
 const { SR3E } = await import('../scripts/config.js');
@@ -44,6 +45,8 @@ export async function run(t) {
   t.is('…a focus-held spell does not count against it', S.overLimit([spell('a'), spell('b'), spell('c'), spell('d', true)], 3), false);
 
   const one = S.addSustained([], { name: 'Armor', force: 5, target: 'Self' }, 'x1');
+  t.is('…and what holds it: a ritual hold\'s hours are on the list (found live 2026-12-25, MitS p.38)', S.addSustained([], { name: 'Mask', focus: true, spiritHeld: 'Ritual hold — 18 hours' }, 'x2')[0].spiritHeld, 'Ritual hold — 18 hours');
+  t.ok('…the field is written, not dropped', readSource('scripts/data/sustaining.mjs').includes("spiritHeld: String(spiritHeld ?? ''),"));
   t.is('addSustained appends an entry with its id', `${one.length}:${one[0].id}:${one[0].force}:${one[0].focus}`, '1:x1:5:false');
   let threw = false; try { S.addSustained([], { name: 'Armor' }); } catch { threw = true; }
   t.ok('…and refuses an entry with no id (drop and focus find entries by it)', threw);

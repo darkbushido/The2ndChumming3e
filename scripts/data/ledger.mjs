@@ -91,9 +91,20 @@ export const Ledger = {
         ? spec.kind === 'total' && to > from
         : to < from && (spec.kind === 'karma' || (spec.kind === 'nuyen' && !karmaSpent));   // nuyen alone spent: its own line carries it
       out.push(Ledger.entry({ kind: spec.kind, delta: to - from, from, to, reason, by, when,
-        revert: carries ? revert : null }));
+        revert: carries ? Ledger.paidToo(revert, spec.kind, before, after) : null }));
     }
     return out;
+  },
+
+  /**
+   * A purchase paid in Karma AND nuyen has one ↺, on the Karma line. Its nuyen is kept as the amount paid (`add`), not as the old
+   * balance: put back, that would wipe whatever was earned or spent since (found live 2026-12-25, a group's dues at the door).
+   */
+  paidToo(revert, kind, before, after) {
+    const paid = num(before?.nuyen) - num(after?.nuyen);
+    if (!revert || kind !== 'karma' || !('nuyen' in (after ?? {})) || paid <= 0) return revert;
+    const { 'system.nuyen': old, ...actor } = Ledger.flatten(revert.actor ?? {});
+    return old === undefined ? revert : { ...revert, actor, add: { nuyen: paid } };
   },
 
   /* ── The GM's undo for a Good Karma purchase · TODO 212 ─────────────────────────────────────
@@ -199,7 +210,8 @@ export const Ledger = {
     // `{ system: { x: 1 } }` (found live, 2026-10-11). Flatten to paths again so each row names its field.
     return {
       refund:      Math.abs(num(e.delta)),
-      actor:       Object.entries(Ledger.flatten(r.actor ?? {})).filter(([path]) => path !== `system.${e.kind}`).map(([path, value]) => ({ path, value })),
+      actor:       Object.entries(Ledger.flatten(r.actor ?? {})).filter(([path]) => path !== `system.${e.kind}`).map(([path, value]) => ({ path, value }))
+        .concat(num(r.add?.nuyen) > 0 ? [{ path: 'system.nuyen', add: num(r.add.nuyen) }] : []),   // paid beside the Karma: given back on top
       items:       (Array.isArray(r.items) ? r.items : []).filter(x => x?.id && x.update && typeof x.update === 'object')
         .map(x => ({ ...x, update: Ledger.flatten(x.update) })),
       deleteItems: (Array.isArray(r.deleteItems) ? r.deleteItems : []).filter(x => x?.id),

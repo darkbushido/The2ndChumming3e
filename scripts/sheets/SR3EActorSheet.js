@@ -4729,7 +4729,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const show = v => esc(Array.isArray(v) ? `${v.length} specialisation${v.length !== 1 ? 's' : ''}` : JSON.stringify(v));
     const rowsHtml = [
       `<label><input type="checkbox" class="undo-refund" checked/> Refund ${kind === 'nuyen' ? `${plan.refund.toLocaleString('en-US')}¥` : `${plan.refund} Good Karma`}</label>`,
-      ...plan.actor.map((a, i) => `<label><input type="checkbox" class="undo-actor" data-i="${i}" checked/> ${esc(a.path.replace(/^system\./, ''))} → ${show(a.value)}</label>`),
+      ...plan.actor.map((a, i) => `<label><input type="checkbox" class="undo-actor" data-i="${i}" checked/> ${a.add ? `Refund ${a.add.toLocaleString('en-US')}¥` : `${esc(a.path.replace(/^system\./, ''))} → ${show(a.value)}`}</label>`),
       ...plan.items.map((it, i) => {
         const gone = !actor.items.get(it.id);
         return gone
@@ -4769,7 +4769,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const toDelete = picked.deletes.map(i => plan.deleteItems[i].id).filter(id => actor.items.get(id));
     if (toDelete.length) await actor.deleteEmbeddedDocuments('Item', toDelete);
     const upd = {};
-    for (const i of picked.actor) upd[plan.actor[i].path] = plan.actor[i].value;
+    for (const i of picked.actor) { const a = plan.actor[i]; upd[a.path] = a.add ? (Number(foundry.utils.getProperty(actor, a.path)) || 0) + a.add : a.value; }
     if (picked.refund) upd[`system.${kind}`] = (actor.system[kind] ?? 0) + plan.refund;
     if (Object.keys(upd).length) await actor.update(upd, { ledgerReason: `↺ Undid: ${entry.reason || 'karma spend'}` });
     // Mark the original line, found again by its time — the refund above appended a line.

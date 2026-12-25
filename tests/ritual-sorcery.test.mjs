@@ -3,6 +3,7 @@
  * source level (they can't be imported without Foundry).
  */
 import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 
 const { RitualSorcery: R } = await import('../scripts/data/ritual-sorcery.mjs');
 
@@ -58,6 +59,11 @@ export async function run(t) {
   t.is('a Detection ritual’s own range is Force × the leader’s Magic', R.detectionRange(4, 6), 24);
   t.is('leftover dice sustain for the leader’s Magic × the dice, in hours', R.sustainHours(6, 3), 18);
   t.is('a focus adds its dice once over the whole ritual', R.focusOnce(false, 3) + '/' + R.focusOnce(true, 3), '3/0');
+  t.eq('one who left owes no second Drain, nor a share of the pool', R.drainTeam([{ ref: 'L' }, { ref: 'M', out: true }, { ref: 'S' }]).map(x => x.ref), ['L', 'S']);
+  t.eq('only a sustained spell is offered to be held', ['Sustained', 'S', '', 'Instant', 'I', 'Permanent'].map(R.holdable), [true, true, true, false, false, false]);
+  t.ok('the Drain buttons are for those still in', /const team = R\.drainTeam\(ctx\.team\)/.test(readFileSync(new URL('../scripts/SR3ERitual.js', import.meta.url), 'utf8')));
+  t.ok('a cancelled ritual window gives the button back', /await _runOrRevive\(btn, mid, 'ritual', i, \(\) => SR3ERitual\[pl\.action\]\?\.\(pl\)\);/.test(readSource('scripts/sr3e.js'))
+    && (readSource('scripts/SR3ERitual.js').match(/return false;/g) ?? []).length >= 8);
   t.is('the leftover pool is shared out among the members', R.drainShares(7, 3).join(), '3,2,2');
 
   /* ── TODO 420: Spell Resistance and Effect, an elemental's aid, a broken ritual, a held spell (MitS pp.36-38) ── */

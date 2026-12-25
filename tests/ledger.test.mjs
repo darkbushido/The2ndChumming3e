@@ -48,6 +48,10 @@ export async function run(t) {
   /* Nuyen paid with a reversal (a teacher's fee, a group's dues) had none on its line, so the GM's ↺ was missing (found live 2026-12-25). */
   const fee = L.diff(before, { nuyen: 4000 }, { when: 1, revert: { actor: { 'system.nuyen': 5000, 'system.thesis': 'x' } } })[0];
   t.ok('nuyen spent alone carries its reversal and can be undone', L.undoable(fee));
+  const both = L.diff({ karma: 10, nuyen: 20000 }, { karma: 7, nuyen: 19000 }, { reason: 'Joining', revert: { actor: { 'system.karma': 10, 'system.nuyen': 20000 } } });
+  t.eq('Karma and nuyen paid together: one ↺, on the Karma line', both.map(x => [x.kind, L.undoable(x)]), [['karma', true], ['nuyen', false]]);
+  t.eq('…which gives the nuyen back as the amount paid, not the old balance (2026-12-25)', L.revertPlan(both[0])?.actor, [{ path: 'system.nuyen', add: 1000 }]);
+  t.ok('…and the sheet adds it to what is there now', readSource('scripts/sheets/SR3EActorSheet.js').includes('upd[a.path] = a.add ? (Number(foundry.utils.getProperty(actor, a.path)) || 0) + a.add : a.value;'));
   t.eq('…the refund is the amount, never the old balance as well', [L.revertPlan(fee)?.refund, L.revertPlan(fee)?.actor], [1000, [{ path: 'system.thesis', value: 'x' }]]);
   t.eq('Karma and nuyen spent together: one line carries it, not both',
     L.diff(before, { karma: 5, nuyen: 4000 }, { revert: { actor: {} } }).map(e => [e.kind, !!e.revert]), [['karma', true], ['nuyen', false]]);

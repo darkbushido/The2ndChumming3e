@@ -12206,5 +12206,25 @@ MUTANTS.push(
     was: 'The ↺ always wrote its refund to Good Karma',
     source: { file: 'scripts/sheets/SR3EActorSheet.js', to: "upd[`system.${kind}`] = (actor.system[kind] ?? 0) + plan.refund;", from: "upd['system.karma'] = (actor.system.karma ?? 0) + plan.refund;" },
   },
+  {
+    id: 'ritual-leaver-pays-drain-twice', suite: 'ritual-sorcery', module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery', method: 'drainTeam',
+    was: 'A member who had left the ritual and resisted Drain then got a second Drain button, and a share of the leftover pool, on the last card (found 2026-12-25; MitS p.37)',
+    impl: team => team ?? [],
+  },
+  {
+    id: 'ritual-cancel-kills-the-step', suite: 'ritual-sorcery',
+    was: 'Cancelling a ritual step\'s window left its button dead, so the ritual could not go on until a reload (found 2026-12-25)',
+    source: { file: 'scripts/sr3e.js', to: "await _runOrRevive(btn, mid, 'ritual', i, () => SR3ERitual[pl.action]?.(pl));", from: 'await SR3ERitual[pl.action]?.(pl);' },
+  },
+  {
+    id: 'ritual-hold-loses-its-hours', suite: 'sustained-spells',
+    was: 'A ritual spell held by leftover dice went onto the sustained list without its hours: addSustained dropped the field (found live 2026-12-25, MitS p.38)',
+    source: { file: 'scripts/data/sustaining.mjs', to: "spiritHeld: String(spiritHeld ?? ''),", from: "spiritHeld: ''," },
+  },
+  {
+    id: 'ledger-undo-restores-old-nuyen', suite: 'ledger', module: '../scripts/data/ledger.mjs', klass: 'Ledger', method: 'paidToo',
+    was: 'Undoing a purchase paid in Karma and nuyen put the old nuyen balance back, wiping whatever was earned or spent since (found live 2026-12-25)',
+    impl: revert => revert,
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

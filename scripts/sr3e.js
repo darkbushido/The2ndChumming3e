@@ -4945,7 +4945,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.preventDefault();
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'ritual', i)) return;
-      await SR3ERitual[pl.action]?.(pl);
+      await _runOrRevive(btn, mid, 'ritual', i, () => SR3ERitual[pl.action]?.(pl));   // a cancelled window did nothing: press it again
     });
   });
 

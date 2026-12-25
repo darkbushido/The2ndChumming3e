@@ -41,13 +41,15 @@ export function overLimit(entries, sorcery) {
 }
 
 /** A new entry, appended. `id` is supplied by the caller (Foundry's randomID in play). */
-export function addSustained(entries, { name = '', force = 1, spellItemId = '', target = '', focus = false, castCentering = 0 } = {}, id) {
+export function addSustained(entries, { name = '', force = 1, spellItemId = '', target = '', focus = false, castCentering = 0, spiritHeld = '' } = {}, id) {
   if (!id) throw new Error('SR3E | addSustained needs an id');
   return [...(entries ?? []), {
     id, name: String(name), force: Math.max(0, Number(force) | 0),
     spellItemId: String(spellItemId ?? ''), target: String(target ?? ''), focus: !!focus,
     // the Centering-against-Drain successes rolled at the cast, kept for quickening's second Drain test (MitS p.78, TODO 394)
     castCentering: Math.max(0, Number(castCentering) | 0),
+    // what holds it, when the character does not: a ritual's leftover dice and their hours (MitS p.38), an elemental (SR3 p.187)
+    spiritHeld: String(spiritHeld ?? ''),
   }];
 }
 

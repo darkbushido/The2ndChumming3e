@@ -201,7 +201,7 @@ export const SR3ERitual = {
         { label: 'Cancel', action: 'cancel' },
       ],
     });
-    if (!alloc) return;
+    if (!alloc) return false;   // cancelled: the button works again (sr3e.js)
     const spell = alloc.spell > 0 ? await leader.spendSpellPool(alloc.spell) : 0;
     let focus = { dice: 0, parts: [] };
     if (pl.step === 'sorcery' && !ctx.focusUsed) {
@@ -209,7 +209,7 @@ export const SR3ERitual = {
     }
     const adj = R.adjust(tn + wound, alloc.pool + spell + focus.dice, alloc);
     const dice = adj.dice, finalTN = adj.tn;
-    if (dice < 1) { ui.notifications.warn('No dice to roll.'); return; }
+    if (dice < 1) { ui.notifications.warn('No dice to roll.'); return false; }
     const next = { ...ctx, pool: ctx.pool - alloc.pool, focusUsed: ctx.focusUsed || focus.dice > 0 };
     const label = `🕯 ${leader.name} — ${{ link: 'Linking', send: 'Sending', sorcery: 'Sorcery' }[pl.step]} Test (TN ${finalTN}, ${dice} dice${focus.dice ? `, ${focus.parts.join(', ')}` : ''}${alloc.tnMod || alloc.diceMod ? `, table modifier TN ${alloc.tnMod >= 0 ? '+' : ''}${alloc.tnMod} / dice ${alloc.diceMod >= 0 ? '+' : ''}${alloc.diceMod}` : ''})`;
     const roll = { dice, tn: finalTN, label, ctx: { ...next, rolling: pl.step, dice } };
@@ -271,7 +271,7 @@ export const SR3ERitual = {
         <br>Leftover Ritual Pool dice: <b>${clean.pool}</b> — they go to the members' Drain Tests, or to sustaining: each die holds a Sustained spell for ${leaderMagic} hour${leaderMagic === 1 ? '' : 's'} (p.38).`;
       clean.hits = s;
       extra = (s > 0 && !allOnes ? `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'resist', ctx: clean, who: ctx.leader })}'>🎯 Spell Resistance and Effect (${s} success${s === 1 ? '' : 'es'})</button>` : '')
-        + (clean.pool > 0 ? `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'hold', ctx: clean, who: ctx.leader })}'>🔒 Hold the spell with leftover pool dice…</button>` : '')
+        + (clean.pool > 0 && R.holdable(leader.items.get(ctx.spell.id)?.system.duration) ? `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'hold', ctx: clean, who: ctx.leader })}'>🔒 Hold the spell with leftover pool dice…</button>` : '')
         + SR3ERitual.drainButtons(clean);
     }
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: leader }), content: SR3ERitual.card(clean, title, body, extra) });
@@ -279,8 +279,8 @@ export const SR3ERitual = {
 
   /** One 🌀 Resist Drain button per member who has not yet: each resists as if they cast it (p.38). */
   drainButtons(ctx) {
-    const shares = R.drainShares(ctx.pool, ctx.team.length);
-    return ctx.team.map((m, i) => `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'drain', ctx, who: m.ref, member: m.ref, share: shares[i] })}'>⚡ ${esc(m.name)}: Resist Drain${shares[i] ? ` (+${shares[i]} pool dice)` : ''}</button>`).join('');
+    const team = R.drainTeam(ctx.team), shares = R.drainShares(ctx.pool, team.length);
+    return team.map((m, i) => `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'drain', ctx, who: m.ref, member: m.ref, share: shares[i] })}'>⚡ ${esc(m.name)}: Resist Drain${shares[i] ? ` (+${shares[i]} pool dice)` : ''}</button>`).join('');
   },
 
   /**
@@ -308,8 +308,8 @@ export const SR3ERitual = {
         { label: 'Cancel', action: 'cancel' },
       ],
     });
-    if (!pick) return;
-    if (!pick.targets.length) { ui.notifications.warn('No target ticked.'); return; }
+    if (!pick) return false;
+    if (!pick.targets.length) { ui.notifications.warn('No target ticked.'); return false; }
     const sc = R.resistContext({ leaderRef: ctx.leader, targetRefs: pick.targets, willingRefs: pick.willing.filter(r => pick.targets.includes(r)), team: ctx.team.filter(m => !m.out).map(m => m.ref),
       spell: { id: ctx.spell.id, name: ctx.spell.name, category: ctx.spell.category, drain: ctx.spell.drain, type: sp?.system.type ?? '', target: sp?.system.target ?? '',
         bookPage: sp?.system.bookPage ?? '', duration: sp?.system.duration ?? '' },
@@ -337,9 +337,9 @@ export const SR3ERitual = {
         <label>Dice (of ${ctx.pool}) <input type="number" id="rh-n" value="${ctx.pool}" min="1" max="${ctx.pool}" style="width:60px"/></label></div>`,
       buttons: [{ label: 'Hold', action: 'go', default: true, callback: (_e, _b, d) => { n = parseInt(d.element.querySelector('#rh-n').value) || 0; } }, { label: 'Cancel', action: 'cancel' }],
     });
-    if (!n) return;
+    if (!n) return false;
     const h = R.hold(attr(leader, 'magic'), ctx.pool, n);
-    if (h.dice < 1) return;
+    if (h.dice < 1) return false;
     const entryId = await leader.sustainSpell({ name: ctx.spell.name, force: ctx.spell.force, spellItemId: ctx.spell.id, target: '', focus: true,
       spiritHeld: `Ritual hold — ${h.dice} pool dice, ${h.hours} hours (MitS p.38)` });
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: leader }), content: SR3ERitual.card({ ...ctx, pool: h.left },
@@ -353,7 +353,7 @@ export const SR3ERitual = {
     const leader = actorFrom(pl.ctx.leader);
     if (!leader) return;
     const entry = (leader.system.sustainedSpells ?? []).find(e => e.id === pl.entryId) ?? (leader.system.sustainedSpells ?? []).find(e => e.spellItemId === pl.ctx.spell.id);
-    if (!entry) { ui.notifications.warn('Sustain or hold the ritual spell first — only a sustained spell can be quickened (MitS p.77).'); return; }
+    if (!entry) { ui.notifications.warn('Sustain or hold the ritual spell first — only a sustained spell can be quickened (MitS p.77).'); return false; }
     if (!game.sr3e.SR3EMetamagic.knows(leader, 'quickening')) ui.notifications.warn(`${leader.name} has no Quickening metamagic on the sheet — the GM's call (MitS p.36).`);
     await game.sr3e.SR3EMetamagic.openQuicken(leader, entry.id);
   },
@@ -371,7 +371,7 @@ export const SR3ERitual = {
       buttons: [{ label: 'Roll', action: 'go', default: true, callback: (_e, _b, d) => { pick = { ref: d.element.querySelector('#rn-who').value, awake: !!d.element.querySelector('#rn-awake')?.checked }; } }, { label: 'Cancel', action: 'cancel' }],
     });
     const who = pick && actorFrom(pick.ref);
-    if (!who) return;
+    if (!who) return false;
     const tn = pl.kind === 'target' ? R.noticeTN(pick.awake) : R.observerTN(ctx.spell.force, ctx.hours ?? 0);
     const int = Math.max(1, who.system.attributes?.intelligence?.value ?? who.system.attributes?.intelligence?.base ?? 1);
     await game.sr3e.SR3EActor.rollThen(who, int, tn, { label: `👁 ${who.name} — Perception vs the sending (TN ${tn})`,

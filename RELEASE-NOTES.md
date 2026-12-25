@@ -85,6 +85,8 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **The ledger's ↺** on something paid in both Karma and nuyen, such as joining a magical group, now gives back the nuyen that was paid instead of restoring the old balance.
+- **Ritual sorcery:** a member who left the ritual and resisted Drain is no longer asked again at the end, and takes no share of the leftover dice; cancelling a step's window no longer kills its button; *Hold the spell* is offered only for a sustained spell, and its hours now show on the sustained list.
 - **The GM's ↺ in the ledger also works on nuyen** paid for metamagic instruction or a magical group's dues, not only on Good Karma. It gives back the amount, so anything earned or spent since stays.
 - **Cards meant for the GM alone are now the GM's alone.** A divination, the security sheaf's next step, Convergence and a few others could be read by the player whose click or roll caused them.
 - **See through masking opens on the character who is looking**, not the first name in the scene.
