@@ -300,7 +300,7 @@ export const Foci = {
 
   /** The foci whose lost Force comes back at the start of this Combat Turn: hit in an EARLIER turn (p.176). */
   toRecover(foci, turn) {
-    return (foci ?? []).filter(f => f && f.loss > 0 && !f.destroyed && int(f.hurtAt) < int(turn)).map(f => f.id);
+    return (foci ?? []).filter(f => f && f.loss > 0 && !f.destroyed && int(f.hurtAt) !== int(turn)).map(f => f.id);
   },
 
   /** A row id for the target dialog: `<owner ref>|<item id>`; `parseTarget` is its inverse (null when it is no focus row). */

@@ -6,7 +6,7 @@ import { test, expect } from './fixtures.mjs';
 import { CHAT_LOG, fireAndForget, selectTarget, createTestActor, deleteActors, sweepTestActors, clearChatAll, closeDialogs } from './foundry.mjs';
 
 const MAGE = '__TEST Caster', KEEPER = '__TEST Keeper', FOE = '__TEST Foe', RIDER = '__TEST Fare', RIGGER = '__TEST Rigger', SEDAN = '__TEST Sedan', VAN = '__TEST Van', EMPTY = '__TEST Empty Car';
-const PACK = ['Manabolt', 'Powerbolt', 'Flamethrower', 'Fireball', 'Detect Life', 'Mindlink', 'Combat Sense', 'Influence'];
+const PACK = ['Manabolt', 'Powerbolt', 'Flamethrower', 'Fireball', 'Detect Life', 'Mindlink', 'Combat Sense', 'Influence', 'Stunbolt', 'Armor', 'Clairvoyance'];
 const attributes = { body: { base: 4 }, quickness: { base: 4 }, strength: { base: 3 }, charisma: { base: 4 }, intelligence: { base: 5 }, willpower: { base: 6 }, magic: { base: 6 } };
 const titled = (page, re) => page.locator('.application.dialog, dialog[open]').filter({ has: page.locator('.window-title', { hasText: re }) }).first();
 const flat = s => s.replace(/\s+/g, ' ').trim();
@@ -230,5 +230,120 @@ test.describe('what a spell is cast at', () => {
     await magic(2); const spirit = await make(gm, { name: FOE, type: 'npc', x: 1700, y: 1700 }); await clearChatAll(gm);
     await gm.evaluate(async ({ m, s }) => { const A = game.sr3e.SR3EActor; await ChatMessage.create({ content: await A._banishOutcomeHtml({ banisherActorId: game.actors.getName(m).id, spiritActorId: s, spiritForce: 4, effectiveMagic: 2, banisherHits: 0 }, { successes: 2 }) }); }, { m: MAGE, s: spirit.id });
     await expect(last(page, '.sr-magicloss-btn')).toContainText(/disrupted in astral combat \(SR3 p\.176\)/); await expect(last(page, '.sr-magicloss-btn')).toBeEnabled(); await expect(last(p3, '.sr-magicloss-btn')).toBeDisabled();
+  });
+
+  test('a mana spell at a bonded focus: listed, resisted with its Force, and the loss written by hand (SR3 p.176)', async ({ janitor, player2, player3 }) => {
+    const gm = janitor.page, page = player2.page, p3 = player3.page;
+    const focus = (name, focusKind, focusForce, bonded = true) => ({ name, type: 'gear', system: { focusKind, focusForce, focusActive: true }, flags: { The2ndChumming3e: { bonded } } });
+    const keeper = await make(gm, { name: KEEPER, ownerUserName: 'Player3', x: 1700, y: 1700, items: [{ name: 'Sorcery', type: 'skill', system: { rating: 6, linkedAttribute: 'willpower' } },
+      focus('Power Rod', 'power', 4), focus('Loose Rod', 'power', 2, false)] });
+    const rod = () => gm.evaluate(id => { const s = game.actors.get(id).items.getName('Power Rod').system; return [s.focusForceLoss, s.focusDestroyed, s.focusActive]; }, keeper.id);
+    const list = async spell => { await fireAndForget(page, `await game.actors.getName('${MAGE}').items.getName('${spell}').rollSpell();`); const d = titled(page, /— Cast /); await d.waitFor(); await press(d.getByRole('button', { name: /^next$/i }));
+      const t = titled(page, /Select Target/i); await t.waitFor(); const s = flat(await t.innerText()); await closeDialogs(page); return s; };
+    const named = await list('Manabolt'); expect(named).toMatch(/Foci \(astral objects.*Power Rod Force 4 — __TEST Keeper/); expect(named).not.toContain('Loose Rod');
+    expect(await list('Powerbolt'), 'a physical spell').not.toContain('Power Rod');
+    const hit = async (level, faces) => { const r = await cast(gm, page, 'Manabolt', 'Power Rod', { level, faces: hits(1), tn: 4 }); const b = last(p3, '.sr3e-focus-resist-btn'); await expect(gm.locator(CHAT_LOG), `resist offered (${r.order}): ${r.card}`).toContainText('Resists with Force');
+      await expect(last(page, '.sr3e-focus-resist-btn')).toBeDisabled(); await expect(b).toContainText(/Resists with Force \d \(SR3 p\.176\)/); await forceFaces(p3, faces); await press(b);
+      const c = gm.locator(`${CHAT_LOG} .message`, { hasText: /Power Rod resists Manabolt/ }).last(); await c.waitFor(); return { r, card: flat(await c.innerText()) }; };
+    // Cancel means cancel, in both windows: nobody is cast at and nothing is posted.
+    await clearChatAll(gm);
+    for (const upTo of ['target', 'pool']) {
+      await fireAndForget(page, `await game.actors.getName('${MAGE}').items.getName('Manabolt').rollSpell();`); const d = titled(page, /— Cast /); await d.waitFor(); await press(d.getByRole('button', { name: /^next$/i }));
+      const t = titled(page, /Select Target/i); await t.waitFor();
+      if (upTo === 'target') { await press(t.getByRole('button', { name: /^cancel$/i })); await page.waitForTimeout(1500); expect(await titled(page, /willing targets|Spell Pool/i).count(), 'nobody is cast at').toBe(0); continue; }
+      await selectTarget(page, KEEPER); const w = titled(page, /willing targets/i), g = titled(gm, /^GM — /), p = titled(page, /Spell Pool/i);
+      await w.waitFor(); await press(w.getByRole('button', { name: /^cast$/i })); await g.waitFor(); await press(g.getByRole('button', { name: /set target number/i })); await p.waitFor(); await press(p.getByRole('button', { name: /^cancel$/i })); await page.waitForTimeout(1500);
+    }
+    expect(await gm.evaluate(() => game.messages.contents.filter(m => /sr-drain-btn/.test(m.content)).length)).toBe(0);
+
+    let h = await hit('M', []);
+    expect(h.r.order, 'an object: its table').toContain('tn'); expect(h.r.text.tn).toMatch(/3.*5.*8.*10/); expect(h.card).toMatch(/4 dice vs TN 6/); expect(h.card).toMatch(/Force −1 .*recovers in one Combat Turn/);
+    expect(await rod(), 'nothing written yet').toEqual([0, false, true]);
+    await expect(last(page, '.sr3e-focus-strike-btn')).toBeDisabled(); await press(last(p3, '.sr3e-focus-strike-btn')); await expect.poll(rod).toEqual([1, false, true]);
+    const block = () => gm.evaluate(id => game.sr3e.SR3EFoci.blockHtml(game.actors.get(id)), keeper.id); expect(await block()).toMatch(/Force 3\/4 \(hit by a spell/);
+    h = await hit('S', hits(1, 6)); expect(h.card).toMatch(/3 dice vs TN 6/); await press(last(p3, '.sr3e-focus-strike-btn')); await expect.poll(rod, 'they add').toEqual([2, false, true]);
+    // A new fight's first turn gives it back.
+    const fight = await gm.evaluate(async id => { const c = await Combat.create({ active: true }), t = game.scenes.active.tokens.find(x => x.actorId === id); await c.createEmbeddedDocuments('Combatant', [{ tokenId: t.id, actorId: id, sceneId: game.scenes.active.id, initiative: 9 }]); await c.startCombat(); return c.id; }, keeper.id);
+    try {
+      const turn = () => gm.evaluate(async id => { await game.combats.get(id).nextRound(); }, fight);
+      await turn(); await expect.poll(rod, 'back').toEqual([0, false, true]);
+      h = await hit('L', []); await press(last(p3, '.sr3e-focus-strike-btn')); await expect.poll(rod).toEqual([1, false, true]); await turn(); await expect.poll(rod, 'a turn untouched').toEqual([0, false, true]);
+    } finally { await gm.evaluate(id => game.combats.get(id)?.delete(), fight); }
+    h = await hit('L', hits(4, 6)); expect(h.card).toMatch(/holds — no damage gets through/); expect(await gm.locator(`${CHAT_LOG} .sr3e-focus-strike-btn`).count()).toBe(0);
+    h = await hit('D', []); await expect(last(p3, '.sr3e-focus-strike-btn')).toContainText(/Destroy Power Rod's enchantment/); await press(last(p3, '.sr3e-focus-strike-btn')); await expect.poll(async () => (await rod()).slice(1)).toEqual([true, false]);
+    expect(await block()).toMatch(/enchantment was destroyed/); expect(await list('Manabolt')).not.toContain('Power Rod');
+  });
+
+  test('Deadly Stun to an astral form, and a stimpatch day: a Magic Loss check is offered (SR3 p.176, MitS p.31)', async ({ janitor, player2, player3 }) => {
+    const gm = janitor.page, page = player2.page, p3 = player3.page;
+    const keeper = await make(gm, { name: KEEPER, ownerUserName: 'Player3', x: 1700, y: 1700, system: { attributes, astralMode: 'astral' } });
+    const mode = m => gm.evaluate(({ id, m }) => game.actors.get(id).update({ 'system.astralMode': m }), { id: keeper.id, m });
+    const soak = async (stagedLevel, isStun) => { await clearChatAll(gm); await gm.evaluate(({ id, p }) => game.sr3e.SR3EActor.postAstralSoakCard(id, p), { id: keeper.id, p: { stagedPower: 8, stagedLevel, isStun, winnerCha: 8 } });
+      const b = last(p3, '.sr-astral-soak-roll-btn'); await b.waitFor({ state: 'attached' }); await forceFaces(p3, []); await press(b); await last(p3, '.sr-assign-damage-btn').waitFor({ state: 'attached' }); return p3.locator(`${CHAT_LOG} .sr-magicloss-btn`).count(); };
+    expect(await soak('D', true)).toBe(1); await expect(gm.locator(CHAT_LOG)).toContainText(/astral form takes Deadly Stun and is disrupted.*check for Magic Loss \(SR3 p\.176\)/);
+    await expect(last(p3, '.sr-magicloss-btn')).toBeEnabled(); await expect(last(page, '.sr-magicloss-btn')).toBeDisabled(); expect(await gm.evaluate(() => game.messages.contents.filter(m => /Magic loss check/.test(m.flavor)).length), 'not rolled for them').toBe(0);
+    expect(await soak('S', true), 'Serious').toBe(0); expect(await soak('D', false), 'Physical').toBe(0);
+    await mode('dual'); expect(await soak('D', true), 'only perceiving').toBe(0);
+    const bolt = async () => { await cast(gm, page, 'Stunbolt', KEEPER, { level: 'D', faces: hits(1), tn: 4 }); await press(last(p3, '.sr-spell-soak-btn')); const b = last(p3, '.sr-spell-resist-roll-btn'); await b.waitFor({ state: 'attached' }); await forceFaces(p3, []); await press(b); await last(p3, '.sr-assign-damage-btn').waitFor({ state: 'attached' }); return p3.locator(`${CHAT_LOG} .sr-magicloss-btn`).count(); };
+    await mode('astral'); expect(await bolt(), 'a mana spell').toBe(1);
+    await gm.evaluate(id => game.actors.get(id).update({ 'system.attributes.magic.base': 0 }), keeper.id); expect(await bolt(), 'no Magic to lose').toBe(0);
+
+    const day = async (text, faces) => { await clearChatAll(gm); await fireAndForget(page, `await game.sr3e.SR3EInitiation.stimpatchDay(game.actors.getName('${MAGE}'));`); const d = titled(page, /Stimpatch day/); await d.waitFor(); await d.locator('#sp-ratings').fill(text); await forceFaces(page, faces); await press(d.getByRole('button', { name: /Roll the Magic Test/ }));
+      const c = page.locator(`${CHAT_LOG} .message`, { hasText: /stimpatch day, Magic Test vs/ }).last(); await c.waitFor(); return flat(await c.innerText()); };
+    expect(await day('4, 6', [])).toMatch(/2 stimpatches, total rating 10: 0 successes \(TN 10\).*Magic Loss check — stimpatch overuse \(MitS p\.31\)/);
+    expect(await day('2 2', hits(1))).toMatch(/1 success \(TN 4\)\. The body shrugs it off — no check/);
+    await page.evaluate(() => { window.__w = []; const o = ui.notifications.warn; ui.notifications.warn = function (m, ...r) { window.__w.push(m); return o.call(this, m, ...r); }; });
+    expect(await day('5', [])).toMatch(/total rating 5/); expect(await page.evaluate(() => window.__w.join())).toMatch(/one stimpatch in a day calls for no test/);
+  });
+
+  test('sustaining: what offers it, damage asks to keep it, and one too many is only a warning (SR3 pp.178, 180-181)', async ({ janitor, player2, player3 }) => {
+    const gm = janitor.page, page = player2.page, p3 = player3.page;
+    await make(gm, { name: FOE, type: 'npc', x: 1700, y: 1700 });
+    await cast(gm, page, 'Manabolt', FOE, { faces: hits(1), tn: 4 }); expect(await gm.locator(`${CHAT_LOG} .sr-sustain-btn`).count(), 'Instant').toBe(0);
+    await gm.evaluate(m => { const a = game.actors.getName(m); return a.items.find(i => i.type === 'skill' && i.name === 'Sorcery').update({ 'system.rating': 1 }); }, MAGE);
+    for (const n of [1, 2]) {
+      await cast(gm, page, 'Armor', MAGE, { force: 4, faces: hits(1), tn: 2 }); const b = last(page, '.sr-sustain-btn'); await expect(b).toBeEnabled(); await expect(last(p3, '.sr-sustain-btn'), 'not another player\'s').toBeDisabled();
+      await press(b); await expect.poll(() => gm.evaluate(m => game.actors.getName(m).system.sustainedSpells.length, MAGE)).toBe(n);
+      const over = /sustaining more spells than/.test((await page.evaluate(() => window.__w)).join()); expect(over, `${n} with Sorcery 1`).toBe(n > 1);
+    }
+    await clearChatAll(gm); await gm.evaluate(m => game.actors.getName(m).update({ 'system.wounds.stun.value': 2 }), MAGE);
+    const keep = last(page, '.sr-sustain-check-btn'); await keep.waitFor({ state: 'attached' }); await expect(keep).toBeEnabled(); await expect(last(p3, '.sr-sustain-check-btn')).toBeDisabled(); expect(await page.locator(`${CHAT_LOG} .sr-sustain-check-btn`).count(), 'one a spell').toBe(2);
+    await press(keep); await expect(gm.locator(CHAT_LOG)).toContainText(/keeps Armor sustained — Sorcery vs Force 4/); expect(await gm.evaluate(m => game.actors.getName(m).system.sustainedSpells.length, MAGE), 'nothing drops by itself').toBe(2);
+    await gm.evaluate(async m => { const a = game.actors.getName(m); await a.update({ 'system.sustainedSpells': [], 'system.wounds.stun.value': 0 }); await a.items.find(i => i.name === 'Sorcery').update({ 'system.rating': 6 }); }, MAGE);
+
+    // A limited spell at Force 8, Magic 6: off the Drain it drains as Force 6 and still hits as 8; off the cost it drains as 8.
+    const limited = async side => { await gm.evaluate(({ m, side }) => game.actors.getName(m).items.getName('Manabolt').update({ 'system.limitExclusive': side }), { m: MAGE, side }); await cast(gm, page, 'Manabolt', FOE, { force: 8, faces: hits(1), tn: 4 });
+      await press(last(gm, '.sr-spell-soak-btn')); const r = last(gm, '.sr-spell-resist-roll-btn'); await r.waitFor({ state: 'attached' }); const resist = Number(await last(gm, '.sr-soak-tn').inputValue());
+      await press(last(page, '.sr-drain-btn')); const t = last(page, '.sr-drain-tn'); await t.waitFor({ state: 'attached' }); return { resist, tn: Number(await t.inputValue()), card: flat(await page.locator(`${CHAT_LOG} .message`, { has: page.locator('.sr-drain-tn') }).last().innerText()) }; };
+    let l = await limited('drain'); expect([l.resist, l.tn]).toEqual([8, 3]); expect(l.card).toMatch(/Stun \(formula: \(DL\), F=6/);
+    l = await limited('cost'); expect([l.resist, l.tn]).toEqual([8, 4]); expect(l.card).toMatch(/Physical \(formula: \(DL\), F=8/);
+  });
+
+  test('a buff over an area ticks each friend; a detection spell rolled openly ends in what is sensed (SR3 pp.182-183, 191)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page;
+    const PAL = '__TEST Pal', FRIEND = '__TEST Friendly', LURK = '__TEST Lurker';
+    await make(gm, { name: PAL, ownerUserName: 'Player3', x: 1400, y: 1700 });
+    const friend = await make(gm, { name: FRIEND, type: 'npc', x: 1500, y: 1700 }), foe = await make(gm, { name: FOE, type: 'npc', x: 1600, y: 1700 }), lurk = await make(gm, { name: LURK, type: 'npc', x: 1700, y: 1700 });
+    await gm.evaluate(async ({ m, f, e, l }) => { const T = game.scenes.active.tokens; await T.get(f).update({ disposition: 1 }); await T.get(e).update({ disposition: -1 }); await T.get(l).update({ disposition: -1, hidden: true });
+      await game.actors.getName(m).createEmbeddedDocuments('Item', [{ name: 'Mass Calm', type: 'spell', system: { category: 'Illusion', type: 'Mana', target: '4', range: 'LOS (A)', drain: '(F/2)M', duration: 'Sustained', force: 6 } }]); }, { m: MAGE, f: friend.tokenId, e: foe.tokenId, l: lurk.tokenId });
+    // What the willing window has ticked, read as it opens.
+    await page.evaluate(() => { window.__ticks = null; window.__watch ??= setInterval(() => { const b = [...document.querySelectorAll('input[name="willing"]')]; if (b.length) window.__ticks = Object.fromEntries(b.map(e => [e.closest('label').textContent.replace(/\s+/g, ' ').trim(), e.checked])); }, 60); });
+    try {
+      let r = await cast(gm, page, 'Mass Calm', { x: 1450, y: 1750 }, { faces: hits(2), tn: 4 });
+      const ticks = await page.evaluate(() => window.__ticks), of = n => Object.entries(ticks).find(([k]) => k.startsWith(n))?.[1];
+      expect([of(MAGE), of(PAL), of(FRIEND), of(FOE)]).toEqual([true, true, true, false]);
+      const asked = await gm.locator(`${CHAT_LOG} .sr-spell-soak-btn`).allInnerTexts(); expect(asked.some(t => t.includes(FOE))).toBe(true); expect(asked.some(t => t.includes(MAGE) || t.includes(PAL) || t.includes(FRIEND)), 'no friend resists').toBe(false);
+
+      r = await cast(gm, page, 'Detect Life', null, { force: 4, sense: 'open', faces: hits(3) });
+      expect(r.text.detected).toContain(FOE); expect(r.text.detected, 'a hidden token is not named').not.toContain(LURK); expect(r.card).toMatch(/reaches 24 m/); expect(r.card).toMatch(/🔎 __TEST Friendly/);
+      const b = gm.locator(`${CHAT_LOG} .sr-spell-soak-btn`, { hasText: FOE }).last(); await b.waitFor({ state: 'attached' }); await press(b); const roll = last(gm, '.sr-spell-resist-roll-btn'); await roll.waitFor({ state: 'attached' }); await forceFaces(gm, hits(1)); await press(roll);
+      const c = gm.locator(`${CHAT_LOG} .message`, { hasText: /resists Detect Life/ }).last(); await c.waitFor(); expect(flat(await c.innerText())).toMatch(/🔎 __TEST Foe \(2 successes\)/); expect(await gm.locator(`${CHAT_LOG} .sr-assign-damage-btn`).count(), 'no wound').toBe(0);
+
+      r = await cast(gm, page, 'Clairvoyance', null, { force: 4, sense: 'secret' });
+      await expect(gm.locator(CHAT_LOG)).toContainText(/vs TN \d+/); expect(await gm.locator(`${CHAT_LOG} .sr-detect-reveal-btn`).count()).toBeGreaterThan(0);
+      const rev = last(gm, '.sr-detect-reveal-btn'), w = titled(gm, /^Reveal/); await press(rev); await w.waitFor(); await press(w.getByRole('button', { name: /cancel/i })); await expect(rev, 'Cancel leaves it').toBeEnabled();
+      await press(rev); await w.waitFor(); await w.locator('[name="words"]').fill('A locked room.'); await press(w.getByRole('button', { name: /^post$/i })); await expect(page.locator(CHAT_LOG)).toContainText('A locked room.'); await expect(rev, 'spent').toBeDisabled();
+      await fireAndForget(page, `await game.actors.getName('${MAGE}').items.getName('Combat Sense').rollSpell();`); const d = titled(page, /— Cast /); await d.waitFor(); expect(await d.locator('#spell-gmroll').isVisible().catch(() => false), 'Combat Sense is never secret').toBe(false); await closeDialogs(page);
+    } finally { await page.evaluate(() => { clearInterval(window.__watch); delete window.__watch; }); }
   });
 });

@@ -76,7 +76,7 @@ export async function run(t) {
   const actor = read('scripts/documents/SR3EActor.js');
   t.ok('the cast asks which targets are willing, only for a spell that may', /WillingTarget\.canBeWilling\(this\.system\.category\)[\s\S]{0,200}_promptWillingTargets/.test(item));
   t.ok('the answer rides the spell context', /willingTargetIds,/.test(item));
-  t.ok('a cancelled willing dialog cancels the cast', /picked === null\) return null/.test(item));
+  t.ok('a cancelled willing dialog cancels the cast', /picked === null\) return dropArea\(\)/.test(item));
   t.ok('the dialog is a DialogV2.wait with checkboxes, defaults from defaultWilling',
     /_promptWillingTargets[\s\S]{0,3000}type="checkbox" name="willing"[\s\S]{0,2500}DialogV2\.wait/.test(item)
     && /WillingTarget\.defaultWilling\(facts, category\)/.test(item));

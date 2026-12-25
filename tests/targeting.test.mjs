@@ -17,6 +17,7 @@ let rendered = null;
 globalThis.foundry.applications.api.DialogV2 = {
   async wait(cfg) {
     rendered = cfg.content;
+    if (cancels) return;   // Cancel, Esc or ✕: no callback runs
     const checked = /value="([^"]+)"[^>]*checked/.exec(cfg.content);
     cfg.buttons.find(b => b.action === 'confirm')
       ?.callback(null, null, { element: { querySelector: () => (checked ? { value: checked[1] } : null) } });
@@ -26,6 +27,8 @@ globalThis.foundry.applications.api.DialogV2 = {
 const { SR3EItem } = await import('../scripts/documents/SR3EItem.js');
 const { sceneFirst } = await import('../scripts/data/actor-scope.mjs');
 
+let cancels = false;
+const { readSource } = await import('./helpers/source.mjs');
 export const name = 'targeting';
 
 export async function run(t) {
@@ -62,6 +65,13 @@ export async function run(t) {
   const weaponAlone = await offer([]);
   t.eq('weapon path with no other actors offers nothing', weaponAlone.ids, []);
   t.is('weapon path with no targets returns null', weaponAlone.picked, null);
+
+  // Found by simulated play 2026-12-24: the first row was the answer before anyone pressed anything, so Cancel attacked them.
+  cancels = true;
+  t.is('Cancel picks nobody, never the first on the list', (await offer([grunt, rival])).picked, null);
+  t.is('…nor the caster of a spell', (await offer([], { allowSelf: true })).picked, null);
+  cancels = false;
+  t.ok('the pick starts empty', /let targetId = null;/.test(readSource('scripts/documents/SR3EItem.js')));
 
   /* ---- spells: self is offered, last, unchecked ---- */
   const spell = await offer([grunt, rival], { allowSelf: true });

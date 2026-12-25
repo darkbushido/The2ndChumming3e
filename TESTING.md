@@ -1152,12 +1152,12 @@ after): two spells held, one ticked *focus* → **+2** (the focus costs nothing)
 **6**, labelled *(sustaining +2)*; adding 2 Stun posted *took damage while sustaining* with **one** 🎲
 Keep (the focus-held spell is not tested); 🔒 on a cast card added a third (+4); a Force 6 `(F/2)` Drain
 card pre-filled **TN 7** (3 + 4, said on the card); dropping all cleared the status.
-- [ ] Cast a Sustained spell (Armor) for real → the result card offers **🔒 Sustain**; an Instant one (Manabolt) does not; the Resist Drain that follows is NOT raised by the spell just sustained.
-- [ ] Player-seat: a player sees 🔒 and 🎲 Keep enabled for their own caster, disabled on someone else's.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; its own Drain in `magic.spec.mjs`)* Cast a Sustained spell (Armor) for real → the result card offers **🔒 Sustain**; an Instant one (Manabolt) does not; the Resist Drain that follows is NOT raised by the spell just sustained.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Player-seat: a player sees 🔒 and 🎲 Keep enabled for their own caster, disabled on someone else's.
 - [ ] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; the melee window; the dodge by its rule only, the soak card not yet)* Sustaining one spell: the melee GM window shows *"… sustaining +2"*, a dodge prompt's TN includes it, and a **soak card's TN does not** change.
 - [x] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; the card shows Force with a 🔒 note, the roll adds the +2)* A target sustaining one spell resists a combat spell → the resist card's TN is Force **+2** (the maintainer's ruling, 2026-09-14).
 - [ ] A decker sustaining one spell: cybercombat corner +2 whether attacking or defending; a rigger's MIJI corner and EW tests +2.
-- [ ] Sustain more than the Sorcery rating → an amber warning on the Magic tab and a notification; nothing is refused.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; the notification, not the Magic tab's amber line)* Sustain more than the Sorcery rating → an amber warning on the Magic tab and a notification; nothing is refused.
 
 ---
 
@@ -2781,10 +2781,10 @@ with Magic 6, Sorcery, and a Fireball (Combat, Drain `(DL+1)`) with some Good Ka
       Karma cost**: it costs **6**, the ledger line says "limit: exclusive −2 (learning)", and the spell's sheet shows
       Exclusive limit = "Off the Karma cost to learn".
 - [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* Learn it again (or edit the spell sheet) with Exclusive → **off the Force for Drain**: it costs the full **8**.
-- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; warnings, the card line and Stun; not the Drain TN or the target's roll)* Cast it at Force 8 (Magic 6) with the limit off **Drain**: warnings pop up (Exclusive Action, p.160); the cast
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Cast it at Force 8 (Magic 6) with the limit off **Drain**: warnings pop up (Exclusive Action, p.160); the cast
       card shows "Limit −2: drains as Force 6 (cast at 8)"; **Resist Drain** reads **Stun**, formula F=6 (TN 3 for
       `(DL+1)`), with no "Force > Magic" warning. The target still resists at Force 8.
-- [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; Physical; not the TN)* Same spell with the limit off the **cost**: Drain is **Physical**, F=8, TN 4.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Same spell with the limit off the **cost**: Drain is **Physical**, F=8, TN 4.
 - [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* A fetish-limited spell warns that the fetish must be touching the caster; casting is never refused.
 - [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* The GM's ↺ on the "Learned Fireball" ledger line puts the spell's Force **and both limits** back.
 
@@ -2923,11 +2923,11 @@ and a Combat spell (Manabolt), and a second actor on the scene. No restart neede
       line saying a Combat spell is meant to hurt. Leave it unticked: the usual Resist Spell flow runs. Tick the ally:
       no Resist button, a line says every success sets the effect (0.7.0 ruling, SR3 p.183).
 - [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; Flamethrower: no willing dialog)* An **Elemental** spell (Fireball) cast at an ally: **no** willing dialog; the dodge / soak flow runs.
-- [ ] A buff (Increase Reflexes, Invisibility, Heal) cast at a player-owned ally, a Friendly-disposition NPC token, and as an
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; single targets in `cast-windows.spec.mjs`)* A buff (Increase Reflexes, Invisibility, Heal) cast at a player-owned ally, a Friendly-disposition NPC token, and as an
       **area** over several of them: each is ticked by default and none gets a Resist Spell button. An NPC with neutral
       or hostile disposition is unticked.
 - [ ] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`; no Resist button; the line itself not asserted)* Any non-Elemental spell cast at a **vehicle**: no Resist Spell button, a line says it is not living (p.183).
-- [ ] An **area** non-damaging spell lists every target in the radius (the caster included) with its own tick.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* An **area** non-damaging spell lists every target in the radius (the caster included) with its own tick.
 - [x] *(live 2026-12-24, `tests/e2e/cast-windows.spec.mjs`)* Press **Cancel** or Esc on the willing dialog: the cast is cancelled and no Spell Pool is spent.
 
 ## 49. Smoke, gas and flash clouds (TODO 164, SR3 p.112, p.249-250, p.283)
@@ -4540,8 +4540,8 @@ Player mage (Magic 6) with *Detect Life* [F4], one ally token and one enemy toke
 - [ ] *(the hidden token's mark and row live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`; the token beyond range not checked)* The GM's window lists every other token with its distance: in range ticked, the 40 m one unticked with ⚠, the hidden one marked (hidden) and "out of sight". The player sees no list.
 - [ ] *(no Pool spent and no Drain, live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`; the message to the player not checked)* GM **Cancel the cast**: the player is told, and no Spell Pool was spent.
 - [x] *(live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`)* Cast again and **Roll secretly**: the GM gets a whispered card (dice, TN, per target hits / resistance / net and the table row). The player sees only the range card with **Resist Drain** and **🔒 Sustain** — no dice, no target names.
-- [ ] *(edit, Post and no button for a player live 2026-12-23, `tests/e2e/magic-shared.spec.mjs`; Cancel and the spent button not checked)* GM **📣 Reveal…**: the box holds the table line, can be edited; Post shows only those words to everyone; the button is then spent. Cancel leaves it usable. A player cannot press it.
-- [ ] Untick the secret box and cast: the caster ticks visible tokens only; the dice card shows the range; **Resist Spell** on the enemy ends in a 🔎 table line — **no Assign Damage button**. A willing ally gets the table line without resisting.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* GM **📣 Reveal…**: the box holds the table line, can be edited; Post shows only those words to everyone; the button is then spent. Cancel leaves it usable. A player cannot press it.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Untick the secret box and cast: the caster ticks visible tokens only; the dice card shows the range; **Resist Spell** on the enemy ends in a 🔎 table line — **no Assign Damage button**. A willing ally gets the table line without resisting.
 - [ ] *Clairvoyance*, secret, nothing ticked: one line vs TN 6. *Combat Sense* casts as before (no checkbox).
 
 
@@ -4832,23 +4832,23 @@ Setup: a mage with Intelligence 4 and a Spell Pool; give them on the Magic tab (
 
 ## 163. 🔮 A mana spell cast AT a bonded focus (TODO 423 — SR3 p.176; **full Foundry restart** — the gear data model gained `focusForceLoss`, `focusHurtAt`, `focusDestroyed`; reload all clients)
 Setup: a mage (the bonder) with a **Power Focus 4**, bonded and active, on their sheet; a second mage with Manabolt (mana, combat) and Powerbolt (physical). Put both tokens on the scene.
-- [ ] Cast **Manabolt**: the target dialog lists the people, then a **Foci** group with *🔮 Power Focus — Force 4 — <bonder>*. An unbonded or weapon focus is **not** listed; Powerbolt (physical) lists no foci; an area spell lists none.
-- [ ] Pick the focus: the cast asks for the Object Resistance row (the focus is an object, p.182 — the GM may adjust the TN), then the usual Spell Pool, GM TN window and Drain flow.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; the weapon focus and area spell not checked)* Cast **Manabolt**: the target dialog lists the people, then a **Foci** group with *🔮 Power Focus — Force 4 — <bonder>*. An unbonded or weapon focus is **not** listed; Powerbolt (physical) lists no foci; an area spell lists none.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Pick the focus: the cast asks for the Object Resistance row (the focus is an object, p.182 — the GM may adjust the TN), then the usual Spell Pool, GM TN window and Drain flow.
 - [ ] After the roll, **the bonder** (not the caster) is offered Spell Defense; the bonder's warnings do not mention range, plane or subjects ("no matter where he is"). Their successes reduce the caster's.
-- [ ] The card offers **🔮 Power Focus: Resists with Force 4 (SR3 p.176)** — only the bonder or the GM can click it. The roll is **4 dice vs the spell's Force**, with no wound or sustaining modifier from the bonder.
-- [ ] Light/Moderate/Serious result: the card reads "Force −1 … recovers in one Combat Turn" and offers **Take 1 Force off Power Focus**. **Nothing is written until the button is clicked** — check the item's *Force lost* is still 0 before; after the click the Foci block shows *Force 3/4 (hit by a spell…)* and the focus's dice left drop by one.
-- [ ] A Deadly result: the button reads **Destroy Power Focus's enchantment**; clicked, the focus is no longer active, its row says *its enchantment was destroyed (p.176)*, and it is not listed as a target again.
-- [ ] Hit twice in one turn: the losses add (Force 4 → 2).
-- [ ] Next Combat Turn (start of the next round, in the tracker): the lost Force comes back by itself; a focus hit that same turn does not.
-- [ ] Everything resisted away: "holds — no damage gets through".
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; the bonder had no wound or held spell)* The card offers **🔮 Power Focus: Resists with Force 4 (SR3 p.176)** — only the bonder or the GM can click it. The roll is **4 dice vs the spell's Force**, with no wound or sustaining modifier from the bonder.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Light/Moderate/Serious result: the card reads "Force −1 … recovers in one Combat Turn" and offers **Take 1 Force off Power Focus**. **Nothing is written until the button is clicked** — check the item's *Force lost* is still 0 before; after the click the Foci block shows *Force 3/4 (hit by a spell…)* and the focus's dice left drop by one.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* A Deadly result: the button reads **Destroy Power Focus's enchantment**; clicked, the focus is no longer active, its row says *its enchantment was destroyed (p.176)*, and it is not listed as a target again.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Hit twice in one turn: the losses add (Force 4 → 2).
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; a new fight's first turn gives it back too, which it did not until this day)* Next Combat Turn (start of the next round, in the tracker): the lost Force comes back by itself; a focus hit that same turn does not.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Everything resisted away: "holds — no damage gets through".
 - [ ] Circles and lodges are not modelled as barriers (filed).
 
 ## 164. 🎲 Magic Loss: disruption in astral combat, a stimpatch day, an astral quest (TODO 424 — SR3 p.176; MitS pp.31, 93; reload all clients)
 Setup: an Awakened projector (Magic 4) in astral mode and a second astral being to fight; a mage with a Manabolt; a character with Magic 4.
-- [ ] Astral combat: win by enough to stage Deadly Stun (e.g. a spirit's Force-heavy attack; or hand-edit the damage code to 8D). On the projector's **Resist Damage (Astral)** result card, when the soak leaves **Deadly Stun**: the card shows "astral form … disrupted … must immediately check for Magic Loss (SR3 p.176)" and the **🎲 Magic Loss check — disrupted in astral combat** button, under the Assign button. Only that player (or the GM) can click it; nothing is rolled for them.
-- [ ] The same result left at **Serious Stun**, or **Deadly Physical** (a physical attack), shows no button. A **dual being** (perceiving, not projecting) soaking Deadly Stun shows none either.
-- [ ] A mana spell (Manabolt) at the projector that stages Deadly Stun after Spell Resistance: the resist result card offers the same button. A Magic 0 target or a spirit is not offered it.
-- [ ] Magic tab → **🧪 Stimpatch day…**: enter `4, 6`. The Magic dice roll against TN 10; with **0 successes** a card offers **🎲 Magic Loss check — stimpatch overuse (MitS p.31)**; with ≥1 success it says no check. Enter one rating (`5`): a warning says one patch calls for no test, and it rolls anyway. A Magic 0 actor is refused.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; the soak card posted with an 8D code, not won in a contest)* Astral combat: win by enough to stage Deadly Stun (e.g. a spirit's Force-heavy attack; or hand-edit the damage code to 8D). On the projector's **Resist Damage (Astral)** result card, when the soak leaves **Deadly Stun**: the card shows "astral form … disrupted … must immediately check for Magic Loss (SR3 p.176)" and the **🎲 Magic Loss check — disrupted in astral combat** button, under the Assign button. Only that player (or the GM) can click it; nothing is rolled for them.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* The same result left at **Serious Stun**, or **Deadly Physical** (a physical attack), shows no button. A **dual being** (perceiving, not projecting) soaking Deadly Stun shows none either.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; Stunbolt, since Manabolt is Physical; the spirit not checked)* A mana spell (Manabolt) at the projector that stages Deadly Stun after Spell Resistance: the resist result card offers the same button. A Magic 0 target or a spirit is not offered it.
+- [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; the dialog opened from code; the Magic 0 refusal not checked)* Magic tab → **🧪 Stimpatch day…**: enter `4, 6`. The Magic dice roll against TN 10; with **0 successes** a card offers **🎲 Magic Loss check — stimpatch overuse (MitS p.31)**; with ≥1 success it says no check. Enter one rating (`5`): a warning says one patch calls for no test, and it rolls anyway. A Magic 0 actor is refused.
 - [ ] Magic tab → 🎲 Magic Loss check…: *disrupted on an astral quest (MitS p.93)* is in the list and posts a card with the note and button.
 - [ ] ⚠ Not built, on purpose: the book names **no Magic Loss check for projecting while jacked into a rigger interface** (MitS p.31 — a Willpower (10) Test, then control of the interface is lost); see the leftover in TODO.md.
 

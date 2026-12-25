@@ -12056,5 +12056,21 @@ MUTANTS.push(
     was: 'A resisted spell with no damage lost its name on the roll, so a Body Threshold and the spell text were never stated (found 2026-12-24)',
     source: { file: 'scripts/documents/SR3EActor.js', to: "        noDamage:        payload.noDamage,\n        spellName:       payload.spellName,", from: "        noDamage:        payload.noDamage," },
   },
+  {
+    id: 'focus-force-waits-for-the-old-round', suite: 'focus-target',
+    was: 'A focus hurt in round 3 of one fight got its Force back only in round 4 of the next (found 2026-12-24)',
+    ...FOCI, method: 'toRecover',
+    impl: (foci, turn) => (foci ?? []).filter(f => f && f.loss > 0 && !f.destroyed && Number(f.hurtAt) < Number(turn)).map(f => f.id),
+  },
+  {
+    id: 'cancelled-spell-pool-casts-anyway', suite: 'elemental-spells',
+    was: 'Cancel in the Spell Pool window cast the spell with no pool dice (found 2026-12-24)',
+    source: { file: 'scripts/documents/SR3EItem.js', to: 'if (magicDice === null) return dropArea();', from: 'if (magicDice === null) magicDice = 0;' },
+  },
+  {
+    id: 'cancelled-target-attacks-the-first', suite: 'targeting',
+    was: 'Cancel, Esc or the close button in Select Target attacked the first person listed (found 2026-12-24)',
+    source: { file: 'scripts/documents/SR3EItem.js', to: 'let targetId = null;', from: 'let targetId = rows[0].ref;' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

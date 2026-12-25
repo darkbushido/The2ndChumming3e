@@ -4488,7 +4488,7 @@ export class SR3EItem extends Item {
         <span>🔮 ${foundry.utils.escapeHTML(r.name)} <span style="font-size:10px;color:var(--sr-muted)">Force ${r.force} — ${foundry.utils.escapeHTML(r.owner.name)}</span></span>
       </label>`).join('')}` : '';
 
-    let targetId = rows[0].ref;
+    let targetId = null;   // Cancel, Esc and ✕ pick nobody; Confirm reads the ticked row
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${attacker.name} — ${title}` },
       content: `<div class="sr-target-list">${choices}${fociChoices}</div>`,
@@ -5730,7 +5730,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
    */
   static async _promptMagicPool(actor, maxDice, note = '') {
     if (maxDice <= 0) return 0;
-    let result = 0;
+    let result = null;   // null = cancelled, which stops the cast; 0 = Confirm with none
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${actor.name} — Spell Pool` },
       content: `
@@ -5937,6 +5937,12 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     let committedDodgeDice = 0;
     let aoeRegionId = null, aoeMarkerId = null, aoeCenter = null;
     let senseSubject = null;
+    /** A cancelled cast: the area marker was drawn when the centre was placed, and none may stay. */
+    const dropArea = async () => {
+      if (aoeRegionId) await canvas.scene?.deleteEmbeddedDocuments('Region', [aoeRegionId]).catch(() => {});
+      if (aoeMarkerId) game.sr3e._blastMarkers?.get(aoeMarkerId)?.destroy();
+      return null;
+    };
     // Extended Sense and the line-of-sight version are learned into the spell; Drain Level +1 each (MitS p.140, TODO 383).
     const senseExtended = DetectionSpells.isExtended(this);
     const senseLOS      = DetectionSpells.isLOS(this);
@@ -6012,7 +6018,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     const isFling = SpellTarget.kind(this.system.target, this.name) === 'fling';   // a ranged attack (p.197)
     if (WillingTarget.canBeWilling(this.system.category) && !isFling && !isClout && targetActors.length) {
       const picked = await SR3EItem._promptWillingTargets(actor, targetActors, this.name, this.system.category);
-      if (picked === null) return null;   // cancelled
+      if (picked === null) return dropArea();   // cancelled
       willingTargetIds = WillingTarget.carriedIds(this.system.category, targetActors.map(t => actorRef(t)), picked);
     }
 
@@ -6035,7 +6041,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     const tnInputs = targetActors.length
       ? await SR3EItem._promptSpellTNInputs(actor, targetActors, this, force, { asFocus: !!focusTarget })
       : { perTarget: {}, shared: {} };
-    if (tnInputs === null) return null;   // cancelled — nothing spent yet
+    if (tnInputs === null) return dropArea();   // cancelled — nothing spent yet
     const parseFor = t => SR3EItem._parseSpellTarget(spellTarget, t, force, spellType,
       { spellName: this.name, asFocus: !!focusTarget, inputs: tnInputs.perTarget[SpellPerTarget.key(t)] ?? {} });
     // Shielding (MitS p.79): +1 TN per die on a protected target, capped per initiate at their grade.
@@ -6098,10 +6104,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
             : 'elemental spell, regardless of range (p.183). Wounds and sustaining are added at the roll.'),
       }, { timeout: 300_000 });
       if (negotiation === null) {              // GM cancelled the cast — nothing spent yet
-        // …but the area marker was drawn when the centre was placed; a cancelled cast leaves none.
-        if (aoeRegionId) await canvas.scene?.deleteEmbeddedDocuments('Region', [aoeRegionId]).catch(() => {});
-        if (aoeMarkerId) game.sr3e._blastMarkers?.get(aoeMarkerId)?.destroy();
-        return null;
+        return dropArea();
       }
 
       const gmDelta = Number.isFinite(negotiation?.tn) ? negotiation.tn - tn : 0;
@@ -6140,6 +6143,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       // "No more Spell Pool dice can be added to the test than the Sorcery dice allocated" (SR3 p.182) — TODO 123.
       magicDice = await SR3EItem._promptMagicPool(actor, SpellPoolCap.sorceryTest(availMagic, sorceryDice),
         SpellPoolCap.note(availMagic, sorceryDice));
+      if (magicDice === null) return dropArea();   // cancelled — nothing spent yet
       // A secret cast spends on the GM's client, once the GM has confirmed it.
       if (magicDice > 0 && !gmRolls) {
         // Roll the grant, not the request — see tests/pool-spend.test.mjs.

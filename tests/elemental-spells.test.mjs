@@ -172,6 +172,8 @@ export async function run(t) {
   t.ok('only an ELEMENTAL area drops the Target rows — cover still counts for a Manaball (p.182)',
     /area:\s+isAoE && isElemental,/.test(cast));
   t.ok('…BEFORE the Spell Pool is committed', cast.indexOf("'sr3e.spell.negotiate'") < cast.indexOf('_promptMagicPool('));
+  t.ok('Cancel in the Spell Pool window stops the cast; 0 dice is Confirm', /if \(magicDice === null\) return dropArea\(\)/.test(readSource('scripts/documents/SR3EItem.js')) && /let result = null;[^\n]*\n\s*await[^\n]*\n\s*window: \{ title: `\$\{actor\.name\} — Spell Pool`/.test(readSource('scripts/documents/SR3EItem.js')));
+  t.is('every window after the area is placed takes its marker away on Cancel', (cast.match(/return dropArea\(\)/g) ?? []).length, 4);
   t.ok('…after the targets are known', cast.indexOf('let targetTNs') < cast.indexOf("'sr3e.spell.negotiate'"));
   t.ok('the GM\'s difference moves the roll\'s TN', /tn\s+= Math\.max\(2, tn \+ gmDelta\)/.test(cast));
   t.ok('…and every target\'s own TN', /targetTNs = Object\.fromEntries\([^\n]*n \+ gmDelta/.test(cast));
@@ -179,7 +181,7 @@ export async function run(t) {
   t.ok('a failed cast says where its TN came from, as a successful one does',
     /0 successes vs TN \$\{tn\}\$\{tnWhy\}/.test(readSource('scripts/documents/SR3EActor.js')));
   t.ok('a failed cast says what raised its Drain too', /no effect\$\{drainWhy\.length/.test(readSource('scripts/documents/SR3EActor.js')));
-  t.ok('a GM cancel stops the cast', /if \(negotiation === null\) \{[\s\S]{0,400}return null;/.test(cast));
+  t.ok('a GM cancel stops the cast', /if \(negotiation === null\) \{[\s\S]{0,400}return dropArea\(\);/.test(cast));
 
   const query = read('scripts/SR3EQuery.js');
   const neg = query.slice(query.indexOf("CONFIG.queries['sr3e.spell.negotiate']"),

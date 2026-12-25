@@ -48,6 +48,7 @@ export async function run(t) {
   t.ok('hit this turn: not yet', Foci.toRecover([hurt], 3).length === 0);
   t.ok('hit last turn: back', Foci.toRecover([hurt], 4).includes('h'));
   const ruined = { ...mk({ focusDestroyed: true, focusForceLoss: 4, focusHurtAt: 1 }), id: 'x' };
+  t.ok('hit in round 3 of the last fight: back in round 1 of the next', Foci.toRecover([hurt], 1).includes('h'));
   t.ok('a destroyed one does not recover', Foci.toRecover([ruined], 9).length === 0);
 
   /* ── The cast: a focus is an object, TN from the Object Resistance Table (p.182) ── */
