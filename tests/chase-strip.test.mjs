@@ -31,7 +31,6 @@ export async function run(t) {
     [{ kind: 'opening', rate: 25 }, { kind: 'closing', rate: 10 }, { kind: 'opening', rate: 25 }, { kind: 'opening', rate: 10 }, 'holding']);
   t.eq('…and the layout passes the distance through', ChaseStrip.layout([row('Q', { isQuarry: true, speed: 100 }), row('A', { distance: -50, speed: 130 })]).lanes[0].trend, { kind: 'opening', rate: 30 });
 
-  t.eq('damage fill: damage over twice Body, clamped 0..1', [ChaseStrip.damageFill(0, 4), ChaseStrip.damageFill(4, 4), ChaseStrip.damageFill(99, 4), ChaseStrip.damageFill(-2, 4)], [0, 0.5, 1, 0]);
 
   // The book's chase (p.142): Rigger X's Mach 6 is the quarry at 250, two cruisers pursue at 275, 300 m and 301 m behind… then 269 m after turn one.
   const chase = [row('Cruiser2', { distance: 300, speed: 275 }), row('Mach6', { isQuarry: true, speed: 250 }), row('Cruiser1', { distance: 120, speed: 275 })];
@@ -58,8 +57,8 @@ export async function run(t) {
   t.eq('…with a quarry the caption is Quarry, or the metres', L.lanes.map(l => ChaseStrip.where(l)), ['Quarry', '120 m behind', '300 m behind']);
   t.eq('rows with no id are skipped, and an empty chase lays out nothing', [ChaseStrip.layout([{ name: 'x' }]).lanes.length, ChaseStrip.layout(undefined).lanes.length], [0, 0]);
 
-  const dmg = ChaseStrip.layout([row('Q', { isQuarry: true, damage: 6, body: 4, condition: 'serious', label: 'Serious' })]).lanes[0];
-  t.eq('damage rides on the lane: condition, label, fill', [dmg.condition, dmg.label, dmg.damageFill], ['serious', 'Serious', 0.75]);
+  const dmg = ChaseStrip.layout([row('Q', { isQuarry: true, damage: 6, condition: 'serious', label: 'Serious' })]).lanes[0];
+  t.eq('damage rides on the lane: condition, label, fill', [dmg.condition, dmg.label, dmg.damageFill], ['serious', 'Serious', 0.6]);
 
   /* ── the window: wired into the tracker, display only ─────────────────────── */
   const src = read('scripts/SR3EVehicleChase.js');

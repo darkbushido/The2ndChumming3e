@@ -38,6 +38,7 @@ import { VehicleArmor } from '../data/vehicle-armor.mjs';
 import { Movement } from '../data/movement.mjs';
 import { GrenadeTiming } from '../data/grenade-timing.mjs';
 import { MiniGrenade } from '../data/mini-grenade.mjs';
+import { VehicleDamage } from '../data/vehicle-damage.mjs';
 import { VehicleMods, vehicleStat } from '../data/vehicle-mods.mjs';
 import { OffRoad } from '../data/off-road.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
@@ -2152,9 +2153,7 @@ _ensureAttributeValues(attr) {
 _prepareVehicle(sys, attr) {
   if (!sys.derived) sys.derived = {};
   if (!sys.damage)  sys.damage  = { value: 0 };
-  const body = attr.body?.base ?? 4;
-  sys.derived.damageMax      = body * 2;
-  sys.derived.damageDisabled = body;
+  sys.derived.damageMax = VehicleDamage.BOXES;   // ten boxes, whatever the Body · SR3 p.145
   // What the mods change (TODO 265, `vehicle-mods.mjs`): the effective figures, never saved — the typed `base` stays the
   // vehicle's own. `attributes.X.value` is bound by no input; ECM / ECCM go to `derived.ew` (their inputs bind `ew.X`).
   const mods = VehicleMods.effective(this, this.items ?? []);
@@ -6622,25 +6621,8 @@ _prepareCharacter(sys, attr) {
     }
   }
 
-  /**
-   * A vehicle's damage level from its filled boxes.
-   *
-   * ⚠ Vehicles do NOT use the character Condition Monitor. Their track is `Body × 2` boxes
-   * (`_prepareVehicle`), with the vehicle disabled at `Body`. The bands are therefore
-   * proportional to the track rather than the fixed 1/3/6 a character uses — copying the
-   * character thresholds onto a vehicle would make a Body 6 truck Serious at 6 of 12 boxes
-   * and a Body 2 drone Serious at 6 of 4, which it can never reach.
-   */
-  static vehicleDamageLevel(boxes, maxBoxes) {
-    const b = Math.max(0, Math.trunc(Number(boxes) || 0));
-    const m = Math.max(1, Math.trunc(Number(maxBoxes) || 1));
-    if (b <= 0) return null;
-    const frac = b / m;
-    if (frac >= 1)    return 'D';
-    if (frac >= 0.75) return 'S';
-    if (frac >= 0.5)  return 'M';
-    return 'L';
-  }
+  /** A vehicle's damage level from its filled boxes: ten boxes whatever the Body · SR3 p.145 (`data/vehicle-damage.mjs`). */
+  static vehicleDamageLevel(boxes) { return VehicleDamage.level(boxes); }
 
   /**
    * Crash / impact damage from speed · *SR3 p.145, p.147*
@@ -8305,8 +8287,7 @@ _prepareCharacter(sys, attr) {
 
   /** The rigger's Dodge Test TN against this attack: Handling with Driving and Dodge modifiers (p.149). */
   static riggerDodgeTN(vehicle, rigger, { burstRounds = 0, shotgunSpread = 0 } = {}) {
-    const level = SR3EActor.vehicleDamageLevel(vehicle.system.damage?.value ?? 0,
-      vehicle.system.derived?.damageMax ?? ((vehicle.system.attributes?.body?.base ?? 4) * 2));
+    const level = SR3EActor.vehicleDamageLevel(vehicle.system.damage?.value ?? 0);
     return Rigging.vehicleDodge({
       handling:  OffRoad.handling(vehicle),
       vcrLevel:  rigger.vcr,
@@ -11463,9 +11444,7 @@ _prepareCharacter(sys, attr) {
         const max     = doc.system.derived?.woundMax ?? (doc.system.rating ?? 1) * 2;
         await doc.update({ 'system.woundValue': Math.min(max, current + boxes) });
       } else if (kind === 'vehicle') {
-        const current = doc.system.damage?.value ?? 0;
-        const max     = (doc.system.attributes?.body?.base ?? 4) * 2;
-        await doc.update({ 'system.damage.value': Math.min(max, current + boxes) });
+        await doc.update({ 'system.damage.value': VehicleDamage.add(doc.system.damage?.value, boxes) });
       } else if (kind === 'ward') {
         const current   = doc.system.damage ?? 0;
         const max       = doc.system.maxForce ?? 1;

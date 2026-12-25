@@ -2260,7 +2260,7 @@ export class SR3EItem extends Item {
     // Commit the rounds to the phase counter (recoil accumulates, SR3 p.153) and, for a side-firing fixed mount, post the
     // Handling penalty and OFFER the Crash Test — never rolled for them (SR3 p.307, R3R p.136; TODO 308).
     const vRounds = VehicleWeaponRecoil.roundsFor(vFire.mode, vFire.rounds);
-    if (vRounds > 0) await actor.update({ 'system.roundsFiredThisPhase': (actor.system.roundsFiredThisPhase ?? 0) + vRounds });
+    if (vRounds > 0) await actor.update({ 'system.roundsFiredThisPhase': (vFire.before ?? actor.system.roundsFiredThisPhase ?? 0) + vRounds });
     await SR3EItem._postSideFireCard(actor, vmount, vFire.recoilTN);
 
     return actor.rollPool(finalPool, tn, label, options);
@@ -2273,6 +2273,7 @@ export class SR3EItem extends Item {
   static async _promptVehicleFireMode(weapon, vehicle, profile, comp, mount) {
     const halve = !!mount?.halve;
     const before = vehicle.system?.roundsFiredThisPhase ?? 0;
+    const firedBefore = el => Math.max(0, parseInt(el.querySelector('#vfm-before')?.value) || 0);   // editable: nothing clears it outside a fight
     const esc = v => foundry.utils.escapeHTML(String(v ?? ''));
     const labels = { SS: 'SS — single shot', SA: 'SA — semi-auto', BF: 'BF — burst fire', FA: 'FA — full auto' };
     const modeOpts = profile.modes.map(m => `<option value="${m}">${labels[m]}</option>`).join('');
@@ -2293,10 +2294,10 @@ export class SR3EItem extends Item {
           el.querySelector('#vfm-fa-row').style.display = fa ? '' : 'none';
           const n = parseInt(el.querySelector('#vfm-fa')?.value) || 3;
           const c = parseInt(el.querySelector('#vfm-comp')?.value) || 0;
-          const tn = VehicleWeaponRecoil.recoilTN({ mode, roundsBefore: before, roundsThisShot: n, comp: c, heavy: profile.heavy, halve });
+          const tn = VehicleWeaponRecoil.recoilTN({ mode, roundsBefore: firedBefore(el), roundsThisShot: n, comp: c, heavy: profile.heavy, halve });
           out.textContent = `Recoil +${tn} to the target number`;
         };
-        el.querySelectorAll('#vfm-mode, #vfm-fa, #vfm-comp').forEach(x => x.addEventListener('input', upd));
+        el.querySelectorAll('#vfm-mode, #vfm-fa, #vfm-comp, #vfm-before').forEach(x => x.addEventListener('input', upd));
         upd();
       },
       content: `
@@ -2304,10 +2305,11 @@ export class SR3EItem extends Item {
         ${profile.heavy && !halve ? '<p style="font-size:12px;color:var(--sr-amber);margin:0 0 6px">⚠ Heavy weapon: 2× uncompensated recoil (SR3 p.153)</p>' : ''}
         ${comp.warnings.map(w => `<p style="font-size:12px;color:var(--sr-amber);margin:0 0 6px">⚠ ${esc(w)}</p>`).join('')}
         ${(comp.notes ?? []).map(n => `<p style="font-size:12px;color:var(--sr-muted);margin:0 0 6px">${esc(n)}</p>`).join('')}
-        <p style="font-size:12px;margin:0 0 6px">Rounds already fired this phase: <strong>${before}</strong> · compensation: ${partsLine}</p>
+        <p style="font-size:12px;margin:0 0 6px">Compensation: ${partsLine}</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px">
           <label>Mode <select id="vfm-mode">${modeOpts}</select></label>
           <label>Compensation <input type="number" id="vfm-comp" value="${comp.rc}" min="0"/></label>
+          <label>Rounds already fired this phase <input type="number" id="vfm-before" value="${before}" min="0"/></label>
           <label id="vfm-fa-row" style="display:none">Full-auto rounds <input type="number" id="vfm-fa" value="10" min="3" max="10"/></label>
         </div>
         <p id="vfm-out" style="font-weight:bold;margin:8px 0 0"></p>`,
@@ -2317,8 +2319,8 @@ export class SR3EItem extends Item {
           const mode = el.querySelector('#vfm-mode')?.value ?? 'SS';
           const rounds = mode === 'FA' ? Math.min(10, Math.max(3, parseInt(el.querySelector('#vfm-fa')?.value) || 3)) : VehicleWeaponRecoil.roundsFor(mode);
           const c = Math.max(0, parseInt(el.querySelector('#vfm-comp')?.value) || 0);
-          result = { mode, rounds, comp: c,
-            recoilTN: VehicleWeaponRecoil.recoilTN({ mode, roundsBefore: before, roundsThisShot: rounds, comp: c, heavy: profile.heavy, halve }) };
+          result = { mode, rounds, comp: c, before: firedBefore(el),
+            recoilTN: VehicleWeaponRecoil.recoilTN({ mode, roundsBefore: firedBefore(el), roundsThisShot: rounds, comp: c, heavy: profile.heavy, halve }) };
         } },
         { label: 'Cancel', action: 'cancel' },
       ],

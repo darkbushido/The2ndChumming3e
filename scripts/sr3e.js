@@ -3003,9 +3003,8 @@ Hooks.on('preUpdateActor', (actor, changes, options) => {
   if (actor.type !== 'vehicle') return;
   const next = changes.system?.damage?.value;
   if (next === undefined || actor.system?.controlMode !== 'vcr' || !actor.system?.driverActorId) return;
-  const max   = actor.system.derived?.damageMax ?? ((actor.system.attributes?.body?.base ?? 4) * 2);
   const stage = RiggerShock.feedbackStage(
-    SR3EActor.vehicleDamageLevel(actor.system.damage?.value ?? 0, max), SR3EActor.vehicleDamageLevel(next, max));
+    SR3EActor.vehicleDamageLevel(actor.system.damage?.value ?? 0), SR3EActor.vehicleDamageLevel(next));
   if (stage) options.sr3eRiggerFeedback = stage;
 });
 Hooks.on('updateActor', (actor, _changes, options, userId) => {

@@ -182,6 +182,8 @@ skill is the per-test cap (SR3 p.44, p.134, p.147); unrigged drivers get none (S
 (SR3 p.306) is a vehicle tick (TODO 231).
 1 success = manoeuvre succeeds; 0 → GM calls a Crash Test.
 
+**Vehicle damage** is ten boxes whatever the Body (SR3 p.145, p.149): Light 1, Moderate 3, Serious 6, Destroyed 10 — `data/vehicle-damage.mjs`, the only place it is decided. There is no "disabled" step in the book. A vehicle's `roundsFiredThisPhase` clears with its driver's combat phase (`SR3ECombat._resetRecoil`).
+
 **💥 Crash** (TODO 74) — `SR3EVehicleSheet.runCrash(vehicle)`, from the Stats tab, the Vehicle Tools HUD
 menu, and a 💥 on a failed Driving Test (`crashOnFailVehicleId`). Speed asked in km/h, converted by
 `SR3EActor.crashDamageFromKmh` (÷ 1.2 → m/turn). The Crash Test **is** `runDrivingTest` in crash mode

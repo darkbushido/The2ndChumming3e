@@ -15,6 +15,9 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 
 ### Rules that changed
 
+- ⚠ **A vehicle has ten boxes of damage, whatever its Body** (SR3 p.145): Light at 1, Moderate at 3, Serious at 6, destroyed at 10. The sheet always drew ten, but hits stopped at twice the Body, so a small car could never be destroyed, and the modifiers for a big truck came far too late.
+- **A vehicle's gun remembers the rounds it fired this phase**, so a second burst carries the recoil of the first (SR3 p.153). The count is a box you can change in the Fire Mode & Recoil window.
+- **Drone Comprehension rolls the drone's Pilot Rating.** It offered one die for any drone.
 - ⚠ **Fashion drains +1(L)**, as printed (MitS p.147), not +1(M). Owned copies are corrected by the migration.
 - ⚠ **Personal Thermostat has range LOS**, as printed (TWL p.119), not Personal. Owned copies are corrected by the migration.
 - ⚠ **An initiate's Magic rises past 6** (MitS p.58). It was held at Essence, so each grade above it gave no Magic and an adept no Power Point. Each grade now sits on top of what Essence allows; check your initiates' Magic after updating.

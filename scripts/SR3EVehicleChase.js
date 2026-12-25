@@ -8,6 +8,7 @@ import { vehicleStat } from './data/vehicle-mods.mjs';
 import { OffRoad } from './data/off-road.mjs';
 import { VehicleTypes } from './data/vehicle-types.mjs';
 import { ChaseStrip } from './data/chase-strip.mjs';
+import { VehicleDamage } from './data/vehicle-damage.mjs';
 import { EdgesFlaws } from './data/edges-flaws.mjs';
 
 const VEHICLE_TYPES = [
@@ -360,7 +361,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
       return {
         id: p.id, name: v?.name ?? 'Vehicle', img: v?.prototypeToken?.texture?.src || v?.img || '',
         isQuarry: !!p.isQuarry, distance: p.distance, speed: p.speed, accel: v ? vehicleStat(v, 'accel') : 0,
-        damage: v?.system?.damage?.value ?? 0, body: v?.system?.attributes?.body?.base ?? 4,
+        damage: v?.system?.damage?.value ?? 0,
         condition: info.condition, label: info.label,
       };
     });
@@ -504,7 +505,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
                 <span>Maneuver</span><strong id="p-${pid}-sm">${maneuver ?? '?'}</strong>
               </div>
               ${dmgInfo.condition !== 'none' ? `
-              <div class="chase-score-row" style="color:${dmgInfo.isDisabled || dmgInfo.isDestroyed ? '#c94040' : '#d49030'};">
+              <div class="chase-score-row" style="color:${dmgInfo.isDestroyed ? '#c94040' : '#d49030'};">
                 <span>Damage</span><strong>${dmgDisplay}</strong>
               </div>` : ''}
             </div>
@@ -611,17 +612,15 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
   }
 
   _vehicleDamageInfo(vehicleActorId) {
-    const none = { condition: 'none', label: 'None', tnMod: 0, initPenalty: 0, speedMod: 1.0, isDisabled: false, isDestroyed: false };
+    const none = { condition: 'none', label: 'None', tnMod: 0, initPenalty: 0, speedMod: 1.0, isDestroyed: false };
     const vehicle = actorFrom(vehicleActorId);
     if (!vehicle) return none;
-    const sys    = vehicle.system;
-    const body   = sys.attributes?.body?.base ?? 4;
-    const dmgVal = sys.damage?.value ?? 0;
-    if (dmgVal >= body * 2) return { condition: 'destroyed', label: '⚠ DESTROYED', tnMod: 3, initPenalty: 3, speedMod: 0.5, isDisabled: true,  isDestroyed: true  };
-    if (dmgVal >= body)     return { condition: 'disabled',  label: '⚠ DISABLED',  tnMod: 3, initPenalty: 3, speedMod: 0.5, isDisabled: true,  isDestroyed: false };
-    if (dmgVal >= 6)        return { condition: 'serious',   label: 'Serious',      tnMod: 3, initPenalty: 3, speedMod: 0.5, isDisabled: false, isDestroyed: false };
-    if (dmgVal >= 3)        return { condition: 'moderate',  label: 'Moderate',     tnMod: 2, initPenalty: 2, speedMod: 0.75, isDisabled: false, isDestroyed: false };
-    if (dmgVal >= 1)        return { condition: 'light',     label: 'Light',        tnMod: 1, initPenalty: 1, speedMod: 1.0, isDisabled: false, isDestroyed: false };
+    // The Vehicle Condition Monitor and Vehicle Damage Modifiers Table · SR3 pp.145, 147; a destroyed one keeps the Serious figures.
+    const level = VehicleDamage.level(vehicle.system.damage?.value);
+    if (level === 'D') return { condition: 'destroyed', label: '⚠ DESTROYED', tnMod: 3, initPenalty: 3, speedMod: 0.5,  isDestroyed: true };
+    if (level === 'S') return { condition: 'serious',   label: 'Serious',      tnMod: 3, initPenalty: 3, speedMod: 0.5,  isDestroyed: false };
+    if (level === 'M') return { condition: 'moderate',  label: 'Moderate',     tnMod: 2, initPenalty: 2, speedMod: 0.75, isDestroyed: false };
+    if (level === 'L') return { condition: 'light',     label: 'Light',        tnMod: 1, initPenalty: 1, speedMod: 1.0,  isDestroyed: false };
     return none;
   }
 
@@ -977,11 +976,10 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
     return `${dmg.label} (+${dmg.tnMod} TN, −${dmg.initPenalty} Init)`;
   }
 
-  // Warn if disabled or destroyed; returns true if action should still proceed
+  // Warn if destroyed; returns true if action should still proceed
   _warnDamage(info) {
     if (!info) return;
     if (info.damageInfo?.isDestroyed) ui.notifications.warn(`${info.vehicle?.name ?? 'Vehicle'} is DESTROYED.`);
-    else if (info.damageInfo?.isDisabled) ui.notifications.warn(`${info.vehicle?.name ?? 'Vehicle'} is DISABLED.`);
   }
 
   // Build participant selector HTML (participants that have a driver)

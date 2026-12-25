@@ -10,6 +10,7 @@
  *
  * Distances follow the tracker: relative to the quarry (who is 0); positive = behind it, negative = ahead.
  */
+import { VehicleDamage } from './vehicle-damage.mjs';
 const num = (v, d = 0) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
 
 export const ChaseStrip = {
@@ -45,14 +46,8 @@ export const ChaseStrip = {
     return { kind: rate > 0 ? 'closing' : rate < 0 ? 'opening' : 'holding', rate: Math.abs(rate) };
   },
 
-  /** How full the vehicle's damage track is, 0..1 — its damage over twice its Body, where the tracker calls it destroyed. */
-  damageFill(damage, body) {
-    const max = Math.max(1, num(body, 4) * 2);
-    return Math.min(1, Math.max(0, num(damage) / max));
-  },
-
   /**
-   * One lane per vehicle, front of the chase first. `rows`: `{ id, name, img, isQuarry, distance, speed, accel, damage, body, condition, label }`.
+   * One lane per vehicle, front of the chase first. `rows`: `{ id, name, img, isQuarry, distance, speed, accel, damage, condition, label }`.
    * With a quarry: each lane gets `pos` (0 = rearmost, 1 = frontmost, scaled by metres), `place`, `band`, `trend` against the quarry, and exactly one
    * `lead` — the front-most vehicle, none when two share the front. With NO quarry nothing is relative: input order, `pos` 0.5, no lead.
    * @returns {{ lanes:object[], hasQuarry:boolean, leadId:string|null, tiedLead:boolean, quarry:object|null }}
@@ -69,7 +64,7 @@ export const ChaseStrip = {
       band: hasQuarry ? (r.isQuarry ? null : ChaseStrip.band(d(r), r.accel)) : null,
       trend: hasQuarry && !r.isQuarry ? ChaseStrip.trend(r.speed, quarryRow.speed, d(r)) : null,
       speed: num(r.speed), condition: r.condition ?? 'none', label: r.label ?? '',
-      damageFill: ChaseStrip.damageFill(r.damage, r.body),
+      damageFill: VehicleDamage.fill(r.damage),
       pos: 0.5, lead: false,
     }));
     if (!hasQuarry) return { lanes, hasQuarry, leadId: null, tiedLead: false, quarry: null };

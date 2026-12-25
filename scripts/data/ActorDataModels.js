@@ -764,6 +764,11 @@ export class VehicleData extends foundry.abstract.TypeDataModel {
       damage: new SchemaField({
         value: new NumberField({ integer: true, initial: 0, min: 0 }),
       }),
+      /* What its guns read and write, as a character's do (SR3 p.153): undeclared, every write was dropped and a second burst in
+       * the same phase carried no recoil from the first (found live 2026-12-25). */
+      recoilCompensation:   new NumberField({ integer: true, initial: 0, min: 0 }),
+      roundsFiredThisPhase: new NumberField({ integer: true, initial: 0, min: 0 }),
+      targetsThisPhase:     new ObjectField(),
       attributes: new SchemaField({
         handling:        _vAttr(3),
         handlingOffRoad: _vAttr(3),

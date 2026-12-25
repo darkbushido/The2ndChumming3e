@@ -2,7 +2,7 @@ import { QuickStrike } from '../data/quick-strike.mjs';
 import { AdeptGeasa } from '../data/adept-geasa.mjs';
 import { ShockStun } from '../data/shock-stun.mjs';
 import { RoundQueue } from '../data/round-queue.mjs';
-import { actorFrom } from '../data/actor-ref.mjs';
+import { ActorRef, actorFrom } from '../data/actor-ref.mjs';
 
 /**
  * SR3ECombat - Custom Combat with SR2/SR3 initiative modes
@@ -360,7 +360,7 @@ export class SR3ECombat extends Combat {
     if (pruned?.actingRemoved) {
       if (pruned.index >= pruned.queue.length) return this._newRound();
       if (pruned.queue[pruned.index].pass !== pruned.removedSlot.pass) {
-        for (const c of this.combatants.contents) await c.actor?.resetRecoil?.();
+        await this._resetRecoil();
       }
       await this._applySlot(pruned.queue, pruned.index);
       return this;
@@ -378,7 +378,7 @@ export class SR3ECombat extends Combat {
 
     // A new pass means a new combat phase: recoil resets.
     if (queue[next].pass !== queue[index]?.pass) {
-      for (const c of this.combatants.contents) await c.actor?.resetRecoil?.();
+      await this._resetRecoil();
     }
 
     await this._applySlot(queue, next);
@@ -594,7 +594,16 @@ export class SR3ECombat extends Combat {
     return super._clearMovementHistoryOnStartTurn(combatant, context);
   }
 
+  /** A new Combat Phase: everyone's rounds fired start over (SR3 p.111) — and so do those of a vehicle a combatant is driving. */
+  async _resetRecoil({ firedOnly = false } = {}) {
+    const actors = this.combatants.contents.map(c => c.actor).filter(Boolean);
+    const driven = (game.actors?.contents ?? []).filter(v => game.sr3e.isLiveActor(v) && v.type === 'vehicle' && v.system?.roundsFiredThisPhase && !actors.includes(v)
+      && actors.some(a => ActorRef.same(actorFrom(v.system.driverActorId), a)));
+    for (const a of [...actors, ...driven]) if (!firedOnly || a.system?.roundsFiredThisPhase) await a.resetRecoil?.();
+  }
+
   async _endOfTurnReset() {
+    await this._resetRecoil({ firedOnly: true });   // an actor with nothing to clear is never written to
     // A new Combat Turn: the round's movement budget starts over (TODO 429).
     await this.clearMovementHistories?.();
     // …and so does the "already asked about movement" memory kept on each combatant (TODO 429).
@@ -605,8 +614,6 @@ export class SR3ECombat extends Combat {
       const actor = c.actor;
       if (!actor) continue;
       const sys = actor.system ?? {};
-      // New combat phase — the rounds-fired counter that drives recoil starts over.
-      if (sys.roundsFiredThisPhase) await actor.resetRecoil?.();
       // Pools refresh at the start of each Combat Turn.
       if (sys.combatPoolSpent)      await actor.refreshCombatPool?.();
       if (sys.controlPoolSpent)     await actor.refreshControlPool?.();   // TODO 373

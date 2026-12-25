@@ -3028,7 +3028,7 @@ menu, the Chase Scene (💥 Collision) and the 💥 Crash tool (🧍 Hit a pedes
 - [x] *(live 2026-12-24, `tests/e2e/collisions.spec.mjs`)* Collision, **Ram**, the pedestrian. The test is a **Ramming Test** (title and rows); on a success the card posts
       under the dice with the pedestrian's code; the dodge must beat **the Ramming Test's successes**; with 0 successes the
       card says **the ram misses**.
-- [ ] Chase Scene → **Ramming**: the dialog has a **pedestrian** dropdown and a "dodge — house rule" box; pick one,
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* Chase Scene → **Ramming**: the dialog has a **pedestrian** dropdown and a "dodge — house rule" box; pick one,
       roll — the same card, and the vehicle is **not** reduced by Body × successes (SR3 p.148).
 - [x] *(live 2026-12-24, `tests/e2e/collisions.spec.mjs`)* **Post the collision now** (the second button) posts without any test.
 
@@ -5126,13 +5126,13 @@ Setup: as §188, plus a second decker on the same host, Cloak 2 / Lock-On 3 load
 
 ## 190. 🔫 Vehicle weapons recoil (TODO 282 — SR3 pp.151, 153; R3R pp.88, 137, 142; reload all clients, no restart)
 Open a vehicle with an **MMG or HMG** vehicle weapon (FA) and a **Small Turret**; link the weapon to the turret on the Weapons tab.
-- [ ] Roll the weapon: a **Fire Mode & Recoil** dialog opens. It says the turret halves recoil with no heavy doubling. Pick **FA, 10 rounds**: *Recoil +5*. Change compensation to 2: *+3*.
-- [ ] Fire. The target number carries the recoil and the card label says *(recoil +N)*. The FA damage code is staged (Power + rounds).
-- [ ] Fire again the same phase: the dialog says rounds already fired is 10, and recoil is larger. A new Combat Turn clears it.
-- [ ] Unlink the weapon from the turret: no halving, and the dialog warns *Heavy weapon: 2×*. Pick FA 10 with no comp: *+20*.
-- [ ] Link it to a **Pintle Mount** instead: compensation reads 2 and no halving. Add a **Gunnery Recoil Adjuster** (rating 2): not counted on the pintle, and the dialog says so; on the turret it counts.
-- [ ] A **vehicle laser** and the **Water Cannon**: no dialog, no recoil. A **railgun** (SS): no dialog.
-- [ ] Cancel the dialog: nothing is spent and no action is charged.
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* Roll the weapon: a **Fire Mode & Recoil** dialog opens. It says the turret halves recoil with no heavy doubling. Pick **FA, 10 rounds**: *Recoil +5*. Change compensation to 2: *+3*.
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* Fire. The target number carries the recoil and the card label says *(recoil +N)*. The FA damage code is staged (Power + rounds).
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`; a new phase for its driver clears it)* Fire again the same phase: the dialog says rounds already fired is 10, and recoil is larger. A new Combat Turn clears it.
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* Unlink the weapon from the turret: no halving, and the dialog warns *Heavy weapon: 2×*. Pick FA 10 with no comp: *+20*.
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* Link it to a **Pintle Mount** instead: compensation reads 2 and no halving. Add a **Gunnery Recoil Adjuster** (rating 2): not counted on the pintle, and the dialog says so; on the turret it counts.
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* A **vehicle laser** and the **Water Cannon**: no dialog, no recoil. A **railgun** (SS): no dialog.
+- [ ] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`; the rounds; no action ledger open)* Cancel the dialog: nothing is spent and no action is charged.
 
 ## 191. 🚙 Side-firing fixed mounts (TODO 308 — SR3 p.307, R3R p.136; reload all clients, no restart)
 On the vehicle's **Mods** tab, an **External Hardpoint** (a fixed mount) shows a picker: fires forward / rear / side. Turrets and pintles show none.
@@ -5424,19 +5424,19 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 - [x] Open 🚗 Vehicle Chase and add a Mach 6-style car, two cruisers. With **no quarry** ticked the strip says to tick one and shows each vehicle in its own lane, centred, with no lead crown.
 - [x] Tick **Quarry** on the car: its lane gets a solid gold line and 👑; type 120 in one cruiser's Distance and 300 in the other. The strip redraws as you type (no focus loss): the cruisers sit left of the car in the order 120, 300, with a bar between each cruiser and the car and "120 m behind".
-- [ ] Set the cruisers' speed above the car's: "closing N m/turn"; below: "opening"; equal: "holding". Press **Next Turn**: the distances update and so does the strip.
-- [ ] Type a Distance below the cruiser's Acceleration Rating (e.g. 5 with Acceleration 10): its bar turns red and says "in ramming reach"; equal to the Acceleration it does not.
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* Set the cruisers' speed above the car's: "closing N m/turn"; below: "opening"; equal: "holding". Press **Next Turn**: the distances update and so does the strip.
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* Type a Distance below the cruiser's Acceleration Rating (e.g. 5 with Acceleration 10): its bar turns red and says "in ramming reach"; equal to the Acceleration it does not.
 - [x] Type a negative Distance (-50): that vehicle jumps to the front, gets the 👑, and reads "50 m ahead". Put another vehicle at -50 too: "Side by side at the front" and no crown.
-- [ ] Damage a vehicle (Light, then Serious): its token ring turns amber then red, the label shows in its row and the small bar fills.
-- [ ] The strip is above the participant cards, scrolls if there are many vehicles, and nothing in it rolls, posts to chat or changes a distance.
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`; the lane's class, words and bar; not the ring's colour by eye)* Damage a vehicle (Light, then Serious): its token ring turns amber then red, the label shows in its row and the small bar fills.
+- [ ] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`; not the scrolling)* The strip is above the participant cards, scrolls if there are many vehicles, and nothing in it rolls, posts to chat or changes a distance.
 
 ## 219. 📤 Nullsheen export: vehicles, the Karma log and every Magic Type (TODO 303 rulings, 2026-12-21 — JS only, **reload all clients**; a character with a Magic attribute, a Karma ledger from a real award and a nuyen purchase, a linked car, a motorcycle and a drone; join as the owning player, then the GM)
 
-- [ ] **Vehicles:** link a car, a motorcycle and a drone to the character (drop it on the sheet or set its driver). Export. The file has the car and motorcycle in `vehicles` (the motorcycle's `Seating` ends in `m`, each with a `Category`) and the drone in `drones` (no `Category`). A vehicle the player cannot observe, or driven by someone else, is absent. A warning lists any gear mounted on a vehicle.
-- [ ] **Round trip:** run **Import Nullsheen** on the file. Three new vehicle actors appear, each with the imported character as driver, keeping their type (a boat stays a boat, a truck a truck), handling, speed, body, armour, seating and cost.
-- [ ] **Log:** in the file `log` holds `addKarma` and `addNuyen` entries in the order they happened, with `Date`, a string `Amount` and the reason as `Notes`; the `addKarma` amounts add up to Total Karma (an early entry reads "Carried over from Foundry" if the ledger was shorter). `cash` plus `chargenCash` equals the character's nuyen. Good Karma and Pool lines are not in it.
-- [ ] After importing, the 📒 Ledger tab shows those Total Karma and Nuyen lines, the last of each ending on the sheet's figure.
-- [ ] **Magic:** for each of Full Magician (Hermetic and Shamanic with a totem), Adept, Shamanist, Elementalist (with an element), Sorcerer and Conjurer: set it on a character with Magic, export, import. The Magic Type, Tradition, Totem and Element come back as set. In the file, a full magician shows `magicalChoice: "Full Magician"` and a tradition named Mage or Shaman; an aspected one `"Aspected"` with its type as the tradition name; an adept `"Physical Adept"`.
+- [ ] *(live 2026-12-25, `tests/e2e/nullsheen-import.spec.mjs`; not the mounted-gear warning nor a vehicle the player cannot see)* **Vehicles:** link a car, a motorcycle and a drone to the character (drop it on the sheet or set its driver). Export. The file has the car and motorcycle in `vehicles` (the motorcycle's `Seating` ends in `m`, each with a `Category`) and the drone in `drones` (no `Category`). A vehicle the player cannot observe, or driven by someone else, is absent. A warning lists any gear mounted on a vehicle.
+- [x] *(live 2026-12-25, `tests/e2e/nullsheen-import.spec.mjs`)* **Round trip:** run **Import Nullsheen** on the file. Three new vehicle actors appear, each with the imported character as driver, keeping their type (a boat stays a boat, a truck a truck), handling, speed, body, armour, seating and cost.
+- [x] *(live 2026-12-25, `tests/e2e/nullsheen-import.spec.mjs`)* **Log:** in the file `log` holds `addKarma` and `addNuyen` entries in the order they happened, with `Date`, a string `Amount` and the reason as `Notes`; the `addKarma` amounts add up to Total Karma (an early entry reads "Carried over from Foundry" if the ledger was shorter). `cash` plus `chargenCash` equals the character's nuyen. Good Karma and Pool lines are not in it.
+- [x] *(live 2026-12-25, `tests/e2e/nullsheen-import.spec.mjs`; the ledger's lines, not the tab)* After importing, the 📒 Ledger tab shows those Total Karma and Nuyen lines, the last of each ending on the sheet's figure.
+- [x] *(live 2026-12-25, `tests/e2e/nullsheen-import.spec.mjs`)* **Magic:** for each of Full Magician (Hermetic and Shamanic with a totem), Adept, Shamanist, Elementalist (with an element), Sorcerer and Conjurer: set it on a character with Magic, export, import. The Magic Type, Tradition, Totem and Element come back as set. In the file, a full magician shows `magicalChoice: "Full Magician"` and a tradition named Mage or Shaman; an aspected one `"Aspected"` with its type as the tradition name; an adept `"Physical Adept"`.
 - [ ] Import a file straight from the generator with Physical Adept (and one with Aspected / Shamanist): the Magic Type is Adept (or Shamanist), not Full Magician.
 - [ ] Optional: load the exported file into nullsheen.com and confirm the Karma log and vehicles open.
 
@@ -5453,7 +5453,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 ## 221. 🏁 The chase window's Initiative carries Simsense Vertigo (TODO 358 follow-up, SRComp p.25; JS only, **reload all clients**; a vehicle chase with a rigger or driver who has the Simsense Vertigo Flaw, Active ticked)
 
 - [ ] *(live 2026-12-24, `tests/e2e/edges-initiative.spec.mjs`; driver at the wheel, not jumped in)* Add a vehicle with that driver to 🚗 Vehicle Chase and press its **Roll Initiative**. The driver's row ends in an amber "-1 Simsense Vertigo -1 (SRComp p.25)" and the score is one lower than the same roll with Active unticked (roll a few times; repeat with the driver jumped in).
-- [ ] A passenger with the Flaw gets the same note on their own row; a passenger without it shows none. With Active unticked nobody shows it.
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* A passenger with the Flaw gets the same note on their own row; a passenger without it shows none. With Active unticked nobody shows it.
 - [ ] The vehicle's own Initiative roll from its sheet (jumped in or remote control) still shows the -1 as before.
 
 ## 222. 🛩️ Rigger 3 vehicle names and chassis types (TODO 240 — R3 Vehicle List; compendium pack fix plus a 0.10.0 world migration; **reload all clients**, packs rebuilt; a world that holds old copies of the six names, e.g. made on 0.9.1)
@@ -5500,8 +5500,8 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 
 - [x] Open the motorcycle's sheet: **Type** reads *Motorcycle*. Change its name or any stat: the Type is still Motorcycle (it used to become Car). The same for the helicopter and the ship.
 - [x] Add the motorcycle to 🚗 Vehicle Chase: its Chase Type starts as *Motorcycle / Motorbike*; the helicopter starts as *Helicopter*.
-- [ ] The rigger drives the motorcycle: **Driving Test** finds the Bike skill, and a Control Pool field caps at its rating. A character with *Card Games* and *Car B/R* but no Car gets no driving skill for a car.
-- [ ] Export a character who drives the motorcycle to Nullsheen JSON and import it: the vehicle comes back as a motorcycle.
+- [ ] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`; the skill, and a car with no Car skill; not the Control Pool cap)* The rigger drives the motorcycle: **Driving Test** finds the Bike skill, and a Control Pool field caps at its rating. A character with *Card Games* and *Car B/R* but no Car gets no driving skill for a car.
+- [x] *(live 2026-12-25, `tests/e2e/nullsheen-import.spec.mjs`)* Export a character who drives the motorcycle to Nullsheen JSON and import it: the vehicle comes back as a motorcycle.
 - [x] *(live 2026-12-23, the restore function run on its own, not the whole `force()`)* **Migration:** set a book motorcycle's Type to Car (one dragged from the pack, one unlinked token), plus a real car and a home-made one. Run `game.sr3e.SR3EMigrations.force()`: the first two read Motorcycle again, the others stay Car, and a second run changes nothing. A renamed one stays Car (its pack link is empty).
 
 ## 227. 🎯 The tracker stays on the right fighter (found by simulated play 2026-12-23; JS only, **reload all clients**; GM and two players in a started combat, the movement ruler on)
@@ -5609,3 +5609,11 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-24, `tests/e2e/hollow-point.spec.mjs`)* A target in armour 5/3: the armour reads 8 either way, the target number is Power − 8.
 - [x] *(live 2026-12-25, `tests/e2e/hollow-point.spec.mjs`)* After the update, a hollow point clip owned before it says Hollow Point on the sheet; its own notes are kept.
 - [x] *(live 2026-12-25, `tests/e2e/hollow-point.spec.mjs`)* The compendium's hollow point clips have orange tips and arrive as Hollow Point.
+
+## 241. 🚗 A vehicle's damage and its guns' memory (found live 2026-12-25 — SR3 pp.145, 149, 153, 157; JS and the data model, **restart Foundry, then reload all clients**)
+*Vehicles had Body × 2 boxes behind a sheet of ten, forgot the rounds they fired, and Drone Comprehension offered one die.*
+
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* A Body 2 vehicle with 3 boxes takes a Serious hit: 9 boxes, not 4. In a chase 6 boxes read Serious, 9 still Serious, 10 DESTROYED; nothing reads DISABLED.
+- [ ] A Body 8 truck at 6 boxes: its Driving Test shows *Serious (+3)* (it showed Light).
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`; the combat's own reset called, not a whole round played)* A vehicle's gun fired twice in one phase: the second window starts at 10 rounds already fired, and the box can be changed. The driver's next phase clears it, with only the driver in the tracker.
+- [x] *(live 2026-12-25, `tests/e2e/vehicles-in-play.spec.mjs`)* 📡 Drone Comprehension on a Pilot 4 drone offers 4 dice; +2 for a secondary drone.

@@ -1951,23 +1951,14 @@ export const MUTANTS = [
   },
 
   {
-    id:     'vehicle-damage-uses-character-thresholds',
-    suite:  'tables',
-    module: '../scripts/documents/SR3EActor.js',
-    klass:  'SR3EActor',
-    method: 'vehicleDamageLevel',
-    was:    'a vehicle track is Body x 2 boxes, so its damage bands are PROPORTIONAL to the '
-          + 'track. Using the character Condition Monitor thresholds (1/3/6) means a Body 2 '
-          + 'drone with a 4-box track needs 6 boxes to reach Serious and can never reach it, '
-          + 'while a Body 8 lorry is Serious at 6 of 16',
-    impl:   (boxes, _max) => {
-      const b = Math.max(0, Math.trunc(Number(boxes) || 0));
-      if (b <= 0) return null;
-      if (b >= 10) return 'D';
-      if (b >= 6)  return 'S';
-      if (b >= 3)  return 'M';
-      return 'L';
-    },
+    id: 'vehicle-damage-by-body', suite: 'tables', module: '../scripts/data/vehicle-damage.mjs', klass: 'VehicleDamage', method: 'level',
+    was: 'a vehicle had Body x 2 boxes behind a sheet that drew ten: a Body 3 car could never be destroyed (SR3 p.145; found live 2026-12-25)',
+    impl: (boxes, max = 8) => { const f = (Number(boxes) || 0) / max; return f <= 0 ? null : f >= 1 ? 'D' : f >= 0.75 ? 'S' : f >= 0.5 ? 'M' : 'L'; },
+  },
+  {
+    id: 'vehicle-rounds-fired-undeclared', suite: 'vehicle-weapon-recoil',
+    was: 'the rounds a vehicle fired were written to a field its model did not declare, so a second burst carried no recoil (found live 2026-12-25)',
+    source: { file: 'scripts/data/ActorDataModels.js', to: '      roundsFiredThisPhase: new NumberField({ integer: true, initial: 0, min: 0 }),\n      targetsThisPhase:     new ObjectField(),\n      attributes', from: '      attributes' },
   },
 
   /* ══════════════════════════════════════════════════════════════════════════════
@@ -11473,11 +11464,6 @@ MUTANTS.push(
     impl(p, q) { const rate = Math.round(Number(q) - Number(p)); return { kind: rate > 0 ? 'closing' : rate < 0 ? 'opening' : 'holding', rate: Math.abs(rate) }; },
   },
   {
-    id: 'chase-strip-damage-over-body', suite: 'chase-strip', ...CHASESTRIP, method: 'damageFill',
-    was: 'the damage bar filled at Body, not at twice Body where the tracker calls the vehicle destroyed',
-    impl(damage, body) { return Math.min(1, Math.max(0, (Number(damage) || 0) / Math.max(1, Number(body) || 4))); },
-  },
-  {
     id: 'chase-strip-lead-goes-to-the-rear', suite: 'chase-strip', ...CHASESTRIP, method: 'layout', needsOriginal: 'layoutOriginal',
     was: 'the lead was given to the rearmost vehicle',
     impl(rows) { const L = this.layoutOriginal(rows); if (L.leadId) { for (const l of L.lanes) l.lead = false; const last = L.lanes[L.lanes.length - 1]; last.lead = true; L.leadId = last.id; } return L; },
@@ -12174,6 +12160,11 @@ MUTANTS.push(
     id: 'edge-notes-lost-without-armour', suite: 'edges-flaws',
     was: 'a drug or dump shock card counted Resistance to Toxins or Spike Resistance but no longer said so, nor Natural Immunity (found live 2026-12-25)',
     source: { file: 'scripts/documents/SR3EActor.js', to: 'adeptArmorNotes.splice(0, Infinity, ...efNotes);', from: 'adeptArmorNotes.length = 0;' },
+  },
+  {
+    id: 'drone-comprehension-no-pilot', suite: 'vehicle-mods',
+    was: 'Drone Comprehension read the Pilot Rating off this.actor in a static function: 0, so one die for any drone (found 2026-12-25)',
+    source: { file: 'scripts/sheets/SR3EVehicleSheet.js', to: "vehicleStat(vehicle, 'pilot');", from: "vehicleStat(this.actor, 'pilot');" },
   },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

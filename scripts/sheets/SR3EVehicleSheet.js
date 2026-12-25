@@ -906,7 +906,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
   static async runDroneComprehension(vehicle) {
     if (!vehicle) return;
     const sys     = vehicle.system ?? {};
-    const pilot   = vehicleStat(this.actor, 'pilot');
+    const pilot   = vehicleStat(vehicle, 'pilot');
     const cmdDeg  = game.sr3e.SR3EActor._signalTierMod(sys.signalMonitor?.command ?? 0);
 
     const wireDialog = (_app, html) => {
@@ -1254,8 +1254,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
      * (SR3 p.145) — the book's own Crash Test example opens with "Cruiser has taken Serious
      * damage +3". Auto-filled from the damage track and editable, like every other row here.
      */
-    const _vLevel = game.sr3e.SR3EActor.vehicleDamageLevel(
-      sys.damage?.value ?? 0, sys.derived?.damageMax ?? ((sys.attributes?.body?.base ?? 4) * 2));
+    const _vLevel = game.sr3e.SR3EActor.vehicleDamageLevel(sys.damage?.value ?? 0);
     const _vDmg   = game.sr3e.SR3EActor.vehicleDamageModifiers(_vLevel);
     const _vLabel = { L: 'Light', M: 'Moderate', S: 'Serious', D: 'Destroyed' }[_vLevel] ?? 'Undamaged';
     const basePool = skillDice + autonav;

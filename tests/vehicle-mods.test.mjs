@@ -10,6 +10,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { VehicleMods, vehicleStat, EFFECTS } from '../scripts/data/vehicle-mods.mjs';
 
+import { readSource } from './helpers/source.mjs';
 export const name = 'vehicle-mods';
 const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 
@@ -137,6 +138,10 @@ export async function run(t) {
   const sheetSrc = read('scripts/sheets/SR3EVehicleSheet.js');
   const dt = sheetSrc.slice(sheetSrc.indexOf('static async runDrivingTest('), sheetSrc.indexOf('static async runDrivingTest(') + 20000);
   t.ok('runDrivingTest is static, so it reads its `actor` argument, never this.actor (Handling read 0)', !/this\.actor/.test(dt.slice(0, dt.indexOf('\n  }\n'))) && dt.includes("vehicleStat(actor, 'autonav')"));
+  // The same mistake, everywhere it can be made: `static async runX(vehicle…)` is called on the class, where `this.actor` is undefined.
+  const runs = [...readSource('scripts/sheets/SR3EVehicleSheet.js').matchAll(/\n {2}static async (run\w+)\((vehicle|actor)[\s\S]*?\n {2}\}\n/g)];
+  t.ok('the vehicle sheet\'s static run… functions are found', runs.length >= 3 && runs.some(m => m[1] === 'runDroneComprehension'));
+  t.eq('none of them reads this.actor (Drone Comprehension offered 1 die for any Pilot Rating)', runs.filter(m => /this\.actor/.test(m[0])).map(m => m[1]), []);
   t.ok('the Stats tab still edits the base', /name="system\.attributes\.\$\{key\}\.base"/.test(read('scripts/sheets/SR3EVehicleSheet.js')));
 }
 

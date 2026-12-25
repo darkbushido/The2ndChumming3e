@@ -114,6 +114,35 @@ test.describe('nullsheen import', () => {
     expect(await all(again.id)).toEqual(await all(id));
   });
 
+  test('vehicles, the Karma and nuyen log and every Magic Type go out and come back (TESTING.md §219)', async ({ janitor }) => {
+    test.setTimeout(400_000);
+    const gm = janitor.page, all = () => gm.evaluate(() => game.actors.map(a => a.id)), had = await all();
+    try {
+      const { id } = await runImport(gm, EXPORT), st = v => ({ base: v, value: v });
+      await gm.evaluate(async ({ id, rows }) => { for (const [name, vehicleType, driver, attributes] of rows) await Actor.create({ name, type: 'vehicle', system: { vehicleType, driverActorId: driver ? id : '', seating: 2, cost: 12000, attributes } });
+        const a = game.actors.get(id); await a.update({ 'system.totalKarma': a.system.totalKarma + 5 }, { ledgerReason: 'The Renraku run' }); await a.update({ 'system.nuyen': a.system.nuyen + 7500 }, { ledgerReason: 'Paid by the Johnson' }); await a.update({ 'system.nuyen': a.system.nuyen - 500 }, { ledgerReason: 'Bribes' }); },
+      { id, rows: [['__TEST Out Car', 'car', 1], ['__TEST Out Bike', 'motorcycle', 1], ['__TEST Out Boat', 'boat', 1], ['__TEST Out Drone', 'drone', 1], ['__TEST Not Mine', 'car', 0]].map(([n, t, d], i) => [n, t, d, { handling: st(3 + i), handlingOffRoad: st(5), speed: st(100 + i), accel: st(8), body: st(3), armor: st(2) }]) });
+      const out = i => gm.evaluate(async i => { const a = game.actors.get(i); const { NullsheenExport } = await import('/systems/The2ndChumming3e/scripts/data/nullsheen-export.mjs'); return NullsheenExport.build(a, { table: game.sr3e.SR3E.racialModifiers, vehicles: game.sr3e.NullsheenVehicles.linked(game.actors, a, game.sr3e.isLiveActor) }).json; }, i);
+      const json = await out(id), nuyen = await gm.evaluate(i => game.actors.get(i).system.nuyen, id), total = await gm.evaluate(i => game.actors.get(i).system.totalKarma, id);
+      console.log('LOG', JSON.stringify(json.log)); console.log('CARS', JSON.stringify(json.vehicles.map(v => [v.name ?? v.Name, v.Category, v.Seating])), JSON.stringify(json.drones.map(v => [v.name ?? v.Name, v.Category])));
+      expect(json.vehicles.map(v => v.name ?? v.Name)).toEqual(['__TEST Out Car', '__TEST Out Bike', '__TEST Out Boat']); expect(json.vehicles[1].Seating).toMatch(/m$/); expect(json.vehicles.every(v => v.Category)).toBe(true); expect(json.drones).toHaveLength(1); expect(json.drones[0].Category ?? '').toBe('');
+      expect(json.log.map(l => l.Notes)).toEqual(expect.arrayContaining(['The Renraku run', 'Paid by the Johnson', 'Bribes'])); expect(json.log.every(l => typeof l.Amount === 'string' && l.Date)).toBe(true);
+      expect(json.log.filter(l => l.Type === 'addKarma').reduce((s, l) => s + Number(l.Amount), 0)).toBe(total); expect(json.cash + json.chargenCash).toBe(nuyen);
+
+      const before = await all(), back = await runImport(gm, { ...json, street_name: '__TEST Came Back' });
+      const got = await gm.evaluate(({ h, id }) => ({ v: game.actors.filter(a => a.type === 'vehicle' && !h.includes(a.id)).map(a => [a.name, a.system.vehicleType, a.system.driverActorId === id, a.system.seating, a.system.cost, a.system.attributes.handling.value, a.system.attributes.speed.value, a.system.attributes.body.value, a.system.attributes.armor.value]), led: game.sr3e.Ledger.of(game.actors.get(id).system).map(e => [e.kind, e.to, e.reason]), now: [game.actors.get(id).system.totalKarma, game.actors.get(id).system.nuyen] }), { h: before, id: back.id });
+      console.log('BACK', JSON.stringify(got)); expect(got.v).toEqual([['Car', 'car', 3], ['Bike', 'motorcycle', 4], ['Boat', 'boat', 5], ['Drone', 'drone', 6]].map(([n, t, h], i) => [`__TEST Out ${n}`, t, true, 2, 12000, h, 100 + i, 3, 2]));
+      expect(got.led.filter(l => l[0] === 'total').at(-1)[1]).toBe(got.now[0]); expect(got.led.filter(l => l[0] === 'nuyen').at(-1)[1]).toBe(got.now[1]); expect(got.led.map(l => l[2])).toContain('The Renraku run');
+
+      for (const [magicType, magicTradition, extra, choice] of [['Full Magician', 'Hermetic', {}, 'Full Magician'], ['Full Magician', 'Shamanic', { totem: 'Raven' }, 'Full Magician'], ['Adept', '', {}, 'Physical Adept'], ['Shamanist', 'Shamanic', { totem: 'Raven' }, 'Aspected'], ['Elementalist', 'Hermetic', { magicElement: 'Fire' }, 'Aspected'], ['Sorcerer', 'Hermetic', {}, 'Aspected'], ['Conjurer', 'Hermetic', {}, 'Aspected']]) {
+        await gm.evaluate(({ i, u }) => game.actors.get(i).update({ system: u }), { i: id, u: { magicType, magicTradition, ...extra } });
+        const j = await out(id); expect(j.magicalChoice, magicType).toBe(choice); const r = await runImport(gm, { ...j, vehicles: [], drones: [], street_name: '__TEST Magic Back' });
+        const m = i => gm.evaluate(({ i, k }) => Object.fromEntries(['magicType', 'magicTradition', ...k].map(x => [x, game.actors.get(i).system[x]])), { i, k: Object.keys(extra) }); console.log('MAGIC', JSON.stringify([await m(id), await m(r.id), j.magicalTradition?.name]));
+        const a = await m(id), b = await m(r.id); if (!magicTradition) delete a.magicTradition; expect(b).toMatchObject(a);
+      }
+    } finally { await deleteActors(gm, (await all()).filter(i => !had.includes(i))); made = []; }
+  });
+
   test('a character imported before the fix is repaired, a GM\'s own numbers are not', async ({ janitor }) => {
     const gm = janitor.page;
     const { id } = await runImport(gm, EXPORT);

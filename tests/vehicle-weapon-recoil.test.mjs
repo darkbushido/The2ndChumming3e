@@ -92,6 +92,9 @@ export async function run(t) {
   t.ok('rollVehicleWeapon asks the fire mode when the weapon recoils', /VehicleWeaponRecoil\.profile\(this\)/.test(body) && /_promptVehicleFireMode\(this/.test(body));
   t.ok('…adds the recoil to the target number', /pilotPerceive \+ vFire\.recoilTN/.test(body));
   t.ok('…commits the rounds to the phase counter', /roundsFiredThisPhase.*vRounds/.test(body));
+  const models = readSource('scripts/data/ActorDataModels.js'), vd = models.slice(models.indexOf('export class VehicleData'));
+  t.eq('…which the vehicle\'s own model declares, or Foundry drops the write', ['roundsFiredThisPhase', 'targetsThisPhase', 'recoilCompensation'].filter(f => !new RegExp(`\\n {6}${f}:`).test(vd)), []);
+  t.ok('…and a new Combat Phase clears it for a vehicle a combatant drives', /_resetRecoil\(\{[\s\S]{0,400}type === 'vehicle'[\s\S]{0,300}driverActorId/.test(readSource('scripts/documents/SR3ECombat.js')));
   t.ok('…posts the side-firing card', /_postSideFireCard\(actor, vmount, vFire\.recoilTN\)/.test(body));
   const card = item.slice(item.indexOf('static async _postSideFireCard'), item.indexOf('static async _promptVehicleWeaponRollOptions'));
   t.ok('the side card OFFERS the Crash Test as a button and rolls nothing', /sr-crash-open-btn/.test(card) && !/runCrash|rollPool|runDrivingTest/.test(card));

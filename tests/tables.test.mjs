@@ -21,6 +21,7 @@
  * an OCR'd scan) and the Matrix Defragged tables (a community supplement not in the library,
  * checked against CLAUDE.md rather than a book).
  */
+import { VehicleDamage } from '../scripts/data/vehicle-damage.mjs';
 import { installGlobals, installGame } from './helpers/foundry.mjs';
 installGlobals();
 const { SR3E } = await import('../scripts/config.js');
@@ -273,22 +274,12 @@ export async function run(t) {
   t.is('lower case works too', vd('m').tn, 2);
   t.is('an unknown level does not throw', vd('zzz').tn, 0);
 
-  /* ==== A vehicle's track is Body × 2, NOT the character Condition Monitor ==== */
-  const vl = (b, m) => SR3EActor.vehicleDamageLevel(b, m);
-  t.is('undamaged is null, not L', vl(0, 12), null);
-  t.is('a Body 6 truck: 1 of 12 boxes is Light',    vl(1, 12),  'L');
-  t.is('…6 of 12 is Moderate (half)',               vl(6, 12),  'M');
-  t.is('…9 of 12 is Serious (three quarters)',      vl(9, 12),  'S');
-  t.is('…12 of 12 is Destroyed',                    vl(12, 12), 'D');
-  // ⚠ The bands are PROPORTIONAL because the track length varies with Body. Copying the
-  // character thresholds (1/3/6) onto a vehicle would make a Body 2 drone — a 4-box track —
-  // need 6 boxes to reach Serious, which it can never reach.
-  t.is('a Body 2 drone: 2 of 4 boxes is Moderate', vl(2, 4), 'M');
-  t.is('…3 of 4 is Serious',                       vl(3, 4), 'S');
-  t.is('…4 of 4 is Destroyed',                     vl(4, 4), 'D');
-  t.ok('a small drone CAN reach Serious', vl(3, 4) === 'S');
-  t.is('overkill is still Destroyed', vl(99, 4), 'D');
-  t.is('a zero-length track does not divide by zero', vl(1, 0), 'D');
+  /* ==== The Vehicle Condition Monitor · SR3 p.145: ten boxes, whatever the Body ==== */
+  const vl = b => SR3EActor.vehicleDamageLevel(b);
+  t.eq('Light at 1, Moderate at 3, Serious at 6, Destroyed at 10', [0, 1, 2, 3, 5, 6, 9, 10, 99].map(vl), [null, 'L', 'L', 'M', 'M', 'S', 'S', 'D', 'D']);
+  t.eq('rubbish is undamaged', [vl(-2), vl('x'), vl(undefined)], [null, null, null]);
+  t.eq('damage stops at the tenth box, not at Body x 2', [VehicleDamage.add(6, 10), VehicleDamage.add(0, 6), VehicleDamage.add(undefined, 3)], [10, 6, 3]);
+  t.eq('the bar fills by tenths', [VehicleDamage.fill(0), VehicleDamage.fill(6), VehicleDamage.fill(99)], [0, 0.6, 1]);
 
   /* ════════════════════════════════════════════════════════════════════════════
    *  BARRIER RATING TABLE · p.124
