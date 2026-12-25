@@ -8,6 +8,7 @@
 import { WallBarrier, FLAGS, NS } from '../scripts/data/wall-barrier.mjs';
 import { Barrier } from '../scripts/data/barrier.mjs';
 import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 
 export const name = 'wall-barrier';
 const read = p => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
@@ -98,5 +99,7 @@ export async function run(t) {
   t.ok('the wall-fell dialog still lets the GM type the rating', /id="sr-wall-br"[^>]*value="\$\{known \? payload\.wallRating/.test(actor));
   t.ok('the Barrier Damage card offers the wall button', /SR3EWallBarrier\.offerHtml\(/.test(actor) && /wall: selWall/.test(sr3e));
   t.ok('a Demolitions charge carries the wall through barrierContext', /barrierContext: \{[^}]*wall: selWall/.test(sr3e.replace(/\n/g, ' ')) && /wall: state\.barrierContext\.wall/.test(actor));
+  const tool = readSource('scripts/sr3e.js');
+  t.ok('a selected door wall fills in its door kind and its undamaged rating (SR3 p.125)', tool.includes("${doorOpts.replace(`value=\"${selRead?.door ?? ''}\"`") && tool.includes("getFlag('The2ndChumming3e', WALL_FLAGS.base) ?? selRead?.rating"));
   t.ok('ranged shots read the ammunition rules', /WallBarrier\.ammo\(res\.ammo, res\.br\)/.test(sr3e) && /WallBarrier\.firingThrough/.test(sr3e));
 }

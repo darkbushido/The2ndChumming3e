@@ -49,7 +49,7 @@ import { SR3EVehicleChase } from './SR3EVehicleChase.js';
 import { SR3ECollision } from './SR3ECollision.js';
 import { SR3EWeaponDamage } from './SR3EWeaponDamage.js';
 import { SR3EWallBarrier } from './SR3EWallBarrier.js';
-import { WallBarrier } from './data/wall-barrier.mjs';
+import { WallBarrier, FLAGS as WALL_FLAGS } from './data/wall-barrier.mjs';
 import { SR3EConcealment } from './SR3EConcealment.js';
 import { SR3EVisibleThreat, THREAT_FLAG } from './SR3EVisibleThreat.js';
 import { SR3EItemMods } from './SR3EItemMods.js';
@@ -1603,10 +1603,10 @@ async function _openBarrierDamageCalculator() {
         </div>
         <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:6px;">
           <label style="font-size:12px;">Door:
-            <select id="br-door" style="width:100%;margin-top:2px;">${doorOpts}</select>
+            <select id="br-door" style="width:100%;margin-top:2px;">${doorOpts.replace(`value="${selRead?.door ?? ''}"`, `value="${selRead?.door ?? ''}" selected`)}</select>
           </label>
           <label id="br-door-row" style="font-size:12px;display:none;">Undamaged BR:
-            <input type="number" id="br-original" value="${selRead?.rating ?? 2}" min="0" max="200" style="width:60px;margin-top:2px;"/>
+            <input type="number" id="br-original" value="${selWall?.getFlag('The2ndChumming3e', WALL_FLAGS.base) ?? selRead?.rating ?? 2}" min="0" max="200" style="width:60px;margin-top:2px;"/>
           </label>
         </div>
         <div style="font-size:11px;color:${selRead?.rating != null ? 'var(--sr-green)' : 'var(--sr-muted)'};margin-bottom:4px;">${selRead?.rating != null

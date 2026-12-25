@@ -12261,5 +12261,10 @@ MUTANTS.push(
     was: 'The queue started each job without waiting for the one before',
     module: '../scripts/data/in-turn.mjs', klass: 'InTurn', method: 'queue', impl: () => job => Promise.resolve().then(job),
   },
+  {
+    id: 'barrier-tool-forgets-the-door', suite: 'wall-barrier',
+    was: 'The Barrier Damage tool read a selected door\'s rating but not that it was a door, so the card never said when it breaks open (found 2026-12-25, SR3 p.125)',
+    source: { file: 'scripts/sr3e.js', to: "${doorOpts.replace(`value=\"${selRead?.door ?? ''}\"`, `value=\"${selRead?.door ?? ''}\" selected`)}", from: '${doorOpts}' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
