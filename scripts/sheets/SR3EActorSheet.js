@@ -3819,7 +3819,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       return full ? d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
         : d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
     const UNDO_TIP = {
-      purchase:  'GM: undo this purchase — refund the karma and put back what it bought (TODO 212)',
+      purchase:  'GM: undo this purchase — refund the Karma or nuyen and put back what it bought (TODO 212)',
       award:     'GM: undo this award — take back the Good Karma, Total Karma, Karma Pool and nuyen it gave (TODO 267)',
       handOfGod: 'GM: undo the Hand of God — give back the Good Karma and Karma Pool it burned, and clear its use (TODO 267)',
     };
@@ -4728,7 +4728,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const esc  = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const show = v => esc(Array.isArray(v) ? `${v.length} specialisation${v.length !== 1 ? 's' : ''}` : JSON.stringify(v));
     const rowsHtml = [
-      `<label><input type="checkbox" class="undo-refund" checked/> Refund ${plan.refund} Good Karma</label>`,
+      `<label><input type="checkbox" class="undo-refund" checked/> Refund ${kind === 'nuyen' ? `${plan.refund.toLocaleString('en-US')}¥` : `${plan.refund} Good Karma`}</label>`,
       ...plan.actor.map((a, i) => `<label><input type="checkbox" class="undo-actor" data-i="${i}" checked/> ${esc(a.path.replace(/^system\./, ''))} → ${show(a.value)}</label>`),
       ...plan.items.map((it, i) => {
         const gone = !actor.items.get(it.id);
@@ -4770,11 +4770,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     if (toDelete.length) await actor.deleteEmbeddedDocuments('Item', toDelete);
     const upd = {};
     for (const i of picked.actor) upd[plan.actor[i].path] = plan.actor[i].value;
-    if (picked.refund) upd['system.karma'] = (actor.system.karma ?? 0) + plan.refund;
+    if (picked.refund) upd[`system.${kind}`] = (actor.system[kind] ?? 0) + plan.refund;
     if (Object.keys(upd).length) await actor.update(upd, { ledgerReason: `↺ Undid: ${entry.reason || 'karma spend'}` });
     // Mark the original line, found again by its time — the refund above appended a line.
     const now = L.of(actor.system);
-    const at  = L.find(now, entry.when, entry.reason, 'karma');
+    const at  = L.find(now, entry.when, entry.reason, kind);
     if (at >= 0) await actor.update({ 'system.ledger': L.markReverted(now, at) });
     ui.notifications.info(`${actor.name}: undid "${entry.reason || 'karma spend'}".`);
   }

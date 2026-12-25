@@ -12196,5 +12196,15 @@ MUTANTS.push(
     was: 'GM-only cards (a divination, the security sheaf\'s next step, Convergence) were created on the player\'s client, and Foundry shows a whisper to its author (found live 2026-12-25)',
     source: { file: 'scripts/SR3EQuery.js', to: "return SR3EQuery.asGM('sr3e.gm.whisper', { content, speaker, style });", from: 'return ChatMessage.create({ ...data, whisper });' },
   },
+  {
+    id: 'ledger-nuyen-has-no-undo', suite: 'ledger',
+    was: 'Only Good Karma lines carried their reversal, so a teacher\'s fee or a group\'s dues in nuyen had no ↺ though the caller recorded one (found live 2026-12-25)',
+    module: '../scripts/data/ledger.mjs', klass: 'Ledger', method: 'undoable', impl: e => !!e?.revert && !e.reverted && (e.kind === 'karma' ? e.delta < 0 && !e.revert.award : e.kind === 'total' && e.delta > 0 && !!e.revert.award),
+  },
+  {
+    id: 'ledger-undo-refunds-karma-only', suite: 'ledger',
+    was: 'The ↺ always wrote its refund to Good Karma',
+    source: { file: 'scripts/sheets/SR3EActorSheet.js', to: "upd[`system.${kind}`] = (actor.system[kind] ?? 0) + plan.refund;", from: "upd['system.karma'] = (actor.system.karma ?? 0) + plan.refund;" },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

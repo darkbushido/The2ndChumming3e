@@ -8,6 +8,7 @@
  * bottom is the part that cannot be written any other way: it walks every `system.karma` /
  * `system.nuyen` writer in `scripts/` and fails if one appeared that `_preUpdate` would not see.
  */
+import { readSource } from './helpers/source.mjs';
 import { readFileSync } from 'node:fs';
 import { installGlobals, installGame } from './helpers/foundry.mjs';
 installGlobals();
@@ -43,6 +44,15 @@ export async function run(t) {
   t.is('…labelled Total Karma', L.specForKind('total')?.label, 'Total Karma');
   t.ok('…and is not undoable as a purchase',
     !L.undoable(L.entry({ kind: 'total', delta: -5, revert: { actor: {} } })));
+
+  /* Nuyen paid with a reversal (a teacher's fee, a group's dues) had none on its line, so the GM's ↺ was missing (found live 2026-12-25). */
+  const fee = L.diff(before, { nuyen: 4000 }, { when: 1, revert: { actor: { 'system.nuyen': 5000, 'system.thesis': 'x' } } })[0];
+  t.ok('nuyen spent alone carries its reversal and can be undone', L.undoable(fee));
+  t.eq('…the refund is the amount, never the old balance as well', [L.revertPlan(fee)?.refund, L.revertPlan(fee)?.actor], [1000, [{ path: 'system.thesis', value: 'x' }]]);
+  t.eq('Karma and nuyen spent together: one line carries it, not both',
+    L.diff(before, { karma: 5, nuyen: 4000 }, { revert: { actor: {} } }).map(e => [e.kind, !!e.revert]), [['karma', true], ['nuyen', false]]);
+  const undoSrc = readSource('scripts/sheets/SR3EActorSheet.js');
+  t.ok('the ↺ refunds and marks the line\'s own kind', /upd\[`system\.\$\{kind\}`\] = \(actor\.system\[kind\] \?\? 0\) \+ plan\.refund;/.test(undoSrc) && /L\.find\(now, entry\.when, entry\.reason, kind\)/.test(undoSrc));
 
   /* Ledger.touched — has this kind been written since the ledger began (the migrations ask it). */
   t.ok('touched: a pool line means the Pool was written',

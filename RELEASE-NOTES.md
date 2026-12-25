@@ -85,6 +85,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **The GM's ↺ in the ledger also works on nuyen** paid for metamagic instruction or a magical group's dues, not only on Good Karma. It gives back the amount, so anything earned or spent since stays.
 - **Cards meant for the GM alone are now the GM's alone.** A divination, the security sheaf's next step, Convergence and a few others could be read by the player whose click or roll caused them.
 - **See through masking opens on the character who is looking**, not the first name in the scene.
 - **Sacrificing asks for a combat spell's Damage Level**, which its Drain depends on. It always worked from Serious.

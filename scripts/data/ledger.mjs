@@ -79,6 +79,7 @@ export const Ledger = {
    */
   diff(before, after, { reason = '', by = '', when = Date.now(), revert = null } = {}) {
     const out = [];
+    const karmaSpent = 'karma' in (after ?? {}) && num(after.karma) < num(before?.karma);
     for (const [key, spec] of Object.entries(TRACKED)) {
       if (!(key in (after ?? {}))) continue;
       const from = num(before?.[key]);
@@ -88,7 +89,7 @@ export const Ledger = {
       // Karma line, the one an award always moves — all of it can go to the Pool, leaving no Good Karma line.
       const carries = revert?.award
         ? spec.kind === 'total' && to > from
-        : spec.kind === 'karma' && to < from;
+        : to < from && (spec.kind === 'karma' || (spec.kind === 'nuyen' && !karmaSpent));   // nuyen alone spent: its own line carries it
       out.push(Ledger.entry({ kind: spec.kind, delta: to - from, from, to, reason, by, when,
         revert: carries ? revert : null }));
     }
@@ -110,12 +111,12 @@ export const Ledger = {
    */
 
   /**
-   * Can this entry be undone? A Good Karma spend that carries its reversal, or (TODO 267) a karma AWARD's Total
+   * Can this entry be undone? A Good Karma or nuyen spend that carries its reversal, or (TODO 267) a karma AWARD's Total
    * Karma line that carries its amounts — and was not undone yet.
    */
   undoable(e) {
     if (!e || !e.revert || e.reverted) return false;
-    if (e.kind === 'karma') return num(e.delta) < 0 && !e.revert.award;
+    if (e.kind === 'karma' || e.kind === 'nuyen') return num(e.delta) < 0 && !e.revert.award;
     if (e.kind === 'total') return num(e.delta) > 0 && !!e.revert.award;
     return false;
   },
@@ -188,16 +189,17 @@ export const Ledger = {
 
   /**
    * What undoing `e` would do, as rows the GM can untick: the refund first, then each field and item.
-   * `refund` is the karma given back (the spend's size). Pure — the sheet applies it.
+   * `refund` is what is given back, in the line's own Karma or nuyen (the spend's size). ⚠ The record's old value for that same field
+   * is left out: put back as well it would wipe whatever was earned or spent since. Pure — the sheet applies it.
    */
   revertPlan(e) {
-    if (!Ledger.undoable(e) || e.kind !== 'karma') return null;   // an award's line has `awardPlan`
+    if (!Ledger.undoable(e) || e.kind === 'total') return null;   // an award's line has `awardPlan`
     const r = e.revert ?? {};
     // ⚠ Foundry EXPANDS dotted keys in update options, so `{ 'system.x': 1 }` comes back as
     // `{ system: { x: 1 } }` (found live, 2026-10-11). Flatten to paths again so each row names its field.
     return {
       refund:      Math.abs(num(e.delta)),
-      actor:       Object.entries(Ledger.flatten(r.actor ?? {})).map(([path, value]) => ({ path, value })),
+      actor:       Object.entries(Ledger.flatten(r.actor ?? {})).filter(([path]) => path !== `system.${e.kind}`).map(([path, value]) => ({ path, value })),
       items:       (Array.isArray(r.items) ? r.items : []).filter(x => x?.id && x.update && typeof x.update === 'object')
         .map(x => ({ ...x, update: Ledger.flatten(x.update) })),
       deleteItems: (Array.isArray(r.deleteItems) ? r.deleteItems : []).filter(x => x?.id),
