@@ -156,5 +156,17 @@ export async function run(t) {
     t.ok(`${cls}: a cancelled window does not count as done`, OpenSteps.recordsItself(cls));
     t.ok('…and an answered one does', new RegExp(`'${key}'[\\s\\S]{0,900}SR3EOpenSteps\\.mark\\(mid, OpenSteps\\.key\\('${cls}', i\\)`).test(main));
   }
+  // 2026-12-24: every other button that opens a window goes through one helper; `false` from the handler means "cancelled".
+  t.ok('_runOrRevive hands the button back, relabelled, when its window was cancelled',
+    /if \(await run\(\) === false\) \{\s*_usedButtons\.delete\([^\n]*\n\s*btn\.innerHTML = face;\s*_reviveBtn\(btn, mid\);\s*return false;/.test(main));
+  for (const key of ['knockdown', 'fddodge', 'dodge', 'aurareading', 'soakroll', 'drainroll', 'astralsoakroll', 'spelldef', 'healroll', 'crashopen', 'sidedrive', 'hostrun', 'iconcrash', 'icturn', 'stressapply']) {
+    t.ok(`${key}: pressed through it`, main.includes(`_runOrRevive(btn, mid, '${key}', i,`));
+  }
+  for (const cls of ['sr-knockdown-btn', 'sr-fd-dodge-btn', 'sr-soak-roll-btn', 'sr-drain-roll-btn', 'sr-astral-soak-roll-btn']) {
+    t.ok(`${cls}: marks its own step, once rolled`, OpenSteps.recordsItself(cls) && main.includes(`'${cls}');`));
+  }
+  t.ok('closing the Full Defense Dodge is not "no dodge"', /if \(wanted === null\) return false;/.test(readSource('scripts/documents/SR3EActor.js')) && /label: 'No dodge', action: 'skip', callback: \(\) => \{ wanted = 0; \}/.test(actor));
+  t.ok('closing the Knockdown Test leaves it owed; Skip does not', /if \(go === null\) return false;/.test(actor) && /label: 'Skip', action: 'skip', callback: \(\) => \{ go = false; \}/.test(actor));
+  t.ok('cancelling physical dice for Drain gives the Spell Pool dice back', /if \(successes === null\) \{   \/\/ cancelled: the Spell Pool dice go back[\s\S]{0,250}spellPoolSpent \?\? 0\) - spellDice/.test(actor));
   t.ok('both new owed buttons are open combat steps', 'sr-gas-resist-btn' in STEP_BUTTONS && 'sr-flash-btn' in STEP_BUTTONS);
 }

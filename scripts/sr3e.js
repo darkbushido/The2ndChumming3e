@@ -118,7 +118,7 @@ import { SR3EOrthoIC } from './SR3EOrthoIC.js';   // TODO 404 — Orthodox IC th
 import { SR3EOrthoCyber } from './SR3EOrthoCyber.js';   // TODO 403/405 — Orthodox maneuvers, Slow, simsense overload, the IC's monitor
 import { SR3EHostRun } from './SR3EHostRun.js';   // TODO 120 — the Defragged host run
 import { SR3EHostMap } from './SR3EHostMap.js';   // TODO 307 — the visual host map
-import { OpenSteps } from './data/open-steps.mjs';
+import { OpenSteps, STEP_BUTTONS } from './data/open-steps.mjs';
 import { CyberWeapons } from './data/cyber-weapons.mjs';
 import { RiggerShock } from './data/rigger-shock.mjs';
 import { SR3ECompendiumDirectory } from './SR3ECompendiumDirectory.js';
@@ -3102,6 +3102,26 @@ function _reviveBtn(btn, mid) {
   if (message) ui.chat?.updateMessage?.(message);
 }
 
+/**
+ * Press a card button whose window can be cancelled. `run` answers `false` when it was: the button then gets its label back and works
+ * again, and nothing counts as done. Until 2026-12-24 a cancelled Knockdown, Spell Defense, crash or healing test could never be rolled.
+ * `step`: the button's class when it is a ⏳ step (those are `recordsItself`, since the press alone must not mark them).
+ */
+async function _runOrRevive(btn, mid, key, i, run, step = null) {
+  const face = btn.dataset.face ?? btn.innerHTML;
+  if (await run() === false) {
+    _usedButtons.delete(`${mid}|${key}|${i}`);
+    btn.innerHTML = face;
+    _reviveBtn(btn, mid);
+    return false;
+  }
+  if (step) {
+    const who = actorFrom(OpenSteps.ownerId(_payload(btn) ?? {}))?.name;
+    await SR3EOpenSteps.mark(mid, OpenSteps.key(step, i), who ? `${STEP_BUTTONS[step].label} — ${who}` : STEP_BUTTONS[step].label);
+  }
+  return true;
+}
+
 /* ── Shared "who has acted" state (TODO 42) ──────────────────────────────────
  *
  * `_usedButtons` above is per client and always will be — it exists to stop ONE
@@ -3800,9 +3820,9 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.preventDefault();
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'knockdown', i)) return;
-      btn.disabled    = true;
-      btn.textContent = '⏳ Testing…';
-      await SR3EActor.handleKnockdown(btn);
+      btn.dataset.face = btn.innerHTML;
+      btn.textContent  = '⏳ Testing…';
+      await _runOrRevive(btn, mid, 'knockdown', i, () => SR3EActor.handleKnockdown(btn), 'sr-knockdown-btn');
     });
   });
 
@@ -3900,9 +3920,9 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.preventDefault();
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'fddodge', i)) return;
-      btn.disabled    = true;
-      btn.textContent = '⏳ Dodging…';
-      await SR3EActor.handleFullDefenseDodge(btn);
+      btn.dataset.face = btn.innerHTML;
+      btn.textContent  = '⏳ Dodging…';
+      await _runOrRevive(btn, mid, 'fddodge', i, () => SR3EActor.handleFullDefenseDodge(btn), 'sr-fd-dodge-btn');
     });
   });
 
@@ -3969,11 +3989,12 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'dodge', i)) return;
       const payload = btn.dataset.payload;
       if (!payload) return;
+      btn.dataset.face = btn.innerHTML;
       btn.disabled    = true;
       btn.textContent = '\u23f3 Rolling\u2026';
       const p           = JSON.parse(payload);
       const targetActor = actorFrom(p.targetActorId);
-      if (targetActor) await SR3EActor._rollDodge(targetActor, p.committedDodgeDice, p, event.shiftKey);
+      if (targetActor) await _runOrRevive(btn, mid, 'dodge', i, () => SR3EActor._rollDodge(targetActor, p.committedDodgeDice, p, event.shiftKey));
     });
   });
 
@@ -4379,9 +4400,12 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'soakroll', i)) return;
       const _sp = _payload(btn);
-      await _markActed(mid, 'soaker',
+      const acted = () => _markActed(mid, 'soaker',
         actorFrom(_payloadActorId(_sp ?? {}))?.name ?? 'Target');
-      await SR3EActor.handleSoakRollClick(btn, event.shiftKey);
+      const physical = event.shiftKey;   // physical dice are asked for in a window that can be cancelled
+      if (!physical) await acted();
+      const rolled = await _runOrRevive(btn, mid, 'soakroll', i, () => SR3EActor.handleSoakRollClick(btn, physical), 'sr-soak-roll-btn');
+      if (physical && rolled) await acted();
     });
   });
 
@@ -4704,7 +4728,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.preventDefault();
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'drainroll', i)) return;
-      await SR3EActor.handleDrainRollClick(btn, event.shiftKey);
+      await _runOrRevive(btn, mid, 'drainroll', i, () => SR3EActor.handleDrainRollClick(btn, event.shiftKey), 'sr-drain-roll-btn');
     });
   });
 
@@ -4723,7 +4747,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.preventDefault();
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'spelldef', i)) return;
-      await SR3EActor.handleSpellDefenseRoll(btn, event.shiftKey);
+      await _runOrRevive(btn, mid, 'spelldef', i, () => SR3EActor.handleSpellDefenseRoll(btn, event.shiftKey));
     });
   });
 
@@ -4768,7 +4792,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.preventDefault();
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'astralsoakroll', i)) return;
-      await SR3EActor.handleAstralSoakRoll(btn, event.shiftKey);
+      await _runOrRevive(btn, mid, 'astralsoakroll', i, () => SR3EActor.handleAstralSoakRoll(btn, event.shiftKey), 'sr-astral-soak-roll-btn');
     });
   });
 
@@ -4781,9 +4805,9 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.preventDefault();
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'aurareading', i)) return;
-      btn.disabled    = true;
-      btn.textContent = '⏳ Rolling…';
-      await SR3EActor.handleAuraReadingClick(btn, event.shiftKey);
+      btn.dataset.face = btn.innerHTML;
+      btn.textContent  = '⏳ Rolling…';
+      await _runOrRevive(btn, mid, 'aurareading', i, () => SR3EActor.handleAuraReadingClick(btn, event.shiftKey));
     });
   });
 
@@ -4845,7 +4869,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'stressapply', i)) return;
       const actor = actorFrom(pl.actorId);
-      if (actor) await SR3EStress.open(actor, { target: pl.target });
+      if (actor) await _runOrRevive(btn, mid, 'stressapply', i, () => SR3EStress.open(actor, { target: pl.target }));
     });
   });
   // 🛒 Buying gear · TODO 82 (SR3 pp.272-273). 🤝 and 💴 belong to the buyer (or the GM);
@@ -5042,7 +5066,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.preventDefault();
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'healroll', i)) return;
-      await SR3EHealing.rollFromCard(btn, pl);
+      await _runOrRevive(btn, mid, 'healroll', i, () => SR3EHealing.rollFromCard(btn, pl));
     });
   });
   html.querySelectorAll('.sr-heal-act-btn').forEach((btn, i) => {
@@ -5075,7 +5099,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       const vehicle = actorFrom(vid);
       if (!vehicle) { ui.notifications.warn('That vehicle no longer exists.'); return; }
       if (!_claimBtn(btn, mid, 'crashopen', i)) return;
-      await SR3EVehicleSheet.runCrash(vehicle);
+      await _runOrRevive(btn, mid, 'crashopen', i, () => SR3EVehicleSheet.runCrash(vehicle));
     });
   });
 
@@ -5090,7 +5114,8 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       const vehicle = actorFrom(btn.dataset.vehicleId);
       if (!vehicle) { ui.notifications.warn('That vehicle no longer exists.'); return; }
       if (!_claimBtn(btn, mid, 'sidedrive', i)) return;
-      await SR3EVehicleSheet.runDrivingTest(vehicle, null, { sideFire: { added: Number(btn.dataset.added) || 0 } });
+      await _runOrRevive(btn, mid, 'sidedrive', i,
+        () => SR3EVehicleSheet.runDrivingTest(vehicle, null, { sideFire: { added: Number(btn.dataset.added) || 0 } }));
     });
   });
 
@@ -5128,7 +5153,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.preventDefault();
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'collisionbarrier', i)) return;
-      await _openBarrierDamageCalculator();
+      await _runOrRevive(btn, mid, 'collisionbarrier', i, async () => { await _openBarrierDamageCalculator(); return false; });   // a tool: open it again at will
     });
   });
 
@@ -5205,8 +5230,8 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'icturn', i)) return;
       const ic = actorFrom(JSON.parse(btn.dataset.payload).icActorId);
       if (!ic) return;
-      if (game.settings.get('The2ndChumming3e', 'matrixRuleset') === 'orthodox') await ic.rollOrthodoxICAttack();
-      else await ic.rollICAttack();
+      const orthodox = game.settings.get('The2ndChumming3e', 'matrixRuleset') === 'orthodox';
+      await _runOrRevive(btn, mid, 'icturn', i, () => (orthodox ? ic.rollOrthodoxICAttack() : ic.rollICAttack()));
     });
   });
 
@@ -5221,7 +5246,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.preventDefault();
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'hostrun', i)) return;
-      await SR3EHostRun.act(btn);
+      await _runOrRevive(btn, mid, 'hostrun', i, () => SR3EHostRun.act(btn));
     });
   });
   // 🗺 "Open the host map", posted by the GM to the table (TODO 307). Read-only, so anyone may open it, any number of times.
@@ -5253,7 +5278,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       event.preventDefault();
       event.stopPropagation();
       if (!_claimBtn(btn, mid, 'iconcrash', i)) return;
-      await SR3EActor.handleIconCrashClick(btn);
+      await _runOrRevive(btn, mid, 'iconcrash', i, () => SR3EActor.handleIconCrashClick(btn));
     });
   });
 

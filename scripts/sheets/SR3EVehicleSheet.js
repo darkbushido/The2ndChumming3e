@@ -1115,7 +1115,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
         { label: 'Cancel', action: 'cancel' },
       ],
     });
-    if (!choice) return;
+    if (!choice) return false;
     if (choice.mode === 'ped') {
       return game.sr3e.SR3ECollision.open({ vehicle, kind: 'pedestrian',
         speedKmh: Math.round(choice.speedKmct * 1.2) });
@@ -1558,7 +1558,7 @@ export class SR3EVehicleSheet extends foundry.applications.sheets.ActorSheetV2 {
       ],
     });
 
-    if (!result) return;
+    if (!result) return false;
     if (Object.keys(result.offRoad ?? {}).length) await SR3EVehicleSheet.saveOffRoad(actor, result.offRoad);
     // Charge the Control Pool dice in the pool (TODO 373): what is over the skill (and, crashing, Autonav).
     const over = result.pool - skillDice - (crash ? autonav : 0);

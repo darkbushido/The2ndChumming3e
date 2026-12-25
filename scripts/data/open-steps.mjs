@@ -25,9 +25,9 @@
  *  first and make the handler refuse its own click). */
 export const STEP_BUTTONS = {
   'sr-dodge-declare-btn':           { icon: '🎯', label: 'Dodge or take it', doneBy: ['defender'] },
-  'sr-fd-dodge-btn':                { icon: '🛡', label: 'Full Defense dodge' },
+  'sr-fd-dodge-btn':                { icon: '🛡', label: 'Full Defense dodge', recordsItself: true },
   'sr-soak-btn':                    { icon: '🛡', label: 'Resist damage' },
-  'sr-soak-roll-btn':               { icon: '🛡', label: 'Roll the Damage Resistance Test', doneBy: ['soaker'] },
+  'sr-soak-roll-btn':               { icon: '🛡', label: 'Roll the Damage Resistance Test', doneBy: ['soaker'], recordsItself: true },
   // A grenade's NPCs, rolled by the GM in one go (TODO 249). Records ITSELF: its dialog can be cancelled, and
   // its record names any NPC the GM sent to a card of its own (`data.separate`, scripts/data/blast-batch.mjs).
   'sr-blast-npc-btn':               { icon: '💥', label: 'Roll Damage Resistance for the NPCs in the blast', recordsItself: true },
@@ -36,13 +36,13 @@ export const STEP_BUTTONS = {
   'sr-spell-soak-btn':              { icon: '🔮', label: 'Resist the spell' },
   'sr-spell-resist-roll-btn':       { icon: '🔮', label: 'Roll the Spell Resistance Test' },
   'sr-astral-soak-btn':             { icon: '✨', label: 'Resist astral damage' },
-  'sr-astral-soak-roll-btn':        { icon: '✨', label: 'Roll astral Damage Resistance' },
+  'sr-astral-soak-roll-btn':        { icon: '✨', label: 'Roll astral Damage Resistance', recordsItself: true },
   'sr-drain-btn':                   { icon: '⚡', label: 'Resist Drain' },
-  'sr-drain-roll-btn':              { icon: '⚡', label: 'Roll the Drain Resistance Test' },
+  'sr-drain-roll-btn':              { icon: '⚡', label: 'Roll the Drain Resistance Test', recordsItself: true },
   // A shock weapon's hit stuns the target unless the Body/Willpower Test shortens it (SR3 p.124-125). The Mark button
   // after it is optional, so it is not a step.
   'sr-shock-stun-btn':              { icon: '⚡', label: 'Resist the shock stun' },
-  'sr-knockdown-btn':               { icon: '💥', label: 'Knockdown test' },
+  'sr-knockdown-btn':               { icon: '💥', label: 'Knockdown test', recordsItself: true },
   // Orthodox tar pit IC beat a utility: the GM's IC still has its Tar Pit Test to roll (TODO 372, SR3 p.229).
   'sr-tar-pit-btn':                 { icon: '🕸', label: 'Roll the Tar Pit Test' },
   // The IC's test against the MPCP after a ripper reaches 0 or a blaster/sparky crashes the icon (TODO 404, SR3 pp.228-229).

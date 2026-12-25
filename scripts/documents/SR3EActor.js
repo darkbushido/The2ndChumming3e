@@ -247,7 +247,7 @@ export class SR3EActor extends Actor {
     }
 
     const atk = await SR3EActor._buildCCParticipant(this, { attacking: true });
-    if (!atk) return;   // defaulting cancelled
+    if (!atk) return false;   // defaulting cancelled
     const mcmPenalty = this._matrixTNPenalty?.() ?? 0;
     const mcmNote = mcmPenalty > 0
       ? `<p style="margin:0 0 8px;font-size:11px;color:var(--sr-red)">⚠ Deck damage: +${mcmPenalty} TN on all matrix rolls</p>`
@@ -289,14 +289,14 @@ export class SR3EActor extends Actor {
         { label: 'Cancel', action: 'cancel' },
       ],
     });
-    if (!confirmed || !targetId) return;
+    if (!confirmed || !targetId) return false;
     game.sr3e.SR3EActionLedger?.charge(this, 'matrixAction', 'Cybercombat');   // All Matrix actions are Complex — MDF p.8 (warn only)
 
     const defActor = actorFrom(targetId);
     if (!defActor) return;
 
     const def = await SR3EActor._buildCCParticipant(defActor);
-    if (!def) return;   // defaulting cancelled
+    if (!def) return false;   // defaulting cancelled
 
     await SR3EActor.postCybercombatCard({
       attackerActorId:  actorRef(this),
@@ -965,7 +965,7 @@ export class SR3EActor extends Actor {
         title:      `Defaulting — ${this.name}`,
         message:    `${this.name} has no <strong>Hacking/Computer</strong> skill — choose how to default:`,
       });
-      if (!def) return;   // cancelled
+      if (!def) return false;   // cancelled
       hackRating    = def.pool;
       defTnMod      = def.tnMod;
       availHackPool = Math.min(d.availableHackingPool ?? d.hackingPool ?? 0, def.poolCap);
@@ -1059,7 +1059,7 @@ export class SR3EActor extends Actor {
       ],
     });
 
-    if (!confirmed || !hostActorId) return;
+    if (!confirmed || !hostActorId) return false;
     game.sr3e.SR3EActionLedger?.charge(this, 'matrixAction', 'Hacking action');   // All Matrix actions are Complex — MDF p.8 (warn only)
 
     const hackSpent = hackPoolDice > 0 ? await this.spendHackingPool(hackPoolDice) : 0;
@@ -1103,7 +1103,7 @@ export class SR3EActor extends Actor {
         window: { title: promptName },
         content: `<p style="padding:8px 0">This action requires a mark on this node. Proceed anyway?</p>`,
       });
-      if (!proceed) return;
+      if (!proceed) return false;
     }
 
     const skillName     = isHacking ? 'hacking' : 'computer';
@@ -1120,7 +1120,7 @@ export class SR3EActor extends Actor {
         title:      `Defaulting — ${this.name}`,
         message:    `${this.name} has no <strong>${skillLabel}</strong> skill — choose how to default:`,
       });
-      if (!def) return;   // cancelled
+      if (!def) return false;   // cancelled
       skillRating   = def.pool;
       defTnMod      = def.tnMod;
       availHackPool = Math.min(d.availableHackingPool ?? d.hackingPool ?? 0, def.poolCap);
@@ -1180,7 +1180,7 @@ export class SR3EActor extends Actor {
         { label: 'Cancel', action: 'cancel' },
       ],
     });
-    if (!confirmed) return;
+    if (!confirmed) return false;
     game.sr3e.SR3EActionLedger?.charge(this, 'matrixAction', promptData?.name ?? 'Prompt');   // All Matrix actions are Complex — MDF p.8 (warn only)
 
     const npSpent = hackPoolDice > 0 ? await this.spendHackingPool(hackPoolDice) : 0;
@@ -1757,7 +1757,7 @@ export class SR3EActor extends Actor {
     }
 
     const atk = await SR3EActor._buildCCParticipant(this, { attacking: true });
-    if (!atk) return;   // defaulting cancelled
+    if (!atk) return false;   // defaulting cancelled
 
     const targetOptions = targets.map(a => {
       const typeTag = a.type === 'agent' ? 'Agent' : a.type === 'ic' ? 'IC' : a.type.toUpperCase();
@@ -1804,13 +1804,13 @@ export class SR3EActor extends Actor {
         { label: 'Cancel', action: 'cancel' },
       ],
     });
-    if (!confirmed || !targetId) return;
+    if (!confirmed || !targetId) return false;
 
     const defActor = actorFrom(targetId);
     if (!defActor) return;
 
     const def = await SR3EActor._buildCCParticipant(defActor);
-    if (!def) return;   // defaulting cancelled
+    if (!def) return false;   // defaulting cancelled
 
     await SR3EActor.postCybercombatCard({
       attackerActorId:  actorRef(this),
@@ -1959,7 +1959,7 @@ export class SR3EActor extends Actor {
         { label: 'Cancel', action: 'cancel' },
       ],
     });
-    if (!pick?.hostId) return;
+    if (!pick?.hostId) return false;
     const decker = pick.deckerId ? actorFrom(pick.deckerId) : null;
     const prog = decker ? OverwatchCrash.findSuppression(decker.items) : null;
     const res = OverwatchCrash.resolve({
@@ -7858,7 +7858,7 @@ _prepareCharacter(sys, attr) {
     if (!def) return;
 
     const avail = def.system.derived?.availableCombatPool ?? 0;
-    let wanted  = 0;
+    let wanted  = null;   // null = closed: the Dodge Test is still theirs to make
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${def.name} — Full Defense Dodge` },
       content: `
@@ -7873,10 +7873,11 @@ _prepareCharacter(sys, attr) {
       buttons: [
         { label: '🎲 Dodge', action: 'go', default: true,
           callback: (_e, _b, d) => { wanted = Math.max(0, parseInt(d.element.querySelector('#fd-dodge')?.value) || 0); } },
-        { label: 'No dodge', action: 'skip' },
+        { label: 'No dodge', action: 'skip', callback: () => { wanted = 0; } },
       ],
     });
 
+    if (wanted === null) return false;
     // Roll the grant, not the request — see tests/pool-spend.test.mjs.
     const spent = wanted > 0 ? await def.spendCombatPool(wanted) : 0;
     if (spent !== wanted) {
@@ -10545,7 +10546,7 @@ _prepareCharacter(sys, attr) {
     let dice, ones, glitch;
     if (physicalDice) {
       const successes = await SR3EActor._promptPhysicalSuccesses(dodgeDice, DODGE_TN, label);
-      if (successes === null) return;
+      if (successes === null) return false;
       dice = SR3EActor._buildPhysicalDice(dodgeDice, successes); ones = 0; glitch = false;
     } else {
       dice   = roller._rollWave(dodgeDice, DODGE_TN, true);
@@ -10777,7 +10778,7 @@ _prepareCharacter(sys, attr) {
       ? ` ${target.name} is currently at <strong>${SR3EActor._woundName(curLevel)}</strong> — a table reading p.124 as overall condition would use <strong>${curNeed}</strong>.`
       : '';
 
-    let go = false, bodyDice = bodyDef, tn = tnDefault, need = needed;
+    let go = null, bodyDice = bodyDef, tn = tnDefault, need = needed;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${target.name} — Knockdown Test` },
       content: `
@@ -10808,9 +10809,10 @@ _prepareCharacter(sys, attr) {
             tn       = Math.max(2, parseInt(d.element.querySelector('#kd-tn')?.value) || tnDefault);
             need     = Math.max(1, parseInt(d.element.querySelector('#kd-need')?.value) || needed);
           } },
-        { label: 'Skip', action: 'skip' },
+        { label: 'Skip', action: 'skip', callback: () => { go = false; } },
       ],
     });
+    if (go === null) return false;   // Esc or ✕: the test is still owed. Skip: nobody makes it.
     if (!go) return;
 
     const dice = target._rollWave(bodyDice, tn, true);
@@ -11289,7 +11291,7 @@ _prepareCharacter(sys, attr) {
     if (physicalDice) {
       const successes = await SR3EActor._promptPhysicalSuccesses(pool, effectiveTN, label);
       // Nothing has been spent yet, so a cancel here costs the actor nothing.
-      if (successes === null) { btn.disabled = false; btn.textContent = 'Roll Soak'; return; }
+      if (successes === null) { btn.disabled = false; btn.textContent = 'Roll Soak'; return false; }
       dice = SR3EActor._buildPhysicalDice(pool, successes); ones = 0; glitch = false;
     } else {
       dice  = actor._rollWave(pool, effectiveTN, true);
@@ -12675,7 +12677,7 @@ _prepareCharacter(sys, attr) {
     const useDice = n => (reflect ? defender.useReflectingDice(n) : defender.useSpellDefenseDice(n));
     if (poolAvail <= 0) {
       ui.notifications.warn(`${defender.name} has no ${reflect ? 'reflecting' : 'Spell Defense'} dice remaining.`);
-      return;
+      return false;
     }
 
     btn.disabled    = true;
@@ -12685,7 +12687,7 @@ _prepareCharacter(sys, attr) {
 
     if (physicalDice) {
       const successes = await SR3EActor._promptPhysicalSuccesses(poolAvail, force, rollLabel);
-      if (successes === null) { btn.disabled = false; btn.textContent = `🛡 Roll Spell Defense`; return; }
+      if (successes === null) { btn.disabled = false; btn.textContent = `🛡 Roll Spell Defense`; return false; }
       await useDice(poolAvail);
       await defender.rollPool(poolAvail, force, rollLabel, {
         isSpellDefenseRoll:  true,
@@ -12724,7 +12726,7 @@ _prepareCharacter(sys, attr) {
     if (dicesToUse <= 0) {
       btn.disabled    = false;
       btn.textContent = `🛡 ${defender.name}: Roll Spell Defense (${poolAvail} ${poolAvail === 1 ? 'die' : 'dice'} vs TN ${force})`;
-      return;
+      return false;
     }
 
     await useDice(dicesToUse);
@@ -13247,7 +13249,10 @@ _prepareCharacter(sys, attr) {
     let dice, ones, glitch;
     if (physicalDice) {
       const successes = await SR3EActor._promptPhysicalSuccesses(pool, effectiveTN, label);
-      if (successes === null) { btn.disabled = false; btn.textContent = 'Roll Drain'; return; }
+      if (successes === null) {   // cancelled: the Spell Pool dice go back (a focus's dice are the player's to reset)
+        if (spellDice > 0) await actor.update({ 'system.spellPoolSpent': Math.max(0, (actor.system.spellPoolSpent ?? 0) - spellDice) });
+        btn.disabled = false; btn.textContent = 'Roll Drain'; return false;
+      }
       dice = SR3EActor._buildPhysicalDice(pool, successes); ones = 0; glitch = false;
     } else {
       dice   = actor._rollWave(pool, effectiveTN, true);
@@ -14372,7 +14377,7 @@ _prepareCharacter(sys, attr) {
     let dice, ones, glitch;
     if (physicalDice) {
       const successes = await SR3EActor._promptPhysicalSuccesses(pool, effectiveTN, label);
-      if (successes === null) { btn.disabled = false; btn.textContent = 'Roll to Resist'; return; }
+      if (successes === null) { btn.disabled = false; btn.textContent = 'Roll to Resist'; return false; }
       dice = SR3EActor._buildPhysicalDice(pool, successes); ones = 0; glitch = false;
     } else {
       dice   = actor._rollWave(pool, effectiveTN, true);
@@ -14510,7 +14515,7 @@ _prepareCharacter(sys, attr) {
       ui.notifications.warn(`${actor.name} does not have the Aura Reading skill.`);
       btn.disabled    = false;
       btn.textContent = '✦ Roll Aura Reading (Complementary)';
-      return;
+      return false;
     }
 
     const rating   = (skill.system.skillRating ?? 1) + SR3EItem._skillBonusDice(actor, skill);
@@ -14550,7 +14555,7 @@ _prepareCharacter(sys, attr) {
         { label: 'Cancel', action: 'cancel' }
       ],
     });
-    if (!opts) return;
+    if (!opts) return false;
 
     await actor.rollPool(opts.pool, opts.tn, `Aura Reading (Complementary)`, {
       isAuraReadingRoll:  true,
@@ -15683,7 +15688,7 @@ _prepareCharacter(sys, attr) {
         { label: 'Cancel', action: 'cancel' },
       ],
     });
-    if (!confirmed || !targetId) return;
+    if (!confirmed || !targetId) return false;
 
     const deckerActor = actorFrom(targetId);
     if (!deckerActor) return;

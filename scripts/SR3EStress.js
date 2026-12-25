@@ -139,7 +139,7 @@ export const SR3EStress = {
         sync();
       },
     });
-    if (!result?.target) return;
+    if (!result?.target) return false;
 
     // ⚠ Plain 1D6, no explosions — "the Rule of Six does not apply to this roll" (p.124).
     let added = result.points, dieNote = '';

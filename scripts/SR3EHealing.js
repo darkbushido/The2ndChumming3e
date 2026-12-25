@@ -964,7 +964,7 @@ export class SR3EHealing {
       const def = await game.sr3e.SR3EItem.promptDefaultChoice(roller, {
         linkedAttr: p.linkedAttr ?? 'intelligence', title: `Defaulting — ${roller.name}`,
         message: `${roller.name} has no <strong>${esc(p.skillName ?? 'skill')}</strong> — choose how to default:` });
-      if (!def) return;
+      if (!def) return false;
       pool = def.pool; tn += def.tnMod;
     }
     // Spell Pool is charged here, when the caster rolls, not when the card is posted — an unrolled

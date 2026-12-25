@@ -12092,5 +12092,15 @@ MUTANTS.push(
     was: 'closing the Interception window ran the attack as an ordinary defence (found 2026-12-24)',
     source: { file: 'scripts/documents/SR3EItem.js', to: 'if (fd === null) return null;', from: 'if (fd === null) void 0;' },
   },
+  {
+    id: 'cancelled-card-window-kills-the-button', suite: 'area-cloud',
+    was: 'cancelling a Knockdown, Spell Defense, aura, healing, crash or Matrix window left its card button dead (found 2026-12-24)',
+    source: { file: 'scripts/sr3e.js', to: 'if (await run() === false) {', from: 'if (await run() === null) {' },
+  },
+  {
+    id: 'closed-full-defense-dodge-is-no-dodge', suite: 'area-cloud',
+    was: 'closing the Full Defense Dodge window gave the dodge up and spent Full Defense (found 2026-12-24)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'if (wanted === null) return false;', from: 'wanted ??= 0;' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

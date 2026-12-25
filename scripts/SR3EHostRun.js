@@ -211,7 +211,7 @@ export class SR3EHostRun {
       else {
         const def = await game.sr3e.SR3EItem.promptDefaultChoice(actor, { linkedAttr: 'intelligence',
           title: `Defaulting — ${actor.name}`, message: `${actor.name} has no <strong>Computer</strong> skill — choose how to default:` });
-        if (!def) return;
+        if (!def) return false;
         pool = def.pool;
         test.tn += def.tnMod ?? 0;
       }

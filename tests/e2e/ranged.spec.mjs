@@ -104,6 +104,8 @@ test.describe('ranged attack — attacker, defender and GM each decide their own
   let created = [];
 
   test.beforeEach(async ({ janitor }) => {
+    // This play IS the GM's window, and 'always' is the test world's own value: a run killed midway can leave it off.
+    await janitor.page.evaluate(() => game.settings.set('The2ndChumming3e', 'gmApprovesTN', 'always'));
     await clearChatAll(janitor.page);
     await sweepTestActors(janitor.page);
 
