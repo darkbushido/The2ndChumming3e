@@ -154,6 +154,26 @@ test.describe('carried and seen', () => {
     expect(await marks(), 'a cancelled shot leaves no marker').toBe(had);
   });
 
+  test('a grenade launcher at 3 m says a mini-grenade will not arm, and may still fire; at 30 m it does not (SR3 p.118)', async ({ janitor }) => {
+    const gm = janitor.page, L = 'ArmTech MGL-6', gun = await pack(gm, L);
+    const m = await make(gm, { name: WHO, x: 1300, items: [{ ...gun, system: { ...gun.system, ready: true, loadedRounds: 6, loadedAmmoType: 'regular' } }, { name: 'Launch Weapons', type: 'skill', system: { rating: 6, linkedAttribute: 'intelligence' } }] });
+    for (const [per, warned] of [[1, true], [10, false]]) {   // three squares away
+      await gm.evaluate(d => canvas.scene.update({ 'grid.distance': d }), per); await gm.waitForTimeout(1500);
+      await gm.evaluate(async id => { const c = canvas.tokens.get(id).center; await canvas.animatePan({ x: c.x + 100, y: c.y, scale: 0.8, duration: 1 }); }, m.tokenId);
+      await fireAndForget(gm, `await game.actors.getName('${WHO}').items.getName('${L}').rollWeapon();`);
+      const d = titled(gm, /AoE Weapon Roll Options|Grenade.*Options/i);
+      for (let i = 0; i < 6 && !(await d.isVisible()); i++) {
+        await gm.waitForTimeout(1200);
+        const at = await gm.evaluate(id => { const c = canvas.tokens.get(id).center; const p = canvas.clientCoordinatesFromCanvas({ x: c.x + 3 * canvas.dimensions.size, y: c.y }); return { x: p.x, y: p.y }; }, m.tokenId);
+        await gm.mouse.move(at.x + 5, at.y + 5, { steps: 4 }); await gm.mouse.move(at.x, at.y, { steps: 4 }); await gm.mouse.down(); await gm.mouse.up(); await gm.waitForTimeout(800);
+      }
+      await d.waitFor(); const text = flat(await d.innerText());
+      if (warned) expect(text).toMatch(/Under 5 m: a mini-grenade does not arm/); else expect(text).not.toMatch(/does not arm/);
+      expect(await d.getByRole('button', { name: /roll/i }).first().isEnabled(), 'warned, never refused').toBe(true);
+      await closeDialogs(gm); await gm.waitForTimeout(600);
+    }
+  });
+
   test('a crash passenger may cancel the seat-belt question and answer it later, once (SR3 p.147)', async ({ janitor, player2 }) => {
     const gm = janitor.page, page = player2.page;
     const a = await make(gm, { name: WHO, ownerUserName: 'Player2', x: 1500 });

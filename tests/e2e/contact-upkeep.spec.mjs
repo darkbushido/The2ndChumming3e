@@ -74,6 +74,59 @@ test.describe('keeping contacts', () => {
     expect(await block(page, 'Ann One')).not.toMatch(/Raise to Level/);
   });
 
+  test('Enemies: added by Rating, warned over their points, kept through a reload, and a player keeps their own (SRComp pp.68-72)', async ({ janitor, player2 }) => {
+    const gm = janitor.page, page = player2.page;
+    const open = p => p.evaluate(async n => { const s = game.actors.getName(n).sheet; s._activeTab = 'contacts'; await s.render({ force: true }); }, ONE);
+    const box = p => p.locator('.sr3e .sr-enemies, .sr-enemies').last(), foes = p => p.evaluate(n => game.actors.getName(n).system.enemies.map(e => [e.name, e.rating, e.power, e.motivation, e.knowledge]), ONE);
+    const set = async (p, key, v) => { const i = box(p).locator(`[data-en="${key}"]`).first(); await i.evaluate((e, v) => { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); }, String(v)); await p.waitForTimeout(700); };
+    await open(page); await box(page).waitFor();
+    const opt = box(page).locator('.sr-enemy-add option', { hasText: /Rating 1 — 4/ }); expect(await opt.count()).toBe(1);
+    await box(page).locator('.sr-enemy-add').selectOption('1'); await expect.poll(() => foes(gm)).toEqual([['', 1, 0, 0, 0]]);
+    await set(page, 'name', 'The Vory'); await set(page, 'motivation', 3); await set(page, 'knowledge', 1);
+    await expect.poll(() => foes(gm)).toEqual([['The Vory', 1, 0, 3, 1]]); expect(await box(page).innerText()).not.toContain('⚠');
+    await set(page, 'motivation', 6); await expect.poll(() => foes(gm)).toEqual([['The Vory', 1, 0, 6, 1]]); const t = flat(await box(page).innerText()); console.log('ENEMY', t.slice(0, 500)); expect(t).toMatch(/⚠[^⚠]*4/);
+    await page.reload(); await page.waitForFunction(() => globalThis.game?.ready && canvas?.ready, null, { timeout: 90_000 }); expect(await foes(page)).toEqual([['The Vory', 1, 0, 6, 1]]);
+    await open(page); await box(page).locator('[data-en-act="delete"]').evaluate(e => e.click()); await expect.poll(() => foes(gm)).toEqual([]);
+  });
+
+  test('the book unticked takes upkeep, Enemies and Friends of a Friend away; ticked again they return', async ({ janitor }) => {
+    const gm = janitor.page, was = await gm.evaluate(() => foundry.utils.deepClone(game.settings.get('The2ndChumming3e', 'allowedBooks')));
+    const code = 'comp'; expect(was[code] ?? true, 'a world that saved its list before the book existed still has it on').toBe(true);
+    const seen = () => gm.evaluate(async n => { const a = game.actors.getName(n), s = a.sheet, i = a.items.getName('Bo Two'); s._activeTab = 'contacts'; await s.render({ force: true }); await i.sheet.render({ force: true }); await new Promise(r => setTimeout(r, 500));
+      const { SR3ELegwork } = await import('/systems/The2ndChumming3e/scripts/SR3ELegwork.js'); SR3ELegwork.open(); await new Promise(r => setTimeout(r, 1200));
+      const out = [!!i.sheet.element.querySelector('.sr-contact-companion')?.textContent.trim(), !!s.element.querySelector('.sr-enemies'), !!document.querySelector('#lw-comp')];
+      for (const d of [...foundry.applications.instances.values()].filter(x => x.element?.querySelector?.('#lw-actor'))) await d.close(); await i.sheet.close(); return out; }, ONE);
+    try { expect(await seen()).toEqual([true, true, true]);
+      await gm.evaluate(c => game.settings.set('The2ndChumming3e', 'allowedBooks', { ...game.settings.get('The2ndChumming3e', 'allowedBooks'), [c]: false }), code); expect(await seen()).toEqual([false, false, false]);
+    } finally { await gm.evaluate(w => game.settings.set('The2ndChumming3e', 'allowedBooks', w), was); }
+    expect(await seen()).toEqual([true, true, true]);
+  });
+
+  test('Legwork: specialisations, a fixer\'s two, the ear to the ground, Shadowland, abroad and spilled beans (SR3 pp.253-256; SRComp pp.62-68)', async ({ janitor }) => {
+    const gm = janitor.page;
+    await gm.evaluate(n => game.actors.getName(n).items.getName('Etiquette').update({ 'system.specialisations': [{ name: 'Matrix', level: 1 }, { name: 'Street', level: 2 }, { name: 'Corporate', level: 1 }] }), ONE);
+    const sheet = name => gm.evaluate(async ({ n, name }) => { const i = game.actors.getName(n).items.getName(name); await i.sheet.render({ force: true }); await new Promise(r => setTimeout(r, 400)); const t = i.sheet.element.textContent.replace(/\s+/g, ' '); await i.sheet.close(); return t; }, { n: ONE, name });
+    expect(await sheet('Bo Two')).toMatch(/two Friends of a Friend/i); expect(await sheet('Ann One')).not.toMatch(/two Friends of a Friend/i);
+    await fireAndForget(gm, `const { SR3ELegwork } = await import('/systems/The2ndChumming3e/scripts/SR3ELegwork.js'); await SR3ELegwork.open();`);
+    const d = titled(gm, /Legwork/); await d.waitFor(); await d.locator('#lw-actor').selectOption({ label: ONE });
+    const v = await d.locator('#lw-contact option').evaluateAll(l => l.find(o => o.textContent.includes('Bo Two')).value); await d.locator('#lw-contact').selectOption(v);
+    const out = async () => flat(await d.innerText()), mode = async m => { await d.locator(`input[name="lw-mode"]`).nth(m).check(); await gm.waitForTimeout(500); }, dice = () => d.locator('#lw-dice').inputValue(), spec = () => d.locator('#lw-spec').inputValue();
+    expect([await spec(), await dice()]).toEqual(['Street', '9']);   // 6 + 2 + Level 2
+    await d.locator('#lw-spec').selectOption('Corporate'); expect(await dice()).toBe('8'); await d.locator('#lw-dice').fill('4'); await d.locator('#lw-mod').fill('1'); expect(await dice()).toBe('4'); await d.locator('#lw-mod').fill('0');
+    await d.locator('#lw-spec').selectOption('Street'); expect(await dice()).toBe('9');
+    await d.locator('#lw-comp').evaluate(e => { e.open = true; });
+    await d.locator('#lw-fofn').selectOption('1'); await d.locator('#lw-fof1').selectOption('3'); await d.locator('#lw-intl').check();
+    const smug = d.locator('.lw-intl-key'), rows = await d.locator('#lw-intl-box label').allInnerTexts(); console.log('ABROAD', rows.join(' | '));
+    await smug.nth(rows.findIndex(r => /Class C/.test(r))).check(); await d.locator('#lw-intl-fee').fill('2'); await gm.waitForTimeout(400); const abroad = await out(); console.log('OUT', abroad.slice(-900)); expect(abroad).toMatch(/\+5 TN/);   // FOF Level 3 +2, Class C +5, fee −2
+    await d.locator('#lw-intl').uncheck(); await d.locator('#lw-fofn').selectOption('0');
+    await mode(2); expect(await spec()).toBe('Matrix'); await d.locator('#lw-shadow').check(); await gm.waitForTimeout(400); const net = await out(); console.log('SHADOW', net.slice(-500)); expect(net).toMatch(/-2|−2/);
+    await mode(1); await gm.waitForTimeout(400); const ear = await out(); console.log('EAR', ear.slice(-500)); expect(ear).toMatch(/TN 3/);
+    await mode(0); await d.locator('#lw-beans-on').check(); await d.locator('.lw-beans-key[value="harmful"]').check(); await d.locator('footer button, .form-footer button').first().click();
+    const card = gm.locator(`${CHAT_LOG} .message`, { has: gm.locator('.sr-wrongparty-btn') }).last();
+    await expect.poll(async () => { await gm.evaluate(() => document.querySelector('#chat .sr-explode-btn:not([disabled])')?.click()); return card.count(); }, { timeout: 30_000 }).toBeGreaterThan(0);
+    const c = flat(await card.innerText()); console.log('BEANS', c.slice(0, 1000)); expect(c).toMatch(/[-−]1/); expect(c).toMatch(/harmful/i);
+  });
+
   test('a Friend of a Friend: +6 at Level 1, three dice at TN 4 for the Wrong Party, and it adds up (SRComp pp.62-63)', async ({ janitor, player2 }) => {
     const gm = janitor.page, page = player2.page;
     await gm.evaluate(() => { window.__random = Math.random; Math.random = function () { return (new Error().stack ?? '').includes('_rollWave') ? 0.7 : window.__random.call(Math); }; });   // fives

@@ -479,7 +479,7 @@ New pack `sr3e-legwork-tables` and a `system.json` change: with Foundry **closed
 - [x] A contact linked to a Little Black Book archetype fills Charisma and Intelligence "From … (archetype)"; one met as
       an NPC fills them from the NPC; a bare contact leaves them blank with the "links to no stat block" note.
       ⚠ *Not walked live (2026-12-02): an NPC fill (`npcUuid`) — the same loop as the archetype fill, which passed. Tick when seen.*
-- [ ] Specialisation starts on Street (or Corporate) for asking, Matrix for a search; Dice = Etiquette (+spec) + Level
+- [x] *(live 2026-12-25, `tests/e2e/contact-upkeep.spec.mjs`)* Specialisation starts on Street (or Corporate) for asking, Matrix for a search; Dice = Etiquette (+spec) + Level
       dice and follows every change; typing Dice by hand sticks until runner / contact / mode / spec / level changes.
       ⚠ *Not walked live (2026-12-02): no test-world runner has Etiquette specialisations; the rest of this line (Level dice, hand-typed Dice) passed.*
 - [x] Picking the imported table sets TN 5; Rushed adds +2 (ask only, the row hides otherwise); a wounded runner's TN
@@ -3142,11 +3142,11 @@ No restart (JS only). Every dialog has a **GM adjustment** field: type +2 once a
       range reads **Short**; at 40 m **Medium** (bands 5/50/150/300). Raise the character's Strength to 9: the bands do not change.
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`)* **Crossbow.** A Medium Crossbow (Str Min 4): Short to 12 m, Medium to 48 m. A Heavy Crossbow with Str Min blank still uses 5.
 - [x] *(live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; at 3 m Medium at Strength 2, Short at 9)* **A thrown knife** still scales with the thrower's Strength.
-- [ ] **Assault cannon.** The Vigorous Assault Cannon at 80 m reads Short (0-100), at 250 m Medium; its fire dialog's recoil
+- [ ] *(partly live 2026-12-24, `tests/e2e/gunfight-rules.spec.mjs`; the ranges; not the recoil figure)* **Assault cannon.** The Vigorous Assault Cannon at 80 m reads Short (0-100), at 250 m Medium; its fire dialog's recoil
       preview doubles uncompensated recoil (10 rounds, 6 comp = +8).
 - [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`; at 30 m rather than 25)* **Minimum range, missile launcher.** At 12 m its roll window warns "Under 20 m", and the shot is still
       allowed. At 25 m: nothing.
-- [ ] **Minimum range, grenade launcher.** At 3 m its roll window warns that a mini-grenade does not arm under 5 m; the shot is still allowed.
+- [x] *(live 2026-12-25, `tests/e2e/carried-and-seen.spec.mjs`; a Cannon Companion launcher; the shot offered, not fired)* **Minimum range, grenade launcher.** At 3 m its roll window warns that a mini-grenade does not arm under 5 m; the shot is still allowed.
 
 ## 56. APDS against a vehicle or drone (rules check 0.7.0, SR3 p.116)
 
@@ -5158,7 +5158,7 @@ Run a 🩹 Healing → Heal one stage (or Stun rest) roll on a hurt test charact
 - [x] *(live 2026-12-24, `tests/e2e/healing-time.spec.mjs`; the order checked in the mode the world was in)* The result card offers **two** buttons: **⏳ Record — lands in …** and **✔ Apply now (skip the wait)**. In **⏱ In session** the record is first; in **⏱ Downtime** the apply is first. Neither is clicked for you.
 - [x] *(live 2026-12-24, `tests/e2e/healing-time.spec.mjs`)* Click **⏳ Record**: a card says when it lands; **📦 Orders** lists it under Recoveries with "due … · N days left"; the wounds did not change. The patient's Gear tab shows a **⏳ Recovering** box with the landing date.
 - [x] *(live 2026-12-24, `tests/e2e/healing-time.spec.mjs`)* Record the same step twice: a warning says one is already waiting; the second is recorded anyway.
-- [ ] 📅 **+1 day / +1 week**: when the date passes the landing, the "came due" list offers it ticked. Confirm lowers the wound (Physical goes down one level); Leave them waiting keeps it.
+- [x] *(live 2026-12-25, `tests/e2e/healing-time.spec.mjs`; +1 day)* 📅 **+1 day / +1 week**: when the date passes the landing, the "came due" list offers it ticked. Confirm lowers the wound (Physical goes down one level); Leave them waiting keeps it.
 - [x] *(live 2026-12-24, `tests/e2e/healing-time.spec.mjs`)* Move time with **Foundry's own time controls** (not the 📅 tool): the same due list opens for the active GM.
 - [x] *(live 2026-12-24, `tests/e2e/healing-time.spec.mjs`)* Hurt the patient again before it lands, then finish it: a warning says the wounds changed; the GM can still apply.
 - [x] *(live 2026-12-24, `tests/e2e/healing-time.spec.mjs`)* **✔ Apply now** on a fresh card lowers the wound at once, with nothing left waiting.
@@ -5248,7 +5248,7 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] Check the tile in the Tile config sheet: texture is the SVG, `flags.The2ndChumming3e.magicPlace` records kind, rating, element, maker and time.
 
 ## 201. 🤝 The Shadowrun Companion — a default book, contact upkeep, raising, Friends of a Friend, Wrong Party, enemies (TODO 431 — SRComp pp.59-72; **full Foundry restart**: the contact item gained `upkeepCost/upkeepYear/upkeepSpent/upkeepLog`, characters gained `enemies`; reload all clients)
-- [ ] **Configure Source Books** lists **Shadowrun Companion** ticked (a world that never saved the list gets it on; one that did also gets it on). Untick it: a contact's sheet loses the 🤝 Upkeep section, the Contacts tab loses Enemies, and the Legwork dialog loses *Friends of a Friend…*. Tick it again.
+- [ ] *(live 2026-12-25, `tests/e2e/contact-upkeep.spec.mjs`; the setting switched, not the window's tick box)* **Configure Source Books** lists **Shadowrun Companion** ticked (a world that never saved the list gets it on; one that did also gets it on). Untick it: a contact's sheet loses the 🤝 Upkeep section, the Contacts tab loses Enemies, and the Legwork dialog loses *Friends of a Friend…*. Tick it again.
 - [x] *(live 2026-12-25, `tests/e2e/contact-upkeep.spec.mjs`)* Open a **Level 2** contact on a character. **Upkeep 2060: 0¥ of 3,000¥ (Level 2 table)**. Click **💴 Pay upkeep…**, record 1,200 with *Take it from nuyen* ticked: the contact reads 1,200 of 3,000 with 1,800 to go, the character lost 1,200¥ and the 📒 Ledger names *Contact upkeep*. Pay it again unticked (a favour): the log lists both.
 - [x] *(live 2026-12-25, `tests/e2e/contact-upkeep.spec.mjs`)* Type 1,500 in *Yearly upkeep override*: it now reads 1,500 and says *the GM's figure*. Clear it back to 0.
 - [ ] *(live 2026-12-25, `tests/e2e/contact-upkeep.spec.mjs`; the payment put back a year instead of moving the clock; the contact sheet, not the Contacts tab)* `game.time.advance(86400*400)` (past New Year) with the year half-paid: the sheet and the Contacts tab show an amber ⚠ lapse that says the GM *may* drop it. Nothing changed by itself. As GM click **⬇ Drop a Level** on the Level 2: a confirm, then it is Level 1. Click it on a Level 1: the dialog lists the three options and drops nothing.
@@ -5257,10 +5257,10 @@ Give two characters a **Shock Glove** (sr3 melee) and a **Shock Hand** (M&M mele
 - [ ] *(live 2026-12-25, `tests/e2e/contact-upkeep.spec.mjs`; the confirm and Yes; not cancelling it)* As GM click ⬆ on a contact: a confirm dialog (no card); cancelling spends nothing.
 - [x] *(live 2026-12-25, `tests/e2e/contact-upkeep.spec.mjs`)* **Legwork** (🔎): runner with a Level 2 contact, Ask the contact, open *Friends of a Friend…*, set **1 FOF at Level 1**. The readout says **+6 TN** and *Wrong Party Test: 3D6 vs TN 4* (the book's Billy → Joe → Tony). Roll: the card names the FOF line (cost ×3, the waiting-time rule), the contact's knowledge TNs, and a **👂 Wrong Party Test — 3D6 vs TN 4** button. Set the FOF to **Level 3**: **+2 TN**, TN 6, and the card says the GM sets the multiplier. Two FOFs (2 then 3): TN +8, Wrong Party TN 3.
 - [x] *(live 2026-12-25, `tests/e2e/contact-upkeep.spec.mjs`; whispered, so the player never sees it; the first two tiers)* The Wrong Party button is **grey for a player**; the GM presses it: a whispered card with the successes and the Wrong Party Table tier. Its own new button carries the running total; press it and the total accumulates (1-4 / 5-8 / 9-12 / 13+). Double-clicking rolls once.
-- [ ] A contact whose archetype is *Fixer* or *Mr. Johnson*: the contact sheet says *two Friends of a Friend at each Level*; others say one. The knowledge line on the card shows a fixer's TNs 3 lower (min 2).
-- [ ] *Keep an ear to the ground*: the Wrong Party button reads TN 3 (asking around −3). *Search the Matrix*: tick **Shadowland**: −2 TN; the card gives 3D6 days / 1D6 days / 2D6 hours.
-- [ ] Tick **The FOF is abroad** and *Smuggling Class C*: +5 TN; set *Extra 10% of the fee* to 2: −2. Tick **Spilling the Beans** with *Planned actions harmful* on a Level 2 contact: the card shows a −1 modifier for the contact's side.
-- [ ] **Enemies** (Contacts tab of a character): **+ Add an enemy… → Rating 1 — 4 points**; type Power 0, Motivation 3, Knowledge 1: no warning. Set Motivation 6: an amber warning about 4 points. Reload: it persisted. Delete works. A player sees and edits their own.
+- [x] *(live 2026-12-25, `tests/e2e/contact-upkeep.spec.mjs`)* A contact whose archetype is *Fixer* or *Mr. Johnson*: the contact sheet says *two Friends of a Friend at each Level*; others say one. The knowledge line on the card shows a fixer's TNs 3 lower (min 2).
+- [ ] *(live 2026-12-25, `tests/e2e/contact-upkeep.spec.mjs`; the days the card gives not read)* *Keep an ear to the ground*: the Wrong Party button reads TN 3 (asking around −3). *Search the Matrix*: tick **Shadowland**: −2 TN; the card gives 3D6 days / 1D6 days / 2D6 hours.
+- [x] *(live 2026-12-25, `tests/e2e/contact-upkeep.spec.mjs`)* Tick **The FOF is abroad** and *Smuggling Class C*: +5 TN; set *Extra 10% of the fee* to 2: −2. Tick **Spilling the Beans** with *Planned actions harmful* on a Level 2 contact: the card shows a −1 modifier for the contact's side.
+- [x] *(live 2026-12-25, `tests/e2e/contact-upkeep.spec.mjs`)* **Enemies** (Contacts tab of a character): **+ Add an enemy… → Rating 1 — 4 points**; type Power 0, Motivation 3, Knowledge 1: no warning. Set Motivation 6: an amber warning about 4 points. Reload: it persisted. Delete works. A player sees and edits their own.
 
 ## 202. 🏃 The walk/run ruler — declare once a round, colour the drag against the round's budget (TODO 429 — SR3 p.108, p.132; JS only, **reload all clients**, no restart; GM and one player in a started combat on a gridded scene, 1 square = 1 m (the units step uses feet); a character with Quickness 6 (walk 6 / run 18), a vehicle with Speed 20)
 - [x] *(live 2026-12-23, `tests/e2e/movement.spec.mjs`; switched off and on with tokens on screen — it raised an error until then)* **World setting** "Walk/run movement ruler" exists (System settings), default on.

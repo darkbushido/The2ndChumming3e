@@ -55,6 +55,17 @@ test.describe('healing over time', () => {
     [...document.querySelectorAll(`#chat .message[data-message-id="${i}"] .sr-heal-act-btn`)].find(b => new RegExp(s).test(b.textContent)).click();
   }, { i: id, s: re });
 
+  test('📅 +1 day brings a stage of healing due: left waiting it keeps, confirmed the wound goes down a level (SR3 p.127)', async ({ janitor }) => {
+    const gm = janitor.page, wound = () => gm.evaluate(n => game.actors.getName(n).system.wounds.physical.value, PC);
+    await gm.evaluate(async n => { const a = game.actors.getName(n); await a.update({ 'system.wounds.physical.value': 6 }); await game.sr3e.SR3EOrders.startRecovery(a, { kind: 'lower', label: 'Serious heals to Moderate', time: '20 hours' }); }, PC);
+    const tomorrow = async answer => { await gm.evaluate(() => { game.sr3e.SR3ECalendar?.open?.() ?? document.querySelector('.sr3e-calendar-btn').click(); });
+      await answerDialog(gm, /World date/, /\+1 day/); const p = gm.locator('.sr-due-pick').first(); await p.waitFor();
+      const ticked = await gm.evaluate(() => [...document.querySelectorAll('.sr-due-pick')].map(c => [c.checked, c.closest('label').textContent.trim()])); expect(ticked).toContainEqual([true, `⏳ ${PC}: Serious heals to Moderate`]);
+      await gm.evaluate(n => { for (const c of document.querySelectorAll('.sr-due-pick')) c.checked = c.closest('label').textContent.includes(n); }, PC); await answerDialog(gm, /Due by/, answer); };
+    await tomorrow(/leave them waiting/i); expect(await wound()).toBe(6); expect(await mine(gm)).toHaveLength(1);
+    await tomorrow(/^confirm/i); await expect.poll(wound).toBe(3); expect(await mine(gm)).toHaveLength(0);
+  });
+
   test('a recorded rest lands when Foundry\'s own clock moves', async ({ player2, janitor }) => {
     test.slow();
     const p2 = player2.page, gm = janitor.page;
