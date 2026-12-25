@@ -173,6 +173,8 @@ export async function run(t) {
     /area:\s+isAoE && isElemental,/.test(cast));
   t.ok('…BEFORE the Spell Pool is committed', cast.indexOf("'sr3e.spell.negotiate'") < cast.indexOf('_promptMagicPool('));
   t.ok('Cancel in the Spell Pool window stops the cast; 0 dice is Confirm', /if \(magicDice === null\) return dropArea\(\)/.test(readSource('scripts/documents/SR3EItem.js')) && /let result = null;[^\n]*\n\s*await[^\n]*\n\s*window: \{ title: `\$\{actor\.name\} — Spell Pool`/.test(readSource('scripts/documents/SR3EItem.js')));
+  t.ok('Esc or Cancel in the Dispel pool window stops the dispel; Skip rolls it', /if \(spellDice === null\) return null;/.test(readSource('scripts/documents/SR3EActor.js')) && /action: 'skip', callback: \(\) => \{ spellDice = 0; \}/.test(readSource('scripts/documents/SR3EActor.js')));
+  t.ok('Banish names the spirit by its own token, not the sidebar id its copies share', /<option value="\$\{actorRef\(s\)\}">\$\{s\.name\} \[F/.test(readSource('scripts/documents/SR3EActor.js')));
   t.is('every window after the area is placed takes its marker away on Cancel', (cast.match(/return dropArea\(\)/g) ?? []).length, 4);
   t.ok('…after the targets are known', cast.indexOf('let targetTNs') < cast.indexOf("'sr3e.spell.negotiate'"));
   t.ok('the GM\'s difference moves the roll\'s TN', /tn\s+= Math\.max\(2, tn \+ gmDelta\)/.test(cast));

@@ -24,7 +24,8 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 - ⚠ **Neuro-Stun gas does Stun damage** (SR3 p.250). The card said 6S Stun, but the test it opened put the boxes on the Physical track.
 - **💥 Collision reads the other vehicle.** Its soak dice are its own Body (they were always 4), its speed comes from the Chase Scene, and a vehicle can no longer be picked as its own target.
 - ⚠ **Cancel in the Select Target window cancels.** It attacked, or cast at, the first person on the list; so did Esc and ✕.
-- ⚠ **Cancel in the Spell Pool window stops the cast.** It cast with no pool dice; for that, press Confirm with 0. A cancelled area spell takes its circle off the map.
+- ⚠ **Cancel in the Spell Pool window stops the cast.** It cast with no pool dice; for that, press Confirm with 0. A cancelled area spell takes its circle off the map. The pool window for dispelling has a Cancel too; its Esc and ✕ rolled the dispel.
+- **Banishing one of several copies of a spirit** banishes the one picked, not the sidebar's.
 - **An area spell hits a goon in a car once.** One whose token stood in the area as well was listed twice, and resisted twice.
 - ⚠ **A resisted Petrify, Ignite or Transform keeps its Threshold** (half the target's Body). The result card had lost the spell's name, and with it that check and the spell's own line; it said only "The spell takes effect".
 - **A focus hurt by a spell gets its Force back in the next fight's first turn**, not when that fight reaches the round it was hit in.

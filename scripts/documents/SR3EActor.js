@@ -13621,6 +13621,7 @@ _prepareCharacter(sys, attr) {
 
     let spellDice = 0;
     if (availSpell > 0) {
+      spellDice = null;   // Esc and ✕ stop the dispel; Skip rolls it without the pool
       await foundry.applications.api.DialogV2.wait({
         window: { title: `${this.name} — Spell Pool (Dispel)` },
         content: `
@@ -13637,9 +13638,11 @@ _prepareCharacter(sys, attr) {
               spellDice = Math.min(availSpell, Math.max(0, parseInt(dialog.element.querySelector('#dispel-spell-dice')?.value) || 0));
             }
           },
-          { label: 'Skip', action: 'skip' },
+          { label: 'Skip', action: 'skip', callback: () => { spellDice = 0; } },
+          { label: 'Cancel', action: 'cancel' },
         ],
       });
+      if (spellDice === null) return null;   // cancelled — nothing spent yet
       // Roll the grant, not the request — see tests/pool-spend.test.mjs.
       const dispelSpent = spellDice > 0 ? await this.spendSpellPool(spellDice) : 0;
       if (dispelSpent !== spellDice) {
@@ -13702,7 +13705,7 @@ _prepareCharacter(sys, attr) {
     let spirit = spiritCombatants.length === 1 ? spiritCombatants[0] : null;
     if (!spirit) {
       const opts = spiritCombatants
-        .map(s => `<option value="${s.id}">${s.name} [F${game.sr3e.SR3ESpiritSummoning._spiritFlag(s, 'force') ?? '?'}]</option>`)
+        .map(s => `<option value="${actorRef(s)}">${s.name} [F${game.sr3e.SR3ESpiritSummoning._spiritFlag(s, 'force') ?? '?'}]</option>`)
         .join('');
       let cancelled = true;
       let spiritId = '';

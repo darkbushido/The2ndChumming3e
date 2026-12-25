@@ -5571,3 +5571,16 @@ No restart (JS only).
 - [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`; the throw itself not made with the bought one)* **Buy one grenade** (🛒 Buy gear, quantity 1), pay: it arrives with Quantity 1 and can be thrown. Buy three: 3.
 - [x] *(live 2026-12-24, `tests/e2e/nullsheen-import.spec.mjs`)* **Import a character** that carries several medkits or clips: the Gear tab's ⚖ Carried counts each one once (three 5 kg medkits = 15 kg), and throwing knives arrive under Weapons, not as arrows.
 - [x] *(live 2026-12-24, `tests/e2e/carried-and-seen.spec.mjs`)* **A crash passenger's seat belt** (2026-12-24): press *Occupant resists the crash* and Cancel the question. The button is still live, the ⏳ panel still lists the step, and answering it rolls once.
+
+## 238. Cancel means cancel (bug fixes, 2026-12-24)
+
+No restart (JS only). For each: no card, no dice spent, no change to anyone, nothing left on the map, no window left open.
+
+- [x] *(live 2026-12-24, `tests/e2e/cancel-walk.spec.mjs`)* **Shoot**, with the skill and without: Cancel or ✕ in Select Target, Fire Mode, the GM's window, Weapon Roll Options and Defaulting.
+- [x] *(live 2026-12-24, `tests/e2e/cancel-walk.spec.mjs`)* **Melee**: Select Target, either side's Defaulting, Called Shot, the GM's window.
+- [x] *(live 2026-12-24, `tests/e2e/cancel-walk.spec.mjs`)* **Throw a grenade and a shuriken**: the roll options, the Combat Pool, Select Target, the GM's window.
+- [x] *(live 2026-12-24, `tests/e2e/cancel-walk.spec.mjs`)* **Cast** a bolt, an area spell, a buff and a new sense: every window from Cast to the Spell Pool, and the GM's secret-cast card. The area's circle goes too.
+- [x] *(live 2026-12-24, `tests/e2e/cancel-walk.spec.mjs`)* **Astral combat, dispelling, banishing**: every window. In the dispel's pool window *Skip* rolls without the pool; *Cancel*, Esc and ✕ stop it.
+- [x] *(live 2026-12-24, `tests/e2e/cancel-walk.spec.mjs`)* **Summoning, casting a ward, a contested roll**: the first window of each.
+- [ ] Esc and right-click while aiming a grenade's or an area spell's circle.
+- [ ] An open Matrix run, a vehicle's weapon, healing and drugs: the same walk.

@@ -12072,5 +12072,15 @@ MUTANTS.push(
     was: 'Cancel, Esc or the close button in Select Target attacked the first person listed (found 2026-12-24)',
     source: { file: 'scripts/documents/SR3EItem.js', to: 'let targetId = null;', from: 'let targetId = rows[0].ref;' },
   },
+  {
+    id: 'closed-dispel-pool-dispels-anyway', suite: 'elemental-spells',
+    was: 'Esc or the close button in the Spell Pool (Dispel) window rolled the dispel (found 2026-12-24)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'if (spellDice === null) return null;', from: 'spellDice ??= 0;' },
+  },
+  {
+    id: 'banish-picks-the-sidebar-spirit', suite: 'elemental-spells',
+    was: 'the Banish picker listed spirits by sidebar id, which unlinked copies share (found 2026-12-24)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: '<option value="${actorRef(s)}">${s.name} [F$', from: '<option value="${s.id}">${s.name} [F$' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
