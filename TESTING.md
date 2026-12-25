@@ -2619,25 +2619,25 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
         "trackAmmo: default changed in 0.6.0; this world keeps false".
   - [ ] A brand-new world has it ON (after the 0.6.0 bump; before it, the second load pins it off).
   - [ ] Its hint describes empty guns and ↻ Reload.
-- [ ] **Shotgun shot (TODO 57):**
-  - [ ] Give a character an ammunition item of type Shot with a clip load mechanism, then reload a
+- [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`)* **Shotgun shot (TODO 57):**
+  - [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`)* Give a character an ammunition item of type Shot with a clip load mechanism, then reload a
         shotgun with it.
-  - [ ] Fire at a token 15 m away with choke 5. The breakdown shows "Shot spread −2 (choke 5, 3 m wide…)",
+  - [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`)* Fire at a token 15 m away with choke 5. The breakdown shows "Shot spread −2 (choke 5, 3 m wide…)",
         the damage Power is 2 lower, and the defender's Dodge TN is 6.
-  - [ ] Fire again: the choke box remembers 5.
-  - [ ] Load slugs (Regular): no choke box, no spread.
-  - [ ] With a smartlink and a smartgun shotgun firing shot, the GM window pre-ticks "Smartlink, shotgun
+  - [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`, with a choke of 2)* Fire again: the choke box remembers 5.
+  - [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`)* Load slugs (Regular): no choke box, no spread.
+  - [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`)* With a smartlink and a smartgun shotgun firing shot, the GM window pre-ticks "Smartlink, shotgun
         firing shot −1", not −2.
-  - [ ] Choke 2 at 20 m against a 6-Power gun stops with "ineffective".
+  - [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`)* Choke 2 at 20 m against a 6-Power gun stops with "ineffective".
 - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* **Smartgun walking fire (TODO 56.1):** Fire FA from a compendium smartgun (e.g. an Ares Alpha).
       The Smartgun box is ticked, and metres 2 wastes nothing: the recoil preview does not change.
       Untick it and the preview rises by 2.
-- [ ] **Who was shot at (TODO 56.2):** in combat, shoot token A with SA, then target token B.
+- [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`)* **Who was shot at (TODO 56.2):** in combat, shoot token A with SA, then target token B.
   - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* The fire dialog selects "2nd (+2 TN)" and says one target was already shot at.
   - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* In FA, the metres box holds the measured A-to-B distance.
   - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* Target A again: back to 1st.
   - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* Next phase: 1st again.
-  - [ ] GM ↺ on B's shot lists "targetsThisPhase: 2 targets shot at → 1 target shot at".
+  - [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`)* GM ↺ on B's shot lists "targetsThisPhase: 2 targets shot at → 1 target shot at".
 - [ ] **Quick Strike (TODO 78):**
   - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`; a made power of that name, not the pack's)* Give an adept the MITS Quick Strike power and start combat with two faster combatants.
   - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* At the start of pass 1, the ⚡ on the adept's row is enabled for its owner. Press it: the adept
@@ -2683,25 +2683,25 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
   - [x] ＋ mark TLE-x: the line turns amber and lists the effects. ✕ clears it and counts a surgery.
   - [x] A third clearing warns that the book allows only two.
   - [x] A character with no move-by-wire sees none of this.
-- [ ] **Buying gear (TODO 82):**
-  - [ ] Bio tab → 🛒 Buy gear…. With no item chosen the fields are blank and editable.
-  - [ ] Pick a contact: a talismonger against a firearm shows the amber "poor source" line; a fixer
+- [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* **Buying gear (TODO 82):**
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* Bio tab → 🛒 Buy gear…. With no item chosen the fields are blank and editable.
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* Pick a contact: a talismonger against a firearm shows the amber "poor source" line; a fixer
         against gear shows ✓. Neither blocks the button.
-  - [ ] Set TN 24, time 14, cost 3000, index 3, wait 12 → the preview reads TN 12, base time 38
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* Set TN 24, time 14, cost 3000, index 3, wait 12 → the preview reads TN 12, base time 38
         days, Street Index 4.2, asking ¥12,600 (the book's monofilament whip, SR3 p.272).
-  - [ ] Roll with 2 successes → the card says 19 days and a meet at 9.5.
-  - [ ] Roll 0 successes → "No source", and the card explains the wait option rather than ending it.
-  - [ ] 🤝 Negotiate, buyer wins by 4 → 20% off, ¥10,080. Buyer LOSES by 2 → the price goes UP 10%.
-  - [ ] 💴 Pay confirms first, deducts the nuyen, adds the item if one was chosen, and leaves a
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* Roll with 2 successes → the card says 19 days and a meet at 9.5.
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* Roll 0 successes → "No source", and the card explains the wait option rather than ending it.
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* 🤝 Negotiate, buyer wins by 4 → 20% off, ¥10,080. Buyer LOSES by 2 → the price goes UP 10%.
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* 💴 Pay confirms first, deducts the nuyen, adds the item if one was chosen, and leaves a
         ledger entry reading "Bought …".
-  - [ ] A player can press 🤝 and 💴 on their own character; another player's client cannot.
-- [ ] **Karma / nuyen ledger (TODO 79):**
-  - [ ] Award karma from Session Rewards: the Bio tab's 📒 Ledger shows "+N · Session rewards".
-  - [ ] Spend karma on a skill: a negative entry naming the skill and its new rating.
-  - [ ] Type a new Nuyen total in the box: an entry with an em-dash for the reason — logged, not blocked.
-  - [ ] Re-submit the sheet without changing anything: NO new entry.
-  - [ ] A healing Charge names the treatment.
-  - [ ] A player sees their own ledger; from the console, `actor.update({'system.ledger': []})`
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* A player can press 🤝 and 💴 on their own character; another player's client cannot.
+- [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* **Karma / nuyen ledger (TODO 79):**
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* Award karma from Session Rewards: the Bio tab's 📒 Ledger shows "+N · Session rewards".
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* Spend karma on a skill: a negative entry naming the skill and its new rating.
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`; the entry reads "By hand")* Type a new Nuyen total in the box: an entry with an em-dash for the reason — logged, not blocked.
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* Re-submit the sheet without changing anything: NO new entry.
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`, the charge pressed from code)* A healing Charge names the treatment.
+  - [x] *(live 2026-12-25, `tests/e2e/buying-and-ledger.spec.mjs`)* A player sees their own ledger; from the console, `actor.update({'system.ledger': []})`
         as a player is refused with a notice, and as the GM is allowed.
   - [ ] Full restart first — the data model changed.
 - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* **Cybersystem damage (TODO 129):**
@@ -2797,7 +2797,7 @@ with Magic 6, Sorcery, and a Fireball (Combat, Drain `(DL+1)`) with some Good Ka
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* On the active combatant's row the pips read **[Complex] or [Simple][Simple]  + Free ●** — the Free pip sits
       apart, behind a divider; no longer four pips in a row.
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* The GM's buttons read **Complex  or  Simple Simple  ↺**.
-- [ ] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; both Simples; not a Complex or the ↺ list)* Click Simple: the first Simple pip fills. Click the second: both fill and the turn ends, as before. A Complex
+- [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`, the Complex and the ↺ list; both Simples 2026-12-24)* Click Simple: the first Simple pip fills. Click the second: both fill and the turn ends, as before. A Complex
       still ends the turn. ↺ still opens the undo list.
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* A player's client shows the pips with the same grouping and no buttons.
 - [ ] Narrow the sidebar: the row wraps without overlapping the combatant name.
@@ -4455,7 +4455,7 @@ Throwing Knives, Quickness 6, in a started combat.
       **keep it anyway**: it drops again. After the shot the row shows no aim.
 - [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`: the pool dice spent from code, not a dodge window; the player's warning only)* Aim in your phase, then in someone else's phase dodge with Combat Pool: a warning says the aim is lost (player
       and GM). Repeat dodging with no pool dice: the aim stays.
-- [ ] *(partly live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`: a skill charge from code, and putting the gun away; still to see: a reload, and the GM's ↺)* Aim, then roll a skill in your phase (and separately: reload, put a weapon away): the aim is gone. The GM's ↺ of
+- [x] *(live 2026-12-25, `tests/e2e/shotgun-and-undo.spec.mjs`, the reload and its ↺; the skill charge from code and the put-away 2026-12-23, `aim-knives-pain`)* Aim, then roll a skill in your phase (and separately: reload, put a weapon away): the aim is gone. The GM's ↺ of
       that action offers to put it back.
 - [x] *(live 2026-12-23, `tests/e2e/aim-knives-pain.spec.mjs`)* Aim and fire in one phase, typing 2 into the box without using 🎯: two Take Aim actions and Fire are charged.
 - [ ] A **full-auto** shot and a **grenade** throw both show the Take Aim box; a **melee** attack does not.

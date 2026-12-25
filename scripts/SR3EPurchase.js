@@ -734,7 +734,7 @@ export const SR3EPurchase = {
         <div class="sr-roll-header">🤝 ${esc(ctx.name)} — ${deal.net === 0 ? 'no movement'
           : deal.toBuyer ? `${Math.round(deal.percent * 100)}% off` : `${Math.round(deal.percent * 100)}% more`}</div>
         <div class="sr-roll-meta">${mine} vs ${theirs} —
-          net ${deal.net} to the ${deal.toBuyer ? 'buyer' : deal.net === 0 ? 'nobody' : 'source'} (5% each, SR3 p.273)</div>
+          ${Purchasing.netText(deal.net)} (5% each, SR3 p.273)</div>
         <div class="sr-roll-meta">¥${Number(ctx.price).toLocaleString('en-US')} →
           <strong>¥${deal.price.toLocaleString('en-US')}</strong></div>
         ${!deal.toBuyer && deal.net !== 0 ? `<div class="sr-roll-meta" style="color:var(--sr-muted);font-size:11px">

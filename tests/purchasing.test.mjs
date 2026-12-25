@@ -75,6 +75,7 @@ export async function run(t) {
   //   percentage up front" — losing COSTS, it is not merely a failure to save.
   const lost = P.negotiate(1000, 1, 4);
   t.eq('losing by 3 puts the price UP 15%', [lost.net, lost.price, lost.toBuyer], [-3, 1150, false]);
+  t.eq('said without a sign, and a tie as a tie', [4, -2, 0].map(P.netText), ['net 4 to the buyer', 'net 2 to the source', 'a tie']);
   t.is('a tie moves nothing', P.negotiate(1000, 2, 2).price, 1000);
   t.is('the step is 5% (p.273)', NEGOTIATION_STEP, 0.05);
   // ⚠ The resolver gets each side's DICE ARRAY from postOpposedResult; reading `.successes` off it made every

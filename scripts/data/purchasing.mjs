@@ -183,6 +183,12 @@ export const Purchasing = {
     };
   },
 
+  /** Who won the haggle and by how much, for the card: "net 2 to the source", or a tie. `net` is the buyer's, so signed. */
+  netText(net) {
+    const n = Math.floor(num(net));
+    return n === 0 ? 'a tie' : `net ${Math.abs(n)} to the ${n > 0 ? 'buyer' : 'source'}`;
+  },
+
   /**
    * One side's successes in the haggle. ⚠ `postOpposedResult` hands the resolver each side's raw DICE ARRAY
    * (`rollOpposedPair` and the `sr3e.opposed.settle` query alike), not a `{ successes }` result — reading

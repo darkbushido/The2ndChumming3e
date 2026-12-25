@@ -12165,6 +12165,12 @@ MUTANTS.push(
     source: { file: 'scripts/documents/SR3EActor.js', to: 'const { resistAttr, stagedPower, ballistic', from: 'const { stagedPower } = payload; const { resistAttr, ballistic' },
   },
   {
+    id: 'haggle-net-signed', suite: 'purchasing',
+    was: 'a haggle the buyer lost read "net -2 to the source", and a tie "net 0 to the nobody" (found live 2026-12-25)',
+    module: '../scripts/data/purchasing.mjs', klass: 'Purchasing', method: 'netText',
+    impl: net => `net ${net} to the ${net > 0 ? 'buyer' : net === 0 ? 'nobody' : 'source'}`,
+  },
+  {
     id: 'edge-notes-lost-without-armour', suite: 'edges-flaws',
     was: 'a drug or dump shock card counted Resistance to Toxins or Spike Resistance but no longer said so, nor Natural Immunity (found live 2026-12-25)',
     source: { file: 'scripts/documents/SR3EActor.js', to: 'adeptArmorNotes.splice(0, Infinity, ...efNotes);', from: 'adeptArmorNotes.length = 0;' },
