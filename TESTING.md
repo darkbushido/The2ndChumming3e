@@ -5582,5 +5582,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-24, `tests/e2e/cancel-walk.spec.mjs`)* **Cast** a bolt, an area spell, a buff and a new sense: every window from Cast to the Spell Pool, and the GM's secret-cast card. The area's circle goes too.
 - [x] *(live 2026-12-24, `tests/e2e/cancel-walk.spec.mjs`)* **Astral combat, dispelling, banishing**: every window. In the dispel's pool window *Skip* rolls without the pool; *Cancel*, Esc and ✕ stop it.
 - [x] *(live 2026-12-24, `tests/e2e/cancel-walk.spec.mjs`)* **Summoning, casting a ward, a contested roll**: the first window of each.
-- [ ] Esc and right-click while aiming a grenade's or an area spell's circle.
-- [ ] An open Matrix run, a vehicle's weapon, healing and drugs: the same walk.
+- [x] *(live 2026-12-24, `tests/e2e/cancel-buttons.spec.mjs`)* **Esc and right-click while aiming a grenade's circle**: the circle goes, the grenade is not spent.
+- [x] *(live 2026-12-24, `tests/e2e/cancel-buttons.spec.mjs`)* **The character sheet's buttons**: skill and attribute rolls, healing, perception, surprise, ritual sorcery, sustaining, resisting damage, Interception, shopping, street, Spend Karma, places, foci, the threat scan, Spell Defense. The first window of each, and the later ones of the rolls.
+- [x] *(live 2026-12-24, `tests/e2e/cancel-buttons.spec.mjs`)* **The vehicle sheet's buttons**: driving, crash, collision, Drone Comprehension, a vehicle weapon, MIJI, infiltration; and the GM's Award Karma, Hand of God and Funds.
+- [ ] An open Matrix run, Stress, summoning's Control, contacts and the windows opened from chat cards: the same walk.

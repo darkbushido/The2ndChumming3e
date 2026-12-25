@@ -492,6 +492,7 @@ export class SR3EItem extends Item {
         content: `<p>${Movement.interception(true).note}</p><p>Declare Full Defense for <strong>${foundry.utils.escapeHTML(targetActor.name)}</strong> now?
           (No: the exchange runs as an ordinary defence.)</p>`,
       });
+      if (fd === null) return null;   // Esc or ✕ stops the interception; No runs it as an ordinary defence
       if (fd) await targetActor.toggleFullDefense();
     }
 
@@ -2377,7 +2378,7 @@ export class SR3EItem extends Item {
       const el = html?.querySelector ? html : html?.[0];
       const sel = el.querySelector('#vw-shottype');
       const sig = el.querySelector('#vw-sig');
-      sel.addEventListener('change', () => {
+      sel?.addEventListener('change', () => {   // drawn only when the network is degraded
         const mod = parseInt(sel.selectedOptions[0]?.dataset.mod) || 0;
         if (sig) sig.value = defaultTN + mod;
       });

@@ -12082,5 +12082,15 @@ MUTANTS.push(
     was: 'the Banish picker listed spirits by sidebar id, which unlinked copies share (found 2026-12-24)',
     source: { file: 'scripts/documents/SR3EActor.js', to: '<option value="${actorRef(s)}">${s.name} [F$', from: '<option value="${s.id}">${s.name} [F$' },
   },
+  {
+    id: 'vehicle-shot-window-throws', suite: 'targeting',
+    was: 'the vehicle Attack Options window wired a shot-type list it had not drawn, an error on every shot from a healthy vehicle (found 2026-12-24)',
+    source: { file: 'scripts/documents/SR3EItem.js', to: "sel?.addEventListener('change', () => {   // drawn only", from: "sel.addEventListener('change', () => {   // drawn only" },
+  },
+  {
+    id: 'closed-interception-goes-on', suite: 'targeting',
+    was: 'closing the Interception window ran the attack as an ordinary defence (found 2026-12-24)',
+    source: { file: 'scripts/documents/SR3EItem.js', to: 'if (fd === null) return null;', from: 'if (fd === null) void 0;' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

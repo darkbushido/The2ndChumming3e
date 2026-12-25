@@ -71,6 +71,8 @@ export async function run(t) {
   t.is('Cancel picks nobody, never the first on the list', (await offer([grunt, rival])).picked, null);
   t.is('…nor the caster of a spell', (await offer([], { allowSelf: true })).picked, null);
   cancels = false;
+  t.ok('closing Interception\'s Full Defense question stops the interception', /if \(fd === null\) return null;/.test(readSource('scripts/documents/SR3EItem.js')));
+  t.ok('the vehicle weapon window opens on a healthy network, which draws no shot type', /sel\?\.addEventListener\('change', \(\) => \{   \/\/ drawn only/.test(readSource('scripts/documents/SR3EItem.js')));
   t.ok('the pick starts empty', /let targetId = null;/.test(readSource('scripts/documents/SR3EItem.js')));
 
   /* ---- spells: self is offered, last, unchecked ---- */
