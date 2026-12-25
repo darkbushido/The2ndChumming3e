@@ -1545,6 +1545,7 @@ export const SR3E = {
   //                   'apds'        halve target ballistic (round down)
   //                   'flechette'   unarmoured → level +1; armoured → effective armour ×2
   //                   'antiVehicle' bypass the vehicle Power/2 reduction
+  //                   'hollowPoint' unarmoured → +2 more Power; armoured → Ballistic + Impact
   //   faOnly      — only legal in Full Auto (Tracer)
   //   tracer      — FA damage: tracer rounds add to Damage Level but NOT to Power;
   //                 non-smartgun TN −1 per 3 rounds at ranges beyond Short
@@ -1557,6 +1558,7 @@ export const SR3E = {
     flechette:   { label: 'Flechette',    armorEffect: 'flechette' },
     tracer:      { label: 'Tracer',       faOnly: true, tracer: true },
     antiVehicle: { label: 'Anti-Vehicle', armorEffect: 'antiVehicle' },
+    hollowPoint: { label: 'Hollow Point', powerMod: 1, armorEffect: 'hollowPoint' },   // CC p.38 — scripts/data/hollow-point.mjs
     // Shotgun shot (p.117): "apply the flechette ammunition rules to the Damage Code indicated for the
     // weapon", and it spreads by the choke (scripts/data/shotgun.mjs). Shotguns only.
     shot:        { label: 'Shot',         armorEffect: 'flechette', shotgunOnly: true },

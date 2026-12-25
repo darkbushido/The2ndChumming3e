@@ -4,7 +4,7 @@
     "_id": "927a66492f5c4dd5",
     "name": "6-Rnd Clip (Hollow Point)",
     "type": "ammunition",
-    "img": "systems/The2ndChumming3e/styles/icons/ammo-mag.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/ammo-mag-hollowPoint.svg",
     "effects": [],
     "folder": null,
     "flags": {
@@ -16,7 +16,7 @@
     "system": {
       "concealability": "8",
       "damage": "-",
-      "ammoType": "regular",
+      "ammoType": "hollowPoint",
       "loadMechanism": "c",
       "countedIn": "reloads",
       "reloads": 1,
@@ -27,9 +27,9 @@
       "availability": "5/48hrs",
       "streetIndex": "2",
       "bookPage": "cc.38",
-      "notes": "<p>Hollow Point rounds — a type this system does not model; its rules are the GM's (cc.38).</p>",
+      "notes": "",
       "legality": "As Weapon",
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.38): +1 Power, or +3 against an unarmoured target. Against armour, Ballistic and Impact add together to resist. This pack entry: 6 rounds per clip.</p><p><strong>In this system:</strong> Its special effect is not a type this system models, so the GM applies it by hand. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.38): +1 Power, or +3 against an unarmoured target. Against armour, Ballistic and Impact add together to resist. This pack entry: 6 rounds per clip.</p><p><strong>In this system:</strong> Automated: the +1 Power is applied when this type is the loaded round; the +3, and adding Ballistic and Impact together, on the target's soak card. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

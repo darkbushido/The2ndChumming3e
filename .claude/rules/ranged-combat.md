@@ -236,7 +236,8 @@ SR3 p.117 — SHOTGUN SPREAD EXAMPLE, choke 3  (each # row is 1 m of width; it w
 - **NPCs start loaded** (TODO 270): with `trackAmmo` on, a character/NPC created as a world actor gets each empty
   firearm filled with regular rounds and 3–6 reloads of its own class (`NpcAmmo.plan`, `createActor` hook). ⚠ An actor
   already carrying ammunition is never touched; launchers are skipped (they load a grenade item).
-- **Type rules**: Explosive +1 / EX +2 Power; Gel −2 Power + Stun; Shot (above). APDS halves ballistic.
+- **Type rules**: Explosive +1 / EX +2 Power; Gel −2 Power + Stun; Shot (above). APDS halves ballistic. Hollow point (CC p.38, `data/hollow-point.mjs`): +1 Power, +3 in all vs
+  the unarmoured, Ballistic + Impact together vs armour; a vehicle's Armor counts once.
   Flechette: unarmoured → level +1; armoured → **`max(Impact × 2, Ballistic)`** (`SR3EActor.flechetteArmor`).
   ⚠ **Double IMPACT only** (SR3 p.116). ⚠ *"Dermal armor negates the Damage Level increase"* —
   `SR3EActor.flechetteRaisesLevel` via `dermalArmorSources`: troll hide, Dermal Plating, Dermal Sheath

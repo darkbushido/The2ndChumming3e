@@ -147,6 +147,7 @@ const clipRound = name => CLIP_ROUND_BY_SIZE[/^(\d+)-Rnd Clip/i.exec(String(name
 export const AMMO_TYPE_COLOR = {
   explosive: '#ff4d4d', exExplosive: '#ff4dd2', gel: '#6ec6ff', apds: '#f2f2f2',
   flechette: '#ffe14d', tracer: '#5dff7a', antiVehicle: '#b58bff', shot: '#b5793d',
+  hollowPoint: '#ff9f1a',
 };
 /** The bullet icons that come in a colour per type. */
 export const BULLET_ICONS = [

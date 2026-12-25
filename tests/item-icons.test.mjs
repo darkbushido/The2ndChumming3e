@@ -73,8 +73,8 @@ export async function run(t) {
   t.is('an arrow is never tinted', ammo({ loadMechanism: 'arrow', ammoType: 'explosive' }, 'Arrows'), I('ammo-arrows'));
   t.is('a mini-grenade is never tinted', ammo({ loadMechanism: 'm', ammoType: 'explosive' }, 'HE Mini-grenade'), I('ammo-minigrenade'));
   t.is('an unknown type is the plain icon', ammo({ countedIn: 'rounds', ammoType: 'mystery' }), I('ammo-rounds'));
-  t.eq('all eight non-regular types have a colour', Object.keys(AMMO_TYPE_COLOR).sort(),
-    ['antiVehicle', 'apds', 'exExplosive', 'explosive', 'flechette', 'gel', 'shot', 'tracer']);
+  t.eq('all nine non-regular types have a colour', Object.keys(AMMO_TYPE_COLOR).sort(),
+    ['antiVehicle', 'apds', 'exExplosive', 'explosive', 'flechette', 'gel', 'hollowPoint', 'shot', 'tracer']);
   t.eq('every type colour is distinct', new Set(Object.values(AMMO_TYPE_COLOR)).size, Object.keys(AMMO_TYPE_COLOR).length);
   t.is('ammoVariant leaves a non-bullet alone', ammoVariant('ammo-belt', 'gel'), 'ammo-belt');
   const base = Object.fromEntries(render().map(i => [i.file, i.text]));

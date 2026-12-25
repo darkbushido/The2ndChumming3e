@@ -169,9 +169,9 @@ export function idFor(text) {
  * a minigrenade and "High Explosive AP" an SR2 round, and neither follows the SR3 rules for its word.
  */
 export function ammoTypeFromWords(name) {
-  const m = /^(regular|apds|explosive|ex explosive|flechette|gel|tracer|av)\b(?: assault cannon)? (?:rnds|rounds|belt)\b/i.exec(cleanName(name));
+  const m = /^(regular|apds|explosive|ex explosive|flechette|gel|tracer|av|hollow point)\b(?: assault cannon)? (?:rnds|rounds|belt)\b/i.exec(cleanName(name));
   return m ? { regular: 'regular', apds: 'apds', explosive: 'explosive', 'ex explosive': 'exExplosive',
-    flechette: 'flechette', gel: 'gel', tracer: 'tracer', av: 'antiVehicle' }[m[1].toLowerCase()] : null;
+    flechette: 'flechette', gel: 'gel', tracer: 'tracer', av: 'antiVehicle', 'hollow point': 'hollowPoint' }[m[1].toLowerCase()] : null;
 }
 
 const extras = (r, skip) => Object.entries(r)

@@ -34,13 +34,13 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**41 open.** 395 done — see [TODO-DONE.md](TODO-DONE.md).
+**42 open.** 395 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
 | 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134) |
 | 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
-| ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302)) |
+| ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[437](#437) The Nullsheen importer checks the character against the creation rules |
 | 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number)<br>[415](#415) Live pass for spells on vehicles — Foundry was not used when they were built (provisional number)<br>[422](#422) Live pass for foci, ritual sorcery and conjuring extras — Foundry was not used when they were built (provisional number) |
 | 🎨 Art & icons | [184](#184) Adept powers: a meditating figure with an aura<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[286](#286) Pack data no book in the library can verify<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
@@ -216,6 +216,30 @@ a blocked popup downloads it.
 - Open: the live run of the e2e spec and §88.
 
 <a id="359"></a>
+
+## 437. The Nullsheen importer checks the character against the creation rules — **requested 2026-12-24**
+
+**Group:** ✨ Features & UI · **Systems:** gear, magic, karma
+
+The generator lets a player finish an illegal character and says nothing, or complains about one that is legal. Three real
+exports checked by hand on 2026-12-24 had seven such mistakes between them. The import should do that check: a list on the
+import report, each line with what was found, what the book allows and the page. **Warn, never refuse, never change a number.**
+
+What the hand check found, so what it must catch at least:
+- **Priorities:** a magician adept (or full magician) with Magic below A (MitS p.22); two categories on one letter.
+- **Points against the Priority:** Attribute Points, Active Skill Points, Knowledge (Intelligence x 5), Languages (Intelligence x 1.5), a
+  physical Attribute with no points in it (minimum 1), a skill above 6 (SR3 pp.54-60).
+- **Specializations:** the base skill was not lowered by 1 (SR3 p.57), so the sheet reads 6 (8) for what should be 5 (7). The importer could
+  also bring it in right; ask the maintainer.
+- **Power Points** spent over the Magic Attribute; **Spell Points** over the Priority's, or over 6 x Magical Power for a magician adept (MitS p.22).
+- **Money:** gear, ware and lifestyle over the Resources Priority, with contacts priced by the book (two Level 1 free, SR3 p.61; the
+  Extra Contact and Friends in High Places Edges), not by the generator's charge. Say what is left too.
+- **Edges and Flaws** that do not balance, or are over the limit.
+- **No tradition chosen** for a magician adept (already warned); no language that is likely the native one.
+- **Gear nobody can use:** a firearm whose skill the character lacks, with the nearest skill they do have; ammunition that fits no gun they own.
+
+Build the rules as a pure module with those three mistakes as made-up fixtures (never the players' own files). A character already
+played, with Karma spent, is past creation: the report should say so and skip the budget lines.
 
 ### 🧪 Live checks
 

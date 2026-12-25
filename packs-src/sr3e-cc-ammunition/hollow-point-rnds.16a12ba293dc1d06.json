@@ -4,7 +4,7 @@
     "_id": "16a12ba293dc1d06",
     "name": "Hollow Point Rnds",
     "type": "ammunition",
-    "img": "systems/The2ndChumming3e/styles/icons/ammo-rounds.svg",
+    "img": "systems/The2ndChumming3e/styles/icons/ammo-rounds-hollowPoint.svg",
     "effects": [],
     "folder": null,
     "flags": {
@@ -16,7 +16,7 @@
     "system": {
       "concealability": "8",
       "damage": "(See Rules)",
-      "ammoType": "regular",
+      "ammoType": "hollowPoint",
       "loadMechanism": "c",
       "countedIn": "rounds",
       "rounds": 10,
@@ -27,9 +27,9 @@
       "availability": "5/48hrs",
       "streetIndex": "2",
       "bookPage": "cc.38",
-      "notes": "<p>A box of 10. The generator lists these per round (5¥ each); the book prices ammunition per 10 shots.</p><p>Not one of the types this system models, or a combination of them — its rules are the GM's.</p><p>Loading mechanism set to clip (c); change it for a cylinder, tube or belt.</p>",
+      "notes": "<p>A box of 10. The generator lists these per round (5¥ each); the book prices ammunition per 10 shots.</p><p>Loading mechanism set to clip (c); change it for a cylinder, tube or belt.</p>",
       "legality": "As Weapon",
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.38): +1 Power, or +3 against an unarmoured target. Against armour, Ballistic and Impact add together to resist. This pack entry: 10 loose round(s).</p><p><strong>In this system:</strong> Its special effect is not a type this system models, so the GM applies it by hand. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.38): +1 Power, or +3 against an unarmoured target. Against armour, Ballistic and Impact add together to resist. This pack entry: 10 loose round(s).</p><p><strong>In this system:</strong> Automated: the +1 Power is applied when this type is the loaded round; the +3, and adding Ballistic and Impact together, on the target's soak card. Counted as a stock item: loading a clip swaps it in (a replaced clip's remaining rounds are lost); price, weight and Legality are tracked.</p></div>"
     }
   },
   "embedded": {}

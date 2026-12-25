@@ -128,6 +128,7 @@ const AMMO_TYPE = {
   gel: ['Gel rounds take 2 off the Power, keep the Damage Level, but do Stun instead of Physical, resisted with Impact armour. Knockdown is easier: Body Test against the attack\'s Power.', 'Automated: the −2 Power and Stun are applied when this type is the loaded round.', 'SR3 p.116'],
   apds: ['APDS rounds halve (round down) the armour\'s Ballistic rating — or a barrier\'s rating — and are not anti-vehicle.', 'Automated: halves the target\'s Ballistic on the soak when this type is the loaded round.', 'SR3 p.116'],
   antiVehicle: ['Anti-vehicle rounds are built to hurt vehicles and drones: they skip the halving that ordinary rounds suffer against vehicle armour and bodies.', 'Automated: it bypasses the vehicle Power/2 reduction when this type is the loaded round.', 'SR3 p.116, p.149; CC p.38'],
+  hollowPoint: ['', 'Automated: the +1 Power is applied when this type is the loaded round; the +3, and adding Ballistic and Impact together, on the target\'s soak card.', 'CC p.38'],
   tracer: ['Tracer rounds go one in three in a full-auto-only weapon\'s clip. In a burst they raise the Damage Level but add nothing to the Power.', 'Automated: applied to full-auto damage when this type is the loaded round.', 'SR3 p.117'],
 };
 const MECH = { c: 'clip', m: 'magazine', d: 'drum', cy: 'cylinder', b: 'break', belt: 'belt', bolt: 'bolt', arrow: 'arrow', tube: 'tube' };
@@ -142,7 +143,7 @@ function ammoText(it) {
   const gm = unmodelled
     ? 'Its special effect is not a type this system models, so the GM applies it by hand.' : sysLine;
   return {
-    does: `${unmodelled ? '' : `${does} `}This pack entry: ${count}.`,
+    does: `${unmodelled || !does ? '' : `${does} `}This pack entry: ${count}.`,
     sys: `${gm} Counted as a stock item: loading a ${MECH[s.loadMechanism] ?? 'load'} swaps it in (a replaced clip\'s remaining rounds are lost); price, weight and Legality are tracked.`,
     page,
   };

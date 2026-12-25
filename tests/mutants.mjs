@@ -12153,5 +12153,16 @@ MUTANTS.push(
     was: '"Fire both" was offered, and ticked, for an empty gun: +2 on the first shot, and the second only said it was empty',
     ...HANDSR, method: 'hasRounds', impl: () => true,
   },
+  {
+    id: 'hollow-point-flat', suite: 'hollow-point',
+    was: 'hollow point fired as Regular ammunition: no +3 on the unarmoured, no Ballistic + Impact (CC p.38)',
+    module: '../scripts/data/hollow-point.mjs', klass: 'HollowPoint', method: 'resolve',
+    impl: ({ power, ballistic, impact } = {}) => ({ power, ballistic, impact, note: '' }),
+  },
+  {
+    id: 'hollow-point-power-lost', suite: 'hollow-point',
+    was: 'the raised Power shown on the soak card has to be the one the resistance roll carries',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'const { resistAttr, stagedPower, ballistic', from: 'const { stagedPower } = payload; const { resistAttr, ballistic' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

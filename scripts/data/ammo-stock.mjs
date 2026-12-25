@@ -45,6 +45,7 @@ const TYPE_BY_LABEL = {
   regular: 'regular', explosive: 'explosive', 'ex explosive': 'exExplosive', 'ex-explosive': 'exExplosive',
   ex: 'exExplosive', gel: 'gel', apds: 'apds', flechette: 'flechette', tracer: 'tracer',
   av: 'antiVehicle', 'anti-vehicle': 'antiVehicle', 'anti vehicle': 'antiVehicle',
+  'hollow point': 'hollowPoint', 'hollow-point': 'hollowPoint',
 };
 
 /** Words that make an ammunition name a pre-filled RELOAD rather than a box of rounds. */

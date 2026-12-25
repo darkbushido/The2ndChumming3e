@@ -21,7 +21,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` a4739ac500f8
+- `ranged-combat.md` 6dab440efe24
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` c18952291565
 
@@ -174,7 +174,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Armour on the soak** — SR3 p.300, MM p.27, MM p.28, MM p.68, SR3 p.303, SR3 p.285, CC p.51, CC p.52-53, CC p.52 — scripts/data/armor-mods.mjs
 - **Firearms — fire modes, recoil** — SR3 p.111, SR3 p.115, SR3 p.116 — tests/fire-modes.test.mjs, phase-targets.mjs
 - **Shotgun shot, choke and spread — TODO 57** — SR3 p.117, SR3 p.113 — scripts/data/shotgun.mjs
-- **Ammunition** — SR3 p.280, SR3 p.116, SR3 p.279, SR3 p.281, SR3 p.119, SR3 p.149, SR3 p.152, CC p.13 — scripts/data/ammo-stock.mjs, scripts/data/ammo-shop.mjs, scripts/data/thrown-weapons.mjs
+- **Ammunition** — SR3 p.280, SR3 p.116, SR3 p.279, SR3 p.281, CC p.38, SR3 p.119, SR3 p.149, SR3 p.152, CC p.13 — scripts/data/ammo-stock.mjs, scripts/data/ammo-shop.mjs, data/hollow-point.mjs, scripts/data/thrown-weapons.mjs
 - **Vehicle weapon recoil and the side-firing fixed mount — TODO 282, TODO 308** — SR3 p.151, SR3 p.153, R3 p.136-140, R3 p.142, R3 p.137, R3 p.88, SR3 p.307, R3 p.136 — scripts/data/vehicle-weapon-recoil.mjs, scripts/data/gyro.mjs
 - **Grenade timing, arming and the optional damage rule — TODO 373** — SR3 p.118-119, SR3 p.282 — scripts/data/grenade-timing.mjs
 - **Laser sight limits** — SR3 p.112 — data/laser-sight.mjs

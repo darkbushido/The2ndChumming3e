@@ -8,6 +8,7 @@ import { AmmoStock } from '../data/ammo-stock.mjs';
 import { Rocket } from '../data/rocket.mjs';
 import { WeaponDamage } from '../data/weapon-damage.mjs';
 import * as Sustaining from '../data/sustaining.mjs';
+import { HollowPoint } from '../data/hollow-point.mjs';
 import { PermanentSpell } from '../data/permanent-spell.mjs';
 import { DetectionSpells } from '../data/detection-spells.mjs';
 import { SpellResult } from '../data/spell-result.mjs';
@@ -5863,7 +5864,7 @@ _prepareCharacter(sys, attr) {
       rolled.push({
         actorId:  actorRef(actor),
         name:     actor.name,
-        incoming: `${incoming.stagedPower}${s.effStagedLevel} ${trackOf(incoming.isStun)}`,
+        incoming: `${s.stagedPower}${s.effStagedLevel} ${trackOf(incoming.isStun)}`,
         resist:   s.resistName,
         body:     choice.body,
         cp:       useCP,
@@ -10930,10 +10931,10 @@ _prepareCharacter(sys, attr) {
    * Post an editable resist card for this actor.
    */
   async _postSoakCard(payload) {
-    const { stagedPower, isStun } = payload;
+    const { isStun } = payload;
     const trackLabel = isStun ? 'Stun' : 'Physical';
     const s = this._soakSetup(payload);
-    const { resistName, body, availPool, controlCap, ballistic, impact, usesImpact, soakTN, stunnedNow,
+    const { stagedPower, resistName, body, availPool, controlCap, ballistic, impact, usesImpact, soakTN, stunnedNow,
       effStagedLevel, ammoNote, adeptArmorNotes } = s;
     const soakPayload = JSON.stringify(this._soakRollPayload(payload, s)).replace(/'/g, '&#39;');
     // A successful hit by a shock weapon also stuns (SR3 p.124-125): offered on the same card, rolled by the target.
@@ -11005,7 +11006,8 @@ _prepareCharacter(sys, attr) {
    * roll for a grenade's NPCs (`handleBlastBatch`, TODO 249) — so the two cannot drift apart.
    */
   _soakSetup(payload) {
-    const { stagedPower, stagedLevel, isMelee, rawDamage } = payload;
+    const { stagedLevel, isMelee, rawDamage } = payload;
+    let   stagedPower    = payload.stagedPower;   // hollow point raises it against an unarmoured target
     let   effStagedLevel = stagedLevel;
     let   netBaseLevel   = payload.net?.baseLevel ?? null;
 
@@ -11110,6 +11112,9 @@ _prepareCharacter(sys, attr) {
       const apds = Apds.resolve(ballistic, this.type === 'vehicle');
       ballistic = apds.ballistic;
       ammoNote  = apds.note;
+    } else if (ammoRules.armorEffect === 'hollowPoint') {
+      const hp = HollowPoint.resolve({ power: stagedPower, ballistic, impact, isVehicle: this.type === 'vehicle' });
+      stagedPower = hp.power; ballistic = hp.ballistic; impact = hp.impact; ammoNote = hp.note;
     } else if (ammoRules.armorEffect === 'flechette') {
       const dermal = this.type === 'vehicle' ? [] : SR3EActor.dermalArmorSources(this);
       // An (f) code has the increase built in; dermal armor negates it, so the level drops one (TODO 161).
@@ -11216,13 +11221,13 @@ _prepareCharacter(sys, attr) {
       }
     }
     return { resistAttr, resistName, body, bodyOf, availPool, controlCap, ballistic, impact, usesImpact, defaultArmor,
-      soakTN, stunnedNow, effStagedLevel, netBaseLevel, ammoNote, adeptArmorNotes, shockCode, impactWorn };
+      soakTN, stunnedNow, stagedPower, effStagedLevel, netBaseLevel, ammoNote, adeptArmorNotes, shockCode, impactWorn };
   }
 
   /** The Roll-to-Resist payload (`soakPayload` on the wave) from an incoming payload and `_soakSetup`. */
   _soakRollPayload(payload, s) {
-    const { stagedPower, isStun, isMelee, rawDamage } = payload;
-    const { resistAttr, ballistic, impact, effStagedLevel, netBaseLevel } = s;
+    const { isStun, isMelee, rawDamage } = payload;
+    const { resistAttr, stagedPower, ballistic, impact, effStagedLevel, netBaseLevel } = s;
     return {
       actorId:         actorRef(this),
       attackerActorId: payload.attackerActorId,
@@ -11251,8 +11256,7 @@ _prepareCharacter(sys, attr) {
 
   /** A shock weapon's "Resist the stun" offer (SR3 p.124-125), or '' — on the soak card and a batch row. */
   _shockStunHtml(payload, s) {
-    const { stagedPower } = payload;
-    const { shockCode, impactWorn, bodyOf } = s;
+    const { stagedPower, shockCode, impactWorn, bodyOf } = s;
     let stunHtml = '';
     if (shockCode) {
       const stunPower = ShockStun.printedPower(shockCode) ?? Math.max(0, Math.trunc(Number(stagedPower) || 0));

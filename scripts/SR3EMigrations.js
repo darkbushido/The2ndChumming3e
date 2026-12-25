@@ -69,6 +69,7 @@ import { CharacterPackMerge } from './data/character-pack-merge.mjs';
 import { CharacterFolders, PACK as CHAR_PACK } from './data/character-folders.mjs';
 import { ModDescriptions } from './data/mod-descriptions.mjs';
 import { SpellDescriptions } from './data/spell-descriptions.mjs';
+import { HollowPoint } from './data/hollow-point.mjs';
 import { WeaponDescriptions } from './data/weapon-descriptions.mjs';
 import { ThrownWeapons } from './data/thrown-weapons.mjs';
 import { ShockCharges } from './data/shock-charges.mjs';
@@ -1305,6 +1306,18 @@ const MIGRATIONS = [
      * field is still 0, and only a category the old import could have written — a GM's own number or category stays.
      */
     fixItem: item => NullsheenChargen.repairItem(item),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Hollow point rounds are their own ammunition type (CC p.38)',
+    /**
+     * They shipped, imported and were bought as Regular, with the rule left to the GM. Rule in `HollowPoint.fixItem` (pure, tested).
+     * ⚠ **This OVERWRITES, and argues for it:** only a box or clip NAMED hollow point whose type is still Regular, and only the
+     * generated sentences in its notes and description. A gun already loaded keeps "Regular" until its next reload.
+     * World items, actors and unlinked tokens. Idempotent (the type is no longer Regular).
+     */
+    fixItem: item => HollowPoint.fixItem(item, i => WeaponDescriptions.fixItem(i)?.['system.description']),
   },
 ];
 
