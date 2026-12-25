@@ -595,9 +595,9 @@ Then open the same dialog **twice at once** where that is possible — both copi
 - [x] Pain Editor: amber **− 1** on Intelligence, total (3).
 - [x] Initiative dice chip names *Wired Reflexes [1]*.
 - [x] Reaction hovers *(Quickness 4 + Intelligence 4) ÷ 2 = 4*, Wired Reflexes +2, the pump +2, and Muscle Replacement's Quickness as *does not count toward Reaction (M&M p.60)*. ⚠ Found live: it first printed the FINAL Quickness 7 / Intelligence 3, which did not add up — fixed with `derived.reactionInputs`.
-- [ ] An adept with Improved Physical Attribute 3: the gold chip names the power *and its level*.
-- [ ] An active Attribute Boost shows as an amber chip with its turns left.
-- [ ] Wired Reflexes and Improved Reflexes both: the dropped one listed as *not applied (SR3 p.169)* (unit-tested).
+- [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* An adept with Improved Physical Attribute 3: the gold chip names the power *and its level*.
+- [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* An active Attribute Boost shows as an amber chip with its turns left.
+- [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* Wired Reflexes and Improved Reflexes both: the dropped one listed as *not applied (SR3 p.169)* (unit-tested).
 - [ ] Layered armour: the Quickness *+N TN* chip names the pieces worn.
 
 ---
@@ -2639,14 +2639,14 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
   - [x] *(live 2026-12-24, `tests/e2e/phase-and-wounds.spec.mjs`)* Next phase: 1st again.
   - [ ] GM ↺ on B's shot lists "targetsThisPhase: 2 targets shot at → 1 target shot at".
 - [ ] **Quick Strike (TODO 78):**
-  - [ ] Give an adept the MITS Quick Strike power and start combat with two faster combatants.
-  - [ ] At the start of pass 1, the ⚡ on the adept's row is enabled for its owner. Press it: the adept
+  - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`; a made power of that name, not the pack's)* Give an adept the MITS Quick Strike power and start combat with two faster combatants.
+  - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* At the start of pass 1, the ⚡ on the adept's row is enabled for its owner. Press it: the adept
         becomes the active combatant, the card posts, and the initiative number is unchanged.
-  - [ ] The other two still act in pass 1, and the adept does not act again in that pass.
-  - [ ] ⚡ is disabled for the rest of the round, and enabled again next round.
-  - [ ] With damage enough for an injury modifier (a Light wound), ⚡ asks for confirmation. With Pain
+  - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* The other two still act in pass 1, and the adept does not act again in that pass.
+  - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* ⚡ is disabled for the rest of the round, and enabled again next round.
+  - [ ] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`; the question; not Pain Resistance)* With damage enough for an injury modifier (a Light wound), ⚡ asks for confirmation. With Pain
         Resistance cancelling it, it does not.
-  - [ ] Player3 cannot see the ⚡ on Player2's adept.
+  - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`; Player2 does not see it on an adept that is not theirs)* Player3 cannot see the ⚡ on Player2's adept.
 - [ ] **Melee multiple targets (TODO 38 / 56.2):** in combat, punch token A, then attack B in the same
       phase. The GM melee window's "additional targets" starts at 1 and the attacker's TN includes +2.
       Attacking A again starts at 0.
@@ -2877,7 +2877,7 @@ nuyen; a second live character owned by Player3. JS/CSS only — reload the tabs
 - [ ] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`; armour alone; not with the gyro as well)* Wear armour heavy enough to cost dice (SR3 p.285): the note reads "N lost to armour (…)" and the hover
       text has an "Armour −N" line. With both, the hover shows armour then the gyro halving.
 - [x] *(live 2026-12-24, `tests/e2e/rewards-and-funds.spec.mjs`)* Spend some pool (type a lower left value): hover text ends "Spent N → M left of T".
-- [ ] An adept with Combat Sense +3: a "Combat Sense +3 (SR3 p.169)" line. The number itself is unchanged from before.
+- [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* An adept with Combat Sense +3: a "Combat Sense +3 (SR3 p.169)" line. The number itself is unchanged from before.
 
 ### ± Funds and giving money (TODO 192)
 
@@ -3367,7 +3367,7 @@ need `npm run packs:install` (Foundry closed) and a restart.
       "Pocket Computer [250]" at 25,000¥ list.
 - [ ] Same for Wrist Computer, Telecom, Table Top PC, headware Memory (cyberware), ECCM, a SkillSoft Jukebox (its
       ports) and the Virtual Instrument chips.
-- [ ] The SR3 adept powers have ONE "Imp. Reflexes": dropped on an adept it reads "Imp. Reflexes [1]"; picking level 3
+- [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* The SR3 adept powers have ONE "Imp. Reflexes": dropped on an adept it reads "Imp. Reflexes [1]"; picking level 3
       on its sheet makes it "Imp. Reflexes [3]", 5 Power Points, +3 Initiative dice, and on a Magic 2 adept the sheet
       warns it is above Magic. "Killing Hands" dropped on the same adept keeps its plain name.
 - [ ] `game.sr3e.SR3EMigrations.force()` on a character holding an old "Pocket Computer (250Mp)" and "Combat Sense +2":
