@@ -2776,6 +2776,7 @@ _prepareCharacter(sys, attr) {
         lost: !!sys.magicalPowerLost && !mp, focus: Foci.powerFocusFor(sys.powerFocusMagic, game.sr3e?.SR3EFoci?.list(this)) });   // typed number wins; else bonded power foci (TODO 418)
     }
   }
+  SR3EActor.applyTempMagicLoss(attr.magic, SR3EActor.tempMagicLoss(this));
 
   /* ── Improved Ability, capped · SR3 p.169 (TODO 60) ───────────────────────────────
    *
@@ -3365,6 +3366,7 @@ _prepareCharacter(sys, attr) {
    * focus), not the adept's own Magic (MitS pp.22, 24, TODO 397); for everyone else it is `magicAttribute`.
    */
   static skillMagic(attr) {
+    // Points a spirit, a ward or a focus took off it are already out of both numbers: `applyTempMagicLoss`.
     return attr?.magic?.skillValue ?? SR3EActor.magicAttribute(attr);
   }
 
@@ -3595,6 +3597,18 @@ _prepareCharacter(sys, attr) {
     await actor.rollPool(sorcery, Math.max(2, Number(payload.force) || 2),
       `🔒 ${actor.name} keeps ${payload.name} sustained — Sorcery vs Force ${payload.force}`,
       { footerNote: '{successes} successes — none means the spell ends (✕ on the Magic tab).' });
+  }
+
+  /** Magic points a banishing or an astral object has taken for now (SR3 pp.176, 189): regained at 1 an hour, never by the fight ending. */
+  static tempMagicLoss(actor) {
+    return Math.max(0, Math.floor(Number(actor?.flags?.The2ndChumming3e?.tempMagicLoss) || 0));
+  }
+
+  /** "Temporarily reduce the … Magic Attribute" (SR3 p.189): the attribute itself, so the Spell Pool, Drain and the adept caps follow. In place; never under 0. */
+  static applyTempMagicLoss(magic, loss) {
+    if (!magic || !(loss > 0)) return magic;
+    for (const k of ['value', 'skillValue']) if (magic[k] != null) magic[k] = Math.max(0, magic[k] - loss);
+    return magic;
   }
 
   /**
@@ -6410,7 +6424,7 @@ _prepareCharacter(sys, attr) {
       const prev      = banisher ? (banisher.getFlag('The2ndChumming3e', 'tempMagicLoss') ?? 0) : 0;
       if (banisher) await game.sr3e.SR3EQuery.setActor(banisher, { 'flags.The2ndChumming3e.tempMagicLoss': prev + magicLost });   // the spirit's side may be the one clicking
       outcomeHtml = `<div class="sr-staging-result" style="color:var(--sr-red)">
-        🌀 <strong>${spiritName}</strong> wins by ${magicLost} — ${banisherName}'s effective Magic reduced by ${magicLost} for this combat (now ${Math.max(0, bc.effectiveMagic - magicLost)}).
+        🌀 <strong>${spiritName}</strong> wins by ${magicLost} — ${banisherName}'s Magic is reduced by ${magicLost} (now ${Math.max(0, bc.effectiveMagic - magicLost)}); it comes back at 1 point an hour (SR3 p.189).
         ${Math.max(0, bc.effectiveMagic - magicLost) === 0
           ? `<br><strong>⚠ Magic reached 0 — ${banisherName} takes Deadly Stun damage, passes out. Spirit goes free. Disrupted in astral combat: check for Magic Loss (SR3 p.176).</strong>
              ${banisher ? MagicLoss.buttonHtml('disruption', actorRef(banisher)) : ''}`
@@ -13755,10 +13769,10 @@ _prepareCharacter(sys, attr) {
     const doubled      = game.sr3e.SR3ESpiritSummoning._spiritFlag(spirit, 'spiritType') === 'insect';
     const spiritForce  = doubled ? InsectSpirits.banishForce(rawForce, game.sr3e.SR3ESpiritSummoning._spiritFlag(spirit, 'banishLeft')) : rawForce;
     const isSummoner   = game.sr3e.SR3ESpiritSummoning._spiritFlag(spirit, 'conjurerId') === this.id;
-    const tempLoss     = this.getFlag('The2ndChumming3e', 'tempMagicLoss') ?? 0;
-    // The spirit resists against the banisher's Magic ATTRIBUTE — the effective one (F5) — less
-    // anything a spirit has already taken off it this combat.
-    const effectiveMagic = Math.max(1, SR3EActor.skillMagic(this.system.attributes) - tempLoss);
+    const tempLoss     = SR3EActor.tempMagicLoss(this);
+    // The spirit resists against the banisher's Magic ATTRIBUTE — the effective one (F5), which
+    // already lacks anything a spirit has taken off it.
+    const effectiveMagic = Math.max(1, SR3EActor.skillMagic(this.system.attributes));
 
     // Conjuring skill
     const conjSkill   = this.items.find(i => i.type === 'skill' && /conjuring/i.test(i.name));
@@ -13772,7 +13786,7 @@ _prepareCharacter(sys, attr) {
       window: { title: `${this.name} — Banish ${spirit.name}` },
       content: `
         <p style="font-size:12px;color:var(--sr-muted);margin-bottom:8px">
-          Banishing: Conjuring vs TN = Force (${spiritForce}). Spirit resists with Force vs TN = your Magic (${effectiveMagic}${tempLoss > 0 ? `, reduced by ${tempLoss} this combat` : ''}).
+          Banishing: Conjuring vs TN = Force (${spiritForce}). Spirit resists with Force vs TN = your Magic (${effectiveMagic}${tempLoss > 0 ? `, reduced by ${tempLoss} for now` : ''}).
         </p>
         <div style="display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 12px">
           <label>Conjuring dice:</label>

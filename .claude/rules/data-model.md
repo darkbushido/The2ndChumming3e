@@ -100,7 +100,7 @@ CYB/UNA → Unarmed Combat
 ### SR3ECombat
 - `_nextTurnSR3()` / `_nextTurnSR2()` — pass-based / flat-queue advancement
 - `_endOfTurnReset()` — pool/recoil/Full Defense refresh each Combat Turn
-- `endCombat()` — silently refreshes pools, clears Spell Defense / `tempMagicLoss`
+- `endCombat()` — silently refreshes pools, clears Spell Defense
 
 ---
 

@@ -331,7 +331,7 @@ test.describe('magic between seats', () => {
     }
   });
 
-  test('a GM\'s mage loses a banishing on a player\'s client: the Magic is down for the fight (SR3 p.189)', async ({ janitor, player2 }) => {
+  test('a GM\'s mage loses a banishing on a player\'s client: the Magic is down (SR3 p.189)', async ({ janitor, player2 }) => {
     const mage = await make(janitor.page, { name: GOON, type: 'npc', x: 1500, y: 1700, system: { attributes: { magic: { base: 6 } } } });
     const spirit = await make(janitor.page, { name: LEAD, ownerUserName: 'Player2', x: 1700, y: 1700 });
     // The hits are given: the write is under test, not the odds. The spirit's player rolls its last dice, so their client reads the result.
@@ -339,7 +339,7 @@ test.describe('magic between seats', () => {
       { banisherActorId: m, spiritActorId: s, spiritForce: 4, effectiveMagic: 6, banisherHits: 0 }, { successes: by }), { m: mage.id, s: spirit.id, by });
     expect(await player2.page.evaluate(id => game.actors.get(id).isOwner, mage.id)).toBe(false);
     const down = () => janitor.page.evaluate(id => game.actors.get(id).getFlag('The2ndChumming3e', 'tempMagicLoss') ?? 0, mage.id);
-    expect(await lose(2)).toMatch(/reduced by 2 for this combat/);
+    expect(await lose(2)).toMatch(/reduced by 2 .*1 point an hour/);
     await expect.poll(down, { timeout: 15_000 }).toBe(2);
     await lose(1);
     await expect.poll(down, { timeout: 15_000 }).toBe(3);

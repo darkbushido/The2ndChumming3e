@@ -1264,7 +1264,7 @@ export class SR3EHealing {
           { color: out ? 'var(--sr-red)' : 'var(--sr-green)' });
       }
       case 'magic-loss': {
-        const magic = patient.system?.attributes?.magic?.value ?? 0;
+        const magic = (patient.system?.attributes?.magic?.value ?? 0) + game.sr3e.SR3EActor.tempMagicLoss(patient);
         const rolls = [];
         for (let i = 0; i < (p.n ?? 1); i++) rolls.push((await H._d('2d6')).total);
         const lost = rolls.filter(r => H.magicLost(r, magic)).length;

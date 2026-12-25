@@ -12117,5 +12117,20 @@ MUTANTS.push(
     was: "the GM's Resolve now button stayed dead after its physical dice window was cancelled (found 2026-12-24)",
     source: { file: 'scripts/sr3e.js', to: "await _runOrRevive(btn, mid, 'cresolve', i, () => resolve(btn, event.shiftKey))", from: 'await resolve(btn, event.shiftKey)' },
   },
+  {
+    id: 'magic-taken-by-a-spirit-is-only-a-note', suite: 'pools',
+    was: 'Magic lost to a banishing or an astral barrier was a flag only the next banishing read: Spell Pool and Drain kept the full rating (found 2026-12-24)',
+    ...ACTOR, method: 'applyTempMagicLoss', impl: magic => magic,
+  },
+  {
+    id: 'magic-taken-comes-back-when-the-fight-ends', suite: 'pools',
+    was: 'endCombat gave back Magic the book returns at 1 point an hour (SR3 p.189, found 2026-12-24)',
+    source: { file: 'scripts/documents/SR3ECombat.js', to: 'await actor.clearSpellDefense?.();', from: "await actor.clearSpellDefense?.(); await actor.unsetFlag('The2ndChumming3e', 'tempMagicLoss');" },
+  },
+  {
+    id: 'ward-attacker-is-the-sidebar-actor', suite: 'astral-object',
+    was: "an unlinked goon attacking a ward or a focus lost its Magic on the sidebar actor, so on every copy (found 2026-12-24)",
+    source: { file: 'scripts/documents/SR3EWard.js', to: "value=\"${esc(r.ref)}\"", from: 'value="${r.actor.id}"' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

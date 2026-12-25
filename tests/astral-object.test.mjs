@@ -26,5 +26,6 @@ export async function run(t) {
   t.ok('placing a ward asks for its centre, not to detonate a blast', /_placeBlastTemplate\(caster, payload\.areaRadius,\s*`Click where the ward's centre goes/.test(readSource('scripts/documents/SR3EWard.js')));
   t.ok('a spell at a ward takes the Force resist button', /AstralObject\.resistsWithForce\(/.test(actor));
   t.ok('the ward resists the spell on its Force against the spell\'s Force', /spellForce/.test(ward) && /astralSpell/.test(ward));
+  t.ok('who attacks a ward or focus is picked by token, so an unlinked goon loses its own Magic (TODO 260)', /<option value="\$\{esc\(r\.ref\)\}"/.test(readSource('scripts/documents/SR3EWard.js')));
   t.ok('the result is the p.176 outcome, offered through Assign Damage', /AstralObject\.outcome\(/.test(actor));
 }

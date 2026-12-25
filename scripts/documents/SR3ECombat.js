@@ -704,14 +704,13 @@ export class SR3ECombat extends Combat {
     if (yes !== true) return this;
     await this._endOfTurnReset();
 
-    // Two pieces of state that outlive a Combat Turn but not the fight, so they belong
-    // here rather than in the per-turn reset: Spell Defense is committed for a whole turn
-    // and re-declared each round, and tempMagicLoss tracks drain-driven Magic loss.
+    // State that outlives a Combat Turn but not the fight, so it belongs here rather than in the per-turn reset: Spell
+    // Defense is committed for a whole turn and re-declared each round. ⚠ NOT `tempMagicLoss`: Magic taken by a spirit or
+    // an astral barrier comes back at 1 point an hour (SR3 pp.176, 189), not when the fight ends — the sheet's ↺ gives it back.
     for (const c of this.combatants.contents) {
       const actor = c.actor;
       if (!actor) continue;
       await actor.clearSpellDefense?.();
-      await actor.unsetFlag('The2ndChumming3e', 'tempMagicLoss').catch(() => {});
       // A shock stun is counted in Combat Turns, which stop when the fight does (SR3 p.124-125).
       await actor.clearStunned?.();
       // A held aim carries over Combat Turns (SR3 p.107), not past the fight it was taken in.

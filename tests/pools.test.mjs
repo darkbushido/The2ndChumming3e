@@ -4,7 +4,7 @@
  * ⚠ **This suite exists for the gap TODO 7 names last.** `tests/initiative.test.mjs` pins the
  * TURN boundary (`_endOfTurnReset`) and `startCombat`, and nothing pinned **`endCombat`** — which
  * does the turn reset *plus* two clears that outlive a Combat Turn but not the fight: Spell Defense
- * (committed for a whole turn and re-declared each round) and **`tempMagicLoss`**, the flag TODO 7
+ * (committed for a whole turn and re-declared each round) and, until 0.10.0, **`tempMagicLoss`**, the flag TODO 7
  * itself calls "the one whose correct lifetime was never established". It is established here.
  *
  * ⚠ The other half is the **derivations** — Combat Pool and Spell Pool — which are read by every
@@ -69,9 +69,9 @@ export async function run(t) {
 
   /* ── The end of a fight · SR3ECombat.endCombat ────────────────────────────── */
   /**
-   * ⚠ **`endCombat` is the turn reset PLUS two clears**, and only the turn reset was covered.
-   * Spell Defense is committed for a whole Combat Turn and re-declared each round; `tempMagicLoss`
-   * records Magic a spirit took off a banisher and must not follow them into the next fight.
+   * ⚠ **`endCombat` is the turn reset PLUS a clear**, and only the turn reset was covered.
+   * Spell Defense is committed for a whole Combat Turn and re-declared each round. `tempMagicLoss` — Magic a spirit took
+   * off a banisher — stays: it comes back at 1 point an hour (SR3 p.189), so it does follow them into the next fight.
    */
   {
     const seen = { reset: 0, cleared: [], unset: [], info: [] };
@@ -103,9 +103,8 @@ export async function run(t) {
 
     t.is('every combatant\'s pools refresh when the fight ends', seen.reset, 2);
     t.eq('…Spell Defense is cleared for everyone', seen.cleared.sort(), ['mage', 'sam']);
-    // ⚠ THE LIFETIME. tempMagicLoss is set when a spirit takes Magic off a banisher and must be
-    //   gone by the next fight; nothing else in the codebase unsets it.
-    t.eq('…and tempMagicLoss is unset for everyone', seen.unset.sort(), ['mage:tempMagicLoss', 'sam:tempMagicLoss']);
+    // ⚠ THE LIFETIME: 1 point an hour (SR3 pp.176, 189), not "until the fight ends".
+    t.ok('…and Magic taken by a spirit is not given back by it', !seen.unset.some(x => /tempMagicLoss/.test(x)));
     t.ok('…with no prompt — it is a tidy-up, not a question (2026-08-11)',
       seen.info.some(m => /refreshed/i.test(m)));
     t.is('…and Yes ends the combat', deleted, 1);
@@ -118,10 +117,15 @@ export async function run(t) {
    */
   {
     const attrs = { intelligence: 5, willpower: 4, magic: 6 };
-    const full = SR3EActor.magicAttribute(character(attrs).system.attributes);
-    t.is('with nothing lost, Magic is the effective rating', full, 6);
-    t.is('…two points lost leaves 4', Math.max(1, full - 2), 4);
-    t.is('…and it never falls below 1', Math.max(1, full - 99), 1);
+    const full = character(attrs).system.attributes;
+    t.is('with nothing lost, Magic is the effective rating', SR3EActor.magicAttribute(full), 6);
+    const hurt = loss => { const a = character(attrs); a.flags = { The2ndChumming3e: { tempMagicLoss: loss } }; a.prepareDerivedData(); return a; };
+    const two = hurt(2);
+    t.is('…two points lost leaves an Attribute of 4 (SR3 p.189)', SR3EActor.magicAttribute(two.system.attributes), 4);
+    t.is('…the typed rating is untouched', two.system.attributes.magic.base, 6);
+    t.is('…and the Spell Pool follows: (5 + 4 + 4) / 3', two.system.derived.spellPool, 4);
+    t.is('…never below 0', SR3EActor.magicAttribute(hurt(99).system.attributes), 0);
+    t.eq('…a magician adept\'s Magical Power too', SR3EActor.applyTempMagicLoss({ base: 6, value: 6, skillValue: 3 }, 2), { base: 6, value: 4, skillValue: 1 });
   }
 
   /* ── Where the clears live, source-level ──────────────────────────────────── */
@@ -132,6 +136,9 @@ export async function run(t) {
   // ⚠ These two must NOT drift into _endOfTurnReset: Spell Defense is committed for a whole turn,
   //   so clearing it per turn would erase a mage's declaration the moment the round ticked over.
   const turn = src.slice(src.indexOf('_endOfTurnReset'), src.indexOf('_endOfTurnReset') + 2000);
-  t.ok('…and the two end-of-FIGHT clears are not in the per-TURN reset',
+  t.ok('…and the end-of-FIGHT clear is not in the per-TURN reset',
     !/clearSpellDefense/.test(turn) && !/tempMagicLoss/.test(turn));
+  const { readSource } = await import('./helpers/source.mjs');
+  t.ok('nothing in the combat tracker gives back Magic a spirit took', !/unsetFlag\([^)]*tempMagicLoss/.test(readSource('scripts/documents/SR3ECombat.js')));
+  t.ok('…the sheet does, an hour at a time', /data-action="regainMagic"/.test(readSource('scripts/sheets/SR3EActorSheet.js')));
 }

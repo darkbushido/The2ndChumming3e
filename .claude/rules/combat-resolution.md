@@ -69,5 +69,5 @@ a whole square and warning. SR3 p.124: a target that cannot step back (a wall) f
   Encounter in `sr3e.js` **before** `rollInitiative()` — ⚠ load-bearing: Spell Defense dialogs cap their
   input at `availableSpellPool` as read when built (`tests/initiative.test.mjs`).
 - Every write is **dirty-checked** (each fires `updateActor`).
-- `endCombat()` asks core's "End this combat?" itself, and only on Yes runs the same reset **silently**, then clears `clearSpellDefense` and `tempMagicLoss`.
+- `endCombat()` asks core's "End this combat?" itself, and only on Yes runs the same reset **silently**, then clears Spell Defense (`clearSpellDefense`). ⚠ Not `tempMagicLoss`: 1 point an hour (SR3 p.189), given back by the sheet's ↺.
   ⚠ Don't add a "Refresh pools?" prompt back — round 1 refreshes anyway.

@@ -26,6 +26,8 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 - ⚠ **Cancel in the Select Target window cancels.** It attacked, or cast at, the first person on the list; so did Esc and ✕.
 - ⚠ **Cancel in the Spell Pool window stops the cast.** It cast with no pool dice; for that, press Confirm with 0. A cancelled area spell takes its circle off the map. The pool window for dispelling has a Cancel too; its Esc and ✕ rolled the dispel.
 - ⚠ **A card button works again after Cancel.** Closing the window of a Knockdown Test, Spell Defense, aura reading, defaulted healing test, crash, driving or Matrix button left it dead. Closing *Full Defense Dodge* gave the dodge up; press *No dodge* for that.
+- **Magic lost to a spirit, a ward or a focus now counts.** Losing a banishing, or an attack on an astral barrier or focus, lowers the Magic Attribute itself: Spell Pool, Drain and adept caps follow (SR3 pp.176, 189). It no longer comes back when the fight ends: press **−N for now ↺** under Magic on the sheet once an hour has passed (Shift-click for all of it).
+- **An unlinked goon attacking a ward or focus** loses its own Magic, not every copy's.
 - **Physical dice cancelled in melee, astral combat or a contested roll** give both sides their pool dice back, and the GM's *Resolve now* rolls it again.
 - **Firing a vehicle's weapon** no longer raises an error when its Attack Options window opens. Esc in *Interception — Full Defense* stops the interception.
 - **Banishing one of several copies of a spirit** banishes the one picked, not the sidebar's.

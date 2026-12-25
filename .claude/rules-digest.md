@@ -8,8 +8,8 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 - `adept-powers.md` f4f3c66584ff
 - `chat-cards.md` 780db0c02726
-- `combat-resolution.md` 8ef5b9d1741d
-- `data-model.md` 872552db1eb7
+- `combat-resolution.md` 43244bc9d7ff
+- `data-model.md` 7155f88aabf4
 - `dice-and-defaulting.md` a75e4d4a2759
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` c0eb3d490caa
@@ -43,7 +43,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Damage staging** — SR3 p.113-114, SR3 p.113, SR3 p.122, SR3 p.174 — tests/damage-codes.test.mjs
 - **Called shots** — SR3 p.114
 - **Knockdown** — SR3 p.124, SR3 p.116
-- **Combat Pool** — SR3 p.43, SR3 p.104, SR3 p.169, SR3 p.285, SR3 p.282 — scripts/data/combat-pool.mjs, sr3e.js, tests/initiative.test.mjs
+- **Combat Pool** — SR3 p.43, SR3 p.104, SR3 p.169, SR3 p.285, SR3 p.282, SR3 p.189 — scripts/data/combat-pool.mjs, sr3e.js, tests/initiative.test.mjs
 
 ## data-model
 - **Actor data model** — *(no citation: not audited)*

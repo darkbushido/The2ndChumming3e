@@ -1,6 +1,7 @@
-import { actorFrom, actorRef } from '../data/actor-ref.mjs';
+import { actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
 import { AstralObject } from '../data/astral-object.mjs';
 import { Foci } from '../data/foci.mjs';
+import { MagicLoss } from '../data/magic-loss.mjs';
 import { GrantedOwnership } from '../data/granted-ownership.mjs';
 /**
  * SR3EWard — Wards (astral barriers, SR3 Core p.174 / MitS p.88-89).
@@ -41,6 +42,16 @@ export class SR3EWard {
     }
     const wil = actor.system.attributes?.willpower?.base ?? 1;
     return { skillName: 'Sorcery (defaulting)', skillDice: Math.max(1, wil), isDefault: true };
+  }
+
+  /** Who may act on an astral object, as <option>s: one row per token (TODO 260, so an unlinked goon's Magic loss stays its own), else everyone. */
+  static _people(note = () => '') {
+    const ok = a => (a.type === 'character' || a.type === 'npc') && game.sr3e.isLiveActor(a);
+    const scene = game.scenes?.viewed ?? game.scenes?.active ?? null;
+    let rows = tokenRows(scene?.tokens?.contents ?? [], ok);
+    if (!rows.length) rows = game.sr3e.sceneFirst(game.actors.filter(ok)).map(a => ({ ref: a.id, actor: a, name: a.name }));
+    const mine = canvas.tokens?.controlled?.[0]?.actor ?? game.user.character, esc = foundry.utils.escapeHTML;
+    return rows.map(r => `<option value="${esc(r.ref)}"${mine && actorRef(mine) === r.ref ? ' selected' : ''}>${esc(r.name)}${note(r.actor)}</option>`).join('');
   }
 
   static _activeWeaponFocus(actor) {
@@ -183,9 +194,7 @@ export class SR3EWard {
   static async attackObject(target) {
     const isFocus = target.kind === 'focus';
     const objName = isFocus ? target.item.name : target.ward.name;
-    const actorOpts = game.sr3e.sceneFirst(game.actors
-      .filter(a => (a.type === 'character' || a.type === 'npc') && game.sr3e.isLiveActor(a)))   // F2
-      .map(a => `<option value="${a.id}">${a.name}</option>`).join('');
+    const actorOpts = SR3EWard._people();
     if (!actorOpts) { ui.notifications.warn(`No actors available to attack ${objName}.`); return; }
 
     let result = null;
@@ -266,7 +275,7 @@ export class SR3EWard {
     }
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: attacker }),
       content: `<div class="sr-roll-card"><div class="sr-roll-header">⚔ ${ctx.name} [Force ${ctx.force}]</div>
-        <div class="sr-roll-meta">${attacker?.name}: ${hits.a} · ${ctx.name}: ${hits.o}— no pools but Karma may be used (SR3 p.176)</div>
+        <div class="sr-roll-meta">${attacker?.name}: ${hits.a} · ${ctx.name}: ${hits.o} — no pools but Karma may be used (SR3 p.176)</div>
         <div class="sr-roll-result">${body}</div>${buttons ? `<div class="sr-soak-action">${buttons}</div>` : ''}</div>` });
   }
 
@@ -288,7 +297,7 @@ export class SR3EWard {
       content: `<div class="sr-roll-card"><div class="sr-roll-header">💀 ${ctx.name}</div>
         <div class="sr-roll-result">${res?.successes ?? 0} success${res?.successes === 1 ? '' : 'es'} vs ${AstralObject.destroyTN(ctx.originalForce)} — ${ok ? `${ctx.name} is destroyed (SR3 p.176).` : `${ctx.name} survives.`}</div>
         ${ok && ctx.kind === 'focus' ? `<div class="sr-soak-action"><button type="button" class="sr3e-focus-strike-btn" data-payload='${pay}'>🔮 Destroy ${ctx.name}'s enchantment</button></div>` : ''}
-        ${ok && ctx.kind === 'ward' ? `<div class="sr-roll-meta">The GM removes the ward(a temporary ward is gone; a permanent one is rendered ineffective against ${actorFrom(ctx.attackerRef)?.name ?? 'the attacker'}).</div>` : ''}</div>` });
+        ${ok && ctx.kind === 'ward' ? `<div class="sr-roll-meta">The GM removes the ward (a temporary ward is gone; a permanent one is rendered ineffective against ${actorFrom(ctx.attackerRef)?.name ?? 'the attacker'}).</div>` : ''}</div>` });
   }
 
   /** The backlash button: the loser's Magic (or a spirit's Force) goes down by the net successes — banishing's `tempMagicLoss` flag. GM-routed for a spirit. */
@@ -302,6 +311,10 @@ export class SR3EWard {
       await game.sr3e.SR3EQuery.setActor(a, { 'flags.The2ndChumming3e.tempMagicLoss': (a.getFlag('The2ndChumming3e', 'tempMagicLoss') ?? 0) + net });
     }
     ui.notifications.info(`${a.name}: ${spirit ? 'Force' : 'Magic'} −${net}.`);
+    // At zero the attacker is disrupted (SR3 p.176): a spirit goes, a magician is flung back to the body and checks for Magic Loss.
+    const now = spirit ? Number(game.sr3e.SR3ESpiritSummoning._spiritFlag(a, 'force')) || 0 : a.system.attributes?.magic?.value ?? 0;
+    if (now <= 0) await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: a }), content: `<div class="sr-roll-card"><div class="sr-roll-header">💀 ${a.name} is disrupted</div>
+      <div class="sr-roll-result">${spirit ? 'Force' : 'Magic'} reduced to 0 (SR3 p.176).${spirit ? '' : ' Flung back to the body: check for Magic Loss.'}</div>${spirit ? '' : MagicLoss.buttonHtml('disruption', actorRef(a))}</div>` });
   }
 
   /** "Ward Resists" button click — rolls the ward's own Force-dice soak. */
@@ -334,9 +347,7 @@ export class SR3EWard {
   /* ------------------------------------------------------------------ */
 
   static async openFoolDialog(ward) {
-    const actorOpts = game.sr3e.sceneFirst(game.actors
-      .filter(a => (a.type === 'character' || a.type === 'npc') && game.sr3e.isLiveActor(a)))   // F2
-      .map(a => `<option value="${a.id}">${a.name} (Grade ${a.system.initiateGrade ?? 0})</option>`).join('');
+    const actorOpts = SR3EWard._people(a => ` (Grade ${a.system.initiateGrade ?? 0})`);
     if (!actorOpts) { ui.notifications.warn('No actors available to attempt this.'); return; }
 
     let attackerId = null;

@@ -140,6 +140,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         summonSpirit:   SR3EActorSheet._onSummonSpirit,
         resetAllPools:     SR3EActorSheet._onResetAllPools,
         refreshKarmaPool:  SR3EActorSheet._onRefreshKarmaPool,
+        regainMagic:       SR3EActorSheet._onRegainMagic,
         commitKarmaPool:   SR3EActorSheet._onCommitKarmaPool,
         completeKarmaCommitment: SR3EActorSheet._onCompleteKarmaCommitment,
         undoKarmaSpend:    SR3EActorSheet._onUndoKarmaSpend,
@@ -1264,6 +1265,8 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
              data-action="rollAttr" data-attr="magic"
              title="Roll Magic - Shift-Click for physical dice"></i>` : ''}
         </div>
+        ${game.sr3e.SR3EActor.tempMagicLoss(this.actor) > 0 ? `<button type="button" class="btn-sm sr-regain-magic" data-action="regainMagic" style="font-size:10px;color:var(--sr-red)"
+          title="Magic a spirit or an astral barrier took off for now (SR3 pp.176, 189). It comes back at 1 point an hour while not projecting. Click when an hour has passed: +1; Shift-Click: all of it.">−${game.sr3e.SR3EActor.tempMagicLoss(this.actor)} for now ↺</button>` : ''}
       </div>
 
       <!-- Reaction (derived: floor((QUI+INT)/2) + bonus) -->
@@ -4856,6 +4859,12 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   }
 
   /** GM: give back everything spent from the Karma Pool (SR3 p.246). Burned points stay burned. */
+  /** An hour has passed: one point of the Magic taken by a spirit or an astral barrier comes back (SR3 p.189); Shift gives all of it. */
+  static async _onRegainMagic(ev, _target) {
+    const left = ev.shiftKey ? 0 : game.sr3e.SR3EActor.tempMagicLoss(this.actor) - 1;
+    await this.actor.update({ 'flags.The2ndChumming3e.tempMagicLoss': Math.max(0, left) });
+  }
+
   static async _onRefreshKarmaPool(_ev, _target) {
     if (!game.user.isGM) return;
     await this.actor.refreshKarmaPool();

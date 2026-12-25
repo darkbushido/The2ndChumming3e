@@ -3592,7 +3592,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       if (!_claimBtn(btn, mid, 'grouploss', i)) return;
       const actor = actorFrom(p.actorId);
       if (!actor) return;
-      const magic = actor.system.attributes?.magic?.value ?? 0;
+      const magic = (actor.system.attributes?.magic?.value ?? 0) + SR3EActor.tempMagicLoss(actor);   // the check is against the full rating, not what a spirit left of it
       const roll = await new Roll('2d6').evaluate();
       const lost = MagicLoss.lost(roll.total, magic);
       await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }),
