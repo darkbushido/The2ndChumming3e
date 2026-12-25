@@ -271,6 +271,17 @@ export const EdgesFlaws = {
     }
   },
 
+  /**
+   * The skill a roll tests, for Aptitude and Incompetence (SRComp p.18). `edgeSkill` wins (and '' means "no skill": reflected or anchored
+   * dice); then the skill the roll names; a cast or a dispel is a Sorcery Test, a summoning or a banishing a Conjuring Test.
+   */
+  skillOf(o = {}) {
+    if (o.edgeSkill !== undefined && o.edgeSkill !== null) return o.edgeSkill;
+    if (o.skillName) return o.skillName;
+    if (o.isSpellRoll || o.isDispelRoll) return 'Sorcery';
+    return o.isConjuringRoll || o.isBanishingRoll ? 'Conjuring' : '';
+  },
+
   /** A TN descriptor's value for a row: a flat `value`, `perPoint` x |points| (capped), or by the row's severity. */
   tnValue(desc, row) {
     if (desc.fromLevel) return Math.max(0, int(row.level));   // Jack Itch: the itch the row last stored

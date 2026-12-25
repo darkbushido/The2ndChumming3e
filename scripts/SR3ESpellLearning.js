@@ -133,7 +133,7 @@ export class SR3ESpellLearning {
     if (ctx.aid > 0) await game.sr3e.SR3EConjuring.consumeAidStudy(actor, ctx.spellId);   // one spirit, one time, per spell (p.187)
     const tn = Math.max(2, SpellLearning.tn(ctx.force) + game.sr3e.SR3EActor.spellTNShift(actor));
     await actor.rollPool(sorcery, tn, `Learn ${ctx.spellName} (Force ${ctx.force}) — Sorcery Test, TN ${tn} with modifiers`,
-      { skipWoundMod: true, skipSustainMod: true, skipSignalMod: true, karmaDice: ctx.karma ?? 0, followUp: { kind: 'learnSorcery', ctx: { ...ctx, tn } } });
+      { edgeSkill: 'Sorcery', skipWoundMod: true, skipSustainMod: true, skipSignalMod: true, karmaDice: ctx.karma ?? 0, followUp: { kind: 'learnSorcery', ctx: { ...ctx, tn } } });
   }
 
   /** Follow-up of the Sorcery Test: Magic Background rolls only when it can count (p.97). */

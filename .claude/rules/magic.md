@@ -136,6 +136,9 @@ sustaining + drugs is what "all tests" sites add — see drugs.)
   Permanent = held for the base time by Drain Level, L 5 / M 10 / S 15 / D 20 turns, ÷ successes on time, Treat halved
   (SR3 p.178, p.194); dropped early, the effect is gone. `(DL)` codes (Heal, Treat) name the wound-level table instead.
   Guide: `guides/magic/spellcasting.md#permanent-spells`. Mutant `permanent-spell-reads-as-one-shot`.
+- **Drain Level of a "(DL)" spell that does no damage** (SR3 pp.193-194): Heal, Treat and Resist Pain take the patient's wound level
+  from the sheet (`PermanentSpell.drainLevelSource`; Light when unhurt), Awaken the Stun wound; Antidote, Cure Disease and Detox ask.
+  The Force window has the picker; `sc.drainLevel` carries it to the Drain card and the hold time. Never leave it null: the parser falls back to S.
 - **Successes on time** (TODO 382): a Permanent cast card offers **⏳ Set aside successes** first, and the Resist
   buttons follow it carrying only what is left for the effect (`_offersSetAside`, both button sites). Turns round **up**
   (the maintainer). Not modelled: Exclusive actions forcing a drop; **counting** a Permanent spell's turns.

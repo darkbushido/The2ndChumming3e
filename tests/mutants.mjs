@@ -12132,5 +12132,26 @@ MUTANTS.push(
     was: "an unlinked goon attacking a ward or a focus lost its Magic on the sidebar actor, so on every copy (found 2026-12-24)",
     source: { file: 'scripts/documents/SR3EWard.js', to: "value=\"${esc(r.ref)}\"", from: 'value="${r.actor.id}"' },
   },
+  {
+    id: 'aptitude-misses-spells', suite: 'edges-flaws-hooks',
+    was: 'Aptitude or Incompetence in Sorcery or Conjuring never touched a cast, a dispel, a summoning or a banishing (found 2026-12-24)',
+    module: '../scripts/data/edges-flaws.mjs', klass: 'EdgesFlaws', method: 'skillOf', impl: (o = {}) => o.edgeSkill ?? o.skillName ?? '',
+  },
+  {
+    id: 'heal-always-drains-serious', suite: 'spell-learning',
+    was: 'Heal, Treat, Resist Pain and Antidote always drained at Serious, whatever the wound (found 2026-12-24 playing a real character)',
+    source: { file: 'scripts/documents/SR3EItem.js', to: 'drainLevel:        drainDL,', from: 'drainLevel:        isCombat ? damageLevel : null,' },
+  },
+  {
+    id: 'permanent-level-in-brackets', suite: 'spell-learning',
+    was: 'a permanent spell with "+1(M)" Drain was read as Light: 5 turns to hold, not 10',
+    module: '../scripts/data/permanent-spell.mjs', klass: 'PermanentSpell', method: 'levelOf',
+    impl: d => /([LMSD])\s*$/.exec(String(d ?? '').trim().toUpperCase())?.[1] ?? '',
+  },
+  {
+    id: 'empty-gun-is-a-second-gun', suite: 'hands',
+    was: '"Fire both" was offered, and ticked, for an empty gun: +2 on the first shot, and the second only said it was empty',
+    ...HANDSR, method: 'hasRounds', impl: () => true,
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

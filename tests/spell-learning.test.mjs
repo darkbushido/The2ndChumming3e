@@ -4,6 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const { SpellLearning, SpellPoints } = await import('../scripts/data/spell-learning.mjs');
+const { readSource } = await import('./helpers/source.mjs');
 const { PermanentSpell } = await import('../scripts/data/permanent-spell.mjs');
 const { SpellDuration } = await import('../scripts/data/sustaining.mjs');
 const read = rel => readFileSync(fileURLToPath(new URL(`../${rel}`, import.meta.url)), 'utf8');
@@ -56,6 +57,15 @@ export async function run(t) {
   t.is('successes divide the time', PermanentSpell.turns('D', 3), 7);
   t.is('no successes: the full base', PermanentSpell.turns('M', 0), 10);
   t.is('the level is the Drain Code letter', PermanentSpell.levelOf('(F÷2)S'), 'S');
+  t.eq('…in the packs\' own way of writing it', ['+1(M)', '(D)', '(L)', '+1(S)'].map(c => PermanentSpell.levelOf(c)), ['M', 'D', 'L', 'S']);
+  t.eq('a Damage Level code takes the wound\'s level (SR3 p.194)', [['(DL)', 'M'], ['-1(DL)', 'S'], ['(DL+1)', 'S'], ['(DL+1)', 'D'], ['(TOX DL)', 'D'], ['(DL)', '']].map(a => PermanentSpell.levelOf(...a)), ['M', 'S', 'D', 'D', 'D', '']);
+  { const src = (d, c = 'Health') => PermanentSpell.drainLevelSource(d, c);
+    t.eq('Heal reads the wound, Awaken the Stun track; a poison and a disease are asked for; a fixed level is neither',
+      [src('(DL)')?.track, src('-2(SDL)')?.track, src('(TOX DL)')?.track, src('(DIS DL)')?.track, src('+1(DL)', 'Telekinetic')?.track, src('+1(M)')], ['physical', 'stun', null, null, null, null]);
+    t.eq('Treat takes half the time, rounded down (SR3 p.194)', [PermanentSpell.turns('L', 0, { treat: true }), PermanentSpell.turns('M', 2, { treat: true }), PermanentSpell.turns('L', 5, { treat: true })], [2, 2, 1]);
+    const item = readSource('scripts/documents/SR3EItem.js');
+    t.ok('the cast sends that level to the Drain card and to the Centering window', /drainLevel: +drainDL,/.test(item) && /drainForce, drainDL\)\?\.tn/.test(item)
+      && /drainPick \|\| game\.sr3e\.SR3EHealing\.woundLevel\(/.test(item)); }
   t.is('P duration is permanent', PermanentSpell.isPermanent('Permanent'), true);
   t.is('Sustained is not', PermanentSpell.isPermanent('Sustained'), false);
 

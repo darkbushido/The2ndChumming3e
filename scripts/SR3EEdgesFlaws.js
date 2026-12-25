@@ -43,7 +43,7 @@ export class SR3EEdgesFlaws {
   /** A roll's context, from the options `rollSkill` and the other flows pass to `rollPool`. */
   static contextOf(options = {}) {
     return {
-      skill: options.edgeSkill ?? options.skillName ?? '', category: options.skillCategory ?? '', skillType: options.skillType ?? '',
+      skill: EdgesFlaws.skillOf(options), category: options.skillCategory ?? '', skillType: options.skillType ?? '',
       defaulting: !!options.defaulting, perception: !!options.perceptionTest || !!options.isAssensingRoll,
       combat: !!options.isWeaponRoll || !!options.isMelee || !!options.combatTest, social: !!options.socialTest, computer: !!options.computerTest,
     };

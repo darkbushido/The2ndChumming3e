@@ -498,7 +498,7 @@ export function guessGearModifiers(actor, weapon) {
   // A gun in each hand (p.112, TODO 49): this one is pistol/SMG class and another of that class is
   // ready in the other hand. It "negates any target number reductions from smartlinks, smart goggles
   // or laser sights" — so those guesses are withdrawn, and the GM restores them if only one is fired.
-  const dual = !!(actor && weapon && Hands.secondGun(actor.items ?? [], weapon, i => ReadyWeapon.isReady(i)));
+  const dual = !!(actor && weapon && Hands.secondGun(actor.items ?? [], weapon, i => ReadyWeapon.isReady(i) && Hands.hasRounds(i, globalThis.game?.settings?.get('The2ndChumming3e', 'trackAmmo') ?? false)));
 
   // Shotguns (p.117): "Shotguns get no benefits from smart goggles or laser sights", and a smartlink is
   // worth −1, not −2, while it fires shot. TODO 57.

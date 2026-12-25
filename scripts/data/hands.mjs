@@ -78,6 +78,9 @@ export const Hands = {
     return [...(items ?? [])].find(i => i.id !== weapon.id && Hands.isDualWieldClass(i) && isReady(i)) ?? null;
   },
 
+  /** Can this gun fire at all? An empty one is not a second gun: it must not cost the first its smartlink, or +2 (p.112). */
+  hasRounds(gun, trackAmmo = true) { return !trackAmmo || gun?.type !== 'firearm' || Number(gun?.system?.loadedRounds ?? 0) > 0; },
+
   /* ── Two guns, one action · SR3 p.106, p.112 (TODO 49) ─────────────────────────────────── */
 
   /**

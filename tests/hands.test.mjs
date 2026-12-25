@@ -36,6 +36,8 @@ export async function run(t) {
   /* ── p.112: two guns, pistol or SMG class only ─────────────────────────────── */
   t.ok('a pistol with another ready pistol in the other hand', !!H.secondGun([pistol, w('firearm', 'SMG')], pistol, ready));
   t.ok('…not with the other one holstered', !H.secondGun([pistol, holstered], pistol, ready));
+  t.eq('an empty gun cannot fire, unless ammunition is not tracked', [H.hasRounds(w('firearm', 'SMG', { loadedRounds: 0 })), H.hasRounds(w('firearm', 'SMG', { loadedRounds: 5 })), H.hasRounds(w('firearm', 'SMG'), false)], [false, true, true]);
+  t.ok('…so it is no second gun, in the fire mode window or the GM\'s', /isReady\(i\) && Hands\.hasRounds\(i/.test(read('scripts/documents/SR3EItem.js')) && /isReady\(i\) && Hands\.hasRounds\(i/.test(read('scripts/SR3ECombatModifiers.js')));
   t.ok('…and never a rifle, however many hands (the class whitelist, not free hands)', !H.secondGun([rifle, w('firearm', 'AsRf')], rifle, ready));
   t.eq('the whitelist is p.112\'s pistol and SMG classes', DUAL_WIELD_CATEGORIES, ['HOPist', 'LPist', 'MPist', 'HPist', 'VHP', 'MaPist', 'SMG']);
 

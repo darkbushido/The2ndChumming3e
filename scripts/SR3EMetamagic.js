@@ -349,7 +349,7 @@ export const SR3EMetamagic = {
       multiDrain: 0, centeringDrain: 0, defenseReductions: undefined, hitsByTarget: undefined, castSuccesses: undefined,
       targetNames: team.length ? team.map(a => a.name).join(', ') : target.name, tnSource: `reflected, ${target.name}${team.length ? ' and the ritual team' : ''}` };
     await reflector.rollPool(net, tn, `🪞 ${reflector.name} reflects ${sc.spellName} [F${sc.force}] → ${target.name}`, {
-      isSpellRoll: true, spellContext: context, rawDamage: sc.rawDamage, damageBase: sc.damageBase,
+      isSpellRoll: true, edgeSkill: '', spellContext: context, rawDamage: sc.rawDamage, damageBase: sc.damageBase,
       attackerActorId: actorRef(reflector), targetActorId: actorRef(target),
     });
   },

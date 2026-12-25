@@ -27,6 +27,9 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 - ⚠ **Cancel in the Spell Pool window stops the cast.** It cast with no pool dice; for that, press Confirm with 0. A cancelled area spell takes its circle off the map. The pool window for dispelling has a Cancel too; its Esc and ✕ rolled the dispel.
 - ⚠ **A card button works again after Cancel.** Closing the window of a Knockdown Test, Spell Defense, aura reading, defaulted healing test, crash, driving or Matrix button left it dead. Closing *Full Defense Dodge* gave the dodge up; press *No dodge* for that.
 - **Magic lost to a spirit, a ward or a focus now counts.** Losing a banishing, or an attack on an astral barrier or focus, lowers the Magic Attribute itself: Spell Pool, Drain and adept caps follow (SR3 pp.176, 189). It no longer comes back when the fight ends: press **−N for now ↺** under Magic on the sheet once an hour has passed (Shift-click for all of it).
+- **Aptitude and Incompetence in Sorcery or Conjuring** now count on casting, dispelling, summoning, banishing and learning a spell (−1 or +1 to the target number).
+- **Heal and Treat** drain at the patient's wound level (Resist Pain too); they always drained at Serious. Antidote, Cure Disease and Detox ask for the poison's or disease's level. The time to hold a permanent spell now follows its Drain Level, and is halved for Treat.
+- **An empty second gun** is no longer offered for *Fire both*, so it no longer costs the first shot +2 and its smartlink.
 - **An unlinked goon attacking a ward or focus** loses its own Magic, not every copy's.
 - **Physical dice cancelled in melee, astral combat or a contested roll** give both sides their pool dice back, and the GM's *Resolve now* rolls it again.
 - **Firing a vehicle's weapon** no longer raises an error when its Attack Options window opens. Esc in *Interception — Full Defense* stops the interception.

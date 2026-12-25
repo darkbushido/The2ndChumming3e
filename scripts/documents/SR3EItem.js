@@ -42,6 +42,7 @@ import { ThrownWeapons } from '../data/thrown-weapons.mjs';
 import { SlingLauncher } from '../data/sling-launcher.mjs';
 import { WeaponDamage } from '../data/weapon-damage.mjs';
 import { Clout } from '../data/clout.mjs';
+import { PermanentSpell } from '../data/permanent-spell.mjs';
 import { Hands } from '../data/hands.mjs';
 import { TwoWeapon } from '../data/two-weapon.mjs';
 import { SpellPoolCap } from '../data/spell-pool-cap.mjs';
@@ -1588,7 +1589,7 @@ export class SR3EItem extends Item {
       // Two guns (TODO 49, SR3 p.112): the other pistol/SMG-class gun in hand is offered in this dialog, so both fire
       // modes are known before either gun rolls (each takes the other's recoil, `Hands.pairRecoil`).
       const _partner = options.pairedShot ? null
-        : Hands.secondGun(actor.items ?? [], this, i => game.sr3e.ReadyWeapon.isReady(i));
+        : Hands.secondGun(actor.items ?? [], this, i => game.sr3e.ReadyWeapon.isReady(i) && Hands.hasRounds(i, game.settings.get('The2ndChumming3e', 'trackAmmo')));
       // CC p.94 (optional, TODO 375): both guns in the same action type — which lets full auto pair with full auto.
       const _ccPair = !!_partner && !!game.sr3e.SR3ESourceBooks?.optionalRuleAllowed('cc');
       const _partnerModes = _partner ? _partner._getAvailableModes().filter(m => _ccPair || m !== 'FA') : [];
@@ -5820,6 +5821,9 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     // Step 1: Choose Force (+ Damage Level, + area radius for AoE spells)
     let force        = null;
     let damageLevel  = defaultLevel;
+    // Heal, Treat, Resist Pain, Antidote…: no damage, but the Drain Level is the wound's, the poison's or the disease's (SR3 pp.193-194).
+    const drainSource = isCombat ? null : PermanentSpell.drainLevelSource(this.system.drain, this.system.category);
+    let drainPick     = '';
     let aoeRadius    = Math.max(1, magicAttr);
     let aoeWithheld  = 0;                      // Sorcery dice held back to change the radius (p.181)
     let castCancelled = true;
@@ -5872,6 +5876,15 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
           </select>
           <span style="font-size:11px;color:var(--sr-muted)">target damage &amp; drain level</span>
         </div>` : ''}
+        ${drainSource ? `
+        <div style="display:flex;align-items:center;gap:8px;margin-top:8px">
+          Drain Level:
+          <select id="spell-drain-level">
+            ${drainSource.track ? `<option value="">${drainSource.what} (read from the sheet)</option>` : ''}
+            ${['L', 'M', 'S', 'D'].map(l => `<option value="${l}">${LEVEL_NAMES[l]} (${l})</option>`).join('')}
+          </select>
+          <span style="font-size:11px;color:var(--sr-muted)">${drainSource.what} (SR3 pp.193-194)</span>
+        </div>` : ''}
         ${takesSense ? `
         <label style="display:flex;gap:6px;align-items:center;margin-top:8px">
           <input type="checkbox" id="spell-gmroll" checked style="width:13px;height:13px;margin:0;appearance:auto;-webkit-appearance:checkbox"/>
@@ -5906,6 +5919,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
             if (learnedForce) force = Math.min(force, learnedForce);
             gmRolls = !!dialog.element.querySelector('#spell-gmroll')?.checked;
             if (isCombat) damageLevel = dialog.element.querySelector('#spell-damage')?.value || defaultLevel;
+            if (drainSource) drainPick = dialog.element.querySelector('#spell-drain-level')?.value ?? '';
             if (isAoE) {
               const maxHold = Math.max(0, allocated - 1);
               aoeWithheld = Math.min(maxHold, Math.max(0, parseInt(dialog.element.querySelector('#spell-withhold')?.value) || 0));
@@ -6177,6 +6191,9 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       typedCode:  flingPick?.code, force, parse: SR3EItem.parseDamageCode }) : null;
     const damageBase = flingDamage ? flingDamage.base : { power: force, level, isStun };
     const rawDamage  = flingDamage ? flingDamage.raw : `${force}${level}`;
+    // Unhurt, or no patient: Light, the lowest there is.
+    const drainDL    = isCombat ? damageLevel : !drainSource ? null
+      : drainPick || game.sr3e.SR3EHealing.woundLevel(primaryTarget?.system?.wounds?.[drainSource.track]?.value) || 'L';
     const senseSteps = (senseExtended ? 1 : 0) + (senseLOS ? 1 : 0);
     const raisedDrain = DetectionSpells.drain(this.system.drain, senseSteps);
     const drainStr   = raisedDrain ?? this.system.drain ?? '';
@@ -6233,7 +6250,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
       limitDrainNote:    SpellLimits.drainNote(force, this),
       limitWarnings:     SpellLimits.castWarnings(this),
       // SR3: failed-drain damage uses the nominated Damage Level (combat and elemental spells).
-      drainLevel:        isCombat ? damageLevel : null,
+      drainLevel:        drainDL,
       sorceryRating,
       drainIsPhysical,
       spellPoolForDrain,
@@ -6276,7 +6293,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     }
     if (multi) { multi.group.charged = true; multi.cast = true; }
     const castTN  = tn + game.sr3e.SR3EActor.spellTNShift(actor);
-    const drainTN = (SR3EItem.parseDrainFormula(drainStr, drainForce, isCombat ? damageLevel : null)?.tn ?? 0)
+    const drainTN = (SR3EItem.parseDrainFormula(drainStr, drainForce, drainDL)?.tn ?? 0)
       + (spellContext.sustainTN ?? 0) + (spellContext.multiDrain ?? 0);
     return game.sr3e.SR3EMetamagic.rollCentered(actor, { pool, tn, label, options: {
       isSpellRoll:        true,

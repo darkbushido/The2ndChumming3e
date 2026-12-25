@@ -238,7 +238,7 @@ export const SR3EAnchoring = {
       `<div class="sr-roll-meta">${esc(a.spellName)} [F${a.force}] at ${esc(context.targetNames)}, rolled with the <strong>${a.dice}</strong> dice noted at linking. ${/^\s*[sp]/i.test(a.duration ?? '') ? 'If it is sustained, the anchor holds it: when you mark it sustained, tick “held by a focus” — it costs the owner no TN (p.72).' : ''}</div>`);
     // Instant, or an expendable anchor: it is used up once it goes off — offered at the end (Turn off), never done for you.
     await actor.rollPool(Math.max(1, Anchoring.triggerDice(a)), tn, `⚓ ${item.name}: ${a.spellName} [F${force}] → ${context.targetNames}`, {
-      isSpellRoll: true, spellContext: context, rawDamage: context.rawDamage, damageBase, attackerActorId: actorRef(actor),
+      isSpellRoll: true, edgeSkill: '', spellContext: context, rawDamage: context.rawDamage, damageBase, attackerActorId: actorRef(actor),
       targetActorId: actorRef(primary), skipWoundMod: true,
     });
     await item.update({ 'system.anchor.triggered': true });

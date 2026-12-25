@@ -3596,7 +3596,7 @@ _prepareCharacter(sys, attr) {
     if (sorcery < 1) { ui.notifications.warn(`${actor.name} has no Sorcery skill to roll.`); return; }
     await actor.rollPool(sorcery, Math.max(2, Number(payload.force) || 2),
       `🔒 ${actor.name} keeps ${payload.name} sustained — Sorcery vs Force ${payload.force}`,
-      { footerNote: '{successes} successes — none means the spell ends (✕ on the Magic tab).' });
+      { edgeSkill: 'Sorcery', footerNote: '{successes} successes — none means the spell ends (✕ on the Magic tab).' });
   }
 
   /** Magic points a banishing or an astral object has taken for now (SR3 pp.176, 189): regained at 1 an hour, never by the fight ending. */
@@ -4303,8 +4303,8 @@ _prepareCharacter(sys, attr) {
           postRollHtml += SR3EActor.sustainOffer(sc);
           // Permanent · SR3 p.178 (TODO 229): the base time to hold it, by Drain Level — a note, never applied.
           if (PermanentSpell.isPermanent(sc.duration)) {
-            const lvl = PermanentSpell.levelOf(sc.drainStr);
-            postRollHtml += `<div class="sr-soak-action" style="font-size:11px;color:var(--sr-muted)">⏳ ${PermanentSpell.note(lvl)}</div>`;
+            const lvl = PermanentSpell.levelOf(sc.drainStr, sc.drainLevel);
+            postRollHtml += `<div class="sr-soak-action" style="font-size:11px;color:var(--sr-muted)">⏳ ${PermanentSpell.note(lvl, { treat: PermanentSpell.isTreat(sc.spellName) })}</div>`;
           }
         }
 
@@ -12664,9 +12664,9 @@ _prepareCharacter(sys, attr) {
   /** ⏳ The caster splits the successes (p.178); posts the hold time, then the targets' buttons. False = cancelled. */
   static async handleSetAside(payload) {
     const { sc, currentSuccesses } = payload;
-    const lvl = PermanentSpell.levelOf(sc.drainStr);
+    const lvl = PermanentSpell.levelOf(sc.drainStr, sc.drainLevel);
     let setAside = null;
-    const line = n => `${PermanentSpell.turns(lvl, n)} Combat Turn(s) sustained`;
+    const line = n => `${PermanentSpell.turns(lvl, n, { treat: PermanentSpell.isTreat(sc.spellName) })} Combat Turn(s) sustained`;
     const wireDialog = (app, html) => {
       const out = html.querySelector('#sa-turns');
       html.querySelector('#sa-n')?.addEventListener('input', e => {
@@ -14597,6 +14597,7 @@ _prepareCharacter(sys, attr) {
 
     await actor.rollPool(opts.pool, opts.tn, `Aura Reading (Complementary)`, {
       isAuraReadingRoll:  true,
+      edgeSkill:          'Aura Reading',
       auraReadingContext: {
         originalSuccesses: p.originalSuccesses,
         actorId:           actorRef(actor),

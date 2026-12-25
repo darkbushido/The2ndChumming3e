@@ -21,6 +21,13 @@ const row = (key, points, extra = {}) => ({ type: 'edgeflaw', id: key, name: Edg
 const rows = (...items) => EdgesFlaws.rows(items);
 
 export async function run(t) {
+  /* ── Aptitude reaches the magic tests, which carry no skill name (found 2026-12-24 with a real character's Aptitude: Sorcery) ── */
+  { const r = rows(row('aptitude', 4, { target: 'Sorcery' })), tn = o => EdgesFlaws.tnMod(r, { skill: EdgesFlaws.skillOf(o) }).value;
+    t.eq('Aptitude (Sorcery) is −1 on a cast, a dispel and the skill itself (SRComp p.18)', [{ isSpellRoll: true }, { isDispelRoll: true }, { skillName: 'Sorcery' }].map(tn), [-1, -1, -1]);
+    t.eq('…not on conjuring, another skill, or dice that are not a skill test (reflected, anchored)', [{ isConjuringRoll: true }, { skillName: 'Pistols' }, { isSpellRoll: true, edgeSkill: '' }, {}].map(tn), [0, 0, 0, 0]);
+    const c = rows(row('aptitude', 4, { target: 'Conjuring' }));
+    t.eq('Aptitude (Conjuring): summoning and banishing', [{ isConjuringRoll: true }, { isBanishingRoll: true }].map(o => EdgesFlaws.tnMod(c, { skill: EdgesFlaws.skillOf(o) }).value), [-1, -1]);
+    t.ok('every roll asks for its skill that way', /skill: EdgesFlaws\.skillOf\(options\)/.test(read('scripts/SR3EEdgesFlaws.js'))); }
   /* ── The catalogue: what is wired now, and what still says why not ────────────────────────────── */
   const sheetOnly = EdgesFlaws.CATALOG.filter(e => e.wired !== 'wired').map(e => e.key);
   for (const k of ['lightning-reflexes', 'daredevil', 'night-vision', 'night-blindness', 'focused-concentration', 'natural-immunity', 'resistance-to-pathogens', 'weak-immune-system',
