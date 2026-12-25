@@ -511,11 +511,11 @@ to its header; the header opens and re-folds it. The GM's ✕ records "dismissed
 switches to chat and flashes the card. Deleting the messages clears the panel and the badge.
 
 **Still to walk — needs two clients (Playwright, or a person):**
-- [ ] As **Player2**, a card waiting on Player2's character: gold edge, "Waiting on you", badge on
+- [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; as Player3)* As **Player2**, a card waiting on Player2's character: gold edge, "Waiting on you", badge on
       Player2's chat tab — and **no** highlight on the GM's screen for that card.
-- [ ] The panel on Player2's screen says "you" on their row and the GM's name on the others; no ✕.
-- [ ] Player2 takes the step: the row disappears on **both** screens.
-- [ ] Reload (F5) on either client: finished cards stay folded and done buttons stay greyed.
+- [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; as Player3)* The panel on Player2's screen says "you" on their row and the GM's name on the others; no ✕.
+- [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; as Player3, and on the GM's screen too)* Player2 takes the step: the row disappears on **both** screens.
+- [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; on the player's client)* Reload (F5) on either client: finished cards stay folded and done buttons stay greyed.
 - [ ] Configure Settings → *Collapse finished combat cards* off: finished cards stay open.
 
 ## Gear ratings in the field — TODO 118 (0.5.2) — needs a live pass
@@ -2429,7 +2429,7 @@ they stand (GM)** is the AFK escape. Nothing to explode → the result posts at 
 buttons): the ⏳ card held; the attacker's two 6s exploded to 12/11, the defender's to 10; the result
 (2 vs 1) posted once, **below** both wave-1 cards. The first run put it above the deciding wave —
 the settle now runs after the wave card is posted.
-- [ ] A real melee exchange with a called shot (TN 8) between two players: roll the 💥 on both cards → one result, after the last explosion.
+- [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; the defender at TN 7 from wounds)* A real melee exchange with a called shot (TN 8) between two players: roll the 💥 on both cards → one result, after the last explosion.
 
 **MIJI and the other silent resolvers — FIXED 2026-09-14 (0.5.2).** The maintainer: *"all explosions
 should be interactive, we should wait for dice explosions to finish before queing up other things."*
@@ -2462,8 +2462,8 @@ GM-serialised) before it rolls; a claimed 💥 renders *"💥 Explosions rolled"
 any reload, and a second click — the owner and the GM at once, say — stops. The Chase Scene's 💥 too,
 which checks its window is open before claiming. GM unreachable → it rolls anyway.
 `tests/interactive-explosions.test.mjs`.
-- [ ] Roll at TN 8 until a 💥 appears → click it → F5 → the old card's 💥 shows *Explosions rolled*, disabled.
-- [ ] The actor's owner and the GM click the same 💥 together → one wave posts, not two.
+- [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* Roll at TN 8 until a 💥 appears → click it → F5 → the old card's 💥 shows *Explosions rolled*, disabled.
+- [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* The actor's owner and the GM click the same 💥 together → one wave posts, not two.
 
 ## F5. Drain track (Stun vs Physical) inconsistent between casting and dispelling — FIXED 2026-09-14 (0.5.2)
 
@@ -2510,10 +2510,10 @@ editable):
 whose own example works the wound in, p.113). `tests/wound-modifiers.test.mjs` + the
 `cybercombat-attack-ignores-wounds` mutant.
 - [ ] Give a decker 3 Stun boxes → Cybercombat → their corner starts at TN 6, the defender's at 4.
-- [ ] Contested roll from a wounded actor's sheet → the TN box starts at 4 + the wound; pick another actor and it follows.
+- [ ] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; the starting TN; not picking another actor)* Contested roll from a wounded actor's sheet → the TN box starts at 4 + the wound; pick another actor and it follows.
 - [ ] MIJI with a wounded intruder rigger → the intruder corner's TN is the deck rating + the wound.
 - [ ] A wounded rigger fires a vehicle weapon → the pool is NOT reduced; the card's TN is +the wound and its label says so.
-- [ ] Knockdown on a wounded target → the TN box includes their wound, and the dialog says so.
+- [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* Knockdown on a wounded target → the TN box includes their wound, and the dialog says so.
 
 ## F6. Wrong range-TN fallback array — FIXED 2026-09-14 (0.5.2)
 
@@ -2595,7 +2595,7 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
 - [ ] **Matched implant blades (p.121).** A character with two Spurs (or Spur + Hand Razors), Strength 6: the melee called-shot dialog
       shows "Matched implant blades +3 Power", ticked; the boxing card's attacker code reads 9M (6M +3). Unticked → 6M. The defender
       with a pair gets it automatically and a note says so. One spur alone: no row.
-- [ ] **Equip = in hand (TODO 49).** ⚔ Equip a sheathed katana → it is readied (✋ lit) and a Simple is charged in the phase;
+- [ ] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; equipped, in hand, the Simple charged; not ✋ away, nor the migration)* **Equip = in hand (TODO 49).** ⚔ Equip a sheathed katana → it is readied (✋ lit) and a Simple is charged in the phase;
       ✋ it away → it is unequipped ("Defends with" falls back). The 0.10.0 migration readies an already-equipped sheathed blade.
 - [ ] After merging, `npm run packs:install` (Foundry closed) so the install's weapons carry `hands`.
 - [x] **Gyro (TODO 18):**
@@ -4196,16 +4196,16 @@ weapon readied (any Concealability), one unarmed. Log in as mcp-api (GM); F5 (ne
 
 **Prerequisites:** a PC (Body 5), an NPC and a vehicle. Log in as mcp-api (GM); F5 (CSS and markup only).
 
-- [ ] The header shows a bordered **Condition Monitor** panel: "Light … Deadly" over the Stun strip, the Physical strip
+- [ ] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; the levels and strips; not the look of the bracket)* The header shows a bordered **Condition Monitor** panel: "Light … Deadly" over the Stun strip, the Physical strip
       under it, the same below, a bracket on the right joining the two strips' ends.
-- [ ] Boxes 1, 3 and 6 of both strips read "+1 TN −1 Init", "+2 TN −2 Init", "+3 TN −3 Init"; box 10 reads "Unc." (Stun) and
+- [ ] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; the text; not how it reads on a red box)* Boxes 1, 3 and 6 of both strips read "+1 TN −1 Init", "+2 TN −2 Init", "+3 TN −3 Init"; box 10 reads "Unc." (Stun) and
       "Unc. Maybe Dead" (Physical). The text stays readable when the box fills red.
-- [ ] Clicking box 4 of Physical fills 1-4 (`system.wounds.physical.value` = 4); clicking it again clears to 3. L/M/S/D/− beside
+- [ ] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`; the boxes and the token's bar; not the character's L/M/S/D/− buttons)* Clicking box 4 of Physical fills 1-4 (`system.wounds.physical.value` = 4); clicking it again clears to 3. L/M/S/D/− beside
       each strip work as before; the token's bars follow.
-- [ ] "Physical Damage Overflow [0] / Body 5": typing 6 shows ☠ DEAD and turns the box red; 5 does not.
+- [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* "Physical Damage Overflow [0] / Body 5": typing 6 shows ☠ DEAD and turns the box red; 5 does not.
 - [ ] The NPC sheet shows the same panel. With the Pain Editor setting on and a Pain Editor engaged, Player2 sees grey boxes
       (marks still printed), no buttons, and cannot click a box.
-- [ ] The vehicle sheet's monitor reads "Light, Moderate, Serious, Destroyed" over one strip, with the
+- [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* The vehicle sheet's monitor reads "Light, Moderate, Serious, Destroyed" over one strip, with the
       L, M, S and D buttons directly over boxes 1, 3, 6 and 10 and − beside the strip. Boxes and buttons write
       `system.damage.value` as before (L adds 1, M 3, S 6, D 10); ⚠ DESTROYED at 10.
 - [ ] The visible-threat badge (TODO 321) is where it was.
@@ -5587,4 +5587,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-24, `tests/e2e/cancel-buttons.spec.mjs`)* **The vehicle sheet's buttons**: driving, crash, collision, Drone Comprehension, a vehicle weapon, MIJI, infiltration; and the GM's Award Karma, Hand of God and Funds.
 - [x] *(live 2026-12-24, `tests/e2e/cancel-cards.spec.mjs`; the ⏳ list itself not looked at)* **Card buttons**: on a Knockdown Test, a Full Defense dodge, Spell Defense, an aura reading, a defaulted healing test, a crash, a side-fire Driving Test and ⚙ Apply Stress, close the window with ✕: nothing is posted, the button keeps its label and opens the window again; ⏳ still lists the step. Rolling it then marks it done.
 - [x] *(live 2026-12-24, `tests/e2e/cancel-cards.spec.mjs`)* Shift-click (physical dice) on Damage Resistance and Drain, then Cancel: the same, and the Spell Pool dice are back.
+- [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* Shift-click the GM's **⚔ Resolve now** in melee, then Cancel the physical dice: both sides have their Combat Pool dice back, and the button rolls it again.
+- [x] *(live 2026-12-24, `tests/e2e/everyday-combat.spec.mjs`)* The same when a **player's** Submit opened the physical dice window: the other fighter's dice come back too, and the GM's *Resolve now* rolls what both submitted.
+- [ ] The same in astral combat and in a contested roll.
 - [ ] An open Matrix run, Stress, summoning's Control, contacts and the windows opened from chat cards: the same walk.

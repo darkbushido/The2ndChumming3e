@@ -4120,7 +4120,8 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
         // which is what stops two near-simultaneous clicks double-rolling.
         const led = res?.acted ?? {};
         if (res && !res.already && roles.every(r => led[r.key]) && resolve) {
-          await resolve(btn, event.shiftKey);
+          // Physical dice, cancelled: both corners stay in, so the GM's ⚔ Resolve now is what rolls it again.
+          if (await resolve(btn, event.shiftKey) === false) ui.notifications.info('Not rolled, and no dice were spent. The GM can press ⚔ Resolve now to roll it.');
         }
       });
     });
@@ -4135,9 +4136,9 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
         event.preventDefault();
         event.stopPropagation();
         if (!_claimBtn(btn, mid, 'cresolve', i)) return;
-        btn.disabled    = true;
-        btn.textContent = '⏳ Resolving…';
-        if (resolve) await resolve(btn, event.shiftKey);
+        btn.dataset.face = btn.innerHTML;
+        btn.textContent  = '⏳ Resolving…';
+        if (resolve) await _runOrRevive(btn, mid, 'cresolve', i, () => resolve(btn, event.shiftKey));
       });
     });
 

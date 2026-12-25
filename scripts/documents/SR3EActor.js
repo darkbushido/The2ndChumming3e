@@ -3688,6 +3688,15 @@ _prepareCharacter(sys, attr) {
     return dice;
   }
 
+  /**
+   * Give pool dice back when a physical-dice window was cancelled after they were charged: `[[actor, 'combat'|'astral'|'initiate'|'spell', n]]`.
+   * Answers `false`, the "cancelled" of `_runOrRevive`, so a handler can `return` it.
+   */
+  static async refundPools(paid) {
+    for (const [actor, pool, n] of paid) if (actor && n > 0) await actor.refundPool(pool, n);
+    return false;
+  }
+
   static async _promptPhysicalSuccesses(pool, tn, label, baseTN = tn, woundPenalty = 0) {
     const woundNote = woundPenalty > 0
       ? `<div style="font-size:11px;color:var(--sr-amber);margin-bottom:8px">⚡ TN modifiers: Wound +${woundPenalty} (base ${baseTN} → ${tn})</div>`
@@ -7573,7 +7582,6 @@ _prepareCharacter(sys, attr) {
     // Remember the label rather than hardcoding a restore: since TODO 24 this can be
     // reached from either side's Submit button or the GM's "Resolve now", so restoring a
     // literal "Roll!" on cancel would relabel whichever button was actually clicked.
-    const _btnLabel = btn.textContent;
     btn.disabled    = true;
     btn.textContent = '⏳ Rolling…';
 
@@ -7694,9 +7702,9 @@ _prepareCharacter(sys, attr) {
     let atkDice, defDice;
     if (physicalDice) {
       const atkSuccesses = await SR3EActor._promptPhysicalSuccesses(atkPool, atkTN, `⚔ ${atk.name} attacks`);
-      if (atkSuccesses === null) { btn.disabled = false; btn.textContent = _btnLabel; return; }
+      if (atkSuccesses === null) return SR3EActor.refundPools([[atkActor, 'combat', atkSpent], [defActor, 'combat', defSpent]]);
       const defSuccesses = await SR3EActor._promptPhysicalSuccesses(defPool, defTN, `⚔ ${def.name} defends`);
-      if (defSuccesses === null) { btn.disabled = false; btn.textContent = _btnLabel; return; }
+      if (defSuccesses === null) return SR3EActor.refundPools([[atkActor, 'combat', atkSpent], [defActor, 'combat', defSpent]]);
       atkDice = SR3EActor._buildPhysicalDice(atkPool, atkSuccesses);
       defDice = SR3EActor._buildPhysicalDice(defPool, defSuccesses);
     } else {
@@ -12006,6 +12014,20 @@ _prepareCharacter(sys, attr) {
   }
 
   /**
+   * Give `n` spent dice back to a pool. Routed like the spends: the GM takes `n` off the live count, so a refund of the OTHER
+   * fighter's pool works from a player's client too (`actor.set` refuses a spent-pool total).
+   */
+  async refundPool(pool, n) {
+    if (!game.users.activeGM?.isSelf) {
+      await game.sr3e.SR3EQuery.asGM('sr3e.pool.refund', { uuid: this.uuid, pool, n });
+      return;
+    }
+    const key = { combat: 'combatPoolSpent', spell: 'spellPoolSpent', astral: 'astralPoolSpent', initiate: 'initiatePoolSpent' }[pool];
+    if (!key) throw new Error(`SR3E | pool.refund: unknown pool '${pool}'`);
+    await game.sr3e.SR3EQueue.run(this.uuid, () => this.update({ [`system.${key}`]: Math.max(0, (this.system[key] ?? 0) - Math.max(0, n)) }));
+  }
+
+  /**
    * Spend from the available hacking pool. Returns actual amount spent.
    */
   async spendHackingPool(amount) {
@@ -13250,7 +13272,7 @@ _prepareCharacter(sys, attr) {
     if (physicalDice) {
       const successes = await SR3EActor._promptPhysicalSuccesses(pool, effectiveTN, label);
       if (successes === null) {   // cancelled: the Spell Pool dice go back (a focus's dice are the player's to reset)
-        if (spellDice > 0) await actor.update({ 'system.spellPoolSpent': Math.max(0, (actor.system.spellPoolSpent ?? 0) - spellDice) });
+        await SR3EActor.refundPools([[actor, 'spell', spellDice]]);
         btn.disabled = false; btn.textContent = 'Roll Drain'; return false;
       }
       dice = SR3EActor._buildPhysicalDice(pool, successes); ones = 0; glitch = false;
@@ -14060,6 +14082,8 @@ _prepareCharacter(sys, attr) {
     // Charge the initiate pool; what is rolled is what it GRANTED (the spend clamps on the GM).
     const atkInitSpent = (atkInitiateWant > 0 && atkActor) ? await atkActor.spendInitiatePool(atkInitiateWant) : 0;
     const defInitSpent = (defInitiateWant > 0 && defActor) ? await defActor.spendInitiatePool(defInitiateWant) : 0;
+    const paid = [[atkActor, ctx.atkPoolKind === 'combat' ? 'combat' : 'astral', atkAstralSpent], [defActor, ctx.defPoolKind === 'combat' ? 'combat' : 'astral', defAstralSpent],
+      [atkActor, 'initiate', atkInitSpent], [defActor, 'initiate', defInitSpent]];
     if (atkInitSpent !== atkInitiateWant) {
       ui.notifications.warn(`${atkActor?.name ?? 'Attacker'}: only ${atkInitSpent} of ${atkInitiateWant} Initiate Astral Pool dice were available.`);
     }
@@ -14076,9 +14100,9 @@ _prepareCharacter(sys, attr) {
     let atkDice, defDice;
     if (physicalDice) {
       const atkSuccesses = await SR3EActor._promptPhysicalSuccesses(atkPool, atkTN, `✦ ${atk.name} — Astral Combat`);
-      if (atkSuccesses === null) { btn.disabled = false; btn.textContent = 'Roll!'; return; }
+      if (atkSuccesses === null) return SR3EActor.refundPools(paid);
       const defSuccesses = await SR3EActor._promptPhysicalSuccesses(defPool, defTN, `✦ ${def.name} — Astral Combat`);
-      if (defSuccesses === null) { btn.disabled = false; btn.textContent = 'Roll!'; return; }
+      if (defSuccesses === null) return SR3EActor.refundPools(paid);
       atkDice = SR3EActor._buildPhysicalDice(atkPool, atkSuccesses);
       defDice = SR3EActor._buildPhysicalDice(defPool, defSuccesses);
     } else {
@@ -14981,9 +15005,9 @@ _prepareCharacter(sys, attr) {
     let atkDice, oppDice;
     if (usePhysical) {
       const atkSuccesses = await SR3EActor._promptPhysicalSuccesses(atkPool, atkTN, `⚔ ${ctx.atkActorName}`);
-      if (atkSuccesses === null) { btn.disabled = false; btn.textContent = 'Roll'; return; }
+      if (atkSuccesses === null) return false;
       const oppSuccesses = await SR3EActor._promptPhysicalSuccesses(oppPool, oppTN, `⚔ ${ctx.oppActorName}`);
-      if (oppSuccesses === null) { btn.disabled = false; btn.textContent = 'Roll'; return; }
+      if (oppSuccesses === null) return false;
       atkDice = SR3EActor._buildPhysicalDice(atkPool, atkSuccesses);
       oppDice = SR3EActor._buildPhysicalDice(oppPool, oppSuccesses);
     } else {

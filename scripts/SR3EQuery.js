@@ -394,6 +394,15 @@ export class SR3EQuery {
       return { spent: await actor[fn](n) };
     });
 
+    /** Give dice back to a pool after a cancelled roll. Relays INTENT (`n`), never the new total. */
+    CONFIG.queries['sr3e.pool.refund'] = async ({ rid, uuid, pool, n }) => SR3EQuery.once(rid, async () => {
+      SR3EQuery.assertActiveGM();
+      const actor = SR3EQuery.resolve(uuid);
+      if (!actor) throw new Error(`SR3E | pool.refund: unknown actor '${uuid}'`);
+      await actor.refundPool(pool, n);
+      return { ok: true };
+    });
+
     /**
      * Give a free spirit Good Karma (MitS p.116, TODO 219). Relays INTENT (`add`), never the new total: two donors paying
      * the same spirit at once would each send an absolute and one gift would vanish. The GM adds to the live balance, and a

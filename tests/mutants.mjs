@@ -12102,5 +12102,20 @@ MUTANTS.push(
     was: 'closing the Full Defense Dodge window gave the dodge up and spent Full Defense (found 2026-12-24)',
     source: { file: 'scripts/documents/SR3EActor.js', to: 'if (wanted === null) return false;', from: 'wanted ??= 0;' },
   },
+  {
+    id: 'cancelled-physical-dice-keep-the-pool', suite: 'area-cloud',
+    was: 'cancelling physical dice in melee or astral combat left both sides charged, and a retry charged them again (found 2026-12-24)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "if (atkSuccesses === null) return SR3EActor.refundPools(paid);", from: 'if (atkSuccesses === null) return;' },
+  },
+  {
+    id: 'refund-as-an-absolute-total', suite: 'area-cloud',
+    was: "a player's refund of the other fighter's pool went through actor.set, which refuses spent-pool totals (caught 2026-12-24)",
+    source: { file: 'scripts/documents/SR3EActor.js', to: "asGM('sr3e.pool.refund', { uuid: this.uuid, pool, n })", from: "asGM('sr3e.actor.set', { uuid: this.uuid, changes: {} })" },
+  },
+  {
+    id: 'cancelled-resolve-now-is-dead', suite: 'area-cloud',
+    was: "the GM's Resolve now button stayed dead after its physical dice window was cancelled (found 2026-12-24)",
+    source: { file: 'scripts/sr3e.js', to: "await _runOrRevive(btn, mid, 'cresolve', i, () => resolve(btn, event.shiftKey))", from: 'await resolve(btn, event.shiftKey)' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
