@@ -141,8 +141,7 @@ export class SR3EOrthoIC {
     const probes = game.actors.filter(a => a.type === 'ic' && game.sr3e.isLiveActor(a) && a.system.deployed && (a.system.activeHostId ?? '') === host.id
       && IC.kind(a.system.orthodoxIcType) === 'probe' && (a.system.orthodoxMatrixCM?.value ?? 0) < 10);
     if (!probes.length) return;
-    await ChatMessage.create({
-      whisper: ChatMessage.getWhisperRecipients('GM').map(u => u.id),
+    await game.sr3e.SR3EQuery.whisperGM({
       content: `<div class="sr-roll-card"><div class="sr-roll-meta">🔎 ${esc(decker.name)} made a System Test and ${esc(host.name)} has probe IC
         deployed (${probes.map(p => esc(p.name)).join(', ')}): open its sheet and ⚔ Roll Attack for the Probe Test (${IC.PAGES.probe}).</div></div>`,
     });

@@ -59,8 +59,8 @@ test.describe('the Defragged host', () => {
 
     const rows = await gm.evaluate(h => game.actors.get(h).system.triggerSteps.map(s => [s.step, s.label ?? '', !!s.convergence]), id.host); console.log('SHEAF', JSON.stringify(rows)); expect(rows).toHaveLength(10); expect(rows[9][2] || rows[9][0] === 10).toBe(true);
     await gm.evaluate(i => game.actors.get(i.host).update({ 'system.overwatchCurrent': 9 }), id); await clearChatAll(gm);
-    await gm.evaluate(i => game.sr3e.SR3EActor._incrementOverwatch(i.host, i.hot), id); await expect.poll(() => chat(gm)).toMatch(/Convergence Dumpshock/); t = await chat(gm); expect(t).toMatch(/Grid Overwatch Division/); expect(t).toMatch(/security team/); expect(t).toMatch(/7S Physical/);
-    const seen = await chat(player2.page); expect(seen, 'the list is the GM\'s').not.toMatch(/Grid Overwatch Division receives/); expect(seen).toMatch(/Convergence Dumpshock/);
+    await player2.page.evaluate(i => game.sr3e.SR3EActor._incrementOverwatch(i.host, i.hot), id); await expect.poll(() => chat(gm)).toMatch(/Convergence Dumpshock/); await expect.poll(() => chat(gm), { message: 'the sheaf step, from the player\'s own failed roll' }).toMatch(/Security Sheaf — Level 10/); t = await chat(gm); expect(t).toMatch(/Grid Overwatch Division/); expect(t).toMatch(/security team/); expect(t).toMatch(/7S Physical/);
+    const seen = await chat(player2.page); expect(seen, 'the list is the GM\'s').not.toMatch(/Grid Overwatch Division receives|Security Sheaf/); expect(seen).toMatch(/Convergence Dumpshock/);
   });
 
   test('IC attack with their own codes: Blaster Overload, Sparky\'s Killjoy on the user\'s own track (MDF pp.26, 40-44)', async ({ janitor, player2 }) => {

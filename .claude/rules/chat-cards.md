@@ -59,3 +59,10 @@ corner declares `data-corner-role` / `-owner` / `-label`; `SR3EActor.cornerActio
   asserts `#opp-source`/`#opp-pool`/`#opp-tn`/`#opp-damage` are absent from the dialog.
 - ⚠ **Charge BOTH corners, not just roll them** — use the pool helpers (they route via `sr3e.pool.spend`, work on
   a non-owning client, and return what was deducted — roll that, not what was typed).
+
+## Cards for the GM alone — `SR3EQuery.whisperGM`
+
+⚠ **Foundry shows a whisper to its AUTHOR as well as to its recipients.** A GM-only card created on a player's client (the sheaf's next
+step after a failed hack, a divination) was read by that player (found live 2026-12-25). Post it with
+`game.sr3e.SR3EQuery.whisperGM({ content, speaker?, style? })`: the GM's client creates it, blind when no GM is on.
+`tests/gm-writes.test.mjs` ratchets every GM-only whisper written by hand.

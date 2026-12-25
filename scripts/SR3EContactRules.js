@@ -187,9 +187,8 @@ export class SR3EContactRules {
     const total = Math.max(0, Number(ctx.prior) || 0) + s;
     const row = WrongParty.consequence(total);
     const next = { ...ctx, prior: total };
-    const gm = game.users.filter(u => u.isGM).map(u => u.id);
-    await ChatMessage.create({
-      speaker: { alias: 'The street' }, whisper: gm, style: CONST.CHAT_MESSAGE_STYLES.OTHER,
+    await game.sr3e.SR3EQuery.whisperGM({
+      speaker: { alias: 'The street' }, style: CONST.CHAT_MESSAGE_STYLES.OTHER,
       content: `<div class="sr-roll-card"><div class="sr-roll-header">👂 Wrong Party — ${esc(ctx.label ?? 'an inquiry')}</div>
         <div class="sr-roll-result"><strong>${s}</strong> success${s === 1 ? '' : 'es'} on ${ctx.dice}D6 vs TN ${ctx.tn}
           — <strong>${total}</strong> in all on this line of inquiry (SRComp p.63).</div>

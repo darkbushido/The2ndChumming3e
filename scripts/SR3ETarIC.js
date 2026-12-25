@@ -100,8 +100,7 @@ export class SR3ETarIC {
       });
       // Whether the decker notices is a SECRET test (SR3 p.209), so only the GM is told what to roll.
       const sensor = actorFrom(ctx.deckerActorId)?.system?.orthodoxDeck?.sensor ?? 0;
-      await ChatMessage.create({
-        whisper: ChatMessage.getWhisperRecipients('GM').map(u => u.id),
+      await game.sr3e.SR3EQuery.whisperGM({
         content: `<div class="sr-roll-card"><div class="sr-roll-meta">Secret Sensor Test for ${esc(ctx.deckerName)}
           (Sensor ${sensor}) vs TN ${ctx.icRating}: 1 success — IC triggered; 2 — its type; 3+ — its Rating and
           location (SR3 p.228, p.209).</div></div>`,

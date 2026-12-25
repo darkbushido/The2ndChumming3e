@@ -4599,7 +4599,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     // 🩸 Sacrificing (MitS pp.133-134) and 🖋 tattoo quickening (p.78, TODO 394).
     ['sr-sacrifice-btn', 'sacrifice', p => SR3EMetamagic.sacrificeDrain(p)],
     ['sr-center-power-btn', 'centerpower', p => SR3EMetamagic.centerPowerDrain(p)], ['sr-power-drain-btn', 'powerdrain', p => SR3EMetamagic.powerDrainNow(p)],
-    ['sr-pierce-btn', 'pierce', () => SR3EMetamagic.openPierce()]].forEach(([cls, key, run]) => {
+    ['sr-pierce-btn', 'pierce', p => SR3EMetamagic.openPierce(actorFrom(p.actorId))]].forEach(([cls, key, run]) => {
     html.querySelectorAll(`.${cls}`).forEach((btn, i) => {
       if (!_checkBtn(btn, mid, key, i)) return;
       const pl = _payload(btn);

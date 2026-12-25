@@ -12181,5 +12181,20 @@ MUTANTS.push(
     was: 'a Force 2 ally\'s formula was printed as TN 1; no target number is under 2 (found live 2026-12-25)',
     impl: n => Math.max(0, Math.trunc(Number(n) || 0)),
   },
+  {
+    id: 'sacrifice-drain-level-serious', suite: 'metamagic-extras',
+    was: 'Sacrificing never asked a combat spell\'s Damage Level and worked its Drain from Serious whatever was cast (found live 2026-12-25)',
+    source: { file: 'scripts/SR3EMetamagic.js', to: 'asksLevel(out.spell.system.drain) ? { drainLevel: out.level }', from: 'asksLevel(out.spell.system.drain) ? { }' },
+  },
+  {
+    id: 'pierce-first-name-looks', suite: 'metamagic-extras',
+    was: 'See through masking opened on the first name in the scene, so a player rolled for somebody else (found live 2026-12-25)',
+    source: { file: 'scripts/SR3EMetamagic.js', to: '${opts(rows, me)}', from: '${opts(rows)}' },
+  },
+  {
+    id: 'gm-whisper-read-by-its-author', suite: 'gm-writes',
+    was: 'GM-only cards (a divination, the security sheaf\'s next step, Convergence) were created on the player\'s client, and Foundry shows a whisper to its author (found live 2026-12-25)',
+    source: { file: 'scripts/SR3EQuery.js', to: "return SR3EQuery.asGM('sr3e.gm.whisper', { content, speaker, style });", from: 'return ChatMessage.create({ ...data, whisper });' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

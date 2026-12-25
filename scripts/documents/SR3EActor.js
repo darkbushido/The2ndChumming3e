@@ -1656,8 +1656,7 @@ export class SR3EActor extends Actor {
     if (_rep.over) _notes.push(`Stocked IC need ${_rep.used} Mp; the host has ${_rep.total} Mp (MDF p.24).`);
     if (_rep.graded.length) _notes.push(`${_rep.graded.join(', ')}: Gray/Black IC need the Mainframe Support module (MDF p.24).`);
     const noteHtml = _notes.map(n => `<div style="font-size:11px;color:var(--sr-amber);margin:3px 0">⚠ ${n}</div>`).join('');
-    const gmUsers = game.users.filter(u => u.isGM).map(u => u.id);
-    await ChatMessage.create({
+    await game.sr3e.SR3EQuery.whisperGM({
       content: `
         <div class="sr-roll-card">
           <div class="sr-roll-header" style="color:var(--sr-red)">⚠ Security Sheaf — Level ${owCount}</div>
@@ -1678,7 +1677,6 @@ export class SR3EActor extends Actor {
           </div>
         </div>`,
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
-      whisper: gmUsers,
     });
   }
 
@@ -1717,10 +1715,8 @@ export class SR3EActor extends Actor {
   static async _postConvergenceCard(hostActor, attackerActorId) {
     const attacker = actorFrom(attackerActorId);
     const rating   = hostActor.system.systemRating ?? 6;
-    const gm       = game.users.filter(u => u.isGM).map(u => u.id);
 
-    await ChatMessage.create({
-      whisper: gm,
+    await game.sr3e.SR3EQuery.whisperGM({
       content: `
         <div class="sr-roll-card">
           <div class="sr-roll-header" style="color:var(--sr-red)">⚠ CONVERGENCE — ${hostActor.name}</div>

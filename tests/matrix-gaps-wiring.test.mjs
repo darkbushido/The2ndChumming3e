@@ -23,7 +23,7 @@ export async function run(t) {
   t.ok('the Convergence card takes its numbers from the pure rule, not from the attacker being "not VR-Hot"',
     actor.includes('attacker._postDefraggedDumpshock(rating') && !actor.includes('const isStun        = !isVRHot;'));
   t.ok('the Convergence options go to the GM only (whispered), the dumpshock card is the public offer',
-    /static async _postConvergenceCard[\s\S]*?whisper: gm/.test(actor));
+    /static async _postConvergenceCard[\s\S]*?SR3EQuery\.whisperGM\(\{/.test(actor));
   t.ok('the manual Dumpshock button uses the shared Defragged card', actor.includes('return this._postDefraggedDumpshock(result.power);'));
   t.ok('the Defragged card offers no roll to an immune user and always states the +2', actor.includes('ds.immune') && actor.includes('DumpShock.TN_PENALTY'));
   t.ok('the Defragged card keeps Willpower and no armour (maintainer rulings, TODO 201)',

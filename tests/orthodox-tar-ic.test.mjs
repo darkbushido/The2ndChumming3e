@@ -45,7 +45,7 @@ export async function run(t) {
   const flow = read('scripts/SR3ETarIC.js');
   t.ok('both programs\' explosions are waited for', flow.includes("rollOpposedPair('ortho-tar'"));
   t.ok('…and the Tar Pit Test\'s', /rollThen\(ic, ctx\.dice, ctx\.tn,[\s\S]{0,120}kind: 'tarPit'/.test(flow));
-  t.ok('the secret Sensor Test is whispered to the GM', /whisper: ChatMessage\.getWhisperRecipients\('GM'\)/.test(flow));
+  t.ok('the secret Sensor Test is whispered to the GM', /SR3EQuery\.whisperGM\(\{\s*content: `[^`]*Secret Sensor Test/.test(flow));
   const main = read('scripts/sr3e.js');
   t.ok('the GM alone rolls the Tar Pit Test and undeploys', (main.match(/'sr-tar-(pit|spent)-btn',\s*\(\) => game\.user\.isGM/g) ?? []).length === 2);
   t.ok('the decker\'s owner may mark the program', /'sr-tar-mark-btn',\s*pl => _mine\(pl\)/.test(main));

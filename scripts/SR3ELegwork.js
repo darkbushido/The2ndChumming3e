@@ -439,14 +439,13 @@ export class SR3ELegwork {
     const baseFee = ctx.mode !== MATRIX && s > 0 && ctx.cha != null && ctx.int != null ? Legwork.fee(ctx.cha, ctx.int, s).fee : null;
     lines.push(...SR3ELegwork.companionLines(ctx, s, baseFee));
 
-    const gm = game.users.filter(u => u.isGM).map(u => u.id);
-    await ChatMessage.create({
+    const post = ctx.private ? d => game.sr3e.SR3EQuery.whisperGM(d) : d => ChatMessage.create(d);
+    await post({
       speaker: { alias: ctx.mode === EAR ? ctx.contactName || 'GM' : ctx.runnerName },
       content: `<div class="sr-roll-card sr-legwork-card">
         <div class="sr-roll-header">🔎 ${head}</div>
         ${lines.join('\n')}
       </div>`,
-      ...(ctx.private ? { whisper: gm } : {}),
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
     });
   }

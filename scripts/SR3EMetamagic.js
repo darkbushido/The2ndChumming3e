@@ -258,14 +258,17 @@ export const SR3EMetamagic = {
 
   /* ── Masking · pp.76-77 ────────────────────────────────────────────── */
 
-  async openPierce() {
+  /** `observer` — whose sheet or Assensing card opened it — is the one picked first; without it the list's first name would roll. */
+  async openPierce(observer = null) {
     const rows = game.sr3e.sceneFirst(game.actors.filter(a => (a.type === 'character' || a.type === 'npc') && game.sr3e.isLiveActor(a)));
-    const opts = list => list.map(a => `<option value="${actorRef(a)}">${esc(a.name)} (grade ${grade(a)})</option>`).join('');
+    const me = observer ? actorRef(observer) : null;
+    if (me && !rows.some(a => actorRef(a) === me)) rows.unshift(observer);
+    const opts = (list, first = null) => list.map(a => `<option value="${actorRef(a)}" ${actorRef(a) === first ? 'selected' : ''}>${esc(a.name)} (grade ${grade(a)})</option>`).join('');
     let out = null;
     await foundry.applications.api.DialogV2.wait({
       window: { title: 'See through masking' },
       content: `
-        <label>Observer <select id="sr-m-viewer" style="width:100%">${opts(rows)}</select></label>
+        <label>Observer <select id="sr-m-viewer" style="width:100%">${opts(rows, me)}</select></label>
         <label>Masked target <select id="sr-m-target" style="width:100%">${opts(rows)}</select></label>
         <label style="display:flex;gap:6px;margin:4px 0"><input type="checkbox" id="sr-m-deliberate" style="width:13px;height:13px;appearance:auto;-webkit-appearance:checkbox"/>
           The target masks deliberately (2 × grade dice, Exclusive Simple Action)</label>
@@ -423,8 +426,8 @@ export const SR3EMetamagic = {
     });
     const successes = totals.filter(t => t >= tn).length;
     const allOnes = totals.every(t => t === 1);
-    await ChatMessage.create({
-      whisper: game.users.filter(u => u.isGM).map(u => u.id), speaker: { alias: 'Divining' },
+    await game.sr3e.SR3EQuery.whisperGM({
+      speaker: { alias: 'Divining' },
       content: `<div class="sr-roll-card"><div class="sr-roll-header">🔮 ${esc(actor.name)} divines (TN ${tn})</div>
         <div class="sr-roll-meta">${out.dice} dice: ${totals.join(', ')} — ${successes} success(es)</div>
         <div class="sr-staging-result">${Divining.result(successes, allOnes)}</div></div>`,
@@ -535,15 +538,19 @@ export const SR3EMetamagic = {
       content: `<div style="font-size:12px"><p style="margin:0 0 6px">The donor must be within reach, restrained, and sentient (or a spirit in a living body). You wound them with a melee weapon as part of casting — a Melee Combat Test at TN ${Sacrificing.MELEE_TN}; the donor resists without Combat Pool. Each box of <strong>Physical</strong> damage lowers the Force the Drain is worked out at; a killed donor, half their Essence more (MitS pp.133-134). The Sorcery and Spell Resistance Tests keep the real Force.</p>
         <label>Spell <select id="sr-sc-spell" style="width:100%">${spells.map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join('')}</select></label>
         ${input('sr-sc-force', 'Force it is cast at', 1, 'min="1"')}
+        <label id="sr-sc-level-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:3px 0"><span>Damage Level chosen (its Drain depends on it)</span>
+          <select id="sr-sc-level">${['L', 'M', 'S', 'D'].map(l => `<option value="${l}" ${l === 'M' ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         ${input('sr-sc-boxes', 'Boxes of Physical damage the donor took', 0, 'min="0"')}
         <label style="display:flex;gap:6px;margin:4px 0"><input type="checkbox" id="sr-sc-kill" style="appearance:auto;-webkit-appearance:checkbox"/> The donor died</label>
         ${input('sr-sc-ess', 'The donor\'s Essence (if killed)', 6, 'min="0" step="0.5"')}
         <label style="display:flex;gap:6px;margin:4px 0"><input type="checkbox" id="sr-sc-self" style="appearance:auto;-webkit-appearance:checkbox"/> I am my own donor (any level of Physical damage I choose)</label></div>`,
-      render: (_e, d) => { const el = d.element, sel = el.querySelector('#sr-sc-spell'), f = () => { el.querySelector('#sr-sc-force').value = actor.items.get(sel.value)?.system?.force || 1; }; sel.addEventListener('change', f); f(); },
+      render: (_e, d) => { const el = d.element, sel = el.querySelector('#sr-sc-spell'), f = () => { const sp = actor.items.get(sel.value)?.system; el.querySelector('#sr-sc-force').value = sp?.force || 1;
+        el.querySelector('#sr-sc-level-row').style.display = Sacrificing.asksLevel(sp?.drain) ? 'flex' : 'none'; }; sel.addEventListener('change', f); f(); },
       buttons: [
         { label: 'Work it out', action: 'go', default: true, callback: (_e, _b, d) => {
           const q = id => d.element.querySelector(id);
           out = { spell: actor.items.get(q('#sr-sc-spell').value), force: Math.max(1, num(d.element, '#sr-sc-force', 1)), boxes: num(d.element, '#sr-sc-boxes'),
+            level: q('#sr-sc-level').value,
             killed: q('#sr-sc-kill').checked, essence: parseFloat(q('#sr-sc-ess').value) || 0 };
         } },
         { label: 'Cancel', action: 'cancel' },
@@ -553,7 +560,8 @@ export const SR3EMetamagic = {
     if (!SR3EMetamagic.knows(actor, 'sacrificing')) ui.notifications.warn(`${actor.name} does not know Sacrificing (MitS p.133) — said, not refused.`);
     const eff = Sacrificing.effectiveForce(out.force, out);
     const magic = game.sr3e.SR3EActor.skillMagic(actor.system.attributes ?? {});
-    const payload = JSON.stringify({ actorId: actorRef(actor), drainStr: out.spell.system.drain ?? '', force: eff, sorceryRating: rating(skillNamed(actor, /sorcery/i)),
+    const payload = JSON.stringify({ actorId: actorRef(actor), drainStr: out.spell.system.drain ?? '', force: eff,
+      ...(Sacrificing.asksLevel(out.spell.system.drain) ? { drainLevel: out.level } : {}), sorceryRating: rating(skillNamed(actor, /sorcery/i)),
       spellName: `${out.spell.name} (sacrificing)`, spellCategory: out.spell.system.category ?? '', drainIsPhysical: eff > magic }).replace(/'/g, '&#39;');
     await card(actor.name, `🩸 ${esc(actor.name)} sacrifices for ${esc(out.spell.name)}`,
       `<div class="sr-staging-result">${out.boxes} box${out.boxes === 1 ? '' : 'es'}${out.killed ? ` and a death (−${Math.floor(out.essence / 2)}, half the donor's Essence ${out.essence})` : ''}: the Drain is worked out as if the spell were <strong>Force ${eff}</strong>, not ${out.force}${eff > magic ? ' — still above Magic, so Physical' : ''} (MitS p.133).</div>

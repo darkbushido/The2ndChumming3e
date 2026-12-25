@@ -22,6 +22,7 @@ export async function run(t) {
   globalThis.ChatMessage = { create: async m => { posted.push(m); return m; }, getSpeaker: () => ({}) };
   installGame();
   game.users = Object.assign([{ id: 'gm', isGM: true }, { id: 'p2', isGM: false }], { activeGM: { isSelf: true } });
+  game.sr3e = { ...game.sr3e, SR3EQuery: { whisperGM: d => ChatMessage.create({ ...d, whisper: ['gm'] }) } };
   const table = { name: 'Who is killing the ghouls?', results: { contents: [
     { range: [3, 30], name: '3+', description: 'THREE' },
     { range: [1, 1],  name: '1',  description: 'ONE' },

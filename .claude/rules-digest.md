@@ -7,7 +7,7 @@ PDFs: `C:\Users\lance\Documents\Github\Shadowrun 3rd Edition PDFs`. SR3 core: PD
 Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 - `adept-powers.md` f4f3c66584ff
-- `chat-cards.md` 780db0c02726
+- `chat-cards.md` f170ae64736c
 - `combat-resolution.md` 43244bc9d7ff
 - `data-model.md` 7155f88aabf4
 - `dice-and-defaulting.md` a75e4d4a2759
@@ -38,6 +38,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 ## chat-cards
 - **Open combat steps — the ⏳ Waiting-on panel · TODO 147** — *(no citation: not audited)* — scripts/data/open-steps.mjs, scripts/SR3EOpenSteps.js
 - **Two-corner cards — each side edits only its own half** — *(no citation: not audited)* — sr3e.js, scripts/data/npc-corner.mjs, tests/e2e/contested.spec.mjs
+- **Cards for the GM alone — SR3EQuery.whisperGM** — *(no citation: not audited)* — tests/gm-writes.test.mjs
 
 ## combat-resolution
 - **Damage staging** — SR3 p.113-114, SR3 p.113, SR3 p.122, SR3 p.174 — tests/damage-codes.test.mjs

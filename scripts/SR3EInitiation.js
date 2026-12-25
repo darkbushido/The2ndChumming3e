@@ -251,7 +251,7 @@ export const SR3EInitiation = {
     on('[data-sr-init="openGroups"]', () => SR3EMagicGroups.open());
     on('[data-sr-init="cleanse"]', () => game.sr3e.SR3EMetamagic.openCleanse(actor));
     on('[data-sr-init="divine"]', () => game.sr3e.SR3EMetamagic.openDivine(actor));
-    on('[data-sr-init="pierce"]', () => game.sr3e.SR3EMetamagic.openPierce());
+    on('[data-sr-init="pierce"]', () => game.sr3e.SR3EMetamagic.openPierce(actor));
     on('[data-sr-init="insectHive"]', () => game.sr3e.SR3EInsectHive.openHive(actor));
     on('[data-sr-init="insectPotencyRoll"]', () => game.sr3e.SR3EInsectHive.rollPotency(actor));
     on('[data-sr-init="insectMosquito"]', () => game.sr3e.SR3EInsectHive.openMosquito());

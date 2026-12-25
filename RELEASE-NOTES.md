@@ -85,6 +85,10 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Cards meant for the GM alone are now the GM's alone.** A divination, the security sheaf's next step, Convergence and a few others could be read by the player whose click or roll caused them.
+- **See through masking opens on the character who is looking**, not the first name in the scene.
+- **Sacrificing asks for a combat spell's Damage Level**, which its Drain depends on. It always worked from Serious.
+- **The GM's spell window says when shielding is already in the target number.**
 - **A Move button on a host run says when the pathway is blocked**, not only its tooltip.
 - **A small ally spirit's formula shows target number 2**, never 0 or 1.
 - **Sparky's Killjoy and Ripper's Nosebleed buttons open on that attack.** On a host run the dialog opened on the ordinary attack.

@@ -352,6 +352,8 @@ export const Sacrificing = {
   reduction({ boxes = 0, killed = false, essence = 0 } = {}) {
     return nat(boxes) + (killed ? Math.floor(Math.max(0, Number(essence) || 0) / 2) : 0);
   },
+  /** Does this Drain Code turn on the Damage Level chosen at the cast (a combat spell's "(DL+1)")? Then it must be asked. */
+  asksLevel: code => /DL|DAMAGE/i.test(String(code ?? '')),
   /** The Force the Drain is worked out at — never below 1; the Sorcery and Spell Resistance Tests keep the real Force. */
   effectiveForce(force, opts = {}) { return Math.max(1, nat(force) - Sacrificing.reduction(opts)); },
   /** Never learned by a self-initiate; a group that already knows it must teach it (p.133). */

@@ -6112,7 +6112,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         // other area spell affects only targets the caster can see, so their cover still counts.
         area:         isAoE && isElemental,
         baseTN:       tn,
-        baseNote:     (isAoE && areaNotes.length ? `${areaNotes.join(' ')} ` : '') + (!isElemental
+        baseNote:     (isAoE && areaNotes.length ? `${areaNotes.join(' ')} ` : '') + (primaryShield ? `shielding +${primaryShield} is already in it (MitS p.79); ` : '') + (!isElemental
           ? (isAoE
             ? 'area spell (p.182) — a target completely hidden from the caster is not affected at all; partial cover and visibility raise the TN. Wounds and sustaining are added at the roll.'
             : 'the caster must see the target; cover and visibility raise the TN (p.182). Wounds and sustaining are added at the roll.')

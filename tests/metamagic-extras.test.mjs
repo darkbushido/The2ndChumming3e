@@ -81,6 +81,7 @@ export async function run(t) {
   t.is('no killing, no extra', S.reduction({ boxes: 2, killed: false, essence: 6 }), 2);
   t.is('never below Force 1', S.effectiveForce(3, { boxes: 9 }), 1);
   t.is('the melee test is TN 2', S.MELEE_TN, 2);
+  t.eq('a combat spell\'s Drain needs its Damage Level, others do not', ['(DL+1)', '-1(Damage Level)', '+1(M)', '(F/2)S'].map(c => S.asksLevel(c)), [true, true, false, false]);
   t.ok('a self-initiate can never learn it', S.learnWarnings({ selfInitiate: true }).length === 1);
   t.ok('a group is needed', S.learnWarnings({ group: false }).length === 1);
   t.eq('a group that knows it is fine', S.learnWarnings({ group: true }), []);
@@ -121,6 +122,9 @@ export async function run(t) {
   t.ok('the sustain offer carries the cast\'s Centering', /castCentering: sc\.centeringDrain/.test(actor));
   t.ok('the barrier is an opposed pair', /rollOpposedPair\('quickbarrier'/.test(meta) && /quickbarrier:\s+\['SR3EMetamagic'/.test(actor));
   t.ok('Sacrificing resists Drain at the effective Force by a button', /sr-sacrifice-btn/.test(meta) && /sr-sacrifice-btn/.test(main) && /Sacrificing\.effectiveForce/.test(meta));
+  t.ok('…and at the Damage Level chosen', /asksLevel\(out\.spell\.system\.drain\) \? \{ drainLevel: out\.level \}/.test(meta));
+  t.ok('the GM\'s spell window says shielding is in the TN already', /primaryShield \? `shielding \+\$\{primaryShield\} is already in it/.test(readSource('scripts/documents/SR3EItem.js')));
+  t.ok('the masking window opens on the one who looks', /\$\{opts\(rows, me\)\}/.test(meta) && /openPierce\(actor\)/.test(init) && /openPierce\(actorFrom\(p\.actorId\)\)/.test(main));
   t.ok('Sacrificing in the learning window is warned about', /learnWarnings/.test(readSource('scripts/SR3EInitiationTests.js')));
   t.ok('the masking ward is a Magic Test follow-up', /maskingWard:\s+\['SR3EMetamagic'/.test(actor) && /MaskingWard\.tn\(out\.ward\)/.test(meta));
   t.ok('masking shows what the mask covers', /Masking\.coverage\(/.test(meta));

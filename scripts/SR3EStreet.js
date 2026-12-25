@@ -162,7 +162,7 @@ export class SR3EStreet {
   /** FOLLOW_UPS.streetNotice — the Perception Test before the legality roll. */
   static async noticed(ctx, res) {
     if (res?.successes > 0) return SR3EStreet._officerRoll(ctx);
-    return ChatMessage.create({ speaker: { alias: 'GM' }, whisper: gmIds(),
+    return game.sr3e.SR3EQuery.whisperGM({ speaker: { alias: 'GM' },
       content: card('👮 Officer check', `<div class="sr-staging-result">${esc(ctx.item)} goes unnoticed — no legality roll.</div>`) });
   }
 
@@ -178,8 +178,8 @@ export class SR3EStreet {
     }).join('') : '';
     const need = ctx.offence === 'transport' ? 'transport' : 'possess';
     const held = Permits.find(target?.system?.permits, ctx.item, need);
-    return ChatMessage.create({
-      speaker: { alias: 'GM' }, whisper: gmIds(),
+    return game.sr3e.SR3EQuery.whisperGM({
+      speaker: { alias: 'GM' },
       content: card(`👮 ${esc(target?.name ?? '')} — ${esc(ctx.item)}`, `
         <div class="sr-roll-meta">${res?.successes ?? 0} success(es) against TN ${ctx.tn} — <strong>${esc(out.text)}</strong></div>
         ${held ? `<div class="sr-roll-meta" style="color:var(--sr-green)">A permit to ${esc(held.type)} is on record.</div>` : ''}

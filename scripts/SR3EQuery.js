@@ -350,6 +350,19 @@ export class SR3EQuery {
     throw new SR3EGMUnavailable();
   }
 
+  /**
+   * A chat card for the GMs' eyes only. ⚠ Foundry shows a whisper to its AUTHOR as well as to those it names, so a "GM only" card
+   * created on a player's client is read by that player. The GM's client creates it instead; with no GM on, it is posted blind.
+   * @param {{ content: string, speaker?: object, style?: number }} data
+   */
+  static async whisperGM(data) {
+    const whisper = game.users.filter(u => u.isGM).map(u => u.id);
+    if (game.user.isGM) return ChatMessage.create({ ...data, whisper });
+    if (!game.users.activeGM) return ChatMessage.create({ ...data, whisper, blind: true });
+    const { content, speaker, style } = data;
+    return SR3EQuery.asGM('sr3e.gm.whisper', { content, speaker, style });
+  }
+
   /* ---------------------------------------------------------------- */
   /*  Handler registration                                              */
   /* ---------------------------------------------------------------- */
@@ -976,6 +989,13 @@ export class SR3EQuery {
       SR3EQuery.assertActiveGM();
       const { SR3EDetection } = await import('./SR3EDetection.js');
       return SR3EDetection.gmCast(ctx);
+    });
+
+    /** A card only the GMs may read (`whisperGM`): written here so the player whose click caused it is not its author. */
+    CONFIG.queries['sr3e.gm.whisper'] = async ({ rid, content, speaker, style }) => SR3EQuery.once(rid, async () => {
+      SR3EQuery.assertActiveGM();
+      await SR3EQuery.whisperGM({ content, ...(speaker ? { speaker } : {}), ...(style != null ? { style } : {}) });
+      return { ok: true };
     });
 
     /** Close a decision dialog whose answer is no longer wanted. */

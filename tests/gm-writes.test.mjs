@@ -171,6 +171,21 @@ export async function run(t) {
   t.eq('who may ask: a GM, an owner, nobody else', [G.allowed({ id: 'gm', isGM: true }, null, owns), G.allowed({ id: 'pat' }, mage, owns), G.allowed({ id: 'watcher' }, mage, owns), G.allowed({ id: 'pat' }, null, owns), G.allowed(null, mage, owns)],
     [true, true, false, false, false]);
 
+  /* ── Cards only the GM may read (found live 2026-12-25) ─────────────────────────────────── */
+
+  /* Foundry shows a whisper to its author too, so a GM-only card made on a player's client is read by that player. */
+  const query = readSource('scripts/SR3EQuery.js');
+  t.ok('whisperGM: a player\'s client asks the GM\'s to post it', /return SR3EQuery\.asGM\('sr3e\.gm\.whisper', \{ content, speaker, style \}\);/.test(query));
+  t.ok('…blind when no GM is on', /blind: true/.test(query));
+  // Files that still whisper by hand: each does it on a GM's client alone, or to the owners as well.
+  const byHand = { 'SR3EQuery.js': 2, 'sr3e.js': 2, 'SR3EConcealment.js': 1, 'SR3EDetection.js': 1, 'SR3EHostRun.js': 1, 'SR3ENpcReset.js': 1, 'SR3EStreet.js': 1, 'documents/SR3EWard.js': 1 };
+  const found = {};
+  for (const f of fs.readdirSync(new URL('../scripts/', import.meta.url), { recursive: true }).map(x => String(x).replaceAll('\\', '/')).filter(x => x.endsWith('.js'))) {
+    const n = (read(f).match(/users\.filter\(u => u\.isGM\)\.map|getWhisperRecipients\('GM'\)|users\.filter\(u => u\.isGM \|\| payer/g) ?? []).length;
+    if (n) found[f] = n;
+  }
+  t.eq('no new GM-only whisper by hand — use SR3EQuery.whisperGM', Object.fromEntries(Object.entries(found).sort()), Object.fromEntries(Object.entries(byHand).sort()));
+
   /* ── Results written on someone else's actor (found 2026-12-23) ──────────────────────────── */
 
   /* A player's roll that lowers an enemy spirit's Force, or marks a host, runs on the player's client. */

@@ -272,8 +272,7 @@ export class SR3EOrthoCyber {
     const next = CC.addBoxes(ic.system.orthodoxMatrixCM?.value ?? 0, pl.boxes);
     await setActor(ic, { 'system.orthodoxMatrixCM.value': next.value });
     if (next.newlyCrashed) {
-      await ChatMessage.create({
-        whisper: ChatMessage.getWhisperRecipients('GM').map(u => u.id),
+      await game.sr3e.SR3EQuery.whisperGM({
         content: `<div class="sr-roll-card"><div class="sr-roll-header" style="color:var(--sr-red)">💥 ${esc(ic.name)} crashes</div>
           <div class="sr-roll-meta">Matrix CM full. Crashed IC raises the decker's security tally unless suppressed (SR3 p.212, p.226) — the GM adds it
           and undeploys the program.</div></div>`,
