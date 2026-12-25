@@ -95,6 +95,21 @@ test.describe('healing spells and the gun in the other hand', () => {
       const card = page.locator(`${CHAT_LOG} .message`, { hasText: /Conjure .*Fire Elemental/ }).last();
       await expect.poll(async () => { if (await card.count()) return true; const d = page.locator('.application.dialog, dialog[open]').last(); if (await d.count()) await ok(d).catch(() => {}); return false; }, { timeout: 30_000 }).toBe(true);
       const conj = flat(await card.innerText()); console.log('CONJURE', conj.slice(0, 240)); expect(conj).toMatch(/Aptitude −1/);
+
+      // …and on a banishing.
+      await closeDialogs(page, gm); await clearChatAll(gm);
+      const [combatId, spirit] = await gm.evaluate(async n => { const sc = game.scenes.active, c = await Combat.create({ scene: sc.id, active: true }), t = sc.tokens.find(x => x.actor?.name === n);
+        await c.createEmbeddedDocuments('Combatant', [{ actorId: t.actorId, tokenId: t.id, sceneId: sc.id, initiative: 20 }]); await c.startCombat();
+        const s = await game.sr3e.SR3EQuery.asGM('sr3e.spirit.summon', { conjurerRef: null, spiritTypeKey: 'earth_elemental', force: 4, services: 1, flesh: null, insectSkill: '', combatId: c.id }); return [c.id, s.id]; }, MAGE);
+      created.push(spirit);
+      try {
+        await page.waitForFunction(({ c, s }) => game.combat?.id === c && game.combat.combatants.some(x => x.actorId === s), { c: combatId, s: spirit });
+        await fireAndForget(page, `await game.actors.getName('${MAGE}').rollBanish();`);
+        const d = box(page, /Banish /i); await d.waitFor(); await d.getByRole('button', { name: /roll banish/i }).evaluate(e => e.click());
+        const out = page.locator(`${CHAT_LOG} .message`, { hasText: /Banish .*dice vs TN/s }).last();
+        await out.waitFor(); const said = flat(await out.innerText()); console.log('BANISH', said.slice(0, 240));
+        expect(said).toMatch(/Aptitude −1/); expect(said, 'Force 4, less 1').toMatch(/dice vs TN 3/);
+      } finally { await gm.evaluate(id => game.combats.get(id)?.delete(), combatId); }
     } finally { await page.evaluate(() => { if (window.__random) Math.random = window.__random; delete window.__random; }).catch(() => {}); }
   });
 });

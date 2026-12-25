@@ -1154,7 +1154,7 @@ Keep (the focus-held spell is not tested); 🔒 on a cast card added a third (+4
 card pre-filled **TN 7** (3 + 4, said on the card); dropping all cleared the status.
 - [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; its own Drain in `magic.spec.mjs`)* Cast a Sustained spell (Armor) for real → the result card offers **🔒 Sustain**; an Instant one (Manabolt) does not; the Resist Drain that follows is NOT raised by the spell just sustained.
 - [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`)* Player-seat: a player sees 🔒 and 🎲 Keep enabled for their own caster, disabled on someone else's.
-- [ ] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; the melee window; the dodge by its rule only, the soak card not yet)* Sustaining one spell: the melee GM window shows *"… sustaining +2"*, a dodge prompt's TN includes it, and a **soak card's TN does not** change.
+- [x] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`, the melee window; 2026-12-25, `tests/e2e/burst-soak.spec.mjs`, the dodge prompt and the soak card)* Sustaining one spell: the melee GM window shows *"… sustaining +2"*, a dodge prompt's TN includes it, and a **soak card's TN does not** change.
 - [x] *(live 2026-12-24, `tests/e2e/spells-in-fights.spec.mjs`; the card shows Force with a 🔒 note, the roll adds the +2)* A target sustaining one spell resists a combat spell → the resist card's TN is Force **+2** (the maintainer's ruling, 2026-09-14).
 - [ ] A decker sustaining one spell: cybercombat corner +2 whether attacking or defending; a rigger's MIJI corner and EW tests +2.
 - [x] *(live 2026-12-24, `tests/e2e/spell-targets.spec.mjs`; the notification, not the Magic tab's amber line)* Sustain more than the Sorcery rating → an amber warning on the Magic tab and a notification; nothing is refused.
@@ -2644,7 +2644,7 @@ MAIN checkout, so merge first or point it at the branch), then F5. A combat with
         becomes the active combatant, the card posts, and the initiative number is unchanged.
   - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* The other two still act in pass 1, and the adept does not act again in that pass.
   - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* ⚡ is disabled for the rest of the round, and enabled again next round.
-  - [ ] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`; the question; not Pain Resistance)* With damage enough for an injury modifier (a Light wound), ⚡ asks for confirmation. With Pain
+  - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`)* With damage enough for an injury modifier (a Light wound), ⚡ asks for confirmation. With Pain
         Resistance cancelling it, it does not.
   - [x] *(live 2026-12-25, `tests/e2e/adept-play.spec.mjs`; Player2 does not see it on an adept that is not theirs)* Player3 cannot see the ⚡ on Player2's adept.
 - [ ] **Melee multiple targets (TODO 38 / 56.2):** in combat, punch token A, then attack B in the same
@@ -5599,7 +5599,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-24, same play)* Antidote: the picker has only L, M, S and D (the poison's Damage Level), and the Drain card uses it (SR3 p.193).
 - [x] *(live 2026-12-24, same play)* Aptitude in Sorcery: the cast card says "Aptitude −1" and the target number is one lower (SRComp p.18).
 - [x] *(live 2026-12-25, `tests/e2e/healing-drain.spec.mjs`)* The same Edge in Conjuring on a summoning; Incompetence in Sorcery on a cast (+1).
-- [ ] Aptitude in Conjuring on a banishing.
+- [x] *(live 2026-12-25, `tests/e2e/healing-drain.spec.mjs`)* Aptitude in Conjuring on a banishing.
 - [x] *(live 2026-12-24, same play)* Two pistols in hand, the other one empty: the Fire Mode window has no *Fire both*. Load it: *Fire both* is back.
 - [x] *(live 2026-12-25, same play)* Treat on a Light wound: the card says it is permanent after 2 Combat Turns (half of 5, rounded down, SR3 p.194). A spell with "+1(M)" Drain, such as Nutrition: 10.
 

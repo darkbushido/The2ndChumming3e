@@ -119,5 +119,16 @@ test.describe('an adept in play', () => {
     expect((await look(page)).acts, 'nothing until answered').toBe(before);
     await ask.getByRole('button', { name: /yes/i }).click();
     await expect.poll(async () => (await look(page)).acts, { timeout: 15_000 }).toBe(ADEPT);
+
+    // Pain Resistance [1] cancels a Light wound: no question (SR3 p.170).
+    await gm.evaluate(async ({ id, n }) => { const c = game.combats.get(id), a = game.actors.getName(n), was = c.round; await a.createEmbeddedDocuments('Item', [{ name: 'Pain Resistance', type: 'adeptpower', system: { powerCost: 0.5, hasLevels: true, level: 1 } }]);
+      for (let i = 0; i < 12 && c.round === was; i++) await c.nextTurn();
+      for (const [k, v] of [[n, 15], ['__TEST Fast', 20], ['__TEST Faster', 25]]) await c.setInitiative(c.combatants.find(x => x.name === k).id, v);
+      await c.rebuildQueue?.({ resetIndex: true }); }, { id: combatId, n: ADEPT });
+    await expect.poll(async () => { const l = await look(page); return [l.bolts[0], l.acts]; }, { timeout: 15_000 }).toEqual(['on', FASTER]);
+    expect(await page.evaluate(n => { const s = game.actors.getName(n).system; return [s.wounds.physical.value, s.woundMod || 0]; }, ADEPT)).toEqual([1, 0]);
+    await press();
+    await expect.poll(async () => (await look(page)).acts, { timeout: 15_000 }).toBe(ADEPT);
+    expect(await ask.count(), 'not asked').toBe(0);
   });
 });
