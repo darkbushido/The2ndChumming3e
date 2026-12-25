@@ -41,6 +41,10 @@ export async function run(t) {
   t.ok('an unmarked node warns, citing Access Node p.16', /Access Node, MDF p\.16/.test(moves.find(m => m.id === 'san').warn.join()));
   t.ok('a blocked pathway is listed with a warning, not dropped', moves.find(m => m.id === 'cpu').warn.some(w => /blocked/.test(w)));
 
+  const said = role => (role === 'ic' ? HostRun.icActions({ moves: HostRun.adjacent(nodes, pathways, 'spu') }) : HostRun.deckerActions({ loggedOn: true, node: nodes[0], moves })).filter(a => /blocked/.test(a.label)).map(a => a.key);
+  t.eq('a decker\'s blocked Move says so on the button', said('decker'), ['move:cpu']);
+  t.eq('and an IC\'s', said('ic'), ['move:cpu']);
+
   // Logon / Terminate Session — MDF p.15, p.17.
   t.eq('Logon is Computer vs System Rating', HostRun.logOnTest(7), { kind: 'skill', key: 'computer', tn: 7, label: 'Logon to System', page: 'MDF p.17' });
   t.eq('Terminate Session is Computer vs 4', HostRun.logOffTest(false).tn, 4);

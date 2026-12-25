@@ -86,6 +86,9 @@ export const HostRun = {
     });
   },
 
+  /** The Move button's words: a blocked pathway says so on the button, not only in its tooltip. */
+  moveLabel: (name, blocked) => `➜ Move to ${name}${blocked ? ' ⚠ blocked' : ''}`,
+
   /** The Terminate Session test for a decker: Link-Locked → Willpower vs 10, else Computer vs 4 (MDF p.17). */
   logOffTest(linkLocked) {
     return linkLocked
@@ -122,7 +125,7 @@ export const HostRun = {
     }
     out.push({ key: 'hack', label: '⌨ Hacking action', hint: 'Hacking vs System Rating; Threshold, else Overwatch +1' });
     out.push({ key: 'cybercombat', label: '⚔ Cybercombat', hint: 'Attack an icon (MDF p.26)' });
-    for (const m of moves) out.push({ key: `move:${m.id}`, label: `➜ Move to ${m.name}`, hint: m.warn.length ? `⚠ ${m.warn.join('; ')}` : 'no test (maintainer ruling)' });
+    for (const m of moves) out.push({ key: `move:${m.id}`, label: HostRun.moveLabel(m.name, m.warn.some(w => /blocked/.test(w))), hint: m.warn.length ? `⚠ ${m.warn.join('; ')}` : 'no test (maintainer ruling)' });
     out.push({ key: 'logoff', label: `⏏ ${LOGOFF.label}`, hint: `Computer vs 4; Willpower vs 10 if Link-Locked (${LOGOFF.page})` });
     return out;
   },
@@ -135,7 +138,7 @@ export const HostRun = {
     const out = [{ key: 'attack', label: '⚔ Attack', hint: 'cybercombat (MDF p.26)' }];
     if (book?.bio) out.push({ key: 'attack-bio', label: `⚔ Attack: ${bioName || book.bio.name}`, hint: 'Biofeedback (MDF p.26)' });
     for (const [i, [name, how]] of (book?.abilities ?? []).entries()) out.push({ key: `ability:${i}`, label: `✦ ${name}`, hint: how });
-    for (const m of moves) out.push({ key: `move:${m.id}`, label: `➜ Move to ${m.name}`, hint: m.blocked ? '⚠ the pathway is blocked' : '' });
+    for (const m of moves) out.push({ key: `move:${m.id}`, label: HostRun.moveLabel(m.name, m.blocked), hint: m.blocked ? '⚠ the pathway is blocked' : '' });
     return out;
   },
 

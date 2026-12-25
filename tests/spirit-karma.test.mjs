@@ -42,6 +42,8 @@ export async function run(t) {
   t.is('Body 4 → 6 is 4 + 5', AllyKarma.attributeCost(4, 6), 9);
   t.is('a skill 3 → 4 costs its current rating', AllyKarma.skillRaiseCost(3, 4), 3);
   t.is('initial skills: 1 per active, ½ per knowledge', AllyKarma.initialSkillCost({ active: 3, knowledge: 3 }), 4.5);
+  t.is('a tiny ally\'s formula is still TN 2', AllyKarma.design({ force: 2 }).formulaTN, 2);
+  t.is('a Force 1 ally\'s ritual is TN 2', AllyKarma.summoningRitual({ force: 1 }).tn, 2);
   t.is('extra spells cost their Force', AllyKarma.spellsCost([4, 3]), 7);
   t.is('Karma Pool is capped at twice the Force', AllyKarma.poolCap(4), 8);
   t.is('Karma Pool beyond the first point is paid out of the summoner\'s Karma Pool', AllyKarma.poolPointsPaid(3), 2);

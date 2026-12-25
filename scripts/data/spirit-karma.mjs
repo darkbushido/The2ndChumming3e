@@ -129,10 +129,13 @@ export const AllyKarma = {
     if (nat(karmaPool) > AllyKarma.poolCap(f)) warnings.push(`Karma Pool ${nat(karmaPool)} is over twice the Force (${AllyKarma.poolCap(f)}).`);
     const complexity = AllyKarma.complexity(karma);
     return {
-      karma, lines, complexity, formulaTN: complexity, baseDays: 2 * complexity,
+      karma, lines, complexity, formulaTN: AllyKarma.testTN(complexity), baseDays: 2 * complexity,
       poolPoints: AllyKarma.poolPointsPaid(karmaPool), magicPoint: 1, warnings,
     };
   },
+
+  /** No Success Test has a target number under 2 (SR3 p.38): a small ally's complexity can be 0 or 1. */
+  testTN: n => Math.max(2, nat(n)),
 
   /**
    * The ally formula (MitS p.111): a Conjuring Test against the complexity; the base time is twice the complexity in days,
@@ -151,7 +154,7 @@ export const AllyKarma = {
     const f = Math.max(1, nat(force)), s = nat(successes);
     const days = s > 0 ? Math.ceil(f / s) : f;
     return {
-      days, fails: s === 0, materialsNuyen: f * 1000, tn: f,
+      days, fails: s === 0, materialsNuyen: f * 1000, tn: AllyKarma.testTN(f),
       // "(Force + cumulative days)L Stun damage using Willpower", every day, cumulative.
       drainCodes: Array.from({ length: days }, (_, i) => f + i + 1),
     };
@@ -173,7 +176,7 @@ export const AllyKarma = {
     const karma = AllyKarma.forceCost(f, to) + attr + skl + nat(forms) + (senseLink ? AllyKarma.SENSE_LINK : 0) + AllyKarma.spellsCost(spells);
     return {
       karma, points, poolPoints: nat(poolAdded),
-      tn: to > f ? to : f + points,
+      tn: AllyKarma.testTN(to > f ? to : f + points),
       days: to,   // "All the requirements and ratings used for the ritual of summoning apply" — Force days, divided by successes
       materialsNuyen: to * 1000,
     };

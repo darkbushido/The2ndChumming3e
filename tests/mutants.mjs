@@ -12171,5 +12171,15 @@ MUTANTS.push(
     was: 'Drone Comprehension read the Pilot Rating off this.actor in a static function: 0, so one die for any drone (found 2026-12-25)',
     source: { file: 'scripts/sheets/SR3EVehicleSheet.js', to: "vehicleStat(vehicle, 'pilot');", from: "vehicleStat(this.actor, 'pilot');" },
   },
+  {
+    id: 'host-run-blocked-move-unsaid', suite: 'host-run', ...HOSTRUN, method: 'moveLabel',
+    was: 'a blocked pathway showed only in the Move button\'s tooltip (found live 2026-12-25)',
+    impl: name => `➜ Move to ${name}`,
+  },
+  {
+    id: 'ally-formula-under-two', suite: 'spirit-karma', ...SPIRITK('AllyKarma'), method: 'testTN',
+    was: 'a Force 2 ally\'s formula was printed as TN 1; no target number is under 2 (found live 2026-12-25)',
+    impl: n => Math.max(0, Math.trunc(Number(n) || 0)),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
