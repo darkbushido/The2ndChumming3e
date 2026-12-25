@@ -12241,5 +12241,15 @@ MUTANTS.push(
     was: 'Giving up on the second Linking Test "counts as failing twice" but offered only the Linking Drain, not the spell\'s (found live 2026-12-25, MitS p.71)',
     source: { file: 'scripts/SR3EAnchoring.js', to: '_linkFailed(actor, { ...ctx, attempt: 2 }, { destroyed: false });', from: '_linkFailed(actor, ctx, { destroyed: false });' },
   },
+  {
+    id: 'quicken-second-drain-always-stun', suite: 'ritual-sorcery',
+    was: 'The second Drain after quickening was always Stun, even for a spell above the caster\'s Magic (found 2026-12-25, MitS p.77)',
+    source: { file: 'scripts/SR3EMetamagic.js', to: 'drainIsPhysical: game.sr3e.SR3EActor.drainIsPhysical(e.force, actor.system.attributes,', from: 'drainIsPhysical: !!(false,' },
+  },
+  {
+    id: 'ritual-quicken-cancel-kills-the-button', suite: 'ritual-sorcery',
+    was: 'Closing the Quickening window left the ritual card\'s button dead (found 2026-12-25)',
+    source: { file: 'scripts/SR3ERitual.js', to: 'return game.sr3e.SR3EMetamagic.openQuicken(leader, entry.id);', from: 'await game.sr3e.SR3EMetamagic.openQuicken(leader, entry.id);' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

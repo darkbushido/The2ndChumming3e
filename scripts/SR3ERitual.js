@@ -355,7 +355,7 @@ export const SR3ERitual = {
     const entry = (leader.system.sustainedSpells ?? []).find(e => e.id === pl.entryId) ?? (leader.system.sustainedSpells ?? []).find(e => e.spellItemId === pl.ctx.spell.id);
     if (!entry) { ui.notifications.warn('Sustain or hold the ritual spell first — only a sustained spell can be quickened (MitS p.77).'); return false; }
     if (!game.sr3e.SR3EMetamagic.knows(leader, 'quickening')) ui.notifications.warn(`${leader.name} has no Quickening metamagic on the sheet — the GM's call (MitS p.36).`);
-    await game.sr3e.SR3EMetamagic.openQuicken(leader, entry.id);
+    return game.sr3e.SR3EMetamagic.openQuicken(leader, entry.id);
   },
 
   /** 👁 The target's, or an astral observer's, Perception Test against the sending (MitS p.37). Rolled by whoever is picked; the card only says what a success means. */

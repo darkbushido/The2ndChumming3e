@@ -15,9 +15,10 @@ const forceFaces = (page, faces, rest = 1) => page.evaluate(({ f, rest }) => { w
   Math.random = function () { return window.__faces?.length && (new Error().stack ?? '').includes('_rollWave') ? (window.__faces.shift() - 1) / 6 + 0.01 : window.__random.call(Math); }; } }, { f: faces, rest });
 
 test.describe('ritual sorcery', () => {
-  test.describe.configure({ timeout: 420_000 });
+  test.describe.configure({ timeout: 260_000 });
   let created = [], combat = null, gmWas = null;
-  test.beforeEach(async ({ janitor, player2 }) => {
+  test.beforeEach(async ({ janitor, player2, player3 }) => {
+    player3.page.setDefaultTimeout(20_000);
     for (const p of [janitor.page, player2.page]) p.setDefaultTimeout(20_000);
     await closeDialogs(player2.page, janitor.page); await clearChatAll(janitor.page); await sweepTestActors(janitor.page); created = []; combat = null;
     gmWas = await janitor.page.evaluate(async s => { const w = game.settings.get(s, 'gmApprovesTN'); await game.settings.set(s, 'gmApprovesTN', 'off'); return w; }, SYSTEM);
@@ -84,5 +85,58 @@ test.describe('ritual sorcery', () => {
     await clearChatAll(gm); w = await open(page, ids.lead, 'Mask', [MATE]); await go(w); await card(page, /The ritual begins/); await step(page, /Linking Test/, 6, [6, 6, 6, 6, 6, 6, 6, 6]); await card(page, /Linking Test: \d success/).catch(async e => { console.log('CHAT', await chat(page)); throw e; }); await tap(player3.page, /Rite Mate withdraws/); c = await card(page, /Rite Mate withdraws/); console.log('EMPTY', c); expect(c).toMatch(/The pool is empty — the spell aborts/); expect((await drains(page)).length, 'the mate and the leader').toBe(2);
 
     for (const [re, said] of [[/The leader falls/, /lost consciousness or died/], [/The spotter is killed/, /killed or driven away/], [/outlasts the spotter/, /longer than the spotter could project/]]) { await clearChatAll(gm); w = await open(page, ids.lead, 'Mask'); await go(w); await card(page, /The ritual begins/); await tap(page, re); c = await card(page, /The ritual aborts/); console.log('BROKEN', c); expect(c).toMatch(said); expect(await drains(page)).toHaveLength(3); }
+  });
+
+  test('a lodge of another totem, Spell Pool, a focus, Centering, who notices, Spell Defense, Physical Drain and quickening (MitS pp.34-38, 73, 77)', async ({ janitor, player2, player3 }) => {
+    const gm = janitor.page, page = player2.page, p3 = player3.page; const ids = await team(gm);
+    await gm.evaluate(async ([l, m, p]) => { const L = game.actors.get(l), M = game.actors.get(m); const known = [{ key: 'centering', via: 'grade' }, { key: 'quickening', via: 'grade' }];
+      await L.update({ 'system.magicTradition': 'Shamanic', 'system.magicTotem': 'Wolf', 'system.initiateGrade': 1, 'system.metamagic': known }); await M.update({ 'system.magicTradition': 'Shamanic', 'system.initiateGrade': 1, 'system.metamagic': known, 'system.attributes.magic.base': 3 });
+      await L.createEmbeddedDocuments('Item', [{ name: 'Centering', type: 'skill', system: { rating: 4, linkedAttribute: 'willpower' } }, { name: 'Shamanic Lodge (Bear)', type: 'gear', system: { rating: 4 } }, { name: 'Power Focus', type: 'gear', system: { rating: 2, focusKind: 'power', focusActive: true }, flags: { The2ndChumming3e: { bonded: true } } }]);
+      await M.createEmbeddedDocuments('Item', [{ name: 'Centering', type: 'skill', system: { rating: 4, linkedAttribute: 'willpower' } }]); await game.actors.get(p).update({ 'system.spellDefensePool': 3 }); }, [ids.lead, ids.mate, ids.pal]); await page.waitForFunction(i => game.actors.get(i).items.some(x => /^Power Focus/.test(x.name)), ids.lead);
+    let w = await open(page, ids.lead, 'Mask'); await go(w); let c = await card(page, /The ritual begins/); console.log('LODGE', c); expect(c).toMatch(/The lodge is Bear's; the leader follows Wolf/);
+
+    // The Linking Test takes the leader's own Spell Pool too, and no success ends it for everyone.
+    const pool = () => gm.evaluate(i => game.actors.get(i).system.spellPoolSpent ?? 0, ids.lead); await tap(page, /Linking Test/); w = titled(page, /Linking Test — /); await w.waitFor(); await w.locator('#rt-pool').fill('1'); await w.locator('#rt-spell').fill('2'); await forceFaces(page, [2, 2, 1]); await go(w); c = await card(page, /Linking Test failed/); console.log('NOLINK', c); expect(c).toMatch(/the spell aborts/); expect(await drains(page)).toHaveLength(3); await expect.poll(pool).toBe(2);
+
+    await clearChatAll(gm); w = await open(page, ids.lead, 'Mask'); await change(w, '#rs-seen', true); await go(w); await card(page, /The ritual begins/); await step(page, /Sending Test/, 2, [6, 5, 6, 6]); c = await card(page, /Sending Test: \d success/); const hours = +c.match(/takes (\d+) hours?/)[1];
+    const notice = async (re, title, who, awake, faces, tn) => { await tap(gm, re); const n = titled(gm, title); await n.waitFor(); await change(n, '#rn-who', await n.locator('#rn-who option', { hasText: who }).first().getAttribute('value')); if (awake) await change(n, '#rn-awake', true); await gm.evaluate(() => { const A = game.sr3e.SR3EActor; window.__then = []; if (!A.__thenSpied) { A.__thenSpied = true; const was = A.rollThen; A.rollThen = function (a, d, t, ...r) { window.__then.push([d, t]); return was.call(this, a, d, t, ...r); }; } }); await forceFaces(gm, faces, 6); await go(n); await expect.poll(() => gm.evaluate(() => window.__then[0])).toEqual([5, tn]);
+      for (let i = 0; i < 6 && !(await gm.locator(`${CHAT_LOG} .message`, { hasText: /notices:/ }).count()); i++) { const b = gm.locator(`${CHAT_LOG} button`, { hasText: '💥' }).last(); if (await b.count() && await b.isEnabled()) await press(b); await gm.waitForTimeout(700); } const r = await card(gm, /notices:/); console.log('NOTICED', r); return r; };
+    expect(await notice(/The target's Perception Test/, /The target notices/, GOON, false, [6, 1, 1, 1, 1], 10)).toMatch(/creepy feeling/); await gm.evaluate(async () => { const m = game.messages.contents.filter(x => /notices:/.test(x.content)); await ChatMessage.deleteDocuments(m.map(x => x.id)); });
+    expect(await notice(/An astral observer's/, /An astral observer/, PAL, false, [6, 6, 1, 1, 1], Math.max(2, 10 - 4 + hours))).toMatch(/mana building up/);
+
+    // Sorcery: table modifier, the focus once, then Centering. Four Centering successes are worth two.
+    const last = () => page.evaluate(() => window.__then.splice(0)); await page.evaluate(() => { const A = game.sr3e.SR3EActor; window.__then = []; if (!A.__thenSpied) { A.__thenSpied = true; const was = A.rollThen; A.rollThen = function (a, d, t, o, ...r) { window.__then.push([d, t, o?.label ?? '']); return was.call(this, a, d, t, o, ...r); }; } });
+    await tap(page, /Sorcery Test/); w = titled(page, /Sorcery Test — /); await w.waitFor(); await w.locator('#rt-pool').fill('3'); await w.locator('#rt-tnmod').fill('-1'); await w.locator('#rt-dicemod').fill('2'); await go(w); w = titled(page, /Focus dice — /); await w.waitFor(); await w.locator('.sr-focus-dice').first().fill('2'); await go(w); w = titled(page, /— Centering/); await w.waitFor(); console.log('CENTER', flat(await w.innerText())); await forceFaces(page, [5, 5, 5, 5, 5, 5, 1, 1, 1, 1, 1]); await go(w);
+    c = await card(page, /Centering successes/); console.log('CENTERED', c); expect(c).toMatch(/4 Centering successes → \+2 on the Sorcery Test/); c = await card(page, /Sorcery Test: \d+ success/); const rolls = await last(); console.log('SORC', c.slice(0, 200), JSON.stringify(rolls)); expect(c).toMatch(/Sorcery Test: 4 successes/); expect(rolls[1][0], '3 pool, 2 table, 2 focus').toBe(7); expect(rolls[1][2]).toMatch(/table modifier TN -1 \/ dice \+2/); expect(await gm.evaluate(i => game.actors.get(i).items.find(x => /^Power Focus/.test(x.name)).system.focusSpent, ids.lead)).toBe(2);
+
+    // The ally's Spell Defense comes first, and the ritual's Drain is the only Drain.
+    await tap(page, /Spell Resistance and Effect/); const r = titled(page, /^Spell Resistance — /); await r.waitFor(); await r.locator('label', { hasText: GOON }).locator('.rr-t').first().check(); await go(r); c = await card(gm, /Spell Defense/); console.log('DEFENSE', c); expect(await gm.locator(`${CHAT_LOG} .sr-spell-soak-btn`).count()).toBe(0); expect(await page.locator(`${CHAT_LOG} .message`).last().locator('.sr-drain-btn').count()).toBe(0);
+
+    // A member whose Magic is under the Force takes Physical Drain, and may center for it.
+    await tap(p3, /Rite Mate: Resist Drain/); w = titled(p3, /— Centering/); await w.waitFor(); expect(flat(await w.innerText())).toMatch(/Drain/i); await forceFaces(p3, [5, 5, 1, 1]); await go(w); await expect(p3.locator(`${CHAT_LOG} .sr-drain-pool`).last()).toBeAttached(); c = await card(p3, /Rite Mate — Resist Drain/); console.log('PHYSICAL', c); expect(c).toMatch(/M Physical/); expect(c).toMatch(/[Cc]enter/);
+
+    // Held, then quickened: the window belongs to the leader, and closing it leaves the button alive.
+    await tap(page, /Hold the spell/); w = titled(page, /Hold the ritual spell/); await w.waitFor(); await w.locator('#rh-n').fill('1'); await go(w); await card(page, /is held for/); await tap(page, /Quicken it/); w = titled(page, /Quicken Mask/); await w.waitFor(); await go(w, 'cancel'); await expect(w).toBeHidden(); await expect.poll(() => rite(page, /Quicken it/).last().isDisabled(), { message: 'cancelled, so it can be pressed again' }).toBe(false);
+    await tap(page, /Quicken it/); w = titled(page, /Quicken Mask/); await w.waitFor(); const paid = +(await w.locator('#sr-q-karma').inputValue()); await forceFaces(page, [5, 5, 5, 5, 5, 5]); await go(w); await button(page, '.sr-quicken-pay-btn'); await expect.poll(() => gm.evaluate(i => { const s = game.actors.get(i).system; return [s.karma, s.sustainedSpells[0]?.quickened]; }, ids.lead)).toEqual([20 - paid, paid]);
+  });
+
+  test('dual-natured and back; the bolt resisted by the targeted goon; a reflector turns it on the whole team; Health takes no elemental (MitS pp.36-38)', async ({ janitor, player2, player3 }) => {
+    const gm = janitor.page, page = player2.page, p3 = player3.page; const ids = await team(gm); const modes = () => gm.evaluate(l => l.map(i => { const t = game.scenes.active.tokens.find(t => t.actorId === i); return [game.actors.get(i).system.astralMode, t?.actor.system.astralMode]; }), [ids.lead, ids.mate, ids.spot]);
+    await gm.evaluate(i => game.actors.get(i).update({ 'system.astralMode': 'dual' }), ids.mate); let w = await open(page, ids.lead, 'Powerbolt'); await change(w, '#rs-seen', true); await change(w, '#rs-level', 'M'); await go(w); await card(page, /The ritual begins/); await tap(page, /goes dual-natured/); await card(page, /The team is dual-natured/); console.log('DUAL', JSON.stringify(await modes()));
+    await expect.poll(async () => (await modes()).map(m => m[0])).toEqual(['dual', 'dual', 'astral']); await card(gm, /Rite Spotter — astral projection/); await tap(page, /Everyone back/); await expect.poll(async () => (await modes()).map(m => m[0])).toEqual(['', 'dual', '']);
+
+    await step(page, /Sending Test/, 2, [6, 5, 6, 6]); await card(page, /Sending Test: \d success/); await step(page, /Sorcery Test/, 6, [5, 5, 5, 5, 5, 5]); await card(page, /Sorcery Test: 6 success/);
+    // The goon, targeted, comes ticked and resists for itself: one success, five left, at the chosen Level.
+    await page.evaluate(i => canvas.tokens.placeables.find(t => t.document.actorId === i).setTarget(true, { releaseOthers: true }), ids.goon); await tap(page, /Spell Resistance and Effect/); w = titled(page, /^Spell Resistance — /); await w.waitFor(); expect(await w.locator('.rr-t:checked').count()).toBe(1); expect(await w.locator('label', { hasText: GOON }).locator('.rr-t').first().isChecked()).toBe(true); await go(w); await page.evaluate(() => game.user.targets.forEach(t => t.setTarget(false)));
+    const wounds = () => gm.evaluate(i => { const s = (game.scenes.active.tokens.find(t => t.actorId === i)?.actor ?? game.actors.get(i)).system.wounds; return [s.physical.value, s.stun.value]; }, ids.goon); const before = await wounds();
+    await button(gm, '.sr-spell-soak-btn'); await forceFaces(gm, [5, 1, 1, 1]); await button(gm, '.sr-spell-resist-roll-btn'); await expect.poll(() => chat(gm)).toMatch(/net 5 successes/); const staged = (await chat(gm)).slice(-600); console.log('STAGED', staged); expect(staged).toMatch(/→ 4D Physical/); expect(await wounds(), 'nothing applied').toEqual(before);
+
+    // A reflector: beaten, the spell comes back at every member still in.
+    const guard = await make(gm, { name: '__TEST Rite Guardian', ownerUserName: 'Player3', x: 2100, items: [sk('Sorcery', 40)], system: { initiateGrade: 2, metamagic: [{ key: 'reflecting' }], reflectingPool: 40 } }); await p3.waitForFunction(i => game.actors.get(i)?.system.reflectingPool === 40, guard); await clearChatAll(gm);
+    w = await open(page, ids.lead, 'Powerbolt'); await change(w, '#rs-seen', true); await go(w); await card(page, /The ritual begins/); await step(page, /Sending Test/, 2, [6, 5, 6, 6]); await card(page, /Sending Test: \d success/); await step(page, /Sorcery Test/, 2, [5, 5]); await card(page, /Sorcery Test: 2 success/); await tap(page, /Spell Resistance and Effect/); w = titled(page, /^Spell Resistance — /); await w.waitFor(); await w.locator('label', { hasText: 'Rite Guardian' }).locator('.rr-t').first().check(); await go(w);
+    await expect(p3.locator(`${CHAT_LOG} .sr-spell-defense-btn`).last()).toContainText('Reflect (40 dice'); await button(p3, '.sr-spell-defense-btn'); w = titled(p3, /Guardian — Spell Defense/i); await w.waitFor(); await w.getByRole('button', { name: /^roll$/i }).click(); await button(p3, '.sr-rebound-btn'); const c = await card(gm, /reflects Powerbolt/); console.log('REBOUND', c); for (const n of [LEAD, MATE, SPOT]) expect(c).toContain(n);
+
+    // An elemental never aids a Health spell.
+    await gm.evaluate(i => game.actors.get(i).setFlag('The2ndChumming3e', 'aidSorcery', { element: 'fire', force: 4, spiritName: '__TEST Rite Elemental' }), ids.lead); await clearChatAll(gm); w = await open(page, ids.lead, 'Heal'); await go(w); await card(page, /The ritual begins/); expect(await titled(page, /Aid Sorcery for the ritual/).count()).toBe(0);
   });
 });

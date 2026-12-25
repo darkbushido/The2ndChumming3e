@@ -153,7 +153,7 @@ export const SR3EMetamagic = {
         { label: 'Cancel', action: 'cancel' },
       ],
     });
-    if (!out) return;
+    if (!out) return false;   // cancelled: a card's button works again
     await game.sr3e.SR3EActor.rollThen(actor, out.dice, out.cast, {
       label: `✦ ${actor.name} — Quickening ${e.name}: hold test`,
       followUp: { kind: 'quickenHold', ctx: { actorRef: actorRef(actor), sustainId, level: out.level, karma: out.karma, tattoo: out.tattoo } },
@@ -187,7 +187,8 @@ export const SR3EMetamagic = {
       'system.sustainedSpells': list.map(x => (x.id === sustainId ? { ...x, quickened: karma, quickenedTattoo: !!tattoo } : x)) });
     const spell = actor.items.get(e.spellItemId) ?? actor.items.find(i => i.type === 'spell' && i.name === e.name);
     const drain = JSON.stringify({ actorId: actorRef(actor), drainStr: spell?.system?.drain ?? '', force: e.force,
-      sorceryRating: rating(skillNamed(actor, /sorcery/i)), spellName: e.name, drainIsPhysical: false,
+      sorceryRating: rating(skillNamed(actor, /sorcery/i)), spellName: e.name,
+      drainIsPhysical: game.sr3e.SR3EActor.drainIsPhysical(e.force, actor.system.attributes, { astral: actor.system.astralMode === 'astral', focusMagic: game.sr3e.SR3EFoci.powerMagic(actor) }),   // the spell's own Drain Code again (p.77)
       centeringDrain: Quickening.secondDrainCentering(e.castCentering) }).replace(/'/g, '&#39;');
     await card('Quickening', `✦ ${esc(e.name)} is quickened`,
       `<div class="sr-roll-meta">${karma} Karma paid — dispel Force ${Quickening.dispelForce(karma, tattoo)}${tattoo ? ' (a tattoo: twice the Karma, p.78)' : ''}. Resist its Drain once more (MitS p.77)${e.castCentering ? `; the ${e.castCentering} Centering success${e.castCentering === 1 ? '' : 'es'} rolled at the cast go to this test, and no new Centering is made (p.78)` : ''}.</div>

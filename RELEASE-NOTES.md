@@ -85,6 +85,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Quickening:** the second Drain test is now Physical when the spell's Force is above the caster's Magic, like any other Drain.
 - **Anchoring foci:** turning an anchor off, or losing it in astral combat, now really empties it, so a reusable anchor must be linked again before it fires again; an anchor destroyed before it ever went off still leaves its owner the stored spell's Drain, and giving up on a failed link now owes both Drains.
 - **The ledger's ↺** on something paid in both Karma and nuyen, such as joining a magical group, now gives back the nuyen that was paid instead of restoring the old balance.
 - **Ritual sorcery:** a member who left the ritual and resisted Drain is no longer asked again at the end, and takes no share of the leftover dice; cancelling a step's window no longer kills its button; *Hold the spell* is offered only for a sustained spell, and its hours now show on the sustained list.

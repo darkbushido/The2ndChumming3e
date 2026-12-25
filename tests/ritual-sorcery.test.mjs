@@ -64,6 +64,9 @@ export async function run(t) {
   t.ok('the Drain buttons are for those still in', /const team = R\.drainTeam\(ctx\.team\)/.test(readFileSync(new URL('../scripts/SR3ERitual.js', import.meta.url), 'utf8')));
   t.ok('a cancelled ritual window gives the button back', /await _runOrRevive\(btn, mid, 'ritual', i, \(\) => SR3ERitual\[pl\.action\]\?\.\(pl\)\);/.test(readSource('scripts/sr3e.js'))
     && (readSource('scripts/SR3ERitual.js').match(/return false;/g) ?? []).length >= 8);
+  const meta = readSource('scripts/SR3EMetamagic.js');
+  t.ok('a cancelled Quickening window gives the ritual its button back', readSource('scripts/SR3ERitual.js').includes('return game.sr3e.SR3EMetamagic.openQuicken(leader, entry.id);') && /if \(!out\) return false;/.test(meta));
+  t.ok('quickening\'s second Drain is Physical when the Force is above Magic (MitS p.77, SR3 p.183)', meta.includes('drainIsPhysical: game.sr3e.SR3EActor.drainIsPhysical(e.force, actor.system.attributes,'));
   t.is('the leftover pool is shared out among the members', R.drainShares(7, 3).join(), '3,2,2');
 
   /* ── TODO 420: Spell Resistance and Effect, an elemental's aid, a broken ritual, a held spell (MitS pp.36-38) ── */
