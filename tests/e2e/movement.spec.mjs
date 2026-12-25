@@ -50,6 +50,7 @@ test.describe('movement (TODO 390 / 429)', () => {
     for (const p of [janitor.page, player2.page]) await skipMovementPrompt(p);
     await closeDialogs(player2.page, janitor.page);
     await janitor.page.evaluate(async ({ combatId, prev, SCENE }) => {
+      if (!game.settings.get('The2ndChumming3e', 'moveRuler')) await game.settings.set('The2ndChumming3e', 'moveRuler', true);
       await game.combats.get(combatId)?.delete();
       if (prev) await game.scenes.get(prev)?.view();
       await game.scenes.getName(SCENE)?.delete();
@@ -270,5 +271,94 @@ test.describe('movement (TODO 390 / 429)', () => {
       expect(await titled(page, PROMPT).count(), 'nothing to declare').toBe(0);
       expect(await titled(page, /switch to running/i).count()).toBe(0);
     } finally { await page.evaluate(() => window.__rulerBack?.()); }
+  });
+
+  const SWITCH = /switch to (running|walking)/i;
+  const where = page => page.evaluate(({ SCENE, n }) => { const t = game.scenes.getName(SCENE).tokens.find(x => x.name === n); return { x: t._source.x, moved: Math.round(t.measureMovementPath(t.movementHistory).distance * 100) / 100, points: t.movementHistory.length }; }, { SCENE, n: RUNNER });
+  /** On to the runner's next activation: the other fighter's prompt, if any, is skipped. */
+  const around = async page => { do { await next(page); await page.waitForTimeout(700); if (await titled(page, PROMPT).count()) await press(page, PROMPT, 'skip'); } while (await acting(page) !== RUNNER); };
+
+  test('the round\'s budget runs on through the next activation; a new Combat Turn starts at 0 (TODO 429)', async ({ janitor, player2 }) => {
+    const page = janitor.page;
+    await start(page);
+    await titled(player2.page, PROMPT).waitFor({ state: 'visible', timeout: 20_000 }); await press(player2.page, PROMPT, 'walk');
+    await expect.poll(() => mode(page)).toBe('walk');
+    await step(page, 4); await expect.poll(async () => (await where(page)).moved).toBe(4);
+    const before = await where(page);
+    await around(page);
+    expect(await where(page), 'the turn change cleared nothing').toEqual(before);
+    let g = await grab(page, RUNNER);
+    try { await g.drag(0, [2, 4]);   // the token stands at 4 m: these are 6 m and 8 m in all
+      const got = await g.seen({ walk: 6, run: 18 }); console.log('PASS2', JSON.stringify(got));
+      expect([got.seg[6], got.seg[8]]).toEqual(['green', 'yellow']); expect(got.lab[8]).toMatch(/^8 m \/ walk 6 · run 18/);
+    } finally { await page.evaluate(() => window.__rulerBack?.()); }
+    await titled(page, SWITCH).waitFor({ state: 'visible', timeout: 15_000 }); await press(page, SWITCH, 'no');
+
+    await page.evaluate(id => game.combats.get(id).nextRound(), combatId);
+    expect(await mode(page), 'the declaration is gone').toBe(''); expect(await where(page)).toMatchObject({ moved: 0, points: 0 });
+    for (const p of [page, player2.page]) { await p.waitForTimeout(800); if (await titled(p, PROMPT).count()) await press(p, PROMPT, 'skip'); }
+    // Nothing declared: 4 m offers Walking, and only once.
+    await step(page, 4);
+    await titled(page, /switch to walking/i).waitFor({ state: 'visible', timeout: 15_000 }); await press(page, SWITCH, 'yes');
+    await expect.poll(() => mode(page)).toBe('walk');
+    expect((await where(page)).moved, 'from 0').toBe(4);
+    // Declared running: neither 10 m nor 25 m offers anything.
+    await page.evaluate(n => game.actors.getName(n).update({ 'system.movementMode': 'run' }), RUNNER);
+    for (const m of [6, 15]) { await step(page, m); await page.waitForTimeout(1000); expect(await titled(page, SWITCH).count(), `${m} m more, running`).toBe(0); }
+    expect((await where(page)).moved).toBe(25);
+  });
+
+  test('skipped, then reloaded: not asked again this Combat Turn, asked afresh the next (TODO 429)', async ({ janitor, player2 }) => {
+    const page = janitor.page, p2 = player2.page;
+    await start(page);
+    await titled(p2, PROMPT).waitFor({ state: 'visible', timeout: 20_000 }); await press(p2, PROMPT, 'skip');
+    await expect.poll(() => page.evaluate(({ id, n }) => !!game.combats.get(id).combatants.find(x => x.name === n).getFlag('The2ndChumming3e', 'moveAsked'), { id: combatId, n: RUNNER })).toBe(true);
+    await p2.reload({ waitUntil: 'domcontentloaded' }); await p2.waitForFunction(() => globalThis.game?.ready === true, null, { timeout: 90_000 });
+    await around(page); await p2.waitForTimeout(2500);
+    expect(await titled(p2, PROMPT).count(), 'the second pass').toBe(0);
+    await page.evaluate(id => game.combats.get(id).nextRound(), combatId);
+    if (await acting(page) !== RUNNER) { await page.waitForTimeout(700); if (await titled(page, PROMPT).count()) await press(page, PROMPT, 'skip'); await next(page); }
+    await titled(p2, PROMPT).waitFor({ state: 'visible', timeout: 20_000 }); await press(p2, PROMPT, 'skip');
+  });
+
+  test('plain before the fight and with the setting off; a scene in feet reads in metres (TODO 429)', async ({ janitor, player2 }) => {
+    const page = janitor.page;
+    let g = await grab(page, RUNNER);
+    try { await g.drag(0, [2, 10]); const got = await g.seen({ walk: 6, run: 18 }); console.log('PLAIN', JSON.stringify(got));
+      expect(got.lab[10] ?? '').not.toMatch(/walk/); expect(['green', 'yellow', 'red']).not.toContain(got.seg[10]);
+    } finally { await page.evaluate(() => window.__rulerBack?.()); }
+    expect(await titled(page, SWITCH).count()).toBe(0);
+
+    // Feet: 5 ft a square; six squares are 30 ft, 9.14 m.
+    await page.evaluate(async ({ SCENE, n }) => { const s = game.scenes.getName(SCENE); await s.update({ 'grid.distance': 5, 'grid.units': 'ft' }); const t = s.tokens.find(x => x.name === n); await t.update({ x: 100 }, { animate: false }); await t.clearMovementHistory?.(); }, { SCENE, n: RUNNER });
+    await page.waitForFunction(({ SCENE }) => canvas.ready && canvas.scene?.name === SCENE && canvas.grid.units === 'ft', { SCENE }); await page.waitForTimeout(1500);
+    await start(page); await titled(player2.page, PROMPT).waitFor({ state: 'visible', timeout: 20_000 }); await press(player2.page, PROMPT, 'run');
+    await expect.poll(() => mode(page)).toBe('run');
+    g = await grab(page, RUNNER);
+    try { await g.drag(0, [1, 3, 6]); const got = await g.seen({ walk: 6, run: 18 }); console.log('FEET', JSON.stringify(got), JSON.stringify(await where(page)));
+      expect([got.seg[15], got.seg[30]]).toEqual(['green', 'yellow']); expect(got.lab[30]).toMatch(/^9\.14 m \/ walk 6 · run 18/);
+    } finally { await page.evaluate(() => window.__rulerBack?.()); }
+
+    // Off, and that client reloaded: no question, no colours, and core clears the history at each turn again.
+    await page.evaluate(async SCENE => { await game.scenes.getName(SCENE).update({ 'grid.distance': 1, 'grid.units': 'm' }); await game.settings.set('The2ndChumming3e', 'moveRuler', false); }, SCENE);
+    await page.reload({ waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => globalThis.game?.ready === true && canvas?.ready, null, { timeout: 90_000 });
+    await page.evaluate(SCENE => game.scenes.getName(SCENE).view(), SCENE); await page.waitForFunction(S => canvas.ready && canvas.scene?.name === S, SCENE);
+    await next(page); await next(page); await page.waitForTimeout(1500);
+    for (const p of [page, player2.page]) expect(await titled(p, PROMPT).count(), 'no question').toBe(0);
+    expect((await where(page)).points, 'core\'s own clear').toBe(0);
+    await step(page, 7); await page.waitForTimeout(1000); expect(await titled(page, SWITCH).count(), 'no offer').toBe(0);
+    expect(await page.evaluate(({ SCENE, n }) => game.sr3e.SR3EMoveRuler.tracked(game.scenes.getName(SCENE).tokens.find(x => x.name === n)), { SCENE, n: RUNNER })).toBe(null);
+  });
+
+  test('the tracker\'s Move… menu declares; a vehicle in the fight has neither menu nor HUD button', async ({ janitor, player2 }) => {
+    const page = janitor.page, CAR = '__TEST Move Car';
+    ids.push(await page.evaluate(async ({ CAR, SCENE, id }) => { const scene = game.scenes.getName(SCENE), a = await Actor.create({ name: CAR, type: 'vehicle', system: { attributes: { speed: { base: 20, value: 20 } } } });
+      const [t] = await scene.createEmbeddedDocuments('Token', [(await a.getTokenDocument({ x: 100, y: 500 })).toObject()]); await game.combats.get(id).createEmbeddedDocuments('Combatant', [{ actorId: a.id, tokenId: t.id, sceneId: scene.id, initiative: 1 }]); return a.id; }, { CAR, SCENE, id: combatId }));
+    await start(page); await titled(player2.page, PROMPT).waitFor({ state: 'visible', timeout: 20_000 }); await press(player2.page, PROMPT, 'skip');
+    await player2.page.evaluate(async () => { await ui.combat.render(true); const s = document.querySelector('#combat .sr3e-move-declare'); s.value = 'walk'; s.dispatchEvent(new Event('change', { bubbles: true })); });
+    await expect.poll(() => mode(page)).toBe('walk');
+    await page.evaluate(() => ui.combat.render(true)); await expect(page.locator('#combat .sr3e-move-declare'), 'the two fighters, not the car').toHaveCount(2);
+    expect(await page.evaluate(async ({ SCENE, CAR }) => { const t = canvas.tokens.get(game.scenes.getName(SCENE).tokens.find(x => x.name === CAR).id); await canvas.tokens.hud.bind(t); for (let i = 0; i < 20 && !canvas.tokens.hud.element?.isConnected; i++) await new Promise(r => setTimeout(r, 100));
+      const n = canvas.tokens.hud.element.querySelectorAll('.sr3e-move-hud').length; await canvas.tokens.hud.close(); return n; }, { SCENE, CAR })).toBe(0);
   });
 });
