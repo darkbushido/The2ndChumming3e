@@ -12226,5 +12226,20 @@ MUTANTS.push(
     was: 'Undoing a purchase paid in Karma and nuyen put the old nuyen balance back, wiping whatever was earned or spent since (found live 2026-12-25)',
     impl: revert => revert,
   },
+  {
+    id: 'anchor-never-emptied', suite: 'anchoring',
+    was: 'Turning an anchor off wrote an empty object, which Foundry merges away: the spell stayed and a reusable anchor could be fired forever (found live 2026-12-25, MitS p.71)',
+    source: { file: 'scripts/SR3EAnchoring.js', to: 'const emptied = () => foundry.data.operators.ForcedReplacement.create({});', from: 'const emptied = () => ({});' },
+  },
+  {
+    id: 'anchor-lost-owes-no-drain', suite: 'anchoring', module: '../scripts/data/anchoring.mjs', klass: 'Anchoring', method: 'owesDrainUnused',
+    was: 'An anchor beaten in astral combat before it ever went off cost its owner no Drain (MitS p.71)',
+    impl: () => false,
+  },
+  {
+    id: 'anchor-give-up-owes-one-drain', suite: 'anchoring',
+    was: 'Giving up on the second Linking Test "counts as failing twice" but offered only the Linking Drain, not the spell\'s (found live 2026-12-25, MitS p.71)',
+    source: { file: 'scripts/SR3EAnchoring.js', to: '_linkFailed(actor, { ...ctx, attempt: 2 }, { destroyed: false });', from: '_linkFailed(actor, ctx, { destroyed: false });' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

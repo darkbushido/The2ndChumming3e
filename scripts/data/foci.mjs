@@ -47,9 +47,9 @@ export const FOCUS_KINDS = {
                 note: 'Extra Spell Defense dice equal to its Force, never more than your Spell Pool (MitS p.45).' },
   shielding:  { label: 'Shielding Focus',        tests: ['shielding'],                             by: null,       refreshes: true,
                 note: 'As a Spell Defense focus, but the dice are for shielding (MitS p.45).' },
-  // MitS pp.45, 70-73 (TODO 392): an anchor focus stores a spell (`system.anchor`); it adds no dice to any test.
+  // MitS pp.45, 70-72 (TODO 392): an anchor focus stores a spell (`system.anchor`); it adds no dice to any test.
   anchorexp:  { label: 'Expendable Anchoring Focus', tests: [],                                    by: null,       refreshes: true,
-                note: 'Stores one spell (and a detection-spell trigger) for an initiate who knows Anchoring; used up when turned off (MitS pp.45, 70-73).' },
+                note: 'Stores one spell (and a detection-spell trigger) for an initiate who knows Anchoring; used up when turned off (MitS pp.45, 70-72).' },
   anchorre:   { label: 'Reusable Anchoring Focus',   tests: [],                                    by: null,       refreshes: true,
                 note: 'Stores one spell (and a detection-spell trigger); the spell must be linked again after every use (MitS pp.45, 70-73).' },
   centering:  { label: 'Centering Focus',        tests: ['centering'],                             by: null,       refreshes: true,
@@ -109,7 +109,7 @@ export const Foci = {
       loss: Math.max(0, int(item.system?.focusForceLoss)),      // Force a spell took off it (p.176, TODO 423)
       hurtAt: int(item.system?.focusHurtAt),                   // the Combat Turn it was last hit
       destroyed: !!item.system?.focusDestroyed,                // Deadly: the enchantment is gone
-      anchor: item.system?.anchor ?? {},                       // an anchoring focus's stored spell (MitS pp.70-73, TODO 392)
+      anchor: item.system?.anchor ?? {},                       // an anchoring focus's stored spell (MitS pp.70-72, TODO 392)
     };
   },
 

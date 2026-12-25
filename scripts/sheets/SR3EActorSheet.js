@@ -160,7 +160,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         focusActive:       SR3EActorSheet._onFocusActive,
         focusAddiction:    SR3EActorSheet._onFocusAddiction,
         focusAttack:       SR3EActorSheet._onFocusAttack,
-        anchorLink:        SR3EActorSheet._onAnchorLink,        // TODO 392 — MitS pp.70-73
+        anchorLink:        SR3EActorSheet._onAnchorLink,        // TODO 392 — MitS pp.70-72
         anchorTrigger:     SR3EActorSheet._onAnchorTrigger,
         anchorOff:         SR3EActorSheet._onAnchorOff,
         anchorDefeated:    SR3EActorSheet._onAnchorDefeated,

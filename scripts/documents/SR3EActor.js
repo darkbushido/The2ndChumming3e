@@ -3543,7 +3543,7 @@ _prepareCharacter(sys, attr) {
     let html = SR3EActor.sustainButton(sc.attackerActorId, {
       name: sc.spellName, force: sc.force, spellItemId: sc.spellId, target: sc.subjectName ?? sc.targetNames ?? '',
       castCentering: sc.centeringDrain ?? 0,   // for quickening's second Drain test (MitS p.78, TODO 394)
-      focus: !!sc.anchor,                      // an anchor holds it: no TN for the owner (MitS p.72, TODO 392)
+      focus: !!sc.anchor,                      // an anchor holds it: no TN for the owner (MitS p.71, TODO 392)
     });
     // What holding it means, in plain words — Permanent is NOT a one-shot (played 2026-11-22, SR3 p.178).
     const why = Sustaining.SpellDuration.durationExplain(sc.duration, { drain: sc.drainStr, name: sc.spellName });

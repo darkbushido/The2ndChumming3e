@@ -47,11 +47,11 @@ export const Anchoring = {
   /** The Linking Test's dice: Sorcery plus only the Spell Pool dice not used for the casting (p.71). */
   linkDice(sorcery, poolLeft) { return nat(sorcery) + nat(poolLeft); },
 
-  /** TN = the Force of the spell; the second try is +2 (p.72). With a detection spell the linked Force is the stored spell's. */
+  /** TN = the Force of the spell; the second try is +2 (p.71). With a detection spell the linked Force is the stored spell's. */
   linkTN(spellForce, attempt = 1) { return Math.max(2, nat(spellForce) + (nat(attempt) > 1 ? 2 : 0)); },
 
   /**
-   * What a Linking Test did (pp.71-72). A first failure must be retried at once with what dice remain; a second failure
+   * What a Linking Test did (p.71). A first failure must be retried at once with what dice remain; a second failure
    * leaves the spell unlinked and owes the Drain for the spell AND for the Linking Test; all 1s destroys the anchor.
    */
   linkOutcome({ successes = 0, allOnes = false, attempt = 1 } = {}) {
@@ -68,7 +68,7 @@ export const Anchoring = {
   },
 
   /**
-   * Linking Drain (p.72), resisted with Willpower and the dice left. With a detection-spell trigger: ITS drain code, plus
+   * Linking Drain (p.71), resisted with Willpower and the dice left. With a detection-spell trigger: ITS drain code, plus
    * half the anchor's Force (round down) on the Power and +2 Drain Levels. Without: Power = anchor Force ÷ 2 (round down),
    * Level (M). `detection` = `{ tn, level }` — the detection spell's code already parsed at its Force; null when none.
    */
@@ -80,13 +80,16 @@ export const Anchoring = {
     return { tn: Math.max(2, half), level: 'M', withDetection: false };
   },
 
-  /** A spell's own Drain is NOT taken at linking; it is the owner's whenever the anchor is triggered (p.72). */
+  /** A spell's own Drain is NOT taken at linking; it is the owner's whenever the anchor is triggered (p.71). */
   spellDrainOwedAtLinking: () => false,
 
-  /** Dice the anchor "casts" with: the number noted when the spell was cast for linking, never re-rolled for more (p.72). */
+  /** …and still the owner's when the anchor is turned off or destroyed before it ever went off (p.71). */
+  owesDrainUnused: anchor => Anchoring.isActive(anchor) && !anchor?.triggered,
+
+  /** Dice the anchor "casts" with: the number noted when the spell was cast for linking, never re-rolled for more (p.71). */
   triggerDice(anchor) { return nat(anchor?.dice); },
 
-  /** Who the anchor can aim at: only itself or its holder, unless a detection spell is linked (p.72). */
+  /** Who the anchor can aim at: only itself or its holder, unless a detection spell is linked (p.71). */
   targeting(anchor) {
     return anchor?.detection?.name ? 'any target the detection spell detects, in range' : 'itself or the holder of the anchor';
   },
@@ -98,7 +101,7 @@ export const Anchoring = {
   ownerAction: 'Simple Action, in physical contact',
 
   /**
-   * What is left after the anchor goes off (pp.72-73). Instant: goes off once. Sustained: held by the anchor until it is
+   * What is left after the anchor goes off (p.71). Instant: goes off once. Sustained: held by the anchor until it is
    * turned off. Permanent: sustained until it becomes permanent, then the anchor deactivates. A reusable anchor must be
    * re-linked after every use; an expendable one is used up when deactivated.
    * @returns {{ keepsSpell:boolean, relink:boolean, burnedOut:boolean }}
@@ -108,11 +111,11 @@ export const Anchoring = {
     return { keepsSpell: false, relink: !!reusable, burnedOut: !reusable };
   },
 
-  /** An anchor with a linked spell is ACTIVE: dual-natured, and its aura shows the spell(s) (p.73). */
+  /** An anchor with a linked spell is ACTIVE: dual-natured, and its aura shows the spell(s) (p.71). */
   isActive: anchor => !!anchor?.spellName && !anchor?.destroyed,
 
   /**
-   * An active anchor attacked in astral combat (p.73): defeated → instant linked spells go off, any other is lost;
+   * An active anchor attacked in astral combat (p.71): defeated → instant linked spells go off, any other is lost;
    * "killed" → the enchantment is gone for good. The spell itself cannot be attacked, only the focus.
    */
   whenDefeated({ duration = 'S', killed = false } = {}) {

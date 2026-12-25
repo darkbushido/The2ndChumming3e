@@ -94,6 +94,11 @@ export async function run(t) {
   const ui = readSource('scripts/SR3EAnchoring.js'), main = readSource('scripts/sr3e.js'), actor = readSource('scripts/documents/SR3EActor.js'),
     sheet = readSource('scripts/sheets/SR3EActorSheet.js'), model = readSource('scripts/data/ItemDataModels.js'), fociUi = readSource('scripts/SR3EFoci.js');
   t.ok('the Linking Test is a follow-up', /anchorLink:\s+\['SR3EAnchoring', '_linkRolled'\]/.test(actor));
+  t.eq('turned off or destroyed unused, the stored spell\'s Drain is still owed (MitS p.71)',
+    [{ spellName: 'Armor' }, { spellName: 'Armor', triggered: true }, {}].map(A.owesDrainUnused), [true, false, false]);
+  t.ok('…turned off, lost or killed alike', (ui.match(/SR3EAnchoring\._drainStillOwed\(actor, /g) ?? []).length === 2);
+  t.ok('giving up on the retry owes both Drains, as its button says', /_linkFailed\(actor, \{ \.\.\.ctx, attempt: 2 \}, \{ destroyed: false \}\);/.test(ui));
+  t.ok('an anchor is emptied by replacement: Foundry merges a bare {} away', !/'system\.anchor': \{\}/.test(ui) && /const emptied = \(\) => foundry\.data\.operators\.ForcedReplacement\.create\(\{\}\);/.test(ui));
   t.ok('the anchor stores its spell on the item', /system\.anchor': \{ \.\.\.p/.test(ui) && /anchor:\s+new ObjectField/.test(model));
   t.ok('the owner resists the stored spell\'s Drain: the card names the owner as caster', /attackerActorId: actorRef\(actor\)/.test(ui));
   t.ok('the trigger rolls the NOTED dice', /Anchoring\.triggerDice\(a\)/.test(ui));

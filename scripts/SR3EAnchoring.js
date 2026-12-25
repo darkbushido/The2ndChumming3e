@@ -1,5 +1,5 @@
 /**
- * Anchoring in play · MitS pp.70-73, 45, 169 (TODO 392). The arithmetic is `scripts/data/anchoring.mjs`; this is the dialogs,
+ * Anchoring in play · MitS pp.70-72, 45, 169 (TODO 392). The arithmetic is `scripts/data/anchoring.mjs`; this is the dialogs,
  * the rolls and the cards. ⚠ Offer, never apply: every roll, every Drain and every write to the focus is a click, and nothing
  * is refused — an anchor holding too much Force, a spell the caster does not know, an unbonded focus, are said and left alone.
  *
@@ -18,6 +18,8 @@ const field = (id, label, value, extra = '') => `<label style="display:flex;alig
 const card = (actor, header, body) => ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }),
   content: `<div class="sr-roll-card"><div class="sr-roll-header">${header}</div>${body}</div>`, style: CONST.CHAT_MESSAGE_STYLES.ROLL });
 const skillRating = (actor, re) => actor.items.find(i => i.type === 'skill' && re.test(i.name))?.system?.rating ?? 0;
+// ⚠ Not a bare `{}`: Foundry merges an object field, so an empty one changes nothing and the spell stayed in the anchor (found live 2026-12-25).
+const emptied = () => foundry.data.operators.ForcedReplacement.create({});
 const json = o => JSON.stringify(o).replace(/'/g, '&#39;');
 const drainBtn = (actor, label, payload) => `<div class="sr-soak-action"><button class="sr-drain-btn" data-payload='${json({ actorId: actorRef(actor), ...payload })}'>⚡ ${esc(actor.name)}: ${label}</button></div>`;
 
@@ -33,15 +35,15 @@ export const SR3EAnchoring = {
     const linked = Anchoring.isActive(f.anchor);
     const btn = (act, text, title) => `<button type="button" data-action="${act}" data-item-id="${f.id}" title="${esc(title)}">${text}</button>`;
     return `<div class="sr-bd-note" style="margin:0 0 4px 22px">⚓ ${esc(Anchoring.describe(f.anchor))}${linked ? ' · <strong>active — dual-natured, can be attacked in astral combat</strong>' : ''}
-      ${linked ? btn('anchorTrigger', '⚡ Trigger', 'The anchor casts its stored spell with the dice noted at linking (MitS p.72)') + btn('anchorOff', '⏹ Turn off', 'Deactivate it: an expendable anchor is used up, a reusable one must be linked again (p.73)')
-        + btn('anchorDefeated', '⚔ Astral defeat', 'The anchor was beaten or killed in astral combat (p.73)') : ''}
-      ${!f.destroyed ? btn('anchorLink', linked ? '🔗 Re-link…' : '🔗 Link a spell…', 'Cast the spell (dice only noted) and make the Linking Test (pp.71-72)') : ''}</div>`;
+      ${linked ? btn('anchorTrigger', '⚡ Trigger', 'The anchor casts its stored spell with the dice noted at linking (MitS p.71)') + btn('anchorOff', '⏹ Turn off', 'Deactivate it: an expendable anchor is used up, a reusable one must be linked again (p.71)')
+        + btn('anchorDefeated', '⚔ Astral defeat', 'The anchor was beaten or killed in astral combat (p.71)') : ''}
+      ${!f.destroyed ? btn('anchorLink', linked ? '🔗 Re-link…' : '🔗 Link a spell…', 'Cast the spell (dice only noted) and make the Linking Test (p.71)') : ''}</div>`;
   },
 
   /** The spells an actor knows, for the dialog. */
   _spells(actor) { return actor.items.filter(i => i.type === 'spell'); },
 
-  /* ── Linking · pp.71-72 ─────────────────────────────────────────────── */
+  /* ── Linking · p.71 ─────────────────────────────────────────────── */
 
   async link(actor, itemId) {
     const item = actor.items.get(itemId);
@@ -122,11 +124,11 @@ export const SR3EAnchoring = {
     const p = ctx.pending;
     const item = actor.items.get(p.itemId);
     if (o.retry) {
-      // A failed Linking Test must be tried again AT ONCE with whatever Sorcery / Spell Pool is left, at +2 (p.72).
+      // A failed Linking Test must be tried again AT ONCE with whatever Sorcery / Spell Pool is left, at +2 (p.71).
       let retry = null;
       await foundry.applications.api.DialogV2.wait({
         window: { title: 'Linking Test failed — try again' },
-        content: `<p style="font-size:12px">No success. You must try again at once with the Sorcery and Spell Pool dice you have left, at TN ${Anchoring.linkTN(p.force, 2) + ctx.shift} (+2) — a second failure leaves the spell unlinked and owes both Drains (MitS p.72).</p>
+        content: `<p style="font-size:12px">No success. You must try again at once with the Sorcery and Spell Pool dice you have left, at TN ${Anchoring.linkTN(p.force, 2) + ctx.shift} (+2) — a second failure leaves the spell unlinked and owes both Drains (MitS p.71).</p>
           ${field('an-rs', 'Sorcery dice left', 0, 'min="0"')}${field('an-rp', 'Spell Pool dice left', 0, 'min="0"')}`,
         buttons: [
           { label: 'Try again', action: 'go', default: true, callback: (_e, _b, d) => { retry = { s: num(d.element, '#an-rs'), p: num(d.element, '#an-rp') }; } },
@@ -143,7 +145,7 @@ export const SR3EAnchoring = {
           });
         }
       }
-      return SR3EAnchoring._linkFailed(actor, ctx, { destroyed: false });
+      return SR3EAnchoring._linkFailed(actor, { ...ctx, attempt: 2 }, { destroyed: false });   // giving up is the second failure: both Drains
     }
     if (o.destroyed) return SR3EAnchoring._linkFailed(actor, ctx, { destroyed: true, owesSpellDrain: o.owesSpellDrain });
     if (!o.linked) return SR3EAnchoring._linkFailed(actor, ctx, { destroyed: false });
@@ -153,7 +155,7 @@ export const SR3EAnchoring = {
     await item?.update({ 'system.anchor': { ...p, linkedAt: Date.now(), triggered: false }, 'system.anchorOwnerRef': actorRef(actor), 'system.focusActive': true });
     await card(actor, `🔗 ${esc(item?.name ?? 'Anchor')} — ${esc(p.spellName)} linked`,
       `<div class="sr-staging-result">${result.successes} success${result.successes === 1 ? '' : 'es'}: <strong>${esc(p.spellName)}</strong> [F${p.force}] is stored with <strong>${p.dice}</strong> dice${p.detection ? `, triggered by ${esc(p.detection.name)} [F${p.detection.force}] (${p.detection.dice} dice)` : ''}${p.trigger ? `; trigger: ${esc(p.trigger)}` : ''}. The anchor is now <strong>active</strong> and dual-natured.</div>
-       <div class="sr-roll-meta">Linking Drain ${drain.tn}${drain.level} (${drain.withDetection ? `the detection spell's code, + half the anchor's Force on the Power, +2 Levels` : `half the anchor's Force, Moderate`}). The stored spell's own Drain is not taken now — it comes when the anchor goes off (MitS p.72).</div>
+       <div class="sr-roll-meta">Linking Drain ${drain.tn}${drain.level} (${drain.withDetection ? `the detection spell's code, + half the anchor's Force on the Power, +2 Levels` : `half the anchor's Force, Moderate`}). The stored spell's own Drain is not taken now — it comes when the anchor goes off (MitS p.71).</div>
        ${drainBtn(actor, `Resist Linking Drain (${drain.tn}${drain.level})`, { drainStr: '', force: p.force, sorceryRating: 0, spellName: `Linking ${p.spellName}`, drainIsPhysical: SR3EAnchoring._physical(actor, p.force, p.detection?.force),
         drainTNOverride: drain.tn, drainLevel: drain.level })}`);
   },
@@ -168,21 +170,21 @@ export const SR3EAnchoring = {
     const p = ctx.pending;
     const item = actor.items.get(p.itemId);
     const f = SR3EAnchoring.list(actor).find(x => x.id === p.itemId);
-    if (destroyed) await item?.update({ 'system.focusDestroyed': true, 'system.focusActive': false, 'system.anchor': {} });
+    if (destroyed) await item?.update({ 'system.focusDestroyed': true, 'system.focusActive': false, 'system.anchor': emptied() });
     const det = p.detection ? game.sr3e.SR3EItem.parseDrainFormula(p.detection.drainStr, p.detection.force, null) : null;
     const drain = Anchoring.linkingDrain({ anchorForce: f?.force ?? 0, detection: det });
     const spellDrain = `${drainBtn(actor, `Resist the spell's Drain (${esc(p.spellName)})`, { drainStr: p.drainStr, force: p.force, sorceryRating: skillRating(actor, /^sorcery/i), spellName: p.spellName,
       drainIsPhysical: SR3EAnchoring._physical(actor, p.force), spellCategory: p.category })}`;
     const second = ctx.attempt >= 2 || destroyed;
     await card(actor, `🔗 ${esc(p.spellName)} — not linked`,
-      `<div class="sr-staging-result">${destroyed ? 'All 1s: the anchor is destroyed (MitS p.72). ' : ''}The spell is <strong>not linked</strong>${second ? ' — both Drains are owed now: the spell\'s and the Linking Test\'s' : ''} (p.72).</div>
+      `<div class="sr-staging-result">${destroyed ? 'All 1s: the anchor is destroyed (MitS p.71). ' : ''}The spell is <strong>not linked</strong>${second ? ' — both Drains are owed now: the spell\'s and the Linking Test\'s' : ''} (p.71).</div>
        ${second && !destroyed ? spellDrain : ''}
        ${drainBtn(actor, `Resist Linking Drain (${drain.tn}${drain.level})`, { drainStr: '', force: p.force, sorceryRating: 0, spellName: `Linking ${p.spellName}`, drainIsPhysical: SR3EAnchoring._physical(actor, p.force, p.detection?.force),
         drainTNOverride: drain.tn, drainLevel: drain.level })}
        ${destroyed ? spellDrain : ''}`);
   },
 
-  /* ── Triggering · p.72 ─────────────────────────────────────────────── */
+  /* ── Triggering · p.71 ─────────────────────────────────────────────── */
 
   async trigger(actor, itemId) {
     const item = actor.items.get(itemId);
@@ -196,7 +198,7 @@ export const SR3EAnchoring = {
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${item.name} — trigger` },
       content: `<div style="font-size:12px">
-        <p style="margin:0 0 6px">${esc(a.spellName)} [F${a.force}], <strong>${a.dice}</strong> dice noted at linking. The anchor is the caster: it can aim at ${esc(Anchoring.targeting(a))}. The owner's Drain for the spell comes after (MitS p.72).</p>
+        <p style="margin:0 0 6px">${esc(a.spellName)} [F${a.force}], <strong>${a.dice}</strong> dice noted at linking. The anchor is the caster: it can aim at ${esc(Anchoring.targeting(a))}. The owner's Drain for the spell comes after (MitS p.71).</p>
         <div style="max-height:160px;overflow:auto">${rows.map(r => `<label style="display:flex;gap:6px"><input type="checkbox" class="an-t" value="${actorRef(r)}" ${r.id === actor.id ? 'checked' : ''} style="appearance:auto;-webkit-appearance:checkbox"/> ${esc(r.name)}</label>`).join('')}</div>
         <label>Damage Level (a damaging spell) <select id="an-lvl">${['L', 'M', 'S', 'D'].map(l => `<option ${l === 'M' ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         ${detect ? `<p style="color:var(--sr-muted)">The detection spell is rolled by the card for what it senses: ${a.detection.dice} dice (MitS p.71).</p>` : ''}
@@ -211,7 +213,7 @@ export const SR3EAnchoring = {
     if (!out) return;
     const targets = out.targets.map(r => actorFrom(r)).filter(Boolean);
     if (!targets.length) { ui.notifications.warn('Pick a target (the anchor can always aim at itself or its holder).'); return; }
-    if (!detect && targets.length > 1) ui.notifications.warn('Without a detection spell the anchor can only target itself or its holder (p.72) — rolled anyway.');
+    if (!detect && targets.length > 1) ui.notifications.warn('Without a detection spell the anchor can only target itself or its holder (p.71) — rolled anyway.');
     const Item = game.sr3e.SR3EItem;
     const force = a.force;
     const primary = targets[0];
@@ -235,7 +237,7 @@ export const SR3EAnchoring = {
       isDetection: false, anchor: { itemId, owner: actorRef(actor) },
     };
     await card(actor, `⚓ ${esc(item.name)} goes off`,
-      `<div class="sr-roll-meta">${esc(a.spellName)} [F${a.force}] at ${esc(context.targetNames)}, rolled with the <strong>${a.dice}</strong> dice noted at linking. ${/^\s*[sp]/i.test(a.duration ?? '') ? 'If it is sustained, the anchor holds it: when you mark it sustained, tick “held by a focus” — it costs the owner no TN (p.72).' : ''}</div>`);
+      `<div class="sr-roll-meta">${esc(a.spellName)} [F${a.force}] at ${esc(context.targetNames)}, rolled with the <strong>${a.dice}</strong> dice noted at linking. ${/^\s*[sp]/i.test(a.duration ?? '') ? 'If it is sustained, the anchor holds it: when you mark it sustained, tick “held by a focus” — it costs the owner no TN (p.71).' : ''}</div>`);
     // Instant, or an expendable anchor: it is used up once it goes off — offered at the end (Turn off), never done for you.
     await actor.rollPool(Math.max(1, Anchoring.triggerDice(a)), tn, `⚓ ${item.name}: ${a.spellName} [F${force}] → ${context.targetNames}`, {
       isSpellRoll: true, edgeSkill: '', spellContext: context, rawDamage: context.rawDamage, damageBase, attackerActorId: actorRef(actor),
@@ -244,7 +246,7 @@ export const SR3EAnchoring = {
     await item.update({ 'system.anchor.triggered': true });
   },
 
-  /* ── Turning off, astral defeat · pp.72-73 ─────────────────────────── */
+  /* ── Turning off, astral defeat · p.71 ─────────────────────────── */
 
   async turnOff(actor, itemId) {
     const item = actor.items.get(itemId);
@@ -252,12 +254,17 @@ export const SR3EAnchoring = {
     if (!item || !f) return;
     const a = f.anchor;
     const after = Anchoring.afterUse({ reusable: Anchoring.isReusable(f.kind) });
-    const owesDrain = Anchoring.isActive(a) && !a.triggered;
-    await item.update({ 'system.anchor': {}, ...(after.burnedOut ? { 'system.focusDestroyed': true, 'system.focusActive': false } : {}) });
+    await item.update({ 'system.anchor': emptied(), ...(after.burnedOut ? { 'system.focusDestroyed': true, 'system.focusActive': false } : {}) });
     await card(actor, `⏹ ${esc(item.name)} turned off`,
-      `<div class="sr-staging-result">${after.burnedOut ? 'An expendable anchor is <strong>used up</strong> once it is deactivated.' : 'A reusable anchor must have its spell <strong>linked again</strong> before it can be triggered (MitS p.73).'}</div>
-       ${owesDrain ? `<div class="sr-roll-meta">It was never triggered, but the owner still owes the stored spell's Drain (p.72).</div>
-       ${drainBtn(actor, `Resist ${esc(a.spellName)} Drain`, { drainStr: a.drainStr, force: a.force, sorceryRating: skillRating(actor, /^sorcery/i), spellName: a.spellName, drainIsPhysical: SR3EAnchoring._physical(actor, a.force), spellCategory: a.category })}` : ''}`);
+      `<div class="sr-staging-result">${after.burnedOut ? 'An expendable anchor is <strong>used up</strong> once it is deactivated.' : 'A reusable anchor must have its spell <strong>linked again</strong> before it can be triggered (MitS p.71).'}</div>
+       ${SR3EAnchoring._drainStillOwed(actor, a)}`);
+  },
+
+  /** Deactivated or destroyed before it ever went off: the owner takes the stored spell's Drain all the same (MitS p.71). '' otherwise. */
+  _drainStillOwed(actor, a) {
+    if (!Anchoring.owesDrainUnused(a)) return '';
+    return `<div class="sr-roll-meta">It was never triggered, but the owner still owes the stored spell's Drain (MitS p.71).</div>
+       ${drainBtn(actor, `Resist ${esc(a.spellName)} Drain`, { drainStr: a.drainStr, force: a.force, sorceryRating: skillRating(actor, /^sorcery/i), spellName: a.spellName, drainIsPhysical: SR3EAnchoring._physical(actor, a.force), spellCategory: a.category })}`;
   },
 
   async defeated(actor, itemId) {
@@ -267,7 +274,7 @@ export const SR3EAnchoring = {
     let killed = null;
     await foundry.applications.api.DialogV2.wait({
       window: { title: 'Anchor in astral combat' },
-      content: '<p style="font-size:12px">An active anchor can be attacked in astral combat; the spell itself cannot (MitS p.73). Was it merely defeated, or killed?</p>',
+      content: '<p style="font-size:12px">An active anchor can be attacked in astral combat; the spell itself cannot (MitS p.71). Was it merely defeated, or killed?</p>',
       buttons: [
         { label: 'Defeated', action: 'd', default: true, callback: () => { killed = false; } },
         { label: 'Killed (enchantment gone for good)', action: 'k', callback: () => { killed = true; } },
@@ -276,10 +283,10 @@ export const SR3EAnchoring = {
     });
     if (killed === null) return;
     const r = Anchoring.whenDefeated({ duration: f.anchor.duration, killed });
-    if (killed) await item.update({ 'system.focusDestroyed': true, 'system.focusActive': false, 'system.anchor': {} });
+    if (killed) await item.update({ 'system.focusDestroyed': true, 'system.focusActive': false, 'system.anchor': emptied() });
     await card(actor, `⚔ ${esc(item.name)} in astral combat`,
       `<div class="sr-staging-result">${killed ? 'The anchor is <strong>killed</strong>: it loses its enchantment permanently.' : r.triggers ? `Defeated — the instant spell <strong>${esc(f.anchor.spellName)}</strong> goes off now.` : `Defeated — the linked ${esc(f.anchor.spellName)} is <strong>lost</strong>.`}</div>
-       ${r.triggers ? `<div class="sr-roll-meta">Use ⚡ Trigger to roll it (its Drain is the owner's). The anchor stays linked until you turn it off.</div>` : ''}`);
-    if (!killed && r.lost) await item.update({ 'system.anchor': {} });
+       ${r.triggers ? `<div class="sr-roll-meta">Use ⚡ Trigger to roll it (its Drain is the owner's). The anchor stays linked until you turn it off.</div>` : SR3EAnchoring._drainStillOwed(actor, f.anchor)}`);
+    if (!killed && r.lost) await item.update({ 'system.anchor': emptied() });
   },
 };

@@ -388,7 +388,7 @@ export class GearData extends foundry.abstract.TypeDataModel {
         spent:  new NumberField({ integer: true, initial: 0, min: 0 }),
         bonded: new BooleanField({ initial: false }),
       })),
-      // An ANCHOR focus's stored spell (MitS pp.70-73, TODO 392; rules in data/anchoring.mjs): `{ spellName, spellId, force, dice,
+      // An ANCHOR focus's stored spell (MitS pp.70-72, TODO 392; rules in data/anchoring.mjs): `{ spellName, spellId, force, dice,
       // drainStr, spellType, spellTarget, category, duration, trigger, detection:{name,force,dice,drainStr}, linkedAt, active }`.
       // Empty = nothing linked. `anchorOwnerRef` is the bonder (the one who owes the Drain when it goes off).
       anchor:       new ObjectField({ initial: () => ({}) }),
