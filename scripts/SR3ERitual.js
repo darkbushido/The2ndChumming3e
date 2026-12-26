@@ -6,6 +6,7 @@
  * kept and a reload loses nothing. Every roll is `rollThen`, so explosions are 💥 clicks and the next card waits.
  * ⚠ Offer, never apply: a test posts a card; Drain is a button per member; withdrawing and losing dice are buttons.
  */
+import { SkillRules } from './data/skill-rules.mjs';
 import { RitualSorcery as R, SENDING_LABELS, LINK_LABELS } from './data/ritual-sorcery.mjs';
 import { actorRef, actorFrom } from './data/actor-ref.mjs';
 
@@ -18,7 +19,7 @@ export const SR3ERitual = {
   /** An actor's Sorcery rating and whether Ritual Sorcery is a specialisation of it. */
   sorceryOf(actor) {
     const sk = actor.items.find(i => i.type === 'skill' && /^sorcery$/i.test(i.name));
-    const spec = (sk?.system?.specialisations ?? []).some(s => /ritual/i.test(s.name ?? ''));
+    const spec = SkillRules.specBonus(sk?.system, /ritual/i);
     return { rating: game.sr3e.SR3EActor.sorceryRating(actor), spec };
   },
 

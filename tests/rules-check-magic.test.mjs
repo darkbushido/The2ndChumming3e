@@ -11,6 +11,8 @@ const { SR3EActor } = await import('../scripts/documents/SR3EActor.js');
 const { SR3EItem } = await import('../scripts/documents/SR3EItem.js');
 const { AstralCombat } = await import('../scripts/data/astral-combat.mjs');
 const { SkillRules } = await import('../scripts/data/skill-rules.mjs');
+const { RitualSorcery } = await import('../scripts/data/ritual-sorcery.mjs');
+const { SpellPoolCap } = await import('../scripts/data/spell-pool-cap.mjs');
 
 export const name = 'rules-check-magic';
 
@@ -59,4 +61,20 @@ export async function run(t) {
   t.is('the listed level is used', SkillRules.specBonus({ specialisations: [{ name: 'Astral Combat', level: 3 }] }, re), 3);
   t.is('the old single string is worth 2', SkillRules.specBonus({ specialisation: 'astral combat' }, re), 2);
   t.is('no such specialisation is 0', SkillRules.specBonus({ specialisations: [{ name: 'Spellcasting', level: 3 }] }, re), 0);
+  t.is('a ritual member adds the specialisation level', RitualSorcery.memberDice({ sorcery: 5, spec: 3 }), 8);
+
+  // Every Sorcery Test reads the list, never only the old string.
+  const actorSrc = readSource('scripts/documents/SR3EActor.js');
+  const itemSrc  = readSource('scripts/documents/SR3EItem.js');
+  t.ok('Spell Defense reads the specialisation list', /SkillRules\.specBonus\(sorcery\?\.system, \/spell\.\?defense\/i\)/.test(actorSrc));
+  t.ok('Dispelling reads it', /SkillRules\.specBonus\(sorcerySkill\?\.system, \/dispel\/i\)/.test(actorSrc));
+  t.ok('casting reads it', /SkillRules\.specBonus\(sorcerySkill\?\.system, \/spellcasting\/i\)/.test(itemSrc));
+  t.ok('casting several reads it', /SkillRules\.specBonus\(sorcery\?\.system, \/spellcasting\/i\)/.test(itemSrc));
+  t.ok('ritual sorcery reads it', /SkillRules\.specBonus\(sk\?\.system, \/ritual\/i\)/.test(readSource('scripts/SR3ERitual.js')));
+
+  // SR3 p.180 - no more Spell Pool dice than Sorcery dice allocated, on Spell Defense, Reflecting and Dispelling.
+  t.is('2 Sorcery dice take 2 of 6 pool dice', SpellPoolCap.sorceryTest(6, 2), 2);
+  t.ok('Spell Defense caps the Spell Pool', /spl = SpellPoolCap\.sorceryTest\(splWant, sor\);/.test(actorSrc));
+  t.ok('Reflecting caps it (MitS p.78)', /spl: SpellPoolCap\.sorceryTest\(Math\.min\(n\('#rf-spl'\), spellAvail\), n\('#rf-sor'\)\)/.test(actorSrc));
+  t.ok('Dispelling caps it', /const maxSpell   = SpellPoolCap\.sorceryTest\(availSpell, sorceryDice\);/.test(actorSrc));
 }

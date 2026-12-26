@@ -100,6 +100,8 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Spell Defense, Reflecting and Dispelling take no more Spell Pool dice than Sorcery dice** (SR3 p.180, MitS p.78), as casting already did.
+- **A Sorcery specialisation bought or added on the sheet now counts** for spellcasting, Spell Defense, Dispelling and ritual sorcery; only the old single-specialisation box was read.
 - **A tie in astral combat goes to the attacker** at base damage, as in melee (SR3 pp.122, 174), instead of doing nothing.
 - **Astral combat: a weapon focus wielder may roll Sorcery instead of the weapon skill** (SR3 p.174), and a spirit in astral form rolls its Force instead of being asked to default.
 - **An active weapon focus in astral combat uses Charisma instead of Strength** (SR3 p.191): the card added both. A projecting character who has to default now defaults on Charisma (p.173).

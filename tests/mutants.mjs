@@ -12866,4 +12866,24 @@ MUTANTS.push(
     method: 'focusReader', was: 'an astral weapon focus added Charisma AND Strength (SR3 p.191: Charisma instead)',
     impl(actor) { return actor; },
   },
+  {
+    id: 'magic-spelldefense-pool-uncapped', suite: 'rules-check-magic',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'spl = SpellPoolCap.sorceryTest(splWant, sor);', from: 'spl = splWant;' },
+    was: 'Spell Defense took any number of Spell Pool dice (SR3 p.180: no more than the Sorcery dice)',
+  },
+  {
+    id: 'magic-reflect-pool-uncapped', suite: 'rules-check-magic',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "spl: SpellPoolCap.sorceryTest(Math.min(n('#rf-spl'), spellAvail), n('#rf-sor'))", from: "spl: Math.min(n('#rf-spl'), spellAvail)" },
+    was: 'Reflecting took any number of Spell Pool dice (MitS p.78)',
+  },
+  {
+    id: 'magic-dispel-pool-uncapped', suite: 'rules-check-magic',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'const maxSpell   = SpellPoolCap.sorceryTest(availSpell, sorceryDice);', from: 'const maxSpell   = availSpell;' },
+    was: 'Dispelling took the whole Spell Pool (SR3 p.180)',
+  },
+  {
+    id: 'magic-sorcery-spec-string-only', suite: 'rules-check-magic', module: '../scripts/data/skill-rules.mjs', klass: 'SkillRules',
+    method: 'specBonus', was: 'a specialisation in the list added no dice: only the old single string was read',
+    impl(system, re) { return re.test(String(system?.specialisation ?? '').trim()) ? 2 : 0; },
+  },
 );

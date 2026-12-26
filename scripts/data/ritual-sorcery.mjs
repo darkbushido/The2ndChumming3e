@@ -47,10 +47,10 @@ export const RitualSorcery = {
   overSize: members => (members ?? []).length > RitualSorcery.maxTeam(members),
 
   /**
-   * One member's dice: Sorcery, or the Ritual Sorcery specialisation (p.34 — a specialisation, +2 as dispelling
-   * counts it elsewhere in this system). The spotter adds none (p.37).
+   * One member's dice: Sorcery, plus the Ritual Sorcery specialisation's bonus (p.34). `spec` is that bonus
+   * in dice; `true` is the chargen gap of 2. The spotter adds none (p.37).
    */
-  memberDice: m => (m?.spotter ? 0 : nat(m?.sorcery) + (m?.spec ? 2 : 0)),
+  memberDice: m => (m?.spotter ? 0 : nat(m?.sorcery) + (m?.spec === true ? 2 : nat(m?.spec))),
 
   /** The Ritual Pool: the members' dice combined at the start; it does not refresh (p.36). */
   pool: members => (members ?? []).reduce((s, m) => s + RitualSorcery.memberDice(m), 0),

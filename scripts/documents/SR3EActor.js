@@ -23,6 +23,7 @@ import { AreaEffect } from '../data/area-effect.mjs';
 import { MeleeProne } from '../data/melee-prone.mjs';
 import { OpenSteps, STEP_BUTTONS } from '../data/open-steps.mjs';
 import { SpellDefense } from '../data/spell-defense.mjs';
+import { SpellPoolCap } from '../data/spell-pool-cap.mjs';
 import { VehicleSpell } from '../data/vehicle-spell.mjs';
 import { Centering, Shielding, Reflecting } from '../data/metamagic.mjs';
 import { WillingTarget } from '../data/willing-target.mjs';
@@ -12418,9 +12419,9 @@ _prepareCharacter(sys, attr) {
   static async promptSpellDefenseFor(actor, opts = {}) {
     const sorcery      = actor.items.find(i => i.type === 'skill' && /sorcery/i.test(i.name));
     const sorRating    = sorcery?.system?.rating ?? 0;
-    const hasSDSpec    = /spell.?defense/i.test(sorcery?.system?.specialisation ?? '');
-    const sorEffective = hasSDSpec ? sorRating + 2 : sorRating;
-    const specNote     = hasSDSpec ? ` (${sorRating}+2 spec)` : '';
+    const sdSpec       = SkillRules.specBonus(sorcery?.system, /spell.?defense/i);
+    const sorEffective = sorRating + sdSpec;
+    const specNote     = sdSpec ? ` (${sorRating}+${sdSpec} spec)` : '';
     const spellAvail   = actor.system.derived?.availableSpellPool ?? 0;
 
     /* Who is protected · SR3 p.183 (TODO 370). Scene tokens, else everyone; yourself ticked on a fresh
@@ -12503,6 +12504,7 @@ _prepareCharacter(sys, attr) {
           </label>
         </div>
         ${declared ? '<p style="margin:6px 0 0;font-size:11px;color:var(--sr-muted)">Dice are already declared this turn — only the subjects change.</p>' : ''}
+        <p style="margin:6px 0 0;font-size:11px;color:var(--sr-muted)">No more Spell Pool dice than Sorcery dice allocated (SR3 p.180).</p>
         <p style="margin:12px 0 4px;font-size:12px">Protecting (same plane, within ${SpellDefense.range(SR3EActor.skillMagic(actor.system.attributes))} m — p.183):
           <span id="sd-count" style="color:var(--sr-muted)"></span></p>
         <div class="sr-target-list" style="max-height:180px;overflow:auto">${subjectRows}</div>
@@ -12515,12 +12517,15 @@ _prepareCharacter(sys, attr) {
           callback: (_e, _b, dialog) => {
             const el = dialog.element;
             sor = Math.min(Math.max(0, parseInt(el.querySelector('#sd-sor')?.value) || 0), sorEffective);
-            spl = Math.min(Math.max(0, parseInt(el.querySelector('#sd-spl')?.value) || 0), spellAvail);
+            const splWant = Math.min(Math.max(0, parseInt(el.querySelector('#sd-spl')?.value) || 0), spellAvail);
+            spl = SpellPoolCap.sorceryTest(splWant, sor);                       // SR3 p.180
+            if (spl < splWant) ui.notifications.warn(`${actor.name}: ${spl} Spell Pool dice, no more than the ${sor} Sorcery dice allocated (SR3 p.180).`);
             subjects = [...el.querySelectorAll('.sd-subject:checked')].map(c => c.value);
             const n = id => Math.max(0, parseInt(el.querySelector(id)?.value) || 0);
             if (knowsShield) shield = { sor: n('#sh-sor'), spl: Math.min(n('#sh-spl'), spellAvail),
               subjects: [...el.querySelectorAll('.sh-subject:checked')].map(c => c.value) };
-            if (knowsReflect) reflect = { sor: n('#rf-sor'), spl: Math.min(n('#rf-spl'), spellAvail) };
+            // "the same limitations as spell defense" (MitS p.78)
+            if (knowsReflect) reflect = { sor: n('#rf-sor'), spl: SpellPoolCap.sorceryTest(Math.min(n('#rf-spl'), spellAvail), n('#rf-sor')) };
           }
         },
         { label: 'None', action: 'none' },
@@ -13710,8 +13715,8 @@ _prepareCharacter(sys, attr) {
     // Find Sorcery skill and check Dispelling specialisation
     const sorcerySkill  = this.items.find(i => i.type === 'skill' && /sorcery/i.test(i.name));
     const sorceryRating = sorcerySkill?.system?.rating ?? 0;
-    const sorcerySpec   = sorcerySkill?.system?.specialisation ?? '';
-    const hasDispelSpec = /dispel/i.test(sorcerySpec);
+    const specBonus     = SkillRules.specBonus(sorcerySkill?.system, /dispel/i);
+    const hasDispelSpec = specBonus > 0;
 
     // Dialog: gather spell info
     let force = null, originalSuccesses = null, drainCode = '', dispelCategory = '', cancelled = true;
@@ -13722,7 +13727,7 @@ _prepareCharacter(sys, attr) {
         <div style="font-size:12px;margin-bottom:8px">
           Sorcery dice:
           <strong>${hasDispelSpec
-            ? `${sorceryRating} <span style="color:var(--sr-accent)">(${sorceryRating + 2})</span> — Dispelling spec`
+            ? `${sorceryRating} <span style="color:var(--sr-accent)">(${sorceryRating + specBonus})</span> — Dispelling spec`
             : (sorceryRating || '(none)')
           }</strong>
         </div>
@@ -13756,23 +13761,24 @@ _prepareCharacter(sys, attr) {
     });
     if (cancelled || force === null) return null;
 
-    const specBonus   = hasDispelSpec ? 2 : 0;
     const sorceryDice = Math.max(0, sorceryRating + specBonus);
 
     const spBase    = SR3EActor.spellPoolFor(this.system.attributes ?? {}) ?? 0;   // F5
     const spTotal   = spBase + (this.system.spellPoolMod ?? 0);
     const spSpent   = this.system.spellPoolSpent ?? 0;
     const availSpell = Math.max(0, spTotal - spSpent);
+    const maxSpell   = SpellPoolCap.sorceryTest(availSpell, sorceryDice);   // SR3 p.180
 
     let spellDice = 0;
-    if (availSpell > 0) {
+    if (maxSpell > 0) {
       spellDice = null;   // Esc and ✕ stop the dispel; Skip rolls it without the pool
       await foundry.applications.api.DialogV2.wait({
         window: { title: `${this.name} — Spell Pool (Dispel)` },
         content: `
           <p>Allocate Spell Pool dice to the dispel roll.</p>
-          <p style="font-size:11px;color:var(--sr-muted)">Available: <strong>${availSpell}</strong> dice (0 = none)</p>
-          <input type="number" id="dispel-spell-dice" min="0" max="${availSpell}" value="0" style="width:80px"/>
+          <p style="font-size:11px;color:var(--sr-muted)">Available: <strong>${maxSpell}</strong> dice (0 = none)</p>
+          <p style="font-size:11px;color:var(--sr-muted)">${SpellPoolCap.note(availSpell, sorceryDice)}</p>
+          <input type="number" id="dispel-spell-dice" min="0" max="${maxSpell}" value="0" style="width:80px"/>
         `,
         buttons: [
           {
@@ -13780,7 +13786,7 @@ _prepareCharacter(sys, attr) {
             action: 'confirm',
             default: true,
             callback: (_e, _b, dialog) => {
-              spellDice = Math.min(availSpell, Math.max(0, parseInt(dialog.element.querySelector('#dispel-spell-dice')?.value) || 0));
+              spellDice = Math.min(maxSpell, Math.max(0, parseInt(dialog.element.querySelector('#dispel-spell-dice')?.value) || 0));
             }
           },
           { label: 'Skip', action: 'skip', callback: () => { spellDice = 0; } },
@@ -13803,7 +13809,7 @@ _prepareCharacter(sys, attr) {
     const spellPoolForDrain = Math.max(0, spTotal - (this.system.spellPoolSpent ?? 0));
 
     const sorceryLabel = hasDispelSpec
-      ? `Sorcery ${sorceryRating} (${sorceryRating + 2}) — Dispelling`
+      ? `Sorcery ${sorceryRating} (${sorceryRating + specBonus}) — Dispelling`
       : `Sorcery ${sorceryRating}`;
     const label = `✦ ${this.name} — Dispel [F${force}] ${sorceryLabel}${dispelFocus.dice ? ` + ${dispelFocus.parts.join(', ')}` : ''}`;
 

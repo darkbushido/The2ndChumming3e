@@ -48,6 +48,7 @@ import { PermanentSpell } from '../data/permanent-spell.mjs';
 import { Hands } from '../data/hands.mjs';
 import { TwoWeapon } from '../data/two-weapon.mjs';
 import { SpellPoolCap } from '../data/spell-pool-cap.mjs';
+import { SkillRules } from '../data/skill-rules.mjs';
 import { ActorRef, actorFrom, actorRef, tokenRows } from '../data/actor-ref.mjs';
 import { Foci } from '../data/foci.mjs';
 import { SpellPerTarget } from '../data/spell-per-target.mjs';
@@ -5829,10 +5830,10 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     // Find Sorcery skill
     const sorcerySkill       = actor.items.find(i => i.type === 'skill' && /sorcery/i.test(i.name));
     const sorceryRating      = sorcerySkill?.system?.rating ?? 0;
-    const sorcerySpec        = sorcerySkill?.system?.specialisation ?? '';
-    const hasSpellcastingSpec = /spellcasting/i.test(sorcerySpec);
+    const castSpec           = SkillRules.specBonus(sorcerySkill?.system, /spellcasting/i);
+    const hasSpellcastingSpec = castSpec > 0;
     // Dice this spell may roll: all of Sorcery, or its share of a multi-spell action.
-    const allocated = multi ? multi.sorceryDice : sorceryRating + (hasSpellcastingSpec ? 2 : 0);
+    const allocated = multi ? multi.sorceryDice : sorceryRating + castSpec;
 
     // Area spells are encoded by an "(A)" suffix on the Range code (e.g. "LOS (A)").
     const isAoE     = /\(A\)/i.test(this.system.range ?? '');
@@ -5889,7 +5890,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
         <div style="font-size:12px;margin-bottom:8px">
           Sorcery dice:
           <strong>${multi ? `${allocated} (this spell's share, ${multi.index + 1} of ${multi.count})` : hasSpellcastingSpec
-            ? `${sorceryRating} <span style="color:var(--sr-accent)">(${sorceryRating + 2})</span> — Spellcasting spec`
+            ? `${sorceryRating} <span style="color:var(--sr-accent)">(${sorceryRating + castSpec})</span> — Spellcasting spec`
             : (sorceryRating || '(none)')
           }</strong>
           <div style="color:var(--sr-muted);margin-top:4px">
@@ -6246,7 +6247,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
     const targetNames  = targetActors.length ? targetActors.map(t => t.name).join(', ')
                        : (isAoE ? `area (${aoeRadius}m)` : '—');
     const sorceryLabel = hasSpellcastingSpec
-      ? `Sorcery ${sorceryRating} (${sorceryRating + 2}) — Spellcasting`
+      ? `Sorcery ${sorceryRating} (${sorceryRating + castSpec}) — Spellcasting`
       : `Sorcery ${sorceryRating}`;
     const helped       = [...focusRoll.parts, ...aidRoll.parts];   // foci and an elemental's dice are named, as on the Drain card
     const label        = `🔮 ${this.name} [F${force}] ${sorceryLabel}${helped.length ? ` + ${helped.join(', ')}` : ''} → ${targetNames}`
@@ -6355,7 +6356,7 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
   static async castSeveral(actor, { physicalDice = false } = {}) {
     const sorcery   = actor.items.find(i => i.type === 'skill' && /sorcery/i.test(i.name));
     const rating    = sorcery?.system?.rating ?? 0;
-    const bonus     = /spellcasting/i.test(sorcery?.system?.specialisation ?? '') ? 2 : 0;
+    const bonus     = SkillRules.specBonus(sorcery?.system, /spellcasting/i);
     const dice      = rating + bonus;
     const spells    = actor.items.filter(i => i.type === 'spell');
     if (!spells.length || rating < 1) {

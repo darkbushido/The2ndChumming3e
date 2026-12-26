@@ -75,7 +75,7 @@ dual being in astral combat (**Body + Combat Pool**, SR3 p.174). TN is `astralSo
 **Astral attack side** · *SR3 p.174, p.176* — `SR3EActor.astralAttackPool`: only `'astral'` adds the **Astral Combat Pool**;
 every other mode (dual, physical, none) is a dual being and adds the **Combat Pool**; each corner carries its `poolKind`
 and the resolver charges that pool. `SR3EActor.astralDamageCode` is the Astral Damage Codes Table: a spirit **(Force)M**;
-an astral being **(Charisma)M**, armed **the focus's own code with Charisma for Strength** (p.191, `AstralCombat.focusReader`
+an astral being **(Charisma)M**, armed **the focus's own code with Charisma for Strength** (SR3 p.191, `AstralCombat.focusReader`
 - a (STR+3)M sword is (CHA+3)M); any other dual being **(Strength)M** (effective Strength) or, armed, the weapon's own
 code. `rollAstralCombat`'s `_getAstralInfo` uses it for both corners; the card's damage field stays editable. ⚠ Never
 default a dual being to Charisma.
