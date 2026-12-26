@@ -416,7 +416,7 @@ packs are **generated from the catalogue** by `tools/build-edges-flaws.mjs` (`sr
 
 ### The hooks of TODO 434 — what each one does (all warn and offer; nothing is applied unasked)
 - **Surprise Test** (SR3 p.109): the sheet's **⚡ Surprise** button (`SR3EEdgesFlaws.surpriseTest`, `EdgesFlaws.surpriseTest`): Reaction dice against TN 4, -2 for an ambusher who
-  delayed, never below 2; dice and TN editable in the dialog. **Lightning Reflexes** (+1 Reaction per 2 points, at most 3; the book says Surprise only, *not* Initiative, so the TODO's
+  delayed, never below 2; dice and TN editable in the dialog. The result is **remembered** (TODO 440, combat-resolution.md, *Surprise*). **Lightning Reflexes** (+1 Reaction per 2 points, at most 3; the book says Surprise only, *not* Initiative, so the TODO's
   word "Initiative" was read as this), **Combat Paralysis** +2 TN, **Deaf** +4 TN.
 - **Perception dialog**: `EdgesFlaws.senseOffers/senseTotal` — Blind +6, Deaf +4 (sound), Night Blindness +2 only in Full Darkness or Minimal Light are ticked; **Color Blind +4 is offered unticked**.
   The vision reminder and ranged window carry the same as a `⚖` note (they do not change the window's numbers). **Night Vision** adds natural low-light in `detectVision` unless the eyes are replaced.

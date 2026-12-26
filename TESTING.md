@@ -5627,3 +5627,14 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* Someone attacks that spirit in melee: its corner defends with the same Reaction dice and Damage Code.
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* An air elemental's sheet says the book gives it powers only; attacking anyway warns and goes on.
 - [ ] After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
+
+## 243. ⚡ Surprise is remembered (TODO 440, SR3 p.109; JS only, **reload all clients, the GM's first**; an encounter with two player characters and two hostile NPC tokens, at least one unlinked pair)
+- [ ] Before Begin Encounter, each rolls **⚡ Surprise** from the sheet (players from their own seats). One card appears and is rewritten after each roll; a 6 rolled on with 💥 counts in the final number.
+- [ ] The card names who is surprised by whom; equal successes surprise both; someone beaten by every opponent reads *completely surprised*. A hidden token is not named on the card.
+- [ ] The combat tracker tags the surprised; the tooltip names the surprisers. The **⚡ Surprise** button shows for the GM only.
+- [ ] A surprised character attacks the one who surprised him: a warning on picking the target and a line above Combat Pool (ranged), both lines on the melee boxing card; the attack still goes through. Attacking someone he beat warns of nothing.
+- [ ] The surpriser attacks the surprised: the dodge window and the Damage Resistance card carry the no Combat Pool line (try a vehicle-mounted weapon and a spell too).
+- [ ] Two unlinked copies of one NPC: only the token that rolled is tagged and warned.
+- [ ] End the surprised character's turn (the player's End Turn and the GM's): the tag and warnings go. A new round: all gone without touching anything.
+- [ ] GM window: change successes and sides, tick a name by hand, tick *action passed*, **Clear surprise**; each rewrites the card and tracker.
+

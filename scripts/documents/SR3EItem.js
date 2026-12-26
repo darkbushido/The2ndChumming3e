@@ -441,6 +441,9 @@ export class SR3EItem extends Item {
     const atkReach = atkR.total;
     const defReach = defR.total;
 
+    // Surprise (SR3 p.109, TODO 440): warns, never refuses. The boxing card is where both sides put in Combat Pool.
+    const surpriseNotes = [game.sr3e.SR3ESurprise?.warnAction(actor, targetActor), game.sr3e.SR3ESurprise?.defenceNote(targetActor, actor)].filter(Boolean);
+
     // SR3 Default Table — either side may lack the skill. Prompt each defaulter
     // (attacker first, then defender) and patch their pool info / TN modifier.
     const _applyMeleeDefault = async (info, dActor, who, weapon) => {
@@ -695,6 +698,7 @@ export class SR3EItem extends Item {
       autoProne:        _mProne,
       // Movement the flow applied itself (no window, p.108, TODO 390) · and an Interception's note (p.108).
       autoMoveNote:     _mMoveNote || null,
+      surpriseNotes,                                  // TODO 440 — shown on the boxing card
       interception:     intercept === true,
       calledShot:       calledShot.calledShot,
       charging:         calledShot.charging === true,
@@ -1857,6 +1861,7 @@ export class SR3EItem extends Item {
   if (_gmSit) tnBreakdownParts.push(`GM situational modifier ${_gmSit > 0 ? '+' : ''}${_gmSit}`);
   if (negotiation?.movementNote) tnBreakdownParts.push(negotiation.movementNote);   // no GM window (TODO 373)
 
+  game.sr3e.SR3ESurprise?.warnAction(actor, targetActor);   // SR3 p.109 — warns, never refuses (TODO 440)
   const weaponOpts = await SR3EItem._promptWeaponRollOptions(targetActor, rawDamage, actor, extraTNMod,
     tnBreakdownParts.length ? tnBreakdownParts.join(' | ') : null, rangeInfo, calledShotAllowed,
     // Lock the attacker's TN field only when a GM actually adjudicated. `negotiation.mods`
@@ -2090,6 +2095,11 @@ export class SR3EItem extends Item {
     // Step 1: Target
     const targetActor = await SR3EItem._promptTarget(actor);
     if (!targetActor) return null;
+    // Surprise (SR3 p.109, TODO 440): the vehicle or its driver may be the one who was surprised. Warns, never refuses.
+    if (!game.sr3e.SR3ESurprise?.warnAction(actor, targetActor)) {
+      const driver = actorFrom(actor.system.driverActorId?.trim() ?? '');
+      if (driver) game.sr3e.SR3ESurprise?.warnAction(driver, targetActor);
+    }
 
     // Step 1b: Fire mode and RECOIL (SR3 p.151, p.153; TODO 282) — the mount's halving or compensation, a recoil adjuster, a gyro.
     // A laser and the water cannon have none (R3R p.88, SR3 p.307); a weapon of single shots has nothing to accumulate.
@@ -3249,6 +3259,7 @@ export class SR3EItem extends Item {
           ${missileRows}
           ${SR3EItem._aimRow(aimCtx)}
           ${game.sr3e.SR3EActor.karmaRollRow(actor)}
+          ${game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.actionNote(actor)) ?? ''}
           <div style="margin-bottom:8px;padding:6px 8px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:var(--r)">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:bold">
               <input type="checkbox" id="salsa-toggle"/> 💥 Confined Space (Chunky Salsa)?
@@ -3427,6 +3438,7 @@ export class SR3EItem extends Item {
             </div>
           ` : ''}
           ${game.sr3e.SR3EActor.karmaRollRow(actor)}
+          ${game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.actionNote(actor, targetActor)) ?? ''}
           <div style="margin:10px 0;padding:8px;background:var(--sr-surface);border-radius:var(--r)">
             <label>🎲 Combat Pool dice:
               <input type="number" id="sr-pool" value="0" min="0" max="${availPool}"
@@ -4325,6 +4337,7 @@ export class SR3EItem extends Item {
         <p style="margin-bottom:12px;font-size:11px;color:var(--sr-muted)">
           ${PoolBadge.html(availPool)}
         </p>
+        ${game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.defenceNote(defender, actorFrom(opts.attackerRef))) ?? ''}
         <div style="display:flex;flex-direction:column;gap:10px">
           <label style="display:flex;align-items:center;gap:8px">
             <input type="radio" name="dodge-choice" value="none" checked/>
@@ -4421,6 +4434,7 @@ export class SR3EItem extends Item {
       content: `
         <p style="margin-bottom:8px">${attackerName} is attacking <strong>${vehicle.name}</strong>
           with <strong>${weaponName}</strong> — <strong>${opts.attackSuccesses ?? 0}</strong> to beat.</p>
+        ${game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.defenceNote(rigger.driver, actorFrom(opts.attackerRef))) ?? ''}
         <p style="margin-bottom:8px;font-size:11px;color:var(--sr-muted)">
           SR3 p.149: Control Pool instead of Combat Pool. TN ${parts.join(', ')}.
           ${rigger.skill > 0 ? '' : '<br/>No skill for this vehicle — cap the dice by hand (p.85).'}
@@ -6049,6 +6063,9 @@ static async _promptFireMode(availableModes, actor, weapon, isHeavy = false, isS
      * against spells, unless the target of the spell is willing."* A non-damaging spell offers the choice
      * per target — defaulted from self / an owned or friendly actor, always the caster's to change. */
     let willingTargetIds = [];
+    // A spell aimed at someone who surprised the caster is an action against them (SR3 p.109, TODO 440). Warns, never refuses.
+    if (targetActors.length) targetActors.forEach(t => game.sr3e.SR3ESurprise?.warnAction(actor, t));
+    else game.sr3e.SR3ESurprise?.warnAction(actor);
     const isFling = SpellTarget.kind(this.system.target, this.name) === 'fling';   // a ranged attack (p.197)
     if (WillingTarget.canBeWilling(this.system.category) && !isFling && !isClout && targetActors.length) {
       const picked = await SR3EItem._promptWillingTargets(actor, targetActors, this.name, this.system.category);

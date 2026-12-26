@@ -8,14 +8,14 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 - `adept-powers.md` f4f3c66584ff
 - `chat-cards.md` f170ae64736c
-- `combat-resolution.md` 43244bc9d7ff
+- `combat-resolution.md` 9e472d8a13af
 - `data-model.md` 7155f88aabf4
 - `dice-and-defaulting.md` a75e4d4a2759
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` 52585a8f3afc
 - `initiative-and-vehicles.md` d1e8494e435d
-- `karma-and-economy.md` 1d5ff4f69a4c
+- `karma-and-economy.md` e8b914e9a089
 - `magic.md` a863f910d9ac
 - `matrix.md` cc8305b88f42
 - `melee-combat.md` b395214f23de
@@ -45,6 +45,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Called shots** — SR3 p.114
 - **Knockdown** — SR3 p.124, SR3 p.116
 - **Combat Pool** — SR3 p.43, SR3 p.104, SR3 p.169, SR3 p.285, SR3 p.282, SR3 p.189 — scripts/data/combat-pool.mjs, sr3e.js, tests/initiative.test.mjs
+- **Surprise — TODO 440** — SR3 p.109 — scripts/data/surprise.mjs, scripts/SR3ESurprise.js
 
 ## data-model
 - **Actor data model** — *(no citation: not audited)*

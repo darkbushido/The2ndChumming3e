@@ -6,6 +6,8 @@ What changed, for the people running games with it. Newest first.
 
 _0.9.2 was never released; its changes ship here._
 
+- **Surprise is remembered** (SR3 p.109). The ⚡ Surprise roll is kept for the Combat Turn: a card and the combat tracker show who is surprised by whom, and the attack, Combat Pool and dodge windows warn — nothing is blocked. The GM can change or clear it from the tracker.
+
 Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explains itself: spells, weapons, ware, drugs, gear, armour, vehicles, drones and Matrix gear each say what they do, how they resolve, and what the system does for you. The guides gain a page per spell category and per gear category, and a Sample Characters page.
 
 ### Before you upgrade

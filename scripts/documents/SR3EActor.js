@@ -6102,6 +6102,7 @@ _prepareCharacter(sys, attr) {
     shockStun:         ['SR3EActor', '_shockStunOutcome'],       // Body or Willpower (4) vs a shock weapon, p.124-125
     collisionBraking:  ['SR3ECollision', 'brakingRolled'],      // TODO 189 — the Braking Test, p.142
     concealPerception: ['SR3EConcealment', 'perceptionRolled'],
+    surpriseRecord:    ['SR3ESurprise', 'rolled'],               // TODO 440 — the Surprise Test's result, SR3 p.109
     visibleThreat:     ['SR3EVisibleThreat', 'rolled'],           // TODO 321 — scan the scene's tokens for visible weapons, p.231-232
     perception:        ['SR3EPerception', 'rolled'],           // TODO 304 — the sheet's 👁 Perception Test, p.231-232  // TODO 195 — Perception vs Concealability, p.231
     wrongParty:        ['SR3EContactRules', 'wrongPartyRolled'],   // TODO 431 — the Wrong Party Test, SRComp p.63
@@ -7450,6 +7451,7 @@ _prepareCharacter(sys, attr) {
             <div class="sr-melee-prone-note" style="font-size:11px;color:var(--sr-accent);margin:-2px 0 6px;text-align:center">
               ${MeleeProne.cardNote(ctx.autoProne ?? null, atk.name, def.name)}
             </div>` : ''}
+          ${(ctx.surpriseNotes ?? []).map(n => game.sr3e.SR3ESurprise?.banner(n) ?? '').join('')}
           <div class="sr-melee-boxing">
             ${_corner(atk.name, ctx.atkInfo, ctx.atkWeaponName, ctx.atkRawDamage, ctx.atkDamageBase,
                       ctx.atkReach ?? 0, ctx.atkTN, 'sr-melee-atk-pool', 'sr-melee-atk-tn', 'sr-melee-atk-damage', 'sr-melee-atk-skill-dice', 'attacker', ctx.attackerActorId)}
@@ -7870,6 +7872,7 @@ _prepareCharacter(sys, attr) {
         <p style="margin-bottom:8px;font-size:11px;color:var(--sr-amber)">
           Only Combat Pool dice may be used (p.124). Every dodge success cancels one of the
           attacker's net successes before damage is staged.</p>
+        ${game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.defenceNote(def, actorFrom(ctx.attackerActorId))) ?? ''}
         <label style="display:block">Combat Pool dice ${PoolBadge.html(avail)}:
           <input type="number" id="fd-dodge" value="0" min="0" max="${avail}" style="width:60px;margin-left:6px"/>
         </label>`,
@@ -8226,6 +8229,7 @@ _prepareCharacter(sys, attr) {
         exchangeId,
         defenderUuid:    targetActor.uuid,
         attackerName:    ctx.attackerName ?? 'The attacker',
+        attackerRef:     ctx.attackerActorId ?? null,   // TODO 440 — did they surprise the defender?
         weaponName:      ctx.rawDamage ?? 'the attack',
         attackSuccesses: ctx.attackSuccesses ?? 0,
         // So the defender sees the TN they are actually rolling against — dodging a
@@ -8309,6 +8313,7 @@ _prepareCharacter(sys, attr) {
       attackSuccesses: ctx.attackSuccesses ?? 0,
       burstRounds:     ctx.burstRounds   ?? 0,
       shotgunSpread:   ctx.shotgunSpread ?? 0,
+      attackerRef:     ctx.attackerActorId ?? null,   // TODO 440
     }, { fallback: { dice: 0 } });
     const wanted    = Math.min(Math.max(0, declared?.dice ?? 0), rigger.cap);
     const committed = wanted > 0 ? await rigger.driver.spendControlPool(wanted) : 0;
@@ -10936,6 +10941,7 @@ _prepareCharacter(sys, attr) {
           <div class="sr-roll-meta">
             Incoming: <strong>${stagedPower}${effStagedLevel} ${trackLabel}</strong>
           </div>
+          ${availPool > 0 && !payload.noPools ? game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.defenceNote(this, actorFrom(payload.attackerActorId))) ?? '' : ''}
           ${ammoNote ? `<div class="sr-roll-meta" style="color:var(--sr-gold);font-size:11px">🔸 ${ammoNote}</div>` : ''}
           ${adeptArmorNotes.length ? `<div class="sr-roll-meta" style="color:var(--sr-gold);font-size:11px">✨ ${adeptArmorNotes.join(' · ')}</div>` : ''}
           <div class="sr-soak-fields">
@@ -14346,6 +14352,7 @@ _prepareCharacter(sys, attr) {
           <div class="sr-roll-meta">
             Incoming: <strong>${stagedPower}${stagedLevel} ${trackLabel}</strong>
           </div>
+          ${availPool > 0 ? game.sr3e.SR3ESurprise?.banner(game.sr3e.SR3ESurprise.defenceNote(this, actorFrom(payload.attackerActorId))) ?? '' : ''}
           <div class="sr-soak-fields">
             <label class="sr-soak-label" title="SR3 p.175: Willpower or Force for astral beings, Body for dual beings">
               Resist Pool — ${resist.label} (${resist.value}):

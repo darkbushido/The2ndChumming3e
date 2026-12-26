@@ -12329,5 +12329,46 @@ MUTANTS.push(
     was:    'an astral token crossing a circle or lodge got no warning at all: the window called a function missing from the rules object and the error was swallowed',
     source: { file: 'scripts/SR3EMagicPlaces.js', to: 'AB.warnText(', from: 'AB.warningText(' },
   },
+  // ── Surprise, TODO 440 (SR3 p.109) ──
+  {
+    id: 'surprise-tie-lets-you-act', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'computed', needsOriginal: 'computedOriginal',
+    was: 'Equal successes must not let either side act against the other',
+    impl(rec, cid) { const r = this.computedOriginal(rec, cid); const me = this.person(rec, cid); return { ...r, by: r.by.filter(o => this.person(rec, o).successes > me.successes) }; },
+  },
+  {
+    id: 'surprise-complete-on-a-tie', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'computed', needsOriginal: 'computedOriginal',
+    was: 'Completely surprised needs every opponent to have rolled MORE; a tie with all of them is not it',
+    impl(rec, cid) { const r = this.computedOriginal(rec, cid); return { ...r, complete: r.by.length > 0 && r.by.length === this.opponents(rec, cid).length }; },
+  },
+  {
+    id: 'surprise-outlasts-the-action', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'status', needsOriginal: 'statusOriginal',
+    was: 'The limits end with the surprised character\'s current or next action',
+    impl(rec, cid) { const r = this.statusOriginal(rec, cid); return { ...r, active: r.complete || r.by.length > 0 }; },
+  },
+  {
+    id: 'surprise-outlasts-the-turn', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'current',
+    was: 'Last Combat Turn\'s surprise must not warn in this one',
+    impl: (rec, round) => rec ?? { round, people: [] },
+  },
+  {
+    id: 'surprise-forbids-all-defence', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'blocksDefence', needsOriginal: 'blocksDefenceOriginal',
+    was: 'Combat Pool is lost only against whoever surprised you',
+    impl(rec, d, a) { return this.status(rec, d).active ? { complete: false } : this.blocksDefenceOriginal(rec, d, a); },
+  },
+  {
+    id: 'surprise-reaches-the-sidebar-goon', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'combatantFor',
+    was: 'An unlinked token shares its sidebar actor\'s id: matched by id, one goon\'s surprise reached another (TODO 260)',
+    impl: (rows, q) => rows.find(r => r.actorId === q.actorId)?.cid ?? null,
+  },
+  {
+    id: 'surprise-turn-end-forgotten', suite: 'surprise',
+    was: 'Ending a surprised character\'s turn left them warned for the rest of the Combat Turn',
+    source: { file: 'scripts/documents/SR3ECombat.js', to: 'actionOver(this, this.combatant?.id);', from: '' },
+  },
+  {
+    id: 'surprise-result-forgotten', suite: 'surprise',
+    was: 'The Surprise Test rolled and forgot the result',
+    source: { file: 'scripts/SR3EEdgesFlaws.js', to: 'followUp: game.sr3e.SR3ESurprise?.followUp(actor),', from: '' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

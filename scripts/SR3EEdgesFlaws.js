@@ -105,6 +105,7 @@ export class SR3EEdgesFlaws {
     return actor.rollPool(pick.dice, pick.tn, `⚡ ${actor.name} — Surprise Test (SR3 p.109)`, {
       skipEdgeFlaw: true,   // the Edges and Flaws are already in the dice and the TN above
       footerNote: '{successes} successes — compare with each opponent: more successes than he rolled, and you can act against him (SR3 p.109).',
+      followUp: game.sr3e.SR3ESurprise?.followUp(actor),   // TODO 440 — remembered for the Combat Turn
     });
   }
 
