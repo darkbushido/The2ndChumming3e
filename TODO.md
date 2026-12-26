@@ -81,7 +81,8 @@ act against, or use Combat Pool against, whom (SR3 pp.108-109; read the pages fi
 Upstream (96386dd9) lowers Magic by 1 for each full point of Essence lost or part of one. Ours caps it: `Initiation.magicFromEssence` = the smaller of
 the base Magic and Essence rounded down, plus grades. They differ for anyone whose Magic is already below 6: base 5 with 0.5 Essence of new ware stays 5
 in ours and becomes 4 in theirs. SR3 p.160 says reduction: a point for every full point of Essence or fraction, and its example (Essence 5.8,
-Magic 5) loses another point when Essence drops below 5. ⚠ The maintainer decides before anything changes.
+Magic 5) loses another point when Essence drops below 5. **Ruled 2026-12-25: by the book, after the
+Jan 3 game.** ⚠ A sheet with an already-reduced Magic typed in would lose the point twice, so the change needs a check that finds those sheets.
 
 ### 🖥 Matrix
 
