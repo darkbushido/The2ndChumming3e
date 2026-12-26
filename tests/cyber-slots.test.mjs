@@ -151,7 +151,7 @@ export async function run(t) {
 
   // ⚠ Electrical damage SKIPS the Wound Effect Table (p.127).
   t.ok('an electrical attack goes straight to the cybersystem',
-    /result\.electrical[\s\S]{0,20}?\? \{ type: 'cyberware'/.test(stress));
+    /result\.electrical && has\.hasCyberware\s*\? \{ type: 'cyberware'/.test(stress));
 
   // The 1D6s here must NOT explode — they are table lookups, not Success Tests.
   t.is('every die rolled for a wound effect is a plain 1d6',
