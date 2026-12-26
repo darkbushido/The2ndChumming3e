@@ -2,6 +2,7 @@ import { actorFrom } from '../data/actor-ref.mjs';
 import { OrthodoxTarIC } from '../data/orthodox-tar-ic.mjs';
 import { OrthodoxIC } from '../data/orthodox-ic.mjs';   // TODO 404 — what each type does
 import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';   // TODO 403 — the IC icon's monitor
+import { OrthodoxICOptions } from '../data/orthodox-ic-options.mjs';   // TODO 441 — Matrix pp.83-86
 // SR3E IC Sheet — Orthodox SR3 matrix rules (SR3 Core p.212–223)
 // Registered in place of SR3EICSheet when game setting matrixRuleset === 'orthodox'.
 //
@@ -94,6 +95,7 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
           ${this._buildTarTarget(sys)}
           ${this._buildAttribute(sys)}
           ${this._buildTypeNote(sys)}
+          ${this._buildOptions(sys)}
           ${this._buildHostSection(sys)}
           ${this._buildMonitor(sys)}
           ${this._buildDerivedPanel(sys)}
@@ -204,6 +206,29 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
     return note ? `<div style="font-size:11px;color:var(--sr-muted);line-height:1.4;">${note}</div>` : '';
   }
 
+  /** IC options from the Matrix sourcebook (pp.85-86, TODO 441). Every box is the GM's; an illegal pair warns. */
+  _buildOptions(sys) {
+    const o = OrthodoxICOptions.read(sys);
+    const tick = (key, label) => `<label><input type="checkbox" name="system.orthodoxOptions.${key}" ${o[key] ? 'checked' : ''}> ${label}</label>`;
+    const rating = (key, label) => `<label>${label} <input type="number" name="system.orthodoxOptions.${key}" value="${o[key]}" min="0"
+      max="${OrthodoxICOptions.MAX_EXPERT}" style="width:44px"></label>`;
+    const warns = OrthodoxICOptions.warnings(o).map(w => `<div style="color:var(--sr-amber)">⚠ ${w}</div>`).join('');
+    return `
+      <section style="padding:8px 10px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:4px;font-size:12px;">
+        <div style="font-size:11px;color:var(--sr-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">IC Options (Matrix pp.85-86)</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          ${tick('armor', 'Armor')}
+          ${tick('shield', 'Shield')}
+          ${tick('shift', 'Shift')}
+          ${rating('expertOffense', 'Expert offense')}
+          ${rating('expertDefense', 'Expert defense')}
+        </div>
+        ${warns}
+        <div style="font-size:11px;color:var(--sr-muted);margin-top:4px">Armor: −2 Power. Shield / Shift: +2 TN to hit. Expert: ±1 die per point on the IC's
+          attack and resistance tests.</div>
+      </section>`;
+  }
+
   _buildHostSection(sys) {
     const hostId   = sys.activeHostId ?? '';
     const host     = hostId ? actorFrom(hostId) : null;
@@ -259,6 +284,9 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
     const dmgLevel = DAMAGE_LEVEL[code] ?? 'Moderate';
     const tnHit    = TN_VS_INTRUDER[code] ?? 5;
     const codeColor = SEC_COLORS[code] ?? '#00aa44';
+    const opts     = OrthodoxICOptions.read(sys);
+    const atkDice  = OrthodoxICOptions.attack(opts, secVal).dice;
+    const soakDice = OrthodoxICOptions.resistance(opts, secVal).dice;
 
     return `
       <section style="padding:8px 10px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:4px;">
@@ -273,7 +301,7 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
           </div>
           <div>
             <div style="color:var(--sr-muted);font-size:10px;text-transform:uppercase;margin-bottom:2px;">Attack Pool</div>
-            <div style="color:var(--sr-text);font-weight:bold;">${secVal}d6</div>
+            <div style="color:var(--sr-text);font-weight:bold;">${atkDice}d6</div>
           </div>
           <div>
             <div style="color:var(--sr-muted);font-size:10px;text-transform:uppercase;margin-bottom:2px;">Damage Level</div>
@@ -286,7 +314,7 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
         </div>
         <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--sr-border);
                     font-size:11px;color:var(--sr-muted);">
-          Soak: ${secVal}d6 vs TN = IC Rating (${rating}) — mid-turn deploy: −10 init per completed pass
+          Soak: ${soakDice}d6 vs TN = the attack's Power — mid-turn deploy: −10 init per completed pass
         </div>
       </section>`;
   }

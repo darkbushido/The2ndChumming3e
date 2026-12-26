@@ -175,7 +175,7 @@ export async function run(t) {
   t.ok('the Flaw is added through the Edges and Flaws API, as taken in play, only from the GM\'s click',
     /static async offerFlaw[\s\S]*?if \(!game\.user\.isGM\) return false;[\s\S]*?SR3EEdgesFlaws\.add\(actor, entry, \{[^}]*origin: 'play'/.test(flow));
   t.ok('psychotropic and cerebropathic hits go through the black-IC card; a scout\'s dice are pre-filled and spent',
-    actor.includes('SR3EOrthoIC.variantHtml(ctx, staged)') && actor.includes('OrthodoxIC.scoutAttackDice(secVal, scoutOf(a))') && actor.includes("unsetFlag('The2ndChumming3e', 'scoutDice')"));
+    actor.includes('SR3EOrthoIC.variantHtml(ctx, staged)') && actor.includes('OrthodoxIC.scoutAttackDice(icOpts.dice, scoutOf(a))') && actor.includes("unsetFlag('The2ndChumming3e', 'scoutDice')"));
   t.ok('a new run clears the scout dice too', read('scripts/sheets/SR3EActorSheet.js').includes("'flags.The2ndChumming3e.-=scoutDice': null"));
   t.ok('variants that down the icon keep the link like black IC', flow.includes('if (IC.isBlack(kind)) {') && flow.includes("IC.kind(ctx.icType) === 'cerebropathic'"));
   t.ok('the black-IC kind reads the two variants as non-lethal', read('scripts/data/orthodox-black-ic.mjs').includes("if (/cerebropathic|psychotropic/.test(t)) return 'nonlethal';"));

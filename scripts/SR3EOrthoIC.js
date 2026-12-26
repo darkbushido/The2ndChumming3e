@@ -9,6 +9,7 @@ import { actorFrom, actorRef } from './data/actor-ref.mjs';
 import { OrthodoxIC as IC, PSYCHO_EFFECTS } from './data/orthodox-ic.mjs';
 import { OrthodoxCybercombat as CC } from './data/orthodox-cybercombat.mjs';
 import { OrthodoxBlackIC } from './data/orthodox-black-ic.mjs';
+import { OrthodoxICOptions } from './data/orthodox-ic-options.mjs';
 import { NeuroImplants } from './data/neuro-implants.mjs';
 import { HackingPool } from './data/hacking-pool.mjs';
 import { utilityRating } from './data/orthodox-maneuvers.mjs';
@@ -63,6 +64,14 @@ export class SR3EOrthoIC {
       ],
     });
     return out;
+  }
+
+  /** IC options on the IC's own Attack Test (Matrix pp.85-86): `{ dice, rating, tn, lines, warnings }`. */
+  static attacking(ic, sv) { return OrthodoxICOptions.attacking(ic.system, { securityValue: sv }); }
+
+  static optionLines(figures) {
+    const lines = [...figures.lines, ...figures.warnings];
+    return lines.length ? `<div style="font-size:11px;color:var(--sr-amber)">${lines.map(esc).join('<br>')}</div>` : '';
   }
 
   static deckerSelect(deckers, dataOf) {
@@ -202,7 +211,8 @@ export class SR3EOrthoIC {
     if (!sc) return;
     const ripper = kind === 'ripper';
     const preset = ic.system.orthodoxIcAttribute || IC.attributeOf(ic.system.orthodoxIcType) || 'bod';
-    const rating = ic.system.rating ?? 1;
+    const figures = SR3EOrthoIC.attacking(ic, sc.sv);
+    const rating = figures.rating;
     const attrOpts = Object.entries(IC.ATTRIBUTES).map(([k, l]) => `<option value="${k}" ${k === preset ? 'selected' : ''}>${l}</option>`).join('');
     const dataOf = a => { const d = SR3EOrthoIC.deck(a); return { bod: d.bod ?? 0, evasion: d.evasion ?? 0, sensor: d.sensor ?? 0, masking: d.masking ?? 0,
       tn: SR3EOrthoIC.icTN(ic, sc.code, a), pool: a.system.derived?.availableHackingPool ?? 0 }; };
@@ -213,11 +223,12 @@ export class SR3EOrthoIC {
           successes. Armor and Hardening do not help (${ripper ? IC.PAGES.ripper : IC.PAGES.crippler}).</p>
         ${SR3EOrthoIC.deckerSelect(sc.deckers, dataOf)}
         <label>Attacks: <select id="oic-attr" style="width:100%">${attrOpts}</select></label>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">${SR3EOrthoIC.field('oic-adice', 'IC dice (Security Value)', sc.sv, { min: 1 })}
+        <div style="display:flex;gap:10px;flex-wrap:wrap">${SR3EOrthoIC.field('oic-adice', 'IC dice (Security Value)', figures.dice, { min: 1 })}
           ${SR3EOrthoIC.field('oic-atn', 'IC TN', 4, { min: 2, max: 30 })}</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">${SR3EOrthoIC.field('oic-ddice', 'Decker dice (attribute)', 1, { min: 1 })}
           ${SR3EOrthoIC.field('oic-dtn', 'Decker TN (Rating)', rating, { min: 2, max: 30 })}
           ${SR3EOrthoIC.field('oic-hp', 'Hacking Pool', 0, { min: 0 })}</div>
+        ${SR3EOrthoIC.optionLines(figures)}
         <div id="oic-note" style="font-size:11px;color:var(--sr-muted)"></div>`,
       wire: el => {
         const q = s => el.querySelector(s);
@@ -383,7 +394,8 @@ export class SR3EOrthoIC {
   static async trace(ic) {
     const sc = SR3EOrthoIC.scene(ic);
     if (!sc) return;
-    const rating = ic.system.rating ?? 1;
+    const figures = SR3EOrthoIC.attacking(ic, sc.sv);
+    const rating = figures.rating;
     const dataOf = a => ({ evasion: SR3EOrthoIC.deck(a).evasion ?? 0, tn: SR3EOrthoIC.icTN(ic, sc.code, a),
       carom: utilityRating(a.items, /^\s*carom\b/i), pool: a.system.derived?.availableHackingPool ?? 0 });
     const got = await SR3EOrthoIC.ask({
@@ -391,7 +403,7 @@ export class SR3EOrthoIC {
       content: `<p style="margin:0;font-size:12px">The hunt cycle: the IC "attacks" with the host's Security Value (Attack Test). The intruder tests Evasion against the
           trace's Rating (${rating}); at least 1 net success for the IC and it locks on, begins its location cycle and becomes reactive (${IC.PAGES.trace}).</p>
         ${SR3EOrthoIC.deckerSelect(sc.deckers, dataOf)}
-        <div style="display:flex;gap:10px;flex-wrap:wrap">${SR3EOrthoIC.field('oic-adice', 'IC dice (Security Value)', sc.sv, { min: 1 })}
+        <div style="display:flex;gap:10px;flex-wrap:wrap">${SR3EOrthoIC.field('oic-adice', 'IC dice (Security Value)', figures.dice, { min: 1 })}
           ${SR3EOrthoIC.field('oic-atn', 'IC TN', 4, { min: 2, max: 30 })}
           ${SR3EOrthoIC.field('oic-redir', '+1 TN per Redirect Datatrail success', 0, { min: 0 })}</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">${SR3EOrthoIC.field('oic-ddice', 'Decker dice (Evasion)', 1, { min: 1 })}
@@ -399,6 +411,7 @@ export class SR3EOrthoIC {
           ${SR3EOrthoIC.field('oic-hp', 'Hacking Pool', 0, { min: 0 })}</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">${SR3EOrthoIC.field('oic-jp', 'Jackpoint Trace Modifier (Matrix p.32)', 0, { min: -10, max: 20 })}
           ${SR3EOrthoIC.field('oic-carom', 'Carom rating', 0, { min: 0 })}</div>
+        ${SR3EOrthoIC.optionLines(figures)}
         <div id="oic-note" style="font-size:11px;color:var(--sr-muted)"></div>`,
       wire: el => {
         const q = s => el.querySelector(s);

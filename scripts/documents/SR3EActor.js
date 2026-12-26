@@ -43,6 +43,7 @@ import { VehicleMods, vehicleStat } from '../data/vehicle-mods.mjs';
 import { OffRoad } from '../data/off-road.mjs';
 import { ArmorMods } from '../data/armor-mods.mjs';
 import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';
+import { OrthodoxICOptions } from '../data/orthodox-ic-options.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
 import { Gyro } from '../data/gyro.mjs';
 import { ShockCharges } from '../data/shock-charges.mjs';
@@ -15430,6 +15431,10 @@ _prepareCharacter(sys, attr) {
       hpAlloc = 0, atkPower = first.rating, dmgLevel = lvlOf(first), prog = programs[0] ?? null;
     // Picking a utility fills its rating, Power and level; the pool's ceiling follows the rating (SR3 p.44);
     // picking a target (or its status) fills the Target Number and any position bonus to Power.
+    const optionsTarget = id => targets.find(t => t.id === id && t.type === 'ic');
+    const defendingOf = (ic, q) => OrthodoxICOptions.defending(ic.system, {
+      securityValue: secVal, penetration: q('#occ-pen').checked, chaser: q('#occ-chaser').checked, area: q('#occ-area').checked });
+    let utility = { penetration: false, chaser: false, area: false };
     const wireHpCap = (_app, html) => {
       const q = sel => html.querySelector(sel);
       const dice = q('#occ-dice'), hp = q('#occ-hp'), pwr = q('#occ-pwr');
@@ -15439,8 +15444,17 @@ _prepareCharacter(sys, attr) {
         if (fromTarget) q('#occ-status').value = opt.dataset.status;
         q('#occ-tn').value = opt.dataset[q('#occ-status').value === 'legitimate' ? 'tnLegitimate' : 'tnIntruding'];
         pwr.value = (parseInt(dice.value) || 0) + (parseInt(opt.dataset.power) || 0);
-        q('#occ-note').textContent = opt.dataset.note ? `Recorded: ${opt.dataset.note}` : '';
+        // IC options (Matrix pp.83-86): named lines, added to the editable TN. Slow is not a test to hit.
+        const ic = optionsTarget(opt.value);
+        const opts = ic ? defendingOf(ic, q) : null;
+        const slow = programs[q('#occ-prog')?.value]?.kind === 'slow';
+        if (opts && !slow) q('#occ-tn').value = Number(q('#occ-tn').value) + opts.tn;
+        const o = ic ? OrthodoxICOptions.read(ic.system) : null;
+        q('#occ-util').style.display = o && (o.armor || o.shield || o.shift) ? '' : 'none';
+        q('#occ-note').textContent = [opt.dataset.note ? `Recorded: ${opt.dataset.note}` : '',
+          ...(opts && !slow ? [...opts.lines, ...opts.warnings] : [])].filter(Boolean).join(' · ');
       };
+      for (const id of ['#occ-pen', '#occ-chaser', '#occ-area']) q(id).addEventListener('change', () => retarget(false));
       dice.addEventListener('input', () => { pwr.value = dice.value; sync(); retarget(false); });
       q('#occ-target').addEventListener('change', () => retarget(true));
       q('#occ-status').addEventListener('change', () => retarget(false));
@@ -15488,6 +15502,11 @@ _prepareCharacter(sys, attr) {
         <label>Attack TN${SR3EActor.woundTN(this) ? ` (wound +${SR3EActor.woundTN(this)})` : ''}${OrthodoxCybercombat.cmPenalty(sys.orthodoxMatrixCM?.value) ? ` (Matrix CM +${OrthodoxCybercombat.cmPenalty(sys.orthodoxMatrixCM?.value)})` : ''}:
           <input type="number" id="occ-tn" value="4" min="2" max="30" style="width:55px;margin-left:4px">
         </label>
+        <div id="occ-util" style="display:none;font-size:12px">The utility has (Matrix pp.83-85):
+          <label><input type="checkbox" id="occ-pen"> Penetration</label>
+          <label><input type="checkbox" id="occ-chaser"> Chaser</label>
+          <label><input type="checkbox" id="occ-area"> Area</label>
+        </div>
         <div id="occ-note" style="font-size:11px;color:var(--sr-amber)"></div>
         <label>Hacking Pool (no more than the utility rating, SR3 p.44):
           <input type="number" id="occ-hp" value="0" min="0" max="${HackingPool.cap(hackPool, first.rating)}" style="width:55px;margin-left:4px">
@@ -15510,6 +15529,7 @@ _prepareCharacter(sys, attr) {
             atkTN     = Math.max(2, parseInt(q('#occ-tn')?.value)   || 4);
             atkPower  = Math.max(1, parseInt(q('#occ-pwr')?.value)  || atkDice);
             dmgLevel  = q('#occ-level')?.value || lvlOf(first);
+            utility   = { penetration: q('#occ-pen').checked, chaser: q('#occ-chaser').checked, area: q('#occ-area').checked };
             const hpWant = parseInt(q('#occ-hp')?.value) || 0;
             hpAlloc   = HackingPool.cap(hpWant, HackingPool.cap(hackPool, atkDice));
             if (hpWant > hpAlloc) ui.notifications.info(`Hacking Pool held to ${hpAlloc}: no more than the utility rating or the pool (SR3 p.44).`);
@@ -15550,9 +15570,10 @@ _prepareCharacter(sys, attr) {
     if (!icActor) return;
     const icType    = icActor.system.orthodoxIcType ?? icActor.system.icType ?? 'IC';
     const icRating  = icActor.system.rating ?? 0;
-    // Damage Resistance (SR3 p.226): the host's Security Value against the Power. Core IC carry no armor.
-    const soakPool  = secVal;
-    const soakTN    = OrthodoxCybercombat.resistTN({ power: atkPower });
+    // Damage Resistance (SR3 p.226): the host's Security Value against the Power — moved by the IC's options (Matrix pp.85-86).
+    const icOpts    = OrthodoxICOptions.defending(icActor.system, { securityValue: secVal, ...utility });
+    const soakPool  = icOpts.dice;
+    const soakTN    = OrthodoxCybercombat.resistTN({ power: atkPower, armor: icOpts.armor });
 
     const ctx = {
       deckerActorId: actorRef(this),
@@ -15590,11 +15611,12 @@ _prepareCharacter(sys, attr) {
           ${host.name} (${secCode}) &nbsp;|&nbsp; Base damage: <strong>${atkPower}${dmgLevel}</strong>
           ${hpAlloc > 0 ? ` &nbsp;|&nbsp; HP spent: ${hpAlloc}` : ''}
         </div>
+        ${[...icOpts.lines, ...icOpts.warnings].map(l => `<div style="font-size:11px;color:var(--sr-amber);text-align:center">${l}</div>`).join('')}
         <div class="sr-melee-boxing">
           ${_corner(this.name, `${atkName} (${atkDice}${hpAlloc > 0 ? `+${hpAlloc}HP` : ''})`,
                     totalAtkDice, atkTN, 'TN (attack)', 'sr-occ-atk-dice', 'sr-occ-atk-tn', 'attacker', this.id)}
           <div class="sr-melee-vs">VS</div>
-          ${_corner(icActor.name, `Damage Resistance (Sec.Val ${secVal})`,
+          ${_corner(icActor.name, `Damage Resistance (Sec.Val ${secVal}${soakPool !== secVal ? ` → ${soakPool} dice` : ''})`,
                     soakPool, soakTN, 'TN (Power)', 'sr-occ-soak-dice', 'sr-occ-soak-tn', 'defender', targetId)}
         </div>
         ${SR3EActor.cornerActions(payload, [
@@ -15620,6 +15642,8 @@ _prepareCharacter(sys, attr) {
     const code   = host.system.orthodoxSecurityCode ?? 'Green';
     const secVal = host.system.orthodoxSecurityValue ?? 0;
     const rating = sys.rating ?? 1;
+    // IC options (Matrix pp.85-86): expert offense / defense move the attack dice.
+    const icOpts = OrthodoxICOptions.attacking(sys, { securityValue: secVal });
     const dmgLevel = OrthodoxCybercombat.icLevel(code);
     // The IC's own Condition Monitor modifies its tests (p.226); a Legitimate decker: the GM edits it (p.226)
     const cmTN     = OrthodoxCybercombat.cmPenalty(sys.orthodoxMatrixCM?.value);
@@ -15648,10 +15672,10 @@ _prepareCharacter(sys, attr) {
     const scoutOf  = a => a.getFlag('The2ndChumming3e', 'scoutDice')?.dice ?? 0;
     const noteOf   = a => [...modsOf(a).notes, tracedOf(a) ? 'traced −1 TN' : '', downOf(a) ? 'icon down: Rating +2' : '', scoutOf(a) ? `scouted: +${scoutOf(a)} dice` : ''].filter(Boolean).join('; ');
     const deckerOpts = deckers.map(a => `<option value="${a.id}" data-tn="${OrthodoxIC.tracedAttackTN(atkTN + modsOf(a).tn, tracedOf(a))}"
-      data-power="${OrthodoxIC.blackRating(rating, downOf(a)) + modsOf(a).power}" data-dice="${OrthodoxIC.scoutAttackDice(secVal, scoutOf(a))}" data-note="${foundry.utils.escapeHTML(noteOf(a))}">${a.name}</option>`).join('');
+      data-power="${OrthodoxIC.blackRating(rating, downOf(a)) + modsOf(a).power}" data-dice="${OrthodoxIC.scoutAttackDice(icOpts.dice, scoutOf(a))}" data-note="${foundry.utils.escapeHTML(noteOf(a))}">${a.name}</option>`).join('');
 
     let confirmed = false, targetId = null;
-    let atkDiceOverride = secVal, atkTNOverride = atkTN, atkPower = rating;
+    let atkDiceOverride = icOpts.dice, atkTNOverride = atkTN, atkPower = rating;
 
     // The `renderDialogV2` hook that lived here existed only to mirror the selected
     // decker's Cybercombat rating and Hacking Pool into fields the IC should never have
@@ -15663,7 +15687,7 @@ _prepareCharacter(sys, attr) {
       content: `<div style="padding:8px 0;display:flex;flex-direction:column;gap:8px">
         <p style="margin:0;font-size:12px;color:var(--color-text-dark-secondary)">
           Host: <strong>${host.name}</strong> (${code}) &nbsp;|&nbsp;
-          IC attack pool: <strong>${secVal}d6</strong>, TN <strong>${atkTN}</strong>
+          IC attack pool: <strong>${icOpts.dice}d6</strong>, TN <strong>${atkTN}</strong>
           &nbsp;|&nbsp; Base damage: <strong>${rating}${dmgLevel}</strong>
         </p>
         <label>Target decker:
@@ -15673,8 +15697,8 @@ _prepareCharacter(sys, attr) {
           The decker sets their own Damage Resistance Test (Bod, Armor, Hacking Pool) in their corner of the card.
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <label>IC attack dice (${secVal}):
-            <input type="number" id="icia-atk-dice" value="${secVal}" min="1" max="30"
+          <label>IC attack dice (${icOpts.dice}):
+            <input type="number" id="icia-atk-dice" value="${icOpts.dice}" min="1" max="30"
               style="width:54px;margin-left:4px">
           </label>
           <label>Attack TN (${atkTN} vs Intruding):
@@ -15695,7 +15719,7 @@ _prepareCharacter(sys, attr) {
           q('#icia-atk-tn').value = opt.dataset.tn;
           q('#icia-pwr').value = opt.dataset.power;
           q('#icia-atk-dice').value = opt.dataset.dice;
-          q('#icia-note').textContent = [cmTN ? `Matrix CM +${cmTN}` : '', opt.dataset.note ? `Recorded: ${opt.dataset.note}` : ''].filter(Boolean).join(' · ');
+          q('#icia-note').textContent = [cmTN ? `Matrix CM +${cmTN}` : '', ...icOpts.lines, ...icOpts.warnings, opt.dataset.note ? `Recorded: ${opt.dataset.note}` : ''].filter(Boolean).join(' · ');
         };
         q('#icia-target').addEventListener('change', fill);
         fill();
@@ -15706,7 +15730,7 @@ _prepareCharacter(sys, attr) {
           callback: (_e, _b, dlg) => {
             confirmed       = true;
             targetId        = dlg.element.querySelector('#icia-target')?.value;
-            atkDiceOverride = Math.max(1, parseInt(dlg.element.querySelector('#icia-atk-dice')?.value)  || secVal);
+            atkDiceOverride = Math.max(1, parseInt(dlg.element.querySelector('#icia-atk-dice')?.value)  || icOpts.dice);
             atkTNOverride   = Math.max(2, parseInt(dlg.element.querySelector('#icia-atk-tn')?.value)    || atkTN);
             atkPower        = Math.max(1, parseInt(dlg.element.querySelector('#icia-pwr')?.value)       || rating);
           },

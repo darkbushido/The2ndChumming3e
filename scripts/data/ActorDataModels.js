@@ -622,6 +622,14 @@ export class ICData extends foundry.abstract.TypeDataModel {
       orthodoxTarTarget: new StringField({ initial: '' }),
       // The icon attribute a crippler or ripper attacks (SR3 p.227, TODO 404); '' = read it from the IC's type, else ask.
       orthodoxIcAttribute: new StringField({ initial: '' }),
+      // IC options, Matrix pp.85-86 (TODO 441, data/orthodox-ic-options.mjs). Old documents read as none.
+      orthodoxOptions: new SchemaField({
+        armor:  new BooleanField({ initial: false }),
+        shield: new BooleanField({ initial: false }),
+        shift:  new BooleanField({ initial: false }),
+        expertOffense: new NumberField({ integer: true, initial: 0, min: 0 }),
+        expertDefense: new NumberField({ integer: true, initial: 0, min: 0 }),
+      }),
       // The IC icon's Condition Monitor (SR3 p.226, TODO 403): one damage track, 10 boxes crash it.
       orthodoxMatrixCM: new SchemaField({
         value: new NumberField({ integer: true, initial: 0, min: 0, max: 10 }),

@@ -10332,7 +10332,7 @@ export const MUTANTS = [
   {
     id: 'orthoic430-scout-dice-not-prefilled', suite: 'orthodox-ic',
     source: { file: 'scripts/documents/SR3EActor.js',
-              to:   'data-dice="${OrthodoxIC.scoutAttackDice(secVal, scoutOf(a))}"',
+              to:   'data-dice="${OrthodoxIC.scoutAttackDice(icOpts.dice, scoutOf(a))}"',
               from: 'data-dice="${secVal}"' },
     was: 'the next IC attack not rolling the scout\'s extra Security Value dice (Matrix p.104)',
   },
@@ -12335,6 +12335,31 @@ MUTANTS.push(
     suite:  'module-calls',
     was:    'an astral token crossing a circle or lodge got no warning at all: the window called a function missing from the rules object and the error was swallowed',
     source: { file: 'scripts/SR3EMagicPlaces.js', to: 'AB.warnText(', from: 'AB.warningText(' },
+  },
+  {
+    id: 'icopt-armor-forgets-area', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'armor',
+    was: 'armored IC ignoring the +2 it gets against an area utility (Matrix p.83)',
+    impl: o => (o.armor ? 2 : 0),
+  },
+  {
+    id: 'icopt-penetration-does-nothing', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'toHit',
+    was: 'shield and shift adding a flat +2 whatever the utility: penetration and chaser never counted (Matrix pp.83-86)',
+    impl: o => ({ mod: (o.shield ? 2 : 0) + (o.shift ? 2 : 0), lines: [] }),
+  },
+  {
+    id: 'icopt-expert-offense-keeps-soak', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'resistance',
+    was: 'expert offense costing the IC no Damage Resistance dice (Matrix p.86)',
+    impl: (o, sv) => ({ dice: sv + o.expertDefense, lines: [] }),
+  },
+  {
+    id: 'icopt-expert-defense-keeps-attack', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'attack',
+    was: 'expert defense costing the IC no Attack dice (Matrix p.86)',
+    impl: (o, sv) => ({ dice: sv + o.expertOffense, lines: [] }),
+  },
+  {
+    id: 'icopt-armor-not-on-the-card', suite: 'orthodox-ic-options',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'resistTN({ power: atkPower, armor: icOpts.armor })', from: 'resistTN({ power: atkPower })' },
+    was: 'armored IC resisting at the attack\'s full Power (Matrix p.85)',
   },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
