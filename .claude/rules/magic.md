@@ -444,7 +444,7 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   asked for at the roll with `SR3EFoci.promptDice`, never added unseen: **Spell Defense** (`handleSpellDefenseRoll`, not Reflecting) — category or power focus (never a specific spell focus);
   **Dispelling** (`rollDispel`, its dialog gained a *Spell category* menu) — a category focus only, **not** a power focus; **banishing** (`rollBanish`) — a spirit focus of that type or a power focus, as a
   Conjuring Test (`spiritTypeKey` flag, `SR3ESpiritSummoning.TYPES`). The spirit focus also serves the **controlling contest** (TODO 425, below). MitS foci are new kinds
-  `spelldefense` / `shielding` / `centering` (bond 3 / 4 / 3 × Force; MitS prints **no nuyen price**, `Foci.price` is null): a spell defense or shielding focus adds its Force **capped at the whole
+  `spelldefense` / `shielding` / `centering` (bond 3 / 4 / 3 × Force; priced by MitS p.169: 75,000¥ / 95,000¥ / 75,000¥ × Force): a spell defense or shielding focus adds its Force **capped at the whole
   Spell Pool** (`SR3EActor.spellPoolTotal`), a centering focus **capped at the Centering skill** and pre-fills the Centering dialog's focus box — the cap is `test.cap` in `Foci.eligible`.
   **Focus addiction** (optional, `Foci.addiction`): working foci Force > 2 × Magic → a Magic Test at half the total (round down), button on the Foci block (`SR3EFoci.addictionTest`); a failure
   offers the Magic Loss card (`MagicLoss` trigger `foci`) — never rolled for the player. Anchoring is built (TODO 392).
