@@ -35,6 +35,7 @@ import { EdgesFlaws } from '../data/edges-flaws.mjs';   // ⚖ TODO 432
 import { Collisions } from '../data/collisions.mjs';
 import { Apds } from '../data/apds.mjs';
 import { AttackUtility } from '../data/attack-utility.mjs';
+import { OrthodoxManeuvers } from '../data/orthodox-maneuvers.mjs';
 import { VehicleArmor } from '../data/vehicle-armor.mjs';
 import { Movement } from '../data/movement.mjs';
 import { GrenadeTiming } from '../data/grenade-timing.mjs';
@@ -15456,7 +15457,9 @@ _prepareCharacter(sys, attr) {
       const label = a.type === 'ic'
         ? `${a.name} [${a.system.orthodoxIcType ?? a.system.icType ?? 'IC'}, Rating ${a.system.rating ?? 0}${a.system.orthodoxProactive === false ? ', reactive' : ''}]`
         : `${a.name} [decker persona]`;
-      return `<option value="${a.id}" data-status="${statusOf(a)}" data-tn-legitimate="${tnFor(a, 'legitimate')}" data-tn-intruding="${tnFor(a, 'intruding')}"
+      // Slow is not a cybercombat attack roll: its TN is the Security Value (SR3 p.222), plus the decker's own modifiers.
+      const tnSlow = OrthodoxManeuvers.slowTest({ rating: 0, securityValue: secVal, mods: own + game.sr3e.SR3EOrthoCyber.attackMods(this, a).tn }).deckerTN;
+      return `<option value="${a.id}" data-status="${statusOf(a)}" data-tn-legitimate="${tnFor(a, 'legitimate')}" data-tn-intruding="${tnFor(a, 'intruding')}" data-tn-slow="${tnSlow}"
         data-power="${powerFor(a)}" data-note="${foundry.utils.escapeHTML(game.sr3e.SR3EOrthoCyber.attackMods(this, a).notes.join('; '))}">${label}</option>`;
     }).join('');
     const programs = OrthodoxCybercombat.offensivePrograms(this.items);
@@ -15478,7 +15481,8 @@ _prepareCharacter(sys, attr) {
       const retarget = fromTarget => {
         const opt = q('#occ-target').selectedOptions[0];
         if (fromTarget) q('#occ-status').value = opt.dataset.status;
-        q('#occ-tn').value = opt.dataset[q('#occ-status').value === 'legitimate' ? 'tnLegitimate' : 'tnIntruding'];
+        const slowing = programs[q('#occ-prog')?.value]?.kind === 'slow';
+        q('#occ-tn').value = opt.dataset[slowing ? 'tnSlow' : q('#occ-status').value === 'legitimate' ? 'tnLegitimate' : 'tnIntruding'];
         pwr.value = (parseInt(dice.value) || 0) + (parseInt(opt.dataset.power) || 0);
         q('#occ-note').textContent = opt.dataset.note ? `Recorded: ${opt.dataset.note}` : '';
       };
@@ -15487,7 +15491,7 @@ _prepareCharacter(sys, attr) {
       q('#occ-status').addEventListener('change', () => retarget(false));
       q('#occ-prog')?.addEventListener('change', ev => {
         const p = programs[ev.target.value];
-        if (!p) return;
+        if (!p) return retarget(false);
         dice.value = p.rating;
         q('#occ-level').value = lvlOf(p);
         sync(); retarget(false);
@@ -15572,8 +15576,8 @@ _prepareCharacter(sys, attr) {
     await game.sr3e.SR3EOrthoCyber.spendStances(this, targetActor);   // the position and parry bonuses are spent by this attack (p.225)
 
     if (prog?.kind === 'slow') {
-      if (targetActor.type !== 'ic') return void ui.notifications.warn('Slow works on proactive IC only (SR3 p.224) — pick an IC.');
-      return game.sr3e.SR3EOrthoCyber.slow(this, targetActor, prog, { atkTN, atkHp: hpAlloc });
+      if (targetActor.type !== 'ic') return void ui.notifications.warn('Slow works on proactive IC only (SR3 p.222) — pick an IC.');
+      return game.sr3e.SR3EOrthoCyber.slow(this, targetActor, prog, { atkTN, rating: atkDice, atkHp: hpAlloc });
     }
     if (targetActor.type !== 'ic') {
       // A persona: the decker's own utility, with the target's Bod/Armor test in its own corner (SR3 p.226). Black Hammer and

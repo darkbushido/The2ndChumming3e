@@ -5135,6 +5135,7 @@ Setup: as §188, plus a second decker on the same host, Cloak 2 / Lock-On 3 load
 - [ ] Hacking Pool on a maneuver is capped at Evasion and spent through the pool (check the sheet's pool); the opposing decker's pool field defaults to 0.
 - [ ] ⚔ Cybercombat now lists **other deckers** beside the IC. Attack the second decker with the Attack utility: a card with their Bod / Armor / Hacking Pool corner, TN from the *Intruding* column (editable via the status select). No overload offered.
 - [ ] **Black Hammer** on the second decker: the card adds the ☠ lethal black IC block (their own Body test, Hardening off the Power, jack-out rule). **Killjoy**: the non-lethal block (Willpower, Stun). Pointed at IC instead: a warning, then an ordinary attack.
+- [ ] **Slow TNs** (SR3 p.222): pick Slow in the attack dialog → the TN field shows the Security Value (plus your wounds and Matrix CM); the IC's dice then roll against the Slow Rating, not the same number.
 - [ ] **Slow** on a proactive IC: a card with both sides' hits; 2 net successes = 1 action lost, text about suppressing (1 Detection Factor). On reactive IC: a warning that it does not work. Slow aimed at a persona: warns and stops.
 - [ ] Each of these costs the decker a **Simple** action in the action ledger (not Complex).
 

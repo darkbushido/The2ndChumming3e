@@ -229,18 +229,20 @@ export class SR3EOrthoCyber {
     ui.notifications.info(`${holder.name}: recorded — the next attack's dialog will pre-fill it.`);
   }
 
-  /* ── Slow (SR3 p.224) ─────────────────────────────────────────────────────────────────── */
+  /* ── Slow (SR3 p.222) ─────────────────────────────────────────────────────────────────── */
 
-  /** The decker fires Slow at proactive IC: Security Value against the Slow Rating. */
-  static async slow(decker, ic, program, { atkTN, atkHp = 0 }) {
+  /** The decker fires Slow at proactive IC: an Opposed Test, Security Value against the Slow Rating (SR3 p.222). */
+  static async slow(decker, ic, program, { atkTN, rating, atkHp = 0 }) {
     const host = actorFrom(ic.system.activeHostId ?? '');
     const sv = host?.system?.orthodoxSecurityValue ?? 0;
-    if (!MV.slowWorks(ic.system.orthodoxProactive)) ui.notifications.warn(`${ic.name} is reactive IC — the slow utility does not work on it (SR3 p.224).`);
+    if (!MV.slowWorks(ic.system.orthodoxProactive)) ui.notifications.warn(`${ic.name} is reactive IC — the slow utility does not work on it (SR3 p.222).`);
+    const test = MV.slowTest({ rating: rating ?? program.rating, securityValue: sv });
     const ctx = { deckerActorId: actorRef(decker), icActorId: actorRef(ic), deckerName: decker.name, icName: ic.name,
-      programName: program.name, rating: program.rating, sv };
+      programName: program.name, rating: rating ?? program.rating, sv };
     await game.sr3e.SR3EActor.rollOpposedPair('ortho-slow', ctx,
-      { actor: decker, pool: program.rating + atkHp, tn: atkTN, label: `🐌 ${decker.name} — ${program.name}` },
-      { actor: ic, pool: Math.max(1, sv), tn: atkTN, label: `🛡 ${ic.name} (Security Value ${sv})` });
+      // The decker's TN is the dialog's (Security Value plus their own modifiers, editable); the IC's is the Slow Rating.
+      { actor: decker, pool: test.deckerDice + atkHp, tn: Math.max(2, atkTN || test.deckerTN), label: `🐌 ${decker.name} — ${program.name}` },
+      { actor: ic, pool: test.icDice, tn: test.icTN, label: `🛡 ${ic.name} (Security Value ${sv})` });
   }
 
   static async onSlow(ctx, deckerDice, icDice) {
@@ -254,8 +256,8 @@ export class SR3EOrthoCyber {
           <div><strong>${esc(ctx.icName)}</strong> (Security Value ${ctx.sv}): ${d} hit${d === 1 ? '' : 's'}<br>${diceHtml(icDice)}</div></div>
         ${o.lost
           ? `<div class="sr-staging-result" style="color:var(--sr-green)">✓ ${esc(ctx.icName)} loses <strong>${o.lost}</strong> action${o.lost === 1 ? '' : 's'}
-              (${o.net} net successes, 1 per 2). With none left this turn it hangs (SR3 p.224).</div>
-             <div class="sr-roll-meta" style="font-size:11px">A slowed IC raises no security tally, but suppressing it takes 1 point of Detection Factor (SR3 p.212, p.224);
+              (${o.net} net successes, 1 per 2). With none left this turn it hangs (SR3 p.222).</div>
+             <div class="sr-roll-meta" style="font-size:11px">A slowed IC raises no security tally, but suppressing it takes 1 point of Detection Factor (SR3 p.212, p.222);
               unsuppressed, it rolls Initiative again next Combat Turn and resumes.</div>`
           : `<div class="sr-staging-result" style="color:var(--sr-red)">✗ Nothing happens to ${esc(ctx.icName)}${a > d ? ' (under 2 net successes)' : ''}.</div>`}
       </div>`,

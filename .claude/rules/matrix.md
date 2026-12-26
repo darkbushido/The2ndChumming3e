@@ -63,7 +63,8 @@ the maneuverer's TN, Lock-On the other's; Hacking Pool may be added. The card OF
 opponent's position attack and ends when either icon evades; a position attack that the OPPOSING icon wins gives them the bonus. The decker's ⚔ Cybercombat
 dialog also targets another decker's persona (the icia card, `postOrthoICAttackCard`) and offers **Black Hammer** / **Killjoy** (the decker's own
 lethal / non-lethal black IC, SR3 p.221; level from the IC Damage Table) and **Slow** (proactive IC only: Security Value vs Slow Rating, 1 action per 2 net).
-⚠ The book gives Slow's Opposed Test no target numbers: both sides roll at the attack's Cybercombat TN (a ruling to confirm).
+**Slow is an Opposed Test** (SR3 p.222, p.39): Slow Rating dice vs TN Security Value (plus the decker's wounds, Condition Monitor and
+recorded bonus), Security Value dice vs TN Slow Rating, minimum 2 (`OrthodoxManeuvers.slowTest`).
 
 ⚠ **The Orthodox IC-attack dialog configures ONE side** — `rollOrthodoxICAttack` names the decker and sets the
 IC's dice/TN/Power. The decker's Bod, Armor and `sr-icia-def-hp` live in **their** corner; the spend happens in

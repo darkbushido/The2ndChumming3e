@@ -12351,5 +12351,12 @@ MUTANTS.push(
     was:    'AV rounds did nothing to armour on a person; CC p.36 gives them the APDS rules against non-vehicles',
     impl:   () => false,
   },
+  {
+    id:     'slow-rolls-both-sides-at-attack-tn',
+    suite:  'orthodox-maneuvers',
+    module: '../scripts/data/orthodox-maneuvers.mjs', klass: 'OrthodoxManeuvers', method: 'slowTest',
+    was:    'both sides of Slow rolled at the cybercombat attack TN; an Opposed Test sets each TN to the other side\'s Rating (SR3 p.222)',
+    impl:   ({ rating, securityValue, mods = 0 }) => ({ deckerDice: rating, deckerTN: 4 + mods, icDice: securityValue, icTN: 4 + mods }),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
