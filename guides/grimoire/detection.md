@@ -36,7 +36,7 @@ Detection spells. 30 entries, generated from the packs; the Book column is the b
 | Ignore | Mana | W | LOS | Sustained | +1(M) | TSS p.9 |  |
 | Mindlink | Mana | 4(V) | LOS/D | Sustained | (S) | SR3 p.193 | Two willing subjects can talk, share emotions and images mentally. |
 | Mindprobe | Mana | W(R) | T/D | Sustained | (S) | SR3 p.193 | Subject telepathically probes a visible target's mind for information. |
-| Nightvision | Physical | 6(R) | T/D | Sustained | +1(M) | MitS p.141 | Gives a voluntary subject low-light vision like the cyber low-light enhancement. |
+| Nightvision | Physical | 6(V) | T/D | Sustained | +1(L) | MitS p.141 | Gives a voluntary subject low-light vision like the cyber low-light enhancement. |
 | Prey | Mana | W | LOS | Sustained | -1(S) | TSS p.9 |  |
 | Private Conversation | Mana | W | T | Sustained | (S) | TSS p.9 |  |
 | Ranged Private Conversation 1 | Mana | W | LOS | Sustained | +1(D) | TSS p.9 |  |

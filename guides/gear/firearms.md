@@ -88,8 +88,8 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | Great Dragon ATGM | MisLn | - | 1 | SS | (As Great Dragon AGTM Missile) | 2.75 | 8/48hrs | 1,200¥ | CC p.28 | A missile launcher: fires a missile that blasts an area. |
 | Gun Cane | HOPist | 2/9 | 1(b) | SS | 6L | 1 | 10/7days | 500¥ | CC p.31 | A hold-out pistol: tiny, easy to hide, low Power. |
 | HK G38 Assault | AsRf | 2 | 30(c) | SA/BF/FA | 8M | 3.25 | 12/1wk | 4,000¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
-| HK G38 Carbine | SptR | 2 | 32(c) | SA/BF | 7S | 3 | 12/1wk | 0¥ | CC p.22 | A sporting rifle: a long-range semi-automatic hunting weapon. |
-| HK G38 LMG | LMG | 2 | 32(c) | BF/FA | 8M | 4 | 12/1wk | 0¥ | CC p.22 | A light machine gun: sustained burst and full-auto fire. |
+| HK G38 Carbine | SptR | 3 | 30(c) | SA/BF | 7S | 3 | 12/1wk | 0¥ | CC p.22 | A sporting rifle: a long-range semi-automatic hunting weapon. |
+| HK G38 LMG | LMG | - | 30(c) | BF/FA | 8M | 4 | 12/1wk | 0¥ | CC p.22 | A light machine gun: sustained burst and full-auto fire. |
 | Hammerli Model 610S | HPist | 4 | 6(c) | SA | 6L | 2.5 | 8/24hrs | 1,300¥ | CC p.18 | A heavy pistol: hard-hitting, harder to hide. |
 | Heckler & Koch G12A3z | AsRf | 2 | 32(c) | SA/BF/FA | 8M | 5.25 | 8/4days | 2,200¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
 | Heckler & Koch HK227 | SMG | 4 | 28(c) | SA/BF | 7M | 4 | 4/24hrs | 1,500¥ | SR3 p.278 | A submachine gun: a burst-fire weapon for close quarters. |
@@ -152,9 +152,9 @@ Firearms in the system's compendium packs. 164 entries, generated from the packs
 | Spear Gun | SpGn | - | - | SS | 6M | 2 | 3/24hrs | 800¥ | CC p.31 | A firearm. |
 | Spike | MisLn | - | 1(b) | SS | (As Rocket/Missle) | 1 | 10/1wk | 800¥ | CC p.27 | A missile launcher: fires a missile that blasts an area. |
 | Steyr AUG-CSL Assault | AsRf | 2 | 40(c) | SA/BF/FA | 8M | 4 | 10/4days | 4,500¥ | CC p.22 | An assault rifle: the standard burst/full-auto military and corporate long arm. |
-| Steyr AUG-CSL Carbine | SptR | 2 | 32(c) | SA/BF | 7S | 3.75 | 10/4days | 0¥ | CC p.22 | A sporting rifle: a long-range semi-automatic hunting weapon. |
-| Steyr AUG-CSL LMG | LMG | 2 | 32(c) | SA/BF/FA | 8M | 5.5 | 10/4days | 0¥ | CC p.22 | A light machine gun: sustained burst and full-auto fire. |
-| Steyr AUG-CSL SMG | SMG | 2 | 32(c) | SA/BF | 6M | 3.5 | 10/4days | 0¥ | CC p.22 | A submachine gun: a burst-fire weapon for close quarters. |
+| Steyr AUG-CSL Carbine | SptR | 3 | 40(c) | SA/BF | 7S | 3.75 | 10/4days | 0¥ | CC p.22 | A sporting rifle: a long-range semi-automatic hunting weapon. |
+| Steyr AUG-CSL LMG | LMG | - | 40(c) | SA/BF/FA | 8M | 5.5 | 10/4days | 0¥ | CC p.22 | A light machine gun: sustained burst and full-auto fire. |
+| Steyr AUG-CSL SMG | SMG | 5 | 40(c) | SA/BF | 6M | 3.5 | 10/4days | 0¥ | CC p.22 | A submachine gun: a burst-fire weapon for close quarters. |
 | Steyr TMP | MaPist | 6 | 30(c) | SA/BF/FA | 6L | 2 | 8/48hrs | 900¥ | CC p.18 | A machine pistol: a light-pistol frame that can fire bursts. |
 | Street Sweeper ShtG | ShtG | - | 1(b) | SS | 10S(f) | 3 | 5/24hrs | 200¥ | CC p.23 | A shotgun: shot loads that spread and lose Power with range (choke). |
 | Streetline Special | HOPist | 8 | 6(c) | SS | 4L | .5 | 2/12hrs | 100¥ | SR3 p.278 | A hold-out pistol made of composites, light and easy to hide. |

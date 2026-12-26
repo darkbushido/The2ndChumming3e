@@ -9,8 +9,8 @@
       "category": "SptR",
       "skill": "Rifles",
       "attribute": "quickness",
-      "concealability": "2",
-      "ammunition": "32(c)",
+      "concealability": "3",
+      "ammunition": "40(c)",
       "mode": "SA/BF",
       "damage": "7S",
       "weight": "3.75",
@@ -25,7 +25,7 @@
       "laserSight": false,
       "legality": "3-F",
       "recoilMod": 1,
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.22): A sporting rifle: a long-range semi-automatic hunting weapon. Damage 7S; fires semi-automatic, burst fire; holds 32(c); Concealability 2. Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Rifles). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.22): A sporting rifle: a long-range semi-automatic hunting weapon. Damage 7S; fires semi-automatic, burst fire; holds 40(c); Concealability 3. Two hands.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (Rifles). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

@@ -21,7 +21,7 @@
       "cost": 700,
       "weight": 1,
       "availability": "2/72hrs",
-      "streetIndex": "2",
+      "streetIndex": "1",
       "bookPage": "sr3.292",
       "description": "<div class=\"sr3e-gear-note\"><p><strong>At the table</strong> (SR3 p.292): Radio, link or sensor gear. The Rating is its range, power or signal strength; it joins the user to a device or extends a signal, and is opposed by the Rating of any jamming.</p><p><strong>In this system:</strong> Automated: price, weight, Availability and Legality; the item's Rating is stored. By hand: the Rating's effect at the table (the opposed tests it feeds) — the GM applies it.</p></div>",
       "legality": "Legal"

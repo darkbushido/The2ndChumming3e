@@ -14,16 +14,16 @@ Armour in the system's compendium packs. 123 entries, generated from the packs; 
 | Name | Ballistic | Impact | Conceal | Weight | Avail | Cost | Book | Summary |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Armante "Ancien" Shawl | 1 | 0 | 14 | 0.3 | 2/48hrs | 750¥ | CC p.46 |  |
-| Armante "Dallas" Jacket | 2 | 2 | 14 | 0.3 | 2/48hrs | 1,000¥ | CC p.46 |  |
+| Armante "Dallas" Jacket | 2 | 2 | 12 | 1.5 | 2/48hrs | 1,000¥ | CC p.46 |  |
 | Armante "Dallas" Shirt | 1 | 0 | 14 | 0.3 | 2/48hrs | 600¥ | CC p.46 |  |
 | Armante "Dallas" Short Jacket | 1 | 1 | 14 | 0.3 | 2/48hrs | 600¥ | CC p.46 |  |
 | Armante "Dallas" Slacks | 1 | 0 | 14 | 0.3 | 2/48hrs | 400¥ | CC p.46 |  |
 | Armante "Dallas" Vest | 3 | 1 | 14 | 0.3 | 2/48hrs | 250¥ | CC p.46 |  |
 | Armante "Executive Suite" Tux | 3 | 1 | 12 | 1 | 4/48hrs | 1,100¥ | CC p.46 |  |
-| Armante "London Fog" Chairman | 2 | 2 | 12 | 2 | 4/48hrs | 5,000¥ | CC p.46 |  |
+| Armante "London Fog" Chairman | 2 | 2 | 11 | 2 | 4/48hrs | 5,000¥ | CC p.46 |  |
 | Armante "London Fog" Count | 2 | 2 | 12 | 1 | 4/48hrs | 600¥ | CC p.46 |  |
 | Armante "London Fog" Majesty | 2 | 2 | 11 | 2 | 4/48hrs | 3,000¥ | CC p.46 |  |
-| Armante "London Fog" Merlin | 2 | 2 | 11 | 1 | 4/48hrs | 1,500¥ | CC p.46 |  |
+| Armante "London Fog" Merlin | 2 | 2 | 12 | 1 | 4/48hrs | 1,500¥ | CC p.46 |  |
 | Armante "London Fog" Profsnl | 2 | 2 | 13 | 2 | 4/48hrs | 1,000¥ | CC p.46 |  |
 | Armante "Starlight" Dress | 1 | 1 | 13 | 0.75 | 2/48hrs | 4,500¥ | CC p.46 |  |
 | Armante "Venetian" Dress | 1 | 0 | 14 | 0.5 | 2/48hrs | 3,500¥ | CC p.46 |  |
@@ -56,14 +56,14 @@ Armour in the system's compendium packs. 123 entries, generated from the packs; 
 | Heads Up Disp/100MP (Armor) | 0 | 0 | - | 0 | - | 1,000¥ | CC p.51 |  |
 | Heads Up Disp/100MP (Armor) | 0 | 0 | - | 0 | - | 1,000¥ | SR3 p.284 |  |
 | Heads Up Display - 100 MPs (Armor) | 0 | 0 | - | 0 | - | 1,000¥ | CC p.51 |  |
-| Heavy Military Armor | 9 | 8 | - | 0 | 28/1mth | 70,000¥ | CC p.51 |  |
+| Heavy Military Armor | 9 | 8 | - | 0 | 28/2mth | 70,000¥ | CC p.51 |  |
 | Heavy Security Armor | 7 | 5 | - | 0 | 16/14days | 12,000¥ | SR3 p.284 |  |
 | Helmet/Wrist Transceiver (Armor) | 0 | 0 | - | 0 | - | 250¥ | CC p.51 |  |
 | Light Military Armor | 7 | 6 | - | 0 | 18/1mth | 25,000¥ | CC p.51 |  |
 | Light Security Armor | 6 | 4 | - | 0 | 12/10days | 7,500¥ | SR3 p.284 |  |
 | Lined Coat | 4 | 2 | 8 | 1 | 2/24hrs | 700¥ | SR3 p.284 |  |
 | Low-light Vision (Armor) | 0 | 0 | - | 0 | - | 700¥ | CC p.51 |  |
-| Massaging Liners - Accessory | 0 | 0 | - | 0.5 | +1/+1wk | 1,000¥ | CC p.49 |  |
+| Massaging Liners - Accessory | 0 | 0 | - | 0.5 | +2/+1wk | 1,000¥ | CC p.49 |  |
 | Medium Military Armor | 8 | 7 | - | 0 | 24/1mth | 45,000¥ | CC p.51 |  |
 | Medium Security Armor | 6 | 5 | - | 0 | 14/10days | 9,000¥ | SR3 p.284 |  |
 | Military Helmet | 2 | 3 | - | 3 | 18/1mth | 2,500¥ | CC p.51 |  |
@@ -119,8 +119,8 @@ Armour in the system's compendium packs. 123 entries, generated from the packs; 
 | V-Island "Sleeping Tiger" Slac.8 | 1 | 2 | 8 | 1.25 | 5/48hrs | 1,000¥ | CC p.49 |  |
 | V-Island "Sleeping Tiger" Vest | 1 | 1 | 10 | 0.75 | 5/48hrs | 500¥ | CC p.49 |  |
 | Victory "Industrious" Coverall | 4 | 2 | 9 | 3 | 2/24hrs | 800¥ | CC p.49 |  |
-| Victory "Industrious" Hardhat | 0 | 1 | - | 0.5 | 2/24hrs | 300¥ | CC p.49 |  |
-| Victory "Industrious" Jumpsuit | 2 | 0 | 11 | 1 | 2/24hrs | 540¥ | CC p.49 |  |
+| Victory "Industrious" Hardhat | 0 | 1 | - | 0.5 | 2/24hrs | 25¥ | CC p.49 |  |
+| Victory "Industrious" Jumpsuit | 2 | 0 | 11 | 1 | 2/24hrs | 400¥ | CC p.49 |  |
 | Victory "Industrious" Winter. | 4 | 4 | 10 | 5 | 2/24hrs | 1,000¥ | CC p.49 |  |
 | Victory "Rapid Transit" Helmet | 0 | 2 | - | 0.5 | 4/24hrs | 50¥ | CC p.49 |  |
 | Victory "Rapid Transit" Hvy J. | 2 | 4 | 6 | 2 | 4/24hrs | 500¥ | CC p.49 |  |
@@ -128,7 +128,7 @@ Armour in the system's compendium packs. 123 entries, generated from the packs; 
 | Victory "Wild Hunt" C.Jacket | 4 | 2 | 6 | 2 | 4/24hrs | 1,000¥ | CC p.49 |  |
 | Victory "Wild Hunt" C.Jumpsuit | 3 | 2 | 9 | 1.5 | 4/24hrs | 750¥ | CC p.49 |  |
 | Victory "Wild Hunt" C.Vest | 2 | 2 | 8 | 1 | 4/24hrs | 400¥ | CC p.49 |  |
-| Victory "Wild Hunt" Fatigues | 2 | 0 | 10 | 2 | 2/24hrs | 500¥ | CC p.49 |  |
+| Victory "Wild Hunt" Fatigues | 2 | 0 | 10 | 2 | 4/24hrs | 500¥ | CC p.49 |  |
 | Victory "Wild Hunt" Hvy Armor | 4 | 0 | 10 | 3 | 4/24hrs | 600¥ | CC p.49 |  |
 | Victory "Wild Hunt" Lgt Armor | 1 | 0 | 12 | 1 | 4/24hrs | 400¥ | CC p.49 |  |
 | Zoé "Futura" Blazer | 2 | 1 | 13 | 1.5 | 4/48hrs | 2,500¥ | CC p.49 |  |

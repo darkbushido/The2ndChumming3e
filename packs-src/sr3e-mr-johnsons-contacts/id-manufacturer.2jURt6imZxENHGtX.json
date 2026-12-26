@@ -453,8 +453,8 @@
             "costPerMp": 200
           },
           "response": {
-            "value": 4,
-            "base": 4,
+            "value": 2,
+            "base": 2,
             "maxLevel": 0,
             "initiativeDice": 0,
             "reactionBonus": 0

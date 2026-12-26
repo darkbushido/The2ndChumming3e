@@ -68,7 +68,7 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Doc Wagon SRT | helicopter | 5 | 250 | 18 | 4 | 0 | 3 | 3 | 0 | 1 | 1 | - | 773,750¥ | R3 p.184 |  |
 | DocWagon Ares Citymaster | military | 5 | 120 | 3 | 5 | 10 | 1 | 3 | 0 | 0 | 4 | - | 677,000¥ | R3 p.169 |  |
 | DocWagon CRT Ambulance | car | 4 | 75 | 6 | 5 | 0 | 2 | 2 | 0 | 0 | 2 | 27/27days | 537,000¥ | R3 p.170 |  |
-| DocWagon SRT Ambulance | car | 4 | 80 | 8 | 4 | 0 | 2 | 1 | 0 | 0 | 2 | 18/18days | 341,250¥ | R3 p.170 |  |
+| DocWagon SRT Ambulance | car | 4 | 80 | 8 | 4 | 0 | 2 | 1 | 0 | 0 | 2 | 18/18days | 341,200¥ | R3 p.170 |  |
 | Dodge Scoot | motorcycle | 3 | 60 | 3 | 2 | 0 | 5 | 0 | 0 | 0 | 1 | 2/24hrs | 5,900¥ | SR3 p.308 · R3 p.160 |  |
 | E-D Dorocilo(Drone Carrier) | helicopter | 4 | 350 | 15 | 5 | 9 | 3 | 4 | 0 | 0 | 2 | 260/130 Days | 1,050,000¥ | TSS p.6 |  |
 | E-D Dorocilo(Luxury) | helicopter | 4 | 350 | 15 | 5 | 0 | 3 | 4 | 0 | 0 | 2 | 18/18 Days | 800,000¥ | TSS p.6 |  |
@@ -128,8 +128,8 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Ilyushin-Greifswald Argus | fixedwing | 3 | 275 | 20 | 2 | 6 | 4 | 3 | 0 | 5 | 1 | 7/7Days | 200,000¥ | TSS p.6 |  |
 | Isdera Warp | car | 4 | 240 | 18 | 3 | 6 | 2 | 0 | 0 | 2 | 2 | 4/73hrs | 400,000¥ | TSS p.6 |  |
 | KM Jorgensen Class Merchantman | ship | 5 | 25 | 1 | 7 | 0 | 2 | 3 | 0 | 1 | 0 | - | 140,000,000¥ | R3 p.186 |  |
-| KM Triton Class Submarine | submarine | 5 | 0 | 10 | 7 | 3 | 0 | 5 | 0 | 2 | 0 | - | 435,000,000¥ | R3 p.188 |  |
-| KS Vaneyev Class Patrol Sub | submarine | 3 | 0 | 20 | 4 | 9 | 0 | 8 | 0 | 4 | 0 | - | 210,000,000¥ | R3 p.189 |  |
+| KM Triton Class Submarine | submarine | 5 | 30 | 1 | 7 | 3 | 5 | 3 | 0 | 2 | 0 | - | 435,000,000¥ | R3 p.188 |  |
+| KS Vaneyev Class Patrol Sub | submarine | 3 | 45 | 3 | 4 | 9 | 6 | 3 | 0 | 4 | 0 | - | 210,000,000¥ | R3 p.189 |  |
 | LAV-103 Striker Light Tank | military | 5 | 75 | 5 | 7 | 15 | 3 | 2 | 0 | 0 | 3 | 26/26days | 305,100¥ | R3 p.163 |  |
 | LAV-93 Devil Rat | military | 5 | 75 | 5 | 7 | 12 | 3 | 2 | 0 | 0 | 4 | 23/23days | 260,100¥ | R3 p.163 |  |
 | Land Rover Model 2046(Pickup) | car | 3 | 100 | 7 | 4 | 0 | 2 | 1 | 0 | 0 | 4 | 2/48hrs | 29,000¥ | R3 p.166 |  |
@@ -165,7 +165,7 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Moonlight Aerospace Avenger | fixedwing | 4 | 200 | 21 | 2 | 4 | 6 | 2 | 0 | 1 | 1 | 3/72 hrs | 50,000¥ | R3 p.181 |  |
 | Mostrans KVP-14T(passenger) | hovercraft | 4 | 180 | 9 | 4 | 0 | 2 | 1 | 0 | 0 | 11 | 8/8 days | 143,000¥ | R3 p.182 |  |
 | Mostrans KVP-14T(standard) | hovercraft | 4 | 180 | 9 | 4 | 0 | 2 | 1 | 0 | 0 | 2 | 7/7 days | 124,000¥ | R3 p.182 |  |
-| N-C Bergen(tractor) | car | 3 | 90 | 2 | 8 | 6 | 1 | 4 | 0 | 2 | 6 | 38/38 days | 750,000¥ | R3 p.192 |  |
+| N-C Bergen(tractor) | car | 3 | 90 | 2 | 8 | 6 | 1 | 4 | 0 | 2 | 6 | - | 750,000¥ | R3 p.192 |  |
 | N-C Bergen(trailer) | car | 0 | 0 | 0 | 8 | 3 | 3 | 0 | 0 | 0 | 2 | 10/10 days | 227,000¥ | R3 p.192 |  |
 | NT Vodianoi Assault Craft | boat | 4 | 150 | 10 | 5 | 6 | 4 | 3 | 0 | 4 | 7 | 25/25days | 489,600¥ | SOTA 2063 p.78 |  |
 | NT Vodianoi Personnel Carrier | boat | 4 | 150 | 10 | 5 | 6 | 4 | 3 | 0 | 4 | 7 | 24/24days | 468,600¥ | SOTA 2063 p.78 |  |
@@ -195,7 +195,7 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | S Snowglide | motorcycle | 0 | 70 | 3 | 2 | 0 | 5 | 0 | 0 | 0 | 2 | 2/24hrs | 28,600¥ | Target: Wastelands p.133 |  |
 | S-D Kreuzritter Propelled Gun | military | 5 | 75 | 6 | 7 | 6 | 2 | 3 | 0 | 2 | 5 | 14/14days | 279,400¥ | SOTA 2063 p.78 |  |
 | Saab Dynamit 778 TI | car | 4 | 250 | 15 | 3 | 0 | 1 | 3 | 0 | 1 | 3 | 5/5days | 92,000¥ | R3 p.167 |  |
-| Saeder-Kruppp D.J. Locker | submarine | 3 | 15 | 3 | 4 | 0 | 0 | 6 | 0 | 0 | 2 | 10/10 days | 193,000¥ | R3 p.188 |  |
+| Saeder-Kruppp D.J. Locker | submarine | 3 | 15 | 3 | 4 | 0 | 8 | 2 | 0 | 0 | 2 | 10/10 days | 193,000¥ | R3 p.188 |  |
 | Samuvani-Criscraft Otter | car | 4 | 45 | 6 | 5 | 0 | 3 | 2 | 0 | 1 | 2 | 2/48hrs | 32,500¥ | SR3 p.309 · R3 p.161 |  |
 | Sendako Marlin | boat | 3 | 30 | 3 | 3 | 0 | 6 | 0 | 0 | 0 | 3 | 2/24hrs | 18,750¥ | SR3 p.309 · R3 p.160 |  |
 | Shiawase Aohana-Class Frigate | ship | 4 | 45 | 4 | 4 | 3 | 2 | 4 | 0 | 6 | 0 | - | 116,000,000¥ | R3 p.186 |  |
@@ -208,7 +208,7 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Toyota Elite | car | 4 | 120 | 12 | 3 | 0 | 2 | 4 | 0 | 1 | 4 | 8/8days | 66,400¥ | R3 p.165 |  |
 | Toyota Gopher | car | 4 | 105 | 7 | 4 | 0 | 2 | 2 | 0 | 0 | 2 | 2/48hrs | 29,500¥ | R3 p.166 |  |
 | U-D Semaphore Command Center | military | 4 | 90 | 7 | 7 | 6 | 4 | 4 | 0 | 7 | 6 | NA | 1,196,500¥ | SOTA 2063 p.78 |  |
-| USS New Hampshire Attack Sub | submarine | 4 | 0 | 22 | 5 | 9 | 0 | 6 | 0 | 7 | 0 | - | 860,000,000¥ | R3 p.187 |  |
+| USS New Hampshire Attack Sub | submarine | 4 | 50 | 4 | 5 | 9 | 7 | 4 | 0 | 7 | 0 | - | 860,000,000¥ | R3 p.188 |  |
 | V-W Superkombi III | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 7 | 3/72hrs | 46,300¥ | R3 p.171 |  |
 | V-W Superkombi III(Cov. Bed) | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 3 | 3/72hrs | 47,700¥ | R3 p.171 |  |
 | V-W Superkombi III(Flat Bed) | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 2 | 3/72hrs | 42,700¥ | R3 p.171 |  |
@@ -217,8 +217,8 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Volkswagen Beetle III | car | 3 | 90 | 5 | 3 | 0 | 6 | 2 | 0 | 0 | 2 | 2/24hrs | 12,000¥ | TSS p.6 |  |
 | Volkswagen Elektro | car | 4 | 75 | 4 | 3 | 0 | 5 | 0 | 0 | 0 | 1 | 2/24hrs | 10,000¥ | R3 p.168 |  |
 | Volkswagen Mayfly | car | 3 | 75 | 3 | 3 | 0 | 6 | 1 | 0 | 0 | 2 | 2/24hrs | 6,000¥ | TSS p.6 |  |
-| Vulkan Delphin RQ7(patrol) | boat | 5 | 50 | 3 | 6 | 9 | 0 | 5 | 0 | 5 | 4 | - | 1,262,000¥ | R3 p.188 |  |
-| Vulkan Delphin RQ7(standard) | boat | 4 | 50 | 3 | 6 | 2 | 0 | 6 | 0 | 1 | 4 | 27/27 days | 546,000¥ | R3 p.188 |  |
+| Vulkan Delphin RQ7(patrol) | boat | 5 | 50 | 3 | 6 | 9 | 7 | 2 | 0 | 5 | 4 | - | 1,262,000¥ | R3 p.188 |  |
+| Vulkan Delphin RQ7(standard) | boat | 4 | 50 | 3 | 6 | 2 | 8 | 2 | 0 | 1 | 4 | 27/27 days | 546,000¥ | R3 p.188 |  |
 | Vulkan Electronaut | submarine | 3 | 15 | 4 | 4 | 0 | 8 | 2 | 0 | 0 | 2 | 3/3 days | 45,000¥ | R3 p.188 |  |
 | Yamaha Rapier | motorcycle | 3 | 195 | 10 | 2 | 0 | 2 | 1 | 0 | 0 | 1 | 2/24hrs | 14,200¥ | SR3 p.308 · R3 p.159 |  |
 | Zemlya Poltava Swordsman(AME) | boat | 4 | 30 | 3 | 5 | 0 | 5 | 2 | 0 | 1 | 5 | 3/72hrs | 58,375¥ | R3 p.161 |  |

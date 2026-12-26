@@ -969,7 +969,7 @@
         "category": "Transformation",
         "type": "Physical",
         "duration": "Sustained",
-        "range": "LOS(A)",
+        "range": "LOS",
         "drain": "+2(M)",
         "target": "4",
         "bookPage": "mits.147",

@@ -1033,7 +1033,7 @@
         "era": "2060s (3e)",
         "cost": 144000,
         "streetIndex": 0,
-        "availability": "16/7 days",
+        "availability": "6/7 days",
         "legalityCode": "4P-S",
         "weight": 0,
         "notes": "Well-rounded professional deck.",
@@ -1066,8 +1066,8 @@
             "costPerMp": 200
           },
           "response": {
-            "value": 3,
-            "base": 3,
+            "value": 1,
+            "base": 1,
             "maxLevel": 0,
             "initiativeDice": 0,
             "reactionBonus": 0

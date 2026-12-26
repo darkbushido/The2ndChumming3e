@@ -12,7 +12,7 @@
       "availability": "18/7 days",
       "legalityCode": "4P-S",
       "weight": 0,
-      "notes": "The second coming of the legend. The ultimate 5th edition deck.\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.35): A Matrix Defragged deck (2070s Cyberdecks (5e)): MPCP 11, Firewall 5, Response 5, Memory 5500 Mp, 0 utility slots, I/O 110 Mp per turn, Flux 1. Cost 630,400¥, availability 18/7 days. Its MPCP sets the Hacking Pool: Intelligence + ⌊MPCP ÷ 3⌋ (MDF p.11).</p><p><strong>In this system:</strong> Automated: Matrix Defragged only — the equipped deck feeds the Hacking Pool, the 10-box Matrix Condition Monitor and Overwatch on the Matrix tab. By hand: utility slots, burned slots and Flux in play.</p></div>",
+      "notes": "The second coming of the legend. The ultimate 5th edition deck.\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.35): A Matrix Defragged deck (2070s Cyberdecks (5e)): MPCP 11, Firewall 5, Response 3, Memory 6000 Mp, 0 utility slots, I/O 110 Mp per turn, Flux 1. Cost 630,400¥, availability 18/7 days. Its MPCP sets the Hacking Pool: Intelligence + ⌊MPCP ÷ 3⌋ (MDF p.11).</p><p><strong>In this system:</strong> Automated: Matrix Defragged only — the equipped deck feeds the Hacking Pool, the 10-box Matrix Condition Monitor and Overwatch on the Matrix tab. By hand: utility slots, burned slots and Flux in play.</p></div>",
       "damage": {
         "matrixConditionMonitor": {
           "boxes": 10,
@@ -42,14 +42,14 @@
           "costPerMp": 200
         },
         "response": {
-          "value": 5,
-          "base": 5,
+          "value": 3,
+          "base": 3,
           "maxLevel": 0,
           "initiativeDice": 0,
           "reactionBonus": 0
         },
         "memory": {
-          "total": 5500,
+          "total": 6000,
           "used": 0,
           "unit": "Mp"
         },

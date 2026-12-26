@@ -44,6 +44,7 @@ import { VehicleIcons } from './data/vehicle-icons.mjs';
 import { PackFixes070 } from './data/pack-corrections-0-7-0.mjs';
 import { VehicleTypes } from './data/vehicle-types.mjs';
 import { PackFixes0100 } from './data/pack-corrections-0-10-0.mjs';
+import { BookNumbers0100 } from './data/book-numbers-0-10-0.mjs';
 import { SpellBookFixes } from './data/spell-book-fixes.mjs';
 import { ReadyWeapon } from './data/ready-weapon.mjs';
 import { VehicleArt } from './data/vehicle-art.mjs';
@@ -1345,6 +1346,21 @@ const MIGRATIONS = [
      * unlinked tokens. Idempotent.
      */
     fixActorItems: actor => JohnsonCorrections.migrate(actor),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Stats that disagreed with the printed tables (Matrix Defragged, Rigger 3, Cannon Companion, Matrix, Man & Machine, MitS)',
+    /**
+     * Decks, vehicles and drones, weapons, armour, gear, implants and four spells. `BookNumbers0100`
+     * (`scripts/data/book-numbers-0-10-0.mjs`, pure, tested) is a table of `{ name, type, field, from, to }`, one row per
+     * field. ⚠ **OVERWRITES, and argues it there:** a row fires only while the copy still holds EXACTLY the figure this
+     * system shipped (and its page, or a deck's era), so a GM's own number survives and a second run finds nothing. A
+     * generated description is rebuilt only while the copy still holds it word for word. Vehicles and drones are actors;
+     * world items, actors and unlinked tokens. Idempotent.
+     */
+    fixItem: item => BookNumbers0100.fixDoc(item),
+    fixActor: actor => BookNumbers0100.fixDoc(actor),
   },
 ];
 

@@ -25,9 +25,9 @@ Transformation manipulation spells. 40 entries, generated from the packs; the Bo
 | Fashion | Physical | 6 | T | Permanent | +1(L) | MitS p.147 | Instantly retailors clothing into any style the caster wants; cannot change protective value or area covered. |
 | Firewall | Physical | 4 | LOS(A) | Sustained | +2(S) | MitS p.147 | Creates a wall of flames that damages contact and gives Partial Cover; not solid, does not block attacks. |
 | Fix | Physical | OR | T | Permanent | (S) | MitS p.147 | Repairs damage to non-living materials, vehicles included; caster must touch the object. |
-| Flame Aura | Physical | 4 | LOS(A) | Sustained | +2(M) | MitS p.147 | Wraps the subject in a rippling aura of flames extending successes in centimetres. |
+| Flame Aura | Physical | 4 | LOS | Sustained | +2(M) | MitS p.147 | Wraps the subject in a rippling aura of flames extending successes in centimetres. |
 | Freeze Water | Physical | 4 | LOS(A) | Instant | +1(M) | MitS p.147 | Area spell that turns water into ice; does not affect living beings or spirits. |
-| Glue | Physical | 4 | LOS(A) | Sustained | +2(M) | MitS p.147 | Bonds the target to a surface it touches. |
+| Glue | Physical | 4 | LOS | Sustained | +2(M) | MitS p.147 | Bonds the target to a surface it touches. |
 | Glue Strip | Physical | 4 | LOS(A) | Sustained | +2(S) | MitS p.147 | Area version of Glue: bonds targets to the surface they touch. |
 | Ice Sheet | Physical | 4 | LOS(A) | Instant | +1(S) | SR3 p.198 | Covers an area with slippery ice; people may fall and vehicles may crash. |
 | Ignite | Physical | 4(T) | LOS | Permanent | +1(D) | SR3 p.198 | Heats a target so it catches fire; living targets burn for 6M and rising. |

@@ -9,10 +9,10 @@
       "era": "2080s (6e)",
       "cost": 160800,
       "streetIndex": 0,
-      "availability": "24/7 days",
+      "availability": "4/7 days",
       "legalityCode": "4P-S",
       "weight": 0,
-      "notes": "Powerful processor but limited response. A data thief's deck.\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.35): A Matrix Defragged deck (2080s (6e)): MPCP 6, Firewall 3, Response 1, Memory 3000 Mp, 0 utility slots, I/O 60 Mp per turn, Flux 1. Cost 160,800¥, availability 24/7 days. Its MPCP sets the Hacking Pool: Intelligence + ⌊MPCP ÷ 3⌋ (MDF p.11).</p><p><strong>In this system:</strong> Automated: Matrix Defragged only — the equipped deck feeds the Hacking Pool, the 10-box Matrix Condition Monitor and Overwatch on the Matrix tab. By hand: utility slots, burned slots and Flux in play.</p></div>",
+      "notes": "Powerful processor but limited response. A data thief's deck.\n<div class=\"sr3e-vm-note\"><p><strong>At the table</strong> (Matrix Defragged p.35): A Matrix Defragged deck (2080s (6e)): MPCP 6, Firewall 3, Response 2, Memory 1500 Mp, 0 utility slots, I/O 60 Mp per turn, Flux 1. Cost 160,800¥, availability 4/7 days. Its MPCP sets the Hacking Pool: Intelligence + ⌊MPCP ÷ 3⌋ (MDF p.11).</p><p><strong>In this system:</strong> Automated: Matrix Defragged only — the equipped deck feeds the Hacking Pool, the 10-box Matrix Condition Monitor and Overwatch on the Matrix tab. By hand: utility slots, burned slots and Flux in play.</p></div>",
       "damage": {
         "matrixConditionMonitor": {
           "boxes": 10,
@@ -42,14 +42,14 @@
           "costPerMp": 200
         },
         "response": {
-          "value": 1,
-          "base": 1,
+          "value": 2,
+          "base": 2,
           "maxLevel": 0,
           "initiativeDice": 0,
           "reactionBonus": 0
         },
         "memory": {
-          "total": 3000,
+          "total": 1500,
           "used": 0,
           "unit": "Mp"
         },
