@@ -1,8 +1,9 @@
-import { actorFrom } from '../data/actor-ref.mjs';
+import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { OrthodoxTarIC } from '../data/orthodox-tar-ic.mjs';
 import { OrthodoxIC } from '../data/orthodox-ic.mjs';   // TODO 404 — what each type does
 import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';   // TODO 403 — the IC icon's monitor
 import { PageRefs } from '../data/page-refs.mjs';   // 📖 TODO 438
+import { OrthodoxICOptions } from '../data/orthodox-ic-options.mjs';   // TODO 441 — Matrix pp.83-86
 // SR3E IC Sheet — Orthodox SR3 matrix rules (SR3 Core p.212–223)
 // Registered in place of SR3EICSheet when game setting matrixRuleset === 'orthodox'.
 //
@@ -54,6 +55,8 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
       rollAttack:      SR3EICSheetOrthodox._onRollAttack,
       rollManeuver:    SR3EICSheetOrthodox._onRollManeuver,
       toggleICMatrixCM: SR3EICSheetOrthodox._onToggleMatrixCM,
+      linkTrapIC:      SR3EICSheetOrthodox._onLinkTrapIC,
+      unlinkTrapIC:    SR3EICSheetOrthodox._onUnlinkTrapIC,
       openHost:        SR3EICSheetOrthodox._onOpenHost,
       clearHost:       SR3EICSheetOrthodox._onClearHost,
       setHost:         SR3EICSheetOrthodox._onSetHost,
@@ -96,6 +99,7 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
           ${this._buildTarTarget(sys)}
           ${this._buildAttribute(sys)}
           ${this._buildTypeNote(sys)}
+          ${this._buildOptions(sys)}
           ${this._buildHostSection(sys)}
           ${this._buildMonitor(sys)}
           ${this._buildDerivedPanel(sys)}
@@ -206,6 +210,46 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
     return note ? `<div style="font-size:11px;color:var(--sr-muted);line-height:1.4;">${note}</div>` : '';
   }
 
+  /** IC options from the Matrix sourcebook (pp.85-86, TODO 441). Every box is the GM's; an illegal pair warns. */
+  _buildOptions(sys) {
+    const o = OrthodoxICOptions.read(sys);
+    const tick = (key, label) => `<label><input type="checkbox" name="system.orthodoxOptions.${key}" ${o[key] ? 'checked' : ''}> ${label}</label>`;
+    const rating = (key, label, max = OrthodoxICOptions.MAX_EXPERT) => `<label>${label} <input type="number" name="system.orthodoxOptions.${key}"
+      value="${o[key]}" min="0" ${max ? `max="${max}"` : ''} style="width:44px"></label>`;
+    const sv = actorFrom(sys.activeHostId ?? '')?.system?.orthodoxSecurityValue;
+    const party = OrthodoxICOptions.cluster(o)
+      ? `<div style="font-size:11px;color:var(--sr-muted);margin-top:4px">Party cluster (Matrix p.86): the ${o.partySize} pieces are grouped and activated on the
+          same trigger step, their Ratings together no more than ${sv ? `${sv * 2} (Security Value × 2)` : 'the Security Value × 2'}; each stays a separate program. It attacks at
+          +${OrthodoxICOptions.partyAttackTN(o)} TN; hitting any of them is +${o.partySize} TN (not for area utilities), even after one is crashed.</div>` : '';
+    const warns = OrthodoxICOptions.warnings(o).map(w => `<div style="color:var(--sr-amber)">⚠ ${w}</div>`).join('');
+    return `
+      <section style="padding:8px 10px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:4px;font-size:12px;">
+        <div style="font-size:11px;color:var(--sr-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;">IC Options (Matrix pp.85-86)</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          ${tick('armor', 'Armor')}
+          ${tick('shield', 'Shield')}
+          ${tick('shift', 'Shift')}
+          ${rating('expertOffense', 'Expert offense')}
+          ${rating('expertDefense', 'Expert defense')}
+          ${tick('cascading', 'Cascading')}
+          ${rating('partySize', 'Party cluster of', 0)}
+        </div>
+        ${o.cascading ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">Cascaded so far (Matrix p.86):
+          <label>Attack dice +<input type="number" name="system.orthodoxCascade.dice" value="${sys.orthodoxCascade?.dice ?? 0}" min="0" style="width:44px"></label>
+          <label>Rating +<input type="number" name="system.orthodoxCascade.rating" value="${sys.orthodoxCascade?.rating ?? 0}" min="0" style="width:44px"></label>
+        </div>` : ''}
+        <div style="margin-top:6px;">Trap (Matrix pp.86-87) — IC it triggers when destroyed:
+          ${o.trapLinks.map((ref, i) => `<span style="margin-left:6px">${foundry.utils.escapeHTML(actorFrom(ref)?.name ?? 'missing IC')}
+            <button type="button" data-action="unlinkTrapIC" data-index="${i}" title="Unlink" style="display:inline;width:auto;padding:0 4px;background:none;border:none;color:var(--sr-red);cursor:pointer">✕</button></span>`).join('')}
+          <button type="button" data-action="linkTrapIC" style="display:inline;width:auto;padding:0 8px;font-size:11px;margin-left:6px">Link IC</button>
+        </div>
+        ${party}
+        ${warns}
+        <div style="font-size:11px;color:var(--sr-muted);margin-top:4px">Armor: −2 Power. Shield / Shift: +2 TN to hit. Expert: ±1 die per point on the IC's
+          attack and resistance tests.</div>
+      </section>`;
+  }
+
   _buildHostSection(sys) {
     const hostId   = sys.activeHostId ?? '';
     const host     = hostId ? actorFrom(hostId) : null;
@@ -261,6 +305,9 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
     const dmgLevel = DAMAGE_LEVEL[code] ?? 'Moderate';
     const tnHit    = TN_VS_INTRUDER[code] ?? 5;
     const codeColor = SEC_COLORS[code] ?? '#00aa44';
+    const opts     = OrthodoxICOptions.read(sys);
+    const atkDice  = OrthodoxICOptions.attacking(sys, { securityValue: secVal }).dice;
+    const soakDice = OrthodoxICOptions.resistance(opts, secVal).dice;
 
     return `
       <section style="padding:8px 10px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:4px;">
@@ -275,7 +322,7 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
           </div>
           <div>
             <div style="color:var(--sr-muted);font-size:10px;text-transform:uppercase;margin-bottom:2px;">Attack Pool</div>
-            <div style="color:var(--sr-text);font-weight:bold;">${secVal}d6</div>
+            <div style="color:var(--sr-text);font-weight:bold;">${atkDice}d6</div>
           </div>
           <div>
             <div style="color:var(--sr-muted);font-size:10px;text-transform:uppercase;margin-bottom:2px;">Damage Level</div>
@@ -288,7 +335,7 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
         </div>
         <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--sr-border);
                     font-size:11px;color:var(--sr-muted);">
-          Soak: ${secVal}d6 vs TN = IC Rating (${rating}) — mid-turn deploy: −10 init per completed pass
+          Soak: ${soakDice}d6 vs TN = the attack's Power — mid-turn deploy: −10 init per completed pass
         </div>
       </section>`;
   }
@@ -390,7 +437,33 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
   static async _onToggleMatrixCM(_ev, target) {
     const cur = this.actor.system.orthodoxMatrixCM?.value ?? 0;
     const box = parseInt(target.dataset.box);
-    await this.actor.update({ 'system.orthodoxMatrixCM.value': Math.max(0, Math.min(10, cur >= box ? box - 1 : box)) });
+    const next = Math.max(0, Math.min(10, cur >= box ? box - 1 : box));
+    await this.actor.update({ 'system.orthodoxMatrixCM.value': next });
+    if (cur < 10 && next >= 10) await game.sr3e.SR3EOrthoIC.trapOffer(this.actor);   // trap IC (Matrix pp.86-87)
+  }
+
+  static async _onLinkTrapIC() {
+    const links = OrthodoxICOptions.read(this.actor.system).trapLinks;
+    const mine = actorRef(this.actor);
+    const others = game.actors.filter(a => a.type === 'ic' && game.sr3e.isLiveActor(a) && actorRef(a) !== mine && !links.includes(actorRef(a)));
+    if (!others.length) return void ui.notifications.warn('No other IC to link.');
+    let chosen = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `${this.actor.name}: link trapped IC` },
+      content: `<label>IC it triggers: <select id="oic-trap-sel" style="width:100%">${others.map(a =>
+        `<option value="${actorRef(a)}">${foundry.utils.escapeHTML(a.name)}</option>`).join('')}</select></label>`,
+      buttons: [
+        { label: 'Link', action: 'link', default: true, callback: (_e, _b, dlg) => { chosen = dlg.element.querySelector('#oic-trap-sel')?.value ?? null; } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+    });
+    if (chosen) await this.actor.update({ 'system.orthodoxOptions.trapLinks': [...links, chosen] });
+  }
+
+  static async _onUnlinkTrapIC(_ev, target) {
+    const links = OrthodoxICOptions.read(this.actor.system).trapLinks;
+    links.splice(Number(target.dataset.index), 1);
+    await this.actor.update({ 'system.orthodoxOptions.trapLinks': links });
   }
 
   static async _onSetHost() {

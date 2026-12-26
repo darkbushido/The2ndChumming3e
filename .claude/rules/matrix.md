@@ -309,6 +309,16 @@ the deckers' owners; at the end each decker gets **Dump** (`_postOrthoDumpshock`
 Rating Table's "4 or lower" column is mostly lost in the p.116 scan: 4 and 7 come from page 64 of Virtual Realities 2.0 (same table). Ultraviolet and grids are out.
 **Passing a step:** `updateActor` on `orthodoxRunState.securityTally` (active GM) whispers the steps passed, with buttons for the alert (host and each
 logged-on decker — the decker's `alertLevel` is what raises System Test TNs) and the shutdown.
+### Orthodox IC options · TODO 441 — *Matrix pp.83-87*
+Rules `data/orthodox-ic-options.mjs` (`OrthodoxICOptions`); data `system.orthodoxOptions` / `system.orthodoxCascade` on the IC; the Orthodox IC sheet edits them.
+Changes show as named lines and pre-fill editable fields. Illegal pairs (shield + shift, both experts, penetration + chaser) are applied and warned.
+- **Armor** Power −2 on the IC's Damage Resistance Test (−4 vs an area utility). **Shield** / **Shift** +2 TN to hit: penetration beats shield (shift +4), chaser beats shift (shield +4).
+- **Expert offense / defense** 1-3: ±1 die on the IC's Attack Tests and the opposite on its Damage Resistance Tests (floor 1 die, our reading).
+- **Cascading** (proactive): miss → +1 attack dice; hit resisted or neutralised → +1 Rating; each capped by the Cascading IC Table (Blue +1, Green 25% or 2,
+  Orange 50% or 3, Red 100% or 4, higher; fractions drop — our reading). GM-only offer button on the result cards (cybercombat, crippler/ripper, trace).
+- **Trap** (`trapLinks`): crashed by a hit or by the GM filling the monitor → whispered GM offer to deploy the linked IC.
+- **Party cluster** (`partySize`): IC attacks at +1 TN per other piece; TN to hit +pieces (not area). Grouping, the SV × 2 Rating limit and activation are stated, not enforced.
+- Not built: IC **sensitive** and **optimization**, design ratings. Slow gets no option modifiers (it is an Opposed Test, not a test to hit).
 
 ### Matrix generator · TODO 128
 Two GM buttons in the Actors directory — **🎲 Generate Host** and **🎲 Test Scenario** (`scripts/SR3EMatrixGenerator.js`,

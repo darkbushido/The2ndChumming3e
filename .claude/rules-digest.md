@@ -22,6 +22,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `matrix.md` 8bd4d45c03b5
 - `matrix.md` fb0ee5975c92
 - `matrix.md` bbeaf17083d2
+- `matrix.md` 52b039a30021
 - `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
@@ -147,6 +148,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Orthodox host shutdown · Matrix p.112 (TODO 441)** — MAT p.112 — data/orthodox-shutdown.mjs, scripts/SR3EOrthoHost.js
 - **Orthodox random paydata · Matrix p.50 (TODO 441)** — MAT p.50, MAT p.116 — data/orthodox-paydata.mjs
 - **Orthodox random sheaf, Nasty Surprises, step prompt · Matrix pp.113-116 (TODO 441)** — MAT p.113-116, ? p.116 — data/orthodox-sheaf-tables.mjs, orthodox-sheaf.mjs
+- **Orthodox IC options · TODO 441 —** — MAT p.83-87 — data/orthodox-ic-options.mjs
 - **Matrix generator · TODO 128** — SR3 p.205, MDF p.24, SR3 p.211-212 — scripts/SR3EMatrixGenerator.js, scripts/data/matrix-generator.mjs, tests/matrix-generator*.test.mjs, data/orthodox-sheaf.mjs
 - **Matrix Condition Monitor** — MDF p.26, MDF p.12, MDF p.11, SR3 p.207
 - **Sys/Sec modifiers** — MDF p.14

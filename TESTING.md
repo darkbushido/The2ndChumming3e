@@ -5714,3 +5714,14 @@ Rules, card and fees are unit-tested (`data-search`); this is what only a client
       ledger line, and the button is dead on the GM's client too. Another player's button is greyed.
 - [ ] 👂 (GM only) rolls 1D6 / 3D6 (+2D6 data haven) vs 6 or 10 and whispers the result to the GM.
 - [ ] *Result card to the GM and me only* hides the card from other players.
+## 248. 🛡 Orthodox IC options — armor, shield, shift, expert, cascading, trap, party cluster (Matrix pp.83-87, TODO 441; data model, **restart Foundry, then reload all clients**; Orthodox world)
+Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it, a decker logged on with an Attack utility.
+- [ ] The IC sheet's **IC Options** section keeps each tick and number after closing and reopening. Shield with Shift, and both expert ratings at once, show a ⚠ and are not refused.
+- [ ] Armor: the decker's ⚔ Cybercombat card says *Armor −2 Power*; a Power 6 attack gives the IC's corner TN 4. With **Area** ticked in the dialog it is −4.
+- [ ] Shield: the dialog's TN is 2 higher with a named line; **Penetration** takes it off, **Chaser** makes it +4. Shift the other way round. Changing target refills the TN.
+- [ ] Expert offense 2: the IC attack window pre-fills 8 dice and the IC resists with 4 in the decker's card. Expert defense 2 is the reverse.
+- [ ] Cascading: an IC attack with no successes offers **attack dice +0 → +1** (GM only; greyed for the player); a hit fully resisted offers **Rating +1**. After the click the next attack window shows the raised dice / Power. On a Green host the offer stops at +2. The sheet's numbers can be cleared.
+- [ ] Trap: **Link IC** adds a second IC. Crash the first (assign boxes from the decker's hit): the GM alone gets the 🪤 card; its button deploys the linked IC on the host. Filling the monitor by hand on the sheet offers it too.
+- [ ] Party cluster of 3: the IC attack window's TN is 2 higher with a named line; the decker's TN to hit it is 3 higher, not with **Area**.
+- [ ] A Defragged world's IC sheet is unchanged.
+

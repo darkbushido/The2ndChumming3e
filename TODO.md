@@ -126,6 +126,7 @@ surprises (113-116); data searches and Matrix contacts (126-131). First list wha
 
 **Built 2026-12-25, host side, Orthodox only:** host shutdown (Matrix p.112), random paydata (p.50), random sheaves and Nasty Surprises for an existing host (pp.113-116) and the GM prompt when a tally passes a trigger step; TESTING.md §246. Not built: Ultraviolet hosts, grid sheaves, and everything else on the list above that is the decker side.
 **Built so far:** data searches (MTX pp.129-131) — 🔎 Data search on the Matrix tab, both rulesets (TESTING §247, not yet seen live). The rest, Matrix contacts included, is open.
+**Built so far:** the IC options (MTX pp.83-87: armor, shield, shift, expert offense and defense, cascading, trap, party cluster; `data/orthodox-ic-options.mjs`), live check TESTING 248.
 
 ### ✨ Features & UI
 

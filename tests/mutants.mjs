@@ -10183,7 +10183,7 @@ export const MUTANTS = [
   {
     id: 'orthoic-traced-decker-full-tn', suite: 'orthodox-ic',
     source: { file: 'scripts/documents/SR3EActor.js',
-              to:   'data-tn="${OrthodoxIC.tracedAttackTN(atkTN + modsOf(a).tn, tracedOf(a))}"',
+              to:   'data-tn="${OrthodoxIC.tracedAttackTN(atkTN + icOpts.tn + modsOf(a).tn, tracedOf(a))}"',
               from: 'data-tn="${atkTN + modsOf(a).tn}"' },
     was: 'proactive IC attacking a traced decker at the ordinary TN (Matrix p.105)',
   },
@@ -10333,7 +10333,7 @@ export const MUTANTS = [
   {
     id: 'orthoic430-scout-dice-not-prefilled', suite: 'orthodox-ic',
     source: { file: 'scripts/documents/SR3EActor.js',
-              to:   'data-dice="${OrthodoxIC.scoutAttackDice(secVal, scoutOf(a))}"',
+              to:   'data-dice="${OrthodoxIC.scoutAttackDice(icOpts.dice, scoutOf(a))}"',
               from: 'data-dice="${secVal}"' },
     was: 'the next IC attack not rolling the scout\'s extra Security Value dice (Matrix p.104)',
   },
@@ -12589,6 +12589,51 @@ MUTANTS.push(
     ...DATASEARCH, method: 'wrongPartyTN',
     was:    'guard: a low profile bought nothing - the Wrong Party TN stayed 6 (Matrix p.130: 10)',
     impl:   () => 6,
+  },
+  {
+    id: 'icopt-armor-forgets-area', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'armor',
+    was: 'armored IC ignoring the +2 it gets against an area utility (Matrix p.83)',
+    impl: o => (o.armor ? 2 : 0),
+  },
+  {
+    id: 'icopt-penetration-does-nothing', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'toHit',
+    was: 'shield and shift adding a flat +2 whatever the utility: penetration and chaser never counted (Matrix pp.83-86)',
+    impl: o => ({ mod: (o.shield ? 2 : 0) + (o.shift ? 2 : 0), lines: [] }),
+  },
+  {
+    id: 'icopt-expert-offense-keeps-soak', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'resistance',
+    was: 'expert offense costing the IC no Damage Resistance dice (Matrix p.86)',
+    impl: (o, sv) => ({ dice: sv + o.expertDefense, lines: [] }),
+  },
+  {
+    id: 'icopt-expert-defense-keeps-attack', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'attack',
+    was: 'expert defense costing the IC no Attack dice (Matrix p.86)',
+    impl: (o, sv) => ({ dice: sv + o.expertOffense, lines: [] }),
+  },
+  {
+    id: 'icopt-armor-not-on-the-card', suite: 'orthodox-ic-options',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'resistTN({ power: atkPower, armor: icOpts.armor })', from: 'resistTN({ power: atkPower })' },
+    was: 'armored IC resisting at the attack\'s full Power (Matrix p.85)',
+  },
+  {
+    id: 'icopt-cascade-no-maximum', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'cascadeCap',
+    was: 'cascading IC climbing past the Cascading IC Table (Matrix p.86)',
+    impl: () => null,
+  },
+  {
+    id: 'icopt-cascade-one-track', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'cascadeTrigger',
+    was: 'a resisted hit raising the attack dice as a miss does, instead of the IC\'s Rating (Matrix p.85)',
+    impl: ({ attackHits, neutralised }) => (!attackHits || neutralised ? 'dice' : null),
+  },
+  {
+    id: 'icopt-trap-never-offered', suite: 'orthodox-ic-options',
+    source: { file: 'scripts/SR3EOrthoCyber.js', to: 'await game.sr3e.SR3EOrthoIC.trapOffer(ic, pl.deckerName);', from: 'void 0;' },
+    was: 'trap IC crashed in cybercombat triggering nothing (Matrix p.86)',
+  },
+  {
+    id: 'icopt-party-attacks-unchanged', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'partyAttackTN',
+    was: 'party IC attacking with no penalty for the rest of its cluster (Matrix p.86)',
+    impl: () => 0,
   },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
