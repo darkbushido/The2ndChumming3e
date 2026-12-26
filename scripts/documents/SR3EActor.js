@@ -34,6 +34,8 @@ import { CombatPool } from '../data/combat-pool.mjs';
 import { EdgesFlaws } from '../data/edges-flaws.mjs';   // ⚖ TODO 432
 import { Collisions } from '../data/collisions.mjs';
 import { Apds } from '../data/apds.mjs';
+import { AttackUtility } from '../data/attack-utility.mjs';
+import { OrthodoxManeuvers } from '../data/orthodox-maneuvers.mjs';
 import { VehicleArmor } from '../data/vehicle-armor.mjs';
 import { Movement } from '../data/movement.mjs';
 import { GrenadeTiming } from '../data/grenade-timing.mjs';
@@ -248,8 +250,10 @@ export class SR3EActor extends Actor {
       return;
     }
 
-    const atk = await SR3EActor._buildCCParticipant(this, { attacking: true });
+    let atk = await SR3EActor._buildCCParticipant(this, { attacking: true });
     if (!atk) return false;   // defaulting cancelled
+    const askLevel = atk.utility && !atk.utility.stated;
+    let level = null;
     const mcmPenalty = this._matrixTNPenalty?.() ?? 0;
     const mcmNote = mcmPenalty > 0
       ? `<p style="margin:0 0 8px;font-size:11px;color:var(--sr-red)">⚠ Deck damage: +${mcmPenalty} TN on all matrix rolls</p>`
@@ -271,12 +275,13 @@ export class SR3EActor extends Actor {
         <div style="padding:8px 0">
           ${mcmNote}
           <p style="margin:0 0 8px;font-size:12px;color:var(--color-text-dark-secondary)">
-            ${atk.skillName} &nbsp;|&nbsp; Damage: <strong>${atk.damageCode}</strong>
+            ${atk.skillName} &nbsp;|&nbsp; Damage: <strong>${atk.damageCode}${atk.biofeedback ? ' Biofeedback' : ''}</strong>
           </p>
           <label style="display:block">
             Target:
             <select id="cc-target" style="width:100%;margin-top:4px">${targetOptions}</select>
           </label>
+          ${askLevel ? AttackUtility.levelSelectHtml('cc-level', atk.utility.name) : ''}
         </div>`,
       buttons: [
         {
@@ -285,6 +290,7 @@ export class SR3EActor extends Actor {
           default: true,
           callback: (_e, _b, dlg) => {
             targetId  = dlg.element.querySelector('#cc-target')?.value ?? null;
+            level     = dlg.element.querySelector('#cc-level')?.value ?? null;
             confirmed = true;
           },
         },
@@ -299,6 +305,7 @@ export class SR3EActor extends Actor {
 
     const def = await SR3EActor._buildCCParticipant(defActor);
     if (!def) return false;   // defaulting cancelled
+    atk = SR3EActor._applyUtilityLevel(atk, level);
 
     await SR3EActor.postCybercombatCard({
       attackerActorId:  actorRef(this),
@@ -311,6 +318,7 @@ export class SR3EActor extends Actor {
       atkTN:            atk.tn,
       atkDamageCode:    atk.damageCode,
       atkDamageBase:    atk.damageBase,
+      atkBiofeedback:   !!atk.biofeedback,
       atkFirewall:      atk.firewall,
       atkSoakPool:      atk.soakPool,
       atkUserMode:      atk.userMode,
@@ -325,6 +333,8 @@ export class SR3EActor extends Actor {
       defFirewall:      def.firewall,
       defSoakPool:      def.soakPool,
       defUserMode:      def.userMode,
+      defBiofeedback:   !!def.biofeedback,
+      defLevelAssumed:  !!def.utility && !def.utility.stated,
 
       attackerProgramId:       atk.programId,
       attackerOperatorActorId: atk.operatorActorId,
@@ -381,29 +391,18 @@ export class SR3EActor extends Actor {
       const firewall  = SR3EActor._getMatrixFirewall(actor.id);
       const opId      = sys.operatorActorId ?? '';
       const operator  = opId ? actorFrom(opId) : null;
-      let dmgCode     = `${rating}L`;
-      let programId   = null;
-
-      if (operator) {
-        const progs = operator.items.filter(i => i.type === 'program' && /attack|offensive/i.test(i.system.category ?? ''));
-        const best  = progs.reduce((b, p) => {
-          const eR  = (p.system.currentRating ?? 0) > 0 ? p.system.currentRating : p.system.rating;
-          const bR  = b ? ((b.system.currentRating ?? 0) > 0 ? b.system.currentRating : b.system.rating) : 0;
-          return eR > bR ? p : b;
-        }, null);
-        if (best) {
-          const effR = (best.system.currentRating ?? 0) > 0 ? best.system.currentRating : best.system.rating;
-          dmgCode   = `${effR}S`;
-          programId = best.id;
-        }
-      }
+      // Only an Attack utility does damage, at the level it was bought at (MDF pp.29-30).
+      const util    = AttackUtility.best(operator?.items);
+      const dmgCode = util ? `${util.rating}${util.level}` : `${rating}L`;
 
       return {
         label: 'Agent', skillName: `Cybercombat (Rating ${rating})`,
         skillDice: rating, hackPoolAvail: 0, tn: 4,
         damageCode: dmgCode, damageBase: SR3EItem.parseDamageCode(dmgCode),
         firewall, soakPool: rating, userMode: '',
-        programId, operatorActorId: opId || null,
+        programId: util?.item.id ?? null, operatorActorId: opId || null,
+        utility: SR3EActor._utilityInfo(util),
+        biofeedback: !!util?.biofeedback,
       };
     }
 
@@ -436,17 +435,31 @@ export class SR3EActor extends Actor {
 
     const deckMpcp     = deck?.system?.attributes?.mpcp?.base ?? ccRating;
     const deckFirewall = deck?.system?.attributes?.firewall?.base ?? 0;
-    const attackProg   = actor.items.find(i => i.type === 'program' && /attack|offensive/i.test(i.system.category ?? ''));
-    const progEffR     = attackProg ? ((attackProg.system.currentRating ?? 0) > 0 ? attackProg.system.currentRating : attackProg.system.rating) : 0;
-    const dmgCode      = progEffR > 0 ? `${progEffR}S` : `${deckMpcp}L`;
+    // Only an Attack utility does damage, at the level it was bought at (MDF pp.29-30).
+    const util         = AttackUtility.best(actor.items);
+    const dmgCode      = util ? `${util.rating}${util.level}` : `${deckMpcp}L`;
 
     return {
       label: 'Decker', skillName,
       skillDice: ccRating, hackPoolAvail, tn: 4 + mcmPenalty + defTnMod + (attacking ? SR3EActor.woundTN(actor) : 0) + SR3EActor.standingTN(actor),
       damageCode: dmgCode, damageBase: SR3EItem.parseDamageCode(dmgCode),
       firewall: deckFirewall, soakPool: deckMpcp, userMode: sys.matrixUserMode ?? '',
-      programId: attackProg?.id ?? null, operatorActorId: null,
+      programId: util?.item.id ?? null, operatorActorId: null,
+      utility: SR3EActor._utilityInfo(util),
+      biofeedback: !!util?.biofeedback,
     };
+  }
+
+  /** What an attack dialog needs to know of the Attack utility in use. */
+  static _utilityInfo(util) {
+    return util ? { name: util.item.name, rating: util.rating, level: util.level, stated: util.stated } : null;
+  }
+
+  /** The level the player picked for an Attack utility that states none, applied to the corner built for it. */
+  static _applyUtilityLevel(atk, level) {
+    if (!atk.utility || atk.utility.stated || !level) return atk;
+    const damageCode = `${atk.utility.rating}${level}`;
+    return { ...atk, damageCode, damageBase: SR3EItem.parseDamageCode(damageCode) };
   }
 
   /* ------------------------------------------------------------------ */
@@ -474,7 +487,7 @@ export class SR3EActor extends Actor {
     };
 
     const _corner = (name, label, skillName, skillDice, hackPoolAvail, tn, damageCode, firewall, soakPool, userMode,
-                     skillClass, poolClass, tnClass, dmgClass, role, owner) => `
+                     skillClass, poolClass, tnClass, dmgClass, role, owner, note = '') => `
       <div class="sr-melee-corner"
            data-corner-role="${role}" data-corner-owner="${owner ?? ''}" data-corner-label="${name}">
         <div class="sr-melee-name">${name} <span style="font-size:11px;color:var(--sr-muted)">[${label}]</span>${_vrBadge(userMode)}</div>
@@ -505,6 +518,7 @@ export class SR3EActor extends Actor {
         <div style="font-size:10px;color:var(--sr-muted);margin-top:4px">
           Firewall: ${firewall} &nbsp;·&nbsp; Soak pool: ${soakPool}
         </div>
+        ${note ? `<div style="font-size:10px;color:var(--sr-amber)">${note}</div>` : ''}
       </div>`;
 
     await ChatMessage.create({
@@ -521,7 +535,8 @@ export class SR3EActor extends Actor {
             ${_corner(def.name, ctx.defLabel, ctx.defSkillName, ctx.defSkillDice, ctx.defHackPoolAvail, ctx.defTN,
                       ctx.defDamageCode, ctx.defFirewall, ctx.defSoakPool, ctx.defUserMode ?? '',
                       'sr-cc-def-skill', 'sr-cc-def-pool', 'sr-cc-def-tn', 'sr-cc-def-dmg',
-                      'defender', ctx.defenderActorId)}
+                      'defender', ctx.defenderActorId,
+                      ctx.defLevelAssumed ? '⚠ Attack utility states no level: Light assumed. Edit Damage if it was bought higher (MDF pp.29-30).' : '')}
           </div>
           ${SR3EActor.cornerActions(payload, [
             { role: 'attacker', label: atk.name, owner: ctx.attackerActorId },
@@ -689,6 +704,11 @@ export class SR3EActor extends Actor {
       </div>`;
   }
 
+  /** Biofeedback bypasses the icon to hurt its user (MDF p.30); IC and agents have none, and no rule says what else happens. */
+  static _biofeedbackNoUserHtml(icon) {
+    return `<div class="sr-staging-result">⚠ Biofeedback damages the user, not the icon (MDF p.30): ${icon?.name ?? 'the IC'} has no user, so there is nothing to resist. GM's call.</div>`;
+  }
+
   static async _postCCResult(ctx, atkDice, defDice) {
     const atkHits = atkDice.filter(d => d.success).length;
     const defHits = defDice.filter(d => d.success).length;
@@ -719,7 +739,7 @@ export class SR3EActor extends Actor {
       const isStun     = staged.isStun && !isVRHot;
       // Cybercombat's Attack deals Overload (MDF p.26) — the Matrix Condition Monitor, not Stun or Physical. Only a
       // Biofeedback attack (Ripper, Sparky) reaches the user's own track, by user mode (TODO 292).
-      const isBio      = atkWins && !!ctx.atkBiofeedback;
+      const isBio      = !!(atkWins ? ctx.atkBiofeedback : ctx.defBiofeedback);
       const bioTrack   = isBio ? IcDamage.biofeedbackTrack(loser?.system?.matrixUserMode) : null;
       const trackLabel = isBio ? (bioTrack === 'physical' ? 'Physical Biofeedback' : bioTrack === 'stun' ? 'Stun Biofeedback' : 'Biofeedback')
         : 'Overload';
@@ -733,7 +753,9 @@ export class SR3EActor extends Actor {
 
       const loserIsIC = loser?.type === 'ic' || loser?.type === 'agent';
       let soakBtn;
-      if (isBio && !loserIsIC) {
+      if (isBio && loserIsIC) {
+        soakBtn = SR3EActor._biofeedbackNoUserHtml(loser);
+      } else if (isBio) {
         soakBtn = SR3EActor._biofeedbackSoakHtml(loser, winner, staged, bioTrack, winnerDmgCode);
       } else if (loserIsIC) {
         const resistCtx = JSON.stringify({
@@ -814,7 +836,12 @@ export class SR3EActor extends Actor {
     }
 
     const category    = (item.system.category ?? '').toLowerCase();
-    const isOffensive = /exploit|attack|offensive|hammer/.test(category);
+    // Only an Attack utility attacks (MDF pp.29-30): Browse, Exploit and the other Offensive programs lower target numbers.
+    const utility     = AttackUtility.read(item);
+    const isOffensive = !!utility;
+    const askLevel    = !!utility && !utility.stated;
+    const utilRating  = Math.max(1, AttackUtility.rating(item.system));
+    let level         = utility?.level ?? null;
 
     const _combatIds = game.combat?.combatants.size
       ? new Set(game.combat.combatants.contents.map(c => c.actorId).filter(Boolean))
@@ -822,9 +849,10 @@ export class SR3EActor extends Actor {
     const icActors   = isOffensive ? game.actors.filter(a => a.type === 'ic' && game.sr3e.isLiveActor(a) && (!_combatIds || _combatIds.has(a.id))) : [];
     const hostActors = game.actors.filter(a => a.type === 'host' && game.sr3e.isLiveActor(a));
 
-    const firstAlertPenalty = hostActors.length ? (hostActors[0]?.system?.derived?.alertTNPenalty ?? 0) : 0;
-    const defaultTN = 6 + mcmPenalty + firstAlertPenalty + defTnMod;   // defaulting TN modifier baked in
-    const tnLabel   = isOffensive ? 'Target System Rating' : 'System Rating / Threshold';
+    // An attack is cybercombat: base TN 4 (MDF p.26), and an Alert raises only tests on the Hacking skill (MDF p.25).
+    const firstAlertPenalty = !utility && hostActors.length ? (hostActors[0]?.system?.derived?.alertTNPenalty ?? 0) : 0;
+    const defaultTN = AttackUtility.baseTN(utility) + mcmPenalty + firstAlertPenalty + defTnMod;   // defaulting TN modifier baked in
+    const tnLabel   = isOffensive ? 'cybercombat, base 4' : 'System Rating / Threshold';
 
     const icOptions = isOffensive && icActors.length
       ? icActors.map(a => `<option value="${a.id}">${a.name} (Rating ${a.system.rating ?? 1}, Sys ${a.system.systemRating ?? 6})</option>`).join('')
@@ -864,6 +892,8 @@ export class SR3EActor extends Actor {
             Target IC:
             <select id="prog-target" style="width:100%;margin-top:4px">${icOptions}</select>
           </label>` : ''}
+          ${utility ? `<p style="margin:0 0 8px;font-size:12px">Attack utility: <strong>${utilRating}${askLevel ? '' : utility.level} ${utility.biofeedback ? 'Biofeedback' : 'Overload'}</strong></p>` : ''}
+          ${askLevel ? `<div style="margin-bottom:8px">${AttackUtility.levelSelectHtml('prog-level', item.name)}</div>` : ''}
           <label style="display:block;margin-bottom:8px">
             Allocate Hacking Pool (0–${availHackPool}):
             <input type="number" id="prog-pool" value="0" min="0" max="${availHackPool}" style="width:60px;margin-left:4px">
@@ -887,6 +917,7 @@ export class SR3EActor extends Actor {
             hackPoolDice = Math.min(availHackPool, parseInt(dlg.element.querySelector('#prog-pool')?.value) || 0);
             tn           = parseInt(dlg.element.querySelector('#prog-tn')?.value) || defaultTN;
             targetId     = dlg.element.querySelector('#prog-target')?.value || null;
+            level        = dlg.element.querySelector('#prog-level')?.value || level;
             hostActorId  = dlg.element.querySelector('#prog-host')?.value   || null;
             confirmed    = true;
           },
@@ -908,9 +939,9 @@ export class SR3EActor extends Actor {
     const hostActor       = hostActorId ? actorFrom(hostActorId) : null;
     const securityThreshold = hostActor?.system?.securityTierThreshold ?? 0;
 
-    // Offensive programs damage = program rating + S by default
-    const damageCode = `${item.system.rating ?? 1}S`;
-    const damageBase = SR3EItem.parseDamageCode(damageCode);
+    // An Attack utility: Power = its rating, at the level it was bought at. No other program has a Damage Code.
+    const damageCode = utility ? `${utilRating}${level}` : '';
+    const damageBase = utility ? SR3EItem.parseDamageCode(damageCode) : null;
 
     const label = `${this.name}: ${item.name} (Rating ${item.system.rating ?? 0})`;
     await this.rollPool(pool, tn, label, {
@@ -926,6 +957,7 @@ export class SR3EActor extends Actor {
         securityThreshold,
         damageCode,
         damageBase,
+        biofeedback:       !!utility?.biofeedback,
       },
       ...(options.physicalDice ? { physicalDice: true } : {}),
     });
@@ -1755,8 +1787,10 @@ export class SR3EActor extends Actor {
       return;
     }
 
-    const atk = await SR3EActor._buildCCParticipant(this, { attacking: true });
+    let atk = await SR3EActor._buildCCParticipant(this, { attacking: true });
     if (!atk) return false;   // defaulting cancelled
+    const askLevel = atk.utility && !atk.utility.stated;
+    let level = null;
 
     const targetOptions = targets.map(a => {
       const typeTag = a.type === 'agent' ? 'Agent' : a.type === 'ic' ? 'IC' : a.type.toUpperCase();
@@ -1777,12 +1811,13 @@ export class SR3EActor extends Actor {
       content: `
         <div style="padding:8px 0">
           <p style="margin:0 0 8px;font-size:12px;color:var(--color-text-dark-secondary)">
-            ${atk.label}: <strong>${atk.skillName}</strong> &nbsp;|&nbsp; Damage: <strong>${atk.damageCode} Overload</strong>
+            ${atk.label}: <strong>${atk.skillName}</strong> &nbsp;|&nbsp; Damage: <strong>${atk.damageCode} ${atk.biofeedback ? 'Biofeedback' : 'Overload'}</strong>
           </p>
           <label style="display:block">
             Target:
             <select id="ic-target" style="width:100%;margin-top:4px">${targetOptions}</select>
           </label>
+          ${askLevel ? AttackUtility.levelSelectHtml('ic-level', atk.utility.name) : ''}
           ${bioCode ? `<label style="display:block;margin-top:8px">Attack (MDF p.26):
             <select id="ic-attack-kind" style="width:100%;margin-top:4px">
               <option value="overload">Attack — ${atk.damageCode} Overload (Matrix Condition Monitor)</option>
@@ -1797,6 +1832,7 @@ export class SR3EActor extends Actor {
           callback: (_e, _b, dlg) => {
             targetId  = dlg.element.querySelector('#ic-target')?.value ?? null;
             useBio    = !!bioCode && dlg.element.querySelector('#ic-attack-kind')?.value === 'bio';
+            level     = dlg.element.querySelector('#ic-level')?.value ?? null;
             confirmed = true;
           },
         },
@@ -1810,6 +1846,7 @@ export class SR3EActor extends Actor {
 
     const def = await SR3EActor._buildCCParticipant(defActor);
     if (!def) return false;   // defaulting cancelled
+    atk = SR3EActor._applyUtilityLevel(atk, level);
 
     await SR3EActor.postCybercombatCard({
       attackerActorId:  actorRef(this),
@@ -1822,7 +1859,7 @@ export class SR3EActor extends Actor {
       atkTN:            atk.tn,
       atkDamageCode:    useBio ? bioCode : atk.damageCode,
       atkDamageBase:    useBio ? SR3EItem.parseDamageCode(bioCode) : atk.damageBase,
-      atkBiofeedback:   useBio,   // TODO 292 — the hit lands on the user's own track, resisted with Willpower
+      atkBiofeedback:   useBio || !!atk.biofeedback,   // TODO 292 — the hit lands on the user's own track, resisted with Willpower
       atkFirewall:      atk.firewall,
       atkSoakPool:      atk.soakPool,
       atkUserMode:      atk.userMode,
@@ -1837,6 +1874,8 @@ export class SR3EActor extends Actor {
       defFirewall:      def.firewall,
       defSoakPool:      def.soakPool,
       defUserMode:      def.userMode,
+      defBiofeedback:   !!def.biofeedback,
+      defLevelAssumed:  !!def.utility && !def.utility.stated,
 
       attackerProgramId:       atk.programId,
       attackerOperatorActorId: atk.operatorActorId,
@@ -4626,7 +4665,7 @@ _prepareCharacter(sys, attr) {
             stagingHtml += '<div class="sr-staging-result sr-soak-blocked">✅ IC blocks all hits — no effect!</div>';
           } else {
             const staged = SR3EItem.stageDamage(pc.damageBase, netHits);
-            const trackLabel = staged.isStun ? 'Stun' : 'Physical';
+            const trackLabel = pc.biofeedback ? 'Biofeedback' : 'Overload';
             stagingHtml += `
               <div class="sr-staging-result">
                 💻 Net ${netHits} hit${netHits !== 1 ? 's' : ''}: ${pc.damageCode} → <strong>${staged.power}${staged.level} ${trackLabel}</strong>
@@ -4638,7 +4677,7 @@ _prepareCharacter(sys, attr) {
               isStun:      staged.isStun,
               rawDamage:   pc.damageCode,
             }).replace(/'/g, '&#39;');
-            postRollHtml = `
+            postRollHtml = pc.biofeedback ? SR3EActor._biofeedbackNoUserHtml(targetIC ?? { name: icName }) : `
               <div class="sr-soak-action">
                 <button class="sr-matrix-ic-resist-btn" data-payload='${resistCtx}'>
                   💻 ${icName}: Resist Matrix Damage
@@ -4649,7 +4688,7 @@ _prepareCharacter(sys, attr) {
           // Utility/defensive program — show successes, GM resolves effect
           stagingHtml = `
             <div class="sr-staging-result">
-              💻 ${successes} success${successes !== 1 ? 'es' : ''} — apply program effect as appropriate
+              💻 ${successes} success${successes !== 1 ? 'es' : ''} — apply program effect as appropriate${pc.damageCode ? ` (Attack utility: ${pc.damageCode} ${pc.biofeedback ? 'Biofeedback, to the user' : 'Overload'})` : ''}
             </div>`;
         }
 
@@ -5488,6 +5527,7 @@ _prepareCharacter(sys, attr) {
       rawDamage:       `${t.power}${t.level}`,
       net:             { attackHits: p.attackHits ?? 0, basePower: t.power, baseLevel: t.baseLevel ?? t.level },
       blastKey:        p.blastKey ?? null,
+      areaBlast:       true,
     };
   }
 
@@ -5727,6 +5767,7 @@ _prepareCharacter(sys, attr) {
         // p.119 compares the thrower's successes with the target's total — TODO 165.
         net:             { attackHits: successes, basePower: t.power, baseLevel: t.baseLevel ?? t.level },
         blastKey,                                 // the soak card names its blast (TODO 250)
+        areaBlast:       true,                    // an explosion, not an AV round (CC p.36 does not apply)
       }).replace(/'/g, '&#39;');
       postRollHtml += `<div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${tActor.name}: Resist Damage (${t.power}${t.level})</button></div>`;
     }
@@ -10466,7 +10507,7 @@ _prepareCharacter(sys, attr) {
       buttons += SR3EActor._soakButtonHtml({
         attackerActorId: payload.attackerActorId, targetActorId: t.actorId, weaponItemId: payload.weaponItemId,
         ammoType, isMelee: false, stagedPower: power, stagedLevel: up.level, isStun: payload.isStun,
-        rawDamage: `${power}${level}`,
+        rawDamage: `${power}${level}`, areaBlast: true,
         net: { attackHits: payload.attackHits ?? 0, basePower: power, baseLevel: level },
       });
     }
@@ -11092,11 +11133,13 @@ _prepareCharacter(sys, attr) {
       ammoNote  = `Anti-vehicle munition — vehicle armour halved, round down (now ${ballistic}; p.149)`;
     } else if (ammoRules.armorEffect === 'gel') {
       ammoNote = `Gel — Impact armour applies (${impact}), not Ballistic`;
-    } else if (ammoRules.armorEffect === 'apds') {
+    } else if (ammoRules.armorEffect === 'apds' || Apds.avActsAsApds(ammoRules.armorEffect, this.type === 'vehicle', payload.areaBlast)) {
       // SR3 p.116: APDS "is not anti-vehicular and is therefore treated as normal ammunition against vehicles and drones".
       const apds = Apds.resolve(ballistic, this.type === 'vehicle');
       ballistic = apds.ballistic;
-      ammoNote  = apds.note;
+      ammoNote  = ammoRules.armorEffect === 'antiVehicle'
+        ? `AV rounds use the APDS rules against non-vehicle targets (CC p.36): ballistic armour halved (now ${ballistic})`
+        : apds.note;
     } else if (ammoRules.armorEffect === 'hollowPoint') {
       const hp = HollowPoint.resolve({ power: stagedPower, ballistic, impact, isVehicle: this.type === 'vehicle' });
       stagedPower = hp.power; ballistic = hp.ballistic; impact = hp.impact; ammoNote = hp.note;
@@ -15415,7 +15458,9 @@ _prepareCharacter(sys, attr) {
       const label = a.type === 'ic'
         ? `${a.name} [${a.system.orthodoxIcType ?? a.system.icType ?? 'IC'}, Rating ${a.system.rating ?? 0}${a.system.orthodoxProactive === false ? ', reactive' : ''}]`
         : `${a.name} [decker persona]`;
-      return `<option value="${a.id}" data-status="${statusOf(a)}" data-tn-legitimate="${tnFor(a, 'legitimate')}" data-tn-intruding="${tnFor(a, 'intruding')}"
+      // Slow is not a cybercombat attack roll: its TN is the Security Value (SR3 p.222), plus the decker's own modifiers.
+      const tnSlow = OrthodoxManeuvers.slowTest({ rating: 0, securityValue: secVal, mods: own + game.sr3e.SR3EOrthoCyber.attackMods(this, a).tn }).deckerTN;
+      return `<option value="${a.id}" data-status="${statusOf(a)}" data-tn-legitimate="${tnFor(a, 'legitimate')}" data-tn-intruding="${tnFor(a, 'intruding')}" data-tn-slow="${tnSlow}"
         data-power="${powerFor(a)}" data-note="${foundry.utils.escapeHTML(game.sr3e.SR3EOrthoCyber.attackMods(this, a).notes.join('; '))}">${label}</option>`;
     }).join('');
     const programs = OrthodoxCybercombat.offensivePrograms(this.items);
@@ -15437,7 +15482,8 @@ _prepareCharacter(sys, attr) {
       const retarget = fromTarget => {
         const opt = q('#occ-target').selectedOptions[0];
         if (fromTarget) q('#occ-status').value = opt.dataset.status;
-        q('#occ-tn').value = opt.dataset[q('#occ-status').value === 'legitimate' ? 'tnLegitimate' : 'tnIntruding'];
+        const slowing = programs[q('#occ-prog')?.value]?.kind === 'slow';
+        q('#occ-tn').value = opt.dataset[slowing ? 'tnSlow' : q('#occ-status').value === 'legitimate' ? 'tnLegitimate' : 'tnIntruding'];
         pwr.value = (parseInt(dice.value) || 0) + (parseInt(opt.dataset.power) || 0);
         q('#occ-note').textContent = opt.dataset.note ? `Recorded: ${opt.dataset.note}` : '';
       };
@@ -15446,7 +15492,7 @@ _prepareCharacter(sys, attr) {
       q('#occ-status').addEventListener('change', () => retarget(false));
       q('#occ-prog')?.addEventListener('change', ev => {
         const p = programs[ev.target.value];
-        if (!p) return;
+        if (!p) return retarget(false);
         dice.value = p.rating;
         q('#occ-level').value = lvlOf(p);
         sync(); retarget(false);
@@ -15531,8 +15577,8 @@ _prepareCharacter(sys, attr) {
     await game.sr3e.SR3EOrthoCyber.spendStances(this, targetActor);   // the position and parry bonuses are spent by this attack (p.225)
 
     if (prog?.kind === 'slow') {
-      if (targetActor.type !== 'ic') return void ui.notifications.warn('Slow works on proactive IC only (SR3 p.224) — pick an IC.');
-      return game.sr3e.SR3EOrthoCyber.slow(this, targetActor, prog, { atkTN, atkHp: hpAlloc });
+      if (targetActor.type !== 'ic') return void ui.notifications.warn('Slow works on proactive IC only (SR3 p.222) — pick an IC.');
+      return game.sr3e.SR3EOrthoCyber.slow(this, targetActor, prog, { atkTN, rating: atkDice, atkHp: hpAlloc });
     }
     if (targetActor.type !== 'ic') {
       // A persona: the decker's own utility, with the target's Bod/Armor test in its own corner (SR3 p.226). Black Hammer and

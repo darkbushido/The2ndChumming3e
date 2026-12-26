@@ -385,7 +385,7 @@ export class SR3EOrthoIC {
     if (!sc) return;
     const rating = ic.system.rating ?? 1;
     const dataOf = a => ({ evasion: SR3EOrthoIC.deck(a).evasion ?? 0, tn: SR3EOrthoIC.icTN(ic, sc.code, a),
-      carom: utilityRating(a.items, /^\s*carom\b/i), pool: a.system.derived?.availableHackingPool ?? 0 });
+      camo: utilityRating(a.items, IC.CAMO), pool: a.system.derived?.availableHackingPool ?? 0 });
     const got = await SR3EOrthoIC.ask({
       title: `${ic.name}: Trace — hunt cycle`,
       content: `<p style="margin:0;font-size:12px">The hunt cycle: the IC "attacks" with the host's Security Value (Attack Test). The intruder tests Evasion against the
@@ -398,14 +398,14 @@ export class SR3EOrthoIC {
           ${SR3EOrthoIC.field('oic-dtn', 'Decker TN (Rating)', rating, { min: 2, max: 30 })}
           ${SR3EOrthoIC.field('oic-hp', 'Hacking Pool', 0, { min: 0 })}</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">${SR3EOrthoIC.field('oic-jp', 'Jackpoint Trace Modifier (Matrix p.32)', 0, { min: -10, max: 20 })}
-          ${SR3EOrthoIC.field('oic-carom', 'Carom rating', 0, { min: 0 })}</div>
+          ${SR3EOrthoIC.field('oic-camo', 'Camo rating', 0, { min: 0 })}</div>
         <div id="oic-note" style="font-size:11px;color:var(--sr-muted)"></div>`,
       wire: el => {
         const q = s => el.querySelector(s);
         const sync = () => {
           const t = q('#oic-decker').selectedOptions[0];
           q('#oic-atn').value = t.dataset.tn; q('#oic-ddice').value = Math.max(1, parseInt(t.dataset.evasion) || 0);
-          q('#oic-carom').value = t.dataset.carom;
+          q('#oic-camo').value = t.dataset.camo;
           const cap = Math.min(parseInt(t.dataset.pool) || 0, Math.max(1, parseInt(t.dataset.evasion) || 0));
           q('#oic-hp').max = cap; if ((parseInt(q('#oic-hp').value) || 0) > cap) q('#oic-hp').value = cap;
           q('#oic-note').textContent = `Hacking Pool up to ${cap} (capped at the Evasion dice, SR3 p.44). The IC's monitor and a recorded trace are already in its TN.`;
@@ -416,7 +416,7 @@ export class SR3EOrthoIC {
         const q = s => el.querySelector(s);
         return { deckerId: q('#oic-decker').value, adice: parseInt(q('#oic-adice').value) || 1, atn: parseInt(q('#oic-atn').value) || 4,
           redir: parseInt(q('#oic-redir').value) || 0, ddice: parseInt(q('#oic-ddice').value) || 1, dtn: parseInt(q('#oic-dtn').value) || rating,
-          hp: parseInt(q('#oic-hp').value) || 0, jp: parseInt(q('#oic-jp').value) || 0, carom: parseInt(q('#oic-carom').value) || 0 };
+          hp: parseInt(q('#oic-hp').value) || 0, jp: parseInt(q('#oic-jp').value) || 0, camo: parseInt(q('#oic-camo').value) || 0 };
       },
     });
     if (!got) return;
@@ -425,7 +425,7 @@ export class SR3EOrthoIC {
     const cap = HackingPool.cap(got.hp, Math.max(1, SR3EOrthoIC.deck(decker).evasion ?? 0));
     const spent = cap > 0 ? await decker.spendHackingPool(cap) : 0;
     const ctx = { icActorId: actorRef(ic), deckerActorId: actorRef(decker), icName: ic.name, deckerName: decker.name,
-      rating, jp: got.jp, carom: got.carom, hostId: actorRef(sc.host) };
+      rating, jp: got.jp, camo: got.camo, hostId: actorRef(sc.host) };
     await game.sr3e.SR3EActor.rollOpposedPair('ortho-trace', ctx,
       { actor: ic, pool: Math.max(1, got.adice), tn: IC.traceHuntTN(got.atn, got.redir), label: `📡 ${ic.name} — trace hunt cycle` },
       { actor: decker, pool: Math.max(1, got.ddice) + spent, tn: Math.max(2, got.dtn), label: `🛡 ${decker.name} evades (Evasion vs ${rating})` });
@@ -434,12 +434,12 @@ export class SR3EOrthoIC {
   static async onTrace(ctx, icDice, deckerDice) {
     const a = count(icDice), d = count(deckerDice);
     const net = IC.traceNet(a, d);
-    const turns = IC.locationTurns({ jackpointTrace: ctx.jp, carom: ctx.carom, net });
+    const turns = IC.locationTurns({ jackpointTrace: ctx.jp, camo: ctx.camo, net });
     const body = net < 1
       ? `<div class="sr-staging-result" style="color:var(--sr-green)">✓ ${esc(ctx.deckerName)} evades the trace (${a} vs ${d}). The hunt cycle goes on until the IC hits, is crashed, or the intruder leaves.
           The relocate utility does not work during the hunt; crashing the IC does (${IC.PAGES.trace}).</div>`
       : `<div class="sr-staging-result" style="color:var(--sr-red)">✗ ${plural(net, 'net success', 'net successes')}: the trace locks on. The IC becomes reactive and its location cycle takes
-          <strong>${plural(turns, 'full Combat Turn')}</strong> ((10 + jackpoint Trace ${ctx.jp >= 0 ? '+' : ''}${ctx.jp} + Carom ${ctx.carom}) ÷ ${net}). A Relocate-class utility or crashing the IC
+          <strong>${plural(turns, 'full Combat Turn')}</strong> ((10 + jackpoint Trace ${ctx.jp >= 0 ? '+' : ''}${ctx.jp} + Camo ${ctx.camo}) ÷ ${net}). A Relocate-class utility or crashing the IC
           before then stops it (${IC.PAGES.trace}).</div>
         <div class="sr-roll-meta" style="font-size:11px">If it completes: the host logs the jackpoint's serial number and location, physical security is alerted (the GM decides what
           comes), proactive IC attack ${esc(ctx.deckerName)} at <strong>−1 TN</strong>, and every tally increase carries <strong>+1</strong>.</div>

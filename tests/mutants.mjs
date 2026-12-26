@@ -10128,11 +10128,11 @@ export const MUTANTS = [
   {
     id: 'orthoic-location-rounds-up', suite: 'orthodox-ic', ...ORTHOIC, method: 'locationTurns',
     was: 'the trace\'s location cycle rounded up instead of down (Matrix p.104: full Combat Turns)',
-    impl: ({ jackpointTrace = 0, carom = 0, net }) => net < 1 ? null : Math.max(1, Math.ceil((10 + jackpointTrace + carom) / net)),
+    impl: ({ jackpointTrace = 0, camo = 0, net }) => net < 1 ? null : Math.max(1, Math.ceil((10 + jackpointTrace + camo) / net)),
   },
   {
-    id: 'orthoic-location-ignores-carom', suite: 'orthodox-ic', ...ORTHOIC, method: 'locationTurns',
-    was: 'the Carom utility not lengthening the location cycle (Matrix p.104)',
+    id: 'orthoic-location-ignores-camo', suite: 'orthodox-ic', ...ORTHOIC, method: 'locationTurns',
+    was: 'the Camo utility not lengthening the location cycle (Matrix p.104)',
     impl: ({ jackpointTrace = 0, net }) => net < 1 ? null : Math.max(1, Math.floor((10 + jackpointTrace) / net)),
   },
   {
@@ -12342,6 +12342,61 @@ MUTANTS.push(
     module: '../scripts/data/weapon-skill.mjs', klass: 'WeaponSkill', method: 'find',
     was:    'an attack rolled the first skill whose name contained the weapon skill, so Pistols B/R fired a pistol',
     impl(items, wanted) { return [...(items ?? [])].find(i => i.type === 'skill' && i.name.includes(wanted)); },
+  },
+  /* ── Attack utilities (MDF pp.29-30) ──────────────────────────────────────────────────────────────────────── */
+  {
+    id:     'attack-utility-found-by-category',
+    suite:  'attack-utility',
+    module: '../scripts/data/attack-utility.mjs', klass: 'AttackUtility', method: 'read',
+    was:    'the weapon was any program whose category said attack or offensive, at Serious damage: Browse attacked, the shipped Attack program (category Combat) was never found',
+    impl:   p => /attack|offensive/i.test(p?.system?.category ?? '') ? { level: 'S', biofeedback: false, stated: true } : null,
+  },
+  {
+    id:     'attack-utility-rolls-at-six',
+    suite:  'attack-utility',
+    module: '../scripts/data/attack-utility.mjs', klass: 'AttackUtility', method: 'baseTN',
+    was:    'an attack program started at TN 6, where cybercombat starts at 4 (MDF p.26)',
+    impl:   () => 6,
+  },
+  {
+    id:     'av-rounds-ignored-against-people',
+    suite:  'apds',
+    ...APDSM, method: 'avActsAsApds',
+    was:    'AV rounds did nothing to armour on a person; CC p.36 gives them the APDS rules against non-vehicles',
+    impl:   () => false,
+  },
+  {
+    id:     'slow-rolls-both-sides-at-attack-tn',
+    suite:  'orthodox-maneuvers',
+    module: '../scripts/data/orthodox-maneuvers.mjs', klass: 'OrthodoxManeuvers', method: 'slowTest',
+    was:    'both sides of Slow rolled at the cybercombat attack TN; an Opposed Test sets each TN to the other side\'s Rating (SR3 p.222)',
+    impl:   ({ rating, securityValue, mods = 0 }) => ({ deckerDice: rating, deckerTN: 4 + mods, icDice: securityValue, icTN: 4 + mods }),
+  },
+  {
+    id:     'maneuver-opponent-pool-uncapped',
+    suite:  'orthodox-maneuvers',
+    source: { file: 'scripts/SR3EOrthoCyber.js', to: "ohp: HackingPool.cap(parseInt(q('#mv-ohp').value) || 0,", from: "ohp: Math.max(parseInt(q('#mv-ohp').value) || 0," },
+    was:    'the opponent of a maneuver could add any number of Hacking Pool dice, not no more than its Sensor dice (SR3 p.44)',
+  },
+  {
+    id:     'trace-looks-for-carom-not-camo',
+    suite:  'orthodox-ic',
+    source: { file: 'scripts/data/orthodox-ic.mjs', to: 'CAMO: /^\\s*ca(mo|rom)\\b/i,', from: 'CAMO: /^\\s*carom\\b/i,' },
+    was:    'the trace looked for a "Carom" utility, an OCR misreading, so a real Camo program was never found (Matrix p.70)',
+  },
+  {
+    id:     'initiative-ties-skip-unaugmented-reaction',
+    suite:  'initiative',
+    module: '../scripts/data/initiative-ties.mjs', klass: 'InitiativeTies', method: 'unaugmented',
+    was:    'combatants level on Reaction went straight to the 1D6, skipping unaugmented Reaction (SR3 p.102)',
+    impl:   () => 0,
+  },
+  {
+    id:     'chase-boat-defaults-to-car',
+    suite:  'chase-vehicles',
+    module: '../scripts/data/chase-vehicles.mjs', klass: 'ChaseVehicles', method: 'defaultKey',
+    was:    'the chase had no boat rows, so a boat actor started on the car (SR3 p.140)',
+    impl:   () => 'car',
   },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

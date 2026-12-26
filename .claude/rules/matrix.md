@@ -63,7 +63,8 @@ the maneuverer's TN, Lock-On the other's; Hacking Pool may be added. The card OF
 opponent's position attack and ends when either icon evades; a position attack that the OPPOSING icon wins gives them the bonus. The decker's ⚔ Cybercombat
 dialog also targets another decker's persona (the icia card, `postOrthoICAttackCard`) and offers **Black Hammer** / **Killjoy** (the decker's own
 lethal / non-lethal black IC, SR3 p.221; level from the IC Damage Table) and **Slow** (proactive IC only: Security Value vs Slow Rating, 1 action per 2 net).
-⚠ The book gives Slow's Opposed Test no target numbers: both sides roll at the attack's Cybercombat TN (a ruling to confirm).
+**Slow is an Opposed Test** (SR3 p.222, p.39): Slow Rating dice vs TN Security Value (plus the decker's wounds, Condition Monitor and
+recorded bonus), Security Value dice vs TN Slow Rating, minimum 2 (`OrthodoxManeuvers.slowTest`).
 
 ⚠ **The Orthodox IC-attack dialog configures ONE side** — `rollOrthodoxICAttack` names the decker and sets the
 IC's dice/TN/Power. The decker's Bod, Armor and `sr-icia-def-hp` live in **their** corner; the spend happens in
@@ -168,6 +169,12 @@ The character sheet's Matrix tab already lists the current node's prompts with a
 - ⚠ **Charge both corners**, through the pool helpers (`spendHackingPool` → `sr3e.pool.spend`), and roll what
   they return.
 
+- ⚠ **Only an Attack utility does damage, at the level it was bought at** (MDF pp.29-30, `data/attack-utility.mjs`): Overload x2 L,
+  x3 M, x4 S (printed "Severe"), x5 D; Biofeedback Nosebleed L x5, Blackout M x10, Killjoy S x15, Black Hammer D x20. Read from
+  the name and multiplier (x5 is decided by the name). Unstated (the shipped Attack is multiplier 0) → the dialogs ask, Light
+  assumed. A decker or agent with none keeps (MPCP)L / (Rating)L. A Biofeedback utility takes the IC's Biofeedback path
+  (`atkBiofeedback` / `defBiofeedback`); against IC or an agent the card says there is no user.
+
 ### IC / Agents
 - **Firewall** = the host's Security Threshold (no separate IC stat).
 - IC initiative by tier (`_prepareIC`): Ivory Rating + 0d6 · Blue +1d6 · Green +2d6 · Orange +3d6 ·
@@ -176,6 +183,7 @@ The character sheet's Matrix tab already lists the current node's prompts with a
   Crippler ×4, Gemini ×6, Looper ×10, Mr. Medkit ×6, Scrambler ×5, Tracker ×11), **Gray** (Blaster ×7, Dataworm ×10,
   Hydra ×12, Killer ×8, Tar Baby ×9), **Black** (Ripper ×6, Sparky ×26). ⚠ This list used to put Crippler, Gemini and
   Tracker in Gray, Killer in Black and Sparky in Gray — wrong against the book; fixed in the pack 2026-11.
+- **An attack starts at TN 4** (MDF p.26, `AttackUtility.baseTN`); a host Alert's +2 is for Hacking tests only (MDF p.25). Other programs start at 6.
 - ⚠ **IC damage = the stat block's Attack utility, as Overload** (TODO 292, `scripts/data/ic-damage.mjs`, `IcDamage`): every agent is
   `(Rating)L Overload` except Crippler M and Killer S (MDF pp.40-44). Overload goes on the Matrix Condition Monitor (p.26) — the
   cybercombat card labels it **Overload**, never Stun/Physical. **Ripper** (Nosebleed L) and **Sparky** (Killjoy S) also carry
@@ -260,7 +268,7 @@ attribute, the MPCP, a trace flag are written only on a click (`sr-orthoic-apply
 - **Black IC keeps the connection** when its icon goes down (SR3 p.230): the crash card says so, the IC's Rating counts +2 (the attack dialog pre-fills it),
   and dump shock waits for the jack-out. Lethal black IC acts as non-lethal against a cold ASIST (VR-Cold, Matrix p.109).
 - **Trace** (Matrix pp.104-105): a hunt-cycle Attack Test (+1 TN per Redirect Datatrail success); the intruder tests Evasion vs the Rating; 1 net success locks
-  on — location cycle = ⌊(10 + jackpoint Trace Modifier + Carom) ÷ net⌋ turns. The card offers `flags.The2ndChumming3e.traced`: proactive IC then attack at
+  on — location cycle = ⌊(10 + jackpoint Trace Modifier + Camo) ÷ net⌋ turns. The card offers `flags.The2ndChumming3e.traced`: proactive IC then attack at
   −1 TN and every System Test tally increase carries +1. A new Log On / Log Off clears it.
 - **The Matrix book's new IC** (TODO 430, Matrix pp.103-109; all in `data/orthodox-ic.mjs`, flows in `SR3EOrthoIC.js`; the `Data Bomb`, `Pavlov`, `Scout`,
   `Cerebropathic Black IC`, `Psychotropic Black IC` types are on the sheet — the Orthodox IC has no pack):

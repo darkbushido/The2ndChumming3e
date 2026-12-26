@@ -3,6 +3,7 @@ import { AdeptGeasa } from '../data/adept-geasa.mjs';
 import { ShockStun } from '../data/shock-stun.mjs';
 import { RoundQueue } from '../data/round-queue.mjs';
 import { ActorRef, actorFrom } from '../data/actor-ref.mjs';
+import { InitiativeTies } from '../data/initiative-ties.mjs';
 
 /**
  * SR3ECombat - Custom Combat with SR2/SR3 initiative modes
@@ -140,7 +141,7 @@ export class SR3ECombat extends Combat {
 
   /**
    * The tracker's row order (TODO 242). Core sorts by initiative, then by combatant id, so tied combatants were
-   * listed in an arbitrary order while the queue plays them by the `tieBreak` rank (Reaction, then a dice-off —
+   * listed in an arbitrary order while the queue plays them by the `tieBreak` rank (the Reactions, then a dice-off —
    * `_assignTieBreaks`). Same key here, so the rows read in the order people act. Core passes this to
    * `Array#sort` unbound — no `this`.
    * @override
@@ -193,7 +194,7 @@ export class SR3ECombat extends Combat {
    * (see _applySlot) — nothing reads them to decide order.
    *
    * Ties on score are broken by the `tieBreak` rank resolved in assignTieBreaks() —
-   * Reaction first, then a dice-off. Combatant id is the final fallback purely so the
+   * adjusted then unaugmented Reaction, then a dice-off. Combatant id is the final fallback purely so the
    * comparator is always a total order; it should never actually decide anything.
    *
    * Without any tie-break at all, JS's stable sort left tied combatants in
@@ -234,8 +235,8 @@ export class SR3ECombat extends Combat {
    * Resolve the order of combatants who tied on initiative, and store it as a `tieBreak`
    * rank flag (lower acts first).
    *
-   * SR3: highest Reaction goes first; on equal Reaction the tied combatants roll off, and
-   * anyone still level re-rolls until separated.
+   * SR3 p.102: highest adjusted Reaction goes first, then highest unaugmented Reaction; then the tied combatants roll
+   * off, and anyone still level re-rolls until separated. The order is `InitiativeTies` (data/initiative-ties.mjs).
    *
    * The dice CANNOT be rolled inside the sort comparator. Array.prototype.sort requires a
    * consistent total order, and a comparator that returns a fresh random answer each time
@@ -263,17 +264,10 @@ export class SR3ECombat extends Combat {
         updates.push({ _id: group[0].id, flags: { The2ndChumming3e: { tieBreak: 0 } } });
         continue;
       }
-      // Reaction descending, then dice-off within each equal-Reaction run.
-      const withRea = group.map(c => ({ c, rea: c.actor?.system?.attributes?.reaction?.value ?? 0 }));
-      withRea.sort((a, b) => b.rea - a.rea);
-
+      // Adjusted Reaction, then unaugmented Reaction (SR3 p.102); whoever is still level rolls off.
       const ordered = [];
-      for (let i = 0; i < withRea.length;) {
-        let j = i + 1;
-        while (j < withRea.length && withRea[j].rea === withRea[i].rea) j++;
-        const run = withRea.slice(i, j).map(x => x.c);
+      for (const run of InitiativeTies.runs(group)) {
         ordered.push(...(run.length > 1 ? await this._diceOff(run, score, notes) : run));
-        i = j;
       }
       ordered.forEach((c, idx) => updates.push({ _id: c.id, flags: { The2ndChumming3e: { tieBreak: idx } } }));
     }
@@ -290,7 +284,7 @@ export class SR3ECombat extends Combat {
   }
 
   /**
-   * Roll off between combatants tied on both initiative AND Reaction. Anyone still level
+   * Roll off between combatants tied on initiative and both Reactions. Anyone still level
    * after a roll re-rolls among themselves, per "repeat until one is higher".
    *
    * Bounded at 20 rounds of re-rolling. The probability of getting that far is negligible,

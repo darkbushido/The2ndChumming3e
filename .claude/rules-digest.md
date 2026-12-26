@@ -14,14 +14,14 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` 52585a8f3afc
-- `initiative-and-vehicles.md` d1e8494e435d
+- `initiative-and-vehicles.md` 46a78551b1c2
 - `karma-and-economy.md` 1d5ff4f69a4c
 - `magic.md` a863f910d9ac
-- `matrix.md` fa2ee2172c69
+- `matrix.md` 8bd4d45c03b5
 - `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` 6dab440efe24
+- `ranged-combat.md` c89f0ac18109
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` c18952291565
 
@@ -81,7 +81,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Where an attribute's modifiers come from — derived.attributeSources · TODO 100** — *(no citation: not audited)* — tests/attribute-sources.test.mjs
 
 ## initiative-and-vehicles
-- **Initiative** — SR3 p.103-104, MDF p.10, MITS p.58, COMP p.25, COMP p.22, SR3 p.301, SR3 p.140, SR3 p.154, SR3 p.156, SR3 p.306, SR3 p.156-157, SR3 p.137, SR3 p.92, SR3 p.157, SR3 p.136 — scripts/data/round-queue.mjs, data/combatant-order.mjs, data/drone-network.mjs, SR3EDroneNetwork.js
+- **Initiative** — SR3 p.103-104, SR3 p.102, MDF p.10, MITS p.58, COMP p.25, COMP p.22, SR3 p.301, SR3 p.140, SR3 p.154, SR3 p.156, SR3 p.306, SR3 p.156-157, SR3 p.137, SR3 p.92, SR3 p.157, SR3 p.136 — scripts/data/round-queue.mjs, data/combatant-order.mjs, data/initiative-ties.mjs, data/drone-network.mjs, SR3EDroneNetwork.js
 - **Action economy — the action ledger — TODO 48** — SR3 p.105-108, SR3 p.107, SR3 p.112, CC p.94-96, CC p.94, CC p.96, SR3 p.121, CC p.105, CC p.33, SR3 p.113, SR3 p.282, CC p.34, MM p.36, SR3 p.280 — scripts/data/action-economy.mjs, scripts/SR3EActionLedger.js, ready-weapon.mjs, take-aim.mjs, tools/fill-weapon-hands.mjs, data/two-weapon.mjs, tools/fill-weapon-accessories.mjs, scripts/data/gyro.mjs
 - **GM tools — Rollable Tables sidebar** — SR3 p.119, SR3 p.124-125 — scripts/data/barrier.mjs
 - **Driving Test — runDrivingTest** — SR3 p.134, SR3 p.135, SR3 p.141-146, SR3 p.44, SR3 p.147, SR3 p.141, SR3 p.306, SR3 p.145, SR3 p.149, SR3 p.148 — scripts/data/rigging.mjs, data/vehicle-damage.mjs
@@ -122,7 +122,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 ## matrix
 - **Two-track Matrix system** — SR3 p.207, MDF p.11 — scripts/data/hacking-pool.mjs, tests/hacking-pool.test.mjs
-- **Orthodox cybercombat · SR3 pp.221-227 (TODO 388)** — SR3 p.221-227, SR3 p.226, SR3 p.222, SR3 p.230, SR3 p.226-227, SR3 p.125, SR3 p.212, SR3 p.224, SR3 p.221-225, SR3 p.221, SR3 p.207, SR3 p.304, SR3 p.220-222 — data/orthodox-cybercombat.mjs, data/orthodox-maneuvers.mjs, scripts/SR3EOrthoCyber.js, tests/e2e/orthodox-matrix.spec.mjs, tests/odm-packs.test.mjs
+- **Orthodox cybercombat · SR3 pp.221-227 (TODO 388)** — SR3 p.221-227, SR3 p.226, SR3 p.222, SR3 p.230, SR3 p.226-227, SR3 p.125, SR3 p.212, SR3 p.224, SR3 p.221-225, SR3 p.221, SR3 p.39, SR3 p.207, SR3 p.304, SR3 p.220-222 — data/orthodox-cybercombat.mjs, data/orthodox-maneuvers.mjs, scripts/SR3EOrthoCyber.js, tests/e2e/orthodox-matrix.spec.mjs, tests/odm-packs.test.mjs
 - **Matrix rules (Matrix Defragged v2)** — *(no citation: not audited)* — tests/matrix-defragged.test.mjs
 - **System Rating** — *(no citation: not audited)*
 - **Security Tiers** — *(no citation: not audited)*
@@ -131,8 +131,8 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Matrix actions are Complex · MDF p.8** — MDF p.8
 - **Hacking procedure** — *(no citation: not audited)*
 - **Overwatch / Convergence** — MDF p.22-23, MDF p.26, MDF p.23-24, MDF p.24 — data/overwatch-crash.mjs, data/sheaf-steps.mjs
-- **Cybercombat** — MDF p.26
-- **IC / Agents** — MDF p.40-44, ? p.26, MDF p.26-27, MDF p.33, MDF p.40, MDF p.25 — scripts/data/ic-damage.mjs, scripts/data/ic-memory.mjs, tests/ic-memory.test.mjs, scripts/data/ic-book-fixes.mjs
+- **Cybercombat** — MDF p.26, MDF p.29-30 — data/attack-utility.mjs
+- **IC / Agents** — MDF p.40-44, MDF p.26, MDF p.25, MDF p.26-27, MDF p.33, MDF p.40 — scripts/data/ic-damage.mjs, scripts/data/ic-memory.mjs, tests/ic-memory.test.mjs, scripts/data/ic-book-fixes.mjs
 - **The host run · TODO 120 (Defragged only)** — MDF p.8, MDF p.16, MDF p.15, MDF p.17, MDF p.27, MDF p.23, MDF p.24 — data/host-run.mjs, scripts/SR3EHostRun.js, open-steps.mjs
 - **The visual host map · TODO 307 (phase 1, Defragged)** — *(no citation: not audited)* — scripts/SR3EHostMap.js, data/host-map.mjs
 - **Orthodox Black IC · SR3 p.230 (TODO 128)** — SR3 p.230 — data/orthodox-black-ic.mjs
@@ -175,7 +175,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Armour on the soak** — SR3 p.300, MM p.27, MM p.28, MM p.68, SR3 p.303, SR3 p.285, CC p.51, CC p.52-53, CC p.52 — scripts/data/armor-mods.mjs
 - **Firearms — fire modes, recoil** — SR3 p.111, SR3 p.115, SR3 p.116 — tests/fire-modes.test.mjs, phase-targets.mjs
 - **Shotgun shot, choke and spread — TODO 57** — SR3 p.117, SR3 p.113 — scripts/data/shotgun.mjs
-- **Ammunition** — SR3 p.280, SR3 p.116, SR3 p.279, SR3 p.281, CC p.38, SR3 p.119, SR3 p.149, SR3 p.152, CC p.13 — scripts/data/ammo-stock.mjs, scripts/data/ammo-shop.mjs, data/hollow-point.mjs, scripts/data/thrown-weapons.mjs
+- **Ammunition** — SR3 p.280, SR3 p.116, SR3 p.279, SR3 p.281, CC p.38, SR3 p.119, CC p.36, SR3 p.149, SR3 p.152, CC p.13 — scripts/data/ammo-stock.mjs, scripts/data/ammo-shop.mjs, data/hollow-point.mjs, scripts/data/thrown-weapons.mjs
 - **Vehicle weapon recoil and the side-firing fixed mount — TODO 282, TODO 308** — SR3 p.151, SR3 p.153, R3 p.136-140, R3 p.142, R3 p.137, R3 p.88, SR3 p.307, R3 p.136 — scripts/data/vehicle-weapon-recoil.mjs, scripts/data/gyro.mjs
 - **Grenade timing, arming and the optional damage rule — TODO 373** — SR3 p.118-119, SR3 p.282 — scripts/data/grenade-timing.mjs
 - **Laser sight limits** — SR3 p.112 — data/laser-sight.mjs

@@ -39,7 +39,11 @@ export async function run(t) {
   t.eq('evading detection ends the parry on either icon; the evader keeps the turns',
     [M.afterEvade(s, { evader: true, turns: 2 }), M.afterEvade(s)].map(x => [x.parry, x.evadingTurns]), [[null, 2], [null, 0]]);
 
-  /* ── Slow (p.224) ── */
+  /* ── Slow (SR3 p.222, Opposed Test p.39) ── */
+  t.eq('each side\'s TN is the other\'s Rating: Slow 6 vs Security Value 4', M.slowTest({ rating: 6, securityValue: 4 }), { deckerDice: 6, deckerTN: 4, icDice: 4, icTN: 6 });
+  t.eq('…never below 2', [M.slowTest({ rating: 1, securityValue: 1 }).deckerTN, M.slowTest({ rating: 1, securityValue: 1 }).icTN], [2, 2]);
+  t.is('…the decker\'s own modifiers are added to their TN', M.slowTest({ rating: 6, securityValue: 4, mods: 2 }).deckerTN, 6);
+  t.is('…and not to the IC\'s', M.slowTest({ rating: 6, securityValue: 4, mods: 2 }).icTN, 6);
   t.eq('Slow: 1 action lost per 2 net successes; the IC winning costs nothing',
     [M.slowOutcome(5, 1), M.slowOutcome(4, 3), M.slowOutcome(2, 2), M.slowOutcome(1, 6)].map(o => o.lost), [2, 0, 0, 0]);
   t.eq('reactive IC is not vulnerable to Slow', [M.slowWorks(true), M.slowWorks(false)], [true, false]);
@@ -80,6 +84,15 @@ export async function run(t) {
   t.ok('the stance is written only by a record click or an attack that spends it', (oc.match(/saveStance\(/g) ?? []).length >= 6
     && !/static async onManeuver[\s\S]{0,2500}saveStance\(/.test(oc.slice(oc.indexOf('static async onManeuver'), oc.indexOf('static async record'))));
   t.ok('a maneuver spends the Hacking Pool through the pool helper, capped', oc.includes('actor.spendHackingPool(chosen.hp)') && oc.includes('HackingPool.cap('));
+
+  t.ok('the IC rolls Slow at the Slow Rating, not the attack TN (p.222)', /actor: ic, pool: test\.icDice, tn: test\.icTN/.test(oc));
+  t.ok('the attack dialog fills Slow\'s own TN', occ.includes('data-tn-slow') && occ.includes("slowing ? 'tnSlow'"));
+
+  const { HackingPool } = await import('../scripts/data/hacking-pool.mjs');
+  t.is('the opponent\'s pool is held to its Sensor dice (SR3 p.44): 5 in the pool, Sensor 2', HackingPool.cap(5, 2), 2);
+  t.ok('…in the dialog, and again at the roll',
+    /ohp\.max = HackingPool\.cap\([^\n]*#mv-odice/.test(oc) && /ohp: HackingPool\.cap\(parseInt\(q\('#mv-ohp'\)/.test(oc)
+    && oc.includes("q('#mv-odice').addEventListener('input', capOther)"));
 
   for (const cls of ['sr-maneuver-btn', 'sr-simsense-roll-btn', 'sr-simsense-btn', 'sr-icmonitor-btn']) {
     t.ok(`${cls} is permission-gated at render time and one-shot guarded`,

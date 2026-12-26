@@ -349,6 +349,8 @@ Formula: `⌊(INT + MPCP) / 3⌋` where MPCP comes from the equipped cyberdeck. 
 
 ## 4. Initiative - Passed
 
+- [ ] **Tie order** (SR3 p.102): two combatants with the same score and the same Reaction, one of them augmented (lower natural Quickness/Intelligence) → the other acts first with no tie-break card; equal on both → the 1D6 card appears.
+
 ### Physical (default) - passed
 Formula: `REA + woundMod` base + `initiativeDice d6` (wired reflexes add to REA and grant extra dice)
 **In:** REA 4, no wounds, no cyber → **Out:** rolls `4 + 1d6`, result 5–10.
@@ -1385,10 +1387,18 @@ Firewall and soak pool shown read-only in each corner for reference.
 
 | Condition | Damage code |
 |---|---|
-| Has Attack/Offensive category program | `${currentRating or rating}S` |
+| Has an Attack utility (by name; Browse, Decrypt etc. never) | `${currentRating or rating}` + the level it was bought at |
 | No such program (fallback) | `${deck.MPCP}L` |
 
-**In:** Attack utility Rating 5 → damage `5S` pre-filled. No attack utility, MPCP 8 → damage `8L`.
+**In:** "Attack" with Multiplier 4 and Rating 5 → damage `5S` pre-filled. No attack utility, MPCP 8 → damage `8L`.
+
+### Attack utilities do damage at the level bought (MDF pp.29-30)
+- [ ] Drag the pack's **Attack** (Multiplier 0) onto a decker, rating 6. ⚔ Cybercombat: the dialog asks for the Damage Level (Light preselected) and says why; pick Serious → the card's damage reads `6S`.
+- [ ] A decker with only Browse or Decrypt attacks with `(MPCP)L`; rolling Browse from the Matrix tab shows successes only, no IC target.
+- [ ] A program named **Black Hammer**: the card's hit reads Biofeedback and offers the Willpower soak (VR-Hot Physical, VR-Cold Stun, AR immune); against IC it says there is no user.
+- [ ] Roll an Attack program from the sheet with a host Alert up: the window starts at **TN 4** (plus your own deck damage), and the Alert adds nothing.
+- [ ] An agent whose operator has an Attack utility uses it, with the same level question on the agent's ⚔.
+- [ ] A program rolled from a utility slot keeps its multiplier (x3 reads Moderate).
 
 ### MCM penalty pre-applied to decker TN
 
@@ -1662,6 +1672,10 @@ Formula: `Damage Power` (no armor reduction for vehicles).
 Formula: `max(2, Signature − Sensor rating)` (or − VCR level if jumped in).
 
 **In:** Target Sig 4, Sensor 2 → TN **2**. Sig 4, Sensor 6 → TN **2** (min).
+
+### Chase vehicle rows (SR3 p.140)
+
+- [ ] Add a boat actor to a chase: its type starts on Small Motorboat (0); a ship on Yacht (-10). The list has Racing Boat, Semiballistic -25, Small Airplane, Ultra-light, Tracked Vehicle, Tractor Trailer and Train/Monorail, and picking one changes the Maneuver Score.
 
 ### Chase — quarry & auto-distance
 Open **🚗 Chase Scene** (Rollable Tables tab). Add 2+ participants with vehicles + speeds.
@@ -3155,6 +3169,8 @@ No restart (JS only). Every dialog has a **GM adjustment** field: type +2 once a
 - [x] *(live 2026-12-25, `tests/e2e/carried-and-seen.spec.mjs`; a Cannon Companion launcher; the shot offered, not fired)* **Minimum range, grenade launcher.** At 3 m its roll window warns that a mini-grenade does not arm under 5 m; the shot is still allowed.
 
 ## 56. APDS against a vehicle or drone (rules check 0.7.0, SR3 p.116)
+
+- [ ] AV rounds at a person (CC p.36): load AV in a pistol, shoot someone in Ballistic 6 armour → the soak card reads Ballistic 3 with a note naming CC p.36. Fire an AV rocket at the same person → armour is not halved.
 
 - [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`)* Shoot a drone (or vehicle) with an APDS-loaded weapon. On its soak card the Armor is **not** halved and the note reads
       "APDS is not anti-vehicular: treated as normal ammunition". Shoot a person with the same weapon: Ballistic is halved.
@@ -5127,6 +5143,8 @@ Setup: as §188, plus a second decker on the same host, Cloak 2 / Lock-On 3 load
 - [ ] Hacking Pool on a maneuver is capped at Evasion and spent through the pool (check the sheet's pool); the opposing decker's pool field defaults to 0.
 - [ ] ⚔ Cybercombat now lists **other deckers** beside the IC. Attack the second decker with the Attack utility: a card with their Bod / Armor / Hacking Pool corner, TN from the *Intruding* column (editable via the status select). No overload offered.
 - [ ] **Black Hammer** on the second decker: the card adds the ☠ lethal black IC block (their own Body test, Hardening off the Power, jack-out rule). **Killjoy**: the non-lethal block (Willpower, Stun). Pointed at IC instead: a warning, then an ordinary attack.
+- [ ] **Maneuver pool cap** (SR3 p.44): against a decker with more Hacking Pool than Sensor, "Its Hacking Pool" tops out at the Sensor dice (lower the Sensor dice and the ceiling follows); typing more spends only the cap.
+- [ ] **Slow TNs** (SR3 p.222): pick Slow in the attack dialog → the TN field shows the Security Value (plus your wounds and Matrix CM); the IC's dice then roll against the Slow Rating, not the same number.
 - [ ] **Slow** on a proactive IC: a card with both sides' hits; 2 net successes = 1 action lost, text about suppressing (1 Detection Factor). On reactive IC: a warning that it does not work. Slow aimed at a persona: warns and stops.
 - [ ] Each of these costs the decker a **Simple** action in the action ledger (not Complex).
 
@@ -5156,7 +5174,7 @@ Setup: an Orthodox host (Red, Security Value 6), one decker logged on with a dec
 - [ ] **Blaster / Sparky:** attack as killer IC. Fill the decker's icon (assign boxes to 10): the crash card adds the **Blaster Test** / **Sparky Test** button (GM); the result offers the MPCP loss, and the sparky card adds a **Stun** jolt with a Body resist button.
 - [ ] **Black IC:** the hit card still has the decker's own resist; it now also has *Black IC's parting shot at the MPCP*. Fill the icon: the card reads **Icon Down** and says the connection stays up, with the +2 Rating; the next attack dialog pre-fills Power +2 against that decker. Set the decker to VR-Cold: a lethal hit's resist button turns into the non-lethal one.
 - [ ] A decker's own **Black Hammer** on another decker: no parting-shot button.
-- [ ] **Trace:** ⚔ asks for the jackpoint Trace Modifier and shows Carom from the decker's utilities; an IC win shows the location turns and **Record traced**. After recording: the next proactive IC attack dialog pre-fills −1 TN with "traced"; a System Test that scores tally gains 1 extra; Log Off and Log On clear it.
+- [ ] **Trace:** ⚔ asks for the jackpoint Trace Modifier and shows the Camo rating from the decker's utilities (give the decker a program named Camo and check it fills in); an IC win shows the location turns and **Record traced**. After recording: the next proactive IC attack dialog pre-fills −1 TN with "traced"; a System Test that scores tally gains 1 extra; Log Off and Log On clear it.
 - [ ] Killer IC and Tar Baby behave as before.
 
 ## 193. ⏳ Healing takes time — record it, apply it when the time has passed (TODO 196 — SR3 pp.126-127; reload all clients, no restart)

@@ -249,6 +249,8 @@ SR3 p.117 — SHOTGUN SPREAD EXAMPLE, choke 3  (each # row is 1 m of width; it w
   ⚠ **Dermal armour drops an `(f)` code one level** (`SR3EActor.flechetteCodedDrop`, TODO 161 — the maintainer,
   2026-09-28): the code carries the increase, dermal armour negates it. **Dermal only** — worn armour alone
   leaves an `(f)` code as it is.
+  **AV rounds against non-vehicles use the APDS rules** (CC p.36, `Apds.avActsAsApds`); an AV rocket or grenade blast is marked `areaBlast` and
+  left alone (SR3 p.280: an explosion, not a round).
   Anti-Vehicle sets `weaponOpts.avMunition` (bypasses vehicle Power/2; the vehicle's soak card halves its armour
   instead, SR3 p.149). Tracer: FA only, raises Level not Power, TN bonus is a manual note.
 - **Shooting a vehicle** — `SR3EItem.vehicleTargetDamage` (SR3 p.149, TODO 168): Power ÷ 2 **round down**, level −1,
