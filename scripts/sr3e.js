@@ -117,6 +117,7 @@ import { SR3EMoveRuler } from './SR3EMoveRuler.js';   // TODO 429 — the walk/r
 import { SR3EOpenSteps } from './SR3EOpenSteps.js';
 import { SR3ETarIC } from './SR3ETarIC.js';       // TODO 372 — Orthodox tar IC
 import { SR3EOrthoIC } from './SR3EOrthoIC.js';   // TODO 404 — Orthodox IC that does not fight like killer IC
+import { SR3EOrthoAsist } from './SR3EOrthoAsist.js';   // TODO 441 — the jack-out test
 import { SR3EOrthoCyber } from './SR3EOrthoCyber.js';   // TODO 403/405 — Orthodox maneuvers, Slow, simsense overload, the IC's monitor
 import { SR3EOrthoHost } from './SR3EOrthoHost.js';   // TODO 441 — the host side: shutdown, paydata, random sheaf (Matrix pp.49-50, 112-116)
 import { SR3EHostRun } from './SR3EHostRun.js';   // TODO 120 — the Defragged host run
@@ -209,6 +210,7 @@ Hooks.once('init', () => {
   game.sr3e.SR3ESpiritKarma = SR3ESpiritKarma;   // TODO 219 — own line, so other branches' additions do not conflict
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EOrthoIC = SR3EOrthoIC;   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
+  game.sr3e.SR3EOrthoAsist = SR3EOrthoAsist;
   game.sr3e.SR3EOrthoCyber = SR3EOrthoCyber;   // TODO 403/405 — Orthodox cybercombat extras
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
@@ -4253,6 +4255,8 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     ['sr-icmonitor-btn',       pl => _mineId(pl.icActorId),             (_btn, pl) => SR3EOrthoCyber.assignICBoxes(pl)],
     // 🦠 Orthodox IC that is not killer IC (TODO 404): the IC's own tests are the GM's; what a result changes on a decker is that decker's
     // owner's (or the GM's) click.
+    // TODO 441: the decker's own jack-out test under black IC (it rolls, so one user).
+    ['sr-ortho-jackout-btn',   pl => _isDeciderId(pl.deckerActorId),    (_btn, pl) => SR3EOrthoAsist.jackOut(pl)],
     ['sr-orthoic-roll-btn',    () => game.user.isGM,                    (_btn, pl) => SR3EOrthoIC.rollShot(pl)],
     ['sr-orthoic-opt-btn',     () => game.user.isGM,                    (_btn, pl) => SR3EOrthoIC.rollShot(pl)],
     ['sr-orthoic-trap-btn',    () => game.user.isGM,                    (_btn, pl) => SR3EOrthoIC.springTrap(pl)],   // TODO 441 — Matrix pp.86-87

@@ -12635,5 +12635,47 @@ MUTANTS.push(
     was: 'party IC attacking with no penalty for the rest of its cluster (Matrix p.86)',
     impl: () => 0,
   },
+  {
+    id:     'matrix-filter-not-borrowed',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'matrixTN',
+    was:    'a reality filter made for someone else cost no target number (Matrix p.20)',
+    impl:   () => ({ mod: 0, note: '' }),
+  },
+  {
+    id:     'reality-filter-keeps-full-mpcp',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'effectiveMpcp',
+    was:    'a running reality filter left the MPCP alone, so the Hacking Pool was one deck point too high (Matrix p.20)',
+    impl:   m => m,
+  },
+  {
+    id:     'matrix-init-ignores-the-interface',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'initiative',
+    was:    'VR-Hot Matrix Initiative was Reaction plus Response only: no pure DNI, reality filter or trodes (Matrix pp.18-20)',
+    impl:   ({ reaction = 0, response = 0 } = {}) => ({ reaction: reaction + 2 * response, dice: 1 + response, lines: [] }),
+  },
+  {
+    id:     'iccm-no-help-jacking-out',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'jackOutTN',
+    was:    'an ICCM filter did nothing to the jack-out test (Matrix p.21: -2)',
+    impl:   ({ rating = 0, iconDown = false, extra = 0 } = {}) => ({ tn: Math.max(2, rating + (iconDown ? 2 : 0) + extra), lines: [] }),
+  },
+  {
+    id:     'iccm-one-resistance-test',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'resistAttrs',
+    was:    'an ICCM filter never offered the second Damage Resistance Test (Matrix p.21: Body and Willpower)',
+    impl:   usual => [usual],
+  },
+  {
+    id:     'ras-never-penalises',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'ras',
+    was:    'a jacked-in decker acted in the physical world at no penalty (Matrix p.19: +8)',
+    impl:   () => ({ mod: 0, note: '' }),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

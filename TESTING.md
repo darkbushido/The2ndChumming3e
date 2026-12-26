@@ -5725,3 +5725,15 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] Party cluster of 3: the IC attack window's TN is 2 higher with a named line; the decker's TN to hit it is 3 higher, not with **Area**.
 - [ ] A Defragged world's IC sheet is unchanged.
 
+## 249. 🧠 Orthodox decker interface: pure DNI, reality filter, trodes, ICCM, RAS (Matrix pp.18-21, TODO 441; Orthodox world, data model, **restart Foundry, then reload all clients**)
+*An Orthodox character with a deck (MPCP 6, Response 1), Reaction 5, Intelligence 6, Willpower 4, on the Matrix tab, user mode VR-Hot.*
+
+- [ ] With nothing ticked, Initiative is as before (7 + 2D6) and the Interface row is all unticked.
+- [ ] Tick Pure DNI: 10 + 3D6; add Reality filter: 12 + 4D6 and the Hacking Pool figured on MPCP 5; each effect is a line on the Initiative card.
+- [ ] Trodes alone: 3 + 2D6. A tick survives closing and reopening the sheet; unticking a pre-ticked item stays unticked.
+- [ ] Jacked in (VR), a Quickness roll, a Stealth roll, a shot, a melee exchange and a throw show "RAS override +8" in the TN; a Computer roll does not; changing the attribute in the roll window moves the TN with it.
+- [ ] 👁 Perception shows the RAS box ticked, +8; unticking takes it off.
+- [ ] No RAS override ticked: +4 on a Computer roll and on the System Test TN, +8 Perception. Log off: all of it goes away.
+- [ ] With ICCM ticked, a black IC hit offers two resistance buttons (Body and Willpower) and ⏏ Jack out: TN = IC Rating − 2, +2 more with the icon down; a fail offers it again.
+- [ ] The decker's player can press ⏏ Jack out and another player cannot.
+- [ ] A Matrix Defragged world shows none of this.

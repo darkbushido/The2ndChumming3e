@@ -46,6 +46,7 @@ const { SR3EStreet } = await import('../scripts/SR3EStreet.js');              //
 const { SR3EDeckDesigner } = await import('../scripts/SR3EDeckDesigner.js');   // the programming calculator (TODO 323)
 const { SR3EOrthoCyber } = await import('../scripts/SR3EOrthoCyber.js');         // Orthodox maneuvers, Slow, overload (TODO 403/405)
 const { SR3EOrthoIC } = await import('../scripts/SR3EOrthoIC.js');                 // TODO 404 — IC that is not killer IC
+const { SR3EOrthoAsist } = await import('../scripts/SR3EOrthoAsist.js');           // TODO 441 — the jack-out test
 const { SR3ETarIC } = await import('../scripts/SR3ETarIC.js');                 // tar IC's opposed test and Tar Pit Test (TODO 372)
 const { SR3EControl } = await import('../scripts/SR3EControl.js');   // control of a spirit (TODO 425)
 const { SR3EAstralDomains } = await import('../scripts/SR3EAstralDomains.js');   // projecting while jacked in (TODO 426)
@@ -98,6 +99,7 @@ export async function run(t) {
   globalThis.game.user = { id: 'gm', isGM: true };
   globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EContactRules, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EOrthoIC, SR3EOrthoCyber, SR3EStreet, SR3EMetamagic, SR3EAnchoring, SR3EInitiation, SR3EInitiationTests, SR3ESpellLearning, SR3ERitual, SR3EControl, SR3EAstralDomains, SR3EConjuring, SR3EMagicPlaces, SR3ESurprise };
   globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EDataSearch, SR3EContactRules, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EOrthoIC, SR3EOrthoCyber, SR3EStreet, SR3EMetamagic, SR3EAnchoring, SR3EInitiation, SR3EInitiationTests, SR3ESpellLearning, SR3ERitual, SR3EControl, SR3EAstralDomains, SR3EConjuring, SR3EMagicPlaces };
+  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EContactRules, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EOrthoIC, SR3EOrthoAsist, SR3EOrthoCyber, SR3EStreet, SR3EMetamagic, SR3EAnchoring, SR3EInitiation, SR3EInitiationTests, SR3ESpellLearning, SR3ERitual, SR3EControl, SR3EAstralDomains, SR3EConjuring, SR3EMagicPlaces };
   globalThis.CONFIG.queries = {};
   SR3EQuery.register();
 

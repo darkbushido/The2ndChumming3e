@@ -10,6 +10,7 @@
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
 import { OrthodoxCybercombat as CC } from './data/orthodox-cybercombat.mjs';
 import { OrthodoxManeuvers as MV, utilityRating } from './data/orthodox-maneuvers.mjs';
+import { OrthodoxAsist } from './data/orthodox-asist.mjs';
 import { HackingPool } from './data/hacking-pool.mjs';
 
 const SYS = 'The2ndChumming3e';
@@ -95,6 +96,8 @@ export class SR3EOrthoCyber {
         data-pool="${a.type === 'ic' ? 0 : o.pool}">${esc(a.name)}${a.type === 'ic' ? ' [IC]' : ''}</option>`;
     };
     const moverCap = HackingPool.cap(me.pool, me.evasion);
+    // The interface's own TN changes (Matrix p.20), on each decker's side.
+    const asistTN = a => (a.type === 'ic' ? 0 : OrthodoxAsist.matrixTN(OrthodoxAsist.flagsOf(a), a.system.matrixUserMode).mod);
     let chosen = null;
     const wire = (_app, html) => {
       const q = s => html.querySelector(s);
@@ -102,13 +105,14 @@ export class SR3EOrthoCyber {
         const opt = q('#mv-opp').selectedOptions[0];
         const s = MV.sides({ evasion: parseInt(q('#mv-dice').value) || 0, cloak: me.cloak, cm: me.cm },
           { sensor: parseInt(opt.dataset.sensor) || 0, lockOn: parseInt(opt.dataset.lockon) || 0, cm: parseInt(opt.dataset.cm) || 0 });
-        q('#mv-tn').value = s.atkTN;
+        q('#mv-tn').value = s.atkTN + asistTN(actor);
         q('#mv-odice').value = s.defDice;
         q('#mv-otn').value = s.defTN;
         capOther();
       };
       // The other icon's pool is held to the base dice of ITS test, its Sensor dice (SR3 p.44), as the mover's is.
       const capOther = () => {
+        q('#mv-otn').value = s.defTN + asistTN(others.find(a => a.id === opt.value) ?? {});
         const ohp = q('#mv-ohp');
         ohp.max = HackingPool.cap(parseInt(q('#mv-opp').selectedOptions[0].dataset.pool) || 0, parseInt(q('#mv-odice').value) || 0);
         if ((parseInt(ohp.value) || 0) > ohp.max) ohp.value = ohp.max;
