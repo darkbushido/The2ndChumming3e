@@ -13,7 +13,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `dice-and-defaulting.md` 465b1261cba1
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` efef37b93ca8
-- `essence-and-cyberware.md` 52585a8f3afc
+- `essence-and-cyberware.md` a7314171a6c5
 - `initiative-and-vehicles.md` 46a78551b1c2
 - `karma-and-economy.md` d4ee4ee9de1c
 - `magic.md` a863f910d9ac
@@ -21,7 +21,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` c89f0ac18109
+- `ranged-combat.md` 6e4c3bf1ebee
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` c18952291565
 

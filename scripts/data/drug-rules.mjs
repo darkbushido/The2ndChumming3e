@@ -59,7 +59,7 @@ export const DRUG_EFFECTS = [
     crash: { resist: '6M', stun: true, effect: { qui: -1, wil: -1 }, duration: { dice: 1, mult: 10, unit: 'min' } },
     note: 'Every four applications inflict an automatic wound effect on cyberware or bioware (p.126).' },
   { match: /^Long Haul\b/i, page: 'M&M p.120',
-    note: 'Awake for four days with no fatigue modifiers, then asleep for 8D6 hours (+6 to all TNs if kept awake). A second dose after the first wears off adds 1D6 × 2 days, then 10D Stun and the crash.' },
+    note: 'Awake for four days with no fatigue modifiers, then asleep for 8D6 hours (+6 to all TNs if kept awake). A second dose after the first wears off adds 1D6 ÷ 2 days, then 10D Stun and the crash.' },
   { match: /^Psyche\b/i, page: 'M&M p.121',
     effect: { int: 1 },
     duration: { base: 12, minusBody: true, min: 1, unit: 'hr' },

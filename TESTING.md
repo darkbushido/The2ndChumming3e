@@ -5782,3 +5782,12 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] A character with Karma spent: one "past creation" line and no budget lines.
 - [ ] One real export from each generator method in use (priority, point-based, Sum to Ten): note what its `cgmethod` says, and that no budget error is false.
 - [ ] A real magician adept and a real aspected magician: the Magic priority and Spell Point lines match a hand check.
+
+## 259. 💥 Blasts on Impact armour, and Stress for bioware (SR3 p.119, M&M pp.126-128; JS, **reload all clients**; the Long Haul note needs `npm run packs:install` with Foundry closed)
+*A character in an armor jacket (5/3), a frag grenade and an (f) one, a character with cosmetic bioware and no cyberware.*
+
+- [ ] Throw the frag grenade: the soak card opens on *Impact (3)*, TN = the Power at that distance − 3. Ballistic can still be picked by hand.
+- [ ] The (f) grenade: the card uses the flechette armour (the higher of Ballistic and twice Impact), whichever row is chosen.
+- [ ] Sidebar → Chunky Salsa: post it, press *Resist*: the card shows the Power and Damage Level of that target, on Impact.
+- [ ] Stress on the cosmetic bioware rolls 1 die; the same item marked Cultured rolls 4.
+- [ ] Wound effects with *Electrical attack* ticked on the character without cyberware: the ordinary Wound Effect Table is used.

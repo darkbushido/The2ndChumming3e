@@ -124,7 +124,7 @@ export async function run(t) {
   t.ok('…the glove\'s extra payload names its own shock code', /shockCode:\s+extraCode/.test(actor));
   t.ok('…and the melee soak payloads carry the weapon id', (actor.match(/weaponItemId:\s+(winnerWeaponId|fc\.atkWeaponId) \|\| undefined/g) ?? []).length === 2);
   t.ok('a shock hit is resisted with Impact armour, halved (also a taser)', /const shock\s+= payload\.shock === true \|\| !!shockCode;[\s\S]{0,400}if \(shock\) \{\s+const halved = ExtraDamage\.shockImpact\(impact\)/.test(actor)
-    && /payload\.useImpact === true \|\| shock;/.test(actor));
+    && /payload\.useImpact === true \|\| shock\b/.test(actor));
   t.ok('the stun duration takes the FULL Impact (it halves it itself)', /impact:\s+impactWorn/.test(actor));
   t.ok('the Body/Willpower Test goes through rollPool with the shockStun follow-up', /actor\.rollPool\([\s\S]{0,260}followUp: \{ kind: 'shockStun'/.test(actor));
   t.ok('shockStun is in FOLLOW_UPS', /shockStun:\s+\['SR3EActor', '_shockStunOutcome'\]/.test(actor));

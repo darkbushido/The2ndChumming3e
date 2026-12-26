@@ -12792,6 +12792,42 @@ MUTANTS.push(
     was: 'an imported "Vehicle Ctrl Rig [2]" kept the generator\'s short name, so no rule knew it for a control rig',
     impl: doc => ({ ...doc, system: { ...doc.system } }),
   },
+  {
+    id: 'longhaul-second-dose-doubled', suite: 'drug-rules',
+    source: { file: 'scripts/data/drug-rules.mjs', to: 'adds 1D6 \u00f7 2 days', from: 'adds 1D6 \u00d7 2 days' },
+    was: 'the Long Haul dose card said a second dose adds 1D6 x 2 days; M&M p.120 prints 1D6 divided by 2',
+  },
+  {
+    id: 'stress-cosmetic-rolls-basic', suite: 'stress', module: '../scripts/data/stress.mjs', klass: 'Stress',
+    method: 'dice', needsOriginal: 'diceOriginal',
+    was: 'cosmetic bioware rolled the basic 2 Stress Test dice; M&M p.126 gives it 1',
+    impl(o = {}) { return this.diceOriginal({ ...o, category: '' }); },
+  },
+  {
+    id: 'stress-category-not-passed', suite: 'stress',
+    source: { file: 'scripts/SR3EStress.js', to: "category:  isItem ? (item.system?.biowareCategory ?? '') : '',", from: "category:  ''," },
+    was: '\u2699 Apply Stress never told the dice table an implant was cosmetic (M&M p.126)',
+  },
+  {
+    id: 'slots-bioware-overflow-lost', suite: 'cyber-slots',
+    source: { file: 'scripts/SR3EStress.js', to: "slotEntries(actor, 'bioware'),   { doubleUp: true }", from: "slotEntries(actor, 'bioware'),   { doubleUp }" },
+    was: 'bioware past six points of Bio Index fell off the slots and could never be hit (M&M p.128)',
+  },
+  {
+    id: 'electrical-without-cyberware-ignored', suite: 'cyber-slots',
+    source: { file: 'scripts/SR3EStress.js', to: 'const type = result.electrical && has.hasCyberware', from: 'const type = result.electrical' },
+    was: 'an electrical hit on someone with bioware and no cyberware had every wound effect ignored (M&M p.127)',
+  },
+  {
+    id: 'blast-soaked-on-ballistic', suite: 'chunky-salsa',
+    source: { file: 'scripts/documents/SR3EActor.js', to: '|| payload.areaBlast === true;', from: ';' },
+    was: 'grenades and rockets were resisted on Ballistic armour; SR3 p.119 uses Impact',
+  },
+  {
+    id: 'salsa-sidebar-soak-wrong-fields', suite: 'chunky-salsa',
+    source: { file: 'scripts/sr3e.js', to: 'stagedPower: t.power, stagedLevel: t.level, isStun: false, rawDamage: `${t.power}${t.level}`, areaBlast: true', from: "power: t.power, level: t.level, isStun: false, armorType: 'ballistic', label: 'Confined Blast'" },
+    was: 'the sidebar Chunky Salsa soak button named fields the soak card never reads, so it had no Power',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 

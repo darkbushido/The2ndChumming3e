@@ -8,12 +8,20 @@
  * almost certainly right; one that does not is wrong however reasonable it looks.
  */
 import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 import { CyberSlots, SLOT_COUNT } from '../scripts/data/cyber-slots.mjs';
 
 export const name = 'cyber-slots';
 const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 
 export async function run(t) {
+  // M&M p.128: bioware doubles up on Bio Index slots. p.127: the electrical rule is for a character with cyberware.
+  const gmFlow = readSource('scripts/SR3EStress.js');
+  t.ok('bioware past six Bio Index doubles up, cyberzombie or not',
+    gmFlow.includes("slotEntries(actor, 'bioware'),   { doubleUp: true }"));
+  t.ok('an electrical hit skips the Wound Effect Table only for someone with cyberware',
+    gmFlow.includes('const type = result.electrical && has.hasCyberware'));
+
   const C = CyberSlots;
 
   /* ── The Wound Effect Table · p.127 ───────────────────────────────────────── */
@@ -114,7 +122,7 @@ export async function run(t) {
     zombie.slots.reduce((n, s) => n + s.entries.length, 0), 9);
   t.ok('…so two systems can be hit at once', zombie.slots.some(s => s.entries.length > 1));
 
-  /* ── Electrical damage · p.129 ────────────────────────────────────────────── */
+  /* ── Electrical damage · p.127 ────────────────────────────────────────────── */
   t.eq('1-2 on the extra die damages another piece', [1, 2, 3, 4, 5, 6].map(d => C.electricalSpreads(d)),
     [true, true, false, false, false, false]);
 
@@ -141,9 +149,9 @@ export async function run(t) {
   t.ok('the cybermancy flag drives doubling',
     /doubleUp = !!actor\?\.system\?\.cybermancy\?\.is/.test(stress));
 
-  // ⚠ Electrical damage SKIPS the Wound Effect Table (p.129).
+  // ⚠ Electrical damage SKIPS the Wound Effect Table (p.127).
   t.ok('an electrical attack goes straight to the cybersystem',
-    /result\.electrical[\s\S]{0,20}?\? \{ type: 'cyberware'/.test(stress));
+    /result\.electrical && has\.hasCyberware\s*\? \{ type: 'cyberware'/.test(stress));
 
   // The 1D6s here must NOT explode — they are table lookups, not Success Tests.
   t.is('every die rolled for a wound effect is a plain 1d6',
