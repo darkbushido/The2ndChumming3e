@@ -26,6 +26,7 @@
  * 4,500¥ / .1 Essence / .25 ECU, DNI adaptation ×150% of the device; p.36's ECU table prints no cost, so it has none here.
  */
 import { ItemMods } from './item-mods.mjs';
+import { itemRating } from './item-rating.mjs';
 
 /** Grade → its Essence multiplier (SR3 p.298; the config's `cyberwareGradeEssence`). "Used" does not change it. */
 export const GRADE = { standard: 1, basic: 1, alpha: 0.8, alphaware: 0.8, beta: 0.6, betaware: 0.6, delta: 0.5, deltaware: 0.5 };
@@ -80,7 +81,7 @@ export const ECU_TABLE = [
 ];
 
 const num = v => (Number.isFinite(Number(v)) ? Number(v) : 0);
-const rating = it => Math.max(0, num(it?.system?.rating));
+const rating = it => Math.max(0, itemRating(it) ?? 0);   // a legacy copy keeps its level in the name
 const r2 = n => Math.round(n * 100) / 100;
 const quarter = n => Math.round(n * 4) / 4;
 const CYBER = ['cyberware', 'bioware'];

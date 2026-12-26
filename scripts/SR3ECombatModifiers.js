@@ -192,6 +192,9 @@ export function visibilityModifier(condition, visionKey) {
  */
 export const SR3E_RACIAL_VISION = { elf: 'lowLight', ork: 'lowLight', dwarf: 'thermo', troll: 'thermo' };
 
+// Replacement EYES only: "Ears Cyber Replacement" is a cyber replacement too (TODO 130).
+const REPLACED_EYES = /\bcybereyes?\b|^(?!.*\bears?\b).*cyber\s*replacement/i;
+
 /**
  * Which vision a character has, from metatype and implants · TODO 99.
  *
@@ -245,7 +248,7 @@ export function detectVision(actor) {
   for (const i of named) {
     const name = String(i?.name ?? '');
     if (i?.type === 'cyberware') {
-      if (/cyber\s*replacement|\bcybereyes?\b/i.test(name)) replacedBy ??= name;
+      if (REPLACED_EYES.test(name)) replacedBy ??= name;
       if (LOW.test(name))    cyber.push({ column: 'lowLight', source: name });
       if (THERMO.test(name)) cyber.push({ column: 'thermo',   source: name });
     } else if (i?.type === 'bioware' && /cat'?s\s*eyes/i.test(name)) {
@@ -491,7 +494,8 @@ export function guessGearModifiers(actor, weapon) {
   const hasItem = re => reaching.some(i => re.test(String(i.name ?? '').toLowerCase()));
 
   // Cyberware/bioware smartlink — only counts with a smart-equipped weapon.
-  const hasSmartlink = hasItem(/smart\s*(gun\s*)?link|smartlink/);
+  // ⚠ Not the Personalized Smartlink Safety: an accessory to a smartlink, not one (M&M p.32).
+  const hasSmartlink = hasItem(/^(?!.*safety).*smart\s*(gun\s*)?link/);
   // Goggles/glasses are gear rather than cyber; same pair requirement.
   const hasGoggles   = hasItem(/smart\s*(goggle|glasses|display)/);
 

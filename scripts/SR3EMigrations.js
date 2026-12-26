@@ -1362,6 +1362,13 @@ const MIGRATIONS = [
     fixItem: item => BookNumbers0100.fixDoc(item),
     fixActor: actor => BookNumbers0100.fixDoc(actor),
   },
+
+  {
+    version: '0.10.0',
+    label: 'The Legality Code 0.9.0 missed on owned bioware named with its level (TODO 130)',
+    /** 0.9.0 looked "Muscle Augmentation [3]" up by that whole name and found nothing. Blank only; idempotent. */
+    fixItem: item => (item.type === 'bioware' ? Legality.fillDelta(item) : null),
+  },
 ];
 
 /**

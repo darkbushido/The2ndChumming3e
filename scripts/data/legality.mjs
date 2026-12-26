@@ -18,6 +18,7 @@
  */
 import { LEGALITY } from './legality-table.mjs';
 import { LEGALITY_BY_NAME } from './legality-names.mjs';
+import { ModRatings } from './mod-ratings.mjs';
 
 export const PAGE = 'SR3 p.273';
 
@@ -74,7 +75,10 @@ export const Legality = {
     if (!LEGALITY_TYPES.includes(item?.type) || String(item.system?.legality ?? '').trim()) return null;
     const m = SOURCE.exec(String(item?._stats?.compendiumSource ?? ''));
     // ⚠ A source whose document has since moved (the Matrix components went to their own pack, 2026-10-27) finds nothing: read the name.
-    const code = (m && table[m[1]]?.[m[2]]?.[0]) || names[`${item.type}|${item.name}`];
+    let code = (m && table[m[1]]?.[m[2]]?.[0]) || names[`${item.type}|${item.name}`];
+    // An owned copy reads "X [N]" where the pack says "X" (TODO 130): that level's own code, else the family's.
+    const level = !code && /^(.*\S)\s*\[(\d+)\]$/.exec(String(item.name ?? ''));
+    if (level) code = ModRatings.levelsOf({ ...item, name: level[1] })?.[level[2]]?.legality || names[`${item.type}|${level[1]}`];
     return code ? { 'system.legality': code } : null;
   },
 
