@@ -37,6 +37,7 @@ import { Initiation } from '../data/initiation.mjs';
 import { GuardSpirits, Serviteur } from '../data/spirit-karma.mjs';   // TODO 219 — Magic in the Shadows' Good Karma uses
 import { OrthodoxMode } from '../data/orthodox-mode.mjs';
 import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';   // TODO 403 — the icon's monitor modifier
+import { OrthodoxAsist } from '../data/orthodox-asist.mjs';
 import { PainResistance } from '../data/pain-resistance.mjs';
 import { ItemMods } from '../data/item-mods.mjs';
 import { CyberCapacity } from '../data/cyber-capacity.mjs';
@@ -221,6 +222,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         rollCybercombat:    SR3EActorSheet._onRollCybercombat,
         rollHackingAction:  SR3EActorSheet._onRollHackingAction,
         rollDumpshock:      SR3EActorSheet._onRollDumpshock,
+        toggleAsist:        SR3EActorSheet._onToggleAsist,
         rollProgram:        SR3EActorSheet._onRollProgram,
         refreshHackingPool:      SR3EActorSheet._onRefreshHackingPool,
         awardKarma:              SR3EActorSheet._onAwardKarma,
@@ -2648,7 +2650,6 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const deck     = sys.orthodoxDeck    ?? {};
     const run      = sys.orthodoxRunState ?? {};
     const intl     = sys.attributes?.intelligence?.value ?? 0;
-    const reaction = sys.attributes?.reaction?.value ?? 0;
 
     const mccp     = deck.mccp     ?? 0;
     const masking  = deck.masking  ?? 0;
@@ -2660,12 +2661,20 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const detectFactor   = sleaze > 0
       ? Math.ceil((masking + sleaze) / 2)
       : Math.ceil(masking / 2);
-    const matrixReaction = reaction + resp * 2;
-    const initDice       = 1 + resp;
+    // The interface ticks (Matrix pp.18-21). The initiative shown is the VR-Hot one, from the natural Reaction the roll uses.
+    const asist       = OrthodoxAsist.flagsOf(actor);
+    const asistInit   = OrthodoxAsist.initiative({ reaction: sys.attributes?.reaction?.base ?? 0, intelligence: intl, response: resp, flags: asist });
+    const matrixReaction = asistInit.reaction;
+    const initDice       = asistInit.dice;
+    const asistMpcp   = OrthodoxAsist.effectiveMpcp(mccp, asist.realityFilter);
+    const _tick = (key, label, title) => `
+      <label style="font-size:11px;display:flex;align-items:center;gap:4px" title="${title}">
+        <input type="checkbox" data-action="toggleAsist" data-key="${key}"${asist[key] ? ' checked' : ''}${this.isEditable ? '' : ' disabled'}/> ${label}
+      </label>`;
 
     // Validation hints
     const personaTotal  = (deck.bod ?? 0) + (deck.evasion ?? 0) + (deck.masking ?? 0) + (deck.sensor ?? 0);
-    const personaMax    = mccp * 3;
+    const personaMax    = asistMpcp * 3;
     const respMax       = mccp > 0 ? Math.floor(mccp / 4) : 0;
     const personaWarn   = mccp > 0 && personaTotal > personaMax
       ? `<span style="color:var(--sr-red);font-size:10px"> Total exceeds MPCP×3 (${personaMax})</span>` : '';
@@ -2722,6 +2731,15 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         ${_stat('I/O Speed', 'ioSpeed', deck.ioSpeed ?? 0, 'Upload/download rate in Mp per Combat Turn.')}
         ${_stat('Response', 'responseIncrease', resp, `Response Increase — each point adds +2 to Reaction and +1d6 to initiative. Max 3; max = MPCP÷4 (${respMax}).`)}
       </div>
+      <h3 class="section-hdr">Interface</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:4px">
+        ${_tick('pureDNI', 'Pure DNI', 'Intelligence as Matrix Reaction; on hot ASIST also +2 and +1D6 (Matrix p.18). Switching takes a Simple Action and counts from the next Combat Turn.')}
+        ${_tick('realityFilter', 'Reality filter on', '+2 Matrix Reaction and +1D6, effective MPCP 1 lower (Matrix pp.19-20). Switching takes a Complex Action and counts from the next Combat Turn.')}
+        ${_tick('filterBorrowed', 'Filter is someone else\'s', 'A filter made for another user: no bonus and +2 to target numbers (Matrix p.20).')}
+        ${_tick('trodes', 'Trodes', 'Instead of a datajack: Matrix Reaction halved (minimum 1) and at most 2D6 (Matrix p.18). Fitting them takes 3 Combat Turns.')}
+      </div>
+      ${asist.realityFilter ? `<div style="font-size:11px;color:var(--sr-amber);margin-bottom:6px">Reality filter: effective MPCP ${asistMpcp} (persona programs and Hacking Pool).</div>` : ''}
+
       <h3 class="section-hdr">Persona Programs${personaWarn}</h3>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px">
         ${_persona('Bod', 'bod', deck.bod ?? 0)}
@@ -2730,7 +2748,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         ${_persona('Sensor', 'sensor', deck.sensor ?? 0)}
       </div>
       <div style="font-size:11px;color:var(--sr-muted);margin-bottom:8px">
-        Persona total: <strong>${personaTotal}</strong> / ${personaMax} (MPCP×3) — no single program may exceed MPCP (${mccp}).
+        Persona total: <strong>${personaTotal}</strong> / ${personaMax} (MPCP×3) — no single program may exceed MPCP (${asistMpcp}).
       </div>
 
       <h3 class="section-hdr">Utilities (Active)</h3>
@@ -2749,14 +2767,14 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           <span class="derived-label">Detect. Factor</span>
           <span class="derived-value">${detectFactor}</span>
         </div>
-        <div class="derived-block" title="Matrix Initiative = (Reaction + Response×2) + (1 + Response)d6. Wired reflexes and other physical enhancements do not apply.">
+        <div class="derived-block" title="VR-Hot Matrix Initiative: ${asistInit.lines.join('; ')}. Wired reflexes and other physical enhancements do not apply.">
           <span class="derived-label">Matrix Init.</span>
           <span class="derived-value">${matrixReaction} + ${initDice}d6</span>
         </div>
       </div>
       ${sys.derived?.hackingPoolBlocked ? `<div style="font-size:11px;color:var(--sr-amber);margin-bottom:8px">${sys.derived.hackingPoolBlocked}</div>` : ''}
-      ${resp > 0 ? `<div style="font-size:11px;color:var(--sr-muted);margin-bottom:8px">
-        Response Increase ${resp}: Reaction ${reaction} + ${resp * 2} = ${matrixReaction}; ${initDice}d6 initiative dice${respWarn}
+      ${asistInit.lines.length > 1 ? `<div style="font-size:11px;color:var(--sr-muted);margin-bottom:8px">
+        ${asistInit.lines.join('<br>')}<br>VR-Hot: ${matrixReaction} + ${initDice}d6${respWarn}
       </div>` : ''}
 
       <h3 class="section-hdr">Current Run</h3>
@@ -5593,6 +5611,13 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
 
   static async _onRollHackingAction(_ev, _target) {
     await this.actor.rollHackingAction();
+  }
+
+  /** A tick on the Orthodox interface row: flips what is shown (which may be a pre-tick from an item) and saves it. */
+  static async _onToggleAsist(_ev, target) {
+    const key = target.dataset.key;
+    if (!this.isEditable || !key) return;
+    await this.actor.update({ [`system.orthodoxDeck.${key}`]: !OrthodoxAsist.flagsOf(this.actor)[key] });
   }
 
   static async _onRollDumpshock(_ev, _target) {

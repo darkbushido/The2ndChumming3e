@@ -449,6 +449,11 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
         ioSpeed:         new NumberField({ integer: true, initial: 0, min: 0 }),
         responseIncrease: new NumberField({ integer: true, initial: 0, min: 0 }),
         sleazeRating:    new NumberField({ integer: true, initial: 0, min: 0 }),
+        // The interface ticks (Matrix pp.18-21, data/orthodox-asist.mjs). null = follow what the actor owns.
+        pureDNI:         new BooleanField({ initial: false }),
+        realityFilter:   new BooleanField({ required: false, nullable: true, initial: null }),
+        filterBorrowed:  new BooleanField({ initial: false }),
+        trodes:          new BooleanField({ required: false, nullable: true, initial: null }),
       }),
       orthodoxRunState: new SchemaField({
         securityTally:   new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -574,6 +579,11 @@ export class NpcData extends foundry.abstract.TypeDataModel {
         ioSpeed:         new NumberField({ integer: true, initial: 0, min: 0 }),
         responseIncrease: new NumberField({ integer: true, initial: 0, min: 0 }),
         sleazeRating:    new NumberField({ integer: true, initial: 0, min: 0 }),
+        // The interface ticks (Matrix pp.18-21, data/orthodox-asist.mjs). null = follow what the actor owns.
+        pureDNI:         new BooleanField({ initial: false }),
+        realityFilter:   new BooleanField({ required: false, nullable: true, initial: null }),
+        filterBorrowed:  new BooleanField({ initial: false }),
+        trodes:          new BooleanField({ required: false, nullable: true, initial: null }),
       }),
       orthodoxRunState: new SchemaField({
         securityTally:   new NumberField({ integer: true, initial: 0, min: 0 }),

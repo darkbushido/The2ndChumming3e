@@ -66,6 +66,7 @@ import { DumpShock } from '../data/dump-shock.mjs';
 import { SR3EWallBarrier } from '../SR3EWallBarrier.js';
 import { IcDamage } from '../data/ic-damage.mjs';
 import { OrthodoxBlackIC } from '../data/orthodox-black-ic.mjs';
+import { OrthodoxAsist } from '../data/orthodox-asist.mjs';
 import { OrthodoxIC } from '../data/orthodox-ic.mjs';   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
 import { TokenNudge } from '../data/token-nudge.mjs';   // TODO 313 — the cornered +2 (SR3 p.124)
 
@@ -2901,7 +2902,11 @@ _prepareCharacter(sys, attr) {
   // Defragged INT + ⌊MPCP ÷ 3⌋ (MDF p.11). The equipped deck's MPCP feeds it; an Orthodox decker with no
   // deck item falls back to the deck stats kept on the actor (`system.orthodoxDeck.mccp`).
   const matrixRuleset = (() => { try { return game.settings.get('The2ndChumming3e', 'matrixRuleset'); } catch { return 'defragged'; } })();
-  const hackingPoolBase = HackingPool.figure(matrixRuleset, attr.intelligence?.value ?? 0, mpcp, sys.orthodoxDeck?.mccp, sys.matrixUserMode);
+  // A running reality filter takes 1 off the effective MPCP (Matrix p.20), Orthodox only.
+  const filterOn = matrixRuleset === 'orthodox' && OrthodoxAsist.inVR(sys.matrixUserMode) && OrthodoxAsist.flags(sys, Array.from(this.items ?? [], i => i.name)).realityFilter;
+  const poolMpcp = OrthodoxAsist.effectiveMpcp(mpcp, filterOn);
+  const poolMccp = OrthodoxAsist.effectiveMpcp(sys.orthodoxDeck?.mccp, filterOn);
+  const hackingPoolBase = HackingPool.figure(matrixRuleset, attr.intelligence?.value ?? 0, poolMpcp, poolMccp, sys.matrixUserMode);
 
   const astralPoolBase = magicBase > 0
     ? Math.max(0, Math.floor(
@@ -3028,7 +3033,7 @@ _prepareCharacter(sys, attr) {
     hackingPoolBase,
     hackingPoolBlocked:   HackingPool.blockedBy(matrixRuleset, sys.matrixUserMode),
     hackingPoolNote:      hackingPoolBase !== null
-      ? HackingPool.explain(matrixRuleset, attr.intelligence?.value ?? 0, HackingPool.mpcpFor(matrixRuleset, mpcp, sys.orthodoxDeck?.mccp)) : '',
+      ? HackingPool.explain(matrixRuleset, attr.intelligence?.value ?? 0, HackingPool.mpcpFor(matrixRuleset, poolMpcp, poolMccp)) : '',
     hackingPool:         hackingPoolBase !== null ? Math.max(0, hackingPoolBase) : null,
     availableHackingPool: hackingPoolBase !== null ? Math.max(0, hackingPoolBase - (sys.hackingPoolSpent ?? 0)) : null,
     vcrRating,
@@ -13461,10 +13466,13 @@ _prepareCharacter(sys, attr) {
       // Wired reflexes excluded while jacked in.
       const wm           = this.system.woundMod ?? 0;
       const reactionBase = this.system.attributes?.reaction?.base ?? 0;
-      const resp         = this.system.orthodoxDeck?.responseIncrease ?? 0;
-      base = reactionBase + wm + (resp * 2);
-      dice = 1 + resp;
-      modeNote = `<div class="sr-roll-meta" style="color:var(--sr-accent)">💻 Orthodox Matrix Init — REA base ${reactionBase}${resp ? ` + Response ${resp}×2` : ''}</div>`;
+      // Pure DNI, reality filter and trodes are ticks on the Matrix tab (Matrix pp.18-21).
+      const asist = OrthodoxAsist.initiative({ reaction: reactionBase, intelligence: this.system.attributes?.intelligence?.value ?? 0,
+        response: this.system.orthodoxDeck?.responseIncrease ?? 0, flags: OrthodoxAsist.flagsOf(this) });
+      base = asist.reaction + wm;
+      dice = asist.dice;
+      modeNote = `<div class="sr-roll-meta" style="color:var(--sr-accent)">💻 Orthodox Matrix Init</div>`
+        + asist.lines.map(l => `<div class="sr-roll-meta" style="font-size:11px">${l}</div>`).join('');
     } else if (useMatrixHot) {
       // VR-Hot: (base Reaction + woundMod + Response×2) + (1+Response)d6
       // Wired reflexes excluded — use reaction.base, not reaction.value
@@ -15193,6 +15201,7 @@ _prepareCharacter(sys, attr) {
     // SR3 p.211: "When a system goes on passive alert status, increase all Subsystem Ratings by 2" — and
     // nothing takes it away at active alert, which follows passive (0.6.3 rules check; was passive-only).
     const alertMod   = SR3EActor.orthoAlertSubsystemMod(alertLevel);
+    const asistTN    = OrthodoxAsist.matrixTN(OrthodoxAsist.flagsOf(this), sys.matrixUserMode);
 
     const subsOpts = [
       ['access',  'Access',  subs.access  ?? 0],
@@ -15213,6 +15222,7 @@ _prepareCharacter(sys, attr) {
           Hacking Pool: <strong>${hackPool}</strong> &nbsp;|&nbsp;
           Detect. Factor: <strong>${detectFactor}</strong>
           ${SR3EActor.woundTN(this) ? `&nbsp;|&nbsp; <span style="color:var(--sr-amber)">Wound +${SR3EActor.woundTN(this)} TN</span>` : ''}
+          ${asistTN.mod ? `&nbsp;|&nbsp; <span style="color:var(--sr-amber)">${asistTN.note} TN</span>` : ''}
         </p>
         <label>Subsystem:
           <select id="ost-sub" style="width:100%;margin-top:2px">${subsOpts}</select>
@@ -15246,7 +15256,7 @@ _prepareCharacter(sys, attr) {
             efMatrix   = game.sr3e.SR3EEdgesFlaws.matrixFor(this, { subsystem, operation: opName });
             deckerDice = Math.max(1, deckerDice + efMatrix.dice);
             // The decker's own wounds (SR3 p.125 — every test but resisting or avoiding damage).
-            deckerTN   = Math.max(2, subR + alertMod - utilMod + SR3EActor.woundTN(this) + SR3EActor.standingTN(this) + OrthodoxCybercombat.cmPenalty(this.system.orthodoxMatrixCM?.value));
+            deckerTN   = Math.max(2, subR + alertMod - utilMod + SR3EActor.woundTN(this) + SR3EActor.standingTN(this) + OrthodoxCybercombat.cmPenalty(this.system.orthodoxMatrixCM?.value) + asistTN.mod);
           },
         },
         { label: 'Cancel', action: 'cancel' },
@@ -15407,7 +15417,8 @@ _prepareCharacter(sys, attr) {
     // The decker attacks, so their own wounds count (SR3 p.125) and so does their own Condition Monitor (p.226); the target's
     // resistance takes none. Deployed IC is a Legitimate icon on its own host (p.226); another decker is Intruding unless the GM
     // says otherwise. A recorded position or parry bonus (p.225) is pre-filled; all of it is editable.
-    const own      = SR3EActor.woundTN(this) + SR3EActor.standingTN(this) + OrthodoxCybercombat.cmPenalty(sys.orthodoxMatrixCM?.value);
+    const own      = SR3EActor.woundTN(this) + SR3EActor.standingTN(this) + OrthodoxCybercombat.cmPenalty(sys.orthodoxMatrixCM?.value)
+      + OrthodoxAsist.matrixTN(OrthodoxAsist.flagsOf(this), sys.matrixUserMode).mod;
     const tnFor    = (t, status) => OrthodoxCybercombat.targetTN(secCode, status) + own + game.sr3e.SR3EOrthoCyber.attackMods(this, t).tn;
     const powerFor = t => game.sr3e.SR3EOrthoCyber.attackMods(this, t).power;
     const statusOf = t => (t.type === 'ic' ? 'legitimate' : 'intruding');

@@ -12336,5 +12336,26 @@ MUTANTS.push(
     was:    'an astral token crossing a circle or lodge got no warning at all: the window called a function missing from the rules object and the error was swallowed',
     source: { file: 'scripts/SR3EMagicPlaces.js', to: 'AB.warnText(', from: 'AB.warningText(' },
   },
+  {
+    id:     'matrix-filter-not-borrowed',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'matrixTN',
+    was:    'a reality filter made for someone else cost no target number (Matrix p.20)',
+    impl:   () => ({ mod: 0, note: '' }),
+  },
+  {
+    id:     'reality-filter-keeps-full-mpcp',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'effectiveMpcp',
+    was:    'a running reality filter left the MPCP alone, so the Hacking Pool was one deck point too high (Matrix p.20)',
+    impl:   m => m,
+  },
+  {
+    id:     'matrix-init-ignores-the-interface',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'initiative',
+    was:    'VR-Hot Matrix Initiative was Reaction plus Response only: no pure DNI, reality filter or trodes (Matrix pp.18-20)',
+    impl:   ({ reaction = 0, response = 0 } = {}) => ({ reaction: reaction + 2 * response, dice: 1 + response, lines: [] }),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

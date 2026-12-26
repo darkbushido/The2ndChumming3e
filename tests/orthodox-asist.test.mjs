@@ -1,0 +1,56 @@
+/** The Orthodox decker's interface · Matrix pp.18-21 (TODO 441). Pure rules, plus the wiring. */
+import { readFileSync } from 'node:fs';
+import { OrthodoxAsist } from '../scripts/data/orthodox-asist.mjs';
+
+export const name = 'orthodox-asist';
+const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
+
+export async function run(t) {
+  const A = OrthodoxAsist;
+  const init = flags => A.initiative({ reaction: 5, intelligence: 6, response: 1, flags });
+  const nums = r => [r.reaction, r.dice];
+
+  t.eq('nothing ticked: Reaction + 2×Response, 1 + Response dice (as before)', nums(init({})), [7, 2]);
+  t.eq('no Response, nothing ticked: Reaction, 1D6', nums(A.initiative({ reaction: 5 })), [5, 1]);
+  t.eq('pure DNI: Intelligence, +2 and +1D6 on hot ASIST (p.18)', nums(init({ pureDNI: true })), [10, 3]);
+  t.eq('reality filter: +2 and +1D6 (p.20)', nums(init({ realityFilter: true })), [9, 3]);
+  t.eq('everything is cumulative (p.20)', nums(init({ realityFilter: true, pureDNI: true })), [12, 4]);
+  t.eq('a borrowed filter gives nothing', nums(init({ realityFilter: true, filterBorrowed: true })), [7, 2]);
+  t.eq('borrowed with no filter on is nothing', nums(init({ filterBorrowed: true })), [7, 2]);
+  t.eq('trodes: half the Reaction, round down, dice at most 2 (p.18)', nums(init({ trodes: true })), [3, 2]);
+  t.eq('trodes cap the dice of a fast rig', nums(init({ trodes: true, realityFilter: true, pureDNI: true })), [6, 2]);
+  t.eq('trodes never halve below 1', A.initiative({ reaction: 1, flags: { trodes: true } }).reaction, 1);
+  t.eq('…one die stays one die', A.initiative({ reaction: 6, flags: { trodes: true } }).dice, 1);
+  t.ok('every effect is a named line', init({ pureDNI: true, realityFilter: true, trodes: true }).lines.length === 5);
+
+  t.eq('the filter takes 1 off the MPCP', A.effectiveMpcp(6, true), 5);
+  t.eq('…off by default', A.effectiveMpcp(6, false), 6);
+  t.eq('…no deck stays no deck', A.effectiveMpcp(null, true), null);
+
+  const borrowed = { realityFilter: true, filterBorrowed: true };
+  t.eq('borrowed filter: +2 TN in VR', A.matrixTN(borrowed, 'VR-Hot').mod, 2);
+  t.eq('…in cold VR too', A.matrixTN(borrowed, 'VR-Cold').mod, 2);
+  t.eq('…not in Tortoise or AR', [A.matrixTN(borrowed, 'TRM').mod, A.matrixTN(borrowed, 'AR').mod, A.matrixTN(borrowed, '').mod], [0, 0, 0]);
+  t.eq('own filter adds no TN', A.matrixTN({ realityFilter: true }, 'VR-Hot').mod, 0);
+
+  const f = (deck, items) => A.flags({ orthodoxDeck: deck }, items);
+  t.eq('a default decker has nothing on', Object.values(f({ realityFilter: null, trodes: null }, [])), [false, false, false, false]);
+  t.ok('a reality filter item pre-ticks', f({ realityFilter: null }, ['Reality Filter']).realityFilter);
+  t.ok('…and the player can untick it', !f({ realityFilter: false }, ['Reality Filter']).realityFilter);
+  t.ok('trodes pre-tick', f({ trodes: null }, ['Trodes']).trodes);
+  t.ok('a Trode Jack is not the net', !f({ trodes: null }, ['Trode Jack']).trodes);
+  t.ok('a datajack owner is not pre-ticked', !f({ trodes: null }, ['Trodes', 'Datajack']).trodes);
+
+  const actor = read('scripts/documents/SR3EActor.js');
+  const at = actor.indexOf('💻 Orthodox Matrix Init');
+  t.ok('Orthodox VR-Hot initiative uses the interface ticks', /OrthodoxAsist\.initiative\(\{[\s\S]{0,300}flagsOf\(this\)/.test(actor.slice(at - 700, at)));
+  t.ok('…and lists each line', actor.slice(at, at + 200).includes('asist.lines'));
+  t.ok('the Hacking Pool reads the MPCP the filter leaves, Orthodox only', /filterOn = matrixRuleset === 'orthodox'/.test(actor)
+    && /HackingPool\.figure\(matrixRuleset, [^\n]*poolMpcp, poolMccp/.test(actor));
+  t.ok('the System Test adds the borrowed filter', actor.includes('+ asistTN.mod);'));
+  const sheet = read('scripts/sheets/SR3EActorSheet.js');
+  for (const k of ['pureDNI', 'realityFilter', 'filterBorrowed', 'trodes']) t.ok(`the Orthodox Matrix tab ticks ${k}`, sheet.includes(`_tick('${k}'`));
+  t.ok('the tick action is registered', sheet.includes('toggleAsist:        SR3EActorSheet._onToggleAsist'));
+  const models = read('scripts/data/ActorDataModels.js');
+  t.eq('both character and NPC models declare the filter', models.split('realityFilter:').length - 1, 2);
+}
