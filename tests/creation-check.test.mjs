@@ -12,6 +12,7 @@ installGame({ sr3e: { SR3E } });
 const { SR3EActor } = await import('../scripts/documents/SR3EActor.js');
 const { SR3EItem } = await import('../scripts/documents/SR3EItem.js');
 const { AmmoStock } = await import('../scripts/data/ammo-stock.mjs');
+const { NullsheenChargen } = await import('../scripts/data/nullsheen-chargen.mjs');
 const { CreationCheck } = await import('../scripts/data/creation-check.mjs');
 globalThis.game.sr3e = { ...(globalThis.game.sr3e ?? {}), SR3E, SR3EActor, SR3EItem, AmmoStock, CreationCheck };
 globalThis.game.user = { id: 'u1', isGM: true };
@@ -22,7 +23,7 @@ export const name = 'creation-check';
  * Human (E), no magic (D), Attributes B (27), Skills A (50), Resources C (90,000¥). Intelligence 4: 20 Knowledge and 6 Language points. */
 const skill = (n, rating, attribute, type = 'Active', specialization = '') => ({ name: n, rating, attribute, type, specialization });
 const LEGAL = {
-  cgmethod: 'priorities', plevel: 1, race: 'Human', street_name: 'Made Up',
+  cgmethod: 'priorities', plevel: 2, race: 'Human', street_name: 'Made Up',
   priorities: { Race: 'E', Magic: 'D', Attributes: 'B', Skills: 'A', Resources: 'C' },
   magicalChoice: 'None', magical: false, adept: false, magicalTradition: false,
   attributes: { Body: 5, Quickness: 6, Strength: 4, Charisma: 3, Intelligence: 4, Willpower: 5, Magic: 0 },
@@ -164,7 +165,23 @@ export async function run(t) {
   t.ok('Sum to Ten may repeat a letter', sum.lines.some(l => /is on/.test(l.text)) === false);
   const odd = chk({ cgmethod: 'something-new', priorities: { Race: 'A', Magic: 'A', Attributes: 'A', Skills: 'A', Resources: 'A' } });
   t.ok('an unknown system gives no budget error', odd.lines.some(l => l.severity === 'over') === false);
-  t.ok('another power level is not checked', found(chk({ plevel: 2, attributes: { ...LEGAL.attributes, Charisma: 5 } }), 'skip', /power level 2/));
+  t.ok('a lower power level is not checked', found(chk({ plevel: 1, chargenCash: 45000, attributes: { ...LEGAL.attributes, Charisma: 5 } }), 'skip', /power level 1/));
+  t.ok('…unless its allotments are the book\'s', found(chk({ plevel: 1, maxAttributePoints: 27, maxSkillPoints: 50, attributes: { ...LEGAL.attributes, Charisma: 5 } }), 'over', /Attribute Points: 29 spent, 27/));
+  t.ok('power level 2 is the book\'s own table, whatever else the file says', CreationCheck.standardLevel({ plevel: 2, priorities: LEGAL.priorities, maxSkillPoints: 30 }));
+  const award = chk({ karma: 8, log: [{ Type: 'addKarma', Amount: '8' }], attributes: { ...LEGAL.attributes, Charisma: 5 } });
+  t.ok('Karma in hand but unspent is still a starting character', found(award, 'over', /Attribute Points: 29 spent, 27/) && found(award, 'look', /8 Good Karma in hand/));
+
+  // The generator's short implant names become the book's, which is what every rule looks for
+  const rig = NullsheenChargen.augment({ name: 'Vehicle Ctrl Rig [2]', type: 'cyberware', system: { mods: '' } });
+  t.is('Vehicle Ctrl Rig comes in as Vehicle Control Rig', rig.name, 'Vehicle Control Rig [2]');
+  t.ok('…with its level and the file\'s own name kept', rig.system.rating === 2 && rig.system.srcgName === 'Vehicle Ctrl Rig [2]');
+  t.is('a full name is left alone', NullsheenChargen.augment({ name: 'Datajack', type: 'cyberware', system: {} }).system.srcgName, undefined);
+  const old = NullsheenChargen.repairItem({ name: 'Vehicle Ctrl Rig [2]', type: 'cyberware', system: { mods: '' } });
+  t.ok('a character imported before is repaired', old?.name === 'Vehicle Control Rig [2]' && old['system.srcgName'] === 'Vehicle Ctrl Rig [2]');
+  t.is('…once', NullsheenChargen.repairItem({ name: 'Vehicle Ctrl Rig [2]', type: 'cyberware', system: { mods: '', srcgName: 'x' } }), null);
+  const both = NullsheenChargen.repairItem({ name: 'Muscle Replac. [1]', type: 'cyberware', system: { mods: '+1STR' } });
+  t.ok('…with its missing bonus', both?.name === 'Muscle Replacement [1]' && Object.keys(both).some(k => k.startsWith('system.bonus')));
+  t.is('an adept power is never renamed as an implant', NullsheenChargen.augment({ name: 'Body Enhance', type: 'adeptpower', system: {} }).name, 'Body Enhance');
 
   // The card
   const card = CreationCheck.html({ lines: [{ severity: 'over', text: '<img src=x>', page: 'SR3 p.1' }], passed: [] }, '<b>Name</b>');

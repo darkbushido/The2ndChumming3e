@@ -13,6 +13,7 @@
  * Nothing is refused: the sum left is what the sheet gets, and `lines` says how it was reached. p.63's "keep a tenth, plus 3D6 × 100¥" is
  * said to the GM, not applied.
  */
+import { expandCyberwareName } from './cyberware-names.js';
 import { GoodKarma } from './karma-uses.mjs';
 import { ModRatings } from './mod-ratings.mjs';
 import { SpellBookFixes } from './spell-book-fixes.mjs';
@@ -98,13 +99,27 @@ export const NullsheenChargen = {
    * An implant's or adept power's own effect: the export's `Mods` string ("+4RCT,+2INI") as the item's bonus fields, and the level its name
    * carries ("Imp. Reflexes Level 2") in the level field. ⚠ The importer kept only the string, which nothing reads for these — so imported
    * Wired Reflexes, Muscle Replacement or Improved Reflexes gave no Reaction, Strength or Initiative at all (found 2026-12-24).
+   *
+   * ⚠ The generator shortens 177 implant names ("Vehicle Ctrl Rig [2]", "H.Razor, Retract"). Every rule that knows an implant by name looks
+   * for the book's wording, so the name is expanded here as the 0.5.x migration did, with the original kept in `srcgName` (TODO 130).
    */
   augment(doc) {
     const out = { ...doc, system: { ...doc.system, ...parseMods(doc?.system?.mods).bonuses } };
+    if (['cyberware', 'bioware'].includes(doc?.type)) {
+      const full = NullsheenChargen.fullName(doc);
+      if (full) { out.system.srcgName = doc.name; out.name = full; }
+    }
     for (const [path, v] of Object.entries(ModRatings.renameDelta(out) ?? {})) {
       if (path === 'name') out.name = v; else out.system[path.slice('system.'.length)] = v;
     }
     return out;
+  },
+
+  /** The book's name for an implant still carrying the generator's short one, else ''. */
+  fullName(item) {
+    if (!['cyberware', 'bioware'].includes(item?.type) || item.system?.srcgName) return '';
+    const full = expandCyberwareName(item.name);
+    return full === str(item.name) ? '' : full;
   },
 
   /** A spell item from the export, with our category and the packs' corrections (`SpellBookFixes`: Clout is Stun, Ram is Touch …). */
@@ -117,16 +132,18 @@ export const NullsheenChargen = {
 
   /**
    * The same two faults on a character imported BEFORE this (world migration): bonuses filled only when the item has a `mods` string that
-   * gives some and every one of its bonus fields is still 0, and a spell category only where the old import could have put it.
+   * gives some and every one of its bonus fields is still 0, an implant's short name written out, and a spell category only where the old import could have put it.
    */
   repairItem(item) {
     const s = item?.system ?? {};
     if (item?.type === 'spell') { const category = SpellCategories.repair(item.name, s.category); return category ? { 'system.category': category } : null; }
     if (!['cyberware', 'bioware', 'adeptpower'].includes(item?.type)) return null;
+    const full = NullsheenChargen.fullName(item);
+    const named = full ? { name: full, 'system.srcgName': item.name } : null;
     const { bonuses } = parseMods(s.mods);
     const fields = ['bonusBod', 'bonusQui', 'bonusStr', 'bonusCha', 'bonusInt', 'bonusWil', 'bonusRea', 'bonusInitDice', 'bonusReaNotRigDeck'];
-    if (!Object.keys(bonuses).length || fields.some(f => num(s[f]) !== 0)) return null;
-    return Object.fromEntries(Object.entries(bonuses).map(([f, v]) => [`system.${f}`, v]));
+    if (!Object.keys(bonuses).length || fields.some(f => num(s[f]) !== 0)) return named;
+    return { ...named, ...Object.fromEntries(Object.entries(bonuses).map(([f, v]) => [`system.${f}`, v])) };
   },
 
   /** `foci` rows → gear items with their Force, what they are for, and the bond (`flag` = the system's flag scope). */

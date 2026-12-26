@@ -10,7 +10,11 @@
  * a point-based file (SRComp pp.13-14) has no priority budgets, and the GM's Building Point allotment is not in the file. An unknown
  * method or power level skips the budget lines rather than guess.
  *
- * A character already played (Karma earned or spent, an initiation) is past creation: one line, and no budget lines.
+ * A character already played (Karma spent, an initiation) is past creation: one line, and no budget lines. Good Karma still unspent
+ * has bought nothing, so the budgets are checked and one line says so.
+ *
+ * ⚠ The generator's `plevel` 2 is the book's own table; 1 gives less (its Resources D is 10,000¥) and others differ too. A file at
+ * another level is still read by the book when the allotments it carries are the book's.
  */
 import { NullsheenChargen } from './nullsheen-chargen.mjs';
 import { NullsheenEdges } from './nullsheen-edges.mjs';
@@ -66,10 +70,17 @@ export const CreationCheck = {
   played(cj) {
     const why = [];
     if (num(cj?.karmaSpent) > 0) why.push('Karma spent');
-    if (num(cj?.karma) > 0 || list(cj?.log).some(l => l?.Type === 'addKarma' && num(l.Amount) > 0)) why.push('Karma earned');
     if (num(cj?.karmaPool) > 1 || num(cj?.karmaPoolBurned) > 0) why.push('a Karma Pool past the starting point');
     if (num(cj?.initiateGrade) > 0) why.push('an initiation');
     return why.join(', ');
+  },
+
+  /** Are the file's budgets the book's (SR3 p.54)? Power level 2, none given, or allotments that match the table. */
+  standardLevel(cj) {
+    if (!has(cj?.plevel) || num(cj.plevel) === 2) return true;
+    const p = cj?.priorities ?? {};
+    return [['maxAttributePoints', PRIORITY.attributes[p.Attributes]], ['maxSkillPoints', PRIORITY.skills[p.Skills]], ['chargenCash', PRIORITY.resources[p.Resources]]]
+      .every(([key, book]) => has(cj?.[key]) && num(cj[key]) === book);
   },
 
   /** Skill Points for `rating` against its linked Attribute · SR3 p.57. */
@@ -109,10 +120,12 @@ export const CreationCheck = {
       line('look', `This character is past creation (${out.played}): the creation budgets and limits are not checked.`);
     } else {
       const plevel = num(cj?.plevel);
-      c.tables = (out.method === 'priority' || out.method === 'sumtoten') && !(plevel > 1 || plevel < 0);
+      c.tables = (out.method === 'priority' || out.method === 'sumtoten') && CreationCheck.standardLevel(cj);
       if (out.method === 'unknown') line('skip', `not checked: priorities and budgets — the file's creation method "${str(cj?.cgmethod) || 'none'}" is not one this check knows`, 'SR3 p.54');
       else if (out.method === 'points') line('skip', "not checked: Attribute and Active Skill Point budgets — a point-based character buys them with the GM's Building Points, and the allotment is not in the file", 'SRComp pp.13-14');
       else if (!c.tables) line('skip', `not checked: priority budgets — the file uses power level ${plevel}, not the book's standard table`, 'SR3 p.54');
+      const karma = num(cj?.karma);
+      if (karma > 0) line('look', `${karma} Good Karma in hand and none spent: read as a starting character. Nuyen earned in play would show as money left`);
       if (c.tables) CreationCheck._priorities(c);
       CreationCheck._attributes(c);
       CreationCheck._skills(c);

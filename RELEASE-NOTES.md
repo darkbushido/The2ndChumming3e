@@ -100,6 +100,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Imported implants get their full names.** The generator writes "Vehicle Ctrl Rig [2]"; it now comes in as Vehicle Control Rig [2], so the rules that look for it find it. Characters already imported are renamed by the world update.
 - **The Nullsheen import checks the character against the creation rules** (SR3 pp.54-63, MitS p.22, SRComp p.16). A card in chat, seen by the importer and the GM, lists what is over a limit or worth a look — priorities, points, specializations, Power and Spell Points, money, Edges and Flaws, tradition, language, guns without the skill and ammunition that fits nothing. Nothing is blocked and no number is changed. It is skipped for the budgets of a character already played.
 - **Matrix tests roll Computer, not Computer B/R**, whichever comes first on the sheet.
 - **Orthodox Matrix: worms** (Matrix pp.92-94). 🪱 Worms on the Matrix tab: plant one in a program or a host subsystem, check for them, remove them. The GM tries a worm on a deck and runs what it does (crashworm and the Glitch Table, dataworm, deathworm, spawnworm, ringworm, tapeworm); their cards are whispered, and nothing is recorded or changed until clicked. Writing worms is not built.

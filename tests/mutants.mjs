@@ -12777,5 +12777,20 @@ MUTANTS.push(
     was: 'a clip of another size counted as fitting a gun the character owns (SR3 p.281)',
     impl: (ammo, guns) => guns.length > 0,
   },
+  {
+    id: 'creation-standard-level-is-one', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: 'standardLevel',
+    was: 'the generator\'s power level 2, its book table, was taken for a house table, so every real export skipped its budgets',
+    impl: cj => !(Number(cj?.plevel) > 1),
+  },
+  {
+    id: 'creation-karma-in-hand-is-played', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: 'played',
+    was: 'Good Karma never spent marked a starting character as past creation, so no budget was checked',
+    impl: cj => (Number(cj?.karma) > 0 || Number(cj?.karmaSpent) > 0 ? 'Karma earned' : ''),
+  },
+  {
+    id: 'import-short-implant-names', suite: 'creation-check', module: '../scripts/data/nullsheen-chargen.mjs', klass: 'NullsheenChargen', method: 'augment',
+    was: 'an imported "Vehicle Ctrl Rig [2]" kept the generator\'s short name, so no rule knew it for a control rig',
+    impl: doc => ({ ...doc, system: { ...doc.system } }),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
