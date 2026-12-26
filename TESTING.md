@@ -5627,3 +5627,12 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* Someone attacks that spirit in melee: its corner defends with the same Reaction dice and Damage Code.
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* An air elemental's sheet says the book gives it powers only; attacking anyway warns and goes on.
 - [ ] After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
+
+## 243. 📇 Little Black Book contacts against the printed pages (bug fixes, 2026-12-25; JS, compendium pack and the 0.10.0 world migration; **reload all clients**, the pack needs `npm run packs:install` with Foundry closed; a world holding old copies of the Freedom Fighter, the Triad Member and the Street Vendor)
+
+- [ ] A Freedom Fighter dragged from the compendium shows Quickness 5 and Strength 7 (LBB p.46); a Mercenary shows Body 7, Quickness 6, Strength 7 (p.40).
+- [ ] Give the Street Vendor a heavy pistol and fire it: it rolls Pistols 2, with no defaulting window (p.52). The same for the Triad Member's staff (Pole Arms).
+- [ ] The Triad Member's sheet shows Quickness 7, Reaction 9 and 3D6 Initiative, and Killing Hands is offered at Moderate (p.54).
+- [ ] The Ghoul shows Essence 5 and no Karma Pool (p.52); the Firefighter's coat can be worn and gives 4/2 (p.66).
+- [ ] After the update, the same contacts already in a world (sidebar and unlinked tokens) read the same, the Triad Member has no "Mystic Armor" skill, and a skill the GM had raised is left as it was.
+- [ ] A second reload changes nothing (no new "0.10.0" lines in the console).

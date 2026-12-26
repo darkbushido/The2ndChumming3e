@@ -250,7 +250,6 @@
       "prependAdjective": false
     },
     "items": [
-      "O0TAp6afndTxJSCs",
       "0euk4QqJIrbKsimg",
       "3BImDnSDqiabAUgx",
       "F4dUcCfwa0XjmDIC",
@@ -269,7 +268,8 @@
       "ac57a96ce1ec4874",
       "ff16ba15d2e2bb8f",
       "f5d8db33703e8655",
-      "2eedeee3ad425185"
+      "2eedeee3ad425185",
+      "91202a48afcf99e2"
     ],
     "effects": [],
     "folder": "4a28a67b368b6226",
@@ -370,12 +370,12 @@
     },
     "!actors.items!5l10yIunpBTTxUrk.1ebf98f3fee4c13f": {
       "_id": "1ebf98f3fee4c13f",
-      "name": "Polearms/Staffs",
+      "name": "Pole Arms",
       "type": "skill",
       "system": {
-        "skillName": "Polearms/Staffs",
+        "skillName": "Pole Arms",
         "rating": 4,
-        "linkedAttribute": "quickness",
+        "linkedAttribute": "strength",
         "category": "Combat skills",
         "skillType": "active",
         "specialisation": "",
@@ -550,6 +550,42 @@
         "lastModifiedBy": null
       }
     },
+    "!actors.items!5l10yIunpBTTxUrk.91202a48afcf99e2": {
+      "name": "Fire-resistant Coat (6 Points Fire Resistance)",
+      "type": "armor",
+      "system": {
+        "ballistic": 4,
+        "impact": 2,
+        "concealability": "",
+        "cost": 0,
+        "weight": 0,
+        "availability": "",
+        "streetIndex": "",
+        "bookPage": "",
+        "notes": ""
+      },
+      "_id": "91202a48afcf99e2",
+      "img": "systems/The2ndChumming3e/styles/icons/armor-coat.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": "0.4.5",
+        "createdTime": 1784690543499,
+        "modifiedTime": 1784690543499,
+        "lastModifiedBy": "ge55aFMax5sNd2Ho",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
     "!actors.items!5l10yIunpBTTxUrk.94b4c834931f3f3e": {
       "_id": "94b4c834931f3f3e",
       "name": "Disco",
@@ -663,38 +699,6 @@
         "rating": null
       },
       "_id": "IN6oDejYV6w1LLxO",
-      "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0,
-        "ge55aFMax5sNd2Ho": 3
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.364",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": "0.4.5",
-        "createdTime": 1784690543728,
-        "modifiedTime": 1784690543728,
-        "lastModifiedBy": "ge55aFMax5sNd2Ho",
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "exportSource": null
-      }
-    },
-    "!actors.items!5l10yIunpBTTxUrk.O0TAp6afndTxJSCs": {
-      "name": "Fire-resistant Coat (6 Points Fire Resistance)",
-      "type": "gear",
-      "system": {
-        "quantity": 1,
-        "cost": 0,
-        "weight": 0,
-        "description": "",
-        "rating": null
-      },
-      "_id": "O0TAp6afndTxJSCs",
       "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
       "effects": [],
       "folder": null,

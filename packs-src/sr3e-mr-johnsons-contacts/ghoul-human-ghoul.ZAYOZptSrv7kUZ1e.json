@@ -8,8 +8,8 @@
       "nuyen": 0,
       "karma": 0,
       "totalKarma": 0,
-      "karmaPool": 1,
-      "notes": "<p>Mr. Johnson's Little Black Book, p.52. PR 2. Karma Pool 1.</p>",
+      "karmaPool": 0,
+      "notes": "<p>Mr. Johnson's Little Black Book, p.52. PR 2.</p>",
       "attributes": {
         "body": {
           "base": 4,
@@ -49,8 +49,9 @@
         },
         "essence": {
           "base": 6,
-          "value": 1,
-          "force": 0
+          "value": 5,
+          "force": 0,
+          "lost": 1
         },
         "magic": {
           "base": 0,

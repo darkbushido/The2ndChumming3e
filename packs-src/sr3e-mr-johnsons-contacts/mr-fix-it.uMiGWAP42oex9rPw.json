@@ -787,12 +787,12 @@
     },
     "!actors.items!uMiGWAP42oex9rPw.7fd661b5545aaf8f": {
       "_id": "7fd661b5545aaf8f",
-      "name": "Throwing",
+      "name": "Throwing Weapons",
       "type": "skill",
       "system": {
-        "skillName": "Throwing",
+        "skillName": "Throwing Weapons",
         "rating": 5,
-        "linkedAttribute": "quickness",
+        "linkedAttribute": "strength",
         "category": "Combat skills",
         "skillType": "active",
         "specialisation": "",

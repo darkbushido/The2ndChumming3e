@@ -272,9 +272,7 @@
       "590c310a271d64de",
       "fd51f7ad6636360f",
       "a696320253032b90",
-      "fe60ef4e7ca34af2",
-      "9c8a0905bf146bc3",
-      "1d538707463461a5"
+      "fe60ef4e7ca34af2"
     ],
     "effects": [],
     "folder": "57ff5b318a23b144",
@@ -301,41 +299,6 @@
     "sort": 0
   },
   "embedded": {
-    "!actors.items!TljlYTW1J7Yzv8yO.1d538707463461a5": {
-      "_id": "1d538707463461a5",
-      "name": "Mystic Armor",
-      "type": "skill",
-      "system": {
-        "skillName": "Mystic Armor",
-        "rating": 3,
-        "linkedAttribute": "intelligence",
-        "category": "Street knowledge",
-        "skillType": "knowledge",
-        "specialisation": "",
-        "specialisations": [],
-        "force": 0,
-        "description": ""
-      },
-      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0,
-        "ge55aFMax5sNd2Ho": 3
-      },
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "coreVersion": "14",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": null,
-        "createdTime": 1788319811749,
-        "modifiedTime": 1788319811749,
-        "lastModifiedBy": null
-      }
-    },
     "!actors.items!TljlYTW1J7Yzv8yO.25cd28992aee0999": {
       "_id": "25cd28992aee0999",
       "name": "Edged Weapons",
@@ -508,41 +471,6 @@
         "exportSource": null
       }
     },
-    "!actors.items!TljlYTW1J7Yzv8yO.9c8a0905bf146bc3": {
-      "_id": "9c8a0905bf146bc3",
-      "name": "Improved Reflexes",
-      "type": "skill",
-      "system": {
-        "skillName": "Improved Reflexes",
-        "rating": 2,
-        "linkedAttribute": "intelligence",
-        "category": "Street knowledge",
-        "skillType": "knowledge",
-        "specialisation": "",
-        "specialisations": [],
-        "force": 0,
-        "description": ""
-      },
-      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
-      "effects": [],
-      "folder": null,
-      "sort": 0,
-      "ownership": {
-        "default": 0,
-        "ge55aFMax5sNd2Ho": 3
-      },
-      "flags": {},
-      "_stats": {
-        "compendiumSource": null,
-        "duplicateSource": null,
-        "coreVersion": "14",
-        "systemId": "The2ndChumming3e",
-        "systemVersion": null,
-        "createdTime": 1788319811748,
-        "modifiedTime": 1788319811748,
-        "lastModifiedBy": null
-      }
-    },
     "!actors.items!TljlYTW1J7Yzv8yO.Ed3cRVt30q6u1yJ8": {
       "name": "Form-fit Armor (Full Suit)",
       "type": "armor",
@@ -616,8 +544,8 @@
       "type": "adeptpower",
       "system": {
         "powerCost": 0,
-        "hasLevels": true,
-        "level": 1,
+        "hasLevels": false,
+        "level": 2,
         "improvedSkillName": "",
         "bookPage": "",
         "description": "",
@@ -628,8 +556,9 @@
         "bonusInt": 0,
         "bonusWil": 0,
         "bonusMag": 0,
-        "bonusRea": 0,
-        "bonusInitDice": 0
+        "bonusRea": 4,
+        "bonusInitDice": 2,
+        "mods": "+4RCT,+2INI"
       },
       "_id": "TzDeAnRCc3HqNTQ2",
       "img": "systems/The2ndChumming3e/styles/textures/adept-default.webp",
@@ -762,12 +691,12 @@
     },
     "!actors.items!TljlYTW1J7Yzv8yO.a7674df52acddaed": {
       "_id": "a7674df52acddaed",
-      "name": "Throwing",
+      "name": "Throwing Weapons",
       "type": "skill",
       "system": {
-        "skillName": "Throwing",
+        "skillName": "Throwing Weapons",
         "rating": 4,
-        "linkedAttribute": "quickness",
+        "linkedAttribute": "strength",
         "category": "Combat skills",
         "skillType": "active",
         "specialisation": "",
@@ -906,7 +835,7 @@
       }
     },
     "!actors.items!TljlYTW1J7Yzv8yO.eZaryHCLhSTXZf5M": {
-      "name": "Killing Hands",
+      "name": "Killing Hands STR(Medium)",
       "type": "adeptpower",
       "system": {
         "powerCost": 0,
@@ -949,12 +878,12 @@
     },
     "!actors.items!TljlYTW1J7Yzv8yO.f7344e24f04ce6a6": {
       "_id": "f7344e24f04ce6a6",
-      "name": "Polearms/Staffs",
+      "name": "Pole Arms",
       "type": "skill",
       "system": {
-        "skillName": "Polearms/Staffs",
+        "skillName": "Pole Arms",
         "rating": 5,
-        "linkedAttribute": "quickness",
+        "linkedAttribute": "strength",
         "category": "Combat skills",
         "skillType": "active",
         "specialisation": "",
@@ -1089,11 +1018,11 @@
     },
     "!actors.items!TljlYTW1J7Yzv8yO.fe60ef4e7ca34af2": {
       "_id": "fe60ef4e7ca34af2",
-      "name": "Triad Signs 4 Adept Powers: Great Leap",
+      "name": "Triad Signs",
       "type": "skill",
       "system": {
-        "skillName": "Triad Signs 4 Adept Powers: Great Leap",
-        "rating": 2,
+        "skillName": "Triad Signs",
+        "rating": 4,
         "linkedAttribute": "intelligence",
         "category": "Street knowledge",
         "skillType": "knowledge",
@@ -1127,20 +1056,21 @@
       "type": "adeptpower",
       "system": {
         "powerCost": 0,
-        "hasLevels": false,
+        "hasLevels": true,
         "level": 1,
         "improvedSkillName": "",
         "bookPage": "",
         "description": "",
         "bonusBod": 0,
-        "bonusQui": 0,
+        "bonusQui": 1,
         "bonusStr": 0,
         "bonusCha": 0,
         "bonusInt": 0,
         "bonusWil": 0,
         "bonusMag": 0,
         "bonusRea": 0,
-        "bonusInitDice": 0
+        "bonusInitDice": 0,
+        "mods": "+1QCK"
       },
       "_id": "p0yAFTCYk5wxbhO9",
       "img": "systems/The2ndChumming3e/styles/textures/adept-default.webp",

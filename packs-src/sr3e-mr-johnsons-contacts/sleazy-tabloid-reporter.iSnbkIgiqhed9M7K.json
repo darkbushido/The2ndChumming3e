@@ -278,7 +278,8 @@
       "205e315608d439f8",
       "f6664e4a60ec4e5c",
       "081bf184b27e2de2",
-      "0d1bbed8292fec06"
+      "0d1bbed8292fec06",
+      "91ac3ec546075b87"
     ],
     "effects": [],
     "folder": "f9e325c54986605b",
@@ -723,6 +724,38 @@
         "lastModifiedBy": null
       }
     },
+    "!actors.items!iSnbkIgiqhed9M7K.91ac3ec546075b87": {
+      "name": "Micro-camcorder [Rating 4]",
+      "type": "gear",
+      "system": {
+        "quantity": 1,
+        "cost": 0,
+        "weight": 0,
+        "description": "",
+        "rating": 4
+      },
+      "_id": "91ac3ec546075b87",
+      "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": "0.4.5",
+        "createdTime": 1784690542953,
+        "modifiedTime": 1789435951595,
+        "lastModifiedBy": "ge55aFMax5sNd2Ho",
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
     "!actors.items!iSnbkIgiqhed9M7K.9GlW3bUEkTcRlvp9": {
       "name": "Tiffani Needler",
       "type": "firearm",
@@ -842,14 +875,14 @@
       }
     },
     "!actors.items!iSnbkIgiqhed9M7K.JxoK9IaQZpikIJzj": {
-      "name": "Tracking Signal and Locator",
+      "name": "Tracking Signal and Locator [Rating 4]",
       "type": "gear",
       "system": {
-        "quantity": 4,
+        "quantity": 1,
         "cost": 0,
         "weight": 0,
         "description": "",
-        "rating": null
+        "rating": 4
       },
       "_id": "JxoK9IaQZpikIJzj",
       "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
@@ -938,14 +971,14 @@
       }
     },
     "!actors.items!iSnbkIgiqhed9M7K.Qoa4XTHMMjaleyVa": {
-      "name": "Dataline Tap",
+      "name": "Dataline Tap [Rating 5]",
       "type": "gear",
       "system": {
-        "quantity": 5,
+        "quantity": 1,
         "cost": 0,
         "weight": 0,
         "description": "",
-        "rating": null
+        "rating": 5
       },
       "_id": "Qoa4XTHMMjaleyVa",
       "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",
@@ -1125,14 +1158,14 @@
       }
     },
     "!actors.items!iSnbkIgiqhed9M7K.dUpawquk8G9HyxT8": {
-      "name": "Shotgun Microphone",
+      "name": "Shotgun Microphone [Rating 4]",
       "type": "gear",
       "system": {
-        "quantity": 4,
+        "quantity": 1,
         "cost": 0,
         "weight": 0,
         "description": "",
-        "rating": null
+        "rating": 4
       },
       "_id": "dUpawquk8G9HyxT8",
       "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",

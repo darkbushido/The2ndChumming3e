@@ -407,10 +407,10 @@
     },
     "!actors.items!evde7uJkZD9DBlpe.2f4b91fcd8ce4e6a": {
       "_id": "2f4b91fcd8ce4e6a",
-      "name": "Pistol",
+      "name": "Pistols",
       "type": "skill",
       "system": {
-        "skillName": "Pistol",
+        "skillName": "Pistols",
         "rating": 2,
         "linkedAttribute": "quickness",
         "category": "Combat skills",

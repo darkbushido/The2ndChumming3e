@@ -491,10 +491,10 @@
     },
     "!actors.items!UPEylREjjKD6B7xV.4f6ea8f61c1f338c": {
       "_id": "4f6ea8f61c1f338c",
-      "name": "SMG",
+      "name": "Submachine Guns",
       "type": "skill",
       "system": {
-        "skillName": "SMG",
+        "skillName": "Submachine Guns",
         "rating": 5,
         "linkedAttribute": "quickness",
         "category": "Combat skills",
@@ -823,10 +823,10 @@
     },
     "!actors.items!UPEylREjjKD6B7xV.a69688aada9d1b94": {
       "_id": "a69688aada9d1b94",
-      "name": "Pistol",
+      "name": "Pistols",
       "type": "skill",
       "system": {
-        "skillName": "Pistol",
+        "skillName": "Pistols",
         "rating": 5,
         "linkedAttribute": "quickness",
         "category": "Combat skills",
@@ -893,10 +893,10 @@
     },
     "!actors.items!UPEylREjjKD6B7xV.a8b6260b224efd75": {
       "_id": "a8b6260b224efd75",
-      "name": "Shotgun",
+      "name": "Shotguns",
       "type": "skill",
       "system": {
-        "skillName": "Shotgun",
+        "skillName": "Shotguns",
         "rating": 3,
         "linkedAttribute": "quickness",
         "category": "Combat skills",
