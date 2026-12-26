@@ -6436,7 +6436,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         const prevR = parseInt(tn.dataset.ras) || 0, nextR = parseInt(opt.dataset.ras) || 0;
         if (prevR !== nextR) { tn.value = (parseInt(tn.value) || 0) - prevR + nextR; tn.dataset.ras = nextR; }
         const rn = document.getElementById('sr-ras-note');
-        if (rn) { rn.style.display = nextR ? 'block' : 'none'; rn.textContent = '🧠 RAS override +' + nextR + ' (Matrix p.19, pre-applied)'; }
+        if (rn) { rn.style.display = nextR ? 'block' : 'none'; rn.textContent = '🧠 Jacked in +' + nextR + ' (Matrix p.19, pre-applied)'; }
       })()
     `.replace(/\s+/g, ' ');
 
@@ -6477,7 +6477,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             ${woundPenalty > 0 ? `<div style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px">⚡ Wound TN +${woundPenalty} (pre-applied)</div>` : ''}
             ${sustainTN > 0 ? `<div style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px">🔒 ${game.sr3e.SR3EActor.standingNote(actor)} (pre-applied)</div>` : ''}
             ${AstralPerception.isPerceiving(actor?.system) ? `<div id="sr-perc-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px;display:${percFor(defSkill) ? 'block' : 'none'}">👁 ${AstralPerception.note(actor.system)} (pre-applied)</div>` : ''}
-            <div id="sr-ras-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px;display:${rasFor(defSkill) ? 'block' : 'none'}">🧠 RAS override +${rasFor(defSkill)} (Matrix p.19, pre-applied)</div>
+            <div id="sr-ras-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px;display:${rasFor(defSkill) ? 'block' : 'none'}">🧠 Jacked in +${rasFor(defSkill)} (Matrix p.19, pre-applied)</div>
             ${moveTN.mod ? `<div class="sr-move-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px">🏃 ${moveTN.note} (pre-applied)</div>` : ''}
             ${armorQTN > 0 ? `<div id="sr-armor-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px;display:${qtnFor(defSkill) ? 'block' : 'none'}">🛡 Layered armour TN +${armorQTN} (Quickness-linked skill, SR3 p.285, pre-applied)</div>` : ''}
             <div id="sr-default-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px;display:${defS.rating ? 'none' : 'block'}">↩ No skill — you'll <strong>choose how to default</strong> (specialization / skill / attribute) when you roll.</div>
