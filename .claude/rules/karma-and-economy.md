@@ -439,3 +439,8 @@ packs are **generated from the catalogue** by `tools/build-edges-flaws.mjs` (`sr
   or power's `Mods` into real `bonus*` fields and its name's level into the level field (nothing reads the string for those); `foci`; `spell` (`SpellCategories`, the Manipulation subtypes by
   name). Our own export marks its purse `purseIsNet`. ⚠ `repairItem` is the 0.10.0 migration for characters imported before.
   an unmatched entry is a custom `edgeflaw` with a warning. The Notes line is only the fallback.
+- **Creation check on import** (TODO 437, `scripts/data/creation-check.mjs`, `CreationCheck`): a card whispered to the importer and the GM, lines `over` / `look` / `skip` ("not checked: …") with
+  their page, plus one line of what passed. ⚠ **Warn, never refuse, never change a number.** It reads the export and the importer's parsed items. Priority tables SR3 p.54; skill cost SR3 p.57; Knowledge INT x 5
+  (SR3 p.58), Language INT x 1.5 with overflow into Knowledge (SR3 p.59); Spell Points 25 / 35 (+ bought, max 50) and a magician adept's 6 per Magical Power (MitS p.22); Edges and Flaws SRComp p.16.
+  The file's `cgmethod` picks what applies (priority · Sum to Ten may repeat a letter · point-based has no priority budgets · unknown: budgets not checked). Karma earned or spent = past creation, no budget lines.
+  Specializations are only REPORTED: whether the import should lower the base by 1 is the maintainer's call. ⚠ A new limit goes in the pure module, never in the macro (worlds keep old macro copies).

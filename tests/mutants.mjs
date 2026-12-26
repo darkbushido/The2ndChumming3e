@@ -12746,5 +12746,36 @@ MUTANTS.push(
     source: { file: 'scripts/documents/SR3EItem.js', to: 'force: Foci.resistForce(focusPick.focus)', from: 'force: Foci.currentForce(focusPick.focus)' },
     was: 'the resist button named the first purpose\'s Force while the roll used the highest (SR3 p.176)',
   },
+  // TODO 437 — the import report's creation rules check
+  {
+    id: 'creation-skill-cost-flat', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: 'skillCost',
+    was: 'a skill above its linked Attribute cost one point a rating, not two (SR3 p.57)',
+    impl: rating => Math.max(0, Math.trunc(Number(rating) || 0)),
+  },
+  {
+    id: 'creation-played-is-budgeted', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: 'played',
+    was: 'a character already played was held to the starting budgets',
+    impl: () => '',
+  },
+  {
+    id: 'creation-every-system-is-priority', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: 'method',
+    was: 'a point-based or Sum to Ten character got the priority system\'s errors',
+    impl: () => 'priority',
+  },
+  {
+    id: 'creation-magician-adept-read-as-adept', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: 'magicKind',
+    was: 'a magician adept was read as a plain adept, so Magic below Priority A passed (MitS p.22)',
+    impl: (cj, magicType) => (magicType === 'Full Magician' ? 'full' : magicType === 'Adept' ? 'adept' : magicType ? 'aspected' : 'none'),
+  },
+  {
+    id: 'creation-report-goes-public', suite: 'creation-check',
+    source: { file: 'scripts/macros/import-sr3-character.js', to: 'whisper: [...new Set([game.user.id,', from: 'flavor: [...new Set([game.user.id,' },
+    was: 'the creation check card named a character\'s faults to the whole table',
+  },
+  {
+    id: 'creation-clip-fits-any-gun', suite: 'creation-check', module: '../scripts/data/creation-check.mjs', klass: 'CreationCheck', method: '_fitsSome',
+    was: 'a clip of another size counted as fitting a gun the character owns (SR3 p.281)',
+    impl: (ammo, guns) => guns.length > 0,
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
