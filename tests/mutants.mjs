@@ -12839,4 +12839,31 @@ MUTANTS.push(
     needsOriginal: 'levelsOfOriginal',
     impl(item, table) { return /^\+/.test(item?.name ?? '') ? null : this.levelsOfOriginal(item, table); },
   },
+  {
+    id: 'magic-astral-tie-no-damage', suite: 'rules-check-magic',
+    source: { file: 'scripts/documents/SR3EActor.js', to: '= SR3EActor.meleeOutcome(atkSuccesses, defSuccesses);\n\n    const atk', from: '= { winnerIsAtk: atkSuccesses > defSuccesses, net: Math.abs(atkSuccesses - defSuccesses), tie: false };\n\n    const atk' },
+    was: 'an astral tie did no damage: it goes to the attacker (SR3 p.174, p.122)',
+  },
+  {
+    id: 'magic-astral-focus-no-sorcery', suite: 'rules-check-magic', module: '../scripts/data/astral-combat.mjs', klass: 'AstralCombat',
+    method: 'skill', needsOriginal: 'skillOriginal',
+    was: 'a weapon focus wielder could not use Sorcery in place of the armed skill (SR3 p.174)',
+    impl(o = {}) { return this.skillOriginal(o.weapon ? { ...o, sorcery: null } : o); },
+  },
+  {
+    id: 'magic-astral-spirit-defaults', suite: 'rules-check-magic', module: '../scripts/data/astral-combat.mjs', klass: 'AstralCombat',
+    method: 'skill', needsOriginal: 'skillOriginal',
+    was: 'a spirit in astral form was asked to default instead of rolling Force (SR3 p.174)',
+    impl(o = {}) { return this.skillOriginal({ ...o, spiritForce: null }); },
+  },
+  {
+    id: 'magic-astral-default-strength', suite: 'rules-check-magic', module: '../scripts/data/astral-combat.mjs', klass: 'AstralCombat',
+    method: 'strengthAttr', was: 'a projecting character defaulted on Strength, not Charisma (SR3 p.173)',
+    impl() { return 'strength'; },
+  },
+  {
+    id: 'magic-astral-focus-str-and-cha', suite: 'rules-check-magic', module: '../scripts/data/astral-combat.mjs', klass: 'AstralCombat',
+    method: 'focusReader', was: 'an astral weapon focus added Charisma AND Strength (SR3 p.191: Charisma instead)',
+    impl(actor) { return actor; },
+  },
 );

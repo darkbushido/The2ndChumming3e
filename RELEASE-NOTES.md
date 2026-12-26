@@ -100,6 +100,9 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **A tie in astral combat goes to the attacker** at base damage, as in melee (SR3 pp.122, 174), instead of doing nothing.
+- **Astral combat: a weapon focus wielder may roll Sorcery instead of the weapon skill** (SR3 p.174), and a spirit in astral form rolls its Force instead of being asked to default.
+- **An active weapon focus in astral combat uses Charisma instead of Strength** (SR3 p.191): the card added both. A projecting character who has to default now defaults on Charisma (p.173).
 - **Replacement cyber ears no longer count as replacement eyes**: an elf keeps low-light vision, and plain Invisibility still works on the wearer.
 - **A Personalized Smartlink Safety alone is no longer guessed as a smartlink** (M&M p.32).
 - **Improved Razors count as implant blades** (SR3 pp.121-122): matched pair, second weapon and the off-hand skill.

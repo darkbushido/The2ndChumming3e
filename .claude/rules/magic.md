@@ -75,9 +75,13 @@ dual being in astral combat (**Body + Combat Pool**, SR3 p.174). TN is `astralSo
 **Astral attack side** · *SR3 p.174, p.176* — `SR3EActor.astralAttackPool`: only `'astral'` adds the **Astral Combat Pool**;
 every other mode (dual, physical, none) is a dual being and adds the **Combat Pool**; each corner carries its `poolKind`
 and the resolver charges that pool. `SR3EActor.astralDamageCode` is the Astral Damage Codes Table: a spirit **(Force)M**;
-an astral being **(Charisma)M**, armed **Charisma + the active weapon focus's damage**; any other dual being
-**(Strength)M** (effective Strength) or, armed, the weapon's own code. `rollAstralCombat`'s `_getAstralInfo` uses it
-for both corners; the card's damage field stays editable. ⚠ Never default a fighter to Charisma.
+an astral being **(Charisma)M**, armed **the focus's own code with Charisma for Strength** (p.191, `AstralCombat.focusReader`
+- a (STR+3)M sword is (CHA+3)M); any other dual being **(Strength)M** (effective Strength) or, armed, the weapon's own
+code. `rollAstralCombat`'s `_getAstralInfo` uses it for both corners; the card's damage field stays editable. ⚠ Never
+default a dual being to Charisma.
+**Astral skill and result** · *SR3 p.173-174* - `scripts/data/astral-combat.mjs`: armed (weapon focus) or Unarmed Combat,
+**or Sorcery in place of either**; a spirit in astral form rolls **Force**; a projector defaults on **Charisma** (it stands
+in for Strength). Melee rules apply to the result: **a tie goes to the attacker** at base damage (`meleeOutcome`).
 
 **Two astral pools — never confuse them.** The **Astral Combat Pool** (SR3 p.174, `derived.astralPool`, `astralPoolSpent`):
 ⌊(INT+CHA+WIL)/2⌋, every Awakened actor, spent in astral combat. The **Initiate Astral Pool** (MitS p.58,

@@ -66,7 +66,7 @@ export async function run(t) {
   const A = { charisma: { base: 6 }, strength: { value: 5, base: 3 } };
   const dc = o => SR3EActor.astralDamageCode({ attributes: A, ...o });
   t.is('astral unarmed is (Charisma)M', dc({ astralMode: 'astral' }).code, '6M');
-  t.is('astral armed adds the focus damage to Charisma', dc({ astralMode: 'astral', weaponFocus: { power: 3, level: 'S' } }).code, '9S');
+  t.is('astral armed deals the focus code already read with Charisma (p.191)', dc({ astralMode: 'astral', weaponFocus: { power: 9, level: 'S' } }).code, '9S');
   t.is('dual being unarmed is (Strength)M with EFFECTIVE Strength', dc({ astralMode: 'dual' }).code, '5M');
   t.is('no mode is a dual being', dc({ astralMode: '' }).code, '5M');
   t.is('Physical Plane is a dual being', dc({ astralMode: 'physical' }).code, '5M');

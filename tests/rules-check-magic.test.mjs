@@ -1,0 +1,62 @@
+/**
+ * Rules check of the magic chapters against the printed books (SR3 core, Magic in the Shadows).
+ */
+import { installGlobals, installGame } from './helpers/foundry.mjs';
+import { readSource } from './helpers/source.mjs';
+installGlobals();
+const { SR3E } = await import('../scripts/config.js');
+const made = [];
+globalThis.ChatMessage = { create: async d => { made.push(d); return d; }, getSpeaker: () => ({}) };
+const { SR3EActor } = await import('../scripts/documents/SR3EActor.js');
+const { SR3EItem } = await import('../scripts/documents/SR3EItem.js');
+const { AstralCombat } = await import('../scripts/data/astral-combat.mjs');
+const { SkillRules } = await import('../scripts/data/skill-rules.mjs');
+
+export const name = 'rules-check-magic';
+
+export async function run(t) {
+  // SR3 p.174 - astral combat uses the melee rules: the tie goes to the attacker (p.122), base damage.
+  const mk = (id, n) => ({ id, name: n, system: { attributes: { charisma: { base: 5 } } }, items: [] });
+  installGame({ sr3e: { SR3E }, actors: [mk('a', 'Attacker'), mk('d', 'Defender')] });
+  const dice = n => Array.from({ length: 4 }, (_, i) => ({ success: i < n }));
+  made.length = 0;
+  await SR3EActor._postAstralResult({ attackerActorId: 'a', defenderActorId: 'd', atkRawDamage: '5M', defRawDamage: '4M' }, dice(2), dice(2));
+  const card = made[0]?.content ?? '';
+  t.ok('an astral tie goes to the attacker', /goes to the attacker, Attacker/.test(card));
+  t.ok('…at base damage, resisted by the defender', /"actorId":"d"/.test(card) && /"stagedPower":5,"stagedLevel":"M"/.test(card));
+  t.ok('the result card calls the melee outcome', /= SR3EActor\.meleeOutcome\(atkSuccesses, defSuccesses\);/.test(
+    readSource('scripts/documents/SR3EActor.js').split('static async _postAstralResult(')[1].split('static astralSoakTN(')[0]));
+
+  // p.174 - Sorcery in place of the armed skill or Unarmed Combat.
+  const sk = o => AstralCombat.skill(o);
+  const sword = { skillName: 'Edged Weapons', skillDice: 3, isDefault: false };
+  const sorc = { name: 'Sorcery', dice: 6 };
+  t.is('a weapon focus wielder may use Sorcery instead', sk({ weapon: sword, sorcery: sorc }).skillName, 'Sorcery');
+  t.is('…the armed skill when it is better', sk({ weapon: { ...sword, skillDice: 7 }, sorcery: sorc }).skillDice, 7);
+  t.ok('no armed skill but Sorcery is no default', !sk({ weapon: { ...sword, isDefault: true }, sorcery: sorc }).isDefault);
+  t.ok('neither is a default', sk({ weapon: { ...sword, isDefault: true } }).isDefault);
+  // p.174 - a spirit in astral form rolls its Force; materialized it does not.
+  t.is('an astral spirit rolls Force', sk({ spiritForce: 5, astralForm: true, defaultDice: 1 }).skillDice, 5);
+  t.ok('…without defaulting', !sk({ spiritForce: 5, astralForm: true }).isDefault);
+  t.ok('a materialized spirit does not', sk({ spiritForce: 5, astralForm: false }).skillName !== 'Force');
+  // p.173 - Charisma stands in for Strength while projecting.
+  t.is('a projector defaults on Charisma', AstralCombat.strengthAttr('astral'), 'charisma');
+  t.is('a dual being on Strength', AstralCombat.strengthAttr('dual'), 'strength');
+  const combat = readSource('scripts/documents/SR3EActor.js').split('async rollAstralCombat(')[1].split('static async postAstralCard(')[0];
+  t.ok('astral defaulting asks for that Attribute', /linkedAttr: AstralCombat\.strengthAttr\(/.test(combat));
+  t.ok('astral skill choice goes through AstralCombat.skill', /AstralCombat\.skill\(\{/.test(combat) && /sorcery: sorceryChoice,/.test(combat));
+
+  // p.191 - a weapon focus in astral combat reads Charisma where its code says Strength.
+  const actor = { system: { attributes: { charisma: { base: 6 }, strength: { value: 4 } } } };
+  const focus = SR3EItem.parseDamageCode('(STR+3)M', AstralCombat.focusReader(actor, 'astral'));
+  t.is('the astral focus Power is Charisma + 3', focus.power, 9);
+  t.is('…and Charisma is not added twice', SR3EActor.astralDamageCode({ astralMode: 'astral', attributes: actor.system.attributes, weaponFocus: focus }).code, '9M');
+  t.is('a dual being keeps Strength', SR3EItem.parseDamageCode('(STR+3)M', AstralCombat.focusReader(actor, 'dual')).power, 7);
+  t.ok('astral combat reads the focus through focusReader', /AstralCombat\.focusReader\(actor, astralMode\)/.test(combat));
+
+  // p.82 - a specialisation is read from the list (level = bonus over the base).
+  const re = /^astral combat$/i;
+  t.is('the listed level is used', SkillRules.specBonus({ specialisations: [{ name: 'Astral Combat', level: 3 }] }, re), 3);
+  t.is('the old single string is worth 2', SkillRules.specBonus({ specialisation: 'astral combat' }, re), 2);
+  t.is('no such specialisation is 0', SkillRules.specBonus({ specialisations: [{ name: 'Spellcasting', level: 3 }] }, re), 0);
+}
