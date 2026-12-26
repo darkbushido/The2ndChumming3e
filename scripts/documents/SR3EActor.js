@@ -10617,7 +10617,7 @@ _prepareCharacter(sys, attr) {
         ? `🎯 ${targetActor.name} dodges — TN ${DODGE_TN} (4 ${tnParts.join(' ')})`
         : `🎯 ${targetActor.name} dodges`;
 
-    const roll = await SR3EActor.firstDice(targetActor, dodgeDice, DODGE_TN, { label, shift: shiftKey });
+    const roll = await SR3EActor.firstDice(roller, dodgeDice, DODGE_TN, { label, shift: shiftKey });
     if (!roll) return false;
     const { dice, ones, glitch, physical: physicalDice } = roll;
 

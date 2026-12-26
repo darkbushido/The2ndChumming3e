@@ -494,11 +494,9 @@ Hooks.once('init', () => {
   });
   document.addEventListener('click', event => {
     if (!event.isTrusted) return;   // a card that clicks itself is not the player's click
-    RollClicks.note({
-      shift:    event.shiftKey,
-      inDialog: !!event.target?.closest?.('dialog'),
-      control:  event.target?.closest?.('button, [data-action], a') ?? null,
-    });
+    const control = event.target?.closest?.('button, [data-action], a') ?? null;
+    // Shift counts on a control only: a GM Shift-clicks tokens to select several, and the next automatic roll is not theirs to type.
+    RollClicks.note({ shift: event.shiftKey && !!control, inDialog: !!event.target?.closest?.('dialog'), control });
   }, true);
 
   game.settings.register('The2ndChumming3e', 'painEditorHidesWounds', {

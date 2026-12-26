@@ -138,6 +138,7 @@ export async function run(t) {
   const reg   = sr3e.slice(sr3e.indexOf("register('The2ndChumming3e', 'physicalDice'"), sr3e.indexOf("register('The2ndChumming3e', 'painEditorHidesWounds'"));
   t.ok('the setting is per player and off by default', /scope: 'client'/.test(reg) && /default: false/.test(reg));
   t.ok('the click listener ignores a card that clicks itself', /if \(!event\.isTrusted\) return;/.test(reg) && /RollClicks\.note\(/.test(reg));
+  t.ok('Shift-clicking a token on the map is not a swap', /shift: event\.shiftKey && !!control/.test(reg));
   t.ok('a claimed card button can be released', /RollClicks\.claim\(\{ messageId: mid, key, btn/.test(sr3e) && /game\.sr3e\.releaseClaim = _releaseClaim;/.test(sr3e));
   t.ok('…and its step comes off the card', /'sr3e\.card\.unmark'/.test(sr3e) && /CONFIG\.queries\['sr3e\.card\.unmark'\]/.test(read('scripts/SR3EQuery.js')));
   t.is('no new first-wave roll outside the producer (the six: firstDice, rollPool, the 💥 wave, banishment\'s automatic spirit roll, the Karma re-roll, the grenade\'s optional staging dice)',
