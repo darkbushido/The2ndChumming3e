@@ -119,6 +119,7 @@ import { SR3EOpenSteps } from './SR3EOpenSteps.js';
 import { SR3ETarIC } from './SR3ETarIC.js';       // TODO 372 — Orthodox tar IC
 import { SR3EOrthoIC } from './SR3EOrthoIC.js';   // TODO 404 — Orthodox IC that does not fight like killer IC
 import { SR3EOrthoAsist } from './SR3EOrthoAsist.js';   // TODO 441 — the jack-out test
+import { SR3EOrthoWorms } from './SR3EOrthoWorms.js';   // TODO 441 — worms, Matrix pp.92-94
 import { SR3EOrthoCyber } from './SR3EOrthoCyber.js';   // TODO 403/405 — Orthodox maneuvers, Slow, simsense overload, the IC's monitor
 import { SR3EOrthoHost } from './SR3EOrthoHost.js';   // TODO 441 — the host side: shutdown, paydata, random sheaf (Matrix pp.49-50, 112-116)
 import { SR3EHostRun } from './SR3EHostRun.js';   // TODO 120 — the Defragged host run
@@ -212,6 +213,7 @@ Hooks.once('init', () => {
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EOrthoIC = SR3EOrthoIC;   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
   game.sr3e.SR3EOrthoAsist = SR3EOrthoAsist;
+  game.sr3e.SR3EOrthoWorms = SR3EOrthoWorms;
   game.sr3e.SR3EOrthoCyber = SR3EOrthoCyber;   // TODO 403/405 — Orthodox cybercombat extras
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
@@ -4306,6 +4308,15 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     // 💣🧠 TODO 430: the decker resists a data bomb and takes the psychotropic Willpower Test (the decker's own roll); the cerebropathic shot and the
     // conditioning Edge/Flaw offer are the GM's. `deckerActorId` is passed explicitly: it is not one of `_payloadActorId`'s keys.
     ['sr-orthoic-cond-btn',    pl => (pl.test === 'bomb' || pl.test === 'will') ? _isDeciderId(pl.deckerActorId) : game.user.isGM, (_btn, pl) => SR3EOrthoIC.conditioning(pl)],
+    // 🪱 TODO 441, worms (Matrix pp.92-94): the worm's own tests and what goes on a host are the GM's; a change to a decker is that
+    // decker's owner's (or the GM's). `deckerActorId` is passed explicitly: it is not one of `_payloadActorId`'s keys.
+    ['sr-worm-record-btn',       () => game.user.isGM,                  (_btn, pl) => SR3EOrthoWorms.record(pl)],
+    ['sr-worm-infect-btn',       () => game.user.isGM,                  (_btn, pl) => SR3EOrthoWorms.tryDeck(pl)],
+    ['sr-worm-host-btn',         () => game.user.isGM,                  (_btn, pl) => SR3EOrthoWorms.onHost(pl)],
+    ['sr-worm-glitch-btn',       () => game.user.isGM,                  (_btn, pl) => SR3EOrthoWorms.glitch(pl)],
+    ['sr-worm-drain-btn',        () => game.user.isGM,                  (_btn, pl) => SR3EOrthoWorms.drain(pl)],
+    ['sr-worm-glitch-apply-btn', pl => _mineId(pl.deckerActorId),       (_btn, pl) => SR3EOrthoWorms.applyGlitch(pl)],
+    ['sr-worm-clear-btn',        pl => _mineId(pl.deckerActorId),       (_btn, pl) => SR3EOrthoWorms.clear(pl)],
     // ⏻ TODO 441, host shutdown (Matrix p.112): the GM ends each Combat Turn, tells a decker who noticed, and dumps at the end.
     ['sr-shutdown-turn-btn',   () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.advance(pl)],
     ['sr-shutdown-tell-btn',   () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.tell(pl)],

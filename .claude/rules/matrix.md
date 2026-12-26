@@ -88,6 +88,11 @@ a row disagrees with the book; `tests/odm-packs.test.mjs` diffs the packs.
 data haven contact −2 TN and +2D6 Wrong Party (Matrix pp.128-129; Shadowland's −2 is the same bonus, once). The eight statted contacts are generated
 into `sr3e-mr-johnsons-contacts` (folder *Matrix Contacts*) by `node tools/build-matrix-contacts.mjs` from `tools/data/matrix-contacts.mjs`.
 
+### Orthodox worms · Matrix pp.92-94 (TODO 441)
+`data/orthodox-worms.mjs` (the six kinds, infest / infection / removal tests, the Glitch Table of Matrix p.82, the spawnworm's drain) and
+`SR3EOrthoWorms.js` (the 🪱 window). Records are flags `orthoWorms` on the decker and on a host; a deathworm's TN is added by the
+System Test, cybercombat, maneuver and resistance code. A worm's own tests are the GM's and whispered. Not built: writing worms (programming).
+
 ## Matrix rules (Matrix Defragged v2)
 Audited page by page — TODO 119, `audit/matrix-defragged-audit.md`; `tests/matrix-defragged.test.mjs` pins it.
 

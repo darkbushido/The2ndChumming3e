@@ -17,7 +17,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `initiative-and-vehicles.md` 46a78551b1c2
 - `karma-and-economy.md` e8b914e9a089
 - `magic.md` a863f910d9ac
-- `matrix.md` 8ad066947546
+- `matrix.md` f28459620892
 - `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
@@ -126,6 +126,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Two-track Matrix system** — SR3 p.207, MDF p.11 — scripts/data/hacking-pool.mjs, tests/hacking-pool.test.mjs
 - **Orthodox cybercombat · SR3 pp.221-227 (TODO 388)** — SR3 p.221-227, SR3 p.226, SR3 p.222, SR3 p.230, SR3 p.226-227, SR3 p.125, SR3 p.212, SR3 p.224, SR3 p.221-225, SR3 p.221, SR3 p.39, SR3 p.207, SR3 p.304, SR3 p.220-222 — data/orthodox-cybercombat.mjs, data/orthodox-maneuvers.mjs, scripts/SR3EOrthoCyber.js, tests/e2e/orthodox-matrix.spec.mjs, tests/odm-packs.test.mjs
 - **Matrix contacts · Matrix pp.126-129 (TODO 441)** — MAT p.126-129, MAT p.126, MAT p.128-129 — data/matrix-contacts.mjs, tools/data/matrix-contacts.mjs
+- **Orthodox worms · Matrix pp.92-94 (TODO 441)** — MAT p.92-94, MAT p.82 — data/orthodox-worms.mjs, SR3EOrthoWorms.js
 - **Matrix rules (Matrix Defragged v2)** — *(no citation: not audited)* — tests/matrix-defragged.test.mjs
 - **System Rating** — *(no citation: not audited)*
 - **Security Tiers** — *(no citation: not audited)*

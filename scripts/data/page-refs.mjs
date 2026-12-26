@@ -16,12 +16,13 @@
 import { BOOK_ABBREVIATIONS } from './book-page.mjs';
 
 /** The last printed page of each book cited here. */
-export const BOOK_LAST_PAGE = { sr3: 345, mm: 161, mits: 177, r3: 209, 'matrix-defragged': 48 };
+export const BOOK_LAST_PAGE = { sr3: 345, mm: 161, mits: 177, r3: 209, 'matrix-defragged': 48, mat: 174 };
 
 const sr3 = p => ['sr3', p];
 const mm = p => ['mm', p];
 const mits = p => ['mits', p];
 const r3 = p => ['r3', p];
+const mat = p => ['mat', p];
 const mdf = p => ['matrix-defragged', p];
 const rules = (defragged, orthodox) => ({ defragged, orthodox });
 
@@ -134,6 +135,7 @@ export const PAGE_REFS = {
   rollOrthodoxSystemTest:  rules(null, sr3('209-210')),
   rollOrthodoxCybercombat: rules(null, sr3('222-226')),
   rollOrthodoxManeuver:    rules(null, sr3('224-225')),
+  openOrthoWorms:          rules(null, mat('92-94')),
   reloadProgram:           rules(null, sr3('228-230')),
   toggleOrthoMatrixCM:     rules(null, sr3('226-227')),
   addOrthodoxCyberdeck:    rules(null, sr3('206-207')),

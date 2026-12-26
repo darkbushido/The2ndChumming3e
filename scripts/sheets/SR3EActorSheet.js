@@ -37,6 +37,7 @@ import { Initiation } from '../data/initiation.mjs';
 import { GuardSpirits, Serviteur } from '../data/spirit-karma.mjs';   // TODO 219 — Magic in the Shadows' Good Karma uses
 import { OrthodoxMode } from '../data/orthodox-mode.mjs';
 import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';   // TODO 403 — the icon's monitor modifier
+import { OrthodoxWorms, TYPES as WORM_TYPES } from '../data/orthodox-worms.mjs';   // TODO 441
 import { OrthodoxAsist } from '../data/orthodox-asist.mjs';
 import { PainResistance } from '../data/pain-resistance.mjs';
 import { ItemMods } from '../data/item-mods.mjs';
@@ -209,6 +210,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         rollOrthodoxSystemTest:    SR3EActorSheet._onRollOrthodoxSystemTest,
         rollOrthodoxCybercombat:   SR3EActorSheet._onRollOrthodoxCybercombat,
         rollOrthodoxManeuver:      SR3EActorSheet._onRollOrthodoxManeuver,
+        openOrthoWorms:            function () { return game.sr3e.SR3EOrthoWorms.open(this.actor); },   // TODO 441 — Matrix pp.92-94
         reloadProgram:             SR3EActorSheet._onReloadProgram,
         toggleOrthoMatrixCM:       SR3EActorSheet._onToggleOrthoMatrixCM,
         addOrthodoxCyberdeck:      SR3EActorSheet._onAddOrthodoxCyberdeck,
@@ -2827,7 +2829,11 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         <button type="button" class="btn-roll" data-action="rollDumpshock"
                 style="background:var(--sr-surface);border-color:var(--sr-amber);color:var(--sr-amber)"
                 title="Dump shock — crashed off, or jacked out without a clean logoff (SR3 p.227)">⚡ Dumpshock</button>
+        <button type="button" class="btn-roll" data-action="openOrthoWorms"
+                title="Worms: plant, check for and remove them (Matrix pp.92-94)">🪱 Worms</button>
       </div>
+      ${game.user.isGM && OrthodoxWorms.of(actor).length ? `<div style="font-size:11px;color:var(--sr-amber);margin-bottom:8px">Worms on this deck (GM only): ${
+        OrthodoxWorms.of(actor).map(w => `${WORM_TYPES[w.type]?.label ?? w.type} ${w.rating}`).join(', ')}</div>` : ''}
       ${!currentHost ? `<div style="font-size:11px;color:var(--sr-muted);margin-bottom:8px">Log on to a host to enable matrix actions.</div>` : ''}
 
       ${mccp > 0 ? this._orthodoxMatrixCMTrack(sys) : ''}
@@ -2854,6 +2860,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     }, 0);
     const memOver = memAvail > 0 && memUsed > memAvail;
 
+    const wormLost = OrthodoxWorms.lostBy(OrthodoxWorms.of(actor));   // a spawnworm's drain, Matrix p.93
     const rows = programs.length
       ? programs.map(p => {
           const cat  = p.system.category ?? 'utility';
@@ -2863,6 +2870,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
           return `
             <div class="item-row" data-item-id="${p.id}">
               <span class="item-name" style="cursor:pointer" data-action="itemEdit" data-item-id="${p.id}">${p.name}</span>
+              ${wormLost[p.id] ? `<span style="color:var(--sr-red);font-size:10px" title="Drained by a spawnworm (Matrix p.93)">−${wormLost[p.id]} 🪱</span>` : ''}
               ${p.system.tarState ? `<span style="color:var(--sr-red);font-size:10px">⚠ ${p.system.tarState}
                 <button type="button" class="btn-xs" data-action="reloadProgram" data-item-id="${p.id}"
                   title="${p.system.tarState === 'corrupted'

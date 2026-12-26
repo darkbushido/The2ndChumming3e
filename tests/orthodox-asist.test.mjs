@@ -88,7 +88,7 @@ export async function run(t) {
   t.ok('…and lists each line', actor.slice(at, at + 200).includes('asist.lines'));
   t.ok('the Hacking Pool reads the MPCP the filter leaves, Orthodox only', /filterOn = matrixRuleset === 'orthodox'/.test(actor)
     && /HackingPool\.figure\(matrixRuleset, [^\n]*poolMpcp, poolMccp/.test(actor));
-  t.ok('the System Test adds the borrowed filter', actor.includes('+ asistTN.mod);'));
+  t.ok('the System Test adds the borrowed filter', actor.includes('+ asistTN.mod + wormTN);'));
   const sheet = read('scripts/sheets/SR3EActorSheet.js');
   for (const k of ['pureDNI', 'realityFilter', 'filterBorrowed', 'trodes', 'iccm', 'noRas']) t.ok(`the Orthodox Matrix tab ticks ${k}`, sheet.includes(`_tick('${k}'`));
   t.ok('the tick action is registered', sheet.includes('toggleAsist:        SR3EActorSheet._onToggleAsist'));

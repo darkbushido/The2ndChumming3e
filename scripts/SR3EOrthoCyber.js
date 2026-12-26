@@ -12,6 +12,7 @@ import { OrthodoxCybercombat as CC } from './data/orthodox-cybercombat.mjs';
 import { OrthodoxManeuvers as MV, utilityRating } from './data/orthodox-maneuvers.mjs';
 import { OrthodoxAsist } from './data/orthodox-asist.mjs';
 import { HackingPool } from './data/hacking-pool.mjs';
+import { OrthodoxWorms } from './data/orthodox-worms.mjs';   // TODO 441 — a deathworm, Matrix p.93
 
 const SYS = 'The2ndChumming3e';
 const esc = s => foundry.utils.escapeHTML(String(s ?? ''));
@@ -97,7 +98,8 @@ export class SR3EOrthoCyber {
     };
     const moverCap = HackingPool.cap(me.pool, me.evasion);
     // The interface's own TN changes (Matrix p.20), on each decker's side.
-    const asistTN = a => (a.type === 'ic' ? 0 : OrthodoxAsist.matrixTN(OrthodoxAsist.flagsOf(a), a.system.matrixUserMode).mod);
+    const asistTN = a => (a.type === 'ic' ? 0 : OrthodoxAsist.matrixTN(OrthodoxAsist.flagsOf(a), a.system.matrixUserMode).mod
+      + OrthodoxWorms.deathwormTN(OrthodoxWorms.of(a)));
     let chosen = null;
     const wire = (_app, html) => {
       const q = s => html.querySelector(s);

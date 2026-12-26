@@ -5760,3 +5760,16 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] Tick the data haven: the TN drops by 2, a Wrong Party dice box shows 3 (with the Companion closed), and the card has one 👂 button with that many dice, GM only.
 - [ ] A social modifier of +3 raises the TN by 3 in the window and on the card.
 - [ ] Search the Matrix with Shadowland and the data haven both ticked: −2 once, not −4.
+
+### Worms (Matrix pp.92-94, Orthodox world; JS and CSS)
+*A decker with a deck (MPCP 6, Hardening 2, Sensor 4), Computer 6, Attack and Armor utilities, on a host.*
+
+- [ ] The Matrix tab has 🪱 Worms; a Defragged world has none. The player sees only Plant, Check and Remove; the GM sees the three GM entries too.
+- [ ] Plant, a program of rating 4 with a rating 4 worm: Computer dice at TN 6, the note says 4 successes; the card says whether it took.
+- [ ] Plant in a subsystem: the System Test opens with *Infect* and utility 4; on a win the GM is whispered *Record it on the host*. The next System Test on that subsystem whispers the worm's try.
+- [ ] GM, *A worm tries this deck*: dice = rating, TN 6, 3 successes needed; the card is whispered and the player sees no worm name. *Record it* puts it on the tab for the GM only.
+- [ ] Deathworm 4 recorded: System Test, Cybercombat, maneuver and the resistance corner are at +2.
+- [ ] Crashworm on Attack: success offers the Glitch Table; a crash result's click marks the program crashed (↻ Reload).
+- [ ] Spawnworm: Drain picks the highest program; it shows −N 🪱 on the sheet; Next Combat Turn keeps eating it, marks it crashed at 0 and moves on.
+- [ ] Remove, MPCP: TN 6 + rating − Disinfect; the success card's click takes the record off. A player cannot press another decker's buttons.
+

@@ -10605,7 +10605,7 @@ export const MUTANTS = [
   },
   {
     id: 'comp-legwork-fof-tn-dropped', suite: 'companion-contacts',
-    source: { file: 'scripts/SR3ELegwork.js', to: "other: choice.other + (choice.comp?.tnMod ?? 0) });", from: "other: choice.other });" },
+    source: { file: 'scripts/SR3ELegwork.js', to: "other: choice.other + (choice.comp?.tnMod ?? 0) + (choice.matrix?.tnMod ?? 0) });", from: "other: choice.other + (choice.matrix?.tnMod ?? 0) });" },
     was: 'the Legwork roll ignored the Friends-of-a-Friend target number modifier the dialog showed (SRComp p.62)',
   },
   /* ── TODO 429 — the walk/run ruler (SR3 p.108, p.132) ── */
@@ -12707,6 +12707,27 @@ MUTANTS.push(
     module: '../scripts/data/matrix-contacts.mjs', klass: 'MatrixContacts', method: 'plan',
     was:    'Shadowland\'s -2 and the data haven\'s -2 stacked, one bonus printed twice (Matrix p.128, SRComp p.66)',
     impl:   ({ haven = false } = {}) => ({ tnMod: haven ? -2 : 0, parts: [], wrongParty: haven ? { dice: 3, tn: 6 } : null }),
+  },
+  {
+    id:     'worm-hardening-ignored',
+    suite:  'orthodox-worms',
+    module: '../scripts/data/orthodox-worms.mjs', klass: 'OrthodoxWorms', method: 'infection',
+    was:    'one success infected a hardened deck: the successes must exceed the Hardening (Matrix p.92)',
+    impl:   ({ rating = 1, mpcp = 2 } = {}) => ({ dice: rating, tn: mpcp, needed: 1 }),
+  },
+  {
+    id:     'worm-deathworm-full-rating',
+    suite:  'orthodox-worms',
+    module: '../scripts/data/orthodox-worms.mjs', klass: 'OrthodoxWorms', method: 'deathwormTN',
+    was:    'a deathworm added its whole rating to every persona test, not half rounded down (Matrix p.93)',
+    impl:   worms => (worms ?? []).filter(w => w.type === 'deathworm').reduce((n, w) => Math.max(n, w.rating), 0),
+  },
+  {
+    id:     'worm-spawn-jumps-programs',
+    suite:  'orthodox-worms',
+    module: '../scripts/data/orthodox-worms.mjs', klass: 'OrthodoxWorms', method: 'spawnTarget',
+    was:    'a spawnworm moved to whatever was highest each turn instead of eating its program until it crashed (Matrix p.93)',
+    impl:   programs => [...programs].filter(p => !p.crashed).sort((a, b) => b.rating - a.rating)[0] ?? null,
   },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

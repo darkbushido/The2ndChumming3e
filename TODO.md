@@ -130,6 +130,7 @@ surprises (113-116); data searches and Matrix contacts (126-131). First list wha
 **Built so far:** the decker interface: pure DNI, reality filter, trodes, ICCM and the RAS override, Orthodox only
 (`data/orthodox-asist.mjs`, TESTING §249). The rest of this item is still open.
 **Built so far:** Matrix contacts (pp.126-129): the eight statted contacts and the Legwork window's Matrix modifiers (`data/matrix-contacts.mjs`, TESTING §252, not yet seen live).
+**Built so far:** worms (pp.92-94), Orthodox only: plant, infect, check, remove and each kind's effect (`data/orthodox-worms.mjs`, TESTING §252, not yet seen live); writing worms is not built.
 
 ### ✨ Features & UI
 

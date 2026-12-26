@@ -70,6 +70,7 @@ import { DumpShock } from '../data/dump-shock.mjs';
 import { SR3EWallBarrier } from '../SR3EWallBarrier.js';
 import { IcDamage } from '../data/ic-damage.mjs';
 import { OrthodoxBlackIC } from '../data/orthodox-black-ic.mjs';
+import { OrthodoxWorms } from '../data/orthodox-worms.mjs';   // TODO 441
 import { OrthodoxAsist } from '../data/orthodox-asist.mjs';
 import { OrthodoxIC } from '../data/orthodox-ic.mjs';   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
 import { TokenNudge } from '../data/token-nudge.mjs';   // TODO 313 — the cornered +2 (SR3 p.124)
@@ -6230,6 +6231,7 @@ _prepareCharacter(sys, attr) {
     orthoPsycho:       ['SR3EOrthoIC', 'onPsycho'],              // TODO 430 — the Willpower Test against psychotropic IC, Matrix p.108
     orthoBrain:        ['SR3EOrthoIC', 'onBrain'],               // TODO 430 — cerebropathic IC's last shot at the brain, Matrix p.107
     orthoJackOut:      ['SR3EOrthoAsist', 'onJackOut'],           // TODO 441 — the jack-out test under black IC, SR3 p.230
+    orthoWorm:         ['SR3EOrthoWorms', 'rolled'],              // TODO 441 — planting, infection and worm effects, Matrix pp.92-94
     orthoMpcp:         ['SR3EOrthoIC', 'onMpcp'],                // TODO 404 — ripper / blaster / sparky / black IC against the MPCP, SR3 pp.228-230
     hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
     conjUncontrolled:  ['SR3EConjuring', 'uncontrolledRolled'],   // TODO 421 — an uncontrolled elemental's Force (6) Test, SR3 p.186
@@ -15248,7 +15250,7 @@ _prepareCharacter(sys, attr) {
 
   // ── Orthodox System Test ────────────────────────────────────────────────────
 
-  async rollOrthodoxSystemTest() {
+  async rollOrthodoxSystemTest(pre = {}) {
     game.sr3e.SR3EActionLedger?.begin(this);
     const sys  = this.system;
     const run  = sys.orthodoxRunState ?? {};
@@ -15285,6 +15287,7 @@ _prepareCharacter(sys, attr) {
     // nothing takes it away at active alert, which follows passive (0.6.3 rules check; was passive-only).
     const alertMod   = SR3EActor.orthoAlertSubsystemMod(alertLevel);
     const asistTN    = OrthodoxAsist.matrixTN(OrthodoxAsist.flagsOf(this), sys.matrixUserMode);
+    const wormTN     = OrthodoxWorms.deathwormTN(OrthodoxWorms.of(this));   // TODO 441 — Matrix p.93
 
     const subsOpts = [
       ['access',  'Access',  subs.access  ?? 0],
@@ -15292,7 +15295,7 @@ _prepareCharacter(sys, attr) {
       ['index',   'Index',   subs.index   ?? 0],
       ['files',   'Files',   subs.files   ?? 0],
       ['slave',   'Slave',   subs.slave   ?? 0],
-    ].map(([v, l, r]) => `<option value="${v}" data-rating="${r}">${l} (Rating ${r}${alertMod ? ` +${alertMod} alert` : ''})</option>`).join('');
+    ].map(([v, l, r]) => `<option value="${v}" data-rating="${r}"${v === pre.subsystem ? ' selected' : ''}>${l} (Rating ${r}${alertMod ? ` +${alertMod} alert` : ''})</option>`).join('');
 
     let confirmed = false, subsystem = 'access', opName = 'System Test', deckerDice = compRating, deckerTN = 0, utilMod = 0, hpAlloc = 0, efMatrix = { dice: 0, note: '' };
 
@@ -15306,16 +15309,17 @@ _prepareCharacter(sys, attr) {
           Detect. Factor: <strong>${detectFactor}</strong>
           ${SR3EActor.woundTN(this) ? `&nbsp;|&nbsp; <span style="color:var(--sr-amber)">Wound +${SR3EActor.woundTN(this)} TN</span>` : ''}
           ${asistTN.mod ? `&nbsp;|&nbsp; <span style="color:var(--sr-amber)">${asistTN.note} TN</span>` : ''}
+          ${wormTN ? `&nbsp;|&nbsp; <span style="color:var(--sr-amber)">Deathworm +${wormTN} TN</span>` : ''}
         </p>
         <label>Subsystem:
           <select id="ost-sub" style="width:100%;margin-top:2px">${subsOpts}</select>
         </label>
         <label>Operation name:
-          <input type="text" id="ost-op" value="System Test" style="width:100%;margin-top:2px">
+          <input type="text" id="ost-op" value="${foundry.utils.escapeHTML(pre.opName ?? 'System Test')}" style="width:100%;margin-top:2px">
         </label>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <label>Utility TN modifier (−):
-            <input type="number" id="ost-util" value="0" min="0" max="10" style="width:55px;margin-left:4px">
+            <input type="number" id="ost-util" value="${pre.util ?? 0}" min="0" max="10" style="width:55px;margin-left:4px">
           </label>
           <label>Hacking Pool (0–${hpMax}):
             <input type="number" id="ost-hp" value="0" min="0" max="${hpMax}" style="width:55px;margin-left:4px">
@@ -15339,7 +15343,7 @@ _prepareCharacter(sys, attr) {
             efMatrix   = game.sr3e.SR3EEdgesFlaws.matrixFor(this, { subsystem, operation: opName });
             deckerDice = Math.max(1, deckerDice + efMatrix.dice);
             // The decker's own wounds (SR3 p.125 — every test but resisting or avoiding damage).
-            deckerTN   = Math.max(2, subR + alertMod - utilMod + SR3EActor.woundTN(this) + SR3EActor.standingTN(this) + OrthodoxCybercombat.cmPenalty(this.system.orthodoxMatrixCM?.value) + asistTN.mod);
+            deckerTN   = Math.max(2, subR + alertMod - utilMod + SR3EActor.woundTN(this) + SR3EActor.standingTN(this) + OrthodoxCybercombat.cmPenalty(this.system.orthodoxMatrixCM?.value) + asistTN.mod + wormTN);
           },
         },
         { label: 'Cancel', action: 'cancel' },
@@ -15363,6 +15367,7 @@ _prepareCharacter(sys, attr) {
       hostTN:        Math.max(2, detectFactor),
       compLabel: efMatrix.note ? `${compLabel} (${efMatrix.note})` : compLabel,
       secVal,
+      worm: pre.worm ?? null,   // TODO 441 — an Infect or Disinfect operation
     };
     const payload = JSON.stringify(ctx).replace(/'/g, '&#39;');
     const _corner = (name, skill, dice, tn, tnLabel, dcls, tcls, role, owner) => `
@@ -15467,6 +15472,7 @@ _prepareCharacter(sys, attr) {
     // Probe IC tests on every System Test (SR3 p.228, TODO 404) — the GM is reminded, never rolled for.
     const hostForProbe = actorFrom(ctx.hostActorId);
     if (deckerActor && hostForProbe) await game.sr3e.SR3EOrthoIC.probeReminder(deckerActor, hostForProbe);
+    await game.sr3e.SR3EOrthoWorms.afterSystemTest(ctx, won);   // TODO 441 — Infect, Disinfect, and an infested subsystem (Matrix pp.92, 98-99)
   }
 
   // ── Orthodox Cybercombat ────────────────────────────────────────────────────
@@ -15501,7 +15507,8 @@ _prepareCharacter(sys, attr) {
     // resistance takes none. Deployed IC is a Legitimate icon on its own host (p.226); another decker is Intruding unless the GM
     // says otherwise. A recorded position or parry bonus (p.225) is pre-filled; all of it is editable.
     const own      = SR3EActor.woundTN(this) + SR3EActor.standingTN(this) + OrthodoxCybercombat.cmPenalty(sys.orthodoxMatrixCM?.value)
-      + OrthodoxAsist.matrixTN(OrthodoxAsist.flagsOf(this), sys.matrixUserMode).mod;
+      + OrthodoxAsist.matrixTN(OrthodoxAsist.flagsOf(this), sys.matrixUserMode).mod
+      + OrthodoxWorms.deathwormTN(OrthodoxWorms.of(this));
     const tnFor    = (t, status) => OrthodoxCybercombat.targetTN(secCode, status) + own + game.sr3e.SR3EOrthoCyber.attackMods(this, t).tn;
     const powerFor = t => game.sr3e.SR3EOrthoCyber.attackMods(this, t).power;
     const statusOf = t => (t.type === 'ic' ? 'legitimate' : 'intruding');
@@ -15876,7 +15883,8 @@ _prepareCharacter(sys, attr) {
     const totalDefDice = Math.max(1, bod);
     const defSkillDice = bod;
     const defHpAvail   = HackingPool.cap(deckerActor.system.derived?.availableHackingPool ?? 0, defSkillDice);
-    const defTN        = OrthodoxCybercombat.resistTN({ power: atkPower, armor, hardening });
+    const wormTN       = OrthodoxWorms.deathwormTN(OrthodoxWorms.of(deckerActor));   // Resistance Tests too, Matrix p.93
+    const defTN        = OrthodoxCybercombat.resistTN({ power: atkPower, armor, hardening }) + wormTN;
     const baseCode     = `${atkPower}${dmgLevel}`;
 
     const ctx = {
@@ -15963,7 +15971,7 @@ _prepareCharacter(sys, attr) {
     const armorRaw = parseInt(f('defender', 'sr-icia-def-armor'));
     const armor    = Number.isFinite(armorRaw) ? Math.max(0, armorRaw) : (ctx.armor ?? 0);
     const defTN    = SR3EActor.cornerTN(f('defender', 'sr-icia-def-tn'),
-      OrthodoxCybercombat.resistTN({ power: ctx.atkPower, armor, hardening: ctx.hardening }));
+      OrthodoxCybercombat.resistTN({ power: ctx.atkPower, armor, hardening: ctx.hardening }) + OrthodoxWorms.deathwormTN(OrthodoxWorms.of(actorFrom(ctx.deckerActorId))));
 
     const icActor     = actorFrom(ctx.icActorId);
     const deckerActor = actorFrom(ctx.deckerActorId);
