@@ -15,6 +15,7 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 
 ### Rules that changed
 
+- **The chase window has the whole Vehicle Points Table** (SR3 p.140): boats, Semiballistic (-25, apart from HSCT/Suborbital), small airplane, ultra-light, tracked vehicle, tractor trailer and train. A boat now starts as a small motorboat, not a car.
 - **Initiative ties follow the book's order** (SR3 p.102): after adjusted Reaction, the higher unaugmented Reaction goes first, and only then the 1D6.
 - **The Trace IC's location cycle now finds your Camo utility** (Matrix pp.70, 104): it had been looked up as "Carom", a misreading. A program named Carom still counts.
 - **A combat maneuver caps the other icon's Hacking Pool** at its Sensor dice, as the mover's is capped (SR3 p.44).

@@ -6,25 +6,10 @@ import { openTestFirstWave, openTestExplode, openTestPending, openTestHighest } 
 import { actorFrom } from './data/actor-ref.mjs';
 import { vehicleStat } from './data/vehicle-mods.mjs';
 import { OffRoad } from './data/off-road.mjs';
-import { VehicleTypes } from './data/vehicle-types.mjs';
+import { CHASE_VEHICLES, ChaseVehicles } from './data/chase-vehicles.mjs';
 import { ChaseStrip } from './data/chase-strip.mjs';
 import { VehicleDamage } from './data/vehicle-damage.mjs';
 import { EdgesFlaws } from './data/edges-flaws.mjs';
-
-const VEHICLE_TYPES = [
-  { key: 'car',          label: 'Car',                        score:   0 },
-  { key: 'sports_car',   label: 'Sports Car',                 score:   3 },
-  { key: 'limousine',    label: 'Limousine / Light Truck / Van', score:-3 },
-  { key: 'motorcycle',   label: 'Motorcycle / Motorbike',     score:   5 },
-  { key: 'heavy_truck',  label: 'Heavy Truck',                score:  -5 },
-  { key: 'lav',          label: 'LAV',                        score:  10 },
-  { key: 'hovercraft',   label: 'Hovercraft',                 score:   2 },
-  { key: 'helicopter',   label: 'Helicopter',                 score:   5 },
-  { key: 'lta',          label: 'LTA',                        score: -10 },
-  { key: 'large_airplane',label:'Large Airplane',             score:  -5 },
-  { key: 'hsct',         label: 'HSCT / Suborbital',          score: -15 },
-  { key: 'fighter_jet',  label: 'Fighter Jet',                score:  20 },
-];
 
 const TERRAIN_TYPES = [
   { key: 'open',       label: 'Open',       score:   0 },
@@ -32,41 +17,6 @@ const TERRAIN_TYPES = [
   { key: 'restricted', label: 'Restricted', score:  -4 },
   { key: 'tight',      label: 'Tight',      score: -10 },
 ];
-
-// Map vehicle actor vehicleType → default chase type key
-const ACTOR_TYPE_DEFAULT = {
-  car:        'car',
-  motorcycle: 'motorcycle',
-  military:   'heavy_truck',
-  truck:      'heavy_truck',
-  van:        'limousine',
-  drone:      'car',
-  boat:       'car',
-  hovercraft: 'hovercraft',
-  ship:       'car',
-  submarine:  'car',
-  helicopter: 'helicopter',
-  fixedwing:  'large_airplane',
-  airship:    'lta',
-  aircraft:   'helicopter',
-  other:      'car',
-};
-
-// Map chase vehicle type key → skill name keywords for driver pool lookup
-const SKILL_KEYWORDS = {
-  car:          ['car', 'automobile'],
-  sports_car:   ['car', 'automobile'],
-  limousine:    ['car', 'automobile', 'van'],
-  motorcycle:   ['motorcycle', 'bike', 'cycle'],
-  heavy_truck:  ['truck'],
-  lav:          ['walker', 'lav', 'tracks'],
-  hovercraft:   ['hovercraft'],
-  helicopter:   ['rotor', 'helicopter'],
-  lta:          ['lta', 'airship'],
-  large_airplane:['fixed-wing', 'aircraft'],
-  hsct:         ['suborbital', 'semiballistic'],
-  fighter_jet:  ['fixed-wing', 'aircraft', 'vectored'],
-};
 
 export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
 
@@ -102,7 +52,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
       vehicleActorId:    string,
       driverActorId:     string,
       passengerActorIds: string[],
-      chaseVehicleType:  string,   // key into VEHICLE_TYPES (fixed for chase)
+      chaseVehicleType:  string,   // key into CHASE_VEHICLES (fixed for chase)
       speed:             number,
       distance:          number,   // 0 = front, negative = behind
       controlAlloc:      number,
@@ -160,7 +110,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
     el.querySelector(`#p-${pid}-vehicle`)?.addEventListener('change', ev => {
       p.vehicleActorId = ev.target.value;
       const vActor = actorFrom(p.vehicleActorId);
-      if (vActor) p.chaseVehicleType = ACTOR_TYPE_DEFAULT[VehicleTypes.norm(vActor.system.vehicleType)] ?? 'car';
+      if (vActor) p.chaseVehicleType = ChaseVehicles.defaultKey(vActor.system.vehicleType);
       // Start from the vehicle's own passenger list (TODO 74), so the chase and the vehicle
       // sheet stop keeping two unrelated rosters. Only into an empty list — never over names
       // the GM already added here.
@@ -284,7 +234,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
 
   _scores(p) {
     const terrainScore = TERRAIN_TYPES.find(t => t.key === this._terrain)?.score ?? 0;
-    const vehicleScore = VEHICLE_TYPES.find(v => v.key === p.chaseVehicleType)?.score ?? 0;
+    const vehicleScore = ChaseVehicles.score(p.chaseVehicleType);
     const speedScore   = Math.floor(p.speed / 10);
     const maneuver     = typeof p.driverPoints === 'number'
       ? vehicleScore + terrainScore + speedScore + p.driverPoints
@@ -424,7 +374,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
       ...characters.map(a => `<option value="${a.id}" ${p.driverActorId === a.id ? 'selected' : ''}>${a.name}</option>`),
     ].join('');
 
-    const vtypeOpts = VEHICLE_TYPES.map(vt =>
+    const vtypeOpts = CHASE_VEHICLES.map(vt =>
       `<option value="${vt.key}" ${p.chaseVehicleType === vt.key ? 'selected' : ''}>${vt.label} (${fmt(vt.score)})</option>`
     ).join('');
 
@@ -589,7 +539,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
     if (!driver) return 0;
     const vcr = p.vcrActive ? (p.vcrRating ?? 0) : 0;
     if (!vcr) return 0;
-    const keywords = SKILL_KEYWORDS[p.chaseVehicleType] ?? [];
+    const keywords = ChaseVehicles.skills(p.chaseVehicleType);
     const skill = driver.items.find(i => {
       if (i.type !== 'skill') return false;
       const sName = (i.system.skillName || i.name || '').toLowerCase();
@@ -700,7 +650,7 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
     const vehicle = actorFrom(p.vehicleActorId);
     if (!driver) return { pool: 0, label: 'No driver' };
 
-    const keywords = SKILL_KEYWORDS[p.chaseVehicleType] ?? [];
+    const keywords = ChaseVehicles.skills(p.chaseVehicleType);
     const skills   = driver.items.filter(i => i.type === 'skill');
 
     for (const skill of skills) {

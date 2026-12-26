@@ -12377,5 +12377,12 @@ MUTANTS.push(
     was:    'combatants level on Reaction went straight to the 1D6, skipping unaugmented Reaction (SR3 p.102)',
     impl:   () => 0,
   },
+  {
+    id:     'chase-boat-defaults-to-car',
+    suite:  'chase-vehicles',
+    module: '../scripts/data/chase-vehicles.mjs', klass: 'ChaseVehicles', method: 'defaultKey',
+    was:    'the chase had no boat rows, so a boat actor started on the car (SR3 p.140)',
+    impl:   () => 'car',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

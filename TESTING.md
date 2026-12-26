@@ -1671,6 +1671,10 @@ Formula: `max(2, Signature − Sensor rating)` (or − VCR level if jumped in).
 
 **In:** Target Sig 4, Sensor 2 → TN **2**. Sig 4, Sensor 6 → TN **2** (min).
 
+### Chase vehicle rows (SR3 p.140)
+
+- [ ] Add a boat actor to a chase: its type starts on Small Motorboat (0); a ship on Yacht (-10). The list has Racing Boat, Semiballistic -25, Small Airplane, Ultra-light, Tracked Vehicle, Tractor Trailer and Train/Monorail, and picking one changes the Maneuver Score.
+
 ### Chase — quarry & auto-distance
 Open **🚗 Chase Scene** (Rollable Tables tab). Add 2+ participants with vehicles + speeds.
 - Tick **Quarry** on one → its Distance box fades/locks (distance 0) and the checkbox clears on any

@@ -443,24 +443,6 @@ export async function run(t) {
   t.ok('the roll is 1d6', /dirRoll\s*=\s*Math\.ceil\(Math\.random\(\) \* 6\)/.test(actorTxt));
 
   /* ════════════════════════════════════════════════════════════════════════════
-   *  Chase vehicle types · Rigger 3
-   *
-   * ⚠ Relative scores, not book values I could locate — R3's PDF is an OCR'd scan. Asserted
-   * as internal coherence only: unique keys, and an ordering that is not obviously wrong (a
-   * fighter jet must outscore a heavy truck).
-   * ════════════════════════════════════════════════════════════════════════════ */
-  const chaseTxt = fsA.readFileSync(new URL('../scripts/SR3EVehicleChase.js', import.meta.url), 'utf8');
-  const vtBlock = /const VEHICLE_TYPES = \[([\s\S]*?)\];/.exec(chaseTxt)?.[1] ?? '';
-  const vtypes = [...vtBlock.matchAll(/key:\s*'([^']+)'[^}]*?score:\s*(-?\d+)/g)]
-    .map(m => [m[1], Number(m[2])]);
-  t.ok('chase vehicle types were found', vtypes.length > 8);
-  t.is('every chase vehicle key is unique', new Set(vtypes.map(v => v[0])).size, vtypes.length);
-  const score = k => vtypes.find(v => v[0] === k)?.[1];
-  t.ok('a fighter jet outscores a heavy truck', score('fighter_jet') > score('heavy_truck'));
-  t.ok('a motorcycle outscores a car',          score('motorcycle')  > score('car'));
-  t.ok('a car is the zero point',               score('car') === 0);
-
-  /* ════════════════════════════════════════════════════════════════════════════
    *  Enumerations — shape and completeness, not rules
    *
    * These are not lookup tables with numbers to get wrong; they are lists that other code
