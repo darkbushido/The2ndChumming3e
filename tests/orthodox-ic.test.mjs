@@ -95,7 +95,7 @@ export async function run(t) {
   t.ok('black IC offers the parting shot on its hit card', actor.includes('SR3EOrthoIC.blackPartingShot(ctx)'));
   t.ok('lethal black IC reads the ASIST', actor.includes('OrthodoxIC.effectiveBlack(listed, decker?.system?.matrixUserMode)'));
   t.ok('a traced decker is attacked at −1 TN and the black IC counts +2 against a downed icon',
-    actor.includes('OrthodoxIC.tracedAttackTN(atkTN + modsOf(a).tn, tracedOf(a))') && actor.includes('OrthodoxIC.blackRating(rating, downOf(a))'));
+    actor.includes('OrthodoxIC.tracedAttackTN(atkTN + icOpts.tn + modsOf(a).tn, tracedOf(a))') && actor.includes('OrthodoxIC.blackRating(rating, downOf(a))'));
   t.ok('the System Test adds the trace\'s extra tally point and reminds the GM of a probe',
     actor.includes('OrthodoxIC.tracedTally(hHits') && actor.includes('SR3EOrthoIC.probeReminder(deckerActor, hostForProbe)'));
   t.ok('a new run clears the trace flag', read('scripts/sheets/SR3EActorSheet.js').includes("'flags.The2ndChumming3e.-=traced': null"));

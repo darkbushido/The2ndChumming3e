@@ -8,7 +8,7 @@ export async function run(t) {
   const sys = (orthodoxOptions, extra = {}) => ({ orthodoxOptions, ...extra });
 
   t.eq('an IC saved before options existed reads as none', O.read({}),
-    { armor: false, shield: false, shift: false, expertOffense: 0, expertDefense: 0, cascading: false, trapLinks: [] });
+    { armor: false, shield: false, shift: false, expertOffense: 0, expertDefense: 0, cascading: false, trapLinks: [], partySize: 0 });
   t.eq('…and changes nothing', (d => [d.tn, d.armor, d.dice, d.lines])(O.defending({}, { securityValue: 6 })), [0, 0, 6, []]);
 
   /* ── Armor (p.85, area p.83) ── */
@@ -65,6 +65,16 @@ export async function run(t) {
   t.ok('the offer is whispered to the GM and only the GM springs it',
     /static async trapOffer[\s\S]*?SR3EQuery\.whisperGM/.test(flow441) && read('scripts/sr3e.js').includes("['sr-orthoic-trap-btn',    () => game.user.isGM,"));
   t.ok('springing deploys on a click only', /static async springTrap[\s\S]*?'system\.deployed': true/.test(flow441));
+
+  /* ── Party cluster (p.86) ── */
+  const three = O.read(sys({ partySize: 3 }));
+  t.eq('a cluster of 3 attacks at +2 and is hit at +3', [O.partyAttackTN(three), O.toHit(three).mod], [2, 3]);
+  t.is('an area utility defeats the to-hit penalty', O.toHit(three, { area: true }).mod, 0);
+  t.eq('one piece is no cluster', [O.partyAttackTN(O.read(sys({ partySize: 1 }))), O.toHit(O.read(sys({ partySize: 1 }))).mod], [0, 0]);
+  t.is('…stacking with shield', O.toHit(O.read(sys({ partySize: 2, shield: true }))).mod, 4);
+  t.eq('the IC\'s own window carries the +TN as a named line', (f => [f.tn, f.lines])(O.attacking(sys({ partySize: 3 }), { securityValue: 6 })), [2, ['Party cluster of 3 +2 TN']]);
+  t.ok('the IC attack window and crippler/trace TNs include it', read('scripts/documents/SR3EActor.js').includes('atkTN + icOpts.tn + modsOf(a).tn')
+    && read('scripts/SR3EOrthoIC.js').includes('CC.cmPenalty(ic.system.orthodoxMatrixCM?.value) + party, traced)'));
 
   /* ── Wiring ── */
   const actor = read('scripts/documents/SR3EActor.js');

@@ -11,6 +11,9 @@
  *   a hit that is fully resisted or neutralised adds 1 to the IC's Rating. Both add up, each to the Cascading IC Table's maximum.
  * - **Trap** (pp.86-87): destroyed (crashed) in cybercombat, the IC triggers the IC linked to it, which at once pursues the icon
  *   that did it; neutralised without being destroyed, it triggers nothing. Only the triggering IC needs the option.
+ * - **Party cluster** (p.86): IC grouped on one trigger step, their Ratings together at most Security Value × 2. Each attacks at
+ *   +1 TN per other piece; the intruder's TN to hit any of them is + the number of pieces, except with an area utility. Both
+ *   stay after one is crashed, so the number is stored, not counted. Members, grouping and activation are the GM's.
  *
  * Nothing here refuses: an illegal combination is applied as ticked and warned about.
  */
@@ -39,6 +42,7 @@ export const OrthodoxICOptions = {
       expertOffense: whole(o.expertOffense), expertDefense: whole(o.expertDefense),
       cascading: !!o.cascading,
       trapLinks: [...(o.trapLinks ?? [])].filter(Boolean),
+      partySize: whole(o.partySize),
     };
   },
 
@@ -79,8 +83,18 @@ export const OrthodoxICOptions = {
     return out;
   },
 
+  /** The pieces in the party cluster; under 2 is no cluster. */
+  cluster(o) {
+    return o.partySize >= 2 ? o.partySize : 0;
+  },
+
+  /** What a party IC adds to the TN of its own attacks: +1 per other piece. */
+  partyAttackTN(o) {
+    return Math.max(0, OrthodoxICOptions.cluster(o) - 1);
+  },
+
   /** The decker's extra target number to hit this IC → `{ mod, lines }`. */
-  toHit(o, { penetration = false, chaser = false } = {}) {
+  toHit(o, { penetration = false, chaser = false, area = false } = {}) {
     let mod = 0;
     const lines = [];
     if (o.shield) {
@@ -92,6 +106,11 @@ export const OrthodoxICOptions = {
       const n = chaser ? 0 : penetration ? 4 : 2;
       mod += n;
       lines.push(n ? `Shift ${signed(n)} TN${penetration ? ' (penetration utility)' : ''}` : 'Shift: defeated by chaser');
+    }
+    const party = OrthodoxICOptions.cluster(o);
+    if (party) {
+      mod += area ? 0 : party;
+      lines.push(area ? 'Party cluster: defeated by area utility' : `Party cluster of ${party} ${signed(party)} TN`);
     }
     return { mod, lines };
   },
@@ -123,7 +142,7 @@ export const OrthodoxICOptions = {
    */
   defending(sys, { securityValue, penetration = false, chaser = false, area = false } = {}) {
     const o = OrthodoxICOptions.read(sys);
-    const hit = OrthodoxICOptions.toHit(o, { penetration, chaser });
+    const hit = OrthodoxICOptions.toHit(o, { penetration, chaser, area });
     const armor = OrthodoxICOptions.armor(o, { area });
     const res = OrthodoxICOptions.resistance(o, securityValue);
     const lines = [...hit.lines, ...(armor ? [`Armor −${armor} Power${area ? ' (area utility)' : ''}`] : []), ...res.lines];
@@ -137,8 +156,10 @@ export const OrthodoxICOptions = {
     const up = OrthodoxICOptions.cascaded(sys);
     const lines = [...atk.lines, ...(up.dice ? [`Cascading +${up.dice} attack ${up.dice === 1 ? 'die' : 'dice'}`] : []),
       ...(up.rating ? [`Cascading +${up.rating} Rating`] : [])];
+    const party = OrthodoxICOptions.partyAttackTN(o);
+    if (party) lines.push(`Party cluster of ${o.partySize} +${party} TN`);
     const warnings = OrthodoxICOptions.warnings(o);
     if (o.cascading && sys?.orthodoxProactive === false) warnings.push('Only proactive IC cascades (Matrix p.85).');
-    return { dice: atk.dice + up.dice, rating: Math.max(1, whole(sys?.rating) || 1) + up.rating, tn: 0, lines, warnings };
+    return { dice: atk.dice + up.dice, rating: Math.max(1, whole(sys?.rating) || 1) + up.rating, tn: party, lines, warnings };
   },
 };

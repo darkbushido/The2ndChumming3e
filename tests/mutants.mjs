@@ -10182,7 +10182,7 @@ export const MUTANTS = [
   {
     id: 'orthoic-traced-decker-full-tn', suite: 'orthodox-ic',
     source: { file: 'scripts/documents/SR3EActor.js',
-              to:   'data-tn="${OrthodoxIC.tracedAttackTN(atkTN + modsOf(a).tn, tracedOf(a))}"',
+              to:   'data-tn="${OrthodoxIC.tracedAttackTN(atkTN + icOpts.tn + modsOf(a).tn, tracedOf(a))}"',
               from: 'data-tn="${atkTN + modsOf(a).tn}"' },
     was: 'proactive IC attacking a traced decker at the ordinary TN (Matrix p.105)',
   },
@@ -12375,6 +12375,11 @@ MUTANTS.push(
     id: 'icopt-trap-never-offered', suite: 'orthodox-ic-options',
     source: { file: 'scripts/SR3EOrthoCyber.js', to: 'await game.sr3e.SR3EOrthoIC.trapOffer(ic, pl.deckerName);', from: 'void 0;' },
     was: 'trap IC crashed in cybercombat triggering nothing (Matrix p.86)',
+  },
+  {
+    id: 'icopt-party-attacks-unchanged', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'partyAttackTN',
+    was: 'party IC attacking with no penalty for the rest of its cluster (Matrix p.86)',
+    impl: () => 0,
   },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

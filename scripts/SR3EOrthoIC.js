@@ -48,7 +48,8 @@ export class SR3EOrthoIC {
   /** The IC's own monitor modifier, and a trace's −1, on the TN it attacks at (SR3 p.226, Matrix p.105). */
   static icTN(ic, code, decker) {
     const traced = !!decker?.getFlag?.(SYS, 'traced');
-    return IC.tracedAttackTN(CC.targetTN(code, 'intruding') + CC.cmPenalty(ic.system.orthodoxMatrixCM?.value), traced);
+    const party = OrthodoxICOptions.partyAttackTN(OrthodoxICOptions.read(ic.system));   // party cluster (Matrix p.86)
+    return IC.tracedAttackTN(CC.targetTN(code, 'intruding') + CC.cmPenalty(ic.system.orthodoxMatrixCM?.value) + party, traced);
   }
 
   /** A DialogV2 with the given body; returns what `read(element)` gave when OK'd, or null. */
@@ -583,7 +584,7 @@ export class SR3EOrthoIC {
         const q = s => el.querySelector(s);
         const sync = () => {
           const t = q('#oic-decker').selectedOptions[0], m = q('#oic-mode').value;
-          q('#oic-dice').value = m === 'probe' ? rating : Math.max(1, sc.sv);
+          q('#oic-dice').value = m === 'probe' ? rating : SR3EOrthoIC.attacking(ic, sc.sv).dice;
           q('#oic-tn').value = Math.max(2, parseInt(m === 'probe' ? t.dataset.df : t.dataset.tn) || 0);
         };
         q('#oic-decker').addEventListener('change', sync); q('#oic-mode').addEventListener('change', sync); sync();

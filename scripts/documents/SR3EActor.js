@@ -15450,7 +15450,7 @@ _prepareCharacter(sys, attr) {
         const slow = programs[q('#occ-prog')?.value]?.kind === 'slow';
         if (opts && !slow) q('#occ-tn').value = Number(q('#occ-tn').value) + opts.tn;
         const o = ic ? OrthodoxICOptions.read(ic.system) : null;
-        q('#occ-util').style.display = o && (o.armor || o.shield || o.shift) ? '' : 'none';
+        q('#occ-util').style.display = o && (o.armor || o.shield || o.shift || OrthodoxICOptions.cluster(o)) ? '' : 'none';
         q('#occ-note').textContent = [opt.dataset.note ? `Recorded: ${opt.dataset.note}` : '',
           ...(opts && !slow ? [...opts.lines, ...opts.warnings] : [])].filter(Boolean).join(' · ');
       };
@@ -15671,11 +15671,11 @@ _prepareCharacter(sys, attr) {
     // A scout IC's probing successes add dice to the next proactive attack on that intruder (Matrix p.104, TODO 430).
     const scoutOf  = a => a.getFlag('The2ndChumming3e', 'scoutDice')?.dice ?? 0;
     const noteOf   = a => [...modsOf(a).notes, tracedOf(a) ? 'traced −1 TN' : '', downOf(a) ? 'icon down: Rating +2' : '', scoutOf(a) ? `scouted: +${scoutOf(a)} dice` : ''].filter(Boolean).join('; ');
-    const deckerOpts = deckers.map(a => `<option value="${a.id}" data-tn="${OrthodoxIC.tracedAttackTN(atkTN + modsOf(a).tn, tracedOf(a))}"
+    const deckerOpts = deckers.map(a => `<option value="${a.id}" data-tn="${OrthodoxIC.tracedAttackTN(atkTN + icOpts.tn + modsOf(a).tn, tracedOf(a))}"
       data-power="${OrthodoxIC.blackRating(rating, downOf(a)) + modsOf(a).power}" data-dice="${OrthodoxIC.scoutAttackDice(icOpts.dice, scoutOf(a))}" data-note="${foundry.utils.escapeHTML(noteOf(a))}">${a.name}</option>`).join('');
 
     let confirmed = false, targetId = null;
-    let atkDiceOverride = icOpts.dice, atkTNOverride = atkTN, atkPower = rating;
+    let atkDiceOverride = icOpts.dice, atkTNOverride = atkTN + icOpts.tn, atkPower = rating;
 
     // The `renderDialogV2` hook that lived here existed only to mirror the selected
     // decker's Cybercombat rating and Hacking Pool into fields the IC should never have
@@ -15702,7 +15702,7 @@ _prepareCharacter(sys, attr) {
               style="width:54px;margin-left:4px">
           </label>
           <label>Attack TN (${atkTN} vs Intruding):
-            <input type="number" id="icia-atk-tn" value="${atkTN}" min="2" max="30"
+            <input type="number" id="icia-atk-tn" value="${atkTN + icOpts.tn}" min="2" max="30"
               style="width:54px;margin-left:4px">
           </label>
           <label>Power (${rating}):
@@ -15731,7 +15731,7 @@ _prepareCharacter(sys, attr) {
             confirmed       = true;
             targetId        = dlg.element.querySelector('#icia-target')?.value;
             atkDiceOverride = Math.max(1, parseInt(dlg.element.querySelector('#icia-atk-dice')?.value)  || icOpts.dice);
-            atkTNOverride   = Math.max(2, parseInt(dlg.element.querySelector('#icia-atk-tn')?.value)    || atkTN);
+            atkTNOverride   = Math.max(2, parseInt(dlg.element.querySelector('#icia-atk-tn')?.value)    || atkTN + icOpts.tn);
             atkPower        = Math.max(1, parseInt(dlg.element.querySelector('#icia-pwr')?.value)       || rating);
           },
         },

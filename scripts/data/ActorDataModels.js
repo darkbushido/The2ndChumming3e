@@ -632,6 +632,8 @@ export class ICData extends foundry.abstract.TypeDataModel {
         cascading: new BooleanField({ initial: false }),
         // Trap IC (Matrix pp.86-87): the IC (actor refs) it triggers when it is crashed.
         trapLinks: new ArrayField(new StringField()),
+        // Party cluster (Matrix p.86): how many IC programs the cluster was built with; 0 = none.
+        partySize: new NumberField({ integer: true, initial: 0, min: 0 }),
       }),
       // How far a cascading IC has climbed (Matrix p.85): extra attack dice and extra Rating. The GM's to clear.
       orthodoxCascade: new SchemaField({

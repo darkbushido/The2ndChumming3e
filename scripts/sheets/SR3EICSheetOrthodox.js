@@ -212,8 +212,13 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
   _buildOptions(sys) {
     const o = OrthodoxICOptions.read(sys);
     const tick = (key, label) => `<label><input type="checkbox" name="system.orthodoxOptions.${key}" ${o[key] ? 'checked' : ''}> ${label}</label>`;
-    const rating = (key, label) => `<label>${label} <input type="number" name="system.orthodoxOptions.${key}" value="${o[key]}" min="0"
-      max="${OrthodoxICOptions.MAX_EXPERT}" style="width:44px"></label>`;
+    const rating = (key, label, max = OrthodoxICOptions.MAX_EXPERT) => `<label>${label} <input type="number" name="system.orthodoxOptions.${key}"
+      value="${o[key]}" min="0" ${max ? `max="${max}"` : ''} style="width:44px"></label>`;
+    const sv = actorFrom(sys.activeHostId ?? '')?.system?.orthodoxSecurityValue;
+    const party = OrthodoxICOptions.cluster(o)
+      ? `<div style="font-size:11px;color:var(--sr-muted);margin-top:4px">Party cluster (Matrix p.86): the ${o.partySize} pieces are grouped and activated on the
+          same trigger step, their Ratings together no more than ${sv ? `${sv * 2} (Security Value × 2)` : 'the Security Value × 2'}; each stays a separate program. It attacks at
+          +${OrthodoxICOptions.partyAttackTN(o)} TN; hitting any of them is +${o.partySize} TN (not for area utilities), even after one is crashed.</div>` : '';
     const warns = OrthodoxICOptions.warnings(o).map(w => `<div style="color:var(--sr-amber)">⚠ ${w}</div>`).join('');
     return `
       <section style="padding:8px 10px;background:var(--sr-surface);border:1px solid var(--sr-border);border-radius:4px;font-size:12px;">
@@ -225,6 +230,7 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
           ${rating('expertOffense', 'Expert offense')}
           ${rating('expertDefense', 'Expert defense')}
           ${tick('cascading', 'Cascading')}
+          ${rating('partySize', 'Party cluster of', 0)}
         </div>
         ${o.cascading ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">Cascaded so far (Matrix p.86):
           <label>Attack dice +<input type="number" name="system.orthodoxCascade.dice" value="${sys.orthodoxCascade?.dice ?? 0}" min="0" style="width:44px"></label>
@@ -235,6 +241,7 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
             <button type="button" data-action="unlinkTrapIC" data-index="${i}" title="Unlink" style="display:inline;width:auto;padding:0 4px;background:none;border:none;color:var(--sr-red);cursor:pointer">✕</button></span>`).join('')}
           <button type="button" data-action="linkTrapIC" style="display:inline;width:auto;padding:0 8px;font-size:11px;margin-left:6px">Link IC</button>
         </div>
+        ${party}
         ${warns}
         <div style="font-size:11px;color:var(--sr-muted);margin-top:4px">Armor: −2 Power. Shield / Shift: +2 TN to hit. Expert: ±1 die per point on the IC's
           attack and resistance tests.</div>
