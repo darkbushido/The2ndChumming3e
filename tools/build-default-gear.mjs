@@ -376,7 +376,7 @@ export const BOOK_FIXES = [
   // 0.10.0 numbers read on the printed page (`scripts/data/book-numbers-0-10-0.mjs` carries the same figures for owned copies).
   { name: 'Tridlink Adapter', page: 'sr3.292', set: { 'Street Index': '1' } },                  // SR3 p.292
   { name: 'Smoke (IR) Mortar Round', page: 'cc.43', set: { 'Street Index': '2' } },             // CC p.43
-  { name: 'Master Component', page: 'cc.55', set: { Availability: '12/1mth' } },                // CC p.54
+  { name: 'Master Component', page: 'cc.55', set: { Availability: '12/1mth', BookPage: 'cc.54' } }, // CC p.54
   // Miscellaneous Component Table, Matrix p.169 (upstream files it under sr3.302; retagged below).
   { name: 'Audio Speakers', page: 'sr3.302', set: { Availability: '2/12 hrs' } },
   { name: 'Casing (Higher Barrier rating)', page: 'sr3.302', set: { 'Street Index': '2' } },

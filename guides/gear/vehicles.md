@@ -208,7 +208,7 @@ Vehicles in the system's compendium packs. 211 entries, generated from the packs
 | Toyota Elite | car | 4 | 120 | 12 | 3 | 0 | 2 | 4 | 0 | 1 | 4 | 8/8days | 66,400¥ | R3 p.165 |  |
 | Toyota Gopher | car | 4 | 105 | 7 | 4 | 0 | 2 | 2 | 0 | 0 | 2 | 2/48hrs | 29,500¥ | R3 p.166 |  |
 | U-D Semaphore Command Center | military | 4 | 90 | 7 | 7 | 6 | 4 | 4 | 0 | 7 | 6 | NA | 1,196,500¥ | SOTA 2063 p.78 |  |
-| USS New Hampshire Attack Sub | submarine | 4 | 50 | 4 | 5 | 9 | 7 | 4 | 0 | 7 | 0 | - | 860,000,000¥ | R3 p.187 |  |
+| USS New Hampshire Attack Sub | submarine | 4 | 50 | 4 | 5 | 9 | 7 | 4 | 0 | 7 | 0 | - | 860,000,000¥ | R3 p.188 |  |
 | V-W Superkombi III | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 7 | 3/72hrs | 46,300¥ | R3 p.171 |  |
 | V-W Superkombi III(Cov. Bed) | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 3 | 3/72hrs | 47,700¥ | R3 p.171 |  |
 | V-W Superkombi III(Flat Bed) | car | 4 | 105 | 7 | 4 | 1 | 2 | 3 | 0 | 0 | 2 | 3/72hrs | 42,700¥ | R3 p.171 |  |

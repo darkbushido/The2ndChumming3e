@@ -169,7 +169,7 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Maglock Passkey | Stuff With Ratings | 1 | 9 | 1 | 2/10days | 10,000¥ | SR3 p.294 | A magnetic lock: the type sets its Rating (I = 1 up to IV = 10, with biometric versions of III and IV). |
 | Magnetic Anomaly Detector - Doorway | Stuff With Ratings | 1 | 8 | 0 | 1/2wks | 5,000¥ | SR3 p.294 | A detector or locator. |
 | Magnetic Anomaly Detector - Hand-held | Stuff With Ratings | 1 | 6 | 1 | 1/36hrs | 2,500¥ | SR3 p.294 | A detector or locator. |
-| Master Component | Surveillance and Security |  | 3 | 2.5 | 12/1mth | 30,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Master Component | Surveillance and Security |  | 3 | 2.5 | 12/1mth | 30,000¥ | CC p.54 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Master Unit | Stuff With Ratings | 1 | - | 60 | 12/2wks | 4,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Micro-Camcorder | Surveillance and Security |  | 8 | 0 | 6/48hrs | 2,500¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
 | Micro-Recorder | Stuff With Ratings | 1 | 9 | 0 | 6/48hrs | 500¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |

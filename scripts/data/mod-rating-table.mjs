@@ -371,7 +371,7 @@ export const MOD_RATING_TABLE = {
   "cyberware|Data Compactor": {
     1: {"cost":9500,"description":"Headware memory is +20% when compressed","essenceCost":0.1},
     2: {"cost":19000,"description":"Headware memory is +40% when compressed","essenceCost":0.15},
-    3: {"cost":28000,"description":"Headware memory is +60% when compressed","essenceCost":0.2},
+    3: {"cost":28500,"description":"Headware memory is +60% when compressed","essenceCost":0.2},
     4: {"cost":38000,"description":"Headware memory is +80% when compressed","essenceCost":0.25},
   },
   "cyberware|Dermal Plating": {

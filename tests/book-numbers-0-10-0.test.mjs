@@ -49,7 +49,7 @@ const PRINTED = [
   ['sr3e-mdf-cyberdecks', 'Shiawase Cyber-6', { 'attributes.memory.total': 1500, 'attributes.response.value': 2, 'availability': '4/7 days' }],
   ['sr3e-mdf-cyberdecks', 'Fairlight Excalibur III', { 'attributes.response.value': 3, 'availability': '4/7 days' }],
   // Rigger 3 Revised
-  ['sr3e-r3-vehicles', 'USS New Hampshire Attack Sub', { 'attributes.speed.value': 50, 'attributes.accel.value': 4, 'attributes.sig.value': 7, 'attributes.autonav.value': 4, 'streetIndex': 0 }],   // p.188
+  ['sr3e-r3-vehicles', 'USS New Hampshire Attack Sub', { 'bookPage': 'r3.188', 'attributes.speed.value': 50, 'attributes.accel.value': 4, 'attributes.sig.value': 7, 'attributes.autonav.value': 4, 'streetIndex': 0 }],   // p.188
   ['sr3e-r3-vehicles', 'KM Triton Class Submarine', { 'attributes.speed.value': 30, 'attributes.accel.value': 1, 'attributes.sig.value': 5, 'attributes.autonav.value': 3 }],   // p.189
   ['sr3e-r3-vehicles', 'Saeder-Kruppp D.J. Locker', { 'attributes.sig.value': 8, 'attributes.autonav.value': 2 }],   // p.189
   ['sr3e-r3-vehicles', 'Vulkan Delphin RQ7(standard)', { 'attributes.sig.value': 8, 'attributes.autonav.value': 2 }],   // p.189
@@ -82,7 +82,7 @@ const PRINTED = [
   // Cannon Companion p.43
   ['sr3e-cc-ammunition', 'Smoke (IR) Mortar Round', { 'streetIndex': '2' }],
   // Cannon Companion p.54
-  ['sr3e-cc-gear', 'Master Component', { 'availability': '12/1mth' }],
+  ['sr3e-cc-gear', 'Master Component', { 'bookPage': 'cc.54', 'availability': '12/1mth' }],
   // Cannon Companion pp.46-51
   ['sr3e-cc-armor', 'Heavy Military Armor', { 'availability': '28/2mth' }],
   ['sr3e-cc-armor', 'Armante "Dallas" Jacket', { 'concealability': '12', 'weight': 1.5 }],
@@ -152,7 +152,7 @@ const put = (o, path, value) => {
 /** The shipped document as the OLD packs had it: the table's `from` values written back in. */
 function oldCopy(doc) {
   const copy = structuredClone(doc);
-  for (const r of BookNumbers0100.ROWS.filter(x => x.name === doc.name && x.type === doc.type)) put(copy.system, r.field, r.from);
+  for (const r of BookNumbers0100.ROWS.filter(x => x.name === doc.name && x.type === doc.type && !x.level)) put(copy.system, r.field, r.from);
   return copy;
 }
 /** The copy with an update delta applied, as Foundry would. */
@@ -196,7 +196,7 @@ export async function run(t) {
     if (fixDoc(fixed) || fixDoc(doc)) again.push(docName);
     // A GM's own figure in every corrected field: nothing moves.
     const mine = structuredClone(old);
-    for (const r of ROWS.filter(x => x.name === docName && x.type === doc.type)) put(mine.system, r.field, typeof r.from === 'number' ? 777.5 : 'mine');
+    for (const r of ROWS.filter(x => x.name === docName && x.type === doc.type && !x.level)) put(mine.system, r.field, typeof r.from === 'number' ? 777.5 : 'mine');
     if (fixDoc(mine)) overwritten.push(docName);
   }
   t.ok('many of the old documents carried text quoting an old figure', rewritten > 50);
@@ -232,6 +232,9 @@ export async function run(t) {
   t.eq('a rated copy is matched by its family name', fixDoc({ name: 'Data Compactor [1]', type: 'cyberware', system: { cost: 9000, rating: 1, bookPage: 'mm.22' } }),
     { 'system.cost': 9500 });
   t.is('…and its level 2 price is not level 1\'s', fixDoc({ name: 'Data Compactor [2]', type: 'cyberware', system: { cost: 19000, rating: 2, bookPage: 'mm.22' } }), null);
+  t.eq('a level 3 copy gets the printed level 3 price', fixDoc({ name: 'Data Compactor [3]', type: 'cyberware', system: { cost: 28000, rating: 3, bookPage: 'mm.22' } }),
+    { 'system.cost': 28500 });
+  t.is('…which the level table offers too', MOD_RATING_TABLE['cyberware|Data Compactor'][3].cost, 28500);
   t.is('the level table offers the printed level 1 price', MOD_RATING_TABLE['cyberware|Data Compactor'][1].cost, 9500);
 
   const mig = readFileSync(new URL('../scripts/SR3EMigrations.js', import.meta.url), 'utf8');

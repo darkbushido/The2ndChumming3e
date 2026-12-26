@@ -501,7 +501,7 @@ export const LEGALITY = {
     "f130d77a828d982c": ["Legal","cc.57"],
     "f5622ba024014e00": ["Legal","cc.53"],
     "f7cfdab452dbdff0": ["Legal","cc.33"],
-    "fd3ff4a19c13a483": ["2P-W","cc.55"],
+    "fd3ff4a19c13a483": ["2P-W","cc.54"],
   },
   "sr3e-cc-melee": {
     "sr3e-melee-0001": ["3-B","cc.8"],

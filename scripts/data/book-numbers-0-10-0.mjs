@@ -4,7 +4,7 @@
  * A comparison of the packs with the books; every `to` below was read on the printed page (pages in the group headings).
  * Foundry EMBEDS items rather than linking them, so an owned copy keeps the old figure; one row per changed field,
  * `{ name, type, field, from, to }`, pinned by `bookPage` or, for cyberdecks, by `gate: { era }` (`field` is a path
- * under `system`). The generated documents get the same figures from `BOOK_FIXES` in `tools/build-default-gear.mjs`.
+ * under `system`; `level` marks a row for an owned copy at that rating, which no pack document holds). The generated documents get the same figures from `BOOK_FIXES` in `tools/build-default-gear.mjs`.
  *
  * ⚠ **`fixDoc` OVERWRITES, and argues for it** (as `BookCorrections092` does): a row fires only while the copy has the
  * shipped name, type and page and holds EXACTLY the figure this system shipped (`from`). Nobody chose that value — it was
@@ -108,6 +108,7 @@ export const ROWS = [
   { name: 'USS New Hampshire Attack Sub', type: 'vehicle', bookPage: 'r3.187', field: 'attributes.autonav.value', from: 6, to: 4 },
   { name: 'USS New Hampshire Attack Sub', type: 'vehicle', bookPage: 'r3.187', field: 'attributes.autonav.base', from: 6, to: 4 },
   { name: 'USS New Hampshire Attack Sub', type: 'vehicle', bookPage: 'r3.187', field: 'streetIndex', from: 1, to: 0 },
+  { name: 'USS New Hampshire Attack Sub', type: 'vehicle', bookPage: 'r3.187', field: 'bookPage', from: 'r3.187', to: 'r3.188' },
   { name: 'KM Triton Class Submarine', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.speed.value', from: 0, to: 30 },
   { name: 'KM Triton Class Submarine', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.speed.base', from: 0, to: 30 },
   { name: 'KM Triton Class Submarine', type: 'vehicle', bookPage: 'r3.188', field: 'attributes.accel.value', from: 10, to: 1 },
@@ -176,6 +177,7 @@ export const ROWS = [
   { name: 'Smoke (IR) Mortar Round', type: 'ammunition', bookPage: 'cc.43', field: 'streetIndex', from: '3', to: '2' },
   // D. BattleTac Master Component — CC p.54
   { name: 'Master Component', type: 'gear', bookPage: 'cc.55', field: 'availability', from: '1/1mth', to: '12/1mth' },
+  { name: 'Master Component', type: 'gear', bookPage: 'cc.55', field: 'bookPage', from: 'cc.55', to: 'cc.54' },
   // D. Armour — CC pp.46-51
   { name: 'Heavy Military Armor', type: 'armor', bookPage: 'cc.51', field: 'availability', from: '28/1mth', to: '28/2mth' },
   { name: 'Armante "Dallas" Jacket', type: 'armor', bookPage: 'cc.46', field: 'concealability', from: '14', to: '12' },
@@ -206,6 +208,7 @@ export const ROWS = [
   { name: 'Internal GPS', type: 'cyberware', bookPage: 'mm.17', field: 'availability', from: '6/8 days', to: '5/6 days' },
   { name: 'Interal Voice Mask', type: 'cyberware', bookPage: 'mm.18', field: 'legalCode', from: 'Legal', to: '6P-Q' },
   { name: 'Data Compactor', type: 'cyberware', bookPage: 'mm.22', field: 'cost', from: 9000, to: 9500 },
+  { name: 'Data Compactor', type: 'cyberware', bookPage: 'mm.22', field: 'cost', from: 28000, to: 28500, level: 3 },   // p.20, a rated copy
   { name: 'Data Filter', type: 'cyberware', bookPage: 'mm.21', field: 'legalCode', from: '2P-R', to: 'Legal' },
   { name: 'Invoked Memory Stim', type: 'cyberware', bookPage: 'mm.21', field: 'availability', from: '4/48 hours', to: '10/2 months' },
   { name: 'Chipjack, Multi-slot 2', type: 'cyberware', bookPage: 'mm.22', field: 'streetIndex', from: 1, to: 0.9 },
