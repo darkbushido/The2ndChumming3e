@@ -278,7 +278,8 @@
       "0e8dfd7271f852d2",
       "46c42a7a6397b8da",
       "d58edf367028f9b8",
-      "4f12864632883302"
+      "4f12864632883302",
+      "6f5c906be3136bdd"
     ],
     "effects": [],
     "folder": "20e4db2a3174fd08",
@@ -778,6 +779,42 @@
         "createdTime": 1788319811564,
         "modifiedTime": 1788319811564,
         "lastModifiedBy": null
+      }
+    },
+    "!actors.items!BNFhAogDxlAk3cj5.6f5c906be3136bdd": {
+      "name": "Medkit",
+      "type": "medical",
+      "system": {
+        "category": "Biotech",
+        "rating": 3,
+        "weight": "3",
+        "cost": 200,
+        "availability": "2/24hrs",
+        "streetIndex": "1.5",
+        "bookPage": "sr3.304",
+        "notes": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A first-aid kit rated 3 in Biotech terms: with it a medic treats a wound; without any kit the target number is +4. Supplies run out on a bad roll. <em>(SR3 p.304)</em></p><p><strong>In this system:</strong> Automated: price, availability and Legality are tracked; the 🩹 Healing flow offers it where the book uses it (SR3 pp.125-129, 304-305) and rolls the medic's Biotech test against the First Aid Table — nothing applies until the buttons are clicked. By hand: everything else it does at the table — the GM applies it.</p></div>",
+        "legality": "Legal"
+      },
+      "_id": "6f5c906be3136bdd",
+      "img": "systems/The2ndChumming3e/styles/icons/medical-medkit.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.364",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": "0.4.5",
+        "createdTime": 1784690542953,
+        "modifiedTime": 1789435951595,
+        "lastModifiedBy": "ge55aFMax5sNd2Ho",
+        "compendiumSource": "Compendium.The2ndChumming3e.sr3e-sr3-medical.Item.ca45bfc015c3181c",
+        "duplicateSource": null,
+        "exportSource": null
       }
     },
     "!actors.items!BNFhAogDxlAk3cj5.7ROpJHVccrZWGchT": {

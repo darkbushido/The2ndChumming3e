@@ -398,10 +398,10 @@
     },
     "!actors.items!GYTt86WFUcPhaeTa.933f397057decc84": {
       "_id": "933f397057decc84",
-      "name": "Accounting (or other appropriate profes- sional skill)",
+      "name": "Accounting (or other appropriate professional skill)",
       "type": "skill",
       "system": {
-        "skillName": "Accounting (or other appropriate profes- sional skill)",
+        "skillName": "Accounting (or other appropriate professional skill)",
         "rating": 3,
         "linkedAttribute": "intelligence",
         "category": "Street knowledge",

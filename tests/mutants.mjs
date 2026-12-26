@@ -12398,5 +12398,21 @@ MUTANTS.push(
     was:    'the chase had no boat rows, so a boat actor started on the car (SR3 p.140)',
     impl:   () => 'car',
   },
+  {
+    id: 'contacts-doubled-attribute-stays', suite: 'johnson-corrections',
+    was: 'Contacts held the boosted figure as the base while their ware added it again: the Freedom Fighter had Quickness 7 for a printed 3 (5) (found 2026-12-25, LBB p.46)',
+    module: '../scripts/data/johnson-corrections.mjs', klass: 'JohnsonCorrections', method: 'actorUpdate', impl: () => null,
+  },
+  {
+    id: 'contacts-correction-ignores-the-ware', suite: 'johnson-corrections',
+    was: 'Lowering a base without checking that the implant still adds the bonus would take it off a copy whose ware was removed',
+    module: '../scripts/data/johnson-corrections.mjs', klass: 'JohnsonCorrections', method: 'bonus', impl: () => 99,
+  },
+  {
+    id: 'contacts-correction-overwrites-edits', suite: 'johnson-corrections',
+    was: 'A correction matched by name alone would rewrite a skill the GM had raised',
+    module: '../scripts/data/johnson-corrections.mjs', klass: 'JohnsonCorrections', method: 'itemUpdate',
+    impl: (item, rule) => (item.name === rule.name && item.type === rule.type ? { ...rule.set } : null),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

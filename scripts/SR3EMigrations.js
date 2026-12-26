@@ -83,6 +83,7 @@ import { ArchetypeFixes } from './data/archetype-fixes.mjs';
 import { VirtualInstructor } from './data/virtual-instructor.mjs';
 import { JohnsonGrades } from './data/johnson-grades.mjs';
 import { JohnsonStubs } from './data/johnson-stubs.mjs';
+import { JohnsonCorrections } from './data/johnson-corrections.mjs';
 import { MeleeReach } from './data/melee-reach.mjs';
 import { ContactLevels } from './data/contacts.mjs';
 import { AmbidexterityMigration } from './data/ambidexterity-migration.mjs';
@@ -1329,6 +1330,21 @@ const MIGRATIONS = [
      * World items, actors and unlinked tokens. Idempotent (the type is no longer Regular).
      */
     fixItem: item => HollowPoint.fixItem(item, i => WeaponDescriptions.fixItem(i)?.['system.description']),
+  },
+
+  {
+    version: '0.10.0',
+    label: 'Little Black Book contacts match the printed pages: attributes, skills, gear, powers and ratings (LBB pp.38-68)',
+    /**
+     * Every printed block was re-read. Rule and table in `JohnsonCorrections` (`scripts/data/johnson-corrections.mjs`, pure,
+     * tested): boosted figures stored as the base (counted twice with the ware), skill names no weapon could find, lost
+     * skills, gear and cyberware, adept powers with no bonus, ratings stored as quantities.
+     *
+     * ⚠ **This OVERWRITES and removes, and argues for it:** each change only while the copy still holds exactly the shipped
+     * value, on a contact whose compendiumSource names the pack entry (else an NPC of its exact name). World actors and
+     * unlinked tokens. Idempotent.
+     */
+    fixActorItems: actor => JohnsonCorrections.migrate(actor),
   },
 ];
 

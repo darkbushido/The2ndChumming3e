@@ -663,10 +663,10 @@
     },
     "!actors.items!2jURt6imZxENHGtX.53f0b9ef9cc10af1": {
       "_id": "53f0b9ef9cc10af1",
-      "name": "Shotgun",
+      "name": "Shotguns",
       "type": "skill",
       "system": {
-        "skillName": "Shotgun",
+        "skillName": "Shotguns",
         "rating": 4,
         "linkedAttribute": "quickness",
         "category": "Combat skills",

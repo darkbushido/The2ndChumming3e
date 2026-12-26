@@ -289,7 +289,8 @@
       "0ff02892456462d6",
       "50ba9e1f4b91cce9",
       "5a468a8d65ab1473",
-      "051633e188521d53"
+      "051633e188521d53",
+      "6148a36791baa7cb"
     ],
     "effects": [],
     "folder": "1d8a3ad0f30e8fb9",
@@ -677,6 +678,41 @@
         "lastModifiedBy": null
       }
     },
+    "!actors.items!9BdiJphXIGFuZs8e.6148a36791baa7cb": {
+      "_id": "6148a36791baa7cb",
+      "name": "Talismongering",
+      "type": "skill",
+      "system": {
+        "skillName": "Talismongering",
+        "rating": 7,
+        "linkedAttribute": "intelligence",
+        "category": "Street knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788319811402,
+        "modifiedTime": 1788319811402,
+        "lastModifiedBy": null
+      }
+    },
     "!actors.items!9BdiJphXIGFuZs8e.62710995ce7ec7fd": {
       "_id": "62710995ce7ec7fd",
       "name": "Negotiation",
@@ -902,7 +938,8 @@
         "drain": "",
         "target": "",
         "bookPage": "",
-        "description": ""
+        "description": "",
+        "force": 4
       },
       "_id": "LyziONXZLh8rs2ui",
       "img": "systems/The2ndChumming3e/styles/icons/spell-combat-physical.svg",

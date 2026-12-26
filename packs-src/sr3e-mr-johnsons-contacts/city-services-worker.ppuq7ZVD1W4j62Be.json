@@ -264,7 +264,12 @@
       "7634276ad164ea7e",
       "a26dcf7ae6794408",
       "4c78fb3638fe3e9e",
-      "b6c519e062ef0584"
+      "b6c519e062ef0584",
+      "bd33320b1f798e8f",
+      "1f27320b52c605fd",
+      "e8d91cbdf18e8579",
+      "4dd70ae117ef4433",
+      "d41996c8a77b7942"
     ],
     "effects": [],
     "folder": "4a28a67b368b6226",
@@ -358,6 +363,41 @@
         "systemVersion": null,
         "createdTime": 1788319812053,
         "modifiedTime": 1788319812053,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!ppuq7ZVD1W4j62Be.1f27320b52c605fd": {
+      "_id": "1f27320b52c605fd",
+      "name": "City Knowledge",
+      "type": "skill",
+      "system": {
+        "skillName": "City Knowledge",
+        "rating": 5,
+        "linkedAttribute": "intelligence",
+        "category": "Street knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788319811402,
+        "modifiedTime": 1788319811402,
         "lastModifiedBy": null
       }
     },
@@ -501,6 +541,41 @@
         "systemVersion": null,
         "createdTime": 1788319812054,
         "modifiedTime": 1788319812054,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!ppuq7ZVD1W4j62Be.4dd70ae117ef4433": {
+      "_id": "4dd70ae117ef4433",
+      "name": "Gang Territories",
+      "type": "skill",
+      "system": {
+        "skillName": "Gang Territories",
+        "rating": 3,
+        "linkedAttribute": "intelligence",
+        "category": "Street knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788319811402,
+        "modifiedTime": 1788319811402,
         "lastModifiedBy": null
       }
     },
@@ -777,6 +852,41 @@
         "lastModifiedBy": null
       }
     },
+    "!actors.items!ppuq7ZVD1W4j62Be.bd33320b1f798e8f": {
+      "_id": "bd33320b1f798e8f",
+      "name": "[Specialty Skill (Electrical Systems, Sewers, etc.)]",
+      "type": "skill",
+      "system": {
+        "skillName": "[Specialty Skill (Electrical Systems, Sewers, etc.)]",
+        "rating": 5,
+        "linkedAttribute": "intelligence",
+        "category": "Street knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788319811402,
+        "modifiedTime": 1788319811402,
+        "lastModifiedBy": null
+      }
+    },
     "!actors.items!ppuq7ZVD1W4j62Be.bddfcccbe5775e71": {
       "_id": "bddfcccbe5775e71",
       "name": "Electronics",
@@ -809,6 +919,76 @@
         "systemVersion": null,
         "createdTime": 1788319812053,
         "modifiedTime": 1788319812053,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!ppuq7ZVD1W4j62Be.d41996c8a77b7942": {
+      "_id": "d41996c8a77b7942",
+      "name": "Horror Trids",
+      "type": "skill",
+      "system": {
+        "skillName": "Horror Trids",
+        "rating": 4,
+        "linkedAttribute": "intelligence",
+        "category": "Street knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788319811402,
+        "modifiedTime": 1788319811402,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!ppuq7ZVD1W4j62Be.e8d91cbdf18e8579": {
+      "_id": "e8d91cbdf18e8579",
+      "name": "Combat Biker",
+      "type": "skill",
+      "system": {
+        "skillName": "Combat Biker",
+        "rating": 3,
+        "linkedAttribute": "intelligence",
+        "category": "Street knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788319811402,
+        "modifiedTime": 1788319811402,
         "lastModifiedBy": null
       }
     },

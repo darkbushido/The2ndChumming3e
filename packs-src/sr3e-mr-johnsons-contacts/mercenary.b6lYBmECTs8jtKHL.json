@@ -12,20 +12,20 @@
       "notes": "<p>Mr. Johnson's Little Black Book, p.40. PR 4. Karma Pool 4.</p>",
       "attributes": {
         "body": {
-          "base": 7,
-          "value": 7,
-          "mod": 0,
-          "force": 0
-        },
-        "quickness": {
           "base": 6,
           "value": 6,
           "mod": 0,
           "force": 0
         },
+        "quickness": {
+          "base": 4,
+          "value": 4,
+          "mod": 0,
+          "force": 0
+        },
         "strength": {
-          "base": 7,
-          "value": 7,
+          "base": 5,
+          "value": 5,
           "mod": 0,
           "force": 0
         },

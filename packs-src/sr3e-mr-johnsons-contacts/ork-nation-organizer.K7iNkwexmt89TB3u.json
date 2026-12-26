@@ -789,14 +789,14 @@
       }
     },
     "!actors.items!K7iNkwexmt89TB3u.itOJ4QIUjBNKwN0G": {
-      "name": "Micro-transceiver",
+      "name": "Micro-transceiver [Rating 4]",
       "type": "gear",
       "system": {
-        "quantity": 3,
+        "quantity": 1,
         "cost": 0,
         "weight": 0,
         "description": "",
-        "rating": null
+        "rating": 4
       },
       "_id": "itOJ4QIUjBNKwN0G",
       "img": "systems/The2ndChumming3e/styles/icons/gear-case.svg",

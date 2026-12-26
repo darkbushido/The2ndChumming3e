@@ -284,7 +284,8 @@
       "6e17dd6ebddf080e",
       "2e2b65b760f93cf7",
       "2db0471cb1f8710c",
-      "52b4858a669f0b92"
+      "52b4858a669f0b92",
+      "0f54735957388fbf"
     ],
     "effects": [],
     "folder": "1d8a3ad0f30e8fb9",
@@ -378,6 +379,41 @@
         "systemVersion": null,
         "createdTime": 1788319811926,
         "modifiedTime": 1788319811926,
+        "lastModifiedBy": null
+      }
+    },
+    "!actors.items!i9Xj7a03tQrOWxNE.0f54735957388fbf": {
+      "_id": "0f54735957388fbf",
+      "name": "Woodworking",
+      "type": "skill",
+      "system": {
+        "skillName": "Woodworking",
+        "rating": 4,
+        "linkedAttribute": "intelligence",
+        "category": "Street knowledge",
+        "skillType": "knowledge",
+        "specialisation": "",
+        "specialisations": [],
+        "force": 0,
+        "description": ""
+      },
+      "img": "systems/The2ndChumming3e/styles/textures/skills-default.webp",
+      "effects": [],
+      "folder": null,
+      "sort": 0,
+      "ownership": {
+        "default": 0,
+        "ge55aFMax5sNd2Ho": 3
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "coreVersion": "14",
+        "systemId": "The2ndChumming3e",
+        "systemVersion": null,
+        "createdTime": 1788319811402,
+        "modifiedTime": 1788319811402,
         "lastModifiedBy": null
       }
     },
@@ -860,7 +896,8 @@
         "drain": "",
         "target": "",
         "bookPage": "",
-        "description": ""
+        "description": "",
+        "force": 4
       },
       "_id": "al9XPn3N0p1gyhtJ",
       "img": "systems/The2ndChumming3e/styles/icons/spell-combat-physical.svg",
@@ -1181,7 +1218,8 @@
         "drain": "",
         "target": "",
         "bookPage": "",
-        "description": ""
+        "description": "",
+        "force": 6
       },
       "_id": "kldggePSIA6ib1Xy",
       "img": "systems/The2ndChumming3e/styles/icons/spell-combat-physical.svg",

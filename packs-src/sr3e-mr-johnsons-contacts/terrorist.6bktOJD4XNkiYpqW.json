@@ -1125,10 +1125,10 @@
     },
     "!actors.items!6bktOJD4XNkiYpqW.e301b34e3380cfc0": {
       "_id": "e301b34e3380cfc0",
-      "name": "Assault Rifle",
+      "name": "Assault Rifles",
       "type": "skill",
       "system": {
-        "skillName": "Assault Rifle",
+        "skillName": "Assault Rifles",
         "rating": 6,
         "linkedAttribute": "quickness",
         "category": "Combat skills",

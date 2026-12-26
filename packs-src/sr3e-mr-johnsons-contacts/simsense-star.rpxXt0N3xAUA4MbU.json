@@ -436,13 +436,13 @@
     },
     "!actors.items!rpxXt0N3xAUA4MbU.968a0b1d28f48f69": {
       "_id": "968a0b1d28f48f69",
-      "name": "SimLink Simrig [1]",
+      "name": "SimLink Simrig [8]",
       "type": "cyberware",
       "img": "systems/The2ndChumming3e/styles/icons/cyber-datajack.svg",
       "system": {
         "cyberwareCategory": "Rigger",
         "essenceCost": 0.6,
-        "cost": 80000,
+        "cost": 150000,
         "availability": "3/5 days",
         "streetIndex": 2,
         "legalCode": "Legal",
@@ -451,7 +451,7 @@
         "isReplacement": false,
         "bookPage": "sr3.302",
         "grade": "Standard",
-        "rating": 1,
+        "rating": 8,
         "description": "<div class=\"sr3e-ware-note\"><p><strong>What it does:</strong> A simsense rig records or plays full sensory simsense, and lets its owner feel a recording or a rigged vehicle's view. <em>(SR3 p.302)</em></p><p><strong>In this system:</strong> Automated: Essence 0.6 (Standard grade) counts against the character the moment it is installed — Essence loss is permanent (M&M p.147); Stress Points are tracked on the item (M&M pp.124-131); the GM rolls the Stress Test when a wound effect hits it. By hand: anything of its effect that no field carries — the GM applies it.</p></div>",
         "neurological": true
       },

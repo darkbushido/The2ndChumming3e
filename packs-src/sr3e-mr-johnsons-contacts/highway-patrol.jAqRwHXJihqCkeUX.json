@@ -385,10 +385,10 @@
     },
     "!actors.items!jAqRwHXJihqCkeUX.1a61d5ab5d1ee3f3": {
       "_id": "1a61d5ab5d1ee3f3",
-      "name": "SMG",
+      "name": "Submachine Guns",
       "type": "skill",
       "system": {
-        "skillName": "SMG",
+        "skillName": "Submachine Guns",
         "rating": 5,
         "linkedAttribute": "quickness",
         "category": "Combat skills",
