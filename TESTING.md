@@ -5773,3 +5773,12 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] Spawnworm: Drain picks the highest program; it shows −N 🪱 on the sheet; Next Combat Turn keeps eating it, marks it crashed at 0 and moves on.
 - [ ] Remove, MPCP: TN 6 + rating − Disinfect; the success card's click takes the record off. A player cannot press another decker's buttons.
 
+## 258. 📋 The Nullsheen import checks the character against the creation rules (TODO 437; JS, **reload all clients**; a world whose importer macro is current)
+*Made-up exports only: a legal human street samurai, and a copy with two categories on one priority letter, a specialised skill, a clip of the wrong size and no language above 2.*
+
+- [ ] Import the legal one: a whispered *Creation check* card says nothing is over a limit, lists what passed and the money left; a player who is not the importer and not a GM does not see it.
+- [ ] Import the faulty one: the card lists each fault under *Over the limit* or *Worth a look* with its page, and a pop-up gives the counts. Names with `<` in them show as text.
+- [ ] The actor's ratings, nuyen and items are the same as before this change (the specialised skill keeps its rating).
+- [ ] A character with Karma spent: one "past creation" line and no budget lines.
+- [ ] One real export from each generator method in use (priority, point-based, Sum to Ten): note what its `cgmethod` says, and that no budget error is false.
+- [ ] A real magician adept and a real aspected magician: the Magic priority and Spell Point lines match a hand check.

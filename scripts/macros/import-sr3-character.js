@@ -839,4 +839,24 @@ if (racial.belowOne.length) {
     { permanent: true });
 }
 
+/* The creation rules check (TODO 437): what is over a limit or worth a look, on a card of its own, whispered to the importer and the
+ * GM. It only reads — nothing above is changed by it. The rule is system code (`CreationCheck`, scripts/data/creation-check.mjs). */
+try {
+  const Check = game.sr3e.CreationCheck;
+  if (Check) {
+    const result = Check.check(cj, {
+      items, attributes: ra, magicType: actorData.system.magicType ?? '',
+      tradition: actorData.system.magicTradition || actorData.system.magicTraditionName || '',
+      weaponSkills: game.sr3e.SR3EItem?.WEAPON_SKILL_MAP,
+    });
+    await ChatMessage.create({
+      content: Check.html(result, actor.name),
+      whisper: [...new Set([game.user.id, ...ChatMessage.getWhisperRecipients('GM').map(u => u.id)])],
+    });
+    ui.notifications.info(`"${actor.name}": ${Check.brief(result)}`);
+  }
+} catch (err) {
+  console.error('SR3 Import | the creation check failed; the import itself is done.', err);
+}
+
 actor.sheet.render(true);

@@ -267,6 +267,8 @@ What the hand check found, so what it must catch at least:
 Build the rules as a pure module with those three mistakes as made-up fixtures (never the players' own files). A character already
 played, with Karma spent, is past creation: the report should say so and skip the budget lines.
 
+**Built** (`scripts/data/creation-check.mjs`, card on import, TESTING §258). **Left:** the live walk of §258 with real exports, and the maintainer's call on importing a specialized skill with its base lowered.
+
 ### 🧪 Live checks
 
 ## 328. Walk #267's step 3 from Player2's seat — **found in the TODO audit, 2026-12-02**

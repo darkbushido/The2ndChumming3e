@@ -15,7 +15,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `electronic-warfare.md` efef37b93ca8
 - `essence-and-cyberware.md` 52585a8f3afc
 - `initiative-and-vehicles.md` 46a78551b1c2
-- `karma-and-economy.md` e8b914e9a089
+- `karma-and-economy.md` d4ee4ee9de1c
 - `magic.md` a863f910d9ac
 - `matrix.md` f28459620892
 - `melee-combat.md` b395214f23de
@@ -107,7 +107,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Contacts — SR3 Level 1-3 · TODO 269** — SR3 p.255-256, SR3 p.256, SR3 p.255, SR3 p.254 — scripts/data/contacts.mjs
 - **The Shadowrun Companion's contact rules — SRComp pp.59-72 · TODO 431** — COMP p.59-72, COMP p.60, COMP p.62-63, COMP p.63, COMP p.63-64, COMP p.68-72 — scripts/data/companion-contacts.mjs, scripts/SR3EContactRules.js
 - **Edges and Flaws — SRComp pp.15-31 (and Ambidexterity, CC pp.96-97) · TODO 432** — COMP p.15-31, CC p.96-97, COMP p.16, COMP p.32 — scripts/data/edges-flaws-catalog.mjs, scripts/data/edges-flaws.mjs, edges-flaws-view.mjs, scripts/SR3EEdgesFlaws.js, tools/build-edges-flaws.mjs
-- **The hooks of TODO 434 — what each one does (all warn and offer; nothing is applied unasked)** — SR3 p.109, COMP p.28-29, COMP p.25, COMP p.22, COMP p.29, SR3 p.61-62, ? p.63 — scripts/data/nullsheen-edges.mjs, scripts/data/nullsheen-chargen.mjs
+- **The hooks of TODO 434 — what each one does (all warn and offer; nothing is applied unasked)** — SR3 p.109, COMP p.28-29, COMP p.25, COMP p.22, COMP p.29, SR3 p.61-62, ? p.63, SR3 p.54, SR3 p.57, SR3 p.58, SR3 p.59, MITS p.22, COMP p.16 — scripts/data/nullsheen-edges.mjs, scripts/data/nullsheen-chargen.mjs, scripts/data/creation-check.mjs
 
 ## magic
 - **Astral state** — SR3 p.41, SR3 p.62, MITS p.58, SR3 p.172-173, SR3 p.166-167, SR3 p.174, MITS p.83, SR3 p.174-175, SR3 p.176, SR3 p.172-174, SR3 p.184, MITS p.105, MITS p.107 — scripts/data/token-senses.mjs, scripts/SR3ESenses.js, scripts/data/astral-barrier.mjs, tests/astral-barrier.test.mjs, scripts/data/initiate-astral.mjs, tests/initiate-astral.test.mjs, scripts/data/astral-projection.mjs, scripts/SR3EAstralDomains.js, scripts/data/day-night.mjs, tests/day-night.test.mjs, scripts/data/spirit-domains.mjs, tests/astral-domains.test.mjs
