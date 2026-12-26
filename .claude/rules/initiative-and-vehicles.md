@@ -40,6 +40,8 @@ Both end the round and prompt the GM to re-roll.
 - **A score edited, or a latecomer rolled, mid-round keeps everyone's turn** (`RoundQueue.hold`): acted stays acted, the one acting still
   acts, the rest follow in the new order; a pass that is over is over. ⚠ The index alone used to be held (a fighter went twice, another
   lost a turn), and one latecomer's roll restarted the round (up to 0.9.1). While the first slot is up, the highest simply goes first.
+- **Ties** (SR3 p.102, `data/initiative-ties.mjs`): first-pass Score (the `initiative` they tie on), adjusted Reaction, unaugmented
+  Reaction (natural Quickness + Intelligence, halved, rounded down), then 1D6 re-rolled while tied.
 - **The defeated get no turns** (TODO 252): `buildRoundQueue` and `_assignTieBreaks` skip `isDefeated` (a full
   track sets it, `updateActor` in sr3e.js), and the round's whole-combat re-roll skips them. They stay on the
   tracker; healed, they act again from the next round. Knocked out mid-round, they keep that round's slots.

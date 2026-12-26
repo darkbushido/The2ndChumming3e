@@ -12370,5 +12370,12 @@ MUTANTS.push(
     source: { file: 'scripts/data/orthodox-ic.mjs', to: 'CAMO: /^\\s*ca(mo|rom)\\b/i,', from: 'CAMO: /^\\s*carom\\b/i,' },
     was:    'the trace looked for a "Carom" utility, an OCR misreading, so a real Camo program was never found (Matrix p.70)',
   },
+  {
+    id:     'initiative-ties-skip-unaugmented-reaction',
+    suite:  'initiative',
+    module: '../scripts/data/initiative-ties.mjs', klass: 'InitiativeTies', method: 'unaugmented',
+    was:    'combatants level on Reaction went straight to the 1D6, skipping unaugmented Reaction (SR3 p.102)',
+    impl:   () => 0,
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

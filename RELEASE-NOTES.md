@@ -15,6 +15,7 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 
 ### Rules that changed
 
+- **Initiative ties follow the book's order** (SR3 p.102): after adjusted Reaction, the higher unaugmented Reaction goes first, and only then the 1D6.
 - **The Trace IC's location cycle now finds your Camo utility** (Matrix pp.70, 104): it had been looked up as "Carom", a misreading. A program named Carom still counts.
 - **A combat maneuver caps the other icon's Hacking Pool** at its Sensor dice, as the mover's is capped (SR3 p.44).
 - ⚠ **Slow (Orthodox) is a real Opposed Test** (SR3 p.222): the Slow Rating rolls against the Security Value and the Security Value against the Slow Rating, instead of both at the attack's target number.

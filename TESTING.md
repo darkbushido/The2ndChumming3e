@@ -349,6 +349,8 @@ Formula: `⌊(INT + MPCP) / 3⌋` where MPCP comes from the equipped cyberdeck. 
 
 ## 4. Initiative - Passed
 
+- [ ] **Tie order** (SR3 p.102): two combatants with the same score and the same Reaction, one of them augmented (lower natural Quickness/Intelligence) → the other acts first with no tie-break card; equal on both → the 1D6 card appears.
+
 ### Physical (default) - passed
 Formula: `REA + woundMod` base + `initiativeDice d6` (wired reflexes add to REA and grant extra dice)
 **In:** REA 4, no wounds, no cyber → **Out:** rolls `4 + 1d6`, result 5–10.

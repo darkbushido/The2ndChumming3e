@@ -16,6 +16,7 @@
 import { installGlobals, useScriptedRolls } from './helpers/foundry.mjs';
 installGlobals();
 const { SR3ECombat } = await import('../scripts/documents/SR3ECombat.js');
+const { InitiativeTies } = await import('../scripts/data/initiative-ties.mjs');
 
 export const name = 'initiative';
 
@@ -251,6 +252,25 @@ export async function run(t) {
     let threw = false;
     try { await combat._endOfTurnReset(); } catch { threw = true; }
     t.is('a combatant with no actor is skipped, not fatal', threw, false);
+  }
+
+  /* ---- SR3 p.102: adjusted Reaction, then unaugmented Reaction, then 1D6 ---- */
+  {
+    const who = (id, rea, q, i) => ({ id, actor: { system: { attributes: { reaction: { value: rea }, quickness: { base: q }, intelligence: { base: i } } } } });
+    const ids = list => InitiativeTies.runs(list).map(r => r.map(c => c.id).join('+'));
+    t.is('unaugmented Reaction is (natural Quickness + natural Intelligence) / 2, rounded down', InitiativeTies.unaugmented(who('x', 9, 4, 5).actor), 4);
+    t.eq('adjusted Reaction decides first', ids([who('natural', 6, 6, 6), who('wired', 8, 3, 3)]), ['wired', 'natural']);
+    t.eq('…level on it, the higher unaugmented Reaction goes first', ids([who('wired', 8, 3, 3), who('natural', 8, 6, 6)]), ['natural', 'wired']);
+    t.eq('…level on both, they are left for the dice', ids([who('a', 5, 4, 6), who('b', 5, 6, 4), who('c', 4, 6, 6)]), ['a+b', 'c']);
+    t.is('an actor with no natural attributes falls back to its Reaction', InitiativeTies.unaugmented({ system: { attributes: { reaction: { value: 7 } } } }), 7);
+  }
+  {
+    const { combat } = makeCombat([['aa', 12, 6], ['zz', 12, 6]]);
+    const [aa, zz] = combat.combatants.contents;
+    Object.assign(aa.actor.system.attributes, { quickness: { base: 3 }, intelligence: { base: 3 } });
+    Object.assign(zz.actor.system.attributes, { quickness: { base: 5 }, intelligence: { base: 5 } });
+    await combat._assignTieBreaks();
+    t.eq('the tracker ranks by unaugmented Reaction without rolling', combat.buildRoundQueue().filter(s => s.pass === 1).map(s => s.id), ['zz', 'aa']);
   }
 
   /* ---- TODO 242: the tracker lists tied combatants in the order they act ---- */
