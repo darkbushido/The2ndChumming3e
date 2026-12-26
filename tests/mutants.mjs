@@ -12343,5 +12343,15 @@ MUTANTS.push(
     was:    'an attack rolled the first skill whose name contained the weapon skill, so Pistols B/R fired a pistol',
     impl(items, wanted) { return [...(items ?? [])].find(i => i.type === 'skill' && i.name.includes(wanted)); },
   },
+  {
+    id: 'focus-priced-by-name-only', suite: 'foci-stack',
+    source: { file: 'scripts/sheets/SR3EActorSheet.js', to: '        // A stacked focus\'s other purposes', from: "        if (!type || type.key === 'expendable') continue;\n        // A stacked focus\'s other purposes" },
+    was: 'Spend Karma never offered a stacked purpose unless the item\'s name matched the bonding table (found live, 2026-12-26)',
+  },
+  {
+    id: 'stacked-focus-button-names-the-wrong-force', suite: 'foci-stack',
+    source: { file: 'scripts/documents/SR3EItem.js', to: 'force: Foci.resistForce(focusPick.focus)', from: 'force: Foci.currentForce(focusPick.focus)' },
+    was: 'the resist button named the first purpose\'s Force while the roll used the highest (SR3 p.176)',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

@@ -268,7 +268,7 @@ export class SR3EWard {
         : `<button type="button" class="sr-assign-damage-btn" data-payload='${pay({ wardActorId: ctx.wardRef, boxes: r.net })}'>🩸 Take ${r.net} Force off ${ctx.name}</button>`;
       if (r.zero) buttons += `<br><button type="button" class="sr-object-destroy-btn" data-payload='${pay({ ...ctx, actorId: ctx.attackerRef })}'>💀 Charisma Test vs ${AstralObject.destroyTN(ctx.originalForce)} to destroy ${ctx.name}</button>`;
     } else if (r.winner === 'object') {
-      body = `${ctx.name} wins by ${r.net}: ${attacker?.name}'s ${ctx.spirit ? 'Force' : 'Magic Attribute'} is reduced by ${r.net} (regained at 1 point an hour).`;
+      body = `${ctx.name} wins by ${r.net}: ${attacker?.name}'s ${ctx.spirit ? 'Force' : 'Magic Attribute'} is reduced by ${r.net} (${ctx.spirit ? 'SR3 p.177 gives a recovery rate for Magic only: the GM gives a spirit\'s Force back' : 'regained at 1 point an hour'}).`;
       buttons = `<button type="button" class="sr-object-backlash-btn" data-payload='${pay({ attackerRef: ctx.attackerRef, net: r.net, spirit: ctx.spirit })}'>↘ Reduce ${attacker?.name}'s ${ctx.spirit ? 'Force' : 'Magic'} by ${r.net}</button>`;
     } else {
       body = 'A tie — neither side gains ground.';

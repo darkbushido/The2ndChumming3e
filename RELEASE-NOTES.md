@@ -85,6 +85,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Stacked foci**: Spend Karma offers every unbonded purpose whatever the item is called, and a spell aimed at one names the Force it really resists with.
 - **Attacks use the right skill**: a character with Pistols B/R no longer rolls it for a pistol, and Assault Rifles no longer stands in for Rifles.
 - **Two Matrix card buttons are styled like the rest again** (the IC Condition Monitor button and the IC roll button).
 - **Orthodox Matrix: no Hacking Pool on cold ASIST or AR.** Only a decker on hot ASIST (VR-Hot) has one (Matrix p.26). The sheet says why the pool is missing. Matrix Defragged is unchanged.
