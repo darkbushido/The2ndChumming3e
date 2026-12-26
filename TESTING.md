@@ -5751,3 +5751,12 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] Compendium: the Sony CTY-360 deck reads Firewall 0 and Response 1; the USS New Hampshire reads Speed 50, Accel 4, Signature 7, Autonav 4; Nightvision reads Target 6(V), Drain +1(L); the Power Cord costs 150.
 - [ ] A character who owned the old Sony CTY-360, Flex Hands (cost 0) and Nightvision: after the migration they read the new figures, and the "At the table" text quotes them.
 - [ ] The same character's item with a figure the GM had typed (say a deck Response of 9) keeps it.
+
+## 252. 🖧 Matrix contacts (Matrix pp.126-129, TODO 441; JS and the compendium pack; **reload all clients**, the pack needs `npm run packs:install` with Foundry closed)
+*A runner with Etiquette 4 (Matrix 6) and two contacts, one linked to the pack's Info Broker.*
+
+- [ ] *Mr. Johnson's Contacts* has a **Matrix Contacts** folder with eight entries; the Decker opens with Computer (Decking 7), a Kraftwerk-8 equipped and Essence 3.9.
+- [ ] 🔎 Legwork, Ask the contact: picking the Info Broker contact ticks *A Matrix contact* and picks Etiquette (Matrix); another contact unticks it.
+- [ ] Tick the data haven: the TN drops by 2, a Wrong Party dice box shows 3 (with the Companion closed), and the card has one 👂 button with that many dice, GM only.
+- [ ] A social modifier of +3 raises the TN by 3 in the window and on the card.
+- [ ] Search the Matrix with Shadowland and the data haven both ticked: −2 once, not −4.

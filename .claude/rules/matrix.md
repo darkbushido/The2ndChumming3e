@@ -83,6 +83,11 @@ a row disagrees with the book; `tests/odm-packs.test.mjs` diffs the packs.
   Presentation only, fails visible.
 - Program items keep extra fields in `modules[0]` with `_odmType: 'orthodox'`.
 
+### Matrix contacts · Matrix pp.126-129 (TODO 441)
+`data/matrix-contacts.mjs`, in the Legwork window: Etiquette (Matrix), the GM's social modifier (Matrix p.126, no physical-world modifiers online),
+data haven contact −2 TN and +2D6 Wrong Party (Matrix pp.128-129; Shadowland's −2 is the same bonus, once). The eight statted contacts are generated
+into `sr3e-mr-johnsons-contacts` (folder *Matrix Contacts*) by `node tools/build-matrix-contacts.mjs` from `tools/data/matrix-contacts.mjs`.
+
 ## Matrix rules (Matrix Defragged v2)
 Audited page by page — TODO 119, `audit/matrix-defragged-audit.md`; `tests/matrix-defragged.test.mjs` pins it.
 

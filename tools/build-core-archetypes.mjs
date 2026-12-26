@@ -129,7 +129,7 @@ export function gradedEssenceCost(cost, grade) {
 const parseMag = ammo => { const m = /(\d+)\s*\(\s*([a-z]+)\s*\)/i.exec(String(ammo ?? '')); return m ? { size: Number(m[1]), mech: m[2].toLowerCase() } : null; };
 
 /** The embedded-item skeleton Foundry keeps, beside the system data. */
-function embedded(actorId, seed, src, packName) {
+export function embedded(actorId, seed, src, packName) {
   return {
     _id: idFor(`${actorId}|${seed}`),
     name: src.name, type: src.type, img: restockImage({ name: src.name, type: src.type, system: src.system }) ?? TYPE_ART[src.type] ?? src.img,
@@ -168,7 +168,7 @@ function generic(a, it) {
 }
 
 /** A resolved or generic item → { name, type, img, system, id } (not yet an embedded doc). */
-function resolve(a, it) {
+export function resolve(a, it) {
   const hit = find(it.t, it.n);
   if (!hit) {
     describeUnresolved(a, it);
@@ -207,7 +207,7 @@ function skillMeta(name, tier) {
   return null;
 }
 
-function skillItem(a, s, idx) {
+export function skillItem(a, s, idx) {
   const meta = skillMeta(s.name, s.tier);
   if (!meta && s.tier === 'active') {
     unresolved.push(`${a.name}: skill "${s.name}" (${s.tier}) — not in SR3ESkills`);

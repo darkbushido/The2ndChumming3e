@@ -12701,5 +12701,12 @@ MUTANTS.push(
     was:    'a jacked-in decker acted in the physical world at no penalty (Matrix p.19: +8)',
     impl:   () => ({ mod: 0, note: '' }),
   },
+  {
+    id:     'matrix-haven-counted-twice',
+    suite:  'matrix-contacts',
+    module: '../scripts/data/matrix-contacts.mjs', klass: 'MatrixContacts', method: 'plan',
+    was:    'Shadowland\'s -2 and the data haven\'s -2 stacked, one bonus printed twice (Matrix p.128, SRComp p.66)',
+    impl:   ({ haven = false } = {}) => ({ tnMod: haven ? -2 : 0, parts: [], wrongParty: haven ? { dice: 3, tn: 6 } : null }),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

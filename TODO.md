@@ -129,6 +129,7 @@ surprises (113-116); data searches and Matrix contacts (126-131). First list wha
 **Built so far:** the IC options (MTX pp.83-87: armor, shield, shift, expert offense and defense, cascading, trap, party cluster; `data/orthodox-ic-options.mjs`), live check TESTING 248.
 **Built so far:** the decker interface: pure DNI, reality filter, trodes, ICCM and the RAS override, Orthodox only
 (`data/orthodox-asist.mjs`, TESTING §249). The rest of this item is still open.
+**Built so far:** Matrix contacts (pp.126-129): the eight statted contacts and the Legwork window's Matrix modifiers (`data/matrix-contacts.mjs`, TESTING §252, not yet seen live).
 
 ### ✨ Features & UI
 

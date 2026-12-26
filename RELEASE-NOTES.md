@@ -100,6 +100,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Matrix contacts** (Matrix pp.126-129): the eight statted ones (Decker, Deckmeister, Info Broker, Otaku, Researcher, Security Sysop, Software Pirate, Telecommuting Wage Slave) are in *Mr. Johnson's Contacts*, folder **Matrix Contacts**. The 🔎 Legwork window gains a Matrix contact tick (Etiquette (Matrix)), the GM's Matrix social modifier, and a data haven tick (−2, Wrong Party +2D6).
 - **Attacks use the right skill**: a character with Pistols B/R no longer rolls it for a pistol, and Assault Rifles no longer stands in for Rifles.
 - **Physical dice can be your default.** A new per-player setting (System settings, *Physical dice*) has every roll ask for your successes; Shift-click any roll button to swap for that one roll. Off unless you turn it on. Cancelling the entry window cancels the roll and hands pool dice back. Open Tests and automatic side rolls are still rolled.
 - **Two Matrix card buttons are styled like the rest again** (the IC Condition Monitor button and the IC roll button).

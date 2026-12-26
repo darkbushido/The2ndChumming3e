@@ -22,7 +22,7 @@ export async function run(t) {
   const actors = readdirSync(PACK).filter(f => f.endsWith('.json'))
     .map(f => JSON.parse(readFileSync(join(PACK, f), 'utf8')))
     .filter(g => g._key?.startsWith('!actors!'));
-  t.is("the contacts pack still holds its 62 NPCs (the fixture isn't vacuous)", actors.length, 62);
+  t.is("the contacts pack still holds its 62 NPCs and the 8 Matrix contacts (the fixture isn't vacuous)", actors.length, 70);
   const blind = actors.filter(g => g.doc.prototypeToken?.sight?.enabled !== true).map(g => g.doc.name);
   t.is('every contact token has vision on', blind.join(', '), '');
   const ringless = actors.filter(g => g.doc.prototypeToken?.ring?.enabled !== true).map(g => g.doc.name);

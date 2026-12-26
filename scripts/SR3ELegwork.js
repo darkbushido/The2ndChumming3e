@@ -3,6 +3,7 @@ import { actorFrom, actorRef } from './data/actor-ref.mjs';
 import { ContactLevels, ContactStats } from './data/contacts.mjs';
 import { LegworkCompanion, FriendsOfAFriend, INTERNATIONAL_ROWS, CONTEST_ROWS, FOF_TABLE, SHADOWLAND } from './data/companion-contacts.mjs';
 import { payloadAttr } from './SR3EContactRules.js';
+import { MatrixContacts, PAGE as MATRIX_PAGE } from './data/matrix-contacts.mjs';
 
 /**
  * 🔎 Legwork — asking a contact, keeping an ear to the ground, searching the Matrix · SR3 pp.253-256 (TODO 268).
@@ -135,9 +136,25 @@ export class SR3ELegwork {
         show('#lw-beans-box', !!q('#lw-beans-on')?.checked);
       };
 
+      /* 🖧 Matrix contacts (TODO 441, Matrix pp.126-129): Etiquette (Matrix), the GM's social modifier, a data haven. */
+      const matrixState = comp => {
+        const m = mode();
+        const on = m === MATRIX || (m === ASK && q('#lw-mx-on').checked);
+        show('#lw-mx-on-row', m === ASK);
+        show('#lw-mx-box', on);
+        if (!on) return null;
+        return MatrixContacts.plan({
+          haven: q('#lw-mx-haven').checked, social: num(q('#lw-mx-social').value) ?? 0,
+          shadowland: m === MATRIX && !!q('#lw-shadow')?.checked, others: num(q('#lw-people')?.value) ?? 0, base: comp?.wrongParty ?? null,
+        });
+      };
+
       const recompute = () => {
         syncComp();
         const comp = compState();
+        const mx = matrixState(comp);
+        if (mx?.wrongParty && !q('#lw-mx-wpdice').dataset.typed) q('#lw-mx-wpdice').value = mx.wrongParty.dice;
+        show('#lw-mx-wp-row', !!mx?.wrongParty);
         const m = mode();
         const c = contact();
         const st = stats.get(c?.id);
@@ -151,7 +168,7 @@ export class SR3ELegwork {
         if (!q('#lw-dice').dataset.typed) q('#lw-dice').value = who || m !== EAR ? dice + bonus : '';
         const wounds = Math.max(0, -(Number(runner()?.system?.woundMod) || 0));
         const tn = Legwork.targetNumber({ base: num(q('#lw-tn').value) ?? BASE_TN, mode: m,
-          rushed: q('#lw-rushed').checked, wounds, other: (num(q('#lw-mod').value) ?? 0) + (comp?.tnMod ?? 0) });
+          rushed: q('#lw-rushed').checked, wounds, other: (num(q('#lw-mod').value) ?? 0) + (comp?.tnMod ?? 0) + (mx?.tnMod ?? 0) });
         const d = num(q('#lw-dice').value);
         const parts = [
           m === EAR ? `${esc(c?.name ?? 'The contact')} rolls` : `${esc(runner()?.name ?? '')} rolls`,
@@ -164,7 +181,9 @@ export class SR3ELegwork {
         if (m === ASK && q('#lw-rushed').checked) notes.push('+2 TN for rushing the meet — the rush takes its own Etiquette Test first (SR3 p.254)');
         if (m !== EAR && wounds) notes.push(`+${wounds} TN for ${esc(runner()?.name)}'s wounds`);
         if (comp?.chain.count) notes.push(`${comp.tnMod >= 0 ? '+' : ''}${comp.tnMod} TN for ${comp.chain.count} Friend${comp.chain.count === 1 ? '' : 's'} of a Friend (SRComp p.62)`);
-        if (comp?.wrongParty && m !== MATRIX && q('#lw-wp')?.checked) notes.push(`Wrong Party Test: ${comp.wrongParty.dice}D6 vs TN ${comp.wrongParty.tn} (SRComp p.63)`);
+        if (mx?.parts.length) notes.push(esc(MatrixContacts.text(mx.parts)));
+        if (mx?.wrongParty) notes.push(`Wrong Party Test: ${num(q('#lw-mx-wpdice').value) ?? mx.wrongParty.dice}D6 vs TN ${mx.wrongParty.tn}, +2D6 for the haven (Matrix p.129)`);
+        if (comp?.wrongParty && !mx?.wrongParty && m !== MATRIX && q('#lw-wp')?.checked) notes.push(`Wrong Party Test: ${comp.wrongParty.dice}D6 vs TN ${comp.wrongParty.tn} (SRComp p.63)`);
         if (m === MATRIX) notes.push(`no Hacking Pool; at most ${Legwork.maxSearches(SR3ELegwork.attr(runner(), 'intelligence'))} searches at once (SR3 p.254)`);
         if (m === EAR && !st?.etiquette && !q('#lw-dice').dataset.typed) notes.push('<span style="color:var(--sr-amber)">the contact has no stats — enter its Etiquette dice</span>');
         q('#lw-out').innerHTML = `${parts.join(' ')}${notes.length ? `<div style="font-size:11px;color:var(--sr-muted)">${notes.join(' · ')}</div>` : ''}`;
@@ -186,8 +205,17 @@ export class SR3ELegwork {
           : 'This contact links to no stat block and has no stats — type them in, or leave blank and set the fee by hand.';
         q('#lw-level').value = String(ContactLevels.clamp(c?.system?.level));
         q('#lw-level-note').textContent = c ? ContactLevels.of(c.system?.level).name : '';
+        // A pre-tick from the contact's archetype; the GM can change it.
+        q('#lw-mx-on').checked = MatrixContacts.isMatrixArchetype(c?.system?.archetype);
         fillSpecs();
+        pickMatrixSpec();
         recompute();
+      };
+
+      const pickMatrixSpec = () => {
+        if (mode() !== ASK || !q('#lw-mx-on').checked) return;
+        const opt = [...q('#lw-spec').options].find(o => /^matrix$/i.test(o.value));
+        if (opt) q('#lw-spec').value = opt.value;
       };
 
       const fillContacts = () => {
@@ -201,7 +229,7 @@ export class SR3ELegwork {
       q('#lw-actor').addEventListener('change', () => { delete q('#lw-dice').dataset.typed; fillContacts(); });
       q('#lw-contact').addEventListener('change', () => { delete q('#lw-dice').dataset.typed; loadContact(); });
       el.querySelectorAll('input[name="lw-mode"]').forEach(r => r.addEventListener('change', () => {
-        delete q('#lw-dice').dataset.typed; fillSpecs(); recompute();
+        delete q('#lw-dice').dataset.typed; fillSpecs(); pickMatrixSpec(); recompute();
       }));
       q('#lw-table').addEventListener('change', () => {
         const tn = SR3ELegwork.tableTN(game.tables.get(q('#lw-table').value));
@@ -213,6 +241,9 @@ export class SR3ELegwork {
       if (compOn()) el.querySelector('#lw-comp').addEventListener('change', recompute);
       if (compOn()) el.querySelector('#lw-comp').addEventListener('input', recompute);
       for (const id of ['#lw-tn', '#lw-mod', '#lw-rushed']) { q(id).addEventListener('input', recompute); q(id).addEventListener('change', recompute); }
+      q('#lw-mx-on').addEventListener('change', () => { delete q('#lw-dice').dataset.typed; fillSpecs(); pickMatrixSpec(); recompute(); });
+      for (const id of ['#lw-mx-haven', '#lw-mx-social']) { q(id).addEventListener('input', recompute); q(id).addEventListener('change', recompute); }
+      q('#lw-mx-wpdice').addEventListener('input', () => { q('#lw-mx-wpdice').dataset.typed = '1'; recompute(); });
       // Enter in a number box must not fire the default button mid-edit.
       el.querySelectorAll('input[type="number"]').forEach(n => n.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); }));
       wireState = compState;
@@ -264,6 +295,18 @@ export class SR3ELegwork {
             <input id="lw-int" type="number" min="0" max="20" placeholder="—"/></label>
           <div id="lw-stats-note" style="font-size:10px;color:var(--sr-muted);grid-column:1/-1"></div>
         </div>
+        <label id="lw-mx-on-row" style="display:flex;align-items:center;gap:6px;font-size:12px;margin-top:6px;cursor:pointer">
+          <input id="lw-mx-on" type="checkbox"/> A Matrix contact: Etiquette (Matrix) (${MATRIX_PAGE})</label>
+        <div id="lw-mx-box" style="display:none;margin-top:4px">
+          <label style="${FIELD}" title="Matrix p.126: looks, race and demeanour do not count online; reputation, cred, favours and bargains do. The GM's number.">
+            Matrix social modifier (reputation, cred, favours, bargains)
+            <input id="lw-mx-social" type="number" step="1" value="0"/></label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;cursor:pointer" title="Matrix pp.128-129: Shadowland and its like, bought as a contact (Level 2; the Nexus may be 3).">
+            <input id="lw-mx-haven" type="checkbox"/> Through an underground archive or data haven contact (−2 TN, Wrong Party +2D6)</label>
+          <label id="lw-mx-wp-row" style="${FIELD};display:none">Wrong Party dice
+            <input id="lw-mx-wpdice" type="number" min="1" max="30"/></label>
+          <div style="font-size:10px;color:var(--sr-muted)">A pay or private database is not asked with Etiquette: search it with 🔎 Data search (Matrix p.129).</div>
+        </div>
         ${SR3ELegwork.companionHtml(FIELD)}
         <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-top:6px;cursor:pointer">
           <input id="lw-private" type="checkbox" checked/> Result card to the GM only</label>
@@ -272,13 +315,19 @@ export class SR3ELegwork {
         { label: '🎲 Roll', action: 'roll', default: true, callback: (_e, _b, d) => {
           const q = s => d.element.querySelector(s);
           const m = d.element.querySelector('input[name="lw-mode"]:checked')?.value ?? ASK;
+          const mxOn = m === MATRIX || (m === ASK && q('#lw-mx-on').checked);
+          const shadowland = m === MATRIX && !!q('#lw-shadow')?.checked;
+          const comp = wireState?.() ?? null;
+          const matrix = mxOn ? MatrixContacts.plan({ haven: q('#lw-mx-haven').checked, social: num(q('#lw-mx-social').value) ?? 0,
+            shadowland, others: num(q('#lw-people')?.value) ?? 0, base: comp?.wrongParty ?? null }) : null;
+          if (matrix?.wrongParty) matrix.wrongParty.dice = num(q('#lw-mx-wpdice').value) ?? matrix.wrongParty.dice;
           choice = {
-            mode: m, runnerRef: q('#lw-actor').value, contactId: q('#lw-contact').value,
+            matrix, mode: m, runnerRef: q('#lw-actor').value, contactId: q('#lw-contact').value,
             spec: q('#lw-spec').value, level: num(q('#lw-level').value) ?? 1,
             dice: num(q('#lw-dice').value), baseTN: num(q('#lw-tn').value) ?? BASE_TN, other: num(q('#lw-mod').value) ?? 0,
             rushed: m === ASK && q('#lw-rushed').checked, tableId: q('#lw-table').value,
             cha: num(q('#lw-cha').value), int: num(q('#lw-int').value), private: q('#lw-private').checked,
-            comp: wireState?.() ?? null, offerWrongParty: !!q('#lw-wp')?.checked,
+            comp, offerWrongParty: !!q('#lw-wp')?.checked,
           };
         } },
         { label: 'Cancel', action: 'cancel' },
@@ -327,6 +376,21 @@ export class SR3ELegwork {
     </details>`;
   }
 
+  /** The Matrix book's lines for the card, and its Wrong Party button for a data haven search (TODO 441). */
+  static matrixLines(ctx) {
+    const mx = ctx.matrix;
+    if (!mx) return [];
+    const out = [];
+    if (mx.parts?.length) out.push(`<div class="sr-roll-meta" style="font-size:11px">🖧 ${esc(MatrixContacts.text(mx.parts))}</div>`);
+    if (mx.wrongParty) {
+      if (ctx.mode !== MATRIX) out.push('<div class="sr-roll-meta" style="font-size:11px">Data haven legwork: base time 2D6 hours, divided by the extra successes (Matrix p.129).</div>');
+      const label = `${ctx.runnerName}'s search through a data haven`;
+      out.push(`<div style="margin-top:3px"><button class="sr-wrongparty-btn" data-payload='${payloadAttr({ actorId: ctx.runnerRef, dice: mx.wrongParty.dice, tn: mx.wrongParty.tn, prior: 0, label })}'>👂 Wrong Party Test — ${mx.wrongParty.dice}D6 vs TN ${mx.wrongParty.tn}</button>
+        <span class="sr-roll-meta" style="font-size:11px">GM only. +2D6 for the data haven (Matrix p.129).</span></div>`);
+    }
+    return out;
+  }
+
   /** The Companion's lines for the result card, and the Wrong Party button (TODO 431). */
   static companionLines(ctx, successes, fee) {
     const c = ctx.comp;
@@ -347,7 +411,7 @@ export class SR3ELegwork {
     }
     if (c.contest) out.push(`<div class="sr-roll-meta" style="font-size:11px">🫗 Spilling the Beans — modifier on the contact's side of the contest: <strong>${c.contest.total >= 0 ? '+' : ''}${c.contest.total}</strong> (${c.contest.parts.map(p => `${esc(p.label)} ${p.mod >= 0 ? '+' : ''}${p.mod}`).join(', ') || 'no modifiers'}); a TN never goes below 2 (SRComp pp.67-68).</div>`);
     if (ctx.mode === MATRIX && c.tnMod) out.push(`<div class="sr-roll-meta" style="font-size:11px">Shadowland: ${SHADOWLAND.matrixTnModifier} TN; searching takes ${SHADOWLAND.searchTime.lineCommand} by line command, ${SHADOWLAND.searchTime.tortoise} by tortoise or ${SHADOWLAND.searchTime.cyberdeck} by cyberdeck (SRComp p.66).</div>`);
-    if (ctx.offerWrongParty && ctx.mode !== MATRIX && c.wrongParty) {
+    if (ctx.offerWrongParty && ctx.mode !== MATRIX && c.wrongParty && !ctx.matrix?.wrongParty) {
       const label = ctx.mode === EAR ? `${ctx.contactName} asks around for ${ctx.runnerName}` : `${ctx.runnerName} asks ${ctx.contactName}${c.chain?.count ? ` through ${c.chain.count} FOF${c.chain.count === 1 ? '' : 's'}` : ''}`;
       out.push(`<div style="margin-top:3px"><button class="sr-wrongparty-btn" data-payload='${payloadAttr({ actorId: ctx.runnerRef, dice: c.wrongParty.dice, tn: c.wrongParty.tn, prior: 0, label })}'>👂 Wrong Party Test — ${c.wrongParty.dice}D6 vs TN ${c.wrongParty.tn}</button>
         <span class="sr-roll-meta" style="font-size:11px">GM only. ${c.people} people involved${ctx.mode === EAR ? '; asking around is −3 (SRComp p.62)' : ''} (SRComp p.63).</span></div>`);
@@ -364,7 +428,7 @@ export class SR3ELegwork {
     if (choice.dice == null || choice.dice < 1) { ui.notifications.warn('Enter the dice to roll.'); return; }
 
     const wounds = Math.max(0, -(Number(runner.system?.woundMod) || 0));
-    const tn = Legwork.targetNumber({ base: choice.baseTN, mode: choice.mode, rushed: choice.rushed, wounds, other: choice.other + (choice.comp?.tnMod ?? 0) });
+    const tn = Legwork.targetNumber({ base: choice.baseTN, mode: choice.mode, rushed: choice.rushed, wounds, other: choice.other + (choice.comp?.tnMod ?? 0) + (choice.matrix?.tnMod ?? 0) });
     // The contact's own test rolls on its world NPC when it has one; otherwise on the runner's sheet as a dice
     // carrier (rollThen applies no wound or sustaining modifiers, so nothing of the runner's leaks in).
     const npc = choice.mode === EAR ? stats.get(contact?.id)?.actor : null;
@@ -377,7 +441,7 @@ export class SR3ELegwork {
       tableUuid: table?.uuid ?? '', tableName: table?.name ?? '',
       cha: choice.cha, int: choice.int, private: !!choice.private,
       maxSearches: Legwork.maxSearches(SR3ELegwork.attr(runner, 'intelligence')),
-      comp: choice.comp ?? null, runnerRef: choice.runnerRef, offerWrongParty: !!choice.offerWrongParty,
+      comp: choice.comp ?? null, matrix: choice.matrix ?? null, runnerRef: choice.runnerRef, offerWrongParty: !!choice.offerWrongParty,
     };
     const what = choice.mode === EAR ? `${contact.name} asks around for ${runner.name}`
       : choice.mode === MATRIX ? `${runner.name} searches the Matrix` : `${runner.name} asks ${contact.name}`;
@@ -437,6 +501,7 @@ export class SR3ELegwork {
 
     lines.push(await SR3ELegwork.tiersHtml(ctx, s));
     const baseFee = ctx.mode !== MATRIX && s > 0 && ctx.cha != null && ctx.int != null ? Legwork.fee(ctx.cha, ctx.int, s).fee : null;
+    lines.push(...SR3ELegwork.matrixLines(ctx));
     lines.push(...SR3ELegwork.companionLines(ctx, s, baseFee));
 
     const post = ctx.private ? d => game.sr3e.SR3EQuery.whisperGM(d) : d => ChatMessage.create(d);

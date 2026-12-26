@@ -12,10 +12,10 @@ const DIR = new URL('../packs-src/sr3e-mr-johnsons-contacts/', import.meta.url);
 const SRC = id => `Compendium.The2ndChumming3e.${CONTACTS_PACK}.Actor.${id}`;
 
 export async function run(t) {
-  const pack = new Map(readdirSync(DIR).filter(f => !f.startsWith('_folder')).map(f => {
-    const j = JSON.parse(readFileSync(new URL(f, DIR), 'utf8'));
-    return [j.doc.name, { ...j.doc, items: Object.values(j.embedded) }];
-  }));
+  // The Little Black Book's own entries; the Matrix contacts beside them are generated (tests/matrix-contacts.test.mjs).
+  const pack = new Map(readdirSync(DIR).filter(f => !f.startsWith('_folder')).map(f => JSON.parse(readFileSync(new URL(f, DIR), 'utf8')))
+    .filter(j => j.doc.flags?.The2ndChumming3e?.generatedBy !== 'build-matrix-contacts')
+    .map(j => [j.doc.name, { ...j.doc, items: Object.values(j.embedded) }]));
   t.eq('all 62 contacts', pack.size, 62);
   const items = (who, type, n) => pack.get(who).items.filter(i => i.type === type && i.name === n);
   const one = (who, type, n) => items(who, type, n)[0];
