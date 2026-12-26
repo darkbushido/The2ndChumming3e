@@ -222,7 +222,12 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
           ${tick('shift', 'Shift')}
           ${rating('expertOffense', 'Expert offense')}
           ${rating('expertDefense', 'Expert defense')}
+          ${tick('cascading', 'Cascading')}
         </div>
+        ${o.cascading ? `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">Cascaded so far (Matrix p.86):
+          <label>Attack dice +<input type="number" name="system.orthodoxCascade.dice" value="${sys.orthodoxCascade?.dice ?? 0}" min="0" style="width:44px"></label>
+          <label>Rating +<input type="number" name="system.orthodoxCascade.rating" value="${sys.orthodoxCascade?.rating ?? 0}" min="0" style="width:44px"></label>
+        </div>` : ''}
         ${warns}
         <div style="font-size:11px;color:var(--sr-muted);margin-top:4px">Armor: −2 Power. Shield / Shift: +2 TN to hit. Expert: ±1 die per point on the IC's
           attack and resistance tests.</div>

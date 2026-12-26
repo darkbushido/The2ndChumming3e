@@ -4228,6 +4228,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     // owner's (or the GM's) click.
     ['sr-orthoic-roll-btn',    () => game.user.isGM,                    (_btn, pl) => SR3EOrthoIC.rollShot(pl)],
     ['sr-orthoic-opt-btn',     () => game.user.isGM,                    (_btn, pl) => SR3EOrthoIC.rollShot(pl)],
+    ['sr-orthoic-cascade-btn', () => game.user.isGM,                    (_btn, pl) => SR3EOrthoIC.cascade(pl)],   // TODO 441 — Matrix p.85
     ['sr-orthoic-apply-btn',   pl => _mineId(pl.actorId),               (_btn, pl) => SR3EOrthoIC.apply(pl)],
     // 💣🧠 TODO 430: the decker resists a data bomb and takes the psychotropic Willpower Test (the decker's own roll); the cerebropathic shot and the
     // conditioning Edge/Flaw offer are the GM's. `deckerActorId` is passed explicitly: it is not one of `_payloadActorId`'s keys.

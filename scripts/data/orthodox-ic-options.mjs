@@ -7,6 +7,8 @@
  *   Shield and shift are incompatible (p.85), as are penetration and chaser on one utility (pp.83, 85).
  * - **Expert offense / defense** (p.86): rating 1-3, incompatible with each other. Each point of offense is +1 die on the
  *   IC's Attack Tests and −1 die on its Damage Resistance Tests; defense is the reverse.
+ * - **Cascading** (pp.85-86), proactive IC only: a missed Attack Test adds 1 to the Security Value dice for later attacks;
+ *   a hit that is fully resisted or neutralised adds 1 to the IC's Rating. Both add up, each to the Cascading IC Table's maximum.
  *
  * Nothing here refuses: an illegal combination is applied as ticked and warned about.
  */
@@ -15,6 +17,14 @@ const whole = n => Math.max(0, Math.floor(Number(n) || 0));
 const signed = n => (n < 0 ? `−${-n}` : `+${n}`);
 
 export const MAX_EXPERT = 3;
+
+/** Cascading IC Table (p.86): the most each track may rise → `percent` of its original value or `least`, whichever is higher. */
+export const CASCADE_TABLE = Object.freeze({
+  Blue:   { percent: 0,   least: 1 },
+  Green:  { percent: 25,  least: 2 },
+  Orange: { percent: 50,  least: 3 },
+  Red:    { percent: 100, least: 4 },
+});
 
 export const OrthodoxICOptions = {
   MAX_EXPERT,
@@ -25,7 +35,35 @@ export const OrthodoxICOptions = {
     return {
       armor: !!o.armor, shield: !!o.shield, shift: !!o.shift,
       expertOffense: whole(o.expertOffense), expertDefense: whole(o.expertDefense),
+      cascading: !!o.cascading,
     };
+  },
+
+  /** How far a cascading IC has climbed `{ dice, rating }`; nothing for IC that does not cascade. */
+  cascaded(sys) {
+    const on = !!sys?.orthodoxOptions?.cascading;
+    return { dice: on ? whole(sys.orthodoxCascade?.dice) : 0, rating: on ? whole(sys.orthodoxCascade?.rating) : 0 };
+  },
+
+  /** The most a track may rise from `original` on a host of this code; null off the table (the GM rules). Fractions drop. */
+  cascadeCap(code, original) {
+    const row = CASCADE_TABLE[code];
+    return row ? Math.max(row.least, Math.floor(whole(original) * row.percent / 100)) : null;
+  },
+
+  /** What an attack's result raises: 'dice' on a miss, 'rating' on a hit that did nothing, else null. */
+  cascadeTrigger({ attackHits, neutralised = false }) {
+    if (!whole(attackHits)) return 'dice';
+    return neutralised ? 'rating' : null;
+  },
+
+  /** One step of a track → `{ from, to, cap, atMax, original }`. `original` is the Security Value or the IC's own Rating. */
+  cascadeStep(sys, { code, securityValue, track }) {
+    const original = track === 'dice' ? whole(securityValue) : whole(sys?.rating);
+    const from = OrthodoxICOptions.cascaded(sys)[track];
+    const cap = OrthodoxICOptions.cascadeCap(code, original);
+    const atMax = cap !== null && from >= cap;
+    return { from, to: atMax ? from : from + 1, cap, atMax, original };
   },
 
   /** What the book does not allow, as lines to show. */
@@ -93,6 +131,11 @@ export const OrthodoxICOptions = {
   attacking(sys, { securityValue } = {}) {
     const o = OrthodoxICOptions.read(sys);
     const atk = OrthodoxICOptions.attack(o, securityValue);
-    return { dice: atk.dice, rating: Math.max(1, whole(sys?.rating) || 1), tn: 0, lines: atk.lines, warnings: OrthodoxICOptions.warnings(o) };
+    const up = OrthodoxICOptions.cascaded(sys);
+    const lines = [...atk.lines, ...(up.dice ? [`Cascading +${up.dice} attack ${up.dice === 1 ? 'die' : 'dice'}`] : []),
+      ...(up.rating ? [`Cascading +${up.rating} Rating`] : [])];
+    const warnings = OrthodoxICOptions.warnings(o);
+    if (o.cascading && sys?.orthodoxProactive === false) warnings.push('Only proactive IC cascades (Matrix p.85).');
+    return { dice: atk.dice + up.dice, rating: Math.max(1, whole(sys?.rating) || 1) + up.rating, tn: 0, lines, warnings };
   },
 };

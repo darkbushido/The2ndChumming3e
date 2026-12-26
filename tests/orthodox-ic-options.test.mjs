@@ -8,7 +8,7 @@ export async function run(t) {
   const sys = (orthodoxOptions, extra = {}) => ({ orthodoxOptions, ...extra });
 
   t.eq('an IC saved before options existed reads as none', O.read({}),
-    { armor: false, shield: false, shift: false, expertOffense: 0, expertDefense: 0 });
+    { armor: false, shield: false, shift: false, expertOffense: 0, expertDefense: 0, cascading: false });
   t.eq('…and changes nothing', (d => [d.tn, d.armor, d.dice, d.lines])(O.defending({}, { securityValue: 6 })), [0, 0, 6, []]);
 
   /* ── Armor (p.85, area p.83) ── */
@@ -36,6 +36,25 @@ export async function run(t) {
   t.eq('the decker\'s window gets named lines for each change', O.defending(sys({ armor: true, shield: true, expertDefense: 1 }), { securityValue: 6 }).lines,
     ['Shield +2 TN', 'Armor −2 Power', 'Expert defense +1 die']);
   t.eq('the IC\'s own window: dice and Rating', (f => [f.dice, f.rating, f.tn])(O.attacking(sys({ expertOffense: 1 }, { rating: 5 }), { securityValue: 6 })), [7, 5, 0]);
+
+  /* ── Cascading (pp.85-86): Fastjack against killer-5 on a green-6 host ── */
+  t.eq('the Cascading IC Table on original 5', ['Blue', 'Green', 'Orange', 'Red'].map(c => O.cascadeCap(c, 5)), [1, 2, 3, 5]);
+  t.eq('…on original 12: the percentage passes the flat number', ['Blue', 'Green', 'Orange', 'Red'].map(c => O.cascadeCap(c, 12)), [1, 3, 6, 12]);
+  t.is('…fractions drop', O.cascadeCap('Orange', 9), 4);
+  t.is('a code off the table has no printed maximum', O.cascadeCap('Black', 5), null);
+  t.eq('a miss raises the dice; a hit resisted raises the Rating; damage raises nothing',
+    [O.cascadeTrigger({ attackHits: 0 }), O.cascadeTrigger({ attackHits: 2, neutralised: true }), O.cascadeTrigger({ attackHits: 2 })], ['dice', 'rating', null]);
+  const killer = (dice, rating) => sys({ cascading: true }, { rating: 5, orthodoxCascade: { dice, rating } });
+  const step = (s, track) => O.cascadeStep(s, { code: 'Green', securityValue: 6, track });
+  t.eq('the dice go 6 → 7 → 8 and stop', [step(killer(0, 0), 'dice').to, step(killer(1, 0), 'dice').to, step(killer(2, 0), 'dice').atMax], [1, 2, true]);
+  t.eq('the Rating rises by as much as 2, counted apart', [step(killer(2, 0), 'rating').to, step(killer(0, 2), 'rating').atMax], [1, true]);
+  t.eq('the example\'s end: killer-7 with 8 attack dice', (f => [f.dice, f.rating])(O.attacking(killer(2, 2), { securityValue: 6 })), [8, 7]);
+  t.eq('counters left on an IC that no longer cascades do nothing', O.cascaded(sys({ cascading: false }, { orthodoxCascade: { dice: 3, rating: 3 } })), { dice: 0, rating: 0 });
+  t.ok('reactive cascading IC is warned', O.attacking(sys({ cascading: true }, { orthodoxProactive: false }), { securityValue: 6 }).warnings.length === 1);
+
+  t.ok('the IC attack result offers the step', read('scripts/documents/SR3EActor.js').includes('SR3EOrthoIC.cascadeOffer(ctx.icActorId, { attackHits: aHits, neutralised: res.hit && !res.damaged })'));
+  t.is('crippler and trace results offer it too', read('scripts/SR3EOrthoIC.js').split('SR3EOrthoIC.cascadeOffer(ctx.icActorId').length - 1, 2);
+  t.ok('the step is the GM\'s click', read('scripts/sr3e.js').includes("['sr-orthoic-cascade-btn', () => game.user.isGM,"));
 
   /* ── Wiring ── */
   const actor = read('scripts/documents/SR3EActor.js');

@@ -629,6 +629,12 @@ export class ICData extends foundry.abstract.TypeDataModel {
         shift:  new BooleanField({ initial: false }),
         expertOffense: new NumberField({ integer: true, initial: 0, min: 0 }),
         expertDefense: new NumberField({ integer: true, initial: 0, min: 0 }),
+        cascading: new BooleanField({ initial: false }),
+      }),
+      // How far a cascading IC has climbed (Matrix p.85): extra attack dice and extra Rating. The GM's to clear.
+      orthodoxCascade: new SchemaField({
+        dice:   new NumberField({ integer: true, initial: 0, min: 0 }),
+        rating: new NumberField({ integer: true, initial: 0, min: 0 }),
       }),
       // The IC icon's Condition Monitor (SR3 p.226, TODO 403): one damage track, 10 boxes crash it.
       orthodoxMatrixCM: new SchemaField({

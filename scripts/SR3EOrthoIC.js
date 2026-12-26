@@ -281,6 +281,7 @@ export class SR3EOrthoIC {
         ${SR3EOrthoIC.applyButton({ action: 'attr', actorId: ctx.deckerActorId, attr: ctx.attr, to: r.value },
           `🦠 Lower ${esc(ctx.deckerName)}'s ${label} to ${r.value}`)}`;
     }
+    body += SR3EOrthoIC.cascadeOffer(ctx.icActorId, { attackHits: a, neutralised: !r.loss });
     if (r.atZero) {
       body += `<div class="sr-staging-result" style="color:var(--sr-red)">☠ ${label} is at 0: the ripper now tests against the MPCP (SR3 p.229).</div>
         ${SR3EOrthoIC.rollButton({ test: 'mpcp', kind: 'ripper', icActorId: ctx.icActorId, deckerActorId: ctx.deckerActorId },
@@ -464,7 +465,7 @@ export class SR3EOrthoIC {
         <div class="sr-miji-result-grid">
           <div><strong>${esc(ctx.icName)}</strong> (hunt): ${plural(a, 'hit')}<br>${diceHtml(icDice)}</div>
           <div><strong>${esc(ctx.deckerName)}</strong> (Evasion): ${plural(d, 'hit')}<br>${diceHtml(deckerDice)}</div></div>
-        ${body}
+        ${body}${SR3EOrthoIC.cascadeOffer(ctx.icActorId, { attackHits: a, neutralised: net < 1 })}
       </div>`,
       style: CONST.CHAT_MESSAGE_STYLES.ROLL,
     });
@@ -803,6 +804,42 @@ export class SR3EOrthoIC {
       content: `<div class="sr-roll-card"><div class="sr-roll-header">🧠 Cerebropathic IC — ${esc(ctx.icName)} vs ${esc(ctx.deckerName)}</div>${body}</div>`,
       style: CONST.CHAT_MESSAGE_STYLES.ROLL,
     });
+  }
+
+  /* ── Cascading IC (Matrix pp.85-86, TODO 441) ──────────────────────────────────────────── */
+
+  /** The IC's host figures for a cascade step, or null when this IC does not cascade. */
+  static cascadeState(ic, track) {
+    if (!ic?.system?.orthodoxOptions?.cascading) return null;
+    const host = ic.system.activeHostId ? actorFrom(ic.system.activeHostId) : null;
+    const code = host?.system?.orthodoxSecurityCode ?? 'Green';
+    return { code, ...OrthodoxICOptions.cascadeStep(ic.system, { code, securityValue: host?.system?.orthodoxSecurityValue ?? 0, track }) };
+  }
+
+  /** What a result card says and offers after a miss or a hit that did nothing; '' otherwise. */
+  static cascadeOffer(icActorId, result) {
+    const track = OrthodoxICOptions.cascadeTrigger(result);
+    if (!track) return '';
+    const ic = actorFrom(icActorId);
+    const s = SR3EOrthoIC.cascadeState(ic, track);
+    if (!s) return '';
+    const what = track === 'dice' ? `the Security Value dice for its attacks (${s.original})` : `its Rating (${s.original})`;
+    const why = track === 'dice' ? 'it missed' : 'its hit was resisted or neutralised (black IC: only if the decker shrugs off their own test too)';
+    const head = `<div class="sr-roll-meta" style="font-size:11px">Cascading IC (Matrix p.85): ${why}, so ${what} goes up by 1 for later attacks.`;
+    if (s.atMax) return `${head} Already at the maximum +${s.cap} for a ${esc(s.code)} host (p.86).</div>`;
+    return `${head} ${s.cap === null ? `No maximum is printed for a ${esc(s.code)} host: the GM rules.` : `Maximum +${s.cap} on a ${esc(s.code)} host (p.86).`}</div>
+      <div class="sr-soak-action"><button class="sr-orthoic-cascade-btn" data-payload='${json({ icActorId, track })}'>📈 ${esc(ic.name)}: ${track === 'dice' ? 'attack dice' : 'Rating'}
+        +${s.from} → +${s.to}</button></div>`;
+  }
+
+  /** The GM's click: one step, figured from the IC as it stands now. */
+  static async cascade(pl) {
+    const ic = actorFrom(pl.icActorId);
+    const s = SR3EOrthoIC.cascadeState(ic, pl.track);
+    if (!s) return void ui.notifications.warn('That IC is gone, or no longer cascading.');
+    if (s.atMax) return void ui.notifications.warn(`${ic.name} is already at its maximum increase (Matrix p.86).`);
+    await setActor(ic, { [`system.orthodoxCascade.${pl.track}`]: s.to });
+    ui.notifications.info(`${ic.name}: cascading ${pl.track === 'dice' ? 'attack dice' : 'Rating'} +${s.to}.`);
   }
 
   /* ── Buttons and what a click writes ───────────────────────────────────────────────────── */

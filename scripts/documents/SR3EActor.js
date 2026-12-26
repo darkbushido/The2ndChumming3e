@@ -15641,9 +15641,9 @@ _prepareCharacter(sys, attr) {
 
     const code   = host.system.orthodoxSecurityCode ?? 'Green';
     const secVal = host.system.orthodoxSecurityValue ?? 0;
-    const rating = sys.rating ?? 1;
-    // IC options (Matrix pp.85-86): expert offense / defense move the attack dice.
+    // IC options (Matrix pp.85-86): expert offense / defense move the attack dice; cascading raises them and the Rating.
     const icOpts = OrthodoxICOptions.attacking(sys, { securityValue: secVal });
+    const rating = icOpts.rating;
     const dmgLevel = OrthodoxCybercombat.icLevel(code);
     // The IC's own Condition Monitor modifies its tests (p.226); a Legitimate decker: the GM edits it (p.226)
     const cmTN     = OrthodoxCybercombat.cmPenalty(sys.orthodoxMatrixCM?.value);
@@ -15975,6 +15975,9 @@ _prepareCharacter(sys, attr) {
         }
       }
     }
+
+    // A cascading IC that missed, or whose hit did nothing, offers its step (Matrix p.85).
+    if (!ctx.attackerIsDecker) outcome += game.sr3e.SR3EOrthoIC.cascadeOffer(ctx.icActorId, { attackHits: aHits, neutralised: res.hit && !res.damaged });
 
     await ChatMessage.create({
       speaker: { alias: 'Cybercombat' },

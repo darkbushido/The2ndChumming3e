@@ -12361,5 +12361,15 @@ MUTANTS.push(
     source: { file: 'scripts/documents/SR3EActor.js', to: 'resistTN({ power: atkPower, armor: icOpts.armor })', from: 'resistTN({ power: atkPower })' },
     was: 'armored IC resisting at the attack\'s full Power (Matrix p.85)',
   },
+  {
+    id: 'icopt-cascade-no-maximum', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'cascadeCap',
+    was: 'cascading IC climbing past the Cascading IC Table (Matrix p.86)',
+    impl: () => null,
+  },
+  {
+    id: 'icopt-cascade-one-track', suite: 'orthodox-ic-options', module: '../scripts/data/orthodox-ic-options.mjs', klass: 'OrthodoxICOptions', method: 'cascadeTrigger',
+    was: 'a resisted hit raising the attack dice as a miss does, instead of the IC\'s Rating (Matrix p.85)',
+    impl: ({ attackHits, neutralised }) => (!attackHits || neutralised ? 'dice' : null),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
