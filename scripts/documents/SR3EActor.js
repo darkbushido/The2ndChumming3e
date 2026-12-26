@@ -11145,6 +11145,10 @@ _prepareCharacter(sys, attr) {
       efDice += w - baseResist;
       efNotes.push(`${efs.willpowerResist > 0 ? 'Spike Resistance' : 'Sensitive Neural Structure'} ${w - baseResist > 0 ? '+' : ''}${w - baseResist} Willpower (SRComp ${efs.willpowerResist > 0 ? 'p.25' : 'p.24'})`);
     }
+    // Shielding dice work "against all spells, including elemental manipulation spells" (MitS p.79), and an elemental
+    // spell's Spell Resistance Test is this Damage Resistance Test (SR3 p.183).
+    const shieldDice = payload.elemental === true && this.type !== 'vehicle' ? SR3EActor.shieldingOn(actorRef(this)).dice : 0;
+    if (shieldDice) { efDice += shieldDice; efNotes.push(`Shielding +${shieldDice} dice (MitS p.79)`); }
     const body     = baseResist + efDice;
 
     // Body dice are free; Combat Pool dice are not, so they are separate fields — one merged

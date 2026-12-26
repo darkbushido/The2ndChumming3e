@@ -72,6 +72,14 @@ export async function run(t) {
   t.ok('casting several reads it', /SkillRules\.specBonus\(sorcery\?\.system, \/spellcasting\/i\)/.test(itemSrc));
   t.ok('ritual sorcery reads it', /SkillRules\.specBonus\(sk\?\.system, \/ritual\/i\)/.test(readSource('scripts/SR3ERitual.js')));
 
+  // MitS p.79 - shielding dice also resist elemental manipulations, whose resistance is the soak card (SR3 p.183).
+  const shielder = { id: 's', system: { shieldingDice: 4, shieldingSubjects: ['t'], initiateGrade: 3 } };
+  installGame({ sr3e: { SR3E, isLiveActor: () => true }, actors: [shielder] });
+  const target = Object.assign(new SR3EActor(), { id: 't', type: 'character', items: [], system: { attributes: { body: { value: 3, base: 3 } }, derived: {} } });
+  const soakDice = payload => target._soakSetup({ stagedPower: 6, stagedLevel: 'M', rawDamage: '6M', ...payload }).body;
+  t.is('a shielded target resists an elemental spell with the extra dice', soakDice({ elemental: true }), 7);
+  t.is('…and a bullet with none', soakDice({}), 3);
+
   // Ritual sorcery: SR3 p.182, MitS p.38.
   t.is('the Sorcery Test takes no more Spell Pool than Ritual Pool dice', RitualSorcery.sorcerySpell('sorcery', 5, 3), 3);
   t.is('the Linking Test is left as asked', RitualSorcery.sorcerySpell('link', 1, 0), 1);

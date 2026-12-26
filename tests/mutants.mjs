@@ -12907,6 +12907,11 @@ MUTANTS.push(
     was: "all ones on the ritual Sorcery Test did not make Drain +2 (SR3 p.182)",
   },
   {
+    id: 'magic-shielding-skips-elemental', suite: 'rules-check-magic', module: '../scripts/documents/SR3EActor.js', klass: 'SR3EActor', method: 'shieldingOn',
+    was: 'shielding dice were not added against elemental spells (MitS p.79)',
+    impl() { return { dice: 0, tn: 0 }; },
+  },
+  {
     id: 'magic-metamagic-foci-unpriced', suite: 'foci-defense', module: '../scripts/data/foci.mjs', klass: 'Foci', method: 'price',
     needsOriginal: 'priceOriginal', was: 'spell defense, shielding and centering foci had no price, though MitS p.169 prints one',
     impl(kind, force, reach) { return ['spelldefense', 'shielding', 'centering'].includes(kind) ? null : this.priceOriginal(kind, force, reach); },

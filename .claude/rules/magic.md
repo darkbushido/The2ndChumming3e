@@ -388,6 +388,7 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   Whoever holds declared dice is listed by `holders` (`actor-ref.mjs`): an NPC with unlinked tokens on the scene counts as its tokens, never also as the sidebar actor.
   ⚠ **Shielding** and **reflecting** dice are declared in the Spell Defense dialog (`shieldingDice`/`shieldingSubjects`,
   `reflectingPool`), cleared with it; shielding +TN is capped **per initiate** then stacked (maintainer's ruling).
+  Shielding dice join the Resist Spell card **and** an elemental spell's Damage Resistance Test (`_soakSetup`, MitS p.79).
   A reflected spell (`spellContext.reflected`) owes no Drain and offers no Sustain. A quickened entry
   (`sustainedSpells[].quickened` = Karma) costs no TN; Karma Force to **twice Force total** (maintainer's ruling).
 - **Anchoring and anchor foci** (TODO 392, MitS pp.70-73, 45, 169; `scripts/data/anchoring.mjs` `Anchoring`, UI `scripts/SR3EAnchoring.js`, tests `tests/anchoring.test.mjs`).

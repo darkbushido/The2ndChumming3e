@@ -100,6 +100,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Shielding dice now help resist elemental spells too** (MitS p.79).
 - **Spell Defense, Shielding and Centering foci have their prices** (MitS p.169).
 - **Ritual sorcery**: all ones on the Sorcery Test now adds +2 to every Drain (SR3 p.182); the leader's Spell Pool on that test is capped at the Ritual Pool dice used, and a leader who used Spell Pool dice has none for Drain (MitS p.38); a spell with a "DL" Drain Code asks for its Damage Level.
 - **Spell Defense, Reflecting and Dispelling take no more Spell Pool dice than Sorcery dice** (SR3 p.180, MitS p.78), as casting already did.
