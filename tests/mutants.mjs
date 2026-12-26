@@ -12797,6 +12797,17 @@ MUTANTS.push(
     source: { file: 'scripts/data/drug-rules.mjs', to: 'adds 1D6 \u00f7 2 days', from: 'adds 1D6 \u00d7 2 days' },
     was: 'the Long Haul dose card said a second dose adds 1D6 x 2 days; M&M p.120 prints 1D6 divided by 2',
   },
+  {
+    id: 'stress-cosmetic-rolls-basic', suite: 'stress', module: '../scripts/data/stress.mjs', klass: 'Stress',
+    method: 'dice', needsOriginal: 'diceOriginal',
+    was: 'cosmetic bioware rolled the basic 2 Stress Test dice; M&M p.126 gives it 1',
+    impl(o = {}) { return this.diceOriginal({ ...o, category: '' }); },
+  },
+  {
+    id: 'stress-category-not-passed', suite: 'stress',
+    source: { file: 'scripts/SR3EStress.js', to: "category:  isItem ? (item.system?.biowareCategory ?? '') : '',", from: "category:  ''," },
+    was: '\u2699 Apply Stress never told the dice table an implant was cosmetic (M&M p.126)',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 

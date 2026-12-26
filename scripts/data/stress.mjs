@@ -68,16 +68,18 @@ export const Stress = {
   },
 
   /**
-   * Dice for the Stress Test · p.126.
-   * @param {{kind:'cyberware'|'bioware'|'attribute', grade?:string, attribute?:number}} o
+   * Dice for the Stress Test · p.126. Cosmetic is a bioware CATEGORY, not a grade: it rolls 1 die unless bought cultured.
+   * @param {{kind:'cyberware'|'bioware'|'attribute', grade?:string, category?:string, attribute?:number}} o
    *   `attribute` is the **unaugmented** rating; the test rolls half of it.
    */
-  dice({ kind, grade = '', attribute = 0 } = {}) {
+  dice({ kind, grade = '', category = '', attribute = 0 } = {}) {
     if (kind === 'attribute') return Math.floor(Math.max(0, Number(attribute) || 0) / 2);
     const table = STRESS_DICE[kind];
     if (!table) return 0;
     // "Used" is a modifier ON a grade, exactly as it is for Essence — strip it and read the grade.
-    const g = String(grade ?? '').toLowerCase().replace(/\bused\b/g, '').trim();
+    // The book's names are "Alphaware" and so on; the sheet's are "Alpha". Both read.
+    const g = String(grade ?? '').toLowerCase().replace(/\bused\b/g, '').trim().replace(/^(alpha|beta|delta)ware$/, '$1');
+    if (kind === 'bioware' && g !== 'cultured' && /^cosmetic/i.test(String(category ?? '').trim())) return table.cosmetic;
     return table[g] ?? table.basic ?? 0;
   },
 
@@ -131,13 +133,13 @@ export const Stress = {
   },
 
   /** Everything a Stress Test needs, resolved once: `{ dice, tn, autoFails, level }`. */
-  plan({ kind, grade, attribute, points, integrity = 0, boost = 0 } = {}) {
+  plan({ kind, grade, category, attribute, points, integrity = 0, boost = 0 } = {}) {
     const total = whole(points);
     return {
       points: total,
       level:  Stress.level(total),
       autoFails: Stress.autoFails(total),
-      dice:   Stress.dice({ kind, grade, attribute }),
+      dice:   Stress.dice({ kind, grade, category, attribute }),
       tn:     Stress.testTN(total, { integrity, boost }),
     };
   },

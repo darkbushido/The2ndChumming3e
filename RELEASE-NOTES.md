@@ -100,6 +100,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Cosmetic bioware rolls 1 Stress Test die, not 2** (M&M p.126). A grade written the book's way ("Alphaware") also rolls its own dice.
 - **Long Haul's dose card gave the wrong extension** (M&M p.120): a second dose keeps the user awake 1D6 ÷ 2 more days, not 1D6 × 2.
 - **Replacement cyber ears no longer count as replacement eyes**: an elf keeps low-light vision, and plain Invisibility still works on the wearer.
 - **A Personalized Smartlink Safety alone is no longer guessed as a smartlink** (M&M p.32).

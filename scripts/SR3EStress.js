@@ -173,6 +173,7 @@ export const SR3EStress = {
     const plan = Stress.plan({
       kind:      isItem ? item.type : 'attribute',
       grade:     isItem ? (item.system?.grade ?? '') : '',
+      category:  isItem ? (item.system?.biowareCategory ?? '') : '',
       attribute: isItem ? 0 : SR3EStress.unaugmented(actor, id),
       points:    after,
       integrity: isItem ? (integrity || Number(item.system?.integrity) || 0) : 0,

@@ -13,7 +13,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `dice-and-defaulting.md` 465b1261cba1
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` efef37b93ca8
-- `essence-and-cyberware.md` 52585a8f3afc
+- `essence-and-cyberware.md` bf5460014e10
 - `initiative-and-vehicles.md` 46a78551b1c2
 - `karma-and-economy.md` d4ee4ee9de1c
 - `magic.md` a863f910d9ac

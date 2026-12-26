@@ -162,7 +162,7 @@ Rules `scripts/data/stress.mjs` (pure); dialog/card `scripts/SR3EStress.js`. Fie
 | | |
 |---|---|
 | Stress Level | 1-2 Light · 3-5 Moderate · 6-9 Serious · **10+ Deadly = automatic failure** |
-| Stress Test dice | cyberware Basic 1 / Alpha 2 / Beta 3 / Delta 5 · bioware Cosmetic 1 / Basic 2 / Cultured 4 · an Attribute **half its unaugmented rating** |
+| Stress Test dice | cyberware Basic 1 / Alpha 2 / Beta 3 / Delta 5 · bioware Cosmetic 1 (by `biowareCategory`, unless cultured) / Basic 2 / Cultured 4 · an Attribute **half its unaugmented rating** |
 | Target number | **the current total** − a cyberlimb's Integrity Rating + a bioware Attribute boost |
 | A wound effect | **1D6 ÷ 2** Stress, then the test |
 
