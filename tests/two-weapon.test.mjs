@@ -91,7 +91,9 @@ export async function run(t) {
   t.ok('the second-weapon choice is offered only with Cannon Companion on', /optionalRuleAllowed\('cc'\)\s*\? TwoWeapon\.secondaries\(/.test(item));
   t.ok('the attacker alone gets the off-hand dice', /Object\.assign\(atkInfo, TwoWeapon\.applyOffHand\(atkInfo, off\)/.test(item) && !/applyOffHand\(defInfo/.test(item));
   t.ok('the matched-blade box goes through the rule', /TwoWeapon\.bladePair\(\{ offered: bladePairOffered/.test(item));
-  t.is('no weapon lookup takes an Off-Hand skill for its own', (item.match(/!TwoWeapon\.isOffHandSkill\(i\.name\)/g) ?? []).length, 3);
+  // The unarmed candidates filter by hand; every other lookup goes through `weaponSkill`, which filters once.
+  t.is('no weapon lookup takes an Off-Hand skill for its own', (item.match(/!TwoWeapon\.isOffHandSkill\(i\.name\)/g) ?? []).length, 2);
+  t.is('…every attack uses the shared lookup', (item.match(/= SR3EItem\.weaponSkill\(actor, /g) ?? []).length, 5);
   t.ok('the card clamps Combat Pool for two weapons', /ctx\.atkInfo\?\.twoWeapon && atkCombatPool > /.test(actor));
   t.ok('the GM window uses the Edge and which gun it is', /secondFirearmTN\(TwoWeapon\.ambidexterity\(ctx\.attacker\?\.system\), ctx\.pairOrdinal\)/.test(item)
     && /pairOrdinal:\s+options\.pairedShot \? 1 : 0/.test(item) && /state\.secondFirearmTN = secondTN/.test(item));

@@ -12336,5 +12336,12 @@ MUTANTS.push(
     was:    'an astral token crossing a circle or lodge got no warning at all: the window called a function missing from the rules object and the error was swallowed',
     source: { file: 'scripts/SR3EMagicPlaces.js', to: 'AB.warnText(', from: 'AB.warningText(' },
   },
+  {
+    id:     'weapon-skill-first-name-containing-it',
+    suite:  'weapon-skill',
+    module: '../scripts/data/weapon-skill.mjs', klass: 'WeaponSkill', method: 'find',
+    was:    'an attack rolled the first skill whose name contained the weapon skill, so Pistols B/R fired a pistol',
+    impl(items, wanted) { return [...(items ?? [])].find(i => i.type === 'skill' && i.name.includes(wanted)); },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

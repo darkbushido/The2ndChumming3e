@@ -1001,6 +1001,7 @@ When a roll has **no appropriate skill**, a dialog pops asking how to default. T
 dice. Roll label includes `Defaulting → Intelligence 4, TN +4 (no pool)`.
 **In:** choose **Skill → Pistols 5** → pool **2** (⌊5/2⌋), TN +2, may add combat pool.
 **In:** choose **Specialization → Pistols (Ares) base 5** → pool **2** (⌊5/2⌋), TN +3, may add pool.
+- [ ] A character with Pistols B/R above Pistols in the skill list fires a pistol: the card names Pistols. With only Pistols B/R, this dialog opens.
 
 ---
 

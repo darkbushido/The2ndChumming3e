@@ -1,3 +1,4 @@
+import { WeaponSkill } from '../data/weapon-skill.mjs';
 import { PoolBadge } from '../data/pool-badge.mjs';
 import { MultiCast } from '../data/multi-cast.mjs';
 import { TakeAim } from '../data/take-aim.mjs';
@@ -289,10 +290,16 @@ export class SR3EItem extends Item {
     });
   }
 
+  /** The character's skill item for a weapon skill (`data/weapon-skill.mjs`). An Off-Hand skill never serves a main weapon. */
+  static weaponSkill(actor, skillName) {
+    const items = [...actor.items].filter(i => !TwoWeapon.isOffHandSkill(i.name));
+    return WeaponSkill.find(items, skillName, Object.values(SR3EItem.WEAPON_SKILL_MAP).map(w => w.skill));
+  }
+
   /** The Take Aim cap with this weapon: half the skill, or its specialisation where it applies (SR3 p.107). */
   static maxAim(actor, weapon) {
     const name  = weapon._getWeaponSkill();
-    const skill = actor.items.find(i => i.type === 'skill' && (i.name === name || i.name.includes(name)));
+    const skill = SR3EItem.weaponSkill(actor, name);
     const base  = skill?.system?.skillRating ?? 0;
     const spec  = String(skill?.system?.specialisation ?? '').toLowerCase();
     const applies = spec && weapon.name.toLowerCase().includes(spec);
@@ -777,15 +784,13 @@ export class SR3EItem extends Item {
     if (isUnarmedContext) {
       const candidates = actor.items.filter(i =>
         i.type === 'skill' && !TwoWeapon.isOffHandSkill(i.name)
-          && (i.name === skillName || i.name.includes(skillName) || /^MA:/i.test(i.name))
+          && (WeaponSkill.fits(i.name, skillName) || /^MA:/i.test(i.name))
       );
       skill = candidates.length
         ? candidates.reduce((best, s) => (s.system.rating ?? 0) > (best.system.rating ?? 0) ? s : best)
         : null;
     } else {
-      skill = actor.items.find(i =>
-        i.type === 'skill' && !TwoWeapon.isOffHandSkill(i.name) && (i.name === skillName || i.name.includes(skillName))
-      );
+      skill = SR3EItem.weaponSkill(actor, skillName);
     }
 
     // A spirit makes its physical attacks with Reaction, not a skill, and does get Combat Pool (SR3 pp.264-266).
@@ -1152,10 +1157,7 @@ export class SR3EItem extends Item {
       ['CYB','UNA'].includes(code) ? 'Unarmed Combat' : 'Armed Combat'
     );
 
-    const skill = actor.items.find(i =>
-      i.type === 'skill' && !TwoWeapon.isOffHandSkill(i.name) &&
-      (i.name === skillName || i.name.includes(skillName))
-    );
+    const skill = SR3EItem.weaponSkill(actor, skillName);
 
     let pool = skill ? (skill.system.skillRating ?? 0) : Math.max(1, (actor.system.attributes?.strength?.value ?? 1));
 
@@ -1436,9 +1438,7 @@ export class SR3EItem extends Item {
 
     // Step 3: Build attacker (throwing) pool
     const skillName = this._getWeaponSkill();
-    const skill     = actor.items.find(i =>
-      i.type === 'skill' && (i.name === skillName || i.name.includes(skillName))
-    );
+    const skill     = SR3EItem.weaponSkill(actor, skillName);
 
     let pool  = 0;
     let label = `${roundName} [${effectiveRawDamage || 'object'}] — ${launcher || rocket || sling ? 'Fire' : 'Throw'}`;
@@ -1897,10 +1897,7 @@ export class SR3EItem extends Item {
 
   // --- Step 4: Build attacker pool ---
   const skillName = this._getWeaponSkill();
-  const skill = actor.items.find(i =>
-    i.type === 'skill' &&
-    (i.name === skillName || i.name.includes(skillName))
-  );
+  const skill = SR3EItem.weaponSkill(actor, skillName);
 
   let pool  = 0;
   let label = `${this.name}`;
