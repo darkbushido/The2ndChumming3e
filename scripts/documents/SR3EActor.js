@@ -3766,7 +3766,7 @@ _prepareCharacter(sys, attr) {
   }
 
   // For a rigger jumped into a VCR drone, the Simsense degradation acts exactly like a wound
-  // modifier (R3 p.145): +N to ALL their target numbers and −N to initiative. Returns +N (0 if
+  // modifier (R3 pp.37-38): +N to ALL their target numbers and −N to initiative. Returns +N (0 if
   // not jacked in or no degradation). The VCR is exclusive, so at most one drone applies.
   static _jackedSignalMod(actor) {
     if (!actor || (actor.type !== 'character' && actor.type !== 'npc')) return 0;

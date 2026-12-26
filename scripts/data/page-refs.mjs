@@ -27,9 +27,9 @@ const rules = (defragged, orthodox) => ({ defragged, orthodox });
 
 export const PAGE_REFS = {
   // ── Tests ───────────────────────────────────────────────────────────────────
-  rollAttr:          sr3('38'),
+  rollAttr:          sr3('38-39'),
   rollSkill:         sr3('84-85,91'),
-  rollSuccessTest:   sr3('38'),
+  rollSuccessTest:   sr3('38-39'),
   rollContested:     sr3('39'),
 
   // ── Combat ──────────────────────────────────────────────────────────────────
@@ -140,7 +140,7 @@ export const PAGE_REFS = {
   addOrthodoxProgram:      rules(null, sr3('220-222')),
 
   // ── IC and agent sheets ─────────────────────────────────────────────────────
-  rollInit:          { ic: mdf('24,36'), agent: mdf('36'), 'ic-orthodox': sr3('223') },
+  rollInit:          { ic: mdf('23,36'), agent: mdf('36'), 'ic-orthodox': sr3('223') },
   rollAttack:        { ic: mdf('26'), agent: mdf('26'), 'ic-orthodox': sr3('223-224') },
   rollManeuver:      sr3('224-225'),
   toggleICMatrixCM:  sr3('226-227'),

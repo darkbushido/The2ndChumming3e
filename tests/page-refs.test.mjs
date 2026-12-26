@@ -135,7 +135,7 @@ export async function run(t) {
   const sheet = rootOf([roll, edit, tab], [head, other]);
   PageRefs.apply(sheet, 'character', 'defragged');
   PageRefs.apply(sheet, 'character', 'defragged');
-  t.is('a rules button gets its page once', roll.attrs.title, 'Roll Body — SR3 p.38');
+  t.is('a rules button gets its page once', roll.attrs.title, 'Roll Body — SR3 pp.38-39');
   t.eq('edit and tabs get nothing', [edit.attrs.title, tab.attrs['data-tooltip']], ['Edit', undefined]);
   t.eq('a rules heading gets its page, another does not',
     [head.attrs['data-tooltip'], other.attrs['data-tooltip']], ['SR3 pp.168-170', undefined]);

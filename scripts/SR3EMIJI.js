@@ -601,7 +601,7 @@ export class SR3EMIJI {
   }
 
   /* ------------------------------------------------------------------ */
-  /*  IVIS — BattleTac Inter-Vehicle Information System (R3 p.96)         */
+  /*  IVIS — BattleTac Inter-Vehicle Information System (R3 p.43)         */
   /* ------------------------------------------------------------------ */
 
   static _smallUnitTactics(actor) {

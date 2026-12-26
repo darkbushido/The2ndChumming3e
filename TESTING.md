@@ -2130,7 +2130,7 @@ On each vehicle's **Electronic Warfare tab**: set ECM, ECCM, Flux.
 | Secondary-drone tick | +2 to Final TN |
 | Command channel at 5 boxes | degradation pre-fills +2 |
 
-### IVIS Test (BattleTac, R3 p.96)
+### IVIS Test (BattleTac, R3 p.43)
 
 12. On a **rigger** with a Small Unit Tactics (or Vehicle Tactics) skill: Matrix tab → EW block →
     **📶 IVIS Test** (also a tower-broadcast button on that character's token HUD). Setup dialog
