@@ -116,6 +116,7 @@ import { SR3EOpenSteps } from './SR3EOpenSteps.js';
 import { SR3ETarIC } from './SR3ETarIC.js';       // TODO 372 — Orthodox tar IC
 import { SR3EOrthoIC } from './SR3EOrthoIC.js';   // TODO 404 — Orthodox IC that does not fight like killer IC
 import { SR3EOrthoCyber } from './SR3EOrthoCyber.js';   // TODO 403/405 — Orthodox maneuvers, Slow, simsense overload, the IC's monitor
+import { SR3EOrthoHost } from './SR3EOrthoHost.js';   // TODO 441 — the host side: shutdown (Matrix p.112)
 import { SR3EHostRun } from './SR3EHostRun.js';   // TODO 120 — the Defragged host run
 import { SR3EHostMap } from './SR3EHostMap.js';   // TODO 307 — the visual host map
 import { OpenSteps, STEP_BUTTONS } from './data/open-steps.mjs';
@@ -498,6 +499,7 @@ Hooks.once('init', () => {
   // keep the Waiting-on panel and the chat-tab count current.
   SR3EOpenSteps.registerSettings();
   SR3EOpenSteps.registerHooks();
+  SR3EOrthoHost.registerHooks();   // TODO 441 — a new combat round reminds the GM of a running shutdown
 
   // Magical groups (MitS pp.62-65, TODO 378) — one shared record per group, edited by the GM's Magical Groups window.
   game.settings.register('The2ndChumming3e', 'magicGroups', {
@@ -4232,6 +4234,10 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     // 💣🧠 TODO 430: the decker resists a data bomb and takes the psychotropic Willpower Test (the decker's own roll); the cerebropathic shot and the
     // conditioning Edge/Flaw offer are the GM's. `deckerActorId` is passed explicitly: it is not one of `_payloadActorId`'s keys.
     ['sr-orthoic-cond-btn',    pl => (pl.test === 'bomb' || pl.test === 'will') ? _isDeciderId(pl.deckerActorId) : game.user.isGM, (_btn, pl) => SR3EOrthoIC.conditioning(pl)],
+    // ⏻ TODO 441, host shutdown (Matrix p.112): the GM ends each Combat Turn, tells a decker who noticed, and dumps at the end.
+    ['sr-shutdown-turn-btn',   () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.advance(pl)],
+    ['sr-shutdown-tell-btn',   () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.tell(pl)],
+    ['sr-shutdown-dump-btn',   () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.dump(pl)],
   ]) {
     html.querySelectorAll(`.${cls}`).forEach((btn, i) => {
       const pl = _payload(btn) ?? {};

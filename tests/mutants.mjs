@@ -12329,5 +12329,25 @@ MUTANTS.push(
     was:    'an astral token crossing a circle or lodge got no warning at all: the window called a function missing from the rules object and the error was swallowed',
     source: { file: 'scripts/SR3EMagicPlaces.js', to: 'AB.warnText(', from: 'AB.warningText(' },
   },
+  {
+    id: 'shutdown-rolls-full-security-value', suite: 'orthodox-shutdown', module: '../scripts/data/orthodox-shutdown.mjs', klass: 'OrthodoxShutdown', method: 'rollTotal',
+    was: 'the countdown rolled Security Value dice instead of half (Matrix p.112)',
+    impl: (sv, rng = Math.random) => { const rolls = Array.from({ length: sv || 1 }, () => 1 + Math.floor(rng() * 6)); return { dice: rolls.length, rolls, total: rolls.reduce((a, b) => a + b, 0) }; },
+  },
+  {
+    id: 'shutdown-tn-ignores-monitor', suite: 'orthodox-shutdown', module: '../scripts/data/orthodox-shutdown.mjs', klass: 'OrthodoxShutdown', method: 'testTN',
+    was: 'the secret Sensor Test ignored the icon Condition Monitor and had no floor of 2',
+    impl: left => left,
+  },
+  {
+    id: 'shutdown-never-warns', suite: 'orthodox-shutdown', module: '../scripts/data/orthodox-shutdown.mjs', klass: 'OrthodoxShutdown', method: 'endTurn',
+    was: 'no final warning: users kept testing until the host went down (Matrix p.112)',
+    impl: state => { const next = { ...state, elapsed: state.elapsed + 1 }; const left = next.total - next.elapsed; return left <= 0 ? { state: { ...next, down: true }, event: 'down', remaining: 0 } : { state: next, event: 'tests', remaining: left }; },
+  },
+  {
+    id: 'shutdown-stale-button-counts', suite: 'orthodox-shutdown',
+    source: { file: 'scripts/SR3EOrthoHost.js', to: 'if (pl.turn !== before.elapsed)', from: 'if (false)' },
+    was: 'two cards for one Combat Turn each counted it',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

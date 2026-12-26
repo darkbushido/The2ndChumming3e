@@ -131,6 +131,8 @@ Upstream (`c1576c7f..36bd4960`, MIT) added to Orthodox: otaku with living person
 agents and IC constructs (88-92); program plans and programming (76-81); Ultraviolet hosts and random paydata (48-50); security sheaves and nasty
 surprises (113-116); data searches and Matrix contacts (126-131). First list what ours already has of each, then build from the PDFs, a piece at a time.
 
+**Built 2026-12-25, host side, Orthodox only:** host shutdown (Matrix p.112, TESTING.md §246).
+
 ### ✨ Features & UI
 
 ## 105. Tie vehicle passengers to the Rideable module — **requested during the TODO 93 run, 2026-09-13**

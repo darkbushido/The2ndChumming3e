@@ -1,4 +1,5 @@
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
+import { SR3EOrthoHost } from '../SR3EOrthoHost.js';
 // SR3E Host Sheet — Orthodox SR3 matrix rules
 // Registered in place of SR3EHostSheet when game setting matrixRuleset === 'orthodox'.
 
@@ -53,6 +54,9 @@ export class SR3EHostSheetOrthodox extends foundry.applications.sheets.ActorShee
       openLinkedActor:    SR3EHostSheetOrthodox._onOpenLinkedActor,
       addTriggerStep:     SR3EHostSheetOrthodox._onAddTriggerStep,
       removeTriggerStep:  SR3EHostSheetOrthodox._onRemoveTriggerStep,
+      shutdownStart:      SR3EHostSheetOrthodox._onShutdownStart,
+      shutdownTurn:       SR3EHostSheetOrthodox._onShutdownTurn,
+      shutdownCancel:     SR3EHostSheetOrthodox._onShutdownCancel,
     },
   };
 
@@ -204,6 +208,7 @@ export class SR3EHostSheetOrthodox extends foundry.applications.sheets.ActorShee
         </div>
 
         ${this._buildTriggerSteps(sys)}
+        ${SR3EOrthoHost.shutdownPanel(_actor)}
       </section>`;
   }
 
@@ -343,6 +348,21 @@ export class SR3EHostSheetOrthodox extends foundry.applications.sheets.ActorShee
 
   static async _onSetAlertLevel(_event, btn) {
     await this.actor.update({ 'system.orthodoxAlertLevel': btn.dataset.level });
+    // Setting the Shutdown alert offers the countdown (Matrix p.112); Cancel keeps the alert and starts nothing.
+    if (btn.dataset.level === 'shutdown' && !SR3EOrthoHost.state(this.actor)) await SR3EOrthoHost.openShutdownDialog(this.actor);
+  }
+
+  static async _onShutdownStart() {
+    await SR3EOrthoHost.openShutdownDialog(this.actor);
+  }
+
+  static async _onShutdownTurn() {
+    const state = SR3EOrthoHost.state(this.actor);
+    if (state) await SR3EOrthoHost.advance({ hostId: actorRef(this.actor), turn: state.elapsed });
+  }
+
+  static async _onShutdownCancel() {
+    await SR3EOrthoHost.cancelShutdown(this.actor);
   }
 
   static async _onSetSecCode(_event, btn) {

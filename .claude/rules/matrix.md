@@ -280,6 +280,13 @@ attribute, the MPCP, a trace flag are written only on a click (`sr-orthoic-apply
     (`pl.test: 'willGM'`), `psychoImplantedFor` implants whatever that roll gives, and `psychoCare` drops the monthly shrug-off (`monthlyTN: null`).
   - `sr-orthoic-cond-btn` carries `pl.test`: `bomb` and `will` are the decker's (`_isDeciderId`), `brain`, `flaw` and `willGM` the GM's.
 
+### Orthodox host shutdown · Matrix p.112 (TODO 441)
+Rules `data/orthodox-shutdown.mjs`, Foundry side `scripts/SR3EOrthoHost.js` (host side of the Orthodox Matrix). State is the host's `shutdown` flag
+(`total, warnAt, elapsed, warned, down, aware`). The sheet's Shutdown alert or **Start shutdown** opens the window: ⌈Security Value ÷ 2⌉ dice added =
+Combat Turns, 1D6 ÷ 2 (rounded up) = the warning turn. The GM ends each turn (card or sheet; the button carries the turn, so a stale one does nothing):
+each unaware decker's Sensor vs the turns left (+ icon Condition Monitor, floor 2) in secret, then **Tell** is offered; the warning is whispered to
+the deckers' owners; at the end each decker gets **Dump** (`_postOrthoDumpshock`, then log off). Cancel clears the flag and leaves the alert.
+
 ### Matrix generator · TODO 128
 Two GM buttons in the Actors directory — **🎲 Generate Host** and **🎲 Test Scenario** (`scripts/SR3EMatrixGenerator.js`,
 rules in `scripts/data/matrix-generator.mjs`, `tests/matrix-generator*.test.mjs`). A dialog shows rolled, editable numbers with

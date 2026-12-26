@@ -5627,3 +5627,13 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* Someone attacks that spirit in melee: its corner defends with the same Reaction dice and Damage Code.
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* An air elemental's sheet says the book gives it powers only; attacking anyway warns and goes on.
 - [ ] After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
+
+## 246. ⏻ Orthodox host side: shutdown (Matrix p.112, TODO 441; JS and CSS, **reload all clients**; `matrixRuleset` = orthodox)
+*Setting an Orthodox host to Shutdown did nothing.*
+
+- [ ] On an Orthodox host sheet, the Shutdown alert button opens the countdown window with rolled, editable turns (Security Value ÷ 2 dice, added) and a final warning of 1-3. Cancel starts nothing.
+- [ ] Start: a GM-only card shows the turns left and **End of a Combat Turn**; the host sheet shows the same under Host Shutdown. A player sees neither.
+- [ ] With a player's decker logged on, ending a turn rolls their Sensor in secret on the GM card; on a success, **Tell** whispers that player that a shutdown is running, without the number.
+- [ ] At the warning turn the player is told how many turns remain. No more tests are rolled.
+- [ ] After the last turn the GM card lists each decker on the host; **Dump** posts the dump shock card (Willpower, Stun, Power = Security Value) and logs them off.
+- [ ] Clicking an older turn card after a newer one only warns. A new combat round while a shutdown runs reminds the GM.
