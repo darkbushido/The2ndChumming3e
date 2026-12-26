@@ -251,7 +251,7 @@ export class SR3EActor extends Actor {
     }
 
     let atk = await SR3EActor._buildCCParticipant(this, { attacking: true });
-    if (!atk) return;   // defaulting cancelled
+    if (!atk) return false;   // defaulting cancelled
     const askLevel = atk.utility && !atk.utility.stated;
     let level = null;
     const mcmPenalty = this._matrixTNPenalty?.() ?? 0;
