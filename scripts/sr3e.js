@@ -1540,7 +1540,8 @@ async function _openChunkySalsaCalculator(opts = {}) {
       ? t.waves.map(w => `<div style="font-size:11px;color:var(--sr-muted);padding-left:8px;">• ${w.label}: ${w.power}${t.level}</div>`).join('')
       : '';
     const breakdown    = t.waves.length > 1 ? ` (${t.waves.map(w => w.power).join('+')}=)` : '';
-    const soakPayload  = JSON.stringify({ targetActorId: t.actorId, power: t.power, level: t.level, isStun: false, armorType: 'ballistic', label: 'Confined Blast' });
+    // The soak card's own field names; `areaBlast` picks Impact armour (SR3 p.119).
+    const soakPayload  = JSON.stringify({ targetActorId: t.actorId, stagedPower: t.power, stagedLevel: t.level, isStun: false, rawDamage: `${t.power}${t.level}`, areaBlast: true });
     return `
       <div style="margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--sr-border);">
         <div style="font-size:12px;font-weight:bold;margin-bottom:2px;">${t.name}</div>

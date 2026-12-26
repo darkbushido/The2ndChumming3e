@@ -12818,6 +12818,16 @@ MUTANTS.push(
     source: { file: 'scripts/SR3EStress.js', to: 'const type = result.electrical && has.hasCyberware', from: 'const type = result.electrical' },
     was: 'an electrical hit on someone with bioware and no cyberware had every wound effect ignored (M&M p.127)',
   },
+  {
+    id: 'blast-soaked-on-ballistic', suite: 'chunky-salsa',
+    source: { file: 'scripts/documents/SR3EActor.js', to: '|| payload.areaBlast === true;', from: ';' },
+    was: 'grenades and rockets were resisted on Ballistic armour; SR3 p.119 uses Impact',
+  },
+  {
+    id: 'salsa-sidebar-soak-wrong-fields', suite: 'chunky-salsa',
+    source: { file: 'scripts/sr3e.js', to: 'stagedPower: t.power, stagedLevel: t.level, isStun: false, rawDamage: `${t.power}${t.level}`, areaBlast: true', from: "power: t.power, level: t.level, isStun: false, armorType: 'ballistic', label: 'Confined Blast'" },
+    was: 'the sidebar Chunky Salsa soak button named fields the soak card never reads, so it had no Power',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 

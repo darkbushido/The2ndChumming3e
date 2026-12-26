@@ -100,6 +100,8 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **The 💥 Resist buttons from the sidebar Chunky Salsa calculator work**: their card had no Power or Damage Level.
+- **Grenades and rockets are resisted on Impact armour** (SR3 p.119), not Ballistic: an armor jacket (5/3) now takes 3 off a blast, not 5.
 - **An electrical hit on a character with no cyberware uses the ordinary Wound Effect Table** (M&M p.127): every effect had been ignored.
 - **Bioware past 6 points of Bio Index can be damaged** (M&M p.128): it doubles up on the slots instead of dropping off the end.
 - **Cosmetic bioware rolls 1 Stress Test die, not 2** (M&M p.126). A grade written the book's way ("Alphaware") also rolls its own dice.

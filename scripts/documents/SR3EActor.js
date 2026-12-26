@@ -11290,11 +11290,12 @@ _prepareCharacter(sys, attr) {
       ammoNote  = payload.noArmorNote ?? 'No armour applies — this is not an attack';
     }
 
-    // Which armour rating resists this attack. Melee uses Impact, ranged uses Ballistic —
-    // except gel rounds, which are a ranged attack the rules resist with Impact. That
+    // Which armour rating resists this attack. Melee and blasts (SR3 p.119: the Power "minus the target's Impact Armor
+    // Rating") use Impact, ranged uses Ballistic — except gel rounds, which are a ranged attack the rules resist with Impact. That
     // exception is declared on the ammo type (config.js) rather than hard-coded here, so it
     // sits with the rest of the ammo-armour rules instead of hiding in the selection.
-    const usesImpact   = isMelee || ammoRules.armorEffect === 'gel' || payload.elemental === true || payload.useImpact === true || shock;
+    const usesImpact   = isMelee || ammoRules.armorEffect === 'gel' || payload.elemental === true || payload.useImpact === true || shock
+      || payload.areaBlast === true;
     const defaultArmor = usesImpact ? impact : ballistic;
 
     // Already stunned by a shock weapon: +2 on this test too (p.124, "all tests"; the maintainer, 2026-10-18).

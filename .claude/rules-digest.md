@@ -21,7 +21,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
-- `ranged-combat.md` c89f0ac18109
+- `ranged-combat.md` 6e4c3bf1ebee
 - `release-and-process.md` 0d9e9521c16a
 - `source-books.md` c18952291565
 
