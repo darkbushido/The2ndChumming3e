@@ -358,7 +358,8 @@ export const ModRatings = {
   /** The levels the books print for this mod, `{ "1": { fields… }, … }`, or null when it has none. */
   levelsOf(item, table = MOD_RATING_TABLE) {
     const key = ModRatings.keyOf(item);
-    return (key && table[key]) || null;
+    // ⚠ A few rows keep the "+" the key drops ("+Print Scanner"): without this they offer no Level.
+    return (key && (table[key] ?? table[key.replace('|', '|+')])) || null;
   },
 
   /**

@@ -134,7 +134,7 @@ export const Hands = {
   /** The cyber-implant melee weapons p.121 and its p.122 table name: handblade, hand razor(s), improved razors, spurs. */
   isImplantBlade(item) {
     return item?.type === 'melee' && String(item?.system?.category ?? '').toUpperCase() === 'CYB'
-      && /hand\s?blades?|hand\s?razors?|\bspurs?\b/i.test(String(item?.name ?? ''));
+      && /hand\s?blades?|hand\s?razors?|improved\s?razors?|^razors\b|\bspurs?\b/i.test(String(item?.name ?? ''));
   },
 
   /** Does the character carry two of them — one per hand or arm? A stack of two counts. Stored (not fitted) ones do not. */

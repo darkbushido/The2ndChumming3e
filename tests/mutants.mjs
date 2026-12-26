@@ -12748,3 +12748,49 @@ MUTANTS.push(
   },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
+
+/* ═══ TODO 130 — implant lookups by name ═══ */
+const IMPL130 = 'implant-name-lookups';
+MUTANTS.push(
+  {
+    id: 'impl130-ears-replace-eyes', suite: IMPL130,
+    source: { file: 'scripts/SR3ECombatModifiers.js', to: '/\\bcybereyes?\\b|^(?!.*\\bears?\\b).*cyber\\s*replacement/i', from: '/cyber\\s*replacement|\\bcybereyes?\\b/i' },
+    was: 'Ears Cyber Replacement counted as replacement eyes: racial vision lost, plain Invisibility seen through',
+  },
+  {
+    id: 'impl130-safety-is-a-smartlink', suite: IMPL130,
+    source: { file: 'scripts/SR3ECombatModifiers.js', to: 'hasItem(/^(?!.*safety).*smart\\s*(gun\\s*)?link/)', from: 'hasItem(/smart\\s*(gun\\s*)?link|smartlink/)' },
+    was: 'a Personalized Smartlink Safety alone was guessed as a smartlink (M&M p.32)',
+  },
+  {
+    id: 'impl130-improved-razors-no-blade', suite: IMPL130, module: '../scripts/data/hands.mjs', klass: 'Hands', method: 'isImplantBlade',
+    was: 'Improved Razors were not an implant blade: no matched-pair bonus (SR3 p.121-122)',
+    impl: item => item?.type === 'melee' && item.system?.category === 'CYB' && /hand\s?blades?|hand\s?razors?|\bspurs?\b/i.test(item.name),
+  },
+  {
+    id: 'impl130-partial-limbs-unseen', suite: IMPL130, module: '../scripts/data/concealment.mjs', klass: 'Concealment',
+    method: 'classifyImplant', needsOriginal: 'classifyImplantOriginal',
+    was: 'a cyber hand, foot, forearm or foreleg was not listed by a search',
+    impl(item) { return /Cyber (Hand|Foot|Forearm|Foreleg)/i.test(item?.name ?? '') ? null : this.classifyImplantOriginal(item); },
+  },
+  {
+    id: 'impl130-ecu-reads-field-only', suite: IMPL130, module: '../scripts/data/cyber-capacity.mjs', klass: 'CyberCapacity',
+    method: 'ecuOf', needsOriginal: 'ecuOfOriginal',
+    was: 'a built-in whose level was only in its name counted as level 0 for ECU',
+    impl(item) {
+      return this.ecuOfOriginal(Number(item?.system?.rating) ? item : { ...item, name: String(item?.name ?? '').replace(/\s*\[\d+\]/, '') });
+    },
+  },
+  {
+    id: 'impl130-legality-whole-name-only', suite: IMPL130, module: '../scripts/data/legality.mjs', klass: 'Legality',
+    method: 'fillDelta', needsOriginal: 'fillDeltaOriginal',
+    was: 'owned bioware named with its level found no Legality Code',
+    impl(item, table, names) { return /\[\d+\]$/.test(item?.name ?? '') ? null : this.fillDeltaOriginal(item, table, names); },
+  },
+  {
+    id: 'impl130-plus-rows-no-levels', suite: IMPL130, module: '../scripts/data/mod-ratings.mjs', klass: 'ModRatings', method: 'levelsOf',
+    was: '+Print Scanner and three other "+" implants offered no Level: the table key keeps the "+" the lookup drops',
+    needsOriginal: 'levelsOfOriginal',
+    impl(item, table) { return /^\+/.test(item?.name ?? '') ? null : this.levelsOfOriginal(item, table); },
+  },
+);

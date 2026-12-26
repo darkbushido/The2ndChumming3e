@@ -1364,6 +1364,13 @@ generation, and anything covering the run structure in Mr Johnson's Little Black
 > item is ONE pack document with the level in its rating, and the 0.8.0 migration renames owned copies. What is left
 > here is the maintainer's call (not archived, not marked done): confirm the name-keyed lookups listed below
 > (`SRCG_BONUSES`, the `config.js` registries, the healing regexes) behave on plain names in play.
+>
+> **Note (2026-12-26):** proven without a client by `tests/implant-name-lookups.test.mjs`: each name-keyed lookup that can
+> touch an implant, run on the shipped documents at every level, plain and with the level in the name. `SRCG_BONUSES` and the
+> `config.js` registries held. Fixed: cyber ears counted as replacement eyes; the smartlink safety counted as a smartlink;
+> Improved Razors were not implant blades; cyber hands, feet, forearms and forelegs were not listed by a search; ECU ignored
+> a level held only in the name; owned bioware "X [N]" found no Legality Code; four "+" implants offered no Level. Not seen
+> in play.
 
 Raised 2026-09-21 as the remainder of [#122](TODO-DONE.md#122), which made the **field** authoritative but left
 every shipped name as `Wired Reflexes [2]`. The maintainer's original ask has two halves; this is the
