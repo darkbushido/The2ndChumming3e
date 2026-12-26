@@ -287,7 +287,7 @@ background-color: var(--sr-surface) !important;
 .sr-maneuver-btn,
 .sr-simsense-roll-btn,
 .sr-simsense-btn,
-.sr-icmonitor-btn
+.sr-icmonitor-btn,
 .sr-orthoic-roll-btn,
 .sr-orthoic-opt-btn,
 .sr-orthoic-apply-btn,
@@ -367,7 +367,7 @@ background-color: var(--sr-surface) !important;
 .sr-maneuver-btn,
 .sr-simsense-roll-btn,
 .sr-simsense-btn,
-.sr-icmonitor-btn
+.sr-icmonitor-btn,
 .sr-orthoic-roll-btn,
 .sr-orthoic-opt-btn,
 .sr-orthoic-apply-btn,
@@ -468,7 +468,7 @@ background-color: var(--sr-surface) !important;
 .sr-maneuver-btn:hover:not(:disabled),
 .sr-simsense-roll-btn:hover:not(:disabled),
 .sr-simsense-btn:hover:not(:disabled),
-.sr-icmonitor-btn:hover:not(:disabled)
+.sr-icmonitor-btn:hover:not(:disabled),
 .sr-orthoic-roll-btn:hover:not(:disabled),
 .sr-orthoic-opt-btn:hover:not(:disabled),
 .sr-orthoic-apply-btn:hover:not(:disabled),
@@ -733,7 +733,7 @@ background-color: var(--sr-surface) !important;
 .sr-maneuver-btn:disabled,
 .sr-simsense-roll-btn:disabled,
 .sr-simsense-btn:disabled,
-.sr-icmonitor-btn:disabled
+.sr-icmonitor-btn:disabled,
 .sr-orthoic-roll-btn:disabled,
 .sr-orthoic-opt-btn:disabled,
 .sr-orthoic-apply-btn:disabled,
