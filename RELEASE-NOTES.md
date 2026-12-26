@@ -100,6 +100,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Matrix tests roll Computer, not Computer B/R**, whichever comes first on the sheet.
 - **Orthodox Matrix: worms** (Matrix pp.92-94). 🪱 Worms on the Matrix tab: plant one in a program or a host subsystem, check for them, remove them. The GM tries a worm on a deck and runs what it does (crashworm and the Glitch Table, dataworm, deathworm, spawnworm, ringworm, tapeworm); their cards are whispered, and nothing is recorded or changed until clicked. Writing worms is not built.
 - **Matrix contacts** (Matrix pp.126-129): the eight statted ones (Decker, Deckmeister, Info Broker, Otaku, Researcher, Security Sysop, Software Pirate, Telecommuting Wage Slave) are in *Mr. Johnson's Contacts*, folder **Matrix Contacts**. The 🔎 Legwork window gains a Matrix contact tick (Etiquette (Matrix)), the GM's Matrix social modifier, and a data haven tick (−2, Wrong Party +2D6).
 - **Attacks use the right skill**: a character with Pistols B/R no longer rolls it for a pistol, and Assault Rifles no longer stands in for Rifles.

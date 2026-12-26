@@ -12729,5 +12729,12 @@ MUTANTS.push(
     was:    'a spawnworm moved to whatever was highest each turn instead of eating its program until it crashed (Matrix p.93)',
     impl:   programs => [...programs].filter(p => !p.crashed).sort((a, b) => b.rating - a.rating)[0] ?? null,
   },
+  {
+    id:     'computer-br-rolled-for-computer',
+    suite:  'weapon-skill',
+    module: '../scripts/data/weapon-skill.mjs', klass: 'WeaponSkill', method: 'computer',
+    was:    'a Matrix test rolled the first skill with "computer" in its name, so Computer B/R stood in for Computer',
+    impl:   items => [...(items ?? [])].find(i => i.type === 'skill' && /computer|decking/i.test(i.name)),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

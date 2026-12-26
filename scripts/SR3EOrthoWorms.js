@@ -1,5 +1,6 @@
 import { OrthodoxWorms as W, TYPES, PAGE } from './data/orthodox-worms.mjs';
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
+import { WeaponSkill } from './data/weapon-skill.mjs';
 
 /**
  * 🪱 Worms, Orthodox ruleset only · Matrix pp.92-94 (TODO 441). Rules in `scripts/data/orthodox-worms.mjs`.
@@ -39,7 +40,7 @@ export class SR3EOrthoWorms {
   }
 
   static computer(actor) {
-    const s = (actor?.items ?? []).find(i => i.type === 'skill' && /computer|decking/i.test(i.name));
+    const s = WeaponSkill.computer(actor?.items);
     return s?.system?.rating ?? 0;
   }
 
@@ -52,7 +53,8 @@ export class SR3EOrthoWorms {
     const gm = game.user.isGM;
     const deck = actor.system.orthodoxDeck ?? {};
     const host = actorFrom(actor.system.orthodoxRunState?.currentHostId ?? '');
-    const mine = W.of(actor), theirs = gm ? W.of(host) : [];
+    // ⚠ A player is never shown what is recorded: many users never notice an infection (Matrix p.92).
+    const mine = gm ? W.of(actor) : [], theirs = gm ? W.of(host) : [];
     const programs = SR3EOrthoWorms.programs(actor);
     const modes = [
       ['plant', 'Plant a worm'], ['check', 'Check for worms'], ['remove', 'Remove worms'],
@@ -243,6 +245,12 @@ export class SR3EOrthoWorms {
         meta('A size over the program\'s own is a worm; the GM says what is there (Matrix pp.92, 94).')], mine);
     }
     if (ctx.mode === 'remove') {
+      // A player cannot pick the record, so the GM gets the click for whatever is recorded.
+      const left = s > 0 && ctx.from === 'mpcp' && !ctx.wormId ? W.of(actorFrom(ctx.deckerActorId)) : [];
+      if (left.length) {
+        await post(`${who} cleaned the deck's MPCP`, left.map(w =>
+          button('sr-worm-clear-btn', { deckerActorId: ctx.deckerActorId, wormId: w.id }, `🪱 Take the ${named(w)} off the deck's record (GM)`)), gmOnly);
+      }
       return post(`${who} cleans out worms`, [roll, result(s > 0 ? 'The worms are removed.' : 'The worms stay.', s > 0),
         s > 0 && ctx.from === 'mpcp' && ctx.wormId && button('sr-worm-clear-btn', { deckerActorId: ctx.deckerActorId, wormId: ctx.wormId }, '🪱 Take the worm off the deck\'s record')], mine);
     }

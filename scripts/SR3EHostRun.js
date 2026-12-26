@@ -9,6 +9,7 @@
  * Defragged only — the Orthodox ruleset keeps today's flow.
  */
 import { HostRun } from './data/host-run.mjs';
+import { WeaponSkill } from './data/weapon-skill.mjs';
 import { IcDamage } from './data/ic-damage.mjs';
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
 
@@ -206,7 +207,7 @@ export class SR3EHostRun {
       const a = actor.system.attributes?.[test.key];
       pool = a?.value ?? a?.base ?? 1;
     } else {
-      const skill = actor.items.find(i => i.type === 'skill' && /computer/i.test(i.name));
+      const skill = WeaponSkill.computer(actor.items);
       if (skill) pool = (skill.system.rating ?? 0) + game.sr3e.SR3EItem._skillBonusDice(actor, skill);
       else {
         const def = await game.sr3e.SR3EItem.promptDefaultChoice(actor, { linkedAttr: 'intelligence',

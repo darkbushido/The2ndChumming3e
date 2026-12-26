@@ -16,4 +16,12 @@ export async function run(t) {
   t.is('gear of that name is not a skill', WeaponSkill.find([{ type: 'gear', name: 'Pistols' }], 'Pistols', others)?.name ?? null, null);
   const src = readFileSync(new URL('../scripts/documents/SR3EItem.js', import.meta.url), 'utf8');
   t.is('no weapon lookup matches by bare substring', /i\.name\.includes\((skillName|name)\)/.test(src), false);
+  const sk = n => ({ type: 'skill', name: n });
+  t.eq('a Matrix test rolls Computer, never Computer B/R, wherever it sits; Decking only when there is no Computer',
+    [['Computer B/R', 'Computer'], ['Computer B/R', 'Computer (Hacking)'], ['Decking', 'Computer'], ['Computer B/R', 'Decking'], ['Computer B/R']]
+      .map(l => WeaponSkill.computer(l.map(sk))?.name ?? null), ['Computer', 'Computer (Hacking)', 'Computer', 'Decking', null]);
+  for (const f of ['documents/SR3EActor.js', 'SR3EHostRun.js', 'SR3EOrthoIC.js', 'SR3EOrthoWorms.js']) {
+    const src = readFileSync(new URL(`../scripts/${f}`, import.meta.url), 'utf8');
+    t.ok(`${f} finds it that way`, src.includes('WeaponSkill.computer(') && !/type === 'skill' && \/computer/.test(src));
+  }
 }

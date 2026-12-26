@@ -19,4 +19,10 @@ export const WeaponSkill = {
     const skills = [...(items ?? [])].filter(i => i.type === 'skill');
     return skills.find(i => i.name === wanted) ?? skills.find(i => WeaponSkill.fits(i.name, wanted, others));
   },
+
+  /** The Computer skill a Matrix test rolls: "Computer" itself, a longer name of it, then a "Decking" skill. Never Computer B/R. */
+  computer(items) {
+    const skills = [...(items ?? [])].filter(i => i.type === 'skill' && !isBuildRepair(i.name));
+    return skills.find(i => /^\s*computer\s*$/i.test(i.name)) ?? skills.find(i => /computer/i.test(i.name)) ?? skills.find(i => /decking/i.test(i.name));
+  },
 };

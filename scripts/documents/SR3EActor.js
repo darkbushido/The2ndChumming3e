@@ -1,4 +1,5 @@
 import { PoolBadge } from '../data/pool-badge.mjs';
+import { WeaponSkill } from '../data/weapon-skill.mjs';
 import { SR3EItem } from './SR3EItem.js';
 import { parseMods } from '../SR3EMods.js';
 import { usesTypedDice, typedDice, RollClicks } from '../data/roll-mode.mjs';
@@ -15269,7 +15270,7 @@ _prepareCharacter(sys, attr) {
     if (!secVal) ui.notifications.warn('Host has no Security Value set — counter-roll will use 0 dice.');
 
     // Computer skill
-    const compSkill     = this.items.find(i => i.type === 'skill' && /computer|decking/i.test(i.name));
+    const compSkill     = WeaponSkill.computer(this.items);
     const compRating    = compSkill?.system?.rating ?? 0;
     const compLabel     = compSkill?.name ?? 'Computer (none)';
     // TODO 275: the one derived pool — it follows the world's Matrix ruleset and reads an Orthodox
@@ -15309,7 +15310,7 @@ _prepareCharacter(sys, attr) {
           Detect. Factor: <strong>${detectFactor}</strong>
           ${SR3EActor.woundTN(this) ? `&nbsp;|&nbsp; <span style="color:var(--sr-amber)">Wound +${SR3EActor.woundTN(this)} TN</span>` : ''}
           ${asistTN.mod ? `&nbsp;|&nbsp; <span style="color:var(--sr-amber)">${asistTN.note} TN</span>` : ''}
-          ${wormTN ? `&nbsp;|&nbsp; <span style="color:var(--sr-amber)">Deathworm +${wormTN} TN</span>` : ''}
+          ${wormTN ? `&nbsp;|&nbsp; <span style="color:var(--sr-amber)">${game.user.isGM ? 'Deathworm' : 'Something slows the deck:'} +${wormTN} TN</span>` : ''}
         </p>
         <label>Subsystem:
           <select id="ost-sub" style="width:100%;margin-top:2px">${subsOpts}</select>

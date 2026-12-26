@@ -6,6 +6,7 @@
  * Cards announce and offer: a tally, an attribute, the MPCP, a trace flag are written only on a click.
  */
 import { actorFrom, actorRef } from './data/actor-ref.mjs';
+import { WeaponSkill } from './data/weapon-skill.mjs';
 import { OrthodoxIC as IC, PSYCHO_EFFECTS } from './data/orthodox-ic.mjs';
 import { OrthodoxCybercombat as CC } from './data/orthodox-cybercombat.mjs';
 import { OrthodoxBlackIC } from './data/orthodox-black-ic.mjs';
@@ -161,7 +162,7 @@ export class SR3EOrthoIC {
   /* ── Scramble (SR3 p.228) ──────────────────────────────────────────────────────────────── */
 
   static computer(actor) {
-    const sk = actor.items.find(i => i.type === 'skill' && /computer|decking/i.test(i.name));
+    const sk = WeaponSkill.computer(actor.items);
     return sk?.system?.rating ?? 0;
   }
 

@@ -100,4 +100,8 @@ export async function run(t) {
   t.ok('the deathworm reaches the System Test, attack and resistance', /asistTN\.mod \+ wormTN/.test(actor)
     && /\+ OrthodoxWorms\.deathwormTN\(OrthodoxWorms\.of\(this\)\);\s+const tnFor/.test(actor) && /hardening \}\) \+ wormTN/.test(actor));
   t.ok('…and maneuvers', /deathwormTN/.test(readSource('scripts/SR3EOrthoCyber.js')));
+  const win = readFileSync(new URL('../scripts/SR3EOrthoWorms.js', import.meta.url), 'utf8');
+  const doc = readFileSync(new URL('../scripts/documents/SR3EActor.js', import.meta.url), 'utf8');
+  t.ok('a player is never shown a recorded worm: not in the window, not in the System Test (Matrix p.92)',
+    /const mine = gm \? W\.of\(actor\) : \[\]/.test(win) && /game\.user\.isGM \? 'Deathworm'/.test(doc));
 }
