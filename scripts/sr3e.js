@@ -79,6 +79,7 @@ import { SR3EDeckDesigner } from './SR3EDeckDesigner.js';   // TODO 322 / 323
 import { SR3EOrders } from './SR3EOrders.js';
 import { SR3ECalendar } from './SR3ECalendar.js';   // 📅 TODO 318
 import { SR3EUpkeep } from './SR3EUpkeep.js';       // 💴 TODO 190
+import { SR3ESurprise } from './SR3ESurprise.js';   // ⚡ TODO 440 — who is surprised by whom (SR3 p.109)
 import { SR3EEdgesFlaws } from './SR3EEdgesFlaws.js';   // ⚖ TODO 432 — Edges and Flaws (SRComp pp.15-31)
 import { EdgesFlaws } from './data/edges-flaws.mjs';
 import { NullsheenMagic, NullsheenVehicles, NullsheenLog } from './data/nullsheen-map.mjs';   // TODO 303 — the importer and the exporter share Nullsheen's names
@@ -144,6 +145,7 @@ Hooks.once('init', () => {
   SR3EActionLedger.register();   // sr3e.action.charge — TODO 48
   SR3ECombat.registerQuickStrike();   // sr3e.combat.quickStrike — TODO 78
   SR3ECombat.registerNextTurn();      // sr3e.combat.nextTurn — a player's End Turn, TODO 241
+  SR3ESurprise.registerQueries();     // sr3e.surprise.record / .set — TODO 440
   SR3EOrders.registerSettings();      // ⏱ Downtime / In session and what is waiting — TODO 288
   SR3EOrders.registerQueries();       // sr3e.orders.place / sr3e.orders.recover — TODO 288
 
@@ -209,6 +211,7 @@ Hooks.once('init', () => {
   game.sr3e.SR3EHostRun = SR3EHostRun;   // TODO 120 — own line, so other branches' additions above do not conflict
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
   game.sr3e.SR3EDroneNetwork = SR3EDroneNetwork;   // TODO 231
+  game.sr3e.SR3ESurprise = SR3ESurprise;   // TODO 440
 
   // TODO 260: name an actor on a card by actorRef (a token actor's uuid, else its id) and read it back with
   // actorFrom (a plain id resolves exactly as game.actors.get did). An unlinked token's actor shares its sidebar
@@ -1980,6 +1983,7 @@ async function _openEscapeArtistCalculator() {
 Hooks.on('renderCombatTracker', (_app, html) => {
   const el  = html instanceof HTMLElement ? html : html[0];
   SR3EMoveRuler.decorateTracker(el);   // TODO 429 — Walk / Run / Stationary per row (guarded per row)
+  SR3ESurprise.decorateTracker(game.combat, el);   // TODO 440 — who is surprised, and the GM's ⚡ window
 
   // Label drone and jumped-in combatants
   const combat = game.combat;

@@ -32,6 +32,7 @@ const { SR3EPurchase } = await import('../scripts/SR3EPurchase.js');
 const { SR3ECollision } = await import('../scripts/SR3ECollision.js');   // the Braking Test's follow-up (TODO 189)
 const { SR3EConcealment } = await import('../scripts/SR3EConcealment.js');   // the Perception Test's follow-up (TODO 195)
 const { SR3EVisibleThreat } = await import('../scripts/SR3EVisibleThreat.js');   // the threat scan's follow-up (TODO 321)
+const { SR3ESurprise } = await import('../scripts/SR3ESurprise.js');   // the Surprise Test's follow-up (TODO 440)
 const { SR3EPerception } = await import('../scripts/SR3EPerception.js');
 const { SR3ETraining } = await import('../scripts/SR3ETraining.js');       // Train first (TODO 309)     // the sheet's Perception Test (TODO 304)
 const { SR3ELegwork } = await import('../scripts/SR3ELegwork.js');
@@ -94,7 +95,7 @@ export async function run(t) {
   globalThis.CONST = { CHAT_MESSAGE_STYLES: { ROLL: 0, OTHER: 1 } };
   globalThis.game.messages = { get: id => messages.get(id) };
   globalThis.game.user = { id: 'gm', isGM: true };
-  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EContactRules, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EOrthoIC, SR3EOrthoCyber, SR3EStreet, SR3EMetamagic, SR3EAnchoring, SR3EInitiation, SR3EInitiationTests, SR3ESpellLearning, SR3ERitual, SR3EControl, SR3EAstralDomains, SR3EConjuring, SR3EMagicPlaces };
+  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EContactRules, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EOrthoIC, SR3EOrthoCyber, SR3EStreet, SR3EMetamagic, SR3EAnchoring, SR3EInitiation, SR3EInitiationTests, SR3ESpellLearning, SR3ERitual, SR3EControl, SR3EAstralDomains, SR3EConjuring, SR3EMagicPlaces, SR3ESurprise };
   globalThis.CONFIG.queries = {};
   SR3EQuery.register();
 

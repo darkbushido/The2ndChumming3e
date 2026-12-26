@@ -8,6 +8,9 @@ paths:
   - "tests/combat-rules.test.mjs"
   - "tests/net-staging.test.mjs"
   - "tests/overflow-death.test.mjs"
+  - "tests/surprise.test.mjs"
+  - "scripts/data/surprise.mjs"
+  - "scripts/SR3ESurprise.js"
 ---
 # Knockdown, called shots, damage staging, Combat Pool
 
@@ -71,3 +74,23 @@ a whole square and warning. SR3 p.124: a target that cannot step back (a wall) f
 - Every write is **dirty-checked** (each fires `updateActor`).
 - `endCombat()` asks core's "End this combat?" itself, and only on Yes runs the same reset **silently**, then clears Spell Defense (`clearSpellDefense`). ⚠ Not `tempMagicLoss`: 1 point an hour (SR3 p.189), given back by the sheet's ↺.
   ⚠ Don't add a "Refresh pools?" prompt back — round 1 refreshes anyway.
+
+### Surprise  · *SR3 p.109* — TODO 440
+`scripts/data/surprise.mjs` (pure) · `scripts/SR3ESurprise.js`. Everyone tests Reaction vs TN 4 (−2 for an ambusher who delayed). You act against
+an opponent only with **more** successes than he rolled; the same or fewer: no action that affects or counters him, and **no Combat Pool to
+defend against him**. Unrelated things (drop prone, ready a weapon) stay open. **Completely surprised** = every opponent rolled **more**
+(a tie is not): no actions at all, Free Actions included. The limits cover the character's **current or next action**. IC, hosts, agents and
+wards cannot be surprised.
+- **Remembered**: the sheet's ⚡ Surprise roll carries `followUp: surpriseRecord` (final successes, after 💥) → `sr3e.surprise.record` (GM; owner only)
+  → combat flag `surprise` `{round, people:[{cid, successes, side, by, complete, done}]}`, `cid` = combatant id. A character not in `game.combat` is told
+  it is not remembered. Sides come from the token's disposition (friendly A, hostile B, neutral/secret none); only those who rolled are compared.
+- **Ends**: `nextTurn` marks the one whose turn ends `done` (result kept, warnings stop); the record only counts for its own Combat Turn
+  (`Surprise.current`; round 0 counts as 1), so nothing has to clear it.
+- **Shown**: one card per Combat Turn, rewritten (no buttons; hidden combatants unnamed), a tracker tag, and the GM's tracker **⚡ Surprise** window
+  (side, successes, "action passed", a hand-set "surprised by" list, Clear) → `sr3e.surprise.set` (GM only).
+- ⚠ **Warns, never refuses**: ranged (on picking the target and on the roll screen), grenade (completely surprised only — no target yet), melee
+  (both notes on the boxing card), spells, vehicle weapons; dodge, rigger dodge, Full Defense dodge and the two Damage Resistance cards for the
+  defender. The NPC blast batch dialog and Matrix flows say nothing. Not modelled: the Cobra shaman's +1.
+- Readings (the page is silent): a tie is not complete surprise; an untested opponent surprises nobody; the limits end with that action even if
+  the Combat Turn goes on, and never cross into the next one.
+

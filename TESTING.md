@@ -5663,3 +5663,13 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [ ] Compendium: the Sony CTY-360 deck reads Firewall 0 and Response 1; the USS New Hampshire reads Speed 50, Accel 4, Signature 7, Autonav 4; Nightvision reads Target 6(V), Drain +1(L); the Power Cord costs 150.
 - [ ] A character who owned the old Sony CTY-360, Flex Hands (cost 0) and Nightvision: after the migration they read the new figures, and the "At the table" text quotes them.
 - [ ] The same character's item with a figure the GM had typed (say a deck Response of 9) keeps it.
+## 243. ⚡ Surprise is remembered (TODO 440, SR3 p.109; JS only, **reload all clients, the GM's first**; an encounter with two player characters and two hostile NPC tokens, at least one unlinked pair)
+- [ ] Before Begin Encounter, each rolls **⚡ Surprise** from the sheet (players from their own seats). One card appears and is rewritten after each roll; a 6 rolled on with 💥 counts in the final number.
+- [ ] The card names who is surprised by whom; equal successes surprise both; someone beaten by every opponent reads *completely surprised*. A hidden token is not named on the card.
+- [ ] The combat tracker tags the surprised; the tooltip names the surprisers. The **⚡ Surprise** button shows for the GM only.
+- [ ] A surprised character attacks the one who surprised him: a warning on picking the target and a line above Combat Pool (ranged), both lines on the melee boxing card; the attack still goes through. Attacking someone he beat warns of nothing.
+- [ ] The surpriser attacks the surprised: the dodge window and the Damage Resistance card carry the no Combat Pool line (try a vehicle-mounted weapon and a spell too).
+- [ ] Two unlinked copies of one NPC: only the token that rolled is tagged and warned.
+- [ ] End the surprised character's turn (the player's End Turn and the GM's): the tag and warnings go. A new round: all gone without touching anything.
+- [ ] GM window: change successes and sides, tick a name by hand, tick *action passed*, **Clear surprise**; each rewrites the card and tracker.
+

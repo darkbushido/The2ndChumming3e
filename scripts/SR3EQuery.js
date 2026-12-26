@@ -828,7 +828,7 @@ export class SR3EQuery {
      */
     CONFIG.queries['sr3e.dodge.declare'] = async ({ rid, exchangeId, defenderUuid, attackerName,
                                                     weaponName, attackSuccesses, burstRounds, shotgunSpread,
-                                                    weaponType, rangeBandIdx }) =>
+                                                    weaponType, rangeBandIdx, attackerRef }) =>
       SR3EQuery.once(rid, async () => {
         const defender = SR3EQuery.resolve(defenderUuid);
         if (!defender) return { dice: 0, mode: 'dodge' };
@@ -836,7 +836,7 @@ export class SR3EQuery {
         // which rolls Reaction rather than pool and resolves by a different rule.
         const declared = await game.sr3e.SR3EItem._promptDodgeDeclaration(
           defender, attackerName, weaponName,
-          { exchangeId, attackSuccesses, burstRounds, shotgunSpread, weaponType, rangeBandIdx });
+          { exchangeId, attackSuccesses, burstRounds, shotgunSpread, weaponType, rangeBandIdx, attackerRef });
         return { dice: declared?.dice ?? 0, mode: declared?.mode ?? 'dodge',
                  parryTN: declared?.parryTN ?? 0, dodgeTN: declared?.dodgeTN };
       });

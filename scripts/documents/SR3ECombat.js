@@ -360,6 +360,9 @@ export class SR3ECombat extends Combat {
       return this;
     }
 
+    // TODO 440: the one whose turn ends has had the action surprise cost them (SR3 p.109).
+    await game.sr3e?.SR3ESurprise?.actionOver(this, this.combatant?.id);
+
     let queue = this.flags?.The2ndChumming3e?.queue ?? null;
     if (!queue?.length) queue = await this.rebuildQueue({ resetIndex: true });
     if (!queue.length) return this._newRound();   // nobody has initiative yet
