@@ -12358,5 +12358,11 @@ MUTANTS.push(
     was:    'both sides of Slow rolled at the cybercombat attack TN; an Opposed Test sets each TN to the other side\'s Rating (SR3 p.222)',
     impl:   ({ rating, securityValue, mods = 0 }) => ({ deckerDice: rating, deckerTN: 4 + mods, icDice: securityValue, icTN: 4 + mods }),
   },
+  {
+    id:     'maneuver-opponent-pool-uncapped',
+    suite:  'orthodox-maneuvers',
+    source: { file: 'scripts/SR3EOrthoCyber.js', to: "ohp: HackingPool.cap(parseInt(q('#mv-ohp').value) || 0,", from: "ohp: Math.max(parseInt(q('#mv-ohp').value) || 0," },
+    was:    'the opponent of a maneuver could add any number of Hacking Pool dice, not no more than its Sensor dice (SR3 p.44)',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

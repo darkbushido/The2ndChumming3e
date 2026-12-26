@@ -15,6 +15,7 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 
 ### Rules that changed
 
+- **A combat maneuver caps the other icon's Hacking Pool** at its Sensor dice, as the mover's is capped (SR3 p.44).
 - ⚠ **Slow (Orthodox) is a real Opposed Test** (SR3 p.222): the Slow Rating rolls against the Security Value and the Security Value against the Slow Rating, instead of both at the attack's target number.
 - ⚠ **AV rounds against people halve Ballistic armour**, as APDS rounds do (CC p.36); they only mattered against vehicles. AV rockets and grenade blasts are unchanged.
 - ⚠ **Matrix Defragged: only an Attack utility does damage, at the level it was bought at** (MDF pp.29-30). Browse and Decrypt were being used as weapons, at Serious, and the pack's Attack program was never found. An Attack program that states no level asks for one (Light assumed); Nosebleed, Blackout, Killjoy and Black Hammer deal Biofeedback to the user.

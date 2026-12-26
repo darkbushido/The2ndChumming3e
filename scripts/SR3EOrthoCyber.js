@@ -105,12 +105,17 @@ export class SR3EOrthoCyber {
         q('#mv-tn').value = s.atkTN;
         q('#mv-odice').value = s.defDice;
         q('#mv-otn').value = s.defTN;
+        capOther();
+      };
+      // The other icon's pool is held to the base dice of ITS test, its Sensor dice (SR3 p.44), as the mover's is.
+      const capOther = () => {
         const ohp = q('#mv-ohp');
-        ohp.max = parseInt(opt.dataset.pool) || 0;
+        ohp.max = HackingPool.cap(parseInt(q('#mv-opp').selectedOptions[0].dataset.pool) || 0, parseInt(q('#mv-odice').value) || 0);
         if ((parseInt(ohp.value) || 0) > ohp.max) ohp.value = ohp.max;
       };
       q('#mv-opp').addEventListener('change', sync);
       q('#mv-dice').addEventListener('input', sync);
+      q('#mv-odice').addEventListener('input', capOther);
       sync();
     };
     await foundry.applications.api.DialogV2.wait({
@@ -144,7 +149,8 @@ export class SR3EOrthoCyber {
               dice: Math.max(1, parseInt(q('#mv-dice').value) || 1), tn: Math.max(2, parseInt(q('#mv-tn').value) || 2),
               hp: HackingPool.cap(parseInt(q('#mv-hp').value) || 0, moverCap),
               odice: Math.max(1, parseInt(q('#mv-odice').value) || 1), otn: Math.max(2, parseInt(q('#mv-otn').value) || 2),
-              ohp: Math.max(0, parseInt(q('#mv-ohp').value) || 0),
+              ohp: HackingPool.cap(parseInt(q('#mv-ohp').value) || 0,
+                HackingPool.cap(parseInt(q('#mv-opp').selectedOptions[0].dataset.pool) || 0, Math.max(1, parseInt(q('#mv-odice').value) || 1))),
             };
           },
         },

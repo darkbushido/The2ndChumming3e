@@ -88,6 +88,12 @@ export async function run(t) {
   t.ok('the IC rolls Slow at the Slow Rating, not the attack TN (p.222)', /actor: ic, pool: test\.icDice, tn: test\.icTN/.test(oc));
   t.ok('the attack dialog fills Slow\'s own TN', occ.includes('data-tn-slow') && occ.includes("slowing ? 'tnSlow'"));
 
+  const { HackingPool } = await import('../scripts/data/hacking-pool.mjs');
+  t.is('the opponent\'s pool is held to its Sensor dice (SR3 p.44): 5 in the pool, Sensor 2', HackingPool.cap(5, 2), 2);
+  t.ok('…in the dialog, and again at the roll',
+    /ohp\.max = HackingPool\.cap\([^\n]*#mv-odice/.test(oc) && /ohp: HackingPool\.cap\(parseInt\(q\('#mv-ohp'\)/.test(oc)
+    && oc.includes("q('#mv-odice').addEventListener('input', capOther)"));
+
   for (const cls of ['sr-maneuver-btn', 'sr-simsense-roll-btn', 'sr-simsense-btn', 'sr-icmonitor-btn']) {
     t.ok(`${cls} is permission-gated at render time and one-shot guarded`,
       new RegExp(`\\['${cls}',\\s+pl => _(mineAny|isDeciderId|mineId)\\(`).test(sr3e) && sr3e.includes('_claimBtn(btn, mid, cls, i)'));
