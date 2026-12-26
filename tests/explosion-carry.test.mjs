@@ -186,7 +186,7 @@ export async function run(t) {
   // `rollPool` copies its options into the state by hand too. isSpellDefenseRoll was on neither list, so Spell Defense
   // spent its dice and never reduced a spell, in every release up to 0.9.1 (found live 2026-12-23).
   const starts = startingStates(), passed = passedOptions();
-  t.is('both Spell Defense rolls say whether they reflect (MitS p.78)', (SRC.match(/spellDefenseContext:\s*\{ defenderActorId, currentSuccesses, spellContext: sc, force, reflect: !!reflect \}/g) ?? []).length, 2);
+  t.is('the Spell Defense roll says whether it reflects, typed or rolled (MitS p.78)', (SRC.match(/spellDefenseContext:\s*\{ defenderActorId, currentSuccesses, spellContext: sc, force, reflect: !!reflect \}/g) ?? []).length, 1);
   t.is('rollPool starts a roll from two states', starts.length, 2);
   t.ok('the callers were found', passed.size > 40 && passed.has('isSpellDefenseRoll'));
   for (const [i, kind] of ['physical dice', 'rolled dice'].entries()) {

@@ -1,6 +1,8 @@
 ---
 paths:
   - "scripts/data/open-test.mjs"
+  - "scripts/data/roll-mode.mjs"
+  - "tests/physical-dice.test.mjs"
   - "tests/rule-of-one.test.mjs"
   - "tests/defaulting.test.mjs"
   - "tests/opposed-explosions.test.mjs"
@@ -36,6 +38,19 @@ paths:
   `tests/interactive-explosions.test.mjs`: the only `_rollWave(…, false, …)` in `scripts/` is the 💥 handler.
   Chase Driver Points (an Open Test, SR3 p.39 — every 6 rolls again, no TN) use `scripts/data/open-test.mjs`;
   its 💥 is gated to the roller, since chase state lives in that user's window.
+
+### Typed (physical) dice · TODO 439
+- Client setting `physicalDice` (off by default) makes typed successes the default for that player; **Shift-click swaps**
+  one roll. `scripts/data/roll-mode.mjs` holds the rule and the click ledger; `SR3EActor.physicalMode(shift)` is the only
+  reader of the setting.
+- ⚠ **A new roll takes its first dice from `SR3EActor.firstDice`** (or `rollPool` / `rollThen` / `rollOpposedPair`, which
+  do), never `_rollWave` directly. `null` means cancelled: return **`false`** so the card button works again. Never roll
+  for them.
+- ⚠ **A cancel hands pool dice back once, centrally** (`rollCancelled` refunds what this click spent). A handler must not
+  refund them again. Pool spends go through the `spend…Pool` helpers, which record them.
+- Typed rolls never explode and are never held for Karma. 💥 waves and the Karma re-roll are reachable only from a
+  rolled roll. Open Tests and automatic side rolls (scatter, durations, a spirit resisting banishment, IC defending a
+  program, a secret detection cast) are always rolled.
 
 ### Defaulting (SR3 Default Table) — interactive  · *SR3 p.84-85*
 

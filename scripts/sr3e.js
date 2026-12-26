@@ -1,5 +1,6 @@
 import { MagicalPower } from './data/magical-power.mjs';
 import { SkillDescriptions } from './data/skill-descriptions.mjs';
+import { RollClicks } from './data/roll-mode.mjs';
 import { CharacterData, NpcData, VehicleData, ICData, HostData, AgentData, WardData } from './data/ActorDataModels.js';
 import {
   MeleeData, ProjectileData, ThrownData, FirearmData, AmmunitionData,
@@ -216,6 +217,7 @@ Hooks.once('init', () => {
   game.sr3e.SR3EHostMap = SR3EHostMap;   // TODO 307
   game.sr3e.SR3EDroneNetwork = SR3EDroneNetwork;   // TODO 231
   game.sr3e.SR3ESurprise = SR3ESurprise;   // TODO 440
+  game.sr3e.releaseClaim = _releaseClaim;   // TODO 439
 
   // TODO 260: name an actor on a card by actorRef (a token actor's uuid, else its id) and read it back with
   // actorFrom (a plain id resolves exactly as game.actors.get did). An unlinked token's actor shares its sidebar
@@ -484,6 +486,26 @@ Hooks.once('init', () => {
    * engaged; the book's ways out are a Biotech (4) Test, a biomonitor, or falling unconscious
    * at Deadly Physical. Stun never knocks the character out while it is running.
    */
+  // TODO 439 — each player's own choice, on their own browser. Read in one place: SR3EActor.physicalMode.
+  game.settings.register('The2ndChumming3e', 'physicalDice', {
+    name: 'Physical dice — type in my rolls',
+    hint: 'Your rolls ask for the successes on your own dice (initiative: the total) instead of rolling. Shift-click a '
+        + 'roll to swap for that one roll. Roll explosions yourself: typed rolls have no 💥 button and cannot be held '
+        + 'for Karma. Whoever makes a roll uses their own setting, both sides of an opposed card included. Still rolled '
+        + 'for you: Open Tests (chase Driver Points), and automatic side rolls such as durations, grenade scatter, a '
+        + 'spirit resisting banishment and IC defending against a program.',
+    scope: 'client',
+    config: true,
+    type: Boolean,
+    default: false,
+  });
+  document.addEventListener('click', event => {
+    if (!event.isTrusted) return;   // a card that clicks itself is not the player's click
+    const control = event.target?.closest?.('button, [data-action], a') ?? null;
+    // Shift counts on a control only: a GM Shift-clicks tokens to select several, and the next automatic roll is not theirs to type.
+    RollClicks.note({ shift: event.shiftKey && !!control, inDialog: !!event.target?.closest?.('dialog'), control });
+  }, true);
+
   game.settings.register('The2ndChumming3e', 'painEditorHidesWounds', {
     name: 'Pain Editor and Damage Compensators hide wounds from players',
     hint: 'While a Pain Editor is engaged, or whenever Damage Compensators are installed (M&M '
@@ -3101,6 +3123,8 @@ function _claimBtn(btn, mid, cls, idx) {
   const key = `${mid}|${cls}|${idx}`;
   if (_usedButtons.has(key)) { btn.disabled = true; return false; }
   _usedButtons.add(key);
+  // TODO 439: kept until a roll lands, so a cancelled typed-dice window can release the button.
+  RollClicks.claim({ messageId: mid, key, btn, html: btn.innerHTML });
   btn.disabled = true;
   return true;
 }
@@ -3135,6 +3159,21 @@ async function _runOrRevive(btn, mid, key, i, run, step = null) {
     await SR3EOpenSteps.mark(mid, OpenSteps.key(step, i), who ? `${STEP_BUTTONS[step].label} — ${who}` : STEP_BUTTONS[step].label);
   }
   return true;
+}
+
+/**
+ * A typed-dice window was cancelled (TODO 439): the claimed button is live again here, and its ⏳ step comes off the card.
+ * ⚠ Not a corner's Submit: both corners stay in and the GM's ⚔ Resolve now rolls it, as a cancelled opposed roll does.
+ */
+async function _releaseClaim({ messageId, key, btn, html, marks }) {
+  if (key.includes('|csubmit-')) return;
+  _usedButtons.delete(key);
+  delete btn.dataset.sr3eStepMarked;
+  try {
+    if (marks.length) await game.sr3e.SR3EQuery.asGM('sr3e.card.unmark', { messageId, roles: marks });
+  } catch (err) { console.warn('SR3E | could not take the step back off the card:', err); }
+  // Deferred: the cancelled handler still has its own "Rolling…" reset to run, and this has the last word.
+  setTimeout(() => { btn.innerHTML = html; _reviveBtn(btn, messageId); }, 0);
 }
 
 /* ── Shared "who has acted" state (TODO 42) ──────────────────────────────────
@@ -3179,7 +3218,9 @@ async function _claimExplosion(mid, cls, i) {
 /** Record that `role` has acted on this card. Routed to the GM; safe to await. */
 async function _markActed(messageId, role, label, data) {
   try {
-    return await game.sr3e.SR3EQuery.asGM('sr3e.card.mark', { messageId, role, label, data });
+    const res = await game.sr3e.SR3EQuery.asGM('sr3e.card.mark', { messageId, role, label, data });
+    if (!res?.already) RollClicks.marked(messageId, role);
+    return res;
   } catch (err) {
     // Never let bookkeeping break the action the user actually asked for.
     console.warn('SR3E | could not record card progress:', err);
@@ -4051,7 +4092,7 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     melee:       (btn, shift) => SR3EActor.handleMeleeRoll(btn, shift),
     astral:      (btn, shift) => SR3EActor.handleAstralRoll(btn, shift),
     contested:   (btn, shift) => SR3EActor.handleContestedRoll(btn, shift),
-    cybercombat: (btn)        => SR3EActor.handleCybercombatRoll(btn),
+    cybercombat: (btn, shift) => SR3EActor.handleCybercombatRoll(btn, shift),
     miji:        (btn)        => game.sr3e.SR3EMIJI.handleMIJIRoll(btn),
     ost:         (btn)        => SR3EActor.handleOrthodoxSystemTestRoll(btn),
     occ:         (btn)        => SR3EActor.handleOrthodoxCybercombatRoll(btn),

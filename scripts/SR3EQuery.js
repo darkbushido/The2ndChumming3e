@@ -404,7 +404,7 @@ export class SR3EQuery {
       }[pool];
       if (!fn) throw new Error(`SR3E | pool.spend: unknown pool '${pool}'`);
       // Re-enters the helper, which takes its local branch here and reads live.
-      return { spent: await actor[fn](n) };
+      return { spent: await actor[fn](n, { remote: true }) };
     });
 
     /** Give dice back to a pool after a cancelled roll. Relays INTENT (`n`), never the new total. */
@@ -438,6 +438,18 @@ export class SR3EQuery {
         return { karma };
       });
     });
+
+    /** Take a step or a corner back off a card, for a typed roll that was cancelled (TODO 439). */
+    CONFIG.queries['sr3e.card.unmark'] = async ({ rid, messageId, roles }) =>
+      SR3EQuery.once(rid, () => SR3EQueue.run(`card:${messageId}`, async () => {
+        SR3EQuery.assertActiveGM();
+        const msg = game.messages.get(messageId);
+        if (!msg) throw new Error(`SR3E | card.unmark: unknown message '${messageId}'`);
+        const update = {};
+        for (const role of roles ?? []) update[`flags.The2ndChumming3e.acted.-=${role}`] = null;
+        await msg.update(update);
+        return { ok: true };
+      }));
 
     /**
      * Record that someone has acted on a chat card, so the WHOLE TABLE can see it (TODO 42).

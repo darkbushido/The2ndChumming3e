@@ -83,7 +83,7 @@ export async function run(t) {
   const chase = read('scripts/SR3EVehicleChase.js');
   const ri = chase.slice(chase.indexOf('async _rollInitiative(pid)'), chase.indexOf('async _rollAllDriverPoints'));
   t.ok('the chase Initiative roll asks the shared helper for each crew member', /EdgesFlaws\.initiativeModOf\(actor\.items\)/.test(ri));
-  t.ok('…adds it to the total, with the driver\'s damage penalty still taken off', /base \+ vertigo\.value \+ rolls\.reduce\(\(s, r\) => s \+ r, 0\) - dmgPenalty/.test(ri));
+  t.ok('…adds it to the total, with the driver\'s damage penalty still taken off', /base \+ vertigo\.value \+ sum - dmgPenalty/.test(ri));
   t.ok('…and shows it in the breakdown beside the role', /\$\{vcrNote\}\$\{vertNote\}<\/span>/.test(ri) && /\$\{vertigo\.note\}/.test(ri));
   t.ok('the chase window imports the rule it uses', /import \{ EdgesFlaws \} from '\.\/data\/edges-flaws\.mjs'/.test(chase));
   const act = read('scripts/documents/SR3EActor.js');

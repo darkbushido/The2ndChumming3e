@@ -107,12 +107,11 @@ export class SR3EOrthoCyber {
           { sensor: parseInt(opt.dataset.sensor) || 0, lockOn: parseInt(opt.dataset.lockon) || 0, cm: parseInt(opt.dataset.cm) || 0 });
         q('#mv-tn').value = s.atkTN + asistTN(actor);
         q('#mv-odice').value = s.defDice;
-        q('#mv-otn').value = s.defTN;
+        q('#mv-otn').value = s.defTN + asistTN(others.find(a => a.id === opt.value) ?? {});
         capOther();
       };
       // The other icon's pool is held to the base dice of ITS test, its Sensor dice (SR3 p.44), as the mover's is.
       const capOther = () => {
-        q('#mv-otn').value = s.defTN + asistTN(others.find(a => a.id === opt.value) ?? {});
         const ohp = q('#mv-ohp');
         ohp.max = HackingPool.cap(parseInt(q('#mv-opp').selectedOptions[0].dataset.pool) || 0, parseInt(q('#mv-odice').value) || 0);
         if ((parseInt(ohp.value) || 0) > ohp.max) ohp.value = ohp.max;

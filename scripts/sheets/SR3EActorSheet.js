@@ -6233,7 +6233,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             ${painRow}
             ${game.sr3e.SR3EActor.karmaRollRow(actor)}
             ${game.sr3e.SR3EActor.initiateRollRow(actor, { force: astralPerception })}
-            ${physicalDice ? `<p class="roll-opts-physical">📋 Physical dice mode</p>` : ''}
+            ${game.sr3e.SR3EActor.physicalMode(physicalDice) ? `<p class="roll-opts-physical">📋 Physical dice mode</p>` : ''}
           </div>
         `,
         buttons: [
@@ -6498,7 +6498,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             <div id="sr-default-note" style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px;display:${defS.rating ? 'none' : 'block'}">↩ No skill — you'll <strong>choose how to default</strong> (specialization / skill / attribute) when you roll.</div>
             ${game.sr3e.SR3EActor.karmaRollRow(actor)}
             ${game.sr3e.SR3EActor.initiateRollRow(actor)}
-            ${physicalDice ? `<p class="skill-opts-physical">📋 Physical dice mode</p>` : ''}
+            ${game.sr3e.SR3EActor.physicalMode(physicalDice) ? `<p class="skill-opts-physical">📋 Physical dice mode</p>` : ''}
           </div>
         `,
         buttons: [

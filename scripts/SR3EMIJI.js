@@ -307,7 +307,7 @@ export class SR3EMIJI {
     if (!intActor || !defActor) { ui.notifications.warn('MIJI: missing intruder or defender actor.'); return; }
 
     // Explosions are rolled on wave cards and the result waits for them (see `rollOpposedPair`).
-    await _A.rollOpposedPair('miji', ctx,
+    return _A.rollOpposedPair('miji', ctx,
       { actor: intActor, pool: intDice, tn: intTN, label: `⚡ ${ctx.intruderName} — ${ctx.operationLabel}`, name: ctx.intruderName },
       { actor: defActor, pool: defDice, tn: defTN, label: `⚡ ${ctx.defenderName ?? ctx.targetVehicleName} defends`,
         name: ctx.defenderName ?? ctx.targetVehicleName });

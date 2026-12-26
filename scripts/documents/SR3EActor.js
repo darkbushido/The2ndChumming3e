@@ -1,6 +1,7 @@
 import { PoolBadge } from '../data/pool-badge.mjs';
 import { SR3EItem } from './SR3EItem.js';
 import { parseMods } from '../SR3EMods.js';
+import { usesTypedDice, typedDice, RollClicks } from '../data/roll-mode.mjs';
 import { itemRating, vcrLevel as vcrLevelOf } from '../data/item-rating.mjs';
 import { Rigging } from '../data/rigging.mjs';
 import { InsectSpirits } from '../data/insect-spirits.mjs';
@@ -549,7 +550,7 @@ export class SR3EActor extends Actor {
     });
   }
 
-  static async handleCybercombatRoll(btn) {
+  static async handleCybercombatRoll(btn, shiftKey = false) {
     const ctx  = JSON.parse(btn.dataset.payload);
     const card = btn.closest('.sr-melee-card');
 
@@ -604,6 +605,13 @@ export class SR3EActor extends Actor {
     const atkPool = Math.max(1, atkSkillDice + atkSpent);
     const defPool = Math.max(1, defSkillDice + defSpent);
 
+    // The dice come first: a cancelled typed roll must not have degraded anything.
+    const physical = SR3EActor.physicalMode(shiftKey);
+    const atkRoll  = await SR3EActor.firstDice(atkActor, atkPool, atkTN, { physical, label: `💻 ${atkActor.name} attacks` });
+    if (!atkRoll) return false;
+    const defRoll  = await SR3EActor.firstDice(defActor, defPool, defTN, { physical, label: `💻 ${defActor.name} defends` });
+    if (!defRoll) return false;
+
     // Program degradation — attacker's program (may be on operator's deck if agent)
     if (ctx.attackerProgramId) {
       const progOwner = ctx.attackerOperatorActorId
@@ -637,14 +645,8 @@ export class SR3EActor extends Actor {
       }
     }
 
-    // Roll both sides
-    const atkDice = atkActor._rollWave(atkPool, atkTN, true);
-    const defDice = defActor._rollWave(defPool, defTN, true);
-
-    const atkOnes   = atkDice.filter(d => d.isOne).length;
-    const defOnes   = defDice.filter(d => d.isOne).length;
-    const atkGlitch = SR3EActor.isRuleOfOne(atkOnes, atkPool);
-    const defGlitch = SR3EActor.isRuleOfOne(defOnes, defPool);
+    const { dice: atkDice, ones: atkOnes, glitch: atkGlitch } = atkRoll;
+    const { dice: defDice, ones: defOnes, glitch: defGlitch } = defRoll;
 
     const ccCtx = {
       ...ctx,
@@ -654,22 +656,24 @@ export class SR3EActor extends Actor {
     };
     // F4 — at TN 7+ (a System Rating of 7 is ordinary) the result waits for the explosions.
     const opposed = await SR3EActor._openOpposed('cybercombat', ccCtx, atkDice, defDice,
-      { atkName: atkActor.name, defName: defActor.name });
+      { atkName: atkActor.name, defName: defActor.name, physicalDice: physical });
 
     // Post wave cards for both sides
     await atkActor._postWaveCard({
       actorId: ctx.attackerActorId,
       label:   `💻 ${atkActor.name} attacks`,
-      tn: atkTN, pool: atkPool, wave: 0,
-      dice: atkDice, ones: atkOnes, glitch: atkGlitch,
+      tn: atkTN, pool: atkPool, wave: 0, physicalDice: physical,
+      dice: atkDice,
+      physicalSuccesses: physical ? atkRoll.successes : undefined, ones: atkOnes, glitch: atkGlitch,
       isWeaponRoll: false, isMeleeAtk: true, meleeCtx: null,
       opposed: opposed?.atk ?? null,
     });
     await defActor._postWaveCard({
       actorId: ctx.defenderActorId,
       label:   `💻 ${defActor.name} defends`,
-      tn: defTN, pool: defPool, wave: 0,
-      dice: defDice, ones: defOnes, glitch: defGlitch,
+      tn: defTN, pool: defPool, wave: 0, physicalDice: physical,
+      dice: defDice,
+      physicalSuccesses: physical ? defRoll.successes : undefined, ones: defOnes, glitch: defGlitch,
       isWeaponRoll: false, isMeleeDef: true, meleeCtx: null,
       opposed: opposed?.def ?? null,
     });
@@ -1556,7 +1560,7 @@ export class SR3EActor extends Actor {
         <div class="sr-staging-result">${res.successes} success${res.successes === 1 ? '' : 'es'} →
           <strong>+${DISORIENT_MOD}</strong> to all Success Tests for <strong>${turns} Combat Turn${turns === 1 ? '' : 's'}</strong>
           (${seconds} seconds; SR3 p.156)</div>
-        <div class="sr-roll-meta" style="font-size:11px">Willpower vs TN ${DISORIENT_TN}: ${(res.dice ?? []).map(d => d.total).join(', ')}</div>
+        <div class="sr-roll-meta" style="font-size:11px">Willpower vs TN ${DISORIENT_TN}: ${(res.dice ?? []).filter(d => !d.typed).map(d => d.total).join(', ') || 'typed dice'}</div>
       </div>`,
       style: CONST.CHAT_MESSAGE_STYLES.OTHER,
     });
@@ -3165,6 +3169,12 @@ _prepareCharacter(sys, attr) {
       : Math.max(2, tn - (this.system.woundMod ?? 0) + signalMod + sustainMod + geasMod + edgeMod);
     const woundDisplay = (options.skipWoundMod ? 0 : -(this.system.woundMod ?? 0)) + signalMod + sustainMod + geasMod + edgeMod;
 
+    /* Typed or rolled (TODO 439). Typed dice can be CANCELLED, so what this roll costs is charged only once the
+     * successes are in; rolled dice charge as they always have. */
+    const physical = SR3EActor.physicalMode(options.physicalDice);
+    const owed     = [];
+    const charge   = async cost => { if (physical) owed.push(cost); else await cost(); };
+
     /* 🍀 Karma Pool before the roll (p.246, p.248), from the roll dialog's row. Charged here, once,
      * whichever dialog asked — the dialogs only collect the numbers. */
     if (SR3EActor.hasKarmaPool(this)) {
@@ -3174,7 +3184,8 @@ _prepareCharacter(sys, attr) {
         // dice from other pools)" — the flow's own count when it has one, else the pool as given.
         const cap = KarmaPool.extraDiceCap(options.karmaDiceCap ?? pool);
         if (k > cap) ui.notifications.warn(`${this.name}: ${k} Karma dice is more than the ${cap} base dice allow (SR3 p.246) — rolled anyway.`);
-        await this.spendKarmaPool(KarmaPool.extraDiceCost(k), `${k} extra ${k === 1 ? 'die' : 'dice'} — ${label}`);
+        const extraReason = `${k} extra ${k === 1 ? 'die' : 'dice'} — ${label}`;
+        await charge(() => this.spendKarmaPool(KarmaPool.extraDiceCost(k), extraReason));
         pool  += k;
         label  = `${label} (+${k} 🍀)`;
       }
@@ -3183,7 +3194,8 @@ _prepareCharacter(sys, attr) {
         const r = KarmaPool.hooperNelson(effectiveTN, hn);
         if (!r.recommended) ui.notifications.warn(`Hooper-Nelson is meant for TN 12 or higher (SR3 p.248); this TN is ${effectiveTN}.`);
         if (r.burned > 0) {
-          await this.burnKarmaPool(r.burned, `Hooper-Nelson: TN ${effectiveTN} → ${r.tn} — ${label}`);
+          const hnReason = `Hooper-Nelson: TN ${effectiveTN} → ${r.tn} — ${label}`;
+          await charge(() => this.burnKarmaPool(r.burned, hnReason));
           label = `${label} (🍀 TN ${effectiveTN} → ${r.tn})`;
           effectiveTN = r.tn;
         }
@@ -3198,15 +3210,21 @@ _prepareCharacter(sys, attr) {
     {
       const want = Math.max(0, parseInt(options.initiatePoolDice) || 0);
       if (want > 0) {
-        const got = await this.spendInitiatePool(want);
+        // Typed dice plan on what is there and pay once the successes are in.
+        const got = physical
+          ? Math.min(want, Math.max(0, this.system.derived?.availableInitiatePool ?? 0))
+          : await this.spendInitiatePool(want);
         if (got < want) ui.notifications.warn(`${this.name}: only ${got} of ${want} Initiate Astral Pool dice were available.`);
         if (got > 0) { pool += got; label = `${label} (+${got} Initiate Astral Pool)`; }
+        if (physical && got > 0) owed.push(() => this.spendInitiatePool(got));
       }
     }
 
-    if (options.physicalDice) {
+    if (physical) {
       const successes = await SR3EActor._promptPhysicalSuccesses(pool, effectiveTN, label, tn, woundDisplay);
       if (successes === null) return null;
+      for (const cost of owed) await cost();
+      await options.beforePost?.();
       await this._postWaveCard({
         actorId:             actorRef(this),
         label,
@@ -3296,6 +3314,7 @@ _prepareCharacter(sys, attr) {
       return successes;
     }
 
+    await options.beforePost?.();
     const dice = this._rollWave(pool, effectiveTN, /* isFirstWave */ true);
     const ones   = dice.filter(d => d.isOne).length;
     const glitch = SR3EActor.isRuleOfOne(ones, pool);
@@ -3745,12 +3764,46 @@ _prepareCharacter(sys, attr) {
   }
 
   /**
-   * Give pool dice back when a physical-dice window was cancelled after they were charged: `[[actor, 'combat'|'astral'|'initiate'|'spell', n]]`.
-   * Answers `false`, the "cancelled" of `_runOrRevive`, so a handler can `return` it.
+   * Typed or rolled? The player's `physicalDice` client setting, swapped by a Shift-click (TODO 439). `shift` is what a
+   * caller read off its own event; the click listener in sr3e.js covers the controls that pass nothing.
    */
-  static async refundPools(paid) {
-    for (const [actor, pool, n] of paid) if (actor && n > 0) await actor.refundPool(pool, n);
-    return false;
+  static physicalMode(shift = false) {
+    let setting = false;
+    try { setting = !!game.settings.get('The2ndChumming3e', 'physicalDice'); } catch { /* not registered */ }
+    return usesTypedDice(setting, shift || RollClicks.shiftHeld());
+  }
+
+  /**
+   * The ONE place a roll's first dice come from: typed into a window, or rolled. Returns
+   * `{ dice, ones, glitch, physical, successes }`, or **null when the window is cancelled** — the caller stops.
+   * Pass `physical` when one click rolls several sides, so they all use one mode.
+   */
+  static async firstDice(actor, pool, tn, { label = 'Roll', shift = false, physical } = {}) {
+    physical ??= SR3EActor.physicalMode(shift);
+    let dice;
+    if (physical) {
+      const typed = await SR3EActor._promptPhysicalSuccesses(pool, tn, label);
+      if (typed === null) return null;
+      dice = SR3EActor._buildPhysicalDice(pool, typed);
+    } else {
+      dice = actor._rollWave(pool, tn, true);
+    }
+    const ones = dice.filter(d => d.isOne).length;
+    return {
+      dice, ones, physical,
+      glitch:    !physical && SR3EActor.isRuleOfOne(ones, pool),
+      successes: dice.filter(d => d.success).length,
+    };
+  }
+
+  /**
+   * A typed-dice window was cancelled: nothing is rolled. Pool dice spent by this click go back, and a chat button
+   * it claimed is released (with its ⏳ step) so it can be pressed again.
+   */
+  static async rollCancelled() {
+    const { claim, spends } = RollClicks.cancel();
+    for (const { actor, pool, n } of spends) await actor.refundPool(pool, n);
+    if (claim) await game.sr3e?.releaseClaim?.(claim);
   }
 
   static async _promptPhysicalSuccesses(pool, tn, label, baseTN = tn, woundPenalty = 0) {
@@ -3764,6 +3817,8 @@ _prepareCharacter(sys, attr) {
         <div style="padding:8px 0">
           <p>TN: <strong>${tn}</strong> &nbsp;—&nbsp; Pool: <strong>${pool}</strong> dice</p>
           ${woundNote}
+          <p style="font-size:11px;color:var(--sr-muted)">Cancel: nothing is rolled and pool dice are handed back.
+            Ammunition or an action already recorded stays — fix it on the sheet.</p>
           <label style="display:flex;align-items:center;gap:8px">
             Successes:
             <input type="number" id="phys-successes" value="0" min="0" max="${pool * 5}"
@@ -3782,6 +3837,7 @@ _prepareCharacter(sys, attr) {
         { label: 'Cancel', action: 'cancel' },
       ],
     });
+    if (successes === null) await SR3EActor.rollCancelled();
     return successes;
   }
 
@@ -3824,15 +3880,7 @@ _prepareCharacter(sys, attr) {
   }
 
   static _buildPhysicalDice(pool, successes) {
-    return Array.from({ length: pool }, (_, i) => ({
-      index:          i,
-      total:          i < successes ? 4 : 1,
-      faces:          [i < successes ? 4 : 1],
-      isOne:          false,
-      needsExplosion: false,
-      done:           true,
-      success:        i < successes,
-    }));
+    return typedDice(pool, successes);
   }
 
   /**
@@ -3968,6 +4016,7 @@ _prepareCharacter(sys, attr) {
    * attribute so the click handler can resume without any server storage.
    */
   async _postWaveCard(state) {
+    RollClicks.rolled();   // the roll is made: nothing before it is handed back by a later cancel
     const { actorId, label, tn, pool, wave, dice, ones, glitch } = state;
     const successes     = state.physicalDice ? (state.physicalSuccesses ?? 0) : dice.filter(d => d.success).length;
     const explodingDice = state.physicalDice ? [] : dice.filter(d => d.needsExplosion);
@@ -5893,15 +5942,23 @@ _prepareCharacter(sys, attr) {
     const byI = new Map(rows.map(r => [r.i, r]));
     const rolled = [];
     const separate = [];
+    // Every NPC's dice first — a cancelled typed window cancels the whole batch before anything is charged.
+    const physical = SR3EActor.physicalMode();
+    const thrown = [];
     for (const choice of picked) {
       const r = byI.get(choice.i);
       if (!r) continue;
       if (!choice.roll) { separate.push(r); continue; }
-      const { actor, s, incoming } = r;
-      const useCP = Math.min(choice.cp, s.availPool);
+      const useCP = Math.min(choice.cp, r.s.availPool);
       const pool  = Math.max(1, choice.body + useCP);
-      const dice  = actor._rollWave(pool, choice.tn, true);
-      const glitch = SR3EActor.isRuleOfOne(dice.filter(d => d.isOne).length, pool);
+      const roll  = await SR3EActor.firstDice(r.actor, pool, choice.tn, { physical, label: `💥 ${r.actor.name} resists` });
+      if (!roll) return false;
+      thrown.push({ choice, r, useCP, pool, roll });
+    }
+    RollClicks.rolled();
+
+    for (const { choice, r, useCP, pool, roll: { dice, glitch } } of thrown) {
+      const { actor, s, incoming } = r;
       // Charged after the roll, as the soak card does; `spendCombatPool` clamps and says what it took.
       let spent = 0;
       if (useCP > 0) spent = await actor.spendCombatPool(useCP);
@@ -6300,6 +6357,13 @@ _prepareCharacter(sys, attr) {
     return { pool: p, tn: t, dice: actor._rollWave(p, t, true) };
   }
 
+  /** `_firstWave` for a roll this player makes: typed or rolled. Null when the window is cancelled. */
+  static async _firstSide({ actor, pool, tn, label }, physical) {
+    const p = Math.max(1, pool | 0), t = Math.max(2, tn | 0);
+    const roll = await SR3EActor.firstDice(actor, p, t, { label, physical });
+    return roll && { pool: p, tn: t, dice: roll.dice };
+  }
+
   /** A wave card for a first wave that still has dice to explode. */
   static async _postSideWave(actor, roll, label, extra = {}) {
     const ones = roll.dice.filter(d => d.isOne).length;
@@ -6315,10 +6379,14 @@ _prepareCharacter(sys, attr) {
    * The result posts now when nothing explodes, else once both sides' explosions are rolled.
    */
   static async rollOpposedPair(kind, ctx, atk, def) {
-    const a = SR3EActor._firstWave(atk.actor, atk.pool, atk.tn);
-    const d = SR3EActor._firstWave(def.actor, def.pool, def.tn);
+    const physical = SR3EActor.physicalMode();
+    const a = await SR3EActor._firstSide(atk, physical);
+    if (!a) return false;
+    const d = await SR3EActor._firstSide(def, physical);
+    if (!d) return false;
+    RollClicks.rolled();
     const opposed = await SR3EActor._openOpposed(kind, ctx, a.dice, d.dice,
-      { atkName: atk.name ?? atk.actor.name, defName: def.name ?? def.actor.name });
+      { atkName: atk.name ?? atk.actor.name, defName: def.name ?? def.actor.name, physicalDice: physical });
     if (!opposed) return SR3EActor.postOpposedResult(kind, ctx, a.dice, d.dice);
     // Only a side with dice to explode needs a card to click; the other's dice are on the ⏳ card.
     if (SR3EActor.opposedNeedsExplosion(a.dice)) await SR3EActor._postSideWave(atk.actor, a, atk.label, { opposed: opposed.atk });
@@ -6330,7 +6398,9 @@ _prepareCharacter(sys, attr) {
    * nothing explodes, else after the last 💥 (`_postWaveCard` runs it once the wave card is posted).
    */
   static async rollThen(actor, pool, tn, { label, followUp }) {
-    const r = SR3EActor._firstWave(actor, pool, tn);
+    const r = await SR3EActor._firstSide({ actor, pool, tn, label }, SR3EActor.physicalMode());
+    if (!r) return false;
+    RollClicks.rolled();
     if (!SR3EActor.opposedNeedsExplosion(r.dice)) return SR3EActor.runFollowUp(followUp, r.dice);
     await SR3EActor._postSideWave(actor, r, label, { followUp });
   }
@@ -7621,7 +7691,8 @@ _prepareCharacter(sys, attr) {
    * Handle the Roll! button click on a melee card.
    * Reads each side's SUBMITTED pool/TN values, rolls both sides, posts results, compares.
    */
-  static async handleMeleeRoll(btn, physicalDice = false) {
+  static async handleMeleeRoll(btn, shiftKey = false) {
+    const physicalDice = SR3EActor.physicalMode(shiftKey);
     const ctx  = JSON.parse(btn.dataset.payload);
     const card = btn.closest('.sr-melee-card');
 
@@ -7745,23 +7816,12 @@ _prepareCharacter(sys, attr) {
     const def = actorFrom(ctx.defenderActorId);
     if (!atk || !def) return;
 
-    let atkDice, defDice;
-    if (physicalDice) {
-      const atkSuccesses = await SR3EActor._promptPhysicalSuccesses(atkPool, atkTN, `⚔ ${atk.name} attacks`);
-      if (atkSuccesses === null) return SR3EActor.refundPools([[atkActor, 'combat', atkSpent], [defActor, 'combat', defSpent]]);
-      const defSuccesses = await SR3EActor._promptPhysicalSuccesses(defPool, defTN, `⚔ ${def.name} defends`);
-      if (defSuccesses === null) return SR3EActor.refundPools([[atkActor, 'combat', atkSpent], [defActor, 'combat', defSpent]]);
-      atkDice = SR3EActor._buildPhysicalDice(atkPool, atkSuccesses);
-      defDice = SR3EActor._buildPhysicalDice(defPool, defSuccesses);
-    } else {
-      atkDice = atk._rollWave(atkPool, atkTN, true);
-      defDice = def._rollWave(defPool, defTN, true);
-    }
-
-    const atkOnes   = atkDice.filter(d => d.isOne).length;
-    const defOnes   = defDice.filter(d => d.isOne).length;
-    const atkGlitch = SR3EActor.isRuleOfOne(atkOnes, atkPool);
-    const defGlitch = SR3EActor.isRuleOfOne(defOnes, defPool);
+    const atkRoll = await SR3EActor.firstDice(atk, atkPool, atkTN, { physical: physicalDice, label: `⚔ ${atk.name} attacks` });
+    if (!atkRoll) return false;
+    const defRoll = await SR3EActor.firstDice(def, defPool, defTN, { physical: physicalDice, label: `⚔ ${def.name} defends` });
+    if (!defRoll) return false;
+    const { dice: atkDice, ones: atkOnes, glitch: atkGlitch } = atkRoll;
+    const { dice: defDice, ones: defOnes, glitch: defGlitch } = defRoll;
 
     // Post both wave cards with melee context (use edited damage codes)
     const meleeCtx = {
@@ -7938,11 +7998,13 @@ _prepareCharacter(sys, attr) {
     if (spent !== wanted) {
       ui.notifications.warn(`${def.name}: only ${spent} of ${wanted} Combat Pool dice were available.`);
     }
-    await def.clearFullDefense();
-
     const tn = Math.max(2, parseInt(ctx.defTN) || 4);
-    const dice = spent > 0 ? def._rollWave(spent, tn, true) : [];
-    const ones = dice.filter(d => d.isOne).length;
+    const roll = spent > 0
+      ? await SR3EActor.firstDice(def, spent, tn, { label: `🎯 ${def.name} — Full Defense Dodge` })
+      : { dice: [], ones: 0, glitch: false, physical: false };
+    if (!roll) return false;   // cancelled: the dice are handed back and Full Defense stands
+    await def.clearFullDefense();
+    const { dice, ones } = roll;
 
     await def._postWaveCard({
       actorId:  ctx.defenderActorId,
@@ -7952,7 +8014,9 @@ _prepareCharacter(sys, attr) {
       wave:     0,
       dice,
       ones,
-      glitch:   SR3EActor.isRuleOfOne(ones, spent),
+      glitch:   roll.glitch,
+      physicalDice:      roll.physical,
+      physicalSuccesses: roll.physical ? roll.successes : undefined,
       isWeaponRoll: false,
       isFullDefenseDodge:  true,
       fullDefenseContext:  ctx,
@@ -10562,8 +10626,8 @@ _prepareCharacter(sys, attr) {
     const label = `🖐 ${targetActor.name} parries — TN ${TN} (Reaction ${rea}`
                 + `${poolDice > 0 ? ` + ${poolDice} pool` : ''})`;
 
-    const rolled = targetActor._rollWave(dice, TN, true);
-    const ones   = rolled.filter(d => d.isOne).length;
+    const roll = await SR3EActor.firstDice(targetActor, dice, TN, { label });
+    if (!roll) return false;
 
     await targetActor._postWaveCard({
       actorId:      actorRef(targetActor),
@@ -10571,9 +10635,11 @@ _prepareCharacter(sys, attr) {
       tn:           TN,
       pool:         dice,
       wave:         0,
-      dice:         rolled,
-      ones,
-      glitch:       SR3EActor.isRuleOfOne(ones, dice),
+      dice:         roll.dice,
+      ones:         roll.ones,
+      glitch:       roll.glitch,
+      physicalDice:      roll.physical,
+      physicalSuccesses: roll.physical ? roll.successes : undefined,
       isWeaponRoll: false,
       isSoakRoll:   false,
       isDodgeRoll:  true,
@@ -10581,7 +10647,7 @@ _prepareCharacter(sys, attr) {
     });
   }
 
-  static async _rollDodge(targetActor, dodgeDice, dodgeContext, physicalDice = false) {
+  static async _rollDodge(targetActor, dodgeDice, dodgeContext, shiftKey = false) {
     // p.113's three modifiers. `_rollWave` takes the TN as given — it is `rollPool` that
     // folds in the wound modifier, and the dodge path does not go through rollPool, which is
     // why a wounded defender used to dodge as though unhurt.
@@ -10605,16 +10671,9 @@ _prepareCharacter(sys, attr) {
         ? `🎯 ${targetActor.name} dodges — TN ${DODGE_TN} (4 ${tnParts.join(' ')})`
         : `🎯 ${targetActor.name} dodges`;
 
-    let dice, ones, glitch;
-    if (physicalDice) {
-      const successes = await SR3EActor._promptPhysicalSuccesses(dodgeDice, DODGE_TN, label);
-      if (successes === null) return false;
-      dice = SR3EActor._buildPhysicalDice(dodgeDice, successes); ones = 0; glitch = false;
-    } else {
-      dice   = roller._rollWave(dodgeDice, DODGE_TN, true);
-      ones   = dice.filter(d => d.isOne).length;
-      glitch = SR3EActor.isRuleOfOne(ones, dodgeDice);
-    }
+    const roll = await SR3EActor.firstDice(roller, dodgeDice, DODGE_TN, { label, shift: shiftKey });
+    if (!roll) return false;
+    const { dice, ones, glitch, physical: physicalDice } = roll;
 
     await roller._postWaveCard({
       actorId:           actorRef(roller),
@@ -10647,8 +10706,8 @@ _prepareCharacter(sys, attr) {
 
     const tn   = Math.max(2, parseInt(ctx.tn) || 5);
     const dice = Math.max(1, actor.system?.attributes?.quickness?.value ?? 1);
-    const roll = actor._rollWave(dice, tn, true);
-    const ones = roll.filter(d => d.isOne).length;
+    const roll = await SR3EActor.firstDice(actor, dice, tn, { label: `🏃 ${actor.name} — Quickness (${tn})` });
+    if (!roll) return false;
 
     await actor._postWaveCard({
       actorId: actorRef(actor),
@@ -10656,9 +10715,11 @@ _prepareCharacter(sys, attr) {
       tn,
       pool:    dice,
       wave:    0,
-      dice:    roll,
-      ones,
-      glitch:  SR3EActor.isRuleOfOne(ones, dice),
+      dice:    roll.dice,
+      ones:    roll.ones,
+      glitch:  roll.glitch,
+      physicalDice:      roll.physical,
+      physicalSuccesses: roll.physical ? roll.successes : undefined,
       isWeaponRoll:    false,
       isChargeRecovery: true,
       chargeContext:    { actorId: actorRef(actor), tn },
@@ -10877,8 +10938,9 @@ _prepareCharacter(sys, attr) {
     if (go === null) return false;   // Esc or ✕: the test is still owed. Skip: nobody makes it.
     if (!go) return;
 
-    const dice = target._rollWave(bodyDice, tn, true);
-    const ones = dice.filter(d => d.isOne).length;
+    const roll = await SR3EActor.firstDice(target, bodyDice, tn, { label: `💥 ${target.name} — Knockdown Test` });
+    if (!roll) return false;
+    const { dice, ones, glitch } = roll;
 
     await target._postWaveCard({
       actorId: actorRef(target),
@@ -10888,7 +10950,9 @@ _prepareCharacter(sys, attr) {
       wave:    0,
       dice,
       ones,
-      glitch:  SR3EActor.isRuleOfOne(ones, bodyDice),
+      glitch,
+      physicalDice:      roll.physical,
+      physicalSuccesses: roll.physical ? roll.successes : undefined,
       isWeaponRoll:     false,
       isKnockdownRoll:  true,
       knockdownContext: { ...ctx, needed: need },
@@ -11323,7 +11387,7 @@ _prepareCharacter(sys, attr) {
   /**
    * Handle a click on "Roll to Resist".
    */
-  static async handleSoakRollClick(btn, physicalDice = false) {
+  static async handleSoakRollClick(btn, shiftKey = false) {
     const payload   = JSON.parse(btn.dataset.payload);
     const card      = btn.closest('.sr-soak-card');
     const body      = Math.max(0, parseInt(card.querySelector('.sr-soak-body')?.value) || 0);
@@ -11355,17 +11419,10 @@ _prepareCharacter(sys, attr) {
         ? `🛡 ${actor.name} resists (${body} ${attrName} + ${useCtl} Control Pool)`
         : `🛡 ${actor.name} resists`;
 
-    let dice, ones, glitch;
-    if (physicalDice) {
-      const successes = await SR3EActor._promptPhysicalSuccesses(pool, effectiveTN, label);
-      // Nothing has been spent yet, so a cancel here costs the actor nothing.
-      if (successes === null) { btn.disabled = false; btn.textContent = 'Roll Soak'; return false; }
-      dice = SR3EActor._buildPhysicalDice(pool, successes); ones = 0; glitch = false;
-    } else {
-      dice  = actor._rollWave(pool, effectiveTN, true);
-      ones  = dice.filter(d => d.isOne).length;
-      glitch = SR3EActor.isRuleOfOne(ones, pool);
-    }
+    const roll = await SR3EActor.firstDice(actor, pool, effectiveTN, { label, shift: shiftKey });
+    // A cancel costs the actor nothing: pool dice are not yet spent, or are handed back.
+    if (!roll) { btn.disabled = false; btn.textContent = 'Roll Soak'; return false; }
+    const { dice, ones, glitch, physical: physicalDice } = roll;
 
     // Charge AFTER the roll is certain — the physical-dice path above is cancellable, and
     // spending before it would bill an actor for a roll that never happened. Routed through
@@ -12080,7 +12137,7 @@ _prepareCharacter(sys, attr) {
       await game.sr3e.SR3EQuery.asGM('sr3e.pool.refund', { uuid: this.uuid, pool, n });
       return;
     }
-    const key = { combat: 'combatPoolSpent', spell: 'spellPoolSpent', astral: 'astralPoolSpent', initiate: 'initiatePoolSpent' }[pool];
+    const key = { combat: 'combatPoolSpent', spell: 'spellPoolSpent', astral: 'astralPoolSpent', initiate: 'initiatePoolSpent', hacking: 'hackingPoolSpent' }[pool];
     if (!key) throw new Error(`SR3E | pool.refund: unknown pool '${pool}'`);
     await game.sr3e.SR3EQueue.run(this.uuid, () => this.update({ [`system.${key}`]: Math.max(0, (this.system[key] ?? 0) - Math.max(0, n)) }));
   }
@@ -12765,18 +12822,6 @@ _prepareCharacter(sys, attr) {
 
     const rollLabel = `${reflect ? '🪞' : '🛡'} ${defender.name} — ${reflect ? 'Reflect' : 'Spell Defense'} vs ${sc.spellName} [F${force}]`;
 
-    if (physicalDice) {
-      const successes = await SR3EActor._promptPhysicalSuccesses(poolAvail, force, rollLabel);
-      if (successes === null) { btn.disabled = false; btn.textContent = `🛡 Roll Spell Defense`; return false; }
-      await useDice(poolAvail);
-      await defender.rollPool(poolAvail, force, rollLabel, {
-        isSpellDefenseRoll:  true,
-        spellDefenseContext: { defenderActorId, currentSuccesses, spellContext: sc, force, reflect: !!reflect },
-        physicalDice:        true,
-      });
-      return;
-    }
-
     let dicesToUse = 0;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `${defender.name} — Spell Defense` },
@@ -12809,8 +12854,6 @@ _prepareCharacter(sys, attr) {
       return false;
     }
 
-    await useDice(dicesToUse);
-
     // Foci add dice to Spell Defense (SR3 p.190: a category or power focus; MitS p.45: a spell defense focus, never more than
     // the Spell Pool) — asked at the roll, spent on the item, never added by themselves. Reflecting is not Spell Defense.
     const focus = reflect ? { dice: 0, parts: [] } : await game.sr3e.SR3EFoci.promptDice(defender, { test: {
@@ -12823,6 +12866,9 @@ _prepareCharacter(sys, attr) {
       {
         isSpellDefenseRoll:   true,
         spellDefenseContext:  { defenderActorId, currentSuccesses, spellContext: sc, force, reflect: !!reflect },
+        physicalDice,
+        // Charged once the roll is certain (typed dice can be cancelled) and before the card that lists who is left.
+        beforePost:           () => useDice(dicesToUse),
       }
     );
   }
@@ -13293,7 +13339,7 @@ _prepareCharacter(sys, attr) {
   /**
    * Handle click on "Roll to Resist Drain".
    */
-  static async handleDrainRollClick(btn, physicalDice = false) {
+  static async handleDrainRollClick(btn, shiftKey = false) {
     const payload   = JSON.parse(btn.dataset.payload);
     const card      = btn.closest('.sr-soak-card');
     const willDice  = parseInt(card.querySelector('.sr-drain-pool')?.value)       || 1;
@@ -13326,19 +13372,10 @@ _prepareCharacter(sys, attr) {
     const effectiveTN = Math.max(2, tn);
     const label       = `⚡ ${actor.name} resists drain${focus.dice ? ` (${focus.parts.join(', ')})` : ''}`;
 
-    let dice, ones, glitch;
-    if (physicalDice) {
-      const successes = await SR3EActor._promptPhysicalSuccesses(pool, effectiveTN, label);
-      if (successes === null) {   // cancelled: the Spell Pool dice go back (a focus's dice are the player's to reset)
-        await SR3EActor.refundPools([[actor, 'spell', spellDice]]);
-        btn.disabled = false; btn.textContent = 'Roll Drain'; return false;
-      }
-      dice = SR3EActor._buildPhysicalDice(pool, successes); ones = 0; glitch = false;
-    } else {
-      dice   = actor._rollWave(pool, effectiveTN, true);
-      ones   = dice.filter(d => d.isOne).length;
-      glitch = SR3EActor.isRuleOfOne(ones, pool);
-    }
+    const roll = await SR3EActor.firstDice(actor, pool, effectiveTN, { label, shift: shiftKey });
+    // A cancel costs the actor nothing: pool dice are not yet spent, or are handed back.
+    if (!roll) { btn.disabled = false; btn.textContent = 'Roll Drain'; return false; }
+    const { dice, ones, glitch, physical: physicalDice } = roll;
 
     await actor._postWaveCard({
       actorId:           payload.actorId,
@@ -13358,7 +13395,33 @@ _prepareCharacter(sys, attr) {
     });
   }
 
+  /** Initiative typed from the player's own dice (TODO 439): the total, or null when cancelled. */
+  static async promptInitiative(name, base, dice) {
+    let entered = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `⚡ Initiative — ${name}` },
+      content: `
+        <div style="padding:8px 0">
+          <p style="margin-bottom:8px">${base} base + ${dice}d6 — roll your dice then enter the total.</p>
+          <label style="display:flex;align-items:center;gap:8px">
+            Score:
+            <input type="number" id="init-score" value="${base}" min="0" max="99"
+                   style="width:60px" autofocus/>
+          </label>
+        </div>`,
+      buttons: [
+        { label: 'Confirm', action: 'confirm', default: true,
+          callback: (_e, _b, dlg) => { entered = parseInt(dlg.element.querySelector('#init-score')?.value) || base; } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+    });
+    if (entered === null) await SR3EActor.rollCancelled(); else RollClicks.rolled();
+    return entered;
+  }
+
   async rollInitiative(options = {}) {
+    // Typed or rolled, decided once for whichever kind of initiative this is (TODO 439).
+    const physical = SR3EActor.physicalMode(options.physicalDice);
     // --- Vehicle: VCR, RCD, or Auto initiative ---
     if (this.type === 'vehicle') {
       const controlMode = this.system.controlMode ?? '';
@@ -13387,8 +13450,10 @@ _prepareCharacter(sys, attr) {
             const base = Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam + vertigo.value;
             const dice = Rigging.vcrInitiativeDice(vcrLevel);
 
-            const rolls    = Array.from({ length: dice }, () => Math.floor(Math.random() * 6) + 1);
-            const rolled   = rolls.reduce((s, r) => s + r, 0);
+            const typed    = physical ? await SR3EActor.promptInitiative(this.name, base, dice) : null;
+            if (physical && typed === null) return null;
+            const rolls    = physical ? [] : Array.from({ length: dice }, () => Math.floor(Math.random() * 6) + 1);
+            const rolled   = physical ? typed - base : rolls.reduce((s, r) => s + r, 0);
             const score    = base + rolled;
             const diceHtml = rolls.map(r => `<span class="sr-die ${r === 6 ? 'sr-hit' : ''}">${r}</span>`).join('');
             const wmPart  = wm !== 0 ? ` + wound (${wm})` : '';
@@ -13421,8 +13486,10 @@ _prepareCharacter(sys, attr) {
                        + (rigger.system.woundMod ?? 0) + vertigo.value;
             const dice = d.initiativeDice ?? 1;
 
-            const rolls    = Array.from({ length: dice }, () => Math.floor(Math.random() * 6) + 1);
-            const rolled   = rolls.reduce((s, r) => s + r, 0);
+            const typed    = physical ? await SR3EActor.promptInitiative(this.name, base, dice) : null;
+            if (physical && typed === null) return null;
+            const rolls    = physical ? [] : Array.from({ length: dice }, () => Math.floor(Math.random() * 6) + 1);
+            const rolled   = physical ? typed - base : rolls.reduce((s, r) => s + r, 0);
             const score    = base + rolled;
             const diceHtml = rolls.map(r => `<span class="sr-die ${r === 6 ? 'sr-hit' : ''}">${r}</span>`).join('');
             const reaVal  = rigger.system.attributes?.reaction?.value ?? 0;
@@ -13452,8 +13519,10 @@ _prepareCharacter(sys, attr) {
 
       // Auto: Pilot rating base + 2d6
       const base     = pilotRating;
-      const rolls    = [Math.floor(Math.random() * 6) + 1, Math.floor(Math.random() * 6) + 1];
-      const rolled   = rolls[0] + rolls[1];
+      const typed    = physical ? await SR3EActor.promptInitiative(this.name, base, 2) : null;
+      if (physical && typed === null) return null;
+      const rolls    = physical ? [] : [Math.floor(Math.random() * 6) + 1, Math.floor(Math.random() * 6) + 1];
+      const rolled   = physical ? typed - base : rolls[0] + rolls[1];
       const score    = base + rolled;
       const diceHtml = rolls.map(r => `<span class="sr-die ${r === 6 ? 'sr-hit' : ''}">${r}</span>`).join('');
       await ChatMessage.create({
@@ -13566,7 +13635,7 @@ _prepareCharacter(sys, attr) {
     if (vertigo.value) { base += vertigo.value; efNote = `<div class="sr-roll-meta" style="color:var(--sr-amber)">⚖ ${vertigo.note} → ${base} base</div>`; }
     const para = EdgesFlaws.paralysisMinimum({ rows: efRows, first: !!options.firstOfCombat, base, dice });
     let takeMinimum = false;
-    if (para.offer && !options.physicalDice) {
+    if (para.offer && !physical) {
       takeMinimum = !!(await foundry.applications.api.DialogV2.confirm({
         window: { title: `Combat Paralysis — ${this.name}` },
         content: `<p>${foundry.utils.escapeHTML(this.name)} freezes up on the first Initiative roll of this combat: the result is the lowest the dice allow (every die a 1), <strong>${para.score}</strong> (SRComp p.22).</p><p>Take the minimum? (No rolls the dice normally.)</p>`,
@@ -13576,25 +13645,8 @@ _prepareCharacter(sys, attr) {
     let score;
     let cardContent;
 
-    if (options.physicalDice) {
-      let entered = null;
-      await foundry.applications.api.DialogV2.wait({
-        window: { title: `⚡ Initiative — ${this.name}` },
-        content: `
-          <div style="padding:8px 0">
-            <p style="margin-bottom:8px">${base} base + ${dice}d6 — roll your dice then enter the total.</p>
-            <label style="display:flex;align-items:center;gap:8px">
-              Score:
-              <input type="number" id="init-score" value="${base}" min="0" max="99"
-                     style="width:60px" autofocus/>
-            </label>
-          </div>`,
-        buttons: [
-          { label: 'Confirm', action: 'confirm', default: true,
-            callback: (_e, _b, dlg) => { entered = parseInt(dlg.element.querySelector('#init-score')?.value) || base; } },
-          { label: 'Cancel', action: 'cancel' },
-        ],
-      });
+    if (physical) {
+      const entered = await SR3EActor.promptInitiative(this.name, base, dice);
       if (entered === null) return null;
       score = entered;
       cardContent = `
@@ -14096,7 +14148,8 @@ _prepareCharacter(sys, attr) {
     });
   }
 
-  static async handleAstralRoll(btn, physicalDice = false) {
+  static async handleAstralRoll(btn, shiftKey = false) {
+    const physicalDice = SR3EActor.physicalMode(shiftKey);
     const ctx  = JSON.parse(btn.dataset.payload);
     const card = btn.closest('.sr-melee-card');
 
@@ -14158,23 +14211,12 @@ _prepareCharacter(sys, attr) {
     const def = actorFrom(ctx.defenderActorId);
     if (!atk || !def) return;
 
-    let atkDice, defDice;
-    if (physicalDice) {
-      const atkSuccesses = await SR3EActor._promptPhysicalSuccesses(atkPool, atkTN, `✦ ${atk.name} — Astral Combat`);
-      if (atkSuccesses === null) return SR3EActor.refundPools(paid);
-      const defSuccesses = await SR3EActor._promptPhysicalSuccesses(defPool, defTN, `✦ ${def.name} — Astral Combat`);
-      if (defSuccesses === null) return SR3EActor.refundPools(paid);
-      atkDice = SR3EActor._buildPhysicalDice(atkPool, atkSuccesses);
-      defDice = SR3EActor._buildPhysicalDice(defPool, defSuccesses);
-    } else {
-      atkDice = atk._rollWave(atkPool, atkTN, true);
-      defDice = def._rollWave(defPool, defTN, true);
-    }
-
-    const atkOnes   = atkDice.filter(d => d.isOne).length;
-    const defOnes   = defDice.filter(d => d.isOne).length;
-    const atkGlitch = SR3EActor.isRuleOfOne(atkOnes, atkPool);
-    const defGlitch = SR3EActor.isRuleOfOne(defOnes, defPool);
+    const atkRoll = await SR3EActor.firstDice(atk, atkPool, atkTN, { physical: physicalDice, label: `✦ ${atk.name} — Astral Combat` });
+    if (!atkRoll) return false;
+    const defRoll = await SR3EActor.firstDice(def, defPool, defTN, { physical: physicalDice, label: `✦ ${def.name} — Astral Combat` });
+    if (!defRoll) return false;
+    const { dice: atkDice, ones: atkOnes, glitch: atkGlitch } = atkRoll;
+    const { dice: defDice, ones: defOnes, glitch: defGlitch } = defRoll;
 
     const astralCtx = { ...ctx, atkPool, atkTN, defPool, defTN, atkRawDamage, defRawDamage, isPhysical };
     // F4 — at TN 7+ the result waits for both sides' explosions.
@@ -14437,7 +14479,7 @@ _prepareCharacter(sys, attr) {
     });
   }
 
-  static async handleAstralSoakRoll(btn, physicalDice = false) {
+  static async handleAstralSoakRoll(btn, shiftKey = false) {
     const payload = JSON.parse(btn.dataset.payload);
     const card    = btn.closest('.sr-astral-soak-card');
     const base    = parseInt(card.querySelector('.sr-astral-soak-pool')?.value) || 1;
@@ -14460,16 +14502,10 @@ _prepareCharacter(sys, attr) {
       ? `✦ ${actor.name} resists astral damage (${base} + ${useCP} Combat Pool)`
       : `✦ ${actor.name} resists astral damage`;
 
-    let dice, ones, glitch;
-    if (physicalDice) {
-      const successes = await SR3EActor._promptPhysicalSuccesses(pool, effectiveTN, label);
-      if (successes === null) { btn.disabled = false; btn.textContent = 'Roll to Resist'; return false; }
-      dice = SR3EActor._buildPhysicalDice(pool, successes); ones = 0; glitch = false;
-    } else {
-      dice   = actor._rollWave(pool, effectiveTN, true);
-      ones   = dice.filter(d => d.isOne).length;
-      glitch = SR3EActor.isRuleOfOne(ones, pool);
-    }
+    const roll = await SR3EActor.firstDice(actor, pool, effectiveTN, { label, shift: shiftKey });
+    // A cancel costs the actor nothing: pool dice are not yet spent, or are handed back.
+    if (!roll) { btn.disabled = false; btn.textContent = 'Roll to Resist'; return false; }
+    const { dice, ones, glitch, physical: physicalDice } = roll;
 
     // Charge after the roll is certain — the physical-dice prompt above can be cancelled.
     if (useCP > 0) {
@@ -14841,7 +14877,7 @@ _prepareCharacter(sys, attr) {
                 // A starting point in their corner — their own wounds included (SR3 p.125).
                 oppTN:     4 + SR3EActor.woundTN(actorFrom(oppActId)) + SR3EActor.standingTN(actorFrom(oppActId)),
                 oppDamage: '4L',
-                physicalDice: shiftKey,
+                physicalDice: !!shiftKey && SR3EActor.physicalMode(shiftKey),
               };
               resolve();
             },
@@ -15044,7 +15080,8 @@ _prepareCharacter(sys, attr) {
 
   static async handleContestedRoll(btn, physicalDice = false) {
     const ctx         = JSON.parse(btn.dataset.payload);
-    const usePhysical = physicalDice || (ctx.physicalDice ?? false);
+    // The roller's mode; an initiator who Shift-clicked for typed dice still gets them unless the roller Shift-clicks.
+    const usePhysical = (ctx.physicalDice && !physicalDice) || SR3EActor.physicalMode(physicalDice);
     const card        = btn.closest('.sr-melee-card');
 
     btn.disabled    = true;
@@ -15065,18 +15102,11 @@ _prepareCharacter(sys, attr) {
     const oppActor = ctx.oppActorId ? actorFrom(ctx.oppActorId) : null;
     if (!atkActor) return;
 
-    let atkDice, oppDice;
-    if (usePhysical) {
-      const atkSuccesses = await SR3EActor._promptPhysicalSuccesses(atkPool, atkTN, `⚔ ${ctx.atkActorName}`);
-      if (atkSuccesses === null) return false;
-      const oppSuccesses = await SR3EActor._promptPhysicalSuccesses(oppPool, oppTN, `⚔ ${ctx.oppActorName}`);
-      if (oppSuccesses === null) return false;
-      atkDice = SR3EActor._buildPhysicalDice(atkPool, atkSuccesses);
-      oppDice = SR3EActor._buildPhysicalDice(oppPool, oppSuccesses);
-    } else {
-      atkDice = atkActor._rollWave(atkPool, atkTN, true);
-      oppDice = atkActor._rollWave(oppPool, oppTN, true);
-    }
+    const atkRoll = await SR3EActor.firstDice(atkActor, atkPool, atkTN, { physical: usePhysical, label: `⚔ ${ctx.atkActorName}` });
+    if (!atkRoll) return false;
+    const oppRoll = await SR3EActor.firstDice(atkActor, oppPool, oppTN, { physical: usePhysical, label: `⚔ ${ctx.oppActorName}` });
+    if (!oppRoll) return false;
+    const atkDice = atkRoll.dice, oppDice = oppRoll.dice;
 
     const updatedCtx = { ...ctx, atkPool, oppPool, atkTN, oppTN, atkDamage, oppDamage };
     // F4 — at TN 7+ the result waits for both sides' explosions.
@@ -15389,7 +15419,7 @@ _prepareCharacter(sys, attr) {
     if (!deckerActor || !hostActor) { ui.notifications.warn('Orthodox System Test: missing actor.'); return; }
 
     // Explosions are rolled on wave cards, and the result waits for them.
-    await SR3EActor.rollOpposedPair('ortho-system', ctx,
+    return SR3EActor.rollOpposedPair('ortho-system', ctx,
       { actor: deckerActor, pool: deckerDice, tn: deckerTN, label: `💻 ${ctx.deckerName} — ${ctx.opName}` },
       { actor: hostActor,   pool: hostDice,   tn: hostTN,   label: `💻 ${ctx.hostName} — System Test` });
   }
@@ -15945,7 +15975,7 @@ _prepareCharacter(sys, attr) {
     const defHpWant  = HackingPool.cap(parseInt(f('defender', 'sr-icia-def-hp')) || 0, ctx.defSkillDice ?? ctx.defDice);
     const defHpSpent = defHpWant > 0 ? await deckerActor.spendHackingPool(defHpWant) : 0;
 
-    await SR3EActor.rollOpposedPair('ortho-ic', { ...ctx, armor },
+    return SR3EActor.rollOpposedPair('ortho-ic', { ...ctx, armor },
       { actor: icActor,     pool: atkDice,              tn: atkTN, label: `⚔ ${ctx.icName} attacks` },
       { actor: deckerActor, pool: defDice + defHpSpent, tn: defTN, label: `🛡 ${ctx.deckerName} resists` });
   }
@@ -16158,7 +16188,7 @@ _prepareCharacter(sys, attr) {
     const icActor     = actorFrom(ctx.icActorId);
     if (!deckerActor || !icActor) { ui.notifications.warn('Orthodox Cybercombat: missing actor.'); return; }
 
-    await SR3EActor.rollOpposedPair('ortho-cc', ctx,
+    return SR3EActor.rollOpposedPair('ortho-cc', ctx,
       { actor: deckerActor, pool: atkDice,  tn: atkTN,  label: `⚔ ${ctx.deckerName} — ${ctx.atkName}` },
       { actor: icActor,     pool: soakDice, tn: soakTN, label: `🛡 ${ctx.icName} resists` });
   }
@@ -16205,4 +16235,16 @@ _prepareCharacter(sys, attr) {
       style: CONST.CHAT_MESSAGE_STYLES.ROLL,
     });
   }
+}
+
+/* TODO 439: every pool spend THIS client starts is noted, so a cancelled typed-dice window can hand it back. A spend
+ * made on a player's behalf (`remote`, the sr3e.pool.spend query on the GM) is that player's to note, not the GM's. */
+for (const [pool, fn] of [['combat', 'spendCombatPool'], ['spell', 'spendSpellPool'], ['astral', 'spendAstralPool'],
+  ['initiate', 'spendInitiatePool'], ['hacking', 'spendHackingPool']]) {
+  const spend = SR3EActor.prototype[fn];
+  SR3EActor.prototype[fn] = async function (amount, { remote = false } = {}) {
+    const spent = await spend.call(this, amount);
+    if (!remote) RollClicks.spent(this, pool, spent);
+    return spent;
+  };
 }

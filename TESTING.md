@@ -5648,21 +5648,6 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* An air elemental's sheet says the book gives it powers only; attacking anyway warns and goes on.
 - [ ] After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
 
-## 250. 📇 Little Black Book contacts against the printed pages (bug fixes, 2026-12-25; JS, compendium pack and the 0.10.0 world migration; **reload all clients**, the pack needs `npm run packs:install` with Foundry closed; a world holding old copies of the Freedom Fighter, the Triad Member and the Street Vendor)
-
-- [ ] A Freedom Fighter dragged from the compendium shows Quickness 5 and Strength 7 (LBB p.46); a Mercenary shows Body 7, Quickness 6, Strength 7 (p.40).
-- [ ] Give the Street Vendor a heavy pistol and fire it: it rolls Pistols 2, with no defaulting window (p.52). The same for the Triad Member's staff (Pole Arms).
-- [ ] The Triad Member's sheet shows Quickness 7, Reaction 9 and 3D6 Initiative, and Killing Hands is offered at Moderate (p.54).
-- [ ] The Ghoul shows Essence 5 and no Karma Pool (p.52); the Firefighter's coat can be worn and gives 4/2 (p.66).
-- [ ] After the update, the same contacts already in a world (sidebar and unlinked tokens) read the same, the Triad Member has no "Mystic Armor" skill, and a skill the GM had raised is left as it was.
-- [ ] A second reload changes nothing (no new "0.10.0" lines in the console).
-
-## 251. 📚 Printed stats corrected (2026-12-26; **restart Foundry**; the packs need `npm run packs:install` with Foundry closed; the last two steps need a world stamped below 0.10.0)
-*Matrix Defragged p.35, Rigger 3, Cannon Companion, Matrix p.169, Man & Machine and MitS figures that disagreed with the page.*
-
-- [ ] Compendium: the Sony CTY-360 deck reads Firewall 0 and Response 1; the USS New Hampshire reads Speed 50, Accel 4, Signature 7, Autonav 4; Nightvision reads Target 6(V), Drain +1(L); the Power Cord costs 150.
-- [ ] A character who owned the old Sony CTY-360, Flex Hands (cost 0) and Nightvision: after the migration they read the new figures, and the "At the table" text quotes them.
-- [ ] The same character's item with a figure the GM had typed (say a deck Response of 9) keeps it.
 ## 243. ⚡ Surprise is remembered (TODO 440, SR3 p.109; JS only, **reload all clients, the GM's first**; an encounter with two player characters and two hostile NPC tokens, at least one unlinked pair)
 - [ ] Before Begin Encounter, each rolls **⚡ Surprise** from the sheet (players from their own seats). One card appears and is rewritten after each roll; a 6 rolled on with 💥 counts in the final number.
 - [ ] The card names who is surprised by whom; equal successes surprise both; someone beaten by every opponent reads *completely surprised*. A hidden token is not named on the card.
@@ -5673,6 +5658,16 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [ ] End the surprised character's turn (the player's End Turn and the GM's): the tag and warnings go. A new round: all gone without touching anything.
 - [ ] GM window: change successes and sides, tick a name by hand, tick *action passed*, **Clear surprise**; each rewrites the card and tracker.
 
+## 244. Physical dice as a player setting (TODO 439; JS, **reload all clients**)
+- [ ] With **Physical dice** off (System settings), rolls behave as before; Shift-click on a skill still asks for successes.
+- [ ] Turn it on for one player only: their skill, weapon, soak, Drain and initiative rolls ask; the GM's and others' rolls do not.
+- [ ] With it on, Shift-click rolls digitally, including through a roll window confirmed with a plain click.
+- [ ] Cancel a weapon or spell roll that committed Combat or Spell Pool: nothing is posted and the pool is back (once, not twice).
+- [ ] Cancel a soak, Drain, Knockdown or dodge window: the card button works again and its Waiting-on step is still open.
+- [ ] Cancel an opposed card's window (melee, astral, a Matrix test): pools are back and the GM's Resolve now rolls it.
+- [ ] A player cancels a roll that spent another actor's pool (the other side of melee): it is handed back through the GM.
+- [ ] Initiative from the combat tracker with the setting on: one window per combatant you roll; Cancel leaves that one without a score.
+
 ## 245. 📖 Book pages in the sheets' tooltips (TODO 438; JS only, **reload all clients**)
 *Checked by unit and source tests only; nothing here has been seen in a live client.*
 
@@ -5682,6 +5677,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [ ] Headings (Adept Powers, Sorcery, Conjuring, Firearms, Derived Pools) show a page on hover.
 - [ ] Matrix tab: Dumpshock names Matrix Defragged p.27; switch the world to Orthodox and it names SR3 p.227.
 - [ ] A vehicle's gun cites SR3 pp.151-153; an Orthodox IC's Initiative SR3 p.223; a ward's condition boxes SR3 p.176; an agent's and a host's buttons show Matrix Defragged pages.
+
 ## 246. ⏻ Orthodox host side: shutdown (Matrix p.112, TODO 441; JS and CSS, **reload all clients**; `matrixRuleset` = orthodox)
 *Setting an Orthodox host to Shutdown did nothing.*
 
@@ -5702,6 +5698,7 @@ Random sheaf, Nasty Surprises and the step prompt (Matrix pp.113-116):
 - [ ] With a decker logged on, a failed or contested System Test that lifts the tally past a step whispers the GM (not the player) a card naming the steps. Editing the tally by hand on the Matrix tab does the same; lowering it does not.
 - [ ] A Passive Alert step's button sets the alert on the host and the decker's Matrix tab, and the next System Test window shows the +2. A Shutdown step's button opens the countdown.
 - [ ] An unlinked NPC decker's token passing a step also prompts.
+
 ## 247. 🔎 Data search (Matrix pp.129-131, TODO 441; JS only, **reload all clients**)
 Rules, card and fees are unit-tested (`data-search`); this is what only a client shows. Run it in each ruleset.
 - [ ] Matrix tab (both rulesets) has **🔎 Data search**; it opens for the owner and the GM.
@@ -5714,6 +5711,7 @@ Rules, card and fees are unit-tested (`data-search`); this is what only a client
       ledger line, and the button is dead on the GM's client too. Another player's button is greyed.
 - [ ] 👂 (GM only) rolls 1D6 / 3D6 (+2D6 data haven) vs 6 or 10 and whispers the result to the GM.
 - [ ] *Result card to the GM and me only* hides the card from other players.
+
 ## 248. 🛡 Orthodox IC options — armor, shield, shift, expert, cascading, trap, party cluster (Matrix pp.83-87, TODO 441; data model, **restart Foundry, then reload all clients**; Orthodox world)
 Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it, a decker logged on with an Attack utility.
 - [ ] The IC sheet's **IC Options** section keeps each tick and number after closing and reopening. Shield with Shift, and both expert ratings at once, show a ⚠ and are not refused.
@@ -5737,3 +5735,19 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] With ICCM ticked, a black IC hit offers two resistance buttons (Body and Willpower) and ⏏ Jack out: TN = IC Rating − 2, +2 more with the icon down; a fail offers it again.
 - [ ] The decker's player can press ⏏ Jack out and another player cannot.
 - [ ] A Matrix Defragged world shows none of this.
+
+## 250. 📇 Little Black Book contacts against the printed pages (bug fixes, 2026-12-25; JS, compendium pack and the 0.10.0 world migration; **reload all clients**, the pack needs `npm run packs:install` with Foundry closed; a world holding old copies of the Freedom Fighter, the Triad Member and the Street Vendor)
+
+- [ ] A Freedom Fighter dragged from the compendium shows Quickness 5 and Strength 7 (LBB p.46); a Mercenary shows Body 7, Quickness 6, Strength 7 (p.40).
+- [ ] Give the Street Vendor a heavy pistol and fire it: it rolls Pistols 2, with no defaulting window (p.52). The same for the Triad Member's staff (Pole Arms).
+- [ ] The Triad Member's sheet shows Quickness 7, Reaction 9 and 3D6 Initiative, and Killing Hands is offered at Moderate (p.54).
+- [ ] The Ghoul shows Essence 5 and no Karma Pool (p.52); the Firefighter's coat can be worn and gives 4/2 (p.66).
+- [ ] After the update, the same contacts already in a world (sidebar and unlinked tokens) read the same, the Triad Member has no "Mystic Armor" skill, and a skill the GM had raised is left as it was.
+- [ ] A second reload changes nothing (no new "0.10.0" lines in the console).
+
+## 251. 📚 Printed stats corrected (2026-12-26; **restart Foundry**; the packs need `npm run packs:install` with Foundry closed; the last two steps need a world stamped below 0.10.0)
+*Matrix Defragged p.35, Rigger 3, Cannon Companion, Matrix p.169, Man & Machine and MitS figures that disagreed with the page.*
+
+- [ ] Compendium: the Sony CTY-360 deck reads Firewall 0 and Response 1; the USS New Hampshire reads Speed 50, Accel 4, Signature 7, Autonav 4; Nightvision reads Target 6(V), Drain +1(L); the Power Cord costs 150.
+- [ ] A character who owned the old Sony CTY-360, Flex Hands (cost 0) and Nightvision: after the migration they read the new figures, and the "At the table" text quotes them.
+- [ ] The same character's item with a figure the GM had typed (say a deck Response of 9) keeps it.

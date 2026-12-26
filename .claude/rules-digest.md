@@ -10,20 +10,14 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `chat-cards.md` f170ae64736c
 - `combat-resolution.md` 9e472d8a13af
 - `data-model.md` 7155f88aabf4
-- `dice-and-defaulting.md` a75e4d4a2759
+- `dice-and-defaulting.md` 465b1261cba1
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` efef37b93ca8
 - `essence-and-cyberware.md` 52585a8f3afc
 - `initiative-and-vehicles.md` 46a78551b1c2
-- `karma-and-economy.md` 1d5ff4f69a4c
-- `initiative-and-vehicles.md` d1e8494e435d
 - `karma-and-economy.md` e8b914e9a089
 - `magic.md` a863f910d9ac
-- `matrix.md` 8bd4d45c03b5
-- `matrix.md` fb0ee5975c92
-- `matrix.md` bbeaf17083d2
-- `matrix.md` 52b039a30021
-- `matrix.md` 31dcd9c950e8
+- `matrix.md` d5ab0dc42bd1
 - `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
@@ -65,6 +59,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 ## dice-and-defaulting
 - **Dice rolling — Rule of Six & Rule of One** — SR3 p.38-39, SR3 p.38, SR3 p.39 — tests/opposed-explosions.test.mjs, tests/interactive-explosions.test.mjs, scripts/data/open-test.mjs
+- **Typed (physical) dice · TODO 439** — *(no citation: not audited)* — scripts/data/roll-mode.mjs
 - **Defaulting (SR3 Default Table) — interactive** — SR3 p.84-85, SR3 p.85, SR3 p.84 — tests/defaulting.test.mjs
 
 ## drugs-and-healing

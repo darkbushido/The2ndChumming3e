@@ -416,7 +416,6 @@ export class SR3EOrthoIC {
           ${SR3EOrthoIC.field('oic-hp', 'Hacking Pool', 0, { min: 0 })}</div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">${SR3EOrthoIC.field('oic-jp', 'Jackpoint Trace Modifier (Matrix p.32)', 0, { min: -10, max: 20 })}
           ${SR3EOrthoIC.field('oic-camo', 'Camo rating', 0, { min: 0 })}</div>
-          ${SR3EOrthoIC.field('oic-carom', 'Carom rating', 0, { min: 0 })}</div>
         ${SR3EOrthoIC.optionLines(figures)}
         <div id="oic-note" style="font-size:11px;color:var(--sr-muted)"></div>`,
       wire: el => {

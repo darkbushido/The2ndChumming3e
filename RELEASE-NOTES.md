@@ -101,6 +101,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 ### At the table
 
 - **Attacks use the right skill**: a character with Pistols B/R no longer rolls it for a pistol, and Assault Rifles no longer stands in for Rifles.
+- **Physical dice can be your default.** A new per-player setting (System settings, *Physical dice*) has every roll ask for your successes; Shift-click any roll button to swap for that one roll. Off unless you turn it on. Cancelling the entry window cancels the roll and hands pool dice back. Open Tests and automatic side rolls are still rolled.
 - **Two Matrix card buttons are styled like the rest again** (the IC Condition Monitor button and the IC roll button).
 - **🔎 Data search** on the Matrix tab, in both rulesets (Matrix pp.129-131): type and area of search, target number, time, hourly fees paid only when you click, and the GM's Wrong Party Test. Legwork's *Search the Matrix* is unchanged.
 - **Orthodox Matrix: no Hacking Pool on cold ASIST or AR.** Only a decker on hot ASIST (VR-Hot) has one (Matrix p.26). The sheet says why the pool is missing. Matrix Defragged is unchanged.

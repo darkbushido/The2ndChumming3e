@@ -237,7 +237,7 @@ export class SR3EDataSearch {
     const t = DataSearch.type(ctx.type);
     const rolled = (await new Roll(`${t.dice}d6`).evaluate()).total;
     const time = DataSearch.baseTime(ctx.type, rolled, ctx.multiplier);
-    const faces = (res?.dice ?? []).map(x => x.total).join(', ');
+    const faces = (res?.dice ?? []).filter(d => !d.typed).map(x => x.total).join(', ');
     const skill = ctx.spec ? `Computer (${esc(ctx.spec)})` : 'Computer';
     const where = ctx.area === SPECIFIC ? esc(ctx.database || 'one database or archive') : 'the general Matrix';
     const lines = [];
