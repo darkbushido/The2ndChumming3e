@@ -5,6 +5,7 @@
  * Offer, never apply: every turn is ended by a GM click, and a decker is dumped only by the GM's button.
  */
 import { OrthodoxShutdown as SD } from './data/orthodox-shutdown.mjs';
+import { OrthodoxPaydata as PD, BASE_VALUE } from './data/orthodox-paydata.mjs';
 import { OrthodoxCybercombat } from './data/orthodox-cybercombat.mjs';
 import { OrthodoxMode } from './data/orthodox-mode.mjs';
 import { actorFrom, actorRef, holders } from './data/actor-ref.mjs';
@@ -184,6 +185,71 @@ export class SR3EOrthoHost {
     return `<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--sr-border);">
       <h3 style="font-size:12px;color:var(--sr-accent);margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em;">Host Shutdown</h3>
       ${body}</div>`;
+  }
+
+  // ── Random paydata · Matrix p.50 ─────────────────────────────────────────────
+
+  static paydataTable(pay) {
+    if (!pay.files.length) return '<p style="font-size:12px">No Paydata Points on this host.</p>';
+    const rows = pay.files.map((f, i) => `<tr><td>${i + 1}</td><td>${f.mp} Mp</td><td>${esc(f.defense.text)}${f.defense.gap ? ' *' : ''}</td></tr>`).join('');
+    const mp = pay.files.reduce((a, f) => a + f.mp, 0);
+    return `<table style="width:100%;font-size:12px;text-align:left"><thead><tr><th>Point</th><th>File</th><th>Defence</th></tr></thead><tbody>${rows}</tbody></table>
+      <p style="margin:4px 0;font-size:12px"><strong>${pay.files.length}</strong> Paydata Points, ${mp} Mp; base street price ${(pay.files.length * BASE_VALUE).toLocaleString('en-US')}¥ (fenced as loot, SR3 p.237).</p>
+      ${pay.files.some(f => f.defense.gap) ? '<p style="margin:4px 0;font-size:11px">* The printed Blue row has nothing for a 4; read here as scramble IC.</p>' : ''}`;
+  }
+
+  /** The GM's window: roll, look, keep on the host, and work out what unsold points are still worth. */
+  static async openPaydata(host) {
+    if (!game.user.isGM || !host) return;
+    const code = host.system.orthodoxSecurityCode ?? 'Green';
+    if (PD.tableCode(code) !== code) ui.notifications.warn(`The paydata table has no ${code} row — rolled as ${PD.tableCode(code)}.`);
+    let pay = host.getFlag(SYSTEM, 'paydata') ?? PD.generate(code);
+    for (;;) {
+      let again = false, keep = false;
+      await foundry.applications.api.DialogV2.wait({
+        window: { title: `${host.name}: paydata` },
+        position: { width: 440 },
+        content: `<p style="margin:0 0 6px;font-size:11px">Matrix p.50, ${esc(pay.code)} host. The defences' ratings are yours; nothing is added to the host's IC.</p>
+          <div style="max-height:320px;overflow-y:auto">${SR3EOrthoHost.paydataTable(pay)}</div>
+          <fieldset style="margin-top:6px"><legend style="font-size:12px">A decker's unsold stock</legend>
+            <label style="font-size:12px">Points held <input type="number" id="pd-held" value="${pay.files.length}" min="0" style="width:60px"></label>
+            <label style="font-size:12px;margin-left:8px">Days unsold <input type="number" id="pd-days" value="0" min="0" style="width:60px"></label>
+            <p id="pd-left" style="margin:4px 0 0;font-size:12px"></p>
+            <p style="margin:2px 0 0;font-size:11px">1 point lost per day; not for files you invented for the adventure.</p>
+          </fieldset>`,
+        buttons: [
+          { label: 'Keep on this host', action: 'keep', default: true, callback: () => { keep = true; } },
+          { label: '🎲 Re-roll', action: 'reroll', callback: () => { again = true; } },
+          { label: 'Close', action: 'close' },
+        ],
+        render: (_event, dialog) => SR3EOrthoHost.wirePaydata(dialog.element),
+      });
+      if (again) { pay = PD.generate(code); continue; }
+      if (keep) await host.setFlag(SYSTEM, 'paydata', pay);
+      return;
+    }
+  }
+
+  static wirePaydata(el) {
+    const held = el.querySelector('#pd-held'), days = el.querySelector('#pd-days'), out = el.querySelector('#pd-left');
+    const update = () => {
+      const left = PD.unsold(held.value, days.value);
+      out.textContent = `Still worth selling: ${left.points} points, ${left.value.toLocaleString('en-US')}¥ base.`;
+    };
+    for (const input of [held, days]) {
+      input.addEventListener('input', update);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+    }
+    update();
+  }
+
+  static paydataPanel(host) {
+    const pay = host.getFlag?.(SYSTEM, 'paydata');
+    return `<div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--sr-border);">
+      <h3 style="font-size:12px;color:var(--sr-accent);margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em;">Paydata</h3>
+      <p style="font-size:11px;color:var(--sr-dim);margin:0 0 6px">${pay ? `${pay.files.length} Paydata Points kept (${esc(pay.code)}).` : 'Random paydata, Matrix p.50.'}</p>
+      <button type="button" data-action="openPaydata" style="padding:3px 10px;font-size:12px;cursor:pointer;width:auto">💰 Paydata…</button>
+    </div>`;
   }
 
   /** A new combat round while a host shuts down reminds the GM; the button carries the turn, so two cards cannot count twice. */

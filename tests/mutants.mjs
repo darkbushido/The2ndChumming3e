@@ -12349,5 +12349,15 @@ MUTANTS.push(
     source: { file: 'scripts/SR3EOrthoHost.js', to: 'if (pl.turn !== before.elapsed)', from: 'if (false)' },
     was: 'two cards for one Combat Turn each counted it',
   },
+  {
+    id: 'paydata-no-minus-on-low-codes', suite: 'orthodox-paydata', module: '../scripts/data/orthodox-paydata.mjs', klass: 'OrthodoxPaydata', method: 'rollPoints',
+    was: 'every code rolled 2D6 points, so a Blue host held as much as an Orange one (Matrix p.50)',
+    impl: (_code, rng = Math.random) => 2 + Math.floor(rng() * 6) + Math.floor(rng() * 6),
+  },
+  {
+    id: 'paydata-never-goes-stale', suite: 'orthodox-paydata', module: '../scripts/data/orthodox-paydata.mjs', klass: 'OrthodoxPaydata', method: 'unsold',
+    was: 'unsold paydata kept its full value however long it sat (Matrix p.50: 1 point a day)',
+    impl: points => ({ points, value: points * 5000 }),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

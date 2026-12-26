@@ -287,6 +287,10 @@ Combat Turns, 1D6 ÷ 2 (rounded up) = the warning turn. The GM ends each turn (c
 each unaware decker's Sensor vs the turns left (+ icon Condition Monitor, floor 2) in secret, then **Tell** is offered; the warning is whispered to
 the deckers' owners; at the end each decker gets **Dump** (`_postOrthoDumpshock`, then log off). Cancel clears the flag and leaves the alert.
 
+### Orthodox random paydata · Matrix p.50 (TODO 441)
+`data/orthodox-paydata.mjs` (points and Mp per point by Security Code, 1D6 file defences, Worm Table Matrix p.116, 5,000¥ a point, 1 lost per unsold day);
+**💰 Paydata…** on the Orthodox host sheet, kept in the host's `paydata` flag. The printed Blue defence row skips a 4 (read as scramble, marked `*`).
+
 ### Matrix generator · TODO 128
 Two GM buttons in the Actors directory — **🎲 Generate Host** and **🎲 Test Scenario** (`scripts/SR3EMatrixGenerator.js`,
 rules in `scripts/data/matrix-generator.mjs`, `tests/matrix-generator*.test.mjs`). A dialog shows rolled, editable numbers with

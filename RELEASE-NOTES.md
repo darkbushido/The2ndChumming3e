@@ -86,6 +86,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 ### At the table
 
 - **Orthodox hosts can shut down** (Matrix p.112). Starting it rolls the countdown, you end each Combat Turn, deckers test Sensor in secret, everyone gets the final warning, and at the end each decker has a Dump button. Nothing is dumped until you click.
+- **Random paydata** (Matrix p.50): a button on an Orthodox host rolls its Paydata Points, file sizes and file defences, keeps the list, and works out what unsold points are still worth.
 - **Astral barriers warn when crossed.** An astral or dual-natured token that crosses a drawn circle or lodge now gets the window
   offering the Charisma Test, a pass or going back (SR3 p.174, MitS p.83); an error had kept it from ever opening.
 - **Circles are drawn for their element.** Picking Fire, Water, Air or Earth in the draw window now draws that circle, not the plain

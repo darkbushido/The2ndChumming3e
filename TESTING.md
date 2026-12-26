@@ -5637,3 +5637,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [ ] At the warning turn the player is told how many turns remain. No more tests are rolled.
 - [ ] After the last turn the GM card lists each decker on the host; **Dump** posts the dump shock card (Willpower, Stun, Power = Security Value) and logs them off.
 - [ ] Clicking an older turn card after a newer one only warns. A new combat round while a shutdown runs reminds the GM.
+
+Paydata (Matrix p.50):
+- [ ] **💰 Paydata…** on the host sheet rolls points, a file size for each and its defence by the host's Security Code. **Re-roll** changes them; **Keep on this host** brings the same list back next time.
+- [ ] Typing Days unsold lowers the points still worth selling by 1 a day, at 5,000¥ each. Enter in a box does not close the window.
