@@ -806,8 +806,15 @@ export class SR3EVehicleChase extends foundry.applications.api.ApplicationV2 {
 
       // Simsense Vertigo's -1 is part of the Initiative score, here as on the sheet's own roll (SRComp p.25, TODO 436; the maintainer, 2026-12-21).
       const vertigo = EdgesFlaws.initiativeModOf(actor.items);
-      const rolls  = Array.from({ length: dice }, () => Math.ceil(Math.random() * 6));
-      const total  = base + vertigo.value + rolls.reduce((s, r) => s + r, 0) - dmgPenalty;
+      let sum;
+      if (game.sr3e.SR3EActor.physicalMode()) {   // TODO 439 — a cancel stops the initiative card
+        const typed = await game.sr3e.SR3EActor.promptInitiative(actor.name, base + vertigo.value, dice);
+        if (typed === null) return;
+        sum = typed - base - vertigo.value;
+      } else {
+        sum = Array.from({ length: dice }, () => Math.ceil(Math.random() * 6)).reduce((s, r) => s + r, 0);
+      }
+      const total  = base + vertigo.value + sum - dmgPenalty;
       p.initiatives[aid] = total;
       const role = isDriver ? 'Driver' : 'Passenger';
       const vcrNote = vcrLevel

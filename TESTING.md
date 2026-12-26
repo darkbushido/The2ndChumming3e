@@ -5628,3 +5628,14 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* Someone attacks that spirit in melee: its corner defends with the same Reaction dice and Damage Code.
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* An air elemental's sheet says the book gives it powers only; attacking anyway warns and goes on.
 - [ ] After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
+
+## 244. Physical dice as a player setting (TODO 439; JS, **reload all clients**)
+- [ ] With **Physical dice** off (System settings), rolls behave as before; Shift-click on a skill still asks for successes.
+- [ ] Turn it on for one player only: their skill, weapon, soak, Drain and initiative rolls ask; the GM's and others' rolls do not.
+- [ ] With it on, Shift-click rolls digitally, including through a roll window confirmed with a plain click.
+- [ ] Cancel a weapon or spell roll that committed Combat or Spell Pool: nothing is posted and the pool is back (once, not twice).
+- [ ] Cancel a soak, Drain, Knockdown or dodge window: the card button works again and its Waiting-on step is still open.
+- [ ] Cancel an opposed card's window (melee, astral, a Matrix test): pools are back and the GM's Resolve now rolls it.
+- [ ] A player cancels a roll that spent another actor's pool (the other side of melee): it is handed back through the GM.
+- [ ] Initiative from the combat tracker with the setting on: one window per combatant you roll; Cancel leaves that one without a score.
+

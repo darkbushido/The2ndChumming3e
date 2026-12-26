@@ -68,6 +68,12 @@ export class SR3ECombat extends Combat {
       // `firstOfCombat`: this combatant has no Initiative yet — Combat Paralysis's first roll of the combat (SRComp p.22, TODO 436).
       const score = await c.actor.rollInitiative({ firstOfCombat: c.initiative == null });
 
+      // A cancelled typed window (TODO 439): no score, not a 0 — the tracker's roll button comes back.
+      if (score === null || score === undefined) {
+        if (c.initiative !== null) await c.update({ initiative: null });
+        continue;
+      }
+
       // Store base initiative and calculate passes
       await c.update({
         initiative: score,

@@ -85,6 +85,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Physical dice can be your default.** A new per-player setting (System settings, *Physical dice*) has every roll ask for your successes; Shift-click any roll button to swap for that one roll. Off unless you turn it on. Cancelling the entry window cancels the roll and hands pool dice back. Open Tests and automatic side rolls are still rolled.
 - **Orthodox Matrix: no Hacking Pool on cold ASIST or AR.** Only a decker on hot ASIST (VR-Hot) has one (Matrix p.26). The sheet says why the pool is missing. Matrix Defragged is unchanged.
 - **Astral barriers warn when crossed.** An astral or dual-natured token that crosses a drawn circle or lodge now gets the window
   offering the Charisma Test, a pass or going back (SR3 p.174, MitS p.83); an error had kept it from ever opening.

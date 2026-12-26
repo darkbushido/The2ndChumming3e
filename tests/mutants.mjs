@@ -63,6 +63,8 @@ const RECSHEET = { module: '../scripts/data/record-sheet.mjs', klass: 'RecordShe
 const BLOODSPIRITS = { module: '../scripts/data/blood-spirits.mjs', klass: 'BloodSpirits' };
 const ARMORART = { module: '../scripts/data/armor-art.mjs', klass: 'ArmorArt' };
 const SPIRITART = { module: '../scripts/data/spirit-art.mjs', klass: 'SpiritArt' };
+const TYPEDDICE = { suite: 'physical-dice', module: '../scripts/documents/SR3EActor.js', klass: 'SR3EActor' };
+const ROLLCLICKS = { suite: 'physical-dice', module: '../scripts/data/roll-mode.mjs', klass: 'RollClicks' };
 const ORTHOMODE = { module: '../scripts/data/orthodox-mode.mjs', klass: 'OrthodoxMode' };
 const GYRO368 = { module: '../scripts/data/gyro.mjs', klass: 'Gyro' };
 const SHOCKCH = { module: '../scripts/data/shock-charges.mjs', klass: 'ShockCharges' };
@@ -10913,6 +10915,28 @@ export const MUTANTS = [
     source: { file: 'scripts/SR3EMagicPlaces.js', to: "if (v) mesh.visible = !!tile.visible && v.show;", from: "if (v) { mesh.visible = !!tile.visible && v.show; tile.document.update({ hidden: !v.show }); }" },
     was: 'the per-viewer refresh writing the tile document instead of its local mesh (TODO 433)',
   },
+  {
+    id:     'typed-dice-setting-ignored',
+    ...TYPEDDICE, method: 'physicalMode',
+    was:    'the Physical dice setting did nothing - only Shift-click asked for typed successes (TODO 439)',
+    impl:   shift => !!shift,
+  },
+  {
+    id:     'typed-dice-cancel-rolls-anyway',
+    ...TYPEDDICE, method: 'firstDice', needsOriginal: '_firstDiceOriginal',
+    was:    'cancelling the typed-dice window rolled the dice for the player instead of cancelling the roll (TODO 439)',
+    impl:   async function (actor, pool, tn, o = {}) {
+      return (await this._firstDiceOriginal(actor, pool, tn, o))
+        ?? { dice: actor._rollWave(pool, tn, true), ones: 0, glitch: false, physical: false, successes: 0 };
+    },
+  },
+  {
+    id:     'typed-dice-confirm-drops-shift',
+    ...ROLLCLICKS, method: 'note', needsOriginal: '_noteOriginal',
+    was:    'the plain Confirm click in a roll window dropped the Shift that opened it, so Shift-click did not swap (TODO 439)',
+    impl:   function (c = {}) { return this._noteOriginal({ ...c, inDialog: false }); },
+  },
+
 ];
 
 /* ═══ TODO 434 — the Edges and Flaws that got a hook, the 0.10.0 migrations, the Nullsheen importer ═══ */
@@ -11214,7 +11238,7 @@ MUTANTS.push(
   },
   {
     id: 'ef436-vehicle-vcr-drops-vertigo', suite: EF434,
-    source: { file: 'scripts/documents/SR3EActor.js', to: "Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam + vertigo.value;\n            const dice = Rigging.vcrInitiativeDice(vcrLevel);\n\n            const rolls", from: "Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam;\n            const dice = Rigging.vcrInitiativeDice(vcrLevel);\n\n            const rolls" },
+    source: { file: 'scripts/documents/SR3EActor.js', to: "Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam + vertigo.value;\n            const dice = Rigging.vcrInitiativeDice(vcrLevel);\n\n            const typed", from: "Rigging.vcrReaction(reactionBase, vcrLevel) + wm - jam;\n            const dice = Rigging.vcrInitiativeDice(vcrLevel);\n\n            const typed" },
     was: 'a vehicle\'s VCR Initiative from a jumped-in rigger dropped the rigger\'s Simsense Vertigo -1',
   },
   {
@@ -11668,7 +11692,7 @@ MUTANTS.push(
   },
   {
     id: 'chase-init-drops-vertigo', suite: 'wu-fa',
-    source: { file: 'scripts/SR3EVehicleChase.js', to: 'base + vertigo.value + rolls.reduce((s, r) => s + r, 0) - dmgPenalty', from: 'base + rolls.reduce((s, r) => s + r, 0) - dmgPenalty' },
+    source: { file: 'scripts/SR3EVehicleChase.js', to: 'base + vertigo.value + sum - dmgPenalty', from: 'base + sum - dmgPenalty' },
     was: 'the chase window\'s Initiative roll ignored Simsense Vertigo (the maintainer, 2026-12-21)',
   },
   {
@@ -12103,7 +12127,7 @@ MUTANTS.push(
   {
     id: 'cancelled-physical-dice-keep-the-pool', suite: 'area-cloud',
     was: 'cancelling physical dice in melee or astral combat left both sides charged, and a retry charged them again (found 2026-12-24)',
-    source: { file: 'scripts/documents/SR3EActor.js', to: "if (atkSuccesses === null) return SR3EActor.refundPools(paid);", from: 'if (atkSuccesses === null) return;' },
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'for (const { actor, pool, n } of spends) await actor.refundPool(pool, n);', from: 'void spends;' },
   },
   {
     id: 'refund-as-an-absolute-total', suite: 'area-cloud',

@@ -397,7 +397,7 @@ export class SR3ELegwork {
     const head = ctx.mode === EAR ? `${esc(ctx.contactName)} keeps an ear to the ground for ${esc(ctx.runnerName)}`
       : ctx.mode === MATRIX ? `${esc(ctx.runnerName)} searches the Matrix`
       : `${esc(ctx.runnerName)} asks ${esc(ctx.contactName)}`;
-    const faces = (res?.dice ?? []).map(d => d.total).join(', ');
+    const faces = (res?.dice ?? []).filter(d => !d.typed).map(d => d.total).join(', ');
     lines.push(`<div class="sr-staging-result"><strong>${s}</strong> success${s === 1 ? '' : 'es'} — ${spec}, ${ctx.dice} dice
       ${ctx.levelDice ? ` (incl. +${ctx.levelDice} for a Level ${ctx.level} contact)` : ''} vs TN ${ctx.tn}
       ${faces ? `<span style="color:var(--sr-muted);font-size:11px">[${esc(faces)}]</span>` : ''}</div>`);

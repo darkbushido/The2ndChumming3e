@@ -368,10 +368,18 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
     const rating   = sys.rating ?? 1;
 
     // Roll initiative and post to chat, then update combatant if in tracker
-    const roll    = new Roll(`${rating} + ${initDice}d6`);
-    await roll.evaluate();
-    const total   = roll.total;
-    await roll.toMessage({ flavor: `${this.actor.name} Initiative (${code} host)`, speaker: { actor: this.actor.id } });
+    const flavor = `${this.actor.name} Initiative (${code} host)`;
+    let total;
+    if (game.sr3e.SR3EActor.physicalMode()) {   // TODO 439 — typed by whoever pressed the button
+      total = await game.sr3e.SR3EActor.promptInitiative(this.actor.name, rating, initDice);
+      if (total === null) return;
+      await ChatMessage.create({ speaker: { actor: this.actor.id }, content: `${flavor}: <strong>${total}</strong> (typed dice)` });
+    } else {
+      const roll = new Roll(`${rating} + ${initDice}d6`);
+      await roll.evaluate();
+      total = roll.total;
+      await roll.toMessage({ flavor, speaker: { actor: this.actor.id } });
+    }
 
     const combatant = game.combat?.combatants.find(c => c.actorId === this.actor.id);
     if (combatant) await combatant.update({ initiative: total });

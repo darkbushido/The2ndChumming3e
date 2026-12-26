@@ -10,7 +10,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `chat-cards.md` f170ae64736c
 - `combat-resolution.md` 43244bc9d7ff
 - `data-model.md` 7155f88aabf4
-- `dice-and-defaulting.md` a75e4d4a2759
+- `dice-and-defaulting.md` 465b1261cba1
 - `drugs-and-healing.md` d72c8e559bb3
 - `electronic-warfare.md` c0eb3d490caa
 - `essence-and-cyberware.md` 52585a8f3afc
@@ -58,6 +58,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 ## dice-and-defaulting
 - **Dice rolling — Rule of Six & Rule of One** — SR3 p.38-39, SR3 p.38, SR3 p.39 — tests/opposed-explosions.test.mjs, tests/interactive-explosions.test.mjs, scripts/data/open-test.mjs
+- **Typed (physical) dice · TODO 439** — *(no citation: not audited)* — scripts/data/roll-mode.mjs
 - **Defaulting (SR3 Default Table) — interactive** — SR3 p.84-85, SR3 p.85, SR3 p.84 — tests/defaulting.test.mjs
 
 ## drugs-and-healing
