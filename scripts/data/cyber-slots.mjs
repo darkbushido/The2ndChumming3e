@@ -45,11 +45,11 @@ export const WOUND_EFFECT_TABLE = [
 ];
 
 /**
- * Electrical attacks · p.129 — *"roll an additional 1D6; on a result of 1 or 2, the attack damages
+ * Electrical attacks · p.127 — *"roll an additional 1D6; on a result of 1 or 2, the attack damages
  * another piece of cyberware"*, once per wound effect, and every wound effect goes straight to
  * Determine System Affected rather than through the Wound Effect Table.
  */
-export const ELECTRICAL = { extraOn: [1, 2], page: 'M&M p.129' };
+export const ELECTRICAL = { extraOn: [1, 2], page: 'M&M p.127' };
 
 const num = n => (Number.isFinite(Number(n)) ? Number(n) : 0);
 /** Essence rounds to 2dp everywhere in this system; keep slot arithmetic there too. */
@@ -178,7 +178,7 @@ export const CyberSlots = {
     };
   },
 
-  /** Electrical damage · p.129 — does this extra die damage another piece of cyberware? */
+  /** Electrical damage · p.127 — does this extra die damage another piece of cyberware? */
   electricalSpreads(d6) {
     return ELECTRICAL.extraOn.includes(Math.trunc(num(d6)));
   },

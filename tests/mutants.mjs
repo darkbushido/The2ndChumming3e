@@ -12808,6 +12808,16 @@ MUTANTS.push(
     source: { file: 'scripts/SR3EStress.js', to: "category:  isItem ? (item.system?.biowareCategory ?? '') : '',", from: "category:  ''," },
     was: '\u2699 Apply Stress never told the dice table an implant was cosmetic (M&M p.126)',
   },
+  {
+    id: 'slots-bioware-overflow-lost', suite: 'cyber-slots',
+    source: { file: 'scripts/SR3EStress.js', to: "slotEntries(actor, 'bioware'),   { doubleUp: true }", from: "slotEntries(actor, 'bioware'),   { doubleUp }" },
+    was: 'bioware past six points of Bio Index fell off the slots and could never be hit (M&M p.128)',
+  },
+  {
+    id: 'electrical-without-cyberware-ignored', suite: 'cyber-slots',
+    source: { file: 'scripts/SR3EStress.js', to: 'const type = result.electrical && has.hasCyberware', from: 'const type = result.electrical' },
+    was: 'an electrical hit on someone with bioware and no cyberware had every wound effect ignored (M&M p.127)',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 
