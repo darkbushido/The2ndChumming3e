@@ -12886,4 +12886,24 @@ MUTANTS.push(
     method: 'specBonus', was: 'a specialisation in the list added no dice: only the old single string was read',
     impl(system, re) { return re.test(String(system?.specialisation ?? '').trim()) ? 2 : 0; },
   },
+  {
+    id: 'magic-ritual-spell-uncapped', suite: 'rules-check-magic', module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery',
+    method: 'sorcerySpell', was: "the ritual Sorcery Test took any number of Spell Pool dice (SR3 p.182)",
+    impl(step, want) { return want; },
+  },
+  {
+    id: 'magic-ritual-leader-drain-pool', suite: 'rules-check-magic', module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery',
+    method: 'drainSpellPool', was: "the ritual leader used the Spell Pool on Drain after using it in the ritual (MitS p.38)",
+    impl(ref, ctx, left) { return left; },
+  },
+  {
+    id: 'magic-ritual-dl-drain-silent-m', suite: 'rules-check-magic', module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery',
+    method: 'takesDrainLevel', was: "a DL spell in ritual took Drain Level M without asking (SR3 pp.193-194)",
+    impl(drain, category) { return /combat/i.test(category ?? ''); },
+  },
+  {
+    id: 'magic-ritual-glitch-lost', suite: 'rules-check-magic',
+    source: { file: 'scripts/SR3ERitual.js', to: "castGlitch: !!ctx.glitch,", from: "castGlitch: false," },
+    was: "all ones on the ritual Sorcery Test did not make Drain +2 (SR3 p.182)",
+  },
 );

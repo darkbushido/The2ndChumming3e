@@ -473,7 +473,7 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   through the ward soak path (`wardSoakContext.focus`). The result is a **button** (`sr3e-focus-strike-btn`, GM or bonder): Deadly destroys the enchantment (`focusDestroyed`, deactivates it), L/M/S
   each take 1 Force (`focusForceLoss`, `focusHurtAt`; `Foci.struck`), recovered in `refreshFoci` once a later Combat Turn begins (`Foci.toRecover`). Never written by the roll.
 - **Ritual sorcery** (`data/ritual-sorcery.mjs`, `SR3ERitual.js`, Magic tab 🕯): state rides in each card's button payload; every test is `rollThen`
-  (`ritualStep`); the leader's injury only; a focus adds its dice once; Drain per member through `_postDrainCard` with the pool share; withdrawing takes the
+  (`ritualStep`); the leader's injury only; a focus adds its dice once; the Sorcery Test's Spell Pool is capped at the Ritual Pool dice (SR3 p.182), a leader who used any has none for Drain (MitS p.38), all ones adds +2 to Drain, a Damage Level is asked for Combat and DL spells only; Drain per member through `_postDrainCard` with the pool share; withdrawing takes the
   member's Sorcery off the pool and an empty pool aborts. The spotter adds no dice; elemental manipulation cannot be a ritual. TNs: Sending 6/6/8/8 (+2 fast, −1 area),
   Linking 5/7/9/11 (−2 astrally active, + barrier Force, + concealing Essence).
   **TODO 420:** the Sorcery card's 🎯 button runs MitS p.38's Spell Resistance and Spell Effect — `RitualSorcery.resistContext` builds the cast's spell context and the leader's targets

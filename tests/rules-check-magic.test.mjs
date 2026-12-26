@@ -72,6 +72,24 @@ export async function run(t) {
   t.ok('casting several reads it', /SkillRules\.specBonus\(sorcery\?\.system, \/spellcasting\/i\)/.test(itemSrc));
   t.ok('ritual sorcery reads it', /SkillRules\.specBonus\(sk\?\.system, \/ritual\/i\)/.test(readSource('scripts/SR3ERitual.js')));
 
+  // Ritual sorcery: SR3 p.182, MitS p.38.
+  t.is('the Sorcery Test takes no more Spell Pool than Ritual Pool dice', RitualSorcery.sorcerySpell('sorcery', 5, 3), 3);
+  t.is('the Linking Test is left as asked', RitualSorcery.sorcerySpell('link', 1, 0), 1);
+  t.is('a leader who used the Spell Pool has none for Drain', RitualSorcery.drainSpellPool('L', { leader: 'L', leaderSpellUsed: true }, 4), 0);
+  t.is('…one who did not keeps it', RitualSorcery.drainSpellPool('L', { leader: 'L' }, 4), 4);
+  t.is('…and so does another member', RitualSorcery.drainSpellPool('m', { leader: 'L', leaderSpellUsed: true }, 4), 4);
+  t.ok('a DL Health spell asks for a Damage Level', RitualSorcery.takesDrainLevel('(DL)', 'Health'));
+  t.ok('…a Combat spell too', RitualSorcery.takesDrainLevel('+1(DL)', 'Combat'));
+  t.ok('…a spell with its own level does not', !RitualSorcery.takesDrainLevel('(F/2)S', 'Illusion'));
+  const rit = readSource('scripts/SR3ERitual.js');
+  t.ok('the window shows the level row for it', /R\.takesDrainLevel\(sp\?\.system\.drain, sp\?\.system\.category\)/.test(rit));
+  t.ok('…and only then records one', /level: R\.takesDrainLevel\(go\.sp\.system\.drain, go\.sp\.system\.category\) \? go\.level : null/.test(rit));
+  t.ok('the Sorcery Test caps the Spell Pool', /const wantSpell = R\.sorcerySpell\(pl\.step, alloc\.spell, alloc\.pool\);/.test(rit));
+  t.ok('the step records that the leader used it', /leaderSpellUsed: ctx\.leaderSpellUsed \|\| spell > 0/.test(rit));
+  t.ok('Drain reads the bar', /spellPoolForDrain: R\.drainSpellPool\(pl\.member, ctx, /.test(rit));
+  t.ok('an all-ones Sorcery Test is carried', /clean\.glitch = allOnes;/.test(rit));
+  t.ok('…to the Drain card', /castGlitch: !!ctx\.glitch,/.test(rit));
+
   // SR3 p.180 - no more Spell Pool dice than Sorcery dice allocated, on Spell Defense, Reflecting and Dispelling.
   t.is('2 Sorcery dice take 2 of 6 pool dice', SpellPoolCap.sorceryTest(6, 2), 2);
   t.ok('Spell Defense caps the Spell Pool', /spl = SpellPoolCap\.sorceryTest\(splWant, sor\);/.test(actorSrc));
