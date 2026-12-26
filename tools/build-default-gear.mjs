@@ -373,6 +373,16 @@ export function fixAccessories(rows) {
  * `scripts/data/book-corrections-092.mjs` — keep the two in step (`tests/book-corrections-092.test.mjs`).
  */
 export const BOOK_FIXES = [
+  // 0.10.0 numbers read on the printed page (`scripts/data/book-numbers-0-10-0.mjs` carries the same figures for owned copies).
+  { name: 'Tridlink Adapter', page: 'sr3.292', set: { 'Street Index': '1' } },                  // SR3 p.292
+  { name: 'Smoke (IR) Mortar Round', page: 'cc.43', set: { 'Street Index': '2' } },             // CC p.43
+  { name: 'Master Component', page: 'cc.55', set: { Availability: '12/1mth' } },                // CC p.54
+  // Miscellaneous Component Table, Matrix p.169 (upstream files it under sr3.302; retagged below).
+  { name: 'Audio Speakers', page: 'sr3.302', set: { Availability: '2/12 hrs' } },
+  { name: 'Casing (Higher Barrier rating)', page: 'sr3.302', set: { 'Street Index': '2' } },
+  { name: 'Display Screen', page: 'sr3.302', set: { 'Street Index': '1' } },
+  { name: 'Off-Line Storage (per Mp)', page: 'sr3.302', set: { 'Street Index': '1' } },
+  { name: 'Power Cord', page: 'sr3.302', set: { Cost: '150' } },
   // CC p.38 holds the ammunition table (p.36 the rules text, p.37 a full-page illustration): the AV and Capsule rows (ammunition.md).
   { name: /^\d+-Rnd Clip \(Capsule\)$/, page: 'cc.37', set: { BookPage: 'cc.38' } },
   // SR3 p.281's rule for AV rounds is 200 per 10 plus 5 for the clip: 20 a round + 5 (the 10-round clip is 205). Upstream

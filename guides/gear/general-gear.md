@@ -17,7 +17,7 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | ActiveSoft Spec. | Chips | 1 |  | 0 | 6/4days | 200¥ | SR3 p.296 | A skillsoft chip, read through a chipjack: a rating-N chip gives the wearer the skill at rating N (active, knowledge or language) while it is slotted. |
 | Ascent (Cost 250¥) | Surveillance and Security |  | 3 | 2 | always | 250¥ | SR3 p.295 · Fields of Fire p.56 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Ascent (Cost 75¥) | Surveillance and Security |  | 3 | 0.25 | always | 75¥ | SR3 p.295 · Fields of Fire p.56 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
-| Audio Speakers | Miscellaneous Components |  |  | 0 | Always | 25¥ | Matrix p.169 |  |
+| Audio Speakers | Miscellaneous Components |  |  | 0 | 2/12 hrs | 25¥ | Matrix p.169 |  |
 | Autonav Chip | Chips | 1 |  | 0 | Always | 25¥ | SR3 p.296 | A navigation chip for a datajack or vehicle interface; it gives the wearer or the vehicle map and bearing data. |
 | Average Baseline ACT Recording | Lifestyle Extras |  | 10 | 0 | always | 2¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
 | Average Baseline Dir-X Rec. | Lifestyle Extras |  | 10 | 0 | always | 90¥ | SR3 p.286 | A simsense or entertainment recording, or its player. |
@@ -169,7 +169,7 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Maglock Passkey | Stuff With Ratings | 1 | 9 | 1 | 2/10days | 10,000¥ | SR3 p.294 | A magnetic lock: the type sets its Rating (I = 1 up to IV = 10, with biometric versions of III and IV). |
 | Magnetic Anomaly Detector - Doorway | Stuff With Ratings | 1 | 8 | 0 | 1/2wks | 5,000¥ | SR3 p.294 | A detector or locator. |
 | Magnetic Anomaly Detector - Hand-held | Stuff With Ratings | 1 | 6 | 1 | 1/36hrs | 2,500¥ | SR3 p.294 | A detector or locator. |
-| Master Component | Surveillance and Security |  | 3 | 2.5 | 1/1mth | 30,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
+| Master Component | Surveillance and Security |  | 3 | 2.5 | 12/1mth | 30,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Master Unit | Stuff With Ratings | 1 | - | 60 | 12/2wks | 4,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
 | Micro-Camcorder | Surveillance and Security |  | 8 | 0 | 6/48hrs | 2,500¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
 | Micro-Recorder | Stuff With Ratings | 1 | 9 | 0 | 6/48hrs | 500¥ | SR3 p.292 | Surveillance and communications gear: microphones and recorders pick up and store sound or video; encryption sets the Rating of the code on a message, and decryption or a codebreaker is rolled against that Rating to read it. |
@@ -200,7 +200,7 @@ General Gear in the system's compendium packs. 293 entries, generated from the p
 | Platinum Credstick | Credstick | 1 | - | 0 | 1/24hrs | 1,000¥ | SR3 p.239 | A certified-credit stick that stores nuyen against a SIN: the higher the grade (standard, silver, gold, platinum, ebony) the larger the balance it is rated for and the harder it is to fake. |
 | Pocket Computer | Lifestyle Extras | 10 | 8 | 1 | Always | 1,000¥ | SR3 p.287 | Everyday electronics and communication gear: it stores or shows data, or places calls on the public grid. |
 | Portable Master Unit | Stuff With Ratings | 1 | - | 20 | 14/3wks | 8,000¥ | CC p.55 | Equipment as printed in the entry; its use is ordinary and the GM adjudicates it. |
-| Power Cord | Miscellaneous Components |  |  | 0 | 4/48 hrs | 15¥ | Matrix p.169 |  |
+| Power Cord | Miscellaneous Components |  |  | 0 | 4/48 hrs | 150¥ | Matrix p.169 |  |
 | Pressure Reg. for Respirator | Surveillance and Security |  | - | 0.5 | 6/48hrs | 250¥ | SR3 p.295 | Field and survival equipment, used in the ordinary way: climbing and falling, breathing under water or in bad air, vision in poor light, navigation or cutting. |
 | Printer | Miscellaneous Components |  |  | 0 | Always | 100¥ | Matrix p.169 |  |
 | Radio Detonator | Explosives |  | 8 | 0.25 | 4/48hrs | 250¥ | SR3 p.283 | Explosives and their triggers: the Power of a charge is its rating, and its demolition effect depends on how it is placed. |

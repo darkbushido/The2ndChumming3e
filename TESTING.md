@@ -5628,3 +5628,10 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* Someone attacks that spirit in melee: its corner defends with the same Reaction dice and Damage Code.
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* An air elemental's sheet says the book gives it powers only; attacking anyway warns and goes on.
 - [ ] After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
+
+## 243. 📚 Printed stats corrected (2026-12-26; **restart Foundry**; the packs need `npm run packs:install` with Foundry closed; the last two steps need a world stamped below 0.10.0)
+*Matrix Defragged p.35, Rigger 3, Cannon Companion, Matrix p.169, Man & Machine and MitS figures that disagreed with the page.*
+
+- [ ] Compendium: the Sony CTY-360 deck reads Firewall 0 and Response 1; the USS New Hampshire reads Speed 50, Accel 4, Signature 7, Autonav 4; Nightvision reads Target 6(V), Drain +1(L); the Power Cord costs 150.
+- [ ] A character who owned the old Sony CTY-360, Flex Hands (cost 0) and Nightvision: after the migration they read the new figures, and the "At the table" text quotes them.
+- [ ] The same character's item with a figure the GM had typed (say a deck Response of 9) keeps it.

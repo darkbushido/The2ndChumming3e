@@ -57,7 +57,7 @@ Health spells. 52 entries, generated from the packs; the Book column is the book
 | Increased Cyber Attribute (S) 1 | Physical | Att(V) | T | Sustained | +2(M) | SR3 p.194 | Boosts a willing subject's Strength when that attribute is modified by cyberware; cyber twin of Increase Attribute. |
 | Increased Cyber Attribute (W) 1 | Physical | Att(V) | T | Sustained | +2(M) | SR3 p.194 | Boosts a willing subject's Willpower when that attribute is modified by cyberware; cyber twin of Increase Attribute. |
 | Increased Reaction | Mana | Rea(V) | T | Sustained | +1(S) | SR3 p.194 | Raises a willing subject's Reaction attribute. |
-| Intoxication | Physical | B(T) | T | Permanent | +1(D) | MitS p.142 | Makes the target drunk. |
+| Intoxication | Physical | B(R) | T | Permanent | +1(D) | MitS p.142 | Makes the target drunk. |
 | Nutrition | Physical | 4(V) | T | Permanent | +1(M) | MitS p.142 | Nourishes the target so they can live on pure mana. Prevents starvation and dehydration but not the feeling of hunger or thirst. |
 | Oxygenate | Physical | 4(V) | T | Sustained | +2(L) | SR3 p.194 | Oxygenates a willing subject's blood so they resist suffocation and gas, and can breathe underwater. |
 | Preserve | Physical | 4 | T | Permanent | +1(M) | MitS p.142 | Stops inert organic matter (food, cadavers, forensic samples) from rotting or drying out. |

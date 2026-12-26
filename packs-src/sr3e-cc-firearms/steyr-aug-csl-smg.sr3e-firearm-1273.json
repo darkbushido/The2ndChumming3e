@@ -9,8 +9,8 @@
       "category": "SMG",
       "skill": "SMG",
       "attribute": "quickness",
-      "concealability": "2",
-      "ammunition": "32(c)",
+      "concealability": "5",
+      "ammunition": "40(c)",
       "mode": "SA/BF",
       "damage": "6M",
       "weight": "3.5",
@@ -25,7 +25,7 @@
       "laserSight": false,
       "legality": "3-G",
       "recoilMod": 1,
-      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.22): A submachine gun: a burst-fire weapon for close quarters. Damage 6M; fires semi-automatic, burst fire; holds 32(c); Concealability 2. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (SMG). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
+      "description": "<div class=\"sr3e-weapon-note\"><p><strong>At the table</strong> (CC p.22): A submachine gun: a burst-fire weapon for close quarters. Damage 6M; fires semi-automatic, burst fire; holds 40(c); Concealability 5. One hand.</p><p><strong>In this system:</strong> Roll it from the sheet: the fire dialog offers the modes above, and the GM's target-number window adds range, recoil and visibility to the base number (SMG). Rounds are counted from the loaded clip when ammunition tracking is on; the loaded round type applies its own rules. Automated: damage staging, the Rule of Six, and the damage announcement; damage is never applied for you — the GM clicks the wound boxes.</p></div>"
     },
     "effects": []
   },

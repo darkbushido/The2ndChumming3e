@@ -21,7 +21,7 @@
       "cost": 500,
       "weight": 0,
       "availability": "Rating/(12×rating) hrs",
-      "streetIndex": ".5",
+      "streetIndex": "2",
       "bookPage": "mat.169",
       "description": "<p><strong>Legal:</strong> Legal</p>",
       "legality": "Legal"

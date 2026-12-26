@@ -8,10 +8,10 @@
     "system": {
       "cyberwareCategory": "Eyeware",
       "essenceCost": 0.15,
-      "cost": 3000,
+      "cost": 2500,
       "availability": "8/72 hours",
       "streetIndex": 3,
-      "legalCode": "5P-N",
+      "legalCode": "3P-N",
       "mods": "",
       "capacity": 0,
       "isReplacement": false,

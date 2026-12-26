@@ -8,7 +8,7 @@
     "system": {
       "vehicleType": "ship",
       "cost": 116000000,
-      "streetIndex": 1,
+      "streetIndex": 0,
       "availability": "-",
       "bookPage": "r3.186",
       "seating": 0,

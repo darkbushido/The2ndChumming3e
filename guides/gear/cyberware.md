@@ -47,15 +47,15 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Balance Augmentor | Earware |  | 0.4 | Legal | 8/2 weeks | 14,000¥ | M&M p.13 |  |
 | Balance Tail | Bodyware |  | 0.5 | Legal | 8/1 week | 10,000¥ | M&M p.25 |  |
 | BattleTac Cyberlink | Headware |  | 0.2 | 2P-R | 12/30 days | 30,000¥ | M&M p.24 |  |
-| BattleTac FDDM | Rigger |  | 0.15 | 4P-R | 10/21 days | 200,000¥ | M&M p.23 |  |
-| BattleTac IVIS | Rigger |  | 0.15 | 4P-R | 8/14 days | 150,000¥ | M&M p.23 |  |
+| BattleTac FDDM | Rigger |  | 0.15 | 5P-R | 10/21 days | 200,000¥ | M&M p.23 |  |
+| BattleTac IVIS | Rigger |  | 0.15 | 5P-R | 8/14 days | 150,000¥ | M&M p.23 |  |
 | Biomonitor | Bodyware |  | 0.3 | Legal | 6/72 hours | 5,000¥ | M&M p.25 |  |
 | Biomonitor Processor | Bodyware |  | 0.2 | Legal | 6/72 hours | 2,500¥ | M&M p.25 |  |
 | Biopower Implants | Bodyware | 1 | 1 | Legal | 6/2 days | 25,000¥ | TSS p.5 |  |
 | Body Compartment | Bodyware |  | 0.2 | Legal | 4/48 hours | 5,000¥ | M&M p.23 |  |
 | Bone Lace, Aluminium | Bodyware |  | 1.15 | 6P-Q | 5/14 days | 25,000¥ | SR3 p.302 |  |
 | Bone Lace, Ceramic | Bodyware |  | 1.5 | 6P-Q | 6/21 days | 40,000¥ | M&M p.27 |  |
-| Bone Lace, Kevlar | Bodyware |  | 1 | 6P-Q | 6/21 days | 20,000¥ | M&M p.27 |  |
+| Bone Lace, Kevlar | Bodyware |  | 1 | 6P-N | 6/21 days | 20,000¥ | M&M p.27 |  |
 | Bone Lace, Plastic | Bodyware |  | 0.5 | 6P-N | 5/14 days | 7,500¥ | SR3 p.302 |  |
 | Bone Lace, Titanium | Bodyware |  | 2.25 | 6-R | 5/14 days | 75,000¥ | SR3 p.302 |  |
 | Boosted Reflexes | Bodyware | 1 | 0.5 | 8P-Q | 3/24 hours | 15,000¥ | SR3 p.302 |  |
@@ -104,18 +104,18 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | CybDeck Sony CTY-360-D | Matrixware |  | 2.5 | 4P-S | 6/2 weeks | 75,000¥ | M&M p.19 |  |
 | CybDeck Transys Highlander | Matrixware |  | 3 | 4P-S | 14/1 month | 700,000¥ | M&M p.19 |  |
 | Cyber Holster (Cyberlimb) | Cyberlimb Mods |  | 0.1 | 5P-N | 4/48 hours | 5,000¥ | M&M p.37 |  |
-| CyberSquirt(CYB) | Cyberweapons |  | 0.3 | 5P-Q | 8/6 days | 1,400¥ | M&M p.41 |  |
+| CyberSquirt(CYB) | Cyberweapons |  | 0.4 | 5P-Q | 8/6 days | 1,400¥ | M&M p.41 |  |
 | CyberSquirt(CYB) (Cyberlimb) | Cyberlimb Mods |  | 0 | 5P-Q | 8/6 days | 1,400¥ | M&M p.41 |  |
 | Cyberarm Gyromount (Cyberlimb) | Cyberlimb Mods |  | 0 | 4P-R | 10/3 weeks | 40,000¥ | M&M p.36 |  |
 | Cybereyes Zeiss | Eyeware | 1 | 0.15 | Legal | 4/48 hours | 31,000¥ | Germany p.184 |  |
-| Cyberfins | Bodyware |  | 0.3 | Legal | 5/48 hours | 10,500¥ | M&M p.27 |  |
+| Cyberfins | Bodyware |  | 0.3 | 3P-N | 5/48 hours | 10,500¥ | M&M p.27 |  |
 | Cybergill | Bodyware |  | 0.75 | Legal | 5/72 hours | 12,500¥ | M&M p.31 |  |
 | Cybergun Machine Gun(MaPist)(CYB) 1 | Cyberweapons |  | 0.4 | 4P-Q | 8/7 days | 900¥ | M&M p.41 |  |
 | Cybergun Machine Gun(MaPist)(CYB) 1 (Cyberlimb) | Cyberlimb Mods |  | 0 | 4P-Q | 8/7 days | 900¥ | M&M p.41 |  |
 | Cyberskates (Cyberlimb) | Cyberlimb Mods |  | 0 | Legal | 3/24 hours | 1,000¥ | M&M p.38 |  |
 | Cyberskates, Retractable (Cyberlimb) | Cyberlimb Mods |  | 0 | Legal | 4/48 hours | 2,500¥ | M&M p.38 |  |
-| Data Compactor | Headware | 1 | 0.1 | Legal | 6/60 hours | 9,000¥ | M&M p.22 |  |
-| Data Filter | Headware |  | 0.3 | 2P-R | 6/36 hours | 5,000¥ | M&M p.21 |  |
+| Data Compactor | Headware | 1 | 0.1 | Legal | 6/60 hours | 9,500¥ | M&M p.22 |  |
+| Data Filter | Headware |  | 0.3 | Legal | 6/36 hours | 5,000¥ | M&M p.21 |  |
 | Data Lock | Headware |  | 0.2 | AsEnc | 6/36 hours | 1,000¥ | SR3 p.298 |  |
 | Datajack | Headware |  | 0.2 | Legal | Always | 1,000¥ | SR3 p.298 |  |
 | Dermal Plating | Bodyware | 1 | 0.5 | 6P-N | 4/12 days | 6,000¥ | SR3 p.302 |  |
@@ -144,19 +144,19 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Eye, Gun | Eyeware |  | 0.4 | 6P-Q | 6/1 week | 6,400¥ | M&M p.16 |  |
 | Eye, Laser Designator | Eyeware |  | 0.1 | 5P-R | 12/1 month | 6,000¥ | M&M p.14 |  |
 | Eye, Laser Microphone | Eyeware | 1 | 0.1 | 5P-N | 1/72 hours | 2,000¥ | M&M p.14 |  |
-| Eye, Optiscan Link | Eyeware |  | 0.15 | 5P-N | 8/72 hours | 3,000¥ | M&M p.14 |  |
-| Eye, Optiscan Receiver | Eyeware |  | 0 | 5P-N | 8/2 weeks | 2,000¥ | M&M p.14 |  |
+| Eye, Optiscan Link | Eyeware |  | 0.15 | 3P-N | 8/72 hours | 2,500¥ | M&M p.14 |  |
+| Eye, Optiscan Receiver | Eyeware |  | 0 | 3P-N | 8/2 weeks | 2,000¥ | M&M p.14 |  |
 | Eye, Rangefinder | Eyeware |  | 0.1 | 5P-N | 8/48 hours | 2,000¥ | M&M p.31 |  |
-| Eye, Tool Laser | Eyeware |  | 0.15 | 5P-N | 8/2 weeks | 3,000¥ | M&M p.14 |  |
+| Eye, Tool Laser | Eyeware |  | 0.15 | 5P-N | 8/1 week | 3,000¥ | M&M p.14 |  |
 | Eyes, Camera | Eyeware |  | 0.4 | Legal | 6/24 hours | 5,000¥ | SR3 p.300 |  |
 | Eyes, Cosmetic | Eyeware |  | 0 | Legal | 2/24 hours | 1,000¥ | SR3 p.300 |  |
 | Eyes, Cyber Replacement | Eyeware |  | 0.2 | Legal | 2/24 hours | 5,000¥ | SR3 p.300 |  |
 | Eyes, Disp Link | Eyeware |  | 0.1 | Legal | 4/36 hours | 1,000¥ | SR3 p.300 |  |
 | Eyes, Flare Compensation | Eyeware |  | 0.1 | Legal | 5/48 hours | 2,000¥ | SR3 p.300 |  |
 | Eyes, Image Link | Eyeware |  | 0.2 | Legal | 4/48 hours | 1,600¥ | SR3 p.300 |  |
-| Eyes, L BrightLight | Eyeware |  | 0.4 | 7P-Q | 8/2 weeks | 1,200¥ | M&M p.15 |  |
-| Eyes, L Superflash | Eyeware |  | 0 | 7P-Q | 8/2 weeks | 1,000¥ | M&M p.15 |  |
-| Eyes, Light Systems | Eyeware |  | 0.2 | 1.50 | 4/72 hrs | 1,200¥ | M&M p.15 |  |
+| Eyes, L BrightLight | Eyeware |  | 0.2 | 7P-Q | 8/2 weeks | 2,200¥ | M&M p.15 |  |
+| Eyes, L Superflash | Eyeware |  | 0 | 7P-Q | 8/2 weeks | 500¥ | M&M p.15 |  |
+| Eyes, Light Systems | Eyeware |  | 0.2 | Legal | 4/72 hrs | 1,200¥ | M&M p.15 |  |
 | Eyes, Low-Light | Eyeware |  | 0.2 | Legal | 4/36 hours | 3,000¥ | SR3 p.300 |  |
 | Eyes, Microscopic Vision | Eyeware |  | 0.1 | Legal | 5/48 hours | 5,000¥ | M&M p.17 |  |
 | Eyes, Opticam | Eyeware |  | 0.5 | Legal | 5/72 hours | 20,000¥ | SR3 p.300 |  |
@@ -177,7 +177,7 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Fingertip Compartment | Cyberlimbs |  | 0 | Legal | 3/24 hrs | 3,000¥ | SR3 p.302 |  |
 | Fingertip Compartment | Hands |  | 0.1 | Legal | 3/24 hours | 3,000¥ | SR3 p.302 |  |
 | Fingertip Compartment (Cyberlimb) | Cyberlimb Mods |  | 0 | Legal | 3/24 hours | 3,000¥ | SR3 p.302 |  |
-| Flex Hands | Hands |  | 0.4 | 7P-N | 6/72 hours | 0¥ | M&M p.28 |  |
+| Flex Hands | Hands |  | 0.4 | 7P-N | 6/72 hours | 8,000¥ | M&M p.28 |  |
 | Foot, Anchor | Feet |  | 0.4 | Legal | 6/7 days | 14,000¥ | M&M p.29 |  |
 | Foot, Anchor (Cyberlimb) | Cyberlimb Mods |  | 0 | Legal | 6/7 days | 14,000¥ | M&M p.29 |  |
 | Gas Spectrometer | Senseware |  | 0.2 | Legal | 4/6 days | 2,500¥ | M&M p.13 |  |
@@ -204,10 +204,10 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | Induction Pad | Cyberlimbs |  | 0 | 5P-N | 4/48 hours | 200¥ | M&M p.31 |  |
 | Inhibition Neural System | Various |  | 3 | 4.00 | 1/? | 75,000¥ | France p.141 |  |
 | Integrity enhancement | Cyberlimbs |  | 0 | 6P-N | 6/4 days | 30,000¥ | M&M p.38 |  |
-| Interal Voice Mask | Communications | 1 | 0.1 | Legal | 6/48 hours | 4,000¥ | M&M p.18 |  |
+| Interal Voice Mask | Communications | 1 | 0.1 | 6P-Q | 6/48 hours | 4,000¥ | M&M p.18 |  |
 | Internal Air Tank | Bodyware |  | 0.25 | Legal | 4/5 days | 1,200¥ | M&M p.29 |  |
-| Internal GPS | Senseware |  | 0.1 | Legal | 6/8 days | 2,000¥ | M&M p.17 |  |
-| Invoked Memory Stim | Headware |  | 0.25 | 3P-Q | 4/48 hours | 100,000¥ | M&M p.21 |  |
+| Internal GPS | Senseware |  | 0.1 | Legal | 5/6 days | 2,000¥ | M&M p.17 |  |
+| Invoked Memory Stim | Headware |  | 0.25 | 3P-Q | 10/2 months | 100,000¥ | M&M p.21 |  |
 | Jolt-Alert | Bodyware |  | 0.1 | Legal | 4/48 hours | 1,500¥ | M&M p.29 |  |
 | Kid Stealth Leg | Cyberlimbs |  | 1 | Legal | 6/2 weeks | 100,000¥ | M&M p.38 |  |
 | Knowsoft Link | Headware |  | 0.1 | Legal | 3/24 hours | 1,000¥ | SR3 p.298 |  |
@@ -226,11 +226,11 @@ Cyberware in the system's compendium packs. 371 entries, generated from the pack
 | MultiSlot Chipjack 3 | Headware |  | 0.3 | Legal | 3/72 hours | 3,000¥ | M&M p.21 |  |
 | MultiSlot Chipjack 4 | Headware |  | 0.35 | Legal | 3/72 hours | 4,000¥ | M&M p.21 |  |
 | Muscle Replacement | Bodyware | 1 | 1 | 5P-Q | 4/4 days | 20,000¥ | SR3 p.302 |  |
-| Nanite Facilitator | Nanoware |  | 0.3 | Legal | 18/2 months | 9,000¥ | M&M p.91 |  |
-| Nanite Hive | Nanoware |  | 0.7 | Legal | 10/1 month | 80,000¥ | M&M p.91 |  |
+| Nanite Facilitator | Nanoware |  | 0.3 | Legal | 10/1 month | 9,000¥ | M&M p.91 |  |
+| Nanite Hive | Nanoware |  | 0.7 | 4P-R | 18/2 months | 80,000¥ | M&M p.91 |  |
 | Nano Cyberware Repair Unit-&gt; 1 | Nanoware |  | 0 | Legal | 8/2 weeks | 10¥ | M&M p.92 |  |
 | Nano-biomonitor, CrashCart | Nanoware |  | 1 | Legal | 8/2 weeks | 100,000¥ | M&M p.91 |  |
-| Nano-biomonitor, Guardian | Nanoware |  | 1.2 | Legal | 12/1 month | 130,000¥ | M&M p.91 |  |
+| Nano-biomonitor, Guardian | Nanoware |  | 1.2 | 4P-R | 12/1 month | 130,000¥ | M&M p.91 |  |
 | Obvious Cyber Foot | Cyberlimbs |  | 0.35 | Legal | 3/4 days | 20,000¥ | M&M p.39 |  |
 | Obvious Cyber Forearm | Cyberlimbs |  | 0.65 | Legal | 4/4 days | 40,000¥ | M&M p.39 |  |
 | Obvious Cyber Foreleg | Cyberlimbs |  | 0.65 | Legal | 4/4 days | 40,000¥ | M&M p.39 |  |

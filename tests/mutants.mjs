@@ -12336,5 +12336,33 @@ MUTANTS.push(
     was:    'an astral token crossing a circle or lodge got no warning at all: the window called a function missing from the rules object and the error was swallowed',
     source: { file: 'scripts/SR3EMagicPlaces.js', to: 'AB.warnText(', from: 'AB.warningText(' },
   },
+  {
+    id:     'book-numbers-overwrites-a-typed-figure',
+    suite:  'book-numbers',
+    module: '../scripts/data/book-numbers-0-10-0.mjs', klass: 'BookNumbers0100', method: 'fixDoc',
+    was:    'a correction of a printed figure replaced whatever the owned copy held, the GM\'s own number included',
+    impl(doc) {
+      const out = Object.fromEntries(this.ROWS.filter(r => r.name === doc.name && r.type === doc.type).map(r => [`system.${r.field}`, r.to]));
+      return Object.keys(out).length ? out : null;
+    },
+  },
+  {
+    id:     'book-numbers-ignore-a-rated-name',
+    suite:  'book-numbers',
+    module: '../scripts/data/book-numbers-0-10-0.mjs', klass: 'BookNumbers0100', method: 'fixDoc', needsOriginal: '__origRated',
+    was:    'a rated copy ("Data Compactor [1]") kept the 9,000 price: the row is under the family\'s name (M&M p.20)',
+    impl(doc) { return / \[\d+\]$/.test(doc.name) ? null : this.__origRated(doc); },
+  },
+  {
+    id:     'book-numbers-keep-the-old-note',
+    suite:  'book-numbers',
+    module: '../scripts/data/book-numbers-0-10-0.mjs', klass: 'BookNumbers0100', method: 'fixDoc', needsOriginal: '__origNote',
+    was:    'a corrected deck went on saying its old Response in the generated text (MDF p.35)',
+    impl(doc) {
+      const out = this.__origNote(doc);
+      if (out) { delete out['system.notes']; delete out['system.description']; }
+      return out;
+    },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

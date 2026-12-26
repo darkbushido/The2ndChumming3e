@@ -2082,7 +2082,7 @@
       "keep": "sr3e-cyberware-0530",
       "levels": {
         "1": {
-          "cost": 9000,
+          "cost": 9500,
           "description": "Headware memory is +20% when compressed",
           "essenceCost": 0.1
         },

@@ -8,7 +8,7 @@
     "system": {
       "vehicleType": "helicopter",
       "cost": 1330500,
-      "streetIndex": 1,
+      "streetIndex": 2,
       "availability": "n/a",
       "bookPage": "r3.184",
       "seating": 11,
