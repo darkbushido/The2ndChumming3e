@@ -49,11 +49,13 @@ export const HackingPool = {
     return null;
   },
 
-  /** Why this decker has no pool at all, or '' — an Orthodox tortoise user has no cyberdeck (SR3 p.44). */
+  /** Why this decker has no pool at all, or '' — an Orthodox tortoise user has no cyberdeck (SR3 p.44); cold ASIST and AR have none (Matrix p.26). No mode saved keeps it. */
   blockedBy(ruleset, userMode) {
-    return ruleset === 'orthodox' && /^(trm|tortoise)/i.test(String(userMode ?? ''))
-      ? 'No Hacking Pool in Tortoise mode: only a cyberdeck user has one (SR3 p.44).'
-      : '';
+    if (ruleset !== 'orthodox') return '';
+    const mode = String(userMode ?? '');
+    if (/^(trm|tortoise)/i.test(mode)) return 'No Hacking Pool in Tortoise mode: only a cyberdeck user has one (SR3 p.44).';
+    if (/^(ar|vr-cold)$/i.test(mode)) return `No Hacking Pool in ${mode}: only a hot ASIST interface gives one (Matrix p.26).`;
+    return '';
   },
 
   /** The most pool dice one Orthodox test may take: the base dice of that test (SR3 p.44). */
@@ -68,7 +70,7 @@ export const HackingPool = {
       : '';
   },
 
-  /** The full derivation: null without a deck (or in Orthodox tortoise mode), else the pool for the ruleset. */
+  /** The full derivation: null without a deck (or in an Orthodox mode without one), else the pool for the ruleset. */
   figure(ruleset, intelligence, deckMpcp, orthodoxMccp, userMode = '') {
     if (HackingPool.blockedBy(ruleset, userMode)) return null;
     const mpcp = HackingPool.mpcpFor(ruleset, deckMpcp, orthodoxMccp);

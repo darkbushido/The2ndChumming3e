@@ -40,6 +40,10 @@ export async function run(t) {
   t.is('no note when the cap does not bite', HackingPool.capNote(3, 3), '');
   t.is('Orthodox tortoise has no pool', HackingPool.figure('orthodox', 5, 7, 0, 'TRM'), null);
   t.ok('…and says why', /Tortoise.*p\.44/.test(HackingPool.blockedBy('orthodox', 'TRM')));
+  // Matrix p.26: "only available to characters using a hot ASIST interface".
+  t.is('Orthodox VR-Cold and AR have no pool', ['VR-Cold', 'AR'].map(m => HackingPool.figure('orthodox', 5, 7, 0, m)).join('/'), '/');
+  t.ok('…and it says why', /VR-Cold.*hot ASIST.*Matrix p\.26/.test(HackingPool.blockedBy('orthodox', 'VR-Cold')));
+  t.is('Matrix Defragged VR-Cold and AR are untouched', ['VR-Cold', 'AR'].map(m => HackingPool.figure('defragged', 5, 7, 0, m)).join('/'), '7/7');
   t.is('Orthodox VR-Hot keeps it', HackingPool.figure('orthodox', 5, 7, 0, 'VR-Hot'), 4);
   t.is('no mode saved keeps it', HackingPool.figure('orthodox', 5, 7, 0, ''), 4);
   t.is('Matrix Defragged tortoise is untouched', HackingPool.figure('defragged', 5, 7, 0, 'TRM'), 7);

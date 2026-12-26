@@ -3213,6 +3213,13 @@ export const MUTANTS = [
     impl:   available => Math.max(0, Number(available) || 0),
   },
   {
+    id:     'hacking-pool-orthodox-cold-keeps-it',
+    suite:  'hacking-pool',
+    module: '../scripts/data/hacking-pool.mjs', klass: 'HackingPool', method: 'blockedBy',
+    was:    'an Orthodox decker on cold ASIST or AR keeps a Hacking Pool that only hot ASIST gives (Matrix p.26)',
+    impl(ruleset, userMode) { return ruleset === 'orthodox' && /^(trm|tortoise)/i.test(String(userMode ?? '')) ? 'Tortoise SR3 p.44' : ''; },
+  },
+  {
     id:     'hacking-pool-orthodox-tortoise-keeps-it',
     suite:  'hacking-pool',
     module: '../scripts/data/hacking-pool.mjs', klass: 'HackingPool', method: 'blockedBy',

@@ -229,6 +229,7 @@ less **Hardening**, no Hacking Pool — beside the icon's Matrix CM assign. The 
   rating it rolls (0 without it); cybercombat attack → the **utility rating**, no skill is rolled (the maintainer, 2026-12-12).
 - **Tortoise (`TRM`) has no pool** (`HackingPool.blockedBy`; only a cyberdeck user has one) — the derived pool is `null` and
   `derived.hackingPoolBlocked` says why.
+- **VR-Cold and AR have none either** — only a hot ASIST interface gives a Hacking Pool (Matrix p.26). No mode saved keeps the pool.
 - Never in Body/Willpower resistance vs gray or black IC, never for Etiquette (Matrix): true because no resistance card or skill
   roll offers it (`tests/hacking-pool.test.mjs`). ⚠ Defragged's pool rules are separate; neither limit applies there.
 

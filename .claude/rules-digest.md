@@ -17,7 +17,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `initiative-and-vehicles.md` d1e8494e435d
 - `karma-and-economy.md` 1d5ff4f69a4c
 - `magic.md` a863f910d9ac
-- `matrix.md` cc8305b88f42
+- `matrix.md` fa2ee2172c69
 - `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
@@ -136,7 +136,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **The host run · TODO 120 (Defragged only)** — MDF p.8, MDF p.16, MDF p.15, MDF p.17, MDF p.27, MDF p.23, MDF p.24 — data/host-run.mjs, scripts/SR3EHostRun.js, open-steps.mjs
 - **The visual host map · TODO 307 (phase 1, Defragged)** — *(no citation: not audited)* — scripts/SR3EHostMap.js, data/host-map.mjs
 - **Orthodox Black IC · SR3 p.230 (TODO 128)** — SR3 p.230 — data/orthodox-black-ic.mjs
-- **Orthodox Hacking Pool limits · SR3 p.44 (TODO 372)** — SR3 p.44 — tests/hacking-pool.test.mjs
+- **Orthodox Hacking Pool limits · SR3 p.44 (TODO 372)** — SR3 p.44, MAT p.26 — tests/hacking-pool.test.mjs
 - **Orthodox Tar IC · SR3 p.228-230 (TODO 372)** — SR3 p.228-230 — data/orthodox-tar-ic.mjs, scripts/SR3ETarIC.js, ic-damage.mjs, ic-memory.mjs
 - **Orthodox IC that does not fight like killer IC · TODO 404** — SR3 p.228, SR3 p.227, SR3 p.229, SR3 p.228-230, SR3 p.221, SR3 p.230, MAT p.109, MAT p.104-105, MAT p.103-109, MAT p.103-104, MAT p.98, MAT p.104, MAT p.107, MAT p.108, MM p.8, MM p.38, MM p.71, COMP p.29 — data/orthodox-ic.mjs, scripts/SR3EOrthoIC.js, SR3EOrthoIC.js, data/neuro-implants.mjs
 - **Matrix generator · TODO 128** — SR3 p.205, MDF p.24, SR3 p.211-212 — scripts/SR3EMatrixGenerator.js, scripts/data/matrix-generator.mjs, tests/matrix-generator*.test.mjs, data/orthodox-sheaf.mjs
