@@ -53,6 +53,7 @@ import { AstralPerception } from '../data/astral-perception.mjs';
 import { WuFa } from '../data/wu-fa.mjs';
 import { TwoWeapon } from '../data/two-weapon.mjs';
 import { SpiritAttack } from '../data/spirit-attack.mjs';
+import { PageRefs } from '../data/page-refs.mjs';   // 📖 TODO 438
 
 /**
  * SR3EActorSheet — V2 Application framework (Foundry v13+).
@@ -331,6 +332,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   // This is the correct place for Foundry hook registration — _replaceHTML
   // is skipped on the very first render (_insertElement is used instead).
   _onRender(context, options) {
+    PageRefs.apply(this.element, 'character');
     super._onRender?.(context, options);
     this._registerPersistentHooks();
     this._enrichBioFields();

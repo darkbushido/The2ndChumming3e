@@ -5627,3 +5627,13 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* Someone attacks that spirit in melee: its corner defends with the same Reaction dice and Damage Code.
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* An air elemental's sheet says the book gives it powers only; attacking anyway warns and goes on.
 - [ ] After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
+
+## 245. 📖 Book pages in the sheets' tooltips (TODO 438; JS only, **reload all clients**)
+*Checked by unit and source tests only; nothing here has been seen in a live client.*
+
+- [ ] On a character sheet, hover 🎲 on an Attribute, a Skill, a gun and Initiative: each shows its hover text, if it had one, then the book and page. Edit, delete and the tabs show no page.
+- [ ] Hover *Reset All Pools*: one tooltip, not two. Change a number so the sheet re-renders: the page is still named once.
+- [ ] Heal / Perception / Surprise, which already cite a page, show it once.
+- [ ] Headings (Adept Powers, Sorcery, Conjuring, Firearms, Derived Pools) show a page on hover.
+- [ ] Matrix tab: Dumpshock names Matrix Defragged p.27; switch the world to Orthodox and it names SR3 p.227.
+- [ ] A vehicle's gun cites SR3 pp.151-153; an Orthodox IC's Initiative SR3 p.223; a ward's condition boxes SR3 p.176; an agent's and a host's buttons show Matrix Defragged pages.

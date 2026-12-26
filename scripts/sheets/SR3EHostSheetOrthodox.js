@@ -1,4 +1,5 @@
 import { actorFrom, actorRef } from '../data/actor-ref.mjs';
+import { PageRefs } from '../data/page-refs.mjs';   // 📖 TODO 438
 // SR3E Host Sheet — Orthodox SR3 matrix rules
 // Registered in place of SR3EHostSheet when game setting matrixRuleset === 'orthodox'.
 
@@ -453,6 +454,7 @@ export class SR3EHostSheetOrthodox extends foundry.applications.sheets.ActorShee
   }
 
   _onRender(_context, _options) {
+    PageRefs.apply(this.element, 'host-orthodox');
     // TODO: enrich notes field, wire drag-drop for IC assignment.
     //
     // ⚠ Anything added for that TODO belongs ABOVE the early return below, not beside the
