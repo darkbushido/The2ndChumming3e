@@ -6472,7 +6472,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
             </div>
             <div class="skill-opts-tn-row">
               <label class="skill-opts-tn-label" for="sr-tn">Target Number</label>
-              <input type="number" id="sr-tn" class="skill-opts-tn" value="${4 + woundPenalty + sustainTN + qtnFor(defSkill) + percFor(defSkill) + rasFor(defSkill) + moveTN.mod}" min="2" max="30" data-qtn="${qtnFor(defSkill)}" data-perc="${percFor(defSkill)}" data-ras="${rasFor(defSkill)}"/>
+              <input type="number" id="sr-tn" class="skill-opts-tn" value="${4 + woundPenalty + sustainTN + qtnFor(defSkill) + rasFor(defSkill) + percFor(defSkill) + moveTN.mod}" min="2" max="30" data-qtn="${qtnFor(defSkill)}" data-perc="${percFor(defSkill)}" data-ras="${rasFor(defSkill)}"/>
             </div>
             ${woundPenalty > 0 ? `<div style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px">⚡ Wound TN +${woundPenalty} (pre-applied)</div>` : ''}
             ${sustainTN > 0 ? `<div style="font-size:11px;color:var(--sr-amber);margin:4px 0 8px">🔒 ${game.sr3e.SR3EActor.standingNote(actor)} (pre-applied)</div>` : ''}
