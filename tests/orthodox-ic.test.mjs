@@ -68,8 +68,11 @@ export async function run(t) {
   t.is('Gremlin: Red host, intruding TN 3, two Redirect Datatrails → TN 5', IC.traceHuntTN(3, 2), 5);
   t.eq('Gremlin evades with her Evasion 6 against the trace\'s 8', IC.traceEvade(6, 8), { dice: 6, tn: 8 });
   t.is('4 successes against her 1 → 3 net', IC.traceNet(4, 1), 3);
-  t.is('Gremlin: (10 − 2 + camo 4) ÷ 3 net = 4 Combat Turns', IC.locationTurns({ jackpointTrace: -2, carom: 4, net: 3 }), 4);
-  t.is('the turns round down, at least 1', [IC.locationTurns({ jackpointTrace: 0, carom: 0, net: 4 }), IC.locationTurns({ jackpointTrace: -9, carom: 0, net: 5 })].join(), '2,1');
+  t.is('Gremlin: (10 − 2 + camo 4) ÷ 3 net = 4 Combat Turns', IC.locationTurns({ jackpointTrace: -2, camo: 4, net: 3 }), 4);
+  t.eq('the utility is found as Camo (Matrix p.70), and as the older "Carom"; camouflage gear is not it',
+    ['Camo', 'camo 4', 'Carom', 'Camouflage'].map(n => IC.CAMO.test(n)), [true, true, true, false]);
+  t.ok('…and the trace dialog looks it up that way', read('scripts/SR3EOrthoIC.js').includes('camo: utilityRating(a.items, IC.CAMO)'));
+  t.is('the turns round down, at least 1', [IC.locationTurns({ jackpointTrace: 0, camo: 0, net: 4 }), IC.locationTurns({ jackpointTrace: -9, camo: 0, net: 5 })].join(), '2,1');
   t.is('no net success: no location cycle', IC.locationTurns({ net: 0 }), null);
   t.eq('a traced intruder: −1 TN on proactive IC attacks, +1 on every tally increase (never below 2, never from nothing)',
     [IC.tracedAttackTN(5, true), IC.tracedAttackTN(2, true), IC.tracedAttackTN(5, false), IC.tracedTally(2, true), IC.tracedTally(0, true), IC.tracedTally(2, false)], [4, 2, 5, 3, 0, 2]);

@@ -267,7 +267,7 @@ attribute, the MPCP, a trace flag are written only on a click (`sr-orthoic-apply
 - **Black IC keeps the connection** when its icon goes down (SR3 p.230): the crash card says so, the IC's Rating counts +2 (the attack dialog pre-fills it),
   and dump shock waits for the jack-out. Lethal black IC acts as non-lethal against a cold ASIST (VR-Cold, Matrix p.109).
 - **Trace** (Matrix pp.104-105): a hunt-cycle Attack Test (+1 TN per Redirect Datatrail success); the intruder tests Evasion vs the Rating; 1 net success locks
-  on — location cycle = ⌊(10 + jackpoint Trace Modifier + Carom) ÷ net⌋ turns. The card offers `flags.The2ndChumming3e.traced`: proactive IC then attack at
+  on — location cycle = ⌊(10 + jackpoint Trace Modifier + Camo) ÷ net⌋ turns. The card offers `flags.The2ndChumming3e.traced`: proactive IC then attack at
   −1 TN and every System Test tally increase carries +1. A new Log On / Log Off clears it.
 - **The Matrix book's new IC** (TODO 430, Matrix pp.103-109; all in `data/orthodox-ic.mjs`, flows in `SR3EOrthoIC.js`; the `Data Bomb`, `Pavlov`, `Scout`,
   `Cerebropathic Black IC`, `Psychotropic Black IC` types are on the sheet — the Orthodox IC has no pack):

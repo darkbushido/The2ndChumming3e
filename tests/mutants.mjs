@@ -10128,11 +10128,11 @@ export const MUTANTS = [
   {
     id: 'orthoic-location-rounds-up', suite: 'orthodox-ic', ...ORTHOIC, method: 'locationTurns',
     was: 'the trace\'s location cycle rounded up instead of down (Matrix p.104: full Combat Turns)',
-    impl: ({ jackpointTrace = 0, carom = 0, net }) => net < 1 ? null : Math.max(1, Math.ceil((10 + jackpointTrace + carom) / net)),
+    impl: ({ jackpointTrace = 0, camo = 0, net }) => net < 1 ? null : Math.max(1, Math.ceil((10 + jackpointTrace + camo) / net)),
   },
   {
-    id: 'orthoic-location-ignores-carom', suite: 'orthodox-ic', ...ORTHOIC, method: 'locationTurns',
-    was: 'the Carom utility not lengthening the location cycle (Matrix p.104)',
+    id: 'orthoic-location-ignores-camo', suite: 'orthodox-ic', ...ORTHOIC, method: 'locationTurns',
+    was: 'the Camo utility not lengthening the location cycle (Matrix p.104)',
     impl: ({ jackpointTrace = 0, net }) => net < 1 ? null : Math.max(1, Math.floor((10 + jackpointTrace) / net)),
   },
   {
@@ -12363,6 +12363,12 @@ MUTANTS.push(
     suite:  'orthodox-maneuvers',
     source: { file: 'scripts/SR3EOrthoCyber.js', to: "ohp: HackingPool.cap(parseInt(q('#mv-ohp').value) || 0,", from: "ohp: Math.max(parseInt(q('#mv-ohp').value) || 0," },
     was:    'the opponent of a maneuver could add any number of Hacking Pool dice, not no more than its Sensor dice (SR3 p.44)',
+  },
+  {
+    id:     'trace-looks-for-carom-not-camo',
+    suite:  'orthodox-ic',
+    source: { file: 'scripts/data/orthodox-ic.mjs', to: 'CAMO: /^\\s*ca(mo|rom)\\b/i,', from: 'CAMO: /^\\s*carom\\b/i,' },
+    was:    'the trace looked for a "Carom" utility, an OCR misreading, so a real Camo program was never found (Matrix p.70)',
   },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

@@ -15,6 +15,7 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 
 ### Rules that changed
 
+- **The Trace IC's location cycle now finds your Camo utility** (Matrix pp.70, 104): it had been looked up as "Carom", a misreading. A program named Carom still counts.
 - **A combat maneuver caps the other icon's Hacking Pool** at its Sensor dice, as the mover's is capped (SR3 p.44).
 - ⚠ **Slow (Orthodox) is a real Opposed Test** (SR3 p.222): the Slow Rating rolls against the Security Value and the Security Value against the Slow Rating, instead of both at the attack's target number.
 - ⚠ **AV rounds against people halve Ballistic armour**, as APDS rounds do (CC p.36); they only mattered against vehicles. AV rockets and grenade blasts are unchanged.

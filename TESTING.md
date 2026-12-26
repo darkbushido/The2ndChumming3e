@@ -5166,7 +5166,7 @@ Setup: an Orthodox host (Red, Security Value 6), one decker logged on with a dec
 - [ ] **Blaster / Sparky:** attack as killer IC. Fill the decker's icon (assign boxes to 10): the crash card adds the **Blaster Test** / **Sparky Test** button (GM); the result offers the MPCP loss, and the sparky card adds a **Stun** jolt with a Body resist button.
 - [ ] **Black IC:** the hit card still has the decker's own resist; it now also has *Black IC's parting shot at the MPCP*. Fill the icon: the card reads **Icon Down** and says the connection stays up, with the +2 Rating; the next attack dialog pre-fills Power +2 against that decker. Set the decker to VR-Cold: a lethal hit's resist button turns into the non-lethal one.
 - [ ] A decker's own **Black Hammer** on another decker: no parting-shot button.
-- [ ] **Trace:** ⚔ asks for the jackpoint Trace Modifier and shows Carom from the decker's utilities; an IC win shows the location turns and **Record traced**. After recording: the next proactive IC attack dialog pre-fills −1 TN with "traced"; a System Test that scores tally gains 1 extra; Log Off and Log On clear it.
+- [ ] **Trace:** ⚔ asks for the jackpoint Trace Modifier and shows the Camo rating from the decker's utilities (give the decker a program named Camo and check it fills in); an IC win shows the location turns and **Record traced**. After recording: the next proactive IC attack dialog pre-fills −1 TN with "traced"; a System Test that scores tally gains 1 extra; Log Off and Log On clear it.
 - [ ] Killer IC and Tar Baby behave as before.
 
 ## 193. ⏳ Healing takes time — record it, apply it when the time has passed (TODO 196 — SR3 pp.126-127; reload all clients, no restart)
