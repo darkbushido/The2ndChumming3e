@@ -569,11 +569,14 @@ export class SR3EItem extends Item {
     const defSust   = A.standingTN(targetActor);
     const atkPerc   = AstralPerception.mundaneTN(actor.system);   // SR3 p.172 (TODO 373)
     const defPerc   = AstralPerception.mundaneTN(targetActor.system);
-    const baseAtkTN = Math.max(2, 4 + (atkInfo.defaultTnMod ?? 0) + (calledShot.tnMod ?? 0) + atkWound + atkSust + atkPerc);
-    const baseDefTN = Math.max(2, 4 + (defInfo.defaultTnMod ?? 0) + defWound + defSust + defPerc);
+    const atkRas    = game.sr3e.SR3EOrthoAsist.ras(actor);        // a jacked-in decker's RAS override (Matrix p.19)
+    const defRas    = game.sr3e.SR3EOrthoAsist.ras(targetActor);
+    const baseAtkTN = Math.max(2, 4 + (atkInfo.defaultTnMod ?? 0) + (calledShot.tnMod ?? 0) + atkWound + atkSust + atkPerc + atkRas.mod);
+    const baseDefTN = Math.max(2, 4 + (defInfo.defaultTnMod ?? 0) + defWound + defSust + defPerc + defRas.mod);
     const woundNote = [atkWound && `${actor.name} wounded +${atkWound}`, defWound && `${targetActor.name} wounded +${defWound}`,
       atkSust && `${actor.name}: ${A.standingNote(actor)}`, defSust && `${targetActor.name}: ${A.standingNote(targetActor)}`,
-      atkPerc && `${actor.name}: ${AstralPerception.note(actor.system)}`, defPerc && `${targetActor.name}: ${AstralPerception.note(targetActor.system)}`]
+      atkPerc && `${actor.name}: ${AstralPerception.note(actor.system)}`, defPerc && `${targetActor.name}: ${AstralPerception.note(targetActor.system)}`,
+      atkRas.mod && `${actor.name}: ${atkRas.note}`, defRas.mod && `${targetActor.name}: ${defRas.note}`]
       .filter(Boolean).join(' · ');
 
     // Default election: the holder takes the bonus themselves.
@@ -1403,6 +1406,7 @@ export class SR3EItem extends Item {
       woundMod: actor.system.woundMod ?? 0,
       armorQTN: this._getDefaultAttribute() === 'quickness' ? (actor.system.derived?.armorQuicknessTN ?? 0) : 0,
       perceiving: AstralPerception.mundaneTN(actor.system),
+      ras: game.sr3e.SR3EOrthoAsist.ras(actor),
     });
     if (sling && slingSetup.anchored) {   // two characters hold the ends: +1 TN (CC p.13)
       pre.mod += SlingLauncher.tnMod(true);
@@ -1776,7 +1780,8 @@ export class SR3EItem extends Item {
   // `rollPool` is told to skip both.
   const sustainTN    = game.sr3e.SR3EActor.standingTN(actor);
   const perceiveTN   = AstralPerception.mundaneTN(actor.system);   // SR3 p.172 (TODO 373)
-  const extraTNMod   = recoilTNMod + (fireModeResult?.additionalTNPenalty ?? 0) + woundPenalty + armorQTN + sustainTN + (shot?.tn ?? 0) + perceiveTN;
+  const ras          = game.sr3e.SR3EOrthoAsist.ras(actor);        // a jacked-in decker's RAS override (Matrix p.19)
+  const extraTNMod   = recoilTNMod + (fireModeResult?.additionalTNPenalty ?? 0) + woundPenalty + armorQTN + sustainTN + (shot?.tn ?? 0) + perceiveTN + ras.mod;
   const tnBreakdownParts = [];
   if (recoilTNMod)                           tnBreakdownParts.push(`Recoil +${recoilTNMod}`);
   if (gyro.used)                             tnBreakdownParts.push(`Gyro −${gyro.used} of recoil (up to ${gyro.left} off movement too)`);
@@ -1787,6 +1792,7 @@ export class SR3EItem extends Item {
   if (armorQTN > 0)                          tnBreakdownParts.push(`Layered armour +${armorQTN}`);
   if (sustainTN > 0)                         tnBreakdownParts.push(game.sr3e.SR3EActor.standingNote(actor));
   if (perceiveTN > 0)                        tnBreakdownParts.push(AstralPerception.note(actor.system));
+  if (ras.mod)                               tnBreakdownParts.push(ras.note);
   if (shot?.spreads) tnBreakdownParts.push(`Shot spread −${shot.spreads} (choke ${shot.choke}, ${shot.spreads + 1} m wide; Power −${shot.spreads}, their Dodge +${shot.spreads})`);
   if (shot) tnBreakdownParts.push('Shot: everyone in the spread is a valid target, and each gets +1 Damage Resistance die per other target in front of them (p.117 — GM)');
   // Tracer TN bonus is conditional (beyond Short range, non-smartgun) so it is shown
@@ -3063,7 +3069,7 @@ export class SR3EItem extends Item {
    * @param {{woundMod?: number, armorQTN?: number}} o  woundMod is NEGATIVE, as everywhere
    * @returns {{mod: number, parts: string[]}}
    */
-  static throwPreTN({ woundMod = 0, armorQTN = 0, perceiving = 0 } = {}) {
+  static throwPreTN({ woundMod = 0, armorQTN = 0, perceiving = 0, ras = null } = {}) {
     const wound = Math.max(0, -Math.min(0, Number(woundMod) || 0));
     const armor = Math.max(0, Number(armorQTN) || 0);
     const parts = [];
@@ -3071,7 +3077,9 @@ export class SR3EItem extends Item {
     if (armor) parts.push(`Layered armour +${armor}`);
     const perc = Math.max(0, Number(perceiving) || 0);
     if (perc) parts.push(`Perceiving astrally +${perc}`);
-    return { mod: wound + armor + perc, parts };
+    const jacked = Math.max(0, Number(ras?.mod) || 0);
+    if (jacked) parts.push(ras.note);
+    return { mod: wound + armor + perc + jacked, parts };
   }
 
   /**

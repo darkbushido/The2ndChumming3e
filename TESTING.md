@@ -5628,3 +5628,16 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* Someone attacks that spirit in melee: its corner defends with the same Reaction dice and Damage Code.
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* An air elemental's sheet says the book gives it powers only; attacking anyway warns and goes on.
 - [ ] After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
+
+## 249. 🧠 Orthodox decker interface: pure DNI, reality filter, trodes, ICCM, RAS (Matrix pp.18-21, TODO 441; Orthodox world, data model, **restart Foundry, then reload all clients**)
+*An Orthodox character with a deck (MPCP 6, Response 1), Reaction 5, Intelligence 6, Willpower 4, on the Matrix tab, user mode VR-Hot.*
+
+- [ ] With nothing ticked, Initiative is as before (7 + 2D6) and the Interface row is all unticked.
+- [ ] Tick Pure DNI: 10 + 3D6; add Reality filter: 12 + 4D6 and the Hacking Pool figured on MPCP 5; each effect is a line on the Initiative card.
+- [ ] Trodes alone: 3 + 2D6. A tick survives closing and reopening the sheet; unticking a pre-ticked item stays unticked.
+- [ ] Jacked in (VR), a Quickness roll, a Stealth roll, a shot, a melee exchange and a throw show "RAS override +8" in the TN; a Computer roll does not; changing the attribute in the roll window moves the TN with it.
+- [ ] 👁 Perception shows the RAS box ticked, +8; unticking takes it off.
+- [ ] No RAS override ticked: +4 on a Computer roll and on the System Test TN, +8 Perception. Log off: all of it goes away.
+- [ ] With ICCM ticked, a black IC hit offers two resistance buttons (Body and Willpower) and ⏏ Jack out: TN = IC Rating − 2, +2 more with the icon down; a fail offers it again.
+- [ ] The decker's player can press ⏏ Jack out and another player cannot.
+- [ ] A Matrix Defragged world shows none of this.

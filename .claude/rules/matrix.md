@@ -294,6 +294,19 @@ Orange +2 / Red +1; no alert runs reactive IC (Probe, Scramble, Tar Baby), passi
 Blaster, Killer), active alert (the 5th) Killer/Blaster/Sparky. Counts per code and the type lists are a starting point (the book fixes neither);
 IC Rating ramps from Security Value − 2 up to the Security Value (the maintainer, 2026-11-19). Black IC is a type on the sheet (above) but the generator does not place it.
 
+### Orthodox decker interface · Matrix pp.18-21, p.26, p.109 (TODO 441)
+Rules `data/orthodox-asist.mjs` (`OrthodoxAsist`), Foundry side `scripts/SR3EOrthoAsist.js`, `tests/orthodox-asist.test.mjs`. Orthodox only.
+Ticks on `system.orthodoxDeck.{pureDNI, realityFilter, filterBorrowed, trodes, iccm, noRas}`; `realityFilter`, `trodes` and `iccm` are
+`null` until saved and follow an item's name (`toggleAsist` writes the flipped figure).
+- **Initiative is VR-Hot only** (the maintainer's ruling). The book gives pure DNI, the filter and trodes to cold ASIST too: not applied.
+- Pure DNI: Intelligence as Reaction, +2 and +1D6. Filter: +2 and +1D6, MPCP −1 (Hacking Pool, persona limits); someone else's: no bonus, +2 TN
+  on Matrix tests. Trodes: the whole Matrix Reaction halved (round down, min 1), at most 2D6. Response adds its usual +2 and +1D6.
+- **RAS** (Matrix p.19): VR = +8 physical and Perception; `noRas` = +8 Perception, +4 all else. Pre-filled and named in the roll windows, ranged, melee,
+  throws; never on Damage Resistance. "Physical" = Body, Quickness, Strength, Reaction and their skills. Vehicle flows are not touched.
+- **ICCM**: black IC (both kinds) and sparky offer Body AND Willpower resistance (player keeps the better); jack-out TN −2. No help against
+  psychotropic effects. **Jack out** (SR3 p.230): the black IC card's button, Willpower vs Rating (+2 icon down), Hacking Pool allowed (Matrix p.26).
+- Not built: −1D6 Initiative while talking to the physical world (SR3 p.223), sculpted systems against a filter (Matrix p.42), switching delays.
+
 ### Matrix Condition Monitor
 - 10 boxes, click-to-toggle; *"When an icon achieves 10 boxes of Overload Damage, it crashes"* (MDF p.26).
 - **Penalties: +1 TN from box 1, +2 from box 3, +3 from box 6, +4 at box 10** — MDF p.12's table, read from

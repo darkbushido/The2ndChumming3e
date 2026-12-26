@@ -16,10 +16,16 @@
  * - ICCM biofeedback filter (p.21, p.109): −2 on the jack-out Willpower Test; against black IC (lethal or non-lethal) and
  *   sparky IC, a Damage Resistance Test with Body AND one with Willpower, the better one used. No help against what
  *   psychotropic IC does to the mind.
+ * - RAS override (p.19): jacked in through ASIST (VR), +8 to physical actions and Perception Tests. With the override left
+ *   out or disconnected: +8 Perception and +4 to every other test, in the Matrix and out of it. Damage Resistance is never
+ *   modified here. The number is pre-filled and named; the player edits the target number as they like.
  */
 
 const whole = n => Math.max(0, Math.floor(Number(n) || 0));
 const VR = new Set(['VR-Cold', 'VR-Hot']);
+
+/** The attributes whose tests (and whose linked skills') are physical actions. */
+const PHYSICAL = new Set(['body', 'quickness', 'strength', 'reaction']);
 
 export const OrthodoxAsist = {
   /** Is this mode an ASIST one (virtual reality)? Tortoise and AR have no simsense interface to tune. */
@@ -41,6 +47,7 @@ export const OrthodoxAsist = {
       // A "Trode Jack" is a connector, not the net; a datajack owner is taken to plug in that way.
       trodes:         d.trodes ?? (has(/\btrodes?\b(?!\s*jack)/i) && !has(/datajack/i)),
       iccm:           d.iccm ?? has(/iccm/i),
+      noRas:          d.noRas === true,
     };
   },
 
@@ -105,6 +112,22 @@ export const OrthodoxAsist = {
     return { tn: Math.max(2, tn + (Number(extra) || 0)), lines };
   },
 
+  /** Which kind of test an attribute (or a skill's linked attribute) makes. */
+  kindOf(attribute) {
+    return PHYSICAL.has(String(attribute ?? '').toLowerCase()) ? 'physical' : 'mental';
+  },
+
+  /**
+   * What the RAS override (or its absence) adds · Matrix p.19. `kind` is 'physical', 'perception' or 'mental' (anything
+   * else). Only an Orthodox decker in VR. → { mod, note }
+   */
+  ras({ ruleset, mode, noRas = false, kind = 'physical' } = {}) {
+    if (ruleset !== 'orthodox' || !OrthodoxAsist.inVR(mode)) return { mod: 0, note: '' };
+    const mod = kind === 'perception' ? 8 : noRas ? 4 : kind === 'physical' ? 8 : 0;
+    if (!mod) return { mod: 0, note: '' };
+    return { mod, note: noRas ? `No RAS override +${mod} (Matrix p.19)` : `RAS override +${mod} (Matrix p.19)` };
+  },
+
   /** What the interface adds to a test in the Matrix. → { mod, note } */
   matrixTN(flags, mode) {
     const parts = [];
@@ -112,6 +135,10 @@ export const OrthodoxAsist = {
     if (OrthodoxAsist.inVR(mode) && flags?.realityFilter && flags?.filterBorrowed) {
       mod += 2;
       parts.push('Borrowed reality filter +2 (Matrix p.20)');
+    }
+    if (OrthodoxAsist.inVR(mode) && flags?.noRas) {
+      mod += 4;
+      parts.push('No RAS override +4 (Matrix p.19)');
     }
     return { mod, note: parts.join(', ') };
   },

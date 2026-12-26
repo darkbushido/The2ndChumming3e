@@ -34,7 +34,7 @@ export async function run(t) {
   t.eq('own filter adds no TN', A.matrixTN({ realityFilter: true }, 'VR-Hot').mod, 0);
 
   const f = (deck, items) => A.flags({ orthodoxDeck: deck }, items);
-  t.eq('a default decker has nothing on', Object.values(f({ realityFilter: null, trodes: null }, [])), [false, false, false, false, false]);
+  t.eq('a default decker has nothing on', Object.values(f({ realityFilter: null, trodes: null }, [])), [false, false, false, false, false, false]);
   t.ok('a reality filter item pre-ticks', f({ realityFilter: null }, ['Reality Filter']).realityFilter);
   t.ok('…and the player can untick it', !f({ realityFilter: false }, ['Reality Filter']).realityFilter);
   t.ok('trodes pre-tick', f({ trodes: null }, ['Trodes']).trodes);
@@ -50,6 +50,25 @@ export async function run(t) {
   t.eq('with ICCM: Body and Willpower, either kind (p.21)', [A.resistAttrs('body', true), A.resistAttrs('willpower', true)], [['body', 'willpower'], ['body', 'willpower']]);
   t.ok('an ICCM item pre-ticks', f({ iccm: null }, ['ICCM Biofeedback Filter']).iccm);
   t.ok('…and can be unticked', !f({ iccm: false }, ['ICCM Biofeedback Filter']).iccm);
+
+  const ras = (kind, extra = {}) => A.ras({ ruleset: 'orthodox', mode: 'VR-Hot', kind, ...extra }).mod;
+  t.eq('RAS override: +8 physical and Perception, nothing on the rest (p.19)', [ras('physical'), ras('perception'), ras('mental')], [8, 8, 0]);
+  t.eq('cold ASIST has the override too', ras('physical', { mode: 'VR-Cold' }), 8);
+  t.eq('no override: +8 Perception, +4 everything else', [ras('physical', { noRas: true }), ras('perception', { noRas: true }), ras('mental', { noRas: true })], [4, 8, 4]);
+  t.eq('not jacked in: nothing', [ras('physical', { mode: '' }), ras('physical', { mode: 'AR' }), ras('perception', { mode: 'TRM' })], [0, 0, 0]);
+  t.eq('Defragged is untouched', A.ras({ ruleset: 'defragged', mode: 'VR-Hot' }).mod, 0);
+  t.eq('physical attributes and their skills', ['body', 'quickness', 'strength', 'reaction', 'intelligence', 'charisma', 'willpower', ''].map(k => A.kindOf(k)),
+    ['physical', 'physical', 'physical', 'physical', 'mental', 'mental', 'mental', 'mental']);
+  t.eq('no override: +4 on a Matrix test', A.matrixTN({ noRas: true }, 'VR-Hot').mod, 4);
+  t.eq('…stacks with a borrowed filter', A.matrixTN({ noRas: true, realityFilter: true, filterBorrowed: true }, 'VR-Hot').mod, 6);
+
+  const item = read('scripts/documents/SR3EItem.js');
+  t.ok('ranged adds the RAS penalty and names it', /perceiveTN \+ ras\.mod;/.test(item) && item.includes('tnBreakdownParts.push(ras.note)'));
+  t.ok('melee adds it to each fighter', item.includes('atkPerc + atkRas.mod') && item.includes('defPerc + defRas.mod'));
+  t.ok('a throw adds it', item.includes('ras: game.sr3e.SR3EOrthoAsist.ras(actor),'));
+  const dlg = read('scripts/sheets/SR3EActorSheet.js');
+  t.ok('both roll dialogs show the named line', dlg.split('id="sr-ras-note"').length - 1 === 2 && dlg.includes('data-ras="${rasFor(sk)}"'));
+  t.ok('the Perception window offers it, ticked', read('scripts/SR3EPerception.js').includes('id="pc-ras" checked'));
 
   const card = read('scripts/documents/SR3EActor.js');
   t.ok('the black IC card offers the ICCM tests and the jack-out button', card.includes('OrthodoxAsist.resistAttrs(r.resistAttr, iccm)')
@@ -71,7 +90,7 @@ export async function run(t) {
     && /HackingPool\.figure\(matrixRuleset, [^\n]*poolMpcp, poolMccp/.test(actor));
   t.ok('the System Test adds the borrowed filter', actor.includes('+ asistTN.mod);'));
   const sheet = read('scripts/sheets/SR3EActorSheet.js');
-  for (const k of ['pureDNI', 'realityFilter', 'filterBorrowed', 'trodes', 'iccm']) t.ok(`the Orthodox Matrix tab ticks ${k}`, sheet.includes(`_tick('${k}'`));
+  for (const k of ['pureDNI', 'realityFilter', 'filterBorrowed', 'trodes', 'iccm', 'noRas']) t.ok(`the Orthodox Matrix tab ticks ${k}`, sheet.includes(`_tick('${k}'`));
   t.ok('the tick action is registered', sheet.includes('toggleAsist:        SR3EActorSheet._onToggleAsist'));
   const models = read('scripts/data/ActorDataModels.js');
   t.eq('both character and NPC models declare the filter', models.split('realityFilter:').length - 1, 2);

@@ -12371,5 +12371,12 @@ MUTANTS.push(
     was:    'an ICCM filter never offered the second Damage Resistance Test (Matrix p.21: Body and Willpower)',
     impl:   usual => [usual],
   },
+  {
+    id:     'ras-never-penalises',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'ras',
+    was:    'a jacked-in decker acted in the physical world at no penalty (Matrix p.19: +8)',
+    impl:   () => ({ mod: 0, note: '' }),
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

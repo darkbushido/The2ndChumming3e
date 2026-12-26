@@ -86,6 +86,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 ### At the table
 
 - **Orthodox Matrix: no Hacking Pool on cold ASIST or AR.** Only a decker on hot ASIST (VR-Hot) has one (Matrix p.26). The sheet says why the pool is missing. Matrix Defragged is unchanged.
+- **Orthodox Matrix: the decker's interface** (Matrix pp.18-21). New ticks on the Matrix tab: pure DNI, reality filter (and "someone else's"), trodes, ICCM filter, no RAS override; all off unless you tick them or own a matching item. They change VR-Hot Initiative, the Hacking Pool (a running filter takes 1 off the MPCP) and black IC: ICCM gives a Body and a Willpower resistance test and −2 on the new jack-out test. ⚠ **A decker jacked in on VR now has +8 on physical actions and Perception** pre-filled in the roll windows (the book's RAS override); the target number is yours to change. Matrix Defragged is unchanged. **Restart Foundry.**
 - **Astral barriers warn when crossed.** An astral or dual-natured token that crosses a drawn circle or lodge now gets the window
   offering the Charisma Test, a pass or going back (SR3 p.174, MitS p.83); an error had kept it from ever opening.
 - **Circles are drawn for their element.** Picking Fire, Water, Air or Earth in the draw window now draws that circle, not the plain

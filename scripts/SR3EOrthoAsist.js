@@ -10,6 +10,13 @@ const esc = s => foundry.utils.escapeHTML(String(s ?? ''));
 const json = o => JSON.stringify(o).replace(/'/g, '&#39;');
 
 export class SR3EOrthoAsist {
+  /** The RAS override's TN change for this actor and kind of test (Matrix p.19); 0 outside an Orthodox VR run. */
+  static ras(actor, kind = 'physical') {
+    let ruleset = 'defragged';
+    try { ruleset = game.settings.get('The2ndChumming3e', 'matrixRuleset'); } catch { /* not registered yet */ }
+    return OrthodoxAsist.ras({ ruleset, mode: actor?.system?.matrixUserMode, noRas: actor?.system?.orthodoxDeck?.noRas === true, kind });
+  }
+
   /** The button a black IC card carries. */
   static jackOutButton(deckerActorId, icRating, deckerName) {
     return `<div class="sr-soak-action"><button class="sr-ortho-jackout-btn" data-payload='${json({ deckerActorId, icRating })}'>⏏ ${esc(deckerName)}: Jack out (Willpower Test)</button></div>`;
@@ -22,7 +29,7 @@ export class SR3EOrthoAsist {
     const will = decker.system.attributes?.willpower?.value ?? 0;
     const down = (decker.system.orthodoxMatrixCM?.value ?? 0) >= 10;
     const iccm = OrthodoxAsist.flagsOf(decker).iccm;
-    const own = A.woundTN(decker) + A.standingTN(decker);
+    const own = A.woundTN(decker) + A.standingTN(decker) + SR3EOrthoAsist.ras(decker, 'mental').mod;
     const poolMax = HackingPool.cap(decker.system.derived?.availableHackingPool ?? 0, will);
     const figure = el => OrthodoxAsist.jackOutTN({ rating: parseInt(el.querySelector('#oj-rating').value) || 0,
       iconDown: el.querySelector('#oj-down').checked, iccm: el.querySelector('#oj-iccm').checked, extra: own }).tn;
@@ -36,7 +43,7 @@ export class SR3EOrthoAsist {
         <label><input type="checkbox" id="oj-iccm"${iccm ? ' checked' : ''}> ICCM biofeedback filter: −2 (Matrix p.21)</label>
         <label>Willpower dice: <input type="number" id="oj-dice" value="${will}" min="0" max="30" style="width:52px"></label>
         <label>Hacking Pool (0–${poolMax}): <input type="number" id="oj-hp" value="0" min="0" max="${poolMax}" style="width:52px"></label>
-        <label>Target Number${own ? ` (includes +${own} wounds and standing modifiers)` : ''}: <input type="number" id="oj-tn" value="2" min="2" max="40" style="width:52px"></label>
+        <label>Target Number${own ? ` (includes +${own} wounds, standing and interface modifiers)` : ''}: <input type="number" id="oj-tn" value="2" min="2" max="40" style="width:52px"></label>
       </div>`,
       render: (_event, dialog) => {
         const el = dialog.element;
