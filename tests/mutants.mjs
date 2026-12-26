@@ -11083,7 +11083,7 @@ MUTANTS.push(
   },
   {
     id: 'ef434-perception-offers-unsummed', suite: EF434,
-    source: { file: 'scripts/SR3EPerception.js', to: ' + EdgesFlaws.senseTotal(offers) });', from: ' + 0 });' },
+    source: { file: 'scripts/SR3EPerception.js', to: ' + EdgesFlaws.senseTotal(offers) + ', from: ' + 0 + ' },
     was: 'the Perception Test showed Blind and Deaf but did not add them to the target number',
   },
   {
@@ -12496,7 +12496,7 @@ MUTANTS.push(
   {
     id: 'surprise-reaches-the-sidebar-goon', suite: 'surprise', module: '../scripts/data/surprise.mjs', klass: 'Surprise', method: 'combatantFor',
     was: 'An unlinked token shares its sidebar actor\'s id: matched by id, one goon\'s surprise reached another (TODO 260)',
-    impl: (rows, q) => rows.find(r => r.actorId === q.actorId)?.cid ?? null,
+    impl: (rows, q) => rows.find(r => r.actorId === q.id)?.cid ?? null,
   },
   {
     id: 'surprise-turn-end-forgotten', suite: 'surprise',

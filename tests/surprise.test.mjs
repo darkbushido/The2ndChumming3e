@@ -74,7 +74,7 @@ export async function run(t) {
   /* ── Which combatant an actor is (unlinked tokens, TODO 260) ─────────────────────────────────── */
   const rows = [{ cid: 'c1', actorId: 'goon', tokenId: 't1', linked: false }, { cid: 'c2', actorId: 'goon', tokenId: 't2', linked: false }, { cid: 'c3', actorId: 'pc', tokenId: 't3', linked: true }];
   t.eq('an unlinked token is matched by its token; the sidebar actor takes neither; a linked PC by its id',
-    [Surprise.combatantFor(rows, { actorId: 'goon', tokenId: 't2', isToken: true }), Surprise.combatantFor(rows, { actorId: 'goon' }), Surprise.combatantFor(rows, { actorId: 'pc' })], ['c2', null, 'c3']);
+    [Surprise.combatantFor(rows, { id: 'goon', tokenId: 't2', isToken: true }), Surprise.combatantFor(rows, { id: 'goon' }), Surprise.combatantFor(rows, { id: 'pc' })], ['c2', null, 'c3']);
 
   /* ── What is said ─────────────────────────────────────────────────────────────────────────────── */
   t.ok('the warnings cite the book and the page', [Surprise.actionText('Goon', 'Tess', { complete: false }), Surprise.actionText('Goon', 'Tess', { complete: true }),

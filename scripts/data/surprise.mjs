@@ -118,9 +118,9 @@ export const Surprise = {
    * The combatant an actor is. An unlinked token's actor shares its sidebar actor's id (TODO 260), so it is matched by token;
    * a sidebar or linked actor never takes an unlinked token's row. `rows` are `{ cid, actorId, tokenId, linked }`.
    */
-  combatantFor(rows, { actorId, tokenId = null, isToken = false } = {}) {
+  combatantFor(rows, { id, tokenId = null, isToken = false } = {}) {
     if (isToken) return rows.find(r => r.tokenId && r.tokenId === tokenId)?.cid ?? null;
-    return rows.find(r => r.actorId === actorId && r.linked !== false)?.cid ?? null;
+    return rows.find(r => r.actorId === id && r.linked !== false)?.cid ?? null;
   },
 
   /** The attacker's warning. */

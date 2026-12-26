@@ -71,6 +71,7 @@ export async function run(t) {
   t.is('Gremlin: (10 − 2 + camo 4) ÷ 3 net = 4 Combat Turns', IC.locationTurns({ jackpointTrace: -2, camo: 4, net: 3 }), 4);
   t.eq('the utility is found as Camo (Matrix p.70), and as the older "Carom"; camouflage gear is not it',
     ['Camo', 'camo 4', 'Carom', 'Camouflage'].map(n => IC.CAMO.test(n)), [true, true, true, false]);
+  t.ok('…as the file says it', read('scripts/data/orthodox-ic.mjs').includes('CAMO: /^\\s*ca(mo|rom)\\b/i'));
   t.ok('…and the trace dialog looks it up that way', read('scripts/SR3EOrthoIC.js').includes('camo: utilityRating(a.items, IC.CAMO)'));
   t.is('the turns round down, at least 1', [IC.locationTurns({ jackpointTrace: 0, camo: 0, net: 4 }), IC.locationTurns({ jackpointTrace: -9, camo: 0, net: 5 })].join(), '2,1');
   t.is('no net success: no location cycle', IC.locationTurns({ net: 0 }), null);

@@ -23,7 +23,7 @@ export class SR3ESurprise {
   static cidOf(combat, actor) {
     if (!combat || !actor) return null;
     const rows = SR3ESurprise.combatants(combat).map(c => ({ cid: c.id, actorId: c.actorId, tokenId: c.tokenId, linked: c.token?.actorLink }));
-    return Surprise.combatantFor(rows, { actorId: actor.id, tokenId: actor.token?.id ?? null, isToken: !!actor.isToken });
+    return Surprise.combatantFor(rows, { id: actor.id, tokenId: actor.token?.id ?? null, isToken: !!actor.isToken });
   }
 
   static record(combat) {
