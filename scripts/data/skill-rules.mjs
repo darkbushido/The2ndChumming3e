@@ -77,6 +77,18 @@ export function parseSpecialisations(text, base) {
 
 export class SkillRules {
   /**
+   * The bonus dice a matching specialisation adds · SR3 p.82. `specialisations` [{name, level}] is the
+   * store (level = bonus over the base); the old single string `specialisation` is worth its chargen gap.
+   * `re` matches the specialisation's name. 0 when the skill has no such specialisation.
+   */
+  static specBonus(system, re) {
+    const list = Array.isArray(system?.specialisations) ? system.specialisations : [];
+    const hit = list.filter(sp => re.test(String(sp?.name ?? '').trim()));
+    if (hit.length) return Math.max(...hit.map(sp => Math.max(0, Number(sp?.level) || 0)));
+    return re.test(String(system?.specialisation ?? '').trim()) ? CHARGEN_SPEC_GAP : 0;
+  }
+
+  /**
    * Specialisations after the BASE skill's rating changes · *SR3 p.245*, `rules/karma.md#44`
    *
    * > "Specializations do not automatically increase when the base skill increases.

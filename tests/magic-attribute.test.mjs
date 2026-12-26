@@ -38,7 +38,7 @@ export async function run(t) {
 
   /* ── Every flow uses them ──────────────────────────────────────────────────────── */
   const actor = read('scripts/documents/SR3EActor.js');
-  const method = name => { const i = actor.indexOf(name); return i < 0 ? '' : actor.slice(i, i + 6000); };
+  const method = name => { const i = actor.indexOf(name); return i < 0 ? '' : actor.slice(i, i + 7000); };
   t.ok('dispelling decides Physical Drain off the Magic Attribute — and not the astral clause, which is for casting',
     /drainIsPhysical = SR3EActor\.drainIsPhysical\(force, this\.system\.attributes, \{ focusMagic: game\.sr3e\.SR3EFoci\.powerMagic\(this\) \}\);/.test(method('async rollDispel()')));
 

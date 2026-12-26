@@ -23,6 +23,7 @@ import { AreaEffect } from '../data/area-effect.mjs';
 import { MeleeProne } from '../data/melee-prone.mjs';
 import { OpenSteps, STEP_BUTTONS } from '../data/open-steps.mjs';
 import { SpellDefense } from '../data/spell-defense.mjs';
+import { SpellPoolCap } from '../data/spell-pool-cap.mjs';
 import { VehicleSpell } from '../data/vehicle-spell.mjs';
 import { Centering, Shielding, Reflecting } from '../data/metamagic.mjs';
 import { WillingTarget } from '../data/willing-target.mjs';
@@ -66,6 +67,8 @@ import { ShockStun, STUN_TN, STUN_STATUS, STUN_PAGE } from '../data/shock-stun.m
 import { ActorRef, actorFrom, actorRef, holders, tokenRows } from '../data/actor-ref.mjs';
 import { MagicLoss } from '../data/magic-loss.mjs';
 import { AstralObject } from '../data/astral-object.mjs';
+import { AstralCombat } from '../data/astral-combat.mjs';
+import { SkillRules } from '../data/skill-rules.mjs';
 import { NpcCorner } from '../data/npc-corner.mjs';
 import { DumpShock } from '../data/dump-shock.mjs';
 import { SR3EWallBarrier } from '../SR3EWallBarrier.js';
@@ -11142,6 +11145,10 @@ _prepareCharacter(sys, attr) {
       efDice += w - baseResist;
       efNotes.push(`${efs.willpowerResist > 0 ? 'Spike Resistance' : 'Sensitive Neural Structure'} ${w - baseResist > 0 ? '+' : ''}${w - baseResist} Willpower (SRComp ${efs.willpowerResist > 0 ? 'p.25' : 'p.24'})`);
     }
+    // Shielding dice work "against all spells, including elemental manipulation spells" (MitS p.79), and an elemental
+    // spell's Spell Resistance Test is this Damage Resistance Test (SR3 p.183).
+    const shieldDice = payload.elemental === true && this.type !== 'vehicle' ? SR3EActor.shieldingOn(actorRef(this)).dice : 0;
+    if (shieldDice) { efDice += shieldDice; efNotes.push(`Shielding +${shieldDice} dice (MitS p.79)`); }
     const body     = baseResist + efDice;
 
     // Body dice are free; Combat Pool dice are not, so they are separate fields — one merged
@@ -12417,9 +12424,9 @@ _prepareCharacter(sys, attr) {
   static async promptSpellDefenseFor(actor, opts = {}) {
     const sorcery      = actor.items.find(i => i.type === 'skill' && /sorcery/i.test(i.name));
     const sorRating    = sorcery?.system?.rating ?? 0;
-    const hasSDSpec    = /spell.?defense/i.test(sorcery?.system?.specialisation ?? '');
-    const sorEffective = hasSDSpec ? sorRating + 2 : sorRating;
-    const specNote     = hasSDSpec ? ` (${sorRating}+2 spec)` : '';
+    const sdSpec       = SkillRules.specBonus(sorcery?.system, /spell.?defense/i);
+    const sorEffective = sorRating + sdSpec;
+    const specNote     = sdSpec ? ` (${sorRating}+${sdSpec} spec)` : '';
     const spellAvail   = actor.system.derived?.availableSpellPool ?? 0;
 
     /* Who is protected · SR3 p.183 (TODO 370). Scene tokens, else everyone; yourself ticked on a fresh
@@ -12502,6 +12509,7 @@ _prepareCharacter(sys, attr) {
           </label>
         </div>
         ${declared ? '<p style="margin:6px 0 0;font-size:11px;color:var(--sr-muted)">Dice are already declared this turn — only the subjects change.</p>' : ''}
+        <p style="margin:6px 0 0;font-size:11px;color:var(--sr-muted)">No more Spell Pool dice than Sorcery dice allocated (SR3 p.180).</p>
         <p style="margin:12px 0 4px;font-size:12px">Protecting (same plane, within ${SpellDefense.range(SR3EActor.skillMagic(actor.system.attributes))} m — p.183):
           <span id="sd-count" style="color:var(--sr-muted)"></span></p>
         <div class="sr-target-list" style="max-height:180px;overflow:auto">${subjectRows}</div>
@@ -12514,12 +12522,15 @@ _prepareCharacter(sys, attr) {
           callback: (_e, _b, dialog) => {
             const el = dialog.element;
             sor = Math.min(Math.max(0, parseInt(el.querySelector('#sd-sor')?.value) || 0), sorEffective);
-            spl = Math.min(Math.max(0, parseInt(el.querySelector('#sd-spl')?.value) || 0), spellAvail);
+            const splWant = Math.min(Math.max(0, parseInt(el.querySelector('#sd-spl')?.value) || 0), spellAvail);
+            spl = SpellPoolCap.sorceryTest(splWant, sor);                       // SR3 p.180
+            if (spl < splWant) ui.notifications.warn(`${actor.name}: ${spl} Spell Pool dice, no more than the ${sor} Sorcery dice allocated (SR3 p.180).`);
             subjects = [...el.querySelectorAll('.sd-subject:checked')].map(c => c.value);
             const n = id => Math.max(0, parseInt(el.querySelector(id)?.value) || 0);
             if (knowsShield) shield = { sor: n('#sh-sor'), spl: Math.min(n('#sh-spl'), spellAvail),
               subjects: [...el.querySelectorAll('.sh-subject:checked')].map(c => c.value) };
-            if (knowsReflect) reflect = { sor: n('#rf-sor'), spl: Math.min(n('#rf-spl'), spellAvail) };
+            // "the same limitations as spell defense" (MitS p.78)
+            if (knowsReflect) reflect = { sor: n('#rf-sor'), spl: SpellPoolCap.sorceryTest(Math.min(n('#rf-spl'), spellAvail), n('#rf-sor')) };
           }
         },
         { label: 'None', action: 'none' },
@@ -13709,8 +13720,8 @@ _prepareCharacter(sys, attr) {
     // Find Sorcery skill and check Dispelling specialisation
     const sorcerySkill  = this.items.find(i => i.type === 'skill' && /sorcery/i.test(i.name));
     const sorceryRating = sorcerySkill?.system?.rating ?? 0;
-    const sorcerySpec   = sorcerySkill?.system?.specialisation ?? '';
-    const hasDispelSpec = /dispel/i.test(sorcerySpec);
+    const specBonus     = SkillRules.specBonus(sorcerySkill?.system, /dispel/i);
+    const hasDispelSpec = specBonus > 0;
 
     // Dialog: gather spell info
     let force = null, originalSuccesses = null, drainCode = '', dispelCategory = '', cancelled = true;
@@ -13721,7 +13732,7 @@ _prepareCharacter(sys, attr) {
         <div style="font-size:12px;margin-bottom:8px">
           Sorcery dice:
           <strong>${hasDispelSpec
-            ? `${sorceryRating} <span style="color:var(--sr-accent)">(${sorceryRating + 2})</span> — Dispelling spec`
+            ? `${sorceryRating} <span style="color:var(--sr-accent)">(${sorceryRating + specBonus})</span> — Dispelling spec`
             : (sorceryRating || '(none)')
           }</strong>
         </div>
@@ -13755,23 +13766,24 @@ _prepareCharacter(sys, attr) {
     });
     if (cancelled || force === null) return null;
 
-    const specBonus   = hasDispelSpec ? 2 : 0;
     const sorceryDice = Math.max(0, sorceryRating + specBonus);
 
     const spBase    = SR3EActor.spellPoolFor(this.system.attributes ?? {}) ?? 0;   // F5
     const spTotal   = spBase + (this.system.spellPoolMod ?? 0);
     const spSpent   = this.system.spellPoolSpent ?? 0;
     const availSpell = Math.max(0, spTotal - spSpent);
+    const maxSpell   = SpellPoolCap.sorceryTest(availSpell, sorceryDice);   // SR3 p.180
 
     let spellDice = 0;
-    if (availSpell > 0) {
+    if (maxSpell > 0) {
       spellDice = null;   // Esc and ✕ stop the dispel; Skip rolls it without the pool
       await foundry.applications.api.DialogV2.wait({
         window: { title: `${this.name} — Spell Pool (Dispel)` },
         content: `
           <p>Allocate Spell Pool dice to the dispel roll.</p>
-          <p style="font-size:11px;color:var(--sr-muted)">Available: <strong>${availSpell}</strong> dice (0 = none)</p>
-          <input type="number" id="dispel-spell-dice" min="0" max="${availSpell}" value="0" style="width:80px"/>
+          <p style="font-size:11px;color:var(--sr-muted)">Available: <strong>${maxSpell}</strong> dice (0 = none)</p>
+          <p style="font-size:11px;color:var(--sr-muted)">${SpellPoolCap.note(availSpell, sorceryDice)}</p>
+          <input type="number" id="dispel-spell-dice" min="0" max="${maxSpell}" value="0" style="width:80px"/>
         `,
         buttons: [
           {
@@ -13779,7 +13791,7 @@ _prepareCharacter(sys, attr) {
             action: 'confirm',
             default: true,
             callback: (_e, _b, dialog) => {
-              spellDice = Math.min(availSpell, Math.max(0, parseInt(dialog.element.querySelector('#dispel-spell-dice')?.value) || 0));
+              spellDice = Math.min(maxSpell, Math.max(0, parseInt(dialog.element.querySelector('#dispel-spell-dice')?.value) || 0));
             }
           },
           { label: 'Skip', action: 'skip', callback: () => { spellDice = 0; } },
@@ -13802,7 +13814,7 @@ _prepareCharacter(sys, attr) {
     const spellPoolForDrain = Math.max(0, spTotal - (this.system.spellPoolSpent ?? 0));
 
     const sorceryLabel = hasDispelSpec
-      ? `Sorcery ${sorceryRating} (${sorceryRating + 2}) — Dispelling`
+      ? `Sorcery ${sorceryRating} (${sorceryRating + specBonus}) — Dispelling`
       : `Sorcery ${sorceryRating}`;
     const label = `✦ ${this.name} — Dispel [F${force}] ${sorceryLabel}${dispelFocus.dice ? ` + ${dispelFocus.parts.join(', ')}` : ''}`;
 
@@ -13959,74 +13971,51 @@ _prepareCharacter(sys, attr) {
       );
       const spirits = game.sr3e.SR3ESpiritSummoning;
       const isSpirit = !!spirits?._spiritFlag(actor, 'isSpirit');
+      const astralMode = actor.system.astralMode ?? '';
       const dmg = SR3EActor.astralDamageCode({
-        astralMode: actor.system.astralMode ?? '',
+        astralMode,
         attributes: actor.system.attributes,
-        weaponFocus: weaponFocus ? SR3EItem.parseDamageCode(weaponFocus.system.damage ?? '', actor) : null,
+        weaponFocus: weaponFocus
+          ? SR3EItem.parseDamageCode(weaponFocus.system.damage ?? '', AstralCombat.focusReader(actor, astralMode))
+          : null,
         spiritForce: isSpirit ? spirits._spiritFlag(actor, 'force') : null,
       });
       const rawDamage = dmg.code;
 
-      // Armed: astral combat uses the same Armed Combat skill resolution as physical melee
-      // (matching the focus's weapon category) — Sorcery has nothing to do with it.
-      if (weaponFocus) {
-        const meleeInfo = SR3EItem._buildMeleePoolInfo(actor, weaponFocus);
-        return {
-          skillName: meleeInfo.skillName,
-          skillDice: meleeInfo.skillDice,
-          isDefault: meleeInfo.isDefault,
-          rawDamage,
-          astralPool: meleeInfo.isDefault ? 0 : astralPool,
-          poolKind,
-          initiatePool: meleeInfo.isDefault ? 0 : initiatePool,
-        };
-      }
-
-      // Unarmed: Unarmed Combat (incl. Martial Arts) OR Sorcery w/ Astral Combat specialisation
-      // substitutes for it — use whichever gives more dice. Only default if the actor has neither.
+      // Armed: the Armed Combat skill matching the focus's weapon category, resolved as in physical melee.
+      // Unarmed: Unarmed Combat or a Martial Art. Either way Sorcery may be used instead (p.174).
+      const weapon = weaponFocus ? SR3EItem._buildMeleePoolInfo(actor, weaponFocus) : null;
       const unarmedCandidates = actor.items.filter(i =>
         i.type === 'skill' && (i.name === 'Unarmed Combat' || /^MA:/i.test(i.name))
       );
       const bestUnarmed = unarmedCandidates.length
         ? unarmedCandidates.reduce((best, s) => (s.system.rating ?? 0) > (best.system.rating ?? 0) ? s : best)
         : null;
-      const unarmedDice = bestUnarmed ? (bestUnarmed.system.rating ?? 0) : null;
 
       const sorcery = actor.items.find(i => i.type === 'skill' && i.name.toLowerCase() === 'sorcery');
-      let sorceryDice = null;
-      let sorceryLabel = 'Sorcery';
+      let sorceryChoice = null;
       if (sorcery) {
         const rating  = (sorcery.system.rating ?? sorcery.system.skillRating ?? 1)
           + SR3EItem._skillBonusDice(actor, sorcery);
-        const hasSpec = (sorcery.system.specialisation ?? '').toLowerCase() === 'astral combat'
-          || (sorcery.system.specialisations ?? []).some(sp => (sp.name ?? '').toLowerCase() === 'astral combat');
-        sorceryDice  = hasSpec ? rating + 2 : rating;
-        sorceryLabel = hasSpec ? 'Sorcery (Astral Combat spec)' : 'Sorcery';
+        const specDice = SkillRules.specBonus(sorcery.system, /^astral combat$/i);
+        sorceryChoice = { name: specDice ? 'Sorcery (Astral Combat spec)' : 'Sorcery', dice: rating + specDice };
       }
 
-      if (unarmedDice != null || sorceryDice != null) {
-        const useSorcery = sorceryDice != null && (unarmedDice == null || sorceryDice > unarmedDice);
-        return {
-          skillName: useSorcery ? sorceryLabel : bestUnarmed.name,
-          skillDice: useSorcery ? sorceryDice : unarmedDice,
-          isDefault: false,
-          rawDamage,
-          astralPool,
-          poolKind,
-          initiatePool,
-        };
-      }
-
-      // No Unarmed Combat and no Sorcery — defaulting (resolved interactively below).
+      const choice = AstralCombat.skill({
+        spiritForce: isSpirit ? spirits._spiritFlag(actor, 'force') : null,
+        astralForm: astralMode === 'astral',
+        weapon,
+        unarmed: bestUnarmed ? { name: bestUnarmed.name, dice: bestUnarmed.system.rating ?? 0 } : null,
+        sorcery: sorceryChoice,
+        defaultDice: actor.system.attributes?.[AstralCombat.strengthAttr(astralMode)]?.base,
+      });
       return {
-        skillName:    'Unarmed Combat (defaulting)',
-        skillDice:    Math.max(1, actor.system.attributes?.strength?.base ?? 1),
-        isDefault:    true,
+        ...choice,
         defaultTnMod: 0,
         rawDamage,
-        astralPool:   0,
+        astralPool: choice.isDefault ? 0 : astralPool,
         poolKind,
-        initiatePool: 0,
+        initiatePool: choice.isDefault ? 0 : initiatePool,
       };
     };
 
@@ -14040,7 +14029,7 @@ _prepareCharacter(sys, attr) {
     const _applyAstralDefault = async (info, dActor, who) => {
       if (!info.isDefault) return true;
       const def = await SR3EItem.promptDefaultChoice(dActor, {
-        linkedAttr: 'strength',
+        linkedAttr: AstralCombat.strengthAttr(dActor.system.astralMode ?? ''),
         title:      `Defaulting — ${dActor.name} (${who})`,
         message:    `${dActor.name} has no <strong>Unarmed Combat</strong> or <strong>Sorcery</strong> skill — choose how to default:`,
       });
@@ -14251,60 +14240,52 @@ _prepareCharacter(sys, attr) {
   static async _postAstralResult(ctx, atkDice, defDice) {
     const atkSuccesses = atkDice.filter(d => d.success).length;
     const defSuccesses = defDice.filter(d => d.success).length;
-    const net          = Math.abs(atkSuccesses - defSuccesses);
+    // "Astral combat uses the same rules as Melee Combat" (p.174): a tie goes to the attacker (p.122),
+    // at base damage.
+    const { winnerIsAtk, net, tie } = SR3EActor.meleeOutcome(atkSuccesses, defSuccesses);
 
     const atk = actorFrom(ctx.attackerActorId);
     const def = actorFrom(ctx.defenderActorId);
 
-    let resultHtml;
+    const winner      = winnerIsAtk ? atk : def;
+    const loser       = winnerIsAtk ? def : atk;
+    const winnerName  = winner?.name ?? 'Winner';
+    const loserName   = loser?.name  ?? 'Loser';
 
-    if (atkSuccesses === defSuccesses) {
-      resultHtml = `
-        <div class="sr-melee-result sr-melee-tie">
-          🤝 Tie! ${atkSuccesses} vs ${defSuccesses} — no damage dealt.
-        </div>`;
-    } else {
-      const winnerIsAtk = atkSuccesses > defSuccesses;
-      const winner      = winnerIsAtk ? atk : def;
-      const loser       = winnerIsAtk ? def : atk;
-      const winnerName  = winner?.name ?? 'Winner';
-      const loserName   = loser?.name  ?? 'Loser';
+    const winnerCha    = winner?.system?.attributes?.charisma?.base ?? 1;
+    const isStun       = !(ctx.isPhysical ?? false);
+    const winnerRaw    = winnerIsAtk ? (ctx.atkRawDamage || `${winnerCha}M`) : (ctx.defRawDamage || `${winnerCha}M`);
+    const baseDamage   = SR3EItem.parseDamageCode(winnerRaw, winner) ?? { power: winnerCha, level: 'M', isStun: false };
+    // "Astral combat uses the same rules as Melee Combat" (SR3 p.174), so the p.122
+    // melee exception applies: past Deadly, leftover successes raise Power.
+    const staged       = SR3EItem.stageDamage(baseDamage, net, { meleeRules: true });
+    const finalIsStun  = isStun ?? staged.isStun;
+    const trackLabel   = finalIsStun ? 'Stun' : 'Physical';
 
-      const winnerCha    = winner?.system?.attributes?.charisma?.base ?? 1;
-      const isStun       = !(ctx.isPhysical ?? false);
-      const winnerRaw    = winnerIsAtk ? (ctx.atkRawDamage || `${winnerCha}M`) : (ctx.defRawDamage || `${winnerCha}M`);
-      const baseDamage   = SR3EItem.parseDamageCode(winnerRaw, winner) ?? { power: winnerCha, level: 'M', isStun: false };
-      // "Astral combat uses the same rules as Melee Combat" (SR3 p.174), so the p.122
-      // melee exception applies: past Deadly, leftover successes raise Power.
-      const staged       = SR3EItem.stageDamage(baseDamage, net, { meleeRules: true });
-      const finalIsStun  = isStun ?? staged.isStun;
-      const trackLabel   = finalIsStun ? 'Stun' : 'Physical';
+    const stagingHtml = `<div class="sr-staging-result">📊 ${winnerRaw} + ${net} net hit${net !== 1 ? 's' : ''} → <strong>${staged.power}${staged.level} ${trackLabel}</strong></div>`;
 
-      const stagingHtml = `<div class="sr-staging-result">📊 ${winnerRaw} + ${net} net hit${net !== 1 ? 's' : ''} → <strong>${staged.power}${staged.level} ${trackLabel}</strong></div>`;
+    const soakPayload = JSON.stringify({
+      actorId:         actorRef(loser),
+      attackerActorId: actorRef(winner),
+      winnerCha,
+      stagedPower:     staged.power,
+      stagedLevel:     staged.level,
+      isStun:          finalIsStun,
+    }).replace(/'/g, '&#39;');
 
-      const soakPayload = JSON.stringify({
-        actorId:         actorRef(loser),
-        attackerActorId: actorRef(winner),
-        winnerCha,
-        stagedPower:     staged.power,
-        stagedLevel:     staged.level,
-        isStun:          finalIsStun,
-      }).replace(/'/g, '&#39;');
-
-      const soakBtn = `
+    const soakBtn = `
         <div class="sr-soak-action">
           <button class="sr-astral-soak-btn" data-payload='${soakPayload}'>
             🛡 ${loserName}: Resist Damage (Astral)
           </button>
         </div>`;
 
-      resultHtml = `
+    const resultHtml = `
         <div class="sr-melee-result sr-melee-win">
-          ✦ ${winnerName} wins! ${atkSuccesses} vs ${defSuccesses} (net ${net})
+          ✦ ${tie ? `Tie — goes to the attacker, ${winnerName}` : `${winnerName} wins!`} ${atkSuccesses} vs ${defSuccesses} (net ${net})
         </div>
         ${stagingHtml}
         ${soakBtn}`;
-    }
 
     await ChatMessage.create({
       speaker: { alias: 'Astral Result' },
@@ -14388,10 +14369,11 @@ _prepareCharacter(sys, attr) {
    * > Unarmed Attack — (Charisma)M · Armed Attack — (Charisma) + Weapon Focus Damage ·
    * > Dual Being — (Strength)M or by type · Spirit, Focus or Barrier — (Force)M
    *
-   * An astral being (`astralMode === 'astral'`) uses Charisma, plus the active weapon focus's damage
-   * when armed. Any other fighter is a dual being (p.174) and deals (Strength)M with EFFECTIVE Strength —
+   * An astral being (`astralMode === 'astral'`) uses Charisma; armed, the focus's own damage code with
+   * Charisma standing in for Strength (p.191) - a (STR+3)M sword is (CHA+3)M, not CHA + STR + 3. Any other fighter is a dual being (p.174) and deals (Strength)M with EFFECTIVE Strength —
    * "or by type": armed, the weapon's own damage code as in physical melee. A spirit deals (Force)M.
-   * `weaponFocus` is the focus's parsed `{ power, level }` (STR-relative codes already resolved) or null.
+   * `weaponFocus` is the focus's parsed `{ power, level }` (STR-relative codes already resolved, against
+   * `AstralCombat.focusReader`) or null.
    * ⚠ The shipped bug gave every fighter (Charisma)M. Returns `{ code, basis, label }`; the card field
    * stays editable.
    */
@@ -14400,7 +14382,7 @@ _prepareCharacter(sys, attr) {
     if (force > 0) return { code: `${force}M`, basis: 'force', label: 'Force (spirit)' };
     if (astralMode === 'astral') {
       const cha = Math.max(1, attributes?.charisma?.base ?? 1);
-      if (weaponFocus) return { code: `${cha + weaponFocus.power}${weaponFocus.level}`, basis: 'charisma', label: 'Charisma + focus (astral being)' };
+      if (weaponFocus) return { code: `${weaponFocus.power}${weaponFocus.level}`, basis: 'charisma', label: 'Focus damage with Charisma (astral being)' };
       return { code: `${cha}M`, basis: 'charisma', label: 'Charisma (astral being)' };
     }
     if (weaponFocus) return { code: `${weaponFocus.power}${weaponFocus.level}`, basis: 'weapon', label: 'Weapon damage (dual being)' };

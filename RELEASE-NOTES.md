@@ -106,6 +106,14 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 - **Bioware past 6 points of Bio Index can be damaged** (M&M p.128): it doubles up on the slots instead of dropping off the end.
 - **Cosmetic bioware rolls 1 Stress Test die, not 2** (M&M p.126). A grade written the book's way ("Alphaware") also rolls its own dice.
 - **Long Haul's dose card gave the wrong extension** (M&M p.120): a second dose keeps the user awake 1D6 ÷ 2 more days, not 1D6 × 2.
+- **Shielding dice now help resist elemental spells too** (MitS p.79).
+- **Spell Defense, Shielding and Centering foci have their prices** (MitS p.169).
+- **Ritual sorcery**: all ones on the Sorcery Test now adds +2 to every Drain (SR3 p.182); the leader's Spell Pool on that test is capped at the Ritual Pool dice used, and a leader who used Spell Pool dice has none for Drain (MitS p.38); a spell with a "DL" Drain Code asks for its Damage Level.
+- **Spell Defense, Reflecting and Dispelling take no more Spell Pool dice than Sorcery dice** (SR3 p.180, MitS p.78), as casting already did.
+- **A Sorcery specialisation bought or added on the sheet now counts** for spellcasting, Spell Defense, Dispelling and ritual sorcery; only the old single-specialisation box was read.
+- **A tie in astral combat goes to the attacker** at base damage, as in melee (SR3 pp.122, 174), instead of doing nothing.
+- **Astral combat: a weapon focus wielder may roll Sorcery instead of the weapon skill** (SR3 p.174), and a spirit in astral form rolls its Force instead of being asked to default.
+- **An active weapon focus in astral combat uses Charisma instead of Strength** (SR3 p.191): the card added both. A projecting character who has to default now defaults on Charisma (p.173).
 - **Replacement cyber ears no longer count as replacement eyes**: an elf keeps low-light vision, and plain Invisibility still works on the wearer.
 - **A Personalized Smartlink Safety alone is no longer guessed as a smartlink** (M&M p.32).
 - **Improved Razors count as implant blades** (SR3 pp.121-122): matched pair, second weapon and the off-hand skill.

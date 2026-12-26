@@ -57,7 +57,9 @@ export async function run(t) {
   t.is('spell defense bonds at 3 × Force', GoodKarma.bondingCost('spelldefense', 4), 12);
   t.is('shielding bonds at 4 × Force', GoodKarma.bondingCost('shielding', 4), 16);
   t.is('centering bonds at 3 × Force', GoodKarma.bondingCost('centering', 4), 12);
-  t.ok('MitS prints no nuyen price for them', Foci.price('spelldefense', 3) === null);
+  t.is('MitS p.169: a spell defense focus is Force x 75,000', Foci.price('spelldefense', 3)?.nuyen, 225000);
+  t.is('…a shielding focus Force x 95,000', Foci.price('shielding', 2)?.nuyen, 190000);
+  t.is('…a centering focus Force x 75,000, 5/48 hrs', Foci.price('centering', 2)?.nuyen + ' ' + Foci.price('centering', 2)?.avail, '150000 5/48 hrs');
 
   /* ── Focus addiction · MitS p.45-46: Gus (Magic 6) ── */
   const gus = [live('S1', 'sustaining', 4), live('S2', 'sustaining', 4), live('Spirit', 'spirit', 2, 'water elemental')];

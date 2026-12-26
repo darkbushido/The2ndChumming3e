@@ -75,9 +75,13 @@ dual being in astral combat (**Body + Combat Pool**, SR3 p.174). TN is `astralSo
 **Astral attack side** · *SR3 p.174, p.176* — `SR3EActor.astralAttackPool`: only `'astral'` adds the **Astral Combat Pool**;
 every other mode (dual, physical, none) is a dual being and adds the **Combat Pool**; each corner carries its `poolKind`
 and the resolver charges that pool. `SR3EActor.astralDamageCode` is the Astral Damage Codes Table: a spirit **(Force)M**;
-an astral being **(Charisma)M**, armed **Charisma + the active weapon focus's damage**; any other dual being
-**(Strength)M** (effective Strength) or, armed, the weapon's own code. `rollAstralCombat`'s `_getAstralInfo` uses it
-for both corners; the card's damage field stays editable. ⚠ Never default a fighter to Charisma.
+an astral being **(Charisma)M**, armed **the focus's own code with Charisma for Strength** (SR3 p.191, `AstralCombat.focusReader`
+- a (STR+3)M sword is (CHA+3)M); any other dual being **(Strength)M** (effective Strength) or, armed, the weapon's own
+code. `rollAstralCombat`'s `_getAstralInfo` uses it for both corners; the card's damage field stays editable. ⚠ Never
+default a dual being to Charisma.
+**Astral skill and result** · *SR3 p.173-174* - `scripts/data/astral-combat.mjs`: armed (weapon focus) or Unarmed Combat,
+**or Sorcery in place of either**; a spirit in astral form rolls **Force**; a projector defaults on **Charisma** (it stands
+in for Strength). Melee rules apply to the result: **a tie goes to the attacker** at base damage (`meleeOutcome`).
 
 **Two astral pools — never confuse them.** The **Astral Combat Pool** (SR3 p.174, `derived.astralPool`, `astralPoolSpent`):
 ⌊(INT+CHA+WIL)/2⌋, every Awakened actor, spent in astral combat. The **Initiate Astral Pool** (MitS p.58,
@@ -384,6 +388,7 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   Whoever holds declared dice is listed by `holders` (`actor-ref.mjs`): an NPC with unlinked tokens on the scene counts as its tokens, never also as the sidebar actor.
   ⚠ **Shielding** and **reflecting** dice are declared in the Spell Defense dialog (`shieldingDice`/`shieldingSubjects`,
   `reflectingPool`), cleared with it; shielding +TN is capped **per initiate** then stacked (maintainer's ruling).
+  Shielding dice join the Resist Spell card **and** an elemental spell's Damage Resistance Test (`_soakSetup`, MitS p.79).
   A reflected spell (`spellContext.reflected`) owes no Drain and offers no Sustain. A quickened entry
   (`sustainedSpells[].quickened` = Karma) costs no TN; Karma Force to **twice Force total** (maintainer's ruling).
 - **Anchoring and anchor foci** (TODO 392, MitS pp.70-73, 45, 169; `scripts/data/anchoring.mjs` `Anchoring`, UI `scripts/SR3EAnchoring.js`, tests `tests/anchoring.test.mjs`).
@@ -440,7 +445,7 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   asked for at the roll with `SR3EFoci.promptDice`, never added unseen: **Spell Defense** (`handleSpellDefenseRoll`, not Reflecting) — category or power focus (never a specific spell focus);
   **Dispelling** (`rollDispel`, its dialog gained a *Spell category* menu) — a category focus only, **not** a power focus; **banishing** (`rollBanish`) — a spirit focus of that type or a power focus, as a
   Conjuring Test (`spiritTypeKey` flag, `SR3ESpiritSummoning.TYPES`). The spirit focus also serves the **controlling contest** (TODO 425, below). MitS foci are new kinds
-  `spelldefense` / `shielding` / `centering` (bond 3 / 4 / 3 × Force; MitS prints **no nuyen price**, `Foci.price` is null): a spell defense or shielding focus adds its Force **capped at the whole
+  `spelldefense` / `shielding` / `centering` (bond 3 / 4 / 3 × Force; priced by MitS p.169: 75,000¥ / 95,000¥ / 75,000¥ × Force): a spell defense or shielding focus adds its Force **capped at the whole
   Spell Pool** (`SR3EActor.spellPoolTotal`), a centering focus **capped at the Centering skill** and pre-fills the Centering dialog's focus box — the cap is `test.cap` in `Foci.eligible`.
   **Focus addiction** (optional, `Foci.addiction`): working foci Force > 2 × Magic → a Magic Test at half the total (round down), button on the Foci block (`SR3EFoci.addictionTest`); a failure
   offers the Magic Loss card (`MagicLoss` trigger `foci`) — never rolled for the player. Anchoring is built (TODO 392).
@@ -469,7 +474,7 @@ Rules `scripts/data/initiation.mjs` (`Initiation`) and `scripts/data/geasa.mjs` 
   through the ward soak path (`wardSoakContext.focus`). The result is a **button** (`sr3e-focus-strike-btn`, GM or bonder): Deadly destroys the enchantment (`focusDestroyed`, deactivates it), L/M/S
   each take 1 Force (`focusForceLoss`, `focusHurtAt`; `Foci.struck`), recovered in `refreshFoci` once a later Combat Turn begins (`Foci.toRecover`). Never written by the roll.
 - **Ritual sorcery** (`data/ritual-sorcery.mjs`, `SR3ERitual.js`, Magic tab 🕯): state rides in each card's button payload; every test is `rollThen`
-  (`ritualStep`); the leader's injury only; a focus adds its dice once; Drain per member through `_postDrainCard` with the pool share; withdrawing takes the
+  (`ritualStep`); the leader's injury only; a focus adds its dice once; the Sorcery Test's Spell Pool is capped at the Ritual Pool dice (SR3 p.182), a leader who used any has none for Drain (MitS p.38), all ones adds +2 to Drain, a Damage Level is asked for Combat and DL spells only; Drain per member through `_postDrainCard` with the pool share; withdrawing takes the
   member's Sorcery off the pool and an empty pool aborts. The spotter adds no dice; elemental manipulation cannot be a ritual. TNs: Sending 6/6/8/8 (+2 fast, −1 area),
   Linking 5/7/9/11 (−2 astrally active, + barrier Force, + concealing Essence).
   **TODO 420:** the Sorcery card's 🎯 button runs MitS p.38's Spell Resistance and Spell Effect — `RitualSorcery.resistContext` builds the cast's spell context and the leader's targets

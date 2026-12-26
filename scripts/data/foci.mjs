@@ -68,7 +68,10 @@ export const FOCUS_PRICES = {
   // Anchors: p.169 (Force × 3,000¥ expendable, × 30,000¥ reusable). A BONDED anchor costs more — Anchoring.bondedPrice.
   anchorexp:  { perForce: 3000,   avail: '4/48 hrs', index: 2 },
   anchorre:   { perForce: 30000,  avail: '5/48 hrs', index: 2 },
-  // MitS gives these foci a Karma bonding cost only — no nuyen price, so `price()` returns null for them.
+  // MitS p.169, the Magical Gear Table.
+  spelldefense: { perForce: 75000, avail: '5/48 hrs', index: 2 },
+  shielding:    { perForce: 95000, avail: '6/72 hrs', index: 2 },
+  centering:    { perForce: 75000, avail: '5/48 hrs', index: 2 },
 };
 
 const SUBTYPES_OF_MANIPULATION = ['control', 'elemental', 'telekinetic', 'transformation'];

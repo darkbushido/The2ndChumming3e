@@ -12875,4 +12875,81 @@ MUTANTS.push(
     needsOriginal: 'levelsOfOriginal',
     impl(item, table) { return /^\+/.test(item?.name ?? '') ? null : this.levelsOfOriginal(item, table); },
   },
+  {
+    id: 'magic-astral-tie-no-damage', suite: 'rules-check-magic',
+    source: { file: 'scripts/documents/SR3EActor.js', to: '= SR3EActor.meleeOutcome(atkSuccesses, defSuccesses);\n\n    const atk', from: '= { winnerIsAtk: atkSuccesses > defSuccesses, net: Math.abs(atkSuccesses - defSuccesses), tie: false };\n\n    const atk' },
+    was: 'an astral tie did no damage: it goes to the attacker (SR3 p.174, p.122)',
+  },
+  {
+    id: 'magic-astral-focus-no-sorcery', suite: 'rules-check-magic', module: '../scripts/data/astral-combat.mjs', klass: 'AstralCombat',
+    method: 'skill', needsOriginal: 'skillOriginal',
+    was: 'a weapon focus wielder could not use Sorcery in place of the armed skill (SR3 p.174)',
+    impl(o = {}) { return this.skillOriginal(o.weapon ? { ...o, sorcery: null } : o); },
+  },
+  {
+    id: 'magic-astral-spirit-defaults', suite: 'rules-check-magic', module: '../scripts/data/astral-combat.mjs', klass: 'AstralCombat',
+    method: 'skill', needsOriginal: 'skillOriginal',
+    was: 'a spirit in astral form was asked to default instead of rolling Force (SR3 p.174)',
+    impl(o = {}) { return this.skillOriginal({ ...o, spiritForce: null }); },
+  },
+  {
+    id: 'magic-astral-default-strength', suite: 'rules-check-magic', module: '../scripts/data/astral-combat.mjs', klass: 'AstralCombat',
+    method: 'strengthAttr', was: 'a projecting character defaulted on Strength, not Charisma (SR3 p.173)',
+    impl() { return 'strength'; },
+  },
+  {
+    id: 'magic-astral-focus-str-and-cha', suite: 'rules-check-magic', module: '../scripts/data/astral-combat.mjs', klass: 'AstralCombat',
+    method: 'focusReader', was: 'an astral weapon focus added Charisma AND Strength (SR3 p.191: Charisma instead)',
+    impl(actor) { return actor; },
+  },
+  {
+    id: 'magic-spelldefense-pool-uncapped', suite: 'rules-check-magic',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'spl = SpellPoolCap.sorceryTest(splWant, sor);', from: 'spl = splWant;' },
+    was: 'Spell Defense took any number of Spell Pool dice (SR3 p.180: no more than the Sorcery dice)',
+  },
+  {
+    id: 'magic-reflect-pool-uncapped', suite: 'rules-check-magic',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "spl: SpellPoolCap.sorceryTest(Math.min(n('#rf-spl'), spellAvail), n('#rf-sor'))", from: "spl: Math.min(n('#rf-spl'), spellAvail)" },
+    was: 'Reflecting took any number of Spell Pool dice (MitS p.78)',
+  },
+  {
+    id: 'magic-dispel-pool-uncapped', suite: 'rules-check-magic',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'const maxSpell   = SpellPoolCap.sorceryTest(availSpell, sorceryDice);', from: 'const maxSpell   = availSpell;' },
+    was: 'Dispelling took the whole Spell Pool (SR3 p.180)',
+  },
+  {
+    id: 'magic-sorcery-spec-string-only', suite: 'rules-check-magic', module: '../scripts/data/skill-rules.mjs', klass: 'SkillRules',
+    method: 'specBonus', was: 'a specialisation in the list added no dice: only the old single string was read',
+    impl(system, re) { return re.test(String(system?.specialisation ?? '').trim()) ? 2 : 0; },
+  },
+  {
+    id: 'magic-ritual-spell-uncapped', suite: 'rules-check-magic', module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery',
+    method: 'sorcerySpell', was: "the ritual Sorcery Test took any number of Spell Pool dice (SR3 p.182)",
+    impl(step, want) { return want; },
+  },
+  {
+    id: 'magic-ritual-leader-drain-pool', suite: 'rules-check-magic', module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery',
+    method: 'drainSpellPool', was: "the ritual leader used the Spell Pool on Drain after using it in the ritual (MitS p.38)",
+    impl(ref, ctx, left) { return left; },
+  },
+  {
+    id: 'magic-ritual-dl-drain-silent-m', suite: 'rules-check-magic', module: '../scripts/data/ritual-sorcery.mjs', klass: 'RitualSorcery',
+    method: 'takesDrainLevel', was: "a DL spell in ritual took Drain Level M without asking (SR3 pp.193-194)",
+    impl(drain, category) { return /combat/i.test(category ?? ''); },
+  },
+  {
+    id: 'magic-ritual-glitch-lost', suite: 'rules-check-magic',
+    source: { file: 'scripts/SR3ERitual.js', to: "castGlitch: !!ctx.glitch,", from: "castGlitch: false," },
+    was: "all ones on the ritual Sorcery Test did not make Drain +2 (SR3 p.182)",
+  },
+  {
+    id: 'magic-shielding-skips-elemental', suite: 'rules-check-magic', module: '../scripts/documents/SR3EActor.js', klass: 'SR3EActor', method: 'shieldingOn',
+    was: 'shielding dice were not added against elemental spells (MitS p.79)',
+    impl() { return { dice: 0, tn: 0 }; },
+  },
+  {
+    id: 'magic-metamagic-foci-unpriced', suite: 'foci-defense', module: '../scripts/data/foci.mjs', klass: 'Foci', method: 'price',
+    needsOriginal: 'priceOriginal', was: 'spell defense, shielding and centering foci had no price, though MitS p.169 prints one',
+    impl(kind, force, reach) { return ['spelldefense', 'shielding', 'centering'].includes(kind) ? null : this.priceOriginal(kind, force, reach); },
+  },
 );

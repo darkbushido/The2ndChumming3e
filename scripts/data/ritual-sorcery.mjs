@@ -7,6 +7,8 @@
  *
  * Pure: plain data in, plain data out.
  */
+import { SpellPoolCap } from './spell-pool-cap.mjs';
+import { PermanentSpell } from './permanent-spell.mjs';
 import { Conjuring } from './conjuring-extras.mjs';
 import { SpellResult } from './spell-result.mjs';
 import { Centering } from './metamagic.mjs';
@@ -47,10 +49,10 @@ export const RitualSorcery = {
   overSize: members => (members ?? []).length > RitualSorcery.maxTeam(members),
 
   /**
-   * One member's dice: Sorcery, or the Ritual Sorcery specialisation (p.34 — a specialisation, +2 as dispelling
-   * counts it elsewhere in this system). The spotter adds none (p.37).
+   * One member's dice: Sorcery, plus the Ritual Sorcery specialisation's bonus (p.34). `spec` is that bonus
+   * in dice; `true` is the chargen gap of 2. The spotter adds none (p.37).
    */
-  memberDice: m => (m?.spotter ? 0 : nat(m?.sorcery) + (m?.spec ? 2 : 0)),
+  memberDice: m => (m?.spotter ? 0 : nat(m?.sorcery) + (m?.spec === true ? 2 : nat(m?.spec))),
 
   /** The Ritual Pool: the members' dice combined at the start; it does not refresh (p.36). */
   pool: members => (members ?? []).reduce((s, m) => s + RitualSorcery.memberDice(m), 0),
@@ -141,6 +143,15 @@ export const RitualSorcery = {
    * Spell Resistance Test, if required"). Elemental manipulation cannot be a ritual, so none of the dodge paths apply.
    * `level` is the Damage Level for a Combat spell; Power = Force. A non-damaging spell states its result, never damage.
    */
+  /** Spell Pool dice a ritual Sorcery Test may take · SR3 p.182: no more than the Sorcery (Ritual Pool) dice allocated. */
+  sorcerySpell: (step, spellWanted, poolDice) => (step === 'sorcery' ? SpellPoolCap.sorceryTest(spellWanted, poolDice) : nat(spellWanted)),
+
+  /** Is the leader barred from the Spell Pool on Drain? · MitS p.38: "except the leader, if she used hers during the ritual". */
+  drainSpellPool: (memberRef, ctx, left) => (memberRef === ctx?.leader && ctx?.leaderSpellUsed ? 0 : nat(left)),
+
+  /** Does the leader name a Damage Level for this spell? A Combat spell, or a "DL" Drain Code (SR3 pp.193-194). */
+  takesDrainLevel: (drain, category) => /^\s*combat\s*$/i.test(String(category ?? '')) || !!PermanentSpell.drainLevelSource(drain, category),
+
   resistContext({ leaderRef, targetRefs = [], willingRefs = [], team = [], spell = {}, force = 1, level = 'M', isStun = false } = {}) {
     const f = Math.max(1, nat(force)), lvl = ['L', 'M', 'S', 'D'].includes(level) ? level : 'M';
     const category = spell.category ?? '';

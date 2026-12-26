@@ -6,6 +6,7 @@
  * kept and a reload loses nothing. Every roll is `rollThen`, so explosions are 💥 clicks and the next card waits.
  * ⚠ Offer, never apply: a test posts a card; Drain is a button per member; withdrawing and losing dice are buttons.
  */
+import { SkillRules } from './data/skill-rules.mjs';
 import { RitualSorcery as R, SENDING_LABELS, LINK_LABELS } from './data/ritual-sorcery.mjs';
 import { actorRef, actorFrom } from './data/actor-ref.mjs';
 
@@ -18,7 +19,7 @@ export const SR3ERitual = {
   /** An actor's Sorcery rating and whether Ritual Sorcery is a specialisation of it. */
   sorceryOf(actor) {
     const sk = actor.items.find(i => i.type === 'skill' && /^sorcery$/i.test(i.name));
-    const spec = (sk?.system?.specialisations ?? []).some(s => /ritual/i.test(s.name ?? ''));
+    const spec = SkillRules.specBonus(sk?.system, /ritual/i);
     return { rating: game.sr3e.SR3EActor.sorceryRating(actor), spec };
   },
 
@@ -68,7 +69,7 @@ export const SR3ERitual = {
         <label>Spell <select id="rs-spell">${opts}</select></label>
         <label>Force <input type="number" id="rs-force" min="1" style="width:60px"/></label>
         <label id="rs-level-row">Damage Level <select id="rs-level">${['L', 'M', 'S', 'D'].map(l => `<option value="${l}" ${l === 'M' ? 'selected' : ''}>${l}</option>`).join('')}</select>
-          <span style="color:var(--sr-muted)"> a Combat spell's, for its damage and its Drain</span></label>
+          <span style="color:var(--sr-muted)"> a Combat spell's, for its damage and its Drain; a "DL" Drain Code's (the patient's wound level)</span></label>
         <div style="font-weight:600">Team (the leader is in it)</div>${rows || '<em>No other Sorcery-capable actors.</em>'}
         <div style="font-weight:600;margin-top:4px">Target</div>
         <label>It is <select id="rs-target">${Object.entries(SENDING_LABELS).map(([k, v]) => `<option value="${k}" ${k === 'person' ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
@@ -94,7 +95,7 @@ export const SR3ERitual = {
           const place = SR3ERitual.placeOf(leader);
           const seen = $('#rs-seen').checked;
           $('#rs-link').style.display = seen ? 'none' : 'flex';
-          $('#rs-level-row').style.display = /^\s*combat\s*$/i.test(sp?.system.category ?? '') ? '' : 'none';
+          $('#rs-level-row').style.display = R.takesDrainLevel(sp?.system.drain, sp?.system.category) ? '' : 'none';
           const warn = R.warnings({ spell: { name: sp?.name, category: sp?.system.category }, force, members: team.members, place,
             sameTradition: new Set(team.members.map(m => m.tradition).filter(Boolean)).size <= 1, totem: leader.system.magicTotem ?? '' });
           const mats = R.materials(sp?.system.category, force);
@@ -127,7 +128,8 @@ export const SR3ERitual = {
     // One elemental may aid the whole ritual; its dice join the Ritual Pool (MitS p.36, SR3 p.187) — TODO 420.
     const aid = await game.sr3e.SR3EConjuring.promptRitualAid(members.map(m => actorFrom(m.ref)).filter(Boolean), go.sp.system.category);
     const ctx = {
-      leader: actorRef(leader), spell: { id: go.sp.id, name: go.sp.name, category: go.sp.system.category ?? '', drain: go.sp.system.drain ?? '', force: go.force, level: go.level },
+      leader: actorRef(leader), spell: { id: go.sp.id, name: go.sp.name, category: go.sp.system.category ?? '', drain: go.sp.system.drain ?? '', force: go.force,
+        level: R.takesDrainLevel(go.sp.system.drain, go.sp.system.category) ? go.level : null },
       aid: aid.dice ? aid.parts.join(', ') : '',
       team: members, pool: R.pool(members) + aid.dice, linkNeeded: !go.seen, linkTN: go.linkTN, sendTN: go.sendTN, tn: go.tn,
       done: [], focusUsed: false,
@@ -202,7 +204,9 @@ export const SR3ERitual = {
       ],
     });
     if (!alloc) return false;   // cancelled: the button works again (sr3e.js)
-    const spell = alloc.spell > 0 ? await leader.spendSpellPool(alloc.spell) : 0;
+    const wantSpell = R.sorcerySpell(pl.step, alloc.spell, alloc.pool);
+    if (wantSpell < alloc.spell) ui.notifications.warn(`${leader.name}: ${wantSpell} Spell Pool dice, no more than the ${alloc.pool} Ritual Pool dice allocated (SR3 p.182).`);
+    const spell = wantSpell > 0 ? await leader.spendSpellPool(wantSpell) : 0;
     let focus = { dice: 0, parts: [] };
     if (pl.step === 'sorcery' && !ctx.focusUsed) {
       focus = await game.sr3e.SR3EFoci.promptDice(leader, { test: { kind: 'sorcery', spell: { name: ctx.spell.name, category: ctx.spell.category } } });
@@ -210,7 +214,7 @@ export const SR3ERitual = {
     const adj = R.adjust(tn + wound, alloc.pool + spell + focus.dice, alloc);
     const dice = adj.dice, finalTN = adj.tn;
     if (dice < 1) { ui.notifications.warn('No dice to roll.'); return false; }
-    const next = { ...ctx, pool: ctx.pool - alloc.pool, focusUsed: ctx.focusUsed || focus.dice > 0 };
+    const next = { ...ctx, pool: ctx.pool - alloc.pool, focusUsed: ctx.focusUsed || focus.dice > 0, leaderSpellUsed: ctx.leaderSpellUsed || spell > 0 };
     const label = `🕯 ${leader.name} — ${{ link: 'Linking', send: 'Sending', sorcery: 'Sorcery' }[pl.step]} Test (TN ${finalTN}, ${dice} dice${focus.dice ? `, ${focus.parts.join(', ')}` : ''}${alloc.tnMod || alloc.diceMod ? `, table modifier TN ${alloc.tnMod >= 0 ? '+' : ''}${alloc.tnMod} / dice ${alloc.diceMod >= 0 ? '+' : ''}${alloc.diceMod}` : ''})`;
     const roll = { dice, tn: finalTN, label, ctx: { ...next, rolling: pl.step, dice } };
     // Only the LEADER centers for successes (MitS p.36): the Centering Test comes first, its half is added to a Sorcery Test that rolls any success.
@@ -270,6 +274,7 @@ export const SR3ERitual = {
         <br>An area spell's base radius is the leader's Magic, <b>${R.radius(leaderMagic)} m</b>, widened or narrowed by dice from the pool; it reaches only what the leader or spotter can see (p.38). A Detection spell reaches the target; with the target gaining the benefit its range is Force × Magic = ${R.detectionRange(F, leaderMagic)} m (p.38).
         <br>Leftover Ritual Pool dice: <b>${clean.pool}</b> — they go to the members' Drain Tests, or to sustaining: each die holds a Sustained spell for ${leaderMagic} hour${leaderMagic === 1 ? '' : 's'} (p.38).`;
       clean.hits = s;
+      clean.glitch = allOnes;
       extra = (s > 0 && !allOnes ? `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'resist', ctx: clean, who: ctx.leader })}'>🎯 Spell Resistance and Effect (${s} success${s === 1 ? '' : 'es'})</button>` : '')
         + (clean.pool > 0 && R.holdable(leader.items.get(ctx.spell.id)?.system.duration) ? `<button type="button" class="sr-ritual-btn" data-payload='${json({ action: 'hold', ctx: clean, who: ctx.leader })}'>🔒 Hold the spell with leftover pool dice…</button>` : '')
         + SR3ERitual.drainButtons(clean);
@@ -455,7 +460,8 @@ export const SR3ERitual = {
     await actor._postDrainCard({
       drainStr: ctx.spell.drain, force, sorceryRating: SR3ERitual.sorceryOf(actor).rating, drainIsPhysical: physical,
       spellName: ctx.spell.name, spellCategory: ctx.spell.category,
-      drainLevel: ctx.spell.level ?? null, centeringDrain: Math.max(0, int(pl.centeringDrain)), bonusDice: Math.max(0, int(pl.share)), spellPoolForDrain: SR3ERitual.spellPoolLeft(actor), sustainTN: 0,
+      drainLevel: ctx.spell.level ?? null, centeringDrain: Math.max(0, int(pl.centeringDrain)), bonusDice: Math.max(0, int(pl.share)), spellPoolForDrain: R.drainSpellPool(pl.member, ctx, SR3ERitual.spellPoolLeft(actor)), sustainTN: 0,
+      castGlitch: !!ctx.glitch,   // all ones on the Sorcery Test: Drain +2 (SR3 p.182)
       drainNote: `Ritual drain: unused foci and the Ritual Pool share (${int(pl.share)} dice) may help; totem and Path modifiers apply (MitS p.38). ${pl.noSorcery ? 'Left the ritual — no Ritual Pool or own Sorcery dice (p.37).' : ''}`,
     });
   },

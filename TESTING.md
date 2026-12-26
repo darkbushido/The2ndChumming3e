@@ -5791,3 +5791,14 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] Sidebar → Chunky Salsa: post it, press *Resist*: the card shows the Power and Damage Level of that target, on Impact.
 - [ ] Stress on the cosmetic bioware rolls 1 die; the same item marked Cultured rolls 4.
 - [ ] Wound effects with *Electrical attack* ticked on the character without cyberware: the ordinary Wound Effect Table is used.
+
+## 260. ✦ Astral combat, Spell Defense and rituals by the book (SR3 pp.173-191, MitS pp.38, 78-79, 169; JS, **reload all clients**)
+*A projecting magician with a bonded, active (STR+3)M weapon focus, Charisma 6, Strength 4, Sorcery 6 and an Astral Combat specialization; a second magician; a spirit in astral form.*
+
+- [ ] The projector's armed attack is 9M (Charisma + 3). Perceiving instead of projecting, it is 7M (Strength + 3).
+- [ ] The card rolls the better of the weapon skill (with the focus's Force) and Sorcery with its specialization. A spirit in astral form rolls its Force and is not asked to default.
+- [ ] An equal number of successes: the attacker wins at base damage and the other side gets the resist button.
+- [ ] Spell Defense with 2 Sorcery and 5 Spell Pool dice: a warning, and 2 Spell Pool dice are used. Dispelling offers no more than the Sorcery dice.
+- [ ] A Spellcasting specialization bought with Karma adds its dice to a cast.
+- [ ] An elemental spell at a shielded target: the resist card has the shielding dice, named.
+- [ ] A Heal ritual asks for the wound level, and its Drain uses it. A leader who used Spell Pool dice has none for Drain; all ones on the Sorcery Test adds +2 to the Drain target number.
