@@ -12577,3 +12577,10 @@ Both are Initiative rules, so they need a decision on where the modifier enters 
 
 **Built 2026-12-20, ruled by the maintainer: applied to the roll.** Simsense Vertigo's -1 is part of the Initiative score while the Flaw is Active (`EdgesFlaws.initiativeMod`, shown in the card's breakdown); Combat Paralysis OFFERS the minimum (every die a 1, `EdgesFlaws.paralysisMinimum`) on a combatant's first Initiative roll of a combat (SRComp p.22 — the book page is 22, not 20), taken or declined in a confirm. Character/NPC rolls only: TESTING §214.
 **Ruled 2026-12-21: a vehicle's Initiative copied from its rigger DOES carry Vertigo** — both the jumped-in VCR roll and the remote-control (RCD) roll add the rigger's `EdgesFlaws.initiativeMod` and show it in the card's breakdown. Mutants `ef436-vehicle-vcr-drops-vertigo`, `ef436-vehicle-rcd-drops-vertigo`.
+
+## 439. ✅ A player setting for physical dice on every roll — **from the upstream review, 2026-12-25** (f8d714c2)
+
+**Group:** ✨ Features & UI · **Systems:** dice
+
+Ours offers typed-in dice on some rolls. Upstream (38585fbc) has a per-player setting that makes it the default for every roll, and Shift-click to
+swap for one roll. Check first which of our rolls cannot take typed dice (opposed cards, explosions, the forced-reroll Karma paths).
