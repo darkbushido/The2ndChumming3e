@@ -2,6 +2,7 @@
  * Insect spirits — true-form, MitS p.127-137 (TODO 312). Numbers are the Insect Spirit Table, MitS p.136-137.
  */
 import { installGlobals, installGame } from './helpers/foundry.mjs';
+import { readSource } from './helpers/source.mjs';
 installGlobals();
 const { SR3E } = await import('../scripts/config.js');
 installGame({ sr3e: { SR3E } });
@@ -54,6 +55,8 @@ export async function run(t) {
   t.ok('flesh powers drop Materialization', !InsectSpirits.fleshPowers('ant', 'soldier').includes('Materialization') && InsectSpirits.fleshPowers('ant', 'soldier').includes('Venom'));
   t.ok('flesh workers keep the Skill power (p.128)', InsectSpirits.fleshPowers('ant', 'worker').includes('Skill'));
   t.eq('flesh weaknesses: sight only, no insecticide vulnerability', InsectSpirits.fleshWeaknesses(), ['Reduced Senses (Sight)']);
+  t.eq('the same for an ant soldier', InsectSpirits.fleshWeaknesses('ant', 'soldier'), ['Reduced Senses (Sight)']);
+  t.eq('a female Mantid is only ever a flesh-form: her row\'s weakness is hers (p.137)', InsectSpirits.fleshWeaknesses('mantid', 'female'), ['Vulnerability (Insecticides)']);
   t.is('Karma Pool: flesh 1', InsectSpirits.karmaPool('flesh'), 1);
   t.is('Karma Pool: true-form 2', InsectSpirits.karmaPool('true'), 2);
   t.is('Karma Pool: good merge = half the host\'s, up', InsectSpirits.karmaPool('flesh', { hostKarmaPool: 5, merge: true }), 3);
@@ -122,6 +125,7 @@ export async function run(t) {
   t.is('Mother Drain: Force + 50%, rounded up (F5 = 8, p.132)', InsectSpirits.drainForce('mother', 5), 8);
   t.is('Mother Drain F4 = 6', InsectSpirits.drainForce('mother', 4), 6);
   t.is('a Queen\'s Drain is at her Force', InsectSpirits.drainForce('queen', 5), 5);
+  t.ok('the Centering window names that Drain target number too', readSource('scripts/documents/SR3ESpiritSummoning.js').includes('drainTN: drainForce + game.sr3e.SR3EActor.standingTN(conjurer)'));
   t.ok('a summoning list entry per type + caste, Queens included', SPIRIT_TYPES.insect_ant_queen && SPIRIT_TYPES.insect_roach_mother && SPIRIT_TYPES.insect_mantid_female);
   t.is('a hostless female Mantid summoning entry stands in on host 3 (F4: B7)', SPIRIT_TYPES.insect_mantid_female.stats(4).body, 7);
 

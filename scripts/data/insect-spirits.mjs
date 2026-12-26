@@ -199,8 +199,12 @@ export const InsectSpirits = {
 
   /** Powers of a flesh-form: the row's, minus Materialization (already in the flesh). */
   fleshPowers: (type, caste) => InsectSpirits.powers(type, caste).filter(p => p !== 'Materialization'),
-  /** Flesh-form workers and soldiers keep Reduced Senses (Sight) but NOT the insecticide vulnerability — MitS p.128. */
-  fleshWeaknesses: (type, caste) => (InsectSpirits.entry(type, caste)?.weak ?? WEAK).filter(w => !w.startsWith('Vulnerability')),
+  /** Flesh-form workers and soldiers keep Reduced Senses (Sight) but NOT the insecticide vulnerability — MitS p.128.
+   *  The female Mantid is only ever a flesh-form, so what her row prints (the vulnerability, p.137) is hers. */
+  fleshWeaknesses(type, caste) {
+    const r = InsectSpirits.entry(type, caste);
+    return r?.fleshOnly ? InsectSpirits.weaknesses(type, caste) : (r?.weak ?? WEAK).filter(w => !w.startsWith('Vulnerability'));
+  },
 
   /** Karma Pool when summoned: flesh 1, true-form 2, Queen/Mother 4; a good merge is half the host's, rounded up — MitS p.129. */
   karmaPool: (form, { hostKarmaPool = 0, merge = false, great = false } = {}) =>

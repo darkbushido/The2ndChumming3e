@@ -442,7 +442,7 @@ export class SR3ESpiritSummoning {
         },
       },
     }, { uses: ['success', 'drain', 'penalty'], testTN: force + shift, baseTN: force,
-      drainTN: force + game.sr3e.SR3EActor.standingTN(conjurer) });
+      drainTN: drainForce + game.sr3e.SR3EActor.standingTN(conjurer) });
   }
 
   // ---------------------------------------------------------------------------
@@ -479,7 +479,7 @@ export class SR3ESpiritSummoning {
     ChatMessage.create({
       speaker: ChatMessage.getSpeaker({ actor: conjurer }),
       content: `
-        ✅ <b>${conjurer?.name ?? 'Conjurer'}</b> successfully summoned a <b>${flesh?.asFlesh ? `${spiritDef.label} (flesh-form)` : spiritDef.label}</b> (Force ${force}). It is bound for <b>${services} service${services !== 1 ? 's' : ''}</b>.<br>
+        ✅ <b>${conjurer?.name ?? 'Conjurer'}</b> successfully summoned ${/^[AEIOU]/i.test(spiritDef.label) ? 'an' : 'a'} <b>${flesh?.asFlesh ? `${spiritDef.label} (flesh-form)` : spiritDef.label}</b> (Force ${force}). It is bound for <b>${services} service${services !== 1 ? 's' : ''}</b>.<br>
         <i>Powers: ${(flesh?.asFlesh ? flesh.powers : spiritDef.powers).join(', ')}.</i>
         ${flesh ? `<hr>${flesh.html}` : ''}
         ${spiritDef.category === 'insect' ? `<hr>${SR3ESpiritSummoning._insectNote(spiritDef, force, flesh)}` : ''}

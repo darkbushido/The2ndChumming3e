@@ -85,6 +85,9 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Insect spirits.** A female Mantid keeps the insecticide vulnerability her own row prints (MitS p.137); before this she had
+  no weakness at all. The Centering window names a Mother's Drain target number at her raised Force (MitS p.132), as the Drain
+  card already did.
 - ⚠ **A materialized spirit attacks with its Reaction and its own Damage Code** (SR3 pp.264-267). It was sent to the Default table: Strength at +4, no Combat Pool, and a punch for Stun. Now an earth elemental hits for (Force + 4)S at +1 Reach. A spirit already summoned works at once; one you have given an Unarmed Combat skill uses that skill.
 - **The Corporate Security Guard contact has Willpower 3 and Charisma 2**, as printed (Mr. Johnson's Little Black Book p.38); they were swapped. Copies in a world are corrected by the migration.
 - **Buy ammo on a missile launcher** lists only the rounds that launcher fires. The Ballista, Arbelast, LAW and other special launchers were offered none; ordinary ones were offered rounds that do not fit.

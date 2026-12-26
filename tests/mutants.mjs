@@ -12297,5 +12297,18 @@ MUTANTS.push(
     was: 'The Corporate Security Guard shipped with Willpower 2 and Charisma 3; the book prints W3 C2 (found 2026-12-25, LBB p.38)',
     module: '../scripts/data/pack-corrections-0-10-0.mjs', klass: 'PackFixes0100', method: 'fixGuard', impl: () => null,
   },
+  {
+    id:     'mantid-female-loses-her-weakness',
+    suite:  'insect-spirits',
+    ...INSECTSPIRITS, method: 'fleshWeaknesses',
+    was:    'a summoned female Mantid had no weakness at all: the flesh-form rule struck the insecticide vulnerability her own row prints (MitS p.137)',
+    impl:   () => ['Reduced Senses (Sight)'],
+  },
+  {
+    id:     'mother-centering-reads-plain-force',
+    suite:  'insect-spirits',
+    was:    'the Centering window offered a Mother\'s Drain at her Force, though the Drain is resisted at Force + 50% (MitS p.132)',
+    source: { file: 'scripts/documents/SR3ESpiritSummoning.js', to: 'drainTN: drainForce + game.sr3e', from: 'drainTN: force + game.sr3e' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
