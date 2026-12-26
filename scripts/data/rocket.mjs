@@ -57,6 +57,12 @@ export const Rocket = {
     return Math.max(0, Number(successes) || 0) * perSuccess + Math.max(0, Number(intelligence) || 0);
   },
 
+  /** A vehicle's Signature — its `sig` attribute, with its mods; it was read from a field no vehicle has, so always 0 (found live 2026-12-25). */
+  signatureOf(vehicleSystem) {
+    const sig = vehicleSystem?.attributes?.sig;
+    return Math.max(0, Number(sig?.value ?? sig?.base) || 0);
+  },
+
   /** A missile fired at a vehicle rolls against its Signature, whatever the range; +2 in a city (p.120). */
   vehicleTN(signature, urban = false) {
     return Math.max(2, (Number(signature) || 0) + (urban ? 2 : 0));

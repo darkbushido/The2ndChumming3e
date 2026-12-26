@@ -85,6 +85,11 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- ⚠ **A materialized spirit attacks with its Reaction and its own Damage Code** (SR3 pp.264-267). It was sent to the Default table: Strength at +4, no Combat Pool, and a punch for Stun. Now an earth elemental hits for (Force + 4)S at +1 Reach. A spirit already summoned works at once; one you have given an Unarmed Combat skill uses that skill.
+- **The Corporate Security Guard contact has Willpower 3 and Charisma 2**, as printed (Mr. Johnson's Little Black Book p.38); they were swapped. Copies in a world are corrected by the migration.
+- **Buy ammo on a missile launcher** lists only the rounds that launcher fires. The Ballista, Arbelast, LAW and other special launchers were offered none; ordinary ones were offered rounds that do not fit.
+- **Firing a rocket or missile:** the card shows the launch exhaust, whether a designator is needed and whether the launcher is spent. Those lines never appeared, and a missile was called a rocket.
+- **Missiles fired at a vehicle** use its real Signature as the target number. Every vehicle was read as Signature 0, so the target number was always 2.
 - **Barrier Damage tool:** with a door wall selected it now knows it is a door, and says when it breaks open.
 - **Automatic statuses:** changing two things quickly, such as dropping one Invisibility and casting another, no longer leaves a token without the status it should have.
 - **Quickening:** the second Drain test is now Physical when the spell's Force is above the caster's Magic, like any other Drain.

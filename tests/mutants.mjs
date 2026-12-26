@@ -12266,5 +12266,36 @@ MUTANTS.push(
     was: 'The Barrier Damage tool read a selected door\'s rating but not that it was a door, so the card never said when it breaks open (found 2026-12-25, SR3 p.125)',
     source: { file: 'scripts/sr3e.js', to: "${doorOpts.replace(`value=\"${selRead?.door ?? ''}\"`, `value=\"${selRead?.door ?? ''}\" selected`)}", from: '${doorOpts}' },
   },
+  {
+    id: 'missile-reads-no-signature', suite: 'rocket',
+    was: 'A missile fired at a vehicle read `system.signature`, which no vehicle has: every vehicle was Signature 0, target number 2 (found live 2026-12-25, SR3 p.120)',
+    module: '../scripts/data/rocket.mjs', klass: 'Rocket', method: 'signatureOf',
+    impl: v => Number(v?.signature) || 0,
+  },
+  {
+    id: 'blast-forgets-the-rocket', suite: 'rocket',
+    was: 'The record of a throw left out the missile Intelligence and the launcher notes: a missile card said "rocket" and never showed the exhaust, designator or spent lines (found live 2026-12-25)',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'aoeIntelligence: state.aoeIntelligence ?? 0, aoeRocketNotes: state.aoeRocketNotes ?? [],', from: '' },
+  },
+  {
+    id: 'ammo-shop-forgets-special-for', suite: 'rocket',
+    was: 'Buy ammo did not index which launcher a round is for: the IWS was offered the Arbelast, Ballista, LAW… rounds, and those launchers nothing (found live 2026-12-25, CC p.28)',
+    source: { file: 'scripts/data/ammo-shop.mjs', to: "'system.forWeapon', 'system.specialFor']", from: "'system.forWeapon']" },
+  },
+  {
+    id: 'spirit-punches-with-strength', suite: 'spirit-attack',
+    was: 'A materialized spirit had no Unarmed Combat, so its attack went to the Default table: Strength, +4, no Combat Pool. The book: its Reaction (found 2026-12-25, SR3 pp.264-266)',
+    module: '../scripts/data/spirit-attack.mjs', klass: 'SpiritAttack', method: 'dice', impl: () => null,
+  },
+  {
+    id: 'spirit-hits-like-a-fist', suite: 'spirit-attack',
+    was: 'A spirit hit for (STR)M Stun whatever its printed attack: an earth elemental did not deal (F+4)S at +1 Reach (found 2026-12-25, SR3 pp.266-267)',
+    module: '../scripts/data/spirit-attack.mjs', klass: 'SpiritAttack', method: 'of', impl: () => null,
+  },
+  {
+    id: 'guard-swapped-stays-swapped', suite: 'johnson-guard',
+    was: 'The Corporate Security Guard shipped with Willpower 2 and Charisma 3; the book prints W3 C2 (found 2026-12-25, LBB p.38)',
+    module: '../scripts/data/pack-corrections-0-10-0.mjs', klass: 'PackFixes0100', method: 'fixGuard', impl: () => null,
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

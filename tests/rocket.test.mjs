@@ -82,7 +82,7 @@ export async function run(t) {
   t.ok('the guidance dice join the pool', /weaponOpts\.useGuidance && intelligence > 0\) \{\s+pool\s+\+= intelligence;/.test(item));
   const actor = read('scripts/documents/SR3EActor.js');
   t.is('warhead is carried to resolution, through explosions and into a held blast (TODO 373)', (actor.match(/aoeWarhead: (options|state)\.aoeWarhead/g) ?? []).length, 4);
-  t.is('…and Intelligence', (actor.match(/aoeIntelligence: (options|state)\.aoeIntelligence/g) ?? []).length, 3);
+  t.is('…and Intelligence', (actor.match(/aoeIntelligence: (options|state)\.aoeIntelligence/g) ?? []).length, 4);
   t.ok('resolution takes Intelligence off the scatter', /Rocket\.scatterReduction\(successes, gCfg\.scatterReduction \?\? 2, state\.aoeIntelligence\)/.test(actor));
   t.ok('…and converts each target', /const reduced = codes\.map\(t => asBlastTarget\(/.test(actor));
 
@@ -153,8 +153,20 @@ export async function run(t) {
   t.ok('firing a disposable launcher marks it spent, and a spent one is asked about, never refused',
     /Rocket\.disposable\(this\.name, this\.system\)\) await this\.setFlag\('The2ndChumming3e', 'spent', true\)/.test(src) && /!\(await SR3EItem\._confirmSpent\(this, 'fire'\)\)/.test(src) && /!\(await SR3EItem\._confirmSpent\(this, 'load'\)\)/.test(src));
   t.is('the scatter bonus and the card notes are carried through explosions', (actor.match(/aoeScatterBonus: (options|state)\.aoeScatterBonus/g) ?? []).length, 3);
-  t.is('…both', (actor.match(/aoeRocketNotes: (options|state)\.aoeRocketNotes/g) ?? []).length, 3);
+  t.is('…both', (actor.match(/aoeRocketNotes: (options|state)\.aoeRocketNotes/g) ?? []).length, 4);
   t.ok('the resolver rolls the scatter with the bonus', /Rocket\.scatterDistance\(distRolls, state\.aoeScatterBonus\)/.test(actor) && /\.\.\.\(state\.aoeRocketNotes \?\? \[\]\)/.test(actor));
+  // Everything the blast's resolver reads must be on the record of the throw (found live 2026-12-25: no exhaust line, a missile called a rocket).
+  const act = read('scripts/documents/SR3EActor.js');
+  const blastBody = act.slice(act.indexOf('static async _resolveBlast(info) {'), act.indexOf('static _grenadeTiming('));
+  const record = act.slice(act.indexOf('const blastInfo = {'), act.indexOf('};', act.indexOf('const blastInfo = {')));
+  const missing = [...new Set([...blastBody.matchAll(/state\.(\w+)/g)].map(m => m[1]))].filter(k => !new RegExp(`\\b${k}\\b\\s*[:,]`).test(record));
+  t.eq('the throw\'s record carries every field the blast reads', missing.join(), '');
+  t.ok('the shop\'s index carries which launcher a round is for', /AMMO_INDEX_FIELDS = \[[^\]]*'system\.specialFor'/.test(read('scripts/data/ammo-shop.mjs')));
+  t.ok('the scatter shows its + 2', /\$\{state\.aoeScatterBonus > 0 \? ` \+ \$\{state\.aoeScatterBonus\}`/.test(act));
+  // A vehicle keeps its Signature in `attributes.sig`; `system.signature` does not exist (found live 2026-12-25).
+  t.eq('a van\'s Signature is read', Rocket.signatureOf({ attributes: { sig: { base: 3, value: 4 } } }), 4);
+  t.eq('a vehicle with none reads 0', Rocket.signatureOf({ attributes: {} }), 0);
+  t.ok('the missile window offers that Signature', /signature: Rocket\.signatureOf\(t\.actor\.system\)/.test(read('scripts/documents/SR3EItem.js')));
   const shop = read('scripts/data/ammo-shop.mjs');
   t.ok('the shop applies the launcher rule', /Rocket\.isRocket\(sys\) && Rocket\.fitsLauncher\(sys, crit\.model\)/.test(shop));
   const model = read('scripts/data/ItemDataModels.js');

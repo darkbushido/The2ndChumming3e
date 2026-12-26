@@ -4013,7 +4013,7 @@ _prepareCharacter(sys, attr) {
               center = Blast.stopShort(aimed, bounced, WALL_BACK);
               wallNote += ' 🧱 Its scatter stopped at a wall.';
             }
-            const diceStr = distRolls.length > 1 ? `[${distRolls.join('+')}]=${rawDist}` : `${rawDist}`;
+            const diceStr = distRolls.length > 1 ? `[${distRolls.join('+')}]${state.aoeScatterBonus > 0 ? ` + ${state.aoeScatterBonus}` : ''}=${rawDist}` : `${rawDist}`;
             scatterDesc = `💨 Scattered <strong>${scatterDist}m ${DIRS[dirRoll]}</strong> (${diceStr}m − ${reduction}m).${wallNote}`;
           }
 
@@ -4035,6 +4035,7 @@ _prepareCharacter(sys, attr) {
             attackerActorId: state.attackerActorId, weaponItemId: state.weaponItemId, ammoType: state.ammoType ?? null,
             grenadeType: state.grenadeType ?? 'standard', aoeRadius: state.aoeRadius, aoeChunky: state.aoeChunky === true,
             aoeBlast: state.aoeBlast, aoeEffect: state.aoeEffect, aoeWarhead: state.aoeWarhead,
+            aoeIntelligence: state.aoeIntelligence ?? 0, aoeRocketNotes: state.aoeRocketNotes ?? [],   // the card's missile name, exhaust, designator and spent lines
             damageBase: state.damageBase ?? null, center, successes, scatterDesc,
             regionId: resultRegionId ?? null, markerId: resultMarkerId ?? null, clipped: blastDrawn.clipped === true,
           };

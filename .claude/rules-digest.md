@@ -16,7 +16,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `essence-and-cyberware.md` 52585a8f3afc
 - `initiative-and-vehicles.md` d1e8494e435d
 - `karma-and-economy.md` 1d5ff4f69a4c
-- `magic.md` 865bb44b7a16
+- `magic.md` a863f910d9ac
 - `matrix.md` cc8305b88f42
 - `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
@@ -116,7 +116,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Initiation, geasa, metamagic (TODO 228)** — MITS p.30-34, MITS p.58, SR3 p.160, MITS p.33, MITS p.61, MITS p.62-65, MITS p.65, MITS p.64-66, MITS p.66, MITS p.67, MITS p.70-79, MITS p.70-73, MITS p.45, MITS p.71, MITS p.169, MITS p.76-77, MITS p.74, MITS p.107, MITS p.75, MITS p.89, MITS p.58-61, MITS p.70, MITS p.92, MITS p.47-48 — scripts/data/initiation.mjs, scripts/data/geasa.mjs, scripts/SR3EInitiation.js, tests/initiation.test.mjs, scripts/data/magic-group.mjs, scripts/SR3EMagicGroups.js, scripts/data/magic-group-resources.mjs, tests/magic-group-resources.test.mjs, upkeep.mjs, scripts/data/metamagic.mjs, scripts/SR3EMetamagic.js, actor-ref.mjs, scripts/data/anchoring.mjs, scripts/SR3EAnchoring.js, tests/anchoring.test.mjs, data/possessing.mjs, scripts/SR3EPossession.js, metamagic.mjs, tests/metamagic-extras.test.mjs, scripts/data/initiation-tests.mjs, scripts/SR3EInitiationTests.js, data/spell-design.mjs
 - **Foci, ritual sorcery, conjuring extras (TODO 369)** — SR3 p.166-167, SR3 p.305, MITS p.34-38, MITS p.169, SR3 p.190, MITS p.44-46, MITS p.44-45, SR3 p.176, SR3 p.191, SR3 p.189, MITS p.31, MITS p.38, SR3 p.186-188, ? p.187, SR3 p.172, SR3 p.186 — scripts/data/foci.mjs, scripts/SR3EFoci.js, tests/foci-defense.test.mjs, tests/foci-stack.test.mjs, scripts/data/foci-stack.mjs, scripts/data/spirit-control.mjs, scripts/SR3EControl.js, scripts/data/rigger-projection.mjs, tests/focus-target.test.mjs, data/ritual-sorcery.mjs, SR3ERitual.js, data/conjuring-extras.mjs, SR3EConjuring.js, data/conjuring-calls.mjs, data/magic-places.mjs, data/magic-circle-art.mjs, SR3EMagicPlaces.js, tests/magic-places.test.mjs
 - **Invisibility against every sense (TODO 357)** — SR3 p.195, SR3 p.111, SR3 p.282, MM p.18, MM p.75, MM p.79, SR3 p.123, SR3 p.196 — scripts/data/invisibility.mjs, token-senses.mjs, SR3ESenses.js
-- **Insect spirits and shamans (TODO 312)** — MITS p.127-137, MITS p.136-137, MITS p.128, MITS p.131, MITS p.132, MITS p.129, MITS p.130 — scripts/data/insect-spirits.mjs, scripts/data/insect-hive.mjs, scripts/SR3EInsectHive.js, SR3ESpiritSummoning.js
+- **Insect spirits and shamans (TODO 312)** — MITS p.127-137, MITS p.136-137, MITS p.128, SR3 p.264-268, MITS p.131, MITS p.132, MITS p.129, MITS p.130 — scripts/data/insect-spirits.mjs, scripts/data/insect-hive.mjs, scripts/SR3EInsectHive.js, SR3ESpiritSummoning.js, scripts/data/spirit-attack.mjs
 - **Good Karma and spirits (TODO 219)** — MITS p.44-45, MITS p.100, MITS p.88, MITS p.104, MITS p.108-115, MITS p.114-118 — scripts/data/spirit-karma.mjs, data/foci-stack.mjs
 - **Wu Fa and the generator's traditions (TODO 303 follow-ups, 2026-12-21)** — MITS p.19, MITS p.105, MITS p.18, MITS p.105-106, SR3 p.186, MITS p.16, MITS p.107, MITS p.24, MITS p.25, MITS p.26, MITS p.17, MITS p.27 — scripts/data/wu-fa.mjs, scripts/data/element-spirits.mjs, tests/element-spirits.test.mjs, nullsheen-map.mjs, scripts/data/magic-type-fix.mjs
 

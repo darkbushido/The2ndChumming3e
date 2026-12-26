@@ -225,7 +225,7 @@ const CONTACTS = [
   {
     ...baseActor('Corporate Security Guard', 38, {
       metatype: 'human', pr: 3, karma: 3,
-      body: 5, quickness: 4, strength: 4, charisma: 3, intelligence: 3, willpower: 2,
+      body: 5, quickness: 4, strength: 4, charisma: 2, intelligence: 3, willpower: 3,
       essence: 4.15,   // reflex now comes from the Boosted Reflexes 1 item below
       reflex: noBonus(),
     }),

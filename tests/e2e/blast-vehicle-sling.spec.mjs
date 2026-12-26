@@ -85,7 +85,7 @@ test.describe('blasts at vehicles, fallen walls and slings', () => {
     walls = await gm.evaluate(async id => { const c = canvas.tokens.get(id).center, x = c.x - canvas.dimensions.size / canvas.dimensions.distance;
       return (await game.scenes.active.createEmbeddedDocuments('Wall', [{ c: [x, c.y - 900, x, c.y + 900] }])).map(w => w.id); }, s.car.tokenId);
     await gm.waitForTimeout(500);
-    for (const [warhead, met] of [['', 4], ['he', 4], ['av', 2]]) {
+    for (const [warhead, met] of [['', 4], ['he', 4], ['av', 2], ['ap', 8]]) {
       const said = await blast(gm, s, '12S', { aoeWarhead: warhead });
       expect(said).toMatch(/Behind a wall — not caught unless it falls/);
       expect(said).toContain('a vehicle halves what gets past the wall');

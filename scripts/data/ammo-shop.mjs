@@ -47,7 +47,7 @@ export const WEAPON_SPECIFIC = [
 
 /** The ammunition fields the 🛒 search index must carry for this filter. */
 export const AMMO_INDEX_FIELDS = ['system.ammoType', 'system.loadMechanism', 'system.countedIn', 'system.rounds',
-  'system.reloads', 'system.roundsPerReload', 'system.gunClass', 'system.forWeapon'];
+  'system.reloads', 'system.roundsPerReload', 'system.gunClass', 'system.forWeapon', 'system.specialFor'];
 
 export const AmmoShop = {
   AMMO_INDEX_FIELDS,

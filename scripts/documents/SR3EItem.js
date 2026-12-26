@@ -14,6 +14,7 @@ import { PrimaryDrone } from '../data/primary-drone.mjs';
 import { VehicleArmor } from '../data/vehicle-armor.mjs';
 import { AmmoStock } from '../data/ammo-stock.mjs';
 import { Rocket } from '../data/rocket.mjs';
+import { SpiritAttack } from '../data/spirit-attack.mjs';
 import { VehicleSpell } from '../data/vehicle-spell.mjs';
 import { Shotgun, CHOKE_MIN, CHOKE_MAX } from '../data/shotgun.mjs';
 import { IntegralRC } from '../data/integral-rc.mjs';
@@ -348,6 +349,11 @@ export class SR3EItem extends Item {
   }
 
   static _unarmedWeapon(actor = null) {
+    const own = SpiritAttack.of(actor);   // a spirit's printed attack, not a punch (SR3 p.265)
+    if (own?.damage) {
+      return { id: 'unarmed', name: 'Natural attack', type: 'melee', _unarmed: true, _killingHands: null,
+        system: { damage: own.damage, reach: own.reach, category: 'UNA' } };
+    }
     return {
       id:       'unarmed',
       name:     'Unarmed Combat',
@@ -406,6 +412,8 @@ export class SR3EItem extends Item {
       ui.notifications.warn(`${atkWeapon.name} has no damage code set (e.g. 6M or (STR+2)M).`);
       return null;
     }
+
+    if (SpiritAttack.of(actor)?.powersOnly) ui.notifications.warn(`${actor.name} has no physical attack in the book, only powers (SR3 pp.266-267).`);
 
     // Select target
     const targetActor = await SR3EItem._promptTarget(actor);
@@ -712,6 +720,7 @@ export class SR3EItem extends Item {
       ['CYB', 'UNA'].includes(i.system.category ?? '')
     );
     if (unarmed) return unarmed;
+    if (SpiritAttack.of(actor)?.damage) return { ...SR3EItem._unarmedWeapon(actor), id: null };
     // Bare hands — synthesise a minimal object
     const str = actor.system.attributes?.strength?.value ?? 2;
     return {
@@ -777,6 +786,14 @@ export class SR3EItem extends Item {
       skill = actor.items.find(i =>
         i.type === 'skill' && !TwoWeapon.isOffHandSkill(i.name) && (i.name === skillName || i.name.includes(skillName))
       );
+    }
+
+    // A spirit makes its physical attacks with Reaction, not a skill, and does get Combat Pool (SR3 pp.264-266).
+    const reaction = skill ? null : SpiritAttack.dice(actor);
+    if (reaction != null) {
+      return { skillName: `Reaction (spirit, ${SpiritAttack.PAGE})`, requiredSkill: skillName, unarmedContext: isUnarmedContext, skillCategory: '',
+               skillRating: reaction, specName: '', specBonus: 0, bonusDice: 0, focusDice: 0, skillDice: reaction,
+               availPool: actor.system.derived?.availableCombatPool ?? 0, isDefault: false };
     }
 
     const str       = actor.system.attributes?.strength?.value ?? 1;
@@ -1397,7 +1414,7 @@ export class SR3EItem extends Item {
     const intelligence = rocket ? Rocket.intelligence(grenade?.system) : 0;
     const vehicles     = rocket && intelligence > 0 ? (canvas.tokens?.placeables ?? [])
       .filter(t => t.actor?.type === 'vehicle')
-      .map(t => ({ name: t.actor.name, signature: t.actor.system?.signature ?? 0,
+      .map(t => ({ name: t.actor.name, signature: Rocket.signatureOf(t.actor.system),
         dist: Math.round(canvas.grid.measurePath([placed.center, t.center])?.distance ?? Infinity) }))
       .filter(v => v.dist <= placed.radius) : [];
     // Take Aim applies to a thrown grenade or a launcher too (SR3 p.107, TODO 341).

@@ -1289,6 +1289,17 @@ const MIGRATIONS = [
 
   {
     version: '0.10.0',
+    label: 'Corporate Security Guard: Willpower 3 and Charisma 2, as printed (LBB p.38)',
+    /**
+     * The two were swapped. `PackFixes0100.fixGuard` (`scripts/data/pack-corrections-0-10-0.mjs`, pure, tested). ⚠ **OVERWRITES, and argues
+     * for it:** only on that contact (its compendiumSource, else an NPC of the exact name), and only while both numbers are still the
+     * shipped pair. World actors and unlinked tokens; idempotent.
+     */
+    fixActor: actor => PackFixes0100.fixGuard(actor),
+  },
+
+  {
+    version: '0.10.0',
     label: 'Melee weapons get back the Reach that drawing them or putting them away had wiped (SR3 p.121)',
     /**
      * Rule and table in `MeleeReach` (`scripts/data/melee-reach.mjs`, pure, tested): a weapon at Reach 0 whose compendium entry, name or

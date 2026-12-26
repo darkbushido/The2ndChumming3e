@@ -536,6 +536,8 @@ Table and flesh-form rules `scripts/data/insect-spirits.mjs` (`InsectSpirits`); 
 - **The table** has every row of MitS pp.136-137: workers, soldiers, males, females, **Queens** (Ant, Termite, Wasp, Fly), **Mothers** (Beetle, Cicada,
   Firefly, Mosquito, Roach), the Firefly's shared Male/Female row and the **female Mantid**. The Body column's second number is stored (`FLESH_BODY_TABLE`)
   and **not applied** (the maintainer 2026-11-20: the MitS p.128 prose wins; flesh Body follows the host).
+- **A spirit's physical attack** (SR3 pp.264-268; `scripts/data/spirit-attack.mjs` `SpiritAttack`): **Reaction** dice plus Combat Pool, never the Default table, with the printed
+  Damage Code and Reach (the `attack` flag). A combat skill the GM gave it wins. Air elementals and wind spirits have powers only: warned, not refused.
 - **Forms:** Queens/Mothers always true-form (MitS p.128, 132); the female Mantid always flesh (MitS p.131), on the host's Attribute + Force with Reaction "normal",
   movement x4, no Transformation Table, aura masking and the host's memories. `formsAvailable`, `needsInvoking` (Queen, Mother, female Mantid: great-form Invoking, MitS p.128 —
   warned in the dialog; the existing ✦ Invoke button does the second test).

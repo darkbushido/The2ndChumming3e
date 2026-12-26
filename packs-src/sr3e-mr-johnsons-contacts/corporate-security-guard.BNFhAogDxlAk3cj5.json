@@ -30,8 +30,8 @@
           "force": 0
         },
         "charisma": {
-          "base": 3,
-          "value": 3,
+          "base": 2,
+          "value": 2,
           "mod": 0,
           "force": 0
         },
@@ -42,8 +42,8 @@
           "force": 0
         },
         "willpower": {
-          "base": 2,
-          "value": 2,
+          "base": 3,
+          "value": 3,
           "mod": 0,
           "force": 0
         },

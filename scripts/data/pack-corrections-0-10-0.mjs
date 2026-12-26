@@ -42,7 +42,19 @@ const asType = (actor, type) => ({
   system: new Proxy(actor.system ?? {}, { get: (t, k) => (k === 'vehicleType' ? type : t[k]) }),
 });
 
+/** LBB p.38 prints B5 Q4 S4 I3 W3 C2; the contact shipped with Willpower and Charisma the other way round. */
+const GUARD = { name: 'Corporate Security Guard', source: 'sr3e-mr-johnsons-contacts.Actor.BNFhAogDxlAk3cj5' };
+
 export const PackFixes0100 = {
+  /** Update delta for a Corporate Security Guard still holding exactly the shipped Willpower 2 / Charisma 3, or null. */
+  fixGuard(actor) {
+    const src = String(actor?._stats?.compendiumSource ?? '');
+    if (src ? !src.endsWith(GUARD.source) : !(actor?.type === 'npc' && actor.name === GUARD.name)) return null;
+    const a = actor.system?.attributes;
+    if (a?.willpower?.base !== 2 || a?.charisma?.base !== 3) return null;
+    return { 'system.attributes.willpower.base': 3, 'system.attributes.charisma.base': 2 };
+  },
+
   /** Update delta for a vehicle or drone still carrying a shipped name/type, or null. */
   fixActor(actor) {
     if (actor?.type !== 'vehicle') return null;

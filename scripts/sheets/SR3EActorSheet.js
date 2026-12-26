@@ -52,6 +52,7 @@ import { Movement } from '../data/movement.mjs';
 import { AstralPerception } from '../data/astral-perception.mjs';
 import { WuFa } from '../data/wu-fa.mjs';
 import { TwoWeapon } from '../data/two-weapon.mjs';
+import { SpiritAttack } from '../data/spirit-attack.mjs';
 
 /**
  * SR3EActorSheet — V2 Application framework (Foundry v13+).
@@ -1781,14 +1782,16 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
 
   // Built-in unarmed attack — always available, not a real item (uses STR / Unarmed Combat).
   const _unarmedStr = actor.system.attributes?.strength?.value ?? actor.system.attributes?.strength?.base ?? 1;
+  const _spiritHit = SpiritAttack.of(actor);   // a spirit's own attack line, rolled with Reaction (SR3 p.265)
+  const _spiritDmg = _spiritHit?.damage ? _spiritHit.damage.replace(/^\(STR([+-]\d+)?\)/, (_m, x) => `${_unarmedStr + Number(x ?? 0)}`) : null;
   const unarmedBuiltinRow = `
     <div class="item-row">
-      <span class="item-name">Unarmed Combat <span style="font-size:10px;color:var(--sr-dim)">(built-in)</span></span>
-      <span class="item-cell col-xs" title="(STR)M Stun">${_unarmedStr}M Stun</span>
-      <span class="item-cell">Reach 0</span>
+      <span class="item-name">${_spiritDmg ? 'Natural attack' : 'Unarmed Combat'} <span style="font-size:10px;color:var(--sr-dim)">(${_spiritHit?.powersOnly ? 'the book gives it powers only' : 'built-in'})</span></span>
+      <span class="item-cell col-xs" title="${_spiritDmg ? 'Printed attack, SR3 p.265' : '(STR)M Stun'}">${_spiritDmg ?? `${_unarmedStr}M Stun`}</span>
+      <span class="item-cell">Reach ${_spiritHit?.reach ?? 0}</span>
       <span class="item-cell col-xs">—</span>
       <span class="item-cell col-xs">—</span>
-      <div class="item-controls"><i class="fas fa-dice-d6 rollable" data-action="rollUnarmed" title="Unarmed attack (Strength)"></i></div>
+      <div class="item-controls"><i class="fas fa-dice-d6 rollable" data-action="rollUnarmed" title="${_spiritHit ? 'Physical attack (Reaction)' : 'Unarmed attack (Strength)'}"></i></div>
     </div>`;
 
   const trackOnProj = game.settings.get('The2ndChumming3e', 'trackAmmo');
