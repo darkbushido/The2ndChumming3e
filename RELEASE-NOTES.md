@@ -101,6 +101,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 - **Attacks use the right skill**: a character with Pistols B/R no longer rolls it for a pistol, and Assault Rifles no longer stands in for Rifles.
 - **Two Matrix card buttons are styled like the rest again** (the IC Condition Monitor button and the IC roll button).
+- **🔎 Data search** on the Matrix tab, in both rulesets (Matrix pp.129-131): type and area of search, target number, time, hourly fees paid only when you click, and the GM's Wrong Party Test. Legwork's *Search the Matrix* is unchanged.
 - **Orthodox Matrix: no Hacking Pool on cold ASIST or AR.** Only a decker on hot ASIST (VR-Hot) has one (Matrix p.26). The sheet says why the pool is missing. Matrix Defragged is unchanged.
 - **Orthodox hosts can shut down** (Matrix p.112). Starting it rolls the countdown, you end each Combat Turn, deckers test Sensor in secret, everyone gets the final warning, and at the end each decker has a Dump button. Nothing is dumped until you click.
 - **Random paydata** (Matrix p.50): a button on an Orthodox host rolls its Paydata Points, file sizes and file defences, keeps the list, and works out what unsold points are still worth.

@@ -5702,3 +5702,15 @@ Random sheaf, Nasty Surprises and the step prompt (Matrix pp.113-116):
 - [ ] With a decker logged on, a failed or contested System Test that lifts the tally past a step whispers the GM (not the player) a card naming the steps. Editing the tally by hand on the Matrix tab does the same; lowering it does not.
 - [ ] A Passive Alert step's button sets the alert on the host and the decker's Matrix tab, and the next System Test window shows the +2. A Shutdown step's button opens the countdown.
 - [ ] An unlinked NPC decker's token passing a step also prompts.
+## 247. 🔎 Data search (Matrix pp.129-131, TODO 441; JS only, **reload all clients**)
+Rules, card and fees are unit-tested (`data-search`); this is what only a client shows. Run it in each ruleset.
+- [ ] Matrix tab (both rulesets) has **🔎 Data search**; it opens for the owner and the GM.
+- [ ] Dice start from Computer (Search Operations); the TN line follows every tick. Switching to *One database*
+      hides the general rows; picking a sample database fills its modifier.
+- [ ] More searches than half Intelligence: an amber warning, and it still rolls.
+- [ ] A detailed search (TN 8): a 💥 card appears on a 6 and the result waits for the last explosion.
+- [ ] The card shows the time in hours or days and one row per way of spending extra successes, with fees.
+- [ ] 💴 (owner): pick the split, the amount follows, Cancel leaves the button; Pay takes the nuyen once, with a
+      ledger line, and the button is dead on the GM's client too. Another player's button is greyed.
+- [ ] 👂 (GM only) rolls 1D6 / 3D6 (+2D6 data haven) vs 6 or 10 and whispers the result to the GM.
+- [ ] *Result card to the GM and me only* hides the card from other players.

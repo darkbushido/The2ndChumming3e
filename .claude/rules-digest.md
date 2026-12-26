@@ -21,6 +21,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `magic.md` a863f910d9ac
 - `matrix.md` 8bd4d45c03b5
 - `matrix.md` fb0ee5975c92
+- `matrix.md` bbeaf17083d2
 - `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
@@ -151,6 +152,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Sys/Sec modifiers** — MDF p.14
 - **Host sheet (SR3EHostSheet.js)** — *(no citation: not audited)* — SR3EHostSheet.js
 - **💻 Deck designer and 📀 programming calculator · TODO 322 / 323 —** — MDF p.13, MDF p.33, MDF p.37, MAT p.78-79 — scripts/data/deck-design.mjs, scripts/SR3EDeckDesigner.js, scripts/data/deck-designer-view.mjs
+- **Data searches — the Search Test (TODO 441)** — MAT p.129-131, SR3 p.254, MAT p.131, MAT p.129 — scripts/data/data-search.mjs, scripts/SR3EDataSearch.js
 
 ## melee-combat
 - **Melee combat flow** — SR3 p.121-123, SR3 p.122

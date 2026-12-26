@@ -11,6 +11,9 @@ paths:
   - "tests/e2e/cybercombat.spec.mjs"
   - "tests/e2e/orthodox-matrix.spec.mjs"
   - "audit/matrix-defragged-audit.md"
+  - "scripts/SR3EDataSearch.js"
+  - "scripts/data/data-search.mjs"
+  - "tests/data-search.test.mjs"
 ---
 # The Matrix — two rulesets
 
@@ -351,3 +354,19 @@ Rules `scripts/data/deck-design.mjs` (`DeckDesign`, `ProgramDesign`), window `sc
 - **Agents** (MDF p.37): multiplier 1 + 1 per skillsoft + each utility's multiplier; TN = rating; 30 days ÷ successes.
 - ⚠ **Utilities borrow the Matrix sourcebook's test** (MDF gives none): TN = rating, Mp days ÷ successes, plan −1/success, no
   plan +2, double memory −2, mainframe Blue −1 … Red −4, floor 2 — flagged on every card. Rolled through `rollThen`.
+
+## Data searches — the Search Test · *Matrix pp.129-131* (TODO 441)
+
+🔎 **Data search** on the sheet's Matrix tab, **both rulesets** (nothing in it depends on the ruleset: skill,
+Intelligence, contacts and the interface used). Legwork's core-book *Search the Matrix* (SR3 p.254) is separate and
+stays. Rules: `scripts/data/data-search.mjs`; window and card: `scripts/SR3EDataSearch.js`.
+
+- Computer (Search Operations), no Hacking Pool. Simple 4 / 1D6 h / free · Standard 5 / 2D6 h / 10¥ h ·
+  Detailed 8 / 1D6÷2 days / 25¥ h. Table Matrix p.131 is an image — render it, don't trust text extraction.
+- Specific database (11 samples) or general Matrix; fees are general only. Half INT searches at once, +1 each extra.
+- Frame/agent help is a typed number (frames are not built).
+- Readings (the page is open): extra = successes − 1, divide time by the number spent (one saves nothing); grids
+  +N for N ≥ 2; time multipliers do not stack (RI ≤1 ×2, terminal ×2, Tortoise ×3); a day = 24 h for fees.
+- ⚠ **Offer, never apply**: nuyen moves only on 💴 (owner or GM, confirmed, claimed on the message).
+- 👂 is the Companion's Wrong Party Test (`SR3EContactRules`), with the Matrix book's dice: 1D6 specific, 3D6 general, +2D6 via a
+  data haven contact (Matrix p.129); TN 6, or 10 at a low profile.

@@ -6148,6 +6148,7 @@ _prepareCharacter(sys, attr) {
     perception:        ['SR3EPerception', 'rolled'],           // TODO 304 — the sheet's 👁 Perception Test, p.231-232  // TODO 195 — Perception vs Concealability, p.231
     wrongParty:        ['SR3EContactRules', 'wrongPartyRolled'],   // TODO 431 — the Wrong Party Test, SRComp p.63
     legwork:           ['SR3ELegwork', 'rolled'],                 // TODO 268 — Etiquette for legwork, p.253-254
+    dataSearch:        ['SR3EDataSearch', 'rolled'],            // TODO 441 — the Search Test, Matrix pp.129-131
     training:          ['SR3ETraining', 'rolled'],                // TODO 309 — Train first, SR3 p.245 / Shadowrun Companion p.49
     streetNotice:       ['SR3EStreet', 'noticed'],          // TODO 374 — the officer's Perception before the legality roll, p.273
     streetOfficer:      ['SR3EStreet', 'officerRolled'],    // TODO 374 — officer vs restriction level, p.273
