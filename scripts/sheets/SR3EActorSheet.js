@@ -6921,15 +6921,15 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
       }
       // p.190: the Focus Bonding Table. Already bonded foci are not offered; an unpriceable one says why.
       for (const it of actor.items) {
-        const type = GK.focusType(it);
-        if (!type || type.key === 'expendable') continue;
-        const bonded = it.type === 'melee' ? !!it.system.focusActive : !!it.getFlag('The2ndChumming3e', 'bonded');
-        // A stacked focus's other purposes are bonded one by one, each at its own standard cost (MitS p.45, TODO 427).
+        // A stacked focus's other purposes are bonded one by one, whatever the item is called, each at its own standard cost (MitS p.45, TODO 427).
         (it.system?.focusStack ?? []).forEach((p, i) => {
           if (p.bonded || !(p.force > 0)) return;
           const c = GK.bondingCost(p.kind, p.force);
           if (c !== null) magicHtml.push(row(`focus:${it.id}:fn${i + 1}`, `Bond ${it.name} — ${Foci.KINDS[p.kind]?.label ?? p.kind}`, `stacked purpose, Force ${p.force}`, c, c <= karma));
         });
+        const type = GK.focusType(it);
+        if (!type || type.key === 'expendable') continue;
+        const bonded = it.type === 'melee' ? !!it.system.focusActive : !!it.getFlag('The2ndChumming3e', 'bonded');
         if (bonded) continue;
         // ⚠ Weapons carry no rating, so a weapon focus's Force is usually unknown (found live,
         // 2026-10-11: a Bo Staff focus was never offered). Unknown → offered at Force 1's price, Force asked next.

@@ -4550,7 +4550,7 @@ export class SR3EItem extends Item {
     const focusPick = game.sr3e?.SR3EFoci?.resolveTarget?.(targetId);
     if (focusPick) {   // the BONDER is the defender; the focus rides on `out`
       if (out) out.focus = { ownerRef: actorRef(focusPick.owner), itemId: focusPick.item.id, name: focusPick.item.name,
-        force: game.sr3e.SR3EFoci ? Foci.currentForce(focusPick.focus) : 0 };
+        force: Foci.resistForce(focusPick.focus) };   // what it rolls: a stack resists at its highest Force
       return focusPick.owner;
     }
     return actorFrom(targetId) ?? null;

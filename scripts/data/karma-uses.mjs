@@ -231,16 +231,19 @@ export const GoodKarma = {
   focusType(item) {
     if (!item) return null;
     if (item.type === 'melee') return item.system?.isFocus ? FOCUS_BONDING.find(f => f.key === 'weapon') : null;
+    // The sheet's own Focus kind says it, whatever the item is called (as `Foci` reads it); else the name.
+    const set = FOCUS_BONDING.find(f => f.key === item.system?.focusKind);
+    if (set) return set;
     const name = String(item.name ?? '');
     if (!/focus|foci/i.test(name)) return null;
     return FOCUS_BONDING.find(f => f.re.test(name)) ?? null;
   },
 
-  /** A focus's Force: the item's rating if it has one, else the number in its name. Null when neither. */
+  /** A focus's Force: the item's rating if it has one, else its Focus Force field, else the number in its name. Null when neither. */
   focusForce(item, rating = null) {
     const r = int(rating);
     if (r > 0) return r;
-    return forceFromName(item?.name);
+    return int(item?.system?.focusForce) > 0 ? int(item.system.focusForce) : forceFromName(item?.name);
   },
 
   /**

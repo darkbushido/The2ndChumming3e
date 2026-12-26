@@ -2,14 +2,15 @@
  * TODO 425 — stacked foci (MitS pp.44-45), a weapon focus's dice against an astral object (SR3 p.176), and the controlling contest
  * (SR3 p.189). The rules are pure; the roll sites are source-level.
  */
-import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 import { Foci } from '../scripts/data/foci.mjs';
+import { GoodKarma } from '../scripts/data/karma-uses.mjs';
 import { FociStack } from '../scripts/data/foci-stack.mjs';
 import { AstralObject } from '../scripts/data/astral-object.mjs';
 import { SpiritControl } from '../scripts/data/spirit-control.mjs';
 
 export const name = 'foci-stack';
-const src = f => readFileSync(new URL(`../scripts/${f}`, import.meta.url), 'utf8');
+const src = f => readSource(`scripts/${f}`);
 const item = (system = {}) => ({ id: 'F1', name: 'Stacked Focus', type: 'gear', system });
 
 export async function run(t) {
@@ -118,4 +119,12 @@ export async function run(t) {
   t.ok('a focus can be attacked from the Foci block', /data-action="focusAttack"/.test(foci) && /async attack\(actor, itemId\)/.test(foci));
   t.ok('a spell at a stacked focus resists with its highest Force', /Foci\.resistForce\(hit\.focus\)/.test(foci) && /stackMax/.test(foci));
   t.ok('the item model declares the stack', /focusStack: new ArrayField/.test(src('data/ItemDataModels.js')));
+  /* ── Found live, 2026-12-26 ── */
+  const plain = { type: 'gear', name: 'Grandmother\'s Ring', system: { focusKind: 'spirit', focusForce: 2 } };
+  t.eq('Spend Karma prices a focus from its Focus kind and Force, whatever it is called', [GoodKarma.focusType(plain)?.key, GoodKarma.focusForce(plain)], ['spirit', 2]);
+  const sheet = src('sheets/SR3EActorSheet.js');
+  t.ok('a stack\'s other purposes are offered before the item\'s own kind is asked', sheet.indexOf(':fn${i + 1}`') > 0
+    && sheet.indexOf(':fn${i + 1}`') < sheet.indexOf("if (!type || type.key === 'expendable') continue;"));
+  t.ok('a spell aimed at a stacked focus names the Force it rolls', /force: Foci\.resistForce\(focusPick\.focus\)/.test(src('documents/SR3EItem.js')));
+  t.ok('a spirit beaten by an astral object is promised no hourly recovery (SR3 p.177: Magic only)', /recovery rate for Magic only/.test(src('documents/SR3EWard.js')));
 }
