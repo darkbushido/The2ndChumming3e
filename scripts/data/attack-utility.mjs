@@ -45,6 +45,9 @@ export const AttackUtility = {
     return { level: AttackUtility.DEFAULT_LEVEL, biofeedback, stated: false };
   },
 
+  /** The program window's starting TN: 4 for an attack (cybercombat, MDF p.26), else a System Rating of 6. `utility` = `read()`. */
+  baseTN(utility) { return utility ? 4 : 6; },
+
   /** A degraded program works at its current rating. */
   rating(system) {
     const current = Number(system?.currentRating) || 0;

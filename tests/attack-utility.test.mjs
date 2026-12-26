@@ -34,5 +34,7 @@ export async function run(t) {
   t.is('all three dialogs ask for an unstated level', (src.match(/AttackUtility\.levelSelectHtml\(/g) ?? []).length, 3);
   t.ok('a Biofeedback utility takes the Biofeedback path, attacking or defending', /atkWins \? ctx\.atkBiofeedback : ctx\.defBiofeedback/.test(src));
   const sheet = readFileSync(new URL('../scripts/sheets/SR3EActorSheet.js', import.meta.url), 'utf8');
+  t.eq('an attack starts at TN 4, another program at 6 (MDF p.26)', [AttackUtility.baseTN(AttackUtility.read(prog('Attack', 4))), AttackUtility.baseTN(null)], [4, 6]);
+  t.ok('a host Alert does not raise an attack (MDF p.25: Hacking tests only)', /const firstAlertPenalty = !utility && /.test(src) && /AttackUtility\.baseTN\(utility\) \+/.test(src));
   t.ok('a slot-loaded program keeps its multiplier when rolled', /category: u\.category \?\? '', multiplier: u\.multiplier/.test(sheet));
 }

@@ -1395,6 +1395,7 @@ Firewall and soak pool shown read-only in each corner for reference.
 - [ ] Drag the pack's **Attack** (Multiplier 0) onto a decker, rating 6. ⚔ Cybercombat: the dialog asks for the Damage Level (Light preselected) and says why; pick Serious → the card's damage reads `6S`.
 - [ ] A decker with only Browse or Decrypt attacks with `(MPCP)L`; rolling Browse from the Matrix tab shows successes only, no IC target.
 - [ ] A program named **Black Hammer**: the card's hit reads Biofeedback and offers the Willpower soak (VR-Hot Physical, VR-Cold Stun, AR immune); against IC it says there is no user.
+- [ ] Roll an Attack program from the sheet with a host Alert up: the window starts at **TN 4** (plus your own deck damage), and the Alert adds nothing.
 - [ ] An agent whose operator has an Attack utility uses it, with the same level question on the agent's ⚔.
 - [ ] A program rolled from a utility slot keeps its multiplier (x3 reads Moderate).
 

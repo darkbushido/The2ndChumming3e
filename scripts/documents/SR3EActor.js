@@ -849,9 +849,10 @@ export class SR3EActor extends Actor {
     const icActors   = isOffensive ? game.actors.filter(a => a.type === 'ic' && game.sr3e.isLiveActor(a) && (!_combatIds || _combatIds.has(a.id))) : [];
     const hostActors = game.actors.filter(a => a.type === 'host' && game.sr3e.isLiveActor(a));
 
-    const firstAlertPenalty = hostActors.length ? (hostActors[0]?.system?.derived?.alertTNPenalty ?? 0) : 0;
-    const defaultTN = 6 + mcmPenalty + firstAlertPenalty + defTnMod;   // defaulting TN modifier baked in
-    const tnLabel   = isOffensive ? 'Target System Rating' : 'System Rating / Threshold';
+    // An attack is cybercombat: base TN 4 (MDF p.26), and an Alert raises only tests on the Hacking skill (MDF p.25).
+    const firstAlertPenalty = !utility && hostActors.length ? (hostActors[0]?.system?.derived?.alertTNPenalty ?? 0) : 0;
+    const defaultTN = AttackUtility.baseTN(utility) + mcmPenalty + firstAlertPenalty + defTnMod;   // defaulting TN modifier baked in
+    const tnLabel   = isOffensive ? 'cybercombat, base 4' : 'System Rating / Threshold';
 
     const icOptions = isOffensive && icActors.length
       ? icActors.map(a => `<option value="${a.id}">${a.name} (Rating ${a.system.rating ?? 1}, Sys ${a.system.systemRating ?? 6})</option>`).join('')

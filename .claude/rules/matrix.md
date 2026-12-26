@@ -183,6 +183,7 @@ The character sheet's Matrix tab already lists the current node's prompts with a
   Crippler ×4, Gemini ×6, Looper ×10, Mr. Medkit ×6, Scrambler ×5, Tracker ×11), **Gray** (Blaster ×7, Dataworm ×10,
   Hydra ×12, Killer ×8, Tar Baby ×9), **Black** (Ripper ×6, Sparky ×26). ⚠ This list used to put Crippler, Gemini and
   Tracker in Gray, Killer in Black and Sparky in Gray — wrong against the book; fixed in the pack 2026-11.
+- **An attack starts at TN 4** (MDF p.26, `AttackUtility.baseTN`); a host Alert's +2 is for Hacking tests only (MDF p.25). Other programs start at 6.
 - ⚠ **IC damage = the stat block's Attack utility, as Overload** (TODO 292, `scripts/data/ic-damage.mjs`, `IcDamage`): every agent is
   `(Rating)L Overload` except Crippler M and Killer S (MDF pp.40-44). Overload goes on the Matrix Condition Monitor (p.26) — the
   cybercombat card labels it **Overload**, never Stun/Physical. **Ripper** (Nosebleed L) and **Sparky** (Killjoy S) also carry

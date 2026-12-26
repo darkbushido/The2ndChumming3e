@@ -12345,6 +12345,13 @@ MUTANTS.push(
     impl:   p => /attack|offensive/i.test(p?.system?.category ?? '') ? { level: 'S', biofeedback: false, stated: true } : null,
   },
   {
+    id:     'attack-utility-rolls-at-six',
+    suite:  'attack-utility',
+    module: '../scripts/data/attack-utility.mjs', klass: 'AttackUtility', method: 'baseTN',
+    was:    'an attack program started at TN 6, where cybercombat starts at 4 (MDF p.26)',
+    impl:   () => 6,
+  },
+  {
     id:     'av-rounds-ignored-against-people',
     suite:  'apds',
     ...APDSM, method: 'avActsAsApds',
