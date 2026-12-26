@@ -454,6 +454,7 @@ export class CharacterData extends foundry.abstract.TypeDataModel {
         realityFilter:   new BooleanField({ required: false, nullable: true, initial: null }),
         filterBorrowed:  new BooleanField({ initial: false }),
         trodes:          new BooleanField({ required: false, nullable: true, initial: null }),
+        iccm:            new BooleanField({ required: false, nullable: true, initial: null }),
       }),
       orthodoxRunState: new SchemaField({
         securityTally:   new NumberField({ integer: true, initial: 0, min: 0 }),
@@ -584,6 +585,7 @@ export class NpcData extends foundry.abstract.TypeDataModel {
         realityFilter:   new BooleanField({ required: false, nullable: true, initial: null }),
         filterBorrowed:  new BooleanField({ initial: false }),
         trodes:          new BooleanField({ required: false, nullable: true, initial: null }),
+        iccm:            new BooleanField({ required: false, nullable: true, initial: null }),
       }),
       orthodoxRunState: new SchemaField({
         securityTally:   new NumberField({ integer: true, initial: 0, min: 0 }),

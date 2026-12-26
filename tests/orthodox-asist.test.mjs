@@ -34,12 +34,34 @@ export async function run(t) {
   t.eq('own filter adds no TN', A.matrixTN({ realityFilter: true }, 'VR-Hot').mod, 0);
 
   const f = (deck, items) => A.flags({ orthodoxDeck: deck }, items);
-  t.eq('a default decker has nothing on', Object.values(f({ realityFilter: null, trodes: null }, [])), [false, false, false, false]);
+  t.eq('a default decker has nothing on', Object.values(f({ realityFilter: null, trodes: null }, [])), [false, false, false, false, false]);
   t.ok('a reality filter item pre-ticks', f({ realityFilter: null }, ['Reality Filter']).realityFilter);
   t.ok('…and the player can untick it', !f({ realityFilter: false }, ['Reality Filter']).realityFilter);
   t.ok('trodes pre-tick', f({ trodes: null }, ['Trodes']).trodes);
   t.ok('a Trode Jack is not the net', !f({ trodes: null }, ['Trode Jack']).trodes);
   t.ok('a datajack owner is not pre-ticked', !f({ trodes: null }, ['Trodes', 'Datajack']).trodes);
+
+  t.eq('jack out: the IC Rating', A.jackOutTN({ rating: 6 }).tn, 6);
+  t.eq('…+2 with the icon down', A.jackOutTN({ rating: 6, iconDown: true }).tn, 8);
+  t.eq('…−2 with an ICCM filter (p.21)', A.jackOutTN({ rating: 6, iccm: true }).tn, 4);
+  t.eq('…both, plus wounds', A.jackOutTN({ rating: 6, iconDown: true, iccm: true, extra: 2 }).tn, 8);
+  t.eq('…never under 2', A.jackOutTN({ rating: 2, iccm: true }).tn, 2);
+  t.eq('without ICCM: only the usual attribute', [A.resistAttrs('body', false), A.resistAttrs('willpower', false)], [['body'], ['willpower']]);
+  t.eq('with ICCM: Body and Willpower, either kind (p.21)', [A.resistAttrs('body', true), A.resistAttrs('willpower', true)], [['body', 'willpower'], ['body', 'willpower']]);
+  t.ok('an ICCM item pre-ticks', f({ iccm: null }, ['ICCM Biofeedback Filter']).iccm);
+  t.ok('…and can be unticked', !f({ iccm: false }, ['ICCM Biofeedback Filter']).iccm);
+
+  const card = read('scripts/documents/SR3EActor.js');
+  t.ok('the black IC card offers the ICCM tests and the jack-out button', card.includes('OrthodoxAsist.resistAttrs(r.resistAttr, iccm)')
+    && card.includes('game.sr3e.SR3EOrthoAsist.jackOutButton(ctx.deckerActorId'));
+  t.ok('the jack-out follow-up is registered', card.includes("orthoJackOut:      ['SR3EOrthoAsist', 'onJackOut']"));
+  const hooks = read('scripts/sr3e.js');
+  t.ok('the jack-out button is the decker\'s alone', /'sr-ortho-jackout-btn',\s+pl => _isDeciderId\(pl\.deckerActorId\)/.test(hooks));
+  const flow = read('scripts/SR3EOrthoAsist.js');
+  t.ok('the dialog figures its TN from the pure rule, wired by render', flow.includes('OrthodoxAsist.jackOutTN(') && flow.includes('render: (_event, dialog)'));
+  const ic = read('scripts/SR3EOrthoIC.js');
+  t.ok('sparky offers the Willpower test with ICCM', ic.includes('Resist the sparky jolt (Willpower, ICCM'));
+  t.ok('the brain shot pre-ticks from the same flag', ic.includes("OrthodoxAsist.flagsOf(decker).iccm ? 'checked'"));
 
   const actor = read('scripts/documents/SR3EActor.js');
   const at = actor.indexOf('💻 Orthodox Matrix Init');
@@ -49,7 +71,7 @@ export async function run(t) {
     && /HackingPool\.figure\(matrixRuleset, [^\n]*poolMpcp, poolMccp/.test(actor));
   t.ok('the System Test adds the borrowed filter', actor.includes('+ asistTN.mod);'));
   const sheet = read('scripts/sheets/SR3EActorSheet.js');
-  for (const k of ['pureDNI', 'realityFilter', 'filterBorrowed', 'trodes']) t.ok(`the Orthodox Matrix tab ticks ${k}`, sheet.includes(`_tick('${k}'`));
+  for (const k of ['pureDNI', 'realityFilter', 'filterBorrowed', 'trodes', 'iccm']) t.ok(`the Orthodox Matrix tab ticks ${k}`, sheet.includes(`_tick('${k}'`));
   t.ok('the tick action is registered', sheet.includes('toggleAsist:        SR3EActorSheet._onToggleAsist'));
   const models = read('scripts/data/ActorDataModels.js');
   t.eq('both character and NPC models declare the filter', models.split('realityFilter:').length - 1, 2);

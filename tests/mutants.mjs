@@ -12357,5 +12357,19 @@ MUTANTS.push(
     was:    'VR-Hot Matrix Initiative was Reaction plus Response only: no pure DNI, reality filter or trodes (Matrix pp.18-20)',
     impl:   ({ reaction = 0, response = 0 } = {}) => ({ reaction: reaction + 2 * response, dice: 1 + response, lines: [] }),
   },
+  {
+    id:     'iccm-no-help-jacking-out',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'jackOutTN',
+    was:    'an ICCM filter did nothing to the jack-out test (Matrix p.21: -2)',
+    impl:   ({ rating = 0, iconDown = false, extra = 0 } = {}) => ({ tn: Math.max(2, rating + (iconDown ? 2 : 0) + extra), lines: [] }),
+  },
+  {
+    id:     'iccm-one-resistance-test',
+    suite:  'orthodox-asist',
+    module: '../scripts/data/orthodox-asist.mjs', klass: 'OrthodoxAsist', method: 'resistAttrs',
+    was:    'an ICCM filter never offered the second Damage Resistance Test (Matrix p.21: Body and Willpower)',
+    impl:   usual => [usual],
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

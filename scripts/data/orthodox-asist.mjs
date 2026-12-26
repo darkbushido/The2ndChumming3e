@@ -13,6 +13,9 @@
  * - Trodes (p.18): Matrix Reaction halved (round down, minimum 1) and at most 2D6. Read here as halving the Reaction after
  *   every bonus, before any wound penalty.
  * - Response Increase (p.20): +2 and +1D6 a level, cumulative with the two above.
+ * - ICCM biofeedback filter (p.21, p.109): −2 on the jack-out Willpower Test; against black IC (lethal or non-lethal) and
+ *   sparky IC, a Damage Resistance Test with Body AND one with Willpower, the better one used. No help against what
+ *   psychotropic IC does to the mind.
  */
 
 const whole = n => Math.max(0, Math.floor(Number(n) || 0));
@@ -37,6 +40,7 @@ export const OrthodoxAsist = {
       filterBorrowed: d.filterBorrowed === true,
       // A "Trode Jack" is a connector, not the net; a datajack owner is taken to plug in that way.
       trodes:         d.trodes ?? (has(/\btrodes?\b(?!\s*jack)/i) && !has(/datajack/i)),
+      iccm:           d.iccm ?? has(/iccm/i),
     };
   },
 
@@ -82,6 +86,23 @@ export const OrthodoxAsist = {
   effectiveMpcp(mpcp, filterOn) {
     if (mpcp === null || mpcp === undefined) return mpcp;
     return filterOn ? Math.max(0, Number(mpcp) - 1) : mpcp;
+  },
+
+  /** The attributes a black IC or sparky hit is resisted with: the usual one, or both with an ICCM filter (p.21, p.109). */
+  resistAttrs(usual, iccm) {
+    return iccm ? ['body', 'willpower'] : [usual];
+  },
+
+  /**
+   * The jack-out test after a black IC hit: Willpower against the IC's Rating (+2 with the icon down, SR3 p.230), −2 with
+   * an ICCM filter (p.21). `extra` is the decker's wounds and standing modifiers. → { tn, lines }
+   */
+  jackOutTN({ rating = 0, iconDown = false, iccm = false, extra = 0 } = {}) {
+    const lines = [`IC Rating ${whole(rating)}`];
+    let tn = whole(rating);
+    if (iconDown) { tn += 2; lines.push('Icon down +2 (SR3 p.230)'); }
+    if (iccm) { tn -= 2; lines.push('ICCM filter −2 (Matrix p.21)'); }
+    return { tn: Math.max(2, tn + (Number(extra) || 0)), lines };
   },
 
   /** What the interface adds to a test in the Matrix. → { mod, note } */

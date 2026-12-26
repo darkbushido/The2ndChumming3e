@@ -2737,6 +2737,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         ${_tick('realityFilter', 'Reality filter on', '+2 Matrix Reaction and +1D6, effective MPCP 1 lower (Matrix pp.19-20). Switching takes a Complex Action and counts from the next Combat Turn.')}
         ${_tick('filterBorrowed', 'Filter is someone else\'s', 'A filter made for another user: no bonus and +2 to target numbers (Matrix p.20).')}
         ${_tick('trodes', 'Trodes', 'Instead of a datajack: Matrix Reaction halved (minimum 1) and at most 2D6 (Matrix p.18). Fitting them takes 3 Combat Turns.')}
+        ${_tick('iccm', 'ICCM filter', 'Jack-out test −2 against black IC; black IC and sparky are resisted with Body and Willpower, the better used (Matrix p.21, p.109). No help against psychotropic effects.')}
       </div>
       ${asist.realityFilter ? `<div style="font-size:11px;color:var(--sr-amber);margin-bottom:6px">Reality filter: effective MPCP ${asistMpcp} (persona programs and Hacking Pool).</div>` : ''}
 

@@ -6128,6 +6128,7 @@ _prepareCharacter(sys, attr) {
     orthoScout:        ['SR3EOrthoIC', 'onScout'],               // TODO 430 — scout IC's probing Attack Test, Matrix p.104
     orthoPsycho:       ['SR3EOrthoIC', 'onPsycho'],              // TODO 430 — the Willpower Test against psychotropic IC, Matrix p.108
     orthoBrain:        ['SR3EOrthoIC', 'onBrain'],               // TODO 430 — cerebropathic IC's last shot at the brain, Matrix p.107
+    orthoJackOut:      ['SR3EOrthoAsist', 'onJackOut'],           // TODO 441 — the jack-out test under black IC, SR3 p.230
     orthoMpcp:         ['SR3EOrthoIC', 'onMpcp'],                // TODO 404 — ripper / blaster / sparky / black IC against the MPCP, SR3 pp.228-230
     hostRunTest:       ['SR3EHostRun', 'testRolled'],            // TODO 120 — Logon to System / Terminate Session, MDF p.17
     conjUncontrolled:  ['SR3EConjuring', 'uncontrolledRolled'],   // TODO 421 — an uncontrolled elemental's Force (6) Test, SR3 p.186
@@ -15884,7 +15885,7 @@ _prepareCharacter(sys, attr) {
     // Lethal black IC only kills a user on a HOT ASIST; on a cold one it acts as non-lethal (Matrix p.109).
     const kind = OrthodoxIC.effectiveBlack(listed, decker?.system?.matrixUserMode);
     const r = OrthodoxBlackIC.deckerResist(kind, staged, hardening);
-    const soakCtx = JSON.stringify({
+    const soakCtx = {
       attackerActorId: ctx.icActorId,
       targetActorId:   ctx.deckerActorId,
       isMelee:         false,
@@ -15896,14 +15897,20 @@ _prepareCharacter(sys, attr) {
       noArmor:         true,
       noArmorNote:     `Black IC: Hardening already taken off the Power; no Hacking Pool (Karma Pool allowed) — ${OrthodoxBlackIC.PAGE}`,
       noKnockdown:     true,
-    }).replace(/'/g, '&#39;');
-    const attr = r.resistAttr === 'body' ? 'Body' : 'Willpower';
+    };
+    // An ICCM filter gives a second test with the other attribute; the decker keeps the better (Matrix p.21).
+    const iccm = !!decker && OrthodoxAsist.flagsOf(decker).iccm;
+    const soakButtons = OrthodoxAsist.resistAttrs(r.resistAttr, iccm).map(a => `<div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${
+      JSON.stringify({ ...soakCtx, resistAttr: a }).replace(/'/g, '&#39;')
+    }'>🛡 ${ctx.deckerName}: Resist the black IC (${a === 'body' ? 'Body' : 'Willpower'})</button></div>`).join('\n      ');
     return `<div class="sr-staging-result" style="color:var(--sr-red)">☠ ${kind === 'lethal' ? 'Lethal' : 'Non-lethal'} black IC:
         <strong>${r.power}${r.level} ${r.isStun ? 'Stun (Mental)' : 'Physical'}</strong> to ${ctx.deckerName} as well as the icon (${OrthodoxBlackIC.PAGE})</div>
       <div class="sr-roll-meta" style="font-size:11px">Jacking out now takes a Complex Action and a Willpower (${OrthodoxBlackIC.jackOutTN(ctx.icRating)}) Test,
         and the IC gets one more attack first; with the icon down its Rating counts +2.</div>
       ${kind !== listed ? `<div class="sr-roll-meta" style="font-size:11px">${ctx.deckerName} is on a cold ASIST: lethal black IC acts as non-lethal (Matrix p.109).</div>` : ''}
-      <div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${ctx.deckerName}: Resist the black IC (${attr})</button></div>
+      ${iccm ? `<div class="sr-roll-meta" style="font-size:11px">ICCM filter: roll both, use the better and assign only that wound; Karma Pool dice go on the one chosen (Matrix p.21).</div>` : ''}
+      ${soakButtons}
+      ${game.sr3e.SR3EOrthoAsist.jackOutButton(ctx.deckerActorId, ctx.icRating, ctx.deckerName)}
       ${game.sr3e.SR3EOrthoIC.variantHtml(ctx, staged)}
       ${game.sr3e.SR3EOrthoIC.blackPartingShot(ctx)}`;
   }

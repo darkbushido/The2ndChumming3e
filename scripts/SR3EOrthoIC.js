@@ -11,6 +11,7 @@ import { OrthodoxCybercombat as CC } from './data/orthodox-cybercombat.mjs';
 import { OrthodoxBlackIC } from './data/orthodox-black-ic.mjs';
 import { NeuroImplants } from './data/neuro-implants.mjs';
 import { HackingPool } from './data/hacking-pool.mjs';
+import { OrthodoxAsist } from './data/orthodox-asist.mjs';
 import { utilityRating } from './data/orthodox-maneuvers.mjs';
 
 const SYS = 'The2ndChumming3e';
@@ -316,14 +317,16 @@ export class SR3EOrthoIC {
     let extra = '';
     if (ctx.kind === 'sparky') {
       const dmg = IC.sparkyDamage({ rating: ctx.rating, successes: res.successes, hardening: ctx.hardening });
-      const soakCtx = json({ attackerActorId: ctx.icActorId, targetActorId: ctx.deckerActorId, isMelee: false,
+      const soak = { attackerActorId: ctx.icActorId, targetActorId: ctx.deckerActorId, isMelee: false,
         stagedPower: dmg.power, stagedLevel: dmg.level, isStun: true, rawDamage: `${dmg.power}${dmg.level}`,
         resistAttr: 'body', noArmor: true, noKnockdown: true,
-        noArmorNote: `Sparky IC: Hardening already taken off the Power — ${IC.PAGES.sparky}` });
+        noArmorNote: `Sparky IC: Hardening already taken off the Power — ${IC.PAGES.sparky}` };
+      const soakCtx = json(soak);
       extra = `<div class="sr-staging-result" style="color:var(--sr-red)">⚡ The jolt also does <strong>${dmg.power}${dmg.level} Stun</strong> to ${esc(ctx.deckerName)}
           (${ctx.rating}M staged up 1 per 2 successes, Hardening off the Power; non-lethal, ${IC.PAGES.sparky}).</div>
         <div class="sr-roll-meta" style="font-size:11px">The book's example resists it with Body. A deck with an ICCM biofeedback filter may roll Body or Willpower and keep the better (Matrix p.109).</div>
-        <div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${esc(ctx.deckerName)}: Resist the sparky jolt (Body)</button></div>`;
+        <div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${esc(ctx.deckerName)}: Resist the sparky jolt (Body)</button></div>
+        ${OrthodoxAsist.flagsOf(actorFrom(ctx.deckerActorId)).iccm ? `<div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${json({ ...soak, resistAttr: 'willpower' })}'>🛡 ${esc(ctx.deckerName)}: Resist the sparky jolt (Willpower, ICCM: use the better)</button></div>` : ''}`;
     }
     const lost = res.successes
       ? `<div class="sr-staging-result" style="color:var(--sr-red)">✗ ${plural(res.successes, 'success', 'successes')}: MPCP ${ctx.mpcp} → <strong>${loss.value}</strong>
@@ -743,7 +746,7 @@ export class SR3EOrthoIC {
           (${IC.PAGES.cerebropathic}).</p>
         <div style="display:flex;gap:10px">${SR3EOrthoIC.field('oic-dice', 'Dice (2 × Rating)', t.dice, { min: 1, max: 80 })}${SR3EOrthoIC.field('oic-tn', 'TN', t.tn, { min: 2, max: 30 })}</div>
         <label><input type="checkbox" id="oic-cold" ${decker.system.matrixUserMode === 'VR-Cold' ? 'checked' : ''}> Cold ASIST (immune)</label>
-        <label><input type="checkbox" id="oic-iccm" ${decker.items.some(i => /iccm/i.test(i.name)) ? 'checked' : ''}> ICCM biofeedback filter (half)</label>`,
+        <label><input type="checkbox" id="oic-iccm" ${OrthodoxAsist.flagsOf(decker).iccm ? 'checked' : ''}> ICCM biofeedback filter (half)</label>`,
       read: el => ({ dice: parseInt(el.querySelector('#oic-dice').value) || 1, tn: parseInt(el.querySelector('#oic-tn').value) || 2,
         cold: el.querySelector('#oic-cold').checked, iccm: el.querySelector('#oic-iccm').checked }),
     });
