@@ -12584,3 +12584,10 @@ Both are Initiative rules, so they need a decision on where the modifier enters 
 
 Ours rolls the Surprise Test and forgets it. Upstream (622ef871, `scripts/SR3ESurprise.js`) keeps the result for the Combat Turn and says who may not
 act against, or use Combat Pool against, whom (SR3 pp.108-109; read the pages first). Warn, never refuse; cleared at the end of the Combat Turn.
+## 438. ✅ Book-page tooltips on the buttons and headings — **from the upstream review, 2026-12-25** (99f69e9d)
+
+**Group:** ✨ Features & UI · **Systems:** books, chat-cards
+
+Upstream shows "SR3 p.123" in a tooltip on its sheet headings and action buttons, from one table (`scripts/SR3EPageRefs.js`, commit 622ef871, MIT).
+Ours has pages only in some titles. One table of `action → book, page`, applied after render, with the book named before the page. Every page is
+checked against the PDF, not copied from theirs. A test: every key matches a real `data-action`, every page is inside its book.

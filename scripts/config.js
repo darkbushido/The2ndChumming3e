@@ -1371,7 +1371,7 @@ export const SR3E = {
 
   fireModes:      ['SS', 'SA', 'BF', 'FA'],
 
-  // ── Electronic Warfare (Flux / Footprint / ECM / ECCM / MIJI) — R3 p.36-40,137-138,144-145 ──
+  // ── Electronic Warfare (Flux / Footprint / ECM / ECCM / MIJI) — R3 pp.36-40, 83, 144-145; SR3 p.137 ──
   electronicWarfare: {
     // Signal-monitor channels (10 boxes each).
     channels: [
@@ -1398,7 +1398,7 @@ export const SR3E = {
       interference: { label: 'Interference', channels: ['system'],                        tnStat: 'protocolModule', desc: 'Override battle — loser dumped, winner takes control.' },
     },
     infiltrationTurns: 10,   // base time for an infiltration attempt (combat turns)
-    // Flux Rating → broadcast range in metres (R3 p.137). 10+ uses (2×Flux)+10 km.
+    // Flux Rating → broadcast range in metres (SR3 p.137). 10+ uses (2×Flux)+10 km.
     fluxRange: [250, 1000, 2000, 4000, 6000, 9000, 12000, 16000, 20000, 25000],
   },
 

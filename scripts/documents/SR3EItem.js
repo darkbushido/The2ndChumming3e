@@ -2391,7 +2391,7 @@ export class SR3EItem extends Item {
     const defaultTN       = Math.max(2, baseSig);
 
     // Signal-degradation modifiers on the firing vehicle's network: manual gunnery suffers the
-    // Simsense penalty, indirect fire the System penalty (R3 p.145). Folded into the TN live.
+    // Simsense penalty, indirect fire the System penalty (R3 pp.37-38). Folded into the TN live.
     const SR3EActor = game.sr3e.SR3EActor;
     const simMod = SR3EActor._signalTierMod(weapon.actor?.system?.signalMonitor?.simsense ?? 0);
     const sysMod = SR3EActor._signalTierMod(weapon.actor?.system?.signalMonitor?.system ?? 0);

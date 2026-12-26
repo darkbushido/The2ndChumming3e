@@ -2,6 +2,7 @@ import { actorFrom } from '../data/actor-ref.mjs';
 import { OrthodoxTarIC } from '../data/orthodox-tar-ic.mjs';
 import { OrthodoxIC } from '../data/orthodox-ic.mjs';   // TODO 404 — what each type does
 import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';   // TODO 403 — the IC icon's monitor
+import { PageRefs } from '../data/page-refs.mjs';   // 📖 TODO 438
 // SR3E IC Sheet — Orthodox SR3 matrix rules (SR3 Core p.212–223)
 // Registered in place of SR3EICSheet when game setting matrixRuleset === 'orthodox'.
 //
@@ -77,6 +78,7 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
   }
 
   _onRender(_context, _options) {
+    PageRefs.apply(this.element, 'ic-orthodox');
     // TODO: wire drag-drop from actor directory to set host link
   }
 

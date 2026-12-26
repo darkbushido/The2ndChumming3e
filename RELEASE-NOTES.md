@@ -70,6 +70,10 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 - ⚠ **Belted ammunition adds rounds/100 to Availability** (SR3 p.281 footnote): the AV Assault Cannon Belt (100) is 17/2wks.
 - ⚠ **Northrup Wasp Load is 72** (R3 p.184), following the later book over SR3 p.311's 68.
 
+### Book pages on the sheets
+
+- **Hover a rules button or heading to see its book and page** (TODO 438): attacks, tests, spells, Karma, vehicles, Matrix (the page of the ruleset you play) and more. Buttons that are not a printed rule show none.
+
 ### The character importer (Nullsheen)
 
 - ⚠ **Imported cyberware, bioware and adept powers now do something.** Their Attribute, Reaction and Initiative bonuses were left off, so an imported Wired Reflexes or Improved Reflexes gave nothing. **The migration fills them in on characters already imported** — only where every bonus is still blank — so check those characters' Reaction and Initiative after updating, and take out any bonus you had added by hand to the Attribute itself.

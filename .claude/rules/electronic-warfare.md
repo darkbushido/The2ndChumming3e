@@ -5,7 +5,7 @@ paths:
   - "tests/ew-skill.test.mjs"
   - "tests/e2e/miji.spec.mjs"
 ---
-# Electronic Warfare — Flux / Footprint / ECM / ECCM / MIJI  · *R3 p.36-40, 96, 137-138, 144-145; SR3 p.157*
+# Electronic Warfare — Flux / Footprint / ECM / ECCM / MIJI  · *R3 pp.36-40, 43, 83, 144-145; SR3 pp.137, 157*
 
 **Stats:**
 - **Rigger** `system.ew`: `deckRating`, `fluxRating`, `protocolModule` (Matrix tab, "Rigger — Electronic
@@ -25,7 +25,7 @@ Test and ECCM regeneration only**; Infiltration rolls EW alone (R3 p.37, Trixie:
 (`.signal-faded`, guards in `_onSignalBox`/`_onSignalDamage`). MIJI `applyDegradation` sets the breach flag.
 Tiers (`SR3E.electronicWarfare.degradationTiers`): 1-3 +1, 4-6 +2, 7-9 +3, 10 = channel lost.
 
-**Degradation effects** (R3 p.145):
+**Degradation effects** (R3 pp.37-38):
 - **Simsense on a VCR-jacked rigger = wound-equivalent, automatic.** `SR3EActor._jackedSignalMod` (the drone
   with `controlMode==='vcr'`) adds the tier to **every** `rollPool` (opt-out `skipSignalMod`) and subtracts it
   from VCR initiative in both `rollInitiative` sites. Helpers `_signalTierMod`/`_vehicleSimsenseMod`. Simsense
@@ -61,7 +61,7 @@ detectInfiltration/advanceInfiltration/eccmRepair/reduceFootprint`.
 vs GM TN (4; complex 8+), +2 secondary drone, + Command degradation (prefilled). `vehicle.rollPool`;
 0 none · 1 literal · 2+ leeway. From 📡 on the Stats tab and the Vehicle Tools HUD.
 
-**IVIS** (R3 p.96, `SR3EMIJI.openIVIS(rigger)`), a rigger test: Small Unit Tactics (Vehicle Tactics) vs TN 5
+**IVIS** (R3 p.43, `SR3EMIJI.openIVIS(rigger)`), a rigger test: Small Unit Tactics (Vehicle Tactics) vs TN 5
 (+ System degradation). Hits split between announced Comprehension bonus dice and the **IVIS Pool**
 (`system.ew.ivisPool {value,max}`, −1 / Clear on the Matrix tab, refreshed to max each round by
 `updateCombat`). From 📶 IVIS Test and a Token-HUD button on tokens with that skill. Actions `ivisTest/ivisSpend/ivisClear`.

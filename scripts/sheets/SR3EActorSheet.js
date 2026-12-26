@@ -53,6 +53,7 @@ import { AstralPerception } from '../data/astral-perception.mjs';
 import { WuFa } from '../data/wu-fa.mjs';
 import { TwoWeapon } from '../data/two-weapon.mjs';
 import { SpiritAttack } from '../data/spirit-attack.mjs';
+import { PageRefs } from '../data/page-refs.mjs';   // 📖 TODO 438
 
 /**
  * SR3EActorSheet — V2 Application framework (Foundry v13+).
@@ -331,6 +332,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
   // This is the correct place for Foundry hook registration — _replaceHTML
   // is skipped on the very first render (_insertElement is used instead).
   _onRender(context, options) {
+    PageRefs.apply(this.element, 'character');
     super._onRender?.(context, options);
     this._registerPersistentHooks();
     this._enrichBioFields();
@@ -2631,7 +2633,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         ${_f('protocolModule', 'Protocol', 'Protocol-emulation module rating — defender TN for Meaconing/Intrusion/Interference')}
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0">
-        <button type="button" class="btn-sm" data-action="ivisTest" title="BattleTac IVIS Test — Small Unit Tactics vs TN 5 (R3 p.96)">📶 IVIS Test</button>
+        <button type="button" class="btn-sm" data-action="ivisTest" title="BattleTac IVIS Test — Small Unit Tactics vs TN 5 (R3 p.43)">📶 IVIS Test</button>
         <span style="font-size:12px">IVIS Pool: <strong>${ivisVal}</strong> / ${ivisMax}</span>
         <button type="button" class="btn-xs" data-action="ivisSpend" ${ivisVal > 0 ? '' : 'disabled'} title="Spend 1 IVIS Pool die">−1</button>
         <button type="button" class="btn-xs" data-action="ivisClear" ${ivisMax > 0 ? '' : 'disabled'} title="Expire the IVIS Pool (task complete / new task)">Clear</button>

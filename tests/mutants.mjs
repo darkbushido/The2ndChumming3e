@@ -12483,5 +12483,33 @@ MUTANTS.push(
     was: 'The Surprise Test rolled and forgot the result',
     source: { file: 'scripts/SR3EEdgesFlaws.js', to: 'followUp: game.sr3e.SR3ESurprise?.followUp(actor),', from: '' },
   },
+  {
+    id:     'page-ref-replaces-the-tooltip',
+    suite:  'page-refs',
+    module: '../scripts/data/page-refs.mjs', klass: 'PageRefs', method: 'merge',
+    was:    'guard for TODO 438: a page reference written over a control\'s own hover text would lose it',
+    impl:   (el, ref) => { if (ref) el.setAttribute('data-tooltip', ref); },
+  },
+  {
+    id:     'page-ref-doubled-on-rerender',
+    suite:  'page-refs',
+    was:    'guard for TODO 438: a re-rendered sheet, or a title that already cites a page, must not get a second reference',
+    module: '../scripts/data/page-refs.mjs', klass: 'PageRefs', method: 'merge',
+    impl:   (el, ref) => {
+      const tip = el.getAttribute('data-tooltip') ?? el.getAttribute('title');
+      if (ref) el.setAttribute(el.getAttribute('title') ? 'title' : 'data-tooltip', tip ? `${tip} — ${ref}` : ref);
+    },
+  },
+  {
+    id:     'page-ref-wrong-ruleset-book',
+    suite:  'page-refs',
+    module: '../scripts/data/page-refs.mjs', klass: 'PageRefs', method: 'resolve',
+    was:    'guard for TODO 438: an Orthodox table shown the Defragged page for the same button',
+    impl:   entry => {
+      let e = entry;
+      while (e && !Array.isArray(e)) e = e.defragged ?? e.character ?? Object.values(e)[0];
+      return !e ? [] : Array.isArray(e[0]) ? e : [e];
+    },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

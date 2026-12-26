@@ -2146,7 +2146,7 @@ On each vehicle's **Electronic Warfare tab**: set ECM, ECCM, Flux.
 | Secondary-drone tick | +2 to Final TN |
 | Command channel at 5 boxes | degradation pre-fills +2 |
 
-### IVIS Test (BattleTac, R3 p.96)
+### IVIS Test (BattleTac, R3 p.43)
 
 12. On a **rigger** with a Small Unit Tactics (or Vehicle Tactics) skill: Matrix tab → EW block →
     **📶 IVIS Test** (also a tower-broadcast button on that character's token HUD). Setup dialog
@@ -5673,3 +5673,12 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [ ] End the surprised character's turn (the player's End Turn and the GM's): the tag and warnings go. A new round: all gone without touching anything.
 - [ ] GM window: change successes and sides, tick a name by hand, tick *action passed*, **Clear surprise**; each rewrites the card and tracker.
 
+## 245. 📖 Book pages in the sheets' tooltips (TODO 438; JS only, **reload all clients**)
+*Checked by unit and source tests only; nothing here has been seen in a live client.*
+
+- [ ] On a character sheet, hover 🎲 on an Attribute, a Skill, a gun and Initiative: each shows its hover text, if it had one, then the book and page. Edit, delete and the tabs show no page.
+- [ ] Hover *Reset All Pools*: one tooltip, not two. Change a number so the sheet re-renders: the page is still named once.
+- [ ] Heal / Perception / Surprise, which already cite a page, show it once.
+- [ ] Headings (Adept Powers, Sorcery, Conjuring, Firearms, Derived Pools) show a page on hover.
+- [ ] Matrix tab: Dumpshock names Matrix Defragged p.27; switch the world to Orthodox and it names SR3 p.227.
+- [ ] A vehicle's gun cites SR3 pp.151-153; an Orthodox IC's Initiative SR3 p.223; a ward's condition boxes SR3 p.176; an agent's and a host's buttons show Matrix Defragged pages.
