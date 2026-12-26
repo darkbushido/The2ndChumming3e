@@ -6,6 +6,7 @@
  */
 import { OrthodoxShutdown as SD } from './data/orthodox-shutdown.mjs';
 import { OrthodoxPaydata as PD, BASE_VALUE } from './data/orthodox-paydata.mjs';
+import { OrthodoxSheafTables as ST } from './data/orthodox-sheaf-tables.mjs';
 import { OrthodoxCybercombat } from './data/orthodox-cybercombat.mjs';
 import { OrthodoxMode } from './data/orthodox-mode.mjs';
 import { actorFrom, actorRef, holders } from './data/actor-ref.mjs';
@@ -252,8 +253,135 @@ export class SR3EOrthoHost {
     </div>`;
   }
 
+  // ── Random security sheaf and Nasty Surprises · Matrix pp.113-116 ────────────
+
+  static stepRows(rows) {
+    return rows.map((r, i) => `<tr><td><input type="number" class="sh-tally" data-i="${i}" value="${r.tally}" min="0" style="width:56px"></td>
+      <td><input type="text" class="sh-event" data-i="${i}" value="${esc(r.event).replace(/"/g, '&quot;')}" style="width:100%"></td></tr>`).join('');
+  }
+
+  /** The GM's window: a rolled sheaf, editable, written to the host only on a button. */
+  static async openSheaf(host) {
+    if (!game.user.isGM || !host) return;
+    const code = host.system.orthodoxSecurityCode ?? 'Green';
+    const sv = host.system.orthodoxSecurityValue ?? 0;
+    if (!sv) ui.notifications.warn('This host has no Security Value set — IC ratings use the lowest column.');
+    const existing = host.system.triggerSteps ?? [];
+    for (;;) {
+      const rows = ST.generate({ code, securityValue: sv });
+      let again = false, out = null, append = false;
+      const read = dialog => [...dialog.element.querySelectorAll('.sh-tally')].map((el, i) => ({
+        tally: parseInt(el.value, 10) || 0,
+        event: dialog.element.querySelectorAll('.sh-event')[i]?.value ?? '',
+      }));
+      const after = { label: 'Add after the current steps', action: 'append', default: true, callback: (_e, _b, d) => { out = read(d); append = true; } };
+      const replace = { label: existing.length ? `Replace the ${existing.length} current step${existing.length === 1 ? '' : 's'}` : 'Use this sheaf',
+        action: 'replace', default: !existing.length, callback: (_e, _b, d) => { out = read(d); } };
+      await foundry.applications.api.DialogV2.wait({
+        window: { title: `${host.name}: random security sheaf` },
+        position: { width: 620 },
+        content: `<p style="margin:0 0 6px;font-size:11px">Matrix pp.113-116: ${esc(code)} host, Security Value ${sv}. Edit any line. IC the system cannot play
+          (constructs, options, traps) are text for you; add the IC actors you want on the IC tab.</p>
+          <div style="max-height:380px;overflow-y:auto"><table style="width:100%;font-size:12px"><thead><tr><th>Tally</th><th>Event</th></tr></thead>
+          <tbody>${SR3EOrthoHost.stepRows(rows)}</tbody></table></div>`,
+        buttons: [
+          ...(existing.length ? [after] : []),
+          replace,
+          { label: '🎲 Re-roll', action: 'reroll', callback: () => { again = true; } },
+          { label: 'Cancel', action: 'cancel' },
+        ],
+        render: (_event, dialog) => SR3EOrthoHost.wireSheaf(dialog.element),
+      });
+      if (again) continue;
+      if (!out) return;
+      const current = foundry.utils.deepClone(host.system.triggerSteps ?? []);
+      await host.update({ 'system.triggerSteps': append ? ST.appendSteps(current, out) : out });
+      return;
+    }
+  }
+
+  static wireSheaf(el) {
+    for (const input of el.querySelectorAll('.sh-tally, .sh-event')) {
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+    }
+  }
+
+  /** One Nasty Surprise: shown to the GM, added to the host's notes only if they say so. */
+  static async openSurprise(host) {
+    if (!game.user.isGM || !host) return;
+    for (;;) {
+      const got = ST.nastySurprise(host.system.orthodoxSecurityValue ?? 0);
+      let again = false, keep = false;
+      await foundry.applications.api.DialogV2.wait({
+        window: { title: `${host.name}: Nasty Surprise` },
+        content: `<p style="margin:0;font-size:13px">2D6 = ${got.roll}: <strong>${esc(got.text)}</strong></p>
+          <p style="margin:6px 0 0;font-size:11px">Matrix p.116. It is yours to stage; nothing is added to the sheaf or the IC.</p>`,
+        buttons: [
+          { label: 'Add to host Notes', action: 'keep', default: true, callback: () => { keep = true; } },
+          { label: '🎲 Re-roll', action: 'reroll', callback: () => { again = true; } },
+          { label: 'Close', action: 'close' },
+        ],
+      });
+      if (again) continue;
+      if (keep) {
+        const notes = host.system.notes ?? '';
+        await host.update({ 'system.notes': `${notes}${notes ? '\n' : ''}Nasty Surprise: ${got.text}` });
+      }
+      return;
+    }
+  }
+
+  static sheafPanel() {
+    const btn = (action, label) => `<button type="button" data-action="${action}" style="padding:3px 10px;font-size:12px;cursor:pointer;width:auto">${label}</button>`;
+    return `<div style="display:flex;gap:6px;margin-top:8px">${btn('randomSheaf', '🎲 Random sheaf… (Matrix pp.113-116)')}${btn('nastySurprise', '☠ Nasty Surprise')}</div>`;
+  }
+
+  // ── A tally passes a trigger step · SR3 p.210 ─────────────────────────────────
+
+  /** GM only, whatever raised the tally: the steps just passed, with what they call for offered as buttons. */
+  static async promptSteps(decker, before, now) {
+    const host = actorFrom(decker.system?.orthodoxRunState?.currentHostId);
+    if (!host) return;
+    const passed = ST.crossedSteps(host.system.triggerSteps, before, now);
+    if (!passed.length) return;
+    const hostRef = actorRef(host);
+    const lines = passed.map(s => {
+      const offers = ST.stepOffers(s.event);
+      return `<div style="font-size:12px;margin:3px 0"><strong>${s.tally}</strong> — ${esc(s.event) || '(no event written)'}</div>`
+        + (offers.alert ? button('sr-sheaf-alert-btn', { hostId: hostRef, level: offers.alert }, `⚠ Set ${offers.alert} alert (host and its deckers)`) : '')
+        + (offers.shutdown ? button('sr-sheaf-shutdown-btn', { hostId: hostRef }, '⏻ Start shutdown…') : '');
+    }).join('');
+    await SR3EOrthoHost.whisper(card(`⚠ Trigger step passed — ${esc(host.name)}`,
+      `${meta(`${esc(decker.name)}'s security tally: ${before} → ${now}. Deploying any IC it names is yours (IC tab).`)}${lines}`,
+      'var(--sr-amber)'));
+  }
+
+  /** The GM's click: the alert on the host, and on each logged-on decker (theirs is what raises System Test targets, SR3 p.211). */
+  static async setAlert(pl) {
+    const host = actorFrom(pl.hostId);
+    if (!host) return void ui.notifications.warn('That host is gone.');
+    await host.update({ 'system.orthodoxAlertLevel': pl.level });
+    for (const decker of SR3EOrthoHost.deckersOn(host)) {
+      await decker.update({ 'system.orthodoxRunState.alertLevel': pl.level });
+    }
+  }
+
+  static async startFromSheaf(pl) {
+    await SR3EOrthoHost.openShutdownDialog(actorFrom(pl.hostId));
+  }
+
   /** A new combat round while a host shuts down reminds the GM; the button carries the turn, so two cards cannot count twice. */
   static registerHooks() {
+    Hooks.on('preUpdateActor', (actor, changes, options) => {
+      if (foundry.utils.getProperty(changes, 'system.orthodoxRunState.securityTally') === undefined) return;
+      options.sr3eOrthoTallyBefore = actor.system.orthodoxRunState?.securityTally ?? 0;
+    });
+    Hooks.on('updateActor', async (actor, changes, options) => {
+      const now = foundry.utils.getProperty(changes, 'system.orthodoxRunState.securityTally');
+      if (now === undefined || options?.sr3eOrthoTallyBefore === undefined) return;
+      if (game.users.activeGM?.id !== game.user.id || ruleset() !== 'orthodox') return;
+      await SR3EOrthoHost.promptSteps(actor, options.sr3eOrthoTallyBefore, now);
+    });
     Hooks.on('updateCombat', async (combat, changes) => {
       if (!('round' in changes) || game.users.activeGM?.id !== game.user.id || ruleset() !== 'orthodox') return;
       if ((changes.round ?? 0) < 2) return;

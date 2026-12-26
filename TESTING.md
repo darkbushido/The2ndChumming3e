@@ -5641,3 +5641,10 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 Paydata (Matrix p.50):
 - [ ] **💰 Paydata…** on the host sheet rolls points, a file size for each and its defence by the host's Security Code. **Re-roll** changes them; **Keep on this host** brings the same list back next time.
 - [ ] Typing Days unsold lowers the points still worth selling by 1 a day, at 5,000¥ each. Enter in a box does not close the window.
+
+Random sheaf, Nasty Surprises and the step prompt (Matrix pp.113-116):
+- [ ] **🎲 Random sheaf…** on a host with steps offers **Add after** and **Replace**, rows editable, ending in Shutdown. The chosen rows show in the Security Sheaf table; Cancel changes nothing.
+- [ ] **☠ Nasty Surprise** shows one result; **Add to host Notes** appends it on the Notes tab.
+- [ ] With a decker logged on, a failed or contested System Test that lifts the tally past a step whispers the GM (not the player) a card naming the steps. Editing the tally by hand on the Matrix tab does the same; lowering it does not.
+- [ ] A Passive Alert step's button sets the alert on the host and the decker's Matrix tab, and the next System Test window shows the +2. A Shutdown step's button opens the countdown.
+- [ ] An unlinked NPC decker's token passing a step also prompts.

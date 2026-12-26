@@ -12359,5 +12359,25 @@ MUTANTS.push(
     was: 'unsold paydata kept its full value however long it sat (Matrix p.50: 1 point a day)',
     impl: points => ({ points, value: points * 5000 }),
   },
+  {
+    id: 'sheaf-alert-one-column', suite: 'orthodox-sheaf-tables', module: '../scripts/data/orthodox-sheaf-tables.mjs', klass: 'OrthodoxSheafTables', method: 'alertResult',
+    was: 'every alert level read the no-alert column, so a sheaf never reached active alert (Matrix p.115)',
+    impl: (_level, total) => (total <= 3 ? 'reactiveWhite' : total <= 5 ? 'proactiveWhite' : total <= 7 ? 'reactiveGray' : 'passive'),
+  },
+  {
+    id: 'sheaf-step-crossing-counts-old-steps', suite: 'orthodox-sheaf-tables', module: '../scripts/data/orthodox-sheaf-tables.mjs', klass: 'OrthodoxSheafTables', method: 'crossedSteps',
+    was: 'the prompt listed every step under the tally each time, not the ones just passed',
+    impl: (steps, _before, after) => (steps ?? []).filter(s => s.tally <= after),
+  },
+  {
+    id: 'sheaf-alert-skips-the-deckers', suite: 'orthodox-sheaf-tables',
+    source: { file: 'scripts/SR3EOrthoHost.js', to: "'system.orthodoxRunState.alertLevel': pl.level", from: "'system.orthodoxAlertLevel': pl.level" },
+    was: 'the alert button set only the host, so System Tests never got the +2',
+  },
+  {
+    id: 'sheaf-prompt-on-every-client', suite: 'orthodox-sheaf-tables',
+    source: { file: 'scripts/SR3EOrthoHost.js', to: "if (game.users.activeGM?.id !== game.user.id || ruleset() !== 'orthodox') return;\n      await", from: "if (ruleset() !== 'orthodox') return;\n      await" },
+    was: 'every client posted its own trigger-step card',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

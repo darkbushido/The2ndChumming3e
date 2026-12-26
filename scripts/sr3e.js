@@ -116,7 +116,7 @@ import { SR3EOpenSteps } from './SR3EOpenSteps.js';
 import { SR3ETarIC } from './SR3ETarIC.js';       // TODO 372 — Orthodox tar IC
 import { SR3EOrthoIC } from './SR3EOrthoIC.js';   // TODO 404 — Orthodox IC that does not fight like killer IC
 import { SR3EOrthoCyber } from './SR3EOrthoCyber.js';   // TODO 403/405 — Orthodox maneuvers, Slow, simsense overload, the IC's monitor
-import { SR3EOrthoHost } from './SR3EOrthoHost.js';   // TODO 441 — the host side: shutdown (Matrix p.112)
+import { SR3EOrthoHost } from './SR3EOrthoHost.js';   // TODO 441 — the host side: shutdown, paydata, random sheaf (Matrix pp.49-50, 112-116)
 import { SR3EHostRun } from './SR3EHostRun.js';   // TODO 120 — the Defragged host run
 import { SR3EHostMap } from './SR3EHostMap.js';   // TODO 307 — the visual host map
 import { OpenSteps, STEP_BUTTONS } from './data/open-steps.mjs';
@@ -4238,6 +4238,9 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
     ['sr-shutdown-turn-btn',   () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.advance(pl)],
     ['sr-shutdown-tell-btn',   () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.tell(pl)],
     ['sr-shutdown-dump-btn',   () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.dump(pl)],
+    // ⚠ TODO 441: a security tally passed a trigger step — the GM's card offers the alert and the shutdown the step's text names.
+    ['sr-sheaf-alert-btn',     () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.setAlert(pl)],
+    ['sr-sheaf-shutdown-btn',  () => game.user.isGM,                    (_btn, pl) => SR3EOrthoHost.startFromSheaf(pl)],
   ]) {
     html.querySelectorAll(`.${cls}`).forEach((btn, i) => {
       const pl = _payload(btn) ?? {};

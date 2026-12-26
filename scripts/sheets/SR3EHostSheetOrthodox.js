@@ -58,6 +58,8 @@ export class SR3EHostSheetOrthodox extends foundry.applications.sheets.ActorShee
       shutdownTurn:       SR3EHostSheetOrthodox._onShutdownTurn,
       shutdownCancel:     SR3EHostSheetOrthodox._onShutdownCancel,
       openPaydata:        SR3EHostSheetOrthodox._onOpenPaydata,
+      randomSheaf:        SR3EHostSheetOrthodox._onRandomSheaf,
+      nastySurprise:      SR3EHostSheetOrthodox._onNastySurprise,
     },
   };
 
@@ -209,6 +211,7 @@ export class SR3EHostSheetOrthodox extends foundry.applications.sheets.ActorShee
         </div>
 
         ${this._buildTriggerSteps(sys)}
+        ${SR3EOrthoHost.sheafPanel()}
         ${SR3EOrthoHost.shutdownPanel(_actor)}
         ${SR3EOrthoHost.paydataPanel(_actor)}
       </section>`;
@@ -352,6 +355,14 @@ export class SR3EHostSheetOrthodox extends foundry.applications.sheets.ActorShee
     await this.actor.update({ 'system.orthodoxAlertLevel': btn.dataset.level });
     // Setting the Shutdown alert offers the countdown (Matrix p.112); Cancel keeps the alert and starts nothing.
     if (btn.dataset.level === 'shutdown' && !SR3EOrthoHost.state(this.actor)) await SR3EOrthoHost.openShutdownDialog(this.actor);
+  }
+
+  static async _onRandomSheaf() {
+    await SR3EOrthoHost.openSheaf(this.actor);
+  }
+
+  static async _onNastySurprise() {
+    await SR3EOrthoHost.openSurprise(this.actor);
   }
 
   static async _onOpenPaydata() {

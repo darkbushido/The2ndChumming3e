@@ -291,6 +291,13 @@ the deckers' owners; at the end each decker gets **Dump** (`_postOrthoDumpshock`
 `data/orthodox-paydata.mjs` (points and Mp per point by Security Code, 1D6 file defences, Worm Table Matrix p.116, 5,000¥ a point, 1 lost per unsold day);
 **💰 Paydata…** on the Orthodox host sheet, kept in the host's `paydata` flag. The printed Blue defence row skips a 4 (read as scramble, marked `*`).
 
+### Orthodox random sheaf, Nasty Surprises, step prompt · Matrix pp.113-116 (TODO 441)
+`data/orthodox-sheaf-tables.mjs` (the Matrix book's tables; `orthodox-sheaf.mjs` stays the core book's ladder for the generator), **🎲 Random sheaf…** and
+**☠ Nasty Surprise** on the host sheet. Rows are `{tally, event}` text — nothing creates IC actors. Readings are listed in the module header. ⚠ The IC
+Rating Table's "4 or lower" column is mostly lost in the p.116 scan: 4 and 7 come from page 64 of Virtual Realities 2.0 (same table). Ultraviolet and grids are out.
+**Passing a step:** `updateActor` on `orthodoxRunState.securityTally` (active GM) whispers the steps passed, with buttons for the alert (host and each
+logged-on decker — the decker's `alertLevel` is what raises System Test TNs) and the shutdown.
+
 ### Matrix generator · TODO 128
 Two GM buttons in the Actors directory — **🎲 Generate Host** and **🎲 Test Scenario** (`scripts/SR3EMatrixGenerator.js`,
 rules in `scripts/data/matrix-generator.mjs`, `tests/matrix-generator*.test.mjs`). A dialog shows rolled, editable numbers with

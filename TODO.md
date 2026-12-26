@@ -131,7 +131,7 @@ Upstream (`c1576c7f..36bd4960`, MIT) added to Orthodox: otaku with living person
 agents and IC constructs (88-92); program plans and programming (76-81); Ultraviolet hosts and random paydata (48-50); security sheaves and nasty
 surprises (113-116); data searches and Matrix contacts (126-131). First list what ours already has of each, then build from the PDFs, a piece at a time.
 
-**Built 2026-12-25, host side, Orthodox only:** host shutdown (Matrix p.112) and random paydata (p.50), TESTING.md §246.
+**Built 2026-12-25, host side, Orthodox only:** host shutdown (Matrix p.112), random paydata (p.50), random sheaves and Nasty Surprises for an existing host (pp.113-116) and the GM prompt when a tally passes a trigger step; TESTING.md §246. Not built: Ultraviolet hosts, grid sheaves, and everything else on the list above that is the decker side.
 
 ### ✨ Features & UI
 
