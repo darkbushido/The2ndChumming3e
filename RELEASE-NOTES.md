@@ -100,6 +100,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Long Haul's dose card gave the wrong extension** (M&M p.120): a second dose keeps the user awake 1D6 ÷ 2 more days, not 1D6 × 2.
 - **Replacement cyber ears no longer count as replacement eyes**: an elf keeps low-light vision, and plain Invisibility still works on the wearer.
 - **A Personalized Smartlink Safety alone is no longer guessed as a smartlink** (M&M p.32).
 - **Improved Razors count as implant blades** (SR3 pp.121-122): matched pair, second weapon and the off-hand skill.

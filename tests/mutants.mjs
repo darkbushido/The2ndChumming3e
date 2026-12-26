@@ -12792,6 +12792,11 @@ MUTANTS.push(
     was: 'an imported "Vehicle Ctrl Rig [2]" kept the generator\'s short name, so no rule knew it for a control rig',
     impl: doc => ({ ...doc, system: { ...doc.system } }),
   },
+  {
+    id: 'longhaul-second-dose-doubled', suite: 'drug-rules',
+    source: { file: 'scripts/data/drug-rules.mjs', to: 'adds 1D6 \u00f7 2 days', from: 'adds 1D6 \u00d7 2 days' },
+    was: 'the Long Haul dose card said a second dose adds 1D6 x 2 days; M&M p.120 prints 1D6 divided by 2',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 
