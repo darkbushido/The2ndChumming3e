@@ -12336,5 +12336,13 @@ MUTANTS.push(
     was:    'an astral token crossing a circle or lodge got no warning at all: the window called a function missing from the rules object and the error was swallowed',
     source: { file: 'scripts/SR3EMagicPlaces.js', to: 'AB.warnText(', from: 'AB.warningText(' },
   },
+  /* ── Attack utilities (MDF pp.29-30) ──────────────────────────────────────────────────────────────────────── */
+  {
+    id:     'attack-utility-found-by-category',
+    suite:  'attack-utility',
+    module: '../scripts/data/attack-utility.mjs', klass: 'AttackUtility', method: 'read',
+    was:    'the weapon was any program whose category said attack or offensive, at Serious damage: Browse attacked, the shipped Attack program (category Combat) was never found',
+    impl:   p => /attack|offensive/i.test(p?.system?.category ?? '') ? { level: 'S', biofeedback: false, stated: true } : null,
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

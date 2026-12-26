@@ -168,6 +168,12 @@ The character sheet's Matrix tab already lists the current node's prompts with a
 - ⚠ **Charge both corners**, through the pool helpers (`spendHackingPool` → `sr3e.pool.spend`), and roll what
   they return.
 
+- ⚠ **Only an Attack utility does damage, at the level it was bought at** (MDF pp.29-30, `data/attack-utility.mjs`): Overload x2 L,
+  x3 M, x4 S (printed "Severe"), x5 D; Biofeedback Nosebleed L x5, Blackout M x10, Killjoy S x15, Black Hammer D x20. Read from
+  the name and multiplier (x5 is decided by the name). Unstated (the shipped Attack is multiplier 0) → the dialogs ask, Light
+  assumed. A decker or agent with none keeps (MPCP)L / (Rating)L. A Biofeedback utility takes the IC's Biofeedback path
+  (`atkBiofeedback` / `defBiofeedback`); against IC or an agent the card says there is no user.
+
 ### IC / Agents
 - **Firewall** = the host's Security Threshold (no separate IC stat).
 - IC initiative by tier (`_prepareIC`): Ivory Rating + 0d6 · Blue +1d6 · Green +2d6 · Orange +3d6 ·

@@ -5616,7 +5616,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     if (!entry?.utility) return;
     const u = entry.utility;
     // Use currentRating so degraded programs roll at their degraded value
-    const synthetic = { id: null, name: u.name, system: { category: u.category ?? '', rating: u.currentRating ?? u.rating ?? 0 } };
+    const synthetic = { id: null, name: u.name, system: { category: u.category ?? '', multiplier: u.multiplier ?? 0, rating: u.currentRating ?? u.rating ?? 0 } };
     await actor.rollProgram(synthetic, { physicalDice: ev.shiftKey ?? false });
   }
 
