@@ -1306,6 +1306,7 @@ exercised live** — these steps are the first pass. Orthodox needs the world on
 - [ ] 📡 *Set Host* → the Log On dialog has a **User mode** picker, defaulting to VR-Hot (or the mode already set); Log On → the host is linked, the mode is set, and the token shows the VR status for VR-Cold/VR-Hot.
 - [ ] ✕ *Log Off* → host cleared **and** the mode back to none, the VR icon gone.
 - [ ] Roll initiative: **VR-Hot** → card says *Orthodox Matrix Init* (REA base + Response ×2, 1 + Response dice); **VR-Cold**, **Tortoise**, **AR**, or none → the decker's own initiative.
+- [ ] Same decker, Orthodox: **VR-Cold**, then **AR**: no Hacking Pool, and the Matrix tab says *only a hot ASIST interface gives one (Matrix p.26)*. **VR-Hot** brings it back.
 - [ ] **Migration** (0.9.0, needs the release bump or `game.sr3e.SR3EMigrations.force()`): an Orthodox decker with deck stats, logged on, no mode → VR-Hot after the reload; one with Tortoise saved keeps it; one between runs (no host) gets nothing; running it again changes nothing.
 
 **Orthodox IC attack card (SR3 p.212, p.222-224)**
