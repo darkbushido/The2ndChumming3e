@@ -16114,7 +16114,7 @@ _prepareCharacter(sys, attr) {
         (${res.boxes} box${res.boxes !== 1 ? 'es' : ''}) on ${ctx.icName}
       </div>
       <div class="sr-soak-action">
-        <button class="sr-icmonitor-btn" data-payload='${JSON.stringify({ icActorId: ctx.icActorId, dmgCode: `${ctx.atkPower}${res.level}`, boxes: res.boxes }).replace(/'/g, '&#39;')}'>
+        <button class="sr-icmonitor-btn" data-payload='${JSON.stringify({ icActorId: ctx.icActorId, deckerName: ctx.deckerName, dmgCode: `${ctx.atkPower}${res.level}`, boxes: res.boxes }).replace(/'/g, '&#39;')}'>
           💻 Assign ${res.boxes} box${res.boxes !== 1 ? 'es' : ''} to ${ctx.icName}'s Matrix CM${CC_CRASH(res.level)}
         </button>
       </div>`;

@@ -1,4 +1,4 @@
-import { actorFrom } from '../data/actor-ref.mjs';
+import { actorFrom, actorRef } from '../data/actor-ref.mjs';
 import { OrthodoxTarIC } from '../data/orthodox-tar-ic.mjs';
 import { OrthodoxIC } from '../data/orthodox-ic.mjs';   // TODO 404 — what each type does
 import { OrthodoxCybercombat } from '../data/orthodox-cybercombat.mjs';   // TODO 403 — the IC icon's monitor
@@ -54,6 +54,8 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
       rollAttack:      SR3EICSheetOrthodox._onRollAttack,
       rollManeuver:    SR3EICSheetOrthodox._onRollManeuver,
       toggleICMatrixCM: SR3EICSheetOrthodox._onToggleMatrixCM,
+      linkTrapIC:      SR3EICSheetOrthodox._onLinkTrapIC,
+      unlinkTrapIC:    SR3EICSheetOrthodox._onUnlinkTrapIC,
       openHost:        SR3EICSheetOrthodox._onOpenHost,
       clearHost:       SR3EICSheetOrthodox._onClearHost,
       setHost:         SR3EICSheetOrthodox._onSetHost,
@@ -228,6 +230,11 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
           <label>Attack dice +<input type="number" name="system.orthodoxCascade.dice" value="${sys.orthodoxCascade?.dice ?? 0}" min="0" style="width:44px"></label>
           <label>Rating +<input type="number" name="system.orthodoxCascade.rating" value="${sys.orthodoxCascade?.rating ?? 0}" min="0" style="width:44px"></label>
         </div>` : ''}
+        <div style="margin-top:6px;">Trap (Matrix pp.86-87) — IC it triggers when destroyed:
+          ${o.trapLinks.map((ref, i) => `<span style="margin-left:6px">${foundry.utils.escapeHTML(actorFrom(ref)?.name ?? 'missing IC')}
+            <button type="button" data-action="unlinkTrapIC" data-index="${i}" title="Unlink" style="display:inline;width:auto;padding:0 4px;background:none;border:none;color:var(--sr-red);cursor:pointer">✕</button></span>`).join('')}
+          <button type="button" data-action="linkTrapIC" style="display:inline;width:auto;padding:0 8px;font-size:11px;margin-left:6px">Link IC</button>
+        </div>
         ${warns}
         <div style="font-size:11px;color:var(--sr-muted);margin-top:4px">Armor: −2 Power. Shield / Shift: +2 TN to hit. Expert: ±1 die per point on the IC's
           attack and resistance tests.</div>
@@ -421,7 +428,33 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
   static async _onToggleMatrixCM(_ev, target) {
     const cur = this.actor.system.orthodoxMatrixCM?.value ?? 0;
     const box = parseInt(target.dataset.box);
-    await this.actor.update({ 'system.orthodoxMatrixCM.value': Math.max(0, Math.min(10, cur >= box ? box - 1 : box)) });
+    const next = Math.max(0, Math.min(10, cur >= box ? box - 1 : box));
+    await this.actor.update({ 'system.orthodoxMatrixCM.value': next });
+    if (cur < 10 && next >= 10) await game.sr3e.SR3EOrthoIC.trapOffer(this.actor);   // trap IC (Matrix pp.86-87)
+  }
+
+  static async _onLinkTrapIC() {
+    const links = OrthodoxICOptions.read(this.actor.system).trapLinks;
+    const mine = actorRef(this.actor);
+    const others = game.actors.filter(a => a.type === 'ic' && game.sr3e.isLiveActor(a) && actorRef(a) !== mine && !links.includes(actorRef(a)));
+    if (!others.length) return void ui.notifications.warn('No other IC to link.');
+    let chosen = null;
+    await foundry.applications.api.DialogV2.wait({
+      window: { title: `${this.actor.name}: link trapped IC` },
+      content: `<label>IC it triggers: <select id="oic-trap-sel" style="width:100%">${others.map(a =>
+        `<option value="${actorRef(a)}">${foundry.utils.escapeHTML(a.name)}</option>`).join('')}</select></label>`,
+      buttons: [
+        { label: 'Link', action: 'link', default: true, callback: (_e, _b, dlg) => { chosen = dlg.element.querySelector('#oic-trap-sel')?.value ?? null; } },
+        { label: 'Cancel', action: 'cancel' },
+      ],
+    });
+    if (chosen) await this.actor.update({ 'system.orthodoxOptions.trapLinks': [...links, chosen] });
+  }
+
+  static async _onUnlinkTrapIC(_ev, target) {
+    const links = OrthodoxICOptions.read(this.actor.system).trapLinks;
+    links.splice(Number(target.dataset.index), 1);
+    await this.actor.update({ 'system.orthodoxOptions.trapLinks': links });
   }
 
   static async _onSetHost() {

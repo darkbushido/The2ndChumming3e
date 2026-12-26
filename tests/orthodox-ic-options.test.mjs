@@ -8,7 +8,7 @@ export async function run(t) {
   const sys = (orthodoxOptions, extra = {}) => ({ orthodoxOptions, ...extra });
 
   t.eq('an IC saved before options existed reads as none', O.read({}),
-    { armor: false, shield: false, shift: false, expertOffense: 0, expertDefense: 0, cascading: false });
+    { armor: false, shield: false, shift: false, expertOffense: 0, expertDefense: 0, cascading: false, trapLinks: [] });
   t.eq('…and changes nothing', (d => [d.tn, d.armor, d.dice, d.lines])(O.defending({}, { securityValue: 6 })), [0, 0, 6, []]);
 
   /* ── Armor (p.85, area p.83) ── */
@@ -55,6 +55,16 @@ export async function run(t) {
   t.ok('the IC attack result offers the step', read('scripts/documents/SR3EActor.js').includes('SR3EOrthoIC.cascadeOffer(ctx.icActorId, { attackHits: aHits, neutralised: res.hit && !res.damaged })'));
   t.is('crippler and trace results offer it too', read('scripts/SR3EOrthoIC.js').split('SR3EOrthoIC.cascadeOffer(ctx.icActorId').length - 1, 2);
   t.ok('the step is the GM\'s click', read('scripts/sr3e.js').includes("['sr-orthoic-cascade-btn', () => game.user.isGM,"));
+
+  /* ── Trap (pp.86-87) ── */
+  t.eq('the linked IC are read, blanks dropped', O.read(sys({ trapLinks: ['a', '', 'b'] })).trapLinks, ['a', 'b']);
+  const flow441 = read('scripts/SR3EOrthoIC.js');
+  t.ok('crashing the IC offers the trap, from a hit and from the GM filling its monitor',
+    read('scripts/SR3EOrthoCyber.js').includes('SR3EOrthoIC.trapOffer(ic, pl.deckerName)')
+    && read('scripts/sheets/SR3EICSheetOrthodox.js').includes('if (cur < 10 && next >= 10) await game.sr3e.SR3EOrthoIC.trapOffer(this.actor);'));
+  t.ok('the offer is whispered to the GM and only the GM springs it',
+    /static async trapOffer[\s\S]*?SR3EQuery\.whisperGM/.test(flow441) && read('scripts/sr3e.js').includes("['sr-orthoic-trap-btn',    () => game.user.isGM,"));
+  t.ok('springing deploys on a click only', /static async springTrap[\s\S]*?'system\.deployed': true/.test(flow441));
 
   /* ── Wiring ── */
   const actor = read('scripts/documents/SR3EActor.js');

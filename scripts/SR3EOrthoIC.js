@@ -842,6 +842,37 @@ export class SR3EOrthoIC {
     ui.notifications.info(`${ic.name}: cascading ${pl.track === 'dice' ? 'attack dice' : 'Rating'} +${s.to}.`);
   }
 
+  /* ── Trap IC (Matrix pp.86-87, TODO 441) ───────────────────────────────────────────────── */
+
+  /** The linked IC that still exist. */
+  static trapLinked(ic) {
+    return OrthodoxICOptions.read(ic?.system).trapLinks.map(ref => actorFrom(ref)).filter(Boolean);
+  }
+
+  /** The IC was just crashed: whisper the GM the offer to spring its trap. Nothing happens for IC with no links. */
+  static async trapOffer(ic, deckerName = '') {
+    const linked = SR3EOrthoIC.trapLinked(ic);
+    if (!linked.length) return;
+    await game.sr3e.SR3EQuery.whisperGM({
+      content: `<div class="sr-roll-card"><div class="sr-roll-header" style="color:var(--sr-red)">🪤 Trap — ${esc(ic.name)} was destroyed</div>
+        <div class="sr-roll-meta">Trap IC destroyed in cybercombat triggers ${linked.map(a => esc(a.name)).join(', ')}, which at once ${linked.length === 1 ? 'pursues' : 'pursue'}
+          ${deckerName ? esc(deckerName) : 'the icon that destroyed it'} (Matrix pp.86-87). If it was only neutralised, not destroyed, nothing triggers.</div>
+        <div class="sr-soak-action"><button class="sr-orthoic-trap-btn" data-payload='${json({ icActorId: actorRef(ic) })}'>🪤 Spring the trap: deploy ${linked.map(a => esc(a.name)).join(', ')}</button></div>
+      </div>`,
+    });
+  }
+
+  /** The GM's click: deploy the linked IC on the trap's host. */
+  static async springTrap(pl) {
+    const ic = actorFrom(pl.icActorId);
+    if (!ic) return void ui.notifications.warn('That IC is gone.');
+    const linked = SR3EOrthoIC.trapLinked(ic);
+    for (const a of linked) {
+      await setActor(a, { 'system.deployed': true, ...(a.system.activeHostId ? {} : { 'system.activeHostId': ic.system.activeHostId ?? '' }) });
+    }
+    ui.notifications.info(`${linked.map(a => a.name).join(', ') || 'No linked IC'}: deployed.`);
+  }
+
   /* ── Buttons and what a click writes ───────────────────────────────────────────────────── */
 
   static applyButton(pl, label) {

@@ -12371,5 +12371,10 @@ MUTANTS.push(
     was: 'a resisted hit raising the attack dice as a miss does, instead of the IC\'s Rating (Matrix p.85)',
     impl: ({ attackHits, neutralised }) => (!attackHits || neutralised ? 'dice' : null),
   },
+  {
+    id: 'icopt-trap-never-offered', suite: 'orthodox-ic-options',
+    source: { file: 'scripts/SR3EOrthoCyber.js', to: 'await game.sr3e.SR3EOrthoIC.trapOffer(ic, pl.deckerName);', from: 'void 0;' },
+    was: 'trap IC crashed in cybercombat triggering nothing (Matrix p.86)',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

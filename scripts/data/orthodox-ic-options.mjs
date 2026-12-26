@@ -9,6 +9,8 @@
  *   IC's Attack Tests and −1 die on its Damage Resistance Tests; defense is the reverse.
  * - **Cascading** (pp.85-86), proactive IC only: a missed Attack Test adds 1 to the Security Value dice for later attacks;
  *   a hit that is fully resisted or neutralised adds 1 to the IC's Rating. Both add up, each to the Cascading IC Table's maximum.
+ * - **Trap** (pp.86-87): destroyed (crashed) in cybercombat, the IC triggers the IC linked to it, which at once pursues the icon
+ *   that did it; neutralised without being destroyed, it triggers nothing. Only the triggering IC needs the option.
  *
  * Nothing here refuses: an illegal combination is applied as ticked and warned about.
  */
@@ -36,6 +38,7 @@ export const OrthodoxICOptions = {
       armor: !!o.armor, shield: !!o.shield, shift: !!o.shift,
       expertOffense: whole(o.expertOffense), expertDefense: whole(o.expertDefense),
       cascading: !!o.cascading,
+      trapLinks: [...(o.trapLinks ?? [])].filter(Boolean),
     };
   },
 

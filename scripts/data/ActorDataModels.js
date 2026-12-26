@@ -630,6 +630,8 @@ export class ICData extends foundry.abstract.TypeDataModel {
         expertOffense: new NumberField({ integer: true, initial: 0, min: 0 }),
         expertDefense: new NumberField({ integer: true, initial: 0, min: 0 }),
         cascading: new BooleanField({ initial: false }),
+        // Trap IC (Matrix pp.86-87): the IC (actor refs) it triggers when it is crashed.
+        trapLinks: new ArrayField(new StringField()),
       }),
       // How far a cascading IC has climbed (Matrix p.85): extra attack dice and extra Rating. The GM's to clear.
       orthodoxCascade: new SchemaField({

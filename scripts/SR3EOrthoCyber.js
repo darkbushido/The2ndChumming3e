@@ -277,6 +277,7 @@ export class SR3EOrthoCyber {
           <div class="sr-roll-meta">Matrix CM full. Crashed IC raises the decker's security tally unless suppressed (SR3 p.212, p.226) — the GM adds it
           and undeploys the program.</div></div>`,
       });
+      await game.sr3e.SR3EOrthoIC.trapOffer(ic, pl.deckerName);
     } else {
       ui.notifications.info(`${ic.name}: Matrix CM ${next.value}/10 (${pl.dmgCode}).`);
     }
