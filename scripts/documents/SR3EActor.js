@@ -5525,6 +5525,7 @@ _prepareCharacter(sys, attr) {
       rawDamage:       `${t.power}${t.level}`,
       net:             { attackHits: p.attackHits ?? 0, basePower: t.power, baseLevel: t.baseLevel ?? t.level },
       blastKey:        p.blastKey ?? null,
+      areaBlast:       true,
     };
   }
 
@@ -5764,6 +5765,7 @@ _prepareCharacter(sys, attr) {
         // p.119 compares the thrower's successes with the target's total — TODO 165.
         net:             { attackHits: successes, basePower: t.power, baseLevel: t.baseLevel ?? t.level },
         blastKey,                                 // the soak card names its blast (TODO 250)
+        areaBlast:       true,                    // an explosion, not an AV round (CC p.36 does not apply)
       }).replace(/'/g, '&#39;');
       postRollHtml += `<div class="sr-soak-action"><button class="sr-soak-btn" data-payload='${soakCtx}'>🛡 ${tActor.name}: Resist Damage (${t.power}${t.level})</button></div>`;
     }
@@ -10503,7 +10505,7 @@ _prepareCharacter(sys, attr) {
       buttons += SR3EActor._soakButtonHtml({
         attackerActorId: payload.attackerActorId, targetActorId: t.actorId, weaponItemId: payload.weaponItemId,
         ammoType, isMelee: false, stagedPower: power, stagedLevel: up.level, isStun: payload.isStun,
-        rawDamage: `${power}${level}`,
+        rawDamage: `${power}${level}`, areaBlast: true,
         net: { attackHits: payload.attackHits ?? 0, basePower: power, baseLevel: level },
       });
     }
@@ -11129,11 +11131,13 @@ _prepareCharacter(sys, attr) {
       ammoNote  = `Anti-vehicle munition — vehicle armour halved, round down (now ${ballistic}; p.149)`;
     } else if (ammoRules.armorEffect === 'gel') {
       ammoNote = `Gel — Impact armour applies (${impact}), not Ballistic`;
-    } else if (ammoRules.armorEffect === 'apds') {
+    } else if (ammoRules.armorEffect === 'apds' || Apds.avActsAsApds(ammoRules.armorEffect, this.type === 'vehicle', payload.areaBlast)) {
       // SR3 p.116: APDS "is not anti-vehicular and is therefore treated as normal ammunition against vehicles and drones".
       const apds = Apds.resolve(ballistic, this.type === 'vehicle');
       ballistic = apds.ballistic;
-      ammoNote  = apds.note;
+      ammoNote  = ammoRules.armorEffect === 'antiVehicle'
+        ? `AV rounds use the APDS rules against non-vehicle targets (CC p.36): ballistic armour halved (now ${ballistic})`
+        : apds.note;
     } else if (ammoRules.armorEffect === 'hollowPoint') {
       const hp = HollowPoint.resolve({ power: stagedPower, ballistic, impact, isVehicle: this.type === 'vehicle' });
       stagedPower = hp.power; ballistic = hp.ballistic; impact = hp.impact; ammoNote = hp.note;

@@ -3162,6 +3162,8 @@ No restart (JS only). Every dialog has a **GM adjustment** field: type +2 once a
 
 ## 56. APDS against a vehicle or drone (rules check 0.7.0, SR3 p.116)
 
+- [ ] AV rounds at a person (CC p.36): load AV in a pistol, shoot someone in Ballistic 6 armour → the soak card reads Ballistic 3 with a note naming CC p.36. Fire an AV rocket at the same person → armour is not halved.
+
 - [x] *(live 2026-12-24, `tests/e2e/clouds-and-launchers.spec.mjs`)* Shoot a drone (or vehicle) with an APDS-loaded weapon. On its soak card the Armor is **not** halved and the note reads
       "APDS is not anti-vehicular: treated as normal ammunition". Shoot a person with the same weapon: Ballistic is halved.
 

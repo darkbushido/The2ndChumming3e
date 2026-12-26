@@ -12344,5 +12344,12 @@ MUTANTS.push(
     was:    'the weapon was any program whose category said attack or offensive, at Serious damage: Browse attacked, the shipped Attack program (category Combat) was never found',
     impl:   p => /attack|offensive/i.test(p?.system?.category ?? '') ? { level: 'S', biofeedback: false, stated: true } : null,
   },
+  {
+    id:     'av-rounds-ignored-against-people',
+    suite:  'apds',
+    ...APDSM, method: 'avActsAsApds',
+    was:    'AV rounds did nothing to armour on a person; CC p.36 gives them the APDS rules against non-vehicles',
+    impl:   () => false,
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
