@@ -12511,5 +12511,55 @@ MUTANTS.push(
       return !e ? [] : Array.isArray(e[0]) ? e : [e];
     },
   },
+  {
+    id: 'shutdown-rolls-full-security-value', suite: 'orthodox-shutdown', module: '../scripts/data/orthodox-shutdown.mjs', klass: 'OrthodoxShutdown', method: 'rollTotal',
+    was: 'the countdown rolled Security Value dice instead of half (Matrix p.112)',
+    impl: (sv, rng = Math.random) => { const rolls = Array.from({ length: sv || 1 }, () => 1 + Math.floor(rng() * 6)); return { dice: rolls.length, rolls, total: rolls.reduce((a, b) => a + b, 0) }; },
+  },
+  {
+    id: 'shutdown-tn-ignores-monitor', suite: 'orthodox-shutdown', module: '../scripts/data/orthodox-shutdown.mjs', klass: 'OrthodoxShutdown', method: 'testTN',
+    was: 'the secret Sensor Test ignored the icon Condition Monitor and had no floor of 2',
+    impl: left => left,
+  },
+  {
+    id: 'shutdown-never-warns', suite: 'orthodox-shutdown', module: '../scripts/data/orthodox-shutdown.mjs', klass: 'OrthodoxShutdown', method: 'endTurn',
+    was: 'no final warning: users kept testing until the host went down (Matrix p.112)',
+    impl: state => { const next = { ...state, elapsed: state.elapsed + 1 }; const left = next.total - next.elapsed; return left <= 0 ? { state: { ...next, down: true }, event: 'down', remaining: 0 } : { state: next, event: 'tests', remaining: left }; },
+  },
+  {
+    id: 'shutdown-stale-button-counts', suite: 'orthodox-shutdown',
+    source: { file: 'scripts/SR3EOrthoHost.js', to: 'if (pl.turn !== before.elapsed)', from: 'if (false)' },
+    was: 'two cards for one Combat Turn each counted it',
+  },
+  {
+    id: 'paydata-no-minus-on-low-codes', suite: 'orthodox-paydata', module: '../scripts/data/orthodox-paydata.mjs', klass: 'OrthodoxPaydata', method: 'rollPoints',
+    was: 'every code rolled 2D6 points, so a Blue host held as much as an Orange one (Matrix p.50)',
+    impl: (_code, rng = Math.random) => 2 + Math.floor(rng() * 6) + Math.floor(rng() * 6),
+  },
+  {
+    id: 'paydata-never-goes-stale', suite: 'orthodox-paydata', module: '../scripts/data/orthodox-paydata.mjs', klass: 'OrthodoxPaydata', method: 'unsold',
+    was: 'unsold paydata kept its full value however long it sat (Matrix p.50: 1 point a day)',
+    impl: points => ({ points, value: points * 5000 }),
+  },
+  {
+    id: 'sheaf-alert-one-column', suite: 'orthodox-sheaf-tables', module: '../scripts/data/orthodox-sheaf-tables.mjs', klass: 'OrthodoxSheafTables', method: 'alertResult',
+    was: 'every alert level read the no-alert column, so a sheaf never reached active alert (Matrix p.115)',
+    impl: (_level, total) => (total <= 3 ? 'reactiveWhite' : total <= 5 ? 'proactiveWhite' : total <= 7 ? 'reactiveGray' : 'passive'),
+  },
+  {
+    id: 'sheaf-step-crossing-counts-old-steps', suite: 'orthodox-sheaf-tables', module: '../scripts/data/orthodox-sheaf-tables.mjs', klass: 'OrthodoxSheafTables', method: 'crossedSteps',
+    was: 'the prompt listed every step under the tally each time, not the ones just passed',
+    impl: (steps, _before, after) => (steps ?? []).filter(s => s.tally <= after),
+  },
+  {
+    id: 'sheaf-alert-skips-the-deckers', suite: 'orthodox-sheaf-tables',
+    source: { file: 'scripts/SR3EOrthoHost.js', to: "'system.orthodoxRunState.alertLevel': pl.level", from: "'system.orthodoxAlertLevel': pl.level" },
+    was: 'the alert button set only the host, so System Tests never got the +2',
+  },
+  {
+    id: 'sheaf-prompt-on-every-client', suite: 'orthodox-sheaf-tables',
+    source: { file: 'scripts/SR3EOrthoHost.js', to: "if (game.users.activeGM?.id !== game.user.id || ruleset() !== 'orthodox') return;\n      await", from: "if (ruleset() !== 'orthodox') return;\n      await" },
+    was: 'every client posted its own trigger-step card',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

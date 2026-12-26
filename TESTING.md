@@ -5682,3 +5682,23 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [ ] Headings (Adept Powers, Sorcery, Conjuring, Firearms, Derived Pools) show a page on hover.
 - [ ] Matrix tab: Dumpshock names Matrix Defragged p.27; switch the world to Orthodox and it names SR3 p.227.
 - [ ] A vehicle's gun cites SR3 pp.151-153; an Orthodox IC's Initiative SR3 p.223; a ward's condition boxes SR3 p.176; an agent's and a host's buttons show Matrix Defragged pages.
+## 246. ⏻ Orthodox host side: shutdown (Matrix p.112, TODO 441; JS and CSS, **reload all clients**; `matrixRuleset` = orthodox)
+*Setting an Orthodox host to Shutdown did nothing.*
+
+- [ ] On an Orthodox host sheet, the Shutdown alert button opens the countdown window with rolled, editable turns (Security Value ÷ 2 dice, added) and a final warning of 1-3. Cancel starts nothing.
+- [ ] Start: a GM-only card shows the turns left and **End of a Combat Turn**; the host sheet shows the same under Host Shutdown. A player sees neither.
+- [ ] With a player's decker logged on, ending a turn rolls their Sensor in secret on the GM card; on a success, **Tell** whispers that player that a shutdown is running, without the number.
+- [ ] At the warning turn the player is told how many turns remain. No more tests are rolled.
+- [ ] After the last turn the GM card lists each decker on the host; **Dump** posts the dump shock card (Willpower, Stun, Power = Security Value) and logs them off.
+- [ ] Clicking an older turn card after a newer one only warns. A new combat round while a shutdown runs reminds the GM.
+
+Paydata (Matrix p.50):
+- [ ] **💰 Paydata…** on the host sheet rolls points, a file size for each and its defence by the host's Security Code. **Re-roll** changes them; **Keep on this host** brings the same list back next time.
+- [ ] Typing Days unsold lowers the points still worth selling by 1 a day, at 5,000¥ each. Enter in a box does not close the window.
+
+Random sheaf, Nasty Surprises and the step prompt (Matrix pp.113-116):
+- [ ] **🎲 Random sheaf…** on a host with steps offers **Add after** and **Replace**, rows editable, ending in Shutdown. The chosen rows show in the Security Sheaf table; Cancel changes nothing.
+- [ ] **☠ Nasty Surprise** shows one result; **Add to host Notes** appends it on the Notes tab.
+- [ ] With a decker logged on, a failed or contested System Test that lifts the tally past a step whispers the GM (not the player) a card naming the steps. Editing the tally by hand on the Matrix tab does the same; lowering it does not.
+- [ ] A Passive Alert step's button sets the alert on the host and the decker's Matrix tab, and the next System Test window shows the +2. A Shutdown step's button opens the countdown.
+- [ ] An unlinked NPC decker's token passing a step also prompts.
