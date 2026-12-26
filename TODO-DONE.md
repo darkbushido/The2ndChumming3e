@@ -12577,3 +12577,11 @@ Both are Initiative rules, so they need a decision on where the modifier enters 
 
 **Built 2026-12-20, ruled by the maintainer: applied to the roll.** Simsense Vertigo's -1 is part of the Initiative score while the Flaw is Active (`EdgesFlaws.initiativeMod`, shown in the card's breakdown); Combat Paralysis OFFERS the minimum (every die a 1, `EdgesFlaws.paralysisMinimum`) on a combatant's first Initiative roll of a combat (SRComp p.22 — the book page is 22, not 20), taken or declined in a confirm. Character/NPC rolls only: TESTING §214.
 **Ruled 2026-12-21: a vehicle's Initiative copied from its rigger DOES carry Vertigo** — both the jumped-in VCR roll and the remote-control (RCD) roll add the rigger's `EdgesFlaws.initiativeMod` and show it in the card's breakdown. Mutants `ef436-vehicle-vcr-drops-vertigo`, `ef436-vehicle-rcd-drops-vertigo`.
+
+## 438. ✅ Book-page tooltips on the buttons and headings — **from the upstream review, 2026-12-25** (99f69e9d)
+
+**Group:** ✨ Features & UI · **Systems:** books, chat-cards
+
+Upstream shows "SR3 p.123" in a tooltip on its sheet headings and action buttons, from one table (`scripts/SR3EPageRefs.js`, commit 622ef871, MIT).
+Ours has pages only in some titles. One table of `action → book, page`, applied after render, with the book named before the page. Every page is
+checked against the PDF, not copied from theirs. A test: every key matches a real `data-action`, every page is inside its book.
