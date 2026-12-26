@@ -5628,3 +5628,16 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* Someone attacks that spirit in melee: its corner defends with the same Reaction dice and Damage Code.
 - [x] *(live 2026-12-25, `tests/e2e/spirit-attack.spec.mjs`)* An air elemental's sheet says the book gives it powers only; attacking anyway warns and goes on.
 - [ ] After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
+
+## 247. 🔎 Data search (Matrix pp.129-131, TODO 441; JS only, **reload all clients**)
+Rules, card and fees are unit-tested (`data-search`); this is what only a client shows. Run it in each ruleset.
+- [ ] Matrix tab (both rulesets) has **🔎 Data search**; it opens for the owner and the GM.
+- [ ] Dice start from Computer (Search Operations); the TN line follows every tick. Switching to *One database*
+      hides the general rows; picking a sample database fills its modifier.
+- [ ] More searches than half Intelligence: an amber warning, and it still rolls.
+- [ ] A detailed search (TN 8): a 💥 card appears on a 6 and the result waits for the last explosion.
+- [ ] The card shows the time in hours or days and one row per way of spending extra successes, with fees.
+- [ ] 💴 (owner): pick the split, the amount follows, Cancel leaves the button; Pay takes the nuyen once, with a
+      ledger line, and the button is dead on the GM's client too. Another player's button is greyed.
+- [ ] 👂 (GM only) rolls 1D6 / 3D6 (+2D6 data haven) vs 6 or 10 and whispers the result to the GM.
+- [ ] *Result card to the GM and me only* hides the card from other players.

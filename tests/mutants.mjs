@@ -155,6 +155,7 @@ const CC_INTL   = { module: CC_MOD, klass: 'InternationalContacts' };
 const SALSA = { module: '../scripts/data/chunky-salsa.mjs', klass: 'ChunkySalsa' };
 const WALLBARRIER = { module: '../scripts/data/wall-barrier.mjs', klass: 'WallBarrier' };
 const LEGWORK = { module: '../scripts/data/legwork.mjs', klass: 'Legwork' };
+const DATASEARCH = { module: '../scripts/data/data-search.mjs', klass: 'DataSearch' };
 const GMONLY = { module: '../scripts/data/gm-only-fields.mjs', klass: 'GmOnlyFields' };
 const SPELLLIMITS = { module: '../scripts/data/spell-limits.mjs', klass: 'SpellLimits' };
 const AREAEFFECT = { module: '../scripts/data/area-effect.mjs', klass: 'AreaEffect' };
@@ -12335,6 +12336,34 @@ MUTANTS.push(
     suite:  'module-calls',
     was:    'an astral token crossing a circle or lodge got no warning at all: the window called a function missing from the rules object and the error was swallowed',
     source: { file: 'scripts/SR3EMagicPlaces.js', to: 'AB.warnText(', from: 'AB.warningText(' },
+  },
+  {
+    id:     'data-search-specific-charged-hourly',
+    suite:  'data-search',
+    ...DATASEARCH, method: 'cost',
+    was:    'guard: the hourly base cost charged on a one-database search too; Matrix p.130 puts it on general Matrix searches only',
+    impl:   (type, _area, time) => ({ simple: 0, standard: 10, detailed: 25 }[type] * (type === 'detailed' ? time * 24 : time)),
+  },
+  {
+    id:     'data-search-time-multipliers-stack',
+    suite:  'data-search',
+    ...DATASEARCH, method: 'timeMultiplier',
+    was:    'guard: the Response Increase and Tortoise time multipliers multiplied together (Matrix p.130-131 reads as the larger one)',
+    impl:   ({ lowResponse, terminal, tortoise } = {}) => (lowResponse ? 2 : 1) * (terminal ? 2 : 1) * (tortoise ? 3 : 1),
+  },
+  {
+    id:     'data-search-every-success-cuts-time',
+    suite:  'data-search',
+    ...DATASEARCH, method: 'extraSuccesses',
+    was:    'guard: the first success counted as an extra one, buying time AND the result (Matrix p.130: only extra successes)',
+    impl:   successes => Math.max(0, Math.trunc(Number(successes) || 0)),
+  },
+  {
+    id:     'data-search-wrong-party-low-profile-ignored',
+    suite:  'data-search',
+    ...DATASEARCH, method: 'wrongPartyTN',
+    was:    'guard: a low profile bought nothing - the Wrong Party TN stayed 6 (Matrix p.130: 10)',
+    impl:   () => 6,
   },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

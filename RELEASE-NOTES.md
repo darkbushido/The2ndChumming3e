@@ -85,6 +85,7 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **🔎 Data search** on the Matrix tab, in both rulesets (Matrix pp.129-131): type and area of search, target number, time, hourly fees paid only when you click, and the GM's Wrong Party Test. Legwork's *Search the Matrix* is unchanged.
 - **Orthodox Matrix: no Hacking Pool on cold ASIST or AR.** Only a decker on hot ASIST (VR-Hot) has one (Matrix p.26). The sheet says why the pool is missing. Matrix Defragged is unchanged.
 - **Astral barriers warn when crossed.** An astral or dual-natured token that crosses a drawn circle or lodge now gets the window
   offering the Charisma Test, a pass or going back (SR3 p.174, MitS p.83); an error had kept it from ever opening.

@@ -35,6 +35,7 @@ const { SR3EVisibleThreat } = await import('../scripts/SR3EVisibleThreat.js');  
 const { SR3EPerception } = await import('../scripts/SR3EPerception.js');
 const { SR3ETraining } = await import('../scripts/SR3ETraining.js');       // Train first (TODO 309)     // the sheet's Perception Test (TODO 304)
 const { SR3ELegwork } = await import('../scripts/SR3ELegwork.js');
+const { SR3EDataSearch } = await import('../scripts/SR3EDataSearch.js');
 const { SR3EContactRules } = await import('../scripts/SR3EContactRules.js');   // the Wrong Party follow-up (TODO 431)           // legwork's follow-up (TODO 268)
 const { SR3EItemMods } = await import('../scripts/SR3EItemMods.js');         // a gunsmith takes a gas vent off (TODO 277)
 const { SR3EHostRun } = await import('../scripts/SR3EHostRun.js');          // Logon / Terminate Session (TODO 120)
@@ -94,7 +95,7 @@ export async function run(t) {
   globalThis.CONST = { CHAT_MESSAGE_STYLES: { ROLL: 0, OTHER: 1 } };
   globalThis.game.messages = { get: id => messages.get(id) };
   globalThis.game.user = { id: 'gm', isGM: true };
-  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EContactRules, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EOrthoIC, SR3EOrthoCyber, SR3EStreet, SR3EMetamagic, SR3EAnchoring, SR3EInitiation, SR3EInitiationTests, SR3ESpellLearning, SR3ERitual, SR3EControl, SR3EAstralDomains, SR3EConjuring, SR3EMagicPlaces };
+  globalThis.game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3EQuery, SR3EQueue, SR3EMIJI, SR3EWard, SR3EPurchase, SR3ECollision, SR3EConcealment, SR3EVisibleThreat, SR3EPerception, SR3ETraining, SR3ELegwork, SR3EDataSearch, SR3EContactRules, SR3EItemMods, SR3EDeckDesigner, SR3EHostRun, SR3ETarIC, SR3EOrthoIC, SR3EOrthoCyber, SR3EStreet, SR3EMetamagic, SR3EAnchoring, SR3EInitiation, SR3EInitiationTests, SR3ESpellLearning, SR3ERitual, SR3EControl, SR3EAstralDomains, SR3EConjuring, SR3EMagicPlaces };
   globalThis.CONFIG.queries = {};
   SR3EQuery.register();
 

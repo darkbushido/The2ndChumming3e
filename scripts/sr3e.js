@@ -55,6 +55,7 @@ import { SR3EVisibleThreat, THREAT_FLAG } from './SR3EVisibleThreat.js';
 import { SR3EItemMods } from './SR3EItemMods.js';
 import { SR3EDesignImport } from './SR3EDesignImport.js';
 import { SR3ELegwork } from './SR3ELegwork.js';
+import { SR3EDataSearch } from './SR3EDataSearch.js';
 import { SR3EMIJI } from './SR3EMIJI.js';
 import { SR3EClocks } from './SR3EClocks.js';
 import { SR3EAstralDomains } from './SR3EAstralDomains.js';
@@ -201,7 +202,7 @@ Hooks.once('init', () => {
       : a.getFlag('The2ndChumming3e', 'isTemplate') !== true;
   }
 
-  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EMagicPlaces, SR3EContactRules, SR3EMoveRuler, SR3EEdgesFlaws, EdgesFlaws, NullsheenEdges, NullsheenChargen, NullsheenMagic, NullsheenVehicles, NullsheenLog, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest, SR3EWallBarrier };
+  game.sr3e = { SR3E, SR3EActor, SR3EItem, SR3ESpiritSummoning, SR3EVehicleChase, SR3ECollision, SR3EConcealment, SR3EVehicleSheet, SR3EMIJI, SR3EClocks, SR3EMagicGroups, SR3EInitiation, SR3EInitiationTests, SR3EFoci, SR3ERitual, SR3EConjuring, SR3EMagicPlaces, SR3EContactRules, SR3EMoveRuler, SR3EEdgesFlaws, EdgesFlaws, NullsheenEdges, NullsheenChargen, NullsheenMagic, NullsheenVehicles, NullsheenLog, SR3EHealing, SR3EPerception, SR3ETraining, SR3ETokenNudge, SR3EDrugs, SR3EActionLedger, SR3EOpenSteps, ReadyWeapon, Hands, SR3EWard, SR3ESourceBooks, SR3EControl, SR3EAstralDomains, buildSkillsCompendium, isLiveActor, sceneFirst, SR3EQuery, SR3EQueue, SR3EGMUnavailable, SR3EMigrations, SR3EPackRepair, AmmoStock, ItemRating, ModRatings, EssenceHoles, SR3EStress, Stress, MoveByWire, Cyberzombie, CyberSlots, Ledger, SR3EPurchase, SR3EStreet, SR3EModdedBuy, Purchasing, SR3ESpellLearning, KarmaPool, GoodKarma, HandOfGod, ActorRef, SR3EStatusEffects, SR3EMeetContact, SR3ELegwork, SR3EDataSearch, SR3EGenericNpc, SR3EItemMods, SR3EDesignImport, SR3EVehicleDesigner, SR3EDeckDesigner, SR3EOrders, SR3ECalendar, SR3EUpkeep, SR3ESenses, TokenSenses, SR3EVisibleThreat, SR3EMetamagic, SR3EAnchoring, SR3EPossession, SR3EInsectHive, SR3EWeaponDamage, SR3EOpenTest, SR3EWallBarrier };
   game.sr3e.SR3ESpiritKarma = SR3ESpiritKarma;   // TODO 219 — own line, so other branches' additions do not conflict
   game.sr3e.SR3ETarIC = SR3ETarIC;       // TODO 372 — Orthodox Tar Baby / Tar Pit
   game.sr3e.SR3EOrthoIC = SR3EOrthoIC;   // TODO 404 — probe, scramble, crippler, ripper, trace, the MPCP shots
@@ -3604,6 +3605,26 @@ Hooks.on('renderChatMessageHTML', (message, html, _data) => {
       await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }),
         flavor: `Magic loss check${MagicLoss.trigger(p.reason) ? ` (${MagicLoss.trigger(p.reason).label}, ${MagicLoss.trigger(p.reason).page})` : ''}: 2D6 ${roll.total} vs Magic ${magic} — ${lost ? 'a point is lost (take a geas or not on the Magic tab\'s dialog)' : 'no loss'}` });
       if (lost) await SR3EInitiation.losePoint(actor);
+    });
+  });
+
+  // 🔎 Data search fees · Matrix p.130 (TODO 441): the searcher's owner or the GM. The claim is recorded on the
+  // message, so a second client cannot pay again. (👂 on the same card is the Wrong Party button, GM-only.)
+  html.querySelectorAll('.sr-search-pay-btn').forEach((btn, i) => {
+    if (_actedOn(message).searchPay) return _denyBtn(btn, 'These search fees have been paid.');
+    if (!_checkBtn(btn, mid, 'searchPay', i)) return;
+    const p = _payload(btn);
+    if (!p) return;
+    if (!_mine(p)) return _denyBtn(btn, 'Only this character\'s owner (or the GM) pays these fees.');
+    btn.addEventListener('click', async event => {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!_claimBtn(btn, mid, 'searchPay', i)) return;
+      const claim = async () => !(await _markActed(mid, 'searchPay', 'fees paid'))?.already;
+      if (!await SR3EDataSearch.pay(p, { claim }) && !_actedOn(game.messages.get(mid)).searchPay) {   // cancelled
+        _usedButtons.delete(`${mid}|searchPay|${i}`);
+        _reviveBtn(btn, mid);
+      }
     });
   });
 

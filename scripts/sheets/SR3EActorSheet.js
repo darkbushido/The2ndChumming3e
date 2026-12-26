@@ -182,6 +182,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
         ivisSpend:         SR3EActorSheet._onIvisSpend,
         ivisClear:         SR3EActorSheet._onIvisClear,
         setMatrixMode:     SR3EActorSheet._onSetMatrixMode,
+        dataSearch:        SR3EActorSheet._onDataSearch,
         setAstralMode:     SR3EActorSheet._onSetAstralMode,
         astralHour:        SR3EActorSheet._onAstralHour,
         ejectSlot:         SR3EActorSheet._onEjectSlot,
@@ -2586,6 +2587,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
 
     return `<div class="tab ${this._activeTab === 'matrix' ? 'active' : ''}" data-tab="matrix" style="overflow-y:auto">
       ${conflictBanner}
+      ${this._dataSearchButton()}
       <h3 class="section-hdr">User Mode</h3>
       <div style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px">
         <div class="sr-veh-modes" style="flex-wrap:wrap;gap:6px;margin:0">${modeButtons}</div>
@@ -2700,6 +2702,7 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     const _persona = (label, name, val) => _stat(label, name, val, `Persona program — max ${mccp} (MPCP Rating). Total of all four persona programs may not exceed MPCP×3.`);
 
     return `<div class="tab ${this._activeTab === 'matrix' ? 'active' : ''}" data-tab="matrix" style="overflow-y:auto">
+      ${this._dataSearchButton()}
       <h3 class="section-hdr" style="display:flex;align-items:center;justify-content:space-between;">
         <span>Cyberdeck</span>
         <button type="button" class="btn-xs" data-action="addOrthodoxCyberdeck"
@@ -5428,6 +5431,16 @@ export class SR3EActorSheet extends foundry.applications.sheets.ActorSheetV2 {
     }
 
     await actor.createEmbeddedDocuments('Item', [doc.toObject()]);
+  }
+
+  /** 🔎 Data search · Matrix pp.129-131 (TODO 441), both rulesets. */
+  static async _onDataSearch() {
+    await game.sr3e.SR3EDataSearch.open(this.actor);
+  }
+
+  _dataSearchButton() {
+    return `<div style="margin-bottom:6px"><button type="button" class="btn-xs" data-action="dataSearch"
+      title="The Search Test: type and area of search, target number, time, fees (Matrix pp.129-131)">🔎 Data search</button></div>`;
   }
 
   static async _onSetMatrixMode(_ev, target) {
