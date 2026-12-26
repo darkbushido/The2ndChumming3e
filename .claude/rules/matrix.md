@@ -281,6 +281,17 @@ attribute, the MPCP, a trace flag are written only on a click (`sr-orthoic-apply
     (`pl.test: 'willGM'`), `psychoImplantedFor` implants whatever that roll gives, and `psychoCare` drops the monthly shrug-off (`monthlyTN: null`).
   - `sr-orthoic-cond-btn` carries `pl.test`: `bomb` and `will` are the decker's (`_isDeciderId`), `brain`, `flaw` and `willGM` the GM's.
 
+### Orthodox IC options · TODO 441 — *Matrix pp.83-87*
+Rules `data/orthodox-ic-options.mjs` (`OrthodoxICOptions`); data `system.orthodoxOptions` / `system.orthodoxCascade` on the IC; the Orthodox IC sheet edits them.
+Changes show as named lines and pre-fill editable fields. Illegal pairs (shield + shift, both experts, penetration + chaser) are applied and warned.
+- **Armor** Power −2 on the IC's Damage Resistance Test (−4 vs an area utility). **Shield** / **Shift** +2 TN to hit: penetration beats shield (shift +4), chaser beats shift (shield +4).
+- **Expert offense / defense** 1-3: ±1 die on the IC's Attack Tests and the opposite on its Damage Resistance Tests (floor 1 die, our reading).
+- **Cascading** (proactive): miss → +1 attack dice; hit resisted or neutralised → +1 Rating; each capped by the Cascading IC Table (Blue +1, Green 25% or 2,
+  Orange 50% or 3, Red 100% or 4, higher; fractions drop — our reading). GM-only offer button on the result cards (cybercombat, crippler/ripper, trace).
+- **Trap** (`trapLinks`): crashed by a hit or by the GM filling the monitor → whispered GM offer to deploy the linked IC.
+- **Party cluster** (`partySize`): IC attacks at +1 TN per other piece; TN to hit +pieces (not area). Grouping, the SV × 2 Rating limit and activation are stated, not enforced.
+- Not built: IC **sensitive** and **optimization**, design ratings. Slow gets no option modifiers (it is an Opposed Test, not a test to hit).
+
 ### Matrix generator · TODO 128
 Two GM buttons in the Actors directory — **🎲 Generate Host** and **🎲 Test Scenario** (`scripts/SR3EMatrixGenerator.js`,
 rules in `scripts/data/matrix-generator.mjs`, `tests/matrix-generator*.test.mjs`). A dialog shows rolled, editable numbers with

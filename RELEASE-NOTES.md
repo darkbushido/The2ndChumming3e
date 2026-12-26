@@ -15,6 +15,7 @@ Bug fixes from the 0.9.1 sessions, and every item in the compendiums now explain
 
 ### Rules that changed
 
+- **Orthodox IC can carry the Matrix book's options** (Matrix pp.83-87): armor, shield, shift, expert offense and defense, cascading, trap and party cluster, set on the IC sheet. The attack windows show what each changes as named lines; cascading steps and traps are offered for the GM to click. Penetration, chaser and area utilities are ticks in the decker's attack window.
 - ⚠ **A vehicle has ten boxes of damage, whatever its Body** (SR3 p.145): Light at 1, Moderate at 3, Serious at 6, destroyed at 10. The sheet always drew ten, but hits stopped at twice the Body, so a small car could never be destroyed, and the modifiers for a big truck came far too late.
 - **A vehicle's gun remembers the rounds it fired this phase**, so a second burst carries the recoil of the first (SR3 p.153). The count is a box you can change in the Fire Mode & Recoil window.
 - **Drone Comprehension rolls the drone's Pilot Rating.** It offered one die for any drone.

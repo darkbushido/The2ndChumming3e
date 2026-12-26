@@ -304,7 +304,7 @@ export class SR3EICSheetOrthodox extends foundry.applications.sheets.ActorSheetV
     const tnHit    = TN_VS_INTRUDER[code] ?? 5;
     const codeColor = SEC_COLORS[code] ?? '#00aa44';
     const opts     = OrthodoxICOptions.read(sys);
-    const atkDice  = OrthodoxICOptions.attack(opts, secVal).dice;
+    const atkDice  = OrthodoxICOptions.attacking(sys, { securityValue: secVal }).dice;
     const soakDice = OrthodoxICOptions.resistance(opts, secVal).dice;
 
     return `
