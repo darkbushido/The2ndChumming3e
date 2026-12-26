@@ -12310,5 +12310,24 @@ MUTANTS.push(
     was:    'the Centering window offered a Mother\'s Drain at her Force, though the Drain is resisted at Force + 50% (MitS p.132)',
     source: { file: 'scripts/documents/SR3ESpiritSummoning.js', to: 'drainTN: drainForce + game.sr3e', from: 'drainTN: force + game.sr3e' },
   },
+  {
+    id:     'circle-drawn-before-its-element',
+    suite:  'magic-places',
+    was:    'a circle whose element was picked in the window was drawn as the plain meander: the design was fixed when the window opened',
+    source: { file: 'scripts/SR3EMagicPlaces.js', to: 'const place = { kind, rating:', from: 'const place = { kind, design: P.designFor({ kind, element }), rating:' },
+  },
+  {
+    id:     'broken-circle-half-broken',
+    suite:  'magic-places',
+    module: '../scripts/data/magic-places.mjs', klass: 'MagicPlaces', method: 'samePlace',
+    was:    "Break on the astral row of the GM's list left the mundane tile whole, so the summoning window gave no warning (SR3 p.167)",
+    impl:   (a, b) => a === b,
+  },
+  {
+    id:     'barrier-warning-never-opened',
+    suite:  'module-calls',
+    was:    'an astral token crossing a circle or lodge got no warning at all: the window called a function missing from the rules object and the error was swallowed',
+    source: { file: 'scripts/SR3EMagicPlaces.js', to: 'AB.warnText(', from: 'AB.warningText(' },
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }

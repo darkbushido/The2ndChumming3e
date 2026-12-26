@@ -78,7 +78,6 @@ export const SR3EMagicPlaces = {
     const element = opts.element ?? Conjuring.elementOf(opts.spiritTypeKey) ?? '';
     const rating = Math.max(1, parseInt(opts.rating ?? opts.force) || 1);
     const pt = SR3EMagicPlaces.tokenPoint(actor);
-    const design0 = P.designFor({ kind, element });
     let made = null;
     await foundry.applications.api.DialogV2.wait({
       window: { title: `Draw the ${KINDS[kind].toLowerCase()} — ${actor.name}` },
@@ -115,7 +114,7 @@ export const SR3EMagicPlaces = {
     if (!made) return null;
     const planes = made.plane === 'both' ? ['mundane', 'astral'] : [made.plane];
     const center = pt ?? { x: canvas.dimensions.sceneRect.x + canvas.dimensions.sceneRect.width / 2, y: canvas.dimensions.sceneRect.y + canvas.dimensions.sceneRect.height / 2 };
-    const place = { kind, design: design0, rating: made.rating, element: made.element, totem: made.totem, forWhat: opts.forWhat ?? '', material: made.material,
+    const place = { kind, rating: made.rating, element: made.element, totem: made.totem, forWhat: opts.forWhat ?? '', material: made.material,
       permanent: !!opts.permanent, size: made.size, makerRef: actorRef(actor) };
     const tiles = planes.map(pl => P.tileData(place, pl, { center, gridSize: canvas.dimensions.size, gridDistance: canvas.dimensions.distance, worldTime: game.time.worldTime }));
     const res = await game.sr3e.SR3EQuery.asGM('sr3e.tile.place', { sceneId: canvas.scene.id, actorRef: actorRef(actor), tiles });
@@ -281,8 +280,11 @@ export const SR3EMagicPlaces = {
           const b = ev.target.closest('button[data-do]'); if (!b) return;
           const t = canvas.scene.tiles.get(b.closest('[data-tile]').dataset.tile); if (!t) return;
           if (b.dataset.do === 'hide') await t.update({ hidden: !t.hidden });
-          else if (b.dataset.do === 'broken') await t.setFlag(FLAG, P.FLAG_KEY, { ...t.flags[FLAG][P.FLAG_KEY], broken: !P.placeOfTile(t).broken });
-          else if (b.dataset.do === 'active') await t.setFlag(FLAG, P.FLAG_KEY, { ...t.flags[FLAG][P.FLAG_KEY], active: P.placeOfTile(t).active === false });
+          else if (b.dataset.do === 'broken' || b.dataset.do === 'active') {
+            // The pattern is one thing on two planes: its mundane and astral tiles change together.
+            const here = P.placeOfTile(t), set = b.dataset.do === 'broken' ? { broken: !here.broken } : { active: here.active === false };
+            for (const x of rows().filter(r => P.samePlace(r.p, here))) await x.t.setFlag(FLAG, P.FLAG_KEY, { ...x.t.flags[FLAG][P.FLAG_KEY], ...set });
+          }
           else await t.delete();
           list.innerHTML = html();
         });

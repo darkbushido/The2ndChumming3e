@@ -85,6 +85,10 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Astral barriers warn when crossed.** An astral or dual-natured token that crosses a drawn circle or lodge now gets the window
+  offering the Charisma Test, a pass or going back (SR3 p.174, MitS p.83); an error had kept it from ever opening.
+- **Circles are drawn for their element.** Picking Fire, Water, Air or Earth in the draw window now draws that circle, not the plain
+  one. **Break** and **Not in use** in the GM's list change both the chalk and the glow of a circle together.
 - **Insect spirits.** A female Mantid keeps the insecticide vulnerability her own row prints (MitS p.137); before this she had
   no weakness at all. The Centering window names a Mother's Drain target number at her raised Force (MitS p.132), as the Drain
   card already did.

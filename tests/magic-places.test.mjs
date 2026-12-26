@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import * as P from '../scripts/data/magic-places.mjs';
 import { MagicPlaces as M } from '../scripts/data/magic-places.mjs';
+import { readSource } from './helpers/source.mjs';
 import { circleSvg, DESIGN_KEYS } from '../scripts/data/magic-circle-art.mjs';
 import { Conjuring } from '../scripts/data/conjuring-extras.mjs';
 
@@ -65,6 +66,14 @@ export async function run(t) {
   t.is('the one that is read is the mundane tile', M.standingIn(both, { x: 1000, y: 800 })[0].plane, 'mundane');
   t.is('the best of a kind is the higher rating', M.best([circle({ rating: 3 }), circle({ rating: 6 })], 'circle').rating, 6);
   t.is('best honours the kind', M.best([circle({ rating: 3 })], 'lodge'), null);
+
+  /* ── The drawing follows the element picked in the window; a place's two tiles are one ── */
+  t.is('a fire circle is drawn as one', M.tileData({ kind: 'circle', rating: 4, element: 'fire' }, 'mundane', {}).texture.src.split('/').pop(), 'fire-mundane.svg');
+  t.ok('the window sends no design of its own, fixed before the element was picked', !/\bdesign:/.test(readSource('scripts/SR3EMagicPlaces.js')));
+  const at = (kind, x) => ({ kind, x, y: 0, width: 400, height: 400 });
+  t.ok('the same kind on the same spot is one place', M.samePlace(at('circle', 100), at('circle', 100)));
+  t.ok('…elsewhere, or the other kind, is not', !M.samePlace(at('circle', 100), at('circle', 200)) && !M.samePlace(at('circle', 100), at('lodge', 100)) && !M.samePlace(null, at('lodge', 1)));
+  t.ok('Break and Not in use change both tiles of the place', /rows\(\)\.filter\(r => P\.samePlace\(r\.p, here\)\)/.test(readSource('scripts/SR3EMagicPlaces.js')));
 
   /* ── A drawn circle counts in the summoning check ────────────────────────────── */
   const owned = [{ name: 'Hermetic Library (Conjuring)', rating: 5 }, M.asOwned(circle({ rating: 5, element: 'fire' }))];

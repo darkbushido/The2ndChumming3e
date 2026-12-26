@@ -2,7 +2,7 @@
  * Circles and lodges as astral barriers · SR3 p.166-167, p.174; MitS p.83. TODO 433.
  */
 import { readSource } from './helpers/source.mjs';
-import { AstralBarrier as A } from '../scripts/data/astral-barrier.mjs';
+import { AstralBarrier as A, outcomeText } from '../scripts/data/astral-barrier.mjs';
 import { ActorRef } from '../scripts/data/actor-ref.mjs';
 
 export const name = 'astral-barrier';
@@ -78,6 +78,9 @@ export async function run(t) {
   t.is('no successes is disrupted', A.pressThrough(0, 6), 'disrupted');
   t.is('half rounds DOWN (Force 5 needs 2)', A.pressThrough(2, 5), 'through');
   t.is('Force 5 with one is forced', A.pressThrough(1, 5), 'forced');
+  for (const [, fn] of readSource('scripts/SR3EMagicPlaces.js').matchAll(/\bAB\.(\w+)/g)) t.is(`the canvas code's AB.${fn} is on the rules object`, typeof A[fn], 'function');
+  const said = outcomeText('forced', { barrierForce: 4 });
+  t.ok('a forced perceiver may drop perception or project; only a being that can do neither resists (Force x 2)D', /drop astral perception, or to project if it can/.test(said) && /neither.*8D Stun/.test(said));
   t.is('a Force 1 barrier still needs a success', A.pressThrough(0, 1), 'disrupted');
   t.is('more than enough passes', A.pressThrough(9, 6), 'through');
 

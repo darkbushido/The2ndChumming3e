@@ -97,6 +97,13 @@ export function inside(place, point) {
     : dx * dx + dy * dy <= (place.width / 2) ** 2;
 }
 
+/** Are these two tiles one place — its mundane and its astral side? The same kind on the same centre. */
+export function samePlace(a, b) {
+  if (!a || !b || a.kind !== b.kind) return false;
+  const p = centerOf(a), q = centerOf(b);
+  return Math.round(p.x) === Math.round(q.x) && Math.round(p.y) === Math.round(q.y);
+}
+
 /** The places (each plane's tile counts once — a place is its mundane tile, or its astral one if that is all there is) that hold the point. */
 export function standingIn(places, point) {
   const seen = new Map();
@@ -174,4 +181,4 @@ export function describe(p) {
 }
 
 /** The rules as one object — the mutation harness swaps a rule on it, and the suite calls through it. */
-export const MagicPlaces = { designFor, sizeMeters, tileData, placeOfTile, inside, standingIn, occupants, best, asOwned, warnings, signature, faded, kindForTradition };
+export const MagicPlaces = { designFor, sizeMeters, tileData, placeOfTile, samePlace, inside, standingIn, occupants, best, asOwned, warnings, signature, faded, kindForTradition };

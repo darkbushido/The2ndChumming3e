@@ -140,7 +140,7 @@ export function outcomeText(outcome, { projecting = false, barrierForce = 0 } = 
   if (outcome === 'through') return 'Passes through unharmed.';
   if (outcome === 'forced') return projecting
     ? 'Forced to project back: the astral form stays outside the barrier while the body passes (MitS p.83).'
-    : `Forced to drop astral perception — or, if it cannot, through the barrier and resisting ${nat(barrierForce) * 2}D Stun with Willpower (MitS p.83).`;
+    : `Forced to drop astral perception, or to project if it can (the astral form stays outside while the body passes). A dual being that can do neither is forced through and resists ${nat(barrierForce) * 2}D Stun with Willpower (MitS p.83).`;
   return 'Disrupted — the barrier wins; resolve it as the disruption in astral combat (SR3 p.176, MitS p.83).';
 }
 
@@ -154,4 +154,4 @@ export function warnText(name, crossed) {
 }
 
 /** The rules as one object — the mutation harness swaps a rule on it, and the suite calls through it. */
-export const AstralBarrier = { isAstralToken, isProjecting, visibleTo, viewerIsAstral, isBarrier, force, lets, crosses, foldPlaces, barriersCrossed, pressThrough, blocks };
+export const AstralBarrier = { isAstralToken, isProjecting, visibleTo, viewerIsAstral, isBarrier, force, lets, crosses, foldPlaces, barriersCrossed, pressThrough, outcomeText, blocks, warnText };
