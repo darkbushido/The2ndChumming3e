@@ -34,13 +34,13 @@ ranged e2e spec (fire mode → recoil → dodge → soak), being written now.
 
 ## Contents
 
-**42 open.** 395 done — see [TODO-DONE.md](TODO-DONE.md).
+**47 open.** 395 done — see [TODO-DONE.md](TODO-DONE.md).
 
 | Group | Open |
 |---|---|
-| 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134) |
-| 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox |
-| ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[437](#437) The Nullsheen importer checks the character against the creation rules |
+| 📕 Rules not implemented | [315](#315) Blood spirits — summon them (MitS p.133-134)<br>[440](#440) Remember who is surprised, and warn on Combat Pool against the surpriser<br>[442](#442) Magic after Essence loss: a point per point lost, or a cap? |
+| 🖥 Matrix | [307](#307) A visual host map — Defragged first, then Orthodox<br>[441](#441) Orthodox Matrix: what upstream built in December 2026 |
+| ✨ Features & UI | [105](#105) Tie vehicle passengers to the Rideable module<br>[262](#262) Meet the contact — a name and a face for a Little Black Book archetype<br>[300](#300) Weapon designer as a shop — chips, picture cards, misfits, per-model art (follow-up to TODO 298)<br>[302](#302) 🖨 Print a character sheet<br>[355](#355) 🖨 Print sheet as the book's Character Record Sheet — a filled, editable PDF (reworks [#302](#302))<br>[437](#437) The Nullsheen importer checks the character against the creation rules<br>[438](#438) Book-page tooltips on the buttons and headings<br>[439](#439) A player setting for physical dice on every roll |
 | 🧪 Live checks | [328](#328) Walk #267's step 3 from Player2's seat<br>[334](#334) Sample characters: the steps the e2e spec does not reach — remainder of [#274](TODO-DONE.md#274)<br>[337](#337) Vehicle mods: drones, and the steps a spec cannot reach — remainder of [#265](TODO-DONE.md#265)<br>[338](#338) Vehicle Designer: the steps the e2e spec does not reach — remainder of [#287](TODO-DONE.md#287)<br>[349](#349) Vehicle Designer: the two maintainer-eye steps — remainder of [#297](TODO-DONE.md#297) (provisional number)<br>[366](#366) Walk the mod items live, and the combo imaging scope — remainder of [#259](TODO-DONE.md#259), [#266](TODO-DONE.md#266), [#276](TODO-DONE.md#276) (provisional number)<br>[376](#376) TODO 49's live pass — Foundry was not running when it was built (provisional number)<br>[385](#385) TODO 370's live pass — Foundry was not used when it was built (provisional number)<br>[398](#398) TODO 375's live pass — the Cannon Companion two-weapon rules in a live client (provisional number)<br>[402](#402) TODO 383/384's live pass — Foundry was not used when they were built (provisional number) — remainder of [#383](TODO-DONE.md#383), [#384](TODO-DONE.md#384)<br>[409](#409) TODO 386's live pass — Foundry was not used when it was built (provisional number)<br>[410](#410) Correct Ploder's Karma Pool on prod (provisional number)<br>[415](#415) Live pass for spells on vehicles — Foundry was not used when they were built (provisional number)<br>[422](#422) Live pass for foci, ritual sorcery and conjuring extras — Foundry was not used when they were built (provisional number) |
 | 🎨 Art & icons | [184](#184) Adept powers: a meditating figure with an aura<br>[332](#332) Weapon icons: vehicle weapons by mount — remainder of [#182](TODO-DONE.md#182)<br>[361](#361) Ammunition tips: re-approve the icon baseline and judge the colours — remainder of [#331](TODO-DONE.md#331) (provisional number)<br>[362](#362) Armour pictures: pick keepers and look at them live — remainder of [#306](TODO-DONE.md#306) |
 | 📦 Content gaps | [9](#9) Re-add the archived fan books and conversions<br>[19](#19) Convert the SR3 GM Screen into a compendium — as data, not page images<br>[83](#83) Mr Johnson's Little Black Book<br>[91](#91) Core gear that ships nowhere — eight item types with zero documents<br>[92](#92) Repeat the gear audit for the other default-on books<br>[117](#117) Every shipped document must carry a book and page<br>[187](#187) Gear descriptions — paraphrased from the books<br>[286](#286) Pack data no book in the library can verify<br>[359](#359) Three France vehicle mods are not described (provisional number) — remainder of [#320](TODO-DONE.md#320) |
@@ -66,6 +66,22 @@ the ✅ card — nothing is applied. Live steps: TESTING.md, *Blood spirits*. Le
 - **No Force cap is checked** against the sacrifice — the dialog states the table; the GM rules. No victim picker.
 - **Sacrificing is not a field** (metamagics are free text) — detected by an item name or the notes.
 - **Essence upkeep and Essence Drain** are not tracked on the spirit; free blood spirits not modelled.
+
+## 440. Remember who is surprised, and warn on Combat Pool against the surpriser — **from the upstream review, 2026-12-25**
+
+**Group:** 📕 Rules not implemented · **Systems:** initiative, ranged, melee
+
+Ours rolls the Surprise Test and forgets it. Upstream (622ef871, `scripts/SR3ESurprise.js`) keeps the result for the Combat Turn and says who may not
+act against, or use Combat Pool against, whom (SR3 pp.108-109; read the pages first). Warn, never refuse; cleared at the end of the Combat Turn.
+
+## 442. Magic after Essence loss: a point per point lost, or a cap? — **from the upstream review, 2026-12-25**
+
+**Group:** 📕 Rules not implemented · **Systems:** magic, cyberware
+
+Upstream (96386dd9) lowers Magic by 1 for each full point of Essence lost or part of one. Ours caps it: `Initiation.magicFromEssence` = the smaller of
+the base Magic and Essence rounded down, plus grades. They differ for anyone whose Magic is already below 6: base 5 with 0.5 Essence of new ware stays 5
+in ours and becomes 4 in theirs. SR3 p.160 says reduction: a point for every full point of Essence or fraction, and its example (Essence 5.8,
+Magic 5) loses another point when Essence drops below 5. ⚠ The maintainer decides before anything changes.
 
 ### 🖥 Matrix
 
@@ -105,6 +121,14 @@ field) is new rules work — a data model, migration and PDF check — not part 
 **Tests:** the layout as a pure module under `scripts/data/` (host + IC + deckers → drawable model),
 unit-tested and mutated; a source check that the window hooks re-render and never calls a roll; a
 TESTING.md section per phase, checked live.
+
+## 441. Orthodox Matrix: what upstream built in December 2026 — **from the upstream review, 2026-12-25**
+
+**Group:** 🖥 Matrix · **Systems:** matrix
+
+Upstream (`c1576c7f..36bd4960`, MIT) added to Orthodox: otaku with living persona, channels, echoes and Fading (MTX 133-146); worms (92-94); frames,
+agents and IC constructs (88-92); program plans and programming (76-81); Ultraviolet hosts and random paydata (48-50); security sheaves and nasty
+surprises (113-116); data searches and Matrix contacts (126-131). First list what ours already has of each, then build from the PDFs, a piece at a time.
 
 ### ✨ Features & UI
 
@@ -240,6 +264,21 @@ What the hand check found, so what it must catch at least:
 
 Build the rules as a pure module with those three mistakes as made-up fixtures (never the players' own files). A character already
 played, with Karma spent, is past creation: the report should say so and skip the budget lines.
+
+## 438. Book-page tooltips on the buttons and headings — **from the upstream review, 2026-12-25**
+
+**Group:** ✨ Features & UI · **Systems:** books, chat-cards
+
+Upstream shows "SR3 p.123" in a tooltip on its sheet headings and action buttons, from one table (`scripts/SR3EPageRefs.js`, commit 622ef871, MIT).
+Ours has pages only in some titles. One table of `action → book, page`, applied after render, with the book named before the page. Every page is
+checked against the PDF, not copied from theirs. A test: every key matches a real `data-action`, every page is inside its book.
+
+## 439. A player setting for physical dice on every roll — **from the upstream review, 2026-12-25**
+
+**Group:** ✨ Features & UI · **Systems:** dice
+
+Ours offers typed-in dice on some rolls. Upstream (38585fbc) has a per-player setting that makes it the default for every roll, and Shift-click to
+swap for one roll. Check first which of our rolls cannot take typed dice (opposed cards, explosions, the forced-reroll Karma paths).
 
 ### 🧪 Live checks
 
