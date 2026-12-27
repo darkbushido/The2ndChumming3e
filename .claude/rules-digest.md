@@ -11,7 +11,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `combat-resolution.md` 9e472d8a13af
 - `data-model.md` 7155f88aabf4
 - `dice-and-defaulting.md` 465b1261cba1
-- `drugs-and-healing.md` d72c8e559bb3
+- `drugs-and-healing.md` 7d9e1de7f7ec
 - `electronic-warfare.md` efef37b93ca8
 - `essence-and-cyberware.md` a7314171a6c5
 - `initiative-and-vehicles.md` 46a78551b1c2
@@ -64,7 +64,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 
 ## drugs-and-healing
 - **Drugs — TODO 124** — MM p.105-110, MM p.108, MM p.109, MM p.109-110, MM p.110, MM p.119, SR3 p.169, MM p.122, MM p.107, MM p.106 — scripts/data/drug-rules.mjs, scripts/SR3EDrugs.js, tests/drug-wiring.test.mjs, tools/fix-mm-drugs.mjs, rawdata/MM-Drugs.json
-- **Guided healing — TODO 115** — SR3 p.125-129, MM p.95, SR3 p.39, SR3 p.129, SR3 p.194, SR3 p.170, MM p.136, SR3 p.97, SR3 p.304 — scripts/SR3EHealing.js, scripts/data/patient-order.mjs, data/healing-time.mjs, sr3e.js
+- **Guided healing — TODO 115** — SR3 p.125-129, MM p.95, SR3 p.39, SR3 p.129, SR3 p.194, SR3 p.170, MM p.136, SR3 p.97, SR3 p.304, SR3 p.181, SR3 p.82 — scripts/SR3EHealing.js, scripts/data/patient-order.mjs, data/healing-time.mjs, sr3e.js
 
 ## electronic-warfare
 

@@ -316,6 +316,19 @@ export async function run(t) {
     t.ok('the stabilization dice go through antidotePatchDice', /const bonus = H\.antidotePatchDice\(\{/.test(src));
   }
 
+  /* ── Specialisations (p.82) and the Spell Pool cap (p.181) ──────────────────────── */
+  const skilled = (name, rating, spec) => ({ items: [{ type: 'skill', name, system: { rating, specialisations: spec ? [{ name: spec, level: 2 }] : [] } }] });
+  t.is('Biotech 4 with First Aid rolls 6', H.firstAidSkill(skilled('Biotech', 4, 'First Aid')).dice, 6);
+  t.is('another Biotech specialisation adds nothing', H.firstAidSkill(skilled('Biotech', 4, 'Surgery')).dice, 4);
+  t.is('an unlearned skill gains nothing', H.firstAidSkill(skilled('Biotech', 0, 'First Aid')).dice, 0);
+  t.is('Sorcery 5 with Spellcasting casts Heal with 7', H.spellSkill(skilled('Sorcery', 5, 'Spellcasting')).dice, 7);
+  {
+    const src = readSource('scripts/SR3EHealing.js');
+    t.ok('the first aid card counts the specialisation', /firstAidDice\(\{ biotech: sk\.dice,/.test(src) && /const sk = H\.firstAidSkill\(medic\)/.test(src));
+    t.ok('Spell Pool on a healing spell is capped at the Sorcery dice', /const pooled = SpellPoolCap\.sorceryTest\(asked, cast\.dice\)/.test(src));
+    t.ok('Heal, Treat and Stabilize roll the Spellcasting specialisation', /pool: cast\.dice \+ pooled/.test(src) && /pool: H\.spellSkill\(c\)\.dice/.test(src));
+  }
+
   /* ── Wiring (source level — the sheets and hooks cannot be imported) ────────────── */
   const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
   const entry = read('scripts/sr3e.js'), actor = read('scripts/documents/SR3EActor.js'), sheet = read('scripts/sheets/SR3EActorSheet.js');

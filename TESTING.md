@@ -5807,3 +5807,5 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 
 1. A character with **Filter: Blood** (rating 2) and a Deadly wound: 🩹 Healing → Stabilize → Trauma patch. The card's TN is 4 + dermal armor + 2, and says so.
 2. Same character carrying an **Antidote Patch [5]**: the Stabilize window says the patch gives no dice. A troll without the filter gets +4 dice (5 less dermal armor 1).
+3. A medic with **Biotech 4 (First Aid 6)**: the first aid card shows 6 dice plus the medkit's, and names the specialisation.
+4. A caster with **Sorcery 3 (Spellcasting 5)** casts Heal asking for 9 Spell Pool dice: the card rolls 5 + 5 and says the pool was capped. Only 5 Spell Pool is spent on the roll.

@@ -12839,6 +12839,21 @@ MUTANTS.push(
     was: 'an antidote patch added its whole rating in dice through dermal armor and blood filters (SR3 p.305)',
     impl({ rating = 0 } = {}) { return rating; },
   },
+  {
+    id: 'first-aid-ignores-specialisation', suite: 'healing',
+    source: { file: 'scripts/SR3EHealing.js', to: 'firstAidDice({ biotech: sk.dice,', from: 'firstAidDice({ biotech: sk.rating,' },
+    was: 'a medic with the First Aid specialisation rolled base Biotech only (SR3 p.82)',
+  },
+  {
+    id: 'heal-spell-pool-uncapped', suite: 'healing',
+    source: { file: 'scripts/SR3EHealing.js', to: 'SpellPoolCap.sorceryTest(asked, cast.dice)', from: 'asked' },
+    was: 'a Heal or Treat test took any number of Spell Pool dice, past the Sorcery dice (SR3 p.181)',
+  },
+  {
+    id: 'heal-spell-ignores-spellcasting', suite: 'healing',
+    source: { file: 'scripts/SR3EHealing.js', to: 'pool: cast.dice + pooled', from: 'pool: sorc + pooled' },
+    was: 'Heal and Treat rolled base Sorcery for a caster with the Spellcasting specialisation (SR3 p.82)',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 

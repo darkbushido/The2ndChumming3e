@@ -35,6 +35,8 @@ import { PermanentSpell } from './data/permanent-spell.mjs';
 import { actorRef } from './data/actor-ref.mjs';
 import { Orders } from './data/orders.mjs';
 import { HealingTime } from './data/healing-time.mjs';
+import { SkillRules } from './data/skill-rules.mjs';
+import { SpellPoolCap } from './data/spell-pool-cap.mjs';
 import { EdgesFlaws } from './data/edges-flaws.mjs';   // ⚖ Quick Healer (SRComp p.21, TODO 432)
 
 const LEVEL_NAME = { L: 'Light', M: 'Moderate', S: 'Serious', D: 'Deadly' };
@@ -454,6 +456,24 @@ export class SR3EHealing {
     return best;
   }
 
+  /**
+   * A skill for a test its specialisation covers (SR3 p.82): the specialisation's rating is the base plus
+   * its bonus. An unlearned skill (rating 0) gets none. `dice` is what is rolled.
+   */
+  static specSkill(actor, skillRe, specRe) {
+    let best = { rating: 0, bonus: 0, dice: 0 };
+    for (const i of (actor?.items ?? [])) {
+      if (i.type !== 'skill' || !skillRe.test(String(i.system?.skillName || i.name))) continue;
+      const rating = Number(i.system?.rating) || 0;
+      const bonus = rating > 0 ? SkillRules.specBonus(i.system, specRe) : 0;
+      if (rating + bonus > best.dice) best = { rating, bonus, dice: rating + bonus };
+    }
+    return best;
+  }
+
+  static firstAidSkill(actor) { return SR3EHealing.specSkill(actor, /^biotech/i, /^first\s*aid$/i); }
+  static spellSkill(actor)    { return SR3EHealing.specSkill(actor, /^sorcery/i, /spellcasting/i); }
+
   static _state(actor) {
     const w = actor.system?.wounds ?? {};
     const phys = w.physical?.value ?? 0, stun = w.stun?.value ?? 0, over = w.overflow?.value ?? 0;
@@ -646,7 +666,7 @@ export class SR3EHealing {
     const chk = (f, label, on, note = '') => `<label style="display:flex;gap:6px;align-items:center;margin:3px 0"><input type="checkbox" data-f="${f}" ${on ? 'checked' : ''}/> ${label}${note ? ` <span style="font-size:11px;color:var(--sr-muted)">${note}</span>` : ''}</label>`;
     const sel = (f, opts) => `<select data-f="${f}">${opts.map(([v, l, on]) => `<option value="${v}" ${on ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
     const cond = f => sel(f, [['good', 'Good'], ['bad', 'Bad (+1) — a city street'], ['terrible', 'Terrible (+3) — street, rain, gunfire']]);
-    const biotechOf = a => H._skill(a, /^biotech/i)?.rating ?? -1;
+    const biotechOf = a => (H._skill(a, /^biotech/i) ? H.firstAidSkill(a).dice : -1);
 
     switch (step) {
       case 'stun': {
@@ -678,13 +698,14 @@ export class SR3EHealing {
           ${s.record.magicHealed ? '<div style="color:var(--sr-amber);font-size:11px">⚠ Magic has already been used on these injuries — Biotech cannot help (p.129).</div>' : ''}`);
         if (!f) return;
         const medic = SR3EHealing.actor(f.medicId);
-        const sk = H._skill(medic, /^biotech/i);
+        const sk = H.firstAidSkill(medic);
         const medkitNow = f.medkit ? (H.findEquipment([medic, patient], 'medkit') ?? medkit) : null;
         const kitRating = medkitNow ? (medkitNow.rating || H.MEDKIT_BIOTECH) : 0;
         const savior = /savior/i.test(medkitNow?.name ?? '');
         const tn = H.firstAidTN({ level: s.level, awakened: s.awakened, awakenedApplied: f.awakenedApplied !== false,
                                   conditions: f.conditions, body: s.body, medkit: f.medkit, savior });
-        const dice = H.firstAidDice({ biotech: sk?.rating ?? 0, medkitRating: f.medkit ? kitRating : 0 });
+        const dice = H.firstAidDice({ biotech: sk.dice, medkitRating: f.medkit ? kitRating : 0 });
+        if (sk.bonus) dice.note += ` (Biotech ${sk.rating}, First Aid specialisation ${sk.dice}, SR3 p.82)`;
         return H._post(patient, {
           step, rollerId: medic.id, pool: dice.dice, tn: tn.tn, level: s.level,
           defaulting: dice.defaulting, linkedAttr: 'intelligence', skillName: 'Biotech',
@@ -720,15 +741,18 @@ export class SR3EHealing {
           ${s.record.magicHealed ? '<div style="color:var(--sr-amber);font-size:11px">⚠ Already magically healed — a second healing spell has no effect (p.194).</div>' : ''}`);
         if (!f) return;
         const c = SR3EHealing.actor(f.casterId);
-        const sorc = H._skill(c, /^sorcery/i)?.rating ?? 0;
+        const cast = H.spellSkill(c);
+        const sorc = cast.rating;
         const force = Math.max(1, parseInt(f.force) || 1);
+        const asked = Math.max(0, parseInt(f.spellPool) || 0);
+        const pooled = SpellPoolCap.sorceryTest(asked, cast.dice);   // no more Spell Pool than Sorcery dice (SR3 p.181)
         return H._post(patient, {
-          step, rollerId: c.id, pool: sorc + Math.max(0, parseInt(f.spellPool) || 0), tn: H.healSpellTN(s.essence),
-          spell: f.spell, force, level: s.level, spellPool: Math.max(0, parseInt(f.spellPool) || 0), sorcery: sorc,
+          step, rollerId: c.id, pool: cast.dice + pooled, tn: H.healSpellTN(s.essence),
+          spell: f.spell, force, level: s.level, spellPool: pooled, sorcery: sorc,
           withinHour: f.withinHour,
           title: `✨ ${f.spell === 'treat' ? 'Treat' : 'Heal'} (Force ${force}) — ${c.name} on ${patient.name}`,
           rollLabel: `Roll Sorcery (${c.name})`,
-          lines: [`Sorcery ${sorc}${f.spellPool > 0 ? ` + ${f.spellPool} Spell Pool` : ''} vs TN <strong>${H.healSpellTN(s.essence)}</strong> (10 − Essence)`,
+          lines: [`Sorcery ${sorc}${cast.bonus ? ` (Spellcasting ${cast.dice})` : ''}${pooled > 0 ? ` + ${pooled} Spell Pool` : ''}${asked > pooled ? ` (capped at the Sorcery dice, p.181)` : ''} vs TN <strong>${H.healSpellTN(s.essence)}</strong> (10 − Essence)`,
                   `Up to ${force} box${force === 1 ? '' : 'es'} healed. Drain ${Math.max(2, Math.floor(force / 2) + (f.spell === 'treat' ? -1 : 0))}${s.level || 'L'} — the patient's wound level.`,
                   f.spell === 'treat' && !f.withinHour ? '⚠ Treat after an hour has no effect (p.194).' : '',
                   s.record.magicHealed ? '⚠ Already magically healed — no effect (p.194).' : ''],
@@ -862,7 +886,7 @@ export class SR3EHealing {
           const c = SR3EHealing.actor(g.casterId), force = Math.max(1, parseInt(g.force) || 1);
           const st = H.stabilizeSpell({ force, overflow: s.overflow, minutes: parseInt(f.minutes) || 0 });
           return H._post(patient, {
-            step: 'stabspell', rollerId: c.id, pool: H._skill(c, /^sorcery/i)?.rating ?? 0, tn: st.tn, force,
+            step: 'stabspell', rollerId: c.id, pool: H.spellSkill(c).dice, sorcery: H.spellSkill(c).rating, tn: st.tn, force,
             effective: st.effective, title: `✨ Stabilize (Force ${force}) — ${c.name} on ${patient.name}`, rollLabel: `Roll Sorcery (${c.name})`,
             lines: [`Sorcery vs TN <strong>${st.tn}</strong> (4 + ${parseInt(f.minutes) || 0} minutes)`,
                     st.effective ? `Force ${force} ≥ overflow ${s.overflow}: one success stabilizes; no Body Test for death is needed.`
@@ -1160,7 +1184,7 @@ export class SR3EHealing {
       case 'stabspell': {
         const caster = SR3EHealing.actor(ctx.rollerId);
         if (caster) await caster._postDrainCard({ drainTNOverride: Math.max(2, Math.floor(ctx.force / 2) + 1), drainLevel: 'M',
-          drainIsPhysical: ctx.force > (caster.system?.attributes?.magic?.value ?? 0), spellName: 'Stabilize', force: ctx.force, sorceryRating: ctx.pool });
+          drainIsPhysical: ctx.force > (caster.system?.attributes?.magic?.value ?? 0), spellName: 'Stabilize', force: ctx.force, sorceryRating: ctx.sorcery ?? ctx.pool });
         const ok = n > 0 && ctx.effective;
         return H._postAction(patient, `✨ Stabilize — ${ok ? 'stabilized' : 'no effect'}`,
           [ok ? 'Vital functions stabilized; no Body Test for death is needed (p.194).'
