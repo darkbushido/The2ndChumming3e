@@ -26,6 +26,7 @@ import { ModRatings } from './data/mod-ratings.mjs';
 import { MacroRefresh } from './data/macro-refresh.mjs';
 import { sceneFirst } from './data/actor-scope.mjs';
 import { ActorRef, actorFrom, actorRef } from './data/actor-ref.mjs';
+import { MdfRules } from './data/mdf-rules.mjs';
 import { SR3ENpcReset } from './SR3ENpcReset.js';
 import { SR3EMatrixGenerator } from './SR3EMatrixGenerator.js';
 import { DumpShock } from './data/dump-shock.mjs';
@@ -2464,6 +2465,12 @@ Hooks.on('updateActor', (actor, changed) => SR3EHostMap.onActorUpdate(actor, cha
 
 // Aiming over more than one Combat Phase, any dice pool dice spent lose it (SR3 p.107, TODO 341).
 // Caught on the write, so every spender is covered — dodge, soak, spell defense, a hand-edited box.
+// Putting an IC or agent on a host gives it the host's Security Tier, so its Initiative dice (MDF p.36). Editable after.
+Hooks.on('preUpdateActor', (actor, changes) => {
+  const tier = MdfRules.deployTier(actor, changes, id => actorFrom(id), game.sr3e.SR3EActor.matrixIsOrthodox());
+  if (tier) changes.system.hostSecurityTier = tier;
+});
+
 Hooks.on('preUpdateActor', (actor, changes, options) => {
   const aim = actor.system?.aim;
   if (!aim?.points || !TakeAim.lostToPool(aim, SR3EActionLedger.phaseOf(actor), actor.system, changes.system)) return;

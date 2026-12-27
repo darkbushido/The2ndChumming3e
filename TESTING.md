@@ -5815,3 +5815,5 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] A decker with Computer listed above Hacking: ⚡ Hacking rolls Hacking. With no Hacking skill the default window opens.
 - [ ] With a host alert up, a Computer node prompt's TN is unchanged and a Hacking one is +2. Reboot Node asks for Hacking.
 - [ ] Roll an Attack program that misses the host Threshold: Overwatch does not move. The IC's dice line shows TN 4 (plus its damage) and sixes rolled on.
+- [ ] Generate a Matrix Defragged host at System Rating 4: its IC's damage reads 4L, 4M or 4S (Ripper also 4L Biofeedback).
+- [ ] Deploy a hand-stocked IC on a Red host: its sheet's tier reads Red and it rolls 4 Initiative dice. Change the tier by hand: it stays.

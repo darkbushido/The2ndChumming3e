@@ -43,4 +43,15 @@ export async function run(t) {
   const rolls = [6, 2, 3, 6, 6, 1];
   t.eq('an IC defence rolls its sixes again', MdfRules.iconDefence(3, 8, () => rolls.shift()), { faces: [8, 3, 12], hits: 2 });
   t.ok('…against its own TN', /MdfRules\.iconDefence\(icRating, icTN,/.test(actor));
+
+  /* ── The host's IC ─────────────────────────────────────────────────────────── */
+  const host = () => ({ system: { securityTierName: 'Red' } });
+  const move = (system, changes, orthodox) => MdfRules.deployTier({ type: 'ic', system }, { system: changes }, host, orthodox);
+  t.is('an IC put on a host takes its Security Tier (MDF p.36)', move({ activeHostId: '' }, { activeHostId: 'h' }), 'Red');
+  t.is('…a later edit on the same host keeps the GM\'s', move({ activeHostId: 'h' }, { activeHostId: 'h' }), null);
+  t.is('…Orthodox is left alone', move({ activeHostId: '' }, { activeHostId: 'h' }, true), null);
+  t.is('…a decker is not an IC', MdfRules.deployTier({ type: 'character', system: {} }, { system: { activeHostId: 'h' } }, host), null);
+  t.ok('…applied to every update', /MdfRules\.deployTier\(actor, changes/.test(readSource('scripts/sr3e.js')));
+  t.ok('a generated IC gets its codes at its own Rating (MDF pp.40-44)',
+    /IcDamage\.forType\(p\.name, p\.rating\);\s+if \(codes\) Object\.assign\(data\.system/.test(readSource('scripts/SR3EMatrixGenerator.js')));
 }

@@ -42,6 +42,17 @@ export const MdfRules = {
     return { faces, hits: faces.filter(f => f >= tn).length };
   },
 
+  /**
+   * The Security Tier an IC or agent takes when it is put on a host — its Initiative dice follow the host's (MDF p.36).
+   * null when this update moves nothing, sets the tier itself, or the world is Orthodox.
+   */
+  deployTier(actor, changes, findHost, orthodox = false) {
+    const id = changes?.system?.activeHostId;
+    if (orthodox || (actor?.type !== 'ic' && actor?.type !== 'agent') || !id) return null;
+    if (id === actor.system?.activeHostId || changes.system.hostSecurityTier !== undefined) return null;
+    return findHost(id)?.system?.securityTierName || null;
+  },
+
   /** An IC's or agent's cybercombat TN: base 4 plus its own condition monitor (MDF pp.12, 26). */
   iconTN(boxes) {
     return 4 + MdfRules.matrixCMPenalty(boxes);

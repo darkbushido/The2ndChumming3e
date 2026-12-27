@@ -12883,6 +12883,16 @@ MUTANTS.push(
     source: { file: 'scripts/documents/SR3EActor.js', to: 'if (!pc.isOffensive && pc.hostActorId', from: 'if (pc.hostActorId' },
     was: 'a missed Attack program added Overwatch (MDF p.23)',
   },
+  {
+    id: 'mdf-deploy-keeps-green', suite: 'matrix-defragged-check', module: '../scripts/data/mdf-rules.mjs', klass: 'MdfRules', method: 'deployTier',
+    was: "an IC deployed by hand kept Green-tier Initiative dice on any host (MDF p.36)",
+    impl() { return null; },
+  },
+  {
+    id: 'mdf-generated-ic-rating-6', suite: 'matrix-defragged-check',
+    source: { file: 'scripts/SR3EMatrixGenerator.js', to: 'if (codes) Object.assign(data.system', from: 'if (false) Object.assign(data.system' },
+    was: "a generated IC kept the pack's Rating 6 damage at any Rating (MDF pp.40-44)",
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 

@@ -15,6 +15,7 @@
 import * as G from './data/matrix-generator.mjs';
 import { defaultTopology } from './sheets/SR3EHostSheet.js';
 import { actorRef } from './data/actor-ref.mjs';
+import { IcDamage } from './data/ic-damage.mjs';
 import { plan as orthodoxPlan } from './data/orthodox-sheaf.mjs';
 
 const SYSTEM  = 'The2ndChumming3e';
@@ -168,6 +169,9 @@ export class SR3EMatrixGenerator {
       rating: p.rating, systemRating: v.systemRating, memoryRequired: p.memoryRequired,
       hostSecurityTier: v.securityTierName, activeHostId: host.id, deployed: false,
     });
+    // The pack's codes are written at Rating 6: the stat block's at this IC's Rating (MDF pp.40-44).
+    const codes = IcDamage.forType(p.name, p.rating);
+    if (codes) Object.assign(data.system, { damage: codes.damage, biofeedbackDamage: codes.biofeedbackDamage });
     data.flags = { ...(data.flags ?? {}), ...generatedFlag('ic') };
     return Actor.create(data);
   }
