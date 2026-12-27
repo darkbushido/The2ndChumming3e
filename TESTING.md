@@ -5662,6 +5662,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [ ] GM window: change successes and sides, tick a name by hand, tick *action passed*, **Clear surprise**; each rewrites the card and tracker.
 
 ## 244. Physical dice as a player setting (TODO 439; JS, **reload all clients**)
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): a cancelled shot hands its Combat Pool back once and posts nothing; a cancelled soak leaves its button working.*
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): one player's setting leaves the others rolling; a typed roll; Cancel posts nothing; Shift-click rolls digitally. Not covered: pools handed back on Cancel, soak, Drain, opposed cards, initiative.*
 - [ ] With **Physical dice** off (System settings), rolls behave as before; Shift-click on a skill still asks for successes.
 - [ ] Turn it on for one player only: their skill, weapon, soak, Drain and initiative rolls ask; the GM's and others' rolls do not.
@@ -5741,6 +5742,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] A Matrix Defragged world shows none of this.
 
 ## 250. 📇 Little Black Book contacts against the printed pages (bug fixes, 2026-12-25; JS, compendium pack and the 0.10.0 world migration; **reload all clients**, the pack needs `npm run packs:install` with Foundry closed; a world holding old copies of the Freedom Fighter, the Triad Member and the Street Vendor)
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): the installed pack's Freedom Fighter, Mercenary, Triad Member (Quickness 7, Reaction 9) and Street Vendor (Pistols 2). Not covered: firing with them, and contacts already in a world.*
 
 - [ ] A Freedom Fighter dragged from the compendium shows Quickness 5 and Strength 7 (LBB p.46); a Mercenary shows Body 7, Quickness 6, Strength 7 (p.40).
 - [ ] Give the Street Vendor a heavy pistol and fire it: it rolls Pistols 2, with no defaulting window (p.52). The same for the Triad Member's staff (Pole Arms).
@@ -5750,6 +5752,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] A second reload changes nothing (no new "0.10.0" lines in the console).
 
 ## 251. 📚 Printed stats corrected (2026-12-26; **restart Foundry**; the packs need `npm run packs:install` with Foundry closed; the last two steps need a world stamped below 0.10.0)
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): the pack figures for the Sony CTY-360, Nightvision and the Power Cord. The migration is not covered.*
 *Matrix Defragged p.35, Rigger 3, Cannon Companion, Matrix p.169, Man & Machine and MitS figures that disagreed with the page.*
 
 - [ ] Compendium: the Sony CTY-360 deck reads Firewall 0 and Response 1; the USS New Hampshire reads Speed 50, Accel 4, Signature 7, Autonav 4; Nightvision reads Target 6(V), Drain +1(L); the Power Cord costs 150.
@@ -5757,6 +5760,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] The same character's item with a figure the GM had typed (say a deck Response of 9) keeps it.
 
 ## 252. 🖧 Matrix contacts (Matrix pp.126-129, TODO 441; JS and the compendium pack; **reload all clients**, the pack needs `npm run packs:install` with Foundry closed)
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): the Matrix Contacts folder and its eight entries. The rest is not covered.*
 *A runner with Etiquette 4 (Matrix 6) and two contacts, one linked to the pack's Info Broker.*
 
 - [ ] *Mr. Johnson's Contacts* has a **Matrix Contacts** folder with eight entries; the Decker opens with Computer (Decking 7), a Kraftwerk-8 equipped and Essence 3.9.
@@ -5789,6 +5793,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] A real magician adept and a real aspected magician: the Magic priority and Spell Point lines match a hand check.
 
 ## 259. 💥 Blasts on Impact armour, and Stress for bioware (SR3 p.119, M&M pp.126-128; JS, **reload all clients**; the Long Haul note needs `npm run packs:install` with Foundry closed)
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): a flechette blast against 5/3 armour uses twice Impact.*
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): the Damage Resistance card of a blast opens on Impact at Power − 3, a shot on Ballistic. Not covered: a thrown grenade, flechette, Chunky Salsa, Stress, electrical damage.*
 *A character in an armor jacket (5/3), a frag grenade and an (f) one, a character with cosmetic bioware and no cyberware.*
 
@@ -5811,6 +5816,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] A Heal ritual asks for the wound level, and its Drain uses it. A leader who used Spell Pool dice has none for Drain; all ones on the Sorcery Test adds +2 to the Drain target number.
 
 ## 261. 🖧 Matrix Defragged by the book: IC, agents and the decker (MDF pp.10-36; JS, **reload all clients**; ruleset Matrix Defragged)
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): ten boxes and the TN from an icon's own damage; an agent's own Attack and the plain (Rating)L; a blank IC damage field; Firewall and tier from the host it runs on, and a tier changed by hand staying; Tortoise and alerts in the node prompts; Reboot Node on Hacking. Not covered: Overwatch, the generator, logging on.*
 *A decker with Hacking and Computer at different ratings and a cyberdeck; a host with a deployed IC and an agent.*
 
 - [ ] A Rating 2 IC and a Rating 8 IC both show ten damage boxes; so does the agent. With 3 boxes filled the IC's cybercombat card is at TN 6.
@@ -5824,6 +5830,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] Generate a Matrix Defragged host at System Rating 4: its IC's damage reads 4L, 4M or 4S (Ripper also 4L Biofeedback).
 - [ ] Deploy a hand-stocked IC on a Red host: its sheet's tier reads Red and it rolls 4 Initiative dice. Change the tier by hand: it stays.
 ## 262. 🩹 Healing by the book: patches, specialisations, Spell Pool (SR3 pp.82, 129, 181, 305; JS, **reload all clients**)
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100-more.spec.mjs`): steps 1, 2 (no dermal armor) and 4, on the cards.*
 *Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): step 3 (First Aid specialization dice, named on the card). The rest is not covered.*
 
 1. A character with **Filter: Blood** (rating 2) and a Deadly wound: 🩹 Healing → Stabilize → Trauma patch. The card's TN is 4 + dermal armor + 2, and says so.
