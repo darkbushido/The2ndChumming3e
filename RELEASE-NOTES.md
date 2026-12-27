@@ -100,6 +100,8 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 
 ### At the table
 
+- **Healing rolls count specialisations** (SR3 p.82): First Aid on the Biotech test, Spellcasting on Heal, Treat and Stabilize. Spell Pool on Heal and Treat is held to the Sorcery dice (p.181).
+- **Patches against implants** (SR3 pp.129, 305): a blood filter now raises the trauma patch's target number, and an antidote patch's stabilization dice are reduced by dermal armor and lost entirely to a blood filter.
 - **The 💥 Resist buttons from the sidebar Chunky Salsa calculator work**: their card had no Power or Damage Level.
 - **Grenades and rockets are resisted on Impact armour** (SR3 p.119), not Ballistic: an armor jacket (5/3) now takes 3 off a blast, not 5.
 - **An electrical hit on a character with no cyberware uses the ordinary Wound Effect Table** (M&M p.127): every effect had been ignored.

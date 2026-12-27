@@ -83,6 +83,10 @@ until clicked.**
   *Medkit Supplies* (50¥, 2/24hrs, SI 1.5, `SR3EHealing.MEDKIT_SUPPLIES`) and paying for them clears the first empty kit's flag
   (`SR3EPurchase.pay`, `emptyMedkits`). "Medkit Supplies" isn't a medkit.
 - ⚠ **Spell Pool on a Heal card is spent on ROLL**, on the caster's client.
+  It is capped at the Sorcery dice (SR3 p.181, `SpellPoolCap`).
+- **Specialisations count** (SR3 p.82): First Aid on the Biotech test (`firstAidSkill`), Spellcasting on Heal, Treat and Stabilize (`spellSkill`).
+- **Patches and implants** (SR3 pp.129, 305): a blood filter ("Filter: Blood") adds its rating to the trauma patch TN and makes the
+  antidote patch useless; dermal armor comes off the antidote patch's stabilization dice (`antidotePatchDice`).
 - Equipment detected by name (`SR3EHealing.EQUIPMENT`): stabilization unit (auto-stabilise, −2 on healing tests),
   trauma patch, antidote patch (rating in dice on stabilization). Pre-ticked, GM can untick.
 - No successes on a stage → `null` — the card says it's the GM's call.
