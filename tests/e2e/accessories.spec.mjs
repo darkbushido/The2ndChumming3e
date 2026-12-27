@@ -29,7 +29,9 @@ async function addFromPack(page, entries) {
     const made = await a.createEmbeddedDocuments('Item', data);
     const fix = made.filter(i => ['firearm', 'melee'].includes(i.type)).map(i => ({ _id: i.id, 'system.ready': true }));
     if (fix.length) await a.updateEmbeddedDocuments('Item', fix);
-    return made.map(i => ({ id: i.id, name: i.name, smartgun: i.system.smartgun ?? null, laserSight: i.system.laserSight ?? null }));
+    // `createEmbeddedDocuments` does not promise its input order, and callers destructure by position.
+    const left = [...made], ordered = data.map(d => left.splice(left.findIndex(i => i.name === d.name), 1)[0]);
+    return ordered.map(i => ({ id: i.id, name: i.name, smartgun: i.system.smartgun ?? null, laserSight: i.system.laserSight ?? null }));
   }, { n: GUNNER, entries, sys: SYS });
 }
 

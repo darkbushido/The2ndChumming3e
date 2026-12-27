@@ -157,9 +157,11 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
   let created = [];
   let combatId = null;
 
+  let tracked = null;   // the world's own `trackAmmo`: these tests count rounds, so it is on for each of them
   test.beforeEach(async ({ janitor }) => {
     await clearChatAll(janitor.page);
     await sweepTestActors(janitor.page);
+    tracked = await janitor.page.evaluate(async s => { const was = game.settings.get(s, 'trackAmmo'); await game.settings.set(s, 'trackAmmo', true); return was; }, 'The2ndChumming3e');
     const s = await createTestActor(janitor.page, { name: SHOOTER, ownerUserName: 'Player2', system: shooterAttrs,
       items: shooterItems, x: 1500, y: 2300 });
     // Unarmed Combat so an unarmed attack on the mark asks Player3 no defaulting question.
@@ -181,6 +183,7 @@ test.describe('the action ledger, Ready Weapon and hands (TODO 47/48/49)', () =>
 
   test.afterEach(async ({ janitor, player2, player3 }) => {
     await closeDialogs(player2.page, player3.page, janitor.page);
+    if (tracked !== null) await janitor.page.evaluate(({ s, v }) => game.settings.set(s, 'trackAmmo', v), { s: 'The2ndChumming3e', v: tracked });
     await janitor.page.evaluate(id => game.combats.get(id)?.delete(), combatId).catch(() => {});
     await deleteActors(janitor.page, created);
     created = [];
