@@ -12829,6 +12829,71 @@ MUTANTS.push(
     was: 'the sidebar Chunky Salsa soak button named fields the soak card never reads, so it had no Power',
   },
   {
+    id: 'mdf-icon-tn-unhurt', suite: 'matrix-defragged-check', module: '../scripts/data/mdf-rules.mjs', klass: 'MdfRules', method: 'iconTN',
+    was: "an IC's or agent's own Matrix damage never raised its cybercombat TN (MDF p.12)",
+    impl() { return 4; },
+  },
+  {
+    id: 'mdf-agent-attack-deck-only', suite: 'matrix-defragged-check', module: '../scripts/data/attack-utility.mjs', klass: 'AttackUtility', method: 'forAgent',
+    was: "an agent's own Attack utility was ignored, and a weaker shared one replaced its (Rating)L (MDF p.36)",
+    impl(rating, _utilities, deck) { return deck ?? { item: { name: 'Attack' }, rating, level: 'L', biofeedback: false, stated: true }; },
+  },
+  {
+    id: 'mdf-icon-boxes-twice-rating', suite: 'matrix-defragged-check',
+    source: { file: 'scripts/documents/SR3EActor.js', to: ': MdfRules.ICON_BOXES;\n    sys.derived.initiative', from: ': (sys.rating ?? 1) * 2;\n    sys.derived.initiative' },
+    was: "an agent's condition monitor had Rating x 2 boxes instead of ten (MDF pp.12, 36)",
+  },
+  {
+    id: 'mdf-ic-blank-damage-serious', suite: 'matrix-defragged-check',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'IcDamage.forType(sys.icType, rating)?.damage || `${rating}L`', from: '`${rating}S`' },
+    was: 'an IC with a blank damage code attacked at Serious (MDF p.36)',
+  },
+  {
+    id: 'mdf-ic-firewall-stocked-only', suite: 'matrix-defragged-check',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'if (running) return running.system.securityTierThreshold ?? 0;', from: '' },
+    was: 'an IC running on a host it was not stocked on had no Firewall (MDF p.36)',
+  },
+  {
+    id: 'mdf-tortoise-never', suite: 'matrix-defragged-check', module: '../scripts/data/mdf-rules.mjs', klass: 'MdfRules', method: 'tortoisePenalty',
+    was: 'Tortoise added no target number anywhere (MDF p.10)',
+    impl() { return 0; },
+  },
+  {
+    id: 'mdf-reboot-computer', suite: 'matrix-defragged-check', module: '../scripts/data/mdf-rules.mjs', klass: 'MdfRules', method: 'isHackingPrompt',
+    was: 'Reboot Node rolled Computer with no Threshold or Overwatch (MDF p.19)',
+    impl(prompt) { return !!prompt?.overwatchOnFail; },
+  },
+  {
+    id: 'mdf-icon-defence-no-six', suite: 'matrix-defragged-check', module: '../scripts/data/mdf-rules.mjs', klass: 'MdfRules', method: 'iconDefence',
+    was: "an IC defending against a program had no Rule of Six (MDF p.26)",
+    impl(dice, tn, d6) { const faces = Array.from({ length: dice }, d6); return { faces, hits: faces.filter(f => f >= tn).length }; },
+  },
+  {
+    id: 'mdf-alert-on-computer', suite: 'matrix-defragged-check',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "isHacking ? (hostActor?.system?.derived?.alertTNPenalty ?? 0) : 0", from: "(hostActor?.system?.derived?.alertTNPenalty ?? 0)" },
+    was: 'a host alert raised Computer prompts too (MDF p.25)',
+  },
+  {
+    id: 'mdf-hack-rolls-computer', suite: 'matrix-defragged-check',
+    source: { file: 'scripts/documents/SR3EActor.js', to: "/hacking/i.test(i.name));   // Computer only", from: "/hacking|computer/i.test(i.name));   // Computer only" },
+    was: 'a Computer skill listed first was rolled instead of Hacking (MDF pp.11, 23)',
+  },
+  {
+    id: 'mdf-attack-miss-overwatch', suite: 'matrix-defragged-check',
+    source: { file: 'scripts/documents/SR3EActor.js', to: 'if (!pc.isOffensive && pc.hostActorId', from: 'if (pc.hostActorId' },
+    was: 'a missed Attack program added Overwatch (MDF p.23)',
+  },
+  {
+    id: 'mdf-deploy-keeps-green', suite: 'matrix-defragged-check', module: '../scripts/data/mdf-rules.mjs', klass: 'MdfRules', method: 'deployTier',
+    was: "an IC deployed by hand kept Green-tier Initiative dice on any host (MDF p.36)",
+    impl() { return null; },
+  },
+  {
+    id: 'mdf-generated-ic-rating-6', suite: 'matrix-defragged-check',
+    source: { file: 'scripts/SR3EMatrixGenerator.js', to: 'if (codes) Object.assign(data.system', from: 'if (false) Object.assign(data.system' },
+    was: "a generated IC kept the pack's Rating 6 damage at any Rating (MDF pp.40-44)",
+  },
+  {
     id: 'trauma-patch-ignores-blood-filter', suite: 'healing',
     source: { file: 'scripts/SR3EHealing.js', to: 'traumaPatchTN({ dermalArmor: dermal, bloodFilter: filter })', from: 'traumaPatchTN({ dermalArmor: dermal })' },
     was: 'a trauma patch on someone with a blood filter rolled against 4 + dermal armor only (SR3 p.129)',

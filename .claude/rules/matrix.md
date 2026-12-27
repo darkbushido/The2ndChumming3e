@@ -189,7 +189,14 @@ The character sheet's Matrix tab already lists the current node's prompts with a
   (`atkBiofeedback` / `defBiofeedback`); against IC or an agent the card says there is no user.
 
 ### IC / Agents
-- **Firewall** = the host's Security Threshold (no separate IC stat).
+- **Firewall** = the Security Threshold of the host the IC is running on (else stocked on); an agent's is its operator's deck
+  Firewall, else its host's (MDF p.36).
+- **Every icon has ten Matrix CM boxes** and its own penalty on top of TN 4 (MDF pp.12, 26; `MdfRules.iconTN`).
+- An agent attacks with its own Attack utility, else (Rating)L; a shared deck utility takes over only when it is at least
+  as good in rating and level (`AttackUtility.forAgent`, MDF pp.36-37).
+- Putting an IC or agent on a host copies the host's tier to it (`MdfRules.deployTier`, MDF p.36).
+- Hacking rolls the **Hacking** skill, else the Default Table (Computer, MDF p.11). Only Hacking failures and crashes add
+  Overwatch (MDF p.23) — a missed Attack program adds none.
 - IC initiative by tier (`_prepareIC`): Ivory Rating + 0d6 · Blue +1d6 · Green +2d6 · Orange +3d6 ·
   Red/Black/Ultraviolet +4d6.
 - Grading, **from the stat blocks (MDF pp.40-44, read from the page images)**: **White** (ARis ×3, Authenticator ×7,
@@ -364,13 +371,15 @@ Ticks on `system.orthodoxDeck.{pureDNI, realityFilter, filterBorrowed, trodes, i
   SR3 p.207's ⌊(INT + MPCP) ÷ 3⌋; `HackingPool.forRuleset` picks (TODO 275).
 - Not yet a separate track on the host sheet.
 
-### Sys/Sec modifiers  · *MDF p.14*
+### Sys/Sec modifiers  · *MDF p.15*
 | Condition | Modifier |
 |-----------|---------|
 | Hardlined via a datajack or trodes | −2 |
 | Operating in a Tortoise Terminal | +2 |
 | Maintaining real-time communication with meat world associates | +1 |
 | Circumstantial — Matrix noise, jamming, wound modifiers | ±1-4 |
+
+Only Tortoise +2 is applied (`MdfRules.tortoisePenalty`; MDF p.10 extends it to cybercombat); the rest go in the dialog's TN by hand.
 
 ### Host sheet (`SR3EHostSheet.js`)
 - Changing `securityTierName` fills `securityTierColor` and `securityTierThreshold`.

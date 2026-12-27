@@ -172,6 +172,13 @@ Every guide page was checked against the rulebooks; where the compendium disagre
 - **Token HUD**: enter/exit combat moved to the left column; the Attack button sits by Target on the right.
 - **Buying more of an owned rated item** opens at its rating's price (it asked ¥1,000 for a credstick [4]).
 - **Weapon accessories and vehicle mods** say what they do.
+- **Matrix Defragged IC and agents have ten Matrix damage boxes** (pp.12, 26), not twice their Rating, and their own damage now raises their cybercombat target number.
+- **Matrix Defragged agents attack with their own Attack utility**, never weaker than their (Rating)L (pp.36-37); an IC with no damage code uses its stat block. Both get the host's Threshold as Firewall when they have no deck.
+- **Matrix Defragged Tortoise mode adds +2** to matrix and cybercombat target numbers, log on and log off included (pp.10, 15).
+- **Matrix Defragged hacking rolls the Hacking skill**; a character without it gets the default window (Computer, p.11) instead of rolling Computer outright. Reboot Node rolls Hacking (p.19), and a host alert no longer raises Computer prompts (p.25).
+- **A Matrix Defragged Attack program that misses adds no Overwatch** (p.23). The IC defending against it uses its own target number and rolls sixes again (p.26), and the card says when the IC won.
+- **Generated Matrix Defragged IC attack at their own Rating**, not the pack's 6 (pp.40-44).
+- **An IC or agent put on a host takes its Security Tier**, so its Initiative dice (p.36); the sheet field can still be changed.
 
 ### Guides
 

@@ -26,7 +26,8 @@ export async function run(t) {
   /* ── Cybercombat, MDF p.26 ────────────────────────────────────────────────── */
   // "Roll the attacking icon's base Cybercombat skill dice … against a base target number 4".
   t.is('both cybercombat corners roll against base TN 4, not the System Rating',
-    (actor.match(/skillDice: rating, hackPoolAvail: 0, tn: 4,/g) ?? []).length, 2);
+    (actor.match(/skillDice: rating, hackPoolAvail: 0, tn,/g) ?? []).length, 2);
+  t.is('…which is 4 plus the icon\'s own condition monitor', (actor.match(/MdfRules\.iconTN\(sys\.woundValue\)/g) ?? []).length, 2);
   t.ok('…and the decker\'s corner starts from 4 too', /tn: 4 \+ mcmPenalty \+ defTnMod/.test(actor));
   t.ok('the loser resists with MPCP / Rating, with the firewall as armour',
     /firewallRating: loserFirewall/.test(actor) && /deckerMPCP:     loserSoakPool/.test(actor));

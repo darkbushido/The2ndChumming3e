@@ -17,7 +17,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - `initiative-and-vehicles.md` 46a78551b1c2
 - `karma-and-economy.md` d4ee4ee9de1c
 - `magic.md` 0eb757e7235b
-- `matrix.md` f28459620892
+- `matrix.md` 920844f172d0
 - `melee-combat.md` b395214f23de
 - `packs-and-migrations.md` 8e38b2467d64
 - `portraits.md` 9fca86734575
@@ -136,7 +136,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Hacking procedure** — *(no citation: not audited)*
 - **Overwatch / Convergence** — MDF p.22-23, MDF p.26, MDF p.23-24, MDF p.24 — data/overwatch-crash.mjs, data/sheaf-steps.mjs
 - **Cybercombat** — MDF p.26, MDF p.29-30 — data/attack-utility.mjs
-- **IC / Agents** — MDF p.40-44, MDF p.26, MDF p.25, MDF p.26-27, MDF p.33, MDF p.40 — scripts/data/ic-damage.mjs, scripts/data/ic-memory.mjs, tests/ic-memory.test.mjs, scripts/data/ic-book-fixes.mjs
+- **IC / Agents** — MDF p.36, MDF p.12, MDF p.36-37, MDF p.11, MDF p.23, MDF p.40-44, MDF p.26, MDF p.25, MDF p.26-27, MDF p.33, MDF p.40 — scripts/data/ic-damage.mjs, scripts/data/ic-memory.mjs, tests/ic-memory.test.mjs, scripts/data/ic-book-fixes.mjs
 - **The host run · TODO 120 (Defragged only)** — MDF p.8, MDF p.16, MDF p.15, MDF p.17, MDF p.27, MDF p.23, MDF p.24 — data/host-run.mjs, scripts/SR3EHostRun.js, open-steps.mjs
 - **The visual host map · TODO 307 (phase 1, Defragged)** — *(no citation: not audited)* — scripts/SR3EHostMap.js, data/host-map.mjs
 - **Orthodox Black IC · SR3 p.230 (TODO 128)** — SR3 p.230 — data/orthodox-black-ic.mjs
@@ -150,7 +150,7 @@ Format: **heading** — citations — modules/tests named. Sources (sha256/12):
 - **Matrix generator · TODO 128** — SR3 p.205, MDF p.24, SR3 p.211-212 — scripts/SR3EMatrixGenerator.js, scripts/data/matrix-generator.mjs, tests/matrix-generator*.test.mjs, data/orthodox-sheaf.mjs
 - **Orthodox decker interface · Matrix pp.18-21, p.26, p.109 (TODO 441)** — MAT p.18-21, MAT p.26, MAT p.109, MAT p.19, SR3 p.230, SR3 p.223, MAT p.42 — data/orthodox-asist.mjs, scripts/SR3EOrthoAsist.js, tests/orthodox-asist.test.mjs
 - **Matrix Condition Monitor** — MDF p.26, MDF p.12, MDF p.11, SR3 p.207
-- **Sys/Sec modifiers** — MDF p.14
+- **Sys/Sec modifiers** — MDF p.15, MDF p.10
 - **Host sheet (SR3EHostSheet.js)** — *(no citation: not audited)* — SR3EHostSheet.js
 - **💻 Deck designer and 📀 programming calculator · TODO 322 / 323 —** — MDF p.13, MDF p.33, MDF p.37, MAT p.78-79 — scripts/data/deck-design.mjs, scripts/SR3EDeckDesigner.js, scripts/data/deck-designer-view.mjs
 - **Data searches — the Search Test (TODO 441)** — MAT p.129-131, SR3 p.254, MAT p.131, MAT p.129 — scripts/data/data-search.mjs, scripts/SR3EDataSearch.js
