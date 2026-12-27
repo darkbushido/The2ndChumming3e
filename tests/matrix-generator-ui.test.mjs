@@ -1,8 +1,8 @@
 /** The Matrix generator's Foundry side — source-level (the module cannot be imported without Foundry) · TODO 128. */
-import { readFileSync } from 'node:fs';
+import { readSource } from './helpers/source.mjs';
 
 export const name = 'matrix-generator-ui';
-const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
+const read = readSource;
 
 export async function run(t) {
   const src = read('scripts/SR3EMatrixGenerator.js');
@@ -20,6 +20,7 @@ export async function run(t) {
   t.ok('the test scenario logs the decker in under VR-Hot, on both rulesets',
     src.includes("matrixUserMode: 'VR-Hot', activeHostId: host.id") && src.includes('currentHostId: host.id'));
   t.ok('a Defragged decker gets an equipped deck (Hacking Pool is null without one)', src.includes("'system.equippedCyberdeck': deck.id"));
+  t.ok('…found by its type: created items need not come back in the order given', src.includes("const deck = made.find(i => i.type === 'cyberdeck');") && !/const \[(, )+/.test(src));
   t.ok('everything generated is flagged', (src.match(/generatedFlag\(/g) ?? []).length >= 5);
   t.ok('the host sheet exports the default map the generator reuses', sheet.includes('export function defaultTopology(') && src.includes("import { defaultTopology } from './sheets/SR3EHostSheet.js'"));
   t.ok('two buttons in the Actors directory, GM only, guarded against doubling',

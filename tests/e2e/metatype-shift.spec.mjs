@@ -15,7 +15,7 @@ import { test, expect } from './fixtures.mjs';
 import { deleteActors, sweepTestActors } from './foundry.mjs';
 
 const PACK = 'The2ndChumming3e.sr3e-mr-johnsons-contacts';
-const MERC  = 'b6lYBmECTs8jtKHL';   // Mercenary, human, B7 Q6 S7 C4 I5 W4
+const MERC  = 'b6lYBmECTs8jtKHL';   // Mercenary, human, B6 Q6 S7 C4 I5 W4
 const GHOUL = 'ZAYOZptSrv7kUZ1e';   // Ghoul (Human Ghoul), Charisma 1
 const ATTRS = ['body', 'quickness', 'strength', 'charisma', 'intelligence', 'willpower'];
 
@@ -70,7 +70,7 @@ test.describe('Metatype Shift and Generic NPCs, the rest of §74 (TODO 272, 273)
         expect(v, `${name} ${k} ≥ 1`).toBeGreaterThanOrEqual(1);
       }
       if (id === GHOUL) expect(res.find(r => r.k === 'charisma').v, 'Charisma 1 − 2 floors at 1').toBe(1);
-      if (id === MERC) expect(res.find(r => r.k === 'body').v, 'Body 7 + 5').toBe(12);
+      if (id === MERC) expect(res.find(r => r.k === 'body').v, 'Body 6 + 5 (LBB)').toBe(11);
     }
   });
 

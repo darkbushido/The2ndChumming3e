@@ -29,7 +29,8 @@ test.describe('gyros', () => {
   const give = (gm, who, wants) => gm.evaluate(async ({ who, wants }) => { const out = [];
     for (const w of wants) { let hit = null; for (const p of game.packs.filter(x => x.metadata.type === 'Item')) { const e = [...await p.getIndex()].find(i => i.name.startsWith(w.name)); if (e) { hit = (await p.getDocument(e._id)).toObject(); break; } }
       if (!hit) throw new Error(`no ${w.name}`); delete hit._id; if (w.rating) hit.system.rating = w.rating; out.push(hit); }
-    return (await game.actors.getName(who).createEmbeddedDocuments('Item', out)).map(i => i.id); }, { who, wants });
+    const made = await game.actors.getName(who).createEmbeddedDocuments('Item', out);   // not always in the order asked
+    return wants.map(w => made.splice(made.findIndex(i => i.name.startsWith(w.name)), 1)[0].id); }, { who, wants });
 
   test('the Cyberarm Gyromount: in the arm, off recoil and movement, up to a light machine gun, never the harness\'s costs (M&M pp.36-37)', async ({ janitor, player2 }) => {
     const gm = janitor.page, page = player2.page;

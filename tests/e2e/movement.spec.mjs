@@ -64,7 +64,7 @@ test.describe('movement (TODO 390 / 429)', () => {
   const start = page => page.evaluate(id => game.combats.get(id).startCombat(), combatId);
   const step = (page, m) => page.evaluate(async ({ m, SCENE, n }) => {
     const t = game.scenes.getName(SCENE).tokens.find(x => x.name === n);
-    await t.update({ x: t.x + m * 50 });
+    await t.update({ x: t._source.x + m * 50 });   // not `t.x`, which follows the token while it glides
   }, { m, SCENE, n: RUNNER });
   const next = page => page.evaluate(id => game.combats.get(id).nextTurn(), combatId);
   const acting = page => page.evaluate(id => game.combats.get(id).combatant.name, combatId);
@@ -305,7 +305,7 @@ test.describe('movement (TODO 390 / 429)', () => {
     // Declared running: neither 10 m nor 25 m offers anything.
     await page.evaluate(n => game.actors.getName(n).update({ 'system.movementMode': 'run' }), RUNNER);
     for (const m of [6, 15]) { await step(page, m); await page.waitForTimeout(1000); expect(await titled(page, SWITCH).count(), `${m} m more, running`).toBe(0); }
-    expect((await where(page)).moved).toBe(25);
+    await expect.poll(async () => (await where(page)).moved, 'the token is still gliding when the last step returns').toBe(25);
   });
 
   test('skipped, then reloaded: not asked again this Combat Turn, asked afresh the next (TODO 429)', async ({ janitor, player2 }) => {

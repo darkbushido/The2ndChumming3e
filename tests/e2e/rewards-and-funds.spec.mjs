@@ -173,7 +173,7 @@ test.describe('the end of a session, and money', () => {
 
     // An unlinked NPC has two rows, its sidebar self and the copy on the scene, side by side; the order is read once a name.
     const heal = async (p, close = true) => { await fireAndForget(p, `const { SR3EHealing } = await import('/systems/The2ndChumming3e/scripts/SR3EHealing.js'); await SR3EHealing.openPicker();`); const d = titled(p, /who is hurt/); await d.waitFor({ state: 'visible' });
-      const l = (await d.locator('#sr-heal-who option').allInnerTexts()).map(t => t.match(/__TEST [A-Z][a-z]+( [A-Z][a-z]+)?/)?.[0]).filter(Boolean); if (close) { await d.getByRole('button', { name: /cancel/i }).click(); await d.waitFor({ state: 'hidden' }); } return close ? [...new Set(l)] : d; };
+      const l = (await d.locator('#sr-heal-who option').allInnerTexts()).map(t => t.match(/^\W*(__TEST [A-Z][a-z]+( [A-Z][a-z]+)?)/)?.[1]).filter(Boolean); if (close) { await d.getByRole('button', { name: /cancel/i }).click(); await d.waitFor({ state: 'hidden' }); } return close ? [...new Set(l)] : d; };
     const mood = (n, v) => gm.evaluate(({ n, v }) => { for (const t of canvas.scene.tokens.filter(t => t.name === n)) t.update({ disposition: v }); return new Promise(r => setTimeout(r, 600)); }, { n, v });
     await mood(GOON, -1); await mood(NPC, 0);
     expect(await heal(gm), 'player characters, others, and the hostile last').toEqual([BRAVO, ALPHA, NPC, GOON]);

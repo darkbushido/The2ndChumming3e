@@ -222,10 +222,11 @@ export class SR3EMatrixGenerator {
       name: v.deckerName, type: 'character', flags: generatedFlag('decker'),
       system: { attributes, matrixUserMode: 'VR-Hot', activeHostId: host.id },
     });
-    const [, , , deck] = await decker.createEmbeddedDocuments('Item', [
+    const made = await decker.createEmbeddedDocuments('Item', [
       skill('Computer', 5), skill('Cybercombat', 5), skill('Hacking', 5),
       { name: 'Generated Deck', type: 'cyberdeck', system: { attributes: { mpcp: { base: 6 }, firewall: { base: 2 }, response: { base: 1 } } } },
     ]);
+    const deck = made.find(i => i.type === 'cyberdeck');   // the items do not always come back in the order given
     await decker.update({ 'system.equippedCyberdeck': deck.id });
     await host.update({
       'system.activeUsers': [...(host.system.activeUsers ?? []), {

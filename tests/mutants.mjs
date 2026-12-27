@@ -12919,6 +12919,12 @@ MUTANTS.push(
     source: { file: 'scripts/SR3EHealing.js', to: 'pool: cast.dice + pooled', from: 'pool: sorc + pooled' },
     was: 'Heal and Treat rolled base Sorcery for a caster with the Spellcasting specialisation (SR3 p.82)',
   },
+  {
+    id:     'generated-decker-equips-the-fourth-item',
+    suite:  'matrix-generator-ui',
+    source: { file: 'scripts/SR3EMatrixGenerator.js', to: "const deck = made.find(i => i.type === 'cyberdeck');", from: "const deck = made[3];" },
+    was:    'the generated decker could equip a skill as the cyberdeck: created items need not come back in the order given',
+  },
 );
 function WuFa_isWu(sys) { return String(sys?.magicType ?? '') === 'Wu Fa'; }
 

@@ -50,7 +50,8 @@ async function gmWindow(page, weaponName, extra = '{}') {
   return d;
 }
 const ticked = (d, key) => d.locator(`.sr-gm-mod[data-key="${key}"]`).isChecked();
-const close = d => d.getByRole('button', { name: /cancel/i }).click();
+/** Cancel, and wait for it to go: the next window has the same title, and the closing one would be read instead. */
+const close = async d => { await d.getByRole('button', { name: /cancel/i }).click(); await d.waitFor({ state: 'detached' }); };
 
 test.describe('accessory TN modifiers and the gyro (TODO 18) · second gun (TODO 49)', () => {
   test.describe.configure({ timeout: 240_000 });
@@ -119,8 +120,8 @@ test.describe('accessory TN modifiers and the gyro (TODO 18) · second gun (TODO
     await expect(d.locator('#sr-gm-tn')).toHaveValue('2');
     await close(d);
 
-    // ── Two ready pistols → "Using a second firearm +2" pre-ticked, smartlink/laser withdrawn ──
-    await page.evaluate(async ({ n, id }) => game.actors.getName(n).items.get(id).update({ 'system.ready': true }), { n: GUNNER, id: pred.id });
+    // ── Two ready pistols, the second loaded (an empty one does not count) → "Using a second firearm +2" pre-ticked, smartlink/laser withdrawn ──
+    await page.evaluate(async ({ n, id }) => game.actors.getName(n).items.get(id).update({ 'system.ready': true, 'system.loadedRounds': 15 }), { n: GUNNER, id: pred.id });
     d = await gmWindow(page, 'Smart Pistol');
     expect(await ticked(d, 'secondFirearm')).toBe(true);
     expect(await ticked(d, 'smartlink'), 'p.112: a second gun negates the smartlink').toBe(false);

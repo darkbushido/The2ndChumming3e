@@ -135,6 +135,7 @@ test.describe('aim, knives and pain', () => {
 
   test('throwing knives: a handful at a time, down to none (SR3 p.107)', async ({ janitor, player2 }) => {
     const page = player2.page;
+    await janitor.page.evaluate(() => game.settings.set('The2ndChumming3e', 'trackAmmo', true));   // the world's own; knives are counted only with it on
     await fight(janitor.page);
     const knife = () => page.evaluate(n => { const s = game.actors.getName(n).items.getName('Throwing Knife').system; return [s.ready, s.readiedCount, s.quantity]; }, SHOOTER);
     if ((await knife())[0]) await page.evaluate(n => game.actors.getName(n).items.getName('Throwing Knife').update({ 'system.ready': false, 'system.readiedCount': null }), SHOOTER);

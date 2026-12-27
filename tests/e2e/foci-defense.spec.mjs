@@ -84,7 +84,7 @@ test.describe('foci beyond the cast', () => {
     await dice.locator('#sd-dice').fill('3');
     await dice.getByRole('button', { name: /^roll$/i }).click();
     expect(await focusWindow(page, { 'Battle Ring': 2, 'Guard Torc': 5 }), 'the Force 9 torc stops at the Spell Pool').toEqual({ 'Battle Ring': 3, 'Power Rod': 2, 'Guard Torc': 5 });
-    await expect(page.locator(CHAT_LOG)).toContainText('Battle Ring +2, Guard Torc +5', { timeout: 20_000 });
+    await expect(page.locator(CHAT_LOG)).toContainText(/Battle Ring \+2, Guard Torc \+5|Guard Torc \+5, Battle Ring \+2/, { timeout: 20_000 });
     expect(await spent(page)).toEqual({ 'Shield Stone': 2, 'Battle Ring': 2, 'Guard Torc': 5 });
   });
 
@@ -154,10 +154,10 @@ test.describe('foci beyond the cast', () => {
     const w = titled(page, /Add a focus/);
     await w.waitFor({ state: 'visible', timeout: 15_000 });
     await w.locator('#fc-force').fill('2');
-    for (const [k, karma] of [['spelldefense', 6], ['shielding', 8], ['centering', 6]]) {
+    for (const [k, karma, cost] of [['spelldefense', 6, '150,000'], ['shielding', 8, '190,000'], ['centering', 6, '150,000']]) {
       await w.locator('#fc-kind').selectOption(k);
       const note = await w.locator('#fc-note').innerText();
-      expect(note).toContain(`MitS prints no price; bonding ${karma} Karma`);
+      expect(note).toContain(`Book price ${cost}¥`); expect(note).toContain(`bonding ${karma} Karma`);
     }
     await w.getByRole('button', { name: /cancel/i }).click();
     const read = await page.evaluate(async n => { const a = game.actors.getName(n); await a.createEmbeddedDocuments('Item', [{ name: 'Shielding Focus 2', type: 'gear' }]);
