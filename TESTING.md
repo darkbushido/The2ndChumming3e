@@ -5802,3 +5802,8 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] A Spellcasting specialization bought with Karma adds its dice to a cast.
 - [ ] An elemental spell at a shielded target: the resist card has the shielding dice, named.
 - [ ] A Heal ritual asks for the wound level, and its Drain uses it. A leader who used Spell Pool dice has none for Drain; all ones on the Sorcery Test adds +2 to the Drain target number.
+
+## 262. 🩹 Healing by the book: patches, specialisations, Spell Pool (SR3 pp.82, 129, 181, 305; JS, **reload all clients**)
+
+1. A character with **Filter: Blood** (rating 2) and a Deadly wound: 🩹 Healing → Stabilize → Trauma patch. The card's TN is 4 + dermal armor + 2, and says so.
+2. Same character carrying an **Antidote Patch [5]**: the Stabilize window says the patch gives no dice. A troll without the filter gets +4 dice (5 less dermal armor 1).

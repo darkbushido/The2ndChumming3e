@@ -5,6 +5,7 @@
  */
 import { readFileSync } from 'node:fs';
 import { installGlobals, installGame } from './helpers/foundry.mjs';
+import { readSource } from './helpers/source.mjs';
 installGlobals();
 installGame({});
 const { SR3EHealing: H } = await import('../scripts/SR3EHealing.js');
@@ -301,6 +302,19 @@ export async function run(t) {
   const lines = H._lines(['plain', H._timeBox('12 days', 'sub'), '']);
   t.ok('a time box goes onto the card as a block, text as a line, blanks dropped',
     lines.includes('<div class="sr-heal-line">plain</div>') && lines.includes('class="sr-heal-time"') && !lines.includes('sr-heal-line"></div>'));
+
+  /* ── Patches against dermal armor and blood filters (pp.129, 305) ────────────────── */
+  t.is('antidote patch: its rating in dice', H.antidotePatchDice({ rating: 5 }), 5);
+  t.is('…less the dermal armor', H.antidotePatchDice({ rating: 5, dermalArmor: 2 }), 3);
+  t.is('…never below 0', H.antidotePatchDice({ rating: 1, dermalArmor: 2 }), 0);
+  t.is('…and nothing through a blood filter', H.antidotePatchDice({ rating: 6, bloodFilter: 1 }), 0);
+  t.is('an installed "Filter: Blood" is read with its rating',
+    H.bloodFilterRating({ items: [{ type: 'cyberware', name: 'Filter: Blood', system: { rating: 3 } }, { type: 'cyberware', name: 'Filter: Air', system: { rating: 6 } }] }), 3);
+  {
+    const src = readSource('scripts/SR3EHealing.js');
+    t.ok('the trauma patch TN is given the blood filter', /traumaPatchTN\(\{ dermalArmor: dermal, bloodFilter: filter \}\)/.test(src));
+    t.ok('the stabilization dice go through antidotePatchDice', /const bonus = H\.antidotePatchDice\(\{/.test(src));
+  }
 
   /* ── Wiring (source level — the sheets and hooks cannot be imported) ────────────── */
   const read = rel => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');

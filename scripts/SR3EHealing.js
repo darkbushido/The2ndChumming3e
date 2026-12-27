@@ -414,6 +414,24 @@ export class SR3EHealing {
     return r;
   }
 
+  /** Rating of an installed blood filter ("Filter: Blood", SR3 p.302), built into a limb or not; 0 without one. */
+  static bloodFilterRating(actor) {
+    let r = 0;
+    for (const i of CyberCapacity.flatten(actor?.items ?? [])) {
+      if ((i.type === 'cyberware' || i.type === 'bioware') && /^\s*(filter:\s*blood|blood\s+filter)/i.test(String(i.name ?? ''))) r += itemRating(i) || 1;
+    }
+    return r;
+  }
+
+  /**
+   * The dice an antidote patch adds to a stabilization test (SR3 p.305): its rating, less any dermal
+   * armor; a blood filtration implant makes every patch but the trauma patch ineffective.
+   */
+  static antidotePatchDice({ rating = 0, dermalArmor = 0, bloodFilter = 0 } = {}) {
+    if (Number(bloodFilter) > 0) return 0;
+    return Math.max(0, (Number(rating) || 0) - (Number(dermalArmor) || 0));
+  }
+
   /**
    * Dice from the `healing` situation — Rapid Healing (SR3 p.170: Body *"for Healing Tests, and
    * crippling-injury tests"*) and anything else a GM or item puts there. They ride the Wound
@@ -815,18 +833,19 @@ export class SR3EHealing {
         const unit = H.findEquipment([patient], 'stabilization');
         const trauma = H.findEquipment([patient], 'trauma');
         const antidote = H.findEquipment([patient], 'antidote');
+        const dermal = H.dermalArmorRating(patient), filter = H.bloodFilterRating(patient);
+        const bonus = H.antidotePatchDice({ rating: antidote?.rating, dermalArmor: dermal, bloodFilter: filter });
         const f = await H._form(`🚑 Stabilize — ${patient.name}`, `
           <div style="font-size:12px;margin-bottom:4px">Overflow ${s.overflow} of ${s.bodyNatural} — a box every ${s.bodyNatural || 1} Combat Turns; death past Body (p.125).</div>
           ${row('How', sel('how', [
             ['unit', `Stabilization unit — automatic${unit ? ` (${esc(unit.name)})` : ' (none carried)'}`, !!unit],
             ['firstaid', 'First aid (Biotech, TN 10) — one success', !unit],
             ['self', 'The patient\'s own Body (natural, TN 10)'],
-            ['trauma', `Trauma patch — Body vs 4 + dermal armor${trauma ? ` (${esc(trauma.name)})` : ' (none carried)'}`],
+            ['trauma', `Trauma patch — Body vs 4 + dermal armor + blood filter${trauma ? ` (${esc(trauma.name)})` : ' (none carried)'}`],
             ['spell', 'Stabilize spell (Force ≥ overflow; TN 4 + minutes)']]))}
           ${row('Minutes since the Deadly damage', '<input type="number" data-f="minutes" value="1" min="0" style="width:60px"/>')}
-          ${antidote ? `<div style="font-size:11px;color:var(--sr-muted)">${esc(antidote.name)}: add its rating (${antidote.rating}) in dice to stabilization tests (p.305).</div>` : ''}`);
+          ${antidote ? `<div style="font-size:11px;color:var(--sr-muted)">${esc(antidote.name)}: ${filter ? 'no dice — a blood filter stops it' : `+${bonus} dice on stabilization tests (rating ${antidote.rating}${dermal ? ` − dermal armor ${dermal}` : ''})`} (p.305).</div>` : ''}`);
         if (!f) return;
-        const bonus = antidote?.rating ?? 0;
         if (f.how === 'unit') {
           return H._postAction(patient, `🚑 Stabilization unit — ${patient.name}`,
             ['Stabilization units automatically stabilize any person placed inside (p.305); healing tests while in it get −2.'],
@@ -851,13 +870,12 @@ export class SR3EHealing {
                     `Drain ${Math.max(2, Math.floor(force / 2) + 1)}M (+1(M)).`],
           });
         }
-        const dermal = H.dermalArmorRating(patient);
-        const tn = f.how === 'trauma' ? H.traumaPatchTN({ dermalArmor: dermal }) : 10;
+        const tn = f.how === 'trauma' ? H.traumaPatchTN({ dermalArmor: dermal, bloodFilter: filter }) : 10;
         return H._post(patient, {
           step: 'selfstab', rollerId: SR3EHealing.ref(patient), pool: s.bodyNatural + bonus, tn, skipWoundMod: true, trauma: f.how === 'trauma',
           title: `🚑 ${f.how === 'trauma' ? 'Trauma patch' : 'Self-stabilization'} — ${patient.name}`, rollLabel: 'Roll natural Body',
           lines: [`Natural Body ${s.bodyNatural}${bonus ? ` + antidote patch ${bonus}` : ''} vs TN <strong>${tn}</strong>`
-                    + (f.how === 'trauma' && dermal ? ` (4 + dermal armor ${dermal})` : ''),
+                    + (f.how === 'trauma' && (dermal || filter) ? ` (4${dermal ? ` + dermal armor ${dermal}` : ''}${filter ? ` + blood filter ${filter}` : ''})` : ''),
                   'Success: stabilized — no more boxes of overflow. Failure: dies once overflow exceeds Body (p.129).',
                   f.how === 'trauma' ? 'A trauma patch makes permanent damage likelier (+2 on that test).' : ''],
         });
