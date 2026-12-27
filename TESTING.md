@@ -184,6 +184,7 @@ Check `Invoke-RestMethod http://localhost:30000/api/status` → `users` is the c
 npx playwright test                                   # every spec, ~18 tests, a few minutes
 npx playwright test tests/e2e/ranged.spec.mjs         # one exchange
 npx playwright test --headed tests/e2e/melee-two-corner.spec.mjs   # watch the three windows
+# On Windows the canvas is drawn on the graphics card (about six times faster); set E2E_GPU=0 to turn that off.
 ```
 
 From the agent: run it with `run_in_background`, redirecting output to a scratchpad file
@@ -5650,6 +5651,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [ ] After the update, a Corporate Security Guard already in a world has Willpower 3, Charisma 2; one whose numbers the GM changed is left alone (LBB p.38).
 
 ## 243. ⚡ Surprise is remembered (TODO 440, SR3 p.109; JS only, **reload all clients, the GM's first**; an encounter with two player characters and two hostile NPC tokens, at least one unlinked pair)
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): one card rewritten as four people roll; who is surprised by whom, ties, and *completely surprised*; the tracker tags on the GM's and a player's screens; the GM-only button; the warnings; the line on the Damage Resistance card; a tag going when the turn ends; **Clear surprise**. Not covered: exploding dice, a hidden token, unlinked copies, the attack windows, a new round.*
 - [ ] Before Begin Encounter, each rolls **⚡ Surprise** from the sheet (players from their own seats). One card appears and is rewritten after each roll; a 6 rolled on with 💥 counts in the final number.
 - [ ] The card names who is surprised by whom; equal successes surprise both; someone beaten by every opponent reads *completely surprised*. A hidden token is not named on the card.
 - [ ] The combat tracker tags the surprised; the tooltip names the surprisers. The **⚡ Surprise** button shows for the GM only.
@@ -5660,6 +5662,7 @@ No restart (JS only). For each: no card, no dice spent, no change to anyone, not
 - [ ] GM window: change successes and sides, tick a name by hand, tick *action passed*, **Clear surprise**; each rewrites the card and tracker.
 
 ## 244. Physical dice as a player setting (TODO 439; JS, **reload all clients**)
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): one player's setting leaves the others rolling; a typed roll; Cancel posts nothing; Shift-click rolls digitally. Not covered: pools handed back on Cancel, soak, Drain, opposed cards, initiative.*
 - [ ] With **Physical dice** off (System settings), rolls behave as before; Shift-click on a skill still asks for successes.
 - [ ] Turn it on for one player only: their skill, weapon, soak, Drain and initiative rolls ask; the GM's and others' rolls do not.
 - [ ] With it on, Shift-click rolls digitally, including through a roll window confirmed with a plain click.
@@ -5775,6 +5778,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] Remove, MPCP: TN 6 + rating − Disinfect; the success card's click takes the record off. A player cannot press another decker's buttons.
 
 ## 258. 📋 The Nullsheen import checks the character against the creation rules (TODO 437; JS, **reload all clients**; a world whose importer macro is current)
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): a faulty export's card, its faults and pages, a name with `<` as text, whispered to the importer and the GMs only. Not covered: a legal export, the generator methods, real adepts and magicians.*
 *Made-up exports only: a legal human street samurai, and a copy with two categories on one priority letter, a specialised skill, a clip of the wrong size and no language above 2.*
 
 - [ ] Import the legal one: a whispered *Creation check* card says nothing is over a limit, lists what passed and the money left; a player who is not the importer and not a GM does not see it.
@@ -5785,6 +5789,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] A real magician adept and a real aspected magician: the Magic priority and Spell Point lines match a hand check.
 
 ## 259. 💥 Blasts on Impact armour, and Stress for bioware (SR3 p.119, M&M pp.126-128; JS, **reload all clients**; the Long Haul note needs `npm run packs:install` with Foundry closed)
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): the Damage Resistance card of a blast opens on Impact at Power − 3, a shot on Ballistic. Not covered: a thrown grenade, flechette, Chunky Salsa, Stress, electrical damage.*
 *A character in an armor jacket (5/3), a frag grenade and an (f) one, a character with cosmetic bioware and no cyberware.*
 
 - [ ] Throw the frag grenade: the soak card opens on *Impact (3)*, TN = the Power at that distance − 3. Ballistic can still be picked by hand.
@@ -5794,6 +5799,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] Wound effects with *Electrical attack* ticked on the character without cyberware: the ordinary Wound Effect Table is used.
 
 ## 260. ✦ Astral combat, Spell Defense and rituals by the book (SR3 pp.173-191, MitS pp.38, 78-79, 169; JS, **reload all clients**)
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): 9M projecting and 7M perceiving with a (STR+3)M weapon focus. The rest is not covered.*
 *A projecting magician with a bonded, active (STR+3)M weapon focus, Charisma 6, Strength 4, Sorcery 6 and an Astral Combat specialization; a second magician; a spirit in astral form.*
 
 - [ ] The projector's armed attack is 9M (Charisma + 3). Perceiving instead of projecting, it is 7M (Strength + 3).
@@ -5818,6 +5824,7 @@ Set-up: a Green host with Security Value 6, a Killer IC Rating 5 deployed on it,
 - [ ] Generate a Matrix Defragged host at System Rating 4: its IC's damage reads 4L, 4M or 4S (Ripper also 4L Biofeedback).
 - [ ] Deploy a hand-stocked IC on a Red host: its sheet's tier reads Red and it rolls 4 Initiative dice. Change the tier by hand: it stays.
 ## 262. 🩹 Healing by the book: patches, specialisations, Spell Pool (SR3 pp.82, 129, 181, 305; JS, **reload all clients**)
+*Seen live 2026-12-27 (`tests/e2e/new-in-0100.spec.mjs`): step 3 (First Aid specialization dice, named on the card). The rest is not covered.*
 
 1. A character with **Filter: Blood** (rating 2) and a Deadly wound: 🩹 Healing → Stabilize → Trauma patch. The card's TN is 4 + dermal armor + 2, and says so.
 2. Same character carrying an **Antidote Patch [5]**: the Stabilize window says the patch gives no dice. A troll without the filter gets +4 dice (5 less dermal armor 1).

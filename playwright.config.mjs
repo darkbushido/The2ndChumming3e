@@ -29,5 +29,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
     video: 'off',
   },
-  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
+  // On Windows the canvas is drawn on the graphics card, about six times faster than the processor. `E2E_GPU=0` turns that off.
+  projects: [{ name: 'chromium', use: { browserName: 'chromium',
+    ...(process.platform === 'win32' && process.env.E2E_GPU !== '0' ? { launchOptions: { args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] } } : {}) } }],
 });
